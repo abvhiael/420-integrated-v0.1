@@ -12,6 +12,11 @@ import "../src/resource/ResourceOfferRegistry420.sol";
 import "../src/resource/ResourceSessionRegistry420.sol";
 import "../src/resource/ResourceReceiptRegistry420.sol";
 import "../src/resource/ResourceRouter420.sol";
+import "../src/resource/StorageCapacityRegistry420.sol";
+import "../src/resource/StorageCommitmentRegistry420.sol";
+import "../src/resource/StorageProofRegistry420.sol";
+import "../src/resource/StorageAgreementRegistry420.sol";
+import "../src/resource/IStorageProofVerifier420.sol";
 
 interface VmResource420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; }
 // Shared legacy fixture retained for collateral custody tests; lifecycle tests use the real registry.
@@ -800,5 +805,108 @@ contract ResourceGenesis420Test {
         e.caps.revokeGrant(grant);
         _denyCollateralIdentity(DELEGATE,address(e.receipts),abi.encodeCall(e.receipts.submitReceipt,(e.receipts.canonicalReceiptId(session,3,usage),session,uint128(3),usage)),ResourceReceiptRegistry420.Unauthorized.selector);
         require(e.receipts.lastUnits(session)==2,"revoked receipt advanced accounting");
+    }
+
+    function _a53Services() internal pure returns (bytes32[4] memory) {
+        return [ResourceIds420.SERVICE_RELAY,ResourceIds420.SERVICE_STORE,ResourceIds420.SERVICE_CACHE,ResourceIds420.SERVICE_GATEWAY];
+    }
+
+    function _a53Node(Env memory e, bytes32 provider, bytes32 service, uint256 serial) internal returns (bytes32 id) {
+        bytes32 endpoint = keccak256(abi.encode("A5.3 endpoint",serial));
+        bytes32 capacity = keccak256(abi.encode("A5.3 capacity",serial));
+        id = e.nodes.canonicalNodeId(provider,service,BOB,endpoint,capacity);
+        vm.prank(ALICE);
+        e.nodes.registerNode(id,provider,service,BOB,endpoint,capacity);
+        vm.prank(BOB);
+        e.nodes.setState(id,ResourceNodeRegistry420.State.ACTIVE);
+    }
+
+    function _a53FourNodes(Env memory e, bytes32 provider) internal returns (bytes32[4] memory ids) {
+        bytes32[4] memory services = _a53Services();
+        for (uint256 i; i<4; ++i) {
+            e.policy.setPolicy(services[i],keccak256(abi.encode("A5.3 policy",i)),3600,1000,true);
+            ids[i] = _a53Node(e,provider,services[i],i);
+        }
+    }
+
+    function testA53FourServiceRoutingAndOfferReceiptIsolation() public {
+        Env memory e = setup();
+        (bytes32 provider,) = registerRelayNode(e);
+        bytes32[4] memory ids = _a53FourNodes(e,provider);
+        bytes32[4] memory services = _a53Services();
+        for (uint256 i; i<4; ++i) {
+            for (uint256 j; j<4; ++j) {
+                require(e.nodes.isActiveFor(ids[i],services[j])==(i==j),"node service substitution");
+                require(e.router.canRoute(ids[i],services[j])==(i==j),"route service substitution");
+            }
+            bytes32 offer = keccak256(abi.encode("A5.3 offer",i));
+            vm.prank(ALICE);
+            e.offers.publishOffer(offer,ids[i],2,100,keccak256("terms"),uint64(block.timestamp+100));
+            ResourceOfferRegistry420.Offer memory o = e.offers.getOffer(offer);
+            require(o.nodeId==ids[i] && o.serviceId==services[i] && e.router.canOpen(offer),"offer service binding");
+            vm.prank(SETTLER);
+            bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+90),i+1);
+            bytes32 usage = keccak256(abi.encode("A5.3 usage",i));
+            bytes32 receipt = e.receipts.canonicalReceiptId(session,1,usage);
+            vm.prank(BOB);
+            e.receipts.submitReceipt(receipt,session,1,usage);
+            require(e.receipts.getReceipt(receipt).nodeId==ids[i],"receipt node substitution");
+            vm.prank(BOB);
+            e.nodes.setState(ids[i],ResourceNodeRegistry420.State.SUSPENDED);
+            require(!e.router.canRoute(ids[i],services[i]) && !e.offers.isEffective(offer),"suspension route leak");
+            vm.prank(BOB);
+            e.nodes.updateNode(ids[i],keccak256("updated endpoint"),keccak256("updated capacity"));
+            vm.prank(BOB);
+            e.nodes.setState(ids[i],ResourceNodeRegistry420.State.ACTIVE);
+            require(e.nodes.getNode(ids[i]).serviceId==services[i] && e.router.canRoute(ids[i],services[i]),"service changed on update");
+        }
+    }
+
+    function testA53NodeGrantsCannotCrossServiceOrSiblingScope() public {
+        Env memory e = setup();
+        (bytes32 provider,) = registerRelayNode(e);
+        bytes32[4] memory ids = _a53FourNodes(e,provider);
+        for (uint256 i; i<4; ++i) {
+            bytes32 grant = _a52Grant(e,provider,ids[i],ResourceIds420.ACTION_PUBLISH_OFFER,DELEGATE);
+            for (uint256 j; j<4; ++j) {
+                require(e.auth.isNodeAuthorized(DELEGATE,provider,ids[j],ResourceIds420.ACTION_PUBLISH_OFFER)==(i==j),"cross-node grant");
+                if (i==j) continue;
+                _denyCollateralIdentity(DELEGATE,address(e.offers),abi.encodeCall(e.offers.publishOffer,(keccak256(abi.encode("denied",i,j)),ids[j],uint128(2),uint128(10),keccak256("terms"),uint64(block.timestamp+100))),ResourceOfferRegistry420.Unauthorized.selector);
+            }
+            bytes32 offer = keccak256(abi.encode("allowed",i));
+            vm.prank(DELEGATE);
+            e.offers.publishOffer(offer,ids[i],2,10,keccak256("terms"),uint64(block.timestamp+100));
+            require(e.offers.isEffective(offer),"correct node grant denied");
+            e.caps.revokeGrant(grant);
+        }
+        bytes32 sibling = _a53Node(e,provider,ResourceIds420.SERVICE_STORE,99);
+        _a52Grant(e,provider,ids[1],ResourceIds420.ACTION_PUBLISH_OFFER,DELEGATE);
+        _denyCollateralIdentity(DELEGATE,address(e.offers),abi.encodeCall(e.offers.publishOffer,(keccak256("sibling denied"),sibling,uint128(2),uint128(10),keccak256("terms"),uint64(block.timestamp+100))),ResourceOfferRegistry420.Unauthorized.selector);
+    }
+
+    function testA53StorageCapacityRejectsEveryNonStoreEvenWithGrant() public {
+        Env memory e = setup();
+        (bytes32 provider,) = registerRelayNode(e);
+        bytes32[4] memory ids = _a53FourNodes(e,provider);
+        StorageCapacityRegistry420 capacity = new StorageCapacityRegistry420(address(e.auth),address(e.nodes),address(e.providers));
+        ResourceCollateralFixture420.enable(e.providers,address(capacity));
+        for (uint256 i; i<4; ++i) {
+            _a52Grant(e,provider,ids[i],StorageIds420.ACTION_CONFIGURE_STORAGE_CAPACITY,DELEGATE);
+            _a52Grant(e,provider,ids[i],StorageIds420.ACTION_RESERVE_STORAGE_CAPACITY,DELEGATE);
+            if (i==1) continue;
+            bytes memory config = abi.encodeCall(capacity.configureCapacity,(ids[i],uint128(1000),keccak256("meta")));
+            bytes memory reserve = abi.encodeCall(capacity.reserveCapacity,(ids[i],keccak256("agreement"),uint128(10),uint64(block.timestamp+100)));
+            _denyCollateralIdentity(ALICE,address(capacity),config,StorageCapacityRegistry420.InvalidStoreNode.selector);
+            _denyCollateralIdentity(BOB,address(capacity),config,StorageCapacityRegistry420.InvalidStoreNode.selector);
+            _denyCollateralIdentity(DELEGATE,address(capacity),config,StorageCapacityRegistry420.InvalidStoreNode.selector);
+            _denyCollateralIdentity(DELEGATE,address(capacity),reserve,StorageCapacityRegistry420.InvalidStoreNode.selector);
+        }
+        vm.prank(DELEGATE);
+        capacity.configureCapacity(ids[1],1000,keccak256("meta"));
+        vm.prank(DELEGATE);
+        bytes32 reservation = capacity.reserveCapacity(ids[1],keccak256("agreement"),10,uint64(block.timestamp+100));
+        require(capacity.availableBytes(ids[1])==990 && capacity.getReservation(reservation).nodeId==ids[1],"store reservation denied");
+        bytes32 sibling = _a53Node(e,provider,ResourceIds420.SERVICE_STORE,99);
+        _denyCollateralIdentity(DELEGATE,address(capacity),abi.encodeCall(capacity.configureCapacity,(sibling,uint128(1000),keccak256("meta"))),StorageCapacityRegistry420.Unauthorized.selector);
     }
 }

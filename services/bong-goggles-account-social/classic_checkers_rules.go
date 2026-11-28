@@ -11,7 +11,7 @@ import (
 // completed half-turns without a capture or movement of an uncrowned man.
 // The latter two conditions are evaluated only at completed turn boundaries.
 const checkersQuietLimit = 80
-const checkersSpec = "english-draughts@1.0.0;black-seat-0-first-top;red-seat-1-bottom;forward-men;short-kings;mandatory-capture;same-piece-continuation;free-capture-choice;crowning-ends-turn;immobility-loss;mutual-draw;threefold;80-king-quiet-halfturns"
+const checkersSpec = "english-draughts@1.0.0;black-seat-0-first-top;red-seat-1-bottom;forward-men;short-kings;mandatory-capture;same-piece-continuation;free-capture-choice;crowning-ends-turn;immobility-loss;mutual-draw-offer-on-final-step;threefold;80-king-quiet-halfturns"
 
 type checkersRules struct{}
 type checkersData struct {
@@ -91,12 +91,22 @@ func (checkersRules) Initial(_ [32]byte,count int,b *RuleBudget)(RuleFrame,error
  d.History=[]string{ckKey(d,0)}
  return ckEncode(RuleFrame{SeatCount:2,Round:1,Phase:"play",Turn:0,Scores:[]int64{0,0}},d)
 }
+func ckEndsTurn(d checkersData,seat int,m checkersMove)bool{
+ from,to:=*m.From,*m.To
+ if from/8-to/8!=2&&to/8-from/8!=2{return true}
+ piece:=d.Board[from]
+ if ckMan(piece)&&((seat==0&&to/8==7)||(seat==1&&to/8==0)){return true}
+ d.Board[from]="";d.Board[to]=piece
+ d.Board[((from/8+to/8)/2)*8+(from%8+to%8)/2]=""
+ d.Continuation=to
+ return len(ckMoves(d,seat,true))==0
+}
 func ckLegal(d checkersData,seat int)[]checkersMove{
  moves:=ckBoardMoves(d,seat)
- if d.Continuation<0&&len(moves)>0{
-  if d.DrawOffer==1-seat{moves=append(moves,checkersMove{Type:"accept-draw"})}
+ if len(moves)>0{
+  if d.Continuation<0&&d.DrawOffer==1-seat{moves=append(moves,checkersMove{Type:"accept-draw"})}
   // Offer is attached to a completed move, rather than consuming a turn.
-  for _,m:=range moves{if m.Type=="move"{m.Type="move-offer-draw";moves=append(moves,m)}}
+  for _,m:=range moves{if m.Type=="move"&&ckEndsTurn(d,seat,m){m.Type="move-offer-draw";moves=append(moves,m)}}
  }
  return moves
 }
@@ -125,6 +135,9 @@ func (checkersRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *RuleBudget
  d,e:=ckDecode(f);if e!=nil{return f,e}
  var m checkersMove
  if !strictRuleJSON(raw,&m){return f,ErrInvalid}
+ var fields map[string]json.RawMessage
+ if json.Unmarshal(raw,&fields)!=nil{return f,ErrInvalid}
+ if m.Type=="accept-draw"{if len(fields)!=1{return f,ErrInvalid}}else if len(fields)!=3||m.From==nil||m.To==nil{return f,ErrInvalid}
  allowed:=false
  for _,legal:=range ckLegal(d,seat){if ckEqual(m,legal){allowed=true;break}}
  if !allowed{return f,ErrInvalid}

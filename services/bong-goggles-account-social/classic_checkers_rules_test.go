@@ -89,3 +89,71 @@ func TestCheckersAgreementAndRepetition(t *testing.T){
  for i:=0;i<2;i++{f=ckTestStep(t,f,1,10,false);f=ckTestStep(t,f,62,53,false);f=ckTestStep(t,f,10,1,false);f=ckTestStep(t,f,53,62,false)}
  d,_:=ckDecode(f);if !f.Terminal||f.Winner!=nil||d.Reason!="threefold"{t.Fatal("threefold")}
 }
+
+func TestCheckersQuietLimitBoundary(t *testing.T){
+ f:=ckTestFrame(t,0,map[int]string{1:"B",62:"R"})
+ d,_:=ckDecode(f)
+ // Synthetic threshold fixture: distinct valid position encodings, not a
+ // claim that this history is reachable. Full replay is tested separately.
+ d.Quiet=79;d.Revision=79;f.Round=80
+ d.History=make([]string,80)
+ for i:=0;i<79;i++{
+  var h checkersData
+  h.Board[1]="B";h.Board[62]="R"
+  dark:=[]int{}
+  for j:=0;j<64;j++{if ckDark(j)&&j!=1&&j!=62{dark=append(dark,j)}}
+  h.Board[dark[i%30]]="B";h.Board[dark[(i/30+10+i%30)%30]]="R"
+  d.History[i]=ckKey(h,i%2)
+ }
+ d.History[79]=ckKey(d,0)
+ f,_=ckEncode(f,d)
+ if e:=(checkersRules{}).Validate(f);e!=nil{t.Fatal(e)}
+ f=ckTestStep(t,f,1,10,false);d,_=ckDecode(f)
+ if !f.Terminal||f.Winner!=nil||d.Reason!="quiet-limit"||d.Quiet!=80{t.Fatal("quiet threshold")}
+}
+func TestCheckersImmobilizationVictory(t *testing.T){
+ // Red at 8 cannot move to row 0 because 1 is occupied, nor jump beyond it.
+ f:=ckTestFrame(t,0,map[int]string{1:"B",8:"r",35:"B"})
+ f=ckTestStep(t,f,35,44,false)
+ if !f.Terminal||f.Winner==nil||*f.Winner!=0{t.Fatal("immobilization")}
+ d,_:=ckDecode(f);if d.Board[8]!="r"{t.Fatal("red piece must remain")}
+}
+func TestCheckersAdversarialActions(t *testing.T){
+ f:=ckTestFrame(t,0,map[int]string{17:"b",21:"b",26:"r",44:"r",62:"R"})
+ for _,raw:=range []string{
+  `{"type":"move","from":17,"to":35,"to":33}`,
+  `{"type":"move","from":17,"to":35,"extra":true}`,
+  `{"type":"move","from":-1,"to":35}`,
+  `{"type":"move","from":17,"to":64}`,
+  `{"type":"move","from":17,"to":null}`,
+  `{"type":"move","from":17,"to":53}`,
+  `{"type":"move-offer-draw","from":17,"to":35}`,
+  `{"type":"accept-draw"}`,
+ }{
+  if _,e:=(checkersRules{}).Step(f,0,json.RawMessage(raw),NewRuleBudget(100000));e==nil{t.Fatalf("accepted %s",raw)}
+ }
+ if _,e:=(checkersRules{}).Step(f,1,json.RawMessage(`{"type":"move","from":17,"to":35}`),NewRuleBudget(100000));e==nil{t.Fatal("wrong seat")}
+ if _,e:=(checkersRules{}).Legal(f,0,NewRuleBudget(1));e==nil{t.Fatal("budget bypass")}
+ f=ckTestStep(t,f,17,35,false)
+ if _,e:=(checkersRules{}).Step(f,0,json.RawMessage(`{"type":"move","from":21,"to":28}`),NewRuleBudget(100000));e==nil{t.Fatal("switched piece")}
+ f=ckTestStep(t,f,35,53,true)
+ d,_:=ckDecode(f);if d.DrawOffer!=0||f.Turn!=1{t.Fatal("final jump offer")}
+}
+func TestCheckersPromotionAndShortKingsBothColors(t *testing.T){
+ f:=ckTestFrame(t,1,map[int]string{10:"r",62:"B"})
+ f=ckTestStep(t,f,10,1,false);d,_:=ckDecode(f)
+ if d.Board[1]!="R"||f.Turn!=0{t.Fatal("red crown")}
+ f=ckTestFrame(t,0,map[int]string{35:"B",62:"R"})
+ d,_=ckDecode(f);moves:=ckBoardMoves(d,0)
+ if len(moves)!=4{t.Fatal("king four directions")}
+ for _,m:=range moves{delta:=*m.To/8-*m.From/8;if delta!=1&&delta!=-1{t.Fatal("flying king")}}
+}
+func FuzzCheckersActionBoundary(f *testing.F){
+ f.Add([]byte(`{"type":"move","from":17,"to":35}`))
+ f.Add([]byte(`{"type":"move","from":-1,"to":999}`))
+ f.Fuzz(func(t *testing.T,raw []byte){
+  frame:=ckTestFrame(t,0,map[int]string{17:"b",26:"r",62:"R"})
+  next,e:=(checkersRules{}).Step(frame,0,raw,NewRuleBudget(100000))
+  if e==nil&& (checkersRules{}).Validate(next)!=nil{t.Fatal("accepted action produced invalid state")}
+ })
+}

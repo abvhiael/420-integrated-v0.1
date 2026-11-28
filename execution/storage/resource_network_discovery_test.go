@@ -110,3 +110,61 @@ func TestRuntimeResourceDiscoveryHonorsCancellation(t *testing.T) {
 	_, err := discovery.DiscoverResources(ctx, ResourceDiscoveryRequest{Capabilities:[]ResourceCapability{ResourceCapabilityStore}})
 	if !errors.Is(err, context.Canceled) { t.Fatalf("err=%v", err) }
 }
+
+func TestA53FourServiceDiscoveryAndForeignNodeIsolation(t *testing.T) {
+	runtime, err := NewResourceNetworkRuntime("provider-1", "host-1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	classes := []ResourceCapability{ResourceCapabilityRelay, ResourceCapabilityStore, ResourceCapabilityCache, ResourceCapabilityGateway}
+	for _, class := range classes {
+		descriptor := ResourceServiceDescriptor{ProviderID: "provider-1", NodeID: "host-1", ServiceID: string(class), Capabilities: []ResourceCapability{class}}
+		if err := runtime.Register(descriptor); err != nil {
+			t.Fatal(err)
+		}
+		foreign := descriptor
+		foreign.NodeID = "host-2"
+		foreign.ServiceID += "-foreign"
+		if err := runtime.Register(foreign); !errors.Is(err, ErrResourceNetwork) {
+			t.Fatalf("foreign node accepted for %s: %v", class, err)
+		}
+		if err := runtime.Transition(string(class), ResourceServiceStarting); err != nil {
+			t.Fatal(err)
+		}
+		if err := runtime.Transition(string(class), ResourceServiceRunning); err != nil {
+			t.Fatal(err)
+		}
+	}
+	discovery, err := NewRuntimeResourceDiscovery(runtime)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, class := range classes {
+		for _, requested := range classes {
+			err := discovery.Bind(string(class), requested, 0, string(class), resourceDiscoverySourceStub{id: string(class)})
+			if class == requested {
+				if err != nil {
+					t.Fatal(err)
+				}
+			} else if !errors.Is(err, ErrResourceDiscovery) {
+				t.Fatalf("cross-service binding %s -> %s: %v", class, requested, err)
+			}
+		}
+	}
+	for _, class := range classes {
+		got, err := discovery.DiscoverResources(context.Background(), ResourceDiscoveryRequest{Capabilities: []ResourceCapability{class}})
+		if err != nil || len(got) != 1 || got[0].Capability != class || got[0].ServiceID != string(class) || got[0].NodeID != "host-1" {
+			t.Fatalf("wrong discovery for %s: %+v %v", class, got, err)
+		}
+	}
+	gateway := ResourceGatewayDiscovery{Discovery: discovery}
+	got, err := gateway.DiscoverGatewaySources(context.Background(), GatewayRequest{})
+	if err != nil || len(got) != 2 {
+		t.Fatalf("gateway source isolation: %+v %v", got, err)
+	}
+	for _, candidate := range got {
+		if candidate.Capability != GatewayCapabilityStore && candidate.Capability != GatewayCapabilityCache {
+			t.Fatalf("non-retrieval service exposed as gateway source: %+v", candidate)
+		}
+	}
+}

@@ -193,4 +193,31 @@ contract StorageProofProtocol420Test {
         e.proofs.submitProof(commitmentId, nextChallenge, epoch, bytes("valid-proof"));
         require(!e.proofs.challengeConsumed(commitmentId, nextChallenge), "retirement consumed challenge");
     }
+
+    function testA53EveryNonStoreCommitmentDeniedDespiteExactGrant() public {
+        Env memory e = setup();
+        bytes32[3] memory services = [ResourceIds420.SERVICE_RELAY,ResourceIds420.SERVICE_CACHE,ResourceIds420.SERVICE_GATEWAY];
+        for (uint256 i; i<3; ++i) {
+            bytes32 endpoint = keccak256(abi.encode("A5.3 endpoint",i));
+            bytes32 capacity = keccak256(abi.encode("A5.3 capacity",i));
+            bytes32 node = e.nodes.canonicalNodeId(e.providerId,services[i],BOB,endpoint,capacity);
+            vm.prank(ALICE); e.nodes.registerNode(node,e.providerId,services[i],BOB,endpoint,capacity);
+            vm.prank(BOB); e.nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
+            e.caps.set(BOB,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_STORAGE_COMMITMENT,e.auth.scopeNode(e.providerId,node),true);
+            bytes32 id = keccak256(abi.encode("A5.3 rejected commitment",i));
+            vm.prank(BOB);
+            vm.expectRevert(StorageCommitmentRegistry420.InvalidStoreNode.selector);
+            e.commitments.registerCommitment(id,node,e.schemeId,keccak256("content"),keccak256("replica"),1024,uint64(block.timestamp),uint64(block.timestamp+1000),keccak256("meta"));
+            require(e.commitments.collateralReservation(id)==0,"rejected commitment reserved collateral");
+            vm.expectRevert(StorageCommitmentRegistry420.CommitmentNotFound.selector);
+            e.proofs.submitProof(id,keccak256("challenge"),uint64(block.timestamp),bytes("valid-proof"));
+            require(!e.proofs.challengeConsumed(id,keccak256("challenge")),"non-store proof consumed challenge");
+        }
+        bytes32 validId = keccak256("A5.3 valid store commitment");
+        registerCommitment(e,validId);
+        bytes32 challenge = keccak256("A5.3 valid challenge");
+        vm.prank(BOB);
+        bytes32 proofId = e.proofs.submitProof(validId,challenge,uint64(block.timestamp),bytes("valid-proof"));
+        require(e.proofs.getProof(proofId).commitmentId==validId && e.proofs.challengeConsumed(validId,challenge),"permissionless valid store proof rejected");
+    }
 }

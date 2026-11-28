@@ -212,6 +212,15 @@ jobs:
             forge test --root "$RUNNER_TEMP/resource-contracts" --match-path "test/$suite.t.sol" -vvv
           done
 
+      - name: Re-run storage service isolation under hardening profile
+        env:
+          FOUNDRY_PROFILE: hardening
+        run: |
+          set -euo pipefail
+          for suite in StorageProofProtocol420 StorageAgreementRegistry420; do
+            forge test --root "$RUNNER_TEMP/resource-contracts" --match-path "test/$suite.t.sol" --match-test 'testA53' -vvv
+          done
+
       - name: Install Slither
         run: python -m pip install --disable-pip-version-check slither-analyzer
 

@@ -106,7 +106,7 @@ func TestWordSaladBotBlockedBoardPassRound(t *testing.T){
  policies,e:=NewWordSaladBotPolicies(a);if e!=nil{t.Fatal(e)}
  p,_,_:=saladVariant("11:classic-salad",2);pack:=saladPack(p)
  rack:=[]saladBotTile{}
- for id,index:=range pack{if saladSymbols[index]=="E"{rack=append(rack,saladBotTile{id,"E",saladValues[index]});if len(rack)==p.rack{break}}}
+ for id,index:=range pack{if sym:=saladSymbols[index];sym=="E"||sym=="I"||sym=="O"||sym=="U"{rack=append(rack,saladBotTile{id,sym,saladValues[index]});if len(rack)==p.rack{break}}}
  if len(rack)!=p.rack{t.Fatal("fixture rack")}
  v:=saladBotView{Variant:"11:classic-salad",Board:map[int]string{60:"A",61:"T"},Rack:rack,RackCounts:[]int{p.rack,p.rack},BagCount:p.bag-2*p.rack-2,Scores:[]int64{2,0},Turn:0,Forfeit:[]bool{false,false}}
  raw,_:=json.Marshal(v)

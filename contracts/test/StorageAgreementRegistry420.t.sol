@@ -204,4 +204,31 @@ contract StorageAgreementRegistry420Test {
         require(e.agreements.getAgreement(agreementId).state == StorageAgreementRegistry420.State.COMPLETED, "not completed");
         require(!e.agreements.isEffective(agreementId), "completed agreement effective");
     }
+
+    function testA53NonStoreOffersCannotBecomeStorageAgreements() public {
+        Env memory e = setup();
+        bytes32[3] memory services = [ResourceIds420.SERVICE_RELAY,ResourceIds420.SERVICE_CACHE,ResourceIds420.SERVICE_GATEWAY];
+        for (uint256 i; i<services.length; ++i) {
+            bytes32 endpoint = keccak256(abi.encode("A5.3 agreement endpoint",i));
+            bytes32 capacityHash = keccak256(abi.encode("A5.3 agreement capacity",i));
+            bytes32 node = e.nodes.canonicalNodeId(e.providerId,services[i],ALICE,endpoint,capacityHash);
+            vm.prank(ALICE);
+            e.nodes.registerNode(node,e.providerId,services[i],ALICE,endpoint,capacityHash);
+            vm.prank(ALICE);
+            e.nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
+            e.policy.setPolicy(services[i],keccak256("A5.3 policy"),30 days,type(uint128).max,true);
+            bytes32 offer = keccak256(abi.encode("A5.3 agreement offer",i));
+            vm.prank(ALICE);
+            e.offers.publishOffer(offer,node,42,type(uint128).max,keccak256("offer terms"),uint64(block.timestamp+30 days));
+            require(e.offers.isEffective(offer),"non-store offer not effective");
+            bytes32 id = e.agreements.canonicalAgreementId(BOB,offer,keccak256("object"),i);
+            bytes memory data = abi.encodeCall(e.agreements.proposeAgreement,(offer,keccak256("object"),keccak256("content-root"),keccak256("manifest"),keccak256("standard-storage"),keccak256("repair-standard"),e.schemeId,uint128(1_048_576),uint64(block.timestamp+600),uint64(block.timestamp+1 days),uint64(300),uint32(20),uint32(40),i));
+            vm.prank(BOB);
+            (bool ok,bytes memory reason) = address(e.agreements).call(data);
+            require(!ok && reason.length==4 && bytes4(reason)==StorageAgreementRegistry420.InvalidStoreOffer.selector,"non-store agreement not rejected by service gate");
+            require(e.agreements.collateralReservation(id)==0 && !e.agreements.isEffective(id),"non-store agreement mutated state");
+        }
+        (bytes32 validId,,) = propose(e,99);
+        require(e.agreements.getAgreement(validId).state==StorageAgreementRegistry420.State.PROPOSED,"store proposal denied");
+    }
 }

@@ -1,0 +1,3 @@
+# Repository agent instructions
+
+For all implementation, audit, security qualification, merge and deployment work, follow [the repository-wide qualification policy](docs/qualification-policy.md). Qualify the exact implementation PR HEAD once. Archive and verify evidence on the separate `qualification-evidence` branch; never add evidence-only commits to a qualified implementation branch. Preserve all required gates and branch protections. Do not claim completion until qualification, evidence integrity and applicable deployment have been verified. Historical archives stay intact.

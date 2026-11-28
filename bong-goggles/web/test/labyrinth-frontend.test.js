@@ -133,7 +133,13 @@ test('BC-2.4 CSS and room format controls exist and do not accidentally activate
  assert.match(room,/Labyrinth four-player scoring/);
  assert.match(room,/Partnerships \(default\)/);
  assert.match(bindings,/data-labyrinth-room-format/);
- assert.match(bindings,/format:data.get\('gameId'\)==='labyrinth-cribbage'/);
+ assert.match(bindings,/const fixedGame=roomGameId==='labyrinth-cribbage'\?'labyrinth-cribbage':null/);
+ assert.match(bindings,/const gameId=fixedGame\?\?data.get\('gameId'\)/);
+ assert.match(bindings,/format:gameId==='labyrinth-cribbage'/);
+ const scoped=renderClassicRooms({status:'ready',rooms:[],friends:[]},{enabled:true,roomGameId:'labyrinth-cribbage'});
+ assert.match(scoped,/<select name="gameId"><option value="labyrinth-cribbage" selected>Labyrinth Cribbage<\/option><\/select>/);
+ assert.doesNotMatch(scoped,/href="\/games\/cribbage\/history"/);
+ assert.doesNotMatch(renderClassicRooms({status:'guest'},{enabled:true,roomGameId:'labyrinth-cribbage'}),/data-classic-room-create/);
  assert.match(renderLabyrinthScreen({screen:'setup'}),/<fieldset disabled/);
  assert.match(renderLabyrinthScreen({screen:'play'}),/No verified 420ID Labyrinth session/);
 });

@@ -919,4 +919,128 @@ contract ResourceGenesis420Test {
         bytes32 sibling = _a53Node(e,provider,ResourceIds420.SERVICE_STORE,99);
         _denyCollateralIdentity(DELEGATE,address(capacity),abi.encodeCall(capacity.configureCapacity,(sibling,uint128(1000),keccak256("meta"))),StorageCapacityRegistry420.Unauthorized.selector);
     }
+
+    // A5.4: adversarial qualification using real capability and collateral registries.
+    function _a54Grant(Env memory e, bytes32 action, bytes32 scope, uint256 serial) internal returns(bytes32 id) {
+        id=keccak256(abi.encode("A5.4",action,scope,serial));
+        e.caps.createGrant(id,DELEGATE,ResourceIds420.COMPONENT_RESOURCE,action,scope,0,0,0,0,0);
+    }
+
+    function testA54CrossProviderRegistrationAndOperatorAssignment() public {
+        Env memory e=setup();
+        (bytes32 a,)=registerRelayNode(e);
+        bytes32 b=_a44Provider(e,BOB,1);
+        vm.prank(BOB);
+        e.providers.setState(b,ResourceProviderRegistry420.State.ACTIVE);
+        bytes32 ep=keccak256("A5.4 endpoint");
+        bytes32 cap=keccak256("A5.4 capacity");
+        bytes32 id=e.nodes.canonicalNodeId(b,ResourceIds420.SERVICE_GATEWAY,SETTLER,ep,cap);
+        bytes memory data=abi.encodeCall(e.nodes.registerNode,(id,b,ResourceIds420.SERVICE_GATEWAY,SETTLER,ep,cap));
+        _denyCollateralIdentity(ALICE,address(e.nodes),data,ResourceNodeRegistry420.Unauthorized.selector);
+        _denyCollateralIdentity(SETTLER,address(e.nodes),data,ResourceNodeRegistry420.Unauthorized.selector);
+        _denyCollateralIdentity(ALICE,address(e.nodes),abi.encodeCall(e.nodes.setNodeRegistrationConsent,(b,id,DELEGATE)),ResourceNodeRegistry420.Unauthorized.selector);
+        _a54Grant(e,ResourceIds420.ACTION_REGISTER_NODE,e.auth.scopeNode(a,id),1);
+        vm.prank(BOB);
+        e.nodes.setNodeRegistrationConsent(b,id,DELEGATE);
+        _denyCollateralIdentity(DELEGATE,address(e.nodes),data,ResourceNodeRegistry420.Unauthorized.selector);
+        bytes32 grant=_a54Grant(e,ResourceIds420.ACTION_REGISTER_NODE,e.auth.scopeNode(b,id),2);
+        bytes32 forged=e.nodes.canonicalNodeId(b,ResourceIds420.SERVICE_GATEWAY,DELEGATE,ep,cap);
+        _denyCollateralIdentity(DELEGATE,address(e.nodes),abi.encodeCall(e.nodes.registerNode,(id,b,ResourceIds420.SERVICE_GATEWAY,DELEGATE,ep,cap)),ResourceNodeRegistry420.InvalidNode.selector);
+        _a54Grant(e,ResourceIds420.ACTION_REGISTER_NODE,e.auth.scopeNode(b,forged),3);
+        _denyCollateralIdentity(DELEGATE,address(e.nodes),abi.encodeCall(e.nodes.registerNode,(forged,b,ResourceIds420.SERVICE_GATEWAY,DELEGATE,ep,cap)),ResourceNodeRegistry420.Unauthorized.selector);
+        e.caps.revokeGrant(grant);
+        _denyCollateralIdentity(DELEGATE,address(e.nodes),data,ResourceNodeRegistry420.Unauthorized.selector);
+        require(!e.nodes.isActiveFor(id,ResourceIds420.SERVICE_GATEWAY),"denied registration active");
+        _a54Grant(e,ResourceIds420.ACTION_REGISTER_NODE,e.auth.scopeNode(b,id),4);
+        vm.prank(DELEGATE);
+        e.nodes.registerNode(id,b,ResourceIds420.SERVICE_GATEWAY,SETTLER,ep,cap);
+        ResourceNodeRegistry420.Node memory n=e.nodes.getNode(id);
+        require(n.providerId==b && n.operatorAccount==SETTLER && n.serviceId==ResourceIds420.SERVICE_GATEWAY,"operator assignment corrupted");
+        _a52RejectState(e,id,DELEGATE,ResourceNodeRegistry420.State.ACTIVE);
+        vm.prank(SETTLER);
+        e.nodes.setState(id,ResourceNodeRegistry420.State.ACTIVE);
+        require(e.nodes.isActiveFor(id,ResourceIds420.SERVICE_GATEWAY),"appointed operator failed");
+    }
+
+    function testA54ForeignNodeUpdatesAndIncorrectScopeDerivations() public {
+        Env memory e=setup();
+        (bytes32 a,bytes32 nodeA)=registerRelayNode(e);
+        bytes32 b=_a44Provider(e,BOB,1);
+        vm.prank(BOB);
+        e.providers.setState(b,ResourceProviderRegistry420.State.ACTIVE);
+        bytes32 nodeB=_a52Node(e,b,BOB,SETTLER,54);
+        _a52RejectUpdate(e,nodeB,ALICE);
+        _a52RejectUpdate(e,nodeA,SETTLER);
+        bytes32 action=ResourceIds420.ACTION_UPDATE_NODE;
+        bytes32[5] memory wrong=[e.auth.scopeProvider(b),e.auth.scopeNode(a,nodeB),e.auth.scopeNode(b,nodeA),keccak256(abi.encodePacked("420/RESOURCE/NODE/SCOPE/V1",b,nodeB)),e.auth.scopeSession(nodeB)];
+        for(uint256 i;i<wrong.length;++i){
+            require(wrong[i]!=e.auth.scopeNode(b,nodeB),"scope collision");
+            _a54Grant(e,action,wrong[i],i);
+            _a52RejectUpdate(e,nodeB,DELEGATE);
+        }
+        bytes32 grant=_a54Grant(e,action,e.auth.scopeNode(b,nodeB),99);
+        _a52RejectUpdate(e,nodeA,DELEGATE);
+        _a52RejectState(e,nodeB,DELEGATE,ResourceNodeRegistry420.State.ACTIVE);
+        vm.prank(DELEGATE);
+        e.nodes.updateNode(nodeB,keccak256("valid endpoint"),keccak256("valid capacity"));
+        require(e.nodes.getNode(nodeB).revision==2,"valid update failed");
+        e.caps.revokeGrant(grant);
+        _a52RejectUpdate(e,nodeB,DELEGATE);
+    }
+
+    function testA54InvalidServiceAndCanonicalServiceImpersonation() public {
+        Env memory e=setup();
+        (bytes32 a,)=registerRelayNode(e);
+        bytes32 ep=keccak256("A5.4 service endpoint");
+        bytes32 cap=keccak256("A5.4 service capacity");
+        bytes32[4] memory services=_a53Services();
+        for(uint256 i;i<services.length;++i){
+            bytes32 id=e.nodes.canonicalNodeId(a,services[i],ALICE,ep,cap);
+            for(uint256 j;j<services.length;++j){
+                if(i==j)continue;
+                _denyCollateralIdentity(ALICE,address(e.nodes),abi.encodeCall(e.nodes.registerNode,(id,a,services[j],ALICE,ep,cap)),ResourceNodeRegistry420.InvalidNode.selector);
+            }
+            vm.prank(ALICE);
+            e.nodes.registerNode(id,a,services[i],ALICE,ep,cap);
+            require(e.nodes.getNode(id).serviceId==services[i],"service changed");
+        }
+        bytes32[3] memory invalid=[bytes32(0),keccak256("RELAY"),bytes32(type(uint256).max)];
+        for(uint256 i;i<invalid.length;++i){
+            bytes32 forged=keccak256(abi.encode(keccak256("420/RESOURCE/NODE/IDENTITY/V1"),a,invalid[i],ALICE,ep,cap));
+            _denyCollateralIdentity(ALICE,address(e.nodes),abi.encodeCall(e.nodes.registerNode,(forged,a,invalid[i],ALICE,ep,cap)),ResourceNodeRegistry420.InvalidNode.selector);
+            _denyCollateralIdentity(ALICE,address(e.nodes),abi.encodeCall(e.nodes.canonicalNodeId,(a,invalid[i],ALICE,ep,cap)),ResourceNodeRegistry420.InvalidNode.selector);
+        }
+        _denyCollateralIdentity(ALICE,address(e.nodes),abi.encodeCall(e.nodes.registerNode,(keccak256("zero operator"),a,services[0],address(0),ep,cap)),ResourceNodeRegistry420.InvalidNode.selector);
+    }
+
+    function testA54StateDelegationRevocationAndInactiveProviderActivation() public {
+        Env memory e=setup();
+        (bytes32 a,bytes32 node)=registerRelayNode(e);
+        bytes32 sibling=_a52Node(e,a,ALICE,BOB,54);
+        bytes32 grant=_a54Grant(e,ResourceIds420.ACTION_SET_NODE_STATE,e.auth.scopeNode(a,node),1);
+        _a52RejectState(e,node,BOB,ResourceNodeRegistry420.State.ACTIVE);
+        _a52RejectState(e,sibling,DELEGATE,ResourceNodeRegistry420.State.ACTIVE);
+        vm.prank(ALICE);
+        e.providers.setState(a,ResourceProviderRegistry420.State.SUSPENDED);
+        bytes32 snapshot=_a52Snapshot(e,node);
+        bytes memory activate=abi.encodeCall(e.nodes.setState,(node,ResourceNodeRegistry420.State.ACTIVE));
+        _denyCollateralIdentity(ALICE,address(e.nodes),activate,ResourceNodeRegistry420.InvalidState.selector);
+        _denyCollateralIdentity(DELEGATE,address(e.nodes),activate,ResourceNodeRegistry420.InvalidState.selector);
+        require(_a52Snapshot(e,node)==snapshot && !e.router.canRoute(node,ResourceIds420.SERVICE_RELAY),"inactive provider activation mutated node");
+        vm.prank(ALICE);
+        e.providers.setState(a,ResourceProviderRegistry420.State.ACTIVE);
+        vm.prank(DELEGATE);
+        e.nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
+        require(e.router.canRoute(node,ResourceIds420.SERVICE_RELAY),"authorized activation denied");
+        e.caps.revokeGrant(grant);
+        _a52RejectState(e,node,DELEGATE,ResourceNodeRegistry420.State.SUSPENDED);
+        _a52RejectState(e,node,DELEGATE,ResourceNodeRegistry420.State.RETIRED);
+        vm.prank(ALICE);
+        e.nodes.setState(node,ResourceNodeRegistry420.State.SUSPENDED);
+        _a52RejectState(e,node,DELEGATE,ResourceNodeRegistry420.State.ACTIVE);
+        vm.prank(ALICE);
+        e.nodes.setState(node,ResourceNodeRegistry420.State.RETIRED);
+        _denyCollateralIdentity(ALICE,address(e.nodes),activate,ResourceNodeRegistry420.InvalidState.selector);
+        require(!e.router.canRoute(node,ResourceIds420.SERVICE_RELAY),"retired node routed");
+    }
 }

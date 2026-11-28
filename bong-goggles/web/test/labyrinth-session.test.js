@@ -173,3 +173,31 @@ test('Labyrinth reconnects at same revision without exposing stale cards or send
  }});
  await c.open(id);down=true;await c.open(id,{quiet:true});assert.equal(c.state.status,'reconnecting');assert.equal(c.state.session.id,id);assert.equal(c.state.view,null);await assert.rejects(c.act({type:'discard',cards:[0,1,2]}));assert.equal(posts,0);down=false;await c.open(id,{quiet:true});assert.equal(c.state.status,'ready');assert.equal(c.state.view.hand.length,9);
 });
+
+test('Labyrinth single-click play and go preempt slow background polls, accept bot-advanced acknowledgement and reject duplicate submissions',async()=>{
+ for(const move of [{type:'play',card:0},{type:'go'}]){
+  const pegging={...view(),phase:'peg',hand:move.type==='play'?[0,1,2]:[9,10],cardCounts:move.type==='play'?[3,3]:[2,2],discarded:[true,true],cribCount:6,starter:20,pegCount:move.type==='play'?10:30};
+  let server=wire(pegging,5),block=false,release,readStarted,posts=0;
+  const reading=new Promise(resolve=>{readStarted=resolve;});
+  const response=data=>new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});
+  const fake=async(url,options={})=>{
+   if(url.endsWith('/v1/me'))return response({walletRequired:false,profile:{subject:member}});
+   if(url.endsWith('/action')){
+    posts++;const body=JSON.parse(options.body);
+    assert.deepEqual(body.move,move);assert.equal(body.expectedSequence,6);
+    const updated={...pegging,pegCount:0,hand:move.type==='play'?[1,2]:[9,10],cardCounts:[2,2]};
+    server=wire(updated,8);return response(server.data);
+   }
+   if(block){const old=server.data;readStarted();await new Promise(resolve=>{release=resolve;});return response(old);}
+   return response(server.data);
+  };
+  const c=new LabyrinthSessionController({enabled:true,fetchImpl:fake});
+  await c.open(id);assert.equal(c.state.status,'ready');
+  block=true;const poll=c.open(id,{quiet:true});await reading;
+  const action=c.act(move);
+  await assert.rejects(c.act(move));
+  await action;assert.equal(posts,1);assert.equal(c.state.session.sequence,8);
+  release();await poll;assert.equal(c.state.session.sequence,8);
+  assert.equal(c.state.submitting,false);assert.equal(c.state.status,'ready');
+ }
+});

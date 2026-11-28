@@ -157,11 +157,11 @@ export function renderLabyrinthScreen({screen='intro',view=null,session=null,sel
   '</section>':'';
  const outcome=ended?'<p role="status">Match ended: '+esc(session.finishedReason||session.status)+
   (session.winnerSeat===null?' · no declared winner':' · winner seat '+(session.winnerSeat+1))+'</p>':'';
- if(screen==='intro')return start+'<p>Browse the approved board and rules. Create or join a room to play.</p>'+error+recovery+board+'</section>';
+ if(screen==='intro')return start+'<p><a class="ui-button" href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Create Labyrinth game</a></p><p>Browse the approved board and rules. Create or join a room to play.</p>'+error+recovery+board+'</section>';
  if(screen==='rules')return start+'<section aria-label="325-point Labyrinth rules">'+ruleContent+'</section>'+board+'</section>';
- if(screen==='setup')return start+'<form class="labyrinth-setup">'+previewSetup+'</form>'+board+'</section>';
+ if(screen==='setup')return start+'<p><a class="ui-button" href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Configure Labyrinth opponents</a></p><form class="labyrinth-setup">'+previewSetup+'</form>'+board+'</section>';
  if(screen==='play')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection}):
-  '<p role="status">No verified 420ID Labyrinth session. Create or join a multiplayer room.</p>')+'</section>';
+  '<p role="status">No verified 420ID Labyrinth session. <a href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Create or join a Labyrinth room</a>.</p>')+'</section>';
  if(screen==='table')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection}):
   '<p role="status">A server-authorized Labyrinth session is required to display a private hand.</p>')+'</section>';
  if(screen==='results')return start+error+recovery+outcome+matchControls+(ended?

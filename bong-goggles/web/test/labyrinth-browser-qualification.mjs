@@ -57,9 +57,19 @@ try{
   await board.evaluate(image=>image.decode());
   assert.deepEqual(await board.evaluate(image=>({width:image.naturalWidth,height:image.naturalHeight})),
    {width:1254,height:1254});
+  // The application replaces the route DOM while the peg atlas/configuration
+  // settles. Wait for the live image and its own parent to satisfy the same
+  // geometric invariant, rather than sampling a detached element.
+  await page.waitForFunction(()=>{
+   const image=document.querySelector('.lab-board-art img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
+   if(!image?.isConnected||!image.complete||image.naturalWidth!==1254)return false;
+   const width=image.getBoundingClientRect().width;
+   const container=image.closest('.lab-board-art').getBoundingClientRect().width;
+   return width>0&&Math.abs(width-container)<2;
+  },null,{timeout:10000});
   const metrics=await board.evaluate(image=>({
    width:image.getBoundingClientRect().width,
-   container:document.querySelector('.lab-board-art').getBoundingClientRect().width,
+   container:image.closest('.lab-board-art').getBoundingClientRect().width,
    viewport:window.innerWidth,
    document:document.documentElement.scrollWidth
   }));

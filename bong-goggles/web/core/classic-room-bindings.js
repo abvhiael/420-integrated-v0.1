@@ -2,15 +2,16 @@ import {bindCribbageRoomStart as b} from './classic-cribbage-multiplayer.js';
 import {bindLabyrinthRoomStart} from './labyrinth-room-start.js';
 // Account classic-room form wiring; controller owns validation and server state.
 import {ROOM_LIMITS} from './classic-rooms.js';
-export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRefresh,onRouteChange,history,isCurrentRoom}){
+export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRefresh,onRouteChange,history,isCurrentRoom,roomGameId}){
  if(!isSurface||!classicRoomsController?.client.enabled)return;
  root.querySelector('[data-classic-room-refresh]')?.addEventListener('click',()=>void onRefresh());
  b(root,classicRoomsController,{history,onRouteChange,onRefresh});
  bindLabyrinthRoomStart(root,classicRoomsController,{history,onRouteChange,onRefresh,isCurrentRoom});
  const create=root.querySelector('[data-classic-room-create]');
  if(create){
+  const fixedGame=roomGameId==='labyrinth-cribbage'?'labyrinth-cribbage':null;
   const syncSeats=()=>{
-   const game=create.elements.namedItem('gameId')?.value,range=ROOM_LIMITS[game];
+   const game=fixedGame??create.elements.namedItem('gameId')?.value,range=ROOM_LIMITS[game];
    const select=create.elements.namedItem('seatCount');
    if(!select||!range)return;
    for(const option of select.options){
@@ -26,13 +27,14 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
   create.elements.namedItem('seatCount')?.addEventListener('change',syncSeats);syncSeats();
   create.addEventListener('submit',async event=>{
    event.preventDefault();const data=new FormData(create);
+   const gameId=fixedGame??data.get('gameId');
    try{
     const next=await classicRoomsController.act('create',{
-     gameId:data.get('gameId'),visibility:data.get('visibility'),
+     gameId,visibility:data.get('visibility'),
      seatCount:Number(data.get('seatCount')),
-     format:data.get('gameId')==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):''
+     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):''
     });
-    if(next.status==='ready'&&next.selected?.id){
+    if(next.status==='ready'&&next.selected?.id&&next.selected.gameId===gameId){
      history.pushState({},'','/games/rooms/'+next.selected.id);
      onRouteChange();
     }

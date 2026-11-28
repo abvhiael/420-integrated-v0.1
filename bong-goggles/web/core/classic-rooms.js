@@ -182,9 +182,11 @@ if(!returned||!id(returned.id)||returned.id!==current.selected.id)throw Error('U
 this.mutating=false;return this.refresh(null);
 }
 const view=normalizedRoom(returned,true);
-if(!view)throw Error('Unverified room update');
+if(!view||view.gameId!==(action==='create'?body.gameId:current.selected.gameId))throw Error('Unverified room game identity');
 if(action!=='create'&&view.gameId==='scrabble'&&view.id===current.selected?.id&&view.revision>=current.selected.revision)return this.emit({...current,selected:view,notice:'Room update confirmed.'});
-this.mutating=false;return this.refresh(view.id);
+this.mutating=false;const refreshed=await this.refresh(view.id);
+if(refreshed.status==='ready'&&refreshed.selected?.gameId!==view.gameId)throw Error('Room game identity changed');
+return refreshed;
 }catch(error){
 if(gen===this.generation)this.emit(submitted?{status:'error',notice:failure||'Room action not confirmed; check Multiplayer Rooms before retrying.'}:
 {...current,notice:'Invalid room request. No action was submitted.'});
@@ -246,7 +248,7 @@ const chessLink=chessEnabled&&r.gameId==='chess'&&r.seats.some(s=>s.controller==
 const chessStart=chessEnabled&&r.gameId==='chess'&&isHost&&r.status==='ready'?'<form data-chess-room-start><label>Clock <select name="clockProfile">'+['untimed','1+0','2+1','3+0','3+2','5+0','5+3','10+0','15+10','30+0','30+30','60+0'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button type="submit">Start Chess</button></form>':'';
 const saladStart=saladEnabled&&r.gameId==='scrabble'&&isHost&&r.status==='ready'?'<form data-salad-room-start><button type="submit">Start Word Salad</button></form>':'';
 const saladLink=saladEnabled&&r.gameId==='scrabble'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='scrabble'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/scrabble/play?session='+esc(live.session.id)+'" data-route="classic-game">Resume Word Salad</a>':'';
-return '<section class="classic-room__detail"><p><a href="'+(r.gameId==='cribbage'?'/games/cribbage/history':'/games/rooms')+'" data-route="'+(r.gameId==='cribbage'?'classic-game':'classic-rooms')+'">← '+(r.gameId==='cribbage'?'Cribbage · My Games':'All rooms')+'</a></p>'+
+return '<section class="classic-room__detail"><p><a href="'+(r.gameId==='labyrinth-cribbage'?'/games/labyrinth-cribbage/history':r.gameId==='cribbage'?'/games/cribbage/history':'/games/rooms')+'" data-route="'+(['cribbage','labyrinth-cribbage'].includes(r.gameId)?'classic-game':'classic-rooms')+'">← '+(r.gameId==='labyrinth-cribbage'?'Labyrinth Cribbage · My Games':r.gameId==='cribbage'?'Cribbage · My Games':'All rooms')+'</a></p>'+
 '<h2>'+esc(title(r.gameId))+' · '+esc(r.visibility)+' room</h2>'+
 '<p>'+r.seatCount+' seats · '+esc(r.status)+' · revision '+r.revision+
  (r.gameId==='labyrinth-cribbage'?' · '+esc(r.variantId==='labyrinth-4p-individual'?'Individual scores':r.variantId==='labyrinth-4p-partners'?'Opposite-seat partnerships (default)':'Individual scores'):'')+'</p>'+
@@ -259,8 +261,9 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
  cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+roomLive+invites+
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
-export function renderClassicRooms(state,{enabled=false,roomId=null,live=null,chessEnabled=false,saladEnabled=false}={}){
-const start='<section class="classic-room" aria-label="420ID multiplayer rooms"><p><a href="/games/cribbage/history" data-route="classic-game">← Cribbage · My Games</a> · <a href="/games" data-route="games">Games catalogue</a></p>'+
+export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false}={}){
+const labyrinth=roomGameId==='labyrinth-cribbage'||state?.selected?.gameId==='labyrinth-cribbage'&&roomId===state.selected.id;
+const start='<section class="classic-room" aria-label="420ID multiplayer rooms"><p><a href="'+(labyrinth?'/games/labyrinth-cribbage/history':'/games/cribbage/history')+'" data-route="classic-game">← '+(labyrinth?'Labyrinth Cribbage':'Cribbage')+' · My Games</a> · <a href="/games" data-route="games">Games catalogue</a></p>'+
 '<h2>Multiplayer rooms</h2><p>Persistent off-chain rooms for 420ID friends and public groups. No wallet, wagers or token rewards. Lobby seats do not start gameplay.</p>';
 if(!enabled)return start+note('Multiplayer rooms are not activated for this deployment.')+'</section>';
 if(!state||state.status==='loading')return start+note('Checking your 420ID session and room access…')+'</section>';
@@ -278,13 +281,13 @@ return heading+note('Connection lost or room access changed. Checking 420ID and 
 return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled)+'</section>';
 }
 const creation='<section class="classic-room__create"><h3>Create a private or public room</h3>'+
-'<form data-classic-room-create><label>Game<select name="gameId">'+games+'</select></label>'+
+'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':games)+'</select></label>'+
 '<label>Visibility<select name="visibility"><option value="private">Private — invited friends only</option><option value="public">Public — visible to other members</option></select></label>'+
 '<label>Number of players<select name="seatCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
 '<button type="submit">Create room</button></form></section>';
 return heading+creation+'<section><h3>Available rooms and invitations</h3>'+
-(state.rooms.length?'<ul class="classic-room__list">'+state.rooms.map(roomSummary).join('')+'</ul>':
+((labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
 note('No visible rooms yet. Create a room to invite mutual friends or let others join publicly.'))+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section></section>';
 }

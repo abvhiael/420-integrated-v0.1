@@ -11,11 +11,11 @@ export async function findLabyrinthRoomMatch(client,room,viewer){
  if(matches.length!==1)return {status:200,session:null};
  const me=await client.request('/v1/me');
  if(me.status!==200||me.data?.walletRequired!==false||me.data?.profile?.subject!==viewer)return {status:me.status,session:null};
- return {status:200,session:{id:matches[0].id,roomId:room.id}};
+ return {status:200,session:{id:matches[0].id,roomId:room.id,gameId:room.gameId}};
 }
 export function labyrinthRoomEntry(room,session,live,viewer){
  if(!participant(room,viewer))return '';
- const candidate=session?.roomId===room.id?session:live?.status==='connected'&&live.session?.roomId===room.id&&live.session?.gameId===room.gameId?live.session:null;
+ const candidate=session?.roomId===room.id&&session.gameId===room.gameId?session:live?.status==='connected'&&live.session?.roomId===room.id&&live.session?.gameId===room.gameId?live.session:null;
  const verified=candidate&&ID.test(candidate.id);
  return '<p><a class="ui-button" data-route="classic-game" href="'+(verified?'/games/labyrinth-cribbage/play?session='+esc(candidate.id):'/games/labyrinth-cribbage/history')+'">'+(verified?'Resume your private Labyrinth table':'Find this game in My Games')+'</a></p>';
 }

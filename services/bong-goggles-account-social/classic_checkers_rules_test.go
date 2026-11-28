@@ -33,8 +33,9 @@ func TestCheckersStandardInitialAndReplay(t *testing.T){
   want:="";if ckDark(i){if i<24{want="b"}else if i>=40{want="r"}}
   if p!=want{t.Fatalf("square %d: %q",i,p)}
  }
- moves,e:=a.LegalActions(raw,0);if e!=nil||len(moves)!=14{t.Fatal("initial seven moves plus offers",len(moves),e)}
- if _,e=a.LegalActions(raw,1);e==nil{t.Fatal("wrong seat allowed")}
+ moves,e:=a.LegalActions(raw,0);if e!=nil||len(moves)!=15{t.Fatal("initial seven moves plus offers and resignation",len(moves),e)}
+ if nonturn,e:=a.LegalActions(raw,1);e!=nil||len(nonturn)!=1||string(nonturn[0])!=`{"type":"resign"}`{t.Fatal("wrong seat allowed board action",nonturn,e)}
+ if _,_,_,_,e=a.Apply(raw,1,json.RawMessage(`{"type":"move","from":40,"to":33}`));e==nil{t.Fatal("wrong seat board move accepted")}
  trace:=[]RuleTrace{}
  for i:=0;i<150;i++{
   f,e=a.decode(raw);if e!=nil{t.Fatal(e)};if f.Terminal{break}

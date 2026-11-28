@@ -256,6 +256,16 @@ try{
  await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  const liveBoard=page.locator('main .labyrinth-game img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
  await liveBoard.waitFor({timeout:30000});
+ await page.waitForFunction(()=>{
+  const img=document.querySelector('main .lab-table .lab-board-art img');
+  if(!img?.isConnected||!img.complete||!img.naturalWidth)return false;
+  const {width,height}=img.getBoundingClientRect();
+  return width>=1000&&Math.abs(width-height)<2&&width<=innerWidth;
+ },{},{timeout:10000}).catch(async error=>{
+  console.error('Expanded board layout diagnostics',await liveBoard.evaluate(img=>{
+   const sizes=[];for(let el=img;el;el=el.parentElement){const css=getComputedStyle(el);sizes.push({tag:el.tagName,className:el.className,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,grid:css.gridTemplateColumns,maxWidth:css.maxWidth});}return sizes;
+  }));throw error;
+ });
  const boardSize=await liveBoard.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height,viewport:innerWidth}));
  assert.ok(boardSize.width>=1000&&Math.abs(boardSize.width-boardSize.height)<2,'desktop play board must fill the expanded square');
  assert.ok(boardSize.width<=boardSize.viewport,'expanded board must fit viewport');

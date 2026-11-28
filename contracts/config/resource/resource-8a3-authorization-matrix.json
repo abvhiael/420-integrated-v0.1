@@ -397,12 +397,12 @@
         "delegatedAuthority": "Exact active grant for caller",
         "component": "ResourceIds420.COMPONENT_RESOURCE",
         "action": "ResourceIds420.ACTION_PUBLISH_OFFER",
-        "scope": "scopeNode(stored providerId,nodeId); immutable offerId/node/service",
+        "scope": "scopeNode(stored providerId,nodeId); canonical immutable offerId/provider/node/service/economic terms",
         "service": "All canonical service classes",
         "economicLimits": "Max units <= active service policy; uint128 unit price",
         "governanceEmergency": "No direct governance override",
-        "lifecycle": "Active node/provider/service; unique ID; nonzero terms/units; future expiry or zero",
-        "openFinding": "A6: caller-selected offer ID; delegated amount currently zero"
+        "lifecycle": "Active node/provider/service; exact canonical ID; unique immutable terms; nonzero terms/units; future expiry or zero",
+        "openFinding": "Delegated publication amount zero (non-value-transfer operation); exposure separately reserved on consumption"
       }
     ],
     "ResourceSessionRegistry420": [

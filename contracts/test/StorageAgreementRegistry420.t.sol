@@ -69,7 +69,6 @@ contract StorageAgreementRegistry420Test {
 
         e.providerId = e.providers.canonicalProviderId(ALICE, 1);
         e.nodeId = e.nodes.canonicalNodeId(e.providerId, ResourceIds420.SERVICE_STORE, ALICE, keccak256("endpoint"), keccak256("capacity"));
-        e.offerId = keccak256("store-offer");
         e.schemeId = keccak256("proof-scheme");
 
         vm.prank(ALICE); e.providers.registerProvider(e.providerId, ALICE, keccak256("provider-meta"), keccak256("stake"));ResourceCollateralFixture420.fund(e.providers,e.providerId,ALICE);
@@ -78,6 +77,7 @@ contract StorageAgreementRegistry420Test {
         vm.prank(ALICE); e.nodes.setState(e.nodeId, ResourceNodeRegistry420.State.ACTIVE);
         vm.prank(ALICE); e.capacity.configureCapacity(e.nodeId, 100_000_000, keccak256("capacity-v1"));
         e.policy.setPolicy(ResourceIds420.SERVICE_STORE, keccak256("store-terms"), 30 days, type(uint128).max, true);
+        e.offerId = e.offers.canonicalOfferId(e.nodeId, 42, type(uint128).max, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         vm.prank(ALICE); e.offers.publishOffer(e.offerId, e.nodeId, 42, type(uint128).max, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
 
         e.caps.set(GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId), true);
@@ -217,7 +217,7 @@ contract StorageAgreementRegistry420Test {
             vm.prank(ALICE);
             e.nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
             e.policy.setPolicy(services[i],keccak256("A5.3 policy"),30 days,type(uint128).max,true);
-            bytes32 offer = keccak256(abi.encode("A5.3 agreement offer",i));
+            bytes32 offer = e.offers.canonicalOfferId(node,42,type(uint128).max,keccak256("offer terms"),uint64(block.timestamp+30 days));
             vm.prank(ALICE);
             e.offers.publishOffer(offer,node,42,type(uint128).max,keccak256("offer terms"),uint64(block.timestamp+30 days));
             require(e.offers.isEffective(offer),"non-store offer not effective");

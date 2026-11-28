@@ -11,7 +11,7 @@ import (
 // completed half-turns without a capture or movement of an uncrowned man.
 // The latter two conditions are evaluated only at completed turn boundaries.
 const checkersQuietLimit = 80
-const checkersSpec = "english-draughts@1.0.0;black-seat-0-first-top;red-seat-1-bottom;forward-men;short-kings;mandatory-capture;same-piece-continuation;free-capture-choice;crowning-ends-turn;immobility-loss;mutual-draw-offer-on-final-step;threefold;80-king-quiet-halfturns"
+const checkersSpec = "english-draughts@1.1.0;black-seat-0-first-top;red-seat-1-bottom;forward-men;short-kings;mandatory-capture;same-piece-continuation;free-capture-choice;crowning-ends-turn;immobility-loss;resignation-either-seat;mutual-draw-offer-on-final-step;threefold;80-king-quiet-halfturns"
 
 type checkersRules struct{}
 type checkersData struct {
@@ -108,7 +108,7 @@ func ckLegal(d checkersData,seat int)[]checkersMove{
   // Offer is attached to a completed move, rather than consuming a turn.
   for _,m:=range moves{if m.Type=="move"&&ckEndsTurn(d,seat,m){m.Type="move-offer-draw";moves=append(moves,m)}}
  }
- return moves
+ return append(moves,checkersMove{Type:"resign"})
 }
 func (checkersRules) Legal(f RuleFrame,seat int,b *RuleBudget)([]json.RawMessage,error){
  if e:=b.Charge(128);e!=nil{return nil,e}
@@ -131,13 +131,15 @@ func ckFinish(f *RuleFrame,d *checkersData,winner *int,reason string){
 func ckRepetitions(history []string,key string)int{n:=0;for _,x:=range history{if x==key{n++}};return n}
 func (checkersRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *RuleBudget)(RuleFrame,error){
  if e:=b.Charge(256);e!=nil{return f,e}
- if f.Terminal||f.Turn!=seat||seat<0||seat>1{return f,ErrForbidden}
+ if f.Terminal||seat<0||seat>1{return f,ErrForbidden}
  d,e:=ckDecode(f);if e!=nil{return f,e}
  var m checkersMove
  if !strictRuleJSON(raw,&m){return f,ErrInvalid}
  var fields map[string]json.RawMessage
  if json.Unmarshal(raw,&fields)!=nil{return f,ErrInvalid}
- if m.Type=="accept-draw"{if len(fields)!=1{return f,ErrInvalid}}else if len(fields)!=3||m.From==nil||m.To==nil{return f,ErrInvalid}
+ if m.Type=="accept-draw"||m.Type=="resign"{if len(fields)!=1{return f,ErrInvalid}}else if len(fields)!=3||m.From==nil||m.To==nil{return f,ErrInvalid}
+ if m.Type=="resign"{d.Revision++;winner:=1-seat;ckFinish(&f,&d,&winner,"resignation");return ckEncode(f,d)}
+ if f.Turn!=seat{return f,ErrForbidden}
  allowed:=false
  for _,legal:=range ckLegal(d,seat){if ckEqual(m,legal){allowed=true;break}}
  if !allowed{return f,ErrInvalid}
@@ -187,6 +189,8 @@ func (checkersRules) Validate(f RuleFrame)error{
  if f.Terminal{
   if f.Phase!="finished"||f.Turn!=-1||d.Continuation!=-1||d.DrawOffer!=-1{return ErrInvalid}
   switch d.Reason{
+  case "resignation":
+   if f.Winner==nil||*f.Winner<0||*f.Winner>1||f.Scores[*f.Winner]!=1||f.Scores[1-*f.Winner]!=0||counts[0]==0||counts[1]==0{return ErrInvalid}
   case "no-legal-moves":
    if f.Winner==nil||*f.Winner<0||*f.Winner>1||len(ckBoardMoves(d,1-*f.Winner))!=0||counts[*f.Winner]==0||f.Scores[*f.Winner]!=1||f.Scores[1-*f.Winner]!=0{return ErrInvalid}
   case "agreement","threefold","quiet-limit":
@@ -218,3 +222,11 @@ func (checkersRules) View(f RuleFrame,seat int)(json.RawMessage,error){
  return raw,nil
 }
 var _ RuleModule=checkersRules{}
+
+// Non-turn commands are restricted to resignation; the adapter independently
+// checks exact canonical action membership before invoking Step.
+func (checkersRules) NonTurnLegal(f RuleFrame,seat int,b *RuleBudget)([]json.RawMessage,error){
+ if e:=b.Charge(1);e!=nil{return nil,e}
+ if f.Terminal||seat<0||seat>1||seat==f.Turn{return nil,ErrForbidden}
+ return []json.RawMessage{json.RawMessage(`{"type":"resign"}`)},nil
+}

@@ -1,0 +1,58 @@
+name: Retain qualification evidence once
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Implementation PR number
+        required: true
+        type: string
+      qualified_sha:
+        description: Exact successful implementation HEAD (40 hex characters)
+        required: true
+        type: string
+      expected_workflows:
+        description: Complete required numeric workflow IDs, comma-separated
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: permanent-qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retain original evidence off implementation branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          QUALIFIED_SHA: ${{ inputs.qualified_sha }}
+          EXPECTED_WORKFLOWS: ${{ inputs.expected_workflows }}
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/qualification-evidence
+          archive="$RUNNER_TEMP/qualification-archive"
+          git worktree add --detach "$archive" FETCH_HEAD
+          python3 scripts/retain_qualification_evidence.py "$GITHUB_REPOSITORY" "$PR" "$QUALIFIED_SHA" "$EXPECTED_WORKFLOWS" "$archive"
+          cd "$archive"
+          (cd "qualification/$QUALIFIED_SHA"; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "qualification/$QUALIFIED_SHA"
+          git commit -m "Retain original qualification evidence for $QUALIFIED_SHA"
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git worktree add --detach "$RUNNER_TEMP/qualification-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/qualification-readback/qualification/$QUALIFIED_SHA"; sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$commit" "$QUALIFIED_SHA" >> "$GITHUB_STEP_SUMMARY"

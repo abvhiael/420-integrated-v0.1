@@ -880,8 +880,18 @@ contract ResourceGenesis420Test {
             e.caps.revokeGrant(grant);
         }
         bytes32 sibling = _a53Node(e,provider,ResourceIds420.SERVICE_STORE,99);
-        _a52Grant(e,provider,ids[1],ResourceIds420.ACTION_PUBLISH_OFFER,DELEGATE);
+        // Revocation does not permit reusing a historical grant identifier.
+        bytes32 siblingGrant = keccak256(abi.encode("A5.3 sibling isolation",provider,ids[1],DELEGATE));
+        e.caps.createGrant(siblingGrant,DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_PUBLISH_OFFER,e.auth.scopeNode(provider,ids[1]),0,0,0,0,0);
+        require(e.auth.isNodeAuthorized(DELEGATE,provider,ids[1],ResourceIds420.ACTION_PUBLISH_OFFER),"fresh source grant inactive");
+        require(!e.auth.isNodeAuthorized(DELEGATE,provider,sibling,ResourceIds420.ACTION_PUBLISH_OFFER),"sibling scope leaked");
         _denyCollateralIdentity(DELEGATE,address(e.offers),abi.encodeCall(e.offers.publishOffer,(keccak256("sibling denied"),sibling,uint128(2),uint128(10),keccak256("terms"),uint64(block.timestamp+100))),ResourceOfferRegistry420.Unauthorized.selector);
+        bytes32 siblingControlOffer = keccak256("A5.3 sibling positive control");
+        vm.prank(DELEGATE);
+        e.offers.publishOffer(siblingControlOffer,ids[1],2,10,keccak256("terms"),uint64(block.timestamp+100));
+        require(e.offers.isEffective(siblingControlOffer),"fresh grant positive control denied");
+        e.caps.revokeGrant(siblingGrant);
+        require(!e.auth.isNodeAuthorized(DELEGATE,provider,ids[1],ResourceIds420.ACTION_PUBLISH_OFFER),"revoked sibling control grant active");
     }
 
     function testA53StorageCapacityRejectsEveryNonStoreEvenWithGrant() public {

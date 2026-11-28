@@ -255,7 +255,11 @@ try{
  await page.getByRole('button',{name:'Start Labyrinth Cribbage',exact:true}).click({timeout:30000});
  await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  const liveBoard=page.locator('main .labyrinth-game img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
- await liveBoard.waitFor({timeout:30000});await page.getByText('Send 3 cards to crib',{exact:true}).waitFor({timeout:30000});
+ await liveBoard.waitFor({timeout:30000});
+ const boardSize=await liveBoard.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height,viewport:innerWidth}));
+ assert.ok(boardSize.width>=1000&&Math.abs(boardSize.width-boardSize.height)<2,'desktop play board must fill the expanded square');
+ assert.ok(boardSize.width<=boardSize.viewport,'expanded board must fit viewport');
+ await page.getByText('Send 3 cards to crib',{exact:true}).waitFor({timeout:30000});
  assert.equal(await page.locator('.cribbage-app').count(),0);
  assert.equal(creates,1);assert.equal(starts,1);
  await page.goto(origin+'/games/rooms/'+roomId,{waitUntil:'domcontentloaded'});

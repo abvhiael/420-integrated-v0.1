@@ -146,3 +146,17 @@ func TestCheckersAdversarialMalformedState(t *testing.T){
   `{"type":"move","from":17,"to":24} {}`,`{"type":"promote","from":17,"to":24}`,
  }{if _,_,_,_,e=a.Apply(raw,0,json.RawMessage(action));e==nil{t.Fatal("malformed action accepted",action)}}
 }
+
+func FuzzCheckersStateBoundary(f *testing.F){
+ a,e:=NewCheckersRulesAdapter();if e!=nil{f.Fatal(e)}
+ initial,e:=a.initial([32]byte{},2);if e!=nil{f.Fatal(e)}
+ f.Add([]byte(initial));f.Add([]byte("{}"));f.Add([]byte("null"))
+ f.Fuzz(func(t *testing.T,raw []byte){
+  frame,e:=a.decode(raw);if e!=nil{return}
+  encoded,e:=a.encode(frame);if e!=nil{t.Fatal("accepted state cannot serialize",e)}
+  again,e:=a.decode(encoded);if e!=nil{t.Fatal(e)}
+  d,_:=ckDecode(frame);d2,_:=ckDecode(again)
+  if d.Board!=d2.Board||d.Revision!=d2.Revision||frame.Turn!=again.Turn{t.Fatal("serialization drift")}
+  if !frame.Terminal{ckCompareOracle(t,d,frame.Turn)}
+ })
+}

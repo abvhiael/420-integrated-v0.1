@@ -221,15 +221,18 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  beforeState:=append(json.RawMessage(nil),rec.State...)
  chess:=isClassicChess(rule)
  salad:=rec.GameID=="scrabble"
+ checkers:=false
+ if versioned&&rec.GameID=="checkers"{_,checkers=replayAdapter.module.(checkersRules)}
  if salad&&kind=="cancel"&&rec.Sequence!=1{return empty,ErrConflict}
- if chess&&kind=="cancel"{return empty,ErrConflict}
+ if (chess||checkers)&&kind=="cancel"{return empty,ErrConflict}
  ruleAction:=action.Move
  if chess&&kind=="resign"{ruleAction=chessAction("resign","")}
- if salad&&kind=="resign"{ruleAction=json.RawMessage(`{"type":"resign"}`)}
+ if (salad||checkers)&&kind=="resign"{ruleAction=json.RawMessage(`{"type":"resign"}`)}
  if salad&&kind=="move"{var m saladMove;if !strictRuleJSON(ruleAction,&m)||m.Type=="timeout"||m.Type=="resign"{return empty,ErrInvalid}}
- if kind=="move"||(chess||salad)&&kind=="resign"{
+ if checkers&&kind=="move"{var m checkersMove;if !strictRuleJSON(ruleAction,&m)||m.Type=="resign"{return empty,ErrInvalid}}
+ if kind=="move"||(chess||salad||checkers)&&kind=="resign"{
   if rec.TurnSeat==nil{return empty,ErrUnavailable}
-  if *rec.TurnSeat!=seat&&!(chess&&chessNonTurnAction(ruleAction))&&!(salad&&kind=="resign"){return empty,ErrForbidden}
+  if *rec.TurnSeat!=seat&&!(chess&&chessNonTurnAction(ruleAction))&&!((salad||checkers)&&kind=="resign"){return empty,ErrForbidden}
   var state json.RawMessage
   var turn int
   var finished bool

@@ -193,6 +193,90 @@ try{
  });
  assert.deepEqual(sessionJourney,{actions:1,revision:2,oldCardsHidden:true});
  await authenticated.close();
+
+ // Full application journey through real route handlers and DOM bindings.
+ // The HTTP fixture supplies authoritative wire responses; no controller or
+ // history methods are called directly by this test.
+ const journey=await browser.newContext({viewport:{width:1366,height:850}});
+ const page=await journey.newPage();
+ const actor='30000000-3333-4333-8333-333333333333',roomId='20000000-2222-4222-8222-222222222222',match='10000000-1111-4111-8111-111111111111';
+ const other='40000000-4444-4444-8444-444444444444';
+ const hash='9eed3af244d95dd1757b2ce82c1f66d85581a9b0656e0f36eba825cf8ddbc791';
+ let room=null,started=false,creates=0,starts=0;
+ const envelope={onChain:false,wager:false,rewards:false};
+ const summary={id:match,roomId,gameId:'labyrinth-cribbage',seatCount:2,status:'active',rulesVersion:'v2.0',rulesHash:hash,sequence:2,turnSeat:0,deadline:null,winnerSeat:null,updatedAt:'2026-11-28T18:00:00Z'};
+ const snapshot={...envelope,session:{...summary,viewerSeat:0,privateView:{gameId:'labyrinth-cribbage',variant:'labyrinth-2p',round:1,phase:'discard',dealer:1,turn:0,seat:0,scores:[0,0],hand:[0,1,2,3,4,5,6,7,8],cardCounts:[9,6],cribCount:3,discarded:[false,true],starter:-1,pegCount:0,pegPile:[],pegged:[[],[]],saidGo:[false,false],lastShow:[],lastAwards:[],losers:[],winner:null}}};
+ await page.route('**/runtime-config.json',async route=>{
+  const config=JSON.parse(await readFile(resolve(root,'runtime-config.example.json'),'utf8'));
+  config.appOrigin=origin;config.environment='staging';
+  config.features={...config.features,accountSocial:true,accountGames:true,classicRooms:true,classicCommunications:false};
+  await route.fulfill({json:config});
+ });
+ await page.route('**/social-api/**',async route=>{
+  const request=route.request(),path=new URL(request.url()).pathname.replace(/^\/social-api/,'');
+  const reply=(json,status=200)=>route.fulfill({status,json});
+  const body=request.method()==='POST'?request.postDataJSON():null;
+  const roomEnvelope={...envelope,playable:false};
+  if(path==='/v1/me')return reply({walletRequired:false,profile:{subject:actor,displayName:'Labyrinth fixture'}});
+  if(path==='/v1/classic-rooms/friends')return reply({...envelope,friends:[]});
+  if(path==='/v1/classic-rooms'&&body){
+   creates++;assert.equal(body.gameId,'labyrinth-cribbage');assert.equal(body.seatCount,2);
+   room={id:roomId,host:actor,gameId:'labyrinth-cribbage',visibility:'private',seatCount:2,status:'open',revision:1,variantId:'labyrinth-2p',seats:[{index:0,team:0,controller:'human',subject:actor},{index:1,team:1,controller:'empty'}],invites:[]};
+   return reply({...roomEnvelope,room},201);
+  }
+  if(path==='/v1/classic-rooms')return reply({...roomEnvelope,rooms:room?[room]:[]});
+  if(path==='/v1/classic-rooms/'+roomId+'/change'){
+   assert.equal(body.action,'bot');assert.equal(body.seat,1);
+   room={...room,status:'ready',revision:2,seats:[room.seats[0],{index:1,team:1,controller:'bot',difficulty:'medium'}]};
+   return reply({...roomEnvelope,room});
+  }
+  if(path==='/v1/classic-rooms/'+roomId)return reply({...roomEnvelope,room});
+  if(path==='/v1/classic-sessions'&&body){
+   starts++;assert.equal(body.roomId,roomId);assert.equal(room.gameId,'labyrinth-cribbage');
+   started=true;room={...room,status:'in_game',revision:3};return reply(snapshot,201);
+  }
+  if(path==='/v1/classic-sessions')return reply({...envelope,sessions:[{...summary,id:other,gameId:'cribbage'},...(started?[summary]:[])]});
+  if(path==='/v1/classic-sessions/'+match)return reply(snapshot);
+  return reply({error:'not_fixture_endpoint'},404);
+ });
+ await page.goto(origin+'/games',{waitUntil:'domcontentloaded'});
+ await page.locator('main a[href="/games/labyrinth-cribbage"]').first().click({timeout:30000});
+ await page.getByRole('link',{name:'Play in a room',exact:true}).click();
+ await page.waitForURL('**/games/rooms/labyrinth-cribbage');
+ const game=page.locator('form[data-classic-room-create] select[name=gameId]');
+ await game.waitFor({timeout:30000});
+ assert.equal(await game.inputValue(),'labyrinth-cribbage');
+ assert.deepEqual(await game.locator('option').evaluateAll(options=>options.map(o=>o.value)),['labyrinth-cribbage']);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await game.waitFor({timeout:30000});assert.equal(await game.inputValue(),'labyrinth-cribbage');
+ await page.getByRole('button',{name:'Create room',exact:true}).click();
+ await page.waitForURL('**/games/rooms/'+roomId);
+ await page.getByRole('button',{name:'Set computer seat',exact:true}).click({timeout:30000});
+ await page.getByRole('button',{name:'Start Labyrinth Cribbage',exact:true}).click({timeout:30000});
+ await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
+ const liveBoard=page.locator('main .labyrinth-game img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
+ await liveBoard.waitFor({timeout:30000});await page.getByText('Send 3 cards to crib',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await page.locator('.cribbage-app').count(),0);
+ assert.equal(creates,1);assert.equal(starts,1);
+ await page.goto(origin+'/games/rooms/'+roomId,{waitUntil:'domcontentloaded'});
+ await page.getByRole('link',{name:'Resume your private Labyrinth table'}).click({timeout:30000});
+ await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
+ await liveBoard.waitFor({timeout:30000});
+ await page.goto(origin+'/games/labyrinth-cribbage/history',{waitUntil:'domcontentloaded'});
+ const recovery=page.locator('nav[aria-label="My Labyrinth games"] a');
+ await recovery.first().waitFor({timeout:30000});
+ assert.equal(await recovery.count(),1);assert.match(await recovery.first().getAttribute('href'),new RegExp(match+'
+ console.log('BC-2.4 Chromium approved board/mobile + signed-transport fixture move, cold resume, revocation and reconnect PASS');
+}finally{
+ if(browser)await browser.close();
+ await new Promise(resolve=>server.close(resolve));
+}
+));
+ await recovery.first().click();await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
+ await liveBoard.waitFor({timeout:30000});assert.equal(await page.locator('.cribbage-app').count(),0);
+ await journey.close();
+ console.log('Labyrinth catalogue → locked game selection → create → bot → start → original board → room resume → My Games PASS');
+
  console.log('BC-2.4 Chromium approved board/mobile + signed-transport fixture move, cold resume, revocation and reconnect PASS');
 }finally{
  if(browser)await browser.close();

@@ -102,9 +102,7 @@ func TestWordSaladBotExpiredSearchFallback(t *testing.T){
 }
 
 func TestWordSaladBotBlockedBoardPassRound(t *testing.T){
- a,e:=NewWordSaladRulesAdapter([]string{"AT"},nil);if e!=nil{t.Fatal(e)}
- rules:=a.module.(wordSaladRules);rules.passRound=true
- a,e=NewRulesAdapter(rules);if e!=nil{t.Fatal(e)}
+ a,e:=newWordSaladRulesAdapter([]string{"AT"},[]string{"KUSH"},true);if e!=nil{t.Fatal(e)}
  policies,e:=NewWordSaladBotPolicies(a);if e!=nil{t.Fatal(e)}
  p,_,_:=saladVariant("11:classic-salad",2);pack:=saladPack(p)
  rack:=[]saladBotTile{}

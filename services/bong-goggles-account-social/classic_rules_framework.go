@@ -249,7 +249,9 @@ func (a *RulesAdapter)legal(frame RuleFrame,seat int)([]json.RawMessage,error){
  if frame.Terminal||seat<0||seat>=frame.SeatCount{return nil,ErrForbidden}
  nonTurn:=frame.Turn!=seat
  policy,ok:=a.module.(RuleChessNonTurn)
- if nonTurn&&(a.definition.GameID!="chess"||!ok){return nil,ErrForbidden}
+ checkersNonTurn:=false
+ if a.definition.GameID=="checkers"{_,checkersNonTurn=a.module.(checkersRules)}
+ if nonTurn&&(!ok||(a.definition.GameID!="chess"&&!checkersNonTurn)){return nil,ErrForbidden}
  run:=func()([]json.RawMessage,error){
   budget:=NewRuleBudget(100000)
   var legal []json.RawMessage;var e error
@@ -259,7 +261,9 @@ func (a *RulesAdapter)legal(frame RuleFrame,seat int)([]json.RawMessage,error){
   out:=make([]json.RawMessage,0,len(legal));seen:=map[string]bool{}
   for _,item:=range legal{
    b,e:=canonicalRuleAction(item);if e!=nil||seen[string(b)]{return nil,ErrUnavailable}
-   if nonTurn&&!chessNonTurnAction(b){return nil,ErrUnavailable}
+   if nonTurn{
+    if checkersNonTurn{if string(b)!=`{"type":"resign"}`{return nil,ErrUnavailable}}else if !chessNonTurnAction(b){return nil,ErrUnavailable}
+   }
    seen[string(b)]=true;out=append(out,b)
   }
   return out,nil

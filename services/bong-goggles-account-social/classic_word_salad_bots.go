@@ -139,7 +139,10 @@ func (policy saladBotPolicy) ChooseMove(raw json.RawMessage,level string,legal [
  }}
  if b.expired(){return nil,ErrUnavailable}
  if best!=nil{return json.Marshal(saladMove{Type:"place",Tiles:best})}
- if v.BagCount>=p.rack&&len(v.Rack)>0{
+ // Under pass-round rules an exchange resets the pass streak. Once the
+ // board is nonempty, a failed bounded search must pass rather than create
+ // an unbounded exchange loop with another bot on a blocked board.
+ if v.BagCount>=p.rack&&len(v.Rack)>0&&(!policy.lex.rules.passRound||opening){
   // Exchange only owned tiles; preserve blanks and common vowels.
   ids:=[]int{};for _,t:=range v.Rack{if t.Symbol!="?"&&(level=="easy"||t.Value>=3){ids=append(ids,t.ID)}}
   if len(ids)==0{for _,t:=range v.Rack{if t.Symbol!="?"{ids=append(ids,t.ID);break}}}

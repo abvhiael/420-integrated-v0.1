@@ -265,13 +265,7 @@ try{
  await page.goto(origin+'/games/labyrinth-cribbage/history',{waitUntil:'domcontentloaded'});
  const recovery=page.locator('nav[aria-label="My Labyrinth games"] a');
  await recovery.first().waitFor({timeout:30000});
- assert.equal(await recovery.count(),1);assert.match(await recovery.first().getAttribute('href'),new RegExp(match+'
- console.log('BC-2.4 Chromium approved board/mobile + signed-transport fixture move, cold resume, revocation and reconnect PASS');
-}finally{
- if(browser)await browser.close();
- await new Promise(resolve=>server.close(resolve));
-}
-));
+ assert.equal(await recovery.count(),1);assert.equal(await recovery.first().getAttribute('href'),'/games/labyrinth-cribbage/play?session='+match);
  await recovery.first().click();await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  await liveBoard.waitFor({timeout:30000});assert.equal(await page.locator('.cribbage-app').count(),0);
  await journey.close();

@@ -1,5 +1,10 @@
 name: Retain qualification evidence once
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/retain-qualification-evidence.yml'
+      - 'scripts/retain_qualification_evidence.py'
+      - 'scripts/test_retain_qualification_evidence.py'
   workflow_dispatch:
     inputs:
       pr:
@@ -20,8 +25,16 @@ concurrency:
   group: permanent-qualification-evidence
   cancel-in-progress: false
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test_retain_qualification_evidence.py
   retain:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       actions: read

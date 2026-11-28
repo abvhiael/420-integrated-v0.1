@@ -100,3 +100,21 @@ func TestWordSaladBotExpiredSearchFallback(t *testing.T){
  if _,_,_,_,e=a.Apply(raw,f.Turn,move);e!=nil{t.Fatal("fallback must pass canonical rules",e)}
  if _,e=a.ChooseMoveBounded(raw,f.Turn,"hard",saladMaliciousPolicy{move},100000,time.Now().Add(-time.Second));e==nil{t.Fatal("untrusted policy received fallback")}
 }
+
+func TestWordSaladBotBlockedBoardPassRound(t *testing.T){
+ a,e:=NewWordSaladRulesAdapter([]string{"AT"},nil);if e!=nil{t.Fatal(e)}
+ rules:=a.module.(wordSaladRules);rules.passRound=true
+ a,e=NewRulesAdapter(rules);if e!=nil{t.Fatal(e)}
+ policies,e:=NewWordSaladBotPolicies(a);if e!=nil{t.Fatal(e)}
+ p,_,_:=saladVariant("11:classic-salad",2);pack:=saladPack(p)
+ rack:=[]saladBotTile{}
+ for id,index:=range pack{if saladSymbols[index]=="E"{rack=append(rack,saladBotTile{id,"E",saladValues[index]});if len(rack)==p.rack{break}}}
+ if len(rack)!=p.rack{t.Fatal("fixture rack")}
+ v:=saladBotView{Variant:"11:classic-salad",Board:map[int]string{60:"A",61:"T"},Rack:rack,RackCounts:[]int{p.rack,p.rack},BagCount:p.bag-2*p.rack-2,Scores:[]int64{2,0},Turn:0,Forfeit:[]bool{false,false}}
+ raw,_:=json.Marshal(v)
+ for _,level:=range []string{"easy","medium","hard"}{
+  policy,_:=policies.policy(level)
+  move,e:=policy.ChooseMove(raw,level,nil,NewRuleBudget(100000))
+  if e!=nil||string(move)!=`{"type":"pass"}`{t.Fatal("blocked board must pass, not reset pass streak",level,string(move),e)}
+ }
+}

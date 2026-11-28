@@ -74,7 +74,6 @@ contract StorageObjectManifestRegistry420Test {
 
         e.providerId = e.providers.canonicalProviderId(PROVIDER, 1);
         e.nodeId = e.nodes.canonicalNodeId(e.providerId, ResourceIds420.SERVICE_STORE, PROVIDER, keccak256("endpoint"), keccak256("capacity"));
-        e.offerId = keccak256("manifest-store-offer");
         e.schemeId = keccak256("manifest-proof-scheme");
         e.objectId = keccak256("object-1");
         e.manifestHash = keccak256("manifest-v1");
@@ -85,6 +84,7 @@ contract StorageObjectManifestRegistry420Test {
         vm.prank(PROVIDER); e.nodes.setState(e.nodeId, ResourceNodeRegistry420.State.ACTIVE);
         vm.prank(PROVIDER); e.capacity.configureCapacity(e.nodeId, 10_000_000, keccak256("capacity-meta"));
         e.policy.setPolicy(ResourceIds420.SERVICE_STORE, keccak256("terms"), 30 days, type(uint128).max, true);
+        e.offerId = e.offers.canonicalOfferId(e.nodeId, 42, type(uint128).max, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         vm.prank(PROVIDER); e.offers.publishOffer(e.offerId, e.nodeId, 42, type(uint128).max, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         e.caps.set(GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId), true);
         vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, keccak256("proof-spec"), 300);

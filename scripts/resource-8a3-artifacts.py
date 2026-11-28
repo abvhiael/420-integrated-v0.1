@@ -18,6 +18,7 @@ ALLOWED_SOURCE_CHANGES = {
     "contracts/src/resource/ResourceProviderRegistry420.sol",
     "contracts/src/resource/ResourceIds420.sol",
     "contracts/src/resource/ResourceNodeRegistry420.sol",
+    "contracts/src/resource/ResourceOfferRegistry420.sol",
     "contracts/src/resource/ResourceSessionRegistry420.sol",
 }
 def main():
@@ -71,6 +72,12 @@ def main():
                         "NodeRegistrationConsentChanged": ["bytes32","bytes32"]}
             assert not removed and len(added)==3 and {a["name"] for a in added}==set(expected), added
             assert all([x["type"] for x in a["inputs"]]==expected[a["name"]] for a in added)
+        elif name == "ResourceOfferRegistry420":
+            assert not removed and len(added)==1 and added[0]["name"]=="canonicalOfferId", added
+            canonical = added[0]
+            assert canonical["type"]=="function" and canonical["stateMutability"]=="view"
+            assert [x["type"] for x in canonical["inputs"]]==["bytes32","uint128","uint128","bytes32","uint64"]
+            assert [x["type"] for x in canonical["outputs"]]==["bytes32"]
         else:
             assert not removed and not added, (name,"unapproved ABI delta",removed,added)
         oldlayout = historical.normalized_layout(old["storageLayout"])
@@ -82,7 +89,7 @@ def main():
         report.append({"contract":name,"removedABI":removed,"addedABI":added,"storagePreserved":True,
                        "oldRuntime":old["runtimeBytecodeTemplate"],"newRuntime":new["runtimeBytecodeTemplate"]})
     historical.write(out/"comparison.json",{"baseline":BASE,"qualified":head,"contracts":report,
-                      "scopeMigration":"Provider/node/session grants must be regenerated; legacy session selector deliberately rejects."})
+                      "scopeMigration":"Provider/node/session grants must be regenerated; legacy session selector deliberately rejects. Offers require canonical immutable payload identifiers."})
     historical.write(out/"sha256.json",{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest()
                      for f in sorted(out.rglob("*.json"))})
     print("Verified 8A3 compiler comparison for",len(report),"contracts at",head)

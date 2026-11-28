@@ -77,17 +77,28 @@ if(!wallpaperFile||wallpaperFile.size>512*1024||wallpaperFile.size<1024)throw Er
 const checkersBytes=await verifyCheckersArt(root,files.map(f=>normalize(f.path)));
 const checkersModule=files.find(f=>normalize(f.path)==='core/checkers-art.js');
 if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwork module missing or oversized');
+// Independently bound Labyrinth interaction and board layout changes.
+const interactionBaselines={"core/labyrinth-session.js":14068,"core/shared-game-ui.js":11880,"core/labyrinth-cribbage-ui.js":16605,"labyrinth.css":2657};
+const interactionSizes=new Map();let interactionBytes=0;
+for(const [name,baseline] of Object.entries(interactionBaselines)){
+ const actual=files.find(f=>normalize(f.path)===name)?.size;
+ if(!Number.isSafeInteger(actual)||Math.abs(actual-baseline)>2048)throw Error('Labyrinth interaction growth '+name);
+ interactionSizes.set(name,baseline);interactionBytes+=actual-baseline;
+}
+if(interactionBytes>4*1024)throw Error('Labyrinth interaction exceeds 4 KiB');
+const interactionSize=f=>interactionSizes.get(normalize(f.path))??f.size;
 // Independently account for the game-identity routing fix before historical gates.
 const identityBaselines={"core/routes.js":3870,"core/app-shell.js":14317,"core/games-ui.js":11246,"core/labyrinth-cribbage-ui.js":16288,"core/classic-rooms.js":21181,"core/classic-room-bindings.js":2747,"app.js":35634,"core/labyrinth-room-resume.js":2058};
 let labyrinthIdentityBytes=0;
 const identitySizes=new Map();
 for(const [name,baseline] of Object.entries(identityBaselines)){
- const actual=files.find(f=>normalize(f.path)===name)?.size;
+ const file=files.find(f=>normalize(f.path)===name);
+ const actual=file?interactionSize(file):NaN;
  if(!Number.isSafeInteger(actual)||Math.abs(actual-baseline)>2048)throw Error('Labyrinth identity scoped growth '+name);
  labyrinthIdentityBytes+=actual-baseline;identitySizes.set(name,baseline);
 }
 if(labyrinthIdentityBytes>5*1024)throw Error('Labyrinth identity exceeds 5 KiB');
-const historicalSize=f=>identitySizes.get(normalize(f.path))??f.size;
+const historicalSize=f=>identitySizes.get(normalize(f.path))??interactionSize(f);
 // CK-1.2 separately charge new modules and exact growth over CK-1.1.
 const ck12New={'core/checkers-protocol.js':4096,'core/checkers-ui.js':4096,'checkers.css':4096};
 const ck12Baseline={"core/games-ui.js":11076,"core/classics.js":4145,"index.html":1638,"core/runtime-config.js":4168};
@@ -524,7 +535,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&file.size>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&file.size>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

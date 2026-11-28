@@ -1,0 +1,35 @@
+name: CK-2.1 Checkers Standard Rules Qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/**'
+      - 'cmd/bong-goggles-social/**'
+      - 'evidence/checkers-standard-ck-2-1/**'
+      - '.github/workflows/ck-2-1-checkers-rules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkers-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Checkers rules, projection, deterministic replay and release boundary
+        run: go test -race -count=1 -v -run '^TestCheckers' ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+      - name: Fuzz malformed Checkers actions
+        run: go test -run '^$' -fuzz '^FuzzCheckersActionBoundary$' -fuzztime=30s -parallel=2 ./services/bong-goggles-account-social
+      - name: Static analysis and service build
+        run: |
+          go vet ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+          go build -o /tmp/ck21-social ./cmd/bong-goggles-social

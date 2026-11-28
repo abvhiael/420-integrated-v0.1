@@ -1,10 +1,10 @@
 /* BC-2.4: dedicated responsive Labyrinth table without changing original PNG. */
 .labyrinth-game{padding:1rem;max-width:1500px;margin:auto}
 .labyrinth-game header h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0}
-.lab-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.25fr);gap:1.25rem;align-items:start}
-.lab-table-main{display:grid;gap:1rem;min-width:0}
+.lab-table{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.lab-table-main{display:grid;gap:.6rem;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}.lab-table-main>p,.lab-table-main>ol,.lab-table-main>section:last-child{grid-column:1/-1}
 .lab-table-main section{border:1px solid var(--border,#5f6b58);border-radius:14px;padding:1rem}
-.lab-board{margin:0;min-width:0;max-width:100%}
+.lab-board{margin:0 auto;min-width:0;width:100%;max-width:1254px}
 .lab-board-art{position:relative;width:100%;min-width:0;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#352417}
 .lab-board-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;box-sizing:border-box;border:0;padding:0;margin:0}
 /* SVG viewBox matches the immutable 1254-square image, so pegs remain aligned
@@ -27,5 +27,8 @@
 .lab-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.6rem}
 .lab-actions button{min-height:44px;padding:.6rem .8rem}
 .lab-actions button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:900px){.lab-table{grid-template-columns:1fr}.lab-board{max-width:780px;margin:0 auto}}
+@media(max-width:900px){.lab-table{grid-template-columns:1fr}.lab-table-main{grid-template-columns:1fr}.lab-board{max-width:100%;margin:0 auto}}
+.app-layout:has(.lab-table){width:min(1600px,100%);grid-template-columns:minmax(0,1fr)}
+.app-layout:has(.lab-table)>.app-sidebar{display:none}
+.lab-actions button,.lab-cards button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.lab-cards button[aria-pressed="true"]{transform:none}}

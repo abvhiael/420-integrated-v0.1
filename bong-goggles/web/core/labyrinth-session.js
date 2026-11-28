@@ -52,12 +52,12 @@ export function normalizeLabyrinthSession(result,viewer=null){return canonicalSe
 export class LabyrinthSessionController{
  constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){
   this.client=createAccountSocialClient({enabled,fetchImpl});
-  this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;
+  this.onChange=onChange;this.generation=0;this.busy=false;this.reading=false;this.actor=null;
   this.state={status:enabled?'idle':'disabled',session:null,view:null,
     selection:[],recoverable:[],submitting:false,error:null};
  }
  emit(next){this.state=Object.freeze({...this.state,...next});this.onChange(this.state);return this.state;}
- invalidate(){this.generation++;this.busy=false;this.actor=null;return this.emit({status:this.client.enabled?'idle':'disabled',
+ invalidate(){this.generation++;this.busy=false;this.reading=false;this.actor=null;return this.emit({status:this.client.enabled?'idle':'disabled',
   session:null,view:null,selection:[],recoverable:[],submitting:false,error:null});}
  async principal(){
   const me=await this.client.request('/v1/me');
@@ -70,9 +70,9 @@ export class LabyrinthSessionController{
  async open(id,{quiet=false}={}){
   if(!this.client.enabled||!UUID.test(id))return this.emit({status:'unavailable',
    error:'An authenticated 420ID session is required.',session:null,view:null});
-  if(this.busy)return this.state;
+  if(this.busy||this.reading)return this.state;
   const generation=++this.generation,old=this.state.session?.id===id?this.state.session:null;
-  this.busy=true;
+  this.reading=true;
   if(!old&&!quiet)this.emit({status:'loading',session:null,view:null,selection:[]});
   try{
    const principal=await this.principal();
@@ -97,10 +97,10 @@ export class LabyrinthSessionController{
    if(generation===this.generation){this.actor=null;return this.emit({status:'unavailable',session:null,view:null,
     selection:[],error:e.message||'Session unavailable'});}
    return this.state;
-  }finally{if(generation===this.generation)this.busy=false;}
+  }finally{if(generation===this.generation)this.reading=false;}
  }
  select(selection){
-  if(this.state.status!=='ready'||!this.state.view||!Array.isArray(selection)||selection.length>3||
+  if(this.state.submitting||this.state.status!=='ready'||!this.state.view||!Array.isArray(selection)||selection.length>3||
     selection.some(c=>!Number.isSafeInteger(c)||!this.state.view.hand.includes(c))||
     new Set(selection).size!==selection.length)return;
   this.emit({selection:[...selection]});
@@ -112,7 +112,7 @@ export class LabyrinthSessionController{
    throw Error('No legal Labyrinth action for this authenticated seat');
   const requestId=globalThis.crypto?.randomUUID?.();
   if(!UUID.test(requestId??''))throw Error('Secure request ID unavailable');
-  const generation=++this.generation;this.busy=true;
+  const generation=++this.generation;this.reading=false;this.busy=true;
   this.emit({submitting:true,error:null});
   try{
    const response=await this.client.request('/v1/classic-sessions/'+session.id+'/action',{
@@ -131,7 +131,7 @@ export class LabyrinthSessionController{
    const validated=canonicalSession(response);
    if(!validated||validated.session.id!==session.id||
       validated.session.viewerSeat!==session.viewerSeat||
-      validated.session.sequence!==session.sequence+1)
+      validated.session.sequence<session.sequence+1)
     throw Error('Move was not confirmed by canonical game server');
    return this.emit({status:'ready',...validated,selection:[],submitting:false,error:null});
   }catch(e){
@@ -146,7 +146,7 @@ export class LabyrinthSessionController{
      session.status!=='active')throw Error('No authorized active Labyrinth match');
   const requestId=globalThis.crypto?.randomUUID?.();
   if(!UUID.test(requestId??''))throw Error('Secure request ID unavailable');
-  const gen=++this.generation;this.busy=true;this.emit({submitting:true,error:null});
+  const gen=++this.generation;this.reading=false;this.busy=true;this.emit({submitting:true,error:null});
   try{
    const response=await this.client.request('/v1/classic-sessions/'+session.id+'/action',{
     method:'POST',body:{requestId,action,expectedSequence:session.sequence+1}
@@ -203,7 +203,7 @@ export class LabyrinthSessionController{
   }finally{if(gen===this.generation)this.busy=false;}
  }
  async list(){
-  if(!this.client.enabled||this.busy)return this.state;
+  if(!this.client.enabled||this.busy||this.reading)return this.state;
   const generation=++this.generation;this.busy=true;
   try{
    const principal=await this.principal();

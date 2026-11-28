@@ -137,7 +137,7 @@ const previewSetup='<fieldset disabled aria-disabled="true"><legend>Game configu
  '<label>Four-player format <select name="format"><option selected>Partnerships (default)</option><option>Individual free-for-all</option></select></label>'+
  '<label>Computer strength <select name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>'+
  '<button type="button" disabled>Start a verified 325-point match</button></fieldset>';
-export function renderLabyrinthScreen({screen='intro',view=null,session=null,selection=[],recoverable=[],sessionError=null}={}){
+export function renderLabyrinthScreen({screen='intro',view=null,session=null,selection=[],recoverable=[],sessionError=null,submitting=false}={}){
  const v=verifyLabyrinthProjection(view);
  const start='<section class="labyrinth-game" data-labyrinth-screen="'+esc(screen)+'"><header>'+
  '<h2>Labyrinth Cribbage</h2><p>325 points · original wood-slice labyrinth board</p></header>';
@@ -160,26 +160,26 @@ export function renderLabyrinthScreen({screen='intro',view=null,session=null,sel
  if(screen==='intro')return start+'<p><a class="ui-button" href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Create Labyrinth game</a></p><p>Browse the approved board and rules. Create or join a room to play.</p>'+error+recovery+board+'</section>';
  if(screen==='rules')return start+'<section aria-label="325-point Labyrinth rules">'+ruleContent+'</section>'+board+'</section>';
  if(screen==='setup')return start+'<p><a class="ui-button" href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Configure Labyrinth opponents</a></p><form class="labyrinth-setup">'+previewSetup+'</form>'+board+'</section>';
- if(screen==='play')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection}):
+ if(screen==='play')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection,submitting}):
   '<p role="status">No verified 420ID Labyrinth session. <a href="/games/rooms/labyrinth-cribbage" data-route="classic-rooms">Create or join a Labyrinth room</a>.</p>')+'</section>';
- if(screen==='table')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection}):
+ if(screen==='table')return start+error+recovery+outcome+matchControls+(v?renderLabyrinthTable({view:v,selection,submitting}):
   '<p role="status">A server-authorized Labyrinth session is required to display a private hand.</p>')+'</section>';
  if(screen==='results')return start+error+recovery+outcome+matchControls+(ended?
   board:
   '<p>No verified finished Labyrinth match.</p>')+'</section>';
  return start+error+recovery+outcome+matchControls+'<p>Open My Games to reconnect to a verified human match.</p></section>';
 }
-export function renderLabyrinthTable({view,selection=[]}={}){
+export function renderLabyrinthTable({view,selection=[],submitting=false}={}){
  const v=verifyLabyrinthProjection(view);
  if(!v)return '<p role="alert">Private Labyrinth view is unverified.</p>';
  const variant=labyrinthCribbageVariant(v.seatCount,
   v.variant==='labyrinth-4p-individual'?'individual':'partnerships');
  const selected=new Set(selection.filter(card));
- const turn=v.status==='active'&&v.turnSeat===v.viewerSeat;
+ const turn=v.status==='active'&&v.turnSeat===v.viewerSeat&&!submitting;
  const count=variant.discard,canPlay=labyrinthLegalMoves(v);
  const playable=new Set(canPlay.filter(m=>m.type==='play').map(m=>m.card));
  const discards=v.hand.filter(c=>selected.has(c));
- const discard=canPlay.some(m=>m.type==='discard'&&JSON.stringify(m.cards)===JSON.stringify(discards));
+ const discard=!submitting&&canPlay.some(m=>m.type==='discard'&&JSON.stringify(m.cards)===JSON.stringify(discards));
  const cardButtons=v.hand.map(c=>'<button type="button" data-lab-card="'+c+
   '" aria-pressed="'+(selected.has(c)?'true':'false')+'"'+
   (!turn||v.phase==='peg'&&!playable.has(c)?' disabled':'')+'>'+cardFace(c)+'</button>').join('');
@@ -187,21 +187,21 @@ export function renderLabyrinthTable({view,selection=[]}={}){
   (discard?'':' disabled')+'>Send '+count+' card'+(count===1?'':'s')+' to crib</button>':
   v.phase==='peg'?'<button type="button" data-lab-action="play"'+
   (!(turn&&selected.size===1&&playable.has([...selected][0]))?' disabled':'')+'>Play selected card</button>'+
-  (canPlay.some(m=>m.type==='go')?'<button type="button" data-lab-action="go">Say Go</button>':''):
+  (canPlay.some(m=>m.type==='go')?'<button type="button" data-lab-action="go"'+(submitting?' disabled':'')+'>Say Go</button>':''):
   v.phase==='cut'&&turn?'<button type="button" data-lab-action="cut">Cut starter</button>':'';
  const seats=v.cardCounts.map((count,i)=>'<li>'+esc(i===v.viewerSeat?'You':'Player '+(i+1))+
   ' · '+count+' concealed/retained · Team '+(variant.teams[i]+1)+
   (i===v.dealer?' · dealer':'')+'</li>').join('');
  const cards=v.pegPile.map(cardFace).join('');
  return '<div class="lab-table"><div class="lab-table-main">'+
-  '<p role="status">Round '+v.round+' · '+esc(v.phase)+' · '+(v.status!=='active'?'Match '+esc(v.status):turn?'Your turn':'Waiting for seat '+((v.turnSeat??0)+1))+'</p>'+
+  '<p role="status">'+(submitting?'Submitting move… · ':'')+'Round '+v.round+' · '+esc(v.phase)+' · '+(v.status!=='active'?'Match '+esc(v.status):turn?'Your turn':'Waiting for seat '+((v.turnSeat??0)+1))+'</p>'+
   '<ol aria-label="Player seats">'+seats+'</ol>'+
   '<section aria-label="Public pegging count"><h3>Count '+v.pegCount+' / 31</h3><div>'+cards+'</div>'+
   '<p>Starter: '+(v.starter<0?'Face down':cardFace(v.starter))+
   ' · Crib '+v.cribCount+' face-down cards</p></section>'+
   '<section aria-label="Your private hand"><h3>Your hand · '+v.hand.length+' cards</h3>'+
   '<div class="lab-cards">'+cardButtons+'</div><div class="lab-actions">'+action+
-  (selected.size?'<button type="button" data-lab-action="clear">Clear selection</button>':'')+
+  (selected.size&&!submitting?'<button type="button" data-lab-action="clear">Clear selection</button>':'')+
   '</div></section></div>'+renderLabyrinthBoard({scores:v.scores,teams:variant.teams,viewerSeat:v.viewerSeat})+'</div>';
 }
 // A binding is inert without a caller-provided authenticated action transport.

@@ -142,7 +142,7 @@ contract ResourceSessionRegistry420 is I420System {
         bytes32 sessionId,
         uint256 settledAmount420
     ) external {
-        authorization.requireSettlementSessionScope(msg.sender,sessionId,settledAmount420);
+        authorization.requireSettlementSessionScope(msg.sender, sessionId, settledAmount420);
         Session storage s = _get(sessionId);
         if (s.state != State.CLOSED || settledAmount420 > s.maxSpend420) revert InvalidState();
         if (!authorization.isSessionAuthorized(msg.sender, sessionId, ResourceIds420.ACTION_SETTLE, settledAmount420)) {

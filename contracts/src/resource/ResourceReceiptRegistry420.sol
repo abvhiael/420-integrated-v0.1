@@ -84,7 +84,7 @@ contract ResourceReceiptRegistry420 is I420System {
         ResourceOfferRegistry420.Offer memory o = offers.getOffer(s.offerId);
         ResourceNodeRegistry420.Node memory n = nodes.getNode(o.nodeId);
         ResourceAuthorization420 authorization = offers.authorization();
-        authorization.requireNodeSessionScope(msg.sender,n.providerId,o.nodeId,ResourceIds420.ACTION_SUBMIT_RECEIPT);
+        authorization.requireNodeSessionScope(msg.sender, n.providerId, o.nodeId, ResourceIds420.ACTION_SUBMIT_RECEIPT);
         if (
             msg.sender != n.operatorAccount
                 && !authorization.isNodeAuthorized(

@@ -46,6 +46,8 @@ function image(doc,g,src,attrs={}){return el(doc,'image',{x:g.x-g.pieceWidth/2,y
 function piece(doc,g,p,selected=false){return image(doc,g,checkerArtwork(owner(p),p===p.toUpperCase(),selected),{'class':'ck-piece','data-piece':p});}
 export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientation=viewer,onMove=null,preview=false}={}){
  const doc=root.ownerDocument;
+ if(!['red','black'].includes(viewer)||!['red','black'].includes(orientation))throw Error('Invalid Checkers orientation');
+ const reduced=()=>doc.documentElement.dataset.motion==='reduce'||doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let current=null,selected=null,last=null,legal=[],busy=false,disposed=false,generation=0;
  let view=orientation;
  const svg=el(doc,'svg',{viewBox:'0 0 '+BOARD_SIZE.join(' '),class:'ck-board-svg',role:'group','aria-label':'Checkers board'});
@@ -62,7 +64,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
   if(view==='black'){
    for(let i=0;i<8;i++){
     const file=el(doc,'text',{x:checkersBoardGeometry(63-i,view).x,y:1810,class:'ck-coordinate','text-anchor':'middle'});file.textContent='HGFEDCBA'[i];svg.append(file);
-    const rank=el(doc,'text',{x:100,y:checkersBoardGeometry(56-i*8,view).y,class:'ck-coordinate','text-anchor':'middle','dominant-baseline':'middle'});rank.textContent=String(i+1);svg.append(rank);
+    const rank=el(doc,'text',{x:100,y:checkersBoardGeometry(i*8,view).y,class:'ck-coordinate','text-anchor':'middle','dominant-baseline':'middle'});rank.textContent=String(8-i);svg.append(rank);
    }
   }
   const targets=new Set(legal.filter(m=>m.from===selected).map(m=>m.to));
@@ -77,7 +79,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
     const node=piece(doc,g,p,selected===i);node.setAttribute('data-ck-piece-square',i);svg.append(node);
     if(transition?.to===i&&previous){
      const from=checkersBoardGeometry(transition.from,view);
-     if(typeof node.animate==='function'&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){
+     if(typeof node.animate==='function'&&!reduced()){
       node.animate([{transform:'translate('+ (from.x-g.x)+'px,'+(from.y-g.y)+'px)'},{transform:'translate(0px,0px)'}],{duration:240,easing:'ease-out'});
       if(transition.promoted){const crown=el(doc,'text',{x:g.x,y:g.y-g.pieceHeight*.36,class:'ck-promotion','text-anchor':'middle','data-ck-promotion':i});crown.textContent='♛';svg.append(crown);const a=crown.animate([{opacity:0,transform:'translateY(-50px)'},{opacity:1,transform:'translateY(0px)'},{opacity:0}],{duration:650});a.onfinish=()=>crown.remove();}
      }
@@ -87,7 +89,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
    }
   }
   if(transition?.removed!==null&&transition?.removed!==undefined&&previous){
-   const i=transition.removed,p=previous.board[i];if(p&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const i=transition.removed,p=previous.board[i];if(p&&!reduced()){
     const ghost=piece(doc,checkersBoardGeometry(i,view),p);ghost.setAttribute('data-ck-removed',i);svg.append(ghost);
     if(typeof ghost.animate==='function'){const a=ghost.animate([{opacity:1},{opacity:0}],{duration:220});a.onfinish=()=>ghost.remove();}else ghost.remove();
    }
@@ -97,7 +99,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
    const hit=rect(doc,g,{class:'ck-hit','data-ck-square':i,role:'button',tabindex:0,'aria-label':SQUARES[i].id+(p?' '+colorName(p):' empty')+(forced.has(i)?', mandatory capture':'')+(targets.has(i)?', legal destination':''),'aria-pressed':selected===i,'aria-disabled':busy||(!sources.has(i)&&!targets.has(i))});
    hit.addEventListener('click',()=>choose(i));hit.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}
-    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const visual=view==='black'?63-i:i;const delta={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1}[e.key];let n=visual+delta;while(n>=0&&n<64){const k=view==='black'?63-n:n;if(square(k)){svg.querySelector('[data-ck-square="'+k+'"]')?.focus();break;}n+=delta;}}
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const visual=view==='black'?63-i:i;const delta={ArrowUp:-16,ArrowDown:16,ArrowLeft:-1,ArrowRight:1}[e.key];let n=visual+delta;while(n>=0&&n<64&&(Math.abs(delta)===16||(n>>3)===(visual>>3))){const k=view==='black'?63-n:n;if(square(k)){svg.querySelector('[data-ck-square="'+k+'"]')?.focus();break;}n+=delta;}}
    });svg.append(hit);
   }
   status.textContent=current.phase==='finished'?(current.winner?current.winner+' wins':'Draw'):busy?'Submitting move…':current.turn+' to move'+(forced.size?' · Capture required':'')+(current.continuation!==null?' · Continue jumping':'')+(preview?' · Artwork preview':'');
@@ -105,7 +107,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
  }
  function setState(raw,provided=[]){
   const n=normalizeCheckersState(raw);if(!n||disposed||current&&n.revision<current.revision)return false;
-  if(current&&n.revision===current.revision&&JSON.stringify(n)!==JSON.stringify(current))return false;
+  if(current&&n.revision===current.revision&&Object.keys(n).some(k=>k==='board'?n.board.some((p,i)=>p!==current.board[i]):n[k]!==current[k]))return false;
   const previous=current,changed=!previous||n.revision!==previous.revision;
   const transition=changed&&previous?checkersTransition(previous,n):null;
   if(changed){last=transition;selected=null;busy=false;generation++;}
@@ -123,7 +125,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
    if(preview){selected=null;draw();return;}
    if(typeof onMove!=='function')return;
    busy=true;const token=++generation;draw();
-   try{await onMove({...move},current.revision);}catch{if(token===generation){busy=false;draw();status.textContent='Move not confirmed. Try again.';}}finally{if(token===generation){busy=false;draw();}}
+   try{await onMove({...move},current.revision);}catch{if(token===generation){busy=false;draw();status.textContent='Move not confirmed. Try again.';}return;}if(token===generation){busy=false;draw();}
   }else if(legal.some(m=>m.from===i)){selected=selected===i&&current.continuation===null?null:i;draw();}
  }
  flip.addEventListener('click',()=>{view=view==='red'?'black':'red';draw();});

@@ -1,0 +1,56 @@
+name: CK-4.1 Checkers Board Rendering
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/checkers-*.js'
+      - 'bong-goggles/web/checkers.css'
+      - 'bong-goggles/web/assets/games/checkers/**'
+      - 'bong-goggles/web/test/checkers-*'
+      - 'bong-goggles/web/scripts/checkers-*'
+      - 'bong-goggles/web/app.js'
+      - 'bong-goggles/web/scripts/build.mjs'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
+      - '.github/workflows/ck-4-1-checkers-board.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Dedicated rendering regression tests
+        run: node --test test/checkers-*.test.js
+      - name: Build and verify actual published artwork and budgets
+        run: |
+          npm run check
+          npm run build
+          node scripts/qualify-web.mjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Real browser geometry, artwork and animation qualification
+        run: node test/checkers-board-browser.mjs
+      - name: Retain browser screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: ck41-browser-screenshots
+          path: bong-goggles/web/checkers-*.png
+          if-no-files-found: error

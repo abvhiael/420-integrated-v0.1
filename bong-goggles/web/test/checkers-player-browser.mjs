@@ -24,7 +24,7 @@ try{
  for(const width of [390,768,1366]){
  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<500});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false;
+ let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false,difficulty='hard',submitted=[];
  const snapshot=()=>({id,roomId,gameId:'checkers',seatCount:2,viewerSeat:0,sequence,status:view.phase==='active'?'active':'finished',turnSeat:view.turn===null?null:['black','red'].indexOf(view.turn),winnerSeat:view.winner===null?null:['black','red'].indexOf(view.winner),privateView:view});
  await page.route('**/social-api/**',async route=>{
  const p=new URL(route.request().url()).pathname,method=route.request().method();
@@ -32,7 +32,7 @@ try{
  if(!authorized)return send({},401);
  if(p.endsWith('/v1/me'))return send({walletRequired:false,profile:{subject:actor,displayName:'Black player'}});
  if(p.endsWith('/checkers-actions'))return send(env({sequence,actions:view.phase==='finished'?[]:view.turn==='black'?[{type:'move',from:17,to:35},{type:'move-offer-draw',from:17,to:35},{type:'resign'},...(incoming?[{type:'accept-draw'}]:[])]:[{type:'resign'}]}));
- if(p.endsWith('/checkers-players'))return send(env({sequence,players:[{seat:0,kind:'human',name:'Black player'},(bot?{seat:1,kind:'bot',name:'Computer',difficulty:'hard'}:{seat:1,kind:'human',name:'Red opponent'})]}));
+ if(p.endsWith('/checkers-players'))return send(env({sequence,players:[{seat:0,kind:'human',name:'Black player'},(bot?{seat:1,kind:'bot',name:'Computer',difficulty}:{seat:1,kind:'human',name:'Red opponent'})]}));
  if(p.endsWith('/checkers-history'))return send(env({sequence,moves:history,reason}));
  if(p.endsWith('/presence'))return send(env({playable:false,presence:{roomId,leaseSeconds:20,seats:[{seat:0,online:true},...(bot?[]:[{seat:1,online}])]}}));
  if(p.endsWith('/rematch')&&method==='POST'){
@@ -41,10 +41,10 @@ try{
  }
  if(p.endsWith('/action')&&method==='POST'){
  const body=route.request().postDataJSON();assert.equal(body.expectedSequence,sequence+1);
- const m=body.move;sequence++;history.push({sequence,seat:0,...m});
+ const m=body.move;submitted.push(m.type);sequence++;history.push({sequence,seat:0,...m});
  if(m.type==='resign'){view={...view,revision:view.revision+1,phase:'finished',turn:null,winner:'red'};reason='resignation';}
  else if(m.type==='accept-draw'){assert.ok(incoming);view={...view,revision:view.revision+1,phase:'finished',turn:null,winner:null};reason='agreement';}
- else{assert.ok(['move','move-offer-draw'].includes(m.type));view={...view,revision:view.revision+1,turn:'red',board:view.board.map((p,i)=>i===17||i===26?'':i===35?'b':p)};}
+ else{assert.ok(['move','move-offer-draw'].includes(m.type));incoming=false;view={...view,revision:view.revision+1,turn:'red',board:view.board.map((p,i)=>i===17||i===26?'':i===35?'b':p)};}
  return send(env({session:snapshot()}));
  }
  if(p.endsWith('/'+id))return send(env({session:snapshot()}));
@@ -75,11 +75,25 @@ try{
  view={...checkersPreviewState(),revision:1,board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===37?'R':'')};
  await page.reload();await page.evaluate(async()=>{const m=await import('/core/checkers-runtime.js');window.ck=m.createCheckersRuntime({enabled:true});ck.bind(document.querySelector('main'));ck.refresh();});
  await page.getByRole('button',{name:'Accept draw'}).waitFor();assert.match(await page.locator('[data-ck-color=red]').innerText(),/Computer.*Hard/s);
+ for(const level of ['easy','medium','hard']){
+  difficulty=level;await page.evaluate(()=>ck.refresh());
+  await page.locator('[data-ck-color=red]').getByText(new RegExp(level,'i')).waitFor({timeout:15000});
+ }
  await page.getByRole('button',{name:'Decline draw — continue playing'}).click();await page.getByText('Playing your next move declines the offer.').waitFor();
+ await page.locator('[data-ck-square="17"]').click();await page.locator('[data-ck-square="35"]').click();
+ await page.locator('[data-ck-piece-square="35"]').waitFor();
+ assert.equal(submitted.at(-1),'move');assert.equal(incoming,false);
+ assert.equal(await page.getByRole('button',{name:'Accept draw'}).count(),0);
+ assert.equal(view.phase,'active');assert.equal(view.turn,'red');
+ // Separate incoming offer: acceptance, not rejection, terminates the match.
+ incoming=true;sequence=2;reason='';history=[{sequence:2,seat:1,type:'move-offer-draw',from:44,to:37}];
+ view={...checkersPreviewState(),revision:1,board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===37?'R':'')};
+ await page.reload();await page.evaluate(async()=>{const m=await import('/core/checkers-runtime.js');window.ck=m.createCheckersRuntime({enabled:true});ck.bind(document.querySelector('main'));ck.refresh();});
  await page.getByRole('button',{name:'Accept draw'}).click();await page.getByRole('button',{name:'Request rematch'}).waitFor();
+ assert.equal(submitted.at(-1),'accept-draw');assert.equal(reason,'agreement');
  await page.getByRole('button',{name:'Request rematch'}).click();await page.waitForURL('**/games/rooms/'+roomId);assert.equal(rematches,1);
  assert.deepEqual(errors,[]);
  await page.close();
  }
- console.log('CK-4.2 Chromium authenticated transport fixtures: desktop, tablet, mobile, presence, draw offer, capture, history, resignation and account revocation');
+ console.log('CK-4.2 Chromium authenticated transport fixtures: desktop, tablet, mobile, presence, all three computer difficulties, draw offer, rejection by confirmed move, acceptance, capture, history, resignation, rematch and account revocation');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

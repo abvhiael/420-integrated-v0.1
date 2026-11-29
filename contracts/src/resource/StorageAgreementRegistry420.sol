@@ -203,7 +203,7 @@ contract StorageAgreementRegistry420 is I420System {
         StorageCapacityRegistry420.Reservation memory reservation = capacity.getReservation(capacityReservationId);
         if (
             !reservation.active || reservation.nodeId != offer.nodeId || reservation.agreementId != agreementId
-                || reservation.sizeBytes != agreement.sizeBytes || reservation.releaseAfter < agreement.endTime
+                || reservation.sizeBytes != agreement.sizeBytes || reservation.releaseAfter != agreement.endTime
                 || !capacity.isReservationActive(capacityReservationId)
         ) revert CapacityReservationMismatch();
 
@@ -288,6 +288,11 @@ contract StorageAgreementRegistry420 is I420System {
         collateralReleased[agreementId] = true;
         providers.collateral().releaseExposure(collateralReservation[agreementId]);
         emit AgreementCollateralReleased(agreementId);
+    }
+
+    function reservationTerms(bytes32 agreementId) external view returns (bytes32 nodeId, uint128 sizeBytes, uint64 endTime, bool proposed) {
+        Agreement storage a = _get(agreementId);
+        return (offers.getOffer(a.offerId).nodeId, a.sizeBytes, a.endTime, a.state == State.PROPOSED && block.timestamp < a.startTime && offers.isEffective(a.offerId));
     }
 
     function getAgreement(bytes32 agreementId) external view returns (Agreement memory) { return _get(agreementId); }

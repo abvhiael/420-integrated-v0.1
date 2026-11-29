@@ -13,7 +13,13 @@ on:
 permissions:
   contents: read
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: checkers-web
   players:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:

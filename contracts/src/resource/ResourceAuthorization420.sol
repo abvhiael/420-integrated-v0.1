@@ -10,6 +10,30 @@ import "./StorageProofIds420.sol";
 contract ResourceAuthorization420 is I420System {
     ICapabilityRegistry420 public immutable capabilityRegistry;
     error ZeroAddress();
+    error OwnerAuthorizationRequired();
+    error SessionScopeRequired();
+
+    // A canonical account exposes its current execution signer. Ordinary EOAs and
+    // legacy contract principals retain existing direct-call semantics.
+    function sessionSigner(address principal) public view returns (address signer) {
+        if (principal.code.length == 0) return address(0);
+        (bool ok, bytes memory result) = principal.staticcall(abi.encodeWithSignature("activeSessionSigner()"));
+        if (ok && result.length == 32) signer = abi.decode(result,(address));
+    }
+
+    function requireOwnerExecution(address principal) external view {
+        if (sessionSigner(principal) != address(0)) revert OwnerAuthorizationRequired();
+    }
+
+    function requireNodeSessionScope(address principal, bytes32 providerId, bytes32 nodeId, bytes32 action) external view {
+        address signer = sessionSigner(principal);
+        if (signer != address(0) && !_authorized(signer,action,scopeNode(providerId,nodeId),0)) revert SessionScopeRequired();
+    }
+
+    function requireSettlementSessionScope(address principal, bytes32 sessionId, uint256 amount) external view {
+        address signer = sessionSigner(principal);
+        if (signer != address(0) && !this.isSessionAuthorized(signer,sessionId,ResourceIds420.ACTION_SETTLE,amount)) revert SessionScopeRequired();
+    }
 
     constructor(address capabilityRegistry_) {
         if (capabilityRegistry_ == address(0) || capabilityRegistry_.code.length == 0) revert ZeroAddress();

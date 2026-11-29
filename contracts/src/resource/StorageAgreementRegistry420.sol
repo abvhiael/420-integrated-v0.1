@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceAuthorization420.sol";
@@ -142,6 +143,7 @@ contract StorageAgreementRegistry420 is I420System {
         uint32 totalShards,
         uint256 nonce
     ) external returns (bytes32 agreementId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (
             offerId == bytes32(0) || objectId == bytes32(0) || contentRoot == bytes32(0) || manifestHash == bytes32(0)
                 || storageClass == bytes32(0) || repairPolicyHash == bytes32(0) || proofSchemeId == bytes32(0)
@@ -184,6 +186,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function activateAgreement(bytes32 agreementId, bytes32 commitmentId, bytes32 capacityReservationId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Agreement storage agreement = _get(agreementId);
         if (
             agreement.state != State.PROPOSED || commitmentId == bytes32(0) || capacityReservationId == bytes32(0)
@@ -229,6 +232,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function cancelAgreement(bytes32 agreementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Agreement storage agreement = _get(agreementId);
         if (agreement.state != State.PROPOSED) revert InvalidState();
         if (msg.sender != agreement.consumer) revert Unauthorized();
@@ -237,6 +241,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function completeAgreement(bytes32 agreementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Agreement storage agreement = _get(agreementId);
         if (agreement.state != State.ACTIVE || block.timestamp <= agreement.endTime) revert InvalidState();
         agreement.state = State.COMPLETED;
@@ -245,6 +250,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function bindSettlementController(address controller) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (msg.sender != providers.governanceTimelock() || settlementController != address(0)
             || controller.code.length == 0) revert Unauthorized();
         settlementController = controller;
@@ -252,6 +258,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function registerSettlement(bytes32 agreementId, bytes32 settlementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         _requireSettlementController();
         Agreement storage a = _get(agreementId);
         if (a.state != State.ACTIVE || block.timestamp >= a.startTime || settlementId == bytes32(0)
@@ -262,6 +269,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function finalizeSettlement(bytes32 agreementId, bytes32 settlementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         _requireSettlementController();
         Agreement storage a = _get(agreementId);
         if (settlementId == bytes32(0) || settlementForAgreement[agreementId] != settlementId
@@ -276,6 +284,7 @@ contract StorageAgreementRegistry420 is I420System {
     }
 
     function releaseDischargedAgreement(bytes32 agreementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Agreement storage a = _get(agreementId);
         _releaseIfDischarged(agreementId, a);
         if (!collateralReleased[agreementId]) revert InvalidState();

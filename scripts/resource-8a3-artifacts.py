@@ -29,6 +29,15 @@ ALLOWED_SOURCE_CHANGES = {
     "contracts/src/resource/StorageSettlementRegistry420.sol",
 }
 
+# A9.2: explicit additions to the previously reviewed cumulative source set.
+ALLOWED_SOURCE_CHANGES.update({
+    "contracts/src/resource/ResourcePolicyRegistry420.sol",
+    "contracts/src/resource/ResourceProviderCollateral420.sol",
+    "contracts/src/resource/ResourceReceiptRegistry420.sol",
+    "contracts/src/resource/ResourceSessionBoundary420.sol",
+    "contracts/src/resource/StorageCommitmentRegistry420.sol",
+})
+
 def abi_parameter(name, typ):
     return {"name": name, "type": typ, "internalType": typ}
 
@@ -47,6 +56,25 @@ A8_ABI_ADDITIONS = {
                       ("endTime", "uint64"), ("proposed", "bool")]),
     ],
 }
+
+def abi_error(name):
+    return {"type": "error", "name": name, "inputs": []}
+
+A92_ABI_ADDITIONS = {
+    "ResourceAuthorization420": [
+        abi_error("OwnerAuthorizationRequired"), abi_error("SessionScopeRequired"),
+        abi_function("sessionSigner", "view", [("principal", "address")], [("signer", "address")]),
+        abi_function("requireOwnerExecution", "view", [("principal", "address")], []),
+        abi_function("requireNodeSessionScope", "view", [("principal", "address"), ("providerId", "bytes32"), ("nodeId", "bytes32"), ("action", "bytes32")], []),
+        abi_function("requireSettlementSessionScope", "view", [("principal", "address"), ("sessionId", "bytes32"), ("amount", "uint256")], []),
+    ],
+}
+for _name in ("ResourcePolicyRegistry420", "ResourceProviderCollateral420",
+              "StorageCapacityRegistry420", "StorageCommitmentRegistry420",
+              "StorageProofSchemeRegistry420", "StorageProofRegistry420",
+              "StorageObjectManifestRegistry420", "StorageSettlementRegistry420",
+              "StorageAgreementRegistry420"):
+    A92_ABI_ADDITIONS[_name] = [abi_error("OwnerAuthorizationRequired")]
 
 def inplace_type(label, size):
     return {"encoding": "inplace", "label": label, "numberOfBytes": str(size)}
@@ -108,6 +136,10 @@ def main():
         newabi = {historical.canonical(a):a for a in new["abi"]}
         removed = [oldabi[k] for k in sorted(oldabi.keys()-newabi.keys())]
         added = [newabi[k] for k in sorted(newabi.keys()-oldabi.keys())]
+        all_added = added[:]
+        for expected in A92_ABI_ADDITIONS.get(name, []):
+            assert expected in added, (name, "missing approved A9.2 ABI", expected, added)
+            added.remove(expected)
         if name == "ResourceSessionRegistry420":
             # Legacy selector remains but deliberately rejects arbitrary IDs.
             assert len(removed)==1 and removed[0]["name"]=="openSession", removed
@@ -141,7 +173,7 @@ def main():
             assert newlayout[:-1]==oldlayout and newlayout[-1]["label"]=="_registrationConsent" and newlayout[-1]["type"]["label"]=="mapping(bytes32 => bytes32)", (name,"unapproved layout delta")
         else:
             check_a8_layout(name, oldlayout, newlayout)
-        report.append({"contract":name,"removedABI":removed,"addedABI":added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],
+        report.append({"contract":name,"removedABI":removed,"addedABI":all_added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],
                        "oldSourceBlob":old["sourceBlob"],"newSourceBlob":new["sourceBlob"],
                        "oldRuntime":old["runtimeBytecodeTemplate"],"newRuntime":new["runtimeBytecodeTemplate"]})
     historical.write(out/"comparison.json",{"baseline":BASE,"qualified":head,"contracts":report,

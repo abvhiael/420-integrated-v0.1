@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceAuthorization420.sol";
@@ -39,6 +40,7 @@ contract StorageCommitmentRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "StorageCommitmentRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
     function registerCommitment(bytes32 commitmentId, bytes32 nodeId, bytes32 proofSchemeId, bytes32 contentRoot, bytes32 replicaRoot, uint128 sizeBytes, uint64 startTime, uint64 endTime, bytes32 metadataHash) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (commitmentId == bytes32(0) || nodeId == bytes32(0) || proofSchemeId == bytes32(0) || contentRoot == bytes32(0) || sizeBytes == 0 || startTime >= endTime || endTime <= block.timestamp) revert InvalidCommitment();
         if (_commitments[commitmentId].exists) revert CommitmentExists();
         if (!schemes.isActive(proofSchemeId)) revert InactiveProofScheme();
@@ -52,6 +54,7 @@ contract StorageCommitmentRegistry420 is I420System {
         emit StorageCommitmentRegistered(commitmentId, node.providerId, nodeId, proofSchemeId, contentRoot, replicaRoot, sizeBytes, startTime, endTime);
     }
     function releaseExpiredCommitment(bytes32 commitmentId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         _get(commitmentId);
         if (collateralReleased[commitmentId] || block.timestamp <= collateralReleaseAfter[commitmentId]) revert InvalidCommitment();
         collateralReleased[commitmentId] = true;

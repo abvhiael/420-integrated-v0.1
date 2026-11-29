@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceAuthorization420.sol";
@@ -17,6 +18,7 @@ contract StorageProofSchemeRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "StorageProofSchemeRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
     function registerScheme(bytes32 proofSchemeId, address verifier, bytes32 proofClass, bytes32 specHash, uint64 maxProofDelay) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (proofSchemeId == bytes32(0) || verifier.code.length == 0 || specHash == bytes32(0) || maxProofDelay == 0 || !StorageProofIds420.validProofClass(proofClass)) revert InvalidScheme();
         if (_schemes[proofSchemeId].exists) revert SchemeExists();
         if (!authorization.isProofSchemeAuthorized(msg.sender, proofSchemeId, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME)) revert Unauthorized();
@@ -25,6 +27,7 @@ contract StorageProofSchemeRegistry420 is I420System {
         emit StorageProofSchemeRegistered(proofSchemeId, verifier, proofClass, specHash, maxProofDelay);
     }
     function setSchemeActive(bytes32 proofSchemeId, bool active) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Scheme storage scheme = _get(proofSchemeId);
         if (scheme.active == active) revert NoChange();
         if (!authorization.isProofSchemeAuthorized(msg.sender, proofSchemeId, StorageProofIds420.ACTION_SET_PROOF_SCHEME_STATE)) revert Unauthorized();

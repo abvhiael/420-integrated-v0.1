@@ -59,6 +59,20 @@ contract SmartAccount420 {
     // The owner may advance the global authorization epoch before re-enrolling the signer.
     mapping(address => uint64) public sessionKeyRevokedEpoch;
 
+    // Nonzero only within a validated session execution, including nested target calls.
+    bytes32 private constant _SESSION_CONTEXT_SLOT = keccak256("420/SMART_ACCOUNT/SESSION_CONTEXT/V1");
+
+    function activeSessionSigner() public view returns (address signer) {
+        bytes32 slot = _SESSION_CONTEXT_SLOT;
+        assembly { signer := tload(slot) }
+    }
+
+    function _setSessionSigner(address signer) private {
+        bytes32 slot = _SESSION_CONTEXT_SLOT;
+        assembly { tstore(slot, signer) }
+    }
+
+
     event OwnerChanged(address indexed previousOwner, address indexed newOwner);
     event RecoveryAuthorityChanged(address indexed previousAuthority, address indexed newAuthority);
     event RecoveryProposed(address indexed recoveryAuthority, address indexed newOwner, uint48 executableAt);
@@ -118,11 +132,13 @@ contract SmartAccount420 {
     receive() external payable {}
 
     modifier onlyOwner() {
+        if (activeSessionSigner() != address(0)) revert SessionAuthorizationFailed();
         if (msg.sender != owner) revert NotOwner();
         _;
     }
 
     modifier onlyRecoveryAuthority() {
+        if (activeSessionSigner() != address(0)) revert SessionAuthorizationFailed();
         if (msg.sender != recoveryAuthority || recoveryAuthority == address(0)) revert NotRecoveryAuthority();
         _;
     }
@@ -133,6 +149,7 @@ contract SmartAccount420 {
     }
 
     modifier onlyEntryPointOrOwner() {
+        if (activeSessionSigner() != address(0)) revert SessionAuthorizationFailed();
         if (msg.sender != entryPoint && msg.sender != owner) revert NotEntryPointOrOwner();
         _;
     }
@@ -169,12 +186,13 @@ contract SmartAccount420 {
         onlyEntryPoint
         returns (bytes[] memory results)
     {
-        if (sessionEpoch[signer] != authorizationEpoch) revert InvalidSessionKey();
+        if (signer == address(0) || sessionEpoch[signer] != authorizationEpoch || activeSessionSigner() != address(0)) revert InvalidSessionKey();
 
         Call[] memory callSet = calls;
         (bool ok,,) = _authorizeCallSet(signer, callSet);
         if (!ok) revert SessionAuthorizationFailed();
 
+        _setSessionSigner(signer);
         for (uint256 i = 0; i < callSet.length; ++i) {
             (bool callOk, CallAuthorization memory authorization) = _resolveCallAuthorization(signer, callSet[i]);
             if (!callOk) revert SessionAuthorizationFailed();
@@ -185,6 +203,7 @@ contract SmartAccount420 {
         for (uint256 i = 0; i < callSet.length; ++i) {
             results[i] = _call(callSet[i].target, callSet[i].value, callSet[i].data);
         }
+        _setSessionSigner(address(0));
     }
 
     function setPasskeyVerifier(address verifier) external onlyOwner {

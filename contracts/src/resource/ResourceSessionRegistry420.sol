@@ -92,6 +92,7 @@ contract ResourceSessionRegistry420 is I420System {
         uint64 expiresAt,
         uint256 nonce
     ) external returns (bytes32 sessionId) {
+        authorization.requireOwnerExecution(msg.sender);
         sessionId = canonicalSessionId(msg.sender, offerId, nonce);
         if (
             sessionId == bytes32(0) || offerId == bytes32(0) || maxUnits == 0 || expiresAt <= block.timestamp
@@ -141,6 +142,7 @@ contract ResourceSessionRegistry420 is I420System {
         bytes32 sessionId,
         uint256 settledAmount420
     ) external {
+        authorization.requireSettlementSessionScope(msg.sender, sessionId, settledAmount420);
         Session storage s = _get(sessionId);
         if (s.state != State.CLOSED || settledAmount420 > s.maxSpend420) revert InvalidState();
         if (!authorization.isSessionAuthorized(msg.sender, sessionId, ResourceIds420.ACTION_SETTLE, settledAmount420)) {
@@ -160,6 +162,7 @@ contract ResourceSessionRegistry420 is I420System {
     function bindEconomicSettlementController(
         address controller
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (
             msg.sender != offers.providers().governanceTimelock() || economicSettlementController != address(0)
                 || controller.code.length == 0
@@ -171,6 +174,7 @@ contract ResourceSessionRegistry420 is I420System {
     function releaseDischargedSession(
         bytes32 sessionId
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         Session storage s = _get(sessionId);
         if (
             msg.sender != economicSettlementController || msg.sender.codehash != economicSettlementCodeHash

@@ -22,6 +22,10 @@ def stage(root, dest, owners, sources):
         target = dest/rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source,target)
+        if source.is_relative_to(vendor):
+            key = source.relative_to(vendor).as_posix()
+            if key not in locked or hashlib.sha256(source.read_bytes()).hexdigest() != locked[key]:
+                raise RuntimeError(f"Unverified vendored source {key}")
         for dep in pattern.findall(source.read_text()):
             if dep.startswith(("@","solidity-bytes-utils/")):
                 path = vendor/dep
@@ -40,9 +44,10 @@ def stage(root, dest, owners, sources):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--stage",required=True,type=Path)
+    p.add_argument("--owner", action="append", type=Path, help="Explicit test owner relative to contracts")
     a=p.parse_args()
     root=Path(__file__).resolve().parents[1]/"contracts"
     names=["ResourceIdentifierDomains420","ResourceCollateralPolicy420","ResourceCollateralInvariant420","ResourceProviderCollateral420","ResourceGenesis420","ResourceDeploymentBinding420","StorageCapacityRegistry420","StorageProofProtocol420","StorageAgreementRegistry420","StorageObjectManifestRegistry420","StorageSettlementRegistry420"]
     owners=[Path("test")/(n+".t.sol") for n in names]
     sources=[s.relative_to(root) for s in (root/"src/resource").glob("*.sol")]
-    stage(root,a.stage,owners,sources)
+    stage(root,a.stage,a.owner or owners, [] if a.owner else sources)

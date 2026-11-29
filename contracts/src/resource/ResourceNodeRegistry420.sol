@@ -91,6 +91,7 @@ contract ResourceNodeRegistry420 is I420System {
         bytes32 nodeId,
         address delegate
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (nodeId == 0) revert InvalidNode();
         if (_nodes[nodeId].exists) revert NodeExists();
         if (msg.sender != providers.getProvider(providerId).operatorAccount) revert Unauthorized();
@@ -110,6 +111,7 @@ contract ResourceNodeRegistry420 is I420System {
         bytes32 endpointHash,
         bytes32 capacityHash
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (
             nodeId == 0 || providerId == 0 || !ResourceIds420.isService(serviceId) || operatorAccount == address(0)
                 || endpointHash == 0 || capacityHash == 0
@@ -142,6 +144,9 @@ contract ResourceNodeRegistry420 is I420System {
         bytes32 endpointHash,
         bytes32 capacityHash
     ) external {
+        authorization.requireNodeSessionScope(
+            msg.sender, _get(nodeId).providerId, nodeId, ResourceIds420.ACTION_UPDATE_NODE
+        );
         Node storage n = _get(nodeId);
         if (endpointHash == 0 || capacityHash == 0) revert InvalidNode();
         if (n.state == State.ACTIVE || n.state == State.RETIRED) revert InvalidState();
@@ -162,6 +167,10 @@ contract ResourceNodeRegistry420 is I420System {
         bytes32 nodeId,
         State next
     ) external {
+        if (next == State.RETIRED) authorization.requireOwnerExecution(msg.sender);
+        authorization.requireNodeSessionScope(
+            msg.sender, _get(nodeId).providerId, nodeId, ResourceIds420.ACTION_SET_NODE_STATE
+        );
         Node storage n = _get(nodeId);
         ResourceProviderRegistry420.Provider memory p = providers.getProvider(n.providerId);
         if (

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./StorageAgreementRegistry420.sol";
@@ -119,6 +120,7 @@ contract StorageObjectManifestRegistry420 is I420System {
         uint32 dataShards,
         uint32 totalShards
     ) external returns (bytes32 manifestId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (
             objectId == bytes32(0) || objectContentRoot == bytes32(0) || manifestHash == bytes32(0)
                 || encryptionCommitment == bytes32(0) || erasureRoot == bytes32(0) || objectSizeBytes == 0
@@ -153,6 +155,7 @@ contract StorageObjectManifestRegistry420 is I420System {
         bytes32 shardRoot,
         uint128 shardSizeBytes
     ) external returns (bytes32 placementId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Manifest storage manifest = _manifest(manifestId);
         if (manifest.isSealed) revert ManifestSealed();
         if (msg.sender != manifest.controller) revert Unauthorized();
@@ -192,6 +195,7 @@ contract StorageObjectManifestRegistry420 is I420System {
         external
         returns (bytes32 placementId)
     {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Manifest storage manifest = _manifest(manifestId);
         if (!manifest.isSealed) revert ManifestNotSealed();
         if (msg.sender != manifest.controller) revert Unauthorized();
@@ -234,6 +238,7 @@ contract StorageObjectManifestRegistry420 is I420System {
     }
 
     function sealManifest(bytes32 manifestId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Manifest storage manifest = _manifest(manifestId);
         if (msg.sender != manifest.controller) revert Unauthorized();
         if (manifest.isSealed) revert ManifestSealed();

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceAuthorization420.sol";
@@ -79,6 +80,7 @@ contract StorageCapacityRegistry420 is I420System {
     function protocolVersion() external pure returns (uint32) { return 1; }
 
     function bindAgreementRegistry(address registry) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (msg.sender != providers.governanceTimelock() || _agreementRegistry != address(0) || registry.code.length == 0 || IStorageReservationAgreement420(registry).capacity() != address(this)) revert Unauthorized();
         _agreementRegistry = registry;
         _agreementRegistryCodeHash = registry.codehash;
@@ -89,6 +91,7 @@ contract StorageCapacityRegistry420 is I420System {
     }
 
     function configureCapacity(bytes32 nodeId, uint128 totalBytes, bytes32 metadataHash) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (nodeId == bytes32(0) || totalBytes == 0 || metadataHash == bytes32(0)) revert InvalidCapacity();
         ResourceNodeRegistry420.Node memory node = nodes.getNode(nodeId);
         if (node.serviceId != ResourceIds420.SERVICE_STORE || !nodes.isActiveFor(nodeId, ResourceIds420.SERVICE_STORE)) {
@@ -110,6 +113,7 @@ contract StorageCapacityRegistry420 is I420System {
         external
         returns (bytes32 reservationId)
     {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (nodeId == bytes32(0) || agreementId == bytes32(0) || sizeBytes == 0 || releaseAfter <= block.timestamp) {
             revert InvalidCapacity();
         }
@@ -146,6 +150,7 @@ contract StorageCapacityRegistry420 is I420System {
     }
 
     function releaseCapacity(bytes32 reservationId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Reservation storage reservation = _reservation(reservationId);
         if (!reservation.active || block.timestamp < reservation.releaseAfter) revert ReservationLocked();
 

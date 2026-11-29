@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceIds420.sol";
@@ -28,6 +29,7 @@ contract StorageProofRegistry420 is I420System {
     function protocolVersion() external pure returns (uint32) { return 1; }
     function canonicalProofId(bytes32 commitmentId, bytes32 challengeId, bytes32 proofDigest) public pure returns (bytes32) { return keccak256(abi.encode("420/STORAGE/PROOF_RECEIPT/V1", commitmentId, challengeId, proofDigest)); }
     function submitProof(bytes32 commitmentId, bytes32 challengeId, uint64 challengeEpoch, bytes calldata proof) external nonReentrant returns (bytes32 proofId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (commitmentId == bytes32(0) || challengeId == bytes32(0) || challengeEpoch == 0 || proof.length == 0 || proof.length > MAX_PROOF_BYTES) revert InvalidProof();
         if (challengeConsumed[commitmentId][challengeId]) revert ChallengeReplayed();
         StorageCommitmentRegistry420.Commitment memory commitment = commitments.getCommitment(commitmentId);

@@ -49,11 +49,14 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
  if(!['red','black'].includes(viewer)||!['red','black'].includes(orientation))throw Error('Invalid Checkers orientation');
  const reduced=()=>doc.documentElement.dataset.motion==='reduce'||doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let current=null,selected=null,last=null,legal=[],busy=false,disposed=false,generation=0;
- let view=orientation;
+ let view=orientation,focusSquare=null,drag=null,suppressClick=false;
+ const cancelDrag=()=>{drag=null;svg.classList.remove('ck-dragging');};
  const svg=el(doc,'svg',{viewBox:'0 0 '+BOARD_SIZE.join(' '),class:'ck-board-svg',role:'group','aria-label':'Checkers board'});
  const status=doc.createElement('p');status.className='ck-board-status';status.setAttribute('role','status');
  const flip=doc.createElement('button');flip.type='button';flip.className='ck-flip';flip.textContent='Rotate board';
- root.replaceChildren(svg,status,flip);
+ const help=doc.createElement('p');help.className='ck-input-help';help.textContent='Select a checker, then its destination. Use arrow keys to navigate, Enter or Space to select, Escape to cancel. Optional: drag a checker with a mouse.';
+ const helpId='ck-help-'+Math.random().toString(36).slice(2);help.id=helpId;svg.setAttribute('aria-describedby',helpId);
+ root.replaceChildren(svg,status,flip,help);
  function draw(transition=null,previous=null){
   if(disposed||!current)return;
   const focus=doc.activeElement?.getAttribute('data-ck-square');
@@ -71,12 +74,14 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
   const forced=new Set(legal.filter(capture).map(m=>m.from));
   const sources=new Set(legal.map(m=>m.from));
   const order=Array.from({length:64},(_,i)=>view==='black'?63-i:i);
+  if(!square(focusSquare))focusSquare=order.find(i=>sources.has(i))??order.find(square);
   for(const i of order){
    const g=checkersBoardGeometry(i,view),p=current.board[i];
    if(last&&(last.from===i||last.to===i))svg.append(rect(doc,g,{class:'ck-last','data-ck-last':i}));
    if(targets.has(i))svg.append(el(doc,'circle',{cx:g.x,cy:g.y,r:Math.min(g.width,g.height)*.22,class:'ck-target','data-ck-target':i}));
    if(p){
-    const node=piece(doc,g,p,selected===i);node.setAttribute('data-ck-piece-square',i);svg.append(node);
+    const node=piece(doc,g,p,selected===i);node.setAttribute('data-ck-piece-square',i);node.setAttribute('aria-hidden','true');svg.append(node);
+    if(p===p.toUpperCase()){const badge=el(doc,'text',{x:g.x,y:g.y+g.pieceHeight*.17,class:'ck-king-mark','text-anchor':'middle','aria-hidden':'true'});badge.textContent='K';svg.append(badge);}
     if(transition?.to===i&&previous){
      const from=checkersBoardGeometry(transition.from,view);
      if(typeof node.animate==='function'&&!reduced()){
@@ -84,7 +89,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
       if(transition.promoted){const crown=el(doc,'text',{x:g.x,y:g.y-g.pieceHeight*.36,class:'ck-promotion','text-anchor':'middle','data-ck-promotion':i});crown.textContent='♛';svg.append(crown);const a=crown.animate([{opacity:0,transform:'translateY(-50px)'},{opacity:1,transform:'translateY(0px)'},{opacity:0}],{duration:650});a.onfinish=()=>crown.remove();}
      }
     }
-    if(selected===i)svg.append(el(doc,'circle',{cx:g.x,cy:g.y,r:g.pieceWidth*.48,class:'ck-selection','data-ck-selected':i}));
+    if(selected===i){svg.append(el(doc,'circle',{cx:g.x,cy:g.y,r:g.pieceWidth*.48,class:'ck-selection','data-ck-selected':i}));const mark=el(doc,'text',{x:g.x-g.width*.32,y:g.y-g.height*.22,class:'ck-selected-mark','aria-hidden':'true'});mark.textContent='✓';svg.append(mark);}
     if(forced.has(i))svg.append(el(doc,'circle',{cx:g.x+g.width*.33,cy:g.y-g.height*.33,r:13,class:'ck-capture','data-ck-capture':i}));
    }
   }
@@ -96,10 +101,19 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
   }
   for(const i of order.filter(square)){
    const g=checkersBoardGeometry(i,view),p=current.board[i];
-   const hit=rect(doc,g,{class:'ck-hit','data-ck-square':i,role:'button',tabindex:0,'aria-label':SQUARES[i].id+(p?' '+colorName(p):' empty')+(forced.has(i)?', mandatory capture':'')+(targets.has(i)?', legal destination':''),'aria-pressed':selected===i,'aria-disabled':busy||(!sources.has(i)&&!targets.has(i))});
-   hit.addEventListener('click',()=>choose(i));hit.addEventListener('keydown',e=>{
+   const hit=rect(doc,g,{class:'ck-hit','data-ck-square':i,role:'button',tabindex:i===focusSquare?0:-1,'aria-label':SQUARES[i].id+(p?' '+colorName(p):' empty')+(forced.has(i)?', mandatory capture':'')+(targets.has(i)?', legal destination':'')+(selected===i?', selected':''),'aria-pressed':selected===i,'aria-disabled':busy||(!sources.has(i)&&!targets.has(i))});
+   hit.addEventListener('focus',()=>{focusSquare=i;for(const n of svg.querySelectorAll('[data-ck-square]'))n.setAttribute('tabindex',n===hit?'0':'-1');});
+   hit.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return;}focusSquare=i;void choose(i);});hit.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i);}
-    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const visual=view==='black'?63-i:i;const delta={ArrowUp:-16,ArrowDown:16,ArrowLeft:-1,ArrowRight:1}[e.key];let n=visual+delta;while(n>=0&&n<64&&(Math.abs(delta)===16||(n>>3)===(visual>>3))){const k=view==='black'?63-n:n;if(square(k)){svg.querySelector('[data-ck-square="'+k+'"]')?.focus();break;}n+=delta;}}
+    if(e.key==='Escape'){e.preventDefault();if(current.continuation===null){selected=null;draw();}return;}
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+     e.preventDefault();const visual=view==='black'?63-i:i,r=visual>>3,c=visual%8;
+     let n=visual;
+     if(e.key==='Home'||e.key==='End'){const row=Array.from({length:8},(_,j)=>r*8+j).filter(square);n=e.key==='Home'?row[0]:row.at(-1);}
+     else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const col=c+(e.key==='ArrowLeft'?-2:2);if(col>=0&&col<8)n=r*8+col;}
+     else {const row=r+(e.key==='ArrowUp'?-1:1);if(row>=0&&row<8)n=row*8+(c===7?6:c===0?1:c+(r%2===0?-1:1));}
+     const k=view==='black'?63-n:n;if(square(k))svg.querySelector('[data-ck-square="'+k+'"]')?.focus();
+    }
    });svg.append(hit);
   }
   status.textContent=current.phase==='finished'?(current.winner?current.winner+' wins':'Draw'):busy?'Submitting move…':current.turn+' to move'+(forced.size?' · Capture required':'')+(current.continuation!==null?' · Continue jumping':'')+(preview?' · Artwork preview':'');
@@ -110,12 +124,13 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
   if(current&&n.revision===current.revision&&Object.keys(n).some(k=>k==='board'?n.board.some((p,i)=>p!==current.board[i]):n[k]!==current[k]))return false;
   const previous=current,changed=!previous||n.revision!==previous.revision;
   const transition=changed&&previous?checkersTransition(previous,n):null;
-  if(changed){last=transition;selected=null;busy=false;generation++;}
+  if(changed){cancelDrag();last=transition;selected=null;busy=false;generation++;}
   current=n;
   const hints=checkersVisualActions(n);
   legal=n.phase==='active'&&!preview&&n.turn!==viewer?[]:hints.filter(m=>preview||Array.isArray(provided)&&provided.some(a=>a?.type==='move'&&a.from===m.from&&a.to===m.to));
   if(n.continuation!==null&&legal.some(m=>m.from===n.continuation))selected=n.continuation;
   if(selected!==null&&!legal.some(m=>m.from===selected))selected=null;
+  if(drag&&!legal.some(m=>m.from===drag.from))cancelDrag();
   draw(transition,previous);return true;
  }
  async function choose(i){
@@ -128,9 +143,30 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
    try{await onMove({...move},current.revision);}catch{if(token===generation){busy=false;draw();status.textContent='Move not confirmed. Try again.';}return;}if(token===generation){busy=false;draw();}
   }else if(legal.some(m=>m.from===i)){selected=selected===i&&current.continuation===null?null:i;draw();}
  }
- flip.addEventListener('click',()=>{view=view==='red'?'black':'red';draw();});
+ // Optional mouse drag: delegate to the stable SVG, never submit on pointerdown.
+ svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||busy||disposed)return;
+  suppressClick=false;const hit=e.target.closest?.('[data-ck-square]');const from=Number(hit?.getAttribute('data-ck-square'));
+  if(!hit||!legal.some(m=>m.from===from))return;
+  drag={from,x:e.clientX,y:e.clientY,id:e.pointerId,revision:current.revision,moved:false};
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=8){drag.moved=true;svg.setPointerCapture(e.pointerId);svg.classList.add('ck-dragging');selected=drag.from;draw();}
+ });
+ svg.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;cancelDrag();if(!d.moved)return;
+  suppressClick=true;const hit=doc.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-ck-square]');
+  const to=Number(hit?.getAttribute('data-ck-square'));
+  if(hit&&svg.contains(hit)&&d.revision===current.revision&&legal.some(m=>m.from===d.from&&m.to===to))void choose(to);
+  else if(current.continuation===null){selected=null;draw();}
+ });
+ svg.addEventListener('pointercancel',()=>{cancelDrag();if(current?.continuation===null){selected=null;draw();}});
+ svg.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
+ flip.addEventListener('click',()=>{cancelDrag();view=view==='red'?'black':'red';draw();});
  if(!setState(state,actions)){root.replaceChildren();throw Error('Invalid Checkers board state');}
- return {setState,rotate(){view=view==='red'?'black':'red';draw();},dispose(){disposed=true;generation++;root.replaceChildren();}};
+ return {setState,rotate(){view=view==='red'?'black':'red';draw();},dispose(){disposed=true;cancelDrag();generation++;root.replaceChildren();}};
 }
 export function checkersPreviewState(){
  return {schema:'bg-checkers-state-v1',gameId:'checkers',rulesVersion:'v1',variant:'english-draughts',revision:0,phase:'active',turn:'black',winner:null,continuation:null,board:Array.from({length:64},(_,i)=>!square(i)?'':i<24?(i===1?'B':'b'):i>=40?(i===62?'R':'r'):'')};

@@ -24,5 +24,5 @@ jobs:
         run: go test -c -o /tmp/salad-memory.test ./services/bong-goggles-account-social
       - name: Run under enforced cgroup memory and CPU limits
         run: |
-          docker run --name salad-memory --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 /salad-memory.test -test.run '^Test(WordSaladMemoryQualification|CheckersResourceMemoryQualification)$' -test.v -test.timeout=15m
+          docker run --name salad-memory --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 /salad-memory.test -test.run '^Test(WordSaladMemoryQualification|CheckersResourceMemoryQualification|CheckersComputerConcurrentGameplayMemory)$' -test.v -test.timeout=15m
           docker inspect salad-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'

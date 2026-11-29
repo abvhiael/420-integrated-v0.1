@@ -20,13 +20,14 @@ try{
  const page=await browser.newPage({viewport:{width,height:1000},hasTouch:width<500,reducedMotion:'reduce'});
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('/social-api/'))requests.push(r.url());});
  await page.goto('http://127.0.0.1:'+server.address().port+'/games/checkers');
- await page.evaluate(async()=>{
+ const boot=()=>page.evaluate(async()=>{
  const {renderCheckersFoundation}=await import('/core/checkers-ui.js');
  const {createCheckersRuntime}=await import('/core/checkers-runtime.js');
  const root=document.querySelector('#app');
  window.render=()=>{root.innerHTML=renderCheckersFoundation();window.runtime.bind(root);};
  window.runtime=createCheckersRuntime({enabled:false});window.render();
  });
+ await boot();
  const form=page.locator('[data-ck-setup]'),status=page.locator('[data-ck-practice-status]');
  const square=i=>page.locator('[data-ck-local-board] [data-ck-square="'+i+'"]');
  const pieces=()=>page.locator('[data-ck-local-board] [data-ck-piece-square]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-ck-piece-square')+':'+n.getAttribute('data-piece')).sort());
@@ -42,6 +43,8 @@ try{
  await move(17,24);await status.getByText('red to move',{exact:true}).waitFor();
  await move(40,33);await status.getByText('black to move',{exact:true}).waitFor();
  const played=await pieces();assert.notDeepEqual(played,initial);
+ await page.reload();await boot();assert.deepEqual(await pieces(),played);
+ await page.evaluate(()=>{window.runtime.destroy();});await boot();assert.deepEqual(await pieces(),played);
  await confirm('Restart game',false);assert.deepEqual(await pieces(),played);
  await page.evaluate(()=>window.render());assert.deepEqual(await pieces(),played);
  await confirm('Restart game');assert.deepEqual(await pieces(),initial);
@@ -49,11 +52,13 @@ try{
  await move(17,24);await status.getByText('red to move',{exact:true}).waitFor();
  await page.locator('[data-ck-sound]').uncheck();assert.equal(await page.locator('[data-ck-sound]').isChecked(),false);
  await confirm('New game');
+ await page.reload();await boot();assert.equal(await form.locator('[name=mode]').inputValue(),'local');assert.equal(await form.locator('[name=color]').inputValue(),'black');
  for(const difficulty of ['easy','medium','hard']){
  await form.locator('[name=mode]').selectOption('computer');
  await form.locator('[name=difficulty]').selectOption(difficulty);
  await form.locator('[name=color]').selectOption('red');
  await page.getByRole('button',{name:'Start local game'}).click();
+ await page.reload();await boot();
  await status.getByText('red to move',{exact:true}).waitFor({timeout:15000});
  assert.notDeepEqual(await pieces(),initial);
  assert.match(await page.locator('[data-ck-local-players] [data-ck-color=black]').innerText(),new RegExp(difficulty,'i'));
@@ -64,6 +69,7 @@ try{
  await page.getByRole('button',{name:'Start local game'}).click();
  await move(17,24);await status.getByText('black to move',{exact:true}).waitFor({timeout:15000});
  assert.notDeepEqual(await pieces(),initial);
+ await confirm('Resign');await page.locator('[data-ck-reverse]').check();await page.getByRole('button',{name:'Rematch',exact:true}).click();await status.getByText('red to move',{exact:true}).waitFor({timeout:15000});assert.equal(await page.locator('[data-ck-local-players] [data-ck-color=red] h3').innerText(),'You');
  await confirm('New game');
  await form.locator('[name=color]').selectOption('random');await page.getByRole('button',{name:'Start local game'}).click();
  await status.getByText(/(black|red) to move/).waitFor({timeout:15000});

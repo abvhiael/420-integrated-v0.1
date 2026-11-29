@@ -89,7 +89,7 @@ const ck42New={'core/checkers-players.js':4096,'core/checkers-session.js':12288,
 const ck42Baseline={'app.js':36019,'checkers.css':2632,'core/checkers-ui.js':2883};
 let ck42Bytes=0;
 const originalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
-const ck51New={'core/checkers-local.js':8192,'core/checkers-practice.js':12288};
+const ck51New={'core/checkers-local.js':8192,'core/checkers-practice.js':16384,'core/checkers-persistence.js':4096};
 const ck51Baseline={"core/checkers-board.js":13383,"core/checkers-runtime.js":5063,"core/checkers-ui.js":2883,"checkers.css":4787};
 let ck51Bytes=0;
 for(const [name,cap] of Object.entries(ck51New)){
@@ -102,7 +102,7 @@ for(const [name,baseline] of Object.entries(ck51Baseline)){
  if(!f||Math.abs(f.size-baseline)>4096)throw Error('CK-5.1 integration growth '+name);
  ck51Bytes+=Math.max(0,f.size-baseline);f.size=baseline;
 }
-if(ck51Bytes>24*1024)throw Error('CK-5.1 scoped static allowance exceeded');
+if(ck51Bytes>32*1024)throw Error('CK-5.1 scoped static allowance exceeded');
 console.log('CK-5.1 scoped local gameplay bytes:',ck51Bytes);
 // CK-4.3 separately bounds only the direct input and accessibility changes.
 const ck43Baseline={'core/checkers-board.js':10281,'core/checkers-runtime.js':4783,'checkers.css':3514};

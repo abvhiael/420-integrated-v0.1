@@ -12,9 +12,16 @@ on:
       - '.github/workflows/resource-8a2-artifact-reconciliation.yml'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '431072703'
   reconcile:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

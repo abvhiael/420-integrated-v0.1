@@ -13,12 +13,19 @@ on:
       - '.github/workflows/420bet-poker-ws7-consolidated-adversarial.yml'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: poker-ws7-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '394768134'
   cryptographic-attacks:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -47,6 +54,8 @@ jobs:
           path: artifacts/ws7-crypto/
           if-no-files-found: error
   replay-and-economics:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     env:
@@ -123,8 +132,8 @@ jobs:
           path: artifacts/ws7-native/
           if-no-files-found: error
   consolidated-gate:
-    needs: [cryptographic-attacks, replay-and-economics]
-    if: always()
+    needs: [content-scope, cryptographic-attacks, replay-and-economics]
+    if: always() && needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     steps:
       - name: Fail closed unless every mandatory attack suite passes

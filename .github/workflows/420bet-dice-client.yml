@@ -22,10 +22,17 @@ on:
       - '.github/workflows/420bet-dice-client.yml'
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '346293331'
   typecheck:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -14,7 +14,13 @@ concurrency:
   group: bc42-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: salad-backend
   word-salad-postgresql:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 24
     services:

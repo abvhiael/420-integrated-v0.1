@@ -1,3 +1,4 @@
+import {publishLabyrinthWallpaper} from './labyrinth-wallpaper.mjs';
 import {publishCheckersArt} from './checkers-art.mjs';
 import {publishDictionaries} from './word-salad-dictionaries.mjs';
 import {SALAD_ART} from '../core/word-salad-ui.js';
@@ -164,6 +165,9 @@ try{
  console.warn('BC-2.4 original wood-board PNG is not installed; public Play remains disabled, no alternate image published.');
 }
 
+
+// Owner-uploaded Labyrinth scenery: publish exact original PNG.
+await publishLabyrinthWallpaper(root,out);
 
 // The player's original uploaded board is the one and only displayed art.
 // Pin it to the committed Git blob and copy its actual bytes without edits.

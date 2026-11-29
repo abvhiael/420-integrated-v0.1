@@ -1,15 +1,19 @@
 // BC-2.4 real-Chromium source-art, responsive layout and route smoke.
 // Browser fixture is local and unauthenticated; it is NOT live 420ID acceptance.
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {publishLabyrinthWallpaper,wallpaperPath,verifyWallpaper} from '../scripts/labyrinth-wallpaper.mjs';
 import {createServer} from 'node:http';
 import {resolve,dirname,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const published=await mkdtemp(resolve(tmpdir(),'labyrinth-wallpaper-'));
+await publishLabyrinthWallpaper(root,published);
 const types={'.js':'text/javascript','.mjs':'text/javascript','.json':'application/json',
- '.css':'text/css','.html':'text/html','.png':'image/png','.svg':'image/svg+xml'};
+ '.css':'text/css','.html':'text/html','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const handler=async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(url.pathname==='/runtime-config.json'){
@@ -28,7 +32,7 @@ const handler=async(req,res)=>{
  const full=resolve(root,'.'+name);
  if(!full.startsWith(root+sep)){res.writeHead(403);res.end();return}
  try{
-  const bytes=await readFile(full);
+  const bytes=await readFile(name==='/'+wallpaperPath?resolve(published,wallpaperPath):full);
   res.writeHead(200,{'Content-Type':types[extname(full)]||'application/octet-stream',
    'Cache-Control':'no-store'});res.end(bytes);
  }catch{res.writeHead(404);res.end('Not found')}
@@ -256,6 +260,21 @@ try{
  await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  const liveBoard=page.locator('main .labyrinth-game img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
  await liveBoard.waitFor({timeout:30000});
+ const response=await page.request.get(origin+'/'+wallpaperPath);
+ assert.equal(response.status(),200);
+ assert.equal(response.headers()['content-type'],'image/png');
+ const publishedBytes=await response.body();
+ assert.deepEqual(publishedBytes,await readFile(resolve(root,wallpaperPath)));
+ const expectedWallpaper=verifyWallpaper(publishedBytes);
+ const wallpaper=await page.locator('.app-shell').evaluate(async shell=>{
+  const css=getComputedStyle(shell),url=css.backgroundImage;
+  const img=new Image();img.src='/assets/games/labyrinth-cribbage/labyrinth-wallpaper.png';await img.decode();
+  return {url,size:css.backgroundSize,width:img.naturalWidth,height:img.naturalHeight};
+ });
+ assert.match(wallpaper.url,/labyrinth-wallpaper\.png/);
+ assert.equal(wallpaper.size,'cover');
+ assert.deepEqual({width:wallpaper.width,height:wallpaper.height},expectedWallpaper);
+
  await page.waitForFunction(()=>{
   const img=document.querySelector('main .lab-table .lab-board-art img');
   if(!img?.isConnected||!img.complete||!img.naturalWidth)return false;
@@ -302,6 +321,9 @@ try{
   assert.equal(await dialog.locator('h2').textContent(),['Your hand','Player 2 hand · Dealer','Crib'][i]);
   await dialog.getByRole('button').click();assert.equal(await dialog.count(),0);
  }
+ await page.goto(origin+'/games',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>!!document.querySelector('.app-shell')&&!document.querySelector('.labyrinth-game'));
+ assert.doesNotMatch(await page.locator('.app-shell').evaluate(el=>getComputedStyle(el).backgroundImage),/labyrinth-wallpaper/,'Labyrinth scenery must not leak to other games');
  await journey.close();
  console.log('Labyrinth catalogue → locked game selection → create → bot → start → original board → room resume → My Games PASS');
 
@@ -309,4 +331,5 @@ try{
 }finally{
  if(browser)await browser.close();
  await new Promise(resolve=>server.close(resolve));
+ await rm(published,{recursive:true,force:true});
 }

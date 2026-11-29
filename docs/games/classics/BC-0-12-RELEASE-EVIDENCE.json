@@ -18,6 +18,15 @@
       "approval": "repository-owner",
       "result": "developer-authorized-release",
       "evidenceVersion": 2
+    },
+    "scrabble": {
+      "gameId": "scrabble",
+      "sourceSha": "53dcc20ee6301367885397d7b658fcdc11cabe49",
+      "rulesHash": "9d99898d37c674270cf386bfde04b877b3c835aafc53c2e4c26be45d4ab174a6",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
     }
   }
 }

@@ -117,6 +117,8 @@ A Resource session is `NONE -> OPEN -> CLOSED -> SETTLED` or `NONE -> OPEN -> CA
 
 Metering receipts emit `ReceiptSubmitted`. Receipt identity is domain-separated by chain ID, receipt-registry address, session, cumulative units and usage hash. Cumulative units must be nonzero, strictly advance from the last accepted value and remain within the session cap. Submission is allowed only to the exact node operator or an exact node-scoped `ACTION_SUBMIT_RECEIPT` delegate while the session remains open and unexpired.
 
+Provider or node suspension blocks new routing, offer admission and session creation. Existing open unexpired sessions retain bounded receipt reporting by the original node operator or an unrevoked exact delegate, without new exposure or permission to resume service. Receipt commitments are not verified delivery evidence; submission time does not prove when usage occurred. Closing or cancelling stops further receipts. See [A7.4 receipt authority](../audit/420RESOURCE-8A3-A7.4-receipt-authority.md).
+
 ### Storage lifecycle states
 
 Storage agreements are `NONE -> PROPOSED -> ACTIVE -> COMPLETED`, with cancellation available according to the agreement contract's guarded lifecycle. Storage settlements are `NONE -> OPEN -> FUNDED -> COMPLETE` or enter `ABORTING` before terminal `CANCELLED`. Storage proof, capacity, commitment, manifest and settlement events are the canonical provenance for derived/indexed views; provider-local files, invoices or counters are never canonical substitutes.

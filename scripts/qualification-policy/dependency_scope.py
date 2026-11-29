@@ -1,0 +1,83 @@
+"""Conservative dependency selection for qualification, using complete Git diffs."""
+import argparse
+import json
+import os
+import re
+import subprocess
+
+SCOPES = {"chess", "salad-backend", "salad-web", "auth", "cribbage",
+          "labyrinth-social", "labyrinth-final", "memory"}
+WEB = "bong-goggles/web/"
+SERVICE = "services/bong-goggles-account-social/"
+# Only positive, narrow ownership rules may exclude a suite. Unknown inputs
+# (including shared build, package, route, transport and security files) run all.
+def owner(path):
+    if path.startswith(WEB):
+        p = path[len(WEB):]
+        for game, stem in (("labyrinth", "labyrinth-cribbage"), ("cribbage", "cribbage"),
+                           ("chess", "chess"), ("salad", "word-salad"), ("checkers", "checkers")):
+            if p.startswith("assets/games/" + stem + "/"):
+                return game + "-art"
+        for game in ("labyrinth", "cribbage", "chess", "word-salad", "checkers"):
+            if p == game + ".css" or p.startswith(("core/" + game + "-", "test/" + game + "-", "scripts/" + game + "-")):
+                return game.replace("word-salad", "salad") + "-web"
+    if path.startswith(SERVICE):
+        p = path[len(SERVICE):]
+        for game in ("labyrinth", "cribbage", "chess", "word_salad", "checkers"):
+            if p.startswith("classic_" + game + "_") or p == "classic_" + game + ".go":
+                return game.replace("word_salad", "salad") + "-backend"
+    return "shared-or-unknown"
+
+DEPENDENTS = {
+    "labyrinth-art": set(), "labyrinth-web": {"labyrinth-social", "labyrinth-final"},
+    "labyrinth-backend": {"labyrinth-social", "labyrinth-final", "memory"},
+    "cribbage-art": {"cribbage"}, "cribbage-web": {"cribbage", "labyrinth-social", "labyrinth-final"},
+    "cribbage-backend": {"cribbage", "labyrinth-social", "labyrinth-final", "memory"},
+    "chess-art": {"chess"}, "chess-web": {"chess"}, "chess-backend": {"chess", "memory"},
+    "salad-art": {"salad-web"}, "salad-web": {"salad-web"},
+    "salad-backend": {"salad-backend", "salad-web", "memory"},
+    "checkers-art": set(), "checkers-web": set(), "checkers-backend": {"memory"},
+}
+# Only pure decoration is exempted from unrelated security suites. Any code
+# that touches identity, auth, privacy, security, sessions, routes or shared
+# boundaries is conservatively escalated even when its filename has an owner.
+SENSITIVE = re.compile(r"auth|identity|security|privac|session|route|room|replay|wallet|signer|secret|credential|permission|activation|transport", re.I)
+
+def classify(paths):
+    owners = set()
+    for path in paths:
+        group = owner(path)
+        if group == "shared-or-unknown" or (not group.endswith("-art") and SENSITIVE.search(path.split("/")[-1])):
+            return set(SCOPES), "shared/security/unknown: " + path
+        owners.add(group)
+    if not owners:
+        return set(SCOPES), "empty or unavailable change set"
+    return set().union(*(DEPENDENTS[x] for x in owners)), ", ".join(sorted(owners))
+
+def changed(base, head):
+    # No rename detection: both old and new paths are included. NUL-delimited
+    # names preserve spaces and prevent a crafted path from hiding a change.
+    raw = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", base, head])
+    return [os.fsdecode(p) for p in raw.split(b"\0") if p]
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--scope", required=True, choices=sorted(SCOPES))
+    p.add_argument("--event", required=True)
+    p.add_argument("--base", default="")
+    p.add_argument("--head", required=True)
+    args = p.parse_args()
+    required, reason = set(SCOPES), "manual/release or unavailable comparison"
+    if args.event in ("pull_request", "push") and all(re.fullmatch(r"[0-9a-f]{40}", x) and x != "0"*40 for x in (args.base,args.head)):
+        try:
+            base = subprocess.check_output(["git","merge-base",args.base,args.head], text=True).strip() if args.event == "pull_request" else args.base
+            required, reason = classify(changed(base,args.head))
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    decision = args.scope in required
+    print(json.dumps({"scope": args.scope, "required": decision, "reason": reason, "selected": sorted(required)}))
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+        out.write("required=" + str(decision).lower() + "\n")
+
+if __name__ == "__main__":
+    main()

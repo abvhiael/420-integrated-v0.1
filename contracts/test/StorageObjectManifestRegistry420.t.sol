@@ -70,6 +70,7 @@ contract StorageObjectManifestRegistry420Test {
         e.commitments = new StorageCommitmentRegistry420(address(e.auth), address(e.providers), address(e.nodes), address(e.schemes));ResourceCollateralFixture420.enable(e.providers,address(e.commitments));
         e.capacity = new StorageCapacityRegistry420(address(e.auth), address(e.nodes), address(e.providers));ResourceCollateralFixture420.enable(e.providers,address(e.capacity));
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
+        e.capacity.bindAgreementRegistry(address(e.agreements));
         e.manifests = new StorageObjectManifestRegistry420(address(e.agreements), address(e.commitments));
 
         e.providerId = e.providers.canonicalProviderId(PROVIDER, 1);

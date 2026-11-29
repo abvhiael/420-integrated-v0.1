@@ -33,6 +33,13 @@ export function normalizeCheckersPlayers(r,s){
  }
  return out[colors[s.seat]].kind==='human'?out:null;
 }
+export function normalizeCheckersHistory(r,s){
+ if(!safe(r)||r.data.sequence!==s.sequence||!Array.isArray(r.data.moves)||r.data.moves.length>8192||!['','resignation','agreement','threefold','quiet-limit','no-legal-moves'].includes(r.data.reason))return null;
+ const moves=r.data.moves;
+ if(moves.some((m,i)=>!m||m.sequence!==i+2||![0,1].includes(m.seat)||!['move','move-offer-draw','resign','accept-draw'].includes(m.type)||(m.type.startsWith('move')?![m.from,m.to].every(x=>Number.isInteger(x)&&x>=0&&x<64&&((x>>3)+x%8)%2===1):m.from!==undefined||m.to!==undefined)))return null;
+ if(moves.length!==s.view.revision||s.view.phase==='finished'!==Boolean(r.data.reason))return null;
+ return {moves,reason:r.data.reason};
+}
 export class CheckersController{
  constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
  emit(p){this.state={...this.state,...p};this.onChange(this.state);}
@@ -51,10 +58,16 @@ export class CheckersController{
  const actions=normalizeCheckersActions(await this.client.request('/v1/classic-sessions/'+id+'/checkers-actions'),s);
  const players=normalizeCheckersPlayers(await this.client.request('/v1/classic-sessions/'+id+'/checkers-players'),s);
  if(!players)throw Error('Roster unavailable');
- const events=await this.client.request('/v1/classic-sessions/'+id+'/events?after=0');
- if(!safe(events)||!Array.isArray(events.data.events)||events.data.sequence!==s.sequence)throw Error('History unavailable');
- const history=events.data.events.map(e=>({sequence:e.sequence,kind:e.kind,actorSeat:e.actorSeat}));
- if(history.some((e,i)=>e.sequence!==i+1||typeof e.kind!=='string'||![null,0,1].includes(e.actorSeat)))throw Error('History unavailable');
+ const h=normalizeCheckersHistory(await this.client.request('/v1/classic-sessions/'+id+'/checkers-history'),s);
+ if(!h)throw Error('History unavailable');
+ const history=h.moves;s.reason=h.reason;
+ const presence=await this.client.request('/v1/classic-rooms/'+s.roomId+'/presence',{method:'POST',body:{}});
+ if(safe(presence)&&presence.data.playable===false){
+ const p=presence.data.presence,humans=colors.map((color,i)=>players[color].kind==='human'?i:null).filter(i=>i!==null);
+ if(p?.roomId===s.roomId&&p.leaseSeconds===20&&Array.isArray(p.seats)&&p.seats.length===humans.length&&p.seats.every((v,i)=>v.seat===humans[i]&&typeof v.online==='boolean')){
+ for(const v of p.seats)players[colors[v.seat]].connection=v.online?'connected':'disconnected';
+ }
+ }
  const confirmed=await this.principal();if(gen!==this.generation)return;
  if(confirmed?.subject!==me.subject)throw Error('Identity changed');
  const next={status:actions?'ready':'recovering',session:s,actions:actions||[],players,history};
@@ -72,6 +85,7 @@ export class CheckersController{
  const r=await this.client.request('/v1/classic-sessions/'+s.id+'/action',{method:'POST',body:{requestId,action:'move',expectedSequence:s.sequence+1,move:action}});
  const next=normalizeCheckersSession(r,s.id);
  return gen===this.generation&&!!next&&next.sequence>s.sequence;
+ }catch{return false;
  }finally{if(gen===this.generation){this.busy=false;await this.refresh(s.id);}}
  }
  async rematch(){
@@ -81,6 +95,7 @@ export class CheckersController{
  const r=await this.client.request('/v1/classic-sessions/'+s.id+'/rematch',{method:'POST',body:{requestId:globalThis.crypto.randomUUID()}});
  const room=r.status===201&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false?normalizeClassicRoom(r.data.room,true):null;
  if(gen!==this.generation||room?.gameId!=='checkers'||room.host!==actor)return null;return room.id;
+ }catch{return null;
  }finally{if(gen===this.generation)this.busy=false;}
  }
 }

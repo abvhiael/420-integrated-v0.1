@@ -35,6 +35,7 @@ func ckBotEval(d checkersData,seat int)int{
 // transposition table or retained search tree is allocated.
 const ckBotMaxStack = 61
 var ckBotSearchSlots = make(chan struct{},1)
+type ckBotSlotKey struct{}
 type ckBotSearch struct{ctx context.Context; budget *RuleBudget; nodes int; stack int}
 func (s *ckBotSearch) charge()bool{
  if s.ctx.Err()!=nil||s.nodes<=0||s.budget.Charge(1)!=nil{return false};s.nodes--;return true
@@ -114,7 +115,7 @@ func (p checkersBotPolicy) choose(ctx context.Context,raw json.RawMessage,level 
  _,duration,_:=botLimits(level)
  ctx,cancel:=context.WithTimeout(ctx,duration);defer cancel()
  if b.Charge(1)!=nil{return result(),nil}
- select{case ckBotSearchSlots<-struct{}{}:defer func(){<-ckBotSearchSlots}();default:return result(),nil}
+ if ctx.Value(ckBotSlotKey{})!=true{select{case ckBotSearchSlots<-struct{}{}:defer func(){<-ckBotSearchSlots}();default:return result(),nil}}
 
  s:=ckBotSearch{ctx:ctx,budget:b,nodes:nodes}
  for horizon:=1;horizon<=depth;horizon++{
@@ -127,7 +128,7 @@ func (p checkersBotPolicy) choose(ctx context.Context,raw json.RawMessage,level 
   }
   if !complete{break};chosen=round
  }
- if ctx.Err()==context.DeadlineExceeded{return result(),nil}
+ if ctx.Err()==context.DeadlineExceeded{return append(json.RawMessage(nil),candidates[0].raw...),nil}
  if ctx.Err()!=nil{return result(),ctx.Err()}
  return result(),nil
 }

@@ -109,6 +109,7 @@ contract StorageSettlementRegistry420Test {
         e.proofs = new StorageProofRegistry420(address(e.commitments), address(e.schemes), address(e.nodes));
         e.capacity = new StorageCapacityRegistry420(address(e.auth), address(e.nodes), address(e.providers));ResourceCollateralFixture420.enable(e.providers,address(e.capacity));
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
+        e.capacity.bindAgreementRegistry(address(e.agreements));
         e.settlements = new StorageSettlementRegistry420(address(e.agreements), address(e.proofs));e.agreements.bindSettlementController(address(e.settlements));
         e.vault = new MockStorageSettlementVault420();
     }

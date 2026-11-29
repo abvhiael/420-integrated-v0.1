@@ -160,8 +160,8 @@ func previousMatchRequest(ctx context.Context,tx *sql.Tx,viewer,requestID string
  return roomID,nil
 }
 func newMatchLobby(ctx context.Context,tx *sql.Tx,viewer,requestID string,digest [32]byte,game string,seats []ClassicSeat,source any)(string,error){
- if (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess")||len(seats)<2||len(seats)>4||seats[0].Subject!=viewer||seats[0].Controller!="human"{return "",ErrInvalid}
- if game=="chess"&&len(seats)!=2{return "",ErrInvalid}
+ if (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!="checkers")||len(seats)<2||len(seats)>4||seats[0].Subject!=viewer||seats[0].Controller!="human"{return "",ErrInvalid}
+ if (game=="chess"||game=="checkers")&&len(seats)!=2{return "",ErrInvalid}
  format:=""
  if game=="labyrinth-cribbage"&&len(seats)==4&&seats[0].Team!=seats[2].Team{format="individual"}
  if game=="labyrinth-cribbage"&&len(seats)==4&&format==""{format="partnerships"}
@@ -253,7 +253,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  if !uuid.MatchString(viewer)||!uuid.MatchString(oldID)||!uuid.MatchString(requestID){return empty,ErrInvalid}
  previous,e:=s.Get(ctx,viewer,oldID)
  if e!=nil{return empty,e}
- if previous.GameID!="cribbage"&&previous.GameID!="labyrinth-cribbage"&&previous.GameID!="chess"||previous.Status!="finished"&&previous.Status!="resigned"&&previous.Status!="timed_out"{
+ if previous.GameID!="cribbage"&&previous.GameID!="labyrinth-cribbage"&&previous.GameID!="chess"&&previous.GameID!="checkers"||previous.Status!="finished"&&previous.Status!="resigned"&&previous.Status!="timed_out"{
   return empty,ErrConflict
  }
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()

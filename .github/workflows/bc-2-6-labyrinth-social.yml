@@ -16,7 +16,13 @@ on:
 permissions:
   contents: read
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: labyrinth-social
   verified-social-ui:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -36,6 +42,8 @@ jobs:
           node --check bong-goggles/web/core/labyrinth-route-runtime.js
           node --test bong-goggles/web/test/labyrinth-social.test.js bong-goggles/web/test/labyrinth-human-multiplayer.test.js bong-goggles/web/test/cribbage-social.test.js
   two-identity-postgres-social:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     services:

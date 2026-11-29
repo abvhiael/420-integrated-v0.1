@@ -12,7 +12,13 @@ concurrency:
   group: bc36-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: chess
   chess-web:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     defaults:
@@ -45,6 +51,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
   chess-postgresql:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 14
     services:

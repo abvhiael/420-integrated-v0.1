@@ -23,6 +23,17 @@ class DependencyTests(unittest.TestCase):
     def test_combined(self):
         self.assertEqual(classify(["bong-goggles/web/assets/games/chess/a.png",
                                    "bong-goggles/web/assets/games/word-salad/b.png"])[0], {"chess","salad-web"})
+    def test_checkers_art(self):
+        self.assertEqual(classify(["bong-goggles/web/assets/games/checkers/boards/board.png"])[0],
+                         {"checkers-art","checkers-web"})
+    def test_checkers_web(self):
+        self.assertEqual(classify(["bong-goggles/web/core/checkers-players.js"])[0],
+                         {"checkers-art","checkers-web"})
+    def test_checkers_backend(self):
+        self.assertEqual(classify(["services/bong-goggles-account-social/classic_checkers_rules.go"])[0],
+                         {"checkers-backend","checkers-web","memory"})
+    def test_checkers_session_security(self):
+        self.assertEqual(classify(["bong-goggles/web/core/checkers-session.js"])[0], SCOPES)
     def test_empty(self):
         self.assertEqual(classify([])[0], SCOPES)
 

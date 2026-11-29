@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15324106587/zip",
+  "created_at": "2026-11-29T18:30:37Z",
+  "digest": "sha256:e256ff3e65fdfc6e7aff5bbc0d7bf501ad524475b2e17abd3c8635a5b5ebe886",
+  "expired": false,
+  "expires_at": "2026-12-06T18:08:29Z",
+  "id": 15324106587,
+  "name": "bc442-fixture-browser-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNTMyNDEwNjU4Nw==",
+  "size_in_bytes": 37973958,
+  "updated_at": "2026-11-29T18:30:37Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15324106587",
+  "workflow_run": {
+    "head_branch": "ck-4-2-player-interface",
+    "head_repository_id": 1345598861,
+    "head_sha": "6a0b502d80b911db19f76d0edc8864bf859ff99f",
+    "id": 46293515621,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15323483140/zip",
+  "created_at": "2026-11-29T18:27:55Z",
+  "digest": "sha256:060416e0d66951472b107731eb67e6876e349f51ac90ee27a6f0f61aa89c6638",
+  "expired": false,
+  "expires_at": "2026-12-06T18:08:29Z",
+  "id": 15323483140,
+  "name": "ck41-browser-screenshots",
+  "node_id": "MDg6QXJ0aWZhY3QxNTMyMzQ4MzE0MA==",
+  "size_in_bytes": 4263985,
+  "updated_at": "2026-11-29T18:27:55Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15323483140",
+  "workflow_run": {
+    "head_branch": "ck-4-2-player-interface",
+    "head_repository_id": 1345598861,
+    "head_sha": "6a0b502d80b911db19f76d0edc8864bf859ff99f",
+    "id": 46293515653,
+    "repository_id": 1345598861
+  }
+}

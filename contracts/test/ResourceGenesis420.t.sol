@@ -1142,11 +1142,12 @@ contract ResourceGenesis420Test {
     }
 
     function testA71ChainAndRegistryDeploymentIsolation() public {
+        // Set explicit chain IDs before funding either chain; avoid optimizer caching CHAINID.
+        vm.chainId(42001);
         Env memory e=setup();
         (,,bytes32 offer)=activateRelay(e);
-        uint256 originalChain=block.chainid;
         bytes32 first=_a71Open(e,e.sessions,BOB,offer,7);
-        vm.chainId(originalChain ^ 1);
+        vm.chainId(42002);
         bytes32 otherChain=e.sessions.canonicalSessionId(BOB,offer,7);
         require(otherChain!=first,"chain replay");
         // Changing the chain ID in place invalidates the original chain-bound collateral.
@@ -1158,7 +1159,7 @@ contract ResourceGenesis420Test {
         (,,bytes32 foreignOffer)=activateRelay(foreign);
         require(foreignOffer==offer,"offer fixture identity drift");
         _a71Open(foreign,foreign.sessions,BOB,foreignOffer,7);
-        vm.chainId(originalChain);
+        vm.chainId(42001);
         require(e.sessions.canonicalSessionId(BOB,offer,7)==first,"chain restoration");
         ResourceSessionRegistry420 secondRegistry=new ResourceSessionRegistry420(address(e.offers),address(e.auth));
         ResourceCollateralFixture420.enable(e.providers,address(secondRegistry));

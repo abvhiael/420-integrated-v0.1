@@ -20,3 +20,19 @@
 @media(forced-colors:active){.ck-target,.ck-selection,.ck-capture,.ck-last,.ck-hit:focus-visible{stroke:Highlight;forced-color-adjust:none}.ck-board-status,.ck-flip{color:CanvasText;background:Canvas}}
 
 .ck-player-panels{display:grid;gap:.75rem;flex:1 1 16rem;min-width:0}.ck-player-panel{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:.75rem;background:#08291ef2;border:2px solid #927c46;border-radius:.65rem;padding:.75rem;overflow-wrap:anywhere}.ck-player-panel[data-ck-status=active],.ck-player-panel[data-ck-status=winner]{border-color:#f6dc83}.ck-player-panel img{width:100%;height:auto;align-self:start}.ck-player-panel h3,.ck-player-panel p{margin:0 0 .4rem}.ck-player-panel dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:0}.ck-player-panel dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums}@media(max-width:600px){.ck-player-panels{flex-basis:100%}}@media(forced-colors:active){.ck-player-panel{color:CanvasText;background:Canvas;border-color:CanvasText}.ck-player-panel[data-ck-status=active]{border-color:Highlight}}
+
+/* CK-4.3: responsive direct tabletop inputs and redundant non-colour cues. */
+.ck-live-match,.ck-live-match>[data-ck-live-board]{width:100%;min-width:0;max-width:100%}
+.ck-live-match>[data-ck-live-board]{max-width:58rem;margin-inline:auto}
+.ck-live-match [data-ck-controls]{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding-block:.75rem}
+.ck-live-match button{min-height:44px;padding:.65rem .9rem;white-space:normal}
+.ck-live-match button:focus-visible,.ck-flip:focus-visible{outline:3px solid #fff4b5;outline-offset:3px}
+.ck-king-mark,.ck-selected-mark{pointer-events:none;fill:#fff;stroke:#111;stroke-width:7;paint-order:stroke;font-size:64px;font-weight:900}
+.ck-selected-mark{font-size:54px}
+.ck-selection{stroke-dasharray:18 8}
+.ck-dragging,.ck-dragging .ck-hit{cursor:grabbing}
+.ck-input-help{font-size:.9rem;line-height:1.5}
+.ck-resign-confirm{max-width:min(90vw,28rem);padding:1.25rem;background:#08291e;color:#f5e6b9;border:2px solid #f6dc83;border-radius:.65rem}
+.ck-resign-confirm::backdrop{background:#000a}
+.ck-resign-confirm form{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(forced-colors:active){.ck-king-mark,.ck-selected-mark{fill:CanvasText;stroke:Canvas}.ck-resign-confirm{background:Canvas;color:CanvasText;border-color:CanvasText}}

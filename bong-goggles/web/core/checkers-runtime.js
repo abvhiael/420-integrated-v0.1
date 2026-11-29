@@ -30,7 +30,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
    const canOffer=actions.some(a=>a.type==='move-offer-draw');
    button(offer?'Cancel draw offer':'Offer draw with next completed move',()=>{offer=!offer;paint();},!canOffer);
    if(actions.some(a=>a.type==='accept-draw')){button('Accept draw',()=>void c.act({type:'accept-draw'}));button('Decline draw — continue playing',()=>{offer=false;const n=doc.createElement('p');n.textContent='Playing your next move declines the offer.';controls.append(n);});}
-   button('Resign',()=>{if(win.confirm('Resign this match?'))void c.act({type:'resign'});},!actions.some(a=>a.type==='resign'));
+   button('Resign',()=>{if(!c.state.actions.some(a=>a.type==='resign')||c.state.session?.id!==s.id)return;if(win.confirm('Resign this match? This ends your game and awards victory to your opponent.')){if(c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session.sequence===s.sequence&&c.state.actions.some(a=>a.type==='resign'))void c.act({type:'resign'});}},!actions.some(a=>a.type==='resign'));
   }else{
    const result=doc.createElement('p');result.textContent=(s.view.winner?s.view.winner+' wins':'Draw')+' · '+s.reason;controls.append(result);
    button('Request rematch',async()=>{const room=await c.rematch();if(room)win.location.assign('/games/rooms/'+room);else status.textContent='Rematch not confirmed. Check Multiplayer Rooms.';},!ready);

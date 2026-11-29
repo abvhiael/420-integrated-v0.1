@@ -64,6 +64,7 @@ try{
  assert.match(await page.locator('[data-ck-history]').innerText(),/offers draw/);
  online=false;await page.evaluate(()=>ck.refresh());
  await page.locator('[data-ck-color=red]').getByText(/Disconnected/).waitFor({timeout:15000});
+ page.once('dialog',d=>d.dismiss());await page.getByRole('button',{name:'Resign',exact:true}).click();assert.notEqual(submitted.at(-1),'resign');assert.equal(view.phase,'active');
  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Resign',exact:true}).click();
  await page.getByRole('button',{name:'Request rematch'}).waitFor();
  await page.screenshot({path:'checkers-players-'+width+'.png',fullPage:true});

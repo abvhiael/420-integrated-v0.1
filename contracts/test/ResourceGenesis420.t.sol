@@ -18,7 +18,7 @@ import "../src/resource/StorageProofRegistry420.sol";
 import "../src/resource/StorageAgreementRegistry420.sol";
 import "../src/resource/IStorageProofVerifier420.sol";
 
-interface VmResource420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; }
+interface VmResource420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; function chainId(uint256) external; }
 // Shared legacy fixture retained for collateral custody tests; lifecycle tests use the real registry.
 contract MockResourceCaps420 is ICapabilityRegistry420 {
     mapping(bytes32=>bool) internal ok;
@@ -1099,5 +1099,90 @@ contract ResourceGenesis420Test {
         require(!e.offers.isEffective(offer),"stale offer exceeds policy");
         _denyCollateralIdentity(ALICE,address(e.offers),publish,ResourceOfferRegistry420.InvalidOffer.selector);
         _denyCollateralIdentity(BOB,address(e.sessions),open,ResourceSessionRegistry420.InvalidSession.selector);
+    }
+
+    // A7.1: exercise actual session creation and real collateral reservations.
+    function _a71Open(Env memory e, ResourceSessionRegistry420 registry, address consumer, bytes32 offer, uint256 nonce) internal returns(bytes32 id) {
+        bytes32 expected=keccak256(abi.encode("420/RESOURCE/SESSION/V1",block.chainid,address(registry),consumer,offer,nonce));
+        require(registry.canonicalSessionId(consumer,offer,nonce)==expected,"session ABI derivation");
+        vm.prank(consumer);
+        id=registry.openCanonicalSession(offer,10,uint64(block.timestamp+90),nonce);
+        require(id==expected,"returned session identity");
+        ResourceSessionRegistry420.Session memory session=registry.getSession(id);
+        require(session.exists && session.consumer==consumer && session.offerId==offer && session.maxUnits==10 && session.maxSpend420==20 && session.state==ResourceSessionRegistry420.State.OPEN,"session binding");
+        require(registry.collateralReservation(id)!=0 && registry.isOpen(id),"missing exposure");
+        require(e.offers.isEffective(offer),"offer inactive");
+    }
+
+    function testA71ConsumerOfferNonceAndPreemption() public {
+        Env memory e=setup();
+        (,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 target=e.sessions.canonicalSessionId(BOB,offer,7);
+        uint64 expiry=uint64(block.timestamp+90);
+        _denyCollateralIdentity(DELEGATE,address(e.sessions),abi.encodeCall(e.sessions.openSession,(target,offer,uint128(10),expiry)),ResourceSessionRegistry420.InvalidSession.selector);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openSession,(keccak256("arbitrary"),offer,uint128(10),expiry)),ResourceSessionRegistry420.InvalidSession.selector);
+        require(e.sessions.collateralReservation(target)==0 && !e.sessions.isOpen(target),"legacy preemption");
+        bytes32 attacker=_a71Open(e,e.sessions,DELEGATE,offer,7);
+        require(attacker!=target && !e.sessions.isOpen(target),"foreign nonce preemption");
+        bytes32 first=_a71Open(e,e.sessions,BOB,offer,7);
+        require(first==target,"consumer target changed");
+        bytes32 reservation=e.sessions.collateralReservation(first);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(11),expiry,uint256(7))),ResourceSessionRegistry420.SessionExists.selector);
+        require(e.sessions.getSession(first).maxUnits==10 && e.sessions.collateralReservation(first)==reservation,"duplicate changed exposure");
+        bytes32 otherNonce=_a71Open(e,e.sessions,BOB,offer,8);
+        bytes32 terms=keccak256("A7.1 second offer");
+        bytes32 otherOffer=e.offers.canonicalOfferId(node,2,1000,terms,expiry);
+        vm.prank(ALICE);
+        e.offers.publishOffer(otherOffer,node,2,1000,terms,expiry);
+        bytes32 second=_a71Open(e,e.sessions,BOB,otherOffer,7);
+        require(second!=first && second!=attacker && second!=otherNonce && otherNonce!=first,"offer or nonce collision");
+        vm.prank(BOB);
+        e.sessions.cancelSession(first);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),expiry,uint256(7))),ResourceSessionRegistry420.SessionExists.selector);
+    }
+
+    function testA71ChainAndRegistryDeploymentIsolation() public {
+        // Set explicit chain IDs before funding either chain; avoid optimizer caching CHAINID.
+        vm.chainId(42001);
+        Env memory e=setup();
+        (,,bytes32 offer)=activateRelay(e);
+        bytes32 first=_a71Open(e,e.sessions,BOB,offer,7);
+        vm.chainId(42002);
+        bytes32 otherChain=e.sessions.canonicalSessionId(BOB,offer,7);
+        require(otherChain!=first,"chain replay");
+        // Changing the chain ID in place invalidates the original chain-bound collateral.
+        // A real second chain must establish its own collateral and provider state.
+        require(!e.offers.isEffective(offer),"foreign chain collateral accepted");
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),uint64(block.timestamp+90),uint256(7))),ResourceSessionRegistry420.InvalidSession.selector);
+        require(e.sessions.collateralReservation(otherChain)==0,"foreign chain exposure");
+        Env memory foreign=setup();
+        (,,bytes32 foreignOffer)=activateRelay(foreign);
+        require(foreignOffer==offer,"offer fixture identity drift");
+        _a71Open(foreign,foreign.sessions,BOB,foreignOffer,7);
+        vm.chainId(42001);
+        require(e.sessions.canonicalSessionId(BOB,offer,7)==first,"chain restoration");
+        ResourceSessionRegistry420 secondRegistry=new ResourceSessionRegistry420(address(e.offers),address(e.auth));
+        ResourceCollateralFixture420.enable(e.providers,address(secondRegistry));
+        bytes32 otherRegistry=_a71Open(e,secondRegistry,BOB,offer,7);
+        require(otherRegistry!=first && otherRegistry!=otherChain,"registry replay");
+        require(e.sessions.collateralReservation(otherRegistry)==0 && secondRegistry.collateralReservation(first)==0,"registry state alias");
+        require(e.sessions.collateralReservation(first)!=secondRegistry.collateralReservation(otherRegistry),"reservation alias");
+    }
+
+    function testA71RejectExpiredOfferAndUnitBoundsWithoutExposure() public {
+        Env memory e=setup();
+        (,,bytes32 offer)=activateRelay(e);
+        bytes32 target=e.sessions.canonicalSessionId(BOB,offer,7);
+        uint64 expiry=uint64(block.timestamp+90);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(1001),expiry,uint256(7))),ResourceSessionRegistry420.InvalidSession.selector);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(0),expiry,uint256(7))),ResourceSessionRegistry420.InvalidSession.selector);
+        require(!e.sessions.isOpen(target) && e.sessions.collateralReservation(target)==0,"invalid units reserved");
+        vm.prank(BOB);
+        bytes32 accepted=e.sessions.openCanonicalSession(offer,1000,expiry,7);
+        require(accepted==target && e.sessions.getSession(accepted).maxSpend420==2000,"exact offer maximum denied");
+        vm.warp(e.offers.getOffer(offer).validUntil);
+        bytes32 expired=e.sessions.canonicalSessionId(BOB,offer,8);
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(1),uint64(block.timestamp+90),uint256(8))),ResourceSessionRegistry420.InvalidSession.selector);
+        require(!e.sessions.isOpen(expired) && e.sessions.collateralReservation(expired)==0,"expired offer reserved");
     }
 }

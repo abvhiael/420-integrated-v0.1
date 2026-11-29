@@ -1,1 +1,20 @@
 .ck-foundation{padding:1rem;border-radius:1rem;color:#f5e6b9;background:#08291e url('/assets/games/checkers/backgrounds/checkers-wallpaper.webp') center/cover no-repeat}.ck-foundation>p,.ck-foundation>h2,.ck-foundation>nav,.ck-foundation>.games-account{background:#08291ef2;padding:.75rem;border-radius:.5rem}.ck-foundation a{color:#f6dc83}.ck-foundation nav{display:flex;flex-wrap:wrap;gap:.75rem}.ck-foundation nav a{padding:.4rem;min-height:44px}.ck-foundation nav a[aria-current=page]{text-decoration:underline;font-weight:bold}.ck-art-preview{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}.ck-art-preview>img{width:min(100%,32rem);height:auto}.ck-portraits{display:flex;gap:.5rem}.ck-portraits img{width:5rem;height:5rem;object-fit:contain}.ck-foundation a:focus-visible{outline:3px solid #f6dc83;outline-offset:3px}@media(forced-colors:active){.ck-foundation{background:Canvas;color:CanvasText}.ck-foundation a{color:LinkText}.ck-foundation>p,.ck-foundation>h2,.ck-foundation>nav{background:Canvas}}
+
+.ck-board-host{width:min(100%,58rem);min-width:0;flex:1 1 34rem}
+.ck-board-host>img,.ck-board-svg{display:block;width:100%;height:auto;aspect-ratio:2048/1892}
+.ck-board-svg{overflow:visible;isolation:isolate;touch-action:manipulation}
+.ck-board-art,.ck-piece,.ck-last,.ck-target,.ck-selection,.ck-capture,.ck-coordinate,.ck-promotion{pointer-events:none}
+.ck-hit{fill:transparent;stroke:transparent;cursor:pointer}
+.ck-hit[aria-disabled=true]{cursor:default}
+.ck-hit:focus-visible{outline:none;stroke:#fff4b5;stroke-width:8}
+.ck-last{fill:#f6db7940;stroke:#d5ab42;stroke-width:4}
+.ck-target{fill:#5cf2a1a0;stroke:#e9ffed;stroke-width:5}
+.ck-selection{fill:none;stroke:#ffe08a;stroke-width:9;filter:drop-shadow(0 0 9px #ffbe40)}
+.ck-capture{fill:#ffcc4b;stroke:#382000;stroke-width:5}
+.ck-coordinate{fill:#f7e7b1;stroke:#132c21;stroke-width:3;paint-order:stroke;font-size:48px;font-weight:bold}
+.ck-promotion{fill:#e8edf4;stroke:#424c5c;stroke-width:4;paint-order:stroke;font-size:80px}
+.ck-board-status{padding:.65rem;background:#08291ef2;border-radius:.5rem}
+.ck-flip{min-height:44px;padding:.5rem 1rem;background:#163b2a;color:#f6dc83;border:1px solid #d6bb6a;border-radius:.4rem}
+@media(max-width:600px){.ck-foundation{padding:.5rem}.ck-board-host{flex-basis:100%}.ck-portraits{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ck-board-svg *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.ck-target,.ck-selection,.ck-capture,.ck-last,.ck-hit:focus-visible{stroke:Highlight;forced-color-adjust:none}.ck-board-status,.ck-flip{color:CanvasText;background:Canvas}}

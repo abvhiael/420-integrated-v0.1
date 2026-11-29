@@ -1,4 +1,4 @@
-name: CK-5.1 Checkers Game Creation
+name: CK-5.1/5.2 Checkers Game Creation and Persistence
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - 'bong-goggles/web/core/checkers-*.js'
       - 'bong-goggles/web/checkers.css'
       - 'bong-goggles/web/test/checkers-local.test.js'
+      - 'bong-goggles/web/test/checkers-persistence.test.js'
       - 'bong-goggles/web/test/checkers-practice-browser.mjs'
       - 'bong-goggles/web/scripts/qualify-web.mjs'
   workflow_dispatch:
@@ -35,7 +36,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock --no-audit --no-fund
       - name: Dedicated local game rules and computer opponents
-        run: node --test test/checkers-local.test.js
+        run: node --test test/checkers-local.test.js test/checkers-persistence.test.js
       - name: Build and verify publication and bounded assets
         run: |
           npm run check

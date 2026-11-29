@@ -54,6 +54,7 @@ test('BC-0.2 all 25 and legacy game detail pages survive direct loads without fa
   assert.match(html,/href="\/games" data-route="games"/);
   assert.match(html,/class="games-game-page__notice" role="status"/);
   assert.doesNotMatch(html,/<button[^>]*>Start game/);
+  if(game.id==='checkers'){assert.match(html,/Start local game/);assert.match(html,/Online Gameplay not released/);}else assert.doesNotMatch(html,/data-ck-practice/);
   assert.doesNotMatch(html,/data-action="game-invite"/);
  }
  // BC-1.4 has a real private-session frontend, but no public Play activation.

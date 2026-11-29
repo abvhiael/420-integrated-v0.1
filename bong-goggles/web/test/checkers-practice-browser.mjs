@@ -36,7 +36,7 @@ try{
  await form.locator('[name=mode]').selectOption('local');
  assert.equal(await form.locator('[name=difficulty]').isDisabled(),true);
  await form.locator('[name=color]').selectOption('black');
- await page.getByRole('button',{name:'Start game'}).click();
+ await page.getByRole('button',{name:'Start local game'}).click();
  await status.getByText('black to move',{exact:true}).waitFor();
  const initial=await pieces();assert.equal(initial.length,24);assert.equal(initial.filter(p=>/[BR]$/.test(p)).length,0);
  await move(17,24);await status.getByText('red to move',{exact:true}).waitFor();
@@ -53,19 +53,19 @@ try{
  await form.locator('[name=mode]').selectOption('computer');
  await form.locator('[name=difficulty]').selectOption(difficulty);
  await form.locator('[name=color]').selectOption('red');
- await page.getByRole('button',{name:'Start game'}).click();
+ await page.getByRole('button',{name:'Start local game'}).click();
  await status.getByText('red to move',{exact:true}).waitFor({timeout:15000});
  assert.notDeepEqual(await pieces(),initial);
- assert.match(await page.locator('[data-ck-color=black]').innerText(),new RegExp(difficulty,'i'));
- assert.equal(await page.locator('[data-ck-color=red] h3').innerText(),'You');
+ assert.match(await page.locator('[data-ck-local-players] [data-ck-color=black]').innerText(),new RegExp(difficulty,'i'));
+ assert.equal(await page.locator('[data-ck-local-players] [data-ck-color=red] h3').innerText(),'You');
  await confirm('New game');
  }
  await form.locator('[name=mode]').selectOption('computer');await form.locator('[name=color]').selectOption('black');
- await page.getByRole('button',{name:'Start game'}).click();
+ await page.getByRole('button',{name:'Start local game'}).click();
  await move(17,24);await status.getByText('black to move',{exact:true}).waitFor({timeout:15000});
  assert.notDeepEqual(await pieces(),initial);
  await confirm('New game');
- await form.locator('[name=color]').selectOption('random');await page.getByRole('button',{name:'Start game'}).click();
+ await form.locator('[name=color]').selectOption('random');await page.getByRole('button',{name:'Start local game'}).click();
  await status.getByText(/(black|red) to move/).waitFor({timeout:15000});
  assert.equal(await page.getByRole('heading',{name:'You',exact:true}).count(),1);
  assert.ok(await page.locator('[data-ck-local-board] .ck-board-svg').evaluate(n=>n.getBoundingClientRect().right<=innerWidth));

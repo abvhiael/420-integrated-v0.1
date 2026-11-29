@@ -164,6 +164,7 @@ contract StorageObjectManifestRegistry420 is I420System {
         (StorageAgreementRegistry420.Agreement memory agreement, StorageCommitmentRegistry420.Commitment memory commitment) =
             _validatedBacking(manifest, agreementId, shardSizeBytes);
 
+        if (shardRoot != commitment.contentRoot) revert InvalidPlacement();
         placementId = canonicalPlacementId(manifestId, shardIndex);
         if (_placements[placementId].exists) revert PlacementExists();
         _placements[placementId] = Placement({
@@ -211,6 +212,7 @@ contract StorageObjectManifestRegistry420 is I420System {
         (StorageAgreementRegistry420.Agreement memory agreement, StorageCommitmentRegistry420.Commitment memory commitment) =
             _validatedBacking(manifest, agreementId, placement.shardSizeBytes);
 
+        if (placement.shardRoot != commitment.contentRoot) revert InvalidPlacement();
         bytes32 oldAgreementId = placement.agreementId;
         bytes32 oldCommitmentId = placement.commitmentId;
         bytes32 oldNodeId = placement.nodeId;

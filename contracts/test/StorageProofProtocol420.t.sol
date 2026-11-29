@@ -78,6 +78,15 @@ contract StorageProofProtocol420Test {
         e.commitments.registerCommitment(commitmentId, e.nodeId, e.schemeId, keccak256("content-root"), keccak256("replica-root"), 1_048_576, uint64(block.timestamp), uint64(block.timestamp + 3600), keccak256("commitment-meta"));
     }
 
+    function testA8SchemeRejectsNonContractVerifierEvenWithExactGrant() public {
+        Env memory e = setup();
+        bytes32 id = keccak256("A8 no code verifier");
+        e.caps.set(GOVERNOR,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(id),true);
+        vm.prank(GOVERNOR);
+        (bool ok,) = address(e.schemes).call(abi.encodeCall(e.schemes.registerScheme,(id,address(0x123456),StorageProofIds420.PROOF_AUDIT_RESPONSE,keccak256("spec"),uint64(60))));
+        require(!ok && !e.schemes.isActive(id),"non-contract verifier accepted");
+    }
+
     function testProofSchemeRegistrationIsDefaultDeny() public {
         MockStorageProofCaps420 caps = new MockStorageProofCaps420();
         ResourceAuthorization420 auth = new ResourceAuthorization420(address(caps));

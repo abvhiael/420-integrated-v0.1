@@ -109,6 +109,7 @@ contract StorageSettlementRegistry420Test {
         e.proofs = new StorageProofRegistry420(address(e.commitments), address(e.schemes), address(e.nodes));
         e.capacity = new StorageCapacityRegistry420(address(e.auth), address(e.nodes), address(e.providers));ResourceCollateralFixture420.enable(e.providers,address(e.capacity));
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
+        e.capacity.bindAgreementRegistry(address(e.agreements));
         e.settlements = new StorageSettlementRegistry420(address(e.agreements), address(e.proofs));e.agreements.bindSettlementController(address(e.settlements));
         e.vault = new MockStorageSettlementVault420();
     }
@@ -189,6 +190,20 @@ contract StorageSettlementRegistry420Test {
         e.settlements.settleWindow(settlementId, 0, proofId);
         require(e.vault.released() == 10_000 && e.vault.reserved() == 30_000, "release accounting");
         require(e.settlements.windowState(settlementId, 0) == StorageSettlementRegistry420.WindowState.PAID, "window state");
+    }
+
+    function testA8VerifiedWindowCannotBeRefundedAfterDeadline() public {
+        Env storage e = env;
+        (bytes32 agreementId, bytes32 commitmentId,,) = activateAgreement(e);
+        bytes32 settlementId = openAndFund(e, agreementId);
+        (uint64 epoch,uint64 deadline) = e.settlements.windowTiming(settlementId,0);
+        vm.warp(epoch);
+        bytes32 proofId = e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,0,epoch),epoch,hex"4201");
+        vm.warp(uint256(deadline)+1);
+        (bool ok,) = address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(settlementId,uint32(0))));
+        require(!ok && e.vault.cancelled()==0,"verified window refunded");
+        e.settlements.settleWindow(settlementId,0,proofId);
+        require(e.vault.released()==10_000,"valid proof not paid");
     }
 
     function testWrongChallengeCannotReleaseEscrow() public {

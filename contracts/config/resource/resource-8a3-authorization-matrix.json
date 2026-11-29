@@ -577,8 +577,8 @@
         "service": "STORE only",
         "economicLimits": "Positive bytes within capacity; zero-exposure collateral reservation",
         "governanceEmergency": "No direct governance override",
-        "lifecycle": "Active STORE node; future release; unique reservation",
-        "openFinding": "A8: agreement ID supplied before authoritative matching"
+        "lifecycle": "Active STORE node; canonical proposed agreement with exact node, size and expiry; unique reservation",
+        "openFinding": "A8: canonical agreement binding implemented; qualification pending"
       },
       {
         "operation": "releaseCapacity",
@@ -593,6 +593,20 @@
         "governanceEmergency": "No direct governance override",
         "lifecycle": "Active reservation; releaseAfter reached; once",
         "openFinding": "none"
+      },
+      {
+        "operation": "bindAgreementRegistry",
+        "principal": "GovernanceTimelock",
+        "directOwnership": "Governance only",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Agreement registry address and runtime code hash; reciprocal capacity getter",
+        "service": "STORE only",
+        "economicLimits": "No value transfer",
+        "governanceEmergency": "One-time canonical GovernanceTimelock binding",
+        "lifecycle": "Unbound to bound; deployed registry with matching capacity",
+        "openFinding": "A8: qualification pending"
       }
     ],
     "StorageCommitmentRegistry420": [
@@ -898,6 +912,11 @@
         "lifecycle": "ABORTING; positive count; range within reserved; all finalized→CANCELLED",
         "openFinding": "none"
       }
+    ]
+  },
+  "readOnlyOperations": {
+    "StorageAgreementRegistry420": [
+      "reservationTerms"
     ]
   }
 }

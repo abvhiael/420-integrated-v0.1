@@ -27,6 +27,9 @@ contract MockResourceCaps420 is ICapabilityRegistry420 {
     function grant(bytes32) external pure returns(CapabilityGrant memory g){return g;}
     function isAuthorized(address p,bytes32 c,bytes32 a,bytes32 s,uint256) external view returns(bool){return ok[key(p,c,a,s)];}
 }
+contract A8CapacityVerifier420 is IStorageProofVerifier420 {
+    function verifyStorageProof(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint64,bytes calldata) external pure returns(bool) { return true; }
+}
 contract ResourceGenesis420Test {
     VmResource420 constant vm=VmResource420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant ALICE=address(0xA11CE); address constant BOB=address(0xB0B); address constant SETTLER=address(0x420); address constant DELEGATE=address(0xD311);
@@ -894,6 +897,22 @@ contract ResourceGenesis420Test {
         require(!e.auth.isNodeAuthorized(DELEGATE,provider,ids[1],ResourceIds420.ACTION_PUBLISH_OFFER),"revoked sibling control grant active");
     }
 
+    function _a8CapacityProposal(Env memory e, StorageCapacityRegistry420 capacity, bytes32 node) internal returns(bytes32) {
+        StorageProofSchemeRegistry420 schemes = new StorageProofSchemeRegistry420(address(e.auth));
+        bytes32 scheme = keccak256("A8 capacity scheme");
+        e.caps.createGrant(keccak256("A8 capacity scheme grant"),address(this),ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(scheme),0,0,0,0,0);
+        schemes.registerScheme(scheme,address(new A8CapacityVerifier420()),StorageProofIds420.PROOF_AVAILABILITY_WINDOW,keccak256("spec"),300);
+        StorageCommitmentRegistry420 commitments = new StorageCommitmentRegistry420(address(e.auth),address(e.providers),address(e.nodes),address(schemes));
+        StorageAgreementRegistry420 agreements = new StorageAgreementRegistry420(address(e.auth),address(e.offers),address(e.nodes),address(e.providers),address(schemes),address(commitments),address(capacity));
+        capacity.bindAgreementRegistry(address(agreements));
+        bytes32 terms = keccak256("A8 capacity terms");
+        uint64 expiry = uint64(block.timestamp+100);
+        bytes32 offer = e.offers.canonicalOfferId(node,2,100,terms,expiry);
+        vm.prank(ALICE); e.offers.publishOffer(offer,node,2,100,terms,expiry);
+        vm.prank(SETTLER);
+        return agreements.proposeAgreement(offer,keccak256("object"),keccak256("root"),keccak256("manifest"),keccak256("class"),keccak256("repair"),scheme,10,uint64(block.timestamp+10),expiry,10,1,1,1);
+    }
+
     function testA53StorageCapacityRejectsEveryNonStoreEvenWithGrant() public {
         Env memory e = setup();
         (bytes32 provider,) = registerRelayNode(e);
@@ -913,8 +932,9 @@ contract ResourceGenesis420Test {
         }
         vm.prank(DELEGATE);
         capacity.configureCapacity(ids[1],1000,keccak256("meta"));
+        bytes32 agreement = _a8CapacityProposal(e,capacity,ids[1]);
         vm.prank(DELEGATE);
-        bytes32 reservation = capacity.reserveCapacity(ids[1],keccak256("agreement"),10,uint64(block.timestamp+100));
+        bytes32 reservation = capacity.reserveCapacity(ids[1],agreement,10,uint64(block.timestamp+100));
         require(capacity.availableBytes(ids[1])==990 && capacity.getReservation(reservation).nodeId==ids[1],"store reservation denied");
         bytes32 sibling = _a53Node(e,provider,ResourceIds420.SERVICE_STORE,99);
         _denyCollateralIdentity(DELEGATE,address(capacity),abi.encodeCall(capacity.configureCapacity,(sibling,uint128(1000),keccak256("meta"))),StorageCapacityRegistry420.Unauthorized.selector);

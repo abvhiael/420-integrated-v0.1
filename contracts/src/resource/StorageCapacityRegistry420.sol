@@ -8,6 +8,11 @@ import "./ResourceNodeRegistry420.sol";
 import "./ResourceProviderRegistry420.sol";
 import "./StorageIds420.sol";
 
+interface IStorageReservationAgreement420 {
+    function reservationTerms(bytes32 agreementId) external view returns (bytes32 nodeId, uint128 sizeBytes, uint64 endTime, bool proposed);
+    function capacity() external view returns (address);
+}
+
 /// @notice SR-3.2 per-STORE-node capacity accounting and immutable time-bounded reservations.
 contract StorageCapacityRegistry420 is I420System {
     struct Capacity {
@@ -34,6 +39,8 @@ contract StorageCapacityRegistry420 is I420System {
     mapping(bytes32 => Capacity) private _capacities;
     mapping(bytes32 => Reservation) private _reservations;
     mapping(bytes32 => bytes32) public collateralReservation;
+    address private _agreementRegistry;
+    bytes32 private _agreementRegistryCodeHash;
 
     error ZeroAddress();
     error InvalidCapacity();
@@ -71,6 +78,12 @@ contract StorageCapacityRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "StorageCapacityRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
 
+    function bindAgreementRegistry(address registry) external {
+        if (msg.sender != providers.governanceTimelock() || _agreementRegistry != address(0) || registry.code.length == 0 || IStorageReservationAgreement420(registry).capacity() != address(this)) revert Unauthorized();
+        _agreementRegistry = registry;
+        _agreementRegistryCodeHash = registry.codehash;
+    }
+
     function canonicalReservationId(bytes32 nodeId, bytes32 agreementId) public pure returns (bytes32) {
         return keccak256(abi.encode(StorageIds420.RESERVATION_DOMAIN, nodeId, agreementId));
     }
@@ -106,6 +119,9 @@ contract StorageCapacityRegistry420 is I420System {
         }
         _requireAuthorized(msg.sender, nodeId, node, StorageIds420.ACTION_RESERVE_STORAGE_CAPACITY);
 
+        if (_agreementRegistry == address(0) || _agreementRegistry.codehash != _agreementRegistryCodeHash) revert Unauthorized();
+        (bytes32 expectedNode, uint128 expectedSize, uint64 endTime, bool proposed) = IStorageReservationAgreement420(_agreementRegistry).reservationTerms(agreementId);
+        if (!proposed || expectedNode != nodeId || expectedSize != sizeBytes || releaseAfter != endTime) revert InvalidCapacity();
         Capacity storage capacity = _capacities[nodeId];
         if (!capacity.exists) revert CapacityNotFound();
         if (uint256(capacity.reservedBytes) + uint256(sizeBytes) > uint256(capacity.totalBytes)) {

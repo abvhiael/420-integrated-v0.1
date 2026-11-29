@@ -103,11 +103,12 @@ contract StorageSettlementRegistry420 is I420System {
         if (provider.operatorAccount == address(0) || offer.unitPrice420 == 0) revert InvalidSettlement();
 
         uint256 duration = uint256(agreement.endTime) - uint256(agreement.startTime);
-        uint32 windowCount = uint32((duration + agreement.proofInterval - 1) / agreement.proofInterval);
-        if (windowCount == 0 || windowCount > MAX_SETTLEMENT_WINDOWS || agreement.sizeBytes > offer.maxUnits) revert InvalidSettlement();
+        uint256 windows = (duration + agreement.proofInterval - 1) / agreement.proofInterval;
+        if (windows == 0 || windows > MAX_SETTLEMENT_WINDOWS || agreement.sizeBytes > offer.maxUnits) revert InvalidSettlement();
+        uint32 windowCount = uint32(windows);
 
         uint256 totalAmount420 = uint256(agreement.sizeBytes) * uint256(offer.unitPrice420);
-        if (totalAmount420 == 0) revert InvalidSettlement();
+        if (totalAmount420 < windowCount) revert InvalidSettlement();
 
         settlementId = canonicalSettlementId(agreementId, vault);
         if (_settlements[settlementId].exists) revert SettlementExists();
@@ -184,8 +185,10 @@ contract StorageSettlementRegistry420 is I420System {
     function refundMissedWindow(bytes32 settlementId, uint32 windowIndex) external {
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
-        (, uint64 deadline) = windowTiming(settlementId, windowIndex);
+        (uint64 epoch, uint64 deadline) = windowTiming(settlementId, windowIndex);
         if (block.timestamp <= deadline) revert ProofDeadlineOpen();
+        StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
+        if (proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         IStorageSettlementVault420(settlement.vault).cancelObligation(
             canonicalOperationId(settlementId, windowIndex, keccak256("REFUND")),
@@ -247,7 +250,9 @@ contract StorageSettlementRegistry420 is I420System {
         uint256 candidate = uint256(agreement.startTime) + uint256(windowIndex + 1) * uint256(agreement.proofInterval);
         challengeEpoch = uint64(candidate > agreement.endTime ? agreement.endTime : candidate);
         StorageProofSchemeRegistry420.Scheme memory scheme = agreements.schemes().getScheme(agreement.proofSchemeId);
-        deadline = uint64(uint256(challengeEpoch) + uint256(scheme.maxProofDelay));
+        uint256 expiry = uint256(challengeEpoch) + uint256(scheme.maxProofDelay);
+        if (expiry > type(uint64).max) revert InvalidWindow();
+        deadline = uint64(expiry);
     }
 
     function getSettlement(bytes32 settlementId) external view returns (Settlement memory) { return _get(settlementId); }

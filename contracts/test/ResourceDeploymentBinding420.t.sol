@@ -100,6 +100,7 @@ contract ResourceDeploymentBinding420Test {
         e.collateral.configureReservationController(address(e.capacity), true);
         e.collateral.configureReservationController(address(e.commitments), true);
         e.collateral.configureReservationController(address(e.agreements), true);
+        e.capacity.bindAgreementRegistry(address(e.agreements));
         e.agreements.bindSettlementController(address(e.settlements));
 
         e.dependencyRoot = keccak256(

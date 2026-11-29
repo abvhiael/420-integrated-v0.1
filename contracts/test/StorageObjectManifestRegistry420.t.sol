@@ -70,6 +70,7 @@ contract StorageObjectManifestRegistry420Test {
         e.commitments = new StorageCommitmentRegistry420(address(e.auth), address(e.providers), address(e.nodes), address(e.schemes));ResourceCollateralFixture420.enable(e.providers,address(e.commitments));
         e.capacity = new StorageCapacityRegistry420(address(e.auth), address(e.nodes), address(e.providers));ResourceCollateralFixture420.enable(e.providers,address(e.capacity));
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
+        e.capacity.bindAgreementRegistry(address(e.agreements));
         e.manifests = new StorageObjectManifestRegistry420(address(e.agreements), address(e.commitments));
 
         e.providerId = e.providers.canonicalProviderId(PROVIDER, 1);
@@ -133,7 +134,7 @@ contract StorageObjectManifestRegistry420Test {
         (bytes32 agreementId,,) = activateAgreement(e, 1);
         bytes32 manifestId = registerManifest(e);
         vm.prank(CONSUMER);
-        bytes32 placementId = e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("shard-root"), 1_048_576);
+        bytes32 placementId = e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1_048_576);
         StorageObjectManifestRegistry420.Placement memory placement = e.manifests.getPlacement(placementId);
         StorageAgreementRegistry420.Agreement memory agreement = e.agreements.getAgreement(agreementId);
         require(placement.agreementId == agreementId, "agreement");
@@ -146,7 +147,7 @@ contract StorageObjectManifestRegistry420Test {
         Env memory e = setup();
         (bytes32 agreementId,,) = activateAgreement(e, 2);
         bytes32 manifestId = registerManifest(e);
-        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("shard-root"), 1000);
+        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1000);
         vm.prank(CONSUMER);
         (bool ok,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.registerPlacement.selector, manifestId, uint32(0), agreementId, keccak256("other-shard"), uint128(1000)));
         require(!ok, "duplicate shard accepted");
@@ -157,7 +158,7 @@ contract StorageObjectManifestRegistry420Test {
         (bytes32 agreementId,,) = activateAgreement(e, 3);
         bytes32 manifestId = registerManifest(e);
         vm.prank(PROVIDER);
-        (bool ok,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.registerPlacement.selector, manifestId, uint32(0), agreementId, keccak256("shard-root"), uint128(1000)));
+        (bool ok,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.registerPlacement.selector, manifestId, uint32(0), agreementId, keccak256("agreement-content-root"), uint128(1000)));
         require(!ok, "foreign placement accepted");
     }
 
@@ -169,7 +170,7 @@ contract StorageObjectManifestRegistry420Test {
         (bool early,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.sealManifest.selector, manifestId));
         require(!early, "incomplete manifest sealed");
 
-        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("shard-root"), 1_048_576);
+        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1_048_576);
         vm.prank(CONSUMER); e.manifests.sealManifest(manifestId);
         require(e.manifests.getManifest(manifestId).isSealed, "not sealed");
         require(!e.manifests.isRetrievable(manifestId), "retrievable before start");

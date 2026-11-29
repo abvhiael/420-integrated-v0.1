@@ -374,6 +374,16 @@ func (a *RulesAdapter)ChooseMoveBounded(raw json.RawMessage,seat int,difficulty 
  // and only when the search deadline actually elapsed. Invalid actions,
  // unknown policies and deterministic mismatches remain fail-closed.
  fallback:=func(e error)(json.RawMessage,error){
+  // Only the concrete compiled Checkers policy can use this deadline
+  // recovery. The fallback comes from the authoritative legal list and
+  // cannot resign, offer a draw, or bypass a mandatory capture.
+  if trusted,ok:=policy.(checkersBotPolicy);ok&&trusted.level==difficulty&&a.definition.GameID=="checkers"&&errors.Is(e,errBotDecisionDeadline)&&!deadline.IsZero()&&!time.Now().Before(deadline){
+   if _,ok:=a.module.(checkersRules);!ok{return nil,e}
+   move:=ckBotFallback(options)
+   if move==nil{return nil,e}
+   for _,legal:=range options{if bytes.Equal(move,legal){return move,nil}}
+   return nil,e
+  }
   trusted,ok:=policy.(saladBotPolicy)
   if !ok||trusted.lex==nil||trusted.level!=difficulty||a.definition.GameID!="scrabble"||deadline.IsZero()||time.Now().Before(deadline){return nil,e}
   if !errors.Is(e,errBotDecisionDeadline){return nil,e}

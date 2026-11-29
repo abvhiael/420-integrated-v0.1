@@ -1,7 +1,6 @@
 name: CK-5.1 Checkers Game Creation
 on:
-  push:
-    branches: [ck-5-1-game-creation]
+  pull_request:
     paths:
       - '.github/workflows/ck-5-1-checkers-creation.yml'
       - 'bong-goggles/web/core/checkers-*.js'
@@ -25,11 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Verify exact source
         env:
-          EXPECTED: ${{ github.sha }}
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED"
       - uses: actions/setup-node@v4
         with:

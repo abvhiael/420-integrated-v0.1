@@ -1,0 +1,75 @@
+import {createAccountSocialClient,isSubjectID} from './account-social.js';
+import {normalizeCheckersState} from './checkers-protocol.js';
+import {normalizeClassicRoom} from './classic-rooms.js';
+const colors=['black','red'];
+const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
+export function normalizeCheckersSession(r,id){
+ const s=r?.data?.session,v=normalizeCheckersState(s?.privateView);
+ if(!safe(r)||!v||!isSubjectID(id)||s.id!==id||!isSubjectID(s.roomId)||s.gameId!=='checkers'||s.seatCount!==2||!colors[s.viewerSeat]||!Number.isSafeInteger(s.sequence)||s.sequence<1||!['active','finished','resigned','timed_out'].includes(s.status))return null;
+ if((s.status==='active')!==(v.phase==='active')||s.turnSeat!==(v.turn===null?null:colors.indexOf(v.turn))||s.winnerSeat!==(v.winner===null?null:colors.indexOf(v.winner)))return null;
+ return {id,roomId:s.roomId,sequence:s.sequence,seat:s.viewerSeat,view:v,reason:typeof s.finishedReason==='string'?s.finishedReason:''};
+}
+export function normalizeCheckersActions(r,s){
+ if(!safe(r)||r.data.sequence!==s.sequence||!Array.isArray(r.data.actions)||r.data.actions.length>256)return null;
+ const out=[];
+ for(const a of r.data.actions){
+ if(!a||!['move','move-offer-draw','accept-draw','resign'].includes(a.type)||s.view.phase!=='active')return null;
+ if(a.type.startsWith('move')){
+ if(Object.keys(a).length!==3||![a.from,a.to].every(i=>Number.isInteger(i)&&i>=0&&i<64)||s.view.turn!==colors[s.seat])return null;
+ out.push({type:a.type,from:a.from,to:a.to});
+ }else{if(Object.keys(a).length!==1)return null;out.push({type:a.type});}
+ }
+ return out;
+}
+export class CheckersController{
+ constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
+ emit(p){this.state={...this.state,...p};this.onChange(this.state);}
+ reset(){this.generation++;this.busy=false;this.actor=null;this.emit({status:'idle',session:null,actions:[],players:{},history:[]});}
+ async principal(){const r=await this.client.request('/v1/me');if(r.status===401)return null;if(r.status!==200||r.data?.walletRequired!==false||!isSubjectID(r.data.profile?.subject))throw Error('Identity unavailable');return r.data.profile;}
+ async refresh(id){
+ if(!this.client.enabled||this.busy||!isSubjectID(id))return;
+ const gen=++this.generation;this.busy=true;
+ try{
+ const me=await this.principal();if(gen!==this.generation)return;
+ if(!me){this.actor=null;this.emit({status:'guest',session:null,actions:[],players:{},history:[]});return;}
+ if(this.actor!==me.subject){this.actor=me.subject;this.emit({status:'loading',session:null,actions:[],players:{},history:[]});}
+ const s=normalizeCheckersSession(await this.client.request('/v1/classic-sessions/'+id),id);
+ if(!s)throw Error('Match unavailable');
+ if(this.state.session?.id===id&&s.sequence<this.state.session.sequence)throw Error('Stale match');
+ const actions=normalizeCheckersActions(await this.client.request('/v1/classic-sessions/'+id+'/checkers-actions'),s);
+ const rr=await this.client.request('/v1/classic-rooms/'+s.roomId);
+ const room=rr.status===200&&rr.data?.onChain===false&&rr.data?.wager===false&&rr.data?.rewards===false?normalizeClassicRoom(rr.data.room,true):null;
+ if(!room||room.id!==s.roomId||room.gameId!=='checkers'||room.seats[s.seat]?.subject!==me.subject)throw Error('Roster unavailable');
+ const players=Object.fromEntries(room.seats.map((p,i)=>[colors[i],p.controller==='bot'?{kind:'computer',name:'Computer',difficulty:p.difficulty[0].toUpperCase()+p.difficulty.slice(1)}:{name:i===s.seat?me.displayName:'420ID member'}]));
+ const events=await this.client.request('/v1/classic-sessions/'+id+'/events?after=0');
+ if(!safe(events)||!Array.isArray(events.data.events)||events.data.sequence!==s.sequence)throw Error('History unavailable');
+ const history=events.data.events.map(e=>({sequence:e.sequence,kind:e.kind,actorSeat:e.actorSeat}));
+ if(history.some((e,i)=>e.sequence!==i+1||typeof e.kind!=='string'||![null,0,1].includes(e.actorSeat)))throw Error('History unavailable');
+ const confirmed=await this.principal();if(gen!==this.generation)return;
+ if(confirmed?.subject!==me.subject)throw Error('Identity changed');
+ this.emit({status:actions?'ready':'recovering',session:s,actions:actions||[],players,history});
+ }catch{if(gen===this.generation)this.emit({status:'recovering',session:null,actions:[],players:{},history:[]});}
+ finally{if(gen===this.generation)this.busy=false;}
+ }
+ async act(action){
+ const s=this.state.session,actor=this.actor;
+ if(this.busy||this.state.status!=='ready'||!s||!this.state.actions.some(a=>a.type===action.type&&a.from===action.from&&a.to===action.to))return false;
+ const gen=++this.generation;this.busy=true;this.emit({status:'submitting',actions:[]});
+ try{
+ if((await this.principal())?.subject!==actor||gen!==this.generation)return false;
+ const requestId=globalThis.crypto.randomUUID();
+ const r=await this.client.request('/v1/classic-sessions/'+s.id+'/action',{method:'POST',body:{requestId,action:'move',expectedSequence:s.sequence+1,move:action}});
+ const next=normalizeCheckersSession(r,s.id);
+ return gen===this.generation&&!!next&&next.sequence>s.sequence;
+ }finally{if(gen===this.generation){this.busy=false;await this.refresh(s.id);}}
+ }
+ async rematch(){
+ const s=this.state.session,actor=this.actor;if(this.busy||this.state.status!=='ready'||s?.view.phase!=='finished')return null;
+ const gen=++this.generation;this.busy=true;
+ try{if((await this.principal())?.subject!==actor||gen!==this.generation)return null;
+ const r=await this.client.request('/v1/classic-sessions/'+s.id+'/rematch',{method:'POST',body:{requestId:globalThis.crypto.randomUUID()}});
+ const room=r.status===201&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false?normalizeClassicRoom(r.data.room,true):null;
+ if(gen!==this.generation||room?.gameId!=='checkers'||room.host!==actor)return null;return room.id;
+ }finally{if(gen===this.generation)this.busy=false;}
+ }
+}

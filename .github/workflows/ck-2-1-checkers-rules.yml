@@ -31,15 +31,7 @@ jobs:
       - name: Fuzz malformed Checkers actions
         run: go test -run '^$' -fuzz '^FuzzCheckersActionBoundary$' -fuzztime=30s -parallel=2 ./services/bong-goggles-account-social
       - name: Fuzz malformed Checkers states
-        run: go test -run '^
-        run: |
-          go vet ./services/bong-goggles-account-social ./cmd/bong-goggles-social
-          go build -o /tmp/ck21-social ./cmd/bong-goggles-social
- -fuzz '^FuzzCheckersStateBoundary
-        run: |
-          go vet ./services/bong-goggles-account-social ./cmd/bong-goggles-social
-          go build -o /tmp/ck21-social ./cmd/bong-goggles-social
- -fuzztime=30s -parallel=2 ./services/bong-goggles-account-social
+        run: go test -run '^$' -fuzz '^FuzzCheckersStateBoundary$' -fuzztime=30s -parallel=2 ./services/bong-goggles-account-social
       - name: Static analysis and service build
         run: |
           go vet ./services/bong-goggles-account-social ./cmd/bong-goggles-social

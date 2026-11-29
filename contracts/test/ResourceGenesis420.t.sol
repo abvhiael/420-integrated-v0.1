@@ -1288,4 +1288,130 @@ contract ResourceGenesis420Test {
         _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
         require(!e.sessions.collateralReleased(session),"settlement marker released exposure");
     }
+
+    // A7.4: independently derive receipt identity, verify immutable record
+    // and check both usage accounting and collateral/session atomicity.
+    function _a74Submit(Env memory e,address actor,bytes32 session,uint128 units,bytes32 usage) internal returns(bytes32 id) {
+        id=keccak256(abi.encode("420/RESOURCE/RECEIPT/V1",block.chainid,address(e.receipts),session,units,usage));
+        require(e.receipts.canonicalReceiptId(session,units,usage)==id,"receipt derivation");
+        vm.prank(actor);
+        e.receipts.submitReceipt(id,session,units,usage);
+        ResourceReceiptRegistry420.Receipt memory r=e.receipts.getReceipt(id);
+        require(r.exists && r.sessionId==session && r.nodeId==e.offers.getOffer(e.sessions.getSession(session).offerId).nodeId
+            && r.cumulativeUnits==units && r.usageHash==usage && r.observedAt==block.timestamp
+            && e.receipts.lastUnits(session)==units,"receipt record mismatch");
+    }
+
+    function _a74Denied(Env memory e,bytes32 provider,bytes32 session,address actor,bytes32 id,uint128 units,bytes32 usage,bytes4 err) internal {
+        bytes32 beforeState=_a73Snapshot(e,provider,session);
+        uint128 beforeUnits=e.receipts.lastUnits(session);
+        (bool existed,bytes memory beforeReceipt)=address(e.receipts).staticcall(abi.encodeCall(e.receipts.getReceipt,(id)));
+        _denyCollateralIdentity(actor,address(e.receipts),abi.encodeCall(e.receipts.submitReceipt,(id,session,units,usage)),err);
+        (bool exists,bytes memory afterReceipt)=address(e.receipts).staticcall(abi.encodeCall(e.receipts.getReceipt,(id)));
+        require(existed==exists && keccak256(beforeReceipt)==keccak256(afterReceipt),"denial changed receipt");
+        require(e.receipts.lastUnits(session)==beforeUnits && _a73Snapshot(e,provider,session)==beforeState,"denial changed session, usage or collateral");
+    }
+
+    function _a74RejectCanonical(Env memory e,bytes32 provider,bytes32 session,address actor,uint128 units,bytes32 usage,bytes4 err) internal {
+        _a74Denied(e,provider,session,actor,e.receipts.canonicalReceiptId(session,units,usage),units,usage,err);
+    }
+
+    function _a74Offer(Env memory e,bytes32 node,address owner,address operator) internal returns(bytes32 offer) {
+        vm.prank(operator);
+        e.nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
+        uint64 expiry=uint64(block.timestamp+1000);
+        bytes32 terms=keccak256("A7.4 terms");
+        offer=e.offers.canonicalOfferId(node,2,100,terms,expiry);
+        vm.prank(owner);
+        e.offers.publishOffer(offer,node,2,100,terms,expiry);
+    }
+
+    function testA74ReceiptForgeryReplayAndMonotonicBounds() public {
+        Env memory e=setup();
+        (bytes32 provider,,bytes32 offer)=activateRelay(e);
+        bytes32 a=_a71Open(e,e.sessions,BOB,offer,741);
+        bytes32 b=_a71Open(e,e.sessions,BOB,offer,742);
+        bytes32 usage=keccak256("A7.4 usage");
+        bytes4 invalid=ResourceReceiptRegistry420.InvalidReceipt.selector;
+        bytes32 accepted=_a74Submit(e,ALICE,a,2,usage);
+        _a74Denied(e,provider,a,ALICE,accepted,2,usage,ResourceReceiptRegistry420.ReceiptExists.selector);
+        _a74Denied(e,provider,b,ALICE,accepted,2,usage,invalid);
+        _a74Denied(e,provider,a,ALICE,keccak256("forged"),3,usage,invalid);
+        _a74Denied(e,provider,a,ALICE,e.receipts.canonicalReceiptId(a,3,usage),4,usage,invalid);
+        _a74Denied(e,provider,a,ALICE,e.receipts.canonicalReceiptId(a,3,usage),3,keccak256("substitution"),invalid);
+        _a74RejectCanonical(e,provider,a,ALICE,0,usage,invalid);
+        _a74RejectCanonical(e,provider,a,ALICE,3,0,invalid);
+        _a74RejectCanonical(e,provider,a,ALICE,1,usage,invalid);
+        _a74RejectCanonical(e,provider,a,ALICE,2,keccak256("equal"),invalid);
+        _a74RejectCanonical(e,provider,a,ALICE,11,usage,invalid);
+        _a74Submit(e,ALICE,a,10,usage);
+        require(e.receipts.lastUnits(b)==0,"cross-session usage changed");
+        _a74Submit(e,ALICE,b,1,usage);
+        vm.warp(block.timestamp+91);
+        _a74RejectCanonical(e,provider,b,ALICE,2,usage,invalid);
+        require(e.receipts.getReceipt(accepted).cumulativeUnits==2,"historical receipt rewritten");
+    }
+
+    function testA74ReceiptExactNodeAndProviderDelegation() public {
+        Env memory e=setup();
+        (bytes32 provider,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 siblingNode=_a52Node(e,provider,ALICE,BOB,741);
+        bytes32 siblingOffer=_a74Offer(e,siblingNode,ALICE,BOB);
+        bytes32 foreignProvider=_a44Provider(e,SETTLER,1);
+        vm.prank(SETTLER);
+        e.providers.setState(foreignProvider,ResourceProviderRegistry420.State.ACTIVE);
+        bytes32 foreignNode=_a52Node(e,foreignProvider,SETTLER,SETTLER,742);
+        bytes32 foreignOffer=_a74Offer(e,foreignNode,SETTLER,SETTLER);
+        bytes32 a=_a71Open(e,e.sessions,DELEGATE,offer,1);
+        bytes32 b=_a71Open(e,e.sessions,DELEGATE,siblingOffer,1);
+        bytes32 c=_a71Open(e,e.sessions,DELEGATE,foreignOffer,1);
+        bytes32 usage=keccak256("A7.4 scoped receipt");
+        bytes4 denied=ResourceReceiptRegistry420.Unauthorized.selector;
+        _a74RejectCanonical(e,provider,a,BOB,1,usage,denied);
+        _a74RejectCanonical(e,provider,b,ALICE,1,usage,denied);
+        _a74RejectCanonical(e,provider,a,SETTLER,1,usage,denied);
+        _a74RejectCanonical(e,foreignProvider,c,ALICE,1,usage,denied);
+        _a74RejectCanonical(e,provider,a,DELEGATE,1,usage,denied);
+        bytes32 grant=_a52Grant(e,provider,node,ResourceIds420.ACTION_SUBMIT_RECEIPT,DELEGATE);
+        _a74RejectCanonical(e,provider,b,DELEGATE,1,usage,denied);
+        _a74RejectCanonical(e,foreignProvider,c,DELEGATE,1,usage,denied);
+        _a74Submit(e,DELEGATE,a,1,usage);
+        e.caps.revokeGrant(grant);
+        _a74RejectCanonical(e,provider,a,DELEGATE,2,usage,denied);
+        _a74Submit(e,ALICE,a,2,usage);
+        _a74Submit(e,BOB,b,1,usage);
+        _a74Submit(e,SETTLER,c,1,usage);
+    }
+
+    function testA74SuspensionPreservesBoundedExistingReceiptObligations() public {
+        Env memory e=setup();
+        (bytes32 provider,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 session=_a71Open(e,e.sessions,BOB,offer,741);
+        bytes32 grant=_a52Grant(e,provider,node,ResourceIds420.ACTION_SUBMIT_RECEIPT,DELEGATE);
+        bytes32 usage=keccak256("A7.4 existing obligation");
+        _a74Submit(e,ALICE,session,1,usage);
+        bytes32 beforeState=_a73Snapshot(e,provider,session);
+        vm.prank(ALICE);
+        e.providers.setState(provider,ResourceProviderRegistry420.State.SUSPENDED);
+        require(!e.router.canRoute(node,ResourceIds420.SERVICE_RELAY) && !e.offers.isEffective(offer),"suspended provider admitted");
+        bytes memory open=abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),uint64(block.timestamp+90),uint256(742)));
+        _denyCollateralIdentity(BOB,address(e.sessions),open,ResourceSessionRegistry420.InvalidSession.selector);
+        _a74RejectCanonical(e,provider,session,BOB,2,usage,ResourceReceiptRegistry420.Unauthorized.selector);
+        _a74Submit(e,DELEGATE,session,2,usage);
+        vm.prank(ALICE);
+        e.providers.setState(provider,ResourceProviderRegistry420.State.ACTIVE);
+        vm.prank(ALICE);
+        e.nodes.setState(node,ResourceNodeRegistry420.State.SUSPENDED);
+        require(!e.router.canRoute(node,ResourceIds420.SERVICE_RELAY) && !e.offers.isEffective(offer),"suspended node admitted");
+        _denyCollateralIdentity(BOB,address(e.sessions),open,ResourceSessionRegistry420.InvalidSession.selector);
+        e.caps.revokeGrant(grant);
+        _a74RejectCanonical(e,provider,session,DELEGATE,3,usage,ResourceReceiptRegistry420.Unauthorized.selector);
+        _a74RejectCanonical(e,provider,session,ALICE,11,usage,ResourceReceiptRegistry420.InvalidReceipt.selector);
+        _a74Submit(e,ALICE,session,10,usage);
+        require(_a73Snapshot(e,provider,session)==beforeState,"suspension/receipt changed existing obligation");
+        vm.prank(BOB);
+        e.sessions.closeSession(session);
+        _a74RejectCanonical(e,provider,session,ALICE,10,keccak256("late"),ResourceReceiptRegistry420.InvalidReceipt.selector);
+        require(!e.sessions.collateralReleased(session),"suspension discharged collateral");
+    }
 }

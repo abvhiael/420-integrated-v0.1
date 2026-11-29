@@ -518,7 +518,7 @@
         "economicLimits": "Cumulative units strictly increase and <= session maxUnits; grant amount currently 0",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "Open unexpired session; unique receipt; nonzero usage",
-        "openFinding": "A7: suspension treatment and delegated amount semantics"
+        "openFinding": "A7.4 suspension disposition documented: existing bounded receipt reporting only; delegated amount semantics remain separate"
       }
     ],
     "StorageProofSchemeRegistry420": [

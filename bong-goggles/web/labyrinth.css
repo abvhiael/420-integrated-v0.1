@@ -75,7 +75,7 @@
 
 /* Scenery belongs to Labyrinth only. Keep the lower-left picnic area open. */
 .app-shell:has(.labyrinth-game){
- background:#243522 url('/assets/games/labyrinth-cribbage/labyrinth-wallpaper.webp') center center/cover no-repeat fixed;
+ background:#243522 url('/assets/games/labyrinth-cribbage/labyrinth-wallpaper.png') center center/cover no-repeat fixed;
  color:#fff4dc;
 }
 .app-shell:has(.labyrinth-game) .labyrinth-game{color:#fff4dc}

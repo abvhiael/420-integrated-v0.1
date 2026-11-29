@@ -159,8 +159,11 @@ contract ResourceSmartAccountOwnership420Test {
 
     function testA91SessionGrantExecutesAsAccountButNeverDirectly() public {
         bytes memory data=abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(2)));
-        vm.expectRevert(EntryPoint420.ValidationFailed.selector);
-        entryPoint.handleOp(_sessionOp(address(sessions),data));
+        {
+            PackedUserOperation420 memory rejected = _sessionOp(address(sessions),data);
+            vm.expectRevert(EntryPoint420.ValidationFailed.selector);
+            entryPoint.handleOp(rejected);
+        }
         vm.prank(owner); account.createSessionGrant(sessionKey,address(sessions),sessions.openCanonicalSession.selector,0,0,0,0,0);
         (bool ok,)=entryPoint.handleOp(_sessionOp(address(sessions),data));
         require(ok,"scoped session execution");
@@ -168,8 +171,11 @@ contract ResourceSmartAccountOwnership420Test {
         require(sessions.getSession(id).consumer==address(account),"session key became consumer");
         bytes memory cancel=abi.encodeCall(sessions.cancelSession,(id));
         _denyRoles(address(sessions),cancel,ResourceSessionRegistry420.Unauthorized.selector);
-        vm.expectRevert(EntryPoint420.ValidationFailed.selector);
-        entryPoint.handleOp(_sessionOp(address(sessions),cancel));
+        {
+            PackedUserOperation420 memory rejected = _sessionOp(address(sessions),cancel);
+            vm.expectRevert(EntryPoint420.ValidationFailed.selector);
+            entryPoint.handleOp(rejected);
+        }
         vm.prank(owner); account.createSessionGrant(sessionKey,address(sessions),sessions.cancelSession.selector,0,0,0,0,0);
         (ok,)=entryPoint.handleOp(_sessionOp(address(sessions),cancel));
         require(ok && sessions.getSession(id).state==ResourceSessionRegistry420.State.CANCELLED,"scoped cancellation");
@@ -184,8 +190,11 @@ contract ResourceSmartAccountOwnership420Test {
         bytes memory retire=abi.encodeCall(providers.setState,(providerId,ResourceProviderRegistry420.State.RETIRED));
         _denyRoles(address(providers),retire,ResourceProviderRegistry420.Unauthorized.selector);
         _deny(next,address(providers),retire,ResourceProviderRegistry420.Unauthorized.selector);
-        vm.expectRevert(EntryPoint420.ValidationFailed.selector);
-        entryPoint.handleOp(_op(OWNER_PK,0,abi.encodeCall(account.execute,(address(providers),0,retire))));
+        {
+            PackedUserOperation420 memory rejected = _op(OWNER_PK,0,abi.encodeCall(account.execute,(address(providers),0,retire)));
+            vm.expectRevert(EntryPoint420.ValidationFailed.selector);
+            entryPoint.handleOp(rejected);
+        }
         _ownerOp(address(providers),retire,NEW_PK);
         require(providers.getProvider(providerId).operatorAccount==address(account),"recovery changed resource principal");
         require(providers.getProvider(providerId).state==ResourceProviderRegistry420.State.RETIRED,"new controller execution");

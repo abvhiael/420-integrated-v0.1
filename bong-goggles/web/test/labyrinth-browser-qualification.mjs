@@ -256,6 +256,15 @@ try{
  await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  const liveBoard=page.locator('main .labyrinth-game img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
  await liveBoard.waitFor({timeout:30000});
+ const wallpaper=await page.locator('.app-shell').evaluate(async shell=>{
+  const css=getComputedStyle(shell),url=css.backgroundImage;
+  const img=new Image();img.src='/assets/games/labyrinth-cribbage/labyrinth-wallpaper.webp';await img.decode();
+  return {url,size:css.backgroundSize,width:img.naturalWidth,height:img.naturalHeight};
+ });
+ assert.match(wallpaper.url,/labyrinth-wallpaper\.webp/);
+ assert.equal(wallpaper.size,'cover');
+ assert.ok(wallpaper.width>=1200&&wallpaper.width>wallpaper.height);
+
  await page.waitForFunction(()=>{
   const img=document.querySelector('main .lab-table .lab-board-art img');
   if(!img?.isConnected||!img.complete||!img.naturalWidth)return false;
@@ -302,6 +311,9 @@ try{
   assert.equal(await dialog.locator('h2').textContent(),['Your hand','Player 2 hand · Dealer','Crib'][i]);
   await dialog.getByRole('button').click();assert.equal(await dialog.count(),0);
  }
+ await page.goto(origin+'/games',{waitUntil:'domcontentloaded'});
+ await page.locator('.app-shell').waitFor();
+ assert.doesNotMatch(await page.locator('.app-shell').evaluate(el=>getComputedStyle(el).backgroundImage),/labyrinth-wallpaper/,'Labyrinth scenery must not leak to other games');
  await journey.close();
  console.log('Labyrinth catalogue → locked game selection → create → bot → start → original board → room resume → My Games PASS');
 

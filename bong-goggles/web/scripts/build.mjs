@@ -165,6 +165,14 @@ try{
 }
 
 
+// Owner-uploaded Labyrinth scenery is independent of the immutable playing board.
+const labyrinthWallpaper='assets/games/labyrinth-cribbage/labyrinth-wallpaper';
+const labyrinthWallpaperPNG=await readFile(resolve(root,labyrinthWallpaper+'.png'));
+if(createHash('sha1').update('blob '+labyrinthWallpaperPNG.length+'\0').update(labyrinthWallpaperPNG).digest('hex')!=='bd85f7cd658c18922a4097e29bbe9ecc2be8dbf6')throw Error('Labyrinth wallpaper differs from approved upload');
+const labyrinthWallpaperMeta=await sharp(labyrinthWallpaperPNG).metadata();
+if(labyrinthWallpaperMeta.format!=='png'||labyrinthWallpaperMeta.width<1200||labyrinthWallpaperMeta.width<=labyrinthWallpaperMeta.height)throw Error('Invalid landscape Labyrinth wallpaper');
+await sharp(labyrinthWallpaperPNG).resize({width:1920,withoutEnlargement:true}).webp({quality:82,effort:6}).toFile(resolve(out,labyrinthWallpaper+'.webp'));
+
 // The player's original uploaded board is the one and only displayed art.
 // Pin it to the committed Git blob and copy its actual bytes without edits.
 const exactBoard='assets/games/cribbage/board-cannabis-leaf.png';

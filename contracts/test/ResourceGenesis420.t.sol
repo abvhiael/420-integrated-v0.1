@@ -1185,4 +1185,107 @@ contract ResourceGenesis420Test {
         _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(1),uint64(block.timestamp+90),uint256(8))),ResourceSessionRegistry420.InvalidSession.selector);
         require(!e.sessions.isOpen(expired) && e.sessions.collateralReservation(expired)==0,"expired offer reserved");
     }
+
+    // A7.3: snapshot complete session terms, reservation and provider exposure
+    // before each rejected transition. All calls use the actual capability registry.
+    function _a73Snapshot(Env memory e, bytes32 provider, bytes32 session) internal view returns(bytes32) {
+        ResourceProviderCollateral420 c=ResourceProviderCollateral420(address(e.providers.collateral()));
+        bytes32 pos=c.positionId(provider);
+        bytes32 key=e.sessions.collateralReservation(session);
+        (bytes32 p,address controller,uint256 exposure,uint32 revision,bool released)=c.reservations(key);
+        return keccak256(abi.encode(e.sessions.getSession(session),key,e.sessions.collateralReleased(session),
+            p,controller,exposure,revision,released,c.outstandingExposure(pos),c.outstandingReservations(pos),
+            c.withdrawnAmount(pos),c.slashedAmount(pos),c.outstandingPenaltyHolds(pos),c.getPosition(pos)));
+    }
+
+    function _a73Denied(Env memory e,bytes32 provider,bytes32 session,address actor,bytes memory data,bytes4 errorSelector) internal {
+        bytes32 beforeState=_a73Snapshot(e,provider,session);
+        _denyCollateralIdentity(actor,address(e.sessions),data,errorSelector);
+        require(_a73Snapshot(e,provider,session)==beforeState,"failed lifecycle changed session or collateral");
+    }
+
+    function _a73Grant(Env memory e,bytes32 session,uint256 serial,uint256 limit,uint256 period,uint64 seconds_,uint64 from,uint64 until) internal returns(bytes32 id) {
+        id=keccak256(abi.encode("A7.3 settlement",session,serial));
+        e.caps.createGrant(id,SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,
+            e.auth.scopeSession(session),limit,period,seconds_,from,until);
+    }
+
+    function _a73Terminal(Env memory e,bytes32 provider,bytes32 offer,bytes32 session,uint256 nonce) internal {
+        _a73Denied(e,provider,session,BOB,abi.encodeCall(e.sessions.closeSession,(session)),ResourceSessionRegistry420.InvalidState.selector);
+        _a73Denied(e,provider,session,BOB,abi.encodeCall(e.sessions.cancelSession,(session)),ResourceSessionRegistry420.InvalidState.selector);
+        _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.markSettled,(session,uint256(1))),ResourceSessionRegistry420.InvalidState.selector);
+        _a73Denied(e,provider,session,BOB,abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),uint64(block.timestamp+90),nonce)),ResourceSessionRegistry420.SessionExists.selector);
+        _a73Denied(e,provider,session,BOB,abi.encodeCall(e.sessions.openSession,(session,offer,uint128(10),uint64(block.timestamp+90))),ResourceSessionRegistry420.InvalidSession.selector);
+        require(!e.sessions.isOpen(session),"terminal session open");
+    }
+
+    function testA73ConsumerLifecycleAndReceiptAuthorityIsolation() public {
+        Env memory e=setup();
+        (bytes32 provider,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 session=_a71Open(e,e.sessions,BOB,offer,71);
+        _a52Grant(e,provider,node,ResourceIds420.ACTION_SUBMIT_RECEIPT,DELEGATE);
+        _a73Grant(e,session,1,20,0,0,0,0);
+        bytes32 usage=keccak256("A7.3 usage");
+        bytes32 receipt=e.receipts.canonicalReceiptId(session,1,usage);
+        vm.prank(DELEGATE);
+        e.receipts.submitReceipt(receipt,session,1,usage);
+        require(e.receipts.lastUnits(session)==1,"receipt grant not exercised");
+        address[3] memory actors=[ALICE,DELEGATE,SETTLER];
+        for(uint256 i;i<actors.length;++i) {
+            _a73Denied(e,provider,session,actors[i],abi.encodeCall(e.sessions.closeSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
+            _a73Denied(e,provider,session,actors[i],abi.encodeCall(e.sessions.cancelSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
+            _a73Denied(e,provider,session,actors[i],abi.encodeCall(e.sessions.openSession,(session,offer,uint128(10),uint64(block.timestamp+90))),ResourceSessionRegistry420.InvalidSession.selector);
+        }
+        _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.markSettled,(session,uint256(20))),ResourceSessionRegistry420.InvalidState.selector);
+        vm.prank(BOB);
+        e.sessions.cancelSession(session);
+        require(e.sessions.getSession(session).state==ResourceSessionRegistry420.State.CANCELLED,"consumer cancellation");
+        _a73Terminal(e,provider,offer,session,71);
+        _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
+        require(!e.sessions.collateralReleased(session),"cancel marker released exposure");
+        bytes32 next=e.receipts.canonicalReceiptId(session,2,usage);
+        _denyCollateralIdentity(DELEGATE,address(e.receipts),abi.encodeCall(e.receipts.submitReceipt,(next,session,uint128(2),usage)),ResourceReceiptRegistry420.InvalidReceipt.selector);
+        require(e.receipts.lastUnits(session)==1,"terminal receipt mutated usage");
+    }
+
+    function testA73SettlementExactScopeSpendAndTerminalReplay() public {
+        Env memory e=setup();
+        (bytes32 provider,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 session=_a71Open(e,e.sessions,BOB,offer,72);
+        bytes32 sibling=_a71Open(e,e.sessions,BOB,offer,73);
+        _a52Grant(e,provider,node,ResourceIds420.ACTION_SUBMIT_RECEIPT,DELEGATE);
+        vm.prank(BOB);
+        e.sessions.closeSession(session);
+        vm.prank(BOB);
+        e.sessions.closeSession(sibling);
+        require(e.sessions.getSession(session).state==ResourceSessionRegistry420.State.CLOSED,"consumer close");
+        bytes memory settle=abi.encodeCall(e.sessions.markSettled,(session,uint256(20)));
+        _a73Denied(e,provider,session,BOB,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Denied(e,provider,session,ALICE,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Denied(e,provider,session,DELEGATE,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,sibling,1,20,0,0,0,0);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,session,2,19,0,0,0,0);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,session,3,20,100,60,0,0);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        bytes32 revoked=_a73Grant(e,session,4,20,0,0,0,0);
+        e.caps.revokeGrant(revoked);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,session,5,20,0,0,uint64(block.timestamp+10),0);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,session,6,20,0,0,0,uint64(block.timestamp+10));
+        vm.warp(block.timestamp+11);
+        _a73Denied(e,provider,session,SETTLER,settle,ResourceSessionRegistry420.Unauthorized.selector);
+        _a73Grant(e,session,7,100,0,0,0,0);
+        _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.markSettled,(session,uint256(21))),ResourceSessionRegistry420.InvalidState.selector);
+        bytes32 siblingBefore=_a73Snapshot(e,provider,sibling);
+        vm.prank(SETTLER);
+        e.sessions.markSettled(session,20);
+        require(e.sessions.getSession(session).state==ResourceSessionRegistry420.State.SETTLED,"exact cap settlement");
+        require(_a73Snapshot(e,provider,sibling)==siblingBefore,"settlement affected sibling");
+        _a73Terminal(e,provider,offer,session,72);
+        _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
+        require(!e.sessions.collateralReleased(session),"settlement marker released exposure");
+    }
 }

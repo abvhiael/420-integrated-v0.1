@@ -215,7 +215,8 @@ contract StorageAgreementRegistry420 is I420System {
                 || commitment.endTime != agreement.endTime
         ) revert CommitmentMismatch();
 
-        if (agreementForCommitment[commitmentId] != bytes32(0)) revert CommitmentMismatch();
+        if (agreementForCommitment[commitmentId] != bytes32(0) || commitments.collateralReleased(commitmentId)
+            || commitments.collateralReservation(commitmentId) == bytes32(0) || !schemes.isActive(agreement.proofSchemeId)) revert CommitmentMismatch();
         if (agreement.sizeBytes > offer.maxUnits) revert InvalidStoreOffer();
         collateralReservation[agreementId] = providers.collateral().reserveExposure(
             node.providerId, agreementId, uint256(agreement.sizeBytes) * uint256(offer.unitPrice420)

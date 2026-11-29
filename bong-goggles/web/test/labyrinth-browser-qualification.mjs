@@ -9,7 +9,7 @@ import {chromium} from 'playwright';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const types={'.js':'text/javascript','.mjs':'text/javascript','.json':'application/json',
- '.css':'text/css','.html':'text/html','.png':'image/png','.svg':'image/svg+xml'};
+ '.css':'text/css','.html':'text/html','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const handler=async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(url.pathname==='/runtime-config.json'){
@@ -28,7 +28,7 @@ const handler=async(req,res)=>{
  const full=resolve(root,'.'+name);
  if(!full.startsWith(root+sep)){res.writeHead(403);res.end();return}
  try{
-  const bytes=await readFile(full);
+  const bytes=await readFile(name==='/assets/games/labyrinth-cribbage/labyrinth-wallpaper.webp'?resolve(root,'dist',name.slice(1)):full);
   res.writeHead(200,{'Content-Type':types[extname(full)]||'application/octet-stream',
    'Cache-Control':'no-store'});res.end(bytes);
  }catch{res.writeHead(404);res.end('Not found')}
@@ -312,7 +312,7 @@ try{
   await dialog.getByRole('button').click();assert.equal(await dialog.count(),0);
  }
  await page.goto(origin+'/games',{waitUntil:'domcontentloaded'});
- await page.locator('.app-shell').waitFor();
+ await page.waitForFunction(()=>!!document.querySelector('.app-shell')&&!document.querySelector('.labyrinth-game'));
  assert.doesNotMatch(await page.locator('.app-shell').evaluate(el=>getComputedStyle(el).backgroundImage),/labyrinth-wallpaper/,'Labyrinth scenery must not leak to other games');
  await journey.close();
  console.log('Labyrinth catalogue → locked game selection → create → bot → start → original board → room resume → My Games PASS');

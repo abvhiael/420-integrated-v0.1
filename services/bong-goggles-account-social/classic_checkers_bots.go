@@ -31,7 +31,11 @@ func ckBotEval(d checkersData,seat int)int{
  return score
 }
 
-type ckBotSearch struct{ctx context.Context; budget *RuleBudget; nodes int}
+// At most five completed turns, each with at most twelve jumps. No cache,
+// transposition table or retained search tree is allocated.
+const ckBotMaxStack = 61
+var ckBotSearchSlots = make(chan struct{},1)
+type ckBotSearch struct{ctx context.Context; budget *RuleBudget; nodes int; stack int}
 func (s *ckBotSearch) charge()bool{
  if s.ctx.Err()!=nil||s.nodes<=0||s.budget.Charge(1)!=nil{return false};s.nodes--;return true
 }
@@ -54,7 +58,8 @@ func ckBotAdvance(d checkersData,seat int,m checkersMove)(checkersData,int){
 // capture is still completed before evaluating, so partial paths cannot
 // artificially inflate the score. Every visited jump consumes budget.
 func (s *ckBotSearch) search(d checkersData,turn,root,depth,alpha,beta int)(int,bool){
- if !s.charge(){return 0,false}
+ if s.stack>=ckBotMaxStack||!s.charge(){return 0,false}
+ s.stack++;defer func(){s.stack--}()
  moves:=ckBoardMoves(d,turn)
  if len(moves)==0{if turn==root{return -100000-depth,true};return 100000+depth,true}
  if depth<=0&&d.Continuation<0{return ckBotEval(d,root),true}
@@ -103,7 +108,14 @@ func (p checkersBotPolicy) choose(ctx context.Context,raw json.RawMessage,level 
  chosen:=candidates[0].raw
  result:=func()json.RawMessage{return append(json.RawMessage(nil),chosen...)}
  if ctx.Err()!=nil{return result(),ctx.Err()}
+ // Enforce an intrinsic deadline even for callers that supply no deadline.
+ // Do not mutate the caller's deadline: the adapter checks its own shared
+ // deadline across both deterministic invocations.
+ _,duration,_:=botLimits(level)
+ ctx,cancel:=context.WithTimeout(ctx,duration);defer cancel()
  if b.Charge(1)!=nil{return result(),nil}
+ select{case ckBotSearchSlots<-struct{}{}:defer func(){<-ckBotSearchSlots}();default:return result(),nil}
+
  s:=ckBotSearch{ctx:ctx,budget:b,nodes:nodes}
  for horizon:=1;horizon<=depth;horizon++{
   best:=-1000000;round:=chosen;complete:=true
@@ -115,6 +127,7 @@ func (p checkersBotPolicy) choose(ctx context.Context,raw json.RawMessage,level 
   }
   if !complete{break};chosen=round
  }
+ if ctx.Err()==context.DeadlineExceeded{return result(),nil}
  if ctx.Err()!=nil{return result(),ctx.Err()}
  return result(),nil
 }

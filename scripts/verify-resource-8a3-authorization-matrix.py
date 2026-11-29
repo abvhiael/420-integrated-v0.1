@@ -117,6 +117,13 @@ def verify(root):
         actual = set(re.findall(r"(?:ResourceIds420|StorageIds420|StorageProofIds420)\.ACTION_\w+", body))
         need(actual == expected, f"{kind} adapter allowlist drift: {actual ^ expected}")
 
+    read_ops = data.get("readOnlyOperations", {})
+    need(read_ops == {"StorageAgreementRegistry420": ["reservationTerms"]}, "A8 read-only operation inventory drift")
+    for contract, names in read_ops.items():
+        source = (src / (contract + ".sol")).read_text()
+        all_methods = inventory(source, include_read_only=True)
+        mutators = inventory(source)
+        need(all(n in all_methods and n not in mutators for n in names), f"{contract}: read-only operation drift")
     need(set(data["readOnly"]) == {"ResourceAuthorization420", "ResourceRouter420"}, "read-only inventory drift")
     need(all(not contracts.get(k) for k in data["readOnly"]), "read-only contract gained mutator")
     need("revert InvalidSession();" in inventory((src / "ResourceSessionRegistry420.sol").read_text()).get("openSession",""), "legacy selector disposition drift")

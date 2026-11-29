@@ -30,6 +30,7 @@ if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not 
 if(game.id==='checkers')return renderCheckersFoundation({screen,accountIdentityState,accountIdentityEnabled});
 if(game.id==='chess'&&chessState&&chessState.status!=='disabled')return renderChessScreen(screen,chessState);
 if(game.id==='cribbage')return renderCribbageRoute({screen,state:cribbageState,identity:[accountIdentityState,accountIdentityEnabled]});
+if(game.id==='labyrinth-cribbage'&&['play','table'].includes(screen)&&labyrinthState?.view)return renderSharedGameScreen({game,screen,view,labyrinthState});
 const step=CLASSIC_ROADMAP.find(item=>item.id===gameId);
 const roomPath=game.id==='labyrinth-cribbage'?'/games/rooms/labyrinth-cribbage':'/games/rooms';
 const playLink=game.id==='chess'?'':game.status==='account'?'<a class="ccc-link" href="/classics/cross-country-chaos" data-route="chaos-game">Play Cross-Country Chaos online</a> <a class="ccc-link" href="/classics/cross-country-chaos/practice" data-route="chaos-game">Play against computers</a>':game.status==='playable'?'<a class="ccc-link" href="'+roomPath+'" data-route="classic-rooms">Play in a room</a> <a class="ccc-link" href="/games/'+escapeHtml(game.id)+'/history" data-route="classic-game">My Games</a>':'';

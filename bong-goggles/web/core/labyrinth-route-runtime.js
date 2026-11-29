@@ -1,7 +1,7 @@
 import {resolveRoute} from './routes.js';
 import {LabyrinthSessionController} from './labyrinth-session.js';
 import {LabyrinthSocialController,bindLabyrinthSocial} from './labyrinth-social.js';
-import {bindLabyrinthTable,verifyLabyrinthProjection} from './labyrinth-cribbage-ui.js';
+import {bindLabyrinthTable,verifyLabyrinthProjection,labyrinthShowSequence,renderLabyrinthShowSplash} from './labyrinth-cribbage-ui.js';
 import {labyrinthCribbageVariant} from './labyrinth-cribbage-rules.js';
 import {validateLabyrinthPegAtlas,renderLabyrinthPegOverlay} from './labyrinth-peg-overlay.js';
 
@@ -17,6 +17,7 @@ export function createLabyrinthRouteRuntime({enabled=false,onChange=()=>{},
  const socialScreen=()=>/\/(history|rematch|results)$/.test(windowObject.location.pathname);
  let lastSocial=0;
  let lastList=0;
+ const revealProgress=new Map();
  let pegMap=null,pegMapRequested=false;
  let pegMatch=null,pegScores=null,previousPegScores=null;
  const loadPegMap=async()=>{
@@ -77,6 +78,26 @@ export function createLabyrinthRouteRuntime({enabled=false,onChange=()=>{},
    });
   }
   const view=verifyLabyrinthProjection(controller.state.view);
+  const table=root.querySelector('.lab-table');
+  const rows=labyrinthShowSequence(view);
+  if(table&&rows.length){
+   const round=view.status==='active'?view.round-1:view.round;
+   const key='lab-show:'+controller.actor+':'+view.sessionId+':'+view.viewerSeat+':'+round+':'+JSON.stringify(rows);
+   let index=revealProgress.get(key)??0;
+   try{index=Math.max(index,Number(windowObject.sessionStorage.getItem(key))||0);}catch{}
+   if(index<rows.length){
+    table.insertAdjacentHTML('afterend',renderLabyrinthShowSplash(view,index));
+    const dialog=table.nextElementSibling;
+    dialog.addEventListener('cancel',event=>event.preventDefault());
+    dialog.querySelector('[data-lab-show-next]').addEventListener('click',()=>{
+     if(!dialog.isConnected)return;
+     revealProgress.set(key,index+1);
+     try{windowObject.sessionStorage.setItem(key,String(index+1));}catch{}
+     dialog.close();onChange();
+    },{once:true});
+    dialog.showModal();
+   }
+  }
   if(!view){pegMatch=null;pegScores=null;previousPegScores=null;}
   if(view&&pegMap){
    const key=view.sessionId+':'+view.viewerSeat;

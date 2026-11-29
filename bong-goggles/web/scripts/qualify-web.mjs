@@ -77,11 +77,16 @@ if(!wallpaperFile||wallpaperFile.size>512*1024||wallpaperFile.size<1024)throw Er
 const checkersBytes=await verifyCheckersArt(root,files.map(f=>normalize(f.path)));
 const checkersModule=files.find(f=>normalize(f.path)==='core/checkers-art.js');
 if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwork module missing or oversized');
+// Independently charge the viewport-fit layout over the qualified expanded board.
+const viewportLayoutBaseline=3293;
+const viewportLayoutActual=files.find(f=>normalize(f.path)==='labyrinth.css')?.size;
+const viewportLayoutBytes=viewportLayoutActual-viewportLayoutBaseline;
+if(!Number.isSafeInteger(viewportLayoutBytes)||viewportLayoutBytes<0||viewportLayoutBytes>3072)throw Error('Labyrinth viewport layout exceeds 3 KiB');
 // Independently bound Labyrinth interaction and board layout changes.
 const interactionBaselines={"core/labyrinth-session.js":14068,"core/shared-game-ui.js":11880,"core/labyrinth-cribbage-ui.js":16605,"labyrinth.css":2657};
 const interactionSizes=new Map();let interactionBytes=0;
 for(const [name,baseline] of Object.entries(interactionBaselines)){
- const actual=files.find(f=>normalize(f.path)===name)?.size;
+ const actual=name==='labyrinth.css'?viewportLayoutBaseline:files.find(f=>normalize(f.path)===name)?.size;
  if(!Number.isSafeInteger(actual)||Math.abs(actual-baseline)>2048)throw Error('Labyrinth interaction growth '+name);
  interactionSizes.set(name,baseline);interactionBytes+=actual-baseline;
 }
@@ -535,7 +540,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&file.size>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&file.size>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

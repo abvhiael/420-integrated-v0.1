@@ -260,14 +260,19 @@ try{
   const img=document.querySelector('main .lab-table .lab-board-art img');
   if(!img?.isConnected||!img.complete||!img.naturalWidth)return false;
   const {width,height}=img.getBoundingClientRect();
-  return width>=1000&&Math.abs(width-height)<2&&width<=innerWidth;
+  const controls=document.querySelector('.lab-table-main');
+  if(!controls)return false;
+  const a=controls.getBoundingClientRect(),b=img.getBoundingClientRect();
+  return width>=Math.min(1000,innerHeight-235)&&Math.abs(width-height)<2&&a.right<=b.left+2&&b.bottom<=innerHeight+2&&a.bottom<=innerHeight+2;
  },{},{timeout:10000}).catch(async error=>{
   console.error('Expanded board layout diagnostics',await liveBoard.evaluate(img=>{
    const sizes=[];for(let el=img;el;el=el.parentElement){const css=getComputedStyle(el);sizes.push({tag:el.tagName,className:el.className,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,grid:css.gridTemplateColumns,maxWidth:css.maxWidth});}return sizes;
   }));throw error;
  });
  const boardSize=await liveBoard.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height,viewport:innerWidth}));
- assert.ok(boardSize.width>=1000&&Math.abs(boardSize.width-boardSize.height)<2,'desktop play board must fill the expanded square');
+ assert.ok(boardSize.width>=Math.min(1000,850-235)&&Math.abs(boardSize.width-boardSize.height)<2,'desktop board maximizes usable viewport height');
+ const simultaneous=await page.locator('.lab-table').evaluate(table=>{const board=table.querySelector('.lab-board-art').getBoundingClientRect(),hand=table.querySelector('[aria-label="Your private hand"]').getBoundingClientRect(),count=table.querySelector('[aria-label="Public pegging count"]').getBoundingClientRect();return [board,hand,count].every(r=>r.top>=0&&r.bottom<=innerHeight+2&&r.left>=0&&r.right<=innerWidth+2)&&hand.right<=board.left+2;});
+ assert.ok(simultaneous,'hand, count, actions and full board must fit on one desktop screen');
  assert.ok(boardSize.width<=boardSize.viewport,'expanded board must fit viewport');
  await page.getByText('Send 3 cards to crib',{exact:true}).waitFor({timeout:30000});
  assert.equal(await page.locator('.cribbage-app').count(),0);

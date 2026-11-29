@@ -353,14 +353,20 @@ on:
 
 concurrency:
   group: 420indexer-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '353734404'
   scope:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     outputs:
       recovery: ${{ steps.paths.outputs.recovery }}
@@ -403,8 +409,8 @@ jobs:
           print(json.dumps({'recovery_only':recovery,'changed_paths':files},indent=2))
           PY_SCOPE
   qualify:
-    needs: scope
-    if: needs.scope.outputs.recovery != 'true'
+    needs: [content-scope, scope]
+    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery != 'true')
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -840,8 +846,8 @@ jobs:
           retention-days: 14
 
   stake-recovery:
-    needs: scope
-    if: needs.scope.outputs.recovery == 'true' && needs.scope.outputs.accounting != 'true' && needs.scope.outputs.qualified_tree != 'true'
+    needs: [content-scope, scope]
+    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery == 'true' && needs.scope.outputs.accounting != 'true' && needs.scope.outputs.qualified_tree != 'true')
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -905,8 +911,8 @@ jobs:
           retention-days: 14
 
   stake-accounting:
-    needs: scope
-    if: needs.scope.outputs.accounting == 'true' && needs.scope.outputs.qualified_tree != 'true'
+    needs: [content-scope, scope]
+    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.accounting == 'true' && needs.scope.outputs.qualified_tree != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -11,9 +11,16 @@ on:
       - 'sdk/storage420/**'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '431172336'
   resource-postgres:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

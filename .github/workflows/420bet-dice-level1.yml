@@ -26,10 +26,17 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
+  content-scope:
+    uses: ./.github/workflows/qualification-content-inheritance.yml
+    with:
+      workflow: '386016203'
   dice-level1:
+    needs: content-scope
+    if: needs.content-scope.outputs.required != 'false'
     name: Dice targeted Foundry qualification
     runs-on: ubuntu-latest
     timeout-minutes: 60

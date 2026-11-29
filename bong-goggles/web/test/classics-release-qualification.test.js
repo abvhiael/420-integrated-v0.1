@@ -41,7 +41,7 @@ test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-
    const html=renderClassicGamePage(g.id,{screen});
    assert.equal(noPlay(html),false,g.id+' '+screen);
    assert.doesNotMatch(html,/\bwallet required\b|\bprize awarded\b/i);
-   if(screen==='setup'&&g.status!=='playable')assert.match(html,/disabled/);
+   if(screen==='setup'&&g.status!=='playable'){if(g.id==='checkers'){assert.match(html,/Online Gameplay not released/);assert.match(html,/data-ck-setup/);assert.match(html,/Start local game/);assert.doesNotMatch(html,/data-game-action=|data-classic-quick-play/);}else assert.match(html,/disabled/);}
   }
  }
  assert.ok(performance.now()-begin<12_000,'bounded 25-title/8-screen smoke exceeded 12 seconds');

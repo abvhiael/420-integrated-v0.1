@@ -1,0 +1,79 @@
+import {mountCheckersBoard} from './checkers-board.js';
+import {renderCheckersPlayers} from './checkers-players.js';
+import {newLocalCheckers,localActions,localMove,localResign,localAgreeDraw,chooseLocalColor,chooseLocalComputer} from './checkers-local.js';
+
+export function checkersPracticeSetup(){
+ return '<section class="ck-practice" data-ck-practice aria-label="Local Checkers"><form data-ck-setup><h3>Start a game</h3><p>Play on this device. No account, wallet, wagers or online results.</p><label>Opponent <select name="mode"><option value="computer">Computer</option><option value="local">Local two-player</option></select></label><label data-ck-difficulty>Difficulty <select name="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label>Player colour <select name="color"><option value="black">Black — moves first</option><option value="red">Red</option><option value="random">Random</option></select></label><button type="submit">Start local game</button></form><label><input type="checkbox" data-ck-sound> Sound effects</label><p role="status" data-ck-practice-status></p><div data-ck-local-table hidden><div class="ck-board-host" data-ck-local-board></div><div data-ck-local-players></div><div class="ck-local-controls"><button type="button" data-ck-restart>Restart game</button><button type="button" data-ck-new>New game</button><button type="button" data-ck-local-resign>Resign</button><button type="button" data-ck-local-draw>Agree draw</button></div></div></section>';
+}
+export function createCheckersPractice({win=window,random=Math.random}={}){
+ let game=null,config=null,root=null,board=null,timer=null,epoch=0,sound=false,audio=null,destroyed=false;
+ const query=s=>root?.querySelector(s);
+ const cancel=()=>{epoch++;if(timer!==null)win.clearTimeout(timer);timer=null;};
+ const unmount=()=>{cancel();board?.dispose();board=null;root=null;};
+ const humanTurn=()=>game&&game.state.phase==='active'&&(config.mode==='local'||game.state.turn===config.color);
+ const tone=(capture=false)=>{
+  if(!sound||!audio||audio.state!=='running')return;
+  try{const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;osc.type='sine';osc.frequency.value=capture?330:520;gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.001,now+.09);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.10);}catch{}
+ };
+ function schedule(){
+  if(timer!==null||destroyed||!root?.isConnected||!game||game.state.phase!=='active'||humanTurn())return;
+  const token=epoch,revision=game.state.revision;
+  timer=win.setTimeout(()=>{
+   timer=null;if(token!==epoch||!root?.isConnected||game.state.revision!==revision||humanTurn())return;
+   const move=chooseLocalComputer(game,config.difficulty,random);if(move)apply(move,revision);
+  },180);
+ }
+ function apply(move,revision){
+  if(!game||game.state.revision!==revision||!root?.isConnected)return;
+  game=localMove(game,move);tone(Math.abs((move.from>>3)-(move.to>>3))===2);paint();
+ }
+ function paint(){
+  if(!root?.isConnected)return;
+  const table=query('[data-ck-local-table]'),form=query('[data-ck-setup]'),status=query('[data-ck-practice-status]');
+  form.hidden=!!game;table.hidden=!game;query('[data-ck-sound]').checked=sound;
+  if(!game){status.textContent='Choose your game settings.';return;}
+  const s=game.state,local=config.mode==='local',opponent=config.color==='black'?'red':'black';
+  status.textContent=s.phase==='finished'?(s.winner?s.winner+' wins':'Draw')+' · '+game.reason:!humanTurn()?'Computer thinking…':s.turn+' to move'+(s.continuation!==null?' · Continue jumping':'');
+  const players=local?{[config.color]:{name:'Player 1',connection:'connected'},[opponent]:{name:'Player 2',connection:'connected'}}:{[config.color]:{name:'You',connection:'connected'},[opponent]:{name:'Computer',kind:'computer',difficulty:config.difficulty[0].toUpperCase()+config.difficulty.slice(1),connection:'connected'}};
+  query('[data-ck-local-players]').innerHTML=renderCheckersPlayers(s,{players,viewer:local?null:config.color});
+  query('[data-ck-local-resign]').disabled=s.phase!=='active';
+  query('[data-ck-local-draw]').hidden=!local;query('[data-ck-local-draw]').disabled=s.phase!=='active'||s.continuation!==null;
+  const actions=humanTurn()?localActions(game):[];
+  // Local hotseat uses the same board, but permits the current colour each turn.
+  if(!board)board=mountCheckersBoard(query('[data-ck-local-board]'),{state:s,actions,viewer:config.color,orientation:config.color,localHotseat:local,onMove:(m,revision)=>{if(humanTurn())apply(m,revision);}});
+  else board.setState(s,actions);
+  schedule();
+ }
+ function start(settings){
+  cancel();board?.dispose();board=null;config=settings;game=newLocalCheckers();paint();
+ }
+ function confirmReset(message){return !game||game.state.phase==='finished'||win.confirm(message);}
+ function bind(container){
+  if(destroyed)return false;
+  const next=container.querySelector('[data-ck-practice]');
+  if(!next){unmount();return false;}
+  if(root===next)return true;
+  unmount();root=next;
+  const form=query('[data-ck-setup]');
+  const mode=form.elements.mode;
+  const updateMode=()=>{const difficulty=form.elements.difficulty;difficulty.disabled=mode.value==='local';query('[data-ck-difficulty]').hidden=difficulty.disabled;};
+  mode.addEventListener('change',updateMode);
+  if(config){mode.value=config.mode;form.elements.difficulty.value=config.difficulty;form.elements.color.value=config.selection;}
+  updateMode();
+  form.addEventListener('submit',e=>{e.preventDefault();if(game)return;
+   const selection=form.elements.color.value,difficulty=form.elements.difficulty.value,modeValue=mode.value;
+   if(!['local','computer'].includes(modeValue)||!['easy','medium','hard'].includes(difficulty)||!['black','red','random'].includes(selection))return;
+   start({mode:modeValue,difficulty,selection,color:chooseLocalColor(selection,random)});
+  });
+  query('[data-ck-sound]').addEventListener('change',async e=>{
+   sound=e.currentTarget.checked;
+   if(sound){try{const Audio=win.AudioContext||win.webkitAudioContext;if(!Audio)throw Error('Unavailable');audio??=new Audio();await audio.resume();tone();}catch{sound=false;if(root)query('[data-ck-sound]').checked=false;}}
+  });
+  query('[data-ck-restart]').addEventListener('click',()=>{if(confirmReset('Restart this game? Current progress will be lost.'))start({...config});});
+  query('[data-ck-new]').addEventListener('click',()=>{if(!confirmReset('Start a new game? Current progress will be lost.'))return;cancel();board?.dispose();board=null;game=null;paint();});
+  query('[data-ck-local-resign]').addEventListener('click',()=>{if(!game||game.state.phase!=='active')return;const color=config.mode==='local'?game.state.turn:config.color;if(win.confirm(color+' resigns? This ends the game.')){cancel();game=localResign(game,color);paint();}});
+  query('[data-ck-local-draw]').addEventListener('click',()=>{if(config.mode==='local'&&game?.state.phase==='active'&&game.state.continuation===null&&win.confirm('Do both players agree to a draw?')){cancel();game=localAgreeDraw(game);paint();}});
+  paint();return true;
+ }
+ return {bind,unbind:unmount,destroy(){destroyed=true;unmount();void audio?.close().catch(()=>{});}};
+}

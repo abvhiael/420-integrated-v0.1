@@ -44,7 +44,7 @@ function el(doc,tag,attrs={}){const n=doc.createElementNS(NS,tag);for(const [k,v
 function rect(doc,g,attrs={}){return el(doc,'rect',{x:g.x-g.width/2,y:g.y-g.height/2,width:g.width,height:g.height,...attrs});}
 function image(doc,g,src,attrs={}){return el(doc,'image',{x:g.x-g.pieceWidth/2,y:g.y-g.pieceHeight/2,width:g.pieceWidth,height:g.pieceHeight,href:src,...attrs});}
 function piece(doc,g,p,selected=false){return image(doc,g,checkerArtwork(owner(p),p===p.toUpperCase(),selected),{'class':'ck-piece','data-piece':p});}
-export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientation=viewer,onMove=null,preview=false}={}){
+export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientation=viewer,onMove=null,preview=false,localHotseat=false}={}){
  const doc=root.ownerDocument;
  if(!['red','black'].includes(viewer)||!['red','black'].includes(orientation))throw Error('Invalid Checkers orientation');
  const reduced=()=>doc.documentElement.dataset.motion==='reduce'||doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -127,7 +127,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
   if(changed){cancelDrag();last=transition;selected=null;busy=false;generation++;}
   current=n;
   const hints=checkersVisualActions(n);
-  legal=n.phase==='active'&&!preview&&n.turn!==viewer?[]:hints.filter(m=>preview||Array.isArray(provided)&&provided.some(a=>a?.type==='move'&&a.from===m.from&&a.to===m.to));
+  legal=n.phase==='active'&&!preview&&!localHotseat&&n.turn!==viewer?[]:hints.filter(m=>preview||Array.isArray(provided)&&provided.some(a=>a?.type==='move'&&a.from===m.from&&a.to===m.to));
   if(n.continuation!==null&&legal.some(m=>m.from===n.continuation))selected=n.continuation;
   if(selected!==null&&!legal.some(m=>m.from===selected))selected=null;
   if(drag&&!legal.some(m=>m.from===drag.from))cancelDrag();

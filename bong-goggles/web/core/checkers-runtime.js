@@ -1,3 +1,4 @@
+import {createCheckersPractice} from './checkers-practice.js';
 import {CheckersController} from './checkers-session.js';
 import {mountCheckersBoard} from './checkers-board.js';
 import {renderCheckersPlayers} from './checkers-players.js';
@@ -7,6 +8,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  const active=()=>/^\/games\/checkers(?:\/|$)/.test(win.location.pathname);
  const id=()=>active()?new URLSearchParams(win.location.search).get('session'):null;
  let target=id(),host=null,board=null,boardKey=null,disposed=false,offer=false,offerRevision=null;
+ const practice=createCheckersPractice({win});
  const c=new CheckersController({enabled,fetchImpl,onChange:()=>paint()});
  function clear(){board?.dispose();board=null;boardKey=null;}
  function paint(){
@@ -44,7 +46,10 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  function invalidate(){const next=id();if(next!==target){target=next;clear();c.reset();}}
  function bind(root){
   const preview=root.querySelector('[data-ck-preview]');
-  if(!enabled||!active()||!isSubjectID(id())||!preview)return false;
+  if(!active()){practice.unbind();return false;}
+  if(!id()){clear();if(practice.bind(root)){preview?.closest('.ck-art-preview')?.setAttribute('hidden','');return true;}return false;}
+  practice.unbind();if(!enabled||!isSubjectID(id())||!preview)return false;
+  root.querySelector('[data-ck-practice]')?.setAttribute('hidden','');
   clear();host=doc.createElement('div');host.className='ck-live-match';
   host.innerHTML='<p role="status" data-ck-match-status></p><div data-ck-live-board></div><div data-ck-live-players></div><div data-ck-controls></div><details><summary>Move history</summary><ol data-ck-history></ol></details><p><a href="/games/rooms">Return to multiplayer rooms</a></p>';
   const container=preview.closest('.ck-art-preview');if(!container)return false;
@@ -52,5 +57,5 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  }
  const timer=win.setInterval(refresh,6000);
  win.addEventListener('online',refresh);doc.addEventListener('visibilitychange',refresh);
- return {bind,refresh,invalidate,destroy(){disposed=true;clear();c.reset();win.clearInterval(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
+ return {bind,refresh,invalidate,destroy(){disposed=true;practice.destroy();clear();c.reset();win.clearInterval(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
 }

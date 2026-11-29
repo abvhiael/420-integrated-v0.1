@@ -1,0 +1,58 @@
+name: CK-5.1 Checkers Game Creation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ck-5-1-checkers-creation.yml'
+      - 'bong-goggles/web/core/checkers-*.js'
+      - 'bong-goggles/web/checkers.css'
+      - 'bong-goggles/web/test/checkers-local.test.js'
+      - 'bong-goggles/web/test/checkers-practice-browser.mjs'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ck51-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - name: Dedicated local game rules and computer opponents
+        run: node --test test/checkers-local.test.js
+      - name: Build and verify publication and bounded assets
+        run: |
+          npm run check
+          npm run build
+          node scripts/qualify-web.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Game creation browser qualification
+        run: node test/checkers-practice-browser.mjs
+      - name: SHA-256 original browser evidence
+        run: sha256sum ck51-*.png > ck51-SHA256SUMS && sha256sum -c ck51-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ck51-game-creation-evidence
+          path: |
+            bong-goggles/web/ck51-*.png
+            bong-goggles/web/ck51-SHA256SUMS
+          if-no-files-found: error

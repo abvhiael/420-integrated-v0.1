@@ -12,14 +12,15 @@ test('Checkers state boundary rejects malformed and unauthorized-shaped projecti
  const bad=state();bad.board[0]='b';assert.equal(normalizeCheckersState(bad),null);
  const sparse=state();delete sparse.board[0];assert.equal(normalizeCheckersState(sparse),null);
 });
-test('all Checkers routes render registered, non-playable artwork and shared account surface',()=>{
+test('all Checkers routes retain online release lock and expose only local practice on supported screens',()=>{
  for(const screen of ['intro','rules','play','setup','table','results','history','rematch']){
   const route=resolveRoute('/games/checkers'+(screen==='intro'?'':'/'+screen));
   assert.equal(route.gameId,'checkers');
   const html=renderClassicGamePage(route.gameId,{screen:route.screen,accountIdentityEnabled:true,accountIdentityState:{status:'error',temporary:true}});
   assert.match(html,/Gameplay not released/);assert.match(html,/checkers-board-coordinates.webp/);
   assert.match(html,/Reconnecting to your existing 420ID session/);
-  assert.doesNotMatch(html,/data-checkers-start|data-checkers-move/);
+  assert.doesNotMatch(html,/data-checkers-start|data-checkers-move|data-game-action=|data-classic-quick-play/);
+  if(['intro','play','setup','table'].includes(screen)){assert.match(html,/data-ck-practice/);assert.match(html,/Start local game/);assert.match(html,/No account, wallet, wagers or online results/);}else assert.doesNotMatch(html,/data-ck-practice/);
  }
  assert.equal(resolveRoute('/games/checkers/unknown').id,'not-found');
 });

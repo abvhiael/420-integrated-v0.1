@@ -89,6 +89,21 @@ const ck42New={'core/checkers-players.js':4096,'core/checkers-session.js':12288,
 const ck42Baseline={'app.js':36019,'checkers.css':2632,'core/checkers-ui.js':2883};
 let ck42Bytes=0;
 const originalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+const ck51New={'core/checkers-local.js':8192,'core/checkers-practice.js':12288};
+const ck51Baseline={"core/checkers-board.js":13383,"core/checkers-runtime.js":5063,"core/checkers-ui.js":2883,"checkers.css":4787};
+let ck51Bytes=0;
+for(const [name,cap] of Object.entries(ck51New)){
+ const f=files.find(f=>normalize(f.path)===name);
+ if(!f||f.size<1||f.size>cap)throw Error('CK-5.1 module budget '+name);
+ ck51Bytes+=f.size;
+}
+for(const [name,baseline] of Object.entries(ck51Baseline)){
+ const f=files.find(f=>normalize(f.path)===name);
+ if(!f||Math.abs(f.size-baseline)>4096)throw Error('CK-5.1 integration growth '+name);
+ ck51Bytes+=Math.max(0,f.size-baseline);f.size=baseline;
+}
+if(ck51Bytes>24*1024)throw Error('CK-5.1 scoped static allowance exceeded');
+console.log('CK-5.1 scoped local gameplay bytes:',ck51Bytes);
 // CK-4.3 separately bounds only the direct input and accessibility changes.
 const ck43Baseline={'core/checkers-board.js':10281,'core/checkers-runtime.js':4783,'checkers.css':3514};
 let ck43Bytes=0;
@@ -182,7 +197,7 @@ for(const [name,baseline] of Object.entries(ck12Baseline)){
 const cfg=JSON.parse(await readFile(resolve(root,'runtime-config.json'),'utf8'));
 if(cfg.features?.checkersProduction!==false)throw Error('Unqualified Checkers activation');
 if(ck12Bytes>12*1024)throw Error('CK-1.2 static allowance exceeded');
-const regularFiles=files.filter(f=>!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const regularFiles=files.filter(f=>!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0);
 const practiceJs=regularFiles.find(f=>normalize(f.path)==='core/chaos-practice-table.js')?.size;
 const practiceCss=regularFiles.find(f=>normalize(f.path)==='ccc-practice.css')?.size;
@@ -600,7 +615,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&originalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&originalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

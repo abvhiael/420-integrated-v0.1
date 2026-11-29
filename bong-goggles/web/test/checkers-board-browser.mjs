@@ -85,9 +85,25 @@ try{
  const page=await browser.newPage({viewport:{width:1366,height:900}});
  await page.route(/^https:\/\//,r=>r.abort());
  await page.goto(origin+'/games/checkers');
- await page.locator('.ck-board-svg').waitFor({timeout:15000});
- assert.equal(await page.locator('[data-ck-piece-square]').count(),24);
- assert.match(await page.locator('.ck-foundation').innerText(),/Gameplay not released/);
+ // CK-5.1 replaces the automatic artwork preview with a local setup on this route.
+ // Exercise the actual application bootstrap and user-initiated tabletop.
+ const setup=page.locator('[data-ck-practice] [data-ck-setup]');
+ await setup.waitFor({timeout:15000});
+ assert.match(await page.locator('.ck-foundation').innerText(),/Online Gameplay not released/);
+ assert.equal(await page.locator('[data-ck-local-board] .ck-board-svg').count(),0);
+ await setup.locator('[name=mode]').selectOption('local');
+ await setup.locator('[name=color]').selectOption('black');
+ await setup.getByRole('button',{name:'Start local game',exact:true}).click();
+ const table=page.locator('[data-ck-local-board]');
+ await table.locator('.ck-board-svg').waitFor({timeout:15000});
+ assert.equal(await table.locator('[data-ck-piece-square]').count(),24);
+ assert.equal(await table.locator('[data-ck-piece-square][data-piece="B"],[data-ck-piece-square][data-piece="R"]').count(),0);
+ assert.equal(await table.locator('[data-ck-square]').count(),32);
+ await table.locator('[data-ck-square="17"]').click();
+ await table.locator('[data-ck-square="24"]').click();
+ await page.locator('[data-ck-practice-status]').getByText('red to move',{exact:true}).waitFor();
+ assert.equal(await table.locator('[data-ck-piece-square="24"]').getAttribute('data-piece'),'b');
+ assert.match(await page.locator('.ck-foundation').innerText(),/Online Gameplay not released/);
  await page.close();
  console.log('CK-4.1 Chromium artwork, responsive geometry, rotation, capture, promotion, reduced motion and gated route verified');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

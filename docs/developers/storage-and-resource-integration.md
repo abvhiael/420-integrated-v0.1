@@ -225,3 +225,7 @@ Resource contracts are registry-resolved rather than fixed predeploys. A failed 
 - [Storage Proof and Resource Protocol](../architecture/protocols/storage-proof-resource-protocol.md)
 - [Storage and Resource infrastructure](../architecture/infrastructure/storage-resource-infrastructure.md)
 - [Provider-backed integration model](provider-backed-integrations.md)
+
+### Session economic boundary (A7.5)
+
+The `markSettled` lifecycle marker does not establish payment or release collateral. Cancellation likewise retains the reservation. Only the governance-bound, runtime-code-hash-pinned economic controller may invoke `releaseDischargedSession` for a terminal session, exactly once. This trust boundary does not independently verify discharge; the production economic controller and its payment verification are RESOURCE-AUDIT-8A.5 scope. No controller should be bound before that qualification. See [A7.5 economic boundaries](../audit/420RESOURCE-8A3-A7.5-economic-boundaries.md).

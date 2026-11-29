@@ -18,7 +18,7 @@ import "../src/resource/StorageProofRegistry420.sol";
 import "../src/resource/StorageAgreementRegistry420.sol";
 import "../src/resource/IStorageProofVerifier420.sol";
 
-interface VmResource420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; function chainId(uint256) external; }
+interface VmResource420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; function chainId(uint256) external; function etch(address,bytes calldata) external; }
 // Shared legacy fixture retained for collateral custody tests; lifecycle tests use the real registry.
 contract MockResourceCaps420 is ICapabilityRegistry420 {
     mapping(bytes32=>bool) internal ok;
@@ -1413,5 +1413,113 @@ contract ResourceGenesis420Test {
         e.sessions.closeSession(session);
         _a74RejectCanonical(e,provider,session,ALICE,10,keccak256("late"),ResourceReceiptRegistry420.InvalidReceipt.selector);
         require(!e.sessions.collateralReleased(session),"suspension discharged collateral");
+    }
+
+    // A7.5: the test harness stands in for the future governance-bound
+    // economic controller ONLY to exercise the release boundary. No payment
+    // or discharge verification implementation is introduced here.
+    function _a75RejectRelease(Env memory e,bytes32 provider,bytes32 session,address actor) internal {
+        _a73Denied(e,provider,session,actor,abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
+        ResourceProviderCollateral420 c=ResourceProviderCollateral420(address(e.providers.collateral()));
+        bytes32 key=e.sessions.collateralReservation(session);
+        _denyCollateralIdentity(actor,address(c),abi.encodeCall(c.releaseExposure,(key)),ResourceProviderCollateral420.Unauthorized.selector);
+    }
+
+    function testA75MarkerDoesNotPayOrReleaseCollateral() public {
+        Env memory e=setup();
+        (bytes32 provider,bytes32 node,bytes32 offer)=activateRelay(e);
+        bytes32 a=_a71Open(e,e.sessions,BOB,offer,751);
+        bytes32 b=_a71Open(e,e.sessions,BOB,offer,752);
+        ResourceProviderCollateral420 c=ResourceProviderCollateral420(address(e.providers.collateral()));
+        bytes32 pos=c.positionId(provider);
+        _a74Submit(e,ALICE,a,4,keccak256("A7.5 usage"));
+        _a52Grant(e,provider,node,ResourceIds420.ACTION_SUBMIT_RECEIPT,DELEGATE);
+        _a73Grant(e,a,1,20,0,0,0,0);
+        vm.prank(BOB);
+        e.sessions.closeSession(a);
+        vm.prank(BOB);
+        e.sessions.cancelSession(b);
+        bytes32 beforePosition=keccak256(abi.encode(c.getPosition(pos)));
+        uint256 vaultBalance=address(c.vault()).balance;
+        uint256 consumerBalance=BOB.balance;
+        uint256 providerBalance=ALICE.balance;
+        uint256 settlerBalance=SETTLER.balance;
+        address[4] memory actors=[ALICE,BOB,DELEGATE,address(this)];
+        for(uint256 i;i<actors.length;++i) {
+            _a73Denied(e,provider,a,actors[i],abi.encodeCall(e.sessions.markSettled,(a,uint256(8))),ResourceSessionRegistry420.Unauthorized.selector);
+        }
+        _a73Denied(e,provider,a,SETTLER,abi.encodeCall(e.sessions.markSettled,(a,uint256(21))),ResourceSessionRegistry420.InvalidState.selector);
+        vm.prank(SETTLER);
+        e.sessions.markSettled(a,8);
+        require(e.sessions.getSession(a).state==ResourceSessionRegistry420.State.SETTLED,"marker missing");
+        require(c.outstandingExposure(pos)==40 && c.outstandingReservations(pos)==2,"marker/cancel discharged exposure");
+        require(!e.sessions.collateralReleased(a) && !e.sessions.collateralReleased(b),"marker/cancel released collateral");
+        require(keccak256(abi.encode(c.getPosition(pos)))==beforePosition && c.custodyInvariant(),"marker changed custody");
+        require(address(c.vault()).balance==vaultBalance && BOB.balance==consumerBalance && ALICE.balance==providerBalance && SETTLER.balance==settlerBalance,"marker moved native funds");
+        require(e.receipts.lastUnits(a)==4,"marker changed usage");
+        _a75RejectRelease(e,provider,a,SETTLER);
+        _a75RejectRelease(e,provider,b,BOB);
+        _a75RejectRelease(e,provider,a,address(this));
+        _a73Terminal(e,provider,offer,a,751);
+        _a73Terminal(e,provider,offer,b,752);
+    }
+
+    function testA75DischargeBindingAndExactReservationIsolation() public {
+        Env memory e=setup();
+        (bytes32 provider,,bytes32 offer)=activateRelay(e);
+        bytes32 a=_a71Open(e,e.sessions,BOB,offer,753);
+        bytes32 b=_a71Open(e,e.sessions,BOB,offer,754);
+        bytes32 cSession=_a71Open(e,e.sessions,BOB,offer,755);
+        ResourceProviderCollateral420 c=ResourceProviderCollateral420(address(e.providers.collateral()));
+        bytes32 pos=c.positionId(provider);
+        address controller=address(new A75DischargeBoundaryHarness420());
+        address sibling=address(new A75DischargeBoundaryHarness420());
+        _denyCollateralIdentity(ALICE,address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(controller)),ResourceSessionRegistry420.Unauthorized.selector);
+        _denyCollateralIdentity(address(this),address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(BOB)),ResourceSessionRegistry420.Unauthorized.selector);
+        require(e.sessions.economicSettlementController()==address(0) && e.sessions.economicSettlementCodeHash()==0,"denied binding mutated state");
+        e.sessions.bindEconomicSettlementController(controller);
+        require(e.sessions.economicSettlementController()==controller && e.sessions.economicSettlementCodeHash()==controller.codehash,"binding mismatch");
+        _denyCollateralIdentity(address(this),address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(sibling)),ResourceSessionRegistry420.Unauthorized.selector);
+        require(e.sessions.economicSettlementController()==controller,"controller replaced");
+        _a75RejectRelease(e,provider,a,controller);
+        vm.prank(BOB);
+        e.sessions.closeSession(a);
+        _a75RejectRelease(e,provider,a,controller);
+        vm.prank(BOB);
+        e.sessions.cancelSession(b);
+        _a73Grant(e,a,1,20,0,0,0,0);
+        vm.prank(SETTLER);
+        e.sessions.markSettled(a,20);
+        address[5] memory actors=[ALICE,BOB,SETTLER,address(this),sibling];
+        for(uint256 i;i<actors.length;++i) {
+            _a75RejectRelease(e,provider,a,actors[i]);
+            _a75RejectRelease(e,provider,b,actors[i]);
+        }
+        bytes memory original=controller.code;
+        vm.etch(controller,hex"60006000fd");
+        _a75RejectRelease(e,provider,a,controller);
+        vm.etch(controller,original);
+        require(controller.codehash==e.sessions.economicSettlementCodeHash(),"restored controller hash");
+        bytes32 beforePosition=keccak256(abi.encode(c.getPosition(pos)));
+        uint256 vaultBalance=address(c.vault()).balance;
+        // Exercise only the trusted caller boundary, not economic proof.
+        A75DischargeBoundaryHarness420(controller).release(e.sessions,a);
+        require(e.sessions.collateralReleased(a) && !e.sessions.collateralReleased(b) && !e.sessions.collateralReleased(cSession),"foreign reservation released");
+        require(c.outstandingExposure(pos)==40 && c.outstandingReservations(pos)==2,"wrong reservation decrement");
+        _a75RejectRelease(e,provider,a,controller);
+        A75DischargeBoundaryHarness420(controller).release(e.sessions,b);
+        require(e.sessions.collateralReleased(b) && !e.sessions.collateralReleased(cSession),"cancel release isolation");
+        require(c.outstandingExposure(pos)==20 && c.outstandingReservations(pos)==1,"wrong remaining exposure");
+        require(keccak256(abi.encode(c.getPosition(pos)))==beforePosition && address(c.vault()).balance==vaultBalance && c.custodyInvariant(),"reservation release moved custody");
+        _a75RejectRelease(e,provider,b,controller);
+        _a75RejectRelease(e,provider,cSession,controller);
+    }
+}
+
+// Test-only caller exercising the existing trusted discharge boundary.
+// NOT a production economic controller, proof verifier, or payment mechanism.
+contract A75DischargeBoundaryHarness420 {
+    function release(ResourceSessionRegistry420 registry,bytes32 session) external {
+        registry.releaseDischargedSession(session);
     }
 }

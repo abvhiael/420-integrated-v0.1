@@ -1,0 +1,49 @@
+name: Resource A7.5 retain original evidence
+on:
+  push:
+    branches: [audit/resource-8a3-a75-economic-boundaries]
+    paths: ['.github/workflows/resource-a75-retain-original-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/audit/resource-8a3-a75-economic-boundaries'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Retain and verify original qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          archive=docs/audit/420RESOURCE-8A3-A7.5-original-evidence
+          mkdir -p "$archive"
+          for run in 46236582290 46236582286 46236582322 46236582333; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$archive/run-$run.json"
+            jq -e '.head_sha == "c70e3baf0b614e01207210ef50910a8c60f54289" and .conclusion == "success"' "$archive/run-$run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/logs" > "$archive/logs-$run.zip"
+            unzip -t "$archive/logs-$run.zip"
+          done
+          for entry in "15300770117 resource-8a3-compiler-evidence 615eec5d450234edc1002a47dbefb97940316929342f51a2771382f34f7a7e5c" "15299868828 resource-8a2-compiler-evidence 0d13e719f4965b49d84ff49f755d7461ba1fb5ca86f247a2f81214ea8ab57514" "15300695358 resource-8a2-indexer-qualification 4bc83fb5a9a0f8cb628dacc6d303892a4520e6d718b3ad4ef023e77c3c27931d"; do
+            read -r id name digest <<< "$entry"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$archive/artifact-$id.json"
+            jq -e '.workflow_run.head_sha == "c70e3baf0b614e01207210ef50910a8c60f54289" and .expired == false' "$archive/artifact-$id.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive/$name.zip"
+            echo "$digest  $archive/$name.zip" | sha256sum -c -
+            unzip -t "$archive/$name.zip"
+          done
+          (cd "$archive"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "$archive"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git ls-remote origin refs/heads/audit/resource-8a3-a75-economic-boundaries | cut -f1)" = "$EXPECTED_HEAD"
+          git commit -m "Retain verified original A7.5 qualification evidence"
+          git push origin HEAD:refs/heads/audit/resource-8a3-a75-economic-boundaries

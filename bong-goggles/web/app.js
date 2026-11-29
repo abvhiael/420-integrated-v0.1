@@ -1,3 +1,4 @@
+import {mountCheckersBoard,checkersPreviewState} from './core/checkers-board.js';
 import {createSaladRuntime} from './core/word-salad-runtime.js';
 import {createChessRuntime} from './core/chess-runtime.js';
 import {loadRuntimeConfig} from './core/runtime-config.js';
@@ -33,6 +34,9 @@ import {AccountXPController} from './core/account-xp.js';
 import {AccountMonetizationController} from './core/account-monetization.js';
 import {normalizeViewPreferences,DEFAULT_VIEW_PREFERENCES,documentIndexingPolicy} from './core/settings-public.js';
 const root=document.querySelector('#app');
+let ckPreview=null;
+function bindCheckersPreview(){const host=root.querySelector('[data-ck-preview]');if(host)ckPreview=mountCheckersBoard(host,{state:checkersPreviewState(),preview:true,orientation:'red'});}
+
 const telemetry=createTelemetrySink({emit:(event)=>console.info('[bg-web]',event)});
 let runtimeConfig=null,walletController=null,walletView=null,indexerStatusReader=null,publicFeedReader=null,socialController=null,identityController=null,classicRoomsController=null,classicLive=null,accountExtras=null,xpController=null,monetizationController=null;
 let indexerStatus={status:'checking',data:null};
@@ -301,6 +305,7 @@ function renderCurrent(message=null){const bootstrap=deriveBootstrapState({confi
 const focused=existingInput===document.activeElement;const selection=focused?[existingInput.selectionStart,existingInput.selectionEnd]:null;
 const existingLog=root.querySelector('[data-chaos-chat-log]');
 const scrolled=existingLog?{top:existingLog.scrollTop,nearBottom:existingLog.scrollHeight-existingLog.scrollTop-existingLog.clientHeight<36}:null;
+ckPreview?.dispose();ckPreview=null;
 root.innerHTML=renderApplicationShell({pathname:window.location.pathname,walletView,bootstrapState:bootstrap.state,appOrigin:runtimeConfig.appOrigin,walletHref,explorerHref:runtimeConfig?.explorerUrl??null,announcement:message??(window.location.pathname==='/'&&runtimeConfig.features.accountSocial===true?null:((window.location.pathname==='/'?publicFeedNotice:null)??indexerNotice())),feedProjection:window.location.pathname==='/'?publicFeedProjection:null,viewPreferences,walletSettingsUrl:runtimeConfig.walletUrl,accountSocialState:socialController?.state,accountSocialEnabled:runtimeConfig.features.accountSocial===true,
 accountIdentityState:identityController?.state,accountIdentityEnabled:runtimeConfig.features.accountSocial===true,
 classicRoomsState:classicRoomsController?.state,classicRoomsEnabled:runtimeConfig.features.classicRooms===true,classicCommunicationsState:classicLive?.state,
@@ -313,7 +318,7 @@ const nextInput=root.querySelector('[data-chaos-online-chat] textarea');
 if(nextInput&&draft!==undefined){nextInput.value=draft;if(focused){nextInput.focus({preventScroll:true});if(selection)nextInput.setSelectionRange(...selection);}}
 const nextLog=root.querySelector('[data-chaos-chat-log]');
 if(nextLog)nextLog.scrollTop=!scrolled||scrolled.nearBottom?nextLog.scrollHeight:scrolled.top;
-updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);
+updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

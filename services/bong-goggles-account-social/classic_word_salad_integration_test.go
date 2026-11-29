@@ -71,34 +71,16 @@ func TestBC42WordSaladTimeoutAndNormalFinish(t *testing.T){
  if w:=request(h,"GET","/v1/classic-sessions/"+match.ID,"",b);w.Code!=200||!strings.Contains(w.Body.String(),"\"status\":\"finished\""){t.Fatal("restart",w.Code,w.Body.String())}
 }
 
-func TestBC42WordSaladPersistedMoves(t *testing.T){
- store,h,a,b:=bc06Fixture(t,"198.51.100.216")
- adapter,e:=NewProductionWordSaladRulesAdapter();if e!=nil{t.Fatal(e)}
- h.Sessions.Rules=func(game string)ClassicRule{if game=="scrabble"{return adapter};return nil}
- reply:=request(h,"POST","/v1/classic-rooms",body(map[string]any{"gameId":"scrabble","visibility":"public","seatCount":2,"format":"17:classic-salad:untimed"}),a)
- if reply.Code!=201{t.Fatal("create",reply.Code,reply.Body.String())}
- room:=bc05Read(t,reply.Body.Bytes())
- if code,_:=bc05Change(t,h,b,room.ID,room.Revision,1,"join",nil);code!=200{t.Fatal("join",code)}
- match:=bc06Start(t,h,a,room.ID)
- ctx:=context.Background()
- snapshot:=func()classicSessionRecord{
-  t.Helper()
-  rec,err:=scanClassicSession(store.DB.QueryRowContext(ctx,"SELECT "+classicSessionFields+" FROM bg_account_social.classic_sessions WHERE id=$1",match.ID));if err!=nil{t.Fatal(err)}
-  return rec
- }
- initial:=snapshot()
- frame,e:=adapter.decode(initial.State);if e!=nil{t.Fatal(e)}
- d,e:=saladDecode(frame);if e!=nil{t.Fatal(e)}
- p,_,e:=saladVariant(frame.Variant,frame.SeatCount);if e!=nil{t.Fatal(e)}
+func bc42PersistedOpening(adapter *RulesAdapter,state json.RawMessage)(json.RawMessage,error){
+ frame,e:=adapter.decode(state);if e!=nil{return nil,e}
+ d,e:=saladDecode(frame);if e!=nil{return nil,e}
+ p,_,e:=saladVariant(frame.Variant,frame.SeatCount);if e!=nil{return nil,e}
  pack:=saladPack(p);actor:=frame.Turn
- cookies:=[]*http.Cookie{a,b}
- // Search the actual dealt rack for a legal opening using the production lexicon.
- // Include three physical tiles and blank assignments; no fabricated rack or seed.
  var chosen json.RawMessage
  var search func([]map[string]any,map[int]bool,int)
  search=func(tiles []map[string]any,used map[int]bool,depth int){
   if chosen!=nil{return}
-  if len(tiles)>=2{raw,_:=json.Marshal(map[string]any{"type":"place","tiles":tiles});if _,_,_,_,err:=adapter.Apply(initial.State,actor,raw);err==nil{chosen=raw;return}}
+  if len(tiles)>=2{raw,_:=json.Marshal(map[string]any{"type":"place","tiles":tiles});if _,_,_,_,err:=adapter.Apply(state,actor,raw);err==nil{chosen=raw;return}}
   if depth==0{return}
   for _,id:=range d.Racks[actor]{if used[id]{continue};used[id]=true
    cell:=map[string]any{"row":p.size/2,"col":p.size/2+len(tiles),"id":id}
@@ -107,7 +89,46 @@ func TestBC42WordSaladPersistedMoves(t *testing.T){
   }
  }
  search(nil,map[int]bool{},4)
- if chosen==nil{t.Fatal("no legal opening in dealt rack")}
+ return chosen,nil
+}
+
+func TestBC42WordSaladPersistedMoves(t *testing.T){
+ store,h,a,b:=bc06Fixture(t,"198.51.100.216")
+ adapter,e:=NewProductionWordSaladRulesAdapter();if e!=nil{t.Fatal(e)}
+ h.Sessions.Rules=func(game string)ClassicRule{if game=="scrabble"{return adapter};return nil}
+ reply:=request(h,"POST","/v1/classic-rooms",body(map[string]any{"gameId":"scrabble","visibility":"public","seatCount":2,"format":"17:classic-salad:untimed"}),a)
+ if reply.Code!=201{t.Fatal("create",reply.Code,reply.Body.String())}
+ room:=bc05Read(t,reply.Body.Bytes())
+ if code,_:=bc05Change(t,h,b,room.ID,room.Revision,1,"join",nil);code!=200{t.Fatal("join",code)}
+ ctx:=context.Background()
+ // Select a reproducible, genuinely dealt rack with an opening. Public
+ // starts still use crypto randomness; only the existing internal test seam
+ // supplies a seed. No rack, board, journal or rule state is rewritten.
+ var seed [32]byte
+ var expectedSeed string
+ for candidate:=0;candidate<32;candidate++{
+  seed=[32]byte{byte(candidate)}
+  raw,err:=adapter.initialConfigured(seed,2,"17:classic-salad:untimed");if err!=nil{t.Fatal(err)}
+  opening,err:=bc42PersistedOpening(adapter,raw);if err!=nil{t.Fatal(err)}
+  if opening!=nil{frame,err:=adapter.decode(raw);if err!=nil{t.Fatal(err)};expectedSeed=frame.Seed;break}
+ }
+ if expectedSeed==""{t.Fatal("no legal opening in 32 deterministic production deals")}
+ match,e:=h.Sessions.startWithSeedSource(ctx,memberA,room.ID,"",func()([32]byte,error){return seed,nil});if e!=nil{t.Fatal("seeded start",e)}
+ // Retain public HTTP start coverage: repeat the start for the same room
+ // and assert the real endpoint returns the same persisted match.
+ resumed:=bc06Start(t,h,a,room.ID);if resumed.ID!=match.ID{t.Fatal("start retry changed match")}
+
+ snapshot:=func()classicSessionRecord{
+  t.Helper()
+  rec,err:=scanClassicSession(store.DB.QueryRowContext(ctx,"SELECT "+classicSessionFields+" FROM bg_account_social.classic_sessions WHERE id=$1",match.ID));if err!=nil{t.Fatal(err)}
+  return rec
+ }
+ initial:=snapshot()
+ frame,e:=adapter.decode(initial.State);if e!=nil{t.Fatal(e)}
+ actor:=frame.Turn
+ cookies:=[]*http.Cookie{a,b}
+ chosen,e:=bc42PersistedOpening(adapter,initial.State);if e!=nil||chosen==nil{t.Fatal("selected seed did not persist a legal opening",e)}
+ if frame.Seed!=expectedSeed{t.Fatal("persisted genesis differs from selected deterministic fixture",frame.Seed)}
  unchanged:=func(before classicSessionRecord){t.Helper();after:=snapshot();if after.Sequence!=before.Sequence||string(after.State)!=string(before.State)||after.Status!=before.Status{t.Fatal("rejected command mutated state")}}
  if w:=bc06Act(t,h,cookies[1-actor],match.ID,"move",2,chosen,bc06ActionID(t));w.Code!=403{t.Fatal("wrong actor",w.Code,w.Body.String())};unchanged(initial)
  if w:=bc06Act(t,h,cookies[actor],match.ID,"move",2,map[string]any{"type":"place","tiles":[]any{}},bc06ActionID(t));w.Code!=400{t.Fatal("illegal placement",w.Code,w.Body.String())};unchanged(initial)

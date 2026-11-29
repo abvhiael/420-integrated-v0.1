@@ -21,7 +21,13 @@ on:
 permissions:
   contents: read
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: cribbage
   frontend-room-and-recovery:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -42,6 +48,8 @@ jobs:
           node --check core/classic-cribbage-multiplayer.js
           node --test test/cribbage-multiplayer.test.js test/cribbage-frontend.test.js
   startup-safety:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -58,6 +66,8 @@ jobs:
           go vet ./cmd/bong-goggles-social
           go build -o /tmp/bc15-social ./cmd/bong-goggles-social
   distinct-browser-accounts:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 17
     steps:
@@ -81,6 +91,8 @@ jobs:
         working-directory: bong-goggles/web
         run: node test/cribbage-live-browser.mjs
   two-account-postgres:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

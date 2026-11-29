@@ -13,7 +13,13 @@ on:
 permissions:
   contents: read
 jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: salad-web
   responsive-browser:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     defaults:
@@ -49,9 +55,10 @@ jobs:
           path: bong-goggles/web/bc442-browser-evidence/
           retention-days: 90
   live-authenticated:
+    needs: dependency-scope
     # Never expose secrets to fork code. Require opt-in and a protected environment
     # with reviewers before supplying dedicated, short-lived test credentials.
-    if: vars.BC442_LIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    if: needs.dependency-scope.outputs.required == 'true' && (vars.BC442_LIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push'))
     environment: bc442-live-acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -166,7 +166,8 @@ contract ResourceSmartAccountOwnership420Test {
         }
         vm.prank(owner); account.createSessionGrant(sessionKey,address(sessions),sessions.openCanonicalSession.selector,0,0,0,0,0);
         (bool ok,)=entryPoint.handleOp(_sessionOp(address(sessions),data));
-        require(ok,"scoped session execution");
+        require(!ok,"unmetered session opening must be denied");
+        _ownerOp(address(sessions),data,OWNER_PK);
         bytes32 id=sessions.canonicalSessionId(address(account),relayOffer,2);
         require(sessions.getSession(id).consumer==address(account),"session key became consumer");
         bytes memory cancel=abi.encodeCall(sessions.cancelSession,(id));

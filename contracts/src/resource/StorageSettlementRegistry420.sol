@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "./ResourceOfferRegistry420.sol";
@@ -68,6 +69,9 @@ contract StorageSettlementRegistry420 is I420System {
     event StorageSettlementCancelled(bytes32 indexed settlementId, uint256 refunded420);
 
     constructor(address agreements_, address proofs_) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
+        ResourceSessionBoundary420.requireOwner(msg.sender);
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (agreements_ == address(0) || proofs_ == address(0)) revert ZeroAddress();
         agreements = StorageAgreementRegistry420(agreements_);
         proofs = StorageProofRegistry420(proofs_);
@@ -93,6 +97,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function openSettlement(bytes32 agreementId, address vault, address asset) external returns (bytes32 settlementId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (agreementId == bytes32(0) || vault == address(0)) revert InvalidSettlement();
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(agreementId);
         if (agreement.consumer != msg.sender || agreement.state != StorageAgreementRegistry420.State.ACTIVE || block.timestamp >= agreement.startTime) revert Unauthorized();
@@ -132,6 +137,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function reserveWindows(bytes32 settlementId, uint32 fromWindow, uint32 count) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.OPEN || block.timestamp >= agreements.getAgreement(settlement.agreementId).startTime) revert InvalidState();
         if (count == 0 || fromWindow != settlement.reservedWindows || uint256(fromWindow) + count > settlement.windowCount) revert InvalidWindow();
@@ -160,6 +166,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function settleWindow(bytes32 settlementId, uint32 windowIndex, bytes32 proofId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
         (uint64 epoch,) = windowTiming(settlementId, windowIndex);
@@ -183,6 +190,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function refundMissedWindow(bytes32 settlementId, uint32 windowIndex) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
         (uint64 epoch, uint64 deadline) = windowTiming(settlementId, windowIndex);
@@ -202,6 +210,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function abortUnfundedSettlement(bytes32 settlementId) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.OPEN || block.timestamp < agreements.getAgreement(settlement.agreementId).startTime) revert InvalidState();
         settlement.state = State.ABORTING;
@@ -214,6 +223,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function refundAbortedWindows(bytes32 settlementId, uint32 fromWindow, uint32 count) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.ABORTING || count == 0 || uint256(fromWindow) + count > settlement.reservedWindows) revert InvalidState();
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) {

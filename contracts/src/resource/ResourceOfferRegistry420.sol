@@ -93,6 +93,7 @@ contract ResourceOfferRegistry420 is I420System {
         bytes32 termsHash,
         uint64 validUntil
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (
             offerId == 0 || nodeId == 0 || maxUnits == 0 || termsHash == 0
                 || (validUntil != 0 && validUntil <= block.timestamp)

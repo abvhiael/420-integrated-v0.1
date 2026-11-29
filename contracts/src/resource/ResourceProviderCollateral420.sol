@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
+import "./ResourceSessionBoundary420.sol";
 
 import "../interfaces/I420System.sol";
 import "../vault/AssetVault420.sol";
@@ -109,6 +110,7 @@ contract ResourceProviderCollateral420 is I420System {
     }
 
     function deposit(bytes32 providerId, bytes32 depositNonce) external payable nonReentrant returns (bytes32 id) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (depositNonce == bytes32(0) || msg.value == 0) revert InvalidDeposit();
         bytes32 depositKey = keccak256(abi.encode("420/RESOURCE/COLLATERAL/DEPOSIT/V1", block.chainid, address(this), msg.sender, depositNonce));
         if (consumedDeposit[depositKey]) revert InvalidDeposit();
@@ -169,6 +171,7 @@ contract ResourceProviderCollateral420 is I420System {
     /// @notice Only governance-qualified protocol controllers can create exposure.
     /// Revoking admission authority does not remove an existing controller's release authority.
     function configureReservationController(address controller, bool enabled) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || msg.sender != providers.governanceTimelock()) revert Unauthorized();
         if (enabled && controller.code.length == 0) revert InvalidBinding();
         bytes32 hash = enabled ? controller.codehash : bytes32(0);
@@ -181,6 +184,7 @@ contract ResourceProviderCollateral420 is I420System {
     }
 
     function reserveExposure(bytes32 providerId, bytes32 obligationRef, uint256 exposure) external returns (bytes32 key) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || obligationRef == bytes32(0) || reservationControllerCodeHash[msg.sender] == bytes32(0)
             || msg.sender.codehash != reservationControllerCodeHash[msg.sender]) revert Unauthorized();
         if (address(providers.collateral()) != address(this) || !providers.isActive(providerId)) revert InvalidDeposit();
@@ -197,6 +201,7 @@ contract ResourceProviderCollateral420 is I420System {
     }
 
     function releaseExposure(bytes32 key) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Reservation storage r = reservations[key];
         if (entered || r.controller != msg.sender || r.released) revert Unauthorized();
         r.released = true;
@@ -208,6 +213,7 @@ contract ResourceProviderCollateral420 is I420System {
     /// @notice Freeze collateral pending adjudication of a specific penalty.
     /// @dev The governance timelock must supply a unique evidence reference.
     function holdPenalty(bytes32 id, bytes32 evidenceRef, uint256 amount) external returns (bytes32 key) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || msg.sender != providers.governanceTimelock()) revert Unauthorized();
         Position storage p = positions[id];
         if ((p.state != State.BONDED && p.state != State.EXITING && p.state != State.DISQUALIFIED)
@@ -222,6 +228,7 @@ contract ResourceProviderCollateral420 is I420System {
 
     /// @notice Dismiss an adjudicated penalty without confiscation; never releases unrelated holds.
     function dismissPenalty(bytes32 key) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || msg.sender != providers.governanceTimelock()) revert Unauthorized();
         PenaltyHold storage h = penaltyHolds[key];
         if (h.position == bytes32(0) || h.resolved || penaltyDecision[key] != bytes32(0)) revert InvalidDeposit();
@@ -233,6 +240,7 @@ contract ResourceProviderCollateral420 is I420System {
     /// @notice Bind a final governance decision to an existing evidence hold and exact beneficiary.
     /// @dev No recipient or distribution amount can be selected by the provider or execution caller.
     function authorizePenalty(bytes32 key, bytes32 decision, address recipient) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || msg.sender != providers.governanceTimelock()) revert Unauthorized();
         PenaltyHold storage h = penaltyHolds[key];
         if (h.position == bytes32(0) || h.resolved || penaltyDecision[key] != bytes32(0)
@@ -247,6 +255,7 @@ contract ResourceProviderCollateral420 is I420System {
 
     /// @notice Execute bounded, replay-safe batches against protected native Vault obligations.
     function executePenalty(bytes32 key, uint64 maxTranches) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         if (entered || maxTranches == 0 || maxTranches > 64) revert InvalidDeposit();
         PenaltyHold storage h = penaltyHolds[key];
         if (h.resolved || penaltyDecision[key] == bytes32(0)) revert InvalidDeposit();
@@ -325,6 +334,7 @@ contract ResourceProviderCollateral420 is I420System {
     /// @notice Withdraw one fully backed tranche after the frozen delay and all reservations clear.
     /// Partial exit payouts are deliberately restricted to whole tranches and require ALL holds to clear.
     function withdraw(bytes32 id) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Position storage p = positions[id];
         if (entered || p.owner != msg.sender || !canWithdraw(id)) revert Unauthorized();
         entered = true;
@@ -360,6 +370,7 @@ contract ResourceProviderCollateral420 is I420System {
     }
 
     function requestExit(bytes32 id) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
         Position storage p = positions[id];
         if (entered || p.state != State.BONDED || p.owner != msg.sender) revert Unauthorized();
         uint32 revision = providers.collateralPolicyRevision();

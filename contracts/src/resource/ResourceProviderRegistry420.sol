@@ -101,6 +101,7 @@ contract ResourceProviderRegistry420 is I420System {
     function bindCollateral(
         address authority
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         if (
             address(collateral) != address(0) || authority.code.length == 0
@@ -119,6 +120,7 @@ contract ResourceProviderRegistry420 is I420System {
         bool acceptingNew,
         bytes32 evidenceHash
     ) external returns (uint32 revision) {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         if (
             minimum == 0 || slashable == 0 || slashable > minimum || delaySeconds == 0 || coverageBps == 0
@@ -154,6 +156,7 @@ contract ResourceProviderRegistry420 is I420System {
     function setAdmissionSuspended(
         bool suspended
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         admissionSuspended = suspended;
         emit AdmissionSuspensionChanged(suspended);
@@ -174,6 +177,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 providerId,
         address sponsor
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         Provider storage p = _get(providerId);
         if (msg.sender != p.operatorAccount) revert Unauthorized();
         if (p.state == State.RETIRED || permanentlyDisqualified[providerId]) revert InvalidState();
@@ -186,6 +190,7 @@ contract ResourceProviderRegistry420 is I420System {
         bool suspended,
         bytes32 evidence
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         Provider storage p = _get(providerId);
         if (evidence == bytes32(0) || permanentlyDisqualified[providerId] || !suspended) revert InvalidState();
@@ -204,6 +209,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 providerId,
         bytes32 evidence
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         Provider storage p = _get(providerId);
         if (evidence == bytes32(0) || permanentlyDisqualified[providerId]) revert InvalidState();
@@ -223,6 +229,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 providerId,
         bytes32 remediationEvidence
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (msg.sender != governanceTimelock) revert Unauthorized();
         Provider storage p = _get(providerId);
         if (
@@ -260,6 +267,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 metadataHash,
         bytes32 stakeRef
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (providerId != canonicalProviderId(msg.sender, uint96(uint256(providerId)))) revert InvalidProvider();
         if (_providers[providerId].exists) revert ProviderExists();
         bytes32 commitment = delegate == address(0)
@@ -275,6 +283,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 metadataHash,
         bytes32 stakeRef
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         if (providerId != canonicalProviderId(operatorAccount, uint96(uint256(providerId)))) revert InvalidProvider();
         if (_providers[providerId].exists) revert ProviderExists();
         if (msg.sender != operatorAccount) {
@@ -296,6 +305,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 providerId,
         State next
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         Provider storage p = _get(providerId);
         if (
             msg.sender != p.operatorAccount
@@ -321,6 +331,7 @@ contract ResourceProviderRegistry420 is I420System {
         bytes32 metadataHash,
         bytes32 stakeRef
     ) external {
+        authorization.requireOwnerExecution(msg.sender);
         Provider storage p = _get(providerId);
         if (p.state == State.ACTIVE || p.state == State.RETIRED) revert InvalidState();
         if (

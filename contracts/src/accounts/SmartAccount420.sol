@@ -59,6 +59,9 @@ contract SmartAccount420 {
     // The owner may advance the global authorization epoch before re-enrolling the signer.
     mapping(address => uint64) public sessionKeyRevokedEpoch;
 
+    // Nonzero only within a validated session execution, including nested target calls.
+    address public activeSessionSigner;
+
     event OwnerChanged(address indexed previousOwner, address indexed newOwner);
     event RecoveryAuthorityChanged(address indexed previousAuthority, address indexed newAuthority);
     event RecoveryProposed(address indexed recoveryAuthority, address indexed newOwner, uint48 executableAt);
@@ -169,7 +172,7 @@ contract SmartAccount420 {
         onlyEntryPoint
         returns (bytes[] memory results)
     {
-        if (sessionEpoch[signer] != authorizationEpoch) revert InvalidSessionKey();
+        if (sessionEpoch[signer] != authorizationEpoch || activeSessionSigner != address(0)) revert InvalidSessionKey();
 
         Call[] memory callSet = calls;
         (bool ok,,) = _authorizeCallSet(signer, callSet);
@@ -181,10 +184,12 @@ contract SmartAccount420 {
             capabilityRegistry.consume(authorization.grantId, authorization.amount);
         }
 
+        activeSessionSigner = signer;
         results = new bytes[](callSet.length);
         for (uint256 i = 0; i < callSet.length; ++i) {
             results[i] = _call(callSet[i].target, callSet[i].value, callSet[i].data);
         }
+        activeSessionSigner = address(0);
     }
 
     function setPasskeyVerifier(address verifier) external onlyOwner {

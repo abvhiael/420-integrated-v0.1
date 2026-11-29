@@ -2,6 +2,7 @@ package social
 
 import (
  "errors"
+ "context"
  "bytes"
  "crypto/rand"
  "crypto/sha256"
@@ -340,6 +341,10 @@ func (a *RulesAdapter)ChooseMove(raw json.RawMessage,seat int,difficulty string,
 }
 var errBotDecisionDeadline=errors.New("bot decision deadline")
 func (a *RulesAdapter)ChooseMoveBounded(raw json.RawMessage,seat int,difficulty string,policy RuleDecisionPolicy,limit int,deadline time.Time)(json.RawMessage,error){
+ return a.chooseMoveBoundedContext(context.Background(),raw,seat,difficulty,policy,limit,deadline)
+}
+func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawMessage,seat int,difficulty string,policy RuleDecisionPolicy,limit int,deadline time.Time)(json.RawMessage,error){
+ if e:=ctx.Err();e!=nil{return nil,e}
  if !map[string]bool{"easy":true,"medium":true,"hard":true}[difficulty]||policy==nil||
   limit<1||limit>100000{return nil,ErrUnavailable}
  frame,e:=a.decode(raw);if e!=nil{return nil,e}
@@ -354,7 +359,10 @@ func (a *RulesAdapter)ChooseMoveBounded(raw json.RawMessage,seat int,difficulty 
   private:=append(json.RawMessage(nil),view...)
   candidates:=make([]json.RawMessage,len(options))
   for i,item:=range options{candidates[i]=append(json.RawMessage(nil),item...)}
-  selected,e:=policy.ChooseMove(private,difficulty,candidates,budget)
+  var selected json.RawMessage
+  var e error
+  if p,ok:=policy.(checkersBotPolicy);ok{selected,e=p.choose(ctx,private,difficulty,candidates,budget)}else{selected,e=policy.ChooseMove(private,difficulty,candidates,budget)}
+  if err:=ctx.Err();err!=nil{return nil,err}
   if budget.expired(){return nil,fmt.Errorf("%w: %w",ErrUnavailable,errBotDecisionDeadline)}
   if e!=nil||budget.spent<1{return nil,fmt.Errorf("%w: bot policy rejected decision",ErrUnavailable)}
   canon,e:=canonicalRuleAction(selected);if e!=nil{return nil,e}

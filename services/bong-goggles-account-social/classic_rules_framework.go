@@ -351,6 +351,22 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
  if frame.Turn!=seat{return nil,ErrForbidden}
  options,e:=a.legal(frame,seat);if e!=nil{return nil,e}
  view,e:=a.View(raw,seat);if e!=nil{return nil,e}
+ // Hold one slot for the entire paired decision. Contention is resolved
+ // before either invocation, never by comparing a searched move to a fallback.
+ if p,ok:=policy.(checkersBotPolicy);ok{
+  if _,ok:=a.module.(checkersRules);!ok||p.level!=difficulty{return nil,ErrInvalid}
+  _,duration,_:=botLimits(difficulty)
+  intrinsic:=time.Now().Add(duration)
+  if deadline.IsZero()||intrinsic.Before(deadline){deadline=intrinsic}
+  select{case ckBotSearchSlots<-struct{}{}:
+   defer func(){<-ckBotSearchSlots}()
+   ctx=context.WithValue(ctx,ckBotSlotKey{},true)
+  default:
+   if e:=ctx.Err();e!=nil{return nil,e}
+   move:=ckBotFallback(options);if move==nil{return nil,ErrUnavailable}
+   return move,nil
+  }
+ }
  // Run twice on isolated copies to reject nondeterministic decisions and
  // mutation of the legal action list or the seat projection. Never pass
  // RuleFrame, the seed or another seat's view to policy code.

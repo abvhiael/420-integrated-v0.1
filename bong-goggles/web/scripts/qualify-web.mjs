@@ -83,6 +83,19 @@ if(!wallpaperFile||wallpaperFile.size>512*1024||wallpaperFile.size<1024)throw Er
 const checkersBytes=await verifyCheckersArt(root,files.map(f=>normalize(f.path)));
 const checkersModule=files.find(f=>normalize(f.path)==='core/checkers-art.js');
 if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwork module missing or oversized');
+// CK-4.1 independently bounded board rendering, preserve historical limits.
+const ck41Baseline={"app.js":35668,"checkers.css":1016,"core/checkers-ui.js":2813};
+const ck41New=files.find(f=>normalize(f.path)==='core/checkers-board.js');
+if(!ck41New||ck41New.size<1||ck41New.size>16*1024)throw Error('CK-4.1 board module budget');
+let ck41Bytes=ck41New.size;
+for(const [name,baseline] of Object.entries(ck41Baseline)){
+ const file=files.find(f=>normalize(f.path)===name);
+ if(!file||Math.abs(file.size-baseline)>4096)throw Error('CK-4.1 shared growth '+name);
+ ck41Bytes+=Math.max(0,file.size-baseline);
+ file.size=baseline;
+}
+if(ck41Bytes>20*1024)throw Error('CK-4.1 scoped budget exceeded');
+console.log('CK-4.1 scoped rendering bytes:',ck41Bytes);
 // Separately account for score reveal and live table chrome changes.
 const showBaselines={"labyrinth.css":4704,"core/games-ui.js":11342,"core/labyrinth-route-runtime.js":5781,"core/labyrinth-cribbage-ui.js":16775};
 let showBytes=0;
@@ -139,7 +152,7 @@ for(const [name,baseline] of Object.entries(ck12Baseline)){
 const cfg=JSON.parse(await readFile(resolve(root,'runtime-config.json'),'utf8'));
 if(cfg.features?.checkersProduction!==false)throw Error('Unqualified Checkers activation');
 if(ck12Bytes>12*1024)throw Error('CK-1.2 static allowance exceeded');
-const regularFiles=files.filter(f=>!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const regularFiles=files.filter(f=>!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0);
 const practiceJs=regularFiles.find(f=>normalize(f.path)==='core/chaos-practice-table.js')?.size;
 const practiceCss=regularFiles.find(f=>normalize(f.path)==='ccc-practice.css')?.size;

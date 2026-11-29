@@ -101,6 +101,13 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
  }
+ if len(parts)==2&&parts[1]=="checkers-players"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="checkers"{deny(w,404);return}
+  players,e:=h.Sessions.CheckersPlayers(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"players":players,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="checkers-actions"&&r.Method=="GET"{
   state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   if state.GameID!="checkers"{deny(w,404);return}

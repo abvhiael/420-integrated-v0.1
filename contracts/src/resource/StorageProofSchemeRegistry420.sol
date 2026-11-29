@@ -9,6 +9,7 @@ contract StorageProofSchemeRegistry420 is I420System {
     struct Scheme { address verifier; bytes32 proofClass; bytes32 specHash; uint64 maxProofDelay; bool active; bool exists; }
     ResourceAuthorization420 public immutable authorization;
     mapping(bytes32 => Scheme) private _schemes;
+    mapping(bytes32 => bytes32) private _verifierCodeHash;
     error ZeroAddress(); error InvalidScheme(); error SchemeExists(); error SchemeNotFound(); error Unauthorized(); error NoChange();
     event StorageProofSchemeRegistered(bytes32 indexed proofSchemeId, address indexed verifier, bytes32 indexed proofClass, bytes32 specHash, uint64 maxProofDelay);
     event StorageProofSchemeStateChanged(bytes32 indexed proofSchemeId, bool active);
@@ -16,9 +17,10 @@ contract StorageProofSchemeRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "StorageProofSchemeRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
     function registerScheme(bytes32 proofSchemeId, address verifier, bytes32 proofClass, bytes32 specHash, uint64 maxProofDelay) external {
-        if (proofSchemeId == bytes32(0) || verifier == address(0) || specHash == bytes32(0) || maxProofDelay == 0 || !StorageProofIds420.validProofClass(proofClass)) revert InvalidScheme();
+        if (proofSchemeId == bytes32(0) || verifier.code.length == 0 || specHash == bytes32(0) || maxProofDelay == 0 || !StorageProofIds420.validProofClass(proofClass)) revert InvalidScheme();
         if (_schemes[proofSchemeId].exists) revert SchemeExists();
         if (!authorization.isProofSchemeAuthorized(msg.sender, proofSchemeId, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME)) revert Unauthorized();
+        _verifierCodeHash[proofSchemeId] = verifier.codehash;
         _schemes[proofSchemeId] = Scheme(verifier, proofClass, specHash, maxProofDelay, true, true);
         emit StorageProofSchemeRegistered(proofSchemeId, verifier, proofClass, specHash, maxProofDelay);
     }
@@ -26,10 +28,12 @@ contract StorageProofSchemeRegistry420 is I420System {
         Scheme storage scheme = _get(proofSchemeId);
         if (scheme.active == active) revert NoChange();
         if (!authorization.isProofSchemeAuthorized(msg.sender, proofSchemeId, StorageProofIds420.ACTION_SET_PROOF_SCHEME_STATE)) revert Unauthorized();
+        if (active && !_validVerifier(proofSchemeId, scheme.verifier)) revert InvalidScheme();
         scheme.active = active;
         emit StorageProofSchemeStateChanged(proofSchemeId, active);
     }
     function getScheme(bytes32 proofSchemeId) external view returns (Scheme memory) { return _get(proofSchemeId); }
-    function isActive(bytes32 proofSchemeId) external view returns (bool) { return _schemes[proofSchemeId].exists && _schemes[proofSchemeId].active; }
+    function isActive(bytes32 proofSchemeId) external view returns (bool) { Scheme storage scheme = _schemes[proofSchemeId]; return scheme.exists && scheme.active && _validVerifier(proofSchemeId, scheme.verifier); }
+    function _validVerifier(bytes32 id, address verifier) private view returns (bool) { return verifier.code.length != 0 && verifier.codehash == _verifierCodeHash[id]; }
     function _get(bytes32 proofSchemeId) private view returns (Scheme storage scheme) { scheme = _schemes[proofSchemeId]; if (!scheme.exists) revert SchemeNotFound(); }
 }

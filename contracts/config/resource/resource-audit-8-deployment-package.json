@@ -319,6 +319,7 @@
       "Bind collateral authority once through GovernanceTimelock",
       "Grant collateral authority CREATE_OBLIGATION, CANCEL_OBLIGATION, RELEASE_OBLIGATION, CLAIM scoped to collateral vault ID only",
       "Configure session, capacity, commitment and agreement reservation controllers",
+      "Bind StorageCapacityRegistry420 to the deployed canonical StorageAgreementRegistry420 through GovernanceTimelock; verify reciprocal capacity identity and pinned runtime code hash",
       "Bind storage settlement controller",
       "Publish approved collateral policy before admitting providers"
     ],

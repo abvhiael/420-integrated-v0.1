@@ -1,0 +1,101 @@
+name: Resource A7.2 ABI interoperability and evidence retention
+on:
+  push:
+    branches: [audit/resource-8a3-a72-session-migration]
+    paths: ['.github/workflows/resource-a72-retain-original-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/audit/resource-8a3-a72-session-migration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Compare compiled ABI and independent Cast vectors with actual SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=docs/audit/420RESOURCE-8A3-A7.2-original-evidence
+          mkdir -p "$archive"
+          python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/resource-contracts"
+          forge inspect --root "$RUNNER_TEMP/resource-contracts" src/resource/ResourceSessionRegistry420.sol:ResourceSessionRegistry420 abi --json > "$archive/session-abi.json"
+          forge inspect --root "$RUNNER_TEMP/resource-contracts" src/resource/ResourceSessionRegistry420.sol:ResourceSessionRegistry420 methodIdentifiers --json > "$archive/session-methods.json"
+          jq -e '
+            def fn($n): map(select(.type=="function" and .name==$n)) | if length==1 then .[0] else error("missing or ambiguous function") end;
+            (fn("openCanonicalSession") | .stateMutability=="nonpayable" and ([.inputs[].type]==["bytes32","uint128","uint64","uint256"]) and ([.outputs[].type]==["bytes32"])) and
+            (fn("openSession") | .stateMutability=="pure" and ([.inputs[].type]==["bytes32","bytes32","uint128","uint64"]) and (.outputs==[])) and
+            (fn("canonicalSessionId") | .stateMutability=="view" and ([.inputs[].type]==["address","bytes32","uint256"]) and ([.outputs[].type]==["bytes32"]))
+          ' "$archive/session-abi.json"
+          cat > "$RUNNER_TEMP/session-client.go" <<'GO'
+          package main
+          import (
+            "encoding/json"
+            "math/big"
+            "os"
+            "github.com/420integrated/420-integrated/sdk/storage420"
+          )
+          func main() {
+            n:=func(s string)*big.Int{v,ok:=new(big.Int).SetString(s,10);if !ok{panic("invalid integer")};return v}
+            tx,err:=storage420.BuildResourceSessionOpen(n(os.Args[1]),os.Args[2],os.Args[3],os.Args[4],n(os.Args[5]),n(os.Args[6]).Uint64(),n(os.Args[7]))
+            if err!=nil{panic(err)}
+            if err=json.NewEncoder(os.Stdout).Encode(tx);err!=nil{panic(err)}
+          }
+          GO
+          go build -o "$RUNNER_TEMP/session-client" "$RUNNER_TEMP/session-client.go"
+          registry=0x1111111111111111111111111111111111111111
+          consumer=0x2222222222222222222222222222222222222222
+          offer=0x3333333333333333333333333333333333333333333333333333333333333333
+          sig='openCanonicalSession(bytes32,uint128,uint64,uint256)'
+          legacy='openSession(bytes32,bytes32,uint128,uint64)'
+          selector="$(cast sig "$sig")"
+          test "$(jq -r --arg s "$sig" '.[$s]' "$archive/session-methods.json")" = "${selector#0x}"
+          old="$(cast sig "$legacy")"
+          test "$(jq -r --arg s "$legacy" '.[$s]' "$archive/session-methods.json")" = "${old#0x}"
+          test "$selector" != "$old"
+          for vector in '42001 10 1234 7' '42002 340282366920938463463374607431768211455 18446744073709551615 115792089237316195423570985008687907853269984665640564039457584007913129639935' '42001 1 1 0'; do
+            read -r chain units expiry nonce <<< "$vector"
+            expected="$(cast calldata "$sig" "$offer" "$units" "$expiry" "$nonce")"
+            identity="$(cast keccak "$(cast abi-encode 'f(string,uint256,address,address,bytes32,uint256)' '420/RESOURCE/SESSION/V1' "$chain" "$registry" "$consumer" "$offer" "$nonce")")"
+            "$RUNNER_TEMP/session-client" "$chain" "$registry" "$consumer" "$offer" "$units" "$expiry" "$nonce" > "$archive/sdk-$chain-$nonce.json"
+            jq -e --arg data "$expected" --arg id "$identity" --arg selector "$selector" --arg from "$consumer" --arg to "$registry" '.Data==$data and .SessionID==$id and .Selector==$selector and .From==$from and .To==$to and .Value=="0x0"' "$archive/sdk-$chain-$nonce.json"
+          done
+          echo "Compiled ABI and three independent Cast/SDK vectors verified"
+      - name: Retain and verify original qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          archive=docs/audit/420RESOURCE-8A3-A7.2-original-evidence
+          for run in 46221355852 46221355866; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$archive/run-$run.json"
+            jq -e '.head_sha == "62873c8957f4d520e108bb0966886cb07c58a682" and .conclusion == "success"' "$archive/run-$run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/logs" > "$archive/logs-$run.zip"
+            unzip -t "$archive/logs-$run.zip"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15294417068" > "$archive/artifact-15294417068.json"
+          jq -e '.workflow_run.head_sha == "62873c8957f4d520e108bb0966886cb07c58a682" and .expired == false' "$archive/artifact-15294417068.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15294417068/zip" > "$archive/resource-8a2-indexer-qualification.zip"
+          echo "fbfed432cfae1b3b9edd1d6b73015b9da07ab4c8ade56f250d609fcac8194c55  $archive/resource-8a2-indexer-qualification.zip" | sha256sum -c -
+          unzip -t "$archive/resource-8a2-indexer-qualification.zip"
+          (cd "$archive"; sha256sum *.zip *.json > SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "$archive"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git ls-remote origin refs/heads/audit/resource-8a3-a72-session-migration | cut -f1)" = "$EXPECTED_HEAD"
+          git commit -m "Retain verified A7.2 original qualification and compiler interoperability evidence"
+          git push origin HEAD:refs/heads/audit/resource-8a3-a72-session-migration

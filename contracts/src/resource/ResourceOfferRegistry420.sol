@@ -61,6 +61,30 @@ contract ResourceOfferRegistry420 is I420System {
         return 1;
     }
 
+    /// @notice Registry-local identity commits the authoritative node and immutable economic terms.
+    function canonicalOfferId(
+        bytes32 nodeId,
+        uint128 unitPrice420,
+        uint128 maxUnits,
+        bytes32 termsHash,
+        uint64 validUntil
+    ) public view returns (bytes32) {
+        ResourceNodeRegistry420.Node memory n = nodes.getNode(nodeId);
+        if (maxUnits == 0 || termsHash == 0) revert InvalidOffer();
+        return keccak256(
+            abi.encode(
+                keccak256("420/RESOURCE/OFFER/IDENTITY/V1"),
+                n.providerId,
+                nodeId,
+                n.serviceId,
+                unitPrice420,
+                maxUnits,
+                termsHash,
+                validUntil
+            )
+        );
+    }
+
     function publishOffer(
         bytes32 offerId,
         bytes32 nodeId,
@@ -73,7 +97,6 @@ contract ResourceOfferRegistry420 is I420System {
             offerId == 0 || nodeId == 0 || maxUnits == 0 || termsHash == 0
                 || (validUntil != 0 && validUntil <= block.timestamp)
         ) revert InvalidOffer();
-        if (_offers[offerId].exists) revert OfferExists();
 
         ResourceNodeRegistry420.Node memory n = nodes.getNode(nodeId);
         if (!nodes.isActiveFor(nodeId, n.serviceId) || !policy.isActive(n.serviceId)) revert InvalidOffer();
@@ -88,6 +111,11 @@ contract ResourceOfferRegistry420 is I420System {
                     msg.sender, n.providerId, nodeId, ResourceIds420.ACTION_PUBLISH_OFFER
                 )
         ) revert Unauthorized();
+
+        if (offerId != canonicalOfferId(nodeId, unitPrice420, maxUnits, termsHash, validUntil)) {
+            revert InvalidOffer();
+        }
+        if (_offers[offerId].exists) revert OfferExists();
 
         _offers[offerId] = Offer(nodeId, n.serviceId, unitPrice420, maxUnits, termsHash, validUntil, true, true);
         emit OfferPublished(offerId, nodeId, n.serviceId, unitPrice420, maxUnits, termsHash, validUntil);
@@ -104,7 +132,8 @@ contract ResourceOfferRegistry420 is I420System {
         bytes32 offerId
     ) external view returns (bool) {
         Offer memory o = _offers[offerId];
-        return o.exists && o.active && (o.validUntil == 0 || block.timestamp <= o.validUntil)
-            && nodes.isActiveFor(o.nodeId, o.serviceId) && policy.isActive(o.serviceId);
+        return o.exists && o.active && (o.validUntil == 0 || block.timestamp < o.validUntil)
+            && nodes.isActiveFor(o.nodeId, o.serviceId) && policy.isActive(o.serviceId)
+            && o.maxUnits <= policy.getPolicy(o.serviceId).maxUnits;
     }
 }

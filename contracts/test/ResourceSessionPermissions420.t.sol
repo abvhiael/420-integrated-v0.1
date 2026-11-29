@@ -53,4 +53,78 @@ contract ResourceSessionPermissions420Test is ResourceSmartAccountOwnership420Te
         require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(6)))),"amount exceeded");
         require(_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(5)))),"scoped settlement");
     }
+    function testA92CrossNodeScopeCannotBeSubstituted() public {
+        (bytes32 secondNode,)=_publish(ResourceIds420.SERVICE_STORE);
+        _grant(address(nodes),nodes.setState.selector);
+        _nodeGrant(relayNode,ResourceIds420.ACTION_SET_NODE_STATE);
+        require(!_run(address(nodes),abi.encodeCall(nodes.setState,(secondNode,ResourceNodeRegistry420.State.SUSPENDED))),"cross node scope");
+        require(nodes.getNode(secondNode).state==ResourceNodeRegistry420.State.ACTIVE,"foreign node mutated");
+    }
+
+    function testA92CrossSessionSettlementCannotBeSubstituted() public {
+        bytes32 a=abi.decode(_ownerOp(address(sessions),abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(101))),OWNER_PK),(bytes32));
+        bytes32 b=abi.decode(_ownerOp(address(sessions),abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(102))),OWNER_PK),(bytes32));
+        _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(a)),0);
+        _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(b)),0);
+        caps.createGrant(keccak256("account B"),address(account),ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(b),20,0,0,0,0);
+        caps.createGrant(keccak256("signer A"),sessionKey,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(a),20,0,0,0,0);
+        _grant(address(sessions),sessions.markSettled.selector);
+        require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(b,uint256(1)))),"cross session scope");
+        require(sessions.getSession(b).state==ResourceSessionRegistry420.State.CLOSED,"foreign settlement");
+    }
+
+    function testA92CappedUnknownSelectorFailsValidation() public {
+        vm.prank(owner);
+        account.createSessionGrant(sessionKey,address(nodes),nodes.updateNode.selector,1,0,0,0,0);
+        PackedUserOperation420 memory op=_sessionOp(address(nodes),abi.encodeCall(nodes.updateNode,(relayNode,META,CAPACITY)));
+        vm.expectRevert(EntryPoint420.ValidationFailed.selector);
+        entryPoint.handleOp(op);
+    }
+
+    function testA92GovernanceSessionRejected() public {
+        _grant(address(providers),providers.setAdmissionSuspended.selector);
+        require(!_run(address(providers),abi.encodeCall(providers.setAdmissionSuspended,(true))),"governance bypass");
+        require(!providers.admissionSuspended(),"governance state changed");
+    }
+
+    function testA92ContextRollbackAndOwnerCallbackIsolation() public {
+        A92OwnerCallback target=new A92OwnerCallback(account,providers,providerId);
+        _grant(address(target),target.attack.selector);
+        // The target is now the genuine owner, not merely an untrusted third party.
+        vm.prank(RECOVERY); account.proposeRecovery(address(target));
+        vm.warp(account.recoveryExecutableAt());
+        vm.prank(RECOVERY); account.finalizeRecovery();
+        target.configure(sessionKey);
+        require(_run(address(target),abi.encodeCall(target.attack,(sessionKey))),"callback probe failed");
+        require(target.observed()==sessionKey && target.denied(),"owner callback was not blocked");
+        require(providers.getProvider(providerId).state==ResourceProviderRegistry420.State.ACTIVE,"retired by callback");
+        require(!_run(address(target),abi.encodeCall(target.fail,(sessionKey))),"expected target failure");
+        require(account.activeSessionSigner()==address(0),"failed call retained context");
+    }
+}
+contract A92OwnerCallback {
+    SmartAccount420 immutable account;
+    ResourceProviderRegistry420 immutable providers;
+    bytes32 immutable providerId;
+    address public observed;
+    bool public denied;
+    constructor(SmartAccount420 a,ResourceProviderRegistry420 p,bytes32 id) { account=a;providers=p;providerId=id; }
+    function configure(address key) external {
+        account.enableSessionKey(key);
+        account.createSessionGrant(key,address(this),this.attack.selector,0,0,0,0,0);
+        account.createSessionGrant(key,address(this),this.fail.selector,0,0,0,0,0);
+    }
+    function attack(address key) external {
+        observed=account.activeSessionSigner();
+        require(observed==key,"context not established");
+        (bool ok,)=address(account).call(abi.encodeCall(account.execute,(address(providers),0,abi.encodeCall(providers.setState,(providerId,ResourceProviderRegistry420.State.RETIRED)))));
+        require(!ok,"owner callback escalated");
+        (ok,)=address(account).call(abi.encodeCall(account.enableSessionKey,(address(0x123))));
+        require(!ok,"owner administration escalated");
+        SmartAccount420.Call[] memory calls=new SmartAccount420.Call[](0);
+        (ok,)=address(account).call(abi.encodeCall(account.executeSession,(key,calls)));
+        require(!ok,"nested session accepted");
+        denied=true;
+    }
+    function fail(address key) external view { require(account.activeSessionSigner()==key,"missing context"); revert("rollback"); }
 }

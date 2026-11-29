@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {renderSharedGameScreen} from '../core/shared-game-ui.js';
 import {classicGameById} from '../core/classics.js';
 import {verifyLabyrinthProjection,labyrinthLegalMoves,renderLabyrinthScreen,
- renderLabyrinthTable,renderLabyrinthBoard,bindLabyrinthTable,
+ renderLabyrinthTable,renderLabyrinthBoard,bindLabyrinthTable,labyrinthShowSequence,renderLabyrinthShowSplash,
  LABYRINTH_BOARD_SRC,LABYRINTH_MANIFEST_SHA,LABYRINTH_RULES_VERSION} from '../core/labyrinth-cribbage-ui.js';
 import {LABYRINTH_HOLE_CENTERS,LABYRINTH_HOLE_COUNT,LABYRINTH_BOARD_SHA256} from '../core/labyrinth-hole-survey.js';
 import {LABYRINTH_CRIBBAGE_TARGET} from '../core/labyrinth-cribbage-rules.js';
@@ -171,4 +171,20 @@ test('BC-2.4 source-budget reconciliation pins inherited blobs without changing 
  assert.match(src,/pinnedInheritedBytes>44\*1024/);
  assert.match(src,/BC-2.4 independent board and UI allowance/);
  assert.match(src,/createHash\('sha1'\)/);
+});
+
+test('Canonical show reveals clockwise non-dealers, dealer then crib in every format; winning prefix is not fabricated',()=>{
+ for(const n of [2,3,4])for(let dealer=0;dealer<n;dealer++){
+  const v=signedView(n);v.round=2;v.dealer=(dealer+1)%n;
+  const rows=Array.from({length:n+1},(_,i)=>({seat:(dealer+Math.min(i+1,n))%n,isCrib:i===n,cards:[0,1,2,3,4,5],starter:30,score:{fifteens:2,pairs:0,runs:6,flush:6,nobs:0,total:14}}));
+  v.lastShow=rows;
+  assert.deepEqual(labyrinthShowSequence(v),rows);
+  assert.match(renderLabyrinthShowSplash(v,n-1),/Dealer/);
+  assert.match(renderLabyrinthShowSplash(v,n),/<h2>Crib<\/h2>/);
+  assert.match(renderLabyrinthShowSplash(v,n),/lab-show-total">14/);
+  assert.match(renderLabyrinthShowSplash(v,n),/Continue playing/);
+  assert.equal(renderLabyrinthShowSplash(v,n+1),'');
+  v.lastShow=rows.slice(0,1);assert.equal(labyrinthShowSequence(v).length,1);
+  v.lastShow=[rows[n],...rows.slice(0,n)];assert.deepEqual(labyrinthShowSequence(v),[]);
+ }
 });

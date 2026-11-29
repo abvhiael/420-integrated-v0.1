@@ -20,7 +20,62 @@ ALLOWED_SOURCE_CHANGES = {
     "contracts/src/resource/ResourceNodeRegistry420.sol",
     "contracts/src/resource/ResourceOfferRegistry420.sol",
     "contracts/src/resource/ResourceSessionRegistry420.sol",
+    # A8: explicit source changes, not a wildcard or an inferred allowlist.
+    "contracts/src/resource/StorageAgreementRegistry420.sol",
+    "contracts/src/resource/StorageCapacityRegistry420.sol",
+    "contracts/src/resource/StorageObjectManifestRegistry420.sol",
+    "contracts/src/resource/StorageProofRegistry420.sol",
+    "contracts/src/resource/StorageProofSchemeRegistry420.sol",
+    "contracts/src/resource/StorageSettlementRegistry420.sol",
 }
+
+def abi_parameter(name, typ):
+    return {"name": name, "type": typ, "internalType": typ}
+
+def abi_function(name, mutability, inputs, outputs):
+    return {"type": "function", "name": name, "stateMutability": mutability,
+            "inputs": [abi_parameter(*p) for p in inputs],
+            "outputs": [abi_parameter(*p) for p in outputs]}
+
+A8_ABI_ADDITIONS = {
+    "StorageCapacityRegistry420": [
+        abi_function("bindAgreementRegistry", "nonpayable", [("registry", "address")], []),
+    ],
+    "StorageAgreementRegistry420": [
+        abi_function("reservationTerms", "view", [("agreementId", "bytes32")],
+                     [("nodeId", "bytes32"), ("sizeBytes", "uint128"),
+                      ("endTime", "uint64"), ("proposed", "bool")]),
+    ],
+}
+
+def inplace_type(label, size):
+    return {"encoding": "inplace", "label": label, "numberOfBytes": str(size)}
+
+BYTES32 = inplace_type("bytes32", 32)
+A8_STORAGE_APPEND = {
+    "StorageProofSchemeRegistry420": [
+        {"label": "_verifierCodeHash", "slot": "1", "offset": 0,
+         "type": {"encoding": "mapping", "label": "mapping(bytes32 => bytes32)",
+                  "numberOfBytes": "32", "key": BYTES32, "value": BYTES32}},
+    ],
+    "StorageCapacityRegistry420": [
+        {"label": "_agreementRegistry", "slot": "3", "offset": 0,
+         "type": inplace_type("address", 20)},
+        {"label": "_agreementRegistryCodeHash", "slot": "4", "offset": 0,
+         "type": BYTES32},
+    ],
+}
+
+def check_a8_abi(name, removed, added):
+    assert not removed, (name, "unapproved ABI removal", removed)
+    expected = A8_ABI_ADDITIONS.get(name, [])
+    assert sorted(map(historical.canonical, added)) == sorted(map(historical.canonical, expected)), (
+        name, "unapproved ABI delta", added, expected)
+
+def check_a8_layout(name, oldlayout, newlayout):
+    expected = oldlayout + A8_STORAGE_APPEND.get(name, [])
+    assert newlayout == expected, (name, "unapproved storage delta", newlayout, expected)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, type=Path)
@@ -79,16 +134,19 @@ def main():
             assert [x["type"] for x in canonical["inputs"]]==["bytes32","uint128","uint128","bytes32","uint64"]
             assert [x["type"] for x in canonical["outputs"]]==["bytes32"]
         else:
-            assert not removed and not added, (name,"unapproved ABI delta",removed,added)
+            check_a8_abi(name, removed, added)
         oldlayout = historical.normalized_layout(old["storageLayout"])
         newlayout = historical.normalized_layout(new["storageLayout"])
         if name in {"ResourceProviderRegistry420", "ResourceNodeRegistry420"}:
             assert newlayout[:-1]==oldlayout and newlayout[-1]["label"]=="_registrationConsent" and newlayout[-1]["type"]["label"]=="mapping(bytes32 => bytes32)", (name,"unapproved layout delta")
         else:
-            assert oldlayout==newlayout, (name,"storage drift")
-        report.append({"contract":name,"removedABI":removed,"addedABI":added,"storagePreserved":True,
+            check_a8_layout(name, oldlayout, newlayout)
+        report.append({"contract":name,"removedABI":removed,"addedABI":added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],
+                       "oldSourceBlob":old["sourceBlob"],"newSourceBlob":new["sourceBlob"],
                        "oldRuntime":old["runtimeBytecodeTemplate"],"newRuntime":new["runtimeBytecodeTemplate"]})
     historical.write(out/"comparison.json",{"baseline":BASE,"qualified":head,"contracts":report,
+                      "authorizedSourceChanges":sorted(ALLOWED_SOURCE_CHANGES),
+                      "actualSourceChanges":sorted(relevant),
                       "scopeMigration":"Provider/node/session grants must be regenerated; legacy session selector deliberately rejects. Offers require canonical immutable payload identifiers."})
     historical.write(out/"sha256.json",{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest()
                      for f in sorted(out.rglob("*.json"))})

@@ -1,0 +1,56 @@
+import {CheckersController} from './checkers-session.js';
+import {mountCheckersBoard} from './checkers-board.js';
+import {renderCheckersPlayers} from './checkers-players.js';
+import {SQUARES} from './checkers-art.js';
+import {isSubjectID} from './account-social.js';
+export function createCheckersRuntime({enabled=false,win=window,doc=document,fetchImpl=fetch}={}){
+ const active=()=>/^\/games\/checkers(?:\/|$)/.test(win.location.pathname);
+ const id=()=>active()?new URLSearchParams(win.location.search).get('session'):null;
+ let target=id(),host=null,board=null,boardKey=null,disposed=false,offer=false,offerRevision=null;
+ const c=new CheckersController({enabled,fetchImpl,onChange:()=>paint()});
+ function clear(){board?.dispose();board=null;boardKey=null;}
+ function paint(){
+  if(!host||!host.isConnected||!active()||!isSubjectID(id()))return;
+  const state=c.state,s=state.session;
+  const status=host.querySelector('[data-ck-match-status]');
+  status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
+  const panels=host.querySelector('[data-ck-live-players]');
+  const table=host.querySelector('[data-ck-live-board]');
+  const controls=host.querySelector('[data-ck-controls]'),history=host.querySelector('[data-ck-history]');
+  controls.replaceChildren();history.replaceChildren();
+  if(!s||s.id!==id()){clear();panels.replaceChildren();table.replaceChildren();return;}
+  const viewer=['black','red'][s.seat];
+  panels.innerHTML=renderCheckersPlayers(s.view,{players:state.players,viewer});
+  const key=s.id+':'+viewer;
+  const actions=state.status==='ready'?state.actions:[];
+  if(offerRevision!==s.sequence){offer=false;offerRevision=s.sequence;}
+  const button=(label,run,disabled=false)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.addEventListener('click',run);controls.append(b);};
+  const ready=state.status==='ready';
+  if(s.view.phase==='active'){
+   const canOffer=actions.some(a=>a.type==='move-offer-draw');
+   button(offer?'Cancel draw offer':'Offer draw with next completed move',()=>{offer=!offer;paint();},!canOffer);
+   if(actions.some(a=>a.type==='accept-draw')){button('Accept draw',()=>void c.act({type:'accept-draw'}));button('Decline draw — continue playing',()=>{offer=false;const n=doc.createElement('p');n.textContent='Playing your next move declines the offer.';controls.append(n);});}
+   button('Resign',()=>{if(win.confirm('Resign this match?'))void c.act({type:'resign'});},!actions.some(a=>a.type==='resign'));
+  }else{
+   const result=doc.createElement('p');result.textContent=(s.view.winner?s.view.winner+' wins':'Draw')+' · '+s.reason;controls.append(result);
+   button('Request rematch',async()=>{const room=await c.rematch();if(room)win.location.assign('/games/rooms/'+room);else status.textContent='Rematch not confirmed. Check Multiplayer Rooms.';},!ready);
+  }
+  for(const m of state.history){const li=doc.createElement('li');li.textContent=['Black','Red'][m.seat]+' · '+(m.from===undefined?m.type:SQUARES[m.from].id+' → '+SQUARES[m.to].id+(m.type==='move-offer-draw'?' · offers draw':''));history.append(li);}
+  const submit=a=>{const offered={...a,type:'move-offer-draw'};return c.act(offer&&c.state.actions.some(x=>x.type===offered.type&&x.from===a.from&&x.to===a.to)?offered:a);};
+  if(boardKey!==key){clear();board=mountCheckersBoard(table,{state:s.view,actions,viewer,onMove:submit});boardKey=key;}
+  else board.setState(s.view,actions);
+ }
+ function refresh(){if(!disposed&&enabled&&isSubjectID(id())&&!doc.hidden)void c.refresh(id());}
+ function invalidate(){const next=id();if(next!==target){target=next;clear();c.reset();}}
+ function bind(root){
+  const preview=root.querySelector('[data-ck-preview]');
+  if(!enabled||!active()||!isSubjectID(id())||!preview)return false;
+  clear();host=doc.createElement('div');host.className='ck-live-match';
+  host.innerHTML='<p role="status" data-ck-match-status></p><div data-ck-live-board></div><div data-ck-live-players></div><div data-ck-controls></div><details><summary>Move history</summary><ol data-ck-history></ol></details><p><a href="/games/rooms">Return to multiplayer rooms</a></p>';
+  const container=preview.closest('.ck-art-preview');if(!container)return false;
+  container.replaceChildren(host);paint();return true;
+ }
+ const timer=win.setInterval(refresh,6000);
+ win.addEventListener('online',refresh);doc.addEventListener('visibilitychange',refresh);
+ return {bind,refresh,invalidate,destroy(){disposed=true;clear();c.reset();win.clearInterval(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
+}

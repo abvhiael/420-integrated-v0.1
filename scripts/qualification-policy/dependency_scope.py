@@ -6,7 +6,7 @@ import re
 import subprocess
 
 SCOPES = {"chess", "salad-backend", "salad-web", "auth", "cribbage",
-          "labyrinth-social", "labyrinth-final", "memory"}
+          "labyrinth-social", "labyrinth-final", "memory", "checkers-art", "checkers-web", "checkers-backend"}
 WEB = "bong-goggles/web/"
 SERVICE = "services/bong-goggles-account-social/"
 # Only positive, narrow ownership rules may exclude a suite. Unknown inputs
@@ -36,7 +36,7 @@ DEPENDENTS = {
     "chess-art": {"chess"}, "chess-web": {"chess"}, "chess-backend": {"chess", "memory"},
     "salad-art": {"salad-web"}, "salad-web": {"salad-web"},
     "salad-backend": {"salad-backend", "salad-web", "memory"},
-    "checkers-art": set(), "checkers-web": set(), "checkers-backend": {"memory"},
+    "checkers-art": {"checkers-art", "checkers-web"}, "checkers-web": {"checkers-web", "checkers-art"}, "checkers-backend": {"checkers-backend", "checkers-web", "memory"},
 }
 # Only pure decoration is exempted from unrelated security suites. Any code
 # that touches identity, auth, privacy, security, sessions, routes or shared

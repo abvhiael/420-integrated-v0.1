@@ -85,7 +85,7 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   if source.GameID=="cribbage"&&!h.classicMatchSocialEnabled||
      source.GameID=="labyrinth-cribbage"&&!h.classicLabyrinthMatchEnabled||
-     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"{deny(w,404);return}
+     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"{deny(w,404);return}
   var req struct{RequestID string `json:"requestId"`}
   if strictJSON(r,&req)!=nil{deny(w,400);return}
   room,e:=h.Sessions.Rematch(ctx,viewer,id,req.RequestID)
@@ -98,6 +98,29 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   // Get has already authenticated the seat and verified the durable journal.
   // Reconstruct the legal list from the same revision, not browser input.
   actions,e:=h.Sessions.ChessActions(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if len(parts)==2&&parts[1]=="checkers-history"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="checkers"{deny(w,404);return}
+  moves,reason,e:=h.Sessions.CheckersHistory(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"moves":moves,"reason":reason,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if len(parts)==2&&parts[1]=="checkers-players"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="checkers"{deny(w,404);return}
+  players,e:=h.Sessions.CheckersPlayers(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"players":players,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if len(parts)==2&&parts[1]=="checkers-actions"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="checkers"{deny(w,404);return}
+  // Get has already authenticated the seat and verified the durable journal.
+  // Reconstruct the legal list from the same revision, not browser input.
+  actions,e:=h.Sessions.CheckersActions(ctx,viewer,id,state.Sequence)
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
  }

@@ -260,14 +260,19 @@ try{
   const img=document.querySelector('main .lab-table .lab-board-art img');
   if(!img?.isConnected||!img.complete||!img.naturalWidth)return false;
   const {width,height}=img.getBoundingClientRect();
-  return width>=1000&&Math.abs(width-height)<2&&width<=innerWidth;
+  const controls=document.querySelector('.lab-table-main');
+  if(!controls)return false;
+  const a=controls.getBoundingClientRect(),b=img.getBoundingClientRect();
+  return width>=Math.min(1000,innerHeight-235)&&Math.abs(width-height)<2&&a.right<=b.left+2&&b.bottom<=innerHeight+2&&a.bottom<=innerHeight+2;
  },{},{timeout:10000}).catch(async error=>{
   console.error('Expanded board layout diagnostics',await liveBoard.evaluate(img=>{
    const sizes=[];for(let el=img;el;el=el.parentElement){const css=getComputedStyle(el);sizes.push({tag:el.tagName,className:el.className,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,grid:css.gridTemplateColumns,maxWidth:css.maxWidth});}return sizes;
   }));throw error;
  });
  const boardSize=await liveBoard.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height,viewport:innerWidth}));
- assert.ok(boardSize.width>=1000&&Math.abs(boardSize.width-boardSize.height)<2,'desktop play board must fill the expanded square');
+ assert.ok(boardSize.width>=Math.min(1000,850-235)&&Math.abs(boardSize.width-boardSize.height)<2,'desktop board maximizes usable viewport height');
+ const simultaneous=await page.locator('.lab-table').evaluate(table=>{const board=table.querySelector('.lab-board-art').getBoundingClientRect(),hand=table.querySelector('[aria-label="Your private hand"]').getBoundingClientRect(),count=table.querySelector('[aria-label="Public pegging count"]').getBoundingClientRect();return [board,hand,count].every(r=>r.top>=0&&r.bottom<=innerHeight+2&&r.left>=0&&r.right<=innerWidth+2)&&hand.right<=board.left+2;});
+ assert.ok(simultaneous,'hand, count, actions and full board must fit on one desktop screen');
  assert.ok(boardSize.width<=boardSize.viewport,'expanded board must fit viewport');
  await page.getByText('Send 3 cards to crib',{exact:true}).waitFor({timeout:30000});
  assert.equal(await page.locator('.cribbage-app').count(),0);
@@ -282,6 +287,21 @@ try{
  assert.equal(await recovery.count(),1);assert.equal(await recovery.first().getAttribute('href'),'/games/labyrinth-cribbage/play?session='+match);
  await recovery.first().click();await page.waitForURL('**/games/labyrinth-cribbage/play?session='+match);
  await liveBoard.waitFor({timeout:30000});assert.equal(await page.locator('.cribbage-app').count(),0);
+ // A real DOM modal driven by the verified transport, never a client score calculation.
+ const scored=await page.evaluate(async()=>{
+  const {renderLabyrinthShowSplash}=await import('/core/labyrinth-cribbage-ui.js');
+  const {normalizeLabyrinthSession,LABYRINTH_RULES_HASH}=await import('/core/labyrinth-session.js');
+  const wire={status:200,data:{onChain:false,wager:false,rewards:false,session:{id:'10000000-1111-4111-8111-111111111111',roomId:'20000000-2222-4222-8222-222222222222',gameId:'labyrinth-cribbage',seatCount:2,status:'active',rulesVersion:'v2.0',rulesHash:LABYRINTH_RULES_HASH,sequence:50,turnSeat:0,deadline:null,winnerSeat:null,updatedAt:'2026-11-23T18:00:00Z',viewerSeat:0,privateView:{gameId:'labyrinth-cribbage',variant:'labyrinth-2p',round:2,phase:'discard',dealer:0,turn:0,seat:0,scores:[14,28],hand:[0,1,2,3,4,5,6,7,8],cardCounts:[9,9],cribCount:0,discarded:[false,false],starter:-1,pegCount:0,pegPile:[],pegged:[[],[]],saidGo:[false,false],lastAwards:[],losers:[],winner:null,lastShow:[0,1,1].map((seat,i)=>({seat,isCrib:i===2,cards:[10,11,12,13,14,15],starter:30,score:{fifteens:2,pairs:0,runs:0,flush:0,nobs:0,total:2}}))}}}};
+  const view=normalizeLabyrinthSession(wire)?.view;
+  return [0,1,2].map(i=>renderLabyrinthShowSplash(view,i));
+ });
+ for(const [i,markup] of scored.entries()){
+  assert.ok(markup);
+  await page.evaluate(html=>{document.body.insertAdjacentHTML('beforeend',html);const d=document.body.lastElementChild;d.querySelector('button').addEventListener('click',()=>{d.close();d.remove()});d.showModal()},markup);
+  const dialog=page.locator('dialog.lab-show-dialog');
+  assert.equal(await dialog.locator('h2').textContent(),['Your hand','Player 2 hand · Dealer','Crib'][i]);
+  await dialog.getByRole('button').click();assert.equal(await dialog.count(),0);
+ }
  await journey.close();
  console.log('Labyrinth catalogue → locked game selection → create → bot → start → original board → room resume → My Games PASS');
 

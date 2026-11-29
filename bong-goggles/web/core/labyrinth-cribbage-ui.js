@@ -234,3 +234,21 @@ export function bindLabyrinthTable(root,{view,selection=[],onSelection=()=>{},on
    void onMove(move);
  });
 }
+
+/* Completed server-scored show: preserve the canonical order, including a
+   truncated winning hand. The current dealer may already be the next dealer. */
+export function labyrinthShowSequence(view){
+ const v=verifyLabyrinthProjection(view);if(!v||!v.lastShow.length)return [];
+ const rows=v.lastShow, dealer=(rows[0].seat+v.seatCount-1)%v.seatCount;
+ if(rows.some((row,i)=>row.seat!==(dealer+Math.min(i+1,v.seatCount))%v.seatCount||
+   row.isCrib!==(i===v.seatCount)||row.starter!==rows[0].starter))return [];
+ return rows;
+}
+export function renderLabyrinthShowSplash(view,index){
+ const rows=labyrinthShowSequence(view),row=rows[index];if(!row)return '';
+ const dealer=(rows[0].seat+view.seatCount-1)%view.seatCount;
+ const who=row.isCrib?'Crib':(row.seat===view.viewerSeat?'Your hand':'Player '+(row.seat+1)+' hand')+(row.seat===dealer?' · Dealer':'');
+ const breakdown=[['Fifteens','fifteens'],['Pairs','pairs'],['Runs','runs'],['Flush','flush'],['Nobs','nobs']]
+  .filter(([,k])=>number(row.score[k],0,200)).map(([label,k])=>label+': '+row.score[k]).join(' · ');
+ return '<dialog class="lab-show-dialog" aria-label="Hand scoring announcement"><p>Hand scoring · '+(index+1)+' / '+rows.length+'</p><h2>'+esc(who)+'</h2><p class="lab-show-total">'+row.score.total+'</p><p>points</p><div class="lab-show-cards">'+row.cards.map(cardFace).join('')+'</div><p>Starter: '+cardFace(row.starter)+'</p><p>'+esc(breakdown)+'</p><button type="button" data-lab-show-next>'+ (index+1===rows.length?'Continue playing':'Next hand')+'</button></dialog>';
+}

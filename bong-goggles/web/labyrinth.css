@@ -34,3 +34,41 @@
 .app-layout:has(.lab-table)>.app-sidebar{display:none}
 .lab-actions button,.lab-cards button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.lab-cards button[aria-pressed="true"]{transform:none}}
+
+/* Active desktop table: spend the viewport on the board and playable hand. */
+@media(min-width:1050px) and (min-height:650px){
+ .app-layout:has(.lab-table){width:min(1900px,100%);padding:8px 16px}
+ .app-content:has(.lab-table)>.route-heading{display:none}
+ .games-screen:has(.lab-table){margin-top:0;gap:.25rem}
+ .games-screen:has(.lab-table)>.games-screen__nav{padding:0;gap:.35rem}
+ .games-screen:has(.lab-table)>.games-screen__nav a{padding:.3rem .6rem}
+ .labyrinth-game:has(.lab-table){max-width:none;padding:0}
+ .labyrinth-game:has(.lab-table)>header{display:none}
+ .labyrinth-game:has(.lab-table)>.lab-match-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.8rem;margin:.2rem 0}
+ .lab-match-controls p{margin:0}
+ .lab-match-controls p:nth-child(2){flex:1}
+ .lab-table{grid-template-columns:minmax(280px,1fr) minmax(0,2.4fr);gap:.75rem}
+ .lab-table-main{grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .lab-table-main>p,.lab-table-main>ol{margin:.25rem 0}
+ .lab-table-main section{padding:.65rem}
+ .lab-table-main h3,.lab-table-main section p{margin:.25rem 0}
+ .lab-table .lab-board{max-width:min(1254px,calc(100dvh - 200px));margin:0 auto}
+ .lab-table .lab-board-scores{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.25rem;margin:.25rem 0}
+ .lab-table .lab-board-score{padding:.25rem;gap:0;font-size:.8rem}
+ .lab-table .lab-board figcaption{padding:.25rem 0}
+}
+
+/* Live game only: the catalogue/account marketing panels do not belong above play. */
+.app-shell:has(.lab-table)>.app-header{position:relative}
+@media(min-width:1050px) and (min-height:650px){
+ .app-shell:has(.lab-table)>.app-header{padding:5px 16px;gap:8px}
+ .lab-table .lab-board{max-width:min(1254px,calc(100dvh - 185px))}
+ .lab-table-main .lab-cards{gap:.25rem}
+ .lab-table-main .lab-cards button{min-width:2.7rem;padding:.15rem}
+}
+.lab-show-dialog{box-sizing:border-box;width:min(680px,94vw);max-height:90dvh;overflow:auto;border:2px solid #d5b15a;border-radius:20px;background:#15392d;color:#fff4dc;padding:clamp(1rem,4vw,2rem);text-align:center;box-shadow:0 16px 70px #0008}
+.lab-show-dialog::backdrop{background:#07130fbb}
+.lab-show-dialog h2{font-size:clamp(1.5rem,4vw,2.3rem);margin:.5rem 0}
+.lab-show-total{font-size:clamp(3rem,10vw,6rem);font-weight:800;color:#efc46f;line-height:1;margin:.5rem}
+.lab-show-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:.8rem 0}
+.lab-show-dialog button{min-height:44px;padding:.7rem 1.4rem;background:#efc46f;color:#163b35;border:0;border-radius:8px;font-weight:700}

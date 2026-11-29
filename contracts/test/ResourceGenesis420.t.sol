@@ -1147,8 +1147,17 @@ contract ResourceGenesis420Test {
         uint256 originalChain=block.chainid;
         bytes32 first=_a71Open(e,e.sessions,BOB,offer,7);
         vm.chainId(originalChain ^ 1);
-        bytes32 otherChain=_a71Open(e,e.sessions,BOB,offer,7);
+        bytes32 otherChain=e.sessions.canonicalSessionId(BOB,offer,7);
         require(otherChain!=first,"chain replay");
+        // Changing the chain ID in place invalidates the original chain-bound collateral.
+        // A real second chain must establish its own collateral and provider state.
+        require(!e.offers.isEffective(offer),"foreign chain collateral accepted");
+        _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),uint64(block.timestamp+90),uint256(7))),ResourceSessionRegistry420.InvalidSession.selector);
+        require(e.sessions.collateralReservation(otherChain)==0,"foreign chain exposure");
+        Env memory foreign=setup();
+        (,,bytes32 foreignOffer)=activateRelay(foreign);
+        require(foreignOffer==offer,"offer fixture identity drift");
+        _a71Open(foreign,foreign.sessions,BOB,foreignOffer,7);
         vm.chainId(originalChain);
         require(e.sessions.canonicalSessionId(BOB,offer,7)==first,"chain restoration");
         ResourceSessionRegistry420 secondRegistry=new ResourceSessionRegistry420(address(e.offers),address(e.auth));
@@ -1156,7 +1165,7 @@ contract ResourceGenesis420Test {
         bytes32 otherRegistry=_a71Open(e,secondRegistry,BOB,offer,7);
         require(otherRegistry!=first && otherRegistry!=otherChain,"registry replay");
         require(e.sessions.collateralReservation(otherRegistry)==0 && secondRegistry.collateralReservation(first)==0,"registry state alias");
-        require(e.sessions.collateralReservation(first)!=e.sessions.collateralReservation(otherChain) && e.sessions.collateralReservation(first)!=secondRegistry.collateralReservation(otherRegistry),"reservation alias");
+        require(e.sessions.collateralReservation(first)!=secondRegistry.collateralReservation(otherRegistry),"reservation alias");
     }
 
     function testA71RejectExpiredOfferAndUnitBoundsWithoutExposure() public {

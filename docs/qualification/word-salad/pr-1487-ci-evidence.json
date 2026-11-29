@@ -1,0 +1,1349 @@
+{
+  "pr": 1487,
+  "qualifiedHead": "4dc79a53f48b6e87ae3bd7c3548720544710d016",
+  "scope": "Structured original workflow, job and step metadata; no raw binary artifacts or automated live acceptance claimed.",
+  "runs": [
+    {
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "id": 46239455588,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455588",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272727339,
+          "name": "live-public-readiness",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact source and bounded public BongGoggles preflight — no auth secrets",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "id": 46239455460,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455460",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272726827,
+          "name": "labyrinth-rules",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Assert exact tested source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test BC-2.1 Labyrinth Cribbage and BC-1.1 standard isolation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate standalone source syntax and static security",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify account-room identity compatibility",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "id": 46239455469,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455469",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272738577,
+          "name": "chromium-accessibility-multiplayer",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact commit",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned test-only browser tooling",
+              "conclusion": "success"
+            },
+            {
+              "name": "Real Chromium desktop/mobile + axe + two independent 420ID transport fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fail closed on any published Classic without independently verified live evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272738894,
+          "name": "server-integration-ai-recovery",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact commit",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce 420ID two-account, multiplayer/AI, failure injection and recovery",
+              "conclusion": "success"
+            },
+            {
+              "name": "Vet and build account-social serving boundary",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272739059,
+          "name": "unit-property-ui",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact commit",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify scripts and shell syntax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Qualify unit/property, shared UI, turn/recovery and release fail-closed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "id": 46239455534,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455534",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272727316,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272881374,
+          "name": "memory",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual production dictionary and bot qualification executable",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run under enforced cgroup memory and CPU limits",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "420Docs Qualification",
+      "id": 46239455440,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455440",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272739392,
+          "name": "qualify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout exact qualification head",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact qualification head",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install documentation dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run documentation qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.3 invariant evidence matrix",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.3 historical deployment package readiness",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.3.15 release-candidate readiness",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.3 deferred closeout migration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.4.4 signed verdict provenance",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.4.12 verifier phase closeout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout exact qualification head",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-3.4 Chess Player Interface",
+      "id": 46239455366,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455366",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272729318,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272940455,
+          "name": "chess-web",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install web build dependencies (manifest-pinned)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete web regression and build qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned browser qualification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Chess real-browser two-seat and accessibility qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve public release lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272940469,
+          "name": "chess-postgresql",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete Chess backend and authoritative API regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and service build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "id": 46239455451,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455451",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272748973,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141273017671,
+          "name": "qualify-social",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact implementation SHA",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Social API PostgreSQL and race qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Social API static analysis",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build restricted social service",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify no implicit production startup",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Focused wallet-independent browser tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bong Goggles Web Verification",
+      "id": 46239455421,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455421",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272726779,
+          "name": "verify-bong-goggles-web",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install web build dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static web checks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Web unit tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Public social feed HTTP route regression tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Default web build keeps account features disabled",
+              "conclusion": "success"
+            },
+            {
+              "name": "Explicit Cloudflare account-social activation build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Main-branch Pages production activation build (dashboard variables absent)",
+              "conclusion": "success"
+            },
+            {
+              "name": "BG-19.13 static asset and accessibility qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Frontend secret scan",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "id": 46239455510,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455510",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272739804,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272994069,
+          "name": "word-salad-postgresql",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Word Salad engine, authenticated API and durable replay regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record dictionary identities",
+              "conclusion": "success"
+            },
+            {
+              "name": "Web catalogue and tile regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and service build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "id": 46239455527,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455527",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272727283,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272886972,
+          "name": "responsive-browser",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual frontend and verify static gates",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install isolated pinned Chromium test tooling",
+              "conclusion": "success"
+            },
+            {
+              "name": "Six board sizes across four viewport classes",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272888354,
+          "name": "live-authenticated",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "BC-3.5 Chess Player Interface",
+      "id": 46239455408,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455408",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272728754,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272940777,
+          "name": "chess-web",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install web build dependencies (manifest-pinned)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete web regression and build qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned browser qualification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Chess real-browser two-seat and accessibility qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve public release lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272940834,
+          "name": "chess-postgresql",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete Chess backend and authoritative API regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and service build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "id": 46239455466,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455466",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272741391,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141273030225,
+          "name": "chess-web",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install web build dependencies (manifest-pinned)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete web regression and build qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned browser qualification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Chess real-browser history, profiles, multiplayer, accessibility and network recovery qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve public release lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141273030306,
+          "name": "chess-postgresql",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete Chess backend, adversarial concurrency, AI and authoritative API regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and service build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BC-3.6 Chess History and Social Integration",
+      "id": 46239455595,
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/46239455595",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141272730930,
+          "name": "dependency-scope / classify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve affected dependency scope",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272947787,
+          "name": "chess-postgresql",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete Chess backend and authoritative API regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and service build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141272947860,
+          "name": "chess-web",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install web build dependencies (manifest-pinned)",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete web regression and build qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned browser qualification dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Chess real-browser history, profiles, multiplayer and accessibility qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve public release lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

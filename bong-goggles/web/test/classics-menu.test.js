@@ -65,7 +65,16 @@ test('BC-0.2 all 25 and legacy game detail pages survive direct loads without fa
  assert.match(cribbage,/not yet playable until real 420ID room activation/);
  assert.doesNotMatch(cribbage,/<button[^>]*>Start game/);
  assert.match(renderClassicGamePage('yahtzee'),/1, 2, 3 or 6 rows/);
- assert.match(renderClassicGamePage('scrabble'),/public Play remains gated pending release qualification/);
+ assert.equal(classicGameById('scrabble').status,'playable');
+ const salad=renderClassicGamePage('scrabble');
+ assert.match(salad,/Playable · 420ID/);
+ assert.doesNotMatch(salad,/Planned — not yet playable|Play remains gated pending release qualification/i);
+ for(const html of [renderGameCatalogue(),renderClassicsCatalogue()]){
+  const tile=html.match(/<article\b[^>]*>(?:(?!<\/article>)[\s\S])*?Word Salad(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
+  assert.ok(tile,'Word Salad catalogue tile');
+  assert.match(tile,/Playable · 420ID/);
+  assert.doesNotMatch(tile,/Planned — not yet playable|Play remains gated pending release qualification/i);
+ }
  assert.match(renderClassicGamePage('cross-country-chaos'),/Play Cross-Country Chaos/);
  assert.match(renderClassicGamePage('cross-country-chaos'),/separate 420ID accounts/);
  assert.doesNotMatch(renderClassicGamePage('cross-country-chaos'),/pass-and-play/);

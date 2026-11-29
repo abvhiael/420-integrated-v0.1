@@ -70,14 +70,30 @@ func (s *ClassicSessions) botPolicy(game,level string)(RuleDecisionPolicy,error)
 // are re-read from PostgreSQL; no caller supplies a seat, score or move.
 // Crashes before commit leave exactly the same decision available on retry.
 func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
+ return s.runBotTurn(ctx,id,0)
+}
+
+// Sequence is captured at scheduling time, before lock contention. A stale
+// worker cannot accidentally consume the next jump or the next bot turn.
+func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int64)(bool,error){
  if s==nil||s.Store==nil||s.Bots==nil||!uuid.MatchString(id){return false,ErrInvalid}
  ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel()
- var roomID string
+ var roomID,game string
+ var observed int64
  e:=s.Store.DB.QueryRowContext(ctx,
-  "SELECT room_id FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID)
+  "SELECT room_id,game_id,sequence FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID,&game,&observed)
  if errors.Is(e,sql.ErrNoRows){return false,ErrNotFound}
  if e!=nil{return false,e}
+ if expected!=0&&observed!=expected{return false,nil}
+ if expected==0{expected=observed}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()
+ // One Checkers turn across all replicas sharing this database. No
+ // durable lease to expire: rollback or connection loss releases the lock.
+ if game=="checkers"{
+  var acquired bool
+  if e=tx.QueryRowContext(ctx,"SELECT pg_try_advisory_xact_lock(420032,1)").Scan(&acquired);e!=nil{return false,e}
+  if !acquired{return false,nil}
+ }
  var roomStatus string
  e=tx.QueryRowContext(ctx,
   "SELECT status FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",roomID).Scan(&roomStatus)
@@ -86,6 +102,7 @@ func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
+ if game=="checkers"&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  var controller string
  var difficulty,subject sql.NullString
@@ -109,8 +126,16 @@ func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
   return false,tx.Commit()
  }
  limit,duration,e:=botLimits(difficulty.String);if e!=nil{return false,e}
- move,e:=adapter.ChooseMoveBounded(rec.State,seat,difficulty.String,policy,limit,time.Now().Add(duration))
+ move,e:=adapter.chooseMoveBoundedContext(ctx,rec.State,seat,difficulty.String,policy,limit,time.Now().Add(duration))
  if e!=nil{return false,e}
+ if e=ctx.Err();e!=nil{return false,e}
+ if game=="checkers"{
+  // Never commit a move after the authoritative turn deadline, even if
+  // it expired while the search or journal verification was in progress.
+  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
+  if rec.Deadline==nil{return false,ErrUnavailable}
+  if !now.Before(*rec.Deadline){if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};return false,tx.Commit()}
+ }
  var next json.RawMessage
  var turn int
  var finished bool
@@ -168,20 +193,23 @@ func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
 func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
  if s==nil||s.Store==nil{return 0,ErrInvalid}
  if len(s.Bots)==0{return 0,nil}
- s.botMu.Lock();defer s.botMu.Unlock()
- rows,e:=s.Store.DB.QueryContext(ctx,"SELECT sess.id FROM bg_account_social.classic_sessions sess "+
+ if !s.botMu.TryLock(){return 0,nil};defer s.botMu.Unlock()
+ rows,e:=s.Store.DB.QueryContext(ctx,"SELECT sess.id,sess.sequence FROM bg_account_social.classic_sessions sess "+
   "JOIN bg_account_social.classic_room_seats seat ON seat.room_id=sess.room_id "+
-  "AND seat.seat_index=sess.turn_seat WHERE sess.status='active' AND seat.controller='bot' "+
+  "AND seat.seat_index=sess.turn_seat JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id "+
+  "WHERE sess.status='active' AND room.status='in_game' AND seat.controller='bot' "+
+  "AND (sess.game_id<>'checkers' OR sess.turn_deadline>clock_timestamp()) "+
   "ORDER BY sess.updated_at,sess.id LIMIT 8")
  if e!=nil{return 0,e}
- ids:=[]string{}
- for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return 0,e};ids=append(ids,id)}
+ type scheduled struct{id string; sequence int64}
+ ids:=[]scheduled{}
+ for rows.Next(){var item scheduled;if e=rows.Scan(&item.id,&item.sequence);e!=nil{rows.Close();return 0,e};ids=append(ids,item)}
  e=rows.Err();rows.Close();if e!=nil{return 0,e}
  processed:=0
  var first error
- for _,id:=range ids{
+ for _,item:=range ids{
   if ctx.Err()!=nil{return processed,ctx.Err()}
-  moved,err:=s.RunBotTurn(ctx,id)
+  moved,err:=s.runBotTurn(ctx,item.id,item.sequence)
   if err!=nil{if first==nil{first=err};continue}
   if moved{processed++}
  }

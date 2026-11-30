@@ -17,6 +17,15 @@ type CheckersRecordedMatch struct {
 type CheckersPersonalHistory struct {
  Matches []CheckersRecordedMatch `json:"matches"`
  Stats ClassicHistoryStats `json:"stats"`
+ Invitations []CheckersInvitation `json:"invitations"`
+}
+type CheckersInvitation struct {
+ RoomID string `json:"roomId"`
+ Seat int `json:"seat"`
+ Inviter string `json:"inviter"`
+ ExpiresAt time.Time `json:"expiresAt"`
+ Revision int64 `json:"revision"`
+ SourceSessionID string `json:"sourceSessionId,omitempty"`
 }
 type CheckersReplayFrame struct {
  Sequence int64 `json:"sequence"`
@@ -30,12 +39,12 @@ type CheckersReplayFrame struct {
 // block policy as the session API. Statistics cover the visible recent sample.
 func(s *ClassicSessions) CheckersPersonalHistory(ctx context.Context,viewer string)(CheckersPersonalHistory,error){
  draws:=0
- out:=CheckersPersonalHistory{Matches:[]CheckersRecordedMatch{},Stats:ClassicHistoryStats{Draws:&draws}}
+ out:=CheckersPersonalHistory{Matches:[]CheckersRecordedMatch{},Invitations:[]CheckersInvitation{},Stats:ClassicHistoryStats{Draws:&draws}}
  if !uuid.MatchString(viewer){return out,ErrInvalid}
  rows,e:=s.Store.DB.QueryContext(ctx,`SELECT sess.id FROM bg_account_social.classic_sessions sess
  WHERE sess.game_id='checkers' AND EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats p WHERE p.room_id=sess.room_id AND p.controller='human' AND p.subject=$1)
  AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats p JOIN bg_account_social.blocks b ON (b.blocker=$1 AND b.blocked=p.subject) OR (b.blocked=$1 AND b.blocker=p.subject) WHERE p.room_id=sess.room_id)
- ORDER BY sess.updated_at DESC,sess.id DESC LIMIT 20`,viewer)
+ ORDER BY CASE WHEN sess.status='active' THEN 0 ELSE 1 END,sess.updated_at DESC,sess.id DESC LIMIT 30`,viewer)
  if e!=nil{return out,e}
  ids:=[]string{}
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return out,e};ids=append(ids,id)}
@@ -56,7 +65,16 @@ func(s *ClassicSessions) CheckersPersonalHistory(ctx context.Context,viewer stri
   }
   out.Matches=append(out.Matches,m)
  }
- return out,nil
+ rows,e=s.Store.DB.QueryContext(ctx,`SELECT i.room_id,i.seat_index,i.inviter,i.expires_at,r.revision,COALESCE(m.source_session_id::text,'')
+ FROM bg_account_social.classic_room_invites i JOIN bg_account_social.classic_rooms r ON r.id=i.room_id
+ LEFT JOIN bg_account_social.classic_match_requests m ON m.room_id=r.id
+ WHERE i.target=$1 AND i.status='pending' AND i.expires_at>clock_timestamp()
+ AND r.game_id='checkers' AND r.status IN ('open','ready')
+ AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats p JOIN bg_account_social.blocks b ON (b.blocker=$1 AND b.blocked=p.subject) OR (b.blocked=$1 AND b.blocker=p.subject) WHERE p.room_id=r.id)
+ ORDER BY i.created_at DESC,i.id DESC LIMIT 20`,viewer)
+ if e!=nil{return out,e};defer rows.Close()
+ for rows.Next(){var i CheckersInvitation;if e=rows.Scan(&i.RoomID,&i.Seat,&i.Inviter,&i.ExpiresAt,&i.Revision,&i.SourceSessionID);e!=nil{return out,e};out.Invitations=append(out.Invitations,i)}
+ return out,rows.Err()
 }
 
 // A bounded replay page is derived from verified immutable genesis and

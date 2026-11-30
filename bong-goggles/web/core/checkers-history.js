@@ -1,10 +1,12 @@
+import {createPracticeStore} from './checkers-persistence.js';
+import {normalizeClassicRoom} from './classic-rooms.js';
 import {isSubjectID} from './account-social.js';
 import {normalizeCheckersState} from './checkers-protocol.js';
 import {mountCheckersBoard} from './checkers-board.js';
 const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
 export function verifiedHistory(r){
  const h=r?.data?.history;
- if(!safe(r)||!Array.isArray(h?.matches)||h.matches.length>20)return null;
+ if(!safe(r)||!Array.isArray(h?.matches)||h.matches.length>30||!Array.isArray(h.invitations)||h.invitations.length>20)return null;
  const stats={completed:0,sampleSize:0,wins:0,losses:0,draws:0};
  for(const m of h.matches){
   if(!isSubjectID(m.id)||m.gameId!=='checkers'||![0,1].includes(m.viewerSeat)||!Number.isSafeInteger(m.durationSeconds)||m.durationSeconds<0||!['active','win','loss','draw','expired'].includes(m.result)||typeof m.opponent?.name!=='string'||m.opponent.seat!==1-m.viewerSeat)return null;
@@ -14,21 +16,62 @@ export function verifiedHistory(r){
   if(['win','loss','draw'].includes(result)){stats.completed++;stats.sampleSize++;stats[result==='win'?'wins':result==='loss'?'losses':'draws']++;}
  }
  if(new Set(h.matches.map(m=>m.id)).size!==h.matches.length||Object.keys(stats).some(k=>stats[k]!==h.stats?.[k]))return null;
+ if(h.invitations.some(i=>!isSubjectID(i.roomId)||!isSubjectID(i.inviter)||i.seat!==1||!Number.isSafeInteger(i.revision)||i.revision<1||!Number.isFinite(Date.parse(i.expiresAt))||(i.sourceSessionId!==undefined&&!isSubjectID(i.sourceSessionId)))||new Set(h.invitations.map(i=>i.roomId)).size!==h.invitations.length)return null;
  return h;
 }
-export async function showCheckersHistory(panel,c,doc){
- panel.textContent='Loading Checkers history…';
+export function practiceSummary(win){
+ const {game,config}=createPracticeStore(win).load();
+ if(game?.state.phase!=='active')return null;
+ return {mode:config.mode,difficulty:config.difficulty,turn:game.state.turn,revision:game.state.revision};
+}
+export async function showCheckersHistory(panel,c,doc,win=window){
+ const generation=Symbol();panel.ckHistoryGeneration=generation;
+ const live=()=>panel.isConnected&&panel.ckHistoryGeneration===generation;
+ panel.textContent='Checkers · My Games';
+ const heading=(parent,label)=>{const h=doc.createElement('h4');h.textContent=label;parent.append(h);};
+ const link=(parent,href,label)=>{const p=doc.createElement('p'),a=doc.createElement('a');a.href=href;a.textContent=label;p.append(a);parent.append(p);return p;};
+ heading(panel,'Unfinished practice games');
+ const practice=practiceSummary(win);
+ if(practice)link(panel,'/games/checkers/play','Resume '+(practice.mode==='local'?'local two-player':'computer · '+practice.difficulty)+' · '+practice.turn+' to move');
+ else{const p=doc.createElement('p');p.textContent='No unfinished practice game on this device.';panel.append(p);}
+ const account=doc.createElement('section');panel.append(account);
+ if(!c.client.enabled){account.textContent='Account multiplayer unavailable.';return;}
+ account.textContent='Loading account games…';
  try{
-  const me=await c.principal();if(!me){panel.textContent='Sign in with 420ID to view Checkers history.';return;}
+  const me=await c.principal();if(!live())return;
+  if(!me){account.textContent='Sign in with 420ID to view account matches and invitations.';return;}
   const h=verifiedHistory(await c.client.request('/v1/classic-sessions/history-checkers'));
   if(!h||(await c.principal())?.subject!==me.subject)throw Error('History unavailable');
-  if(!panel.isConnected)return;
-  panel.textContent='Checkers · My Games';
-  const stats=doc.createElement('p');stats.textContent='Recent 20 matches: '+h.stats.completed+' completed · '+h.stats.wins+' wins · '+h.stats.losses+' losses · '+h.stats.draws+' draws';panel.append(stats);
-  for(const m of h.matches){
-   const p=doc.createElement('p'),a=doc.createElement('a');a.href='/games/checkers/play?session='+m.id;a.textContent=(m.result==='active'?'Resume':'Review / replay')+' · '+m.opponent.name+(m.opponent.difficulty?' ('+m.opponent.difficulty+')':'')+' · '+m.result+' · '+Math.floor(m.durationSeconds/60)+'m '+m.durationSeconds%60+'s';p.append(a);panel.append(p);
+  if(!live())return;
+  account.replaceChildren();
+  const stats=doc.createElement('p');stats.textContent='Recent matches: '+h.stats.completed+' completed · '+h.stats.wins+' wins · '+h.stats.losses+' losses · '+h.stats.draws+' draws';account.append(stats);
+  const button=(p,label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',async()=>{if(b.disabled||!live())return;const group=p.querySelectorAll('button');for(const x of group)x.disabled=true;try{if((await c.principal())?.subject!==me.subject||!live())throw Error('Account changed');await fn();}catch{if(live()){const n=doc.createElement('span');n.textContent=' Request not confirmed. Refresh My Games before retrying.';p.append(n);}}finally{for(const x of group)x.disabled=false;}});p.append(b);};
+  heading(account,'Pending invitations');
+  for(const i of h.invitations){
+   const p=link(account,'/games/rooms/'+i.roomId,i.sourceSessionId?'Checkers rematch invitation':'Checkers invitation');
+   for(const action of ['accept','decline'])button(p,action==='accept'?'Accept':'Reject',async()=>{
+    const r=await c.client.request('/v1/classic-rooms/'+i.roomId+'/change',{method:'POST',body:{action,seat:i.seat,expectedRevision:i.revision}});
+    if(r.status!==200||r.data?.onChain!==false||r.data?.wager!==false||r.data?.rewards!==false||(await c.principal())?.subject!==me.subject||!live())throw Error('Invitation not confirmed');
+    if(action==='accept'){const room=normalizeClassicRoom(r.data.room,true);if(!room||room.id!==i.roomId||room.gameId!=='checkers'||room.seats[i.seat]?.subject!==me.subject||room.seats[i.seat]?.controller!=='human')throw Error('Acceptance not confirmed');win.location.assign('/games/rooms/'+room.id);}
+    else await showCheckersHistory(panel,c,doc,win);
+   });
   }
- }catch{if(panel.isConnected)panel.textContent='Checkers history unavailable';}
+  if(!h.invitations.length){const p=doc.createElement('p');p.textContent='No pending invitations.';account.append(p);}
+  for(const active of [true,false]){
+   heading(account,active?'Active Checkers matches':'Completed Checkers games');
+   for(const m of h.matches.filter(m=>(m.result==='active')===active)){
+    const p=link(account,'/games/checkers/play?session='+m.id,(active?'Resume':'Review / replay')+' · '+m.opponent.name+(m.opponent.difficulty?' ('+m.opponent.difficulty+')':'')+' · '+m.result+' · '+Math.floor(m.durationSeconds/60)+'m '+m.durationSeconds%60+'s');
+    if(!active)button(p,'Invite rematch',async()=>{
+     const requestId=win.crypto.randomUUID();
+     const r=await c.client.request('/v1/classic-sessions/'+m.id+'/rematch',{method:'POST',body:{requestId}});
+     const room=normalizeClassicRoom(r.data?.room,true);
+     if(r.status!==201||r.data?.onChain!==false||r.data?.wager!==false||r.data?.rewards!==false||!room||room.gameId!=='checkers'||room.host!==me.subject||room.id===m.roomId||(await c.principal())?.subject!==me.subject||!live())throw Error('Rematch not confirmed');
+     win.location.assign('/games/rooms/'+room.id);
+    });
+   }
+   if(!h.matches.some(m=>(m.result==='active')===active)){const p=doc.createElement('p');p.textContent=active?'No active matches.':'No completed games.';account.append(p);}
+  }
+ }catch{if(live())account.textContent='Checkers account history unavailable';}
 }
 export async function showCheckersReplay(container,c,s,doc){
  const me=await c.principal();if(!me)throw Error('Sign in required');

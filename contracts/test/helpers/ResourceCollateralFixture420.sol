@@ -57,7 +57,7 @@ library ResourceCollateralFixture420 {
         AssetVault420 escrow = new AssetVault420(vid,address(registry),address(old.authorization()),address(old.accounting()),address(this));
         registry.registerVault(vid,address(escrow),VaultIds420.VAULT_ESCROW,config.authorizationPolicyId,config.assetPolicyId,config.releasePolicyId,config.accountingPolicyId,0,config.metadataHash,config.manifestHash);
         p = new ResourcePaymentSettlement420(address(sessions),address(escrow),1 days);
-        sessions.bindEconomicSettlementController(address(p));
+        if (sessions.offers().providers().governanceTimelock()==address(this)) sessions.bindEconomicSettlementController(address(p));
         bytes32[4] memory actions = [VaultIds420.ACTION_CREATE_OBLIGATION,VaultIds420.ACTION_CANCEL_OBLIGATION,VaultIds420.ACTION_RELEASE_OBLIGATION,VaultIds420.ACTION_CLAIM];
         for(uint256 i;i<actions.length;++i) {
             caps.createGrant(keccak256(abi.encode(vid,actions[i])),address(p),VaultIds420.COMPONENT_VAULT,actions[i],old.authorization().scopeForVault(vid),0,0,0,0,0);

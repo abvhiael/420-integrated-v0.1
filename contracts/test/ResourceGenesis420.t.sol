@@ -100,7 +100,7 @@ contract ResourceGenesis420Test {
         bytes32 id=c.positionId(providerId);
         bytes32 session=e.sessions.canonicalSessionId(BOB,offerId,99);
         vm.prank(BOB);
-        e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),99); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);
+        e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),99); ResourceCollateralFixture420.fundPayment(e.sessions,session);
         _ack(e,session,10);
         require(e.sessions.economicSettlementController()!=address(0),"payment controller missing");
         vm.prank(ALICE);
@@ -927,7 +927,7 @@ contract ResourceGenesis420Test {
         (bytes32 provider,) = registerRelayNode(e);
         bytes32[4] memory ids = _a53FourNodes(e,provider);
         StorageCapacityRegistry420 capacity = new StorageCapacityRegistry420(address(e.auth),address(e.nodes),address(e.providers));
-        ResourceCollateralFixture420.enable(e.providers,address(capacity)); ResourceCollateralFixture420.payment(capacity,e.caps);
+        ResourceCollateralFixture420.enable(e.providers,address(capacity));
         for (uint256 i; i<4; ++i) {
             _a52Grant(e,provider,ids[i],StorageIds420.ACTION_CONFIGURE_STORAGE_CAPACITY,DELEGATE);
             _a52Grant(e,provider,ids[i],StorageIds420.ACTION_RESERVE_STORAGE_CAPACITY,DELEGATE);

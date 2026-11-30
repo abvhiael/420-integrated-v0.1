@@ -65,3 +65,13 @@ test('recovery resumes authoritative continuation and computer turns; terminal r
  assert.equal(c.state.session.view.winner,'red');offline=true;await c.refresh(id);assert.equal(c.state.session.view.phase,'finished');
  offline=false;view=active;sequence=4;moves=moves.slice(0,3);reason='';await c.refresh(id);assert.equal(c.state.session.view.phase,'finished');assert.equal(c.state.status,'recovering');
 });
+
+test('CK-7.3 a hanging transport is bounded and the same match can recover',async()=>{
+ const c=new CheckersController({enabled:true,timeoutMs:10,fetchImpl:()=>new Promise(()=>{})});
+ await c.refresh(id);assert.equal(c.state.status,'recovering');assert.equal(c.state.failure,'timeout');assert.equal(c.busy,false);
+ const f=fixture();await f.c.refresh(id);
+ f.fail('/v1/me',503);await f.c.refresh(id);assert.equal(f.c.state.failure,'503');assert.equal(f.c.state.session.id,id);
+ f.fail('/'+id,502);await f.c.refresh(id); // identity is restored, match endpoint unavailable
+ assert.equal(f.c.state.failure,'502');assert.equal(f.c.state.session.id,id);
+ f.recover();await f.c.refresh(id);assert.equal(f.c.state.status,'ready');assert.equal(f.c.state.failure,null);
+});

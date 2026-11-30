@@ -71,9 +71,16 @@ contract ResourcePaymentSettlement420 is I420System {
     }
     function reserve(bytes32 sessionId) external payable lock {
         sessions.authorization().requireOwnerExecution(msg.sender);
+        _reserve(sessionId, msg.sender);
+    }
+    function reserveFor(bytes32 sessionId, address consumer) external payable lock {
+        if (msg.sender != address(sessions)) revert Unauthorized();
+        _reserve(sessionId, consumer);
+    }
+    function _reserve(bytes32 sessionId, address consumer) private {
         ResourceSessionRegistry420.Session memory s = sessions.getSession(sessionId);
         ResourceSessionRegistry420.Metering memory m = sessions.getMetering(sessionId);
-        if (msg.sender != s.consumer || sessions.economicSettlementController() != address(this)) revert Unauthorized();
+        if (consumer != s.consumer || sessions.economicSettlementController() != address(this)) revert Unauthorized();
         if (s.state != ResourceSessionRegistry420.State.OPEN || block.timestamp > s.expiresAt
             || _reservations[sessionId].state != State.NONE || msg.value != s.maxSpend420 || msg.value == 0
             || !_registered()) revert InvalidState();
@@ -81,14 +88,14 @@ contract ResourcePaymentSettlement420 is I420System {
         bytes32 providerId = sessions.offers().nodes().getNode(offer.nodeId).providerId;
         address beneficiary = sessions.offers().providers().getProvider(providerId).operatorAccount;
         if (beneficiary == address(0) || beneficiary == address(vault) || beneficiary == address(this)) revert InvalidState();
-        _reservations[sessionId] = Reservation(msg.sender, beneficiary, providerId, address(0), m.unitPrice420,
+        _reservations[sessionId] = Reservation(consumer, beneficiary, providerId, address(0), m.unitPrice420,
             m.termsHash, msg.value, 0, 0, 0, bytes32(0), State.RESERVED);
         totalReserved += msg.value;
         totalFunded += msg.value;
         vault.depositNative{value: msg.value}();
-        _create(sessionId, 0, msg.sender, msg.value);
+        _create(sessionId, 0, consumer, msg.value);
         if (!custodyInvariant()) revert AccountingMismatch();
-        emit PaymentReserved(sessionId, msg.sender, beneficiary, msg.value);
+        emit PaymentReserved(sessionId, consumer, beneficiary, msg.value);
     }
     /// @notice Freeze disputed usage pending governance adjudication. The accepted amount never changes.
     function holdDispute(bytes32 sessionId) external lock {
@@ -117,6 +124,14 @@ contract ResourcePaymentSettlement420 is I420System {
             s = sessions.getSession(sessionId);
         }
         ResourceSessionRegistry420.Metering memory m = sessions.getMetering(sessionId);
+        if (r.state == State.NONE && m.finalized && m.finalAmount420 == 0
+            && (s.state == ResourceSessionRegistry420.State.CLOSED || s.state == ResourceSessionRegistry420.State.CANCELLED)) {
+            if (sessions.economicSettlementController() != address(this)) revert Unauthorized();
+            r.consumer = s.consumer;
+            r.state = State.DISCHARGED;
+            emit PaymentDischarged(sessionId, 0, 0);
+            return;
+        }
         if (!m.finalized || (s.state != ResourceSessionRegistry420.State.CLOSED && s.state != ResourceSessionRegistry420.State.CANCELLED)
             || (r.state != State.RESERVED && r.state != State.HELD) || m.unitPrice420 != r.unitPrice420
             || m.termsHash != r.termsHash || m.finalAmount420 != uint256(m.finalUnits)*r.unitPrice420
@@ -161,6 +176,7 @@ contract ResourcePaymentSettlement420 is I420System {
     function _hold(bytes32 id, Reservation storage r, bytes32 evidence) private {
         r.state = State.HELD;
         r.dispute = evidence;
+        if (block.timestamp + disputeDelay > type(uint64).max) revert InvalidState();
         r.releaseAfter = uint64(block.timestamp + disputeDelay);
         emit PaymentHeld(id, evidence, r.releaseAfter);
     }

@@ -3,6 +3,7 @@ pragma solidity ^0.8.24;
 import "../../src/resource/ResourceProviderCollateral420.sol";
 import "../../src/vault/VaultPolicyRegistry420.sol";
 import "../../src/system/CapabilityRegistry420.sol";
+import "../../src/resource/ResourcePaymentSettlement420.sol";
 
 interface ResourceFixtureCaps420 {
     function set(address,bytes32,bytes32,bytes32,bool) external;
@@ -46,6 +47,28 @@ library ResourceCollateralFixture420 {
             ResourceFixtureCaps420(caps).set(address(collateral),VaultIds420.COMPONENT_VAULT,VaultIds420.ACTION_RELEASE_OBLIGATION,auth.scopeForVault(vid),true);
             ResourceFixtureCaps420(caps).set(address(collateral),VaultIds420.COMPONENT_VAULT,VaultIds420.ACTION_CLAIM,auth.scopeForVault(vid),true);
         }
+    }
+    function payment(ResourceSessionRegistry420 sessions, CapabilityRegistry420 caps) internal returns (ResourcePaymentSettlement420 p) {
+        ResourceProviderCollateral420 collateral = ResourceProviderCollateral420(address(sessions.offers().providers().collateral()));
+        AssetVault420 old = collateral.vault();
+        VaultRegistry420 registry = old.registry();
+        VaultRegistry420.Vault memory config = registry.getVault(old.vaultId());
+        bytes32 vid = keccak256(abi.encode("fixture payment",address(sessions)));
+        AssetVault420 escrow = new AssetVault420(vid,address(registry),address(old.authorization()),address(old.accounting()),address(this));
+        registry.registerVault(vid,address(escrow),VaultIds420.VAULT_ESCROW,config.authorizationPolicyId,config.assetPolicyId,config.releasePolicyId,config.accountingPolicyId,0,config.metadataHash,config.manifestHash);
+        p = new ResourcePaymentSettlement420(address(sessions),address(escrow),1 days);
+        sessions.bindEconomicSettlementController(address(p));
+        bytes32[4] memory actions = [VaultIds420.ACTION_CREATE_OBLIGATION,VaultIds420.ACTION_CANCEL_OBLIGATION,VaultIds420.ACTION_RELEASE_OBLIGATION,VaultIds420.ACTION_CLAIM];
+        for(uint256 i;i<actions.length;++i) {
+            caps.createGrant(keccak256(abi.encode(vid,actions[i])),address(p),VaultIds420.COMPONENT_VAULT,actions[i],old.authorization().scopeForVault(vid),0,0,0,0,0);
+        }
+    }
+    function fundPayment(ResourceSessionRegistry420 sessions,bytes32 id) internal {
+        ResourceSessionRegistry420.Session memory session = sessions.getSession(id);
+        ResourcePaymentSettlement420 p = ResourcePaymentSettlement420(sessions.economicSettlementController());
+        vm.deal(session.consumer,session.consumer.balance+session.maxSpend420);
+        vm.prank(session.consumer);
+        p.reserve{value:session.maxSpend420}(id);
     }
     function fund(ResourceProviderRegistry420 providers,bytes32 providerId,address owner) internal {
         ResourceProviderCollateral420 collateral = ResourceProviderCollateral420(address(providers.collateral()));

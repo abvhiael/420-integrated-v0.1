@@ -28,6 +28,7 @@ interface IResourceMeteringReceipt420 {
 interface IResourcePaymentAuthority420 {
     function sessions() external view returns (address);
     function isFunded(bytes32 sessionId) external view returns (bool);
+    function reserveFor(bytes32 sessionId, address consumer) external payable;
     function dischargeEvidence(bytes32 sessionId) external view returns (bool, uint256);
 }
 
@@ -130,7 +131,7 @@ contract ResourceSessionRegistry420 is I420System {
         uint128 maxUnits,
         uint64 expiresAt,
         uint256 nonce
-    ) external returns (bytes32 sessionId) {
+    ) external payable returns (bytes32 sessionId) {
         authorization.requireOwnerExecution(msg.sender);
         sessionId = canonicalSessionId(msg.sender, offerId, nonce);
         if (
@@ -156,6 +157,11 @@ contract ResourceSessionRegistry420 is I420System {
         _metering[sessionId].unitPrice420 = o.unitPrice420;
         _metering[sessionId].termsHash = o.termsHash;
         emit SessionOpened(sessionId, offerId, msg.sender, maxUnits, maxSpend420, expiresAt);
+        if (msg.value != 0) {
+            if (economicSettlementController == address(0)
+                || economicSettlementController.codehash != economicSettlementCodeHash) revert InvalidState();
+            IResourcePaymentAuthority420(economicSettlementController).reserveFor{value: msg.value}(sessionId, msg.sender);
+        }
     }
 
     function closeSession(

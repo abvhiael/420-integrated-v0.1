@@ -134,6 +134,14 @@ func (s *ClassicSessions) view(r classicSessionRecord,seat int)(ClassicSessionVi
  if e!=nil{return ClassicSessionView{},e}
  data,e:=rule.View(r.State,seat)
  if e!=nil||!validViewerState(data){return ClassicSessionView{},ErrUnavailable}
+ // Lifecycle expiration is a transport-level terminal event; retain the
+ // replayable board, but project it as closed without inventing a winner.
+ if r.GameID=="checkers"&&r.Status=="timed_out"{
+  var p CheckersProjection
+  if e=json.Unmarshal(data,&p);e!=nil{return ClassicSessionView{},ErrUnavailable}
+  p.Phase="finished";p.Turn=nil;p.Continuation=nil;p.Winner=nil
+  data,e=json.Marshal(p);if e!=nil{return ClassicSessionView{},ErrUnavailable}
+ }
  return ClassicSessionView{ClassicSession:r.ClassicSession,ViewerSeat:seat,PrivateView:data},nil
 }
 func (s *ClassicSessions) Get(ctx context.Context,viewer,id string)(ClassicSessionView,error){
@@ -206,7 +214,7 @@ func (s *ClassicSessions) Events(ctx context.Context,viewer,id string,after int6
    rows.Close();return nil,0,e
   }
   if actor.Valid{n:=int(actor.Int64);item.ActorSeat=&n}
-  if item.Sequence!=next+1||!validClassicPublicEventForSession(item,rec.SeatCount,chess||rec.GameID=="scrabble"){
+  if item.Sequence!=next+1||!validClassicPublicEventForSession(item,rec.SeatCount,chess||rec.GameID=="scrabble"||rec.GameID=="checkers"){
    rows.Close();return nil,0,ErrUnavailable
   }
   next=item.Sequence

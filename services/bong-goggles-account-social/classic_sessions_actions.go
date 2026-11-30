@@ -90,8 +90,9 @@ func (s *ClassicSessions) startWithSeedSource(ctx context.Context,viewer,roomID,
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return empty,e}
  var deadline *time.Time
- if profile!=""&&!isClassicChess(rule){return empty,ErrInvalid}
+ if room.GameID=="checkers"{if profile!=""&&profile!="untimed"&&profile!="timed"{return empty,ErrInvalid}}else if profile!=""&&!isClassicChess(rule){return empty,ErrInvalid}
  if room.GameID=="scrabble"{deadline=wordSaladDeadline(room.Format,now)
+ }else if room.GameID=="checkers"{if profile=="timed"{d:=now.Add(classicTurnSeconds*time.Second);deadline=&d}
  }else if !isClassicChess(rule){d:=now.Add(classicTurnSeconds*time.Second);deadline=&d
  }else if profile!=""&&profile!="untimed"{
   clock,err:=chessClockForProfile(profile);if err!=nil{return empty,err}
@@ -142,7 +143,18 @@ func (s *ClassicSessions) Expire(ctx context.Context,id string)error{
  return tx.Commit()
 }
 func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classicSessionRecord,now time.Time)error{
- if r.Status!="active"||r.Deadline==nil||now.Before(*r.Deadline){return nil}
+ if r.Status!="active"{return nil}
+ due:=r.Deadline!=nil&&!now.Before(*r.Deadline)
+ if r.GameID=="checkers"&&!due{
+  // Allow a disconnected participant to return without forfeiting a casual game.
+  // Expire only after 24 hours without moves or authenticated presence.
+  if now.Sub(r.UpdatedAt)<24*time.Hour{return nil}
+  var recent bool
+  if e:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence WHERE room_id=$1 AND last_seen>$2)",r.RoomID,now.Add(-24*time.Hour)).Scan(&recent);e!=nil{return e}
+  if recent{return nil}
+  due=true
+ }
+ if !due{return nil}
  rule,err:=s.rule(r.GameID,r.RulesVersion,r.RulesHash);if err!=nil{return err}
  if r.GameID=="scrabble"{return s.expireWordSaladLocked(ctx,tx,r,rule.(*RulesAdapter),now)}
  if isClassicChess(rule){return s.expireChessLocked(ctx,tx,r,rule.(*RulesAdapter),now)}
@@ -160,7 +172,7 @@ func (s *ClassicSessions) expireLocked(ctx context.Context,tx *sql.Tx,r *classic
 }
 func (s *ClassicSessions) Sweep(ctx context.Context)(int,error){
  rows,e:=s.Store.DB.QueryContext(ctx,"SELECT id FROM bg_account_social.classic_sessions "+
-  "WHERE status='active' AND turn_deadline<=clock_timestamp() ORDER BY turn_deadline,id LIMIT 32")
+  "WHERE status='active' AND (turn_deadline<=clock_timestamp() OR (game_id='checkers' AND updated_at<=clock_timestamp()-interval '24 hours' AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_presence p WHERE p.room_id=classic_sessions.room_id AND p.last_seen>clock_timestamp()-interval '24 hours'))) ORDER BY turn_deadline NULLS LAST,id LIMIT 32")
  if e!=nil{return 0,e}
  ids:=[]string{}
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return 0,e};ids=append(ids,id)}
@@ -209,10 +221,9 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  if versioned{
   if e=s.verifyRulesTx(ctx,tx,rec,replayAdapter);e!=nil{return empty,ErrUnavailable}
  }
- if rec.Status=="active"&&rec.Deadline!=nil&&!now.Before(*rec.Deadline){
+ if rec.Status=="active"&&(rec.GameID=="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline)){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return empty,e}
-  if e=tx.Commit();e!=nil{return empty,e}
-  return empty,ErrConflict
+  if rec.Status!="active"{if e=tx.Commit();e!=nil{return empty,e};return empty,ErrConflict}
  }
  if rec.Status!="active"||room.Status!="in_game"||action.ExpectedSequence!=rec.Sequence+1{return empty,ErrConflict}
  kind:=action.Action
@@ -261,8 +272,8 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
    }else if controller!="human"{return empty,ErrUnavailable}
    oldTurn:=*rec.TurnSeat;rec.TurnSeat=&turn;next=turn
    if salad{if kind!="resign"||turn!=oldTurn{rec.Deadline=wordSaladDeadline(room.Format,now)};deadline=rec.Deadline;kind="move"
-   }else if !chess{d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
-   }else if rec.Deadline!=nil{
+   }else if !chess&&(!checkers||rec.Deadline!=nil){d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
+   }else if chess&&rec.Deadline!=nil{
     frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err}
     data,err:=chessDecode(frame);if err!=nil{return empty,err}
     rec.Deadline=data.Timing.deadline(turn);deadline=rec.Deadline

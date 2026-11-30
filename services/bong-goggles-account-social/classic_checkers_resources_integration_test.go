@@ -20,7 +20,7 @@ func TestCheckersResourcePostgresRecovery(t *testing.T){
  room:=bc05Create(t,h,host,"checkers","private",2)
  status,room:=bc05Change(t,h,host,room.ID,room.Revision,1,"bot",map[string]any{"difficulty":"hard"})
  if status!=200||room.Status!="ready"{t.Fatal("bot room",status,room)}
- match:=bc06Start(t,h,host,room.ID)
+ match,e:=h.Sessions.startWithClock(context.Background(),memberA,room.ID,"timed");if e!=nil{t.Fatal(e)}
  ctx:=context.Background()
  if w:=bc06Act(t,h,host,match.ID,"move",2,map[string]any{"type":"move","from":17,"to":24},bc06ActionID(t));w.Code!=200{t.Fatal(w.Code,w.Body.String())}
  restarted,e:=NewClassicSessions(store,h.Rooms,resolve);if e!=nil{t.Fatal(e)}

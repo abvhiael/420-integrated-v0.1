@@ -71,6 +71,7 @@ contract ResourceSmartAccountOwnership420Test {
         offers = new ResourceOfferRegistry420(address(nodes),address(providers),address(policy),address(auth));
         sessions = new ResourceSessionRegistry420(address(offers),address(auth));
         receipts = new ResourceReceiptRegistry420(address(sessions),address(offers),address(nodes));
+        sessions.bindReceiptRegistry(address(receipts));
         ResourceCollateralFixture420.enable(providers,address(sessions));
         policy.setPolicy(ResourceIds420.SERVICE_RELAY,TERMS,3600,10000,true);
         policy.setPolicy(ResourceIds420.SERVICE_STORE,TERMS,86400,10000,true);

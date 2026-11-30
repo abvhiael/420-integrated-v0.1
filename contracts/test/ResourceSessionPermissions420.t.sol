@@ -45,13 +45,15 @@ contract ResourceSessionPermissions420Test is ResourceSmartAccountOwnership420Te
     }
     function testA92SettlementRequiresExactSessionAndAmount() public {
         bytes32 id=abi.decode(_ownerOp(address(sessions),abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(43))),OWNER_PK),(bytes32));
+        _ownerCall(address(receipts),abi.encodeCall(receipts.submitReceipt,(receipts.canonicalReceiptId(id,2,META),id,uint128(2),META)),0);
+        _ownerCall(address(sessions),abi.encodeCall(sessions.acknowledgeUsage,(id,uint128(2),META)),0);
         _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(id)),0);
         caps.createGrant(keccak256("account settlement"),address(account),ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(id),20,0,0,0,0);
         _grant(address(sessions),sessions.markSettled.selector);
-        require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(5)))),"missing signer scope");
-        caps.createGrant(keccak256("signer settlement"),sessionKey,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(id),5,0,0,0,0);
+        require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(4)))),"missing signer scope");
+        caps.createGrant(keccak256("signer settlement"),sessionKey,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(id),4,0,0,0,0);
         require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(6)))),"amount exceeded");
-        require(_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(5)))),"scoped settlement");
+        require(_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(4)))),"scoped settlement");
     }
     function testA92CrossNodeScopeCannotBeSubstituted() public {
         (bytes32 secondNode,)=_publish(ResourceIds420.SERVICE_STORE);
@@ -65,11 +67,13 @@ contract ResourceSessionPermissions420Test is ResourceSmartAccountOwnership420Te
         bytes32 a=abi.decode(_ownerOp(address(sessions),abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(101))),OWNER_PK),(bytes32));
         bytes32 b=abi.decode(_ownerOp(address(sessions),abi.encodeCall(sessions.openCanonicalSession,(relayOffer,uint128(10),uint64(block.timestamp+100),uint256(102))),OWNER_PK),(bytes32));
         _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(a)),0);
+        _ownerCall(address(receipts),abi.encodeCall(receipts.submitReceipt,(receipts.canonicalReceiptId(b,1,META),b,uint128(1),META)),0);
+        _ownerCall(address(sessions),abi.encodeCall(sessions.acknowledgeUsage,(b,uint128(1),META)),0);
         _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(b)),0);
         caps.createGrant(keccak256("account B"),address(account),ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(b),20,0,0,0,0);
         caps.createGrant(keccak256("signer A"),sessionKey,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(a),20,0,0,0,0);
         _grant(address(sessions),sessions.markSettled.selector);
-        require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(b,uint256(1)))),"cross session scope");
+        require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(b,uint256(2)))),"cross session scope");
         require(sessions.getSession(b).state==ResourceSessionRegistry420.State.CLOSED,"foreign settlement");
     }
 

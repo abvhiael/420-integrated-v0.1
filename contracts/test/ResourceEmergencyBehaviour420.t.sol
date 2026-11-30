@@ -21,15 +21,16 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         ResourceOfferRegistry420 offers=sessions.offers();
         ResourceNodeRegistry420 nodes=offers.nodes();
         _govern(address(collateral),abi.encodeCall(collateral.configureReservationController,(address(sessions),true)));
-        _govern(address(policy),abi.encodeCall(policy.setPolicy,(ResourceIds420.SERVICE_RELAY,TERMS,uint64(30 days),uint128(1000),true)));
+        _govern(address(policy),abi.encodeCall(policy.setPolicy,(ResourceIds420.SERVICE_RELAY,TERMS,uint64(90 days),uint128(1000),true)));
         bytes32 node=nodes.canonicalNodeId(providerId,ResourceIds420.SERVICE_RELAY,OPERATOR,ENDPOINT,CAPACITY);
         vm.prank(OPERATOR); nodes.registerNode(node,providerId,ResourceIds420.SERVICE_RELAY,OPERATOR,ENDPOINT,CAPACITY);
         vm.prank(OPERATOR); nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
-        uint64 end=uint64(block.timestamp+30 days);
+        uint64 end=uint64(block.timestamp+90 days);
         offerId=offers.canonicalOfferId(node,2,1000,TERMS,end);
         vm.prank(OPERATOR); offers.publishOffer(offerId,node,2,1000,TERMS,end);
         vm.prank(CONSUMER); sid=sessions.openCanonicalSession(offerId,100,end,1);
         receipts=new ResourceReceiptRegistry420(address(sessions),address(offers),address(nodes));
+        _govern(address(sessions),abi.encodeCall(sessions.bindReceiptRegistry,(address(receipts))));
         require(collateral.outstandingReservations(collateral.positionId(providerId))==1,"reservation missing");
     }
 
@@ -47,6 +48,7 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         bytes32 receipt=receipts.canonicalReceiptId(sid,10,EVIDENCE);
         _deny(OUTSIDER,address(receipts),abi.encodeCall(receipts.submitReceipt,(receipt,sid,uint128(10),EVIDENCE)));
         vm.prank(OPERATOR); receipts.submitReceipt(receipt,sid,10,EVIDENCE);
+        vm.prank(CONSUMER); sessions.acknowledgeUsage(sid,10,EVIDENCE);
         require(receipts.lastUnits(sid)==10,"legitimate receipt blocked");
         _deny(OUTSIDER,address(sessions),abi.encodeCall(sessions.closeSession,(sid)));
         vm.prank(CONSUMER); sessions.closeSession(sid);

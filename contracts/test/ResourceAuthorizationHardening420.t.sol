@@ -97,7 +97,7 @@ contract A12AuthorizationHandler420 is ResourceGenesis420Test {
         vm.prank(DELEGATE);
         (bool ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.markSettled,(session,amount)));
         // Wrong scope does not replace an existing exact grant. Explicitly revoke it after each attempt.
-        require(ok==(!settled&&!wrongScope&&!metered&&amount<=10),"settlement authorization");
+        require(ok==(!settled&&!wrongScope&&!metered&&amount==0),"settlement authorization");
         if(ok) settled=true;
         e.caps.revokeGrant(id);
         assertState();
@@ -161,7 +161,7 @@ contract ResourceAuthorizationHardening420Test is ResourceGenesis420Test {
         h.actGrant(1);h.actCapacity(0,0,200);h.actTime(7);h.actCapacity(0,1,200);
         h.actGrant(4);h.actCapacity(0,1,200);
         h.actConsume(7,false);h.actConsume(7,false);h.actConsume(7,false);h.actConsume(1,true);
-        h.actSettlement(11,false,false);h.actSettlement(5,true,false);h.actSettlement(5,false,true);h.actSettlement(5,false,false);h.actSettlement(5,false,false);
+        h.actSettlement(11,false,false);h.actSettlement(5,true,false);h.actSettlement(5,false,true);h.actSettlement(0,false,false);h.actSettlement(0,false,false);
         for(uint8 i;i<7;i++)h.actDenied(i);
         h.assertState();
     }

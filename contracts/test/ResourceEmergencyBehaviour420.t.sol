@@ -30,6 +30,7 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         vm.prank(OPERATOR); offers.publishOffer(offerId,node,2,1000,TERMS,end);
         vm.prank(CONSUMER); sid=sessions.openCanonicalSession(offerId,100,end,1);
         receipts=new ResourceReceiptRegistry420(address(sessions),address(offers),address(nodes));
+        sessions.bindReceiptRegistry(address(receipts));
         require(collateral.outstandingReservations(collateral.positionId(providerId))==1,"reservation missing");
     }
 
@@ -47,6 +48,7 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         bytes32 receipt=receipts.canonicalReceiptId(sid,10,EVIDENCE);
         _deny(OUTSIDER,address(receipts),abi.encodeCall(receipts.submitReceipt,(receipt,sid,uint128(10),EVIDENCE)));
         vm.prank(OPERATOR); receipts.submitReceipt(receipt,sid,10,EVIDENCE);
+        vm.prank(CONSUMER); sessions.acknowledgeUsage(sid,10,EVIDENCE);
         require(receipts.lastUnits(sid)==10,"legitimate receipt blocked");
         _deny(OUTSIDER,address(sessions),abi.encodeCall(sessions.closeSession,(sid)));
         vm.prank(CONSUMER); sessions.closeSession(sid);

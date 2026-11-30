@@ -67,7 +67,7 @@ contract ResourcePaymentSettlement420 is I420System {
     }
     function dischargeEvidence(bytes32 sessionId) external view returns (bool, uint256) {
         Reservation storage r = _reservations[sessionId];
-        return (r.state == State.DISCHARGED, r.paid);
+        return (!entered && r.state == State.DISCHARGED, r.paid);
     }
     function reserve(bytes32 sessionId) external payable lock {
         sessions.authorization().requireOwnerExecution(msg.sender);
@@ -160,7 +160,9 @@ contract ResourcePaymentSettlement420 is I420System {
     function releaseCollateral(bytes32 sessionId) external lock {
         Reservation storage r = _reservations[sessionId];
         if (r.state != State.DISCHARGED) revert InvalidState();
+        entered = false;
         sessions.releaseDischargedSession(sessionId);
+        entered = true;
     }
     function custodyInvariant() public view returns (bool) {
         VaultAccounting420.AssetAccounting memory a = accounting.getAccounting(vault.vaultId(), address(0));

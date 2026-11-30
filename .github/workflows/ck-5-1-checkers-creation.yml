@@ -1,4 +1,4 @@
-name: CK-5.1/5.2/6.1 Checkers Practice and Multiplayer
+name: CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer
 on:
   pull_request:
     paths:
@@ -8,6 +8,7 @@ on:
       - 'bong-goggles/web/test/checkers-local.test.js'
       - 'bong-goggles/web/test/checkers-persistence.test.js'
       - 'bong-goggles/web/test/checkers-multiplayer.test.js'
+      - 'bong-goggles/web/test/checkers-sync.test.js'
       - 'bong-goggles/web/test/checkers-practice-browser.mjs'
       - 'bong-goggles/web/scripts/qualify-web.mjs'
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock --no-audit --no-fund
       - name: Dedicated local game rules and computer opponents
-        run: node --test test/checkers-local.test.js test/checkers-persistence.test.js test/checkers-multiplayer.test.js
+        run: node --test test/checkers-local.test.js test/checkers-persistence.test.js test/checkers-multiplayer.test.js test/checkers-sync.test.js
       - name: Build and verify publication and bounded assets
         run: |
           npm run check

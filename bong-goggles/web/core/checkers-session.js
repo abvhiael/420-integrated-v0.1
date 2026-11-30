@@ -41,20 +41,25 @@ export function normalizeCheckersHistory(r,s){
  return {moves,reason:r.data.reason};
 }
 export class CheckersController{
- constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
+ constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.highWater=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
  emit(p){this.state={...this.state,...p};this.onChange(this.state);}
- reset(){this.generation++;this.busy=false;this.actor=null;this.emit({status:'idle',session:null,actions:[],players:{},history:[]});}
+ reset(){this.generation++;this.busy=false;this.actor=null;this.pending=null;this.highWater=null;this.emit({status:'idle',session:null,actions:[],players:{},history:[]});}
  async principal(){const r=await this.client.request('/v1/me');if(r.status===401)return null;if(r.status!==200||r.data?.walletRequired!==false||!isSubjectID(r.data.profile?.subject))throw Error('Identity unavailable');return r.data.profile;}
  async refresh(id){
  if(!this.client.enabled||this.busy||!isSubjectID(id))return;
  const gen=++this.generation;this.busy=true;
  try{
  const me=await this.principal();if(gen!==this.generation)return;
- if(!me){this.actor=null;this.emit({status:'guest',session:null,actions:[],players:{},history:[]});return;}
- if(this.actor!==me.subject){this.actor=me.subject;this.emit({status:'loading',session:null,actions:[],players:{},history:[]});}
+ if(!me){this.actor=null;this.pending=null;this.highWater=null;this.emit({status:'guest',session:null,actions:[],players:{},history:[]});return;}
+ if(this.actor!==me.subject){this.actor=me.subject;this.pending=null;this.highWater=null;this.emit({status:'loading',session:null,actions:[],players:{},history:[]});}
+ if(this.pending?.id===id){
+  await this.submitPending(gen);
+  if(gen!==this.generation)return;
+  if(this.pending){this.emit({status:'recovering',actions:[]});return;}
+ }
  const s=normalizeCheckersSession(await this.client.request('/v1/classic-sessions/'+id),id);
  if(!s)throw Error('Match unavailable');
- if(this.state.session?.id===id&&s.sequence<this.state.session.sequence)throw Error('Stale match');
+ if((this.highWater?.id===id&&s.sequence<this.highWater.sequence)||(this.state.session?.id===id&&s.sequence<this.state.session.sequence))throw Error('Stale match');
  const actions=normalizeCheckersActions(await this.client.request('/v1/classic-sessions/'+id+'/checkers-actions'),s);
  const players=normalizeCheckersPlayers(await this.client.request('/v1/classic-sessions/'+id+'/checkers-players'),s);
  if(!players)throw Error('Roster unavailable');
@@ -70,23 +75,36 @@ export class CheckersController{
  }
  const confirmed=await this.principal();if(gen!==this.generation)return;
  if(confirmed?.subject!==me.subject)throw Error('Identity changed');
+ this.highWater={id,sequence:s.sequence};
  const next={status:actions?'ready':'recovering',session:s,actions:actions||[],players,history};
  if(JSON.stringify(next)!==JSON.stringify(this.state))this.emit(next);
  }catch{if(gen===this.generation)this.emit({status:'recovering',session:null,actions:[],players:{},history:[]});}
  finally{if(gen===this.generation)this.busy=false;}
  }
+ async submitPending(gen){
+ const p=this.pending;if(!p||p.actor!==this.actor||gen!==this.generation)return false;
+ if((await this.principal())?.subject!==p.actor||gen!==this.generation)return false;
+ const r=await this.client.request('/v1/classic-sessions/'+p.id+'/action',{method:'POST',body:p.body});
+ if(gen!==this.generation)return false;
+ const next=normalizeCheckersSession(r,p.id),ack=r.data?.acknowledgement;
+ if(next&&next.seat===p.seat&&ack?.requestId===p.body.requestId&&ack.sequence===p.body.expectedSequence&&next.sequence>=ack.sequence){
+  this.pending=null;this.highWater={id:p.id,sequence:Math.max(next.sequence,this.highWater?.id===p.id?this.highWater.sequence:0)};return true;
+ }
+ // Only a definitive rejection resolves a pending command. Ambiguous failures
+ // retain the exact original request, never a new UUID or rebased sequence.
+ if([400,403,404,409,422].includes(r.status))this.pending=null;
+ return false;
+ }
  async act(action){
  const s=this.state.session,actor=this.actor;
- if(this.busy||this.state.status!=='ready'||!s||!this.state.actions.some(a=>a.type===action.type&&a.from===action.from&&a.to===action.to))return false;
- const gen=++this.generation;this.busy=true;this.emit({status:'submitting',actions:[]});
- try{
- if((await this.principal())?.subject!==actor||gen!==this.generation)return false;
- const requestId=globalThis.crypto.randomUUID();
- const r=await this.client.request('/v1/classic-sessions/'+s.id+'/action',{method:'POST',body:{requestId,action:'move',expectedSequence:s.sequence+1,move:action}});
- const next=normalizeCheckersSession(r,s.id);
- return gen===this.generation&&!!next&&next.sequence>s.sequence;
- }catch{return false;
- }finally{if(gen===this.generation){this.busy=false;await this.refresh(s.id);}}
+ if(this.busy||this.pending||this.state.status!=='ready'||!s||!actor||!this.state.actions.some(a=>a.type===action.type&&a.from===action.from&&a.to===action.to))return false;
+ const gen=++this.generation;this.busy=true;
+ const move=action.type==='resign'?{action:'resign'}:{action:'move',move:{...action}};
+ this.pending={id:s.id,actor,seat:s.seat,body:{requestId:globalThis.crypto.randomUUID(),expectedSequence:s.sequence+1,...move}};
+ this.emit({status:'submitting',actions:[]});
+ try{return await this.submitPending(gen);}
+ catch{return false;}
+ finally{if(gen===this.generation){this.busy=false;await this.refresh(s.id);}}
  }
  async rematch(){
  const s=this.state.session,actor=this.actor;if(this.busy||this.state.status!=='ready'||s?.view.phase!=='finished')return null;

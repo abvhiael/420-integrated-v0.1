@@ -281,6 +281,27 @@ contract ResourceDeploymentBinding420Test {
         require(resolved == address(e.router) && version == 1, "active resolution");
     }
 
+    function testA114AuthorizationBootstrapAndDisabledAdmission() public {
+        Env memory e = _deploy();
+        require(e.caps.componentRegistrar() == address(this), "registrar");
+        require(e.caps.protocolComponentManaged(ResourceIds420.COMPONENT_RESOURCE), "managed Resource component");
+        require(e.caps.componentAuthority(ResourceIds420.COMPONENT_RESOURCE) == address(this), "Resource authority");
+        require(e.caps.componentAuthority(VaultIds420.COMPONENT_VAULT) == address(this), "Vault authority");
+        require(e.providers.collateralPolicyRevision() == 0 && e.providers.minimumCollateral() == 0, "unapproved policy");
+        bytes32 provider = e.providers.canonicalProviderId(address(this), 1);
+        e.providers.registerProvider(provider, address(this), bytes32(uint256(1)), bytes32(uint256(2)));
+        (bool ok,) = address(e.providers).call(abi.encodeCall(e.providers.setState,(provider, ResourceProviderRegistry420.State.ACTIVE)));
+        require(!ok, "admission must fail closed");
+        bytes32 scope = e.authorization.scopeProvider(provider);
+        bytes32 grantId = keccak256("A11.4 local grant");
+        address delegate = address(0x1234);
+        require(!e.authorization.isProviderAuthorized(delegate,provider,ResourceIds420.ACTION_UPDATE_PROVIDER), "bootstrap grants forbidden");
+        e.caps.createGrant(grantId,delegate,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_UPDATE_PROVIDER,scope,0,0,0,0,0);
+        require(e.authorization.isProviderAuthorized(delegate,provider,ResourceIds420.ACTION_UPDATE_PROVIDER), "exact grant");
+        e.caps.revokeGrant(grantId);
+        require(!e.authorization.isProviderAuthorized(delegate,provider,ResourceIds420.ACTION_UPDATE_PROVIDER), "revoked grant");
+    }
+
     function testCapabilityAuthorityAndWrongRouterAreVisible() public {
         Env memory e = _deploy();
 

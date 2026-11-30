@@ -4,6 +4,7 @@ package social
 
 import (
  "context"
+ "database/sql"
  "encoding/json"
  "net/http"
  "os"
@@ -18,7 +19,11 @@ import (
 // actual persistent session service, not a synthetic database record.
 func TestCK74CrashWorker(t *testing.T){
  if os.Getenv("CK74_CRASH_WORKER")!="1"{return}
- store,_,_,_:=fixture(t)
+ db,e:=sql.Open("postgres",os.Getenv("ACCOUNT420_TEST_DSN"));if e!=nil{t.Fatal(e)}
+ defer db.Close()
+ if e=db.PingContext(context.Background());e!=nil{t.Fatal(e)}
+ store,e:=NewStore(db);if e!=nil{t.Fatal(e)}
+ if e=store.Ready(context.Background());e!=nil{t.Fatal(e)}
  a,e:=NewCheckersRulesAdapter();if e!=nil{t.Fatal(e)}
  rooms,e:=NewClassicRooms(store);if e!=nil{t.Fatal(e)}
  svc,e:=NewClassicSessions(store,rooms,func(game string)ClassicRule{if game=="checkers"{return a};return nil});if e!=nil{t.Fatal(e)}
@@ -69,11 +74,21 @@ func TestCK74MixedPersistentMemory(t *testing.T){
  child.Env=append(os.Environ(),"CK74_CRASH_WORKER=1","CK74_COMMAND="+string(raw),"CK74_MATCH="+id,"CK74_READY="+ready)
  child.Stdout=os.Stdout;child.Stderr=os.Stderr
  if e=child.Start();e!=nil{t.Fatal(e)}
- defer func(){_ = child.Process.Kill();_ = child.Wait()}()
- deadline:=time.Now().Add(90*time.Second)
- for {if _,e=os.Stat(ready);e==nil{break};if time.Now().After(deadline){t.Fatal("child did not commit")};time.Sleep(20*time.Millisecond)}
+ exited:=make(chan error,1)
+ go func(){exited<-child.Wait();close(exited)}()
+ defer func(){_ = child.Process.Kill();<-exited}()
+ deadline:=time.NewTimer(90*time.Second);defer deadline.Stop()
+ poll:=time.NewTicker(20*time.Millisecond);defer poll.Stop()
+ waitReady:for{
+  select{
+  case err:=<-exited:t.Fatalf("crash worker exited before termination: %v",err)
+  case <-deadline.C:t.Fatal("child did not commit before deadline")
+  case <-ctx.Done():t.Fatal(ctx.Err())
+  case <-poll.C:if _,err:=os.Stat(ready);err==nil{break waitReady}else if !os.IsNotExist(err){t.Fatal(err)}
+  }
+ }
  if e=child.Process.Kill();e!=nil{t.Fatal(e)}
- if e=child.Wait();e==nil{t.Fatal("child was not terminated")}
+ if e=<-exited;e==nil{t.Fatal("child was not terminated")} 
  cold,e:=NewClassicSessions(store,h.Rooms,resolve);if e!=nil{t.Fatal(e)}
  if e=cold.EnableBots(policies);e!=nil{t.Fatal(e)};h.Sessions=cold
  w:=bc06Act(t,h,host,id,"move",cmd.ExpectedSequence,cmd.Move,cmd.RequestID)

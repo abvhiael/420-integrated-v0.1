@@ -137,11 +137,23 @@ contract A12AuthorizationHandler420 is ResourceGenesis420Test {
 
 contract ResourceAuthorizationHardening420Test is ResourceGenesis420Test {
     function testA12InvalidRegistryDefaultDeny() public {
-        ResourceAuthorization420 auth=new ResourceAuthorization420(address(0x123456));
-        require(!auth.isProviderAuthorized(DELEGATE,bytes32(uint256(1)),ResourceIds420.ACTION_UPDATE_PROVIDER),"empty registry");
-        require(!auth.isSessionAuthorized(DELEGATE,bytes32(uint256(1)),ResourceIds420.ACTION_SETTLE,1),"empty session registry");
+        // Constructor rejects missing code before any authorization can occur.
+        try new ResourceAuthorization420(address(0x123456)) returns (ResourceAuthorization420) {
+            revert("accepted empty registry");
+        } catch (bytes memory reason) {
+            require(keccak256(reason)==keccak256(abi.encodeWithSelector(ResourceAuthorization420.ZeroAddress.selector)),"wrong empty registry error");
+        }
+        try new ResourceAuthorization420(address(0)) returns (ResourceAuthorization420) {
+            revert("accepted zero registry");
+        } catch (bytes memory reason) {
+            require(keccak256(reason)==keccak256(abi.encodeWithSelector(ResourceAuthorization420.ZeroAddress.selector)),"wrong zero registry error");
+        }
         ResourceAuthorization420 bad=new ResourceAuthorization420(address(new A12MalformedRegistry420()));
-        require(!bad.isNodeAuthorized(DELEGATE,bytes32(uint256(1)),bytes32(uint256(2)),ResourceIds420.ACTION_UPDATE_NODE),"malformed registry");
+        // Malformed ABI responses must never authorize; decoder rejection is also fail-closed.
+        (bool ok,bytes memory result)=address(bad).staticcall(abi.encodeCall(bad.isNodeAuthorized,(DELEGATE,bytes32(uint256(1)),bytes32(uint256(2)),ResourceIds420.ACTION_UPDATE_NODE)));
+        require(!ok || (result.length==32 && abi.decode(result,(uint256))==0),"malformed registry authorized node");
+        (ok,result)=address(bad).staticcall(abi.encodeCall(bad.isSessionAuthorized,(DELEGATE,bytes32(uint256(1)),ResourceIds420.ACTION_SETTLE,uint256(1))));
+        require(!ok || (result.length==32 && abi.decode(result,(uint256))==0),"malformed registry authorized session");
     }
     function testA12CrossContractSequence() public {
         A12AuthorizationHandler420 h=new A12AuthorizationHandler420();h.initialize();

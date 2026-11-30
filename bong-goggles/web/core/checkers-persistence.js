@@ -23,7 +23,9 @@ export function decodePractice(raw){
    if(s.continuation!==null&&(g.quiet!==0||g.history.length!==0))return null;
    game={state:s,quiet:g.quiet,history:[...g.history],reason,offer:null};
   }
-  return {config,sound:x.sound,game};
+  const progress=x.achievementProgress;
+  const achievementProgress=progress&&Number.isInteger(progress.captures)&&progress.captures>=0&&progress.captures<=12&&typeof progress.behind==='boolean'?{captures:progress.captures,behind:progress.behind,ids:[]}:null;
+  return {config,sound:x.sound,game,achievementProgress};
  }catch{return null;}
 }
 export function createPracticeStore(win){

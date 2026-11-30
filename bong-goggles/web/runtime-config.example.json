@@ -26,6 +26,7 @@
     "accountMonetization": false,
     "chessRestricted": false,
     "checkersProduction": false,
+    "checkersRestricted": false,
     "wordSaladProduction": false
   }
 }

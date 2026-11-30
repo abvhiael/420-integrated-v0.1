@@ -24,12 +24,13 @@ try{
  for(const width of [390,768,1366]){
  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<500});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false,difficulty='hard',submitted=[],commands=new Map(),retryCount=0,loseNextAck=true;
+ let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false,difficulty='hard',submitted=[],commands=new Map(),retryCount=0,loseNextAck=true,outage=false;
  const snapshot=()=>({id,roomId,gameId:'checkers',seatCount:2,viewerSeat:0,sequence,status:view.phase==='active'?'active':'finished',turnSeat:view.turn===null?null:['black','red'].indexOf(view.turn),winnerSeat:view.winner===null?null:['black','red'].indexOf(view.winner),privateView:view});
  await page.route('**/social-api/**',async route=>{
  const p=new URL(route.request().url()).pathname,method=route.request().method();
  const send=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
  if(!authorized)return send({},401);
+ if(outage)return send({},503);
  if(p.endsWith('/v1/me'))return send({walletRequired:false,profile:{subject:actor,displayName:'Black player'}});
  if(p.endsWith('/checkers-actions'))return send(env({sequence,actions:view.phase==='finished'?[]:view.turn==='black'?[{type:'move',from:17,to:35},{type:'move-offer-draw',from:17,to:35},{type:'resign'},...(incoming?[{type:'accept-draw'}]:[])]:[{type:'resign'}]}));
  if(p.endsWith('/checkers-players'))return send(env({sequence,players:[{seat:0,kind:'human',name:'Black player'},(bot?{seat:1,kind:'bot',name:'Computer',difficulty}:{seat:1,kind:'human',name:'Red opponent'})]}));
@@ -76,6 +77,12 @@ try{
  await page.locator('[data-ck-piece-square="35"]').waitFor();
  await page.getByText('Red opponent',{exact:true}).waitFor();
  assert.match(await page.locator('[data-ck-color=red]').innerText(),/To move/);
+ outage=true;await page.evaluate(()=>ck.refresh());
+ await page.getByText(/Connection interrupted/).waitFor();
+ assert.equal(await page.locator('[data-ck-piece-square="35"]').count(),1);
+ assert.equal(await page.getByRole('button',{name:'Resign',exact:true}).isDisabled(),true);
+ assert.ok(page.url().endsWith('/games/checkers/play?session='+id));
+ outage=false;await page.getByText('Authenticated match',{exact:true}).waitFor({timeout:20000});
  assert.equal(retryCount,1);assert.equal(sequence,2);assert.equal(history.length,1);assert.deepEqual(submitted,['move-offer-draw']);
  await page.getByText('Move history',{exact:true}).click();
  assert.match(await page.locator('[data-ck-history]').innerText(),/offers draw/);
@@ -84,6 +91,10 @@ try{
  page.once('dialog',d=>d.dismiss());await page.getByRole('button',{name:'Resign',exact:true}).click();assert.notEqual(submitted.at(-1),'resign');assert.equal(view.phase,'active');
  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Resign',exact:true}).click();
  await page.getByRole('button',{name:'Request rematch'}).waitFor();
+ outage=true;await page.evaluate(()=>ck.refresh());await page.getByText(/Connection interrupted/).waitFor();
+ assert.match(await page.locator('[data-ck-controls]').innerText(),/red wins/);
+ assert.equal(await page.getByRole('button',{name:'Request rematch'}).isDisabled(),true);
+ outage=false;await page.getByText('Authenticated match',{exact:true}).waitFor({timeout:20000});
  await page.screenshot({path:'checkers-players-'+width+'.png',fullPage:true});
  authorized=false;await page.evaluate(()=>ck.refresh());
  await page.getByText('Sign in with 420ID to view this match.').waitFor({timeout:15000});

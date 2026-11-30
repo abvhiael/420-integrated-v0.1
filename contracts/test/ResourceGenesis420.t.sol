@@ -39,7 +39,8 @@ contract ResourceGenesis420Test {
     function activateRelay(Env memory e) internal returns(bytes32 providerId,bytes32 nodeId,bytes32 offerId){(providerId,nodeId)=registerRelayNode(e);offerId=e.offers.canonicalOfferId(nodeId,2,1000,keccak256("terms"),uint64(block.timestamp+1000));vm.prank(ALICE);e.nodes.setState(nodeId,ResourceNodeRegistry420.State.ACTIVE);vm.prank(ALICE);e.offers.publishOffer(offerId,nodeId,2,1000,keccak256("terms"),uint64(block.timestamp+1000));}
     function _ack(Env memory e, bytes32 id, uint128 units) internal {
         bytes32 usage=keccak256("accepted usage");
-        vm.prank(ALICE); e.receipts.submitReceipt(e.receipts.canonicalReceiptId(id,units,usage),id,units,usage);
+        bytes32 receiptId=e.receipts.canonicalReceiptId(id,units,usage);
+        vm.prank(ALICE); e.receipts.submitReceipt(receiptId,id,units,usage);
         vm.prank(BOB); e.sessions.acknowledgeUsage(id,units,usage);
     }
     function testProviderNeedsStakeAndDefaultDeny() public {Env memory e=setup();bytes32 p=e.providers.canonicalProviderId(ALICE,1);vm.prank(BOB);(bool bad,)=address(e.providers).call(abi.encodeWithSelector(e.providers.registerProvider.selector,p,ALICE,bytes32(0),bytes32(0)));require(!bad,"third party register");vm.prank(ALICE);e.providers.registerProvider(p,ALICE,bytes32(0),bytes32(0));vm.prank(ALICE);(bool active,)=address(e.providers).call(abi.encodeWithSelector(e.providers.setState.selector,p,ResourceProviderRegistry420.State.ACTIVE));require(!active,"stake bypass");}

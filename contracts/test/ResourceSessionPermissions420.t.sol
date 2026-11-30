@@ -53,7 +53,7 @@ contract ResourceSessionPermissions420Test is ResourceSmartAccountOwnership420Te
         require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(4)))),"missing signer scope");
         caps.createGrant(keccak256("signer settlement"),sessionKey,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(id),4,0,0,0,0);
         require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(6)))),"amount exceeded");
-        require(_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(5)))),"scoped settlement");
+        require(_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(4)))),"scoped settlement");
     }
     function testA92CrossNodeScopeCannotBeSubstituted() public {
         (bytes32 secondNode,)=_publish(ResourceIds420.SERVICE_STORE);

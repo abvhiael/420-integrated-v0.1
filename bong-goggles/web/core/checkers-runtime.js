@@ -16,7 +16,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   if(!host||!host.isConnected||!active()||!isSubjectID(id()))return;
   const state=c.state,s=state.session;
   const status=host.querySelector('[data-ck-match-status]');
-  status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — recovering your existing match. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
+  status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — '+(win.navigator.onLine===false?'Offline':state.failure==='503'?'Service temporarily unavailable':state.failure==='timeout'?'Request timed out; reconciling':'recovering your existing match')+'. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
   const find=k=>host.querySelector('[data-ck-'+k+']');
   const panels=find('live-players'),table=find('live-board'),controls=find('controls'),history=find('history');
   controls.replaceChildren();history.replaceChildren();
@@ -47,7 +47,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  function schedule(ms){win.clearTimeout(timer);if(!disposed&&enabled&&isSubjectID(id())&&!doc.hidden)timer=win.setTimeout(refresh,ms);}
  async function refresh(){
   if(disposed||!enabled||!isSubjectID(id())||doc.hidden||polling)return;
-  const match=id();polling=true;win.clearTimeout(timer);
+  const match=id();if(win.navigator.onLine===false){c.recover(match,Error('offline'));schedule(12000);return;}polling=true;win.clearTimeout(timer);
   try{await c.refresh(match);}finally{
    polling=false;
    if(disposed)return;
@@ -79,6 +79,6 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   container.replaceChildren(host);paint();return true;
  }
  schedule(6000);
- win.addEventListener('online',refresh);doc.addEventListener('visibilitychange',refresh);
- return {bind,refresh,invalidate,destroy(){disposed=true;practice.destroy();clear();c.reset();win.clearTimeout(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
+ win.addEventListener('offline',refresh);win.addEventListener('online',refresh);doc.addEventListener('visibilitychange',refresh);
+ return {bind,refresh,invalidate,destroy(){disposed=true;practice.destroy();clear();c.reset();win.clearTimeout(timer);win.removeEventListener('offline',refresh);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
 }

@@ -1,0 +1,36 @@
+name: CK-9 Comprehensive Checkers Qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ck-9-checkers-qualification.yml'
+      - 'bong-goggles/web/test/checkers-ck9.test.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  complete-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Complete seeded games and achievements
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ck9
+          git rev-parse HEAD > /tmp/ck9/source.txt
+          node --test bong-goggles/web/test/checkers-ck9.test.js | tee /tmp/ck9/complete-games.tap
+      - name: Evidence integrity
+        if: always()
+        run: cd /tmp/ck9 && sha256sum source.txt complete-games.tap > SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ck9-complete-games
+          path: /tmp/ck9/
+          if-no-files-found: error

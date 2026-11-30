@@ -121,7 +121,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
  chess:=isClassicChess(adapter)
  salad:=rec.GameID=="scrabble"
- if rec.Deadline==nil&&!chess&&!salad||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
+ if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e}
   return false,tx.Commit()
  }
@@ -133,8 +133,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   // Never commit a move after the authoritative turn deadline, even if
   // it expired while the search or journal verification was in progress.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
-  if rec.Deadline==nil{return false,ErrUnavailable}
-  if !now.Before(*rec.Deadline){if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};return false,tx.Commit()}
+  if rec.Deadline!=nil&&!now.Before(*rec.Deadline){if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};return false,tx.Commit()}
  }
  var next json.RawMessage
  var turn int
@@ -164,7 +163,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   if nextController!="human"&&nextController!="bot"{return false,ErrUnavailable}
   rec.TurnSeat=&turn;nextSeat=turn
   if salad{frame,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=wordSaladDeadline(frame.Variant,now);deadline=rec.Deadline
-  }else if !chess{due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
+  }else if !chess&&(game!="checkers"||rec.Deadline!=nil){due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
   }else if rec.Deadline!=nil{
    frame,err:=adapter.decode(next);if err!=nil{return false,err}
    data,err:=chessDecode(frame);if err!=nil{return false,err}
@@ -198,7 +197,7 @@ func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
   "JOIN bg_account_social.classic_room_seats seat ON seat.room_id=sess.room_id "+
   "AND seat.seat_index=sess.turn_seat JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id "+
   "WHERE sess.status='active' AND room.status='in_game' AND seat.controller='bot' "+
-  "AND (sess.game_id<>'checkers' OR sess.turn_deadline>clock_timestamp()) "+
+  "AND (sess.game_id<>'checkers' OR sess.turn_deadline IS NULL OR sess.turn_deadline>clock_timestamp()) "+
   "ORDER BY sess.updated_at,sess.id LIMIT 8")
  if e!=nil{return 0,e}
  type scheduled struct{id string; sequence int64}

@@ -121,8 +121,25 @@ func TestCK74MixedPersistentMemory(t *testing.T){
       // Store counters only after joining through synchronized updates.
       muCK74.Lock();bots[game]++;muCK74.Unlock()
      }else{
-      policy:=policies[game].Easy
-      move,e:=a.ChooseMoveBounded(rec.State,0,"easy",policy,1000,time.Now().Add(50*time.Millisecond));if e!=nil{t.Fatal("legal human decision",e)}
+      // The human driver selects a real legal action, not a timed AI
+      // search. Production computer turns still use RunBotTurn and its
+      // unchanged difficulty-specific cost and wall-clock limits.
+      options,e:=a.LegalActions(rec.State,0);if e!=nil{t.Fatal("legal human actions",e)}
+      var move json.RawMessage
+      for _,option:=range options{
+       var action struct{Type string}
+       if e=json.Unmarshal(option,&action);e!=nil{t.Fatal("invalid legal action",e)}
+       switch game{
+       case "chess","checkers":
+        if action.Type=="move"{move=option}
+       case "cribbage":
+        if action.Type=="discard"||action.Type=="cut"||action.Type=="play"||action.Type=="go"{move=option}
+       case "scrabble":
+        if action.Type=="place"{move=option}else if move==nil&&(action.Type=="exchange"||action.Type=="pass"){move=option}
+       }
+       if move!=nil&&(game!="scrabble"||action.Type=="place"){break}
+      }
+      if move==nil{t.Fatal("no legal gameplay action",game)}
       rid:=bc06ActionID(t)
       reply:=bc06Act(t,h,host,id,"move",rec.Sequence+1,move,rid)
       if reply.Code!=200{t.Fatal("human command",reply.Code,reply.Body.String())}

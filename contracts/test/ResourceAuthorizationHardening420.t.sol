@@ -43,7 +43,7 @@ contract A12AuthorizationHandler420 is ResourceGenesis420Test {
         e.caps.registerProtocolComponent(OTHER_COMPONENT,address(this));
         capGrant=keccak256("A12 metered");
         e.caps.createGrant(capGrant,DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_UPDATE_PROVIDER,e.auth.scopeProvider(provider),7,19,1000000000,0,0);
-        position=e.providers.collateral().positionId(provider);
+        position=ResourceProviderCollateral420(address(e.providers.collateral())).positionId(provider);
         initialVault=address(ResourceProviderCollateral420(address(e.providers.collateral())).vault()).balance;
         initialExposure=ResourceProviderCollateral420(address(e.providers.collateral())).outstandingExposure(position);
         assertState();

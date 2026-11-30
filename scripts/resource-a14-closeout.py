@@ -86,10 +86,11 @@ sources=[
 ]
 commitments={}
 for source in sources:
-    data=cmd("git","show",FINAL+":"+source)
+    revision=A13 if source=="docs/audit/RESOURCE-A13-integrated-qualification.md" else FINAL
+    data=cmd("git","show",revision+":"+source)
     target=ROOT/"inputs"/source
     target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(data)
-    commitments[source]={"gitBlob":git("rev-parse",FINAL+":"+source),"sha256":digest(target)}
+    commitments[source]={"revision":revision,"gitBlob":git("rev-parse",revision+":"+source),"sha256":digest(target)}
 matrix=json.loads((ROOT/"inputs"/sources[0]).read_text())
 gov=[{"contract":c,"operation":o["operation"],"principal":o["principal"],"governanceEmergency":o["governanceEmergency"],"scope":o["scope"]} for c,ops in matrix["contracts"].items() for o in ops]
 write(ROOT/"governance-emergency-matrix.json",gov)

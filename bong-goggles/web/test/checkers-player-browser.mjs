@@ -24,7 +24,7 @@ try{
  for(const width of [390,768,1366]){
  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<500});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false,difficulty='hard',submitted=[];
+ let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===62?'R':'')},sequence=1,history=[],reason='',online=true,authorized=true,bot=false,rematches=0,incoming=false,difficulty='hard',submitted=[],commands=new Map(),retryCount=0,loseNextAck=true;
  const snapshot=()=>({id,roomId,gameId:'checkers',seatCount:2,viewerSeat:0,sequence,status:view.phase==='active'?'active':'finished',turnSeat:view.turn===null?null:['black','red'].indexOf(view.turn),winnerSeat:view.winner===null?null:['black','red'].indexOf(view.winner),privateView:view});
  await page.route('**/social-api/**',async route=>{
  const p=new URL(route.request().url()).pathname,method=route.request().method();
@@ -40,12 +40,28 @@ try{
  return send(env({playable:false,room:{id:roomId,host:actor,gameId:'checkers',seatCount:2,visibility:'private',status:'ready',revision:2,seats:[{index:0,controller:'human',subject:actor,team:0},{index:1,controller:'bot',difficulty:'hard',team:1}],invites:[]}}),201);
  }
  if(p.endsWith('/action')&&method==='POST'){
- const body=route.request().postDataJSON();assert.equal(body.expectedSequence,sequence+1);
- const m=body.move;submitted.push(m.type);sequence++;history.push({sequence,seat:0,...m});
+ const body=route.request().postDataJSON();
+ assert.match(body.requestId,/^[0-9a-f-]{36}$/);
+ const prior=commands.get(body.requestId);
+ if(prior){
+  assert.deepEqual(body,prior.body,'Retries must preserve the entire command');
+  retryCount++;
+  return send(env({session:snapshot(),acknowledgement:{requestId:body.requestId,sequence:prior.sequence}}));
+ }
+ assert.equal(body.expectedSequence,sequence+1);
+ assert.ok(['move','resign'].includes(body.action));
+ if(body.action==='resign')assert.equal('move' in body,false);
+ const m=body.action==='resign'?{type:'resign'}:body.move;
+ assert.ok(m);if(body.action==='move')assert.notEqual(m.type,'resign');
+ submitted.push(m.type);sequence++;history.push({sequence,seat:0,...m});
+ commands.set(body.requestId,{body,sequence});
  if(m.type==='resign'){view={...view,revision:view.revision+1,phase:'finished',turn:null,winner:'red'};reason='resignation';}
  else if(m.type==='accept-draw'){assert.ok(incoming);view={...view,revision:view.revision+1,phase:'finished',turn:null,winner:null};reason='agreement';}
  else{assert.ok(['move','move-offer-draw'].includes(m.type));incoming=false;view={...view,revision:view.revision+1,turn:'red',board:view.board.map((p,i)=>i===17||i===26?'':i===35?'b':p)};}
- return send(env({session:snapshot()}));
+ // Simulate a committed mutation whose response is lost. The next POST
+ // must replay the same command without applying it a second time.
+ if(loseNextAck){loseNextAck=false;return send({},503);}
+ return send(env({session:snapshot(),acknowledgement:{requestId:body.requestId,sequence:body.expectedSequence}}));
  }
  if(p.endsWith('/'+id))return send(env({session:snapshot()}));
  return send({},404);
@@ -60,6 +76,7 @@ try{
  await page.locator('[data-ck-piece-square="35"]').waitFor();
  await page.getByText('Red opponent',{exact:true}).waitFor();
  assert.match(await page.locator('[data-ck-color=red]').innerText(),/To move/);
+ assert.equal(retryCount,1);assert.equal(sequence,2);assert.equal(history.length,1);assert.deepEqual(submitted,['move-offer-draw']);
  await page.getByText('Move history',{exact:true}).click();
  assert.match(await page.locator('[data-ck-history]').innerText(),/offers draw/);
  online=false;await page.evaluate(()=>ck.refresh());
@@ -72,7 +89,7 @@ try{
  await page.getByText('Sign in with 420ID to view this match.').waitFor({timeout:15000});
  assert.equal(await page.locator('[data-ck-color]').count(),0);
  // Fresh authenticated fixture: opponent offers draw, viewer can accept or decline by playing.
- authorized=true;bot=true;incoming=true;sequence=2;reason='';history=[{sequence:2,seat:1,type:'move-offer-draw',from:44,to:37}];
+ authorized=true;bot=true;incoming=true;commands.clear();sequence=2;reason='';history=[{sequence:2,seat:1,type:'move-offer-draw',from:44,to:37}];
  view={...checkersPreviewState(),revision:1,board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===37?'R':'')};
  await page.reload();await page.evaluate(async()=>{const m=await import('/core/checkers-runtime.js');window.ck=m.createCheckersRuntime({enabled:true});ck.bind(document.querySelector('main'));ck.refresh();});
  await page.getByRole('button',{name:'Accept draw'}).waitFor();assert.match(await page.locator('[data-ck-color=red]').innerText(),/Computer.*Hard/s);
@@ -87,7 +104,7 @@ try{
  assert.equal(await page.getByRole('button',{name:'Accept draw'}).count(),0);
  assert.equal(view.phase,'active');assert.equal(view.turn,'red');
  // Separate incoming offer: acceptance, not rejection, terminates the match.
- incoming=true;sequence=2;reason='';history=[{sequence:2,seat:1,type:'move-offer-draw',from:44,to:37}];
+ incoming=true;commands.clear();sequence=2;reason='';history=[{sequence:2,seat:1,type:'move-offer-draw',from:44,to:37}];
  view={...checkersPreviewState(),revision:1,board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===37?'R':'')};
  await page.reload();await page.evaluate(async()=>{const m=await import('/core/checkers-runtime.js');window.ck=m.createCheckersRuntime({enabled:true});ck.bind(document.querySelector('main'));ck.refresh();});
  await page.getByRole('button',{name:'Accept draw'}).click();await page.getByRole('button',{name:'Request rematch'}).waitFor();

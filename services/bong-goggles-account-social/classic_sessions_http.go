@@ -136,7 +136,11 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if strictJSON(r,&req)!=nil{deny(w,400);return}
   state,e:=h.Sessions.Act(ctx,viewer,id,req)
   if e!=nil{classicRoomError(w,e);return}
-  writeJSON(w,200,map[string]any{"session":state,"onChain":false,"wager":false,"rewards":false});return
+  // Act only succeeds after an atomic command commit or a verified exact retry.
+  // The acknowledged sequence is the command sequence, not the potentially newer snapshot.
+  response:=map[string]any{"session":state,"onChain":false,"wager":false,"rewards":false}
+  if state.GameID=="checkers"{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
+  writeJSON(w,200,response);return
  }
  if len(parts)==2&&parts[1]=="events"&&r.Method=="GET"{
   after,e:=sessionAfter(r)

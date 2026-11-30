@@ -9,7 +9,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
  bindLabyrinthRoomStart(root,classicRoomsController,{history,onRouteChange,onRefresh,isCurrentRoom});
  const create=root.querySelector('[data-classic-room-create]');
  if(create){
-  const fixedGame=roomGameId==='labyrinth-cribbage'?'labyrinth-cribbage':null;
+  const fixedGame=['labyrinth-cribbage','checkers'].includes(roomGameId)?roomGameId:null;
   const syncSeats=()=>{
    const game=fixedGame??create.elements.namedItem('gameId')?.value,range=ROOM_LIMITS[game];
    const select=create.elements.namedItem('seatCount');

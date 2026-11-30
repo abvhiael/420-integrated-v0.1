@@ -123,7 +123,7 @@ def main():
         historical.run(["git","worktree","add","--detach",str(work),previous.BASE])
         try:
             before=compile_at(work,temp/"before-stage",paths,out/"before")
-            after=compile_at(ROOT,temp/"after-stage",paths,out/"after")
+            after=compile_at(ROOT,temp/"after-stage",{**paths, "ResourcePaymentSettlement420":Path("src/resource/ResourcePaymentSettlement420.sol")},out/"after")
         finally:
             historical.run(["git","worktree","remove","--force",str(work)])
     rows=[]
@@ -142,6 +142,8 @@ def main():
             assert not removed,(name,"external dependency ABI removal")
             if name=="SmartAccount420":
                 assert added==[previous.abi_function("activeSessionSigner","view",[],[("signer","address")])],(name,added)
+            elif name=="AssetVault420":
+                assert added==[previous.abi_function("RESOURCE_SESSION_PAYMENT_TYPE","view",[],[("","bytes32")])],(name,added)
             else:
                 assert not added,(name,"external dependency ABI addition",added)
             assert oldlayout==newlayout,(name,"external dependency storage change")
@@ -156,6 +158,10 @@ def main():
             "creationBefore":old["creationBytecode"],"creationAfter":new["creationBytecode"],
             "runtimeBefore":old["runtimeBytecodeTemplate"],"runtimeAfter":new["runtimeBytecodeTemplate"],
         })
+    payment=after["ResourcePaymentSettlement420"]
+    assert [p["type"] for p in payment["constructor"]["inputs"]]==["address","address","uint64"]
+    assert {"reserve(bytes32)","reserveFor(bytes32,address)","discharge(bytes32)","releaseCollateral(bytes32)","dischargeEvidence(bytes32)","isFunded(bytes32)"}.issubset(payment["functionSelectors"])
+    rows.append({"contract":"ResourcePaymentSettlement420","newContract":True,"constructorAfter":payment["constructor"],"functionSelectors":payment["functionSelectors"],"storageLayout":payment["normalizedStorageLayout"],"creationAfter":payment["creationBytecode"],"runtimeAfter":payment["runtimeBytecodeTemplate"]})
     # Compare the retained historical after-artifacts with the successor baseline
     # semantically, not by compiler AST IDs or compilation-unit metadata.
     history=[]

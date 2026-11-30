@@ -1,0 +1,245 @@
+{
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399972217/zip",
+      "created_at": "2026-11-30T16:32:22Z",
+      "digest": "sha256:5096d2a7141cb84270cb83f3ff6dd25e17d84f6b9bfc4cecd9b08b52072df408",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399972217,
+      "name": "a13-account-invariants-ci",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTk3MjIxNw==",
+      "size_in_bytes": 588,
+      "updated_at": "2026-11-30T16:32:22Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399972217",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399787072/zip",
+      "created_at": "2026-11-30T16:30:16Z",
+      "digest": "sha256:f7993506535fff25813505c3d7b5937babaa3c8c919e1bd3593681c4a755d8d6",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399787072,
+      "name": "a13-registry-ci",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTc4NzA3Mg==",
+      "size_in_bytes": 554,
+      "updated_at": "2026-11-30T16:30:16Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399787072",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399752248/zip",
+      "created_at": "2026-11-30T16:36:07Z",
+      "digest": "sha256:c0402f5019a415a651601000aa523c610ff032e3b1ce7d9f9d9dfda464e46d7c",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399752248,
+      "name": "a13-account-invariants-hardening",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTc1MjI0OA==",
+      "size_in_bytes": 590,
+      "updated_at": "2026-11-30T16:36:07Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399752248",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399677077/zip",
+      "created_at": "2026-11-30T16:30:21Z",
+      "digest": "sha256:599bd67f7be98f5de28eb19221dbb2c28f9578f384f93a66cbb26e6cb23d0a4b",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399677077,
+      "name": "a13-registry-hardening",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTY3NzA3Nw==",
+      "size_in_bytes": 554,
+      "updated_at": "2026-11-30T16:30:21Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399677077",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399132288/zip",
+      "created_at": "2026-11-30T16:32:43Z",
+      "digest": "sha256:77a0290e252f88edb9fb5a28e53e398d759cc3bd7d661791aee4ed4a12b49f3d",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399132288,
+      "name": "a13-compiler-evidence",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTEzMjI4OA==",
+      "size_in_bytes": 593278,
+      "updated_at": "2026-11-30T16:32:43Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399132288",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399132081/zip",
+      "created_at": "2026-11-30T16:31:02Z",
+      "digest": "sha256:c69e1951e2463f2ffc03466dd469e56c9d0deab4e2f134f0068b30b58524bd91",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399132081,
+      "name": "a13-governance-hardening",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTEzMjA4MQ==",
+      "size_in_bytes": 1183,
+      "updated_at": "2026-11-30T16:31:02Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399132081",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399122023/zip",
+      "created_at": "2026-11-30T16:31:02Z",
+      "digest": "sha256:e721f43179515844f7cf013e0637124fabcefce5361eb2ed2aa7b4bfcf5c8d4c",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15399122023,
+      "name": "a13-indexer-evidence",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5OTEyMjAyMw==",
+      "size_in_bytes": 14284,
+      "updated_at": "2026-11-30T16:31:02Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15399122023",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398548454/zip",
+      "created_at": "2026-11-30T16:31:28Z",
+      "digest": "sha256:ae202472a7d6a4e6bc57f3c2f12ed0cf1311e2d6b00ad9d6ff7506627d8a70de",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15398548454,
+      "name": "a13-governance-ci",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5ODU0ODQ1NA==",
+      "size_in_bytes": 1187,
+      "updated_at": "2026-11-30T16:31:28Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398548454",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398434536/zip",
+      "created_at": "2026-11-30T16:30:48Z",
+      "digest": "sha256:a0cca1b3e03e364a0e4508e666fd8d9047a8610318105bf394bed3683ce67a9e",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15398434536,
+      "name": "a13-accounts-ci",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5ODQzNDUzNg==",
+      "size_in_bytes": 1544,
+      "updated_at": "2026-11-30T16:30:48Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398434536",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398233459/zip",
+      "created_at": "2026-11-30T16:31:48Z",
+      "digest": "sha256:f921a3d90a57b57cdb338def05fef4500d8c8917ec4c8fe157fc237d70261830",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15398233459,
+      "name": "a13-resource-accounts-ci",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5ODIzMzQ1OQ==",
+      "size_in_bytes": 1239,
+      "updated_at": "2026-11-30T16:31:48Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398233459",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398078727/zip",
+      "created_at": "2026-11-30T16:31:44Z",
+      "digest": "sha256:0e105210ee66903b23d14361ad1570c3d56596552041d4f44ab70034cebb3e65",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15398078727,
+      "name": "a13-accounts-hardening",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5ODA3ODcyNw==",
+      "size_in_bytes": 1537,
+      "updated_at": "2026-11-30T16:31:44Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15398078727",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15397379769/zip",
+      "created_at": "2026-11-30T16:31:01Z",
+      "digest": "sha256:132ecdefe4ec5ea09908c1ccd451a25c87ceb9fe3cd7f607ee7d8f8c7ac3707c",
+      "expired": false,
+      "expires_at": "2026-12-07T16:29:38Z",
+      "id": 15397379769,
+      "name": "a13-resource-accounts-hardening",
+      "node_id": "MDg6QXJ0aWZhY3QxNTM5NzM3OTc2OQ==",
+      "size_in_bytes": 1237,
+      "updated_at": "2026-11-30T16:31:01Z",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15397379769",
+      "workflow_run": {
+        "head_branch": "audit/resource-a13-integrated-qualification",
+        "head_repository_id": 1345598861,
+        "head_sha": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+        "id": 46462505520,
+        "repository_id": 1345598861
+      }
+    }
+  ],
+  "total_count": 12
+}

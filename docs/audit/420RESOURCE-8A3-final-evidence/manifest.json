@@ -1,0 +1,218 @@
+{
+  "a12Candidate": "97ab6d02633b719ffa716b7c465112e645887180",
+  "a13WorkflowHead": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+  "closeoutBase": "a3047ff20d04d9969815b8510260d4860bf97355",
+  "externalDependencies": {
+    "TokenV3": "INHERITED_GENESIS_V4_DEPENDENCY_NOT_RESOURCE_DEFECT",
+    "collateralPolicy": "GOV-PRE-RESOURCE-COLLATERAL; admission disabled",
+    "liveDeployment": "RESOURCE-AUDIT-9; no live qualification",
+    "sessionDischarge": "RESOURCE-AUDIT-8A5"
+  },
+  "gates": {
+    "Accounting invariants": "passed",
+    "Authorization invariants": "passed",
+    "CapabilityRegistry regression": "passed",
+    "Collateral policy": "passed",
+    "Compiler artifact reconciliation": "passed",
+    "Deployment binding": "passed",
+    "Forbidden primitive scan": "passed",
+    "General Indexer regression": "passed",
+    "New authorization suite": "passed",
+    "PostgreSQL integration": "passed",
+    "Provider collateral custody": "passed",
+    "Resource contract compilation": "passed",
+    "Resource lifecycle regression": "passed",
+    "SDK regression": "passed",
+    "Slither": "passed",
+    "Smart Account regression": "passed",
+    "Solidity formatting": "passed",
+    "Storage protocol regression": "passed"
+  },
+  "implementation": "a4f304527491785f2ed136930236ac3bc0a287c3",
+  "inputCommitments": {
+    "contracts/config/resource/resource-8a2-collateral-policy.json": {
+      "gitBlob": "8a9a5372dfb31e719d78bddd2bd220fec15f5b86",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "feda8303571636638e3cd9477ed2456cf73fbc20c4e955d217d857c6813d00d2"
+    },
+    "contracts/config/resource/resource-8a2-genesis-authority-reconciliation.json": {
+      "gitBlob": "6eeb5fd37e41f0be8395c3e4f9bde889ddd6b5ed",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "ebaad50c16529c7815dfb0daaa10c07f570c86c936b3b9b5ac3c80a483661166"
+    },
+    "contracts/config/resource/resource-8a3-authorization-matrix.json": {
+      "gitBlob": "c6c6f375ee883b3c3a3acf418edf8273f7d6c33d",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "3714f9a30fd16dd16e9d8af65afc35ccff33d7478e4248288dff62a0b907d5fe"
+    },
+    "contracts/config/resource/resource-audit-8-deployment-package.json": {
+      "gitBlob": "525b91b4290c45a4f89c9afac57d301c24f84532",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "a015f7ae57869acc7d6d3ad0fe5fcf30f8f42c84b2c2478b399ad7f4570c3958"
+    },
+    "contracts/foundry.toml": {
+      "gitBlob": "9fa5356e6595a751033cbacd83eef541d3c7d4ff",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "7998cf0663907daced5812fbef76484e4d2dc1ca7df24c847f6c2ea3119d7d04"
+    },
+    "contracts/src/resource/ResourceAuthorization420.sol": {
+      "gitBlob": "1d44c48a999233c735b1a6e2fa572b979d9d0a00",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "a8725c42f3d8cd6be9294032c8b48b074080ff14b5135f57b00f228b28322c8e"
+    },
+    "contracts/src/resource/ResourceNodeRegistry420.sol": {
+      "gitBlob": "e2c838597bd05c944ee358edd65d84fdda02b788",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "818e61903baaab70ff52f5bd6207da09a688da427dbd884fc6e174b414041852"
+    },
+    "contracts/src/resource/ResourceOfferRegistry420.sol": {
+      "gitBlob": "db2e499874d97d3c945e4c6cdbbed4f5d0fe9d60",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "c8a0449389424087850b1cd75a561640d3b6f5403723cc5bcf6d2024b091b718"
+    },
+    "contracts/src/resource/ResourceProviderRegistry420.sol": {
+      "gitBlob": "abe2cc37c186c328e346b6febefe6415a6998345",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "f0842c74a03ceee9e6b6c70fb3617b02390bab7247a5f87b61f38b4d65f4ba95"
+    },
+    "contracts/src/resource/ResourceSessionRegistry420.sol": {
+      "gitBlob": "f20431ba0a35b20713a5e151bb44eeea6794d88b",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "4d9ec1cbdf351407e732d0b55f79773cfd5f32978bdcd2e7ba4dbd3dd47b6933"
+    },
+    "contracts/src/system/CapabilityRegistry420.sol": {
+      "gitBlob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "eec70c83ff91b2c7a5fd3fc10728db06d402642be0f8e0c48c4530ac96e7b7ef"
+    },
+    "contracts/test/ResourceAccountLifecycle420.t.sol": {
+      "gitBlob": "13f9a37b06c5b8231625609ead11dd9a300e3c2d",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "03c2d5046cfe3eed452600352362ea0e360ba03e5a44c4e8be8e8ee31ae3149d"
+    },
+    "contracts/test/ResourceEmergencyBehaviour420.t.sol": {
+      "gitBlob": "6291391d9cd211eb3bcbb242f578cdeda7cdcfc1",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "575ed37291ec9ad3f151bef906eb5e981c9d446f1ceafd20406a5b8866c3a881"
+    },
+    "contracts/test/ResourceGovernanceAdministration420.t.sol": {
+      "gitBlob": "e9a99f6bc11402b66ab5a82878c9bb582ce48ed5",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "4af5f73ca29bf00720b8bb95a424226783045622bcf846b0b3cd42ec30c93494"
+    },
+    "contracts/test/ResourceGovernanceNegative420.t.sol": {
+      "gitBlob": "85dea3d5832139c8432b2d007d0271cecd1640fb",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "3774c392586c16be392bcd06fbe093e2b9cf171390fa3819de60057116c9ad3f"
+    },
+    "contracts/test/ResourceSessionPermissions420.t.sol": {
+      "gitBlob": "37a12922913100c320388bacd23d3068a0ea5fa2",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "b3472886e0b692d3993cf04f48186c4257e30328803b6268e1d732fb64b64517"
+    },
+    "contracts/test/ResourceSmartAccountOwnership420.t.sol": {
+      "gitBlob": "ed1609d4d9567d9b2672b18374647ae83bf3b6dc",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "55db992fca7d44d3d3f6027a9f8675782d6fc4b7931f36a357e0b040d8dad55e"
+    },
+    "docs/audit/420RESOURCE-8A3-A11.4-deployment.md": {
+      "gitBlob": "6f270cd51f7381a6ebe7dbc79a00a76f79f5f136",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "ac43c342fccb0bee2fffe65c21ee95aef08952b8933c26185d89211f243e22c3"
+    },
+    "docs/audit/420RESOURCE-8A3-A12-authorization.md": {
+      "gitBlob": "343b6184edc5f3a655cc4447bd020b831890dda8",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "1b15935279f10b57d9ef21df8ff121b654dd62375d0e48eb04c681bb95fbafe5"
+    },
+    "docs/audit/420RESOURCE-8A3-A3-identifiers.md": {
+      "gitBlob": "0dbf2489ed75f8ce4ec2332ace9c3dc0518d8b75",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "aa2417b22fc9dfd0874571f738a5dd8a3e307c600a24d27b6b3391bc21f61ee6"
+    },
+    "docs/audit/420RESOURCE-8A3-A4.1-provider-registration.md": {
+      "gitBlob": "3c020bcc4b92878dcc57ccca15fd72d41fd754b3",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "8589a577e6feec7caa2a560f09334efd9629694d419a37bad34d13939f816a53"
+    },
+    "docs/audit/420RESOURCE-8A3-A5.1-node-identity.md": {
+      "gitBlob": "22540c1ba24204abe89c9e929d14e2d7fb821ed4",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "c1cc290e88c13aa32c1d4ce75e2f2b7b4818144c8f73ddca2394bc29a526c2d3"
+    },
+    "docs/audit/420RESOURCE-8A3-A7.1-canonical-session.md": {
+      "gitBlob": "145b3c8c2f1db44ce1b6d6e76a9f66f969d429cd",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "3fefc36026508e2ca26515027154435cc65dd9128db9d8aaf4036670e02a127f"
+    },
+    "docs/audit/420RESOURCE-8A3-A7.2-session-migration.md": {
+      "gitBlob": "8c9eb35e510a088321b7a2b8d1f12bc7f45c3ec3",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "6ac767ce758073eb8a2cfda7f72e82ff93bc10d6e3d373a83503325d369f5492"
+    },
+    "docs/audit/420RESOURCE-8A3-A7.3-session-lifecycle.md": {
+      "gitBlob": "28899b8515f48f15cb2e2cb5a264fb1e08aeb324",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "24016b6a70d196730ece34f63e995a06c3a8f2ab139a2a7e043ec4fc15ca9889"
+    },
+    "docs/audit/420RESOURCE-8A3-A7.4-receipt-authority.md": {
+      "gitBlob": "b7118987082c45b6eb00277170cc2ba424fe4f41",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "6d107f557ce64c49fdb686f0eee65f1435af0d0029ac65908f9e0ca30a49acab"
+    },
+    "docs/audit/420RESOURCE-8A3-A7.5-economic-boundaries.md": {
+      "gitBlob": "2397cc10d3cfd4bec94db11f207ad3e76dae91ba",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "b2277455928e000d7c4c65779749ccd298234536df987765a0db07560fab8c8a"
+    },
+    "docs/audit/RESOURCE-A13-integrated-qualification.md": {
+      "gitBlob": "92bd37ca872a43c5cf225f496151672daa3d5057",
+      "revision": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f",
+      "sha256": "b40271a4311025b2235599e9540b871233b26c1a3625582f58bd9b08a0f0c7f7"
+    },
+    "sdk/storage420/testdata/a112-generated.json": {
+      "gitBlob": "5698b6c9414ee930bb95d33f7e6ba72a97404c56",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "05b7a8684f0c0e2449760afdfc7a7f3b9341fd8535e554fe87bb01cac7ed90ce"
+    },
+    "sdk/storage420/testdata/resource_identifier_vectors.json": {
+      "gitBlob": "be37c5d7d8b275374e5257fbd365deb056055270",
+      "revision": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "sha256": "abdc1586d7964ffbf542ffeeb400e379a68a271ac7d55ac9fc7c3974895e7ca9"
+    }
+  },
+  "qualificationRuns": [
+    {
+      "conclusion": "success",
+      "jobs": 2,
+      "run": 46364121074,
+      "testedImplementation": "97ab6d02633b719ffa716b7c465112e645887180",
+      "workflowHead": "97ab6d02633b719ffa716b7c465112e645887180"
+    },
+    {
+      "conclusion": "success",
+      "jobs": 5,
+      "run": 46364121084,
+      "testedImplementation": "97ab6d02633b719ffa716b7c465112e645887180",
+      "workflowHead": "97ab6d02633b719ffa716b7c465112e645887180"
+    },
+    {
+      "conclusion": "success",
+      "jobs": 12,
+      "run": 46462505520,
+      "testedImplementation": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "workflowHead": "eec84353ab5ecb8bb25ed6a7d0915d3d708b671f"
+    }
+  ],
+  "schema": "resource-8a3-final-evidence-v1",
+  "thresholds": {
+    "combinedCallsPerInvariant": 2097152,
+    "hardeningDepth": 384,
+    "hardeningFuzz": 100000,
+    "hardeningSequences": 4096,
+    "securityTimeoutMinutes": 60,
+    "standardDepth": 256,
+    "standardFuzz": 50000,
+    "standardSequences": 2048
+  }
+}

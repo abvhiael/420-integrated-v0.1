@@ -1,0 +1,77 @@
+[
+  {
+    "contract": "ResourceProviderRegistry420",
+    "historicalFinding": "A4.1 implementation pending qualification",
+    "operation": "registerProvider"
+  },
+  {
+    "contract": "ResourceOfferRegistry420",
+    "historicalFinding": "Delegated publication amount zero (non-value-transfer operation); exposure separately reserved on consumption",
+    "operation": "publishOffer"
+  },
+  {
+    "contract": "ResourceSessionRegistry420",
+    "historicalFinding": "A7: migrate legacy callers",
+    "operation": "openSession"
+  },
+  {
+    "contract": "ResourceSessionRegistry420",
+    "historicalFinding": "A7.5 marker only; period-limited grants denied; actual economic discharge belongs to 8A.5",
+    "operation": "markSettled"
+  },
+  {
+    "contract": "ResourceReceiptRegistry420",
+    "historicalFinding": "A7.4 suspension disposition documented: existing bounded receipt reporting only; delegated amount semantics remain separate",
+    "operation": "submitReceipt"
+  },
+  {
+    "contract": "StorageProofSchemeRegistry420",
+    "historicalFinding": "A8: verifier code/identity and scheme ID qualification",
+    "operation": "registerScheme"
+  },
+  {
+    "contract": "StorageCapacityRegistry420",
+    "historicalFinding": "A8: canonical agreement binding implemented; qualification pending",
+    "operation": "reserveCapacity"
+  },
+  {
+    "contract": "StorageCapacityRegistry420",
+    "historicalFinding": "A8: qualification pending",
+    "operation": "bindAgreementRegistry"
+  },
+  {
+    "contract": "StorageCommitmentRegistry420",
+    "historicalFinding": "A8: caller-selected commitment identity",
+    "operation": "registerCommitment"
+  },
+  {
+    "contract": "StorageProofRegistry420",
+    "historicalFinding": "A8: qualify verifier/challenge binding",
+    "operation": "submitProof"
+  },
+  {
+    "contract": "StorageAgreementRegistry420",
+    "historicalFinding": "A2: grant amount currently 0 despite exposure",
+    "operation": "activateAgreement"
+  },
+  {
+    "contract": "StorageAgreementRegistry420",
+    "historicalFinding": "A8: qualify no-settlement path",
+    "operation": "releaseDischargedAgreement"
+  },
+  {
+    "contract": "StorageObjectManifestRegistry420",
+    "historicalFinding": "A8: qualify shard root and placement backing",
+    "operation": "registerPlacement"
+  },
+  {
+    "contract": "StorageSettlementRegistry420",
+    "historicalFinding": "A8: caller-selected vault/asset must be reconciled; window count narrowed before bound check",
+    "operation": "openSettlement"
+  },
+  {
+    "contract": "StorageSettlementRegistry420",
+    "historicalFinding": "A8: qualify Vault identity/authorization and permissionless funding",
+    "operation": "reserveWindows"
+  }
+]

@@ -417,6 +417,14 @@
       "approvalEvidence": null,
       "activationTransaction": null
     },
-    "live_authority_dependency": "GENESIS_V4_RECOMMITMENT_AND_RESOURCE_AUDIT_9"
+    "live_authority_dependency": "GENESIS_V4_RECOMMITMENT_AND_RESOURCE_AUDIT_9",
+    "repository_closeout": {
+      "stage": "A14",
+      "qualified_implementation": "a4f304527491785f2ed136930236ac3bc0a287c3",
+      "status": "REPOSITORY_AUTHORIZATION_QUALIFIED_LIVE_DEFERRED",
+      "manifest": "docs/audit/420RESOURCE-8A3-final-evidence/manifest.json",
+      "checksum_manifest": "docs/audit/420RESOURCE-8A3-final-evidence/SHA256SUMS",
+      "external_token_v3_dependency": "GENESIS_V4_NOT_RESOURCE_DEFECT"
+    }
   }
 }

@@ -25,6 +25,12 @@ interface IResourceMeteringReceipt420 {
     ) external view returns (bool);
 }
 
+interface IResourcePaymentAuthority420 {
+    function sessions() external view returns (address);
+    function isFunded(bytes32 sessionId) external view returns (bool);
+    function dischargeEvidence(bytes32 sessionId) external view returns (bool, uint256);
+}
+
 contract ResourceSessionRegistry420 is I420System {
     enum State {
         NONE,
@@ -195,6 +201,11 @@ contract ResourceSessionRegistry420 is I420System {
             !_metering[sessionId].finalized || settledAmount420 != _metering[sessionId].finalAmount420
                 || (s.state == State.CANCELLED && settledAmount420 == 0)
         ) revert InvalidState();
+        if (economicSettlementController == address(0)
+            || economicSettlementController.codehash != economicSettlementCodeHash) revert InvalidState();
+        (bool discharged, uint256 paid) =
+            IResourcePaymentAuthority420(economicSettlementController).dischargeEvidence(sessionId);
+        if (!discharged || paid != settledAmount420) revert InvalidState();
         s.state = State.SETTLED;
         emit SessionSettled(sessionId, settledAmount420);
     }
@@ -217,6 +228,7 @@ contract ResourceSessionRegistry420 is I420System {
         if (
             msg.sender != offers.providers().governanceTimelock() || economicSettlementController != address(0)
                 || controller.code.length == 0
+                || IResourcePaymentAuthority420(controller).sessions() != address(this)
         ) revert Unauthorized();
         economicSettlementController = controller;
         economicSettlementCodeHash = controller.codehash;
@@ -233,6 +245,9 @@ contract ResourceSessionRegistry420 is I420System {
                     && (s.state != State.CANCELLED || _metering[sessionId].finalAmount420 != 0))
                 || collateralReleased[sessionId]
         ) revert Unauthorized();
+        (bool discharged, uint256 paid) =
+            IResourcePaymentAuthority420(economicSettlementController).dischargeEvidence(sessionId);
+        if (!discharged || paid != _metering[sessionId].finalAmount420) revert InvalidState();
         collateralReleased[sessionId] = true;
         offers.providers().collateral().releaseExposure(collateralReservation[sessionId]);
     }
@@ -267,7 +282,7 @@ contract ResourceSessionRegistry420 is I420System {
         authorization.requireOwnerExecution(msg.sender);
         Metering storage m = _metering[sessionId];
         if (
-            s.state != State.OPEN || block.timestamp > s.expiresAt || units <= m.acknowledgedUnits || units > s.maxUnits
+            !this.isOpen(sessionId) || units <= m.acknowledgedUnits || units > s.maxUnits
                 || usageHash == 0
         ) revert InvalidState();
         if (receiptRegistry == address(0) || receiptRegistry.codehash != receiptRegistryCodeHash) {
@@ -336,7 +351,10 @@ contract ResourceSessionRegistry420 is I420System {
         bytes32 id
     ) external view returns (bool) {
         Session memory s = _sessions[id];
-        return s.exists && s.state == State.OPEN && block.timestamp <= s.expiresAt;
+        return s.exists && s.state == State.OPEN && block.timestamp <= s.expiresAt
+            && economicSettlementController != address(0)
+            && economicSettlementController.codehash == economicSettlementCodeHash
+            && IResourcePaymentAuthority420(economicSettlementController).isFunded(id);
     }
 
     function _get(

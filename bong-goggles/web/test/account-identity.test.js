@@ -80,12 +80,16 @@ test('BC-0.4 out-of-order authentication results cannot overwrite a newer accoun
  const pending=[];
  const auth=new AccountIdentityController({enabled:true,fetchImpl:()=>new Promise(done=>pending.push(done))});
  const first=auth.refresh();
+ const joined=auth.refresh();
+ assert.equal(pending.length,1,'concurrent refresh must share the same request');
+ auth.invalidate();
  const second=auth.refresh();
+ assert.equal(pending.length,2,'explicit invalidation must fence the old request');
  pending[1](response(401,{error:'expired'}));
  await second;
  assert.equal(auth.state.status,'guest');
  pending[0](response(200,me));
- await first;
+ await Promise.all([first,joined]);
  assert.deepEqual(auth.state,{status:'guest'});
 });
 test('BC-0.4 quiet revalidation preserves active drafts but detects an identity change',async()=>{

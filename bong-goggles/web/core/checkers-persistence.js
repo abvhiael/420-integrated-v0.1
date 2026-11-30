@@ -25,7 +25,7 @@ export function decodePractice(raw){
   }
   const progress=x.achievementProgress;
   const achievementProgress=progress&&Number.isInteger(progress.captures)&&progress.captures>=0&&progress.captures<=12&&typeof progress.behind==='boolean'?{captures:progress.captures,behind:progress.behind,ids:[]}:null;
-  return {config,sound:x.sound,game,achievementProgress};
+  return {config,sound:x.sound,game,...(achievementProgress?{achievementProgress}:{})};
  }catch{return null;}
 }
 export function createPracticeStore(win){

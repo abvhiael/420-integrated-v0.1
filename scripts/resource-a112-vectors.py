@@ -23,4 +23,6 @@ vectors = {
     "grant": cast("calldata","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",i,a,component,action,scope,"42","0","0","0","0"),
     "maxSpend": str(((1<<128)-1)**2)
 }
-Path("sdk/storage420/testdata/a112-generated.json").write_text(json.dumps(vectors,indent=2)+"\n")
+fixture = Path("sdk/storage420/testdata/a112-generated.json")
+if json.loads(fixture.read_text()) != vectors:
+    raise SystemExit("Committed ABI vectors differ from Foundry output")

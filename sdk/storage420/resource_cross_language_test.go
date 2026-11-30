@@ -1,7 +1,7 @@
 package storage420
 import("encoding/json";"os";"math/big";"strings";"testing")
 func TestA112CrossLanguage(t *testing.T){
- b,e:=os.ReadFile("testdata/a112-generated.json");if os.IsNotExist(e){if os.Getenv("CI")=="true"{t.Fatal(e)};t.Skip("generate vectors with scripts/resource-a112-vectors.py")};if e!=nil{t.Fatal(e)}
+ b,e:=os.ReadFile("testdata/a112-generated.json");if e!=nil{t.Fatal(e)}
  var v map[string]string;if e=json.Unmarshal(b,&v);e!=nil{t.Fatal(e)}
  c:=big.NewInt(42001);a:="0x"+strings.Repeat("11",20);r:="0x"+strings.Repeat("22",20);id:="0x"+strings.Repeat("33",32)
  s,_:=ResourceIdentifier("ResourceIds420.SERVICE_STORE")

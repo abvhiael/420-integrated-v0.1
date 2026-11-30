@@ -12,8 +12,14 @@ test('Resource retained event descriptors exactly match compiler evidence and re
  let count=0;
  for(const [i,name] of RESOURCE_EVENT_CONTRACTS_420.entries()){
   const artifact=artifacts.get(name)!;
+  if(name==='CapabilityRegistry420'){
+   const expected=['CapabilityGranted(bytes32,address,bytes32,bytes32,bytes32)','CapabilityRevoked(bytes32)','ComponentAuthorityRegistered(bytes32,address)','ProtocolComponentAuthorityUpdated(bytes32,address,address)','ComponentRegistrarTransferred(address,address)','CapabilityConsumed(bytes32,address,uint256,uint256)'];
+   const actual=new Interface(artifact.abi as ConstructorParameters<typeof Interface>[0]);
+   assert.deepEqual(actual.fragments.map(f=>f.format('sighash')).sort(),expected.sort());
+  }else{
   const original=JSON.parse(await readFile(new URL('../../../docs/audit/420RESOURCE-8A2-artifacts/after/'+name+'.json',import.meta.url),'utf8'));
   assert.deepEqual(artifact.abi,original.abi.filter((a:{type:string})=>a.type==='event'));
+  }
   const address=('0x'+(i+1).toString(16).padStart(40,'0')) as Hex;
   const descriptors=descriptorsFromArtifact420('420Resource',{name,address,artifact:name},artifact);
   const decoder=new ProtocolDecoderRegistry420(descriptors);
@@ -33,5 +39,5 @@ test('Resource retained event descriptors exactly match compiler evidence and re
    count++;
   }
  }
- assert.equal(count,44);
+ assert.equal(count,50);
 });

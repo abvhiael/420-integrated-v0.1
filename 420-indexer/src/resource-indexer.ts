@@ -10,7 +10,7 @@ import { SqlCanonicalHistoryStore420, SqlCheckpointStore420 } from './recovery-s
 
 export const RESOURCE_EVENT_CONTRACTS_420 = [
  'ResourceProviderCollateral420','ResourceProviderRegistry420','ResourceSessionRegistry420',
- 'StorageAgreementRegistry420','StorageCapacityRegistry420','StorageCommitmentRegistry420','StorageSettlementRegistry420'
+ 'StorageAgreementRegistry420','StorageCapacityRegistry420','StorageCommitmentRegistry420','StorageSettlementRegistry420','CapabilityRegistry420'
 ] as const;
 type EventContract = typeof RESOURCE_EVENT_CONTRACTS_420[number];
 const GRAPH = [
@@ -45,9 +45,12 @@ const valid=(v:unknown,n:number)=>typeof v==='string'&&new RegExp('^0x[0-9a-fA-F
 export async function resourceEventArtifacts420():Promise<ReadonlyMap<string,Artifact420>>{
  const raw=JSON.parse(await readFile(new URL('../descriptors/resource-8a2.json',import.meta.url),'utf8'));
  check(raw.schema==='420-resource-8a2-event-abi-v1'&&raw.qualified==='6837f137229ff0d9496d2d74d1cb0bea50680de5','ABI provenance');
- check(Object.keys(raw.contracts).length===RESOURCE_EVENT_CONTRACTS_420.length,'ABI contract count');
+ check(Object.keys(raw.contracts).length===RESOURCE_EVENT_CONTRACTS_420.length-1,'ABI contract count');
  const artifacts=new Map<string,Artifact420>();
- for(const n of RESOURCE_EVENT_CONTRACTS_420){const a=raw.contracts[n];check(a?.contractName===n&&Array.isArray(a.abi),'ABI missing '+n);artifacts.set(n,a);}
+ for(const n of RESOURCE_EVENT_CONTRACTS_420){if(n==='CapabilityRegistry420')continue;const a=raw.contracts[n];check(a?.contractName===n&&Array.isArray(a.abi),'ABI missing '+n);artifacts.set(n,a);}
+ const capability=JSON.parse(await readFile(new URL('../descriptors/resource-a11-3-capability.json',import.meta.url),'utf8'));
+ check(capability.schema==='420-resource-capability-event-abi-v1'&&capability.contractName==='CapabilityRegistry420'&&Array.isArray(capability.abi)&&capability.abi.length===6,'capability ABI provenance');
+ artifacts.set('CapabilityRegistry420',capability);
  return artifacts;
 }
 export async function verifyResourceIndexerDeployment420(source:ChainSource420,pins:ResourceIndexerPins420){
@@ -71,6 +74,7 @@ export async function verifyResourceIndexerDeployment420(source:ChainSource420,p
  [...GRAPH.map(()=> 'address'),...GRAPH.slice(2).map(()=> 'bytes32')],[...addresses,...hashes.slice(2)]));
  check(eq(service[0],pins.addresses.ResourceRouter420)&&eq(service[1],pins.runtimeHashes.ResourceRouter420)&&eq(service[2],id('420/RESOURCE/RELEASE/METADATA/V1'))&&service[3]===1n&&service[5]===true&&eq(active[0],service[0])&&active[1]===1n&&profile[0]===3n&&eq(profile[1],id('420/RESOURCE/AUDIT-8/DEPLOYMENT-PACKAGE/V1'))&&eq(profile[2],root)&&eq(profile[3],id('420/RESOURCE/RESOURCE_ROUTER/INTERFACE/V1')),'Registry release commitment mismatch');
  const edges:[GraphContract,string,GraphContract][]=[
+ ['ResourceAuthorization420','capabilityRegistry','CapabilityRegistry420'],
  ['ResourceRouter420','nodes','ResourceNodeRegistry420'],['ResourceRouter420','policy','ResourcePolicyRegistry420'],['ResourceRouter420','offers','ResourceOfferRegistry420'],
  ['ResourceNodeRegistry420','providers','ResourceProviderRegistry420'],['ResourceProviderRegistry420','collateral','ResourceProviderCollateral420'],
  ['ResourceProviderCollateral420','providers','ResourceProviderRegistry420'],['ResourceProviderCollateral420','vault','AssetVault420'],
@@ -93,7 +97,7 @@ export async function createResourceIndexer420(source:ChainSource420,db:Transact
  await verifyResourceIndexerDeployment420(source,pins);
  const artifacts=await resourceEventArtifacts420();
  const descriptors=RESOURCE_EVENT_CONTRACTS_420.flatMap(name=>descriptorsFromArtifact420('420Resource',{name,address:pins.addresses[name],artifact:name},artifacts.get(name)!));
- check(descriptors.length===44,'event coverage drift');
+ check(descriptors.length===50,'event coverage drift');
  const decoder=new ProtocolDecoderRegistry420(descriptors);
  const pairs=new Set(descriptors.map(d=>d.contractAddress.toLowerCase()+':'+d.topic0.toLowerCase()));
  const relevant=(l:IndexerLog)=>pairs.has(l.address.toLowerCase()+':'+(l.topics[0]?.toLowerCase()??''));

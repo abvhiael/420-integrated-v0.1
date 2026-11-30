@@ -20,6 +20,7 @@ const hashes=Object.fromEntries(names.map(n=>[n,keccak256(code.get(addresses[n])
 const root=keccak256(AbiCoder.defaultAbiCoder().encode([...names.map(()=> 'address'),...names.slice(2).map(()=> 'bytes32')],[...names.map(n=>addresses[n]),...names.slice(2).map(n=>hashes[n])]));
 const pins:ResourceIndexerPins420={chainId:420n,genesisHash:h(1),deploymentBlock:1n,deploymentBlockHash:h(1001),registryCodeHash:keccak256(code.get(registry)!) as Hex,addresses,runtimeHashes:hashes};
 const bindings:Record<string,Record<string,Hex>>={
+ [addresses.ResourceAuthorization420]:{capabilityRegistry:addresses.CapabilityRegistry420},
  [addresses.ResourceRouter420]:{nodes:addresses.ResourceNodeRegistry420,policy:addresses.ResourcePolicyRegistry420,offers:addresses.ResourceOfferRegistry420},
  [addresses.ResourceNodeRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.ResourceProviderRegistry420]:{collateral:addresses.ResourceProviderCollateral420,collateralCodeHash:hashes.ResourceProviderCollateral420},
@@ -52,15 +53,15 @@ class ResourceChain implements ChainSource420{
  }
  return abi.encodeFunctionResult(p.name,values) as Hex;}
  raw(n:number):IndexerLog[]{
- const c='ResourceProviderCollateral420',p='ResourceProviderRegistry420',s='StorageAgreementRegistry420',t='StorageSettlementRegistry420';
+ const k='CapabilityRegistry420',c='ResourceProviderCollateral420',p='ResourceProviderRegistry420',s='StorageAgreementRegistry420',t='StorageSettlementRegistry420';
  const rows:Record<number,[keyof typeof addresses,string,unknown[]][]>={
- 1:[[c,'CollateralDeposited',[position,provider,owner,h(504),amount]],[p,'CollateralPolicyPublished',[1,h(505),h(506)]]],
- 2:[[c,'ExposureReserved',[reservation,position,addresses.StorageAgreementRegistry420,100n,1]]],
+ 1:[[c,'CollateralDeposited',[position,provider,owner,h(504),amount]],[p,'CollateralPolicyPublished',[1,h(505),h(506)]],[k,'ComponentAuthorityRegistered',[h(600),owner]],[k,'CapabilityGranted',[h(601),owner,h(602),h(600),h(603)]]],
+ 2:[[c,'ExposureReserved',[reservation,position,addresses.StorageAgreementRegistry420,100n,1]],[k,'CapabilityConsumed',[h(601),owner,amount,amount]]],
  3:[[c,'PenaltyHeld',[penalty,position,12n]],[p,'ProviderDisciplineChanged',[provider,true]]],
  4:[[c,'PenaltyAuthorized',[penalty,h(507),owner]]],
- 5:[[c,'CollateralExitRequested',[position,1,1000n]]],
- 6:[[c,'PenaltyExecuted',[penalty,position,this.fork?7n:12n,this.fork?7n:12n]],[s,'AgreementCollateralReleased',[h(508)]],[c,'ExposureReleased',[reservation,position]]],
- 7:[[t,'StorageSettlementCompleted',[h(509),100n,0n]],[c,'CollateralWithdrawn',[position,1,this.fork?amount-7n:amount-12n]],[c,'ExitCompleted',[position,owner,this.fork?amount-7n:amount-12n]]]
+ 5:[[c,'CollateralExitRequested',[position,1,1000n]],[k,'ProtocolComponentAuthorityUpdated',[h(600),owner,a(701)]]],
+ 6:[[c,'PenaltyExecuted',[penalty,position,this.fork?7n:12n,this.fork?7n:12n]],[s,'AgreementCollateralReleased',[h(508)]],[c,'ExposureReleased',[reservation,position]],[k,'CapabilityRevoked',[h(601)]],[k,'CapabilityGranted',[this.fork?h(605):h(604),owner,h(602),h(600),h(603)]]],
+ 7:[[t,'StorageSettlementCompleted',[h(509),100n,0n]],[c,'CollateralWithdrawn',[position,1,this.fork?amount-7n:amount-12n]],[c,'ExitCompleted',[position,owner,this.fork?amount-7n:amount-12n]],[k,'CapabilityRevoked',[this.fork?h(605):h(604)]],[k,'ComponentRegistrarTransferred',[owner,a(701)]]]
  };
  return (rows[n]??[]).map(([name,event,vals],i)=>{const iface=interfaces.get(name)!;const enc=iface.encodeEventLog(iface.getEvent(event)!,vals);return {address:addresses[name],blockNumber:BigInt(n),blockHash:this.blockHash(n),transactionHash:h(3000+n),transactionIndex:0,logIndex:i,topics:enc.topics as Hex[],data:this.malformed&&n===6?(enc.data+'00') as Hex:enc.data as Hex};});
  }
@@ -88,16 +89,19 @@ test('Resource durable PostgreSQL ingestion, receipt reconciliation, restart, ro
  const rows=async()=>((await db.query("select block_number::text,block_hash,tx_hash,tx_index,log_index,contract_address,event_name,fields from idx_protocol_events where chain_id=420 and protocol='420Resource' order by block_number,tx_index,log_index")) as {rows:Record<string,unknown>[]}).rows;
  const cp=()=>new SqlCheckpointStore420(db,420n).load();
  source.head=3n;source.duplicate=true;assert.equal((await (await start()).runOnce()).processed,3);
- assert.equal((await rows()).length,5);assert.equal((await cp())?.blockNumber,3n);
+ assert.equal((await rows()).length,8);assert.equal((await cp())?.blockNumber,3n);
  assert.equal(((await rows())[0]!.fields as Record<string,unknown>).amount,amount.toString());
- source.head=7n;db.interrupt=true;await assert.rejects((await start()).runOnce(),/injected checkpoint/);assert.equal((await cp())?.blockNumber,3n);assert.equal((await rows()).length,5);db.interrupt=false;
- await (await start()).runOnce();const original=await rows();assert.equal(original.length,13);assert.equal((await (await start()).runOnce()).processed,0);
+ source.head=7n;db.interrupt=true;await assert.rejects((await start()).runOnce(),/injected checkpoint/);assert.equal((await cp())?.blockNumber,3n);assert.equal((await rows()).length,8);db.interrupt=false;
+ await (await start()).runOnce();const original=await rows();assert.equal(original.length,21);assert.equal((await (await start()).runOnce()).processed,0);
  source.fork=true;source.missingAt=6;await assert.rejects((await start()).runOnce(),/omitted canonical receipt/);assert.equal((await cp())?.blockNumber,5n);
- const ancestor=await rows();assert.equal(ancestor.length,7);
+ const ancestor=await rows();assert.equal(ancestor.length,11);
  source.missingAt=0;source.badReceipt=true;await assert.rejects((await start()).runOnce(),/receipt provenance/);assert.deepEqual(await rows(),ancestor);
  source.badReceipt=false;source.fabricate=true;await assert.rejects((await start()).runOnce(),/fabricated canonical/);assert.deepEqual(await rows(),ancestor);
  source.fabricate=false;source.malformed=true;await assert.rejects((await start()).runOnce(),/malformed/);assert.deepEqual(await rows(),ancestor);
- source.malformed=false;await (await start()).runOnce();const replay=await rows();assert.equal(replay.length,13);assert.notDeepEqual(replay,original);
+ source.malformed=false;await (await start()).runOnce();const replay=await rows();assert.equal(replay.length,21);assert.notDeepEqual(replay,original);
+ const grants=replay.filter(r=>r.event_name==='CapabilityGranted');assert.deepEqual(grants.map(r=>(r.fields as Record<string,unknown>).grantId),[h(601),h(605)]);
+ const consumed=replay.find(r=>r.event_name==='CapabilityConsumed')!;assert.equal((consumed.fields as Record<string,unknown>).periodUsed,amount.toString());
+ assert.deepEqual(replay.filter(r=>r.event_name==='CapabilityRevoked').map(r=>(r.fields as Record<string,unknown>).grantId),[h(601),h(605)]);
  await new CoreProjectionConsumer420(db,new ProtocolProjection420(db,new ProtocolDecoderRegistry420()),420n).rollbackDurably(null,null);
  assert.equal((await rows()).length,0);await (await start()).runOnce();assert.deepEqual(await rows(),replay);
 });

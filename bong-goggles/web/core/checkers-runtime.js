@@ -1,3 +1,4 @@
+import {showCheckersHistory,showCheckersReplay} from './checkers-history.js';
 import {createCheckersPractice} from './checkers-practice.js';
 import {normalizeCheckersSession,CheckersController} from './checkers-session.js';
 import {mountCheckersBoard} from './checkers-board.js';
@@ -19,7 +20,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — '+(win.navigator.onLine===false?'Offline':state.failure==='503'?'Service temporarily unavailable':state.failure==='timeout'?'Request timed out; reconciling':'recovering your existing match')+'. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
   const find=k=>host.querySelector('[data-ck-'+k+']');
   const panels=find('live-players'),table=find('live-board'),controls=find('controls'),history=find('history');
-  controls.replaceChildren();history.replaceChildren();
+  controls.replaceChildren();history.replaceChildren();if(state.status!=='ready')find('replay')?.replaceChildren();
   if(!s||s.id!==id()){clear();panels.replaceChildren();table.replaceChildren();return;}
   const viewer=['black','red'][s.seat];
   panels.innerHTML=renderCheckersPlayers(s.view,{players:state.players,viewer});
@@ -37,6 +38,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
    button('Resign',()=>{if(canResign()&&win.confirm('Resign this match? This ends your game and awards victory to your opponent.')&&canResign())void c.act({type:'resign'});},!canResign());
   }else{
    const result=doc.createElement('p');result.textContent=s.reason==='timed_out'?'Match expired without a recorded winner':(s.view.winner?s.view.winner+' wins':'Draw')+' · '+s.reason;controls.append(result);
+   button('Replay match',async()=>{const panel=find('replay');try{await showCheckersReplay(panel,c,s,doc);}catch{panel.textContent='Replay unavailable';}},!ready);
    button('Request rematch',async()=>{const room=await c.rematch();if(room)win.location.assign('/games/rooms/'+room);else status.textContent='Rematch not confirmed. Check Multiplayer Rooms.';},!ready);
   }
   for(const m of state.history){const li=doc.createElement('li');li.textContent=['Black','Red'][m.seat]+' · '+(m.from===undefined?m.type:SQUARES[m.from].id+' → '+SQUARES[m.to].id+(m.type==='move-offer-draw'?' · offers draw':''));history.append(li);}
@@ -62,7 +64,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  c.busy=true;const gen=++c.generation;const button=form.querySelector('button');button.disabled=true;
  try{const me=await c.principal();if(!me||gen!==c.generation)throw Error('420ID verification required');const r=await c.client.request('/v1/classic-sessions',{method:'POST',body:{roomId:room,clockProfile:form.elements.clockProfile?.value||'untimed'}});const s=normalizeCheckersSession({...r,status:200},r.data?.session?.id);if(r.status!==201||!s||s.roomId!==room||s.seat!==0||(await c.principal())?.subject!==me.subject||gen!==c.generation||!form.isConnected)throw Error('Match start not confirmed; refresh room before retrying');win.location.assign('/games/checkers/play?session='+s.id);}catch(e){const p=doc.createElement('p');p.setAttribute('role','alert');p.textContent='Match start not confirmed. Refresh the room before retrying.';form.append(p);}finally{if(gen===c.generation)c.busy=false;button.disabled=false;}
  }
- async function myGames(panel){try{const me=await c.principal();if(!me)return;const r=await c.client.request('/v1/classic-sessions');if(r.status!==200||r.data?.onChain!==false||r.data?.wager!==false||r.data?.rewards!==false||!Array.isArray(r.data.sessions)||r.data.sessions.length>50||(await c.principal())?.subject!==me.subject||!panel.isConnected)return;panel.textContent='Checkers · My Games';for(const s of r.data.sessions){if(s.gameId!=='checkers'||!isSubjectID(s.id)||!isSubjectID(s.roomId)||s.seatCount!==2)continue;const p=doc.createElement('p'),a=doc.createElement('a');a.href='/games/checkers/play?session='+s.id;a.textContent='Open Checkers · '+(['active','finished','resigned','timed_out'].includes(s.status)?s.status:'match');p.append(a);panel.append(p);}}catch{if(panel.isConnected)panel.textContent='Checkers history unavailable';}}
+ async function myGames(panel){await showCheckersHistory(panel,c,doc);}
  function bind(root){
   if(enabled){const form=root.querySelector('[data-ck-room-start]');if(form)form.addEventListener('submit',e=>{e.preventDefault();void startRoom(form);});const code=root.querySelector('[data-ck-room-code]');if(code){code.addEventListener('submit',e=>{e.preventDefault();const v=code.elements.code.value.trim().toLowerCase();if(isSubjectID(v))win.location.assign('/games/rooms/'+v);else{code.elements.code.setCustomValidity('Enter a valid room code');code.elements.code.reportValidity();}});code.elements.code.addEventListener('input',()=>code.elements.code.setCustomValidity(''));}const panel=root.querySelector('[data-ck-my-games]');if(panel)void myGames(panel);}
 
@@ -74,7 +76,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   root.querySelector('[data-ck-practice]')?.setAttribute('hidden','');
   if(host&&board&&target===id()){preview.closest('.ck-art-preview')?.replaceChildren(host);paint();return true;}
   clear();host=doc.createElement('div');host.className='ck-live-match';
-  host.innerHTML='<p role="status" data-ck-match-status></p><div data-ck-live-board></div><div data-ck-live-players></div><div data-ck-controls></div><details><summary>Move history</summary><ol data-ck-history></ol></details><p><a href="/games/rooms">Return to multiplayer rooms</a> · <a href="/account/games">My Games</a></p>';
+  host.innerHTML='<p role="status" data-ck-match-status></p><div data-ck-live-board></div><div data-ck-live-players></div><div data-ck-controls></div><div data-ck-replay></div><details><summary>Move history</summary><ol data-ck-history></ol></details><p><a href="/games/rooms">Return to multiplayer rooms</a> · <a href="/account/games">My Games</a></p>';
   const container=preview.closest('.ck-art-preview');if(!container)return false;
   container.replaceChildren(host);paint();return true;
  }

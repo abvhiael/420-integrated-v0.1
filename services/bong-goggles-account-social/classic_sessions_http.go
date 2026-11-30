@@ -34,6 +34,11 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   history,e:=h.Sessions.History(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
+ if path=="/v1/classic-sessions/history-checkers"&&r.Method=="GET"{
+  if _,e:=h.Sessions.rule("checkers","","");e!=nil{deny(w,404);return}
+  history,e:=h.Sessions.CheckersPersonalHistory(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
+ }
  if path=="/v1/classic-sessions/history-chess"&&r.Method=="GET"{
   rule,e:=h.Sessions.rule("chess","","");if e!=nil||!isClassicChess(rule){deny(w,404);return}
   history,e:=h.Sessions.HistoryForGame(ctx,viewer,"chess");if e!=nil{classicRoomError(w,e);return}
@@ -100,6 +105,11 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   actions,e:=h.Sessions.ChessActions(ctx,viewer,id,state.Sequence)
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if len(parts)==2&&parts[1]=="checkers-replay"&&r.Method=="GET"{
+  after,e:=sessionAfter(r);if e!=nil{deny(w,400);return}
+  frames,sequence,e:=h.Sessions.CheckersReplay(ctx,viewer,id,after);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"frames":frames,"sequence":sequence,"onChain":false,"wager":false,"rewards":false});return
  }
  if len(parts)==2&&parts[1]=="checkers-history"&&r.Method=="GET"{
   state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}

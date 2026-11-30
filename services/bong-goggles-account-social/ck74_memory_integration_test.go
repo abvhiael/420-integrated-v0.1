@@ -27,9 +27,10 @@ func TestCK74CrashWorker(t *testing.T){
  a,e:=NewCheckersRulesAdapter();if e!=nil{t.Fatal(e)}
  rooms,e:=NewClassicRooms(store);if e!=nil{t.Fatal(e)}
  svc,e:=NewClassicSessions(store,rooms,func(game string)ClassicRule{if game=="checkers"{return a};return nil});if e!=nil{t.Fatal(e)}
+ if e=svc.EnableBots(map[string]ClassicBotPolicies{"checkers":NewCheckersBotPolicies()});e!=nil{t.Fatalf("restore Checkers bot registration: %v",e)}
  var cmd ClassicSessionAction
  if e=json.Unmarshal([]byte(os.Getenv("CK74_COMMAND")),&cmd);e!=nil{t.Fatal(e)}
- if _,e=svc.Act(context.Background(),memberA,os.Getenv("CK74_MATCH"),cmd);e!=nil{t.Fatal(e)}
+ if _,e=svc.Act(context.Background(),memberA,os.Getenv("CK74_MATCH"),cmd);e!=nil{t.Fatalf("commit recovered human command: %v",e)}
  if e=os.WriteFile(os.Getenv("CK74_READY"),[]byte("committed"),0600);e!=nil{t.Fatal(e)}
  time.Sleep(5*time.Minute)
 }

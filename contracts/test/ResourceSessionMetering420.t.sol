@@ -26,6 +26,7 @@ contract ResourceSessionMetering420Test is ResourceGenesis420Test {
         vm.prank(SETTLER);
         (ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.markSettled,(id,uint256(20))));
         require(!ok,"inflated claim");
+        ResourcePaymentSettlement420 p=ResourcePaymentSettlement420(e.sessions.economicSettlementController()); p.discharge(id); p.resolveDispute(id,keccak256("resolution")); p.discharge(id);
         vm.prank(SETTLER); e.sessions.markSettled(id,8);
         vm.prank(SETTLER);
         (ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.markSettled,(id,uint256(8))));
@@ -39,6 +40,7 @@ contract ResourceSessionMetering420Test is ResourceGenesis420Test {
         (bool ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(10),end+1,uint256(9002))));
         require(!ok,"offer expiry bypass");
         vm.prank(BOB); bytes32 id=e.sessions.openCanonicalSession(offer,10,end,9002);
+        ResourceCollateralFixture420.fundPayment(e.sessions,id);
         _ack(e,id,2);
         vm.warp(uint256(end)+1);
         vm.prank(DELEGATE); e.sessions.finalizeExpiredSession(id);
@@ -52,6 +54,7 @@ contract ResourceSessionMetering420Test is ResourceGenesis420Test {
         vm.prank(BOB); e.sessions.cancelSession(id);
         require(e.sessions.getMetering(id).finalAmount420==6,"cancel erased usage");
         _a73Grant(e,id,998,20,0,0,0,0);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(id);
         vm.prank(SETTLER); e.sessions.markSettled(id,6);
         require(!e.sessions.collateralReleased(id),"cancel released exposure");
     }

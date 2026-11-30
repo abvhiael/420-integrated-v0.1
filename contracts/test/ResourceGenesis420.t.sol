@@ -34,7 +34,7 @@ contract ResourceGenesis420Test {
     VmResource420 constant vm=VmResource420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant ALICE=address(0xA11CE); address constant BOB=address(0xB0B); address constant SETTLER=address(0x420); address constant DELEGATE=address(0xD311);
     struct Env { CapabilityRegistry420 caps; ResourceAuthorization420 auth; ResourcePolicyRegistry420 policy; ResourceProviderRegistry420 providers; ResourceNodeRegistry420 nodes; ResourceOfferRegistry420 offers; ResourceSessionRegistry420 sessions; ResourceReceiptRegistry420 receipts; ResourceRouter420 router; }
-    function setup() internal returns(Env memory e){e.caps=new CapabilityRegistry420();e.caps.registerProtocolComponent(ResourceIds420.COMPONENT_RESOURCE,address(this));e.caps.registerProtocolComponent(VaultIds420.COMPONENT_VAULT,address(this));e.auth=new ResourceAuthorization420(address(e.caps));e.policy=new ResourcePolicyRegistry420(address(this));e.providers=new ResourceProviderRegistry420(address(e.auth),address(this));ResourceCollateralFixture420.deployWithRegistry(e.providers,e.caps);e.nodes=new ResourceNodeRegistry420(address(e.auth),address(e.providers));e.offers=new ResourceOfferRegistry420(address(e.nodes),address(e.providers),address(e.policy),address(e.auth));e.sessions=new ResourceSessionRegistry420(address(e.offers),address(e.auth));ResourceCollateralFixture420.enable(e.providers,address(e.sessions));e.receipts=new ResourceReceiptRegistry420(address(e.sessions),address(e.offers),address(e.nodes));e.sessions.bindReceiptRegistry(address(e.receipts));e.router=new ResourceRouter420(address(e.policy),address(e.nodes),address(e.offers));e.policy.setPolicy(ResourceIds420.SERVICE_RELAY,keccak256("relay-policy"),3600,1_000_000,true);e.policy.setPolicy(ResourceIds420.SERVICE_STORE,keccak256("store-policy"),86400,1_000_000,true);}
+    function setup() internal returns(Env memory e){e.caps=new CapabilityRegistry420();e.caps.registerProtocolComponent(ResourceIds420.COMPONENT_RESOURCE,address(this));e.caps.registerProtocolComponent(VaultIds420.COMPONENT_VAULT,address(this));e.auth=new ResourceAuthorization420(address(e.caps));e.policy=new ResourcePolicyRegistry420(address(this));e.providers=new ResourceProviderRegistry420(address(e.auth),address(this));ResourceCollateralFixture420.deployWithRegistry(e.providers,e.caps);e.nodes=new ResourceNodeRegistry420(address(e.auth),address(e.providers));e.offers=new ResourceOfferRegistry420(address(e.nodes),address(e.providers),address(e.policy),address(e.auth));e.sessions=new ResourceSessionRegistry420(address(e.offers),address(e.auth));ResourceCollateralFixture420.enable(e.providers,address(e.sessions));e.receipts=new ResourceReceiptRegistry420(address(e.sessions),address(e.offers),address(e.nodes));e.sessions.bindReceiptRegistry(address(e.receipts));ResourceCollateralFixture420.payment(e.sessions,e.caps);e.router=new ResourceRouter420(address(e.policy),address(e.nodes),address(e.offers));e.policy.setPolicy(ResourceIds420.SERVICE_RELAY,keccak256("relay-policy"),3600,1_000_000,true);e.policy.setPolicy(ResourceIds420.SERVICE_STORE,keccak256("store-policy"),86400,1_000_000,true);}
     function registerRelayNode(Env memory e) internal returns(bytes32 providerId,bytes32 nodeId){providerId=e.providers.canonicalProviderId(ALICE,1);nodeId=e.nodes.canonicalNodeId(providerId,ResourceIds420.SERVICE_RELAY,ALICE,keccak256("endpoint"),keccak256("capacity"));vm.prank(ALICE);e.providers.registerProvider(providerId,ALICE,keccak256("meta"),keccak256("stake"));ResourceCollateralFixture420.fund(e.providers,providerId,ALICE);vm.prank(ALICE);e.providers.setState(providerId,ResourceProviderRegistry420.State.ACTIVE);vm.prank(ALICE);e.nodes.registerNode(nodeId,providerId,ResourceIds420.SERVICE_RELAY,ALICE,keccak256("endpoint"),keccak256("capacity"));}
     function activateRelay(Env memory e) internal returns(bytes32 providerId,bytes32 nodeId,bytes32 offerId){(providerId,nodeId)=registerRelayNode(e);offerId=e.offers.canonicalOfferId(nodeId,2,1000,keccak256("terms"),uint64(block.timestamp+1000));vm.prank(ALICE);e.nodes.setState(nodeId,ResourceNodeRegistry420.State.ACTIVE);vm.prank(ALICE);e.offers.publishOffer(offerId,nodeId,2,1000,keccak256("terms"),uint64(block.timestamp+1000));}
     function _ack(Env memory e, bytes32 id, uint128 units) internal {
@@ -45,14 +45,14 @@ contract ResourceGenesis420Test {
     }
     function testProviderNeedsStakeAndDefaultDeny() public {Env memory e=setup();bytes32 p=e.providers.canonicalProviderId(ALICE,1);vm.prank(BOB);(bool bad,)=address(e.providers).call(abi.encodeWithSelector(e.providers.registerProvider.selector,p,ALICE,bytes32(0),bytes32(0)));require(!bad,"third party register");vm.prank(ALICE);e.providers.registerProvider(p,ALICE,bytes32(0),bytes32(0));vm.prank(ALICE);(bool active,)=address(e.providers).call(abi.encodeWithSelector(e.providers.setState.selector,p,ResourceProviderRegistry420.State.ACTIVE));require(!active,"stake bypass");}
     function testFourServiceClassesAreDistinct() public {require(ResourceIds420.SERVICE_RELAY!=ResourceIds420.SERVICE_STORE&&ResourceIds420.SERVICE_STORE!=ResourceIds420.SERVICE_CACHE&&ResourceIds420.SERVICE_CACHE!=ResourceIds420.SERVICE_GATEWAY,"service collision");}
-    function testOfferSessionReceiptReplayAndBounds() public {Env memory e=setup();(,bytes32 nodeId,bytes32 offerId)=activateRelay(e);require(e.router.canRoute(nodeId,ResourceIds420.SERVICE_RELAY),"relay route");require(!e.router.canRoute(nodeId,ResourceIds420.SERVICE_STORE),"service confusion");bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,1);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,100,uint64(block.timestamp+500),1);vm.prank(BOB);(bool replay,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.openCanonicalSession.selector,offerId,uint128(100),uint64(block.timestamp+500),uint256(1)));require(!replay,"session replay");bytes32 receiptId=e.receipts.canonicalReceiptId(sessionId,50,keccak256("usage"));vm.prank(ALICE);e.receipts.submitReceipt(receiptId,sessionId,50,keccak256("usage"));vm.prank(ALICE);(bool rr,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,receiptId,sessionId,uint128(50),keccak256("usage")));require(!rr,"receipt replay");vm.prank(ALICE);(bool over,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,e.receipts.canonicalReceiptId(sessionId,101,keccak256("over")),sessionId,uint128(101),keccak256("over")));require(!over,"unit cap bypass");}
-    function testSettlementIsCapabilityScoped() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,2);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),2);_ack(e,sessionId,10);vm.prank(BOB);e.sessions.closeSession(sessionId);vm.prank(ALICE);(bool bad,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.markSettled.selector,sessionId,uint256(20)));require(!bad,"arbitrary settlement");e.caps.createGrant(keccak256(abi.encode(SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(sessionId))),SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(sessionId),0,0,0,0,0);vm.prank(SETTLER);e.sessions.markSettled(sessionId,20);require(e.sessions.getSession(sessionId).state==ResourceSessionRegistry420.State.SETTLED,"not settled");}
-    function testExpiredSessionCannotReceiveUsage() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,3);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+10),3);vm.warp(block.timestamp+11);vm.prank(ALICE);(bool ok,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,e.receipts.canonicalReceiptId(sessionId,1,keccak256("late")),sessionId,uint128(1),keccak256("late")));require(!ok,"expired receipt");}
+    function testOfferSessionReceiptReplayAndBounds() public {Env memory e=setup();(,bytes32 nodeId,bytes32 offerId)=activateRelay(e);require(e.router.canRoute(nodeId,ResourceIds420.SERVICE_RELAY),"relay route");require(!e.router.canRoute(nodeId,ResourceIds420.SERVICE_STORE),"service confusion");bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,1);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,100,uint64(block.timestamp+500),1); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);vm.prank(BOB);(bool replay,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.openCanonicalSession.selector,offerId,uint128(100),uint64(block.timestamp+500),uint256(1)));require(!replay,"session replay");bytes32 receiptId=e.receipts.canonicalReceiptId(sessionId,50,keccak256("usage"));vm.prank(ALICE);e.receipts.submitReceipt(receiptId,sessionId,50,keccak256("usage"));vm.prank(ALICE);(bool rr,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,receiptId,sessionId,uint128(50),keccak256("usage")));require(!rr,"receipt replay");vm.prank(ALICE);(bool over,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,e.receipts.canonicalReceiptId(sessionId,101,keccak256("over")),sessionId,uint128(101),keccak256("over")));require(!over,"unit cap bypass");}
+    function testSettlementIsCapabilityScoped() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,2);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),2); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);_ack(e,sessionId,10);vm.prank(BOB);e.sessions.closeSession(sessionId);vm.prank(ALICE);(bool bad,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.markSettled.selector,sessionId,uint256(20)));require(!bad,"arbitrary settlement");e.caps.createGrant(keccak256(abi.encode(SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(sessionId))),SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(sessionId),0,0,0,0,0);ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(sessionId);vm.prank(SETTLER); e.sessions.markSettled(sessionId,20);require(e.sessions.getSession(sessionId).state==ResourceSessionRegistry420.State.SETTLED,"not settled");}
+    function testExpiredSessionCannotReceiveUsage() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,3);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+10),3); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);vm.warp(block.timestamp+11);vm.prank(ALICE);(bool ok,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,e.receipts.canonicalReceiptId(sessionId,1,keccak256("late")),sessionId,uint128(1),keccak256("late")));require(!ok,"expired receipt");}
     function testServicePolicyCapsOfferAndSessionDuration() public {Env memory e=setup();e.policy.setPolicy(ResourceIds420.SERVICE_RELAY,keccak256("bounded"),60,100,true);(,bytes32 nodeId)=registerRelayNode(e);vm.prank(ALICE);e.nodes.setState(nodeId,ResourceNodeRegistry420.State.ACTIVE);bytes32 oversizedId=e.offers.canonicalOfferId(nodeId,1,101,keccak256("terms"),uint64(block.timestamp+100));vm.prank(ALICE);(bool oversizedOffer,)=address(e.offers).call(abi.encodeWithSelector(e.offers.publishOffer.selector,oversizedId,nodeId,uint128(1),uint128(101),keccak256("terms"),uint64(block.timestamp+100)));require(!oversizedOffer,"policy unit ceiling bypass");bytes32 offerId=e.offers.canonicalOfferId(nodeId,1,100,keccak256("terms"),uint64(block.timestamp+100));vm.prank(ALICE);e.offers.publishOffer(offerId,nodeId,1,100,keccak256("terms"),uint64(block.timestamp+100));bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,9);vm.prank(BOB);(bool tooLong,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.openCanonicalSession.selector,offerId,uint128(10),uint64(block.timestamp+61),uint256(9)));require(!tooLong,"policy duration bypass");}
     function testNodeUpdateUsesDeclaredCapabilityAndRequiresInactiveState() public {Env memory e=setup();(bytes32 providerId,bytes32 nodeId)=registerRelayNode(e);e.caps.createGrant(keccak256(abi.encode(DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_UPDATE_NODE,e.auth.scopeNode(providerId,nodeId))),DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_UPDATE_NODE,e.auth.scopeNode(providerId,nodeId),0,0,0,0,0);vm.prank(DELEGATE);e.nodes.updateNode(nodeId,keccak256("endpoint-2"),keccak256("capacity-2"));ResourceNodeRegistry420.Node memory n=e.nodes.getNode(nodeId);require(n.revision==2&&n.endpointHash==keccak256("endpoint-2")&&n.capacityHash==keccak256("capacity-2"),"node update not recorded");vm.prank(ALICE);e.nodes.setState(nodeId,ResourceNodeRegistry420.State.ACTIVE);vm.prank(DELEGATE);(bool activeUpdate,)=address(e.nodes).call(abi.encodeWithSelector(e.nodes.updateNode.selector,nodeId,keccak256("endpoint-3"),keccak256("capacity-3")));require(!activeUpdate,"active node mutated");}
-    function testReceiptSubmissionSupportsScopedDelegateOnly() public {Env memory e=setup();(bytes32 providerId,bytes32 nodeId,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,10);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),10);bytes32 usage=keccak256("delegated-usage");bytes32 receiptId=e.receipts.canonicalReceiptId(sessionId,1,usage);vm.prank(DELEGATE);(bool denied,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,receiptId,sessionId,uint128(1),usage));require(!denied,"ungranted delegate accepted");e.caps.createGrant(keccak256(abi.encode(DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SUBMIT_RECEIPT,e.auth.scopeNode(providerId,nodeId))),DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SUBMIT_RECEIPT,e.auth.scopeNode(providerId,nodeId),0,0,0,0,0);vm.prank(DELEGATE);e.receipts.submitReceipt(receiptId,sessionId,1,usage);require(e.receipts.getReceipt(receiptId).nodeId==nodeId,"delegated receipt missing");}
-    function testReceiptsMustAdvanceAndBeNonzero() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,11);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),11);bytes32 zeroUsage=keccak256("zero");bytes32 zeroReceiptId=e.receipts.canonicalReceiptId(sessionId,0,zeroUsage);vm.prank(ALICE);(bool zeroOk,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,zeroReceiptId,sessionId,uint128(0),zeroUsage));require(!zeroOk,"zero receipt accepted");bytes32 firstUsage=keccak256("first");bytes32 firstReceiptId=e.receipts.canonicalReceiptId(sessionId,2,firstUsage);vm.prank(ALICE);e.receipts.submitReceipt(firstReceiptId,sessionId,2,firstUsage);bytes32 equalUsage=keccak256("equal");bytes32 equalReceiptId=e.receipts.canonicalReceiptId(sessionId,2,equalUsage);vm.prank(ALICE);(bool equalOk,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,equalReceiptId,sessionId,uint128(2),equalUsage));require(!equalOk,"non-advancing receipt accepted");}
-    function testConsumerCanCancelOpenSessionOnly() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,12);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),12);vm.prank(ALICE);(bool unauthorized,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.cancelSession.selector,sessionId));require(!unauthorized,"third-party cancellation");vm.prank(BOB);e.sessions.cancelSession(sessionId);require(e.sessions.getSession(sessionId).state==ResourceSessionRegistry420.State.CANCELLED,"session not cancelled");}
+    function testReceiptSubmissionSupportsScopedDelegateOnly() public {Env memory e=setup();(bytes32 providerId,bytes32 nodeId,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,10);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),10); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);bytes32 usage=keccak256("delegated-usage");bytes32 receiptId=e.receipts.canonicalReceiptId(sessionId,1,usage);vm.prank(DELEGATE);(bool denied,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,receiptId,sessionId,uint128(1),usage));require(!denied,"ungranted delegate accepted");e.caps.createGrant(keccak256(abi.encode(DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SUBMIT_RECEIPT,e.auth.scopeNode(providerId,nodeId))),DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SUBMIT_RECEIPT,e.auth.scopeNode(providerId,nodeId),0,0,0,0,0);vm.prank(DELEGATE);e.receipts.submitReceipt(receiptId,sessionId,1,usage);require(e.receipts.getReceipt(receiptId).nodeId==nodeId,"delegated receipt missing");}
+    function testReceiptsMustAdvanceAndBeNonzero() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,11);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),11); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);bytes32 zeroUsage=keccak256("zero");bytes32 zeroReceiptId=e.receipts.canonicalReceiptId(sessionId,0,zeroUsage);vm.prank(ALICE);(bool zeroOk,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,zeroReceiptId,sessionId,uint128(0),zeroUsage));require(!zeroOk,"zero receipt accepted");bytes32 firstUsage=keccak256("first");bytes32 firstReceiptId=e.receipts.canonicalReceiptId(sessionId,2,firstUsage);vm.prank(ALICE);e.receipts.submitReceipt(firstReceiptId,sessionId,2,firstUsage);bytes32 equalUsage=keccak256("equal");bytes32 equalReceiptId=e.receipts.canonicalReceiptId(sessionId,2,equalUsage);vm.prank(ALICE);(bool equalOk,)=address(e.receipts).call(abi.encodeWithSelector(e.receipts.submitReceipt.selector,equalReceiptId,sessionId,uint128(2),equalUsage));require(!equalOk,"non-advancing receipt accepted");}
+    function testConsumerCanCancelOpenSessionOnly() public {Env memory e=setup();(,,bytes32 offerId)=activateRelay(e);bytes32 sessionId=e.sessions.canonicalSessionId(BOB,offerId,12);vm.prank(BOB);e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),12); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);vm.prank(ALICE);(bool unauthorized,)=address(e.sessions).call(abi.encodeWithSelector(e.sessions.cancelSession.selector,sessionId));require(!unauthorized,"third-party cancellation");vm.prank(BOB);e.sessions.cancelSession(sessionId);require(e.sessions.getSession(sessionId).state==ResourceSessionRegistry420.State.CANCELLED,"session not cancelled");}
 
     function testForgedNonzeroStakeCannotActivateProvider() public {
         Env memory e = setup();
@@ -100,9 +100,9 @@ contract ResourceGenesis420Test {
         bytes32 id=c.positionId(providerId);
         bytes32 session=e.sessions.canonicalSessionId(BOB,offerId,99);
         vm.prank(BOB);
-        e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),99);
+        e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),99); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);
         _ack(e,session,10);
-        e.sessions.bindEconomicSettlementController(address(this));
+        require(e.sessions.economicSettlementController()!=address(0),"payment controller missing");
         vm.prank(ALICE);
         c.requestExit(id);
         vm.warp(c.withdrawableAt(id));
@@ -114,12 +114,12 @@ contract ResourceGenesis420Test {
         (ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.releaseDischargedSession,(session)));
         require(!ok,"closed session premature discharge");
         e.caps.createGrant(keccak256(abi.encode(SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(session))),SETTLER,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,e.auth.scopeSession(session),0,0,0,0,0);
-        vm.prank(SETTLER);
-        e.sessions.markSettled(session,20);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(session);
+        vm.prank(SETTLER); e.sessions.markSettled(session,20);
         vm.prank(ALICE);
         (ok,)=address(c).call(abi.encodeCall(c.withdraw,(id)));
         require(!ok,"legacy settled marker released collateral");
-        e.sessions.releaseDischargedSession(session);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).releaseCollateral(session);
         (ok,)=address(e.sessions).call(abi.encodeCall(e.sessions.releaseDischargedSession,(session)));
         require(!ok && c.outstandingReservations(id)==0,"session discharge replay");
         vm.prank(ALICE);
@@ -131,7 +131,7 @@ contract ResourceGenesis420Test {
         Env memory e = setup();
         (,,bytes32 offerId) = activateRelay(e);
         vm.prank(BOB);
-        bytes32 sessionId = e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),101);
+        bytes32 sessionId = e.sessions.openCanonicalSession(offerId,10,uint64(block.timestamp+100),101); ResourceCollateralFixture420.fundPayment(e.sessions,sessionId);
         _ack(e,sessionId,10);
         vm.prank(BOB);
         e.sessions.closeSession(sessionId);
@@ -161,8 +161,8 @@ contract ResourceGenesis420Test {
         require(!e.auth.isSessionAuthorized(SETTLER,sessionId,action,20),"revoked");
         bytes32 finalGrant = keccak256("final settlement");
         e.caps.createGrant(finalGrant,SETTLER,component,action,scope,20,0,0,0,0);
-        vm.prank(SETTLER);
-        e.sessions.markSettled(sessionId,20);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(sessionId);
+        vm.prank(SETTLER); e.sessions.markSettled(sessionId,20);
         vm.prank(SETTLER);
         (bool replay,) = address(e.sessions).call(abi.encodeCall(e.sessions.markSettled,(sessionId,20)));
         require(!replay,"settlement replay");
@@ -381,7 +381,7 @@ contract ResourceGenesis420Test {
         vm.prank(ALICE);
         e.offers.publishOffer(offer,node,2,1000,keccak256("terms"),uint64(block.timestamp+1000));
         vm.prank(DELEGATE);
-        bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+100),1);
+        bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+100),1); ResourceCollateralFixture420.fundPayment(e.sessions,session);
         require(c.outstandingReservations(position)==1,"missing exposure");
         _denyCollateralIdentity(DELEGATE,address(c),abi.encodeCall(c.requestExit,(position)),ResourceProviderCollateral420.Unauthorized.selector);
         vm.prank(BOB);
@@ -403,9 +403,10 @@ contract ResourceGenesis420Test {
         e.sessions.cancelSession(session);
         require(c.outstandingReservations(position)==1,"cancellation released collateral without discharge");
         _denyCollateralIdentity(BOB,address(c),abi.encodeCall(c.withdraw,(position)),ResourceProviderCollateral420.Unauthorized.selector);
-        e.sessions.bindEconomicSettlementController(address(this));
+        require(e.sessions.economicSettlementController()!=address(0),"payment controller missing");
         _denyCollateralIdentity(DELEGATE,address(e.sessions),abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
-        e.sessions.releaseDischargedSession(session);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(session);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).releaseCollateral(session);
         require(c.outstandingReservations(position)==0,"authorized discharge did not release reservation");
         _denyCollateralIdentity(address(this),address(e.sessions),abi.encodeCall(e.sessions.releaseDischargedSession,(session)),ResourceSessionRegistry420.Unauthorized.selector);
         _denyCollateralIdentity(DELEGATE,address(c),abi.encodeCall(c.withdraw,(position)),ResourceProviderCollateral420.Unauthorized.selector);
@@ -796,7 +797,7 @@ contract ResourceGenesis420Test {
         vm.prank(ALICE);
         e.offers.publishOffer(offer,node,2,100,keccak256("terms"),uint64(block.timestamp+100));
         vm.prank(SETTLER);
-        bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+90),1);
+        bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+90),1); ResourceCollateralFixture420.fundPayment(e.sessions,session);
         bytes32 usage = keccak256("A5.2 usage");
         bytes32 receipt = e.receipts.canonicalReceiptId(session,1,usage);
         bytes memory data = abi.encodeCall(e.receipts.submitReceipt,(receipt,session,uint128(1),usage));
@@ -856,7 +857,7 @@ contract ResourceGenesis420Test {
             ResourceOfferRegistry420.Offer memory o = e.offers.getOffer(offer);
             require(o.nodeId==ids[i] && o.serviceId==services[i] && e.router.canOpen(offer),"offer service binding");
             vm.prank(SETTLER);
-            bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+90),i+1);
+            bytes32 session = e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+90),i+1); ResourceCollateralFixture420.fundPayment(e.sessions,session);
             bytes32 usage = keccak256(abi.encode("A5.3 usage",i));
             bytes32 receipt = e.receipts.canonicalReceiptId(session,1,usage);
             vm.prank(BOB);
@@ -926,7 +927,7 @@ contract ResourceGenesis420Test {
         (bytes32 provider,) = registerRelayNode(e);
         bytes32[4] memory ids = _a53FourNodes(e,provider);
         StorageCapacityRegistry420 capacity = new StorageCapacityRegistry420(address(e.auth),address(e.nodes),address(e.providers));
-        ResourceCollateralFixture420.enable(e.providers,address(capacity));
+        ResourceCollateralFixture420.enable(e.providers,address(capacity)); ResourceCollateralFixture420.payment(capacity,e.caps);
         for (uint256 i; i<4; ++i) {
             _a52Grant(e,provider,ids[i],StorageIds420.ACTION_CONFIGURE_STORAGE_CAPACITY,DELEGATE);
             _a52Grant(e,provider,ids[i],StorageIds420.ACTION_RESERVE_STORAGE_CAPACITY,DELEGATE);
@@ -1096,7 +1097,7 @@ contract ResourceGenesis420Test {
         ResourceOfferRegistry420.Offer memory o=e.offers.getOffer(id);
         require(o.nodeId==node && o.serviceId==ResourceIds420.SERVICE_RELAY && o.unitPrice420==2 && o.maxUnits==100 && o.termsHash==terms && o.validUntil==expiry,"offer mutated");
         vm.prank(BOB);
-        bytes32 session=e.sessions.openCanonicalSession(id,100,expiry,1);
+        bytes32 session=e.sessions.openCanonicalSession(id,100,expiry,1); ResourceCollateralFixture420.fundPayment(e.sessions,session);
         require(e.sessions.getSession(session).maxSpend420==200,"price substitution");
         vm.warp(expiry);
         require(!e.offers.isEffective(id) && !e.router.canOpen(id),"expired offer effective");
@@ -1134,7 +1135,7 @@ contract ResourceGenesis420Test {
         bytes32 expected=keccak256(abi.encode("420/RESOURCE/SESSION/V1",block.chainid,address(registry),consumer,offer,nonce));
         require(registry.canonicalSessionId(consumer,offer,nonce)==expected,"session ABI derivation");
         vm.prank(consumer);
-        id=registry.openCanonicalSession(offer,10,uint64(block.timestamp+90),nonce);
+        id=registry.openCanonicalSession(offer,10,uint64(block.timestamp+90),nonce); ResourceCollateralFixture420.fundPayment(registry,id);
         require(id==expected,"returned session identity");
         ResourceSessionRegistry420.Session memory session=registry.getSession(id);
         require(session.exists && session.consumer==consumer && session.offerId==offer && session.maxUnits==10 && session.maxSpend420==20 && session.state==ResourceSessionRegistry420.State.OPEN,"session binding");
@@ -1190,7 +1191,7 @@ contract ResourceGenesis420Test {
         vm.chainId(42001);
         require(e.sessions.canonicalSessionId(BOB,offer,7)==first,"chain restoration");
         ResourceSessionRegistry420 secondRegistry=new ResourceSessionRegistry420(address(e.offers),address(e.auth));
-        ResourceCollateralFixture420.enable(e.providers,address(secondRegistry));
+        ResourceCollateralFixture420.enable(e.providers,address(secondRegistry)); ResourceCollateralFixture420.payment(secondRegistry,e.caps);
         bytes32 otherRegistry=_a71Open(e,secondRegistry,BOB,offer,7);
         require(otherRegistry!=first && otherRegistry!=otherChain,"registry replay");
         require(e.sessions.collateralReservation(otherRegistry)==0 && secondRegistry.collateralReservation(first)==0,"registry state alias");
@@ -1206,7 +1207,7 @@ contract ResourceGenesis420Test {
         _denyCollateralIdentity(BOB,address(e.sessions),abi.encodeCall(e.sessions.openCanonicalSession,(offer,uint128(0),expiry,uint256(7))),ResourceSessionRegistry420.InvalidSession.selector);
         require(!e.sessions.isOpen(target) && e.sessions.collateralReservation(target)==0,"invalid units reserved");
         vm.prank(BOB);
-        bytes32 accepted=e.sessions.openCanonicalSession(offer,1000,expiry,7);
+        bytes32 accepted=e.sessions.openCanonicalSession(offer,1000,expiry,7); ResourceCollateralFixture420.fundPayment(e.sessions,accepted);
         require(accepted==target && e.sessions.getSession(accepted).maxSpend420==2000,"exact offer maximum denied");
         vm.warp(e.offers.getOffer(offer).validUntil);
         bytes32 expired=e.sessions.canonicalSessionId(BOB,offer,8);
@@ -1309,8 +1310,8 @@ contract ResourceGenesis420Test {
         _a73Grant(e,session,7,100,0,0,0,0);
         _a73Denied(e,provider,session,SETTLER,abi.encodeCall(e.sessions.markSettled,(session,uint256(21))),ResourceSessionRegistry420.InvalidState.selector);
         bytes32 siblingBefore=_a73Snapshot(e,provider,sibling);
-        vm.prank(SETTLER);
-        e.sessions.markSettled(session,20);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(session);
+        vm.prank(SETTLER); e.sessions.markSettled(session,20);
         require(e.sessions.getSession(session).state==ResourceSessionRegistry420.State.SETTLED,"exact cap settlement");
         require(_a73Snapshot(e,provider,sibling)==siblingBefore,"settlement affected sibling");
         _a73Terminal(e,provider,offer,session,72);
@@ -1479,9 +1480,8 @@ contract ResourceGenesis420Test {
             _a73Denied(e,provider,a,actors[i],abi.encodeCall(e.sessions.markSettled,(a,uint256(8))),ResourceSessionRegistry420.Unauthorized.selector);
         }
         _a73Denied(e,provider,a,SETTLER,abi.encodeCall(e.sessions.markSettled,(a,uint256(21))),ResourceSessionRegistry420.InvalidState.selector);
-        vm.prank(SETTLER);
-        e.sessions.markSettled(a,8);
-        require(e.sessions.getSession(a).state==ResourceSessionRegistry420.State.SETTLED,"marker missing");
+        _a73Denied(e,provider,a,SETTLER,abi.encodeCall(e.sessions.markSettled,(a,uint256(8))),ResourceSessionRegistry420.InvalidState.selector);
+        require(e.sessions.getSession(a).state==ResourceSessionRegistry420.State.CLOSED,"unpaid marker accepted");
         require(c.outstandingExposure(pos)==40 && c.outstandingReservations(pos)==2,"marker/cancel discharged exposure");
         require(!e.sessions.collateralReleased(a) && !e.sessions.collateralReleased(b),"marker/cancel released collateral");
         require(keccak256(abi.encode(c.getPosition(pos)))==beforePosition && c.custodyInvariant(),"marker changed custody");
@@ -1503,12 +1503,11 @@ contract ResourceGenesis420Test {
         _ack(e,a,10);
         ResourceProviderCollateral420 c=ResourceProviderCollateral420(address(e.providers.collateral()));
         bytes32 pos=c.positionId(provider);
-        address controller=address(new A75DischargeBoundaryHarness420());
+        address controller=e.sessions.economicSettlementController();
         address sibling=address(new A75DischargeBoundaryHarness420());
         _denyCollateralIdentity(ALICE,address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(controller)),ResourceSessionRegistry420.Unauthorized.selector);
         _denyCollateralIdentity(address(this),address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(BOB)),ResourceSessionRegistry420.Unauthorized.selector);
-        require(e.sessions.economicSettlementController()==address(0) && e.sessions.economicSettlementCodeHash()==0,"denied binding mutated state");
-        e.sessions.bindEconomicSettlementController(controller);
+        require(e.sessions.economicSettlementController()==controller && e.sessions.economicSettlementCodeHash()==controller.codehash,"denied binding mutated state");
         require(e.sessions.economicSettlementController()==controller && e.sessions.economicSettlementCodeHash()==controller.codehash,"binding mismatch");
         _denyCollateralIdentity(address(this),address(e.sessions),abi.encodeCall(e.sessions.bindEconomicSettlementController,(sibling)),ResourceSessionRegistry420.Unauthorized.selector);
         require(e.sessions.economicSettlementController()==controller,"controller replaced");
@@ -1519,8 +1518,8 @@ contract ResourceGenesis420Test {
         vm.prank(BOB);
         e.sessions.cancelSession(b);
         _a73Grant(e,a,1,20,0,0,0,0);
-        vm.prank(SETTLER);
-        e.sessions.markSettled(a,20);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(a);
+        vm.prank(SETTLER); e.sessions.markSettled(a,20);
         address[5] memory actors=[ALICE,BOB,SETTLER,address(this),sibling];
         for(uint256 i;i<actors.length;++i) {
             _a75RejectRelease(e,provider,a,actors[i]);
@@ -1534,11 +1533,12 @@ contract ResourceGenesis420Test {
         bytes32 beforePosition=keccak256(abi.encode(c.getPosition(pos)));
         uint256 vaultBalance=address(c.vault()).balance;
         // Exercise only the trusted caller boundary, not economic proof.
-        A75DischargeBoundaryHarness420(controller).release(e.sessions,a);
+        ResourcePaymentSettlement420(controller).releaseCollateral(a);
         require(e.sessions.collateralReleased(a) && !e.sessions.collateralReleased(b) && !e.sessions.collateralReleased(cSession),"foreign reservation released");
         require(c.outstandingExposure(pos)==40 && c.outstandingReservations(pos)==2,"wrong reservation decrement");
         _a75RejectRelease(e,provider,a,controller);
-        A75DischargeBoundaryHarness420(controller).release(e.sessions,b);
+        ResourcePaymentSettlement420(controller).discharge(b);
+        ResourcePaymentSettlement420(controller).releaseCollateral(b);
         require(e.sessions.collateralReleased(b) && !e.sessions.collateralReleased(cSession),"cancel release isolation");
         require(c.outstandingExposure(pos)==20 && c.outstandingReservations(pos)==1,"wrong remaining exposure");
         require(keccak256(abi.encode(c.getPosition(pos)))==beforePosition && address(c.vault()).balance==vaultBalance && c.custodyInvariant(),"reservation release moved custody");

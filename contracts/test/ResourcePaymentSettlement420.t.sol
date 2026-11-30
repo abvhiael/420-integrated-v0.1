@@ -5,7 +5,7 @@ import "./ResourceGenesis420.t.sol";
 contract ResourcePaymentSettlement420Test is ResourceGenesis420Test {
     function _paymentSetup() internal returns(Env memory e,ResourcePaymentSettlement420 p,bytes32 offer) {
         e=setup();
-        p=ResourceCollateralFixture420.payment(e.sessions,e.caps);
+        p=ResourcePaymentSettlement420(e.sessions.economicSettlementController());
         (,,offer)=activateRelay(e);
     }
     function _open(Env memory e,bytes32 offer,uint256 nonce) internal returns(bytes32 id) {

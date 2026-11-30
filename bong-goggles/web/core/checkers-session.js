@@ -7,7 +7,9 @@ export function normalizeCheckersSession(r,id){
  const s=r?.data?.session,v=normalizeCheckersState(s?.privateView);
  if(!safe(r)||!v||!isSubjectID(id)||s.id!==id||!isSubjectID(s.roomId)||s.gameId!=='checkers'||s.seatCount!==2||!colors[s.viewerSeat]||!Number.isSafeInteger(s.sequence)||s.sequence<1||!['active','finished','resigned','timed_out'].includes(s.status))return null;
  if((s.status==='active')!==(v.phase==='active')||s.turnSeat!==(v.turn===null?null:colors.indexOf(v.turn))||s.winnerSeat!==(v.winner===null?null:colors.indexOf(v.winner)))return null;
- return {id,roomId:s.roomId,sequence:s.sequence,seat:s.viewerSeat,view:v,reason:typeof s.finishedReason==='string'?s.finishedReason:''};
+ const deadline=s.deadline==null?null:Date.parse(s.deadline);
+ if(deadline!==null&&(!Number.isFinite(deadline)||s.status!=='active'))return null;
+ return {id,roomId:s.roomId,sequence:s.sequence,seat:s.viewerSeat,view:v,deadline,reason:typeof s.finishedReason==='string'?s.finishedReason:''};
 }
 export function normalizeCheckersActions(r,s){
  if(!safe(r)||r.data.sequence!==s.sequence||!Array.isArray(r.data.actions)||r.data.actions.length>256)return null;
@@ -34,7 +36,7 @@ export function normalizeCheckersPlayers(r,s){
  return out[colors[s.seat]].kind==='human'?out:null;
 }
 export function normalizeCheckersHistory(r,s){
- if(!safe(r)||r.data.sequence!==s.sequence||!Array.isArray(r.data.moves)||r.data.moves.length>8192||!['','resignation','agreement','threefold','quiet-limit','no-legal-moves'].includes(r.data.reason))return null;
+ if(!safe(r)||r.data.sequence!==s.sequence||!Array.isArray(r.data.moves)||r.data.moves.length>8192||!['','resignation','agreement','threefold','quiet-limit','no-legal-moves','timed_out'].includes(r.data.reason))return null;
  const moves=r.data.moves;
  if(moves.some((m,i)=>!m||m.sequence!==i+2||![0,1].includes(m.seat)||!['move','move-offer-draw','resign','accept-draw'].includes(m.type)||(m.type.startsWith('move')?![m.from,m.to].every(x=>Number.isInteger(x)&&x>=0&&x<64&&((x>>3)+x%8)%2===1):m.from!==undefined||m.to!==undefined)))return null;
  if(moves.length!==s.view.revision||s.view.phase==='finished'!==Boolean(r.data.reason))return null;

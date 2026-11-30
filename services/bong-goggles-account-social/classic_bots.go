@@ -130,6 +130,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e!=nil{return false,e}
  if e=ctx.Err();e!=nil{return false,e}
  if game=="checkers"{
+  if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};if rec.Status!="active"{return false,tx.Commit()}
   // Never commit a move after the authoritative turn deadline, even if
   // it expired while the search or journal verification was in progress.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}

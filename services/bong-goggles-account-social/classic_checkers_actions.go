@@ -67,5 +67,6 @@ func (s *ClassicSessions) CheckersHistory(ctx context.Context,viewer,id string,s
  frame,e:=a.decode(rec.State);if e!=nil{return nil,"",e}
  d,e:=ckDecode(frame);if e!=nil{return nil,"",e}
  if e=tx.Commit();e!=nil{return nil,"",e}
+ if rec.Status=="timed_out"{return out,"timed_out",nil}
  return out,d.Reason,nil
 }

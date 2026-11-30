@@ -130,6 +130,7 @@ def main():
         finally:
             historical.run(["git","worktree","remove","--force",str(work)])
     report = []
+    metering = "bindReceiptRegistry" in (ROOT/"contracts/src/resource/ResourceSessionRegistry420.sol").read_text()
     for name in names:
         old,new = before[name],after[name]
         oldabi = {historical.canonical(a):a for a in old["abi"]}
@@ -140,6 +141,11 @@ def main():
         for expected in A92_ABI_ADDITIONS.get(name, []):
             assert expected in added, (name, "missing approved A9.2 ABI", expected, added)
             added.remove(expected)
+        if metering and name in {"ResourceSessionRegistry420", "ResourceReceiptRegistry420"}:
+            names8a4 = {"UsageAcknowledged", "UsageDisputed", "UsageFinalized", "SessionExpired", "ReceiptRegistryBound", "acknowledgeUsage", "disputeUsage", "finalizeExpiredSession", "getMetering", "bindReceiptRegistry", "receiptRegistry", "receiptRegistryCodeHash", "acknowledgedReceipt"} if name == "ResourceSessionRegistry420" else {"matchesReceipt"}
+            extra = [x for x in added if x.get("name") in names8a4]
+            assert {x["name"] for x in extra} == names8a4, (name, extra)
+            added = [x for x in added if x not in extra]
         if name == "ResourceSessionRegistry420":
             # Legacy selector remains but deliberately rejects arbitrary IDs.
             assert len(removed)==1 and removed[0]["name"]=="openSession", removed
@@ -171,6 +177,9 @@ def main():
         newlayout = historical.normalized_layout(new["storageLayout"])
         if name in {"ResourceProviderRegistry420", "ResourceNodeRegistry420"}:
             assert newlayout[:-1]==oldlayout and newlayout[-1]["label"]=="_registrationConsent" and newlayout[-1]["type"]["label"]=="mapping(bytes32 => bytes32)", (name,"unapproved layout delta")
+        elif metering and name == "ResourceSessionRegistry420":
+            assert newlayout[:len(oldlayout)] == oldlayout
+            assert [x["label"] for x in newlayout[len(oldlayout):]] == ["_metering", "receiptRegistry", "receiptRegistryCodeHash", "acknowledgedReceipt"], newlayout
         else:
             check_a8_layout(name, oldlayout, newlayout)
         report.append({"contract":name,"removedABI":removed,"addedABI":all_added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],

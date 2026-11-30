@@ -425,6 +425,13 @@
       "manifest": "docs/audit/420RESOURCE-8A3-final-evidence/manifest.json",
       "checksum_manifest": "docs/audit/420RESOURCE-8A3-final-evidence/SHA256SUMS",
       "external_token_v3_dependency": "GENESIS_V4_NOT_RESOURCE_DEFECT"
+    },
+    "session_metering": {
+      "stage": "8A.4",
+      "receipt_binding": "GovernanceTimelock calls bindReceiptRegistry after deployment; verify reciprocal graph and runtime codehash before admission",
+      "final_usage": "Consumer owner acknowledges exact authenticated receipt; final units frozen at termination; settlement marker exact price times units",
+      "suspension": "No new admission; existing bounded receipt reporting and acknowledgement remain allowed",
+      "discharge": "8A.5; no automatic release"
     }
   }
 }

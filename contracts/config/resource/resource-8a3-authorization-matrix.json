@@ -443,7 +443,7 @@
         "action": null,
         "scope": "sessionId",
         "service": "All canonical service classes",
-        "economicLimits": "No collateral release",
+        "economicLimits": "Freeze acknowledged units times immutable accepted price; retain collateral",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "OPEN→CLOSED",
         "openFinding": "none"
@@ -457,7 +457,7 @@
         "action": null,
         "scope": "sessionId",
         "service": "All canonical service classes",
-        "economicLimits": "No collateral release",
+        "economicLimits": "Freeze acknowledged units times immutable accepted price; retain collateral",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "OPEN→CANCELLED",
         "openFinding": "none"
@@ -471,9 +471,9 @@
         "action": "ResourceIds420.ACTION_SETTLE",
         "scope": "scopeSession(sessionId)",
         "service": "All canonical service classes",
-        "economicLimits": "Amount <= maxSpend420 and grant per-call limit; period-limited grants denied",
+        "economicLimits": "Exact immutable final acknowledged amount; per-call grant bound; period-limited grants denied",
         "governanceEmergency": "No direct governance override",
-        "lifecycle": "CLOSED→SETTLED; marker only",
+        "lifecycle": "CLOSED or nonzero CANCELLED to SETTLED; marker only",
         "openFinding": "A7.5 marker only; period-limited grants denied; actual economic discharge belongs to 8A.5"
       },
       {
@@ -502,6 +502,62 @@
         "economicLimits": "Release exact reservation once",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "SETTLED/CANCELLED; not already released; 8A.5 discharge authority required",
+        "openFinding": "none"
+      },
+      {
+        "operation": "bindReceiptRegistry",
+        "principal": "GovernanceTimelock",
+        "directOwnership": "GovernanceTimelock",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Reciprocal session/offer/node graph; pinned registry codehash",
+        "service": "All canonical service classes",
+        "economicLimits": "No value transfer",
+        "governanceEmergency": "No bypass",
+        "lifecycle": "One-time binding",
+        "openFinding": "none"
+      },
+      {
+        "operation": "acknowledgeUsage",
+        "principal": "Consumer owner",
+        "directOwnership": "Consumer owner",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Exact canonical authenticated receipt for session",
+        "service": "All canonical service classes",
+        "economicLimits": "Strictly increasing accepted units <= cap",
+        "governanceEmergency": "No bypass",
+        "lifecycle": "Open unexpired only",
+        "openFinding": "none"
+      },
+      {
+        "operation": "disputeUsage",
+        "principal": "Consumer owner",
+        "directOwnership": "Consumer owner",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Session usage evidence hash",
+        "service": "All canonical service classes",
+        "economicLimits": "No change to accepted usage",
+        "governanceEmergency": "No bypass",
+        "lifecycle": "Open unexpired only",
+        "openFinding": "none"
+      },
+      {
+        "operation": "finalizeExpiredSession",
+        "principal": "Any caller",
+        "directOwnership": "Any caller",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Expired session",
+        "service": "All canonical service classes",
+        "economicLimits": "Freeze accepted units times price",
+        "governanceEmergency": "No bypass",
+        "lifecycle": "OPEN to CLOSED after expiry",
         "openFinding": "none"
       }
     ],

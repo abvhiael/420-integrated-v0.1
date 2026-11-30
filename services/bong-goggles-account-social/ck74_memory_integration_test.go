@@ -50,12 +50,19 @@ func TestCK74MixedPersistentMemory(t *testing.T){
  h.Sessions.Rules=resolve;if e=h.Sessions.EnableBots(policies);e!=nil{t.Fatal(e)}
  games:=[]string{"chess","cribbage","scrabble","checkers"}
  matches:=make(map[string]string)
- for _,game:=range games{
+ history:=make(map[string][]string)
+ startMatch:=func(t *testing.T,game string)string{
+  t.Helper()
+  var e error
   var room ClassicRoomView
   if game=="scrabble"{room,e=h.Rooms.CreateWithFormat(ctx,memberA,game,"private",2,"17:classic-salad:untimed");if e!=nil{t.Fatal(e)}}else{room=bc05Create(t,h,host,game,"private",2)}
   code,room:=bc05Change(t,h,host,room.ID,room.Revision,1,"bot",map[string]any{"difficulty":"medium"})
   if code!=200||room.Status!="ready"{t.Fatal(game,code,room)}
-  matches[game]=bc06Start(t,h,host,room.ID).ID
+  return bc06Start(t,h,host,room.ID).ID
+ }
+ for _,game:=range games{
+  matches[game]=startMatch(t,game)
+  history[game]=[]string{matches[game]}
  }
  get:=func(t *testing.T,id string)ClassicSessionView{
   t.Helper();w:=request(h,"GET","/v1/classic-sessions/"+id,"",host)
@@ -108,12 +115,21 @@ func TestCK74MixedPersistentMemory(t *testing.T){
   start:=make(chan struct{})
   for _,game:=range games{game:=game;wg.Add(1);go func(){defer wg.Done();<-start
    t.Run(game+"-batch-"+string(rune('0'+round)),func(t *testing.T){
-    id:=matches[game];a:=adapters[game]
+    muCK74.Lock();id:=matches[game];muCK74.Unlock();a:=adapters[game]
     for step:=0;step<6;step++{
      if ctx.Err()!=nil{t.Fatal(ctx.Err())}
      if w:=request(h,"GET","/v1/me","",host);w.Code!=200{t.Fatal("auth poll",w.Code)}
      view:=get(t,id)
-     if view.Status!="active"{break}
+     if view.Status!="active"{
+      if view.Status!="finished"{t.Fatal("unexpected terminal status",game,view.Status)}
+      if e:=cold.VerifyRules(ctx,id);e!=nil{t.Fatal("completed match replay",game,e)}
+      // A valid early finish must not reduce the concurrent workload.
+      // Start a new server-owned match instead of skipping later actions.
+      id=startMatch(t,game)
+      muCK74.Lock();matches[game]=id;history[game]=append(history[game],id);muCK74.Unlock()
+      view=get(t,id)
+      if view.Status!="active"{t.Fatal("replacement match inactive",game,view.Status)}
+     }
      rec:=r6Record(t,store,id);if rec.Sequence!=view.Sequence||rec.TurnSeat==nil{t.Fatal("snapshot mismatch")}
      if *rec.TurnSeat==1{
       moved,e:=cold.RunBotTurn(ctx,id);if e!=nil||!moved{t.Fatal("bot turn",e)}
@@ -160,11 +176,17 @@ func TestCK74MixedPersistentMemory(t *testing.T){
   if m.HeapAlloc>128<<20||m.HeapAlloc>base.HeapAlloc+32<<20||runtime.NumGoroutine()>goroutines+32||len(ckBotSearchSlots)!=0{t.Fatal("retained resources exceeded")}
  }
  for _,game:=range games{
-  if totals[game]<8||bots[game]<2{t.Fatal("insufficient sustained gameplay",game,totals[game],bots[game])}
-  id:=matches[game];if e=cold.VerifyRules(ctx,id);e!=nil{t.Fatal("journal recovery",game,e)}
-  view:=get(t,id);var moves int64
-  if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_rule_moves WHERE session_id=$1",id).Scan(&moves);e!=nil||moves!=view.Sequence-1{t.Fatal("journal cardinality",game,moves,view.Sequence,e)}
-  t.Logf("CK74 game=%s actions=%d computer=%d sequence=%d",game,totals[game],bots[game],view.Sequence)
+  if totals[game]!=36||bots[game]<2{t.Fatal("insufficient sustained gameplay",game,totals[game],bots[game])}
+  var allMoves int64
+  for _,id:=range history[game]{
+   if e=cold.VerifyRules(ctx,id);e!=nil{t.Fatal("journal recovery",game,e)}
+   view:=get(t,id);var moves int64
+   if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_rule_moves WHERE session_id=$1",id).Scan(&moves);e!=nil||moves!=view.Sequence-1{t.Fatal("journal cardinality",game,moves,view.Sequence,e)}
+   allMoves+=moves
+  }
+  expected:=int64(totals[game]);if game=="checkers"{expected++}
+  if allMoves!=expected{t.Fatal("aggregate journal cardinality",game,allMoves,expected)}
+  t.Logf("CK74 game=%s actions=%d computer=%d matches=%d journalMoves=%d",game,totals[game],bots[game],len(history[game]),allMoves)
  }
  t.Logf("CK74 peak sampled heap=%d peak goroutines=%d",peak,peakTasks)
 }

@@ -30,6 +30,7 @@ export function resolveRoute(pathname='/'){
   const normalized=typeof pathname==='string'&&pathname?pathname.replace(/\/+$/,'')||'/':'/';
   const fixed=BY_PATH.get(normalized);
   if(fixed)return fixed;
+  if(normalized==='/games/rooms/checkers')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'checkers'});
   if(normalized==='/games/rooms/labyrinth-cribbage')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'labyrinth-cribbage'});
   if(/^\/games\/rooms\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(normalized))
     return Object.freeze({id:'classic-room',roomId:normalized.slice('/games/rooms/'.length),path:normalized,label:'Multiplayer room',icon:'♟',requiresSession:false});

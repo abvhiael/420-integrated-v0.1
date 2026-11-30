@@ -10,8 +10,9 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
  const create=root.querySelector('[data-classic-room-create]');
  if(create){
   const fixedGame=roomGameId==='labyrinth-cribbage'?'labyrinth-cribbage':null;
+  const checkersGame=roomGameId==='checkers'?'checkers':null;
   const syncSeats=()=>{
-   const game=fixedGame??create.elements.namedItem('gameId')?.value,range=ROOM_LIMITS[game];
+   const game=fixedGame??checkersGame??create.elements.namedItem('gameId')?.value,range=ROOM_LIMITS[game];
    const select=create.elements.namedItem('seatCount');
    if(!select||!range)return;
    for(const option of select.options){
@@ -28,6 +29,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
   create.addEventListener('submit',async event=>{
    event.preventDefault();const data=new FormData(create);
    const gameId=fixedGame??data.get('gameId');
+   if(checkersGame&&gameId!==checkersGame)return;
    try{
     const next=await classicRoomsController.act('create',{
      gameId,visibility:data.get('visibility'),

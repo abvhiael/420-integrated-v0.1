@@ -1,0 +1,24 @@
+name: Resource A11.2 SDK integration
+on:
+  pull_request:
+    paths:
+      - 'sdk/storage420/**'
+      - 'scripts/resource-a112-vectors.py'
+      - '.github/workflows/resource-a11-2-sdk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - run: python3 scripts/resource-a112-vectors.py
+      - run: go test ./sdk/storage420 -count=1

@@ -1,3 +1,4 @@
+import {renderAchievements,loadDeviceAchievements,achievementIDs} from './checkers-achievements.js';
 import {createPracticeStore} from './checkers-persistence.js';
 import {normalizeClassicRoom} from './classic-rooms.js';
 import {isSubjectID} from './account-social.js';
@@ -34,6 +35,7 @@ export async function showCheckersHistory(panel,c,doc,win=window){
  const practice=practiceSummary(win);
  if(practice)link(panel,'/games/checkers/play','Resume '+(practice.mode==='local'?'local two-player':'computer · '+practice.difficulty)+' · '+practice.turn+' to move');
  else{const p=doc.createElement('p');p.textContent='No unfinished practice game on this device.';panel.append(p);}
+ renderAchievements(panel,doc,loadDeviceAchievements(win),'Device-only practice achievements');
  const account=doc.createElement('section');panel.append(account);
  if(!c.client.enabled){account.textContent='Account multiplayer unavailable.';return;}
  account.textContent='Loading account games…';
@@ -44,6 +46,8 @@ export async function showCheckersHistory(panel,c,doc,win=window){
   if(!h||(await c.principal())?.subject!==me.subject)throw Error('History unavailable');
   if(!live())return;
   account.replaceChildren();
+  renderAchievements(account,doc,h.achievements||[],'Verified account achievements (recent completed matches)');
+  const policy=doc.createElement('p');policy.textContent='Ranked multiplayer and public leaderboards are not enabled.';account.append(policy);
   const stats=doc.createElement('p');stats.textContent='Recent matches: '+h.stats.completed+' completed · '+h.stats.wins+' wins · '+h.stats.losses+' losses · '+h.stats.draws+' draws';account.append(stats);
   const button=(p,label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',async()=>{if(b.disabled||!live())return;const group=p.querySelectorAll('button');for(const x of group)x.disabled=true;try{if((await c.principal())?.subject!==me.subject||!live())throw Error('Account changed');await fn();}catch{if(live()){const n=doc.createElement('span');n.textContent=' Request not confirmed. Refresh My Games before retrying.';p.append(n);}}finally{for(const x of group)x.disabled=false;}});p.append(b);};
   heading(account,'Pending invitations');

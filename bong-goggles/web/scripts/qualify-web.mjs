@@ -201,7 +201,19 @@ for(const [name,baseline] of Object.entries(ck12Baseline)){
 const cfg=JSON.parse(await readFile(resolve(root,'runtime-config.json'),'utf8'));
 if(cfg.features?.checkersProduction!==false)throw Error('Unqualified Checkers activation');
 if(ck12Bytes>12*1024)throw Error('CK-1.2 static allowance exceeded');
-const regularFiles=files.filter(f=>!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+// CK-8 history and achievements are standalone Checkers modules, not base
+// application assets. Require exact paths, individual limits and a combined
+// allowance; count them once in the overall published asset total.
+const ck8New=Object.freeze({'core/checkers-history.js':12*1024,'core/checkers-achievements.js':4*1024});
+let ck8Bytes=0;
+for(const [name,cap] of Object.entries(ck8New)){
+ const f=files.find(f=>normalize(f.path)===name);
+ if(!f||!Number.isSafeInteger(f.size)||f.size<1||f.size>cap)throw Error('CK-8 module budget '+name);
+ ck8Bytes+=f.size;
+}
+if(ck8Bytes>16*1024)throw Error('CK-8 scoped history and achievements budget exceeded');
+console.log('CK-8 scoped history and achievements bytes:',ck8Bytes);
+const regularFiles=files.filter(f=>!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0);
 const practiceJs=regularFiles.find(f=>normalize(f.path)==='core/chaos-practice-table.js')?.size;
 const practiceCss=regularFiles.find(f=>normalize(f.path)==='ccc-practice.css')?.size;
@@ -619,7 +631,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&originalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&originalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

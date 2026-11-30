@@ -18,6 +18,7 @@ type CheckersPersonalHistory struct {
  Matches []CheckersRecordedMatch `json:"matches"`
  Stats ClassicHistoryStats `json:"stats"`
  Invitations []CheckersInvitation `json:"invitations"`
+ Achievements []string `json:"achievements"`
 }
 type CheckersInvitation struct {
  RoomID string `json:"roomId"`
@@ -39,7 +40,7 @@ type CheckersReplayFrame struct {
 // block policy as the session API. Statistics cover the visible recent sample.
 func(s *ClassicSessions) CheckersPersonalHistory(ctx context.Context,viewer string)(CheckersPersonalHistory,error){
  draws:=0
- out:=CheckersPersonalHistory{Matches:[]CheckersRecordedMatch{},Invitations:[]CheckersInvitation{},Stats:ClassicHistoryStats{Draws:&draws}}
+ out:=CheckersPersonalHistory{Matches:[]CheckersRecordedMatch{},Invitations:[]CheckersInvitation{},Achievements:[]string{},Stats:ClassicHistoryStats{Draws:&draws}}
  if !uuid.MatchString(viewer){return out,ErrInvalid}
  rows,e:=s.Store.DB.QueryContext(ctx,`SELECT sess.id FROM bg_account_social.classic_sessions sess
  WHERE sess.game_id='checkers' AND EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats p WHERE p.room_id=sess.room_id AND p.controller='human' AND p.subject=$1)
@@ -63,6 +64,7 @@ func(s *ClassicSessions) CheckersPersonalHistory(ctx context.Context,viewer stri
     if v.WinnerSeat==nil{m.Result="draw";draws++}else if *v.WinnerSeat==v.ViewerSeat{m.Result="win";out.Stats.Wins++}else{m.Result="loss";out.Stats.Losses++}
    }
   }
+  if m.Result=="win"||m.Result=="loss"||m.Result=="draw"{ids,e:=s.checkersMatchAchievements(ctx,viewer,m);if e!=nil{return out,e};for _,id:=range ids{found:=false;for _,existing:=range out.Achievements{if existing==id{found=true;break}};if !found{out.Achievements=append(out.Achievements,id)}}}
   out.Matches=append(out.Matches,m)
  }
  rows,e=s.Store.DB.QueryContext(ctx,`SELECT i.room_id,i.seat_index,i.inviter,i.expires_at,r.revision,COALESCE(m.source_session_id::text,'')

@@ -101,9 +101,12 @@ contract ResourceReceiptRegistry420 is I420System {
         emit ReceiptSubmitted(receiptId, sessionId, o.nodeId, cumulativeUnits, usageHash, observedAt);
     }
 
-    function matchesReceipt(bytes32 id, bytes32 sessionId, uint128 units, bytes32 usageHash)
-        external view returns (bool)
-    {
+    function matchesReceipt(
+        bytes32 id,
+        bytes32 sessionId,
+        uint128 units,
+        bytes32 usageHash
+    ) external view returns (bool) {
         Receipt storage r = _receipts[id];
         return r.exists && r.sessionId == sessionId && r.cumulativeUnits == units && r.usageHash == usageHash;
     }

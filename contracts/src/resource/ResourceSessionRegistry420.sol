@@ -12,8 +12,17 @@ interface IResourceMeteringReceipt420 {
     function sessions() external view returns (address);
     function offers() external view returns (address);
     function nodes() external view returns (address);
-    function canonicalReceiptId(bytes32 sessionId, uint128 units, bytes32 usageHash) external view returns (bytes32);
-    function matchesReceipt(bytes32 id, bytes32 sessionId, uint128 units, bytes32 usageHash) external view returns (bool);
+    function canonicalReceiptId(
+        bytes32 sessionId,
+        uint128 units,
+        bytes32 usageHash
+    ) external view returns (bytes32);
+    function matchesReceipt(
+        bytes32 id,
+        bytes32 sessionId,
+        uint128 units,
+        bytes32 usageHash
+    ) external view returns (bool);
 }
 
 contract ResourceSessionRegistry420 is I420System {
@@ -173,15 +182,19 @@ contract ResourceSessionRegistry420 is I420System {
     ) external {
         authorization.requireSettlementSessionScope(msg.sender, sessionId, settledAmount420);
         Session storage s = _get(sessionId);
-        if (settledAmount420 > s.maxSpend420
-            || (s.state != State.CLOSED && (s.state != State.CANCELLED || _metering[sessionId].finalAmount420 == 0))) {
+        if (
+            settledAmount420 > s.maxSpend420
+                || (s.state != State.CLOSED && (s.state != State.CANCELLED || _metering[sessionId].finalAmount420 == 0))
+        ) {
             revert InvalidState();
         }
         if (!authorization.isSessionAuthorized(msg.sender, sessionId, ResourceIds420.ACTION_SETTLE, settledAmount420)) {
             revert Unauthorized();
         }
-        if (!_metering[sessionId].finalized || settledAmount420 != _metering[sessionId].finalAmount420
-            || (s.state == State.CANCELLED && settledAmount420 == 0)) revert InvalidState();
+        if (
+            !_metering[sessionId].finalized || settledAmount420 != _metering[sessionId].finalAmount420
+                || (s.state == State.CANCELLED && settledAmount420 == 0)
+        ) revert InvalidState();
         s.state = State.SETTLED;
         emit SessionSettled(sessionId, settledAmount420);
     }
@@ -216,7 +229,9 @@ contract ResourceSessionRegistry420 is I420System {
         Session storage s = _get(sessionId);
         if (
             msg.sender != economicSettlementController || msg.sender.codehash != economicSettlementCodeHash
-                || (s.state != State.SETTLED && (s.state != State.CANCELLED || _metering[sessionId].finalAmount420 != 0)) || collateralReleased[sessionId]
+                || (s.state != State.SETTLED
+                    && (s.state != State.CANCELLED || _metering[sessionId].finalAmount420 != 0))
+                || collateralReleased[sessionId]
         ) revert Unauthorized();
         collateralReleased[sessionId] = true;
         offers.providers().collateral().releaseExposure(collateralReservation[sessionId]);
@@ -224,25 +239,37 @@ contract ResourceSessionRegistry420 is I420System {
 
     /// @notice Consumer accepts an exact cumulative claim, independently of the reporting principal.
     /// The consumer is responsible for checking the off-chain evidence before accepting it.
-    function bindReceiptRegistry(address registry) external {
+    function bindReceiptRegistry(
+        address registry
+    ) external {
         authorization.requireOwnerExecution(msg.sender);
-        if (msg.sender != offers.providers().governanceTimelock() || receiptRegistry != address(0)
-            || registry.code.length == 0) revert Unauthorized();
+        if (
+            msg.sender != offers.providers().governanceTimelock() || receiptRegistry != address(0)
+                || registry.code.length == 0
+        ) revert Unauthorized();
         IResourceMeteringReceipt420 candidate = IResourceMeteringReceipt420(registry);
-        if (candidate.sessions() != address(this) || candidate.offers() != address(offers)
-            || candidate.nodes() != address(offers.nodes())) revert InvalidSession();
+        if (
+            candidate.sessions() != address(this) || candidate.offers() != address(offers)
+                || candidate.nodes() != address(offers.nodes())
+        ) revert InvalidSession();
         receiptRegistry = registry;
         receiptRegistryCodeHash = registry.codehash;
         emit ReceiptRegistryBound(registry, registry.codehash);
     }
 
-    function acknowledgeUsage(bytes32 sessionId, uint128 units, bytes32 usageHash) external {
+    function acknowledgeUsage(
+        bytes32 sessionId,
+        uint128 units,
+        bytes32 usageHash
+    ) external {
         Session storage s = _get(sessionId);
         if (msg.sender != s.consumer) revert Unauthorized();
         authorization.requireOwnerExecution(msg.sender);
         Metering storage m = _metering[sessionId];
-        if (s.state != State.OPEN || block.timestamp > s.expiresAt || units <= m.acknowledgedUnits
-            || units > s.maxUnits || usageHash == 0) revert InvalidState();
+        if (
+            s.state != State.OPEN || block.timestamp > s.expiresAt || units <= m.acknowledgedUnits || units > s.maxUnits
+                || usageHash == 0
+        ) revert InvalidState();
         if (receiptRegistry == address(0) || receiptRegistry.codehash != receiptRegistryCodeHash) {
             revert InvalidState();
         }
@@ -258,7 +285,10 @@ contract ResourceSessionRegistry420 is I420System {
     }
 
     /// @notice Reject an unaccepted claim without reversing previously accepted usage.
-    function disputeUsage(bytes32 sessionId, bytes32 usageHash) external {
+    function disputeUsage(
+        bytes32 sessionId,
+        bytes32 usageHash
+    ) external {
         Session storage s = _get(sessionId);
         if (msg.sender != s.consumer) revert Unauthorized();
         authorization.requireOwnerExecution(msg.sender);
@@ -267,7 +297,9 @@ contract ResourceSessionRegistry420 is I420System {
         emit UsageDisputed(sessionId, usageHash);
     }
 
-    function finalizeExpiredSession(bytes32 sessionId) external {
+    function finalizeExpiredSession(
+        bytes32 sessionId
+    ) external {
         Session storage s = _get(sessionId);
         if (s.state != State.OPEN || block.timestamp <= s.expiresAt) revert InvalidState();
         _finalizeUsage(sessionId);
@@ -276,12 +308,16 @@ contract ResourceSessionRegistry420 is I420System {
         emit SessionClosed(sessionId);
     }
 
-    function getMetering(bytes32 sessionId) external view returns (Metering memory) {
+    function getMetering(
+        bytes32 sessionId
+    ) external view returns (Metering memory) {
         _get(sessionId);
         return _metering[sessionId];
     }
 
-    function _finalizeUsage(bytes32 sessionId) private {
+    function _finalizeUsage(
+        bytes32 sessionId
+    ) private {
         Metering storage m = _metering[sessionId];
         if (m.finalized) revert InvalidState();
         m.finalUnits = m.acknowledgedUnits;

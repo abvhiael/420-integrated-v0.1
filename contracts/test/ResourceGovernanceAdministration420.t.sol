@@ -62,13 +62,13 @@ contract ResourceGovernanceAdministration420Test {
         VaultRegistry420 vr=new VaultRegistry420(address(va),address(vp));
         VaultAccounting420 accounting=new VaultAccounting420(address(vr));
         bytes32 a=keccak256("auth"); bytes32 b=keccak256("asset"); bytes32 c=keccak256("release"); bytes32 d=keccak256("accounting");
-        _govern(address(vp),abi.encodeCall(vp.setPolicy,(a,VaultIds420.POLICY_AUTHORIZATION,a,uint64(0),true)));
-        _govern(address(vp),abi.encodeCall(vp.setPolicy,(b,VaultIds420.POLICY_ASSET,b,uint64(0),true)));
-        _govern(address(vp),abi.encodeCall(vp.setPolicy,(c,VaultIds420.POLICY_RELEASE,c,uint64(0),true)));
-        _govern(address(vp),abi.encodeCall(vp.setPolicy,(d,VaultIds420.POLICY_ACCOUNTING,d,uint64(0),true)));
+        _govern(address(vp),abi.encodeCall(vp.setPolicy,(a,VaultIds420.POLICY_AUTHORIZATION,a,bytes32(0),true)));
+        _govern(address(vp),abi.encodeCall(vp.setPolicy,(b,VaultIds420.POLICY_ASSET,b,bytes32(0),true)));
+        _govern(address(vp),abi.encodeCall(vp.setPolicy,(c,VaultIds420.POLICY_RELEASE,c,bytes32(0),true)));
+        _govern(address(vp),abi.encodeCall(vp.setPolicy,(d,VaultIds420.POLICY_ACCOUNTING,d,bytes32(0),true)));
         bytes32 vid=keccak256("420/RESOURCE/COLLATERAL/VAULT/V1");
         AssetVault420 vault=new AssetVault420(vid,address(vr),address(va),address(accounting),address(timelock));
-        _govern(address(vr),abi.encodeCall(vr.registerVault,(vid,address(vault),VaultIds420.VAULT_COLLATERAL,a,b,c,d,uint256(0),a,b)));
+        _govern(address(vr),abi.encodeCall(vr.registerVault,(vid,address(vault),VaultIds420.VAULT_COLLATERAL,a,b,c,d,bytes32(0),a,b)));
         collateral=new ResourceProviderCollateral420(address(providers),address(vault),address(vr),address(accounting));
         _deniedThenGovern(address(providers),abi.encodeCall(providers.bindCollateral,(address(collateral))));
         _govern(address(caps),abi.encodeCall(caps.registerProtocolComponent,(VaultIds420.COMPONENT_VAULT,address(timelock))));

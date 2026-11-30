@@ -37,3 +37,31 @@ test('parallel principal requests share a single live verification',async()=>{
  const f=fixture();await Promise.all([f.c.principal(),f.c.principal(),f.c.principal()]);assert.equal(f.calls(),1);
  await f.c.principal();assert.equal(f.calls(),2);
 });
+
+test('recovery resumes authoritative continuation and computer turns; terminal result cannot regress',async()=>{
+ const f=fixture(),c=f.c;await c.refresh(id);
+ let view={...checkersPreviewState(),board:Array.from({length:64},(_,i)=>i===17?'b':i===26?'r':i===44?'r':i===62?'R':'')};
+ let sequence=1,moves=[],actions=[],reason='',offline=false;
+ const base=c.client.request;
+ c.client.request=async p=>{
+  if(offline)return {status:503};
+  if(p.endsWith('/'+id))return env({session:{id,roomId,gameId:'checkers',seatCount:2,viewerSeat:0,sequence,status:view.phase==='finished'?'finished':'active',turnSeat:view.turn===null?null:['black','red'].indexOf(view.turn),winnerSeat:view.winner===null?null:['black','red'].indexOf(view.winner),privateView:view}});
+  if(p.endsWith('/checkers-actions'))return env({sequence,actions});
+  if(p.endsWith('/checkers-players'))return env({sequence,players:[{seat:0,kind:'human',name:'Player'},{seat:1,kind:'bot',name:'Computer',difficulty:'hard'}]});
+  if(p.endsWith('/checkers-history'))return env({sequence,moves,reason});
+  return base(p);
+ };
+ c.reset();await c.refresh(id);
+ const advance=(seat,from,to,patch)=>{sequence++;moves=[...moves,{sequence,seat,type:'move',from,to}];view={...view,revision:sequence-1,...patch};};
+ offline=true;await c.refresh(id);assert.equal(c.state.status,'recovering');
+ advance(0,17,35,{continuation:35,board:view.board.map((p,i)=>i===17||i===26?'':i===35?'b':p)});
+ actions=[{type:'move',from:35,to:53}];offline=false;await c.refresh(id);
+ assert.equal(c.state.status,'ready');assert.equal(c.state.session.view.continuation,35);assert.deepEqual(c.state.actions,actions);
+ advance(0,35,53,{continuation:null,turn:'red',board:view.board.map((p,i)=>i===35||i===44?'':i===53?'b':p)});actions=[];await c.refresh(id);
+ offline=true;await c.refresh(id);assert.equal(c.state.session.view.turn,'red');
+ advance(1,62,55,{turn:'black',board:view.board.map((p,i)=>i===62?'':i===55?'R':p)});offline=false;await c.refresh(id);
+ assert.equal(c.state.session.view.turn,'black');assert.equal(c.state.session.sequence,4);
+ const active=view;sequence++;moves=[...moves,{sequence,seat:0,type:'resign'}];view={...view,revision:4,phase:'finished',turn:null,winner:'red'};reason='resignation';await c.refresh(id);
+ assert.equal(c.state.session.view.winner,'red');offline=true;await c.refresh(id);assert.equal(c.state.session.view.phase,'finished');
+ offline=false;view=active;sequence=4;moves=moves.slice(0,3);reason='';await c.refresh(id);assert.equal(c.state.session.view.phase,'finished');assert.equal(c.state.status,'recovering');
+});

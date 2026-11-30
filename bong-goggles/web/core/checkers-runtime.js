@@ -17,9 +17,8 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   const state=c.state,s=state.session;
   const status=host.querySelector('[data-ck-match-status]');
   status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — recovering your existing match. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
-  const panels=host.querySelector('[data-ck-live-players]');
-  const table=host.querySelector('[data-ck-live-board]');
-  const controls=host.querySelector('[data-ck-controls]'),history=host.querySelector('[data-ck-history]');
+  const find=k=>host.querySelector('[data-ck-'+k+']');
+  const panels=find('live-players'),table=find('live-board'),controls=find('controls'),history=find('history');
   controls.replaceChildren();history.replaceChildren();
   if(!s||s.id!==id()){clear();panels.replaceChildren();table.replaceChildren();return;}
   const viewer=['black','red'][s.seat];
@@ -34,7 +33,8 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
    const canOffer=actions.some(a=>a.type==='move-offer-draw');
    button(offer?'Cancel draw offer':'Offer draw with next completed move',()=>{offer=!offer;paint();},!canOffer);
    if(actions.some(a=>a.type==='accept-draw')){button('Accept draw',()=>void c.act({type:'accept-draw'}));button('Decline draw — continue playing',()=>{offer=false;const n=doc.createElement('p');n.textContent='Playing your next move declines the offer.';controls.append(n);});}
-   button('Resign',()=>{if(!c.state.actions.some(a=>a.type==='resign')||c.state.session?.id!==s.id)return;if(win.confirm('Resign this match? This ends your game and awards victory to your opponent.')){if(c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session.sequence===s.sequence&&c.state.actions.some(a=>a.type==='resign'))void c.act({type:'resign'});}},!actions.some(a=>a.type==='resign'));
+   const canResign=()=>c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session.sequence===s.sequence&&c.state.actions.some(a=>a.type==='resign');
+   button('Resign',()=>{if(canResign()&&win.confirm('Resign this match? This ends your game and awards victory to your opponent.')&&canResign())void c.act({type:'resign'});},!canResign());
   }else{
    const result=doc.createElement('p');result.textContent=s.reason==='timed_out'?'Match expired without a recorded winner':(s.view.winner?s.view.winner+' wins':'Draw')+' · '+s.reason;controls.append(result);
    button('Request rematch',async()=>{const room=await c.rematch();if(room)win.location.assign('/games/rooms/'+room);else status.textContent='Rematch not confirmed. Check Multiplayer Rooms.';},!ready);
@@ -56,7 +56,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
    else{attempts=0;schedule(6000);}
   }
  }
- function invalidate(){const next=id();if(next!==target){target=next;attempts=0;win.clearTimeout(timer);clear();c.reset();schedule(0);}}
+ function invalidate(){const next=id();if(next!==target){target=next;attempts=0;win.clearTimeout(timer);clear();host=null;c.reset();schedule(0);}}
  async function startRoom(form){
  const room=win.location.pathname.split('/').at(-1);if(c.busy||!isSubjectID(room))return;
  c.busy=true;const gen=++c.generation;const button=form.querySelector('button');button.disabled=true;

@@ -27,9 +27,16 @@ interface IResourceMeteringReceipt420 {
 
 interface IResourcePaymentAuthority420 {
     function sessions() external view returns (address);
-    function isFunded(bytes32 sessionId) external view returns (bool);
-    function reserveFor(bytes32 sessionId, address consumer) external payable;
-    function dischargeEvidence(bytes32 sessionId) external view returns (bool, uint256);
+    function isFunded(
+        bytes32 sessionId
+    ) external view returns (bool);
+    function reserveFor(
+        bytes32 sessionId,
+        address consumer
+    ) external payable;
+    function dischargeEvidence(
+        bytes32 sessionId
+    ) external view returns (bool, uint256);
 }
 
 contract ResourceSessionRegistry420 is I420System {
@@ -158,9 +165,13 @@ contract ResourceSessionRegistry420 is I420System {
         _metering[sessionId].termsHash = o.termsHash;
         emit SessionOpened(sessionId, offerId, msg.sender, maxUnits, maxSpend420, expiresAt);
         if (msg.value != 0) {
-            if (economicSettlementController == address(0)
-                || economicSettlementController.codehash != economicSettlementCodeHash) revert InvalidState();
-            IResourcePaymentAuthority420(economicSettlementController).reserveFor{value: msg.value}(sessionId, msg.sender);
+            if (
+                economicSettlementController == address(0)
+                    || economicSettlementController.codehash != economicSettlementCodeHash
+            ) revert InvalidState();
+            IResourcePaymentAuthority420(economicSettlementController).reserveFor{ value: msg.value }(
+                sessionId, msg.sender
+            );
         }
     }
 
@@ -207,8 +218,10 @@ contract ResourceSessionRegistry420 is I420System {
             !_metering[sessionId].finalized || settledAmount420 != _metering[sessionId].finalAmount420
                 || (s.state == State.CANCELLED && settledAmount420 == 0)
         ) revert InvalidState();
-        if (economicSettlementController == address(0)
-            || economicSettlementController.codehash != economicSettlementCodeHash) revert InvalidState();
+        if (
+            economicSettlementController == address(0)
+                || economicSettlementController.codehash != economicSettlementCodeHash
+        ) revert InvalidState();
         (bool discharged, uint256 paid) =
             IResourcePaymentAuthority420(economicSettlementController).dischargeEvidence(sessionId);
         if (!discharged || paid != settledAmount420) revert InvalidState();
@@ -233,8 +246,7 @@ contract ResourceSessionRegistry420 is I420System {
         authorization.requireOwnerExecution(msg.sender);
         if (
             msg.sender != offers.providers().governanceTimelock() || economicSettlementController != address(0)
-                || controller.code.length == 0
-                || IResourcePaymentAuthority420(controller).sessions() != address(this)
+                || controller.code.length == 0 || IResourcePaymentAuthority420(controller).sessions() != address(this)
         ) revert Unauthorized();
         economicSettlementController = controller;
         economicSettlementCodeHash = controller.codehash;
@@ -287,10 +299,9 @@ contract ResourceSessionRegistry420 is I420System {
         if (msg.sender != s.consumer) revert Unauthorized();
         authorization.requireOwnerExecution(msg.sender);
         Metering storage m = _metering[sessionId];
-        if (
-            !this.isOpen(sessionId) || units <= m.acknowledgedUnits || units > s.maxUnits
-                || usageHash == 0
-        ) revert InvalidState();
+        if (!this.isOpen(sessionId) || units <= m.acknowledgedUnits || units > s.maxUnits || usageHash == 0) {
+            revert InvalidState();
+        }
         if (receiptRegistry == address(0) || receiptRegistry.codehash != receiptRegistryCodeHash) {
             revert InvalidState();
         }

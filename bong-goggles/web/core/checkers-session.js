@@ -1,7 +1,12 @@
 import {createAccountSocialClient,isSubjectID} from './account-social.js';
+import {normalizeAccountIdentity} from './account-identity.js';
 import {normalizeCheckersState} from './checkers-protocol.js';
 import {normalizeClassicRoom} from './classic-rooms.js';
 const colors=['black','red'];
+const transient=r=>[429,500,502,503,504].includes(r?.status);
+class CheckersAccessError extends Error{constructor(status){super('Match access unavailable');this.status=status;}}
+class CheckersConnectionError extends Error{}
+function requireAccess(r){if([401,403,404].includes(r?.status))throw new CheckersAccessError(r.status);if(transient(r))throw new CheckersConnectionError('Account service temporarily unavailable');return r;}
 const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
 export function normalizeCheckersSession(r,id){
  const s=r?.data?.session,v=normalizeCheckersState(s?.privateView);
@@ -43,10 +48,29 @@ export function normalizeCheckersHistory(r,s){
  return {moves,reason:r.data.reason};
 }
 export class CheckersController{
- constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.highWater=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
+ constructor({enabled=false,fetchImpl=fetch,onChange=()=>{}}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.highWater=null;this.identityFlight=null;this.state={status:'idle',session:null,actions:[],players:{},history:[]};}
  emit(p){this.state={...this.state,...p};this.onChange(this.state);}
  reset(){this.generation++;this.busy=false;this.actor=null;this.pending=null;this.highWater=null;this.emit({status:'idle',session:null,actions:[],players:{},history:[]});}
- async principal(){const r=await this.client.request('/v1/me');if(r.status===401)return null;if(r.status!==200||r.data?.walletRequired!==false||!isSubjectID(r.data.profile?.subject))throw Error('Identity unavailable');return r.data.profile;}
+ async principal(){
+ if(this.identityFlight)return this.identityFlight;
+ const flight=(async()=>{
+  const r=await this.client.request('/v1/me');
+  if(r.status===401)return null;
+  requireAccess(r);
+  const profile=r.status===200?normalizeAccountIdentity(r.data):null;
+  if(!profile)throw Error('Identity unavailable');
+  return profile;
+ })();
+ this.identityFlight=flight;
+ try{return await flight;}finally{if(this.identityFlight===flight)this.identityFlight=null;}
+ }
+ revoke(status='guest'){this.actor=null;this.pending=null;this.highWater=null;this.emit({status,session:null,actions:[],players:{},history:[]});}
+ recover(id,error){
+ if(error instanceof CheckersAccessError){this.revoke(error.status===401?'guest':'denied');return;}
+ const same=this.actor&&this.state.session?.id===id;
+ // Keep the match route and last revision, never grant actions on cached identity.
+ this.emit(same?{status:'recovering',actions:[]}:{status:'recovering',session:null,actions:[],players:{},history:[]});
+ }
  async refresh(id){
  if(!this.client.enabled||this.busy||!isSubjectID(id))return;
  const gen=++this.generation;this.busy=true;
@@ -59,16 +83,17 @@ export class CheckersController{
   if(gen!==this.generation)return;
   if(this.pending){this.emit({status:'recovering',actions:[]});return;}
  }
- const s=normalizeCheckersSession(await this.client.request('/v1/classic-sessions/'+id),id);
+ const s=normalizeCheckersSession(requireAccess(await this.client.request('/v1/classic-sessions/'+id)),id);
  if(!s)throw Error('Match unavailable');
  if((this.highWater?.id===id&&s.sequence<this.highWater.sequence)||(this.state.session?.id===id&&s.sequence<this.state.session.sequence))throw Error('Stale match');
- const actions=normalizeCheckersActions(await this.client.request('/v1/classic-sessions/'+id+'/checkers-actions'),s);
- const players=normalizeCheckersPlayers(await this.client.request('/v1/classic-sessions/'+id+'/checkers-players'),s);
+ const actions=normalizeCheckersActions(requireAccess(await this.client.request('/v1/classic-sessions/'+id+'/checkers-actions')),s);
+ const players=normalizeCheckersPlayers(requireAccess(await this.client.request('/v1/classic-sessions/'+id+'/checkers-players')),s);
  if(!players)throw Error('Roster unavailable');
- const h=normalizeCheckersHistory(await this.client.request('/v1/classic-sessions/'+id+'/checkers-history'),s);
+ const h=normalizeCheckersHistory(requireAccess(await this.client.request('/v1/classic-sessions/'+id+'/checkers-history')),s);
  if(!h)throw Error('History unavailable');
  const history=h.moves;s.reason=h.reason;
  const presence=await this.client.request('/v1/classic-rooms/'+s.roomId+'/presence',{method:'POST',body:{}});
+ if([401,403,404].includes(presence.status))throw new CheckersAccessError(presence.status);
  if(safe(presence)&&presence.data.playable===false){
  const p=presence.data.presence,humans=colors.map((color,i)=>players[color].kind==='human'?i:null).filter(i=>i!==null);
  if(p?.roomId===s.roomId&&p.leaseSeconds===20&&Array.isArray(p.seats)&&p.seats.length===humans.length&&p.seats.every((v,i)=>v.seat===humans[i]&&typeof v.online==='boolean')){
@@ -76,18 +101,19 @@ export class CheckersController{
  }
  }
  const confirmed=await this.principal();if(gen!==this.generation)return;
- if(confirmed?.subject!==me.subject)throw Error('Identity changed');
+ if(confirmed?.subject!==me.subject){this.revoke(confirmed?'denied':'guest');return;}
  this.highWater={id,sequence:s.sequence};
  const next={status:actions?'ready':'recovering',session:s,actions:actions||[],players,history};
  if(JSON.stringify(next)!==JSON.stringify(this.state))this.emit(next);
- }catch{if(gen===this.generation)this.emit({status:'recovering',session:null,actions:[],players:{},history:[]});}
+ }catch(error){if(gen===this.generation)this.recover(id,error);}
  finally{if(gen===this.generation)this.busy=false;}
  }
  async submitPending(gen){
  const p=this.pending;if(!p||p.actor!==this.actor||gen!==this.generation)return false;
- if((await this.principal())?.subject!==p.actor||gen!==this.generation)return false;
+ const principal=await this.principal();if(gen!==this.generation)return false;if(principal?.subject!==p.actor){this.revoke(principal?'denied':'guest');return false;}
  const r=await this.client.request('/v1/classic-sessions/'+p.id+'/action',{method:'POST',body:p.body});
  if(gen!==this.generation)return false;
+ if(r.status===401){this.revoke();return false;}
  const next=normalizeCheckersSession(r,p.id),ack=r.data?.acknowledgement;
  if(next&&next.seat===p.seat&&ack?.requestId===p.body.requestId&&ack.sequence===p.body.expectedSequence&&next.sequence>=ack.sequence){
   this.pending=null;this.highWater={id:p.id,sequence:Math.max(next.sequence,this.highWater?.id===p.id?this.highWater.sequence:0)};return true;
@@ -105,7 +131,7 @@ export class CheckersController{
  this.pending={id:s.id,actor,seat:s.seat,body:{requestId:globalThis.crypto.randomUUID(),expectedSequence:s.sequence+1,...move}};
  this.emit({status:'submitting',actions:[]});
  try{return await this.submitPending(gen);}
- catch{return false;}
+ catch(error){if(gen===this.generation)this.recover(s.id,error);return false;}
  finally{if(gen===this.generation){this.busy=false;await this.refresh(s.id);}}
  }
  async rematch(){

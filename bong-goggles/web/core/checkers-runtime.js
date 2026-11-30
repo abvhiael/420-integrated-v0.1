@@ -15,7 +15,7 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   if(!host||!host.isConnected||!active()||!isSubjectID(id()))return;
   const state=c.state,s=state.session;
   const status=host.querySelector('[data-ck-match-status]');
-  status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
+  status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — recovering your existing match. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
   const panels=host.querySelector('[data-ck-live-players]');
   const table=host.querySelector('[data-ck-live-board]');
   const controls=host.querySelector('[data-ck-controls]'),history=host.querySelector('[data-ck-history]');

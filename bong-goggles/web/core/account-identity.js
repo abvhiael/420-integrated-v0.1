@@ -22,6 +22,7 @@ export class AccountIdentityController{
   this.state={status:enabled?'loading':'disabled'};
   this.generation=0;
   this.signOutInProgress=false;
+  this.refreshFlight=null;
   this.wakeAttempts=0;
   this.wakeRetryDelays=wakeRetryDelays;
   this.scheduleWakeRetry=scheduleWakeRetry;
@@ -38,7 +39,14 @@ export class AccountIdentityController{
   }
   return this.emit({status:'error',temporary:true});
  }
- async refresh({waking=false,quiet=false}={}){
+ async refresh(options={}){
+  if(this.refreshFlight?.generation===this.generation)return this.refreshFlight.promise;
+  const promise=this.refreshOnce(options);
+  const flight={generation:this.generation,promise};
+  this.refreshFlight=flight;
+  try{return await promise;}finally{if(this.refreshFlight===flight)this.refreshFlight=null;}
+ }
+ async refreshOnce({waking=false,quiet=false}={}){
   if(!this.client.enabled)return this.emit({status:'disabled'});
   if(this.signOutInProgress)return this.state;
   if(!waking)this.wakeAttempts=0;

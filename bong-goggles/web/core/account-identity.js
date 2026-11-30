@@ -1,5 +1,4 @@
-// BC-0.4: wallet-independent 420ID identity, using the existing BongGoggles
-// same-origin, HttpOnly session. Not an OAuth client, token cache or game authority.
+// 420ID: same-origin HttpOnly session, never a token cache.
 import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {escapeHtml} from './design-system.js';
 
@@ -22,6 +21,7 @@ export class AccountIdentityController{
   this.state={status:enabled?'loading':'disabled'};
   this.generation=0;
   this.signOutInProgress=false;
+  this.refreshFlight=null;
   this.wakeAttempts=0;
   this.wakeRetryDelays=wakeRetryDelays;
   this.scheduleWakeRetry=scheduleWakeRetry;
@@ -38,7 +38,13 @@ export class AccountIdentityController{
   }
   return this.emit({status:'error',temporary:true});
  }
- async refresh({waking=false,quiet=false}={}){
+ async refresh(options={}){
+  if(this.refreshFlight?.gen===this.generation)return this.refreshFlight.p;
+  const f={p:this.refreshOnce(options),gen:this.generation};
+  this.refreshFlight=f;
+  try{return await f.p;}finally{if(this.refreshFlight===f)this.refreshFlight=null;}
+ }
+ async refreshOnce({waking=false,quiet=false}={}){
   if(!this.client.enabled)return this.emit({status:'disabled'});
   if(this.signOutInProgress)return this.state;
   if(!waking)this.wakeAttempts=0;
@@ -70,7 +76,7 @@ export class AccountIdentityController{
   this.wakeAttempts=0;
   this.emit({status:'loading'});
   try{
-   // One intentional POST only. Never retry a mutation or cache its cookie.
+   // Never retry logout.
    const response=await this.client.request('/auth/logout',{method:'POST',body:{}});
    if(gen!==this.generation)return this.state;
    if(response.status===401||response.status===200&&response.data?.signedOut===true)

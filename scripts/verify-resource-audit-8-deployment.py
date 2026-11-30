@@ -189,6 +189,35 @@ required_test_fragments = [
 for fragment in required_test_fragments:
     need(fragment in test, f"deployment binding test missing invariant: {fragment}")
 
+# A11.4 release agreement: the same graph and event identities must be consumed by tooling.
+import re
+import runpy
+release = d.get("authorization_release", {})
+need(release.get("stage") == "A11.4", "authorization release missing")
+need(release.get("component_id_preimage") == "420/RESOURCE/COMPONENT/V1", "Resource component identity drift")
+need(release.get("component_authority") == release.get("registrar") == "GovernanceTimelock", "authority assignment drift")
+need(release.get("protocol_registry_component_publication") is False, "capability/service identity conflated")
+for key in ("operation_matrix","grant_generator","sdk_builder","sdk_vectors","indexer","indexer_capability_abi"):
+    need((ROOT / release.get(key, "missing")).is_file(), "missing release dependency "+key)
+idx = (ROOT / release["indexer"]).read_text()
+graph = re.findall(r"'([^']+)'", re.search(r"const GRAPH = \[([\s\S]*?)\] as const", idx).group(1))
+commitment = release["dependency_commitment"]
+need(len(graph)==21 and commitment["address_order"]==graph and commitment["runtime_hash_order"]==graph[2:] and commitment["external_runtime_verification"]==graph[:2], "dependency commitment graph drift")
+need("GRAPH.slice(2)" in idx, "indexer runtime hash ordering drift")
+cap_abi = json.loads((ROOT / release["indexer_capability_abi"]).read_text())["abi"]
+need({e["name"] for e in cap_abi} == {"CapabilityGranted","CapabilityRevoked","CapabilityConsumed","ComponentAuthorityRegistered","ProtocolComponentAuthorityUpdated","ComponentRegistrarTransferred"}, "capability event coverage drift")
+grant = runpy.run_path(str(ROOT / release["grant_generator"]))
+need(grant["COMPONENT"] == release["component_id_preimage"] and len(grant["ACTIONS"])==15 and len(grant["DOMAINS"])==4, "grant identifier inventory drift")
+sdk = (ROOT / release["sdk_builder"]).read_text()
+for sig in ("createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)","revokeGrant(bytes32)","consume(bytes32,uint256)","activeGrantId(address,bytes32,bytes32,bytes32)"):
+    need(sig in sdk, "SDK grant selector drift "+sig)
+need(release["grant_policy"]["bootstrap_resource_grants"] == [] and release["grant_policy"]["require_explicit_governance_approval"] is True and release["grant_policy"]["session_period_limit"] == release["grant_policy"]["session_period_seconds"] == 0, "unsafe bootstrap grant policy")
+collateral = json.loads((ROOT / d["governance_wiring"]["production_policy"]).read_text())
+need(collateral["acceptingNew"] is False and all(collateral[k] is None for k in ("minimumCollateral","minimumSlashable","withdrawalDelaySeconds","coverageBps")), "unapproved collateral policy")
+need(release["production_admission"] == {"acceptingNew":False,"policyRevision":0,"approvalEvidence":None,"activationTransaction":None}, "admission enabled")
+compiler = release["compiler_evidence"]
+need((ROOT / compiler["generator"]).is_file() and (ROOT / compiler["workflow"]).is_file() and compiler["runtime_template_is_deployed_hash"] is False, "compiler commitment drift")
+
 out = {
     "pass": not errors,
     "step": "RESOURCE-AUDIT-8",

@@ -7,7 +7,8 @@ import {isSubjectID} from './account-social.js';
 export function createCheckersRuntime({enabled=false,win=window,doc=document,fetchImpl=fetch}={}){
  const active=()=>/^\/games\/checkers(?:\/|$)/.test(win.location.pathname);
  const id=()=>active()?new URLSearchParams(win.location.search).get('session'):null;
- let target=id(),host=null,board=null,boardKey=null,disposed=false,offer=false,offerRevision=null;
+ let target=id(),host=null,board=null,boardKey=null,disposed=false,offer=false,offerRevision=null,timer=null,attempts=0,polling=false;
+ const delays=[1000,2000,4000,6000,12000];
  const practice=createCheckersPractice({win});
  const c=new CheckersController({enabled,fetchImpl,onChange:()=>paint()});
  function clear(){board?.dispose();board=null;boardKey=null;}
@@ -16,9 +17,8 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   const state=c.state,s=state.session;
   const status=host.querySelector('[data-ck-match-status]');
   status.textContent=state.status==='guest'?'Sign in with 420ID to view this match.':state.status==='denied'?'Match access denied or revoked.':state.status==='recovering'?'Connection interrupted — recovering your existing match. Controls disabled.':state.status==='ready'?'Authenticated match':state.status==='submitting'?'Submitting move…':'Verifying match — controls disabled';
-  const panels=host.querySelector('[data-ck-live-players]');
-  const table=host.querySelector('[data-ck-live-board]');
-  const controls=host.querySelector('[data-ck-controls]'),history=host.querySelector('[data-ck-history]');
+  const find=k=>host.querySelector('[data-ck-'+k+']');
+  const panels=find('live-players'),table=find('live-board'),controls=find('controls'),history=find('history');
   controls.replaceChildren();history.replaceChildren();
   if(!s||s.id!==id()){clear();panels.replaceChildren();table.replaceChildren();return;}
   const viewer=['black','red'][s.seat];
@@ -33,7 +33,8 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
    const canOffer=actions.some(a=>a.type==='move-offer-draw');
    button(offer?'Cancel draw offer':'Offer draw with next completed move',()=>{offer=!offer;paint();},!canOffer);
    if(actions.some(a=>a.type==='accept-draw')){button('Accept draw',()=>void c.act({type:'accept-draw'}));button('Decline draw — continue playing',()=>{offer=false;const n=doc.createElement('p');n.textContent='Playing your next move declines the offer.';controls.append(n);});}
-   button('Resign',()=>{if(!c.state.actions.some(a=>a.type==='resign')||c.state.session?.id!==s.id)return;if(win.confirm('Resign this match? This ends your game and awards victory to your opponent.')){if(c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session.sequence===s.sequence&&c.state.actions.some(a=>a.type==='resign'))void c.act({type:'resign'});}},!actions.some(a=>a.type==='resign'));
+   const canResign=()=>c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session.sequence===s.sequence&&c.state.actions.some(a=>a.type==='resign');
+   button('Resign',()=>{if(canResign()&&win.confirm('Resign this match? This ends your game and awards victory to your opponent.')&&canResign())void c.act({type:'resign'});},!canResign());
   }else{
    const result=doc.createElement('p');result.textContent=s.reason==='timed_out'?'Match expired without a recorded winner':(s.view.winner?s.view.winner+' wins':'Draw')+' · '+s.reason;controls.append(result);
    button('Request rematch',async()=>{const room=await c.rematch();if(room)win.location.assign('/games/rooms/'+room);else status.textContent='Rematch not confirmed. Check Multiplayer Rooms.';},!ready);
@@ -43,8 +44,19 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
   if(boardKey!==key){clear();board=mountCheckersBoard(table,{state:s.view,actions,viewer,onMove:submit});boardKey=key;}
   else board.setState(s.view,actions);
  }
- function refresh(){if(!disposed&&enabled&&isSubjectID(id())&&!doc.hidden)void c.refresh(id());}
- function invalidate(){const next=id();if(next!==target){target=next;clear();c.reset();}}
+ function schedule(ms){win.clearTimeout(timer);if(!disposed&&enabled&&isSubjectID(id())&&!doc.hidden)timer=win.setTimeout(refresh,ms);}
+ async function refresh(){
+  if(disposed||!enabled||!isSubjectID(id())||doc.hidden||polling)return;
+  const match=id();polling=true;win.clearTimeout(timer);
+  try{await c.refresh(match);}finally{
+   polling=false;
+   if(disposed)return;
+   if(match!==id()){attempts=0;schedule(0);return;}
+   if(c.state.status==='recovering')schedule(delays[Math.min(attempts++,delays.length-1)]);
+   else{attempts=0;schedule(6000);}
+  }
+ }
+ function invalidate(){const next=id();if(next!==target){target=next;attempts=0;win.clearTimeout(timer);clear();host=null;c.reset();schedule(0);}}
  async function startRoom(form){
  const room=win.location.pathname.split('/').at(-1);if(c.busy||!isSubjectID(room))return;
  c.busy=true;const gen=++c.generation;const button=form.querySelector('button');button.disabled=true;
@@ -54,17 +66,19 @@ export function createCheckersRuntime({enabled=false,win=window,doc=document,fet
  function bind(root){
   if(enabled){const form=root.querySelector('[data-ck-room-start]');if(form)form.addEventListener('submit',e=>{e.preventDefault();void startRoom(form);});const code=root.querySelector('[data-ck-room-code]');if(code){code.addEventListener('submit',e=>{e.preventDefault();const v=code.elements.code.value.trim().toLowerCase();if(isSubjectID(v))win.location.assign('/games/rooms/'+v);else{code.elements.code.setCustomValidity('Enter a valid room code');code.elements.code.reportValidity();}});code.elements.code.addEventListener('input',()=>code.elements.code.setCustomValidity(''));}const panel=root.querySelector('[data-ck-my-games]');if(panel)void myGames(panel);}
 
+  if(active()&&host?.isConnected&&target===id()&&root.contains(host))return true;
   const preview=root.querySelector('[data-ck-preview]');
   if(!active()){practice.unbind();return false;}
   if(!id()){clear();if(practice.bind(root)){preview?.closest('.ck-art-preview')?.setAttribute('hidden','');return true;}return false;}
   practice.unbind();if(!enabled||!isSubjectID(id())||!preview)return false;
   root.querySelector('[data-ck-practice]')?.setAttribute('hidden','');
+  if(host&&board&&target===id()){preview.closest('.ck-art-preview')?.replaceChildren(host);paint();return true;}
   clear();host=doc.createElement('div');host.className='ck-live-match';
   host.innerHTML='<p role="status" data-ck-match-status></p><div data-ck-live-board></div><div data-ck-live-players></div><div data-ck-controls></div><details><summary>Move history</summary><ol data-ck-history></ol></details><p><a href="/games/rooms">Return to multiplayer rooms</a> · <a href="/account/games">My Games</a></p>';
   const container=preview.closest('.ck-art-preview');if(!container)return false;
   container.replaceChildren(host);paint();return true;
  }
- const timer=win.setInterval(refresh,6000);
+ schedule(6000);
  win.addEventListener('online',refresh);doc.addEventListener('visibilitychange',refresh);
- return {bind,refresh,invalidate,destroy(){disposed=true;practice.destroy();clear();c.reset();win.clearInterval(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
+ return {bind,refresh,invalidate,destroy(){disposed=true;practice.destroy();clear();c.reset();win.clearTimeout(timer);win.removeEventListener('online',refresh);doc.removeEventListener('visibilitychange',refresh);}};
 }

@@ -121,7 +121,7 @@ export function mountCheckersBoard(root,{state,actions=[],viewer='red',orientati
  }
  function setState(raw,provided=[]){
   const n=normalizeCheckersState(raw);if(!n||disposed||current&&n.revision<current.revision)return false;
-  if(current&&n.revision===current.revision&&Object.keys(n).some(k=>k==='board'?n.board.some((p,i)=>p!==current.board[i]):n[k]!==current[k]))return false;
+  if(current&&n.revision===current.revision&&!(current.phase==='active'&&n.phase==='finished'&&n.board.every((p,i)=>p===current.board[i])&&n.winner===null)&&Object.keys(n).some(k=>k==='board'?n.board.some((p,i)=>p!==current.board[i]):n[k]!==current[k]))return false;
   const previous=current,changed=!previous||n.revision!==previous.revision;
   const transition=changed&&previous?checkersTransition(previous,n):null;
   if(changed){cancelDrag();last=transition;selected=null;busy=false;generation++;}

@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   scope-art:
     uses: ./.github/workflows/qualification-dependency-scope.yml
@@ -26,16 +27,30 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Record dependency fingerprint
         run: |
           mkdir -p qualification
+          python3 scripts/qualification-policy/backgammon_reuse_test.py
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-art > qualification/art.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py art
       - uses: actions/setup-node@v4
+        if: steps.reuse.outputs.reused != 'true'
         with:
           node-version: '22'
       - working-directory: bong-goggles/web
+        if: steps.reuse.outputs.reused != 'true'
         run: npm install --no-package-lock --no-audit --no-fund
       - working-directory: bong-goggles/web
+        if: steps.reuse.outputs.reused != 'true'
         run: |
           node scripts/backgammon-art-verify.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
@@ -60,14 +75,26 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Record dependency fingerprint
         run: |
           mkdir -p qualification
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-rules > qualification/rules.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py rules
       - uses: actions/setup-go@v5
+        if: steps.reuse.outputs.reused != 'true'
         with:
           go-version-file: go.mod
       - run: go test -race -count=1 ./services/bong-goggles-account-social -run '^TestBackgammon' -v
+        if: steps.reuse.outputs.reused != 'true'
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-rules-qualification
@@ -86,14 +113,26 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Record dependency fingerprint
         run: |
           mkdir -p qualification
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-ai > qualification/ai.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py ai
       - uses: actions/setup-go@v5
+        if: steps.reuse.outputs.reused != 'true'
         with:
           go-version-file: go.mod
       - name: AI admission guard and future dedicated tests
+        if: steps.reuse.outputs.reused != 'true'
         run: |
           if git ls-files 'services/bong-goggles-account-social/classic_backgammon_ai*.go' 'services/bong-goggles-account-social/classic_backgammon_bots*.go' | grep -q .; then
             go test -list '^TestBackgammon(AI|Bot)' ./services/bong-goggles-account-social | grep -E '^TestBackgammon(AI|Bot)'
@@ -120,18 +159,40 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Record dependency fingerprint
         run: |
           mkdir -p qualification
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-web > qualification/frontend.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py frontend
       - uses: actions/setup-node@v4
+        if: steps.reuse.outputs.reused != 'true'
         with:
           node-version: '22'
       - working-directory: bong-goggles/web
+        if: steps.reuse.outputs.reused != 'true'
         run: npm install --no-package-lock --no-audit --no-fund
       - run: node --test bong-goggles/web/test/backgammon-foundation.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/classic-rooms.test.js
+        if: steps.reuse.outputs.reused != 'true'
       - working-directory: bong-goggles/web
+        if: steps.reuse.outputs.reused != 'true'
         run: npm run check
+      - name: Real browser foundation qualification
+        if: steps.reuse.outputs.reused != 'true'
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+          node test/backgammon-frontend-browser.mjs
+          cp backgammon-frontend-*.png ../../qualification/
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-frontend-qualification
@@ -150,15 +211,28 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Record dependency fingerprint
         run: |
           mkdir -p qualification
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-backend > qualification/backend.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py backend
       - uses: actions/setup-go@v5
+        if: steps.reuse.outputs.reused != 'true'
         with:
           go-version-file: go.mod
       - run: go test -race -count=1 ./services/bong-goggles-account-social -run '^(TestBackgammon|TestBC05RoomSeatLimitsAndTeams)' -v
+        if: steps.reuse.outputs.reused != 'true'
       - run: go vet ./services/bong-goggles-account-social
+        if: steps.reuse.outputs.reused != 'true'
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-backend-qualification

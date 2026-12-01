@@ -143,7 +143,6 @@ contract StorageSettlementRegistry420 is I420System {
         settlementId = canonicalSettlementId(agreementId, vault);
         vaultCodeHash[settlementId] = vault.codehash;
         if (_settlements[settlementId].exists) revert SettlementExists();
-        agreements.registerSettlement(agreementId, settlementId);
         _settlements[settlementId] = Settlement({
             agreementId: agreementId,
             consumer: msg.sender,
@@ -159,6 +158,7 @@ contract StorageSettlementRegistry420 is I420System {
             state: State.OPEN,
             exists: true
         });
+        agreements.registerSettlement(agreementId, settlementId);
         emit StorageSettlementOpened(settlementId, agreementId, msg.sender, vault, asset, provider.operatorAccount, totalAmount420, windowCount);
     }
 
@@ -188,8 +188,9 @@ contract StorageSettlementRegistry420 is I420System {
         bool fullyFunded = settlement.reservedWindows == settlement.windowCount;
         if (fullyFunded) settlement.state = State.FUNDED;
 
+        Settlement memory snapshot = settlement;
         vault.depositNative{value: amount}();
-        if (settlement.vault.balance != actualBefore + amount) revert InvalidSettlement();
+        if (snapshot.vault.balance != actualBefore + amount) revert InvalidSettlement();
         if (vault.accounting().getAccounting(vault.vaultId(), address(0)).recordedBalance != beforeA.recordedBalance + amount) revert InvalidSettlement();
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) {
             uint256 amount420 = windowAmount(settlementId, i);
@@ -197,13 +198,13 @@ contract StorageSettlementRegistry420 is I420System {
             vault.createObligation(
                 canonicalOperationId(settlementId, i, keccak256("RESERVE")),
                 obligationId,
-                settlement.asset,
-                settlement.beneficiary,
+                snapshot.asset,
+                snapshot.beneficiary,
                 amount420,
                 OBLIGATION_STORAGE_PROOF_WINDOW,
-                _source(settlementId, settlement.agreementId, i)
+                _source(settlementId, snapshot.agreementId, i)
             );
-            _verify(vault, settlementId, settlement, i, obligationId, settlement.beneficiary, 1);
+            _verify(vault, settlementId, snapshot, i, obligationId, snapshot.beneficiary, 1);
             emit StorageWindowReserved(settlementId, i, obligationId, amount420);
         }
         VaultAccounting420.AssetAccounting memory afterA = vault.accounting().getAccounting(vault.vaultId(),address(0));
@@ -225,12 +226,16 @@ contract StorageSettlementRegistry420 is I420System {
         ) revert InvalidProof();
 
         uint256 amount420 = windowAmount(settlementId, windowIndex);
-        _discharge(settlementId, settlement, windowIndex, false);
         windowState[settlementId][windowIndex] = WindowState.PAID;
         settlement.paid420 += amount420;
         settlement.finalizedWindows += 1;
+        outstanding420[settlement.vault] -= amount420;
+        reserved420[settlementId] -= amount420;
+        bool complete = _markComplete(settlementId, settlement);
+        Settlement memory snapshot = settlement;
+        _discharge(settlementId, snapshot, windowIndex, false);
         emit StorageWindowPaid(settlementId, windowIndex, proofId, amount420);
-        _finishIfComplete(settlementId, settlement);
+        _verifyAndFinalize(settlementId, snapshot, complete);
     }
 
     function refundMissedWindow(bytes32 settlementId, uint32 windowIndex) external lock {
@@ -242,12 +247,16 @@ contract StorageSettlementRegistry420 is I420System {
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
         if (proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
         uint256 amount420 = windowAmount(settlementId, windowIndex);
-        _discharge(settlementId, settlement, windowIndex, true);
         windowState[settlementId][windowIndex] = WindowState.REFUNDED;
         settlement.refunded420 += amount420;
         settlement.finalizedWindows += 1;
+        outstanding420[settlement.vault] -= amount420;
+        reserved420[settlementId] -= amount420;
+        bool complete = _markComplete(settlementId, settlement);
+        Settlement memory snapshot = settlement;
+        _discharge(settlementId, snapshot, windowIndex, true);
         emit StorageWindowRefunded(settlementId, windowIndex, amount420);
-        _finishIfComplete(settlementId, settlement);
+        _verifyAndFinalize(settlementId, snapshot, complete);
     }
 
     function abortUnfundedSettlement(bytes32 settlementId) external lock {
@@ -267,21 +276,35 @@ contract StorageSettlementRegistry420 is I420System {
         ResourceSessionBoundary420.requireOwner(msg.sender);
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.ABORTING || count == 0 || uint256(fromWindow) + count > settlement.reservedWindows) revert InvalidState();
-        for (uint32 i = fromWindow; i < fromWindow + count; ++i) {
+        // Record every affected window before the first external interaction.
+        bool[] memory refund = new bool[](count);
+        for (uint32 j; j < count; ++j) {
+            uint32 i = fromWindow + j;
             if (windowState[settlementId][i] != WindowState.RESERVED) continue;
+            refund[j] = true;
             uint256 amount420 = windowAmount(settlementId, i);
-            _discharge(settlementId, settlement, i, true);
             windowState[settlementId][i] = WindowState.REFUNDED;
             settlement.refunded420 += amount420;
             settlement.finalizedWindows += 1;
-            emit StorageWindowRefunded(settlementId, i, amount420);
+            outstanding420[settlement.vault] -= amount420;
+            reserved420[settlementId] -= amount420;
         }
-        if (!custodyInvariant(settlementId)) revert InvalidSettlement();
-        if (settlement.finalizedWindows == settlement.reservedWindows) {
+        bool complete = settlement.finalizedWindows == settlement.reservedWindows;
+        if (complete) {
             if (funded420[settlementId] != settlement.refunded420) revert InvalidSettlement();
             settlement.state = State.CANCELLED;
-            agreements.finalizeSettlement(settlement.agreementId, settlementId);
-            emit StorageSettlementCancelled(settlementId, settlement.refunded420);
+        }
+        Settlement memory snapshot = settlement;
+        for (uint32 j; j < count; ++j) {
+            if (!refund[j]) continue;
+            uint32 i = fromWindow + j;
+            _discharge(settlementId, snapshot, i, true);
+            emit StorageWindowRefunded(settlementId, i, windowAmount(settlementId,i));
+        }
+        if (!custodyInvariant(settlementId)) revert InvalidSettlement();
+        if (complete) {
+            agreements.finalizeSettlement(snapshot.agreementId, settlementId);
+            emit StorageSettlementCancelled(settlementId, snapshot.refunded420);
         }
     }
 
@@ -303,21 +326,21 @@ contract StorageSettlementRegistry420 is I420System {
             || !registry.policies().isActiveOfType(approvedAssetPolicy,VaultIds420.POLICY_ASSET)
             || !registry.policies().isActiveOfType(approvedReleasePolicy,VaultIds420.POLICY_RELEASE)) revert InvalidSettlement();
     }
-    function _checkedVault(bytes32 id, Settlement storage s) private view returns (AssetVault420 vault) {
+    function _checkedVault(bytes32 id, Settlement memory s) private view returns (AssetVault420 vault) {
         vault = _canonicalVault(s.vault);
         if (s.vault.codehash != vaultCodeHash[id] || agreements.settlementForAgreement(s.agreementId) != id) revert InvalidSettlement();
     }
     function _source(bytes32 id, bytes32 agreementId, uint32 i) private pure returns (bytes32) {
         return keccak256(abi.encode("420/STORAGE/WINDOW/SOURCE/V1", agreementId, id, i));
     }
-    function _verify(AssetVault420 vault, bytes32 id, Settlement storage s, uint32 i, bytes32 key, address beneficiary, uint8 state) private view {
+    function _verify(AssetVault420 vault, bytes32 id, Settlement memory s, uint32 i, bytes32 key, address beneficiary, uint8 state) private view {
         VaultAccounting420.Obligation memory o = vault.accounting().getObligation(key);
         if (!o.exists || o.vaultId != vault.vaultId() || o.asset != address(0) || o.beneficiary != beneficiary
             || o.amount != windowAmount(id,i) || o.obligationType != OBLIGATION_STORAGE_PROOF_WINDOW
             || o.sourceRef != _source(id,s.agreementId,i) || o.state != state
             || vault.payerSafetyController(key) != address(this)) revert InvalidSettlement();
     }
-    function _discharge(bytes32 id, Settlement storage s, uint32 i, bool refund) private {
+    function _discharge(bytes32 id, Settlement memory s, uint32 i, bool refund) private {
         AssetVault420 vault = _checkedVault(id,s);
         bytes32 key = canonicalObligationId(id,i);
         uint256 amount = windowAmount(id,i);
@@ -342,11 +365,9 @@ contract StorageSettlementRegistry420 is I420System {
         if (afterA.recordedBalance + amount != beforeA.recordedBalance || afterA.reserved + amount != beforeA.reserved
             || afterA.claimable != beforeA.claimable || afterA.released != beforeA.released + amount
             || s.vault.balance < afterA.recordedBalance) revert InvalidSettlement();
-        outstanding420[s.vault] -= amount;
-        reserved420[id] -= amount;
     }
     function custodyInvariant(bytes32 id) public view returns (bool) {
-        Settlement storage s = _get(id);
+        Settlement memory s = _snapshot(id);
         AssetVault420 vault = _checkedVault(id,s);
         VaultAccounting420.AssetAccounting memory a = vault.accounting().getAccounting(vault.vaultId(),address(0));
         return funded420[id] == reserved420[id] + s.paid420 + s.refunded420 && funded420[id] <= s.totalAmount420
@@ -374,20 +395,29 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function dischargeEvidence(bytes32 agreementId, bytes32 id) external view returns (bool) {
-        Settlement storage s = _get(id);
+        Settlement memory s = _snapshot(id);
         return s.agreementId == agreementId && (s.state == State.COMPLETE || s.state == State.CANCELLED)
             && reserved420[id] == 0 && funded420[id] == s.paid420 + s.refunded420 && custodyInvariant(id);
     }
     function getSettlement(bytes32 settlementId) external view returns (Settlement memory) { return _get(settlementId); }
 
-    function _finishIfComplete(bytes32 settlementId, Settlement storage settlement) private {
-        if (!custodyInvariant(settlementId)) revert InvalidSettlement();
-        if (settlement.finalizedWindows == settlement.windowCount) {
+    function _markComplete(bytes32 settlementId, Settlement storage settlement) private returns (bool complete) {
+        complete = settlement.finalizedWindows == settlement.windowCount;
+        if (complete) {
             if (funded420[settlementId] != settlement.paid420 + settlement.refunded420) revert InvalidSettlement();
             settlement.state = State.COMPLETE;
-            agreements.finalizeSettlement(settlement.agreementId, settlementId);
-            emit StorageSettlementCompleted(settlementId, settlement.paid420, settlement.refunded420);
         }
+    }
+    function _verifyAndFinalize(bytes32 settlementId, Settlement memory snapshot, bool complete) private {
+        if (!custodyInvariant(settlementId)) revert InvalidSettlement();
+        if (complete) {
+            agreements.finalizeSettlement(snapshot.agreementId, settlementId);
+            emit StorageSettlementCompleted(settlementId, snapshot.paid420, snapshot.refunded420);
+        }
+    }
+    function _snapshot(bytes32 settlementId) private view returns (Settlement memory settlement) {
+        settlement = _settlements[settlementId];
+        if (!settlement.exists) revert SettlementNotFound();
     }
 
     function _get(bytes32 settlementId) private view returns (Settlement storage settlement) {

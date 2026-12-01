@@ -52,6 +52,12 @@ contract StorageSettlementRegistry420 is I420System {
     mapping(bytes32 => uint256) public funded420;
     mapping(address => uint256) public outstanding420;
     mapping(bytes32 => bytes32) public vaultCodeHash;
+    mapping(bytes32 => uint256) public reserved420;
+    address public approvedEscrow;
+    bytes32 public approvedEscrowCodeHash;
+    bytes32 public approvedAssetPolicy;
+    bytes32 public approvedReleasePolicy;
+    event StorageEscrowApproved(address indexed vault, bytes32 runtimeHash, bytes32 assetPolicy, bytes32 releasePolicy);
     uint256 private entered;
     modifier lock() { if (entered != 0) revert InvalidState(); entered = 1; _; entered = 0; }
     mapping(bytes32 => mapping(uint32 => WindowState)) public windowState;
@@ -101,6 +107,17 @@ contract StorageSettlementRegistry420 is I420System {
         return keccak256(abi.encode("420/STORAGE/SETTLEMENT_OPERATION/V1", settlementId, windowIndex, action));
     }
 
+    function approveEscrow(address candidate, bytes32 expectedRuntimeHash, bytes32 assetPolicy, bytes32 releasePolicy) external lock {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
+        if (msg.sender != agreements.providers().governanceTimelock() || approvedEscrow != address(0)
+            || candidate.code.length == 0 || expectedRuntimeHash == bytes32(0) || candidate.codehash != expectedRuntimeHash) revert Unauthorized();
+        approvedEscrow = candidate;
+        approvedEscrowCodeHash = expectedRuntimeHash;
+        approvedAssetPolicy = assetPolicy;
+        approvedReleasePolicy = releasePolicy;
+        _canonicalVault(candidate);
+        emit StorageEscrowApproved(candidate,expectedRuntimeHash,assetPolicy,releasePolicy);
+    }
     function openSettlement(bytes32 agreementId, address vault, address asset) external lock returns (bytes32 settlementId) {
         ResourceSessionBoundary420.requireOwner(msg.sender);
         if (agreementId == bytes32(0) || vault == address(0) || asset != address(0)) revert InvalidSettlement();
@@ -120,7 +137,8 @@ contract StorageSettlementRegistry420 is I420System {
         uint256 totalAmount420 = uint256(agreement.sizeBytes) * uint256(offer.unitPrice420);
         if (totalAmount420 < windowCount) revert InvalidSettlement();
 
-        _canonicalVault(vault);
+        AssetVault420 escrow = _canonicalVault(vault);
+        if (escrow.registry().vaultState(escrow.vaultId()) != VaultRegistry420.VaultState.ACTIVE) revert InvalidSettlement();
         if (agreements.settlementController() != address(this) || agreements.settlementForAgreement(agreementId) != bytes32(0)) revert InvalidSettlement();
         settlementId = canonicalSettlementId(agreementId, vault);
         vaultCodeHash[settlementId] = vault.codehash;
@@ -156,9 +174,12 @@ contract StorageSettlementRegistry420 is I420System {
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) amount += windowAmount(settlementId, i);
         if (msg.value != amount) revert InvalidSettlement();
         VaultAccounting420.AssetAccounting memory beforeA = vault.accounting().getAccounting(vault.vaultId(), address(0));
+        uint256 actualBefore = settlement.vault.balance;
         vault.depositNative{value: amount}();
+        if (settlement.vault.balance != actualBefore + amount) revert InvalidSettlement();
         if (vault.accounting().getAccounting(vault.vaultId(), address(0)).recordedBalance != beforeA.recordedBalance + amount) revert InvalidSettlement();
         funded420[settlementId] += amount;
+        reserved420[settlementId] += amount;
         outstanding420[settlement.vault] += amount;
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) {
             uint256 amount420 = windowAmount(settlementId, i);
@@ -177,7 +198,9 @@ contract StorageSettlementRegistry420 is I420System {
             settlement.reservedWindows += 1;
             emit StorageWindowReserved(settlementId, i, obligationId, amount420);
         }
-        if (!custodyInvariant(settlementId)) revert InvalidSettlement();
+        VaultAccounting420.AssetAccounting memory afterA = vault.accounting().getAccounting(vault.vaultId(),address(0));
+        if (afterA.reserved != beforeA.reserved + amount || afterA.recordedBalance != beforeA.recordedBalance + amount
+            || afterA.claimable != beforeA.claimable || afterA.released != beforeA.released || !custodyInvariant(settlementId)) revert InvalidSettlement();
         if (settlement.reservedWindows == settlement.windowCount) {
             settlement.state = State.FUNDED;
             emit StorageSettlementFunded(settlementId);
@@ -258,6 +281,7 @@ contract StorageSettlementRegistry420 is I420System {
     }
 
     function _canonicalVault(address candidate) private view returns (AssetVault420 vault) {
+        if (candidate != approvedEscrow || candidate.codehash != approvedEscrowCodeHash) revert InvalidSettlement();
         ResourceProviderCollateral420 anchor = ResourceProviderCollateral420(address(agreements.providers().collateral()));
         VaultRegistry420 registry = anchor.registry();
         bytes32 id = registry.vaultIdForAddress(candidate);
@@ -268,7 +292,11 @@ contract StorageSettlementRegistry420 is I420System {
             || record.creatorAccount != agreements.providers().governanceTimelock()
             || vault.vaultId() != id || address(vault.registry()) != address(registry)
             || address(vault.accounting()) != address(anchor.accounting())
-            || address(vault.authorization()) != address(registry.authorization())) revert InvalidSettlement();
+            || address(vault.authorization()) != address(registry.authorization())
+            || address(anchor.accounting().registry()) != address(registry)
+            || record.assetPolicyId != approvedAssetPolicy || record.releasePolicyId != approvedReleasePolicy
+            || !registry.policies().isActiveOfType(approvedAssetPolicy,VaultIds420.POLICY_ASSET)
+            || !registry.policies().isActiveOfType(approvedReleasePolicy,VaultIds420.POLICY_RELEASE)) revert InvalidSettlement();
     }
     function _checkedVault(bytes32 id, Settlement storage s) private view returns (AssetVault420 vault) {
         vault = _canonicalVault(s.vault);
@@ -301,19 +329,22 @@ contract StorageSettlementRegistry420 is I420System {
         }
         vault.releaseObligation(canonicalOperationId(id,i,keccak256("RELEASE")),key);
         _verify(vault,id,s,i,key,recipient,2);
+        uint256 actualBefore = s.vault.balance;
         vault.claim(canonicalOperationId(id,i,keccak256("CLAIM")),key);
+        if (s.vault.balance + amount != actualBefore) revert InvalidSettlement();
         _verify(vault,id,s,i,key,recipient,3);
         VaultAccounting420.AssetAccounting memory afterA = vault.accounting().getAccounting(vault.vaultId(),address(0));
         if (afterA.recordedBalance + amount != beforeA.recordedBalance || afterA.reserved + amount != beforeA.reserved
             || afterA.claimable != beforeA.claimable || afterA.released != beforeA.released + amount
             || s.vault.balance < afterA.recordedBalance) revert InvalidSettlement();
         outstanding420[s.vault] -= amount;
+        reserved420[id] -= amount;
     }
     function custodyInvariant(bytes32 id) public view returns (bool) {
         Settlement storage s = _get(id);
         AssetVault420 vault = _checkedVault(id,s);
         VaultAccounting420.AssetAccounting memory a = vault.accounting().getAccounting(vault.vaultId(),address(0));
-        return funded420[id] >= s.paid420 + s.refunded420 && funded420[id] <= s.totalAmount420
+        return funded420[id] == reserved420[id] + s.paid420 + s.refunded420 && funded420[id] <= s.totalAmount420
             && a.reserved >= outstanding420[s.vault] && a.recordedBalance >= a.reserved + a.claimable
             && s.vault.balance >= a.recordedBalance;
     }
@@ -337,6 +368,11 @@ contract StorageSettlementRegistry420 is I420System {
         deadline = uint64(expiry);
     }
 
+    function dischargeEvidence(bytes32 agreementId, bytes32 id) external view returns (bool) {
+        Settlement storage s = _get(id);
+        return s.agreementId == agreementId && (s.state == State.COMPLETE || s.state == State.CANCELLED)
+            && reserved420[id] == 0 && funded420[id] == s.paid420 + s.refunded420 && custodyInvariant(id);
+    }
     function getSettlement(bytes32 settlementId) external view returns (Settlement memory) { return _get(settlementId); }
 
     function _finishIfComplete(bytes32 settlementId, Settlement storage settlement) private {

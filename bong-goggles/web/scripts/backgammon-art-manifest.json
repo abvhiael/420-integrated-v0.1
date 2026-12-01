@@ -1,460 +1,554 @@
 {
-  "version": 1,
+  "version": 2,
   "assets": [
     {
       "name": "backgammon-arrow-double-right.png",
       "bytes": 117536,
-      "blob": "6692560e122406711d11e164fe8a626edf402863"
+      "blob": "6692560e122406711d11e164fe8a626edf402863",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-arrow-double-up.png",
       "bytes": 118560,
-      "blob": "489a3e50ed120fd9eb4749c9699ed7fe4fa0e520"
+      "blob": "489a3e50ed120fd9eb4749c9699ed7fe4fa0e520",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-arrow-right.png",
       "bytes": 105098,
-      "blob": "01fe40e94d71f53d34fd6aa236d229df4bb1b23e"
+      "blob": "01fe40e94d71f53d34fd6aa236d229df4bb1b23e",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-arrow-undo.png",
       "bytes": 116189,
-      "blob": "69d79232d5002d92ddafddbbe1c3ca3d309c49e7"
+      "blob": "69d79232d5002d92ddafddbbe1c3ca3d309c49e7",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-01-mascot.png",
       "bytes": 696426,
-      "blob": "41d164826c078b649d6da30da4300d3ed231a926"
+      "blob": "41d164826c078b649d6da30da4300d3ed231a926",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-02-bearded-beanie.png",
       "bytes": 769051,
-      "blob": "f672e3f45fe255eeb874268de7154b3077c2ca34"
+      "blob": "f672e3f45fe255eeb874268de7154b3077c2ca34",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-03-bucket-hat.png",
       "bytes": 776064,
-      "blob": "1674c7b6f06f5ba111ce895dd335d5546d0b5a60"
+      "blob": "1674c7b6f06f5ba111ce895dd335d5546d0b5a60",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-04-peace-sign-elder.png",
       "bytes": 901680,
-      "blob": "617b36bd0aa300c22915f8b746c304ba59e0c8e3"
+      "blob": "617b36bd0aa300c22915f8b746c304ba59e0c8e3",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-05-purple-punk.png",
       "bytes": 786014,
-      "blob": "fcfc7529513938d309a6cf3eec20db9c14be0194"
+      "blob": "fcfc7529513938d309a6cf3eec20db9c14be0194",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-06-locs-headband.png",
       "bytes": 723213,
-      "blob": "467bd0a2ec5b698fca72ef8c50f9674a0853f92b"
+      "blob": "467bd0a2ec5b698fca72ef8c50f9674a0853f92b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-07-cowboy.png",
       "bytes": 709598,
-      "blob": "91ce46be9b3ea0836369fecc5ee59e9fe9dd05f6"
+      "blob": "91ce46be9b3ea0836369fecc5ee59e9fe9dd05f6",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-08-redhead-headphones.png",
       "bytes": 790054,
-      "blob": "fecdd6bc9c84821069b50addf89c0e1fdff8dc96"
+      "blob": "fecdd6bc9c84821069b50addf89c0e1fdff8dc96",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-09-bearded-cap.png",
       "bytes": 711819,
-      "blob": "f25257001beaecd0da8e3715f508c3520c927c07"
+      "blob": "f25257001beaecd0da8e3715f508c3520c927c07",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-10-silver-haired.png",
       "bytes": 747495,
-      "blob": "6b78caddc17b00a307fc489c7daf15e0806ed003"
+      "blob": "6b78caddc17b00a307fc489c7daf15e0806ed003",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-11-rocker-headphones.png",
       "bytes": 729936,
-      "blob": "09a7219430d5382bc0e8fc7c620b04e56d67fc8d"
+      "blob": "09a7219430d5382bc0e8fc7c620b04e56d67fc8d",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-12-goth-beanie.png",
       "bytes": 699096,
-      "blob": "d507c253992bf726812c50aed96b0feb1d2ff14e"
+      "blob": "d507c253992bf726812c50aed96b0feb1d2ff14e",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-13-wide-brim-elder.png",
       "bytes": 795631,
-      "blob": "38b48f3699aa47320df205582d66b3431f7be960"
+      "blob": "38b48f3699aa47320df205582d66b3431f7be960",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-14-hooded-woman.png",
       "bytes": 767949,
-      "blob": "2ffa85f9f5628712a7bebee8292e7fc8502c34af"
+      "blob": "2ffa85f9f5628712a7bebee8292e7fc8502c34af",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-15-striped-beanie.png",
       "bytes": 784620,
-      "blob": "ca713c67b8df84b880e8761e72b0826a3abfff5d"
+      "blob": "ca713c67b8df84b880e8761e72b0826a3abfff5d",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-16-silver-beard.png",
       "bytes": 863577,
-      "blob": "3231a28fdc1b34f82b62815466b40c2cf2d5d0a8"
+      "blob": "3231a28fdc1b34f82b62815466b40c2cf2d5d0a8",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-17-purple-headphones.png",
       "bytes": 870988,
-      "blob": "3b770d690ea8192227b3846312ca3a9fa301409b"
+      "blob": "3b770d690ea8192227b3846312ca3a9fa301409b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-18-alien.png",
       "bytes": 772739,
-      "blob": "4704b3805ec189f2a720aefc297997e4530ab5a1"
+      "blob": "4704b3805ec189f2a720aefc297997e4530ab5a1",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-19-bulldog.png",
       "bytes": 802280,
-      "blob": "7e2c9c9865de5acf80bede97e7055670abea0b87"
+      "blob": "7e2c9c9865de5acf80bede97e7055670abea0b87",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-20-cat.png",
       "bytes": 827828,
-      "blob": "81ec5b021dbdc2fab0283a4cf09b647366a7c719"
+      "blob": "81ec5b021dbdc2fab0283a4cf09b647366a7c719",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-21-bear.png",
       "bytes": 872026,
-      "blob": "299e97dde2d3b7e3470c815464884cf23feee83e"
+      "blob": "299e97dde2d3b7e3470c815464884cf23feee83e",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-22-raven.png",
       "bytes": 876922,
-      "blob": "1346f09bbfb3f9c49692834933e549eb6827c1a7"
+      "blob": "1346f09bbfb3f9c49692834933e549eb6827c1a7",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-23-skeleton.png",
       "bytes": 918947,
-      "blob": "f1c2e2e501badd41fbeb717ffb276d185d7c1060"
+      "blob": "f1c2e2e501badd41fbeb717ffb276d185d7c1060",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-24-snowman.png",
       "bytes": 872031,
-      "blob": "0dc832d76999a53dca8453d00f1ce4f03a496b02"
+      "blob": "0dc832d76999a53dca8453d00f1ce4f03a496b02",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-avatar-25-leprechaun.png",
       "bytes": 935726,
-      "blob": "dfb9152d14decd557771edace4efc5f29695b05f"
+      "blob": "dfb9152d14decd557771edace4efc5f29695b05f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bar-hit-token.png",
       "bytes": 306450,
-      "blob": "f3775f75c003cd1a84d2a76656b2011b92a36a7c"
+      "blob": "f3775f75c003cd1a84d2a76656b2011b92a36a7c",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bear-off-green-single.png",
       "bytes": 94821,
-      "blob": "f292c51a677ad169b372a2c90633abb22726c020"
+      "blob": "f292c51a677ad169b372a2c90633abb22726c020",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bear-off-green-stack.png",
       "bytes": 196528,
-      "blob": "d1c6b04b91271e3da2289608b29488a4c85d45e5"
+      "blob": "d1c6b04b91271e3da2289608b29488a4c85d45e5",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bear-off-ivory-single.png",
       "bytes": 88508,
-      "blob": "6a5f3672f8ae851b33ed7d4b4e4e299bd94fe89c"
+      "blob": "6a5f3672f8ae851b33ed7d4b4e4e299bd94fe89c",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bear-off-ivory-stack.png",
       "bytes": 214365,
-      "blob": "b32d5f282a2d2d692fd65ed7de6526701f1a7bb5"
+      "blob": "b32d5f282a2d2d692fd65ed7de6526701f1a7bb5",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-bear-off-tray.png",
       "bytes": 424468,
-      "blob": "157846e412f3ff830ea1cc40b2bbb387fa12b920"
+      "blob": "157846e412f3ff830ea1cc40b2bbb387fa12b920",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-board.png",
       "bytes": 5055126,
-      "blob": "287e35c37b13a544af211a0f9bbc6b3dcd0a586c"
+      "blob": "287e35c37b13a544af211a0f9bbc6b3dcd0a586c",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-count-green.png",
       "bytes": 215103,
-      "blob": "a5cdde8fc98edb33fcb6e480c2e3d7398c87906b"
+      "blob": "a5cdde8fc98edb33fcb6e480c2e3d7398c87906b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-count-ivory.png",
       "bytes": 218625,
-      "blob": "ceaebebe7c2c15dac28b3340270596a05dba9f91"
+      "blob": "ceaebebe7c2c15dac28b3340270596a05dba9f91",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-active.png",
       "bytes": 182259,
-      "blob": "bc394d0e1aeb4bea0b24dde88d8b95da49466806"
+      "blob": "bc394d0e1aeb4bea0b24dde88d8b95da49466806",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-angled.png",
       "bytes": 295766,
-      "blob": "264e990625f22358cff639191eff3c1f77a6047f"
+      "blob": "264e990625f22358cff639191eff3c1f77a6047f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-leaf-angled.png",
       "bytes": 397473,
-      "blob": "54b1e72ae870c9234ce27dc8563284004a582680"
+      "blob": "54b1e72ae870c9234ce27dc8563284004a582680",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-selected.png",
       "bytes": 259965,
-      "blob": "9ec34266cafa146f559f4a7cddf28809c5ead9f5"
+      "blob": "9ec34266cafa146f559f4a7cddf28809c5ead9f5",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-side.png",
       "bytes": 211482,
-      "blob": "8688f2b952c804b07aab0356b6a94a7e54d68f9b"
+      "blob": "8688f2b952c804b07aab0356b6a94a7e54d68f9b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-stack-3.png",
       "bytes": 328538,
-      "blob": "b711425e372a2c58a1043e6b976ebaecbe6ac70d"
+      "blob": "b711425e372a2c58a1043e6b976ebaecbe6ac70d",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-green-top.png",
       "bytes": 451995,
-      "blob": "dd7ddbcbc51b009a9a40bcd2f93d37989cc54a80"
+      "blob": "dd7ddbcbc51b009a9a40bcd2f93d37989cc54a80",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-active.png",
       "bytes": 219944,
-      "blob": "03ef78c98612f3de58874d1d1c88224fe72bf54c"
+      "blob": "03ef78c98612f3de58874d1d1c88224fe72bf54c",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-angled.png",
       "bytes": 254269,
-      "blob": "f76d2aa919d895c1a40dd8891565f71f344e444b"
+      "blob": "f76d2aa919d895c1a40dd8891565f71f344e444b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-leaf-angled.png",
       "bytes": 340566,
-      "blob": "b95b737fe43c93d2f5240e3452b2858676d3d4d5"
+      "blob": "b95b737fe43c93d2f5240e3452b2858676d3d4d5",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-selected.png",
       "bytes": 242165,
-      "blob": "c5263296f305e12ce5ae6f53a47313210a0861bd"
+      "blob": "c5263296f305e12ce5ae6f53a47313210a0861bd",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-side.png",
       "bytes": 193364,
-      "blob": "fae5b5e6bc13f5c70fa87042f35316f63f89dbdc"
+      "blob": "fae5b5e6bc13f5c70fa87042f35316f63f89dbdc",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-stack-3.png",
       "bytes": 320927,
-      "blob": "bc917eea4d5f3ae37b3b696e04e689aab9827974"
+      "blob": "bc917eea4d5f3ae37b3b696e04e689aab9827974",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-checker-ivory-top.png",
       "bytes": 445199,
-      "blob": "dcaea0b98f530ad61b4a5764b58a334cadb1d4f9"
+      "blob": "dcaea0b98f530ad61b4a5764b58a334cadb1d4f9",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-destination-gold-fill.png",
       "bytes": 54514,
-      "blob": "14ff1c660c30c0fff53df4840ab8dc6a7b8acfa3"
+      "blob": "14ff1c660c30c0fff53df4840ab8dc6a7b8acfa3",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-destination-gold-outline.png",
       "bytes": 73867,
-      "blob": "6a1952dfe172787203faecdd348c0ffc908f429e"
+      "blob": "6a1952dfe172787203faecdd348c0ffc908f429e",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-destination-green-fill.png",
       "bytes": 56426,
-      "blob": "b551a17d0ad774ec933a1238f0c7b26f9678de65"
+      "blob": "b551a17d0ad774ec933a1238f0c7b26f9678de65",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-destination-green-outline.png",
       "bytes": 95566,
-      "blob": "280daf39b64e1822fb3afed16a308d1d8a818ba6"
+      "blob": "280daf39b64e1822fb3afed16a308d1d8a818ba6",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-destination-green-ring.png",
       "bytes": 137289,
-      "blob": "ef1be366c42e593e71924dd26e144ba3b4c1289b"
+      "blob": "ef1be366c42e593e71924dd26e144ba3b4c1289b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-dice-pair-1-1.png",
       "bytes": 166594,
-      "blob": "097b3ec5c7c0f903d3c7592f8d40fda3afd2a54f"
+      "blob": "097b3ec5c7c0f903d3c7592f8d40fda3afd2a54f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-dice-pair-2-3.png",
       "bytes": 199660,
-      "blob": "67a98d564b320a89e4dff24fc2b817e0061ba309"
+      "blob": "67a98d564b320a89e4dff24fc2b817e0061ba309",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-dice-pair-4-5.png",
       "bytes": 197917,
-      "blob": "fcc3d8fc2b696ef664a647f83c9ca1bbc0c89ac1"
+      "blob": "fcc3d8fc2b696ef664a647f83c9ca1bbc0c89ac1",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-dice-pair-5-6.png",
       "bytes": 228561,
-      "blob": "9ca0d94f7e07548d778734ffa88bc8ac7355725e"
+      "blob": "9ca0d94f7e07548d778734ffa88bc8ac7355725e",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-1.png",
       "bytes": 124395,
-      "blob": "00a5eb7dda7522edb5bb41043ea4d7aa8e4f6c19"
+      "blob": "00a5eb7dda7522edb5bb41043ea4d7aa8e4f6c19",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-2.png",
       "bytes": 124372,
-      "blob": "5c85db2f0521e2481880b875fd3213a36d57a8e0"
+      "blob": "5c85db2f0521e2481880b875fd3213a36d57a8e0",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-3.png",
       "bytes": 119457,
-      "blob": "5af7269eaf4035f8b7cccd757b19edaa151973b8"
+      "blob": "5af7269eaf4035f8b7cccd757b19edaa151973b8",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-4.png",
       "bytes": 121526,
-      "blob": "2019765102ab848aae6575c61c154097986ff35f"
+      "blob": "2019765102ab848aae6575c61c154097986ff35f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-5.png",
       "bytes": 121765,
-      "blob": "2af4c4fb76d80190d9ba44d03c5eb954e97bfada"
+      "blob": "2af4c4fb76d80190d9ba44d03c5eb954e97bfada",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-die-6.png",
       "bytes": 129775,
-      "blob": "89fc4a8b9c78fb5eacd6333638d25f75d495efe7"
+      "blob": "89fc4a8b9c78fb5eacd6333638d25f75d495efe7",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-16.png",
       "bytes": 124385,
-      "blob": "411ea755a6df57025c1fd394ee56897cfe0ae123"
+      "blob": "411ea755a6df57025c1fd394ee56897cfe0ae123",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-2.png",
       "bytes": 116047,
-      "blob": "c8ec7647865aa876d0eabe74877ddcf4aff6742c"
+      "blob": "c8ec7647865aa876d0eabe74877ddcf4aff6742c",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-32.png",
       "bytes": 140336,
-      "blob": "275f7aec2f0f53d09c6363c8d4158fef8bc1fd93"
+      "blob": "275f7aec2f0f53d09c6363c8d4158fef8bc1fd93",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-4.png",
       "bytes": 112224,
-      "blob": "412cb3a4958d08706150b73e5ac9af8c658c57c0"
+      "blob": "412cb3a4958d08706150b73e5ac9af8c658c57c0",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-64.png",
       "bytes": 134985,
-      "blob": "faf9f1223b775cca22320feaffec6ed0a4d72912"
+      "blob": "faf9f1223b775cca22320feaffec6ed0a4d72912",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-8.png",
       "bytes": 118885,
-      "blob": "318dc7298c7dfced834cc4eca15a427506ca4265"
+      "blob": "318dc7298c7dfced834cc4eca15a427506ca4265",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-doubling-cube-large-64.png",
       "bytes": 319241,
-      "blob": "5ba8729b95400f35dde801ad8439e2df0324e95f"
+      "blob": "5ba8729b95400f35dde801ad8439e2df0324e95f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-logo-sheet-alternate.png",
       "bytes": 3518843,
-      "blob": "33cbbfea6493f01b931fad0a37259288b1ff2c48"
+      "blob": "33cbbfea6493f01b931fad0a37259288b1ff2c48",
+      "publication": "reference-only"
     },
     {
       "name": "backgammon-match-crown.png",
       "bytes": 124462,
-      "blob": "e32946a5dc308fee367e1c66deaafda5c13a3312"
+      "blob": "e32946a5dc308fee367e1c66deaafda5c13a3312",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-match-flag.png",
       "bytes": 116435,
-      "blob": "704a0c4ff39461ee5d2025ae36b3b30a20185b30"
+      "blob": "704a0c4ff39461ee5d2025ae36b3b30a20185b30",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-match-handshake.png",
       "bytes": 141142,
-      "blob": "85b0bde6b8d5228192fcf242a10a530ff3624ba5"
+      "blob": "85b0bde6b8d5228192fcf242a10a530ff3624ba5",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-match-leaf.png",
       "bytes": 139436,
-      "blob": "99971c39ef5999f069467ef32f0d5c211fa11d81"
+      "blob": "99971c39ef5999f069467ef32f0d5c211fa11d81",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-match-trophy.png",
       "bytes": 130953,
-      "blob": "9ecefb542aab824f906e5b068913e6233d8c1990"
+      "blob": "9ecefb542aab824f906e5b068913e6233d8c1990",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-match-waiting.png",
       "bytes": 133518,
-      "blob": "6f3e65bc195d046735e4c5fd402ba46dbcf7799b"
+      "blob": "6f3e65bc195d046735e4c5fd402ba46dbcf7799b",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-1.png",
       "bytes": 124241,
-      "blob": "ba8fe28ab9ad8dab7abc42b77f147ba725ecb502"
+      "blob": "ba8fe28ab9ad8dab7abc42b77f147ba725ecb502",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-10.png",
       "bytes": 136587,
-      "blob": "8c9eb005b346359ce14919bf01197b3ba0a76f73"
+      "blob": "8c9eb005b346359ce14919bf01197b3ba0a76f73",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-100.png",
       "bytes": 140919,
-      "blob": "53c677619d59be969822f3808737ec4036bccaa4"
+      "blob": "53c677619d59be969822f3808737ec4036bccaa4",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-25.png",
       "bytes": 140809,
-      "blob": "c77e5ce2c1737f897829d075729b06c51c37d69f"
+      "blob": "c77e5ce2c1737f897829d075729b06c51c37d69f",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-5.png",
       "bytes": 132456,
-      "blob": "f43331d4c40c70d1987a26eda3a507011ac270aa"
+      "blob": "f43331d4c40c70d1987a26eda3a507011ac270aa",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-pip-marker-50.png",
       "bytes": 141298,
-      "blob": "e8b1ec62ebf1432eb1aa85eaf9f8af0a7914ab44"
+      "blob": "e8b1ec62ebf1432eb1aa85eaf9f8af0a7914ab44",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-turn-opponent.png",
       "bytes": 315489,
-      "blob": "112f48f3590311880ecfe163126569506c969e10"
+      "blob": "112f48f3590311880ecfe163126569506c969e10",
+      "publication": "runtime"
     },
     {
       "name": "backgammon-turn-your.png",
       "bytes": 318318,
-      "blob": "5d27942d13687034a28465b0180600054dd31797"
+      "blob": "5d27942d13687034a28465b0180600054dd31797",
+      "publication": "runtime"
     },
     {
       "name": "bonggoggles-backgammon-logo.png",
       "bytes": 2530719,
-      "blob": "dcde7292837b57de7438356651377027bcca71f5"
+      "blob": "dcde7292837b57de7438356651377027bcca71f5",
+      "publication": "runtime"
     },
     {
       "name": "bonggoggles-backgammon-wallpaper.png",
       "bytes": 2723944,
-      "blob": "c8fc918bf78431cab7e3c79c04384ce1542b1773"
+      "blob": "c8fc918bf78431cab7e3c79c04384ce1542b1773",
+      "publication": "runtime"
     }
-  ]
+  ],
+  "expectedPackImages": 108,
+  "expectedSeparateAssets": 2,
+  "inventoryStatus": "partial"
 }

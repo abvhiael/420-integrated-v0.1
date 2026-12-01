@@ -53,6 +53,8 @@ jobs:
         if: steps.reuse.outputs.reused != 'true'
         run: |
           node scripts/backgammon-art-verify.mjs
+          npm run build
+          node scripts/qualify-web.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
           npx playwright install --with-deps chromium
           node test/backgammon-visual-browser.mjs

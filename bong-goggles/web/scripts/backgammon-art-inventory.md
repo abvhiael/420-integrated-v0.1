@@ -1,5 +1,7 @@
 # BG-2.1 canonical artwork inventory
 
-The merged source directory contains 91 pinned PNGs: 89 pack images and the separate canonical logo and wallpaper. The source brief calls for 108 pack images and two separate originals. The remaining 19 pack images are not present in the supplied GitHub artwork directory; do not count them as published. The alternate logo sheet is a source reference, not a runtime asset. The 90 runtime PNGs are copied byte-for-byte, with a separate exact byte allowance; no historical budget increases. The manifest pins names, sizes and Git blob hashes.
+The owner approved the 91 PNG files committed to main as the complete canonical source inventory on 2026-12-01. Other artwork from the original packs is surplus and is not a qualification requirement.
 
-The UI master sheet/individual UI elements and surveyed 24-point coordinate atlas are not certified by this inventory. No coordinate data is fabricated. Gameplay remains gated. Visual qualification serves the actual built PNG directory, not the source directory.
+90 runtime PNGs are published byte-for-byte; the alternate logo sheet is retained source-only. The manifest pins names, sizes and Git blob identities. The independent artwork byte allowance leaves historical asset budgets unchanged. Visual qualification examines actual production build output.
+
+The board coordinate atlas remains a separate geometric qualification requirement. No extra artwork is required. Gameplay remains gated until its release qualification.

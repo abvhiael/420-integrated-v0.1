@@ -548,7 +548,6 @@
       "publication": "runtime"
     }
   ],
-  "expectedPackImages": 108,
-  "expectedSeparateAssets": 2,
-  "inventoryStatus": "partial"
+  "inventoryStatus": "owner-approved",
+  "canonicalCount": 91
 }

@@ -38,6 +38,12 @@ ALLOWED_SOURCE_CHANGES.update({
     "contracts/src/resource/StorageCommitmentRegistry420.sol",
 })
 
+# 8A.5: reviewed economic settlement implementation and Vault obligation protection.
+ALLOWED_SOURCE_CHANGES.update({
+    "contracts/src/resource/ResourcePaymentSettlement420.sol",
+    "contracts/src/vault/AssetVault420.sol",
+})
+
 def abi_parameter(name, typ):
     return {"name": name, "type": typ, "internalType": typ}
 
@@ -155,6 +161,7 @@ def main():
             canonical = next(a for a in added if a["name"]=="openCanonicalSession")
             assert [x["type"] for x in canonical["inputs"]]==["bytes32","uint128","uint64","uint256"]
             assert [x["type"] for x in canonical["outputs"]]==["bytes32"]
+            assert canonical["stateMutability"]=="payable"
         elif name == "ResourceProviderRegistry420":
             assert not removed and len(added)==3 and {a["name"] for a in added}=={"canonicalProviderId","setRegistrationConsent","RegistrationConsentChanged"}, added
             expected = {"canonicalProviderId": ["address","uint96"], "setRegistrationConsent": ["bytes32","address","bytes32","bytes32"], "RegistrationConsentChanged": ["bytes32","bytes32"]}

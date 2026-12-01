@@ -39,7 +39,9 @@ contract A12AuthorizationHandler420 is ResourceGenesis420Test {
         offer=e.offers.canonicalOfferId(node[0],2,100,bytes32(uint256(1)),uint64(block.timestamp+100000));
         vm.prank(ALICE); e.offers.publishOffer(offer,node[0],2,100,bytes32(uint256(1)),uint64(block.timestamp+100000));
         vm.prank(BOB); session=e.sessions.openCanonicalSession(offer,10,uint64(block.timestamp+100),5);
+        ResourceCollateralFixture420.fundPayment(e.sessions,session);
         vm.prank(BOB); e.sessions.closeSession(session);
+        ResourcePaymentSettlement420(e.sessions.economicSettlementController()).discharge(session);
         e.caps.registerProtocolComponent(OTHER_COMPONENT,address(this));
         capGrant=keccak256("A12 metered");
         e.caps.createGrant(capGrant,DELEGATE,ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_UPDATE_PROVIDER,e.auth.scopeProvider(provider),7,19,1000000000,0,0);

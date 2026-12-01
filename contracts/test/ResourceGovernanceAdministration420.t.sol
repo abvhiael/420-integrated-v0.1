@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
 import "./ResourceDeploymentBinding420.t.sol";
+import "../src/resource/ResourcePaymentSettlement420.sol";
 import "../src/governance/GovernanceTimelock.sol";
 
 interface VmResourceGovernance420 {
@@ -25,6 +26,7 @@ contract ResourceGovernanceAdministration420Test {
     StorageCapacityRegistry420 capacity;
     StorageAgreementRegistry420 agreements;
     StorageSettlementRegistry420 settlements;
+    ResourcePaymentSettlement420 payment;
     bytes32 providerId;
     uint256 sequence;
 
@@ -81,6 +83,13 @@ contract ResourceGovernanceAdministration420Test {
         ResourceNodeRegistry420 nodes=new ResourceNodeRegistry420(address(auth),address(providers));
         ResourceOfferRegistry420 offers=new ResourceOfferRegistry420(address(nodes),address(providers),address(policy),address(auth));
         sessions=new ResourceSessionRegistry420(address(offers),address(auth));
+        bytes32 paymentId=keccak256("420/RESOURCE/PAYMENT/VAULT/V1");
+        AssetVault420 escrow=new AssetVault420(paymentId,address(vr),address(va),address(accounting),address(timelock));
+        _govern(address(vr),abi.encodeCall(vr.registerVault,(paymentId,address(escrow),VaultIds420.VAULT_ESCROW,a,b,c,d,bytes32(0),a,b)));
+        payment=new ResourcePaymentSettlement420(address(sessions),address(escrow),1 days);
+        for(uint256 i;i<actions.length;++i) {
+            _govern(address(caps),abi.encodeCall(caps.createGrant,(keccak256(abi.encode(paymentId,actions[i])),address(payment),VaultIds420.COMPONENT_VAULT,actions[i],va.scopeForVault(paymentId),0,0,0,0,0)));
+        }
         StorageProofSchemeRegistry420 schemes=new StorageProofSchemeRegistry420(address(auth));
         capacity=new StorageCapacityRegistry420(address(auth),address(nodes),address(providers));
         StorageCommitmentRegistry420 commitments=new StorageCommitmentRegistry420(address(auth),address(providers),address(nodes),address(schemes));
@@ -125,9 +134,9 @@ contract ResourceGovernanceAdministration420Test {
         _deniedThenGovern(address(capacity),abi.encodeCall(capacity.bindAgreementRegistry,(address(agreements))));
         _deniedThenGovern(address(agreements),abi.encodeCall(agreements.bindSettlementController,(address(settlements))));
         // Controller binding is a governance-only commitment to deployed code. Actual economic discharge is separately qualified.
-        _deniedThenGovern(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(settlements))));
-        require(agreements.settlementController()==address(settlements) && sessions.economicSettlementController()==address(settlements),"controller binding");
-        require(sessions.economicSettlementCodeHash()==address(settlements).codehash,"controller code hash");
+        _deniedThenGovern(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(payment))));
+        require(agreements.settlementController()==address(settlements) && sessions.economicSettlementController()==address(payment),"controller binding");
+        require(sessions.economicSettlementCodeHash()==address(payment).codehash,"controller code hash");
     }
     function testA101CapabilityRegistrationRotationAndGrantLifecycle() public {
         bytes32 component=ResourceIds420.COMPONENT_RESOURCE;

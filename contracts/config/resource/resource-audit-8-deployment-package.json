@@ -325,9 +325,10 @@
       "Configure session, capacity, commitment and agreement reservation controllers",
       "Bind StorageCapacityRegistry420 to the deployed canonical StorageAgreementRegistry420 through GovernanceTimelock; verify reciprocal capacity identity and pinned runtime code hash",
       "Bind storage settlement controller",
+      "Register dedicated native $420 escrow Vault; deploy ResourcePaymentSettlement420 with exact session registry, escrow and approved dispute delay; grant CREATE_OBLIGATION, CANCEL_OBLIGATION, RELEASE_OBLIGATION and CLAIM on escrow vault only; bind reciprocal controller through GovernanceTimelock.",
       "Leave Resource collateral policy unconfigured and admission disabled; separate approved governance action required before provider activation."
     ],
-    "session_discharge": "UNBOUND_PENDING_RESOURCE_AUDIT_8A5",
+    "session_discharge": "BIND_CANONICAL_RESOURCE_PAYMENT_SETTLEMENT_BEFORE_ADMISSION",
     "production_policy": "contracts/config/resource/resource-8a2-collateral-policy.json"
   },
   "authorization_release": {
@@ -431,7 +432,18 @@
       "receipt_binding": "GovernanceTimelock calls bindReceiptRegistry after deployment; verify reciprocal graph and runtime codehash before admission",
       "final_usage": "Consumer owner acknowledges exact authenticated receipt; final units frozen at termination; settlement marker exact price times units",
       "suspension": "No new admission; existing bounded receipt reporting and acknowledgement remain allowed",
-      "discharge": "8A.5; no automatic release"
+      "discharge": "8A.5: canonical Vault payment evidence required before marker and collateral release"
+    },
+    "payment_settlement": {
+      "contract": "ResourcePaymentSettlement420",
+      "constructor": [
+        "ResourceSessionRegistry420",
+        "registered dedicated AssetVault420 escrow",
+        "governance-approved dispute delay seconds"
+      ],
+      "asset": "native $420",
+      "capability_scope": "escrow vault only",
+      "live_status": "NOT_DEPLOYED"
     }
   }
 }

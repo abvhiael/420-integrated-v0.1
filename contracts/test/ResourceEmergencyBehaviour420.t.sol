@@ -25,10 +25,12 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         bytes32 node=nodes.canonicalNodeId(providerId,ResourceIds420.SERVICE_RELAY,OPERATOR,ENDPOINT,CAPACITY);
         vm.prank(OPERATOR); nodes.registerNode(node,providerId,ResourceIds420.SERVICE_RELAY,OPERATOR,ENDPOINT,CAPACITY);
         vm.prank(OPERATOR); nodes.setState(node,ResourceNodeRegistry420.State.ACTIVE);
+        _govern(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(payment))));
         uint64 end=uint64(block.timestamp+90 days);
         offerId=offers.canonicalOfferId(node,2,1000,TERMS,end);
         vm.prank(OPERATOR); offers.publishOffer(offerId,node,2,1000,TERMS,end);
-        vm.prank(CONSUMER); sid=sessions.openCanonicalSession(offerId,100,end,1);
+        vm.deal(CONSUMER,200);
+        vm.prank(CONSUMER); sid=sessions.openCanonicalSession{value:200}(offerId,100,end,1);
         receipts=new ResourceReceiptRegistry420(address(sessions),address(offers),address(nodes));
         _govern(address(sessions),abi.encodeCall(sessions.bindReceiptRegistry,(address(receipts))));
         require(collateral.outstandingReservations(collateral.positionId(providerId))==1,"reservation missing");
@@ -54,6 +56,7 @@ contract ResourceEmergencyBehaviour420Test is ResourceGovernanceAdministration42
         vm.prank(CONSUMER); sessions.closeSession(sid);
         _deny(OUTSIDER,address(sessions),abi.encodeCall(sessions.markSettled,(sid,uint256(20))));
         _rejectGovernance(address(sessions),abi.encodeCall(sessions.markSettled,(sid,uint256(20))));
+        payment.discharge(sid);
         vm.prank(OPERATOR); sessions.markSettled(sid,20);
         require(sessions.getSession(sid).state==ResourceSessionRegistry420.State.SETTLED,"authorized marker blocked");
         _rejectGovernance(address(sessions),abi.encodeCall(sessions.releaseDischargedSession,(sid)));

@@ -48,6 +48,7 @@ contract ResourceSessionPermissions420Test is ResourceSmartAccountOwnership420Te
         _ownerCall(address(receipts),abi.encodeCall(receipts.submitReceipt,(receipts.canonicalReceiptId(id,2,META),id,uint128(2),META)),0);
         _ownerCall(address(sessions),abi.encodeCall(sessions.acknowledgeUsage,(id,uint128(2),META)),0);
         _ownerCall(address(sessions),abi.encodeCall(sessions.closeSession,(id)),0);
+        ResourcePaymentSettlement420(sessions.economicSettlementController()).discharge(id);
         caps.createGrant(keccak256("account settlement"),address(account),ResourceIds420.COMPONENT_RESOURCE,ResourceIds420.ACTION_SETTLE,auth.scopeSession(id),20,0,0,0,0);
         _grant(address(sessions),sessions.markSettled.selector);
         require(!_run(address(sessions),abi.encodeCall(sessions.markSettled,(id,uint256(4)))),"missing signer scope");

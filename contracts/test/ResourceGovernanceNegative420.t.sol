@@ -36,16 +36,16 @@ contract ResourceGovernanceNegative420Test is ResourceEmergencyBehaviour420Test 
     function testA103OneTimeDependenciesRejectReplacementEvenFromGovernance() public {
         _rejectRoles(address(capacity),abi.encodeCall(capacity.bindAgreementRegistry,(address(agreements))));
         _rejectRoles(address(agreements),abi.encodeCall(agreements.bindSettlementController,(address(settlements))));
-        _rejectRoles(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(settlements))));
+        _rejectRoles(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(payment))));
         _rejectRoles(address(collateral),abi.encodeCall(collateral.configureReservationController,(address(sessions),true)));
         _govern(address(capacity),abi.encodeCall(capacity.bindAgreementRegistry,(address(agreements))));
         _govern(address(agreements),abi.encodeCall(agreements.bindSettlementController,(address(settlements))));
-        _govern(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(settlements))));
+        _govern(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(payment))));
         _rejectGovernance(address(providers),abi.encodeCall(providers.bindCollateral,(address(collateral))));
         _rejectGovernance(address(capacity),abi.encodeCall(capacity.bindAgreementRegistry,(address(agreements))));
         _rejectGovernance(address(agreements),abi.encodeCall(agreements.bindSettlementController,(address(sessions))));
         _rejectGovernance(address(sessions),abi.encodeCall(sessions.bindEconomicSettlementController,(address(agreements))));
-        require(address(providers.collateral())==address(collateral) && agreements.settlementController()==address(settlements) && sessions.economicSettlementController()==address(settlements),"binding changed");
+        require(address(providers.collateral())==address(collateral) && agreements.settlementController()==address(settlements) && sessions.economicSettlementController()==address(payment),"binding changed");
     }
 
     function testA103UnauthorizedCapabilityOperationsAndRotationDisposition() public {

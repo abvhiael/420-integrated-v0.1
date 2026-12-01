@@ -72,6 +72,7 @@ contract ResourceSmartAccountOwnership420Test {
         sessions = new ResourceSessionRegistry420(address(offers),address(auth));
         receipts = new ResourceReceiptRegistry420(address(sessions),address(offers),address(nodes));
         sessions.bindReceiptRegistry(address(receipts));
+        ResourceCollateralFixture420.payment(sessions,caps);
         ResourceCollateralFixture420.enable(providers,address(sessions));
         policy.setPolicy(ResourceIds420.SERVICE_RELAY,TERMS,3600,10000,true);
         policy.setPolicy(ResourceIds420.SERVICE_STORE,TERMS,86400,10000,true);
@@ -134,7 +135,14 @@ contract ResourceSmartAccountOwnership420Test {
     function _ownerOp(address target,bytes memory data,uint256 pk) internal returns(bytes memory) {
         (bool ok,bytes memory result)=entryPoint.handleOp(_op(pk,0,abi.encodeCall(account.execute,(target,0,data))));
         require(ok,"owner user operation failed");
-        return abi.decode(result,(bytes));
+        bytes memory decoded=abi.decode(result,(bytes));
+        if(target==address(sessions) && bytes4(data)==sessions.openCanonicalSession.selector) {
+            bytes32 id=abi.decode(decoded,(bytes32));
+            uint256 amount=sessions.getSession(id).maxSpend420;
+            vm.deal(address(account),address(account).balance+amount);
+            _ownerCall(sessions.economicSettlementController(),abi.encodeCall(ResourcePaymentSettlement420.reserve,(id)),amount);
+        }
+        return decoded;
     }
 
     function _sessionOp(address target,bytes memory data) internal returns(PackedUserOperation420 memory) {

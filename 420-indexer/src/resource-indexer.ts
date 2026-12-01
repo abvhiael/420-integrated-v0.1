@@ -1,3 +1,4 @@
+import { reconcileStorageReceipt420 } from './storage-custody-receipts.js';
 import { readFile } from 'node:fs/promises';
 import { Interface, AbiCoder, id, keccak256 } from 'ethers';
 import { descriptorsFromArtifact420, type Artifact420 } from './abi-manifest.js';
@@ -131,6 +132,7 @@ export async function createResourceIndexer420(source:ChainSource420,db:Transact
    for(const tx of txs){
     const receipt=await target.getTransactionReceipt(tx.hash);
     check(receipt&&tx.blockNumber===block.number&&eq(tx.blockHash,block.hash)&&receipt.blockNumber===block.number&&eq(receipt.blockHash,block.hash)&&eq(receipt.transactionHash,tx.hash)&&receipt.transactionIndex===tx.transactionIndex&&(receipt.status===0||receipt.status===1),'transaction receipt provenance mismatch');
+    reconcileStorageReceipt420(receipt.logs,{settlement:pins.addresses.StorageSettlementRegistry420,accounting:pins.addresses.VaultAccounting420,escrow:pins.storageEscrow.address,vaultId:pins.storageEscrow.vaultId});
     for(const log of receipt.logs.filter(relevant)){
      check(receipt.status===1&&!log.removed&&log.blockNumber===block.number&&eq(log.blockHash,block.hash)&&eq(log.transactionHash,tx.hash)&&log.transactionIndex===tx.transactionIndex&&log.blockNumber>=pins.deploymentBlock,'invalid receipt event provenance');
      check(decoder.decode(log),'malformed receipt event');

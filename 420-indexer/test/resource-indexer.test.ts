@@ -18,7 +18,13 @@ test('Resource retained event descriptors exactly match compiler evidence and re
    assert.deepEqual(actual.fragments.map(f=>f.format('sighash')).sort(),expected.sort());
   }else{
   const original=JSON.parse(await readFile(new URL('../../../docs/audit/420RESOURCE-8A2-artifacts/after/'+name+'.json',import.meta.url),'utf8'));
-  assert.deepEqual(artifact.abi,original.abi.filter((a:{type:string})=>a.type==='event'));
+  const expected=original.abi.filter((a:{type:string})=>a.type==='event');
+  if(name==='StorageSettlementRegistry420'){
+   expected.push({type:'event',name:'StorageEscrowApproved',anonymous:false,inputs:[
+    {name:'vault',type:'address',internalType:'address',indexed:true},
+    ...['runtimeHash','assetPolicy','releasePolicy'].map(name=>({name,type:'bytes32',internalType:'bytes32',indexed:false}))]});
+  }
+  assert.deepEqual(artifact.abi,expected);
   }
   const address=('0x'+(i+1).toString(16).padStart(40,'0')) as Hex;
   const descriptors=descriptorsFromArtifact420('420Resource',{name,address,artifact:name},artifact);
@@ -39,5 +45,5 @@ test('Resource retained event descriptors exactly match compiler evidence and re
    count++;
   }
  }
- assert.equal(count,50);
+ assert.equal(count,51);
 });

@@ -1,3 +1,4 @@
+import {bindRoomChat} from './core/room-chat.js';
 import {createCheckersRuntime} from './core/checkers-runtime.js';
 import {mountCheckersBoard,checkersPreviewState} from './core/checkers-board.js';
 import {createSaladRuntime} from './core/word-salad-runtime.js';
@@ -36,7 +37,7 @@ import {AccountMonetizationController} from './core/account-monetization.js';
 import {normalizeViewPreferences,DEFAULT_VIEW_PREFERENCES,documentIndexingPolicy} from './core/settings-public.js';
 const root=document.querySelector('#app');
 let ckPreview=null,checkersRuntime=null;
-function bindCheckersPreview(){if(checkersRuntime?.bind(root))return;const host=root.querySelector('[data-ck-preview]');if(host)ckPreview=mountCheckersBoard(host,{state:checkersPreviewState(),preview:true,orientation:'red'});}
+function bindCheckersPreview(){bindRoomChat(root,{enabled:runtimeConfig.features.classicCommunications===true,identity:identityController?.state});if(checkersRuntime?.bind(root))return;const host=root.querySelector('[data-ck-preview]');if(host)ckPreview=mountCheckersBoard(host,{state:checkersPreviewState(),preview:true,orientation:'red'});}
 
 const telemetry=createTelemetrySink({emit:(event)=>console.info('[bg-web]',event)});
 let runtimeConfig=null,walletController=null,walletView=null,indexerStatusReader=null,publicFeedReader=null,socialController=null,identityController=null,classicRoomsController=null,classicLive=null,accountExtras=null,xpController=null,monetizationController=null;

@@ -146,11 +146,18 @@ def word_int(w):
     return int(w, 16)
 
 
-def authority():
-    commitment = read(C / "config/genesis-config-commitment.json")
+def authority(resident_manifest=None):
+    if resident_manifest is None:
+        commitment = read(C / "config/genesis-config-commitment.json")
+        require(commitment["status"] == "FROZEN_V3" and commitment["genesisConfigHash"] == GENESIS,
+                "V3 configuration commitment drift")
+    else:
+        subprocess.run(["python3", str(ROOT / "scripts/verify-genesis-v4-authority-history.py")], check=True)
+        commitment = read(C / "config/candidates/genesis-config-commitment-v4-unsigned.json")
+        require(commitment["status"] == "UNAPPROVED_NOT_FOR_GENESIS_EXECUTION"
+                and commitment["commitmentPayload"]["domain"] == "420/GENESIS/CONFIG/V4", "unsigned local V4 required")
     payload = commitment["commitmentPayload"]
-    require(commitment["status"] == "FROZEN_V3" and commitment["genesisConfigHash"] == GENESIS
-            and digest(payload) == GENESIS, "V3 configuration commitment drift")
+    require(digest(payload) == commitment["genesisConfigHash"], "configuration commitment drift")
     for item in payload["authorityInputs"]:
         require(blob(ROOT / item["path"]) == item["gitBlobSha1"], "frozen authority blob drift: " + item["path"])
     require(payload["governanceTimelock"] == TIMELOCK and payload["protocolRegistry"] == REGISTRY, "anchor drift")
@@ -159,8 +166,28 @@ def authority():
     require(fixed["GovernanceTimelock"] == TIMELOCK and fixed["ProtocolRegistry"] == REGISTRY, "fixed namespace drift")
     require(not any(n in fixed for n in SOURCES if n.startswith("Token") or n.startswith("ERC")), "Token predeploy invented")
     require(any(x["id"] == "token-factory" and x["status"] == NS for x in ns["registryResolved"]), "Token namespace drift")
-    residents = read(C / "artifacts/genesis-residents/v3/manifest.json")
-    require(residents["genesis_config_hash"] == GENESIS, "resident manifest V3 drift")
+    historical_residents = read(C / "artifacts/genesis-residents/v3/manifest.json")
+    residents = historical_residents if resident_manifest is None else read(resident_manifest)
+    require(residents["genesis_config_hash"] == commitment["genesisConfigHash"], "resident manifest authority drift")
+    if resident_manifest is not None:
+        require(residents["schema"] == "420-genesis-resident-v4-local-v1"
+                and residents["configuration_version"] == "v4-unsigned-local"
+                and residents["local_chain_id"] == 31337 and residents["live_deployment_allowed"] is False
+                and residents["production_approvals"] == []
+                and residents["authority_inputs"] == payload["authorityInputs"]
+                and set(residents["residents"]) == set(historical_residents["residents"])
+                and len(residents["residents"]) == 14, "V4 resident qualification mismatch")
+        raw = (Path(resident_manifest).parent / "contracts.json").read_bytes()
+        require(sha(raw) == residents["bundle_content_sha256"], "V4 resident bundle digest mismatch")
+        resident_payloads = json.loads(raw)
+        require(set(resident_payloads) == set(residents["residents"]), "V4 resident payload inventory")
+        for name, record in residents["residents"].items():
+            entry = resident_payloads[name]
+            require(record["address"] == entry["address"] == historical_residents["residents"][name]["address"]
+                    and record["constructor_arguments"] == entry["constructor_arguments"]
+                    and entry["constructor_arguments"][:3] == [TIMELOCK, REGISTRY, commitment["genesisConfigHash"]]
+                    and record["runtime_code_hash"] == entry["runtime_code_hash"] == keccak(hexbytes(entry["runtime_bytecode"])),
+                    "V4 resident payload mismatch " + name)
     require(not any(n in residents["residents"] for n in ("TokenFactory420", "TokenTemplateRegistry420"))
             and not any(x.get("materialized") for n, x in residents["constructor_inventory"].items()
                     if n in ("TokenFactory420", "TokenTemplateRegistry420")), "Token resident invented")
@@ -281,8 +308,8 @@ def executable_bytes(code):
     return raw[:-length-2]
 
 
-def materialize(dest):
-    commitment, token, release = authority()
+def materialize(dest, resident_manifest=None):
+    commitment, token, release = authority(resident_manifest)
     hashes = stage(dest)
     subprocess.run(["forge", "build", "--root", str(dest), "--extra-output", "storageLayout"],
                    cwd=dest, env=dict(os.environ, FOUNDRY_PROFILE="ci", NO_COLOR="1"), check=True)
@@ -325,10 +352,13 @@ def materialize(dest):
     for path, h in hashes.items():
         require(sha((dest / path).read_bytes()) == h and sha((C / path).read_bytes()) == h, "source drift " + path)
     metadata = {"serviceId": ident(token["serviceId"]), "componentId": ident(token["deployment"]["componentId"]),
-                "version": 1, "name": token["name"], "genesisConfigHash": GENESIS,
+                "version": 1, "name": token["name"], "genesisConfigHash": commitment["genesisConfigHash"],
                 "vaultId": ident(token["communityTreasuryVaultId"]), "creationFee": str(42 * 10**18),
                 "addressModel": NS, "templates": token["templates"]}
-    payload = {"schema": "420-token-v3-release-v1", "metadata": metadata,
+    if resident_manifest is not None:
+        metadata["authorityMode"] = "V4_UNSIGNED_LOCAL_ONLY"
+        metadata["residentManifestSha256"] = sha(Path(resident_manifest).read_bytes())
+    payload = {"schema": "420-token-v3-release-v1" if resident_manifest is None else "420-token-v4-local-release-v1", "metadata": metadata,
                "authorityInputs": commitment["commitmentPayload"]["authorityInputs"], "sourceClosure": hashes,
                "anchors": anchors, "artifacts": artifacts, "deploymentOrder": release["deploymentOrder"],
                "dependencyRootOrder": ORDER, "liveQualified": False}
@@ -336,14 +366,19 @@ def materialize(dest):
             "interfaceHash": artifacts["TokenFactory420"]["abiHash"]}
 
 
-def validate(bundle):
+def validate(bundle, resident_manifest=None):
     payload = {k: v for k, v in bundle.items() if k not in ("manifestHash", "metadataHash", "interfaceHash")}
-    require(bundle["schema"] == "420-token-v3-release-v1" and bundle["liveQualified"] is False
+    schema = "420-token-v3-release-v1" if resident_manifest is None else "420-token-v4-local-release-v1"
+    require(bundle["schema"] == schema and bundle["liveQualified"] is False
             and digest(payload) == bundle["manifestHash"] and digest(bundle["metadata"]) == bundle["metadataHash"]
             and bundle["interfaceHash"] == bundle["artifacts"]["TokenFactory420"]["abiHash"], "bundle commitment mismatch")
-    commitment, token, _ = authority()
+    commitment, token, _ = authority(resident_manifest)
+    if resident_manifest is not None:
+        require(bundle["metadata"].get("authorityMode") == "V4_UNSIGNED_LOCAL_ONLY"
+                and bundle["metadata"].get("residentManifestSha256") == sha(Path(resident_manifest).read_bytes()),
+                "V4 resident manifest binding mismatch")
     require(bundle["authorityInputs"] == commitment["commitmentPayload"]["authorityInputs"]
-            and bundle["metadata"]["genesisConfigHash"] == GENESIS
+            and bundle["metadata"]["genesisConfigHash"] == commitment["genesisConfigHash"]
             and bundle["metadata"]["serviceId"] == ident(token["serviceId"])
             and bundle["metadata"]["componentId"] == ident(token["deployment"]["componentId"])
             and bundle["metadata"]["vaultId"] == ident(token["communityTreasuryVaultId"])
@@ -493,6 +528,10 @@ def anchor_check(rpc, bundle):
 
 
 def verify_vault(rpc, bundle, binding):
+    if bundle["schema"] == "420-token-v4-local-release-v1":
+        require(bundle["metadata"].get("authorityMode") == "V4_UNSIGNED_LOCAL_ONLY"
+                and re.fullmatch(r"http://127\.0\.0\.1:[0-9]+", rpc.url)
+                and str(binding["chainId"]) == "31337", "unsigned V4 cannot authorize network deployment")
     require(str(binding["chainId"]) in ("420", "31337")
             and str(int(rpc.call("eth_chainId"), 16)) == str(binding["chainId"])
             and rpc.call("eth_getBlockByNumber", "0x0", False)["hash"].lower() == hash32(binding["genesisHash"]),
@@ -544,7 +583,7 @@ def make_plan(rpc, bundle, binding):
                    {"name": "TokenFactory420", "address": f, "nonce": nonce + 1, "args": [t, graph["AssetVault420"]]}]
     for dep in deployments:
         dep["data"] = initdata(bundle, dep["name"], dep["args"])
-    plan = {"schema": "420-token-v3-unsigned-create-plan-v1", "manifestHash": bundle["manifestHash"],
+    plan = {"schema": "420-token-v4-local-create-plan-v1" if bundle["schema"] == "420-token-v4-local-release-v1" else "420-token-v3-unsigned-create-plan-v1", "manifestHash": bundle["manifestHash"],
             "binding": binding, "deployments": deployments}
     return {**plan, "planHash": digest(plan)}
 
@@ -592,15 +631,17 @@ def publication(rpc, bundle, plan, receipts):
     m = bundle["metadata"]
     require(rpc.view(REGISTRY, "currentVersion(bytes32)", m["serviceId"])[0] == ZERO
             and rpc.view(REGISTRY, "currentComponentRevision(bytes32)", m["componentId"])[0] == ZERO, "existing publication")
+    local_v4 = bundle["schema"] == "420-token-v4-local-release-v1"
     root = keccak(hexbytes(encode(["bytes32", "bytes32"] + ["address", "bytes32"] * len(ORDER)
-                                  + ["bytes32", "bytes32"],
-                                  ident("420/TOKEN/RELEASE/DEPENDENCIES/V1"), GENESIS,
+                                  + ["bytes32", "bytes32"] + (["bytes32"] if local_v4 else []),
+                                  ident("420/TOKEN/RELEASE/DEPENDENCIES/V4/LOCAL" if local_v4 else "420/TOKEN/RELEASE/DEPENDENCIES/V1"), m["genesisConfigHash"],
                                   *[v for n in ORDER for v in (addresses[n], hashes[n])],
-                                  m["vaultId"], plan["binding"]["vaultManifestHash"])))
+                                  m["vaultId"], plan["binding"]["vaultManifestHash"],
+                                  *(["0x" + m["residentManifestSha256"]] if local_v4 else []))))
     register = calldata("registerComponent(bytes32,address,(uint16,uint16,uint16),uint8)", m["componentId"], f, "(1,0,0)", 2)
     publish = calldata("publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",
                        m["serviceId"], f, bundle["metadataHash"], 1, True, 3, bundle["manifestHash"], root, bundle["interfaceHash"])
-    return {"schema": "420-token-v3-governance-actions-v1", "governanceTimelock": TIMELOCK,
+    return {"schema": "420-token-v4-local-governance-actions-v1" if local_v4 else "420-token-v3-governance-actions-v1", "governanceTimelock": TIMELOCK,
             "registry": REGISTRY, "factory": f, "addresses": addresses, "runtimeCodeHashes": hashes,
             "manifestHash": bundle["manifestHash"], "metadataHash": bundle["metadataHash"],
             "interfaceHash": bundle["interfaceHash"], "dependencyRoot": root,
@@ -805,14 +846,16 @@ def deterministic_view(run):
             "recordedCreationFees": run["recordedCreationFees"]}
 
 
-def qualify(output):
+def qualify(output, resident_manifest=None):
     expected = os.environ.get("EXPECTED_SHA")
     head = cmd("git", "rev-parse", "HEAD")
     require(not expected or head == expected, "qualification checkout mismatch")
     output.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="token-build-a-") as a, tempfile.TemporaryDirectory(prefix="token-build-b-") as b:
-        first = materialize(Path(a))
-        second = materialize(Path(b))
+        first = materialize(Path(a), resident_manifest)
+        second = materialize(Path(b), resident_manifest)
+        validate(first, resident_manifest)
+        validate(second, resident_manifest)
         require(first == second, "independent build materialization not reproducible")
     write(output / "release-bundle.json", first)
     run1 = rehearsal(first, 18545)
@@ -822,7 +865,7 @@ def qualify(output):
     write(output / "local-rehearsal-b.json", run2)
     for name, a in first["artifacts"].items():
         require(a["creationHash"] == second["artifacts"][name]["creationHash"], "creation hash drift")
-    evidence = {"head": head, "status": "PASS", "genesisConfigHash": GENESIS,
+    evidence = {"head": head, "status": "PASS", "genesisConfigHash": first["metadata"]["genesisConfigHash"],
                 "manifestHash": first["manifestHash"], "metadataHash": first["metadataHash"],
                 "interfaceHash": first["interfaceHash"], "sourceClosure": first["sourceClosure"],
                 "artifactCommitments": {n: {k: a[k] for k in ("abiHash", "creationHash", "runtimeTemplateHash",
@@ -839,6 +882,9 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     q = sub.add_parser("qualify")
     q.add_argument("output", type=Path)
+    v4 = sub.add_parser("qualify-v4-local")
+    v4.add_argument("output", type=Path)
+    v4.add_argument("--resident-manifest", type=Path, required=True)
     m = sub.add_parser("materialize")
     m.add_argument("output", type=Path)
     p = sub.add_parser("plan")
@@ -855,6 +901,8 @@ def main():
     args = parser.parse_args()
     if args.command == "qualify":
         qualify(args.output)
+    elif args.command == "qualify-v4-local":
+        qualify(args.output, args.resident_manifest)
     elif args.command == "materialize":
         with tempfile.TemporaryDirectory(prefix="token-build-") as dest:
             write(args.output, materialize(Path(dest)))

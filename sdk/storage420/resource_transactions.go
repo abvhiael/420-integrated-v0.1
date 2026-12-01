@@ -89,3 +89,16 @@ func BuildResourceSessionCancel(chain *big.Int,caller,registry,session string)(R
 func BuildResourceSessionMarkSettled(chain *big.Int,caller,registry,session string,amount *big.Int)(ResourceTransaction,error){
  s,e:=resourceWord(session,32);if e!=nil{return ResourceTransaction{},e};a,e:=sessionUint(amount,256,false);if e!=nil{return ResourceTransaction{},e};return resourceTx(chain,caller,registry,"markSettled(bytes32,uint256)",s,a)
 }
+
+ // BuildStorageReserveWindows constructs exact native-value funding for a
+ // contiguous batch. total and windows must be read from the pinned settlement.
+ func BuildStorageReserveWindows(chain *big.Int,consumer,registry,settlement string,total *big.Int,windows,from,count uint32)(ResourceTransaction,error){
+  id,e:=resourceWord(settlement,32);if e!=nil{return ResourceTransaction{},e}
+  if _,e=sessionUint(total,256,true);e!=nil{return ResourceTransaction{},e}
+  if windows==0||windows>4096||count==0||uint64(from)+uint64(count)>uint64(windows)||total.Cmp(new(big.Int).SetUint64(uint64(windows)))<0{return ResourceTransaction{},fmt.Errorf("invalid storage funding range")}
+  base,remainder:=new(big.Int),new(big.Int);base.QuoRem(total,new(big.Int).SetUint64(uint64(windows)),remainder)
+  amount:=new(big.Int).Mul(base,new(big.Int).SetUint64(uint64(count)))
+  if from+count==windows{amount.Add(amount,remainder)}
+  tx,e:=resourceTx(chain,consumer,registry,"reserveWindows(bytes32,uint32,uint32)",id,uintArg(uint64(from)),uintArg(uint64(count)));if e!=nil{return ResourceTransaction{},e}
+  tx.Value="0x"+amount.Text(16);return tx,nil
+ }

@@ -885,32 +885,46 @@
     ],
     "StorageSettlementRegistry420": [
       {
+        "operation": "approveEscrow",
+        "principal": "Canonical GovernanceTimelock",
+        "directOwnership": "Governance only, once",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Exact escrow runtime hash, canonical registry and accounting, approved asset/release policy",
+        "service": "STORE only",
+        "economicLimits": "Native $420 only",
+        "governanceEmergency": "No bypass or replacement",
+        "lifecycle": "Before funding; immutable approval",
+        "openFinding": "none"
+      },
+      {
         "operation": "openSettlement",
         "principal": "Stored agreement consumer",
         "directOwnership": "Consumer only",
         "delegatedAuthority": "None",
         "component": null,
         "action": null,
-        "scope": "canonicalSettlementId(agreementId,vault); provider beneficiary from stored node",
+        "scope": "Governance-approved pinned native escrow; canonical agreement settlement",
         "service": "STORE only",
         "economicLimits": "size*price; positive total; 1–4096 windows",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "ACTIVE agreement before start; one settlement binding",
-        "openFinding": "A8: caller-selected vault/asset must be reconciled; window count narrowed before bound check"
+        "openFinding": "none"
       },
       {
         "operation": "reserveWindows",
-        "principal": "Any caller; objective conditions only",
-        "directOwnership": "No delegated grant",
+        "principal": "Stored agreement consumer",
+        "directOwnership": "Consumer only; exact payable native value",
         "delegatedAuthority": "None",
         "component": null,
         "action": null,
-        "scope": "stored settlement/vault/asset/beneficiary; canonical window obligation and operation IDs",
+        "scope": "Exact window, consumer, approved escrow and protected obligation",
         "service": "STORE only",
-        "economicLimits": "Exact window amounts; sequential bounded count",
+        "economicLimits": "Exact native base-unit value; sequential bounded count",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "OPEN before start; all reserved→FUNDED",
-        "openFinding": "A8: qualify Vault identity/authorization and permissionless funding"
+        "openFinding": "none"
       },
       {
         "operation": "settleWindow",
@@ -921,7 +935,7 @@
         "action": null,
         "scope": "stored settlement/window; exact commitment, epoch, canonical challenge proof",
         "service": "STORE only",
-        "economicLimits": "Release exact window amount; paid accounting",
+        "economicLimits": "Exact claimed Vault payment and reconciled accounting",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "FUNDED; RESERVED window; proof matches; all finalized→COMPLETE",
         "openFinding": "none"
@@ -935,14 +949,14 @@
         "action": null,
         "scope": "stored settlement/window and canonical cancellation ID",
         "service": "STORE only",
-        "economicLimits": "Cancel exact window amount; refund accounting",
+        "economicLimits": "Actual native consumer refund with protected obligation and conservation",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "FUNDED; RESERVED; strictly past deadline",
         "openFinding": "none"
       },
       {
         "operation": "abortUnfundedSettlement",
-        "principal": "Any caller; objective conditions only",
+        "principal": "Consumer before start; any owner after start",
         "directOwnership": "No delegated grant",
         "delegatedAuthority": "None",
         "component": null,
@@ -951,7 +965,7 @@
         "service": "STORE only",
         "economicLimits": "No new funding; zero reserved finalizes cancellation",
         "governanceEmergency": "No direct governance override",
-        "lifecycle": "OPEN at/after start→ABORTING or CANCELLED",
+        "lifecycle": "OPEN; consumer cancellation or expiry; ABORTING or CANCELLED",
         "openFinding": "none"
       },
       {
@@ -963,7 +977,7 @@
         "action": null,
         "scope": "stored settlement and bounded reserved window range",
         "service": "STORE only",
-        "economicLimits": "Cancel only RESERVED; no double refund; exact accounting",
+        "economicLimits": "Actual native consumer refund with protected obligation and conservation",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "ABORTING; positive count; range within reserved; all finalized→CANCELLED",
         "openFinding": "none"

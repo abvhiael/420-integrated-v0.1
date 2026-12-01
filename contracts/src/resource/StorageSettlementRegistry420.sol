@@ -133,7 +133,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (provider.operatorAccount == address(0) || offer.unitPrice420 == 0) revert InvalidSettlement();
 
         StorageProofSchemeRegistry420.Scheme memory productionScheme = agreements.schemes().getScheme(agreement.proofSchemeId);
-        if (productionScheme.specHash != productionVerifier.SPEC() || productionScheme.verifier.codehash != address(productionVerifier).codehash) revert InvalidProof();
+        if (!agreements.schemes().isProductionScheme(agreement.proofSchemeId) || productionScheme.verifier.codehash != address(productionVerifier).codehash || address(proofs.productionAgreements()) != address(agreements)) revert InvalidProof();
         if (agreement.sizeBytes > productionVerifier.MAX_BYTES()) revert InvalidProof();
         uint256 duration = uint256(agreement.endTime) - uint256(agreement.startTime);
         uint256 windows = (duration + agreement.proofInterval - 1) / agreement.proofInterval;
@@ -227,7 +227,7 @@ contract StorageSettlementRegistry420 is I420System {
         StorageProofRegistry420.ProofReceipt memory receipt = proofs.getProof(proofId);
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
         if (
-            proofs.productionProofSpec(proofId) != productionVerifier.SPEC() || receipt.commitmentId != agreement.commitmentId || receipt.challengeEpoch != epoch
+            proofs.productionProofSpec(proofId) != productionVerifier.SPEC() || proofs.productionProofAgreement(proofId) != settlement.agreementId || proofs.productionProofVerifierHash(proofId) != address(productionVerifier).codehash || receipt.commitmentId != agreement.commitmentId || receipt.challengeEpoch != epoch
                 || receipt.challengeId != canonicalChallengeId(settlement.agreementId, windowIndex, epoch)
         ) revert InvalidProof();
 

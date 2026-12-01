@@ -6,9 +6,9 @@ pragma solidity ^0.8.24;
 /// The 64 KiB limit is intentional; larger objects require independently committed shards.
 contract StorageFullCiphertextVerifier420 {
     bytes32 public constant SPEC = keccak256("420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1");
-    uint256 public constant MAX_BYTES = 65536;
-    function verifyStorageProof(bytes32,bytes32,bytes32,bytes32,bytes32 contentRoot,bytes32,bytes32,uint64,bytes calldata proof) external pure returns (bool) {
-        return proof.length != 0 && proof.length <= MAX_BYTES && keccak256(proof) == contentRoot;
+    uint256 public constant MAX_BYTES = 65504;
+    function verifyStorageProof(bytes32,bytes32,bytes32,bytes32,bytes32 contentRoot,bytes32,bytes32 challengeId,uint64,bytes calldata proof) external pure returns (bool) {
+        return proof.length > 32 && proof.length <= MAX_BYTES + 32 && bytes32(proof[:32]) == challengeId && keccak256(proof[32:]) == contentRoot;
     }
     function verify(bytes32 root, uint128 size, bytes calldata ciphertext) external pure returns (bool) {
         return size != 0 && size <= MAX_BYTES && ciphertext.length == size && keccak256(ciphertext) == root;

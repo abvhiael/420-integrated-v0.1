@@ -128,7 +128,7 @@ contract StorageSettlementRegistry420Test {
         e.capacity = new StorageCapacityRegistry420(address(e.auth), address(e.nodes), address(e.providers));ResourceCollateralFixture420.enable(e.providers,address(e.capacity));
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
         e.capacity.bindAgreementRegistry(address(e.agreements));
-        e.settlements = new StorageSettlementRegistry420(address(e.agreements), address(e.proofs));e.agreements.bindSettlementController(address(e.settlements));
+        e.settlements = new StorageSettlementRegistry420(address(e.agreements), address(e.proofs));e.agreements.bindSettlementController(address(e.settlements));e.proofs.bindProductionAgreements(address(e.agreements));
         AssetVault420 anchor=ResourceProviderCollateral420(address(e.providers.collateral())).vault();
         VaultRegistry420 registry=anchor.registry();
         VaultRegistry420.Vault memory config=registry.getVault(anchor.vaultId());
@@ -297,7 +297,8 @@ contract StorageSettlementRegistry420Test {
             (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,i);
             if((paidMask & (uint8(1)<<i))!=0){
                 vm.warp(epoch);
-                bytes32 proof=e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,i,epoch),epoch,new bytes(4000));
+                bytes32 challenge=e.settlements.canonicalChallengeId(agreementId,i,epoch);
+                vm.prank(PROVIDER); bytes32 proof=e.proofs.submitProof(commitmentId,challenge,epoch,abi.encodePacked(challenge,new bytes(4000)));
                 e.settlements.settleWindow(id,i,proof);
             }else{vm.warp(uint256(deadline)+1);e.settlements.refundMissedWindow(id,i);}
             require(e.settlements.custodyInvariant(id),"window invariant");
@@ -322,8 +323,8 @@ contract StorageSettlementRegistry420Test {
         (uint64 epoch,) = e.settlements.windowTiming(settlementId, 0);
         vm.warp(epoch);
         bytes32 challengeId = e.settlements.canonicalChallengeId(agreementId, 0, epoch);
-        bytes memory proof = new bytes(4000);
-        bytes32 proofId = e.proofs.submitProof(commitmentId, challengeId, epoch, proof);
+        bytes memory proof = abi.encodePacked(challengeId,new bytes(4000));
+        vm.prank(PROVIDER); bytes32 proofId = e.proofs.submitProof(commitmentId, challengeId, epoch, proof);
         e.settlements.settleWindow(settlementId, 0, proofId);
         require(e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released == 10_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 30_000, "release accounting");
         require(e.settlements.windowState(settlementId, 0) == StorageSettlementRegistry420.WindowState.PAID, "window state");
@@ -335,7 +336,8 @@ contract StorageSettlementRegistry420Test {
         bytes32 settlementId = openAndFund(e, agreementId);
         (uint64 epoch,uint64 deadline) = e.settlements.windowTiming(settlementId,0);
         vm.warp(epoch);
-        bytes32 proofId = e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,0,epoch),epoch,new bytes(4000));
+        bytes32 challenge=e.settlements.canonicalChallengeId(agreementId,0,epoch);
+        vm.prank(PROVIDER); bytes32 proofId = e.proofs.submitProof(commitmentId,challenge,epoch,abi.encodePacked(challenge,new bytes(4000)));
         vm.warp(uint256(deadline)+1);
         (bool ok,) = address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(settlementId,uint32(0))));
         require(!ok && e.settlements.getSettlement(settlementId).refunded420==0,"verified window refunded");
@@ -349,8 +351,8 @@ contract StorageSettlementRegistry420Test {
         bytes32 settlementId = openAndFund(e, agreementId);
         (uint64 epoch,) = e.settlements.windowTiming(settlementId, 0);
         vm.warp(epoch);
-        bytes32 proofId = e.proofs.submitProof(commitmentId, keccak256("wrong-challenge"), epoch, hex"4202");
-        (bool ok,) = address(e.settlements).call(abi.encodeWithSelector(e.settlements.settleWindow.selector, settlementId, uint32(0), proofId));
+        bytes32 wrong=keccak256("wrong-challenge");
+        vm.prank(PROVIDER); (bool ok,) = address(e.proofs).call(abi.encodeCall(e.proofs.submitProof,(commitmentId,wrong,epoch,abi.encodePacked(wrong,new bytes(4000)))));
         require(!ok && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released == 0 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 40_000, "wrong proof released");
         agreementId;
     }

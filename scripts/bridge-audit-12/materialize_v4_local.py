@@ -95,10 +95,16 @@ def run(package, output, anvil):
         require(source["content"] == (ROOT / path).read_text(), "bridge source drift: " + path)
     output.mkdir(parents=True, exist_ok=False)
     node = r.Node(anvil, output / "anvil.log")
+    baseline = None
     payloads, receipts = {}, {}
+    provenance = {}
     try:
+        baseline = r.Node(anvil, output / "current-v3-anvil.log")
         node.ready()
+        baseline.ready()
         sender = node.rpc("eth_accounts", [])[0]
+        require(sender == baseline.rpc("eth_accounts", [])[0], "local constructor sender mismatch")
+        old_args = [gov, registry, bytes.fromhex(old_hash[2:])]
         args = [gov, registry, bytes.fromhex(cfg[2:])]
         def forge_artifact(name):
             return read(ROOT / "contracts/out" / (name + ".sol") / (name + ".json"))
@@ -107,17 +113,23 @@ def run(package, output, anvil):
             record, = (row for row in bridge_manifest["contracts"] if row["name"] == name)
             require(p.sha(p.dump(artifact).encode()) == record["artifact_sha256"], "bridge artifact mismatch: " + name)
             return artifact
-        def deploy(artifact, types, values):
+        def deploy(artifact, types, values, chain=node):
             data = artifact.get("evm", artifact)["bytecode"]["object"]
-            receipt = node.transact(sender, "0x" + data.removeprefix("0x") + encode(types, values).hex())
+            receipt = chain.transact(sender, "0x" + data.removeprefix("0x") + encode(types, values).hex())
             addr = receipt["contractAddress"]
-            return receipt, addr, node.rpc("eth_getCode", [addr, "latest"])
+            return receipt, addr, chain.rpc("eth_getCode", [addr, "latest"])
         _, reg, code = deploy(bridge_artifact("ProtocolRegistry"), ["address"], [gov])
         node.rpc("anvil_setCode", [registry, code])
+        _, old_reg, old_registry_code = deploy(bridge_artifact("ProtocolRegistry"), ["address"], [gov], baseline)
+        require(reg == old_reg and code == old_registry_code, "local Registry baseline drift")
+        baseline.rpc("anvil_setCode", [registry, old_registry_code])
         require(decode(["address"], node.call(registry, "governanceTimelock()"))[0] == gov, "Registry governance drift")
         executor_raw = forge_artifact("CanonicalSwapExecutor420")
         _, executor, executor_code = deploy(executor_raw, ["address","address","bytes32"], args)
         require(node.call(executor, "genesisConfigHash()") == args[2], "executor V4 mismatch")
+        old_executor_receipt, old_executor, old_executor_code = deploy(executor_raw, ["address","address","bytes32"], old_args, baseline)
+        require(executor == old_executor and baseline.call(old_executor,"genesisConfigHash()") == old_args[2], "executor V3 baseline mismatch")
+        compare_runtime("CanonicalSwapExecutor420", executor_raw, old_executor_code, executor_code, old_hash, cfg)
         pay = {x["contract"]:x for x in read(v.pay.PACKAGE)["residents"]}
         for name in names:
             types, values = ["address","address","bytes32"], list(args)
@@ -128,7 +140,42 @@ def run(package, output, anvil):
             receipt, addr, code = deploy(raw, types, values)
             previous = prior[name]
             require(hashcode(previous["runtime_bytecode"]) == old_manifest["residents"][name]["runtime_code_hash"], name + ": V3 runtime evidence mismatch")
-            immutables = compare_runtime(name, raw, previous["runtime_bytecode"], code, old_hash, cfg)
+            baseline_values = list(values)
+            baseline_values[2] = old_args[2]
+            old_receipt, old_addr, current_v3_code = deploy(raw, types, baseline_values, baseline)
+            require(old_addr == addr, name + ": local CREATE address drift")
+            immutables = compare_runtime(name, raw, current_v3_code, code, old_hash, cfg)
+            source_path = old_manifest["constructor_inventory"][name]["source"]
+            source_bytes = (ROOT / source_path).read_bytes()
+            historical_source = old_manifest["constructor_inventory"][name]["source_sha256"]
+            current_source = hashlib.sha256(source_bytes).hexdigest()
+            historical_revision = old_manifest["retained_rehearsal"]["head"]
+            historical_bytes = subprocess.check_output(["git","show",historical_revision + ":" + source_path], cwd=ROOT)
+            require(hashlib.sha256(historical_bytes).hexdigest() == historical_source, name + ": historical source provenance mismatch")
+            current_blob = subprocess.check_output(["git","hash-object",source_path],cwd=ROOT,text=True).strip()
+            approved_changes = {
+                "MerchantRegistry420":"2a060d3f164de076470a1765a3a81a511b92626d",
+                "InvoiceRegistry420":"62b8254e3b93b8455f6ee45da709029d7da2c590",
+                "PaymentRegistry420":"140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+                "PaymentRouter420":"567f3b915e880ced1dd866825f8027fee2178a48",
+                "RefundManager420":"c511d1bf7ee3a647a81181268799cb0ecedb59fc",
+            }
+            if historical_source != current_source:
+                require(approved_changes.get(name) == current_blob, name + ": unreviewed resident source revision")
+            else:
+                require(current_v3_code == previous["runtime_bytecode"], name + ": unchanged-source historical runtime drift")
+            provenance[name] = {"historical_source_sha256":historical_source,"current_source_sha256":current_source,
+                "current_source_blob":current_blob,"source_changed":historical_source != current_source,
+                "historical_runtime_hash":hashcode(previous["runtime_bytecode"]),
+                "historical_runtime_bytes":(len(previous["runtime_bytecode"])-2)//2,
+                "current_v3_runtime_hash":hashcode(current_v3_code),"current_v3_runtime_bytes":(len(current_v3_code)-2)//2,
+                "current_v4_runtime_hash":hashcode(code),"current_v4_runtime_bytes":(len(code)-2)//2,
+                "immutable_only_transition":True}
+            require(baseline.call(old_addr,"genesisConfigHash()") == old_args[2], name + ": V3 baseline getter mismatch")
+            for signature, expected in (("registry()",registry),("governanceTimelock()",gov)):
+                require(decode(["address"],baseline.call(old_addr,signature))[0] == expected, name + ": V3 baseline " + signature)
+            for candidate, expected in ((old_args[2],1),(args[2],0),(bytes(32),0)):
+                require(int.from_bytes(baseline.call(old_addr,"assertGenesisConfiguration(bytes32)",["bytes32"],[candidate]),"big") == expected, name + ": V3 baseline configuration assertion")
             for signature, expected in (("registry()",registry),("governanceTimelock()",gov)):
                 require(decode(["address"],node.call(addr,signature))[0] == expected, name + ": " + signature)
             require(node.call(addr,"genesisConfigHash()") == args[2], name + ": V4 getter mismatch")
@@ -140,6 +187,7 @@ def run(package, output, anvil):
                 value = int(node.rpc("eth_getStorageAt",[addr,hex(slot),"latest"]),16)
                 expected = int(executor,16) if name == "CanonicalSettlementAdapter420" and item["label"] == "swapExecutor" else 0
                 require(value == expected, name + ": constructor storage mismatch " + item["label"])
+                require(int(baseline.rpc("eth_getStorageAt",[old_addr,hex(slot),"latest"]),16) == value, name + ": V3/V4 constructor storage drift")
                 checked[hex(slot)] = "0x" + value.to_bytes(32,"big").hex()
                 if value:
                     slots[hex(slot)] = checked[hex(slot)]
@@ -183,8 +231,11 @@ def run(package, output, anvil):
                 "runtime_bytecode":code,"runtime_code_hash":hashcode(code),"constructor_storage":slots,
                 "checked_storage":checked,"compiler_artifact":{"abi":raw["abi"],"bytecode":evm["bytecode"],
                 "deployedBytecode":evm["deployedBytecode"],"storageLayout":raw["storageLayout"]}}
-            receipts[name] = receipt
+            payloads[name]["current_v3_runtime_bytecode"] = current_v3_code
+            payloads[name]["historical_reconciliation"] = provenance[name]
+            receipts[name] = {"current_v3":old_receipt,"current_v4":receipt}
         inventory = retained.constructor_inventory(p.namespace(),payloads)
+        p.write(output/"historical-reconciliation.json",provenance)
         manifest = {"schema":"420-genesis-resident-v4-local-v1","configuration_version":"v4-unsigned-local",
             "genesis_config_hash":cfg,"authority_inputs":authority["commitmentPayload"]["authorityInputs"],
             "compiler":compiler,"constructor_inventory":inventory,
@@ -197,7 +248,11 @@ def run(package, output, anvil):
         p.write(output/"constructor-receipts.json",receipts)
         print(json.dumps({"local_only":True,"count":len(payloads),"genesis_config_hash":cfg}))
     finally:
-        node.close()
+        try:
+            node.close()
+        finally:
+            if baseline is not None:
+                baseline.close()
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)

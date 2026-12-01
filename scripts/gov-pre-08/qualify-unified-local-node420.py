@@ -114,6 +114,25 @@ def main():
                 last=str(e)
             time.sleep(.15)
         raise RuntimeError("local service readiness timeout "+last)
+    def actual_geth_child(wrapper):
+        # Go may launch exec.Cmd on any OS thread.
+        def identify():
+            children=set()
+            for task in (Path("/proc")/str(wrapper.pid)/"task").iterdir():
+                try:
+                    children.update(int(pid) for pid in (task/"children").read_text().split())
+                except FileNotFoundError:
+                    continue
+            matches=[]
+            for pid in children:
+                try:
+                    if (Path("/proc")/str(pid)/"exe").resolve(strict=True)==geth and os.getpgid(pid)==wrapper.pid:
+                        matches.append(pid)
+                except (FileNotFoundError, ProcessLookupError):
+                    continue
+            require(len(matches)<=1,"multiple real Geth children in wrapper group")
+            return matches if len(matches)==1 else None
+        return ready(identify,wrapper,timeout=10)
     try:
         with (args.workdir/"genesis-init.log").open("w") as log:
             subprocess.run([str(execution),"--geth",str(geth),"--datadir",str(execdir),
@@ -472,8 +491,7 @@ def main():
         # after SIGKILL is insufficient: Geth may still own the datadir lock.
         # Capture the actual kernel child pid while the wrapper is still alive
         # and wait until it has exited or become a zombie (no open descriptors).
-        childlist=Path("/proc")/str(node.pid)/"task"/str(node.pid)/"children"
-        geth_children=[int(pid) for pid in childlist.read_text().split()]
+        geth_children=actual_geth_child(node)
         require(len(geth_children)==1 and geth_children[0]!=node.pid,
                 "native cold recovery did not identify exactly one real Geth child")
         for process in (exp,idx,consensus,node):
@@ -669,8 +687,7 @@ def main():
         checkpoint5=json.loads((args.workdir/"consensus"/"checkpoint.json").read_text())
         require(checkpoint5["Settlement"]["ExecutionBlock"]==5,
                 "browser's certified vote is not in the durable consensus high water")
-        childlist=Path("/proc")/str(node.pid)/"task"/str(node.pid)/"children"
-        geth_children=[int(pid) for pid in childlist.read_text().split()]
+        geth_children=actual_geth_child(node)
         require(len(geth_children)==1 and geth_children[0]!=node.pid,
                 "second cold recovery did not identify the real Geth child")
         await_ts_block(5,block5["hash"])

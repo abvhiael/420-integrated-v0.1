@@ -1,0 +1,61 @@
+name: Genesis V4 consumer evidence archival
+on:
+  push:
+    branches: [audit/genesis-v4-consumers]
+    paths:
+      - '.github/workflows/genesis-v4-consumer-evidence-archive.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/genesis-v4-consumers
+          fetch-depth: 0
+      - name: Download original successful archive and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          qualified=8a0ff9df4793656a7a2df772973f8a05bd15ecc6
+          run=46556220606
+          artifact=15442564782
+          expected=b4e46042d9cf4d127475da61a1727a756f5fe889b1c84cad52081df42f776fbc
+          git merge-base --is-ancestor "$qualified" HEAD
+          git diff --exit-code "$qualified" HEAD -- . ':!.github/workflows/genesis-v4-consumer-evidence-archive.yml'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$qualified" '.head_sha == $sha and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" | jq -e --arg sha "$qualified" --arg digest "sha256:$expected" '.workflow_run.head_sha == $sha and .digest == $digest and .expired == false'
+          dest=docs/audit/genesis-v4-consumer-evidence
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$dest/original.zip"
+          printf '%s  original.zip\n' "$expected" > "$dest/SHA256SUMS"
+          (cd "$dest" && sha256sum -c SHA256SUMS)
+          python3 - "$dest/original.zip" <<'PY'
+          import sys, zipfile, hashlib
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              expected = {}
+              for line in z.read("SHA256SUMS").decode().splitlines():
+                  digest, name = line.split(maxsplit=1)
+                  name = name.strip().removeprefix("./")
+                  assert name not in expected
+                  expected[name] = digest
+              assert set(expected) == set(z.namelist()) - {"SHA256SUMS"}
+              assert len(expected) == 16
+              for name,digest in expected.items():
+                  assert hashlib.sha256(z.read(name)).hexdigest() == digest, name
+              print("Verified all 16 original evidence files")
+          PY
+          printf 'Qualified source: %s\nWorkflow run: %s\nArtifact: %s\nOriginal archive SHA-256: %s\nAll 16 internal files independently verified. Historical V3 unchanged; local unsigned V4 only.\n' "$qualified" "$run" "$artifact" "$expected" > "$dest/README.md"
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dest"
+          git commit -m 'Archive original qualified Genesis V4 consumer evidence [skip ci]'
+          git push origin HEAD:refs/heads/audit/genesis-v4-consumers
+          git fetch origin audit/genesis-v4-consumers
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git show "HEAD:$dest/original.zip" | sha256sum | grep -F "$expected"

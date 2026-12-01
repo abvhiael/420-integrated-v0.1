@@ -1,15 +1,16 @@
+import {advanceAchievements,loadDeviceAchievements,saveDeviceAchievements,renderAchievements} from './checkers-achievements.js';
 import {mountCheckersBoard} from './checkers-board.js';
 import {createPracticeStore,rematchConfig} from './checkers-persistence.js';
 import {renderCheckersPlayers} from './checkers-players.js';
 import {newLocalCheckers,localActions,localMove,localResign,localAgreeDraw,chooseLocalColor,chooseLocalComputer} from './checkers-local.js';
 
 export function checkersPracticeSetup(){
- return '<section class="ck-practice" data-ck-practice aria-label="Local Checkers"><form data-ck-setup><h3>Start a game</h3><p>Play on this device. No account, wallet, wagers or online results.</p><label>Opponent <select name="mode"><option value="computer">Computer</option><option value="local">Local two-player</option></select></label><label data-ck-difficulty>Difficulty <select name="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label>Player colour <select name="color"><option value="black">Black — moves first</option><option value="red">Red</option><option value="random">Random</option></select></label><button type="submit">Start local game</button></form><label><input type="checkbox" data-ck-sound> Sound effects</label><p role="status" data-ck-practice-status></p><p role="status" data-ck-storage hidden></p><div data-ck-local-table hidden><div class="ck-board-host" data-ck-local-board></div><div data-ck-local-players></div><div class="ck-local-controls"><button type="button" data-ck-restart>Restart game</button><button type="button" data-ck-new>New game</button><button type="button" data-ck-rematch hidden>Rematch</button><label data-ck-reverse-wrap hidden><input type="checkbox" data-ck-reverse> Reverse colours</label><button type="button" data-ck-local-resign>Resign</button><button type="button" data-ck-local-draw>Agree draw</button></div></div></section>';
+ return '<section class="ck-practice" data-ck-practice aria-label="Local Checkers"><form data-ck-setup><h3>Start a game</h3><p>Play on this device. No account, wallet, wagers or online results.</p><label>Opponent <select name="mode"><option value="computer">Computer</option><option value="local">Local two-player</option></select></label><label data-ck-difficulty>Difficulty <select name="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label>Player colour <select name="color"><option value="black">Black — moves first</option><option value="red">Red</option><option value="random">Random</option></select></label><button type="submit">Start local game</button></form><label><input type="checkbox" data-ck-sound> Sound effects</label><p role="status" data-ck-practice-status></p><p role="status" data-ck-storage hidden></p><details><summary>Device practice achievements</summary><div data-ck-achievements></div></details><div data-ck-local-table hidden><div class="ck-board-host" data-ck-local-board></div><div data-ck-local-players></div><div class="ck-local-controls"><button type="button" data-ck-restart>Restart game</button><button type="button" data-ck-new>New game</button><button type="button" data-ck-rematch hidden>Rematch</button><label data-ck-reverse-wrap hidden><input type="checkbox" data-ck-reverse> Reverse colours</label><button type="button" data-ck-local-resign>Resign</button><button type="button" data-ck-local-draw>Agree draw</button></div></div></section>';
 }
 export function createCheckersPractice({win=window,random=Math.random}={}){
  const store=createPracticeStore(win),saved=store.load();
- let {game,config,sound}=saved,root=null,board=null,timer=null,epoch=0,audio=null,destroyed=false,storageOK=true;
- const persist=()=>{storageOK=store.save({game,config,sound});};
+ let {game,config,sound}=saved,progress=saved.achievementProgress||{ids:[],captures:0,behind:false},root=null,board=null,timer=null,epoch=0,audio=null,destroyed=false,storageOK=true;
+ const persist=()=>{storageOK=store.save({game,config,sound,achievementProgress:progress});};
  const query=s=>root?.querySelector(s);
  const cancel=()=>{epoch++;if(timer!==null)win.clearTimeout(timer);timer=null;};
  const unmount=()=>{cancel();board?.dispose();board=null;root=null;};
@@ -28,13 +29,16 @@ export function createCheckersPractice({win=window,random=Math.random}={}){
  }
  function apply(move,revision){
   if(!game||game.state.revision!==revision||!root?.isConnected)return;
-  game=localMove(game,move);persist();tone(Math.abs((move.from>>3)-(move.to>>3))===2);paint();
+  const before=game.state;game=localMove(game,move);
+  if(config.mode==='computer'){progress=advanceAchievements(progress,before,game.state,move,game.reason,config.color,config.difficulty==='hard');saveDeviceAchievements(win,progress.ids);}
+  persist();tone(Math.abs((move.from>>3)-(move.to>>3))===2);paint();
  }
  function paint(){
   if(!root?.isConnected)return;
   const table=query('[data-ck-local-table]'),form=query('[data-ck-setup]'),status=query('[data-ck-practice-status]');
   form.hidden=!!game;table.hidden=!game;query('[data-ck-sound]').checked=sound;
   const warning=query('[data-ck-storage]');warning.hidden=storageOK;warning.textContent=storageOK?'':'Device storage is unavailable. This game may not survive refresh.';
+  const badges=query('[data-ck-achievements]');badges.replaceChildren();renderAchievements(badges,root.ownerDocument,loadDeviceAchievements(win),'Device-only achievements');
   if(!game){status.textContent='Choose your game settings.';return;}
   const s=game.state,local=config.mode==='local',opponent=config.color==='black'?'red':'black';
   status.textContent=s.phase==='finished'?(s.winner?s.winner+' wins':'Draw')+' · '+game.reason:!humanTurn()?'Computer thinking…':s.turn+' to move'+(s.continuation!==null?' · Continue jumping':'');
@@ -50,7 +54,7 @@ export function createCheckersPractice({win=window,random=Math.random}={}){
   schedule();
  }
  function start(settings){
-  cancel();board?.dispose();board=null;config=settings;game=newLocalCheckers();persist();paint();
+  cancel();board?.dispose();board=null;config=settings;progress={ids:[],captures:0,behind:false};game=newLocalCheckers();persist();paint();
  }
  function confirmReset(message){return !game||game.state.phase==='finished'||win.confirm(message);}
  function bind(container){

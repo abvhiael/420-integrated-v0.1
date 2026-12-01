@@ -18,7 +18,7 @@ import "../src/resource/StorageProofRegistry420.sol";
 import "../src/resource/StorageProofSchemeRegistry420.sol";
 import "../src/resource/StorageSettlementRegistry420.sol";
 
-interface VmStorageSettlement420 { function prank(address) external; function warp(uint256) external; }
+interface VmStorageSettlement420 { function prank(address) external; function warp(uint256) external; function deal(address,uint256) external; function etch(address,bytes calldata) external; }
 
 contract MockStorageSettlementCaps420 is ICapabilityRegistry420 {
     mapping(bytes32 => bool) internal ok;
@@ -66,7 +66,7 @@ contract StorageSettlementRegistry420Test {
     address constant GOVERNOR = address(0x420420);
 
     struct Env {
-        MockStorageSettlementCaps420 caps;
+        CapabilityRegistry420 caps;
         ResourceAuthorization420 auth;
         ResourceProviderRegistry420 providers;
         ResourceNodeRegistry420 nodes;
@@ -79,7 +79,7 @@ contract StorageSettlementRegistry420Test {
         StorageCapacityRegistry420 capacity;
         StorageAgreementRegistry420 agreements;
         StorageSettlementRegistry420 settlements;
-        MockStorageSettlementVault420 vault;
+        AssetVault420 vault;
         bytes32 providerId;
         bytes32 nodeId;
         bytes32 offerId;
@@ -97,9 +97,11 @@ contract StorageSettlementRegistry420Test {
     }
 
     function _deployRegistries(Env storage e) private {
-        e.caps = new MockStorageSettlementCaps420();
+        e.caps = new CapabilityRegistry420();
+        e.caps.registerProtocolComponent(ResourceIds420.COMPONENT_RESOURCE,address(this));
+        e.caps.registerProtocolComponent(VaultIds420.COMPONENT_VAULT,address(this));
         e.auth = new ResourceAuthorization420(address(e.caps));
-        e.providers = new ResourceProviderRegistry420(address(e.auth),address(this));ResourceCollateralFixture420.deploy(e.providers,address(e.caps));
+        e.providers = new ResourceProviderRegistry420(address(e.auth),address(this));ResourceCollateralFixture420.deployWithRegistry(e.providers,e.caps);
         e.nodes = new ResourceNodeRegistry420(address(e.auth), address(e.providers));
         e.policy = new ResourcePolicyRegistry420(address(this));
         e.offers = new ResourceOfferRegistry420(address(e.nodes), address(e.providers), address(e.policy), address(e.auth));
@@ -111,7 +113,16 @@ contract StorageSettlementRegistry420Test {
         e.agreements = new StorageAgreementRegistry420(address(e.auth), address(e.offers), address(e.nodes), address(e.providers), address(e.schemes), address(e.commitments), address(e.capacity));ResourceCollateralFixture420.enable(e.providers,address(e.agreements));
         e.capacity.bindAgreementRegistry(address(e.agreements));
         e.settlements = new StorageSettlementRegistry420(address(e.agreements), address(e.proofs));e.agreements.bindSettlementController(address(e.settlements));
-        e.vault = new MockStorageSettlementVault420();
+        AssetVault420 anchor=ResourceProviderCollateral420(address(e.providers.collateral())).vault();
+        VaultRegistry420 registry=anchor.registry();
+        VaultRegistry420.Vault memory config=registry.getVault(anchor.vaultId());
+        bytes32 vid=keccak256("storage escrow");
+        e.vault=new AssetVault420(vid,address(registry),address(anchor.authorization()),address(anchor.accounting()),address(this));
+        registry.registerVault(vid,address(e.vault),VaultIds420.VAULT_ESCROW,config.authorizationPolicyId,config.assetPolicyId,config.releasePolicyId,config.accountingPolicyId,0,config.metadataHash,config.manifestHash);
+        e.settlements.approveEscrow(address(e.vault),address(e.vault).codehash,config.assetPolicyId,config.releasePolicyId);
+        bytes32[4] memory actions=[VaultIds420.ACTION_CREATE_OBLIGATION,VaultIds420.ACTION_CANCEL_OBLIGATION,VaultIds420.ACTION_RELEASE_OBLIGATION,VaultIds420.ACTION_CLAIM];
+        for(uint256 i;i<actions.length;++i) e.caps.createGrant(keccak256(abi.encode(vid,actions[i])),address(e.settlements),VaultIds420.COMPONENT_VAULT,actions[i],anchor.authorization().scopeForVault(vid),0,0,0,0,0);
+        vm.deal(CONSUMER,1 ether);
     }
 
     function _configureRegistries(Env storage e) private {
@@ -127,7 +138,7 @@ contract StorageSettlementRegistry420Test {
         e.policy.setPolicy(ResourceIds420.SERVICE_STORE, keccak256("terms"), 30 days, type(uint128).max, true);
         e.offerId = e.offers.canonicalOfferId(e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         vm.prank(PROVIDER); e.offers.publishOffer(e.offerId, e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
-        e.caps.set(GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId), true);
+        e.caps.createGrant(keccak256("scheme grant"),GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId),0,0,0,0,0);
         vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, keccak256("proof-spec"), 300);
     }
 
@@ -163,17 +174,55 @@ contract StorageSettlementRegistry420Test {
 
     function openAndFund(Env storage e, bytes32 agreementId) internal returns (bytes32 settlementId) {
         vm.prank(CONSUMER); settlementId = e.settlements.openSettlement(agreementId, address(e.vault), address(0));
-        e.settlements.reserveWindows(settlementId, 0, 2);
-        e.settlements.reserveWindows(settlementId, 2, 2);
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:20_000}(settlementId, 0, 2);
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:20_000}(settlementId, 2, 2);
     }
 
+    function testA86RejectCounterfeitAndForeignAsset() public {
+        Env storage e=env;
+        (bytes32 agreementId,,,)=activateAgreement(e);
+        MockStorageSettlementVault420 fake=new MockStorageSettlementVault420();
+        vm.prank(CONSUMER);
+        (bool ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.openSettlement,(agreementId,address(fake),address(0))));
+        require(!ok,"counterfeit");
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.openSettlement,(agreementId,address(e.vault),address(fake))));
+        require(!ok,"counterfeit asset");
+    }
+    function testA86FundingAuthorizationAndAtomicFailure() public {
+        Env storage e=env;
+        (bytes32 agreementId,,,)=activateAgreement(e);
+        vm.prank(CONSUMER); bytes32 id=e.settlements.openSettlement(agreementId,address(e.vault),address(0));
+        vm.deal(PROVIDER,1 ether);
+        vm.prank(PROVIDER);
+        (bool ok,)=address(e.settlements).call{value:10_000}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(1))));
+        require(!ok,"foreign payer");
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call{value:9_999}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(1))));
+        require(!ok,"underfunding");
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call{value:10_001}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(1))));
+        require(!ok,"overfunding");
+        require(address(e.vault).balance==0 && e.settlements.funded420(id)==0,"failed funding changed custody");
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:10_000}(id,0,1);
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call{value:10_000}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(1))));
+        require(!ok,"duplicate window");
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.openSettlement,(agreementId,address(e.vault),address(0))));
+        require(!ok,"duplicate agreement");
+        vm.prank(CONSUMER); e.settlements.abortUnfundedSettlement(id);
+        uint256 before=CONSUMER.balance;
+        e.settlements.refundAbortedWindows(id,0,1);
+        require(CONSUMER.balance==before+10_000 && e.settlements.dischargeEvidence(agreementId,id),"actual refund");
+    }
     function testBatchedReservationFullyFundsExactQuotedAmount() public {
         Env storage e = env;
         (bytes32 agreementId,,,) = activateAgreement(e);
         bytes32 settlementId = openAndFund(e, agreementId);
         StorageSettlementRegistry420.Settlement memory s = e.settlements.getSettlement(settlementId);
         require(s.windowCount == 4 && s.reservedWindows == 4, "windows");
-        require(s.totalAmount420 == 40_000 && e.vault.reserved() == 40_000, "quote");
+        require(s.totalAmount420 == 40_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 40_000, "quote");
         require(s.state == StorageSettlementRegistry420.State.FUNDED, "not funded");
         require(e.settlements.windowAmount(settlementId, 0) == 10_000, "window amount");
     }
@@ -188,7 +237,7 @@ contract StorageSettlementRegistry420Test {
         bytes memory proof = hex"4201";
         bytes32 proofId = e.proofs.submitProof(commitmentId, challengeId, epoch, proof);
         e.settlements.settleWindow(settlementId, 0, proofId);
-        require(e.vault.released() == 10_000 && e.vault.reserved() == 30_000, "release accounting");
+        require(e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released == 10_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 30_000, "release accounting");
         require(e.settlements.windowState(settlementId, 0) == StorageSettlementRegistry420.WindowState.PAID, "window state");
     }
 
@@ -201,9 +250,9 @@ contract StorageSettlementRegistry420Test {
         bytes32 proofId = e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,0,epoch),epoch,hex"4201");
         vm.warp(uint256(deadline)+1);
         (bool ok,) = address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(settlementId,uint32(0))));
-        require(!ok && e.vault.cancelled()==0,"verified window refunded");
+        require(!ok && e.settlements.getSettlement(settlementId).refunded420==0,"verified window refunded");
         e.settlements.settleWindow(settlementId,0,proofId);
-        require(e.vault.released()==10_000,"valid proof not paid");
+        require(e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released==10_000,"valid proof not paid");
     }
 
     function testWrongChallengeCannotReleaseEscrow() public {
@@ -214,7 +263,7 @@ contract StorageSettlementRegistry420Test {
         vm.warp(epoch);
         bytes32 proofId = e.proofs.submitProof(commitmentId, keccak256("wrong-challenge"), epoch, hex"4202");
         (bool ok,) = address(e.settlements).call(abi.encodeWithSelector(e.settlements.settleWindow.selector, settlementId, uint32(0), proofId));
-        require(!ok && e.vault.released() == 0 && e.vault.reserved() == 40_000, "wrong proof released");
+        require(!ok && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released == 0 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 40_000, "wrong proof released");
         agreementId;
     }
 
@@ -228,7 +277,7 @@ contract StorageSettlementRegistry420Test {
         require(!early, "refund before deadline passed");
         vm.warp(uint256(deadline) + 1);
         e.settlements.refundMissedWindow(settlementId, 0);
-        require(e.vault.cancelled() == 10_000 && e.vault.reserved() == 30_000, "refund accounting");
+        require(e.settlements.getSettlement(settlementId).refunded420 == 10_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 30_000, "refund accounting");
         require(e.settlements.windowState(settlementId, 0) == StorageSettlementRegistry420.WindowState.REFUNDED, "refund state");
         agreementId;
     }
@@ -238,14 +287,14 @@ contract StorageSettlementRegistry420Test {
         (bytes32 agreementId,, uint64 startTime,) = activateAgreement(e);
         vm.prank(CONSUMER);
         bytes32 settlementId = e.settlements.openSettlement(agreementId, address(e.vault), address(0));
-        e.settlements.reserveWindows(settlementId, 0, 2);
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:20_000}(settlementId, 0, 2);
         require(e.settlements.getSettlement(settlementId).state == StorageSettlementRegistry420.State.OPEN, "partially funded active");
         vm.warp(startTime);
         e.settlements.abortUnfundedSettlement(settlementId);
         e.settlements.refundAbortedWindows(settlementId, 0, 2);
         StorageSettlementRegistry420.Settlement memory s = e.settlements.getSettlement(settlementId);
         require(s.state == StorageSettlementRegistry420.State.CANCELLED, "not cancelled");
-        require(e.vault.cancelled() == 20_000 && e.vault.reserved() == 0, "abort refund");
+        require(e.settlements.getSettlement(settlementId).refunded420 == 20_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 0, "abort refund");
     }
 
     function testAgreementAndPendingSettlementBlockCollateralWithdrawalUntilDischarge() public {

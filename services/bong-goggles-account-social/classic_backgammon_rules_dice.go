@@ -1,0 +1,140 @@
+package social
+
+import (
+ "encoding/hex"
+ "encoding/json"
+)
+
+// Backgammon uses a private, crypto-random session seed supplied by the
+// existing RulesAdapter. RuleRandom is deterministic for durable replay,
+// domain separated and uses rejection sampling for unbiased dice.
+const backgammonDiceDomain = "backgammon-dice-v1"
+const backgammonDiceSpec = "standard-backgammon;two-seats;opening-high-die-first-ties-repeat;server-seeded-dice;roll-phase;full-roll-prefix;append-only-replay-v1"
+type backgammonDiceRules struct{}
+type backgammonDiceState struct {
+ Position BackgammonPosition `json:"position"`
+ Origin BackgammonPosition `json:"origin"`
+ Dice [2]int `json:"dice"`
+ Counter uint64 `json:"counter"`
+ OpeningAttempts int `json:"openingAttempts"`
+ RollNumber int `json:"rollNumber"`
+ Prefix []BackgammonMove `json:"prefix"`
+}
+type backgammonDiceAction struct {
+ Type string `json:"type"`
+ Move *BackgammonMove `json:"move,omitempty"`
+}
+func NewBackgammonRulesAdapter()(*RulesAdapter,error){return NewRulesAdapter(backgammonDiceRules{})}
+func (backgammonDiceRules) Definition()RuleDefinition{return RuleDefinition{GameID:BackgammonGameID,Version:"v1",Specification:backgammonDiceSpec}}
+func (backgammonDiceRules) MaxReplayActions()int{return 8192}
+func bgDiceDecode(f RuleFrame)(backgammonDiceState,error){
+ var d backgammonDiceState
+ if !strictRuleJSON(f.Data,&d){return d,ErrInvalid}
+ return d,nil
+}
+func bgDiceEncode(f RuleFrame,d backgammonDiceState)(RuleFrame,error){
+ var e error;f.Data,e=json.Marshal(d);return f,e
+}
+func bgRollPair(r *RuleRandom)([2]int,error){
+ var dice [2]int
+ for i:=range dice{n,e:=r.Intn(6);if e!=nil{return dice,e};dice[i]=int(n)+1}
+ return dice,nil
+}
+func bgOpening(r *RuleRandom)([2]int,int,int,error){
+ for i:=1;i<=128;i++{
+  dice,e:=bgRollPair(r);if e!=nil{return dice,0,0,e}
+  if dice[0]>dice[1]{return dice,0,i,nil}
+  if dice[1]>dice[0]{return dice,1,i,nil}
+ }
+ return [2]int{},0,0,ErrUnavailable
+}
+func (backgammonDiceRules) Initial(seed [32]byte,count int,b *RuleBudget)(RuleFrame,error){
+ if count!=2{return RuleFrame{},ErrInvalid}
+ if e:=b.Charge(256);e!=nil{return RuleFrame{},e}
+ r:=RuleRandom{Seed:seed,Domain:backgammonDiceDomain}
+ dice,seat,attempts,e:=bgOpening(&r);if e!=nil{return RuleFrame{},e}
+ p:=InitialBackgammonPosition()
+ return bgDiceEncode(RuleFrame{SeatCount:2,Round:1,Phase:"move",Turn:seat,Scores:[]int64{0,0}},backgammonDiceState{Position:p,Origin:p,Dice:dice,Counter:r.Counter,OpeningAttempts:attempts,RollNumber:1,Prefix:[]BackgammonMove{}})
+}
+func bgDiceOptions(f RuleFrame,d backgammonDiceState)([]backgammonDiceAction,error){
+ if f.Phase=="roll"{return []backgammonDiceAction{{Type:"roll"}},nil}
+ if f.Phase!="move"{return nil,ErrInvalid}
+ g,e:=AdvanceBackgammonTurn(d.Origin,f.Turn,d.Dice,d.Prefix);if e!=nil{return nil,e}
+ if g.Complete{return []backgammonDiceAction{{Type:"pass"}},nil}
+ out:=make([]backgammonDiceAction,0,len(g.Next))
+ for _,m:=range g.Next{m:=m;out=append(out,backgammonDiceAction{Type:"move",Move:&m})}
+ return out,nil
+}
+func (backgammonDiceRules) Legal(f RuleFrame,seat int,b *RuleBudget)([]json.RawMessage,error){
+ if e:=b.Charge(1024);e!=nil{return nil,e}
+ if f.Terminal||seat!=f.Turn||seat<0||seat>1{return nil,ErrForbidden}
+ d,e:=bgDiceDecode(f);if e!=nil{return nil,e}
+ options,e:=bgDiceOptions(f,d);if e!=nil{return nil,e}
+ out:=make([]json.RawMessage,0,len(options))
+ for _,a:=range options{raw,e:=json.Marshal(a);if e!=nil{return nil,e};out=append(out,raw)}
+ return out,nil
+}
+func (backgammonDiceRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *RuleBudget)(RuleFrame,error){
+ if e:=b.Charge(2048);e!=nil{return f,e}
+ if f.Terminal||seat!=f.Turn||seat<0||seat>1{return f,ErrForbidden}
+ d,e:=bgDiceDecode(f);if e!=nil{return f,e}
+ var a backgammonDiceAction
+ if !strictRuleJSON(raw,&a){return f,ErrInvalid}
+ canonical,e:=canonicalRuleAction(raw);if e!=nil{return f,e}
+ opts,e:=bgDiceOptions(f,d);if e!=nil{return f,e}
+ allowed:=false
+ for _,o:=range opts{x,_:=json.Marshal(o);x,e=canonicalRuleAction(x);if e==nil&&string(x)==string(canonical){allowed=true;break}}
+ if !allowed{return f,ErrInvalid}
+ if a.Type=="roll"{
+  seedBytes,e:=hex.DecodeString(f.Seed);if e!=nil||len(seedBytes)!=32{return f,ErrInvalid}
+  var seed [32]byte;copy(seed[:],seedBytes)
+  r:=RuleRandom{Seed:seed,Domain:backgammonDiceDomain,Counter:d.Counter}
+  dice,e:=bgRollPair(&r);if e!=nil{return f,e}
+  d.Dice=dice;d.Counter=r.Counter;d.RollNumber++;f.Phase="move"
+  return bgDiceEncode(f,d)
+ }
+ if a.Type=="move"{d.Prefix=append(d.Prefix,*a.Move)}
+ g,e:=AdvanceBackgammonTurn(d.Origin,seat,d.Dice,d.Prefix);if e!=nil{return f,e}
+ d.Position=g.Position
+ if !g.Complete{return bgDiceEncode(f,d)}
+ if winner:=d.Position.Winner();winner>=0{
+  f.Terminal=true;f.Turn=-1;f.Phase="finished";f.Winner=&winner;f.Scores=append([]int64(nil),f.Scores...);f.Scores[winner]=1
+ }else{
+  f.Turn=1-seat;f.Round++;f.Phase="roll";d.Origin=d.Position;d.Prefix=[]BackgammonMove{};d.Dice=[2]int{}
+ }
+ return bgDiceEncode(f,d)
+}
+func (backgammonDiceRules) Validate(f RuleFrame)error{
+ d,e:=bgDiceDecode(f);if e!=nil{return e}
+ if f.SeatCount!=2||len(f.Scores)!=2||f.Round<1||d.Position.Validate()!=nil||d.Origin.Validate()!=nil||d.Prefix==nil||len(d.Prefix)>4||d.OpeningAttempts<1||d.OpeningAttempts>128||d.RollNumber<1||d.RollNumber>f.Round||d.Counter<uint64(2*(d.OpeningAttempts+d.RollNumber-1)){return ErrInvalid}
+ if f.Terminal{
+  w:=d.Position.Winner();if f.Phase!="finished"||f.Turn!=-1||w<0||f.Winner==nil||*f.Winner!=w||f.Scores[w]!=1||f.Scores[1-w]!=0||d.RollNumber!=f.Round{return ErrInvalid}
+  g,e:=AdvanceBackgammonTurn(d.Origin,w,d.Dice,d.Prefix);if e!=nil||!g.Complete||g.Position!=d.Position{return ErrInvalid}
+  return nil
+ }
+ if f.Turn<0||f.Turn>1||f.Winner!=nil||f.Scores[0]!=0||f.Scores[1]!=0||d.Position.Winner()!=-1{return ErrInvalid}
+ switch f.Phase{
+ case "roll":
+  if d.RollNumber!=f.Round-1||d.Dice!=[2]int{}||len(d.Prefix)!=0||d.Origin!=d.Position{return ErrInvalid}
+ case "move":
+  if d.RollNumber!=f.Round{return ErrInvalid}
+  g,e:=AdvanceBackgammonTurn(d.Origin,f.Turn,d.Dice,d.Prefix);if e!=nil||g.Position!=d.Position||(g.Complete&&len(d.Prefix)!=0){return ErrInvalid}
+ default:return ErrInvalid
+ }
+ return nil
+}
+func (backgammonDiceRules) View(f RuleFrame,seat int)(json.RawMessage,error){
+ if seat<0||seat>1{return nil,ErrForbidden}
+ d,e:=bgDiceDecode(f);if e!=nil{return nil,e}
+ // Never expose the seed or random counter. History is reconstructed
+ // from the immutable genesis and action journal, not a client ledger.
+ return json.Marshal(struct{
+ Position BackgammonPosition `json:"position"`
+ Dice [2]int `json:"dice"`
+ RollNumber int `json:"rollNumber"`
+ OpeningAttempts int `json:"openingAttempts"`
+ Phase string `json:"phase"`
+ Turn int `json:"turn"`
+ }{d.Position,d.Dice,d.RollNumber,d.OpeningAttempts,f.Phase,f.Turn})
+}
+var _ RuleModule=backgammonDiceRules{}

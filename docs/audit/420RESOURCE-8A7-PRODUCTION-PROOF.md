@@ -1,0 +1,3 @@
+# RESOURCE-AUDIT-8A.7 candidate
+
+Full ciphertext preimage verification is the only economically enabled scheme in this candidate. Every byte is verified against the consumer-bound content root and exact committed length, bounded at 65536 bytes. Replica and sampled availability schemes are not economically enabled. Full preimage verification needs no random sample; it proves possession/access at submission, not exclusive local disk residency or continuous storage. Ciphertext submitted in calldata is public, and must be encrypted before commitment. Historical nonproduction receipts remain readable. Qualification and canonical challenge enforcement remain pending.

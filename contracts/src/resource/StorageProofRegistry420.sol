@@ -8,6 +8,7 @@ import "./ResourceNodeRegistry420.sol";
 import "./StorageCommitmentRegistry420.sol";
 import "./StorageProofSchemeRegistry420.sol";
 import "./IStorageProofVerifier420.sol";
+import "./StorageFullCiphertextVerifier420.sol";
 
 contract StorageProofRegistry420 is I420System {
     uint256 public constant MAX_PROOF_BYTES = 65_536;
@@ -18,6 +19,8 @@ contract StorageProofRegistry420 is I420System {
     mapping(bytes32 => ProofReceipt) private _proofs;
     mapping(bytes32 => mapping(bytes32 => bool)) public challengeConsumed;
     uint256 private _entered;
+    mapping(bytes32 => bytes32) public productionProofSpec;
+    bytes32 public constant FULL_CIPHERTEXT_SPEC = keccak256("420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1");
     error ZeroAddress(); error InvalidProof(); error ProofExists(); error ChallengeReplayed(); error ChallengeOutsideCommitment(); error ProofTooEarly(); error ProofTooLate(); error InactiveStoreNode(); error InactiveProofScheme(); error VerificationFailed(); error Reentrancy();
     event StorageProofAccepted(bytes32 indexed proofId, bytes32 indexed commitmentId, bytes32 indexed challengeId, bytes32 proofDigest, uint64 challengeEpoch, uint64 submittedAt);
     modifier nonReentrant() { if (_entered != 0) revert Reentrancy(); _entered = 1; _; _entered = 0; }
@@ -47,6 +50,10 @@ contract StorageProofRegistry420 is I420System {
         bool verified;
         try IStorageProofVerifier420(scheme.verifier).verifyStorageProof(commitment.proofSchemeId, commitmentId, commitment.providerId, commitment.nodeId, commitment.contentRoot, commitment.replicaRoot, challengeId, challengeEpoch, proof) returns (bool ok) { verified = ok; } catch { revert VerificationFailed(); }
         if (!verified) revert VerificationFailed();
+        if (scheme.specHash == FULL_CIPHERTEXT_SPEC) {
+            if (commitment.sizeBytes != proof.length || keccak256(proof) != commitment.contentRoot) revert VerificationFailed();
+            productionProofSpec[proofId] = FULL_CIPHERTEXT_SPEC;
+        }
         _proofs[proofId] = ProofReceipt(commitmentId, challengeId, proofDigest, challengeEpoch, uint64(block.timestamp), true);
         emit StorageProofAccepted(proofId, commitmentId, challengeId, proofDigest, challengeEpoch, uint64(block.timestamp));
     }

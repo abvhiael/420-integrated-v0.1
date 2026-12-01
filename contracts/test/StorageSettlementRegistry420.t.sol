@@ -88,7 +88,7 @@ contract StorageSettlementRegistry420Test {
         ResourceNodeRegistry420 nodes;
         ResourcePolicyRegistry420 policy;
         ResourceOfferRegistry420 offers;
-        MockStorageSettlementVerifier420 verifier;
+        StorageFullCiphertextVerifier420 verifier;
         StorageProofSchemeRegistry420 schemes;
         StorageCommitmentRegistry420 commitments;
         StorageProofRegistry420 proofs;
@@ -121,7 +121,7 @@ contract StorageSettlementRegistry420Test {
         e.nodes = new ResourceNodeRegistry420(address(e.auth), address(e.providers));
         e.policy = new ResourcePolicyRegistry420(address(this));
         e.offers = new ResourceOfferRegistry420(address(e.nodes), address(e.providers), address(e.policy), address(e.auth));
-        e.verifier = new MockStorageSettlementVerifier420();
+        e.verifier = new StorageFullCiphertextVerifier420();
         e.schemes = new StorageProofSchemeRegistry420(address(e.auth));
         e.commitments = new StorageCommitmentRegistry420(address(e.auth), address(e.providers), address(e.nodes), address(e.schemes));ResourceCollateralFixture420.enable(e.providers,address(e.commitments));
         e.proofs = new StorageProofRegistry420(address(e.commitments), address(e.schemes), address(e.nodes));
@@ -155,7 +155,7 @@ contract StorageSettlementRegistry420Test {
         e.offerId = e.offers.canonicalOfferId(e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         vm.prank(PROVIDER); e.offers.publishOffer(e.offerId, e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         e.caps.createGrant(keccak256("scheme grant"),GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId),0,0,0,0,0);
-        vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, keccak256("proof-spec"), 300);
+        vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, e.verifier.SPEC(), 300);
     }
 
     function activateAgreement(Env storage e) internal returns (bytes32 agreementId, bytes32 commitmentId, uint64 startTime, uint64 endTime) {
@@ -169,7 +169,7 @@ contract StorageSettlementRegistry420Test {
     function _proposeSettlementAgreement(Env storage e, uint64 startTime, uint64 endTime) private returns (bytes32 agreementId) {
         vm.prank(CONSUMER);
         agreementId = e.agreements.proposeAgreement(
-            e.offerId, keccak256("object"), keccak256("content-root"), keccak256("manifest"),
+            e.offerId, keccak256("object"), keccak256(new bytes(4000)), keccak256("manifest"),
             keccak256("standard"), keccak256("repair"), e.schemeId, 4_000,
             startTime, endTime, 6 hours, 1, 1, 1
         );
@@ -178,7 +178,7 @@ contract StorageSettlementRegistry420Test {
     function _registerSettlementCommitment(Env storage e, uint64 startTime, uint64 endTime) private returns (bytes32 commitmentId) {
         commitmentId = keccak256("settlement-commitment");
         vm.prank(PROVIDER);
-        e.commitments.registerCommitment(commitmentId, e.nodeId, e.schemeId, keccak256("content-root"), keccak256("replica-root"), 4_000, startTime, endTime, keccak256("meta"));
+        e.commitments.registerCommitment(commitmentId, e.nodeId, e.schemeId, keccak256(new bytes(4000)), keccak256("replica-root"), 4_000, startTime, endTime, keccak256("meta"));
     }
 
     function _reserveAndActivate(Env storage e, bytes32 agreementId, bytes32 commitmentId, uint64 endTime) private {
@@ -297,7 +297,7 @@ contract StorageSettlementRegistry420Test {
             (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,i);
             if((paidMask & (uint8(1)<<i))!=0){
                 vm.warp(epoch);
-                bytes32 proof=e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,i,epoch),epoch,hex"4201");
+                bytes32 proof=e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,i,epoch),epoch,new bytes(4000));
                 e.settlements.settleWindow(id,i,proof);
             }else{vm.warp(uint256(deadline)+1);e.settlements.refundMissedWindow(id,i);}
             require(e.settlements.custodyInvariant(id),"window invariant");
@@ -322,7 +322,7 @@ contract StorageSettlementRegistry420Test {
         (uint64 epoch,) = e.settlements.windowTiming(settlementId, 0);
         vm.warp(epoch);
         bytes32 challengeId = e.settlements.canonicalChallengeId(agreementId, 0, epoch);
-        bytes memory proof = hex"4201";
+        bytes memory proof = new bytes(4000);
         bytes32 proofId = e.proofs.submitProof(commitmentId, challengeId, epoch, proof);
         e.settlements.settleWindow(settlementId, 0, proofId);
         require(e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).released == 10_000 && e.vault.accounting().getAccounting(e.vault.vaultId(),address(0)).reserved == 30_000, "release accounting");
@@ -335,7 +335,7 @@ contract StorageSettlementRegistry420Test {
         bytes32 settlementId = openAndFund(e, agreementId);
         (uint64 epoch,uint64 deadline) = e.settlements.windowTiming(settlementId,0);
         vm.warp(epoch);
-        bytes32 proofId = e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,0,epoch),epoch,hex"4201");
+        bytes32 proofId = e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,0,epoch),epoch,new bytes(4000));
         vm.warp(uint256(deadline)+1);
         (bool ok,) = address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(settlementId,uint32(0))));
         require(!ok && e.settlements.getSettlement(settlementId).refunded420==0,"verified window refunded");

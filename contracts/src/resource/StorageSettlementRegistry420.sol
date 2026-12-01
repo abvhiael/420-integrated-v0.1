@@ -10,6 +10,7 @@ import "./ResourceNodeRegistry420.sol";
 import "./ResourceProviderRegistry420.sol";
 import "./StorageAgreementRegistry420.sol";
 import "./StorageProofRegistry420.sol";
+import "./StorageFullCiphertextVerifier420.sol";
 import "./StorageProofSchemeRegistry420.sol";
 
 interface IStorageSettlementVault420 {
@@ -47,6 +48,7 @@ contract StorageSettlementRegistry420 is I420System {
 
     StorageAgreementRegistry420 public immutable agreements;
     StorageProofRegistry420 public immutable proofs;
+    StorageFullCiphertextVerifier420 public immutable productionVerifier;
 
     mapping(bytes32 => Settlement) private _settlements;
     mapping(bytes32 => mapping(uint32 => WindowState)) public windowState;
@@ -86,6 +88,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (agreements_ == address(0) || proofs_ == address(0)) revert ZeroAddress();
         agreements = StorageAgreementRegistry420(agreements_);
         proofs = StorageProofRegistry420(proofs_);
+        productionVerifier = new StorageFullCiphertextVerifier420();
     }
 
     function systemName() external pure returns (string memory) { return "StorageSettlementRegistry420"; }
@@ -129,6 +132,9 @@ contract StorageSettlementRegistry420 is I420System {
         ResourceProviderRegistry420.Provider memory provider = agreements.providers().getProvider(node.providerId);
         if (provider.operatorAccount == address(0) || offer.unitPrice420 == 0) revert InvalidSettlement();
 
+        StorageProofSchemeRegistry420.Scheme memory productionScheme = agreements.schemes().getScheme(agreement.proofSchemeId);
+        if (productionScheme.specHash != productionVerifier.SPEC() || productionScheme.verifier.codehash != address(productionVerifier).codehash) revert InvalidProof();
+        if (agreement.sizeBytes > productionVerifier.MAX_BYTES()) revert InvalidProof();
         uint256 duration = uint256(agreement.endTime) - uint256(agreement.startTime);
         uint256 windows = (duration + agreement.proofInterval - 1) / agreement.proofInterval;
         if (windows == 0 || windows > MAX_SETTLEMENT_WINDOWS || agreement.sizeBytes > offer.maxUnits) revert InvalidSettlement();
@@ -221,7 +227,7 @@ contract StorageSettlementRegistry420 is I420System {
         StorageProofRegistry420.ProofReceipt memory receipt = proofs.getProof(proofId);
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
         if (
-            receipt.commitmentId != agreement.commitmentId || receipt.challengeEpoch != epoch
+            proofs.productionProofSpec(proofId) != productionVerifier.SPEC() || receipt.commitmentId != agreement.commitmentId || receipt.challengeEpoch != epoch
                 || receipt.challengeId != canonicalChallengeId(settlement.agreementId, windowIndex, epoch)
         ) revert InvalidProof();
 

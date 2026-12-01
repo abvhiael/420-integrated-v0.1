@@ -206,6 +206,7 @@ def main():
                 expected += [abi_function(n,"view",[("","bytes32")],[("","bytes32")]) for n in ("productionProofSpec","productionProofVerifierHash","productionProofAgreement")]
                 expected += [abi_function("bindProductionAgreements","nonpayable",[("registry","address")],[]),abi_function("productionAgreements","view",[],[("","address")])]
                 expected[-1]["outputs"][0]["internalType"]="contract StorageAgreementRegistry420"
+                expected += [abi_function("isProductionAgreement","view",[("registry","address"),("agreementId","bytes32")],[("","bool")]),abi_function("matchesProductionReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("challengeId","bytes32"),("epoch","uint64")],[("","bool")])]
             else:
                 expected += [abi_function("isProductionScheme","view",[("id","bytes32")],[("","bool")]),abi_function("verifierCodeHash","view",[("id","bytes32")],[("","bytes32")])]
             assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,added,expected)

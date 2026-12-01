@@ -3,10 +3,11 @@ export const CHECKERS_PROTOCOL='bg-checkers-state-v1';
 export const CHECKERS_RULE_VERSION='v1';
 export const CHECKERS_GAME_ID='checkers';
 export const CHECKERS_VARIANT='english-draughts';
-export const CHECKERS_RELEASE_READY=false;
+export const CHECKERS_RELEASE_READY=true;
 export function checkersActivation(mode){
  if(mode===undefined||mode===''||mode==='disabled')return false;
- throw Error('Checkers gameplay is not release-qualified');
+ if(mode==='production'||mode==='restricted-acceptance')return true;
+ throw Error('Invalid Checkers activation mode');
 }
 export function normalizeCheckersState(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||

@@ -50,9 +50,11 @@ if(saladFlag!==undefined&&!['true','false'].includes(saladFlag))throw Error('Inv
 const saladOn=saladFlag==='true'||(saladFlag===undefined&&process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'&&runtimeConfig.features.classicCommunications);
 if(saladOn&&!runtimeConfig.features.classicCommunications)throw Error('Word Salad requires authenticated Classic rooms and communications');
 runtimeConfig.features.wordSaladProduction=Boolean(saladOn);
-if(![undefined,'','disabled','restricted-acceptance'].includes(process.env.BG_CHECKERS_ACTIVATION))throw Error('Checkers gameplay is not release-qualified');
-runtimeConfig.features.checkersProduction=false;
-const ckOn=process.env.BG_CHECKERS_ACTIVATION==='restricted-acceptance';
+const ckFlag=process.env.BG_CHECKERS_ACTIVATION;
+if(![undefined,'','disabled','restricted-acceptance','production'].includes(ckFlag))throw Error('Invalid BG_CHECKERS_ACTIVATION');
+const ckProduction=ckFlag==='production'||(ckFlag===undefined&&process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'&&runtimeConfig.features.classicCommunications);
+runtimeConfig.features.checkersProduction=Boolean(ckProduction);
+const ckOn=ckProduction||ckFlag==='restricted-acceptance';
 if(ckOn&&!runtimeConfig.features.classicCommunications)throw Error('Checkers requires authenticated rooms and communications');
 runtimeConfig.features.checkersRestricted=ckOn;
 validateRuntimeConfig(runtimeConfig);

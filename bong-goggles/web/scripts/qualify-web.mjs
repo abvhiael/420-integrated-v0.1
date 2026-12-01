@@ -199,7 +199,7 @@ for(const [name,baseline] of Object.entries(ck12Baseline)){
  ck12Bytes+=growth;
 }
 const cfg=JSON.parse(await readFile(resolve(root,'runtime-config.json'),'utf8'));
-if(cfg.features?.checkersProduction!==false)throw Error('Unqualified Checkers activation');
+if(typeof cfg.features?.checkersProduction!=='boolean'||cfg.features.checkersProduction&&(!cfg.features.classicRooms||!cfg.features.classicCommunications||!cfg.features.accountSocial||!cfg.features.accountGames))throw Error('Invalid Checkers activation dependencies');
 if(ck12Bytes>12*1024)throw Error('CK-1.2 static allowance exceeded');
 // CK-8 history and achievements are standalone Checkers modules, not base
 // application assets. Require exact paths, individual limits and a combined

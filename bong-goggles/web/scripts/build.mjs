@@ -1,3 +1,4 @@
+import {publishBackgammonArt} from './backgammon-art-publish.mjs';
 import {publishLabyrinthWallpaper} from './labyrinth-wallpaper.mjs';
 import {publishCheckersArt} from './checkers-art.mjs';
 import {publishDictionaries} from './word-salad-dictionaries.mjs';
@@ -62,6 +63,7 @@ for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-co
 }
 await publishDictionaries(out);
 await publishCheckersArt(root,out);
+await publishBackgammonArt(root,out);
 // Word Salad: publish only explicit, validated approved PNG artwork.
 for(const asset of SALAD_ART){
  const relative='assets/games/word-salad/'+asset;

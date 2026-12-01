@@ -178,6 +178,24 @@ def main():
             assert canonical["type"]=="function" and canonical["stateMutability"]=="view"
             assert [x["type"] for x in canonical["inputs"]]==["bytes32","uint128","uint128","bytes32","uint64"]
             assert [x["type"] for x in canonical["outputs"]]==["bytes32"]
+        elif name == "StorageSettlementRegistry420":
+            before_reserve = abi_function("reserveWindows", "nonpayable", [("settlementId","bytes32"),("fromWindow","uint32"),("count","uint32")], [])
+            after_reserve = dict(before_reserve, stateMutability="payable")
+            assert removed == [before_reserve], (name, "unexpected removed ABI", removed)
+            event = {"type":"event","name":"StorageEscrowApproved","anonymous":False,"inputs":[
+                dict(abi_parameter("vault","address"),indexed=True),
+                dict(abi_parameter("runtimeHash","bytes32"),indexed=False),
+                dict(abi_parameter("assetPolicy","bytes32"),indexed=False),
+                dict(abi_parameter("releasePolicy","bytes32"),indexed=False)]}
+            expected = [after_reserve,event,
+                abi_function("approveEscrow","nonpayable",[("candidate","address"),("expectedRuntimeHash","bytes32"),("assetPolicy","bytes32"),("releasePolicy","bytes32")],[]),
+                abi_function("custodyInvariant","view",[("id","bytes32")],[("","bool")]),
+                abi_function("dischargeEvidence","view",[("agreementId","bytes32"),("id","bytes32")],[("","bool")])]
+            for getter, key, value in [("funded420","bytes32","uint256"),("reserved420","bytes32","uint256"),("outstanding420","address","uint256"),("vaultCodeHash","bytes32","bytes32")]:
+                expected.append(abi_function(getter,"view",[("",key)],[("",value)]))
+            for getter,value in [("approvedEscrow","address"),("approvedEscrowCodeHash","bytes32"),("approvedAssetPolicy","bytes32"),("approvedReleasePolicy","bytes32")]:
+                expected.append(abi_function(getter,"view",[],[("",value)]))
+            assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,"unexpected 8A.6 ABI",added,expected)
         else:
             check_a8_abi(name, removed, added)
         oldlayout = historical.normalized_layout(old["storageLayout"])
@@ -187,6 +205,10 @@ def main():
         elif metering and name == "ResourceSessionRegistry420":
             assert newlayout[:len(oldlayout)] == oldlayout
             assert [x["label"] for x in newlayout[len(oldlayout):]] == ["_metering", "receiptRegistry", "receiptRegistryCodeHash", "acknowledgedReceipt"], newlayout
+        elif name == "StorageSettlementRegistry420":
+            assert newlayout[:len(oldlayout)] == oldlayout, (name,"existing layout changed")
+            expected = [("funded420","mapping(bytes32 => uint256)"),("outstanding420","mapping(address => uint256)"),("vaultCodeHash","mapping(bytes32 => bytes32)"),("reserved420","mapping(bytes32 => uint256)"),("approvedEscrow","address"),("approvedEscrowCodeHash","bytes32"),("approvedAssetPolicy","bytes32"),("approvedReleasePolicy","bytes32"),("entered","uint256")]
+            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == expected, (name,"unapproved appended layout",newlayout)
         else:
             check_a8_layout(name, oldlayout, newlayout)
         report.append({"contract":name,"removedABI":removed,"addedABI":all_added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],

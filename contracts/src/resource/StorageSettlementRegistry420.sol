@@ -49,6 +49,7 @@ contract StorageSettlementRegistry420 is I420System {
     StorageProofRegistry420 public immutable proofs;
 
     mapping(bytes32 => Settlement) private _settlements;
+    mapping(bytes32 => mapping(uint32 => WindowState)) public windowState;
     mapping(bytes32 => uint256) public funded420;
     mapping(address => uint256) public outstanding420;
     mapping(bytes32 => bytes32) public vaultCodeHash;
@@ -60,7 +61,6 @@ contract StorageSettlementRegistry420 is I420System {
     event StorageEscrowApproved(address indexed vault, bytes32 runtimeHash, bytes32 assetPolicy, bytes32 releasePolicy);
     uint256 private entered;
     modifier lock() { if (entered != 0) revert InvalidState(); entered = 1; _; entered = 0; }
-    mapping(bytes32 => mapping(uint32 => WindowState)) public windowState;
 
     error ZeroAddress();
     error InvalidSettlement();

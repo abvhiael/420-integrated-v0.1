@@ -155,7 +155,8 @@ contract StorageSettlementRegistry420Test {
         e.offerId = e.offers.canonicalOfferId(e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         vm.prank(PROVIDER); e.offers.publishOffer(e.offerId, e.nodeId, 10, 1_000_000, keccak256("offer-terms"), uint64(block.timestamp + 30 days));
         e.caps.createGrant(keccak256("scheme grant"),GOVERNOR, ResourceIds420.COMPONENT_RESOURCE, StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME, e.auth.scopeProofScheme(e.schemeId),0,0,0,0,0);
-        vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, e.verifier.SPEC(), 300);
+        bytes32 spec=e.verifier.SPEC();
+        vm.prank(GOVERNOR); e.schemes.registerScheme(e.schemeId, address(e.verifier), StorageProofIds420.PROOF_AVAILABILITY_WINDOW, spec, 300);
     }
 
     function activateAgreement(Env storage e) internal returns (bytes32 agreementId, bytes32 commitmentId, uint64 startTime, uint64 endTime) {

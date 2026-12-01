@@ -41,6 +41,7 @@ ALLOWED_SOURCE_CHANGES.update({
 # 8A.5: reviewed economic settlement implementation and Vault obligation protection.
 ALLOWED_SOURCE_CHANGES.update({
     "contracts/src/resource/ResourcePaymentSettlement420.sol",
+    "contracts/src/resource/StorageFullCiphertextVerifier420.sol",
     "contracts/src/vault/AssetVault420.sol",
 })
 
@@ -195,7 +196,19 @@ def main():
                 expected.append(abi_function(getter,"view",[("",key)],[("",value)]))
             for getter,value in [("approvedEscrow","address"),("approvedEscrowCodeHash","bytes32"),("approvedAssetPolicy","bytes32"),("approvedReleasePolicy","bytes32")]:
                 expected.append(abi_function(getter,"view",[],[("",value)]))
-            assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,"unexpected 8A.6 ABI",added,expected)
+            expected.append(abi_function("productionVerifier","view",[],[("","address")]))
+            expected[-1]["outputs"][0]["internalType"]="contract StorageFullCiphertextVerifier420"
+            assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,"unexpected 8A.6/8A.7 ABI",added,expected)
+        elif name in {"StorageProofRegistry420","StorageProofSchemeRegistry420"}:
+            assert not removed, (name,removed)
+            expected = [abi_function("FULL_CIPHERTEXT_SPEC","view",[],[("","bytes32")])]
+            if name == "StorageProofRegistry420":
+                expected += [abi_function(n,"view",[("","bytes32")],[("","bytes32")]) for n in ("productionProofSpec","productionProofVerifierHash","productionProofAgreement")]
+                expected += [abi_function("bindProductionAgreements","nonpayable",[("registry","address")],[]),abi_function("productionAgreements","view",[],[("","address")])]
+                expected[-1]["outputs"][0]["internalType"]="contract StorageAgreementRegistry420"
+            else:
+                expected += [abi_function("isProductionScheme","view",[("id","bytes32")],[("","bool")]),abi_function("verifierCodeHash","view",[("id","bytes32")],[("","bytes32")])]
+            assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,added,expected)
         else:
             check_a8_abi(name, removed, added)
         oldlayout = historical.normalized_layout(old["storageLayout"])
@@ -209,6 +222,9 @@ def main():
             assert newlayout[:len(oldlayout)] == oldlayout, (name,"existing layout changed")
             expected = [("funded420","mapping(bytes32 => uint256)"),("outstanding420","mapping(address => uint256)"),("vaultCodeHash","mapping(bytes32 => bytes32)"),("reserved420","mapping(bytes32 => uint256)"),("approvedEscrow","address"),("approvedEscrowCodeHash","bytes32"),("approvedAssetPolicy","bytes32"),("approvedReleasePolicy","bytes32"),("entered","uint256")]
             assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == expected, (name,"unapproved appended layout",newlayout)
+        elif name == "StorageProofRegistry420":
+            assert newlayout[:len(oldlayout)] == oldlayout
+            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == [("productionProofSpec","mapping(bytes32 => bytes32)"),("productionProofVerifierHash","mapping(bytes32 => bytes32)"),("productionProofAgreement","mapping(bytes32 => bytes32)"),("productionAgreements","contract StorageAgreementRegistry420")], newlayout
         else:
             check_a8_layout(name, oldlayout, newlayout)
         report.append({"contract":name,"removedABI":removed,"addedABI":all_added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],

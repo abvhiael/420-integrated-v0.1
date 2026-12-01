@@ -52,7 +52,7 @@ jobs:
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
         run: |
-          node --test test/backgammon-art-preparation.test.js
+          node --test test/backgammon-art-preparation.test.js test/backgammon-art-atlas.test.js
           node scripts/backgammon-art-verify.mjs
           npm run build
           node scripts/qualify-web.mjs
@@ -61,6 +61,7 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
           npx playwright install --with-deps chromium
           node test/backgammon-visual-browser.mjs
+          node test/backgammon-art-atlas-browser.mjs
           cp backgammon-art-*.png ../../qualification/
       - uses: actions/upload-artifact@v4
         with:

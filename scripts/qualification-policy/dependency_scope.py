@@ -22,7 +22,7 @@ def owner(path):
                            ("chess", "chess"), ("salad", "word-salad"), ("checkers", "checkers"), ("backgammon", "backgammon")):
             if p.startswith("assets/games/" + stem + "/"):
                 return game + "-art"
-        if p.startswith(("scripts/backgammon-art", "test/backgammon-art", "test/backgammon-visual")):
+        if p.startswith(("scripts/backgammon-art", "test/backgammon-art", "test/backgammon-visual", "core/backgammon-board")):
             return "backgammon-art"
         if p.startswith(("core/backgammon-rules", "test/backgammon-rules")):
             return "backgammon-rules"

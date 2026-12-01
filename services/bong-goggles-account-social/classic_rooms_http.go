@@ -44,6 +44,15 @@ func (h *Handler) classicRoomsHTTP(ctx context.Context,w http.ResponseWriter,r *
   room,e:=h.Rooms.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return
  }
+ if len(parts)==2&&parts[1]=="chat"{
+  if !h.ClassicCommunicationsEnabled{deny(w,404);return}
+  if r.Method!="GET"&&r.Method!="POST"{deny(w,405);return}
+  var req struct{Text string `json:"text"`; RequestID string `json:"requestId"`}
+  if r.Method=="POST"&&strictJSON(r,&req)!=nil{deny(w,400);return}
+  messages,e:=h.Rooms.Chat(ctx,viewer,id,r.Method=="POST",req.Text,req.RequestID)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"roomId":id,"messages":messages,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="presence"{
   if !h.ClassicCommunicationsEnabled{deny(w,404);return}
   if r.Method!="GET"&&r.Method!="POST"{deny(w,405);return}

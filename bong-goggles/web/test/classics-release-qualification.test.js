@@ -31,10 +31,10 @@ test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-
  assert.equal(manifest.games.scrabble.result,'developer-authorized-release');
  assert.equal(manifest.games.scrabble.approval,'repository-owner');
  const result=await auditRelease({manifest,fetchImpl:()=>{throw Error('should not call GitHub without release')}});
- assert.deepEqual(result,{count:25,released:3,locked:22});
+ assert.deepEqual(result,{count:25,released:4,locked:21});
  const cli=execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/classics-release-gate.mjs',import.meta.url)),'--audit'],{encoding:'utf8'});
  assert.match(cli,/BC-0.12 catalogue\/release audit/);
- assert.match(cli,/"locked":22/);
+ assert.match(cli,/"locked":21/);
  const begin=performance.now();
  for(const g of CLASSIC_ROADMAP){
   for(const screen of ['intro','rules','play','setup','table','results','history','rematch']){
@@ -47,7 +47,7 @@ test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-
  assert.ok(performance.now()-begin<12_000,'bounded 25-title/8-screen smoke exceeded 12 seconds');
  assert.equal(ALL_CLASSICS.filter(x=>x.status==='account').length,1);
  assert.equal(ALL_CLASSICS.find(x=>x.status==='account')?.id,'cross-country-chaos');
- assert.deepEqual(CLASSIC_ROADMAP.filter(x=>x.status==='playable').map(x=>x.id),['labyrinth-cribbage','chess','scrabble'],'only owner-authorized releases');
+ assert.deepEqual(CLASSIC_ROADMAP.filter(x=>x.status==='playable').map(x=>x.id),['labyrinth-cribbage','chess','scrabble','checkers'],'only owner-authorized releases');
 });
 test('BC-0.12 seeded property probes reject all altered title order, statuses and unauthorized proofs',()=>{
  let seed=0x812420;

@@ -27,6 +27,15 @@
       "approval": "repository-owner",
       "result": "developer-authorized-release",
       "evidenceVersion": 2
+    },
+    "checkers": {
+      "gameId": "checkers",
+      "sourceSha": "bd8d79e31bf59c0549d786f9da6824c976b3794f",
+      "rulesHash": "a2d488f9a3e2d2f149225cb34cf6a3a3769a182c2f32dd3c28b9a0797fa327a4",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
     }
   }
 }

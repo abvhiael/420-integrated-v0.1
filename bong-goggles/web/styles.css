@@ -275,3 +275,17 @@ body{background:var(--bg);color:var(--text)}
 @media(forced-colors:active){.classic-room__create,.classic-room__detail,.classic-room__notice,.classic-room__seats>li{border:2px solid CanvasText}}
 
 
+
+/* Shared game surfaces: use the full desktop viewport, not the social rail. */
+.game-surface .app-layout:not(:has(.lab-table)){width:100%;max-width:none;grid-template-columns:180px minmax(0,1fr) minmax(240px,300px);gap:16px;padding:16px}
+.game-surface[data-route="chaos-game"] .app-layout{grid-template-columns:180px minmax(0,1fr)}
+.game-surface .app-content:not(:has(.lab-table)){min-width:0;max-width:none;width:100%}
+.game-room-rail{min-width:0;align-self:start;position:sticky;top:82px;background:var(--surface,#18241d);border:1px solid var(--border,#395044);border-radius:12px;padding:12px}
+.game-room-rail ol{max-height:45vh;overflow:auto;overflow-wrap:anywhere;padding-left:20px}
+.game-room-rail textarea{width:100%;box-sizing:border-box;resize:vertical}
+@media(max-width:1050px){.game-surface .app-layout:not(:has(.lab-table)){grid-template-columns:minmax(0,1fr) minmax(220px,270px)}.game-surface[data-route="chaos-game"] .app-layout{grid-template-columns:minmax(0,1fr)}.game-surface .app-sidebar{display:none}}
+@media(max-width:760px){.game-surface .app-layout:not(:has(.lab-table)),.game-surface[data-route="chaos-game"] .app-layout{display:block;padding:12px 10px 88px}.game-room-rail{position:static;margin-top:12px}}
+
+/* Keep the live Labyrinth board and hand in their qualified full-width row. */
+.game-surface .app-layout:has(.lab-table)>.game-room-rail{grid-column:1/-1;position:static;width:min(100%,680px);justify-self:center;box-sizing:border-box}
+@media(min-width:1050px) and (min-height:650px){.game-surface .app-layout:has(.lab-table)>.game-room-rail{position:fixed;right:12px;bottom:12px;top:auto;width:260px;max-height:30vh;overflow:auto;z-index:5}.game-surface .app-layout:has(.lab-table)>.game-room-rail:not(:focus-within) ol{max-height:8vh}}

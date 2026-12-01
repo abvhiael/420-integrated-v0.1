@@ -27,22 +27,23 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  if(salad&&!communications)throw Error('Word Salad requires authenticated Classic rooms and communications');
  assert.equal(source.features.wordSaladProduction,false,'Canonical Word Salad default must remain disabled');
  const ckFlag=env.BG_CHECKERS_ACTIVATION;
- if(![undefined,'','disabled','restricted-acceptance'].includes(ckFlag))throw Error('Invalid BG_CHECKERS_ACTIVATION');
- const checkers=ckFlag==='restricted-acceptance';
+ if(![undefined,'','disabled','restricted-acceptance','production'].includes(ckFlag))throw Error('Invalid BG_CHECKERS_ACTIVATION');
+ const ckProduction=ckFlag==='production'||(ckFlag===undefined&&env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications);
+ const checkers=ckProduction||ckFlag==='restricted-acceptance';
  if(checkers&&!communications)throw Error('Checkers requires authenticated Classic rooms and communications');
  assert.equal(source.features.checkersProduction,false,'Canonical Checkers production must remain disabled');
  assert.equal(source.features.checkersRestricted??false,false,'Canonical Checkers restricted activation must remain disabled');
  const expected={...source,features:{...source.features,
   accountSocial:enabled,accountMessaging:enabled,accountGames:enabled,accountXP:enabled,
-  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,wordSaladProduction:salad,accountMonetization:false}};
+  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,checkersProduction:ckProduction,wordSaladProduction:salad,accountMonetization:false}};
  assert.deepEqual(generated,expected,'Built runtime config modified another feature or source field');
  const validated=validateRuntimeConfig(generated).features;
  assert.equal(validated.accountSocial,enabled);
  assert.equal(validated.classicRooms,rooms);
  assert.equal(validated.classicCommunications,communications);
  assert.equal(validated.chessRestricted,chess);
- assert.equal(validated.checkersRestricted,checkers);
- assert.equal(validated.checkersProduction,false);
+ assert.equal(validated.checkersRestricted,ckProduction||checkers&&generated.environment!=='production');
+ assert.equal(validated.checkersProduction,ckProduction);
  assert.equal(validated.wordSaladRestricted,salad);
  return chess;
 }

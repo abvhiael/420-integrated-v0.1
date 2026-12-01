@@ -2,8 +2,8 @@ package main
 
 import ("errors"; "fmt"; social "github.com/420integrated/420-integrated/services/bong-goggles-account-social")
 
-// CK-1.2 establishes registration, not gameplay authorization. Until the
-// compiled Checkers rules adapter is independently qualified, all opt-ins fail.
+// Direct activation without authenticated session dependencies remains denied.
+// CK-9 qualified the rules and bot policies; CK-10 authorizes production.
 func configureCheckers(mode string) error {
  switch mode {
  case "", "disabled": return nil
@@ -12,7 +12,7 @@ func configureCheckers(mode string) error {
 }
 
 func configureCheckersMultiplayer(mode string,sessions *social.ClassicSessions,rooms,rules,communications bool)error{
- if mode!="restricted-acceptance"{return configureCheckers(mode)}
+ if mode!="restricted-acceptance"&&mode!="production"{return configureCheckers(mode)}
  if sessions==nil||sessions.Store==nil||sessions.Rooms==nil||!rooms||!rules||!communications{return errors.New("CK-6.1 requires authenticated rooms, journal and presence")}
  adapter,e:=social.NewCheckersRulesAdapter();if e!=nil{return fmt.Errorf("Checkers rules: %w",e)}
  oldRules,oldBots:=sessions.Rules,sessions.Bots

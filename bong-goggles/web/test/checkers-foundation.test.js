@@ -24,10 +24,12 @@ test('all Checkers routes retain online release lock and expose only local pract
  }
  assert.equal(resolveRoute('/games/checkers/unknown').id,'not-found');
 });
-test('public and production opt-ins fail closed',()=>{
+test('authorized production opt-ins preserve dependency gates',()=>{
  for(const mode of [undefined,'','disabled'])assert.equal(checkersActivation(mode),false);
- for(const mode of ['true','production','restricted-acceptance'])assert.throws(()=>checkersActivation(mode));
+ for(const mode of ['production','restricted-acceptance'])assert.equal(checkersActivation(mode),true);
+ for(const mode of ['true','invalid'])assert.throws(()=>checkersActivation(mode));
  const config=JSON.parse(readFileSync(new URL('../runtime-config.example.json',import.meta.url),'utf8'));
  config.features={...config.features,accountSocial:true,accountGames:true,classicRooms:true,classicCommunications:true,checkersProduction:true};
- assert.equal(validateRuntimeConfig(config).features.checkersProduction,false);
+ assert.equal(validateRuntimeConfig(config).features.checkersProduction,true);
+ assert.equal(validateRuntimeConfig({...config,features:{...config.features,classicCommunications:false}}).features.checkersProduction,false);
 });

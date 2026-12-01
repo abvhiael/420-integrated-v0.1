@@ -101,7 +101,7 @@ test('BC-3 output verifier covers Chess default, production, preview, rollback a
   [explicit,true,true,true,false]
  ]){
   const out={...example,features:{...example.features,accountSocial:enabled,accountMessaging:enabled,
-   accountGames:enabled,accountXP:enabled,classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,wordSaladProduction:env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications}};
+   accountGames:enabled,accountXP:enabled,classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersProduction:env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications,checkersRestricted:env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications,wordSaladProduction:env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications}};
   const mode=enabled?'enabled':'disabled';
   assert.equal(verifyAccountSocialOutput(example,out,mode,env),chess);
   assert.throws(()=>verifyAccountSocialOutput(example,{...out,features:{...out.features,chessRestricted:!chess}},mode,env),/modified another/);
@@ -119,7 +119,7 @@ test('Word Salad production build verifies independent activation, rollback and 
  const base=withAccountSocialBuildFlags(example,'true','true','true');
  for(const [flag,on] of [[undefined,true],['true',true],['false',false]]){
   const env={...main,BG_WORD_SALAD_ACTIVATION:flag};
-  const out={...base,features:{...base.features,chessRestricted:true,wordSaladProduction:on}};
+  const out={...base,features:{...base.features,chessRestricted:true,checkersProduction:true,checkersRestricted:true,wordSaladProduction:on}};
   verifyAccountSocialOutput(example,out,'enabled',env);
   assert.equal(validateRuntimeConfig({...out,environment:'production'}).features.wordSaladRestricted,on);
   assert.throws(()=>verifyAccountSocialOutput(example,{...out,features:{...out.features,wordSaladProduction:!on}},'enabled',env),/modified another/);

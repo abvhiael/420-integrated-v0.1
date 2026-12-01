@@ -93,6 +93,16 @@ const ck42New={'core/checkers-players.js':4096,'core/checkers-session.js':12288,
 const ck42Baseline={'app.js':36019,'checkers.css':2632,'core/checkers-ui.js':2883};
 let ck42Bytes=0;
 const originalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+// CK-10: charge only the appended shared gameplay CSS, retaining all historical limits.
+const gameplayCss=files.find(f=>normalize(f.path)==='styles.css');
+const gameplayCssBaseline=21527;
+const gameplayCssBytes=gameplayCss?.size-gameplayCssBaseline;
+if(!Number.isSafeInteger(gameplayCssBytes)||gameplayCssBytes<1||gameplayCssBytes>2048)throw Error('CK-10 gameplay layout CSS exceeds 2 KiB');
+const gameplayCssRaw=await readFile(gameplayCss.path);
+const gameplayCssPrefix=gameplayCssRaw.subarray(0,gameplayCssBaseline);
+if(createHash('sha1').update('blob '+gameplayCssBaseline+'\\0').update(gameplayCssPrefix).digest('hex')!=='c4181952f9bd87b7e719d8a1831880443f30a516')throw Error('CK-10 historical stylesheet changed');
+gameplayCss.size=gameplayCssBaseline;
+console.log('CK-10 scoped gameplay CSS bytes:',gameplayCssBytes);
 const ck51New={'core/checkers-local.js':8192,'core/checkers-practice.js':16384,'core/checkers-persistence.js':4096};
 const ck51Baseline={"core/checkers-board.js":13383,"core/checkers-runtime.js":5063,"core/checkers-ui.js":2883,"checkers.css":4787};
 let ck51Bytes=0;
@@ -631,7 +641,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=gameplayCssBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&originalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&originalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

@@ -288,3 +288,4 @@ body{background:var(--bg);color:var(--text)}
 
 /* Keep the live Labyrinth board and hand in their qualified full-width row. */
 .game-surface .app-layout:has(.lab-table)>.game-room-rail{grid-column:1/-1;position:static;width:min(100%,680px);justify-self:center;box-sizing:border-box}
+@media(min-width:1050px) and (min-height:650px){.game-surface .app-layout:has(.lab-table)>.game-room-rail{position:fixed;right:12px;bottom:12px;top:auto;width:260px;max-height:30vh;overflow:auto;z-index:5}.game-surface .app-layout:has(.lab-table)>.game-room-rail:not(:focus-within) ol{max-height:8vh}}

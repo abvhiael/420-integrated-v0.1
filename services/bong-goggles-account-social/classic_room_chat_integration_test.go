@@ -13,6 +13,7 @@ import (
 func TestBC10RoomChatAuthorizationIsolationReplayAndRecovery(t *testing.T) {
  store,h,a,b:=bc06Fixture(t,"198.51.100.132")
  room:=bc06Room(t,h,a,b)
+ t.Cleanup(func(){if _,e:=store.DB.Exec("DELETE FROM bg_account_social.classic_room_chat WHERE room_id=$1",room.ID);e!=nil{t.Errorf("chat cleanup: %v",e)}})
  endpoint:="/v1/classic-rooms/"+room.ID+"/chat"
  if w:=request(h,"GET",endpoint,"",a);w.Code!=404{t.Fatal("implicit activation",w.Code)}
  if e:=h.EnableClassicCommunications();e!=nil{t.Fatal(e)}

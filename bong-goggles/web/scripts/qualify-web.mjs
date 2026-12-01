@@ -100,7 +100,7 @@ const gameplayCssBytes=gameplayCss?.size-gameplayCssBaseline;
 if(!Number.isSafeInteger(gameplayCssBytes)||gameplayCssBytes<1||gameplayCssBytes>2048)throw Error('CK-10 gameplay layout CSS exceeds 2 KiB');
 const gameplayCssRaw=await readFile(gameplayCss.path);
 const gameplayCssPrefix=gameplayCssRaw.subarray(0,gameplayCssBaseline);
-if(createHash('sha1').update('blob '+gameplayCssBaseline+'\\0').update(gameplayCssPrefix).digest('hex')!=='c4181952f9bd87b7e719d8a1831880443f30a516')throw Error('CK-10 historical stylesheet changed');
+if(createHash('sha1').update('blob '+gameplayCssBaseline+String.fromCharCode(0)).update(gameplayCssPrefix).digest('hex')!=='c4181952f9bd87b7e719d8a1831880443f30a516')throw Error('CK-10 historical stylesheet changed');
 gameplayCss.size=gameplayCssBaseline;
 console.log('CK-10 scoped gameplay CSS bytes:',gameplayCssBytes);
 const ck51New={'core/checkers-local.js':8192,'core/checkers-practice.js':16384,'core/checkers-persistence.js':4096};

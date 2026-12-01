@@ -9,6 +9,9 @@ import gzip
 import hashlib
 import json
 import subprocess
+import re
+import posixpath
+import functools
 from pathlib import Path
 
 from eth_abi import encode, decode
@@ -73,6 +76,71 @@ def compare_runtime(name, artifact, prior, observed, old_hash, new_hash):
     require(normalized == template, name + ": fresh executable template mismatch")
     require(actual == expected, name + ": V4 changed bytes outside declared Genesis immutables")
     return values
+
+# Exact merged-main source snapshot used for this reconciliation, not a mutable branch.
+APPROVED_SOURCE_REVISION = "0f83789d979d5f789cdf194763c721e14871ef41"
+
+@functools.lru_cache(maxsize=None)
+def git_source(revision, path):
+    return subprocess.check_output(["git","show",revision + ":" + path],cwd=ROOT)
+
+def dependency_closure(entry, reader):
+    """Resolve all Solidity import forms, rejecting unresolved or external inputs."""
+    pending = [entry]
+    result = {}
+    pattern = re.compile(r'\bimport\s+(?:[^;]*?\bfrom\s+)?["\']([^"\']+)["\'][^;]*;')
+    while pending:
+        path = pending.pop()
+        if path in result:
+            continue
+        data = reader(path)
+        result[path] = hashlib.sha256(data).hexdigest()
+        text = re.sub(r'/\*.*?\*/|//[^\n]*', '', data.decode(), flags=re.S)
+        imports = pattern.findall(text)
+        require(len(imports) == len(re.findall(r'\bimport\s+',text)), path + ": unresolved Solidity import")
+        for dep in imports:
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path),dep))
+            require(dep.startswith(".") and resolved.startswith("contracts/src/"), path + ": unsupported import " + dep)
+            pending.append(resolved)
+    return dict(sorted(result.items()))
+
+def runtime_parts(code):
+    data = bytes.fromhex(code.removeprefix("0x"))
+    require(len(data) >= 2, "runtime too short")
+    size = int.from_bytes(data[-2:],"big")
+    require(0 < size < len(data)-2, "invalid Solidity metadata length")
+    metadata = data[-2-size:-2]
+    # Solidity 0.8.24 emits a CBOR map with a solc version and IPFS or Swarm hash.
+    require(0xa0 <= metadata[0] <= 0xbf and b"solc" in metadata, "unrecognized Solidity metadata")
+    return data[:-2-size], data[-2-size:]
+
+def reconcile_closure(name, source_path, old_manifest, previous_code, current_code):
+    historical_revision = old_manifest["retained_rehearsal"]["head"]
+    historical = dependency_closure(source_path, lambda path: git_source(historical_revision,path))
+    current = dependency_closure(source_path, lambda path: (ROOT/path).read_bytes())
+    approved = dependency_closure(source_path, lambda path: git_source(APPROVED_SOURCE_REVISION,path))
+    require(current == approved, name + ": source closure differs from pinned merged-main revision")
+    for path, digest in historical.items():
+        retained_digest = old_manifest["pay_swap_source_sha256"].get(path)
+        if retained_digest is not None:
+            require(retained_digest == digest, name + ": historical dependency digest mismatch " + path)
+    changes = {path: {"historical_sha256": historical.get(path),"current_sha256":current.get(path)}
+               for path in sorted(set(historical)|set(current)) if historical.get(path)!=current.get(path)}
+    old_executable, old_metadata = runtime_parts(previous_code)
+    new_executable, new_metadata = runtime_parts(current_code)
+    executable_equal = old_executable == new_executable
+    metadata_equal = old_metadata == new_metadata
+    require(changes or executable_equal, name + ": unexplained historical executable drift with unchanged dependency closure")
+    classification = ("IDENTICAL" if executable_equal and metadata_equal else
+                      "METADATA_ONLY" if executable_equal else "REVISED_MERGED_SOURCE_CLOSURE")
+    return {"historical_revision":historical_revision,"approved_current_revision":APPROVED_SOURCE_REVISION,
+            "historical_dependency_sha256":historical,"current_dependency_sha256":current,
+            "dependency_changes":changes,"classification":classification,
+            "historical_executable_sha256":hashlib.sha256(old_executable).hexdigest(),
+            "current_v3_executable_sha256":hashlib.sha256(new_executable).hexdigest(),
+            "historical_metadata_sha256":hashlib.sha256(old_metadata).hexdigest(),
+            "current_v3_metadata_sha256":hashlib.sha256(new_metadata).hexdigest(),
+            "executable_equal":executable_equal,"metadata_equal":metadata_equal}
 
 def run(package, output, anvil):
     authority = load_authority()
@@ -162,15 +230,15 @@ def run(package, output, anvil):
             }
             if historical_source != current_source:
                 require(approved_changes.get(name) == current_blob, name + ": unreviewed resident source revision")
-            else:
-                require(current_v3_code == previous["runtime_bytecode"], name + ": unchanged-source historical runtime drift")
+            closure_record = reconcile_closure(name, source_path, old_manifest, previous["runtime_bytecode"], current_v3_code)
             provenance[name] = {"historical_source_sha256":historical_source,"current_source_sha256":current_source,
                 "current_source_blob":current_blob,"source_changed":historical_source != current_source,
                 "historical_runtime_hash":hashcode(previous["runtime_bytecode"]),
                 "historical_runtime_bytes":(len(previous["runtime_bytecode"])-2)//2,
                 "current_v3_runtime_hash":hashcode(current_v3_code),"current_v3_runtime_bytes":(len(current_v3_code)-2)//2,
                 "current_v4_runtime_hash":hashcode(code),"current_v4_runtime_bytes":(len(code)-2)//2,
-                "immutable_only_transition":True}
+                "immutable_only_transition":True,"dependency_reconciliation":closure_record}
+            p.write(output/"historical-reconciliation.json",provenance)
             require(baseline.call(old_addr,"genesisConfigHash()") == old_args[2], name + ": V3 baseline getter mismatch")
             for signature, expected in (("registry()",registry),("governanceTimelock()",gov)):
                 require(decode(["address"],baseline.call(old_addr,signature))[0] == expected, name + ": V3 baseline " + signature)

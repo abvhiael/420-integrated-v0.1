@@ -151,3 +151,39 @@ func ApplyBackgammonTurn(p BackgammonPosition,seat int,dice [2]int,moves []Backg
 
 // Gameplay registration remains gated until the session adapter and release
 // authorization are independently qualified.
+
+// BackgammonTurnProgress exposes only moves that extend an admissible complete
+// roll. Callers must retain the original position, original roll and prefix;
+// recomputing from the intermediate board alone loses mandatory-roll obligations.
+type BackgammonTurnProgress struct {
+ Position BackgammonPosition `json:"position"`
+ Next []BackgammonMove `json:"next"`
+ Complete bool `json:"complete"`
+}
+
+// AdvanceBackgammonTurn validates the entire prefix against the original roll
+// and derives the intermediate position without mutating authoritative state.
+// The final turn must still be committed through ApplyBackgammonTurn.
+func AdvanceBackgammonTurn(p BackgammonPosition,seat int,dice [2]int,prefix []BackgammonMove)(BackgammonTurnProgress,error){
+ rejected:=BackgammonTurnProgress{Position:p}
+ if len(prefix)>4{return rejected,ErrInvalid}
+ legal,err:=LegalBackgammonTurns(p,seat,dice)
+ if err!=nil{return rejected,err}
+ progress:=BackgammonTurnProgress{Position:p,Next:make([]BackgammonMove,0)}
+ seen:=make(map[BackgammonMove]bool)
+ matched:=false
+ for _,seq:=range legal{
+  if len(prefix)>len(seq){continue}
+  equal:=true
+  for i,m:=range prefix{if m!=seq[i]{equal=false;break}}
+  if !equal{continue}
+  matched=true
+  if len(seq)==len(prefix){progress.Complete=true;continue}
+  next:=seq[len(prefix)]
+  if !seen[next]{seen[next]=true;progress.Next=append(progress.Next,next)}
+ }
+ if !matched{return rejected,ErrInvalid}
+ for _,m:=range prefix{progress.Position=progress.Position.bgApply(seat,m)}
+ if progress.Position.Validate()!=nil{return rejected,ErrInvalid}
+ return progress,nil
+}

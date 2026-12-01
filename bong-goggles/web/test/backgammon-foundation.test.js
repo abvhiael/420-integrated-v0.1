@@ -13,3 +13,5 @@ test('Backgammon foundation is routed and remains unreleased',()=>{
  assert.equal(backgammonSessionMatches({id,gameId:'checkers'},id),false);
  assert.equal(backgammonSessionMatches({id,gameId:'backgammon'},id),true);
 });
+
+test('Backgammon preserves shared screens without exposing unqualified views',()=>{for(const screen of ['intro','rules','play','setup','table','results','history','rematch']){const html=renderClassicGamePage('backgammon',{screen,view:{gameId:'backgammon',verified:true,source:'qualified-account-games',phase:'active',players:[{name:'Injected player'},{name:'Other'}]}});assert.ok(html.includes('data-game-screen="'+screen+'"'));assert.match(html,/Zero-wager game/);assert.match(html,/class="games-game-page__notice" role="status"/);assert.doesNotMatch(html,/Injected player|data-game-action=/);}});

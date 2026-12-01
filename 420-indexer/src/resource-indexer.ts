@@ -31,13 +31,20 @@ const ABI = new Interface([
  ...['nodes','providers','collateral','policy','offers','authorization','capabilityRegistry','governanceTimelock',
  'vault','registry','accounting','sessions','schemes','commitments','capacity','agreements','proofs','settlementController']
  .map(n=>'function '+n+'() view returns (address)'),
- 'function collateralCodeHash() view returns (bytes32)'
+ 'function collateralCodeHash() view returns (bytes32)',
+ 'function approvedEscrow() view returns (address)',
+ 'function approvedEscrowCodeHash() view returns (bytes32)',
+ 'function approvedAssetPolicy() view returns (bytes32)',
+ 'function approvedReleasePolicy() view returns (bytes32)',
+ 'function vaultId() view returns (bytes32)',
+ 'function vaultIdForAddress(address) view returns (bytes32)'
 ]);
 export interface ResourceIndexerPins420 {
  chainId: bigint; genesisHash: Hex; registryCodeHash: Hex;
  deploymentBlock: bigint; deploymentBlockHash: Hex;
  addresses: Readonly<Record<GraphContract,Hex>>;
  runtimeHashes: Readonly<Record<GraphContract,Hex>>;
+ storageEscrow: Readonly<{address:Hex;runtimeHash:Hex;assetPolicy:Hex;releasePolicy:Hex;vaultId:Hex}>;
 }
 function check(ok:unknown,message:string): asserts ok { if(!ok)throw Error('Resource: '+message); }
 const eq=(a:unknown,b:unknown)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -51,6 +58,10 @@ export async function resourceEventArtifacts420():Promise<ReadonlyMap<string,Art
  const capability=JSON.parse(await readFile(new URL('../descriptors/resource-a11-3-capability.json',import.meta.url),'utf8'));
  check(capability.schema==='420-resource-capability-event-abi-v1'&&capability.contractName==='CapabilityRegistry420'&&Array.isArray(capability.abi)&&capability.abi.length===6,'capability ABI provenance');
  artifacts.set('CapabilityRegistry420',capability);
+ const storage=JSON.parse(await readFile(new URL('../descriptors/resource-8a6-storage.json',import.meta.url),'utf8'));
+ check(storage.schema==='420-resource-8a6-storage-event-abi-v1'&&storage.abi.length===1&&storage.abi[0].name==='StorageEscrowApproved','storage ABI provenance');
+ const previous=artifacts.get('StorageSettlementRegistry420')!;
+ artifacts.set('StorageSettlementRegistry420',{...previous,abi:[...previous.abi,...storage.abi]});
  return artifacts;
 }
 export async function verifyResourceIndexerDeployment420(source:ChainSource420,pins:ResourceIndexerPins420){
@@ -65,10 +76,17 @@ export async function verifyResourceIndexerDeployment420(source:ChainSource420,p
  check(eq(pins.addresses.GovernanceTimelock,'0x0000000000000000000000000000000000000429'),'noncanonical governance');
  async function code(a:Hex,expected:Hex,at:bigint){const raw=await source.getCode(a,at);check(/^0x(?:[0-9a-f]{2})+$/i.test(raw)&&valid(expected,64)&&eq(keccak256(raw),expected),'runtime mismatch '+a);}
  async function call(a:Hex,n:string,args:unknown[]=[],at=block){const raw=await source.call({to:a,data:ABI.encodeFunctionData(n,args) as Hex},at);return ABI.decodeFunctionResult(n,raw);}
+ const escrow=pins.storageEscrow;
+ check(escrow&&valid(escrow.address,40)&&valid(escrow.runtimeHash,64)&&valid(escrow.assetPolicy,64)&&valid(escrow.releasePolicy,64)&&valid(escrow.vaultId,64)&&!addresses.some(a=>eq(a,escrow.address)),'invalid dedicated storage escrow pins');
  const hashes=GRAPH.map(n=>pins.runtimeHashes[n]);
  for(const at of [pins.deploymentBlock,block]){
  await code(REGISTRY,pins.registryCodeHash,at);
  await Promise.all(GRAPH.map(n=>code(pins.addresses[n],pins.runtimeHashes[n],at)));
+ await code(escrow.address,escrow.runtimeHash,at);
+ const settlement=pins.addresses.StorageSettlementRegistry420;
+ for(const [getter,expected] of [['approvedEscrow',escrow.address],['approvedEscrowCodeHash',escrow.runtimeHash],['approvedAssetPolicy',escrow.assetPolicy],['approvedReleasePolicy',escrow.releasePolicy]])check(eq((await call(settlement,getter,[],at))[0],expected),'storage escrow approval mismatch '+getter);
+ for(const [getter,expected] of [['registry',pins.addresses.VaultRegistry420],['accounting',pins.addresses.VaultAccounting420],['vaultId',escrow.vaultId]])check(eq((await call(escrow.address,getter,[],at))[0],expected),'storage escrow binding mismatch '+getter);
+ check(eq((await call(pins.addresses.VaultRegistry420,'vaultIdForAddress',[escrow.address],at))[0],escrow.vaultId),'storage escrow registration mismatch');
  const [service,active,profile]=await Promise.all([call(REGISTRY,'getService',[SERVICE],at),call(REGISTRY,'resolveActive',[SERVICE],at),call(REGISTRY,'getRegistrationProfile',[SERVICE,1],at)]);
  const root=keccak256(AbiCoder.defaultAbiCoder().encode(
  [...GRAPH.map(()=> 'address'),...GRAPH.slice(2).map(()=> 'bytes32')],[...addresses,...hashes.slice(2)]));
@@ -93,11 +111,11 @@ export async function verifyResourceIndexerDeployment420(source:ChainSource420,p
 const sameLog=(a:IndexerLog,b:IndexerLog)=>!b.removed&&a.blockNumber===b.blockNumber&&eq(a.blockHash,b.blockHash)&&eq(a.transactionHash,b.transactionHash)&&a.transactionIndex===b.transactionIndex&&a.logIndex===b.logIndex&&eq(a.address,b.address)&&eq(a.data,b.data)&&a.topics.length===b.topics.length&&a.topics.every((t,i)=>eq(t,b.topics[i]));
 export async function createResourceIndexer420(source:ChainSource420,db:TransactionalSql420,pins:ResourceIndexerPins420,options:IngestionOptions420):Promise<IndexerIngestor420>{
  // Copy caller-owned objects so the verified deployment cannot change underneath ingestion.
- pins={...pins,addresses:{...pins.addresses},runtimeHashes:{...pins.runtimeHashes}};
+ pins={...pins,addresses:{...pins.addresses},runtimeHashes:{...pins.runtimeHashes},storageEscrow:{...pins.storageEscrow}};
  await verifyResourceIndexerDeployment420(source,pins);
  const artifacts=await resourceEventArtifacts420();
  const descriptors=RESOURCE_EVENT_CONTRACTS_420.flatMap(name=>descriptorsFromArtifact420('420Resource',{name,address:pins.addresses[name],artifact:name},artifacts.get(name)!));
- check(descriptors.length===50,'event coverage drift');
+ check(descriptors.length===51,'event coverage drift');
  const decoder=new ProtocolDecoderRegistry420(descriptors);
  const pairs=new Set(descriptors.map(d=>d.contractAddress.toLowerCase()+':'+d.topic0.toLowerCase()));
  const relevant=(l:IndexerLog)=>pairs.has(l.address.toLowerCase()+':'+(l.topics[0]?.toLowerCase()??''));

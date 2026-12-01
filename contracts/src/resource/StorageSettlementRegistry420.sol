@@ -175,12 +175,22 @@ contract StorageSettlementRegistry420 is I420System {
         if (msg.value != amount) revert InvalidSettlement();
         VaultAccounting420.AssetAccounting memory beforeA = vault.accounting().getAccounting(vault.vaultId(), address(0));
         uint256 actualBefore = settlement.vault.balance;
-        vault.depositNative{value: amount}();
-        if (settlement.vault.balance != actualBefore + amount) revert InvalidSettlement();
-        if (vault.accounting().getAccounting(vault.vaultId(), address(0)).recordedBalance != beforeA.recordedBalance + amount) revert InvalidSettlement();
+        // Effects precede interactions; any failed deposit, obligation or custody
+        // verification reverts the entire batch including all recorded effects.
         funded420[settlementId] += amount;
         reserved420[settlementId] += amount;
         outstanding420[settlement.vault] += amount;
+        for (uint32 i = fromWindow; i < fromWindow + count; ++i) {
+            if (windowState[settlementId][i] != WindowState.NONE) revert InvalidState();
+            windowState[settlementId][i] = WindowState.RESERVED;
+        }
+        settlement.reservedWindows += count;
+        bool fullyFunded = settlement.reservedWindows == settlement.windowCount;
+        if (fullyFunded) settlement.state = State.FUNDED;
+
+        vault.depositNative{value: amount}();
+        if (settlement.vault.balance != actualBefore + amount) revert InvalidSettlement();
+        if (vault.accounting().getAccounting(vault.vaultId(), address(0)).recordedBalance != beforeA.recordedBalance + amount) revert InvalidSettlement();
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) {
             uint256 amount420 = windowAmount(settlementId, i);
             bytes32 obligationId = canonicalObligationId(settlementId, i);
@@ -194,17 +204,12 @@ contract StorageSettlementRegistry420 is I420System {
                 _source(settlementId, settlement.agreementId, i)
             );
             _verify(vault, settlementId, settlement, i, obligationId, settlement.beneficiary, 1);
-            windowState[settlementId][i] = WindowState.RESERVED;
-            settlement.reservedWindows += 1;
             emit StorageWindowReserved(settlementId, i, obligationId, amount420);
         }
         VaultAccounting420.AssetAccounting memory afterA = vault.accounting().getAccounting(vault.vaultId(),address(0));
         if (afterA.reserved != beforeA.reserved + amount || afterA.recordedBalance != beforeA.recordedBalance + amount
             || afterA.claimable != beforeA.claimable || afterA.released != beforeA.released || !custodyInvariant(settlementId)) revert InvalidSettlement();
-        if (settlement.reservedWindows == settlement.windowCount) {
-            settlement.state = State.FUNDED;
-            emit StorageSettlementFunded(settlementId);
-        }
+        if (fullyFunded) emit StorageSettlementFunded(settlementId);
     }
 
     function settleWindow(bytes32 settlementId, uint32 windowIndex, bytes32 proofId) external lock {

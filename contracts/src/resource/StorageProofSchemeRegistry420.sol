@@ -19,11 +19,11 @@ contract StorageProofSchemeRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "StorageProofSchemeRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
     bytes32 public constant FULL_CIPHERTEXT_SPEC = keccak256("420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1");
-    function isProductionScheme(bytes32 id) public view returns(bool) {
-        Scheme memory scheme = _schemes[id];
-        return scheme.exists && scheme.active && scheme.specHash == FULL_CIPHERTEXT_SPEC
-            && scheme.proofClass == StorageProofIds420.PROOF_AVAILABILITY_WINDOW
-            && _validVerifier(id,scheme.verifier) && scheme.verifier.codehash == keccak256(type(StorageFullCiphertextVerifier420).runtimeCode);
+    function isProductionScheme(bytes32 id) public view virtual returns(bool) {
+        // No currently registered verifier qualifies for recurring storage rewards.
+        // The full-ciphertext verifier exposes its witness in public calldata.
+        id;
+        return false;
     }
     function verifierCodeHash(bytes32 id) external view returns(bytes32) { return _verifierCodeHash[id]; }
     function registerScheme(bytes32 proofSchemeId, address verifier, bytes32 proofClass, bytes32 specHash, uint64 maxProofDelay) external {

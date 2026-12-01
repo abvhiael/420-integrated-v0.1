@@ -65,14 +65,14 @@ contract StorageProofRegistry420 is I420System {
         (uint64 expected,) = controller.windowTiming(a.settlementForAgreement(agreementId),uint32(index));
         if (expected != epoch || challengeId != controller.canonicalChallengeId(agreementId,uint32(index),epoch)) revert InvalidProof();
     }
-    function isProductionAgreement(address registry, bytes32 agreementId) external view returns (bool) {
+    function isProductionAgreement(address registry, bytes32 agreementId) external view virtual returns (bool) {
         if (address(productionAgreements) != registry || registry == address(0)) return false;
         StorageAgreementRegistry420.Agreement memory a = productionAgreements.getAgreement(agreementId);
         return schemes.isProductionScheme(a.proofSchemeId) && a.sizeBytes <= 65504;
     }
-    function matchesProductionReceipt(bytes32 proofId, bytes32 agreementId, bytes32 challengeId, uint64 epoch) external view returns(bool) {
+    function matchesProductionReceipt(bytes32 proofId, bytes32 agreementId, bytes32 challengeId, uint64 epoch) external view virtual returns(bool) {
         ProofReceipt memory receipt = _proofs[proofId];
-        if (!receipt.exists || productionProofSpec[proofId] != FULL_CIPHERTEXT_SPEC || productionProofAgreement[proofId] != agreementId
+        if (!receipt.exists || productionProofSpec[proofId] == FULL_CIPHERTEXT_SPEC || productionProofSpec[proofId] == bytes32(0) || productionProofAgreement[proofId] != agreementId
             || receipt.challengeId != challengeId || receipt.challengeEpoch != epoch) return false;
         StorageAgreementRegistry420.Agreement memory a = productionAgreements.getAgreement(agreementId);
         return receipt.commitmentId == a.commitmentId && productionProofVerifierHash[proofId] == schemes.verifierCodeHash(a.proofSchemeId);

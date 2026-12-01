@@ -173,6 +173,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (count == 0 || fromWindow != settlement.reservedWindows || uint256(fromWindow) + count > settlement.windowCount) revert InvalidWindow();
 
         if (msg.sender != settlement.consumer) revert Unauthorized();
+        if (!proofs.isProductionAgreement(address(agreements), settlement.agreementId)) revert InvalidProof();
         AssetVault420 vault = _checkedVault(settlementId, settlement);
         uint256 amount;
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) amount += windowAmount(settlementId, i);
@@ -244,7 +245,7 @@ contract StorageSettlementRegistry420 is I420System {
         (uint64 epoch, uint64 deadline) = windowTiming(settlementId, windowIndex);
         if (block.timestamp <= deadline) revert ProofDeadlineOpen();
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
-        if (proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
+        if (proofs.isProductionAgreement(address(agreements), settlement.agreementId) && proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         windowState[settlementId][windowIndex] = WindowState.REFUNDED;
         settlement.refunded420 += amount420;

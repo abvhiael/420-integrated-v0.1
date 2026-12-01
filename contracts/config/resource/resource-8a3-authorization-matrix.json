@@ -722,7 +722,7 @@
         "economicLimits": "No direct payment; bounded proof bytes",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "Active STORE and scheme; live reservation; epoch and deadline; unique canonical challenge; verifier true; nonReentrant",
-        "openFinding": "8A.7: persistent possession qualification outstanding"
+        "openFinding": "8A.7.1: full-ciphertext economic eligibility disabled; private-witness scheme pending"
       }
     ],
     "StorageAgreementRegistry420": [
@@ -924,7 +924,7 @@
         "economicLimits": "size*price; positive total; 1–4096 windows",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "ACTIVE agreement before start; one settlement binding",
-        "openFinding": "none"
+        "openFinding": "8A.7.1: production admission and payment fail closed pending qualified private-witness scheme; refund paths preserved"
       },
       {
         "operation": "reserveWindows",
@@ -938,7 +938,7 @@
         "economicLimits": "Exact native base-unit value; sequential bounded count",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "OPEN before start; all reserved→FUNDED",
-        "openFinding": "none"
+        "openFinding": "8A.7.1: production admission and payment fail closed pending qualified private-witness scheme; refund paths preserved"
       },
       {
         "operation": "settleWindow",
@@ -952,7 +952,7 @@
         "economicLimits": "Exact claimed Vault payment and reconciled accounting",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "FUNDED; RESERVED window; proof matches; all finalized→COMPLETE",
-        "openFinding": "none"
+        "openFinding": "8A.7.1: production admission and payment fail closed pending qualified private-witness scheme; refund paths preserved"
       },
       {
         "operation": "refundMissedWindow",
@@ -966,7 +966,7 @@
         "economicLimits": "Actual native consumer refund with protected obligation and conservation",
         "governanceEmergency": "No direct governance override",
         "lifecycle": "FUNDED; RESERVED; strictly past deadline",
-        "openFinding": "none"
+        "openFinding": "8A.7.1: production admission and payment fail closed pending qualified private-witness scheme; refund paths preserved"
       },
       {
         "operation": "abortUnfundedSettlement",

@@ -1,0 +1,50 @@
+name: CK-9 Authenticated Online Acceptance
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/ck9_online_acceptance_integration_test.go'
+      - '.github/workflows/ck-9-online-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Complete authenticated online game and TCP recovery
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ck9-online
+          git rev-parse HEAD > /tmp/ck9-online/source.txt
+          go test -tags account420_integration -race -count=1 -timeout=5m -v -run '^TestCK9AuthenticatedOnlineCompletionAndNetworkRecovery$' ./services/bong-goggles-account-social | tee /tmp/ck9-online/online.log
+      - name: Evidence integrity
+        run: cd /tmp/ck9-online && sha256sum source.txt online.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ck9-online-acceptance
+          path: /tmp/ck9-online/
+          if-no-files-found: error

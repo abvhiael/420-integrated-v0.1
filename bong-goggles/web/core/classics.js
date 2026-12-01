@@ -28,7 +28,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('chess','Chess','2','playable','Orthodox chess; 420ID, human or computer opponents.'),
   item('scrabble','Word Salad','2–4','playable','Six board sizes, cannabis vocabulary bonuses and original premium squares.'),
   item('checkers','Checkers','2','registry','Standard North American Checkers; custom artwork and authenticated room foundation; gameplay not released.'),
-  item('backgammon','Backgammon','2','registry','Canonical two-player session registry only.'),
+  item('backgammon','Backgammon','2','registry','Standard two-player Backgammon; dedicated foundation, gameplay not released.'),
   item('dominoes','Dominoes','2–4','registry','Canonical two-player session registry only.'),
   item('go','Go','2','planned','9×9, 13×13 and 19×19 board sizes proposed.'),
   item('mahjong','Four-Player Mahjong','4','planned','Traditional multiplayer Mahjong, not solitaire matching.')

@@ -30,6 +30,9 @@ export function validateRuntimeConfig(input){
     classicRooms:roomsOn,
     classicCommunications:roomsOn&&input.features?.classicCommunications===true,
     wordSaladRestricted:roomsOn&&input.features?.classicCommunications===true&&(environment!=='production'&&input.features?.wordSaladRestricted===true||input.features?.wordSaladProduction===true),
+    // BG-1.1: release remains fail-closed until independently qualified.
+    backgammonProduction:false,
+    backgammonRestricted:false,
     checkersProduction:false,
     checkersRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.checkersRestricted===true,
     chessRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.chessRestricted===true,

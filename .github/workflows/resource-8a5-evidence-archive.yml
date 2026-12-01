@@ -1,0 +1,91 @@
+name: Resource 8A5 original evidence archival
+on:
+  push:
+    branches: [audit/resource-8a5-payment]
+    paths:
+      - '.github/workflows/resource-8a5-evidence-archive.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/resource-8a5-payment
+          fetch-depth: 0
+      - name: Retain original successful artifacts and logs without requalification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          qualified=7a359bf7af8ca4886a6a5de94428d19ebeef1712
+          git merge-base --is-ancestor "$qualified" HEAD
+          git diff --exit-code "$qualified" HEAD -- . ':!.github/workflows/resource-8a5-evidence-archive.yml'
+          dest=docs/audit/420RESOURCE-8A5-final-evidence
+          mkdir -p "$dest"
+          cat > "$dest/successful-runs.json" <<'JSON'
+          [{"id":46564086035,"name":"Resource 8A2 compiler artifact reconciliation","conclusion":"success"},{"id":46564086038,"name":"Resource 8A5 payment settlement","conclusion":"success"},{"id":46564086085,"name":"420Token local EVM end-to-end qualification","conclusion":"success"},{"id":46564086063,"name":"Resource 8A4 session metering","conclusion":"success"},{"id":46564086166,"name":"GOV-PRE-08 unsigned V4 Genesis candidate qualification","conclusion":"success"},{"id":46564086238,"name":"Resource A9.3 Account lifecycle","conclusion":"success"},{"id":46564086004,"name":"GOV-PRE-08 Step 3 unsigned V4 materialization and local recovery","conclusion":"success"},{"id":46564086195,"name":"420Token audit qualification","conclusion":"success"},{"id":46564086027,"name":"420ResourceProtocol Audit Qualification","conclusion":"success"},{"id":46564085981,"name":"420Bet Dice Level 1","conclusion":"success"},{"id":46564085871,"name":"Resource A10.2 Emergency behaviour","conclusion":"success"},{"id":46564085713,"name":"Resource A10.1 Governance administration","conclusion":"success"},{"id":46564085792,"name":"420Bet Genesis Capitalization","conclusion":"success"},{"id":46564085924,"name":"GOV-PRE-08 Step 2 real local Genesis and Vault custody qualification","conclusion":"success"},{"id":46564085730,"name":"Resource A10.3 Governance negative tests","conclusion":"success"},{"id":46564085884,"name":"420Token economic qualification","conclusion":"success"},{"id":46564085849,"name":"Resource 8A2 Indexer durable qualification","conclusion":"success"},{"id":46564085842,"name":"Resource A9.1 Smart Account principal","conclusion":"success"},{"id":46564085749,"name":"420Token deployment rehearsal — unsigned V4 local","conclusion":"success"},{"id":46564085795,"name":"Resource A11.1 Compiler artifact qualification","conclusion":"success"},{"id":46564085833,"name":"420Grants Audit Qualification","conclusion":"success"},{"id":46564085972,"name":"420Bet Dice Client","conclusion":"success"},{"id":46564085846,"name":"420Indexer","conclusion":"success"},{"id":46564085851,"name":"420Bet Poker WS7 Consolidated Adversarial Security","conclusion":"success"},{"id":46564085929,"name":"Resource A12 authorization hardening","conclusion":"success"}]
+          JSON
+          cat > "$dest/retain.py" <<'PY'
+          import hashlib,json,pathlib,subprocess,os,zipfile
+          root=pathlib.Path(__file__).parent
+          repo=os.environ["GITHUB_REPOSITORY"]
+          qualified="7a359bf7af8ca4886a6a5de94428d19ebeef1712"
+          selected=set([15447018008,15447781014,15447692563,15447538030,15447333055,15447033292,15446929244,15446823973,15446857252,15446623850,15447037987,15447616301,15446723671])
+          seen=set()
+          records=[]
+          def api(path):
+              return subprocess.check_output(["gh","api",f"repos/{repo}/"+path])
+          def save(name,data):
+              path=root/name
+              path.write_bytes(data)
+              return hashlib.sha256(data).hexdigest()
+          for run in json.loads((root/"successful-runs.json").read_text()):
+              rid=run["id"]
+              metadata=json.loads(api(f"actions/runs/{rid}"))
+              assert metadata["head_sha"]==qualified and metadata["conclusion"]=="success"
+              save(f"run-{rid}.json",json.dumps(metadata,sort_keys=True).encode())
+              logs=api(f"actions/runs/{rid}/logs")
+              logname=f"run-{rid}-logs.zip"
+              digest=save(logname,logs)
+              with zipfile.ZipFile(root/logname) as z:
+                  assert z.testzip() is None
+              records.append({"run":rid,"file":logname,"sha256":digest,"kind":"original_run_logs"})
+              artifacts=json.loads(api(f"actions/runs/{rid}/artifacts?per_page=100"))["artifacts"]
+              for a in artifacts:
+                  if a["id"] not in selected: continue
+                  assert not a["expired"] and a["workflow_run"]["head_sha"]==qualified
+                  aid=a["id"]
+                  data=api(f"actions/artifacts/{aid}/zip")
+                  digest=hashlib.sha256(data).hexdigest()
+                  assert a["digest"]=="sha256:"+digest
+                  # GitHub rejects individual blobs above 100 MiB. Chunk the original
+                  # bytes at 32 MiB, with exact concatenation and original digest.
+                  parts=[]
+                  for i,start in enumerate(range(0,len(data),32*1024*1024)):
+                      name=f"artifact-{aid}.zip.part-{i:03d}"
+                      save(name,data[start:start+32*1024*1024])
+                      parts.append(name)
+                  assert hashlib.sha256(b"".join((root/p).read_bytes() for p in parts)).hexdigest()==digest
+                  import io
+                  with zipfile.ZipFile(io.BytesIO(data)) as z:
+                      assert z.testzip() is None
+                  records.append({"run":rid,"artifact":aid,"name":a["name"],"parts":parts,"sha256":digest,"size":len(data),"kind":"original_artifact"})
+                  seen.add(aid)
+          assert seen==selected,(seen,selected)
+          (root/"manifest.json").write_text(json.dumps({"qualified_head":qualified,"status":"REPOSITORY_QUALIFIED_LIVE_DEFERRED","live_deployment_allowed":False,"records":records},indent=2)+"\n")
+          PY
+          python3 "$dest/retain.py"
+          (cd "$dest" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dest"
+          git commit -m 'Retain original Resource 8A5 qualification evidence [skip ci]'
+          git push origin HEAD:refs/heads/audit/resource-8a5-payment
+          git fetch origin audit/resource-8a5-payment
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git archive HEAD "$dest" | tar -x -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/$dest" && sha256sum -c SHA256SUMS)

@@ -697,18 +697,32 @@
     ],
     "StorageProofRegistry420": [
       {
-        "operation": "submitProof",
-        "principal": "Any caller; objective conditions only",
-        "directOwnership": "No delegated grant",
+        "operation": "bindProductionAgreements",
+        "principal": "Canonical provider governance timelock",
+        "directOwnership": "Governance only",
         "delegatedAuthority": "None",
         "component": null,
         "action": null,
-        "scope": "commitment/provider/node/roots/scheme/challenge/epoch passed to verifier",
+        "scope": "One-time reciprocal agreement/commitment/node/scheme/settlement/proof registry binding",
+        "service": "STORE only",
+        "economicLimits": "No custody or payment authority",
+        "governanceEmergency": "No replacement or bypass",
+        "lifecycle": "Owner execution; nonzero deployed registry; reciprocal immutable dependencies and pinned settlement runtime",
+        "openFinding": "none"
+      },
+      {
+        "operation": "submitProof",
+        "principal": "Production scheme: stored provider or node operator; legacy non-economic schemes: any caller",
+        "directOwnership": "Production operator; owner execution",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Canonical agreement and window; exact commitment and verifier specification",
         "service": "STORE only",
         "economicLimits": "No direct payment; bounded proof bytes",
         "governanceEmergency": "No direct governance override",
-        "lifecycle": "Active STORE and scheme; live reservation; epoch in interval; deadline; unique challenge; verifier true; nonReentrant",
-        "openFinding": "A8: qualify verifier/challenge binding"
+        "lifecycle": "Active STORE and scheme; live reservation; epoch and deadline; unique canonical challenge; verifier true; nonReentrant",
+        "openFinding": "8A.7: persistent possession qualification outstanding"
       }
     ],
     "StorageAgreementRegistry420": [

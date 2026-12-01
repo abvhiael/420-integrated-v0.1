@@ -1,0 +1,75 @@
+name: Resource 8A6 storage custody
+on:
+  pull_request:
+    paths:
+      - 'contracts/src/resource/StorageSettlementRegistry420.sol'
+      - 'contracts/src/resource/StorageAgreementRegistry420.sol'
+      - 'contracts/src/vault/**'
+      - 'contracts/test/StorageSettlementRegistry420.t.sol'
+      - 'sdk/storage420/**'
+      - '.github/workflows/resource-8a6-storage.yml'
+permissions:
+  contents: read
+jobs:
+  custody:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [ci, hardening]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FOUNDRY_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install pinned verified Foundry (attempt 1)
+        id: foundry_first
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Backoff before verified installation retry
+        if: steps.foundry_first.outcome == 'failure'
+        run: sleep 15
+      - name: Install pinned verified Foundry (attempt 2)
+        if: steps.foundry_first.outcome == 'failure'
+        id: foundry_second
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Backoff before final verified installation retry
+        if: steps.foundry_second.outcome == 'failure'
+        run: sleep 30
+      - name: Install pinned verified Foundry (attempt 3)
+        if: steps.foundry_second.outcome == 'failure'
+        id: foundry_third
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Require successful verified installation and exact tool versions
+        env:
+          FIRST: ${{ steps.foundry_first.outcome }}
+          SECOND: ${{ steps.foundry_second.outcome }}
+          THIRD: ${{ steps.foundry_third.outcome }}
+        run: |
+          set -euo pipefail
+          test "$FIRST" = success || test "$SECOND" = success || test "$THIRD" = success
+          for tool in forge cast anvil; do
+            "$tool" --version | tee "$RUNNER_TEMP/$tool-version.txt"
+            grep -Eq "^($tool Version: |$tool )v?1[.]9[.]0([[:space:]]|$|[-+])" "$RUNNER_TEMP/$tool-version.txt" || {
+              echo "Unexpected $tool version"; exit 1;
+            }
+          done
+      - run: python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/a86" --owner test/StorageSettlementRegistry420.t.sol
+      - run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          forge test --root "$RUNNER_TEMP/a86" --match-path test/StorageSettlementRegistry420.t.sol -vvv | tee "$RUNNER_TEMP/evidence/storage-tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a6-${{ matrix.profile }}
+          path: ${{ runner.temp }}/evidence

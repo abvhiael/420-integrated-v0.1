@@ -326,7 +326,8 @@
       "Bind StorageCapacityRegistry420 to the deployed canonical StorageAgreementRegistry420 through GovernanceTimelock; verify reciprocal capacity identity and pinned runtime code hash",
       "Bind storage settlement controller",
       "Register dedicated native $420 escrow Vault; deploy ResourcePaymentSettlement420 with exact session registry, escrow and approved dispute delay; grant CREATE_OBLIGATION, CANCEL_OBLIGATION, RELEASE_OBLIGATION and CLAIM on escrow vault only; bind reciprocal controller through GovernanceTimelock.",
-      "Leave Resource collateral policy unconfigured and admission disabled; separate approved governance action required before provider activation."
+      "Leave Resource collateral policy unconfigured and admission disabled; separate approved governance action required before provider activation.",
+      "Register dedicated native storage escrow in canonical Vault registry; verify runtime hash, accounting and authorization bindings; approveEscrow with exact runtime hash and policy IDs; grant scoped CREATE_OBLIGATION, CANCEL_OBLIGATION, RELEASE_OBLIGATION and CLAIM; verify reciprocal agreement controller and discharge evidence."
     ],
     "session_discharge": "BIND_CANONICAL_RESOURCE_PAYMENT_SETTLEMENT_BEFORE_ADMISSION",
     "production_policy": "contracts/config/resource/resource-8a2-collateral-policy.json"
@@ -443,6 +444,21 @@
       ],
       "asset": "native $420",
       "capability_scope": "escrow vault only",
+      "live_status": "NOT_DEPLOYED"
+    },
+    "storage_settlement": {
+      "stage": "8A.6",
+      "asset": "native $420 base units",
+      "escrow": "dedicated governance-registered AssetVault420",
+      "approval": "approveEscrow(address,bytes32,bytes32,bytes32) with independently qualified runtime hash and approved policy IDs",
+      "funding": "consumer calls payable reserveWindows with exact sum of selected windows",
+      "permissions": [
+        "CREATE_OBLIGATION",
+        "CANCEL_OBLIGATION",
+        "RELEASE_OBLIGATION",
+        "CLAIM"
+      ],
+      "capability_scope": "approved escrow vault ID only",
       "live_status": "NOT_DEPLOYED"
     }
   }

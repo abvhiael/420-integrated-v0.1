@@ -13,6 +13,11 @@ import "./StorageCommitmentRegistry420.sol";
 import "./StorageProofIds420.sol";
 import "./StorageProofSchemeRegistry420.sol";
 
+interface IStorageSettlementController420 {
+    function agreements() external view returns (address);
+    function dischargeEvidence(bytes32 agreementId, bytes32 settlementId) external view returns (bool);
+}
+
 /// @notice Canonical 420Store agreement lifecycle binding a consumer request to
 ///         a STORE offer, locked node capacity and an immutable provider storage commitment.
 /// @dev Payload bytes remain off-chain. This registry anchors object identity,
@@ -252,7 +257,7 @@ contract StorageAgreementRegistry420 is I420System {
     function bindSettlementController(address controller) external {
         ResourceSessionBoundary420.requireOwner(msg.sender);
         if (msg.sender != providers.governanceTimelock() || settlementController != address(0)
-            || controller.code.length == 0) revert Unauthorized();
+            || controller.code.length == 0 || IStorageSettlementController420(controller).agreements() != address(this)) revert Unauthorized();
         settlementController = controller;
         settlementControllerCodeHash = controller.codehash;
     }
@@ -273,7 +278,7 @@ contract StorageAgreementRegistry420 is I420System {
         _requireSettlementController();
         Agreement storage a = _get(agreementId);
         if (settlementId == bytes32(0) || settlementForAgreement[agreementId] != settlementId
-            || settlementFinalized[agreementId]) revert InvalidState();
+            || settlementFinalized[agreementId] || !IStorageSettlementController420(msg.sender).dischargeEvidence(agreementId,settlementId)) revert InvalidState();
         settlementFinalized[agreementId] = true;
         emit AgreementSettlementFinalized(agreementId, settlementId);
         _releaseIfDischarged(agreementId, a);

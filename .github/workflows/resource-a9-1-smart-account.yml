@@ -28,9 +28,45 @@ jobs:
         env:
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$HEAD"
-      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install pinned verified Foundry (attempt 1)
+        id: foundry_first
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.9.0
+      - name: Backoff before verified installation retry
+        if: steps.foundry_first.outcome == 'failure'
+        run: sleep 15
+      - name: Install pinned verified Foundry (attempt 2)
+        if: steps.foundry_first.outcome == 'failure'
+        id: foundry_second
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Backoff before final verified installation retry
+        if: steps.foundry_second.outcome == 'failure'
+        run: sleep 30
+      - name: Install pinned verified Foundry (attempt 3)
+        if: steps.foundry_second.outcome == 'failure'
+        id: foundry_third
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Require successful verified installation and exact tool versions
+        env:
+          FIRST: ${{ steps.foundry_first.outcome }}
+          SECOND: ${{ steps.foundry_second.outcome }}
+          THIRD: ${{ steps.foundry_third.outcome }}
+        run: |
+          set -euo pipefail
+          test "$FIRST" = success || test "$SECOND" = success || test "$THIRD" = success
+          for tool in forge cast anvil; do
+            "$tool" --version | tee "$RUNNER_TEMP/$tool-version.txt"
+            grep -Eq "^($tool Version: |$tool )v?1[.]9[.]0([[:space:]]|$|[-+])" "$RUNNER_TEMP/$tool-version.txt" || {
+              echo "Unexpected $tool version"; exit 1;
+            }
+          done
       - name: Stage exact Resource and Smart Account dependency closure
         run: |
           python3 - <<'PY'

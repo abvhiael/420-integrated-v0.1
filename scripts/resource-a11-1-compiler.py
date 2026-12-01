@@ -143,7 +143,7 @@ def main():
             if name=="SmartAccount420":
                 assert added==[previous.abi_function("activeSessionSigner","view",[],[("signer","address")])],(name,added)
             elif name=="AssetVault420":
-                assert added==[previous.abi_function("RESOURCE_SESSION_PAYMENT_TYPE","view",[],[("","bytes32")])],(name,added)
+                assert sorted(map(historical.canonical,added))==sorted(map(historical.canonical,[previous.abi_function(n,"view",[],[("","bytes32")]) for n in ("RESOURCE_SESSION_PAYMENT_TYPE","STORAGE_PAYMENT_TYPE")])),(name,added)
             else:
                 assert not added,(name,"external dependency ABI addition",added)
             assert oldlayout==newlayout,(name,"external dependency storage change")

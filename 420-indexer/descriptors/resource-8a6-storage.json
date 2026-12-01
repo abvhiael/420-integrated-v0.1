@@ -1,0 +1,37 @@
+{
+  "schema": "420-resource-8a6-storage-event-abi-v1",
+  "contractName": "StorageSettlementRegistry420",
+  "abi": [
+    {
+      "type": "event",
+      "name": "StorageEscrowApproved",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "vault",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        },
+        {
+          "name": "runtimeHash",
+          "type": "bytes32",
+          "internalType": "bytes32",
+          "indexed": false
+        },
+        {
+          "name": "assetPolicy",
+          "type": "bytes32",
+          "internalType": "bytes32",
+          "indexed": false
+        },
+        {
+          "name": "releasePolicy",
+          "type": "bytes32",
+          "internalType": "bytes32",
+          "indexed": false
+        }
+      ]
+    }
+  ]
+}

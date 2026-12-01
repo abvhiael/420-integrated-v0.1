@@ -18,7 +18,9 @@ const registry=a(0x434);
 const code=new Map<string,Hex>([[registry,'0x6000'],...names.map((n,i)=>[addresses[n],('0x60'+(i+1).toString(16).padStart(2,'0')) as Hex] as [string,Hex])]);
 const hashes=Object.fromEntries(names.map(n=>[n,keccak256(code.get(addresses[n])!) as Hex])) as ResourceIndexerPins420['runtimeHashes'];
 const root=keccak256(AbiCoder.defaultAbiCoder().encode([...names.map(()=> 'address'),...names.slice(2).map(()=> 'bytes32')],[...names.map(n=>addresses[n]),...names.slice(2).map(n=>hashes[n])]));
-const pins:ResourceIndexerPins420={chainId:420n,genesisHash:h(1),deploymentBlock:1n,deploymentBlockHash:h(1001),registryCodeHash:keccak256(code.get(registry)!) as Hex,addresses,runtimeHashes:hashes};
+const storageEscrow={address:a(900),runtimeHash:keccak256('0x6090') as Hex,assetPolicy:h(901),releasePolicy:h(902),vaultId:h(903)};
+code.set(storageEscrow.address,'0x6090');
+const pins:ResourceIndexerPins420={chainId:420n,genesisHash:h(1),deploymentBlock:1n,deploymentBlockHash:h(1001),registryCodeHash:keccak256(code.get(registry)!) as Hex,addresses,runtimeHashes:hashes,storageEscrow};
 const bindings:Record<string,Record<string,Hex>>={
  [addresses.ResourceAuthorization420]:{capabilityRegistry:addresses.CapabilityRegistry420},
  [addresses.ResourceRouter420]:{nodes:addresses.ResourceNodeRegistry420,policy:addresses.ResourcePolicyRegistry420,offers:addresses.ResourceOfferRegistry420},
@@ -29,9 +31,10 @@ const bindings:Record<string,Record<string,Hex>>={
  [addresses.StorageCapacityRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.StorageCommitmentRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.StorageAgreementRegistry420]:{providers:addresses.ResourceProviderRegistry420,commitments:addresses.StorageCommitmentRegistry420,capacity:addresses.StorageCapacityRegistry420,settlementController:addresses.StorageSettlementRegistry420},
- [addresses.StorageSettlementRegistry420]:{agreements:addresses.StorageAgreementRegistry420,proofs:addresses.StorageProofRegistry420}
+ [addresses.StorageSettlementRegistry420]:{agreements:addresses.StorageAgreementRegistry420,proofs:addresses.StorageProofRegistry420,approvedEscrow:storageEscrow.address,approvedEscrowCodeHash:storageEscrow.runtimeHash,approvedAssetPolicy:storageEscrow.assetPolicy,approvedReleasePolicy:storageEscrow.releasePolicy},
+ [storageEscrow.address]:{registry:addresses.VaultRegistry420,accounting:addresses.VaultAccounting420,vaultId:storageEscrow.vaultId}
 };
-const abi=new Interface(['function getService(bytes32) view returns (address,bytes32,bytes32,uint32,uint64,bool)','function resolveActive(bytes32) view returns (address,uint32)','function getRegistrationProfile(bytes32,uint32) view returns (uint8,bytes32,bytes32,bytes32)',...new Set(Object.values(bindings).flatMap(b=>Object.keys(b)).map(n=>'function '+n+'() view returns ('+(n==='collateralCodeHash'?'bytes32':'address')+')'))]);
+const abi=new Interface(['function vaultIdForAddress(address) view returns (bytes32)','function getService(bytes32) view returns (address,bytes32,bytes32,uint32,uint64,bool)','function resolveActive(bytes32) view returns (address,uint32)','function getRegistrationProfile(bytes32,uint32) view returns (uint8,bytes32,bytes32,bytes32)',...new Set(Object.values(bindings).flatMap(b=>Object.keys(b)).map(n=>'function '+n+'() view returns ('+(['collateralCodeHash','approvedEscrowCodeHash','approvedAssetPolicy','approvedReleasePolicy','vaultId'].includes(n)?'bytes32':'address')+')'))]);
 const artifacts=await resourceEventArtifacts420();
 const interfaces=new Map([...artifacts].map(([n,v])=>[n,new Interface(v.abi as ConstructorParameters<typeof Interface>[0])]));
 const position=h(500),provider=h(501),penalty=h(502),reservation=h(503),owner=a(700),amount=(1n<<255n)+123n;
@@ -46,6 +49,7 @@ class ResourceChain implements ChainSource420{
  async getCode(address:Hex){return this.wrongCode&&address===addresses.ResourceProviderCollateral420?'0x60ff' as Hex:code.get(address)??'0x';}
  async call(request:{to:Hex;data:Hex}){const p=abi.parseTransaction({data:request.data});if(!p)throw Error('unknown call');let values:unknown[];
  switch(p.name){
+ case 'vaultIdForAddress':values=[storageEscrow.vaultId];break;
  case 'getService':values=[addresses.ResourceRouter420,hashes.ResourceRouter420,id('420/RESOURCE/RELEASE/METADATA/V1'),1,1,true];break;
  case 'resolveActive':values=[addresses.ResourceRouter420,1];break;
  case 'getRegistrationProfile':values=[3,id('420/RESOURCE/AUDIT-8/DEPLOYMENT-PACKAGE/V1'),this.wrongRoot?h(999):root,id('420/RESOURCE/RESOURCE_ROUTER/INTERFACE/V1')];break;

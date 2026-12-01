@@ -59,6 +59,22 @@ contract MockStorageSettlementVault420 is IStorageSettlementVault420 {
     }
 }
 
+contract StorageCallback420 {
+    StorageSettlementRegistry420 public target;
+    bytes32 public settlement;
+    bool public reject;
+    bool public attempted;
+    bool public reentered;
+    function configure(StorageSettlementRegistry420 t, bytes32 id, bool fail) external {
+        target=t; settlement=id; reject=fail;
+    }
+    receive() external payable {
+        require(!reject,"recipient rejects");
+        attempted=true;
+        (reentered,)=address(target).call(abi.encodeCall(target.refundMissedWindow,(settlement,uint32(1))));
+    }
+}
+
 contract StorageSettlementRegistry420Test {
     VmStorageSettlement420 constant vm = VmStorageSettlement420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant PROVIDER = address(0xA11CE);
@@ -215,6 +231,78 @@ contract StorageSettlementRegistry420Test {
         uint256 before=CONSUMER.balance;
         e.settlements.refundAbortedWindows(id,0,1);
         require(CONSUMER.balance==before+10_000 && e.settlements.dischargeEvidence(agreementId,id),"actual refund");
+    }
+    function testA86RegisteredAlternateVaultAndCodeMutationRejected() public {
+        Env storage e=env;
+        (bytes32 agreementId,,,)=activateAgreement(e);
+        VaultRegistry420 registry=e.vault.registry();
+        VaultRegistry420.Vault memory cfg=registry.getVault(e.vault.vaultId());
+        bytes32 vid=keccak256("alternate escrow");
+        AssetVault420 other=new AssetVault420(vid,address(registry),address(e.vault.authorization()),address(e.vault.accounting()),address(this));
+        registry.registerVault(vid,address(other),VaultIds420.VAULT_ESCROW,cfg.authorizationPolicyId,cfg.assetPolicyId,cfg.releasePolicyId,cfg.accountingPolicyId,0,cfg.metadataHash,cfg.manifestHash);
+        vm.prank(CONSUMER);
+        (bool ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.openSettlement,(agreementId,address(other),address(0))));
+        require(!ok,"alternate registered escrow");
+        vm.prank(CONSUMER); bytes32 id=e.settlements.openSettlement(agreementId,address(e.vault),address(0));
+        MockStorageSettlementVault420 fake=new MockStorageSettlementVault420();
+        vm.etch(address(e.vault),address(fake).code);
+        vm.prank(CONSUMER);
+        (ok,)=address(e.settlements).call{value:10_000}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(1))));
+        require(!ok && e.settlements.funded420(id)==0,"mutated runtime");
+    }
+    function testA86InterruptedFundingAndGenericCancellation() public {
+        Env storage e=env;
+        (bytes32 agreementId,,,)=activateAgreement(e);
+        vm.prank(CONSUMER); bytes32 id=e.settlements.openSettlement(agreementId,address(e.vault),address(0));
+        bytes32 vid=e.vault.vaultId();
+        bytes32 action=VaultIds420.ACTION_CREATE_OBLIGATION;
+        bytes32 grant=keccak256(abi.encode(vid,action));
+        e.caps.revokeGrant(grant);
+        vm.prank(CONSUMER);
+        (bool ok,)=address(e.settlements).call{value:20_000}(abi.encodeCall(e.settlements.reserveWindows,(id,uint32(0),uint32(2))));
+        require(!ok && address(e.vault).balance==0 && e.settlements.funded420(id)==0,"deposit not rolled back");
+        e.caps.createGrant(keccak256("restored storage grant"),address(e.settlements),VaultIds420.COMPONENT_VAULT,action,e.vault.authorization().scopeForVault(vid),0,0,0,0,0);
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:20_000}(id,0,2);
+        e.caps.createGrant(keccak256("generic cancel"),address(this),VaultIds420.COMPONENT_VAULT,VaultIds420.ACTION_CANCEL_OBLIGATION,e.vault.authorization().scopeForVault(vid),0,0,0,0,0);
+        (ok,)=address(e.vault).call(abi.encodeCall(e.vault.cancelObligation,(keccak256("attack"),e.settlements.canonicalObligationId(id,0))));
+        require(!ok && e.settlements.custodyInvariant(id),"generic grant bypass");
+    }
+    function testA86RecipientFailureAndCallback() public {
+        Env storage e=env;
+        (bytes32 agreementId,,,)=activateAgreement(e);
+        bytes32 id=openAndFund(e,agreementId);
+        StorageCallback420 callback=new StorageCallback420();
+        vm.etch(CONSUMER,address(callback).code);
+        StorageCallback420(payable(CONSUMER)).configure(e.settlements,id,true);
+        (,uint64 deadline)=e.settlements.windowTiming(id,1);
+        vm.warp(uint256(deadline)+1);
+        (bool ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(id,uint32(0))));
+        require(!ok && e.settlements.reserved420(id)==40_000 && e.settlements.custodyInvariant(id),"failed refund mutated state");
+        StorageCallback420(payable(CONSUMER)).configure(e.settlements,id,false);
+        e.settlements.refundMissedWindow(id,0);
+        require(StorageCallback420(payable(CONSUMER)).attempted() && !StorageCallback420(payable(CONSUMER)).reentered(),"callback bypass");
+        require(e.settlements.reserved420(id)==30_000 && e.settlements.custodyInvariant(id),"refund accounting");
+        (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(id,uint32(0))));
+        require(!ok,"duplicate refund");
+    }
+    function testFuzzA86Conservation(uint8 split,uint8 paidMask) public {
+        Env storage e=env;
+        (bytes32 agreementId,bytes32 commitmentId,,)=activateAgreement(e);
+        vm.prank(CONSUMER); bytes32 id=e.settlements.openSettlement(agreementId,address(e.vault),address(0));
+        uint32 count=uint32(split%4)+1;
+        vm.prank(CONSUMER); e.settlements.reserveWindows{value:uint256(count)*10_000}(id,0,count);
+        require(e.settlements.custodyInvariant(id),"partial invariant");
+        if(count<4){vm.prank(CONSUMER); e.settlements.reserveWindows{value:uint256(4-count)*10_000}(id,count,4-count);}
+        for(uint32 i;i<4;++i){
+            (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,i);
+            if((paidMask & (uint8(1)<<i))!=0){
+                vm.warp(epoch);
+                bytes32 proof=e.proofs.submitProof(commitmentId,e.settlements.canonicalChallengeId(agreementId,i,epoch),epoch,hex"4201");
+                e.settlements.settleWindow(id,i,proof);
+            }else{vm.warp(uint256(deadline)+1);e.settlements.refundMissedWindow(id,i);}
+            require(e.settlements.custodyInvariant(id),"window invariant");
+        }
+        require(e.settlements.dischargeEvidence(agreementId,id) && address(e.vault).balance==0,"terminal invariant");
     }
     function testBatchedReservationFullyFundsExactQuotedAmount() public {
         Env storage e = env;

@@ -34,6 +34,9 @@ class DependencyTests(unittest.TestCase):
                          {"checkers-backend","checkers-web","memory"})
     def test_checkers_session_security(self):
         self.assertEqual(classify(["bong-goggles/web/core/checkers-session.js"])[0], SCOPES)
+    def test_backgammon_ownership(self):
+        for path, expected in [("bong-goggles/web/core/backgammon-ui.js", {"backgammon-web"}), ("bong-goggles/web/assets/games/backgammon/board.png", {"backgammon-art"}), ("services/bong-goggles-account-social/classic_backgammon_rules.go", {"backgammon-backend","backgammon-web","memory"})]:
+            self.assertEqual(classify([path])[0], expected)
     def test_empty(self):
         self.assertEqual(classify([])[0], SCOPES)
 

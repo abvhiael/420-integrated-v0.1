@@ -265,6 +265,7 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
 export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false}={}){
+const bg=roomGameId==='backgammon';
 const ck=roomGameId==='checkers';
 const labyrinth=roomGameId==='labyrinth-cribbage'||state?.selected?.gameId==='labyrinth-cribbage'&&roomId===state.selected.id;
 const start='<section class="classic-room" aria-label="420ID multiplayer rooms"><p><a href="'+(labyrinth?'/games/labyrinth-cribbage/history':'/games/cribbage/history')+'" data-route="classic-game">← '+(labyrinth?'Labyrinth Cribbage':'Cribbage')+' · My Games</a> · <a href="/games" data-route="games">Games catalogue</a></p>'+
@@ -285,13 +286,13 @@ return heading+note('Connection lost or room access changed. Checking 420ID and 
 return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled)+'</section>';
 }
 const creation='<section class="classic-room__create"><h3>Create a private or public room</h3>'+
-'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':games)+'</select></label>'+
+'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':games)+'</select></label>'+
 '<label>Visibility<select name="visibility"><option value="private">Private — invited friends only</option><option value="public">Public — visible to other members</option></select></label>'+
-'<label>Number of players<select name="seatCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>'+
+'<label>Number of players<select name="seatCount"><option value="2">2</option>'+(bg?'':'<option value="3">3</option><option value="4">4</option>')+'</select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
 '<button type="submit">Create room</button></form></section>';
 return heading+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
-((ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
+((bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
 note('No visible rooms yet. Create a room to invite mutual friends or let others join publicly.'))+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section></section>';
 }

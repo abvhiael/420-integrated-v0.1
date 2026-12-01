@@ -6,7 +6,7 @@ import re
 import subprocess
 
 SCOPES = {"chess", "salad-backend", "salad-web", "auth", "cribbage",
-          "labyrinth-social", "labyrinth-final", "memory", "checkers-art", "checkers-web", "checkers-backend"}
+          "labyrinth-social", "labyrinth-final", "memory", "checkers-art", "checkers-web", "checkers-backend", "backgammon-art", "backgammon-web", "backgammon-backend"}
 WEB = "bong-goggles/web/"
 SERVICE = "services/bong-goggles-account-social/"
 # Only positive, narrow ownership rules may exclude a suite. Unknown inputs
@@ -15,20 +15,22 @@ def owner(path):
     if path.startswith(WEB):
         p = path[len(WEB):]
         for game, stem in (("labyrinth", "labyrinth-cribbage"), ("cribbage", "cribbage"),
-                           ("chess", "chess"), ("salad", "word-salad"), ("checkers", "checkers")):
+                           ("chess", "chess"), ("salad", "word-salad"), ("checkers", "checkers"), ("backgammon", "backgammon")):
             if p.startswith("assets/games/" + stem + "/"):
                 return game + "-art"
-        for game in ("labyrinth", "cribbage", "chess", "word-salad", "checkers"):
+        for game in ("labyrinth", "cribbage", "chess", "word-salad", "checkers", "backgammon"):
             if p == game + ".css" or p.startswith(("core/" + game + "-", "test/" + game + "-", "scripts/" + game + "-")):
                 return game.replace("word-salad", "salad") + "-web"
     if path.startswith(SERVICE):
         p = path[len(SERVICE):]
-        for game in ("labyrinth", "cribbage", "chess", "word_salad", "checkers"):
+        for game in ("labyrinth", "cribbage", "chess", "word_salad", "checkers", "backgammon"):
             if p.startswith("classic_" + game + "_") or p == "classic_" + game + ".go":
                 return game.replace("word_salad", "salad") + "-backend"
     return "shared-or-unknown"
 
 DEPENDENTS = {
+    "backgammon-art": {"backgammon-art"}, "backgammon-web": {"backgammon-web"},
+    "backgammon-backend": {"backgammon-backend", "backgammon-web", "memory"},
     "labyrinth-art": set(), "labyrinth-web": {"labyrinth-social", "labyrinth-final"},
     "labyrinth-backend": {"labyrinth-social", "labyrinth-final", "memory"},
     "cribbage-art": {"cribbage"}, "cribbage-web": {"cribbage", "labyrinth-social", "labyrinth-final"},

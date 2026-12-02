@@ -209,6 +209,15 @@ def main():
                 expected += [abi_function("bindProductionAgreements","nonpayable",[("registry","address")],[]),abi_function("productionAgreements","view",[],[("","address")])]
                 expected[-1]["outputs"][0]["internalType"]="contract StorageAgreementRegistry420"
                 expected += [abi_function("isProductionAgreement","view",[("registry","address"),("agreementId","bytes32")],[("","bool")]),abi_function("matchesProductionReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("challengeId","bytes32"),("epoch","uint64")],[("","bool")])]
+                expected += [
+                    abi_function("challengeScheduler","view",[],[("","address")]),
+                    abi_function("challengeSchedulerCodeHash","view",[],[("","bytes32")]),
+                    abi_function("bindChallengeScheduler","nonpayable",[("scheduler","address"),("expectedCodeHash","bytes32")],[]),
+                    abi_function("privateWindowReceipt","view",[("","bytes32"),("","uint32")],[("","bytes32")]),
+                    abi_function("submitPrivateWindowProof","nonpayable",[("agreementId","bytes32"),("index","uint32"),("proof","bytes")],[("proofId","bytes32")]),
+                    abi_function("matchesPrivateWindowReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("index","uint32"),("epoch","uint64")],[("","bool")]),
+                    {"type":"event","name":"ChallengeSchedulerBound","anonymous":False,"inputs":[dict(abi_parameter("scheduler","address"),indexed=True),dict(abi_parameter("codeHash","bytes32"),indexed=False)]}]
+                next(x for x in expected if x["name"]=="challengeScheduler")["outputs"][0]["internalType"]="contract IStorageChallengeScheduler420"
             else:
                 expected += [abi_function("isProductionScheme","view",[("id","bytes32")],[("","bool")]),abi_function("verifierCodeHash","view",[("id","bytes32")],[("","bytes32")])]
             if name == "StorageProofRegistry420":
@@ -231,7 +240,7 @@ def main():
             assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == expected, (name,"unapproved appended layout",newlayout)
         elif name == "StorageProofRegistry420":
             assert newlayout[:len(oldlayout)] == oldlayout
-            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == [("productionProofSpec","mapping(bytes32 => bytes32)"),("productionProofVerifierHash","mapping(bytes32 => bytes32)"),("productionProofAgreement","mapping(bytes32 => bytes32)"),("productionAgreements","contract StorageAgreementRegistry420"),("receiptProvenance","mapping(bytes32 => bytes32)")], newlayout
+            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == [("productionProofSpec","mapping(bytes32 => bytes32)"),("productionProofVerifierHash","mapping(bytes32 => bytes32)"),("productionProofAgreement","mapping(bytes32 => bytes32)"),("productionAgreements","contract StorageAgreementRegistry420"),("receiptProvenance","mapping(bytes32 => bytes32)"),("challengeScheduler","contract IStorageChallengeScheduler420"),("challengeSchedulerCodeHash","bytes32"),("privateWindowReceipt","mapping(bytes32 => mapping(uint32 => bytes32))")], newlayout
         elif name == "StorageProofSchemeRegistry420":
             check_a8_layout(name, oldlayout, newlayout[:-1])
             assert newlayout[-1] == {"label":"schemeProvenance","slot":"2","offset":0,"type":{"encoding":"mapping","label":"mapping(bytes32 => bytes32)","numberOfBytes":"32","key":BYTES32,"value":BYTES32}}, newlayout

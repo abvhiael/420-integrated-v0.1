@@ -20,6 +20,13 @@ import (
  "golang.org/x/crypto/sha3"
 )
 
+// Bound authenticated V1 artifacts independently of compressed archive size.
+const (
+ maxRelationBytes int64 = 256 << 20
+ maxProvingKeyBytes int64 = 256 << 20
+ maxVerifyingKeyBytes int64 = 1 << 20
+)
+
 const ProofBytes = 288
 const Specification = "420/STORAGE/ZK_FULL_SHARD_MIMC_BN254/V1"
 
@@ -45,14 +52,14 @@ func LoadProver(dir string, expected KeyIdentity) (*Prover,error) {
  read:=func(name string, digest [32]byte, limit int64)([]byte,error){
   if digest==([32]byte{}) {return nil,errors.New("missing independent artifact digest")}
   f,e:=os.Open(filepath.Join(dir,name));if e!=nil{return nil,e};defer f.Close()
-  info,e:=f.Stat();if e!=nil{return nil,e};if !info.Mode().IsRegular()||info.Size()>limit{return nil,errors.New("invalid artifact size or type")}
+  info,e:=f.Stat();if e!=nil{return nil,e};if !info.Mode().IsRegular()||info.Size()<=0||info.Size()>limit{return nil,fmt.Errorf("invalid artifact size or type: %s (%d bytes; limit %d)",name,info.Size(),limit)}
   b,e:=io.ReadAll(io.LimitReader(f,limit+1));if e!=nil{return nil,e}
   if int64(len(b))>limit||sha256.Sum256(b)!=digest{return nil,fmt.Errorf("artifact digest mismatch: %s",name)}
   return b,nil
  }
- relation,e:=read("shard.r1cs",expected.Relation,32<<20);if e!=nil{return nil,e}
- pkBytes,e:=read("shard.pk",expected.ProvingKey,64<<20);if e!=nil{return nil,e}
- vkBytes,e:=read("shard.vk",expected.VerifyingKey,1<<20);if e!=nil{return nil,e}
+ relation,e:=read("shard.r1cs",expected.Relation,maxRelationBytes);if e!=nil{return nil,e}
+ pkBytes,e:=read("shard.pk",expected.ProvingKey,maxProvingKeyBytes);if e!=nil{return nil,e}
+ vkBytes,e:=read("shard.vk",expected.VerifyingKey,maxVerifyingKeyBytes);if e!=nil{return nil,e}
  cs,e:=frontend.Compile(ecc.BN254.ScalarField(),r1cs.NewBuilder,&ShardCircuit{});if e!=nil{return nil,e}
  var compiled bytes.Buffer
  if _,e=cs.WriteTo(&compiled);e!=nil{return nil,e}

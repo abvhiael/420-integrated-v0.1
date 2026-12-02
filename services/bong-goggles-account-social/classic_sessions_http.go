@@ -134,6 +134,22 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
  }
+ if len(parts)==2&&parts[1]=="backgammon-players"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="backgammon"{deny(w,404);return}
+  players,e:=h.Sessions.BackgammonPlayers(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"players":players,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if len(parts)==2&&parts[1]=="backgammon-actions"&&r.Method=="GET"{
+  state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  if state.GameID!="backgammon"{deny(w,404);return}
+  // Get has already authenticated the seat and verified the durable journal.
+  // Reconstruct the legal list from the same revision, not browser input.
+  actions,e:=h.Sessions.BackgammonActions(ctx,viewer,id,state.Sequence)
+  if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="recover-bot"&&r.Method=="POST"{
   var req struct{}
   if strictJSON(r,&req)!=nil{deny(w,400);return}
@@ -149,7 +165,7 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   // Act only succeeds after an atomic command commit or a verified exact retry.
   // The acknowledged sequence is the command sequence, not the potentially newer snapshot.
   response:=map[string]any{"session":state,"onChain":false,"wager":false,"rewards":false}
-  if state.GameID=="checkers"{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
+  if state.GameID=="checkers"||state.GameID==BackgammonGameID{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
   writeJSON(w,200,response);return
  }
  if len(parts)==2&&parts[1]=="events"&&r.Method=="GET"{

@@ -56,7 +56,7 @@ func bgBotPositionValue(p BackgammonPosition,seat int,hard bool)int{
  for i,v:=range p.Points{
   own:=v*bgSign(seat);rel:=bgRelative(seat,i)
   if own>=2{val+=8;if rel<6{val+=10};if own>5{val-=2*(own-5)}}
-  if own<=-2{val-=8;if rel>=18{val-=10}}
+  if own<=-2{val-=8;if rel>=18{val-=10};if own < -5{val+=2*(-own-5)}}
   if own==1{val-=6};if own == -1{val+=6}
  }
  if hard{val+=9*(bgBotExposure(p,1-seat)-bgBotExposure(p,seat))}
@@ -77,8 +77,10 @@ func bgBotFallback(legal []json.RawMessage)json.RawMessage{
 // For doubles a mid-roll projection does not expose the original prefix,
 // so never assume that all four dice remain: use only immediate evaluation.
 func bgBotContinuation(p BackgammonPosition,seat,die int)int{
- best:=bgBotPositionValue(p,seat,true)
- for _,m:=range p.bgMoves(seat,die){
+ moves:=p.bgMoves(seat,die)
+ if len(moves)==0{return bgBotPositionValue(p,seat,true)}
+ best:=-1000000
+ for _,m:=range moves{
   v:=bgBotPositionValue(p.bgApply(seat,m),seat,true)
   if v>best{best=v}
  }

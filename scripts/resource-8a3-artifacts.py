@@ -42,6 +42,7 @@ ALLOWED_SOURCE_CHANGES.update({
 ALLOWED_SOURCE_CHANGES.update({
     "contracts/src/resource/ResourcePaymentSettlement420.sol",
     "contracts/src/resource/StorageFullCiphertextVerifier420.sol",
+    "contracts/src/resource/StorageProofChallengeRegistry420.sol",
     "contracts/src/vault/AssetVault420.sol",
 })
 

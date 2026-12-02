@@ -1,0 +1,64 @@
+name: Resource 8A7.6 SDK private witness generation
+on:
+  pull_request:
+    paths:
+      - 'sdk/storage420/zkstorage/prover*.go'
+      - '.github/workflows/resource-8a7-6-sdk-prover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sdk-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: sdk/storage420/zkstorage/go.mod
+          cache-dependency-path: sdk/storage420/zkstorage/go.sum
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Recover original qualified setup without regenerating keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/artifacts/15565427290/zip > "$RUNNER_TEMP/setup.zip"
+          echo "1c274573c0c0396a41cfc2b22efa101278912f5d9b1d2a39b24ff148b3aabc1c  $RUNNER_TEMP/setup.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bundle" "$RUNNER_TEMP/evm/src" "$RUNNER_TEMP/evm/test"
+          unzip -q "$RUNNER_TEMP/setup.zip" -d "$RUNNER_TEMP/bundle"
+          cd "$RUNNER_TEMP/bundle"
+          sha256sum -c SHA256SUMS
+          echo "STORAGE_SDK_BUNDLE=$RUNNER_TEMP/bundle" >> "$GITHUB_ENV"
+          echo "STORAGE_SDK_EVM_TEST=$RUNNER_TEMP/evm/test/SDKProof.t.sol" >> "$GITHUB_ENV"
+          echo "STORAGE_RELATION_SHA=c39d490a6564251cf8fd61227c1202087ce8f50675f6d50cb6c8c5bc896bbf87" >> "$GITHUB_ENV"
+          echo "STORAGE_VK_SHA=c191951af713ce987c25c421d927cfd58561f076fa0529d6ebdb5a632c88c6b8" >> "$GITHUB_ENV"
+      - name: Generate and verify SDK proof using retained keys
+        working-directory: sdk/storage420/zkstorage
+        run: |
+          set -euo pipefail
+          go mod verify
+          go test -mod=readonly -count=1 -run '^TestSDK' -v | tee "$RUNNER_TEMP/sdk-proof.log"
+      - name: Verify SDK-generated proof on actual EVM adapter and core
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/evm"
+          cp "$STORAGE_SDK_BUNDLE/StorageShardVerifier.sol" "$stage/src/"
+          cp contracts/src/resource/{StoragePrivateWitnessVerifier420,IStorageProofVerifier420}.sol "$stage/src/"
+          printf '[profile.default]\nsrc = "src"\ntest = "test"\nsolc_version = "0.8.24"\nevm_version = "cancun"\noptimizer = true\noptimizer_runs = 200\nvia_ir = true\n' > "$stage/foundry.toml"
+          forge test --root "$stage" -vvv | tee "$RUNNER_TEMP/sdk-evm.log"
+          cd "$RUNNER_TEMP"
+          sha256sum sdk-proof.log sdk-evm.log > sdk-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-8a7-6-sdk-proof-evidence
+          path: |
+            ${{ runner.temp }}/sdk-proof.log
+            ${{ runner.temp }}/sdk-evm.log
+            ${{ runner.temp }}/sdk-SHA256SUMS
+          if-no-files-found: error

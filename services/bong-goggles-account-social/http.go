@@ -246,6 +246,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  rateKey:=r.URL.Path
  if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&
     strings.HasSuffix(r.URL.Path,"/presence"){rateKey="classic-presence"}
+ if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat"){rateKey="classic-chat"}
  if r.Method!="GET"&&!h.rate(ctx,rateKey,viewer,60){deny(w,429);return}
  if r.URL.Path=="/auth/logout"&&r.Method=="POST"{
   if strictJSON(r,&struct{}{})!=nil{deny(w,400);return}

@@ -6,8 +6,10 @@ export const backgammonFrontendCaps=Object.freeze({
  'core/backgammon-board.js':6*1024,
  'core/backgammon-interactive.js':10*1024,
  'core/backgammon-gameplay.js':12*1024,
+ 'core/backgammon-session.js':8*1024,
+ 'core/backgammon-runtime.js':6*1024,
 });
-export const backgammonFrontendLimit=30*1024;
+export const backgammonFrontendLimit=44*1024;
 export function measureBackgammonFrontend(files,normalize){
  let bytes=0;
  const paths=new Set(Object.keys(backgammonFrontendCaps));

@@ -52,7 +52,7 @@ jobs:
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
         run: |
-          node --test test/backgammon-art-preparation.test.js test/backgammon-art-atlas.test.js
+          node --test test/backgammon-art-preparation.test.js test/backgammon-art-atlas.test.js test/backgammon-frontend-budget.test.js
           node scripts/backgammon-art-verify.mjs
           npm run build
           node scripts/qualify-web.mjs

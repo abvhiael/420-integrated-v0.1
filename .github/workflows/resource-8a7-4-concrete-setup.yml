@@ -11,8 +11,6 @@ jobs:
   concrete-setup:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      STORAGE_SETUP_DIR: ${{ runner.temp }}/storage-setup
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,10 +22,12 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.9.0
+      - name: Initialize runner-local setup directory
+        run: echo "STORAGE_SETUP_DIR=$RUNNER_TEMP/storage-setup" >> "$GITHUB_ENV"
       - name: Generate concrete setup and verify retained keys
         working-directory: sdk/storage420/zkstorage
         run: |
-          set -o pipefail
+          set -euo pipefail
           go mod verify
           go test -mod=readonly -run '^TestPersistConcreteSetup$' -count=1 -v | tee "$RUNNER_TEMP/setup.log"
           go test -mod=readonly -run '^TestPersistConcreteSetup$' -count=1 -v | tee "$RUNNER_TEMP/reuse.log"

@@ -80,6 +80,16 @@
       "response"
     ],
     "proof": "Groth16 full private shard witness",
-    "activation": false
+    "activation": false,
+    "setup": {
+      "status": "CANDIDATE_GENERATION_QUALIFICATION",
+      "trust": "SINGLE_PARTY_CANDIDATE_NOT_PRODUCTION",
+      "workflow": ".github/workflows/resource-8a7-4-concrete-setup.yml",
+      "artifact": "resource-8a7-4-concrete-setup",
+      "verifier": "StorageShardVerifier",
+      "proofBytes": 256,
+      "publicInputCount": 6,
+      "activation": false
+    }
   }
 }

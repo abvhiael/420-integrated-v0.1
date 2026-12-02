@@ -242,12 +242,13 @@ contract StorageProofProtocol420Test {
         StoragePrivateWitnessVerifier420 v=new StoragePrivateWitnessVerifier420(address(core),address(core).codehash,bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(3)));
         bytes32 id=keccak256("private candidate");
         bytes32 prov=v.provenanceId();
+        bytes32 spec=v.SPEC();
         e.caps.set(GOVERNOR,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(id),true);
         vm.expectRevert(StorageProofSchemeRegistry420.Unauthorized.selector);
         e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,prov,300);
         vm.prank(GOVERNOR);
         vm.expectRevert(StorageProofSchemeRegistry420.InvalidScheme.selector);
-        e.schemes.registerScheme(id,address(v),StorageProofIds420.PROOF_AVAILABILITY_WINDOW,v.SPEC(),300);
+        e.schemes.registerScheme(id,address(v),StorageProofIds420.PROOF_AVAILABILITY_WINDOW,spec,300);
         vm.prank(GOVERNOR);
         vm.expectRevert(StorageProofSchemeRegistry420.InvalidScheme.selector);
         e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,bytes32(uint256(99)),300);

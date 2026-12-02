@@ -52,7 +52,7 @@ jobs:
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
         run: |
-          node --test test/backgammon-art-preparation.test.js test/backgammon-art-atlas.test.js
+          node --test test/backgammon-art-preparation.test.js test/backgammon-art-atlas.test.js test/backgammon-frontend-budget.test.js
           node scripts/backgammon-art-verify.mjs
           npm run build
           node scripts/qualify-web.mjs
@@ -186,7 +186,7 @@ jobs:
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
         run: npm install --no-package-lock --no-audit --no-fund
-      - run: node --test bong-goggles/web/test/backgammon-foundation.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/classic-rooms.test.js
+      - run: node --test bong-goggles/web/test/backgammon-interactive.test.js bong-goggles/web/test/backgammon-foundation.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/classic-rooms.test.js
         if: steps.reuse.outputs.reused != 'true'
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
@@ -198,6 +198,7 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
           npx playwright install --with-deps chromium
           node test/backgammon-frontend-browser.mjs
+          node test/backgammon-interactive-browser.mjs
           cp backgammon-frontend-*.png ../../qualification/
       - uses: actions/upload-artifact@v4
         with:

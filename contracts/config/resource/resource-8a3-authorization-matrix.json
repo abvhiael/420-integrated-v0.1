@@ -593,6 +593,20 @@
         "openFinding": "A8: verifier code/identity and scheme ID qualification"
       },
       {
+        "operation": "registerPrivateWitnessScheme",
+        "principal": "Proof scheme grant principal",
+        "directOwnership": "No delegated grant",
+        "delegatedAuthority": "Exact active grant for caller",
+        "component": "ResourceIds420.COMPONENT_RESOURCE",
+        "action": "StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME",
+        "scope": "scopeProofScheme(id)",
+        "service": "STORE only",
+        "economicLimits": "No value transfer; current capability amount 0",
+        "governanceEmergency": "No direct governance override",
+        "lifecycle": "Unique candidate scheme; explicit matching adapter runtime hash, immutable provenance and pinned core runtime; nonzero delay",
+        "openFinding": "8A.7.5 candidate identity only; production eligibility disabled pending independently attested setup and canonical integration"
+      },
+      {
         "operation": "setSchemeActive",
         "principal": "Proof scheme grant principal",
         "directOwnership": "No delegated grant",

@@ -43,6 +43,7 @@ ALLOWED_SOURCE_CHANGES.update({
     "contracts/src/resource/ResourcePaymentSettlement420.sol",
     "contracts/src/resource/StorageFullCiphertextVerifier420.sol",
     "contracts/src/resource/StorageProofChallengeRegistry420.sol",
+    "contracts/src/resource/StoragePrivateWitnessVerifier420.sol",
     "contracts/src/vault/AssetVault420.sol",
 })
 
@@ -210,6 +211,10 @@ def main():
                 expected += [abi_function("isProductionAgreement","view",[("registry","address"),("agreementId","bytes32")],[("","bool")]),abi_function("matchesProductionReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("challengeId","bytes32"),("epoch","uint64")],[("","bool")])]
             else:
                 expected += [abi_function("isProductionScheme","view",[("id","bytes32")],[("","bool")]),abi_function("verifierCodeHash","view",[("id","bytes32")],[("","bytes32")])]
+            if name == "StorageProofRegistry420":
+                expected += [abi_function("receiptProvenance","view",[("","bytes32")],[("","bytes32")]), {"type":"event","name":"StorageProofProvenanceRecorded","anonymous":False,"inputs":[dict(abi_parameter("proofId","bytes32"),indexed=True),dict(abi_parameter("provenance","bytes32"),indexed=True)]}]
+            else:
+                expected += [abi_function("PRIVATE_WITNESS_SPEC","view",[],[("","bytes32")]),abi_function("schemeProvenance","view",[("","bytes32")],[("","bytes32")]),abi_function("registerPrivateWitnessScheme","nonpayable",[("id","bytes32"),("verifier","address"),("adapterHash","bytes32"),("provenance","bytes32"),("delay","uint64")],[]),{"type":"event","name":"StorageVerifierProvenanceBound","anonymous":False,"inputs":[dict(abi_parameter("schemeId","bytes32"),indexed=True),dict(abi_parameter("provenanceId","bytes32"),indexed=True)]}]
             assert sorted(map(historical.canonical,added)) == sorted(map(historical.canonical,expected)), (name,added,expected)
         else:
             check_a8_abi(name, removed, added)
@@ -226,7 +231,10 @@ def main():
             assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == expected, (name,"unapproved appended layout",newlayout)
         elif name == "StorageProofRegistry420":
             assert newlayout[:len(oldlayout)] == oldlayout
-            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == [("productionProofSpec","mapping(bytes32 => bytes32)"),("productionProofVerifierHash","mapping(bytes32 => bytes32)"),("productionProofAgreement","mapping(bytes32 => bytes32)"),("productionAgreements","contract StorageAgreementRegistry420")], newlayout
+            assert [(x["label"],x["type"]["label"]) for x in newlayout[len(oldlayout):]] == [("productionProofSpec","mapping(bytes32 => bytes32)"),("productionProofVerifierHash","mapping(bytes32 => bytes32)"),("productionProofAgreement","mapping(bytes32 => bytes32)"),("productionAgreements","contract StorageAgreementRegistry420"),("receiptProvenance","mapping(bytes32 => bytes32)")], newlayout
+        elif name == "StorageProofSchemeRegistry420":
+            check_a8_layout(name, oldlayout, newlayout[:-1])
+            assert newlayout[-1] == {"label":"schemeProvenance","slot":"2","offset":0,"type":{"encoding":"mapping","label":"mapping(bytes32 => bytes32)","numberOfBytes":"32","key":BYTES32,"value":BYTES32}}, newlayout
         else:
             check_a8_layout(name, oldlayout, newlayout)
         report.append({"contract":name,"removedABI":removed,"addedABI":all_added,"storagePreserved":True, "appendedStorage":newlayout[len(oldlayout):],

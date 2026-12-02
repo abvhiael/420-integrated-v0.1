@@ -13,7 +13,7 @@ import "../src/resource/StorageProofSchemeRegistry420.sol";
 import "../src/resource/StorageCommitmentRegistry420.sol";
 import "../src/resource/StorageProofRegistry420.sol";
 
-interface VmStorageProof420 { function prank(address) external; function warp(uint256) external; function expectRevert(bytes4) external; function getBlockTimestamp() external view returns (uint256); }
+interface VmStorageProof420 { function prank(address) external; function warp(uint256) external; function expectRevert(bytes4) external; function getBlockTimestamp() external view returns (uint256); function etch(address,bytes calldata) external; }
 
 contract MockStorageProofCaps420 is ICapabilityRegistry420 {
     mapping(bytes32 => bool) internal ok;
@@ -31,6 +31,12 @@ contract MockStorageProofVerifier420 is IStorageProofVerifier420 {
     }
 }
 
+// Test-only core exercises identity enforcement, not cryptographic soundness.
+contract ProvenanceCoreFixture420 {
+    function verifyProof(uint256[8] calldata p,uint256[6] calldata x) external pure {
+        require(p[0]==42 && x[0]==1 && x[1]==0 && x[2]==2 && x[3]==0 && x[4]==3 && x[5]==4);
+    }
+}
 contract StorageProofProtocol420Test {
     VmStorageProof420 constant vm = VmStorageProof420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant ALICE = address(0xA11CE);
@@ -124,6 +130,7 @@ contract StorageProofProtocol420Test {
         StorageProofRegistry420.ProofReceipt memory receipt = e.proofs.getProof(proofId);
         require(receipt.commitmentId == commitmentId && receipt.challengeId == challengeId, "bad receipt");
         require(receipt.proofDigest == keccak256(proof), "bad proof digest");
+        require(e.proofs.receiptProvenance(proofId)==keccak256(abi.encode("420/STORAGE/RECEIPT_PROVENANCE/V1",block.chainid,address(e.proofs),e.schemeId,keccak256("spec-v1"),address(e.verifier),address(e.verifier).codehash,bytes32(0),commitmentId,challengeId,challengeEpoch,keccak256(proof))),"receipt identity mismatch");
         (bool replay,) = address(e.proofs).call(abi.encodeWithSelector(e.proofs.submitProof.selector, commitmentId, challengeId, challengeEpoch, proof));
         require(!replay, "challenge replay accepted");
     }
@@ -228,5 +235,36 @@ contract StorageProofProtocol420Test {
         vm.prank(BOB);
         bytes32 proofId = e.proofs.submitProof(validId,challenge,uint64(block.timestamp),bytes("valid-proof"));
         require(e.proofs.getProof(proofId).commitmentId==validId && e.proofs.challengeConsumed(validId,challenge),"permissionless valid store proof rejected");
+    }
+    function testA875ImmutableCandidateIdentity() public {
+        Env memory e=setup();
+        ProvenanceCoreFixture420 core=new ProvenanceCoreFixture420();
+        StoragePrivateWitnessVerifier420 v=new StoragePrivateWitnessVerifier420(address(core),address(core).codehash,bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(3)));
+        bytes32 id=keccak256("private candidate");
+        bytes32 prov=v.provenanceId();
+        bytes32 spec=v.SPEC();
+        e.caps.set(GOVERNOR,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(id),true);
+        vm.expectRevert(StorageProofSchemeRegistry420.Unauthorized.selector);
+        e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,prov,300);
+        vm.prank(GOVERNOR);
+        vm.expectRevert(StorageProofSchemeRegistry420.InvalidScheme.selector);
+        e.schemes.registerScheme(id,address(v),StorageProofIds420.PROOF_AVAILABILITY_WINDOW,spec,300);
+        vm.prank(GOVERNOR);
+        vm.expectRevert(StorageProofSchemeRegistry420.InvalidScheme.selector);
+        e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,bytes32(uint256(99)),300);
+        vm.prank(GOVERNOR);
+        e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,prov,300);
+        require(e.schemes.schemeProvenance(id)==prov && e.schemes.isActive(id) && !e.schemes.isProductionScheme(id),"candidate identity");
+        vm.prank(GOVERNOR);
+        vm.expectRevert(StorageProofSchemeRegistry420.SchemeExists.selector);
+        e.schemes.registerPrivateWitnessScheme(id,address(v),address(v).codehash,prov,300);
+        uint256[8] memory p;p[0]=42;
+        bytes memory encoded=abi.encode(p,uint256(4));
+        require(v.verifyScoped(bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(3)),encoded),"scope encoding");
+        require(!v.verifyScoped(bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(4)),encoded),"challenge substitution");
+        require(!v.verifyScoped(bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(3)),hex"01"),"malformed proof");
+        require(!v.verifyStorageProof(id,id,id,id,id,id,id,1,encoded),"legacy bypass");
+        vm.etch(address(core),hex"60006000f3");
+        require(!e.schemes.isActive(id) && !v.verifyScoped(bytes32(uint256(1)),bytes32(uint256(2)),bytes32(uint256(3)),encoded),"core replacement");
     }
 }

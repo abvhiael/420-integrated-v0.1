@@ -30,6 +30,8 @@ contract StorageProofRegistry420 is I420System {
     mapping(bytes32 => bytes32) public productionProofVerifierHash;
     mapping(bytes32 => bytes32) public productionProofAgreement;
     StorageAgreementRegistry420 public productionAgreements;
+    mapping(bytes32 => bytes32) public receiptProvenance;
+    event StorageProofProvenanceRecorded(bytes32 indexed proofId,bytes32 indexed provenance);
     bytes32 public constant FULL_CIPHERTEXT_SPEC = keccak256("420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1");
     error ZeroAddress(); error InvalidProof(); error ProofExists(); error ChallengeReplayed(); error ChallengeOutsideCommitment(); error ProofTooEarly(); error ProofTooLate(); error InactiveStoreNode(); error InactiveProofScheme(); error VerificationFailed(); error Reentrancy();
     event StorageProofAccepted(bytes32 indexed proofId, bytes32 indexed commitmentId, bytes32 indexed challengeId, bytes32 proofDigest, uint64 challengeEpoch, uint64 submittedAt);
@@ -112,6 +114,9 @@ contract StorageProofRegistry420 is I420System {
             productionProofVerifierHash[proofId] = scheme.verifier.codehash;
             productionProofAgreement[proofId] = agreementId;
         }
+        bytes32 provenance = keccak256(abi.encode("420/STORAGE/RECEIPT_PROVENANCE/V1",block.chainid,address(this),commitment.proofSchemeId,scheme.specHash,scheme.verifier,scheme.verifier.codehash,schemes.schemeProvenance(commitment.proofSchemeId),commitmentId,challengeId,challengeEpoch,proofDigest));
+        receiptProvenance[proofId] = provenance;
+        emit StorageProofProvenanceRecorded(proofId,provenance);
         _proofs[proofId] = ProofReceipt(commitmentId, challengeId, proofDigest, challengeEpoch, uint64(block.timestamp), true);
         emit StorageProofAccepted(proofId, commitmentId, challengeId, proofDigest, challengeEpoch, uint64(block.timestamp));
     }

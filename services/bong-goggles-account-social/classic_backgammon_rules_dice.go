@@ -9,7 +9,7 @@ import (
 // existing RulesAdapter. RuleRandom is deterministic for durable replay,
 // domain separated and uses rejection sampling for unbiased dice.
 const backgammonDiceDomain = "backgammon-dice-v1"
-const backgammonDiceSpec = "standard-backgammon;two-seats;opening-high-die-first-ties-repeat;server-seeded-dice;roll-phase;full-roll-prefix;append-only-replay;single-and-point-matches;gammon-scoring-v2"
+const backgammonDiceSpec = "standard-backgammon;two-seats;opening-high-die-first-ties-repeat;server-seeded-dice;roll-phase;full-roll-prefix;append-only-replay;single-and-point-matches;gammon-scoring;owned-cube;crawford;drop-scoring-v3"
 type backgammonDiceRules struct{}
 type backgammonDiceState struct {
  Position BackgammonPosition `json:"position"`
@@ -21,6 +21,8 @@ type backgammonDiceState struct {
  Game int `json:"game"`
  Target int `json:"target"`
  Results []BackgammonGameResult `json:"results"`
+ Cube BackgammonCube `json:"cube"`
+ Crawford bool `json:"crawford"`
  Prefix []BackgammonMove `json:"prefix"`
 }
 type backgammonDiceAction struct {
@@ -28,7 +30,7 @@ type backgammonDiceAction struct {
  Move *BackgammonMove `json:"move,omitempty"`
 }
 func NewBackgammonRulesAdapter()(*RulesAdapter,error){return NewRulesAdapter(backgammonDiceRules{})}
-func (backgammonDiceRules) Definition()RuleDefinition{return RuleDefinition{GameID:BackgammonGameID,Version:"v2",Specification:backgammonDiceSpec}}
+func (backgammonDiceRules) Definition()RuleDefinition{return RuleDefinition{GameID:BackgammonGameID,Version:"v3",Specification:backgammonDiceSpec}}
 func (backgammonDiceRules) MaxReplayActions()int{return 8192}
 func bgDiceDecode(f RuleFrame)(backgammonDiceState,error){
  var d backgammonDiceState
@@ -60,11 +62,12 @@ func (backgammonDiceRules) InitialVariant(seed [32]byte,count int,variant string
  r:=RuleRandom{Seed:seed,Domain:backgammonDiceDomain}
  dice,seat,attempts,e:=bgOpening(&r);if e!=nil{return RuleFrame{},e}
  p:=InitialBackgammonPosition()
- return bgDiceEncode(RuleFrame{Variant:variant,SeatCount:2,Round:1,Phase:"move",Turn:seat,Scores:[]int64{0,0}},backgammonDiceState{Position:p,Origin:p,Dice:dice,Counter:r.Counter,OpeningAttempts:attempts,RollNumber:1,Game:1,Target:target,Results:[]BackgammonGameResult{},Prefix:[]BackgammonMove{}})
+ return bgDiceEncode(RuleFrame{Variant:variant,SeatCount:2,Round:1,Phase:"move",Turn:seat,Scores:[]int64{0,0}},backgammonDiceState{Position:p,Origin:p,Dice:dice,Counter:r.Counter,OpeningAttempts:attempts,RollNumber:1,Game:1,Target:target,Cube:bgCenteredCube(),Crawford:target==1,Results:[]BackgammonGameResult{},Prefix:[]BackgammonMove{}})
 }
 func bgDiceOptions(f RuleFrame,d backgammonDiceState)([]backgammonDiceAction,error){
  if f.Phase=="next_game"{return []backgammonDiceAction{{Type:"next-game"}},nil}
- if f.Phase=="roll"{return []backgammonDiceAction{{Type:"roll"}},nil}
+ if f.Phase=="cube_response"{return []backgammonDiceAction{{Type:"take"},{Type:"drop"}},nil}
+ if f.Phase=="roll"{out:=[]backgammonDiceAction{{Type:"roll"}};if bgCanDouble(d,f.Turn){out=append(out,backgammonDiceAction{Type:"double"})};return out,nil}
  if f.Phase!="move"{return nil,ErrInvalid}
  g,e:=AdvanceBackgammonTurn(d.Origin,f.Turn,d.Dice,d.Prefix);if e!=nil{return nil,e}
  if g.Complete{return []backgammonDiceAction{{Type:"pass"}},nil}
@@ -92,10 +95,13 @@ func (backgammonDiceRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *Rule
  allowed:=false
  for _,o:=range opts{x,_:=json.Marshal(o);x,e=canonicalRuleAction(x);if e==nil&&string(x)==string(canonical){allowed=true;break}}
  if !allowed{return f,ErrInvalid}
+ if a.Type=="double"{d.Cube.Offer=seat;f.Turn=1-seat;f.Phase="cube_response";return bgDiceEncode(f,d)}
+ if a.Type=="take"{offer:=d.Cube.Offer;d.Cube.Value*=2;d.Cube.Owner=seat;d.Cube.Offer=-1;f.Turn=offer;f.Phase="roll";return bgDiceEncode(f,d)}
+ if a.Type=="drop"{winner:=d.Cube.Offer;d.Cube.Offer=-1;bgAwardGame(&f,&d,BackgammonGameResult{Winner:winner,Kind:"drop",Base:1,Cube:d.Cube.Value,Points:d.Cube.Value});return bgDiceEncode(f,d)}
  if a.Type=="next-game"{
   seedBytes,e:=hex.DecodeString(f.Seed);if e!=nil||len(seedBytes)!=32{return f,ErrInvalid};var seed [32]byte;copy(seed[:],seedBytes)
   r:=RuleRandom{Seed:seed,Domain:backgammonDiceDomain,Counter:d.Counter};dice,seat,attempts,e:=bgOpening(&r);if e!=nil{return f,e}
-  d.Game++;d.Position=InitialBackgammonPosition();d.Origin=d.Position;d.Dice=dice;d.Counter=r.Counter;d.OpeningAttempts=attempts;d.RollNumber++;d.Prefix=[]BackgammonMove{};f.Round++;f.Phase="move";f.Turn=seat
+  d.Game++;d.Cube=bgCenteredCube();d.Crawford=bgCrawfordForGame(d.Target,d.Results);d.Position=InitialBackgammonPosition();d.Origin=d.Position;d.Dice=dice;d.Counter=r.Counter;d.OpeningAttempts=attempts;d.RollNumber++;d.Prefix=[]BackgammonMove{};f.Round=d.RollNumber;f.Phase="move";f.Turn=seat
   return bgDiceEncode(f,d)
  }
  if a.Type=="roll"{
@@ -111,8 +117,7 @@ func (backgammonDiceRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *Rule
  d.Position=g.Position
  if !g.Complete{return bgDiceEncode(f,d)}
  if winner:=d.Position.Winner();winner>=0{
-  result,e:=BackgammonScoreGame(d.Position,1);if e!=nil{return f,e};d.Results=append(d.Results,result);f.Scores=append([]int64(nil),f.Scores...);f.Scores[winner]+=int64(result.Points)
-  if d.Target==0||f.Scores[winner]>=int64(d.Target){f.Terminal=true;f.Turn=-1;f.Phase="finished";f.Winner=&winner}else{f.Phase="next_game"}
+  result,e:=BackgammonScoreGame(d.Position,d.Cube.Value);if e!=nil{return f,e};bgAwardGame(&f,&d,result)
  }else{
   f.Turn=1-seat;f.Round++;f.Phase="roll";d.Origin=d.Position;d.Prefix=[]BackgammonMove{};d.Dice=[2]int{}
  }
@@ -121,15 +126,17 @@ func (backgammonDiceRules) Step(f RuleFrame,seat int,raw json.RawMessage,b *Rule
 func (backgammonDiceRules) Validate(f RuleFrame)error{
  d,e:=bgDiceDecode(f);if e!=nil{return e}
  if f.SeatCount!=2||len(f.Scores)!=2||f.Round<1||d.Position.Validate()!=nil||d.Origin.Validate()!=nil||d.Prefix==nil||len(d.Prefix)>4||d.OpeningAttempts<1||d.OpeningAttempts>128||d.RollNumber<1||d.RollNumber>f.Round||d.Counter<uint64(2*(d.OpeningAttempts+d.RollNumber-1)){return ErrInvalid}
+ if e:=bgValidateCube(f,d);e!=nil{return e}
  if e:=bgValidateMatch(f,d);e!=nil{return e}
  if f.Terminal||f.Phase=="next_game"{
+  if d.Results[len(d.Results)-1].Kind=="drop"{if d.Position.Winner()!=-1||d.RollNumber!=f.Round-1||d.Dice!=[2]int{}||len(d.Prefix)!=0||d.Origin!=d.Position{return ErrInvalid};return nil}
   w:=d.Position.Winner();if w<0||d.RollNumber!=f.Round{return ErrInvalid}
   g,e:=AdvanceBackgammonTurn(d.Origin,w,d.Dice,d.Prefix);if e!=nil||!g.Complete||g.Position!=d.Position{return ErrInvalid}
   return nil
  }
  if f.Turn<0||f.Turn>1||f.Winner!=nil||d.Position.Winner()!=-1{return ErrInvalid}
  switch f.Phase{
- case "roll":
+ case "roll","cube_response":
   if d.RollNumber!=f.Round-1||d.Dice!=[2]int{}||len(d.Prefix)!=0||d.Origin!=d.Position{return ErrInvalid}
  case "move":
   if d.RollNumber!=f.Round{return ErrInvalid}
@@ -154,6 +161,8 @@ func (backgammonDiceRules) View(f RuleFrame,seat int)(json.RawMessage,error){
  Target int `json:"target"`
  Scores []int64 `json:"scores"`
  Results []BackgammonGameResult `json:"results"`
- }{d.Position,d.Dice,d.RollNumber,d.OpeningAttempts,f.Phase,f.Turn,d.Game,d.Target,f.Scores,d.Results})
+ Cube BackgammonCube `json:"cube"`
+ Crawford bool `json:"crawford"`
+ }{d.Position,d.Dice,d.RollNumber,d.OpeningAttempts,f.Phase,f.Turn,d.Game,d.Target,f.Scores,d.Results,d.Cube,d.Crawford})
 }
 var _ RuleModule=backgammonDiceRules{}

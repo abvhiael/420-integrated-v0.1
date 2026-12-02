@@ -64,5 +64,22 @@
     "profile": "pinned revision; high or critical; VRF only; no fallback or retry",
     "outage": "no challenge; existing deadline refund",
     "deployment": "governance deployment and canonical router binding required before verifier activation"
+  },
+  "privateWitness": {
+    "status": "PRE_ACTIVATION_CIRCUIT_CANDIDATE",
+    "specification": "420/STORAGE/ZK_FULL_SHARD_MIMC_BN254/V1",
+    "encodedShardBytes": 3968,
+    "maxPlaintextShardBytes": 3936,
+    "hash": "BN254 MiMC; 128 big-endian 31-byte limbs",
+    "publicInputs": [
+      "root",
+      "scopeHi",
+      "scopeLo",
+      "challengeHi",
+      "challengeLo",
+      "response"
+    ],
+    "proof": "Groth16 full private shard witness",
+    "activation": false
   }
 }

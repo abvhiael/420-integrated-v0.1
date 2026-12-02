@@ -9,7 +9,7 @@ import (
 // existing RulesAdapter. RuleRandom is deterministic for durable replay,
 // domain separated and uses rejection sampling for unbiased dice.
 const backgammonDiceDomain = "backgammon-dice-v1"
-const backgammonDiceSpec = "standard-backgammon;two-seats;opening-high-die-first-ties-repeat;server-seeded-dice;roll-phase;full-roll-prefix;append-only-replay;single-and-point-matches;gammon-scoring;owned-cube;crawford;drop-scoring-v3"
+const backgammonDiceSpec = "standard-backgammon;two-seats;opening-high-die-first-ties-repeat;server-seeded-dice;roll-phase;full-roll-prefix;append-only-replay;single-and-point-matches;gammon-scoring;owned-cube;crawford;drop-scoring;strict-snapshot-v4"
 type backgammonDiceRules struct{}
 type backgammonDiceState struct {
  Position BackgammonPosition `json:"position"`
@@ -30,13 +30,20 @@ type backgammonDiceAction struct {
  Move *BackgammonMove `json:"move,omitempty"`
 }
 func NewBackgammonRulesAdapter()(*RulesAdapter,error){return NewRulesAdapter(backgammonDiceRules{})}
-func (backgammonDiceRules) Definition()RuleDefinition{return RuleDefinition{GameID:BackgammonGameID,Version:"v3",Specification:backgammonDiceSpec}}
+func (backgammonDiceRules) Definition()RuleDefinition{return RuleDefinition{GameID:BackgammonGameID,Version:"v4",Specification:backgammonDiceSpec}}
 func (backgammonDiceRules) MaxReplayActions()int{return 8192}
 func bgDiceDecode(f RuleFrame)(backgammonDiceState,error){
  var d backgammonDiceState
  if !strictRuleJSON(f.Data,&d){return d,ErrInvalid}
+ var fields map[string]json.RawMessage
+ if json.Unmarshal(f.Data,&fields)!=nil||len(fields)!=12{return d,ErrInvalid}
+ for _,k:=range []string{"position","origin","dice","counter","openingAttempts","rollNumber","game","target","results","cube","crawford","prefix"}{if v,ok:=fields[k];!ok||string(v)=="null"{return d,ErrInvalid}}
+ for _,k:=range []string{"position","origin"}{var p map[string]json.RawMessage;if json.Unmarshal(fields[k],&p)!=nil||len(p)!=3{return d,ErrInvalid};for key,size:=range map[string]int{"points":24,"bar":2,"off":2}{if !bgExactArray(p[key],size){return d,ErrInvalid}}}
+ if !bgExactArray(fields["dice"],2){return d,ErrInvalid}
+ var cube map[string]json.RawMessage;if json.Unmarshal(fields["cube"],&cube)!=nil||len(cube)!=3{return d,ErrInvalid};for _,k:=range []string{"value","owner","offer"}{if v,ok:=cube[k];!ok||string(v)=="null"{return d,ErrInvalid}}
  return d,nil
 }
+func bgExactArray(raw json.RawMessage,size int)bool{var a []json.RawMessage;if json.Unmarshal(raw,&a)!=nil||len(a)!=size{return false};for _,v:=range a{if string(v)=="null"{return false}};return true}
 func bgDiceEncode(f RuleFrame,d backgammonDiceState)(RuleFrame,error){
  var e error;f.Data,e=json.Marshal(d);return f,e
 }

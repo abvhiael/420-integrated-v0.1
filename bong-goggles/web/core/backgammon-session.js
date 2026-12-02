@@ -20,7 +20,7 @@ export class BackgammonController{
  const g=++this.generation;this.busy=true;
  try{const actor=await this.principal();if(g!==this.generation)return;
  if(this.actor!==actor||this.state.session&&this.state.session.id!==id){this.pending=null;this.actor=actor;this.emit({status:'loading',session:null,actions:[],players:[]});}
- if(this.pending){await this.submit(g);if(g!==this.generation)return;if(this.pending)throw Error('Awaiting acknowledgement');}
+ if(this.pending){if(this.pending.id!==id||this.pending.actor!==actor)throw Error('Pending command scope mismatch');await this.submit(g);if(g!==this.generation)return;if(this.pending)throw Error('Awaiting acknowledgement');}
  const path='/v1/classic-sessions/'+id,s=normalizeBackgammonSession(access(await this.client.request(path)),id);
  if(!s)throw Error('Invalid session');
  const old=this.state.session;if(old&&(s.sequence<old.sequence||s.seat!==old.seat||s.sequence===old.sequence&&JSON.stringify(s.view)!==JSON.stringify(old.view)))throw Error('Stale session');
@@ -28,14 +28,18 @@ export class BackgammonController{
  if(!safe(ar)||!safe(pr)||ar.data.sequence!==s.sequence||pr.data.sequence!==s.sequence)throw Error('Revision changed');
  const actions=validateBackgammonBoard(s.view,ar.data.actions,s.seat,s.sequence).legal;
  const players=pr.data.players;if(!Array.isArray(players)||players.length!==2||players.some((p,i)=>p.seat!==i||typeof p.name!=='string'||!p.name.trim()||!['human','bot'].includes(p.kind))||players[s.seat].kind!=='human')throw Error('Invalid roster');
- const roster=players.map(p=>({...p,kind:p.kind==='bot'?'computer':'human'}));
+ const roster=players.map(p=>({...p,kind:p.kind==='bot'?'computer':'human',connection:'unknown'}));
+ const beat=access(await this.client.request('/v1/classic-rooms/'+s.roomId+'/presence',{method:'POST',body:{}}));
+ const presence=beat.data?.presence,humans=players.filter(p=>p.kind==='human').map(p=>p.seat);
+ if(!safe(beat)||beat.data.playable!==false||presence?.roomId!==s.roomId||presence.leaseSeconds!==20||!Array.isArray(presence.seats)||presence.seats.length!==humans.length||!presence.seats.every((p,i)=>p.seat===humans[i]&&typeof p.online==='boolean'))throw Error('Invalid presence');
+ for(const p of presence.seats)roster[p.seat].connection=p.online?'connected':'disconnected';
  if(await this.principal()!==actor)throw Object.assign(Error('Identity changed'),{status:403});
  if(g!==this.generation)return;this.emit({status:'ready',session:s,actions,players:roster});
  }catch(e){if(g===this.generation)this.fail(e);}finally{if(g===this.generation)this.busy=false;}
  }
  async act(action,sequence){const s=this.state.session;if(this.busy||this.pending||this.state.status!=='ready'||!s||sequence!==s.sequence||!this.state.actions.some(a=>JSON.stringify(a)===JSON.stringify(action)))throw Error('Action unavailable');
  const g=++this.generation;this.busy=true;this.pending={id:s.id,seat:s.seat,actor:this.actor,body:{requestId:globalThis.crypto.randomUUID(),expectedSequence:s.sequence+1,action:'move',move:action}};this.emit({status:'submitting',actions:[]});
- try{if(await this.principal()!==this.actor)throw Object.assign(Error('Identity changed'),{status:403});await this.submit(g);}catch(e){if(g===this.generation)this.fail(e);}finally{if(g===this.generation){this.busy=false;await this.refresh(s.id);}}
+ try{if(await this.principal()!==this.actor||g!==this.generation)throw Object.assign(Error('Identity changed'),{status:403});await this.submit(g);}catch(e){if(g===this.generation)this.fail(e);}finally{if(g===this.generation){this.busy=false;await this.refresh(s.id);}}
  if(this.pending||this.state.status!=='ready'||this.state.session?.sequence<=sequence)throw Error('Action not confirmed');
  }
 }

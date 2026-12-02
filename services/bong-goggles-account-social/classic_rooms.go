@@ -155,7 +155,7 @@ func (c *ClassicRooms) CreateWithFormat(ctx context.Context,viewer,game,visibili
   if count==4{
    if format!=""&&format!="partnerships"&&format!="individual"{return empty,ErrInvalid}
   }else if format!=""&&format!="individual"{return empty,ErrInvalid}
- }else if game=="scrabble"{if format==""{format="17:classic-salad:live"};if _,_,e:=saladVariant(format,count);e!=nil{return empty,e}}else if format!=""{return empty,ErrInvalid}
+ }else if game==BackgammonGameID{if _,e:=bgMatchTarget(format);e!=nil{return empty,e}}else if game=="scrabble"{if format==""{format="17:classic-salad:live"};if _,_,e:=saladVariant(format,count);e!=nil{return empty,e}}else if format!=""{return empty,ErrInvalid}
  if !uuid.MatchString(viewer)||!classicSeatsValid(game,count)||(visibility!="private"&&visibility!="public"){return empty,ErrInvalid}
  id,e:=newID();if e!=nil{return empty,e}
  tx,e:=c.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()
@@ -167,7 +167,7 @@ func (c *ClassicRooms) CreateWithFormat(ctx context.Context,viewer,game,visibili
  var countActive int
  e=tx.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_rooms WHERE host=$1 AND status IN ('open','ready','in_game')",viewer).Scan(&countActive)
  if e!=nil{return empty,e};if countActive>=10{return empty,ErrConflict}
- _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms (id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,$4,$5,$6)",id,viewer,game,visibility,count,func()string{if game=="scrabble"{return format};return ""}())
+ _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms (id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,$4,$5,$6)",id,viewer,game,visibility,count,func()string{if game=="scrabble"||game==BackgammonGameID{return format};return ""}())
  if e!=nil{return empty,e}
  for seat:=0;seat<count;seat++{
   controller:="empty";var occupant any
@@ -229,7 +229,7 @@ func (c *ClassicRooms) Get(ctx context.Context,viewer,id string)(ClassicRoomView
  room,e:=scanClassicRoom(c.Store.DB.QueryRowContext(ctx,"SELECT "+classicRoomColumns+" FROM bg_account_social.classic_rooms WHERE id=$1",id))
  if errors.Is(e,sql.ErrNoRows){return out,ErrNotFound};if e!=nil{return out,e}
  allowed,e:=c.visible(ctx,viewer,room);if e!=nil{return out,e};if !allowed{return out,ErrNotFound}
- out.ClassicRoom=room;if room.GameID=="scrabble"{out.VariantID=room.Format};out.Seats=[]ClassicSeat{};out.Invites=[]ClassicInvite{}
+ out.ClassicRoom=room;if room.GameID=="scrabble"||room.GameID==BackgammonGameID{out.VariantID=room.Format};out.Seats=[]ClassicSeat{};out.Invites=[]ClassicInvite{}
  rows,e:=c.Store.DB.QueryContext(ctx,"SELECT seat_index,controller,subject,difficulty,team FROM bg_account_social.classic_room_seats WHERE room_id=$1 ORDER BY seat_index",id)
  if e!=nil{return ClassicRoomView{},e}
  for rows.Next(){

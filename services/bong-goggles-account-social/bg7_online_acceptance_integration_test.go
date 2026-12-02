@@ -5,6 +5,8 @@ package social
 import (
  "bytes"
  "context"
+ "crypto/hmac"
+ "crypto/sha256"
  "encoding/json"
  "io"
  "net"
@@ -82,6 +84,16 @@ func TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery(t *testing.T)
   seq:=match.Sequence;seat:=f.Turn
   data:=body(map[string]any{"action":"move","requestId":bc06ActionID(t),"expectedSequence":seq+1,"move":move})
   status,response,e:=call("POST",endpoint+"/action",data,cookies[seat])
+  // Exercise the real rate limit, then advance only the isolated fixture's
+  // authenticated principal window instead of waiting a minute per 60 moves.
+  // Production admission and request-ID idempotency remain unchanged.
+  if e==nil&&status==429{
+   principal:=[]string{memberA,memberB}[seat]
+   mac:=hmac.New(sha256.New,h.SignOn.key[:]);_,_=mac.Write([]byte(principal))
+   result,err:=store.DB.ExecContext(ctx,"UPDATE bg_account_social.rate_buckets SET started_at=clock_timestamp()-interval '61 seconds' WHERE principal_digest=$1 AND action='social-write'",mac.Sum(nil))
+   if err!=nil{t.Fatal(err)};n,err:=result.RowsAffected();if err!=nil||n!=1{t.Fatal("fixture rate window",n,err)}
+   status,response,e=call("POST",endpoint+"/action",data,cookies[seat])
+  }
   if e!=nil||status!=200{t.Fatalf("move %d %s %v",status,response,e)}
   counts[seat]++
   match=read(host);other:=read(peer)

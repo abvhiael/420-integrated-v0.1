@@ -123,7 +123,7 @@ def main():
         historical.run(["git","worktree","add","--detach",str(work),previous.BASE])
         try:
             before=compile_at(work,temp/"before-stage",paths,out/"before")
-            after=compile_at(ROOT,temp/"after-stage",{**paths, "ResourcePaymentSettlement420":Path("src/resource/ResourcePaymentSettlement420.sol")},out/"after")
+            after=compile_at(ROOT,temp/"after-stage",{**paths, "ResourcePaymentSettlement420":Path("src/resource/ResourcePaymentSettlement420.sol"), "StorageFullCiphertextVerifier420":Path("src/resource/StorageFullCiphertextVerifier420.sol")},out/"after")
         finally:
             historical.run(["git","worktree","remove","--force",str(work)])
     rows=[]
@@ -162,6 +162,10 @@ def main():
     assert [p["type"] for p in payment["constructor"]["inputs"]]==["address","address","uint64"]
     assert {"reserve(bytes32)","reserveFor(bytes32,address)","discharge(bytes32)","releaseCollateral(bytes32)","dischargeEvidence(bytes32)","isFunded(bytes32)"}.issubset(payment["functionSelectors"])
     rows.append({"contract":"ResourcePaymentSettlement420","newContract":True,"constructorAfter":payment["constructor"],"functionSelectors":payment["functionSelectors"],"storageLayout":payment["normalizedStorageLayout"],"creationAfter":payment["creationBytecode"],"runtimeAfter":payment["runtimeBytecodeTemplate"]})
+    verifier=after["StorageFullCiphertextVerifier420"]
+    assert not verifier["constructor"]["inputs"] and not verifier["normalizedStorageLayout"]
+    assert {"SPEC()","MAX_BYTES()","verify(bytes32,uint128,bytes)","verifyStorageProof(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint64,bytes)"}.issubset(verifier["functionSelectors"])
+    rows.append({"contract":"StorageFullCiphertextVerifier420","newContract":True,"functionSelectors":verifier["functionSelectors"],"runtimeAfter":verifier["runtimeBytecodeTemplate"],"creationAfter":verifier["creationBytecode"]})
     # Compare the retained historical after-artifacts with the successor baseline
     # semantically, not by compiler AST IDs or compilation-unit metadata.
     history=[]

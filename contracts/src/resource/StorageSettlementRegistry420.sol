@@ -10,6 +10,7 @@ import "./ResourceNodeRegistry420.sol";
 import "./ResourceProviderRegistry420.sol";
 import "./StorageAgreementRegistry420.sol";
 import "./StorageProofRegistry420.sol";
+import "./StorageFullCiphertextVerifier420.sol";
 import "./StorageProofSchemeRegistry420.sol";
 
 interface IStorageSettlementVault420 {
@@ -47,6 +48,7 @@ contract StorageSettlementRegistry420 is I420System {
 
     StorageAgreementRegistry420 public immutable agreements;
     StorageProofRegistry420 public immutable proofs;
+    StorageFullCiphertextVerifier420 public immutable productionVerifier;
 
     mapping(bytes32 => Settlement) private _settlements;
     mapping(bytes32 => mapping(uint32 => WindowState)) public windowState;
@@ -86,6 +88,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (agreements_ == address(0) || proofs_ == address(0)) revert ZeroAddress();
         agreements = StorageAgreementRegistry420(agreements_);
         proofs = StorageProofRegistry420(proofs_);
+        productionVerifier = new StorageFullCiphertextVerifier420();
     }
 
     function systemName() external pure returns (string memory) { return "StorageSettlementRegistry420"; }
@@ -129,6 +132,7 @@ contract StorageSettlementRegistry420 is I420System {
         ResourceProviderRegistry420.Provider memory provider = agreements.providers().getProvider(node.providerId);
         if (provider.operatorAccount == address(0) || offer.unitPrice420 == 0) revert InvalidSettlement();
 
+        if (!proofs.isProductionAgreement(address(agreements), agreementId)) revert InvalidProof();
         uint256 duration = uint256(agreement.endTime) - uint256(agreement.startTime);
         uint256 windows = (duration + agreement.proofInterval - 1) / agreement.proofInterval;
         if (windows == 0 || windows > MAX_SETTLEMENT_WINDOWS || agreement.sizeBytes > offer.maxUnits) revert InvalidSettlement();
@@ -169,6 +173,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (count == 0 || fromWindow != settlement.reservedWindows || uint256(fromWindow) + count > settlement.windowCount) revert InvalidWindow();
 
         if (msg.sender != settlement.consumer) revert Unauthorized();
+        if (!proofs.isProductionAgreement(address(agreements), settlement.agreementId)) revert InvalidProof();
         AssetVault420 vault = _checkedVault(settlementId, settlement);
         uint256 amount;
         for (uint32 i = fromWindow; i < fromWindow + count; ++i) amount += windowAmount(settlementId, i);
@@ -218,12 +223,7 @@ contract StorageSettlementRegistry420 is I420System {
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
         (uint64 epoch,) = windowTiming(settlementId, windowIndex);
-        StorageProofRegistry420.ProofReceipt memory receipt = proofs.getProof(proofId);
-        StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
-        if (
-            receipt.commitmentId != agreement.commitmentId || receipt.challengeEpoch != epoch
-                || receipt.challengeId != canonicalChallengeId(settlement.agreementId, windowIndex, epoch)
-        ) revert InvalidProof();
+        if (!proofs.matchesProductionReceipt(proofId, settlement.agreementId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch), epoch)) revert InvalidProof();
 
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         windowState[settlementId][windowIndex] = WindowState.PAID;
@@ -245,7 +245,7 @@ contract StorageSettlementRegistry420 is I420System {
         (uint64 epoch, uint64 deadline) = windowTiming(settlementId, windowIndex);
         if (block.timestamp <= deadline) revert ProofDeadlineOpen();
         StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
-        if (proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
+        if (proofs.isProductionAgreement(address(agreements), settlement.agreementId) && proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         windowState[settlementId][windowIndex] = WindowState.REFUNDED;
         settlement.refunded420 += amount420;

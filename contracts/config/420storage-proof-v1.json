@@ -7,7 +7,11 @@
     "proofComputation": "off-chain or specialized verifier",
     "onChainRole": "commitments, verifier policy, challenge replay protection, proof receipts and eligibility state",
     "payloadStorage": "off-chain encrypted data only",
-    "proofClasses": ["REPLICA_COMMITMENT","AVAILABILITY_WINDOW","AUDIT_RESPONSE"]
+    "proofClasses": [
+      "REPLICA_COMMITMENT",
+      "AVAILABILITY_WINDOW",
+      "AUDIT_RESPONSE"
+    ]
   },
   "contracts": [
     "StorageProofIds420.sol",
@@ -41,5 +45,15 @@
     "random challenge scheduling through 420 Random",
     "retrieval proofs and bandwidth accounting",
     "proof aggregation and succinct verifier adapters"
-  ]
+  ],
+  "productionEligibility": {
+    "status": "DISABLED_PENDING_PRIVATE_WITNESS_VERIFIER",
+    "disabledSpecifications": [
+      "420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1"
+    ],
+    "newFunding": false,
+    "providerPayment": false,
+    "historicalReceipts": "readable; not economically eligible",
+    "refunds": "preserved"
+  }
 }

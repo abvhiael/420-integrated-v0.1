@@ -39,13 +39,14 @@ func bgValidateMatch(f RuleFrame,d backgammonDiceState)error{
  if len(d.Results)!=expected||target==0&&d.Game!=1{return ErrInvalid}
  sums:=[2]int64{}
  for i,r:=range d.Results{
-  if r.Winner<0||r.Winner>1||r.Cube!=1||r.Base<1||r.Base>3||r.Points!=r.Base||r.Kind!=[]string{"normal","gammon","backgammon"}[r.Base-1]{return ErrInvalid}
+  if r.Winner<0||r.Winner>1||!bgCubeValue(r.Cube)||r.Base<1||r.Base>3||r.Points!=r.Base*r.Cube||(r.Kind!="drop"&&r.Kind!=[]string{"normal","gammon","backgammon"}[r.Base-1])||(r.Kind=="drop"&&r.Base!=1){return ErrInvalid}
+  if bgCrawfordForGame(target,d.Results[:i])&&(r.Cube!=1||r.Kind=="drop"){return ErrInvalid}
   sums[r.Winner]+=int64(r.Points)
   if i<len(d.Results)-1&&(target==0||sums[r.Winner]>=int64(target)){return ErrInvalid}
  }
  if f.Scores[0]!=sums[0]||f.Scores[1]!=sums[1]{return ErrInvalid}
  if done{
-  r,e:=BackgammonScoreGame(d.Position,1);if e!=nil||r!=d.Results[len(d.Results)-1]{return ErrInvalid}
+  r:=d.Results[len(d.Results)-1];if r.Cube!=d.Cube.Value{return ErrInvalid};if r.Kind!="drop"{actual,e:=BackgammonScoreGame(d.Position,d.Cube.Value);if e!=nil||actual!=r{return ErrInvalid}}
   terminal:=target==0||sums[r.Winner]>=int64(target)
   if terminal!=f.Terminal{return ErrInvalid}
   if terminal{if f.Phase!="finished"||f.Turn!=-1||f.Winner==nil||*f.Winner!=r.Winner{return ErrInvalid}}else if f.Turn!=r.Winner||f.Winner!=nil{return ErrInvalid}

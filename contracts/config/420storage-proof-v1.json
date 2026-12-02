@@ -55,5 +55,14 @@
     "providerPayment": false,
     "historicalReceipts": "readable; not economically eligible",
     "refunds": "preserved"
+  },
+  "challengeScheduling": {
+    "status": "PRE_ACTIVATION",
+    "contract": "StorageProofChallengeRegistry420",
+    "domain": "420.RANDOM.DOMAIN.STORAGE.V1",
+    "request": "one per funded reserved canonical window; at epoch; entropy deadline halfway through proof grace period",
+    "profile": "pinned revision; high or critical; VRF only; no fallback or retry",
+    "outage": "no challenge; existing deadline refund",
+    "deployment": "governance deployment and canonical router binding required before verifier activation"
   }
 }

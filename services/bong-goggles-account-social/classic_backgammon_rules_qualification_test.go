@@ -27,7 +27,7 @@ func TestBackgammonQualificationOpeningAllOrderedRolls(t *testing.T){
    n:=p;used:=[7]int{}
    for _,m:=range moves{
     if m.Die!=x&&m.Die!=y{t.Fatal("foreign die")};used[m.Die]++
-    if m.From<0||m.From>23||m.To<0||m.To>23||n.Points[m.From]*bgSign(seat)<=0||n.Points[m.To]*bgSign(seat)<-1||bgRelative(seat,m.From)-bgRelative(seat,m.To)!=m.Die{t.Fatal("illegal opening move",m)}
+    if m.From<0||m.From>23||m.To<0||m.To>23||n.Points[m.From]*bgSign(seat)<=0||n.Points[m.To]*bgSign(seat) < -1||bgRelative(seat,m.From)-bgRelative(seat,m.To)!=m.Die{t.Fatal("illegal opening move",m)}
     n=n.bgApply(seat,m);bgQualificationConservation(t,n)
    }
    if x==y&&used[x]!=4||x!=y&&(used[x]!=1||used[y]!=1){t.Fatal("dice consumption",used)}

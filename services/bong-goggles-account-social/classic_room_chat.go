@@ -9,6 +9,17 @@ import (
 
 const classicChatPage=50
 
+// Require immutable message storage under the serving role, not an operator.
+func (s *Store) ReadyClassicRoomChat(ctx context.Context)error{
+ var allowed bool
+ e:=s.DB.QueryRowContext(ctx,`SELECT COALESCE(has_table_privilege(current_user,to_regclass('bg_account_social.classic_room_messages'),'SELECT'),false)
+ AND COALESCE(has_table_privilege(current_user,to_regclass('bg_account_social.classic_room_messages'),'INSERT'),false)
+ AND NOT COALESCE(has_any_column_privilege(current_user,to_regclass('bg_account_social.classic_room_messages'),'UPDATE'),false)
+ AND NOT COALESCE(has_table_privilege(current_user,to_regclass('bg_account_social.classic_room_messages'),'DELETE'),false)
+ AND NOT COALESCE(has_table_privilege(current_user,to_regclass('bg_account_social.classic_room_messages'),'TRUNCATE'),false)`).Scan(&allowed)
+ if e!=nil{return e};if !allowed{return ErrUnavailable};return nil
+}
+
 type ClassicRoomMessage struct {
  Sequence int64 `json:"sequence"`
  Sender string `json:"sender"`

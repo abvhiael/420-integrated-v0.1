@@ -171,6 +171,10 @@ func main(){
  }
  // Chess remains disabled by default and requires the existing restricted dependencies.
  if err:=configureCheckersMultiplayer(os.Getenv("SOCIAL420_CHECKERS_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
+ if os.Getenv("SOCIAL420_BACKGAMMON_MODE")=="restricted-acceptance"{
+  ctx,done:=context.WithTimeout(context.Background(),8*time.Second)
+  if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("BG-7.1 room chat schema or restricted grants unavailable")};done()
+ }
  if err:=configureBackgammonMultiplayer(os.Getenv("SOCIAL420_BACKGAMMON_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,
   os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",

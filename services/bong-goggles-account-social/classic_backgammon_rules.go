@@ -19,6 +19,7 @@ func InitialBackgammonPosition() BackgammonPosition {
 }
 
 func (p BackgammonPosition) Validate() error {
+ if p.Off[0]==15&&p.Off[1]==15{return ErrInvalid}
  totals:=[2]int{}
  for _,n:=range p.Points {
   if n < -15 || n > 15 {return ErrInvalid}

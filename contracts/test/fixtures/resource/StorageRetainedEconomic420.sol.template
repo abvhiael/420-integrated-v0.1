@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: GPL-3.0
+pragma solidity ^0.8.24;
+import "./StorageSettlementRegistry420.t.sol";
+import "../src/StorageShardVerifier.sol";
+interface VmEconomic420 {
+ function envBytes32(string calldata) external view returns(bytes32);
+ function envString(string calldata) external view returns(string memory);
+ function toString(bytes32) external pure returns(string memory);
+ function toString(address) external pure returns(string memory);
+ function toString(uint256) external pure returns(string memory);
+ function ffi(string[] calldata) external returns(bytes memory);
+}
+contract StorageRetainedEconomic420Test is StorageSettlementRegistry420Test {
+ VmEconomic420 constant econ=VmEconomic420(address(uint160(uint256(keccak256("hevm cheat code")))));
+ function fixtureRoot() internal view override returns(bytes32){return econ.envBytes32("STORAGE_ECON_ROOT");}
+ function fixtureSize() internal pure override returns(uint128){return 3968;}
+ function _generate(StorageProofChallengeRegistry420 scheduler,bytes32 agreement,bytes32 commitment,bytes32 challenge,uint64 epoch,uint64 deadline) private returns(bytes memory){
+  string[] memory cmd=new string[](12);
+  cmd[0]="bash";cmd[1]=econ.envString("STORAGE_ECON_HELPER");
+  cmd[2]=econ.toString(bytes32(block.chainid));cmd[3]=econ.toString(address(scheduler));cmd[4]=econ.toString(agreement);cmd[5]=econ.toString(env.providerId);cmd[6]=econ.toString(commitment);cmd[7]=econ.toString(env.schemeId);cmd[8]="0";cmd[9]=econ.toString(challenge);cmd[10]=econ.toString(uint256(epoch));cmd[11]=econ.toString(uint256(deadline));
+  return econ.ffi(cmd);
+ }
+ function testA877ActualProofPaymentAndRefund() public {
+  Env storage e=env;
+  StorageShardVerifier core=new StorageShardVerifier();
+  StoragePrivateWitnessVerifier420 adapter=new StoragePrivateWitnessVerifier420(address(core),address(core).codehash,hex"c39d490a6564251cf8fd61227c1202087ce8f50675f6d50cb6c8c5bc896bbf87",hex"c191951af713ce987c25c421d927cfd58561f076fa0529d6ebdb5a632c88c6b8",hex"1c274573c0c0396a41cfc2b22efa101278912f5d9b1d2a39b24ff148b3aabc1c");
+  e.schemeId=keccak256("retained economic private scheme");
+  e.caps.createGrant(keccak256("private scheme grant"),GOVERNOR,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(e.schemeId),0,0,0,0,0);
+  bytes32 provenance=adapter.provenanceId();
+  bytes32 adapterHash=address(adapter).codehash;
+  vm.prank(GOVERNOR);e.schemes.registerPrivateWitnessScheme(e.schemeId,address(adapter),adapterHash,provenance,300);
+  StorageProofSchemeRegistry420 production=new StorageProofSchemeRegistry420(address(e.auth));
+  vm.prank(GOVERNOR);production.registerPrivateWitnessScheme(e.schemeId,address(adapter),adapterHash,provenance,300);
+  require(!production.isProductionScheme(e.schemeId),"production admission opened");
+  (bytes32 agreement,bytes32 commitment,,)=activateAgreement(e);
+  vm.prank(CONSUMER);bytes32 id=e.settlements.openSettlement(agreement,address(e.vault),address(0));
+  uint256 amount=9920;
+  vm.prank(CONSUMER);e.settlements.reserveWindows{value:amount*4}(id,0,4);
+  (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router)=_scheduler(e);
+  e.proofs.bindChallengeScheduler(address(scheduler),address(scheduler).codehash);
+  (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,0);
+  vm.warp(epoch);
+  bytes32 req=scheduler.schedule(agreement,0);
+  router.fulfillRandomness(req,keccak256("economic test entropy"),bytes("economic test entropy"));
+  (bytes32 challenge,,)=scheduler.resolvedChallenge(agreement,0);
+  bytes memory payload=_generate(scheduler,agreement,commitment,challenge,epoch,deadline);
+  require(payload.length==288,"proof encoding");
+  vm.prank(CONSUMER);(bool ok,)=address(e.proofs).call(abi.encodeCall(e.proofs.submitPrivateWindowProof,(agreement,uint32(0),payload)));require(!ok,"unauthorized proof");
+  bytes memory altered=abi.encodePacked(payload);altered[287]=bytes1(uint8(altered[287])^1);
+  vm.prank(PROVIDER);(ok,)=address(e.proofs).call(abi.encodeCall(e.proofs.submitPrivateWindowProof,(agreement,uint32(0),altered)));require(!ok,"corrupted proof accepted");
+  require(e.proofs.privateWindowReceipt(agreement,0)==0 && e.settlements.custodyInvariant(id),"invalid proof mutated custody");
+  vm.prank(PROVIDER);bytes32 receipt=e.proofs.submitPrivateWindowProof(agreement,0,payload);
+  require(e.proofs.receiptProvenance(receipt)!=0,"missing provenance");
+  vm.prank(PROVIDER);(ok,)=address(e.proofs).call(abi.encodeCall(e.proofs.submitPrivateWindowProof,(agreement,uint32(0),payload)));require(!ok,"proof replay");
+  vm.warp(deadline+1);
+  (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(id,uint32(0))));require(!ok,"valid proof refunded");
+  uint256 providerBefore=PROVIDER.balance;uint256 consumerBefore=CONSUMER.balance;
+  e.settlements.settleWindow(id,0,receipt);
+  require(PROVIDER.balance==providerBefore+amount && CONSUMER.balance==consumerBefore,"actual payment");
+  (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.settleWindow,(id,uint32(0),receipt)));require(!ok,"double pay");
+  (uint64 next,uint64 nextDeadline)=e.settlements.windowTiming(id,1);
+  vm.warp(next);req=scheduler.schedule(agreement,1);
+  router.fulfillRandomness(req,keccak256("second entropy"),bytes("second entropy"));
+  vm.prank(PROVIDER);(ok,)=address(e.proofs).call(abi.encodeCall(e.proofs.submitPrivateWindowProof,(agreement,uint32(1),payload)));require(!ok,"cross-window proof");
+  (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.settleWindow,(id,uint32(1),receipt)));require(!ok,"cross-window receipt");
+  vm.warp(nextDeadline+1);
+  for(uint32 i=1;i<4;i++){
+   (,uint64 end)=e.settlements.windowTiming(id,i);vm.warp(end+1);
+   e.settlements.refundMissedWindow(id,i);
+   require(e.settlements.custodyInvariant(id),"conservation");
+  }
+  require(CONSUMER.balance==consumerBefore+amount*3 && PROVIDER.balance==providerBefore+amount,"actual refunds");
+  require(address(e.vault).balance==0 && e.settlements.dischargeEvidence(agreement,id),"terminal discharge");
+  (ok,)=address(e.settlements).call(abi.encodeCall(e.settlements.refundMissedWindow,(id,uint32(1))));require(!ok,"double refund");
+ }
+}

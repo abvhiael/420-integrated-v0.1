@@ -737,6 +737,34 @@
         "governanceEmergency": "No direct governance override",
         "lifecycle": "Active STORE and scheme; live reservation; epoch and deadline; unique canonical challenge; verifier true; nonReentrant",
         "openFinding": "8A.7.1: full-ciphertext economic eligibility disabled; private-witness scheme pending"
+      },
+      {
+        "operation": "bindChallengeScheduler",
+        "principal": "Canonical provider governance timelock",
+        "directOwnership": "Owner execution; governance only",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "One-time agreement registry and scheduler runtime hash binding",
+        "service": "STORE only",
+        "economicLimits": "No direct custody authority",
+        "governanceEmergency": "No replacement or bypass",
+        "lifecycle": "Bound canonical agreement registry; deployed scheduler and expected hash",
+        "openFinding": "none"
+      },
+      {
+        "operation": "submitPrivateWindowProof",
+        "principal": "Committed provider or node operator",
+        "directOwnership": "Owner execution and commitment operator identity",
+        "delegatedAuthority": "None",
+        "component": null,
+        "action": null,
+        "scope": "Canonical agreement, scheduler, commitment, provider, scheme and window",
+        "service": "STORE only",
+        "economicLimits": "One valid private receipt per window; no direct payment authority",
+        "governanceEmergency": "Production scheme eligibility and active verifier required",
+        "lifecycle": "Active agreement, collateral, resolved entropy, proof deadline, exact scoped proof",
+        "openFinding": "Candidate economic qualification pending"
       }
     ],
     "StorageAgreementRegistry420": [

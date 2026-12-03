@@ -11,6 +11,11 @@ import "./IStorageProofVerifier420.sol";
 import "./StorageFullCiphertextVerifier420.sol";
 import "./StorageAgreementRegistry420.sol";
 
+interface IStorageChallengeScheduler420 {
+    function agreements() external view returns(address);
+    function resolvedChallenge(bytes32 agreementId,uint32 index) external view returns(bytes32,bytes32,bytes32);
+}
+
 interface IProductionStorageSettlement420 {
     function proofs() external view returns (address);
     function canonicalChallengeId(bytes32 agreementId,uint32 windowIndex,uint64 epoch) external view returns(bytes32);
@@ -31,6 +36,11 @@ contract StorageProofRegistry420 is I420System {
     mapping(bytes32 => bytes32) public productionProofAgreement;
     StorageAgreementRegistry420 public productionAgreements;
     mapping(bytes32 => bytes32) public receiptProvenance;
+    IStorageChallengeScheduler420 public challengeScheduler;
+    bytes32 public challengeSchedulerCodeHash;
+    mapping(bytes32 => mapping(uint32 => bytes32)) public privateWindowReceipt;
+    bytes32 private constant PRIVATE_SPEC = keccak256("420/STORAGE/ZK_FULL_SHARD_MIMC_BN254/V1");
+    event ChallengeSchedulerBound(address indexed scheduler,bytes32 codeHash);
     event StorageProofProvenanceRecorded(bytes32 indexed proofId,bytes32 indexed provenance);
     bytes32 public constant FULL_CIPHERTEXT_SPEC = keccak256("420/STORAGE/FULL_CIPHERTEXT_KECCAK256/V1");
     error ZeroAddress(); error InvalidProof(); error ProofExists(); error ChallengeReplayed(); error ChallengeOutsideCommitment(); error ProofTooEarly(); error ProofTooLate(); error InactiveStoreNode(); error InactiveProofScheme(); error VerificationFailed(); error Reentrancy();
@@ -51,6 +61,75 @@ contract StorageProofRegistry420 is I420System {
             || a.settlementController().codehash != a.settlementControllerCodeHash()
             || IProductionStorageSettlement420(a.settlementController()).proofs() != address(this)) revert InvalidProof();
         productionAgreements = a;
+    }
+    function bindChallengeScheduler(address scheduler,bytes32 expectedCodeHash) external {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
+        if(msg.sender != commitments.providers().governanceTimelock() || address(productionAgreements)==address(0)
+            || address(challengeScheduler)!=address(0) || scheduler.code.length==0 || scheduler.codehash!=expectedCodeHash
+            || IStorageChallengeScheduler420(scheduler).agreements()!=address(productionAgreements)) revert InvalidProof();
+        challengeScheduler=IStorageChallengeScheduler420(scheduler);
+        challengeSchedulerCodeHash=expectedCodeHash;
+        emit ChallengeSchedulerBound(scheduler,expectedCodeHash);
+    }
+    function submitPrivateWindowProof(bytes32 agreementId,uint32 index,bytes calldata proof) external nonReentrant returns(bytes32 proofId) {
+        ResourceSessionBoundary420.requireOwner(msg.sender);
+        StorageAgreementRegistry420 a=productionAgreements;
+        if(address(a)==address(0)||address(challengeScheduler)==address(0)||address(challengeScheduler).codehash!=challengeSchedulerCodeHash
+            || a.settlementController().codehash!=a.settlementControllerCodeHash() || proof.length!=288 || index>=4096
+            || privateWindowReceipt[agreementId][index]!=0 || a.settlementFinalized(agreementId)) revert InvalidProof();
+        StorageAgreementRegistry420.Agreement memory agreement=a.getAgreement(agreementId);
+        if(agreement.state!=StorageAgreementRegistry420.State.ACTIVE || !schemes.isProductionScheme(agreement.proofSchemeId)
+            || !schemes.isActive(agreement.proofSchemeId)) revert InvalidProof();
+        bytes32 commitmentId=agreement.commitmentId;
+        StorageCommitmentRegistry420.Commitment memory commitment=commitments.getCommitment(commitmentId);
+        if(a.agreementForCommitment(commitmentId)!=agreementId || commitment.proofSchemeId!=agreement.proofSchemeId
+            || commitment.contentRoot!=agreement.contentRoot || commitments.collateralReleased(commitmentId)
+            || commitments.collateralReservation(commitmentId)==0 || !nodes.isActiveFor(commitment.nodeId,ResourceIds420.SERVICE_STORE)) revert InvalidProof();
+        if(msg.sender!=nodes.getNode(commitment.nodeId).operatorAccount && msg.sender!=commitments.providers().getProvider(commitment.providerId).operatorAccount) revert InvalidProof();
+        bytes32 settlementId=a.settlementForAgreement(agreementId);
+        if(settlementId==0) revert InvalidProof();
+        (uint64 epoch,uint64 deadline)=IProductionStorageSettlement420(a.settlementController()).windowTiming(settlementId,index);
+        if(block.timestamp<epoch||block.timestamp>deadline) revert InvalidProof();
+        (bytes32 challenge,,)=challengeScheduler.resolvedChallenge(agreementId,index);
+        if(challenge==0||challengeConsumed[commitmentId][challenge]) revert InvalidProof();
+        StorageProofSchemeRegistry420.Scheme memory scheme=schemes.getScheme(agreement.proofSchemeId);
+        if(scheme.specHash!=PRIVATE_SPEC) revert InvalidProof();
+        bytes32 scope=keccak256(abi.encode("420/STORAGE/PRIVATE_WITNESS_SCOPE/V1",block.chainid,address(challengeScheduler),agreementId,commitment.providerId,commitmentId,agreement.proofSchemeId,index));
+        if(!StoragePrivateWitnessVerifier420(scheme.verifier).verifyScoped(commitment.contentRoot,scope,challenge,proof)) revert VerificationFailed();
+        bytes32 digest=keccak256(proof);
+        proofId=canonicalProofId(commitmentId,challenge,digest);
+        if(_proofs[proofId].exists) revert ProofExists();
+        challengeConsumed[commitmentId][challenge]=true;
+        privateWindowReceipt[agreementId][index]=proofId;
+        productionProofSpec[proofId]=PRIVATE_SPEC;
+        productionProofVerifierHash[proofId]=scheme.verifier.codehash;
+        productionProofAgreement[proofId]=agreementId;
+        bytes32 provenance=keccak256(abi.encode("420/STORAGE/PRIVATE_RECEIPT/V1",block.chainid,address(this),agreementId,index,scope,challenge,schemes.schemeProvenance(agreement.proofSchemeId),digest));
+        receiptProvenance[proofId]=provenance;
+        _proofs[proofId]=ProofReceipt(commitmentId,challenge,digest,epoch,uint64(block.timestamp),true);
+        emit StorageProofProvenanceRecorded(proofId,provenance);
+        emit StorageProofAccepted(proofId,commitmentId,challenge,digest,epoch,uint64(block.timestamp));
+    }
+    function matchesPrivateWindowReceipt(bytes32 proofId,bytes32 agreementId,uint32 index,uint64 epoch) public view returns(bool) {
+        if(proofId==0||privateWindowReceipt[agreementId][index]!=proofId||productionProofSpec[proofId]!=PRIVATE_SPEC) return false;
+        StorageAgreementRegistry420.Agreement memory a=productionAgreements.getAgreement(agreementId);
+        return _proofs[proofId].exists && _proofs[proofId].challengeEpoch==epoch && _proofs[proofId].commitmentId==a.commitmentId
+            && productionProofAgreement[proofId]==agreementId && productionProofVerifierHash[proofId]==schemes.verifierCodeHash(a.proofSchemeId);
+    }
+    function payableWindowReceipt(bytes32 proofId,bytes32 agreementId,uint32 index,uint64 epoch) external view returns(bool) {
+        if (_privateAgreement(agreementId)) return matchesPrivateWindowReceipt(proofId,agreementId,index,epoch);
+        return this.matchesProductionReceipt(proofId,agreementId,_legacyWindowChallenge(agreementId,index,epoch),epoch);
+    }
+    function hasPayableWindowReceipt(bytes32 agreementId,uint32 index,uint64 epoch) external view returns(bool) {
+        if (_privateAgreement(agreementId)) return matchesPrivateWindowReceipt(privateWindowReceipt[agreementId][index],agreementId,index,epoch);
+        return this.isProductionAgreement(address(productionAgreements),agreementId)
+            && challengeConsumed[productionAgreements.getAgreement(agreementId).commitmentId][_legacyWindowChallenge(agreementId,index,epoch)];
+    }
+    function _privateAgreement(bytes32 agreementId) private view returns(bool) {
+        return schemes.getScheme(productionAgreements.getAgreement(agreementId).proofSchemeId).specHash==PRIVATE_SPEC;
+    }
+    function _legacyWindowChallenge(bytes32 agreementId,uint32 index,uint64 epoch) private view returns(bytes32) {
+        return IProductionStorageSettlement420(productionAgreements.settlementController()).canonicalChallengeId(agreementId,index,epoch);
     }
     function _productionChallenge(bytes32 commitmentId, bytes32 challengeId, uint64 epoch) private view returns(bytes32 agreementId) {
         StorageAgreementRegistry420 a = productionAgreements;

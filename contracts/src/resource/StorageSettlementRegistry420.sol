@@ -223,7 +223,7 @@ contract StorageSettlementRegistry420 is I420System {
         Settlement storage settlement = _get(settlementId);
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
         (uint64 epoch,) = windowTiming(settlementId, windowIndex);
-        if (!proofs.matchesProductionReceipt(proofId, settlement.agreementId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch), epoch)) revert InvalidProof();
+        if (!proofs.payableWindowReceipt(proofId,settlement.agreementId,windowIndex,epoch)) revert InvalidProof();
 
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         windowState[settlementId][windowIndex] = WindowState.PAID;
@@ -244,8 +244,7 @@ contract StorageSettlementRegistry420 is I420System {
         if (settlement.state != State.FUNDED || windowState[settlementId][windowIndex] != WindowState.RESERVED) revert InvalidState();
         (uint64 epoch, uint64 deadline) = windowTiming(settlementId, windowIndex);
         if (block.timestamp <= deadline) revert ProofDeadlineOpen();
-        StorageAgreementRegistry420.Agreement memory agreement = agreements.getAgreement(settlement.agreementId);
-        if (proofs.isProductionAgreement(address(agreements), settlement.agreementId) && proofs.hasVerifiedChallenge(agreement.commitmentId, canonicalChallengeId(settlement.agreementId, windowIndex, epoch))) revert InvalidProof();
+        if (proofs.hasPayableWindowReceipt(settlement.agreementId,windowIndex,epoch)) revert InvalidProof();
         uint256 amount420 = windowAmount(settlementId, windowIndex);
         windowState[settlementId][windowIndex] = WindowState.REFUNDED;
         settlement.refunded420 += amount420;

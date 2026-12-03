@@ -3,6 +3,8 @@ package storage
 import (
 	"context"
 	"crypto/subtle"
+	"crypto/tls"
+	"math"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,11 +21,13 @@ var ErrCacheTransport = errors.New("cache transport failure")
 type HTTPCacheOrigin struct {
 	BaseURL string
 	Client  *http.Client
+	Token string
 }
 
 func (o HTTPCacheOrigin) FetchCacheObject(ctx context.Context, key CacheKey) ([]byte, error) {
 	base := strings.TrimRight(strings.TrimSpace(o.BaseURL), "/")
-	if base == "" { return nil, ErrCacheTransport }
+	if err := ValidateResourceHTTPOrigin(base, o.Token); err != nil { return nil, err }
+	if _, err := CanonicalCacheKey(key); err != nil || key.SizeBytes >= math.MaxInt64 { return nil, ErrCacheTransport }
 	q := url.Values{}
 	q.Set("object_id", key.ObjectID)
 	q.Set("manifest_id", key.ManifestID)
@@ -34,13 +38,15 @@ func (o HTTPCacheOrigin) FetchCacheObject(ctx context.Context, key CacheKey) ([]
 	if err != nil { return nil, err }
 	client := o.Client
 	if client == nil { client = &http.Client{Timeout: 30 * time.Second} }
+	if o.Token != "" { req.Header.Set("Authorization", "Bearer "+o.Token) }
+	client = resourceNoRedirectClient(client)
 	resp, err := client.Do(req)
 	if err != nil { return nil, err }
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK { return nil, fmt.Errorf("%w: origin status %d", ErrCacheTransport, resp.StatusCode) }
 	payload, err := io.ReadAll(io.LimitReader(resp.Body, int64(key.SizeBytes)+1))
 	if err != nil { return nil, err }
-	if uint64(len(payload)) != key.SizeBytes { return nil, ErrCacheIntegrity }
+	if err := verifyCachePayload(key, payload); err != nil { return nil, err }
 	return payload, nil
 }
 
@@ -54,6 +60,7 @@ type CacheHTTPHandler struct {
 }
 
 func (h CacheHTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
 	if !h.authorized(r) {
 		w.Header().Set("WWW-Authenticate", `Bearer realm="420cache"`)
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
@@ -69,8 +76,11 @@ func (h CacheHTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 func (h CacheHTTPHandler) authorized(r *http.Request) bool {
 	token := strings.TrimSpace(h.AuthToken)
-	if token == "" { return true }
-	got := strings.TrimSpace(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+	if token == "" { return false }
+	values := r.Header.Values("Authorization")
+	if len(values) != 1 { return false }
+	scheme, got, ok := strings.Cut(values[0], " ")
+	if !ok || !strings.EqualFold(scheme, "Bearer") || !validResourceBearer(got) { return false }
 	if len(got) != len(token) { return false }
 	return subtle.ConstantTimeCompare([]byte(got), []byte(token)) == 1
 }
@@ -171,13 +181,27 @@ func cacheKeyFromRequest(r *http.Request) (CacheKey,error) {
 	key:=CacheKey{ObjectID:q.Get("object_id"),ManifestID:q.Get("manifest_id"),ShardIndex:uint32(index),ShardRoot:q.Get("shard_root"),SizeBytes:size}; if _,err:=CanonicalCacheKey(key);err!=nil{return CacheKey{},err}; return key,nil
 }
 
-type CacheHTTPService struct { Server *http.Server }
+type CacheHTTPService struct { Server *http.Server; certFile, keyFile string }
 func NewCacheHTTPService(listen string, handler http.Handler, authToken string) (*CacheHTTPService,error) {
-	if strings.TrimSpace(listen)=="" || handler==nil { return nil,ErrCacheTransport }
-	if !loopbackListen(listen) && strings.TrimSpace(authToken)=="" { return nil,ErrCacheTransport }
-	return &CacheHTTPService{Server:&http.Server{Addr:listen,Handler:handler,ReadHeaderTimeout:10*time.Second,ReadTimeout:30*time.Second,WriteTimeout:30*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:32<<10}},nil
+	return NewCacheHTTPServiceWithTLS(listen, handler, authToken, "", "")
+}
+func NewCacheHTTPServiceWithTLS(listen string, handler http.Handler, authToken, certFile, keyFile string) (*CacheHTTPService,error) {
+	if strings.TrimSpace(listen)=="" || handler==nil || !validResourceBearer(authToken) { return nil,ErrCacheTransport }
+	if (certFile=="") != (keyFile=="") || (!gatewayListenIsLoopback(listen) && certFile=="") { return nil,ErrCacheTransport }
+	server := &http.Server{Addr:listen,Handler:handler,ReadHeaderTimeout:10*time.Second,ReadTimeout:30*time.Second,WriteTimeout:30*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:32<<10}
+	if certFile!="" {
+		cert,err:=tls.LoadX509KeyPair(certFile,keyFile); if err!=nil{return nil,err}
+		server.TLSConfig=&tls.Config{MinVersion:tls.VersionTLS12,Certificates:[]tls.Certificate{cert}}
+	}
+	// Enforce the configured credential even if the supplied handler is not CacheHTTPHandler.
+	server.Handler=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+		w.Header().Set("Cache-Control","private, no-store")
+		if !(CacheHTTPHandler{AuthToken:authToken}).authorized(r){http.Error(w,"unauthorized",http.StatusUnauthorized);return}
+		handler.ServeHTTP(w,r)
+	})
+	return &CacheHTTPService{Server:server,certFile:certFile,keyFile:keyFile},nil
 }
 func (s *CacheHTTPService) Run(ctx context.Context) error {
-	if s==nil||s.Server==nil{return ErrCacheTransport}; errCh:=make(chan error,1); go func(){err:=s.Server.ListenAndServe();if errors.Is(err,http.ErrServerClosed){err=nil};errCh<-err}()
+	if s==nil||s.Server==nil{return ErrCacheTransport}; errCh:=make(chan error,1); go func(){var err error; if s.certFile!="" {err=s.Server.ListenAndServeTLS("","")} else {err=s.Server.ListenAndServe()};if errors.Is(err,http.ErrServerClosed){err=nil};errCh<-err}()
 	select{case<-ctx.Done():shutdownCtx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();return s.Server.Shutdown(shutdownCtx);case err:=<-errCh:return err}
 }

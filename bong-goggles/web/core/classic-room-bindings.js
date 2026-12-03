@@ -35,7 +35,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
     const next=await classicRoomsController.act('create',{
      gameId,visibility:data.get('visibility'),
      seatCount:Number(data.get('seatCount')),
-     format:gameId==='backgammon'?data.get('bgFormat'):gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):''
+     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):gameId==='backgammon'?data.get('bgFormat'):''
     });
     if(next.status==='ready'&&next.selected?.id&&next.selected.gameId===gameId){
      history.pushState({},'','/games/rooms/'+next.selected.id);

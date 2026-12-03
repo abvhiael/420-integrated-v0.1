@@ -49,6 +49,11 @@ class DependencyTests(unittest.TestCase):
             self.assertEqual(classify([path])[0], {"backgammon-integration"})
         self.assertEqual(classify(["cmd/bong-goggles-social/backgammon_activation.go"])[0], SCOPES)
         self.assertIn("backgammon-integration", classify(["bong-goggles/web/test/backgammon-live-browser.mjs"])[0])
+    def test_repository_evidence_and_bg81(self):
+        for path in ("qualification/bg-8.1/certificate.json", "evidence/resource/manifest.json", "docs/evidence/auth/receipt.json"):
+            self.assertEqual(classify([path])[0], set())
+        self.assertEqual(classify(["services/bong-goggles-account-social/bg81_match_lifecycle_integration_test.go"])[0], {"backgammon-integration"})
+        self.assertEqual(classify(["services/bong-goggles-account-social/classic_rooms_actions.go"])[0], SCOPES)
     def test_empty(self):
         self.assertEqual(classify([])[0], SCOPES)
 

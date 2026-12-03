@@ -17,7 +17,10 @@ def cases_discovered(data):
     for path, contracts in data.items():
         for contract, tests in contracts.items():
             for test in tests:
-                cases.add((path+":"+contract, test))
+                key = (path+":"+contract, test.split("(", 1)[0])
+                if key in cases:
+                    raise ValueError(f"ambiguous discovered test identity: {key}")
+                cases.add(key)
     if not cases:
         raise ValueError("no hardening tests discovered")
     return cases
@@ -27,7 +30,12 @@ def verify_results(discovery, results):
     actual=set()
     for suite, body in results.items():
         for test, result in body["test_results"].items():
-            actual.add((suite,test))
+            # Foundry --list emits names; --json emits canonical signatures.
+            name = test.split("(", 1)[0]
+            key = (suite, name)
+            if key in actual:
+                raise ValueError(f"ambiguous overloaded test identity: {suite}:{test}")
+            actual.add(key)
             if result["status"] != "Success":
                 raise ValueError(f"non-passing test {suite}:{test}: {result['status']}")
     if expected != actual:

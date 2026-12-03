@@ -13,6 +13,10 @@ import (
 )
 
 var (
+	gatewayPrivateURL = flag.String("gateway.private-store-url", "", "dedicated private-only custody HTTPS endpoint")
+	gatewayPrivateToken = flag.String("gateway.private-store-token", "", "dedicated private custody bearer credential")
+	gatewayAuthorityURL = flag.String("gateway.private-authority-url", "", "trusted confidential exact-object session authorization HTTPS endpoint")
+	gatewayAuthorityToken = flag.String("gateway.private-authority-token", "", "private authority service bearer credential")
 	gatewayEnabled            = flag.Bool("gateway", false, "enable 420Gateway HTTP service")
 	gatewayListen             = flag.String("gateway.listen", "127.0.0.1:8422", "420Gateway HTTP listen address")
 	gatewayCacheURL           = flag.String("gateway.cache-url", "", "optional upstream 420Cache base URL")
@@ -51,6 +55,15 @@ func newNodeGatewayService() (serviceRunner, error) {
 		MaxBackoff:     *gatewayUpstreamMaxBackoff,
 	}
 	router := storage.GatewayRouter{}
+	private := *gatewayPrivateURL != "" || *gatewayPrivateToken != "" || *gatewayAuthorityURL != "" || *gatewayAuthorityToken != ""
+	if private {
+		if *gatewayPrivateURL == "" || *gatewayPrivateToken == "" || *gatewayAuthorityURL == "" || *gatewayAuthorityToken == "" || *gatewayPrivateToken == *gatewayAuthorityToken || *gatewayCacheURL != "" || *gatewayStoreURL != "" || *gatewayCacheToken != "" || *gatewayStoreToken != "" || *gatewayTLSCert == "" || *gatewayTLSKey == "" || storage.ValidateResourceHTTPOrigin(*gatewayPrivateURL,*gatewayPrivateToken)!=nil || storage.ValidateResourceHTTPOrigin(*gatewayAuthorityURL,*gatewayAuthorityToken)!=nil { return nil, storage.ErrGatewayUnauthorized }
+		router.Authorizer = storage.PrivateGatewayAuthority{Endpoint:*gatewayAuthorityURL,Token:*gatewayAuthorityToken,Client:client}
+		router.PrivateStore = []storage.GatewaySource{storage.HTTPGatewayStoreSource{BaseURL:*gatewayPrivateURL,Token:*gatewayPrivateToken,Client:client,Retry:retry}}
+	}
+	for _, upstream := range []struct{url,token string}{{*gatewayCacheURL,*gatewayCacheToken},{*gatewayStoreURL,*gatewayStoreToken}} {
+		if upstream.url!="" && storage.ValidateResourceHTTPOrigin(upstream.url,upstream.token)!=nil { return nil,storage.ErrGatewayRoute }
+	}
 	if strings.TrimSpace(*gatewayCacheURL) != "" {
 		router.Cache = append(router.Cache, storage.HTTPGatewayCacheSource{
 			BaseURL: *gatewayCacheURL,
@@ -67,7 +80,7 @@ func newNodeGatewayService() (serviceRunner, error) {
 			Retry:   retry,
 		})
 	}
-	if len(router.Cache) == 0 && len(router.Store) == 0 {
+	if len(router.Cache) == 0 && len(router.Store) == 0 && len(router.PrivateStore)==0 {
 		return nil, errors.New("gateway requires at least one cache or store upstream")
 	}
 	var hosts []string

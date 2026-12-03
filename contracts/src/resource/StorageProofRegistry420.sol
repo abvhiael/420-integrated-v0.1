@@ -110,11 +110,26 @@ contract StorageProofRegistry420 is I420System {
         emit StorageProofProvenanceRecorded(proofId,provenance);
         emit StorageProofAccepted(proofId,commitmentId,challenge,digest,epoch,uint64(block.timestamp));
     }
-    function matchesPrivateWindowReceipt(bytes32 proofId,bytes32 agreementId,uint32 index,uint64 epoch) external view returns(bool) {
+    function matchesPrivateWindowReceipt(bytes32 proofId,bytes32 agreementId,uint32 index,uint64 epoch) public view returns(bool) {
         if(proofId==0||privateWindowReceipt[agreementId][index]!=proofId||productionProofSpec[proofId]!=PRIVATE_SPEC) return false;
         StorageAgreementRegistry420.Agreement memory a=productionAgreements.getAgreement(agreementId);
         return _proofs[proofId].exists && _proofs[proofId].challengeEpoch==epoch && _proofs[proofId].commitmentId==a.commitmentId
             && productionProofAgreement[proofId]==agreementId && productionProofVerifierHash[proofId]==schemes.verifierCodeHash(a.proofSchemeId);
+    }
+    function payableWindowReceipt(bytes32 proofId,bytes32 agreementId,uint32 index,uint64 epoch) external view returns(bool) {
+        if (_privateAgreement(agreementId)) return matchesPrivateWindowReceipt(proofId,agreementId,index,epoch);
+        return this.matchesProductionReceipt(proofId,agreementId,_legacyWindowChallenge(agreementId,index,epoch),epoch);
+    }
+    function hasPayableWindowReceipt(bytes32 agreementId,uint32 index,uint64 epoch) external view returns(bool) {
+        if (_privateAgreement(agreementId)) return matchesPrivateWindowReceipt(privateWindowReceipt[agreementId][index],agreementId,index,epoch);
+        return this.isProductionAgreement(address(productionAgreements),agreementId)
+            && challengeConsumed[productionAgreements.getAgreement(agreementId).commitmentId][_legacyWindowChallenge(agreementId,index,epoch)];
+    }
+    function _privateAgreement(bytes32 agreementId) private view returns(bool) {
+        return schemes.getScheme(productionAgreements.getAgreement(agreementId).proofSchemeId).specHash==PRIVATE_SPEC;
+    }
+    function _legacyWindowChallenge(bytes32 agreementId,uint32 index,uint64 epoch) private view returns(bytes32) {
+        return IProductionStorageSettlement420(productionAgreements.settlementController()).canonicalChallengeId(agreementId,index,epoch);
     }
     function _productionChallenge(bytes32 commitmentId, bytes32 challengeId, uint64 epoch) private view returns(bytes32 agreementId) {
         StorageAgreementRegistry420 a = productionAgreements;

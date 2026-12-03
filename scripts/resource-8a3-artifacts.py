@@ -215,6 +215,8 @@ def main():
                     abi_function("bindChallengeScheduler","nonpayable",[("scheduler","address"),("expectedCodeHash","bytes32")],[]),
                     abi_function("privateWindowReceipt","view",[("","bytes32"),("","uint32")],[("","bytes32")]),
                     abi_function("submitPrivateWindowProof","nonpayable",[("agreementId","bytes32"),("index","uint32"),("proof","bytes")],[("proofId","bytes32")]),
+                    abi_function("payableWindowReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("index","uint32"),("epoch","uint64")],[("","bool")]),
+                    abi_function("hasPayableWindowReceipt","view",[("agreementId","bytes32"),("index","uint32"),("epoch","uint64")],[("","bool")]),
                     abi_function("matchesPrivateWindowReceipt","view",[("proofId","bytes32"),("agreementId","bytes32"),("index","uint32"),("epoch","uint64")],[("","bool")]),
                     {"type":"event","name":"ChallengeSchedulerBound","anonymous":False,"inputs":[dict(abi_parameter("scheduler","address"),indexed=True),dict(abi_parameter("codeHash","bytes32"),indexed=False)]}]
                 next(x for x in expected if x["name"]=="challengeScheduler")["outputs"][0]["internalType"]="contract IStorageChallengeScheduler420"

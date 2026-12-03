@@ -73,13 +73,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          selector='^(TestBG81MatchLifecycle|TestBG73(PointMatchCubeAndCrawford|AuthenticatedBots|PrivateRoomAuthorizationConcurrentReplayResignationChat)|TestBG75(AuthenticationAuthorization|BGameplayIntegrity|BBackgammonChatSecurity)|TestBG71(RoomChatAcceptanceAndSecurity|ChatRestrictedRole)|TestBG7AuthenticatedBackendProcessRestart|TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery)$'
+          selector='^(TestBG83MoveHistory|TestBG81MatchLifecycle|TestBG73(PointMatchCubeAndCrawford|AuthenticatedBots|PrivateRoomAuthorizationConcurrentReplayResignationChat)|TestBG75(AuthenticationAuthorization|BGameplayIntegrity|BBackgammonChatSecurity)|TestBG71(RoomChatAcceptanceAndSecurity|ChatRestrictedRole)|TestBG7AuthenticatedBackendProcessRestart|TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery)$'
           go test -tags account420_integration -list "$selector" ./services/bong-goggles-account-social | tee qualification/integration-discovery.log
-          for test in TestBG81MatchLifecycle TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
+          for test in TestBG83MoveHistory TestBG81MatchLifecycle TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
             grep -Fx "$test" qualification/integration-discovery.log
           done
           go test -v -race -tags account420_integration -timeout=24m -count=1 ./services/bong-goggles-account-social -run "$selector" | tee qualification/integration-postgres.log
-          for test in TestBG81MatchLifecycle TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
+          for test in TestBG83MoveHistory TestBG81MatchLifecycle TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
             grep -F -- "--- PASS: $test (" qualification/integration-postgres.log
           done
       - name: Static analysis, restricted backend build and activation
@@ -322,7 +322,7 @@ jobs:
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'
         run: npm install --no-package-lock --no-audit --no-fund
-      - run: node --test bong-goggles/web/test/backgammon-gameplay.test.js bong-goggles/web/test/backgammon-interactive.test.js bong-goggles/web/test/backgammon-foundation.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/classic-rooms.test.js
+      - run: node --test bong-goggles/web/test/backgammon-history.test.js bong-goggles/web/test/backgammon-gameplay.test.js bong-goggles/web/test/backgammon-interactive.test.js bong-goggles/web/test/backgammon-foundation.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/classic-rooms.test.js
         if: steps.reuse.outputs.reused != 'true'
       - working-directory: bong-goggles/web
         if: steps.reuse.outputs.reused != 'true'

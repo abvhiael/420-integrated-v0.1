@@ -6,7 +6,7 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
  const id=()=>win.location.pathname==='/games/backgammon/play'?new URLSearchParams(win.location.search).get('session'):null;
  let historyHost=null,historyGeneration=0;let target=id(),host=null,board=null,chat=null,chatKey=null,timer=null,disposed=false;
  const c=new BackgammonController({enabled,fetchImpl,onChange:paint});
- function clear(){board?.destroy();board=null;}
+ function clear(){board?.destroy();board=null;host?.querySelector('[data-bg-lifecycle]')?.remove();}
  function clearChat(){chat?.destroy();chat=null;chatKey=null;}
  function paint(){
   if(!host?.isConnected||target!==id())return;
@@ -17,7 +17,22 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   if(!s||!c.actor||['guest','denied'].includes(c.state.status))clearChat();
   else if(ready&&chatHost&&chatKey!==s.roomId+':'+c.actor){clearChat();chatKey=s.roomId+':'+c.actor;chat=mountRoomChat(chatHost,{client:c.client,roomId:s.roomId,principal:()=>c.principal(),actor:c.actor,win});}
   if(!ready||!s||s.id!==target){clear();table.replaceChildren();return;}
-  const props={view:s.view,seat:s.seat,sequence:s.sequence,legal:c.state.actions,players:c.state.players,submitAction:(a,n)=>c.act(a,n)};
+  let lifecycle=host.querySelector('[data-bg-lifecycle]');
+  if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';table.after(lifecycle);}
+  lifecycle.replaceChildren();
+  const control=doc.createElement('button');control.type='button';
+  const message=doc.createElement('p');message.setAttribute('role','status');
+  const current=()=>target===id()&&c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session?.sequence===s.sequence&&!c.busy;
+  if(s.status==='active'){
+   control.textContent='Resign match';
+   control.addEventListener('click',async()=>{if(!current()||!win.confirm('Resign this entire match? Your opponent wins.')||!current())return;control.disabled=true;try{await c.act(null,s.sequence,'resign');}catch{message.textContent='Resignation not confirmed. Refresh to recover.';control.disabled=false;}});
+  }else{
+   message.textContent=s.status==='finished'?'Match completed':(s.status==='resigned'?'Match ended by resignation':'Match timed out')+(s.winnerSeat===null?'':s.winnerSeat===s.seat?' — you win':' — opponent wins');
+   control.textContent='Request rematch';
+   control.addEventListener('click',async()=>{if(!current())return;control.disabled=true;const room=await c.rematch();if(room&&target===id())win.location.assign('/games/rooms/'+room);else{message.textContent='Rematch not confirmed. Retry or check Multiplayer Rooms.';control.disabled=false;}});
+  }
+  lifecycle.append(message,control);
+  const props={view:s.view,seat:s.seat,sequence:s.sequence,legal:c.state.actions,players:c.state.players,submitAction:(a,n)=>c.act(a,n),sessionStatus:s.status,winnerSeat:s.winnerSeat};
   try{if(!board)board=mountBackgammonGameplay(table,props);else board.update(props);}catch{clear();host.querySelector('[data-bg-status]').textContent='Invalid match projection';}
  }
  async function history(){

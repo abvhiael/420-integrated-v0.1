@@ -82,6 +82,7 @@ contract CustodySchemeFixture420 is StorageProofSchemeRegistry420 {
     constructor(address auth) StorageProofSchemeRegistry420(auth) {}
     function isProductionScheme(bytes32 id) public view override returns(bool) {
         Scheme memory s = this.getScheme(id);
+        if (s.specHash == PRIVATE_WITNESS_SPEC) return s.proofClass == StorageProofIds420.PROOF_AVAILABILITY_WINDOW && this.isActive(id) && this.schemeProvenance(id)!=0;
         return s.specHash == FULL_CIPHERTEXT_SPEC && s.proofClass == StorageProofIds420.PROOF_AVAILABILITY_WINDOW && this.isActive(id)
             && s.verifier.codehash == keccak256(type(StorageFullCiphertextVerifier420).runtimeCode);
     }
@@ -131,9 +132,9 @@ contract StorageSettlementRegistry420Test {
 
     // Foundry invokes setUp once for each test; keeping setup outside the test
     // methods avoids inlining the 18-field fixture deployment into each body.
-    Env private env;
+    Env internal env;
 
-    function setUp() public {
+    function setUp() public virtual {
         Env storage e = env;
         _deployRegistries(e);
         _configureRegistries(e);
@@ -194,24 +195,26 @@ contract StorageSettlementRegistry420Test {
         _reserveAndActivate(e, agreementId, commitmentId, endTime);
     }
 
-    function _proposeSettlementAgreement(Env storage e, uint64 startTime, uint64 endTime) private returns (bytes32 agreementId) {
+    function fixtureRoot() internal view virtual returns(bytes32) { return keccak256(new bytes(4000)); }
+    function fixtureSize() internal pure virtual returns(uint128) { return 4000; }
+    function _proposeSettlementAgreement(Env storage e, uint64 startTime, uint64 endTime) internal returns (bytes32 agreementId) {
         vm.prank(CONSUMER);
         agreementId = e.agreements.proposeAgreement(
-            e.offerId, keccak256("object"), keccak256(new bytes(4000)), keccak256("manifest"),
-            keccak256("standard"), keccak256("repair"), e.schemeId, 4_000,
+            e.offerId, keccak256("object"), fixtureRoot(), keccak256("manifest"),
+            keccak256("standard"), keccak256("repair"), e.schemeId, fixtureSize(),
             startTime, endTime, 6 hours, 1, 1, 1
         );
     }
 
-    function _registerSettlementCommitment(Env storage e, uint64 startTime, uint64 endTime) private returns (bytes32 commitmentId) {
+    function _registerSettlementCommitment(Env storage e, uint64 startTime, uint64 endTime) internal returns (bytes32 commitmentId) {
         commitmentId = keccak256("settlement-commitment");
         vm.prank(PROVIDER);
-        e.commitments.registerCommitment(commitmentId, e.nodeId, e.schemeId, keccak256(new bytes(4000)), keccak256("replica-root"), 4_000, startTime, endTime, keccak256("meta"));
+        e.commitments.registerCommitment(commitmentId, e.nodeId, e.schemeId, fixtureRoot(), keccak256("replica-root"), fixtureSize(), startTime, endTime, keccak256("meta"));
     }
 
-    function _reserveAndActivate(Env storage e, bytes32 agreementId, bytes32 commitmentId, uint64 endTime) private {
+    function _reserveAndActivate(Env storage e, bytes32 agreementId, bytes32 commitmentId, uint64 endTime) internal {
         vm.prank(PROVIDER);
-        bytes32 reservationId = e.capacity.reserveCapacity(e.nodeId, agreementId, 4_000, endTime);
+        bytes32 reservationId = e.capacity.reserveCapacity(e.nodeId, agreementId, fixtureSize(), endTime);
         vm.prank(PROVIDER);
         e.agreements.activateAgreement(agreementId, commitmentId, reservationId);
     }
@@ -501,7 +504,7 @@ contract StorageSettlementRegistry420Test {
         require(e.settlements.dischargeEvidence(agreementId,id),"abort blocked");
     }
 
-    function _scheduler(Env storage e) private returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router) {
+    function _scheduler(Env storage e) internal returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router) {
         RandomnessRegistry registry = new RandomnessRegistry(address(this));
         RandomnessProfileRegistry420 profiles = new RandomnessProfileRegistry420(address(this));
         RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));

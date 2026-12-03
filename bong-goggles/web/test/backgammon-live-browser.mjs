@@ -45,8 +45,14 @@ try{
  for(let i=0;i<100&&!committed;i++)await actor.page.waitForTimeout(50);
  assert.ok(committed);
  assert.equal((await read(other.page)).sequence,before.sequence+1);
- await actor.page.unroute('**'+api+'/action');
- await actor.page.reload();await ready(actor.page);
+ // Close the entire browser context, preserving only genuine browser storage.
+ const state=await actor.context.storageState();
+ await actor.context.close();
+ actor.context=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true,storageState:state});
+ actor.page=await actor.context.newPage();actor.page.on('pageerror',e=>errors.push(e.message));
+ await actor.page.goto(base+'/account/games');
+ await actor.page.locator('a[href="/games/backgammon/play?session='+session+'"]').click();
+ await ready(actor.page);
  await actor.page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
@@ -74,6 +80,15 @@ try{
  await B.page.screenshot({path:'backgammon-live-'+width+'-b.png'});
  await A.context.clearCookies();await A.page.evaluate(()=>dispatchEvent(new Event('online')));
  await A.page.locator('[data-bg-status]').filter({hasText:'Sign in with 420ID'}).waitFor();
+ assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ // Reauthenticate with the original real fixture credential after revocation.
+ await A.context.addCookies([{name,value:a,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+ await A.page.evaluate(()=>dispatchEvent(new Event('online')));await ready(A.page);
+ assert.equal((await read(A.page)).sequence,after.sequence);
+ // Switch to a different authenticated principal in the same browser.
+ await A.context.clearCookies();await A.context.addCookies([{name,value:outsider,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+ await A.page.evaluate(()=>dispatchEvent(new Event('online')));
+ await A.page.locator('[data-bg-status]').filter({hasText:'Match access denied'}).waitFor();
  assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
  assert.deepEqual(errors,[]);
  console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);

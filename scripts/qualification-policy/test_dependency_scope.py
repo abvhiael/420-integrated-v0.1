@@ -35,13 +35,20 @@ class DependencyTests(unittest.TestCase):
     def test_checkers_session_security(self):
         self.assertEqual(classify(["bong-goggles/web/core/checkers-session.js"])[0], SCOPES)
     def test_backgammon_ownership(self):
-        for path, expected in [("bong-goggles/web/core/backgammon-ui.js", {"backgammon-web"}), ("bong-goggles/web/assets/games/backgammon/board.png", {"backgammon-art"}), ("services/bong-goggles-account-social/classic_backgammon_rules.go", {"backgammon-rules","backgammon-ai","backgammon-backend","backgammon-web"})]:
+        for path, expected in [("bong-goggles/web/core/backgammon-ui.js", {"backgammon-web","backgammon-integration"}), ("bong-goggles/web/assets/games/backgammon/board.png", {"backgammon-art","backgammon-integration"}), ("services/bong-goggles-account-social/classic_backgammon_rules.go", {"backgammon-rules","backgammon-ai","backgammon-backend","backgammon-web","backgammon-integration"})]:
             self.assertEqual(classify([path])[0], expected)
     def test_backgammon_ai_and_evidence(self):
-        self.assertEqual(classify(["services/bong-goggles-account-social/classic_backgammon_bots.go"])[0], {"backgammon-ai","backgammon-backend"})
+        self.assertEqual(classify(["services/bong-goggles-account-social/classic_backgammon_bots.go"])[0], {"backgammon-ai","backgammon-backend","backgammon-integration"})
         self.assertEqual(classify(["evidence/backgammon/qualification.json"])[0], set())
-        self.assertEqual(classify(["evidence/backgammon/qualification.json","bong-goggles/web/core/backgammon-ui.js"])[0], {"backgammon-web"})
+        self.assertEqual(classify(["evidence/backgammon/qualification.json","bong-goggles/web/core/backgammon-ui.js"])[0], {"backgammon-web","backgammon-integration"})
         self.assertEqual(classify(["services/bong-goggles-account-social/classic_backgammon_session.go"])[0], SCOPES)
+    def test_bg7_integration(self):
+        for path in ("services/bong-goggles-account-social/bg75_security_integration_test.go",
+                     "services/bong-goggles-account-social/bg7_process_restart_integration_test.go",
+                     "cmd/bong-goggles-social/backgammon_activation_test.go"):
+            self.assertEqual(classify([path])[0], {"backgammon-integration"})
+        self.assertEqual(classify(["cmd/bong-goggles-social/backgammon_activation.go"])[0], SCOPES)
+        self.assertIn("backgammon-integration", classify(["bong-goggles/web/test/backgammon-live-browser.mjs"])[0])
     def test_empty(self):
         self.assertEqual(classify([])[0], SCOPES)
 

@@ -11,7 +11,10 @@ for entry in raw.split(b"\0"):
         continue
     meta,path=entry.split(b"\t",1)
     name=path.decode("utf-8","surrogateescape")
-    if name.startswith(("bong-goggles/web/","services/bong-goggles-account-social/","scripts/qualification-policy/",".github/workflows/bg-backgammon-", ".github/workflows/qualification-dependency-")) or name in ("go.mod","go.sum"):
-        if scope in classify([name])[0]:
+    if name.startswith(("bong-goggles/web/","services/bong-goggles-account-social/","cmd/bong-goggles-social/","scripts/qualification-policy/",".github/workflows/bg-backgammon-", ".github/workflows/qualification-dependency-")) or name in ("go.mod","go.sum"):
+        # The integration lane builds the shared service and consumes real browser assets.
+        # Include every tracked service/command file even if another game owns it;
+        # the shared Go package is compiled together and fixtures use shared migrations.
+        if scope in classify([name])[0] or (scope == "backgammon-integration" and name.startswith(("services/bong-goggles-account-social/", "cmd/bong-goggles-social/"))):
             digest.update(entry+b"\0")
 print(digest.hexdigest())

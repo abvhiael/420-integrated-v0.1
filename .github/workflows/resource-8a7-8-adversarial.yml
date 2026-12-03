@@ -64,13 +64,14 @@ jobs:
           set -euo pipefail
           python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/economic" --owner test/StorageSettlementRegistry420.t.sol
           cp "$STORAGE_SDK_BUNDLE/StorageShardVerifier.sol" "$RUNNER_TEMP/economic/src/"
-          cp contracts/test/fixtures/resource/StorageRetainedEconomic420.sol.template "$RUNNER_TEMP/economic/test/StorageRetainedAdversarial420.t.sol"
+          cp contracts/test/fixtures/resource/StorageRetainedAdversarial420.sol.template "$RUNNER_TEMP/economic/test/StorageRetainedAdversarial420.t.sol"
+          cmp contracts/test/fixtures/resource/StorageRetainedAdversarial420.sol.template "$RUNNER_TEMP/economic/test/StorageRetainedAdversarial420.t.sol"
           forge test --root "$RUNNER_TEMP/economic" --ffi --match-contract '^StorageRetainedAdversarial420Test$' --match-test '^testA878RetainedKeyAdversarial' -vvvv | tee "$RUNNER_TEMP/evidence/economic.log"
           grep -E '\[PASS\] testA878RetainedKeyAdversarial\(\)' "$RUNNER_TEMP/evidence/economic.log"
           grep -E '1 passed; 0 failed; 0 skipped' "$RUNNER_TEMP/evidence/economic.log"
           grep -Eq '^0x[0-9a-fA-F]{576}$' "$STORAGE_ECON_OUTPUT"
           forge build --root "$RUNNER_TEMP/economic" src --sizes --skip test | tee "$RUNNER_TEMP/evidence/compiler-sizes.log"
-          python - "$RUNNER_TEMP/economic/out" <<'PY'
+          python - "$RUNNER_TEMP/economic/out" <<'PY' | tee "$RUNNER_TEMP/evidence/deployment-size-gates.log"
           import json,sys,pathlib
           names={"StorageSettlementRegistry420","StorageProofRegistry420","StorageProofSchemeRegistry420","StoragePrivateWitnessVerifier420","StorageProofChallengeRegistry420","StorageShardVerifier"}
           for name in sorted(names):

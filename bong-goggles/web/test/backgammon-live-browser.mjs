@@ -1,0 +1,77 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const {BG73_BASE:base,BG73_SESSION:session,BG73_ROOM:room,BG73_COOKIE_NAME:name,BG73_COOKIE_A:a,BG73_COOKIE_B:b,BG73_COOKIE_OUTSIDER:outsider}=process.env;
+const width=Number(process.env.BG73_WIDTH);
+assert.ok(base&&session&&room&&name&&a&&b&&outsider&&[1366,768,390].includes(width));
+const url=base+'/games/backgammon/play?session='+session;
+const api='/social-api/v1/classic-sessions/'+session;
+const browser=await chromium.launch({headless:true});
+try{
+ const errors=[];
+ async function open(value){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  await context.addCookies([{name,value,url:base,httpOnly:true,secure:true,sameSite:'Lax'}]);
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url);return {context,page};
+ }
+ const A=await open(a),B=await open(b),C=await open(outsider);
+ const ready=async p=>{await p.locator('[data-bg-status]').filter({hasText:'Authenticated Backgammon match'}).waitFor();await p.locator('.bg-gameplay__player').last().waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};
+ const read=p=>p.evaluate(async path=>{const r=await fetch(path);if(!r.ok)throw Error('read '+r.status);return (await r.json()).session;},api);
+ await Promise.all([ready(A.page),ready(B.page)]);
+ await C.page.locator('[data-bg-status]').filter({hasText:'Match access denied'}).waitFor();
+ assert.equal(await C.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ assert.equal((await C.page.request.get(base+'/social-api/v1/classic-rooms/'+room+'/chat')).status(),404);
+ const before=await read(A.page);assert.deepEqual((await read(B.page)).privateView,before.privateView);
+ const actor=before.turnSeat===0?A:B,other=actor===A?B:A;
+ const legal=await actor.page.evaluate(async path=>(await (await fetch(path+'/backgammon-actions')).json()).actions,api);
+ const move=legal.find(x=>x.type==='move');assert.ok(move);
+ let requestId,committed=false;
+ // Drop only the response after the real handler commits. Reload before
+ // permitting any successful retry; the persistent original ID must survive.
+ await actor.page.route('**'+api+'/action',async route=>{
+  const body=route.request().postDataJSON();
+  if(!requestId){requestId=body.requestId;const response=await route.fetch();assert.equal(response.status(),200);committed=true;}
+  assert.equal(body.requestId,requestId);await route.abort('failed');
+ });
+ await actor.page.locator('[data-bg-control="'+move.move.from+'"]').click();
+ await actor.page.locator('[data-bg-control="'+move.move.to+'"]').click();
+ const die=actor.page.locator('[data-bg-die="'+move.move.die+'"]');
+ if(await die.count())await die.click();
+ await actor.page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
+ await actor.page.waitForTimeout(300);
+ for(let i=0;i<100&&!committed;i++)await actor.page.waitForTimeout(50);
+ assert.ok(committed);
+ assert.equal((await read(other.page)).sequence,before.sequence+1);
+ await actor.page.unroute('**'+api+'/action');
+ await actor.page.reload();await ready(actor.page);
+ await actor.page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
+ const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
+ assert.deepEqual(after.privateView,(await read(other.page)).privateView);
+ const message='BG73 live chat '+width;
+ let messageID,chatCommitted=false;
+ await A.page.route('**/classic-rooms/'+room+'/chat?*',async route=>{
+  if(route.request().method()!=='POST'){await route.continue();return;}
+  const payload=route.request().postDataJSON();
+  if(!messageID){messageID=payload.requestId;const r=await route.fetch();assert.equal(r.status(),200);chatCommitted=true;await route.abort('failed');return;}
+  assert.equal(payload.requestId,messageID);await route.continue();
+ });
+ await A.page.locator('.classic-room-chat textarea').fill(message);
+ await A.page.getByRole('button',{name:'Send',exact:true}).click();
+ await A.page.locator('.classic-room-chat [role=status]').filter({hasText:'reconnecting'}).waitFor();assert.ok(chatCommitted);
+ await A.page.evaluate(()=>dispatchEvent(new Event('online')));
+ await A.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
+ await B.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
+ await B.page.reload();await ready(B.page);
+ assert.equal(await B.page.locator('.classic-room-chat li').filter({hasText:message}).count(),1);
+ for(const {page} of [A,B]){
+  assert.equal(await page.locator('.bg-gameplay__player').count(),2);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ }
+ await A.page.screenshot({path:'backgammon-live-'+width+'-a.png'});
+ await B.page.screenshot({path:'backgammon-live-'+width+'-b.png'});
+ await A.context.clearCookies();await A.page.evaluate(()=>dispatchEvent(new Event('online')));
+ await A.page.locator('[data-bg-status]').filter({hasText:'Sign in with 420ID'}).waitFor();
+ assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);
+}finally{await browser.close();}

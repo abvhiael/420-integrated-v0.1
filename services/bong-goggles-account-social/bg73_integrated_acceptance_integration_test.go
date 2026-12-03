@@ -7,6 +7,7 @@ import (
  "crypto/hmac"
  "crypto/sha256"
  "encoding/json"
+ "encoding/binary"
  "net/http"
  "strings"
  "sync"
@@ -62,11 +63,40 @@ func bg73Choose(t *testing.T,actions []json.RawMessage,kind string)json.RawMessa
 
 // No engine-state mutation or synthetic dice: all cube and game transitions
 // go through authenticated HTTP and the persisted real rules journal.
+// Pick a reproducible genesis using only the real adapter and the same
+// action policy as the HTTP acceptance run. No live snapshot is rewritten.
+func bg73ScenarioSeed(t *testing.T) [32]byte {
+ t.Helper()
+ a,e:=NewBackgammonRulesAdapter();if e!=nil{t.Fatal(e)}
+ for n:=uint64(0);n<128;n++{
+  var seed [32]byte;binary.BigEndian.PutUint64(seed[:8],n)
+  raw,e:=a.initialConfigured(seed,2,"match-3");if e!=nil{t.Fatal(e)}
+  offered,taken,dropped,crawford,post:=false,false,false,false,false
+  for i:=0;i<8192;i++{
+   f,e:=a.decode(raw);if e!=nil{t.Fatal(e)}
+   if f.Terminal{if offered&&taken&&dropped&&crawford&&post{return seed};break}
+   v,e:=bgDiceDecode(f);if e!=nil{t.Fatal(e)}
+   legal,e:=a.LegalActions(raw,f.Turn);if e!=nil||len(legal)==0{t.Fatal("seed fixture legal",e)}
+   if v.Crawford{crawford=true}
+   if crawford&&!v.Crawford{post=true}
+   move:=legal[0]
+   if f.Phase=="roll"&&!v.Crawford{
+    move=bg73Choose(t,legal,"roll")
+    for _,x:=range legal{var m backgammonDiceAction;_ = json.Unmarshal(x,&m);if m.Type=="double"&&(!offered||v.Game>1){move=x;offered=true;break}}
+   }
+   if f.Phase=="cube_response"{if !taken{move=bg73Choose(t,legal,"take");taken=true}else{move=bg73Choose(t,legal,"drop");dropped=true}}
+   raw,_,_,_,e=a.Apply(raw,f.Turn,move);if e!=nil{t.Fatal(e)}
+  }
+ }
+ t.Fatal("no reproducible complete cube/Crawford scenario");return [32]byte{}
+}
 func TestBG73PointMatchCubeAndCrawford(t *testing.T){
  _,h,a,b,_:=bg73Fixture(t,"198.51.100.225")
  r:=bg73Room(t,h,a,"match-3","public")
  code,r:=bc05Change(t,h,b,r.ID,r.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
- s:=bc06Start(t,h,a,r.ID)
+ seed:=bg73ScenarioSeed(t)
+ s,e:=h.Sessions.startWithSeedSource(context.Background(),memberA,r.ID,"",func()([32]byte,error){return seed,nil});if e!=nil{t.Fatal(e)}
+ s=bg73Read(t,h,a,s.ID)
  cookies:=[]*http.Cookie{a,b}
  offered,taken,dropped,crawford,post:=false,false,false,false,false
  // Drop a centered cube for one point, then take and redouble for two.
@@ -95,7 +125,7 @@ func TestBG73PointMatchCubeAndCrawford(t *testing.T){
   // bypass production admission or change the rules journal.
   if i%25==24{bg73AdvanceWindow(t,h)}
  }
- if s.Status!="finished"||s.WinnerSeat==nil||!offered||!taken{t.Fatal("point match incomplete",s.Status,offered,taken)}
+ if s.Status!="finished"||s.WinnerSeat==nil||!offered||!taken||!dropped||!crawford||!post{t.Fatal("point match incomplete",s.Status,offered,taken,dropped,crawford,post)}
  if e:=h.Sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}
  t.Logf("point match completed; cube taken=%v dropped=%v Crawford=%v post-Crawford=%v",taken,dropped,crawford,post)
 }

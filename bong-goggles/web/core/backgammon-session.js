@@ -18,12 +18,12 @@ export class BackgammonController{
  reset(){this.generation++;this.busy=false;this.actor=null;this.pending=null;this.emit({status:'idle',session:null,actions:[],players:[]});}
  async principal(){const r=await this.client.request('/v1/me');access(r);const p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;}
  fail(e){if([401,403,404].includes(e.status)){this.actor=null;this.pending=null;this.emit({status:e.status===401?'guest':'denied',session:null,actions:[],players:[]});}else this.emit({status:'recovering',actions:[]});}
- async submit(g){const p=this.pending;if(!p||p.actor!==this.actor)return false;const r=access(await this.client.request('/v1/classic-sessions/'+p.id+'/action',{method:'POST',body:p.body}));if(g!==this.generation)return false;const s=normalizeBackgammonSession(r,p.id),a=r.data?.acknowledgement;if(s&&s.seat===p.seat&&a?.requestId===p.body.requestId&&a.sequence===p.body.expectedSequence&&s.sequence>=a.sequence){this.confirmed=p.body.requestId;this.discard();return true;}if([400,409,422].includes(r.status))this.discard();return false;}
+ async submit(g){const p=this.pending;if(!p||p.actor!==this.actor)return false;const r=access(await this.client.request('/v1/classic-sessions/'+p.id+'/action',{method:'POST',body:p.body}));if(g!==this.generation)return false;if(await this.principal()!==p.actor)throw Object.assign(Error('Identity changed'),{status:403});if(g!==this.generation)return false;const s=normalizeBackgammonSession(r,p.id),a=r.data?.acknowledgement;if(s&&s.seat===p.seat&&a?.requestId===p.body.requestId&&a.sequence===p.body.expectedSequence&&s.sequence>=a.sequence){this.confirmed=p.body.requestId;this.discard();return true;}if([400,409,422].includes(r.status))this.discard();return false;}
  async refresh(id){
  if(!this.client.enabled||this.busy||!isSubjectID(id))return;
  const g=++this.generation;this.busy=true;
  try{const actor=await this.principal();if(g!==this.generation)return;
- if(this.actor!==actor||this.state.session&&this.state.session.id!==id){this.pending=this.restore(actor,id);this.actor=actor;this.emit({status:'loading',session:null,actions:[],players:[]});}
+ if(this.actor!==actor||this.state.session&&this.state.session.id!==id){this.pending=null;this.actor=actor;this.emit({status:'loading',session:null,actions:[],players:[]});this.pending=this.restore(actor,id);}
  if(this.pending){if(this.pending.id!==id||this.pending.actor!==actor)throw Error('Pending command scope mismatch');await this.submit(g);if(g!==this.generation)return;if(this.pending)throw Error('Awaiting acknowledgement');}
  const path='/v1/classic-sessions/'+id,s=normalizeBackgammonSession(access(await this.client.request(path)),id);
  if(!s)throw Error('Invalid session');

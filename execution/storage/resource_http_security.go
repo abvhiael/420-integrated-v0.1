@@ -42,7 +42,11 @@ func resourceNoRedirectClient(client *http.Client) *http.Client {
 // resourceVerifiedClient refuses explicitly insecure TLS configurations.
 func resourceVerifiedClient(client *http.Client) (*http.Client,error) {
  if client == nil { client = http.DefaultClient }
- if t, ok := client.Transport.(*http.Transport); ok && t.TLSClientConfig != nil {
+ transport := client.Transport
+ if transport == nil { transport = http.DefaultTransport }
+ t, ok := transport.(*http.Transport)
+ if !ok { return nil, ErrCacheTransport }
+ if t.TLSClientConfig != nil {
   if t.TLSClientConfig.InsecureSkipVerify || (t.TLSClientConfig.MaxVersion != 0 && t.TLSClientConfig.MaxVersion < tls.VersionTLS12) { return nil,ErrCacheTransport }
  }
  return resourceNoRedirectClient(client),nil

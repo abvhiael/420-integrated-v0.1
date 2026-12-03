@@ -39,7 +39,8 @@ func (o HTTPCacheOrigin) FetchCacheObject(ctx context.Context, key CacheKey) ([]
 	client := o.Client
 	if client == nil { client = &http.Client{Timeout: 30 * time.Second} }
 	if o.Token != "" { req.Header.Set("Authorization", "Bearer "+o.Token) }
-	client = resourceNoRedirectClient(client)
+	client, err = resourceVerifiedClient(client)
+	if err != nil { return nil, err }
 	resp, err := client.Do(req)
 	if err != nil { return nil, err }
 	defer resp.Body.Close()
@@ -75,8 +76,8 @@ func (h CacheHTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h CacheHTTPHandler) authorized(r *http.Request) bool {
-	token := strings.TrimSpace(h.AuthToken)
-	if token == "" { return false }
+	token := h.AuthToken
+	if !validResourceBearer(token) { return false }
 	values := r.Header.Values("Authorization")
 	if len(values) != 1 { return false }
 	scheme, got, ok := strings.Cut(values[0], " ")

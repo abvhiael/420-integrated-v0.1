@@ -2,16 +2,54 @@ name: Resource 8A8 capacity and manifest qualification
 on:
   pull_request:
     paths:
-      - 'contracts/src/resource/Storage*Registry420.sol'
-      - 'contracts/test/Storage*Registry420.t.sol'
-      - 'contracts/test/StorageObjectManifestRepair420.t.sol'
-      - 'execution/storage/**'
-      - 'sdk/storage420/**'
-      - '.github/workflows/resource-8a8-capacity-manifest.yml'
+      - 'contracts/**'
+      - 'execution/**'
+      - 'sdk/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'go.work*'
+      - 'scripts/**'
+      - '.github/workflows/**'
+      - 'docs/architecture/infrastructure/**'
+      - 'docs/architecture/protocols/**'
+      - 'docs/developers/storage-and-resource-integration.md'
+      - '!docs/audit/**'
+
 permissions:
   contents: read
 jobs:
+  dependency-scope:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      custody: ${{ steps.scope.outputs.custody }}
+      runtime: ${{ steps.scope.outputs.runtime }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Test dependency-aware qualification policy
+        run: python3 scripts/qualification-policy/test_resource_job_scope.py
+      - name: Verify exact dependency evidence per job
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/resource_job_scope.py "$GITHUB_REPOSITORY" 'resource-8a8-capacity-manifest.yml' '.github/workflows/resource-8a8-capacity-manifest.yml' "$HEAD" "$BASE" "$PR" "$EVENT" custody=contract runtime=runtime
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-8a8-dependency-decision
+          path: resource-job-scope.json
+          if-no-files-found: error
   custody:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.custody != 'false'
     strategy:
       fail-fast: false
       matrix:
@@ -79,6 +117,8 @@ jobs:
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
   runtime:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.runtime != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

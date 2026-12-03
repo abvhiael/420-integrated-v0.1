@@ -155,7 +155,7 @@ func TestDeveloperHTTPPrivateAccessRemainsDefaultDeny(t *testing.T) {
 func TestDeveloperHTTPDoesNotTrustForwardedIdentityHeaders(t *testing.T) {
 	payload := []byte("forwarded")
 	object := developerObjectRef(payload)
-	api := GatewayDeveloperAPI{Router: GatewayRouter{Cache: []GatewaySource{developerGatewaySourceStub{payload: payload}}, Authorizer: developerGatewayAuthorizerStub{}}}
+	api := GatewayDeveloperAPI{Router: GatewayRouter{PrivateStore: []GatewaySource{developerGatewaySourceStub{payload: payload}}, Authorizer: developerGatewayAuthorizerStub{}}}
 	handler := NewDeveloperHTTPHandler(api)
 	r := httptest.NewRequest(http.MethodGet, developerHTTPURL(object), nil)
 	r.Header.Set(DeveloperHeaderAccessMode, string(DeveloperAccessPrivate))

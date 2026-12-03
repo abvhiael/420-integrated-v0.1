@@ -17,7 +17,7 @@ contract StorageObjectManifestRepair420Test is StorageObjectManifestRegistry420T
         Env memory e = setup();
         (bytes32 agreementId, uint64 startTime,) = activateAgreement(e, 101);
         bytes32 manifestId = registerManifest(e);
-        bytes32 shardRoot = keccak256("repair-shard-root");
+        bytes32 shardRoot = keccak256("agreement-content-root");
         vm.prank(CONSUMER);
         e.manifests.registerPlacement(manifestId, 0, agreementId, shardRoot, 1_048_576);
         vm.prank(CONSUMER);
@@ -35,7 +35,7 @@ contract StorageObjectManifestRepair420Test is StorageObjectManifestRegistry420T
         (bytes32 agreementId,,) = activateAgreement(e, 102);
         bytes32 manifestId = registerManifest(e);
         vm.prank(CONSUMER);
-        e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("repair-shard-root"), 1_048_576);
+        e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1_048_576);
         vm.prank(CONSUMER);
         e.manifests.sealManifest(manifestId);
         vm.prank(CONSUMER);
@@ -49,7 +49,7 @@ contract StorageObjectManifestRepair420Test is StorageObjectManifestRegistry420T
         Env memory e = setup();
         (bytes32 oldAgreementId,, uint64 oldEndTime) = activateAgreement(e, 103);
         bytes32 manifestId = registerManifest(e);
-        bytes32 shardRoot = keccak256("repair-shard-root");
+        bytes32 shardRoot = keccak256("agreement-content-root");
         vm.prank(CONSUMER);
         bytes32 placementId = e.manifests.registerPlacement(manifestId, 0, oldAgreementId, shardRoot, 1_048_576);
         vm.prank(CONSUMER);
@@ -73,12 +73,27 @@ contract StorageObjectManifestRepair420Test is StorageObjectManifestRegistry420T
         require(e.manifests.isRetrievable(manifestId), "replacement not retrievable");
     }
 
+    function testA88ProviderDepartureInvalidatesQuorumAndPreservesHistory() public {
+        Env memory e=setup();
+        (bytes32 id,uint64 start,)=activateAgreement(e,88);
+        bytes32 mid=registerManifest(e);
+        vm.prank(CONSUMER); e.manifests.registerPlacement(mid,0,id,keccak256("agreement-content-root"),1_048_576);
+        vm.prank(CONSUMER); e.manifests.sealManifest(mid);
+        bytes32 cid=e.agreements.getAgreement(id).commitmentId;
+        bytes32 beforeHash=keccak256(abi.encode(e.commitments.getCommitment(cid)));
+        vm.warp(start);
+        require(e.manifests.isRetrievable(mid),"initial quorum");
+        vm.prank(PROVIDER); e.providers.setState(e.providerId,ResourceProviderRegistry420.State.SUSPENDED);
+        require(!e.manifests.isRetrievable(mid),"departed provider counted");
+        require(keccak256(abi.encode(e.commitments.getCommitment(cid)))==beforeHash,"historical commitment mutated");
+    }
+
     function testForeignControllerCannotReplaceExpiredPlacement() public {
         Env memory e = setup();
         (bytes32 oldAgreementId,, uint64 oldEndTime) = activateAgreement(e, 105);
         bytes32 manifestId = registerManifest(e);
         vm.prank(CONSUMER);
-        e.manifests.registerPlacement(manifestId, 0, oldAgreementId, keccak256("repair-shard-root"), 1_048_576);
+        e.manifests.registerPlacement(manifestId, 0, oldAgreementId, keccak256("agreement-content-root"), 1_048_576);
         vm.prank(CONSUMER);
         e.manifests.sealManifest(manifestId);
         vm.warp(uint256(oldEndTime) + 1);

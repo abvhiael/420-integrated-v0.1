@@ -60,6 +60,8 @@ A8_ABI_ADDITIONS = {
         abi_function("bindAgreementRegistry", "nonpayable", [("registry", "address")], []),
     ],
     "StorageAgreementRegistry420": [
+        # 8A.8: cancelled reservations may be released before their expiry.
+        abi_function("reservationCancelled", "view", [("agreementId", "bytes32")], [("", "bool")]),
         abi_function("reservationTerms", "view", [("agreementId", "bytes32")],
                      [("nodeId", "bytes32"), ("sizeBytes", "uint128"),
                       ("endTime", "uint64"), ("proposed", "bool")]),
@@ -90,6 +92,12 @@ def inplace_type(label, size):
 
 BYTES32 = inplace_type("bytes32", 32)
 A8_STORAGE_APPEND = {
+    # 8A.8: permanently prevent reuse of a backing agreement across placements.
+    "StorageObjectManifestRegistry420": [
+        {"label": "_usedAgreement", "slot": "3", "offset": 0,
+         "type": {"encoding": "mapping", "label": "mapping(bytes32 => bool)",
+                  "numberOfBytes": "32", "key": BYTES32, "value": inplace_type("bool", 1)}},
+    ],
     "StorageProofSchemeRegistry420": [
         {"label": "_verifierCodeHash", "slot": "1", "offset": 0,
          "type": {"encoding": "mapping", "label": "mapping(bytes32 => bytes32)",

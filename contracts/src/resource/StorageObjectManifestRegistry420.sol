@@ -46,6 +46,8 @@ contract StorageObjectManifestRegistry420 is I420System {
     mapping(bytes32 => Placement) private _placements;
     mapping(bytes32 => mapping(uint32 => bytes32)) private _placementByIndex;
 
+    mapping(bytes32 => bool) private _usedAgreement;
+
     error ZeroAddress();
     error InvalidManifest();
     error ManifestExists();
@@ -167,7 +169,8 @@ contract StorageObjectManifestRegistry420 is I420System {
         (StorageAgreementRegistry420.Agreement memory agreement, StorageCommitmentRegistry420.Commitment memory commitment) =
             _validatedBacking(manifest, agreementId, shardSizeBytes);
 
-        if (shardRoot != commitment.contentRoot) revert InvalidPlacement();
+        if (shardRoot != commitment.contentRoot || _usedAgreement[agreementId]) revert InvalidPlacement();
+        _usedAgreement[agreementId] = true;
         placementId = canonicalPlacementId(manifestId, shardIndex);
         if (_placements[placementId].exists) revert PlacementExists();
         _placements[placementId] = Placement({
@@ -216,7 +219,8 @@ contract StorageObjectManifestRegistry420 is I420System {
         (StorageAgreementRegistry420.Agreement memory agreement, StorageCommitmentRegistry420.Commitment memory commitment) =
             _validatedBacking(manifest, agreementId, placement.shardSizeBytes);
 
-        if (placement.shardRoot != commitment.contentRoot) revert InvalidPlacement();
+        if (placement.shardRoot != commitment.contentRoot || _usedAgreement[agreementId]) revert InvalidPlacement();
+        _usedAgreement[agreementId] = true;
         bytes32 oldAgreementId = placement.agreementId;
         bytes32 oldCommitmentId = placement.commitmentId;
         bytes32 oldNodeId = placement.nodeId;
@@ -287,7 +291,7 @@ contract StorageObjectManifestRegistry420 is I420System {
                 || agreement.manifestHash != manifest.manifestHash
                 || agreement.dataShards != manifest.dataShards || agreement.totalShards != manifest.totalShards
                 || agreement.state != StorageAgreementRegistry420.State.ACTIVE || agreement.commitmentId == bytes32(0)
-                || shardSizeBytes > agreement.sizeBytes
+                || shardSizeBytes != agreement.sizeBytes
         ) revert InvalidPlacement();
 
         commitment = commitments.getCommitment(agreement.commitmentId);

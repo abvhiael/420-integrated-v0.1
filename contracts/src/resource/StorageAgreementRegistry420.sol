@@ -304,6 +304,8 @@ contract StorageAgreementRegistry420 is I420System {
         emit AgreementCollateralReleased(agreementId);
     }
 
+    function reservationCancelled(bytes32 agreementId) external view returns (bool) { return _get(agreementId).state == State.CANCELLED; }
+
     function reservationTerms(bytes32 agreementId) external view returns (bytes32 nodeId, uint128 sizeBytes, uint64 endTime, bool proposed) {
         Agreement storage a = _get(agreementId);
         return (offers.getOffer(a.offerId).nodeId, a.sizeBytes, a.endTime, a.state == State.PROPOSED && block.timestamp < a.startTime && offers.isEffective(a.offerId));
@@ -314,7 +316,7 @@ contract StorageAgreementRegistry420 is I420System {
     function isEffective(bytes32 agreementId) external view returns (bool) {
         Agreement memory agreement = _agreements[agreementId];
         return agreement.exists && agreement.state == State.ACTIVE && block.timestamp >= agreement.startTime
-            && block.timestamp <= agreement.endTime && commitments.isLive(agreement.commitmentId);
+            && block.timestamp < agreement.endTime && capacity.isReservationActive(agreement.capacityReservationId) && commitments.isLive(agreement.commitmentId);
     }
 
     function _get(bytes32 agreementId) private view returns (Agreement storage agreement) {

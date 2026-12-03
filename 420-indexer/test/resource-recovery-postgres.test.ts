@@ -27,20 +27,21 @@ const bindings:Record<string,Record<string,Hex>>={
  [addresses.ResourceNodeRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.ResourceProviderRegistry420]:{collateral:addresses.ResourceProviderCollateral420,collateralCodeHash:hashes.ResourceProviderCollateral420},
  [addresses.ResourceProviderCollateral420]:{providers:addresses.ResourceProviderRegistry420,vault:addresses.AssetVault420,registry:addresses.VaultRegistry420,accounting:addresses.VaultAccounting420},
- [addresses.ResourceSessionRegistry420]:{offers:addresses.ResourceOfferRegistry420},
+ [addresses.ResourceSessionRegistry420]:{offers:addresses.ResourceOfferRegistry420,receiptRegistry:addresses.ResourceReceiptRegistry420,receiptRegistryCodeHash:hashes.ResourceReceiptRegistry420},
+ [addresses.ResourceReceiptRegistry420]:{sessions:addresses.ResourceSessionRegistry420,nodes:addresses.ResourceNodeRegistry420,offers:addresses.ResourceOfferRegistry420},
  [addresses.StorageCapacityRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.StorageCommitmentRegistry420]:{providers:addresses.ResourceProviderRegistry420},
  [addresses.StorageAgreementRegistry420]:{providers:addresses.ResourceProviderRegistry420,commitments:addresses.StorageCommitmentRegistry420,capacity:addresses.StorageCapacityRegistry420,settlementController:addresses.StorageSettlementRegistry420},
  [addresses.StorageSettlementRegistry420]:{agreements:addresses.StorageAgreementRegistry420,proofs:addresses.StorageProofRegistry420,approvedEscrow:storageEscrow.address,approvedEscrowCodeHash:storageEscrow.runtimeHash,approvedAssetPolicy:storageEscrow.assetPolicy,approvedReleasePolicy:storageEscrow.releasePolicy},
  [storageEscrow.address]:{registry:addresses.VaultRegistry420,accounting:addresses.VaultAccounting420,vaultId:storageEscrow.vaultId}
 };
-const abi=new Interface(['function vaultIdForAddress(address) view returns (bytes32)','function getService(bytes32) view returns (address,bytes32,bytes32,uint32,uint64,bool)','function resolveActive(bytes32) view returns (address,uint32)','function getRegistrationProfile(bytes32,uint32) view returns (uint8,bytes32,bytes32,bytes32)',...new Set(Object.values(bindings).flatMap(b=>Object.keys(b)).map(n=>'function '+n+'() view returns ('+(['collateralCodeHash','approvedEscrowCodeHash','approvedAssetPolicy','approvedReleasePolicy','vaultId'].includes(n)?'bytes32':'address')+')'))]);
+const abi=new Interface(['function vaultIdForAddress(address) view returns (bytes32)','function getService(bytes32) view returns (address,bytes32,bytes32,uint32,uint64,bool)','function resolveActive(bytes32) view returns (address,uint32)','function getRegistrationProfile(bytes32,uint32) view returns (uint8,bytes32,bytes32,bytes32)',...new Set(Object.values(bindings).flatMap(b=>Object.keys(b)).map(n=>'function '+n+'() view returns ('+(['collateralCodeHash','receiptRegistryCodeHash','approvedEscrowCodeHash','approvedAssetPolicy','approvedReleasePolicy','vaultId'].includes(n)?'bytes32':'address')+')'))]);
 const artifacts=await resourceEventArtifacts420();
 const interfaces=new Map([...artifacts].map(([n,v])=>[n,new Interface(v.abi as ConstructorParameters<typeof Interface>[0])]));
 const position=h(500),provider=h(501),penalty=h(502),reservation=h(503),owner=a(700),amount=(1n<<255n)+123n;
 class ResourceChain implements ChainSource420{
  readonly sourceId='resource-8a2-recovery-fixture';
- head=7n;fork=false;duplicate=false;wrongCode=false;wrongBinding=false;wrongGenesis=false;wrongRoot=false;wrongChain=false;missingAt=0;badReceipt=false;fabricate=false;malformed=false;
+ head=7n;fork=false;duplicate=false;wrongCode=false;wrongReceiptBinding=false;wrongReceiptHash=false;wrongBinding=false;wrongGenesis=false;wrongRoot=false;wrongChain=false;missingAt=0;badReceipt=false;fabricate=false;malformed=false;
  async chainId(){return this.wrongChain?421n:420n;}
  async blockNumber(){return this.head;}
  blockHash(n:number){return n===0?(this.wrongGenesis?h(99):h(1)):h(1000+n+(this.fork&&n>=6?1000:0));}
@@ -53,7 +54,7 @@ class ResourceChain implements ChainSource420{
  case 'getService':values=[addresses.ResourceRouter420,hashes.ResourceRouter420,id('420/RESOURCE/RELEASE/METADATA/V1'),1,1,true];break;
  case 'resolveActive':values=[addresses.ResourceRouter420,1];break;
  case 'getRegistrationProfile':values=[3,id('420/RESOURCE/AUDIT-8/DEPLOYMENT-PACKAGE/V1'),this.wrongRoot?h(999):root,id('420/RESOURCE/RESOURCE_ROUTER/INTERFACE/V1')];break;
- default:{const v=bindings[request.to]?.[p.name];if(!v)throw Error('unknown binding '+p.name);values=[this.wrongBinding&&p.name==='collateral'?a(999):v];}
+ default:{const v=bindings[request.to]?.[p.name];if(!v)throw Error('unknown binding '+p.name);values=[this.wrongBinding&&p.name==='collateral'||this.wrongReceiptBinding&&p.name==='receiptRegistry'?a(999):this.wrongReceiptHash&&p.name==='receiptRegistryCodeHash'?h(999):v];}
  }
  return abi.encodeFunctionResult(p.name,values) as Hex;}
  raw(n:number):IndexerLog[]{
@@ -77,7 +78,7 @@ class ResourceChain implements ChainSource420{
 }
 test('Resource deployment verifies complete registry graph and rejects incorrect authority',async()=>{
  await verifyResourceIndexerDeployment420(new ResourceChain(),pins);
- for(const key of ['wrongCode','wrongBinding','wrongGenesis','wrongRoot','wrongChain'] as const){const s=new ResourceChain();s[key]=true;await assert.rejects(verifyResourceIndexerDeployment420(s,pins),/Resource:/);}
+ for(const key of ['wrongCode','wrongReceiptBinding','wrongReceiptHash','wrongBinding','wrongGenesis','wrongRoot','wrongChain'] as const){const s=new ResourceChain();s[key]=true;await assert.rejects(verifyResourceIndexerDeployment420(s,pins),/Resource:/);}
 });
 const databaseUrl=process.env.INDEXER_PG_URL;
 class FaultDb extends PostgresSql420{

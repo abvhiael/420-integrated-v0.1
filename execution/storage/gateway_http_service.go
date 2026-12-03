@@ -30,6 +30,8 @@ type GatewayHTTPHandler struct {
 }
 
 func (h GatewayHTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	w.Header().Set("Vary", "X-420-Access-Mode, X-420-Subject, X-420-Session-ID, X-420-Capability, Authorization")
 	if r.URL.Path != "/v1/gateway" {
 		http.NotFound(w, r)
 		return
@@ -210,12 +212,15 @@ type gatewayRateEntry struct {
 	requests    uint32
 }
 
+const gatewayMaxRateClients = 4096
+
 type gatewayAbuseGuard struct {
 	sem     chan struct{}
 	rate    uint32
 	window  time.Duration
 	mu      sync.Mutex
 	clients map[string]gatewayRateEntry
+	nextSweep time.Time
 }
 
 func newGatewayAbuseGuard(policy GatewayHTTPPolicy) (*gatewayAbuseGuard, error) {
@@ -241,7 +246,16 @@ func (g *gatewayAbuseGuard) allowClient(remoteAddr string, now time.Time) (bool,
 	now = now.UTC()
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	entry := g.clients[host]
+	if !now.Before(g.nextSweep) {
+		for key, entry := range g.clients {
+			if now.Sub(entry.windowStart) >= g.window { delete(g.clients, key) }
+		}
+		g.nextSweep = now.Add(g.window)
+	}
+	entry, exists := g.clients[host]
+	if !exists && len(g.clients) >= gatewayMaxRateClients {
+		return false, g.window
+	}
 	if entry.windowStart.IsZero() || now.Sub(entry.windowStart) >= g.window {
 		g.clients[host] = gatewayRateEntry{windowStart: now, requests: 1}
 		return true, 0

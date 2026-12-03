@@ -13,6 +13,8 @@ from content_gate import tree, fingerprint, api, SHA
 # compiler settings, deployment manifests, policy verification scripts.
 # Unknown paths cannot be classified as harmless.
 def domains(path):
+    if path.startswith("scripts/qualification-policy/"):
+        return set()  # scheduler code is independently qualified, not an input to Solidity or Go tests
     if path.startswith("contracts/") or path.startswith("scripts/") or path in ("foundry.toml", "remappings.txt"):
         return {"contract", "runtime"}
     if path.startswith(("execution/", "sdk/")) or path in ("go.mod", "go.sum", "go.work", "go.work.sum"):

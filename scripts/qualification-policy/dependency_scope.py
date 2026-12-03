@@ -12,7 +12,7 @@ SERVICE = "services/bong-goggles-account-social/"
 # Only positive, narrow ownership rules may exclude a suite. Unknown inputs
 # (including shared build, package, route, transport and security files) run all.
 def owner(path):
-    if path.startswith(("evidence/backgammon/", "docs/evidence/backgammon/")):
+    if path.startswith(("evidence/", "docs/evidence/", "qualification/")):
         return "backgammon-evidence"
     if path == ".github/workflows/bg-backgammon-qualification.yml" or path.startswith("scripts/qualification-policy/backgammon_"):
         return "backgammon-policy"
@@ -35,7 +35,7 @@ def owner(path):
                 return game.replace("word-salad", "salad") + "-web"
     if path.startswith(SERVICE):
         p = path[len(SERVICE):]
-        if re.match(r"bg7[0-9a-z_]*_integration_test\.go$", p):
+        if re.match(r"bg[78][0-9a-z_]*_integration_test\.go$", p):
             return "backgammon-integration"
         if p.startswith("classic_backgammon_rules"):
             return "backgammon-rules"

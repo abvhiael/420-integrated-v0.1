@@ -62,7 +62,19 @@ jobs:
           python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/economic" --owner test/StorageSettlementRegistry420.t.sol
           cp "$STORAGE_SDK_BUNDLE/StorageShardVerifier.sol" "$RUNNER_TEMP/economic/src/"
           cp contracts/test/fixtures/resource/StorageRetainedEconomic420.sol.template "$RUNNER_TEMP/economic/test/StorageRetainedEconomic420.t.sol"
-          forge test --root "$RUNNER_TEMP/economic" --ffi --match-contract '^StorageRetainedEconomic420Test$' --match-test '^testA877ActualProofPaymentAndRefund$' -vvvv | tee "$RUNNER_TEMP/evidence/economic.log"
+          forge test --root "$RUNNER_TEMP/economic" --ffi --match-contract '^StorageRetainedEconomic420Test$' --match-test '^testA877ActualProofPaymentAndRefund' -vvvv | tee "$RUNNER_TEMP/evidence/economic.log"
+          grep -E '\[PASS\] testA877ActualProofPaymentAndRefund\(\)' "$RUNNER_TEMP/evidence/economic.log"
+          grep -E '1 passed; 0 failed; 0 skipped' "$RUNNER_TEMP/evidence/economic.log"
+          grep -Eq '^0x[0-9a-fA-F]{576}
+          cp "$STORAGE_ECON_OUTPUT" "$RUNNER_TEMP/evidence/proof.hex"
+          (cd "$RUNNER_TEMP/evidence"; sha256sum *.log revision.txt proof.hex > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a7-7-economic-evidence
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+ "$STORAGE_ECON_OUTPUT"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision.txt"
           cp "$STORAGE_ECON_OUTPUT" "$RUNNER_TEMP/evidence/proof.hex"
           (cd "$RUNNER_TEMP/evidence"; sha256sum *.log revision.txt proof.hex > SHA256SUMS)

@@ -98,6 +98,8 @@ type GatewayRouter struct {
 	Store      []GatewaySource
 	Discovery  GatewayDiscovery
 	Authorizer GatewayAccessAuthorizer
+	// PrivateStore is a dedicated, non-public custody path. Private requests never enter shared cache or discovery.
+	PrivateStore []GatewaySource
 }
 
 type gatewayRouteSource struct {
@@ -114,6 +116,19 @@ func (g GatewayRouter) Route(ctx context.Context, req GatewayRequest) (GatewayRe
 		return GatewayResult{}, err
 	}
 	if ctx.Err() != nil {
+		return GatewayResult{}, ErrGatewayRoute
+	}
+	if req.Access.Mode == GatewayAccessPrivate {
+		for i, source := range g.PrivateStore {
+			if ctx.Err() != nil { return GatewayResult{}, ctx.Err() }
+			if source == nil { continue }
+			payload, err := source.FetchGatewayObject(ctx, req)
+			if err == nil && ctx.Err() == nil && verifyCachePayload(req.CacheKey, payload) == nil {
+				// Recheck revocation/expiry after potentially slow upstream retrieval.
+				if err := g.authorize(ctx, req); err != nil { return GatewayResult{}, err }
+				return GatewayResult{Payload:payload,Tier:"store",Source:i},nil
+			}
+		}
 		return GatewayResult{}, ErrGatewayRoute
 	}
 	attempts := make([]GatewayAttempt, 0, len(g.Cache)+len(g.Store))
@@ -278,6 +293,7 @@ type HTTPGatewayCacheSource struct {
 }
 
 func (s HTTPGatewayCacheSource) FetchGatewayObject(ctx context.Context, req GatewayRequest) ([]byte, error) {
+	if req.Access.Mode == GatewayAccessPrivate { return nil, ErrGatewayUnauthorized }
 	base := strings.TrimRight(strings.TrimSpace(s.BaseURL), "/")
 	if base == "" {
 		return nil, ErrGatewayRoute

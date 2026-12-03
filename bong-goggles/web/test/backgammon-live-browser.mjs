@@ -54,6 +54,36 @@ try{
  await actor.page.locator('a[href="/games/backgammon/play?session='+session+'"]').click();
  await ready(actor.page);
  await actor.page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
+ // Test a durable command copied into another session's storage namespace.
+ // Use the real controller, actual stored command and authenticated backend.
+ const isolation=await actor.page.evaluate(async ({state,session})=>{
+  const {BackgammonController}=await import('/core/backgammon-session.js');
+  const entries=state.origins.flatMap(o=>o.localStorage).filter(e=>e.name.startsWith('bg.pending.v1:'));
+  const original=entries.find(e=>JSON.parse(e.value).id===session);
+  if(!original)throw Error('original pending command missing from retained storage');
+  const pending=JSON.parse(original.value);
+  const other=crypto.randomUUID();
+  const c=new BackgammonController({enabled:true,fetchImpl:(url,init)=>{
+   if(init?.method==='POST'&&String(url).includes('/action'))posts.push(String(url));
+   return fetch(url,init);
+  }});
+  const posts=[];
+  // A valid account with an unrelated session must not replay the original.
+  localStorage.setItem(original.name,original.value);
+  await c.refresh(other);
+  const untouched=localStorage.getItem(original.name)===original.value;
+  const wrongKey=c.key(pending.actor,other);
+  localStorage.setItem(wrongKey,original.value);
+  c.reset();await c.refresh(other);
+  const rejected=c.state.status==='recovering'&&c.state.session===null&&c.pending===null;
+  localStorage.removeItem(wrongKey);localStorage.removeItem(original.name);
+  c.reset();
+  return {untouched,rejected,posts};
+ },{state,session});
+ assert.equal(isolation.untouched,true,'unrelated session consumed original pending command');
+ assert.equal(isolation.rejected,true,'mismatched stored session accepted');
+ assert.deepEqual(isolation.posts,[],'cross-session command reached action endpoint');
+ console.log('BG74 cross-session negative-path: mismatched durable command rejected before submission; original retained');
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
  const message='BG73 live chat '+width;

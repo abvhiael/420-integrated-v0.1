@@ -1,0 +1,104 @@
+[
+  {
+    "run_id": 47173054997,
+    "artifacts": [
+      {
+        "id": 15759537724,
+        "name": "resource-8a8-runtime",
+        "digest": "sha256:dbe25f8093187fb1616cbab90e0521485d1c3521cfc6e67ce1792649b02fc6c0",
+        "size_in_bytes": 7031
+      },
+      {
+        "id": 15759224803,
+        "name": "resource-8a8-contracts-hardening",
+        "digest": "sha256:40e3081c20a3a00a76d73b9cf6e4e0393f9817108d5bcb20bdcc10a989b8bcd1",
+        "size_in_bytes": 2759
+      },
+      {
+        "id": 15758893331,
+        "name": "resource-8a8-contracts-ci",
+        "digest": "sha256:84ff293a94648945fc8cac5c7c00bcf9f05753def288c0e47f1897ca2a554c36",
+        "size_in_bytes": 2758
+      }
+    ]
+  },
+  {
+    "run_id": 47173055304,
+    "artifacts": [
+      {
+        "id": 15759825821,
+        "name": "resource-8a2-indexer-qualification",
+        "digest": "sha256:3d511891a5255814e1e69fec1a4dab7d95ee059bcd479c2239819830a47617d5",
+        "size_in_bytes": 509
+      },
+      {
+        "id": 15757509119,
+        "name": "qualification-content-decision-431172336",
+        "digest": "sha256:e41d038eadd0f5c0ee8a2b59e5a99b3565a93b1b3b15d177b5ab1a7f055f311e",
+        "size_in_bytes": 254
+      }
+    ]
+  },
+  {
+    "run_id": 47173055244,
+    "artifacts": [
+      {
+        "id": 15760520073,
+        "name": "resource-8a3-compiler-evidence",
+        "digest": "sha256:48c2d8706f4b1b340b1ff0601b38da751d681f87b872624a45ac41873faebfc9",
+        "size_in_bytes": 74569
+      },
+      {
+        "id": 15760150739,
+        "name": "resource-8a2-compiler-evidence",
+        "digest": "sha256:15facd7a7eda77fbf77b3403dc1936c2657f681d4ad448cc8495343084883bb6",
+        "size_in_bytes": 44821
+      },
+      {
+        "id": 15758754593,
+        "name": "qualification-content-decision-431072703",
+        "digest": "sha256:302455380e4effc5ee8c5056dba4509375026f82717e63c57173b18d0777473d",
+        "size_in_bytes": 254
+      }
+    ]
+  },
+  {
+    "run_id": 47173055044,
+    "artifacts": [
+      {
+        "id": 15759319780,
+        "name": "resource-a11-1-compiler-evidence",
+        "digest": "sha256:05ad928eae28518ff3e4057548a809088e6f180aa8602a71bc31db770134b3a9",
+        "size_in_bytes": 619942
+      }
+    ]
+  },
+  {
+    "run_id": 47173054982,
+    "artifacts": [
+      {
+        "id": 15759976711,
+        "name": "resource-8a6-hardening",
+        "digest": "sha256:289312fd84d2f76f1bb6f2fc8e0f0af69ff2d49cf051b260c35ff7d8bece534c",
+        "size_in_bytes": 1341
+      },
+      {
+        "id": 15759504668,
+        "name": "resource-8a6-ci",
+        "digest": "sha256:8f7b26973849dc1a54c341b2155e9e6f8de8a0847244bfe87d3a843fbc6f2064",
+        "size_in_bytes": 1339
+      }
+    ]
+  },
+  {
+    "run_id": 47173055319,
+    "artifacts": [
+      {
+        "id": 15758848139,
+        "name": "qualification-content-decision-373712775",
+        "digest": "sha256:5a8c0347a186b5597f64023efa182ef2c8274c2c1610d38108baad273d70e38b",
+        "size_in_bytes": 254
+      }
+    ]
+  }
+]

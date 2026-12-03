@@ -1,4 +1,5 @@
 import {createAccountSocialClient,isSubjectID} from './account-social.js';
+import {normalizeClassicRoom} from './classic-rooms.js';
 import {normalizeAccountIdentity} from './account-identity.js';
 import {validateBackgammonBoard} from './backgammon-interactive.js';
 const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
@@ -6,7 +7,7 @@ const access=r=>{if([401,403,404].includes(r?.status)){const e=Error('Match acce
 export function normalizeBackgammonSession(r,id){
  const s=r?.data?.session;
  if(!safe(r)||!isSubjectID(id)||s?.id!==id||!isSubjectID(s.roomId)||s.gameId!=='backgammon'||s.seatCount!==2||![0,1].includes(s.viewerSeat)||!['active','finished','resigned','timed_out'].includes(s.status))return null;
- try{const p=validateBackgammonBoard(s.privateView,[],s.viewerSeat,s.sequence);return {id,roomId:s.roomId,seat:p.seat,sequence:p.sequence,view:p.view,status:s.status};}catch{return null;}
+ try{const p=validateBackgammonBoard(s.privateView,[],s.viewerSeat,s.sequence);return {id,roomId:s.roomId,seat:p.seat,sequence:p.sequence,view:p.view,status:s.status,winnerSeat:s.winnerSeat??null};}catch{return null;}
 }
 export class BackgammonController{
  constructor({enabled=false,fetchImpl=fetch,onChange=()=>{},storage=globalThis.localStorage}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.storage=storage;this.confirmed=null;this.scope=null;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.state={status:'idle',session:null,actions:[],players:[]};}
@@ -40,6 +41,20 @@ export class BackgammonController{
  if(await this.principal()!==actor)throw Object.assign(Error('Identity changed'),{status:403});
  if(g!==this.generation)return;this.emit({status:'ready',session:s,actions,players:roster});
  }catch(e){if(g===this.generation)this.fail(e);}finally{if(g===this.generation)this.busy=false;}
+ }
+ async rematch(){
+ const s=this.state.session,actor=this.actor;if(this.busy||this.pending||this.state.status!=='ready'||!s||s.status==='active'||!actor)return null;
+ const g=++this.generation;this.busy=true;
+ try{
+ if(await this.principal()!==actor||g!==this.generation)return null;
+ const key='bg.rematch.v1:'+actor+':'+s.id;
+ const requestId=this.storage?.getItem(key)||globalThis.crypto.randomUUID();if(!isSubjectID(requestId))throw Error('Invalid rematch request');
+ this.storage?.setItem(key,requestId);
+ const r=access(await this.client.request('/v1/classic-sessions/'+s.id+'/rematch',{method:'POST',body:{requestId}}));
+ const room=r.status===201&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false&&r.data?.playable===false?normalizeClassicRoom(r.data.room,true):null;
+ if(await this.principal()!==actor||g!==this.generation||room?.gameId!=='backgammon'||room.host!==actor||room.variantId!==(s.view.target?'match-'+s.view.target:'single'))return null;
+ return room.id;
+ }catch(e){if(g===this.generation)this.fail(e);return null;}finally{if(g===this.generation)this.busy=false;}
  }
  async act(action,sequence,kind='move'){const s=this.state.session;if(this.busy||this.pending||this.state.status!=='ready'||!s||sequence!==s.sequence||s.status!=='active'||!['move','resign','cancel'].includes(kind)||kind==='move'&&!this.state.actions.some(a=>JSON.stringify(a)===JSON.stringify(action)))throw Error('Action unavailable');
  const requestId=globalThis.crypto.randomUUID();this.save({id:s.id,seat:s.seat,actor:this.actor,body:{requestId,expectedSequence:s.sequence+1,action:kind,...(kind==='move'?{move:action}:{})}});const g=++this.generation;this.busy=true;this.emit({status:'submitting',actions:[]});

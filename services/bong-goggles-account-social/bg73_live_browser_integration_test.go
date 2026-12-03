@@ -18,7 +18,7 @@ import (
 // PostgreSQL. The loopback gateway only adapts the fixture origin/host and
 // serves static assets; it does not fabricate API responses or identity.
 func TestBG73LiveBrowserMultiplayer(t *testing.T){
- store,h,a,b,broker:=bg73Fixture(t,"198.51.100.229")
+ store,h,a,b,broker:=bg81IsolatedFixture(t,"198.51.100.229")
  outsider:=bc05Login(t,h,broker,extraThird,"198.51.100.230")
  root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)}
  files:=http.FileServer(http.Dir(root))
@@ -52,11 +52,10 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
   if e!=nil{t.Fatalf("browser %s: %v\n%s",width,e,output)}
   t.Logf("browser %s: %s",width,output)
   got:=bg73Read(t,h,a,s.ID)
-  if got.Sequence!=s.Sequence+1{t.Fatal("browser duplicate or missing action",got.Sequence)}
+  if got.Sequence!=s.Sequence+2||got.Status!="resigned"||got.WinnerSeat==nil||*got.WinnerSeat!=0{t.Fatal("browser move and resignation settlement",got)}
   var n int
   if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_room_messages WHERE room_id=$1",r.ID).Scan(&n);e!=nil||n!=1{t.Fatal("browser chat persistence",n,e)}
   if e=h.Sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}
-  if w:=bc06Act(t,h,a,s.ID,"resign",got.Sequence+1,nil,bc06ActionID(t));w.Code!=200{t.Fatal("fixture finish",w.Code)}
   bg73AdvanceWindow(t,h)
  }
 }

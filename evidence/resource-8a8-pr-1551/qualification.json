@@ -1,0 +1,109 @@
+{
+  "qualified_head": "f1a4fa4fa6afe1b7a09d95b145bd96aa41892340",
+  "pr": 1551,
+  "step": "8A.8",
+  "runs": [
+    {
+      "id": 47173055214,
+      "name": "420Bet Dice Client",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173054997,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055304,
+      "name": "Resource 8A2 Indexer durable qualification",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055244,
+      "name": "Resource 8A2 compiler artifact reconciliation",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055406,
+      "name": "420Bet Dice Level 1",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055573,
+      "name": "Resource A10.1 Governance administration",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055240,
+      "name": "Resource A10.3 Governance negative tests",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055547,
+      "name": "Resource A10.2 Emergency behaviour",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055113,
+      "name": "Resource A9.3 Account lifecycle",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055585,
+      "name": "node420 Release Gate",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055180,
+      "name": "Resource A9.1 Smart Account principal",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055044,
+      "name": "Resource A11.1 Compiler artifact qualification",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173054961,
+      "name": "420Docs Qualification",
+      "conclusion": "skipped",
+      "status": "completed"
+    },
+    {
+      "id": 47173054982,
+      "name": "Resource 8A6 storage custody",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055153,
+      "name": "420Bet Poker WS7 Consolidated Adversarial Security",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055319,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 47173055186,
+      "name": "Resource A12 authorization hardening",
+      "conclusion": "success",
+      "status": "completed"
+    }
+  ]
+}

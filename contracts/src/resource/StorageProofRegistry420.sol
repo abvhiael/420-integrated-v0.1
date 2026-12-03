@@ -83,7 +83,7 @@ contract StorageProofRegistry420 is I420System {
         bytes32 commitmentId=agreement.commitmentId;
         StorageCommitmentRegistry420.Commitment memory commitment=commitments.getCommitment(commitmentId);
         if(a.agreementForCommitment(commitmentId)!=agreementId || commitment.proofSchemeId!=agreement.proofSchemeId
-            || commitment.contentRoot!=agreement.contentRoot || commitments.collateralReleased(commitmentId)
+            || commitment.contentRoot!=agreement.contentRoot || commitment.sizeBytes!=3968 || agreement.sizeBytes!=3968 || commitments.collateralReleased(commitmentId)
             || commitments.collateralReservation(commitmentId)==0 || !nodes.isActiveFor(commitment.nodeId,ResourceIds420.SERVICE_STORE)) revert InvalidProof();
         if(msg.sender!=nodes.getNode(commitment.nodeId).operatorAccount && msg.sender!=commitments.providers().getProvider(commitment.providerId).operatorAccount) revert InvalidProof();
         bytes32 settlementId=a.settlementForAgreement(agreementId);
@@ -149,7 +149,8 @@ contract StorageProofRegistry420 is I420System {
     function isProductionAgreement(address registry, bytes32 agreementId) external view virtual returns (bool) {
         if (address(productionAgreements) != registry || registry == address(0)) return false;
         StorageAgreementRegistry420.Agreement memory a = productionAgreements.getAgreement(agreementId);
-        return schemes.isProductionScheme(a.proofSchemeId) && a.sizeBytes <= 65504;
+        return schemes.isProductionScheme(a.proofSchemeId) && schemes.isActive(a.proofSchemeId)
+            && (schemes.getScheme(a.proofSchemeId).specHash==PRIVATE_SPEC ? a.sizeBytes==3968 : a.sizeBytes<=65504);
     }
     function matchesProductionReceipt(bytes32 proofId, bytes32 agreementId, bytes32 challengeId, uint64 epoch) external view virtual returns(bool) {
         ProofReceipt memory receipt = _proofs[proofId];

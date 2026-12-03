@@ -22,6 +22,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
    if(select.selectedOptions[0]?.disabled)select.value=String(range[0]);
    const options=create.querySelector('[data-labyrinth-room-format]');
    if(options){options.hidden=!(game==='labyrinth-cribbage'&&Number(select.value)===4);}
+   const bg=create.querySelector('[data-bg-room-format]');if(bg)bg.hidden=game!=='backgammon';
    if(game!=='labyrinth-cribbage')create.elements.namedItem('format').value='partnerships';
   };
   create.elements.namedItem('gameId')?.addEventListener('change',syncSeats);
@@ -34,7 +35,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
     const next=await classicRoomsController.act('create',{
      gameId,visibility:data.get('visibility'),
      seatCount:Number(data.get('seatCount')),
-     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):''
+     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):gameId==='backgammon'?data.get('bgFormat'):''
     });
     if(next.status==='ready'&&next.selected?.id&&next.selected.gameId===gameId){
      history.pushState({},'','/games/rooms/'+next.selected.id);

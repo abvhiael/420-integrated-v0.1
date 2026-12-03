@@ -4,6 +4,7 @@ on:
     paths:
       - 'bong-goggles/web/**'
       - 'services/bong-goggles-account-social/**'
+      - 'cmd/bong-goggles-social/**'
       - 'scripts/qualification-policy/**'
       - '.github/workflows/bg-backgammon-qualification.yml'
       - '.github/workflows/qualification-dependency-*.yml'
@@ -14,6 +15,123 @@ permissions:
   contents: read
   actions: read
 jobs:
+  scope-integration:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: backgammon-integration
+  integration:
+    needs: scope-integration
+    if: needs.scope-integration.outputs.required == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify SHA and record dependency fingerprint
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification
+          python3 scripts/qualification-policy/test_dependency_scope.py
+          python3 scripts/qualification-policy/backgammon_reuse_test.py
+          python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-integration > qualification/integration.sha256
+      - name: Locate successful identical qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/backgammon_reuse.py integration
+      - uses: actions/setup-go@v5
+        if: steps.reuse.outputs.reused != 'true'
+        with:
+          go-version-file: go.mod
+      - name: PostgreSQL multiplayer, restart, TCP recovery and security (race)
+        if: steps.reuse.outputs.reused != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          selector='^(TestBG73(PointMatchCubeAndCrawford|AuthenticatedBots|PrivateRoomAuthorizationConcurrentReplayResignationChat)|TestBG75(AuthenticationAuthorization|BGameplayIntegrity|BBackgammonChatSecurity)|TestBG71(RoomChatAcceptanceAndSecurity|ChatRestrictedRole)|TestBG7AuthenticatedBackendProcessRestart|TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery)$'
+          go test -tags account420_integration -list "$selector" ./services/bong-goggles-account-social | tee qualification/integration-discovery.log
+          for test in TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
+            grep -Fx "$test" qualification/integration-discovery.log
+          done
+          go test -v -race -tags account420_integration -timeout=24m -count=1 ./services/bong-goggles-account-social -run "$selector" | tee qualification/integration-postgres.log
+          for test in TestBG73PointMatchCubeAndCrawford TestBG73AuthenticatedBots TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat TestBG75AuthenticationAuthorization TestBG75BGameplayIntegrity TestBG75BBackgammonChatSecurity TestBG71RoomChatAcceptanceAndSecurity TestBG71ChatRestrictedRole TestBG7AuthenticatedBackendProcessRestart TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery; do
+            grep -F -- "--- PASS: $test (" qualification/integration-postgres.log
+          done
+      - name: Static analysis, restricted backend build and activation
+        if: steps.reuse.outputs.reused != 'true'
+        run: |
+          set -o pipefail
+          go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+          go build -o /tmp/bg7-qualified-social ./cmd/bong-goggles-social
+          go test -v -race -count=1 ./cmd/bong-goggles-social -run '^TestBackgammonActivationFailsClosed$' | tee qualification/integration-activation.log
+          grep -F -- '--- PASS: TestBackgammonActivationFailsClosed (' qualification/integration-activation.log
+      - uses: actions/setup-node@v4
+        if: steps.reuse.outputs.reused != 'true'
+        with:
+          node-version: '22'
+      - name: Actual authenticated Chromium multiplayer (desktop, tablet, mobile)
+        if: steps.reuse.outputs.reused != 'true'
+        working-directory: bong-goggles/web
+        run: |
+          set -o pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+          cd ../..
+          go test -v -race -tags account420_integration,bg73_browser -timeout=8m -count=1 ./services/bong-goggles-account-social -run '^TestBG73LiveBrowserMultiplayer$' | tee qualification/integration-chromium.log
+          grep -F -- '--- PASS: TestBG73LiveBrowserMultiplayer (' qualification/integration-chromium.log
+          for width in 1366 768 390; do
+            grep -F "browser $width:" qualification/integration-chromium.log
+            for peer in a b; do
+              test -s "bong-goggles/web/backgammon-live-$width-$peer.png"
+            done
+          done
+          cp bong-goggles/web/backgammon-live-*.png qualification/
+      - name: Published frontend modules, historical asset ceilings and activation
+        if: steps.reuse.outputs.reused != 'true'
+        working-directory: bong-goggles/web
+        run: |
+          set -o pipefail
+          npm install --no-package-lock --no-audit --no-fund
+          node --test test/backgammon-foundation.test.js test/backgammon-frontend-budget.test.js test/backgammon-activation.test.js | tee ../../qualification/integration-frontend.log
+          npm run check
+          npm run build
+          node scripts/qualify-web.mjs | tee ../../qualification/integration-budget.log
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/integration.status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backgammon-integration-qualification
+          path: qualification/
+          if-no-files-found: error
   scope-art:
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
@@ -63,6 +181,12 @@ jobs:
           node test/backgammon-visual-browser.mjs
           node test/backgammon-art-atlas-browser.mjs
           cp backgammon-art-*.png ../../qualification/
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/art.status
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-art-qualification
@@ -101,6 +225,12 @@ jobs:
           go-version-file: go.mod
       - run: go test -race -count=1 ./services/bong-goggles-account-social -run '^TestBackgammon' -v
         if: steps.reuse.outputs.reused != 'true'
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/rules.status
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-rules-qualification
@@ -147,6 +277,12 @@ jobs:
             echo 'AI not implemented; admission remains locked'
             node --test bong-goggles/web/test/backgammon-foundation.test.js
           fi
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/ai.status
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-ai-qualification
@@ -202,6 +338,12 @@ jobs:
           node test/backgammon-gameplay-browser.mjs
           node test/classic-room-chat-browser.mjs
           cp backgammon-frontend-*.png ../../qualification/
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/frontend.status
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-frontend-qualification
@@ -242,8 +384,76 @@ jobs:
         if: steps.reuse.outputs.reused != 'true'
       - run: go vet ./services/bong-goggles-account-social
         if: steps.reuse.outputs.reused != 'true'
+      - name: Record executed or reused qualification
+        env:
+          REUSED: ${{ steps.reuse.outputs.reused }}
+        run: |
+          if [ "$REUSED" = true ]; then status=reused; else status=executed; fi
+          printf '%s\n' "$status" > qualification/backend.status
       - uses: actions/upload-artifact@v4
         with:
           name: backgammon-backend-qualification
           path: qualification/
+          if-no-files-found: error
+
+  qualification-summary:
+    if: always()
+    needs: [scope-art, art, scope-rules, rules, scope-ai, ai, scope-frontend, frontend, scope-backend, backend, scope-integration, integration]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: backgammon-*-qualification
+          path: qualification
+        if: ${{ needs.art.result == 'success' || needs.rules.result == 'success' || needs.ai.result == 'success' || needs.frontend.result == 'success' || needs.backend.result == 'success' || needs.integration.result == 'success' }}
+      - name: Distinguish executed, reused and skipped unaffected lanes
+        env:
+          ART: ${{ needs.art.result }}
+          RULES: ${{ needs.rules.result }}
+          AI: ${{ needs.ai.result }}
+          FRONTEND: ${{ needs.frontend.result }}
+          BACKEND: ${{ needs.backend.result }}
+          INTEGRATION: ${{ needs.integration.result }}
+          SCOPE_ART: ${{ needs.scope-art.result }}
+          SCOPE_RULES: ${{ needs.scope-rules.result }}
+          SCOPE_AI: ${{ needs.scope-ai.result }}
+          SCOPE_FRONTEND: ${{ needs.scope-frontend.result }}
+          SCOPE_BACKEND: ${{ needs.scope-backend.result }}
+          SCOPE_INTEGRATION: ${{ needs.scope-integration.result }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          summary = {}
+          failed = False
+          for lane in ('art','rules','ai','frontend','backend','integration'):
+              result = os.environ[lane.upper()]
+              scope = os.environ['SCOPE_' + lane.upper()]
+              if scope != 'success':
+                  status = 'scope-failed'
+              elif result == 'skipped':
+                  status = 'skipped-unaffected'
+              elif result == 'success':
+                  receipt = Path(f'qualification/backgammon-{lane}-qualification/{lane}.status')
+                  status = receipt.read_text().strip() if receipt.is_file() else 'missing-receipt'
+                  if status not in ('executed','reused'):
+                      status = 'invalid-receipt'
+              else:
+                  status = result
+              summary[lane] = status
+              failed |= status not in ('executed','reused','skipped-unaffected')
+          Path('qualification-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('## Backgammon qualification\n\n| Lane | Status |\n|---|---|\n')
+              for lane,status in summary.items():
+                  out.write(f'| {lane} | {status} |\n')
+          print(json.dumps(summary))
+          if failed:
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backgammon-qualification-summary
+          path: qualification-summary.json
           if-no-files-found: error

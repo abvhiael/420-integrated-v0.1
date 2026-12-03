@@ -6,7 +6,7 @@ import re
 import subprocess
 
 SCOPES = {"chess", "salad-backend", "salad-web", "auth", "cribbage",
-          "labyrinth-social", "labyrinth-final", "memory", "checkers-art", "checkers-web", "checkers-backend", "backgammon-art", "backgammon-web", "backgammon-backend", "backgammon-rules", "backgammon-ai"}
+          "labyrinth-social", "labyrinth-final", "memory", "checkers-art", "checkers-web", "checkers-backend", "backgammon-art", "backgammon-web", "backgammon-backend", "backgammon-rules", "backgammon-ai", "backgammon-integration"}
 WEB = "bong-goggles/web/"
 SERVICE = "services/bong-goggles-account-social/"
 # Only positive, narrow ownership rules may exclude a suite. Unknown inputs
@@ -16,6 +16,8 @@ def owner(path):
         return "backgammon-evidence"
     if path == ".github/workflows/bg-backgammon-qualification.yml" or path.startswith("scripts/qualification-policy/backgammon_"):
         return "backgammon-policy"
+    if path.startswith("cmd/bong-goggles-social/") and path.split("/")[-1].startswith("backgammon_") and path.endswith("_test.go"):
+        return "backgammon-integration"
     if path.startswith(WEB):
         p = path[len(WEB):]
         for game, stem in (("labyrinth", "labyrinth-cribbage"), ("cribbage", "cribbage"),
@@ -33,6 +35,8 @@ def owner(path):
                 return game.replace("word-salad", "salad") + "-web"
     if path.startswith(SERVICE):
         p = path[len(SERVICE):]
+        if re.match(r"bg7[0-9a-z_]*_integration_test\.go$", p):
+            return "backgammon-integration"
         if p.startswith("classic_backgammon_rules"):
             return "backgammon-rules"
         if p.startswith(("classic_backgammon_ai", "classic_backgammon_bots")):
@@ -44,11 +48,12 @@ def owner(path):
 
 DEPENDENTS = {
     "backgammon-evidence": set(),
-    "backgammon-policy": {"backgammon-art", "backgammon-rules", "backgammon-ai", "backgammon-web", "backgammon-backend"},
-    "backgammon-rules": {"backgammon-rules", "backgammon-ai", "backgammon-backend", "backgammon-web"},
-    "backgammon-ai": {"backgammon-ai", "backgammon-backend"},
-    "backgammon-art": {"backgammon-art"}, "backgammon-web": {"backgammon-web"},
-    "backgammon-backend": {"backgammon-backend", "backgammon-web", "memory"},
+    "backgammon-policy": {"backgammon-art", "backgammon-rules", "backgammon-ai", "backgammon-web", "backgammon-backend", "backgammon-integration"},
+    "backgammon-integration": {"backgammon-integration"},
+    "backgammon-rules": {"backgammon-rules", "backgammon-ai", "backgammon-backend", "backgammon-web", "backgammon-integration"},
+    "backgammon-ai": {"backgammon-ai", "backgammon-backend", "backgammon-integration"},
+    "backgammon-art": {"backgammon-art", "backgammon-integration"}, "backgammon-web": {"backgammon-web", "backgammon-integration"},
+    "backgammon-backend": {"backgammon-backend", "backgammon-web", "memory", "backgammon-integration"},
     "labyrinth-art": set(), "labyrinth-web": {"labyrinth-social", "labyrinth-final"},
     "labyrinth-backend": {"labyrinth-social", "labyrinth-final", "memory"},
     "cribbage-art": {"cribbage"}, "cribbage-web": {"cribbage", "labyrinth-social", "labyrinth-final"},
@@ -67,7 +72,7 @@ def classify(paths):
     owners = set()
     for path in paths:
         group = owner(path)
-        if group == "shared-or-unknown" or (not group.endswith("-art") and SENSITIVE.search(path.split("/")[-1])):
+        if group == "shared-or-unknown" or (group != "backgammon-integration" and not group.endswith("-art") and SENSITIVE.search(path.split("/")[-1])):
             return set(SCOPES), "shared/security/unknown: " + path
         owners.add(group)
     if not owners:

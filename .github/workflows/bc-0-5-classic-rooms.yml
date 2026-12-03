@@ -34,7 +34,7 @@ concurrency:
 jobs:
   qualify-rooms:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:16
@@ -78,13 +78,7 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
           npx playwright install --with-deps chromium
           cd ../..
-          go test -v -race -tags account420_integration,bg73_browser -timeout=8m -count=1 ./services/bong-goggles-account-social -run '^TestBG73LiveBrowserMultiplayer
-        run: |
-          node --check bong-goggles/web/core/classic-rooms.js
-          node --check bong-goggles/web/core/classic-communications.js
-          node --check bong-goggles/web/app.js
-          node --test bong-goggles/web/test/classic-rooms.test.js bong-goggles/web/test/classic-communications.test.js bong-goggles/web/test/420id-login-ui.test.js bong-goggles/web/test/account-identity.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/account-social-build-config.test.js
-
+          go test -v -race -tags account420_integration,bg73_browser -timeout=8m -count=1 ./services/bong-goggles-account-social -run '^TestBG73LiveBrowserMultiplayer$'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

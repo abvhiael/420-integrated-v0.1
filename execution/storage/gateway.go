@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"sort"
@@ -209,6 +210,9 @@ func (g GatewayRouter) authorize(ctx context.Context, req GatewayRequest) error 
 		mode = GatewayAccessPublic
 	}
 	if mode == GatewayAccessPublic {
+		if g.Authorizer != nil {
+			if _, ok := g.Authorizer.(GatewayPublicAccessGuard); !ok { return ErrGatewayUnauthorized }
+		}
 		if guard, ok := g.Authorizer.(GatewayPublicAccessGuard); ok {
 			if err := guard.AuthorizeGatewayPublicRead(ctx, req); err != nil {
 				return fmt.Errorf("%w: public object policy denied", ErrGatewayUnauthorized)
@@ -309,9 +313,10 @@ func gatewayHTTPGet(ctx context.Context, client *http.Client, endpoint, token st
 
 func gatewayHTTPGetWithRetry(ctx context.Context, client *http.Client, endpoint, token string, size uint64, policy GatewayRetryPolicy) ([]byte, error) {
 	policy = policy.normalized()
-	if client == nil {
-		client = http.DefaultClient
-	}
+	if err := ValidateResourceHTTPOrigin(strings.SplitN(endpoint, "?", 2)[0], token); err != nil { return nil, err }
+	if size == 0 || size >= math.MaxInt64 { return nil, ErrGatewayRoute }
+	client, err := resourceVerifiedClient(client)
+	if err != nil { return nil, err }
 	var lastErr error
 	for attempt := uint32(1); attempt <= policy.MaxAttempts; attempt++ {
 		if err := ctx.Err(); err != nil {

@@ -2,17 +2,20 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const {BG73_BASE:base,BG73_SESSION:session,BG73_ROOM:room,BG73_COOKIE_NAME:name,BG73_COOKIE_A:a,BG73_COOKIE_B:b,BG73_COOKIE_OUTSIDER:outsider}=process.env;
 const width=Number(process.env.BG73_WIDTH);
-assert.ok(base&&session&&room&&name&&a&&b&&outsider&&[1366,768,390].includes(width));
+assert.ok(base?.startsWith('https://')&&session&&room&&name&&a&&b&&outsider&&[1366,768,390].includes(width));
 const url=base+'/games/backgammon/play?session='+session;
 const api='/social-api/v1/classic-sessions/'+session;
 const browser=await chromium.launch({headless:true});
 try{
  const errors=[];
  async function open(value){
-  const context=await browser.newContext({viewport:{width,height:900}});
-  await context.addCookies([{name,value,url:base,httpOnly:true,secure:true,sameSite:'Lax'}]);
+  const context=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true});
+  await context.addCookies([{name,value,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url);return {context,page};
+  await page.goto(url);
+  const cookies=await context.cookies(base);assert.ok(cookies.some(c=>c.name===name&&c.value===value&&c.secure&&c.httpOnly&&c.path==='/'),'secure host-only fixture session cookie missing');
+  const identity=await page.request.get(base+'/social-api/v1/me');assert.equal(identity.status(),200,'real fixture session authentication failed');
+  return {context,page};
  }
  const A=await open(a),B=await open(b),C=await open(outsider);
  const ready=async p=>{await p.locator('[data-bg-status]').filter({hasText:'Authenticated Backgammon match'}).waitFor();await p.locator('.bg-gameplay__player').last().waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};

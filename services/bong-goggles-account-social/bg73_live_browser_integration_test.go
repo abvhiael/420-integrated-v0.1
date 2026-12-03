@@ -22,7 +22,7 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
  outsider:=bc05Login(t,h,broker,extraThird,"198.51.100.230")
  root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)}
  files:=http.FileServer(http.Dir(root))
- server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+ server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   if strings.HasPrefix(r.URL.Path,"/social-api/"){
    r.URL.Path=strings.TrimPrefix(r.URL.Path,"/social-api")
    r.Host="bonggoggles.420integrated.org";r.Header.Set("X-Forwarded-Proto","https")

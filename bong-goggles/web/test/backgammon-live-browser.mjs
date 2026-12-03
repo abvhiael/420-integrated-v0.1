@@ -86,7 +86,7 @@ try{
  console.log('BG74 cross-session negative-path: mismatched durable command rejected before submission; original retained');
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
- const message='BG73 live chat '+width;
+ const message='BG75B literal <script>window.__bgInjected=true</script> <img src=x onerror=window.__bgInjected=true> '+width;
  let messageID,chatCommitted=false;
  await A.page.route('**/classic-rooms/'+room+'/chat?*',async route=>{
   if(route.request().method()!=='POST'){await route.continue();return;}
@@ -102,6 +102,11 @@ try{
  await B.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
  await B.page.reload();await ready(B.page);
  assert.equal(await B.page.locator('.classic-room-chat li').filter({hasText:message}).count(),1);
+ for(const {page} of [A,B]){
+  assert.equal(await page.locator('.classic-room-chat li script,.classic-room-chat li img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__bgInjected===undefined),true);
+ }
+ console.log('BG75B real Backgammon chat renders hostile markup as inert literal text');
  for(const {page} of [A,B]){
   assert.equal(await page.locator('.bg-gameplay__player').count(),2);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

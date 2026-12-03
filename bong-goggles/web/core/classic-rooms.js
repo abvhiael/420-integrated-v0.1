@@ -50,7 +50,8 @@ return Object.freeze({id:v.id,seat:v.seat,target:v.target,status:v.status});
 });
 if(invites.some(x=>!x))return null;
 if(['chess','checkers'].includes(r.gameId)&&(r.seatCount!==2||seats.some((s,i)=>s.team!==i)))return null;
-const variantId=['labyrinth-cribbage','scrabble'].includes(r.gameId)?r.variantId:null;
+const variantId=['labyrinth-cribbage','scrabble','backgammon'].includes(r.gameId)?r.variantId:null;
+if(r.gameId==='backgammon'&&(!['single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'].includes(variantId)||seats.some((s,i)=>s.team!==i)))return null;
 if(r.gameId==='scrabble'&&(!saladFormat(variantId,r.seatCount)||seats.some((s,i)=>s.team!==i)))return null;
 if(r.gameId==='labyrinth-cribbage'&&variantId!=null){
  const expected=r.seatCount===2?'labyrinth-2p':r.seatCount===3?'labyrinth-3p':
@@ -149,7 +150,7 @@ if(data.gameId==='labyrinth-cribbage'){
  if(!['individual','partnerships',''].includes(data.format??''))throw Error('Invalid Labyrinth scoring format');
  if(data.seatCount===4)body.format=data.format||'partnerships';
  else if(data.format&&data.format!=='individual')throw Error('Only four seats support partnerships');
-}else if(data.gameId==='scrabble'){const format=data.format||'17:classic-salad:live';if(!saladFormat(format,Number(data.seatCount)))throw Error('Invalid Word Salad board format');body.format=format;}else if(data.format)throw Error('Format is not allowed for this game');
+}else if(data.gameId==='scrabble'){const format=data.format||'17:classic-salad:live';if(!saladFormat(format,Number(data.seatCount)))throw Error('Invalid Word Salad board format');body.format=format;}else if(data.gameId==='backgammon'){const format=data.format||'single';if(!['single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'].includes(format))throw Error('Invalid Backgammon match format');body.format=format;}else if(data.format)throw Error('Format is not allowed for this game');
 }else{
 if(!current.selected||!id(current.selected.id)||!Number.isSafeInteger(data.seat)||data.seat<0||
 data.seat>=current.selected.seatCount)throw Error('No qualified room and seat');
@@ -292,6 +293,7 @@ const creation='<section class="classic-room__create"><h3>Create a private or pu
 '<label>Visibility<select name="visibility"><option value="private">Private — invited friends only</option><option value="public">Public — visible to other members</option></select></label>'+
 '<label>Number of players<select name="seatCount"><option value="2">2</option>'+(bg?'':'<option value="3">3</option><option value="4">4</option>')+'</select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
+'<label data-bg-room-format hidden>Backgammon match<select name="bgFormat"><option value="single">Single game</option>'+[1,3,5,7,9,11,15].map(n=>'<option value="match-'+n+'">Match to '+n+' points</option>').join('')+'</select></label>'+
 '<button type="submit">Create room</button></form></section>';
 return heading+(bg&&backgammonEnabled?'<form data-bg-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
 ((bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':

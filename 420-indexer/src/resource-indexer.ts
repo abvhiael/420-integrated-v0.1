@@ -30,9 +30,10 @@ const ABI = new Interface([
  'function resolveActive(bytes32) view returns (address,uint32)',
  'function getRegistrationProfile(bytes32,uint32) view returns (uint8,bytes32,bytes32,bytes32)',
  ...['nodes','providers','collateral','policy','offers','authorization','capabilityRegistry','governanceTimelock',
- 'vault','registry','accounting','sessions','schemes','commitments','capacity','agreements','proofs','settlementController']
+ 'vault','registry','accounting','sessions','receiptRegistry','schemes','commitments','capacity','agreements','proofs','settlementController']
  .map(n=>'function '+n+'() view returns (address)'),
  'function collateralCodeHash() view returns (bytes32)',
+ 'function receiptRegistryCodeHash() view returns (bytes32)',
  'function approvedEscrow() view returns (address)',
  'function approvedEscrowCodeHash() view returns (bytes32)',
  'function approvedAssetPolicy() view returns (bytes32)',
@@ -98,12 +99,16 @@ export async function verifyResourceIndexerDeployment420(source:ChainSource420,p
  ['ResourceNodeRegistry420','providers','ResourceProviderRegistry420'],['ResourceProviderRegistry420','collateral','ResourceProviderCollateral420'],
  ['ResourceProviderCollateral420','providers','ResourceProviderRegistry420'],['ResourceProviderCollateral420','vault','AssetVault420'],
  ['ResourceProviderCollateral420','registry','VaultRegistry420'],['ResourceProviderCollateral420','accounting','VaultAccounting420'],
- ['ResourceSessionRegistry420','offers','ResourceOfferRegistry420'],['StorageCapacityRegistry420','providers','ResourceProviderRegistry420'],
+ ['ResourceSessionRegistry420','offers','ResourceOfferRegistry420'],
+ ['ResourceSessionRegistry420','receiptRegistry','ResourceReceiptRegistry420'],
+ ['ResourceReceiptRegistry420','sessions','ResourceSessionRegistry420'],
+ ['ResourceReceiptRegistry420','nodes','ResourceNodeRegistry420'],['StorageCapacityRegistry420','providers','ResourceProviderRegistry420'],
  ['StorageCommitmentRegistry420','providers','ResourceProviderRegistry420'],['StorageAgreementRegistry420','providers','ResourceProviderRegistry420'],
  ['StorageAgreementRegistry420','commitments','StorageCommitmentRegistry420'],['StorageAgreementRegistry420','capacity','StorageCapacityRegistry420'],
  ['StorageAgreementRegistry420','settlementController','StorageSettlementRegistry420'],['StorageSettlementRegistry420','agreements','StorageAgreementRegistry420'],
  ['StorageSettlementRegistry420','proofs','StorageProofRegistry420']];
  for(const [a,getter,b] of edges)check(eq((await call(pins.addresses[a],getter,[],at))[0],pins.addresses[b]),'binding mismatch '+a+'.'+getter);
+ check(eq((await call(pins.addresses.ResourceSessionRegistry420,'receiptRegistryCodeHash',[],at))[0],pins.runtimeHashes.ResourceReceiptRegistry420),'receipt registry code binding mismatch');
  check(eq((await call(pins.addresses.ResourceProviderRegistry420,'collateralCodeHash',[],at))[0],pins.runtimeHashes.ResourceProviderCollateral420),'collateral code binding mismatch');
  }
  check(eq((await source.getBlockByNumber(block))?.hash,head.hash)&&eq((await source.getBlockByNumber(pins.deploymentBlock))?.hash,pins.deploymentBlockHash),'verification reorganization');

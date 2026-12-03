@@ -26,9 +26,11 @@ contract StorageRetainedEconomic420Test is StorageSettlementRegistry420Test {
   StoragePrivateWitnessVerifier420 adapter=new StoragePrivateWitnessVerifier420(address(core),address(core).codehash,hex"c39d490a6564251cf8fd61227c1202087ce8f50675f6d50cb6c8c5bc896bbf87",hex"c191951af713ce987c25c421d927cfd58561f076fa0529d6ebdb5a632c88c6b8",hex"1c274573c0c0396a41cfc2b22efa101278912f5d9b1d2a39b24ff148b3aabc1c");
   e.schemeId=keccak256("retained economic private scheme");
   e.caps.createGrant(keccak256("private scheme grant"),GOVERNOR,ResourceIds420.COMPONENT_RESOURCE,StorageProofIds420.ACTION_REGISTER_PROOF_SCHEME,e.auth.scopeProofScheme(e.schemeId),0,0,0,0,0);
-  vm.prank(GOVERNOR);e.schemes.registerPrivateWitnessScheme(e.schemeId,address(adapter),address(adapter).codehash,adapter.provenanceId(),300);
+  bytes32 provenance=adapter.provenanceId();
+  bytes32 adapterHash=address(adapter).codehash;
+  vm.prank(GOVERNOR);e.schemes.registerPrivateWitnessScheme(e.schemeId,address(adapter),adapterHash,provenance,300);
   StorageProofSchemeRegistry420 production=new StorageProofSchemeRegistry420(address(e.auth));
-  vm.prank(GOVERNOR);production.registerPrivateWitnessScheme(e.schemeId,address(adapter),address(adapter).codehash,adapter.provenanceId(),300);
+  vm.prank(GOVERNOR);production.registerPrivateWitnessScheme(e.schemeId,address(adapter),adapterHash,provenance,300);
   require(!production.isProductionScheme(e.schemeId),"production admission opened");
   (bytes32 agreement,bytes32 commitment,,)=activateAgreement(e);
   vm.prank(CONSUMER);bytes32 id=e.settlements.openSettlement(agreement,address(e.vault),address(0));

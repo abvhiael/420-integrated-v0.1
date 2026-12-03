@@ -45,7 +45,7 @@ func (r RPCStorageReader) AssignmentByAgreement(ctx context.Context, agreementID
 	raw,err=r.call1(ctx,r.Contracts.Capacity,"getReservation(bytes32)",aw[9],"latest"); if err!=nil{return AssignmentSnapshot{},err}
 	rw,err:=abiWords(raw,6); if err!=nil{return AssignmentSnapshot{},err}
 	rs,rsok:=wordUint64(rw[2]); release,rok:=wordUint64(rw[3])
-	if !wordBool(rw[4])||!wordBool(rw[5])||!rsok||!rok||!sameWord(rw[0],cw[1])||!sameWord(rw[1],id)||rs!=agreementSize||release<end||now.Unix()>=int64(release){return AssignmentSnapshot{},ErrInactiveAssignment}
+	if !wordBool(rw[4])||!wordBool(rw[5])||!rsok||!rok||!sameWord(rw[0],cw[1])||!sameWord(rw[1],id)||rs!=agreementSize||release!=end||now.Unix()>=int64(release){return AssignmentSnapshot{},ErrInactiveAssignment}
 	raw,err=r.call1(ctx,r.Contracts.Capacity,"isReservationActive(bytes32)",aw[9],"latest"); if err!=nil{return AssignmentSnapshot{},err}
 	bv,err:=abiWords(raw,1); if err!=nil||!wordBool(bv[0]){return AssignmentSnapshot{},ErrInactiveAssignment}
 
@@ -61,7 +61,7 @@ func (r RPCStorageReader) AssignmentByAgreement(ctx context.Context, agreementID
 	raw,err=r.call1(ctx,r.Contracts.Manifest,"getManifest(bytes32)",manifestID,"latest"); if err!=nil{return AssignmentSnapshot{},err}
 	mw,err:=abiWords(raw,13); if err!=nil{return AssignmentSnapshot{},err}
 	md,mdok:=wordUint64(mw[8]); mt,mtok:=wordUint64(mw[9]); placed,pok:=wordUint64(mw[10])
-	if !mdok||!mtok||!pok||!wordBool(mw[11])||!wordBool(mw[12])||!sameWord(mw[0],aw[0])||!sameWord(mw[1],aw[2])||!sameWord(mw[2],aw[3])||!sameWord(mw[3],aw[4])||md!=dataShards||mt!=totalShards||placed!=totalShards{return AssignmentSnapshot{},ErrInvalidChainState}
+	if !mdok||!mtok||!pok||!wordBool(mw[11])||!wordBool(mw[12])||!sameWord(mw[0],aw[0])||!sameWord(mw[1],aw[2])||zeroWord(mw[2])||!sameWord(mw[3],aw[4])||md!=dataShards||mt!=totalShards||placed!=totalShards{return AssignmentSnapshot{},ErrInvalidChainState}
 
 	var shardRoot [32]byte; var shardSize uint64; found:=false
 	for i:=uint64(0);i<totalShards;i++{
@@ -70,7 +70,7 @@ func (r RPCStorageReader) AssignmentByAgreement(ctx context.Context, agreementID
 		ps,psok:=wordUint64(pw[5]); pi,piok:=wordUint64(pw[6])
 		if !wordBool(pw[7])||!psok||!piok||ps==0||ps>agreementSize||pi!=i||!sameWord(pw[0],manifestID)||zeroWord(pw[4]){return AssignmentSnapshot{},ErrInvalidChainState}
 		if !sameWord(pw[1],id){continue}
-		if found||!sameWord(pw[2],aw[8])||!sameWord(pw[3],cw[1]){return AssignmentSnapshot{},ErrInvalidChainState}
+		if found||ps!=agreementSize||!sameWord(pw[4],cw[3])||!sameWord(pw[2],aw[8])||!sameWord(pw[3],cw[1]){return AssignmentSnapshot{},ErrInvalidChainState}
 		found=true; shardRoot=pw[4]; shardSize=ps
 	}
 	if !found{return AssignmentSnapshot{},ErrInvalidChainState}

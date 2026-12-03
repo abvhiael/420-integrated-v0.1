@@ -164,6 +164,24 @@ contract StorageCapacityRegistry420Test {
         require(!e.capacity.isReservationActive(reservationId), "reservation still active");
     }
 
+    function testA88CancelledProposalReleasesCapacityExactlyOnce() public {
+        Env memory e = setup();
+        vm.prank(ALICE); e.capacity.configureCapacity(e.nodeId,10000,keccak256("meta"));
+        bytes32 id = proposal(e,10000,88);
+        uint64 end = uint64(block.timestamp+1 days);
+        vm.prank(ALICE); bytes32 rid=e.capacity.reserveCapacity(e.nodeId,id,10000,end);
+        vm.prank(BOB); e.agreements.cancelAgreement(id);
+        e.capacity.releaseCapacity(rid);
+        require(e.capacity.availableBytes(e.nodeId)==10000,"cancelled capacity locked");
+        (bool replay,)=address(e.capacity).call(abi.encodeCall(e.capacity.releaseCapacity,(rid)));
+        require(!replay&&e.capacity.availableBytes(e.nodeId)==10000,"double release");
+        StorageCapacityRegistry420.Reservation memory old=e.capacity.getReservation(rid);
+        require(old.exists&&!old.active&&old.agreementId==id&&old.sizeBytes==10000&&old.releaseAfter==end,"history changed");
+        bytes32 next=proposal(e,10000,89);
+        vm.prank(ALICE); e.capacity.reserveCapacity(e.nodeId,next,10000,end);
+        require(e.capacity.availableBytes(e.nodeId)==0,"capacity reuse failed");
+    }
+
     function testReservationIdIsCanonicalAndReplaySafe() public {
         Env memory e = setup();
         vm.prank(ALICE); e.capacity.configureCapacity(e.nodeId, 10_000, keccak256("meta"));

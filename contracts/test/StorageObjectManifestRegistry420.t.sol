@@ -147,7 +147,7 @@ contract StorageObjectManifestRegistry420Test {
         Env memory e = setup();
         (bytes32 agreementId,,) = activateAgreement(e, 2);
         bytes32 manifestId = registerManifest(e);
-        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1000);
+        vm.prank(CONSUMER); e.manifests.registerPlacement(manifestId, 0, agreementId, keccak256("agreement-content-root"), 1_048_576);
         vm.prank(CONSUMER);
         (bool ok,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.registerPlacement.selector, manifestId, uint32(0), agreementId, keccak256("other-shard"), uint128(1000)));
         require(!ok, "duplicate shard accepted");
@@ -160,6 +160,23 @@ contract StorageObjectManifestRegistry420Test {
         vm.prank(PROVIDER);
         (bool ok,) = address(e.manifests).call(abi.encodeWithSelector(e.manifests.registerPlacement.selector, manifestId, uint32(0), agreementId, keccak256("agreement-content-root"), uint128(1000)));
         require(!ok, "foreign placement accepted");
+    }
+
+    function testA88RejectsPartialSizeAndRepeatedBacking() public {
+        Env memory e=setup();
+        uint64 start=uint64(block.timestamp+600);uint64 end=uint64(block.timestamp+1 days);
+        bytes32 root=keccak256("agreement-content-root");
+        vm.prank(CONSUMER); bytes32 aid=e.agreements.proposeAgreement(e.offerId,e.objectId,root,e.manifestHash,keccak256("standard"),keccak256("repair"),e.schemeId,1_048_576,start,end,300,1,2,88);
+        bytes32 cid=keccak256("a88 commitment");
+        vm.prank(PROVIDER); e.commitments.registerCommitment(cid,e.nodeId,e.schemeId,root,keccak256("replica-root"),1_048_576,start,end,keccak256("meta"));
+        vm.prank(PROVIDER); bytes32 rid=e.capacity.reserveCapacity(e.nodeId,aid,1_048_576,end);
+        vm.prank(PROVIDER); e.agreements.activateAgreement(aid,cid,rid);
+        vm.prank(CONSUMER); bytes32 mid=e.manifests.registerManifest(e.objectId,keccak256("object-content-root"),e.manifestHash,keccak256("encryption"),keccak256("erasure"),1_048_576,1,1,2);
+        vm.prank(CONSUMER); (bool partialSize,)=address(e.manifests).call(abi.encodeCall(e.manifests.registerPlacement,(mid,uint32(0),aid,root,uint128(1000))));
+        require(!partialSize,"partial size accepted");
+        vm.prank(CONSUMER); e.manifests.registerPlacement(mid,0,aid,root,1_048_576);
+        vm.prank(CONSUMER); (bool duplicate,)=address(e.manifests).call(abi.encodeCall(e.manifests.registerPlacement,(mid,uint32(1),aid,root,uint128(1_048_576))));
+        require(!duplicate&&e.manifests.getManifest(mid).placedShards==1,"duplicate backing accepted");
     }
 
     function testSealRequiresAllPlacementsAndMakesManifestRetrievable() public {

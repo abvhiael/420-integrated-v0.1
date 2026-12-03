@@ -12,6 +12,7 @@ import "./StorageIds420.sol";
 interface IStorageReservationAgreement420 {
     function reservationTerms(bytes32 agreementId) external view returns (bytes32 nodeId, uint128 sizeBytes, uint64 endTime, bool proposed);
     function capacity() external view returns (address);
+    function reservationCancelled(bytes32 agreementId) external view returns (bool);
 }
 
 /// @notice SR-3.2 per-STORE-node capacity accounting and immutable time-bounded reservations.
@@ -152,7 +153,8 @@ contract StorageCapacityRegistry420 is I420System {
     function releaseCapacity(bytes32 reservationId) external {
         ResourceSessionBoundary420.requireOwner(msg.sender);
         Reservation storage reservation = _reservation(reservationId);
-        if (!reservation.active || block.timestamp < reservation.releaseAfter) revert ReservationLocked();
+        if (!reservation.active) revert ReservationLocked();
+        if (block.timestamp < reservation.releaseAfter && (_agreementRegistry == address(0) || _agreementRegistry.codehash != _agreementRegistryCodeHash || !IStorageReservationAgreement420(_agreementRegistry).reservationCancelled(reservation.agreementId))) revert ReservationLocked();
 
         Capacity storage capacity = _capacities[reservation.nodeId];
         capacity.reservedBytes -= reservation.sizeBytes;

@@ -110,6 +110,8 @@ func (r *ProviderReconciler) reconcile(ctx context.Context, now time.Time) (Prov
 		res.CanonicalRefreshed++
 	}
 
+	r.Runtime.mutationMu.Lock()
+	defer r.Runtime.mutationMu.Unlock()
 	active:=map[string]Assignment{}
 	for _,snap:=range r.Projection.snapshotList(){
 		a:=snap.Assignment
@@ -123,7 +125,7 @@ func (r *ProviderReconciler) reconcile(ctx context.Context, now time.Time) (Prov
 		if !ok||!equalHex(rec.AgreementID,a.AgreementID)||!equalHex(rec.CommitmentID,a.CommitmentID)||!equalHex(rec.ShardRoot,a.ShardRoot)||rec.SizeBytes!=a.SizeBytes{
 			if err:=r.Runtime.store.Delete(ctx,rec.CommitmentID);err!=nil&&!errors.Is(err,ErrShardNotFound){return res,err};res.StaleRemoved++;continue
 		}
-		rc,_,err:=r.Runtime.store.Open(ctx,rec.CommitmentID);if err!=nil{if errors.Is(err,ErrShardNotFound){res.CorruptRemoved++;continue};return res,err}
+		rc,_,err:=r.Runtime.store.Open(ctx,rec.CommitmentID);if err!=nil{if errors.Is(err,ErrShardNotFound){if err:=r.Runtime.store.Delete(ctx,rec.CommitmentID);err!=nil&&!errors.Is(err,ErrShardNotFound){return res,err};res.CorruptRemoved++;continue};return res,err}
 		h:=sha256.New();n,copyErr:=io.Copy(h,contextReader{ctx:ctx,r:rc});closeErr:=rc.Close()
 		if copyErr!=nil{return res,copyErr};if closeErr!=nil{return res,closeErr}
 		if uint64(n)!=rec.SizeBytes||hex.EncodeToString(h.Sum(nil))!=strings.TrimPrefix(strings.ToLower(rec.ShardRoot),"0x"){

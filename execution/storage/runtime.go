@@ -86,6 +86,7 @@ type commitmentLock struct {
 }
 
 type Runtime struct {
+	mutationMu sync.RWMutex
 	mu            sync.RWMutex
 	nodeID        string
 	store         Store
@@ -174,6 +175,8 @@ func (r *Runtime) lockCommitment(id string) func() {
 }
 
 func (r *Runtime) StoreShard(ctx context.Context, commitmentID string, src io.Reader) (ShardRecord, error) {
+	r.mutationMu.RLock()
+	defer r.mutationMu.RUnlock()
 	if commitmentID == "" || src == nil {
 		return ShardRecord{}, ErrInvalidShard
 	}
@@ -222,6 +225,16 @@ func (r *Runtime) RetrieveStream(ctx context.Context, commitmentID string, offse
 	rc, rec, err := r.store.Open(ctx, commitmentID)
 	if err != nil {
 		return nil, ShardRecord{}, 0, err
+	}
+	h := sha256.New()
+	n, verifyErr := io.Copy(h, contextReader{ctx: ctx, r: rc})
+	if verifyErr != nil { _ = rc.Close(); return nil, ShardRecord{}, 0, verifyErr }
+	if uint64(n) != rec.SizeBytes || hex.EncodeToString(h.Sum(nil)) != rec.ShardRoot { _ = rc.Close(); return nil, ShardRecord{}, 0, ErrCommitmentMismatch }
+	if seeker, ok := rc.(io.Seeker); ok {
+		if _, err := seeker.Seek(0, io.SeekStart); err != nil { _ = rc.Close(); return nil, ShardRecord{}, 0, err }
+	} else {
+		_ = rc.Close()
+		return nil, ShardRecord{}, 0, ErrInvalidShard
 	}
 	if offset > rec.SizeBytes || offset > math.MaxInt64 {
 		_ = rc.Close()
@@ -296,12 +309,15 @@ func (r *Runtime) Prove(ctx context.Context, ch Challenge) (Proof, error) {
 }
 
 func (r *Runtime) Delete(ctx context.Context, commitmentID string) error {
+	r.mutationMu.RLock()
+	defer r.mutationMu.RUnlock()
 	unlock := r.lockCommitment(commitmentID)
 	defer unlock()
-	_, rec, err := r.store.Open(ctx, commitmentID)
+	rc, rec, err := r.store.Open(ctx, commitmentID)
 	if err != nil {
 		return err
 	}
+	if err := rc.Close(); err != nil { return err }
 	if err := r.store.Delete(ctx, commitmentID); err != nil {
 		return err
 	}

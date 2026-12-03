@@ -63,7 +63,7 @@ contract StorageCommitmentRegistry420 is I420System {
     function getCommitment(bytes32 commitmentId) external view returns (Commitment memory) { return _get(commitmentId); }
     function isLive(bytes32 commitmentId) external view returns (bool) {
         Commitment memory c = _commitments[commitmentId];
-        return c.exists && block.timestamp >= c.startTime && block.timestamp <= c.endTime && !collateralReleased[commitmentId] && schemes.isActive(c.proofSchemeId);
+        return c.exists && block.timestamp >= c.startTime && block.timestamp <= c.endTime && !collateralReleased[commitmentId] && schemes.isActive(c.proofSchemeId) && nodes.isActiveFor(c.nodeId, ResourceIds420.SERVICE_STORE);
     }
     function _get(bytes32 commitmentId) private view returns (Commitment storage commitment) { commitment = _commitments[commitmentId]; if (!commitment.exists) revert CommitmentNotFound(); }
 }

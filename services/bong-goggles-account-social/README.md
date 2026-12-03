@@ -802,3 +802,13 @@ Enable only after the grants and BC-1.5 prerequisites are actually deployed, wit
 ### BC-2.1 Labyrinth Cribbage rename
 
 Operator migration `010_labyrinth_cribbage_name.sql` extends the classic-room `game_id` check to accept the canonical `labyrinth-cribbage` identifier, while retaining the historical `russian-cribbage` identifier for existing two-seat room records. The migration is explicitly included in the ordered `store.go` migration list; the application runtime still never receives schema DDL privileges. Public/catalogue naming changes do not activate unqualified three/four-seat rooms or live Labyrinth gameplay.
+
+### BG-7.1 shared room chat
+
+Apply migration 015 using the operator credential. Grant the existing restricted runtime role only:
+
+```sql
+GRANT SELECT, INSERT ON bg_account_social.classic_room_messages TO bonggoggles_social_runtime;
+```
+
+Never grant UPDATE, DELETE or TRUNCATE. Restricted Backgammon startup checks these permissions. The chat endpoint uses the existing authenticated room communications gate.

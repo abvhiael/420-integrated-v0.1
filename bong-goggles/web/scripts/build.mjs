@@ -56,6 +56,9 @@ runtimeConfig.features.checkersProduction=false;
 const ckOn=process.env.BG_CHECKERS_ACTIVATION==='restricted-acceptance';
 if(ckOn&&!runtimeConfig.features.classicCommunications)throw Error('Checkers requires authenticated rooms and communications');
 runtimeConfig.features.checkersRestricted=ckOn;
+const bgOn=process.env.BG_BACKGAMMON_ACTIVATION==='restricted-acceptance';
+if(bgOn&&(!runtimeConfig.features.classicCommunications||runtimeConfig.environment==='production'))throw Error('Backgammon restricted acceptance requires non-production authenticated rooms and communications');
+runtimeConfig.features.backgammonRestricted=bgOn;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','welcome-landscape.svg','core','_headers']){

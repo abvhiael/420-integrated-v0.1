@@ -200,6 +200,7 @@ jobs:
           node test/backgammon-frontend-browser.mjs
           node test/backgammon-interactive-browser.mjs
           node test/backgammon-gameplay-browser.mjs
+          node test/classic-room-chat-browser.mjs
           cp backgammon-frontend-*.png ../../qualification/
       - uses: actions/upload-artifact@v4
         with:

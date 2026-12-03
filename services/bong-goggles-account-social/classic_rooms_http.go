@@ -5,6 +5,7 @@ import (
  "errors"
  "net/http"
  "strings"
+ "strconv"
 )
 
 // All routes use the existing 420ID session introspection, Origin/CSRF
@@ -43,6 +44,15 @@ func (h *Handler) classicRoomsHTTP(ctx context.Context,w http.ResponseWriter,r *
  if len(parts)==1&&r.Method=="GET"{
   room,e:=h.Rooms.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return
+ }
+ if len(parts)==2&&parts[1]=="chat"{
+  if !h.ClassicCommunicationsEnabled{deny(w,404);return}
+  if r.Method!="GET"&&r.Method!="POST"{deny(w,405);return}
+  var after int64;var req struct{RequestID string `json:"requestId"`;Body string `json:"body"`}
+  if r.Method=="POST"{if strictJSON(r,&req)!=nil||!uuid.MatchString(req.RequestID){deny(w,400);return}}
+  if q:=r.URL.Query();len(q)>0{v,ok:=q["after"];if len(q)!=1||!ok||len(v)!=1{deny(w,400);return};var e error;after,e=strconv.ParseInt(v[0],10,64);if e!=nil||after<0{deny(w,400);return}}
+  page,e:=h.Rooms.Chat(ctx,viewer,id,after,req.RequestID,req.Body);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"chat":page,"onChain":false,"wager":false,"rewards":false,"playable":false});return
  }
  if len(parts)==2&&parts[1]=="presence"{
   if !h.ClassicCommunicationsEnabled{deny(w,404);return}

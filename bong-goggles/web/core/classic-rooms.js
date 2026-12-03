@@ -209,7 +209,7 @@ function makeAction(action,seat,label,extra=''){
 return '<form data-classic-room-action="'+action+'" data-room-seat="'+seat+'">'+extra+
 '<button type="submit">'+esc(label)+'</button></form>';
 }
-function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false){
+function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false){
 const isHost=r.host===state.viewer;
 const hasSeat=r.seats.some(s=>s.subject===state.viewer);
 const friendOptions=state.friends.map(f=>'<option value="'+f.subject+'">'+esc(f.displayName)+'</option>').join('');
@@ -246,6 +246,8 @@ const cribbageLink=cribbageRoomEntry(r,state.gameSession,live);
 const labyrinthLink=labyrinthRoomEntry(r,state.gameSession,live,state.viewer);
 const chessLink=chessEnabled&&r.gameId==='chess'&&r.seats.some(s=>s.controller==='human'&&s.subject===state.viewer)&&live?.status==='connected'&&live?.session?.gameId==='chess'&&live.session.roomId===r.id&&/^[0-9a-f-]{36}$/.test(live.session.id)?'<p><a class="ui-button" data-route="classic-game" href="/games/chess/play?session='+esc(live.session.id)+'">Resume Chess</a></p>':'';
 const chessStart=chessEnabled&&r.gameId==='chess'&&isHost&&r.status==='ready'?'<form data-chess-room-start><label>Clock <select name="clockProfile">'+['untimed','1+0','2+1','3+0','3+2','5+0','5+3','10+0','15+10','30+0','30+30','60+0'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button type="submit">Start Chess</button></form>':'';
+const bgStart=backgammonEnabled&&r.gameId==='backgammon'&&isHost&&r.status==='ready'?'<form data-bg-room-start><button type="submit">Start Backgammon</button><p role="status"></p></form>':'';
+const bgLink=backgammonEnabled&&r.gameId==='backgammon'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='backgammon'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/backgammon/play?session='+esc(live.session.id)+'">Resume Backgammon</a>':'';
 const ckStart=checkersEnabled&&r.gameId==='checkers'&&isHost&&r.status==='ready'?'<form data-ck-room-start><label>Clock <select name="clockProfile"><option value="untimed">Untimed casual</option><option value="timed">2 minutes per turn</option></select></label><button type="submit">Start Checkers</button></form>':'';
 const ckLink=checkersEnabled&&r.gameId==='checkers'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='checkers'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/checkers/play?session='+esc(live.session.id)+'">Resume Checkers</a>':'';
 const ckCode=checkersEnabled&&r.gameId==='checkers'?'<p>Room code: <code>'+esc(r.id)+'</code></p>':'';
@@ -261,10 +263,10 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
  ['cribbage','labyrinth-cribbage'].includes(r.gameId)?
  '<form '+(r.gameId==='cribbage'?'data-cribbage-room-start':'data-labyrinth-room-start')+
  '><button type="submit">Start '+esc(title(r.gameId))+'</button></form>':'')+
- cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+roomLive+invites+
+ cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+roomLive+invites+
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
-export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false}={}){
+export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false}={}){
 const bg=roomGameId==='backgammon';
 const ck=roomGameId==='checkers';
 const labyrinth=roomGameId==='labyrinth-cribbage'||state?.selected?.gameId==='labyrinth-cribbage'&&roomId===state.selected.id;
@@ -283,7 +285,7 @@ if(!state.selected)return heading+note(state.notFound?'Room not found or access 
 if(live&&['reconnecting','guest','revoked'].includes(live.status))
 return heading+note('Connection lost or room access changed. Checking 420ID and the latest authoritative state; cached private room data is hidden.')+
 '<button type="button" data-classic-room-refresh>Reconnect to room</button></section>';
-return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled)+'</section>';
+return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled)+'</section>';
 }
 const creation='<section class="classic-room__create"><h3>Create a private or public room</h3>'+
 '<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':games)+'</select></label>'+
@@ -291,7 +293,7 @@ const creation='<section class="classic-room__create"><h3>Create a private or pu
 '<label>Number of players<select name="seatCount"><option value="2">2</option>'+(bg?'':'<option value="3">3</option><option value="4">4</option>')+'</select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
 '<button type="submit">Create room</button></form></section>';
-return heading+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
+return heading+(bg&&backgammonEnabled?'<form data-bg-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
 ((bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
 note('No visible rooms yet. Create a room to invite mutual friends or let others join publicly.'))+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section></section>';

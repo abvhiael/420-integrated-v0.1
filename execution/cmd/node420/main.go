@@ -182,7 +182,7 @@ func main() {
 	}
 
 	cmd := exec.Command(path,args...); cmd.Stdin=os.Stdin; cmd.Stdout=os.Stdout; cmd.Stderr=os.Stderr
-	if !*storageEnabled && !*cacheEnabled && !*gatewayEnabled { if err := cmd.Run(); err != nil { fmt.Fprintln(os.Stderr,"node420:",err); os.Exit(1) }; return }
+	if !*storageEnabled && !*cacheEnabled && !*gatewayEnabled && !*resourceMeteringEnabled { if err := cmd.Run(); err != nil { fmt.Fprintln(os.Stderr,"node420:",err); os.Exit(1) }; return }
 	rpcURL := *storageRPC
 	if rpcURL == "" { rpcURL = fmt.Sprintf("http://%s:%d", *httpAddr, *httpPort) }
 	contracts := storage.RPCStorageContracts{Agreement:*storageAgreement,Commitment:*storageCommitment,Capacity:*storageCapacityContract,Settlement:*storageSettlement,Scheme:*storageScheme,Manifest:*storageManifest}
@@ -209,6 +209,11 @@ func main() {
 		gatewayService, err := newNodeGatewayService()
 		if err != nil { fmt.Fprintln(os.Stderr,"node420 gateway config:",err); os.Exit(2) }
 		services = append(services, gatewayService)
+	}
+	if *resourceMeteringEnabled {
+		meteringService, err := newNodeResourceMeteringService(rpcURL)
+		if err != nil { fmt.Fprintln(os.Stderr,"node420 metering configuration invalid"); os.Exit(2) }
+		services = append(services,meteringService)
 	}
 	var service serviceRunner
 	if len(services) == 1 { service = services[0] } else { service = serviceGroup{services:services} }

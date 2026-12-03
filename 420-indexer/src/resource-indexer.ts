@@ -102,6 +102,7 @@ export async function verifyResourceIndexerDeployment420(source:ChainSource420,p
  ['ResourceSessionRegistry420','offers','ResourceOfferRegistry420'],
  ['ResourceSessionRegistry420','receiptRegistry','ResourceReceiptRegistry420'],
  ['ResourceReceiptRegistry420','sessions','ResourceSessionRegistry420'],
+ ['ResourceReceiptRegistry420','offers','ResourceOfferRegistry420'],
  ['ResourceReceiptRegistry420','nodes','ResourceNodeRegistry420'],['StorageCapacityRegistry420','providers','ResourceProviderRegistry420'],
  ['StorageCommitmentRegistry420','providers','ResourceProviderRegistry420'],['StorageAgreementRegistry420','providers','ResourceProviderRegistry420'],
  ['StorageAgreementRegistry420','commitments','StorageCommitmentRegistry420'],['StorageAgreementRegistry420','capacity','StorageCapacityRegistry420'],

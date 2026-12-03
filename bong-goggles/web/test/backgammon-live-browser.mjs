@@ -125,6 +125,29 @@ try{
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));
  await A.page.locator('[data-bg-status]').filter({hasText:'Match access denied'}).waitFor();
  assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ // BG-8.1: use the real authenticated controls, not simulated outcomes.
+ assert.equal(await A.page.getByRole('button',{name:'Resign match',exact:true}).count(),0);
+ await B.page.getByRole('button',{name:'Resign match',exact:true}).waitFor();
+ B.page.once('dialog',d=>d.dismiss());
+ await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
+ assert.equal((await read(B.page)).status,'active');
+ B.page.once('dialog',d=>d.accept());
+ await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
+ await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ const ended=await read(B.page);
+ assert.equal(ended.status,'resigned');
+ assert.equal(ended.winnerSeat,0);
+ assert.equal(await B.page.getByRole('button',{name:'Resign match',exact:true}).count(),0);
+ await B.page.getByRole('button',{name:'Request rematch',exact:true}).click();
+ await B.page.waitForURL('**/games/rooms/*');
+ const nextRoom=B.page.url().split('/').at(-1);
+ assert.notEqual(nextRoom,room);
+ const next=await B.page.request.get(base+'/social-api/v1/classic-rooms/'+nextRoom);
+ assert.equal(next.status(),200);
+ const lobby=(await next.json()).room;
+ assert.equal(lobby.gameId,'backgammon');
+ assert.equal(lobby.variantId,ended.privateView.target?'match-'+ended.privateView.target:'single');
+ console.log('BG81 authenticated browser resignation, cancellation and consent rematch passed at '+width);
  assert.deepEqual(errors,[]);
  console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);
 }finally{await browser.close();}

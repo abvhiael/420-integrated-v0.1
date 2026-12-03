@@ -1,0 +1,141 @@
+{
+  "qualified_head": "fca7e562138a001af7040d0fc6d5cb7e5a2c798f",
+  "pr": 1546,
+  "workflows": [
+    {
+      "id": 47034708629,
+      "name": "420Docs Qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47034708652,
+      "name": "420Registry REG-AUDIT-4",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47034708524,
+      "name": "Resource A12 authorization hardening",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708525,
+      "name": "Resource A11.2 SDK integration",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708532,
+      "name": "Resource 8A7.3 private witness circuit",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708628,
+      "name": "Reefer Review RR-5",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708799,
+      "name": "Resource A10.2 Emergency behaviour",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709325,
+      "name": "Resource 8A2 Indexer durable qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708606,
+      "name": "Resource A10.1 Governance administration",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708700,
+      "name": "Resource A10.3 Governance negative tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709206,
+      "name": "420Bet Dice Client",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708621,
+      "name": "Resource A9.1 Smart Account principal",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708533,
+      "name": "Resource A9.3 Account lifecycle",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708548,
+      "name": "Resource 8A7.7 retained-key economic qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709232,
+      "name": "Resource A11.1 Compiler artifact qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708952,
+      "name": "420Bet Dice Level 1",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709106,
+      "name": "Resource 8A2 compiler artifact reconciliation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709429,
+      "name": "420Indexer",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034708622,
+      "name": "Resource 8A6 storage custody",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709254,
+      "name": "420Bet Poker WS7 Consolidated Adversarial Security",
+      "conclusion": "success"
+    },
+    {
+      "id": 47034709238,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success"
+    }
+  ],
+  "economic_artifacts": [
+    {
+      "id": 15684637932,
+      "name": "resource-8a7-7-economic-evidence",
+      "size_in_bytes": 37607,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15684637932",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/15684637932/zip",
+      "expired": false,
+      "created_at": "2026-12-03T04:25:39Z",
+      "expires_at": "2026-12-10T04:22:02Z",
+      "updated_at": "2026-12-03T04:25:39Z",
+      "digest": "sha256:e06dd3592c6ca2c63cc209c212f8a489222ea1c9da47936e4fa2d8367f3469f7",
+      "workflow_run": {
+        "id": 47034708548,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "audit/resource-8a7-7-proof-settlement",
+        "head_sha": "fca7e562138a001af7040d0fc6d5cb7e5a2c798f"
+      }
+    }
+  ],
+  "economic_log_blob": "64454b5c3070de58c262ff167ded42242d6f858e",
+  "scope": "candidate retained-key proof; production admission disabled",
+  "runtime_bytes": 23598,
+  "eip170_limit": 24576,
+  "escrow": 39680,
+  "paid": 9920,
+  "refunded": 29760,
+  "remaining": 0,
+  "retention_limit": "Raw economic job log and workflow verdicts retained in git. Original artifact ZIP remains subject to Actions expiry; not represented as permanently archived."
+}

@@ -24,6 +24,80 @@ jobs:
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: auth
+  qualify-security:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact implementation SHA
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Compute dependency fingerprint
+        run: |
+          mkdir -p qualification
+          python3 scripts/qualification-policy/test_dependency_scope.py
+          python3 scripts/qualification-policy/backgammon_reuse_test.py
+          python3 scripts/qualification-policy/auth_fingerprint.py security > qualification/qualify-security.sha256
+      - name: Locate original successful qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+          QUALIFICATION_NAMESPACE: auth-social
+          QUALIFICATION_WORKFLOW: auth-8-wallet-independent-social.yml
+        run: python3 scripts/qualification-policy/backgammon_reuse.py qualify-security
+      - uses: actions/setup-go@v5
+        if: steps.reuse.outputs.reused != 'true'
+        with:
+          go-version-file: go.mod
+      - name: Social API PostgreSQL and race qualification
+        if: steps.reuse.outputs.reused != 'true'
+        run: go test -timeout=24m -race -tags account420_integration -count=1 -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+      - name: Social API static analysis
+        if: steps.reuse.outputs.reused != 'true'
+        run: go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+      - name: Build restricted social service
+        if: steps.reuse.outputs.reused != 'true'
+        run: go build -o /tmp/bg-social ./cmd/bong-goggles-social
+      - name: Verify no implicit production startup
+        if: steps.reuse.outputs.reused != 'true'
+        run: |
+          if env -u SOCIAL420_MODE /tmp/bg-social; then
+            echo "Social service started without explicit restriction"
+            exit 1
+          fi
+      - name: Retain original qualification or reuse receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-social-qualify-security-qualification
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 90
   qualify-social:
     needs: dependency-scope
     if: needs.dependency-scope.outputs.required == 'true'
@@ -59,7 +133,7 @@ jobs:
           mkdir -p qualification
           python3 scripts/qualification-policy/test_dependency_scope.py
           python3 scripts/qualification-policy/backgammon_reuse_test.py
-          python3 scripts/qualification-policy/auth_fingerprint.py > qualification/qualify-social.sha256
+          python3 scripts/qualification-policy/auth_fingerprint.py social > qualification/qualify-social.sha256
       - name: Locate original successful qualification
         id: reuse
         env:
@@ -77,7 +151,10 @@ jobs:
           go-version-file: go.mod
       - name: Social API PostgreSQL and race qualification
         if: steps.reuse.outputs.reused != 'true'
-        run: go test -timeout=24m -race -tags account420_integration -count=1 -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+        run: |
+          set -o pipefail
+          go test -timeout=12m -race -tags account420_integration -count=1 -v ./services/bong-goggles-account-social -run '^(TestAccountSocial|TestSocialBlock|TestOffChain|TestReports|TestAUTH9|TestAUTH10|TestAUTH11)' | tee qualification/social.log
+          grep -F -- '--- PASS: TestAccountSocialWalletIndependentLifecycle ' qualification/social.log
       - name: Social API static analysis
         if: steps.reuse.outputs.reused != 'true'
         run: go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
@@ -91,6 +168,44 @@ jobs:
             echo "Social service started without explicit restriction"
             exit 1
           fi
+      - name: Retain original qualification or reuse receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-social-qualify-social-qualification
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 90
+  qualify-browser:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact implementation SHA
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Compute dependency fingerprint
+        run: |
+          mkdir -p qualification
+          python3 scripts/qualification-policy/test_dependency_scope.py
+          python3 scripts/qualification-policy/backgammon_reuse_test.py
+          python3 scripts/qualification-policy/auth_fingerprint.py browser > qualification/qualify-browser.sha256
+      - name: Locate original successful qualification
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          EVENT: ${{ github.event_name }}
+          QUALIFICATION_NAMESPACE: auth-social
+          QUALIFICATION_WORKFLOW: auth-8-wallet-independent-social.yml
+        run: python3 scripts/qualification-policy/backgammon_reuse.py qualify-browser
       - uses: actions/setup-node@v4
         if: steps.reuse.outputs.reused != 'true'
         with:
@@ -108,7 +223,7 @@ jobs:
       - name: Retain original qualification or reuse receipt
         uses: actions/upload-artifact@v4
         with:
-          name: auth-social-qualify-social-qualification
+          name: auth-social-qualify-browser-qualification
           path: qualification/
           if-no-files-found: error
           retention-days: 90

@@ -100,7 +100,7 @@ func TestGatewayRouterDiscoveryFailureFallsBackToStatic(t *testing.T){
 
 func TestGatewayHTTPSources(t *testing.T){
 	payload:=[]byte("abcd"); req:=gatewayRequest(payload)
-	server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+	server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
 		if r.Header.Get("Authorization")!="Bearer secret"{t.Fatalf("missing auth: %q",r.Header.Get("Authorization"))}
 		switch r.URL.Path {
 		case "/v1/cache":

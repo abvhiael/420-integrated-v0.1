@@ -11,7 +11,7 @@ import sys
 import urllib.request
 import zipfile
 
-def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, repository=None):
+def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, repository=None, namespace="backgammon"):
     for run in runs:
         if str(run.get("id")) == current or run.get("status") != "completed":
             continue
@@ -27,7 +27,7 @@ def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, p
         if not any(j.get("name") == job and j.get("conclusion") == "success" for j in get_jobs(run["id"])):
             continue
         for artifact in get_artifacts(run["id"]):
-            if artifact.get("name") != f"backgammon-{job}-qualification" or artifact.get("expired") or artifact.get("size_in_bytes", 0) > 100_000_000:
+            if artifact.get("name") != f"{namespace}-{job}-qualification" or artifact.get("expired") or artifact.get("size_in_bytes", 0) > 100_000_000:
                 continue
             try:
                 with zipfile.ZipFile(io.BytesIO(get_zip(artifact["id"]))) as z:
@@ -44,6 +44,10 @@ def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, p
 
 def main():
     job = sys.argv[1]
+    namespace = os.environ.get("QUALIFICATION_NAMESPACE", "backgammon")
+    workflow = os.environ.get("QUALIFICATION_WORKFLOW", "bg-backgammon-qualification.yml")
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+",namespace) or not re.fullmatch(r"[a-zA-Z0-9_-]+\.yml",workflow):
+        raise ValueError("invalid qualification identity")
     fingerprint = Path(f"qualification/{job}.sha256").read_text().strip()
     result = None
     if os.environ.get("EVENT") == "pull_request" and os.environ.get("PR_NUMBER") and re.fullmatch(r"[a-f0-9]{64}",fingerprint):
@@ -55,12 +59,12 @@ def main():
                     return response.read()
             def payload(path):
                 return json.loads(get(path))
-            runs=payload("/actions/workflows/bg-backgammon-qualification.yml/runs?event=pull_request&status=completed&per_page=50")["workflow_runs"]
+            runs=payload(f"/actions/workflows/{workflow}/runs?event=pull_request&status=completed&per_page=50")["workflow_runs"]
             result=find_match(job,fingerprint,runs,
                 lambda run:payload(f"/actions/runs/{run}/jobs?per_page=100")["jobs"],
                 lambda run:payload(f"/actions/runs/{run}/artifacts?per_page=100")["artifacts"],
                 lambda aid:get(f"/actions/artifacts/{aid}/zip"),
-                os.environ["RUN_ID"],os.environ["PR_NUMBER"],os.environ["REPOSITORY"])
+                os.environ["RUN_ID"],os.environ["PR_NUMBER"],os.environ["REPOSITORY"],namespace)
         except Exception as error:
             print("Evidence unavailable; execute qualification:",type(error).__name__)
     if result:

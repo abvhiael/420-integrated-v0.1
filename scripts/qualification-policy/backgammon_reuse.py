@@ -1,4 +1,4 @@
-"""Reuse only successful same-workflow, same-PR lane evidence with exact fingerprints.
+"""Reuse only successful same-workflow, repository-owned lane evidence with exact fingerprints.
 The artifact is never executed. Missing, expired, inaccessible or malformed evidence runs tests.
 Manual dispatch deliberately runs fresh qualification.
 """
@@ -11,11 +11,17 @@ import sys
 import urllib.request
 import zipfile
 
-def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr):
+def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, repository=None):
     for run in runs:
         if str(run.get("id")) == current or run.get("status") != "completed":
             continue
-        if run.get("event") != "pull_request" or not any(str(p.get("number")) == pr for p in run.get("pull_requests", [])):
+        if run.get("event") != "pull_request":
+            continue
+        # Cross-PR evidence must originate in this repository, never a fork.
+        if repository is not None:
+            if (run.get("head_repository") or {}).get("full_name") != repository:
+                continue
+        elif not any(str(p.get("number")) == pr for p in run.get("pull_requests", [])):
             continue
         # The run may have another failed lane; the matching lane itself must succeed.
         if not any(j.get("name") == job and j.get("conclusion") == "success" for j in get_jobs(run["id"])):
@@ -54,7 +60,7 @@ def main():
                 lambda run:payload(f"/actions/runs/{run}/jobs?per_page=100")["jobs"],
                 lambda run:payload(f"/actions/runs/{run}/artifacts?per_page=100")["artifacts"],
                 lambda aid:get(f"/actions/artifacts/{aid}/zip"),
-                os.environ["RUN_ID"],os.environ["PR_NUMBER"])
+                os.environ["RUN_ID"],os.environ["PR_NUMBER"],os.environ["REPOSITORY"])
         except Exception as error:
             print("Evidence unavailable; execute qualification:",type(error).__name__)
     if result:

@@ -26,7 +26,7 @@ export function mountBackgammonGameplay(root,initial){
   const summary=backgammonMatchSummary(s.view);
   const players=next.players??[];
   require(Array.isArray(players)&&players.length<=2);
-  return {...s,summary,players:[0,1].map(i=>{
+  return {...s,summary,sessionStatus:next.sessionStatus??'active',winnerSeat:next.winnerSeat??null,players:[0,1].map(i=>{
    const p=players[i]??{};
    return {name:typeof p.name==='string'&&p.name.trim()?p.name.trim().slice(0,80):colors[i],
     avatar:int(p.avatar,1,25)?p.avatar:i+1,
@@ -45,16 +45,17 @@ export function mountBackgammonGameplay(root,initial){
  avatarFiles[12]='13-wide-brim-elder';
  function render(){
   const {view:v,summary:s,seat,players}=state;
-  const status=v.phase==='finished'?players[s.last.winner].name+' wins '+(s.target?'the match':'the game'):v.phase==='next_game'?players[s.last.winner].name+' wins game '+s.game:v.phase==='cube_response'?players[v.cube.offer]?.name+' offers '+v.cube.value*2:players[v.turn]?.name+' to '+(v.phase==='roll'?'roll':'move');
+  const closed=['resigned','timed_out'].includes(state.sessionStatus);
+  const status=closed?(state.winnerSeat===null?'Match closed':players[state.winnerSeat].name+' wins')+' · '+(state.sessionStatus==='resigned'?'resignation':'timeout'):v.phase==='finished'?players[s.last.winner].name+' wins '+(s.target?'the match':'the game'):v.phase==='next_game'?players[s.last.winner].name+' wins game '+s.game:v.phase==='cube_response'?players[v.cube.offer]?.name+' offers '+v.cube.value*2:players[v.turn]?.name+' to '+(v.phase==='roll'?'roll':'move');
   match.replaceChildren(node('h2','','Backgammon'),node('p','','Game '+s.game+' · '+(s.target?'Match to '+s.target:'Single game')+' · Roll '+s.roll),node('p','bg-gameplay__notice',status),node('p','','Cube '+v.cube.value+' · '+(v.cube.owner===-1?'Centered':players[v.cube.owner].name+' owns cube')+(v.crawford?' · Crawford — doubling disabled':'')));
   panels.replaceChildren();
   for(const i of [1-seat,seat]){
-   const p=players[i],stats=s.players[i],card=node('article','bg-gameplay__player');card.dataset.active=String(stats.active);card.dataset.seat=String(i);
+   const p=players[i],stats=s.players[i],card=node('article','bg-gameplay__player');card.dataset.active=String(!closed&&stats.active);card.dataset.seat=String(i);
    const image=node('img');image.src=asset+'backgammon-avatar-'+avatarFiles[p.avatar-1]+'.png';image.alt='';
    const name=node('h3','',p.name),role=node('p','',(i===seat?'You':'Opponent')+' · '+stats.color+(p.computer?' · Computer'+(p.difficulty?' ('+p.difficulty+')':''):' · '+(p.connection==='unknown'?'Connection unknown':p.connection)));
    const details=node('div','bg-gameplay__stats');
    for(const [label,value] of [['Score',s.scores[i]],['Pips',stats.pips],['On board/bar',stats.remaining],['Bar',stats.bar],['Off',stats.off]])details.append(node('span','',label+': '+value));
-   card.append(image,name,role,node('p','',stats.winner?'Winner':stats.active?'To move':'Waiting'),details);panels.append(card);
+   card.append(image,name,role,node('p','',(closed?state.winnerSeat===i:stats.winner)?'Winner':closed?'Match ended':stats.active?'To move':'Waiting'),details);panels.append(card);
   }
   history.replaceChildren(node('h3','','Game results'));
   if(!s.results.length)history.append(node('p','','No completed games.'));

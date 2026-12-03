@@ -9,13 +9,13 @@ export function normalizeBackgammonSession(r,id){
  try{const p=validateBackgammonBoard(s.privateView,[],s.viewerSeat,s.sequence);return {id,roomId:s.roomId,seat:p.seat,sequence:p.sequence,view:p.view,status:s.status};}catch{return null;}
 }
 export class BackgammonController{
- constructor({enabled=false,fetchImpl=fetch,onChange=()=>{},storage=globalThis.localStorage}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.storage=storage;this.confirmed=null;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.state={status:'idle',session:null,actions:[],players:[]};}
+ constructor({enabled=false,fetchImpl=fetch,onChange=()=>{},storage=globalThis.localStorage}={}){this.client=createAccountSocialClient({enabled,fetchImpl});this.onChange=onChange;this.storage=storage;this.confirmed=null;this.scope=null;this.generation=0;this.busy=false;this.actor=null;this.pending=null;this.state={status:'idle',session:null,actions:[],players:[]};}
  key(actor,id){return 'bg.pending.v1:'+actor+':'+id;}
  save(p){if(!this.storage)throw Error('Durable action storage unavailable');this.storage.setItem(this.key(p.actor,p.id),JSON.stringify(p));this.pending=p;}
  restore(actor,id){const raw=this.storage?.getItem(this.key(actor,id));if(!raw)return null;const p=JSON.parse(raw);if(p.actor!==actor||p.id!==id||![0,1].includes(p.seat)||!isSubjectID(p.body?.requestId)||!Number.isSafeInteger(p.body.expectedSequence)||p.body.expectedSequence<2||!['move','resign','cancel'].includes(p.body.action))throw Error('Invalid durable command');return p;}
  discard(){const p=this.pending;if(p)this.storage?.removeItem(this.key(p.actor,p.id));this.pending=null;}
  emit(p){this.state={...this.state,...p};this.onChange(this.state);}
- reset(){this.generation++;this.busy=false;this.actor=null;this.pending=null;this.emit({status:'idle',session:null,actions:[],players:[]});}
+ reset(){this.generation++;this.busy=false;this.scope=null;this.actor=null;this.pending=null;this.emit({status:'idle',session:null,actions:[],players:[]});}
  async principal(){const r=await this.client.request('/v1/me');access(r);const p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;}
  fail(e){if([401,403,404].includes(e.status)){this.actor=null;this.pending=null;this.emit({status:e.status===401?'guest':'denied',session:null,actions:[],players:[]});}else this.emit({status:'recovering',actions:[]});}
  async submit(g){const p=this.pending;if(!p||p.actor!==this.actor)return false;const r=access(await this.client.request('/v1/classic-sessions/'+p.id+'/action',{method:'POST',body:p.body}));if(g!==this.generation)return false;if(await this.principal()!==p.actor)throw Object.assign(Error('Identity changed'),{status:403});if(g!==this.generation)return false;const s=normalizeBackgammonSession(r,p.id),a=r.data?.acknowledgement;if(s&&s.seat===p.seat&&a?.requestId===p.body.requestId&&a.sequence===p.body.expectedSequence&&s.sequence>=a.sequence){this.confirmed=p.body.requestId;this.discard();return true;}if([400,409,422].includes(r.status))this.discard();return false;}
@@ -23,7 +23,7 @@ export class BackgammonController{
  if(!this.client.enabled||this.busy||!isSubjectID(id))return;
  const g=++this.generation;this.busy=true;
  try{const actor=await this.principal();if(g!==this.generation)return;
- if(this.actor!==actor||this.state.session&&this.state.session.id!==id){this.pending=null;this.actor=actor;this.emit({status:'loading',session:null,actions:[],players:[]});this.pending=this.restore(actor,id);}
+ if(this.actor!==actor||this.scope!==id){this.pending=null;this.confirmed=null;this.scope=id;this.actor=actor;this.emit({status:'loading',session:null,actions:[],players:[]});this.pending=this.restore(actor,id);}
  if(this.pending){if(this.pending.id!==id||this.pending.actor!==actor)throw Error('Pending command scope mismatch');await this.submit(g);if(g!==this.generation)return;if(this.pending)throw Error('Awaiting acknowledgement');}
  const path='/v1/classic-sessions/'+id,s=normalizeBackgammonSession(access(await this.client.request(path)),id);
  if(!s)throw Error('Invalid session');

@@ -99,6 +99,7 @@ func TestBG73PointMatchCubeAndCrawford(t *testing.T){
  s=bg73Read(t,h,a,s.ID)
  cookies:=[]*http.Cookie{a,b}
  offered,taken,dropped,crawford,post:=false,false,false,false,false
+ cubeRecovered,betweenRecovered:=false,false
  // Drop a centered cube for one point, then take and redouble for two.
  // A natural Crawford game is played without doubling when a player is one away.
  for i:=0;i<8192&&s.Status=="active";i++{
@@ -106,6 +107,8 @@ func TestBG73PointMatchCubeAndCrawford(t *testing.T){
   if v.Target!=3||s.TurnSeat==nil{t.Fatal("match target or turn")}
   actor:=cookies[*s.TurnSeat];legal:=bg73Actions(t,h,actor,s)
   if len(legal)==0{t.Fatal("empty turn")}
+  if v.Phase=="cube_response"&&!cubeRecovered{bg74Recover(t,h,actor,s);cubeRecovered=true}
+  if v.Phase=="next_game"&&!betweenRecovered{bg74Recover(t,h,actor,s);betweenRecovered=true}
   move:=legal[0]
   if v.Crawford{crawford=true;for _,x:=range legal{var m backgammonDiceAction;_ = json.Unmarshal(x,&m);if m.Type=="double"{t.Fatal("Crawford double")}}}
   if crawford&&!v.Crawford{post=true}
@@ -125,7 +128,7 @@ func TestBG73PointMatchCubeAndCrawford(t *testing.T){
   // bypass production admission or change the rules journal.
   if i%25==24{bg73AdvanceWindow(t,h)}
  }
- if s.Status!="finished"||s.WinnerSeat==nil||!offered||!taken||!dropped||!crawford||!post{t.Fatal("point match incomplete",s.Status,offered,taken,dropped,crawford,post)}
+ if s.Status!="finished"||s.WinnerSeat==nil||!offered||!taken||!dropped||!crawford||!post||!cubeRecovered||!betweenRecovered{t.Fatal("point match incomplete",s.Status,offered,taken,dropped,crawford,post)}
  if e:=h.Sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}
  t.Logf("point match completed; cube taken=%v dropped=%v Crawford=%v post-Crawford=%v",taken,dropped,crawford,post)
 }
@@ -144,10 +147,11 @@ func TestBG73AuthenticatedBots(t *testing.T){
   _,h,a,_,_:=bg73Fixture(t,"198.51.100.226")
   r:=bg73Room(t,h,a,"single","private")
   code,r:=bc05Change(t,h,a,r.ID,r.Revision,1,"bot",map[string]any{"difficulty":level});if code!=200{t.Fatal("bot seat",code)}
-  s:=bc06Start(t,h,a,r.ID);human,bot:=0,0
+  s:=bc06Start(t,h,a,r.ID);human,bot:=0,0;botRecovered:=false
   for i:=0;i<8192&&s.Status=="active";i++{
    if s.TurnSeat==nil{t.Fatal("missing turn")}
    if *s.TurnSeat==1{
+    if !botRecovered{bg74Recover(t,h,a,s);botRecovered=true}
     ok,e:=h.Sessions.RunBotTurn(context.Background(),s.ID);if e!=nil||!ok{t.Fatal("bot worker",e,ok)}
     next:=bg73Read(t,h,a,s.ID);if next.Sequence!=s.Sequence+1{t.Fatal("bot revision")};s=next;bot++
    }else{
@@ -157,7 +161,7 @@ func TestBG73AuthenticatedBots(t *testing.T){
    }
    if i%25==24{bg73AdvanceWindow(t,h)}
   }
-  if s.Status!="finished"||human<1||bot<1{t.Fatal("incomplete bot game",level,s.Status,human,bot)}
+  if s.Status!="finished"||human<1||bot<1||!botRecovered{t.Fatal("incomplete bot game",level,s.Status,human,bot)}
   if e:=h.Sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}
  })}
 }
@@ -186,4 +190,21 @@ func TestBG73PrivateRoomAuthorizationConcurrentReplayResignationChat(t *testing.
  w:=bc06Act(t,h,b,s.ID,"resign",next.Sequence+1,nil,bc06ActionID(t));if w.Code!=200{t.Fatal("resign",w.Code,w.Body.String())}
  result:=bg73Read(t,h,a,s.ID);if result.Status!="resigned"||result.WinnerSeat==nil||*result.WinnerSeat!=0{t.Fatal("settlement",result)}
  if w:=bc06Act(t,h,a,s.ID,"move",result.Sequence+1,legal[0],bc06ActionID(t));w.Code!=409{t.Fatal("terminal move",w.Code)}
+}
+
+ // Verify a fresh session service reconstructs the authoritative phase and
+ // legal commands using the persisted journal, not the old in-memory cache.
+func bg74Recover(t *testing.T,h *Handler,actor *http.Cookie,s ClassicSessionView) {
+ t.Helper()
+ fresh:=*h
+ sessions:=&ClassicSessions{Store:h.Sessions.Store,Rooms:h.Sessions.Rooms,Rules:h.Sessions.Rules}
+ if e:=sessions.EnableBots(map[string]ClassicBotPolicies{BackgammonGameID:NewBackgammonBotPolicies()});e!=nil{t.Fatal(e)}
+ fresh.Sessions=sessions
+ got:=bg73Read(t,&fresh,actor,s.ID)
+ if got.Sequence!=s.Sequence||got.Status!=s.Status||string(got.PrivateView)!=string(s.PrivateView){t.Fatal("recovery projection diverged",s.ID,s.Sequence)}
+ before:=bg73Actions(t,h,actor,s);after:=bg73Actions(t,&fresh,actor,got)
+ if len(before)!=len(after){t.Fatal("recovery legal actions diverged")}
+ for i:=range before{if string(before[i])!=string(after[i]){t.Fatal("recovery legal action changed")}}
+ if e:=sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}
+ t.Logf("BG74 fresh service recovery verified session=%s sequence=%d",s.ID,s.Sequence)
 }

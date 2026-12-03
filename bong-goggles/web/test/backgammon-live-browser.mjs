@@ -45,9 +45,45 @@ try{
  for(let i=0;i<100&&!committed;i++)await actor.page.waitForTimeout(50);
  assert.ok(committed);
  assert.equal((await read(other.page)).sequence,before.sequence+1);
- await actor.page.unroute('**'+api+'/action');
- await actor.page.reload();await ready(actor.page);
+ // Close the entire browser context, preserving only genuine browser storage.
+ const state=await actor.context.storageState();
+ await actor.context.close();
+ actor.context=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true,storageState:state});
+ actor.page=await actor.context.newPage();actor.page.on('pageerror',e=>errors.push(e.message));
+ await actor.page.goto(base+'/account/games');
+ await actor.page.locator('a[href="/games/backgammon/play?session='+session+'"]').click();
+ await ready(actor.page);
  await actor.page.waitForFunction(()=>!Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
+ // Test a durable command copied into another session's storage namespace.
+ // Use the real controller, actual stored command and authenticated backend.
+ const isolation=await actor.page.evaluate(async ({state,session})=>{
+  const {BackgammonController}=await import('/core/backgammon-session.js');
+  const entries=state.origins.flatMap(o=>o.localStorage).filter(e=>e.name.startsWith('bg.pending.v1:'));
+  const original=entries.find(e=>JSON.parse(e.value).id===session);
+  if(!original)throw Error('original pending command missing from retained storage');
+  const pending=JSON.parse(original.value);
+  const other=crypto.randomUUID();
+  const c=new BackgammonController({enabled:true,fetchImpl:(url,init)=>{
+   if(init?.method==='POST'&&String(url).includes('/action'))posts.push(String(url));
+   return fetch(url,init);
+  }});
+  const posts=[];
+  // A valid account with an unrelated session must not replay the original.
+  localStorage.setItem(original.name,original.value);
+  await c.refresh(other);
+  const untouched=localStorage.getItem(original.name)===original.value;
+  const wrongKey=c.key(pending.actor,other);
+  localStorage.setItem(wrongKey,original.value);
+  c.reset();await c.refresh(other);
+  const rejected=c.state.status==='recovering'&&c.state.session===null&&c.pending===null;
+  localStorage.removeItem(wrongKey);localStorage.removeItem(original.name);
+  c.reset();
+  return {untouched,rejected,posts};
+ },{state,session});
+ assert.equal(isolation.untouched,true,'unrelated session consumed original pending command');
+ assert.equal(isolation.rejected,true,'mismatched stored session accepted');
+ assert.deepEqual(isolation.posts,[],'cross-session command reached action endpoint');
+ console.log('BG74 cross-session negative-path: mismatched durable command rejected before submission; original retained');
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
  const message='BG73 live chat '+width;
@@ -74,6 +110,15 @@ try{
  await B.page.screenshot({path:'backgammon-live-'+width+'-b.png'});
  await A.context.clearCookies();await A.page.evaluate(()=>dispatchEvent(new Event('online')));
  await A.page.locator('[data-bg-status]').filter({hasText:'Sign in with 420ID'}).waitFor();
+ assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ // Reauthenticate with the original real fixture credential after revocation.
+ await A.context.addCookies([{name,value:a,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+ await A.page.evaluate(()=>dispatchEvent(new Event('online')));await ready(A.page);
+ assert.equal((await read(A.page)).sequence,after.sequence);
+ // Switch to a different authenticated principal in the same browser.
+ await A.context.clearCookies();await A.context.addCookies([{name,value:outsider,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+ await A.page.evaluate(()=>dispatchEvent(new Event('online')));
+ await A.page.locator('[data-bg-status]').filter({hasText:'Match access denied'}).waitFor();
  assert.equal(await A.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
  assert.deepEqual(errors,[]);
  console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);

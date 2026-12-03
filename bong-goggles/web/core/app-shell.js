@@ -45,7 +45,7 @@ function routePlaceholder(route,access,{profileProjection=null,relationshipProje
  if(route.id==='discover')return renderDiscoveryRoute({projection:discoveryProjection,walletView});
  if(route.id==='social')return renderAccountSocial(accountSocialState,{enabled:accountSocialEnabled})+(accountSocialEnabled?renderAccountChessStatus(chessState?.social,accountSocialState):'');
  if(route.id==='account-messages')return renderAccountExtra('messages',accountMessagesState,{enabled:accountMessagingEnabled});
- if(route.id==='account-games')return renderAccountExtra('games',accountGamesState,{enabled:accountGamesEnabled})+(checkersEnabled?'<section data-ck-my-games aria-label="Checkers My Games"></section>':'')+(accountGamesEnabled?renderAccountChessStatus(chessState?.social,accountIdentityState):'');
+ if(route.id==='account-games')return renderAccountExtra('games',accountGamesState,{enabled:accountGamesEnabled})+(backgammonEnabled?'<section data-bg-my-games aria-label="Backgammon My Games"></section>':'')+(checkersEnabled?'<section data-ck-my-games aria-label="Checkers My Games"></section>':'')+(accountGamesEnabled?renderAccountChessStatus(chessState?.social,accountIdentityState):'');
  if(route.id==='account-xp')return renderAccountXP(accountXPState,{enabled:accountXPEnabled});
  if(route.id==='account-monetization')return renderAccountMonetization(accountMonetizationState,{enabled:accountMonetizationEnabled});
  if(route.id==='settings')return renderSettingsRoute({walletView,preferences:viewPreferences,walletUrl:walletSettingsUrl,notificationsUrl:notificationsSettingsUrl,accountSocialState,accountSocialEnabled});

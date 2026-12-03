@@ -21,8 +21,11 @@ try{
  const ready=async p=>{await p.locator('[data-bg-status]').filter({hasText:'Authenticated Backgammon match'}).waitFor();await p.locator('.bg-gameplay__player').last().waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};
  const read=p=>p.evaluate(async path=>{const r=await fetch(path);if(!r.ok)throw Error('read '+r.status);return (await r.json()).session;},api);
  await Promise.all([ready(A.page),ready(B.page)]);
+ const history=p=>p.locator('[data-bg-move-history]');
+ await Promise.all([history(A.page).getByText(/Opening roll/).waitFor(),history(B.page).getByText(/Opening roll/).waitFor()]);
+ assert.deepEqual(await history(A.page).locator('li').allTextContents(),await history(B.page).locator('li').allTextContents());
  await C.page.locator('[data-bg-status]').filter({hasText:'Match access denied'}).waitFor();
- assert.equal(await C.page.locator('[data-bg-interactive],.classic-room-chat').count(),0);
+ assert.equal(await C.page.locator('[data-bg-interactive],.classic-room-chat,[data-bg-move-history]').count(),0);
  assert.equal((await C.page.request.get(base+'/social-api/v1/classic-rooms/'+room+'/chat')).status(),404);
  const before=await read(A.page);assert.deepEqual((await read(B.page)).privateView,before.privateView);
  const actor=before.turnSeat===0?A:B,other=actor===A?B:A;
@@ -84,6 +87,9 @@ try{
  assert.equal(isolation.rejected,true,'mismatched stored session accepted');
  assert.deepEqual(isolation.posts,[],'cross-session command reached action endpoint');
  console.log('BG74 cross-session negative-path: mismatched durable command rejected before submission; original retained');
+ await history(actor.page).getByText(/ → /).first().waitFor();
+ await history(other.page).getByText(/ → /).first().waitFor();
+ assert.deepEqual(await history(actor.page).locator('li').allTextContents(),await history(other.page).locator('li').allTextContents());
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
  const message='BG75B literal <script>window.__bgInjected=true</script> <img src=x onerror=window.__bgInjected=true> '+width;
@@ -134,6 +140,7 @@ try{
  B.page.once('dialog',d=>d.accept());
  await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
  await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ await history(B.page).getByText(/Resigned match/).waitFor();
  const ended=await read(B.page);
  assert.equal(ended.status,'resigned');
  assert.equal(ended.winnerSeat,0);

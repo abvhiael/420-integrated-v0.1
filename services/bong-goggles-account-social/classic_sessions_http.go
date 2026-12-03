@@ -90,7 +90,8 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   if source.GameID=="cribbage"&&!h.classicMatchSocialEnabled||
      source.GameID=="labyrinth-cribbage"&&!h.classicLabyrinthMatchEnabled||
-     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"{deny(w,404);return}
+     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"&&source.GameID!=BackgammonGameID{deny(w,404);return}
+  if source.GameID==BackgammonGameID{if _,e=h.Sessions.rule(BackgammonGameID,"","");e!=nil{deny(w,404);return}}
   var req struct{RequestID string `json:"requestId"`}
   if strictJSON(r,&req)!=nil{deny(w,400);return}
   room,e:=h.Sessions.Rematch(ctx,viewer,id,req.RequestID)

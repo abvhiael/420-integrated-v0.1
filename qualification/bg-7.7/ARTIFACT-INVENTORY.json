@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checksum_source": "GitHub Actions published artifact SHA-256 digests; this inventory associates retained Library files by artifact ID or unique original byte count. Independent byte verification recorded separately.",
+  "checksum_source": "38 published GitHub artifact digests independently matched against retrieved persistent Library ZIP bytes; one original BG-7.4 artifact independently retrieved and matched by SHA-256. All 39 ZIP CRC checks passed.",
   "archives": [
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15755842577.zip",
@@ -13,7 +13,8 @@
         "bytes": 12975961,
         "digest": "sha256:e88290bac95265f9a00174d0c3a1cb7ff187f229107497f34a019e02c541e33d",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15756006900.zip",
@@ -26,7 +27,8 @@
         "bytes": 18971,
         "digest": "sha256:dfb08729c553a9e386048a25ed6c178f5e9ac3fc9b6797aafb2a89c9ca2819e1",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15756096701.zip",
@@ -39,7 +41,8 @@
         "bytes": 18961,
         "digest": "sha256:c3d859e0e75a8f211dff6853da7511b60a050d9f63264432b950536588a8b53c",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15756487566.zip",
@@ -52,7 +55,8 @@
         "bytes": 11254840,
         "digest": "sha256:8f2105a4301b69077ef006af1881186f1248d6b86d45a25bf79835d84baa2e67",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15751609490.zip",
@@ -65,7 +69,8 @@
         "bytes": 11254804,
         "digest": "sha256:298e6021727d1e2a16e50736a0dc4ee2a27b1d57b2bf1bb9e570b03f0bf0ad69",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15757320175.zip",
@@ -78,7 +83,8 @@
         "bytes": 18967,
         "digest": "sha256:f81e5683d154435a36a6866f262d80eefc4e4020bce55f5ccaefafe5cfac55d6",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15752317277.zip",
@@ -91,7 +97,8 @@
         "bytes": 18967,
         "digest": "sha256:c1895e7f7b81f5d097c4ac2c67c4d70c51245cbfdbec22d70517b0e444939b29",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15752427218.zip",
@@ -104,7 +111,8 @@
         "bytes": 12975961,
         "digest": "sha256:eb53b30d1c5346f85d73df757e9ff8472a59d9db4c334dcd9653b87576a81b5f",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15752342473.zip",
@@ -117,7 +125,8 @@
         "bytes": 18969,
         "digest": "sha256:7feb813485e5020eb05c8d7dc924633927d89f4bfd86ac6e88b2d12b97e76861",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15753066828.zip",
@@ -130,7 +139,8 @@
         "bytes": 18961,
         "digest": "sha256:105af5aadd35de6a20738184fdcd61c069ce0b45f711bd6df56c8f206e446c2a",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15749257541.zip",
@@ -143,7 +153,8 @@
         "bytes": 18967,
         "digest": "sha256:e458ec46d63f2c70666c987cc632a84e9b4306aff7d451aaf9b44c995ab14514",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15749537797.zip",
@@ -156,7 +167,8 @@
         "bytes": 11254823,
         "digest": "sha256:f96a362a9f233b6f20760f66fb0760c56fded6e976087d86758fdf3b55525549",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15749796678.zip",
@@ -169,7 +181,8 @@
         "bytes": 18970,
         "digest": "sha256:7e3aa5d80672da7b403f447b09025366b33906df370c6cc3194f79c5f2461253",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15750092606.zip",
@@ -182,7 +195,8 @@
         "bytes": 12975961,
         "digest": "sha256:5cbb13a015b4aafe264bb7c949dac9fb10d2d02da2934193e23a37c49c1919df",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15690894710.zip",
@@ -195,7 +209,8 @@
         "bytes": 12975961,
         "digest": "sha256:23fdf080b2334dfab22f658ff4fbb630247f4ee12ab100be19d642357bb5d295",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15751086616.zip",
@@ -208,7 +223,8 @@
         "bytes": 18960,
         "digest": "sha256:ec1b4cc24d17073d71f43e10c9db6b452a2dd9675b93bd5b3d021977b14e30f4",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15690677812.zip",
@@ -221,7 +237,8 @@
         "bytes": 18961,
         "digest": "sha256:b212191a796c49a1ab4f6b14dafedd364737990f5af7ca1c2de6372584c66513",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15691782873.zip",
@@ -234,7 +251,8 @@
         "bytes": 11254840,
         "digest": "sha256:171476d305a718daf6f034844cfc13999488daac5675f994b93f28c121df49b3",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15691142351.zip",
@@ -247,7 +265,8 @@
         "bytes": 18971,
         "digest": "sha256:c0d8b611ad1c8b074738878b9def3a2590df9b8226271fd96113cd1c093c04f5",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15692025459.zip",
@@ -260,7 +279,8 @@
         "bytes": 18966,
         "digest": "sha256:4052e1bed949fe4ed2a5c1da0193e1aa791b3b1aea951fb407740c54b7cf8c15",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15666813815.zip",
@@ -273,7 +293,8 @@
         "bytes": 18969,
         "digest": "sha256:70fc811a05a483bad2d91e894a0d7fd06b193e4a8d1e238a88280d7591e8a3ae",
         "head": "2a3fa0497a0b54a37820f2bc887807b2abbeab31"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15667987319.zip",
@@ -286,7 +307,8 @@
         "bytes": 11254840,
         "digest": "sha256:cee59118ef6c198e39fb3afc0c635e35bc72697e022012de2d2048637b34ecaf",
         "head": "2a3fa0497a0b54a37820f2bc887807b2abbeab31"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15668011163.zip",
@@ -299,7 +321,8 @@
         "bytes": 12975961,
         "digest": "sha256:4c583968c9fa5b8b6fb8f6efdc4b35fb66de09ce9b414217df35cb7bb520e796",
         "head": "2a3fa0497a0b54a37820f2bc887807b2abbeab31"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15667736569.zip",
@@ -312,7 +335,8 @@
         "bytes": 18961,
         "digest": "sha256:b4e5d949b1c5562a40753db47d442c6e3c8a9ed19211780fa72791ed1d2dba19",
         "head": "2a3fa0497a0b54a37820f2bc887807b2abbeab31"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/historical-15668422883.zip",
@@ -325,7 +349,8 @@
         "bytes": 18971,
         "digest": "sha256:7d066f90f746d237a0c9dd5ee1b0609b4d6cc05fc66b8d378ff69b888f4eaa42",
         "head": "2a3fa0497a0b54a37820f2bc887807b2abbeab31"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/bg76-shared-browser-15759619707.zip",
@@ -338,7 +363,8 @@
         "bytes": 5130280,
         "digest": "sha256:1a8e13773561b8267ba6a37c529c636349ad2da9bb412f041f7ac0885a3a4dd8",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.7/bg76-shared-memory-15762075182.zip",
@@ -351,7 +377,8 @@
         "bytes": 797,
         "digest": "sha256:c66b2ea5cdf24af326349d7ae600e6517f125129a091c8e60aeb1b7f74c477a9",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-frontend-qualification.zip",
@@ -364,7 +391,8 @@
         "bytes": 12976094,
         "digest": "sha256:4c1ccdf2e1ce90fe3279e463d557e4358f637754b5336d3010a4f1b10f2e0283",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-ai-qualification.zip",
@@ -377,7 +405,8 @@
         "bytes": 19082,
         "digest": "sha256:1a420b2242b6a5ed70f9b6e40d3f8ce1ffb48ad42cbd1eff629ba1cce0b18965",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-rules-qualification.zip",
@@ -390,7 +419,8 @@
         "bytes": 19094,
         "digest": "sha256:5ffc9aa6885ee46d9d4ab0a488c1deceba6bd506535130f5295159db2530469c",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-integration-qualification.zip",
@@ -403,7 +433,8 @@
         "bytes": 5160078,
         "digest": "sha256:3e95b51b55dc12152d84bc8b96d2cbb2bd4637ff56b9e5b3a56393aa83a72236",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-art-qualification.zip",
@@ -416,7 +447,8 @@
         "bytes": 11254964,
         "digest": "sha256:0873cc9e191e66d8750c9c737fcee0261ac1a1849b748b0188c2a069e60ef34b",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-qualification-summary.zip",
@@ -429,7 +461,8 @@
         "bytes": 235,
         "digest": "sha256:5fbb0b34168ff027e1696260a1a800944f715812acfe18644613dc65074a45d0",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.6/backgammon-backend-qualification.zip",
@@ -442,7 +475,8 @@
         "bytes": 19102,
         "digest": "sha256:b6ae54fda85bcf2c3de8131d4bd4dd5a79e1abf372e1db02a50c960f1b5442ad",
         "head": "d92073824e7a0e83764e2219a0c9d9a0d92b148d"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.5B/bg75b-browser-evidence.zip",
@@ -455,7 +489,8 @@
         "bytes": 5131692,
         "digest": "sha256:fd79388356bc553326adecb594def5792858d4f74438fe3b4975f29ddcb80b9c",
         "head": "0324b200e2f710adef7a9af487a8fb87bfdc1bc6"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.5/bg75-browser-evidence.zip",
@@ -468,7 +503,8 @@
         "bytes": 5098155,
         "digest": "sha256:73bc8c1869a091a7963de15ed6b58868ed76a2c5af36034c54a7f30ca8b4cf53",
         "head": "1b1a804e65e07cee3ea67a8cac99a50ac646a093"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.4/bg74-cross-session-evidence.zip",
@@ -481,7 +517,8 @@
         "bytes": 5098934,
         "digest": "sha256:ebf0ad5a7d1bf7886241c7b259c4329f26c3436de30a1ee02ddadbf534d1485d",
         "head": "ae57761e2ae613a204f32259fb8fbd7047207389"
-      }
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     },
     {
       "path": "/BongGoggles/Qualification/BG-7.3/bg73-live-browser-evidence.zip",
@@ -494,15 +531,22 @@
         "bytes": 5099232,
         "digest": "sha256:7e0bfb505b0646220da6e6c513841202ad926f372a64b4862ffc8a6e83c6b456",
         "head": "b7ae5d513f168312d9f11dc5dc03f3b6f1279d6d"
-      }
-    }
-  ],
-  "unresolved": [
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
+    },
     {
       "path": "/BongGoggles/Qualification/BG-7.4/bg74-browser-evidence.zip",
       "library_file_id": "libfile_d878328fbcc48191ac644e2365a62c00",
       "bytes": 5099856,
-      "matches": []
+      "artifact": {
+        "id": 15747237265,
+        "name": "bg74-browser-evidence",
+        "bytes": 5099856,
+        "digest": "sha256:bd88f15af367715068d9302bcd9d3e495717a36df274e7bb275efea92505e757",
+        "digest_source": "independent SHA-256 of retrieved original artifact and retained Library copy"
+      },
+      "verification": "SHA-256 matched; ZIP integrity passed"
     }
-  ]
+  ],
+  "unresolved": []
 }

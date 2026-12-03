@@ -71,7 +71,7 @@ jobs:
           forge test --root "$RUNNER_TEMP/economic" --ffi --match-path 'test/StorageRetainedAdversarial420.t.sol' --list | tee "$RUNNER_TEMP/evidence/test-discovery.log"
           grep -Fq 'testA878RetainedKeyAdversarial' "$RUNNER_TEMP/evidence/test-discovery.log"
           cmp contracts/test/fixtures/resource/StorageRetainedAdversarial420.sol.template "$RUNNER_TEMP/economic/test/StorageRetainedAdversarial420.t.sol"
-          forge test --root "$RUNNER_TEMP/economic" --ffi --match-path 'test/StorageRetainedAdversarial420.t.sol' --match-contract '^StorageRetainedAdversarial420Test$' --match-test '^testA878RetainedKeyAdversarial$' -vvvv | tee "$RUNNER_TEMP/evidence/economic.log"
+          forge test --root "$RUNNER_TEMP/economic" --ffi --match-path 'test/StorageRetainedAdversarial420.t.sol' --match-contract 'StorageRetainedAdversarial420Test' --match-test 'testA878RetainedKeyAdversarial' -vvvv | tee "$RUNNER_TEMP/evidence/economic.log"
           grep -E '\[PASS\] testA878RetainedKeyAdversarial\(\)' "$RUNNER_TEMP/evidence/economic.log"
           grep -E '1 passed; 0 failed; 0 skipped' "$RUNNER_TEMP/evidence/economic.log"
           grep -Eq '^0x[0-9a-fA-F]{576}$' "$STORAGE_ECON_OUTPUT"

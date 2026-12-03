@@ -1,0 +1,42 @@
+{
+  "qualified_head": "8b5120dcb67b448134d501919a80802ce49cbbac",
+  "pr": 1548,
+  "run": 47150616436,
+  "job": 144410726222,
+  "artifact": 15748128587,
+  "artifact_sha256": "ff2fc1818b4ba64621ccc06ce9684edd8adfaf16e05462d45281562926418a20",
+  "log_blob": "cce550dcdec3c202015ba439c91f0c9f35ae1102",
+  "scope": "retained-key candidate adversarial execution; production admission disabled",
+  "test": "1 passed; 0 failed; 0 skipped",
+  "size_limits": {
+    "runtime": 24576,
+    "init": 49152,
+    "constructor_allowance": 160
+  },
+  "sizes": {
+    "StoragePrivateWitnessVerifier420": [
+      1426,
+      1928
+    ],
+    "StorageProofChallengeRegistry420": [
+      7012,
+      9688
+    ],
+    "StorageProofRegistry420": [
+      16361,
+      16843
+    ],
+    "StorageProofSchemeRegistry420": [
+      5052,
+      5230
+    ],
+    "StorageSettlementRegistry420": [
+      23598,
+      25052
+    ],
+    "StorageShardVerifier": [
+      4957,
+      4984
+    ]
+  }
+}

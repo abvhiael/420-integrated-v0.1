@@ -1,0 +1,1916 @@
+﻿2026-12-02T23:29:28.5957734Z Current runner version: '2.338.2'
+2026-12-02T23:29:28.5978382Z ##[group]Runner Image Provisioner
+2026-12-02T23:29:28.5979188Z Hosted Compute Agent
+2026-12-02T23:29:28.5979794Z Version: 20261111.635
+2026-12-02T23:29:28.5980323Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T23:29:28.5980950Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T23:29:28.5981522Z Worker ID: {4ac14257-f97c-4132-a82e-838640c8888b}
+2026-12-02T23:29:28.5982087Z Region: westus3
+2026-12-02T23:29:28.5982610Z Cloud: Azure
+2026-12-02T23:29:28.5983056Z ##[endgroup]
+2026-12-02T23:29:28.5984227Z ##[group]Operating System
+2026-12-02T23:29:28.5984746Z Ubuntu
+2026-12-02T23:29:28.5985206Z 26.04.1
+2026-12-02T23:29:28.5985662Z LTS
+2026-12-02T23:29:28.5986113Z ##[endgroup]
+2026-12-02T23:29:28.5986547Z ##[group]Runner Image
+2026-12-02T23:29:28.5987078Z Image: ubuntu-26.04
+2026-12-02T23:29:28.5987536Z Version: 20261129.15.1
+2026-12-02T23:29:28.5988615Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T23:29:28.5990051Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-02T23:29:28.5990896Z ##[endgroup]
+2026-12-02T23:29:28.5991841Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T23:29:28.5993380Z Contents: read
+2026-12-02T23:29:28.5993856Z Metadata: read
+2026-12-02T23:29:28.5994424Z ##[endgroup]
+2026-12-02T23:29:28.5996216Z Secret source: Actions
+2026-12-02T23:29:28.5997049Z Cache mode: write
+2026-12-02T23:29:28.5997622Z Prepare workflow directory
+2026-12-02T23:29:28.6344053Z Prepare all required actions
+2026-12-02T23:29:28.6398406Z Getting action download info
+2026-12-02T23:29:29.0033487Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T23:29:29.0845185Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-02T23:29:29.7242334Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-02T23:29:29.8938325Z Complete job name: qualify-rooms
+2026-12-02T23:29:29.9420007Z ##[group]Checking docker version
+2026-12-02T23:29:29.9430348Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-02T23:29:30.0386716Z '1.54'
+2026-12-02T23:29:30.0399545Z Docker daemon API version: '1.54'
+2026-12-02T23:29:30.0400181Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-02T23:29:30.0550694Z '1.54'
+2026-12-02T23:29:30.0564081Z Docker client API version: '1.54'
+2026-12-02T23:29:30.0568149Z ##[endgroup]
+2026-12-02T23:29:30.0570548Z ##[group]Clean up resources from previous jobs
+2026-12-02T23:29:30.0575178Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=4e915f"
+2026-12-02T23:29:30.0714984Z ##[command]/usr/bin/docker network prune --force --filter "label=4e915f"
+2026-12-02T23:29:30.0843902Z ##[endgroup]
+2026-12-02T23:29:30.0844320Z ##[group]Create local container network
+2026-12-02T23:29:30.0853830Z ##[command]/usr/bin/docker network create --label 4e915f github_network_96aaefffe25d47cebe806311928e691f
+2026-12-02T23:29:30.1255721Z 9c996874a1bc095aada8e800e753a99ccb305be630e3b25793f517c277fa3188
+2026-12-02T23:29:30.1277767Z ##[endgroup]
+2026-12-02T23:29:30.1298157Z ##[group]Starting postgres service container
+2026-12-02T23:29:30.1315726Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-02T23:29:30.8612994Z 16: Pulling from library/postgres
+2026-12-02T23:29:31.0610612Z cfa3776983f1: Pulling fs layer
+2026-12-02T23:29:31.0612747Z 46e4f78fd254: Pulling fs layer
+2026-12-02T23:29:31.0613508Z c362828e9ca3: Pulling fs layer
+2026-12-02T23:29:31.0614498Z 3b9319a24e33: Pulling fs layer
+2026-12-02T23:29:31.0615395Z 34ff39ac908b: Pulling fs layer
+2026-12-02T23:29:31.0616080Z 40748add9f4f: Pulling fs layer
+2026-12-02T23:29:31.0616793Z 1be8baae3c53: Pulling fs layer
+2026-12-02T23:29:31.0617432Z e91b6b814ba6: Pulling fs layer
+2026-12-02T23:29:31.0618129Z cc2ed79b34db: Pulling fs layer
+2026-12-02T23:29:31.0618963Z 9be9d0609035: Pulling fs layer
+2026-12-02T23:29:31.0620079Z 111f378001d9: Pulling fs layer
+2026-12-02T23:29:31.0620566Z 72bd85048465: Pulling fs layer
+2026-12-02T23:29:31.0620996Z 91d82016f303: Pulling fs layer
+2026-12-02T23:29:31.2503150Z cfa3776983f1: Download complete
+2026-12-02T23:29:31.2536656Z c362828e9ca3: Download complete
+2026-12-02T23:29:31.3475191Z cc2ed79b34db: Download complete
+2026-12-02T23:29:31.3476439Z 9be9d0609035: Download complete
+2026-12-02T23:29:31.3478749Z 91d82016f303: Download complete
+2026-12-02T23:29:31.3486242Z 72bd85048465: Download complete
+2026-12-02T23:29:31.3489373Z 1be8baae3c53: Download complete
+2026-12-02T23:29:31.3493578Z 46e4f78fd254: Download complete
+2026-12-02T23:29:31.3497211Z 34ff39ac908b: Download complete
+2026-12-02T23:29:31.5454173Z 40748add9f4f: Download complete
+2026-12-02T23:29:31.5455738Z e91b6b814ba6: Download complete
+2026-12-02T23:29:31.5470376Z 111f378001d9: Download complete
+2026-12-02T23:29:31.6453868Z 7aa47411d7c7: Download complete
+2026-12-02T23:29:32.1460839Z 636bc81cf18f: Download complete
+2026-12-02T23:29:32.3454274Z 3b9319a24e33: Download complete
+2026-12-02T23:29:32.3540332Z 1be8baae3c53: Pull complete
+2026-12-02T23:29:32.3576043Z 40748add9f4f: Pull complete
+2026-12-02T23:29:32.4520060Z 46e4f78fd254: Pull complete
+2026-12-02T23:29:32.4537336Z e91b6b814ba6: Pull complete
+2026-12-02T23:29:32.6464662Z c362828e9ca3: Pull complete
+2026-12-02T23:29:32.6498868Z 9be9d0609035: Pull complete
+2026-12-02T23:29:32.6516319Z 72bd85048465: Pull complete
+2026-12-02T23:29:32.6536867Z 111f378001d9: Pull complete
+2026-12-02T23:29:34.2002030Z cfa3776983f1: Pull complete
+2026-12-02T23:29:34.2009287Z cc2ed79b34db: Pull complete
+2026-12-02T23:29:34.2016292Z 91d82016f303: Pull complete
+2026-12-02T23:29:34.2023401Z 34ff39ac908b: Pull complete
+2026-12-02T23:29:34.2031980Z 3b9319a24e33: Pull complete
+2026-12-02T23:29:34.2032627Z Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+2026-12-02T23:29:34.2033266Z Status: Downloaded newer image for postgres:16
+2026-12-02T23:29:34.2038670Z docker.io/library/postgres:16
+2026-12-02T23:29:34.2110955Z ##[command]/usr/bin/docker create --name d3ea92c0b61f44d5986b4d059d286bff_postgres16_abc1fb --label 4e915f --network github_network_96aaefffe25d47cebe806311928e691f --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U account420_test -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_DB=account420_test" -e "POSTGRES_USER=account420_test" -e "POSTGRES_PASSWORD=local_test_only" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-02T23:29:36.8736680Z a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:36.8762014Z ##[command]/usr/bin/docker start a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:37.0822238Z a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:37.0854617Z ##[command]/usr/bin/docker ps --all --filter id=a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-02T23:29:37.1087266Z a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b Up Less than a second (health: starting)
+2026-12-02T23:29:37.1107241Z ##[command]/usr/bin/docker port a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:37.1250301Z 5432/tcp -> 0.0.0.0:5432
+2026-12-02T23:29:37.1251003Z 5432/tcp -> [::]:5432
+2026-12-02T23:29:37.1292371Z ##[endgroup]
+2026-12-02T23:29:37.1299240Z ##[group]Waiting for all services to be ready
+2026-12-02T23:29:37.1310515Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:37.1442047Z starting
+2026-12-02T23:29:37.1467284Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-02T23:29:39.1469707Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:39.1594905Z starting
+2026-12-02T23:29:39.1608655Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-02T23:29:43.5309488Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:29:43.5445633Z healthy
+2026-12-02T23:29:43.5463839Z postgres service is healthy.
+2026-12-02T23:29:43.5464626Z ##[endgroup]
+2026-12-02T23:29:43.5781668Z ##[group]Run actions/checkout@v4
+2026-12-02T23:29:43.5782073Z with:
+2026-12-02T23:29:43.5782271Z   ref: 2a3fa0497a0b54a37820f2bc887807b2abbeab31
+2026-12-02T23:29:43.5782518Z   persist-credentials: false
+2026-12-02T23:29:43.5782738Z   repository: abvhiael/420-integrated-v0.1
+2026-12-02T23:29:43.5784987Z   token: ***
+2026-12-02T23:29:43.5785168Z   ssh-strict: true
+2026-12-02T23:29:43.5785334Z   ssh-user: git
+2026-12-02T23:29:43.5785496Z   clean: true
+2026-12-02T23:29:43.5785680Z   sparse-checkout-cone-mode: true
+2026-12-02T23:29:43.5785884Z   fetch-depth: 1
+2026-12-02T23:29:43.5786048Z   fetch-tags: false
+2026-12-02T23:29:43.5786217Z   show-progress: true
+2026-12-02T23:29:43.5786387Z   lfs: false
+2026-12-02T23:29:43.5786540Z   submodules: false
+2026-12-02T23:29:43.5786706Z   set-safe-directory: true
+2026-12-02T23:29:43.5786908Z   allow-unsafe-pr-checkout: false
+2026-12-02T23:29:43.5787229Z env:
+2026-12-02T23:29:43.5787694Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:29:43.5787981Z ##[endgroup]
+2026-12-02T23:29:44.1055960Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-02T23:29:44.1057043Z ##[group]Getting Git version info
+2026-12-02T23:29:44.1057408Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-02T23:29:44.1057898Z [command]/usr/bin/git version
+2026-12-02T23:29:44.1075664Z git version 2.56.1
+2026-12-02T23:29:44.1092346Z ##[endgroup]
+2026-12-02T23:29:44.1105411Z Temporarily overriding HOME='/home/runner/work/_temp/db951edc-73ee-4932-8405-26280ae5ac5a' before making global git config changes
+2026-12-02T23:29:44.1106536Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T23:29:44.1110098Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-02T23:29:44.1174845Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-02T23:29:44.1180071Z ##[group]Initializing the repository
+2026-12-02T23:29:44.1199883Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-02T23:29:44.1266717Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T23:29:44.1267378Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T23:29:44.1267791Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T23:29:44.1268310Z hint: call:
+2026-12-02T23:29:44.1268525Z hint:
+2026-12-02T23:29:44.1268825Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T23:29:44.1269264Z hint:
+2026-12-02T23:29:44.1269527Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T23:29:44.1269920Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T23:29:44.1270210Z hint:
+2026-12-02T23:29:44.1270385Z hint: 	git branch -m <name>
+2026-12-02T23:29:44.1270572Z hint:
+2026-12-02T23:29:44.1270947Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T23:29:44.1277533Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-02T23:29:44.1288465Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-02T23:29:44.1343628Z ##[endgroup]
+2026-12-02T23:29:44.1344112Z ##[group]Disabling automatic garbage collection
+2026-12-02T23:29:44.1347862Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T23:29:44.1399946Z ##[endgroup]
+2026-12-02T23:29:44.1400412Z ##[group]Setting up auth
+2026-12-02T23:29:44.1400918Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T23:29:44.1432564Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T23:29:44.1870472Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T23:29:44.1898769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T23:29:44.2145414Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T23:29:44.2177284Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T23:29:44.2424439Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T23:29:44.2460278Z ##[endgroup]
+2026-12-02T23:29:44.2460797Z ##[group]Fetching the repository
+2026-12-02T23:29:44.2467903Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2a3fa0497a0b54a37820f2bc887807b2abbeab31
+2026-12-02T23:30:07.6115325Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-02T23:30:07.6116307Z  * branch              2a3fa0497a0b54a37820f2bc887807b2abbeab31 -> FETCH_HEAD
+2026-12-02T23:30:07.6119596Z ##[endgroup]
+2026-12-02T23:30:07.6120070Z ##[group]Determining the checkout info
+2026-12-02T23:30:07.6122076Z ##[endgroup]
+2026-12-02T23:30:07.6127310Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T23:30:07.6178910Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T23:30:07.6211381Z ##[group]Checking out the ref
+2026-12-02T23:30:07.6239993Z [command]/usr/bin/git checkout --progress --force 2a3fa0497a0b54a37820f2bc887807b2abbeab31
+2026-12-02T23:30:08.8701638Z Updating files:  16% (2821/17127)
+2026-12-02T23:30:09.0987293Z Updating files:  17% (2912/17127)
+2026-12-02T23:30:09.2426505Z Updating files:  18% (3083/17127)
+2026-12-02T23:30:09.4954174Z Updating files:  19% (3255/17127)
+2026-12-02T23:30:09.5564607Z Updating files:  20% (3426/17127)
+2026-12-02T23:30:09.5612718Z Updating files:  21% (3597/17127)
+2026-12-02T23:30:09.5661457Z Updating files:  22% (3768/17127)
+2026-12-02T23:30:09.5724468Z Updating files:  23% (3940/17127)
+2026-12-02T23:30:09.5946467Z Updating files:  24% (4111/17127)
+2026-12-02T23:30:09.6025706Z Updating files:  25% (4282/17127)
+2026-12-02T23:30:09.6104930Z Updating files:  26% (4454/17127)
+2026-12-02T23:30:09.6187407Z Updating files:  27% (4625/17127)
+2026-12-02T23:30:09.6266158Z Updating files:  28% (4796/17127)
+2026-12-02T23:30:09.6340866Z Updating files:  29% (4967/17127)
+2026-12-02T23:30:09.6416723Z Updating files:  30% (5139/17127)
+2026-12-02T23:30:09.6474229Z Updating files:  31% (5310/17127)
+2026-12-02T23:30:09.6539386Z Updating files:  32% (5481/17127)
+2026-12-02T23:30:09.6579258Z Updating files:  33% (5652/17127)
+2026-12-02T23:30:09.6624642Z Updating files:  33% (5730/17127)
+2026-12-02T23:30:09.6717220Z Updating files:  34% (5824/17127)
+2026-12-02T23:30:09.6803297Z Updating files:  35% (5995/17127)
+2026-12-02T23:30:09.7172861Z Updating files:  36% (6166/17127)
+2026-12-02T23:30:09.7279534Z Updating files:  37% (6337/17127)
+2026-12-02T23:30:09.7359303Z Updating files:  38% (6509/17127)
+2026-12-02T23:30:09.7687559Z Updating files:  39% (6680/17127)
+2026-12-02T23:30:09.7856910Z Updating files:  40% (6851/17127)
+2026-12-02T23:30:09.7955964Z Updating files:  41% (7023/17127)
+2026-12-02T23:30:09.8038885Z Updating files:  42% (7194/17127)
+2026-12-02T23:30:09.8132861Z Updating files:  43% (7365/17127)
+2026-12-02T23:30:09.8185412Z Updating files:  44% (7536/17127)
+2026-12-02T23:30:09.8243163Z Updating files:  45% (7708/17127)
+2026-12-02T23:30:09.8312775Z Updating files:  46% (7879/17127)
+2026-12-02T23:30:09.8417246Z Updating files:  47% (8050/17127)
+2026-12-02T23:30:09.8599862Z Updating files:  48% (8221/17127)
+2026-12-02T23:30:10.2515787Z Updating files:  49% (8393/17127)
+2026-12-02T23:30:10.6351504Z Updating files:  50% (8564/17127)
+2026-12-02T23:30:10.6466226Z Updating files:  51% (8735/17127)
+2026-12-02T23:30:10.6556788Z Updating files:  52% (8907/17127)
+2026-12-02T23:30:10.6579532Z Updating files:  53% (9078/17127)
+2026-12-02T23:30:10.6632667Z Updating files:  53% (9159/17127)
+2026-12-02T23:30:10.6767597Z Updating files:  54% (9249/17127)
+2026-12-02T23:30:10.6826512Z Updating files:  55% (9420/17127)
+2026-12-02T23:30:10.6910388Z Updating files:  56% (9592/17127)
+2026-12-02T23:30:10.6969635Z Updating files:  57% (9763/17127)
+2026-12-02T23:30:10.7065419Z Updating files:  58% (9934/17127)
+2026-12-02T23:30:10.7168651Z Updating files:  59% (10105/17127)
+2026-12-02T23:30:10.7262078Z Updating files:  60% (10277/17127)
+2026-12-02T23:30:10.7341018Z Updating files:  61% (10448/17127)
+2026-12-02T23:30:10.7416791Z Updating files:  62% (10619/17127)
+2026-12-02T23:30:10.7500092Z Updating files:  63% (10791/17127)
+2026-12-02T23:30:10.7581689Z Updating files:  64% (10962/17127)
+2026-12-02T23:30:10.7684392Z Updating files:  65% (11133/17127)
+2026-12-02T23:30:10.7776558Z Updating files:  66% (11304/17127)
+2026-12-02T23:30:10.7846885Z Updating files:  67% (11476/17127)
+2026-12-02T23:30:10.8222563Z Updating files:  68% (11647/17127)
+2026-12-02T23:30:10.8308209Z Updating files:  69% (11818/17127)
+2026-12-02T23:30:10.8417087Z Updating files:  70% (11989/17127)
+2026-12-02T23:30:10.8687129Z Updating files:  71% (12161/17127)
+2026-12-02T23:30:10.8849126Z Updating files:  72% (12332/17127)
+2026-12-02T23:30:10.8919310Z Updating files:  73% (12503/17127)
+2026-12-02T23:30:10.8984552Z Updating files:  74% (12674/17127)
+2026-12-02T23:30:10.9062553Z Updating files:  75% (12846/17127)
+2026-12-02T23:30:10.9130441Z Updating files:  76% (13017/17127)
+2026-12-02T23:30:10.9262831Z Updating files:  77% (13188/17127)
+2026-12-02T23:30:10.9337053Z Updating files:  78% (13360/17127)
+2026-12-02T23:30:10.9407706Z Updating files:  79% (13531/17127)
+2026-12-02T23:30:10.9473808Z Updating files:  80% (13702/17127)
+2026-12-02T23:30:10.9541236Z Updating files:  81% (13873/17127)
+2026-12-02T23:30:11.0309983Z Updating files:  82% (14045/17127)
+2026-12-02T23:30:11.0382481Z Updating files:  83% (14216/17127)
+2026-12-02T23:30:11.0460863Z Updating files:  84% (14387/17127)
+2026-12-02T23:30:11.0533831Z Updating files:  85% (14558/17127)
+2026-12-02T23:30:11.0615633Z Updating files:  86% (14730/17127)
+2026-12-02T23:30:11.0689435Z Updating files:  87% (14901/17127)
+2026-12-02T23:30:11.0768445Z Updating files:  88% (15072/17127)
+2026-12-02T23:30:11.0839134Z Updating files:  89% (15244/17127)
+2026-12-02T23:30:11.0909205Z Updating files:  90% (15415/17127)
+2026-12-02T23:30:11.0983001Z Updating files:  91% (15586/17127)
+2026-12-02T23:30:11.1125986Z Updating files:  92% (15757/17127)
+2026-12-02T23:30:11.1196591Z Updating files:  93% (15929/17127)
+2026-12-02T23:30:11.1283329Z Updating files:  94% (16100/17127)
+2026-12-02T23:30:11.1352074Z Updating files:  95% (16271/17127)
+2026-12-02T23:30:11.1454309Z Updating files:  96% (16442/17127)
+2026-12-02T23:30:11.1543009Z Updating files:  97% (16614/17127)
+2026-12-02T23:30:11.1625989Z Updating files:  98% (16785/17127)
+2026-12-02T23:30:11.2164512Z Updating files:  99% (16956/17127)
+2026-12-02T23:30:11.2164959Z Updating files: 100% (17127/17127)
+2026-12-02T23:30:11.2165296Z Updating files: 100% (17127/17127), done.
+2026-12-02T23:30:11.2329230Z Note: switching to '2a3fa0497a0b54a37820f2bc887807b2abbeab31'.
+2026-12-02T23:30:11.2329950Z 
+2026-12-02T23:30:11.2330335Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T23:30:11.2330905Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T23:30:11.2331344Z state without impacting any branches by switching back to a branch.
+2026-12-02T23:30:11.2331770Z 
+2026-12-02T23:30:11.2332021Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T23:30:11.2332427Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T23:30:11.2332658Z 
+2026-12-02T23:30:11.2332850Z   git switch -c <new-branch-name>
+2026-12-02T23:30:11.2332983Z 
+2026-12-02T23:30:11.2333118Z Or undo this operation with:
+2026-12-02T23:30:11.2333250Z 
+2026-12-02T23:30:11.2333333Z   git switch -
+2026-12-02T23:30:11.2333565Z 
+2026-12-02T23:30:11.2333733Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T23:30:11.2333964Z 
+2026-12-02T23:30:11.2334269Z HEAD is now at 2a3fa049 BG-7.1: include real Chromium chat qualification and screenshots in existing frontend workflow
+2026-12-02T23:30:11.2494281Z ##[endgroup]
+2026-12-02T23:30:11.2534865Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T23:30:11.2559335Z 2a3fa0497a0b54a37820f2bc887807b2abbeab31
+2026-12-02T23:30:11.2567108Z ##[group]Removing auth
+2026-12-02T23:30:11.2568249Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T23:30:11.2596183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T23:30:11.2846731Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T23:30:11.2868098Z http.https://github.com/.extraheader
+2026-12-02T23:30:11.2874506Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T23:30:11.3036432Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T23:30:11.3286653Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T23:30:11.3313089Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T23:30:11.3560384Z ##[endgroup]
+2026-12-02T23:30:11.3736930Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-02T23:30:11.3737339Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-02T23:30:11.3770225Z shell: /usr/bin/bash -e {0}
+2026-12-02T23:30:11.3770440Z env:
+2026-12-02T23:30:11.3770984Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:30:11.3771337Z   EXPECTED_SHA: 2a3fa0497a0b54a37820f2bc887807b2abbeab31
+2026-12-02T23:30:11.3771583Z ##[endgroup]
+2026-12-02T23:30:11.4161268Z ##[group]Run actions/setup-go@v5
+2026-12-02T23:30:11.4161484Z with:
+2026-12-02T23:30:11.4161654Z   go-version-file: go.mod
+2026-12-02T23:30:11.4161845Z   check-latest: false
+2026-12-02T23:30:11.4164051Z   token: ***
+2026-12-02T23:30:11.4164212Z   cache: true
+2026-12-02T23:30:11.4164386Z env:
+2026-12-02T23:30:11.4164788Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:30:11.4165070Z ##[endgroup]
+2026-12-02T23:30:11.5231356Z Setup go version spec 1.23
+2026-12-02T23:30:11.5925153Z Attempting to download 1.23...
+2026-12-02T23:30:11.6331957Z (node:2796) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T23:30:11.6332535Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T23:30:12.6633027Z matching 1.23...
+2026-12-02T23:30:12.6692223Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-02T23:30:13.2579597Z Extracting Go...
+2026-12-02T23:30:13.2690035Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/63419f79-7ced-467f-8b04-3c9cfa67e0d6 -f /home/runner/work/_temp/b100cc7c-768d-41d6-aaab-420016ed5fa5
+2026-12-02T23:30:14.4712682Z Successfully extracted go to /home/runner/work/_temp/63419f79-7ced-467f-8b04-3c9cfa67e0d6
+2026-12-02T23:30:14.4713586Z Adding to the cache ...
+2026-12-02T23:30:19.4677608Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-02T23:30:19.4679924Z Added go to the path
+2026-12-02T23:30:19.4682287Z Successfully set up Go version 1.23
+2026-12-02T23:30:19.4869678Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-02T23:30:19.4907455Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-02T23:30:19.4946876Z /home/runner/go/pkg/mod
+2026-12-02T23:30:19.4962099Z /home/runner/.cache/go-build
+2026-12-02T23:30:19.7027318Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-02T23:30:19.7116632Z (node:2796) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T23:30:20.9220077Z Received 51457000 of 51457000 (100.0%), 48.8 MBs/sec
+2026-12-02T23:30:20.9220560Z Cache Size: ~49 MB (51457000 B)
+2026-12-02T23:30:20.9314270Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6ec20096-d22d-4312-8235-303b426c7f86/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-02T23:30:21.2429673Z Cache restored successfully
+2026-12-02T23:30:21.2459775Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-02T23:30:21.2480401Z go version go1.23.12 linux/amd64
+2026-12-02T23:30:21.2480569Z 
+2026-12-02T23:30:21.2480857Z ##[group]go env
+2026-12-02T23:30:21.2771102Z GO111MODULE=''
+2026-12-02T23:30:21.2771400Z GOARCH='amd64'
+2026-12-02T23:30:21.2771651Z GOBIN=''
+2026-12-02T23:30:21.2771944Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-02T23:30:21.2772312Z GOENV='/home/runner/.config/go/env'
+2026-12-02T23:30:21.2772658Z GOEXE=''
+2026-12-02T23:30:21.2772892Z GOEXPERIMENT=''
+2026-12-02T23:30:21.2773153Z GOFLAGS=''
+2026-12-02T23:30:21.2773409Z GOHOSTARCH='amd64'
+2026-12-02T23:30:21.2773668Z GOHOSTOS='linux'
+2026-12-02T23:30:21.2773915Z GOINSECURE=''
+2026-12-02T23:30:21.2774204Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-02T23:30:21.2774529Z GONOPROXY=''
+2026-12-02T23:30:21.2774769Z GONOSUMDB=''
+2026-12-02T23:30:21.2775001Z GOOS='linux'
+2026-12-02T23:30:21.2775246Z GOPATH='/home/runner/go'
+2026-12-02T23:30:21.2775532Z GOPRIVATE=''
+2026-12-02T23:30:21.2775844Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-02T23:30:21.2776220Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-02T23:30:21.2776705Z GOSUMDB='sum.golang.org'
+2026-12-02T23:30:21.2776916Z GOTMPDIR=''
+2026-12-02T23:30:21.2777085Z GOTOOLCHAIN='auto'
+2026-12-02T23:30:21.2777358Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-02T23:30:21.2777648Z GOVCS=''
+2026-12-02T23:30:21.2777819Z GOVERSION='go1.23.12'
+2026-12-02T23:30:21.2778008Z GODEBUG=''
+2026-12-02T23:30:21.2778173Z GOTELEMETRY='local'
+2026-12-02T23:30:21.2778388Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-02T23:30:21.2778634Z GCCGO='gccgo'
+2026-12-02T23:30:21.2778809Z GOAMD64='v1'
+2026-12-02T23:30:21.2779190Z AR='ar'
+2026-12-02T23:30:21.2779383Z CC='gcc'
+2026-12-02T23:30:21.2779550Z CXX='g++'
+2026-12-02T23:30:21.2779709Z CGO_ENABLED='1'
+2026-12-02T23:30:21.2779991Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-02T23:30:21.2780294Z GOWORK=''
+2026-12-02T23:30:21.2780456Z CGO_CFLAGS='-O2 -g'
+2026-12-02T23:30:21.2780635Z CGO_CPPFLAGS=''
+2026-12-02T23:30:21.2780809Z CGO_CXXFLAGS='-O2 -g'
+2026-12-02T23:30:21.2781017Z CGO_FFLAGS='-O2 -g'
+2026-12-02T23:30:21.2781200Z CGO_LDFLAGS='-O2 -g'
+2026-12-02T23:30:21.2781389Z PKG_CONFIG='pkg-config'
+2026-12-02T23:30:21.2781929Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1377493=/tmp/go-build -gno-record-gcc-switches'
+2026-12-02T23:30:21.2782521Z 
+2026-12-02T23:30:21.2782798Z ##[endgroup]
+2026-12-02T23:30:21.3361572Z ##[group]Run go test -v -timeout=24m -race -tags account420_integration -count=1 ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+2026-12-02T23:30:21.3362387Z [36;1mgo test -v -timeout=24m -race -tags account420_integration -count=1 ./services/bong-goggles-account-social ./cmd/bong-goggles-social[0m
+2026-12-02T23:30:21.3395101Z shell: /usr/bin/bash -e {0}
+2026-12-02T23:30:21.3395321Z env:
+2026-12-02T23:30:21.3395830Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:30:21.3396138Z ##[endgroup]
+2026-12-02T23:42:45.8002379Z === RUN   TestAUTH9EncryptedPrivateMessagingAndAudienceBlocks
+2026-12-02T23:42:45.8002940Z --- PASS: TestAUTH9EncryptedPrivateMessagingAndAudienceBlocks (0.16s)
+2026-12-02T23:42:45.8003481Z === RUN   TestAUTH9GameInvitationsWinnerAndNoFinancialAuthority
+2026-12-02T23:42:45.8004134Z --- PASS: TestAUTH9GameInvitationsWinnerAndNoFinancialAuthority (0.09s)
+2026-12-02T23:42:45.8004707Z === RUN   TestAUTH9ConcurrentMoveReplayAndConnectFour
+2026-12-02T23:42:45.8005061Z --- PASS: TestAUTH9ConcurrentMoveReplayAndConnectFour (0.10s)
+2026-12-02T23:42:45.8005485Z === RUN   TestAUTH9GameExpiryOutsiderAndRevocation
+2026-12-02T23:42:45.8005931Z --- PASS: TestAUTH9GameExpiryOutsiderAndRevocation (0.06s)
+2026-12-02T23:42:45.8006256Z === RUN   TestAUTH9GameBlockChangesDenyInvitesAndMoves
+2026-12-02T23:42:45.8006592Z --- PASS: TestAUTH9GameBlockChangesDenyInvitesAndMoves (0.07s)
+2026-12-02T23:42:45.8006960Z === RUN   TestAccountMessageEncryptionAndValidation
+2026-12-02T23:42:45.8007434Z --- PASS: TestAccountMessageEncryptionAndValidation (0.00s)
+2026-12-02T23:42:45.8007764Z === RUN   TestAccountGameRulesDeterminismAndZeroWager
+2026-12-02T23:42:45.8008096Z --- PASS: TestAccountGameRulesDeterminismAndZeroWager (0.00s)
+2026-12-02T23:42:45.8008631Z === RUN   TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery
+2026-12-02T23:42:45.8010470Z     bg7_online_acceptance_integration_test.go:115: actual TCP interruption and recovery at sequence 2; both original authenticated cookies preserved
+2026-12-02T23:42:45.8011489Z     bg7_online_acceptance_integration_test.go:123: natural authenticated online completion: host=82 peer=80 journal=162 sequence=163 winner=0xc000346058
+2026-12-02T23:42:45.8012230Z --- PASS: TestBackgammonAuthenticatedOnlineCompletionAndNetworkRecovery (24.60s)
+2026-12-02T23:42:45.8012606Z === RUN   TestBG7BackendChild
+2026-12-02T23:42:45.8012955Z --- PASS: TestBG7BackendChild (0.00s)
+2026-12-02T23:42:45.8013304Z === RUN   TestBG7AuthenticatedBackendProcessRestart
+2026-12-02T23:42:45.8013915Z     bg7_process_restart_integration_test.go:113: authenticated process restart verified: old PID=3213 new PID=3221 sequence=2->3 journal=2
+2026-12-02T23:42:45.8014743Z --- PASS: TestBG7AuthenticatedBackendProcessRestart (0.54s)
+2026-12-02T23:42:45.8015203Z === RUN   TestCCCAccountProxyConfigurationAndBodyBinding
+2026-12-02T23:42:45.8015560Z --- PASS: TestCCCAccountProxyConfigurationAndBodyBinding (0.00s)
+2026-12-02T23:42:45.8015911Z === RUN   TestCK74CrashWorker
+2026-12-02T23:42:45.8016248Z --- PASS: TestCK74CrashWorker (0.00s)
+2026-12-02T23:42:45.8016546Z === RUN   TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8016776Z === RUN   TestCK74CrashWorker
+2026-12-02T23:42:45.8017182Z     ck74_memory_integration_test.go:109: CK74 baseline heap=18038008 sys=44127496 goroutines=3
+2026-12-02T23:42:45.8017779Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-0
+2026-12-02T23:42:45.8018205Z === RUN   TestCK74MixedPersistentMemory/chess-batch-0
+2026-12-02T23:42:45.8018495Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-0
+2026-12-02T23:42:45.8018957Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-0
+2026-12-02T23:42:45.8019402Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8019815Z     ck74_memory_integration_test.go:175: CK74 batch=0 heap=18101056 sys=49435912 goroutines=3
+2026-12-02T23:42:45.8020326Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-1
+2026-12-02T23:42:45.8021187Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-1
+2026-12-02T23:42:45.8021616Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-1
+2026-12-02T23:42:45.8022000Z === RUN   TestCK74MixedPersistentMemory/chess-batch-1
+2026-12-02T23:42:45.8022263Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8022757Z     ck74_memory_integration_test.go:175: CK74 batch=1 heap=18101928 sys=49698056 goroutines=3
+2026-12-02T23:42:45.8023277Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-2
+2026-12-02T23:42:45.8023564Z === RUN   TestCK74MixedPersistentMemory/chess-batch-2
+2026-12-02T23:42:45.8023844Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-2
+2026-12-02T23:42:45.8024243Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-2
+2026-12-02T23:42:45.8024624Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8025021Z     ck74_memory_integration_test.go:175: CK74 batch=2 heap=18114072 sys=54154504 goroutines=3
+2026-12-02T23:42:45.8025460Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-3
+2026-12-02T23:42:45.8025935Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-3
+2026-12-02T23:42:45.8026233Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-3
+2026-12-02T23:42:45.8026508Z === RUN   TestCK74MixedPersistentMemory/chess-batch-3
+2026-12-02T23:42:45.8026812Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8027354Z     ck74_memory_integration_test.go:175: CK74 batch=3 heap=18134424 sys=54416648 goroutines=3
+2026-12-02T23:42:45.8027709Z === RUN   TestCK74MixedPersistentMemory/chess-batch-4
+2026-12-02T23:42:45.8028024Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-4
+2026-12-02T23:42:45.8028475Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-4
+2026-12-02T23:42:45.8028854Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-4
+2026-12-02T23:42:45.8029283Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8029822Z     ck74_memory_integration_test.go:175: CK74 batch=4 heap=18117640 sys=54678792 goroutines=3
+2026-12-02T23:42:45.8030413Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-5
+2026-12-02T23:42:45.8030710Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-5
+2026-12-02T23:42:45.8030990Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-5
+2026-12-02T23:42:45.8031363Z === RUN   TestCK74MixedPersistentMemory/chess-batch-5
+2026-12-02T23:42:45.8031762Z === NAME  TestCK74MixedPersistentMemory
+2026-12-02T23:42:45.8032270Z     ck74_memory_integration_test.go:175: CK74 batch=5 heap=18125072 sys=54678792 goroutines=3
+2026-12-02T23:42:45.8033085Z     ck74_memory_integration_test.go:189: CK74 game=chess actions=36 computer=18 matches=1 journalMoves=36
+2026-12-02T23:42:45.8033698Z     ck74_memory_integration_test.go:189: CK74 game=cribbage actions=36 computer=19 matches=1 journalMoves=36
+2026-12-02T23:42:45.8034580Z     ck74_memory_integration_test.go:189: CK74 game=scrabble actions=36 computer=18 matches=1 journalMoves=36
+2026-12-02T23:42:45.8035185Z     ck74_memory_integration_test.go:189: CK74 game=checkers actions=36 computer=19 matches=1 journalMoves=37
+2026-12-02T23:42:45.8035947Z     ck74_memory_integration_test.go:191: CK74 peak sampled heap=37429272 peak goroutines=43
+2026-12-02T23:42:45.8036327Z --- PASS: TestCK74MixedPersistentMemory (15.82s)
+2026-12-02T23:42:45.8036694Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-0 (1.21s)
+2026-12-02T23:42:45.8037354Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-0 (1.24s)
+2026-12-02T23:42:45.8037823Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-0 (1.28s)
+2026-12-02T23:42:45.8038215Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-0 (1.47s)
+2026-12-02T23:42:45.8038598Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-1 (1.13s)
+2026-12-02T23:42:45.8039350Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-1 (1.24s)
+2026-12-02T23:42:45.8039729Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-1 (1.30s)
+2026-12-02T23:42:45.8040148Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-1 (1.58s)
+2026-12-02T23:42:45.8040953Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-2 (1.05s)
+2026-12-02T23:42:45.8041326Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-2 (1.33s)
+2026-12-02T23:42:45.8041853Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-2 (1.47s)
+2026-12-02T23:42:45.8042315Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-2 (1.69s)
+2026-12-02T23:42:45.8042687Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-3 (1.28s)
+2026-12-02T23:42:45.8043185Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-3 (1.47s)
+2026-12-02T23:42:45.8043636Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-3 (1.50s)
+2026-12-02T23:42:45.8044013Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-3 (1.75s)
+2026-12-02T23:42:45.8044526Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-4 (1.18s)
+2026-12-02T23:42:45.8044988Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-4 (1.35s)
+2026-12-02T23:42:45.8045356Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-4 (1.40s)
+2026-12-02T23:42:45.8045828Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-4 (1.75s)
+2026-12-02T23:42:45.8046324Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-5 (1.22s)
+2026-12-02T23:42:45.8046690Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-5 (1.41s)
+2026-12-02T23:42:45.8047060Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-5 (1.46s)
+2026-12-02T23:42:45.8047522Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-5 (1.80s)
+2026-12-02T23:42:45.8048117Z === RUN   TestCK9AuthenticatedOnlineCompletionAndNetworkRecovery
+2026-12-02T23:42:45.8048868Z     ck9_online_acceptance_integration_test.go:103: actual TCP interruption and recovery at sequence 2; both original authenticated cookies preserved
+2026-12-02T23:42:45.8050415Z     ck9_online_acceptance_integration_test.go:111: natural authenticated online completion: host=42 peer=43 journal=85 sequence=86 winner=0xc0009651c0
+2026-12-02T23:42:45.8051055Z --- PASS: TestCK9AuthenticatedOnlineCompletionAndNetworkRecovery (10.19s)
+2026-12-02T23:42:45.8051496Z === RUN   TestCK9BackendChild
+2026-12-02T23:42:45.8051835Z --- PASS: TestCK9BackendChild (0.00s)
+2026-12-02T23:42:45.8052107Z === RUN   TestCK9AuthenticatedBackendProcessRestart
+2026-12-02T23:42:45.8052759Z     ck9_process_restart_integration_test.go:112: authenticated process restart verified: old PID=3365 new PID=3373 sequence=2->3 journal=2
+2026-12-02T23:42:45.8053443Z --- PASS: TestCK9AuthenticatedBackendProcessRestart (0.50s)
+2026-12-02T23:42:45.8053760Z === RUN   TestBackgammonBotLegalDeterministic
+2026-12-02T23:42:45.8054088Z --- PASS: TestBackgammonBotLegalDeterministic (4.77s)
+2026-12-02T23:42:45.8054507Z === RUN   TestBackgammonBotDifficultyAndCube
+2026-12-02T23:42:45.8054783Z --- PASS: TestBackgammonBotDifficultyAndCube (0.06s)
+2026-12-02T23:42:45.8055058Z === RUN   TestBackgammonBotCompleteGames
+2026-12-02T23:42:45.8055565Z     classic_backgammon_bots_test.go:60: levels=[easy easy] actions=176 scores=[1 0]
+2026-12-02T23:42:45.8056145Z     classic_backgammon_bots_test.go:60: levels=[medium easy] actions=135 scores=[6 0]
+2026-12-02T23:42:45.8056669Z     classic_backgammon_bots_test.go:60: levels=[hard medium] actions=134 scores=[0 6]
+2026-12-02T23:42:45.8057156Z --- PASS: TestBackgammonBotCompleteGames (9.53s)
+2026-12-02T23:42:45.8057426Z === RUN   TestBackgammonBotDistinctStrategies
+2026-12-02T23:42:45.8058017Z     classic_backgammon_bots_test.go:99: same-position movement disagreements easy/medium, easy/hard, medium/hard: [39 41 7]
+2026-12-02T23:42:45.8058758Z --- PASS: TestBackgammonBotDistinctStrategies (1.32s)
+2026-12-02T23:42:45.8059250Z === RUN   TestBackgammonAdvancedAlternativeOrdering
+2026-12-02T23:42:45.8059567Z --- PASS: TestBackgammonAdvancedAlternativeOrdering (0.00s)
+2026-12-02T23:42:45.8059977Z === RUN   TestBackgammonAdvancedLocallyLegalDeadEnd
+2026-12-02T23:42:45.8060400Z --- PASS: TestBackgammonAdvancedLocallyLegalDeadEnd (0.00s)
+2026-12-02T23:42:45.8060751Z === RUN   TestBackgammonAdvancedHigherDieBlockedDoublesAndOff
+2026-12-02T23:42:45.8061725Z --- PASS: TestBackgammonAdvancedHigherDieBlockedDoublesAndOff (0.00s)
+2026-12-02T23:42:45.8062088Z === RUN   TestBackgammonAdvancedPrefixConsistency
+2026-12-02T23:42:45.8062397Z --- PASS: TestBackgammonAdvancedPrefixConsistency (0.02s)
+2026-12-02T23:42:45.8062908Z === RUN   TestBackgammonAdvancedReverseDiceOrder
+2026-12-02T23:42:45.8063236Z --- PASS: TestBackgammonAdvancedReverseDiceOrder (0.00s)
+2026-12-02T23:42:45.8063524Z === RUN   TestBackgammonCubeOwnershipAndCap
+2026-12-02T23:42:45.8063801Z --- PASS: TestBackgammonCubeOwnershipAndCap (0.39s)
+2026-12-02T23:42:45.8064250Z === RUN   TestBackgammonCubeDropAndCrawford
+2026-12-02T23:42:45.8064622Z --- PASS: TestBackgammonCubeDropAndCrawford (0.09s)
+2026-12-02T23:42:45.8064890Z === RUN   TestBackgammonDiceOpeningAndReplay
+2026-12-02T23:42:45.8065168Z --- PASS: TestBackgammonDiceOpeningAndReplay (1.07s)
+2026-12-02T23:42:45.8065481Z === RUN   TestBackgammonDiceDistribution
+2026-12-02T23:42:45.8065893Z --- PASS: TestBackgammonDiceDistribution (0.05s)
+2026-12-02T23:42:45.8066286Z === RUN   TestBackgammonMatchScoring
+2026-12-02T23:42:45.8066528Z --- PASS: TestBackgammonMatchScoring (0.00s)
+2026-12-02T23:42:45.8066801Z === RUN   TestBackgammonMatchVariantsAndTransition
+2026-12-02T23:42:45.8067105Z --- PASS: TestBackgammonMatchVariantsAndTransition (0.23s)
+2026-12-02T23:42:45.8067659Z === RUN   TestBackgammonQualificationOpeningAllOrderedRolls
+2026-12-02T23:42:45.8068039Z --- PASS: TestBackgammonQualificationOpeningAllOrderedRolls (0.01s)
+2026-12-02T23:42:45.8068391Z === RUN   TestBackgammonQualificationInvalidSnapshots
+2026-12-02T23:42:45.8068896Z === RUN   TestBackgammonQualificationInvalidSnapshots/negative-off
+2026-12-02T23:42:45.8069476Z === RUN   TestBackgammonQualificationInvalidSnapshots/bad-origin
+2026-12-02T23:42:45.8069870Z === RUN   TestBackgammonQualificationInvalidSnapshots/bad-die
+2026-12-02T23:42:45.8070379Z === RUN   TestBackgammonQualificationInvalidSnapshots/bad-cube
+2026-12-02T23:42:45.8070745Z === RUN   TestBackgammonQualificationInvalidSnapshots/orphan-offer
+2026-12-02T23:42:45.8071113Z === RUN   TestBackgammonQualificationInvalidSnapshots/fake-crawford
+2026-12-02T23:42:45.8071682Z === RUN   TestBackgammonQualificationInvalidSnapshots/fake-phase
+2026-12-02T23:42:45.8072061Z === RUN   TestBackgammonQualificationInvalidSnapshots/missing-checker
+2026-12-02T23:42:45.8072426Z === RUN   TestBackgammonQualificationInvalidSnapshots/extra-bar
+2026-12-02T23:42:45.8072980Z === RUN   TestBackgammonQualificationInvalidSnapshots/bad-counter
+2026-12-02T23:42:45.8073355Z === RUN   TestBackgammonQualificationInvalidSnapshots/score-injection
+2026-12-02T23:42:45.8073720Z === RUN   TestBackgammonQualificationInvalidSnapshots/fake-result
+2026-12-02T23:42:45.8074285Z === RUN   TestBackgammonQualificationInvalidSnapshots/fake-target
+2026-12-02T23:42:45.8074771Z --- PASS: TestBackgammonQualificationInvalidSnapshots (0.03s)
+2026-12-02T23:42:45.8075225Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/negative-off (0.00s)
+2026-12-02T23:42:45.8075893Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/bad-origin (0.00s)
+2026-12-02T23:42:45.8076554Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/bad-die (0.00s)
+2026-12-02T23:42:45.8077000Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/bad-cube (0.00s)
+2026-12-02T23:42:45.8077584Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/orphan-offer (0.00s)
+2026-12-02T23:42:45.8078177Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/fake-crawford (0.00s)
+2026-12-02T23:42:45.8078642Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/fake-phase (0.00s)
+2026-12-02T23:42:45.8079488Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/missing-checker (0.00s)
+2026-12-02T23:42:45.8079966Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/extra-bar (0.00s)
+2026-12-02T23:42:45.8080530Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/bad-counter (0.00s)
+2026-12-02T23:42:45.8081247Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/score-injection (0.00s)
+2026-12-02T23:42:45.8082000Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/fake-result (0.00s)
+2026-12-02T23:42:45.8082510Z     --- PASS: TestBackgammonQualificationInvalidSnapshots/fake-target (0.00s)
+2026-12-02T23:42:45.8082883Z === RUN   TestBackgammonQualificationCompleteAdapterGames
+2026-12-02T23:42:45.8083384Z === RUN   TestBackgammonQualificationCompleteAdapterGames/single
+2026-12-02T23:42:45.8084129Z     classic_backgammon_rules_qualification_test.go:81: seed=012a001300000000000000000000000000000000000000000000000000000000 actions=588 games=1 score=[0 1]
+2026-12-02T23:42:45.8084928Z === RUN   TestBackgammonQualificationCompleteAdapterGames/single#01
+2026-12-02T23:42:45.8085649Z     classic_backgammon_rules_qualification_test.go:81: seed=022a001300000000000000000000000000000000000000000000000000000000 actions=326 games=1 score=[3 0]
+2026-12-02T23:42:45.8086375Z === RUN   TestBackgammonQualificationCompleteAdapterGames/single#02
+2026-12-02T23:42:45.8087201Z     classic_backgammon_rules_qualification_test.go:81: seed=032a001300000000000000000000000000000000000000000000000000000000 actions=202 games=1 score=[0 1]
+2026-12-02T23:42:45.8087816Z === RUN   TestBackgammonQualificationCompleteAdapterGames/single#03
+2026-12-02T23:42:45.8088732Z     classic_backgammon_rules_qualification_test.go:81: seed=042a001300000000000000000000000000000000000000000000000000000000 actions=416 games=1 score=[1 0]
+2026-12-02T23:42:45.8089509Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-1
+2026-12-02T23:42:45.8090414Z     classic_backgammon_rules_qualification_test.go:81: seed=052a001300000000000000000000000000000000000000000000000000000000 actions=359 games=1 score=[1 0]
+2026-12-02T23:42:45.8091060Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-3
+2026-12-02T23:42:45.8091837Z     classic_backgammon_rules_qualification_test.go:81: seed=062a001300000000000000000000000000000000000000000000000000000000 actions=394 games=4 score=[2 4]
+2026-12-02T23:42:45.8092563Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-5
+2026-12-02T23:42:45.8093436Z     classic_backgammon_rules_qualification_test.go:81: seed=072a001300000000000000000000000000000000000000000000000000000000 actions=51 games=2 score=[5 0]
+2026-12-02T23:42:45.8094056Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-7
+2026-12-02T23:42:45.8094886Z     classic_backgammon_rules_qualification_test.go:81: seed=082a001300000000000000000000000000000000000000000000000000000000 actions=79 games=4 score=[0 13]
+2026-12-02T23:42:45.8095559Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-9
+2026-12-02T23:42:45.8096436Z     classic_backgammon_rules_qualification_test.go:81: seed=092a001300000000000000000000000000000000000000000000000000000000 actions=181 games=6 score=[22 5]
+2026-12-02T23:42:45.8097366Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-11
+2026-12-02T23:42:45.8098429Z     classic_backgammon_rules_qualification_test.go:81: seed=0a2a001300000000000000000000000000000000000000000000000000000000 actions=441 games=5 score=[12 4]
+2026-12-02T23:42:45.8099354Z === RUN   TestBackgammonQualificationCompleteAdapterGames/match-15
+2026-12-02T23:42:45.8100314Z     classic_backgammon_rules_qualification_test.go:81: seed=0b2a001300000000000000000000000000000000000000000000000000000000 actions=102 games=4 score=[5 20]
+2026-12-02T23:42:45.8101261Z --- PASS: TestBackgammonQualificationCompleteAdapterGames (72.36s)
+2026-12-02T23:42:45.8101876Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/single (12.35s)
+2026-12-02T23:42:45.8102772Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/single#01 (6.89s)
+2026-12-02T23:42:45.8103463Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/single#02 (4.16s)
+2026-12-02T23:42:45.8104263Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/single#03 (9.23s)
+2026-12-02T23:42:45.8104879Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-1 (7.81s)
+2026-12-02T23:42:45.8105918Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-3 (9.96s)
+2026-12-02T23:42:45.8106632Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-5 (1.14s)
+2026-12-02T23:42:45.8107498Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-7 (1.83s)
+2026-12-02T23:42:45.8122725Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-9 (5.14s)
+2026-12-02T23:42:45.8123293Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-11 (11.41s)
+2026-12-02T23:42:45.8123902Z     --- PASS: TestBackgammonQualificationCompleteAdapterGames/match-15 (2.43s)
+2026-12-02T23:42:45.8124373Z === RUN   TestBackgammonStandardBarHitBlock
+2026-12-02T23:42:45.8124663Z --- PASS: TestBackgammonStandardBarHitBlock (0.00s)
+2026-12-02T23:42:45.8124959Z === RUN   TestBackgammonStandardDoublesAndBlocked
+2026-12-02T23:42:45.8125479Z --- PASS: TestBackgammonStandardDoublesAndBlocked (0.00s)
+2026-12-02T23:42:45.8125783Z === RUN   TestBackgammonStandardBearOff
+2026-12-02T23:42:45.8126064Z --- PASS: TestBackgammonStandardBearOff (0.00s)
+2026-12-02T23:42:45.8126394Z === RUN   TestBackgammonStandardHigherDieAndMaxUse
+2026-12-02T23:42:45.8126892Z --- PASS: TestBackgammonStandardHigherDieAndMaxUse (0.00s)
+2026-12-02T23:42:45.8127354Z === RUN   TestBackgammonStandardRandomGames
+2026-12-02T23:42:45.8127686Z --- PASS: TestBackgammonStandardRandomGames (0.12s)
+2026-12-02T23:42:45.8127951Z === RUN   TestBackgammonFoundation
+2026-12-02T23:42:45.8128195Z --- PASS: TestBackgammonFoundation (0.00s)
+2026-12-02T23:42:45.8128624Z === RUN   TestBC08MixedBotSessionSerializesReplaysAndKeepsSecrets
+2026-12-02T23:42:45.8129401Z --- PASS: TestBC08MixedBotSessionSerializesReplaysAndKeepsSecrets (0.24s)
+2026-12-02T23:42:45.8129964Z === RUN   TestBC08RejectMissingPolicyAndExpiredBotTurn
+2026-12-02T23:42:45.8130508Z --- PASS: TestBC08RejectMissingPolicyAndExpiredBotTurn (0.13s)
+2026-12-02T23:42:45.8130844Z === RUN   TestBC08DeterministicBotVersusBotSimulation
+2026-12-02T23:42:45.8131183Z --- PASS: TestBC08DeterministicBotVersusBotSimulation (0.06s)
+2026-12-02T23:42:45.8131750Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots
+2026-12-02T23:42:45.8132388Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/illegal
+2026-12-02T23:42:45.8132870Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/unmetered
+2026-12-02T23:42:45.8133577Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/over_budget
+2026-12-02T23:42:45.8134099Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/nondeterministic
+2026-12-02T23:42:45.8134800Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/expired_deadline
+2026-12-02T23:42:45.8135616Z === RUN   TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/zero_budget
+2026-12-02T23:42:45.8136295Z --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots (0.01s)
+2026-12-02T23:42:45.8136884Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/illegal (0.00s)
+2026-12-02T23:42:45.8137704Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/unmetered (0.00s)
+2026-12-02T23:42:45.8138346Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/over_budget (0.00s)
+2026-12-02T23:42:45.8139323Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/nondeterministic (0.00s)
+2026-12-02T23:42:45.8140245Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/expired_deadline (0.00s)
+2026-12-02T23:42:45.8140987Z     --- PASS: TestBC08RejectIllegalUnmeteredNondeterministicAndUnboundedBots/zero_budget (0.00s)
+2026-12-02T23:42:45.8141517Z === RUN   TestBC08BotSeatsMustUseValidControlAndDifficulty
+2026-12-02T23:42:45.8142042Z --- PASS: TestBC08BotSeatsMustUseValidControlAndDifficulty (0.00s)
+2026-12-02T23:42:45.8142379Z === RUN   TestCheckersAdversarialExhaustiveLocal
+2026-12-02T23:42:45.8143020Z     classic_checkers_adversarial_test.go:59: exhaustive local configurations: 14424
+2026-12-02T23:42:45.8143636Z --- PASS: TestCheckersAdversarialExhaustiveLocal (0.10s)
+2026-12-02T23:42:45.8143957Z === RUN   TestCheckersAdversarialAllDestinations
+2026-12-02T23:42:45.8144326Z --- PASS: TestCheckersAdversarialAllDestinations (7.67s)
+2026-12-02T23:42:45.8144779Z === RUN   TestCheckersAdversarialRandomGames
+2026-12-02T23:42:45.8145268Z     classic_checkers_adversarial_test.go:122: 48 complete seeded randomized games; 3106 accepted actions
+2026-12-02T23:42:45.8145745Z --- PASS: TestCheckersAdversarialRandomGames (47.74s)
+2026-12-02T23:42:45.8146193Z === RUN   TestCheckersAdversarialMalformedState
+2026-12-02T23:42:45.8146494Z --- PASS: TestCheckersAdversarialMalformedState (0.03s)
+2026-12-02T23:42:45.8146764Z === RUN   TestCheckersBotEvaluation
+2026-12-02T23:42:45.8147052Z --- PASS: TestCheckersBotEvaluation (0.00s)
+2026-12-02T23:42:45.8147448Z === RUN   TestCheckersBotCompleteCapture
+2026-12-02T23:42:45.8147715Z --- PASS: TestCheckersBotCompleteCapture (0.00s)
+2026-12-02T23:42:45.8148005Z === RUN   TestCheckersBotBudgetAndCancellation
+2026-12-02T23:42:45.8148331Z --- PASS: TestCheckersBotBudgetAndCancellation (0.07s)
+2026-12-02T23:42:45.8148761Z === RUN   TestCheckersBotSeededDecisions
+2026-12-02T23:42:45.8149291Z --- PASS: TestCheckersBotSeededDecisions (1.39s)
+2026-12-02T23:42:45.8149654Z === RUN   TestCheckersBotRejectForgedLegalList
+2026-12-02T23:42:45.8149943Z --- PASS: TestCheckersBotRejectForgedLegalList (0.01s)
+2026-12-02T23:42:45.8150251Z === RUN   TestCheckersComputerCompleteHumanMatches
+2026-12-02T23:42:45.8150697Z === RUN   TestCheckersComputerCompleteHumanMatches/easy
+2026-12-02T23:42:45.8151536Z     classic_checkers_computer_qualification_integration_test.go:65: easy complete: human=36 bot=33 continuations=4 sequence=70
+2026-12-02T23:42:45.8152029Z === RUN   TestCheckersComputerCompleteHumanMatches/medium
+2026-12-02T23:42:45.8152879Z     classic_checkers_computer_qualification_integration_test.go:65: medium complete: human=20 bot=20 continuations=0 sequence=41
+2026-12-02T23:42:45.8153374Z === RUN   TestCheckersComputerCompleteHumanMatches/hard
+2026-12-02T23:42:45.8154129Z     classic_checkers_computer_qualification_integration_test.go:65: hard complete: human=31 bot=32 continuations=1 sequence=64
+2026-12-02T23:42:45.8154647Z --- PASS: TestCheckersComputerCompleteHumanMatches (14.14s)
+2026-12-02T23:42:45.8155052Z     --- PASS: TestCheckersComputerCompleteHumanMatches/easy (5.51s)
+2026-12-02T23:42:45.8155718Z     --- PASS: TestCheckersComputerCompleteHumanMatches/medium (3.15s)
+2026-12-02T23:42:45.8156215Z     --- PASS: TestCheckersComputerCompleteHumanMatches/hard (5.48s)
+2026-12-02T23:42:45.8156517Z === RUN   TestCheckersComputerTactics
+2026-12-02T23:42:45.8156798Z === RUN   TestCheckersComputerTactics/easy
+2026-12-02T23:42:45.8157188Z === RUN   TestCheckersComputerTactics/medium
+2026-12-02T23:42:45.8157510Z === RUN   TestCheckersComputerTactics/hard
+2026-12-02T23:42:45.8157764Z --- PASS: TestCheckersComputerTactics (0.71s)
+2026-12-02T23:42:45.8158074Z     --- PASS: TestCheckersComputerTactics/easy (0.18s)
+2026-12-02T23:42:45.8158550Z     --- PASS: TestCheckersComputerTactics/medium (0.25s)
+2026-12-02T23:42:45.8159184Z     --- PASS: TestCheckersComputerTactics/hard (0.28s)
+2026-12-02T23:42:45.8159490Z === RUN   TestCheckersComputerCompleteMatches
+2026-12-02T23:42:45.8159801Z === RUN   TestCheckersComputerCompleteMatches/easy-easy
+2026-12-02T23:42:45.8160557Z     classic_checkers_computer_qualification_test.go:90: complete easy/easy: 48 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8161059Z === RUN   TestCheckersComputerCompleteMatches/easy-medium
+2026-12-02T23:42:45.8161701Z     classic_checkers_computer_qualification_test.go:90: complete easy/medium: 45 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8162255Z === RUN   TestCheckersComputerCompleteMatches/easy-hard
+2026-12-02T23:42:45.8162811Z     classic_checkers_computer_qualification_test.go:90: complete easy/hard: 69 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8163641Z === RUN   TestCheckersComputerCompleteMatches/medium-easy
+2026-12-02T23:42:45.8164253Z     classic_checkers_computer_qualification_test.go:90: complete medium/easy: 47 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8164831Z === RUN   TestCheckersComputerCompleteMatches/medium-medium
+2026-12-02T23:42:45.8165380Z     classic_checkers_computer_qualification_test.go:90: complete medium/medium: 50 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8166042Z === RUN   TestCheckersComputerCompleteMatches/medium-hard
+2026-12-02T23:42:45.8166562Z     classic_checkers_computer_qualification_test.go:90: complete medium/hard: 50 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8167157Z === RUN   TestCheckersComputerCompleteMatches/hard-easy
+2026-12-02T23:42:45.8167989Z     classic_checkers_computer_qualification_test.go:90: complete hard/easy: 60 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8168704Z === RUN   TestCheckersComputerCompleteMatches/hard-medium
+2026-12-02T23:42:45.8169836Z     classic_checkers_computer_qualification_test.go:90: complete hard/medium: 66 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8170426Z === RUN   TestCheckersComputerCompleteMatches/hard-hard
+2026-12-02T23:42:45.8170932Z     classic_checkers_computer_qualification_test.go:90: complete hard/hard: 86 actions, threefold, scores=[0 0]
+2026-12-02T23:42:45.8171630Z --- PASS: TestCheckersComputerCompleteMatches (15.86s)
+2026-12-02T23:42:45.8172247Z     --- PASS: TestCheckersComputerCompleteMatches/easy-easy (1.18s)
+2026-12-02T23:42:45.8172783Z     --- PASS: TestCheckersComputerCompleteMatches/easy-medium (1.14s)
+2026-12-02T23:42:45.8173183Z     --- PASS: TestCheckersComputerCompleteMatches/easy-hard (1.98s)
+2026-12-02T23:42:45.8173707Z     --- PASS: TestCheckersComputerCompleteMatches/medium-easy (1.19s)
+2026-12-02T23:42:45.8174244Z     --- PASS: TestCheckersComputerCompleteMatches/medium-medium (1.25s)
+2026-12-02T23:42:45.8174660Z     --- PASS: TestCheckersComputerCompleteMatches/medium-hard (1.57s)
+2026-12-02T23:42:45.8175277Z     --- PASS: TestCheckersComputerCompleteMatches/hard-easy (1.85s)
+2026-12-02T23:42:45.8175823Z     --- PASS: TestCheckersComputerCompleteMatches/hard-medium (2.22s)
+2026-12-02T23:42:45.8176214Z     --- PASS: TestCheckersComputerCompleteMatches/hard-hard (3.46s)
+2026-12-02T23:42:45.8176651Z === RUN   TestCheckersComputerConcurrentGameplayMemory
+2026-12-02T23:42:45.8177410Z     classic_checkers_computer_qualification_test.go:104: complete hard/easy: 47 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8178246Z     classic_checkers_computer_qualification_test.go:104: complete medium/hard: 47 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8179140Z     classic_checkers_computer_qualification_test.go:104: complete easy/medium: 67 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8180278Z     classic_checkers_computer_qualification_test.go:108: concurrent match batch 0 heap=18082320 baseline=18080144 sys=58873096
+2026-12-02T23:42:45.8181425Z     classic_checkers_computer_qualification_test.go:104: complete easy/medium: 55 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8182522Z     classic_checkers_computer_qualification_test.go:104: complete medium/hard: 71 actions, no-legal-moves, scores=[0 1]
+2026-12-02T23:42:45.8183542Z     classic_checkers_computer_qualification_test.go:104: complete hard/easy: 77 actions, no-legal-moves, scores=[1 0]
+2026-12-02T23:42:45.8184284Z     classic_checkers_computer_qualification_test.go:108: concurrent match batch 1 heap=18082592 baseline=18080144 sys=58873096
+2026-12-02T23:42:45.8184980Z --- PASS: TestCheckersComputerConcurrentGameplayMemory (4.86s)
+2026-12-02T23:42:45.8185304Z === RUN   TestCheckersCoreCaptureSequences
+2026-12-02T23:42:45.8185574Z --- PASS: TestCheckersCoreCaptureSequences (0.01s)
+2026-12-02T23:42:45.8185992Z === RUN   TestCheckersCoreKingCycle
+2026-12-02T23:42:45.8186373Z --- PASS: TestCheckersCoreKingCycle (0.00s)
+2026-12-02T23:42:45.8186663Z === RUN   TestCheckersCoreResignationReplay
+2026-12-02T23:42:45.8187159Z --- PASS: TestCheckersCoreResignationReplay (0.04s)
+2026-12-02T23:42:45.8187621Z === RUN   TestCheckersCoreMaterialAndDeterministicGames
+2026-12-02T23:42:45.8188027Z --- PASS: TestCheckersCoreMaterialAndDeterministicGames (16.35s)
+2026-12-02T23:42:45.8188351Z === RUN   TestCheckersLifecycleTwoHumanPlayers
+2026-12-02T23:42:45.8188727Z --- PASS: TestCheckersLifecycleTwoHumanPlayers (0.46s)
+2026-12-02T23:42:45.8189310Z === RUN   TestCheckersFoundationProjection
+2026-12-02T23:42:45.8189583Z --- PASS: TestCheckersFoundationProjection (0.00s)
+2026-12-02T23:42:45.8189918Z === RUN   TestCheckersResourcePostgresRecovery
+2026-12-02T23:42:45.8190349Z --- PASS: TestCheckersResourcePostgresRecovery (0.27s)
+2026-12-02T23:42:45.8190653Z === RUN   TestCheckersResourceAdmissionAndCancellation
+2026-12-02T23:42:45.8190981Z --- PASS: TestCheckersResourceAdmissionAndCancellation (0.04s)
+2026-12-02T23:42:45.8191431Z === RUN   TestCheckersResourceMemoryQualification
+2026-12-02T23:42:45.8192021Z     classic_checkers_resources_test.go:57: round 0 retained heap 18082920 baseline 18084712 runtime Sys 59397384
+2026-12-02T23:42:45.8192826Z     classic_checkers_resources_test.go:57: round 1 retained heap 18082680 baseline 18084712 runtime Sys 59397384
+2026-12-02T23:42:45.8193454Z     classic_checkers_resources_test.go:57: round 2 retained heap 18079032 baseline 18084712 runtime Sys 59397384
+2026-12-02T23:42:45.8194314Z     classic_checkers_resources_test.go:57: round 3 retained heap 18083080 baseline 18084712 runtime Sys 59397384
+2026-12-02T23:42:45.8194843Z --- PASS: TestCheckersResourceMemoryQualification (2.56s)
+2026-12-02T23:42:45.8195144Z === RUN   TestCheckersStandardInitialAndReplay
+2026-12-02T23:42:45.8195493Z --- PASS: TestCheckersStandardInitialAndReplay (1.53s)
+2026-12-02T23:42:45.8195955Z === RUN   TestCheckersMandatoryCaptureAndContinuation
+2026-12-02T23:42:45.8196299Z --- PASS: TestCheckersMandatoryCaptureAndContinuation (0.00s)
+2026-12-02T23:42:45.8196613Z === RUN   TestCheckersCaptureChoiceAndPromotion
+2026-12-02T23:42:45.8197026Z --- PASS: TestCheckersCaptureChoiceAndPromotion (0.00s)
+2026-12-02T23:42:45.8197392Z === RUN   TestCheckersKingsMenAndVictory
+2026-12-02T23:42:45.8197647Z --- PASS: TestCheckersKingsMenAndVictory (0.00s)
+2026-12-02T23:42:45.8197914Z === RUN   TestCheckersAgreementAndRepetition
+2026-12-02T23:42:45.8198278Z --- PASS: TestCheckersAgreementAndRepetition (0.01s)
+2026-12-02T23:42:45.8198650Z === RUN   TestCheckersQuietLimitBoundary
+2026-12-02T23:42:45.8198896Z --- PASS: TestCheckersQuietLimitBoundary (0.01s)
+2026-12-02T23:42:45.8199316Z === RUN   TestCheckersImmobilizationVictory
+2026-12-02T23:42:45.8199648Z --- PASS: TestCheckersImmobilizationVictory (0.00s)
+2026-12-02T23:42:45.8200062Z === RUN   TestCheckersAdversarialActions
+2026-12-02T23:42:45.8200337Z --- PASS: TestCheckersAdversarialActions (0.01s)
+2026-12-02T23:42:45.8200635Z === RUN   TestCheckersPromotionAndShortKingsBothColors
+2026-12-02T23:42:45.8200964Z --- PASS: TestCheckersPromotionAndShortKingsBothColors (0.00s)
+2026-12-02T23:42:45.8201422Z === RUN   TestBC322DeadAndMatePrecedence
+2026-12-02T23:42:45.8201738Z --- PASS: TestBC322DeadAndMatePrecedence (0.00s)
+2026-12-02T23:42:45.8201986Z === RUN   TestBC322MaterialPolicy
+2026-12-02T23:42:45.8202216Z --- PASS: TestBC322MaterialPolicy (0.00s)
+2026-12-02T23:42:45.8202457Z === RUN   TestBC322RepetitionClaims
+2026-12-02T23:42:45.8202838Z --- PASS: TestBC322RepetitionClaims (0.25s)
+2026-12-02T23:42:45.8203120Z === RUN   TestBC322FlagAuthority
+2026-12-02T23:42:45.8203340Z --- PASS: TestBC322FlagAuthority (0.01s)
+2026-12-02T23:42:45.8203604Z === RUN   TestBC322BareKingFlagDrawAndResignationWin
+2026-12-02T23:42:45.8204020Z --- PASS: TestBC322BareKingFlagDrawAndResignationWin (0.03s)
+2026-12-02T23:42:45.8204411Z === RUN   TestBC37ConcurrentCompleteChess
+2026-12-02T23:42:45.8204664Z --- PASS: TestBC37ConcurrentCompleteChess (1.14s)
+2026-12-02T23:42:45.8204935Z === RUN   TestBC37ChessPolicyAdversarialPlayout
+2026-12-02T23:42:45.8205317Z === RUN   TestBC37ChessPolicyAdversarialPlayout/easy
+2026-12-02T23:42:45.8205911Z === RUN   TestBC37ChessPolicyAdversarialPlayout/medium
+2026-12-02T23:42:45.8206207Z === RUN   TestBC37ChessPolicyAdversarialPlayout/hard
+2026-12-02T23:42:45.8206558Z --- PASS: TestBC37ChessPolicyAdversarialPlayout (7.03s)
+2026-12-02T23:42:45.8207137Z     --- PASS: TestBC37ChessPolicyAdversarialPlayout/easy (1.64s)
+2026-12-02T23:42:45.8207598Z     --- PASS: TestBC37ChessPolicyAdversarialPlayout/medium (1.76s)
+2026-12-02T23:42:45.8207985Z     --- PASS: TestBC37ChessPolicyAdversarialPlayout/hard (3.63s)
+2026-12-02T23:42:45.8208338Z === RUN   TestBC37ChessCompleteAI
+2026-12-02T23:42:45.8208688Z === RUN   TestBC37ChessCompleteAI/medium
+2026-12-02T23:42:45.8208936Z === RUN   TestBC37ChessCompleteAI/hard
+2026-12-02T23:42:45.8209337Z --- PASS: TestBC37ChessCompleteAI (0.12s)
+2026-12-02T23:42:45.8209689Z     --- PASS: TestBC37ChessCompleteAI/medium (0.06s)
+2026-12-02T23:42:45.8210120Z     --- PASS: TestBC37ChessCompleteAI/hard (0.06s)
+2026-12-02T23:42:45.8210383Z === RUN   TestBC33PostgresHumanBotRecovery
+2026-12-02T23:42:45.8210648Z === RUN   TestBC33PostgresHumanBotRecovery/easy
+2026-12-02T23:42:45.8210956Z === RUN   TestBC33PostgresHumanBotRecovery/medium
+2026-12-02T23:42:45.8211375Z === RUN   TestBC33PostgresHumanBotRecovery/hard
+2026-12-02T23:42:45.8211655Z --- PASS: TestBC33PostgresHumanBotRecovery (1.49s)
+2026-12-02T23:42:45.8211992Z     --- PASS: TestBC33PostgresHumanBotRecovery/easy (0.41s)
+2026-12-02T23:42:45.8212467Z     --- PASS: TestBC33PostgresHumanBotRecovery/medium (0.53s)
+2026-12-02T23:42:45.8212910Z     --- PASS: TestBC33PostgresHumanBotRecovery/hard (0.56s)
+2026-12-02T23:42:45.8213178Z === RUN   TestBC33ChessPolicies
+2026-12-02T23:42:45.8213394Z --- PASS: TestBC33ChessPolicies (0.28s)
+2026-12-02T23:42:45.8213679Z === RUN   TestBC33ChessMate
+2026-12-02T23:42:45.8213982Z --- PASS: TestBC33ChessMate (0.09s)
+2026-12-02T23:42:45.8214218Z === RUN   TestBC33ChessReplay
+2026-12-02T23:42:45.8214429Z --- PASS: TestBC33ChessReplay (0.78s)
+2026-12-02T23:42:45.8214654Z === RUN   TestBC33ComparativeStrength
+2026-12-02T23:42:45.8215280Z     classic_chess_bots_test.go:85: opening suite reference scores: map[easy:84 hard:855 medium:338]
+2026-12-02T23:42:45.8215840Z --- PASS: TestBC33ComparativeStrength (1.34s)
+2026-12-02T23:42:45.8216113Z === RUN   TestBC33DeadlineAndDeterministicBudget
+2026-12-02T23:42:45.8216414Z --- PASS: TestBC33DeadlineAndDeterministicBudget (0.25s)
+2026-12-02T23:42:45.8216854Z === RUN   TestBC33LegalExistenceMatchesFullGenerator
+2026-12-02T23:42:45.8217363Z --- PASS: TestBC33LegalExistenceMatchesFullGenerator (0.01s)
+2026-12-02T23:42:45.8217805Z === RUN   TestBC32ChessCapacity
+2026-12-02T23:42:45.8218128Z --- PASS: TestBC32ChessCapacity (0.00s)
+2026-12-02T23:42:45.8218479Z === RUN   TestBC32ChessNonTurnWhitelist
+2026-12-02T23:42:45.8218864Z --- PASS: TestBC32ChessNonTurnWhitelist (0.00s)
+2026-12-02T23:42:45.8219395Z === RUN   TestBC32ChessRepetitionAndScores
+2026-12-02T23:42:45.8219666Z --- PASS: TestBC32ChessRepetitionAndScores (0.02s)
+2026-12-02T23:42:45.8219923Z === RUN   TestBC32ChessClockBoundary
+2026-12-02T23:42:45.8220165Z --- PASS: TestBC32ChessClockBoundary (0.00s)
+2026-12-02T23:42:45.8220531Z === RUN   TestBC32TimedBoundaryAndReplay
+2026-12-02T23:42:45.8220900Z --- PASS: TestBC32TimedBoundaryAndReplay (0.05s)
+2026-12-02T23:42:45.8221157Z === RUN   TestBC32QueensGambitResignation
+2026-12-02T23:42:45.8221419Z --- PASS: TestBC32QueensGambitResignation (0.16s)
+2026-12-02T23:42:45.8221723Z === RUN   TestBC36ChessHistoryProfileStatistics
+2026-12-02T23:42:45.8222171Z --- PASS: TestBC36ChessHistoryProfileStatistics (0.70s)
+2026-12-02T23:42:45.8222447Z === RUN   TestBC35ChessConsentLifecycle
+2026-12-02T23:42:45.8222693Z --- PASS: TestBC35ChessConsentLifecycle (0.66s)
+2026-12-02T23:42:45.8222950Z === RUN   TestBC32FEN
+2026-12-02T23:42:45.8223236Z --- PASS: TestBC32FEN (0.00s)
+2026-12-02T23:42:45.8223525Z === RUN   TestBC32PGN
+2026-12-02T23:42:45.8223762Z --- PASS: TestBC32PGN (0.14s)
+2026-12-02T23:42:45.8223966Z === RUN   TestBC32ReferencePerft
+2026-12-02T23:42:45.8224328Z --- PASS: TestBC32ReferencePerft (0.32s)
+2026-12-02T23:42:45.8224802Z === RUN   TestBC32OpeningPrefixResignation
+2026-12-02T23:42:45.8225154Z --- PASS: TestBC32OpeningPrefixResignation (0.04s)
+2026-12-02T23:42:45.8225412Z === RUN   TestBC32SicilianResignation
+2026-12-02T23:42:45.8225654Z --- PASS: TestBC32SicilianResignation (0.05s)
+2026-12-02T23:42:45.8225932Z === RUN   TestBC321ChessAdapter
+2026-12-02T23:42:45.8226257Z --- PASS: TestBC321ChessAdapter (0.03s)
+2026-12-02T23:42:45.8226625Z === RUN   TestBC321ChessReplayAndTerminal
+2026-12-02T23:42:45.8226953Z --- PASS: TestBC321ChessReplayAndTerminal (0.13s)
+2026-12-02T23:42:45.8227206Z === RUN   TestBC321ChessNonTurnLifecycle
+2026-12-02T23:42:45.8227449Z --- PASS: TestBC321ChessNonTurnLifecycle (0.05s)
+2026-12-02T23:42:45.8227760Z === RUN   TestBC321ChessPerft
+2026-12-02T23:42:45.8228072Z --- PASS: TestBC321ChessPerft (0.45s)
+2026-12-02T23:42:45.8228307Z === RUN   TestBC32UntimedChessSession
+2026-12-02T23:42:45.8228544Z --- PASS: TestBC32UntimedChessSession (0.34s)
+2026-12-02T23:42:45.8228791Z === RUN   TestBC32TimedChessSession
+2026-12-02T23:42:45.8229221Z --- PASS: TestBC32TimedChessSession (0.36s)
+2026-12-02T23:42:45.8229598Z === RUN   TestBC34ChessHumanActionsAndRecovery
+2026-12-02T23:42:45.8229880Z --- PASS: TestBC34ChessHumanActionsAndRecovery (0.80s)
+2026-12-02T23:42:45.8230230Z === RUN   TestBC10ParticipantPresenceLeaseMultiDeviceRestartAndBlock
+2026-12-02T23:42:45.8230875Z --- PASS: TestBC10ParticipantPresenceLeaseMultiDeviceRestartAndBlock (0.12s)
+2026-12-02T23:42:45.8231281Z === RUN   TestBC10DurableEventResumeTurnAndCursorConflict
+2026-12-02T23:42:45.8231658Z --- PASS: TestBC10DurableEventResumeTurnAndCursorConflict (0.09s)
+2026-12-02T23:42:45.8232199Z === RUN   TestBC13AllThreeStrategiesChooseOnlyHumanLegalMoves
+2026-12-02T23:42:45.8232788Z     classic_cribbage_bots_test.go:56: independent policy choices across deals: easy/medium 102, medium/hard 48, easy/hard 97
+2026-12-02T23:42:45.8233513Z --- PASS: TestBC13AllThreeStrategiesChooseOnlyHumanLegalMoves (6.95s)
+2026-12-02T23:42:45.8233895Z === RUN   TestBC13PrivateViewOnlyAndHostileInputRejection
+2026-12-02T23:42:45.8234288Z --- PASS: TestBC13PrivateViewOnlyAndHostileInputRejection (0.05s)
+2026-12-02T23:42:45.8234806Z === RUN   TestBC13MediumPrefersKnownPeggingPoints
+2026-12-02T23:42:45.8235215Z --- PASS: TestBC13MediumPrefersKnownPeggingPoints (0.00s)
+2026-12-02T23:42:45.8235514Z === RUN   TestBC13MixedSeatSetupsAndFullBotMatches
+2026-12-02T23:42:45.8236007Z     classic_cribbage_bots_test.go:152: 2-seat bot match: actions=98, winner=1, scores=[60 127]
+2026-12-02T23:42:45.8236716Z     classic_cribbage_bots_test.go:152: 3-seat bot match: actions=199, winner=2, scores=[83 120 122]
+2026-12-02T23:42:45.8237300Z     classic_cribbage_bots_test.go:152: 4-seat bot match: actions=190, winner=3, scores=[115 124 115 124]
+2026-12-02T23:42:45.8237889Z --- PASS: TestBC13MixedSeatSetupsAndFullBotMatches (22.98s)
+2026-12-02T23:42:45.8238224Z === RUN   TestBC13HumanSeatVersusComputerOpponentsToVictory
+2026-12-02T23:42:45.8238800Z     classic_cribbage_bots_test.go:185: mixed human/bot 2-seat match: 156 accepted actions, winner=1
+2026-12-02T23:42:45.8239618Z     classic_cribbage_bots_test.go:185: mixed human/bot 3-seat match: 208 accepted actions, winner=2
+2026-12-02T23:42:45.8240190Z     classic_cribbage_bots_test.go:185: mixed human/bot 4-seat match: 167 accepted actions, winner=2
+2026-12-02T23:42:45.8240795Z --- PASS: TestBC13HumanSeatVersusComputerOpponentsToVictory (18.44s)
+2026-12-02T23:42:45.8241135Z === RUN   TestBC14AwardCarriesOriginalPeggingCount
+2026-12-02T23:42:45.8241484Z --- PASS: TestBC14AwardCarriesOriginalPeggingCount (0.00s)
+2026-12-02T23:42:45.8241926Z === RUN   TestBC12ManifestLockAndVariants
+2026-12-02T23:42:45.8242323Z --- PASS: TestBC12ManifestLockAndVariants (0.02s)
+2026-12-02T23:42:45.8242746Z === RUN   TestBC12HandScoringCanonicalFixtures
+2026-12-02T23:42:45.8243133Z === RUN   TestBC12HandScoringCanonicalFixtures/perfect29
+2026-12-02T23:42:45.8243433Z === RUN   TestBC12HandScoringCanonicalFixtures/double-run
+2026-12-02T23:42:45.8244061Z === RUN   TestBC12HandScoringCanonicalFixtures/double-double
+2026-12-02T23:42:45.8244480Z === RUN   TestBC12HandScoringCanonicalFixtures/zero
+2026-12-02T23:42:45.8244795Z === RUN   TestBC12HandScoringCanonicalFixtures/hand-four-flush
+2026-12-02T23:42:45.8245140Z === RUN   TestBC12HandScoringCanonicalFixtures/crib-four-flush-zero
+2026-12-02T23:42:45.8245682Z === RUN   TestBC12HandScoringCanonicalFixtures/crib-five-flush
+2026-12-02T23:42:45.8245985Z === RUN   TestBC12HandScoringCanonicalFixtures/nobs
+2026-12-02T23:42:45.8246281Z --- PASS: TestBC12HandScoringCanonicalFixtures (0.07s)
+2026-12-02T23:42:45.8246804Z     --- PASS: TestBC12HandScoringCanonicalFixtures/perfect29 (0.00s)
+2026-12-02T23:42:45.8247271Z     --- PASS: TestBC12HandScoringCanonicalFixtures/double-run (0.00s)
+2026-12-02T23:42:45.8247679Z     --- PASS: TestBC12HandScoringCanonicalFixtures/double-double (0.00s)
+2026-12-02T23:42:45.8248276Z     --- PASS: TestBC12HandScoringCanonicalFixtures/zero (0.00s)
+2026-12-02T23:42:45.8248698Z     --- PASS: TestBC12HandScoringCanonicalFixtures/hand-four-flush (0.00s)
+2026-12-02T23:42:45.8249436Z     --- PASS: TestBC12HandScoringCanonicalFixtures/crib-four-flush-zero (0.00s)
+2026-12-02T23:42:45.8250124Z     --- PASS: TestBC12HandScoringCanonicalFixtures/crib-five-flush (0.00s)
+2026-12-02T23:42:45.8250529Z     --- PASS: TestBC12HandScoringCanonicalFixtures/nobs (0.00s)
+2026-12-02T23:42:45.8250805Z === RUN   TestBC12PeggingRules
+2026-12-02T23:42:45.8251142Z --- PASS: TestBC12PeggingRules (0.00s)
+2026-12-02T23:42:45.8251502Z === RUN   TestBC12PrivateProjectionAndIllegalCommands
+2026-12-02T23:42:45.8251827Z --- PASS: TestBC12PrivateProjectionAndIllegalCommands (0.03s)
+2026-12-02T23:42:45.8252143Z === RUN   TestBC12DeterministicFullMatchesAndReplay
+2026-12-02T23:42:45.8252581Z === RUN   TestBC12DeterministicFullMatchesAndReplay/2-seats
+2026-12-02T23:42:45.8253412Z     classic_cribbage_test.go:134: qualified full match count=2 steps=154 rounds=12 winner=1 scores=[118 123]
+2026-12-02T23:42:45.8254033Z === RUN   TestBC12DeterministicFullMatchesAndReplay/3-seats
+2026-12-02T23:42:45.8254540Z     classic_cribbage_test.go:134: qualified full match count=3 steps=275 rounds=14 winner=2 scores=[108 109 126]
+2026-12-02T23:42:45.8255147Z === RUN   TestBC12DeterministicFullMatchesAndReplay/4-seats
+2026-12-02T23:42:45.8255680Z     classic_cribbage_test.go:134: qualified full match count=4 steps=218 rounds=8 winner=3 scores=[93 121 93 121]
+2026-12-02T23:42:45.8256171Z --- PASS: TestBC12DeterministicFullMatchesAndReplay (20.35s)
+2026-12-02T23:42:45.8256726Z     --- PASS: TestBC12DeterministicFullMatchesAndReplay/2-seats (4.18s)
+2026-12-02T23:42:45.8257144Z     --- PASS: TestBC12DeterministicFullMatchesAndReplay/3-seats (8.63s)
+2026-12-02T23:42:45.8257708Z     --- PASS: TestBC12DeterministicFullMatchesAndReplay/4-seats (7.55s)
+2026-12-02T23:42:45.8258110Z === RUN   TestBC12ImmediateWinFromHeelsAndThirtyOne
+2026-12-02T23:42:45.8258419Z --- PASS: TestBC12ImmediateWinFromHeelsAndThirtyOne (0.39s)
+2026-12-02T23:42:45.8258774Z === RUN   TestBC12RoomSeatTeamsEnforced
+2026-12-02T23:42:45.8259271Z --- PASS: TestBC12RoomSeatTeamsEnforced (0.01s)
+2026-12-02T23:42:45.8259619Z === RUN   TestBC12BoundedLongMatchReplayCapacity
+2026-12-02T23:42:45.8259948Z --- PASS: TestBC12BoundedLongMatchReplayCapacity (0.00s)
+2026-12-02T23:42:45.8260349Z === RUN   TestBC18CribbageInitialLiveProjectionUsesEmptyJSONArrays
+2026-12-02T23:42:45.8260944Z --- PASS: TestBC18CribbageInitialLiveProjectionUsesEmptyJSONArrays (0.03s)
+2026-12-02T23:42:45.8261382Z === RUN   TestBC11RejectAccountImpersonationReplayIllegalScoringAndWager
+2026-12-02T23:42:45.8262012Z --- PASS: TestBC11RejectAccountImpersonationReplayIllegalScoringAndWager (0.18s)
+2026-12-02T23:42:45.8262531Z === RUN   TestBC11CorruptPublicJournalFailsClosedAndRecoversAfterRestore
+2026-12-02T23:42:45.8263032Z --- PASS: TestBC11CorruptPublicJournalFailsClosedAndRecoversAfterRestore (0.12s)
+2026-12-02T23:42:45.8263656Z === RUN   TestBC11RuleCallbacksCannotMutateSavedStateOrUnauthorizedScore
+2026-12-02T23:42:45.8264414Z --- PASS: TestBC11RuleCallbacksCannotMutateSavedStateOrUnauthorizedScore (0.01s)
+2026-12-02T23:42:45.8264991Z === RUN   TestBC11FailClosedSeedDisclosureAndNonDeterministicView
+2026-12-02T23:42:45.8265391Z --- PASS: TestBC11FailClosedSeedDisclosureAndNonDeterministicView (0.00s)
+2026-12-02T23:42:45.8265981Z === RUN   TestBC11PublicEventOnlyAcceptsServerLifecycleMetadata
+2026-12-02T23:42:45.8266567Z --- PASS: TestBC11PublicEventOnlyAcceptsServerLifecycleMetadata (0.00s)
+2026-12-02T23:42:45.8266966Z === RUN   TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats
+2026-12-02T23:42:45.8267443Z === RUN   TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-2p
+2026-12-02T23:42:45.8268023Z === RUN   TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-3p
+2026-12-02T23:42:45.8268489Z === RUN   TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-4p-partners
+2026-12-02T23:42:45.8269436Z === RUN   TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-4p-individual
+2026-12-02T23:42:45.8269970Z --- PASS: TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats (14.59s)
+2026-12-02T23:42:45.8270664Z     --- PASS: TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-2p (3.37s)
+2026-12-02T23:42:45.8271299Z     --- PASS: TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-3p (3.62s)
+2026-12-02T23:42:45.8272106Z     --- PASS: TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-4p-partners (3.81s)
+2026-12-02T23:42:45.8272874Z     --- PASS: TestBC23SignedHumanAndOperatorBotTurnsAcrossAllFormats/labyrinth-4p-individual (3.78s)
+2026-12-02T23:42:45.8273438Z === RUN   TestBC23FastShowMatchesAuthoritativeSevenCardScoring
+2026-12-02T23:42:45.8273948Z --- PASS: TestBC23FastShowMatchesAuthoritativeSevenCardScoring (0.12s)
+2026-12-02T23:42:45.8274355Z === RUN   TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct
+2026-12-02T23:42:45.8274963Z === RUN   TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-2p
+2026-12-02T23:42:45.8275489Z === RUN   TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-3p
+2026-12-02T23:42:45.8276066Z === RUN   TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-4p-partners
+2026-12-02T23:42:45.8276906Z === RUN   TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-4p-individual
+2026-12-02T23:42:45.8277373Z === NAME  TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct
+2026-12-02T23:42:45.8278209Z     classic_labyrinth_bots_test.go:85: difficulty disagreement across 56 deals: easy/medium=49 medium/hard=25 easy/hard=48
+2026-12-02T23:42:45.8278755Z --- PASS: TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct (5.31s)
+2026-12-02T23:42:45.8279659Z     --- PASS: TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-2p (2.32s)
+2026-12-02T23:42:45.8280339Z     --- PASS: TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-3p (1.22s)
+2026-12-02T23:42:45.8281198Z     --- PASS: TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-4p-partners (0.89s)
+2026-12-02T23:42:45.8281860Z     --- PASS: TestBC23StrategiesAllVariantsDeterministicLegalAndDistinct/labyrinth-4p-individual (0.89s)
+2026-12-02T23:42:45.8282576Z === RUN   TestBC23RejectHiddenAndForgedViewsActionsAndBudget
+2026-12-02T23:42:45.8282956Z --- PASS: TestBC23RejectHiddenAndForgedViewsActionsAndBudget (0.10s)
+2026-12-02T23:42:45.8283333Z === RUN   TestBC23MediumHardTakeCertainFifteenAndImmediate325
+2026-12-02T23:42:45.8283917Z --- PASS: TestBC23MediumHardTakeCertainFifteenAndImmediate325 (0.00s)
+2026-12-02T23:42:45.8284280Z === RUN   TestBC23FullBotAndMixedHumanMatchesEveryFormat
+2026-12-02T23:42:45.8284638Z === RUN   TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-2p
+2026-12-02T23:42:45.8285375Z     classic_labyrinth_bots_test.go:211: labyrinth-2p human=false, moves=136, winner=1, scores=[171 351]
+2026-12-02T23:42:45.8285955Z     classic_labyrinth_bots_test.go:211: labyrinth-2p human=true, moves=132, winner=1, scores=[159 337]
+2026-12-02T23:42:45.8286989Z === RUN   TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-3p
+2026-12-02T23:42:45.8287555Z     classic_labyrinth_bots_test.go:211: labyrinth-3p human=false, moves=306, winner=0, scores=[334 225 278]
+2026-12-02T23:42:45.8288376Z     classic_labyrinth_bots_test.go:211: labyrinth-3p human=true, moves=318, winner=2, scores=[225 221 343]
+2026-12-02T23:42:45.8288854Z === RUN   TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-4p-partners
+2026-12-02T23:42:45.8289845Z     classic_labyrinth_bots_test.go:211: labyrinth-4p-partners human=false, moves=263, winner=0, scores=[337 268 337 268]
+2026-12-02T23:42:45.8290569Z     classic_labyrinth_bots_test.go:211: labyrinth-4p-partners human=true, moves=303, winner=2, scores=[348 294 348 294]
+2026-12-02T23:42:45.8291256Z === RUN   TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-4p-individual
+2026-12-02T23:42:45.8291931Z     classic_labyrinth_bots_test.go:211: labyrinth-4p-individual human=false, moves=486, winner=3, scores=[299 273 204 335]
+2026-12-02T23:42:45.8292789Z     classic_labyrinth_bots_test.go:211: labyrinth-4p-individual human=true, moves=502, winner=3, scores=[257 299 277 347]
+2026-12-02T23:42:45.8293406Z --- PASS: TestBC23FullBotAndMixedHumanMatchesEveryFormat (130.92s)
+2026-12-02T23:42:45.8293950Z     --- PASS: TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-2p (11.57s)
+2026-12-02T23:42:45.8294514Z     --- PASS: TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-3p (30.57s)
+2026-12-02T23:42:45.8295189Z     --- PASS: TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-4p-partners (31.77s)
+2026-12-02T23:42:45.8295823Z     --- PASS: TestBC23FullBotAndMixedHumanMatchesEveryFormat/labyrinth-4p-individual (57.01s)
+2026-12-02T23:42:45.8296363Z === RUN   TestBC23PolicyHasNoOpponentCardKnowledge
+2026-12-02T23:42:45.8296683Z --- PASS: TestBC23PolicyHasNoOpponentCardKnowledge (0.02s)
+2026-12-02T23:42:45.8297100Z === RUN   TestBC27TwoHumanFull325MatchColdRecoveryAndSocialLedger
+2026-12-02T23:42:45.8297887Z     classic_labyrinth_final_integration_test.go:69: BC-2.7 two-human 325-point match completed in 264 moves; scores=[333 291], winner seat=0
+2026-12-02T23:42:45.8298572Z --- PASS: TestBC27TwoHumanFull325MatchColdRecoveryAndSocialLedger (55.83s)
+2026-12-02T23:42:45.8299145Z === RUN   TestBC22RoomFormatPersistsAcrossAPIReads
+2026-12-02T23:42:45.8299457Z --- PASS: TestBC22RoomFormatPersistsAcrossAPIReads (0.07s)
+2026-12-02T23:42:45.8299967Z === RUN   TestBC22AuthenticatedTwoAccountEngineAndColdResume
+2026-12-02T23:42:45.8300553Z --- PASS: TestBC22AuthenticatedTwoAccountEngineAndColdResume (2.54s)
+2026-12-02T23:42:45.8300920Z === RUN   TestBC25LabyrinthHumanInviteResignAndRematch
+2026-12-02T23:42:45.8301254Z --- PASS: TestBC25LabyrinthHumanInviteResignAndRematch (0.79s)
+2026-12-02T23:42:45.8301714Z === RUN   TestBC25LabyrinthTeamMapForRematch
+2026-12-02T23:42:45.8302067Z --- PASS: TestBC25LabyrinthTeamMapForRematch (0.00s)
+2026-12-02T23:42:45.8302442Z === RUN   TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats
+2026-12-02T23:42:45.8303087Z === RUN   TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats/partnerships
+2026-12-02T23:42:45.8303663Z === RUN   TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats/individual
+2026-12-02T23:42:45.8304310Z --- PASS: TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats (0.68s)
+2026-12-02T23:42:45.8305124Z     --- PASS: TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats/partnerships (0.40s)
+2026-12-02T23:42:45.8305839Z     --- PASS: TestBC25RematchPreservesFourSeatPartnershipAndIndividualFormats/individual (0.28s)
+2026-12-02T23:42:45.8306481Z === RUN   TestBC26LabyrinthChallengeAndHistoryArePrivateAndGameBound
+2026-12-02T23:42:45.8306912Z --- PASS: TestBC26LabyrinthChallengeAndHistoryArePrivateAndGameBound (0.21s)
+2026-12-02T23:42:45.8307503Z === RUN   TestBC26LabyrinthHistoryStatsIndividualVsPartnership
+2026-12-02T23:42:45.8307902Z === RUN   TestBC26LabyrinthHistoryStatsIndividualVsPartnership/individual
+2026-12-02T23:42:45.8308687Z === RUN   TestBC26LabyrinthHistoryStatsIndividualVsPartnership/partnerships
+2026-12-02T23:42:45.8309415Z --- PASS: TestBC26LabyrinthHistoryStatsIndividualVsPartnership (0.00s)
+2026-12-02T23:42:45.8310072Z     --- PASS: TestBC26LabyrinthHistoryStatsIndividualVsPartnership/individual (0.00s)
+2026-12-02T23:42:45.8310692Z     --- PASS: TestBC26LabyrinthHistoryStatsIndividualVsPartnership/partnerships (0.00s)
+2026-12-02T23:42:45.8311142Z === RUN   TestBC22ManifestAndImmutableRoomVariants
+2026-12-02T23:42:45.8311633Z --- PASS: TestBC22ManifestAndImmutableRoomVariants (0.11s)
+2026-12-02T23:42:45.8312132Z === RUN   TestBC22SevenCardShowFlushRunsAndPegging
+2026-12-02T23:42:45.8312470Z --- PASS: TestBC22SevenCardShowFlushRunsAndPegging (0.00s)
+2026-12-02T23:42:45.8312798Z === RUN   TestBC22DeterministicFullGamesAndSealedReplay
+2026-12-02T23:42:45.8313274Z === RUN   TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-2p
+2026-12-02T23:42:45.8313931Z     classic_labyrinth_test.go:141: qualified labyrinth-2p: rounds=13, moves=233, winner=0, scores=[334 320]
+2026-12-02T23:42:45.8314450Z === RUN   TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-3p
+2026-12-02T23:42:45.8315146Z     classic_labyrinth_test.go:141: qualified labyrinth-3p: rounds=15, moves=414, winner=1, scores=[307 326 277]
+2026-12-02T23:42:45.8315670Z === RUN   TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-4p-partners
+2026-12-02T23:42:45.8316469Z     classic_labyrinth_test.go:141: qualified labyrinth-4p-partners: rounds=9, moves=307, winner=1, scores=[291 326 291 326]
+2026-12-02T23:42:45.8317047Z === RUN   TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-4p-individual
+2026-12-02T23:42:45.8318035Z     classic_labyrinth_test.go:141: qualified labyrinth-4p-individual: rounds=16, moves=629, winner=1, scores=[302 327 260 311]
+2026-12-02T23:42:45.8318541Z --- PASS: TestBC22DeterministicFullGamesAndSealedReplay (61.10s)
+2026-12-02T23:42:45.8319325Z     --- PASS: TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-2p (7.43s)
+2026-12-02T23:42:45.8319866Z     --- PASS: TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-3p (14.90s)
+2026-12-02T23:42:45.8320527Z     --- PASS: TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-4p-partners (12.41s)
+2026-12-02T23:42:45.8321191Z     --- PASS: TestBC22DeterministicFullGamesAndSealedReplay/labyrinth-4p-individual (26.35s)
+2026-12-02T23:42:45.8321573Z === RUN   TestBC22HeelsCanImmediatelyWin325
+2026-12-02T23:42:45.8322009Z --- PASS: TestBC22HeelsCanImmediatelyWin325 (0.24s)
+2026-12-02T23:42:45.8322360Z === RUN   TestBC16AuthenticatedChallengeHistoryAndRematch
+2026-12-02T23:42:45.8322707Z --- PASS: TestBC16AuthenticatedChallengeHistoryAndRematch (0.46s)
+2026-12-02T23:42:45.8323201Z === RUN   TestBC16RematchReusesMixedBotSeatsWithoutConsentBypass
+2026-12-02T23:42:45.8323710Z --- PASS: TestBC16RematchReusesMixedBotSeatsWithoutConsentBypass (0.21s)
+2026-12-02T23:42:45.8324076Z === RUN   TestBC16BotOnlyRematchReadyForAuthorizedHost
+2026-12-02T23:42:45.8324513Z --- PASS: TestBC16BotOnlyRematchReadyForAuthorizedHost (0.23s)
+2026-12-02T23:42:45.8325072Z === RUN   TestBC12TwoIndependent420IDAccountsRestartConcurrentMoveAndTerminalReplay
+2026-12-02T23:42:45.8325621Z --- PASS: TestBC12TwoIndependent420IDAccountsRestartConcurrentMoveAndTerminalReplay (0.46s)
+2026-12-02T23:42:45.8326314Z === RUN   TestBC12DeterministicRulePropertyAndBoundedBotSimulation
+2026-12-02T23:42:45.8326724Z --- PASS: TestBC12DeterministicRulePropertyAndBoundedBotSimulation (2.59s)
+2026-12-02T23:42:45.8327213Z === RUN   TestBC12RuleAndViewFaultBudget
+2026-12-02T23:42:45.8327516Z --- PASS: TestBC12RuleAndViewFaultBudget (0.07s)
+2026-12-02T23:42:45.8327790Z === RUN   TestBG71RoomChatAcceptanceAndSecurity
+2026-12-02T23:42:45.8328079Z --- PASS: TestBG71RoomChatAcceptanceAndSecurity (0.32s)
+2026-12-02T23:42:45.8328496Z === RUN   TestBG71ChatRestrictedRole
+2026-12-02T23:42:45.8328792Z --- PASS: TestBG71ChatRestrictedRole (0.04s)
+2026-12-02T23:42:45.8329240Z === RUN   TestBC05PrivateFriendsSeatsDeclineAndCancel
+2026-12-02T23:42:45.8330016Z --- PASS: TestBC05PrivateFriendsSeatsDeclineAndCancel (0.13s)
+2026-12-02T23:42:45.8330339Z === RUN   TestBC05PublicJoinTeamsBlocksAndCAS
+2026-12-02T23:42:45.8330615Z --- PASS: TestBC05PublicJoinTeamsBlocksAndCAS (0.09s)
+2026-12-02T23:42:45.8331018Z === RUN   TestBC05ConcurrentSeatAdmissionAndRoomQuota
+2026-12-02T23:42:45.8331522Z --- PASS: TestBC05ConcurrentSeatAdmissionAndRoomQuota (0.13s)
+2026-12-02T23:42:45.8331911Z === RUN   TestBC05RoomSeatLimitsAndTeams
+2026-12-02T23:42:45.8332167Z --- PASS: TestBC05RoomSeatLimitsAndTeams (0.00s)
+2026-12-02T23:42:45.8332503Z === RUN   TestBC07DeterministicVersionedActionsRoundsScoresAndTie
+2026-12-02T23:42:45.8333150Z --- PASS: TestBC07DeterministicVersionedActionsRoundsScoresAndTie (0.03s)
+2026-12-02T23:42:45.8333582Z === RUN   TestBC07RejectMalformedUnknownDuplicateAndTamperedSavedState
+2026-12-02T23:42:45.8334154Z --- PASS: TestBC07RejectMalformedUnknownDuplicateAndTamperedSavedState (0.01s)
+2026-12-02T23:42:45.8334640Z === RUN   TestBC07PrivateViewsRandomReplayTamperingAndBudget
+2026-12-02T23:42:45.8335018Z --- PASS: TestBC07PrivateViewsRandomReplayTamperingAndBudget (0.01s)
+2026-12-02T23:42:45.8335728Z === RUN   TestBC07BotPolicyContractOnlySeesOwnViewAndReturnsLegalAction
+2026-12-02T23:42:45.8336181Z --- PASS: TestBC07BotPolicyContractOnlySeesOwnViewAndReturnsLegalAction (0.00s)
+2026-12-02T23:42:45.8336717Z === RUN   TestBC07DurableSeededReplayPrivateViewsAndSessionResults
+2026-12-02T23:42:45.8337257Z --- PASS: TestBC07DurableSeededReplayPrivateViewsAndSessionResults (0.30s)
+2026-12-02T23:42:45.8337666Z === RUN   TestBC07RejectTamperedSavedStateTranscriptAndRulesHash
+2026-12-02T23:42:45.8338238Z --- PASS: TestBC07RejectTamperedSavedStateTranscriptAndRulesHash (0.17s)
+2026-12-02T23:42:45.8338860Z === RUN   TestBC15VerifiedPrefixDetectsHistoricalTamperAndColdRestart
+2026-12-02T23:42:45.8339469Z --- PASS: TestBC15VerifiedPrefixDetectsHistoricalTamperAndColdRestart (0.21s)
+2026-12-02T23:42:45.8340110Z === RUN   TestBC15VerifiedReplayPrefixIsBoundedCopiedAndMonotone
+2026-12-02T23:42:45.8340515Z --- PASS: TestBC15VerifiedReplayPrefixIsBoundedCopiedAndMonotone (0.00s)
+2026-12-02T23:42:45.8340953Z === RUN   TestBC15VerifiedReplayPrefixConcurrentReaders
+2026-12-02T23:42:45.8341419Z --- PASS: TestBC15VerifiedReplayPrefixConcurrentReaders (0.00s)
+2026-12-02T23:42:45.8341767Z === RUN   TestBC15RuleTraceDigestBindsEveryHistoricalField
+2026-12-02T23:42:45.8342174Z --- PASS: TestBC15RuleTraceDigestBindsEveryHistoricalField (0.00s)
+2026-12-02T23:42:45.8342654Z === RUN   TestBC06SessionMovesReplaysPrivacyAndRestart
+2026-12-02T23:42:45.8342995Z --- PASS: TestBC06SessionMovesReplaysPrivacyAndRestart (0.14s)
+2026-12-02T23:42:45.8343341Z === RUN   TestBC06TimeoutSweepResignationAndBlocks
+2026-12-02T23:42:45.8343828Z --- PASS: TestBC06TimeoutSweepResignationAndBlocks (0.12s)
+2026-12-02T23:42:45.8344311Z === RUN   TestBC06ConcurrentMovesSEEDeliveryAndFailClosedRules
+2026-12-02T23:42:45.8344697Z --- PASS: TestBC06ConcurrentMovesSEEDeliveryAndFailClosedRules (0.30s)
+2026-12-02T23:42:45.8345123Z === RUN   TestBC06ReconcileRoomCapacityPreservesHistory
+2026-12-02T23:42:45.8345620Z --- PASS: TestBC06ReconcileRoomCapacityPreservesHistory (0.13s)
+2026-12-02T23:42:45.8345955Z === RUN   TestBC06RuleEngineIsAlwaysExplicitAndBounded
+2026-12-02T23:42:45.8346283Z --- PASS: TestBC06RuleEngineIsAlwaysExplicitAndBounded (0.00s)
+2026-12-02T23:42:45.8346890Z === RUN   TestBC06PublicEventAndSeatViewNeverIncludeConcealedRulesState
+2026-12-02T23:42:45.8347346Z --- PASS: TestBC06PublicEventAndSeatViewNeverIncludeConcealedRulesState (0.00s)
+2026-12-02T23:42:45.8347917Z === RUN   TestBC06EventCursorCannotSmuggleUnboundedOrNegativeSequence
+2026-12-02T23:42:45.8348420Z --- PASS: TestBC06EventCursorCannotSmuggleUnboundedOrNegativeSequence (0.00s)
+2026-12-02T23:42:45.8348774Z === RUN   TestBC42WordSaladBotPostgres
+2026-12-02T23:42:45.8349249Z === RUN   TestBC42WordSaladBotPostgres/easy
+2026-12-02T23:42:45.8349651Z === RUN   TestBC42WordSaladBotPostgres/medium
+2026-12-02T23:42:45.8349998Z === RUN   TestBC42WordSaladBotPostgres/hard
+2026-12-02T23:42:45.8350492Z --- PASS: TestBC42WordSaladBotPostgres (0.78s)
+2026-12-02T23:42:45.8350875Z     --- PASS: TestBC42WordSaladBotPostgres/easy (0.23s)
+2026-12-02T23:42:45.8351389Z     --- PASS: TestBC42WordSaladBotPostgres/medium (0.31s)
+2026-12-02T23:42:45.8351728Z     --- PASS: TestBC42WordSaladBotPostgres/hard (0.24s)
+2026-12-02T23:42:45.8352017Z === RUN   TestBC42WordSaladAlternatingProductionTurns
+2026-12-02T23:42:45.8352364Z === RUN   TestBC42WordSaladAlternatingProductionTurns/easy
+2026-12-02T23:42:45.8352987Z     classic_word_salad_bots_integration_test.go:111: independent score audit: [1109 92]
+2026-12-02T23:42:45.8353583Z     classic_word_salad_bots_integration_test.go:112: natural completion: scoreless scores=[1109 92] winners=[0]
+2026-12-02T23:42:45.8354511Z     classic_word_salad_bots_integration_test.go:116: production dictionary: human=46 computer=45 human placements=45 final sequence=92
+2026-12-02T23:42:45.8355032Z === RUN   TestBC42WordSaladAlternatingProductionTurns/medium
+2026-12-02T23:42:45.8355684Z     classic_word_salad_bots_integration_test.go:111: independent score audit: [633 693]
+2026-12-02T23:42:45.8356255Z     classic_word_salad_bots_integration_test.go:112: natural completion: scoreless scores=[633 693] winners=[1]
+2026-12-02T23:42:45.8357189Z     classic_word_salad_bots_integration_test.go:116: production dictionary: human=28 computer=28 human placements=25 final sequence=57
+2026-12-02T23:42:45.8357690Z === RUN   TestBC42WordSaladAlternatingProductionTurns/hard
+2026-12-02T23:42:45.8358373Z     classic_word_salad_bots_integration_test.go:111: independent score audit: [652 664]
+2026-12-02T23:42:45.8359139Z     classic_word_salad_bots_integration_test.go:112: natural completion: scoreless scores=[652 664] winners=[1]
+2026-12-02T23:42:45.8360113Z     classic_word_salad_bots_integration_test.go:116: production dictionary: human=28 computer=27 human placements=27 final sequence=56
+2026-12-02T23:42:45.8360635Z --- PASS: TestBC42WordSaladAlternatingProductionTurns (52.59s)
+2026-12-02T23:42:45.8361259Z     --- PASS: TestBC42WordSaladAlternatingProductionTurns/easy (21.46s)
+2026-12-02T23:42:45.8361708Z     --- PASS: TestBC42WordSaladAlternatingProductionTurns/medium (14.08s)
+2026-12-02T23:42:45.8362187Z     --- PASS: TestBC42WordSaladAlternatingProductionTurns/hard (17.05s)
+2026-12-02T23:42:45.8362658Z === RUN   TestWordSaladBotGameplay
+2026-12-02T23:42:45.8362893Z === RUN   TestWordSaladBotGameplay/easy
+2026-12-02T23:42:45.8363136Z === RUN   TestWordSaladBotGameplay/medium
+2026-12-02T23:42:45.8363380Z === RUN   TestWordSaladBotGameplay/hard
+2026-12-02T23:42:45.8363783Z --- PASS: TestWordSaladBotGameplay (8.79s)
+2026-12-02T23:42:45.8364133Z     --- PASS: TestWordSaladBotGameplay/easy (0.88s)
+2026-12-02T23:42:45.8364452Z     --- PASS: TestWordSaladBotGameplay/medium (2.72s)
+2026-12-02T23:42:45.8364796Z     --- PASS: TestWordSaladBotGameplay/hard (5.19s)
+2026-12-02T23:42:45.8365199Z === RUN   TestWordSaladBotDifficulty
+2026-12-02T23:42:45.8365580Z --- PASS: TestWordSaladBotDifficulty (0.00s)
+2026-12-02T23:42:45.8365858Z === RUN   TestWordSaladBotHiddenIndependence
+2026-12-02T23:42:45.8366132Z --- PASS: TestWordSaladBotHiddenIndependence (0.12s)
+2026-12-02T23:42:45.8366479Z === RUN   TestWordSaladBotRejectsUnauthorizedActions
+2026-12-02T23:42:45.8366984Z --- PASS: TestWordSaladBotRejectsUnauthorizedActions (0.02s)
+2026-12-02T23:42:45.8367450Z === RUN   TestWordSaladBlankLockedAndZero
+2026-12-02T23:42:45.8367797Z --- PASS: TestWordSaladBlankLockedAndZero (0.00s)
+2026-12-02T23:42:45.8368084Z === RUN   TestWordSaladBotExpiredSearchFallback
+2026-12-02T23:42:45.8368374Z --- PASS: TestWordSaladBotExpiredSearchFallback (0.02s)
+2026-12-02T23:42:45.8368790Z === RUN   TestWordSaladBotBlockedBoardPassRound
+2026-12-02T23:42:45.8369383Z --- PASS: TestWordSaladBotBlockedBoardPassRound (0.00s)
+2026-12-02T23:42:45.8369824Z === RUN   TestBC42WordSaladDurableSession
+2026-12-02T23:42:45.8370089Z --- PASS: TestBC42WordSaladDurableSession (0.36s)
+2026-12-02T23:42:45.8370361Z === RUN   TestBC42WordSaladTimeoutAndNormalFinish
+2026-12-02T23:42:45.8371037Z --- PASS: TestBC42WordSaladTimeoutAndNormalFinish (0.31s)
+2026-12-02T23:42:45.8371443Z === RUN   TestBC42WordSaladPersistedMoves
+2026-12-02T23:42:45.8371696Z --- PASS: TestBC42WordSaladPersistedMoves (0.75s)
+2026-12-02T23:42:45.8371968Z === RUN   TestBC42WordSaladMultiplayerResignation
+2026-12-02T23:42:45.8372360Z --- PASS: TestBC42WordSaladMultiplayerResignation (0.40s)
+2026-12-02T23:42:45.8372755Z === RUN   TestBC42WordSaladBagExhaustion
+2026-12-02T23:42:45.8373014Z --- PASS: TestBC42WordSaladBagExhaustion (7.75s)
+2026-12-02T23:42:45.8373280Z === RUN   TestWordSaladMemoryQualification
+2026-12-02T23:42:45.8373928Z     classic_word_salad_memory_test.go:14: retained heap: 24064008 bytes; runtime Sys: 74339592
+2026-12-02T23:42:45.8374543Z     classic_word_salad_memory_test.go:15: round 0 heap 24067456 sys 78730504
+2026-12-02T23:42:45.8374975Z     classic_word_salad_memory_test.go:15: round 1 heap 24076800 sys 79516936
+2026-12-02T23:42:45.8375625Z     classic_word_salad_memory_test.go:15: round 2 heap 24069504 sys 79516936
+2026-12-02T23:42:45.8375961Z --- PASS: TestWordSaladMemoryQualification (31.58s)
+2026-12-02T23:42:45.8376239Z === RUN   TestBC42WordSaladMigration012
+2026-12-02T23:42:45.8376550Z === RUN   TestBC42WordSaladMigration012/fresh
+2026-12-02T23:42:45.8376947Z === RUN   TestBC42WordSaladMigration012/legacy
+2026-12-02T23:42:45.8377220Z --- PASS: TestBC42WordSaladMigration012 (0.52s)
+2026-12-02T23:42:45.8377562Z     --- PASS: TestBC42WordSaladMigration012/fresh (0.26s)
+2026-12-02T23:42:45.8378001Z     --- PASS: TestBC42WordSaladMigration012/legacy (0.25s)
+2026-12-02T23:42:45.8378366Z === RUN   TestWordSaladFullPassRound
+2026-12-02T23:42:45.8378612Z --- PASS: TestWordSaladFullPassRound (4.91s)
+2026-12-02T23:42:45.8378872Z === RUN   TestWordSaladConfigurationMatrix
+2026-12-02T23:42:45.8379354Z --- PASS: TestWordSaladConfigurationMatrix (2.17s)
+2026-12-02T23:42:45.8379802Z === RUN   TestWordSaladPlacementGeometryAndScoring
+2026-12-02T23:42:45.8380211Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening
+2026-12-02T23:42:45.8380561Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening/centre
+2026-12-02T23:42:45.8381034Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening/off-centre
+2026-12-02T23:42:45.8381657Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening/lone_hybrid
+2026-12-02T23:42:45.8382065Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening/gap
+2026-12-02T23:42:45.8382433Z === RUN   TestWordSaladPlacementGeometryAndScoring/opening/diagonal
+2026-12-02T23:42:45.8382994Z === RUN   TestWordSaladPlacementGeometryAndScoring/connection_and_overlaps
+2026-12-02T23:42:45.8383591Z === RUN   TestWordSaladPlacementGeometryAndScoring/crosswords_and_one-time_centre
+2026-12-02T23:42:45.8384012Z === RUN   TestWordSaladPlacementGeometryAndScoring/hybrids_and_blanks
+2026-12-02T23:42:45.8384494Z === RUN   TestWordSaladPlacementGeometryAndScoring/all_premium_types
+2026-12-02T23:42:45.8384977Z === RUN   TestWordSaladPlacementGeometryAndScoring/full_harvest
+2026-12-02T23:42:45.8385334Z --- PASS: TestWordSaladPlacementGeometryAndScoring (0.00s)
+2026-12-02T23:42:45.8385905Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/opening (0.00s)
+2026-12-02T23:42:45.8386469Z         --- PASS: TestWordSaladPlacementGeometryAndScoring/opening/centre (0.00s)
+2026-12-02T23:42:45.8387121Z         --- PASS: TestWordSaladPlacementGeometryAndScoring/opening/off-centre (0.00s)
+2026-12-02T23:42:45.8387789Z         --- PASS: TestWordSaladPlacementGeometryAndScoring/opening/lone_hybrid (0.00s)
+2026-12-02T23:42:45.8388428Z         --- PASS: TestWordSaladPlacementGeometryAndScoring/opening/gap (0.00s)
+2026-12-02T23:42:45.8389193Z         --- PASS: TestWordSaladPlacementGeometryAndScoring/opening/diagonal (0.00s)
+2026-12-02T23:42:45.8389876Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/connection_and_overlaps (0.00s)
+2026-12-02T23:42:45.8390544Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/crosswords_and_one-time_centre (0.00s)
+2026-12-02T23:42:45.8391564Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/hybrids_and_blanks (0.00s)
+2026-12-02T23:42:45.8392066Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/all_premium_types (0.00s)
+2026-12-02T23:42:45.8392726Z     --- PASS: TestWordSaladPlacementGeometryAndScoring/full_harvest (0.00s)
+2026-12-02T23:42:45.8393123Z === RUN   TestWordSaladExchangeConservationAndStreak
+2026-12-02T23:42:45.8393449Z --- PASS: TestWordSaladExchangeConservationAndStreak (0.04s)
+2026-12-02T23:42:45.8393884Z === RUN   TestWordSaladPartialDrawAndScorelessReset
+2026-12-02T23:42:45.8394292Z --- PASS: TestWordSaladPartialDrawAndScorelessReset (0.03s)
+2026-12-02T23:42:45.8394603Z === RUN   TestWordSaladTiedResultAndForfeit
+2026-12-02T23:42:45.8394873Z --- PASS: TestWordSaladTiedResultAndForfeit (0.02s)
+2026-12-02T23:42:45.8395320Z === RUN   TestBC42WordSaladConcurrentIntegrity
+2026-12-02T23:42:45.8395650Z --- PASS: TestBC42WordSaladConcurrentIntegrity (0.63s)
+2026-12-02T23:42:45.8395966Z === RUN   TestBC42WordSaladJournalRollbackAndCorruption
+2026-12-02T23:42:45.8396422Z --- PASS: TestBC42WordSaladJournalRollbackAndCorruption (0.35s)
+2026-12-02T23:42:45.8396905Z === RUN   TestBC42WordSaladTimeoutRaces
+2026-12-02T23:42:45.8397261Z === RUN   TestBC42WordSaladTimeoutRaces/move/expired=false
+2026-12-02T23:42:45.8397581Z === RUN   TestBC42WordSaladTimeoutRaces/move/expired=true
+2026-12-02T23:42:45.8397889Z === RUN   TestBC42WordSaladTimeoutRaces/resign/expired=false
+2026-12-02T23:42:45.8398380Z === RUN   TestBC42WordSaladTimeoutRaces/resign/expired=true
+2026-12-02T23:42:45.8398696Z --- PASS: TestBC42WordSaladTimeoutRaces (0.67s)
+2026-12-02T23:42:45.8399210Z     --- PASS: TestBC42WordSaladTimeoutRaces/move/expired=false (0.18s)
+2026-12-02T23:42:45.8399845Z     --- PASS: TestBC42WordSaladTimeoutRaces/move/expired=true (0.15s)
+2026-12-02T23:42:45.8400262Z     --- PASS: TestBC42WordSaladTimeoutRaces/resign/expired=false (0.17s)
+2026-12-02T23:42:45.8400725Z     --- PASS: TestBC42WordSaladTimeoutRaces/resign/expired=true (0.13s)
+2026-12-02T23:42:45.8401200Z === RUN   TestWordSaladProfilesAndReplay
+2026-12-02T23:42:45.8401467Z --- PASS: TestWordSaladProfilesAndReplay (0.74s)
+2026-12-02T23:42:45.8401734Z === RUN   TestWordSaladSubmittedPlacement
+2026-12-02T23:42:45.8402054Z --- PASS: TestWordSaladSubmittedPlacement (0.02s)
+2026-12-02T23:42:45.8402524Z === RUN   TestAUTH10AuthenticatedLedgerAndRevocation
+2026-12-02T23:42:45.8402854Z --- PASS: TestAUTH10AuthenticatedLedgerAndRevocation (0.07s)
+2026-12-02T23:42:45.8403185Z === RUN   TestAUTH10ModerationReversalAndNoRestoreFarming
+2026-12-02T23:42:45.8403669Z --- PASS: TestAUTH10ModerationReversalAndNoRestoreFarming (0.06s)
+2026-12-02T23:42:45.8404086Z === RUN   TestAUTH10ConcurrentDailyCapsAndUniqueSource
+2026-12-02T23:42:45.8404417Z --- PASS: TestAUTH10ConcurrentDailyCapsAndUniqueSource (0.15s)
+2026-12-02T23:42:45.8404818Z === RUN   TestAUTH10XPJournalRuntimeOnlySelectInsert
+2026-12-02T23:42:45.8405241Z --- PASS: TestAUTH10XPJournalRuntimeOnlySelectInsert (0.02s)
+2026-12-02T23:42:45.8405557Z === RUN   TestAUTH10BlockedCommentCannotCreateXP
+2026-12-02T23:42:45.8405856Z --- PASS: TestAUTH10BlockedCommentCannotCreateXP (0.05s)
+2026-12-02T23:42:45.8406371Z === RUN   TestAUTH10XPStartupRejectsMissingAndMutablePrivileges
+2026-12-02T23:42:45.8406779Z --- PASS: TestAUTH10XPStartupRejectsMissingAndMutablePrivileges (0.04s)
+2026-12-02T23:42:45.8407132Z === RUN   TestXPPolicyV1BoundedAndNoSelfReplies
+2026-12-02T23:42:45.8407610Z --- PASS: TestXPPolicyV1BoundedAndNoSelfReplies (0.00s)
+2026-12-02T23:42:45.8407972Z === RUN   TestSSORedirectProbesReal420IDReadinessWithoutCredentials
+2026-12-02T23:42:45.8408401Z --- PASS: TestSSORedirectProbesReal420IDReadinessWithoutCredentials (0.00s)
+2026-12-02T23:42:45.8409229Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity
+2026-12-02T23:42:45.8409650Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/render_sleeping
+2026-12-02T23:42:45.8410304Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/gateway_bad
+2026-12-02T23:42:45.8410989Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unavailable
+2026-12-02T23:42:45.8411649Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unauthorized_redirect
+2026-12-02T23:42:45.8412197Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/HTML_masquerading_as_success
+2026-12-02T23:42:45.8412825Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/wrong_readiness
+2026-12-02T23:42:45.8413357Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unknown_fields
+2026-12-02T23:42:45.8413843Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/malformed_JSON
+2026-12-02T23:42:45.8414571Z === RUN   TestSSORedirectReadinessFailsClosedOnSleepingIdentity/two_JSON_values
+2026-12-02T23:42:45.8415034Z --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity (0.00s)
+2026-12-02T23:42:45.8415664Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/render_sleeping (0.00s)
+2026-12-02T23:42:45.8416364Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/gateway_bad (0.00s)
+2026-12-02T23:42:45.8416991Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unavailable (0.00s)
+2026-12-02T23:42:45.8417932Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unauthorized_redirect (0.00s)
+2026-12-02T23:42:45.8418964Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/HTML_masquerading_as_success (0.00s)
+2026-12-02T23:42:45.8420083Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/wrong_readiness (0.00s)
+2026-12-02T23:42:45.8420920Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/unknown_fields (0.00s)
+2026-12-02T23:42:45.8421866Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/malformed_JSON (0.00s)
+2026-12-02T23:42:45.8422725Z     --- PASS: TestSSORedirectReadinessFailsClosedOnSleepingIdentity/two_JSON_values (0.00s)
+2026-12-02T23:42:45.8435498Z === RUN   TestSSORedirectReadinessFailsClosedOnNetworkFailure
+2026-12-02T23:42:45.8436074Z --- PASS: TestSSORedirectReadinessFailsClosedOnNetworkFailure (0.00s)
+2026-12-02T23:42:45.8436557Z === RUN   TestAUTH11PrivateMonetizationStatusRevocationAndModeGate
+2026-12-02T23:42:45.8437236Z --- PASS: TestAUTH11PrivateMonetizationStatusRevocationAndModeGate (0.04s)
+2026-12-02T23:42:45.8437753Z === RUN   TestAUTH11MonetizationBrokerUnavailableFailsClosed
+2026-12-02T23:42:45.8438125Z --- PASS: TestAUTH11MonetizationBrokerUnavailableFailsClosed (0.03s)
+2026-12-02T23:42:45.8438658Z === RUN   TestAUTH12SocialRuntimeRejectsMissingAndForbiddenGrants
+2026-12-02T23:42:45.8439284Z --- PASS: TestAUTH12SocialRuntimeRejectsMissingAndForbiddenGrants (0.04s)
+2026-12-02T23:42:45.8439717Z === RUN   TestAUTH12SSOCallbackBruteForceBoundedBySocketIP
+2026-12-02T23:42:45.8440232Z --- PASS: TestAUTH12SSOCallbackBruteForceBoundedBySocketIP (0.07s)
+2026-12-02T23:42:45.8440598Z === RUN   TestAUTH12RejectsCaseFoldedAndUnicodeSocialJSONKeys
+2026-12-02T23:42:45.8441048Z --- PASS: TestAUTH12RejectsCaseFoldedAndUnicodeSocialJSONKeys (0.00s)
+2026-12-02T23:42:45.8441542Z === RUN   TestAccountSocialWalletIndependentLifecycle
+2026-12-02T23:42:45.8441874Z --- PASS: TestAccountSocialWalletIndependentLifecycle (0.05s)
+2026-12-02T23:42:45.8442179Z === RUN   TestSocialBlockScopeAndBrowserCSRF
+2026-12-02T23:42:45.8442647Z --- PASS: TestSocialBlockScopeAndBrowserCSRF (0.05s)
+2026-12-02T23:42:45.8443028Z === RUN   TestSSOCallbackOneUseAcrossWorkersAndFailureClosed
+2026-12-02T23:42:45.8443397Z --- PASS: TestSSOCallbackOneUseAcrossWorkersAndFailureClosed (0.04s)
+2026-12-02T23:42:45.8443884Z === RUN   TestOffChainModerationAndDistributedRateLimits
+2026-12-02T23:42:45.8444308Z --- PASS: TestOffChainModerationAndDistributedRateLimits (0.04s)
+2026-12-02T23:42:45.8444646Z === RUN   TestReportsRemainPrivateToSocialRuntimeRole
+2026-12-02T23:42:45.8445035Z --- PASS: TestReportsRemainPrivateToSocialRuntimeRole (0.03s)
+2026-12-02T23:42:45.8445563Z === RUN   TestLoginRateLimiterIgnoresEphemeralSourcePort
+2026-12-02T23:42:45.8446213Z --- PASS: TestLoginRateLimiterIgnoresEphemeralSourcePort (0.06s)
+2026-12-02T23:42:45.8446533Z === RUN   TestBC33FixtureRateLimitIsolation
+2026-12-02T23:42:45.8446954Z --- PASS: TestBC33FixtureRateLimitIsolation (0.07s)
+2026-12-02T23:42:45.8447342Z === RUN   TestSocialValidationAndSecureSessionStorage
+2026-12-02T23:42:45.8447669Z --- PASS: TestSocialValidationAndSecureSessionStorage (0.00s)
+2026-12-02T23:42:45.8448028Z === RUN   TestTrustedWorkerIngressIsSecretBound
+2026-12-02T23:42:45.8448470Z --- PASS: TestTrustedWorkerIngressIsSecretBound (0.00s)
+2026-12-02T23:42:45.8448784Z === RUN   TestWordSaladProductionDictionaryIntegrity
+2026-12-02T23:42:45.8449316Z --- PASS: TestWordSaladProductionDictionaryIntegrity (0.01s)
+2026-12-02T23:42:45.8449779Z === RUN   TestWordSaladDictionaryIdentity
+2026-12-02T23:42:45.8450050Z --- PASS: TestWordSaladDictionaryIdentity (0.02s)
+2026-12-02T23:42:45.8450318Z === RUN   TestWordSaladDictionaryModes
+2026-12-02T23:42:45.8450570Z --- PASS: TestWordSaladDictionaryModes (0.00s)
+2026-12-02T23:42:45.8451061Z === RUN   TestWordSaladColloquialAndHistoricalIdentity
+2026-12-02T23:42:45.8451438Z --- PASS: TestWordSaladColloquialAndHistoricalIdentity (0.00s)
+2026-12-02T23:42:45.8451739Z === RUN   FuzzCheckersStateBoundary
+2026-12-02T23:42:45.8452027Z === RUN   FuzzCheckersStateBoundary/seed#0
+2026-12-02T23:42:45.8452402Z === RUN   FuzzCheckersStateBoundary/seed#1
+2026-12-02T23:42:45.8452668Z === RUN   FuzzCheckersStateBoundary/seed#2
+2026-12-02T23:42:45.8452919Z --- PASS: FuzzCheckersStateBoundary (0.01s)
+2026-12-02T23:42:45.8453228Z     --- PASS: FuzzCheckersStateBoundary/seed#0 (0.00s)
+2026-12-02T23:42:45.8453732Z     --- PASS: FuzzCheckersStateBoundary/seed#1 (0.00s)
+2026-12-02T23:42:45.8454201Z     --- PASS: FuzzCheckersStateBoundary/seed#2 (0.00s)
+2026-12-02T23:42:45.8454471Z === RUN   FuzzCheckersActionBoundary
+2026-12-02T23:42:45.8454712Z === RUN   FuzzCheckersActionBoundary/seed#0
+2026-12-02T23:42:45.8454957Z === RUN   FuzzCheckersActionBoundary/seed#1
+2026-12-02T23:42:45.8455377Z --- PASS: FuzzCheckersActionBoundary (0.00s)
+2026-12-02T23:42:45.8455755Z     --- PASS: FuzzCheckersActionBoundary/seed#0 (0.00s)
+2026-12-02T23:42:45.8456080Z     --- PASS: FuzzCheckersActionBoundary/seed#1 (0.00s)
+2026-12-02T23:42:45.8456341Z PASS
+2026-12-02T23:42:45.8456829Z ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	737.775s
+2026-12-02T23:42:45.8457229Z === RUN   TestCheckersActivationFailsClosed
+2026-12-02T23:42:45.8457515Z --- PASS: TestCheckersActivationFailsClosed (0.00s)
+2026-12-02T23:42:45.8457937Z === RUN   TestCheckersMultiplayerDependencies
+2026-12-02T23:42:45.8458374Z --- PASS: TestCheckersMultiplayerDependencies (0.00s)
+2026-12-02T23:42:45.8458738Z === RUN   TestBC33OperatorActivationPreservesCribbageAndFailsClosed
+2026-12-02T23:42:45.8459404Z --- PASS: TestBC33OperatorActivationPreservesCribbageAndFailsClosed (0.00s)
+2026-12-02T23:42:45.8459981Z === RUN   TestBC15CribbageOperatorActivationIsIndependentAndFailClosed
+2026-12-02T23:42:45.8460433Z --- PASS: TestBC15CribbageOperatorActivationIsIndependentAndFailClosed (0.00s)
+2026-12-02T23:42:45.8461146Z === RUN   TestBC25OperatorActivationPreservesCribbageAndFailsClosed
+2026-12-02T23:42:45.8461563Z --- PASS: TestBC25OperatorActivationPreservesCribbageAndFailsClosed (0.00s)
+2026-12-02T23:42:45.8461903Z === RUN   TestPostgresPoolerProtocol
+2026-12-02T23:42:45.8462284Z --- PASS: TestPostgresPoolerProtocol (0.00s)
+2026-12-02T23:42:45.8462599Z === RUN   TestWordSaladRuntimeActivation
+2026-12-02T23:42:45.8462874Z === RUN   TestWordSaladRuntimeActivation/missing_session
+2026-12-02T23:42:45.8463180Z === RUN   TestWordSaladRuntimeActivation/missing_store
+2026-12-02T23:42:45.8463678Z === RUN   TestWordSaladRuntimeActivation/missing_room_service
+2026-12-02T23:42:45.8463996Z === RUN   TestWordSaladRuntimeActivation/room_readiness
+2026-12-02T23:42:45.8464281Z === RUN   TestWordSaladRuntimeActivation/rules_readiness
+2026-12-02T23:42:45.8464676Z === RUN   TestWordSaladRuntimeActivation/communications_readiness
+2026-12-02T23:42:45.8465437Z --- PASS: TestWordSaladRuntimeActivation (4.53s)
+2026-12-02T23:42:45.8466015Z     --- PASS: TestWordSaladRuntimeActivation/missing_session (1.95s)
+2026-12-02T23:42:45.8466510Z     --- PASS: TestWordSaladRuntimeActivation/missing_store (0.00s)
+2026-12-02T23:42:45.8466910Z     --- PASS: TestWordSaladRuntimeActivation/missing_room_service (0.00s)
+2026-12-02T23:42:45.8467490Z     --- PASS: TestWordSaladRuntimeActivation/room_readiness (0.00s)
+2026-12-02T23:42:45.8467942Z     --- PASS: TestWordSaladRuntimeActivation/rules_readiness (0.00s)
+2026-12-02T23:42:45.8468360Z     --- PASS: TestWordSaladRuntimeActivation/communications_readiness (0.00s)
+2026-12-02T23:42:45.8468774Z PASS
+2026-12-02T23:42:45.8469274Z ok  	github.com/420integrated/420-integrated/cmd/bong-goggles-social	5.557s
+2026-12-02T23:42:46.0763711Z ##[group]Run go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+2026-12-02T23:42:46.0764363Z [36;1mgo vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social[0m
+2026-12-02T23:42:46.0764854Z [36;1mgo build -o /tmp/bonggoggles-social ./cmd/bong-goggles-social[0m
+2026-12-02T23:42:46.0794568Z shell: /usr/bin/bash -e {0}
+2026-12-02T23:42:46.0794783Z env:
+2026-12-02T23:42:46.0795346Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:42:46.0795797Z ##[endgroup]
+2026-12-02T23:42:57.8701317Z ##[group]Run actions/setup-node@v4
+2026-12-02T23:42:57.8701547Z with:
+2026-12-02T23:42:57.8701715Z   node-version: 22
+2026-12-02T23:42:57.8701902Z   always-auth: false
+2026-12-02T23:42:57.8702090Z   check-latest: false
+2026-12-02T23:42:57.8704258Z   token: ***
+2026-12-02T23:42:57.8704430Z env:
+2026-12-02T23:42:57.8704809Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:42:57.8705103Z ##[endgroup]
+2026-12-02T23:42:57.9902389Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-02T23:42:57.9906316Z (node:9160) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T23:42:57.9907187Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T23:42:57.9909473Z ##[group]Environment details
+2026-12-02T23:42:58.3254185Z node: v22.23.5
+2026-12-02T23:42:58.3254502Z npm: 10.9.9
+2026-12-02T23:42:58.3256552Z yarn: 1.22.22
+2026-12-02T23:42:58.3257352Z ##[endgroup]
+2026-12-02T23:42:58.3374876Z ##[group]Run node --check bong-goggles/web/core/classic-rooms.js
+2026-12-02T23:42:58.3375264Z [36;1mnode --check bong-goggles/web/core/classic-rooms.js[0m
+2026-12-02T23:42:58.3375623Z [36;1mnode --check bong-goggles/web/core/classic-communications.js[0m
+2026-12-02T23:42:58.3375933Z [36;1mnode --check bong-goggles/web/app.js[0m
+2026-12-02T23:42:58.3376876Z [36;1mnode --test bong-goggles/web/test/classic-rooms.test.js bong-goggles/web/test/classic-communications.test.js bong-goggles/web/test/420id-login-ui.test.js bong-goggles/web/test/account-identity.test.js bong-goggles/web/test/shared-game-ui.test.js bong-goggles/web/test/account-social-build-config.test.js[0m
+2026-12-02T23:42:58.3410944Z shell: /usr/bin/bash -e {0}
+2026-12-02T23:42:58.3411169Z env:
+2026-12-02T23:42:58.3411665Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-02T23:42:58.3411973Z ##[endgroup]
+2026-12-02T23:42:58.4537161Z TAP version 13
+2026-12-02T23:42:58.5350813Z # Subtest: header exposes a prominent same-origin 420ID login with no Wallet requirement
+2026-12-02T23:42:58.5390133Z ok 1 - header exposes a prominent same-origin 420ID login with no Wallet requirement
+2026-12-02T23:42:58.5391129Z   ---
+2026-12-02T23:42:58.5399762Z   duration_ms: 4.788319
+2026-12-02T23:42:58.5400347Z   type: 'test'
+2026-12-02T23:42:58.5400784Z   ...
+2026-12-02T23:42:58.5401517Z # Subtest: Account Social error has real login and live retry controls, not broken route reload
+2026-12-02T23:42:58.5402517Z ok 2 - Account Social error has real login and live retry controls, not broken route reload
+2026-12-02T23:42:58.5403591Z   ---
+2026-12-02T23:42:58.5403980Z   duration_ms: 0.15628
+2026-12-02T23:42:58.5404419Z   type: 'test'
+2026-12-02T23:42:58.5404788Z   ...
+2026-12-02T23:42:58.5405501Z # Subtest: Home offers login and retry when backend times out; no cached community posts are shown
+2026-12-02T23:42:58.5406525Z ok 3 - Home offers login and retry when backend times out; no cached community posts are shown
+2026-12-02T23:42:58.5407214Z   ---
+2026-12-02T23:42:58.5407659Z   duration_ms: 0.384157
+2026-12-02T23:42:58.5408168Z   type: 'test'
+2026-12-02T23:42:58.5413313Z   ...
+2026-12-02T23:42:58.5414294Z # Subtest: verified 420ID member is not mislabelled as Wallet guest, and untrusted display name is escaped
+2026-12-02T23:42:58.5415568Z ok 4 - verified 420ID member is not mislabelled as Wallet guest, and untrusted display name is escaped
+2026-12-02T23:42:58.5416387Z   ---
+2026-12-02T23:42:58.5416854Z   duration_ms: 0.469683
+2026-12-02T23:42:58.5417352Z   type: 'test'
+2026-12-02T23:42:58.5417767Z   ...
+2026-12-02T23:42:58.5418729Z # Subtest: expired session between profile and feed resolves to guest without displaying posts or enabling writes
+2026-12-02T23:42:58.5420416Z ok 5 - expired session between profile and feed resolves to guest without displaying posts or enabling writes
+2026-12-02T23:42:58.5421269Z   ---
+2026-12-02T23:42:58.5421743Z   duration_ms: 1.388059
+2026-12-02T23:42:58.5422245Z   type: 'test'
+2026-12-02T23:42:58.5422696Z   ...
+2026-12-02T23:42:58.5423493Z # Subtest: temporary 420ID outage keeps failed data private but renders a reconnect path
+2026-12-02T23:42:58.5424649Z ok 6 - temporary 420ID outage keeps failed data private but renders a reconnect path
+2026-12-02T23:42:58.5425420Z   ---
+2026-12-02T23:42:58.5425877Z   duration_ms: 0.362385
+2026-12-02T23:42:58.5426366Z   type: 'test'
+2026-12-02T23:42:58.5426796Z   ...
+2026-12-02T23:42:58.5427703Z # Subtest: existing click binding supports Retry while disabled account social never creates login controls
+2026-12-02T23:42:58.5429164Z ok 7 - existing click binding supports Retry while disabled account social never creates login controls
+2026-12-02T23:42:58.5430011Z   ---
+2026-12-02T23:42:58.5430461Z   duration_ms: 7.748088
+2026-12-02T23:42:58.5430926Z   type: 'test'
+2026-12-02T23:42:58.5431338Z   ...
+2026-12-02T23:42:58.5432122Z # Subtest: login and account actions remain obvious and keyboard-accessible at mobile sizes
+2026-12-02T23:42:58.5433593Z ok 8 - login and account actions remain obvious and keyboard-accessible at mobile sizes
+2026-12-02T23:42:58.5434410Z   ---
+2026-12-02T23:42:58.5434883Z   duration_ms: 1.215364
+2026-12-02T23:42:58.5435384Z   type: 'test'
+2026-12-02T23:42:58.5435816Z   ...
+2026-12-02T23:42:58.5743138Z # Subtest: BC-0.4 accepts only a server-confirmed wallet-optional 420ID profile
+2026-12-02T23:42:58.5762914Z ok 9 - BC-0.4 accepts only a server-confirmed wallet-optional 420ID profile
+2026-12-02T23:42:58.5780491Z   ---
+2026-12-02T23:42:58.5780948Z   duration_ms: 2.103074
+2026-12-02T23:42:58.5781438Z   type: 'test'
+2026-12-02T23:42:58.5782068Z   ...
+2026-12-02T23:42:58.5782950Z # Subtest: BC-0.4 reads /v1/me using existing same-origin HttpOnly session with no wallet, feed or token storage
+2026-12-02T23:42:58.5784198Z ok 10 - BC-0.4 reads /v1/me using existing same-origin HttpOnly session with no wallet, feed or token storage
+2026-12-02T23:42:58.5784950Z   ---
+2026-12-02T23:42:58.5785379Z   duration_ms: 0.794923
+2026-12-02T23:42:58.5785830Z   type: 'test'
+2026-12-02T23:42:58.5786193Z   ...
+2026-12-02T23:42:58.5786943Z # Subtest: BC-0.4 a 401 or invalid session clears previous account instead of showing stale data
+2026-12-02T23:42:58.5788028Z ok 11 - BC-0.4 a 401 or invalid session clears previous account instead of showing stale data
+2026-12-02T23:42:58.5788731Z   ---
+2026-12-02T23:42:58.5789330Z   duration_ms: 0.559927
+2026-12-02T23:42:58.5789802Z   type: 'test'
+2026-12-02T23:42:58.5790209Z   ...
+2026-12-02T23:42:58.5791032Z # Subtest: BC-0.4 fail-closed outage retries only idempotent account reads and never invents guest state
+2026-12-02T23:42:58.5792742Z ok 12 - BC-0.4 fail-closed outage retries only idempotent account reads and never invents guest state
+2026-12-02T23:42:58.5793515Z   ---
+2026-12-02T23:42:58.5793947Z   duration_ms: 8.698622
+2026-12-02T23:42:58.5794432Z   type: 'test'
+2026-12-02T23:42:58.5794837Z   ...
+2026-12-02T23:42:58.5795561Z # Subtest: BC-0.4 out-of-order authentication results cannot overwrite a newer account
+2026-12-02T23:42:58.5796628Z ok 13 - BC-0.4 out-of-order authentication results cannot overwrite a newer account
+2026-12-02T23:42:58.5797372Z   ---
+2026-12-02T23:42:58.5797808Z   duration_ms: 0.486718
+2026-12-02T23:42:58.5798259Z   type: 'test'
+2026-12-02T23:42:58.5798657Z   ...
+2026-12-02T23:42:58.5799594Z # Subtest: BC-0.4 quiet revalidation preserves active drafts but detects an identity change
+2026-12-02T23:42:58.5800663Z ok 14 - BC-0.4 quiet revalidation preserves active drafts but detects an identity change
+2026-12-02T23:42:58.5801357Z   ---
+2026-12-02T23:42:58.5801774Z   duration_ms: 0.432448
+2026-12-02T23:42:58.5802220Z   type: 'test'
+2026-12-02T23:42:58.5802612Z   ...
+2026-12-02T23:42:58.5803403Z # Subtest: BC-0.4 signout posts exactly once, revokes the same 420ID session and clears profile
+2026-12-02T23:42:58.5804473Z ok 15 - BC-0.4 signout posts exactly once, revokes the same 420ID session and clears profile
+2026-12-02T23:42:58.5805163Z   ---
+2026-12-02T23:42:58.5805597Z   duration_ms: 0.874711
+2026-12-02T23:42:58.5806049Z   type: 'test'
+2026-12-02T23:42:58.5806435Z   ...
+2026-12-02T23:42:58.5807133Z # Subtest: BC-0.4 failed signout clears local identity and never retries a write
+2026-12-02T23:42:58.5808099Z ok 16 - BC-0.4 failed signout clears local identity and never retries a write
+2026-12-02T23:42:58.5808776Z   ---
+2026-12-02T23:42:58.5809398Z   duration_ms: 0.310869
+2026-12-02T23:42:58.5809873Z   type: 'test'
+2026-12-02T23:42:58.5810277Z   ...
+2026-12-02T23:42:58.5811037Z # Subtest: BC-0.4 signout fences overlapping identity rechecks and cannot be duplicated
+2026-12-02T23:42:58.5812078Z ok 17 - BC-0.4 signout fences overlapping identity rechecks and cannot be duplicated
+2026-12-02T23:42:58.5812787Z   ---
+2026-12-02T23:42:58.5813205Z   duration_ms: 0.648667
+2026-12-02T23:42:58.5813651Z   type: 'test'
+2026-12-02T23:42:58.5814050Z   ...
+2026-12-02T23:42:58.5814876Z # Subtest: BC-0.4 Sign In is visible on every Games screen and signed-in account identity is wallet optional
+2026-12-02T23:42:58.5816275Z ok 18 - BC-0.4 Sign In is visible on every Games screen and signed-in account identity is wallet optional
+2026-12-02T23:42:58.5816965Z   ---
+2026-12-02T23:42:58.5817349Z   duration_ms: 21.987761
+2026-12-02T23:42:58.5817740Z   type: 'test'
+2026-12-02T23:42:58.5818165Z   ...
+2026-12-02T23:42:58.5818937Z # Subtest: BC-0.4 identity is independent of social feed loading, failure, wallet and sign-in expiry
+2026-12-02T23:42:58.5820188Z ok 19 - BC-0.4 identity is independent of social feed loading, failure, wallet and sign-in expiry
+2026-12-02T23:42:58.5820879Z   ---
+2026-12-02T23:42:58.5821275Z   duration_ms: 1.214813
+2026-12-02T23:42:58.5821733Z   type: 'test'
+2026-12-02T23:42:58.5822116Z   ...
+2026-12-02T23:42:58.5822865Z # Subtest: BC-0.4 untrusted display names are HTML-escaped on header, game pages and sidebar
+2026-12-02T23:42:58.5824165Z ok 20 - BC-0.4 untrusted display names are HTML-escaped on header, game pages and sidebar
+2026-12-02T23:42:58.5843812Z   ---
+2026-12-02T23:42:58.5844417Z   duration_ms: 0.272692
+2026-12-02T23:42:58.5844832Z   type: 'test'
+2026-12-02T23:42:58.5845249Z   ...
+2026-12-02T23:42:58.5846175Z # Subtest: BC-0.4 browser wiring revalidates identities on every route and visibility, keeps mutation paths separate
+2026-12-02T23:42:58.5847459Z ok 21 - BC-0.4 browser wiring revalidates identities on every route and visibility, keeps mutation paths separate
+2026-12-02T23:42:58.5848324Z   ---
+2026-12-02T23:42:58.5848715Z   duration_ms: 6.058183
+2026-12-02T23:42:58.5849228Z   type: 'test'
+2026-12-02T23:42:58.5849559Z   ...
+2026-12-02T23:42:58.5914787Z # Subtest: Pages account activation flag uses the exact documented variable
+2026-12-02T23:42:58.5928813Z ok 22 - Pages account activation flag uses the exact documented variable
+2026-12-02T23:42:58.5987016Z   ---
+2026-12-02T23:42:58.5987703Z   duration_ms: 1.430071
+2026-12-02T23:42:58.6009481Z   type: 'test'
+2026-12-02T23:42:58.6011260Z   ...
+2026-12-02T23:42:58.6011821Z # Subtest: BC-0.5 classic rooms require two explicit activation flags
+2026-12-02T23:42:58.6012522Z ok 23 - BC-0.5 classic rooms require two explicit activation flags
+2026-12-02T23:42:58.6012899Z   ---
+2026-12-02T23:42:58.6013090Z   duration_ms: 0.73121
+2026-12-02T23:42:58.6013401Z   type: 'test'
+2026-12-02T23:42:58.6013659Z   ...
+2026-12-02T23:42:58.6014323Z # Subtest: unset and explicit false keep wallet-free features disabled and preserve complete config
+2026-12-02T23:42:58.6015303Z ok 24 - unset and explicit false keep wallet-free features disabled and preserve complete config
+2026-12-02T23:42:58.6015867Z   ---
+2026-12-02T23:42:58.6016137Z   duration_ms: 0.687434
+2026-12-02T23:42:58.6016431Z   type: 'test'
+2026-12-02T23:42:58.6016690Z   ...
+2026-12-02T23:42:58.6017358Z # Subtest: opt-in true changes only four wallet-free account flags, never monetization or other features
+2026-12-02T23:42:58.6018346Z ok 25 - opt-in true changes only four wallet-free account flags, never monetization or other features
+2026-12-02T23:42:58.6018907Z   ---
+2026-12-02T23:42:58.6019314Z   duration_ms: 0.330658
+2026-12-02T23:42:58.6019612Z   type: 'test'
+2026-12-02T23:42:58.6019851Z   ...
+2026-12-02T23:42:58.6020486Z # Subtest: build activation is strict and rejects ambiguous, empty, non-string and unsafe values
+2026-12-02T23:42:58.6021410Z ok 26 - build activation is strict and rejects ambiguous, empty, non-string and unsafe values
+2026-12-02T23:42:58.6021934Z   ---
+2026-12-02T23:42:58.6022201Z   duration_ms: 0.28462
+2026-12-02T23:42:58.6022491Z   type: 'test'
+2026-12-02T23:42:58.6022731Z   ...
+2026-12-02T23:42:58.6023223Z # Subtest: build refuses incomplete or malformed runtime configuration
+2026-12-02T23:42:58.6023910Z ok 27 - build refuses incomplete or malformed runtime configuration
+2026-12-02T23:42:58.6024339Z   ---
+2026-12-02T23:42:58.6024600Z   duration_ms: 0.16224
+2026-12-02T23:42:58.6024888Z   type: 'test'
+2026-12-02T23:42:58.6025130Z   ...
+2026-12-02T23:42:58.6025774Z # Subtest: BC-1.8 production Pages main activates Classic rooms and messages only with active 420ID
+2026-12-02T23:42:58.6026985Z ok 28 - BC-1.8 production Pages main activates Classic rooms and messages only with active 420ID
+2026-12-02T23:42:58.6027567Z   ---
+2026-12-02T23:42:58.6027837Z   duration_ms: 0.308746
+2026-12-02T23:42:58.6028133Z   type: 'test'
+2026-12-02T23:42:58.6028370Z   ...
+2026-12-02T23:42:58.6029180Z # Subtest: BC-3 output verifier covers Chess default, production, preview, rollback and dependency gates
+2026-12-02T23:42:58.6030191Z ok 29 - BC-3 output verifier covers Chess default, production, preview, rollback and dependency gates
+2026-12-02T23:42:58.6030750Z   ---
+2026-12-02T23:42:58.6031005Z   duration_ms: 9.044132
+2026-12-02T23:42:58.6031314Z   type: 'test'
+2026-12-02T23:42:58.6031555Z   ...
+2026-12-02T23:42:58.6032250Z # Subtest: Word Salad production build verifies independent activation, rollback and dependency boundaries
+2026-12-02T23:42:58.6033308Z ok 30 - Word Salad production build verifies independent activation, rollback and dependency boundaries
+2026-12-02T23:42:58.6033887Z   ---
+2026-12-02T23:42:58.6034152Z   duration_ms: 1.283164
+2026-12-02T23:42:58.6034446Z   type: 'test'
+2026-12-02T23:42:58.6034682Z   ...
+2026-12-02T23:42:58.6035397Z # Subtest: BC-0.10 multi-account same-origin room heartbeat + revision reconciliation and turn notification
+2026-12-02T23:42:58.6036467Z ok 31 - BC-0.10 multi-account same-origin room heartbeat + revision reconciliation and turn notification
+2026-12-02T23:42:58.6037051Z   ---
+2026-12-02T23:42:58.6037319Z   duration_ms: 4.809711
+2026-12-02T23:42:58.6037591Z   type: 'test'
+2026-12-02T23:42:58.6037843Z   ...
+2026-12-02T23:42:58.6038389Z # Subtest: BC-0.10 second device on the next turn gets its own seat-only notification
+2026-12-02T23:42:58.6039518Z ok 32 - BC-0.10 second device on the next turn gets its own seat-only notification
+2026-12-02T23:42:58.6040005Z   ---
+2026-12-02T23:42:58.6040275Z   duration_ms: 0.768664
+2026-12-02T23:42:58.6040561Z   type: 'test'
+2026-12-02T23:42:58.6040815Z   ...
+2026-12-02T23:42:58.6041476Z # Subtest: BC-0.10 event gaps resnapshot without fabricating moves, stale or future revisions reject
+2026-12-02T23:42:58.6042431Z ok 33 - BC-0.10 event gaps resnapshot without fabricating moves, stale or future revisions reject
+2026-12-02T23:42:58.6042988Z   ---
+2026-12-02T23:42:58.6043242Z   duration_ms: 1.970058
+2026-12-02T23:42:58.6043528Z   type: 'test'
+2026-12-02T23:42:58.6043770Z   ...
+2026-12-02T23:42:58.6044410Z # Subtest: BC-0.10 revoked cookie, removed room and disabled backend fail closed without cached state
+2026-12-02T23:42:58.6045362Z ok 34 - BC-0.10 revoked cookie, removed room and disabled backend fail closed without cached state
+2026-12-02T23:42:58.6045883Z   ---
+2026-12-02T23:42:58.6046160Z   duration_ms: 0.714645
+2026-12-02T23:42:58.6046451Z   type: 'test'
+2026-12-02T23:42:58.6046692Z   ...
+2026-12-02T23:42:58.6047373Z # Subtest: BC-0.10 stale in-flight requests after sign-out/navigation never restore old 420ID projections
+2026-12-02T23:42:58.6048375Z ok 35 - BC-0.10 stale in-flight requests after sign-out/navigation never restore old 420ID projections
+2026-12-02T23:42:58.6048965Z   ---
+2026-12-02T23:42:58.6049347Z   duration_ms: 0.969742
+2026-12-02T23:42:58.6049640Z   type: 'test'
+2026-12-02T23:42:58.6049883Z   ...
+2026-12-02T23:42:58.6050596Z # Subtest: BC-0.10 authorized cursor URL only; arbitrary query, identity and cross-origin URLs rejected
+2026-12-02T23:42:58.6051637Z ok 36 - BC-0.10 authorized cursor URL only; arbitrary query, identity and cross-origin URLs rejected
+2026-12-02T23:42:58.6052223Z   ---
+2026-12-02T23:42:58.6052506Z   duration_ms: 0.795295
+2026-12-02T23:42:58.6052797Z   type: 'test'
+2026-12-02T23:42:58.6053036Z   ...
+2026-12-02T23:42:58.6053639Z # Subtest: BC-0.10 UI communications is an independent opt-in requiring activated rooms and 420ID
+2026-12-02T23:42:58.6054536Z ok 37 - BC-0.10 UI communications is an independent opt-in requiring activated rooms and 420ID
+2026-12-02T23:42:58.6055081Z   ---
+2026-12-02T23:42:58.6055334Z   duration_ms: 1.034978
+2026-12-02T23:42:58.6055628Z   type: 'test'
+2026-12-02T23:42:58.6055866Z   ...
+2026-12-02T23:42:58.6450775Z # Subtest: BC-0.5 canonical 25-game catalogue and strict seat limits are pinned without new game engines
+2026-12-02T23:42:58.6460468Z ok 38 - BC-0.5 canonical 25-game catalogue and strict seat limits are pinned without new game engines
+2026-12-02T23:42:58.6461399Z   ---
+2026-12-02T23:42:58.6461842Z   duration_ms: 1.750284
+2026-12-02T23:42:58.6462329Z   type: 'test'
+2026-12-02T23:42:58.6462740Z   ...
+2026-12-02T23:42:58.6463436Z # Subtest: BC-0.5 browse and detail routes are public and do not require a wallet
+2026-12-02T23:42:58.6464385Z ok 39 - BC-0.5 browse and detail routes are public and do not require a wallet
+2026-12-02T23:42:58.6465049Z   ---
+2026-12-02T23:42:58.6465480Z   duration_ms: 0.526558
+2026-12-02T23:42:58.6465919Z   type: 'test'
+2026-12-02T23:42:58.6466306Z   ...
+2026-12-02T23:42:58.6467135Z # Subtest: BC-0.5 login/disabled/loading fail closed; empty-state does not advertise playable matches
+2026-12-02T23:42:58.6468283Z ok 40 - BC-0.5 login/disabled/loading fail closed; empty-state does not advertise playable matches
+2026-12-02T23:42:58.6469183Z   ---
+2026-12-02T23:42:58.6469608Z   duration_ms: 2.163835
+2026-12-02T23:42:58.6470057Z   type: 'test'
+2026-12-02T23:42:58.6470441Z   ...
+2026-12-02T23:42:58.6471113Z # Subtest: BC-0.5 room list renders public/private creation and safe game links
+2026-12-02T23:42:58.6471997Z ok 41 - BC-0.5 room list renders public/private creation and safe game links
+2026-12-02T23:42:58.6472593Z   ---
+2026-12-02T23:42:58.6473011Z   duration_ms: 0.432148
+2026-12-02T23:42:58.6473441Z   type: 'test'
+2026-12-02T23:42:58.6473827Z   ...
+2026-12-02T23:42:58.6483237Z # Subtest: BC-0.5 seat controls display team, friend invite and bot difficulty by authority
+2026-12-02T23:42:58.6484602Z ok 42 - BC-0.5 seat controls display team, friend invite and bot difficulty by authority
+2026-12-02T23:42:58.6485335Z   ---
+2026-12-02T23:42:58.6485768Z   duration_ms: 1.837123
+2026-12-02T23:42:58.6486232Z   type: 'test'
+2026-12-02T23:42:58.6486636Z   ...
+2026-12-02T23:42:58.6487320Z # Subtest: BC-0.5 same-origin 420ID loading and server room/friend reads
+2026-12-02T23:42:58.6488166Z ok 43 - BC-0.5 same-origin 420ID loading and server room/friend reads
+2026-12-02T23:42:58.6488765Z   ---
+2026-12-02T23:42:58.6489330Z   duration_ms: 1.188454
+2026-12-02T23:42:58.6489757Z   type: 'test'
+2026-12-02T23:42:58.6490139Z   ...
+2026-12-02T23:42:58.6490867Z # Subtest: BC-0.5 creates a room with server-defined host and revision, never a wallet
+2026-12-02T23:42:58.6491830Z ok 44 - BC-0.5 creates a room with server-defined host and revision, never a wallet
+2026-12-02T23:42:58.6492515Z   ---
+2026-12-02T23:42:58.6492956Z   duration_ms: 1.061628
+2026-12-02T23:42:58.6493389Z   type: 'test'
+2026-12-02T23:42:58.6493787Z   ...
+2026-12-02T23:42:58.6494530Z # Subtest: BC-0.5 invitation target and bot difficulty are validated before one-shot POST
+2026-12-02T23:42:58.6495567Z ok 45 - BC-0.5 invitation target and bot difficulty are validated before one-shot POST
+2026-12-02T23:42:58.6496276Z   ---
+2026-12-02T23:42:58.6496713Z   duration_ms: 0.699463
+2026-12-02T23:42:58.6497171Z   type: 'test'
+2026-12-02T23:42:58.6497562Z   ...
+2026-12-02T23:42:58.6498318Z # Subtest: BC-0.5 invalid 420ID, bad room data, private data and false on-chain flag fail closed
+2026-12-02T23:42:58.6499607Z ok 46 - BC-0.5 invalid 420ID, bad room data, private data and false on-chain flag fail closed
+2026-12-02T23:42:58.6503671Z   ---
+2026-12-02T23:42:58.6504109Z   duration_ms: 0.511255
+2026-12-02T23:42:58.6504590Z   type: 'test'
+2026-12-02T23:42:58.6505017Z   ...
+2026-12-02T23:42:58.6505773Z # Subtest: BC-0.5 session and stale response ordering never restore a previous room
+2026-12-02T23:42:58.6506791Z ok 47 - BC-0.5 session and stale response ordering never restore a previous room
+2026-12-02T23:42:58.6507479Z   ---
+2026-12-02T23:42:58.6507907Z   duration_ms: 0.423755
+2026-12-02T23:42:58.6508364Z   type: 'test'
+2026-12-02T23:42:58.6508766Z   ...
+2026-12-02T23:42:58.6509886Z # Subtest: BC-0.5 an unconfirmed room mutation immediately drops cached private room data
+2026-12-02T23:42:58.6510891Z ok 48 - BC-0.5 an unconfirmed room mutation immediately drops cached private room data
+2026-12-02T23:42:58.6511585Z   ---
+2026-12-02T23:42:58.6511991Z   duration_ms: 0.380892
+2026-12-02T23:42:58.6512425Z   type: 'test'
+2026-12-02T23:42:58.6512815Z   ...
+2026-12-02T23:42:58.6513608Z # Subtest: BC-0.5 feature flag remains explicit and bound to the existing off-chain account-games gate
+2026-12-02T23:42:58.6514765Z ok 49 - BC-0.5 feature flag remains explicit and bound to the existing off-chain account-games gate
+2026-12-02T23:42:58.6515489Z   ---
+2026-12-02T23:42:58.6515893Z   duration_ms: 0.418759
+2026-12-02T23:42:58.6516341Z   type: 'test'
+2026-12-02T23:42:58.6516711Z   ...
+2026-12-02T23:42:58.6528576Z # Subtest: BC-0.5 browser forms are actually wired; prior Classic UI and Wallet actions remain intact
+2026-12-02T23:42:58.6529941Z ok 50 - BC-0.5 browser forms are actually wired; prior Classic UI and Wallet actions remain intact
+2026-12-02T23:42:58.6530672Z   ---
+2026-12-02T23:42:58.6531127Z   duration_ms: 9.629947
+2026-12-02T23:42:58.6531591Z   type: 'test'
+2026-12-02T23:42:58.6532035Z   ...
+2026-12-02T23:42:58.6532745Z # Subtest: BC-0.6 active/completed rooms lock seats and omit lobby actions
+2026-12-02T23:42:58.6533672Z ok 51 - BC-0.6 active/completed rooms lock seats and omit lobby actions
+2026-12-02T23:42:58.6534291Z   ---
+2026-12-02T23:42:58.6534787Z   duration_ms: 0.709117
+2026-12-02T23:42:58.6535236Z   type: 'test'
+2026-12-02T23:42:58.6535624Z   ...
+2026-12-02T23:42:58.6536420Z # Subtest: Cribbage room link resolves only same-420ID rule-bound match and returns to My Games
+2026-12-02T23:42:58.6537893Z ok 52 - Cribbage room link resolves only same-420ID rule-bound match and returns to My Games
+2026-12-02T23:42:58.6538607Z   ---
+2026-12-02T23:42:58.6539200Z   duration_ms: 0.606455
+2026-12-02T23:42:58.6539702Z   type: 'test'
+2026-12-02T23:42:58.6540102Z   ...
+2026-12-02T23:42:58.6540957Z # Subtest: room lifecycle diagnostics distinguish HTTP failures without exposing upstream private data
+2026-12-02T23:42:58.6542200Z ok 53 - room lifecycle diagnostics distinguish HTTP failures without exposing upstream private data
+2026-12-02T23:42:58.6542955Z   ---
+2026-12-02T23:42:58.6543378Z   duration_ms: 0.267515
+2026-12-02T23:42:58.6543829Z   type: 'test'
+2026-12-02T23:42:58.6544221Z   ...
+2026-12-02T23:42:58.7291613Z # Subtest: BC-0.3 eight screen routes resolve for all 25 games and legacy entries without a wallet
+2026-12-02T23:42:58.7292606Z ok 54 - BC-0.3 eight screen routes resolve for all 25 games and legacy entries without a wallet
+2026-12-02T23:42:58.7336465Z   ---
+2026-12-02T23:42:58.7336973Z   duration_ms: 27.901131
+2026-12-02T23:42:58.7337450Z   type: 'test'
+2026-12-02T23:42:58.7337817Z   ...
+2026-12-02T23:42:58.7338478Z # Subtest: BC-0.3 rejects nested/unknown screen segments and unknown games
+2026-12-02T23:42:58.7339462Z ok 55 - BC-0.3 rejects nested/unknown screen segments and unknown games
+2026-12-02T23:42:58.7340068Z   ---
+2026-12-02T23:42:58.7340450Z   duration_ms: 0.412378
+2026-12-02T23:42:58.7340890Z   type: 'test'
+2026-12-02T23:42:58.7341219Z   ...
+2026-12-02T23:42:58.7341961Z # Subtest: BC-0.3 overview and rules are honest and variants do not masquerade as rulebooks
+2026-12-02T23:42:58.7342939Z ok 56 - BC-0.3 overview and rules are honest and variants do not masquerade as rulebooks
+2026-12-02T23:42:58.7343563Z   ---
+2026-12-02T23:42:58.7343910Z   duration_ms: 0.26473
+2026-12-02T23:42:58.7344326Z   type: 'test'
+2026-12-02T23:42:58.7344649Z   ...
+2026-12-02T23:42:58.7345393Z # Subtest: BC-0.3 opponent setup exposes seat types and all bot difficulties but cannot submit
+2026-12-02T23:42:58.7346415Z ok 57 - BC-0.3 opponent setup exposes seat types and all bot difficulties but cannot submit
+2026-12-02T23:42:58.7347076Z   ---
+2026-12-02T23:42:58.7347437Z   duration_ms: 0.410917
+2026-12-02T23:42:58.7347861Z   type: 'test'
+2026-12-02T23:42:58.7348196Z   ...
+2026-12-02T23:42:58.7348875Z # Subtest: BC-0.3 Chaos separates 420ID online rooms from an explicit local CPU game
+2026-12-02T23:42:58.7350345Z ok 58 - BC-0.3 Chaos separates 420ID online rooms from an explicit local CPU game
+2026-12-02T23:42:58.7351000Z   ---
+2026-12-02T23:42:58.7351373Z   duration_ms: 0.274415
+2026-12-02T23:42:58.7351790Z   type: 'test'
+2026-12-02T23:42:58.7352166Z   ...
+2026-12-02T23:42:58.7353047Z # Subtest: BC-0.3 table, results, history and rematch stay fail-closed without an authenticated projection
+2026-12-02T23:42:58.7354180Z ok 59 - BC-0.3 table, results, history and rematch stay fail-closed without an authenticated projection
+2026-12-02T23:42:58.7354881Z   ---
+2026-12-02T23:42:58.7355323Z   duration_ms: 0.286884
+2026-12-02T23:42:58.7355756Z   type: 'test'
+2026-12-02T23:42:58.7356088Z   ...
+2026-12-02T23:42:58.7356780Z # Subtest: BC-0.3 table uses only bounded public cells, safe scores and seat labels
+2026-12-02T23:42:58.7357655Z ok 60 - BC-0.3 table uses only bounded public cells, safe scores and seat labels
+2026-12-02T23:42:58.7359277Z   ---
+2026-12-02T23:42:58.7359542Z   duration_ms: 33.18395
+2026-12-02T23:42:58.7359766Z   type: 'test'
+2026-12-02T23:42:58.7359944Z   ...
+2026-12-02T23:42:58.7360377Z # Subtest: BC-0.3 result, history and rematch use verified data but never activate unconnected actions
+2026-12-02T23:42:58.7360992Z ok 61 - BC-0.3 result, history and rematch use verified data but never activate unconnected actions
+2026-12-02T23:42:58.7361336Z   ---
+2026-12-02T23:42:58.7361528Z   duration_ms: 0.419769
+2026-12-02T23:42:58.7361728Z   type: 'test'
+2026-12-02T23:42:58.7361889Z   ...
+2026-12-02T23:42:58.7362313Z # Subtest: BC-0.3 hostile text cannot inject HTML, URL attributes, extra private data or oversized state
+2026-12-02T23:42:58.7370209Z ok 62 - BC-0.3 hostile text cannot inject HTML, URL attributes, extra private data or oversized state
+2026-12-02T23:42:58.7370586Z   ---
+2026-12-02T23:42:58.7370792Z   duration_ms: 0.60969
+2026-12-02T23:42:58.7371000Z   type: 'test'
+2026-12-02T23:42:58.7371171Z   ...
+2026-12-02T23:42:58.7373461Z # Subtest: BC-0.3 shared styles and navigation accessibility ship with the web app
+2026-12-02T23:42:58.7374161Z ok 63 - BC-0.3 shared styles and navigation accessibility ship with the web app
+2026-12-02T23:42:58.7374680Z   ---
+2026-12-02T23:42:58.7375052Z   duration_ms: 11.904295
+2026-12-02T23:42:58.7375415Z   type: 'test'
+2026-12-02T23:42:58.7375727Z   ...
+2026-12-02T23:42:58.7457283Z 1..63
+2026-12-02T23:42:58.7457568Z # tests 63
+2026-12-02T23:42:58.7457828Z # suites 0
+2026-12-02T23:42:58.7458094Z # pass 63
+2026-12-02T23:42:58.7458340Z # fail 0
+2026-12-02T23:42:58.7458592Z # cancelled 0
+2026-12-02T23:42:58.7459133Z # skipped 0
+2026-12-02T23:42:58.7459435Z # todo 0
+2026-12-02T23:42:58.7459848Z # duration_ms 310.732151
+2026-12-02T23:42:58.7580948Z Post job cleanup.
+2026-12-02T23:42:58.8559186Z (node:9283) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T23:42:58.8559863Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T23:42:58.8678355Z Post job cleanup.
+2026-12-02T23:42:58.9735616Z (node:9292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T23:42:58.9736688Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T23:42:58.9802663Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-02T23:42:58.9843810Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-02T23:42:58.9893260Z /home/runner/go/pkg/mod
+2026-12-02T23:42:58.9901756Z /home/runner/.cache/go-build
+2026-12-02T23:42:58.9908517Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81, not saving cache.
+2026-12-02T23:42:59.0053010Z Post job cleanup.
+2026-12-02T23:42:59.0779651Z [command]/usr/bin/git version
+2026-12-02T23:42:59.0815741Z git version 2.56.1
+2026-12-02T23:42:59.0846001Z Temporarily overriding HOME='/home/runner/work/_temp/f7bfd915-3dba-4ff7-aab7-d5a6edc28e28' before making global git config changes
+2026-12-02T23:42:59.0847179Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T23:42:59.0849743Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-02T23:42:59.0884172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T23:42:59.0920907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T23:42:59.1194885Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T23:42:59.1230229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T23:42:59.1520983Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T23:42:59.1569928Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T23:42:59.1936047Z Print service container logs: d3ea92c0b61f44d5986b4d059d286bff_postgres16_abc1fb
+2026-12-02T23:42:59.1939923Z ##[command]/usr/bin/docker logs --details a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:42:59.2065063Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-02T23:42:59.2069415Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-02T23:42:59.2070279Z  This user must also own the server process.
+2026-12-02T23:42:59.2070617Z  
+2026-12-02T23:42:59.2070955Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-02T23:42:59.2071514Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-02T23:42:59.2072020Z  The default text search configuration will be set to "english".
+2026-12-02T23:42:59.2072418Z  
+2026-12-02T23:42:59.2072666Z  Data page checksums are disabled.
+2026-12-02T23:42:59.2072969Z  
+2026-12-02T23:42:59.2073387Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-02T23:42:59.2073870Z  creating subdirectories ... ok
+2026-12-02T23:42:59.2074648Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-02T23:42:59.2075784Z  2026-12-02 23:29:38.153 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02T23:42:59.2076694Z  2026-12-02 23:29:38.153 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-02T23:42:59.2077263Z  2026-12-02 23:29:38.154 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-02T23:42:59.2077894Z  2026-12-02 23:29:38.164 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T23:42:59.2078567Z  2026-12-02 23:29:38.166 UTC [64] LOG:  database system was shut down at 2026-12-02 23:29:38 UTC
+2026-12-02T23:42:59.2079342Z  2026-12-02 23:29:38.170 UTC [1] LOG:  database system is ready to accept connections
+2026-12-02T23:42:59.2079878Z  2026-12-02 23:34:38.205 UTC [62] LOG:  checkpoint starting: time
+2026-12-02T23:42:59.2080964Z  2026-12-02 23:34:40.064 UTC [589] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2082337Z  2026-12-02 23:34:40.064 UTC [589] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2083555Z  2026-12-02 23:34:40.064 UTC [589] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2084932Z  2026-12-02 23:34:40.066 UTC [589] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2085704Z  2026-12-02 23:34:40.066 UTC [589] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2086262Z  2026-12-02 23:34:40.066 UTC [589] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2086942Z  2026-12-02 23:34:40.343 UTC [590] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2087733Z  2026-12-02 23:34:40.343 UTC [590] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2088451Z  2026-12-02 23:34:40.343 UTC [590] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2090338Z  2026-12-02 23:34:40.344 UTC [590] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2091306Z  2026-12-02 23:34:40.344 UTC [590] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2091855Z  2026-12-02 23:34:40.344 UTC [590] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2092534Z  2026-12-02 23:34:45.945 UTC [599] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2093488Z  2026-12-02 23:34:45.945 UTC [599] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2094190Z  2026-12-02 23:34:45.945 UTC [599] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2094951Z  2026-12-02 23:34:45.947 UTC [599] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2095647Z  2026-12-02 23:34:45.947 UTC [599] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2096177Z  2026-12-02 23:34:45.947 UTC [599] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2096874Z  2026-12-02 23:34:53.511 UTC [618] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2097641Z  2026-12-02 23:34:53.511 UTC [618] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2098340Z  2026-12-02 23:34:53.511 UTC [618] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2099273Z  2026-12-02 23:34:53.512 UTC [618] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2099978Z  2026-12-02 23:34:53.512 UTC [618] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2100558Z  2026-12-02 23:34:53.512 UTC [618] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2101240Z  2026-12-02 23:34:54.040 UTC [620] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2102001Z  2026-12-02 23:34:54.040 UTC [620] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2102701Z  2026-12-02 23:34:54.040 UTC [620] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2103469Z  2026-12-02 23:34:54.041 UTC [620] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2104196Z  2026-12-02 23:34:54.041 UTC [620] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2104753Z  2026-12-02 23:34:54.041 UTC [620] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2105426Z  2026-12-02 23:34:54.597 UTC [622] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2106309Z  2026-12-02 23:34:54.597 UTC [622] DETAIL:  Key (id)=(84cf91da-b820-4657-91dc-ffed0934e370) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2107023Z  2026-12-02 23:34:54.597 UTC [622] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2107773Z  2026-12-02 23:34:54.599 UTC [622] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2108587Z  2026-12-02 23:34:54.599 UTC [622] DETAIL:  Key (id)=(7548e591-22dd-4371-92f3-f4af3ac46bac) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2109319Z  2026-12-02 23:34:54.599 UTC [622] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2109944Z  2026-12-02 23:34:58.942 UTC [632] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2110639Z  2026-12-02 23:34:58.942 UTC [632] DETAIL:  Key (id)=(f3c05480-80d9-4fb3-9b98-19d55cbc5f81) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2111193Z  2026-12-02 23:34:58.942 UTC [632] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2112068Z  2026-12-02 23:35:15.762 UTC [62] LOG:  checkpoint complete: wrote 377 buffers (2.3%); 1 WAL file(s) added, 0 removed, 0 recycled; write=37.472 s, sync=0.007 s, total=37.558 s; sync files=224, longest=0.001 s, average=0.001 s; distance=4254 kB, estimate=4254 kB; lsn=0/1E7E300, redo lsn=0/1D6A9E8
+2026-12-02T23:42:59.2113168Z  2026-12-02 23:39:38.402 UTC [1011] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2113971Z  2026-12-02 23:39:38.402 UTC [1011] DETAIL:  Key (id)=(ebb15a4d-5ddc-4cb1-9ea7-963cedbe72e2) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2114702Z  2026-12-02 23:39:38.402 UTC [1011] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2115483Z  2026-12-02 23:39:38.404 UTC [1011] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2116193Z  2026-12-02 23:39:38.404 UTC [1011] DETAIL:  Key (id)=(2b2e9568-d925-4615-bed0-f60bf79885f3) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2116733Z  2026-12-02 23:39:38.404 UTC [1011] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2117343Z  2026-12-02 23:39:38.461 UTC [1100] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2118037Z  2026-12-02 23:39:38.461 UTC [1100] DETAIL:  Key (id)=(2b2e9568-d925-4615-bed0-f60bf79885f3) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2118569Z  2026-12-02 23:39:38.461 UTC [1100] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2118955Z  2026-12-02 23:39:38.861 UTC [62] LOG:  checkpoint starting: time
+2026-12-02T23:42:59.2119711Z  2026-12-02 23:39:41.005 UTC [1101] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2120492Z  2026-12-02 23:39:41.005 UTC [1101] DETAIL:  Key (id)=(ebb15a4d-5ddc-4cb1-9ea7-963cedbe72e2) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2121201Z  2026-12-02 23:39:41.005 UTC [1101] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2122063Z  2026-12-02 23:39:41.007 UTC [1101] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2122784Z  2026-12-02 23:39:41.007 UTC [1101] DETAIL:  Key (id)=(2b2e9568-d925-4615-bed0-f60bf79885f3) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2123334Z  2026-12-02 23:39:41.007 UTC [1101] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2124109Z  2026-12-02 23:39:41.787 UTC [1110] ERROR:  update or delete on table "classic_sessions" violates foreign key constraint "classic_match_requests_source_session_id_fkey" on table "classic_match_requests"
+2026-12-02T23:42:59.2124883Z  2026-12-02 23:39:41.787 UTC [1110] DETAIL:  Key (id)=(ebb15a4d-5ddc-4cb1-9ea7-963cedbe72e2) is still referenced from table "classic_match_requests".
+2026-12-02T23:42:59.2125577Z  2026-12-02 23:39:41.787 UTC [1110] STATEMENT:  DELETE FROM bg_account_social.classic_sessions WHERE room_id IN (SELECT id FROM bg_account_social.classic_rooms WHERE host=$1)
+2026-12-02T23:42:59.2126332Z  2026-12-02 23:39:41.789 UTC [1110] ERROR:  update or delete on table "classic_rooms" violates foreign key constraint "classic_sessions_room_id_fkey" on table "classic_sessions"
+2026-12-02T23:42:59.2127025Z  2026-12-02 23:39:41.789 UTC [1110] DETAIL:  Key (id)=(2b2e9568-d925-4615-bed0-f60bf79885f3) is still referenced from table "classic_sessions".
+2026-12-02T23:42:59.2127549Z  2026-12-02 23:39:41.789 UTC [1110] STATEMENT:  DELETE FROM bg_account_social.classic_rooms WHERE host=$1
+2026-12-02T23:42:59.2128380Z  2026-12-02 23:40:04.012 UTC [62] LOG:  checkpoint complete: wrote 256 buffers (1.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=25.149 s, sync=0.001 s, total=25.151 s; sync files=90, longest=0.001 s, average=0.001 s; distance=2918 kB, estimate=4120 kB; lsn=0/20BAA80, redo lsn=0/2044528
+2026-12-02T23:42:59.2129479Z  2026-12-02 23:42:33.889 UTC [1433] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2130352Z  2026-12-02 23:42:33.889 UTC [1433] DETAIL:  Failing row contains (4d1a959c-59fe-4630-8dc1-453162dd2b2e, 10000000-1111-4111-8111-111111111111, scrabble, public, 3, open, 1, 2026-12-02 23:42:33.889362+00, 2026-12-02 23:42:33.889362+00, 11:classic-salad).
+2026-12-02T23:42:59.2131289Z  2026-12-02 23:42:33.889 UTC [1433] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2131986Z  2026-12-02 23:42:33.889 UTC [1433] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2132835Z  2026-12-02 23:42:33.889 UTC [1433] DETAIL:  Failing row contains (540a0426-6b6e-41b8-b891-92c5ebc61502, 10000000-1111-4111-8111-111111111111, scrabble, public, 4, open, 1, 2026-12-02 23:42:33.889827+00, 2026-12-02 23:42:33.889827+00, 13:classic-salad).
+2026-12-02T23:42:59.2133768Z  2026-12-02 23:42:33.889 UTC [1433] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2134496Z  2026-12-02 23:42:33.890 UTC [1433] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2135339Z  2026-12-02 23:42:33.890 UTC [1433] DETAIL:  Failing row contains (5abf5738-b687-4933-8040-b0ef0b469de3, 10000000-1111-4111-8111-111111111111, scrabble, public, 2, open, 1, 2026-12-02 23:42:33.890259+00, 2026-12-02 23:42:33.890259+00, 15:wrong).
+2026-12-02T23:42:59.2136235Z  2026-12-02 23:42:33.890 UTC [1433] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2136922Z  2026-12-02 23:42:33.890 UTC [1433] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2137866Z  2026-12-02 23:42:33.890 UTC [1433] DETAIL:  Failing row contains (5414bec1-4c2a-49d4-8bec-90681ea63216, 10000000-1111-4111-8111-111111111111, chess, public, 2, open, 1, 2026-12-02 23:42:33.890648+00, 2026-12-02 23:42:33.890648+00, 15:classic-salad).
+2026-12-02T23:42:59.2138790Z  2026-12-02 23:42:33.890 UTC [1433] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2139600Z  2026-12-02 23:42:33.997 UTC [62] LOG:  checkpoint starting: immediate force wait
+2026-12-02T23:42:59.2140498Z  2026-12-02 23:42:34.002 UTC [62] LOG:  checkpoint complete: wrote 235 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.005 s; sync files=108, longest=0.001 s, average=0.001 s; distance=8495 kB, estimate=8495 kB; lsn=0/2890410, redo lsn=0/28903D8
+2026-12-02T23:42:59.2141425Z  2026-12-02 23:42:34.145 UTC [1434] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2142290Z  2026-12-02 23:42:34.145 UTC [1434] DETAIL:  Failing row contains (d83f22e0-13ef-46ab-a42b-aba435a3803a, 10000000-1111-4111-8111-111111111111, scrabble, public, 3, open, 1, 2026-12-02 23:42:34.145807+00, 2026-12-02 23:42:34.145807+00, 11:classic-salad).
+2026-12-02T23:42:59.2143199Z  2026-12-02 23:42:34.145 UTC [1434] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2143877Z  2026-12-02 23:42:34.146 UTC [1434] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2144714Z  2026-12-02 23:42:34.146 UTC [1434] DETAIL:  Failing row contains (0c7fe16b-750f-4c05-a0bd-3dfe53e10201, 10000000-1111-4111-8111-111111111111, scrabble, public, 4, open, 1, 2026-12-02 23:42:34.146254+00, 2026-12-02 23:42:34.146254+00, 13:classic-salad).
+2026-12-02T23:42:59.2145606Z  2026-12-02 23:42:34.146 UTC [1434] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2146271Z  2026-12-02 23:42:34.146 UTC [1434] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2147104Z  2026-12-02 23:42:34.146 UTC [1434] DETAIL:  Failing row contains (c73ec282-c0bb-4070-972c-80cfaadddcad, 10000000-1111-4111-8111-111111111111, scrabble, public, 2, open, 1, 2026-12-02 23:42:34.146634+00, 2026-12-02 23:42:34.146634+00, 15:wrong).
+2026-12-02T23:42:59.2147984Z  2026-12-02 23:42:34.146 UTC [1434] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2148652Z  2026-12-02 23:42:34.147 UTC [1434] ERROR:  new row for relation "classic_rooms" violates check constraint "classic_rooms_word_salad_format_check"
+2026-12-02T23:42:59.2149697Z  2026-12-02 23:42:34.147 UTC [1434] DETAIL:  Failing row contains (e11a007c-138c-4595-b67b-00711a9011e9, 10000000-1111-4111-8111-111111111111, chess, public, 2, open, 1, 2026-12-02 23:42:34.14701+00, 2026-12-02 23:42:34.14701+00, 15:classic-salad).
+2026-12-02T23:42:59.2150606Z  2026-12-02 23:42:34.147 UTC [1434] STATEMENT:  INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'public',$4,$5)
+2026-12-02T23:42:59.2151153Z  2026-12-02 23:42:34.254 UTC [62] LOG:  checkpoint starting: immediate force wait
+2026-12-02T23:42:59.2151926Z  2026-12-02 23:42:34.256 UTC [62] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=4, longest=0.001 s, average=0.001 s; distance=5354 kB, estimate=8181 kB; lsn=0/2DCACE0, redo lsn=0/2DCACA8
+2026-12-02T23:42:59.2152860Z  2026-12-02 23:42:42.198 UTC [1453] ERROR:  new row for relation "classic_rule_moves" violates check constraint "r6_test_reject_7fc8e4b45e1c45cfad45ecd423fb723f"
+2026-12-02T23:42:59.2154116Z  2026-12-02 23:42:42.198 UTC [1453] DETAIL:  Failing row contains (7fc8e4b4-5e1c-45cf-ad45-ecd423fb723f, 2, 0, {"type": "place", "tiles": [{"id": 129, "col": 8, "row": 8}, {"i..., e4d700e91da043b68bb3c77bd776df65f93b7cdc61e3adc1cde320ccd5eb3ab2, d2c6469c0085171f4a06f6064fb00fb344bc9724e124c7d2cff279f9924ce965, 2026-12-02 23:42:42.198798+00).
+2026-12-02T23:42:59.2155147Z  2026-12-02 23:42:42.198 UTC [1453] STATEMENT:  INSERT INTO bg_account_social.classic_rule_moves
+2026-12-02T23:42:59.2155655Z  	 (session_id,sequence,actor_seat,action,before_hash,after_hash)
+2026-12-02T23:42:59.2155929Z  	 VALUES($1,$2,$3,$4,$5,$6)
+2026-12-02T23:42:59.2156180Z  selecting dynamic shared memory implementation ... posix
+2026-12-02T23:42:59.2156468Z  selecting default max_connections ... 100
+2026-12-02T23:42:59.2156706Z  selecting default shared_buffers ... 128MB
+2026-12-02T23:42:59.2156952Z  selecting default time zone ... Etc/UTC
+2026-12-02T23:42:59.2157184Z  creating configuration files ... ok
+2026-12-02T23:42:59.2157406Z  running bootstrap script ... ok
+2026-12-02T23:42:59.2157651Z  performing post-bootstrap initialization ... ok
+2026-12-02T23:42:59.2157896Z  syncing data to disk ... ok
+2026-12-02T23:42:59.2158092Z  
+2026-12-02T23:42:59.2158241Z  
+2026-12-02T23:42:59.2158428Z  Success. You can now start the database server using:
+2026-12-02T23:42:59.2158674Z  
+2026-12-02T23:42:59.2158867Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-02T23:42:59.2159261Z  
+2026-12-02T23:42:59.2159749Z  waiting for server to start....2026-12-02 23:29:37.862 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02T23:42:59.2160471Z  2026-12-02 23:29:37.862 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T23:42:59.2160899Z  2026-12-02 23:29:37.865 UTC [51] LOG:  database system was shut down at 2026-12-02 23:29:37 UTC
+2026-12-02T23:42:59.2161291Z  2026-12-02 23:29:37.868 UTC [48] LOG:  database system is ready to accept connections
+2026-12-02T23:42:59.2161589Z   done
+2026-12-02T23:42:59.2161748Z  server started
+2026-12-02T23:42:59.2161917Z  CREATE DATABASE
+2026-12-02T23:42:59.2162088Z  
+2026-12-02T23:42:59.2162231Z  
+2026-12-02T23:42:59.2162481Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-02T23:42:59.2162787Z  
+2026-12-02T23:42:59.2163068Z  waiting for server to shut down...2026-12-02 23:29:38.036 UTC [48] LOG:  received fast shutdown request
+2026-12-02T23:42:59.2163474Z  .2026-12-02 23:29:38.036 UTC [48] LOG:  aborting any active transactions
+2026-12-02T23:42:59.2163920Z  2026-12-02 23:29:38.038 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-02T23:42:59.2164320Z  2026-12-02 23:29:38.038 UTC [49] LOG:  shutting down
+2026-12-02T23:42:59.2164621Z  2026-12-02 23:29:38.038 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-02T23:42:59.2165400Z  2026-12-02 23:29:38.124 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.083 s, sync=0.002 s, total=0.086 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-02T23:42:59.2166156Z  2026-12-02 23:29:38.130 UTC [48] LOG:  database system is shut down
+2026-12-02T23:42:59.2166402Z   done
+2026-12-02T23:42:59.2166567Z  server stopped
+2026-12-02T23:42:59.2166732Z  
+2026-12-02T23:42:59.2166923Z  PostgreSQL init process complete; ready for start up.
+2026-12-02T23:42:59.2167168Z  
+2026-12-02T23:42:59.2171567Z Stop and remove container: d3ea92c0b61f44d5986b4d059d286bff_postgres16_abc1fb
+2026-12-02T23:42:59.2175352Z ##[command]/usr/bin/docker rm --force a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:42:59.8506042Z a24b9e1f84631005487162be114ae87bfe0e26cec3996456b4953cacd4bb104b
+2026-12-02T23:42:59.8535014Z Remove container network: github_network_96aaefffe25d47cebe806311928e691f
+2026-12-02T23:42:59.8538526Z ##[command]/usr/bin/docker network rm github_network_96aaefffe25d47cebe806311928e691f
+2026-12-02T23:42:59.9149610Z github_network_96aaefffe25d47cebe806311928e691f
+2026-12-02T23:42:59.9217945Z Cleaning up orphan processes
+2026-12-02T23:42:59.9543733Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

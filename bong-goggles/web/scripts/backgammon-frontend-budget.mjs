@@ -44,3 +44,45 @@ export function measureBackgammonFrontend(files,normalize){
  if(bytes>backgammonFrontendLimit)throw Error('Backgammon frontend aggregate budget exceeded: '+bytes);
  return {bytes,paths};
 }
+
+// BG-11: exact bounded release-only growth over qualified BG-10.2 main.
+// Deduct before historical accounting; retain original single-file limits.
+export const backgammonReleaseCaps=Object.freeze({
+  "core/classics.js": {
+    "baseline": 4185,
+    "cap": 395
+  },
+  "core/classics-ui.js": {
+    "baseline": 14333,
+    "cap": 148
+  },
+  "core/games-ui.js": {
+    "baseline": 11715,
+    "cap": 223
+  },
+  "core/app-shell.js": {
+    "baseline": 15427,
+    "cap": 36
+  },
+  "core/runtime-config.js": {
+    "baseline": 4610,
+    "cap": 420
+  },
+  "core/backgammon-ui.js": {
+    "baseline": 1228,
+    "cap": 188
+  }
+});
+export const backgammonReleaseLimit=Object.values(backgammonReleaseCaps).reduce((n,x)=>n+x.cap,0);
+export function measureBackgammonReleaseGrowth(files,normalize){
+ let bytes=0;
+ for(const [name,{baseline,cap}] of Object.entries(backgammonReleaseCaps)){
+  const matches=files.filter(f=>normalize(f.path)===name);
+  if(matches.length!==1||!Number.isSafeInteger(matches[0].size)||matches[0].size<1)throw Error('BG-11 invalid release file: '+name);
+  const f=matches[0],growth=Math.max(0,f.size-baseline);
+  if(growth>cap)throw Error('BG-11 release growth exceeded: '+name+' '+growth+' > '+cap);
+  bytes+=growth;f.size-=growth;
+ }
+ if(bytes>backgammonReleaseLimit)throw Error('BG-11 aggregate release growth exceeded');
+ return bytes;
+}

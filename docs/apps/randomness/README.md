@@ -19,6 +19,10 @@ A request freezes profile revision, route revision, operator, verifier, method, 
 
 Provider registration does not grant custody, wallet, governance, settlement or unrelated execution authority.
 
+## Persistent requests
+
+The opt-in persistent request API retains the original high-security VRF route with no fallback or void. Its original deadline limits admission but does not prevent late fulfillment. Consumers must retain the original request ID; ordinary requests retain their existing expiry semantics. Permanent provider-loss policy is separately tracked under RANDOM-AUDIT-5.4.
+
 ## Build and test
 
 From `contracts/`:
@@ -35,8 +39,8 @@ Repository qualification also runs `python3 scripts/verify-420randomness-audit.p
 1. Materialize the canonical `RandomnessRegistry` runtime/storage for `0x0428` from `contracts/src/randomness/RandomnessRegistry.sol`.
 2. Deploy `RandomnessRouteRegistry420` and `RandomnessProfileRegistry420` under GovernanceTimelock authority.
 3. Deploy `RandomnessRouter420` with the profile registry, route registry and `0x0428` registry.
-4. Governance calls `RandomnessRegistry.bindRouter(router)` exactly once.
-5. Publish canonical router/component identities through ProtocolRegistry.
+4. Publish canonical router/component identities through ProtocolRegistry and verify the exact runtime and constructor graph.
+5. Governance calls `RandomnessRegistry.bindRouter(router)` exactly once, only after successful publication of that exact router.
 6. Configure qualified routes and profiles.
 7. Run request/fulfillment/fallback/void smoke tests and verify indexed lifecycle events.
 

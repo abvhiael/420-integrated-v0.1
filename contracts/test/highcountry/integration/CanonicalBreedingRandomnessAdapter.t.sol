@@ -34,6 +34,21 @@ contract MockBoundRandomRouter is IRandomnessRouter420 {
         return identifier;
     }
 
+    function requestPersistentRandomness(
+        bytes32,
+        bytes32,
+        bytes32,
+        uint64
+    ) external pure override returns (bytes32) {
+        revert("fixture does not support persistent requests");
+    }
+
+    function persistentRequest(
+        bytes32
+    ) external pure override returns (bool) {
+        return false;
+    }
+
     function setResult(
         Status state,
         bytes32 randomness,

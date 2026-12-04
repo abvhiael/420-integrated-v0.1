@@ -45,12 +45,13 @@ function log(address: Hex, name: string, block: bigint, topics: Hex[], data: Hex
 
 test('pinned generalized Randomness descriptor binds fixed registry and Registry-resolved router', () => {
   const bound = descriptors();
-  assert.equal(bound.length, 7);
+  assert.equal(bound.length, 8);
   const registry = bound.filter((descriptor) => descriptor.contractAddress === RANDOMNESS_REGISTRY_ADDRESS_420);
   const router = bound.filter((descriptor) => descriptor.contractAddress === ROUTER);
   assert.equal(registry.length, 3);
-  assert.equal(router.length, 4);
+  assert.equal(router.length, 5);
   assert.deepEqual(bound.map((descriptor) => descriptor.eventName).sort(), [
+    'PersistentRandomnessRequested',
     'RandomnessFallbackActivated',
     'RandomnessFulfilled',
     'RandomnessRequestCreated',
@@ -157,4 +158,17 @@ test('wrong router address and registry/router address collision fail closed', (
     '0x'
   );
   assert.throws(() => registry.decode(wrong), /contract mismatch/);
+});
+
+test('persistent request remains pending until late resolution', () => {
+  const registry = new ProtocolDecoderRegistry420(descriptors());
+  const id = word('ab');
+  const persistent = registry.decode(log(ROUTER, 'PersistentRandomnessRequested', 10n, [id], '0x'))!;
+  const resolved = registry.decode(log(ROUTER, 'RandomnessResolved', 100000n, [id, word('cd')], joinData(word('ef'), word('12'))))!;
+  assert.equal(reduceProtocolLifecycle420([persistent])[0].state, 'PENDING');
+  assert.equal(reduceProtocolLifecycle420([persistent])[0].terminal, false);
+  const completed = reduceProtocolLifecycle420([persistent, resolved]);
+  assert.equal(completed.length, 1);
+  assert.equal(completed[0].state, 'COMPLETED');
+  assert.equal(completed[0].terminal, true);
 });

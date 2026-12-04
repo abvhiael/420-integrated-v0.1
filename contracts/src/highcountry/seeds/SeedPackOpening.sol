@@ -5,17 +5,6 @@ import { IHighCountryAuthorization } from "../interfaces/IHighCountryAuthorizati
 import { IEmergencyState } from "../interfaces/IEmergencyState.sol";
 import { AuthorizationRequest } from "../types/HighCountryTypes.sol";
 
-interface IPersistentSeedRandomness is IRandomnessRouter420 {
-    function requestPersistentRandomness(
-        bytes32 profile,
-        bytes32 domain,
-        bytes32 purpose,
-        uint64 deadline
-    ) external returns (bytes32);
-    function persistentRequest(
-        bytes32 id
-    ) external view returns (bool);
-}
 
 /// @notice One irreversible request per admitted pack key. No cancel, refund, alternate request or raw entropy API.
 contract SeedPackOpening {
@@ -27,7 +16,7 @@ contract SeedPackOpening {
     bytes32 public constant DOMAIN = keccak256("HC.RANDOM.SEED_PACK.V1");
     bytes32 public constant TIER_DRAW = keccak256("HC.SEED.TIER.V1");
     bytes32 public constant CULTIVAR_DRAW = keccak256("HC.SEED.CULTIVAR.V1");
-    IPersistentSeedRandomness public immutable router;
+    IRandomnessRouter420 public immutable router;
     IHighCountryAuthorization public immutable authorization;
     IEmergencyState public immutable emergencyState;
     bytes32 public immutable gameId;
@@ -71,7 +60,7 @@ contract SeedPackOpening {
             router_.code.length == 0 || authorization_.code.length == 0 || emergency_.code.length == 0 || game_ == 0
                 || policy_ == 0 || profile_ == 0 || timeout_ == 0
         ) revert InvalidOpening();
-        router = IPersistentSeedRandomness(router_);
+        router = IRandomnessRouter420(router_);
         authorization = IHighCountryAuthorization(authorization_);
         emergencyState = IEmergencyState(emergency_);
         if (emergencyState.authorizationRoot() != authorization_) revert InvalidOpening();

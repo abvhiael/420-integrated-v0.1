@@ -29,12 +29,9 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
    if r.Method!="GET"{r.Header.Set("Origin","https://bonggoggles.420integrated.org")}
    h.ServeHTTP(w,r);return
   }
-  if r.URL.Path=="/account/games"{
-   w.Header().Set("Content-Type","text/html; charset=utf-8");_,_=w.Write([]byte(`<section data-bg-my-games></section><script type="module">import{createBackgammonRuntime}from'/core/backgammon-runtime.js';createBackgammonRuntime({enabled:true}).bind(document);</script>`));return
-  }
-  if r.URL.Path=="/games/backgammon/play"{
+  if r.URL.Path=="/account/games"||r.URL.Path=="/games/backgammon/play"{
    w.Header().Set("Content-Type","text/html; charset=utf-8")
-   _,_=w.Write([]byte(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}.bg-live-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:12px}@media(max-width:850px){.bg-live-layout{grid-template-columns:minmax(0,1fr)}}textarea{max-width:100%;box-sizing:border-box}</style><section data-bg-live><p role="status" data-bg-status></p><div class="bg-live-layout"><div data-bg-table></div><aside data-bg-chat></aside></div></section><script type="module">import{createBackgammonRuntime}from'/core/backgammon-runtime.js';window.runtime=createBackgammonRuntime({enabled:true});runtime.bind(document);</script>`));return
+   _,_=w.Write([]byte(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style><main id="app"></main><script type="module">import{renderApplicationShell}from'/core/app-shell.js';import{createBackgammonRuntime}from'/core/backgammon-runtime.js';const root=document.querySelector('#app');root.innerHTML=renderApplicationShell({pathname:location.pathname,backgammonEnabled:true,accountGamesEnabled:true});window.runtime=createBackgammonRuntime({enabled:true});runtime.bind(root);</script>`));return
   }
   if strings.HasPrefix(r.URL.Path,"/core/")||strings.HasPrefix(r.URL.Path,"/assets/"){files.ServeHTTP(w,r);return}
   http.NotFound(w,r)

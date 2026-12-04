@@ -106,7 +106,17 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
  // PostgreSQL jsonb canonicalizes nested JSON key ordering. The immutable
  // initial frame also pins any selected variant for deterministic replay.
  initialFrame,e:=adapter.decode(initial);if e!=nil{return ErrUnavailable}
- original,e:=adapter.initialConfigured(seed,rec.SeatCount,initialFrame.Variant)
+ // A previously verified genesis is immutable and keyed by the complete
+ // canonical initial hash, seed, adapter identity and session identity.
+ // Reuse only its proof of deterministic initialization; still decode and
+ // canonicalize the database genesis on every access.
+ canonicalInitial,e:=adapter.encode(initialFrame)
+ if e!=nil||RuleHash(canonicalInitial)!=initialHash{return ErrUnavailable}
+ cachedGenesis,foundGenesis:=s.verifiedPrefix(rec.ID)
+ genesisVerified:=adapter.definition.GameID==BackgammonGameID&&foundGenesis&&cachedGenesis.adapter==adapter&&cachedGenesis.roomID==rec.RoomID&&cachedGenesis.version==version&&cachedGenesis.hash==hash&&cachedGenesis.initialHash==initialHash&&cachedGenesis.seed==seed&&cachedGenesis.seatCount==rec.SeatCount
+ original:=canonicalInitial
+ if !genesisVerified{
+ original,e=adapter.initialConfigured(seed,rec.SeatCount,initialFrame.Variant)
  if e!=nil{return ErrUnavailable}
  if isClassicChess(adapter){
   d,err:=chessDecode(initialFrame);if err!=nil{return ErrUnavailable}
@@ -116,8 +126,8 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
    original,e=chessFrameWithTime(adapter,original,d.Timing);if e!=nil{return ErrUnavailable}
   }
  }
- canonicalInitial,e:=adapter.encode(initialFrame)
- if e!=nil||RuleHash(canonicalInitial)!=initialHash||!bytes.Equal(original,canonicalInitial){return ErrUnavailable}
+ if !bytes.Equal(original,canonicalInitial){return ErrUnavailable}
+ }
  rows,e:=tx.QueryContext(ctx,`SELECT m.sequence,m.actor_seat,m.action,m.before_hash,m.after_hash,e.kind,e.actor_seat
  FROM bg_account_social.classic_rule_moves m
  JOIN bg_account_social.classic_session_events e

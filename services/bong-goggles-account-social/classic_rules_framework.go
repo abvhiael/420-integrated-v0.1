@@ -367,6 +367,21 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
    return move,nil
   }
  }
+ // Backgammon's policy budget measures the decision itself, not the
+ // preceding authoritative state decoding, legal enumeration and projection.
+ // The caller's context still bounds the entire operation. Retain the same
+ // deterministic paired invocation and per-difficulty compute charge.
+ if p,ok:=policy.(backgammonBotPolicy);ok&&a.definition.GameID==BackgammonGameID&&p.level==difficulty{
+  if _,ok:=a.module.(backgammonDiceRules);!ok{return nil,ErrInvalid}
+  if !deadline.IsZero(){
+   _,duration,_:=botLimits(difficulty)
+   // A fractional-CPU container can be descheduled for a complete
+   // 100ms quota period. Preserve the deterministic compute budget and
+   // allow one quota period of scheduling latency, not additional search.
+   deadline=time.Now().Add(duration+100*time.Millisecond)
+   if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+  }
+ }
  // Run twice on isolated copies to reject nondeterministic decisions and
  // mutation of the legal action list or the seat projection. Never pass
  // RuleFrame, the seed or another seat's view to policy code.

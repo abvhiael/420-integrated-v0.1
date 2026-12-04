@@ -19,6 +19,11 @@ type BackgammonRollRecord struct {
 // History is derived from the immutable seed and committed action hashes;
 // no client input or mutable roll-history table is trusted.
 func backgammonRollHistory(a *RulesAdapter,initial json.RawMessage,trace []RuleTrace)([]BackgammonRollRecord,error){
+ return bgRollHistoryWalk(a,initial,trace,nil)
+}
+
+// Optional observer shares the verified deterministic traversal with move history.
+func bgRollHistoryWalk(a *RulesAdapter,initial json.RawMessage,trace []RuleTrace,visit func(int,RuleTrace,json.RawMessage,json.RawMessage)error)([]BackgammonRollRecord,error){
  f,e:=a.decode(initial);if e!=nil{return nil,e}
  d,e:=bgDiceDecode(f);if e!=nil{return nil,e}
  seed,e:=CanonicalRuleSeed(initial);if e!=nil{return nil,e}
@@ -46,6 +51,7 @@ func backgammonRollHistory(a *RulesAdapter,initial json.RawMessage,trace []RuleT
    d,e:=bgDiceDecode(f);if e!=nil{return nil,e}
    out=append(out,BackgammonRollRecord{Game:d.Game,Number:d.RollNumber,Seat:t.Seat,Dice:d.Dice,Sequence:t.Sequence})
   }
+  if visit!=nil{if e=visit(i,t,state,next);e!=nil{return nil,e}}
   state=next
  }
  return out,nil

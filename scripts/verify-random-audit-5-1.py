@@ -39,10 +39,19 @@ def main():
     parser.add_argument("--generate", action="store_true")
     args = parser.parse_args()
     observed = inventory()
+    scope = json.loads((MANIFEST.parent / "random-audit-5-1-scope.json").read_text())
+    require(scope["baseline"] == BASE and scope["historical"] == HIST, "scope authority mismatch")
+    for group in scope["consumers"].values():
+        for path in group:
+            require((ROOT / path).is_file(), "missing consumer: " + path)
+    delta = {p: ("added" if v["historical"] is None else "removed" if v["baseline"] is None else "modified") for p,v in observed.items() if v["historical"] != v["baseline"]}
+    refs = git("grep", "-l", "-E", "IRandomnessRouter420|RandomnessRouter420|RandomnessRegistry|420/service/randomness/v1|randomnessRef", "HEAD", "--", "contracts/src", "420-indexer/src", "services", "420-sdk", "420-explorer").decode().splitlines()
+    report = {"baseline":BASE,"historical":HIST,"files":observed,"delta":delta,"consumerReferences":refs}
+
     if args.generate:
-        MANIFEST.write_text(json.dumps({"baseline":BASE,"historical":HIST,"files":observed}, indent=2, sort_keys=True)+"\n")
+        MANIFEST.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
     else:
-        require(json.loads(MANIFEST.read_text()) == {"baseline":BASE,"historical":HIST,"files":observed}, "baseline fingerprint mismatch")
+        require(json.loads(MANIFEST.read_text()) == report, "baseline fingerprint mismatch")
     subprocess.run(["python3", "scripts/verify-420randomness-audit.py"], cwd=ROOT, check=True)
     subprocess.run(["python3", "scripts/verify-random-audit-4-deployment.py"], cwd=ROOT, check=True)
     subprocess.run(["python3", "scripts/verify-genesis-v4-authority-history.py"], cwd=ROOT, check=True)

@@ -49,6 +49,14 @@ class DependencyTests(unittest.TestCase):
             self.assertEqual(classify([path])[0], {"backgammon-integration"})
         self.assertEqual(classify(["cmd/bong-goggles-social/backgammon_activation.go"])[0], SCOPES)
         self.assertIn("backgammon-integration", classify(["bong-goggles/web/test/backgammon-live-browser.mjs"])[0])
+    def test_retention_scope(self):
+        for path in ("qualification/bg-10.1/logs/authentication.log",
+                     "qualification/bg-10.2/receipts.json",
+                     "qualification/bg-7.7/RETENTION-CERTIFICATE.md"):
+            self.assertEqual(classify([path])[0], set())
+            self.assertEqual(classify([path, "bong-goggles/web/core/backgammon-ui.js"])[0],
+                             {"backgammon-web", "backgammon-integration"})
+        self.assertEqual(classify(["qualification/bg-10.2-other/unknown.py"])[0], SCOPES)
     def test_empty(self):
         self.assertEqual(classify([])[0], SCOPES)
 

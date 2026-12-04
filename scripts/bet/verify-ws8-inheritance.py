@@ -48,7 +48,24 @@ financial = {
     "contracts/src/bet/BetEconomics420.sol",
     "contracts/src/bet/SettlementEngine420.sol",
 }
-paths = [p for p in paths if p not in fresh | financial]
+# RANDOM-AUDIT-5.2 changes the shared betting randomness authority.
+# Its historical approval is not inherited. The WS8 authority regression
+# must execute the actual canonical router and terminal wager lifecycle.
+randomness_authority = {
+    "contracts/src/bet/RandomnessRouter420.sol",
+}
+randomness_tests = {
+    "contracts/test/BetRandomness420.t.sol",
+    "contracts/test/BetRandomnessTerminal420.t.sol",
+    "contracts/test/helpers/CanonicalBetFixture.sol",
+    "contracts/test/BetDiceVerticalSlice420.t.sol",
+    "contracts/test/BetKenoVerticalSlice420.t.sol",
+    "contracts/test/BetPlinkoVerticalSlice420.t.sol",
+    "contracts/test/BetRouletteVerticalSlice420.t.sol",
+    "contracts/test/BetBlackjackVerticalSlice420.t.sol",
+    "contracts/test/BetReferenceSlotVerticalSlice420.t.sol",
+}
+paths = [p for p in paths if p not in fresh | financial | randomness_authority]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -116,12 +133,15 @@ changed = set(subprocess.check_output([
     "contracts/remappings.txt", "contracts/lib", "clients/420bet-poker",
     ".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",
 ], text=True).splitlines())
-unexpected = changed - financial - financial_related - other_application
+unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
     "freshFinancialOwners": sorted(changed & financial),
+    "freshRandomnessAuthorityOwners": sorted(changed & randomness_authority),
+    "freshRandomnessAuthorityTests": sorted(changed & randomness_tests),
+    "randomnessAuthorityHistoricalApprovalInherited": False,
     "freshFinancialRelated": sorted(changed & financial_related),
     "otherApplicationChangesNotInherited": sorted(changed & other_application),
     "qualifiedSHA": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),

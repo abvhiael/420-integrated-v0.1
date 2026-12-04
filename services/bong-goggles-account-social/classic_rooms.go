@@ -140,7 +140,7 @@ func reconcileClassicRoomCapacity(ctx context.Context,tx *sql.Tx,host string)err
  if e!=nil{return e}
  _,e=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_rooms r
  SET status='cancelled',revision=revision+1,updated_at=clock_timestamp()
- WHERE r.host=$1 AND r.game_id='cribbage' AND r.visibility='private' AND r.seat_count=2
+ WHERE r.host=$1 AND r.game_id IN ('cribbage','backgammon') AND r.visibility='private' AND r.seat_count=2
  AND r.status IN ('open','ready') AND r.updated_at<clock_timestamp()-interval '30 minutes'
  AND NOT EXISTS (SELECT 1 FROM bg_account_social.classic_sessions s WHERE s.room_id=r.id)
  AND NOT EXISTS (SELECT 1 FROM bg_account_social.classic_room_seats s WHERE s.room_id=r.id AND s.seat_index>0 AND s.controller NOT IN ('empty','bot'))

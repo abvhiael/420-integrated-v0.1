@@ -12,7 +12,7 @@ import sys
 import urllib.request
 import zipfile
 
-def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, trusted=lambda run: False):
+def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, trusted=lambda run: False, retained=lambda artifact: None):
     for run in runs:
         if str(run.get("id")) == current or run.get("status") != "completed":
             continue
@@ -22,14 +22,18 @@ def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, p
         if not any(j.get("name") == job and j.get("conclusion") == "success" for j in get_jobs(run["id"])):
             continue
         for artifact in get_artifacts(run["id"]):
-            if artifact.get("name") != f"backgammon-{job}-qualification" or artifact.get("expired") or artifact.get("size_in_bytes", 0) > 100_000_000:
+            if artifact.get("name") != f"backgammon-{job}-qualification" or artifact.get("size_in_bytes", 0) > 100_000_000:
                 continue
             try:
-                data = get_zip(artifact["id"])
+                data = retained(artifact) if artifact.get("expired") else get_zip(artifact["id"])
+                if data is None:
+                    continue
                 if len(data) > 100_000_000 or artifact.get("digest") != "sha256:" + hashlib.sha256(data).hexdigest():
                     continue
                 with zipfile.ZipFile(io.BytesIO(data)) as z:
-                    if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
+                    if (len(z.namelist()) != len(set(z.namelist()))
+                        or sum(e.file_size for e in z.infolist()) > 200_000_000
+                        or z.testzip() is not None):
                         continue
                     if z.read(f"{job}.status").decode("ascii").strip() != "executed":
                         continue
@@ -40,7 +44,7 @@ def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, p
                     if f"{job}.reuse.json" in z.namelist():
                         continue
                 return {"run_id":run["id"],"artifact_id":artifact["id"],"head_sha":run.get("head_sha"),"fingerprint":expected}
-            except (ValueError, KeyError, OSError, UnicodeError, zipfile.BadZipFile):
+            except (ValueError, KeyError, OSError, UnicodeError, RuntimeError, zipfile.BadZipFile):
                 continue
     return None
 
@@ -68,12 +72,32 @@ def main():
                         and detail.get("head", {}).get("sha") == run.get("head_sha")):
                         return True
                 return False
+            # Retained originals are fetched only from a pinned, trusted evidence commit.
+            # The archive must still match the original GitHub artifact digest and job.
+            def retained(artifact):
+                import base64
+                anchor = "89fe9e632edc089db414b171dcc0b62d33e0300a"
+                aid = int(artifact["id"])
+                try:
+                    record = payload(f"/contents/qualification/bg-10.1/originals/{aid}.json?ref={anchor}")
+                    metadata = json.loads(base64.b64decode(record["content"]))
+                    if metadata["digest"] != artifact["digest"]:
+                        return None
+                    chunks = []
+                    for index in range(int(metadata["chunks"])):
+                        if index >= 100:
+                            return None
+                        item = payload(f"/contents/qualification/bg-10.1/originals/{aid}/{index}.b64?ref={anchor}")
+                        chunks.append(base64.b64decode(base64.b64decode(item["content"]), validate=True))
+                    return b"".join(chunks)
+                except (KeyError, ValueError, OSError):
+                    return None
             runs=payload("/actions/workflows/bg-backgammon-qualification.yml/runs?event=pull_request&status=completed&per_page=50")["workflow_runs"]
             result=find_match(job,fingerprint,runs,
                 lambda run:payload(f"/actions/runs/{run}/jobs?per_page=100")["jobs"],
                 lambda run:payload(f"/actions/runs/{run}/artifacts?per_page=100")["artifacts"],
                 lambda aid:get(f"/actions/artifacts/{aid}/zip"),
-                os.environ["RUN_ID"],os.environ["PR_NUMBER"],trusted)
+                os.environ["RUN_ID"],os.environ["PR_NUMBER"],trusted,retained)
         except Exception as error:
             print("Evidence unavailable; execute qualification:",type(error).__name__)
     if result:

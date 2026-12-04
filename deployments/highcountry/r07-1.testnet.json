@@ -442,7 +442,7 @@
       "source": "contracts/src/highcountry/genetics/PhenotypeRegistry.sol"
     },
     {
-      "name": "RandomnessCoordinator",
+      "name": "CanonicalBreedingRandomnessAdapter",
       "order": 17,
       "dependsOn": [
         "HighCountryAuthorization"
@@ -455,12 +455,30 @@
       "constructorParameters": [
         {
           "type": "address",
+          "name": "router_",
+          "sourceRef": "CanonicalRandomnessRouter420",
+          "value": null
+        },
+        {
+          "type": "address",
           "name": "authorization_",
           "sourceRef": "HighCountryAuthorization",
           "value": null
+        },
+        {
+          "type": "bytes32",
+          "name": "profileId_",
+          "sourceRef": "CanonicalBreedingProfile",
+          "value": null
+        },
+        {
+          "type": "uint64",
+          "name": "timeoutSeconds_",
+          "sourceRef": "CanonicalBreedingTimeout",
+          "value": 604800
         }
       ],
-      "source": "contracts/src/highcountry/random/RandomnessCoordinator.sol"
+      "source": "contracts/src/highcountry/random/CanonicalBreedingRandomnessAdapter.sol"
     },
     {
       "name": "BreedingEngine",
@@ -468,7 +486,7 @@
       "dependsOn": [
         "HighCountryAuthorization",
         "GenomeRegistry",
-        "RandomnessCoordinator"
+        "CanonicalBreedingRandomnessAdapter"
       ],
       "address": null,
       "codeHash": null,
@@ -491,7 +509,7 @@
         {
           "type": "address",
           "name": "randomness_",
-          "sourceRef": "RandomnessCoordinator",
+          "sourceRef": "CanonicalBreedingRandomnessAdapter",
           "value": null
         }
       ],
@@ -629,9 +647,11 @@
       "codeHash": null
     },
     {
-      "name": "RandomnessProvider420",
+      "name": "CanonicalRandomnessRouter420",
       "address": null,
-      "codeHash": null
+      "codeHash": null,
+      "serviceId": "420/service/randomness/v1",
+      "registry": "0x0000000000000000000000000000000000000428"
     }
   ],
   "authorities": [
@@ -719,8 +739,10 @@
     "PublicCultivationAccess:PlantRegistry",
     "SeedRegistry:PlantRegistry",
     "CloneRegistry:PlantRegistry",
-    "BreedingEngine:RandomnessCoordinator",
-    "BreedingEngine:GenomeRegistry"
+    "BreedingEngine:CanonicalBreedingRandomnessAdapter",
+    "BreedingEngine:GenomeRegistry",
+    "CanonicalBreedingRandomnessAdapter:BreedingEngine",
+    "CanonicalRandomnessRouter420:RandomnessRegistry"
   ],
   "releaseAuthority": "NOT_GRANTED",
   "deploymentEvidence": {
@@ -729,5 +751,15 @@
     "receipts": "UNVERIFIED",
     "operatorApprovals": "UNVERIFIED",
     "grantApprovals": "UNVERIFIED"
+  },
+  "canonicalRandomness": {
+    "profileId": null,
+    "timeoutSeconds": 604800,
+    "service": "420/service/randomness/v1",
+    "registry": "0x0000000000000000000000000000000000000428",
+    "fallbackPolicy": "VOID",
+    "bindingReceipt": null,
+    "authorityReceipt": null,
+    "profileReceipt": null
   }
 }

@@ -70,7 +70,10 @@ fantasy_binding = {
     "contracts/src/bet/fantasy/FantasySeasonActions420.sol",
     "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol",
 }
-paths = [p for p in paths if p not in fresh | financial | randomness_authority | fantasy_binding]
+# Casino and local deployment owners are not inherited from Poker; current consumer qualification is mandatory.
+consumer_owners = {"contracts/src/bet/CrashV1420.sol","contracts/src/bet/MinesV1420.sol","contracts/src/bet/VideoPokerDealV1420.sol","contracts/src/bet/VideoPokerDrawV1420.sol","contracts/src/bet/local/DiceLocalCanonicalVerifier420.sol"}
+consumer_tests = {"contracts/test/BetCrashV1420.t.sol","contracts/test/BetCanonicalCasinoConsumers420.t.sol"}
+paths = [p for p in paths if p not in fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -138,7 +141,7 @@ changed = set(subprocess.check_output([
     "contracts/remappings.txt", "contracts/lib", "clients/420bet-poker",
     ".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",
 ], text=True).splitlines())
-unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding
+unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
 # Verify the successful funded Fantasy owner, not just an exclusion.
@@ -162,6 +165,9 @@ if changed & fantasy_binding:
         assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "freshConsumerOwners": sorted(changed & consumer_owners),
+    "freshConsumerTests": sorted(changed & consumer_tests),
+    "consumerHistoricalApprovalInherited": False,
     "freshFantasyBindingOwners": sorted(changed & fantasy_binding),
     "fantasyBindingHistoricalApprovalInherited": False,
     "freshFinancialOwners": sorted(changed & financial),

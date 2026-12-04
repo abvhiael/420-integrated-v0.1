@@ -45,7 +45,4 @@ jobs:
           path: contracts/config/randomness/random-audit-5-1-baseline.json
           if-no-files-found: error
       - name: Affected High Country interface regression
-        working-directory: contracts
-        env:
-          FOUNDRY_PROFILE: pr
-        run: forge test --match-path test/highcountry/integration/CanonicalBreedingRandomnessAdapter.t.sol
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/highcountry/integration/CanonicalBreedingRandomnessAdapter.t.sol' --output /tmp/random-audit-5-1-highcountry

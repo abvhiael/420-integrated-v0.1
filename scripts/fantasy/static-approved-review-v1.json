@@ -31,9 +31,9 @@
     "contracts/src/bet/fantasy/FantasyNHLScoring420.sol": "d3e4bb3a34fa00d1fd9409c7d933d052d9325b80c6816a64c7c9920fc778e269",
     "contracts/src/bet/fantasy/FantasyPayoutPolicy420.sol": "3414f49e3f158f89def9c4929615f98adbeadb990523cbea4eb38a9b62406530",
     "contracts/src/bet/fantasy/FantasyRankingBook420.sol": "f9e651b7edec826e81ccc8352ae3408da78ff5f88959ddab893564416e7e21d8",
-    "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "725ce06a5a1fdb0bd4da28d71d6ac256329764bbfaaf7eb5c7f467b606a5f195",
+    "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "e6ee0531071dacc194b3d6784489181ad9a81be5eeb8e60cea4d83e40a14d8fd",
     "contracts/src/bet/fantasy/FantasySeasonData420.sol": "bbd4b5f4ef8fcf48be4a64abc1abc5b3074c204556844ae3a1d212f809b3b9bb",
-    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "03f724c3c7b0b0d81dceea880ae3ba55f114337e9d0217f1c51a2436acf06294",
+    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "1055fa7d0c8bd227d717399f59071c270932b79ffd9ef84e45fe31a1c89f5f8a",
     "contracts/src/bet/fantasy/FantasySeasonMath420.sol": "7d92d69e4871083937da6b9823721381f974919e2338b0278f8f2a043cf0ed8a",
     "contracts/src/bet/fantasy/FantasySeasonReceipt420.sol": "28c5a43809bce2d6a2068bbba646243a1caabef98026c4cb7376381f42220177",
     "contracts/src/bet/fantasy/FantasySeasonRoster420.sol": "e794a097b82d8f88a922168731dda6135e170a61b3bec4d6297904e1edbddb84",
@@ -648,5 +648,10 @@
     "reviewedCommit": "3897d40d64ff2f539f0d2c22703a8b756da27e7d",
     "scope": "Two appended per-asset counters and two increments in contributeFantasy; reversing exactly those additions reproduces the previous reviewed digest.",
     "rationale": "Counters update only after monotonic pool basis, nonzero rounded fee and scoped source authorization checks, under the existing shared mutex. Checked arithmetic and atomic revert preserve both counters on failed native/token delivery or callback. No new external calls, destinations, permissions or fee arithmetic. Existing divide-before-multiply disposition remains unchanged. All severe finding signatures must still match the existing review."
+  },
+  "randomnessBindingReview": {
+    "qualifiedCompilerArtifact": 15879303246,
+    "archiveSHA256": "16ac3440eaa97f698ac8ac1410a2efbc5f53090a16f334302d1c81bdb296db42",
+    "review": "Read-only validator moved into existing immutable actions module. Escrow still supplies its own address, configured profile, roster-bound purpose, deadline and expected status. No custody mutation or new state-changing callback in validator. Existing severe finding fingerprints and severity requirements remain unchanged; new or missing findings still fail closed."
   }
 }

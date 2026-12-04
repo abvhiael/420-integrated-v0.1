@@ -14,6 +14,9 @@ var (
 	cacheEnabled    = flag.Bool("cache", false, "enable 420Cache reconciliation service")
 	cacheListen     = flag.String("cache.listen", "127.0.0.1:8421", "420Cache HTTP listen address")
 	cacheAuthToken  = flag.String("cache.auth-token", "", "bearer token required for authenticated/non-loopback 420Cache serving")
+	cacheTLSCert = flag.String("cache.tls-cert", "", "TLS certificate for cache service")
+	cacheTLSKey = flag.String("cache.tls-key", "", "TLS key for cache service")
+	cacheOriginToken = flag.String("cache.origin-token", "", "upstream cache bearer credential")
 	cacheOriginURL  = flag.String("cache.origin", "", "optional upstream 420Cache/420Gateway origin URL")
 	cacheMaxBytes   = flag.Uint64("cache.max-bytes", 1<<30, "maximum local cache bytes")
 	cacheMaxEntries = flag.Uint("cache.max-entries", 4096, "maximum local cache entries")
@@ -40,9 +43,12 @@ func newNodeCacheService(datadir, rpcURL string, contracts storage.RPCStorageCon
 	runtime, err := storage.NewCacheRuntimeService(reconciler)
 	if err != nil { return nil, err }
 	var origin storage.CacheOrigin
-	if *cacheOriginURL != "" { origin = storage.HTTPCacheOrigin{BaseURL:*cacheOriginURL} }
+	if *cacheOriginURL != "" {
+		if err := storage.ValidateResourceHTTPOrigin(*cacheOriginURL, *cacheOriginToken); err != nil { return nil, err }
+		origin = storage.HTTPCacheOrigin{BaseURL:*cacheOriginURL, Token:*cacheOriginToken}
+	}
 	handler := storage.CacheHTTPHandler{Runtime:persistent, Reconciler:reconciler, Origin:origin, TTL:*cacheTTL, AuthToken:*cacheAuthToken}
-	transport, err := storage.NewCacheHTTPService(*cacheListen, handler, *cacheAuthToken)
+	transport, err := storage.NewCacheHTTPServiceWithTLS(*cacheListen, handler, *cacheAuthToken, *cacheTLSCert, *cacheTLSKey)
 	if err != nil { return nil, err }
 	return serviceGroup{services:[]serviceRunner{runtime, transport}}, nil
 }

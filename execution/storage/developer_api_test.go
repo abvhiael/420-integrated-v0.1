@@ -121,7 +121,7 @@ func TestGatewayDeveloperAPIPrivateAccessRemainsDefaultDeny(t *testing.T) {
 func TestGatewayDeveloperAPIPrivateAccessUsesExistingAuthorizer(t *testing.T) {
 	payload := []byte("private-authorized")
 	api := GatewayDeveloperAPI{Router: GatewayRouter{
-		Cache:      []GatewaySource{developerGatewaySourceStub{payload: payload}},
+		PrivateStore:      []GatewaySource{developerGatewaySourceStub{payload: payload}},
 		Authorizer: developerGatewayAuthorizerStub{},
 	}}
 	result, err := api.Retrieve(context.Background(), DeveloperRetrieveRequest{

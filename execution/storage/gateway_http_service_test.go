@@ -59,7 +59,7 @@ func TestGatewayHTTPHandlerPrivateAccess(t *testing.T) {
 			authorized = access.Subject == "subject-a" && access.SessionID == "session-a" && access.Capability == GatewayAccessRead
 			return nil
 		}),
-		Store: []GatewaySource{gatewaySourceFunc(func(context.Context, GatewayRequest) ([]byte, error) { return payload, nil })},
+		PrivateStore: []GatewaySource{gatewaySourceFunc(func(context.Context, GatewayRequest) ([]byte, error) { return payload, nil })},
 	}
 	h := GatewayHTTPHandler{Router: router}
 	service, err := NewGatewayHTTPService("127.0.0.1:0", h)

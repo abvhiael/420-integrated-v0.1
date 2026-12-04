@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"sort"
@@ -97,6 +98,8 @@ type GatewayRouter struct {
 	Store      []GatewaySource
 	Discovery  GatewayDiscovery
 	Authorizer GatewayAccessAuthorizer
+	// PrivateStore is a dedicated, non-public custody path. Private requests never enter shared cache or discovery.
+	PrivateStore []GatewaySource
 }
 
 type gatewayRouteSource struct {
@@ -113,6 +116,19 @@ func (g GatewayRouter) Route(ctx context.Context, req GatewayRequest) (GatewayRe
 		return GatewayResult{}, err
 	}
 	if ctx.Err() != nil {
+		return GatewayResult{}, ErrGatewayRoute
+	}
+	if req.Access.Mode == GatewayAccessPrivate {
+		for i, source := range g.PrivateStore {
+			if ctx.Err() != nil { return GatewayResult{}, ctx.Err() }
+			if source == nil { continue }
+			payload, err := source.FetchGatewayObject(ctx, req)
+			if err == nil && ctx.Err() == nil && verifyCachePayload(req.CacheKey, payload) == nil {
+				// Recheck revocation/expiry after potentially slow upstream retrieval.
+				if err := g.authorize(ctx, req); err != nil { return GatewayResult{}, err }
+				return GatewayResult{Payload:payload,Tier:"store",Source:i},nil
+			}
+		}
 		return GatewayResult{}, ErrGatewayRoute
 	}
 	attempts := make([]GatewayAttempt, 0, len(g.Cache)+len(g.Store))
@@ -209,6 +225,9 @@ func (g GatewayRouter) authorize(ctx context.Context, req GatewayRequest) error 
 		mode = GatewayAccessPublic
 	}
 	if mode == GatewayAccessPublic {
+		if g.Authorizer != nil {
+			if _, ok := g.Authorizer.(GatewayPublicAccessGuard); !ok { return ErrGatewayUnauthorized }
+		}
 		if guard, ok := g.Authorizer.(GatewayPublicAccessGuard); ok {
 			if err := guard.AuthorizeGatewayPublicRead(ctx, req); err != nil {
 				return fmt.Errorf("%w: public object policy denied", ErrGatewayUnauthorized)
@@ -274,6 +293,7 @@ type HTTPGatewayCacheSource struct {
 }
 
 func (s HTTPGatewayCacheSource) FetchGatewayObject(ctx context.Context, req GatewayRequest) ([]byte, error) {
+	if req.Access.Mode == GatewayAccessPrivate { return nil, ErrGatewayUnauthorized }
 	base := strings.TrimRight(strings.TrimSpace(s.BaseURL), "/")
 	if base == "" {
 		return nil, ErrGatewayRoute
@@ -309,9 +329,10 @@ func gatewayHTTPGet(ctx context.Context, client *http.Client, endpoint, token st
 
 func gatewayHTTPGetWithRetry(ctx context.Context, client *http.Client, endpoint, token string, size uint64, policy GatewayRetryPolicy) ([]byte, error) {
 	policy = policy.normalized()
-	if client == nil {
-		client = http.DefaultClient
-	}
+	if err := ValidateResourceHTTPOrigin(strings.SplitN(endpoint, "?", 2)[0], token); err != nil { return nil, err }
+	if size == 0 || size >= math.MaxInt64 { return nil, ErrGatewayRoute }
+	client, err := resourceVerifiedClient(client)
+	if err != nil { return nil, err }
 	var lastErr error
 	for attempt := uint32(1); attempt <= policy.MaxAttempts; attempt++ {
 		if err := ctx.Err(); err != nil {

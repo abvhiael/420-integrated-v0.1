@@ -129,7 +129,7 @@ func TestArbitrationEvidenceStorageExistingDeveloperGatewayDenyWithoutIssuer(t *
 	policy,_,_,_,_:=arbitrationAccessFixture420()
 	policy.Sessions=nil // unavailable confidential auth issuer => fail closed
 	router:=GatewayRouter{
-		Cache:[]GatewaySource{developerGatewaySourceStub{payload:payload}},
+		PrivateStore:[]GatewaySource{developerGatewaySourceStub{payload:payload}},
 		Authorizer:policy,
 	}
 	handler:=NewDeveloperHTTPHandler(GatewayDeveloperAPI{Router:router})
@@ -153,7 +153,7 @@ func TestArbitrationEvidenceStoragePublicHeaderDowngradeDenied(t *testing.T) {
 	object:=developerObjectRef(payload)
 	policy,_,_,_,_:=arbitrationAccessFixture420()
 	handler:=NewDeveloperHTTPHandler(GatewayDeveloperAPI{Router:GatewayRouter{
-		Cache:[]GatewaySource{developerGatewaySourceStub{payload:payload}},
+		PrivateStore:[]GatewaySource{developerGatewaySourceStub{payload:payload}},
 		Authorizer:policy,
 	}})
 	for _,mode:=range []string{"",string(DeveloperAccessPublic)}{

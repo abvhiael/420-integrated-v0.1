@@ -83,7 +83,7 @@ func TestGatewayPrivateAccessAuthorizedRoutesNormally(t *testing.T) {
 			authorized = true
 			return nil
 		}),
-		Store: []GatewaySource{gatewaySourceFunc(func(context.Context, GatewayRequest) ([]byte, error) { return payload, nil })},
+		PrivateStore: []GatewaySource{gatewaySourceFunc(func(context.Context, GatewayRequest) ([]byte, error) { return payload, nil })},
 	}
 	res, err := g.Route(context.Background(), req)
 	if err != nil { t.Fatal(err) }

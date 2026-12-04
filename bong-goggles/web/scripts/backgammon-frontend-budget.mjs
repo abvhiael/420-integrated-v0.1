@@ -21,10 +21,12 @@ export const backgammonLifecycleLimit=5*1024;
 // BG-8.3: dedicated history module and bounded runtime integration.
 export const backgammonHistoryCaps=Object.freeze({'core/backgammon-history.js':6*1024,'core/backgammon-runtime.js':1*1024});
 export const backgammonHistoryLimit=7*1024;
-export const backgammonFrontendCaps=Object.freeze(Object.fromEntries(Object.entries({...backgammonHistoricalCaps,'core/backgammon-history.js':0}).map(([name,cap])=>[name,cap+(backgammonLifecycleCaps[name]??0)+(backgammonHistoryCaps[name]??0)])));
-export const backgammonFrontendLimit=backgammonHistoricalLimit+backgammonLifecycleLimit+backgammonHistoryLimit;
+export const backgammonStatisticsCaps=Object.freeze({'core/backgammon-statistics.js':5*1024,'core/backgammon-runtime.js':1*1024});
+export const backgammonStatisticsLimit=6*1024;
+export const backgammonFrontendCaps=Object.freeze(Object.fromEntries(Object.entries({...backgammonHistoricalCaps,'core/backgammon-history.js':0,'core/backgammon-statistics.js':0}).map(([name,cap])=>[name,cap+(backgammonLifecycleCaps[name]??0)+(backgammonHistoryCaps[name]??0)+(backgammonStatisticsCaps[name]??0)])));
+export const backgammonFrontendLimit=backgammonHistoricalLimit+backgammonLifecycleLimit+backgammonHistoryLimit+backgammonStatisticsLimit;
 export function measureBackgammonFrontend(files,normalize){
- let bytes=0,lifecycleBytes=0,historyBytes=0;
+ let bytes=0,lifecycleBytes=0,historyBytes=0,statisticsBytes=0;
  const paths=new Set(Object.keys(backgammonFrontendCaps));
  for(const [name,cap] of Object.entries(backgammonFrontendCaps)){
   const matches=files.filter(f=>normalize(f.path)===name);
@@ -32,10 +34,13 @@ export function measureBackgammonFrontend(files,normalize){
   bytes+=matches[0].size;
   const growth=Math.max(0,matches[0].size-(backgammonHistoricalCaps[name]??0));
   lifecycleBytes+=Math.min(growth,backgammonLifecycleCaps[name]??0);
-  historyBytes+=Math.max(0,growth-(backgammonLifecycleCaps[name]??0));
+  const remainder=Math.max(0,growth-(backgammonLifecycleCaps[name]??0));
+  historyBytes+=Math.min(remainder,backgammonHistoryCaps[name]??0);
+  statisticsBytes+=Math.max(0,remainder-(backgammonHistoryCaps[name]??0));
  }
  if(lifecycleBytes>backgammonLifecycleLimit)throw Error('BG-8.1 lifecycle allocation exceeded: '+lifecycleBytes);
  if(historyBytes>backgammonHistoryLimit)throw Error('BG-8.3 history allocation exceeded: '+historyBytes);
+ if(statisticsBytes>backgammonStatisticsLimit)throw Error('BG-8.4 statistics allocation exceeded: '+statisticsBytes);
  if(bytes>backgammonFrontendLimit)throw Error('Backgammon frontend aggregate budget exceeded: '+bytes);
  return {bytes,paths};
 }

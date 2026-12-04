@@ -34,6 +34,10 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   history,e:=h.Sessions.History(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
+ if path=="/v1/classic-sessions/history-backgammon"&&r.Method=="GET"{
+  stats,e:=h.Sessions.BackgammonPersonalStatistics(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"statistics":stats,"onChain":false,"wager":false,"rewards":false});return
+ }
  if path=="/v1/classic-sessions/history-checkers"&&r.Method=="GET"{
   if _,e:=h.Sessions.rule("checkers","","");e!=nil{deny(w,404);return}
   history,e:=h.Sessions.CheckersPersonalHistory(ctx,viewer);if e!=nil{classicRoomError(w,e);return}

@@ -24,8 +24,9 @@ func TestBG90ResourceAndPersistence(t *testing.T){
  type match struct{id,level string;actions,bots int;botTime time.Duration}
  matches:=make([]match,4)
  for i,level:=range []string{"human","easy","medium","hard"}{
-  room:=bg73Room(t,h,a,"match-3","private")
-  if level=="human"{room=bg73Room(t,h,a,"match-3","public");code,r:=bc05Change(t,h,b,room.ID,room.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)};room=r
+  visibility:="private";if level=="human"{visibility="public"}
+  room:=bg73Room(t,h,a,"match-3",visibility)
+  if level=="human"{code,r:=bc05Change(t,h,b,room.ID,room.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)};room=r
   }else{code,r:=bc05Change(t,h,a,room.ID,room.Revision,1,"bot",map[string]any{"difficulty":level});if code!=200{t.Fatal("bot",code)};room=r}
   s:=bc06Start(t,h,a,room.ID);matches[i]=match{id:s.ID,level:level}
  }

@@ -43,6 +43,20 @@ interface IRandomnessRouter420 {
         uint64 deadline
     ) external returns (bytes32 requestId);
 
+    event PersistentRandomnessRequested(bytes32 indexed requestId);
+    error PersistentRequestCannotVoid();
+
+    function requestPersistentRandomness(
+        bytes32 profileId,
+        bytes32 domain,
+        bytes32 purpose,
+        uint64 deadline
+    ) external returns (bytes32 requestId);
+
+    function persistentRequest(
+        bytes32 requestId
+    ) external view returns (bool);
+
     function fulfillRandomness(
         bytes32 requestId,
         bytes32 providerRandomness,

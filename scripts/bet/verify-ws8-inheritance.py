@@ -86,11 +86,11 @@ verify_run(40054572031, SOURCE, {
     120754573959: "cryptographic-attacks", 120754573705: "replay-and-economics",
     120757802960: "consolidated-gate",
 })
-REPLACEMENT = "c27c4bdae9c1cf764d4e2e904e30c411003a87fc"
-RUN = 45319608400
+REPLACEMENT = "df0b31c6dcc2fbd30ae0d1919d46207d0cbbaa44"
+RUN = 47379268190
 verify_run(RUN, REPLACEMENT, {
-    138195632367: "cryptographic-attacks", 138195632744: "replay-and-economics",
-    138201145341: "consolidated-gate",
+    145203406761: "cryptographic-attacks", 145203406697: "replay-and-economics",
+    145214672552: "consolidated-gate",
 })
 subprocess.run(["git", "fetch", "--no-tags", "origin", REPLACEMENT], check=True)
 # Preserve the historical proof input trees, compiler configuration, exact
@@ -148,12 +148,12 @@ print(json.dumps({
 }, sort_keys=True))
 artifacts = {a["id"]: a for a in get(f"actions/runs/{RUN}/artifacts?per_page=100")["artifacts"]}
 expected = {
-    14886608650: ("ws7-crypto-exact-sha",
-        "7886f3635d5c3246881d5ef69d3027b6b7ffc19e4573056e9706f78cd22c86f3",
+    15862617802: ("ws7-crypto-exact-sha",
+        "27e350d990d9d0f413b32ef2c057abd2cff5edda1f1cbbea3557c7fd650f70a5",
         ["clients/420bet-poker/zkshuffle/" + p for p in (
             "partial_decryption_circuit.go", "card_unmask_circuit.go", "ws4_joint_revelation_test.go")]),
-    14888261191: ("ws7-native-exact-sha",
-        "06c5021cab34b9ce90285606e03588f73daf46ef6b666a78cfe6912d1cc643ad",
+    15862394659: ("ws7-native-exact-sha",
+        "bf3511c1adb2f225024c769bf7b3977a0da17d9236f8065620648826f44b306c",
         ["contracts/src/bet/" + p + ".sol" for p in (
             "PokerNLHEBetting420", "PokerNativeOutcome420", "PokerLiveCardReveals420",
             "PokerSeatLedger420", "PokerCanonicalSettlement420")]),

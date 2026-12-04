@@ -21,3 +21,15 @@ test('history labels expose committed outcomes without reconstructing gameplay',
  assert.match(describeBackgammonHistory({game:2,seat:1,kind:'game-result',result:{kind:'gammon',points:8}}),/gammon.*8/);
  assert.match(describeBackgammonHistory({game:2,seat:1,kind:'resigned',winner:0}),/Resigned/);
 });
+
+test('shared authenticated API client admits history cursor but rejects malformed queries',async()=>{
+ const {createAccountSocialClient}=await import('../core/account-social.js');
+ const calls=[];
+ const client=createAccountSocialClient({enabled:true,fetchImpl:async(url,options)=>{calls.push([url,options]);return new Response(JSON.stringify(response().data),{status:200,headers:{'content-type':'application/json'}});}});
+ const path='/v1/classic-sessions/'+id+'/backgammon-history';
+ assert.ok(validateBackgammonHistory(await client.request(path+'?after=0'),id,0));
+ assert.equal(calls[0][0],'/social-api'+path+'?after=0');
+ assert.equal(calls[0][1].credentials,'same-origin');
+ for(const query of ['?after=-1','?after=01','?after=0&after=1','?after=0&other=1','?after=1000000000000000000'])await assert.rejects(client.request(path+query),/Invalid account-social route/);
+ assert.equal(calls.length,1);
+});

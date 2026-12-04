@@ -156,16 +156,34 @@ function targetFromManifest(manifest, key, file, contract) {
   return { ...artifact(file, contract), address: getAddress(address) };
 }
 
+const CANONICAL_REGISTRY = getAddress('0x0000000000000000000000000000000000000428');
+const PROTOCOL_REGISTRY = getAddress('0x0000000000000000000000000000000000000434');
+const view = (name, outputs, inputs = []) => ({type:'function',name,stateMutability:'view',inputs,outputs});
+const addr = {name:'',type:'address'};
+async function resolveCanonicalAuthority() {
+  await requireCode(CANONICAL_REGISTRY, 'frozen canonical randomness registry');
+  await requireCode(PROTOCOL_REGISTRY, 'frozen ProtocolRegistry');
+  const [published, version] = await read({address:PROTOCOL_REGISTRY,abi:[view('resolveActive',[addr,{name:'',type:'uint32'}],[{name:'serviceId',type:'bytes32'}])]},'resolveActive',[id('420/service/randomness/v1')]);
+  const bound = await read({address:CANONICAL_REGISTRY,abi:[view('randomnessRouter',[addr])]},'randomnessRouter');
+  if (version !== 1 || getAddress(published) !== getAddress(bound) || bound === zeroAddress) throw new Error('canonical service and registry binding mismatch');
+  await requireCode(bound, 'canonical randomness router');
+  const reciprocal = await read({address:bound,abi:[view('randomnessRegistry',[addr])]},'randomnessRegistry');
+  if (getAddress(reciprocal) !== CANONICAL_REGISTRY) throw new Error('canonical router reciprocal binding mismatch');
+  return getAddress(bound);
+}
 async function deployStage() {
   const capabilityRegistry = getAddress(requiredEnv('DICE_CAPABILITY_REGISTRY'));
   const asset = getAddress(requiredEnv('DICE_STAKE_ASSET'));
   const randomnessProvider = getAddress(requiredEnv('DICE_RANDOMNESS_PROVIDER'));
+  const canonicalRandomnessProfileId = requiredEnv('DICE_CANONICAL_RANDOMNESS_PROFILE_ID');
+  if (!/^0x[0-9a-fA-F]{64}$/.test(canonicalRandomnessProfileId) || /^0x0{64}$/i.test(canonicalRandomnessProfileId)) throw new Error('invalid canonical randomness profile');
   if (asset === zeroAddress) throw new Error('shared deployment requires a real ERC-20 stake asset');
   if (capabilityRegistry === zeroAddress) throw new Error('DICE_CAPABILITY_REGISTRY cannot be zero');
   if (randomnessProvider === zeroAddress) throw new Error('DICE_RANDOMNESS_PROVIDER cannot be zero');
 
   const chainId = await publicClient.getChainId();
   if (chainId !== configuredChainId) throw new Error(`RPC chain id ${chainId} does not match DICE_CHAIN_ID ${configuredChainId}`);
+  const canonicalRandomnessRouter = await resolveCanonicalAuthority();
   await requireCode(capabilityRegistry, 'capability registry');
   await requireCode(asset, 'stake asset');
   if (accessCredentialVerifier !== zeroAddress) await requireCode(accessCredentialVerifier, 'access credential verifier');
@@ -192,6 +210,7 @@ async function deployStage() {
   const diceView = await deploy('DiceV1View420', 'DiceV1View420', [registry.address, randomness.address, dice.address]);
 
   const scopes = {
+    global: await read(auth, 'scopeGlobal'),
     vault: await read(auth, 'scopeForVault', [VAULT]),
     randomness: await read(auth, 'scopeForProfile', [RANDOMNESS]),
     risk: await read(auth, 'scopeForProfile', [RISK]),
@@ -223,7 +242,8 @@ async function deployStage() {
     grant(account.address, ACTION.GAME_REGISTER, scopes.game, 0n, 'register Dice game'),
     grant(account.address, ACTION.GAME_ACTIVATE, scopes.game, 0n, 'activate Dice game'),
     grant(account.address, ACTION.RISK_CONFIGURE, scopes.risk, 0n, 'configure bounded risk profile'),
-    grant(account.address, ACTION.RANDOMNESS_CONFIGURE, scopes.randomness, 0n, 'configure randomness provider'),
+    grant(account.address, ACTION.RANDOMNESS_CONFIGURE, scopes.randomness, 0n, 'configure randomness provider and canonical profile'),
+    grant(account.address, ACTION.RANDOMNESS_CONFIGURE, scopes.global, 0n, 'bind canonical randomness authority'),
     grant(account.address, ACTION.LP_DEPOSIT, scopes.vault, seedLiquidity, 'seed bankroll liquidity'),
     grant(wagerRouter.address, ACTION.ACCESS_RECORD, scopes.access, riskTerms.maxStakePerWager, 'consume access and responsible-gaming limits'),
     grant(wagerRouter.address, ACTION.VAULT_ESCROW_STAKE, scopes.vault, riskTerms.maxStakePerWager, 'escrow accepted player stakes'),
@@ -267,6 +287,8 @@ async function deployStage() {
       riskManager: risk.address,
       wagerRegistry: registry.address,
       randomnessRouter: randomness.address,
+      canonicalRandomnessRegistry: CANONICAL_REGISTRY,
+      canonicalRandomnessRouter,
       settlementEngine: settlement.address,
       randomnessProvider,
       accessCredentialVerifier,
@@ -276,6 +298,7 @@ async function deployStage() {
       moduleId: MODULE,
       moduleVersionId: MODULE_V1,
       randomnessProfileId: RANDOMNESS,
+      canonicalRandomnessProfileId,
       riskProfileId: RISK,
       settlementProfileId: SETTLEMENT,
       accessProfileId: ACCESS,
@@ -337,6 +360,10 @@ async function promoteStage() {
     throw new Error('shared Capability Registry prerequisites are incomplete');
   }
 
+  const canonical = await resolveCanonicalAuthority();
+  if (getAddress(manifest.deployment.canonicalRandomnessRegistry) !== CANONICAL_REGISTRY || getAddress(manifest.deployment.canonicalRandomnessRouter) !== canonical) throw new Error('staged canonical authority changed');
+  const canonicalProfile = manifest.parameters.canonicalRandomnessProfileId;
+  if (!/^0x[0-9a-fA-F]{64}$/.test(canonicalProfile || '') || /^0x0{64}$/i.test(canonicalProfile)) throw new Error('missing canonical profile');
   const modules = targetFromManifest(manifest, 'modules', 'BetModuleRegistry420', 'BetModuleRegistry420');
   const profiles = targetFromManifest(manifest, 'profiles', 'BetProfileRegistry420', 'BetProfileRegistry420');
   const access = targetFromManifest(manifest, 'accessPolicy', 'BetAccessPolicy420', 'BetAccessPolicy420');
@@ -377,7 +404,6 @@ async function promoteStage() {
     randomnessProfileId: RANDOMNESS, riskProfileId: RISK, settlementProfileId: SETTLEMENT, accessPolicyId: ACCESS,
     manifestHash: id('game-manifest'), productClass: 1, gameMode: 1, registeredAt: 0n, status: 0, exists: false,
   }]);
-  await write(games, 'activate', [GAME_V1]);
   await write(risk, 'configureProfile', [{
     profileId: RISK,
     maxStakePerWager: BigInt(manifest.parameters.maxStakePerWager),
@@ -399,6 +425,11 @@ async function promoteStage() {
     manifestHash: id('randomness-manifest'),
     exists: false,
   }]);
+
+  await write(randomness, 'bindCanonicalAuthority', [CANONICAL_REGISTRY, canonical]);
+  await write(randomness, 'bindCanonicalProfile', [RANDOMNESS, canonicalProfile]);
+  if (getAddress(await read(randomness, 'canonicalRegistry')) !== CANONICAL_REGISTRY || getAddress(await read(randomness, 'canonicalRouter')) !== canonical || (await read(randomness, 'canonicalProfile', [RANDOMNESS])).toLowerCase() !== canonicalProfile.toLowerCase()) throw new Error('canonical authority binding verification failed');
+  await write(games, 'activate', [GAME_V1]);
 
   const balance = await publicClient.readContract({ address: token.address, abi: token.abi, functionName: 'balanceOf', args: [account.address] });
   const seed = BigInt(manifest.parameters.seedLiquidity);

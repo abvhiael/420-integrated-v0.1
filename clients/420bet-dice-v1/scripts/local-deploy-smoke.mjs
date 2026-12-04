@@ -62,7 +62,16 @@ function run(command, args, options = {}) {
 }
 
 function artifact(file, contract, directory = outDir) {
-  const value = JSON.parse(fs.readFileSync(path.join(directory, `${file}.sol`, `${contract}.json`), 'utf8'));
+  const folder = path.join(directory, `${file}.sol`);
+  const candidates = fs.readdirSync(folder).filter(n=>n.endsWith('.json')&&(n===contract+'.json'||n.startsWith(contract+'.')));
+  const target = directory === canonicalOut ? 'src/randomness/RandomnessRouter420.sol' : 'src/bet/RandomnessRouter420.sol';
+  const matches = candidates.map(n=>JSON.parse(fs.readFileSync(path.join(folder,n),'utf8'))).filter(a=>{
+    if(contract!=='RandomnessRouter420')return true;
+    const metadata = typeof a.metadata==='string'?JSON.parse(a.metadata):a.metadata??JSON.parse(a.rawMetadata??'{}');
+    return Object.keys(metadata.settings?.compilationTarget??{}).some(p=>p.endsWith(target));
+  });
+  if(matches.length!==1)throw Error('ambiguous or missing artifact '+contract+' '+target);
+  const value=matches[0];
   const object = value.bytecode?.object;
   if (!object) throw new Error(`missing bytecode for ${contract}`);
   return { abi: value.abi, bytecode: object.startsWith('0x') ? object : `0x${object}` };
@@ -243,6 +252,10 @@ try {
   await write(canonicalProfiles,'setProfile',[RANDOMNESS,RANDOMNESS,'0x'+'00'.repeat(32),100,604800,2,0,id('fixture-profile'),true]);
   await write(canonicalRegistry,'bindRouter',[canonical.address]);
   await allow(deployer.address,ACTION.RANDOMNESS_CONFIGURE,await read(auth,'scopeGlobal'));
+  if(getAddress(await read(canonicalRegistry,'randomnessRouter'))!==canonical.address||getAddress(await read(canonical,'randomnessRegistry'))!==canonicalRegistry.address)throw Error('canonical reciprocal deployment mismatch');
+  if(getAddress(await read(randomness,'authorization'))!==auth.address)throw Error('betting artifact identity mismatch');
+  if(!await read(auth,'isAuthorized',[deployer.address,ACTION.RANDOMNESS_CONFIGURE,await read(auth,'scopeGlobal'),0n]))throw Error('global randomness capability missing');
+  await publicClient.simulateContract({address:randomness.address,abi:randomness.abi,functionName:'bindCanonicalAuthority',args:[canonicalRegistry.address,canonical.address],account:deployer.address});
   await write(randomness,'bindCanonicalAuthority',[canonicalRegistry.address,canonical.address]);
   await write(randomness,'bindCanonicalProfile',[RANDOMNESS,RANDOMNESS]);
   if(getAddress(await read(randomness,'canonicalRouter'))!==canonical.address||getAddress(await read(randomness,'canonicalRegistry'))!==canonicalRegistry.address||await read(randomness,'canonicalProfile',[RANDOMNESS])!==RANDOMNESS) throw new Error('canonical randomness binding failed');

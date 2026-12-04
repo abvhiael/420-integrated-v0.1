@@ -1,0 +1,32 @@
+name: RANDOM-AUDIT-5.2 canonical authority
+on:
+  pull_request:
+    paths:
+      - 'contracts/src/bet/**'
+      - 'contracts/src/randomness/**'
+      - 'contracts/src/interfaces/IRandomnessRouter420.sol'
+      - 'contracts/test/BetRandomness420.t.sol'
+      - '.github/workflows/random-audit-5-2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Canonical wagering authority
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetRandomness420.t.sol' --output /tmp/authority
+      - name: Retain qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: random-audit-5-2-authority
+          path: /tmp/authority
+          if-no-files-found: error

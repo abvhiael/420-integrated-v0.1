@@ -1,0 +1,66 @@
+[
+  {
+    "id": 145188361913,
+    "path": "qualification/bg-10.1/logs/job-145188361913.log",
+    "bytes": 261605,
+    "sha256": "f2c81416d25bfa0faf5b5c71118325011b8e1058769fdc2416e406164bea1208",
+    "blob": "05facf940f8a3dd14a371a1ae9c8171022bdf0f3",
+    "sourceEqual": true
+  },
+  {
+    "id": 145189448092,
+    "path": "qualification/bg-10.1/logs/job-145189448092.log",
+    "bytes": 349038,
+    "sha256": "125ffda135d4ef15813ad87b128bf304447a27453e45c381cfa3a5b1a35629c8",
+    "blob": "c663d029ebb5422018b723cbe47a3fe8c62a2e75",
+    "sourceEqual": true
+  },
+  {
+    "id": 145189648767,
+    "path": "qualification/bg-10.1/logs/job-145189648767.log",
+    "bytes": 271687,
+    "sha256": "e74c47ee5b18804f89b3a8982bd6cab00725f009751e8893d9418391de4d679c",
+    "blob": "af889f035eb4d18e22e4b29f9fe8331210b4afac",
+    "sourceEqual": true
+  },
+  {
+    "id": 145189915017,
+    "path": "qualification/bg-10.1/logs/job-145189915017.log",
+    "bytes": 299778,
+    "sha256": "33a708ac8093f15f9dae4cd1a584f5cddd08366848f80a3b56e1d7d9d4895f05",
+    "blob": "8429496f933fc4f0eb5ef73d5ec74abafee52c99",
+    "sourceEqual": true
+  },
+  {
+    "id": 145190280351,
+    "path": "qualification/bg-10.1/logs/job-145190280351.log",
+    "bytes": 323370,
+    "sha256": "04e5bc95b22c06ef88b246844da08c44c6527459c754319a1c6fa9b71299c975",
+    "blob": "1f379a9b1ff04266e7b80de7d0544fa7301e0a39",
+    "sourceEqual": true
+  },
+  {
+    "id": 145199496639,
+    "path": "qualification/bg-10.1/logs/job-145199496639.log",
+    "bytes": 14233,
+    "sha256": "28c7765b7fcd5ea12faffe01da741fcbd23e1eedcdb0f9ea86ad4e5499bcd8a9",
+    "blob": "7343bc253512deba9ee892f767173d4c8e9c73d7",
+    "sourceEqual": true
+  },
+  {
+    "id": 145180560429,
+    "path": "qualification/bg-10.1/logs/job-145180560429.log",
+    "bytes": 247554,
+    "sha256": "5be3dbc54b9caaddb534dc29a83dcf940ce547c5e01a1506fbf893d6d96273ce",
+    "blob": "9811f8a0794367f61370608b1b46648fc54e1110",
+    "sourceEqual": true
+  },
+  {
+    "id": 145190869072,
+    "path": "qualification/bg-10.1/logs/job-145190869072.log",
+    "bytes": 184969,
+    "sha256": "f87518e97070f59ed1e02dcedfb1eaa001ddfe8685b10236422005eb357b75c9",
+    "blob": "fea7020c6ed5d1e633db1d50db8b2fe1e816b7df",
+    "sourceEqual": true
+  }
+]

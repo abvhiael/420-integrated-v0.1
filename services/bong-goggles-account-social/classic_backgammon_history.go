@@ -23,29 +23,18 @@ type BackgammonHistoryEntry struct {
 }
 
 func bgMoveHistory(a *RulesAdapter,initial json.RawMessage,trace []RuleTrace)([]BackgammonHistoryEntry,error){
- rolls,e:=backgammonRollHistory(a,initial,trace);if e!=nil{return nil,e}
- out:=make([]BackgammonHistoryEntry,0,len(trace)+len(rolls))
- cursor:=0
- appendRolls:=func(seq int64){
-  for cursor<len(rolls)&&rolls[cursor].Sequence==seq{
-   r:=rolls[cursor];kind:="roll";if r.Opening{kind="opening-roll"};if r.Tie{kind="opening-tie"}
-   dice:=r.Dice;out=append(out,BackgammonHistoryEntry{Sequence:seq,Game:r.Game,Kind:kind,Seat:r.Seat,Dice:&dice});cursor++
-  }
- }
- appendRolls(1)
- state:=initial
- for i,t:=range trace{
-  prior,e:=a.decode(state);if e!=nil{return nil,e};pd,e:=bgDiceDecode(prior);if e!=nil{return nil,e}
-  next,e:=a.replayFromVerified(state,int64(i)+1,[]RuleTrace{t});if e!=nil{return nil,e}
-  nf,e:=a.decode(next);if e!=nil{return nil,e};nd,e:=bgDiceDecode(nf);if e!=nil{return nil,e}
+ out:=make([]BackgammonHistoryEntry,0,len(trace))
+ // Collect non-dice events during the same verified traversal used for rolls.
+ rolls,e:=bgRollHistoryWalk(a,initial,trace,func(i int,t RuleTrace,state,next json.RawMessage)error{
+  prior,e:=a.decode(state);if e!=nil{return e};pd,e:=bgDiceDecode(prior);if e!=nil{return e}
+  nf,e:=a.decode(next);if e!=nil{return e};nd,e:=bgDiceDecode(nf);if e!=nil{return e}
   var action backgammonDiceAction
-  if !strictRuleJSON(t.Action,&action){return nil,ErrInvalid}
+  if !strictRuleJSON(t.Action,&action){return ErrInvalid}
   item:=BackgammonHistoryEntry{Sequence:t.Sequence,Game:pd.Game,Kind:action.Type,Seat:t.Seat}
   switch action.Type{
   case "roll","next-game":
-   appendRolls(t.Sequence)
   case "move":
-   if action.Move==nil{return nil,ErrInvalid}
+   if action.Move==nil{return ErrInvalid}
    item.Move=action.Move;item.Hit=nd.Position.Bar[1-t.Seat]>pd.Position.Bar[1-t.Seat]
    item.BarEntry=action.Move.From==BackgammonBar;item.BearingOff=action.Move.To==BackgammonOff
    out=append(out,item)
@@ -55,17 +44,27 @@ func bgMoveHistory(a *RulesAdapter,initial json.RawMessage,trace []RuleTrace)([]
    item.Cube=nd.Cube.Value;out=append(out,item)
   case "pass":
    out=append(out,item)
-  default:return nil,ErrInvalid
+  default:return ErrInvalid
   }
   if len(nd.Results)>len(pd.Results){
-   if len(nd.Results)!=len(pd.Results)+1{return nil,ErrInvalid}
+   if len(nd.Results)!=len(pd.Results)+1{return ErrInvalid}
    result:=nd.Results[len(pd.Results)]
    out=append(out,BackgammonHistoryEntry{Sequence:t.Sequence,Game:pd.Game,Kind:"game-result",Seat:result.Winner,Result:&result})
   }
-  state=next
+  return nil
+ })
+ if e!=nil{return nil,e}
+ // Merge ordered streams, preserving opening ties and placing rolls before
+ // other entries at the same authoritative sequence.
+ merged:=make([]BackgammonHistoryEntry,0,len(out)+len(rolls))
+ cursor:=0
+ for _,r:=range rolls{
+  for cursor<len(out)&&out[cursor].Sequence<r.Sequence{merged=append(merged,out[cursor]);cursor++}
+  kind:="roll";if r.Opening{kind="opening-roll"};if r.Tie{kind="opening-tie"}
+  dice:=r.Dice;merged=append(merged,BackgammonHistoryEntry{Sequence:r.Sequence,Game:r.Game,Kind:kind,Seat:r.Seat,Dice:&dice})
  }
- if cursor!=len(rolls){return nil,ErrInvalid}
- return out,nil
+ merged=append(merged,out[cursor:]...)
+ return merged,nil
 }
 
 // BackgammonMoveHistory uses an authorized repeatable-read snapshot and

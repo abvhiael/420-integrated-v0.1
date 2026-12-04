@@ -50,3 +50,8 @@ export const CLASSIC_ROADMAP=Object.freeze(ROADMAP_IDS.map((id,index)=>
  Object.freeze({...BY_ID.get(id),milestone:'BC-'+(index+1),
  collection:index<17?'main':'canadian',href:'/games/'+id})));
 export function classicGameById(id){return typeof id==='string'?BY_ID.get(id==='russian-cribbage'?'labyrinth-cribbage':id)??null:null;}
+
+// Editorial registry status remains locked by default; only validated runtime availability promotes it.
+export function effectiveClassicGame(game,backgammonEnabled=false){
+ return game.id==='backgammon'&&backgammonEnabled===true?Object.freeze({...game,status:'playable',description:'Two-player Backgammon; authenticated human and computer opponents, single games and point matches.'}):game;
+}

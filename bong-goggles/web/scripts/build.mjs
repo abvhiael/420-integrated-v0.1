@@ -17,7 +17,7 @@ import sharp from 'sharp';
 import {chessArt,chessArtPrefix,chessArtBudget} from './chess-art.mjs';
 import {LABYRINTH_HOLE_CENTERS} from '../core/labyrinth-hole-survey.js';
 import {verifyChaosCardCatalog} from './verify-chaos-card-catalog.mjs';
-import {validateRuntimeConfig} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG,CLASSIC_COMMUNICATIONS_BUILD_FLAG,withAccountSocialBuildFlags,resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -56,7 +56,19 @@ runtimeConfig.features.checkersProduction=false;
 const ckOn=process.env.BG_CHECKERS_ACTIVATION==='restricted-acceptance';
 if(ckOn&&!runtimeConfig.features.classicCommunications)throw Error('Checkers requires authenticated rooms and communications');
 runtimeConfig.features.checkersRestricted=ckOn;
-const bgOn=process.env.BG_BACKGAMMON_ACTIVATION==='restricted-acceptance';
+const bgMode=process.env.BG_BACKGAMMON_ACTIVATION??((process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'&&runtimeConfig.features.classicCommunications&&process.env.BG_BACKGAMMON_RELEASE_AUTHORIZATION===BACKGAMMON_RELEASE_EVIDENCE)?'production':'disabled');
+if(!['disabled','restricted-acceptance','production'].includes(bgMode))throw Error('Invalid BG_BACKGAMMON_ACTIVATION');
+const bgProduction=bgMode==='production';
+if(bgProduction){
+ if(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main')throw Error('Backgammon production cannot activate a preview');
+ runtimeConfig.environment='production';
+ runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+ // The production service origin is explicit, never inferred from testnet.
+}
+if(bgProduction&&(runtimeConfig.environment!=='production'||!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||process.env.BG_BACKGAMMON_RELEASE_AUTHORIZATION!==BACKGAMMON_RELEASE_EVIDENCE))throw Error('Backgammon production requires authorized release evidence and authenticated dependencies');
+runtimeConfig.features.backgammonProduction=bgProduction;
+if(bgProduction)runtimeConfig.backgammonReleaseAuthorization=BACKGAMMON_RELEASE_EVIDENCE;
+const bgOn=bgMode==='restricted-acceptance';
 if(bgOn&&(!runtimeConfig.features.classicCommunications||runtimeConfig.environment==='production'))throw Error('Backgammon restricted acceptance requires non-production authenticated rooms and communications');
 runtimeConfig.features.backgammonRestricted=bgOn;
 validateRuntimeConfig(runtimeConfig);

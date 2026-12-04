@@ -1,3 +1,4 @@
+export const BACKGAMMON_RELEASE_EVIDENCE='bg11:064d215949b886f631d2162db5179ce817eee71a:6022dd0387daf5257df72024374d8335726e7ef9d03ec5e90841a88f93c1fed7';
 const ENVIRONMENTS=new Set(['testnet','staging','production']);
 
 function requiredString(value,field){
@@ -23,6 +24,7 @@ export function validateRuntimeConfig(input){
 
   const allowLocalhost=environment!=='production';
   const roomsOn=input.features?.accountSocial===true&&input.features?.accountGames===true&&input.features?.classicRooms===true;
+  const bgProduction=environment==='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonProduction===true&&input.backgammonReleaseAuthorization===BACKGAMMON_RELEASE_EVIDENCE&&input.socialApiUrl!=null;
   const features=Object.freeze({...input.features,
     accountSocial:input.features?.accountSocial===true,
     accountMessaging:input.features?.accountSocial===true&&input.features?.accountMessaging===true,
@@ -30,9 +32,9 @@ export function validateRuntimeConfig(input){
     classicRooms:roomsOn,
     classicCommunications:roomsOn&&input.features?.classicCommunications===true,
     wordSaladRestricted:roomsOn&&input.features?.classicCommunications===true&&(environment!=='production'&&input.features?.wordSaladRestricted===true||input.features?.wordSaladProduction===true),
-    // BG-7: authenticated acceptance only; public release remains fail-closed.
-    backgammonProduction:false,
-    backgammonRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonRestricted===true&&input.socialApiUrl!=null,
+    // BG-11: production requires explicit evidence-bound release authorization.
+    backgammonProduction:bgProduction,
+    backgammonRestricted:bgProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonRestricted===true&&input.socialApiUrl!=null,
     checkersProduction:false,
     checkersRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.checkersRestricted===true,
     chessRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.chessRestricted===true,

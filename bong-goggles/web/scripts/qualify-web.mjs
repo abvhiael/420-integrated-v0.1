@@ -1,5 +1,5 @@
 import {verifyBackgammonArt,paths as backgammonPaths} from './backgammon-art-publish.mjs';
-import {measureBackgammonFrontend,backgammonFrontendLimit} from './backgammon-frontend-budget.mjs';
+import {measureBackgammonFrontend,backgammonFrontendLimit,measureBackgammonReleaseGrowth,backgammonReleaseLimit} from './backgammon-frontend-budget.mjs';
 import {wallpaperPath as labyrinthWallpaperPath,verifyWallpaper} from './labyrinth-wallpaper.mjs';
 import {verifyCheckersArt,paths as checkersPaths} from './checkers-art.mjs';
 import {dictionaryFiles} from './word-salad-dictionaries.mjs';
@@ -88,6 +88,9 @@ const checkersModule=files.find(f=>normalize(f.path)==='core/checkers-art.js');
 if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwork module missing or oversized');
 // CK-4.2 only charges explicitly named player/session modules and changes
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
+const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+const bg11ReleaseBytes=measureBackgammonReleaseGrowth(files,normalize);
+console.log('BG-11 scoped release growth:',bg11ReleaseBytes,'/',backgammonReleaseLimit);
 const ck61Baselines={"core/checkers-ui.js":2638,"core/checkers-runtime.js":5454,"core/games-ui.js":11499,"core/routes.js":4026,"core/classic-room-bindings.js":2895,"core/classic-rooms.js":22072,"core/app-shell.js":14351,"app.js":36392,"core/runtime-config.js":4198};
 let ck61Bytes=0;
 for(const [name,baseline] of Object.entries(ck61Baselines)){const f=files.find(x=>normalize(x.path)===name);if(!f||Math.abs(f.size-baseline)>4096)throw Error('CK-6.1 integration budget '+name);ck61Bytes+=Math.max(0,f.size-baseline);f.size=baseline;}
@@ -636,8 +639,8 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
-for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&originalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&originalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
+const total=bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');
 const practiceStyles=await readFile(resolve(root,'ccc-practice.css'),'utf8');

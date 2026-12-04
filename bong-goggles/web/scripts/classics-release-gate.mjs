@@ -81,7 +81,7 @@ export async function auditRelease({manifest,fetchImpl=fetch,token=process.env.G
  const summary=assertCatalogueAndEvidence({manifest});
  for(const item of CLASSIC_ROADMAP){
   if(item.status==='playable'||Object.hasOwn(manifest.games,item.id)){
-   if(!manifest.games[item.id]||item.status!=='playable')
+   if(!manifest.games[item.id]||(item.status!=='playable'&&!(item.id==='backgammon'&&item.status==='registry'&&manifest.games[item.id].evidenceVersion===2)))
     reject('release evidence and enabled catalogue must agree: '+item.id);
    await verifyReleaseEvidence(item.id,manifest.games[item.id],{fetchImpl,token});
   }

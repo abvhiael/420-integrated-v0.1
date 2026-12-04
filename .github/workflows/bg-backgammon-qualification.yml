@@ -91,8 +91,9 @@ jobs:
           set -o pipefail
           go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
           go build -o /tmp/bg7-qualified-social ./cmd/bong-goggles-social
-          go test -v -race -count=1 ./cmd/bong-goggles-social -run '^TestBackgammonActivationFailsClosed$' | tee qualification/integration-activation.log
+          go test -v -race -count=1 ./cmd/bong-goggles-social -run '^TestBackgammon(ActivationFailsClosed|ProductionAuthorization)$' | tee qualification/integration-activation.log
           grep -F -- '--- PASS: TestBackgammonActivationFailsClosed (' qualification/integration-activation.log
+          grep -F -- '--- PASS: TestBackgammonProductionAuthorization (' qualification/integration-activation.log
       - uses: actions/setup-node@v4
         if: steps.reuse.outputs.reused != 'true'
         with:
@@ -120,10 +121,15 @@ jobs:
         run: |
           set -o pipefail
           npm install --no-package-lock --no-audit --no-fund
-          node --test test/backgammon-foundation.test.js test/backgammon-frontend-budget.test.js test/backgammon-activation.test.js | tee ../../qualification/integration-frontend.log
+          node --test test/backgammon-foundation.test.js test/backgammon-frontend-budget.test.js test/backgammon-activation.test.js test/account-social-build-config.test.js test/classics-release-qualification.test.js | tee ../../qualification/integration-frontend.log
           npm run check
           npm run build
           node scripts/qualify-web.mjs | tee ../../qualification/integration-budget.log
+          export BG_ACCOUNT_SOCIAL_ACTIVATION=true BG_CLASSIC_ROOMS_ACTIVATION=true BG_CLASSIC_COMMUNICATIONS_ACTIVATION=true BG_BACKGAMMON_ACTIVATION=production
+          export BG_BACKGAMMON_RELEASE_AUTHORIZATION=bg11:064d215949b886f631d2162db5179ce817eee71a:6022dd0387daf5257df72024374d8335726e7ef9d03ec5e90841a88f93c1fed7 BG_SOCIAL_API_URL=https://bonggoggles-social.onrender.com
+          npm run build
+          node scripts/verify-account-social-output.mjs enabled | tee ../../qualification/production-build-verification.log
+          node scripts/qualify-web.mjs | tee ../../qualification/production-budget.log
       - name: Record executed or reused qualification
         env:
           REUSED: ${{ steps.reuse.outputs.reused }}

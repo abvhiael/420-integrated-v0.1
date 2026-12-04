@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {withAccountSocialBuildFlags,resolveClassicBuildFlags,ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG} from '../scripts/account-social-build-config.mjs';
-import {validateRuntimeConfig} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 
 const example=JSON.parse(await readFile(new URL('../runtime-config.example.json',import.meta.url),'utf8'));
 const accountFlags=['accountSocial','accountMessaging','accountGames','accountXP'];
@@ -129,4 +129,21 @@ test('Word Salad production build verifies independent activation, rollback and 
  const config={...base,environment:'production',features:{...base.features,wordSaladRestricted:true,wordSaladProduction:false}};
  assert.equal(validateRuntimeConfig(config).features.wordSaladRestricted,false);
  assert.equal(validateRuntimeConfig({...config,features:{...config.features,wordSaladProduction:true,classicCommunications:false}}).features.wordSaladRestricted,false);
+});
+
+test('BG-11 build verifier rejects unauthorized production, preview and unrelated mutations',()=>{
+ const env={CF_PAGES:'1',CF_PAGES_BRANCH:'main',BG_ACCOUNT_SOCIAL_ACTIVATION:'true',
+ BG_BACKGAMMON_ACTIVATION:'production',BG_BACKGAMMON_RELEASE_AUTHORIZATION:BACKGAMMON_RELEASE_EVIDENCE,
+ BG_SOCIAL_API_URL:'https://bg11-fixture.example.org'};
+ const base=withAccountSocialBuildFlags(example,'true','true','true');
+ const out={...base,environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,
+ backgammonReleaseAuthorization:BACKGAMMON_RELEASE_EVIDENCE,
+ features:{...base.features,chessRestricted:true,wordSaladProduction:true,backgammonProduction:true}};
+ verifyAccountSocialOutput(example,out,'enabled',env);
+ for(const bad of [{BG_BACKGAMMON_RELEASE_AUTHORIZATION:'invalid'},{CF_PAGES_BRANCH:'preview'},{BG_SOCIAL_API_URL:''},{BG_CLASSIC_COMMUNICATIONS_ACTIVATION:'false'}]){
+  assert.throws(()=>verifyAccountSocialOutput(example,out,'enabled',{...env,...bad}),/Unauthorized Backgammon/);
+ }
+ assert.throws(()=>verifyAccountSocialOutput(example,{...out,features:{...out.features,backgammonProduction:false}},'enabled',env),/modified another/);
+ const rollback={...base,features:{...base.features,chessRestricted:true,wordSaladProduction:true}};
+ verifyAccountSocialOutput(example,rollback,'enabled',{...env,BG_BACKGAMMON_ACTIVATION:'disabled'});
 });

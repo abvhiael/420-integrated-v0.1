@@ -96,6 +96,12 @@ func (s *Store) ReadyClassicRooms(ctx context.Context)error{
  EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='bg_account_social' AND table_name='classic_rooms' AND column_name='format' AND data_type='text' AND is_nullable='NO')
  AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_rooms') AND conname='classic_rooms_word_salad_format_check' AND convalidated)
  AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_sessions') AND conname='classic_sessions_active_state_check' AND convalidated)
+ AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_rooms') AND conname='classic_rooms_word_salad_format_check' AND convalidated
+ AND position('game_id = ''backgammon''::text' in pg_get_constraintdef(oid))>0
+ AND position('seat_count = 2' in pg_get_constraintdef(oid))>0
+ AND position('ARRAY[''single''::text, ''match-1''::text, ''match-3''::text, ''match-5''::text, ''match-7''::text, ''match-9''::text, ''match-11''::text, ''match-15''::text]' in pg_get_constraintdef(oid))>0)
+ AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_sessions') AND conname='classic_sessions_active_state_check' AND convalidated
+ AND position('ARRAY[''chess''::text, ''scrabble''::text, ''checkers''::text]' in pg_get_constraintdef(oid))>0)
  AND NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid=to_regclass('bg_account_social.classic_sessions') AND conname='classic_sessions_check')
  AND COALESCE(has_any_column_privilege(current_user,'bg_account_social.members','UPDATE'),false)
  AND (COALESCE(has_table_privilege(current_user,to_regclass('bg_account_social.classic_rooms'),'SELECT'),false)

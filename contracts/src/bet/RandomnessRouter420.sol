@@ -135,9 +135,9 @@ contract RandomnessRouter420 is I420System {
         _requests[wagerId] = RandomnessRequest(wagerId, profile.profileId, wager.gameVersionId, wager.paramsHash, contextHash, requestedAt, fallbackAt, bytes32(0), bytes32(0), bytes32(0), Source.NONE, false);
         if (address(canonicalRouter) == address(0) || canonicalRegistry.randomnessRouter() != address(canonicalRouter) || canonicalProfile[profile.profileId] == bytes32(0)) revert CanonicalAuthorityRequired();
         bytes32 purpose = keccak256(abi.encode(ROOT_DOMAIN, block.chainid, address(this), wagerId, wager.gameVersionId, wager.paramsHash, contextHash, profile.profileId));
-        bytes32 id = canonicalRouter.requestRandomness(canonicalProfile[profile.profileId], RandomnessIds420.DOMAIN_BET, purpose, wager.deadline);
+        bytes32 id = canonicalRouter.requestPersistentRandomness(canonicalProfile[profile.profileId], RandomnessIds420.DOMAIN_BET, purpose, wager.deadline);
         IRandomnessRouter420.Request memory bound = canonicalRouter.request(id);
-        if (id == bytes32(0) || bound.requester != address(this) || bound.domain != RandomnessIds420.DOMAIN_BET || bound.purpose != purpose || bound.profileId != canonicalProfile[profile.profileId] || bound.deadline != wager.deadline || bound.securityTier < RandomnessIds420.SECURITY_HIGH || bound.status != IRandomnessRouter420.Status.REQUESTED || canonicalRouter.persistentRequest(id)) revert CanonicalAuthorityRequired();
+        if (id == bytes32(0) || bound.requester != address(this) || bound.domain != RandomnessIds420.DOMAIN_BET || bound.purpose != purpose || bound.profileId != canonicalProfile[profile.profileId] || bound.deadline != wager.deadline || bound.securityTier < RandomnessIds420.SECURITY_HIGH || bound.status != IRandomnessRouter420.Status.REQUESTED || !canonicalRouter.persistentRequest(id)) revert CanonicalAuthorityRequired();
         // Wagers must not switch entropy sources after the initial commitment.
         if (bound.fallbackPolicy != RandomnessIds420.FALLBACK_VOID || bound.fallbackRoute != bytes32(0) || profile.fallbackProvider != address(0) || bound.primaryOperator != profile.primaryProvider) revert InvalidConfiguration();
         if (bound.primaryMethod != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF && bound.primaryMethod != RandomnessIds420.METHOD_EXTERNAL_VRF) revert InvalidConfiguration();
@@ -163,7 +163,7 @@ contract RandomnessRouter420 is I420System {
         IRandomnessRouter420.Request memory bound = canonicalRouter.request(id);
         if (bound.status != IRandomnessRouter420.Status.FULFILLED || bound.requester != address(this) || bound.domain != RandomnessIds420.DOMAIN_BET || bound.purpose != canonicalPurpose[wagerId] || bound.profileId != canonicalProfile[request.profileId] || source != Source.PRIMARY) revert CanonicalAuthorityRequired();
         RandomnessRegistry.Record memory record_ = canonicalRegistry.record(id);
-        if (!record_.fulfilled || record_.routeId != bound.primaryRoute || record_.randomness != entropy || record_.proofHash != proofHash || record_.fulfilledAt > bound.deadline) revert CanonicalAuthorityRequired();
+        if (!record_.fulfilled || record_.routeId != bound.primaryRoute || record_.randomness != entropy || record_.proofHash != proofHash) revert CanonicalAuthorityRequired();
         bytes32 entropyHash = keccak256(abi.encode(entropy));
         if (request.fulfilled) {
             if (request.source == source && request.proofHash == proofHash && request.entropyHash == entropyHash) return request.root;

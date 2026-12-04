@@ -48,8 +48,7 @@ jobs:
         working-directory: contracts
         run: forge build src/system/ValidatorRegistry.sol src/system/RewardController.sol src/IValidatorRegistry.sol src/IRewardController.sol
       - name: Run focused Stake replay and participant guard tests
-        working-directory: contracts
-        run: forge test --match-path 'test/StakeValidatorGenesis420.t.sol' -vvv
+        run: python3 scripts/qualify-pay-regression.py --profile default --match 'test/StakeValidatorGenesis420.t.sol' --output /tmp/stake-audit-3-level-1
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -84,8 +83,6 @@ jobs:
         with:
           version: stable
       - name: Run retained consensus gateway regression
-        working-directory: contracts
-        run: forge test --match-path 'test/ConsensusSystemCall420.t.sol' -vvv
+        run: python3 scripts/qualify-pay-regression.py --profile default --match 'test/ConsensusSystemCall420.t.sol' --output /tmp/stake-audit-3-consensus
       - name: Cross-check retained Stake system-call ABI vectors
-        working-directory: contracts
-        run: forge test --match-path 'test/StakeSystemCallABIVectors420.t.sol' -vvv
+        run: python3 scripts/qualify-pay-regression.py --profile default --match 'test/StakeSystemCallABIVectors420.t.sol' --output /tmp/stake-audit-3-abi

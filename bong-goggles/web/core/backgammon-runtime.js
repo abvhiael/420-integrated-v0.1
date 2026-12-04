@@ -1,3 +1,4 @@
+import {normalizeBackgammonStatistics,renderBackgammonStatistics} from './backgammon-statistics.js';
 import {mountBackgammonHistory} from './backgammon-history.js';
 import {mountRoomChat} from './classic-room-chat.js';
 import {BackgammonController,normalizeBackgammonSession} from './backgammon-session.js';
@@ -48,12 +49,15 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   const actor=await c.principal(),r=await c.client.request('/v1/classic-sessions');
   if(!current())return;
   if(r.status!==200||r.data?.onChain!==false||r.data?.wager!==false||r.data?.rewards!==false||!Array.isArray(r.data.sessions)||r.data.sessions.length>50)throw Error('Unverified sessions');
+  const statistics=normalizeBackgammonStatistics(await c.client.request('/v1/classic-sessions/history-backgammon'));
   if(await c.principal()!==actor)throw Error('Identity changed');
   if(!current())return;
   const list=r.data.sessions.filter(s=>s.gameId==='backgammon'&&isSubjectID(s.id)&&isSubjectID(s.roomId)&&s.status==='active');
   const heading=doc.createElement('h2');heading.textContent='Backgammon My Games';root.replaceChildren(heading);
   if(!list.length){const p=doc.createElement('p');p.textContent='No active Backgammon matches.';root.append(p);}
   for(const s of list){const a=doc.createElement('a');a.href='/games/backgammon/play?session='+s.id;a.textContent='Resume Backgammon · '+s.id.slice(0,8);const p=doc.createElement('p');p.append(a);root.append(p);}
+  if(statistics)renderBackgammonStatistics(root,statistics);
+  else{const p=doc.createElement('p');p.textContent='Verified Backgammon statistics unavailable. Refresh to retry.';root.append(p);}
  }catch(e){if(current())root.textContent=e.status===401?'Sign in with 420ID to recover Backgammon matches.':'Backgammon sessions unavailable. Refresh to retry.';}
  }
  async function refresh(){if(win.location.pathname==='/account/games'){await history();return;}win.clearTimeout(timer);if(disposed||!enabled||!isSubjectID(id()))return;await c.refresh(id());if(!disposed&&isSubjectID(id()))timer=win.setTimeout(refresh,2000);}

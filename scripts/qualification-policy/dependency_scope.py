@@ -12,7 +12,7 @@ SERVICE = "services/bong-goggles-account-social/"
 # Only positive, narrow ownership rules may exclude a suite. Unknown inputs
 # (including shared build, package, route, transport and security files) run all.
 def owner(path):
-    if path.startswith(("evidence/backgammon/", "docs/evidence/backgammon/")):
+    if path.startswith(("evidence/backgammon/", "docs/evidence/backgammon/")) or re.match(r"^qualification/bg-[0-9]+(?:\.[0-9]+)*/", path):
         return "backgammon-evidence"
     if path == ".github/workflows/bg-backgammon-qualification.yml" or path.startswith("scripts/qualification-policy/backgammon_"):
         return "backgammon-policy"
@@ -72,6 +72,9 @@ def classify(paths):
     owners = set()
     for path in paths:
         group = owner(path)
+        if group == "backgammon-evidence":
+            owners.add(group)
+            continue
         if group == "shared-or-unknown" or (group != "backgammon-integration" and not group.endswith("-art") and SENSITIVE.search(path.split("/")[-1])):
             return set(SCOPES), "shared/security/unknown: " + path
         owners.add(group)

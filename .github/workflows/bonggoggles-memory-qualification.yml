@@ -57,9 +57,10 @@ jobs:
       - name: BG-9 sustained persistent gameplay under actual Render limits
         run: |
           set -o pipefail
-          docker run --name bg90-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestBG90ResourceAndPersistence$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee bg90-memory.log
+          docker run --name bg90-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestBG90(ResourceAndPersistence|AbandonedRoomCapacity)$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee bg90-memory.log
           docker inspect bg90-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
           grep -F -- '--- PASS: TestBG90ResourceAndPersistence (' bg90-memory.log
+          grep -F -- '--- PASS: TestBG90AbandonedRoomCapacity (' bg90-memory.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

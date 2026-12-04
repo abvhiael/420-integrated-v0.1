@@ -65,7 +65,12 @@ randomness_tests = {
     "contracts/test/BetBlackjackVerticalSlice420.t.sol",
     "contracts/test/BetReferenceSlotVerticalSlice420.t.sol",
 }
-paths = [p for p in paths if p not in fresh | financial | randomness_authority]
+# Fantasy draft request binding is independently qualified, never inherited from Poker.
+fantasy_binding = {
+    "contracts/src/bet/fantasy/FantasySeasonActions420.sol",
+    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol",
+}
+paths = [p for p in paths if p not in fresh | financial | randomness_authority | fantasy_binding]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -133,11 +138,32 @@ changed = set(subprocess.check_output([
     "contracts/remappings.txt", "contracts/lib", "clients/420bet-poker",
     ".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",
 ], text=True).splitlines())
-unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests
+unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
+# Verify the successful funded Fantasy owner, not just an exclusion.
+if changed & fantasy_binding:
+    fantasy_run = get("actions/runs/47412478205")
+    assert fantasy_run["conclusion"] == "success"
+    assert fantasy_run["path"] == ".github/workflows/420bet-fantasy-approved-level2.yml"
+    fantasy_jobs = {j["id"]: j for j in get("actions/runs/47412478205/jobs?per_page=100")["jobs"]}
+    assert fantasy_jobs[145319385458]["name"] == "funded-local"
+    assert fantasy_jobs[145319385458]["conclusion"] == "success"
+    fantasy_artifacts = {a["id"]: a for a in get("actions/runs/47412478205/artifacts?per_page=100")["artifacts"]}
+    artifact = fantasy_artifacts[15883023776]
+    assert artifact["digest"] == "sha256:ac0974f52a56fbd281710b08efbff6ec63117bf6fd25be1a96e5837676753e7a"
+    assert artifact["workflow_run"]["id"] == 47412478205
+    # Pin the source hashes independently verified from qualification.json.
+    fantasy_hashes = {
+        "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "e6ee0531071dacc194b3d6784489181ad9a81be5eeb8e60cea4d83e40a14d8fd",
+        "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "1055fa7d0c8bd227d717399f59071c270932b79ffd9ef84e45fe31a1c89f5f8a",
+    }
+    for path, digest in fantasy_hashes.items():
+        assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "freshFantasyBindingOwners": sorted(changed & fantasy_binding),
+    "fantasyBindingHistoricalApprovalInherited": False,
     "freshFinancialOwners": sorted(changed & financial),
     "freshRandomnessAuthorityOwners": sorted(changed & randomness_authority),
     "freshRandomnessAuthorityTests": sorted(changed & randomness_tests),

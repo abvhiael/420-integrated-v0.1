@@ -57,7 +57,8 @@ const EXPECTED: Readonly<Record<RandomnessEventContract420, readonly string[]>> 
     'RandomnessRequestCreated(bytes32,address,bytes32,uint32,bytes32,bytes32,bytes32,bytes32,uint64,uint64,uint8,uint8)',
     'RandomnessFallbackActivated(bytes32,bytes32)',
     'RandomnessRequestVoided(bytes32)',
-    'RandomnessResolved(bytes32,bytes32,bytes32,bytes32)'
+    'RandomnessResolved(bytes32,bytes32,bytes32,bytes32)',
+    'PersistentRandomnessRequested(bytes32)'
   ]
 };
 

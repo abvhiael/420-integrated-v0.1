@@ -375,7 +375,10 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
   if _,ok:=a.module.(backgammonDiceRules);!ok{return nil,ErrInvalid}
   if !deadline.IsZero(){
    _,duration,_:=botLimits(difficulty)
-   deadline=time.Now().Add(duration)
+   // A fractional-CPU container can be descheduled for a complete
+   // 100ms quota period. Preserve the deterministic compute budget and
+   // allow one quota period of scheduling latency, not additional search.
+   deadline=time.Now().Add(duration+100*time.Millisecond)
    if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
   }
  }

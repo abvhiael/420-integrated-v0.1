@@ -59,6 +59,11 @@ runtimeConfig.features.checkersRestricted=ckOn;
 const bgMode=process.env.BG_BACKGAMMON_ACTIVATION||'disabled';
 if(!['disabled','restricted-acceptance','production'].includes(bgMode))throw Error('Invalid BG_BACKGAMMON_ACTIVATION');
 const bgProduction=bgMode==='production';
+if(bgProduction){
+ if(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main')throw Error('Backgammon production cannot activate a preview');
+ runtimeConfig.environment='production';
+ runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+}
 if(bgProduction&&(runtimeConfig.environment!=='production'||!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||process.env.BG_BACKGAMMON_RELEASE_AUTHORIZATION!==BACKGAMMON_RELEASE_EVIDENCE))throw Error('Backgammon production requires authorized release evidence and authenticated dependencies');
 runtimeConfig.features.backgammonProduction=bgProduction;
 if(bgProduction)runtimeConfig.backgammonReleaseAuthorization=BACKGAMMON_RELEASE_EVIDENCE;

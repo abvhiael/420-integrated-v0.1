@@ -1,0 +1,152 @@
+﻿2026-12-04T16:39:25.1122347Z Current runner version: '2.338.2'
+2026-12-04T16:39:25.1142300Z ##[group]Runner Image Provisioner
+2026-12-04T16:39:25.1143082Z Hosted Compute Agent
+2026-12-04T16:39:25.1143572Z Version: 20261111.635
+2026-12-04T16:39:25.1144073Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T16:39:25.1144743Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T16:39:25.1145294Z Worker ID: {04591e3b-1d4b-4ba9-ae36-ae59ab1ae769}
+2026-12-04T16:39:25.1146117Z Region: centralus
+2026-12-04T16:39:25.1146677Z Cloud: Azure
+2026-12-04T16:39:25.1147141Z ##[endgroup]
+2026-12-04T16:39:25.1148623Z ##[group]Operating System
+2026-12-04T16:39:25.1149141Z Ubuntu
+2026-12-04T16:39:25.1149621Z 26.04.1
+2026-12-04T16:39:25.1150057Z LTS
+2026-12-04T16:39:25.1150484Z ##[endgroup]
+2026-12-04T16:39:25.1151000Z ##[group]Runner Image
+2026-12-04T16:39:25.1151487Z Image: ubuntu-26.04
+2026-12-04T16:39:25.1151936Z Version: 20261129.15.1
+2026-12-04T16:39:25.1153015Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T16:39:25.1154290Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T16:39:25.1155059Z ##[endgroup]
+2026-12-04T16:39:25.1156264Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T16:39:25.1157748Z Actions: read
+2026-12-04T16:39:25.1158357Z Contents: read
+2026-12-04T16:39:25.1158826Z Metadata: read
+2026-12-04T16:39:25.1159276Z ##[endgroup]
+2026-12-04T16:39:25.1160999Z Secret source: Actions
+2026-12-04T16:39:25.1161747Z Cache mode: write
+2026-12-04T16:39:25.1162441Z Prepare workflow directory
+2026-12-04T16:39:25.1426521Z Prepare all required actions
+2026-12-04T16:39:25.1480511Z Getting action download info
+2026-12-04T16:39:25.4069429Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-04T16:39:25.7942720Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T16:39:25.9980874Z Complete job name: qualification-summary
+2026-12-04T16:39:26.0636325Z ##[group]Run actions/download-artifact@v4
+2026-12-04T16:39:26.0637092Z with:
+2026-12-04T16:39:26.0637472Z   pattern: backgammon-*-qualification
+2026-12-04T16:39:26.0637935Z   path: qualification
+2026-12-04T16:39:26.0638334Z   merge-multiple: false
+2026-12-04T16:39:26.0638757Z   repository: abvhiael/420-integrated-v0.1
+2026-12-04T16:39:26.0639226Z   run-id: 47372988278
+2026-12-04T16:39:26.0639712Z ##[endgroup]
+2026-12-04T16:39:26.3389501Z (node:2161) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T16:39:26.3390554Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T16:39:26.5659976Z Found 6 artifact(s)
+2026-12-04T16:39:26.5662081Z Filtering artifacts by pattern 'backgammon-*-qualification'
+2026-12-04T16:39:26.5677347Z Preparing to download the following artifacts:
+2026-12-04T16:39:26.5679148Z - backgammon-art-qualification (ID: 15862228992, Size: 14159638, Expected Digest: sha256:e62517ebcdaa001552f7b3457097da1a82a2cec744397388a513be67f618cd31)
+2026-12-04T16:39:26.5684550Z - backgammon-ai-qualification (ID: 15861788024, Size: 2923758, Expected Digest: sha256:7c8fb531ee498061d64986915644e02de6c72004d17f4a3aebb75b73bd3bf56a)
+2026-12-04T16:39:26.5687298Z - backgammon-rules-qualification (ID: 15861688834, Size: 2923770, Expected Digest: sha256:449f59cfd3ab192d4187a570cf29bc157d370059bdc9fc2d948cfd579007e46d)
+2026-12-04T16:39:26.5689792Z - backgammon-integration-qualification (ID: 15861178741, Size: 7816756, Expected Digest: sha256:4912663c9f2600fb978782e350d639a983354cf343d09f51bff56d5d01d739e6)
+2026-12-04T16:39:26.5692442Z - backgammon-backend-qualification (ID: 15861067304, Size: 2923778, Expected Digest: sha256:7baf0cd9274a79abe152f6985aab769bf44ea58669c1a77d6573468b99390382)
+2026-12-04T16:39:26.5694650Z - backgammon-frontend-qualification (ID: 15860848624, Size: 15880770, Expected Digest: sha256:6ccb8816ce0bb046eafde257bddc2a1d990e46c91af59c51015b841739bc63ad)
+2026-12-04T16:39:26.7812456Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-f0889f3f-808e-5aea-9298-48385dc7ed89/artifacts/78a5d8e0804954cf65ddf62ee5b1f648bba19496e5ba2c5047187cc8b331d33e.zip
+2026-12-04T16:39:26.7817037Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-art-qualification
+2026-12-04T16:39:26.8300614Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-b0a0b049-73f9-53a8-82be-df839feb0ce1/artifacts/9708701f2b818de6f3e09661cd5b2a0701561a5cab7c712616a0a3c9b7f52ea0.zip
+2026-12-04T16:39:26.8306440Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-rules-qualification
+2026-12-04T16:39:26.8393706Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-b465b355-7869-5af6-9d1c-28cb55c2faea/artifacts/c2c80ededc1dfa6caf24020faac7dd3128bad9842a00ef2b1cac94d724d671cb.zip
+2026-12-04T16:39:26.8401360Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-backend-qualification
+2026-12-04T16:39:26.8495543Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-493d8305-5016-5f3c-9812-b74f475a76ee/artifacts/a8f3d642c20c526ca205bbc78f8ce59e71766a173f6c3a056422637347355eca.zip
+2026-12-04T16:39:26.8500985Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-integration-qualification
+2026-12-04T16:39:26.8636004Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-8ae73ab1-17cc-5fdc-9978-d6da84cad79a/artifacts/bd2091dd592095b8ca49abd752b16b7c872ffbbc1d886999a476040565096b2e.zip
+2026-12-04T16:39:26.8641712Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-ai-qualification
+2026-12-04T16:39:26.8752382Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/1926e731-1b11-8dc9-a08c-a917f5982a8f/workflow-job-run-f6192ea0-318b-5772-8f1e-20c70bba53e6/artifacts/0c9615e208b3cacf07d3e253cf335324c654076730ef806ac7bbb13efb69b129.zip
+2026-12-04T16:39:26.8758139Z Starting download of artifact to: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/qualification/backgammon-frontend-qualification
+2026-12-04T16:39:26.9552638Z (node:2161) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-04T16:39:27.3340518Z SHA256 digest of downloaded artifact is 7baf0cd9274a79abe152f6985aab769bf44ea58669c1a77d6573468b99390382
+2026-12-04T16:39:27.3341733Z Artifact download completed successfully.
+2026-12-04T16:39:27.3570432Z SHA256 digest of downloaded artifact is 449f59cfd3ab192d4187a570cf29bc157d370059bdc9fc2d948cfd579007e46d
+2026-12-04T16:39:27.3571995Z Artifact download completed successfully.
+2026-12-04T16:39:27.4779760Z SHA256 digest of downloaded artifact is 7c8fb531ee498061d64986915644e02de6c72004d17f4a3aebb75b73bd3bf56a
+2026-12-04T16:39:27.4780775Z Artifact download completed successfully.
+2026-12-04T16:39:27.5077139Z SHA256 digest of downloaded artifact is e62517ebcdaa001552f7b3457097da1a82a2cec744397388a513be67f618cd31
+2026-12-04T16:39:27.5077767Z Artifact download completed successfully.
+2026-12-04T16:39:27.5736686Z SHA256 digest of downloaded artifact is 6ccb8816ce0bb046eafde257bddc2a1d990e46c91af59c51015b841739bc63ad
+2026-12-04T16:39:27.5737573Z Artifact download completed successfully.
+2026-12-04T16:39:27.6431712Z SHA256 digest of downloaded artifact is 4912663c9f2600fb978782e350d639a983354cf343d09f51bff56d5d01d739e6
+2026-12-04T16:39:27.6433058Z Artifact download completed successfully.
+2026-12-04T16:39:27.6433556Z Total of 6 artifact(s) downloaded
+2026-12-04T16:39:27.6437779Z Download artifact has finished successfully
+2026-12-04T16:39:27.6709266Z ##[group]Run python3 - <<'PY'
+2026-12-04T16:39:27.6709701Z [36;1mpython3 - <<'PY'[0m
+2026-12-04T16:39:27.6710017Z [36;1mimport json, os[0m
+2026-12-04T16:39:27.6710359Z [36;1mfrom pathlib import Path[0m
+2026-12-04T16:39:27.6710658Z [36;1msummary = {}[0m
+2026-12-04T16:39:27.6710922Z [36;1mfailed = False[0m
+2026-12-04T16:39:27.6711288Z [36;1mfor lane in ('art','rules','ai','frontend','backend','integration'):[0m
+2026-12-04T16:39:27.6711694Z [36;1m    result = os.environ[lane.upper()][0m
+2026-12-04T16:39:27.6712046Z [36;1m    scope = os.environ['SCOPE_' + lane.upper()][0m
+2026-12-04T16:39:27.6712381Z [36;1m    if scope != 'success':[0m
+2026-12-04T16:39:27.6712683Z [36;1m        status = 'scope-failed'[0m
+2026-12-04T16:39:27.6713025Z [36;1m    elif result == 'skipped':[0m
+2026-12-04T16:39:27.6713382Z [36;1m        status = 'skipped-unaffected'[0m
+2026-12-04T16:39:27.6713710Z [36;1m    elif result == 'success':[0m
+2026-12-04T16:39:27.6714169Z [36;1m        receipt = Path(f'qualification/backgammon-{lane}-qualification/{lane}.status')[0m
+2026-12-04T16:39:27.6714716Z [36;1m        status = receipt.read_text().strip() if receipt.is_file() else 'missing-receipt'[0m
+2026-12-04T16:39:27.6715158Z [36;1m        if status not in ('executed','reused'):[0m
+2026-12-04T16:39:27.6715501Z [36;1m            status = 'invalid-receipt'[0m
+2026-12-04T16:39:27.6715807Z [36;1m    else:[0m
+2026-12-04T16:39:27.6716198Z [36;1m        status = result[0m
+2026-12-04T16:39:27.6716489Z [36;1m    summary[lane] = status[0m
+2026-12-04T16:39:27.6716860Z [36;1m    failed |= status not in ('executed','reused','skipped-unaffected')[0m
+2026-12-04T16:39:27.6717360Z [36;1mPath('qualification-summary.json').write_text(json.dumps(summary,indent=2)+'\n')[0m
+2026-12-04T16:39:27.6717856Z [36;1mwith open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:[0m
+2026-12-04T16:39:27.6718305Z [36;1m    out.write('## Backgammon qualification\n\n| Lane | Status |\n|---|---|\n')[0m
+2026-12-04T16:39:27.6718730Z [36;1m    for lane,status in summary.items():[0m
+2026-12-04T16:39:27.6719071Z [36;1m        out.write(f'| {lane} | {status} |\n')[0m
+2026-12-04T16:39:27.6719409Z [36;1mprint(json.dumps(summary))[0m
+2026-12-04T16:39:27.6719694Z [36;1mif failed:[0m
+2026-12-04T16:39:27.6720021Z [36;1m    raise SystemExit(1)[0m
+2026-12-04T16:39:27.6720296Z [36;1mPY[0m
+2026-12-04T16:39:27.6753922Z shell: /usr/bin/bash -e {0}
+2026-12-04T16:39:27.6754234Z env:
+2026-12-04T16:39:27.6754470Z   ART: success
+2026-12-04T16:39:27.6754717Z   RULES: success
+2026-12-04T16:39:27.6754959Z   AI: success
+2026-12-04T16:39:27.6755191Z   FRONTEND: success
+2026-12-04T16:39:27.6755436Z   BACKEND: success
+2026-12-04T16:39:27.6755683Z   INTEGRATION: success
+2026-12-04T16:39:27.6756177Z   SCOPE_ART: success
+2026-12-04T16:39:27.6756421Z   SCOPE_RULES: success
+2026-12-04T16:39:27.6756669Z   SCOPE_AI: success
+2026-12-04T16:39:27.6756913Z   SCOPE_FRONTEND: success
+2026-12-04T16:39:27.6757184Z   SCOPE_BACKEND: success
+2026-12-04T16:39:27.6757467Z   SCOPE_INTEGRATION: success
+2026-12-04T16:39:27.6757743Z ##[endgroup]
+2026-12-04T16:39:27.6991430Z {"art": "executed", "rules": "executed", "ai": "executed", "frontend": "executed", "backend": "executed", "integration": "executed"}
+2026-12-04T16:39:27.7167408Z ##[group]Run actions/upload-artifact@v4
+2026-12-04T16:39:27.7167766Z with:
+2026-12-04T16:39:27.7168050Z   name: backgammon-qualification-summary
+2026-12-04T16:39:27.7168395Z   path: qualification-summary.json
+2026-12-04T16:39:27.7168714Z   if-no-files-found: error
+2026-12-04T16:39:27.7169012Z   compression-level: 6
+2026-12-04T16:39:27.7169283Z   overwrite: false
+2026-12-04T16:39:27.7169561Z   include-hidden-files: false
+2026-12-04T16:39:27.7169863Z ##[endgroup]
+2026-12-04T16:39:27.8517761Z (node:2175) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T16:39:27.8518934Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T16:39:27.8553863Z With the provided path, there will be 1 file uploaded
+2026-12-04T16:39:27.8558225Z Artifact name is valid!
+2026-12-04T16:39:27.8558930Z Root directory input is valid!
+2026-12-04T16:39:28.1263828Z Beginning upload of artifact content to blob storage
+2026-12-04T16:39:28.1420653Z (node:2175) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T16:39:28.2936369Z Uploaded bytes 235
+2026-12-04T16:39:28.3382762Z Finished uploading artifact content to blob storage!
+2026-12-04T16:39:28.3383596Z SHA256 digest of uploaded artifact zip is e518ae5c8595bdddaeb392141e35e8079e379959a7b8044f5883c455324d853f
+2026-12-04T16:39:28.3384700Z Finalizing artifact upload
+2026-12-04T16:39:28.7196853Z Artifact backgammon-qualification-summary.zip successfully finalized. Artifact ID 15863390494
+2026-12-04T16:39:28.7197679Z Artifact backgammon-qualification-summary has been successfully uploaded! Final size is 235 bytes. Artifact ID is 15863390494
+2026-12-04T16:39:28.7198432Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47372988278/artifacts/15863390494
+2026-12-04T16:39:28.7351404Z Cleaning up orphan processes
+2026-12-04T16:39:28.7656748Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

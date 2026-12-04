@@ -29,7 +29,7 @@ export class BackgammonController{
  const path='/v1/classic-sessions/'+id,s=normalizeBackgammonSession(access(await this.client.request(path)),id);
  if(!s)throw Error('Invalid session');
  const old=this.state.session;if(old&&(s.sequence<old.sequence||s.seat!==old.seat||s.sequence===old.sequence&&JSON.stringify(s.view)!==JSON.stringify(old.view)))throw Error('Stale session');
- const ar=access(await this.client.request(path+'/backgammon-actions')),pr=access(await this.client.request(path+'/backgammon-players'));
+ const [ar,pr]=(await Promise.all([this.client.request(path+'/backgammon-actions'),this.client.request(path+'/backgammon-players')])).map(access);
  if(!safe(ar)||!safe(pr)||ar.data.sequence!==s.sequence||pr.data.sequence!==s.sequence)throw Error('Revision changed');
  const actions=validateBackgammonBoard(s.view,ar.data.actions,s.seat,s.sequence).legal;
  const players=pr.data.players;if(!Array.isArray(players)||players.length!==2||players.some((p,i)=>p.seat!==i||typeof p.name!=='string'||!p.name.trim()||!['human','bot'].includes(p.kind))||players[s.seat].kind!=='human')throw Error('Invalid roster');

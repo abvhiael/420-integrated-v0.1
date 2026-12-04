@@ -5,6 +5,9 @@ import "../interfaces/I420System.sol";
 import "../interfaces/IRandomnessRouter420.sol";
 import "../randomness/RandomnessRegistry.sol";
 import "../randomness/RandomnessIds420.sol";
+import {RandomnessRouter420 as CanonicalRouter420} from "../randomness/RandomnessRouter420.sol";
+import {RandomnessProfileRegistry420} from "../randomness/RandomnessProfileRegistry420.sol";
+import {RandomnessRouteRegistry420} from "../randomness/RandomnessRouteRegistry420.sol";
 import "./BetAuthorization420.sol";
 import "./BetEmergencyState420.sol";
 import "./BetIds420.sol";
@@ -14,7 +17,7 @@ import "./BetTypes420.sol";
 
 contract RandomnessRouter420 is I420System {
     bytes32 public constant RANDOMNESS_PROFILE_TYPE = keccak256("RANDOMNESS");
-    bytes32 public constant ROOT_DOMAIN = keccak256("420.BET.RANDOMNESS.ROOT.V1");
+    bytes32 public constant ROOT_DOMAIN = keccak256("420.BET.RANDOMNESS.ROOT.V2");
 
     enum Method { NONE, THRESHOLD_VRF, COMMIT_REVEAL, EXTERNAL_VRF }
     enum Source { NONE, PRIMARY, FALLBACK }
@@ -93,7 +96,7 @@ contract RandomnessRouter420 is I420System {
         if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_RANDOMNESS_CONFIGURE, authorization.scopeGlobal(), 0)) revert Unauthorized();
         if (address(canonicalRouter) != address(0) || registry_.code.length == 0 || router_.code.length == 0) revert InvalidConfiguration();
         RandomnessRegistry registry = RandomnessRegistry(registry_);
-        if (registry.randomnessRouter() != router_) revert CanonicalAuthorityRequired();
+        if (registry.randomnessRouter() != router_ || address(CanonicalRouter420(router_).randomnessRegistry()) != registry_) revert CanonicalAuthorityRequired();
         canonicalRegistry = registry;
         canonicalRouter = IRandomnessRouter420(router_);
         emit CanonicalAuthorityBound(router_, registry_);
@@ -101,8 +104,14 @@ contract RandomnessRouter420 is I420System {
 
     function bindCanonicalProfile(bytes32 bettingProfile, bytes32 randomnessProfile) external {
         if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_RANDOMNESS_CONFIGURE, authorization.scopeForProfile(bettingProfile), 0)) revert Unauthorized();
-        _getProfile(bettingProfile);
+        RandomnessProfile storage betting = _getProfile(bettingProfile);
+        if (address(canonicalRouter) == address(0) || canonicalRegistry.randomnessRouter() != address(canonicalRouter)) revert CanonicalAuthorityRequired();
         if (randomnessProfile == bytes32(0) || canonicalProfile[bettingProfile] != bytes32(0)) revert InvalidConfiguration();
+        CanonicalRouter420 authority = CanonicalRouter420(address(canonicalRouter));
+        RandomnessProfileRegistry420.Profile memory p = authority.profileRegistry().profile(randomnessProfile);
+        RandomnessRouteRegistry420.Route memory route = authority.routeRegistry().route(p.primaryRoute);
+        if (!p.active || p.revision == 0 || p.securityTier < RandomnessIds420.SECURITY_HIGH || p.fallbackPolicy != RandomnessIds420.FALLBACK_VOID || p.fallbackRoute != bytes32(0) || betting.fallbackProvider != address(0) || !route.active || route.revision == 0 || route.operator != betting.primaryProvider || route.verifier.code.length == 0) revert InvalidConfiguration();
+        if (route.methodId != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF && route.methodId != RandomnessIds420.METHOD_EXTERNAL_VRF) revert InvalidConfiguration();
         canonicalProfile[bettingProfile] = randomnessProfile;
         emit CanonicalProfileBound(bettingProfile, randomnessProfile);
     }
@@ -154,7 +163,6 @@ contract RandomnessRouter420 is I420System {
     function rootOf(bytes32 wagerId) external view returns (bytes32) { RandomnessRequest storage r = _requests[wagerId]; if (!r.fulfilled || canonicalRequest[wagerId] == bytes32(0)) revert NotFound(); return r.root; }
 
     function _fulfill(bytes32 wagerId, bytes32 entropy, bytes32 proofHash, Source source) private returns (bytes32 root) {
-        if (entropy == bytes32(0) || proofHash == bytes32(0)) revert InvalidEntropy();
         RandomnessRequest storage request = _requests[wagerId];
         if (request.wagerId == bytes32(0)) revert NotRequested();
 
@@ -164,21 +172,22 @@ contract RandomnessRouter420 is I420System {
         if (bound.status != IRandomnessRouter420.Status.FULFILLED || bound.requester != address(this) || bound.domain != RandomnessIds420.DOMAIN_BET || bound.purpose != canonicalPurpose[wagerId] || bound.profileId != canonicalProfile[request.profileId] || source != Source.PRIMARY) revert CanonicalAuthorityRequired();
         RandomnessRegistry.Record memory record_ = canonicalRegistry.record(id);
         if (!record_.fulfilled || record_.routeId != bound.primaryRoute || record_.randomness != entropy || record_.proofHash != proofHash) revert CanonicalAuthorityRequired();
+        RandomnessProfile storage profile = _getProfile(request.profileId);
+        if (msg.sender != _expectedProvider(profile, request.fallbackAt, source)) revert WrongProvider();
+        if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_RANDOMNESS_FULFILL, authorization.scopeForWager(wagerId), 0)) revert Unauthorized();
+
         bytes32 entropyHash = keccak256(abi.encode(entropy));
         if (request.fulfilled) {
             if (request.source == source && request.proofHash == proofHash && request.entropyHash == entropyHash) return request.root;
             revert AlreadyFulfilled();
         }
 
-        RandomnessProfile storage profile = _getProfile(request.profileId);
-        if (msg.sender != _expectedProvider(profile, request.fallbackAt, source)) revert WrongProvider();
-        if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_RANDOMNESS_FULFILL, authorization.scopeForWager(wagerId), 0)) revert Unauthorized();
 
         // Fulfilment deliberately remains available while RANDOMNESS_PROFILE is halted.
         // A halt stops new requests; it must not strand a request that was already committed.
         // If fulfilment arrives after the wager deadline, the root remains auditable but
         // SettlementEngine420 only permits the deterministic VOID terminal path.
-        root = _deriveRoot(wagerId, request, profile, source, entropy, proofHash);
+        root = _deriveRoot(wagerId, request, profile, source, entropy);
         request.root = root;
         request.proofHash = proofHash;
         request.entropyHash = entropyHash;
@@ -205,8 +214,7 @@ contract RandomnessRouter420 is I420System {
         RandomnessRequest storage request,
         RandomnessProfile storage profile,
         Source source,
-        bytes32 entropy,
-        bytes32 proofHash
+        bytes32 entropy
     ) private view returns (bytes32) {
         return keccak256(abi.encode(
             ROOT_DOMAIN,
@@ -224,8 +232,7 @@ contract RandomnessRouter420 is I420System {
             profile.fallbackProvider,
             profile.fallbackDelay,
             source,
-            entropy,
-            proofHash
+            entropy
         ));
     }
 

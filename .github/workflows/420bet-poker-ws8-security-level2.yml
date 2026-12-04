@@ -146,6 +146,17 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.8.6
+      - name: Fresh canonical randomness authority and terminal lifecycle at candidate SHA
+        run: |
+          set -euo pipefail
+          python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetRandomness420.t.sol' --output artifacts/ws8-randomness/authority
+          python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetRandomnessTerminal420.t.sol' --output artifacts/ws8-randomness/terminal
+          git rev-parse HEAD > artifacts/ws8-randomness/qualified-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ws8-fresh-randomness-authority
+          path: artifacts/ws8-randomness/
+          if-no-files-found: error
       - name: Fresh financial owner regressions at the candidate SHA
         working-directory: contracts
         env:

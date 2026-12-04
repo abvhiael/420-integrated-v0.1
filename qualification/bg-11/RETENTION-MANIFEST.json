@@ -1,0 +1,62 @@
+{
+  "step": "BG-11",
+  "pr": 1566,
+  "qualifiedHead": "f091d13044229b48c51b73ba5d33493049b9b3c2",
+  "qualificationRun": 47413174688,
+  "authenticatedSocialRun": 47413175089,
+  "artifactIntegrity": "All seven original ZIP SHA-256 values matched GitHub digests; all ZIP CRC checks passed",
+  "libraryFile": "libfile_8f572005963081918c4fea55e0e2abd1",
+  "libraryFolder": "https://chatgpt.com/library/d/6b13260d0cbc8191a6ed4dfce8669ee8",
+  "bundleSHA256": "e203c186860ade855951814daa0e9149f4f5a54727064378ccd261962a14f76e",
+  "bundleBytes": 46721707,
+  "artifacts": [
+    {
+      "id": 15885810167,
+      "name": "backgammon-qualification-summary",
+      "bytes": 235,
+      "sha256": "sha256:8b5f21e9331746f85f31a90380449c096ebe41040cbd3161b211bee8d608f1aa"
+    },
+    {
+      "id": 15885491536,
+      "name": "backgammon-ai-qualification",
+      "bytes": 2926558,
+      "sha256": "sha256:8c39aaf1738fc67a771ee587637ebe60020ed850c8d4896e60a3f5b3e8766599"
+    },
+    {
+      "id": 15885084710,
+      "name": "backgammon-integration-qualification",
+      "bytes": 7862635,
+      "sha256": "sha256:20722559648a7b52e946a845424b130d85010b22e97b9708eb29a23b2a32bf34"
+    },
+    {
+      "id": 15884928902,
+      "name": "backgammon-art-qualification",
+      "bytes": 14162458,
+      "sha256": "sha256:7227596c7f1a18cc98ab187e59aca41332f1ee13399f55070babf6a692a0f076"
+    },
+    {
+      "id": 15884695937,
+      "name": "backgammon-frontend-qualification",
+      "bytes": 15883570,
+      "sha256": "sha256:36e02689060c20e8bf4c6416b98d5dadd6fb585f4eb7016e5af99d9596a30471"
+    },
+    {
+      "id": 15884332288,
+      "name": "backgammon-rules-qualification",
+      "bytes": 2926571,
+      "sha256": "sha256:3d94d01af4c55625f4116e9ed48e2060e15d7ad9c33c359962b042658eb6c320"
+    },
+    {
+      "id": 15883438932,
+      "name": "backgammon-backend-qualification",
+      "bytes": 2926579,
+      "sha256": "sha256:61d3f435be29bd3ebaf77a43702a42bb63a502da1a45b34a3f0cea390420747b"
+    }
+  ],
+  "workflows": {
+    "successful": 30,
+    "failed": 0,
+    "unrelatedRunning": 47413175010
+  },
+  "status": "qualified; merge pending"
+}

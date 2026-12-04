@@ -96,7 +96,7 @@ contract CrashV1420 is ICasinoGame420 {
     function resolveCrashPoint(bytes32 wagerId) public view returns (uint64 crashPointBps,bytes32 randomnessRoot,RandomnessRouter420.Source randomnessSource) {
         BetTypes420.Wager memory wager = wagerRegistry.getWager(wagerId);
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
-        if (!request.fulfilled || request.root == bytes32(0) || request.source == RandomnessRouter420.Source.NONE) revert RandomnessNotReady();
+        if (!request.fulfilled || request.root == bytes32(0) || request.source != RandomnessRouter420.Source.PRIMARY) revert RandomnessNotReady();
         if (request.wagerId != wagerId || request.gameVersionId != wager.gameVersionId || request.gameVersionId != gameVersionId || request.paramsHash != wager.paramsHash) revert RandomnessMismatch();
         crashPointBps = deriveCrashPoint(wagerId, request.root);
         randomnessRoot = request.root;

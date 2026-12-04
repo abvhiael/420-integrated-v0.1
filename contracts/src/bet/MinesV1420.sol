@@ -138,13 +138,13 @@ contract MinesV1420 is I420System {
     }
 
     function seedCommitmentFor(bytes32 wagerId, RandomnessRouter420.Source source, bytes32 seed) public view returns (bytes32) {
-        if (source != RandomnessRouter420.Source.PRIMARY && source != RandomnessRouter420.Source.FALLBACK) revert InvalidSource();
+        if (source != RandomnessRouter420.Source.PRIMARY) revert InvalidSource();
         if (seed == bytes32(0)) revert InvalidCommitment();
         return keccak256(abi.encode(SEED_COMMIT_DOMAIN, wagerId, gameVersionId, rulesetId, source, seed));
     }
 
     function commitSeed(bytes32 wagerId, RandomnessRouter420.Source source, bytes32 seedCommitment) external {
-        if (source != RandomnessRouter420.Source.PRIMARY && source != RandomnessRouter420.Source.FALLBACK) revert InvalidSource();
+        if (source != RandomnessRouter420.Source.PRIMARY) revert InvalidSource();
         if (seedCommitment == bytes32(0)) revert InvalidCommitment();
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (request.fulfilled) revert RandomnessAlreadyReady();
@@ -161,7 +161,7 @@ contract MinesV1420 is I420System {
         if (boardRoot == bytes32(0)) revert InvalidCommitment();
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (!request.fulfilled) revert RandomnessNotReady();
-        if (request.source != RandomnessRouter420.Source.PRIMARY && request.source != RandomnessRouter420.Source.FALLBACK) revert InvalidSource();
+        if (request.source != RandomnessRouter420.Source.PRIMARY) revert InvalidSource();
         _requireProvider(request.profileId, request.source);
         BoardCommitment storage board = _boards[wagerId][uint8(request.source)];
         if (!board.seedCommitted) revert SeedCommitmentMissing();

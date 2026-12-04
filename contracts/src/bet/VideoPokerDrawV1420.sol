@@ -9,7 +9,7 @@ import "./VideoPokerJacksOrBetter420.sol";
 ///      No later-player-correctable draw or unrestricted payable settlement authority.
 contract VideoPokerDrawV1420 {
     bytes32 public constant REPLACEMENT_COMMIT_DOMAIN = keccak256("420.BET.VIDEO_POKER.V1.REPLACEMENT.COMMIT");
-    bytes32 public constant REPLACEMENT_SAMPLE_DOMAIN = keccak256("420.BET.VIDEO_POKER.V1.REPLACEMENT.SAMPLE");
+    bytes32 public constant REPLACEMENT_SAMPLE_DOMAIN = keccak256("420.BET.VIDEO_POKER.V2.REPLACEMENT.SAMPLE");
 
     struct Session {
         bytes32 seedCommitment;
@@ -129,7 +129,8 @@ contract VideoPokerDrawV1420 {
     }
 
     /// @dev Samples without replacement from the 47 cards not in the initial hand.
-    ///      No public pre-hold root is used to select replacement cards.
+    ///      The verified initial root is mixed with the independently precommitted secret.
+    ///      The root alone cannot reveal replacement cards before the hold.
     function revealAndDraw(bytes32 wagerId, bytes32 seed) external returns (uint8[5] memory result) {
         if (msg.sender != replacementProvider) revert Unauthorized();
         Session storage s = _sessions[wagerId];
@@ -139,7 +140,7 @@ contract VideoPokerDrawV1420 {
         if (block.timestamp >= wager.deadline) revert WagerExpired();
         if (seedCommitmentFor(wagerId, seed) != s.seedCommitment) revert InvalidReveal();
         VideoPokerDealV1420.InitialDeal memory deal = dealer.initialDeal(wagerId);
-        if (deal.deckCommitment != s.dealCommitment) revert WrongDeal();
+        if (deal.deckCommitment != s.dealCommitment || deal.randomnessRoot == bytes32(0) || deal.source != RandomnessRouter420.Source.PRIMARY) revert WrongDeal();
         uint8[47] memory remaining;
         uint256 count;
         uint256 used;
@@ -157,7 +158,7 @@ contract VideoPokerDrawV1420 {
                 uint256 sample;
                 do {
                     sample = uint256(keccak256(abi.encode(REPLACEMENT_SAMPLE_DOMAIN, block.chainid,
-                        address(this), wagerId, s.dealCommitment, s.heldMask, seed, nonce++)));
+                        address(this), wagerId, deal.randomnessRoot, s.dealCommitment, s.heldMask, seed, nonce++)));
                 } while (sample >= ceiling);
                 uint256 chosen = sample % next;
                 result[i] = remaining[chosen];

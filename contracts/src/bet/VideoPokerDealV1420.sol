@@ -81,8 +81,7 @@ contract VideoPokerDealV1420 {
 
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (!request.fulfilled || request.root == bytes32(0) ||
-            (request.source != RandomnessRouter420.Source.PRIMARY &&
-             request.source != RandomnessRouter420.Source.FALLBACK)) revert RandomnessNotReady();
+            request.source != RandomnessRouter420.Source.PRIMARY) revert RandomnessNotReady();
         if (request.wagerId != wagerId ||
             request.profileId != wager.randomnessProfileId ||
             request.gameVersionId != wager.gameVersionId ||

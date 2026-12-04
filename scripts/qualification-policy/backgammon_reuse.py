@@ -9,14 +9,17 @@ import os
 from pathlib import Path
 import re
 import sys
+from backgammon_fingerprint import fingerprint as source_fingerprint
 import urllib.request
 import zipfile
 
-def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, trusted=lambda run: False, retained=lambda artifact: None):
+def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, pr, trusted=lambda run: False, retained=lambda artifact: None, source_matches=lambda run: False):
     for run in runs:
         if str(run.get("id")) == current or run.get("status") != "completed":
             continue
         if run.get("event") != "pull_request" or not (any(str(p.get("number")) == pr for p in run.get("pull_requests", [])) or trusted(run)):
+            continue
+        if not source_matches(run):
             continue
         # The run may have another failed lane; the matching lane itself must succeed.
         if not any(j.get("name") == job and j.get("conclusion") == "success" for j in get_jobs(run["id"])):
@@ -25,9 +28,15 @@ def find_match(job, expected, runs, get_jobs, get_artifacts, get_zip, current, p
             if artifact.get("name") != f"backgammon-{job}-qualification" or artifact.get("size_in_bytes", 0) > 100_000_000:
                 continue
             try:
-                data = retained(artifact) if artifact.get("expired") else get_zip(artifact["id"])
-                if data is None:
+                if artifact.get("expired"):
+                    record = retained(artifact)
+                    if (record and record.get("digest") == artifact.get("digest")
+                        and record.get("run_id") == run["id"] and record.get("artifact_id") == artifact["id"]
+                        and record.get("head_sha") == run.get("head_sha") and record.get("lane") == job
+                        and record.get("fingerprint") == expected and record.get("status") == "executed"):
+                        return {"run_id":run["id"],"artifact_id":artifact["id"],"head_sha":run.get("head_sha"),"fingerprint":expected,"retained":True}
                     continue
+                data = get_zip(artifact["id"])
                 if len(data) > 100_000_000 or artifact.get("digest") != "sha256:" + hashlib.sha256(data).hexdigest():
                     continue
                 with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -72,32 +81,35 @@ def main():
                         and detail.get("head", {}).get("sha") == run.get("head_sha")):
                         return True
                 return False
-            # Retained originals are fetched only from a pinned, trusted evidence commit.
-            # The archive must still match the original GitHub artifact digest and job.
+            # Trust archived receipts only from the PR base commit, never the candidate.
+            # Original bytes were verified at retention; the record binds the original
+            # ZIP digest, lane, fingerprint and executed status to its run and head.
+            import base64
             def retained(artifact):
-                import base64
-                anchor = "89fe9e632edc089db414b171dcc0b62d33e0300a"
-                aid = int(artifact["id"])
+                base_sha = os.environ.get("BASE_SHA", "")
+                if not re.fullmatch(r"[0-9a-f]{40}", base_sha):
+                    return None
                 try:
-                    record = payload(f"/contents/qualification/bg-10.1/originals/{aid}.json?ref={anchor}")
-                    metadata = json.loads(base64.b64decode(record["content"]))
-                    if metadata["digest"] != artifact["digest"]:
-                        return None
-                    chunks = []
-                    for index in range(int(metadata["chunks"])):
-                        if index >= 100:
-                            return None
-                        item = payload(f"/contents/qualification/bg-10.1/originals/{aid}/{index}.b64?ref={anchor}")
-                        chunks.append(base64.b64decode(base64.b64decode(item["content"]), validate=True))
-                    return b"".join(chunks)
+                    item = payload(f"/contents/qualification/bg-10.2/receipts.json?ref={base_sha}")
+                    records = json.loads(base64.b64decode(item["content"]))
+                    return records.get(str(artifact["id"]))
                 except (KeyError, ValueError, OSError):
                     return None
+            def source_matches(run):
+                head = run.get("head_sha", "")
+                if not re.fullmatch(r"[0-9a-f]{40}", head):
+                    return False
+                scope = "backgammon-" + ("web" if job == "frontend" else job)
+                try:
+                    return source_fingerprint(scope, head) == fingerprint
+                except Exception:
+                    return False
             runs=payload("/actions/workflows/bg-backgammon-qualification.yml/runs?event=pull_request&status=completed&per_page=50")["workflow_runs"]
             result=find_match(job,fingerprint,runs,
                 lambda run:payload(f"/actions/runs/{run}/jobs?per_page=100")["jobs"],
                 lambda run:payload(f"/actions/runs/{run}/artifacts?per_page=100")["artifacts"],
                 lambda aid:get(f"/actions/artifacts/{aid}/zip"),
-                os.environ["RUN_ID"],os.environ["PR_NUMBER"],trusted,retained)
+                os.environ["RUN_ID"],os.environ["PR_NUMBER"],trusted,retained,source_matches)
         except Exception as error:
             print("Evidence unavailable; execute qualification:",type(error).__name__)
     if result:

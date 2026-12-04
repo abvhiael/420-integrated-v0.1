@@ -18,8 +18,6 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
 
     // Explicit non-refundable consumers may preserve one fixed-route request through provider outages.
     mapping(bytes32 => bool) public persistentRequest;
-    error PersistentRequestCannotVoid();
-    event PersistentRandomnessRequested(bytes32 indexed requestId);
     mapping(address => uint256) public requesterNonce;
     mapping(bytes32 => Request) private _requests;
 

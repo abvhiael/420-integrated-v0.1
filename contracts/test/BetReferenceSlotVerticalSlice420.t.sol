@@ -14,6 +14,7 @@ import "../src/bet/BetProfileRegistry420.sol";
 import "../src/bet/BetRegistry420.sol";
 import "../src/bet/BetTypes420.sol";
 import "../src/bet/RandomnessRouter420.sol";
+import {CanonicalBetFixture} from "../test/helpers/CanonicalBetFixture.sol";
 import "../src/bet/ReferenceSlotV1420.sol";
 import "../src/bet/ReferenceSlotTermsAuthority420.sol";
 import "../src/bet/BetSlotArtifactRegistry420.sol";
@@ -227,6 +228,8 @@ contract BetReferenceSlotVerticalSlice420Test {
         _allow(s, ADMIN, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeForProfile(RANDOMNESS));
         RandomnessRouter420.RandomnessProfile memory p = RandomnessRouter420.RandomnessProfile({profileId:RANDOMNESS,method:RandomnessRouter420.Method.THRESHOLD_VRF,primaryProvider:RANDOMNESS_PROVIDER,fallbackProvider:address(0),fallbackDelay:100,securityLevelHash:keccak256("slot-security"),domainSeparator:keccak256("slot-randomness-domain"),manifestHash:keccak256("slot-randomness-manifest"),exists:false});
         vm.prank(ADMIN); s.randomness.configureProfile(p);
+        _allow(s, ADMIN, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeGlobal());
+        CanonicalBetFixture.bind(s.randomness, ADMIN, RANDOMNESS, RANDOMNESS_PROVIDER);
     }
 
     function _seedLiquidity(Suite memory s, uint256 amount) private {
@@ -252,8 +255,8 @@ contract BetReferenceSlotVerticalSlice420Test {
         require(s.accounting.getVault(VAULT).activeReservedLiability == reservedLiability, "reserve missing");
 
         _allow(s, REQUESTER, BetIds420.ACTION_RANDOMNESS_REQUEST, s.auth.scopeForWager(wagerId)); vm.prank(REQUESTER); s.randomness.requestRandomness(wagerId, keccak256("slot/spin/0"));
-        _allow(s, RANDOMNESS_PROVIDER, BetIds420.ACTION_RANDOMNESS_FULFILL, s.auth.scopeForWager(wagerId)); vm.prank(RANDOMNESS_PROVIDER);
-        bytes32 root = s.randomness.fulfillPrimary(wagerId, keccak256("slot/e2e/entropy"), keccak256("slot/e2e/proof"));
+        _allow(s, RANDOMNESS_PROVIDER, BetIds420.ACTION_RANDOMNESS_FULFILL, s.auth.scopeForWager(wagerId)); 
+        bytes32 root = CanonicalBetFixture.resolve(s.randomness, RANDOMNESS_PROVIDER, wagerId, keccak256("slot/e2e/entropy"));
         require(root != bytes32(0), "root missing");
 
         ReferenceSlotV1420.Result memory result = s.slot.resolve(wagerId, params);

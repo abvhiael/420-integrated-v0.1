@@ -17,6 +17,7 @@ func configureBackgammonMultiplayer(mode string,sessions *social.ClassicSessions
  }else if mode!="restricted-acceptance"{return configureBackgammon(mode)}
  if sessions==nil||sessions.Store==nil||sessions.Rooms==nil||!rooms||!rules||!communications{return errors.New("BG-7 requires authenticated rooms, journal and presence")}
  adapter,e:=social.NewBackgammonRulesAdapter();if e!=nil{return fmt.Errorf("Backgammon rules: %w",e)}
+ if mode=="production"{version,hash:=adapter.Identity();if version!="v4"||hash!="a90d2d46306434d70c11d0a3d8113e20c4fd349add7a416acc7b27f68dde125a"{return errors.New("BG-11 qualified rules identity mismatch")}}
  oldRules,oldBots:=sessions.Rules,sessions.Bots
  sessions.Rules=func(game string)social.ClassicRule{if game=="backgammon"{return adapter};if oldRules!=nil{return oldRules(game)};return nil}
  policies:=make(map[string]social.ClassicBotPolicies,len(oldBots)+1)

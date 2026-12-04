@@ -1,0 +1,1474 @@
+{
+  "schema": "random-audit-5-1-retention-v1",
+  "qualifiedHead": "01a9bb8987de2928353e8f47df9685720635d601",
+  "pr": 1562,
+  "counts": {
+    "passed": 35,
+    "skipped": 9,
+    "failed": 0
+  },
+  "runs": [
+    {
+      "id": 47267099318,
+      "name": "420Pay audit qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099379,
+      "name": "420Governance audit qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099580,
+      "name": "Commerce service fast qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099405,
+      "name": "420Names audit qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099323,
+      "name": "420Bet Sports 5D.2 registry Level 1 and integration Level 2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099359,
+      "name": "Resource A10.1 Governance administration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099377,
+      "name": "420Bet Cross-Game Level 2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099369,
+      "name": "Resource 8A2 compiler artifact reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099440,
+      "name": "420Bet Dice Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099391,
+      "name": "RANDOM-AUDIT-5.1 reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099437,
+      "name": "420Randomness audit qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099395,
+      "name": "420Bet Plinko Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099317,
+      "name": "420Randomness RANDOM-AUDIT-5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099435,
+      "name": "420Bet Poker WS7 Consolidated Adversarial Security",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099010,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098984,
+      "name": "420Governance GOV-AUDIT-7 integration",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099002,
+      "name": "420Governance GOV-REC-5 Wallet and Ecosystem Requalification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267098963,
+      "name": "420Registry REG-AUDIT-4",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267098946,
+      "name": "420Docs Qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099221,
+      "name": "Treasury REC-7 qualification",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47267099262,
+      "name": "420Rights audit qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099293,
+      "name": "Resource A10.2 Emergency behaviour",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098933,
+      "name": "DEVCOMP Indexer receipt qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099189,
+      "name": "420Bet P5.4.3 Profit Accounting",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098928,
+      "name": "420Bet Crash Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099016,
+      "name": "Resource A9.3 Account lifecycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099193,
+      "name": "Resource A10.3 Governance negative tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098991,
+      "name": "Resource A9.1 Smart Account principal",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099172,
+      "name": "420Indexer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099211,
+      "name": "420Grants Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099246,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098968,
+      "name": "Resource A12 authorization hardening",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099013,
+      "name": "420Bet Mines Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098960,
+      "name": "420Bet Roulette Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099067,
+      "name": "420Bet Keno Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267098970,
+      "name": "420Bet Blackjack Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099216,
+      "name": "420Bet Genesis Capitalization",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099034,
+      "name": "420Bet Phase 4 Level 2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099051,
+      "name": "Resource A11.1 Compiler artifact qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099117,
+      "name": "420Bet ReferenceSlot Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099295,
+      "name": "420Bet Adversarial Level 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099028,
+      "name": "420Bet Dice Client",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099241,
+      "name": "420Stake STAKE-AUDIT-3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47267099250,
+      "name": "Resource 8A2 Indexer durable qualification",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "run_id": 47267099391,
+      "jobs": [
+        {
+          "id": 144820305456,
+          "name": "reconcile",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099391,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Reconcile historical and baseline fingerprints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Reject corrupted and missing manifest entries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Retain reconciliation manifest",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Affected High Country interface regression",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47267099241,
+      "jobs": [
+        {
+          "id": 144820305451,
+          "name": "level-1",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099241,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify replay ABI and lifecycle hardening",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile hardened Stake contracts and public interfaces",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run focused Stake replay and participant guard tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Build Indexer and run canonical Stake lifecycle reducer tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 144820305829,
+          "name": "level-2-stake-contract-indexer-integration",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099241,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run retained TypeScript 420Indexer suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run retained consensus gateway regression",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Cross-check retained Stake system-call ABI vectors",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47267099437,
+      "jobs": [
+        {
+          "id": 144820305699,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099437,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify canonical Randomness inventory and Genesis wiring",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify RANDOM-AUDIT-4 deployment bundle",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Check Randomness Solidity formatting",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Build canonical Randomness graph",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Verify deterministic RandomnessRegistry Genesis materialization",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run Randomness qualification suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Forbidden primitive scan",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run foundry-rs/foundry-toolchain@v1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47267099317,
+      "jobs": [
+        {
+          "id": 144820305605,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099317,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Validate RANDOM-AUDIT-5 Python",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Fail-closed RANDOM-AUDIT-5 readiness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Hostile template cannot satisfy live qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Install 420Indexer dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Build 420Indexer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Focused generalized Randomness Indexer qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Full directly affected 420Indexer regression",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Ensure live workflow is manual and template contains no secrets",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47267099172,
+      "jobs": [
+        {
+          "id": 144820305606,
+          "name": "content-scope / scope",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099172,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 scripts/qualification-policy/test_content_gate.py",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify qualification content",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 144821801657,
+          "name": "scope",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099172,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run python3 - <<'PY_SCOPE'",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        },
+        {
+          "id": 144822286619,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47267099172,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Test indexer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Vet indexer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Test TypeScript 420Indexer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Verify retained Stake ingestion and authority assertions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Test Explorer indexer consumer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Vet Explorer indexer consumer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Validate readiness JSON",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Verify GEN-11.1 readiness contract",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Verify 420Explorer shared-indexer consumer contract",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "EXP-0.1.2 shared Indexer route/dependency reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "EXP-0.1.3 contract ABI and frozen-address dependency reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "EXP-0.2.1 required Genesis capability matrix",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "EXP-0.2.2 Genesis user-workflow acceptance matrix",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "EXP-0.2.3 canonical data and authority requirements",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "EXP-0.2.4 dependency readiness matrix",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "EXP-0.2.5 Genesis blocker and qualification-gap register",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "EXP-0.2.6 Genesis acceptance criteria ownership map",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "EXP-0.3.1 authoritative Genesis requirement inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "EXP-0.3.2 mandatory capability implementation paths",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "EXP-0.3.3 mandatory capability acceptance-test mapping",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "EXP-0.3.4 qualification-status freeze",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "EXP-0.3.5 optional and post-Genesis exclusions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "EXP-0.3.6 scope-conflict resolution register",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            },
+            {
+              "name": "EXP-0.3.7 bidirectional Genesis traceability",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "EXP-0.3.8 governance scope resolution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            },
+            {
+              "name": "EXP-0.4.1 CI and qualification-workflow inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 32
+            },
+            {
+              "name": "EXP-0.4.2 historical qualification and closeout inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 33
+            },
+            {
+              "name": "EXP-0.4.3 exact-head qualification evidence provenance ledger",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 34
+            },
+            {
+              "name": "EXP-0.4.4 mandatory requirement-to-CI coverage reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 35
+            },
+            {
+              "name": "EXP-0.4.5 acceptance-criterion evidence reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 36
+            },
+            {
+              "name": "EXP-0.4.6 historical contradiction and stale-evidence reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 37
+            },
+            {
+              "name": "EXP-0.4.7 canonical qualification ledger",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 38
+            },
+            {
+              "name": "EXP-0.4.8 evidence retention and reproducibility",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 39
+            },
+            {
+              "name": "EXP-0.4.9 current-main reconciliation and requalification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 40
+            },
+            {
+              "name": "EXP-0.4.10 final EXP-0 closeout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 41
+            },
+            {
+              "name": "EXP-1.1 runtime authority and target-network baseline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 42
+            },
+            {
+              "name": "EXP-1.2 canonical RPC/node binding",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 43
+            },
+            {
+              "name": "EXP-1.3 canonical indexing invariants",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 44
+            },
+            {
+              "name": "EXP-1.4 deployable Indexer runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            },
+            {
+              "name": "Build EXP-1.4 Indexer runtime binary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 46
+            },
+            {
+              "name": "EXP-1.5 consensus provider integration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 47
+            },
+            {
+              "name": "Build EXP-1.5 Indexer container",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 48
+            },
+            {
+              "name": "Validate EXP-1.5 deployment manifest",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 49
+            },
+            {
+              "name": "EXP-1.6 historical block producer attribution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 50
+            },
+            {
+              "name": "EXP-1.7 cross-layer traceability",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 51
+            },
+            {
+              "name": "EXP-1.8 runtime negative and divergence qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 52
+            },
+            {
+              "name": "EXP-1.9 CI and qualification automation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 53
+            },
+            {
+              "name": "EXP-1.10 final EXP-1 phase closeout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 54
+            },
+            {
+              "name": "EXP-2.1 authoritative transaction fee model and API",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 55
+            },
+            {
+              "name": "EXP-0.1.1 pinned-tree exhaustive inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 56
+            },
+            {
+              "name": "Upload EXP-0.1.1 full-tree and candidate evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 57
+            },
+            {
+              "name": "Upload EXP-0.1.3 contract ABI address evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 58
+            },
+            {
+              "name": "Upload EXP-0.2.1 capability matrix evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 59
+            },
+            {
+              "name": "Upload EXP-0.2.2 user-workflow evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 60
+            },
+            {
+              "name": "Upload EXP-0.2.3 canonical authority evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 61
+            },
+            {
+              "name": "Upload EXP-0.2.4 dependency readiness evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 62
+            },
+            {
+              "name": "Upload EXP-0.2.5 Genesis gap evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 63
+            },
+            {
+              "name": "Upload EXP-0.2.6 Genesis acceptance evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 64
+            },
+            {
+              "name": "Upload EXP-0.3.1 authoritative requirement evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 65
+            },
+            {
+              "name": "Upload EXP-0.3.2 capability path evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 66
+            },
+            {
+              "name": "Upload EXP-0.3.3 acceptance-test evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 67
+            },
+            {
+              "name": "Upload EXP-0.3.4 qualification-status evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 68
+            },
+            {
+              "name": "Upload EXP-0.3.5 exclusion evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 69
+            },
+            {
+              "name": "Upload EXP-0.3.6 scope-conflict evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 70
+            },
+            {
+              "name": "Upload EXP-0.3.7 traceability evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 71
+            },
+            {
+              "name": "Upload EXP-0.3.8 scope-resolution evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 72
+            },
+            {
+              "name": "Upload EXP-0.4.1 CI inventory evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 73
+            },
+            {
+              "name": "Upload EXP-0.4.2 historical closeout evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 74
+            },
+            {
+              "name": "Upload EXP-0.4.3 qualification provenance evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 75
+            },
+            {
+              "name": "Upload EXP-0.4.4 requirement CI coverage evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 76
+            },
+            {
+              "name": "Upload EXP-0.4.5 acceptance-criterion evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 77
+            },
+            {
+              "name": "Upload EXP-0.4.6 historical contradiction evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 78
+            },
+            {
+              "name": "Upload EXP-0.4.7 canonical qualification ledger evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 79
+            },
+            {
+              "name": "Upload EXP-0.4.8 evidence retention and reproducibility",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 80
+            },
+            {
+              "name": "Upload EXP-0.4.9 current-main requalification evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 81
+            },
+            {
+              "name": "Upload EXP-0.4.10 final EXP-0 closeout evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 82
+            },
+            {
+              "name": "Upload EXP-1.1 runtime authority evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 83
+            },
+            {
+              "name": "Upload EXP-1.2 RPC binding evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 84
+            },
+            {
+              "name": "Upload EXP-1.3 canonical indexing evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 85
+            },
+            {
+              "name": "Upload EXP-1.4 runtime evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 86
+            },
+            {
+              "name": "Upload EXP-1.5 consensus provider evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 87
+            },
+            {
+              "name": "Upload EXP-1.6 historical producer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 88
+            },
+            {
+              "name": "Upload EXP-1.7 cross-layer traceability evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 89
+            },
+            {
+              "name": "Upload EXP-1.8 runtime negative/divergence evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 90
+            },
+            {
+              "name": "Upload EXP-1.9 CI qualification automation evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 91
+            },
+            {
+              "name": "Upload EXP-1.10 phase closeout evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 92
+            },
+            {
+              "name": "Upload EXP-2.1 transaction fee API evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 93
+            },
+            {
+              "name": "Retain Stake recovery qualification evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 94
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 185
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 186
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 187
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 188
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 189
+            }
+          ]
+        },
+        {
+          "id": 144822288470,
+          "name": "stake-accounting",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47267099172,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 144822289309,
+          "name": "stake-recovery",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47267099172,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "artifactId": 15808678791,
+    "run": 47267099391,
+    "archiveSHA256": "0843ef6e5e9686e8c2a17bf8a2836381f16c5c95c1e65d5f4a72b09b5a05bb55",
+    "manifestSHA256": "c7597791dabc1036dbcda8b8c61475a79adaa1350d4acfdfc55b85f29ed09db3",
+    "files": 77,
+    "delta": 32,
+    "consumerReferences": 46
+  },
+  "historicalJobRetrieval": "404; historical source fingerprints freshly reconciled; no claim of historical log recovery",
+  "liveAuthorization": false
+}

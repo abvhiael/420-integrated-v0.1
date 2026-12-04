@@ -201,6 +201,7 @@ const POLICY_LIST: LifecyclePolicy420[] = [
   { protocol: '420Randomness', rules: [
     { eventName: 'RandomnessRequested', state: 'PENDING' },
     { eventName: 'RandomnessRequestCreated', state: 'PENDING' },
+    { eventName: 'PersistentRandomnessRequested', state: 'PENDING' },
     { eventName: 'RandomnessFallbackActivated', state: 'ACTIVE' },
     { eventName: 'RandomnessFulfilled', state: 'COMPLETED', terminal: true },
     { eventName: 'RandomnessResolved', state: 'COMPLETED', terminal: true },

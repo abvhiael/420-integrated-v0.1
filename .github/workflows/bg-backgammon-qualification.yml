@@ -14,6 +14,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 jobs:
   scope-integration:
     uses: ./.github/workflows/qualification-dependency-scope.yml
@@ -53,6 +54,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           mkdir -p qualification
           python3 scripts/qualification-policy/test_dependency_scope.py
+          python3 scripts/qualification-policy/backgammon_fingerprint_test.py
           python3 scripts/qualification-policy/backgammon_reuse_test.py
           python3 scripts/qualification-policy/backgammon_fingerprint.py backgammon-integration > qualification/integration.sha256
       - name: Locate successful identical qualification
@@ -62,6 +64,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py integration
       - uses: actions/setup-go@v5
@@ -158,6 +161,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py art
       - uses: actions/setup-node@v4
@@ -217,6 +221,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py rules
       - uses: actions/setup-go@v5
@@ -261,6 +266,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py ai
       - uses: actions/setup-go@v5
@@ -313,6 +319,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py frontend
       - uses: actions/setup-node@v4
@@ -374,6 +381,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/backgammon_reuse.py backend
       - uses: actions/setup-go@v5

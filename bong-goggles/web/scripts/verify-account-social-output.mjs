@@ -32,7 +32,7 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  if(checkers&&!communications)throw Error('Checkers requires authenticated Classic rooms and communications');
  assert.equal(source.features.checkersProduction,false,'Canonical Checkers production must remain disabled');
  assert.equal(source.features.checkersRestricted??false,false,'Canonical Checkers restricted activation must remain disabled');
- const bgMode=env.BG_BACKGAMMON_ACTIVATION||'disabled';
+ const bgMode=env.BG_BACKGAMMON_ACTIVATION??((env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main'&&communications&&env.BG_BACKGAMMON_RELEASE_AUTHORIZATION===BACKGAMMON_RELEASE_EVIDENCE)?'production':'disabled');
  if(!['disabled','restricted-acceptance','production'].includes(bgMode))throw Error('Invalid Backgammon activation');
  const bgProduction=bgMode==='production',bgRestricted=bgMode==='restricted-acceptance';
  if(bgProduction&&(!communications||!env.BG_SOCIAL_API_URL||env.BG_BACKGAMMON_RELEASE_AUTHORIZATION!==BACKGAMMON_RELEASE_EVIDENCE||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH!=='main')))throw Error('Unauthorized Backgammon production');

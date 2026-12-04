@@ -7,6 +7,7 @@ import (
  "context"
  "database/sql"
  "encoding/json"
+ "errors"
  "net/http"
  "os"
  "runtime"
@@ -14,6 +15,28 @@ import (
  "testing"
  "time"
 )
+
+func TestBG90AbandonedRoomCapacity(t *testing.T){
+ if os.Getenv("ACCOUNT420_TEST_DSN")==""{t.Fatal("isolated PostgreSQL required")}
+ store,h,a,b,_:=bg81IsolatedFixture(t,"198.51.100.246")
+ ctx:=context.Background()
+ abandoned:=bg73Room(t,h,a,"single","private")
+ live:=bg73Room(t,h,a,"single","public")
+ code,live:=bc05Change(t,h,b,live.ID,live.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
+ active:=bc06Start(t,h,a,live.ID)
+ expired:=bg73Room(t,h,a,"single","public")
+ code,expired=bc05Change(t,h,b,expired.ID,expired.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
+ ended:=bc06Start(t,h,a,expired.ID)
+ if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET turn_deadline=clock_timestamp()-interval '5 seconds' WHERE id=$1",ended.ID);e!=nil{t.Fatal(e)}
+ if e:=h.Sessions.Expire(ctx,ended.ID);e!=nil{t.Fatal(e)}
+ if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_rooms SET status='in_game' WHERE id=$1",expired.ID);e!=nil{t.Fatal(e)}
+ if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_rooms SET updated_at=clock_timestamp()-interval '31 minutes' WHERE id=$1",abandoned.ID);e!=nil{t.Fatal(e)}
+ for i:=0;i<9;i++{if _,e:=h.Rooms.CreateWithFormat(ctx,memberA,"backgammon","private",2,"single");e!=nil{t.Fatal("recovered capacity",i,e)}}
+ if _,e:=h.Rooms.CreateWithFormat(ctx,memberA,"backgammon","private",2,"single");!errors.Is(e,ErrConflict){t.Fatal("quota",e)}
+ for id,want:=range map[string]string{abandoned.ID:"cancelled",live.ID:"in_game",expired.ID:"completed"}{var got string;if e:=store.DB.QueryRow("SELECT status FROM bg_account_social.classic_rooms WHERE id=$1",id).Scan(&got);e!=nil||got!=want{t.Fatal("room status",id,got,want,e)}}
+ for id,want:=range map[string]string{active.ID:"active",ended.ID:"timed_out"}{var got string;if e:=store.DB.QueryRow("SELECT status FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&got);e!=nil||got!=want{t.Fatal("session status",got,want,e)};if e:=h.Sessions.VerifyRules(ctx,id);e!=nil{t.Fatal("retained journal",e)}}
+ t.Log("BG90 abandoned room cancelled, capacity reclaimed, active and expired journals preserved")
+}
 
 func TestBG90ResourceAndPersistence(t *testing.T){
  if os.Getenv("ACCOUNT420_TEST_DSN")==""{t.Fatal("isolated PostgreSQL required")}

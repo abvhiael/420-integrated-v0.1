@@ -56,13 +56,14 @@ runtimeConfig.features.checkersProduction=false;
 const ckOn=process.env.BG_CHECKERS_ACTIVATION==='restricted-acceptance';
 if(ckOn&&!runtimeConfig.features.classicCommunications)throw Error('Checkers requires authenticated rooms and communications');
 runtimeConfig.features.checkersRestricted=ckOn;
-const bgMode=process.env.BG_BACKGAMMON_ACTIVATION||'disabled';
+const bgMode=process.env.BG_BACKGAMMON_ACTIVATION??((process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'&&runtimeConfig.features.classicCommunications&&process.env.BG_BACKGAMMON_RELEASE_AUTHORIZATION===BACKGAMMON_RELEASE_EVIDENCE)?'production':'disabled');
 if(!['disabled','restricted-acceptance','production'].includes(bgMode))throw Error('Invalid BG_BACKGAMMON_ACTIVATION');
 const bgProduction=bgMode==='production';
 if(bgProduction){
  if(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main')throw Error('Backgammon production cannot activate a preview');
  runtimeConfig.environment='production';
  runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+ // The production service origin is explicit, never inferred from testnet.
 }
 if(bgProduction&&(runtimeConfig.environment!=='production'||!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||process.env.BG_BACKGAMMON_RELEASE_AUTHORIZATION!==BACKGAMMON_RELEASE_EVIDENCE))throw Error('Backgammon production requires authorized release evidence and authenticated dependencies');
 runtimeConfig.features.backgammonProduction=bgProduction;

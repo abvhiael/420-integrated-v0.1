@@ -135,6 +135,11 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"sequence":state.Sequence,"actions":actions,"onChain":false,"wager":false,"rewards":false});return
  }
+ if len(parts)==2&&parts[1]=="backgammon-history"&&r.Method=="GET"{
+  after,e:=sessionAfter(r);if e!=nil{deny(w,400);return}
+  entries,next,high,e:=h.Sessions.BackgammonMoveHistory(ctx,viewer,id,after);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"sessionId":id,"entries":entries,"next":next,"sequence":high,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="backgammon-players"&&r.Method=="GET"{
   state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   if state.GameID!="backgammon"{deny(w,404);return}

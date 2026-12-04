@@ -235,7 +235,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   r.Header.Get("Sec-Fetch-Site")!=""&&r.Header.Get("Sec-Fetch-Site")!="same-origin"{
    deny(w,403);return
   }
- }else if r.URL.RawQuery!=""&&r.URL.Path!="/v1/feed"&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-sessions/")&&strings.HasSuffix(r.URL.Path,"/events"))&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat")){deny(w,400);return}
+ }else if r.URL.RawQuery!=""&&r.URL.Path!="/v1/feed"&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-sessions/")&&(strings.HasSuffix(r.URL.Path,"/events")||strings.HasSuffix(r.URL.Path,"/backgammon-history")))&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat")){deny(w,400);return}
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  cookie:=getCookie(r,sessionCookieName)
  viewer,e:=h.SignOn.Verify(ctx,cookie)

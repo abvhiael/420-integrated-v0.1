@@ -6,7 +6,7 @@ export function createAccountSocialClient({enabled=false,fetchImpl=fetch}={}){
  if(enabled!==true)return Object.freeze({enabled:false});
  async function request(path,{method='GET',body,signal}={}){
   if(!(path==='/auth/logout'||/^\/v1\/[a-z0-9/_-]+(?:\?cursor=[A-Za-z0-9_-]+)?$/.test(path)||
-    /^\/v1\/classic-sessions\/[0-9a-f-]{36}\/events\?after=(0|[1-9][0-9]{0,17})$/.test(path)||/^\/v1\/classic-rooms\/[0-9a-f-]{36}\/chat\?after=(0|[1-9][0-9]{0,15})$/.test(path))||
+    /^\/v1\/classic-sessions\/[0-9a-f-]{36}\/(?:events|backgammon-history)\?after=(0|[1-9][0-9]{0,17})$/.test(path)||/^\/v1\/classic-rooms\/[0-9a-f-]{36}\/chat\?after=(0|[1-9][0-9]{0,15})$/.test(path))||
    path.startsWith('//')||path.includes('..'))throw new Error('Invalid account-social route');
   let response;try{response=await fetchImpl('/social-api'+path,{
    method,credentials:'same-origin',cache:'no-store',redirect:'error',signal,

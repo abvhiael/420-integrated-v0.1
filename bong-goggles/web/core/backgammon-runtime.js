@@ -1,13 +1,15 @@
+import {mountBackgammonHistory} from './backgammon-history.js';
 import {mountRoomChat} from './classic-room-chat.js';
 import {BackgammonController,normalizeBackgammonSession} from './backgammon-session.js';
 import {mountBackgammonGameplay} from './backgammon-gameplay.js';
 import {isSubjectID} from './account-social.js';
 export function createBackgammonRuntime({enabled=false,win=window,doc=document,fetchImpl=fetch}={}){
  const id=()=>win.location.pathname==='/games/backgammon/play'?new URLSearchParams(win.location.search).get('session'):null;
- let historyHost=null,historyGeneration=0;let target=id(),host=null,board=null,chat=null,chatKey=null,timer=null,disposed=false;
+ let historyHost=null,historyGeneration=0;let target=id(),host=null,board=null,chat=null,chatKey=null,moveHistory=null,moveHistoryKey=null,timer=null,disposed=false;
  const c=new BackgammonController({enabled,fetchImpl,onChange:paint});
  function clear(){board?.destroy();board=null;host?.querySelector('[data-bg-lifecycle]')?.remove();}
- function clearChat(){chat?.destroy();chat=null;chatKey=null;}
+ function clearHistory(){moveHistory?.destroy();moveHistory=null;moveHistoryKey=null;host?.querySelector('[data-bg-move-history]')?.remove();}
+ function clearChat(){clearHistory();chat?.destroy();chat=null;chatKey=null;}
  function paint(){
   if(!host?.isConnected||target!==id())return;
   const s=c.state.session,ready=c.state.status==='ready';
@@ -16,6 +18,8 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   const chatHost=host.querySelector('[data-bg-chat]');
   if(!s||!c.actor||['guest','denied'].includes(c.state.status))clearChat();
   else if(ready&&chatHost&&chatKey!==s.roomId+':'+c.actor){clearChat();chatKey=s.roomId+':'+c.actor;chat=mountRoomChat(chatHost,{client:c.client,roomId:s.roomId,principal:()=>c.principal(),actor:c.actor,win});}
+  if(!ready)clearHistory();
+  if(ready&&s&&c.actor&&moveHistoryKey!==s.id+':'+c.actor){clearHistory();const root=doc.createElement('aside');root.dataset.bgMoveHistory='';table.after(root);moveHistoryKey=s.id+':'+c.actor;moveHistory=mountBackgammonHistory(root,{client:c.client,id:s.id,actor:c.actor,principal:()=>c.principal(),win});}
   if(!ready||!s||s.id!==target){clear();table.replaceChildren();return;}
   let lifecycle=host.querySelector('[data-bg-lifecycle]');
   if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';table.after(lifecycle);}

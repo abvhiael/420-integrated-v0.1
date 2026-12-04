@@ -42,7 +42,7 @@ func bgPips(p BackgammonPosition,seat int)int64{
 // Sample each actual completed game's final board, before the next opening
 // resets it. A cube drop is a legitimate completed game; a resignation is
 // not a fabricated scored game. No local practice or anonymous results enter.
-func bgStatsForTrace(ctx context.Context,a *RulesAdapter,initial []byte,trace []RuleTrace,seat int)(BackgammonStatisticsTotals,error){
+func bgStatsForTrace(ctx context.Context,a *RulesAdapter,initial json.RawMessage,trace []RuleTrace,seat int)(BackgammonStatisticsTotals,error){
  var out BackgammonStatisticsTotals
  state:=initial
  for i,t:=range trace{

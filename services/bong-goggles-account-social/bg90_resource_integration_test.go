@@ -27,7 +27,9 @@ func TestBG90AbandonedRoomCapacity(t *testing.T){
  expired:=bg73Room(t,h,a,"single","public")
  code,expired=bc05Change(t,h,b,expired.ID,expired.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
  ended:=bc06Start(t,h,a,expired.ID)
- if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET turn_deadline=clock_timestamp()-interval '5 seconds' WHERE id=$1",ended.ID);e!=nil{t.Fatal(e)}
+ // Advance the fixture deadline and its matching public metadata atomically.
+ // This is an isolated disposable DB; production journal grants stay immutable.
+ if _,e:=store.DB.Exec(`WITH expired AS (UPDATE bg_account_social.classic_sessions SET turn_deadline=clock_timestamp()-interval '5 seconds' WHERE id=$1 RETURNING id,sequence,turn_deadline) UPDATE bg_account_social.classic_session_events ev SET public_state=jsonb_set(ev.public_state,'{deadline}',to_jsonb(expired.turn_deadline)) FROM expired WHERE ev.session_id=expired.id AND ev.sequence=expired.sequence`,ended.ID);e!=nil{t.Fatal(e)}
  if e:=h.Sessions.Expire(ctx,ended.ID);e!=nil{t.Fatal(e)}
  if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_rooms SET status='in_game' WHERE id=$1",expired.ID);e!=nil{t.Fatal(e)}
  if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_rooms SET updated_at=clock_timestamp()-interval '31 minutes' WHERE id=$1",abandoned.ID);e!=nil{t.Fatal(e)}

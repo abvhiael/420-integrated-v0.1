@@ -35,6 +35,7 @@ func TestBG83MoveHistory(t *testing.T){
   }
   return out
  }
+ for _,query:=range []string{"?after=-1","?after=0&after=1","?after=0&other=1","?after="}{if w:=request(h,"GET",path+query,"",a);w.Code!=400{t.Fatal("invalid cursor",query,w.Code)}}
  opening:=read(h,a,1)
  if len(opening)==0||opening[len(opening)-1].Kind!="opening-roll"{t.Fatal("opening",opening)}
  for i:=0;i<55&&s.Status=="active";i++{

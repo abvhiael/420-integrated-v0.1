@@ -4,6 +4,7 @@ package social
 
 import (
  "context"
+ "encoding/json"
  "net/http"
  "net/http/httptest"
  "os"
@@ -29,11 +30,17 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
    if r.Method!="GET"{r.Header.Set("Origin","https://bonggoggles.420integrated.org")}
    h.ServeHTTP(w,r);return
   }
-  if r.URL.Path=="/account/games"||r.URL.Path=="/games/backgammon/play"{
-   w.Header().Set("Content-Type","text/html; charset=utf-8")
-   _,_=w.Write([]byte(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style><main id="app"></main><script type="module">import{renderApplicationShell}from'/core/app-shell.js';import{createBackgammonRuntime}from'/core/backgammon-runtime.js';const root=document.querySelector('#app');root.innerHTML=renderApplicationShell({pathname:location.pathname,backgammonEnabled:true,accountGamesEnabled:true});window.runtime=createBackgammonRuntime({enabled:true});runtime.bind(root);</script>`));return
+  if r.URL.Path=="/runtime-config.json"{
+   raw,err:=os.ReadFile(filepath.Join(root,"runtime-config.example.json"));if err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
+   var cfg map[string]any;if err=json.Unmarshal(raw,&cfg);err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
+   cfg["socialApiUrl"]="https://social.fixture.example";flags:=cfg["features"].(map[string]any)
+   for _,key:=range []string{"accountSocial","accountGames","classicRooms","classicCommunications","backgammonRestricted"}{flags[key]=true}
+   w.Header().Set("Content-Type","application/json");_ = json.NewEncoder(w).Encode(cfg);return
   }
-  if strings.HasPrefix(r.URL.Path,"/core/")||strings.HasPrefix(r.URL.Path,"/assets/"){files.ServeHTTP(w,r);return}
+  if r.URL.Path=="/account/games"||r.URL.Path=="/games/backgammon/play"{
+   http.ServeFile(w,r,filepath.Join(root,"index.html"));return
+  }
+  if strings.HasPrefix(r.URL.Path,"/core/")||strings.HasPrefix(r.URL.Path,"/assets/")||strings.HasSuffix(r.URL.Path,".css")||r.URL.Path=="/app.js"{files.ServeHTTP(w,r);return}
   http.NotFound(w,r)
  }))
  defer server.Close()

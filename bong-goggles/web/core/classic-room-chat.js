@@ -17,24 +17,24 @@ export function mountRoomChat(root,{client,roomId,principal,actor,win=window}){
  let disposed=false,busy=false,after=0,pending=null,timer,history=[];
  const path='/v1/classic-rooms/'+roomId+'/chat';
  function hide(text){list.replaceChildren();status.textContent=text;send.disabled=true;input.disabled=true;more.hidden=true;after=0;history=[];}
- function render(page){for(const m of page.messages){history.push(m);after=m.sequence;}history=history.slice(-200);list.replaceChildren(...history.map(m=>{const li=el('li');li.append(el('strong',m.displayName+': '),doc.createTextNode(m.body));return li;}));more.hidden=!page.hasMore;status.textContent='Connected · only room participants';input.disabled=false;send.disabled=false;}
+ function render(page){for(const m of page.messages){history.push(m);after=m.sequence;}history=history.slice(-200);list.replaceChildren(...history.map(m=>{const li=el('li');li.append(el('strong',m.displayName+': '),doc.createTextNode(m.body));return li;}));more.hidden=!page.hasMore;status.textContent='Connected · only room participants';input.disabled=false;send.disabled=!!pending;}
  async function sync(){
-  if(disposed||busy)return;busy=true;send.disabled=true;
+  if(disposed||busy)return;busy=true;const sending=pending;send.disabled=!!sending;
   try{
    if(await principal()!==actor){pending=null;hide('Room chat access changed');return;}
-   const r=await client.request(path+'?after='+after,pending?{method:'POST',body:pending}:{});
+   const r=await client.request(path+'?after='+after,sending?{method:'POST',body:sending}:{});
    if(disposed)return;
    if([401,403,404].includes(r.status)){pending=null;hide('Room chat access unavailable');return;}
    if(r.status===400||r.status===409){pending=null;hide('Message rejected');return;}
    const page=validateRoomChat(r,roomId,after);
    if(!page||await principal()!==actor){hide('Room chat reconnecting');return;}
    if(disposed)return;
-   if(pending){pending=null;input.value='';}
+   if(sending&&pending===sending){pending=null;input.value='';}
    render(page);
   }catch{if(!disposed)hide('Room chat reconnecting');}
-  finally{busy=false;if(!disposed){win.clearTimeout(timer);timer=win.setTimeout(sync,4000);}}
+  finally{busy=false;if(!disposed){win.clearTimeout(timer);timer=win.setTimeout(sync,pending&&!sending&&!input.disabled?0:4000);}}
  }
- form.addEventListener('submit',e=>{e.preventDefault();if(disposed||busy||pending||input.disabled)return;const body=input.value.trim();if(!body||[...body].length>500)return;pending={requestId:win.crypto.randomUUID(),body};void sync();});
+ form.addEventListener('submit',e=>{e.preventDefault();if(disposed||pending||input.disabled)return;const body=input.value.trim();if(!body||[...body].length>500)return;pending={requestId:win.crypto.randomUUID(),body};send.disabled=true;void sync();});
  more.addEventListener('click',()=>void sync());win.addEventListener('online',sync);
  void sync();
  return {destroy(){disposed=true;pending=null;history=[];win.clearTimeout(timer);win.removeEventListener('online',sync);root.replaceChildren();}};

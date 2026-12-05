@@ -43,3 +43,11 @@
 [data-bg-live] .classic-room-chat textarea{display:block;width:100%;resize:vertical;max-height:100px}
 @media(min-width:851px) and (min-height:600px){[data-bg-live]{height:100dvh;overflow:hidden}.bg-live-layout{grid-template-rows:minmax(0,1fr)}.bg-gameplay__board svg{max-height:100%}}
 @media(max-width:850px),(max-height:599px){.bg-live-layout{grid-template-columns:minmax(0,1fr)}.bg-gameplay__board svg{height:auto}.bg-gameplay__board{flex:none}[data-bg-live] .classic-room-chat{min-height:220px;max-height:360px}}
+
+/* Direct manipulation: avoid double-tap delay and show immediate feedback. */
+[data-bg-hit],[data-bg-checker-hit]{cursor:pointer;touch-action:manipulation}
+[data-bg-hit]:hover,[data-bg-checker-hit]:hover{stroke:#fff6b2;stroke-width:9}
+[data-bg-selected=true]{stroke:#ffe05b;stroke-width:9}
+[data-bg-interactive] button{touch-action:manipulation;cursor:pointer;min-height:36px}
+[data-bg-interactive] button:active:not(:disabled){background:#eac65a;color:#172419}
+[data-bg-interactive] button:disabled{cursor:wait}

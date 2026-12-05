@@ -33,7 +33,8 @@ contract Bn254MultiProvider420 is IRandomnessVerifier420 {
         bytes calldata proof
     ) external view returns (bool) {
         if (proof.length != members.length * 128) return false;
-        bytes32 acc = keccak256(abi.encode(SUITE, block.chainid, address(this), configurationHash, requestId, domain, purpose));
+        bytes32 acc =
+            keccak256(abi.encode(SUITE, block.chainid, address(this), configurationHash, requestId, domain, purpose));
         for (uint256 i; i < members.length; ++i) {
             Bn254RandomnessVerifier420 member = Bn254RandomnessVerifier420(members[i]);
             if (address(member).codehash != codeHashes[i]) return false;

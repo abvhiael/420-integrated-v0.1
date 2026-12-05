@@ -42,7 +42,11 @@ contract Bn254Threshold420 is Bn254RandomnessVerifier420 {
         Point memory u,
         Point memory v
     ) public view returns (uint256) {
-        return uint256(keccak256(abi.encode(configurationHash, block.chainid, address(this), requestId, domain, purpose, index, gamma, u, v))) % Q;
+        return uint256(
+            keccak256(
+            abi.encode(configurationHash, block.chainid, address(this), requestId, domain, purpose, index, gamma, u, v)
+        )
+        ) % Q;
     }
 
     function inverse(
@@ -77,7 +81,9 @@ contract Bn254Threshold420 is Bn254RandomnessVerifier420 {
             if (!_valid(gamma)) return false;
             Point memory u = _add(_mul(Point(1, 2), s), _mul(shareKeys[index - 1], Q - c));
             Point memory v = _add(_mul(h, s), _mul(gamma, Q - c));
-            if (!_valid(u) || !_valid(v) || c != shareChallenge(requestId, domain, purpose, index, gamma, u, v)) return false;
+            if (!_valid(u) || !_valid(v) || c != shareChallenge(requestId, domain, purpose, index, gamma, u, v)) {
+                return false;
+            }
             uint256 numerator = 1;
             uint256 denominator = 1;
             for (uint256 j; j < threshold; ++j) {

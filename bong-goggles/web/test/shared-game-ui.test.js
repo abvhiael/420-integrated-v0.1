@@ -177,3 +177,21 @@ test('BC-0.3 shared styles and navigation accessibility ship with the web app',a
  assert.equal((html.match(/data-route="classic-game"/g)||[]).length,8);
  assert.match(html,/aria-current="page">History<\/a>/);
 });
+
+test('production Backgammon play uses official artwork and a dedicated chat without community shell',async()=>{
+ const html=renderApplicationShell({pathname:'/games/backgammon/play',backgammonEnabled:true});
+ assert.match(html,/class="bg-fullscreen"/);
+ assert.match(html,/bonggoggles-backgammon-logo\.png/);
+ const css=await readFile(new URL('../backgammon.css',import.meta.url),'utf8');
+ assert.match(css,/bonggoggles-backgammon-wallpaper\.png/);
+ const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(index,/href="\/backgammon\.css"/);
+ assert.doesNotMatch(html,/<style>/);
+ assert.match(html,/data-bg-chat/);
+ assert.match(html,/data-bg-table/);
+ assert.doesNotMatch(html,/class="app-rail"|class="app-sidebar"|Canonical state|Your Community|Upcoming Events|Discover People/);
+ const disabled=renderApplicationShell({pathname:'/games/backgammon/play',backgammonEnabled:false});
+ assert.doesNotMatch(disabled,/class="bg-fullscreen"/);
+ const other=renderApplicationShell({pathname:'/games/chess/play',backgammonEnabled:true});
+ assert.doesNotMatch(other,/class="bg-fullscreen"/);
+});

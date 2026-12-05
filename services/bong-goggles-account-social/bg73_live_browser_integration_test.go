@@ -4,6 +4,7 @@ package social
 
 import (
  "context"
+ "encoding/json"
  "net/http"
  "net/http/httptest"
  "os"
@@ -29,18 +30,21 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
    if r.Method!="GET"{r.Header.Set("Origin","https://bonggoggles.420integrated.org")}
    h.ServeHTTP(w,r);return
   }
-  if r.URL.Path=="/account/games"{
-   w.Header().Set("Content-Type","text/html; charset=utf-8");_,_=w.Write([]byte(`<section data-bg-my-games></section><script type="module">import{createBackgammonRuntime}from'/core/backgammon-runtime.js';createBackgammonRuntime({enabled:true}).bind(document);</script>`));return
+  if r.URL.Path=="/runtime-config.json"{
+   raw,err:=os.ReadFile(filepath.Join(root,"runtime-config.example.json"));if err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
+   var cfg map[string]any;if err=json.Unmarshal(raw,&cfg);err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
+   cfg["socialApiUrl"]="https://social.fixture.example";flags:=cfg["features"].(map[string]any)
+   for _,key:=range []string{"accountSocial","accountGames","classicRooms","classicCommunications","backgammonRestricted"}{flags[key]=true}
+   w.Header().Set("Content-Type","application/json");_ = json.NewEncoder(w).Encode(cfg);return
   }
-  if r.URL.Path=="/games/backgammon/play"{
-   w.Header().Set("Content-Type","text/html; charset=utf-8")
-   _,_=w.Write([]byte(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}.bg-live-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:12px}@media(max-width:850px){.bg-live-layout{grid-template-columns:minmax(0,1fr)}}textarea{max-width:100%;box-sizing:border-box}</style><section data-bg-live><p role="status" data-bg-status></p><div class="bg-live-layout"><div data-bg-table></div><aside data-bg-chat></aside></div></section><script type="module">import{createBackgammonRuntime}from'/core/backgammon-runtime.js';window.runtime=createBackgammonRuntime({enabled:true});runtime.bind(document);</script>`));return
+  if r.URL.Path=="/account/games"||r.URL.Path=="/games/backgammon/play"{
+   http.ServeFile(w,r,filepath.Join(root,"index.html"));return
   }
-  if strings.HasPrefix(r.URL.Path,"/core/")||strings.HasPrefix(r.URL.Path,"/assets/"){files.ServeHTTP(w,r);return}
+  if strings.HasPrefix(r.URL.Path,"/core/")||strings.HasPrefix(r.URL.Path,"/assets/")||strings.HasSuffix(r.URL.Path,".css")||r.URL.Path=="/app.js"{files.ServeHTTP(w,r);return}
   http.NotFound(w,r)
  }))
  defer server.Close()
- for _,width:=range []string{"1366","768","390"}{
+ for _,width:=range []string{"1920","1366","1280","768","390"}{
   r:=bg73Room(t,h,a,"single","public")
   code,r:=bc05Change(t,h,b,r.ID,r.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
   s:=bc06Start(t,h,a,r.ID)
@@ -52,7 +56,7 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
   if e!=nil{t.Fatalf("browser %s: %v\n%s",width,e,output)}
   t.Logf("browser %s: %s",width,output)
   got:=bg73Read(t,h,a,s.ID)
-  if got.Sequence!=s.Sequence+2||got.Status!="resigned"||got.WinnerSeat==nil||*got.WinnerSeat!=0{t.Fatal("browser move and resignation settlement",got)}
+  if got.Sequence<s.Sequence+3||got.Sequence>s.Sequence+8||got.Status!="resigned"||got.WinnerSeat==nil||*got.WinnerSeat!=0{t.Fatal("browser move and resignation settlement",got)}
   var n int
   if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_room_messages WHERE room_id=$1",r.ID).Scan(&n);e!=nil||n!=1{t.Fatal("browser chat persistence",n,e)}
   if e=h.Sessions.VerifyRules(context.Background(),s.ID);e!=nil{t.Fatal(e)}

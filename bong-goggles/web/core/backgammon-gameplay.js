@@ -38,9 +38,8 @@ export function mountBackgammonGameplay(root,initial){
  const doc=root.ownerDocument;
  const node=(tag,cls='',text='')=>{const e=doc.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e;};
  const shell=node('section','bg-gameplay');shell.setAttribute('aria-label','Backgammon gameplay');
- const style=node('style','','.bg-gameplay{box-sizing:border-box;background:#24271f url('+asset+'bonggoggles-backgammon-wallpaper.png) center/cover;color:#fff;padding:clamp(8px,2vw,24px);border-radius:14px;max-width:100%;overflow:hidden}.bg-gameplay *{box-sizing:border-box}.bg-gameplay h2,.bg-gameplay h3,.bg-gameplay p{margin:0 0 6px}.bg-gameplay__match,.bg-gameplay__player,.bg-gameplay__board,.bg-gameplay__history{background:rgba(19,24,19,.92);padding:10px;border-radius:10px;min-width:0}.bg-gameplay__players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.bg-gameplay__player[data-active=true]{outline:2px solid #eac65a}.bg-gameplay__player h3{overflow-wrap:anywhere}.bg-gameplay__player img{width:44px;height:44px;object-fit:cover;border-radius:50%;float:left;margin-right:8px}.bg-gameplay__board svg{max-height:64vh;width:100%;height:auto}.bg-gameplay button{min-height:44px;margin:3px;padding:6px 10px;white-space:normal;color:#171a12;background:#e9e8d8;border:1px solid #87956c;border-radius:5px}.bg-gameplay button:focus-visible{outline:3px solid #ffe56a;outline-offset:2px}.bg-gameplay button[aria-pressed=true]{background:#eac65a}.bg-gameplay button:disabled{opacity:.55}.bg-gameplay__history{margin-top:8px}.bg-gameplay__history ol{padding-left:24px;margin:6px 0}.bg-gameplay__stats{display:flex;flex-wrap:wrap;gap:6px 12px;clear:both}.bg-gameplay__stats span{font-variant-numeric:tabular-nums}.bg-gameplay__notice{font-weight:700;color:#ffe18b}@media(max-width:480px){.bg-gameplay{padding:6px}.bg-gameplay__player{padding:6px}.bg-gameplay__player img{width:32px;height:32px}.bg-gameplay__board{padding:4px}}@media(forced-colors:active){.bg-gameplay__player[data-active=true]{outline:3px solid Highlight}.bg-gameplay button[aria-pressed=true]{border:3px solid Highlight}}');
  const match=node('header','bg-gameplay__match'),panels=node('div','bg-gameplay__players'),board=node('div','bg-gameplay__board'),history=node('section','bg-gameplay__history');
- shell.append(style,match,panels,board,history);
+ shell.append(match,panels,board,history);
  const avatarFiles=['01-mascot','02-bearded-beanie','03-bucket-hat','04-peace-sign-elder','05-purple-punk','06-locs-headband','07-cowboy','08-redhead-headphones','09-bearded-cap','10-silver-haired','11-rocker-headphones','12-goth-beanie','13-striped-beanie','14-hooded-woman','15-striped-beanie','16-silver-beard','17-purple-headphones','18-alien','19-bulldog','20-cat','21-bear','22-raven','23-skeleton','24-snowman','25-leprechaun'];
  avatarFiles[12]='13-wide-brim-elder';
  function render(){
@@ -51,7 +50,7 @@ export function mountBackgammonGameplay(root,initial){
   panels.replaceChildren();
   for(const i of [1-seat,seat]){
    const p=players[i],stats=s.players[i],card=node('article','bg-gameplay__player');card.dataset.active=String(!closed&&stats.active);card.dataset.seat=String(i);
-   const image=node('img');image.src=asset+'backgammon-avatar-'+avatarFiles[p.avatar-1]+'.png';image.alt='';
+   const image=node('img');image.src=asset+'backgammon-avatar-'+avatarFiles[p.avatar-1]+'.png';image.alt='';image.width=44;image.height=44;
    const name=node('h3','',p.name),role=node('p','',(i===seat?'You':'Opponent')+' · '+stats.color+(p.computer?' · Computer'+(p.difficulty?' ('+p.difficulty+')':''):' · '+(p.connection==='unknown'?'Connection unknown':p.connection)));
    const details=node('div','bg-gameplay__stats');
    for(const [label,value] of [['Score',s.scores[i]],['Pips',stats.pips],['On board/bar',stats.remaining],['Bar',stats.bar],['Off',stats.off]])details.append(node('span','',label+': '+value));

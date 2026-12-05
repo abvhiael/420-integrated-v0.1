@@ -164,6 +164,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   if nextController!="human"&&nextController!="bot"{return false,ErrUnavailable}
   rec.TurnSeat=&turn;nextSeat=turn
   if salad{frame,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=wordSaladDeadline(frame.Variant,now);deadline=rec.Deadline
+  }else if game==BackgammonGameID{due:=now.Add(24*time.Hour);rec.Deadline=&due;deadline=due
   }else if !chess&&(game!="checkers"||rec.Deadline!=nil){due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
   }else if rec.Deadline!=nil{
    frame,err:=adapter.decode(next);if err!=nil{return false,err}

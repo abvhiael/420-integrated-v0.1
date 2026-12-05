@@ -6,9 +6,9 @@ import {mountBackgammonGameplay} from './backgammon-gameplay.js';
 import {isSubjectID} from './account-social.js';
 export function createBackgammonRuntime({enabled=false,win=window,doc=document,fetchImpl=fetch}={}){
  const id=()=>win.location.pathname==='/games/backgammon/play'?new URLSearchParams(win.location.search).get('session'):null;
- let historyHost=null,historyGeneration=0;let target=id(),host=null,board=null,chat=null,chatKey=null,moveHistory=null,moveHistoryKey=null,timer=null,disposed=false;
+ let historyHost=null,historyGeneration=0,lifecycleKey=null;let target=id(),host=null,board=null,chat=null,chatKey=null,moveHistory=null,moveHistoryKey=null,timer=null,disposed=false;
  const c=new BackgammonController({enabled,fetchImpl,onChange:paint});
- function clear(){board?.destroy();board=null;host?.querySelector('[data-bg-lifecycle]')?.remove();}
+ function clear(){lifecycleKey=null;board?.destroy();board=null;host?.querySelector('[data-bg-lifecycle]')?.remove();}
  function clearHistory(){moveHistory?.destroy();moveHistory=null;moveHistoryKey=null;host?.querySelector('[data-bg-move-history]')?.remove();}
  function clearChat(){clearHistory();chat?.destroy();chat=null;chatKey=null;}
  function paint(){
@@ -19,12 +19,14 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   const chatHost=host.querySelector('[data-bg-chat]');
   if(!s||!c.actor||['guest','denied'].includes(c.state.status))clearChat();
   else if(ready&&chatHost&&chatKey!==s.roomId+':'+c.actor){clearChat();chatKey=s.roomId+':'+c.actor;chat=mountRoomChat(chatHost,{client:c.client,roomId:s.roomId,principal:()=>c.principal(),actor:c.actor,win});}
-  if(!ready)clearHistory();
-  if(ready&&s&&c.actor&&moveHistoryKey!==s.id+':'+c.actor){clearHistory();const root=doc.createElement('aside');root.dataset.bgMoveHistory='';table.after(root);moveHistoryKey=s.id+':'+c.actor;moveHistory=mountBackgammonHistory(root,{client:c.client,id:s.id,actor:c.actor,principal:()=>c.principal(),win});}
-  if(!ready||!s||s.id!==target){clear();table.replaceChildren();return;}
+  if(!ready&&!['submitting','recovering'].includes(c.state.status))clearHistory();
+  if(ready&&s&&c.actor&&moveHistoryKey!==s.id+':'+c.actor){clearHistory();const root=doc.createElement('aside');root.dataset.bgMoveHistory='';(host.querySelector('[data-bg-extras]')??table.parentElement).append(root);moveHistoryKey=s.id+':'+c.actor;moveHistory=mountBackgammonHistory(root,{client:c.client,id:s.id,actor:c.actor,principal:()=>c.principal(),win});}
+  if(!s||s.id!==target||['guest','denied','loading','idle'].includes(c.state.status)){clear();table.replaceChildren();return;}
+  if(!ready){table.inert=true;return;}table.inert=false;
   let lifecycle=host.querySelector('[data-bg-lifecycle]');
-  if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';table.after(lifecycle);}
-  lifecycle.replaceChildren();
+  if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';(host.querySelector('[data-bg-extras]')??table.parentElement).prepend(lifecycle);}
+  const key=s.id+':'+s.sequence+':'+s.status;
+  if(lifecycleKey!==key){lifecycleKey=key;lifecycle.replaceChildren();
   const control=doc.createElement('button');control.type='button';
   const message=doc.createElement('p');message.setAttribute('role','status');
   const current=()=>target===id()&&c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session?.sequence===s.sequence&&!c.busy;
@@ -36,7 +38,7 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
    control.textContent='Request rematch';
    control.addEventListener('click',async()=>{if(!current())return;control.disabled=true;const room=await c.rematch();if(room&&target===id())win.location.assign('/games/rooms/'+room);else{message.textContent='Rematch not confirmed. Retry or check Multiplayer Rooms.';control.disabled=false;}});
   }
-  lifecycle.append(message,control);
+  lifecycle.append(message,control);}
   const props={view:s.view,seat:s.seat,sequence:s.sequence,legal:c.state.actions,players:c.state.players,submitAction:(a,n)=>c.act(a,n),sessionStatus:s.status,winnerSeat:s.winnerSeat};
   try{if(!board)board=mountBackgammonGameplay(table,props);else board.update(props);}catch{clear();host.querySelector('[data-bg-status]').textContent='Invalid match projection';}
  }
@@ -49,13 +51,13 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   const actor=await c.principal(),r=await c.client.request('/v1/classic-sessions');
   if(!current())return;
   if(r.status!==200||r.data?.onChain!==false||r.data?.wager!==false||r.data?.rewards!==false||!Array.isArray(r.data.sessions)||r.data.sessions.length>50)throw Error('Unverified sessions');
-  const statistics=normalizeBackgammonStatistics(await c.client.request('/v1/classic-sessions/history-backgammon'));
+  let statistics=null;try{statistics=normalizeBackgammonStatistics(await c.client.request('/v1/classic-sessions/history-backgammon'));}catch{}
   if(await c.principal()!==actor)throw Error('Identity changed');
   if(!current())return;
-  const list=r.data.sessions.filter(s=>s.gameId==='backgammon'&&isSubjectID(s.id)&&isSubjectID(s.roomId)&&s.status==='active');
+  const list=r.data.sessions.filter(s=>s.gameId==='backgammon'&&isSubjectID(s.id)&&isSubjectID(s.roomId)&&['active','finished','resigned','timed_out'].includes(s.status));
   const heading=doc.createElement('h2');heading.textContent='Backgammon My Games';root.replaceChildren(heading);
   if(!list.length){const p=doc.createElement('p');p.textContent='No active Backgammon matches.';root.append(p);}
-  for(const s of list){const a=doc.createElement('a');a.href='/games/backgammon/play?session='+s.id;a.textContent='Resume Backgammon · '+s.id.slice(0,8);const p=doc.createElement('p');p.append(a);root.append(p);}
+  for(const s of list){const a=doc.createElement('a');a.href='/games/backgammon/play?session='+s.id;a.textContent=(s.status==='active'?'Resume Backgammon':'View Backgammon · '+s.status)+' · '+s.id.slice(0,8);const p=doc.createElement('p');p.append(a);root.append(p);}
   if(statistics)renderBackgammonStatistics(root,statistics);
   else{const p=doc.createElement('p');p.textContent='Verified Backgammon statistics unavailable. Refresh to retry.';root.append(p);}
  }catch(e){if(current())root.textContent=e.status===401?'Sign in with 420ID to recover Backgammon matches.':'Backgammon sessions unavailable. Refresh to retry.';}
@@ -68,5 +70,5 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
  const next=root.querySelector('[data-bg-live]');if(next&&isSubjectID(id())&&next!==host){clear();clearChat();host=next;paint();void refresh();}
  }
  win.addEventListener('online',refresh);win.addEventListener('offline',refresh);
- return {bind,refresh,invalidate,destroy(){disposed=true;historyGeneration++;historyHost=null;win.clearTimeout(timer);clear();clearChat();c.reset();win.removeEventListener('online',refresh);win.removeEventListener('offline',refresh);}};
+ return {bind,refresh,invalidate,preserve(root){return enabled&&isSubjectID(id())&&target===id()&&host?.isConnected&&root.contains(host);},destroy(){disposed=true;historyGeneration++;historyHost=null;win.clearTimeout(timer);clear();clearChat();c.reset();win.removeEventListener('online',refresh);win.removeEventListener('offline',refresh);}};
 }

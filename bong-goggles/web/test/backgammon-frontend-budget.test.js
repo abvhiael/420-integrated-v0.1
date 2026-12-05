@@ -18,9 +18,9 @@ test('missing, duplicated, zero, invalid and oversized modules fail closed',()=>
  }
 });
 
-import {backgammonReleaseCaps,backgammonReleaseLimit,measureBackgammonReleaseGrowth} from '../scripts/backgammon-frontend-budget.mjs';
+import {backgammonReleaseCaps,backgammonProductionFixCaps,backgammonReleaseLimit,measureBackgammonReleaseGrowth} from '../scripts/backgammon-frontend-budget.mjs';
 test('BG-11 release growth is separately charged exactly once, with unchanged historical sizes',()=>{
- const fixtures=()=>Object.entries(backgammonReleaseCaps).map(([path,{baseline,cap}])=>({path,size:baseline+cap}));
+ const fixtures=()=>Object.entries(backgammonReleaseCaps).map(([path,{baseline,cap}])=>({path,size:baseline+cap+(backgammonProductionFixCaps[path]??0)}));
  const f=fixtures();f.push({path:'core/chess-ui.js',size:100});
  const total=f.reduce((s,x)=>s+x.size,0);
  assert.equal(measureBackgammonReleaseGrowth(f,normalize),backgammonReleaseLimit);
@@ -29,6 +29,8 @@ test('BG-11 release growth is separately charged exactly once, with unchanged hi
  assert.equal(f.reduce((s,x)=>s+x.size,0)+backgammonReleaseLimit,total);
  assert.equal(measureBackgammonReleaseGrowth(f,normalize),0);
  const bad=fixtures();bad[0].size++;
+ const shell=fixtures();shell.find(x=>x.path==='core/app-shell.js').size++;
+ assert.throws(()=>measureBackgammonReleaseGrowth(shell,normalize),/release growth exceeded/);
  assert.throws(()=>measureBackgammonReleaseGrowth(bad,normalize),/release growth exceeded/);
  assert.throws(()=>measureBackgammonReleaseGrowth(fixtures().slice(1),normalize),/invalid release file/);
  assert.throws(()=>measureBackgammonReleaseGrowth([...fixtures(),fixtures()[0]],normalize),/invalid release file/);

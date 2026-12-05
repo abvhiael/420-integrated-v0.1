@@ -272,6 +272,7 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
    }else if controller!="human"{return empty,ErrUnavailable}
    oldTurn:=*rec.TurnSeat;rec.TurnSeat=&turn;next=turn
    if salad{if kind!="resign"||turn!=oldTurn{rec.Deadline=wordSaladDeadline(room.Format,now)};deadline=rec.Deadline;kind="move"
+   }else if rec.GameID==BackgammonGameID{d:=now.Add(24*time.Hour);rec.Deadline=&d;deadline=d
    }else if !chess&&(!checkers||rec.Deadline!=nil){d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
    }else if chess&&rec.Deadline!=nil{
     frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err}

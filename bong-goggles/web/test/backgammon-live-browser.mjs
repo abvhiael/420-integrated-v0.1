@@ -2,14 +2,15 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const {BG73_BASE:base,BG73_SESSION:session,BG73_ROOM:room,BG73_COOKIE_NAME:name,BG73_COOKIE_A:a,BG73_COOKIE_B:b,BG73_COOKIE_OUTSIDER:outsider}=process.env;
 const width=Number(process.env.BG73_WIDTH);
-assert.ok(base?.startsWith('https://')&&session&&room&&name&&a&&b&&outsider&&[1366,768,390].includes(width));
+const height=width===1920?1080:width===1366?768:width===1280?720:900;
+assert.ok(base?.startsWith('https://')&&session&&room&&name&&a&&b&&outsider&&[1920,1366,1280,768,390].includes(width));
 const url=base+'/games/backgammon/play?session='+session;
 const api='/social-api/v1/classic-sessions/'+session;
 const browser=await chromium.launch({headless:true});
 try{
  const errors=[];
  async function open(value){
-  const context=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true});
+  const context=await browser.newContext({viewport:{width,height},ignoreHTTPSErrors:true});
   await context.addCookies([{name,value,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
@@ -21,6 +22,15 @@ try{
  const ready=async p=>{await p.locator('[data-bg-status]').filter({hasText:'Authenticated Backgammon match'}).waitFor();await p.locator('.bg-gameplay__player').last().waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};
  const read=p=>p.evaluate(async path=>{const r=await fetch(path);if(!r.ok)throw Error('read '+r.status);return (await r.json()).session;},api);
  await Promise.all([ready(A.page),ready(B.page)]);
+ const assertLayout=async p=>{
+  await p.locator('.bg-top img').evaluate(img=>img.decode());
+  await p.evaluate(async()=>{const bg=getComputedStyle(document.querySelector('[data-bg-live]')).backgroundImage;const src=bg.startsWith('url(')?bg.slice(4,-1).replace(/^['"]|['"]$/g,''):null;if(!src)throw Error('Wallpaper missing');const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)throw Error('Wallpaper unavailable');});
+  const layout=await p.evaluate(()=>{window.scrollTo(0,0);const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};return {logo:rect('.bg-top img'),board:rect('[data-bg-interactive] svg'),controls:rect('[aria-label="Board actions"]'),chat:rect('[data-bg-chat]'),stage:rect('.bg-stage'),avatars:[...document.querySelectorAll('.bg-gameplay__player img')].map(x=>({width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height,loaded:x.complete&&x.naturalWidth>0})),rails:document.querySelectorAll('.app-rail,.app-sidebar').length,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,innerWidth,innerHeight};});
+  assert.equal(layout.rails,0);assert.ok(layout.avatars.every(x=>x.loaded&&x.width>=40&&x.width<=48&&x.height>=40&&x.height<=48),JSON.stringify(layout));assert.ok(layout.logo.width>0&&layout.logo.top>=0&&layout.logo.bottom<=layout.innerHeight,JSON.stringify(layout));assert.ok(layout.scrollWidth<=layout.innerWidth,JSON.stringify(layout));
+  if(width>=1280){assert.ok(layout.chat.left>=layout.stage.right-1&&Math.abs(layout.chat.top-layout.stage.top)<=2,JSON.stringify(layout));assert.ok(layout.board.height>=200&&layout.board.top>=0&&layout.board.bottom<=height+1&&layout.controls.bottom<=height+1&&layout.scrollHeight<=height+1,JSON.stringify(layout));}
+  console.log('Backgammon viewport acceptance '+width+'x'+height+' '+JSON.stringify(layout));
+ };
+ await Promise.all([assertLayout(A.page),assertLayout(B.page)]);
  const history=p=>p.locator('[data-bg-move-history]');
  await Promise.all([history(A.page).getByText(/Opening roll/).waitFor(),history(B.page).getByText(/Opening roll/).waitFor()]);
  assert.deepEqual(await history(A.page).locator('li').allTextContents(),await history(B.page).locator('li').allTextContents());
@@ -32,6 +42,9 @@ try{
  const legal=await actor.page.evaluate(async path=>(await (await fetch(path+'/backgammon-actions')).json()).actions,api);
  const move=legal.find(x=>x.type==='move');assert.ok(move);
  let requestId,committed=false;
+ const mounted=await actor.page.locator('[data-bg-live]').elementHandle();
+ const chatMounted=await actor.page.locator('[data-bg-chat]').elementHandle();
+ let navigations=0;actor.page.on('framenavigated',frame=>{if(frame===actor.page.mainFrame())navigations++;});
  // Drop only the response after the real handler commits. Reload before
  // permitting any successful retry; the persistent original ID must survive.
  await actor.page.route('**'+api+'/action',async route=>{
@@ -47,11 +60,14 @@ try{
  await actor.page.waitForTimeout(300);
  for(let i=0;i<100&&!committed;i++)await actor.page.waitForTimeout(50);
  assert.ok(committed);
+ assert.equal(actor.page.url(),url);assert.equal(navigations,0);
+ assert.equal(await mounted.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-live]')),true);
+ assert.equal(await chatMounted.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-chat]')),true);
  assert.equal((await read(other.page)).sequence,before.sequence+1);
  // Close the entire browser context, preserving only genuine browser storage.
  const state=await actor.context.storageState();
  await actor.context.close();
- actor.context=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true,storageState:state});
+ actor.context=await browser.newContext({viewport:{width,height},ignoreHTTPSErrors:true,storageState:state});
  actor.page=await actor.context.newPage();actor.page.on('pageerror',e=>errors.push(e.message));
  await actor.page.goto(base+'/account/games');
  await actor.page.locator('a[href="/games/backgammon/play?session='+session+'"]').click();
@@ -92,17 +108,42 @@ try{
  assert.deepEqual(await history(actor.page).locator('li').allTextContents(),await history(other.page).locator('li').allTextContents());
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
+ // Complete the current turn through real UI controls, then test a normal roll.
+ let actionsExecuted=0,rolled=false;
+ for(let n=0;n<6&&!rolled;n++){
+  const snapshot=await read(A.page),peer=snapshot.turnSeat===0?A:B;
+  await ready(peer.page);
+  const actions=await peer.page.evaluate(async path=>(await (await fetch(path+'/backgammon-actions')).json()).actions,api);
+  const action=actions.find(x=>x.type==='roll')??actions.find(x=>x.type==='move'||x.type==='pass');
+  assert.ok(action,'Expected a legal move, pass or roll');
+  const game=await peer.page.locator('[data-bg-live]').elementHandle(),chat=await peer.page.locator('[data-bg-chat]').elementHandle();
+  let navigation=0;const watch=frame=>{if(frame===peer.page.mainFrame())navigation++;};peer.page.on('framenavigated',watch);
+  if(action.type==='move'){
+   await peer.page.locator('[data-bg-control="'+action.move.from+'"]').click();
+   await peer.page.locator('[data-bg-control="'+action.move.to+'"]').click();
+   const die=peer.page.locator('[data-bg-die="'+action.move.die+'"]');if(await die.count())await die.click();
+  }else await peer.page.locator('[data-bg-command="'+action.type+'"]').click();
+  await peer.page.waitForFunction(async ({api,seq})=>{const r=await fetch(api);return r.ok&&(await r.json()).session.sequence===seq+1;},{api,seq:snapshot.sequence});
+  await ready(peer.page);assert.equal(peer.page.url(),url);assert.equal(navigation,0);
+  assert.equal(await game.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-live]')),true);
+  assert.equal(await chat.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-chat]')),true);
+  peer.page.off('framenavigated',watch);actionsExecuted++;rolled=action.type==='roll';
+ }
+ assert.ok(rolled,'No independent normal dice roll executed');
+ const postRoll=await read(A.page);assert.equal(postRoll.sequence,after.sequence+actionsExecuted);
+ console.log('Normal dice roll and checker actions preserve URL and mounted game/chat: '+width+'; sequence '+postRoll.sequence);
  const message='BG75B literal <script>window.__bgInjected=true</script> <img src=x onerror=window.__bgInjected=true> '+width;
- let messageID,chatCommitted=false;
+ let messageID,chatCommitted=false,allowChatRetry=false;
  await A.page.route('**/classic-rooms/'+room+'/chat?*',async route=>{
   if(route.request().method()!=='POST'){await route.continue();return;}
   const payload=route.request().postDataJSON();
   if(!messageID){messageID=payload.requestId;const r=await route.fetch();assert.equal(r.status(),200);chatCommitted=true;await route.abort('failed');return;}
-  assert.equal(payload.requestId,messageID);await route.continue();
+  assert.equal(payload.requestId,messageID);if(!allowChatRetry){await route.abort('failed');return;}await route.continue();
  });
  await A.page.locator('.classic-room-chat textarea').fill(message);
  await A.page.getByRole('button',{name:'Send',exact:true}).click();
  await A.page.locator('.classic-room-chat [role=status]').filter({hasText:'reconnecting'}).waitFor();assert.ok(chatCommitted);
+ allowChatRetry=true;
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));
  await A.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
  await B.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
@@ -117,6 +158,7 @@ try{
   assert.equal(await page.locator('.bg-gameplay__player').count(),2);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
+ await assertLayout(A.page);await assertLayout(B.page);
  await A.page.screenshot({path:'backgammon-live-'+width+'-a.png'});
  await B.page.screenshot({path:'backgammon-live-'+width+'-b.png'});
  await A.context.clearCookies();await A.page.evaluate(()=>dispatchEvent(new Event('online')));
@@ -125,7 +167,7 @@ try{
  // Reauthenticate with the original real fixture credential after revocation.
  await A.context.addCookies([{name,value:a,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));await ready(A.page);
- assert.equal((await read(A.page)).sequence,after.sequence);
+ assert.equal((await read(A.page)).sequence,postRoll.sequence);
  // Switch to a different authenticated principal in the same browser.
  await A.context.clearCookies();await A.context.addCookies([{name,value:outsider,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));
@@ -154,6 +196,7 @@ try{
  const lobby=(await next.json()).room;
  assert.equal(lobby.gameId,'backgammon');
  assert.equal(lobby.variantId,ended.privateView.target?'match-'+ended.privateView.target:'single');
+ assert.equal(ended.sequence,postRoll.sequence+1);
  console.log('BG81 authenticated browser resignation, cancellation and consent rematch passed at '+width);
  assert.deepEqual(errors,[]);
  console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);

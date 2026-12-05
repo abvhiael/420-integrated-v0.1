@@ -52,8 +52,10 @@ try{
   if(!requestId){requestId=body.requestId;const response=await route.fetch();assert.equal(response.status(),200);committed=true;}
   assert.equal(body.requestId,requestId);await route.abort('failed');
  });
- await actor.page.locator('[data-bg-control="'+move.move.from+'"]').click();
- await actor.page.locator('[data-bg-control="'+move.move.to+'"]').click();
+ await actor.page.locator('[data-bg-checker-hit="'+move.move.from+'"]').last().click();
+ await actor.page.locator('[data-bg-checker-hit="'+move.move.from+'"][data-bg-selected="true"]').last().waitFor();
+ const target=actor.page.locator('[data-bg-checker-hit="'+move.move.to+'"]').last();
+ if(await target.count())await target.click();else await actor.page.locator('[data-bg-hit="'+move.move.to+'"][data-bg-target="destination"]').click();
  const die=actor.page.locator('[data-bg-die="'+move.move.die+'"]');
  if(await die.count())await die.click();
  await actor.page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('bg.pending.v1:')));
@@ -119,8 +121,10 @@ try{
   const game=await peer.page.locator('[data-bg-live]').elementHandle(),chat=await peer.page.locator('[data-bg-chat]').elementHandle();
   let navigation=0;const watch=frame=>{if(frame===peer.page.mainFrame())navigation++;};peer.page.on('framenavigated',watch);
   if(action.type==='move'){
-   await peer.page.locator('[data-bg-control="'+action.move.from+'"]').click();
-   await peer.page.locator('[data-bg-control="'+action.move.to+'"]').click();
+   await peer.page.locator('[data-bg-checker-hit="'+action.move.from+'"]').last().click();
+   await peer.page.locator('[data-bg-checker-hit="'+action.move.from+'"][data-bg-selected="true"]').last().waitFor();
+   const target=peer.page.locator('[data-bg-checker-hit="'+action.move.to+'"]').last();
+   if(await target.count())await target.click();else await peer.page.locator('[data-bg-hit="'+action.move.to+'"][data-bg-target="destination"]').click();
    const die=peer.page.locator('[data-bg-die="'+action.move.die+'"]');if(await die.count())await die.click();
   }else await peer.page.locator('[data-bg-command="'+action.type+'"]').click();
   await peer.page.waitForFunction(async ({api,seq})=>{const r=await fetch(api);return r.ok&&(await r.json()).session.sequence===seq+1;},{api,seq:snapshot.sequence});

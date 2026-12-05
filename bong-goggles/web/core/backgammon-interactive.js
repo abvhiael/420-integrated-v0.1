@@ -59,7 +59,7 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
  }
  function choose(i){
   if(pending||destroyed)return;
-  if(i===selected){selected=null;render();return;}
+  if(i===selected){selected=null;message='';render();return;}
   const choices=moves().filter(a=>a.move.from===selected&&a.move.to===i);
   if(choices.length===1){send(choices[0]);return;}
   if(choices.length>1){message='Choose the die for this destination';render(i);return;}
@@ -81,7 +81,7 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
    if(!active)return;
    const el=document.createElementNS(svgNS,shape);
    for(const [k,val] of Object.entries(attrs))el.setAttribute(k,String(val));
-   el.setAttribute('data-bg-hit',String(i));el.setAttribute('fill',i===selected?'#f5c84b':dest.has(i)?'#7edc78':'#ffffff');
+   el.setAttribute('data-bg-hit',String(i));el.setAttribute('data-bg-target',dest.has(i)?'destination':'source');el.setAttribute('fill',i===selected?'#f5c84b':dest.has(i)?'#7edc78':'#ffffff');
    el.setAttribute('fill-opacity',i===selected?'.36':dest.has(i)?'.28':'.10');
    el.setAttribute('stroke',dest.has(i)?'#7edc78':'#f5c84b');el.setAttribute('stroke-width','4');
    el.setAttribute('pointer-events',pending?'none':'all');
@@ -89,6 +89,20 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
   }
   for(const q of POINTS)hit(q.index,'polygon',{points:pointPolygon(q.index,s).map(p=>p.x+','+p.y).join(' ')});
   hit(-1,'rect',orientRect(REGIONS.barSlots[s],s));hit(-2,'rect',orientRect(REGIONS.off[s],s));
+  // Actual checker artwork has priority over triangular hit areas. A
+  // checker can extend beyond its point polygon, particularly in deep stacks.
+  for(const g of svg.querySelectorAll('g[data-point],g[data-bar]')){
+   const i=g.hasAttribute('data-point')?Number(g.getAttribute('data-point')):-1;
+   if(i===-1&&Number(g.getAttribute('data-bar'))!==s)continue;
+   if(!src.has(i)&&!dest.has(i))continue;
+   const image=g.querySelector('image'),size=Number(image.getAttribute('width'));
+   const ring=document.createElementNS(svgNS,'circle');
+   ring.setAttribute('r',String(size/2+3));ring.setAttribute('fill',i===selected?'#ffd84d':'transparent');
+   ring.setAttribute('fill-opacity',i===selected?'.32':'1');ring.setAttribute('stroke',i===selected?'#ffe05b':dest.has(i)?'#79ec75':'#e9cd80');
+   ring.setAttribute('stroke-width',i===selected?'9':'4');ring.setAttribute('data-bg-checker-hit',String(i));
+   ring.setAttribute('data-bg-selected',String(i===selected));ring.setAttribute('aria-label',label(i));ring.setAttribute('pointer-events',pending?'none':'all');
+   ring.addEventListener('click',()=>choose(i));g.append(ring);svg.append(g);
+  }
   panel.append(graphic);
   const controls=element('div',{'aria-label':'Board actions'});
   const button=(name,fn,attrs={})=>{const b=element('button',{type:'button',...attrs},name);b.disabled=pending;b.addEventListener('click',fn);controls.append(b);};

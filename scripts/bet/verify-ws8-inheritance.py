@@ -48,7 +48,32 @@ financial = {
     "contracts/src/bet/BetEconomics420.sol",
     "contracts/src/bet/SettlementEngine420.sol",
 }
-paths = [p for p in paths if p not in fresh | financial]
+# RANDOM-AUDIT-5.2 changes the shared betting randomness authority.
+# Its historical approval is not inherited. The WS8 authority regression
+# must execute the actual canonical router and terminal wager lifecycle.
+randomness_authority = {
+    "contracts/src/bet/RandomnessRouter420.sol",
+}
+randomness_tests = {
+    "contracts/test/BetRandomness420.t.sol",
+    "contracts/test/BetRandomnessTerminal420.t.sol",
+    "contracts/test/helpers/CanonicalBetFixture.sol",
+    "contracts/test/BetDiceVerticalSlice420.t.sol",
+    "contracts/test/BetKenoVerticalSlice420.t.sol",
+    "contracts/test/BetPlinkoVerticalSlice420.t.sol",
+    "contracts/test/BetRouletteVerticalSlice420.t.sol",
+    "contracts/test/BetBlackjackVerticalSlice420.t.sol",
+    "contracts/test/BetReferenceSlotVerticalSlice420.t.sol",
+}
+# Fantasy draft request binding is independently qualified, never inherited from Poker.
+fantasy_binding = {
+    "contracts/src/bet/fantasy/FantasySeasonActions420.sol",
+    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol",
+}
+# Casino and local deployment owners are not inherited from Poker; current consumer qualification is mandatory.
+consumer_owners = {"contracts/src/bet/CrashV1420.sol","contracts/src/bet/MinesV1420.sol","contracts/src/bet/VideoPokerDealV1420.sol","contracts/src/bet/VideoPokerDrawV1420.sol","contracts/src/bet/local/DiceLocalCanonicalVerifier420.sol"}
+consumer_tests = {"contracts/test/BetCrashV1420.t.sol","contracts/test/BetCanonicalCasinoConsumers420.t.sol"}
+paths = [p for p in paths if p not in fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -69,11 +94,11 @@ verify_run(40054572031, SOURCE, {
     120754573959: "cryptographic-attacks", 120754573705: "replay-and-economics",
     120757802960: "consolidated-gate",
 })
-REPLACEMENT = "c27c4bdae9c1cf764d4e2e904e30c411003a87fc"
-RUN = 45319608400
+REPLACEMENT = "df0b31c6dcc2fbd30ae0d1919d46207d0cbbaa44"
+RUN = 47379268190
 verify_run(RUN, REPLACEMENT, {
-    138195632367: "cryptographic-attacks", 138195632744: "replay-and-economics",
-    138201145341: "consolidated-gate",
+    145203406761: "cryptographic-attacks", 145203406697: "replay-and-economics",
+    145214672552: "consolidated-gate",
 })
 subprocess.run(["git", "fetch", "--no-tags", "origin", REPLACEMENT], check=True)
 # Preserve the historical proof input trees, compiler configuration, exact
@@ -116,24 +141,51 @@ changed = set(subprocess.check_output([
     "contracts/remappings.txt", "contracts/lib", "clients/420bet-poker",
     ".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",
 ], text=True).splitlines())
-unexpected = changed - financial - financial_related - other_application
+unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
+# Verify the successful funded Fantasy owner, not just an exclusion.
+if changed & fantasy_binding:
+    fantasy_run = get("actions/runs/47412478205")
+    assert fantasy_run["conclusion"] == "success"
+    assert fantasy_run["path"] == ".github/workflows/420bet-fantasy-approved-level2.yml"
+    fantasy_jobs = {j["id"]: j for j in get("actions/runs/47412478205/jobs?per_page=100")["jobs"]}
+    assert fantasy_jobs[145319385458]["name"] == "funded-local"
+    assert fantasy_jobs[145319385458]["conclusion"] == "success"
+    fantasy_artifacts = {a["id"]: a for a in get("actions/runs/47412478205/artifacts?per_page=100")["artifacts"]}
+    artifact = fantasy_artifacts[15883023776]
+    assert artifact["digest"] == "sha256:ac0974f52a56fbd281710b08efbff6ec63117bf6fd25be1a96e5837676753e7a"
+    assert artifact["workflow_run"]["id"] == 47412478205
+    # Pin the source hashes independently verified from qualification.json.
+    fantasy_hashes = {
+        "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "e6ee0531071dacc194b3d6784489181ad9a81be5eeb8e60cea4d83e40a14d8fd",
+        "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "1055fa7d0c8bd227d717399f59071c270932b79ffd9ef84e45fe31a1c89f5f8a",
+    }
+    for path, digest in fantasy_hashes.items():
+        assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "freshConsumerOwners": sorted(changed & consumer_owners),
+    "freshConsumerTests": sorted(changed & consumer_tests),
+    "consumerHistoricalApprovalInherited": False,
+    "freshFantasyBindingOwners": sorted(changed & fantasy_binding),
+    "fantasyBindingHistoricalApprovalInherited": False,
     "freshFinancialOwners": sorted(changed & financial),
+    "freshRandomnessAuthorityOwners": sorted(changed & randomness_authority),
+    "freshRandomnessAuthorityTests": sorted(changed & randomness_tests),
+    "randomnessAuthorityHistoricalApprovalInherited": False,
     "freshFinancialRelated": sorted(changed & financial_related),
     "otherApplicationChangesNotInherited": sorted(changed & other_application),
     "qualifiedSHA": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
 }, sort_keys=True))
 artifacts = {a["id"]: a for a in get(f"actions/runs/{RUN}/artifacts?per_page=100")["artifacts"]}
 expected = {
-    14886608650: ("ws7-crypto-exact-sha",
-        "7886f3635d5c3246881d5ef69d3027b6b7ffc19e4573056e9706f78cd22c86f3",
+    15862617802: ("ws7-crypto-exact-sha",
+        "27e350d990d9d0f413b32ef2c057abd2cff5edda1f1cbbea3557c7fd650f70a5",
         ["clients/420bet-poker/zkshuffle/" + p for p in (
             "partial_decryption_circuit.go", "card_unmask_circuit.go", "ws4_joint_revelation_test.go")]),
-    14888261191: ("ws7-native-exact-sha",
-        "06c5021cab34b9ce90285606e03588f73daf46ef6b666a78cfe6912d1cc643ad",
+    15862394659: ("ws7-native-exact-sha",
+        "bf3511c1adb2f225024c769bf7b3977a0da17d9236f8065620648826f44b306c",
         ["contracts/src/bet/" + p + ".sol" for p in (
             "PokerNLHEBetting420", "PokerNativeOutcome420", "PokerLiveCardReveals420",
             "PokerSeatLedger420", "PokerCanonicalSettlement420")]),

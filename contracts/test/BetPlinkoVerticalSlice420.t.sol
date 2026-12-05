@@ -16,6 +16,7 @@ import "../src/bet/BetTypes420.sol";
 import "../src/bet/PlinkoV1420.sol";
 import "../src/bet/PlinkoPaytableAuthority420.sol";
 import "../src/bet/RandomnessRouter420.sol";
+import {CanonicalBetFixture} from "../test/helpers/CanonicalBetFixture.sol";
 import "../src/bet/RiskManager420.sol";
 import "../src/bet/SettlementEngine420.sol";
 import "../src/bet/VaultAccounting420.sol";
@@ -306,6 +307,8 @@ contract BetPlinkoVerticalSlice420Test {
         });
         vm.prank(ADMIN);
         s.randomness.configureProfile(p);
+        _allow(s, ADMIN, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeGlobal());
+        CanonicalBetFixture.bind(s.randomness, ADMIN, RANDOMNESS, RANDOMNESS_PROVIDER);
     }
 
     function _seedLiquidity(Suite memory s, uint256 amount) private {
@@ -351,8 +354,8 @@ contract BetPlinkoVerticalSlice420Test {
         s.randomness.requestRandomness(wagerId, keccak256("plinko/path/0"));
 
         _allow(s, RANDOMNESS_PROVIDER, BetIds420.ACTION_RANDOMNESS_FULFILL, s.auth.scopeForWager(wagerId));
-        vm.prank(RANDOMNESS_PROVIDER);
-        bytes32 root = s.randomness.fulfillPrimary(wagerId, keccak256("plinko/e2e/entropy"), keccak256("plinko/e2e/proof"));
+        
+        bytes32 root = CanonicalBetFixture.resolve(s.randomness, RANDOMNESS_PROVIDER, wagerId, keccak256("plinko/e2e/entropy"));
         require(root != bytes32(0), "root missing");
 
         PlinkoV1420.Result memory result = s.plinko.resolve(wagerId, params);

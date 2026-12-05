@@ -31,9 +31,9 @@
     "contracts/src/bet/fantasy/FantasyNHLScoring420.sol": "d3e4bb3a34fa00d1fd9409c7d933d052d9325b80c6816a64c7c9920fc778e269",
     "contracts/src/bet/fantasy/FantasyPayoutPolicy420.sol": "3414f49e3f158f89def9c4929615f98adbeadb990523cbea4eb38a9b62406530",
     "contracts/src/bet/fantasy/FantasyRankingBook420.sol": "f9e651b7edec826e81ccc8352ae3408da78ff5f88959ddab893564416e7e21d8",
-    "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "725ce06a5a1fdb0bd4da28d71d6ac256329764bbfaaf7eb5c7f467b606a5f195",
+    "contracts/src/bet/fantasy/FantasySeasonActions420.sol": "e6ee0531071dacc194b3d6784489181ad9a81be5eeb8e60cea4d83e40a14d8fd",
     "contracts/src/bet/fantasy/FantasySeasonData420.sol": "bbd4b5f4ef8fcf48be4a64abc1abc5b3074c204556844ae3a1d212f809b3b9bb",
-    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "03f724c3c7b0b0d81dceea880ae3ba55f114337e9d0217f1c51a2436acf06294",
+    "contracts/src/bet/fantasy/FantasySeasonEscrow420.sol": "1055fa7d0c8bd227d717399f59071c270932b79ffd9ef84e45fe31a1c89f5f8a",
     "contracts/src/bet/fantasy/FantasySeasonMath420.sol": "7d92d69e4871083937da6b9823721381f974919e2338b0278f8f2a043cf0ed8a",
     "contracts/src/bet/fantasy/FantasySeasonReceipt420.sol": "28c5a43809bce2d6a2068bbba646243a1caabef98026c4cb7376381f42220177",
     "contracts/src/bet/fantasy/FantasySeasonRoster420.sol": "e794a097b82d8f88a922168731dda6135e170a61b3bec4d6297904e1edbddb84",
@@ -41,7 +41,7 @@
     "contracts/src/bet/fantasy/FantasySeasonTransactions420.sol": "954a986f526fad3a66b8f9c36024bda3974e57245aae9bbc19aff4ed05efcca5",
     "contracts/src/bet/fantasy/IFantasyDisputeHost420.sol": "09b9bd98ef9888a66a1aa8648d809ee26dd407d31684f362d1196ed1b2834740",
     "contracts/src/exchange/Wrapped420.sol": "f82959dd62d4ab6b19090dda30a86917b8bd70ab1f060a9ce0280e3cce22fb5a",
-    "contracts/src/interfaces/IRandomnessRouter420.sol": "3cfa763ced15ff1ff237f37176526c5f08d39a10ec0f3309db3bce16f0cbbf12",
+    "contracts/src/interfaces/IRandomnessRouter420.sol": "8c4b6d00ef713c28f88e5a24fcb0c77200000fda3afbf72512ff48c300c6c08b",
     "contracts/src/interfaces/IRandomnessVerifier420.sol": "22d7c4be6e48d9549000a9eb4f3eabfc52a960983d0fd4b43c86c1ab3eb8b0e1",
     "contracts/src/oracle/OracleFeedRegistry420.sol": "415ae8e270e469548d00401ec692e549de0d9b152ba23c3004162d5af1b54717",
     "contracts/src/oracle/OracleIds420.sol": "3675b68162cc93e382477881af8e5f939f4d1bfcb3da8772d3f187e95170eba2",
@@ -53,7 +53,7 @@
     "contracts/src/randomness/RandomnessProfileRegistry420.sol": "6474ada3f985f9ad6bd35f7b1951a32135ba172b7b4cbbe463581efe1bfcede1",
     "contracts/src/randomness/RandomnessRegistry.sol": "9e83b1d6069cab8fe7f00f58308732ba3b79d2b2f77bbd9632185126ab8a3623",
     "contracts/src/randomness/RandomnessRouteRegistry420.sol": "e32a0b95e998b8f7962140c5b62ce35bcb7340f296178eb316e3bb9ec810a346",
-    "contracts/src/randomness/RandomnessRouter420.sol": "6036aef19ebc4868657657961140817a4f82d362769090053bfbf22f2561aae7"
+    "contracts/src/randomness/RandomnessRouter420.sol": "b87536938815c839c64bf46a87ab817298b67877887c713660d45f6a612f0f83"
   },
   "dispositions": {
     "ccd78e2bb29ff74359107520ac9c5ce5baf4f671e4ba33140420db6365adcfe0": {
@@ -648,5 +648,20 @@
     "reviewedCommit": "3897d40d64ff2f539f0d2c22703a8b756da27e7d",
     "scope": "Two appended per-asset counters and two increments in contributeFantasy; reversing exactly those additions reproduces the previous reviewed digest.",
     "rationale": "Counters update only after monotonic pool basis, nonzero rounded fee and scoped source authorization checks, under the existing shared mutex. Checked arithmetic and atomic revert preserve both counters on failed native/token delivery or callback. No new external calls, destinations, permissions or fee arithmetic. Existing divide-before-multiply disposition remains unchanged. All severe finding signatures must still match the existing review."
+  },
+  "randomnessBindingReview": {
+    "qualifiedCompilerArtifact": 15879303246,
+    "archiveSHA256": "16ac3440eaa97f698ac8ac1410a2efbc5f53090a16f334302d1c81bdb296db42",
+    "review": "Read-only validator moved into existing immutable actions module. Escrow still supplies its own address, configured profile, roster-bound purpose, deadline and expected status. No custody mutation or new state-changing callback in validator. Existing severe finding fingerprints and severity requirements remain unchanged; new or missing findings still fail closed."
+  },
+  "randomnessSourceClosureReview": {
+    "artifactId": 15879069863,
+    "archiveSHA256": "d65c50cd406e3a9f082e8c8305d4bf5100317ec41087e49be3d09b55d27a48d2",
+    "reviewedSourceCount": 52,
+    "previous": {
+      "contracts/src/interfaces/IRandomnessRouter420.sol": "3cfa763ced15ff1ff237f37176526c5f08d39a10ec0f3309db3bce16f0cbbf12",
+      "contracts/src/randomness/RandomnessRouter420.sol": "6036aef19ebc4868657657961140817a4f82d362769090053bfbf22f2561aae7"
+    },
+    "review": "Complete compiled source closure compared to all 52 reviewed paths; remaining differences are generalized router and interface. Persistent requests are explicit opt-in, constrained to high-tier fixed-route VRF, with operator and proof checks retained; ordinary fantasy requests retain original expiry, fallback and void semantics. Existing severe finding dispositions and signature variants unchanged."
   }
 }

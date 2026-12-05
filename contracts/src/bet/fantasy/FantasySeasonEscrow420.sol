@@ -116,11 +116,17 @@ contract FantasySeasonEscrow420 is IFantasyDisputeHost420,IFantasySeasonCorrecti
     function requestDraft(bytes32 id) external guarded{
         Pool storage p=pools[id];FantasySeasonData420.Config memory c=data.configOf(id);
         if(p.state!=State.FUNDING||p.request!=0||roster.leagueOf(id).count!=c.teams||block.timestamp<c.fundingEnd||block.timestamp>=c.draftStart)revert Invalid();
-        bytes32 purpose=draftPurpose(id);p.request=randomness.requestRandomness(c.randomnessProfile,keccak256("420.RANDOM.DOMAIN.BET.V1"),purpose,c.draftStart-1);emit RandomDraft(id,p.request,purpose);
+        bytes32 purpose=draftPurpose(id);p.request=randomness.requestRandomness(c.randomnessProfile,keccak256("420.RANDOM.DOMAIN.BET.V1"),purpose,c.draftStart-1);
+        _verifyDraftRequest(id,p.request,IRandomnessRouter420.Status.REQUESTED);emit RandomDraft(id,p.request,purpose);
     }
     function startDraft(bytes32 id) external guarded{
-        Pool storage p=pools[id];if(p.state!=State.FUNDING||p.request==0||randomness.status(p.request)!=IRandomnessRouter420.Status.FULFILLED)revert Invalid();
+        Pool storage p=pools[id];if(p.state!=State.FUNDING||p.request==0)revert Invalid();
+        _verifyDraftRequest(id,p.request,IRandomnessRouter420.Status.FULFILLED);
         (bytes32 root,bytes32 proofHash)=randomness.result(p.request);roster.start(id,root,proofHash);p.state=State.ACTIVE;
+    }
+    function _verifyDraftRequest(bytes32 id,bytes32 requestId,IRandomnessRouter420.Status expected) private view {
+        FantasySeasonData420.Config memory c=data.configOf(id);
+        actions.verifyDraftRequest(address(randomness),address(this),requestId,c.randomnessProfile,draftPurpose(id),c.draftStart-1,expected);
     }
     function weekCandidate(bytes32 id,uint16 week) public view returns(FantasyDisputeController420.Candidate memory){
         FantasySeasonData420.Report memory r=data.reportOf(id,week);return FantasyDisputeController420.Candidate(r.root,scores.weekRoot(id,week),r.evidence,r.asOf,r.revision);

@@ -6,6 +6,7 @@ import "../src/bet/BetAuthorization420.sol";
 import "../src/bet/BetIds420.sol";
 import "../src/bet/BetTypes420.sol";
 import "../src/bet/RandomnessRouter420.sol";
+import {CanonicalBetFixture} from "../test/helpers/CanonicalBetFixture.sol";
 
 interface VmBetRandomnessTerminal420 {
     function prank(address) external;
@@ -92,6 +93,9 @@ contract BetRandomnessTerminal420Test {
             exists: false
         }));
 
+        s.caps.setAllowed(ADMIN, BetIds420.COMPONENT_BET, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeGlobal(), true);
+        CanonicalBetFixture.bind(s.router, ADMIN, PROFILE, PRIMARY);
+
         s.registry.setWager(BetTypes420.Wager({
             wagerId: WAGER,
             player: address(0xC0FFEE),
@@ -143,8 +147,7 @@ contract BetRandomnessTerminal420Test {
         s.router.requestRandomness(WAGER, keccak256("context"));
 
         vm.warp(s.deadline + 1);
-        vm.prank(PRIMARY);
-        bytes32 root = s.router.fulfillPrimary(WAGER, keccak256("entropy"), keccak256("proof"));
+        bytes32 root = CanonicalBetFixture.resolve(s.router, PRIMARY, WAGER, keccak256("entropy"));
 
         require(root != bytes32(0), "root");
         require(s.router.rootOf(WAGER) == root, "root mismatch");

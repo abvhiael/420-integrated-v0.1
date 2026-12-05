@@ -143,3 +143,26 @@ export function bindRandomnessDescriptors420(
       : routerAddress.toLowerCase() as Hex
   }));
 }
+
+/** Betting adapter provenance is separate from the generalized service ABI. */
+export function bindBetRandomnessProvenance420(bettingRouter: Hex, canonicalRouter: Hex): ProtocolEventDescriptor420[] {
+  const valid = (a: Hex) => /^0x[0-9a-f]{40}$/i.test(a) && BigInt(a) !== 0n;
+  if (!valid(bettingRouter) || !valid(canonicalRouter) || bettingRouter.toLowerCase() === canonicalRouter.toLowerCase() ||
+      [bettingRouter, canonicalRouter].some(a => a.toLowerCase() === RANDOMNESS_REGISTRY_ADDRESS_420)) {
+    throw new Error('Invalid distinct randomness authority addresses');
+  }
+  const events: RandomnessManifestEvent420[] = [
+    {name:'CanonicalAuthorityBound',signature:'CanonicalAuthorityBound(address,address)',inputs:[
+      {name:'router',type:'address',indexed:true},{name:'registry',type:'address',indexed:true}]},
+    {name:'CanonicalProfileBound',signature:'CanonicalProfileBound(bytes32,bytes32)',inputs:[
+      {name:'bettingProfile',type:'bytes32',indexed:true},{name:'randomnessProfile',type:'bytes32',indexed:true}]},
+    {name:'CanonicalWagerRequestBound',signature:'CanonicalWagerRequestBound(bytes32,bytes32,bytes32)',inputs:[
+      {name:'wagerId',type:'bytes32',indexed:true},{name:'requestId',type:'bytes32',indexed:true},{name:'purpose',type:'bytes32',indexed:false}]},
+    {name:'RandomnessRequested',signature:'RandomnessRequested(bytes32,bytes32,bytes32,bytes32,uint64,uint64)',inputs:[
+      {name:'wagerId',type:'bytes32',indexed:true},{name:'profileId',type:'bytes32',indexed:true},{name:'gameVersionId',type:'bytes32',indexed:true},{name:'contextHash',type:'bytes32',indexed:false},{name:'requestedAt',type:'uint64',indexed:false},{name:'fallbackAt',type:'uint64',indexed:false}]},
+    {name:'RandomnessFulfilled',signature:'RandomnessFulfilled(bytes32,bytes32,uint8,bytes32,bytes32,bytes32)',inputs:[
+      {name:'wagerId',type:'bytes32',indexed:true},{name:'profileId',type:'bytes32',indexed:true},{name:'source',type:'uint8',indexed:false},{name:'root',type:'bytes32',indexed:false},{name:'proofHash',type:'bytes32',indexed:false},{name:'entropyHash',type:'bytes32',indexed:false}]}
+  ];
+  return events.map(e => ({protocol:'420BetRandomness',contractAddress:bettingRouter.toLowerCase() as Hex,eventName:e.name,topic0:id(e.signature) as Hex,
+    fields:e.inputs.map(f=>({name:f.name,kind:f.type,indexed:f.indexed}))}));
+}

@@ -3,6 +3,7 @@ pragma solidity ^0.8.24;
 import "./FantasySeasonTransactions420.sol";
 import "./FantasySeasonReceipt420.sol";
 import "./FantasyAdmission420.sol";
+import "../../interfaces/IRandomnessRouter420.sol";
 interface IFantasySeasonHostView420{
     function stateOf(bytes32 id) external view returns(uint8);
     function manifestOf(bytes32 id) external view returns(bytes32);
@@ -24,6 +25,12 @@ contract FantasySeasonActions420{
     constructor(address data_,address roster_,address admission_,address transactions_){data=FantasySeasonData420(data_);roster=FantasySeasonRoster420(roster_);admission=FantasyAdmission420(admission_);if(address(roster.data())!=data_)revert Invalid();transactions=FantasySeasonTransactions420(transactions_);if(address(transactions.roster())!=roster_)revert Invalid();receiptVerifier=new FantasySeasonReceipt420(data_);}
     function bindHost(address host_) external{
         BetAuthorization420 auth=data.authorization();if(address(host)!=address(0)||host_.code.length==0||!auth.isAuthorized(msg.sender,keccak256("BET_FANTASY_BIND_SEASON_HOST.V1"),auth.scopeGlobal(),0))revert Invalid();host=IFantasySeasonHostView420(host_);
+    }
+    /// @notice Stateless validation offloaded from the size-constrained escrow.
+    /// The escrow supplies the expected consumer, not msg.sender of the router call.
+    function verifyDraftRequest(address router,address consumer,bytes32 requestId,bytes32 profile,bytes32 purpose,uint64 deadline,IRandomnessRouter420.Status expected) external view {
+        IRandomnessRouter420.Request memory q=IRandomnessRouter420(router).request(requestId);
+        if(requestId==0||q.requester!=consumer||q.profileId!=profile||q.domain!=keccak256("420.RANDOM.DOMAIN.BET.V1")||q.purpose!=purpose||q.deadline!=deadline||q.status!=expected)revert Invalid();
     }
     function _manager(bytes32 id,bytes32 subject) private view returns(uint8 m){
         admission.requireEntryActor(subject,msg.sender,id);uint8 count=roster.leagueOf(id).count;

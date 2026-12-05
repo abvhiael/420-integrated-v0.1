@@ -74,5 +74,5 @@ contract BetCrashV1420Test {
 
     function testDuplicateSessionStartFailsClosed() public { bytes32 wagerId=keccak256("dup"); CrashV1420.Params memory params=CrashV1420.Params({autoCashoutBps:20_000}); _prepare(wagerId,params,keccak256("root/dup")); vm.prank(PLAYER); crash.startSession(wagerId,params); vm.prank(PLAYER); vm.expectRevert(CrashV1420.SessionAlreadyStarted.selector); crash.startSession(wagerId,params); }
 
-    function testFallbackSourceIsPreservedInSession() public { bytes32 wagerId=keccak256("fallback"); CrashV1420.Params memory params=CrashV1420.Params({autoCashoutBps:20_000}); BetTypes420.Wager memory wager=_wager(wagerId,params); registry.setWager(wager); _setFulfilled(wager,keccak256("fallback/root"),RandomnessRouter420.Source.FALLBACK); vm.prank(PLAYER); crash.startSession(wagerId,params); require(crash.getSession(wagerId).randomnessSource==RandomnessRouter420.Source.FALLBACK,"fallback"); }
+    function testFallbackSourceRejected() public { bytes32 wagerId=keccak256("fallback"); CrashV1420.Params memory params=CrashV1420.Params({autoCashoutBps:20_000}); BetTypes420.Wager memory wager=_wager(wagerId,params); registry.setWager(wager); _setFulfilled(wager,keccak256("fallback/root"),RandomnessRouter420.Source.FALLBACK); vm.expectRevert(CrashV1420.RandomnessNotReady.selector); vm.prank(PLAYER); crash.startSession(wagerId,params); }
 }

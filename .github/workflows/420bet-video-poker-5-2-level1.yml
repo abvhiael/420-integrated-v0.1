@@ -36,7 +36,10 @@ jobs:
         with:
           version: stable
       - name: Qualify foundation and 52-card initial dealing
-        working-directory: contracts
-        run: |
-          set -euo pipefail
-          forge test --match-contract '^(BetVideoPokerV1420|BetVideoPokerDeck420)Test$' -vv
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetVideoPokerV1420.t.sol' --match 'test/BetVideoPokerDeck420.t.sol' --output /tmp/video-poker-deck
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-poker-deck-exact-sha
+          path: /tmp/video-poker-deck
+          if-no-files-found: error

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { Hex, IndexerLog } from '../src/chain-source.js';
 import {
   bindRandomnessDescriptors420,
+  bindBetRandomnessProvenance420,
   randomnessDescriptors420,
   RANDOMNESS_REGISTRY_ADDRESS_420,
   type RandomnessReleaseDescriptor420
@@ -171,4 +172,19 @@ test('persistent request remains pending until late resolution', () => {
   assert.equal(completed.length, 1);
   assert.equal(completed[0].state, 'COMPLETED');
   assert.equal(completed[0].terminal, true);
+});
+
+test('betting provenance descriptors enforce separate deployment identity and exact event shape', () => {
+  const bet = '0x3333333333333333333333333333333333333333' as Hex;
+  assert.throws(() => bindBetRandomnessProvenance420(ROUTER, ROUTER), /distinct/);
+  const bound = bindBetRandomnessProvenance420(bet, ROUTER);
+  assert.equal(bound.length, 5);
+  const registry = new ProtocolDecoderRegistry420([...descriptors(), ...bound]);
+  const descriptor = bound.find(d => d.eventName === 'CanonicalWagerRequestBound')!;
+  const wager = word('aa'), request = word('bb'), purpose = word('cc');
+  const item: IndexerLog = {address:bet, blockNumber:1n, blockHash:word('01'), transactionHash:word('02'), transactionIndex:0, logIndex:0,
+    topics:[descriptor.topic0,wager,request],data:purpose};
+  assert.deepEqual(registry.decode(item)?.fields,{wagerId:wager,requestId:request,purpose});
+  assert.equal(registry.decode({...item,address:ROUTER}),null);
+  assert.throws(()=>registry.decode({...item,data:'0x'}),/malformed/);
 });

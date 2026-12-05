@@ -32,7 +32,7 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
 
     function _valid(
         Point memory p
-    ) private pure returns (bool) {
+    ) internal pure returns (bool) {
         return p.x < P && p.y < P && (p.x != 0 || p.y != 0)
             && mulmod(p.y, p.y, P) == addmod(mulmod(mulmod(p.x, p.x, P), p.x, P), 3, P);
     }
@@ -40,7 +40,7 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
     function _modexp(
         uint256 a,
         uint256 e
-    ) private view returns (uint256 result) {
+    ) internal view returns (uint256 result) {
         uint256[6] memory input = [uint256(32), 32, 32, a, e, P];
         bool ok;
         assembly ("memory-safe") {
@@ -72,7 +72,7 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
     function _mul(
         Point memory p,
         uint256 s
-    ) private view returns (Point memory out) {
+    ) internal view returns (Point memory out) {
         uint256[3] memory input = [p.x, p.y, s];
         bool ok;
         assembly ("memory-safe") {
@@ -84,7 +84,7 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
     function _add(
         Point memory a,
         Point memory b
-    ) private view returns (Point memory out) {
+    ) internal view returns (Point memory out) {
         uint256[4] memory input = [a.x, a.y, b.x, b.y];
         bool ok;
         assembly ("memory-safe") {
@@ -125,7 +125,7 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
         bytes32 purpose,
         bytes32 providerRandomness,
         bytes calldata proof
-    ) external view returns (bool) {
+    ) external view virtual returns (bool) {
         if (proof.length != 128 || requestId == 0 || domain == 0 || purpose == 0) return false;
         (uint256 gx, uint256 gy, uint256 c, uint256 s) = abi.decode(proof, (uint256, uint256, uint256, uint256));
         Point memory gamma = Point(gx, gy);

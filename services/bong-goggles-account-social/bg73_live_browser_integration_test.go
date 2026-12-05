@@ -44,7 +44,7 @@ func TestBG73LiveBrowserMultiplayer(t *testing.T){
   http.NotFound(w,r)
  }))
  defer server.Close()
- for _,width:=range []string{"1366","768","390"}{
+ for _,width:=range []string{"1920","1366","1280","768","390"}{
   r:=bg73Room(t,h,a,"single","public")
   code,r:=bc05Change(t,h,b,r.ID,r.Revision,1,"join",nil);if code!=200{t.Fatal("join",code)}
   s:=bc06Start(t,h,a,r.ID)

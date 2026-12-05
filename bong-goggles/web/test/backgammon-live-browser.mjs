@@ -93,16 +93,17 @@ try{
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
  const message='BG75B literal <script>window.__bgInjected=true</script> <img src=x onerror=window.__bgInjected=true> '+width;
- let messageID,chatCommitted=false;
+ let messageID,chatCommitted=false,allowChatRetry=false;
  await A.page.route('**/classic-rooms/'+room+'/chat?*',async route=>{
   if(route.request().method()!=='POST'){await route.continue();return;}
   const payload=route.request().postDataJSON();
   if(!messageID){messageID=payload.requestId;const r=await route.fetch();assert.equal(r.status(),200);chatCommitted=true;await route.abort('failed');return;}
-  assert.equal(payload.requestId,messageID);await route.continue();
+  assert.equal(payload.requestId,messageID);if(!allowChatRetry){await route.abort('failed');return;}await route.continue();
  });
  await A.page.locator('.classic-room-chat textarea').fill(message);
  await A.page.getByRole('button',{name:'Send',exact:true}).click();
  await A.page.locator('.classic-room-chat [role=status]').filter({hasText:'reconnecting'}).waitFor();assert.ok(chatCommitted);
+ allowChatRetry=true;
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));
  await A.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();
  await B.page.locator('.classic-room-chat li').filter({hasText:message}).waitFor();

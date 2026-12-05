@@ -19,6 +19,8 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
 
     mapping(bytes32 => Route) private _routes;
 
+    mapping(bytes32 => mapping(uint32 => bytes32)) public verifierCodeHash;
+
     error InvalidRoute();
     error InvalidOperator();
     error InvalidVerifier();
@@ -57,7 +59,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
     ) external onlyGovernance {
         if (routeId == bytes32(0) || methodId == bytes32(0)) revert InvalidRoute();
         if (operator == address(0)) revert InvalidOperator();
-        if (verifier == address(0)) revert InvalidVerifier();
+        if (verifier.code.length == 0) revert InvalidVerifier();
 
         Route storage route = _routes[routeId];
         uint32 nextRevision = route.revision + 1;
@@ -68,6 +70,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
         route.metadataHash = metadataHash;
         route.revision = nextRevision;
         route.active = active;
+        verifierCodeHash[routeId][nextRevision] = verifier.codehash;
 
         emit RouteSet(routeId, nextRevision, operator, verifier, methodId, stakeReference, metadataHash, active);
     }

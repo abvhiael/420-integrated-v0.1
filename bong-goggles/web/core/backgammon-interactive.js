@@ -100,7 +100,7 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
    ring.setAttribute('r',String(size/2+3));ring.setAttribute('fill',i===selected?'#ffd84d':'transparent');
    ring.setAttribute('fill-opacity',i===selected?'.32':'1');ring.setAttribute('stroke',i===selected?'#ffe05b':dest.has(i)?'#79ec75':'#e9cd80');
    ring.setAttribute('stroke-width',i===selected?'9':'4');ring.setAttribute('data-bg-checker-hit',String(i));
-   ring.setAttribute('data-bg-selected',String(i===selected));ring.setAttribute('pointer-events',pending?'none':'all');
+   ring.setAttribute('data-bg-selected',String(i===selected));ring.setAttribute('aria-label',label(i));ring.setAttribute('pointer-events',pending?'none':'all');
    ring.addEventListener('click',()=>choose(i));g.append(ring);svg.append(g);
   }
   panel.append(graphic);

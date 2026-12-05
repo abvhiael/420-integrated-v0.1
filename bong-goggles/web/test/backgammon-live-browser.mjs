@@ -24,7 +24,7 @@ try{
  await Promise.all([ready(A.page),ready(B.page)]);
  const assertLayout=async p=>{
   await p.locator('.bg-top img').evaluate(img=>img.decode());
-  await p.evaluate(async()=>{const src=getComputedStyle(document.querySelector('[data-bg-live]')).backgroundImage.match(/url\\([\"']?(.*?)[\"']?\\)/)?.[1];if(!src)throw Error('Wallpaper missing');const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)throw Error('Wallpaper unavailable');});
+  await p.evaluate(async()=>{const bg=getComputedStyle(document.querySelector('[data-bg-live]')).backgroundImage;const src=bg.startsWith('url(')?bg.slice(4,-1).replace(/^['"]|['"]$/g,''):null;if(!src)throw Error('Wallpaper missing');const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)throw Error('Wallpaper unavailable');});
   const layout=await p.evaluate(()=>{window.scrollTo(0,0);const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};return {logo:rect('.bg-top img'),board:rect('[data-bg-interactive] svg'),controls:rect('[aria-label="Board actions"]'),chat:rect('[data-bg-chat]'),stage:rect('.bg-stage'),avatars:[...document.querySelectorAll('.bg-gameplay__player img')].map(x=>({width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height,loaded:x.complete&&x.naturalWidth>0})),rails:document.querySelectorAll('.app-rail,.app-sidebar').length,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,innerWidth,innerHeight};});
   assert.equal(layout.rails,0);assert.ok(layout.avatars.every(x=>x.loaded&&x.width>=40&&x.width<=48&&x.height>=40&&x.height<=48),JSON.stringify(layout));assert.ok(layout.logo.width>0&&layout.logo.top>=0&&layout.logo.bottom<=layout.innerHeight,JSON.stringify(layout));assert.ok(layout.scrollWidth<=layout.innerWidth,JSON.stringify(layout));
   if(width>=1280){assert.ok(layout.chat.left>=layout.stage.right-1&&Math.abs(layout.chat.top-layout.stage.top)<=2,JSON.stringify(layout));assert.ok(layout.board.height>=200&&layout.board.top>=0&&layout.board.bottom<=height+1&&layout.controls.bottom<=height+1&&layout.scrollHeight<=height+1,JSON.stringify(layout));}
@@ -108,6 +108,30 @@ try{
  assert.deepEqual(await history(actor.page).locator('li').allTextContents(),await history(other.page).locator('li').allTextContents());
  const after=await read(actor.page);assert.equal(after.sequence,before.sequence+1);
  assert.deepEqual(after.privateView,(await read(other.page)).privateView);
+ // Complete the current turn through real UI controls, then test a normal roll.
+ let actionsExecuted=0,rolled=false;
+ for(let n=0;n<6&&!rolled;n++){
+  const snapshot=await read(A.page),peer=snapshot.turnSeat===0?A:B;
+  await ready(peer.page);
+  const actions=await peer.page.evaluate(async path=>(await (await fetch(path+'/backgammon-actions')).json()).actions,api);
+  const action=actions.find(x=>x.type==='roll')??actions.find(x=>x.type==='move'||x.type==='pass');
+  assert.ok(action,'Expected a legal move, pass or roll');
+  const game=await peer.page.locator('[data-bg-live]').elementHandle(),chat=await peer.page.locator('[data-bg-chat]').elementHandle();
+  let navigation=0;const watch=frame=>{if(frame===peer.page.mainFrame())navigation++;};peer.page.on('framenavigated',watch);
+  if(action.type==='move'){
+   await peer.page.locator('[data-bg-control="'+action.move.from+'"]').click();
+   await peer.page.locator('[data-bg-control="'+action.move.to+'"]').click();
+   const die=peer.page.locator('[data-bg-die="'+action.move.die+'"]');if(await die.count())await die.click();
+  }else await peer.page.locator('[data-bg-command="'+action.type+'"]').click();
+  await peer.page.waitForFunction(async ({api,seq})=>{const r=await fetch(api);return r.ok&&(await r.json()).session.sequence===seq+1;},{api,seq:snapshot.sequence});
+  await ready(peer.page);assert.equal(peer.page.url(),url);assert.equal(navigation,0);
+  assert.equal(await game.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-live]')),true);
+  assert.equal(await chat.evaluate(el=>el.isConnected&&el===document.querySelector('[data-bg-chat]')),true);
+  peer.page.off('framenavigated',watch);actionsExecuted++;rolled=action.type==='roll';
+ }
+ assert.ok(rolled,'No independent normal dice roll executed');
+ const postRoll=await read(A.page);assert.equal(postRoll.sequence,after.sequence+actionsExecuted);
+ console.log('Normal dice roll and checker actions preserve URL and mounted game/chat: '+width+'; sequence '+postRoll.sequence);
  const message='BG75B literal <script>window.__bgInjected=true</script> <img src=x onerror=window.__bgInjected=true> '+width;
  let messageID,chatCommitted=false,allowChatRetry=false;
  await A.page.route('**/classic-rooms/'+room+'/chat?*',async route=>{
@@ -143,7 +167,7 @@ try{
  // Reauthenticate with the original real fixture credential after revocation.
  await A.context.addCookies([{name,value:a,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));await ready(A.page);
- assert.equal((await read(A.page)).sequence,after.sequence);
+ assert.equal((await read(A.page)).sequence,postRoll.sequence);
  // Switch to a different authenticated principal in the same browser.
  await A.context.clearCookies();await A.context.addCookies([{name,value:outsider,url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await A.page.evaluate(()=>dispatchEvent(new Event('online')));
@@ -172,6 +196,7 @@ try{
  const lobby=(await next.json()).room;
  assert.equal(lobby.gameId,'backgammon');
  assert.equal(lobby.variantId,ended.privateView.target?'match-'+ended.privateView.target:'single');
+ assert.equal(ended.sequence,postRoll.sequence+1);
  console.log('BG81 authenticated browser resignation, cancellation and consent rematch passed at '+width);
  assert.deepEqual(errors,[]);
  console.log('Live authenticated browser peers, durable original action, one chat record and revocation verified at '+width);

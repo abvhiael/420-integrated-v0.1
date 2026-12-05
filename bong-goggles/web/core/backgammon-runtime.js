@@ -20,11 +20,11 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   if(!s||!c.actor||['guest','denied'].includes(c.state.status))clearChat();
   else if(ready&&chatHost&&chatKey!==s.roomId+':'+c.actor){clearChat();chatKey=s.roomId+':'+c.actor;chat=mountRoomChat(chatHost,{client:c.client,roomId:s.roomId,principal:()=>c.principal(),actor:c.actor,win});}
   if(!ready&&!['submitting','recovering'].includes(c.state.status))clearHistory();
-  if(ready&&s&&c.actor&&moveHistoryKey!==s.id+':'+c.actor){clearHistory();const root=doc.createElement('aside');root.dataset.bgMoveHistory='';table.after(root);moveHistoryKey=s.id+':'+c.actor;moveHistory=mountBackgammonHistory(root,{client:c.client,id:s.id,actor:c.actor,principal:()=>c.principal(),win});}
+  if(ready&&s&&c.actor&&moveHistoryKey!==s.id+':'+c.actor){clearHistory();const root=doc.createElement('aside');root.dataset.bgMoveHistory='';(host.querySelector('[data-bg-extras]')??table.parentElement).append(root);moveHistoryKey=s.id+':'+c.actor;moveHistory=mountBackgammonHistory(root,{client:c.client,id:s.id,actor:c.actor,principal:()=>c.principal(),win});}
   if(!s||s.id!==target||['guest','denied','loading','idle'].includes(c.state.status)){clear();table.replaceChildren();return;}
   if(!ready){table.inert=true;return;}table.inert=false;
   let lifecycle=host.querySelector('[data-bg-lifecycle]');
-  if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';table.after(lifecycle);}
+  if(!lifecycle){lifecycle=doc.createElement('section');lifecycle.dataset.bgLifecycle='';(host.querySelector('[data-bg-extras]')??table.parentElement).prepend(lifecycle);}
   const key=s.id+':'+s.sequence+':'+s.status;
   if(lifecycleKey!==key){lifecycleKey=key;lifecycle.replaceChildren();
   const control=doc.createElement('button');control.type='button';

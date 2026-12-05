@@ -141,6 +141,10 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
             revert InvalidProfile();
         }
 
+        if (!routeRegistry.isApproved(profile_.primaryRoute)) revert InvalidRoute();
+        if (profile_.fallbackRoute != bytes32(0) && !routeRegistry.isApproved(profile_.fallbackRoute)) {
+            revert InvalidRoute();
+        }
         if (primary.verifier.codehash != routeRegistry.verifierCodeHash(profile_.primaryRoute, primary.revision)) {
             revert VerifierIdentityChanged();
         }

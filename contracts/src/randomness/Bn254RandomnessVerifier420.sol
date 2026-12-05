@@ -21,18 +21,26 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
         uint256 y;
     }
 
-    constructor(uint256 x, uint256 y) {
+    constructor(
+        uint256 x,
+        uint256 y
+    ) {
         if (!_valid(Point(x, y))) revert InvalidKey();
         keyX = x;
         keyY = y;
     }
 
-    function _valid(Point memory p) private pure returns (bool) {
+    function _valid(
+        Point memory p
+    ) private pure returns (bool) {
         return p.x < P && p.y < P && (p.x != 0 || p.y != 0)
             && mulmod(p.y, p.y, P) == addmod(mulmod(mulmod(p.x, p.x, P), p.x, P), 3, P);
     }
 
-    function _modexp(uint256 a, uint256 e) private view returns (uint256 result) {
+    function _modexp(
+        uint256 a,
+        uint256 e
+    ) private view returns (uint256 result) {
         uint256[6] memory input = [uint256(32), 32, 32, a, e, P];
         bool ok;
         assembly ("memory-safe") {
@@ -42,11 +50,15 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
         require(ok, "modexp");
     }
 
-    function hashPoint(bytes32 requestId, bytes32 domain, bytes32 purpose) public view returns (Point memory) {
+    function hashPoint(
+        bytes32 requestId,
+        bytes32 domain,
+        bytes32 purpose
+    ) public view returns (Point memory) {
         for (uint256 i; i < 256; ++i) {
-            uint256 x = uint256(keccak256(abi.encode(
-                SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, i
-            ))) % P;
+            uint256 x = uint256(
+                keccak256(abi.encode(SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, i))
+            ) % P;
             uint256 rhs = addmod(mulmod(mulmod(x, x, P), x, P), 3, P);
             uint256 y = _modexp(rhs, (P + 1) / 4);
             if (mulmod(y, y, P) == rhs && y != 0) {
@@ -57,7 +69,10 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
         revert("hash-to-curve");
     }
 
-    function _mul(Point memory p, uint256 s) private view returns (Point memory out) {
+    function _mul(
+        Point memory p,
+        uint256 s
+    ) private view returns (Point memory out) {
         uint256[3] memory input = [p.x, p.y, s];
         bool ok;
         assembly ("memory-safe") {
@@ -66,7 +81,10 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
         require(ok, "ecmul");
     }
 
-    function _add(Point memory a, Point memory b) private view returns (Point memory out) {
+    function _add(
+        Point memory a,
+        Point memory b
+    ) private view returns (Point memory out) {
         uint256[4] memory input = [a.x, a.y, b.x, b.y];
         bool ok;
         assembly ("memory-safe") {
@@ -76,23 +94,37 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
     }
 
     function challenge(
-        bytes32 requestId, bytes32 domain, bytes32 purpose, Point memory h,
-        Point memory gamma, Point memory u, Point memory v
+        bytes32 requestId,
+        bytes32 domain,
+        bytes32 purpose,
+        Point memory h,
+        Point memory gamma,
+        Point memory u,
+        Point memory v
     ) public view returns (uint256) {
-        return uint256(keccak256(abi.encode(
-            SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, h, gamma, u, v
-        ))) % Q;
+        return uint256(
+            keccak256(
+                abi.encode(SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, h, gamma, u, v)
+            )
+        ) % Q;
     }
 
-    function entropy(bytes32 requestId, bytes32 domain, bytes32 purpose, Point memory gamma)
-        public view returns (bytes32)
-    {
+    function entropy(
+        bytes32 requestId,
+        bytes32 domain,
+        bytes32 purpose,
+        Point memory gamma
+    ) public view returns (bytes32) {
         return keccak256(abi.encode(SUITE, "OUTPUT", block.chainid, address(this), requestId, domain, purpose, gamma));
     }
 
     /// @dev proof = abi.encode(gamma.x,gamma.y,c,s), with s=k+c*x mod Q.
     function verifyRandomness(
-        bytes32 requestId, bytes32 domain, bytes32 purpose, bytes32 providerRandomness, bytes calldata proof
+        bytes32 requestId,
+        bytes32 domain,
+        bytes32 purpose,
+        bytes32 providerRandomness,
+        bytes calldata proof
     ) external view returns (bool) {
         if (proof.length != 128 || requestId == 0 || domain == 0 || purpose == 0) return false;
         (uint256 gx, uint256 gy, uint256 c, uint256 s) = abi.decode(proof, (uint256, uint256, uint256, uint256));

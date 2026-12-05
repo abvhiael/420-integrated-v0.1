@@ -38,7 +38,16 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
         bytes32 metadataHash
     ) public view returns (bytes32) {
         return keccak256(
-            abi.encode(block.chainid, address(this), operator, verifier, verifier.codehash, methodId, stakeReference, metadataHash)
+            abi.encode(
+                block.chainid,
+                address(this),
+                operator,
+                verifier,
+                verifier.codehash,
+                methodId,
+                stakeReference,
+                metadataHash
+            )
         );
     }
 
@@ -55,8 +64,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
                 || metadataHash == bytes32(0)
         ) revert UnapprovedProvider();
         if (
-            methodId != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF
-                && methodId != RandomnessIds420.METHOD_EXTERNAL_VRF
+            methodId != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF && methodId != RandomnessIds420.METHOD_EXTERNAL_VRF
                 && methodId != RandomnessIds420.METHOD_MULTI_PROVIDER
                 && methodId != RandomnessIds420.METHOD_COMMIT_REVEAL
         ) revert InvalidRoute();
@@ -120,7 +128,10 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
         if (verifier.code.length == 0) revert InvalidVerifier();
 
         if (active && (productionEnforced || block.chainid != 31337)) {
-            if (approvalEvidence[providerBinding(operator, verifier, methodId, stakeReference, metadataHash)] == bytes32(0)) {
+            if (
+                approvalEvidence[providerBinding(operator, verifier, methodId, stakeReference, metadataHash)]
+                    == bytes32(0)
+            ) {
                 revert UnapprovedProvider();
             }
         }

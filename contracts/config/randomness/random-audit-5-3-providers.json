@@ -4,8 +4,8 @@
   "methods": [
     {
       "method": "NATIVE_THRESHOLD_VRF",
-      "implementation": null,
-      "status": "UNIMPLEMENTED_DKG_AND_THRESHOLD_PROVER"
+      "implementation": "contracts/src/randomness/Bn254Threshold420.sol",
+      "status": "CANDIDATE_SHARE_VERIFIER_DKG_PENDING"
     },
     {
       "method": "COMMIT_REVEAL",
@@ -19,8 +19,8 @@
     },
     {
       "method": "MULTI_PROVIDER",
-      "implementation": null,
-      "status": "UNIMPLEMENTED_GENERAL_AGGREGATION"
+      "implementation": "contracts/src/randomness/Bn254MultiProvider420.sol",
+      "status": "CANDIDATE_ALL_PROVIDER_PENDING_QUALIFICATION"
     }
   ],
   "primary": {

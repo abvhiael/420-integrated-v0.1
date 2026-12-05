@@ -49,7 +49,7 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
  const svgNS='http://www.w3.org/2000/svg';
  function send(action){
   if(destroyed||pending||!state.legal.includes(action))return;
-  pending=true;message='Submitting action…';const generation=epoch;const seq=state.sequence;render();
+  pending=true;message=action.type==='roll'?'Rolling dice…':'Submitting action…';const generation=epoch;const seq=state.sequence;render();
   Promise.resolve().then(()=>submitAction(structuredClone(action),seq)).then(()=>{
    // Remain locked until an authoritative newer sequence is supplied.
    if(!destroyed&&generation===epoch){message='Waiting for authoritative board update';render();}
@@ -109,7 +109,7 @@ export function mountBackgammonBoard(root,{view,legal=[],seat=0,sequence,submitA
   // Native buttons mirror board targets for keyboard and touch users.
   for(const i of [...new Set([...src,...dest])])button(label(i),()=>choose(i),{'data-bg-control':i,'aria-pressed':String(i===selected)});
   if(ambiguous!==null)for(const a of moves().filter(a=>a.move.from===selected&&a.move.to===ambiguous))button('Use die '+a.move.die,()=>send(a),{'data-bg-die':a.move.die});
-  for(const a of state.legal.filter(a=>a.type!=='move'))button(commands[a.type],()=>send(a),{'data-bg-command':a.type});
+  for(const a of state.legal.filter(a=>a.type!=='move'))button(pending&&a.type==='roll'?'Rolling…':commands[a.type],()=>send(a),{'data-bg-command':a.type,'aria-busy':String(pending)});
   if(selected!==null)button('Cancel selection',()=>{selected=null;message='';render();});
   panel.append(controls,element('p',{},'Green: '+v.position.off[0]+' borne off, '+v.position.bar[0]+' on bar · Ivory: '+v.position.off[1]+' borne off, '+v.position.bar[1]+' on bar'));
   const focused=root.contains(document.activeElement)?document.activeElement.getAttribute('data-bg-control'):null;

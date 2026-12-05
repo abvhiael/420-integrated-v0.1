@@ -1,0 +1,39 @@
+name: RANDOM-AUDIT-5.3 cryptographic qualification
+on:
+  pull_request:
+    paths:
+      - 'contracts/src/randomness/**'
+      - 'contracts/test/RandomnessCrypto420.t.sol'
+      - 'contracts/test/RandomnessAggregate420.t.sol'
+      - 'contracts/config/randomness/random-audit-5-3-providers.json'
+      - 'scripts/verify-random-audit-5-3.py'
+      - 'scripts/randomness/**'
+      - '.github/workflows/random-audit-5-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cryptographic-proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: EVM cryptographic proof qualification
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*420.t.sol' --output /tmp/random-5-3
+      - name: Independent provider reference tests
+        run: |
+          python3 -m pip install -r scripts/randomness/requirements.txt
+          python3 -m unittest discover -s scripts/randomness -p 'test_*420.py' -v
+      - name: Verify provider inventory and deployment guards
+        run: python3 scripts/verify-random-audit-5-3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: random-audit-5-3-crypto
+          path: /tmp/random-5-3
+          if-no-files-found: error

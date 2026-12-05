@@ -104,8 +104,8 @@ contract Bn254RandomnessVerifier420 is IRandomnessVerifier420 {
     ) public view returns (uint256) {
         return uint256(
             keccak256(
-                abi.encode(SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, h, gamma, u, v)
-            )
+            abi.encode(SUITE, block.chainid, address(this), keyX, keyY, requestId, domain, purpose, h, gamma, u, v)
+        )
         ) % Q;
     }
 

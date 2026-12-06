@@ -1,0 +1,121 @@
+name: RANDOM-AUDIT-5.7 consumer and Indexer qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/random-audit-5-7.yml'
+      - 'contracts/src/randomness/**'
+      - 'contracts/src/interfaces/IRandomness*.sol'
+      - 'contracts/src/resource/StorageProofChallengeRegistry420.sol'
+      - 'contracts/test/BetCanonicalCasinoConsumers420.t.sol'
+      - 'contracts/test/StorageSettlementRegistry420.t.sol'
+      - 'contracts/test/RandomnessDeploymentBinding420.t.sol'
+      - 'contracts/test/helpers/RandomnessProofFixture420.sol'
+      - '420-indexer/src/bet-randomness-provenance.ts'
+      - '420-indexer/src/randomness-descriptors.ts'
+      - '420-indexer/test/randomness-recovery-postgres.test.ts'
+      - 'packages/420-sdk/src/randomness.ts'
+      - 'packages/420-sdk/test/randomness.test.mjs'
+      - 'services/bong-goggles-games-v1/test/randomnessHiddenState.test.js'
+      - 'explorer/api/exp_2_5_raw_events_test.go'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - name: Qualify canonical consumers
+        run: |
+          python3 scripts/qualify-pay-regression.py --profile pr \
+            --match 'test/StorageSettlementRegistry420.t.sol' \
+            --match 'test/RandomnessDeploymentBinding420.t.sol' \
+            --output /tmp/random-5-7-contracts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: random-5-7-contracts
+          path: /tmp/random-5-7-contracts
+          if-no-files-found: error
+
+  consumers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - name: High Country and BongGoggles
+        run: |
+          node --test services/highcountry-economy/test/seed-{openings,purchases,packs}{,-http}.test.js
+          node --test services/bong-goggles-games-v1/test/randomnessHiddenState.test.js
+      - name: SDK byte interoperability and pinned reads
+        working-directory: packages/420-sdk
+        env:
+          RANDOM_AUDIT_FORGE_ABI: '1'
+        run: |
+          npm install --no-audit --no-fund --no-package-lock
+          npm run build
+          node --test test/randomness.test.mjs
+      - name: Explorer raw lifecycle provenance
+        run: go test ./explorer/api -run '^TestEXP25' -count=1
+
+  indexer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: indexer
+          POSTGRES_PASSWORD: local-indexer-fixture
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U indexer" --health-interval 5s
+          --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: 420-indexer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify PostgreSQL recovery and canonical event provenance
+        env:
+          INDEXER_PG_URL: postgresql://indexer:local-indexer-fixture@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: |
+          set -o pipefail
+          test -n "$INDEXER_PG_URL"
+          mkdir -p /tmp/random-5-7-indexer
+          git rev-parse HEAD > /tmp/random-5-7-indexer/qualified-sha.txt
+          node --test dist/test/randomness-recovery-postgres.test.js \
+            dist/test/randomness420-release-descriptor.test.js \
+            dist/test/bet-randomness-adversarial.test.js | tee /tmp/random-5-7-indexer/results.tap
+          grep -Eq '^# skipped 0$' /tmp/random-5-7-indexer/results.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: random-5-7-indexer
+          path: /tmp/random-5-7-indexer
+          if-no-files-found: error

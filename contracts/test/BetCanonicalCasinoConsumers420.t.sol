@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
 import {MockCapabilityRegistryBetRandomness420} from "./BetRandomness420.t.sol";
-import {CanonicalBetFixture} from "./helpers/CanonicalBetFixture.sol";
+import {RandomnessProofFixture420} from "./helpers/RandomnessProofFixture420.sol";
+import {RandomnessRouter420 as CanonicalRouter} from "../src/randomness/RandomnessRouter420.sol";
+import {RandomnessRegistry} from "../src/randomness/RandomnessRegistry.sol";
+import {RandomnessRouteRegistry420} from "../src/randomness/RandomnessRouteRegistry420.sol";
+import {RandomnessProfileRegistry420} from "../src/randomness/RandomnessProfileRegistry420.sol";
+import {RandomnessIds420} from "../src/randomness/RandomnessIds420.sol";
+import {Bn254RandomnessVerifier420} from "../src/randomness/Bn254RandomnessVerifier420.sol";
 import "../src/bet/BetAuthorization420.sol";
 import "../src/bet/BetIds420.sol";
 import "../src/bet/BetProfileRegistry420.sol";
@@ -29,6 +35,8 @@ contract BetCanonicalCasinoConsumers420Test {
     BetProfileRegistry420 profiles;
     BetRegistry420 wagers;
     RandomnessRouter420 router;
+    CanonicalRouter canonical;
+    Bn254RandomnessVerifier420 verifier;
     function setUp() public {
         caps=new MockCapabilityRegistryBetRandomness420();
         auth=new BetAuthorization420(address(caps));
@@ -40,7 +48,16 @@ contract BetCanonicalCasinoConsumers420Test {
         allow(address(this),BetIds420.ACTION_RANDOMNESS_CONFIGURE,auth.scopeForProfile(PROFILE));
         router.configureProfile(RandomnessRouter420.RandomnessProfile(PROFILE,RandomnessRouter420.Method.THRESHOLD_VRF,PROVIDER,address(0),100,keccak256("security"),keccak256("domain"),keccak256("manifest"),false));
         allow(address(this),BetIds420.ACTION_RANDOMNESS_CONFIGURE,auth.scopeGlobal());
-        CanonicalBetFixture.bind(router,address(this),PROFILE,PROVIDER);
+        RandomnessRegistry registry = new RandomnessRegistry(address(this));
+        RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));
+        RandomnessProfileRegistry420 canonicalProfiles = new RandomnessProfileRegistry420(address(this));
+        verifier = new Bn254RandomnessVerifier420(1, 2);
+        routes.setRoute(PROFILE, PROVIDER, address(verifier), RandomnessIds420.METHOD_EXTERNAL_VRF, PROFILE, PROFILE, true);
+        canonicalProfiles.setProfile(PROFILE, PROFILE, 0, 100, 7 days, 2, 0, PROFILE, true);
+        canonical = new CanonicalRouter(address(canonicalProfiles), address(routes), address(registry));
+        registry.bindRouter(address(canonical));
+        router.bindCanonicalAuthority(address(registry), address(canonical));
+        router.bindCanonicalProfile(PROFILE, PROFILE);
     }
     function allow(address actor,bytes32 action,bytes32 scope) internal {caps.setAllowed(actor,BetIds420.COMPONENT_BET,action,scope,true);}
     function accept(bytes32 params,uint256 stake,uint256 maximum) internal {
@@ -54,7 +71,18 @@ contract BetCanonicalCasinoConsumers420Test {
         vm.expectRevert(RandomnessRouter420.CanonicalAuthorityRequired.selector);
         vm.prank(PROVIDER);router.fulfillPrimary(WAGER,keccak256("forged"),keccak256("fake-proof"));
     }
-    function resolve() internal returns(bytes32){return CanonicalBetFixture.resolve(router,PROVIDER,WAGER,keccak256("fixture-entropy"));}
+    function resolve() internal returns (bytes32) {
+        bytes32 id = router.canonicalRequest(WAGER);
+        (bytes32 output, bytes memory proof) = RandomnessProofFixture420.prove(verifier, id, canonical.request(id));
+        vm.expectRevert(CanonicalRouter.InvalidProof.selector);
+        vm.prank(PROVIDER);
+        canonical.fulfillRandomness(id, output, hex"01");
+        vm.prank(PROVIDER);
+        canonical.fulfillRandomness(id, output, proof);
+        (bytes32 root, bytes32 proofHash) = canonical.result(id);
+        vm.prank(PROVIDER);
+        return router.fulfillPrimary(WAGER, root, proofHash);
+    }
     function testCrashCanonicalProofAndFallbackRejection() public {
         CrashV1420 game=new CrashV1420(address(wagers),address(router),GAME,VERSION,RULES);
         CrashV1420.Params memory params=CrashV1420.Params(20000);

@@ -1,0 +1,38 @@
+✔ canonical request and verified result survive deterministic replay (7.099898ms)
+✔ reject foreign requester (0.791104ms)
+✔ reject foreign domain (0.501397ms)
+✔ reject wrong purpose (0.45041ms)
+✔ reject weak security (0.408286ms)
+✔ reject fallback route (0.456149ms)
+✔ reject fallback policy (0.369468ms)
+✔ reject wrong profile (0.368486ms)
+✔ reject wrong route (0.480866ms)
+✔ reject forged proof (0.613907ms)
+✔ reject forged entropy (0.618984ms)
+✔ reject fallback fulfillment (0.349628ms)
+✔ reject missing event 0 (0.347955ms)
+✔ reject missing event 1 (0.317739ms)
+✔ reject missing event 2 (0.285692ms)
+✔ reject missing event 3 (0.283208ms)
+✔ reject missing event 4 (0.352132ms)
+✔ reject missing event 5 (0.257349ms)
+✔ reject missing event 6 (0.287384ms)
+✔ reject missing event 7 (0.317118ms)
+✔ reject missing event 8 (0.326343ms)
+✔ reject replay and cross-transaction substitution (0.553325ms)
+✔ canonical Randomness lifecycles survive PostgreSQL restart, duplicates and bounded forks (173.268012ms)
+✔ pinned generalized Randomness descriptor binds fixed registry and Registry-resolved router (15.643876ms)
+✔ generalized router request and resolve events reduce to pending then completed (3.0143ms)
+✔ voided generalized request becomes terminal expired (1.001542ms)
+✔ registry request and fulfillment events retain the same request object identity (1.45696ms)
+✔ wrong router address and registry/router address collision fail closed (1.832025ms)
+✔ persistent request remains pending until late resolution (1.120241ms)
+✔ betting provenance descriptors enforce separate deployment identity and exact event shape (1.427635ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.252638

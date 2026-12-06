@@ -1,0 +1,71 @@
+Compiling 65 files with Solc 0.8.24
+Solc 0.8.24 finished in 86.46s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+    |
+210 |         Route storage route = _routes[routeId];
+    |         ^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+    |
+226 |     function route(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3149): The result type of the shift operation is equal to the type of the first operand (uint8) ignoring the (larger) type of the second operand (uint32) which might be unexpected. Silence this warning by either converting the first or the second operand to the type of the other.
+   --> test/StorageSettlementRegistry420.t.sol:327:29:
+    |
+327 |             if((paidMask & (uint8(1)<<i))!=0){
+    |                             ^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+   --> src/bet/CrashV1420.sol:160:5:
+    |
+160 |     function cashOut(bytes32 wagerId) external returns (uint64) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/RandomnessDeploymentBinding420.t.sol:RandomnessDeploymentBinding420Test
+[PASS] testDeploymentOrderAndConstructorBindings() (gas: 6309893)
+[PASS] testProtocolRegistryPublishesExactRouterAndRuntimeIdentity() (gas: 6343878)
+[PASS] testPublishedRouterAndBoundRouterCannotDiverge() (gas: 8278492)
+[PASS] testRegistryBindingIsGovernanceOnlyAndOneTime() (gas: 3984326)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 22.49ms (24.16ms CPU time)
+
+Ran 3 tests for test/BetCanonicalCasinoConsumers420.t.sol:BetCanonicalCasinoConsumers420Test
+[PASS] testCrashCanonicalProofAndFallbackRejection() (gas: 3519976)
+[PASS] testMinesCanonicalHiddenBoardBinding() (gas: 4739342)
+[PASS] testVideoPokerCanonicalDealAndProtectedDraw() (gas: 6222548)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 25.06ms (15.71ms CPU time)
+
+Ran 6 tests for test/BetRandomness420.t.sol:BetRandomness420Test
+[PASS] testCrossConsumerSubstitutionRejected() (gas: 12217060)
+[PASS] testDeprecatedProfileDoesNotDestroyAcceptedRequest() (gas: 12099428)
+[PASS] testRequestDefaultDeny() (gas: 10862901)
+[PASS] testUnverifiedEntropyRejected() (gas: 11655528)
+[PASS] testVerifiedFulfillmentAndRerollRejection() (gas: 12342185)
+[PASS] testWrongProviderCannotFulfill() (gas: 11835679)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.73s (25.33ms CPU time)
+
+Ran 18 tests for test/StorageSettlementRegistry420.t.sol:StorageSettlementRegistry420Test
+[PASS] testA86FundingAuthorizationAndAtomicFailure() (gas: 4934693)
+[PASS] testA86InterruptedFundingAndGenericCancellation() (gas: 4404142)
+[PASS] testA86RecipientFailureAndCallback() (gas: 6650414)
+[PASS] testA86RegisteredAlternateVaultAndCodeMutationRejected() (gas: 5146716)
+[PASS] testA86RejectCounterfeitAndForeignAsset() (gas: 2480779)
+[PASS] testA871DisabledSchemeCannotReceiveFurtherFunding() (gas: 9008486)
+[PASS] testA871FullCiphertextCannotOpenPaidAgreement() (gas: 6922523)
+[PASS] testA871HistoricalProofCannotPayOrBlockRefund() (gas: 10735091)
+[PASS] testA872CanonicalRandomnessWindowAndReplay() (gas: 12837296)
+[PASS] testA872EntropyTimeoutCannotReroll() (gas: 12316364)
+[PASS] testA8VerifiedWindowCannotBeRefundedAfterDeadline() (gas: 5476553)
+[PASS] testAgreementAndPendingSettlementBlockCollateralWithdrawalUntilDischarge() (gas: 8637729)
+[PASS] testBatchedReservationFullyFundsExactQuotedAmount() (gas: 4164291)
+[PASS] testFuzzA86Conservation(uint8,uint8) (runs: 2500, μ: 8826282, ~: 8751244)
+[PASS] testMissedProofWindowRefundsAfterDeadlineOnly() (gas: 5168115)
+[PASS] testPartialFundingCannotEarnAndCanAbortAfterStart() (gas: 4684682)
+[PASS] testVerifiedCanonicalProofReleasesOnlyItsWindow() (gas: 5311771)
+[PASS] testWrongChallengeCannotReleaseEscrow() (gas: 4560863)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 1.94s (1.99s CPU time)
+
+Ran 4 test suites in 1.95s (3.72s CPU time): 31 tests passed, 0 failed, 0 skipped (31 total tests)

@@ -1,0 +1,10 @@
+✔ both request builders and dynamic proof encoding agree with the Solidity ABI (193.053543ms)
+✔ pending and void results are distinct from fulfilled zero and reads are block-pinned (1.456879ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.212868

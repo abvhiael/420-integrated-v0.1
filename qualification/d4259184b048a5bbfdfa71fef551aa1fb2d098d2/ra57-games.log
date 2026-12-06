@@ -1,0 +1,15 @@
+✔ randomness-required ruleset requires fulfilled exact randomnessRef (2.067601ms)
+✔ non-random ruleset does not require a resolver result (0.21858ms)
+✔ hidden reveal verifies exact commitment and rejects mismatch (0.816673ms)
+✔ hidden reveal rejects duplicate, stale randomness and premature reveal (0.445663ms)
+✔ hidden state seed is deterministic and binds canonical randomnessRef (0.402178ms)
+✔ bridge resolves provider-neutral 420Randomness by canonical reference (1.383629ms)
+✔ restored session binds the same request and seed across provider interruption (1.101824ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.391466

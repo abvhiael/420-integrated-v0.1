@@ -5,6 +5,7 @@ import "../src/randomness/Bn254RandomnessVerifier420.sol";
 
 interface VmApproval420 {
     function expectRevert(bytes4) external;
+    function warp(uint256) external;
     function addr(uint256) external returns (address);
     function sign(uint256, bytes32) external returns (uint8, bytes32, bytes32);
 }
@@ -38,7 +39,17 @@ contract RandomnessAuthorization420Test {
         r.setRoute(id,address(this),address(v),method,stake,meta,true);
         require(r.isApproved(id));
         require(r.isRevisionApproved(id,1));
+        vm.warp(expiry);
+        require(!r.isRevisionApproved(id,1), "expired binding accepted");
+        expiry += 100;
+        digest = r.reviewDigest(binding,evidence,expiry);
+        (vv[0],rr[0],ss[0]) = vm.sign(11,digest);
+        (vv[1],rr[1],ss[1]) = vm.sign(12,digest);
+        r.submitIndependentApproval(binding,evidence,expiry,vv,rr,ss);
+        require(r.isRevisionApproved(id,1), "same binding not restored");
         r.revokeIndependentApproval(binding);
+        vm.expectRevert(RandomnessRouteRegistry420.UnapprovedProvider.selector);
+        r.submitIndependentApproval(binding,evidence,expiry,vv,rr,ss);
         require(!r.isRevisionApproved(id,1));
         require(!r.isApproved(id));
         vm.expectRevert(RandomnessRouteRegistry420.UnapprovedProvider.selector);

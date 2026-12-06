@@ -172,6 +172,96 @@ contract Randomness420Test {
         require(router.status(requestId) == IRandomnessRouter420.Status.FULFILLED, "snapshot not honored");
     }
 
+    function testPersistentEligibilityRequiresHighTierVoidOnlyAndVrf() public {
+        (RandomnessRouteRegistry420 routes, RandomnessProfileRegistry420 profiles,, RandomnessRouter420 router) =
+            _deploy();
+
+        vm.expectRevert(RandomnessRouter420.InvalidProfile.selector);
+        router.requestPersistentRandomness(PROFILE, DOMAIN, PURPOSE, 1_300);
+        vm.expectRevert(RandomnessRouter420.InvalidProfile.selector);
+        router.requestPersistentRandomness(VOID_PROFILE, DOMAIN, PURPOSE, 1_300);
+
+        _setPersistentProfile(profiles);
+        address verifier = routes.route(PRIMARY_ROUTE).verifier;
+        _replacePrimary(routes, verifier, RandomnessIds420.METHOD_MULTI_PROVIDER);
+        vm.expectRevert(RandomnessRouter420.InvalidProfile.selector);
+        router.requestPersistentRandomness(VOID_PROFILE, DOMAIN, PURPOSE, 1_300);
+
+        _replacePrimary(routes, verifier, RandomnessIds420.METHOD_EXTERNAL_VRF);
+        bytes32 requestId = router.requestPersistentRandomness(VOID_PROFILE, DOMAIN, PURPOSE, 1_300);
+        require(router.persistentRequest(requestId), "external VRF persistent");
+    }
+
+    function testPersistentOutagePreservesOriginalBindingAndResolvesOnce() public {
+        (RandomnessRouteRegistry420 routes, RandomnessProfileRegistry420 profiles,, RandomnessRouter420 router) =
+            _deploy();
+        _setPersistentProfile(profiles);
+        bytes32 requestId = router.requestPersistentRandomness(VOID_PROFILE, DOMAIN, PURPOSE, 1_300);
+        bytes32 otherId = router.requestPersistentRandomness(VOID_PROFILE, DOMAIN, PURPOSE, 1_300);
+        IRandomnessRouter420.Request memory original = router.request(requestId);
+        _replacePrimary(routes, address(new MockRandomnessVerifier420()), RandomnessIds420.METHOD_EXTERNAL_VRF);
+
+        vm.warp(1_300 + 365 days);
+        vm.expectRevert(RandomnessRouter420.FallbackUnavailable.selector);
+        router.activateFallback(requestId);
+        vm.expectRevert(IRandomnessRouter420.PersistentRequestCannotVoid.selector);
+        router.voidExpired(requestId);
+
+        bytes32 entropy = keccak256("original-provider-output");
+        bytes memory proof = _proof(requestId, entropy);
+        vm.expectRevert(RandomnessRouter420.UnauthorizedOperator.selector);
+        vm.prank(REPLACEMENT_OPERATOR);
+        router.fulfillRandomness(requestId, entropy, proof);
+        vm.expectRevert(RandomnessRouter420.InvalidProof.selector);
+        vm.prank(PRIMARY_OPERATOR);
+        router.fulfillRandomness(requestId, entropy, _proof(otherId, entropy));
+        require(router.status(requestId) == IRandomnessRouter420.Status.REQUESTED, "outage changed status");
+        IRandomnessRouter420.Request memory pending = router.request(requestId);
+        require(keccak256(abi.encode(pending)) == keccak256(abi.encode(original)), "binding changed");
+
+        vm.prank(PRIMARY_OPERATOR);
+        router.fulfillRandomness(requestId, entropy, proof);
+        (bytes32 result, bytes32 proofHash) = router.result(requestId);
+        require(result != bytes32(0) && proofHash == keccak256(proof), "wrong result");
+        vm.expectRevert(RandomnessRouter420.WrongStatus.selector);
+        vm.prank(PRIMARY_OPERATOR);
+        router.fulfillRandomness(requestId, entropy, proof);
+        (bytes32 retained, bytes32 retainedProofHash) = router.result(requestId);
+        require(retained == result && retainedProofHash == proofHash, "resolution overwritten");
+    }
+
+    function _setPersistentProfile(
+        RandomnessProfileRegistry420 profiles
+    ) private {
+        profiles.setProfile(
+            VOID_PROFILE,
+            PRIMARY_ROUTE,
+            bytes32(0),
+            60,
+            300,
+            RandomnessIds420.SECURITY_HIGH,
+            RandomnessIds420.FALLBACK_VOID,
+            keccak256("persistent-profile"),
+            true
+        );
+    }
+
+    function _replacePrimary(
+        RandomnessRouteRegistry420 routes,
+        address verifier,
+        bytes32 method
+    ) private {
+        routes.setRoute(
+            PRIMARY_ROUTE,
+            REPLACEMENT_OPERATOR,
+            verifier,
+            method,
+            keccak256("replacement-stake"),
+            keccak256("replacement-meta"),
+            true
+        );
+    }
+
     function testValidProofFulfillsExactlyOnceIncludingZeroProviderWord() public {
         (,, RandomnessRegistry registry, RandomnessRouter420 router) = _deploy();
         bytes32 requestId = router.requestRandomness(PROFILE, DOMAIN, PURPOSE, 1_300);

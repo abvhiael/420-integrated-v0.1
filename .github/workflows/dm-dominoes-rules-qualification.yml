@@ -1,0 +1,45 @@
+name: DM-3 Dominoes rules qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/classic_dominoes*.go'
+      - '.github/workflows/dm-dominoes-rules-qualification.yml'
+      - 'go.mod'
+      - 'go.sum'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Exact-head rules qualification
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification
+          go test -list '^TestDominoes' ./services/bong-goggles-account-social | tee qualification/dominoes-discovery.log
+          for test in ContractMatrix PrivateProjection MoveContract RulesOpeningAndDeal RulesDrawPassAndOrientation RulesSpinnerAndScore RulesSettlement RulesCompleteMatches RulesConservationRejectsCorruption; do
+            grep -Fx "TestDominoes$test" qualification/dominoes-discovery.log
+          done
+          go test -race -count=1 -v ./services/bong-goggles-account-social -run '^TestDominoes' | tee qualification/dominoes-rules.log
+          for test in ContractMatrix PrivateProjection MoveContract RulesOpeningAndDeal RulesDrawPassAndOrientation RulesSpinnerAndScore RulesSettlement RulesCompleteMatches RulesConservationRejectsCorruption; do
+            grep -F -- "--- PASS: TestDominoes$test (" qualification/dominoes-rules.log
+          done
+          go vet ./services/bong-goggles-account-social
+          git rev-parse HEAD > qualification/dominoes-head.txt
+          sha256sum services/bong-goggles-account-social/classic_dominoes*.go > qualification/dominoes-source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominoes-rules-qualification
+          path: qualification/
+          if-no-files-found: error

@@ -29,6 +29,7 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
     error WrongStatus();
     error UnauthorizedOperator();
     error InvalidProof();
+    error VerifierIdentityChanged();
     error PrimaryWindowElapsed();
     error FallbackUnavailable();
     error FallbackTooEarly();
@@ -140,6 +141,21 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
             revert InvalidProfile();
         }
 
+        if (!routeRegistry.isApproved(profile_.primaryRoute)) revert InvalidRoute();
+        if (profile_.fallbackRoute != bytes32(0) && !routeRegistry.isApproved(profile_.fallbackRoute)) {
+            revert InvalidRoute();
+        }
+        if (primary.verifier.codehash != routeRegistry.verifierCodeHash(profile_.primaryRoute, primary.revision)) {
+            revert VerifierIdentityChanged();
+        }
+        if (
+            profile_.fallbackRoute != bytes32(0)
+                && fallback_.verifier.codehash
+                    != routeRegistry.verifierCodeHash(profile_.fallbackRoute, fallback_.revision)
+        ) {
+            revert VerifierIdentityChanged();
+        }
+
         uint64 primaryDeadline = deadline;
         if (profile_.fallbackPolicy == RandomnessIds420.FALLBACK_ONCE_THEN_VOID) {
             uint256 configuredPrimaryDeadline = block.timestamp + profile_.primaryTimeoutSeconds;
@@ -239,6 +255,10 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
         }
 
         if (msg.sender != operator) revert UnauthorizedOperator();
+        if (!routeRegistry.isRevisionApproved(routeId, routeRevision)) revert InvalidRoute();
+        if (verifier.code.length == 0 || verifier.codehash != routeRegistry.verifierCodeHash(routeId, routeRevision)) {
+            revert VerifierIdentityChanged();
+        }
         bool valid = IRandomnessVerifier420(verifier)
             .verifyRandomness(requestId, request_.domain, request_.purpose, providerRandomness, proof);
         if (!valid) revert InvalidProof();

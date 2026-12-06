@@ -255,6 +255,7 @@ contract RandomnessRouter420 is I420System, IRandomnessRouter420 {
         }
 
         if (msg.sender != operator) revert UnauthorizedOperator();
+        if (!routeRegistry.isRevisionApproved(routeId, routeRevision)) revert InvalidRoute();
         if (verifier.code.length == 0 || verifier.codehash != routeRegistry.verifierCodeHash(routeId, routeRevision)) {
             revert VerifierIdentityChanged();
         }

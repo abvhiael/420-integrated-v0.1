@@ -53,9 +53,9 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
   const legal=dominoesLegalView(current,seat);
   if(!legal.some(m=>m.kind===move.kind&&m.endpoint===move.endpoint&&(!m.tile||tileKey(m.tile)===tileKey(move.tile))))return;
   busy=true;const rev=revision;render();
-  try{const next=await submit(move);if(disposed)return;if(next&&revision===rev){update(next);}selected=null;}
-  catch(e){if(!disposed)status.textContent='Action rejected. Please try again.';}
-  finally{busy=false;if(!disposed)render();}
+  let failure=false;try{const next=await submit(move);if(disposed)return;if(next&&revision===rev){update(next);}selected=null;}
+  catch(e){failure=true;}
+  finally{busy=false;if(!disposed){render();if(failure)status.textContent='Action rejected. Please try again.';}}
  }
  function update(next){if(disposed)return;const old=current;current=next;revision++;if(old.turn!==next.turn||!next.hand?.some(t=>selected===tileKey(t)))selected=null;render();if(old.round!==next.round||old.scores.some((n,i)=>n!==next.scores[i])){shell.classList.remove('dm-score-flash');void shell.offsetWidth;shell.classList.add('dm-score-flash');}}
  function render(){
@@ -95,5 +95,5 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
   for(const [kind,label] of [['draw','Draw'],['pass','Pass'],['next-round','Next round']]){const b=button(label,()=>action({kind}));b.dataset.action=kind;b.disabled=busy||!moves.some(m=>m.kind===kind);if(kind!=='next-round'||v.phase==='round-over')controls.append(b);}
  }
  render();
- return {update,dispose(){disposed=true;if(typeof chatDispose==='function')chatDispose();else chatDispose?.dispose?.();root.replaceChildren();}};
+ return {update,dispose(){disposed=true;if(typeof chatDispose==='function')chatDispose();else chatDispose?.destroy?.();root.replaceChildren();}};
 }

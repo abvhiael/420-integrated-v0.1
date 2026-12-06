@@ -10,9 +10,10 @@ contract RandomnessAggregate420Test {
     bytes32 constant D = keccak256("domain");
     bytes32 constant U = keccak256("purpose");
 
-    function mul(Bn254RandomnessVerifier420.Point memory p, uint256 s)
-        private view returns (Bn254RandomnessVerifier420.Point memory out)
-    {
+    function mul(
+        Bn254RandomnessVerifier420.Point memory p,
+        uint256 s
+    ) private view returns (Bn254RandomnessVerifier420.Point memory out) {
         uint256[3] memory input = [p.x, p.y, s];
         bool ok;
         assembly ("memory-safe") {
@@ -21,9 +22,11 @@ contract RandomnessAggregate420Test {
         require(ok);
     }
 
-    function share(Bn254Threshold420 t, uint256 i, uint256 secret)
-        private view returns (bytes memory)
-    {
+    function share(
+        Bn254Threshold420 t,
+        uint256 i,
+        uint256 secret
+    ) private view returns (bytes memory) {
         Bn254RandomnessVerifier420.Point memory h = t.hashPoint(R, D, U);
         Bn254RandomnessVerifier420.Point memory g = mul(h, secret);
         uint256 k = 101 + i;
@@ -51,15 +54,63 @@ contract RandomnessAggregate420Test {
         require(!t.verifyRandomness(R, D, D, e, bytes.concat(a, b)));
     }
 
-    function contribution(Bn254RandomnessVerifier420 v, uint256 secret)
-        private view returns (bytes32 e, bytes memory proof)
-    {
+    function testMaximumThresholdProofFitsGasEnvelope() public {
+        uint256 count = 16;
+        Bn254RandomnessVerifier420.Point[] memory commitments = new Bn254RandomnessVerifier420.Point[](count);
+        for (uint256 j; j < count; ++j) {
+            commitments[j] = mul(Bn254RandomnessVerifier420.Point(1, 2), j + 1);
+        }
+        Bn254Threshold420 verifier = new Bn254Threshold420(count, commitments);
+        bytes memory proof;
+        for (uint256 member = 1; member <= count; ++member) {
+            uint256 secret;
+            for (uint256 j = count; j > 0; --j) {
+                secret = addmod(mulmod(secret, member, Q), j, Q);
+            }
+            proof = bytes.concat(proof, share(verifier, member, secret));
+        }
+        bytes32 output = verifier.entropy(R, D, U, verifier.hashPoint(R, D, U));
+        require(verifier.verifyRandomness{ gas: 2_000_000 }(R, D, U, output, proof), "valid proof gas envelope");
+        require(
+            !verifier.verifyRandomness{ gas: 75_000 }(R, D, U, output, bytes.concat(proof, hex"00")),
+            "wrong-length proof gas envelope"
+        );
+    }
+
+    function contribution(
+        Bn254RandomnessVerifier420 v,
+        uint256 secret
+    ) private view returns (bytes32 e, bytes memory proof) {
         Bn254RandomnessVerifier420.Point memory h = v.hashPoint(R, D, U);
         Bn254RandomnessVerifier420.Point memory g = mul(h, secret);
         uint256 k = 109;
         uint256 c = v.challenge(R, D, U, h, g, mul(Bn254RandomnessVerifier420.Point(1, 2), k), mul(h, k));
         e = v.entropy(R, D, U, g);
         proof = abi.encode(g.x, g.y, c, addmod(k, mulmod(c, secret, Q), Q));
+    }
+
+    function testMaximumMultiProviderProofFitsGasEnvelope() public {
+        uint256[2][] memory keys = new uint256[2][](8);
+        for (uint256 member; member < keys.length; ++member) {
+            Bn254RandomnessVerifier420.Point memory key = mul(Bn254RandomnessVerifier420.Point(1, 2), member + 1);
+            keys[member] = [key.x, key.y];
+        }
+        Bn254MultiProvider420 verifier = new Bn254MultiProvider420(keys);
+        bytes32 output = keccak256(
+            abi.encode(verifier.SUITE(), block.chainid, address(verifier), verifier.configurationHash(), R, D, U)
+        );
+        bytes memory proof;
+        for (uint256 member; member < keys.length; ++member) {
+            (bytes32 entropy, bytes memory part) =
+                contribution(Bn254RandomnessVerifier420(verifier.members(member)), member + 1);
+            output = keccak256(abi.encode(output, entropy));
+            proof = bytes.concat(proof, part);
+        }
+        require(verifier.verifyRandomness{ gas: 1_000_000 }(R, D, U, output, proof), "valid proof gas envelope");
+        require(
+            !verifier.verifyRandomness{ gas: 75_000 }(R, D, U, output, bytes.concat(proof, hex"00")),
+            "wrong-length proof gas envelope"
+        );
     }
 
     function testAllProviderAggregationRejectsSelectionAndSubstitution() public {

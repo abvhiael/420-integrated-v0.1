@@ -28,6 +28,7 @@ renderGameAccountPanel(accountIdentityState,{enabled:accountIdentityEnabled})+
 export function renderClassicGamePage(gameId,{screen='intro',view=null,cribbageState=null,labyrinthState=null,chessState=null,checkersEnabled=false,accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false}={}){
 const game=classicGameById(gameId);
 if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not found',message:'Choose a title from the Games catalogue.'})});
+if(game.id==='dominoes')return '<section class="games-game-page"><h2>Dominoes</h2><p>Local pass-and-play · 2–4 players · no wallet required</p><a href="/games/dominoes/play" data-route="classic-game">Play locally</a></section>';
 if(game.id==='backgammon')return renderBackgammonFoundation({screen,accountIdentityState,accountIdentityEnabled,backgammonEnabled});
 if(game.id==='checkers')return renderCheckersFoundation({screen,accountIdentityState,accountIdentityEnabled,checkersEnabled});
 if(game.id==='chess'&&chessState&&chessState.status!=='disabled')return renderChessScreen(screen,chessState);

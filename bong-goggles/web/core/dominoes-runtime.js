@@ -1,0 +1,47 @@
+import {createLocalDominoes} from './dominoes-local.js';
+import {mountDominoesTable} from './dominoes-ui.js';
+
+// DM-5 local practice is browser-only. Authenticated room admission and
+// server session transport remain separate DM-6 authority boundaries.
+let host=null,game=null,table=null,activeSeat=null;
+const path='/games/dominoes/play';
+function clear(){table?.dispose();table=null;host=null;game=null;activeSeat=null;}
+export function preserveDominoes(root,win=window){return win.location.pathname===path&&host?.isConnected&&root.contains(host);}
+export function bindDominoes(root,win=window){
+ if(win.location.pathname!==path){clear();return;}
+ const node=root.querySelector('[data-dm-local]');if(!node||node===host)return;
+ clear();host=node;
+ const doc=node.ownerDocument;
+ function el(tag,text){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
+ function setup(){
+  const form=el('form');form.className='dm-setup';
+  form.append(el('h1','Dominoes · local pass-and-play'),el('p','Play on this device without a wallet or account. Private hands are concealed between turns.'));
+  const fields={};
+  for(const [name,label,values] of [['variant','Variant',['draw','block','all-fives']],['seatCount','Players',['2','3','4']],['target','Match target',['50','100','150','200','250']],['partnerships','Mode',['individual','partnerships']]]){
+   const l=el('label',label),s=el('select');s.name=name;for(const value of values){const o=el('option',value);o.value=value;s.append(o);}l.append(s);form.append(l);fields[name]=s;
+  }
+  fields.target.value='100';
+  function mode(){fields.partnerships.options[1].disabled=fields.seatCount.value!=='4';if(fields.seatCount.value!=='4')fields.partnerships.value='individual';}
+  fields.seatCount.addEventListener('change',mode);mode();
+  const start=el('button','Start local match');start.type='submit';form.append(start);
+  form.addEventListener('submit',e=>{e.preventDefault();game=createLocalDominoes({variant:fields.variant.value,seatCount:Number(fields.seatCount.value),target:Number(fields.target.value),partnerships:fields.partnerships.value==='partnerships'});handoff();});
+  node.replaceChildren(form);
+ }
+ function handoff(){
+  table?.dispose();table=null;activeSeat=null;
+  const seat=game.actor();const panel=el('section');panel.className='dm-setup';
+  panel.append(el('h2','Pass the device to Player '+(seat+1)),el('p','Only the next player should reveal their tiles.'));
+  const reveal=el('button','Reveal my hand');reveal.type='button';panel.append(reveal);
+  node.replaceChildren(panel);reveal.addEventListener('click',()=>show(seat),{once:true});reveal.focus();
+ }
+ function show(seat){
+  activeSeat=seat;
+  table=mountDominoesTable(node,{seat,view:game.view(seat),localChat:false,submit:async move=>{
+   if(activeSeat!==seat||game.actor()!==seat)throw Error('Wrong actor');
+   const next=game.apply(seat,move);
+   if(next.turn!==seat&&next.phase!=='finished'){handoff();return null;}
+   return next;
+  }});
+ }
+ setup();
+}

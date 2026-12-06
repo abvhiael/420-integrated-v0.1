@@ -101,6 +101,12 @@ contract CustodyProofFixture420 is StorageProofRegistry420 {
 }
 // Test-only deterministic verifier exercises the actual canonical router lifecycle.
 
+contract StorageRandomnessTestVerifier420 {
+    function verifyRandomness(bytes32,bytes32,bytes32,bytes32 value,bytes calldata proof) external pure returns(bool) {
+        return value == keccak256(proof);
+    }
+}
+
 contract StorageSettlementRegistry420Test {
     VmStorageSettlement420 constant vm = VmStorageSettlement420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant PROVIDER = address(0xA11CE);
@@ -502,7 +508,13 @@ contract StorageSettlementRegistry420Test {
         require(e.settlements.dischargeEvidence(agreementId,id),"abort blocked");
     }
 
-    function _scheduler(Env storage e) internal returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,Bn254RandomnessVerifier420 verifier) {
+    function _scheduler(Env storage e) internal returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router) {
+        return _schedulerWithVerifier(e, address(new StorageRandomnessTestVerifier420()), RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF);
+    }
+
+    function _schedulerWithVerifier(Env storage e, address verifier, bytes32 method)
+        private returns (StorageProofChallengeRegistry420 scheduler, RandomnessRouter420 router)
+    {
         RandomnessRegistry registry = new RandomnessRegistry(address(this));
         RandomnessProfileRegistry420 profiles = new RandomnessProfileRegistry420(address(this));
         RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));
@@ -510,8 +522,7 @@ contract StorageSettlementRegistry420Test {
         registry.bindRouter(address(router));
         bytes32 route=keccak256("storage route");
         bytes32 profile=keccak256("storage profile");
-        verifier = new Bn254RandomnessVerifier420(1, 2);
-        routes.setRoute(route,address(this),address(verifier),RandomnessIds420.METHOD_EXTERNAL_VRF,bytes32(0),bytes32(0),true);
+        routes.setRoute(route,address(this),verifier,method,bytes32(0),bytes32(0),true);
         profiles.setProfile(profile,route,bytes32(0),150,300,RandomnessIds420.SECURITY_HIGH,RandomnessIds420.FALLBACK_VOID,bytes32(0),true);
         scheduler=new StorageProofChallengeRegistry420(address(e.agreements),address(router),profile);
     }
@@ -519,7 +530,9 @@ contract StorageSettlementRegistry420Test {
         Env storage e=env;
         (bytes32 agreementId,,,)=activateAgreement(e);
         bytes32 id=openAndFund(e,agreementId);
-        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,Bn254RandomnessVerifier420 verifier)=_scheduler(e);
+        Bn254RandomnessVerifier420 verifier = new Bn254RandomnessVerifier420(1, 2);
+        (StorageProofChallengeRegistry420 scheduler, RandomnessRouter420 router) =
+            _schedulerWithVerifier(e, address(verifier), RandomnessIds420.METHOD_EXTERNAL_VRF);
         (uint64 epoch,)=e.settlements.windowTiming(id,0);
         (bool ok,)=address(scheduler).call(abi.encodeCall(scheduler.schedule,(agreementId,uint32(0))));
         require(!ok,"early challenge");
@@ -549,7 +562,7 @@ contract StorageSettlementRegistry420Test {
         Env storage e=env;
         (bytes32 agreementId,,,)=activateAgreement(e);
         bytes32 id=openAndFund(e,agreementId);
-        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,)=_scheduler(e);
+        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router)=_scheduler(e);
         (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,0);
         vm.warp(epoch);
         bytes32 req=scheduler.schedule(agreementId,0);

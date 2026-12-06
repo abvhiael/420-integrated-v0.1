@@ -44,3 +44,6 @@
 @media(prefers-reduced-motion:reduce){.dm-game *{animation:none!important;transition:none!important}}
 
 .dm-fullscreen{margin:0;max-width:none;width:100%;padding:0}.dm-setup{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;color:white;background:#17291a url(/assets/games/dominoes/bonggoggles-dominoes-wallpaper.png) center/cover;text-shadow:0 1px 4px black}.dm-setup label{display:flex;gap:8px;align-items:center;background:#14251b;padding:8px;border-radius:6px}.dm-setup button,.dm-setup select{min-height:44px;padding:8px 14px;border-radius:6px;color:white;background:#233b24;border:1px solid #ad9356}
+
+/* The standalone game owns the viewport; eliminate browser default body margins. */
+body:has(.dm-fullscreen){margin:0;padding:0}body:has(.dm-fullscreen) #app{margin:0;padding:0;max-width:none}.dm-fullscreen>[data-dm-local]{margin:0;padding:0;min-width:0}.dm-game{margin:0}.dm-fullscreen{min-height:0}

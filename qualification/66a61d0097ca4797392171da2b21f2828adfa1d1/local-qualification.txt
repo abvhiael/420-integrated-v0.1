@@ -1,0 +1,7 @@
+66a61d0097ca4797392171da2b21f2828adfa1d1  Qualify persistent randomness through extended provider interruption
+Verified checked-out test sources against the PR HEAD. Ran the seven Randomness Foundry suites with Solidity 0.8.24 and the six directly affected High Country test files. Ran the changed approval test again after adding same-binding renewal and terminal-revocation assertions.
+forge Version: 1.10.1
+Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+Build Profile: build
+v24.22.3

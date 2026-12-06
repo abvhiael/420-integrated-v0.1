@@ -184,6 +184,18 @@ The root cause was the generic lifecycle key priority. The implementation was co
 | live negative/failure-path evidence | **NOT RUN — network unavailable** |
 | deployed 420Indexer projection agreement | **NOT RUN — network unavailable** |
 
+## Deferred RANDOM-AUDIT-5.3 live provider work
+
+Gate A covers repository-side engineering and qualification. Carry out live provider commissioning under this testnet workstream.
+
+1. Obtain approval for the reviewed infrastructure plan before provisioning. Establish three private providers with a two-of-three threshold, isolated custody volumes, a separate monotonic witness and recovery domain, and authenticated health and security monitoring.
+2. Generate operational identities inside their custody boundaries. Bind mutual TLS and authenticated RPC to the approved network. Obtain genuine testnet governance authorization and verify the deployed source, native binary, linked Constantine library, roster, and verifier identities.
+3. Execute distributed key generation on the live services. Verify identical output from every valid two-of-three subset and exercise the live request lifecycle, including approval revocation and fallback or VOID behavior.
+4. Drill network interruption, member restart, custody recovery, witness recovery, historical rollback rejection, epoch rotation, and retired key and backup retention.
+5. Retain non-secret deployment identifiers, live results, approvals, and integrity-verified evidence. Production authorization remains disabled pending its separate release decision.
+
+See the [operational commissioning instructions](RANDOM-AUDIT-5.3-OPERATIONAL-COMMISSIONING.md) for the deployment and credential handoff.
+
 ## Milestone and phase status
 
 - Level 1 repository qualification: **PASS**

@@ -80,7 +80,7 @@ need(identity.get("router_component_lifecycle") == "ACTIVE", "router component l
 need(identity.get("service_id_preimage") == "420/service/randomness/v1", "randomness service id drift")
 need(identity.get("service_version") == 1 and identity.get("service_active") is True, "randomness service lifecycle drift")
 need(identity.get("component_type") == "SERVICE", "randomness component type drift")
-for key in ["metadata_hash_preimage", "manifest_hash_preimage", "interface_hash_preimage", "dependency_root_policy"]:
+for key in ["metadata_hash_preimage", "manifest_hash_policy", "router_interface_abi_hash", "interface_hash_policy", "dependency_root_policy"]:
     need(bool(identity.get(key)), f"missing Registry commitment policy: {key}")
 
 need('RANDOMNESS = keccak256("420/service/randomness/v1")' in service_ids, "ServiceIds420 randomness identity drift")
@@ -119,8 +119,8 @@ need(service.get("implementation") == "RandomnessRouter420", "service implementa
 need(service.get("version") == 1 and service.get("active") is True, "service version/lifecycle publication drift")
 need(service.get("component_type") == "SERVICE", "service component type publication drift")
 need(service.get("metadata_hash_preimage") == identity.get("metadata_hash_preimage"), "metadata commitment drift")
-need(service.get("manifest_hash_preimage") == identity.get("manifest_hash_preimage"), "manifest commitment drift")
-need(service.get("interface_hash_preimage") == identity.get("interface_hash_preimage"), "interface commitment drift")
+need(service.get("manifest_hash_policy") == identity.get("manifest_hash_policy"), "manifest commitment drift")
+need(service.get("router_interface_abi_hash") == identity.get("router_interface_abi_hash"), "interface commitment drift")
 
 bind = order[5] if len(order) > 5 else {}
 need(bind.get("contract") == "RandomnessRegistry@0x0000000000000000000000000000000000000428", "bind target drift")

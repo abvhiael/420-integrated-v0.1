@@ -56,6 +56,16 @@ No new frozen router address or CREATE2 authority is invented. The router remain
 
 The Registry profile additionally freezes nonzero metadata, manifest and interface commitment preimages plus a dependency-root policy binding the route registry, profile registry, frozen RandomnessRegistry and router addresses/code hashes.
 
+## Current deployment procedure after RANDOM-AUDIT-5.6
+
+Use the current [deployment bundle](../../contracts/config/randomness/random-audit-4-deployment-bundle.json) for the publication commitments. The manifest hash is Keccak-256 over the exact committed bundle bytes. The interface hash is Keccak-256 over the compact, key-sorted compiler ABI for `IRandomnessRouter420`, including the persistent-request interface. The historical label hashes in the original qualification fixture describe that historical run.
+
+The active repository commitment is frozen V3. The unsigned V4 source commitment is eligible for explicit local rehearsal only. Use the canonical retained runtimes and initial storage for `0x0428`, `0x0429`, and `0x0434`. Do not redeploy these three Genesis contracts or materialize a fixed router address. Deploy the route/profile registries and router, with governance rooted at the canonical timelock, then register and publish the same router through that timelock.
+
+Immediately before scheduling the one-time bind and again before execution, verify the unbound registry, constructor dependencies, matching active component and service runtime hashes, and the exact manifest, ABI and dependency commitments. These checks belong to deployment preflight. The frozen registry itself enforces governance and one-time binding. Abort execution on any discrepancy and preserve the original governance delay.
+
+Run `python3 scripts/qualify-randomness-genesis-rehearsal.py` with Forge and Cast installed. It verifies authority inputs and reproduces the three retained runtimes from current constructors before the isolated local deployment and primary, fallback and VOID smoke paths.
+
 ## Local deployment-binding qualification
 
 `RandomnessDeploymentBinding420.t.sol` proves:

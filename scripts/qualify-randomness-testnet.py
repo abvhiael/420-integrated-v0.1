@@ -37,6 +37,64 @@ def normalize_cast_address(value):
         if is_addr(token): return token.lower()
     fail("cast address result malformed: "+value)
 
+def verify_deployment_publication(url, height, deployments):
+    bundle_path = pathlib.Path(__file__).resolve().parents[1] / "contracts/config/randomness/random-audit-4-deployment-bundle.json"
+    bundle = load(bundle_path)
+    deps = bundle["canonical_dependencies"]
+    block = hex(height)
+
+    def keccak(hex_data):
+        return subprocess.check_output(["cast", "keccak", hex_data], text=True).strip().lower()
+
+    for key in ("randomness_registry", "governance_timelock", "protocol_registry"):
+        item = deps[key]
+        code = rpc(url, "eth_getCode", [item["address"], block])
+        if not code or code == "0x" or keccak(code) != item["runtime_code_hash"]:
+            fail(f"{key} canonical runtime at evidence block")
+
+    identity = bundle["protocol_registry_identity"]
+    service_id = keccak("0x" + identity["service_id_preimage"].encode().hex())
+    registry = deps["protocol_registry"]["address"]
+
+    addresses = [deployments[name]["address"] for name in (
+        "RandomnessRouteRegistry420", "RandomnessProfileRegistry420", "RandomnessRegistry", "RandomnessRouter420",
+    )]
+    code_hashes = [deployments[name]["observedRuntimeCodeHash"] for name in (
+        "RandomnessRouteRegistry420", "RandomnessProfileRegistry420", "RandomnessRegistry", "RandomnessRouter420",
+    )]
+    root = keccak("0x" + "".join(address[2:].lower().zfill(64) for address in addresses)
+                  + "".join(code_hash[2:] for code_hash in code_hashes))
+
+    def read_words(signature, arguments, count):
+        selector = keccak("0x" + signature.encode().hex())[:10]
+        raw = rpc(url, "eth_call", [{"to": registry, "data": selector + arguments}, block])
+        if not isinstance(raw, str) or not raw.startswith("0x") or len(raw) != 2 + 64 * count:
+            fail(f"invalid {signature} result")
+        return [raw[2 + i * 64:2 + (i + 1) * 64].lower() for i in range(count)]
+
+    service = read_words("getService(bytes32)", service_id[2:], 6)
+    metadata = keccak("0x" + identity["metadata_hash_preimage"].encode().hex())
+    if service[:4] != [addresses[-1][2:].lower().zfill(64), code_hashes[-1][2:],
+                       metadata[2:], format(identity["service_version"], "064x")] or int(service[5], 16) != 1:
+        fail("active service identity at evidence block")
+
+    component_id = keccak("0x" + identity["router_component_id_preimage"].encode().hex())
+    component = read_words("component(bytes32)", component_id[2:], 7)
+    version = identity["router_component_version"]
+    expected_component = [component_id[2:], addresses[-1][2:].lower().zfill(64), code_hashes[-1][2:]]
+    expected_component.extend(format(version[part], "064x") for part in ("major", "minor", "patch"))
+    expected_component.append(format(2, "064x"))  # Types420.Lifecycle.ACTIVE
+    if component != expected_component:
+        fail("active component identity at evidence block")
+
+    profile = read_words("getRegistrationProfile(bytes32,uint32)",
+                         service_id[2:] + format(identity["service_version"], "064x"), 4)
+    manifest_hash = keccak("0x" + bundle_path.read_bytes().hex())
+    service_type = 3  # ProtocolRegistry.ComponentType.SERVICE
+    if profile != [format(service_type, "064x"), manifest_hash[2:], root[2:], identity["router_interface_abi_hash"][2:]]:
+        fail("service manifest, dependency or ABI commitment at evidence block")
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--manifest",required=True)
@@ -112,6 +170,7 @@ def main():
     if normalize_cast_address(cast_call(url,router_addr,"randomnessRegistry()(address)"))!=registry_addr.lower():
         fail("router RandomnessRegistry binding mismatch")
 
+    verify_deployment_publication(url, blockn, deployments)
     publication=ev.get("registryPublication",{})
     if publication.get("componentIdPreimage")!="420/APP/420RANDOM/RANDOMNESS_ROUTER": fail("component id preimage")
     if publication.get("serviceIdPreimage")!="420/service/randomness/v1": fail("service id preimage")

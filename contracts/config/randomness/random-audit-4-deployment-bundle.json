@@ -15,13 +15,19 @@
   "canonical_dependencies": {
     "governance_timelock": {
       "address": "0x0000000000000000000000000000000000000429",
-      "source": "contracts/config/genesis-address-namespace.json"
+      "source": "contracts/config/genesis-address-namespace.json",
+      "state": "contracts/config/predeploy/GovernanceTimelock-predeploy-state.json",
+      "artifact": "contracts/artifacts/GovernanceTimelock.json",
+      "runtime_code_hash": "0x9f3b61e71f625ee8bc36d62ccfd261aa7d6998bd073e784c1141cb619f777ed4"
     },
     "protocol_registry": {
       "address": "0x0000000000000000000000000000000000000434",
       "source": "contracts/config/genesis-address-namespace.json",
       "component_api": "registerComponent",
-      "publication_api": "publishRegisteredService"
+      "publication_api": "publishRegisteredService",
+      "state": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+      "artifact": "contracts/artifacts/ProtocolRegistry.json",
+      "runtime_code_hash": "0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330"
     },
     "randomness_registry": {
       "address": "0x0000000000000000000000000000000000000428",
@@ -44,9 +50,10 @@
     "service_active": true,
     "component_type": "SERVICE",
     "metadata_hash_preimage": "420/RANDOMNESS/RELEASE/METADATA/V1",
-    "manifest_hash_preimage": "420/RANDOMNESS/AUDIT-4/DEPLOYMENT-BUNDLE/V1",
-    "interface_hash_preimage": "420/RANDOMNESS/RANDOMNESS_ROUTER/INTERFACE/V1",
-    "dependency_root_policy": "keccak256(abi.encode(routeRegistry,profileRegistry,randomnessRegistry,router,routeRegistry.codehash,profileRegistry.codehash,randomnessRegistry.codehash,router.codehash))"
+    "dependency_root_policy": "keccak256(abi.encode(routeRegistry,profileRegistry,randomnessRegistry,router,routeRegistry.codehash,profileRegistry.codehash,randomnessRegistry.codehash,router.codehash))",
+    "manifest_hash_policy": "keccak256(exact committed deployment bundle file bytes)",
+    "router_interface_abi_hash": "0x0d4d20ba12ab3b4afe2c037acc9aaf8fb0ff46b183bbfe98fb7145f110961b0f",
+    "interface_hash_policy": "keccak256(compact key-sorted JSON of solc 0.8.24 IRandomnessRouter420 ABI, retaining array order)"
   },
   "deployment_order": [
     {
@@ -101,9 +108,9 @@
       "active": true,
       "component_type": "SERVICE",
       "metadata_hash_preimage": "420/RANDOMNESS/RELEASE/METADATA/V1",
-      "manifest_hash_preimage": "420/RANDOMNESS/AUDIT-4/DEPLOYMENT-BUNDLE/V1",
       "dependency_root_policy": "canonical dependency_root_policy",
-      "interface_hash_preimage": "420/RANDOMNESS/RANDOMNESS_ROUTER/INTERFACE/V1"
+      "manifest_hash_policy": "keccak256(exact committed deployment bundle file bytes)",
+      "router_interface_abi_hash": "0x0d4d20ba12ab3b4afe2c037acc9aaf8fb0ff46b183bbfe98fb7145f110961b0f"
     },
     {
       "order": 6,
@@ -114,7 +121,7 @@
       ],
       "one_time": true,
       "governance_only": true,
-      "precondition": "ProtocolRegistry component and service publication succeeded for the exact router"
+      "precondition": "Immediately before scheduling and again before execution, verify unbound RandomnessRegistry, exact router constructor and runtime identities, active ProtocolRegistry component and service version 1, and matching manifest, ABI and dependency commitments."
     }
   ],
   "safety_invariants": [
@@ -138,7 +145,8 @@
       "RandomnessRegistry router binding is governance-only and one-time",
       "binding occurs to the same router published through ProtocolRegistry",
       "randomness-router remains registry-resolved with no invented frozen address"
-    ]
+    ],
+    "canonical_predeploy_rehearsal": "scripts/qualify-randomness-genesis-rehearsal.py"
   },
   "live_testnet_evidence": {
     "required_in_step": "RANDOM-AUDIT-5",
@@ -155,5 +163,10 @@
     "runtime_code_hashes": {},
     "configured_routes": [],
     "configured_profiles": []
+  },
+  "genesis_authority": {
+    "frozen_v3_commitment": "0x94321abcd7016ec0494a2c616fdf55bf4e8815dcc0f92d03933b335630e25d6d",
+    "unsigned_v4_candidate_commitment": "0x4ff311153ce242a487cadd745b53c98172d73f1c188aad1176e9d99566f878f5",
+    "unsigned_v4_usage": "LOCAL_REHEARSAL_ONLY"
   }
 }

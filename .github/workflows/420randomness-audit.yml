@@ -17,6 +17,9 @@ on:
       - 'contracts/config/randomness/random-audit-4-deployment-bundle.json'
       - 'scripts/generate-random-audit-3-genesis.py'
       - 'scripts/verify-random-audit-4-deployment.py'
+      - 'scripts/qualify-randomness-genesis-rehearsal.py'
+      - 'scripts/test-randomness-genesis-publication.py'
+      - 'contracts/script/randomness/GenesisDeploymentRehearsal.t.sol'
       - 'scripts/test-random-audit-3-genesis.py'
       - 'scripts/qualify-randomness-artifacts.py'
       - 'scripts/verify-420randomness-audit.py'
@@ -42,6 +45,9 @@ on:
       - 'contracts/config/predeploy/predeploy-plan.json'
       - 'contracts/config/randomness/random-audit-4-deployment-bundle.json'
       - 'scripts/verify-random-audit-4-deployment.py'
+      - 'scripts/qualify-randomness-genesis-rehearsal.py'
+      - 'scripts/test-randomness-genesis-publication.py'
+      - 'contracts/script/randomness/GenesisDeploymentRehearsal.t.sol'
       - 'scripts/qualify-randomness-artifacts.py'
       - 'scripts/verify-420randomness-audit.py'
       - 'docs/audit/420RANDOMNESS-*'
@@ -121,6 +127,10 @@ jobs:
             echo 'Committed RandomnessRegistry Genesis materialization is stale.' >&2
             exit 1
           fi
+      - name: Rehearse canonical Randomness Genesis deployment
+        run: |
+          python3 scripts/qualify-randomness-genesis-rehearsal.py
+          python3 scripts/test-randomness-genesis-publication.py
       - name: Run Randomness qualification suite
         run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*.t.sol' --output /tmp/420randomness-audit-Randomness-t-sol
       - name: Forbidden primitive scan

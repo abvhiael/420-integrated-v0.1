@@ -59,3 +59,40 @@ func TestEXP25APIFailsClosedOnMalformedRawEvent(t *testing.T){
 	if rr.Code==http.StatusOK{t.Fatalf("malformed raw event unexpectedly succeeded: %s",rr.Body.String())}
 	if !strings.Contains(rr.Body.String(),"log topic"){t.Fatalf("unexpected body: %s",rr.Body.String())}
 }
+
+func TestEXP25CanonicalRandomnessReceiptRetainsProvenance(t *testing.T) {
+	const registry = "0x0000000000000000000000000000000000000428"
+	const signature = "0xa9ea2834d15615ae519259f294c6626ba288cd0552f583ef7a4845d65acc9740"
+	request := "0x" + strings.Repeat("11", 32)
+	route := "0x" + strings.Repeat("22", 32)
+	blockHash := "0x" + strings.Repeat("33", 32)
+	txHash := "0x" + strings.Repeat("44", 32)
+	data := "0x" + strings.Repeat("00", 32) + strings.Repeat("55", 32) + strings.Repeat("00", 31) + "09"
+	idx := &fakeIndexer{
+		health: indexerapi.HealthResponse{Health: model.Health{ChainID: 420, IndexedHeight: 9, State: "HEALTHY", LastIngestAt: time.Now()}},
+		tx: model.TransactionRecord{ChainID: 420, BlockNumber: 9, BlockHash: blockHash, Hash: txHash, Index: 2, Input: "0x", ValueWei: "0"},
+		receipt: model.ReceiptRecord{ChainID: 420, BlockNumber: 9, BlockHash: blockHash, TransactionHash: txHash, TransactionIndex: 2, Status: 1, EffectiveGasPriceWei: "0", ActualFeeWei: "0"},
+		block: model.BlockRecord{ChainID: 420, Number: 9, Hash: blockHash, Finality: model.FinalityFinalized},
+		logs: []model.LogRecord{{ChainID: 420, BlockNumber: 9, BlockHash: blockHash, TransactionHash: txHash,
+			TransactionIndex: 2, LogIndex: 1, Address: registry, Topics: []string{signature, request, route}, Data: data}},
+	}
+	server := newTestServer(t, idx)
+	response := httptest.NewRecorder()
+	server.Handler().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/v1/transactions/"+txHash, nil))
+	if response.Code != http.StatusOK {
+		t.Fatalf("transaction status=%d body=%s", response.Code, response.Body.String())
+	}
+	var view explorerservice.TransactionDetailView
+	if err := json.Unmarshal(response.Body.Bytes(), &view); err != nil {
+		t.Fatal(err)
+	}
+	if len(view.Logs) != 1 {
+		t.Fatalf("expected one canonical registry event, got %d", len(view.Logs))
+	}
+	log := view.Logs[0]
+	if log.Address != registry || log.BlockHash != blockHash || log.TransactionHash != txHash ||
+		log.TransactionIndex != 2 || log.LogIndex != 1 || log.Data != data ||
+		strings.Join(log.Topics, ",") != strings.Join([]string{signature, request, route}, ",") {
+		t.Fatalf("event provenance changed: %+v", log)
+	}
+}

@@ -108,3 +108,5 @@ export * from './commerce.js';
 export * from './bridge.js';
 
 export * from './treasury.js';
+
+export * from './randomness.js';

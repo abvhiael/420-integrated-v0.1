@@ -100,3 +100,28 @@ test('bridge resolves provider-neutral 420Randomness by canonical reference', as
   assert.deepEqual(calls, [RAND]);
   assert.equal(result.randomness.randomness, RNG);
 });
+
+test('restored session binds the same request and seed across provider interruption', async () => {
+  const rulesets = createV1RulesetRegistry();
+  const stored = JSON.stringify(session());
+  const references = [];
+  const resolved = { requestId: RAND, status: 'FULFILLED', randomness: RNG, proofHash: PROOF, resolvedAt: 5 };
+  const restoreBridge = (resolve) => new BongGogglesRandomnessHiddenStateBridge({
+    readSession: async () => JSON.parse(stored),
+    resolveRuleset: (hash, gameType) => rulesets.resolve(hash, gameType),
+    resolveRandomness: async (requestId) => {
+      references.push(requestId);
+      return resolve();
+    }
+  });
+  const pending = () => ({ ...resolved, status: 'REQUESTED' });
+  await assert.rejects(() => restoreBridge(pending).resolve(SID));
+  await assert.rejects(() => restoreBridge(() => { throw new Error('resolver unavailable'); }).resolve(SID), /unavailable/);
+  const first = await restoreBridge(() => resolved).resolve(SID);
+  const second = await restoreBridge(() => resolved).resolve(SID);
+  assert.deepEqual(references, [RAND, RAND, RAND, RAND]);
+  assert.deepEqual(first.randomness, second.randomness);
+  const seed = ({ session, descriptor, randomness }) =>
+    deriveHiddenStateSeed({ session, descriptor, randomness: randomness.randomness });
+  assert.equal(seed(first), seed(second));
+});

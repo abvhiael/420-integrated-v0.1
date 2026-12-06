@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.24;
 import "./helpers/ResourceCollateralFixture420.sol";
+import {RandomnessProofFixture420} from "./helpers/RandomnessProofFixture420.sol";
+import {Bn254RandomnessVerifier420} from "../src/randomness/Bn254RandomnessVerifier420.sol";
 
 import "../src/interfaces/genesis/ICapabilityRegistry420.sol";
 import "../src/resource/IStorageProofVerifier420.sol";
@@ -98,11 +100,7 @@ contract CustodyProofFixture420 is StorageProofRegistry420 {
     }
 }
 // Test-only deterministic verifier exercises the actual canonical router lifecycle.
-contract StorageRandomnessTestVerifier420 {
-    function verifyRandomness(bytes32,bytes32,bytes32,bytes32 value,bytes calldata proof) external pure returns(bool) {
-        return value == keccak256(proof);
-    }
-}
+
 contract StorageSettlementRegistry420Test {
     VmStorageSettlement420 constant vm = VmStorageSettlement420(address(uint160(uint256(keccak256("hevm cheat code")))));
     address constant PROVIDER = address(0xA11CE);
@@ -504,7 +502,7 @@ contract StorageSettlementRegistry420Test {
         require(e.settlements.dischargeEvidence(agreementId,id),"abort blocked");
     }
 
-    function _scheduler(Env storage e) internal returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router) {
+    function _scheduler(Env storage e) internal returns(StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,Bn254RandomnessVerifier420 verifier) {
         RandomnessRegistry registry = new RandomnessRegistry(address(this));
         RandomnessProfileRegistry420 profiles = new RandomnessProfileRegistry420(address(this));
         RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));
@@ -512,8 +510,8 @@ contract StorageSettlementRegistry420Test {
         registry.bindRouter(address(router));
         bytes32 route=keccak256("storage route");
         bytes32 profile=keccak256("storage profile");
-        StorageRandomnessTestVerifier420 verifier=new StorageRandomnessTestVerifier420();
-        routes.setRoute(route,address(this),address(verifier),RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF,bytes32(0),bytes32(0),true);
+        verifier = new Bn254RandomnessVerifier420(1, 2);
+        routes.setRoute(route,address(this),address(verifier),RandomnessIds420.METHOD_EXTERNAL_VRF,bytes32(0),bytes32(0),true);
         profiles.setProfile(profile,route,bytes32(0),150,300,RandomnessIds420.SECURITY_HIGH,RandomnessIds420.FALLBACK_VOID,bytes32(0),true);
         scheduler=new StorageProofChallengeRegistry420(address(e.agreements),address(router),profile);
     }
@@ -521,7 +519,7 @@ contract StorageSettlementRegistry420Test {
         Env storage e=env;
         (bytes32 agreementId,,,)=activateAgreement(e);
         bytes32 id=openAndFund(e,agreementId);
-        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router)=_scheduler(e);
+        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,Bn254RandomnessVerifier420 verifier)=_scheduler(e);
         (uint64 epoch,)=e.settlements.windowTiming(id,0);
         (bool ok,)=address(scheduler).call(abi.encodeCall(scheduler.schedule,(agreementId,uint32(0))));
         require(!ok,"early challenge");
@@ -531,7 +529,10 @@ contract StorageSettlementRegistry420Test {
         require(!ok,"reroll");
         (ok,)=address(scheduler).call(abi.encodeCall(scheduler.resolvedChallenge,(agreementId,uint32(0))));
         require(!ok,"unfulfilled challenge");
-        router.fulfillRandomness(req,keccak256("test entropy"),bytes("test entropy"));
+        (bytes32 output, bytes memory proof) = RandomnessProofFixture420.prove(verifier, req, router.request(req));
+        (ok,) = address(router).call(abi.encodeCall(router.fulfillRandomness, (req, output, hex"01")));
+        require(!ok, "malformed proof supplied entropy");
+        router.fulfillRandomness(req, output, proof);
         (bytes32 challenge,bytes32 seed,bytes32 requestId)=scheduler.resolvedChallenge(agreementId,0);
         require(challenge!=bytes32(0) && requestId==req && seed!=bytes32(0),"bad resolution");
         (ok,)=address(scheduler).call(abi.encodeCall(scheduler.resolvedChallenge,(agreementId,uint32(1))));
@@ -539,7 +540,8 @@ contract StorageSettlementRegistry420Test {
         (uint64 next,)=e.settlements.windowTiming(id,1);
         vm.warp(next);
         bytes32 req2=scheduler.schedule(agreementId,1);
-        router.fulfillRandomness(req2,keccak256("test entropy"),bytes("test entropy"));
+        (output, proof) = RandomnessProofFixture420.prove(verifier, req2, router.request(req2));
+        router.fulfillRandomness(req2, output, proof);
         (bytes32 challenge2,,)=scheduler.resolvedChallenge(agreementId,1);
         require(req2!=req && challenge2!=challenge,"cross window collision");
     }
@@ -547,7 +549,7 @@ contract StorageSettlementRegistry420Test {
         Env storage e=env;
         (bytes32 agreementId,,,)=activateAgreement(e);
         bytes32 id=openAndFund(e,agreementId);
-        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router)=_scheduler(e);
+        (StorageProofChallengeRegistry420 scheduler,RandomnessRouter420 router,)=_scheduler(e);
         (uint64 epoch,uint64 deadline)=e.settlements.windowTiming(id,0);
         vm.warp(epoch);
         bytes32 req=scheduler.schedule(agreementId,0);

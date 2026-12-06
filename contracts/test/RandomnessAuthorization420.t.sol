@@ -5,6 +5,8 @@ import "../src/randomness/Bn254RandomnessVerifier420.sol";
 
 interface VmApproval420 {
     function expectRevert(bytes4) external;
+    function addr(uint256) external returns (address);
+    function sign(uint256, bytes32) external returns (uint8, bytes32, bytes32);
 }
 
 contract RandomnessAuthorization420Test {
@@ -20,8 +22,25 @@ contract RandomnessAuthorization420Test {
         vm.expectRevert(RandomnessRouteRegistry420.UnapprovedProvider.selector);
         r.setRoute(id,address(this),address(v),method,stake,meta,true);
         r.approveProvider(address(this),address(v),method,stake,meta,keccak256("fixture evidence"));
+        vm.expectRevert(RandomnessRouteRegistry420.UnapprovedProvider.selector);
+        r.setRoute(id,address(this),address(v),method,stake,meta,true);
+        r.setIndependentReviewers(vm.addr(11),vm.addr(12));
+        bytes32 binding = r.providerBinding(address(this),address(v),method,stake,meta);
+        bytes32 evidence = keccak256("fixture evidence");
+        uint64 expiry = uint64(block.timestamp + 100);
+        bytes32 digest = r.reviewDigest(binding,evidence,expiry);
+        uint8[2] memory vv;
+        bytes32[2] memory rr;
+        bytes32[2] memory ss;
+        (vv[0],rr[0],ss[0]) = vm.sign(11,digest);
+        (vv[1],rr[1],ss[1]) = vm.sign(12,digest);
+        r.submitIndependentApproval(binding,evidence,expiry,vv,rr,ss);
         r.setRoute(id,address(this),address(v),method,stake,meta,true);
         require(r.isApproved(id));
+        require(r.isRevisionApproved(id,1));
+        r.revokeIndependentApproval(binding);
+        require(!r.isRevisionApproved(id,1));
+        require(!r.isApproved(id));
         vm.expectRevert(RandomnessRouteRegistry420.UnapprovedProvider.selector);
         r.setRoute(id,address(this),address(v),RandomnessIds420.METHOD_MULTI_PROVIDER,stake,meta,true);
         r.approveProvider(address(this),address(v),method,stake,meta,bytes32(0));

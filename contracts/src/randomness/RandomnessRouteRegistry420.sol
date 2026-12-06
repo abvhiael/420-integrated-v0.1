@@ -25,6 +25,46 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
     // Approval binds the exact route tuple and runtime identity to independently retained evidence.
     mapping(bytes32 => bytes32) public approvalEvidence;
     bool public productionEnforced;
+    address public reviewerA;
+    address public reviewerB;
+    mapping(bytes32 => uint64) public independentExpiry;
+    mapping(bytes32 => bool) public revokedApproval;
+    mapping(bytes32 => mapping(uint32 => bytes32)) public revisionBinding;
+    uint256 public reviewerEpoch;
+    mapping(bytes32 => uint256) public approvalEpoch;
+
+    function setIndependentReviewers(address a, address b) external onlyGovernance {
+        if (a == address(0) || b == address(0) || a == b) revert UnapprovedProvider();
+        reviewerA = a;
+        reviewerB = b;
+        ++reviewerEpoch;
+    }
+
+    function reviewDigest(bytes32 binding, bytes32 evidence, uint64 expiry) public view returns (bytes32) {
+        return keccak256(abi.encode(keccak256("420.INDEPENDENT.REVIEW.V1"), block.chainid, address(this), reviewerEpoch, binding, evidence, expiry));
+    }
+
+    function submitIndependentApproval(bytes32 binding, bytes32 evidence, uint64 expiry, uint8[2] calldata v, bytes32[2] calldata r, bytes32[2] calldata s) external {
+        if (reviewerA == address(0) || evidence == bytes32(0) || expiry <= block.timestamp || revokedApproval[binding]) revert UnapprovedProvider();
+        bytes32 digest = reviewDigest(binding, evidence, expiry);
+        if (ecrecover(digest, v[0], r[0], s[0]) != reviewerA || ecrecover(digest, v[1], r[1], s[1]) != reviewerB) revert UnapprovedProvider();
+        if (reviewerB == address(0) || approvalEvidence[binding] != evidence) revert UnapprovedProvider();
+        independentExpiry[binding] = expiry;
+        approvalEpoch[binding] = reviewerEpoch;
+    }
+
+    function revokeIndependentApproval(bytes32 binding) external onlyGovernance {
+        revokedApproval[binding] = true;
+    }
+
+    function _approved(bytes32 binding) private view returns (bool) {
+        return approvalEvidence[binding] != bytes32(0) && !revokedApproval[binding] && independentExpiry[binding] > block.timestamp && approvalEpoch[binding] == reviewerEpoch;
+    }
+
+    function isRevisionApproved(bytes32 routeId, uint32 revision) external view returns (bool) {
+        if (!productionEnforced && block.chainid == 31337) return true;
+        return _approved(revisionBinding[routeId][revision]);
+    }
 
     error UnapprovedProvider();
     event ProviderApproval(bytes32 indexed binding, bytes32 evidence);
@@ -69,6 +109,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
                 && methodId != RandomnessIds420.METHOD_COMMIT_REVEAL
         ) revert InvalidRoute();
         bytes32 binding = providerBinding(operator, verifier, methodId, stakeReference, metadataHash);
+        if (approvalEvidence[binding] != evidence) independentExpiry[binding] = 0;
         approvalEvidence[binding] = evidence;
         emit ProviderApproval(binding, evidence);
     }
@@ -83,8 +124,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
     ) external view returns (bool) {
         Route storage r = _routes[routeId];
         if (!productionEnforced && block.chainid == 31337) return true;
-        return approvalEvidence[providerBinding(r.operator, r.verifier, r.methodId, r.stakeReference, r.metadataHash)]
-            != bytes32(0);
+        return _approved(providerBinding(r.operator, r.verifier, r.methodId, r.stakeReference, r.metadataHash));
     }
 
     error InvalidRoute();
@@ -129,8 +169,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
 
         if (active && (productionEnforced || block.chainid != 31337)) {
             if (
-                approvalEvidence[providerBinding(operator, verifier, methodId, stakeReference, metadataHash)]
-                    == bytes32(0)
+                !_approved(providerBinding(operator, verifier, methodId, stakeReference, metadataHash))
             ) {
                 revert UnapprovedProvider();
             }
@@ -146,6 +185,7 @@ contract RandomnessRouteRegistry420 is SystemAccess, I420System {
         route.revision = nextRevision;
         route.active = active;
         verifierCodeHash[routeId][nextRevision] = verifier.codehash;
+        revisionBinding[routeId][nextRevision] = providerBinding(operator, verifier, methodId, stakeReference, metadataHash);
 
         emit RouteSet(routeId, nextRevision, operator, verifier, methodId, stakeReference, metadataHash, active);
     }

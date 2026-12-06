@@ -95,11 +95,12 @@ const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 const dm5Caps={'core/dominoes-ui.js':12*1024,'core/dominoes-local.js':8*1024,'core/dominoes-runtime.js':5*1024,'core/dominoes.css':6*1024};
 const dm5Paths=new Set(Object.keys(dm5Caps));let dm5Bytes=0;
 for(const [name,cap] of Object.entries(dm5Caps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('DM-5 module budget '+name);dm5Bytes+=f.size;}
-for(const [name,growth] of Object.entries({'app.js':512,'core/app-shell.js':512,'index.html':64})){
+for(const [name,growth] of Object.entries({'app.js':512,'core/app-shell.js':512,'index.html':64,'core/games-ui.js':384})){
  const f=files.find(x=>normalize(x.path)===name);if(!f)throw Error('DM-5 integration missing '+name);
  const data=await readFile(f.path,'utf8');let prior=data;
  if(name==='app.js')prior=prior.replace("import {bindDominoes,preserveDominoes} from './core/dominoes-runtime.js';\n",'').replace("if(bootstrap.state==='ready'&&preserveDominoes(root))return;",'').replace("bindDominoes(root);",'');
  if(name==='core/app-shell.js')prior=prior.replace(/^ if\(route.id==='classic-game'&&route.gameId==='dominoes'.*\n/gm,'');
+ if(name==='core/games-ui.js')prior=prior.replace(/^if\(game.id==='dominoes'\).*\n/gm,'');
  if(name==='index.html')prior=prior.replace('  <link rel="stylesheet" href="/core/dominoes.css">\n','');
  const delta=Buffer.byteLength(data)-Buffer.byteLength(prior);if(delta<=0||delta>growth)throw Error('DM-5 integration growth '+name+' '+delta);dm5Bytes+=delta;f.size-=delta;
 }

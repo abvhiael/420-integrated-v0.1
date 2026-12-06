@@ -7,6 +7,7 @@ import {seedHash,OPENING_POLICY_HASH,poolDefinition,OPENING_POOLS,selectSeedOutc
 import {word} from '../src/finalized-rpc.js';
 import {selector} from '../src/keccak.js';
 export async function openingFixture(options={}){
+ const clock=options.openingClock??(()=>1000);
  const f=await fixture(options);f.identity.issuers.idp.operators={alice:{sources:['seed-packs']}};
  const pins=structuredClone(f.chain.rpc.contracts),code='0x6000',codeHash=seedHash(Buffer.from('6000','hex'));
  // seedHash hashes bytes as supplied; all addresses below are explicit test transport fixtures.
@@ -33,7 +34,7 @@ export async function openingFixture(options={}){
  }};
  const reader=new SeedOpeningChainReader({rpc,catalogue:f.catalogue,gameId:f.identity.gameId,profileId:profile,timeoutSeconds:100,approvedRoutes:[route]});
  const genomeReader={cultivar:async cid=>{const c=f.catalogue.detail(cid),common=data.commonReferences.genomes.find(g=>g.cultivarId===cid),rare=data.rarePlan.events.find(g=>g.cultivarId===cid);return {cultivarId:cid,genomeId:common?.genomeId??rare?.childGenomeId??seedHash('TEST_FOUNDER:'+cid),basis:c.tier==='common'?'registered-common-reference':c.tier==='rare'?'finalized-canonical-breeding':'registered-founding-line',...(rare?{breedingEventId:rare.breedingEventId}:{}),anchor:{fixtureOnly:true}};},issuedLot:async()=>{throw Error('not finalized in unit fixture');}};
- const packs=new SeedPacks({...f,reader:genomeReader}),openings=new SeedOpenings({packs,reader,clock:()=>1000});
+ const packs=new SeedPacks({...f,reader:genomeReader}),openings=new SeedOpenings({packs,reader,clock});
  const signerRpc={request:async(method,args)=>{
   if(method==='eth_chainId')return '0x1a4';if(method!=='eth_sendTransaction')throw Error('unexpected signer method');const tx=args[0],key='0x'+tx.data.slice(10,74);state.submissions.push(tx);
   if(tx.data.slice(2,10)===selector('requestOpening(bytes32,address,uint8,bytes32)')){
@@ -42,7 +43,7 @@ export async function openingFixture(options={}){
   }else{const r=state.records.get(key);if(!r?.routerReady)throw Error('proof absent');r.fulfilled=true;}
   if(state.hideResponse)throw Error('broadcast response lost');return seedHash('TEST_TX:'+state.submissions.length);
  }};
- const worker=new SeedOpeningWorker({openings,signerRpc,operator:ALICE,clock:()=>1000});
+ const worker=new SeedOpeningWorker({openings,signerRpc,operator:ALICE,clock});
  const allocate=async(region='World',owner='alice',count=1,receiptId='receipt:opening')=>packs.allocate(f.alice,{receiptId,region,owner,count});
  return {...f,packs,openings,reader,worker,rpc,state,allocate,genomeReader,route,profile,prove:key=>{const r=state.records.get(key);if(!r)throw Error('no request');r.routerReady=true;}};
 }

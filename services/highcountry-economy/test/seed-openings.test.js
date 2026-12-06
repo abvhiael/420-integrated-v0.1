@@ -26,8 +26,18 @@ test('incomplete genotype pool and exhausted single cultivar reject before entro
 test('starter issuance cannot steal capacity reserved by a pending standard draw',async()=>{
  const f=await openingFixture(),[p]=await f.allocate('Golden Prairie');await f.openings.open(f.alice,p.id);const cid=f.packs.pools.get('Golden Prairie').common[0];await f.store.transact(s=>s.seedSupply.set('seeds:'+cid,99996));await assert.rejects(f.packs.starter(f.bob,'Golden Prairie'),/supply exhausted/);assert.equal(f.store.state.seedOpeningHolds.get(cid),3);
 });
-test('canonical request, original-proof wait, fulfillment and selected seed issuance happen once',async()=>{
- const f=await openingFixture(),[p]=await f.allocate();const i=await f.openings.open(f.alice,p.id);assert.equal((await f.worker.tick(f.alice,p.id)).phase,'request');assert.equal((await f.worker.tick(f.alice,p.id)).status,'awaiting-original-proof');assert.equal(f.state.submissions.length,1);
+test('a year-long provider interruption conserves one entitlement and one original draw',async()=>{
+ let now=1000;
+ const f=await openingFixture({openingClock:()=>now}),[p]=await f.allocate();const i=await f.openings.open(f.alice,p.id);assert.equal((await f.worker.tick(f.alice,p.id)).phase,'request');assert.equal((await f.worker.tick(f.alice,p.id)).status,'awaiting-original-proof');assert.equal(f.state.submissions.length,1);
+ const holds=[...f.store.state.seedOpeningHolds];
+ for(let quarter=0;quarter<4;quarter++){
+  now+=91*24*60*60;
+  assert.equal((await f.worker.tick(f.alice,p.id)).status,'awaiting-original-proof');
+  assert.equal((await f.openings.open(f.alice,p.id)).commitment,i.commitment);
+  assert.deepEqual([...f.store.state.seedOpeningHolds],holds);
+  assert.equal(f.state.submissions.length,1);
+  assert.equal(f.store.state.seedLotIntents.size,0);
+ }
  f.prove(i.openingKey);assert.equal((await f.worker.tick(f.alice,p.id)).phase,'fulfill');const result=await f.openings.reconcile(f.alice,p.id);assert.equal(result.status,'fulfilled');
  const chosen=result.outcome.cultivarId;assert.equal(f.store.state.seedSupply.get('seeds:'+chosen),3);assert.ok([...f.store.state.seedOpeningHolds.values()].every(n=>n===0));
  for(let n=0;n<5;n++){await f.openings.open(f.alice,p.id);await f.openings.reconcile(f.alice,p.id);await f.worker.tick(f.alice,p.id);}assert.equal(f.state.submissions.length,2);assert.equal(f.store.state.seedSupply.get('seeds:'+chosen),3);

@@ -126,6 +126,34 @@ try{
    const target=peer.page.locator('[data-bg-checker-hit="'+action.move.to+'"]').last();
    if(await target.count())await target.click();else await peer.page.locator('[data-bg-hit="'+action.move.to+'"][data-bg-target="destination"]').click();
    const die=peer.page.locator('[data-bg-die="'+action.move.die+'"]');if(await die.count())await die.click();
+  }else if(action.type==='roll'){
+   const page=peer.page,button=page.locator('[data-bg-command="roll"]');
+   await button.waitFor();
+   let releasePoll,markHeld,rollPosts=0;
+   const held=new Promise(resolve=>{markHeld=resolve;}),gate=new Promise(resolve=>{releasePoll=resolve;});
+   let heldOnce=false;
+   const pollPattern='**'+api, actionPattern='**'+api+'/action';
+   const pollHandler=async route=>{if(!heldOnce&&route.request().method()==='GET'){heldOnce=true;const response=await route.fetch();markHeld();await gate;await route.fulfill({response});}else await route.continue();};
+   const actionHandler=async route=>{rollPosts++;await route.continue();};
+   await page.route(pollPattern,pollHandler);await page.route(actionPattern,actionHandler);
+   try{
+    await page.evaluate(()=>dispatchEvent(new Event('online')));
+    await Promise.race([held,new Promise((_,reject)=>setTimeout(()=>reject(Error('Background poll did not reach held session read')),10000))]);
+    await page.evaluate(()=>{const root=document.querySelector('[data-bg-interactive]');window.__rollTiming={};const t=window.__rollTiming;root.addEventListener('click',e=>{if(e.target.closest('[data-bg-command="roll"]')){t.click=performance.now();const observer=new MutationObserver(()=>{const pending=document.querySelector('[data-bg-command="roll"][aria-busy="true"]');if(pending&&!t.feedback){t.feedback=performance.now();observer.disconnect();}});observer.observe(root.parentElement,{childList:true,subtree:true,attributes:true});}},{capture:true,once:true});});
+    const ack=page.waitForResponse(response=>response.url().endsWith(api+'/action')&&response.request().method()==='POST'&&response.status()===200,{timeout:10000});
+    const start=performance.now();await button.click();
+    await page.waitForFunction(()=>window.__rollTiming?.feedback!==undefined,{},{timeout:1000});
+    const feedback=await page.evaluate(()=>window.__rollTiming.feedback-window.__rollTiming.click);
+    assert.ok(feedback<=100,'Roll feedback exceeded 100ms: '+feedback);
+    const response=await ack,ackMs=performance.now()-start;
+    const result=await response.json();assert.equal(result.acknowledgement.sequence,snapshot.sequence+1);
+    await page.waitForFunction(()=>document.querySelector('[data-bg-interactive] svg [data-die]')!==null,{},{timeout:10000});
+    await ready(page);
+    const settledMs=performance.now()-start;
+    assert.equal(rollPosts,1);assert.ok(ackMs<=5000,'Roll acknowledgement exceeded 5s: '+ackMs);
+    assert.ok(settledMs<=10000,'Roll rendering exceeded 10s: '+settledMs);
+    console.log('BG roll responsiveness '+JSON.stringify({width,height,feedbackMs:feedback,ackMs,settledMs,rollPosts,pollHeld:true}));
+   }finally{releasePoll();await page.unroute(pollPattern,pollHandler);await page.unroute(actionPattern,actionHandler);}
   }else await peer.page.locator('[data-bg-command="'+action.type+'"]').click();
   await peer.page.waitForFunction(async ({api,seq})=>{const r=await fetch(api);return r.ok&&(await r.json()).session.sequence===seq+1;},{api,seq:snapshot.sequence});
   await ready(peer.page);assert.equal(peer.page.url(),url);assert.equal(navigation,0);

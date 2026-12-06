@@ -66,8 +66,15 @@ export async function auditInventory(root){
  const dir=resolve(root,prefix);
  // Non-art repository markers are never published. Reject all unexpected PNGs.
  assert.deepEqual((await readdir(dir)).filter(n=>n.toLowerCase().endsWith('.png')).sort(),sourceNames);
- const records=[];
- for(const name of sourceNames)records.push(await inspect(await readFile(resolve(dir,name)),name));
+ const original=JSON.parse(await readFile(resolve(import.meta.dirname,'dominoes-original-blobs.json'),'utf8'));
+ assert.deepEqual(Object.keys(original).sort(),sourceNames);
+ const records=[],mismatches=[];
+ for(const name of sourceNames){
+  const record=await inspect(await readFile(resolve(dir,name)),name);
+  records.push(record);
+  if(record.blob!==original[name])mismatches.push({name,expected:original[name],actual:record.blob,bytes:record.bytes});
+ }
+ assert.equal(mismatches.length,0,'Original ZIP asset differences: '+JSON.stringify(mismatches));
  assert.equal(sha(records.map(a=>a.name+':'+a.bytes+':'+a.sha256+'\n').join('')),sourceDigest,'Original archive inventory mismatch');
  assert.equal(records.filter(a=>a.publication==='runtime').reduce((n,a)=>n+a.bytes,0),budget);
  return {version:1,canonicalCount:82,runtimeByteBudget:budget,sourceDigest,assets:records};

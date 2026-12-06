@@ -7,18 +7,18 @@ import json
 import ssl
 import time
 from http.server import BaseHTTPRequestHandler
-from transport420 import canonical
+from transport420 import canonical, hash_bytes
 
 MAX_BODY = 2 * 1024 * 1024
-MAX_MESSAGES = 32
+MAX_MESSAGES = 48
 
-def tls_context(ca, cert, key, server=False):
+def tls_context(ca, cert, key, server=False, password=None):
     ctx = ssl.create_default_context(
         ssl.Purpose.CLIENT_AUTH if server else ssl.Purpose.SERVER_AUTH,
         cafile=ca)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_3
     ctx.verify_mode = ssl.CERT_REQUIRED
-    ctx.load_cert_chain(cert, key)
+    ctx.load_cert_chain(cert, key, password=password)
     return ctx
 
 def encode(journal):
@@ -42,7 +42,7 @@ def ingest(journal, payload):
             raise ValueError("message size")
         journal.ingest(sender, kind, bytes.fromhex(body), bytes.fromhex(signature))
 
-def handler(open_journal):
+def handler(open_journal, peer_fingerprints=None):
     class SyncHandler(BaseHTTPRequestHandler):
         def do_POST(self):
             if self.path != "/v1/committee/sync":
@@ -54,6 +54,10 @@ def handler(open_journal):
                         or not self.connection.getpeercert()
                         or self.connection.context.verify_mode != ssl.CERT_REQUIRED):
                     raise ValueError("client authentication")
+                if (peer_fingerprints is not None
+                        and hash_bytes(self.connection.getpeercert(binary_form=True))
+                        not in peer_fingerprints):
+                    raise ValueError("client identity")
                 self.connection.settimeout(10)
                 if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
                     raise ValueError("framing")
@@ -80,13 +84,18 @@ def handler(open_journal):
             pass
     return SyncHandler
 
-def synchronize(journal, host, port, context, attempts=3, sleep=time.sleep):
+def synchronize(journal, host, port, context, attempts=3, sleep=time.sleep,
+                peer_fingerprint=None):
     if (not 1 <= attempts <= 5 or context.verify_mode != ssl.CERT_REQUIRED
             or not context.check_hostname or context.minimum_version < ssl.TLSVersion.TLSv1_3):
         raise ValueError("client policy")
     for attempt in range(attempts):
         conn = http.client.HTTPSConnection(host, port, context=context, timeout=10)
         try:
+            if peer_fingerprint is not None:
+                conn.connect()
+                if hash_bytes(conn.sock.getpeercert(binary_form=True)) != peer_fingerprint:
+                    raise ssl.SSLCertVerificationError("peer fingerprint mismatch")
             conn.request("POST", "/v1/committee/sync", encode(journal),
                          {"Content-Type": "application/json"})
             response = conn.getresponse()

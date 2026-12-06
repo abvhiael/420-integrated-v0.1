@@ -1,19 +1,28 @@
 """Authenticated remote witness client; never retry ambiguous CAS automatically."""
+import hashlib
+import hmac
 import http.client
 import json
 import ssl
 from witness_service420 import wire, marker
 
 class RemoteWitness:
-    def __init__(self,host,port,context):
+    def __init__(self,host,port,context,certificate_sha256):
         if (context.verify_mode!=ssl.CERT_REQUIRED or not context.check_hostname
-                or context.minimum_version<ssl.TLSVersion.TLSv1_3):
+                or context.minimum_version<ssl.TLSVersion.TLSv1_3
+                or not isinstance(certificate_sha256, bytes)
+                or len(certificate_sha256) != 32):
             raise ValueError("TLS policy")
         self.host,self.port,self.context=host,port,context
+        self.certificate_sha256 = certificate_sha256
 
     def _call(self,op,data):
         c=http.client.HTTPSConnection(self.host,self.port,context=self.context,timeout=5)
         try:
+            c.connect()
+            fingerprint = hashlib.sha256(c.sock.getpeercert(binary_form=True)).digest()
+            if not hmac.compare_digest(fingerprint, self.certificate_sha256):
+                raise ssl.SSLError("witness identity rejected")
             c.request("POST",op,json.dumps(data).encode(),{"Content-Type":"application/json"})
             r=c.getresponse()
             b=r.read(4097)

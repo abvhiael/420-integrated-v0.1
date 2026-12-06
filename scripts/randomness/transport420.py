@@ -5,10 +5,13 @@ Never use qualification keys for operational custody.
 import json
 import os
 from cryptography.hazmat.primitives.asymmetric import ed25519, x25519
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import hashes, serialization
-from provider420 import Q
+
+# The order is only used by the reference integer adapters below.
+Q = 21888242871839275222246405745257275088548364400416034343698204186575808495617
 
 def canonical(v):
     return json.dumps(v, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
@@ -41,16 +44,32 @@ def key_for(private, peer, ctx, aad):
                 info=b"420-share-v1"+hash_bytes(aad)).derive(private.exchange(peer))
 
 def seal(ctx, sender, recipient, commitments, share, signer, exchange, roster):
-    if sender not in roster or recipient not in roster or not 0 <= share < Q:
+    if not 0 <= share < Q:
+        raise ValueError("envelope")
+    return seal_contribution(ctx, sender, recipient, commitments,
+                             share.to_bytes(32, "big"), signer, exchange, roster)
+
+def seal_contribution(ctx, sender, recipient, commitments, share, signer, exchange, roster):
+    if sender not in roster or recipient not in roster or len(share) != 32:
         raise ValueError("envelope")
     if raw(signer.public_key()) != raw(roster[sender][0]) or raw(exchange.public_key()) != raw(roster[sender][1]):
         raise ValueError("sender identity")
     aad=header(ctx,sender,recipient,commitments)
     nonce=os.urandom(12)
-    ciphertext=AESGCM(key_for(exchange,roster[recipient][1],ctx,aad)).encrypt(nonce,share.to_bytes(32,"big"),aad)
+    ciphertext=AESGCM(key_for(exchange,roster[recipient][1],ctx,aad)).encrypt(nonce,share,aad)
     return nonce,ciphertext,signer.sign(aad+nonce+ciphertext)
 
 def open_share(ctx,sender,recipient,commitments,envelope,exchange,roster):
+    buffer = open_contribution(ctx, sender, recipient, commitments, envelope, exchange, roster)
+    try:
+        s = int.from_bytes(memoryview(buffer)[:32], "big")
+    finally:
+        buffer[:] = bytes(len(buffer))
+    if s>=Q:
+        raise ValueError("share range")
+    return s
+
+def open_contribution(ctx, sender, recipient, commitments, envelope, exchange, roster):
     if raw(exchange.public_key()) != raw(roster[recipient][1]):
         raise ValueError("recipient identity")
     nonce,ciphertext,signature=envelope
@@ -58,10 +77,18 @@ def open_share(ctx,sender,recipient,commitments,envelope,exchange,roster):
         raise ValueError("envelope size")
     aad=header(ctx,sender,recipient,commitments)
     roster[sender][0].verify(signature,aad+nonce+ciphertext)
-    s=int.from_bytes(AESGCM(key_for(exchange,roster[sender][1],ctx,aad)).decrypt(nonce,ciphertext,aad),"big")
-    if s>=Q:
-        raise ValueError("share range")
-    return s
+    key = key_for(exchange, roster[sender][1], ctx, aad)
+    decryptor = Cipher(algorithms.AES(key), modes.GCM(nonce, ciphertext[32:])).decryptor()
+    decryptor.authenticate_additional_data(aad)
+    # OpenSSL's update_into requires space for one partial cipher block.
+    buffer = bytearray(47)
+    try:
+        if decryptor.update_into(ciphertext[:32], buffer) != 32 or decryptor.finalize():
+            raise ValueError("unexpected contribution length")
+        return buffer
+    except BaseException:
+        buffer[:] = bytes(len(buffer))
+        raise
 
 def transcript(ctx,commitments,roster):
     if set(commitments)!=set(roster):

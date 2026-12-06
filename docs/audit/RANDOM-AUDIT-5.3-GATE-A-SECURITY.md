@@ -1,11 +1,11 @@
-# Gate A security assessment (internal AI-assisted, not independent certification)
+# RANDOM-AUDIT-5.3 Gate A security status
 
-Production release remains locked. No external repository disclosure or paid audit is authorized.
+Gate A remains open. Production authorization is disabled in the provider inventory and release gate. The controlled-testnet service limits proof requests to the configured private development chain and pins its genesis identity.
 
-## Separate review tracks (source inspection, not independent reviewer sign-off)
-- Cryptographic arithmetic: Python reference performs variable-time secret scalar operations. HIGH; open pending a concrete constant-time native backend and interoperability qualification.
-- Custody and recovery: stage encrypted records before witness CAS; recover only the authoritative digest. Qualification tests inject failures before/after CAS. HIGH; operational separate backup domain and key custody remain open.
-- Transport and consensus: mTLS policy enforced, application signatures mandatory. HIGH; end-to-end encrypted share delivery, transcript recovery, and actual multi-host qualification remain open.
-- Authorization: dual signature bundle bound to EVM digest; explicit custody request gate added. HIGH; live chain adapter, trust root provisioning and backend integration remain open.
+| Review area | Implemented control | Qualification still required |
+| --- | --- | --- |
+| Native secret arithmetic | Pinned Constantine BN254 build. DKG, scalar validation and DLEQ use the native backend. Qualification exercises known answers, differential arithmetic, statistical timing and the deployed EVM verifier. | Verify the native build and linked library identities in the deployed image. |
+| Committee and custody | Members authenticate each other with pinned mutual TLS, exchange encrypted contributions and sign a common transcript. The remote witness protects journal and custody state against local rollback. | Verify live restart, interrupted transactions, threshold availability, separate witness recovery and retention controls for retired exchange keys. |
+| Authorization and economics | Proof generation checks the chain, request, route, code identities and current dual-signature approval. The router's existing settlement and VOID policy stay in force. | Bind genuine testnet identities and owner approvals, exercise authenticated live RPC, then verify the live request lifecycle and recovery. |
 
-No claim that all high findings are resolved. No testnet or production keys may be fabricated from fixtures. Gate A requires passing exact-head tests, genuine owner approval and retained evidence. Gate B remains disabled.
+Separate AI-assisted reviews cover the implementation. Governance approval requires the named owner and the actual qualification evidence. Record review and qualification artifacts against the exact evaluated source before closing Gate A.

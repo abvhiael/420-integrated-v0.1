@@ -29,4 +29,7 @@ class AuthorizedCustody:
         # reviewer epoch, evidence and request authorization. Missing state denies.
         if self.chain_state(route, evidence, identity, request) is not True:
             raise PermissionError("route or request not authorized")
-        return self.backend.prove(identity, validate_handle(handle), request)
+        proof = self.backend.prove(identity, validate_handle(handle), request)
+        if self.clock() >= statement["validUntil"] or self.chain_state(route, evidence, identity, request) is not True:
+            raise PermissionError("route or request no longer authorized")
+        return proof

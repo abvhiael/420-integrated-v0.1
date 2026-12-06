@@ -1,0 +1,194 @@
+previews:
+  generation: "off"
+
+services:
+  - type: pserv
+    name: random420-testnet-member-1
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerfilePath: ./scripts/randomness/Dockerfile
+    dockerContext: ./scripts/randomness
+    disk:
+      name: random420-testnet-member-1-state
+      mountPath: /var/lib/random420
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: RANDOM420_NETWORK
+        value: controlled-testnet
+      - key: RANDOM420_ROLE
+        value: member
+      - key: RANDOM420_SEAL_KEY
+        generateValue: true
+      - key: RANDOM420_SELF_HOST
+        fromService:
+          name: random420-testnet-member-1
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER
+        value: "1"
+      - key: RANDOM420_MEMBER_2_HOST
+        fromService:
+          name: random420-testnet-member-2
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER_3_HOST
+        fromService:
+          name: random420-testnet-member-3
+          type: pserv
+          property: host
+      - key: RANDOM420_WITNESS_HOST
+        fromService:
+          name: random420-testnet-witness
+          type: pserv
+          property: host
+
+  - type: pserv
+    name: random420-testnet-member-2
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerfilePath: ./scripts/randomness/Dockerfile
+    dockerContext: ./scripts/randomness
+    disk:
+      name: random420-testnet-member-2-state
+      mountPath: /var/lib/random420
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: RANDOM420_NETWORK
+        value: controlled-testnet
+      - key: RANDOM420_ROLE
+        value: member
+      - key: RANDOM420_SEAL_KEY
+        generateValue: true
+      - key: RANDOM420_SELF_HOST
+        fromService:
+          name: random420-testnet-member-2
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER
+        value: "2"
+      - key: RANDOM420_MEMBER_1_HOST
+        fromService:
+          name: random420-testnet-member-1
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER_3_HOST
+        fromService:
+          name: random420-testnet-member-3
+          type: pserv
+          property: host
+      - key: RANDOM420_WITNESS_HOST
+        fromService:
+          name: random420-testnet-witness
+          type: pserv
+          property: host
+
+  - type: pserv
+    name: random420-testnet-member-3
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerfilePath: ./scripts/randomness/Dockerfile
+    dockerContext: ./scripts/randomness
+    disk:
+      name: random420-testnet-member-3-state
+      mountPath: /var/lib/random420
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: RANDOM420_NETWORK
+        value: controlled-testnet
+      - key: RANDOM420_ROLE
+        value: member
+      - key: RANDOM420_SEAL_KEY
+        generateValue: true
+      - key: RANDOM420_SELF_HOST
+        fromService:
+          name: random420-testnet-member-3
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER
+        value: "3"
+      - key: RANDOM420_MEMBER_1_HOST
+        fromService:
+          name: random420-testnet-member-1
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER_2_HOST
+        fromService:
+          name: random420-testnet-member-2
+          type: pserv
+          property: host
+      - key: RANDOM420_WITNESS_HOST
+        fromService:
+          name: random420-testnet-witness
+          type: pserv
+          property: host
+
+  - type: pserv
+    name: random420-testnet-witness
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    dockerfilePath: ./scripts/randomness/Dockerfile
+    dockerContext: ./scripts/randomness
+    disk:
+      name: random420-testnet-witness-state
+      mountPath: /var/lib/random420
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: RANDOM420_NETWORK
+        value: controlled-testnet
+      - key: RANDOM420_ROLE
+        value: witness
+      - key: RANDOM420_SEAL_KEY
+        generateValue: true
+      - key: RANDOM420_SELF_HOST
+        fromService:
+          name: random420-testnet-witness
+          type: pserv
+          property: host
+
+  - type: cron
+    name: random420-testnet-monitor
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    schedule: "*/5 * * * *"
+    autoDeployTrigger: "off"
+    dockerfilePath: ./scripts/randomness/Dockerfile
+    dockerContext: ./scripts/randomness
+    dockerCommand: python healthcheck420.py
+    envVars:
+      - key: RANDOM420_MEMBER_1_HOST
+        fromService:
+          name: random420-testnet-member-1
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER_2_HOST
+        fromService:
+          name: random420-testnet-member-2
+          type: pserv
+          property: host
+      - key: RANDOM420_MEMBER_3_HOST
+        fromService:
+          name: random420-testnet-member-3
+          type: pserv
+          property: host
+      - key: RANDOM420_WITNESS_HOST
+        fromService:
+          name: random420-testnet-witness
+          type: pserv
+          property: host

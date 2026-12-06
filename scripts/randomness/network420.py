@@ -50,7 +50,9 @@ def handler(open_journal):
                 return
             journal = None
             try:
-                if not isinstance(self.connection, ssl.SSLSocket) or not self.connection.getpeercert():
+                if (not isinstance(self.connection, ssl.SSLSocket)
+                        or not self.connection.getpeercert()
+                        or self.connection.context.verify_mode != ssl.CERT_REQUIRED):
                     raise ValueError("client authentication")
                 self.connection.settimeout(10)
                 if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
@@ -79,7 +81,8 @@ def handler(open_journal):
     return SyncHandler
 
 def synchronize(journal, host, port, context, attempts=3, sleep=time.sleep):
-    if not 1 <= attempts <= 5 or context.verify_mode != ssl.CERT_REQUIRED or not context.check_hostname:
+    if (not 1 <= attempts <= 5 or context.verify_mode != ssl.CERT_REQUIRED
+            or not context.check_hostname or context.minimum_version < ssl.TLSVersion.TLSv1_3):
         raise ValueError("client policy")
     for attempt in range(attempts):
         conn = http.client.HTTPSConnection(host, port, context=context, timeout=10)

@@ -64,7 +64,8 @@ async function inspect(data,name){
 }
 export async function auditInventory(root){
  const dir=resolve(root,prefix);
- assert.deepEqual((await readdir(dir)).sort(),sourceNames);
+ // Non-art repository markers are never published. Reject all unexpected PNGs.
+ assert.deepEqual((await readdir(dir)).filter(n=>n.toLowerCase().endsWith('.png')).sort(),sourceNames);
  const records=[];
  for(const name of sourceNames)records.push(await inspect(await readFile(resolve(dir,name)),name));
  assert.equal(sha(records.map(a=>a.name+':'+a.bytes+':'+a.sha256+'\n').join('')),sourceDigest,'Original archive inventory mismatch');

@@ -18,6 +18,7 @@ on:
       - 'scripts/generate-random-audit-3-genesis.py'
       - 'scripts/verify-random-audit-4-deployment.py'
       - 'scripts/test-random-audit-3-genesis.py'
+      - 'scripts/qualify-randomness-artifacts.py'
       - 'scripts/verify-420randomness-audit.py'
       - 'docs/audit/420RANDOMNESS-*'
       - 'docs/apps/randomness/**'
@@ -41,6 +42,7 @@ on:
       - 'contracts/config/predeploy/predeploy-plan.json'
       - 'contracts/config/randomness/random-audit-4-deployment-bundle.json'
       - 'scripts/verify-random-audit-4-deployment.py'
+      - 'scripts/qualify-randomness-artifacts.py'
       - 'scripts/verify-420randomness-audit.py'
       - 'docs/audit/420RANDOMNESS-*'
       - 'docs/apps/randomness/**'
@@ -91,6 +93,23 @@ jobs:
       - name: Build canonical Randomness graph
         working-directory: contracts
         run: forge build src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+      - name: Check Randomness EVM deployment size limits
+        run: python3 scripts/qualify-randomness-artifacts.py contracts/out
+      - name: Targeted static security analysis
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/slither-venv"
+          "$RUNNER_TEMP/slither-venv/bin/pip" install slither-analyzer==0.11.5
+          solc="$HOME/.svm/0.8.24/solc-0.8.24"
+          if [[ ! -x "$solc" ]]; then
+            solc="${XDG_DATA_HOME:-$HOME/.local/share}/svm/0.8.24/solc-0.8.24"
+          fi
+          test -x "$solc"
+          for contract in RandomnessRouter420 Bn254Threshold420 Bn254MultiProvider420; do
+            "$RUNNER_TEMP/slither-venv/bin/slither" "contracts/src/randomness/$contract.sol" \
+              --compile-force-framework solc --solc "$solc" --solc-args '--via-ir --optimize --optimize-runs 200 --evm-version cancun' \
+              --detect arbitrary-send-eth,controlled-delegatecall,reentrancy-eth,tx-origin,suicidal
+          done
       - name: Verify deterministic RandomnessRegistry Genesis materialization
         shell: bash
         run: |

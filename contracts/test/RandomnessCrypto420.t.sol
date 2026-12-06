@@ -5,10 +5,22 @@ import "../src/randomness/Bn254RandomnessVerifier420.sol";
 import "../src/randomness/RandomnessRouter420.sol";
 
 interface VmCrypto420 {
-    function warp(uint256) external;
-    function prank(address) external;
-    function etch(address, bytes calldata) external;
-    function expectRevert(bytes4) external;
+    function warp(
+        uint256
+    ) external;
+    function chainId(
+        uint256
+    ) external;
+    function prank(
+        address
+    ) external;
+    function etch(
+        address,
+        bytes calldata
+    ) external;
+    function expectRevert(
+        bytes4
+    ) external;
 }
 
 contract RandomnessCrypto420Test {
@@ -25,9 +37,10 @@ contract RandomnessCrypto420Test {
     RandomnessProfileRegistry420 private profiles;
     RandomnessRouter420 private router;
 
-    function mul(Bn254RandomnessVerifier420.Point memory p, uint256 s)
-        private view returns (Bn254RandomnessVerifier420.Point memory out)
-    {
+    function mul(
+        Bn254RandomnessVerifier420.Point memory p,
+        uint256 s
+    ) private view returns (Bn254RandomnessVerifier420.Point memory out) {
         uint256[3] memory input = [p.x, p.y, s];
         bool ok;
         assembly ("memory-safe") {
@@ -52,9 +65,12 @@ contract RandomnessCrypto420Test {
         registry.bindRouter(address(router));
     }
 
-    function prove(Bn254RandomnessVerifier420 verifier, bytes32 id, uint256 secret, uint256 nonce)
-        private view returns (bytes32 output, bytes memory proof)
-    {
+    function prove(
+        Bn254RandomnessVerifier420 verifier,
+        bytes32 id,
+        uint256 secret,
+        uint256 nonce
+    ) private view returns (bytes32 output, bytes memory proof) {
         Bn254RandomnessVerifier420.Point memory h = verifier.hashPoint(id, D, U);
         Bn254RandomnessVerifier420.Point memory gamma = mul(h, secret);
         Bn254RandomnessVerifier420.Point memory u = mul(Bn254RandomnessVerifier420.Point(1, 2), nonce);
@@ -97,6 +113,61 @@ contract RandomnessCrypto420Test {
         vm.expectRevert(RandomnessRouter420.InvalidProof.selector);
         vm.prank(address(11));
         router.fulfillRandomness(other, e, proof);
+    }
+
+    function testVerifierBindsChainAndContractWithSameKey() public {
+        bytes32 id = router.requestRandomness(P, D, U, 1300);
+        (bytes32 output, bytes memory proof) = prove(primary, id, 17, 53);
+        (uint256 x, uint256 y,,) = abi.decode(proof, (uint256, uint256, uint256, uint256));
+        Bn254RandomnessVerifier420.Point memory gamma = Bn254RandomnessVerifier420.Point(x, y);
+        Bn254RandomnessVerifier420 sameKey = new Bn254RandomnessVerifier420(primary.keyX(), primary.keyY());
+        bytes32 otherOutput = sameKey.entropy(id, D, U, gamma);
+        require(!sameKey.verifyRandomness(id, D, U, otherOutput, proof), "cross-contract proof accepted");
+        require(primary.verifyRandomness(id, D, U, output, proof), "original binding failed");
+        vm.chainId(31338);
+        bytes32 otherChainOutput = primary.entropy(id, D, U, gamma);
+        require(otherChainOutput != output, "test chain did not change");
+        require(!primary.verifyRandomness(id, D, U, otherChainOutput, proof), "cross-chain proof accepted");
+    }
+
+    function testFuzzNoncanonicalProofLengthsAreRejected(
+        uint16 length
+    ) public view {
+        if (length == 128) length = 129;
+        require(!primary.verifyRandomness(A, D, U, B, new bytes(length)), "noncanonical proof accepted");
+    }
+
+    function testUnauthorizedConfigurationLeavesRevisionsUnchanged() public {
+        bytes4 unauthorized = bytes4(keccak256("Unauthorized()"));
+        vm.expectRevert(unauthorized);
+        vm.prank(address(11));
+        routes.setRoute(A, address(11), address(primary), RandomnessIds420.METHOD_EXTERNAL_VRF, A, A, false);
+        vm.expectRevert(unauthorized);
+        vm.prank(address(11));
+        profiles.setProfile(P, A, B, 60, 300, 2, 1, P, false);
+        require(routes.route(A).revision == 1 && profiles.profile(P).revision == 1, "revision changed");
+    }
+
+    function testExactDeadlineBoundaries() public {
+        bytes32 primaryLast = router.requestRandomness(P, D, U, 1300);
+        bytes32 fallbackLast = router.requestRandomness(P, D, U, 1300);
+        bytes32 expired = router.requestRandomness(P, D, U, 1300);
+        vm.warp(1060);
+        vm.expectRevert(RandomnessRouter420.FallbackTooEarly.selector);
+        router.activateFallback(fallbackLast);
+        (bytes32 output, bytes memory proof) = prove(primary, primaryLast, 17, 53);
+        vm.prank(address(11));
+        router.fulfillRandomness(primaryLast, output, proof);
+        vm.warp(1300);
+        vm.expectRevert(RandomnessRouter420.DeadlineNotReached.selector);
+        router.voidExpired(expired);
+        router.activateFallback(fallbackLast);
+        (output, proof) = prove(fallbackVerifier, fallbackLast, 31, 71);
+        vm.prank(address(12));
+        router.fulfillRandomness(fallbackLast, output, proof);
+        vm.warp(1301);
+        router.voidExpired(expired);
+        require(router.status(expired) == IRandomnessRouter420.Status.VOIDED);
     }
 
     function testWithholdingFallbackAndExpiry() public {

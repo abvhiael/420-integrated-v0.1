@@ -1,0 +1,798 @@
+﻿2026-12-06T23:49:34.9128401Z Current runner version: '2.338.2'
+2026-12-06T23:49:34.9159114Z ##[group]Runner Image Provisioner
+2026-12-06T23:49:34.9160196Z Hosted Compute Agent
+2026-12-06T23:49:34.9160857Z Version: 20261111.635
+2026-12-06T23:49:34.9161682Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T23:49:34.9162552Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T23:49:34.9163453Z Worker ID: {77b41247-169e-41b3-a4a3-2e8584aad612}
+2026-12-06T23:49:34.9164330Z Region: eastus
+2026-12-06T23:49:34.9165270Z Cloud: Azure
+2026-12-06T23:49:34.9165930Z ##[endgroup]
+2026-12-06T23:49:34.9167993Z ##[group]Operating System
+2026-12-06T23:49:34.9168959Z Ubuntu
+2026-12-06T23:49:34.9169562Z 26.04.1
+2026-12-06T23:49:34.9170233Z LTS
+2026-12-06T23:49:34.9170843Z ##[endgroup]
+2026-12-06T23:49:34.9171535Z ##[group]Runner Image
+2026-12-06T23:49:34.9172279Z Image: ubuntu-26.04
+2026-12-06T23:49:34.9172920Z Version: 20261129.15.1
+2026-12-06T23:49:34.9174652Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T23:49:34.9176694Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T23:49:34.9177883Z ##[endgroup]
+2026-12-06T23:49:34.9179322Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T23:49:34.9181761Z Contents: read
+2026-12-06T23:49:34.9182626Z Metadata: read
+2026-12-06T23:49:34.9183277Z ##[endgroup]
+2026-12-06T23:49:34.9186056Z Secret source: Actions
+2026-12-06T23:49:34.9187132Z Cache mode: write
+2026-12-06T23:49:34.9188343Z Prepare workflow directory
+2026-12-06T23:49:34.9572985Z Prepare all required actions
+2026-12-06T23:49:34.9657355Z Getting action download info
+2026-12-06T23:49:35.1415780Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T23:49:35.2295787Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-06T23:49:35.3198909Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-06T23:49:35.5091312Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-06T23:49:35.8073182Z Complete job name: consumers
+2026-12-06T23:49:35.8854707Z ##[group]Run actions/checkout@v4
+2026-12-06T23:49:35.8855456Z with:
+2026-12-06T23:49:35.8855857Z   ref: a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:49:35.8856380Z   repository: abvhiael/420-integrated-v0.1
+2026-12-06T23:49:35.8859600Z   token: ***
+2026-12-06T23:49:35.8859960Z   ssh-strict: true
+2026-12-06T23:49:35.8860328Z   ssh-user: git
+2026-12-06T23:49:35.8860693Z   persist-credentials: true
+2026-12-06T23:49:35.8861091Z   clean: true
+2026-12-06T23:49:35.8861459Z   sparse-checkout-cone-mode: true
+2026-12-06T23:49:35.8861885Z   fetch-depth: 1
+2026-12-06T23:49:35.8862238Z   fetch-tags: false
+2026-12-06T23:49:35.8862607Z   show-progress: true
+2026-12-06T23:49:35.8862994Z   lfs: false
+2026-12-06T23:49:35.8863343Z   submodules: false
+2026-12-06T23:49:35.8863726Z   set-safe-directory: true
+2026-12-06T23:49:35.8864173Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:49:35.8864877Z ##[endgroup]
+2026-12-06T23:49:36.0898030Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-06T23:49:36.0900644Z ##[group]Getting Git version info
+2026-12-06T23:49:36.0901723Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-06T23:49:36.0903184Z [command]/usr/bin/git version
+2026-12-06T23:49:36.0903912Z git version 2.56.1
+2026-12-06T23:49:36.0921042Z ##[endgroup]
+2026-12-06T23:49:36.0935581Z Temporarily overriding HOME='/home/runner/work/_temp/2a4d6800-54a8-4fd3-843d-9e9c018769b8' before making global git config changes
+2026-12-06T23:49:36.0937555Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:49:36.0940653Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:49:36.0998495Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-06T23:49:36.1001338Z ##[group]Initializing the repository
+2026-12-06T23:49:36.1006692Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:49:36.1088442Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T23:49:36.1090299Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T23:49:36.1091976Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T23:49:36.1093689Z hint: call:
+2026-12-06T23:49:36.1094911Z hint:
+2026-12-06T23:49:36.1095685Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T23:49:36.1096438Z hint:
+2026-12-06T23:49:36.1096924Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T23:49:36.1097701Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T23:49:36.1098303Z hint:
+2026-12-06T23:49:36.1098658Z hint: 	git branch -m <name>
+2026-12-06T23:49:36.1099113Z hint:
+2026-12-06T23:49:36.1099626Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T23:49:36.1100554Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-06T23:49:36.1112246Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-06T23:49:36.1166033Z ##[endgroup]
+2026-12-06T23:49:36.1170909Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:49:36.1171784Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T23:49:36.1319294Z ##[endgroup]
+2026-12-06T23:49:36.1321922Z ##[group]Setting up auth
+2026-12-06T23:49:36.1324343Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:49:36.1327217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:49:36.1651291Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:49:36.1689601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:49:36.1937910Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:49:36.1968719Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:49:36.2208635Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T23:49:36.2246257Z ##[endgroup]
+2026-12-06T23:49:36.2246983Z ##[group]Fetching the repository
+2026-12-06T23:49:36.2253276Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:49:50.4008704Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-06T23:49:50.4009324Z  * branch              a6a282bc14e7eb80ff61c295caa92ab11ac8acf9 -> FETCH_HEAD
+2026-12-06T23:49:50.4016435Z ##[endgroup]
+2026-12-06T23:49:50.4017066Z ##[group]Determining the checkout info
+2026-12-06T23:49:50.4017788Z ##[endgroup]
+2026-12-06T23:49:50.4036766Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T23:49:50.4088560Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T23:49:50.4118792Z ##[group]Checking out the ref
+2026-12-06T23:49:50.4122587Z [command]/usr/bin/git checkout --progress --force a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:49:51.5432870Z Updating files:  16% (2932/17443)
+2026-12-06T23:49:51.8585311Z Updating files:  17% (2966/17443)
+2026-12-06T23:49:51.9596756Z Updating files:  18% (3140/17443)
+2026-12-06T23:49:52.2246153Z Updating files:  19% (3315/17443)
+2026-12-06T23:49:52.2902283Z Updating files:  20% (3489/17443)
+2026-12-06T23:49:52.3489873Z Updating files:  21% (3664/17443)
+2026-12-06T23:49:52.3537623Z Updating files:  22% (3838/17443)
+2026-12-06T23:49:52.3597513Z Updating files:  23% (4012/17443)
+2026-12-06T23:49:52.3823165Z Updating files:  24% (4187/17443)
+2026-12-06T23:49:52.3896634Z Updating files:  25% (4361/17443)
+2026-12-06T23:49:52.4018753Z Updating files:  26% (4536/17443)
+2026-12-06T23:49:52.4127827Z Updating files:  27% (4710/17443)
+2026-12-06T23:49:52.4206982Z Updating files:  28% (4885/17443)
+2026-12-06T23:49:52.4283248Z Updating files:  29% (5059/17443)
+2026-12-06T23:49:52.4284363Z Updating files:  30% (5233/17443)
+2026-12-06T23:49:52.4397583Z Updating files:  30% (5234/17443)
+2026-12-06T23:49:52.4461159Z Updating files:  31% (5408/17443)
+2026-12-06T23:49:52.4528720Z Updating files:  32% (5582/17443)
+2026-12-06T23:49:52.4614947Z Updating files:  33% (5757/17443)
+2026-12-06T23:49:52.4734222Z Updating files:  34% (5931/17443)
+2026-12-06T23:49:52.4824287Z Updating files:  35% (6106/17443)
+2026-12-06T23:49:52.5202654Z Updating files:  36% (6280/17443)
+2026-12-06T23:49:52.5308660Z Updating files:  37% (6454/17443)
+2026-12-06T23:49:52.5394823Z Updating files:  38% (6629/17443)
+2026-12-06T23:49:52.5734924Z Updating files:  39% (6803/17443)
+2026-12-06T23:49:52.5912762Z Updating files:  40% (6978/17443)
+2026-12-06T23:49:52.6018476Z Updating files:  41% (7152/17443)
+2026-12-06T23:49:52.6102730Z Updating files:  42% (7327/17443)
+2026-12-06T23:49:52.6199035Z Updating files:  43% (7501/17443)
+2026-12-06T23:49:52.6256425Z Updating files:  44% (7675/17443)
+2026-12-06T23:49:52.6313156Z Updating files:  45% (7850/17443)
+2026-12-06T23:49:52.6389543Z Updating files:  46% (8024/17443)
+2026-12-06T23:49:52.6494266Z Updating files:  47% (8199/17443)
+2026-12-06T23:49:52.6739898Z Updating files:  48% (8373/17443)
+2026-12-06T23:49:53.0671011Z Updating files:  49% (8548/17443)
+2026-12-06T23:49:53.4350644Z Updating files:  50% (8722/17443)
+2026-12-06T23:49:53.4517731Z Updating files:  50% (8812/17443)
+2026-12-06T23:49:53.4627075Z Updating files:  51% (8896/17443)
+2026-12-06T23:49:53.4719363Z Updating files:  52% (9071/17443)
+2026-12-06T23:49:53.4795049Z Updating files:  53% (9245/17443)
+2026-12-06T23:49:53.4931374Z Updating files:  54% (9420/17443)
+2026-12-06T23:49:53.5017534Z Updating files:  55% (9594/17443)
+2026-12-06T23:49:53.5078810Z Updating files:  56% (9769/17443)
+2026-12-06T23:49:53.5149421Z Updating files:  57% (9943/17443)
+2026-12-06T23:49:53.5245311Z Updating files:  58% (10117/17443)
+2026-12-06T23:49:53.5345319Z Updating files:  59% (10292/17443)
+2026-12-06T23:49:53.5446353Z Updating files:  60% (10466/17443)
+2026-12-06T23:49:53.5526665Z Updating files:  61% (10641/17443)
+2026-12-06T23:49:53.5615373Z Updating files:  62% (10815/17443)
+2026-12-06T23:49:53.5690799Z Updating files:  63% (10990/17443)
+2026-12-06T23:49:53.5801457Z Updating files:  64% (11164/17443)
+2026-12-06T23:49:53.5901851Z Updating files:  65% (11338/17443)
+2026-12-06T23:49:53.5982760Z Updating files:  66% (11513/17443)
+2026-12-06T23:49:53.6049310Z Updating files:  67% (11687/17443)
+2026-12-06T23:49:53.6446648Z Updating files:  68% (11862/17443)
+2026-12-06T23:49:53.6521770Z Updating files:  69% (12036/17443)
+2026-12-06T23:49:53.6791382Z Updating files:  70% (12211/17443)
+2026-12-06T23:49:53.7015495Z Updating files:  71% (12385/17443)
+2026-12-06T23:49:53.7080109Z Updating files:  72% (12559/17443)
+2026-12-06T23:49:53.7152481Z Updating files:  73% (12734/17443)
+2026-12-06T23:49:53.7221507Z Updating files:  74% (12908/17443)
+2026-12-06T23:49:53.7301176Z Updating files:  75% (13083/17443)
+2026-12-06T23:49:53.7420229Z Updating files:  76% (13257/17443)
+2026-12-06T23:49:53.7509191Z Updating files:  77% (13432/17443)
+2026-12-06T23:49:53.7585576Z Updating files:  78% (13606/17443)
+2026-12-06T23:49:53.7878962Z Updating files:  79% (13780/17443)
+2026-12-06T23:49:53.7996134Z Updating files:  80% (13955/17443)
+2026-12-06T23:49:53.8064363Z Updating files:  81% (14129/17443)
+2026-12-06T23:49:53.8847935Z Updating files:  82% (14304/17443)
+2026-12-06T23:49:53.8928752Z Updating files:  83% (14478/17443)
+2026-12-06T23:49:53.9008057Z Updating files:  84% (14653/17443)
+2026-12-06T23:49:53.9082182Z Updating files:  85% (14827/17443)
+2026-12-06T23:49:53.9162938Z Updating files:  86% (15001/17443)
+2026-12-06T23:49:53.9242746Z Updating files:  87% (15176/17443)
+2026-12-06T23:49:53.9325984Z Updating files:  88% (15350/17443)
+2026-12-06T23:49:53.9398131Z Updating files:  89% (15525/17443)
+2026-12-06T23:49:53.9466916Z Updating files:  90% (15699/17443)
+2026-12-06T23:49:53.9547405Z Updating files:  91% (15874/17443)
+2026-12-06T23:49:53.9692120Z Updating files:  92% (16048/17443)
+2026-12-06T23:49:53.9764286Z Updating files:  93% (16222/17443)
+2026-12-06T23:49:53.9835613Z Updating files:  94% (16397/17443)
+2026-12-06T23:49:53.9895892Z Updating files:  95% (16571/17443)
+2026-12-06T23:49:53.9995870Z Updating files:  96% (16746/17443)
+2026-12-06T23:49:54.0089000Z Updating files:  97% (16920/17443)
+2026-12-06T23:49:54.0172822Z Updating files:  98% (17095/17443)
+2026-12-06T23:49:54.2775770Z Updating files:  99% (17269/17443)
+2026-12-06T23:49:54.2776321Z Updating files: 100% (17443/17443)
+2026-12-06T23:49:54.2776799Z Updating files: 100% (17443/17443), done.
+2026-12-06T23:49:54.3784070Z Note: switching to 'a6a282bc14e7eb80ff61c295caa92ab11ac8acf9'.
+2026-12-06T23:49:54.3784689Z 
+2026-12-06T23:49:54.3784956Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:49:54.3785533Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:49:54.3786100Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:49:54.3786432Z 
+2026-12-06T23:49:54.3786643Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:49:54.3787177Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:49:54.3787457Z 
+2026-12-06T23:49:54.3787586Z   git switch -c <new-branch-name>
+2026-12-06T23:49:54.3787786Z 
+2026-12-06T23:49:54.3787907Z Or undo this operation with:
+2026-12-06T23:49:54.3788112Z 
+2026-12-06T23:49:54.3788219Z   git switch -
+2026-12-06T23:49:54.3788368Z 
+2026-12-06T23:49:54.3788619Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:49:54.3789299Z 
+2026-12-06T23:49:54.3789567Z HEAD is now at a6a282bc Preserve the shared Resource challenge fixture interface
+2026-12-06T23:49:54.3945344Z ##[endgroup]
+2026-12-06T23:49:54.3993681Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T23:49:54.4017643Z a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:49:54.4883717Z ##[group]Run actions/setup-node@v4
+2026-12-06T23:49:54.4883958Z with:
+2026-12-06T23:49:54.4884121Z   node-version: 22
+2026-12-06T23:49:54.4884304Z   always-auth: false
+2026-12-06T23:49:54.4884610Z   check-latest: false
+2026-12-06T23:49:54.4886553Z   token: ***
+2026-12-06T23:49:54.4886719Z ##[endgroup]
+2026-12-06T23:49:54.6120369Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-06T23:49:54.6124018Z (node:2196) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:49:54.6124885Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:49:54.6126544Z ##[group]Environment details
+2026-12-06T23:49:54.9515941Z node: v22.23.5
+2026-12-06T23:49:54.9516282Z npm: 10.9.9
+2026-12-06T23:49:54.9516547Z yarn: 1.22.22
+2026-12-06T23:49:54.9517692Z ##[endgroup]
+2026-12-06T23:49:54.9664096Z ##[group]Run actions/setup-go@v5
+2026-12-06T23:49:54.9664315Z with:
+2026-12-06T23:49:54.9664723Z   go-version-file: go.mod
+2026-12-06T23:49:54.9664918Z   check-latest: false
+2026-12-06T23:49:54.9666834Z   token: ***
+2026-12-06T23:49:54.9667006Z   cache: true
+2026-12-06T23:49:54.9667173Z ##[endgroup]
+2026-12-06T23:49:55.0792878Z Setup go version spec 1.23
+2026-12-06T23:49:55.0841146Z Attempting to download 1.23...
+2026-12-06T23:49:55.0964332Z (node:2229) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:49:55.0965553Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:49:55.5672281Z matching 1.23...
+2026-12-06T23:49:55.5705929Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-06T23:49:56.1545302Z Extracting Go...
+2026-12-06T23:49:56.1651542Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/331db8a8-f5ec-400c-a4ff-9883da875f41 -f /home/runner/work/_temp/7e1d3923-fad9-4f39-ba71-8886d11ea35c
+2026-12-06T23:49:57.1721576Z Successfully extracted go to /home/runner/work/_temp/331db8a8-f5ec-400c-a4ff-9883da875f41
+2026-12-06T23:49:57.1722114Z Adding to the cache ...
+2026-12-06T23:50:07.9839428Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-06T23:50:07.9841170Z Added go to the path
+2026-12-06T23:50:07.9843904Z Successfully set up Go version 1.23
+2026-12-06T23:50:08.0060499Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-06T23:50:08.0126094Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-06T23:50:08.0151717Z /home/runner/go/pkg/mod
+2026-12-06T23:50:08.0168704Z /home/runner/.cache/go-build
+2026-12-06T23:50:08.0732209Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-06T23:50:08.0816535Z (node:2229) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T23:50:08.3983775Z Received 51457000 of 51457000 (100.0%), 179.1 MBs/sec
+2026-12-06T23:50:08.3984284Z Cache Size: ~49 MB (51457000 B)
+2026-12-06T23:50:08.4005148Z [command]/usr/bin/tar -xf /home/runner/work/_temp/9c40fd17-ae7e-4b66-a11f-4370df3d157c/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-06T23:50:08.7307815Z Cache restored successfully
+2026-12-06T23:50:08.7334810Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-06T23:50:08.7339973Z go version go1.23.12 linux/amd64
+2026-12-06T23:50:08.7340183Z 
+2026-12-06T23:50:08.7340507Z ##[group]go env
+2026-12-06T23:50:08.7498771Z GO111MODULE=''
+2026-12-06T23:50:08.7499119Z GOARCH='amd64'
+2026-12-06T23:50:08.7499405Z GOBIN=''
+2026-12-06T23:50:08.7499732Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-06T23:50:08.7500143Z GOENV='/home/runner/.config/go/env'
+2026-12-06T23:50:08.7500458Z GOEXE=''
+2026-12-06T23:50:08.7500717Z GOEXPERIMENT=''
+2026-12-06T23:50:08.7500967Z GOFLAGS=''
+2026-12-06T23:50:08.7501321Z GOHOSTARCH='amd64'
+2026-12-06T23:50:08.7501573Z GOHOSTOS='linux'
+2026-12-06T23:50:08.7501817Z GOINSECURE=''
+2026-12-06T23:50:08.7502142Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-06T23:50:08.7502475Z GONOPROXY=''
+2026-12-06T23:50:08.7502713Z GONOSUMDB=''
+2026-12-06T23:50:08.7502941Z GOOS='linux'
+2026-12-06T23:50:08.7503448Z GOPATH='/home/runner/go'
+2026-12-06T23:50:08.7503739Z GOPRIVATE=''
+2026-12-06T23:50:08.7504090Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-06T23:50:08.7504713Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-06T23:50:08.7505095Z GOSUMDB='sum.golang.org'
+2026-12-06T23:50:08.7505371Z GOTMPDIR=''
+2026-12-06T23:50:08.7505623Z GOTOOLCHAIN='auto'
+2026-12-06T23:50:08.7506405Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-06T23:50:08.7506856Z GOVCS=''
+2026-12-06T23:50:08.7507153Z GOVERSION='go1.23.12'
+2026-12-06T23:50:08.7507723Z GODEBUG=''
+2026-12-06T23:50:08.7507974Z GOTELEMETRY='local'
+2026-12-06T23:50:08.7508351Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-06T23:50:08.7508718Z GCCGO='gccgo'
+2026-12-06T23:50:08.7508977Z GOAMD64='v1'
+2026-12-06T23:50:08.7509214Z AR='ar'
+2026-12-06T23:50:08.7509436Z CC='gcc'
+2026-12-06T23:50:08.7509651Z CXX='g++'
+2026-12-06T23:50:08.7509890Z CGO_ENABLED='1'
+2026-12-06T23:50:08.7510389Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-06T23:50:08.7511047Z GOWORK=''
+2026-12-06T23:50:08.7511317Z CGO_CFLAGS='-O2 -g'
+2026-12-06T23:50:08.7511578Z CGO_CPPFLAGS=''
+2026-12-06T23:50:08.7511847Z CGO_CXXFLAGS='-O2 -g'
+2026-12-06T23:50:08.7512141Z CGO_FFLAGS='-O2 -g'
+2026-12-06T23:50:08.7512425Z CGO_LDFLAGS='-O2 -g'
+2026-12-06T23:50:08.7512724Z PKG_CONFIG='pkg-config'
+2026-12-06T23:50:08.7513747Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3533387729=/tmp/go-build -gno-record-gcc-switches'
+2026-12-06T23:50:08.7514555Z 
+2026-12-06T23:50:08.7514946Z ##[endgroup]
+2026-12-06T23:50:08.7796109Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-06T23:50:08.7796366Z with:
+2026-12-06T23:50:08.7796535Z   version: v1.10.1
+2026-12-06T23:50:08.7796709Z   network: ethereum
+2026-12-06T23:50:08.7796884Z   cache: true
+2026-12-06T23:50:08.7797124Z   cache-key: consumers-2cbd80b7ad2a25a4b3ea55210416174a25aba1ed
+2026-12-06T23:50:08.7797425Z   cache-restore-keys: consumers-
+2026-12-06T23:50:08.7797648Z ##[endgroup]
+2026-12-06T23:50:08.8845591Z Installing Foundry (version: v1.10.1)
+2026-12-06T23:50:08.8848102Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-06T23:50:08.9379576Z Running foundryup installer...
+2026-12-06T23:50:09.1663138Z Running: foundryup --install 1.10.1
+2026-12-06T23:50:11.4236580Z Added /home/runner/.foundry/bin to PATH
+2026-12-06T23:50:11.4237389Z Primary key: linux-foundry-chain-fork-consumers-2cbd80b7ad2a25a4b3ea55210416174a25aba1ed
+2026-12-06T23:50:11.4243360Z Restore keys: linux-foundry-chain-fork-consumers-
+2026-12-06T23:50:11.4667853Z Cache not found
+2026-12-06T23:50:11.4668197Z Running: forge --version
+2026-12-06T23:50:11.4735610Z forge Version: 1.10.1
+2026-12-06T23:50:11.4735961Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:11.4736380Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:11.4736686Z Build Profile: build
+2026-12-06T23:50:11.4742086Z Running: cast --version
+2026-12-06T23:50:11.4836895Z cast Version: 1.10.1
+2026-12-06T23:50:11.4837239Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:11.4837636Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:11.4837960Z Build Profile: build
+2026-12-06T23:50:11.4846121Z Running: anvil --version
+2026-12-06T23:50:11.4886753Z anvil Version: 1.10.1
+2026-12-06T23:50:11.4887231Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:11.4887694Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:11.4888009Z Build Profile: build
+2026-12-06T23:50:11.4890389Z Running: chisel --version
+2026-12-06T23:50:11.4927726Z chisel Version: 1.10.1
+2026-12-06T23:50:11.4928177Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:11.4928660Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:11.4928958Z Build Profile: build
+2026-12-06T23:50:11.5059379Z ##[group]Run node --test services/highcountry-economy/test/seed-{openings,purchases,packs}{,-http}.test.js
+2026-12-06T23:50:11.5060098Z [36;1mnode --test services/highcountry-economy/test/seed-{openings,purchases,packs}{,-http}.test.js[0m
+2026-12-06T23:50:11.5060635Z [36;1mnode --test services/bong-goggles-games-v1/test/randomnessHiddenState.test.js[0m
+2026-12-06T23:50:11.5098984Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:50:11.5099219Z ##[endgroup]
+2026-12-06T23:50:11.5744994Z TAP version 13
+2026-12-06T23:50:12.2185012Z # Subtest: HTTP commits owned packs only, rejects caller entropy/tiers/owners and exposes issuer queue only to source operators
+2026-12-06T23:50:12.2191265Z ok 1 - HTTP commits owned packs only, rejects caller entropy/tiers/owners and exposes issuer queue only to source operators
+2026-12-06T23:50:12.2192474Z   ---
+2026-12-06T23:50:12.2193073Z   duration_ms: 535.044276
+2026-12-06T23:50:12.2193616Z   type: 'test'
+2026-12-06T23:50:12.2194046Z   ...
+2026-12-06T23:50:19.6131259Z # Subtest: exact 6/3/1 tier partition and independent bounded selection across all four immutable pools
+2026-12-06T23:50:19.6132691Z ok 2 - exact 6/3/1 tier partition and independent bounded selection across all four immutable pools
+2026-12-06T23:50:19.6133206Z   ---
+2026-12-06T23:50:19.6133420Z   duration_ms: 509.527177
+2026-12-06T23:50:19.6133627Z   type: 'test'
+2026-12-06T23:50:19.6133801Z   ...
+2026-12-06T23:50:19.6134342Z # Subtest: ownership and exact source provenance required; no preview or caller-provided outcome
+2026-12-06T23:50:19.6135443Z ok 3 - ownership and exact source provenance required; no preview or caller-provided outcome
+2026-12-06T23:50:19.6135945Z   ---
+2026-12-06T23:50:19.6136224Z   duration_ms: 70.754567
+2026-12-06T23:50:19.6136513Z   type: 'test'
+2026-12-06T23:50:19.6136749Z   ...
+2026-12-06T23:50:19.6137715Z # Subtest: one irreversible commitment, all 65 holds, retries/concurrency/restarts preserve identity and sealed outcome
+2026-12-06T23:50:19.6138879Z ok 4 - one irreversible commitment, all 65 holds, retries/concurrency/restarts preserve identity and sealed outcome
+2026-12-06T23:50:19.6139573Z   ---
+2026-12-06T23:50:19.6139944Z   duration_ms: 601.191064
+2026-12-06T23:50:19.6140318Z   type: 'test'
+2026-12-06T23:50:19.6140639Z   ...
+2026-12-06T23:50:19.6141327Z # Subtest: incomplete genotype pool and exhausted single cultivar reject before entropy or any hold
+2026-12-06T23:50:19.6142289Z ok 5 - incomplete genotype pool and exhausted single cultivar reject before entropy or any hold
+2026-12-06T23:50:19.6146241Z   ---
+2026-12-06T23:50:19.6146538Z   duration_ms: 125.54776
+2026-12-06T23:50:19.6146848Z   type: 'test'
+2026-12-06T23:50:19.6147106Z   ...
+2026-12-06T23:50:19.6147673Z # Subtest: starter issuance cannot steal capacity reserved by a pending standard draw
+2026-12-06T23:50:19.6148485Z ok 6 - starter issuance cannot steal capacity reserved by a pending standard draw
+2026-12-06T23:50:19.6148966Z   ---
+2026-12-06T23:50:19.6149232Z   duration_ms: 34.341061
+2026-12-06T23:50:19.6149466Z   type: 'test'
+2026-12-06T23:50:19.6149644Z   ...
+2026-12-06T23:50:19.6155424Z # Subtest: a year-long provider interruption conserves one entitlement and one original draw
+2026-12-06T23:50:19.6156391Z ok 7 - a year-long provider interruption conserves one entitlement and one original draw
+2026-12-06T23:50:19.6156914Z   ---
+2026-12-06T23:50:19.6157193Z   duration_ms: 840.678929
+2026-12-06T23:50:19.6157485Z   type: 'test'
+2026-12-06T23:50:19.6157729Z   ...
+2026-12-06T23:50:19.6158370Z # Subtest: post-broadcast crash recovers original request without another provider request or lost holds
+2026-12-06T23:50:19.6159336Z ok 8 - post-broadcast crash recovers original request without another provider request or lost holds
+2026-12-06T23:50:19.6185032Z   ---
+2026-12-06T23:50:19.6185387Z   duration_ms: 490.098077
+2026-12-06T23:50:19.6185739Z   type: 'test'
+2026-12-06T23:50:19.6186003Z   ...
+2026-12-06T23:50:19.6186563Z # Subtest: after outcome commitment wallet changes cannot redirect seed entitlement
+2026-12-06T23:50:19.6187753Z ok 9 - after outcome commitment wallet changes cannot redirect seed entitlement
+2026-12-06T23:50:19.6188296Z   ---
+2026-12-06T23:50:19.6188585Z   duration_ms: 483.605188
+2026-12-06T23:50:19.6188895Z   type: 'test'
+2026-12-06T23:50:19.6189160Z   ...
+2026-12-06T23:50:19.6189815Z # Subtest: forged provider/proof/index, downgraded request, bad code and reorg never release holds
+2026-12-06T23:50:19.6190741Z ok 10 - forged provider/proof/index, downgraded request, bad code and reorg never release holds
+2026-12-06T23:50:19.6191245Z   ---
+2026-12-06T23:50:19.6191490Z   duration_ms: 1640.920741
+2026-12-06T23:50:19.6191752Z   type: 'test'
+2026-12-06T23:50:19.6191963Z   ...
+2026-12-06T23:50:19.6192497Z # Subtest: revocation/unlink during pool validation prevents irreversible commitment
+2026-12-06T23:50:19.6193179Z ok 11 - revocation/unlink during pool validation prevents irreversible commitment
+2026-12-06T23:50:19.6193682Z   ---
+2026-12-06T23:50:19.6193945Z   duration_ms: 59.55891
+2026-12-06T23:50:19.6194238Z   type: 'test'
+2026-12-06T23:50:19.6194877Z   ...
+2026-12-06T23:50:19.6195493Z # Subtest: modulo bias boundaries reject precisely the surplus words for every supported pool bound
+2026-12-06T23:50:19.6196383Z ok 12 - modulo bias boundaries reject precisely the surplus words for every supported pool bound
+2026-12-06T23:50:19.6196892Z   ---
+2026-12-06T23:50:19.6197131Z   duration_ms: 0.407406
+2026-12-06T23:50:19.6197396Z   type: 'test'
+2026-12-06T23:50:19.6197717Z   ...
+2026-12-06T23:50:19.6198389Z # Subtest: unregistered sources and public queue cannot inject entropy; operator runner plans without dispatch
+2026-12-06T23:50:19.6199343Z ok 13 - unregistered sources and public queue cannot inject entropy; operator runner plans without dispatch
+2026-12-06T23:50:19.6199893Z   ---
+2026-12-06T23:50:19.6200127Z   duration_ms: 67.460723
+2026-12-06T23:50:19.6200388Z   type: 'test'
+2026-12-06T23:50:19.6200602Z   ...
+2026-12-06T23:50:19.6201228Z # Subtest: fulfilled draw and committed holds persist through account wallet unlink without reroll
+2026-12-06T23:50:19.6202219Z ok 14 - fulfilled draw and committed holds persist through account wallet unlink without reroll
+2026-12-06T23:50:19.6202777Z   ---
+2026-12-06T23:50:19.6203063Z   duration_ms: 357.888379
+2026-12-06T23:50:19.6203393Z   type: 'test'
+2026-12-06T23:50:19.6203641Z   ...
+2026-12-06T23:50:19.6204366Z # Subtest: each rarity issues the exact approved common, rare or founding genome and lossless breeding event
+2026-12-06T23:50:19.6205577Z ok 15 - each rarity issues the exact approved common, rare or founding genome and lossless breeding event
+2026-12-06T23:50:19.6206233Z   ---
+2026-12-06T23:50:19.6206534Z   duration_ms: 1086.785527
+2026-12-06T23:50:19.6206877Z   type: 'test'
+2026-12-06T23:50:19.6207142Z   ...
+2026-12-06T23:50:19.6207743Z # Subtest: a fulfilled result whose canonical proof disappears cannot prepare seeds
+2026-12-06T23:50:19.6208564Z ok 16 - a fulfilled result whose canonical proof disappears cannot prepare seeds
+2026-12-06T23:50:19.6209063Z   ---
+2026-12-06T23:50:19.6209353Z   duration_ms: 338.606128
+2026-12-06T23:50:19.6209672Z   type: 'test'
+2026-12-06T23:50:19.6209919Z   ...
+2026-12-06T23:50:19.6210583Z # Subtest: pending broadcasts wait, finalized reverted transactions retry the same immutable opening
+2026-12-06T23:50:19.6211575Z ok 17 - pending broadcasts wait, finalized reverted transactions retry the same immutable opening
+2026-12-06T23:50:19.6212160Z   ---
+2026-12-06T23:50:19.6212432Z   duration_ms: 245.653408
+2026-12-06T23:50:19.6212713Z   type: 'test'
+2026-12-06T23:50:19.6212967Z   ...
+2026-12-06T23:50:19.6213663Z # Subtest: forged failed-transaction evidence never clears a pending request or releases entitlement
+2026-12-06T23:50:19.6214815Z ok 18 - forged failed-transaction evidence never clears a pending request or releases entitlement
+2026-12-06T23:50:19.6215390Z   ---
+2026-12-06T23:50:19.6215675Z   duration_ms: 187.730634
+2026-12-06T23:50:19.6215968Z   type: 'test'
+2026-12-06T23:50:19.6216194Z   ...
+2026-12-06T23:50:19.6217178Z # Subtest: lost fulfillment response reconciles one selected reservation and never submits a second fulfillment
+2026-12-06T23:50:19.6218375Z ok 19 - lost fulfillment response reconciles one selected reservation and never submits a second fulfillment
+2026-12-06T23:50:19.6218965Z   ---
+2026-12-06T23:50:19.6219240Z   duration_ms: 281.133428
+2026-12-06T23:50:19.6219531Z   type: 'test'
+2026-12-06T23:50:19.6219790Z   ...
+2026-12-06T23:50:19.6220502Z # Subtest: changing deployed opening/router/profile configuration cannot reroll an existing entitlement
+2026-12-06T23:50:19.6225837Z ok 20 - changing deployed opening/router/profile configuration cannot reroll an existing entitlement
+2026-12-06T23:50:19.6226774Z   ---
+2026-12-06T23:50:19.6227075Z   duration_ms: 129.001326
+2026-12-06T23:50:19.6227395Z   type: 'test'
+2026-12-06T23:50:19.6227767Z   ...
+2026-12-06T23:50:19.6228459Z # Subtest: fulfilled zero-valued canonical result retains its entitlement and exactly-once selection
+2026-12-06T23:50:19.6229537Z ok 21 - fulfilled zero-valued canonical result retains its entitlement and exactly-once selection
+2026-12-06T23:50:19.6230363Z   ---
+2026-12-06T23:50:19.6230673Z   duration_ms: 429.730488
+2026-12-06T23:50:19.6231026Z   type: 'test'
+2026-12-06T23:50:19.6231290Z   ...
+2026-12-06T23:50:19.6312673Z # Subtest: pack HTTP enforces authenticated ownership, exact inputs, allowed origins and explicit deployment opt-in
+2026-12-06T23:50:19.6313539Z ok 22 - pack HTTP enforces authenticated ownership, exact inputs, allowed origins and explicit deployment opt-in
+2026-12-06T23:50:19.6313962Z   ---
+2026-12-06T23:50:19.6314158Z   duration_ms: 181.117301
+2026-12-06T23:50:19.6314364Z   type: 'test'
+2026-12-06T23:50:19.6314714Z   ...
+2026-12-06T23:50:19.6315975Z # Subtest: all four pools are exact immutable catalogue partitions; equal standard odds and quantity
+2026-12-06T23:50:19.6317044Z ok 23 - all four pools are exact immutable catalogue partitions; equal standard odds and quantity
+2026-12-06T23:50:19.6317647Z   ---
+2026-12-06T23:50:19.6317975Z   duration_ms: 24.751259
+2026-12-06T23:50:19.6318321Z   type: 'test'
+2026-12-06T23:50:19.6318613Z   ...
+2026-12-06T23:50:19.6319364Z # Subtest: starter grant is two distinct common packs; retries, races, new sessions and unlink do not repeat
+2026-12-06T23:50:19.6320446Z ok 24 - starter grant is two distinct common packs; retries, races, new sessions and unlink do not repeat
+2026-12-06T23:50:19.6321049Z   ---
+2026-12-06T23:50:19.6321349Z   duration_ms: 17.964603
+2026-12-06T23:50:19.6321684Z   type: 'test'
+2026-12-06T23:50:19.6321955Z   ...
+2026-12-06T23:50:19.6322480Z # Subtest: starter source and cultivar caps rollback every partial grant
+2026-12-06T23:50:19.6323225Z ok 25 - starter source and cultivar caps rollback every partial grant
+2026-12-06T23:50:19.6323708Z   ---
+2026-12-06T23:50:19.6324006Z   duration_ms: 10.253086
+2026-12-06T23:50:19.6324335Z   type: 'test'
+2026-12-06T23:50:19.6324822Z   ...
+2026-12-06T23:50:19.6325514Z # Subtest: only scoped issuers allocate packs, receipt identity cannot be reused for changed allocations
+2026-12-06T23:50:19.6326550Z ok 26 - only scoped issuers allocate packs, receipt identity cannot be reused for changed allocations
+2026-12-06T23:50:19.6327160Z   ---
+2026-12-06T23:50:19.6327460Z   duration_ms: 15.438197
+2026-12-06T23:50:19.6327796Z   type: 'test'
+2026-12-06T23:50:19.6328087Z   ...
+2026-12-06T23:50:19.6328885Z # Subtest: immutable lot intent uses canonical genome, exact calldata, wallet, supply reservation and no duplicate seeds
+2026-12-06T23:50:19.6330073Z ok 27 - immutable lot intent uses canonical genome, exact calldata, wallet, supply reservation and no duplicate seeds
+2026-12-06T23:50:19.6330735Z   ---
+2026-12-06T23:50:19.6331033Z   duration_ms: 15.768666
+2026-12-06T23:50:19.6331360Z   type: 'test'
+2026-12-06T23:50:19.6331641Z   ...
+2026-12-06T23:50:19.6332309Z # Subtest: wallet reuse across accounts, changed wallets, missing genomes and revocation cannot mint
+2026-12-06T23:50:19.6333627Z ok 28 - wallet reuse across accounts, changed wallets, missing genomes and revocation cannot mint
+2026-12-06T23:50:19.6334248Z   ---
+2026-12-06T23:50:19.6334779Z   duration_ms: 15.816608
+2026-12-06T23:50:19.6335121Z   type: 'test'
+2026-12-06T23:50:19.6335395Z   ...
+2026-12-06T23:50:19.6335968Z # Subtest: revocation/unlink during reference RPC cannot commit a lot intent
+2026-12-06T23:50:19.6336739Z ok 29 - revocation/unlink during reference RPC cannot commit a lot intent
+2026-12-06T23:50:19.6337232Z   ---
+2026-12-06T23:50:19.6337537Z   duration_ms: 9.154798
+2026-12-06T23:50:19.6337856Z   type: 'test'
+2026-12-06T23:50:19.6338125Z   ...
+2026-12-06T23:50:19.6338813Z # Subtest: dispatch authorization, crash recovery and confirmation never fabricate local ownership
+2026-12-06T23:50:19.6339787Z ok 30 - dispatch authorization, crash recovery and confirmation never fabricate local ownership
+2026-12-06T23:50:19.6340352Z   ---
+2026-12-06T23:50:19.6340655Z   duration_ms: 15.995463
+2026-12-06T23:50:19.6340970Z   type: 'test'
+2026-12-06T23:50:19.6341239Z   ...
+2026-12-06T23:50:19.6342123Z # Subtest: post-broadcast/pre-record recovery reconciles canonical ID before any new submission
+2026-12-06T23:50:19.6343487Z ok 31 - post-broadcast/pre-record recovery reconciles canonical ID before any new submission
+2026-12-06T23:50:19.6344132Z   ---
+2026-12-06T23:50:19.6345332Z   duration_ms: 13.447243
+2026-12-06T23:50:19.6345749Z   type: 'test'
+2026-12-06T23:50:19.6346041Z   ...
+2026-12-06T23:50:19.6346652Z # Subtest: mismatched chain, revoked recipient, busy lease and chain mismatch evidence fail closed
+2026-12-06T23:50:19.6347612Z ok 32 - mismatched chain, revoked recipient, busy lease and chain mismatch evidence fail closed
+2026-12-06T23:50:19.6348151Z   ---
+2026-12-06T23:50:19.6348421Z   duration_ms: 12.718633
+2026-12-06T23:50:19.6348724Z   type: 'test'
+2026-12-06T23:50:19.6348974Z   ...
+2026-12-06T23:50:19.6349698Z # Subtest: finalized reader resolves canonical eligibility and rejects altered lot fields or chain anchors
+2026-12-06T23:50:19.6350790Z ok 33 - finalized reader resolves canonical eligibility and rejects altered lot fields or chain anchors
+2026-12-06T23:50:19.6351413Z   ---
+2026-12-06T23:50:19.6351723Z   duration_ms: 97.584248
+2026-12-06T23:50:19.6352052Z   type: 'test'
+2026-12-06T23:50:19.6352322Z   ...
+2026-12-06T23:50:19.6352991Z # Subtest: market emergency blocks submissions while finalized reconciliation remains available
+2026-12-06T23:50:19.6353966Z ok 34 - market emergency blocks submissions while finalized reconciliation remains available
+2026-12-06T23:50:19.6354683Z   ---
+2026-12-06T23:50:19.6354979Z   duration_ms: 8.446807
+2026-12-06T23:50:19.6355294Z   type: 'test'
+2026-12-06T23:50:19.6355570Z   ...
+2026-12-06T23:50:19.6356127Z # Subtest: changed canonical profile cannot receive a stale prepared issuance
+2026-12-06T23:50:19.6356900Z ok 35 - changed canonical profile cannot receive a stale prepared issuance
+2026-12-06T23:50:19.6357399Z   ---
+2026-12-06T23:50:19.6357677Z   duration_ms: 8.936394
+2026-12-06T23:50:19.6357999Z   type: 'test'
+2026-12-06T23:50:19.6358281Z   ...
+2026-12-06T23:50:19.6358869Z # Subtest: issuer queue pages immutable prepared intents and denies ordinary players
+2026-12-06T23:50:19.6359720Z ok 36 - issuer queue pages immutable prepared intents and denies ordinary players
+2026-12-06T23:50:19.6360236Z   ---
+2026-12-06T23:50:19.6360524Z   duration_ms: 16.522114
+2026-12-06T23:50:19.6360841Z   type: 'test'
+2026-12-06T23:50:19.6361107Z   ...
+2026-12-06T23:50:19.6361759Z # Subtest: dispatch lease and attempt exhaustion cannot prevent later finalized reconciliation
+2026-12-06T23:50:19.6362678Z ok 37 - dispatch lease and attempt exhaustion cannot prevent later finalized reconciliation
+2026-12-06T23:50:19.6363198Z   ---
+2026-12-06T23:50:19.6363469Z   duration_ms: 22.462043
+2026-12-06T23:50:19.6363775Z   type: 'test'
+2026-12-06T23:50:19.6364023Z   ...
+2026-12-06T23:50:19.6364881Z # Subtest: operator runner defaults to read-only plans, pages queue and submits only explicit immutable IDs
+2026-12-06T23:50:19.6366176Z ok 38 - operator runner defaults to read-only plans, pages queue and submits only explicit immutable IDs
+2026-12-06T23:50:19.6366799Z   ---
+2026-12-06T23:50:19.6367104Z   duration_ms: 12.929205
+2026-12-06T23:50:19.6367413Z   type: 'test'
+2026-12-06T23:50:19.6367675Z   ...
+2026-12-06T23:50:19.6368508Z # Subtest: signed exact-body purchase routes reject fabricated prices, receipts, owners, foreign origins and foreign confirmation
+2026-12-06T23:50:19.6369739Z ok 39 - signed exact-body purchase routes reject fabricated prices, receipts, owners, foreign origins and foreign confirmation
+2026-12-06T23:50:19.6370419Z   ---
+2026-12-06T23:50:19.6370726Z   duration_ms: 206.967549
+2026-12-06T23:50:19.6371040Z   type: 'test'
+2026-12-06T23:50:19.6371312Z   ...
+2026-12-06T23:50:19.6371989Z # Subtest: four regional/world offers preserve locked prices, odds and authenticated account history
+2026-12-06T23:50:19.6372973Z ok 40 - four regional/world offers preserve locked prices, odds and authenticated account history
+2026-12-06T23:50:19.6373479Z   ---
+2026-12-06T23:50:19.6373755Z   duration_ms: 31.323136
+2026-12-06T23:50:19.6374096Z   type: 'test'
+2026-12-06T23:50:19.6374751Z   ...
+2026-12-06T23:50:19.6375495Z # Subtest: BUDS debit, burn, source receipt and pack ownership commit once; seed capacity transfers without double reservation
+2026-12-06T23:50:19.6376681Z ok 41 - BUDS debit, burn, source receipt and pack ownership commit once; seed capacity transfers without double reservation
+2026-12-06T23:50:19.6377383Z   ---
+2026-12-06T23:50:19.6377687Z   duration_ms: 206.158029
+2026-12-06T23:50:19.6378034Z   type: 'test'
+2026-12-06T23:50:19.6378312Z   ...
+2026-12-06T23:50:19.6379048Z # Subtest: insufficient BUDS and mismatched replay never charge or issue; cancellation releases all holds
+2026-12-06T23:50:19.6380136Z ok 42 - insufficient BUDS and mismatched replay never charge or issue; cancellation releases all holds
+2026-12-06T23:50:19.6380758Z   ---
+2026-12-06T23:50:19.6381051Z   duration_ms: 74.320896
+2026-12-06T23:50:19.6381380Z   type: 'test'
+2026-12-06T23:50:19.6381658Z   ...
+2026-12-06T23:50:19.6382321Z # Subtest: native payment remains pending until both finalized state and exact canonical log agree
+2026-12-06T23:50:19.6383335Z ok 43 - native payment remains pending until both finalized state and exact canonical log agree
+2026-12-06T23:50:19.6383913Z   ---
+2026-12-06T23:50:19.6384231Z   duration_ms: 126.288554
+2026-12-06T23:50:19.6384698Z   type: 'test'
+2026-12-06T23:50:19.6384955Z   ...
+2026-12-06T23:50:19.6385796Z # Subtest: native cancellation cannot release a reservation while payment is unknown, and a paid purchase cannot refund
+2026-12-06T23:50:19.6387049Z ok 44 - native cancellation cannot release a reservation while payment is unknown, and a paid purchase cannot refund
+2026-12-06T23:50:19.6387770Z   ---
+2026-12-06T23:50:19.6388069Z   duration_ms: 180.2167
+2026-12-06T23:50:19.6388414Z   type: 'test'
+2026-12-06T23:50:19.6388696Z   ...
+2026-12-06T23:50:19.6389362Z # Subtest: foreign owner, forged receipt and changed code/deployment never admit a paid pack
+2026-12-06T23:50:19.6390289Z ok 45 - foreign owner, forged receipt and changed code/deployment never admit a paid pack
+2026-12-06T23:50:19.6390827Z   ---
+2026-12-06T23:50:19.6391104Z   duration_ms: 88.597659
+2026-12-06T23:50:19.6391446Z   type: 'test'
+2026-12-06T23:50:19.6391681Z   ...
+2026-12-06T23:50:19.6392330Z # Subtest: restart and lost confirmation response recover same receipt, payment and deterministic pack
+2026-12-06T23:50:19.6393384Z ok 46 - restart and lost confirmation response recover same receipt, payment and deterministic pack
+2026-12-06T23:50:19.6393984Z   ---
+2026-12-06T23:50:19.6394283Z   duration_ms: 72.283054
+2026-12-06T23:50:19.6394762Z   type: 'test'
+2026-12-06T23:50:19.6395012Z   ...
+2026-12-06T23:50:19.6395704Z # Subtest: full pool eligibility and supply are checked before payment, and manual allocations honor checkout holds
+2026-12-06T23:50:19.6396752Z ok 47 - full pool eligibility and supply are checked before payment, and manual allocations honor checkout holds
+2026-12-06T23:50:19.6397367Z   ---
+2026-12-06T23:50:19.6397876Z   duration_ms: 200.316531
+2026-12-06T23:50:19.6398194Z   type: 'test'
+2026-12-06T23:50:19.6398475Z   ...
+2026-12-06T23:50:19.6399183Z # Subtest: both currencies reach verified opening, one exact seed-lot intent and authenticated delivery history
+2026-12-06T23:50:19.6400263Z ok 48 - both currencies reach verified opening, one exact seed-lot intent and authenticated delivery history
+2026-12-06T23:50:19.6400899Z   ---
+2026-12-06T23:50:19.6401165Z   duration_ms: 1108.084876
+2026-12-06T23:50:19.6401469Z   type: 'test'
+2026-12-06T23:50:19.6401725Z   ...
+2026-12-06T23:50:19.6402365Z # Subtest: market pause, recipient changes and stale payment evidence block new spending or delivery
+2026-12-06T23:50:19.6403317Z ok 49 - market pause, recipient changes and stale payment evidence block new spending or delivery
+2026-12-06T23:50:19.6403833Z   ---
+2026-12-06T23:50:19.6404091Z   duration_ms: 99.798983
+2026-12-06T23:50:19.6404379Z   type: 'test'
+2026-12-06T23:50:19.6404811Z   ...
+2026-12-06T23:50:19.6405507Z # Subtest: loss of native finality after purchase cannot open, prepare or redirect the paid seed entitlement
+2026-12-06T23:50:19.6406676Z ok 50 - loss of native finality after purchase cannot open, prepare or redirect the paid seed entitlement
+2026-12-06T23:50:19.6407238Z   ---
+2026-12-06T23:50:19.6407511Z   duration_ms: 105.947351
+2026-12-06T23:50:19.6407812Z   type: 'test'
+2026-12-06T23:50:19.6408052Z   ...
+2026-12-06T23:50:19.6408803Z # Subtest: failed quote signing keeps one recoverable unpaid reservation and never provides payable unsigned calldata
+2026-12-06T23:50:19.6409934Z ok 51 - failed quote signing keeps one recoverable unpaid reservation and never provides payable unsigned calldata
+2026-12-06T23:50:19.6410553Z   ---
+2026-12-06T23:50:19.6410831Z   duration_ms: 89.068638
+2026-12-06T23:50:19.6411128Z   type: 'test'
+2026-12-06T23:50:19.6411377Z   ...
+2026-12-06T23:50:19.6412128Z # Subtest: ownership-write failure rolls back the BUDS debit and preserves a paid native receipt for safe recovery
+2026-12-06T23:50:19.6413212Z ok 52 - ownership-write failure rolls back the BUDS debit and preserves a paid native receipt for safe recovery
+2026-12-06T23:50:19.6413818Z   ---
+2026-12-06T23:50:19.6414100Z   duration_ms: 155.0612
+2026-12-06T23:50:19.6414399Z   type: 'test'
+2026-12-06T23:50:19.6414811Z   ...
+2026-12-06T23:50:19.6415490Z # Subtest: exhausted genetic capacity is shown as unavailable and rejects checkout before any spending
+2026-12-06T23:50:19.6416456Z ok 53 - exhausted genetic capacity is shown as unavailable and rejects checkout before any spending
+2026-12-06T23:50:19.6417011Z   ---
+2026-12-06T23:50:19.6417283Z   duration_ms: 71.062113
+2026-12-06T23:50:19.6417588Z   type: 'test'
+2026-12-06T23:50:19.6417838Z   ...
+2026-12-06T23:50:19.6418069Z 1..53
+2026-12-06T23:50:19.6418323Z # tests 53
+2026-12-06T23:50:19.6418575Z # suites 0
+2026-12-06T23:50:19.6418821Z # pass 53
+2026-12-06T23:50:19.6419080Z # fail 0
+2026-12-06T23:50:19.6419329Z # cancelled 0
+2026-12-06T23:50:19.6419589Z # skipped 0
+2026-12-06T23:50:19.6419841Z # todo 0
+2026-12-06T23:50:19.6420128Z # duration_ms 8087.752795
+2026-12-06T23:50:19.6796998Z TAP version 13
+2026-12-06T23:50:19.7169810Z # Subtest: randomness-required ruleset requires fulfilled exact randomnessRef
+2026-12-06T23:50:19.7173588Z ok 1 - randomness-required ruleset requires fulfilled exact randomnessRef
+2026-12-06T23:50:19.7174144Z   ---
+2026-12-06T23:50:19.7174610Z   duration_ms: 1.372249
+2026-12-06T23:50:19.7174971Z   type: 'test'
+2026-12-06T23:50:19.7175261Z   ...
+2026-12-06T23:50:19.7175749Z # Subtest: non-random ruleset does not require a resolver result
+2026-12-06T23:50:19.7178743Z ok 2 - non-random ruleset does not require a resolver result
+2026-12-06T23:50:19.7179210Z   ---
+2026-12-06T23:50:19.7179510Z   duration_ms: 0.145766
+2026-12-06T23:50:19.7179840Z   type: 'test'
+2026-12-06T23:50:19.7180115Z   ...
+2026-12-06T23:50:19.7182493Z # Subtest: hidden reveal verifies exact commitment and rejects mismatch
+2026-12-06T23:50:19.7184912Z ok 3 - hidden reveal verifies exact commitment and rejects mismatch
+2026-12-06T23:50:19.7185432Z   ---
+2026-12-06T23:50:19.7185750Z   duration_ms: 0.589446
+2026-12-06T23:50:19.7186096Z   type: 'test'
+2026-12-06T23:50:19.7186371Z   ...
+2026-12-06T23:50:19.7186966Z # Subtest: hidden reveal rejects duplicate, stale randomness and premature reveal
+2026-12-06T23:50:19.7211781Z ok 4 - hidden reveal rejects duplicate, stale randomness and premature reveal
+2026-12-06T23:50:19.7212732Z   ---
+2026-12-06T23:50:19.7212955Z   duration_ms: 0.327176
+2026-12-06T23:50:19.7213187Z   type: 'test'
+2026-12-06T23:50:19.7213452Z   ...
+2026-12-06T23:50:19.7213818Z # Subtest: hidden state seed is deterministic and binds canonical randomnessRef
+2026-12-06T23:50:19.7214328Z ok 5 - hidden state seed is deterministic and binds canonical randomnessRef
+2026-12-06T23:50:19.7214961Z   ---
+2026-12-06T23:50:19.7215246Z   duration_ms: 0.275109
+2026-12-06T23:50:19.7215610Z   type: 'test'
+2026-12-06T23:50:19.7215848Z   ...
+2026-12-06T23:50:19.7216382Z # Subtest: bridge resolves provider-neutral 420Randomness by canonical reference
+2026-12-06T23:50:19.7217124Z ok 6 - bridge resolves provider-neutral 420Randomness by canonical reference
+2026-12-06T23:50:19.7217907Z   ---
+2026-12-06T23:50:19.7218188Z   duration_ms: 0.956441
+2026-12-06T23:50:19.7218508Z   type: 'test'
+2026-12-06T23:50:19.7218791Z   ...
+2026-12-06T23:50:19.7219389Z # Subtest: restored session binds the same request and seed across provider interruption
+2026-12-06T23:50:19.7220246Z ok 7 - restored session binds the same request and seed across provider interruption
+2026-12-06T23:50:19.7220749Z   ---
+2026-12-06T23:50:19.7221029Z   duration_ms: 0.769053
+2026-12-06T23:50:19.7221328Z   type: 'test'
+2026-12-06T23:50:19.7221592Z   ...
+2026-12-06T23:50:19.7266584Z 1..7
+2026-12-06T23:50:19.7267042Z # tests 7
+2026-12-06T23:50:19.7267318Z # suites 0
+2026-12-06T23:50:19.7267580Z # pass 7
+2026-12-06T23:50:19.7267836Z # fail 0
+2026-12-06T23:50:19.7268091Z # cancelled 0
+2026-12-06T23:50:19.7268369Z # skipped 0
+2026-12-06T23:50:19.7268630Z # todo 0
+2026-12-06T23:50:19.7268945Z # duration_ms 58.066162
+2026-12-06T23:50:19.7373678Z ##[group]Run npm install --no-audit --no-fund --no-package-lock
+2026-12-06T23:50:19.7374090Z [36;1mnpm install --no-audit --no-fund --no-package-lock[0m
+2026-12-06T23:50:19.7374363Z [36;1mnpm run build[0m
+2026-12-06T23:50:19.7374989Z [36;1mnode --test test/randomness.test.mjs[0m
+2026-12-06T23:50:19.7406590Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:50:19.7406807Z env:
+2026-12-06T23:50:19.7406979Z   RANDOM_AUDIT_FORGE_ABI: 1
+2026-12-06T23:50:19.7407177Z ##[endgroup]
+2026-12-06T23:50:20.8591806Z 
+2026-12-06T23:50:20.8592415Z added 1 package in 1s
+2026-12-06T23:50:20.9781305Z 
+2026-12-06T23:50:20.9781953Z > @420/sdk@0.1.0 build
+2026-12-06T23:50:20.9782593Z > tsc -p tsconfig.json && node scripts/package-bridge-runtime.mjs
+2026-12-06T23:50:20.9782965Z 
+2026-12-06T23:50:21.8934915Z TAP version 13
+2026-12-06T23:50:21.9915015Z # Subtest: both request builders and dynamic proof encoding agree with the Solidity ABI
+2026-12-06T23:50:21.9920127Z ok 1 - both request builders and dynamic proof encoding agree with the Solidity ABI
+2026-12-06T23:50:21.9920818Z   ---
+2026-12-06T23:50:21.9921169Z   duration_ms: 60.247093
+2026-12-06T23:50:21.9921598Z   type: 'test'
+2026-12-06T23:50:21.9921903Z   ...
+2026-12-06T23:50:21.9928144Z # Subtest: pending and void results are distinct from fulfilled zero and reads are block-pinned
+2026-12-06T23:50:21.9929151Z ok 2 - pending and void results are distinct from fulfilled zero and reads are block-pinned
+2026-12-06T23:50:21.9929786Z   ---
+2026-12-06T23:50:21.9930082Z   duration_ms: 1.178461
+2026-12-06T23:50:21.9930476Z   type: 'test'
+2026-12-06T23:50:21.9930791Z   ...
+2026-12-06T23:50:21.9997421Z 1..2
+2026-12-06T23:50:21.9998232Z # tests 2
+2026-12-06T23:50:21.9998764Z # suites 0
+2026-12-06T23:50:21.9999289Z # pass 2
+2026-12-06T23:50:21.9999641Z # fail 0
+2026-12-06T23:50:22.0000538Z # cancelled 0
+2026-12-06T23:50:22.0000862Z # skipped 0
+2026-12-06T23:50:22.0001232Z # todo 0
+2026-12-06T23:50:22.0001617Z # duration_ms 115.570641
+2026-12-06T23:50:22.0077541Z ##[group]Run go test ./explorer/api -run '^TestEXP25' -count=1
+2026-12-06T23:50:22.0077935Z [36;1mgo test ./explorer/api -run '^TestEXP25' -count=1[0m
+2026-12-06T23:50:22.0108782Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:50:22.0109001Z ##[endgroup]
+2026-12-06T23:50:23.7738378Z ok  	github.com/420integrated/420-integrated/explorer/api	0.004s
+2026-12-06T23:50:23.8435801Z Post job cleanup.
+2026-12-06T23:50:23.9461506Z Cache path does not exist, not saving cache: /home/runner/.foundry/cache
+2026-12-06T23:50:23.9560190Z Post job cleanup.
+2026-12-06T23:50:24.0604790Z (node:2836) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:50:24.0605862Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:50:24.0659611Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-06T23:50:24.0735829Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-06T23:50:24.0745065Z /home/runner/go/pkg/mod
+2026-12-06T23:50:24.0765247Z /home/runner/.cache/go-build
+2026-12-06T23:50:24.0775880Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81, not saving cache.
+2026-12-06T23:50:24.0942245Z Post job cleanup.
+2026-12-06T23:50:24.2013443Z (node:2857) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:50:24.2014129Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:50:24.2169140Z Post job cleanup.
+2026-12-06T23:50:24.2970963Z [command]/usr/bin/git version
+2026-12-06T23:50:24.3011805Z git version 2.56.1
+2026-12-06T23:50:24.3046313Z Temporarily overriding HOME='/home/runner/work/_temp/eecd1c05-9576-4fa4-87ef-9b2873df18e1' before making global git config changes
+2026-12-06T23:50:24.3047144Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:50:24.3051261Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:50:24.3090682Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:50:24.3124028Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:50:24.3444106Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:50:24.3485635Z http.https://github.com/.extraheader
+2026-12-06T23:50:24.3489388Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:50:24.3529737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:50:24.3831439Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:50:24.3864766Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:50:24.4288578Z Cleaning up orphan processes
+2026-12-06T23:50:24.4655922Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

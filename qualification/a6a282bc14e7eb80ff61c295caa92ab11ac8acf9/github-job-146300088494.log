@@ -1,0 +1,428 @@
+﻿2026-12-06T23:50:28.2064899Z Current runner version: '2.338.2'
+2026-12-06T23:50:28.2100395Z ##[group]Runner Image Provisioner
+2026-12-06T23:50:28.2101666Z Hosted Compute Agent
+2026-12-06T23:50:28.2102766Z Version: 20261111.635
+2026-12-06T23:50:28.2103893Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T23:50:28.2105183Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T23:50:28.2106394Z Worker ID: {7a0ea54f-4a5b-418e-86cc-0a8d82f014f8}
+2026-12-06T23:50:28.2107758Z Region: eastus2
+2026-12-06T23:50:28.2109170Z Cloud: Azure
+2026-12-06T23:50:28.2110287Z ##[endgroup]
+2026-12-06T23:50:28.2112788Z ##[group]Operating System
+2026-12-06T23:50:28.2113907Z Ubuntu
+2026-12-06T23:50:28.2114833Z 26.04.1
+2026-12-06T23:50:28.2115864Z LTS
+2026-12-06T23:50:28.2116887Z ##[endgroup]
+2026-12-06T23:50:28.2117905Z ##[group]Runner Image
+2026-12-06T23:50:28.2119395Z Image: ubuntu-26.04
+2026-12-06T23:50:28.2120559Z Version: 20261129.15.1
+2026-12-06T23:50:28.2123200Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T23:50:28.2126032Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T23:50:28.2127968Z ##[endgroup]
+2026-12-06T23:50:28.2130204Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T23:50:28.2133510Z Contents: read
+2026-12-06T23:50:28.2134566Z Metadata: read
+2026-12-06T23:50:28.2135597Z ##[endgroup]
+2026-12-06T23:50:28.2138656Z Secret source: Actions
+2026-12-06T23:50:28.2140466Z Cache mode: write
+2026-12-06T23:50:28.2141981Z Prepare workflow directory
+2026-12-06T23:50:28.2643031Z Prepare all required actions
+2026-12-06T23:50:28.2749867Z Getting action download info
+2026-12-06T23:50:28.4624835Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T23:50:28.5546029Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-06T23:50:28.7516384Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T23:50:28.9373939Z Complete job name: authority
+2026-12-06T23:50:29.0302548Z ##[group]Run actions/checkout@v4
+2026-12-06T23:50:29.0303479Z with:
+2026-12-06T23:50:29.0303994Z   ref: a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:50:29.0304658Z   repository: abvhiael/420-integrated-v0.1
+2026-12-06T23:50:29.0308795Z   token: ***
+2026-12-06T23:50:29.0309267Z   ssh-strict: true
+2026-12-06T23:50:29.0309730Z   ssh-user: git
+2026-12-06T23:50:29.0310191Z   persist-credentials: true
+2026-12-06T23:50:29.0310697Z   clean: true
+2026-12-06T23:50:29.0311165Z   sparse-checkout-cone-mode: true
+2026-12-06T23:50:29.0311710Z   fetch-depth: 1
+2026-12-06T23:50:29.0312173Z   fetch-tags: false
+2026-12-06T23:50:29.0312645Z   show-progress: true
+2026-12-06T23:50:29.0313118Z   lfs: false
+2026-12-06T23:50:29.0313591Z   submodules: false
+2026-12-06T23:50:29.0314081Z   set-safe-directory: true
+2026-12-06T23:50:29.0314612Z   allow-unsafe-pr-checkout: false
+2026-12-06T23:50:29.0315431Z ##[endgroup]
+2026-12-06T23:50:29.3230483Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-06T23:50:29.3232746Z ##[group]Getting Git version info
+2026-12-06T23:50:29.3233931Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-06T23:50:29.3235312Z [command]/usr/bin/git version
+2026-12-06T23:50:29.3236468Z git version 2.56.1
+2026-12-06T23:50:29.3263579Z ##[endgroup]
+2026-12-06T23:50:29.3280538Z Temporarily overriding HOME='/home/runner/work/_temp/742b8279-f7d5-4c3e-a683-20bf0bba635a' before making global git config changes
+2026-12-06T23:50:29.3282267Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:50:29.3286060Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:50:29.3372754Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-06T23:50:29.3374317Z ##[group]Initializing the repository
+2026-12-06T23:50:29.3385607Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:50:29.3493590Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T23:50:29.3495586Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T23:50:29.3496807Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T23:50:29.3498248Z hint: call:
+2026-12-06T23:50:29.3498895Z hint:
+2026-12-06T23:50:29.3499536Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T23:50:29.3500625Z hint:
+2026-12-06T23:50:29.3501406Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T23:50:29.3502535Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T23:50:29.3504213Z hint:
+2026-12-06T23:50:29.3505052Z hint: 	git branch -m <name>
+2026-12-06T23:50:29.3506077Z hint:
+2026-12-06T23:50:29.3507404Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T23:50:29.3509293Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-06T23:50:29.3519801Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-06T23:50:29.3582568Z ##[endgroup]
+2026-12-06T23:50:29.3584752Z ##[group]Disabling automatic garbage collection
+2026-12-06T23:50:29.3588378Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T23:50:29.3627126Z ##[endgroup]
+2026-12-06T23:50:29.3628903Z ##[group]Setting up auth
+2026-12-06T23:50:29.3635698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:50:29.3674058Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:50:29.4303544Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:50:29.4339553Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:50:29.4616488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:50:29.4653688Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:50:29.4932149Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T23:50:29.4972771Z ##[endgroup]
+2026-12-06T23:50:29.4973835Z ##[group]Fetching the repository
+2026-12-06T23:50:29.4982826Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:50:50.1444882Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-06T23:50:50.1447077Z  * branch              a6a282bc14e7eb80ff61c295caa92ab11ac8acf9 -> FETCH_HEAD
+2026-12-06T23:50:50.1452548Z ##[endgroup]
+2026-12-06T23:50:50.1454257Z ##[group]Determining the checkout info
+2026-12-06T23:50:50.1455778Z ##[endgroup]
+2026-12-06T23:50:50.1463605Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T23:50:50.1523123Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T23:50:50.1561333Z ##[group]Checking out the ref
+2026-12-06T23:50:50.1565548Z [command]/usr/bin/git checkout --progress --force a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:50:51.1957615Z Updating files:  13% (2327/17443)
+2026-12-06T23:50:51.2059470Z Updating files:  14% (2443/17443)
+2026-12-06T23:50:51.2161225Z Updating files:  15% (2617/17443)
+2026-12-06T23:50:51.4728255Z Updating files:  16% (2791/17443)
+2026-12-06T23:50:51.8300183Z Updating files:  17% (2966/17443)
+2026-12-06T23:50:51.9458309Z Updating files:  18% (3140/17443)
+2026-12-06T23:50:52.1760495Z Updating files:  19% (3315/17443)
+2026-12-06T23:50:52.2479800Z Updating files:  19% (3409/17443)
+2026-12-06T23:50:52.3227128Z Updating files:  20% (3489/17443)
+2026-12-06T23:50:52.3908962Z Updating files:  21% (3664/17443)
+2026-12-06T23:50:52.3975166Z Updating files:  22% (3838/17443)
+2026-12-06T23:50:52.4052084Z Updating files:  23% (4012/17443)
+2026-12-06T23:50:52.4316856Z Updating files:  24% (4187/17443)
+2026-12-06T23:50:52.4413004Z Updating files:  25% (4361/17443)
+2026-12-06T23:50:52.4529195Z Updating files:  26% (4536/17443)
+2026-12-06T23:50:52.4636339Z Updating files:  27% (4710/17443)
+2026-12-06T23:50:52.4736581Z Updating files:  28% (4885/17443)
+2026-12-06T23:50:52.4834049Z Updating files:  29% (5059/17443)
+2026-12-06T23:50:52.4936730Z Updating files:  30% (5233/17443)
+2026-12-06T23:50:52.5017933Z Updating files:  31% (5408/17443)
+2026-12-06T23:50:52.5104850Z Updating files:  32% (5582/17443)
+2026-12-06T23:50:52.5239017Z Updating files:  33% (5757/17443)
+2026-12-06T23:50:52.5357268Z Updating files:  34% (5931/17443)
+2026-12-06T23:50:52.5470908Z Updating files:  35% (6106/17443)
+2026-12-06T23:50:52.5926144Z Updating files:  36% (6280/17443)
+2026-12-06T23:50:52.6068900Z Updating files:  37% (6454/17443)
+2026-12-06T23:50:52.6178547Z Updating files:  38% (6629/17443)
+2026-12-06T23:50:52.6581628Z Updating files:  39% (6803/17443)
+2026-12-06T23:50:52.6789834Z Updating files:  40% (6978/17443)
+2026-12-06T23:50:52.6920146Z Updating files:  41% (7152/17443)
+2026-12-06T23:50:52.7028209Z Updating files:  42% (7327/17443)
+2026-12-06T23:50:52.7148420Z Updating files:  43% (7501/17443)
+2026-12-06T23:50:52.7219825Z Updating files:  44% (7675/17443)
+2026-12-06T23:50:52.7293601Z Updating files:  45% (7850/17443)
+2026-12-06T23:50:52.7390397Z Updating files:  46% (8024/17443)
+2026-12-06T23:50:52.7529722Z Updating files:  47% (8199/17443)
+2026-12-06T23:50:52.7803296Z Updating files:  48% (8373/17443)
+2026-12-06T23:50:53.1909819Z Updating files:  49% (8548/17443)
+2026-12-06T23:50:53.2419234Z Updating files:  49% (8552/17443)
+2026-12-06T23:50:53.6881968Z Updating files:  50% (8722/17443)
+2026-12-06T23:50:53.7018791Z Updating files:  51% (8896/17443)
+2026-12-06T23:50:53.7134165Z Updating files:  52% (9071/17443)
+2026-12-06T23:50:53.7229731Z Updating files:  53% (9245/17443)
+2026-12-06T23:50:53.7395410Z Updating files:  54% (9420/17443)
+2026-12-06T23:50:53.7503437Z Updating files:  55% (9594/17443)
+2026-12-06T23:50:53.7583654Z Updating files:  56% (9769/17443)
+2026-12-06T23:50:53.7673025Z Updating files:  57% (9943/17443)
+2026-12-06T23:50:53.7787586Z Updating files:  58% (10117/17443)
+2026-12-06T23:50:53.7916490Z Updating files:  59% (10292/17443)
+2026-12-06T23:50:53.8043166Z Updating files:  60% (10466/17443)
+2026-12-06T23:50:53.8145109Z Updating files:  61% (10641/17443)
+2026-12-06T23:50:53.8246503Z Updating files:  62% (10815/17443)
+2026-12-06T23:50:53.8361714Z Updating files:  63% (10990/17443)
+2026-12-06T23:50:53.8499340Z Updating files:  64% (11164/17443)
+2026-12-06T23:50:53.8624773Z Updating files:  65% (11338/17443)
+2026-12-06T23:50:53.8727344Z Updating files:  66% (11513/17443)
+2026-12-06T23:50:53.8812542Z Updating files:  67% (11687/17443)
+2026-12-06T23:50:53.9282938Z Updating files:  68% (11862/17443)
+2026-12-06T23:50:53.9369237Z Updating files:  69% (12036/17443)
+2026-12-06T23:50:53.9690644Z Updating files:  70% (12211/17443)
+2026-12-06T23:50:53.9960161Z Updating files:  71% (12385/17443)
+2026-12-06T23:50:54.0045336Z Updating files:  72% (12559/17443)
+2026-12-06T23:50:54.0139116Z Updating files:  73% (12734/17443)
+2026-12-06T23:50:54.0227593Z Updating files:  74% (12908/17443)
+2026-12-06T23:50:54.0329723Z Updating files:  75% (13083/17443)
+2026-12-06T23:50:54.0478719Z Updating files:  76% (13257/17443)
+2026-12-06T23:50:54.0594948Z Updating files:  77% (13432/17443)
+2026-12-06T23:50:54.0694153Z Updating files:  78% (13606/17443)
+2026-12-06T23:50:54.1047385Z Updating files:  79% (13780/17443)
+2026-12-06T23:50:54.1213708Z Updating files:  80% (13955/17443)
+2026-12-06T23:50:54.1309362Z Updating files:  81% (14129/17443)
+2026-12-06T23:50:54.1761060Z Updating files:  82% (14304/17443)
+2026-12-06T23:50:54.2225756Z Updating files:  82% (14444/17443)
+2026-12-06T23:50:54.2326680Z Updating files:  83% (14478/17443)
+2026-12-06T23:50:54.2426465Z Updating files:  84% (14653/17443)
+2026-12-06T23:50:54.2517915Z Updating files:  85% (14827/17443)
+2026-12-06T23:50:54.2619389Z Updating files:  86% (15001/17443)
+2026-12-06T23:50:54.2719684Z Updating files:  87% (15176/17443)
+2026-12-06T23:50:54.2823685Z Updating files:  88% (15350/17443)
+2026-12-06T23:50:54.2919792Z Updating files:  89% (15525/17443)
+2026-12-06T23:50:54.3004526Z Updating files:  90% (15699/17443)
+2026-12-06T23:50:54.3101724Z Updating files:  91% (15874/17443)
+2026-12-06T23:50:54.3278502Z Updating files:  92% (16048/17443)
+2026-12-06T23:50:54.3370491Z Updating files:  93% (16222/17443)
+2026-12-06T23:50:54.3463186Z Updating files:  94% (16397/17443)
+2026-12-06T23:50:54.3543400Z Updating files:  95% (16571/17443)
+2026-12-06T23:50:54.3668405Z Updating files:  96% (16746/17443)
+2026-12-06T23:50:54.3783563Z Updating files:  97% (16920/17443)
+2026-12-06T23:50:54.3887690Z Updating files:  98% (17095/17443)
+2026-12-06T23:50:54.4503709Z Updating files:  99% (17269/17443)
+2026-12-06T23:50:54.4504565Z Updating files: 100% (17443/17443)
+2026-12-06T23:50:54.4505096Z Updating files: 100% (17443/17443), done.
+2026-12-06T23:50:54.4672306Z Note: switching to 'a6a282bc14e7eb80ff61c295caa92ab11ac8acf9'.
+2026-12-06T23:50:54.4673181Z 
+2026-12-06T23:50:54.4673618Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T23:50:54.4674760Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T23:50:54.4675595Z state without impacting any branches by switching back to a branch.
+2026-12-06T23:50:54.4676100Z 
+2026-12-06T23:50:54.4676474Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T23:50:54.4677251Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T23:50:54.4677829Z 
+2026-12-06T23:50:54.4678165Z   git switch -c <new-branch-name>
+2026-12-06T23:50:54.4678508Z 
+2026-12-06T23:50:54.4678969Z Or undo this operation with:
+2026-12-06T23:50:54.4679252Z 
+2026-12-06T23:50:54.4679394Z   git switch -
+2026-12-06T23:50:54.4679599Z 
+2026-12-06T23:50:54.4679957Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T23:50:54.4680435Z 
+2026-12-06T23:50:54.4680668Z HEAD is now at a6a282bc Preserve the shared Resource challenge fixture interface
+2026-12-06T23:50:54.4872448Z ##[endgroup]
+2026-12-06T23:50:54.4921566Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T23:50:54.4951534Z a6a282bc14e7eb80ff61c295caa92ab11ac8acf9
+2026-12-06T23:50:54.5217211Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-06T23:50:54.5217540Z with:
+2026-12-06T23:50:54.5217741Z   version: stable
+2026-12-06T23:50:54.5217942Z   network: ethereum
+2026-12-06T23:50:54.5218442Z   cache: true
+2026-12-06T23:50:54.5218728Z   cache-key: authority-2cbd80b7ad2a25a4b3ea55210416174a25aba1ed
+2026-12-06T23:50:54.5219092Z   cache-restore-keys: authority-
+2026-12-06T23:50:54.5219358Z ##[endgroup]
+2026-12-06T23:50:54.6550541Z Installing Foundry (version: stable)
+2026-12-06T23:50:54.6554853Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-06T23:50:54.7136103Z Running foundryup installer...
+2026-12-06T23:50:55.0106646Z Running: foundryup 
+2026-12-06T23:50:58.4491388Z Added /home/runner/.foundry/bin to PATH
+2026-12-06T23:50:58.4493006Z Primary key: linux-foundry-chain-fork-authority-2cbd80b7ad2a25a4b3ea55210416174a25aba1ed
+2026-12-06T23:50:58.4498921Z Restore keys: linux-foundry-chain-fork-authority-
+2026-12-06T23:50:58.5636740Z Cache hit for restore-key: linux-foundry-chain-fork-authority-af61beb5b59b140ae3cec032b422041022dbc480
+2026-12-06T23:50:59.0860499Z Received 315 of 315 (100.0%), 0.0 MBs/sec
+2026-12-06T23:50:59.0861151Z Cache Size: ~0 MB (315 B)
+2026-12-06T23:50:59.0898238Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ce0f507f-cb57-4438-9c10-5b4bc91f0d40/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-06T23:50:59.0958212Z Cache restored successfully
+2026-12-06T23:50:59.0961959Z Cache restored from key: linux-foundry-chain-fork-authority-af61beb5b59b140ae3cec032b422041022dbc480
+2026-12-06T23:50:59.0963113Z Running: forge --version
+2026-12-06T23:50:59.1035340Z forge Version: 1.10.1
+2026-12-06T23:50:59.1036039Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:59.1036969Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:59.1037576Z Build Profile: build
+2026-12-06T23:50:59.1043827Z Running: cast --version
+2026-12-06T23:50:59.1167249Z cast Version: 1.10.1
+2026-12-06T23:50:59.1168200Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:59.1168886Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:59.1169454Z Build Profile: build
+2026-12-06T23:50:59.1178393Z Running: anvil --version
+2026-12-06T23:50:59.1222085Z anvil Version: 1.10.1
+2026-12-06T23:50:59.1222613Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:59.1223188Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:59.1223540Z Build Profile: build
+2026-12-06T23:50:59.1226453Z Running: chisel --version
+2026-12-06T23:50:59.1269034Z chisel Version: 1.10.1
+2026-12-06T23:50:59.1269538Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-06T23:50:59.1270181Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-06T23:50:59.1270529Z Build Profile: build
+2026-12-06T23:50:59.1450625Z ##[group]Run python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetRandomness420.t.sol' --output /tmp/authority
+2026-12-06T23:50:59.1451874Z [36;1mpython3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetRandomness420.t.sol' --output /tmp/authority[0m
+2026-12-06T23:50:59.1493807Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:50:59.1494089Z ##[endgroup]
+2026-12-06T23:51:16.7176709Z Tracked test owners: 673
+2026-12-06T23:51:16.7177298Z Selected Pay and supporting owners: 55
+2026-12-06T23:51:16.7177802Z Compiling 18 files with Solc 0.8.24
+2026-12-06T23:51:16.7178472Z Solc 0.8.24 finished in 15.71s
+2026-12-06T23:51:16.7178944Z Compiler run successful with warnings:
+2026-12-06T23:51:16.7179647Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-06T23:51:16.7180506Z    --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+2026-12-06T23:51:16.7181069Z     |
+2026-12-06T23:51:16.7181551Z 210 |         Route storage route = _routes[routeId];
+2026-12-06T23:51:16.7182121Z     |         ^^^^^^^^^^^^^^^^^^^
+2026-12-06T23:51:16.7182562Z Note: The other declaration is here:
+2026-12-06T23:51:16.7183160Z    --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+2026-12-06T23:51:16.7183745Z     |
+2026-12-06T23:51:16.7184094Z 226 |     function route(
+2026-12-06T23:51:16.7184703Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-06T23:51:16.7185243Z 
+2026-12-06T23:51:16.7185251Z 
+2026-12-06T23:51:16.7185563Z Ran 6 tests for test/BetRandomness420.t.sol:BetRandomness420Test
+2026-12-06T23:51:16.7186372Z [PASS] testCrossConsumerSubstitutionRejected() (gas: 12217072)
+2026-12-06T23:51:16.7187228Z [PASS] testDeprecatedProfileDoesNotDestroyAcceptedRequest() (gas: 12099440)
+2026-12-06T23:51:16.7188369Z [PASS] testRequestDefaultDeny() (gas: 10862913)
+2026-12-06T23:51:16.7189025Z [PASS] testUnverifiedEntropyRejected() (gas: 11655540)
+2026-12-06T23:51:16.7189815Z [PASS] testVerifiedFulfillmentAndRerollRejection() (gas: 12342197)
+2026-12-06T23:51:16.7190614Z [PASS] testWrongProviderCannotFulfill() (gas: 11835691)
+2026-12-06T23:51:16.7191434Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 5.03ms (14.07ms CPU time)
+2026-12-06T23:51:16.7192035Z 
+2026-12-06T23:51:16.7192478Z Ran 1 test suite in 6.95ms (5.03ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+2026-12-06T23:51:16.7595792Z ##[group]Run python3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetCanonicalCasinoConsumers420.t.sol' --match 'test/BetCrashV1420.t.sol' --output /tmp/authority/consumers
+2026-12-06T23:51:16.7597390Z [36;1mpython3 scripts/qualify-pay-regression.py --profile pr --match 'test/BetCanonicalCasinoConsumers420.t.sol' --match 'test/BetCrashV1420.t.sol' --output /tmp/authority/consumers[0m
+2026-12-06T23:51:16.7632996Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:51:16.7633303Z ##[endgroup]
+2026-12-06T23:51:43.1144061Z Tracked test owners: 673
+2026-12-06T23:51:43.1145510Z Selected Pay and supporting owners: 55
+2026-12-06T23:51:43.1146065Z Compiling 28 files with Solc 0.8.24
+2026-12-06T23:51:43.1146525Z Solc 0.8.24 finished in 24.78s
+2026-12-06T23:51:43.1146874Z Compiler run successful with warnings:
+2026-12-06T23:51:43.1147273Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-06T23:51:43.1147836Z    --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+2026-12-06T23:51:43.1148439Z     |
+2026-12-06T23:51:43.1148685Z 210 |         Route storage route = _routes[routeId];
+2026-12-06T23:51:43.1149039Z     |         ^^^^^^^^^^^^^^^^^^^
+2026-12-06T23:51:43.1149307Z Note: The other declaration is here:
+2026-12-06T23:51:43.1149656Z    --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+2026-12-06T23:51:43.1149994Z     |
+2026-12-06T23:51:43.1150189Z 226 |     function route(
+2026-12-06T23:51:43.1150533Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-06T23:51:43.1150847Z 
+2026-12-06T23:51:43.1151031Z Warning (2018): Function state mutability can be restricted to view
+2026-12-06T23:51:43.1151400Z    --> src/bet/CrashV1420.sol:160:5:
+2026-12-06T23:51:43.1151650Z     |
+2026-12-06T23:51:43.1151928Z 160 |     function cashOut(bytes32 wagerId) external returns (uint64) {
+2026-12-06T23:51:43.1152400Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-06T23:51:43.1152688Z 
+2026-12-06T23:51:43.1152695Z 
+2026-12-06T23:51:43.1153002Z Ran 3 tests for test/BetCanonicalCasinoConsumers420.t.sol:BetCanonicalCasinoConsumers420Test
+2026-12-06T23:51:43.1153601Z [PASS] testCrashCanonicalProofAndFallbackRejection() (gas: 3519976)
+2026-12-06T23:51:43.1154072Z [PASS] testMinesCanonicalHiddenBoardBinding() (gas: 4739342)
+2026-12-06T23:51:43.1154546Z [PASS] testVideoPokerCanonicalDealAndProtectedDraw() (gas: 6222560)
+2026-12-06T23:51:43.1155073Z Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 4.46ms (7.72ms CPU time)
+2026-12-06T23:51:43.1155411Z 
+2026-12-06T23:51:43.1155671Z Ran 1 test suite in 7.11ms (4.46ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+2026-12-06T23:51:54.1200352Z Compiling 2 files with Solc 0.8.24
+2026-12-06T23:51:54.1201711Z Solc 0.8.24 finished in 10.91s
+2026-12-06T23:51:54.1202549Z Compiler run successful with warnings:
+2026-12-06T23:51:54.1203281Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-06T23:51:54.1204169Z    --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+2026-12-06T23:51:54.1204785Z     |
+2026-12-06T23:51:54.1205194Z 210 |         Route storage route = _routes[routeId];
+2026-12-06T23:51:54.1205730Z     |         ^^^^^^^^^^^^^^^^^^^
+2026-12-06T23:51:54.1206186Z Note: The other declaration is here:
+2026-12-06T23:51:54.1206825Z    --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+2026-12-06T23:51:54.1207535Z     |
+2026-12-06T23:51:54.1207867Z 226 |     function route(
+2026-12-06T23:51:54.1208726Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-06T23:51:54.1209239Z 
+2026-12-06T23:51:54.1209665Z Warning (2018): Function state mutability can be restricted to view
+2026-12-06T23:51:54.1210286Z    --> src/bet/CrashV1420.sol:160:5:
+2026-12-06T23:51:54.1210718Z     |
+2026-12-06T23:51:54.1211292Z 160 |     function cashOut(bytes32 wagerId) external returns (uint64) {
+2026-12-06T23:51:54.1212433Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-06T23:51:54.1212890Z 
+2026-12-06T23:51:54.1212894Z 
+2026-12-06T23:51:54.1213239Z Ran 13 tests for test/BetCrashV1420.t.sol:BetCrashV1420Test
+2026-12-06T23:51:54.1213645Z [PASS] testCanonicalBindingSurface() (gas: 20051)
+2026-12-06T23:51:54.1214115Z [PASS] testCommittedAutoCashoutCannotExceedReservedLiability() (gas: 722498)
+2026-12-06T23:51:54.1214655Z [PASS] testCrashPointIsDeterministicAndRootBound() (gas: 16471)
+2026-12-06T23:51:54.1215110Z [PASS] testDuplicateSessionStartFailsClosed() (gas: 868871)
+2026-12-06T23:51:54.1215554Z [PASS] testExpiredWagerCannotStartSession() (gas: 721976)
+2026-12-06T23:51:54.1215935Z [PASS] testFallbackSourceRejected() (gas: 753009)
+2026-12-06T23:51:54.1216408Z [PASS] testManualOnlySessionIsDisabledBecauseRandomnessIsPublic() (gas: 721916)
+2026-12-06T23:51:54.1216896Z [PASS] testOnlyPlayerCanStartSession() (gas: 721923)
+2026-12-06T23:51:54.1217313Z [PASS] testParamsCommitmentCannotBeChangedAtStart() (gas: 722001)
+2026-12-06T23:51:54.1217810Z [PASS] testPlayerStartsPrecommittedAutoCashoutSession() (gas: 854880)
+2026-12-06T23:51:54.1218693Z [PASS] testRejectsAutoCashoutAboveCrashSafetyCeiling() (gas: 14692)
+2026-12-06T23:51:54.1219145Z [PASS] testRejectsAutoCashoutAtOrBelowOneX() (gas: 8927)
+2026-12-06T23:51:54.1219588Z [PASS] testUnfulfilledRandomnessCannotStartSession() (gas: 651503)
+2026-12-06T23:51:54.1220094Z Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 1.61ms (2.48ms CPU time)
+2026-12-06T23:51:54.1220421Z 
+2026-12-06T23:51:54.1220670Z Ran 1 test suite in 6.80ms (1.61ms CPU time): 13 tests passed, 0 failed, 0 skipped (13 total tests)
+2026-12-06T23:51:54.1669368Z ##[group]Run node --test scripts/highcountry/verify-r07-1.test.mjs
+2026-12-06T23:51:54.1669933Z [36;1mnode --test scripts/highcountry/verify-r07-1.test.mjs[0m
+2026-12-06T23:51:54.1670370Z [36;1mnode scripts/highcountry/verify-r07-1.mjs[0m
+2026-12-06T23:51:54.1703694Z shell: /usr/bin/bash -e {0}
+2026-12-06T23:51:54.1704001Z ##[endgroup]
+2026-12-06T23:51:54.4524546Z ✔ unresolved template passes structural verification but not deployment approval (4.849133ms)
+2026-12-06T23:51:54.4539060Z ✔ reject reserved and duplicate contract addresses (1.56739ms)
+2026-12-06T23:51:54.4544056Z ✔ reject wrong dependency order (1.077514ms)
+2026-12-06T23:51:54.4545260Z ✔ reject unreviewed production routine policy (0.942292ms)
+2026-12-06T23:51:54.4548682Z ✔ reject unsafe grant variants (3.263169ms)
+2026-12-06T23:51:54.4549923Z ✔ reject zero, negative and noninteger chain IDs (3.412859ms)
+2026-12-06T23:51:54.4551138Z ✔ constructor mapping rejects missing dependency (0.899321ms)
+2026-12-06T23:51:54.4552109Z ✔ reject constructor source tampering (1.08583ms)
+2026-12-06T23:51:54.4552939Z ✔ reject unknown external dependency references (0.6417ms)
+2026-12-06T23:51:54.4553621Z ✔ reject missing source (0.503802ms)
+2026-12-06T23:51:54.4554442Z ✔ reject legacy breeding randomness and missing reciprocal binding (0.540851ms)
+2026-12-06T23:51:54.4662768Z ℹ tests 11
+2026-12-06T23:51:54.4663230Z ℹ suites 0
+2026-12-06T23:51:54.4663611Z ℹ pass 11
+2026-12-06T23:51:54.4663972Z ℹ fail 0
+2026-12-06T23:51:54.4664360Z ℹ cancelled 0
+2026-12-06T23:51:54.4664727Z ℹ skipped 0
+2026-12-06T23:51:54.4665020Z ℹ todo 0
+2026-12-06T23:51:54.4665245Z ℹ duration_ms 103.663573
+2026-12-06T23:51:54.5021087Z R07.1 template valid; live approval not inferred
+2026-12-06T23:51:54.5156587Z ##[group]Run actions/upload-artifact@v4
+2026-12-06T23:51:54.5156902Z with:
+2026-12-06T23:51:54.5157119Z   name: random-audit-5-2-authority
+2026-12-06T23:51:54.5157393Z   path: /tmp/authority
+2026-12-06T23:51:54.5157624Z   if-no-files-found: error
+2026-12-06T23:51:54.5157861Z   compression-level: 6
+2026-12-06T23:51:54.5158326Z   overwrite: false
+2026-12-06T23:51:54.5158629Z   include-hidden-files: false
+2026-12-06T23:51:54.5158878Z ##[endgroup]
+2026-12-06T23:51:54.6830106Z (node:2735) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:51:54.6830841Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:51:54.6979643Z With the provided path, there will be 9 files uploaded
+2026-12-06T23:51:54.6980913Z Artifact name is valid!
+2026-12-06T23:51:54.6981326Z Root directory input is valid!
+2026-12-06T23:51:54.8914182Z Beginning upload of artifact content to blob storage
+2026-12-06T23:51:54.9865434Z (node:2735) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T23:51:55.0209991Z Uploaded bytes 308759
+2026-12-06T23:51:55.0352165Z Finished uploading artifact content to blob storage!
+2026-12-06T23:51:55.0353620Z SHA256 digest of uploaded artifact zip is 191c32710d6e6fc0511fd648dd5acf2bb254a750cb56106488f2a10a6db05767
+2026-12-06T23:51:55.0355970Z Finalizing artifact upload
+2026-12-06T23:51:55.3833463Z Artifact random-audit-5-2-authority.zip successfully finalized. Artifact ID 16017045146
+2026-12-06T23:51:55.3834933Z Artifact random-audit-5-2-authority has been successfully uploaded! Final size is 308759 bytes. Artifact ID is 16017045146
+2026-12-06T23:51:55.3841285Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47718419800/artifacts/16017045146
+2026-12-06T23:51:55.4036887Z Post job cleanup.
+2026-12-06T23:51:55.5511730Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-06T23:51:55.6894334Z Sent 312 of 312 (100.0%), 0.0 MBs/sec
+2026-12-06T23:51:55.7827537Z Cache saved with the key: linux-foundry-chain-fork-authority-2cbd80b7ad2a25a4b3ea55210416174a25aba1ed
+2026-12-06T23:51:55.7965484Z Post job cleanup.
+2026-12-06T23:51:55.8819804Z [command]/usr/bin/git version
+2026-12-06T23:51:55.8868218Z git version 2.56.1
+2026-12-06T23:51:55.8908139Z Temporarily overriding HOME='/home/runner/work/_temp/c410d9a3-4c67-4b71-b0e1-98c2f6294b1f' before making global git config changes
+2026-12-06T23:51:55.8909764Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:51:55.8913561Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-06T23:51:55.8955570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:51:55.8994774Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:51:55.9353216Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:51:55.9382764Z http.https://github.com/.extraheader
+2026-12-06T23:51:55.9399014Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T23:51:55.9450620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:51:55.9857958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:51:55.9898666Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:51:56.0393037Z Cleaning up orphan processes
+2026-12-06T23:51:56.0785681Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,43 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 87.26s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+    |
+210 |         Route storage route = _routes[routeId];
+    |         ^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+    |
+226 |     function route(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3149): The result type of the shift operation is equal to the type of the first operand (uint8) ignoring the (larger) type of the second operand (uint32) which might be unexpected. Silence this warning by either converting the first or the second operand to the type of the other.
+   --> test/StorageSettlementRegistry420.t.sol:333:29:
+    |
+333 |             if((paidMask & (uint8(1)<<i))!=0){
+    |                             ^^^^^^^^^^^
+
+
+Ran 18 tests for test/StorageSettlementRegistry420.t.sol:StorageSettlementRegistry420Test
+[PASS] testA86FundingAuthorizationAndAtomicFailure() (gas: 4934693)
+[PASS] testA86InterruptedFundingAndGenericCancellation() (gas: 4404142)
+[PASS] testA86RecipientFailureAndCallback() (gas: 6650414)
+[PASS] testA86RegisteredAlternateVaultAndCodeMutationRejected() (gas: 5146716)
+[PASS] testA86RejectCounterfeitAndForeignAsset() (gas: 2480779)
+[PASS] testA871DisabledSchemeCannotReceiveFurtherFunding() (gas: 9008486)
+[PASS] testA871FullCiphertextCannotOpenPaidAgreement() (gas: 6922523)
+[PASS] testA871HistoricalProofCannotPayOrBlockRefund() (gas: 10735091)
+[PASS] testA872CanonicalRandomnessWindowAndReplay() (gas: 12846083)
+[PASS] testA872EntropyTimeoutCannotReroll() (gas: 11735659)
+[PASS] testA8VerifiedWindowCannotBeRefundedAfterDeadline() (gas: 5476553)
+[PASS] testAgreementAndPendingSettlementBlockCollateralWithdrawalUntilDischarge() (gas: 8637729)
+[PASS] testBatchedReservationFullyFundsExactQuotedAmount() (gas: 4164291)
+[PASS] testFuzzA86Conservation(uint8,uint8) (runs: 2500, μ: 8832734, ~: 8751244)
+[PASS] testMissedProofWindowRefundsAfterDeadlineOnly() (gas: 5168115)
+[PASS] testPartialFundingCannotEarnAndCanAbortAfterStart() (gas: 4684682)
+[PASS] testVerifiedCanonicalProofReleasesOnlyItsWindow() (gas: 5311771)
+[PASS] testWrongChallengeCannotReleaseEscrow() (gas: 4560863)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 1.88s (1.93s CPU time)
+
+Ran 1 test suite in 1.89s (1.88s CPU time): 18 tests passed, 0 failed, 0 skipped (18 total tests)

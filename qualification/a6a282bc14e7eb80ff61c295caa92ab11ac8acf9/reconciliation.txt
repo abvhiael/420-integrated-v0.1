@@ -1,0 +1,4 @@
+Exact corrected PR HEAD a6a282bc14e7eb80ff61c295caa92ab11ac8acf9.
+Relative to d4259184b048a5bbfdfa71fef551aa1fb2d098d2, only contracts/test/StorageSettlementRegistry420.t.sol changed.
+The 8A7.7 and 8A7.8 generated suites expect the shared _scheduler fixture to return two values and accept the existing test proof format. That interface and fixture proof behavior were restored. The focused StorageSettlement test takes an explicit BN254 verifier and still rejects malformed proof before deriving the window challenge.
+Earlier unaffected artifacts and platform logs reside at qualification-evidence commit f98db5f7466163ece1c0a7e01b816f3a33bdaae1 in qualification/d4259184b048a5bbfdfa71fef551aa1fb2d098d2. Their readback SHA-256 verification succeeded.

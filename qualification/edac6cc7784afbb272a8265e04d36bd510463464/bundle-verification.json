@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "step": "RANDOM-AUDIT-4",
+  "bundle": "contracts/config/randomness/random-audit-4-deployment-bundle.json",
+  "checks": {
+    "frozen_registry": "0x0000000000000000000000000000000000000428",
+    "governance_timelock": "0x0000000000000000000000000000000000000429",
+    "protocol_registry": "0x0000000000000000000000000000000000000434",
+    "router_policy": "REGISTRY_RESOLVED_NO_FIXED_GENESIS_ADDRESS",
+    "service_id_preimage": "420/service/randomness/v1",
+    "deployment_steps": 6,
+    "live_evidence_deferred_to": "RANDOM-AUDIT-5"
+  },
+  "errors": []
+}

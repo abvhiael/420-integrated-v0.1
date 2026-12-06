@@ -4,7 +4,7 @@ on:
     paths:
       - 'bong-goggles/web/assets/games/dominoes/**'
       - 'bong-goggles/web/scripts/dominoes-art*'
-      - 'bong-goggles/web/test/dominoes-art.test.js'
+      - 'bong-goggles/web/test/dominoes-art*'
       - 'bong-goggles/web/scripts/build.mjs'
       - 'bong-goggles/web/scripts/qualify-web.mjs'
       - 'bong-goggles/web/package*.json'
@@ -42,6 +42,15 @@ jobs:
           npm run build | tee ../../qualification/dominoes-build.log
           node scripts/qualify-web.mjs | tee ../../qualification/dominoes-budget.log
           grep -F 'DM-2 Dominoes exact artwork budget: 2124771 / 2124771' ../../qualification/dominoes-budget.log
+      - name: Browser visual artwork qualification
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+          node test/dominoes-art-browser.mjs | tee ../../qualification/dominoes-browser.log
+          for width in 1366 768 390; do
+            test -s ../../qualification/dominoes-art-$width.png
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: dominoes-art-qualification

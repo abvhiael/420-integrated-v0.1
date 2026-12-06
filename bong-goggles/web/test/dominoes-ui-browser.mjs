@@ -14,7 +14,7 @@ const root=document.querySelector('#app');
 root.innerHTML=renderApplicationShell({pathname:'/games/dominoes/play',bootstrapState:'ready',appOrigin:location.origin});
 bindDominoes(root);
 window.dmPreserve=()=>preserveDominoes(root);
-window.fixture=(view,roomChat)=>{root.replaceChildren();return mountDominoesTable(root,{view,seat:0,submit:async()=>{window.actions=(window.actions||0)+1;return view;},roomChat});};
+window.fixture=(view,roomChat)=>{const host=root.querySelector('[data-dm-local]')??root;host.replaceChildren();return mountDominoesTable(host,{view,seat:0,submit:async()=>{window.actions=(window.actions||0)+1;return view;},roomChat});};
 `;
 const server=createServer(async(req,res)=>{
  try{
@@ -53,6 +53,7 @@ try{
    return {overflow:document.documentElement.scrollWidth>innerWidth,vertical:document.documentElement.scrollHeight>innerHeight+2,avatar:box('.dm-avatar').width,boardBottom:box('.dm-board').bottom,controlsBottom:box('.dm-controls').bottom,chatX:box('.dm-chat').x,stageRight:box('.dm-stage').right,logo:Math.abs(box('.dm-logo').x+box('.dm-logo').width/2-innerWidth/2),wallpaper:getComputedStyle(document.querySelector('.dm-game')).backgroundImage};
   });
   assert.equal(layout.overflow,false);assert.equal(layout.avatar,44);assert.ok(layout.logo<3);assert.match(layout.wallpaper,/bonggoggles-dominoes-wallpaper/);
+  console.log('DM-5 viewport geometry',width,JSON.stringify(layout));
   if(width>=900){assert.equal(layout.vertical,false);assert.ok(layout.controlsBottom<=height);assert.ok(layout.chatX>=layout.stageRight);}
   await page.screenshot({path:resolve(evidence,'gameplay-'+width+'.png'),fullPage:true});
   // Long four-arm spinner journal, all 28 identities (render geometry fixture).

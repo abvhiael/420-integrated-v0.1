@@ -1,0 +1,62 @@
+{
+  "runtime_limit": 24576,
+  "initcode_limit": 49152,
+  "contracts": [
+    {
+      "contract": "RandomnessRegistry",
+      "runtime_bytes": 1902,
+      "creation_bytes": 2064,
+      "max_constructor_bytes": 32,
+      "max_initcode_bytes": 2096,
+      "passes": true
+    },
+    {
+      "contract": "RandomnessRouteRegistry420",
+      "runtime_bytes": 4295,
+      "creation_bytes": 4485,
+      "max_constructor_bytes": 32,
+      "max_initcode_bytes": 4517,
+      "passes": true
+    },
+    {
+      "contract": "RandomnessProfileRegistry420",
+      "runtime_bytes": 1530,
+      "creation_bytes": 1691,
+      "max_constructor_bytes": 32,
+      "max_initcode_bytes": 1723,
+      "passes": true
+    },
+    {
+      "contract": "RandomnessRouter420",
+      "runtime_bytes": 8577,
+      "creation_bytes": 8961,
+      "max_constructor_bytes": 96,
+      "max_initcode_bytes": 9057,
+      "passes": true
+    },
+    {
+      "contract": "Bn254RandomnessVerifier420",
+      "runtime_bytes": 2914,
+      "creation_bytes": 3260,
+      "max_constructor_bytes": 64,
+      "max_initcode_bytes": 3324,
+      "passes": true
+    },
+    {
+      "contract": "Bn254Threshold420",
+      "runtime_bytes": 4574,
+      "creation_bytes": 6203,
+      "max_constructor_bytes": 1120,
+      "max_initcode_bytes": 7323,
+      "passes": true
+    },
+    {
+      "contract": "Bn254MultiProvider420",
+      "runtime_bytes": 1577,
+      "creation_bytes": 5984,
+      "max_constructor_bytes": 576,
+      "max_initcode_bytes": 6560,
+      "passes": true
+    }
+  ]
+}

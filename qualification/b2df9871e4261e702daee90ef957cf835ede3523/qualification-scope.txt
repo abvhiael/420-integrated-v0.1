@@ -1,0 +1,6 @@
+RANDOM-AUDIT-5.5 local qualification for b2df9871e4261e702daee90ef957cf835ede3523.
+Local Solidity compiler 0.8.24, EVM Cancun, optimizer and via IR from contracts/foundry.toml.
+The eight-suite local run includes 50,000 malformed proof-length fuzz cases and 512 invariant runs at depth 96. The final aggregate suite rerun includes the added eight-provider gas boundary.
+The static scope covers the router, registries and BN254 verifier graph for arbitrary ETH sends, delegatecall, Ether reentrancy, tx.origin and selfdestruct. The canonical workflow separately scans forbidden primitives.
+The size inventory includes full maximum supported constructor arguments, including array heads and lengths.
+Production contracts, provider configuration, and deployment inputs are unchanged by this pull request.

@@ -1,0 +1,12 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 4.64s
+Compiler run successful!
+
+Ran 4 tests for test/RandomnessAggregate420.t.sol:RandomnessAggregate420Test
+[PASS] testAllProviderAggregationRejectsSelectionAndSubstitution() (gas: 2290969)
+[PASS] testMaximumMultiProviderProofFitsGasEnvelope() (gas: 6669312)
+[PASS] testMaximumThresholdProofFitsGasEnvelope() (gas: 5335148)
+[PASS] testThresholdSubsetIndependenceAndAdversarialShares() (gas: 2030533)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 17.24ms (34.64ms CPU time)
+
+Ran 1 test suite in 18.69ms (17.24ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

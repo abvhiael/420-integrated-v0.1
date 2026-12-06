@@ -1,0 +1,22 @@
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 --version' running
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 contracts/src/randomness/RandomnessRouter420.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --via-ir --optimize --optimize-runs 200 --evm-version cancun --allow-paths .,/tmp/ra55/contracts/src/randomness' running
+Compilation warnings/errors on contracts/src/randomness/RandomnessRouter420.sol:
+Warning: This declaration has the same name as another declaration.
+   --> contracts/src/randomness/RandomnessRouteRegistry420.sol:210:9:
+    |
+210 |         Route storage route = _routes[routeId];
+    |         ^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/src/randomness/RandomnessRouteRegistry420.sol:226:5:
+    |
+226 |     function route(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+INFO:Slither:contracts/src/randomness/RandomnessRouter420.sol analyzed (9 contracts with 5 detectors), 0 result(s) found
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 --version' running
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 contracts/src/randomness/Bn254Threshold420.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --via-ir --optimize --optimize-runs 200 --evm-version cancun --allow-paths .,/tmp/ra55/contracts/src/randomness' running
+INFO:Slither:contracts/src/randomness/Bn254Threshold420.sol analyzed (3 contracts with 5 detectors), 0 result(s) found
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 --version' running
+'/home/agent/.local/share/svm/0.8.24/solc-0.8.24 contracts/src/randomness/Bn254MultiProvider420.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --via-ir --optimize --optimize-runs 200 --evm-version cancun --allow-paths .,/tmp/ra55/contracts/src/randomness' running
+INFO:Slither:contracts/src/randomness/Bn254MultiProvider420.sol analyzed (3 contracts with 5 detectors), 0 result(s) found

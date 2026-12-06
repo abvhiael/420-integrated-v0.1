@@ -1,0 +1,101 @@
+Compiling 2 files with Solc 0.8.24
+Solc 0.8.24 finished in 14.24s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+    |
+210 |         Route storage route = _routes[routeId];
+    |         ^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+    |
+226 |     function route(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 5 tests for test/RandomnessAudit420.t.sol:RandomnessAudit420Test
+[PASS] testDrawRejectsInvalidBounds() (gas: 348999)
+[PASS] testDrawsAreDeterministicBoundedAndWithoutReplacement() (gas: 367409)
+[PASS] testProfileRegistryRejectsUnsafeFallbackShapes() (gas: 496616)
+[PASS] testRegistryBindingIsOneTimeAndRouterScoped() (gas: 689835)
+[PASS] testRouteRegistryRejectsInvalidAuthorityMaterial() (gas: 1090584)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.01ms (830.64µs CPU time)
+
+Ran 1 test for test/RandomnessAuthorization420.t.sol:RandomnessAuthorization420Test
+[PASS] testProductionRequiresExactGovernanceApproval() (gas: 2658122)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.76ms (1.49ms CPU time)
+
+Ran 5 tests for test/RandomnessDraw420.t.sol:RandomnessDraw420Test
+[PASS] testBoundedUintAlwaysWithinRange() (gas: 658458)
+[PASS] testDrawDerivationIsDeterministicAndDomainSeparated() (gas: 427975)
+[PASS] testSampleWithoutReplacementContainsNoDuplicates() (gas: 460965)
+[PASS] testUniformRangeIncludesOnlyRequestedInterval() (gas: 681351)
+[PASS] testWeightedSelectionReturnsExistingBucket() (gas: 606908)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.12ms (1.59ms CPU time)
+2026-12-06T23:04:27.298199Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298218Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298224Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298238Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298245Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298258Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298276Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298283Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21206)
+2026-12-06T23:04:27.298291Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21206)
+
+Ran 3 tests for test/RandomnessAggregate420.t.sol:RandomnessAggregate420Test
+[PASS] testAllProviderAggregationRejectsSelectionAndSubstitution() (gas: 2290600)
+[PASS] testMaximumThresholdProofFitsGasEnvelope() (gas: 5335073)
+[PASS] testThresholdSubsetIndependenceAndAdversarialShares() (gas: 2030511)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 307.34ms (39.26ms CPU time)
+
+Ran 12 tests for test/Randomness420.t.sol:Randomness420Test
+[PASS] testExpiredRequestVoidsAndCannotBeResolvedOrRerolled() (gas: 5315143)
+[PASS] testFallbackIsPredeterminedTimeoutOnlyAndSingleStage() (gas: 5506458)
+[PASS] testInvalidProofAndUnauthorizedOperatorFailClosed() (gas: 5345352)
+[PASS] testPersistentEligibilityRequiresHighTierVoidOnlyAndVrf() (gas: 5588480)
+[PASS] testPersistentOutagePreservesOriginalBindingAndResolvesOnce() (gas: 6322169)
+[PASS] testPrimaryCannotFulfillAfterFallbackWindowOpens() (gas: 5278689)
+[PASS] testRequestBindsProfileAndExactRoutesBeforeEntropy() (gas: 5383196)
+[PASS] testRequestIdsAreReplaySafePerRequesterNonce() (gas: 5716215)
+[PASS] testRequestLifetimeCannotExceedProfileMaximum() (gas: 4802499)
+[PASS] testRouteRevisionDoesNotBrickAcceptedRequest() (gas: 5660485)
+[PASS] testValidProofFulfillsExactlyOnceIncludingZeroProviderWord() (gas: 5457361)
+[PASS] testVoidProfileHasNoFallbackPath() (gas: 5173929)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 437.94ms (5.95ms CPU time)
+
+Ran 4 tests for test/RandomnessDeploymentBinding420.t.sol:RandomnessDeploymentBinding420Test
+[PASS] testDeploymentOrderAndConstructorBindings() (gas: 6309893)
+[PASS] testProtocolRegistryPublishesExactRouterAndRuntimeIdentity() (gas: 6343878)
+[PASS] testPublishedRouterAndBoundRouterCannotDiverge() (gas: 8278492)
+[PASS] testRegistryBindingIsGovernanceOnlyAndOneTime() (gas: 3984326)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 440.90ms (2.91ms CPU time)
+
+Ran 8 tests for test/RandomnessCrypto420.t.sol:RandomnessCrypto420Test
+[PASS] testActualPrimaryProofAndUniqueOutput() (gas: 833189)
+[PASS] testExactDeadlineBoundaries() (gas: 2004004)
+[PASS] testFuzzNoncanonicalProofLengthsAreRejected(uint16) (runs: 50000, μ: 25882, ~: 7065)
+[PASS] testMalformedSubstitutedAndReplayedProofs() (gas: 1147286)
+[PASS] testRuntimeSubstitutionAndEmptyVerifierRejected() (gas: 715566)
+[PASS] testUnauthorizedConfigurationLeavesRevisionsUnchanged() (gas: 98150)
+[PASS] testVerifierBindsChainAndContractWithSameKey() (gas: 1384576)
+[PASS] testWithholdingFallbackAndExpiry() (gas: 1365506)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 440.96ms (448.55ms CPU time)
+
+Ran 1 test for test/RandomnessInvariant420.t.sol:RandomnessInvariant420Test
+[PASS] invariant_terminalStateAndResultAreImmutable() (runs: 512, calls: 49152, reverts: 0)
+
+╭-------------------------------+------------------+-------+---------+----------╮
+| Contract                      | Selector         | Calls | Reverts | Discards |
++===============================================================================+
+| RandomnessLifecycleHandler420 | activateFallback | 12230 | 0       | 0        |
+|-------------------------------+------------------+-------+---------+----------|
+| RandomnessLifecycleHandler420 | advanceTime      | 12243 | 0       | 0        |
+|-------------------------------+------------------+-------+---------+----------|
+| RandomnessLifecycleHandler420 | expire           | 12233 | 0       | 0        |
+|-------------------------------+------------------+-------+---------+----------|
+| RandomnessLifecycleHandler420 | fulfill          | 12446 | 0       | 0        |
+╰-------------------------------+------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.26s (2.25s CPU time)
+
+Ran 8 test suites in 2.26s (3.89s CPU time): 39 tests passed, 0 failed, 0 skipped (39 total tests)

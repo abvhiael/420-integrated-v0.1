@@ -1,0 +1,49 @@
+.dm-game{box-sizing:border-box;width:100%;min-height:100dvh;color:#fff;background:#17291a url(/assets/games/dominoes/bonggoggles-dominoes-wallpaper.png) center/cover fixed;padding:8px 12px;display:flex;flex-direction:column;gap:8px;font:14px system-ui,sans-serif}
+.dm-game *{box-sizing:border-box}
+.dm-top{flex:none;text-align:center;display:flex;align-items:center;flex-direction:column;gap:2px}
+.dm-logo{height:66px;max-width:90%;object-fit:contain}
+.dm-status{margin:0;min-height:20px;color:#fff2bc;text-shadow:0 1px 3px #000}
+.dm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,23%);flex:1;min-height:0;gap:10px}
+.dm-stage{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.dm-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;flex:none}
+.dm-player{display:flex;align-items:center;gap:8px;background:#14251bea;border:1px solid #99804a;border-radius:8px;padding:5px;min-width:0}
+.dm-player[data-active=true]{outline:2px solid #d6ed83}
+.dm-avatar{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:50%}
+.dm-player strong,.dm-player span{display:block;overflow-wrap:anywhere}
+.dm-player span{font-size:12px}
+.dm-board{flex:1;min-height:0;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;background:#122819bc;border:1px solid #a78e53;border-radius:12px;padding:8px}
+.dm-chain{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.dm-branch{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.dm-piece{display:inline-flex;align-items:center;gap:3px;flex:none}
+.dm-board-tile{width:clamp(24px,3vw,38px);height:auto;display:block}
+.dm-reversed{transform:rotate(180deg)}
+.dm-connector{font-weight:bold;color:#f4d47f}
+.dm-game button{touch-action:manipulation;cursor:pointer;background:#233b24;color:#fff;border:1px solid #ad9356;border-radius:6px;min-height:36px;padding:4px 9px;font:inherit}
+.dm-game button:disabled{opacity:.5;cursor:default}
+.dm-game button:focus-visible{outline:3px solid #ffdc61;outline-offset:2px}
+.dm-game .dm-end{font-size:12px;min-height:32px}
+.dm-game .dm-end[data-legal=true]:not(:disabled){background:#e9ca62;color:#132018;box-shadow:0 0 9px #f4e390;font-weight:700}
+.dm-rack{flex:none;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px;border-radius:8px;background:#392819e8}
+.dm-rack button{padding:2px;background:transparent;border:2px solid transparent}
+.dm-rack button[aria-pressed=true]{border-color:#ffe36b;box-shadow:0 0 10px #f5d260;transform:translateY(-3px)}
+.dm-hand-tile{display:block;width:clamp(24px,3.5vw,43px);height:auto}
+.dm-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;flex:none;background:#14251bea;padding:5px;border-radius:8px}
+.dm-chat{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;background:#14251bf2;border:1px solid #a78e53;border-radius:8px;padding:10px;overflow:auto}
+.dm-chat h3,.dm-chat p{margin:0}
+.dm-chat .classic-room-chat{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px}
+.dm-chat ol{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;padding-left:20px}
+.dm-chat form{display:flex;flex-direction:column;gap:4px}
+.dm-chat input,.dm-chat textarea{width:100%;max-width:100%;font:inherit}
+.dm-last{animation:dm-place .24s ease-out}
+.dm-score-flash .dm-players{animation:dm-score .65s ease-out}
+@keyframes dm-place{from{opacity:.3;scale:.85}to{opacity:1;scale:1}}
+@keyframes dm-score{50%{filter:brightness(1.7)}}
+@media(min-width:900px) and (min-height:600px){.dm-game{height:100dvh;overflow:hidden}.dm-layout{grid-template-rows:minmax(0,1fr)}}
+@media(max-width:899px),(max-height:599px){.dm-layout{grid-template-columns:minmax(0,1fr)}.dm-board{min-height:260px}.dm-chat{min-height:220px;max-height:350px}}
+@media(max-width:480px){.dm-game{padding:6px}.dm-players{grid-template-columns:repeat(2,minmax(0,1fr))}.dm-logo{height:54px}.dm-board-tile{width:25px}.dm-hand-tile{width:30px}.dm-game .dm-end{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.dm-game *{animation:none!important;transition:none!important}}
+
+.dm-fullscreen{margin:0;max-width:none;width:100%;padding:0}.dm-setup{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;color:white;background:#17291a url(/assets/games/dominoes/bonggoggles-dominoes-wallpaper.png) center/cover;text-shadow:0 1px 4px black}.dm-setup label{display:flex;gap:8px;align-items:center;background:#14251b;padding:8px;border-radius:6px}.dm-setup button,.dm-setup select{min-height:44px;padding:8px 14px;border-radius:6px;color:white;background:#233b24;border:1px solid #ad9356}
+
+/* The standalone game owns the viewport; eliminate browser default body margins. */
+body:has(.dm-fullscreen){margin:0;padding:0}body:has(.dm-fullscreen) #app{margin:0;padding:0;max-width:none}.dm-fullscreen>[data-dm-local]{margin:0;padding:0;min-width:0}.dm-game{margin:0}.dm-fullscreen{min-height:0}

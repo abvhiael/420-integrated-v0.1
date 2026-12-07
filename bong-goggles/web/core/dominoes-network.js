@@ -1,6 +1,7 @@
 import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {normalizeAccountIdentity} from './account-identity.js';
 import {mountDominoesTable,dominoesLegalView} from './dominoes-ui.js';
+import {mountDominoesLifecycle} from './dominoes-lifecycle.js';
 import {normalizeClassicRoom} from './classic-rooms.js';
 const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
 export function normalizeDominoesSession(r,id){
@@ -12,13 +13,13 @@ export function normalizeDominoesSession(r,id){
  const tiles=[...hand,...v.board.map(p=>p?.tile)];
  if(tiles.some(t=>!Number.isInteger(t?.low)||!Number.isInteger(t?.high)||t.low<0||t.high>6||t.low>t.high)||new Set(tiles.map(t=>t.low+':'+t.high)).size!==tiles.length)return null;
  if(s.status==='active'&&v.turn!==s.turnSeat)return null;
- return {id,roomId:s.roomId,seat:s.viewerSeat,sequence:s.sequence,status:s.status,view:{...v,hand}};
+ return {id,roomId:s.roomId,seat:s.viewerSeat,sequence:s.sequence,status:s.status,winnerSeat:s.winnerSeat,view:{...v,hand}};
 }
 export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
  const client=createAccountSocialClient({enabled:true,fetchImpl});
- let disposed=false,busy=false,timer=null,actor=null,session=null,table=null,pending=null;
+ let disposed=false,busy=false,timer=null,actor=null,session=null,table=null,pending=null,lifecycle=null;
  const principal=async()=>{const r=await client.request('/v1/me');const p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
- const clear=message=>{table?.dispose();table=null;session=null;root.textContent=message;};
+ const clear=message=>{table?.dispose();table=null;lifecycle=null;session=null;root.textContent=message;};
  const current=()=>!disposed&&root.isConnected&&new URLSearchParams(win.location.search).get('session')===id;
  function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,1500);}
  async function read(){
@@ -35,18 +36,19 @@ export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   if(session&&(next.sequence<session.sequence||next.seat!==session.seat))throw Error('Stale session');
   const players=room.seats.map(s=>({name:s.controller==='bot'?'Computer · '+s.difficulty:s.subject===actor?'You':'Player '+(s.index+1)}));
   session=next;
-  if(next.status!=='active'&&next.view.phase!=='finished'){clear('Match ended: '+next.status);return;}
-  if(!table)table=mountDominoesTable(root,{view:next.view,seat:next.seat,players,submit,roomChat:{client,roomId:next.roomId,actor,principal,win}});
-  else table.update(next.view);
+  if(next.status!=='active'&&next.view.phase!=='finished'){clear('Match ended: '+next.status);session=next;}
+  if(!table&&(next.status==='active'||next.view.phase==='finished'))table=mountDominoesTable(root,{view:next.view,seat:next.seat,players,submit,roomChat:{client,roomId:next.roomId,actor,principal,win}});
+  else table?.update(next.view);
+  lifecycle=mountDominoesLifecycle(root,{session:next,actor,client,principal,current,win,submit:kind=>submit(null,kind),previous:lifecycle});
   return next;
  }
  async function refresh(){if(!current()||busy)return;busy=true;try{await read();}catch{if(current())clear('Match unavailable. Reconnecting…');}finally{busy=false;schedule();}}
- async function submit(move){
+ async function submit(move,kind='move'){
   if(busy||!current()||!session||session.status!=='active'||pending)throw Error('Action unavailable');
   const before=session,who=actor;
-  if(!dominoesLegalView(before.view,before.seat).some(m=>JSON.stringify(m)===JSON.stringify(move)))throw Error('Illegal action');
+  if(kind==='move'&&!dominoesLegalView(before.view,before.seat).some(m=>JSON.stringify(m)===JSON.stringify(move)))throw Error('Illegal action');
   busy=true;win.clearTimeout(timer);
-  pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
+  pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:kind,...(kind==='move'?{move}:{})};
   try{
    if(await principal()!==who||!current())throw Error('Identity changed');
    const r=await client.request('/v1/classic-sessions/'+id+'/action',{method:'POST',body:pending});
@@ -58,6 +60,7 @@ export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   }catch(e){if(current())clear('Checking authoritative match state…');throw e;}
   finally{pending=null;busy=false;schedule();}
  }
+ win.addEventListener('online',refresh);win.addEventListener('offline',refresh);
  void refresh();
- return {dispose(){disposed=true;win.clearTimeout(timer);table?.dispose();table=null;session=null;actor=null;pending=null;}};
+ return {dispose(){disposed=true;win.removeEventListener('online',refresh);win.removeEventListener('offline',refresh);win.clearTimeout(timer);table?.dispose();table=null;session=null;actor=null;pending=null;}};
 }

@@ -5,5 +5,6 @@ ALTER TABLE bg_account_social.classic_rooms ADD CONSTRAINT classic_rooms_word_sa
  AND (split_part(format,':',1)<>'11' OR seat_count=2)
  AND (split_part(format,':',1)<>'13' OR seat_count<=3))
  OR (game_id='backgammon' AND seat_count=2 AND format IN ('single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'))
- OR (game_id='dominoes' AND seat_count BETWEEN 2 AND 4 AND format ~ '^(block|draw|all-fives):(individual|partnerships):(50|100|150|200|250)
+ OR (game_id='dominoes' AND seat_count BETWEEN 2 AND 4 AND format ~ '^(block|draw|all-fives):(individual|partnerships):(50|100|150|200|250) AND (split_part(format,':',2)='individual' OR seat_count=4)));
+
  AND (split_part(format,':',2)='individual' OR seat_count=4)));

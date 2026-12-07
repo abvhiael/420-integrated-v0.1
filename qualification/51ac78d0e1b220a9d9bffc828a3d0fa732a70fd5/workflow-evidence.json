@@ -1,0 +1,17 @@
+{
+  "commit": "51ac78d0e1b220a9d9bffc828a3d0fa732a70fd5",
+  "pr": 1589,
+  "runs": {
+    "web": 47870777529,
+    "integration": 47870777435
+  },
+  "jobResults": {
+    "web-level-1": "success",
+    "service-level-1": "success",
+    "app-integration-level-2": "success"
+  },
+  "artifact": {
+    "id": 16082587143,
+    "sha256": "71f4febd9df33c752230cd7fd4b756e53783beeea9760a234fde194a0b832c4a"
+  }
+}

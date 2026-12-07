@@ -1,0 +1,21 @@
+
+> test
+> node --test campaign-pagination.test.js
+
+TAP version 13
+# {"chromium":"145.0.7632.6","campaigns":26,"indexerStatus":4,"indexerLogs":10,"enrichments":51}
+# Subtest: Chromium paginates the built Attention UI through live local service and Indexer HTTP
+ok 1 - Chromium paginates the built Attention UI through live local service and Indexer HTTP
+  ---
+  duration_ms: 3208.402772
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3624.668528

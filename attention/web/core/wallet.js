@@ -17,20 +17,54 @@ export class AttentionWallet420{
   }
   dispose(){if(typeof this.provider.removeListener==='function')for(const [e,fn] of this.listeners)this.provider.removeListener(e,fn);this.listeners=[];this.account=null;this.chainId=null;}
 }
-export function executionGate({config,wallet,review}={}){
+export function executionGate({config,wallet,review,intent}={}) {
   if(!wallet?.account)return {ok:false,reason:'WALLET_NOT_CONNECTED'};
-  if(!config?.network?.chainId||wallet.chainId?.toLowerCase()!==config.network.chainId.toLowerCase())return {ok:false,reason:'WRONG_NETWORK'};
-  if(!review?.canonical)return {ok:false,reason:'CANONICAL_REVIEW_REQUIRED'};
-  if(String(review.source?.chainId).toLowerCase()!==config.network.chainId.toLowerCase())return {ok:false,reason:'REVIEW_CHAIN_MISMATCH'};
-  const allowed=new Set(['attentionTreasuryAddress','campaignRegistryAddress','consentRegistryAddress','rewardRegistryAddress'].map(k=>config.registry?.[k]?.toLowerCase()).filter(Boolean));
-  if(!allowed.has(review.transaction?.to?.toLowerCase()))return {ok:false,reason:'UNEXPECTED_TRANSACTION_TARGET'};
+  const chainId=config?.network?.chainId?.toLowerCase();
+  if(!chainId||wallet.chainId?.toLowerCase()!==chainId)return {ok:false,reason:'WRONG_NETWORK'};
+  if(!intent||intent.account!==wallet.account.toLowerCase()||intent.chainId!==chainId){
+    return {ok:false,reason:'ATTENTION_INTENT_REQUIRED'};
+  }
+  if(review?.canonical!==true||!HASH.test(review.source?.blockHash)){
+    return {ok:false,reason:'CANONICAL_REVIEW_REQUIRED'};
+  }
+  if(review.source.chainId?.toLowerCase()!==chainId)return {ok:false,reason:'REVIEW_CHAIN_MISMATCH'};
+  const expected=intent.transaction,tx=review.transaction;
+  if(config.registry?.[intent.targetKey]?.toLowerCase()!==expected.to||tx?.to?.toLowerCase()!==expected.to){
+    return {ok:false,reason:'UNEXPECTED_TRANSACTION_TARGET'};
+  }
+  const value=tx.value??'0x0';
+  if(review.kind!==intent.kind||tx.data?.toLowerCase()!==expected.data||
+    !/^0x[0-9a-f]{1,64}$/i.test(value)||BigInt(value)!==BigInt(expected.value)){
+    return {ok:false,reason:'ATTENTION_REVIEW_MISMATCH'};
+  }
   return {ok:true,reason:null};
 }
-export async function submitReviewedAttentionTransaction({wallet,config,review,onState=()=>{}}={}){
-  const gate=executionGate({config,wallet,review});if(!gate.ok)throw new Error(gate.reason);
-  const tx={from:wallet.account,to:review.transaction.to,data:review.transaction.data,value:review.transaction.value||'0x0'};
-  const gas=await wallet.provider.request({method:'eth_estimateGas',params:[tx]});onState({state:'SIMULATED',gas});
-  const txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{...tx,gas}]});if(!HASH.test(txHash))throw new Error('wallet returned invalid transaction hash');onState({state:'SUBMITTED',txHash});
+
+export async function submitReviewedAttentionTransaction({wallet,config,review,intent,onState=()=>{}}={}) {
+  const assertReview=()=>{
+    const gate=executionGate({config,wallet,review,intent});
+    if(!gate.ok)throw new Error(gate.reason);
+  };
+  const assertProvider=async()=>{
+    const [accounts,chainId]=await Promise.all([
+      wallet.provider.request({method:'eth_accounts'}),
+      wallet.provider.request({method:'eth_chainId'})
+    ]);
+    if(accounts?.[0]?.toLowerCase()!==intent.account||chainId?.toLowerCase()!==intent.chainId){
+      throw new Error('WALLET_AUTHORITY_CHANGED');
+    }
+    assertReview();
+  };
+  assertReview();
+  await assertProvider();
+  const tx={from:intent.account,...intent.transaction};
+  const gas=await wallet.provider.request({method:'eth_estimateGas',params:[tx]});
+  onState({state:'SIMULATED',gas});
+  await assertProvider();
+  assertReview();
+  const txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{...tx,chainId:intent.chainId,gas}]});
+  if(!HASH.test(txHash))throw new Error('wallet returned invalid transaction hash');
+  onState({state:'SUBMITTED',txHash});
   return txHash;
 }
 export async function waitForAttentionTransaction(provider,txHash,{minConfirmations=1,pollIntervalMs=1500,timeoutMs=120000,onState=()=>{}}={}){

@@ -1,5 +1,5 @@
 py-ecc==7.0.1
 eth-abi==5.1.0
 eth-hash[pycryptodome]==0.7.0
-cryptography==44.0.3
+cryptography==51.0.1
 psycopg[binary]==3.2.12

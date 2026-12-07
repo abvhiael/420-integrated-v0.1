@@ -35,6 +35,7 @@ on:
       - '.github/workflows/randomness-audit-5.yml'
       - 'docs/audit/RANDOM-AUDIT-5-*'
       - '.github/workflows/420randomness-audit.yml'
+      - 'scripts/randomness/qualification-slither.txt'
   pull_request:
     paths:
       - 'contracts/src/randomness/**'
@@ -62,6 +63,7 @@ on:
       - '.github/workflows/randomness-audit-5.yml'
       - 'docs/audit/RANDOM-AUDIT-5-*'
       - '.github/workflows/420randomness-audit.yml'
+      - 'scripts/randomness/qualification-slither.txt'
   workflow_dispatch:
 
 permissions:
@@ -73,12 +75,13 @@ concurrency:
 
 jobs:
   qualify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       FOUNDRY_PROFILE: pr
+      AUDIT_OUTPUT: /tmp/420randomness-audit
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
@@ -86,9 +89,19 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          version: stable
+          python-version: '3.13.5'
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Record qualification identity
+        run: |
+          mkdir -p "$AUDIT_OUTPUT"
+          git rev-parse HEAD > "$AUDIT_OUTPUT/qualified-sha.txt"
+          forge --version > "$AUDIT_OUTPUT/foundry-version.txt"
+          grep -Eq '^forge Version: 1\.10\.1(-stable)?$' "$AUDIT_OUTPUT/foundry-version.txt"
+          python3 --version > "$AUDIT_OUTPUT/python-version.txt"
       - name: Verify canonical Randomness inventory and Genesis wiring
         run: python3 scripts/verify-420randomness-audit.py
       - name: Verify RANDOM-AUDIT-4 deployment bundle
@@ -98,23 +111,29 @@ jobs:
         run: forge fmt --check src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol test/Randomness420.t.sol test/RandomnessAudit420.t.sol test/RandomnessDeploymentBinding420.t.sol test/RandomnessDraw420.t.sol
       - name: Build canonical Randomness graph
         working-directory: contracts
-        run: forge build src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+        run: |
+          forge build src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+          cp -a out "$AUDIT_OUTPUT/evm"
       - name: Check Randomness EVM deployment size limits
-        run: python3 scripts/qualify-randomness-artifacts.py contracts/out
+        run: python3 scripts/qualify-randomness-artifacts.py "$AUDIT_OUTPUT/evm" > "$AUDIT_OUTPUT/deployment-sizes.json"
       - name: Targeted static security analysis
         shell: bash
         run: |
           python3 -m venv "$RUNNER_TEMP/slither-venv"
-          "$RUNNER_TEMP/slither-venv/bin/pip" install slither-analyzer==0.11.5
+          "$RUNNER_TEMP/slither-venv/bin/pip" install --only-binary=:all: -r scripts/randomness/qualification-slither.txt
+          "$RUNNER_TEMP/slither-venv/bin/pip" check
+          "$RUNNER_TEMP/slither-venv/bin/pip" freeze > "$AUDIT_OUTPUT/slither-environment.txt"
           solc="$HOME/.svm/0.8.24/solc-0.8.24"
           if [[ ! -x "$solc" ]]; then
             solc="${XDG_DATA_HOME:-$HOME/.local/share}/svm/0.8.24/solc-0.8.24"
           fi
           test -x "$solc"
-          for contract in RandomnessRouter420 Bn254Threshold420 Bn254MultiProvider420; do
+          "$solc" --version > "$AUDIT_OUTPUT/solc-version.txt"
+          for contract in RandomnessRouter420 RandomnessRouteRegistry420 RandomnessProfileRegistry420 RandomnessRegistry Bn254RandomnessVerifier420 Bn254Threshold420 Bn254MultiProvider420; do
             "$RUNNER_TEMP/slither-venv/bin/slither" "contracts/src/randomness/$contract.sol" \
               --compile-force-framework solc --solc "$solc" --solc-args '--via-ir --optimize --optimize-runs 200 --evm-version cancun' \
-              --detect arbitrary-send-eth,controlled-delegatecall,reentrancy-eth,tx-origin,suicidal
+              --detect arbitrary-send-eth,controlled-delegatecall,reentrancy-eth,tx-origin,suicidal \
+              2>&1 | tee "$AUDIT_OUTPUT/slither-$contract.log"
           done
       - name: Verify deterministic RandomnessRegistry Genesis materialization
         shell: bash
@@ -132,7 +151,7 @@ jobs:
           python3 scripts/qualify-randomness-genesis-rehearsal.py
           python3 scripts/test-randomness-genesis-publication.py
       - name: Run Randomness qualification suite
-        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*.t.sol' --output /tmp/420randomness-audit-Randomness-t-sol
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*.t.sol' --output "$AUDIT_OUTPUT/foundry-tests"
       - name: Forbidden primitive scan
         run: |
           set -euo pipefail
@@ -140,3 +159,18 @@ jobs:
             echo 'Forbidden primitive found in 420Randomness sources' >&2
             exit 1
           fi
+
+      - name: Generate and verify qualification artifact manifest
+        if: always()
+        shell: bash
+        run: |
+          cd "$AUDIT_OUTPUT"
+          find . -type f ! -path './SHA256SUMS' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: randomness-canonical-security-qualification
+          path: /tmp/420randomness-audit
+          if-no-files-found: error

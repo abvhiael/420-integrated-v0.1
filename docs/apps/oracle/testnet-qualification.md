@@ -106,3 +106,11 @@ This means the ORACLE-AUDIT-7 **harness is repository-ready**. It does not mean 
 ## Exit criterion
 
 ORACLE-AUDIT-7 becomes COMPLETE only after all fourteen required checks pass on one approved production-equivalent testnet release/deployment lineage and sanitized durable evidence is committed. Only then may **ORACLE-AUDIT-8 — Genesis/production closeout** begin.
+
+## Published network awaiting Oracle qualification
+
+A valid testnet manifest can be published before Oracle deployment evidence is collected. In that state the verifier reports `PENDING_ORACLE_QUALIFICATION` and `liveQualificationComplete=false`.
+
+Before submitting a live PASS, pin the approved Oracle implementation SHA, chain ID, genesis hash, component addresses, runtime hashes, and router and service versions in the qualification state. The official manifest supplies the network chain ID, the GovernanceTimelock and ProtocolRegistry addresses, and the first HTTPS RPC endpoint used for verification. The endpoint must support finalized block queries and canonical block-hash state reads. Keep credentials out of the URL and evidence.
+
+The live evidence uses the same `exact_release_candidate` and `deployment_evidence` keys as the qualification state. Supply the finalized evidence block number and hash, plus the registry `publication_transaction`. Include each required check ID once in `live_checks`. Each PASS lists its supporting `receipts`, with a `transaction_hash` and expected integer `status` (0 for reverted or 1 for successful). A read-only check may cite the canonical transaction that establishes the state it reads. Registry discovery must cite the successful publication receipt. Keep check-specific assertions and observations with the retained live evidence. The verifier checks chain and deployment provenance, receipt identity and status, and the registry publication log. The live qualification run supplies the check-specific assertions.

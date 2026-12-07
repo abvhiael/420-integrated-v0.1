@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 35
     services:
       postgres:
-        image: postgres:17.9
+        image: postgres:17.9@sha256:2a0d0fe14825b0939f78a8cad5cd4e6aa68bf94d0e5dd96e24b6d23af4315545
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
         options: >-
@@ -31,14 +31,24 @@ jobs:
         run: |
           apt-get update
           apt-get install --no-install-recommends -y gcc binutils libc6-dev git curl ca-certificates xz-utils python3 python3-venv
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Trust the mounted checkout within this job
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
         with:
           version: v1.10.1
+      - name: Verify qualification input versions
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(python3 -c 'import platform; print(platform.python_version())')" = 3.13.5
+          test "$(gcc -dumpfullversion)" = 14.2.0
+          test "$(ld --version | sed -n '1s/.* //p')" = 2.44
+          forge --version > /tmp/random-5-3-foundry-version.txt
+          grep -Eq '^forge Version: 1\.10\.1(-stable)?$' /tmp/random-5-3-foundry-version.txt
       - name: EVM cryptographic proof qualification
         run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*420.t.sol' --output /tmp/random-5-3
       - name: Compile native provider and deployed verifier bytecode
@@ -61,7 +71,10 @@ jobs:
           RANDOM420_TEST_MONITOR_DSN: postgresql://postgres@postgres/postgres
         run: |
           python3 -m venv /tmp/provider-venv
-          /tmp/provider-venv/bin/pip install -r scripts/randomness/requirements.txt
+          /tmp/provider-venv/bin/pip install --only-binary=:all: -r scripts/randomness/requirements.txt \
+            -c scripts/randomness/qualification-constraints.txt
+          /tmp/provider-venv/bin/pip check
+          /tmp/provider-venv/bin/pip freeze > /tmp/random-5-3/python-versions.txt
           /tmp/provider-venv/bin/python -m unittest discover -s scripts/randomness -p 'test_*420.py' -v 2>&1 | tee /tmp/random-5-3/provider-tests.log
       - name: Verify provider inventory and deployment guards
         run: python3 scripts/verify-random-audit-5-3.py
@@ -69,9 +82,13 @@ jobs:
         if: always()
         shell: bash
         run: |
+          test -d /tmp/random-5-3
+          cp /tmp/random-5-3-foundry-version.txt /tmp/random-5-3/foundry-version.txt
+          git rev-parse HEAD > /tmp/random-5-3/qualified-sha.txt
           cd /tmp/random-5-3
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: random-audit-5-3-crypto

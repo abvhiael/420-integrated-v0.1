@@ -3,6 +3,7 @@ package model
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -17,7 +18,8 @@ import (
 
 const (
 	MetricSchemaVersion   = "420-analytics-metric-v1"
-	SnapshotSchemaVersion = "420-analytics-snapshot-v1"
+	SnapshotSchemaVersion = "420-analytics-snapshot-v2"
+	legacySnapshotSchema  = "420-analytics-snapshot-v1"
 )
 
 type WindowKind string
@@ -43,6 +45,9 @@ type Window struct {
 }
 
 type Provenance struct {
+	FinalityMode    string    `json:"finalityMode,omitempty"`
+	FinalizedHeight uint64    `json:"finalizedHeight,omitempty"`
+	Confirmations   uint64    `json:"confirmations,omitempty"`
 	Source          string    `json:"source"`
 	ChainID         uint64    `json:"chainId"`
 	IndexedHeight   uint64    `json:"indexedHeight"`
@@ -81,8 +86,8 @@ func ProvenanceFromIndexer(p indexerclient.SnapshotProvenance) Provenance {
 		ChainID:         p.ChainID,
 		IndexedHeight:   p.IndexedHeight,
 		IndexedHeadHash: p.IndexedHeadHash,
-		SafeHeight:      p.SafeHeight,
-		IndexedAt:       p.IndexedAt.UTC(),
+		SafeHeight:      p.SafeHeight, FinalizedHeight: p.FinalizedHeight, FinalityMode: p.FinalityMode, Confirmations: p.Confirmations,
+		IndexedAt: p.IndexedAt.UTC(),
 	}
 }
 
@@ -154,7 +159,7 @@ func NewSnapshot(generatedAt time.Time, provenance Provenance, metrics []Metric)
 			return Snapshot{}, fmt.Errorf("metric %d provenance does not match snapshot", i)
 		}
 	}
-	id := snapshotID(generatedAt, provenance)
+	id := snapshotID(generatedAt, provenance, metrics)
 	return Snapshot{
 		SchemaVersion: SnapshotSchemaVersion,
 		ID:            id,
@@ -167,7 +172,7 @@ func NewSnapshot(generatedAt time.Time, provenance Provenance, metrics []Metric)
 }
 
 func ValidateSnapshot(s Snapshot) error {
-	if s.SchemaVersion != SnapshotSchemaVersion {
+	if s.SchemaVersion != SnapshotSchemaVersion && s.SchemaVersion != legacySnapshotSchema {
 		return errors.New("unsupported analytics snapshot schema")
 	}
 	if s.Canonical || !s.Rebuildable {
@@ -176,7 +181,13 @@ func ValidateSnapshot(s Snapshot) error {
 	if s.ID == "" || s.GeneratedAt.IsZero() {
 		return errors.New("snapshot identity and generated time required")
 	}
-	if s.ID != snapshotID(s.GeneratedAt.UTC(), s.Provenance) {
+	expectedID := snapshotID(s.GeneratedAt.UTC(), s.Provenance, s.Metrics)
+	if s.SchemaVersion == legacySnapshotSchema {
+		p := s.Provenance
+		seed := fmt.Sprintf("%s|%d|%d|%s|%d|%d", legacySnapshotSchema, p.ChainID, p.IndexedHeight, p.IndexedHeadHash, p.SafeHeight, s.GeneratedAt.UTC().UnixNano())
+		expectedID = fmt.Sprintf("anl_%x", sha256.Sum256([]byte(seed)))
+	}
+	if s.ID != expectedID {
 		return errors.New("snapshot identity mismatch")
 	}
 	_, err := NewSnapshot(s.GeneratedAt, s.Provenance, s.Metrics)
@@ -229,7 +240,7 @@ func validateProvenance(p Provenance) error {
 	if p.ChainID == 0 || p.IndexedHeight == 0 || strings.TrimSpace(p.IndexedHeadHash) == "" || p.IndexedAt.IsZero() {
 		return errors.New("analytics provenance is incomplete")
 	}
-	if p.SafeHeight > p.IndexedHeight {
+	if p.FinalizedHeight > p.SafeHeight || p.SafeHeight > p.IndexedHeight {
 		return errors.New("safe height exceeds indexed height")
 	}
 	return nil
@@ -244,8 +255,13 @@ func validMetricClass(class architecture.MetricClass) bool {
 	return false
 }
 
-func snapshotID(generatedAt time.Time, p Provenance) string {
-	seed := fmt.Sprintf("%s|%d|%d|%s|%d|%d", SnapshotSchemaVersion, p.ChainID, p.IndexedHeight, p.IndexedHeadHash, p.SafeHeight, generatedAt.UTC().UnixNano())
-	sum := sha256.Sum256([]byte(seed))
+func snapshotID(generatedAt time.Time, p Provenance, metrics []Metric) string {
+	seed, _ := json.Marshal(struct {
+		Schema      string
+		GeneratedAt time.Time
+		Provenance  Provenance
+		Metrics     []Metric
+	}{SnapshotSchemaVersion, generatedAt, p, metrics})
+	sum := sha256.Sum256(seed)
 	return "anl_" + hex.EncodeToString(sum[:])
 }

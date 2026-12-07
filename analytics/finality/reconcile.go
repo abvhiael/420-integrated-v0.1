@@ -16,21 +16,21 @@ var (
 )
 
 type Freshness struct {
-	IndexedAt time.Time `json:"indexedAt"`
-	AgeSeconds int64 `json:"ageSeconds"`
-	Stale bool `json:"stale"`
+	IndexedAt  time.Time `json:"indexedAt"`
+	AgeSeconds int64     `json:"ageSeconds"`
+	Stale      bool      `json:"stale"`
 }
 
 type Action string
 
 const (
-	ActionAppend Action = "append"
+	ActionAppend  Action = "append"
 	ActionReplace Action = "replace_nonfinalized"
-	ActionNoop Action = "noop"
+	ActionNoop    Action = "noop"
 )
 
 func IsFinalized(s model.Snapshot) bool {
-	return s.Provenance.IndexedHeight > 0 && s.Provenance.SafeHeight >= s.Provenance.IndexedHeight
+	return s.Provenance.IndexedHeight > 0 && s.Provenance.FinalizedHeight >= s.Provenance.IndexedHeight
 }
 
 func AssessFreshness(indexedAt, now time.Time, staleAfter time.Duration) (Freshness, error) {
@@ -65,7 +65,10 @@ func Reconcile(existing []model.Snapshot, incoming model.Snapshot) ([]model.Snap
 			return sorted(out), ActionNoop, nil
 		}
 		if IsFinalized(out[i]) {
-			return nil, "", ErrFinalizedRewrite
+			if out[i].Provenance.IndexedHeadHash != incoming.Provenance.IndexedHeadHash {
+				return nil, "", ErrFinalizedRewrite
+			}
+			return sorted(out), ActionNoop, nil
 		}
 		if incoming.Provenance.SafeHeight < out[i].Provenance.SafeHeight {
 			return nil, "", ErrSafeRegression
@@ -86,22 +89,36 @@ func Reconcile(existing []model.Snapshot, incoming model.Snapshot) ([]model.Snap
 }
 
 func sameSlot(a, b model.Snapshot) bool {
+	if a.Provenance.FinalityMode != "" && b.Provenance.FinalityMode != "" {
+		return a.Provenance.IndexedHeight == b.Provenance.IndexedHeight
+	}
 	if !a.GeneratedAt.Equal(b.GeneratedAt) || len(a.Metrics) != len(b.Metrics) {
 		return false
 	}
 	idsA := make([]string, len(a.Metrics))
 	idsB := make([]string, len(b.Metrics))
-	for i := range a.Metrics { idsA[i] = a.Metrics[i].ID }
-	for i := range b.Metrics { idsB[i] = b.Metrics[i].ID }
-	sort.Strings(idsA); sort.Strings(idsB)
-	for i := range idsA { if idsA[i] != idsB[i] { return false } }
+	for i := range a.Metrics {
+		idsA[i] = a.Metrics[i].ID
+	}
+	for i := range b.Metrics {
+		idsB[i] = b.Metrics[i].ID
+	}
+	sort.Strings(idsA)
+	sort.Strings(idsB)
+	for i := range idsA {
+		if idsA[i] != idsB[i] {
+			return false
+		}
+	}
 	return true
 }
 
 func sorted(in []model.Snapshot) []model.Snapshot {
 	out := append([]model.Snapshot(nil), in...)
 	sort.Slice(out, func(i, j int) bool {
-		if out[i].GeneratedAt.Equal(out[j].GeneratedAt) { return out[i].ID < out[j].ID }
+		if out[i].GeneratedAt.Equal(out[j].GeneratedAt) {
+			return out[i].ID < out[j].ID
+		}
 		return out[i].GeneratedAt.Before(out[j].GeneratedAt)
 	})
 	return out

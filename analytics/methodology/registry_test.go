@@ -8,8 +8,8 @@ import (
 
 func TestRegistryIsDeterministicAndCompleteForGenesisMetrics(t *testing.T) {
 	entries := Entries()
-	if len(entries) != 18 {
-		t.Fatalf("expected 18 registered methodologies, got %d", len(entries))
+	if len(entries) != 20 {
+		t.Fatalf("expected 20 registered methodologies, got %d", len(entries))
 	}
 	for i, entry := range entries {
 		if entry.MetricID == "" || entry.Methodology.ID == "" || entry.Methodology.Version == "" || entry.Methodology.Description == "" {

@@ -1816,8 +1816,9 @@ contract ComputeVerifiedEntitlement420Test {
         bytes memory payerSig = _signature(PAYER_A_KEY,digest);
         vm.prank(ownerA);
         bytes32 requestId = requests.registerSignedRequest(signed,ownerSig,payerSig);
+        bytes32 graphHash = router.componentGraphHash();
         vm.prank(ownerA);
-        ai.bindComputeRequest(aiId,requestId,deployment,router.componentGraphHash());
+        ai.bindComputeRequest(aiId,requestId,deployment,graphHash);
         vm.prank(ownerA);
         id = jobs.createJob(requestId,requestId,manifest,AIIds420.WORKLOAD_TEXT,input,schema,deadline);
     }

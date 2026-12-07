@@ -35,6 +35,8 @@ export function validateRuntimeConfig(input){
     // BG-11: production requires explicit evidence-bound release authorization.
     backgammonProduction:bgProduction,
     backgammonRestricted:bgProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonRestricted===true&&input.socialApiUrl!=null,
+    dominoesProduction:false,
+    dominoesRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.dominoesRestricted===true&&input.socialApiUrl!=null,
     checkersProduction:false,
     checkersRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.checkersRestricted===true,
     chessRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.chessRestricted===true,

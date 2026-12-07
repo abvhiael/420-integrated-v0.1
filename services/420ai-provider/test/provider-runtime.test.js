@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
 import {
-  EncryptedPayloadStore420, MemoryBlobStore420, MemoryRuntimeStateStore420,
+  EncryptedPayloadStore420, MemoryBlobStore420, MemoryRuntimeStateStore420, FileRuntimeStateStore420,
   ProviderRuntime420, signObject420, verifySignedObject420, redact420
 } from "../src/index.js";
 
@@ -118,4 +122,74 @@ test("observability redacts payloads, tokens, secrets and byte buffers",()=>{
 
 test("health is non-authoritative and exposes bounded pending work only",async()=>{
   const f=fixture();const h=await f.runtime.health();assert.equal(h.authoritative,false);assert.equal(h.environment,"ready");assert.equal(h.pending,0);
+});
+
+async function diskPath(t) {
+  const dir = await mkdtemp(join(tmpdir(), "420ai-provider-"));
+  t.after(() => rm(dir, {recursive:true,force:true}));
+  return join(dir, "state.json");
+}
+
+test("concurrent file-store instances preserve every job across a cold process restart", async (t) => {
+  const path = await diskPath(t);
+  await Promise.all(Array.from({length:24}, (_,i) =>
+    new FileRuntimeStateStore420(path).put({jobId:"job:"+i,status:"executing"})));
+  const module = new URL("../src/state-store.js", import.meta.url).href;
+  const output = execFileSync(process.execPath, ["--input-type=module","-e",
+    `import {FileRuntimeStateStore420} from ${JSON.stringify(module)};
+     console.log(JSON.stringify(await new FileRuntimeStateStore420(process.argv[1]).list()));`,path],
+    {encoding:"utf8"});
+  const rows = JSON.parse(output);
+  assert.equal(rows.length,24);
+  assert.equal(new Set(rows.map((row)=>row.jobId)).size,24);
+});
+
+test("disk-backed pending receipt resumes once across concurrent runtimes", async (t) => {
+  const path = await diskPath(t);
+  const first = fixture({stateStore:new FileRuntimeStateStore420(path),
+    submitReceipt:async()=>{throw new Error("offline");}});
+  await seedPayload(first);
+  await assert.rejects(first.runtime.process("job:1","payload:1"),/offline/);
+  const store = new FileRuntimeStateStore420(path);
+  const saved = await store.get("job:1");
+  let calls = 0;
+  const submitReceipt = async (args, job) => {
+    calls++;
+    assert.equal(args.idempotencyKey,saved.receiptId);
+    assert.deepEqual(args.signedReceipt,saved.signedReceipt);
+    job.status = "RESULT_COMMITTED";
+    job.resultCommitment = saved.resultCommitment;
+    return {txHash:"0x1"};
+  };
+  const second = fixture({stateStore:store, submitReceipt});
+  const third = fixture({stateStore:new FileRuntimeStateStore420(path), submitReceipt});
+  assert.equal((await second.runtime.health()).pending,1);
+  assert.equal((await second.runtime.recover())[0].status,"pending_submit");
+  const [a,b] = await Promise.all([second.runtime.resumeSubmission("job:1"),third.runtime.process("job:1","missing")]);
+  assert.equal(a.status,"submitted");
+  assert.equal(b.receiptId,a.receiptId);
+  assert.equal(calls,1);
+  assert.equal(first.executions,1);
+  assert.equal(second.executions+third.executions,0);
+});
+
+test("restart reconciles an accepted receipt when the local submitted write was lost", async (t) => {
+  const path = await diskPath(t);
+  const store = new FileRuntimeStateStore420(path);
+  const put = store.put.bind(store);
+  store.put = (state) => {
+    if(state.status==="submitted") throw new Error("interrupted after canonical acceptance");
+    return put(state);
+  };
+  const first = fixture({stateStore:store});
+  await seedPayload(first);
+  await assert.rejects(first.runtime.process("job:1","payload:1"),/interrupted/);
+  assert.equal(first.submissions,1);
+  const fresh = new FileRuntimeStateStore420(path);
+  assert.equal((await fresh.get("job:1")).status,"pending_submit");
+  const second = fixture({stateStore:fresh,jobOverrides:first.canonicalJob});
+  assert.equal((await second.runtime.recover())[0].status,"submitted");
+  assert.equal((await second.runtime.resumeSubmission("job:1")).receiptId,(await fresh.get("job:1")).receiptId);
+  assert.equal(second.executions,0);
+  assert.equal(second.submissions,0);
 });

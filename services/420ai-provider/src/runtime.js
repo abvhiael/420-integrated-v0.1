@@ -13,6 +13,7 @@ export class ProviderRuntime420 {
     if(typeof executor.execute!=="function") throw new Error("executor.execute required");
     if(typeof commitmentVerifier!=="function") throw new Error("commitmentVerifier required");
     this.config={chainId:req(config.chainId,"config.chainId"),computeGraphHash:req(config.computeGraphHash,"config.computeGraphHash"),providerId:req(config.providerId,"config.providerId"),runtimeId:req(config.runtimeId,"config.runtimeId"),manifestTtlMs:config.manifestTtlMs??15*60_000,maxAttempts:config.maxAttempts??3,retryBaseMs:config.retryBaseMs??25,resourceIds:new Set(config.resourceIds??[])};
+    this.jobOperations=new Map();
     this.canonical=canonicalClient;this.privatePayloads=privatePayloads;this.stateStore=stateStore;this.executor=executor;this.signingKey=signingKey;this.commitmentVerifier=commitmentVerifier;this.now=now;this.sleep=sleep;this.observe=createObserver420(logger);
   }
   async _environment() {
@@ -71,7 +72,21 @@ export class ProviderRuntime420 {
     this.observe("info","receipt_submitted",{jobId,receiptId,resultCommitment});
     return next;
   }
-  async process(jobId,payloadId,{allowReexecute=false}={}) {
+  async _withJob(jobId, run) {
+    if (typeof this.stateStore.withJob === "function") return this.stateStore.withJob(jobId, run);
+    const previous = this.jobOperations.get(jobId) ?? Promise.resolve();
+    const current = previous.catch(() => {}).then(run);
+    this.jobOperations.set(jobId, current);
+    try {
+      return await current;
+    } finally {
+      if (this.jobOperations.get(jobId) === current) this.jobOperations.delete(jobId);
+    }
+  }
+  process(jobId,payloadId,{allowReexecute=false}={}) {
+    return this._withJob(jobId, () => this._process(jobId,payloadId,allowReexecute));
+  }
+  async _process(jobId,payloadId,allowReexecute) {
     const existing=await this.stateStore.get(jobId);
     if(existing?.status==="submitted") return existing;
     await this._environment();
@@ -106,30 +121,37 @@ export class ProviderRuntime420 {
   async retryExecution(jobId,payloadId) {
     return this.process(jobId,payloadId,{allowReexecute:true});
   }
-  async resumeSubmission(jobId) {
-    await this._environment();
-    const state=await this.stateStore.get(jobId);
-    if(state?.status==="submitted") return state;
-    if(state?.status!=="pending_submit") throw new Error("no pending receipt submission");
-    return this._submitPending(state);
+  resumeSubmission(jobId) {
+    return this._withJob(jobId, async () => {
+      await this._environment();
+      const state=await this.stateStore.get(jobId);
+      if(state?.status==="submitted") return state;
+      if(state?.status!=="pending_submit") throw new Error("no pending receipt submission");
+      return this._submitPending(state);
+    });
   }
   async recover() {
     await this._environment();
     const recovered=[];
-    for(const state of await this.stateStore.list()) {
-      if(state.status==="submitted"||state.status==="terminal") continue;
-      const job=await this.canonical.job(state.jobId);
-      if(state.resultCommitment&&SUCCESS_STATES.has(job?.status)&&job.resultCommitment===state.resultCommitment) {
-        const next={...state,status:"submitted",submission:{reconciled:true,restart:true},updatedAt:this.now()};await this.stateStore.put(next);recovered.push(next);continue;
-      }
-      if(TERMINAL_STATES.has(job?.status)) {
-        const next={...state,status:"terminal",terminalStatus:job.status,updatedAt:this.now()};await this.stateStore.put(next);recovered.push(next);continue;
-      }
-      if(state.status==="pending_submit") {
-        this._validatePersistedSubmission(state);
-        const next={...state,recovery:"submission_pending",updatedAt:this.now()};await this.stateStore.put(next);recovered.push(next);continue;
-      }
-      const next={...state,status:"recoverable",recovery:"explicit_reexecution_required",updatedAt:this.now()};await this.stateStore.put(next);recovered.push(next);
+    for(const {jobId} of await this.stateStore.list()) {
+      const next = await this._withJob(jobId, async () => {
+        const state=await this.stateStore.get(jobId);
+        if(!state || state.status==="submitted" || state.status==="terminal") return null;
+        const job=await this.canonical.job(jobId);
+        let update;
+        if(state.resultCommitment && SUCCESS_STATES.has(job?.status) && job.resultCommitment===state.resultCommitment) {
+          update={status:"submitted",submission:{reconciled:true,restart:true}};
+        } else if(TERMINAL_STATES.has(job?.status)) {
+          update={status:"terminal",terminalStatus:job.status};
+        } else if(state.status==="pending_submit") {
+          this._validatePersistedSubmission(state);
+          update={recovery:"submission_pending"};
+        } else {
+          update={status:"recoverable",recovery:"explicit_reexecution_required"};
+        }
+        return this.stateStore.put({...state,...update,updatedAt:this.now()});
+      });
+      if(next) recovered.push(next);
     }
     this.observe("info","recovery_complete",{recovered:recovered.length});
     return recovered;

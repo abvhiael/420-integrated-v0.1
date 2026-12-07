@@ -656,7 +656,7 @@ contract AIComputeAdapter420 is I420System {
         jobs.confirmCanonicalTermination(aiRequestId, next);
     }
 
-    function syncVerifiedEntitlement(bytes32 aiRequestId) external {
+    function syncVerifiedEntitlement(bytes32 aiRequestId) public {
         Binding storage b = _binding(aiRequestId);
         if (!b.accepted || b.resultCommitment == bytes32(0)) revert InvalidBinding();
 
@@ -694,14 +694,17 @@ contract AIComputeAdapter420 is I420System {
     /// @notice Bind an already-executed canonical CMP settlement. AI custody state is reconciled in AI-AUDIT-5.
     function observeSettlement(bytes32 aiRequestId) external {
         Binding storage b = _binding(aiRequestId);
-        if (b.entitlementRef == bytes32(0) || b.verificationRef == bytes32(0)) revert InvalidBinding();
+        if (b.computeJobId == bytes32(0)) revert InvalidBinding();
         IAIComputeJobRegistry420.Job memory j = computeJobs.job(b.computeJobId);
-        if (
-            j.status != IAIComputeJobRegistry420.Status.SETTLED || j.settlementRef == bytes32(0)
-                || !computeEntitlements.settled(b.computeJobId, b.verificationRef, j.settlementRef)
-        ) revert EvidenceMismatch();
+        if (j.status != IAIComputeJobRegistry420.Status.SETTLED || j.settlementRef == bytes32(0)
+            || j.verificationRef == bytes32(0)
+            || !computeEntitlements.settled(b.computeJobId, j.verificationRef, j.settlementRef))
+            revert EvidenceMismatch();
         if (b.settlementRef == j.settlementRef) return;
         _syncDisputeOutcome(aiRequestId, true);
+        (,,,,,,,,,,,,,,,, AIJobManager.Status status) = jobs.jobs(aiRequestId);
+        if (status == AIJobManager.Status.RESULT_COMMITTED) syncVerifiedEntitlement(aiRequestId);
+        if (b.entitlementRef == bytes32(0) || b.verificationRef != j.verificationRef) revert EvidenceMismatch();
         b.settlementRef = j.settlementRef;
         jobs.confirmCanonicalSettlement(aiRequestId);
         emit SettlementObserved(aiRequestId, b.computeJobId, j.settlementRef);

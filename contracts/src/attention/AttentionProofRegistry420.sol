@@ -104,8 +104,7 @@ contract AttentionProofRegistry420 is I420System {
         if (!campaigns.acceptsProof(campaignId, observedAt)) revert CampaignNotAcceptingProofs();
         Eligibility storage entry = eligibility[campaignId][account];
         if (!entry.enabled) revert Ineligible();
-        if (observedAt > block.timestamp || block.timestamp - observedAt > MAX_OBSERVATION_AGE ||
-            observedAt <= consentChangedAt || observedAt <= entry.enabledAt) revert InvalidObservationTime();
+        if (!_validObservationTime(observedAt, consentChangedAt, entry.enabledAt)) revert InvalidObservationTime();
         if (nullifierUsed[nullifier] || engagementProof[campaignId][engagementId] != bytes32(0) ||
             _evidenceUsed[campaignId][evidenceHash]) revert Replay();
         nullifierUsed[nullifier] = true;
@@ -122,6 +121,22 @@ contract AttentionProofRegistry420 is I420System {
         IAttentionRewardSettlement420 settlement = IAttentionRewardSettlement420(rewardRegistry);
         if (settlement.proofs() != address(this) || settlement.treasury() != address(treasury)) revert RewardRegistryNotBound();
         settlement.accrue(proofId);
+    }
+
+    /// @notice Preflight eligibility at an observation timestamp. Submission also binds the
+    ///         consent key and validates engagement identity, funding, caps and verifier authority.
+    function observationEligible(bytes32 campaignId, address account, uint64 observedAt) external view returns (bool) {
+        (bool optedIn,, uint256 changedAt) = consent.effectiveConsent(account, campaignId);
+        Eligibility storage entry = eligibility[campaignId][account];
+        return optedIn && entry.enabled && campaigns.acceptsProof(campaignId, observedAt)
+            && _validObservationTime(observedAt, changedAt, entry.enabledAt);
+    }
+
+    function _validObservationTime(uint64 observedAt, uint256 consentChangedAt, uint256 eligibleAt)
+        private view returns (bool)
+    {
+        return observedAt <= block.timestamp && block.timestamp - observedAt <= MAX_OBSERVATION_AGE
+            && observedAt > consentChangedAt && observedAt > eligibleAt;
     }
 
     function proof(bytes32 proofId) external view returns (ProofRecord memory) { return _proofs[proofId]; }

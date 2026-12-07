@@ -4,6 +4,7 @@ pragma solidity ^0.8.24;
 import "../system/CannaseurCampaignRegistry.sol";
 import "../system/AttentionTreasury.sol";
 import "./AttentionConsentRegistry420.sol";
+import "./AttentionProofRegistry420.sol";
 
 contract AttentionRouter420 {
     CannaseurCampaignRegistry public immutable campaigns;
@@ -24,6 +25,12 @@ contract AttentionRouter420 {
     }
 
     function eligibleForProof(bytes32 campaignId, address account, uint64 observedAt) external view returns (bool) {
-        return consent.isOptedIn(account, campaignId) && campaigns.acceptsProof(campaignId, observedAt);
+        address rewardRegistry = treasury.rewardRegistry();
+        if (rewardRegistry.code.length == 0) return false;
+        address proofRegistry = IAttentionRewardSettlement420(rewardRegistry).proofs();
+        if (proofRegistry.code.length == 0) return false;
+        AttentionProofRegistry420 registry = AttentionProofRegistry420(proofRegistry);
+        return address(registry.campaigns()) == address(campaigns) && address(registry.consent()) == address(consent)
+            && registry.observationEligible(campaignId, account, observedAt);
     }
 }

@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "./AttentionGenesis420.t.sol";
+import "../src/attention/AttentionRouter420.sol";
 
 contract AttentionAudit420Test is AttentionGenesis420Test {
     address constant DELEGATE = address(0xD1);
@@ -416,5 +417,18 @@ contract AttentionAudit420Test is AttentionGenesis420Test {
         _submitObservation(id, 2, bytes32(uint256(4)), bytes32(uint256(5)), bytes32(uint256(6)), key);
         assert(!proofs.nullifierUsed(bytes32(uint256(5))));
         assert(treasury.campaignFunds(id).reserved == 1 ether);
+    }
+
+    function testRouterUsesTheProofRegistryEligibilityRule() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 5 ether);
+        _optIn(USER);
+        AttentionRouter420 router = new AttentionRouter420(address(campaigns), address(treasury), address(consent));
+        assert(!router.eligibleForProof(id, USER, 1));
+        vm.warp(2);
+        assert(router.eligibleForProof(id, USER, 2));
+        assert(!router.eligibleForProof(id, USER, 3));
+        vm.prank(SPONSOR);
+        proofs.setEligibility(id, USER, keccak256("fixture-campaign-subject"), false);
+        assert(!router.eligibleForProof(id, USER, 2));
     }
 }

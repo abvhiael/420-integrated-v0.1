@@ -12,6 +12,7 @@ import "../src/system/AttentionTreasury.sol";
 
 interface VmAttention420 {
     function deal(address who, uint256 newBalance) external;
+    function warp(uint256 timestamp) external;
     function prank(address) external;
     function expectRevert(bytes4) external;
 }
@@ -87,6 +88,16 @@ contract AttentionGenesis420Test {
         );
         vm.prank(SPONSOR);
         treasury.fundCampaign{value: 10 ether}(id);
+        _admit(id);
+    }
+
+    function _admit(bytes32 id) internal {
+        vm.prank(SPONSOR);
+        proofs.setEligibility(id, USER, keccak256("fixture-campaign-subject"), true);
+    }
+
+    function _globalKey(bytes32 id, bytes32 policy) internal pure returns (bytes32) {
+        return keccak256(abi.encode(false, id, uint64(1), policy));
     }
 
     function testCampaignCannotActivateBeforeFunding() public {
@@ -112,7 +123,8 @@ contract AttentionGenesis420Test {
         campaigns.activate(id);
         vm.expectRevert(AttentionProofRegistry420.ConsentRequired.selector);
         vm.prank(VERIFIER);
-        proofs.commitProof(id, USER, 1, 1, keccak256("evidence"), keccak256("n1"));
+        vm.warp(2);
+        proofs.commitProof(id, USER, 2, 1, keccak256("evidence"), keccak256("n1"), keccak256("evidence"), _globalKey(id, keccak256("policy")));
     }
 
     function testProofNullifierCannotReplay() public {
@@ -123,10 +135,12 @@ contract AttentionGenesis420Test {
         consent.setGlobal(USER, true, keccak256("policy"));
         bytes32 n = keccak256("n1");
         vm.prank(VERIFIER);
-        proofs.commitProof(id, USER, 1, 1, keccak256("evidence"), n);
+        vm.warp(2);
+        proofs.commitProof(id, USER, 2, 1, keccak256("evidence"), n, keccak256("evidence"), _globalKey(id, keccak256("policy")));
         vm.expectRevert(AttentionProofRegistry420.Replay.selector);
         vm.prank(VERIFIER);
-        proofs.commitProof(id, USER, 1, 1, keccak256("evidence2"), n);
+        vm.warp(2);
+        proofs.commitProof(id, USER, 2, 1, keccak256("evidence2"), n, keccak256("evidence2"), _globalKey(id, keccak256("policy")));
     }
 
     function testOnlyBoundVerifierCanCommit() public {
@@ -137,7 +151,8 @@ contract AttentionGenesis420Test {
         consent.setGlobal(USER, true, keccak256("policy"));
         vm.expectRevert(AttentionProofRegistry420.UnauthorizedVerifier.selector);
         vm.prank(USER);
-        proofs.commitProof(id, USER, 1, 1, keccak256("evidence"), keccak256("n1"));
+        vm.warp(2);
+        proofs.commitProof(id, USER, 2, 1, keccak256("evidence"), keccak256("n1"), keccak256("evidence"), _globalKey(id, keccak256("policy")));
     }
 
     function testRewardAccruesOnceAndPaysCanonicalUser() public {
@@ -147,7 +162,8 @@ contract AttentionGenesis420Test {
         vm.prank(USER);
         consent.setGlobal(USER, true, keccak256("policy"));
         vm.prank(VERIFIER);
-        bytes32 proofId = proofs.commitProof(id, USER, 1, 2, keccak256("evidence"), keccak256("n1"));
+        vm.warp(2);
+        bytes32 proofId = proofs.commitProof(id, USER, 2, 2, keccak256("evidence"), keccak256("n1"), keccak256("evidence"), _globalKey(id, keccak256("policy")));
         bytes32 rewardId = rewards.accrue(proofId);
         uint256 beforeBalance = USER.balance;
         vm.prank(USER);

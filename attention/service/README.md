@@ -46,3 +46,11 @@ cd attention/service
 npm install
 npm run qualify
 ```
+
+## Cannaseur verifier eligibility and retries
+
+The sponsor verifies that a participant controls the designated payout account and deduplicates the participant against its private admission records before calling `setEligibility` on the proof registry. Use one opaque, high-entropy subject commitment per vetted subject per campaign. Keep the subject evidence and any cross-campaign identifier off-chain. Admission exposes the campaign and account on-chain, so only enroll participants who have agreed to that public association. The contract permanently binds a campaign subject to one account and that account to one subject, including after revocation. The sponsor must still vet subjects and reuse the same commitment for the same subject. The contract cannot establish that separately admitted subjects represent distinct people.
+
+The campaign-bound verifier reads eligibility and `effectiveConsent` before capturing an observation. A campaign consent revision overrides global consent. Submit the original observation time, current observation-bound consent key, stable engagement ID, evidence commitment, and nullifier. Use the same engagement ID and evidence commitment for all attempts to record the same original engagement. Never derive the engagement ID from the submit attempt or nullifier. Keep raw activity, private audience attributes, and source records out of calldata, public APIs and logs. Only submit observations strictly after both enabling timestamps, within the campaign window and within 15 minutes of chain time. Observations in the same timestamp as an admission or effective consent change are rejected because the contract cannot independently order the off-chain observation within that second.
+
+After an uncertain submission, check `engagementProof(campaignId, engagementId)` at a verified canonical checkpoint. A nonzero result refers to the funded proof. If no proof exists, retry the original observation unchanged only while the campaign is accepting proofs, eligibility and consent still match, and the observation remains within the age limit. Discard observations that expired during verifier downtime or predate a newer grant. A successful proof and its reward reservation are atomic. A failed transaction consumes neither the engagement nor the nullifier.

@@ -114,6 +114,33 @@ try{
     if(width>=1280)assert.ok(layout.height<=height+1&&layout.board.bottom<=height+1,JSON.stringify(layout));
     await p.screenshot({path:out+'/'+n+'-'+mode+'-'+i+'.png'});
    }
+   if(n===2&&mode==='human'){
+    // Browser close/reopen and authentication loss use the actual HTTP session.
+    const original=await read(host,id),hostContext=host.context();
+    await host.close();const reopened=await hostContext.newPage();await reopened.goto(url);await ready(reopened);
+    assert.equal((await read(reopened,id)).viewerSeat,original.viewerSeat);
+    await reopened.goto(base+'/account/games');await reopened.locator('[data-dm-my-games] a[href="/games/dominoes/play?session='+id+'"]').waitFor();
+    await reopened.locator('[data-dm-my-games] a[href="/games/dominoes/play?session='+id+'"]').click();await ready(reopened);
+    await hostContext.clearCookies();await poll(async()=>await reopened.locator('.dm-game').count()===0);
+    await hostContext.addCookies([{name,value:cookies[4],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+    assert.equal((await request(reopened,'/classic-sessions/'+id)).status(),404);
+    await reopened.waitForTimeout(2000);assert.equal(await reopened.locator('.dm-game').count(),0);
+    await hostContext.addCookies([{name,value:cookies[0],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);await ready(reopened);
+    const now=await read(reopened,id),requestId=crypto.randomUUID();
+    // Simulate response loss after a real committed command, retaining the exact browser recovery record.
+    const me=await (await request(reopened,'/me')).json();
+    const identity=await reopened.evaluate(async data=>(await import('/core/account-identity.js')).normalizeAccountIdentity(data),me);
+    assert.ok(identity?.subject);
+    const body={requestId,expectedSequence:now.sequence+1,action:'resign'};
+    await reopened.evaluate(({actor,id,seat,body})=>localStorage.setItem('dm.pending.v1:'+actor+':'+id,JSON.stringify({actor,id,seat,body})),{actor:identity.subject,id,seat:now.viewerSeat,body});
+    await reopened.close();const commandPage=await hostContext.newPage();
+    assert.equal((await request(commandPage,'/classic-sessions/'+id+'/action',body)).status(),200);
+    await commandPage.goto(url);await commandPage.getByRole('button',{name:'Request rematch'}).waitFor();
+    await poll(async()=>await commandPage.evaluate(({actor,id})=>localStorage.getItem('dm.pending.v1:'+actor+':'+id)===null,{actor:identity.subject,id}));
+    assert.equal((await read(commandPage,id)).sequence,body.expectedSequence);
+    await commandPage.getByRole('button',{name:'Request rematch'}).click();await commandPage.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);
+    console.log('DM7 PASS reopen auth-loss account-switch reauth durable-retry history rematch');
+   }
    console.log('DM62 PASS seats='+n+' mode='+mode+' viewport='+width+'x'+height);
   }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
  }

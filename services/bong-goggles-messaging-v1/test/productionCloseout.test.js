@@ -2,38 +2,40 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CLOSEOUT_DRILLS,
-  redactTelemetry,
   buildMessagingMetric,
   qualifyDrill,
   buildLoadQualification,
   evaluateCloseoutReadiness
 } from '../src/productionCloseout.js';
 
-test('telemetry redacts nested messaging secrets', () => {
-  const out = redactTelemetry({
-    body: 'secret',
-    nested: { token: 'abc', safe: 'ok' },
-    list: [{ privateKey: 'key', count: 2 }]
+test('metrics keep only allowlisted fields and values', () => {
+  const marker = 'synthetic private message';
+  const metric = buildMessagingMetric({
+    operation: 'send', outcome: 'failure', reason: 'transport-unavailable', latencyMs: 42, retries: 1,
+    labels: { conversationClass: 'direct', sessionSecret: marker, nested: { body: marker } },
+    body: marker
   });
-  assert.equal(out.body, '[REDACTED]');
-  assert.equal(out.nested.token, '[REDACTED]');
-  assert.equal(out.nested.safe, 'ok');
-  assert.equal(out.list[0].privateKey, '[REDACTED]');
-  assert.equal(out.list[0].count, 2);
+  assert.deepEqual(metric, {
+    subsystem: 'bong-goggles-messaging', operation: 'send', outcome: 'failure',
+    reason: 'transport-unavailable', latencyMs: 42, retries: 1, labels: { conversationClass: 'direct' }
+  });
+  const input = { operation: 'send', outcome: 'failure', latencyMs: 42 };
+  assert.throws(() => buildMessagingMetric({ ...input, reason: marker }), /^Error: invalid metric reason code$/);
+  assert.throws(() => buildMessagingMetric({ ...input, operation: marker }), /^Error: invalid metric operation$/);
+  assert.throws(() => buildMessagingMetric({ ...input, outcome: marker }), /^Error: invalid metric outcome$/);
+  assert.deepEqual(buildMessagingMetric({ ...input, labels: { conversationClass: marker } }).labels, {});
 });
 
-test('metric builder keeps operational fields and redacts label secrets', () => {
-  const metric = buildMessagingMetric({
-    operation: 'send',
-    outcome: 'success',
-    latencyMs: 42,
-    retries: 1,
-    labels: { conversationClass: 'direct', sessionSecret: 'nope' }
-  });
-  assert.equal(metric.subsystem, 'bong-goggles-messaging');
-  assert.equal(metric.latencyMs, 42);
-  assert.equal(metric.retries, 1);
-  assert.equal(metric.labels.sessionSecret, '[REDACTED]');
+test('duplicate drill records cannot override failures or count as qualified', () => {
+  const drills = CLOSEOUT_DRILLS.map((name) => ({ name, passed: true }));
+  for (const passed of [false, true]) {
+    const result = evaluateCloseoutReadiness({
+      drills: [{ name: drills[0].name, passed }, ...drills],
+      load: { passed: true }, telemetryRedactionVerified: true, runbookPresent: true
+    });
+    assert.equal(result.ready, false);
+    assert.deepEqual(result.failedDrills, [drills[0].name]);
+  }
 });
 
 test('all required failure drills can be qualified deterministically', () => {

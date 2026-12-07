@@ -75,6 +75,7 @@ runtimeConfig.features.backgammonRestricted=bgOn;
 const dmMode=process.env.BG_DOMINOES_ACTIVATION??'disabled';
 if(!['disabled','restricted-acceptance'].includes(dmMode))throw Error('Dominoes production is not authorized');
 const dmOn=dmMode==='restricted-acceptance';
+if(dmOn)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(dmOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Dominoes restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.dominoesRestricted=dmOn;
 runtimeConfig.features.dominoesProduction=false;

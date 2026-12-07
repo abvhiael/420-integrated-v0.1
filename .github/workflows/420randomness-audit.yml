@@ -111,7 +111,9 @@ jobs:
         run: forge fmt --check src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol test/Randomness420.t.sol test/RandomnessAudit420.t.sol test/RandomnessDeploymentBinding420.t.sol test/RandomnessDraw420.t.sol
       - name: Build canonical Randomness graph
         working-directory: contracts
-        run: forge build --out "$AUDIT_OUTPUT/evm" src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+        run: |
+          forge build src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+          cp -a out "$AUDIT_OUTPUT/evm"
       - name: Check Randomness EVM deployment size limits
         run: python3 scripts/qualify-randomness-artifacts.py "$AUDIT_OUTPUT/evm" > "$AUDIT_OUTPUT/deployment-sizes.json"
       - name: Targeted static security analysis

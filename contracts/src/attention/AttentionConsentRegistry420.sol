@@ -15,6 +15,8 @@ contract AttentionConsentRegistry420 is I420System {
     AttentionAuthorization420 public immutable authorization;
     mapping(address => Consent) private _global;
     mapping(address => mapping(bytes32 => Consent)) private _campaign;
+    mapping(address => uint256) private _globalChangedAt;
+    mapping(address => mapping(bytes32 => uint256)) private _campaignChangedAt;
 
     error Unauthorized();
     error InvalidInput();
@@ -37,6 +39,7 @@ contract AttentionConsentRegistry420 is I420System {
         c.enabled = enabled;
         c.revision += 1;
         c.policyHash = policyHash;
+        _globalChangedAt[account] = block.timestamp;
         emit GlobalConsentSet(account, enabled, c.revision, policyHash);
     }
 
@@ -47,11 +50,29 @@ contract AttentionConsentRegistry420 is I420System {
         c.enabled = enabled;
         c.revision += 1;
         c.policyHash = policyHash;
+        _campaignChangedAt[account][campaignId] = block.timestamp;
         emit CampaignConsentSet(account, campaignId, enabled, c.revision, policyHash);
     }
 
     function globalConsent(address account) external view returns (Consent memory) { return _global[account]; }
     function campaignConsent(address account, bytes32 campaignId) external view returns (Consent memory) { return _campaign[account][campaignId]; }
+
+    /// @notice Binds an observation to the effective opt-in scope, policy and revision.
+    function effectiveConsent(
+        address account,
+        bytes32 campaignId
+    ) external view returns (bool enabled, bytes32 consentKey, uint256 changedAt) {
+        Consent storage specific = _campaign[account][campaignId];
+        if (specific.revision != 0) {
+            return (
+                specific.enabled,
+                keccak256(abi.encode(true, campaignId, specific.revision, specific.policyHash)),
+                _campaignChangedAt[account][campaignId]
+            );
+        }
+        Consent storage global = _global[account];
+        return (global.enabled, keccak256(abi.encode(false, campaignId, global.revision, global.policyHash)), _globalChangedAt[account]);
+    }
 
     function isOptedIn(address account, bytes32 campaignId) external view returns (bool) {
         Consent storage specific = _campaign[account][campaignId];

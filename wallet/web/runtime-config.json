@@ -53,6 +53,7 @@
   "treasury": null,
   "token": null,
   "arbitration": null,
+  "cannaseurCreative": { "enabled": false },
   "identitySession": {
     "app": "420wallet",
     "enabled": false,

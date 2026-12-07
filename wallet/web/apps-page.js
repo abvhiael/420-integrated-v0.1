@@ -3,6 +3,7 @@ import { APP_RELEASE_STAGE_LABELS } from './core/genesis-app-catalog.js';
 import { walletTokenDiscovery420 } from './core/token-discovery.js';
 import { mountTokenCatalogue420 } from './token-catalogue-ui.js';
 import { loadWalletHelpBundle, resolveWalletHelp } from './core/docs-help.js';
+import { creativeRelease } from './core/cannaseur-creative.js';
 import { resolveServices } from './core/services.js';
 import { filterEcosystemWebsites, isApprovedEcosystemWebsite } from './core/ecosystem-websites.js';
 
@@ -123,6 +124,7 @@ function ensurePage(section) {
   }
   gateway.append(quick);
 
+
   const featuredHeading = el('div', 'section-heading compact-heading');
   featuredHeading.append(el('div', null), el('span', 'section-kicker', 'Featured verified services'));
   featuredHeading.firstChild.append(el('p', 'eyebrow', 'Featured'), el('h3', null, 'Quick launch'));
@@ -154,13 +156,15 @@ export async function loadVerifiedApps(fetchImpl = globalThis.fetch) {
   const runtimeResponse = await fetchImpl('./runtime-config.json', { cache: 'no-store' });
   if (!runtimeResponse.ok) throw new Error(`runtime config ${runtimeResponse.status}`);
   const config = await runtimeResponse.json();
+  let creativeAvailable=false;
+  try { creativeAvailable=creativeRelease(config)!==null; } catch { /* Invalid optional pins stay disabled. */ }
   if (!config.manifest?.url) {
-    return { apps: buildAppCatalog(APP_SERVICES.map((app) => ({ ...app, available: false, url: null }))), trust: 'Awaiting manifest' };
+    return { apps: buildAppCatalog(APP_SERVICES.map((app) => ({ ...app, available: false, url: null }))), trust: 'Awaiting manifest', creativeAvailable };
   }
   const manifestResponse = await fetchImpl(config.manifest.url, { cache: 'no-store' });
   if (!manifestResponse.ok) throw new Error(`ecosystem manifest ${manifestResponse.status}`);
   const resolved = resolveServices(await manifestResponse.json(), APP_SERVICES);
-  return { apps: buildAppCatalog(resolved), trust: 'Verified manifest' };
+  return { apps: buildAppCatalog(resolved), trust: 'Verified manifest', creativeAvailable };
 }
 
 export function renderApps(section, apps, { query = '', category = 'all', trust = 'Verified manifest', helpBundle, tokenDiscovery } = {}) {
@@ -196,14 +200,19 @@ export async function initAppsPage() {
   const unsubscribe=walletTokenDiscovery420.subscribe(snapshot=>{tokenDiscovery=snapshot;refresh();});
   const helpBundlePromise = loadWalletHelpBundle().catch(() => null);
   let apps;
-  let trust;
+  let trust, creativeAvailable;
   try {
-    ({ apps, trust } = await loadVerifiedApps());
+    ({ apps, trust, creativeAvailable } = await loadVerifiedApps());
   } catch (error) {
     apps = buildAppCatalog(APP_SERVICES.map((app) => ({ ...app, available: false, url: null })));
     trust = `Discovery blocked: ${error.message}`;
   }
 
+  if (creativeAvailable === true) {
+    const creative = el('a', 'ghost-button', 'View Cannaseur creative');
+    creative.href = './cannaseur.html';
+    section.querySelector('.wallet-ecosystem-gateway').append(creative);
+  }
   const helpBundle = await helpBundlePromise;
   let category = 'all';
   const search = section.querySelector('#apps-search');

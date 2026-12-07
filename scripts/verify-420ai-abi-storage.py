@@ -24,7 +24,7 @@ def compile_at(ref, directory):
     subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(directory), ref], check=True)
     try:
         source_blob = git("rev-parse", f"{ref}:{SOURCE}")
-        if source_blob != EXPECTED[ref]:
+        if ref in EXPECTED and source_blob != EXPECTED[ref]:
             raise RuntimeError(f"Unexpected source fingerprint at {ref}")
         env = dict(os.environ, FOUNDRY_PROFILE="default")
         subprocess.run(["forge", "build", "src/ai/AIJobManager.sol", "--extra-output", "storageLayout"],
@@ -80,7 +80,7 @@ def normalized_slot(types, slot):
     return {"label": slot["label"], "slot": int(slot["slot"]),
             "offset": int(slot["offset"]), "type": normalized_type(types, slot["type"])}
 
-def compare(pre, post):
+def compare(pre, post, expected_storage, expected_abi):
     old, new = abi_map(pre["abi"]), abi_map(post["abi"])
     missing = sorted(old.keys() - new.keys())
     changed = sorted(k for k in old.keys() & new.keys() if old[k] != new[k])
@@ -105,13 +105,8 @@ def compare(pre, post):
         "existingABIEntriesUnchanged": not missing and not changed,
         "existingSelectorsUnchanged": not selectors_changed,
         "existingStorageAndNestedMembersUnchanged": new_slots[:len(old_slots)] == old_slots,
-        "disputeStorageAppended": append_safe and [s["label"] for s in append] ==
-            ["disputeSequence", "_disputeContexts", "disputeReferenceUsed"],
-        "newDisputeInterfacesInventoried": all(k in added for k in (
-            "function:disputeSequence(bytes32)", "function:getDisputeContext(bytes32,uint64)",
-            "function:disputeReferenceUsed(bytes32)", "error:InvalidDisputeEvidence()",
-            "event:DisputeContextRecorded(bytes32,uint64,bytes32,uint8,bytes32,bytes32,bytes32)",
-            "event:DisputeContextResolved(bytes32,uint64,bytes32,uint8,uint8)")),
+        "requiredStorageAppended": append_safe and [s["label"] for s in append] == expected_storage,
+        "requiredInterfacesInventoried": all(k in added for k in expected_abi),
     }
     return {"checks": checks, "passed": all(checks.values()), "missingABI": missing,
             "changedABI": changed, "changedSelectors": selectors_changed,
@@ -122,20 +117,32 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    # Ensure the current checkout still implements the exact compared source.
-    if git("hash-object", SOURCE) != EXPECTED[POST]:
-        raise RuntimeError("Current AIJobManager differs from pinned post-remediation source")
+    candidate_ref = git("rev-parse", "HEAD")
+    if git("hash-object", SOURCE) != git("rev-parse", f"{candidate_ref}:{SOURCE}"):
+        raise RuntimeError("AIJobManager working copy differs from the candidate")
     with tempfile.TemporaryDirectory(prefix="ai-abi-") as tmp:
         pre = compile_at(PRE, Path(tmp) / "pre")
         post = compile_at(POST, Path(tmp) / "post")
-    comparison = compare(pre, post)
+        candidate = compile_at(candidate_ref, Path(tmp) / "candidate")
+    comparison = compare(
+        pre, post, ["disputeSequence", "_disputeContexts", "disputeReferenceUsed"],
+        ["function:disputeSequence(bytes32)", "function:getDisputeContext(bytes32,uint64)",
+         "function:disputeReferenceUsed(bytes32)", "error:InvalidDisputeEvidence()",
+         "event:DisputeContextRecorded(bytes32,uint64,bytes32,uint8,bytes32,bytes32,bytes32)",
+         "event:DisputeContextResolved(bytes32,uint64,bytes32,uint8,uint8)"],
+    )
+    reconciliation = compare(
+        post, candidate, ["canonicalRequestBound"],
+        ["function:canonicalRequestBound(bytes32)", "function:confirmCanonicalTermination(bytes32,uint8)"],
+    )
     result = {"schema": "420ai-abi-storage-compatibility-v1",
               "qualificationHead": git("rev-parse", "HEAD"), "pre": pre, "post": post,
-              "comparison": comparison}
+              "comparison": comparison, "candidate": candidate, "reconciliation": reconciliation}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(comparison["checks"], indent=2))
-    if not comparison["passed"]:
+    print(json.dumps(reconciliation["checks"], indent=2))
+    if not comparison["passed"] or not reconciliation["passed"]:
         raise SystemExit("ABI/storage compatibility failed")
 
 if __name__ == "__main__":

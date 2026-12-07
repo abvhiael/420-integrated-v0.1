@@ -12,7 +12,7 @@ const hash = async bytes => '0x' + hex(new Uint8Array(await crypto.subtle.digest
 
 export async function createMessagingDevice() {
   const keys = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
-  return { privateKey: keys.privateKey, publicKey: new Uint8Array(await crypto.subtle.exportKey('raw', keys.publicKey)) };
+  return { agreementKey: keys.privateKey, publicKey: new Uint8Array(await crypto.subtle.exportKey('raw', keys.publicKey)) };
 }
 
 function binding(context, sender, recipient, sequence) {
@@ -25,7 +25,7 @@ function binding(context, sender, recipient, sequence) {
 
 async function messageKey(device, peerKey, aad) {
   const publicKey = await crypto.subtle.importKey('raw', peerKey, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
-  const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: publicKey }, device.privateKey, 256);
+  const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: publicKey }, device.agreementKey, 256);
   try {
     const material = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
     return await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: aad,
@@ -48,7 +48,7 @@ export class PrivateMessagingClient {
   }
 
   async context(conversationId) {
-    if (!this.device?.privateKey) throw new Error('messaging device unavailable');
+    if (!this.device?.agreementKey) throw new Error('messaging device unavailable');
     const state = await this.readContext(conversationId, this.account);
     if (!state || !state.active || state.blocked || state.conversationId !== conversationId
         || normalizeChainId(state.chainId) !== this.chainId || !addressPattern.test(state.peer)) {

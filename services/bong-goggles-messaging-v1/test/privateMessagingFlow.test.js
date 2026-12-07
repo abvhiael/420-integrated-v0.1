@@ -18,7 +18,7 @@ const privateName = 'private-attachment.txt';
 test('two local devices encrypt, commit through Wallet, retrieve and acknowledge privately', async t => {
   const logCalls = ["log", "info", "warn", "error"].map(method => t.mock.method(console, method, () => {}));
   const keys = new Map([[alice, await createMessagingDevice()], [bob, await createMessagingDevice()]]);
-  assert.equal(keys.get(alice).privateKey.extractable, false);
+  assert.equal(keys.get(alice).agreementKey.extractable, false);
   const blobs = new Map(), transactions = [], publicApi = [];
   const sessions = new Map([['alice-session', alice], ['bob-session', bob], ['outsider-session', outsider]]);
   let blocked = false, epoch = id('3'), sequence = 1, envelope, attempts = 0, rejectWallet = false;

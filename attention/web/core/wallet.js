@@ -41,7 +41,7 @@ export function executionGate({config,wallet,review,intent}={}) {
   return {ok:true,reason:null};
 }
 
-export async function submitReviewedAttentionTransaction({wallet,config,review,intent,onState=()=>{}}={}) {
+export async function submitReviewedAttentionTransaction({wallet,config,review,intent,trackNonce=false,onState=()=>{}}={}) {
   const assertReview=()=>{
     const gate=executionGate({config,wallet,review,intent});
     if(!gate.ok)throw new Error(gate.reason);
@@ -63,25 +63,54 @@ export async function submitReviewedAttentionTransaction({wallet,config,review,i
   onState({state:'SIMULATED',gas});
   await assertProvider();
   assertReview();
-  const txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[{...tx,chainId:intent.chainId,gas}]});
+  const request={...tx,chainId:intent.chainId,gas};
+  if(trackNonce){
+    const nonce=await wallet.provider.request({method:'eth_getTransactionCount',params:[intent.account,'pending']});
+    if(typeof nonce!=='string'||!/^0x[0-9a-f]+$/i.test(nonce))throw new Error('Wallet nonce unavailable');
+    await assertProvider();
+    assertReview();
+    request.nonce=nonce;
+    onState({state:'SUBMITTING',nonce});
+  }
+  const txHash=await wallet.provider.request({method:'eth_sendTransaction',params:[request]});
   if(!HASH.test(txHash))throw new Error('wallet returned invalid transaction hash');
   onState({state:'SUBMITTED',txHash});
   return txHash;
 }
-export async function waitForAttentionTransaction(provider,txHash,{minConfirmations=1,pollIntervalMs=1500,timeoutMs=120000,onState=()=>{}}={}){
+export async function waitForAttentionTransaction(provider,txHash,{minConfirmations=1,pollIntervalMs=1500,timeoutMs=120000,chainId,isCurrent=()=>true,onState=()=>{}}={}){
   if(!HASH.test(txHash))throw new Error('invalid transaction hash');
-  const started=Date.now();
-  while(Date.now()-started<=timeoutMs){
-    const receipt=await provider.request({method:'eth_getTransactionReceipt',params:[txHash]});
+  const deadline=Date.now()+timeoutMs;
+  const timedOut=()=>Object.assign(new Error('transaction confirmation timed out'),{code:'TX_TIMEOUT'});
+  const read=async(method,params=[])=>{
+    let timer;
+    try{
+      return await Promise.race([provider.request({method,params}),
+        new Promise((_,reject)=>{timer=setTimeout(()=>reject(timedOut()),Math.max(0,deadline-Date.now()));})]);
+    }finally{clearTimeout(timer);}
+  };
+  const session=async()=>{
+    if(!isCurrent()||(chainId&&String(await read('eth_chainId')).toLowerCase()!==chainId.toLowerCase())||!isCurrent()){
+      throw new Error('WALLET_AUTHORITY_CHANGED');
+    }
+  };
+  while(Date.now()<=deadline){
+    await session();
+    const receipt=await read('eth_getTransactionReceipt',[txHash]);
     if(receipt){
-      if(BigInt(receipt.status)===0n){const s={state:'REVERTED',txHash,receipt};onState(s);return s;}
-      const block=await provider.request({method:'eth_getBlockByNumber',params:[receipt.blockNumber,false]});
-      if(!block||String(block.hash).toLowerCase()!==String(receipt.blockHash).toLowerCase()){const s={state:'REORGED',txHash,receipt};onState(s);return s;}
-      const latest=BigInt(await provider.request({method:'eth_blockNumber'})),included=BigInt(receipt.blockNumber);
+      if(String(receipt.transactionHash).toLowerCase()!==txHash.toLowerCase()||
+        !HASH.test(receipt.blockHash)||!/^0x[0-9a-f]+$/i.test(receipt.blockNumber)||
+        !['0x0','0x1'].includes(receipt.status))throw new Error('RECEIPT_IDENTITY_MISMATCH');
+      const block=await read('eth_getBlockByNumber',[receipt.blockNumber,false]);
+      await session();
+      if(!block||String(block.hash).toLowerCase()!==receipt.blockHash.toLowerCase()){
+        const result={state:'REORGED',txHash,receipt};onState(result);return result;
+      }
+      const latest=BigInt(await read('eth_blockNumber')),included=BigInt(receipt.blockNumber);
+      await session();
       const confirmations=latest>=included?Number(latest-included+1n):0;
-      const state=confirmations>=minConfirmations?'CONFIRMED':'INCLUDED';const s={state,txHash,receipt,confirmations};onState(s);if(state==='CONFIRMED')return s;
+      const state=confirmations>=minConfirmations?(receipt.status==='0x0'?'REVERTED':'CONFIRMED'):'INCLUDED';const s={state,txHash,receipt,confirmations};onState(s);if(state!=='INCLUDED')return s;
     }else{onState({state:'PENDING',txHash});}
-    await sleep(pollIntervalMs);
+    await sleep(Math.min(pollIntervalMs,Math.max(0,deadline-Date.now())));
   }
-  throw Object.assign(new Error('transaction confirmation timed out'),{code:'TX_TIMEOUT'});
+  throw timedOut();
 }

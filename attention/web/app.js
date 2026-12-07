@@ -3,6 +3,8 @@ import {AttentionService420,normalizeCampaign} from './core/service.js';
 import {createAttentionIntent} from './core/intent.js';
 import {AttentionWallet420,executionGate,submitReviewedAttentionTransaction,waitForAttentionTransaction} from './core/wallet.js';
 
+import {isSponsorReceiptAction,reconcileSponsorReceipt,sponsorReceiptJournal,sponsorReceiptKey,submitTrackedSponsor} from './core/sponsor-receipt.js';
+
 const state={config:null,service:null,wallet:null,campaigns:[],campaignCursor:null,campaignLoading:false,selected:null,accountProjection:null,reward:null,review:null};
 const $=s=>document.querySelector(s);
 const setText=(s,v)=>{const n=$(s);if(n)n.textContent=String(v??'');};
@@ -21,8 +23,72 @@ function refreshActionLocks(){
   const refund=$('#review-refund');
   refund.dataset.locked=String(!canRefund());
   refund.disabled=refund.dataset.locked==='true';
+  const pending=sponsorTracking(state.wallet);
+  const blocked=!pending||!!pending.record;
+  for(const selector of ['#create-campaign-form button','#review-fund']){
+    const button=$(selector);
+    if(blocked)button.disabled=true;
+  }
+  $('#recheck-sponsor').hidden=!pending?.record;
+  $('#recovery-hash-label').hidden=!pending?.record;
   $('#submit-review').disabled=!state.review;
   $('#connect-wallet').disabled=!feature('walletConnection');
+}
+function sponsorTracking(wallet){
+  if(!wallet?.account||!wallet.chainId||!globalThis.navigator?.locks)return null;
+  try{
+    const key=sponsorReceiptKey(wallet.chainId,wallet.account);
+    const journal=sponsorReceiptJournal(globalThis.localStorage,key);
+    return {key,journal,record:journal.read()};
+  }catch{return null;}
+}
+function trackState({state:phase,txHash,campaignId,confirmations}){
+  const labels={
+    SUBMITTING:'Awaiting Wallet approval…', SUBMITTED:'Submitted. Waiting for a receipt.',
+    PENDING:'Waiting for chain confirmation.', INCLUDED:'Included. Waiting for confirmations.',
+    CONFIRMED:'Confirmed on-chain.', INDEXER_PENDING:'Confirmed on-chain. Waiting for Indexer accounting.',
+    INDEXED:'Confirmed and reconciled with Indexer.',
+    REORGED:'Receipt was orphaned. Recheck the same transaction.',
+    REVERTED:'Transaction reverted. You may review a new submission.',
+    CANCELLED:'Wallet cancellation confirmed. You may review a new submission.'
+  };
+  $('#transaction-tracking').hidden=false;
+  if(txHash)setText('#tx-hash',txHash);
+  if(campaignId)setText('#tx-campaign',campaignId);
+  setText('#tx-state',(labels[phase]??phase)+(confirmations!=null?' · '+confirmations+' confirmations':''));
+}
+async function reconcileTracked(wallet,journal,manualHash){
+  const record=journal.read();
+  if(!record)throw new Error('No pending sponsor transaction.');
+  const isCurrent=()=>state.wallet===wallet&&wallet.account===record.intent.account&&wallet.chainId===record.intent.chainId;
+  const result=await reconcileSponsorReceipt({
+    provider:wallet.provider,record:{...record,txHash:manualHash||record.txHash},
+    treasury:state.config.registry.attentionTreasuryAddress,
+    isCurrent,loadCampaign:id=>state.service.campaign(id),...state.config.transactions,onState:trackState
+  });
+  if(!isCurrent())throw new Error('WALLET_AUTHORITY_CHANGED');
+  if(result.state==='INDEXER_PENDING'&&record.txHash!==result.txHash)journal.save({...record,txHash:result.txHash});
+  if(result.state==='INDEXED'){
+    renderCampaign(normalizeCampaign(result.page.campaign,result.page.source));
+    if(record.intent.kind==='create-campaign')$('#create-campaign-form').reset();
+    if(record.intent.kind==='fund-campaign')$('#funding-amount').value='';
+    journal.clear();
+  }
+  if(['REVERTED','CANCELLED'].includes(result.state))journal.clear();
+  $('#recovery-hash').value='';
+  trackState(result);
+}
+function resumeTracking(){
+  const wallet=state.wallet,tracking=sponsorTracking(wallet);
+  if(!tracking?.record)return;
+  const hash=$('#recovery-hash').value.trim();
+  if((hash||!tracking.record.txHash)&&!/^0x[0-9a-f]{64}$/i.test(hash)){
+    return status('Enter the transaction hash shown by your Wallet.',true);
+  }
+  busy(true);
+  navigator.locks.request(tracking.key,()=>reconcileTracked(wallet,tracking.journal,hash))
+    .catch(error=>status((error.message||String(error))+'. The pending submission remains available to recheck.',true))
+    .finally(()=>busy(false));
 }
 function canRefund(){
   const campaign=state.selected;
@@ -107,7 +173,15 @@ async function connect(){
     state.wallet=wallet;
     refreshWallet();
     await loadAccount();
-    if(state.wallet===wallet)status('Wallet connected. Review every prepared transaction before signing.');
+    if(state.wallet===wallet){
+      const pending=sponsorTracking(wallet)?.record;
+      if(pending){
+        setText('#tx-hash',pending.txHash??'Unknown');
+        setText('#tx-campaign','—');
+        trackState({state:'Sponsor submission unresolved. Recheck it before sending again.'});
+      }
+      status('Wallet connected. Review every prepared transaction before signing.');
+    }
   }catch(e){state.wallet=null;refreshWallet();status(e.message||String(e),true);}finally{busy(false);}
 }
 function showReview(review,intent,wallet){
@@ -129,6 +203,10 @@ function showReview(review,intent,wallet){
 async function prepare(kind,payload){
   const wallet=state.wallet;
   if(!state.service||!wallet?.account)return status('Connect Wallet and resolve canonical runtime first.',true);
+  if(isSponsorReceiptAction(kind)){
+    const tracking=sponsorTracking(wallet);
+    if(!tracking||tracking.record)return status('Sponsor tracking unavailable or a transaction is pending. Recheck it before sending again.',true);
+  }
   busy(true);
   clearReview();
   try{
@@ -147,11 +225,31 @@ async function submitReview(){
   clearReview();
   busy(true);
   try{
-    const txHash=await submitReviewedAttentionTransaction({wallet,config:state.config,review,intent,onState:s=>setText('#tx-state',s.state)});setText('#tx-hash',txHash);
-    const final=await waitForAttentionTransaction(wallet.provider,txHash,{...state.config.transactions,onState:s=>setText('#tx-state',s.state+(s.confirmations!=null?' · '+s.confirmations+' confirmations':''))});
+    setText('#tx-hash','—');
+    setText('#tx-campaign','—');
+    if(isSponsorReceiptAction(intent.kind)){
+      const tracking=sponsorTracking(wallet);
+      if(!tracking)throw new Error('Sponsor tracking unavailable');
+      await navigator.locks.request(tracking.key,async()=>{
+        await submitTrackedSponsor({journal:tracking.journal,intent,submit:track=>
+          submitReviewedAttentionTransaction({wallet,config:state.config,review,intent,trackNonce:true,
+            onState:event=>{track(event);trackState(event);}})
+        });
+        await reconcileTracked(wallet,tracking.journal);
+      });
+      return;
+    }
+    const txHash=await submitReviewedAttentionTransaction({wallet,config:state.config,review,intent,onState:trackState});
+    const final=await waitForAttentionTransaction(wallet.provider,txHash,{
+      ...state.config.transactions,chainId:intent.chainId,isCurrent:()=>state.wallet===wallet,onState:trackState
+    });
     if(final.state!=='CONFIRMED')throw new Error('transaction '+final.state.toLowerCase());
     status('Transaction confirmed. Refresh canonical state before any retry.');await loadAccount();if(state.selected)await openCampaign(state.selected.campaignId);
-  }catch(e){status(e.message||String(e),true);}finally{busy(false);}
+  }catch(e){
+    if(e?.code===4001)trackState({state:'Wallet approval cancelled.'});
+    else if(sponsorTracking(wallet)?.record)trackState({state:'Sponsor submission unresolved. Recheck it before sending again.'});
+    status(e.message||String(e),true);
+  }finally{busy(false);}
 }
 async function lookupProof(){if(!state.service)return;busy(true);try{const p=await state.service.proof($('#proof-id').value.trim());setText('#proof-state',JSON.stringify(p.proof??p,null,2));status('Proof projection loaded.');}catch(e){status(e.message||String(e),true);}finally{busy(false);}}
 async function lookupReward(){if(!state.service)return;busy(true);try{const p=await state.service.reward($('#reward-id').value.trim());state.reward=p.reward??p;setText('#reward-state',JSON.stringify(state.reward,null,2));status('Reward projection loaded.');}catch(e){state.reward=null;status(e.message||String(e),true);}finally{busy(false);}}
@@ -180,5 +278,6 @@ $('#review-refund')?.addEventListener('click',()=>{
   if(canRefund())prepare('claim-unused',{campaignId:state.selected.campaignId,refundAmount:state.selected.refundable.toString()});
 });
 $('#submit-review')?.addEventListener('click',submitReview);
+$('#recheck-sponsor')?.addEventListener('click',resumeTracking);
 $('#close-review')?.addEventListener('click',clearReview);
 boot();

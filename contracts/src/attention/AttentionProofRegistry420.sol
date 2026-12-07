@@ -5,6 +5,12 @@ import "../interfaces/I420System.sol";
 import "../system/CannaseurCampaignRegistry.sol";
 import "./AttentionConsentRegistry420.sol";
 
+interface IAttentionRewardSettlement420 {
+    function proofs() external view returns (address);
+    function treasury() external view returns (address);
+    function accrue(bytes32 proofId) external returns (bytes32);
+}
+
 contract AttentionProofRegistry420 is I420System {
     struct ProofRecord {
         bytes32 campaignId;
@@ -26,6 +32,7 @@ contract AttentionProofRegistry420 is I420System {
     error ConsentRequired();
     error CampaignNotAcceptingProofs();
     error Replay();
+    error RewardRegistryNotBound();
 
     event AttentionProofCommitted(bytes32 indexed proofId, bytes32 indexed campaignId, address indexed account, uint64 attentionUnits, bytes32 evidenceHash);
 
@@ -38,6 +45,8 @@ contract AttentionProofRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "AttentionProofRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
 
+    /// @notice Accept a proof and reserve its funded reward in the same transaction.
+    /// @dev A failed reservation rolls back the proof, nullifier and all emitted events.
     function commitProof(
         bytes32 campaignId,
         address account,
@@ -57,6 +66,13 @@ contract AttentionProofRegistry420 is I420System {
         if (_proofs[proofId].exists) revert Replay();
         _proofs[proofId] = ProofRecord(campaignId, account, msg.sender, observedAt, attentionUnits, evidenceHash, true);
         emit AttentionProofCommitted(proofId, campaignId, account, attentionUnits, evidenceHash);
+
+        AttentionTreasury treasury = campaigns.attentionTreasury();
+        address rewardRegistry = treasury.rewardRegistry();
+        if (rewardRegistry.code.length == 0) revert RewardRegistryNotBound();
+        IAttentionRewardSettlement420 settlement = IAttentionRewardSettlement420(rewardRegistry);
+        if (settlement.proofs() != address(this) || settlement.treasury() != address(treasury)) revert RewardRegistryNotBound();
+        settlement.accrue(proofId);
     }
 
     function proof(bytes32 proofId) external view returns (ProofRecord memory) { return _proofs[proofId]; }

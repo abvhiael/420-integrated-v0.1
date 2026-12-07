@@ -369,7 +369,8 @@ contract ComputeEscrowFunding420 is IComputeJobFundingEvidence420 {
     /// substitute a recipient or refund a job with accepted work. Claim requires payer caller.
     /// @dev EVM rollback preserves pending obligation and credit on any failed Vault release.
     function refundExpiredUnmatched(bytes32 jobId) external returns (bytes32 obligationId) {
-        if (entered || address(jobs) == address(0)) revert InvalidFunding();
+        // With settlement wired, use the canonical terminal refund path exclusively.
+        if (entered || address(jobs) == address(0) || settlementAdapter != address(0)) revert InvalidFunding();
         entered = true;
         Credit storage c = _credits[jobId];
         if (!c.exists || c.refunded || c.allocated || c.payer == address(0) || c.obligationId != safetyObligationId(jobId)

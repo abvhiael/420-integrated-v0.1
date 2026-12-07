@@ -8,6 +8,15 @@ import "../src/system/CapabilityRegistry420.sol";
 import "../src/vault/VaultPolicyRegistry420.sol";
 import "../src/vault/VaultIds420.sol";
 
+import {MockRouterAI4} from "./AIComputeIntegration420.t.sol";
+import {AIComputeAdapter420} from "../src/ai/AIComputeAdapter420.sol";
+import {AIJobManager} from "../src/ai/AIJobManager.sol";
+import {AIProviderRegistry} from "../src/ai/AIProviderRegistry.sol";
+import {AIModelRegistry} from "../src/ai/AIModelRegistry.sol";
+import {AIModelDeploymentRegistry420} from "../src/ai/AIModelDeploymentRegistry420.sol";
+import {AIAuthorization420} from "../src/ai/AIAuthorization420.sol";
+import {AIIds420} from "../src/ai/AIIds420.sol";
+
 interface VmVerifiedEntitlement420 {
     function addr(uint256 key) external returns (address);
     function sign(uint256 key, bytes32 digest) external returns (uint8, bytes32, bytes32);
@@ -256,8 +265,7 @@ contract ComputeVerifiedEntitlement420Test {
         return abi.encodePacked(r, s, v);
     }
 
-    function _acceptedJob(uint256 nonce, uint256 ownerKey, uint256 payerKey,
-        uint256 fundedAmount) private returns (bytes32 id)
+    function _createdJob(uint256 nonce, uint256 ownerKey, uint256 payerKey) private returns (bytes32 id)
     {
         address owner = vm.addr(ownerKey);
         address payer = vm.addr(payerKey);
@@ -282,6 +290,14 @@ contract ComputeVerifiedEntitlement420Test {
         vm.prank(owner);
         id = jobs.createJob(requestId, requestId, MANIFEST, a.workloadType,
             a.inputCommitment, a.outputSchemaCommitment, a.deadline);
+    }
+
+    function _acceptedJob(uint256 nonce, uint256 ownerKey, uint256 payerKey,
+        uint256 fundedAmount) private returns (bytes32 id)
+    {
+        id = _createdJob(nonce, ownerKey, payerKey);
+        address owner = vm.addr(ownerKey);
+        address payer = vm.addr(payerKey);
         vm.prank(payer);
         funding.fund{value: fundedAmount}(id);
         vm.prank(owner);
@@ -1701,6 +1717,109 @@ contract ComputeVerifiedEntitlement420Test {
             && entitlements.totalProviderPaid() == 0
             && entitlements.totalPayerRefundPaid() == 4 ether,
             "e2e failed-verification refund transcript incorrect");
+    }
+
+    function testDepositBeforeFundingRecordCancelsAndRefundsExactPayer() public {
+        _assertEarlyTerminalRefund(false, 5401);
+    }
+
+    function testDepositBeforeFundingRecordExpiresAndRefundsExactPayer() public {
+        _assertEarlyTerminalRefund(true, 5402);
+    }
+
+    function _assertEarlyTerminalRefund(bool expire, uint256 nonce) private {
+        uint256 payerBefore = payerA.balance;
+        uint256 beneficiaryBefore = BENEFICIARY.balance;
+        uint256 vaultBefore = address(vault).balance;
+        (AIComputeAdapter420 ai, AIJobManager aiJobs, bytes32 aiId, bytes32 id) = _realAIJob(nonce);
+        vm.prank(payerA);
+        funding.fund{value: 4 ether}(id);
+        require(jobs.job(id).status == ComputeJobRegistry420.Status.CREATED
+            && payerA.balance == payerBefore - 4 ether, "early deposit missing");
+        if (expire) {
+            vm.warp(uint256(jobs.job(id).deadline) + 1);
+            (bool fallbackAccepted,) = address(funding).call(abi.encodeCall(funding.refundExpiredUnmatched,(id)));
+            require(!fallbackAccepted, "parallel refund path accepted");
+            jobs.recordExpiry(id, 1);
+        } else {
+            vm.prank(ownerA);
+            jobs.recordCancellation(id, 1);
+        }
+        entitlements.createTerminalRefundClaim(id);
+        uint64 revision = jobs.job(id).revision;
+        vm.prank(payerA);
+        entitlements.claimPayerRefund(id, revision);
+        ai.bindComputeJob(aiId,id);
+        ai.observeRefund(aiId);
+        ai.observeRefund(aiId);
+        (,,,,,,,,,,,,,,,,AIJobManager.Status aiState) = aiJobs.jobs(aiId);
+        require(aiState == AIJobManager.Status.REFUNDED, "late AI mirror did not observe paid refund");
+        VaultAccounting420.AssetAccounting memory totals = accounting.getAccounting(VAULT_ID,address(0));
+        require(jobs.job(id).status == ComputeJobRegistry420.Status.REFUNDED
+            && payerA.balance == payerBefore && BENEFICIARY.balance == beneficiaryBefore
+            && address(vault).balance == vaultBefore && funding.totalFunded() == 0
+            && totals.recordedBalance == 0 && totals.reserved == 0 && totals.claimable == 0
+            && entitlements.totalPayerRefundPaid() == 4 ether && entitlements.totalProviderPaid() == 0,
+            "early terminal outcome did not reconcile balances");
+    }
+
+    function _realAIJob(uint256 nonce)
+        private returns (AIComputeAdapter420 ai, AIJobManager aiJobs, bytes32 aiId, bytes32 id)
+    {
+        MockRouterAI4 router = new MockRouterAI4(
+            address(jobs),address(funding),address(matches),address(entitlements),address(providers));
+        AIAuthorization420 aiAuth = new AIAuthorization420(address(caps));
+        AIProviderRegistry aiProviders = new AIProviderRegistry(address(this));
+        AIModelRegistry models = new AIModelRegistry(address(this));
+        AIModelDeploymentRegistry420 deployments =
+            new AIModelDeploymentRegistry420(address(aiAuth),address(aiProviders),address(models));
+        aiJobs = new AIJobManager(address(this));
+        ai = new AIComputeAdapter420(address(aiJobs),address(aiAuth),address(router),
+            address(aiProviders),address(models),address(deployments));
+        aiJobs.bindComputeAdapter(address(ai));
+
+        bytes32 aiProvider = keccak256("ai-vault-provider");
+        bytes32 model = keccak256("ai-vault-model");
+        bytes32 version = keccak256("ai-vault-version");
+        bytes32 deployment = keccak256("ai-vault-deployment");
+        bytes32 requirement = keccak256("ai-vault-requirement");
+        bytes32 schema = keccak256("ai-vault-schema");
+        bytes32 verificationId = keccak256("ai-vault-verification");
+        bytes32 privacyId = keccak256("ai-vault-privacy");
+        bytes32 input = keccak256("ai-vault-input");
+        bytes32 meta = keccak256("ai-vault-meta");
+        uint64 deadline = uint64(block.timestamp + 1 days);
+        uint64 authorizationExpiry = uint64(block.timestamp + 2 days);
+
+        vm.prank(OPERATOR);
+        aiProviders.registerProvider(aiProvider,OPERATOR,BENEFICIARY,meta,meta,providerId);
+        vm.prank(OPERATOR);
+        aiProviders.activate(aiProvider);
+        vm.prank(ownerA);
+        models.registerModel(model,meta,meta);
+        vm.prank(ownerA);
+        models.registerVersion(version,model,1,meta,meta,meta,requirement,schema,verificationId,meta);
+        vm.prank(OPERATOR);
+        deployments.registerDeployment(deployment,aiProvider,version,offerId,meta,meta,authorizationExpiry,meta,meta);
+        vm.prank(OPERATOR);
+        deployments.setState(deployment,AIModelDeploymentRegistry420.State.ACTIVE);
+        aiId = keccak256(abi.encode("ai-vault-request",nonce));
+        vm.prank(ownerA);
+        aiJobs.createRequest(aiId,version,AIIds420.WORKLOAD_TEXT,input,privacyId,verificationId,5 ether,authorizationExpiry);
+        bytes32 manifest = ai.computeManifestHash(aiId,deployment,version,requirement,privacyId,
+            verificationId,AIIds420.WORKLOAD_TEXT,input,schema,5 ether,deadline);
+        ComputeJobSignedRequestAuthority420.Authorization memory signed =
+            ComputeJobSignedRequestAuthority420.Authorization(ownerA,payerA,manifest,
+                AIIds420.WORKLOAD_TEXT,input,schema,deadline,authorizationExpiry,5 ether,nonce);
+        bytes32 digest = requests.authorizationDigest(signed);
+        bytes memory ownerSig = _signature(OWNER_A_KEY,digest);
+        bytes memory payerSig = _signature(PAYER_A_KEY,digest);
+        vm.prank(ownerA);
+        bytes32 requestId = requests.registerSignedRequest(signed,ownerSig,payerSig);
+        vm.prank(ownerA);
+        ai.bindComputeRequest(aiId,requestId,deployment,router.componentGraphHash());
+        vm.prank(ownerA);
+        id = jobs.createJob(requestId,requestId,manifest,AIIds420.WORKLOAD_TEXT,input,schema,deadline);
     }
 
     function testE2ERealAcceptedCancellationToOriginalPayerRefundTranscript() public {

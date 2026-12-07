@@ -500,6 +500,7 @@ contract AIComputeAdapter420 is I420System {
             exists: true,
             accepted: false
         });
+        jobs.recordCanonicalRequestBinding(aiRequestId);
         emit ComputeRequestBound(aiRequestId, computeRequestId, deploymentId, graphHash);
     }
 
@@ -515,23 +516,35 @@ contract AIComputeAdapter420 is I420System {
                 || j.workloadType != b.workloadClass || j.inputCommitment != r.inputCommitment
                 || j.outputSchemaCommitment != b.outputSchemaCommitment || j.deadline != b.deadline
         ) revert EvidenceMismatch();
-        if (j.status != IAIComputeJobRegistry420.Status.FUNDED || j.fundingRef == bytes32(0)) {
+        IAIComputeJobRegistry420.Status outcome = j.status;
+        if (outcome == IAIComputeJobRegistry420.Status.NONE || outcome == IAIComputeJobRegistry420.Status.CREATED)
             revert WrongState();
-        }
 
         IAIComputeFunding420.Credit memory c = computeFunding.credit(computeJobId);
-        if (
-            !c.exists || c.refunded || c.allocated || c.requestId != b.computeRequestId
-                || c.owner != r.owner || c.payer != b.payer || c.payer == address(0)
-                || c.deposited == 0 || c.deposited > b.maxSpend
-                || c.maximumSpend == 0 || c.maximumSpend > b.maxSpend
-                || c.deadline != b.deadline || c.obligationId == bytes32(0)
-                || !computeFunding.funded(computeJobId, r.owner, j.fundingRef)
-        ) revert EvidenceMismatch();
+        bool paidRefund = outcome == IAIComputeJobRegistry420.Status.REFUNDED;
+        if (paidRefund && (j.settlementRef == bytes32(0) || !computeEntitlements.refunded(computeJobId, j.settlementRef)))
+            revert EvidenceMismatch();
 
-        jobs.confirmCanonicalFunding(aiRequestId, j.fundingRef, c.deposited);
+        if (c.exists) {
+            if (c.requestId != b.computeRequestId || c.owner != r.owner || c.payer != b.payer
+                || c.payer == address(0) || c.deposited == 0 || c.deposited > b.maxSpend
+                || c.maximumSpend != b.maxSpend || c.deadline != b.deadline || c.obligationId == bytes32(0)
+                || (j.fundingRef != bytes32(0) && j.fundingRef != computeJobId)) revert EvidenceMismatch();
+            // The canonical registry only records funding after validating the safety obligation.
+            // Its immutable reference and deposit remain valid even after the obligation is allocated.
+            if (j.fundingRef == bytes32(0) && !paidRefund && (!_isUnsuccessful(outcome) || c.allocated))
+                revert EvidenceMismatch();
+            if ((c.refunded && !paidRefund) || (!c.allocated && !c.refunded && !paidRefund
+                && !computeFunding.funded(computeJobId, r.owner, computeJobId))) revert EvidenceMismatch();
+            jobs.confirmCanonicalFunding(aiRequestId, computeJobId, c.deposited);
+        } else if (j.fundingRef != bytes32(0) || (outcome != IAIComputeJobRegistry420.Status.CANCELLED
+            && outcome != IAIComputeJobRegistry420.Status.EXPIRED)) {
+            revert EvidenceMismatch();
+        }
+
         b.computeJobId = computeJobId;
         emit ComputeJobBound(aiRequestId, computeJobId);
+        if (_isUnsuccessful(outcome)) _syncTermination(aiRequestId, outcome);
     }
 
     function syncAcceptedMatch(bytes32 aiRequestId) external {
@@ -554,11 +567,13 @@ contract AIComputeAdapter420 is I420System {
                 || p.payerMaximum > b.maxSpend || p.fundedAmount > b.maxSpend
         ) revert ConstraintBroadened();
 
-        IAIComputeProviderRegistry420.Provider memory cp = computeProviders.provider(b.computeProviderId);
-        if (
-            cp.status != IAIComputeProviderRegistry420.Status.ACTIVE
-                || p.beneficiary != cp.settlementAccount || p.beneficiary == address(0)
-        ) revert EvidenceMismatch();
+        // The canonical acceptance records freeze the recipient. Provider
+        // suspension after acceptance must not erase an earned entitlement.
+        if (m.requestId != b.computeRequestId || m.manifestHash != j.manifestHash || m.offerId != b.offerId
+            || m.providerId != b.computeProviderId || m.resourceId != p.resourceId || m.resourceRevision != p.resourceRevision
+            || m.owner != j.owner || p.owner != j.owner || m.priceReservationRef != priceRef
+            || j.acceptanceRef == bytes32(0) || j.acceptanceRef != m.acceptanceRef || p.beneficiary == address(0))
+            revert EvidenceMismatch();
 
         b.matchId = j.matchId;
         b.resourceId = p.resourceId;
@@ -613,19 +628,32 @@ contract AIComputeAdapter420 is I420System {
             aiStatus = AIJobManager.Status.RESULT_COMMITTED;
         }
 
-        if (
-            (c.status == IAIComputeJobRegistry420.Status.FAILED
-                || c.status == IAIComputeJobRegistry420.Status.EXPIRED)
-                && (
-                    aiStatus == AIJobManager.Status.MATCHED || aiStatus == AIJobManager.Status.ACCEPTED
-                        || aiStatus == AIJobManager.Status.RUNNING
-                )
-        ) {
-            jobs.markFailed(aiRequestId);
-            aiStatus = AIJobManager.Status.FAILED;
+        if (_isUnsuccessful(c.status) && aiStatus != AIJobManager.Status.DISPUTED) {
+            _syncTermination(aiRequestId, c.status);
+            (,,,,,,,,,,,,,,,, aiStatus) = jobs.jobs(aiRequestId);
         }
-
         emit ComputeResultSynchronized(aiRequestId, b.computeJobId, b.resultCommitment, aiStatus);
+    }
+
+    function syncTermination(bytes32 aiRequestId) external {
+        Binding storage b = _binding(aiRequestId);
+        if (b.computeJobId == bytes32(0)) revert InvalidBinding();
+        IAIComputeJobRegistry420.Status state = computeJobs.job(b.computeJobId).status;
+        if (state == IAIComputeJobRegistry420.Status.FAILED) _syncDisputeOutcome(aiRequestId, false);
+        _syncTermination(aiRequestId, state);
+    }
+
+    function _isUnsuccessful(IAIComputeJobRegistry420.Status state) private pure returns (bool) {
+        return state == IAIComputeJobRegistry420.Status.CANCELLED || state == IAIComputeJobRegistry420.Status.EXPIRED
+            || state == IAIComputeJobRegistry420.Status.FAILED;
+    }
+
+    function _syncTermination(bytes32 aiRequestId, IAIComputeJobRegistry420.Status state) private {
+        if (!_isUnsuccessful(state)) revert WrongState();
+        AIJobManager.Status next = state == IAIComputeJobRegistry420.Status.CANCELLED
+            ? AIJobManager.Status.CANCELLED : state == IAIComputeJobRegistry420.Status.EXPIRED
+            ? AIJobManager.Status.EXPIRED : AIJobManager.Status.FAILED;
+        jobs.confirmCanonicalTermination(aiRequestId, next);
     }
 
     function syncVerifiedEntitlement(bytes32 aiRequestId) external {
@@ -672,6 +700,8 @@ contract AIComputeAdapter420 is I420System {
             j.status != IAIComputeJobRegistry420.Status.SETTLED || j.settlementRef == bytes32(0)
                 || !computeEntitlements.settled(b.computeJobId, b.verificationRef, j.settlementRef)
         ) revert EvidenceMismatch();
+        if (b.settlementRef == j.settlementRef) return;
+        _syncDisputeOutcome(aiRequestId, true);
         b.settlementRef = j.settlementRef;
         jobs.confirmCanonicalSettlement(aiRequestId);
         emit SettlementObserved(aiRequestId, b.computeJobId, j.settlementRef);
@@ -685,9 +715,22 @@ contract AIComputeAdapter420 is I420System {
             j.status != IAIComputeJobRegistry420.Status.REFUNDED || j.settlementRef == bytes32(0)
                 || !computeEntitlements.refunded(b.computeJobId, j.settlementRef)
         ) revert EvidenceMismatch();
+        if (b.refundRef == j.settlementRef) return;
+        _syncDisputeOutcome(aiRequestId, false);
         b.refundRef = j.settlementRef;
         jobs.confirmCanonicalRefund(aiRequestId);
         emit RefundObserved(aiRequestId, b.computeJobId, j.settlementRef);
+    }
+
+    function _syncDisputeOutcome(bytes32 aiRequestId, bool expectedProviderWins) private {
+        (,,,,,,,,,,,,,,,, AIJobManager.Status status) = jobs.jobs(aiRequestId);
+        if (status != AIJobManager.Status.DISPUTED) return;
+        AIJobManager.DisputeContext memory context =
+            jobs.getDisputeContext(aiRequestId, jobs.disputeSequence(aiRequestId));
+        (,,,, bool finalized, bool providerWins, bytes32 resolutionRef) =
+            this.disputeEvidence(aiRequestId, context.disputeRef);
+        if (!finalized || providerWins != expectedProviderWins) revert WrongState();
+        jobs.resolveDispute(aiRequestId, !providerWins, resolutionRef);
     }
 
     /// @notice Read canonical dispute evidence; no settlement or adjudication authority.

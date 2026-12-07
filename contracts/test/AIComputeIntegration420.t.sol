@@ -4,7 +4,7 @@ import "../src/ai/AIComputeAdapter420.sol";
 import "../src/interfaces/genesis/ICapabilityRegistry420.sol";
 import "../src/compute/ICompute420.sol";
 
-interface VmAIComputeIntegration420 { function prank(address) external; }
+interface VmAIComputeIntegration420 { function prank(address) external; function warp(uint256) external; }
 
 contract MockCapsAI4 is ICapabilityRegistry420 {
     function grant(bytes32) external pure returns (CapabilityGrant memory g) { return g; }
@@ -90,6 +90,10 @@ contract AIComputeIntegration420Test {
     }
 
     function _bound(bytes32 aiId,bytes32 reqId,bytes32 cmpJobId) private {
+        _stage(aiId,reqId,cmpJobId,false,true);
+    }
+
+    function _stage(bytes32 aiId,bytes32 reqId,bytes32 cmpJobId,bool late,bool syncMatch) private {
         uint64 aiDeadline=uint64(block.timestamp+1 days);uint64 cmpDeadline=uint64(block.timestamp+12 hours);
         vm.prank(ALICE);aiJobs.createRequest(aiId,VERSION,AIIds420.WORKLOAD_TEXT,INPUT,PRIVACY,VERIFY,100,aiDeadline);
         bytes32 manifest=adapter.computeManifestHash(aiId,DEPLOY,VERSION,REQUIREMENT,PRIVACY,VERIFY,AIIds420.WORKLOAD_TEXT,INPUT,SCHEMA,80,cmpDeadline);
@@ -98,11 +102,18 @@ contract AIComputeIntegration420Test {
         IAIComputeJobRegistry420.Job memory j;
         j.owner=ALICE;j.requestId=reqId;j.requestCommitment=reqId;j.manifestHash=manifest;j.workloadType=AIIds420.WORKLOAD_TEXT;j.inputCommitment=INPUT;j.outputSchemaCommitment=SCHEMA;j.fundingRef=cmpJobId;j.deadline=cmpDeadline;j.revision=2;j.status=IAIComputeJobRegistry420.Status.FUNDED;
         funding.setCredit(cmpJobId,IAIComputeFunding420.Credit(reqId,ALICE,PAYER,80,80,cmpDeadline,keccak256(abi.encode("obligation",cmpJobId)),true,false,false,0,bytes32(0),bytes32(0),bytes32(0)));
-        cmpJobs.setJob(cmpJobId,j);adapter.bindComputeJob(aiId,cmpJobId);
-        j.matchId=MATCH;j.revision=4;j.status=IAIComputeJobRegistry420.Status.ACCEPTED;cmpJobs.setJob(cmpJobId,j);
+        cmpJobs.setJob(cmpJobId,j);
+        if(!late) adapter.bindComputeJob(aiId,cmpJobId);
+        j.matchId=MATCH;j.acceptanceRef=keccak256("accept");j.revision=4;j.status=IAIComputeJobRegistry420.Status.ACCEPTED;cmpJobs.setJob(cmpJobId,j);
         matches.setMatch(MATCH,IAIComputeAcceptedMatch420.Match(cmpJobId,reqId,manifest,OFFER,RESOURCE,CP,keccak256("node"),1,ALICE,ALICE,PRICE,keccak256("accept"),true));
         matches.setPrice(cmpJobId,PRICE,IAIComputeAcceptedMatch420.PriceReservation(cmpJobId,MATCH,OFFER,reqId,ALICE,PAYER,CP,RESOURCE,1,BENEFICIARY,keccak256("pricing"),1,60,80,80,keccak256("dispute"),1,1,1,1,1,uint64(block.timestamp),true));
-        adapter.syncAcceptedMatch(aiId);
+        if(late) {
+            IAIComputeFunding420.Credit memory credit = funding.credit(cmpJobId);
+            credit.allocated = true;
+            funding.setCredit(cmpJobId,credit);
+            adapter.bindComputeJob(aiId,cmpJobId);
+        }
+        if(syncMatch) adapter.syncAcceptedMatch(aiId);
     }
 
     function testAIToCMPVerifiedEntitlementAndSettlementEvidence() public {
@@ -126,6 +137,57 @@ contract AIComputeIntegration420Test {
         (,,,,,,,,,,,,,,,,AIJobManager.Status st)=aiJobs.jobs(aiId);require(st==AIJobManager.Status.REFUNDED,"AI refund not reconciled");
     }
 
+    function testLateFundingUsesImmutableCreditAfterAllocationAndProviderSuspension() public {
+        bytes32 aiId=keccak256("late-ai"); bytes32 id=keccak256("late-job");
+        _stage(aiId,keccak256("late-request"),id,true,false);
+        IAIComputeProviderRegistry420.Provider memory provider=providers.provider(CP);
+        provider.status=IAIComputeProviderRegistry420.Status.SUSPENDED;
+        provider.settlementAccount=address(0xBAD);
+        providers.setProvider(CP,provider);
+        adapter.syncAcceptedMatch(aiId);
+        require(adapter.getBinding(aiId).beneficiary==BENEFICIARY,"historical beneficiary changed");
+        (,,,,,,,,,uint256 fundedAmount,,,,,,,AIJobManager.Status status)=aiJobs.jobs(aiId);
+        require(status==AIJobManager.Status.ACCEPTED && fundedAmount==80,"late funding lost");
+    }
+
+    function testBoundCancellationAndExpiryFollowCMPAndRefundReplaysAreNoOps() public {
+        bytes32 aiId=keccak256("cancel-ai"); bytes32 id=keccak256("cancel-job");
+        _stage(aiId,keccak256("cancel-request"),id,false,false);
+        vm.prank(ALICE);
+        (bool cancelled,)=address(aiJobs).call(abi.encodeCall(aiJobs.cancel,(aiId)));
+        require(!cancelled,"bound AI cancelled separately");
+        IAIComputeJobRegistry420.Job memory job=cmpJobs.job(id);
+        vm.warp(block.timestamp+2 days);
+        (bool expired,)=address(aiJobs).call(abi.encodeCall(aiJobs.expire,(aiId)));
+        require(!expired,"bound AI expired separately");
+        job.status=IAIComputeJobRegistry420.Status.CANCELLED;
+        cmpJobs.setJob(id,job);
+        adapter.syncTermination(aiId);
+        (,,,,,,,,,,,,,,,,AIJobManager.Status status)=aiJobs.jobs(aiId);
+        require(status==AIJobManager.Status.CANCELLED,"CMP cancellation not mirrored");
+        job.status=IAIComputeJobRegistry420.Status.REFUNDED;
+        job.settlementRef=keccak256("paid-payer-refund");
+        cmpJobs.setJob(id,job);
+        entitlements.setRefunded(id,job.settlementRef);
+        adapter.observeRefund(aiId);
+        adapter.observeRefund(aiId);
+        (,,,,,,,,,,,,,,,,status)=aiJobs.jobs(aiId);
+        require(status==AIJobManager.Status.REFUNDED,"refund not terminal");
+    }
+
+    function testCanonicalExpiryCanSynchronizeBeforeAIMatch() public {
+        bytes32 aiId=keccak256("expire-ai"); bytes32 id=keccak256("expire-job");
+        _stage(aiId,keccak256("expire-request"),id,false,false);
+        IAIComputeJobRegistry420.Job memory job=cmpJobs.job(id);
+        vm.warp(uint256(job.deadline)+1);
+        job.status=IAIComputeJobRegistry420.Status.EXPIRED;
+        cmpJobs.setJob(id,job);
+        adapter.syncTermination(aiId);
+        adapter.syncTermination(aiId);
+        (,,,,,,,,,,,,,,,,AIJobManager.Status status)=aiJobs.jobs(aiId);
+        require(status==AIJobManager.Status.EXPIRED,"CMP expiry not mirrored");
+    }
+
     function testBroadenedSpendOrManifestFailsClosed() public {
         bytes32 aiId=keccak256("ai-broad");bytes32 reqId=keccak256("req-broad");uint64 deadline=uint64(block.timestamp+12 hours);
         vm.prank(ALICE);aiJobs.createRequest(aiId,VERSION,AIIds420.WORKLOAD_TEXT,INPUT,PRIVACY,VERIFY,100,uint64(block.timestamp+1 days));
@@ -137,7 +199,7 @@ contract AIComputeIntegration420Test {
         bytes32 aiId=keccak256("ai-bad-match");bytes32 reqId=keccak256("req-bad-match");bytes32 cmpJobId=keccak256("job-bad-match");
         uint64 aiDeadline=uint64(block.timestamp+1 days);uint64 cmpDeadline=uint64(block.timestamp+12 hours);vm.prank(ALICE);aiJobs.createRequest(aiId,VERSION,AIIds420.WORKLOAD_TEXT,INPUT,PRIVACY,VERIFY,100,aiDeadline);
         bytes32 manifest=adapter.computeManifestHash(aiId,DEPLOY,VERSION,REQUIREMENT,PRIVACY,VERIFY,AIIds420.WORKLOAD_TEXT,INPUT,SCHEMA,80,cmpDeadline);requests.setRequest(reqId,IAIComputeRequestAuthority420.Request(ALICE,PAYER,reqId,manifest,AIIds420.WORKLOAD_TEXT,INPUT,SCHEMA,cmpDeadline,uint64(block.timestamp+1 days),80,1,true));bytes32 graph=router.componentGraphHash();vm.prank(ALICE);adapter.bindComputeRequest(aiId,reqId,DEPLOY,graph);
-        IAIComputeJobRegistry420.Job memory j;j.owner=ALICE;j.requestId=reqId;j.requestCommitment=reqId;j.manifestHash=manifest;j.workloadType=AIIds420.WORKLOAD_TEXT;j.inputCommitment=INPUT;j.outputSchemaCommitment=SCHEMA;j.fundingRef=cmpJobId;j.deadline=cmpDeadline;j.status=IAIComputeJobRegistry420.Status.FUNDED;funding.setCredit(cmpJobId,IAIComputeFunding420.Credit(reqId,ALICE,PAYER,80,80,cmpDeadline,keccak256(abi.encode("obligation",cmpJobId)),true,false,false,0,bytes32(0),bytes32(0),bytes32(0)));cmpJobs.setJob(cmpJobId,j);adapter.bindComputeJob(aiId,cmpJobId);j.matchId=MATCH;j.status=IAIComputeJobRegistry420.Status.ACCEPTED;cmpJobs.setJob(cmpJobId,j);
+        IAIComputeJobRegistry420.Job memory j;j.owner=ALICE;j.requestId=reqId;j.requestCommitment=reqId;j.manifestHash=manifest;j.workloadType=AIIds420.WORKLOAD_TEXT;j.inputCommitment=INPUT;j.outputSchemaCommitment=SCHEMA;j.fundingRef=cmpJobId;j.deadline=cmpDeadline;j.status=IAIComputeJobRegistry420.Status.FUNDED;funding.setCredit(cmpJobId,IAIComputeFunding420.Credit(reqId,ALICE,PAYER,80,80,cmpDeadline,keccak256(abi.encode("obligation",cmpJobId)),true,false,false,0,bytes32(0),bytes32(0),bytes32(0)));cmpJobs.setJob(cmpJobId,j);adapter.bindComputeJob(aiId,cmpJobId);j.matchId=MATCH;j.acceptanceRef=keccak256("accept");j.status=IAIComputeJobRegistry420.Status.ACCEPTED;cmpJobs.setJob(cmpJobId,j);
         matches.setMatch(MATCH,IAIComputeAcceptedMatch420.Match(cmpJobId,reqId,manifest,OFFER,RESOURCE,CP,keccak256("node"),1,ALICE,ALICE,PRICE,keccak256("accept"),true));matches.setPrice(cmpJobId,PRICE,IAIComputeAcceptedMatch420.PriceReservation(cmpJobId,MATCH,OFFER,reqId,ALICE,PAYER,keccak256("wrong-provider"),RESOURCE,1,address(0xBAD),keccak256("pricing"),1,60,80,80,keccak256("dispute"),1,1,1,1,1,uint64(block.timestamp),true));
         (bool ok,)=address(adapter).call(abi.encodeCall(adapter.syncAcceptedMatch,(aiId)));require(!ok,"wrong provider/beneficiary admitted");
     }

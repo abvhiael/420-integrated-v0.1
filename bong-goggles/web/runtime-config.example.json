@@ -29,6 +29,8 @@
     "checkersRestricted": false,
     "wordSaladProduction": false,
     "backgammonProduction": false,
-    "backgammonRestricted": false
+    "backgammonRestricted": false,
+    "dominoesProduction": false,
+    "dominoesRestricted": false
   }
 }

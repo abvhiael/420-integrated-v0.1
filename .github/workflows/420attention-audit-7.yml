@@ -93,6 +93,9 @@ jobs:
           version: stable
       - name: Retained focused Attention contract suite
         working-directory: contracts
-        run: forge test --match-path 'test/Attention*420.t.sol' -vvv
+        run: |
+          set -euo pipefail
+          source scripts/cadc-foundry-env.sh
+          forge test --match-path 'test/Attention*420.t.sol' -vvv
       - name: Browser-service contract verifier
         run: python3 scripts/verify-420attention-audit-7.py

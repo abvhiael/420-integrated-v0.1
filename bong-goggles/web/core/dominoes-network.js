@@ -17,10 +17,15 @@ export function normalizeDominoesSession(r,id){
 }
 export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
  const client=createAccountSocialClient({enabled:true,fetchImpl});
+ const storage=win.localStorage;
+ const key=(who)=>'dm.pending.v1:'+who+':'+id;
+ const load=(who,seat)=>{try{const p=JSON.parse(storage.getItem(key(who)));return p?.actor===who&&p.id===id&&p.seat===seat&&isSubjectID(p.body?.requestId)&&Number.isSafeInteger(p.body.expectedSequence)&&p.body.expectedSequence>=2&&['move','resign'].includes(p.body.action)?p.body:null;}catch{return null;}};
+ const forget=who=>storage.removeItem(key(who));
  let disposed=false,busy=false,timer=null,actor=null,session=null,table=null,pending=null,lifecycle=null;
  const principal=async()=>{const r=await client.request('/v1/me');const p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
  const clear=message=>{table?.dispose();table=null;lifecycle=null;session=null;root.textContent=message;};
  const current=()=>!disposed&&root.isConnected&&new URLSearchParams(win.location.search).get('session')===id;
+ async function recover(who,next){const body=load(who,next.seat);if(!body)return next;if(await principal()!==who||!current())throw Error('Identity changed');const r=await client.request('/v1/classic-sessions/'+id+'/action',{method:'POST',body});if(!current()||await principal()!==who)throw Error('Identity changed');const ack=r.data?.acknowledgement,accepted=normalizeDominoesSession(r,id);if(accepted&&accepted.seat===next.seat&&ack?.requestId===body.requestId&&ack.sequence===body.expectedSequence){forget(who);return accepted;}if(r.status===409&&next.sequence>=body.expectedSequence){forget(who);return next;}throw Error('Pending action awaiting recovery');}
  function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,1500);}
  async function read(){
   const who=await principal();if(!current())return;
@@ -28,12 +33,13 @@ export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   actor=who;
   const r=await client.request('/v1/classic-sessions/'+id);
   if(!current())return;
-  const next=normalizeDominoesSession(r,id);if(!next)throw Error('Session unavailable');
+  let next=normalizeDominoesSession(r,id);if(!next)throw Error('Session unavailable');
   const roomResult=await client.request('/v1/classic-rooms/'+next.roomId);
   const room=safe(roomResult)?normalizeClassicRoom(roomResult.data.room,true):null;
   if(!room||room.gameId!=='dominoes'||room.id!==next.roomId||room.seats[next.seat]?.subject!==actor||room.seats[next.seat]?.controller!=='human')throw Error('Room access denied');
   if(await principal()!==who||!current())throw Error('Identity changed');
   if(session&&(next.sequence<session.sequence||next.seat!==session.seat))throw Error('Stale session');
+  if(!pending)next=await recover(who,next);
   const players=room.seats.map(s=>({name:s.controller==='bot'?'Computer · '+s.difficulty:s.subject===actor?'You':'Player '+(s.index+1)}));
   session=next;
   if(next.status!=='active'&&next.view.phase!=='finished'){clear('Match ended: '+next.status);session=next;}
@@ -50,11 +56,14 @@ export function mountDominoesNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   busy=true;win.clearTimeout(timer);
   pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:kind,...(kind==='move'?{move}:{})};
   try{
+   storage.setItem(key(who),JSON.stringify({actor:who,id,seat:before.seat,body:pending}));
    if(await principal()!==who||!current())throw Error('Identity changed');
    const r=await client.request('/v1/classic-sessions/'+id+'/action',{method:'POST',body:pending});
    const ack=r.data?.acknowledgement;
    const accepted=normalizeDominoesSession(r,id);
+   if(r.status===400||r.status===403||r.status===409){if(await principal()===who)forget(who);}
    if(!accepted||ack?.requestId!==pending.requestId||ack.sequence!==pending.expectedSequence)throw Error('Action not confirmed');
+   if(await principal()!==who||!current())throw Error('Identity changed');forget(who);
    const next=await read();if(!next||next.sequence<accepted.sequence)throw Error('Action not synchronized');
    return next.view;
   }catch(e){if(current())clear('Checking authoritative match state…');throw e;}

@@ -85,6 +85,18 @@ jobs:
           node --input-type=module -e "import {readFileSync} from 'node:fs';import {validateRuntimeConfig} from './dist/core/runtime-config.js';const c=validateRuntimeConfig(JSON.parse(readFileSync('dist/runtime-config.json')));if(!c.features.dominoesRestricted||c.features.dominoesProduction)throw Error('incorrect activation')"
           node scripts/qualify-web.mjs | tee ../../qualification/dm-6/budget.log
           grep -F 'DM-6 bounded frontend bytes:' ../../qualification/dm-6/budget.log
+          grep -F 'DM-5 bounded frontend bytes:' ../../qualification/dm-6/budget.log
+          grep -F 'DM-2 Dominoes exact artwork budget:' ../../qualification/dm-6/budget.log
+          node scripts/verify-account-social-output.mjs enabled | tee ../../qualification/dm-6/publication.log
+          npm run check | tee ../../qualification/dm-6/security.log
+          if grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .; then
+            echo 'Frontend secret scan failed' >&2
+            exit 1
+          else
+            result=$?
+            test "$result" = 1
+          fi
+          echo 'Frontend secret scan passed' | tee -a ../../qualification/dm-6/security.log
           git rev-parse HEAD > ../../qualification/dm-6/frontend-head.txt
           sha256sum ../../qualification/dm-6/*.log ../../qualification/dm-6/frontend-head.txt > ../../qualification/dm-6/frontend.sha256
       - uses: actions/upload-artifact@v4
@@ -132,7 +144,24 @@ jobs:
           mkdir -p qualification/dm-62
           go test -tags 'account420_integration dm62_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestDM62AuthenticatedBrowser$' | tee qualification/dm-62/browser.log
           grep -F -- '--- PASS: TestDM62AuthenticatedBrowser' qualification/dm-62/browser.log
-          test "$(grep -c 'DM62 PASS seats=' qualification/dm-62/browser.log)" = 9
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from collections import Counter
+          root = Path("qualification/dm-62")
+          log = (root / "browser.log").read_text()
+          rows = re.findall(r"DM62 PASS seats=(\d+) mode=(\w+) viewport=(\d+x\d+)", log)
+          expected = Counter((str(n), mode, viewport) for n, viewport in [(2, "1366x768"), (3, "768x1024"), (4, "390x844")] for mode in ["human", "computer", "mixed"])
+          if Counter(rows) != expected or log.count("DM62 PASS seats=") != len(expected):
+              raise SystemExit("Missing, duplicated or unexpected DM-6.2 browser scenario")
+          images = list(root.glob("*.png"))
+          if len(images) != 18:
+              raise SystemExit("Expected 18 mandatory browser screenshots")
+          for image in images:
+              if image.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
+                  raise SystemExit(f"Invalid PNG screenshot: {image}")
+          print("DM-6.3 exact nine-scenario matrix and 18 screenshots verified")
+          PY
           git rev-parse HEAD > qualification/dm-62/head.txt
           sha256sum qualification/dm-62/*.png qualification/dm-62/browser.log qualification/dm-62/head.txt > qualification/dm-62/SHA256SUMS
       - uses: actions/upload-artifact@v4

@@ -32,6 +32,7 @@ type Candidate struct {
 var allowedSourceDomains = map[architecture.SourceBoundary]map[architecture.ResultDomain]struct{}{
 	architecture.SourceIndexer: {
 		architecture.DomainBlock: {}, architecture.DomainTransaction: {}, architecture.DomainAddress: {}, architecture.DomainContract: {},
+		architecture.DomainAsset: {}, architecture.DomainValidator: {},
 	},
 	architecture.SourceRegistry: {architecture.DomainService: {}},
 	architecture.SourceNames:    {architecture.DomainName: {}},

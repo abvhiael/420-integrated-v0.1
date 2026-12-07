@@ -26,7 +26,7 @@ func TestLoadConfigDefaultsAndOverrides(t *testing.T) {
 		"SEARCH_STALE_AFTER":               "90s",
 		"SEARCH_INDEXER_TIMEOUT":           "4s",
 		"SEARCH_SHUTDOWN_TIMEOUT":          "7s",
-		"SEARCH_PUBLIC_COMMONS_VISIBILITY": "public, discoverable,public",
+		"SEARCH_PUBLIC_COMMONS_VISIBILITY": "public, PUBLIC",
 	}))
 	if err != nil {
 		t.Fatal(err)
@@ -37,7 +37,7 @@ func TestLoadConfigDefaultsAndOverrides(t *testing.T) {
 	if cfg.StaleAfter != 90*time.Second || cfg.IndexerTimeout != 4*time.Second || cfg.ShutdownTimeout != 7*time.Second {
 		t.Fatalf("unexpected durations %#v", cfg)
 	}
-	if len(cfg.PublicCommonsVisibility) != 2 || cfg.PublicCommonsVisibility[0] != "public" || cfg.PublicCommonsVisibility[1] != "discoverable" {
+	if len(cfg.PublicCommonsVisibility) != 1 || cfg.PublicCommonsVisibility[0] != "public" {
 		t.Fatalf("visibility=%v", cfg.PublicCommonsVisibility)
 	}
 }

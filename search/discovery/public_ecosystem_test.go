@@ -43,7 +43,7 @@ func TestPublicEcosystemDomainsPreserveAuthority(t *testing.T) {
 		"420Rights:0xright": {Items: []indexerclient.ProtocolEvent{pe("420Rights", "ClaimDeclared", "0xright", "81", nil)}},
 		"420Pulse:0xpulse":  {Items: []indexerclient.ProtocolEvent{pe("420Pulse", "PublicationCreated", "0xpulse", "82", map[string]any{"active": true})}},
 	}}
-	d, _ := NewPublicEcosystemDiscovery(r, []string{"0xpublic"})
+	d, _ := NewPublicEcosystemDiscovery(r, []string{PublicCommonsVisibilityID})
 	d.now = func() time.Time { return time.Unix(2000000001, 0) }
 	market, _ := d.ResolveMarketListing(context.Background(), "0xlist")
 	rights, _ := d.ResolveRightsRecord(context.Background(), "0xright")
@@ -66,7 +66,7 @@ func TestCommonsFailsClosedOnPrivateVisibility(t *testing.T) {
 	r := &publicReaderStub{status: publicStatus(), pages: map[string]indexerclient.ProtocolEventPage{
 		"420Commons:0xspace": {Items: []indexerclient.ProtocolEvent{pe("420Commons", "SpaceCreated", "0xspace", "80", map[string]any{"visibility": "0xprivate"})}},
 	}}
-	d, _ := NewPublicEcosystemDiscovery(r, []string{"0xpublic"})
+	d, _ := NewPublicEcosystemDiscovery(r, []string{PublicCommonsVisibilityID})
 	got, err := d.ResolvePublicCommons(context.Background(), "0xspace")
 	if err != nil || len(got) != 0 {
 		t.Fatalf("private Commons leaked: %+v %v", got, err)
@@ -75,8 +75,7 @@ func TestCommonsFailsClosedOnPrivateVisibility(t *testing.T) {
 
 func TestCommonsRequiresExplicitPublicVisibilityConfig(t *testing.T) {
 	r := &publicReaderStub{status: publicStatus(), pages: map[string]indexerclient.ProtocolEventPage{}}
-	d, _ := NewPublicEcosystemDiscovery(r, nil)
-	if _, err := d.ResolvePublicCommons(context.Background(), "0xspace"); err == nil {
+	if _, err := NewPublicEcosystemDiscovery(r, nil); err == nil {
 		t.Fatal("expected fail-closed visibility configuration error")
 	}
 }
@@ -85,7 +84,7 @@ func TestInactivePublicObjectsAreExcluded(t *testing.T) {
 	r := &publicReaderStub{status: publicStatus(), pages: map[string]indexerclient.ProtocolEventPage{
 		"420Market:0xlist": {Items: []indexerclient.ProtocolEvent{pe("420Market", "ListingPublished", "0xlist", "80", nil), pe("420Market", "ListingCancelled", "0xlist", "91", nil)}},
 	}}
-	d, _ := NewPublicEcosystemDiscovery(r, []string{"0xpublic"})
+	d, _ := NewPublicEcosystemDiscovery(r, []string{PublicCommonsVisibilityID})
 	got, err := d.ResolveMarketListing(context.Background(), "0xlist")
 	if err != nil || len(got) != 0 {
 		t.Fatalf("inactive listing leaked: %+v %v", got, err)
@@ -94,7 +93,7 @@ func TestInactivePublicObjectsAreExcluded(t *testing.T) {
 
 func TestPublicEcosystemFailsClosedOnUnqualifiedIndexerAndTruncatedHistory(t *testing.T) {
 	r := &publicReaderStub{qualifiedErr: errors.New("down"), status: publicStatus(), pages: map[string]indexerclient.ProtocolEventPage{}}
-	d, _ := NewPublicEcosystemDiscovery(r, []string{"0xpublic"})
+	d, _ := NewPublicEcosystemDiscovery(r, []string{PublicCommonsVisibilityID})
 	if _, err := d.ResolvePublicPulse(context.Background(), "0xpulse"); err == nil {
 		t.Fatal("expected qualification failure")
 	}

@@ -13,6 +13,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/420integrated/420-integrated/search/discovery"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
 	searchruntime "github.com/420integrated/420-integrated/search/runtime"
@@ -117,8 +118,8 @@ func loadConfig(getenv func(string) string) (config, error) {
 	}
 	if value := strings.TrimSpace(getenv("SEARCH_PUBLIC_COMMONS_VISIBILITY")); value != "" {
 		cfg.PublicCommonsVisibility = splitCSV(value)
-		if len(cfg.PublicCommonsVisibility) == 0 {
-			return config{}, errors.New("SEARCH_PUBLIC_COMMONS_VISIBILITY must contain at least one visibility")
+		if err := discovery.ValidatePublicCommonsVisibility(cfg.PublicCommonsVisibility); err != nil {
+			return config{}, err
 		}
 	}
 	return cfg, nil

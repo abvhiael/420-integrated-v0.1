@@ -51,6 +51,18 @@ jobs:
       - name: Search unit and integration tests
         if: always()
         run: go test ./search/... -count=1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.0'
+      - name: Install locked Search browser fixture dependencies
+        working-directory: search/web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- playwright install --with-deps chromium
+      - name: Verify rendered Search privacy and browser logs
+        env:
+          SEARCH_BROWSER_TEST: '1'
+        run: go test ./search/cmd/search420 -run '^TestBrowserPublicAdmission$' -count=1 -v
       - name: Go vet
         if: always()
         run: go vet ./search/...

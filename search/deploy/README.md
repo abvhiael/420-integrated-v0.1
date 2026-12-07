@@ -23,7 +23,7 @@
 | `SEARCH_STALE_AFTER` | no | `2m` | Maximum accepted Indexer head age. |
 | `SEARCH_INDEXER_TIMEOUT` | no | `10s` | Timeout for Indexer HTTP calls. |
 | `SEARCH_SHUTDOWN_TIMEOUT` | no | `10s` | Graceful shutdown deadline. |
-| `SEARCH_PUBLIC_COMMONS_VISIBILITY` | no | `public` | Comma-separated canonical public Commons visibility values admitted to Search. |
+| `SEARCH_PUBLIC_COMMONS_VISIBILITY` | no | `public` | Canonical public Commons classification. Accepts `public` or the Commons V1 PUBLIC bytes32 ID. Private or restricted values prevent startup. |
 
 `SEARCH_INDEXER_URL` must be an HTTP(S) URL for 420Indexer. There is intentionally no `SEARCH_RPC_URL` or node420 endpoint.
 

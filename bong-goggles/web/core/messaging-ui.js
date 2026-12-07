@@ -22,3 +22,58 @@ export function renderMessagingRoute({viewer=null,projection=null,walletView=nul
  if(projection?.conversation)return renderThread({viewer,conversation:projection.conversation,envelopes:projection.envelopes??[],walletView,serviceReady:projection.serviceReady===true,currentEligibility:projection.currentEligibility===true,deviceReady:projection.deviceReady===true,epochCurrent:projection.epochCurrent===true});
  return renderInbox({viewer,inbox:projection?.inbox??null,walletView});
 }
+
+/** Mount a private thread only after the runtime supplies a device and authorized adapters. */
+export async function mountPrivateMessagingThread(root, view, client) {
+ const conversationId=view.conversation?.conversationId;
+ if(view.viewer?.toLowerCase()!==client.account || !view.walletView?.canWrite)throw new Error('messaging Wallet unavailable');
+ await client.context(conversationId);
+ root.innerHTML=renderThread(view);
+ const thread=root.querySelector('[data-conversation-id]');
+ const draft=thread?.querySelector('[data-message-draft]');
+ const send=thread?.querySelector('[data-action="message:send"]');
+ if(!draft||!send||send.disabled)return;
+ const attachment=document.createElement('input');
+ attachment.type='file'; attachment.setAttribute('aria-label','Private attachment');
+ draft.after(attachment);
+ const status=document.createElement('p');
+ status.setAttribute('role','status');
+ attachment.after(status);
+ draft.disabled=false;
+ draft.placeholder='Write a private message';
+ send.addEventListener('click',async()=>{
+  send.disabled=true;
+  try{
+   const file=attachment.files[0];
+   if(file&&file.size>512*1024)throw new Error('attachment too large');
+   await client.send(conversationId,draft.value,file?{name:file.name,bytes:new Uint8Array(await file.arrayBuffer())}:null);
+   draft.value='';attachment.value='';status.textContent='Submitted through Wallet.';
+  }catch{status.textContent='Message submission could not be confirmed. Check Wallet before retrying.';}
+  finally{send.disabled=false;}
+ });
+ const incoming=new Set((view.envelopes??[]).filter(e=>e.sender?.toLowerCase()!==client.account)
+  .map(e=>e.messageId??e.message_id));
+ for(const row of thread.querySelectorAll('[data-message-id]')){
+  if(!incoming.has(row.dataset.messageId))continue;
+  const open=document.createElement('button');
+  open.type='button';open.textContent='Open and acknowledge';
+  row.append(open);
+  open.addEventListener('click',async()=>{
+   open.disabled=true;
+   try{
+    const {content}=await client.receive(conversationId,row.dataset.messageId,{markRead:true});
+    const body=document.createElement('p');body.textContent=content.message;row.append(body);
+    if(content.attachment){
+     const save=document.createElement('button');save.type='button';save.textContent='Save private attachment';row.append(save);
+     save.addEventListener('click',()=>{
+      const bytes=Uint8Array.from(content.attachment.bytes.match(/../g)??[],pair=>Number.parseInt(pair,16));
+      const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+      const link=document.createElement('a');link.href=url;link.download=content.attachment.name;link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+     });
+    }
+    open.remove();
+   }catch{status.textContent='The private message could not be opened and acknowledged.';open.disabled=false;}
+  });
+ }
+}

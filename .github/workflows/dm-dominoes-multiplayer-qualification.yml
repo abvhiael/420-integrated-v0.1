@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           mkdir -p qualification/dm-6
-          go test -count=1 -timeout=25m -v ./services/bong-goggles-account-social -run '^TestDM6' | tee qualification/dm-6/backend.log
+          go test -tags dm6_matrix -count=1 -timeout=25m -v ./services/bong-goggles-account-social -run '^TestDM6' | tee qualification/dm-6/backend.log
           grep -F -- '--- PASS: TestDM6AuthoritativeMatrix' qualification/dm-6/backend.log
           grep -F -- '--- PASS: TestDM6PostgreSQLMultiplayer' qualification/dm-6/backend.log
           grep -F 'DM-6 authoritative matches=60' qualification/dm-6/backend.log

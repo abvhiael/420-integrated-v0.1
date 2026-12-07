@@ -1,56 +1,78 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"os"
-	"sort"
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/search/httpapi"
+	"github.com/420integrated/420-integrated/search/indexerclient"
 	"github.com/420integrated/420-integrated/search/pagination"
+	"github.com/420integrated/420-integrated/search/qualification"
+	searchruntime "github.com/420integrated/420-integrated/search/runtime"
 )
 
 type check struct {
-	Name   string `json:"name"`
-	Passed bool   `json:"passed"`
-	Detail string `json:"detail,omitempty"`
+	Name   string        `json:"name"`
+	Passed bool          `json:"passed"`
+	Detail string        `json:"detail,omitempty"`
+	Seed   *seedEvidence `json:"seed,omitempty"`
 }
 
 type report struct {
-	Phase       string         `json:"phase"`
-	SearchURL   string         `json:"searchUrl"`
-	StartedAt   time.Time      `json:"startedAt"`
-	CompletedAt time.Time      `json:"completedAt"`
-	Passed      bool           `json:"passed"`
-	Checks      []check        `json:"checks"`
-	Samples     map[string]any `json:"samples,omitempty"`
+	Phase       string      `json:"phase"`
+	Mode        string      `json:"mode"`
+	SearchURL   string      `json:"searchUrl"`
+	StartedAt   time.Time   `json:"startedAt"`
+	CompletedAt time.Time   `json:"completedAt"`
+	Passed      bool        `json:"passed"`
+	Qualified   bool        `json:"qualified"`
+	Deployment  *deployment `json:"deployment,omitempty"`
+	Checks      []check     `json:"checks"`
 }
 
 type validator struct {
-	baseURL string
-	http    *http.Client
-	query   string
-	report  report
-}
-
-var allowedDomains = map[string]bool{
-	"block": true, "transaction": true, "address": true, "contract": true, "service": true, "name": true,
-	"public_identity": true, "asset": true, "validator": true, "market_listing": true, "rights_record": true,
-	"public_commons": true, "public_pulse": true,
+	http       *http.Client
+	query      string
+	deployment *deployment
+	report     report
 }
 
 func main() {
-	baseURL := strings.TrimRight(strings.TrimSpace(os.Getenv("SEARCH_LIVE_URL")), "/")
-	if baseURL == "" {
-		fatal(errors.New("SEARCH_LIVE_URL is required"))
+	mode := os.Getenv("SEARCH_LIVE_MODE")
+	switch mode {
+	case "", "release":
+		mode = "release"
+	case "diagnostic":
+	default:
+		fatal(errors.New("SEARCH_LIVE_MODE must be release or diagnostic"))
 	}
-	u, err := url.Parse(baseURL)
-	if err != nil || u.Scheme == "" || u.Host == "" {
-		fatal(errors.New("SEARCH_LIVE_URL must be an absolute http(s) URL"))
+
+	var expected *deployment
+	baseURL := strings.TrimRight(strings.TrimSpace(os.Getenv("SEARCH_LIVE_URL")), "/")
+	if mode == "release" {
+		file, err := os.Open(os.Getenv("SEARCH_LIVE_MANIFEST"))
+		if err != nil {
+			fatal(fmt.Errorf("release qualification requires SEARCH_LIVE_MANIFEST: %w", err))
+		}
+		expected, err = readDeployment(file)
+		file.Close()
+		if err != nil {
+			fatal(err)
+		}
+		if baseURL != "" && baseURL != expected.SearchURL {
+			fatal(errors.New("SEARCH_LIVE_URL differs from release manifest"))
+		}
+		baseURL = expected.SearchURL
+	} else if !validEndpoint(baseURL) || os.Getenv("SEARCH_LIVE_MANIFEST") != "" {
+		fatal(errors.New("diagnostic mode requires SEARCH_LIVE_URL and no release manifest"))
 	}
 	timeout := 15 * time.Second
 	if raw := strings.TrimSpace(os.Getenv("SEARCH_LIVE_TIMEOUT")); raw != "" {
@@ -64,8 +86,11 @@ func main() {
 	if query == "" {
 		query = "420"
 	}
-	v := newValidator(baseURL, &http.Client{Timeout: timeout}, query)
-	result := v.run()
+
+	client := &http.Client{Timeout: timeout, CheckRedirect: func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}}
+	result := newValidator(baseURL, client, query, expected).run()
 	encoded, _ := json.MarshalIndent(result, "", "  ")
 	fmt.Println(string(encoded))
 	if !result.Passed {
@@ -73,195 +98,178 @@ func main() {
 	}
 }
 
-func newValidator(baseURL string, hc *http.Client, query string) *validator {
-	started := time.Now().UTC()
-	return &validator{baseURL: strings.TrimRight(baseURL, "/"), http: hc, query: query, report: report{Phase: "SEARCH-9", SearchURL: strings.TrimRight(baseURL, "/"), StartedAt: started, Passed: true, Samples: map[string]any{}}}
+func newValidator(baseURL string, client *http.Client, query string, expected *deployment) *validator {
+	mode := "diagnostic"
+	if expected != nil {
+		mode = "release"
+	}
+	return &validator{http: client, query: query, deployment: expected, report: report{
+		Phase: "SEARCH-9", Mode: mode, SearchURL: baseURL, StartedAt: time.Now().UTC(), Passed: true, Deployment: expected,
+	}}
 }
 
 func (v *validator) run() report {
-	v.operational("health", "/v1/health")
-	v.operational("readiness", "/v1/readiness")
-	status := v.operational("status", "/v1/status")
-	if status != nil {
-		v.report.Samples["indexedHeight"] = uint64(number(status["indexedHeight"]))
-		for _, field := range []string{"indexedBlockHash", "finalityMode", "confirmations", "safeHeight", "finalizedHeight"} {
-			if value, present := status[field]; present {
-				v.report.Samples[field] = value
-			}
+	for _, path := range []string{"health", "readiness", "status"} {
+		var status httpapi.OperationalStatus
+		err := v.get("/v1/"+path, http.StatusOK, &status)
+		if err == nil && (!status.OK || status.State != "ready") {
+			err = errors.New("Search is not ready")
 		}
+		if err == nil {
+			err = v.validateSnapshot(status.Snapshot)
+		}
+		v.record("search."+path, err, nil)
 	}
-	caps := v.require("capabilities", "/v1/capabilities")
-	if caps != nil {
-		if stringValue(caps["api"]) != "420-search-http-v1" {
-			v.fail("capabilities.api", fmt.Sprintf("api=%v", caps["api"]))
-		} else {
-			v.pass("capabilities.api", "420-search-http-v1")
-		}
-		if stringValue(caps["cursorSchema"]) != pagination.CursorSchema {
-			v.fail("capabilities.cursor", fmt.Sprintf("cursorSchema=%v", caps["cursorSchema"]))
-		} else {
-			v.pass("capabilities.cursor", pagination.CursorSchema)
-		}
+	var caps struct {
+		API          string `json:"api"`
+		CursorSchema string `json:"cursorSchema"`
 	}
-	search := v.require("search", "/v1/search?q="+url.QueryEscape(v.query)+"&limit=25")
-	if search != nil {
-		v.validateSearch(search)
+	err := v.get("/v1/capabilities", http.StatusOK, &caps)
+	if err == nil && (caps.API != "420-search-http-v1" || caps.CursorSchema != pagination.CursorSchema) {
+		err = errors.New("unexpected Search API or cursor schema")
+	}
+	v.record("search.capabilities", err, nil)
+
+	body, err := v.search(v.query)
+	if err == nil {
+		err = v.validateSnapshot(body.Snapshot)
+	}
+	if err == nil {
+		err = validateRows(body.Results)
+	}
+	v.record("search.public-query", err, nil)
+	for _, domain := range []string{"messenger", "private_identity", "raw_attention_telemetry"} {
+		err := v.get("/v1/search?q="+url.QueryEscape("domain:"+domain+" probe"), http.StatusBadRequest, nil)
+		v.record("privacy."+domain, err, nil)
 	}
 
-	// Fail closed if a private-only domain is requested. Private Messenger,
-	// private Commons, private Identity, encrypted Resource payloads and raw
-	// Attention telemetry are intentionally outside the Search domain grammar.
-	for _, q := range []string{"domain:messenger probe", "domain:private_identity probe", "domain:raw_attention_telemetry probe"} {
-		v.requireStatus("privacy-exclusion "+q, "/v1/search?q="+url.QueryEscape(q), http.StatusBadRequest)
-	}
-
-	// Exact public-domain probes are optional seed checks. When supplied they
-	// must resolve through Search and carry qualified provenance.
-	probes := []struct{ env, prefix, name string }{
-		{"SEARCH_LIVE_BLOCK", "block:", "block"}, {"SEARCH_LIVE_TX", "tx:", "transaction"},
-		{"SEARCH_LIVE_ADDRESS", "address:", "address"}, {"SEARCH_LIVE_SERVICE", "service:", "service"},
-		{"SEARCH_LIVE_NAME_HASH", "name:", "name"}, {"SEARCH_LIVE_IDENTITY", "identity:", "public-identity"},
-		{"SEARCH_LIVE_ASSET", "asset:", "asset"}, {"SEARCH_LIVE_VALIDATOR", "validator:", "validator"},
-		{"SEARCH_LIVE_MARKET", "market:", "market"}, {"SEARCH_LIVE_RIGHTS", "rights:", "rights"},
-		{"SEARCH_LIVE_COMMONS", "commons:", "commons"}, {"SEARCH_LIVE_PULSE", "pulse:", "pulse"},
-	}
-	for _, p := range probes {
-		if value := strings.TrimSpace(os.Getenv(p.env)); value != "" {
-			body := v.require("probe."+p.name, "/v1/search?q="+url.QueryEscape(p.prefix+value)+"&limit=5")
-			if body != nil {
-				v.validateSearch(body)
-			}
+	if v.deployment != nil {
+		v.record("indexer.before-seeds", v.verifyIndexer(true), nil)
+		for _, seed := range v.deployment.Seeds {
+			evidence, err := v.verifySeed(seed)
+			v.record("seed."+string(seed.Domain), err, evidence)
 		}
+		v.record("indexer.after-seeds", v.verifyIndexer(false), nil)
+		v.record("search.after-seeds", v.verifySearchStatus(), nil)
 	}
 	v.report.CompletedAt = time.Now().UTC()
+	v.report.Qualified = v.deployment != nil && v.report.Passed
 	return v.report
 }
 
-func (v *validator) operational(name, path string) map[string]any {
-	body := v.require(name, path)
-	if body == nil {
-		return nil
+func (v *validator) verifySearchStatus() error {
+	var status httpapi.OperationalStatus
+	if err := v.get("/v1/status", http.StatusOK, &status); err != nil {
+		return err
 	}
-	ok, _ := body["ok"].(bool)
-	if !ok || stringValue(body["state"]) != "ready" {
-		v.fail(name+".contract", fmt.Sprintf("ok=%v state=%v", body["ok"], body["state"]))
-	} else {
-		v.validateCheckpoint(name+".contract", body)
+	if !status.OK || status.State != "ready" {
+		return errors.New("Search is not ready after seed checks")
 	}
-	return body
+	return v.validateSnapshot(status.Snapshot)
 }
 
-func (v *validator) validateCheckpoint(name string, raw any) {
-	var snapshot pagination.Snapshot
-	encoded, err := json.Marshal(raw)
-	if err == nil {
-		err = json.Unmarshal(encoded, &snapshot)
+func (v *validator) validateSnapshot(snapshot pagination.Snapshot) error {
+	if err := snapshot.Validate(); err != nil {
+		return err
 	}
-	if err == nil {
-		err = snapshot.Validate()
+	if v.deployment != nil && snapshot != v.deployment.Checkpoint {
+		return errors.New("response does not match the recorded deployment checkpoint")
 	}
+	return nil
+}
+
+func (v *validator) get(path string, expectedStatus int, out any) error {
+	req, err := http.NewRequest(http.MethodGet, v.report.SearchURL+path, nil)
 	if err != nil {
-		v.fail(name, err.Error())
-		return
+		return err
 	}
-	v.pass(name, fmt.Sprintf("indexed=%d hash=%s policy=%s", snapshot.IndexedHeight, snapshot.IndexedBlockHash, snapshot.FinalityMode))
-}
-
-func (v *validator) validateSearch(body map[string]any) {
-	v.validateCheckpoint("search.snapshot", body["snapshot"])
-	rows, _ := body["results"].([]any)
-	domains := map[string]struct{}{}
-	for _, raw := range rows {
-		row, ok := raw.(map[string]any)
-		if !ok {
-			v.fail("search.result", "result is not object")
-			continue
-		}
-		domain := stringValue(row["domain"])
-		if !allowedDomains[domain] {
-			v.fail("search.domain", "unexpected domain "+domain)
-			continue
-		}
-		domains[domain] = struct{}{}
-		prov, ok := row["provenance"].(map[string]any)
-		if !ok || strings.TrimSpace(stringValue(prov["source"])) == "" || strings.TrimSpace(stringValue(prov["authority"])) == "" {
-			v.fail("search.provenance", "missing qualified source/authority")
-			continue
-		}
-		if strings.Contains(strings.ToLower(stringValue(prov["source"])), "private") {
-			v.fail("search.privacy", "private source exposed: "+stringValue(prov["source"]))
-		}
-	}
-	keys := make([]string, 0, len(domains))
-	for d := range domains {
-		keys = append(keys, d)
-	}
-	sort.Strings(keys)
-	v.report.Samples["resultDomains"] = keys
-	v.pass("search.allowed-domains", fmt.Sprintf("results=%d domains=%v", len(rows), keys))
-}
-
-func (v *validator) require(name, path string) map[string]any {
-	req, err := http.NewRequest(http.MethodGet, v.baseURL+path, nil)
-	if err != nil {
-		v.fail(name, err.Error())
-		return nil
-	}
+	req.Header.Set("Cache-Control", "no-cache")
 	resp, err := v.http.Do(req)
 	if err != nil {
-		v.fail(name, err.Error())
-		return nil
+		return err
 	}
 	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		v.fail(name, "HTTP "+resp.Status)
+	if resp.StatusCode != expectedStatus {
+		return fmt.Errorf("HTTP %d, expected %d", resp.StatusCode, expectedStatus)
+	}
+	if d := v.deployment; d != nil {
+		release := resp.Header.Values(qualification.ReleaseHeader)
+		indexer := resp.Header.Values(qualification.IndexerHeader)
+		if len(release) != 1 || release[0] != d.ReleaseSHA ||
+			len(indexer) != 1 || indexer[0] != qualification.IndexerIdentity(d.IndexerURL) {
+			return errors.New("Search release or configured Indexer identity does not match manifest")
+		}
+	}
+	if out == nil {
 		return nil
 	}
-	body := map[string]any{}
-	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
-		v.fail(name, "invalid JSON: "+err.Error())
-		return nil
-	}
-	v.pass(name, resp.Status)
-	return body
+	return readJSON(io.LimitReader(resp.Body, 16<<20), out, false)
 }
 
-func (v *validator) requireStatus(name, path string, expected int) {
-	req, err := http.NewRequest(http.MethodGet, v.baseURL+path, nil)
+func (v *validator) verifyIndexer(genesis bool) error {
+	d := v.deployment
+	client, err := indexerclient.NewWithHTTPClient(d.IndexerURL, d.ChainID, 0, v.http)
 	if err != nil {
-		v.fail(name, err.Error())
-		return
+		return err
 	}
-	resp, err := v.http.Do(req)
+	ctx := context.Background()
+	if genesis {
+		if err := client.Qualified(ctx); err != nil {
+			return err
+		}
+		block, err := client.Block(ctx, "0")
+		if err != nil {
+			return fmt.Errorf("read Indexer genesis: %w", err)
+		}
+		if block.Number != "0" || !strings.EqualFold(block.Hash, d.GenesisHash) {
+			return errors.New("Indexer genesis does not match manifest")
+		}
+	}
+	status, err := client.Status(ctx)
 	if err != nil {
-		v.fail(name, err.Error())
-		return
+		return err
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != expected {
-		v.fail(name, fmt.Sprintf("HTTP %d expected %d", resp.StatusCode, expected))
-		return
+	snapshot, err := searchruntime.SnapshotFromStatus(status)
+	if err != nil {
+		return err
 	}
-	v.pass(name, resp.Status)
+	return v.validateSnapshot(snapshot)
 }
 
-func (v *validator) pass(name, detail string) {
-	v.report.Checks = append(v.report.Checks, check{Name: name, Passed: true, Detail: detail})
+func (v *validator) search(query string) (httpapi.SearchResponse, error) {
+	var body httpapi.SearchResponse
+	err := v.get("/v1/search?q="+url.QueryEscape(query)+"&limit=25", http.StatusOK, &body)
+	return body, err
 }
-func (v *validator) fail(name, detail string) {
-	v.report.Passed = false
-	v.report.Checks = append(v.report.Checks, check{Name: name, Passed: false, Detail: detail})
-}
-func number(v any) float64 {
-	if n, ok := v.(float64); ok {
-		return n
+
+func (v *validator) record(name string, err error, evidence *seedEvidence) {
+	row := check{Name: name, Passed: err == nil, Seed: evidence}
+	if err != nil {
+		row.Detail = err.Error()
+		v.report.Passed = false
 	}
-	return -1
+	v.report.Checks = append(v.report.Checks, row)
 }
-func stringValue(v any) string {
-	if s, ok := v.(string); ok {
-		return s
+
+func validEndpoint(value string) bool {
+	u, err := url.Parse(value)
+	return err == nil && (u.Scheme == "https" || u.Scheme == "http") && u.Host != "" &&
+		u.User == nil && u.RawQuery == "" && !u.ForceQuery && u.Fragment == "" &&
+		strings.TrimSpace(value) == value && !strings.HasSuffix(value, "/")
+}
+
+func readJSON(r io.Reader, out any, strict bool) error {
+	decoder := json.NewDecoder(r)
+	if strict {
+		decoder.DisallowUnknownFields()
 	}
-	return ""
+	if err := decoder.Decode(out); err != nil {
+		return err
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		return errors.New("expected exactly one JSON value")
+	}
+	return nil
 }
+
 func fatal(err error) { fmt.Fprintln(os.Stderr, err); os.Exit(2) }

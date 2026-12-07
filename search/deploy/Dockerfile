@@ -1,7 +1,8 @@
 FROM golang:1.23-alpine AS build
 WORKDIR /src
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/search420 ./search/cmd/search420
+ARG SEARCH_RELEASE_SHA
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w -X main.releaseSHA=${SEARCH_RELEASE_SHA}" -o /out/search420 ./search/cmd/search420
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/searchsmoke ./search/cmd/searchsmoke
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/searchlivevalidate ./search/cmd/searchlivevalidate
 

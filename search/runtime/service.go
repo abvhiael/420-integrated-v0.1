@@ -129,7 +129,7 @@ func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]s
 	if err != nil {
 		return nil, pagination.Snapshot{}, publicBackendError(err)
 	}
-	snapshot, err := checkpoint(status)
+	snapshot, err := SnapshotFromStatus(status)
 	if err != nil {
 		return nil, pagination.Snapshot{}, publicBackendError(err)
 	}
@@ -220,14 +220,15 @@ func (s *Service) operational(ctx context.Context) (httpapi.OperationalStatus, e
 	if err != nil {
 		return degraded(classifyReason(err)), nil
 	}
-	snapshot, err := checkpoint(status)
+	snapshot, err := SnapshotFromStatus(status)
 	if err != nil {
 		return degraded("invalid indexed checkpoint"), nil
 	}
 	return httpapi.OperationalStatus{OK: true, State: "ready", Snapshot: snapshot}, nil
 }
 
-func checkpoint(status indexerclient.Status) (pagination.Snapshot, error) {
+// SnapshotFromStatus translates the Indexer policy into Search checkpoint semantics.
+func SnapshotFromStatus(status indexerclient.Status) (pagination.Snapshot, error) {
 	chainID, err := strconv.ParseUint(status.ChainID, 10, 64)
 	if err != nil {
 		return pagination.Snapshot{}, err

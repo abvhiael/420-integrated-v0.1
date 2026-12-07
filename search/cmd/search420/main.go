@@ -16,9 +16,13 @@ import (
 	"github.com/420integrated/420-integrated/search/discovery"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
+	"github.com/420integrated/420-integrated/search/qualification"
 	searchruntime "github.com/420integrated/420-integrated/search/runtime"
 	searchweb "github.com/420integrated/420-integrated/search/web"
 )
+
+// releaseSHA is injected when building the release image.
+var releaseSHA string
 
 type config struct {
 	ListenAddr              string
@@ -167,8 +171,15 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	if err != nil {
 		return nil, err
 	}
+	indexerIdentity := qualification.IndexerIdentity(cfg.IndexerURL)
 	mux := http.NewServeMux()
-	mux.Handle("/v1/", api)
+	mux.Handle("/v1/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if qualification.IsDigest(releaseSHA, 20) {
+			w.Header().Set(qualification.ReleaseHeader, releaseSHA)
+			w.Header().Set(qualification.IndexerHeader, indexerIdentity)
+		}
+		api.ServeHTTP(w, r)
+	}))
 	mux.Handle("/", searchweb.Handler())
 	return &http.Server{
 		Addr: cfg.ListenAddr, Handler: mux,

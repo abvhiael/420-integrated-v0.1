@@ -1,46 +1,109 @@
 {
-  "schema": "420-search-testnet-validation-v1",
-  "phase": "SEARCH-9",
-  "service": "420Search",
-  "required": {
-    "runtime": "search420",
-    "dataSource": "420Indexer",
-    "canonicalAuthority": false,
-    "directRpc": false,
-    "health": "/v1/health",
-    "readiness": "/v1/readiness",
-    "status": "/v1/status",
-    "capabilities": "/v1/capabilities",
-    "search": "/v1/search"
+  "schema": "420-search-release-qualification-v1",
+  "releaseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "searchUrl": "https://search.testnet.example",
+  "indexerUrl": "https://indexer.testnet.example",
+  "chainId": 420,
+  "genesisHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "checkpoint": {
+    "chainId": 420,
+    "indexedHeight": 100,
+    "indexedBlockHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "finalityMode": "finalized",
+    "safeHeight": 100,
+    "finalizedHeight": 100
   },
-  "qualification": {
-    "snapshot": "indexedHeight > 0 && finalizedHeight <= indexedHeight",
-    "provenance": "every emitted result carries non-empty source and authority",
-    "privacy": [
-      "private_messenger",
-      "private_commons",
-      "private_identity",
-      "encrypted_resource_payload",
-      "raw_attention_telemetry"
-    ],
-    "allowedDomains": [
-      "block",
-      "transaction",
-      "address",
-      "contract",
-      "service",
-      "name",
-      "public_identity",
-      "asset",
-      "validator",
-      "market_listing",
-      "rights_record",
-      "public_commons",
-      "public_pulse"
-    ]
-  },
-  "commands": {
-    "smoke": "SEARCH_SMOKE_URL=https://search.testnet.example searchsmoke",
-    "live": "SEARCH_LIVE_URL=https://search.testnet.example searchlivevalidate"
-  }
+  "seeds": [
+    {
+      "domain": "block",
+      "query": "block:90",
+      "sourceKey": "90",
+      "source": "420Indexer",
+      "authority": "420Indexer projection of canonical chain state"
+    },
+    {
+      "domain": "transaction",
+      "query": "tx:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Indexer",
+      "authority": "420Indexer projection of canonical chain state"
+    },
+    {
+      "domain": "address",
+      "query": "address:0x1111111111111111111111111111111111111111",
+      "sourceKey": "0x1111111111111111111111111111111111111111",
+      "source": "420Indexer",
+      "authority": "420Indexer projection of canonical chain state"
+    },
+    {
+      "domain": "contract",
+      "query": "contract:0x3333333333333333333333333333333333333333",
+      "sourceKey": "0x3333333333333333333333333333333333333333",
+      "source": "420Indexer",
+      "authority": "420Indexer projection of canonical chain state"
+    },
+    {
+      "domain": "service",
+      "query": "service:420/service/search/v1",
+      "sourceKey": "420/service/search/v1",
+      "source": "420Registry",
+      "authority": "420Registry / ProtocolRegistry"
+    },
+    {
+      "domain": "name",
+      "query": "name:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Names",
+      "authority": "420Names / Names420"
+    },
+    {
+      "domain": "public_identity",
+      "query": "identity:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Identity:public",
+      "authority": "420Identity / Identity420 public on-chain anchor"
+    },
+    {
+      "domain": "asset",
+      "query": "asset:0x1111111111111111111111111111111111111111",
+      "sourceKey": "0x1111111111111111111111111111111111111111",
+      "source": "420Indexer",
+      "authority": "canonical chain/token transfer state via qualified 420Indexer projection"
+    },
+    {
+      "domain": "validator",
+      "query": "validator:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Indexer",
+      "authority": "ValidatorRegistry canonical lifecycle via qualified 420Indexer 420Stake projection"
+    },
+    {
+      "domain": "market_listing",
+      "query": "market:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Market:public",
+      "authority": "420Market ListingRegistry420 via qualified 420Indexer projection"
+    },
+    {
+      "domain": "rights_record",
+      "query": "rights:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Rights:public",
+      "authority": "420Rights canonical public registries via qualified 420Indexer projection"
+    },
+    {
+      "domain": "public_commons",
+      "query": "commons:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Commons:public",
+      "authority": "420Commons SpaceRegistry420 public state via qualified 420Indexer projection"
+    },
+    {
+      "domain": "public_pulse",
+      "query": "pulse:0x2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "420Pulse:public",
+      "authority": "420Pulse PublicationRegistry420 public state via qualified 420Indexer projection"
+    }
+  ]
 }

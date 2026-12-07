@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {Readable} from 'node:stream';
 import {generateKeyPairSync} from 'node:crypto';
 import {AiClientController420} from '../../../ai/web/core/controller.js';
 import {keccak256,selector,uintWord} from '../../../ai/web/core/abi.js';
@@ -15,7 +17,7 @@ const requester=address('a'),jobManager=address('b'),aiAdapter=address('c'),comp
 const prompt='private prompt marker 9db591',output='private result marker 3407c5';
 const now=1700000000000;
 
-test('Wallet receipt gates encrypted delivery and canonical settlement gates private retrieval',async()=>{
+test('Wallet receipt gates encrypted delivery and canonical settlement gates private retrieval',async t=>{
   const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
   const providerPublicKey=Buffer.from(await crypto.subtle.exportKey('raw',pair.publicKey)).toString('hex');
   const networkTraffic=[],privateTraffic=[],logs=[],publicReceipts=[],records=new Map(),states=new Map();
@@ -69,13 +71,26 @@ test('Wallet receipt gates encrypted delivery and canonical settlement gates pri
     jobForRequest:createPrivateJobResolver420({rpc,chainId:'0x420',computeGraphHash:id('f'),aiAdapter,computeJobs,entitlements})};
   const privateDelivery=new PrivateExecution420({canonical,providerKey:pair.privateKey,origin,now:()=>now,
     store:{get:async k=>records.get(k),put:async(k,v)=>records.set(k,structuredClone(v))}});
+  const server=createServer(async (incoming,outgoing)=>{
+    const options={method:incoming.method,headers:incoming.headers};
+    if(incoming.method==='POST')Object.assign(options,{body:Readable.toWeb(incoming),duplex:'half'});
+    const request=new Request(origin+incoming.url,options);
+    const response=await privateDelivery.handle(request);
+    outgoing.writeHead(response.status,Object.fromEntries(response.headers));
+    outgoing.end(Buffer.from(await response.arrayBuffer()));
+  });
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const endpoint='http://127.0.0.1:'+server.address().port;
   const controller=new AiClientController420({
     config:{network:{chainId:'0x420'},contracts:{jobManager},features:{walletConnection:true,requestCreation:true},
       privateExecution:{providerPublicKey}},
     ethereum:{request:async({method,params})=>{networkTraffic.push({method,params});return rpc(method,params);}},
     fetchImpl:async(path,options)=>{
       privateTraffic.push(JSON.parse(options.body));
-      return privateDelivery.handle(new Request(origin+path,{...options,headers:{...options.headers,Origin:origin}}));
+      const response=await fetch(endpoint+path,{...options,headers:{...options.headers,Origin:origin}});
+      assert.equal(response.headers.get('cache-control'),'no-store');
+      return response;
     }
   });
   await controller.connect();
@@ -117,6 +132,9 @@ test('Wallet receipt gates encrypted delivery and canonical settlement gates pri
   paid=true;
   await assert.rejects(privateDelivery.retrieve({requestId,proof:'00'.repeat(32)}),/denied/);
   assert.equal(await controller.retrievePrivateResult(requestId),output);
+  const anonymous=await fetch(endpoint+'/v1/private-execution?requestId='+requestId);
+  assert.equal(anonymous.status,409);
+  assert.deepEqual(await anonymous.json(),{error:'PRIVATE_EXECUTION_UNAVAILABLE'});
   await runtime.process(jobId);
   assert.equal(publicReceipts.length,1);
 

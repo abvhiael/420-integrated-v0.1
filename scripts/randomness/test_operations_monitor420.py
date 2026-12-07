@@ -51,6 +51,12 @@ class OperationsRehearsal(unittest.TestCase):
             inspect(self.cursor, self.rpc, self.settings, 150)
         self.cursor.execute.assert_called_once()
 
+    def test_conflicting_finalized_hash_does_not_publish_counters(self):
+        self.blocks["finalized"]["hash"] = self.anchor
+        with self.assertRaisesRegex(ValueError, "finalized block hash mismatch"):
+            inspect(self.cursor, self.rpc, self.settings, 150)
+        self.cursor.execute.assert_called_once()
+
     def test_forked_snapshot_does_not_publish_counters(self):
         self.blocks["0x2"]["hash"] = self.anchor
         with self.assertRaisesRegex(ValueError, "identity mismatch"):

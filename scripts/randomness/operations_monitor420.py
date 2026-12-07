@@ -108,6 +108,8 @@ def inspect(cursor, rpc, settings, now):
     finalized = rpc("eth_getBlockByNumber", ["finalized", False])
     if finalized is None or int(finalized["number"], 16) < height:
         raise ValueError("monitor snapshot not finalized by RPC")
+    if int(finalized["number"], 16) == height and finalized["hash"] != snapshot_hash:
+        raise ValueError("monitor finalized block hash mismatch")
     cursor.execute(COUNTS, dict(settings, height=height, timestamp=timestamp))
     counts = cursor.fetchone()
     if counts is None:

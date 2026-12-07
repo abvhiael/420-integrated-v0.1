@@ -33,7 +33,8 @@ export function executionGate({config,wallet,review,intent}={}) {
     return {ok:false,reason:'UNEXPECTED_TRANSACTION_TARGET'};
   }
   const value=tx.value??'0x0';
-  if(review.kind!==intent.kind||tx.data?.toLowerCase()!==expected.data||
+  if((intent.kind==='claim-unused'&&review.refundAmount!==intent.refundAmount)||
+    review.kind!==intent.kind||tx.data?.toLowerCase()!==expected.data||
     !/^0x[0-9a-f]{1,64}$/i.test(value)||BigInt(value)!==BigInt(expected.value)){
     return {ok:false,reason:'ATTENTION_REVIEW_MISMATCH'};
   }

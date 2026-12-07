@@ -55,6 +55,8 @@
       <div><small>Per-account cap</small><strong id="campaign-cap"></strong></div>
       <div><small>Reserved</small><strong id="campaign-reserved"></strong></div>
       <div><small>Paid</small><strong id="campaign-paid"></strong></div>
+      <div><small>Refunded</small><strong id="campaign-refunded"></strong></div>
+      <div><small>Currently refundable</small><strong id="campaign-refundable"></strong></div>
       <div><small>Window</small><span id="campaign-window"></span></div>
     </div>
     <details>
@@ -126,6 +128,7 @@
       <button data-lifecycle="pause-campaign" type="button">Review pause</button>
       <button data-lifecycle="close-campaign" type="button">Review close</button>
       <button data-lifecycle="cancel-campaign" type="button">Review cancel</button>
+      <button id="review-refund" type="button" disabled>Review unused funds refund</button>
     </div>
   </section>
 
@@ -134,7 +137,8 @@
     <p><strong id="review-kind"></strong> · <span id="review-summary"></span></p>
     <dl>
       <dt>Target</dt><dd><code id="review-target"></code></dd>
-      <dt>Value</dt><dd><code id="review-value"></code></dd>
+      <dt>Transaction value</dt><dd><code id="review-value"></code></dd>
+      <dt id="review-refund-label" hidden>Expected refund</dt><dd id="review-refund-value" hidden></dd>
       <dt>Calldata</dt><dd><code id="review-data"></code></dd>
       <dt>Source block</dt><dd><code id="review-block"></code></dd>
     </dl>

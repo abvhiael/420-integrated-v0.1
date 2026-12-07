@@ -18,8 +18,16 @@ function refreshActionLocks(){
   for(const f of ['#global-consent-form button','#campaign-consent-form button']){const b=$(f);if(b){b.dataset.locked=String(!(connected&&feature('consentManagement')));b.disabled=b.dataset.locked==='true';}}
   const claim=$('#review-claim');if(claim){const ready=connected&&feature('rewardClaims')&&state.reward?.state==='RESERVED';claim.dataset.locked=String(!ready);claim.disabled=!ready;}
   for(const el of document.querySelectorAll('#sponsor-panel button')){const ready=connected&&feature('sponsorCampaignManagement');el.dataset.locked=String(!ready);el.disabled=!ready;}
+  const refund=$('#review-refund');
+  refund.dataset.locked=String(!canRefund());
+  refund.disabled=refund.dataset.locked==='true';
   $('#submit-review').disabled=!state.review;
   $('#connect-wallet').disabled=!feature('walletConnection');
+}
+function canRefund(){
+  const campaign=state.selected;
+  return feature('sponsorCampaignManagement')&&campaign?.sponsor===state.wallet?.account&&
+    campaign?.refundable>0n&&campaign.campaignId.toLowerCase()===$('#sponsor-campaign-id').value.trim().toLowerCase();
 }
 function campaignButton(c){
   const b=document.createElement('button');b.type='button';b.className='campaign-card';
@@ -32,7 +40,7 @@ function campaignButton(c){
 function renderCampaigns(){const list=$('#campaign-list');list.replaceChildren(...state.campaigns.map(campaignButton));$('#campaign-empty').hidden=state.campaigns.length>0;}
 function renderCampaign(c){
   state.selected=c;$('#campaign-detail').hidden=false;
-  const pairs=[['#campaign-id',c.campaignId],['#campaign-state',c.state],['#campaign-sponsor',c.sponsor],['#campaign-verifier',c.verifier],['#campaign-budget',format420(c.declaredBudget)],['#campaign-funded',format420(c.funded)],['#campaign-rate',format420(c.rewardPerUnit)],['#campaign-cap',format420(c.maxRewardPerAccount)],['#campaign-reserved',format420(c.reserved)],['#campaign-paid',format420(c.paid)],['#campaign-window',c.startsAt+' → '+c.endsAt],['#campaign-metadata',c.metadataHash],['#campaign-policy',c.audiencePolicyHash]];
+  const pairs=[['#campaign-id',c.campaignId],['#campaign-state',c.state],['#campaign-sponsor',c.sponsor],['#campaign-verifier',c.verifier],['#campaign-budget',format420(c.declaredBudget)],['#campaign-funded',format420(c.funded)],['#campaign-rate',format420(c.rewardPerUnit)],['#campaign-cap',format420(c.maxRewardPerAccount)],['#campaign-reserved',format420(c.reserved)],['#campaign-paid',format420(c.paid)],['#campaign-refunded',format420(c.refunded)],['#campaign-refundable',format420(c.refundable)],['#campaign-window',c.startsAt+' → '+c.endsAt],['#campaign-metadata',c.metadataHash],['#campaign-policy',c.audiencePolicyHash]];
   for(const [s,v] of pairs)setText(s,v);
   $('#campaign-consent-form [name="campaignId"]').value=c.campaignId;$('#sponsor-campaign-id').value=c.campaignId;
 }
@@ -111,6 +119,9 @@ function showReview(review,intent,wallet){
   setText('#review-summary','Review '+intent.kind.replaceAll('-',' '));
   setText('#review-target',intent.transaction.to);
   setText('#review-value',format420(intent.transaction.value));
+  $('#review-refund-label').hidden=intent.refundAmount===undefined;
+  $('#review-refund-value').hidden=intent.refundAmount===undefined;
+  setText('#review-refund-value',intent.refundAmount===undefined?'':format420(intent.refundAmount));
   setText('#review-data',intent.transaction.data);
   setText('#review-block',review.source.blockHash);
   setText('#review-gate','Ready for Wallet simulation and review.');
@@ -122,7 +133,8 @@ async function prepare(kind,payload){
   clearReview();
   try{
     const intent=createAttentionIntent({config:state.config,wallet,kind,payload});
-    const review=await state.service.prepare(kind,{...payload,account:intent.account});
+    const {refundAmount,...request}=payload;
+    const review=await state.service.prepare(kind,{...request,account:intent.account});
     if(state.wallet!==wallet)throw new Error('WALLET_AUTHORITY_CHANGED');
     showReview(review,intent,wallet);
     status('Transaction matched to your selected action for explicit Wallet review.');
@@ -163,6 +175,10 @@ $('#review-claim')?.addEventListener('click',()=>prepare('claim-reward',{rewardI
 $('#create-campaign-form')?.addEventListener('submit',e=>{e.preventDefault();prepare('create-campaign',formObject(e.currentTarget));});
 $('#review-fund')?.addEventListener('click',()=>prepare('fund-campaign',{campaignId:$('#sponsor-campaign-id').value.trim(),amount:$('#funding-amount').value.trim()}));
 for(const b of document.querySelectorAll('[data-lifecycle]'))b.addEventListener('click',()=>prepare(b.dataset.lifecycle,{campaignId:$('#sponsor-campaign-id').value.trim()}));
+$('#sponsor-campaign-id')?.addEventListener('input',refreshActionLocks);
+$('#review-refund')?.addEventListener('click',()=>{
+  if(canRefund())prepare('claim-unused',{campaignId:state.selected.campaignId,refundAmount:state.selected.refundable.toString()});
+});
 $('#submit-review')?.addEventListener('click',submitReview);
 $('#close-review')?.addEventListener('click',clearReview);
 boot();

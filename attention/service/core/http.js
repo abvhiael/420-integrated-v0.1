@@ -8,6 +8,11 @@ const decode=s=>{try{return decodeURIComponent(s);}catch{throw new Error('invali
 export async function routeAttentionHttp420(service,method,urlString,body=null){
   const url=new URL(urlString,'http://attention.local'),path=url.pathname.replace(/\/+$/,'')||'/';const p=service.projection;
   if(method==='GET'&&path==='/health')return {status:200,body:{service:'420Attention',ok:true,authoritative:false}};
+  const readiness=service.readiness();
+  if(method==='GET'&&path==='/ready')return {status:readiness.ready?200:503,body:{...readiness,authoritative:false}};
+  if(path.startsWith('/v1/attention/')&&!readiness.ready){
+    return {status:503,body:{error:{code:readiness.reason,message:'Attention checkpoint unavailable'}}};
+  }
   if(method==='GET'&&path==='/v1/attention/runtime')return {status:200,body:{schema:'420-attention-runtime-v1',canonical:true,authoritative:false,chainId:'0x'+BigInt(service.config.chainId).toString(16),...service.config.contracts}};
   if(method==='GET'&&path==='/v1/attention/campaigns'){const limit=Math.min(Number(url.searchParams.get('limit')||service.config.projection.pageLimit),service.config.projection.maxPageLimit);if(!Number.isSafeInteger(limit)||limit<1)return {status:400,body:{error:{code:'invalid_request',message:'invalid limit'}}};const items=p.listCampaigns().slice(0,limit);return {status:200,body:projectionEnvelope420(service,{items,nextCursor:null})};}
   let m=/^\/v1\/attention\/campaigns\/([^/]+)$/.exec(path);if(method==='GET'&&m){const campaign=p.campaign(decode(m[1]));return campaign?{status:200,body:projectionEnvelope420(service,{campaign})}:{status:404,body:{error:{code:'not_found',message:'campaign not found'}}};}

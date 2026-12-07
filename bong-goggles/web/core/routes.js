@@ -30,6 +30,7 @@ export function resolveRoute(pathname='/'){
   const normalized=typeof pathname==='string'&&pathname?pathname.replace(/\/+$/,'')||'/':'/';
   const fixed=BY_PATH.get(normalized);
   if(fixed)return fixed;
+  if(normalized==='/games/rooms/dominoes')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'dominoes'});
   if(normalized==='/games/rooms/backgammon')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'backgammon'});
   if(normalized==='/games/rooms/checkers')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'checkers'});
   if(normalized==='/games/rooms/labyrinth-cribbage')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'labyrinth-cribbage'});

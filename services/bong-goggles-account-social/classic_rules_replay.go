@@ -164,8 +164,13 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
   cached.moves>=0&&cached.moves<=len(trace){
   fingerprint,err:=ruleTraceDigest(trace[:cached.moves])
   if err==nil&&fingerprint==cached.digest{
-   replay,e=adapter.replayFromVerified(cached.state,int64(cached.moves)+1,trace[cached.moves:])
-   if e!=nil{return ErrUnavailable}
+   // An unchanged, freshly authenticated journal already has a verified
+   // canonical snapshot. Avoid allocating a replay copy and rehashing the
+   // identical complete trace below; all durable checks still run.
+   if cached.moves==len(trace){replay=cached.state}else{
+    replay,e=adapter.replayFromVerified(cached.state,int64(cached.moves)+1,trace[cached.moves:])
+    if e!=nil{return ErrUnavailable}
+   }
    usedPrefix=true
   }
  }
@@ -190,12 +195,14 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
    rec.WinnerSeat!=nil&&stored.Winner==nil||
    rec.WinnerSeat!=nil&&stored.Winner!=nil&&*rec.WinnerSeat!=*stored.Winner{return ErrUnavailable}
  }else if stored.Terminal{return ErrUnavailable}
- digest,e:=ruleTraceDigest(trace)
- if e!=nil{return ErrUnavailable}
- s.retainVerifiedPrefix(rec.ID,verifiedRulePrefix{
-  adapter:adapter,roomID:rec.RoomID,version:version,hash:hash,initialHash:initialHash,
-  seatCount:rec.SeatCount,moves:len(trace),seed:seed,digest:digest,state:replay,
- })
+ if !usedPrefix||cached.moves!=len(trace){
+  digest,e:=ruleTraceDigest(trace)
+  if e!=nil{return ErrUnavailable}
+  s.retainVerifiedPrefix(rec.ID,verifiedRulePrefix{
+   adapter:adapter,roomID:rec.RoomID,version:version,hash:hash,initialHash:initialHash,
+   seatCount:rec.SeatCount,moves:len(trace),seed:seed,digest:digest,state:replay,
+  })
+ }
  if verified!=nil{return verified(original,trace)}
  return nil
 }

@@ -72,6 +72,13 @@ if(bgProduction)runtimeConfig.backgammonReleaseAuthorization=BACKGAMMON_RELEASE_
 const bgOn=bgMode==='restricted-acceptance';
 if(bgOn&&(!runtimeConfig.features.classicCommunications||runtimeConfig.environment==='production'))throw Error('Backgammon restricted acceptance requires non-production authenticated rooms and communications');
 runtimeConfig.features.backgammonRestricted=bgOn;
+const dmMode=process.env.BG_DOMINOES_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance'].includes(dmMode))throw Error('Dominoes production is not authorized');
+const dmOn=dmMode==='restricted-acceptance';
+if(dmOn)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+if(dmOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Dominoes restricted acceptance requires non-production authenticated dependencies');
+runtimeConfig.features.dominoesRestricted=dmOn;
+runtimeConfig.features.dominoesProduction=false;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

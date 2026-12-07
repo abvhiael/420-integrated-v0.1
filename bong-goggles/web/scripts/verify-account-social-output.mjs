@@ -37,9 +37,15 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  const bgProduction=bgMode==='production',bgRestricted=bgMode==='restricted-acceptance';
  if(bgProduction&&(!communications||!env.BG_SOCIAL_API_URL||env.BG_BACKGAMMON_RELEASE_AUTHORIZATION!==BACKGAMMON_RELEASE_EVIDENCE||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH!=='main')))throw Error('Unauthorized Backgammon production');
  if(bgRestricted&&(!communications||source.environment==='production'))throw Error('Unauthorized Backgammon restricted acceptance');
- const expected={...source,...(bgProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,backgammonReleaseAuthorization:BACKGAMMON_RELEASE_EVIDENCE}:{}),features:{...source.features,
+ const dmMode=env.BG_DOMINOES_ACTIVATION??'disabled';
+ if(!['disabled','restricted-acceptance'].includes(dmMode))throw Error('Unauthorized Dominoes activation');
+ const dmRestricted=dmMode==='restricted-acceptance';
+ if(dmRestricted&&(!communications||!env.BG_SOCIAL_API_URL||source.environment==='production'||bgProduction||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main')))throw Error('Unauthorized Dominoes restricted acceptance');
+ assert.equal(source.features.dominoesProduction,false,'Canonical Dominoes production must remain disabled');
+ assert.equal(source.features.dominoesRestricted,false,'Canonical Dominoes restricted activation must remain disabled');
+ const expected={...source,...(bgProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,backgammonReleaseAuthorization:BACKGAMMON_RELEASE_EVIDENCE}:{}),...(dmRestricted?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),features:{...source.features,
   accountSocial:enabled,accountMessaging:enabled,accountGames:enabled,accountXP:enabled,
-  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,wordSaladProduction:salad,accountMonetization:false,backgammonProduction:bgProduction,backgammonRestricted:bgRestricted}};
+  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,wordSaladProduction:salad,accountMonetization:false,backgammonProduction:bgProduction,backgammonRestricted:bgRestricted,dominoesProduction:false,dominoesRestricted:dmRestricted}};
  assert.deepEqual(generated,expected,'Built runtime config modified another feature or source field');
  const validated=validateRuntimeConfig(generated).features;
  assert.equal(validated.accountSocial,enabled);
@@ -51,6 +57,8 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  assert.equal(validated.wordSaladRestricted,salad);
  assert.equal(validated.backgammonProduction,bgProduction);
  assert.equal(validated.backgammonRestricted,bgProduction||(bgRestricted&&source.socialApiUrl!=null));
+ assert.equal(validated.dominoesProduction,false);
+ assert.equal(validated.dominoesRestricted,dmRestricted);
  return chess;
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){

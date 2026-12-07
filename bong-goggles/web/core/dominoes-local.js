@@ -61,3 +61,35 @@ export function createLocalDominoes(config){
  }
  deal(0);return {view,apply,actor:()=>turn};
 }
+
+ // Local computer policy consumes only a single seat's projection.
+export function chooseLocalDominoes(v,seat,level){
+ if(!['easy','medium','hard'].includes(level))throw Error('Invalid difficulty');
+ const legal=dominoesLegalView(v,seat);if(!legal.length)throw Error('No legal move');
+ if(legal.length===1)return legal[0];
+ if(level==='easy')return legal[random(legal.length)];
+ const seen=new Set([...v.hand,...v.board.map(p=>p.tile)].map(key));
+ const unknown=tiles().filter(t=>!seen.has(key(t)));
+ const matches=(t,ends)=>ends.some(e=>t.low===e.pip||t.high===e.pip);
+ let best=-Infinity,selected=legal[0];
+ for(const m of legal){
+  if(m.kind!=='place')continue;
+  const t=m.tile,e=v.endpoints.find(x=>x.id===m.endpoint);
+  const ends=endsFor(v.config,[...v.board,{id:'p'+(v.board.length+1),tile:t,endpoint:m.endpoint,reversed:!!e&&e.pip!==t.low}]);
+  const rest=v.hand.filter(x=>key(x)!==key(t));
+  const sum=ends.reduce((n,x)=>n+x.contribution,0);
+  const points=v.config.variant==='all-fives'&&sum%5===0?sum:0;
+  let score=rest.length===0?10000:(t.low+t.high)*1.5+(t.low===t.high?4:0)+3*points+2.5*rest.filter(x=>matches(x,ends)).length;
+  if(v.scores[team(v.config,seat)]+points>=v.config.target)score+=20000;
+  const matching=unknown.filter(x=>matches(x,ends)).length;
+  score-=matching*.6;
+  if(level==='hard'){
+   const next=(seat+1)%v.config.seatCount;let blocked=1;
+   for(let i=0;i<v.handCounts[next];i++){if(i>=unknown.length-matching){blocked=0;break;}blocked*=(unknown.length-matching-i)/(unknown.length-i);}
+   score+=(team(v.config,next)===team(v.config,seat)?-18:38)*blocked+4*rest.filter(x=>matches(x,ends)).length;
+   if(rest.length<=2)score-=1.5*rest.reduce((n,x)=>n+x.low+x.high,0);
+  }
+  if(score>best){best=score;selected=m;}
+ }
+ return selected;
+}

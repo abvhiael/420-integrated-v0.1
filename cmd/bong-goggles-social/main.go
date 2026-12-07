@@ -176,6 +176,7 @@ func main(){
   if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("BG-7.1 room chat schema or restricted grants unavailable")};done()
  }
  if err:=configureBackgammonMultiplayer(os.Getenv("SOCIAL420_BACKGAMMON_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
+  if err:=configureDominoesMultiplayer(os.Getenv("SOCIAL420_DOMINOES_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,
   os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",
   os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",

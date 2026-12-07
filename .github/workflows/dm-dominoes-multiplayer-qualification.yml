@@ -1,0 +1,143 @@
+name: DM-6 Dominoes multiplayer qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/**'
+      - 'services/bong-goggles-account-social/**'
+      - 'cmd/bong-goggles-social/**'
+      - '.github/workflows/dm-dominoes-multiplayer-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authoritative:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm6
+          POSTGRES_PASSWORD: dm6_ci
+          POSTGRES_DB: dm6
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm6" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DM6_DATABASE_URL: postgres://dm6:dm6_ci@localhost:5432/dm6?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Authoritative and database acceptance
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/dm-6
+          go test -tags dm6_matrix -count=1 -timeout=25m -v ./services/bong-goggles-account-social -run '^TestDM6' | tee qualification/dm-6/backend.log
+          grep -F -- '--- PASS: TestDM6AuthoritativeMatrix' qualification/dm-6/backend.log
+          grep -F -- '--- PASS: TestDM6PostgreSQLMultiplayer' qualification/dm-6/backend.log
+          grep -F 'DM-6 authoritative matches=60' qualification/dm-6/backend.log
+          test "$(grep -c 'DM-6 PostgreSQL seats=' qualification/dm-6/backend.log)" = 3
+          go test ./services/bong-goggles-account-social ./cmd/bong-goggles-social | tee qualification/dm-6/regression.log
+          git rev-parse HEAD > qualification/dm-6/backend-head.txt
+          sha256sum qualification/dm-6/*.log qualification/dm-6/backend-head.txt > qualification/dm-6/backend.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm6-authoritative-postgresql
+          path: qualification/dm-6/
+          if-no-files-found: error
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+      BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+      BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+      BG_DOMINOES_ACTIVATION: restricted-acceptance
+      BG_SOCIAL_API_URL: https://social.example.org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - name: Frontend acceptance and bounded published build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p ../../qualification/dm-6
+          node --test test/dominoes-local.test.js test/dominoes-multiplayer.test.js | tee ../../qualification/dm-6/frontend.log
+          grep -F 'DM-6 anonymous matches=36' ../../qualification/dm-6/frontend.log
+          grep -F '# pass 6' ../../qualification/dm-6/frontend.log
+          npm run build | tee ../../qualification/dm-6/build.log
+          node --input-type=module -e "import {readFileSync} from 'node:fs';import {validateRuntimeConfig} from './dist/core/runtime-config.js';const c=validateRuntimeConfig(JSON.parse(readFileSync('dist/runtime-config.json')));if(!c.features.dominoesRestricted||c.features.dominoesProduction)throw Error('incorrect activation')"
+          node scripts/qualify-web.mjs | tee ../../qualification/dm-6/budget.log
+          grep -F 'DM-6 bounded frontend bytes:' ../../qualification/dm-6/budget.log
+          git rev-parse HEAD > ../../qualification/dm-6/frontend-head.txt
+          sha256sum ../../qualification/dm-6/*.log ../../qualification/dm-6/frontend-head.txt > ../../qualification/dm-6/frontend.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm6-frontend
+          path: qualification/dm-6/
+          if-no-files-found: error
+  authenticated-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm62
+          POSTGRES_PASSWORD: dm62_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm62 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated browser matrix
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/dm-62
+          go test -tags 'account420_integration dm62_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestDM62AuthenticatedBrowser$' | tee qualification/dm-62/browser.log
+          grep -F -- '--- PASS: TestDM62AuthenticatedBrowser' qualification/dm-62/browser.log
+          test "$(grep -c 'DM62 PASS seats=' qualification/dm-62/browser.log)" = 9
+          git rev-parse HEAD > qualification/dm-62/head.txt
+          sha256sum qualification/dm-62/*.png qualification/dm-62/browser.log qualification/dm-62/head.txt > qualification/dm-62/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm62-authenticated-browser
+          path: qualification/dm-62/
+          if-no-files-found: error

@@ -19,12 +19,14 @@ Read projections use schema `420-attention-projection-v1` and carry:
 The client consumes:
 
 - `GET /v1/attention/runtime`;
-- `GET /v1/attention/campaigns`;
+- `GET /v1/attention/campaigns?limit=24&cursor=…`;
 - `GET /v1/attention/campaigns/:campaignId`;
 - `GET /v1/attention/accounts/:account`;
 - `GET /v1/attention/proofs/:proofId`;
 - `GET /v1/attention/rewards/:rewardId`;
 - `POST /v1/attention/prepare/:kind`.
+
+Campaign pages use an opaque `nextCursor`. Omit the cursor for the first page and continue until `nextCursor` is null. Results are ordered by descending campaign update block, with campaign ID as the tie-breaker. A cursor survives checkpoint advances that leave the campaign projection unchanged. A changed projection returns HTTP 409 with `campaign_cursor_stale`, and clients should restart at the first page.
 
 Mutation preparation uses `420-attention-transaction-review-v1`. A prepared review contains exact canonical-source provenance, target, calldata and optional native-420 value. The browser independently checks chain identity and canonical target, simulates with `eth_estimateGas`, and only then allows explicit Wallet submission.
 

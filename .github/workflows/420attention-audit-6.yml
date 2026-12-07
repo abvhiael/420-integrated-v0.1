@@ -30,10 +30,10 @@ concurrency:
 
 jobs:
   web-level-1:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
@@ -41,11 +41,9 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: attention/web/package.json
+          node-version: '22.22.0'
       - name: Static and policy checks
         working-directory: attention/web
         run: npm run check
@@ -55,5 +53,8 @@ jobs:
       - name: Production-candidate static build
         working-directory: attention/web
         run: npm run build
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: AUDIT-6 repository verifier
         run: python3 scripts/verify-420attention-audit-6.py

@@ -9,6 +9,10 @@
     "build": "node scripts/build.mjs",
     "qualify": "npm run check && npm test && npm run build"
   },
-  "dependencies": { "ethers": "^6.15.0" },
-  "engines": { "node": ">=22" }
+  "dependencies": {
+    "ethers": "6.15.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

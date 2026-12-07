@@ -93,3 +93,51 @@ jobs:
           name: dm6-frontend
           path: qualification/dm-6/
           if-no-files-found: error
+  authenticated-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm62
+          POSTGRES_PASSWORD: dm62_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm62" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated browser matrix
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/dm-62
+          go test -tags 'account420_integration dm62_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestDM62AuthenticatedBrowser$' | tee qualification/dm-62/browser.log
+          grep -F -- '--- PASS: TestDM62AuthenticatedBrowser' qualification/dm-62/browser.log
+          test "$(grep -c 'DM62 PASS seats=' qualification/dm-62/browser.log)" = 9
+          git rev-parse HEAD > qualification/dm-62/head.txt
+          sha256sum qualification/dm-62/*.png qualification/dm-62/browser.log qualification/dm-62/head.txt > qualification/dm-62/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm62-authenticated-browser
+          path: qualification/dm-62/
+          if-no-files-found: error

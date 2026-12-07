@@ -1,16 +1,21 @@
+import {mountDominoesNetwork} from './dominoes-network.js';
+import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {createLocalDominoes,chooseLocalDominoes} from './dominoes-local.js';
 import {mountDominoesTable} from './dominoes-ui.js';
 
 // DM-5 local practice is browser-only. Authenticated room admission and
 // server session transport remain separate DM-6 authority boundaries.
+let network=null,sessionKey=null;
 let host=null,game=null,table=null,activeSeat=null,botLevel='',botTimer=null,epoch=0;
 const path='/games/dominoes/play';
-function clear(){epoch++;clearTimeout(botTimer);botLevel='';table?.dispose();table=null;host=null;game=null;activeSeat=null;}
-export function preserveDominoes(root,win=window){return win.location.pathname===path&&host?.isConnected&&root.contains(host);}
+function clear(){network?.dispose();network=null;sessionKey=null;epoch++;clearTimeout(botTimer);botLevel='';table?.dispose();table=null;host=null;game=null;activeSeat=null;}
+export function preserveDominoes(root,win=window){return win.location.pathname===path&&sessionKey===new URLSearchParams(win.location.search).get('session')&&host?.isConnected&&root.contains(host);}
 export function bindDominoes(root,win=window){
- if(win.location.pathname!==path){clear();return;}
- const node=root.querySelector('[data-dm-local]');if(!node||node===host)return;
- clear();host=node;
+ if(win.location.pathname!==path){clear();
+ const form=root.querySelector('[data-dm-room-start]');if(form&&!form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',async e=>{e.preventDefault();const roomId=win.location.pathname.split('/').at(-1);if(!isSubjectID(roomId))return;const b=form.querySelector('button');b.disabled=true;try{const client=createAccountSocialClient({enabled:true});const r=await client.request('/v1/classic-sessions',{method:'POST',body:{roomId}});const s=r.data?.session;if(r.status!==201||s?.gameId!=='dominoes'||s.roomId!==roomId||!isSubjectID(s.id))throw Error('Start not confirmed');win.location.assign(path+'?session='+s.id);}catch{form.querySelector('[role=status]').textContent='Start not confirmed. Refresh the room before retrying.';}finally{b.disabled=false;}});}
+ return;}
+ const node=root.querySelector('[data-dm-local]');const key=new URLSearchParams(win.location.search).get('session');if(!node||node===host&&sessionKey===key)return;
+ clear();host=node;sessionKey=key;if(key!==null){if(!isSubjectID(key)){node.textContent='Invalid session';return;}network=mountDominoesNetwork(node,key,{win});return;}
  const doc=node.ownerDocument;
  function el(tag,text){const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
  function setup(){

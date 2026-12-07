@@ -1,0 +1,17 @@
+# Transitive Python dependencies from the qualified RANDOM-AUDIT-5.8 run.
+annotated-types==0.8.0
+cached-property==2.0.1
+cffi==2.1.1
+cytoolz==1.2.0
+eth-typing==6.0.0
+eth-utils==6.0.0
+parsimonious==0.10.0
+psycopg-binary==3.2.12
+pycparser==3.12
+pycryptodome==3.24.1
+pydantic==2.14.4
+pydantic-core==2.50.5
+regex==2026.12.6
+toolz==1.2.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5

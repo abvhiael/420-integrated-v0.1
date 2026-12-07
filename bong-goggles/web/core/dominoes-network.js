@@ -5,11 +5,11 @@ import {normalizeClassicRoom} from './classic-rooms.js';
 const safe=r=>r?.status===200&&r.data?.onChain===false&&r.data?.wager===false&&r.data?.rewards===false;
 export function normalizeDominoesSession(r,id){
  const s=r?.data?.session,v=s?.privateView,c=v?.config;
- if(!safe(r)||!isSubjectID(id)||s.id!==id||!isSubjectID(s.roomId)||s.gameId!=='dominoes'||![2,3,4].includes(s.seatCount)||!Number.isSafeInteger(s.sequence)||s.sequence<1||!Number.isInteger(s.viewerSeat)||s.viewerSeat<0||s.viewerSeat>=s.seatCount||!['active','finished','resigned','timed_out','cancelled'].includes(s.status))return null;
- if(!c||c.seatCount!==s.seatCount||!['block','draw','all-fives'].includes(c.variant)||![50,100,150,200,250].includes(c.target)||typeof c.partnerships!=='boolean'||c.partnerships&&c.seatCount!==4||!['playing','round-over','finished'].includes(v.phase)||!Array.isArray(v.board)||!Array.isArray(v.endpoints)||!Array.isArray(v.handCounts)||v.handCounts.length!==c.seatCount||!Array.isArray(v.scores)||v.scores.length!==(c.partnerships?2:c.seatCount)||!Number.isInteger(v.round)||v.round<1||Object.hasOwn(v,'hands')||Object.hasOwn(v,'boneyard')||Object.hasOwn(v,'seed'))return null;
+ if(!safe(r)||!isSubjectID(id)||!s||s.id!==id||!isSubjectID(s.roomId)||s.gameId!=='dominoes'||![2,3,4].includes(s.seatCount)||!Number.isSafeInteger(s.sequence)||s.sequence<1||!Number.isInteger(s.viewerSeat)||s.viewerSeat<0||s.viewerSeat>=s.seatCount||!['active','finished','resigned','timed_out','cancelled'].includes(s.status))return null;
+ if(!c||c.seatCount!==s.seatCount||!['block','draw','all-fives'].includes(c.variant)||![50,100,150,200,250].includes(c.target)||typeof c.partnerships!=='boolean'||c.partnerships&&c.seatCount!==4||!['playing','round-over','finished'].includes(v.phase)||!Array.isArray(v.board)||!Array.isArray(v.endpoints)||!Array.isArray(v.handCounts)||v.handCounts.length!==c.seatCount||v.handCounts.some(n=>!Number.isInteger(n)||n<0||n>28)||!Number.isInteger(v.boneyardCount)||v.boneyardCount<0||v.boneyardCount>28||!Array.isArray(v.scores)||v.scores.length!==(c.partnerships?2:c.seatCount)||!Number.isInteger(v.round)||v.round<1||Object.hasOwn(v,'hands')||Object.hasOwn(v,'boneyard')||Object.hasOwn(v,'seed'))return null;
  const hand=v.hand??[];
  if(!Array.isArray(hand)||hand.length!==v.handCounts[s.viewerSeat]||v.board.length+v.boneyardCount+v.handCounts.reduce((a,b)=>a+b,0)!==28)return null;
- const tiles=[...hand,...v.board.map(p=>p.tile)];
+ const tiles=[...hand,...v.board.map(p=>p?.tile)];
  if(tiles.some(t=>!Number.isInteger(t?.low)||!Number.isInteger(t?.high)||t.low<0||t.high>6||t.low>t.high)||new Set(tiles.map(t=>t.low+':'+t.high)).size!==tiles.length)return null;
  if(s.status==='active'&&v.turn!==s.turnSeat)return null;
  return {id,roomId:s.roomId,seat:s.viewerSeat,sequence:s.sequence,status:s.status,view:{...v,hand}};

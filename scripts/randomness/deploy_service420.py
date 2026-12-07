@@ -95,6 +95,7 @@ def provider_handler(node, peer_pins, operator_pins, monitor, state, state_dir, 
                 super().do_POST()
                 return
             if fingerprint(self) not in operator_pins:
+                LOG.warning("random420_alarm unauthorized_proof_client")
                 self.send_error(403, "operator denied")
                 return
             current = state.get("ready")
@@ -103,8 +104,15 @@ def provider_handler(node, peer_pins, operator_pins, monitor, state, state_dir, 
                 return
             try:
                 identity, handle, _ = current
-                proof = authorize(identity, handle, proof_request(self))
+                try:
+                    request = proof_request(self)
+                except (ValueError, TypeError, KeyError):
+                    LOG.warning("random420_alarm malformed_proof_request")
+                    self.send_error(400, "invalid proof request")
+                    return
+                proof = authorize(identity, handle, request)
             except (ValueError, PermissionError, InvalidSignature):
+                LOG.warning("random420_alarm proof_authorization_rejected")
                 self.send_error(403, "proof request rejected")
                 return
             except Exception:

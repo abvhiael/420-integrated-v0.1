@@ -1,0 +1,7 @@
+{
+  "pr": 1586,
+  "implementation_sha": "48a4b8c63360fc797fb9c753b632b9c70e0cd8b8",
+  "github_messaging_run": 47755991137,
+  "continued_web_workflow": 47755991124,
+  "local_browser": "Real browser controls, Web Crypto and loopback HTTP. Wallet approval and canonical state use fixtures. Persistent deployed service and live route activation are outside this qualification."
+}

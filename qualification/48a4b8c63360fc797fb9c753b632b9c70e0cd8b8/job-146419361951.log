@@ -1,0 +1,690 @@
+﻿2026-12-07T05:24:40.9953399Z Current runner version: '2.338.2'
+2026-12-07T05:24:40.9989266Z ##[group]Runner Image Provisioner
+2026-12-07T05:24:40.9990279Z Hosted Compute Agent
+2026-12-07T05:24:40.9990941Z Version: 20261111.635
+2026-12-07T05:24:40.9991763Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T05:24:40.9992605Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T05:24:40.9993731Z Worker ID: {d74807b1-7d83-4ad3-a660-4a85720ee86e}
+2026-12-07T05:24:40.9994510Z Region: northcentralus
+2026-12-07T05:24:40.9995125Z Cloud: Azure
+2026-12-07T05:24:40.9995832Z ##[endgroup]
+2026-12-07T05:24:40.9997339Z ##[group]Operating System
+2026-12-07T05:24:40.9998050Z Ubuntu
+2026-12-07T05:24:40.9998656Z 24.04.5
+2026-12-07T05:24:40.9999219Z LTS
+2026-12-07T05:24:40.9999864Z ##[endgroup]
+2026-12-07T05:24:41.0000532Z ##[group]Runner Image
+2026-12-07T05:24:41.0001194Z Image: ubuntu-24.04
+2026-12-07T05:24:41.0001834Z Version: 20261129.29.1
+2026-12-07T05:24:41.0003533Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T05:24:41.0005199Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T05:24:41.0006268Z ##[endgroup]
+2026-12-07T05:24:41.0007448Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T05:24:41.0009586Z Contents: read
+2026-12-07T05:24:41.0010250Z Metadata: read
+2026-12-07T05:24:41.0010856Z ##[endgroup]
+2026-12-07T05:24:41.0013249Z Secret source: Actions
+2026-12-07T05:24:41.0014385Z Cache mode: write
+2026-12-07T05:24:41.0015218Z Prepare workflow directory
+2026-12-07T05:24:41.0508212Z Prepare all required actions
+2026-12-07T05:24:41.0609815Z Getting action download info
+2026-12-07T05:24:41.3042046Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T05:24:41.4053265Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T05:24:41.6025161Z Complete job name: test-messaging
+2026-12-07T05:24:41.6902252Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T05:24:41.6903491Z with:
+2026-12-07T05:24:41.6904005Z   ref: 48a4b8c63360fc797fb9c753b632b9c70e0cd8b8
+2026-12-07T05:24:41.6904653Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T05:24:41.6908593Z   token: ***
+2026-12-07T05:24:41.6909053Z   ssh-strict: true
+2026-12-07T05:24:41.6909505Z   ssh-user: git
+2026-12-07T05:24:41.6909968Z   persist-credentials: true
+2026-12-07T05:24:41.6910472Z   clean: true
+2026-12-07T05:24:41.6910937Z   sparse-checkout-cone-mode: true
+2026-12-07T05:24:41.6911465Z   fetch-depth: 1
+2026-12-07T05:24:41.6911912Z   fetch-tags: false
+2026-12-07T05:24:41.6912364Z   show-progress: true
+2026-12-07T05:24:41.6912817Z   lfs: false
+2026-12-07T05:24:41.6913354Z   submodules: false
+2026-12-07T05:24:41.6913816Z   set-safe-directory: true
+2026-12-07T05:24:41.6914338Z   allow-unsafe-pr-checkout: false
+2026-12-07T05:24:41.6915077Z ##[endgroup]
+2026-12-07T05:24:41.9054488Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T05:24:41.9057011Z ##[group]Getting Git version info
+2026-12-07T05:24:41.9058028Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T05:24:41.9059737Z [command]/usr/bin/git version
+2026-12-07T05:24:41.9117103Z git version 2.56.1
+2026-12-07T05:24:41.9149652Z ##[endgroup]
+2026-12-07T05:24:41.9159293Z Temporarily overriding HOME='/home/runner/work/_temp/dc1660e3-701e-4f0b-bd0b-59655d22dbdb' before making global git config changes
+2026-12-07T05:24:41.9161744Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T05:24:41.9164608Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T05:24:41.9217849Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T05:24:41.9228682Z ##[group]Initializing the repository
+2026-12-07T05:24:41.9243732Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T05:24:41.9308968Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T05:24:41.9310542Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T05:24:41.9312036Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T05:24:41.9313710Z hint: call:
+2026-12-07T05:24:41.9314748Z hint:
+2026-12-07T05:24:41.9315666Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T05:24:41.9316637Z hint:
+2026-12-07T05:24:41.9317563Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T05:24:41.9319004Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T05:24:41.9320187Z hint:
+2026-12-07T05:24:41.9320894Z hint: 	git branch -m <name>
+2026-12-07T05:24:41.9321851Z hint:
+2026-12-07T05:24:41.9322873Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T05:24:41.9324980Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T05:24:41.9329245Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T05:24:41.9378228Z ##[endgroup]
+2026-12-07T05:24:41.9379483Z ##[group]Disabling automatic garbage collection
+2026-12-07T05:24:41.9382761Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T05:24:41.9421002Z ##[endgroup]
+2026-12-07T05:24:41.9422191Z ##[group]Setting up auth
+2026-12-07T05:24:41.9429349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T05:24:41.9474415Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T05:24:41.9883600Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T05:24:41.9927911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T05:24:42.0229119Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T05:24:42.0288367Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T05:24:42.0585919Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T05:24:42.0649706Z ##[endgroup]
+2026-12-07T05:24:42.0650561Z ##[group]Fetching the repository
+2026-12-07T05:24:42.0666799Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 48a4b8c63360fc797fb9c753b632b9c70e0cd8b8
+2026-12-07T05:25:04.8102287Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T05:25:04.8103791Z  * branch              48a4b8c63360fc797fb9c753b632b9c70e0cd8b8 -> FETCH_HEAD
+2026-12-07T05:25:04.8114633Z ##[endgroup]
+2026-12-07T05:25:04.8115763Z ##[group]Determining the checkout info
+2026-12-07T05:25:04.8116905Z ##[endgroup]
+2026-12-07T05:25:04.8117679Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T05:25:04.8200883Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T05:25:04.8243917Z ##[group]Checking out the ref
+2026-12-07T05:25:04.8248433Z [command]/usr/bin/git checkout --progress --force 48a4b8c63360fc797fb9c753b632b9c70e0cd8b8
+2026-12-07T05:25:05.8755157Z Updating files:  12% (2176/17454)
+2026-12-07T05:25:05.9167080Z Updating files:  13% (2270/17454)
+2026-12-07T05:25:05.9266862Z Updating files:  14% (2444/17454)
+2026-12-07T05:25:05.9369889Z Updating files:  15% (2619/17454)
+2026-12-07T05:25:06.2145049Z Updating files:  16% (2793/17454)
+2026-12-07T05:25:06.6044677Z Updating files:  17% (2968/17454)
+2026-12-07T05:25:06.7288737Z Updating files:  18% (3142/17454)
+2026-12-07T05:25:06.8664957Z Updating files:  19% (3317/17454)
+2026-12-07T05:25:07.0531432Z Updating files:  19% (3382/17454)
+2026-12-07T05:25:07.1350074Z Updating files:  20% (3491/17454)
+2026-12-07T05:25:07.2083994Z Updating files:  21% (3666/17454)
+2026-12-07T05:25:07.2146957Z Updating files:  22% (3840/17454)
+2026-12-07T05:25:07.2222993Z Updating files:  23% (4015/17454)
+2026-12-07T05:25:07.2504187Z Updating files:  24% (4189/17454)
+2026-12-07T05:25:07.2599449Z Updating files:  25% (4364/17454)
+2026-12-07T05:25:07.2715765Z Updating files:  26% (4539/17454)
+2026-12-07T05:25:07.2822512Z Updating files:  27% (4713/17454)
+2026-12-07T05:25:07.2922103Z Updating files:  28% (4888/17454)
+2026-12-07T05:25:07.3020725Z Updating files:  29% (5062/17454)
+2026-12-07T05:25:07.3134326Z Updating files:  30% (5237/17454)
+2026-12-07T05:25:07.3201820Z Updating files:  31% (5411/17454)
+2026-12-07T05:25:07.3286607Z Updating files:  32% (5586/17454)
+2026-12-07T05:25:07.3396181Z Updating files:  33% (5760/17454)
+2026-12-07T05:25:07.3516230Z Updating files:  34% (5935/17454)
+2026-12-07T05:25:07.3631071Z Updating files:  35% (6109/17454)
+2026-12-07T05:25:07.4103946Z Updating files:  36% (6284/17454)
+2026-12-07T05:25:07.4237023Z Updating files:  37% (6458/17454)
+2026-12-07T05:25:07.4347025Z Updating files:  38% (6633/17454)
+2026-12-07T05:25:07.4766856Z Updating files:  39% (6808/17454)
+2026-12-07T05:25:07.4982556Z Updating files:  40% (6982/17454)
+2026-12-07T05:25:07.5111832Z Updating files:  41% (7157/17454)
+2026-12-07T05:25:07.5221820Z Updating files:  42% (7331/17454)
+2026-12-07T05:25:07.5344573Z Updating files:  43% (7506/17454)
+2026-12-07T05:25:07.5416431Z Updating files:  44% (7680/17454)
+2026-12-07T05:25:07.5487512Z Updating files:  45% (7855/17454)
+2026-12-07T05:25:07.5588287Z Updating files:  46% (8029/17454)
+2026-12-07T05:25:07.5723652Z Updating files:  47% (8204/17454)
+2026-12-07T05:25:07.6014237Z Updating files:  48% (8378/17454)
+2026-12-07T05:25:08.0419582Z Updating files:  49% (8553/17454)
+2026-12-07T05:25:08.0973801Z Updating files:  49% (8554/17454)
+2026-12-07T05:25:08.5804278Z Updating files:  50% (8727/17454)
+2026-12-07T05:25:08.5939193Z Updating files:  51% (8902/17454)
+2026-12-07T05:25:08.6055884Z Updating files:  52% (9077/17454)
+2026-12-07T05:25:08.6152093Z Updating files:  53% (9251/17454)
+2026-12-07T05:25:08.6321438Z Updating files:  54% (9426/17454)
+2026-12-07T05:25:08.6434585Z Updating files:  55% (9600/17454)
+2026-12-07T05:25:08.6520238Z Updating files:  56% (9775/17454)
+2026-12-07T05:25:08.6612019Z Updating files:  57% (9949/17454)
+2026-12-07T05:25:08.6728245Z Updating files:  58% (10124/17454)
+2026-12-07T05:25:08.6860830Z Updating files:  59% (10298/17454)
+2026-12-07T05:25:08.6990524Z Updating files:  60% (10473/17454)
+2026-12-07T05:25:08.7117883Z Updating files:  61% (10647/17454)
+2026-12-07T05:25:08.7219701Z Updating files:  62% (10822/17454)
+2026-12-07T05:25:08.7324771Z Updating files:  63% (10997/17454)
+2026-12-07T05:25:08.7467589Z Updating files:  64% (11171/17454)
+2026-12-07T05:25:08.7604189Z Updating files:  65% (11346/17454)
+2026-12-07T05:25:08.7717498Z Updating files:  66% (11520/17454)
+2026-12-07T05:25:08.7801325Z Updating files:  67% (11695/17454)
+2026-12-07T05:25:08.8305003Z Updating files:  68% (11869/17454)
+2026-12-07T05:25:08.8389169Z Updating files:  69% (12044/17454)
+2026-12-07T05:25:08.8498012Z Updating files:  70% (12218/17454)
+2026-12-07T05:25:08.8727616Z Updating files:  70% (12313/17454)
+2026-12-07T05:25:08.9004378Z Updating files:  71% (12393/17454)
+2026-12-07T05:25:08.9087709Z Updating files:  72% (12567/17454)
+2026-12-07T05:25:08.9179922Z Updating files:  73% (12742/17454)
+2026-12-07T05:25:08.9268371Z Updating files:  74% (12916/17454)
+2026-12-07T05:25:08.9368597Z Updating files:  75% (13091/17454)
+2026-12-07T05:25:08.9521259Z Updating files:  76% (13266/17454)
+2026-12-07T05:25:08.9644466Z Updating files:  77% (13440/17454)
+2026-12-07T05:25:08.9737480Z Updating files:  78% (13615/17454)
+2026-12-07T05:25:09.0126756Z Updating files:  79% (13789/17454)
+2026-12-07T05:25:09.0261332Z Updating files:  80% (13964/17454)
+2026-12-07T05:25:09.0345354Z Updating files:  81% (14138/17454)
+2026-12-07T05:25:09.1341015Z Updating files:  82% (14313/17454)
+2026-12-07T05:25:09.1439407Z Updating files:  83% (14487/17454)
+2026-12-07T05:25:09.1540085Z Updating files:  84% (14662/17454)
+2026-12-07T05:25:09.1633803Z Updating files:  85% (14836/17454)
+2026-12-07T05:25:09.1735662Z Updating files:  86% (15011/17454)
+2026-12-07T05:25:09.1837023Z Updating files:  87% (15185/17454)
+2026-12-07T05:25:09.1941707Z Updating files:  88% (15360/17454)
+2026-12-07T05:25:09.2032872Z Updating files:  89% (15535/17454)
+2026-12-07T05:25:09.2121168Z Updating files:  90% (15709/17454)
+2026-12-07T05:25:09.2221305Z Updating files:  91% (15884/17454)
+2026-12-07T05:25:09.2406899Z Updating files:  92% (16058/17454)
+2026-12-07T05:25:09.2501299Z Updating files:  93% (16233/17454)
+2026-12-07T05:25:09.2594002Z Updating files:  94% (16407/17454)
+2026-12-07T05:25:09.2670155Z Updating files:  95% (16582/17454)
+2026-12-07T05:25:09.2797176Z Updating files:  96% (16756/17454)
+2026-12-07T05:25:09.2914663Z Updating files:  97% (16931/17454)
+2026-12-07T05:25:09.3020398Z Updating files:  98% (17105/17454)
+2026-12-07T05:25:09.3685609Z Updating files:  99% (17280/17454)
+2026-12-07T05:25:09.3686196Z Updating files: 100% (17454/17454)
+2026-12-07T05:25:09.3686615Z Updating files: 100% (17454/17454), done.
+2026-12-07T05:25:09.3856340Z Note: switching to '48a4b8c63360fc797fb9c753b632b9c70e0cd8b8'.
+2026-12-07T05:25:09.3856777Z 
+2026-12-07T05:25:09.3857077Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T05:25:09.3857567Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T05:25:09.3858031Z state without impacting any branches by switching back to a branch.
+2026-12-07T05:25:09.3858301Z 
+2026-12-07T05:25:09.3858491Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T05:25:09.3858936Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T05:25:09.3859213Z 
+2026-12-07T05:25:09.3859625Z   git switch -c <new-branch-name>
+2026-12-07T05:25:09.3859837Z 
+2026-12-07T05:25:09.3859945Z Or undo this operation with:
+2026-12-07T05:25:09.3860101Z 
+2026-12-07T05:25:09.3860222Z   git switch -
+2026-12-07T05:25:09.3860366Z 
+2026-12-07T05:25:09.3860586Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T05:25:09.3860878Z 
+2026-12-07T05:25:09.3861085Z HEAD is now at 48a4b8c6 Bound private Messenger build growth independently
+2026-12-07T05:25:09.4075075Z ##[endgroup]
+2026-12-07T05:25:09.4245048Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T05:25:09.4245441Z 48a4b8c63360fc797fb9c753b632b9c70e0cd8b8
+2026-12-07T05:25:09.4470187Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-07T05:25:09.4470587Z with:
+2026-12-07T05:25:09.4470794Z   node-version: 22.22.0
+2026-12-07T05:25:09.4471037Z   always-auth: false
+2026-12-07T05:25:09.4471264Z   check-latest: false
+2026-12-07T05:25:09.4473898Z   token: ***
+2026-12-07T05:25:09.4474124Z ##[endgroup]
+2026-12-07T05:25:09.5978084Z Attempting to download 22.22.0...
+2026-12-07T05:25:09.6115882Z (node:2353) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T05:25:09.6117237Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T05:25:10.2936486Z Acquiring 22.22.0 - x64 from https://github.com/actions/node-versions/releases/download/22.22.0-20981702931/node-22.22.0-linux-x64.tar.gz
+2026-12-07T05:25:10.7972932Z Extracting ...
+2026-12-07T05:25:10.8101551Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/427946ff-fa44-4f59-9760-8f8c81e6b77d -f /home/runner/work/_temp/4f8e3d5d-678e-4804-b083-2affd8e4b830
+2026-12-07T05:25:12.1415154Z Adding to the cache ...
+2026-12-07T05:25:15.8000102Z ##[group]Environment details
+2026-12-07T05:25:16.0572422Z node: v22.22.0
+2026-12-07T05:25:16.0572834Z npm: 10.9.4
+2026-12-07T05:25:16.0573635Z yarn: 1.22.22
+2026-12-07T05:25:16.0574272Z ##[endgroup]
+2026-12-07T05:25:16.0833752Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T05:25:16.0834272Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T05:25:16.0887618Z shell: /usr/bin/bash -e {0}
+2026-12-07T05:25:16.0887899Z env:
+2026-12-07T05:25:16.0888171Z   EXPECTED_SHA: 48a4b8c63360fc797fb9c753b632b9c70e0cd8b8
+2026-12-07T05:25:16.0888501Z ##[endgroup]
+2026-12-07T05:25:16.1044166Z ##[group]Run node --test bong-goggles/web/test/messaging.test.js \
+2026-12-07T05:25:16.1044678Z [36;1mnode --test bong-goggles/web/test/messaging.test.js \[0m
+2026-12-07T05:25:16.1045094Z [36;1m  services/bong-goggles-messaging-v1/test/*.test.js \[0m
+2026-12-07T05:25:16.1045583Z [36;1m  services/bong-goggles-indexer-v1/test/notificationGamesMessaging.test.js[0m
+2026-12-07T05:25:16.1090582Z shell: /usr/bin/bash -e {0}
+2026-12-07T05:25:16.1090850Z ##[endgroup]
+2026-12-07T05:25:16.1721725Z TAP version 13
+2026-12-07T05:25:16.2050295Z # Subtest: BG-19.7 conversation identity and participant fail closed
+2026-12-07T05:25:16.2084272Z ok 1 - BG-19.7 conversation identity and participant fail closed
+2026-12-07T05:25:16.2112459Z   ---
+2026-12-07T05:25:16.2113795Z   duration_ms: 2.784165
+2026-12-07T05:25:16.2145904Z   type: 'test'
+2026-12-07T05:25:16.2148869Z   ...
+2026-12-07T05:25:16.2149770Z # Subtest: BG-19.7 inbox is deterministic and derived from canonical requests
+2026-12-07T05:25:16.2150960Z ok 2 - BG-19.7 inbox is deterministic and derived from canonical requests
+2026-12-07T05:25:16.2151711Z   ---
+2026-12-07T05:25:16.2152288Z   duration_ms: 0.303979
+2026-12-07T05:25:16.2152894Z   type: 'test'
+2026-12-07T05:25:16.2153606Z   ...
+2026-12-07T05:25:16.2154469Z # Subtest: BG-19.7 public inbox metadata rejects private data recursively
+2026-12-07T05:25:16.2155676Z ok 3 - BG-19.7 public inbox metadata rejects private data recursively
+2026-12-07T05:25:16.2156491Z   ---
+2026-12-07T05:25:16.2157030Z   duration_ms: 0.328145
+2026-12-07T05:25:16.2157644Z   type: 'test'
+2026-12-07T05:25:16.2158153Z   ...
+2026-12-07T05:25:16.2158921Z # Subtest: BG-19.7 thread requires current eligibility/device/epoch
+2026-12-07T05:25:16.2159967Z ok 4 - BG-19.7 thread requires current eligibility/device/epoch
+2026-12-07T05:25:16.2160791Z   ---
+2026-12-07T05:25:16.2161324Z   duration_ms: 0.390297
+2026-12-07T05:25:16.2161936Z   type: 'test'
+2026-12-07T05:25:16.2162491Z   ...
+2026-12-07T05:25:16.2163413Z # Subtest: BG-19.7 receipt ordering and replay are rejected
+2026-12-07T05:25:16.2164454Z ok 5 - BG-19.7 receipt ordering and replay are rejected
+2026-12-07T05:25:16.2165191Z   ---
+2026-12-07T05:25:16.2165702Z   duration_ms: 0.268447
+2026-12-07T05:25:16.2166273Z   type: 'test'
+2026-12-07T05:25:16.2166765Z   ...
+2026-12-07T05:25:16.2167708Z # Subtest: BG-19.7 requested/closed conversation actions respect canonical state
+2026-12-07T05:25:16.2168849Z ok 6 - BG-19.7 requested/closed conversation actions respect canonical state
+2026-12-07T05:25:16.2169678Z   ---
+2026-12-07T05:25:16.2172165Z   duration_ms: 0.238192
+2026-12-07T05:25:16.2172807Z   type: 'test'
+2026-12-07T05:25:16.2173429Z   ...
+2026-12-07T05:25:16.2174279Z # Subtest: BG-19.7 send intent is Wallet-bound and cannot bypass epoch/sequence checks
+2026-12-07T05:25:16.2175471Z ok 7 - BG-19.7 send intent is Wallet-bound and cannot bypass epoch/sequence checks
+2026-12-07T05:25:16.2176180Z   ---
+2026-12-07T05:25:16.2176643Z   duration_ms: 0.360593
+2026-12-07T05:25:16.2177149Z   type: 'test'
+2026-12-07T05:25:16.2177604Z   ...
+2026-12-07T05:25:16.2178235Z # Subtest: BG-19.7 missing service and stale epoch fail closed
+2026-12-07T05:25:16.2179069Z ok 8 - BG-19.7 missing service and stale epoch fail closed
+2026-12-07T05:25:16.2179710Z   ---
+2026-12-07T05:25:16.2180185Z   duration_ms: 0.149241
+2026-12-07T05:25:16.2180725Z   type: 'test'
+2026-12-07T05:25:16.2181209Z   ...
+2026-12-07T05:25:16.2182070Z # Subtest: BG-19.7 UI renders only envelope metadata and disables plaintext composer
+2026-12-07T05:25:16.2183412Z ok 9 - BG-19.7 UI renders only envelope metadata and disables plaintext composer
+2026-12-07T05:25:16.2184705Z   ---
+2026-12-07T05:25:16.2185175Z   duration_ms: 0.819141
+2026-12-07T05:25:16.2185826Z   type: 'test'
+2026-12-07T05:25:16.2186480Z   ...
+2026-12-07T05:25:16.2187259Z # Subtest: BG-19.7 UI keeps disconnected and unprovided inbox private
+2026-12-07T05:25:16.2188278Z ok 10 - BG-19.7 UI keeps disconnected and unprovided inbox private
+2026-12-07T05:25:16.2188961Z   ---
+2026-12-07T05:25:16.2214538Z   duration_ms: 0.62977
+2026-12-07T05:25:16.2224106Z   type: 'test'
+2026-12-07T05:25:16.2224704Z   ...
+2026-12-07T05:25:16.2257032Z # Subtest: game invite targets canonical recipient and preserves zero-wager boundary
+2026-12-07T05:25:16.2291724Z ok 11 - game invite targets canonical recipient and preserves zero-wager boundary
+2026-12-07T05:25:16.2303778Z   ---
+2026-12-07T05:25:16.2304302Z   duration_ms: 3.832284
+2026-12-07T05:25:16.2304896Z   type: 'test'
+2026-12-07T05:25:16.2305363Z   ...
+2026-12-07T05:25:16.2306163Z # Subtest: game acceptance notifies inviter from canonical active session
+2026-12-07T05:25:16.2307352Z ok 12 - game acceptance notifies inviter from canonical active session
+2026-12-07T05:25:16.2308135Z   ---
+2026-12-07T05:25:16.2308648Z   duration_ms: 0.411248
+2026-12-07T05:25:16.2309198Z   type: 'test'
+2026-12-07T05:25:16.2309687Z   ...
+2026-12-07T05:25:16.2310497Z # Subtest: game move targets the canonical opposing player as turn-ready
+2026-12-07T05:25:16.2311613Z ok 13 - game move targets the canonical opposing player as turn-ready
+2026-12-07T05:25:16.2312367Z   ---
+2026-12-07T05:25:16.2312854Z   duration_ms: 0.389415
+2026-12-07T05:25:16.2313649Z   type: 'test'
+2026-12-07T05:25:16.2323913Z   ...
+2026-12-07T05:25:16.2324924Z # Subtest: game finish notifies the other canonical player without inventing wager state
+2026-12-07T05:25:16.2326270Z ok 14 - game finish notifies the other canonical player without inventing wager state
+2026-12-07T05:25:16.2327153Z   ---
+2026-12-07T05:25:16.2327643Z   duration_ms: 0.33823
+2026-12-07T05:25:16.2328182Z   type: 'test'
+2026-12-07T05:25:16.2328660Z   ...
+2026-12-07T05:25:16.2329548Z # Subtest: game notification policy suppresses blocked, muted and inactive pairs
+2026-12-07T05:25:16.2330734Z ok 15 - game notification policy suppresses blocked, muted and inactive pairs
+2026-12-07T05:25:16.2331535Z   ---
+2026-12-07T05:25:16.2332028Z   duration_ms: 0.431488
+2026-12-07T05:25:16.2332583Z   type: 'test'
+2026-12-07T05:25:16.2333264Z   ...
+2026-12-07T05:25:16.2334336Z # Subtest: Messenger envelope notification is metadata-only and never carries envelope/storage commitments
+2026-12-07T05:25:16.2335875Z ok 16 - Messenger envelope notification is metadata-only and never carries envelope/storage commitments
+2026-12-07T05:25:16.2336841Z   ---
+2026-12-07T05:25:16.2337333Z   duration_ms: 0.965467
+2026-12-07T05:25:16.2337875Z   type: 'test'
+2026-12-07T05:25:16.2338375Z   ...
+2026-12-07T05:25:16.2339461Z # Subtest: Messenger notification requires canonical Bong Goggles context and current send authorization
+2026-12-07T05:25:16.2340952Z ok 17 - Messenger notification requires canonical Bong Goggles context and current send authorization
+2026-12-07T05:25:16.2341885Z   ---
+2026-12-07T05:25:16.2342366Z   duration_ms: 0.23691
+2026-12-07T05:25:16.2342925Z   type: 'test'
+2026-12-07T05:25:16.2343521Z   ...
+2026-12-07T05:25:16.2344309Z # Subtest: catalog rejects private Messenger payload and commitment fields
+2026-12-07T05:25:16.2345391Z ok 18 - catalog rejects private Messenger payload and commitment fields
+2026-12-07T05:25:16.2346145Z   ---
+2026-12-07T05:25:16.2346650Z   duration_ms: 2.513325
+2026-12-07T05:25:16.2347166Z   type: 'test'
+2026-12-07T05:25:16.2347634Z   ...
+2026-12-07T05:25:16.2348479Z # Subtest: game/message replay remains deterministic through the common pipeline
+2026-12-07T05:25:16.2349680Z ok 19 - game/message replay remains deterministic through the common pipeline
+2026-12-07T05:25:16.2350482Z   ---
+2026-12-07T05:25:16.2350960Z   duration_ms: 0.721376
+2026-12-07T05:25:16.2351494Z   type: 'test'
+2026-12-07T05:25:16.2352409Z   ...
+2026-12-07T05:25:16.2471670Z # Subtest: normalizes canonical messenger state without message payload fields
+2026-12-07T05:25:16.2514326Z ok 20 - normalizes canonical messenger state without message payload fields
+2026-12-07T05:25:16.2515428Z   ---
+2026-12-07T05:25:16.2524060Z   duration_ms: 1.622318
+2026-12-07T05:25:16.2524683Z   type: 'test'
+2026-12-07T05:25:16.2525178Z   ...
+2026-12-07T05:25:16.2526213Z # Subtest: incoming request can be accepted but cannot send or bind a private context yet
+2026-12-07T05:25:16.2527057Z ok 21 - incoming request can be accepted but cannot send or bind a private context yet
+2026-12-07T05:25:16.2527599Z   ---
+2026-12-07T05:25:16.2527934Z   duration_ms: 0.504475
+2026-12-07T05:25:16.2528293Z   type: 'test'
+2026-12-07T05:25:16.2528645Z   ...
+2026-12-07T05:25:16.2529323Z # Subtest: active canonical conversation can bind private context only when current social policy allows it
+2026-12-07T05:25:16.2530259Z ok 22 - active canonical conversation can bind private context only when current social policy allows it
+2026-12-07T05:25:16.2530887Z   ---
+2026-12-07T05:25:16.2531217Z   duration_ms: 1.956622
+2026-12-07T05:25:16.2531575Z   type: 'test'
+2026-12-07T05:25:16.2531905Z   ...
+2026-12-07T05:25:16.2532512Z # Subtest: bound active context exposes epoch and send eligibility but remains non-authoritative
+2026-12-07T05:25:16.2533896Z ok 23 - bound active context exposes epoch and send eligibility but remains non-authoritative
+2026-12-07T05:25:16.2534659Z   ---
+2026-12-07T05:25:16.2535119Z   duration_ms: 0.312322
+2026-12-07T05:25:16.2535647Z   type: 'test'
+2026-12-07T05:25:16.2535960Z   ...
+2026-12-07T05:25:16.2536592Z # Subtest: blocked, closed or policy-denied state fails send eligibility closed
+2026-12-07T05:25:16.2537453Z ok 24 - blocked, closed or policy-denied state fails send eligibility closed
+2026-12-07T05:25:16.2538035Z   ---
+2026-12-07T05:25:16.2538329Z   duration_ms: 0.517655
+2026-12-07T05:25:16.2538672Z   type: 'test'
+2026-12-07T05:25:16.2538970Z   ...
+2026-12-07T05:25:16.2539586Z # Subtest: private context must bind the exact canonical conversation and participants
+2026-12-07T05:25:16.2540241Z ok 25 - private context must bind the exact canonical conversation and participants
+2026-12-07T05:25:16.2540649Z   ---
+2026-12-07T05:25:16.2540848Z   duration_ms: 0.870397
+2026-12-07T05:25:16.2541072Z   type: 'test'
+2026-12-07T05:25:16.2541282Z   ...
+2026-12-07T05:25:16.2541800Z # Subtest: wallet intents target canonical Messenger and Bong Goggles contracts and never self-execute
+2026-12-07T05:25:16.2542553Z ok 26 - wallet intents target canonical Messenger and Bong Goggles contracts and never self-execute
+2026-12-07T05:25:16.2543005Z   ---
+2026-12-07T05:25:16.2543435Z   duration_ms: 0.35196
+2026-12-07T05:25:16.2543737Z   type: 'test'
+2026-12-07T05:25:16.2544058Z   ...
+2026-12-07T05:25:16.2544737Z # Subtest: resolver re-reads current block/message policy instead of caching permission
+2026-12-07T05:25:16.2545899Z ok 27 - resolver re-reads current block/message policy instead of caching permission
+2026-12-07T05:25:16.2546585Z   ---
+2026-12-07T05:25:16.2546874Z   duration_ms: 0.950715
+2026-12-07T05:25:16.2547209Z   type: 'test'
+2026-12-07T05:25:16.2547509Z   ...
+2026-12-07T05:25:16.2817137Z # Subtest: validates outbound envelope and builds canonical commit intent
+2026-12-07T05:25:16.2845092Z ok 28 - validates outbound envelope and builds canonical commit intent
+2026-12-07T05:25:16.2852189Z   ---
+2026-12-07T05:25:16.2852908Z   duration_ms: 2.643287
+2026-12-07T05:25:16.2853698Z   type: 'test'
+2026-12-07T05:25:16.2854207Z   ...
+2026-12-07T05:25:16.2854905Z # Subtest: rejects sequence, epoch and policy violations
+2026-12-07T05:25:16.2855874Z ok 29 - rejects sequence, epoch and policy violations
+2026-12-07T05:25:16.2856580Z   ---
+2026-12-07T05:25:16.2857071Z   duration_ms: 0.918547
+2026-12-07T05:25:16.2857601Z   type: 'test'
+2026-12-07T05:25:16.2858115Z   ...
+2026-12-07T05:25:16.2858877Z # Subtest: rejects plaintext and secret-bearing transport fields
+2026-12-07T05:25:16.2859896Z ok 30 - rejects plaintext and secret-bearing transport fields
+2026-12-07T05:25:16.2861181Z   ---
+2026-12-07T05:25:16.2861713Z   duration_ms: 1.412668
+2026-12-07T05:25:16.2862241Z   type: 'test'
+2026-12-07T05:25:16.2862733Z   ...
+2026-12-07T05:25:16.2863863Z # Subtest: validates inbound transport against canonical envelope commitment
+2026-12-07T05:25:16.2865048Z ok 31 - validates inbound transport against canonical envelope commitment
+2026-12-07T05:25:16.2866137Z   ---
+2026-12-07T05:25:16.2866689Z   duration_ms: 0.420471
+2026-12-07T05:25:16.2867250Z   type: 'test'
+2026-12-07T05:25:16.2867768Z   ...
+2026-12-07T05:25:16.2868530Z # Subtest: rejects inbound commitment mismatch and wrong recipient
+2026-12-07T05:25:16.2869579Z ok 32 - rejects inbound commitment mismatch and wrong recipient
+2026-12-07T05:25:16.2870382Z   ---
+2026-12-07T05:25:16.2870870Z   duration_ms: 0.510805
+2026-12-07T05:25:16.2871395Z   type: 'test'
+2026-12-07T05:25:16.2871887Z   ...
+2026-12-07T05:25:16.2872589Z # Subtest: builds recipient-authorized delivery/read receipt intents
+2026-12-07T05:25:16.2873922Z ok 33 - builds recipient-authorized delivery/read receipt intents
+2026-12-07T05:25:16.2874713Z   ---
+2026-12-07T05:25:16.2875221Z   duration_ms: 0.273694
+2026-12-07T05:25:16.2875777Z   type: 'test'
+2026-12-07T05:25:16.2876275Z   ...
+2026-12-07T05:25:16.3209431Z # Subtest: membership digest is deterministic regardless of member order
+2026-12-07T05:25:16.3240350Z ok 34 - membership digest is deterministic regardless of member order
+2026-12-07T05:25:16.3241431Z   ---
+2026-12-07T05:25:16.3242048Z   duration_ms: 10.785331
+2026-12-07T05:25:16.3242624Z   type: 'test'
+2026-12-07T05:25:16.3243325Z   ...
+2026-12-07T05:25:16.3244159Z # Subtest: active group member may access a current group thread descriptor
+2026-12-07T05:25:16.3245320Z ok 35 - active group member may access a current group thread descriptor
+2026-12-07T05:25:16.3246130Z   ---
+2026-12-07T05:25:16.3246663Z   duration_ms: 1.722566
+2026-12-07T05:25:16.3247230Z   type: 'test'
+2026-12-07T05:25:16.3247803Z   ...
+2026-12-07T05:25:16.3248662Z # Subtest: removed member is denied and membership change requires epoch rotation
+2026-12-07T05:25:16.3249913Z ok 36 - removed member is denied and membership change requires epoch rotation
+2026-12-07T05:25:16.3250775Z   ---
+2026-12-07T05:25:16.3251316Z   duration_ms: 1.011435
+2026-12-07T05:25:16.3251899Z   type: 'test'
+2026-12-07T05:25:16.3252377Z   ...
+2026-12-07T05:25:16.3253965Z # Subtest: pending member cannot read a private group thread
+2026-12-07T05:25:16.3255041Z ok 37 - pending member cannot read a private group thread
+2026-12-07T05:25:16.3255777Z   ---
+2026-12-07T05:25:16.3256329Z   duration_ms: 0.472228
+2026-12-07T05:25:16.3256895Z   type: 'test'
+2026-12-07T05:25:16.3257422Z   ...
+2026-12-07T05:25:16.3258323Z # Subtest: fanout plan uses one canonical direct Messenger/private route per peer
+2026-12-07T05:25:16.3259572Z ok 38 - fanout plan uses one canonical direct Messenger/private route per peer
+2026-12-07T05:25:16.3260403Z   ---
+2026-12-07T05:25:16.3260914Z   duration_ms: 1.248245
+2026-12-07T05:25:16.3261513Z   type: 'test'
+2026-12-07T05:25:16.3262014Z   ...
+2026-12-07T05:25:16.3262849Z # Subtest: fanout fails closed if any direct route is blocked or unavailable
+2026-12-07T05:25:16.3264361Z ok 39 - fanout fails closed if any direct route is blocked or unavailable
+2026-12-07T05:25:16.3265178Z   ---
+2026-12-07T05:25:16.3265706Z   duration_ms: 0.345611
+2026-12-07T05:25:16.3266292Z   type: 'test'
+2026-12-07T05:25:16.3266856Z   ...
+2026-12-07T05:25:16.3269372Z # Subtest: descriptor cannot silently omit an active canonical member
+2026-12-07T05:25:16.3293924Z ok 40 - descriptor cannot silently omit an active canonical member
+2026-12-07T05:25:16.3299245Z   ---
+2026-12-07T05:25:16.3299642Z   duration_ms: 0.33191
+2026-12-07T05:25:16.3300143Z   type: 'test'
+2026-12-07T05:25:16.3300693Z   ...
+2026-12-07T05:25:16.3301782Z # Subtest: public group status does not convert Commons/public channels into private authority
+2026-12-07T05:25:16.3311638Z ok 41 - public group status does not convert Commons/public channels into private authority
+2026-12-07T05:25:16.3312911Z   ---
+2026-12-07T05:25:16.3313437Z   duration_ms: 0.275347
+2026-12-07T05:25:16.3313793Z   type: 'test'
+2026-12-07T05:25:16.3314155Z   ...
+2026-12-07T05:25:16.3404582Z # Subtest: projects incoming request and unread state from canonical records
+2026-12-07T05:25:16.3405740Z ok 42 - projects incoming request and unread state from canonical records
+2026-12-07T05:25:16.3406830Z   ---
+2026-12-07T05:25:16.3407296Z   duration_ms: 1.685271
+2026-12-07T05:25:16.3407769Z   type: 'test'
+2026-12-07T05:25:16.3408161Z   ...
+2026-12-07T05:25:16.3408980Z # Subtest: fails closed on mismatched envelope conversation and invalid receipt ordering
+2026-12-07T05:25:16.3410136Z ok 43 - fails closed on mismatched envelope conversation and invalid receipt ordering
+2026-12-07T05:25:16.3410927Z   ---
+2026-12-07T05:25:16.3411324Z   duration_ms: 0.505537
+2026-12-07T05:25:16.3411768Z   type: 'test'
+2026-12-07T05:25:16.3412134Z   ...
+2026-12-07T05:25:16.3412908Z # Subtest: rebuildUnreadCount ignores viewer-sent messages and counts unread inbound receipts
+2026-12-07T05:25:16.3414531Z ok 44 - rebuildUnreadCount ignores viewer-sent messages and counts unread inbound receipts
+2026-12-07T05:25:16.3456921Z   ---
+2026-12-07T05:25:16.3457693Z   duration_ms: 0.310068
+2026-12-07T05:25:16.3459575Z   type: 'test'
+2026-12-07T05:25:16.3460192Z   ...
+2026-12-07T05:25:16.3494162Z # Subtest: sorts requests first then by latest canonical message time and deterministic id
+2026-12-07T05:25:16.3524097Z ok 45 - sorts requests first then by latest canonical message time and deterministic id
+2026-12-07T05:25:16.3525040Z   ---
+2026-12-07T05:25:16.3553896Z   duration_ms: 9.259906
+2026-12-07T05:25:16.3583737Z   type: 'test'
+2026-12-07T05:25:16.3613655Z   ...
+2026-12-07T05:25:16.3614689Z # Subtest: paginates deterministically by canonical conversation cursor
+2026-12-07T05:25:16.3644255Z ok 46 - paginates deterministically by canonical conversation cursor
+2026-12-07T05:25:16.3664107Z   ---
+2026-12-07T05:25:16.3664763Z   duration_ms: 0.504255
+2026-12-07T05:25:16.3665371Z   type: 'test'
+2026-12-07T05:25:16.3665882Z   ...
+2026-12-07T05:25:16.3667056Z # Subtest: rebuild is deterministic and reorg-safe because materialized state is derived from current canonical inputs
+2026-12-07T05:25:16.3668874Z ok 47 - rebuild is deterministic and reorg-safe because materialized state is derived from current canonical inputs
+2026-12-07T05:25:16.3669980Z   ---
+2026-12-07T05:25:16.3670497Z   duration_ms: 1.208797
+2026-12-07T05:25:16.3671028Z   type: 'test'
+2026-12-07T05:25:16.3671501Z   ...
+2026-12-07T05:25:16.3672316Z # Subtest: normalizes attachment identity and rejects secret/private route fields
+2026-12-07T05:25:16.3673756Z ok 48 - normalizes attachment identity and rejects secret/private route fields
+2026-12-07T05:25:16.3674589Z   ---
+2026-12-07T05:25:16.3675070Z   duration_ms: 2.065203
+2026-12-07T05:25:16.3675602Z   type: 'test'
+2026-12-07T05:25:16.3676076Z   ...
+2026-12-07T05:25:16.3676770Z # Subtest: requires exact BG-13 media/manifest/storage identity
+2026-12-07T05:25:16.3677715Z ok 49 - requires exact BG-13 media/manifest/storage identity
+2026-12-07T05:25:16.3678378Z   ---
+2026-12-07T05:25:16.3678831Z   duration_ms: 0.547149
+2026-12-07T05:25:16.3679394Z   type: 'test'
+2026-12-07T05:25:16.3679871Z   ...
+2026-12-07T05:25:16.3680796Z # Subtest: authorizes owner association only with active current conversation/context/epoch
+2026-12-07T05:25:16.3682105Z ok 50 - authorizes owner association only with active current conversation/context/epoch
+2026-12-07T05:25:16.3682960Z   ---
+2026-12-07T05:25:16.3683635Z   duration_ms: 2.040466
+2026-12-07T05:25:16.3684151Z   type: 'test'
+2026-12-07T05:25:16.3684618Z   ...
+2026-12-07T05:25:16.3685404Z # Subtest: both canonical participants may read while policy stays eligible
+2026-12-07T05:25:16.3686481Z ok 51 - both canonical participants may read while policy stays eligible
+2026-12-07T05:25:16.3687342Z   ---
+2026-12-07T05:25:16.3687926Z   duration_ms: 1.20394
+2026-12-07T05:25:16.3689001Z   type: 'test'
+2026-12-07T05:25:16.3689541Z   ...
+2026-12-07T05:25:16.3690503Z # Subtest: fails closed after block, conversation close, context close or epoch rotation
+2026-12-07T05:25:16.3691839Z ok 52 - fails closed after block, conversation close, context close or epoch rotation
+2026-12-07T05:25:16.3692740Z   ---
+2026-12-07T05:25:16.3693551Z   duration_ms: 0.818781
+2026-12-07T05:25:16.3694172Z   type: 'test'
+2026-12-07T05:25:16.3694994Z   ...
+2026-12-07T05:25:16.3695811Z # Subtest: bridge re-reads canonical state on every authorization
+2026-12-07T05:25:16.3696867Z ok 53 - bridge re-reads canonical state on every authorization
+2026-12-07T05:25:16.3697629Z   ---
+2026-12-07T05:25:16.3698156Z   duration_ms: 0.883966
+2026-12-07T05:25:16.3698754Z   type: 'test'
+2026-12-07T05:25:16.3699280Z   ...
+2026-12-07T05:25:16.4855034Z # Subtest: two local devices encrypt, commit through Wallet, retrieve and acknowledge privately
+2026-12-07T05:25:16.4856340Z ok 54 - two local devices encrypt, commit through Wallet, retrieve and acknowledge privately
+2026-12-07T05:25:16.4863929Z   ---
+2026-12-07T05:25:16.4864455Z   duration_ms: 83.640609
+2026-12-07T05:25:16.4865110Z   type: 'test'
+2026-12-07T05:25:16.4865615Z   ...
+2026-12-07T05:25:16.5437945Z # Subtest: telemetry redacts nested messaging secrets
+2026-12-07T05:25:16.5464657Z ok 55 - telemetry redacts nested messaging secrets
+2026-12-07T05:25:16.5474190Z   ---
+2026-12-07T05:25:16.5474791Z   duration_ms: 1.151612
+2026-12-07T05:25:16.5475374Z   type: 'test'
+2026-12-07T05:25:16.5475874Z   ...
+2026-12-07T05:25:16.5476723Z # Subtest: metric builder keeps operational fields and redacts label secrets
+2026-12-07T05:25:16.5477883Z ok 56 - metric builder keeps operational fields and redacts label secrets
+2026-12-07T05:25:16.5478648Z   ---
+2026-12-07T05:25:16.5479146Z   duration_ms: 0.472639
+2026-12-07T05:25:16.5479666Z   type: 'test'
+2026-12-07T05:25:16.5480150Z   ...
+2026-12-07T05:25:16.5480955Z # Subtest: all required failure drills can be qualified deterministically
+2026-12-07T05:25:16.5482021Z ok 57 - all required failure drills can be qualified deterministically
+2026-12-07T05:25:16.5482799Z   ---
+2026-12-07T05:25:16.5483478Z   duration_ms: 0.403376
+2026-12-07T05:25:16.5484016Z   type: 'test'
+2026-12-07T05:25:16.5484544Z   ...
+2026-12-07T05:25:16.5485214Z # Subtest: failed drill prevents production readiness
+2026-12-07T05:25:16.5486087Z ok 58 - failed drill prevents production readiness
+2026-12-07T05:25:16.5486745Z   ---
+2026-12-07T05:25:16.5487224Z   duration_ms: 2.242264
+2026-12-07T05:25:16.5487758Z   type: 'test'
+2026-12-07T05:25:16.5488317Z   ...
+2026-12-07T05:25:16.5489079Z # Subtest: bounded load profile rejects runaway qualification input
+2026-12-07T05:25:16.5490119Z ok 59 - bounded load profile rejects runaway qualification input
+2026-12-07T05:25:16.5490861Z   ---
+2026-12-07T05:25:16.5491362Z   duration_ms: 0.760253
+2026-12-07T05:25:16.5491884Z   type: 'test'
+2026-12-07T05:25:16.5492361Z   ...
+2026-12-07T05:25:16.5492999Z # Subtest: complete green closeout evidence is ready
+2026-12-07T05:25:16.5494030Z ok 60 - complete green closeout evidence is ready
+2026-12-07T05:25:16.5494684Z   ---
+2026-12-07T05:25:16.5495186Z   duration_ms: 0.301916
+2026-12-07T05:25:16.5495698Z   type: 'test'
+2026-12-07T05:25:16.5496139Z   ...
+2026-12-07T05:25:16.5496734Z # Subtest: allows current active device/context capability
+2026-12-07T05:25:16.5497551Z ok 61 - allows current active device/context capability
+2026-12-07T05:25:16.5498177Z   ---
+2026-12-07T05:25:16.5498663Z   duration_ms: 2.202336
+2026-12-07T05:25:16.5499122Z   type: 'test'
+2026-12-07T05:25:16.5499599Z   ...
+2026-12-07T05:25:16.5500251Z # Subtest: fails closed after block, policy denial or spam denial
+2026-12-07T05:25:16.5501186Z ok 62 - fails closed after block, policy denial or spam denial
+2026-12-07T05:25:16.5501865Z   ---
+2026-12-07T05:25:16.5502414Z   duration_ms: 2.115296
+2026-12-07T05:25:16.5502960Z   type: 'test'
+2026-12-07T05:25:16.5503621Z   ...
+2026-12-07T05:25:16.5504293Z # Subtest: fails closed on inactive profiles, conversation or context
+2026-12-07T05:25:16.5505599Z ok 63 - fails closed on inactive profiles, conversation or context
+2026-12-07T05:25:16.5506255Z   ---
+2026-12-07T05:25:16.5506673Z   duration_ms: 0.370467
+2026-12-07T05:25:16.5507161Z   type: 'test'
+2026-12-07T05:25:16.5507608Z   ...
+2026-12-07T05:25:16.5508217Z # Subtest: revoked or revised devices invalidate cached capability
+2026-12-07T05:25:16.5515103Z ok 64 - revoked or revised devices invalidate cached capability
+2026-12-07T05:25:16.5515940Z   ---
+2026-12-07T05:25:16.5516489Z   duration_ms: 0.441222
+2026-12-07T05:25:16.5517064Z   type: 'test'
+2026-12-07T05:25:16.5517608Z   ...
+2026-12-07T05:25:16.5518377Z # Subtest: epoch rotation invalidates stale send/read capability
+2026-12-07T05:25:16.5519402Z ok 65 - epoch rotation invalidates stale send/read capability
+2026-12-07T05:25:16.5520125Z   ---
+2026-12-07T05:25:16.5520744Z   duration_ms: 0.2979
+2026-12-07T05:25:16.5521310Z   type: 'test'
+2026-12-07T05:25:16.5521836Z   ...
+2026-12-07T05:25:16.5522702Z # Subtest: builds wallet-authorized device/context intents without execution
+2026-12-07T05:25:16.5523969Z ok 66 - builds wallet-authorized device/context intents without execution
+2026-12-07T05:25:16.5524782Z   ---
+2026-12-07T05:25:16.5525302Z   duration_ms: 0.273725
+2026-12-07T05:25:16.5525892Z   type: 'test'
+2026-12-07T05:25:16.5526406Z   ...
+2026-12-07T05:25:16.5530954Z # Subtest: recovery plan stages surviving key, revocation and epoch rotation
+2026-12-07T05:25:16.5532159Z ok 67 - recovery plan stages surviving key, revocation and epoch rotation
+2026-12-07T05:25:16.5532777Z   ---
+2026-12-07T05:25:16.5534778Z   duration_ms: 0.494762
+2026-12-07T05:25:16.5535184Z   type: 'test'
+2026-12-07T05:25:16.5535518Z   ...
+2026-12-07T05:25:16.5536123Z # Subtest: recovery plan refuses missing replacement epoch commitments
+2026-12-07T05:25:16.5536988Z ok 68 - recovery plan refuses missing replacement epoch commitments
+2026-12-07T05:25:16.5537589Z   ---
+2026-12-07T05:25:16.5537956Z   duration_ms: 0.198413
+2026-12-07T05:25:16.5538378Z   type: 'test'
+2026-12-07T05:25:16.5538728Z   ...
+2026-12-07T05:25:16.5539328Z # Subtest: service always re-reads current canonical safety state
+2026-12-07T05:25:16.5540132Z ok 69 - service always re-reads current canonical safety state
+2026-12-07T05:25:16.5540675Z   ---
+2026-12-07T05:25:16.5541000Z   duration_ms: 0.931447
+2026-12-07T05:25:16.5541352Z   type: 'test'
+2026-12-07T05:25:16.5541671Z   ...
+2026-12-07T05:25:16.5542036Z 1..69
+2026-12-07T05:25:16.5542399Z # tests 69
+2026-12-07T05:25:16.5542726Z # suites 0
+2026-12-07T05:25:16.5543298Z # pass 69
+2026-12-07T05:25:16.5543716Z # fail 0
+2026-12-07T05:25:16.5544106Z # cancelled 0
+2026-12-07T05:25:16.5544540Z # skipped 0
+2026-12-07T05:25:16.5544942Z # todo 0
+2026-12-07T05:25:16.5545399Z # duration_ms 400.421394
+2026-12-07T05:25:16.5664278Z Post job cleanup.
+2026-12-07T05:25:16.6948740Z (node:2471) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T05:25:16.6949658Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T05:25:16.7172314Z Post job cleanup.
+2026-12-07T05:25:16.8193939Z [command]/usr/bin/git version
+2026-12-07T05:25:16.8243515Z git version 2.56.1
+2026-12-07T05:25:16.8282740Z Temporarily overriding HOME='/home/runner/work/_temp/45d386a9-ad54-4409-abae-88d76a519306' before making global git config changes
+2026-12-07T05:25:16.8284649Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T05:25:16.8288013Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T05:25:16.8338319Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T05:25:16.8380910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T05:25:16.8778775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T05:25:16.8841385Z http.https://github.com/.extraheader
+2026-12-07T05:25:16.8844116Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T05:25:16.8902044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T05:25:16.9395483Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T05:25:16.9432832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T05:25:16.9954836Z Cleaning up orphan processes
+2026-12-07T05:25:17.0433447Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

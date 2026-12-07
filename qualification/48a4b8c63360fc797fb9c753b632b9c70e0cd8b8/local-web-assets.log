@@ -1,0 +1,31 @@
+BC-4.4.2 verified artwork: 71 14512134
+DM-2 Dominoes exact artwork budget: 2124771 / 2124771
+CK-1.1 verified optimized artwork: 62 1364516
+DM-5 bounded frontend bytes: 21419
+BG-11 scoped release growth: 1420 / 2610
+CK-5.1 scoped local gameplay bytes: 18139
+CK-4.3 scoped accessibility bytes: 4655
+CK-4.2 scoped player integration bytes: 19715
+CK-4.1 scoped rendering bytes: 12318
+CK-8 scoped history and achievements bytes: 12097
+BG-5 scoped frontend bytes: 51043 / 69632
+Private Messenger frontend growth: 13071 / 16384
+Labyrinth recovery independently bounded bytes: 3779
+BC-3.4 scoped bytes: 42198
+BC-2.6 independent Labyrinth 420ID social allowance: {"bytes":11447,"max":14336}
+BC-2.7 account switch privacy growth: {"bytes":746,"limitBytes":1024}
+BC-2.5 human multiplayer exact source growth: {"bytes":5469,"limitBytes":6144}
+Inherited independent source-bound modules: {"bytes":42215,"cap":45056,"source":"main e4020bb + BC-2.1 v2"}
+BC-2.4 independent board and UI allowance: {"uiBytes":52529,"cap":53248,"originalArtPresent":true}
+Existing original Cribbage board: {"gitSha":"4c358c6cc77b2a6f6dd33865dbf7654de2b60cc0","bytes":2698098,"roomResumeBytes":1742,"inPlaceViewBytes":553}
+BC-1.8 computer practice module: {"bytes":5277,"cap":6144}
+BC-1.6 authenticated social module: {"publishedBytes":10896,"limitBytes":12288}
+BC-1.5 restricted Cribbage start/recovery client: {"publishedBytes":7080,"limitBytes":7168}
+BC-1.4 approved leaf frontend independent allowance: {"publishedBytes":98805,"limitBytes":98304,"approvedBoardSHA":"02b7f8f7b86af3b6fa4bd0833a6785449145a366"}
+CCC independently bounded solo tabletop: {"practiceJs":10204,"practiceCss":6880,"limit":20480}
+BC-0.2 bounded menu asset allowance: {"growthBytes":7813,"priorBaseBytes":1235558,"legacyLimit":1217536}
+BC-0.3 bounded shared screens asset allowance: {"growthBytes":14405,"limitBytes":16384,"combinedBytes":1646565}
+BC-0.4 bounded wallet-optional 420ID identity allowance: {"growthBytes":11759,"limitBytes":12288,"legacyBaseBytes":1235558,"combinedBytes":1646565}
+BC-0.5 bounded multiplayer rooms allowance: {"growthBytes":24308,"limitBytes":24576,"legacyBaseBytes":1235558,"combinedBytes":1646565}
+CCC-ART-8 published image manifest qualification: {"cards":49,"transparentPngMasters":49,"transparentWebpExports":49,"atlasLayers":6,"transparentForegrounds":3,"svgVehicles":6,"inlineResults":2,"manifestBytes":30676,"catalogSha256":"3e5248bcb419b85c6904c85d61a466dec3f6275a8e3a4693d3c8fe1c71fe82c0"}
+BG-19.13 static build gates passed: 568 files; 77278839 bytes; max JS 262144, CSS 262144, base assets 1646565/1217536, 49 card assets 2579120/4194304, 6 atlas layers 2646094/12582912, 6 vehicle tokens 7795/16384; optimized brand assets verified

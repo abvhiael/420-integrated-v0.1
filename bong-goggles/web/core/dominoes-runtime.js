@@ -1,11 +1,11 @@
-import {createLocalDominoes} from './dominoes-local.js';
+import {createLocalDominoes,chooseLocalDominoes} from './dominoes-local.js';
 import {mountDominoesTable} from './dominoes-ui.js';
 
 // DM-5 local practice is browser-only. Authenticated room admission and
 // server session transport remain separate DM-6 authority boundaries.
-let host=null,game=null,table=null,activeSeat=null;
+let host=null,game=null,table=null,activeSeat=null,botLevel='',botTimer=null,epoch=0;
 const path='/games/dominoes/play';
-function clear(){table?.dispose();table=null;host=null;game=null;activeSeat=null;}
+function clear(){epoch++;clearTimeout(botTimer);botLevel='';table?.dispose();table=null;host=null;game=null;activeSeat=null;}
 export function preserveDominoes(root,win=window){return win.location.pathname===path&&host?.isConnected&&root.contains(host);}
 export function bindDominoes(root,win=window){
  if(win.location.pathname!==path){clear();return;}
@@ -21,11 +21,30 @@ export function bindDominoes(root,win=window){
    const l=el('label',label),s=el('select');s.name=name;for(const value of values){const o=el('option',value);o.value=value;s.append(o);}l.append(s);form.append(l);fields[name]=s;
   }
   fields.target.value='100';
+  const opponent=el('select');for(const value of ['human','easy','medium','hard']){const o=el('option',value==='human'?'Local pass-and-play':'Computer · '+value);o.value=value;opponent.append(o);}const opponentLabel=el('label','Opponent');opponentLabel.append(opponent);form.append(opponentLabel);
   function mode(){fields.partnerships.options[1].disabled=fields.seatCount.value!=='4';if(fields.seatCount.value!=='4')fields.partnerships.value='individual';}
   fields.seatCount.addEventListener('change',mode);mode();
   const start=el('button','Start local match');start.type='submit';form.append(start);
-  form.addEventListener('submit',e=>{e.preventDefault();game=createLocalDominoes({variant:fields.variant.value,seatCount:Number(fields.seatCount.value),target:Number(fields.target.value),partnerships:fields.partnerships.value==='partnerships'});handoff();});
+  form.addEventListener('submit',e=>{e.preventDefault();game=createLocalDominoes({variant:fields.variant.value,seatCount:Number(fields.seatCount.value),target:Number(fields.target.value),partnerships:fields.partnerships.value==='partnerships'});botLevel=opponent.value==='human'?'':opponent.value;if(botLevel)showComputer();else handoff();});
   node.replaceChildren(form);
+ }
+ function showComputer(){
+  const generation=epoch;
+  const humanView=()=>game.view(0);
+  const players=[{name:'You'},...Array.from({length:humanView().config.seatCount-1},(_,i)=>({name:'Computer '+(i+1)+' · '+botLevel}))];
+  function schedule(){
+   clearTimeout(botTimer);
+   if(generation!==epoch||!game||game.actor()===null||game.actor()===0)return;
+   botTimer=setTimeout(()=>{
+    if(generation!==epoch||!game||game.actor()===null||game.actor()===0)return;
+    const seat=game.actor();game.apply(seat,chooseLocalDominoes(game.view(seat),seat,botLevel));table?.update(humanView());schedule();
+   },180);
+  }
+  table=mountDominoesTable(node,{seat:0,view:humanView(),players,submit:async move=>{
+   if(generation!==epoch||game.actor()!==0)throw Error('Wrong actor');
+   game.apply(0,move);schedule();return humanView();
+  }});
+  schedule();
  }
  function handoff(){
   table?.dispose();table=null;activeSeat=null;

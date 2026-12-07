@@ -43,6 +43,8 @@ export function validateAttentionRuntimeConfig(config){
   for(const key of ['walletConnection','campaignDiscovery','consentManagement','rewardClaims','sponsorCampaignManagement'])if(typeof config.features?.[key]!=='boolean')throw new Error('missing feature flag '+key);
   const mutations=config.features.consentManagement||config.features.rewardClaims||config.features.sponsorCampaignManagement;
   if(mutations&&!config.network.chainId)throw new Error('transaction features require configured chainId');
+  if(config.features.consentManagement&&!config.registry.consentRegistryAddress)throw new Error('consent management requires configured registry');
+  if(config.features.rewardClaims&&!config.registry.rewardRegistryAddress)throw new Error('reward claims require configured registry');
   return config;
 }
 export function attentionRuntimeReadiness(config,{walletChainId=null}={}){

@@ -1,5 +1,6 @@
 import {validateAttentionRuntimeConfig,attentionRuntimeReadiness} from './core/config.js';
 import {AttentionService420,normalizeCampaign} from './core/service.js';
+import {createAttentionIntent} from './core/intent.js';
 import {AttentionWallet420,executionGate,submitReviewedAttentionTransaction,waitForAttentionTransaction} from './core/wallet.js';
 
 const state={config:null,service:null,wallet:null,campaigns:[],selected:null,accountProjection:null,reward:null,review:null};
@@ -17,6 +18,7 @@ function refreshActionLocks(){
   for(const f of ['#global-consent-form button','#campaign-consent-form button']){const b=$(f);if(b){b.dataset.locked=String(!(connected&&feature('consentManagement')));b.disabled=b.dataset.locked==='true';}}
   const claim=$('#review-claim');if(claim){const ready=connected&&feature('rewardClaims')&&state.reward?.state==='RESERVED';claim.dataset.locked=String(!ready);claim.disabled=!ready;}
   for(const el of document.querySelectorAll('#sponsor-panel button')){const ready=connected&&feature('sponsorCampaignManagement');el.dataset.locked=String(!ready);el.disabled=!ready;}
+  $('#submit-review').disabled=!state.review;
   $('#connect-wallet').disabled=!feature('walletConnection');
 }
 function campaignButton(c){
@@ -49,32 +51,72 @@ async function loadAccount(){
   try{const p=await state.service.account(state.wallet.account);state.accountProjection=p;setText('#consent-state',p.consent?.summary||'Consent projection loaded.');}
   catch(e){setText('#consent-state','Account projection unavailable: '+(e.message||String(e)));}
 }
+function clearReview(){
+  state.review=null;
+  $('#transaction-review').hidden=true;
+  $('#submit-review').disabled=true;
+}
 async function connect(){
   if(!globalThis.ethereum)return status('Injected EIP-1193 Wallet unavailable.',true);
   busy(true);
+  clearReview();
+  state.wallet?.dispose();
+  state.wallet=null;
   try{
-    const wallet=new AttentionWallet420(globalThis.ethereum);await wallet.connect(state.config.network.chainId);wallet.installInvalidation(reason=>{state.wallet=null;state.accountProjection=null;refreshWallet();setText('#consent-state','Wallet authority changed: '+reason+'. Reconnect before any action.');refreshActionLocks();});state.wallet=wallet;refreshWallet();await loadAccount();status('Wallet connected. Review every prepared transaction before signing.');
+    const wallet=new AttentionWallet420(globalThis.ethereum);
+    await wallet.connect(state.config.network.chainId);
+    wallet.installInvalidation(reason=>{
+      wallet.dispose();
+      state.wallet=null;
+      state.accountProjection=null;
+      clearReview();
+      refreshWallet();
+      setText('#consent-state','Wallet authority changed: '+reason+'. Reconnect before any action.');
+      refreshActionLocks();
+    });
+    state.wallet=wallet;
+    refreshWallet();
+    await loadAccount();
+    if(state.wallet===wallet)status('Wallet connected. Review every prepared transaction before signing.');
   }catch(e){state.wallet=null;refreshWallet();status(e.message||String(e),true);}finally{busy(false);}
 }
-function showReview(review){
-  state.review=review;$('#transaction-review').hidden=false;
-  setText('#review-kind',review.kind);setText('#review-summary',review.summary||'Review canonical action');setText('#review-target',review.transaction.to);setText('#review-value',review.transaction.value||'0x0');setText('#review-data',review.transaction.data);setText('#review-block',review.source.blockHash);
-  const gate=executionGate({config:state.config,wallet:state.wallet,review});setText('#review-gate',gate.ok?'Ready for Wallet simulation and review.':gate.reason);$('#submit-review').disabled=!gate.ok;
+function showReview(review,intent,wallet){
+  const gate=executionGate({config:state.config,wallet,review,intent});
+  if(!gate.ok)throw new Error(gate.reason);
+  state.review={review,intent,wallet};
+  $('#transaction-review').hidden=false;
+  setText('#review-kind',intent.kind);
+  setText('#review-summary','Review '+intent.kind.replaceAll('-',' '));
+  setText('#review-target',intent.transaction.to);
+  setText('#review-value',format420(intent.transaction.value));
+  setText('#review-data',intent.transaction.data);
+  setText('#review-block',review.source.blockHash);
+  setText('#review-gate','Ready for Wallet simulation and review.');
 }
 async function prepare(kind,payload){
-  if(!state.service||!state.wallet?.account)return status('Connect Wallet and resolve canonical runtime first.',true);
+  const wallet=state.wallet;
+  if(!state.service||!wallet?.account)return status('Connect Wallet and resolve canonical runtime first.',true);
   busy(true);
-  try{const review=await state.service.prepare(kind,{account:state.wallet.account,...payload});showReview(review);status('Transaction prepared from canonical projection for explicit Wallet review.');}
-  catch(e){status(e.message||String(e),true);}finally{busy(false);}
+  clearReview();
+  try{
+    const intent=createAttentionIntent({config:state.config,wallet,kind,payload});
+    const review=await state.service.prepare(kind,{...payload,account:intent.account});
+    if(state.wallet!==wallet)throw new Error('WALLET_AUTHORITY_CHANGED');
+    showReview(review,intent,wallet);
+    status('Transaction matched to your selected action for explicit Wallet review.');
+  }catch(e){status(e.message||String(e),true);}finally{busy(false);}
 }
 function formObject(form){return Object.fromEntries(new FormData(form).entries());}
 async function submitReview(){
-  if(!state.review)return;busy(true);
+  if(!state.review)return;
+  const {review,intent,wallet}=state.review;
+  clearReview();
+  busy(true);
   try{
-    const txHash=await submitReviewedAttentionTransaction({wallet:state.wallet,config:state.config,review:state.review,onState:s=>setText('#tx-state',s.state)});setText('#tx-hash',txHash);
-    const final=await waitForAttentionTransaction(state.wallet.provider,txHash,{...state.config.transactions,onState:s=>setText('#tx-state',s.state+(s.confirmations!=null?' · '+s.confirmations+' confirmations':''))});
+    const txHash=await submitReviewedAttentionTransaction({wallet,config:state.config,review,intent,onState:s=>setText('#tx-state',s.state)});setText('#tx-hash',txHash);
+    const final=await waitForAttentionTransaction(wallet.provider,txHash,{...state.config.transactions,onState:s=>setText('#tx-state',s.state+(s.confirmations!=null?' · '+s.confirmations+' confirmations':''))});
     if(final.state!=='CONFIRMED')throw new Error('transaction '+final.state.toLowerCase());
-    state.review=null;$('#transaction-review').hidden=true;status('Transaction confirmed. Refresh canonical state before any retry.');await loadAccount();if(state.selected)await openCampaign(state.selected.campaignId);
+    status('Transaction confirmed. Refresh canonical state before any retry.');await loadAccount();if(state.selected)await openCampaign(state.selected.campaignId);
   }catch(e){status(e.message||String(e),true);}finally{busy(false);}
 }
 async function lookupProof(){if(!state.service)return;busy(true);try{const p=await state.service.proof($('#proof-id').value.trim());setText('#proof-state',JSON.stringify(p.proof??p,null,2));status('Proof projection loaded.');}catch(e){status(e.message||String(e),true);}finally{busy(false);}}
@@ -85,8 +127,7 @@ async function boot(){
     if(!state.config.api.baseUrl)return status('Attention runtime is intentionally unresolved. Read and mutation workflows remain fail-closed until ATTENTION-AUDIT-7/8 materialization.');
     state.service=new AttentionService420({baseUrl:state.config.api.baseUrl,expectedSchema:state.config.api.projectionSchema});const rt=await state.service.runtime();
     if(state.config.network.chainId&&String(rt.chainId).toLowerCase()!==state.config.network.chainId.toLowerCase())throw new Error('Attention service chain mismatch');
-    const addressKeys=['attentionRouterAddress','consentRegistryAddress','proofRegistryAddress','rewardRegistryAddress'];const registry={...state.config.registry};for(const key of addressKeys)if(rt[key])registry[key]=rt[key];
-    state.config={...state.config,network:{...state.config.network,chainId:state.config.network.chainId||rt.chainId},registry};refreshRuntime();refreshActionLocks();await loadCampaigns();
+    state.config={...state.config,network:{...state.config.network,chainId:state.config.network.chainId||rt.chainId}};refreshRuntime();refreshActionLocks();await loadCampaigns();
   }catch(e){status(e.message||String(e),true);}
 }
 $('#connect-wallet')?.addEventListener('click',connect);
@@ -100,5 +141,5 @@ $('#create-campaign-form')?.addEventListener('submit',e=>{e.preventDefault();pre
 $('#review-fund')?.addEventListener('click',()=>prepare('fund-campaign',{campaignId:$('#sponsor-campaign-id').value.trim(),amount:$('#funding-amount').value.trim()}));
 for(const b of document.querySelectorAll('[data-lifecycle]'))b.addEventListener('click',()=>prepare(b.dataset.lifecycle,{campaignId:$('#sponsor-campaign-id').value.trim()}));
 $('#submit-review')?.addEventListener('click',submitReview);
-$('#close-review')?.addEventListener('click',()=>{state.review=null;$('#transaction-review').hidden=true;});
+$('#close-review')?.addEventListener('click',clearReview);
 boot();

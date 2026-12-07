@@ -1,8 +1,8 @@
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';
 const root=path.resolve(import.meta.dirname,'..'),errors=[];
-const required=['index.html','styles.css','app.js','package.json','runtime-config.json','runtime-config.example.json','security-headers.json','README.md','core/config.js','core/service.js','core/wallet.js','scripts/build.mjs'];
+const required=['index.html','styles.css','app.js','package.json','runtime-config.json','runtime-config.example.json','security-headers.json','README.md','core/config.js','core/service.js','core/wallet.js','core/intent.js','scripts/build.mjs'];
 for(const f of required)if(!fs.existsSync(path.join(root,f)))errors.push('missing '+f);
-for(const f of ['app.js','core/config.js','core/service.js','core/wallet.js','scripts/build.mjs']){
+for(const f of ['app.js','core/config.js','core/service.js','core/wallet.js','core/intent.js','scripts/build.mjs']){
   const result=spawnSync(process.execPath,['--check',path.join(root,f)],{encoding:'utf8'});if(result.status!==0)errors.push('syntax check failed '+f+' '+result.stderr);
 }
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');

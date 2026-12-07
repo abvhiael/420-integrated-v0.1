@@ -4,3 +4,10 @@ test('materialized config validates and reports ready',()=>{assert.equal(validat
 test('frozen addresses and service IDs fail closed on drift',()=>{const c=structuredClone(base);c.registry.attentionTreasuryAddress='0x0000000000000000000000000000000000009999';assert.throws(()=>validateAttentionRuntimeConfig(c),/frozen address/);const d=structuredClone(base);d.registry.attentionServiceId='wrong';assert.throws(()=>validateAttentionRuntimeConfig(d),/service id/);});
 test('browser config rejects credentials and secrets',()=>{const c=structuredClone(base);c.api.baseUrl='https://user:pass@attention.example';assert.throws(()=>validateAttentionRuntimeConfig(c),/credentials/);assert.throws(()=>validateAttentionRuntimeConfig({...structuredClone(base),credentials:{secret:'x'}}),/forbidden/);});
 test('mutation flags require resolved chain id',()=>{const c=structuredClone(base);c.network.chainId=null;assert.throws(()=>validateAttentionRuntimeConfig(c),/transaction features require/);});
+test('consent and claims require a locally configured contract target',()=>{
+  for(const key of ['consentRegistryAddress','rewardRegistryAddress']){
+    const config=structuredClone(base);
+    config.registry[key]=null;
+    assert.throws(()=>validateAttentionRuntimeConfig(config),/requires? configured registry/);
+  }
+});

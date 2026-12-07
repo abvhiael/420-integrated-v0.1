@@ -16,6 +16,26 @@ import (
 
 const publicEcosystemHistoryLimit uint32 = 200
 
+// keccak256("420/COMMONS/VISIBILITY/PUBLIC/V1") from CommonsIds420.sol.
+const PublicCommonsVisibilityID = "0xd6e28974b650a705c8a51cfa079c6f1329810a87ec0d3965483b1b2e56db7283"
+
+func ValidatePublicCommonsVisibility(values []string) error {
+	if len(values) == 0 {
+		return errors.New("public Commons visibility configuration required")
+	}
+	for _, value := range values {
+		if !isPublicCommonsVisibility(value) {
+			return errors.New("Commons visibility must be the canonical public classification")
+		}
+	}
+	return nil
+}
+
+func isPublicCommonsVisibility(value string) bool {
+	value = strings.ToLower(strings.TrimSpace(value))
+	return value == "public" || value == PublicCommonsVisibilityID
+}
+
 type PublicEcosystemReader interface {
 	Qualified(context.Context) error
 	Status(context.Context) (indexerclient.Status, error)
@@ -23,23 +43,18 @@ type PublicEcosystemReader interface {
 }
 
 type PublicEcosystemDiscovery struct {
-	reader                  PublicEcosystemReader
-	publicCommonsVisibility map[string]struct{}
-	now                     func() time.Time
+	reader PublicEcosystemReader
+	now    func() time.Time
 }
 
 func NewPublicEcosystemDiscovery(reader PublicEcosystemReader, publicCommonsVisibility []string) (*PublicEcosystemDiscovery, error) {
 	if reader == nil {
 		return nil, errors.New("public ecosystem reader required")
 	}
-	allowed := map[string]struct{}{}
-	for _, value := range publicCommonsVisibility {
-		value = strings.ToLower(strings.TrimSpace(value))
-		if value != "" {
-			allowed[value] = struct{}{}
-		}
+	if err := ValidatePublicCommonsVisibility(publicCommonsVisibility); err != nil {
+		return nil, err
 	}
-	return &PublicEcosystemDiscovery{reader: reader, publicCommonsVisibility: allowed, now: time.Now}, nil
+	return &PublicEcosystemDiscovery{reader: reader, now: time.Now}, nil
 }
 
 func (d *PublicEcosystemDiscovery) ResolveMarketListing(ctx context.Context, listingID string) ([]searchresult.Result, error) {
@@ -51,29 +66,16 @@ func (d *PublicEcosystemDiscovery) ResolveRightsRecord(ctx context.Context, reco
 }
 
 func (d *PublicEcosystemDiscovery) ResolvePublicCommons(ctx context.Context, spaceID string) ([]searchresult.Result, error) {
-	if len(d.publicCommonsVisibility) == 0 {
-		return nil, errors.New("public Commons visibility configuration required")
-	}
-	results, err := d.resolve(ctx, publicSpec{protocol: "420Commons", domain: architecture.DomainPublicCommons, source: architecture.SourceCommons, authority: "420Commons SpaceRegistry420 public state", objectID: spaceID, title: "Commons space", category: "public_commons", path: "/commons/spaces/", createEvents: map[string]bool{"SpaceCreated": true, "SpaceUpdated": true}})
-	if err != nil || len(results) == 0 {
-		return results, err
-	}
-	page, err := d.reader.ProtocolEvents(ctx, "420Commons", strings.ToLower(strings.TrimSpace(spaceID)), publicEcosystemHistoryLimit)
-	if err != nil {
-		return nil, err
-	}
-	if len(page.Items) == 0 {
-		return nil, nil
-	}
-	latest := page.Items[len(page.Items)-1]
-	visibility := strings.ToLower(fieldString(latest.Fields, "visibility"))
-	if _, ok := d.publicCommonsVisibility[visibility]; !ok {
-		return nil, nil
-	}
-	if active, ok := latest.Fields["active"].(bool); ok && !active {
-		return nil, nil
-	}
-	return results, nil
+	return d.resolve(ctx, publicSpec{
+		protocol: "420Commons", domain: architecture.DomainPublicCommons, source: architecture.SourceCommons,
+		authority: "420Commons SpaceRegistry420 public state", objectID: spaceID,
+		title: "Commons space", category: "public_commons", path: "/commons/spaces/",
+		createEvents: map[string]bool{"SpaceCreated": true},
+		admitLatest: func(event indexerclient.ProtocolEvent) bool {
+			return (event.EventName == "SpaceCreated" || event.EventName == "SpaceUpdated") &&
+				isPublicCommonsVisibility(fieldString(event.Fields, "visibility"))
+		},
+	})
 }
 
 func (d *PublicEcosystemDiscovery) ResolvePublicPulse(ctx context.Context, publicationID string) ([]searchresult.Result, error) {
@@ -91,6 +93,7 @@ type publicSpec struct {
 	path           string
 	createEvents   map[string]bool
 	inactiveEvents map[string]bool
+	admitLatest    func(indexerclient.ProtocolEvent) bool
 }
 
 func (d *PublicEcosystemDiscovery) resolve(ctx context.Context, spec publicSpec) ([]searchresult.Result, error) {
@@ -133,7 +136,7 @@ func (d *PublicEcosystemDiscovery) resolve(ctx context.Context, spec publicSpec)
 		return nil, errors.New("public ecosystem history missing canonical creation event")
 	}
 	latest := page.Items[len(page.Items)-1]
-	if spec.inactiveEvents[latest.EventName] {
+	if spec.inactiveEvents[latest.EventName] || (spec.admitLatest != nil && !spec.admitLatest(latest)) {
 		return nil, nil
 	}
 	if active, ok := latest.Fields["active"].(bool); ok && !active {

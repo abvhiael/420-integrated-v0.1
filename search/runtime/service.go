@@ -12,6 +12,7 @@ import (
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
 	"github.com/420integrated/420-integrated/search/pagination"
+	"github.com/420integrated/420-integrated/search/privacy"
 	"github.com/420integrated/420-integrated/search/query"
 	"github.com/420integrated/420-integrated/search/ranking"
 	searchresult "github.com/420integrated/420-integrated/search/result"
@@ -73,11 +74,7 @@ func New(reader Reader, publicCommonsVisibility []string) (*Service, error) {
 }
 
 func (s *Service) Search(ctx context.Context, req httpapi.SearchRequest) (httpapi.SearchResponse, error) {
-	candidates, err := s.candidates(ctx, req.Plan)
-	if err != nil {
-		return httpapi.SearchResponse{}, publicBackendError(err)
-	}
-	ranked, err := ranking.Rank(req.Plan, candidates)
+	ranked, err := s.rankedPublicResults(ctx, req.Plan)
 	if err != nil {
 		return httpapi.SearchResponse{}, err
 	}
@@ -93,42 +90,35 @@ func (s *Service) Search(ctx context.Context, req httpapi.SearchRequest) (httpap
 }
 
 func (s *Service) Suggest(ctx context.Context, req httpapi.SuggestRequest) ([]httpapi.Suggestion, error) {
-	if err := s.reader.Qualified(ctx); err != nil {
-		return nil, publicBackendError(err)
+	if req.Limit < 1 || req.Limit > httpapi.MaxSuggestSize {
+		return nil, &httpapi.StatusError{Status: 400, Code: "invalid_limit", Err: errors.New("invalid suggest limit")}
 	}
-	matches, err := s.reader.Search(ctx, req.Query, uint32(req.Limit))
+	plan, err := query.Parse(req.Query)
 	if err != nil {
-		return nil, publicBackendError(err)
+		return nil, &httpapi.StatusError{Status: 400, Code: "invalid_query", Err: errors.New("invalid suggest query")}
 	}
-	out := make([]httpapi.Suggestion, 0, len(matches))
+	ranked, err := s.rankedPublicResults(ctx, plan)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]httpapi.Suggestion, 0, min(req.Limit, len(ranked)))
 	seen := map[string]struct{}{}
-	for _, match := range matches {
-		text := strings.TrimSpace(match.Value)
-		if text == "" {
-			text = strings.TrimSpace(match.Key)
-		}
-		if text == "" {
-			continue
-		}
-		key := strings.ToLower(text)
-		if _, ok := seen[key]; ok {
-			continue
-		}
-		seen[key] = struct{}{}
-		out = append(out, httpapi.Suggestion{Text: text, Domain: domainForIndexerType(match.Type)})
+	for _, candidate := range ranked {
 		if len(out) >= req.Limit {
 			break
 		}
+		key := string(candidate.Domain) + ":" + strings.ToLower(candidate.SourceKey)
+		if _, duplicate := seen[key]; duplicate {
+			continue
+		}
+		seen[key] = struct{}{}
+		out = append(out, httpapi.Suggestion{Text: candidate.SourceKey, Domain: candidate.Domain})
 	}
 	return out, nil
 }
 
 func (s *Service) Resolve(ctx context.Context, req httpapi.ResolveRequest) (httpapi.ResolveResponse, error) {
-	candidates, err := s.candidates(ctx, req.Plan)
-	if err != nil {
-		return httpapi.ResolveResponse{}, publicBackendError(err)
-	}
-	ranked, err := ranking.Rank(req.Plan, candidates)
+	ranked, err := s.rankedPublicResults(ctx, req.Plan)
 	if err != nil {
 		return httpapi.ResolveResponse{}, err
 	}
@@ -136,6 +126,29 @@ func (s *Service) Resolve(ctx context.Context, req httpapi.ResolveRequest) (http
 		return httpapi.ResolveResponse{}, nil
 	}
 	return httpapi.ResolveResponse{Result: &ranked[0]}, nil
+}
+
+func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]searchresult.Result, error) {
+	candidates, err := s.candidates(ctx, plan)
+	if err != nil {
+		return nil, publicBackendError(err)
+	}
+	for _, candidate := range candidates {
+		// Discovery adapters construct these results only from qualified public records.
+		class := privacy.ClassPublicOnChain
+		if candidate.Provenance.Source == architecture.SourceTown {
+			class = privacy.ClassPublicApplication
+		}
+		if err := privacy.Admit(privacy.Candidate{Source: candidate.Provenance.Source,
+			Domain: candidate.Domain, Classification: class, Public: true}); err != nil {
+			return nil, publicBackendError(err)
+		}
+	}
+	ranked, err := ranking.Rank(plan, candidates)
+	if err != nil {
+		return nil, publicBackendError(err)
+	}
+	return ranked, nil
 }
 
 func (s *Service) Health(ctx context.Context) (httpapi.OperationalStatus, error) {
@@ -294,21 +307,6 @@ func onlyDomain(in []searchresult.Result, domain architecture.ResultDomain) []se
 		}
 	}
 	return out
-}
-
-func domainForIndexerType(value string) architecture.ResultDomain {
-	switch strings.ToLower(strings.TrimSpace(value)) {
-	case "block":
-		return architecture.DomainBlock
-	case "transaction":
-		return architecture.DomainTransaction
-	case "address":
-		return architecture.DomainAddress
-	case "contract":
-		return architecture.DomainContract
-	default:
-		return ""
-	}
 }
 
 func parseHeight(value string) (uint64, error) {

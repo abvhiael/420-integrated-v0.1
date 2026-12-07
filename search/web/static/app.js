@@ -129,7 +129,7 @@ function snapshotBanner(snapshot) {
   const state = finalizedHeight === indexedHeight ? 'finalized' : safeHeight === indexedHeight ? 'safe' : 'head';
   const policy = finalityMode === 'confirmations' ? `${confirmations} confirmations` : finalityMode;
   const message = `Indexed ${indexedHeight} · Safe ${safeHeight ?? 'unavailable'} · Finalized ${finalizedHeight ?? 'unavailable'}`;
-  return `<div class="snapshot-banner snapshot-${esc(state)}"><div><strong>${esc(message)}</strong><span title="${esc(indexedBlockHash)}">${esc(short(indexedBlockHash))} · ${esc(policy)}</span></div>${finalityBadge(state)}</div>`;
+  return `<div class="snapshot-banner snapshot-${esc(state)}"><div><strong>${esc(message)}</strong><span title="${esc(indexedBlockHash)}">${esc(short(indexedBlockHash))} · ${esc(policy)}</span><span>Search results are rebuildable projections of canonical chain and protocol data.</span></div>${finalityBadge(state)}</div>`;
 }
 
 function renderResults(payload, append=false) {

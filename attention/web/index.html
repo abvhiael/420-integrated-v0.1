@@ -146,8 +146,16 @@
     </dl>
     <p id="review-gate">Not ready.</p>
     <button id="submit-review" type="button" disabled>Send to Wallet</button>
+  </section>
+  <section id="transaction-tracking" class="review" hidden>
+    <h2>Transaction status</h2>
     <p>Transaction: <code id="tx-hash">—</code></p>
-    <p id="tx-state">No transaction submitted.</p>
+    <p>Campaign: <code id="tx-campaign">—</code></p>
+    <p id="tx-state" role="status">No transaction submitted.</p>
+    <label id="recovery-hash-label" hidden>Replacement or missing transaction hash from Wallet
+      <input id="recovery-hash" maxlength="66" autocomplete="off">
+    </label>
+    <button id="recheck-sponsor" type="button" hidden>Recheck transaction</button>
   </section>
 </main>
 <script type="module" src="./app.js"></script>

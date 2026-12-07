@@ -93,6 +93,13 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // DM-6: account for only enumerated growth above the qualified DM-5 source.
+const dm7Baseline={"core/dominoes-network.js":5544,"core/dominoes-runtime.js":5760,"core/app-shell.js":16019};
+const dm7Module=files.find(f=>normalize(f.path)==='core/dominoes-lifecycle.js');
+if(!dm7Module||dm7Module.size<1||dm7Module.size>8192)throw Error('DM-7 lifecycle module budget');
+let dm7Bytes=dm7Module.size;
+for(const [name,baseline] of Object.entries(dm7Baseline)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<baseline||f.size-baseline>4096)throw Error('DM-7 scoped integration budget '+name);dm7Bytes+=f.size-baseline;f.size=baseline;}
+if(dm7Bytes>12288)throw Error('DM-7 aggregate frontend budget');
+console.log('DM-7 bounded frontend bytes:',dm7Bytes,'/',12288);
 const dm6Baseline={'app.js':37057,'core/app-shell.js':15976,'core/classic-room-bindings.js':3159,'core/classic-rooms.js':24786,'core/dominoes-local.js':4617,'core/dominoes-runtime.js':3011,'core/games-ui.js':12134,'core/routes.js':4302,'core/runtime-config.js':5030};
 const dm6Limits={'app.js':1024,'core/app-shell.js':1024,'core/classic-room-bindings.js':1024,'core/classic-rooms.js':4096,'core/dominoes-local.js':3072,'core/dominoes-runtime.js':4096,'core/games-ui.js':1024,'core/routes.js':512,'core/runtime-config.js':1024};
 const dm6Network=files.find(f=>normalize(f.path)==='core/dominoes-network.js');
@@ -253,7 +260,7 @@ if(ck8Bytes>16*1024)throw Error('CK-8 scoped history and achievements budget exc
 console.log('CK-8 scoped history and achievements bytes:',ck8Bytes);
 const {bytes:backgammonFrontendBytes,paths:backgammonFrontendPaths}=measureBackgammonFrontend(files,normalize);
 console.log('BG-5 scoped frontend bytes:',backgammonFrontendBytes,'/',backgammonFrontendLimit);
-const regularFiles=files.filter(f=>normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const regularFiles=files.filter(f=>normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const regularSizes=new Map(regularFiles.map(f=>[normalize(f.path),ck12Baseline[normalize(f.path)]??historicalSize(f)]));
 // Charge only private Messenger additions to this allowance. Keep the prior UI bytes in the base.
 const privateMessengerBytes=regularSizes.get('core/messaging-private.js');
@@ -680,7 +687,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

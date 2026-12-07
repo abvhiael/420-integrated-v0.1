@@ -7,14 +7,14 @@ const TERMINAL_STATES=new Set(["SETTLED","REFUNDED","FAILED","EXPIRED","CANCELLE
 function req(v,n){if(v===undefined||v===null||v==="")throw new Error(`missing ${n}`);return v;}
 
 export class ProviderRuntime420 {
-  constructor({config,canonicalClient,privatePayloads,stateStore,executor,signingKey,commitmentVerifier,logger=()=>{},now=()=>Date.now(),sleep}={}) {
-    for (const [n,v] of Object.entries({config,canonicalClient,privatePayloads,stateStore,executor,signingKey,commitmentVerifier})) req(v,n);
+  constructor({config,canonicalClient,privatePayloads,privateDelivery,stateStore,executor,signingKey,commitmentVerifier,logger=()=>{},now=()=>Date.now(),sleep}={}) {
+    for (const [n,v] of Object.entries({config,canonicalClient,stateStore,executor,signingKey})) req(v,n);
     for (const m of ["environment","job","submitReceipt"]) if(typeof canonicalClient[m]!=="function") throw new Error(`canonicalClient.${m} required`);
     if(typeof executor.execute!=="function") throw new Error("executor.execute required");
-    if(typeof commitmentVerifier!=="function") throw new Error("commitmentVerifier required");
+    if(!privateDelivery?.execution&&(!privatePayloads||typeof commitmentVerifier!=="function")) throw new Error("commitmentVerifier required");
     this.config={chainId:req(config.chainId,"config.chainId"),computeGraphHash:req(config.computeGraphHash,"config.computeGraphHash"),providerId:req(config.providerId,"config.providerId"),runtimeId:req(config.runtimeId,"config.runtimeId"),manifestTtlMs:config.manifestTtlMs??15*60_000,maxAttempts:config.maxAttempts??3,retryBaseMs:config.retryBaseMs??25,resourceIds:new Set(config.resourceIds??[])};
     this.jobOperations=new Map();
-    this.canonical=canonicalClient;this.privatePayloads=privatePayloads;this.stateStore=stateStore;this.executor=executor;this.signingKey=signingKey;this.commitmentVerifier=commitmentVerifier;this.now=now;this.sleep=sleep;this.observe=createObserver420(logger);
+    this.canonical=canonicalClient;this.privatePayloads=privatePayloads;this.privateDelivery=privateDelivery;this.stateStore=stateStore;this.executor=executor;this.signingKey=signingKey;this.commitmentVerifier=commitmentVerifier;this.now=now;this.sleep=sleep;this.observe=createObserver420(logger);
   }
   async _environment() {
     const e=await this.canonical.environment();
@@ -96,26 +96,38 @@ export class ProviderRuntime420 {
 
     const job=await this.canonical.job(jobId);this._validateJob(job);
     const aad={jobId:job.jobId,assignmentRef:job.assignmentRef,inputCommitment:job.inputCommitment};
-    const payload=await this.privatePayloads.get(payloadId,{aad});
+    const delivery=this.privateDelivery?await this.privateDelivery.execution(job):null;
+    const payload=delivery?.payload??await this.privatePayloads.get(payloadId,{aad});
     try {
-      if(!(await this.commitmentVerifier(payload,job.inputCommitment))) throw new Error("private payload commitment mismatch");
+      if(!delivery&&!(await this.commitmentVerifier(payload,job.inputCommitment))) throw new Error("private payload commitment mismatch");
       const signedManifest=signObject420(this._manifest(job),this.signingKey);
       await this.stateStore.put({jobId,status:"executing",payloadId,manifestDigest:signedManifest.digest,signedManifest,assignmentRef:job.assignmentRef,updatedAt:this.now()});
       this.observe("info","execution_started",{jobId,assignmentRef:job.assignmentRef,manifestDigest:signedManifest.digest});
-      const result=await this.executor.execute({job:structuredClone(job),payload,manifest:signedManifest});
-      req(result?.resultCommitment,"resultCommitment");
+      let result;
+      try{
+        result=await this.executor.execute({job:structuredClone(job),payload,manifest:signedManifest});
+      }catch(error){
+        if(delivery)throw new Error("private execution failed");
+        throw error;
+      }
+      let resultCommitment;
+      if(delivery){
+        const output=result?.privateResult;
+        if(!(output instanceof Uint8Array))throw new Error("private executor must return result bytes");
+        try{resultCommitment=await delivery.save(output);}finally{output.fill(0);}
+      }else resultCommitment=req(result?.resultCommitment,"resultCommitment");
       const receipt={
         domain:"420AI_PROVIDER_RECEIPT_V1",version:1,chainId:this.config.chainId,computeGraphHash:this.config.computeGraphHash,
         jobId,assignmentRef:job.assignmentRef,providerId:job.providerId,resourceId:job.resourceId,
-        manifestDigest:signedManifest.digest,resultCommitment:result.resultCommitment,
-        evidenceRef:result.evidenceRef??null,completedAt:this.now()
+        manifestDigest:signedManifest.digest,resultCommitment,
+        evidenceRef:delivery ? null : (result.evidenceRef??null),completedAt:this.now()
       };
       const signedReceipt=signObject420(receipt,this.signingKey), receiptId=digestObject420(signedReceipt.payload);
-      const state={jobId,status:"pending_submit",payloadId,assignmentRef:job.assignmentRef,manifestDigest:signedManifest.digest,signedManifest,signedReceipt,receiptId,resultCommitment:result.resultCommitment,updatedAt:this.now()};
+      const state={jobId,status:"pending_submit",payloadId,assignmentRef:job.assignmentRef,manifestDigest:signedManifest.digest,signedManifest,signedReceipt,receiptId,resultCommitment,updatedAt:this.now()};
       await this.stateStore.put(state);
       return this._submitPending(state);
     } finally {
-      if(Buffer.isBuffer(payload)) payload.fill(0);
+      if(payload instanceof Uint8Array) payload.fill(0);
     }
   }
   async retryExecution(jobId,payloadId) {

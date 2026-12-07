@@ -38,11 +38,12 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           mkdir -p qualification/dm-6
-          go test -tags dm6_matrix -count=1 -timeout=25m -v ./services/bong-goggles-account-social -run '^TestDM6' | tee qualification/dm-6/backend.log
+          go test -tags dm6_matrix -count=1 -timeout=25m -v ./services/bong-goggles-account-social -run '^TestDM[67]' | tee qualification/dm-6/backend.log
           grep -F -- '--- PASS: TestDM6AuthoritativeMatrix' qualification/dm-6/backend.log
           grep -F -- '--- PASS: TestDM6PostgreSQLMultiplayer' qualification/dm-6/backend.log
           grep -F 'DM-6 authoritative matches=60' qualification/dm-6/backend.log
           test "$(grep -c 'DM-6 PostgreSQL seats=' qualification/dm-6/backend.log)" = 3
+          grep -F 'DM7 PASS restart idempotency isolation resignation history rematch' qualification/dm-6/backend.log
           go test ./services/bong-goggles-account-social ./cmd/bong-goggles-social | tee qualification/dm-6/regression.log
           git rev-parse HEAD > qualification/dm-6/backend-head.txt
           sha256sum qualification/dm-6/*.log qualification/dm-6/backend-head.txt > qualification/dm-6/backend.sha256
@@ -84,6 +85,7 @@ jobs:
           npm run build | tee ../../qualification/dm-6/build.log
           node --input-type=module -e "import {readFileSync} from 'node:fs';import {validateRuntimeConfig} from './dist/core/runtime-config.js';const c=validateRuntimeConfig(JSON.parse(readFileSync('dist/runtime-config.json')));if(!c.features.dominoesRestricted||c.features.dominoesProduction)throw Error('incorrect activation')"
           node scripts/qualify-web.mjs | tee ../../qualification/dm-6/budget.log
+          grep -F 'DM-7 bounded frontend bytes:' ../../qualification/dm-6/budget.log
           grep -F 'DM-6 bounded frontend bytes:' ../../qualification/dm-6/budget.log
           grep -F 'DM-5 bounded frontend bytes:' ../../qualification/dm-6/budget.log
           grep -F 'DM-2 Dominoes exact artwork budget:' ../../qualification/dm-6/budget.log
@@ -144,6 +146,7 @@ jobs:
           mkdir -p qualification/dm-62
           go test -tags 'account420_integration dm62_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestDM62AuthenticatedBrowser$' | tee qualification/dm-62/browser.log
           grep -F -- '--- PASS: TestDM62AuthenticatedBrowser' qualification/dm-62/browser.log
+          grep -F 'DM7 PASS reopen auth-loss account-switch reauth durable-retry history rematch' qualification/dm-62/browser.log
           python3 - <<'PY'
           import re
           from pathlib import Path

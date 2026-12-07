@@ -27,8 +27,9 @@ contract MockFundingAI4 is IAIComputeFunding420 {
 }
 contract MockJobsAI4 is IAIComputeJobRegistry420 {
     mapping(bytes32=>Job) internal js; address public override requestEvidence;
+    mapping(bytes32=>bool) public override requestUsed;
     constructor(address r){requestEvidence=r;}
-    function setJob(bytes32 id, Job calldata j) external {js[id]=j;}
+    function setJob(bytes32 id, Job calldata j) external {js[id]=j;requestUsed[j.requestId]=true;}
     function job(bytes32 id) external view returns(Job memory){return js[id];}
 }
 contract MockMatchesAI4 is IAIComputeAcceptedMatch420 {
@@ -128,6 +129,7 @@ contract AIComputeIntegration420Test {
         bytes32 manifest=adapter.computeManifestHash(aiId,DEPLOY,VERSION,REQUIREMENT,PRIVACY,VERIFY,AIIds420.WORKLOAD_TEXT,INPUT,SCHEMA,80,cmpDeadline);
         requests.setRequest(reqId,IAIComputeRequestAuthority420.Request(ALICE,PAYER,reqId,manifest,AIIds420.WORKLOAD_TEXT,INPUT,SCHEMA,cmpDeadline,uint64(block.timestamp+1 days),80,1,true));
         bytes32 graph=router.componentGraphHash();vm.prank(ALICE);adapter.bindComputeRequest(aiId,reqId,DEPLOY,graph);
+        if(cmpJobId==bytes32(0)) return;
         IAIComputeJobRegistry420.Job memory j;
         j.owner=ALICE;j.requestId=reqId;j.requestCommitment=reqId;j.manifestHash=manifest;j.workloadType=AIIds420.WORKLOAD_TEXT;j.inputCommitment=INPUT;j.outputSchemaCommitment=SCHEMA;j.fundingRef=cmpJobId;j.deadline=cmpDeadline;j.revision=2;j.status=IAIComputeJobRegistry420.Status.FUNDED;
         funding.setCredit(cmpJobId,IAIComputeFunding420.Credit(reqId,ALICE,PAYER,80,80,cmpDeadline,keccak256(abi.encode("obligation",cmpJobId)),true,false,false,0,bytes32(0),bytes32(0),bytes32(0)));
@@ -204,11 +206,25 @@ contract AIComputeIntegration420Test {
         require(status==AIJobManager.Status.REFUNDED,"refund not terminal");
     }
 
+    function testUnusedBoundRequestExpiresOnlyAfterCMPDeadline() public {
+        bytes32 aiId=keccak256("unused-ai");
+        _stage(aiId,keccak256("unused-request"),bytes32(0),false,false);
+        (bool early,)=address(adapter).call(abi.encodeCall(adapter.expireUnmaterialized,(aiId)));
+        require(!early,"early expiry accepted");
+        AIComputeAdapter420.Binding memory binding=adapter.getBinding(aiId);
+        vm.warp(uint256(binding.deadline)+1);
+        adapter.expireUnmaterialized(aiId);
+        (,,,,,,,,,,,,,,,,AIJobManager.Status status)=aiJobs.jobs(aiId);
+        require(status==AIJobManager.Status.EXPIRED,"unused request not expired");
+    }
+
     function testCanonicalExpiryCanSynchronizeBeforeAIMatch() public {
         bytes32 aiId=keccak256("expire-ai"); bytes32 id=keccak256("expire-job");
         _stage(aiId,keccak256("expire-request"),id,false,false);
         IAIComputeJobRegistry420.Job memory job=cmpJobs.job(id);
         vm.warp(uint256(job.deadline)+1);
+        (bool localExpiry,)=address(adapter).call(abi.encodeCall(adapter.expireUnmaterialized,(aiId)));
+        require(!localExpiry,"materialized job expired without CMP evidence");
         job.status=IAIComputeJobRegistry420.Status.EXPIRED;
         cmpJobs.setJob(id,job);
         adapter.syncTermination(aiId);

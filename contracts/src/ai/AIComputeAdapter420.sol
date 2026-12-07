@@ -59,6 +59,7 @@ interface IAIComputeJobRegistry420 {
     }
     function job(bytes32 jobId) external view returns (Job memory);
     function requestEvidence() external view returns (address);
+    function requestUsed(bytes32 requestId) external view returns (bool);
 }
 
 interface IAIComputeAcceptedMatch420 {
@@ -633,6 +634,15 @@ contract AIComputeAdapter420 is I420System {
             (,,,,,,,,,,,,,,,, aiStatus) = jobs.jobs(aiRequestId);
         }
         emit ComputeResultSynchronized(aiRequestId, b.computeJobId, b.resultCommitment, aiStatus);
+    }
+
+    /// @notice Expire a signed binding which never materialized on CMP.
+    /// A CMP request cannot create a job once its signed deadline has passed.
+    function expireUnmaterialized(bytes32 aiRequestId) external {
+        Binding storage b = _binding(aiRequestId);
+        if (b.computeJobId != bytes32(0) || block.timestamp <= b.deadline
+            || computeJobs.requestUsed(b.computeRequestId)) revert WrongState();
+        jobs.confirmCanonicalTermination(aiRequestId, AIJobManager.Status.EXPIRED);
     }
 
     function syncTermination(bytes32 aiRequestId) external {

@@ -104,4 +104,4 @@ For a live readiness declaration, commit the reviewed originals under `testnet/p
 
 Set the readiness backend URL to the verified Search URL and the integration status to `INDEXER_V1_CONSUMER_LIVE_QUALIFIED` when declaring a live pass. Evidence review establishes approval of the retained originals. The repository verifier checks their digests, identity binding, and required results offline.
 
-Pull requests, affected changes merged to main, and manual runs qualify the exact checked-out SHA. Each run retains a checksummed artifact for 90 days with the candidate SHA, attempt, test output, tool versions, and container identity.
+Pull requests, affected changes merged to main, and manual runs qualify the exact checked-out SHA. Each run publishes a checksummed artifact with the candidate SHA, attempt, test output, tool versions, and container identity. The workflow requests 90 days of retention, subject to the repository cap. Archive release-candidate results on the qualification-evidence branch before the actual expiry shown by GitHub.

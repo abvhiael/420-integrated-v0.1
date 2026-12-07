@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "id": 146347333626,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47733273982,
+      "logs_url": null,
+      "steps": null
+    }
+  ]
+}

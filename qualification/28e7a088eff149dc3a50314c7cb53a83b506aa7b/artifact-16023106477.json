@@ -1,0 +1,19 @@
+{
+  "id": 16023106477,
+  "name": "resource-8a8-contracts-ci",
+  "size_in_bytes": 2758,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16023106477",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16023106477/zip",
+  "expired": false,
+  "created_at": "2026-12-07T02:10:39Z",
+  "expires_at": "2026-12-14T02:05:57Z",
+  "updated_at": "2026-12-07T02:10:39Z",
+  "digest": "sha256:ff2a8aa7b8664ec8ac5c0e0a84839dd786d0ded3a5efbabf323fd8d49d9f7647",
+  "workflow_run": {
+    "id": 47733273921,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "audit/random-audit-5-9",
+    "head_sha": "28e7a088eff149dc3a50314c7cb53a83b506aa7b"
+  }
+}

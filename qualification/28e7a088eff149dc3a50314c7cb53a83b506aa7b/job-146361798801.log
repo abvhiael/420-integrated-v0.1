@@ -1,0 +1,1447 @@
+﻿2026-12-07T02:45:58.6997500Z Current runner version: '2.338.2'
+2026-12-07T02:45:58.7012514Z ##[group]Runner Image Provisioner
+2026-12-07T02:45:58.7013014Z Hosted Compute Agent
+2026-12-07T02:45:58.7013348Z Version: 20261111.635
+2026-12-07T02:45:58.7013763Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T02:45:58.7014214Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T02:45:58.7014654Z Worker ID: {ed87e587-97ed-4ffe-a461-861d263d7919}
+2026-12-07T02:45:58.7015073Z Region: centralus
+2026-12-07T02:45:58.7015399Z Cloud: Azure
+2026-12-07T02:45:58.7015773Z ##[endgroup]
+2026-12-07T02:45:58.7016750Z ##[group]Operating System
+2026-12-07T02:45:58.7017144Z Ubuntu
+2026-12-07T02:45:58.7017461Z 26.04.1
+2026-12-07T02:45:58.7017954Z LTS
+2026-12-07T02:45:58.7018343Z ##[endgroup]
+2026-12-07T02:45:58.7018694Z ##[group]Runner Image
+2026-12-07T02:45:58.7019036Z Image: ubuntu-26.04
+2026-12-07T02:45:58.7019405Z Version: 20261129.15.1
+2026-12-07T02:45:58.7020131Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T02:45:58.7021043Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T02:45:58.7021578Z ##[endgroup]
+2026-12-07T02:45:58.7022304Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T02:45:58.7023442Z Actions: read
+2026-12-07T02:45:58.7023896Z Contents: read
+2026-12-07T02:45:58.7024223Z Metadata: read
+2026-12-07T02:45:58.7024579Z ##[endgroup]
+2026-12-07T02:45:58.7025804Z Secret source: Actions
+2026-12-07T02:45:58.7026354Z Cache mode: write
+2026-12-07T02:45:58.7026823Z Prepare workflow directory
+2026-12-07T02:45:58.7227899Z Prepare all required actions
+2026-12-07T02:45:58.7273672Z Getting action download info
+2026-12-07T02:45:58.9548917Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T02:45:59.0261492Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-07T02:45:59.5271770Z Complete job name: resource-security
+2026-12-07T02:45:59.5811723Z ##[group]Run actions/checkout@v4
+2026-12-07T02:45:59.5812135Z with:
+2026-12-07T02:45:59.5812404Z   ref: 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:45:59.5812756Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:45:59.5814853Z   token: ***
+2026-12-07T02:45:59.5815093Z   ssh-strict: true
+2026-12-07T02:45:59.5815335Z   ssh-user: git
+2026-12-07T02:45:59.5815588Z   persist-credentials: true
+2026-12-07T02:45:59.5815859Z   clean: true
+2026-12-07T02:45:59.5816107Z   sparse-checkout-cone-mode: true
+2026-12-07T02:45:59.5816391Z   fetch-depth: 1
+2026-12-07T02:45:59.5816632Z   fetch-tags: false
+2026-12-07T02:45:59.5816885Z   show-progress: true
+2026-12-07T02:45:59.5817133Z   lfs: false
+2026-12-07T02:45:59.5817362Z   submodules: false
+2026-12-07T02:45:59.5817609Z   set-safe-directory: true
+2026-12-07T02:45:59.5818186Z   allow-unsafe-pr-checkout: false
+2026-12-07T02:45:59.5818576Z ##[endgroup]
+2026-12-07T02:45:59.8084882Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:45:59.8086104Z ##[group]Getting Git version info
+2026-12-07T02:45:59.8086545Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:45:59.8087170Z [command]/usr/bin/git version
+2026-12-07T02:45:59.8092262Z git version 2.56.1
+2026-12-07T02:45:59.8101673Z ##[endgroup]
+2026-12-07T02:45:59.8110616Z Temporarily overriding HOME='/home/runner/work/_temp/0b4281fd-6ad3-431f-bd37-59de72c3fcc9' before making global git config changes
+2026-12-07T02:45:59.8111680Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:45:59.8113696Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:45:59.8168375Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:45:59.8169306Z ##[group]Initializing the repository
+2026-12-07T02:45:59.8188486Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:45:59.8253454Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T02:45:59.8254399Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T02:45:59.8255346Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T02:45:59.8256109Z hint: call:
+2026-12-07T02:45:59.8256587Z hint:
+2026-12-07T02:45:59.8257147Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T02:45:59.8257904Z hint:
+2026-12-07T02:45:59.8258516Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T02:45:59.8259433Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T02:45:59.8260188Z hint:
+2026-12-07T02:45:59.8260656Z hint: 	git branch -m <name>
+2026-12-07T02:45:59.8261175Z hint:
+2026-12-07T02:45:59.8261816Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T02:45:59.8266158Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T02:45:59.8274259Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:45:59.8321324Z ##[endgroup]
+2026-12-07T02:45:59.8321956Z ##[group]Disabling automatic garbage collection
+2026-12-07T02:45:59.8323949Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T02:45:59.8354700Z ##[endgroup]
+2026-12-07T02:45:59.8355296Z ##[group]Setting up auth
+2026-12-07T02:45:59.8362040Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:45:59.8396891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:45:59.8790100Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:45:59.8819145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:45:59.9041676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:45:59.9070631Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:45:59.9285932Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T02:45:59.9317557Z ##[endgroup]
+2026-12-07T02:45:59.9318340Z ##[group]Fetching the repository
+2026-12-07T02:45:59.9323536Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:46:19.9750441Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:46:19.9751406Z  * branch              28e7a088eff149dc3a50314c7cb53a83b506aa7b -> FETCH_HEAD
+2026-12-07T02:46:19.9755305Z ##[endgroup]
+2026-12-07T02:46:19.9755865Z ##[group]Determining the checkout info
+2026-12-07T02:46:19.9758224Z ##[endgroup]
+2026-12-07T02:46:19.9763393Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T02:46:19.9814253Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T02:46:19.9844445Z ##[group]Checking out the ref
+2026-12-07T02:46:19.9846859Z [command]/usr/bin/git checkout --progress --force 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:46:21.2500386Z Updating files:  17% (2990/17448)
+2026-12-07T02:46:21.3258174Z Updating files:  18% (3141/17448)
+2026-12-07T02:46:21.5482348Z Updating files:  19% (3316/17448)
+2026-12-07T02:46:21.6040115Z Updating files:  20% (3490/17448)
+2026-12-07T02:46:21.6542074Z Updating files:  21% (3665/17448)
+2026-12-07T02:46:21.6587064Z Updating files:  22% (3839/17448)
+2026-12-07T02:46:21.6650768Z Updating files:  23% (4014/17448)
+2026-12-07T02:46:21.6852580Z Updating files:  24% (4188/17448)
+2026-12-07T02:46:21.6922008Z Updating files:  25% (4362/17448)
+2026-12-07T02:46:21.7005265Z Updating files:  26% (4537/17448)
+2026-12-07T02:46:21.7084388Z Updating files:  27% (4711/17448)
+2026-12-07T02:46:21.7157301Z Updating files:  28% (4886/17448)
+2026-12-07T02:46:21.7227304Z Updating files:  29% (5060/17448)
+2026-12-07T02:46:21.7300456Z Updating files:  30% (5235/17448)
+2026-12-07T02:46:21.7359179Z Updating files:  31% (5409/17448)
+2026-12-07T02:46:21.7421911Z Updating files:  32% (5584/17448)
+2026-12-07T02:46:21.7502609Z Updating files:  33% (5758/17448)
+2026-12-07T02:46:21.7589490Z Updating files:  34% (5933/17448)
+2026-12-07T02:46:21.7674594Z Updating files:  35% (6107/17448)
+2026-12-07T02:46:21.8008656Z Updating files:  36% (6282/17448)
+2026-12-07T02:46:21.8105169Z Updating files:  37% (6456/17448)
+2026-12-07T02:46:21.8183071Z Updating files:  38% (6631/17448)
+2026-12-07T02:46:21.8479707Z Updating files:  39% (6805/17448)
+2026-12-07T02:46:21.8631969Z Updating files:  40% (6980/17448)
+2026-12-07T02:46:21.8725906Z Updating files:  41% (7154/17448)
+2026-12-07T02:46:21.8804348Z Updating files:  42% (7329/17448)
+2026-12-07T02:46:21.8893193Z Updating files:  43% (7503/17448)
+2026-12-07T02:46:21.8944582Z Updating files:  44% (7678/17448)
+2026-12-07T02:46:21.8996197Z Updating files:  45% (7852/17448)
+2026-12-07T02:46:21.9067461Z Updating files:  46% (8027/17448)
+2026-12-07T02:46:21.9165259Z Updating files:  47% (8201/17448)
+2026-12-07T02:46:21.9370109Z Updating files:  48% (8376/17448)
+2026-12-07T02:46:22.2634259Z Updating files:  49% (8550/17448)
+2026-12-07T02:46:22.3007634Z Updating files:  49% (8552/17448)
+2026-12-07T02:46:22.6486240Z Updating files:  50% (8724/17448)
+2026-12-07T02:46:22.6581367Z Updating files:  51% (8899/17448)
+2026-12-07T02:46:22.6665707Z Updating files:  52% (9073/17448)
+2026-12-07T02:46:22.6735231Z Updating files:  53% (9248/17448)
+2026-12-07T02:46:22.6857592Z Updating files:  54% (9422/17448)
+2026-12-07T02:46:22.6935718Z Updating files:  55% (9597/17448)
+2026-12-07T02:46:22.6993400Z Updating files:  56% (9771/17448)
+2026-12-07T02:46:22.7059063Z Updating files:  57% (9946/17448)
+2026-12-07T02:46:22.7144024Z Updating files:  58% (10120/17448)
+2026-12-07T02:46:22.7397978Z Updating files:  59% (10295/17448)
+2026-12-07T02:46:22.7492991Z Updating files:  60% (10469/17448)
+2026-12-07T02:46:22.7567588Z Updating files:  61% (10644/17448)
+2026-12-07T02:46:22.7642793Z Updating files:  62% (10818/17448)
+2026-12-07T02:46:22.7720609Z Updating files:  63% (10993/17448)
+2026-12-07T02:46:22.7823235Z Updating files:  64% (11167/17448)
+2026-12-07T02:46:22.7915319Z Updating files:  65% (11342/17448)
+2026-12-07T02:46:22.7991099Z Updating files:  66% (11516/17448)
+2026-12-07T02:46:22.8067652Z Updating files:  67% (11691/17448)
+2026-12-07T02:46:22.8430161Z Updating files:  68% (11865/17448)
+2026-12-07T02:46:22.8492727Z Updating files:  69% (12040/17448)
+2026-12-07T02:46:22.8735347Z Updating files:  70% (12214/17448)
+2026-12-07T02:46:22.8933533Z Updating files:  71% (12389/17448)
+2026-12-07T02:46:22.8994541Z Updating files:  72% (12563/17448)
+2026-12-07T02:46:22.9061250Z Updating files:  73% (12738/17448)
+2026-12-07T02:46:22.9124860Z Updating files:  74% (12912/17448)
+2026-12-07T02:46:22.9198887Z Updating files:  75% (13086/17448)
+2026-12-07T02:46:22.9322689Z Updating files:  76% (13261/17448)
+2026-12-07T02:46:22.9410958Z Updating files:  77% (13435/17448)
+2026-12-07T02:46:22.9504053Z Updating files:  78% (13610/17448)
+2026-12-07T02:46:22.9894491Z Updating files:  79% (13784/17448)
+2026-12-07T02:46:23.0016238Z Updating files:  80% (13959/17448)
+2026-12-07T02:46:23.0081251Z Updating files:  81% (14133/17448)
+2026-12-07T02:46:23.0458785Z Updating files:  82% (14308/17448)
+2026-12-07T02:46:23.0944957Z Updating files:  82% (14444/17448)
+2026-12-07T02:46:23.1016200Z Updating files:  83% (14482/17448)
+2026-12-07T02:46:23.1090853Z Updating files:  84% (14657/17448)
+2026-12-07T02:46:23.1160299Z Updating files:  85% (14831/17448)
+2026-12-07T02:46:23.1235866Z Updating files:  86% (15006/17448)
+2026-12-07T02:46:23.1311643Z Updating files:  87% (15180/17448)
+2026-12-07T02:46:23.1389445Z Updating files:  88% (15355/17448)
+2026-12-07T02:46:23.1457916Z Updating files:  89% (15529/17448)
+2026-12-07T02:46:23.1522820Z Updating files:  90% (15704/17448)
+2026-12-07T02:46:23.1594899Z Updating files:  91% (15878/17448)
+2026-12-07T02:46:23.1730895Z Updating files:  92% (16053/17448)
+2026-12-07T02:46:23.1798270Z Updating files:  93% (16227/17448)
+2026-12-07T02:46:23.1865557Z Updating files:  94% (16402/17448)
+2026-12-07T02:46:23.1922434Z Updating files:  95% (16576/17448)
+2026-12-07T02:46:23.2013808Z Updating files:  96% (16751/17448)
+2026-12-07T02:46:23.2102034Z Updating files:  97% (16925/17448)
+2026-12-07T02:46:23.2179647Z Updating files:  98% (17100/17448)
+2026-12-07T02:46:23.2654768Z Updating files:  99% (17274/17448)
+2026-12-07T02:46:23.2655083Z Updating files: 100% (17448/17448)
+2026-12-07T02:46:23.2655324Z Updating files: 100% (17448/17448), done.
+2026-12-07T02:46:23.2862147Z Note: switching to '28e7a088eff149dc3a50314c7cb53a83b506aa7b'.
+2026-12-07T02:46:23.2862623Z 
+2026-12-07T02:46:23.2862917Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T02:46:23.2863587Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T02:46:23.2864002Z state without impacting any branches by switching back to a branch.
+2026-12-07T02:46:23.2864252Z 
+2026-12-07T02:46:23.2864415Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T02:46:23.2864783Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T02:46:23.2864982Z 
+2026-12-07T02:46:23.2865084Z   git switch -c <new-branch-name>
+2026-12-07T02:46:23.2865233Z 
+2026-12-07T02:46:23.2865321Z Or undo this operation with:
+2026-12-07T02:46:23.2865457Z 
+2026-12-07T02:46:23.2865531Z   git switch -
+2026-12-07T02:46:23.2865637Z 
+2026-12-07T02:46:23.2865810Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T02:46:23.2866061Z 
+2026-12-07T02:46:23.2867043Z HEAD is now at 28e7a088 Preserve the Genesis generator’s compiler output path
+2026-12-07T02:46:23.3045502Z ##[endgroup]
+2026-12-07T02:46:23.3084569Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T02:46:23.3108419Z 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:46:23.3540223Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T02:46:23.3540500Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T02:46:23.3570375Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:46:23.3570533Z env:
+2026-12-07T02:46:23.3570686Z   EXPECTED_SHA: 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:46:23.3570866Z ##[endgroup]
+2026-12-07T02:46:23.4439791Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-07T02:46:23.4439967Z with:
+2026-12-07T02:46:23.4440084Z   version: v1.9.0
+2026-12-07T02:46:23.4440204Z   network: ethereum
+2026-12-07T02:46:23.4440317Z   cache: true
+2026-12-07T02:46:23.4440503Z   cache-key: resource-security-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T02:46:23.4440736Z   cache-restore-keys: resource-security-
+2026-12-07T02:46:23.4440906Z ##[endgroup]
+2026-12-07T02:46:23.5263372Z Installing Foundry (version: v1.9.0)
+2026-12-07T02:46:23.5264912Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-07T02:46:23.6096787Z Running foundryup installer...
+2026-12-07T02:46:24.3291265Z Running: foundryup --install 1.9.0
+2026-12-07T02:46:27.1539617Z Added /home/runner/.foundry/bin to PATH
+2026-12-07T02:46:27.1540188Z Primary key: linux-foundry-chain-fork-resource-security-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T02:46:27.1558510Z Restore keys: linux-foundry-chain-fork-resource-security-
+2026-12-07T02:46:27.2823785Z Cache hit for restore-key: linux-foundry-chain-fork-resource-security-e0609d518f917536b0b7bbb72cbf92a997c9b634
+2026-12-07T02:46:27.6227855Z Received 11964 of 11964 (100.0%), 0.1 MBs/sec
+2026-12-07T02:46:27.6228175Z Cache Size: ~0 MB (11964 B)
+2026-12-07T02:46:27.6245163Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d8ecf625-86ee-4ad2-9342-a5799eaddb2f/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-07T02:46:27.6289659Z Cache restored successfully
+2026-12-07T02:46:27.6292226Z Cache restored from key: linux-foundry-chain-fork-resource-security-e0609d518f917536b0b7bbb72cbf92a997c9b634
+2026-12-07T02:46:27.6292567Z Running: forge --version
+2026-12-07T02:46:27.6347494Z forge Version: 1.9.0
+2026-12-07T02:46:27.6347869Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:46:27.6348197Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:46:27.6348461Z Build Profile: dist
+2026-12-07T02:46:27.6353278Z Running: cast --version
+2026-12-07T02:46:27.6427663Z cast Version: 1.9.0
+2026-12-07T02:46:27.6428049Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:46:27.6428378Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:46:27.6428655Z Build Profile: dist
+2026-12-07T02:46:27.6435965Z Running: anvil --version
+2026-12-07T02:46:27.6469316Z anvil Version: 1.9.0
+2026-12-07T02:46:27.6469557Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:46:27.6469868Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:46:27.6470122Z Build Profile: dist
+2026-12-07T02:46:27.6472549Z Running: chisel --version
+2026-12-07T02:46:27.6505696Z chisel Version: 1.9.0
+2026-12-07T02:46:27.6505939Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:46:27.6506245Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:46:27.6506499Z Build Profile: dist
+2026-12-07T02:46:27.7243705Z ##[group]Run set -euo pipefail
+2026-12-07T02:46:27.7243922Z [36;1mset -euo pipefail[0m
+2026-12-07T02:46:27.7244190Z [36;1mif grep -R -nE '\b(delegatecall|selfdestruct|tx\.origin)\b' contracts/src/resource; then[0m
+2026-12-07T02:46:27.7244544Z [36;1m  echo "Forbidden authority/opcode primitive found in 420ResourceProtocol." >&2[0m
+2026-12-07T02:46:27.7244778Z [36;1m  exit 1[0m
+2026-12-07T02:46:27.7244912Z [36;1mfi[0m
+2026-12-07T02:46:27.7277495Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T02:46:27.7277700Z ##[endgroup]
+2026-12-07T02:46:27.7943595Z ##[group]Run python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/resource-contracts"
+2026-12-07T02:46:27.7943988Z [36;1mpython scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/resource-contracts"[0m
+2026-12-07T02:46:27.7968358Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:46:27.7968507Z ##[endgroup]
+2026-12-07T02:46:27.8961909Z Staged 61 exact source/import files
+2026-12-07T02:46:27.9044682Z ##[group]Run forge test --root "$RUNNER_TEMP/resource-contracts" --match-path 'test/ResourceGenesis420.t.sol' -vvv
+2026-12-07T02:46:27.9045355Z [36;1mforge test --root "$RUNNER_TEMP/resource-contracts" --match-path 'test/ResourceGenesis420.t.sol' -vvv[0m
+2026-12-07T02:46:27.9073801Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:46:27.9073948Z env:
+2026-12-07T02:46:27.9074070Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:46:27.9074226Z ##[endgroup]
+2026-12-07T02:46:28.5268327Z Compiling 51 files with Solc 0.8.24
+2026-12-07T02:47:54.9053562Z Solc 0.8.24 finished in 86.38s
+2026-12-07T02:47:54.9154325Z Compiler run successful with warnings:
+2026-12-07T02:47:54.9154678Z Warning (8760): This declaration has the same name as another declaration.
+2026-12-07T02:47:54.9155096Z    --> src/randomness/RandomnessRouteRegistry420.sol:210:9:
+2026-12-07T02:47:54.9155378Z     |
+2026-12-07T02:47:54.9155612Z 210 |         Route storage route = _routes[routeId];
+2026-12-07T02:47:54.9157508Z     |         ^^^^^^^^^^^^^^^^^^^
+2026-12-07T02:47:54.9157905Z Note: The other declaration is here:
+2026-12-07T02:47:54.9158168Z    --> src/randomness/RandomnessRouteRegistry420.sol:226:5:
+2026-12-07T02:47:54.9158358Z     |
+2026-12-07T02:47:54.9158475Z 226 |     function route(
+2026-12-07T02:47:54.9158679Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-07T02:47:54.9158850Z 
+2026-12-07T02:47:54.9159150Z Warning (2072): Unused local variable.
+2026-12-07T02:47:54.9159326Z   --> test/ResourceGenesis420.t.sol:51:868:
+2026-12-07T02:47:54.9159481Z    |
+2026-12-07T02:47:54.9159815Z 51 |  ... rms"),uint64(block.timestamp+100));bytes32 sessionId=e.sessions.canonicalSessionId(BOB, ...
+2026-12-07T02:47:54.9160266Z    |                                         ^^^^^^^^^^^^^^^^^
+2026-12-07T02:47:54.9160459Z 
+2026-12-07T02:47:54.9160622Z Warning (2018): Function state mutability can be restricted to pure
+2026-12-07T02:47:54.9160974Z   --> test/ResourceGenesis420.t.sol:47:5:
+2026-12-07T02:47:54.9161254Z    |
+2026-12-07T02:47:54.9161577Z 47 |     function testFourServiceClassesAreD ... VICE_GATEWAY,"service collision");}
+2026-12-07T02:47:54.9161993Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T02:47:54.9162187Z 
+2026-12-07T02:48:55.6545990Z 
+2026-12-07T02:48:55.6546617Z Ran 55 tests for test/ResourceGenesis420.t.sol:ResourceGenesis420Test
+2026-12-07T02:48:55.6547136Z [PASS] testA44DelegateCannotModifyAnotherProvider() (gas: 30570099)
+2026-12-07T02:48:55.6547517Z [PASS] testA44DelegateUpdatesAuthorizedProvider() (gas: 28718821)
+2026-12-07T02:48:55.6548051Z [PASS] testA44DisciplinarySuspendedProviderCannotActivate() (gas: 29722604)
+2026-12-07T02:48:55.6548463Z [PASS] testA44DisqualifiedProviderCannotReinstate() (gas: 29631156)
+2026-12-07T02:48:55.6548839Z [PASS] testA44MetadataGrantCannotRetireProvider() (gas: 28798941)
+2026-12-07T02:48:55.6549213Z [PASS] testA44ProviderACannotModifyProviderB() (gas: 29708841)
+2026-12-07T02:48:55.6549593Z [PASS] testA44RevokedDelegateCannotUpdateProvider() (gas: 28975028)
+2026-12-07T02:48:55.6549976Z [PASS] testA44UnauthorizedCollateralSponsorRejected() (gas: 29245378)
+2026-12-07T02:48:55.6550407Z [PASS] testA51DelegatedRegistrationRequiresExactConsentAndGrant() (gas: 30699233)
+2026-12-07T02:48:55.6550842Z [PASS] testA51NodeIdentityPreemptionAndSubstitution() (gas: 30845197)
+2026-12-07T02:48:55.6551225Z [PASS] testA52DelegateScopeActionAndRevocation() (gas: 32605418)
+2026-12-07T02:48:55.6551571Z [PASS] testA52DistinctOperatorsAndLifecycle() (gas: 30069467)
+2026-12-07T02:48:55.6551987Z [PASS] testA52NodeOperatorCannotAdministerProviderOrRegisterSibling() (gas: 30440675)
+2026-12-07T02:48:55.6552471Z [PASS] testA52OfferPublicationDoesNotFollowNodeOwnership() (gas: 31182476)
+2026-12-07T02:48:55.6552925Z [PASS] testA52ReceiptAuthorityDoesNotFollowProviderOwnership() (gas: 32204665)
+2026-12-07T02:48:55.6553381Z [PASS] testA53FourServiceRoutingAndOfferReceiptIsolation() (gas: 41865870)
+2026-12-07T02:48:55.6572132Z [PASS] testA53NodeGrantsCannotCrossServiceOrSiblingScope() (gas: 37705328)
+2026-12-07T02:48:55.6572693Z [PASS] testA53StorageCapacityRejectsEveryNonStoreEvenWithGrant() (gas: 41773168)
+2026-12-07T02:48:55.6573190Z [PASS] testA54CrossProviderRegistrationAndOperatorAssignment() (gas: 32135804)
+2026-12-07T02:48:55.6573685Z [PASS] testA54ForeignNodeUpdatesAndIncorrectScopeDerivations() (gas: 32112106)
+2026-12-07T02:48:55.6574223Z [PASS] testA54InvalidServiceAndCanonicalServiceImpersonation() (gas: 30627702)
+2026-12-07T02:48:55.6574855Z [PASS] testA54StateDelegationRevocationAndInactiveProviderActivation() (gas: 30676930)
+2026-12-07T02:48:55.6575532Z [PASS] testA6InactiveProviderNodeAndPolicyPreventNewExposure() (gas: 30474453)
+2026-12-07T02:48:55.6576198Z [PASS] testA6OfferCanonicalIdentityAndImmutableTerms() (gas: 32302395)
+2026-12-07T02:48:55.6576617Z [PASS] testA71ChainAndRegistryDeploymentIsolation() (gas: 72207265)
+2026-12-07T02:48:55.6577144Z [PASS] testA71ConsumerOfferNonceAndPreemption() (gas: 35747864)
+2026-12-07T02:48:55.6577862Z [PASS] testA71RejectExpiredOfferAndUnitBoundsWithoutExposure() (gas: 30951144)
+2026-12-07T02:48:55.6578382Z [PASS] testA73ConsumerLifecycleAndReceiptAuthorityIsolation() (gas: 35412756)
+2026-12-07T02:48:55.6578868Z [PASS] testA73SettlementExactScopeSpendAndTerminalReplay() (gas: 39157311)
+2026-12-07T02:48:55.6579308Z [PASS] testA74ReceiptExactNodeAndProviderDelegation() (gas: 39974886)
+2026-12-07T02:48:55.6579951Z [PASS] testA74ReceiptForgeryReplayAndMonotonicBounds() (gas: 36202830)
+2026-12-07T02:48:55.6580469Z [PASS] testA74SuspensionPreservesBoundedExistingReceiptObligations() (gas: 33964890)
+2026-12-07T02:48:55.6581133Z [PASS] testA75DischargeBindingAndExactReservationIsolation() (gas: 40823946)
+2026-12-07T02:48:55.6581589Z [PASS] testA75MarkerDoesNotPayOrReleaseCollateral() (gas: 38196548)
+2026-12-07T02:48:55.6582180Z [PASS] testActiveAndClosedSessionBlockCollateralWithdrawalUntilDischarge() (gas: 32842046)
+2026-12-07T02:48:55.6582915Z [PASS] testCollateralIdentityDelegatedDisciplineAndPermanentDisqualification() (gas: 30804178)
+2026-12-07T02:48:55.6583542Z [PASS] testCollateralIdentityDelegatedExitCannotReopenAdmissionOrStealSponsor() (gas: 33315031)
+2026-12-07T02:48:55.6584181Z [PASS] testCollateralIdentityDelegatedForeignReferenceAndEconomicBoundary() (gas: 31482838)
+2026-12-07T02:48:55.6584776Z [PASS] testConsumerCanCancelOpenSessionOnly() (gas: 30737603)
+2026-12-07T02:48:55.6585269Z [PASS] testExpiredSessionCannotReceiveUsage() (gas: 30725675)
+2026-12-07T02:48:55.6585705Z [PASS] testForgedNonzeroStakeCannotActivateProvider() (gas: 27759039)
+2026-12-07T02:48:55.6586088Z [PASS] testFourServiceClassesAreDistinct() (gas: 1208)
+2026-12-07T02:48:55.6587002Z [PASS] testFuzzArbitraryNonzeroStakeReferenceCannotActivate(bytes32) (runs: 100000, μ: 27747477, ~: 27755057)
+2026-12-07T02:48:55.6587648Z [PASS] testNodeUpdateUsesDeclaredCapabilityAndRequiresInactiveState() (gas: 29312600)
+2026-12-07T02:48:55.6588194Z [PASS] testOfferSessionReceiptReplayAndBounds() (gas: 31318234)
+2026-12-07T02:48:55.6588615Z [PASS] testProviderAdministrationAuthorityIsolation() (gas: 28527407)
+2026-12-07T02:48:55.6588995Z [PASS] testProviderNeedsStakeAndDefaultDeny() (gas: 27742624)
+2026-12-07T02:48:55.6589416Z [PASS] testProviderRegistrationIdentityAndConsent() (gas: 28533917)
+2026-12-07T02:48:55.6589862Z [PASS] testProviderStateDelegateCannotRetireOrReinstateDiscipline() (gas: 29847548)
+2026-12-07T02:48:55.6590301Z [PASS] testRealSettlementGrantLifecycleAndLimits() (gas: 32861171)
+2026-12-07T02:48:55.6590705Z [PASS] testReceiptSubmissionSupportsScopedDelegateOnly() (gas: 31150802)
+2026-12-07T02:48:55.6591102Z [PASS] testReceiptsMustAdvanceAndBeNonzero() (gas: 30996590)
+2026-12-07T02:48:55.6591502Z [PASS] testServicePolicyCapsOfferAndSessionDuration() (gas: 29738904)
+2026-12-07T02:48:55.6591859Z [PASS] testSettlementIsCapabilityScoped() (gas: 32067456)
+2026-12-07T02:48:55.6592265Z [PASS] testUnauthorizedProviderActivationCannotUseForgedReference() (gas: 27739259)
+2026-12-07T02:48:55.6592997Z Suite result: ok. 55 passed; 0 failed; 0 skipped; finished in 60.71s (61.06s CPU time)
+2026-12-07T02:48:55.6593255Z 
+2026-12-07T02:48:55.6593460Z Ran 1 test suite in 60.71s (60.71s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)
+2026-12-07T02:48:55.6730997Z ##[group]Run set -euo pipefail
+2026-12-07T02:48:55.6731191Z [36;1mset -euo pipefail[0m
+2026-12-07T02:48:55.6731471Z [36;1mfor suite in ResourceProviderCollateral420 ResourceCollateralPolicy420 ResourceCollateralInvariant420; do[0m
+2026-12-07T02:48:55.6731862Z [36;1m  forge test --root "$RUNNER_TEMP/resource-contracts" --match-path "test/$suite.t.sol" -vvv[0m
+2026-12-07T02:48:55.6732101Z [36;1mdone[0m
+2026-12-07T02:48:55.6758545Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:48:55.6758680Z env:
+2026-12-07T02:48:55.6758812Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:48:55.6758981Z ##[endgroup]
+2026-12-07T02:48:55.8250109Z Compiling 4 files with Solc 0.8.24
+2026-12-07T02:50:21.6220085Z Solc 0.8.24 finished in 85.80s
+2026-12-07T02:50:21.6273419Z Compiler run successful with warnings:
+2026-12-07T02:50:21.6273731Z Warning (2072): Unused local variable.
+2026-12-07T02:50:21.6273991Z   --> test/ResourceGenesis420.t.sol:51:868:
+2026-12-07T02:50:21.6274231Z    |
+2026-12-07T02:50:21.6274682Z 51 |  ... rms"),uint64(block.timestamp+100));bytes32 sessionId=e.sessions.canonicalSessionId(BOB, ...
+2026-12-07T02:50:21.6275116Z    |                                         ^^^^^^^^^^^^^^^^^
+2026-12-07T02:50:21.6275604Z 
+2026-12-07T02:50:21.6275762Z Warning (2018): Function state mutability can be restricted to pure
+2026-12-07T02:50:21.6276106Z   --> test/ResourceGenesis420.t.sol:47:5:
+2026-12-07T02:50:21.6276340Z    |
+2026-12-07T02:50:21.6276627Z 47 |     function testFourServiceClassesAreD ... VICE_GATEWAY,"service collision");}
+2026-12-07T02:50:21.6276996Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T02:50:21.6277197Z 
+2026-12-07T02:50:21.6487497Z 
+2026-12-07T02:50:21.6488040Z Ran 20 tests for test/ResourceProviderCollateral420.t.sol:ResourceProviderCollateral420Test
+2026-12-07T02:50:21.6488590Z [PASS] testComputeObligationCannotReuseReservedFunds() (gas: 884090)
+2026-12-07T02:50:21.6489195Z [PASS] testExitImmediatelyStopsAdmissionAndFreezesPolicyRevision() (gas: 1263963)
+2026-12-07T02:50:21.6489771Z [PASS] testForeignDepositorAndMissingGrantRollback() (gas: 635630)
+2026-12-07T02:50:21.6490410Z [PASS] testGenericVaultGrantCannotUnlockResourceCollateral() (gas: 1030193)
+2026-12-07T02:50:21.6490938Z [PASS] testGovernanceDisciplineCannotBeOverridden() (gas: 1572091)
+2026-12-07T02:50:21.6491423Z [PASS] testMaliciousVaultBindingMismatchRollsBackDepositAndNonce() (gas: 14411850)
+2026-12-07T02:50:21.6492034Z [PASS] testMaliciousVaultCallbacksCannotMutateCollateralOrExposeEligibility() (gas: 14861673)
+2026-12-07T02:50:21.6492663Z [PASS] testNativeDepositAndTopupReconcile() (gas: 1339066)
+2026-12-07T02:50:21.6493216Z [PASS] testPenaltyAndZeroExposureReservationBlockPartialWithdrawal() (gas: 2787607)
+2026-12-07T02:50:21.6493752Z [PASS] testPenaltyExecutionRollbackOnMissingVaultGrant() (gas: 1150865)
+2026-12-07T02:50:21.6494253Z [PASS] testPositionCannotActivateSecondProviderOrAlias() (gas: 1065674)
+2026-12-07T02:50:21.6494670Z [PASS] testReplayCannotCountDepositTwice() (gas: 763540)
+2026-12-07T02:50:21.6495065Z [PASS] testReservationsPreventOverbookingAndWithdrawal() (gas: 1998159)
+2026-12-07T02:50:21.6495547Z [PASS] testSlashDeductsNativeCustodyAndRetainsExistingExposure() (gas: 3944359)
+2026-12-07T02:50:21.6496032Z [PASS] testUnauthorizedHoldAndDuplicatePenaltyDecision() (gas: 2059354)
+2026-12-07T02:50:21.6496476Z [PASS] testUnauthorizedSponsorshipAndPrematureExit() (gas: 1519195)
+2026-12-07T02:50:21.6496954Z [PASS] testWalletAndDirectVaultBalanceAreNotProviderCollateral() (gas: 151413)
+2026-12-07T02:50:21.6497480Z [PASS] testWithdrawalGrantFailureIsAtomicAndSponsorReceivesFunds() (gas: 1907390)
+2026-12-07T02:50:21.6498037Z [PASS] testWrongAccountingBindingRejected() (gas: 1458146)
+2026-12-07T02:50:21.6498429Z [PASS] testZeroAndBelowMinimumThenExactBoundaryTopup() (gas: 1658371)
+2026-12-07T02:50:21.6499015Z Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 10.17ms (31.55ms CPU time)
+2026-12-07T02:50:21.6499408Z 
+2026-12-07T02:50:21.6499960Z Ran 1 test suite in 10.45ms (10.17ms CPU time): 20 tests passed, 0 failed, 0 skipped (20 total tests)
+2026-12-07T02:50:21.7121449Z Compiling 3 files with Solc 0.8.24
+2026-12-07T02:50:33.6847578Z Solc 0.8.24 finished in 11.97s
+2026-12-07T02:50:33.6870537Z Compiler run successful!
+2026-12-07T02:50:35.1533898Z 
+2026-12-07T02:50:35.1545967Z Ran 6 tests for test/ResourceCollateralPolicy420.t.sol:ResourceCollateralPolicy420Test
+2026-12-07T02:50:35.1546532Z [PASS] testCoverageRoundsUpAndEnforcesFloor() (gas: 205279)
+2026-12-07T02:50:35.1547214Z [PASS] testFuzzCoverage(uint128,uint16) (runs: 100000, μ: 147103, ~: 159908)
+2026-12-07T02:50:35.1547603Z [PASS] testInvalidPolicyRejected() (gas: 173060)
+2026-12-07T02:50:35.1548066Z [PASS] testPolicyRevisionsAndCommitmentsRemainHistorical() (gas: 327409)
+2026-12-07T02:50:35.1548434Z [PASS] testUnauthorizedPolicyAndPauseRejected() (gas: 167581)
+2026-12-07T02:50:35.1548762Z [PASS] testUnconfiguredPolicyFailsClosed() (gas: 167850)
+2026-12-07T02:50:35.1549156Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.46s (1.46s CPU time)
+2026-12-07T02:50:35.1549430Z 
+2026-12-07T02:50:35.1549667Z Ran 1 test suite in 1.46s (1.46s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+2026-12-07T02:50:35.2984613Z Compiling 5 files with Solc 0.8.24
+2026-12-07T02:52:07.2048950Z Solc 0.8.24 finished in 91.91s
+2026-12-07T02:52:07.2180897Z Compiler run successful with warnings:
+2026-12-07T02:52:07.2181126Z Warning (2072): Unused local variable.
+2026-12-07T02:52:07.2181362Z   --> test/ResourceGenesis420.t.sol:51:868:
+2026-12-07T02:52:07.2181581Z    |
+2026-12-07T02:52:07.2181932Z 51 |  ... rms"),uint64(block.timestamp+100));bytes32 sessionId=e.sessions.canonicalSessionId(BOB, ...
+2026-12-07T02:52:07.2182250Z    |                                         ^^^^^^^^^^^^^^^^^
+2026-12-07T02:52:07.2182373Z 
+2026-12-07T02:52:07.2182471Z Warning (2018): Function state mutability can be restricted to pure
+2026-12-07T02:52:07.2182679Z   --> test/ResourceGenesis420.t.sol:47:5:
+2026-12-07T02:52:07.2182859Z    |
+2026-12-07T02:52:07.2183050Z 47 |     function testFourServiceClassesAreD ... VICE_GATEWAY,"service collision");}
+2026-12-07T02:52:07.2183284Z    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T02:52:07.2183416Z 
+2026-12-07T03:08:50.1965552Z 
+2026-12-07T03:08:50.1966244Z Ran 1 test for test/ResourceCollateralInvariant420.t.sol:ResourceCollateralInvariant420Test
+2026-12-07T03:08:50.1966608Z [PASS] invariant_accounting() (runs: 4096, calls: 1572864, reverts: 0)
+2026-12-07T03:08:50.1966854Z 
+2026-12-07T03:08:50.1969567Z ╭---------------------------------------+------------------+--------+---------+----------╮
+2026-12-07T03:08:50.1970081Z | Contract                              | Selector         | Calls  | Reverts | Discards |
+2026-12-07T03:08:50.1970552Z +========================================================================================+
+2026-12-07T03:08:50.1971283Z | ResourceCollateralInvariantHandler420 | actDeposit       | 174870 | 0       | 0        |
+2026-12-07T03:08:50.1971913Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1972474Z | ResourceCollateralInvariantHandler420 | actExit          | 174838 | 0       | 0        |
+2026-12-07T03:08:50.1972987Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1973468Z | ResourceCollateralInvariantHandler420 | actFailedDeposit | 174591 | 0       | 0        |
+2026-12-07T03:08:50.1973919Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1974403Z | ResourceCollateralInvariantHandler420 | actHold          | 174605 | 0       | 0        |
+2026-12-07T03:08:50.1974931Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1975560Z | ResourceCollateralInvariantHandler420 | actRelease       | 174940 | 0       | 0        |
+2026-12-07T03:08:50.1976756Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1977223Z | ResourceCollateralInvariantHandler420 | actReplay        | 174574 | 0       | 0        |
+2026-12-07T03:08:50.1977903Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1978389Z | ResourceCollateralInvariantHandler420 | actReserve       | 174459 | 0       | 0        |
+2026-12-07T03:08:50.1978942Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1979430Z | ResourceCollateralInvariantHandler420 | actResolve       | 174944 | 0       | 0        |
+2026-12-07T03:08:50.1979714Z |---------------------------------------+------------------+--------+---------+----------|
+2026-12-07T03:08:50.1980022Z | ResourceCollateralInvariantHandler420 | actWithdraw      | 175043 | 0       | 0        |
+2026-12-07T03:08:50.1980399Z ╰---------------------------------------+------------------+--------+---------+----------╯
+2026-12-07T03:08:50.1980560Z 
+2026-12-07T03:08:50.1980699Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1002.96s (1002.96s CPU time)
+2026-12-07T03:08:50.1980872Z 
+2026-12-07T03:08:50.1981022Z Ran 1 test suite in 1002.97s (1002.96s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-12-07T03:08:50.2094797Z ##[group]Run set -euo pipefail
+2026-12-07T03:08:50.2095011Z [36;1mset -euo pipefail[0m
+2026-12-07T03:08:50.2095218Z [36;1mfor suite in StorageProofProtocol420 StorageAgreementRegistry420; do[0m
+2026-12-07T03:08:50.2095585Z [36;1m  forge test --root "$RUNNER_TEMP/resource-contracts" --match-path "test/$suite.t.sol" --match-test 'testA53' -vvv[0m
+2026-12-07T03:08:50.2095873Z [36;1mdone[0m
+2026-12-07T03:08:50.2123154Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:08:50.2123295Z env:
+2026-12-07T03:08:50.2123418Z   FOUNDRY_PROFILE: hardening
+2026-12-07T03:08:50.2123555Z ##[endgroup]
+2026-12-07T03:08:50.3272840Z Compiling 3 files with Solc 0.8.24
+2026-12-07T03:09:14.5489043Z Solc 0.8.24 finished in 24.22s
+2026-12-07T03:09:14.5514597Z Compiler run successful!
+2026-12-07T03:09:14.5649748Z 
+2026-12-07T03:09:14.5653177Z Ran 1 test for test/StorageProofProtocol420.t.sol:StorageProofProtocol420Test
+2026-12-07T03:09:14.5653818Z [PASS] testA53EveryNonStoreCommitmentDeniedDespiteExactGrant() (gas: 25189995)
+2026-12-07T03:09:14.5654269Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.80ms (3.30ms CPU time)
+2026-12-07T03:09:14.5654481Z 
+2026-12-07T03:09:14.5654620Z Ran 1 test suite in 5.80ms (3.80ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-12-07T03:09:14.6561153Z Compiling 3 files with Solc 0.8.24
+2026-12-07T03:09:36.9293685Z Solc 0.8.24 finished in 22.27s
+2026-12-07T03:09:36.9322440Z Compiler run successful!
+2026-12-07T03:09:36.9461710Z 
+2026-12-07T03:09:36.9462557Z Ran 1 test for test/StorageAgreementRegistry420.t.sol:StorageAgreementRegistry420Test
+2026-12-07T03:09:36.9464712Z [PASS] testA53NonStoreOffersCannotBecomeStorageAgreements() (gas: 28617001)
+2026-12-07T03:09:36.9465270Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.81ms (4.27ms CPU time)
+2026-12-07T03:09:36.9465593Z 
+2026-12-07T03:09:36.9465918Z Ran 1 test suite in 6.00ms (4.81ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-12-07T03:09:36.9539111Z ##[group]Run python -m pip install --disable-pip-version-check slither-analyzer
+2026-12-07T03:09:36.9539542Z [36;1mpython -m pip install --disable-pip-version-check slither-analyzer[0m
+2026-12-07T03:09:36.9566322Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:09:36.9566532Z ##[endgroup]
+2026-12-07T03:09:38.0941082Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-07T03:09:38.7870476Z Collecting slither-analyzer
+2026-12-07T03:09:38.8738413Z   Downloading slither_analyzer-0.11.6-py3-none-any.whl.metadata (35 kB)
+2026-12-07T03:09:38.9050411Z Collecting crytic-compile<0.5.0,>=0.4.2 (from slither-analyzer)
+2026-12-07T03:09:38.9355068Z   Downloading crytic_compile-0.4.2-py3-none-any.whl.metadata (3.8 kB)
+2026-12-07T03:09:38.9612200Z Collecting eth-abi>=5.0.1 (from slither-analyzer)
+2026-12-07T03:09:38.9775144Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-07T03:09:39.0108952Z Collecting eth-typing>=5.0.0 (from slither-analyzer)
+2026-12-07T03:09:39.0261733Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-07T03:09:39.0595216Z Collecting eth-utils>=5.0.0 (from slither-analyzer)
+2026-12-07T03:09:39.0757962Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-07T03:09:39.0785798Z Requirement already satisfied: packaging in /usr/lib/python3/dist-packages (from slither-analyzer) (26.0)
+2026-12-07T03:09:39.0998244Z Collecting prettytable>=3.10.2 (from slither-analyzer)
+2026-12-07T03:09:39.1148145Z   Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+2026-12-07T03:09:39.2231594Z Collecting pycryptodome>=3.4.6 (from slither-analyzer)
+2026-12-07T03:09:39.2386435Z   Downloading pycryptodome-4.7.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-07T03:09:39.2844250Z Collecting web3<8,>=7.10 (from slither-analyzer)
+2026-12-07T03:09:39.3002832Z   Downloading web3-7.16.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-07T03:09:39.3550199Z Collecting cbor2 (from crytic-compile<0.5.0,>=0.4.2->slither-analyzer)
+2026-12-07T03:09:39.3716352Z   Downloading cbor2-6.3.0-cp314-cp314-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
+2026-12-07T03:09:39.3930749Z Collecting solc-select>=1.0.4 (from crytic-compile<0.5.0,>=0.4.2->slither-analyzer)
+2026-12-07T03:09:39.4085643Z   Downloading solc_select-1.2.0-py3-none-any.whl.metadata (47 kB)
+2026-12-07T03:09:39.4377362Z Collecting eth-account>=0.13.6 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.4548078Z   Downloading eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-07T03:09:39.4777359Z Collecting eth-hash>=0.5.1 (from eth-hash[pycryptodome]>=0.5.1->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.4934183Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-07T03:09:39.5163499Z Collecting hexbytes>=1.2.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.5340387Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-07T03:09:39.7841962Z Collecting aiohttp>=3.7.4.post0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.7997350Z   Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-07T03:09:39.8604745Z Collecting pydantic>=2.4.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.8764923Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-07T03:09:39.8960097Z Requirement already satisfied: requests>=2.23.0 in /usr/lib/python3/dist-packages (from web3<8,>=7.10->slither-analyzer) (2.32.5)
+2026-12-07T03:09:39.8962593Z Requirement already satisfied: typing-extensions>=4.0.1 in /usr/lib/python3/dist-packages (from web3<8,>=7.10->slither-analyzer) (4.15.0)
+2026-12-07T03:09:39.9223890Z Collecting types-requests>=2.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:39.9379219Z   Downloading types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+2026-12-07T03:09:40.0017164Z Collecting websockets<16.0.0,>=10.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.0172713Z   Downloading websockets-15.0.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-07T03:09:40.0387403Z Collecting pyunormalize>=15.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.0545255Z   Downloading pyunormalize-18.0.0-py3-none-any.whl.metadata (5.5 kB)
+2026-12-07T03:09:40.0770464Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.0922915Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-07T03:09:40.1116697Z Collecting aiosignal>=1.4.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.1267188Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-07T03:09:40.1289528Z Requirement already satisfied: attrs>=17.3.0 in /usr/lib/python3/dist-packages (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer) (25.4.0)
+2026-12-07T03:09:40.1655869Z Collecting frozenlist>=1.1.1 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.1806902Z   Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-07T03:09:40.3163424Z Collecting multidict<8.0,>=4.5 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.3319410Z   Downloading multidict-7.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-07T03:09:40.3745905Z Collecting propcache>=0.2.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.3899707Z   Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-07T03:09:40.5086370Z Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.5243062Z   Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-07T03:09:40.5323134Z Requirement already satisfied: idna>=2.0 in /usr/lib/python3/dist-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer) (3.11)
+2026-12-07T03:09:40.5595151Z Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=5.0.1->slither-analyzer)
+2026-12-07T03:09:40.5748038Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2026-12-07T03:09:40.8055618Z Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=5.0.1->slither-analyzer)
+2026-12-07T03:09:40.8212426Z   Downloading regex-2026.12.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-07T03:09:40.9635593Z Collecting bitarray>=2.4 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:40.9811636Z   Downloading bitarray-3.12.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-07T03:09:41.0131298Z Collecting eth-keyfile>=0.10 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.0300582Z   Downloading eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+2026-12-07T03:09:41.0527173Z Collecting eth-keys>=0.5 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.0740477Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2026-12-07T03:09:41.0950496Z Collecting eth-rlp>=3 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.1115970Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2026-12-07T03:09:41.1381977Z Collecting rlp>=2 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.1544398Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-07T03:09:41.2031244Z Collecting ckzg>=2 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.2216165Z   Downloading ckzg-2.1.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2026-12-07T03:09:41.2333784Z Collecting pycryptodome>=3.4.6 (from slither-analyzer)
+2026-12-07T03:09:41.2485163Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-12-07T03:09:41.2718738Z Collecting py_ecc>=5.2.0 (from eth-keyfile>=0.10->eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.2871306Z   Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-07T03:09:41.3342106Z Collecting cytoolz>=0.10.1 (from eth-utils>=5.0.0->slither-analyzer)
+2026-12-07T03:09:41.3499859Z   Downloading cytoolz-1.2.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-07T03:09:41.3763013Z Collecting annotated-types>=0.6.0 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.3917889Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-07T03:09:41.7397626Z Collecting pydantic-core==2.50.5 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.7554911Z   Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-07T03:09:41.7798371Z Collecting typing-extensions>=4.0.1 (from web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.7952715Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-07T03:09:41.8193626Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-07T03:09:41.8344757Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-07T03:09:41.8582578Z Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=5.0.0->slither-analyzer)
+2026-12-07T03:09:41.8741728Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2026-12-07T03:09:41.9036150Z Collecting wcwidth>=0.3.5 (from prettytable>=3.10.2->slither-analyzer)
+2026-12-07T03:09:41.9188448Z   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-12-07T03:09:41.9252866Z Requirement already satisfied: chardet>=3.0.2 in /usr/lib/python3/dist-packages (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer) (5.2.0)
+2026-12-07T03:09:41.9256410Z Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/lib/python3/dist-packages (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer) (2.6.3)
+2026-12-07T03:09:41.9258955Z Requirement already satisfied: certifi>=2017.4.17 in /usr/lib/python3/dist-packages (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer) (2026.1.4)
+2026-12-07T03:09:41.9606534Z Downloading slither_analyzer-0.11.6-py3-none-any.whl (765 kB)
+2026-12-07T03:09:41.9921365Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 765.0/765.0 kB 32.1 MB/s eta 0:00:00
+2026-12-07T03:09:42.0091056Z Downloading crytic_compile-0.4.2-py3-none-any.whl (96 kB)
+2026-12-07T03:09:42.0304659Z Downloading web3-7.16.0-py3-none-any.whl (1.4 MB)
+2026-12-07T03:09:42.0491704Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 67.5 MB/s eta 0:00:00
+2026-12-07T03:09:42.0645316Z Downloading websockets-15.0.1-py3-none-any.whl (169 kB)
+2026-12-07T03:09:42.0816215Z Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-07T03:09:42.0967308Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 118.0 MB/s eta 0:00:00
+2026-12-07T03:09:42.1120003Z Downloading multidict-7.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (506 kB)
+2026-12-07T03:09:42.1295459Z Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-07T03:09:42.1525108Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-07T03:09:42.1688944Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-07T03:09:42.1881231Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2026-12-07T03:09:42.2051064Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2026-12-07T03:09:42.2217471Z Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+2026-12-07T03:09:42.2258889Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 586.3/586.3 kB 138.5 MB/s eta 0:00:00
+2026-12-07T03:09:42.2460178Z Downloading bitarray-3.12.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (393 kB)
+2026-12-07T03:09:42.2642597Z Downloading ckzg-2.1.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2026-12-07T03:09:42.2810520Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2026-12-07T03:09:42.2979447Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-07T03:09:42.3188640Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 105.8 MB/s eta 0:00:00
+2026-12-07T03:09:42.3348096Z Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+2026-12-07T03:09:42.3520327Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2026-12-07T03:09:42.3703373Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2026-12-07T03:09:42.3864326Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2026-12-07T03:09:42.4036215Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2026-12-07T03:09:42.4210056Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-07T03:09:42.4381800Z Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-07T03:09:42.4482687Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 237.5 MB/s eta 0:00:00
+2026-12-07T03:09:42.4633294Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-07T03:09:42.4842951Z Downloading cytoolz-1.2.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.1 MB)
+2026-12-07T03:09:42.5156417Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 100.8 MB/s eta 0:00:00
+2026-12-07T03:09:42.5309860Z Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+2026-12-07T03:09:42.5495355Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2026-12-07T03:09:42.5662239Z Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+2026-12-07T03:09:42.5827606Z Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+2026-12-07T03:09:42.6001426Z Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+2026-12-07T03:09:42.6224096Z Downloading pyunormalize-18.0.0-py3-none-any.whl (78 kB)
+2026-12-07T03:09:42.6391769Z Downloading regex-2026.12.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+2026-12-07T03:09:42.6443359Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.9/821.9 kB 153.6 MB/s eta 0:00:00
+2026-12-07T03:09:42.6643698Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2026-12-07T03:09:42.6816565Z Downloading solc_select-1.2.0-py3-none-any.whl (36 kB)
+2026-12-07T03:09:42.6983383Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2026-12-07T03:09:42.7171257Z Downloading types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+2026-12-07T03:09:42.7343423Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-07T03:09:42.7565677Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-07T03:09:42.7729873Z Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+2026-12-07T03:09:42.7783167Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 153.2 MB/s eta 0:00:00
+2026-12-07T03:09:42.7934186Z Downloading cbor2-6.3.0-cp314-cp314-manylinux_2_28_x86_64.whl (477 kB)
+2026-12-07T03:09:43.4068404Z Installing collected packages: ckzg, websockets, wcwidth, typing-extensions, types-requests, toolz, regex, pyunormalize, pycryptodome, propcache, multidict, hexbytes, frozenlist, eth-hash, cbor2, bitarray, annotated-types, aiohappyeyeballs, yarl, typing-inspection, solc-select, pydantic-core, prettytable, parsimonious, eth-typing, cytoolz, aiosignal, pydantic, crytic-compile, aiohttp, eth-utils, rlp, py_ecc, eth-keys, eth-abi, eth-rlp, eth-keyfile, eth-account, web3, slither-analyzer
+2026-12-07T03:09:45.1669432Z 
+2026-12-07T03:09:45.1690810Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 bitarray-3.12.5 cbor2-6.3.0 ckzg-2.1.8 crytic-compile-0.4.2 cytoolz-1.2.0 eth-abi-6.0.0 eth-account-0.14.0 eth-hash-0.8.0 eth-keyfile-0.10.0 eth-keys-0.8.0 eth-rlp-3.0.0 eth-typing-6.0.0 eth-utils-6.0.0 frozenlist-1.8.0 hexbytes-2.0.0 multidict-7.2.1 parsimonious-0.10.0 prettytable-3.19.0 propcache-0.5.4 py_ecc-8.0.0 pycryptodome-3.24.1 pydantic-2.14.4 pydantic-core-2.50.5 pyunormalize-18.0.0 regex-2026.12.6 rlp-5.0.0 slither-analyzer-0.11.6 solc-select-1.2.0 toolz-1.2.0 types-requests-2.33.0.20261030 typing-extensions-4.16.0 typing-inspection-0.4.5 wcwidth-0.9.6 web3-7.16.0 websockets-15.0.1 yarl-1.25.1
+2026-12-07T03:09:46.4134240Z ##[group]Run cat > ResourceAuditSlitherTarget.sol <<'SOL'
+2026-12-07T03:09:46.4134680Z [36;1mcat > ResourceAuditSlitherTarget.sol <<'SOL'[0m
+2026-12-07T03:09:46.4134994Z [36;1m// SPDX-License-Identifier: GPL-3.0[0m
+2026-12-07T03:09:46.4135313Z [36;1mpragma solidity ^0.8.24;[0m
+2026-12-07T03:09:46.4135648Z [36;1mimport "./src/resource/ResourceProviderCollateral420.sol";[0m
+2026-12-07T03:09:46.4136038Z [36;1mimport "./src/resource/ResourceAuthorization420.sol";[0m
+2026-12-07T03:09:46.4136412Z [36;1mimport "./src/resource/ResourcePolicyRegistry420.sol";[0m
+2026-12-07T03:09:46.4136789Z [36;1mimport "./src/resource/ResourceProviderRegistry420.sol";[0m
+2026-12-07T03:09:46.4137155Z [36;1mimport "./src/resource/ResourceNodeRegistry420.sol";[0m
+2026-12-07T03:09:46.4137506Z [36;1mimport "./src/resource/ResourceOfferRegistry420.sol";[0m
+2026-12-07T03:09:46.4138116Z [36;1mimport "./src/resource/ResourceSessionRegistry420.sol";[0m
+2026-12-07T03:09:46.4138523Z [36;1mimport "./src/resource/ResourceReceiptRegistry420.sol";[0m
+2026-12-07T03:09:46.4138851Z [36;1mimport "./src/resource/ResourceRouter420.sol";[0m
+2026-12-07T03:09:46.4139199Z [36;1mimport "./src/resource/StorageProofSchemeRegistry420.sol";[0m
+2026-12-07T03:09:46.4139653Z [36;1mimport "./src/resource/StorageCapacityRegistry420.sol";[0m
+2026-12-07T03:09:46.4140227Z [36;1mimport "./src/resource/StorageCommitmentRegistry420.sol";[0m
+2026-12-07T03:09:46.4140598Z [36;1mimport "./src/resource/StorageProofRegistry420.sol";[0m
+2026-12-07T03:09:46.4140962Z [36;1mimport "./src/resource/StorageAgreementRegistry420.sol";[0m
+2026-12-07T03:09:46.4141355Z [36;1mimport "./src/resource/StorageObjectManifestRegistry420.sol";[0m
+2026-12-07T03:09:46.4141785Z [36;1mimport "./src/resource/StorageSettlementRegistry420.sol";[0m
+2026-12-07T03:09:46.4142089Z [36;1mSOL[0m
+2026-12-07T03:09:46.4142266Z [36;1mset +e[0m
+2026-12-07T03:09:46.4142688Z [36;1mslither ResourceAuditSlitherTarget.sol --json /tmp/resource-slither.json >/tmp/resource-slither.txt 2>&1[0m
+2026-12-07T03:09:46.4143142Z [36;1mSTATUS=$?[0m
+2026-12-07T03:09:46.4143326Z [36;1mset -e[0m
+2026-12-07T03:09:46.4143538Z [36;1mrm -f ResourceAuditSlitherTarget.sol[0m
+2026-12-07T03:09:46.4143811Z [36;1mpython - <<'PY'[0m
+2026-12-07T03:09:46.4144017Z [36;1mimport json[0m
+2026-12-07T03:09:46.4144206Z [36;1mimport pathlib[0m
+2026-12-07T03:09:46.4144398Z [36;1m[0m
+2026-12-07T03:09:46.4144653Z [36;1mreport_path = pathlib.Path("/tmp/resource-slither.json")[0m
+2026-12-07T03:09:46.4145018Z [36;1mlog_path = pathlib.Path("/tmp/resource-slither.txt")[0m
+2026-12-07T03:09:46.4145324Z [36;1mif not report_path.exists():[0m
+2026-12-07T03:09:46.4145599Z [36;1m    print(log_path.read_text(errors="replace"))[0m
+2026-12-07T03:09:46.4145944Z [36;1m    raise SystemExit("Slither did not produce JSON output")[0m
+2026-12-07T03:09:46.4146281Z [36;1mreport = json.loads(report_path.read_text())[0m
+2026-12-07T03:09:46.4146565Z [36;1mif report.get("success") is not True:[0m
+2026-12-07T03:09:46.4146857Z [36;1m    print(log_path.read_text(errors="replace"))[0m
+2026-12-07T03:09:46.4147271Z [36;1m    raise SystemExit(f"Slither analysis failed: {report.get('error') or 'unknown error'}")[0m
+2026-12-07T03:09:46.4147650Z [36;1mfindings = [][0m
+2026-12-07T03:09:46.4147994Z [36;1mhigh = [][0m
+2026-12-07T03:09:46.4148266Z [36;1mfor detector in report.get("results", {}).get("detectors", []):[0m
+2026-12-07T03:09:46.4148592Z [36;1m    resource_elements = [[0m
+2026-12-07T03:09:46.4148885Z [36;1m        element for element in detector.get("elements", [])[0m
+2026-12-07T03:09:46.4149338Z [36;1m        if element.get("source_mapping", {}).get("filename_relative", "").startswith("src/resource/")[0m
+2026-12-07T03:09:46.4149730Z [36;1m    ][0m
+2026-12-07T03:09:46.4149921Z [36;1m    if not resource_elements:[0m
+2026-12-07T03:09:46.4150156Z [36;1m        continue[0m
+2026-12-07T03:09:46.4150360Z [36;1m    item = {[0m
+2026-12-07T03:09:46.4150778Z [36;1m        "check": detector.get("check"),[0m
+2026-12-07T03:09:46.4151085Z [36;1m        "impact": detector.get("impact"),[0m
+2026-12-07T03:09:46.4151377Z [36;1m        "confidence": detector.get("confidence"),[0m
+2026-12-07T03:09:46.4151695Z [36;1m        "description": detector.get("description", ""),[0m
+2026-12-07T03:09:46.4152108Z [36;1m        "elements": resource_elements if detector.get("impact") == "High" else [],[0m
+2026-12-07T03:09:46.4152453Z [36;1m    }[0m
+2026-12-07T03:09:46.4152638Z [36;1m    findings.append(item)[0m
+2026-12-07T03:09:46.4152889Z [36;1m    if detector.get("impact") == "High":[0m
+2026-12-07T03:09:46.4153157Z [36;1m        high.append(item)[0m
+2026-12-07T03:09:46.4153519Z [36;1mprint(json.dumps({"resourceFindings": findings, "highSeverity": high}, indent=2))[0m
+2026-12-07T03:09:46.4153879Z [36;1mif high:[0m
+2026-12-07T03:09:46.4154179Z [36;1m    raise SystemExit("High-severity Slither finding in Resource source")[0m
+2026-12-07T03:09:46.4154531Z [36;1mPY[0m
+2026-12-07T03:09:46.4191404Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T03:09:46.4191723Z ##[endgroup]
+2026-12-07T03:10:07.0310012Z {
+2026-12-07T03:10:07.0310268Z   "resourceFindings": [
+2026-12-07T03:10:07.0310438Z     {
+2026-12-07T03:10:07.0310577Z       "check": "divide-before-multiply",
+2026-12-07T03:10:07.0311146Z       "impact": "Medium",
+2026-12-07T03:10:07.0311352Z       "confidence": "Medium",
+2026-12-07T03:10:07.0312415Z       "description": "ResourceProviderRegistry420.requiredSlashable(uint256) (src/resource/ResourceProviderRegistry420.sol#166-174) performs a multiplication on the result of a division:\n\t- covered = (exposure / 10000) * policy.coverageBps (src/resource/ResourceProviderRegistry420.sol#170)\n",
+2026-12-07T03:10:07.0313464Z       "elements": []
+2026-12-07T03:10:07.0313646Z     },
+2026-12-07T03:10:07.0313798Z     {
+2026-12-07T03:10:07.0313974Z       "check": "incorrect-equality",
+2026-12-07T03:10:07.0314217Z       "impact": "Medium",
+2026-12-07T03:10:07.0314446Z       "confidence": "High",
+2026-12-07T03:10:07.0315981Z       "description": "ResourceSessionRegistry420.isOpen(bytes32) (src/resource/ResourceSessionRegistry420.sol#367-375) uses a dangerous strict equality:\n\t- s.exists && s.state == State.OPEN && block.timestamp <= s.expiresAt && economicSettlementController != address(0) && economicSettlementController.codehash == economicSettlementCodeHash && IResourcePaymentAuthority420(economicSettlementController).isFunded(id) (src/resource/ResourceSessionRegistry420.sol#371-374)\n",
+2026-12-07T03:10:07.0317483Z       "elements": []
+2026-12-07T03:10:07.0317668Z     },
+2026-12-07T03:10:07.0317951Z     {
+2026-12-07T03:10:07.0318125Z       "check": "incorrect-equality",
+2026-12-07T03:10:07.0318381Z       "impact": "Medium",
+2026-12-07T03:10:07.0318590Z       "confidence": "High",
+2026-12-07T03:10:07.0319810Z       "description": "StorageProofRegistry420.matchesProductionReceipt(bytes32,bytes32,bytes32,uint64) (src/resource/StorageProofRegistry420.sol#155-161) uses a dangerous strict equality:\n\t- receipt.commitmentId == a.commitmentId && productionProofVerifierHash[proofId] == schemes.verifierCodeHash(a.proofSchemeId) (src/resource/StorageProofRegistry420.sol#160)\n",
+2026-12-07T03:10:07.0321064Z       "elements": []
+2026-12-07T03:10:07.0321252Z     },
+2026-12-07T03:10:07.0321418Z     {
+2026-12-07T03:10:07.0321600Z       "check": "incorrect-equality",
+2026-12-07T03:10:07.0321845Z       "impact": "Medium",
+2026-12-07T03:10:07.0322052Z       "confidence": "High",
+2026-12-07T03:10:07.0323621Z       "description": "StorageProofRegistry420.matchesPrivateWindowReceipt(bytes32,bytes32,uint32,uint64) (src/resource/StorageProofRegistry420.sol#113-118) uses a dangerous strict equality:\n\t- _proofs[proofId].exists && _proofs[proofId].challengeEpoch == epoch && _proofs[proofId].commitmentId == a.commitmentId && productionProofAgreement[proofId] == agreementId && productionProofVerifierHash[proofId] == schemes.verifierCodeHash(a.proofSchemeId) (src/resource/StorageProofRegistry420.sol#116-117)\n",
+2026-12-07T03:10:07.0325374Z       "elements": []
+2026-12-07T03:10:07.0325566Z     },
+2026-12-07T03:10:07.0325723Z     {
+2026-12-07T03:10:07.0325903Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0326142Z       "impact": "Medium",
+2026-12-07T03:10:07.0326358Z       "confidence": "Medium",
+2026-12-07T03:10:07.0332468Z       "description": "Reentrancy in StorageCapacityRegistry420.reserveCapacity(bytes32,bytes32,uint128,uint64) (src/resource/StorageCapacityRegistry420.sol#113-151):\n\tExternal calls:\n\t- collateralReservation[reservationId] = providers.collateral().reserveExposure(node.providerId,reservationId,0) (src/resource/StorageCapacityRegistry420.sol#139)\n\tState variables written after the call(s):\n\t- capacity.reservedBytes += sizeBytes (src/resource/StorageCapacityRegistry420.sol#140)\n\tStorageCapacityRegistry420._capacities (src/resource/StorageCapacityRegistry420.sol#41) can be used in cross function reentrancies:\n\t- StorageCapacityRegistry420.availableBytes(bytes32) (src/resource/StorageCapacityRegistry420.sol#175-179)\n\t- StorageCapacityRegistry420.configureCapacity(bytes32,uint128,bytes32) (src/resource/StorageCapacityRegistry420.sol#94-111)\n\t- StorageCapacityRegistry420.getCapacity(bytes32) (src/resource/StorageCapacityRegistry420.sol#166-169)\n\t- StorageCapacityRegistry420.releaseCapacity(bytes32) (src/resource/StorageCapacityRegistry420.sol#153-164)\n\t- StorageCapacityRegistry420.reserveCapacity(bytes32,bytes32,uint128,uint64) (src/resource/StorageCapacityRegistry420.sol#113-151)\n\t- _reservations[reservationId] = Reservation({nodeId:nodeId,agreementId:agreementId,sizeBytes:sizeBytes,releaseAfter:releaseAfter,active:true,exists:true}) (src/resource/StorageCapacityRegistry420.sol#141-148)\n\tStorageCapacityRegistry420._reservations (src/resource/StorageCapacityRegistry420.sol#42) can be used in cross function reentrancies:\n\t- StorageCapacityRegistry420._reservation(bytes32) (src/resource/StorageCapacityRegistry420.sol#199-202)\n\t- StorageCapacityRegistry420.isReservationActive(bytes32) (src/resource/StorageCapacityRegistry420.sol#181-184)\n\t- StorageCapacityRegistry420.reserveCapacity(bytes32,bytes32,uint128,uint64) (src/resource/StorageCapacityRegistry420.sol#113-151)\n",
+2026-12-07T03:10:07.0338903Z       "elements": []
+2026-12-07T03:10:07.0339100Z     },
+2026-12-07T03:10:07.0339273Z     {
+2026-12-07T03:10:07.0339459Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0339702Z       "impact": "Medium",
+2026-12-07T03:10:07.0339916Z       "confidence": "Medium",
+2026-12-07T03:10:07.0342937Z       "description": "Reentrancy in StorageAgreementRegistry420.activateAgreement(bytes32,bytes32,bytes32) (src/resource/StorageAgreementRegistry420.sol#193-237):\n\tExternal calls:\n\t- collateralReservation[agreementId] = providers.collateral().reserveExposure(node.providerId,agreementId,uint256(agreement.sizeBytes) * uint256(offer.unitPrice420)) (src/resource/StorageAgreementRegistry420.sol#229-231)\n\tState variables written after the call(s):\n\t- agreementForCommitment[commitmentId] = agreementId (src/resource/StorageAgreementRegistry420.sol#232)\n\tStorageAgreementRegistry420.agreementForCommitment (src/resource/StorageAgreementRegistry420.sol#64) can be used in cross function reentrancies:\n\t- StorageAgreementRegistry420.activateAgreement(bytes32,bytes32,bytes32) (src/resource/StorageAgreementRegistry420.sol#193-237)\n\t- StorageAgreementRegistry420.agreementForCommitment (src/resource/StorageAgreementRegistry420.sol#64)\n",
+2026-12-07T03:10:07.0346010Z       "elements": []
+2026-12-07T03:10:07.0346207Z     },
+2026-12-07T03:10:07.0346378Z     {
+2026-12-07T03:10:07.0346564Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0346798Z       "impact": "Medium",
+2026-12-07T03:10:07.0346997Z       "confidence": "Medium",
+2026-12-07T03:10:07.0353368Z       "description": "Reentrancy in ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370):\n\tExternal calls:\n\t- vault.releaseObligation(keccak256(bytes)(abi.encode(obligationId,EXIT_RELEASE)),obligationId) (src/resource/ResourceProviderCollateral420.sol#353)\n\t- vault.claim(keccak256(bytes)(abi.encode(obligationId,EXIT_CLAIM)),obligationId) (src/resource/ResourceProviderCollateral420.sol#354)\n\tState variables written after the call(s):\n\t- entered = false (src/resource/ResourceProviderCollateral420.sol#369)\n\tResourceProviderCollateral420.entered (src/resource/ResourceProviderCollateral420.sol#79) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.authorizePenalty(bytes32,bytes32,address) (src/resource/ResourceProviderCollateral420.sol#242-254)\n\t- ResourceProviderCollateral420.configureReservationController(address,bool) (src/resource/ResourceProviderCollateral420.sol#173-180)\n\t- ResourceProviderCollateral420.dismissPenalty(bytes32) (src/resource/ResourceProviderCollateral420.sol#230-238)\n\t- ResourceProviderCollateral420.eligible(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#386-396)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.holdPenalty(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#215-227)\n\t- ResourceProviderCollateral420.releaseExposure(bytes32) (src/resource/ResourceProviderCollateral420.sol#203-211)\n\t- ResourceProviderCollateral420.requestExit(bytes32) (src/resource/ResourceProviderCollateral420.sol#372-384)\n\t- ResourceProviderCollateral420.reserveExposure(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#186-201)\n\t- ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370)\n",
+2026-12-07T03:10:07.0358193Z       "elements": []
+2026-12-07T03:10:07.0358378Z     },
+2026-12-07T03:10:07.0358536Z     {
+2026-12-07T03:10:07.0358701Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0358915Z       "impact": "Medium",
+2026-12-07T03:10:07.0359118Z       "confidence": "Medium",
+2026-12-07T03:10:07.0364393Z       "description": "Reentrancy in ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293):\n\tExternal calls:\n\t- _slashTranche(id,index,key,oldId,oldAmount,take,p.owner) (src/resource/ResourceProviderCollateral420.sol#274)\n\t\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\t- _payPenalty(key,amount) (src/resource/ResourceProviderCollateral420.sol#289)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(obligation,RESERVE)),obligation,address(0),penaltyRecipient[key],amount,SLASH_DISTRIBUTION_TYPE,key) (src/resource/ResourceProviderCollateral420.sol#314)\n\t\t- vault.releaseObligation(keccak256(bytes)(abi.encode(obligation,RELEASE)),obligation) (src/resource/ResourceProviderCollateral420.sol#315)\n\t\t- vault.claim(keccak256(bytes)(abi.encode(obligation,CLAIM)),obligation) (src/resource/ResourceProviderCollateral420.sol#316)\n\tState variables written after the call(s):\n\t- entered = false (src/resource/ResourceProviderCollateral420.sol#292)\n\tResourceProviderCollateral420.entered (src/resource/ResourceProviderCollateral420.sol#79) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.authorizePenalty(bytes32,bytes32,address) (src/resource/ResourceProviderCollateral420.sol#242-254)\n\t- ResourceProviderCollateral420.configureReservationController(address,bool) (src/resource/ResourceProviderCollateral420.sol#173-180)\n\t- ResourceProviderCollateral420.dismissPenalty(bytes32) (src/resource/ResourceProviderCollateral420.sol#230-238)\n\t- ResourceProviderCollateral420.eligible(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#386-396)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.holdPenalty(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#215-227)\n\t- ResourceProviderCollateral420.releaseExposure(bytes32) (src/resource/ResourceProviderCollateral420.sol#203-211)\n\t- ResourceProviderCollateral420.requestExit(bytes32) (src/resource/ResourceProviderCollateral420.sol#372-384)\n\t- ResourceProviderCollateral420.reserveExposure(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#186-201)\n\t- ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370)\n",
+2026-12-07T03:10:07.0369423Z       "elements": []
+2026-12-07T03:10:07.0369539Z     },
+2026-12-07T03:10:07.0369644Z     {
+2026-12-07T03:10:07.0369753Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0369898Z       "impact": "Medium",
+2026-12-07T03:10:07.0370026Z       "confidence": "Medium",
+2026-12-07T03:10:07.0381051Z       "description": "Reentrancy in ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293):\n\tExternal calls:\n\t- _slashTranche(id,index,key,oldId,oldAmount,take,p.owner) (src/resource/ResourceProviderCollateral420.sol#274)\n\t\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\tState variables written after the call(s):\n\t- penaltyExecuted[key] += amount (src/resource/ResourceProviderCollateral420.sol#286)\n\tResourceProviderCollateral420.penaltyExecuted (src/resource/ResourceProviderCollateral420.sol#46) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420._payPenalty(bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#310-324)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.penaltyExecuted (src/resource/ResourceProviderCollateral420.sol#46)\n\t- h.resolved = true (src/resource/ResourceProviderCollateral420.sol#287)\n\tResourceProviderCollateral420.penaltyHolds (src/resource/ResourceProviderCollateral420.sol#59) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.authorizePenalty(bytes32,bytes32,address) (src/resource/ResourceProviderCollateral420.sol#242-254)\n\t- ResourceProviderCollateral420.dismissPenalty(bytes32) (src/resource/ResourceProviderCollateral420.sol#230-238)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.holdPenalty(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#215-227)\n\t- ResourceProviderCollateral420.penaltyHolds (src/resource/ResourceProviderCollateral420.sol#59)\n\t- p.slashable -= amount (src/resource/ResourceProviderCollateral420.sol#281)\n\tResourceProviderCollateral420.positions (src/resource/ResourceProviderCollateral420.sol#32) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.authorizePenalty(bytes32,bytes32,address) (src/resource/ResourceProviderCollateral420.sol#242-254)\n\t- ResourceProviderCollateral420.canWithdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#326-332)\n\t- ResourceProviderCollateral420.eligible(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#386-396)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.getPosition(bytes32) (src/resource/ResourceProviderCollateral420.sol#102)\n\t- ResourceProviderCollateral420.holdPenalty(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#215-227)\n\t- ResourceProviderCollateral420.reconciledTranche(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#159-165)\n\t- ResourceProviderCollateral420.requestExit(bytes32) (src/resource/ResourceProviderCollateral420.sol#372-384)\n\t- ResourceProviderCollateral420.reserveExposure(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#186-201)\n\t- ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370)\n\t- p.state = State.WITHDRAWN (src/resource/ResourceProviderCollateral420.sol#288)\n\tResourceProviderCollateral420.positions (src/resource/ResourceProviderCollateral420.sol#32) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.authorizePenalty(bytes32,bytes32,address) (src/resource/ResourceProviderCollateral420.sol#242-254)\n\t- ResourceProviderCollateral420.canWithdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#326-332)\n\t- ResourceProviderCollateral420.eligible(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#386-396)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.getPosition(bytes32) (src/resource/ResourceProviderCollateral420.sol#102)\n\t- ResourceProviderCollateral420.holdPenalty(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#215-227)\n\t- ResourceProviderCollateral420.reconciledTranche(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#159-165)\n\t- ResourceProviderCollateral420.requestExit(bytes32) (src/resource/ResourceProviderCollateral420.sol#372-384)\n\t- ResourceProviderCollateral420.reserveExposure(bytes32,bytes32,uint256) (src/resource/ResourceProviderCollateral420.sol#186-201)\n\t- ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370)\n\t- slashCursor[id] = cursor (src/resource/ResourceProviderCollateral420.sol#279)\n\tResourceProviderCollateral420.slashCursor (src/resource/ResourceProviderCollateral420.sol#45) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.slashCursor (src/resource/ResourceProviderCollateral420.sol#45)\n\t- withdrawalCursor[id] = cursor (src/resource/ResourceProviderCollateral420.sol#280)\n\tResourceProviderCollateral420.withdrawalCursor (src/resource/ResourceProviderCollateral420.sol#40) can be used in cross function reentrancies:\n\t- ResourceProviderCollateral420.canWithdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#326-332)\n\t- ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293)\n\t- ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370)\n\t- ResourceProviderCollateral420.withdrawalCursor (src/resource/ResourceProviderCollateral420.sol#40)\n",
+2026-12-07T03:10:07.0392358Z       "elements": []
+2026-12-07T03:10:07.0392475Z     },
+2026-12-07T03:10:07.0392574Z     {
+2026-12-07T03:10:07.0392680Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0392830Z       "impact": "Medium",
+2026-12-07T03:10:07.0392960Z       "confidence": "Medium",
+2026-12-07T03:10:07.0395204Z       "description": "Reentrancy in StorageCommitmentRegistry420.registerCommitment(bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,bytes32) (src/resource/StorageCommitmentRegistry420.sol#42-55):\n\tExternal calls:\n\t- collateralReservation[commitmentId] = providers.collateral().reserveExposure(node.providerId,commitmentId,0) (src/resource/StorageCommitmentRegistry420.sol#51)\n\tState variables written after the call(s):\n\t- _commitments[commitmentId] = Commitment(node.providerId,nodeId,proofSchemeId,contentRoot,replicaRoot,metadataHash,sizeBytes,startTime,endTime,true) (src/resource/StorageCommitmentRegistry420.sol#53)\n\tStorageCommitmentRegistry420._commitments (src/resource/StorageCommitmentRegistry420.sol#30) can be used in cross function reentrancies:\n\t- StorageCommitmentRegistry420._get(bytes32) (src/resource/StorageCommitmentRegistry420.sol#68)\n\t- StorageCommitmentRegistry420.isLive(bytes32) (src/resource/StorageCommitmentRegistry420.sol#64-67)\n\t- StorageCommitmentRegistry420.registerCommitment(bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,bytes32) (src/resource/StorageCommitmentRegistry420.sol#42-55)\n",
+2026-12-07T03:10:07.0397443Z       "elements": []
+2026-12-07T03:10:07.0397555Z     },
+2026-12-07T03:10:07.0397657Z     {
+2026-12-07T03:10:07.0397874Z       "check": "reentrancy-no-eth",
+2026-12-07T03:10:07.0398066Z       "impact": "Medium",
+2026-12-07T03:10:07.0398192Z       "confidence": "Medium",
+2026-12-07T03:10:07.0400166Z       "description": "Reentrancy in ResourceSessionRegistry420.openCanonicalSession(bytes32,uint128,uint64,uint256) (src/resource/ResourceSessionRegistry420.sol#136-176):\n\tExternal calls:\n\t- collateralReservation[sessionId] = offers.providers().collateral().reserveExposure(offers.nodes().getNode(o.nodeId).providerId,sessionId,maxSpend420) (src/resource/ResourceSessionRegistry420.sol#159-161)\n\tState variables written after the call(s):\n\t- _sessions[sessionId] = Session(offerId,msg.sender,maxUnits,maxSpend420,uint64(block.timestamp),expiresAt,State.OPEN,true) (src/resource/ResourceSessionRegistry420.sol#162-163)\n\tResourceSessionRegistry420._sessions (src/resource/ResourceSessionRegistry420.sol#64) can be used in cross function reentrancies:\n\t- ResourceSessionRegistry420._get(bytes32) (src/resource/ResourceSessionRegistry420.sol#377-382)\n\t- ResourceSessionRegistry420.isOpen(bytes32) (src/resource/ResourceSessionRegistry420.sol#367-375)\n\t- ResourceSessionRegistry420.openCanonicalSession(bytes32,uint128,uint64,uint256) (src/resource/ResourceSessionRegistry420.sol#136-176)\n",
+2026-12-07T03:10:07.0402293Z       "elements": []
+2026-12-07T03:10:07.0402405Z     },
+2026-12-07T03:10:07.0402501Z     {
+2026-12-07T03:10:07.0402613Z       "check": "uninitialized-local",
+2026-12-07T03:10:07.0402762Z       "impact": "Medium",
+2026-12-07T03:10:07.0402916Z       "confidence": "Medium",
+2026-12-07T03:10:07.0403322Z       "description": "StorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32).amount (src/resource/StorageSettlementRegistry420.sol#178) is a local variable never initialized\n",
+2026-12-07T03:10:07.0403727Z       "elements": []
+2026-12-07T03:10:07.0403843Z     },
+2026-12-07T03:10:07.0403946Z     {
+2026-12-07T03:10:07.0404054Z       "check": "uninitialized-local",
+2026-12-07T03:10:07.0404200Z       "impact": "Medium",
+2026-12-07T03:10:07.0404325Z       "confidence": "Medium",
+2026-12-07T03:10:07.0404720Z       "description": "StorageObjectManifestRegistry420.isRetrievable(bytes32).live (src/resource/StorageObjectManifestRegistry420.sol#270) is a local variable never initialized\n",
+2026-12-07T03:10:07.0405114Z       "elements": []
+2026-12-07T03:10:07.0405226Z     },
+2026-12-07T03:10:07.0405323Z     {
+2026-12-07T03:10:07.0415108Z       "check": "uninitialized-local",
+2026-12-07T03:10:07.0415291Z       "impact": "Medium",
+2026-12-07T03:10:07.0415429Z       "confidence": "Medium",
+2026-12-07T03:10:07.0415816Z       "description": "StorageProofRegistry420.submitProof(bytes32,bytes32,uint64,bytes).verified (src/resource/StorageProofRegistry420.sol#189) is a local variable never initialized\n",
+2026-12-07T03:10:07.0416213Z       "elements": []
+2026-12-07T03:10:07.0416329Z     },
+2026-12-07T03:10:07.0416430Z     {
+2026-12-07T03:10:07.0416542Z       "check": "uninitialized-local",
+2026-12-07T03:10:07.0416693Z       "impact": "Medium",
+2026-12-07T03:10:07.0416819Z       "confidence": "Medium",
+2026-12-07T03:10:07.0417204Z       "description": "ResourceProviderCollateral420.executePenalty(bytes32,uint64).amount (src/resource/ResourceProviderCollateral420.sol#267) is a local variable never initialized\n",
+2026-12-07T03:10:07.0417592Z       "elements": []
+2026-12-07T03:10:07.0417812Z     },
+2026-12-07T03:10:07.0417921Z     {
+2026-12-07T03:10:07.0418029Z       "check": "uninitialized-local",
+2026-12-07T03:10:07.0418282Z       "impact": "Medium",
+2026-12-07T03:10:07.0418408Z       "confidence": "Medium",
+2026-12-07T03:10:07.0418796Z       "description": "StorageProofRegistry420.submitProof(bytes32,bytes32,uint64,bytes).agreementId (src/resource/StorageProofRegistry420.sol#175) is a local variable never initialized\n",
+2026-12-07T03:10:07.0419189Z       "elements": []
+2026-12-07T03:10:07.0419300Z     },
+2026-12-07T03:10:07.0419397Z     {
+2026-12-07T03:10:07.0419512Z       "check": "unused-return",
+2026-12-07T03:10:07.0419651Z       "impact": "Medium",
+2026-12-07T03:10:07.0419778Z       "confidence": "Medium",
+2026-12-07T03:10:07.0420371Z       "description": "StorageProofRegistry420.submitPrivateWindowProof(bytes32,uint32,bytes) (src/resource/StorageProofRegistry420.sol#74-112) ignores return value by (challenge,None,None) = challengeScheduler.resolvedChallenge(agreementId,index) (src/resource/StorageProofRegistry420.sol#93)\n",
+2026-12-07T03:10:07.0420969Z       "elements": []
+2026-12-07T03:10:07.0421083Z     },
+2026-12-07T03:10:07.0421183Z     {
+2026-12-07T03:10:07.0421291Z       "check": "unused-return",
+2026-12-07T03:10:07.0421431Z       "impact": "Medium",
+2026-12-07T03:10:07.0421557Z       "confidence": "Medium",
+2026-12-07T03:10:07.0422158Z       "description": "StorageProofRegistry420._productionChallenge(bytes32,bytes32,uint64) (src/resource/StorageProofRegistry420.sol#134-148) ignores return value by (expected,None) = controller.windowTiming(a.settlementForAgreement(agreementId),uint32(index)) (src/resource/StorageProofRegistry420.sol#146)\n",
+2026-12-07T03:10:07.0422842Z       "elements": []
+2026-12-07T03:10:07.0422954Z     },
+2026-12-07T03:10:07.0423053Z     {
+2026-12-07T03:10:07.0423249Z       "check": "calls-loop",
+2026-12-07T03:10:07.0423392Z       "impact": "Low",
+2026-12-07T03:10:07.0423515Z       "confidence": "Medium",
+2026-12-07T03:10:07.0424574Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0425613Z       "elements": []
+2026-12-07T03:10:07.0425726Z     },
+2026-12-07T03:10:07.0425848Z     {
+2026-12-07T03:10:07.0425956Z       "check": "calls-loop",
+2026-12-07T03:10:07.0426087Z       "impact": "Low",
+2026-12-07T03:10:07.0426210Z       "confidence": "Medium",
+2026-12-07T03:10:07.0427074Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0428132Z       "elements": []
+2026-12-07T03:10:07.0428291Z     },
+2026-12-07T03:10:07.0428385Z     {
+2026-12-07T03:10:07.0428499Z       "check": "calls-loop",
+2026-12-07T03:10:07.0428629Z       "impact": "Low",
+2026-12-07T03:10:07.0428751Z       "confidence": "Medium",
+2026-12-07T03:10:07.0429685Z       "description": "ResourceProviderCollateral420._validObligation(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#403-408) has external calls inside a loop: o = accounting.getObligation(obligationId) (src/resource/ResourceProviderCollateral420.sol#404)\n\tCalls stack containing the loop:\n\t\tResourceProviderCollateral420.executePenalty(bytes32,uint64)\n\t\tResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address)\n",
+2026-12-07T03:10:07.0430722Z       "elements": []
+2026-12-07T03:10:07.0430836Z     },
+2026-12-07T03:10:07.0430934Z     {
+2026-12-07T03:10:07.0431039Z       "check": "calls-loop",
+2026-12-07T03:10:07.0431172Z       "impact": "Low",
+2026-12-07T03:10:07.0431296Z       "confidence": "Medium",
+2026-12-07T03:10:07.0431929Z       "description": "StorageObjectManifestRegistry420.isRetrievable(bytes32) (src/resource/StorageObjectManifestRegistry420.sol#267-281) has external calls inside a loop: agreements.isEffective(placement.agreementId) && commitments.isLive(placement.commitmentId) (src/resource/StorageObjectManifestRegistry420.sol#275)\n",
+2026-12-07T03:10:07.0432571Z       "elements": []
+2026-12-07T03:10:07.0432683Z     },
+2026-12-07T03:10:07.0432779Z     {
+2026-12-07T03:10:07.0432882Z       "check": "calls-loop",
+2026-12-07T03:10:07.0433019Z       "impact": "Low",
+2026-12-07T03:10:07.0433142Z       "confidence": "Medium",
+2026-12-07T03:10:07.0434388Z       "description": "ResourceProviderCollateral420._validObligation(bytes32,bytes32,address,uint256) (src/resource/ResourceProviderCollateral420.sol#403-408) has external calls inside a loop: o.exists && o.state == 1 && o.vaultId == vaultId && o.asset == address(0) && o.beneficiary == owner && o.amount == amount && o.obligationType == COLLATERAL_TYPE && o.sourceRef == id && vault.payerSafetyController(obligationId) == address(this) (src/resource/ResourceProviderCollateral420.sol#405-407)\n\tCalls stack containing the loop:\n\t\tResourceProviderCollateral420.executePenalty(bytes32,uint64)\n\t\tResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address)\n",
+2026-12-07T03:10:07.0435711Z       "elements": []
+2026-12-07T03:10:07.0435823Z     },
+2026-12-07T03:10:07.0435924Z     {
+2026-12-07T03:10:07.0436029Z       "check": "calls-loop",
+2026-12-07T03:10:07.0436165Z       "impact": "Low",
+2026-12-07T03:10:07.0436288Z       "confidence": "Medium",
+2026-12-07T03:10:07.0437146Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: beforeA = vault.accounting().getAccounting(vault.vaultId(),address(0)) (src/resource/StorageSettlementRegistry420.sol#347)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0438155Z       "elements": []
+2026-12-07T03:10:07.0438270Z     },
+2026-12-07T03:10:07.0438369Z     {
+2026-12-07T03:10:07.0438476Z       "check": "calls-loop",
+2026-12-07T03:10:07.0438606Z       "impact": "Low",
+2026-12-07T03:10:07.0438731Z       "confidence": "Medium",
+2026-12-07T03:10:07.0440951Z       "description": "StorageSettlementRegistry420._canonicalVault(address) (src/resource/StorageSettlementRegistry420.sol#310-327) has external calls inside a loop: record.vaultAddress != candidate || record.vaultType != VaultIds420.VAULT_ESCROW || record.creatorAccount != agreements.providers().governanceTimelock() || vault.vaultId() != id || address(vault.registry()) != address(registry) || address(vault.accounting()) != address(anchor.accounting()) || address(vault.authorization()) != address(registry.authorization()) || address(anchor.accounting().registry()) != address(registry) || record.assetPolicyId != approvedAssetPolicy || record.releasePolicyId != approvedReleasePolicy || ! registry.policies().isActiveOfType(approvedAssetPolicy,VaultIds420.POLICY_ASSET) || ! registry.policies().isActiveOfType(approvedReleasePolicy,VaultIds420.POLICY_RELEASE) (src/resource/StorageSettlementRegistry420.sol#318-326)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n\t\tStorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement)\n",
+2026-12-07T03:10:07.0443242Z       "elements": []
+2026-12-07T03:10:07.0443356Z     },
+2026-12-07T03:10:07.0443457Z     {
+2026-12-07T03:10:07.0443646Z       "check": "calls-loop",
+2026-12-07T03:10:07.0443779Z       "impact": "Low",
+2026-12-07T03:10:07.0443901Z       "confidence": "Medium",
+2026-12-07T03:10:07.0445074Z       "description": "StorageSettlementRegistry420._canonicalVault(address) (src/resource/StorageSettlementRegistry420.sol#310-327) has external calls inside a loop: anchor = ResourceProviderCollateral420(address(agreements.providers().collateral())) (src/resource/StorageSettlementRegistry420.sol#312)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n\t\tStorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement)\n",
+2026-12-07T03:10:07.0446240Z       "elements": []
+2026-12-07T03:10:07.0446352Z     },
+2026-12-07T03:10:07.0446451Z     {
+2026-12-07T03:10:07.0446556Z       "check": "calls-loop",
+2026-12-07T03:10:07.0446691Z       "impact": "Low",
+2026-12-07T03:10:07.0446814Z       "confidence": "Medium",
+2026-12-07T03:10:07.0447972Z       "description": "StorageSettlementRegistry420._verify(AssetVault420,bytes32,StorageSettlementRegistry420.Settlement,uint32,bytes32,address,uint8) (src/resource/StorageSettlementRegistry420.sol#335-341) has external calls inside a loop: o = vault.accounting().getObligation(key) (src/resource/StorageSettlementRegistry420.sol#336)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0448911Z       "elements": []
+2026-12-07T03:10:07.0449022Z     },
+2026-12-07T03:10:07.0449119Z     {
+2026-12-07T03:10:07.0449230Z       "check": "calls-loop",
+2026-12-07T03:10:07.0449361Z       "impact": "Low",
+2026-12-07T03:10:07.0449484Z       "confidence": "Medium",
+2026-12-07T03:10:07.0450353Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0451238Z       "elements": []
+2026-12-07T03:10:07.0451350Z     },
+2026-12-07T03:10:07.0451449Z     {
+2026-12-07T03:10:07.0451563Z       "check": "calls-loop",
+2026-12-07T03:10:07.0451693Z       "impact": "Low",
+2026-12-07T03:10:07.0451817Z       "confidence": "Medium",
+2026-12-07T03:10:07.0453087Z       "description": "StorageSettlementRegistry420._verify(AssetVault420,bytes32,StorageSettlementRegistry420.Settlement,uint32,bytes32,address,uint8) (src/resource/StorageSettlementRegistry420.sol#335-341) has external calls inside a loop: ! o.exists || o.vaultId != vault.vaultId() || o.asset != address(0) || o.beneficiary != beneficiary || o.amount != windowAmount(id,i) || o.obligationType != OBLIGATION_STORAGE_PROOF_WINDOW || o.sourceRef != _source(id,s.agreementId,i) || o.state != state || vault.payerSafetyController(key) != address(this) (src/resource/StorageSettlementRegistry420.sol#337-340)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0454358Z       "elements": []
+2026-12-07T03:10:07.0454472Z     },
+2026-12-07T03:10:07.0454568Z     {
+2026-12-07T03:10:07.0454677Z       "check": "calls-loop",
+2026-12-07T03:10:07.0454809Z       "impact": "Low",
+2026-12-07T03:10:07.0454931Z       "confidence": "Medium",
+2026-12-07T03:10:07.0455857Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0456709Z       "elements": []
+2026-12-07T03:10:07.0456822Z     },
+2026-12-07T03:10:07.0456918Z     {
+2026-12-07T03:10:07.0457028Z       "check": "calls-loop",
+2026-12-07T03:10:07.0457157Z       "impact": "Low",
+2026-12-07T03:10:07.0457283Z       "confidence": "Medium",
+2026-12-07T03:10:07.0458336Z       "description": "StorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#169-219) has external calls inside a loop: vault.createObligation(canonicalOperationId(settlementId,i_scope_1,keccak256(bytes)(RESERVE)),obligationId,snapshot.asset,snapshot.beneficiary,amount420,OBLIGATION_STORAGE_PROOF_WINDOW,_source(settlementId,snapshot.agreementId,i_scope_1)) (src/resource/StorageSettlementRegistry420.sol#203-211)\n",
+2026-12-07T03:10:07.0459247Z       "elements": []
+2026-12-07T03:10:07.0459361Z     },
+2026-12-07T03:10:07.0459464Z     {
+2026-12-07T03:10:07.0459575Z       "check": "calls-loop",
+2026-12-07T03:10:07.0459704Z       "impact": "Low",
+2026-12-07T03:10:07.0459852Z       "confidence": "Medium",
+2026-12-07T03:10:07.0460934Z       "description": "StorageSettlementRegistry420._canonicalVault(address) (src/resource/StorageSettlementRegistry420.sol#310-327) has external calls inside a loop: registry = anchor.registry() (src/resource/StorageSettlementRegistry420.sol#313)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n\t\tStorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement)\n",
+2026-12-07T03:10:07.0462128Z       "elements": []
+2026-12-07T03:10:07.0462242Z     },
+2026-12-07T03:10:07.0462341Z     {
+2026-12-07T03:10:07.0462447Z       "check": "calls-loop",
+2026-12-07T03:10:07.0462580Z       "impact": "Low",
+2026-12-07T03:10:07.0462701Z       "confidence": "Medium",
+2026-12-07T03:10:07.0463650Z       "description": "ResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address) (src/resource/ResourceProviderCollateral420.sol#295-308) has external calls inside a loop: vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\tCalls stack containing the loop:\n\t\tResourceProviderCollateral420.executePenalty(bytes32,uint64)\n",
+2026-12-07T03:10:07.0464592Z       "elements": []
+2026-12-07T03:10:07.0464707Z     },
+2026-12-07T03:10:07.0464806Z     {
+2026-12-07T03:10:07.0464920Z       "check": "calls-loop",
+2026-12-07T03:10:07.0465051Z       "impact": "Low",
+2026-12-07T03:10:07.0465174Z       "confidence": "Medium",
+2026-12-07T03:10:07.0466246Z       "description": "StorageSettlementRegistry420._verify(AssetVault420,bytes32,StorageSettlementRegistry420.Settlement,uint32,bytes32,address,uint8) (src/resource/StorageSettlementRegistry420.sol#335-341) has external calls inside a loop: o = vault.accounting().getObligation(key) (src/resource/StorageSettlementRegistry420.sol#336)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n",
+2026-12-07T03:10:07.0467322Z       "elements": []
+2026-12-07T03:10:07.0467436Z     },
+2026-12-07T03:10:07.0467535Z     {
+2026-12-07T03:10:07.0467645Z       "check": "calls-loop",
+2026-12-07T03:10:07.0467889Z       "impact": "Low",
+2026-12-07T03:10:07.0468013Z       "confidence": "Medium",
+2026-12-07T03:10:07.0469591Z       "description": "StorageSettlementRegistry420._verify(AssetVault420,bytes32,StorageSettlementRegistry420.Settlement,uint32,bytes32,address,uint8) (src/resource/StorageSettlementRegistry420.sol#335-341) has external calls inside a loop: ! o.exists || o.vaultId != vault.vaultId() || o.asset != address(0) || o.beneficiary != beneficiary || o.amount != windowAmount(id,i) || o.obligationType != OBLIGATION_STORAGE_PROOF_WINDOW || o.sourceRef != _source(id,s.agreementId,i) || o.state != state || vault.payerSafetyController(key) != address(this) (src/resource/StorageSettlementRegistry420.sol#337-340)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n",
+2026-12-07T03:10:07.0471073Z       "elements": []
+2026-12-07T03:10:07.0471185Z     },
+2026-12-07T03:10:07.0471287Z     {
+2026-12-07T03:10:07.0471393Z       "check": "calls-loop",
+2026-12-07T03:10:07.0471524Z       "impact": "Low",
+2026-12-07T03:10:07.0471646Z       "confidence": "Medium",
+2026-12-07T03:10:07.0472727Z       "description": "StorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement) (src/resource/StorageSettlementRegistry420.sol#328-331) has external calls inside a loop: s.vault.codehash != vaultCodeHash[id] || agreements.settlementForAgreement(s.agreementId) != id (src/resource/StorageSettlementRegistry420.sol#330)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n",
+2026-12-07T03:10:07.0473884Z       "elements": []
+2026-12-07T03:10:07.0473999Z     },
+2026-12-07T03:10:07.0474103Z     {
+2026-12-07T03:10:07.0474209Z       "check": "calls-loop",
+2026-12-07T03:10:07.0474338Z       "impact": "Low",
+2026-12-07T03:10:07.0474460Z       "confidence": "Medium",
+2026-12-07T03:10:07.0475315Z       "description": "StorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool) (src/resource/StorageSettlementRegistry420.sol#342-367) has external calls inside a loop: afterA = vault.accounting().getAccounting(vault.vaultId(),address(0)) (src/resource/StorageSettlementRegistry420.sol#363)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n",
+2026-12-07T03:10:07.0476169Z       "elements": []
+2026-12-07T03:10:07.0476284Z     },
+2026-12-07T03:10:07.0476381Z     {
+2026-12-07T03:10:07.0476492Z       "check": "calls-loop",
+2026-12-07T03:10:07.0476627Z       "impact": "Low",
+2026-12-07T03:10:07.0476751Z       "confidence": "Medium",
+2026-12-07T03:10:07.0477623Z       "description": "ResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address) (src/resource/ResourceProviderCollateral420.sol#295-308) has external calls inside a loop: vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\tCalls stack containing the loop:\n\t\tResourceProviderCollateral420.executePenalty(bytes32,uint64)\n",
+2026-12-07T03:10:07.0478610Z       "elements": []
+2026-12-07T03:10:07.0478726Z     },
+2026-12-07T03:10:07.0478828Z     {
+2026-12-07T03:10:07.0478939Z       "check": "calls-loop",
+2026-12-07T03:10:07.0479070Z       "impact": "Low",
+2026-12-07T03:10:07.0479200Z       "confidence": "Medium",
+2026-12-07T03:10:07.0480269Z       "description": "StorageSettlementRegistry420._canonicalVault(address) (src/resource/StorageSettlementRegistry420.sol#310-327) has external calls inside a loop: record = registry.getVault(id) (src/resource/StorageSettlementRegistry420.sol#316)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n\t\tStorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement)\n",
+2026-12-07T03:10:07.0481355Z       "elements": []
+2026-12-07T03:10:07.0481473Z     },
+2026-12-07T03:10:07.0481570Z     {
+2026-12-07T03:10:07.0481677Z       "check": "calls-loop",
+2026-12-07T03:10:07.0481812Z       "impact": "Low",
+2026-12-07T03:10:07.0482111Z       "confidence": "Medium",
+2026-12-07T03:10:07.0483200Z       "description": "StorageSettlementRegistry420._canonicalVault(address) (src/resource/StorageSettlementRegistry420.sol#310-327) has external calls inside a loop: id = registry.vaultIdForAddress(candidate) (src/resource/StorageSettlementRegistry420.sol#314)\n\tCalls stack containing the loop:\n\t\tStorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32)\n\t\tStorageSettlementRegistry420._discharge(bytes32,StorageSettlementRegistry420.Settlement,uint32,bool)\n\t\tStorageSettlementRegistry420._checkedVault(bytes32,StorageSettlementRegistry420.Settlement)\n",
+2026-12-07T03:10:07.0484295Z       "elements": []
+2026-12-07T03:10:07.0484410Z     },
+2026-12-07T03:10:07.0484508Z     {
+2026-12-07T03:10:07.0484621Z       "check": "reentrancy-benign",
+2026-12-07T03:10:07.0484768Z       "impact": "Low",
+2026-12-07T03:10:07.0484892Z       "confidence": "Medium",
+2026-12-07T03:10:07.0486089Z       "description": "Reentrancy in ResourceSessionRegistry420.openCanonicalSession(bytes32,uint128,uint64,uint256) (src/resource/ResourceSessionRegistry420.sol#136-176):\n\tExternal calls:\n\t- collateralReservation[sessionId] = offers.providers().collateral().reserveExposure(offers.nodes().getNode(o.nodeId).providerId,sessionId,maxSpend420) (src/resource/ResourceSessionRegistry420.sol#159-161)\n\tState variables written after the call(s):\n\t- _metering[sessionId].unitPrice420 = o.unitPrice420 (src/resource/ResourceSessionRegistry420.sol#164)\n\t- _metering[sessionId].termsHash = o.termsHash (src/resource/ResourceSessionRegistry420.sol#165)\n",
+2026-12-07T03:10:07.0487362Z       "elements": []
+2026-12-07T03:10:07.0487475Z     },
+2026-12-07T03:10:07.0487574Z     {
+2026-12-07T03:10:07.0487682Z       "check": "reentrancy-benign",
+2026-12-07T03:10:07.0487928Z       "impact": "Low",
+2026-12-07T03:10:07.0488050Z       "confidence": "Medium",
+2026-12-07T03:10:07.0489667Z       "description": "Reentrancy in ResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address) (src/resource/ResourceProviderCollateral420.sol#295-308):\n\tExternal calls:\n\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\t- vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\tState variables written after the call(s):\n\t- obligationAmount[replacement] = remaining (src/resource/ResourceProviderCollateral420.sol#306)\n\t- obligationPosition[replacement] = id (src/resource/ResourceProviderCollateral420.sol#305)\n\t- trancheObligation[id][index] = replacement (src/resource/ResourceProviderCollateral420.sol#304)\n",
+2026-12-07T03:10:07.0491268Z       "elements": []
+2026-12-07T03:10:07.0491382Z     },
+2026-12-07T03:10:07.0491477Z     {
+2026-12-07T03:10:07.0491593Z       "check": "reentrancy-benign",
+2026-12-07T03:10:07.0491738Z       "impact": "Low",
+2026-12-07T03:10:07.0491862Z       "confidence": "Medium",
+2026-12-07T03:10:07.0492770Z       "description": "Reentrancy in ResourceProviderCollateral420._slashTranche(bytes32,uint64,bytes32,bytes32,uint256,uint256,address) (src/resource/ResourceProviderCollateral420.sol#295-308):\n\tExternal calls:\n\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\tState variables written after the call(s):\n\t- obligationAmount[oldId] = 0 (src/resource/ResourceProviderCollateral420.sol#298)\n",
+2026-12-07T03:10:07.0493680Z       "elements": []
+2026-12-07T03:10:07.0493794Z     },
+2026-12-07T03:10:07.0493895Z     {
+2026-12-07T03:10:07.0494008Z       "check": "reentrancy-benign",
+2026-12-07T03:10:07.0494154Z       "impact": "Low",
+2026-12-07T03:10:07.0494277Z       "confidence": "Medium",
+2026-12-07T03:10:07.0495501Z       "description": "Reentrancy in StorageCommitmentRegistry420.registerCommitment(bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,bytes32) (src/resource/StorageCommitmentRegistry420.sol#42-55):\n\tExternal calls:\n\t- collateralReservation[commitmentId] = providers.collateral().reserveExposure(node.providerId,commitmentId,0) (src/resource/StorageCommitmentRegistry420.sol#51)\n\tState variables written after the call(s):\n\t- collateralReleaseAfter[commitmentId] = uint256(endTime) + schemes.getScheme(proofSchemeId).maxProofDelay (src/resource/StorageCommitmentRegistry420.sol#52)\n",
+2026-12-07T03:10:07.0496632Z       "elements": []
+2026-12-07T03:10:07.0496748Z     },
+2026-12-07T03:10:07.0496845Z     {
+2026-12-07T03:10:07.0496962Z       "check": "reentrancy-benign",
+2026-12-07T03:10:07.0497102Z       "impact": "Low",
+2026-12-07T03:10:07.0497225Z       "confidence": "Medium",
+2026-12-07T03:10:07.0499197Z       "description": "Reentrancy in ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293):\n\tExternal calls:\n\t- _slashTranche(id,index,key,oldId,oldAmount,take,p.owner) (src/resource/ResourceProviderCollateral420.sol#274)\n\t\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\tState variables written after the call(s):\n\t- outstandingPenaltyHolds[id] -= amount (src/resource/ResourceProviderCollateral420.sol#285)\n\t- slashedAmount[id] += amount (src/resource/ResourceProviderCollateral420.sol#283)\n\t- totalSlashable -= amount (src/resource/ResourceProviderCollateral420.sol#282)\n\t- totalSlashed += amount (src/resource/ResourceProviderCollateral420.sol#284)\n",
+2026-12-07T03:10:07.0501205Z       "elements": []
+2026-12-07T03:10:07.0501325Z     },
+2026-12-07T03:10:07.0501423Z     {
+2026-12-07T03:10:07.0501538Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0501681Z       "impact": "Low",
+2026-12-07T03:10:07.0501804Z       "confidence": "Medium",
+2026-12-07T03:10:07.0502846Z       "description": "Reentrancy in StorageSettlementRegistry420.openSettlement(bytes32,address,address) (src/resource/StorageSettlementRegistry420.sol#124-167):\n\tExternal calls:\n\t- agreements.registerSettlement(agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#165)\n\tEvent emitted after the call(s):\n\t- StorageSettlementOpened(settlementId,agreementId,msg.sender,vault,asset,provider.operatorAccount,totalAmount420,windowCount) (src/resource/StorageSettlementRegistry420.sol#166)\n",
+2026-12-07T03:10:07.0503862Z       "elements": []
+2026-12-07T03:10:07.0503978Z     },
+2026-12-07T03:10:07.0504080Z     {
+2026-12-07T03:10:07.0504188Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0504329Z       "impact": "Low",
+2026-12-07T03:10:07.0504453Z       "confidence": "Medium",
+2026-12-07T03:10:07.0506482Z       "description": "Reentrancy in StorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#274-308):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,i_scope_1,true) (src/resource/StorageSettlementRegistry420.sol#300)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\tEvent emitted after the call(s):\n\t- StorageWindowRefunded(settlementId,i_scope_1,windowAmount(settlementId,i_scope_1)) (src/resource/StorageSettlementRegistry420.sol#301)\n",
+2026-12-07T03:10:07.0508654Z       "elements": []
+2026-12-07T03:10:07.0508770Z     },
+2026-12-07T03:10:07.0508867Z     {
+2026-12-07T03:10:07.0508978Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0509125Z       "impact": "Low",
+2026-12-07T03:10:07.0509254Z       "confidence": "Medium",
+2026-12-07T03:10:07.0510981Z       "description": "Reentrancy in StorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#169-219):\n\tExternal calls:\n\t- vault.depositNative{value: amount}() (src/resource/StorageSettlementRegistry420.sol#197)\n\t- vault.createObligation(canonicalOperationId(settlementId,i_scope_1,keccak256(bytes)(RESERVE)),obligationId,snapshot.asset,snapshot.beneficiary,amount420,OBLIGATION_STORAGE_PROOF_WINDOW,_source(settlementId,snapshot.agreementId,i_scope_1)) (src/resource/StorageSettlementRegistry420.sol#203-211)\n\tExternal calls sending eth:\n\t- vault.depositNative{value: amount}() (src/resource/StorageSettlementRegistry420.sol#197)\n\tEvent emitted after the call(s):\n\t- StorageSettlementFunded(settlementId) (src/resource/StorageSettlementRegistry420.sol#218)\n\t- StorageWindowReserved(settlementId,i_scope_1,obligationId,amount420) (src/resource/StorageSettlementRegistry420.sol#213)\n",
+2026-12-07T03:10:07.0512793Z       "elements": []
+2026-12-07T03:10:07.0512908Z     },
+2026-12-07T03:10:07.0513007Z     {
+2026-12-07T03:10:07.0513121Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0513265Z       "impact": "Low",
+2026-12-07T03:10:07.0513389Z       "confidence": "Medium",
+2026-12-07T03:10:07.0514219Z       "description": "Reentrancy in StorageSettlementRegistry420.abortUnfundedSettlement(bytes32) (src/resource/StorageSettlementRegistry420.sol#261-272):\n\tExternal calls:\n\t- agreements.finalizeSettlement(settlement.agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#269)\n\tEvent emitted after the call(s):\n\t- StorageSettlementCancelled(settlementId,0) (src/resource/StorageSettlementRegistry420.sol#270)\n",
+2026-12-07T03:10:07.0515054Z       "elements": []
+2026-12-07T03:10:07.0515167Z     },
+2026-12-07T03:10:07.0515267Z     {
+2026-12-07T03:10:07.0515384Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0515526Z       "impact": "Low",
+2026-12-07T03:10:07.0515651Z       "confidence": "Medium",
+2026-12-07T03:10:07.0517562Z       "description": "Reentrancy in StorageSettlementRegistry420.refundMissedWindow(bytes32,uint32) (src/resource/StorageSettlementRegistry420.sol#241-259):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,windowIndex,true) (src/resource/StorageSettlementRegistry420.sol#256)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\tEvent emitted after the call(s):\n\t- StorageWindowRefunded(settlementId,windowIndex,amount420) (src/resource/StorageSettlementRegistry420.sol#257)\n",
+2026-12-07T03:10:07.0519696Z       "elements": []
+2026-12-07T03:10:07.0519812Z     },
+2026-12-07T03:10:07.0519916Z     {
+2026-12-07T03:10:07.0520029Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0520174Z       "impact": "Low",
+2026-12-07T03:10:07.0520297Z       "confidence": "Medium",
+2026-12-07T03:10:07.0521278Z       "description": "Reentrancy in StorageAgreementRegistry420._releaseIfDischarged(bytes32,StorageAgreementRegistry420.Agreement) (src/resource/StorageAgreementRegistry420.sol#298-305):\n\tExternal calls:\n\t- providers.collateral().releaseExposure(collateralReservation[agreementId]) (src/resource/StorageAgreementRegistry420.sol#303)\n\tEvent emitted after the call(s):\n\t- AgreementCollateralReleased(agreementId) (src/resource/StorageAgreementRegistry420.sol#304)\n",
+2026-12-07T03:10:07.0522171Z       "elements": []
+2026-12-07T03:10:07.0522286Z     },
+2026-12-07T03:10:07.0522388Z     {
+2026-12-07T03:10:07.0522497Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0522640Z       "impact": "Low",
+2026-12-07T03:10:07.0522766Z       "confidence": "Medium",
+2026-12-07T03:10:07.0523655Z       "description": "Reentrancy in StorageCapacityRegistry420.releaseCapacity(bytes32) (src/resource/StorageCapacityRegistry420.sol#153-164):\n\tExternal calls:\n\t- providers.collateral().releaseExposure(collateralReservation[reservationId]) (src/resource/StorageCapacityRegistry420.sol#162)\n\tEvent emitted after the call(s):\n\t- StorageCapacityReleased(reservationId,reservation.nodeId,reservation.sizeBytes) (src/resource/StorageCapacityRegistry420.sol#163)\n",
+2026-12-07T03:10:07.0524546Z       "elements": []
+2026-12-07T03:10:07.0524660Z     },
+2026-12-07T03:10:07.0524763Z     {
+2026-12-07T03:10:07.0524872Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0525019Z       "impact": "Low",
+2026-12-07T03:10:07.0525145Z       "confidence": "Medium",
+2026-12-07T03:10:07.0526470Z       "description": "Reentrancy in ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370):\n\tExternal calls:\n\t- vault.releaseObligation(keccak256(bytes)(abi.encode(obligationId,EXIT_RELEASE)),obligationId) (src/resource/ResourceProviderCollateral420.sol#353)\n\t- vault.claim(keccak256(bytes)(abi.encode(obligationId,EXIT_CLAIM)),obligationId) (src/resource/ResourceProviderCollateral420.sol#354)\n\tEvent emitted after the call(s):\n\t- CollateralWithdrawn(id,index,amount) (src/resource/ResourceProviderCollateral420.sol#368)\n\t- ExitCompleted(id,p.owner,withdrawnAmount[id]) (src/resource/ResourceProviderCollateral420.sol#366)\n",
+2026-12-07T03:10:07.0527823Z       "elements": []
+2026-12-07T03:10:07.0527951Z     },
+2026-12-07T03:10:07.0528054Z     {
+2026-12-07T03:10:07.0528162Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0528304Z       "impact": "Low",
+2026-12-07T03:10:07.0528427Z       "confidence": "Medium",
+2026-12-07T03:10:07.0529406Z       "description": "Reentrancy in StorageSettlementRegistry420._verifyAndFinalize(bytes32,StorageSettlementRegistry420.Settlement,bool) (src/resource/StorageSettlementRegistry420.sol#410-416):\n\tExternal calls:\n\t- agreements.finalizeSettlement(snapshot.agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#413)\n\tEvent emitted after the call(s):\n\t- StorageSettlementCompleted(settlementId,snapshot.paid420,snapshot.refunded420) (src/resource/StorageSettlementRegistry420.sol#414)\n",
+2026-12-07T03:10:07.0530389Z       "elements": []
+2026-12-07T03:10:07.0530507Z     },
+2026-12-07T03:10:07.0530608Z     {
+2026-12-07T03:10:07.0530720Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0530866Z       "impact": "Low",
+2026-12-07T03:10:07.0530989Z       "confidence": "Medium",
+2026-12-07T03:10:07.0532101Z       "description": "Reentrancy in StorageAgreementRegistry420.activateAgreement(bytes32,bytes32,bytes32) (src/resource/StorageAgreementRegistry420.sol#193-237):\n\tExternal calls:\n\t- collateralReservation[agreementId] = providers.collateral().reserveExposure(node.providerId,agreementId,uint256(agreement.sizeBytes) * uint256(offer.unitPrice420)) (src/resource/StorageAgreementRegistry420.sol#229-231)\n\tEvent emitted after the call(s):\n\t- StorageAgreementActivated(agreementId,commitmentId,offer.nodeId,capacityReservationId) (src/resource/StorageAgreementRegistry420.sol#236)\n",
+2026-12-07T03:10:07.0533292Z       "elements": []
+2026-12-07T03:10:07.0533407Z     },
+2026-12-07T03:10:07.0533511Z     {
+2026-12-07T03:10:07.0533621Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0533766Z       "impact": "Low",
+2026-12-07T03:10:07.0533889Z       "confidence": "Medium",
+2026-12-07T03:10:07.0535902Z       "description": "Reentrancy in StorageSettlementRegistry420.settleWindow(bytes32,uint32,bytes32) (src/resource/StorageSettlementRegistry420.sol#221-239):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,windowIndex,false) (src/resource/StorageSettlementRegistry420.sol#236)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\tEvent emitted after the call(s):\n\t- StorageWindowPaid(settlementId,windowIndex,proofId,amount420) (src/resource/StorageSettlementRegistry420.sol#237)\n",
+2026-12-07T03:10:07.0538019Z       "elements": []
+2026-12-07T03:10:07.0538134Z     },
+2026-12-07T03:10:07.0538232Z     {
+2026-12-07T03:10:07.0538339Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0538479Z       "impact": "Low",
+2026-12-07T03:10:07.0538686Z       "confidence": "Medium",
+2026-12-07T03:10:07.0539679Z       "description": "Reentrancy in StorageCapacityRegistry420.reserveCapacity(bytes32,bytes32,uint128,uint64) (src/resource/StorageCapacityRegistry420.sol#113-151):\n\tExternal calls:\n\t- collateralReservation[reservationId] = providers.collateral().reserveExposure(node.providerId,reservationId,0) (src/resource/StorageCapacityRegistry420.sol#139)\n\tEvent emitted after the call(s):\n\t- StorageCapacityReserved(reservationId,nodeId,agreementId,sizeBytes,releaseAfter) (src/resource/StorageCapacityRegistry420.sol#150)\n",
+2026-12-07T03:10:07.0540671Z       "elements": []
+2026-12-07T03:10:07.0540781Z     },
+2026-12-07T03:10:07.0540883Z     {
+2026-12-07T03:10:07.0540993Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0541136Z       "impact": "Low",
+2026-12-07T03:10:07.0541263Z       "confidence": "Medium",
+2026-12-07T03:10:07.0543424Z       "description": "Reentrancy in StorageSettlementRegistry420.refundAbortedWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#274-308):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,i_scope_1,true) (src/resource/StorageSettlementRegistry420.sol#300)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\t- agreements.finalizeSettlement(snapshot.agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#305)\n\tEvent emitted after the call(s):\n\t- StorageSettlementCancelled(settlementId,snapshot.refunded420) (src/resource/StorageSettlementRegistry420.sol#306)\n",
+2026-12-07T03:10:07.0545677Z       "elements": []
+2026-12-07T03:10:07.0545790Z     },
+2026-12-07T03:10:07.0545890Z     {
+2026-12-07T03:10:07.0546005Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0546146Z       "impact": "Low",
+2026-12-07T03:10:07.0546271Z       "confidence": "Medium",
+2026-12-07T03:10:07.0547413Z       "description": "Reentrancy in ResourceSessionRegistry420.openCanonicalSession(bytes32,uint128,uint64,uint256) (src/resource/ResourceSessionRegistry420.sol#136-176):\n\tExternal calls:\n\t- collateralReservation[sessionId] = offers.providers().collateral().reserveExposure(offers.nodes().getNode(o.nodeId).providerId,sessionId,maxSpend420) (src/resource/ResourceSessionRegistry420.sol#159-161)\n\tEvent emitted after the call(s):\n\t- SessionOpened(sessionId,offerId,msg.sender,maxUnits,maxSpend420,expiresAt) (src/resource/ResourceSessionRegistry420.sol#166)\n",
+2026-12-07T03:10:07.0548582Z       "elements": []
+2026-12-07T03:10:07.0548696Z     },
+2026-12-07T03:10:07.0548794Z     {
+2026-12-07T03:10:07.0548905Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0549049Z       "impact": "Low",
+2026-12-07T03:10:07.0549173Z       "confidence": "Medium",
+2026-12-07T03:10:07.0551791Z       "description": "Reentrancy in StorageSettlementRegistry420.refundMissedWindow(bytes32,uint32) (src/resource/StorageSettlementRegistry420.sol#241-259):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,windowIndex,true) (src/resource/StorageSettlementRegistry420.sol#256)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\t- _verifyAndFinalize(settlementId,snapshot,complete) (src/resource/StorageSettlementRegistry420.sol#258)\n\t\t- agreements.finalizeSettlement(snapshot.agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#413)\n\tEvent emitted after the call(s):\n\t- StorageSettlementCompleted(settlementId,snapshot.paid420,snapshot.refunded420) (src/resource/StorageSettlementRegistry420.sol#414)\n\t\t- _verifyAndFinalize(settlementId,snapshot,complete) (src/resource/StorageSettlementRegistry420.sol#258)\n",
+2026-12-07T03:10:07.0554516Z       "elements": []
+2026-12-07T03:10:07.0554630Z     },
+2026-12-07T03:10:07.0554730Z     {
+2026-12-07T03:10:07.0554836Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0554979Z       "impact": "Low",
+2026-12-07T03:10:07.0555103Z       "confidence": "Medium",
+2026-12-07T03:10:07.0557667Z       "description": "Reentrancy in StorageSettlementRegistry420.settleWindow(bytes32,uint32,bytes32) (src/resource/StorageSettlementRegistry420.sol#221-239):\n\tExternal calls:\n\t- _discharge(settlementId,snapshot,windowIndex,false) (src/resource/StorageSettlementRegistry420.sol#236)\n\t\t- vault.cancelObligation(canonicalOperationId(id,i,keccak256(bytes)(CANCEL)),key) (src/resource/StorageSettlementRegistry420.sol#350)\n\t\t- vault.createObligation(canonicalOperationId(id,i,keccak256(bytes)(REFUND_RESERVE)),key,address(0),recipient,amount,OBLIGATION_STORAGE_PROOF_WINDOW,_source(id,s.agreementId,i)) (src/resource/StorageSettlementRegistry420.sol#354)\n\t\t- vault.releaseObligation(canonicalOperationId(id,i,keccak256(bytes)(RELEASE)),key) (src/resource/StorageSettlementRegistry420.sol#357)\n\t\t- vault.claim(canonicalOperationId(id,i,keccak256(bytes)(CLAIM)),key) (src/resource/StorageSettlementRegistry420.sol#360)\n\t- _verifyAndFinalize(settlementId,snapshot,complete) (src/resource/StorageSettlementRegistry420.sol#238)\n\t\t- agreements.finalizeSettlement(snapshot.agreementId,settlementId) (src/resource/StorageSettlementRegistry420.sol#413)\n\tEvent emitted after the call(s):\n\t- StorageSettlementCompleted(settlementId,snapshot.paid420,snapshot.refunded420) (src/resource/StorageSettlementRegistry420.sol#414)\n\t\t- _verifyAndFinalize(settlementId,snapshot,complete) (src/resource/StorageSettlementRegistry420.sol#238)\n",
+2026-12-07T03:10:07.0560478Z       "elements": []
+2026-12-07T03:10:07.0560596Z     },
+2026-12-07T03:10:07.0560689Z     {
+2026-12-07T03:10:07.0560799Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0560936Z       "impact": "Low",
+2026-12-07T03:10:07.0561141Z       "confidence": "Medium",
+2026-12-07T03:10:07.0562333Z       "description": "Reentrancy in StorageCommitmentRegistry420.registerCommitment(bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,bytes32) (src/resource/StorageCommitmentRegistry420.sol#42-55):\n\tExternal calls:\n\t- collateralReservation[commitmentId] = providers.collateral().reserveExposure(node.providerId,commitmentId,0) (src/resource/StorageCommitmentRegistry420.sol#51)\n\tEvent emitted after the call(s):\n\t- StorageCommitmentRegistered(commitmentId,node.providerId,nodeId,proofSchemeId,contentRoot,replicaRoot,sizeBytes,startTime,endTime) (src/resource/StorageCommitmentRegistry420.sol#54)\n",
+2026-12-07T03:10:07.0563529Z       "elements": []
+2026-12-07T03:10:07.0563637Z     },
+2026-12-07T03:10:07.0563730Z     {
+2026-12-07T03:10:07.0563839Z       "check": "reentrancy-events",
+2026-12-07T03:10:07.0563976Z       "impact": "Low",
+2026-12-07T03:10:07.0564104Z       "confidence": "Medium",
+2026-12-07T03:10:07.0566487Z       "description": "Reentrancy in ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293):\n\tExternal calls:\n\t- _slashTranche(id,index,key,oldId,oldAmount,take,p.owner) (src/resource/ResourceProviderCollateral420.sol#274)\n\t\t- vault.cancelObligation(keccak256(bytes)(abi.encode(RESOURCE_SLASH_CANCEL,key,oldId)),oldId) (src/resource/ResourceProviderCollateral420.sol#297)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(replacement,RESERVE)),replacement,address(0),owner,remaining,COLLATERAL_TYPE,id) (src/resource/ResourceProviderCollateral420.sol#302)\n\t- _payPenalty(key,amount) (src/resource/ResourceProviderCollateral420.sol#289)\n\t\t- vault.createObligation(keccak256(bytes)(abi.encode(obligation,RESERVE)),obligation,address(0),penaltyRecipient[key],amount,SLASH_DISTRIBUTION_TYPE,key) (src/resource/ResourceProviderCollateral420.sol#314)\n\t\t- vault.releaseObligation(keccak256(bytes)(abi.encode(obligation,RELEASE)),obligation) (src/resource/ResourceProviderCollateral420.sol#315)\n\t\t- vault.claim(keccak256(bytes)(abi.encode(obligation,CLAIM)),obligation) (src/resource/ResourceProviderCollateral420.sol#316)\n\tEvent emitted after the call(s):\n\t- PenaltyExecuted(key,id,amount,penaltyExecuted[key]) (src/resource/ResourceProviderCollateral420.sol#291)\n",
+2026-12-07T03:10:07.0569187Z       "elements": []
+2026-12-07T03:10:07.0569302Z     },
+2026-12-07T03:10:07.0569396Z     {
+2026-12-07T03:10:07.0569514Z       "check": "timestamp",
+2026-12-07T03:10:07.0569648Z       "impact": "Low",
+2026-12-07T03:10:07.0569772Z       "confidence": "Medium",
+2026-12-07T03:10:07.0570526Z       "description": "StorageAgreementRegistry420.reservationTerms(bytes32) (src/resource/StorageAgreementRegistry420.sol#309-312) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- (offers.getOffer(a.offerId).nodeId,a.sizeBytes,a.endTime,a.state == State.PROPOSED && block.timestamp < a.startTime && offers.isEffective(a.offerId)) (src/resource/StorageAgreementRegistry420.sol#311)\n",
+2026-12-07T03:10:07.0571277Z       "elements": []
+2026-12-07T03:10:07.0571390Z     },
+2026-12-07T03:10:07.0571490Z     {
+2026-12-07T03:10:07.0571598Z       "check": "timestamp",
+2026-12-07T03:10:07.0571729Z       "impact": "Low",
+2026-12-07T03:10:07.0571854Z       "confidence": "Medium",
+2026-12-07T03:10:07.0572401Z       "description": "ResourceReceiptRegistry420.getReceipt(bytes32) (src/resource/ResourceReceiptRegistry420.sol#114-119) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(r.exists,receipt) (src/resource/ResourceReceiptRegistry420.sol#118)\n",
+2026-12-07T03:10:07.0572953Z       "elements": []
+2026-12-07T03:10:07.0573066Z     },
+2026-12-07T03:10:07.0573162Z     {
+2026-12-07T03:10:07.0573266Z       "check": "timestamp",
+2026-12-07T03:10:07.0573400Z       "impact": "Low",
+2026-12-07T03:10:07.0573522Z       "confidence": "Medium",
+2026-12-07T03:10:07.0574153Z       "description": "ResourceProviderCollateral420.requestExit(bytes32) (src/resource/ResourceProviderCollateral420.sol#372-384) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- maturity > type()(uint64).max (src/resource/ResourceProviderCollateral420.sol#379)\n",
+2026-12-07T03:10:07.0574700Z       "elements": []
+2026-12-07T03:10:07.0574816Z     },
+2026-12-07T03:10:07.0574913Z     {
+2026-12-07T03:10:07.0575013Z       "check": "timestamp",
+2026-12-07T03:10:07.0575143Z       "impact": "Low",
+2026-12-07T03:10:07.0575263Z       "confidence": "Medium",
+2026-12-07T03:10:07.0575858Z       "description": "ResourceSessionRegistry420.finalizeExpiredSession(bytes32) (src/resource/ResourceSessionRegistry420.sol#332-341) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- s.state != State.OPEN || block.timestamp <= s.expiresAt (src/resource/ResourceSessionRegistry420.sol#336)\n",
+2026-12-07T03:10:07.0576450Z       "elements": []
+2026-12-07T03:10:07.0576564Z     },
+2026-12-07T03:10:07.0576665Z     {
+2026-12-07T03:10:07.0576770Z       "check": "timestamp",
+2026-12-07T03:10:07.0576904Z       "impact": "Low",
+2026-12-07T03:10:07.0577027Z       "confidence": "Medium",
+2026-12-07T03:10:07.0577630Z       "description": "ResourceSessionRegistry420.disputeUsage(bytes32,bytes32) (src/resource/ResourceSessionRegistry420.sol#320-330) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- s.state != State.OPEN || block.timestamp > s.expiresAt || usageHash == 0 (src/resource/ResourceSessionRegistry420.sol#327)\n",
+2026-12-07T03:10:07.0578434Z       "elements": []
+2026-12-07T03:10:07.0578547Z     },
+2026-12-07T03:10:07.0578644Z     {
+2026-12-07T03:10:07.0578752Z       "check": "timestamp",
+2026-12-07T03:10:07.0578882Z       "impact": "Low",
+2026-12-07T03:10:07.0579004Z       "confidence": "Medium",
+2026-12-07T03:10:07.0579618Z       "description": "StorageAgreementRegistry420.completeAgreement(bytes32) (src/resource/StorageAgreementRegistry420.sol#248-255) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- agreement.state != State.ACTIVE || block.timestamp <= agreement.endTime (src/resource/StorageAgreementRegistry420.sol#251)\n",
+2026-12-07T03:10:07.0580237Z       "elements": []
+2026-12-07T03:10:07.0580351Z     },
+2026-12-07T03:10:07.0580447Z     {
+2026-12-07T03:10:07.0580552Z       "check": "timestamp",
+2026-12-07T03:10:07.0580686Z       "impact": "Low",
+2026-12-07T03:10:07.0580810Z       "confidence": "Medium",
+2026-12-07T03:10:07.0581774Z       "description": "StorageAgreementRegistry420._releaseIfDischarged(bytes32,StorageAgreementRegistry420.Agreement) (src/resource/StorageAgreementRegistry420.sol#298-305) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- collateralReleased[agreementId] || a.state != State.COMPLETED || block.timestamp <= commitments.collateralReleaseAfter(a.commitmentId) || (settlementForAgreement[agreementId] != bytes32(0) && ! settlementFinalized[agreementId]) (src/resource/StorageAgreementRegistry420.sol#299-301)\n",
+2026-12-07T03:10:07.0582742Z       "elements": []
+2026-12-07T03:10:07.0582856Z     },
+2026-12-07T03:10:07.0582954Z     {
+2026-12-07T03:10:07.0583062Z       "check": "timestamp",
+2026-12-07T03:10:07.0583198Z       "impact": "Low",
+2026-12-07T03:10:07.0583325Z       "confidence": "Medium",
+2026-12-07T03:10:07.0583973Z       "description": "StorageCapacityRegistry420.isReservationActive(bytes32) (src/resource/StorageCapacityRegistry420.sol#181-184) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- reservation.exists && reservation.active && block.timestamp < reservation.releaseAfter (src/resource/StorageCapacityRegistry420.sol#183)\n",
+2026-12-07T03:10:07.0584627Z       "elements": []
+2026-12-07T03:10:07.0584747Z     },
+2026-12-07T03:10:07.0584847Z     {
+2026-12-07T03:10:07.0584950Z       "check": "timestamp",
+2026-12-07T03:10:07.0585080Z       "impact": "Low",
+2026-12-07T03:10:07.0585208Z       "confidence": "Medium",
+2026-12-07T03:10:07.0586064Z       "description": "StorageAgreementRegistry420.activateAgreement(bytes32,bytes32,bytes32) (src/resource/StorageAgreementRegistry420.sol#193-237) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- agreement.state != State.PROPOSED || commitmentId == bytes32(0) || capacityReservationId == bytes32(0) || block.timestamp >= agreement.startTime (src/resource/StorageAgreementRegistry420.sol#197-198)\n",
+2026-12-07T03:10:07.0586832Z       "elements": []
+2026-12-07T03:10:07.0586948Z     },
+2026-12-07T03:10:07.0587050Z     {
+2026-12-07T03:10:07.0587161Z       "check": "timestamp",
+2026-12-07T03:10:07.0587290Z       "impact": "Low",
+2026-12-07T03:10:07.0587413Z       "confidence": "Medium",
+2026-12-07T03:10:07.0588401Z       "description": "ResourceProviderCollateral420.canWithdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#326-332) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- p.state == State.EXITING && withdrawableAt[id] != 0 && block.timestamp >= withdrawableAt[id] && outstandingReservations[id] == 0 && outstandingExposure[id] == 0 && outstandingPenaltyHolds[id] == 0 && p.slashable != 0 && withdrawalCursor[id] < p.trancheCount (src/resource/ResourceProviderCollateral420.sol#328-331)\n",
+2026-12-07T03:10:07.0589299Z       "elements": []
+2026-12-07T03:10:07.0589415Z     },
+2026-12-07T03:10:07.0589518Z     {
+2026-12-07T03:10:07.0589628Z       "check": "timestamp",
+2026-12-07T03:10:07.0589756Z       "impact": "Low",
+2026-12-07T03:10:07.0589878Z       "confidence": "Medium",
+2026-12-07T03:10:07.0590526Z       "description": "StorageSettlementRegistry420.refundMissedWindow(bytes32,uint32) (src/resource/StorageSettlementRegistry420.sol#241-259) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp <= deadline (src/resource/StorageSettlementRegistry420.sol#246)\n",
+2026-12-07T03:10:07.0591095Z       "elements": []
+2026-12-07T03:10:07.0591210Z     },
+2026-12-07T03:10:07.0591305Z     {
+2026-12-07T03:10:07.0591414Z       "check": "timestamp",
+2026-12-07T03:10:07.0591545Z       "impact": "Low",
+2026-12-07T03:10:07.0591672Z       "confidence": "Medium",
+2026-12-07T03:10:07.0592597Z       "description": "StorageAgreementRegistry420.isEffective(bytes32) (src/resource/StorageAgreementRegistry420.sol#316-320) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- agreement.exists && agreement.state == State.ACTIVE && block.timestamp >= agreement.startTime && block.timestamp < agreement.endTime && capacity.isReservationActive(agreement.capacityReservationId) && commitments.isLive(agreement.commitmentId) (src/resource/StorageAgreementRegistry420.sol#318-319)\n",
+2026-12-07T03:10:07.0593519Z       "elements": []
+2026-12-07T03:10:07.0593636Z     },
+2026-12-07T03:10:07.0593735Z     {
+2026-12-07T03:10:07.0593844Z       "check": "timestamp",
+2026-12-07T03:10:07.0593974Z       "impact": "Low",
+2026-12-07T03:10:07.0594096Z       "confidence": "Medium",
+2026-12-07T03:10:07.0594776Z       "description": "StorageCapacityRegistry420.reserveCapacity(bytes32,bytes32,uint128,uint64) (src/resource/StorageCapacityRegistry420.sol#113-151) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- nodeId == bytes32(0) || agreementId == bytes32(0) || sizeBytes == 0 || releaseAfter <= block.timestamp (src/resource/StorageCapacityRegistry420.sol#118)\n",
+2026-12-07T03:10:07.0595467Z       "elements": []
+2026-12-07T03:10:07.0595582Z     },
+2026-12-07T03:10:07.0595682Z     {
+2026-12-07T03:10:07.0595788Z       "check": "timestamp",
+2026-12-07T03:10:07.0595924Z       "impact": "Low",
+2026-12-07T03:10:07.0596054Z       "confidence": "Medium",
+2026-12-07T03:10:07.0596875Z       "description": "StorageAgreementRegistry420.registerSettlement(bytes32,bytes32) (src/resource/StorageAgreementRegistry420.sol#265-274) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- a.state != State.ACTIVE || block.timestamp >= a.startTime || settlementId == bytes32(0) || settlementForAgreement[agreementId] != bytes32(0) || collateralReservation[agreementId] == bytes32(0) (src/resource/StorageAgreementRegistry420.sol#269-270)\n",
+2026-12-07T03:10:07.0597701Z       "elements": []
+2026-12-07T03:10:07.0597890Z     },
+2026-12-07T03:10:07.0597987Z     {
+2026-12-07T03:10:07.0598095Z       "check": "timestamp",
+2026-12-07T03:10:07.0598313Z       "impact": "Low",
+2026-12-07T03:10:07.0598440Z       "confidence": "Medium",
+2026-12-07T03:10:07.0599700Z       "description": "StorageProofRegistry420.matchesProductionReceipt(bytes32,bytes32,bytes32,uint64) (src/resource/StorageProofRegistry420.sol#155-161) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! receipt.exists || productionProofSpec[proofId] == FULL_CIPHERTEXT_SPEC || productionProofSpec[proofId] == bytes32(0) || productionProofAgreement[proofId] != agreementId || receipt.challengeId != challengeId || receipt.challengeEpoch != epoch (src/resource/StorageProofRegistry420.sol#157-158)\n\t- receipt.commitmentId == a.commitmentId && productionProofVerifierHash[proofId] == schemes.verifierCodeHash(a.proofSchemeId) (src/resource/StorageProofRegistry420.sol#160)\n",
+2026-12-07T03:10:07.0600964Z       "elements": []
+2026-12-07T03:10:07.0601079Z     },
+2026-12-07T03:10:07.0601179Z     {
+2026-12-07T03:10:07.0601284Z       "check": "timestamp",
+2026-12-07T03:10:07.0601419Z       "impact": "Low",
+2026-12-07T03:10:07.0601542Z       "confidence": "Medium",
+2026-12-07T03:10:07.0602264Z       "description": "StorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#169-219) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- settlement.state != State.OPEN || block.timestamp >= agreements.getAgreement(settlement.agreementId).startTime (src/resource/StorageSettlementRegistry420.sol#172)\n",
+2026-12-07T03:10:07.0603058Z       "elements": []
+2026-12-07T03:10:07.0603179Z     },
+2026-12-07T03:10:07.0603276Z     {
+2026-12-07T03:10:07.0603384Z       "check": "timestamp",
+2026-12-07T03:10:07.0603513Z       "impact": "Low",
+2026-12-07T03:10:07.0603640Z       "confidence": "Medium",
+2026-12-07T03:10:07.0604622Z       "description": "StorageProofRegistry420.matchesPrivateWindowReceipt(bytes32,bytes32,uint32,uint64) (src/resource/StorageProofRegistry420.sol#113-118) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- _proofs[proofId].exists && _proofs[proofId].challengeEpoch == epoch && _proofs[proofId].commitmentId == a.commitmentId && productionProofAgreement[proofId] == agreementId && productionProofVerifierHash[proofId] == schemes.verifierCodeHash(a.proofSchemeId) (src/resource/StorageProofRegistry420.sol#116-117)\n",
+2026-12-07T03:10:07.0605603Z       "elements": []
+2026-12-07T03:10:07.0605723Z     },
+2026-12-07T03:10:07.0605821Z     {
+2026-12-07T03:10:07.0605928Z       "check": "timestamp",
+2026-12-07T03:10:07.0606059Z       "impact": "Low",
+2026-12-07T03:10:07.0606183Z       "confidence": "Medium",
+2026-12-07T03:10:07.0607119Z       "description": "ResourceSessionRegistry420.isOpen(bytes32) (src/resource/ResourceSessionRegistry420.sol#367-375) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- s.exists && s.state == State.OPEN && block.timestamp <= s.expiresAt && economicSettlementController != address(0) && economicSettlementController.codehash == economicSettlementCodeHash && IResourcePaymentAuthority420(economicSettlementController).isFunded(id) (src/resource/ResourceSessionRegistry420.sol#371-374)\n",
+2026-12-07T03:10:07.0608119Z       "elements": []
+2026-12-07T03:10:07.0608238Z     },
+2026-12-07T03:10:07.0608339Z     {
+2026-12-07T03:10:07.0608447Z       "check": "timestamp",
+2026-12-07T03:10:07.0608585Z       "impact": "Low",
+2026-12-07T03:10:07.0608710Z       "confidence": "Medium",
+2026-12-07T03:10:07.0609485Z       "description": "StorageProofRegistry420.submitProof(bytes32,bytes32,uint64,bytes) (src/resource/StorageProofRegistry420.sol#163-202) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp < challengeEpoch (src/resource/StorageProofRegistry420.sol#169)\n\t- block.timestamp > uint256(challengeEpoch) + uint256(scheme.maxProofDelay) (src/resource/StorageProofRegistry420.sol#174)\n",
+2026-12-07T03:10:07.0610259Z       "elements": []
+2026-12-07T03:10:07.0610372Z     },
+2026-12-07T03:10:07.0610475Z     {
+2026-12-07T03:10:07.0610579Z       "check": "timestamp",
+2026-12-07T03:10:07.0610794Z       "impact": "Low",
+2026-12-07T03:10:07.0610917Z       "confidence": "Medium",
+2026-12-07T03:10:07.0611608Z       "description": "StorageCommitmentRegistry420.releaseExpiredCommitment(bytes32) (src/resource/StorageCommitmentRegistry420.sol#56-62) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- collateralReleased[commitmentId] || block.timestamp <= collateralReleaseAfter[commitmentId] (src/resource/StorageCommitmentRegistry420.sol#59)\n",
+2026-12-07T03:10:07.0612295Z       "elements": []
+2026-12-07T03:10:07.0612410Z     },
+2026-12-07T03:10:07.0612511Z     {
+2026-12-07T03:10:07.0612620Z       "check": "timestamp",
+2026-12-07T03:10:07.0612750Z       "impact": "Low",
+2026-12-07T03:10:07.0612872Z       "confidence": "Medium",
+2026-12-07T03:10:07.0614266Z       "description": "StorageAgreementRegistry420.proposeAgreement(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,uint64,uint32,uint32,uint256) (src/resource/StorageAgreementRegistry420.sol#135-191) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- offerId == bytes32(0) || objectId == bytes32(0) || contentRoot == bytes32(0) || manifestHash == bytes32(0) || storageClass == bytes32(0) || repairPolicyHash == bytes32(0) || proofSchemeId == bytes32(0) || sizeBytes == 0 || startTime <= block.timestamp || startTime >= endTime || proofInterval == 0 || uint256(proofInterval) > uint256(endTime) - uint256(startTime) || dataShards == 0 || totalShards < dataShards || totalShards > MAX_TOTAL_SHARDS (src/resource/StorageAgreementRegistry420.sol#153-157)\n",
+2026-12-07T03:10:07.0615713Z       "elements": []
+2026-12-07T03:10:07.0615825Z     },
+2026-12-07T03:10:07.0615925Z     {
+2026-12-07T03:10:07.0616030Z       "check": "timestamp",
+2026-12-07T03:10:07.0616159Z       "impact": "Low",
+2026-12-07T03:10:07.0616282Z       "confidence": "Medium",
+2026-12-07T03:10:07.0617236Z       "description": "StorageCapacityRegistry420.releaseCapacity(bytes32) (src/resource/StorageCapacityRegistry420.sol#153-164) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp < reservation.releaseAfter && (_agreementRegistry == address(0) || _agreementRegistry.codehash != _agreementRegistryCodeHash || ! IStorageReservationAgreement420(_agreementRegistry).reservationCancelled(reservation.agreementId)) (src/resource/StorageCapacityRegistry420.sol#157)\n",
+2026-12-07T03:10:07.0618220Z       "elements": []
+2026-12-07T03:10:07.0618333Z     },
+2026-12-07T03:10:07.0618434Z     {
+2026-12-07T03:10:07.0618538Z       "check": "timestamp",
+2026-12-07T03:10:07.0618669Z       "impact": "Low",
+2026-12-07T03:10:07.0618789Z       "confidence": "Medium",
+2026-12-07T03:10:07.0619602Z       "description": "ResourceOfferRegistry420.isEffective(bytes32) (src/resource/ResourceOfferRegistry420.sol#132-139) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- o.exists && o.active && (o.validUntil == 0 || block.timestamp < o.validUntil) && nodes.isActiveFor(o.nodeId,o.serviceId) && policy.isActive(o.serviceId) && o.maxUnits <= policy.getPolicy(o.serviceId).maxUnits (src/resource/ResourceOfferRegistry420.sol#136-138)\n",
+2026-12-07T03:10:07.0620412Z       "elements": []
+2026-12-07T03:10:07.0620524Z     },
+2026-12-07T03:10:07.0620627Z     {
+2026-12-07T03:10:07.0620734Z       "check": "timestamp",
+2026-12-07T03:10:07.0620867Z       "impact": "Low",
+2026-12-07T03:10:07.0620989Z       "confidence": "Medium",
+2026-12-07T03:10:07.0621561Z       "description": "ResourceProviderCollateral420.withdraw(bytes32) (src/resource/ResourceProviderCollateral420.sol#336-370) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- entered || p.owner != msg.sender || ! canWithdraw(id) (src/resource/ResourceProviderCollateral420.sol#339)\n",
+2026-12-07T03:10:07.0622138Z       "elements": []
+2026-12-07T03:10:07.0622254Z     },
+2026-12-07T03:10:07.0622356Z     {
+2026-12-07T03:10:07.0622463Z       "check": "timestamp",
+2026-12-07T03:10:07.0622595Z       "impact": "Low",
+2026-12-07T03:10:07.0622719Z       "confidence": "Medium",
+2026-12-07T03:10:07.0623510Z       "description": "ResourceOfferRegistry420.publishOffer(bytes32,bytes32,uint128,uint128,bytes32,uint64) (src/resource/ResourceOfferRegistry420.sol#88-123) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- offerId == 0 || nodeId == 0 || maxUnits == 0 || termsHash == 0 || (validUntil != 0 && validUntil <= block.timestamp) (src/resource/ResourceOfferRegistry420.sol#98-99)\n",
+2026-12-07T03:10:07.0624219Z       "elements": []
+2026-12-07T03:10:07.0624333Z     },
+2026-12-07T03:10:07.0624432Z     {
+2026-12-07T03:10:07.0624537Z       "check": "timestamp",
+2026-12-07T03:10:07.0624667Z       "impact": "Low",
+2026-12-07T03:10:07.0624791Z       "confidence": "Medium",
+2026-12-07T03:10:07.0625956Z       "description": "ResourceSessionRegistry420.openCanonicalSession(bytes32,uint128,uint64,uint256) (src/resource/ResourceSessionRegistry420.sol#136-176) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- sessionId == bytes32(0) || offerId == bytes32(0) || maxUnits == 0 || expiresAt <= block.timestamp || ! offers.isEffective(offerId) (src/resource/ResourceSessionRegistry420.sol#145-146)\n\t- maxUnits > o.maxUnits || maxUnits > servicePolicy.maxUnits || (o.validUntil != 0 && expiresAt > o.validUntil) || uint256(expiresAt) - block.timestamp > servicePolicy.maxSessionSeconds (src/resource/ResourceSessionRegistry420.sol#153-155)\n",
+2026-12-07T03:10:07.0627188Z       "elements": []
+2026-12-07T03:10:07.0627303Z     },
+2026-12-07T03:10:07.0627399Z     {
+2026-12-07T03:10:07.0627504Z       "check": "timestamp",
+2026-12-07T03:10:07.0627635Z       "impact": "Low",
+2026-12-07T03:10:07.0627830Z       "confidence": "Medium",
+2026-12-07T03:10:07.0628654Z       "description": "StorageCommitmentRegistry420.isLive(bytes32) (src/resource/StorageCommitmentRegistry420.sol#64-67) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- c.exists && block.timestamp >= c.startTime && block.timestamp <= c.endTime && ! collateralReleased[commitmentId] && schemes.isActive(c.proofSchemeId) && nodes.isActiveFor(c.nodeId,ResourceIds420.SERVICE_STORE) (src/resource/StorageCommitmentRegistry420.sol#66)\n",
+2026-12-07T03:10:07.0629478Z       "elements": []
+2026-12-07T03:10:07.0629592Z     },
+2026-12-07T03:10:07.0629690Z     {
+2026-12-07T03:10:07.0629795Z       "check": "timestamp",
+2026-12-07T03:10:07.0629934Z       "impact": "Low",
+2026-12-07T03:10:07.0630058Z       "confidence": "Medium",
+2026-12-07T03:10:07.0630656Z       "description": "StorageProofRegistry420.submitPrivateWindowProof(bytes32,uint32,bytes) (src/resource/StorageProofRegistry420.sol#74-112) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp < epoch || block.timestamp > deadline (src/resource/StorageProofRegistry420.sol#92)\n",
+2026-12-07T03:10:07.0631254Z       "elements": []
+2026-12-07T03:10:07.0631373Z     },
+2026-12-07T03:10:07.0631471Z     {
+2026-12-07T03:10:07.0631576Z       "check": "timestamp",
+2026-12-07T03:10:07.0631707Z       "impact": "Low",
+2026-12-07T03:10:07.0631837Z       "confidence": "Medium",
+2026-12-07T03:10:07.0632604Z       "description": "StorageSettlementRegistry420.openSettlement(bytes32,address,address) (src/resource/StorageSettlementRegistry420.sol#124-167) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- agreement.consumer != msg.sender || agreement.state != StorageAgreementRegistry420.State.ACTIVE || block.timestamp >= agreement.startTime (src/resource/StorageSettlementRegistry420.sol#128)\n",
+2026-12-07T03:10:07.0633373Z       "elements": []
+2026-12-07T03:10:07.0633489Z     },
+2026-12-07T03:10:07.0633592Z     {
+2026-12-07T03:10:07.0633699Z       "check": "timestamp",
+2026-12-07T03:10:07.0633830Z       "impact": "Low",
+2026-12-07T03:10:07.0633957Z       "confidence": "Medium",
+2026-12-07T03:10:07.0634680Z       "description": "StorageObjectManifestRegistry420.replacePlacement(bytes32,uint32,bytes32) (src/resource/StorageObjectManifestRegistry420.sol#197-242) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp < incumbent.startTime (src/resource/StorageObjectManifestRegistry420.sol#213)\n",
+2026-12-07T03:10:07.0635313Z       "elements": []
+2026-12-07T03:10:07.0635425Z     },
+2026-12-07T03:10:07.0635524Z     {
+2026-12-07T03:10:07.0635632Z       "check": "timestamp",
+2026-12-07T03:10:07.0635763Z       "impact": "Low",
+2026-12-07T03:10:07.0635885Z       "confidence": "Medium",
+2026-12-07T03:10:07.0636772Z       "description": "StorageCommitmentRegistry420.registerCommitment(bytes32,bytes32,bytes32,bytes32,bytes32,uint128,uint64,uint64,bytes32) (src/resource/StorageCommitmentRegistry420.sol#42-55) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- commitmentId == bytes32(0) || nodeId == bytes32(0) || proofSchemeId == bytes32(0) || contentRoot == bytes32(0) || sizeBytes == 0 || startTime >= endTime || endTime <= block.timestamp (src/resource/StorageCommitmentRegistry420.sol#44)\n",
+2026-12-07T03:10:07.0637657Z       "elements": []
+2026-12-07T03:10:07.0637843Z     },
+2026-12-07T03:10:07.0637940Z     {
+2026-12-07T03:10:07.0638049Z       "check": "timestamp",
+2026-12-07T03:10:07.0638181Z       "impact": "Low",
+2026-12-07T03:10:07.0638304Z       "confidence": "Medium",
+2026-12-07T03:10:07.0639073Z       "description": "StorageSettlementRegistry420.abortUnfundedSettlement(bytes32) (src/resource/StorageSettlementRegistry420.sol#261-272) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- settlement.state != State.OPEN || (block.timestamp < agreements.getAgreement(settlement.agreementId).startTime && msg.sender != settlement.consumer) (src/resource/StorageSettlementRegistry420.sol#264)\n",
+2026-12-07T03:10:07.0639939Z       "elements": []
+2026-12-07T03:10:07.0640053Z     },
+2026-12-07T03:10:07.0640151Z     {
+2026-12-07T03:10:07.0640268Z       "check": "cyclomatic-complexity",
+2026-12-07T03:10:07.0640431Z       "impact": "Informational",
+2026-12-07T03:10:07.0640575Z       "confidence": "High",
+2026-12-07T03:10:07.0640970Z       "description": "ResourceProviderCollateral420.executePenalty(bytes32,uint64) (src/resource/ResourceProviderCollateral420.sol#257-293) has a high cyclomatic complexity (13).\n",
+2026-12-07T03:10:07.0641377Z       "elements": []
+2026-12-07T03:10:07.0641494Z     },
+2026-12-07T03:10:07.0641594Z     {
+2026-12-07T03:10:07.0641711Z       "check": "cyclomatic-complexity",
+2026-12-07T03:10:07.0641866Z       "impact": "Informational",
+2026-12-07T03:10:07.0642011Z       "confidence": "High",
+2026-12-07T03:10:07.0642414Z       "description": "StorageSettlementRegistry420.reserveWindows(bytes32,uint32,uint32) (src/resource/StorageSettlementRegistry420.sol#169-219) has a high cyclomatic complexity (15).\n",
+2026-12-07T03:10:07.0642824Z       "elements": []
+2026-12-07T03:10:07.0642937Z     },
+2026-12-07T03:10:07.0643040Z     {
+2026-12-07T03:10:07.0643152Z       "check": "cyclomatic-complexity",
+2026-12-07T03:10:07.0643306Z       "impact": "Informational",
+2026-12-07T03:10:07.0643446Z       "confidence": "High",
+2026-12-07T03:10:07.0643836Z       "description": "StorageProofRegistry420.submitProof(bytes32,bytes32,uint64,bytes) (src/resource/StorageProofRegistry420.sol#163-202) has a high cyclomatic complexity (18).\n",
+2026-12-07T03:10:07.0644224Z       "elements": []
+2026-12-07T03:10:07.0644340Z     },
+2026-12-07T03:10:07.0644440Z     {
+2026-12-07T03:10:07.0644556Z       "check": "low-level-calls",
+2026-12-07T03:10:07.0644703Z       "impact": "Informational",
+2026-12-07T03:10:07.0644846Z       "confidence": "High",
+2026-12-07T03:10:07.0645392Z       "description": "Low level call in ResourceAuthorization420.sessionSigner(address) (src/resource/ResourceAuthorization420.sol#18-22):\n\t- (ok,result) = principal.staticcall(abi.encodeWithSignature(activeSessionSigner())) (src/resource/ResourceAuthorization420.sol#20)\n",
+2026-12-07T03:10:07.0645943Z       "elements": []
+2026-12-07T03:10:07.0646059Z     },
+2026-12-07T03:10:07.0646160Z     {
+2026-12-07T03:10:07.0646270Z       "check": "low-level-calls",
+2026-12-07T03:10:07.0646417Z       "impact": "Informational",
+2026-12-07T03:10:07.0646555Z       "confidence": "High",
+2026-12-07T03:10:07.0647185Z       "description": "Low level call in ResourceSessionBoundary420.requireOwner(address) (src/resource/ResourceSessionBoundary420.sol#5-9):\n\t- (ok,data) = principal.staticcall(abi.encodeWithSignature(activeSessionSigner())) (src/resource/ResourceSessionBoundary420.sol#7)\n",
+2026-12-07T03:10:07.0647807Z       "elements": []
+2026-12-07T03:10:07.0647929Z     },
+2026-12-07T03:10:07.0648028Z     {
+2026-12-07T03:10:07.0648139Z       "check": "missing-inheritance",
+2026-12-07T03:10:07.0648291Z       "impact": "Informational",
+2026-12-07T03:10:07.0648434Z       "confidence": "High",
+2026-12-07T03:10:07.0648974Z       "description": "StorageFullCiphertextVerifier420 (src/resource/StorageFullCiphertextVerifier420.sol#7-16) should inherit from IStorageProofVerifier420 (src/resource/IStorageProofVerifier420.sol#4-16)\n",
+2026-12-07T03:10:07.0649482Z       "elements": []
+2026-12-07T03:10:07.0649595Z     },
+2026-12-07T03:10:07.0649698Z     {
+2026-12-07T03:10:07.0649851Z       "check": "redundant-statements",
+2026-12-07T03:10:07.0656658Z       "impact": "Informational",
+2026-12-07T03:10:07.0656808Z       "confidence": "High",
+2026-12-07T03:10:07.0657216Z       "description": "Redundant expression \"id (src/resource/StorageProofSchemeRegistry420.sol#29)\" inStorageProofSchemeRegistry420 (src/resource/StorageProofSchemeRegistry420.sol#11-76)\n",
+2026-12-07T03:10:07.0657894Z       "elements": []
+2026-12-07T03:10:07.0658030Z     }
+2026-12-07T03:10:07.0658130Z   ],
+2026-12-07T03:10:07.0658237Z   "highSeverity": []
+2026-12-07T03:10:07.0658357Z }
+2026-12-07T03:10:07.0712877Z Post job cleanup.
+2026-12-07T03:10:07.1581148Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T03:10:07.5043122Z Sent 11973 of 11973 (100.0%), 0.1 MBs/sec
+2026-12-07T03:10:07.6580601Z Cache saved with the key: linux-foundry-chain-fork-resource-security-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T03:10:07.6689140Z Post job cleanup.
+2026-12-07T03:10:07.7205313Z [command]/usr/bin/git version
+2026-12-07T03:10:07.7237279Z git version 2.56.1
+2026-12-07T03:10:07.7262115Z Temporarily overriding HOME='/home/runner/work/_temp/02b8c88f-b502-4958-91b1-d383fc07ac73' before making global git config changes
+2026-12-07T03:10:07.7262752Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:10:07.7264318Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T03:10:07.7293917Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:10:07.7320248Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:10:07.7578295Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:10:07.7608015Z http.https://github.com/.extraheader
+2026-12-07T03:10:07.7616037Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T03:10:07.7646989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:10:07.7898180Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:10:07.7925321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:10:07.8280157Z Cleaning up orphan processes
+2026-12-07T03:10:07.8531416Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

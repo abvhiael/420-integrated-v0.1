@@ -1,0 +1,418 @@
+﻿2026-12-07T02:06:46.5065534Z Current runner version: '2.338.2'
+2026-12-07T02:06:46.5102617Z ##[group]Runner Image Provisioner
+2026-12-07T02:06:46.5104020Z Hosted Compute Agent
+2026-12-07T02:06:46.5105099Z Version: 20261111.635
+2026-12-07T02:06:46.5106385Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T02:06:46.5107887Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T02:06:46.5109139Z Worker ID: {04c5a01e-1d93-4788-9ee0-eb839bc4508f}
+2026-12-07T02:06:46.5110452Z Region: eastus
+2026-12-07T02:06:46.5111393Z Cloud: Azure
+2026-12-07T02:06:46.5112498Z ##[endgroup]
+2026-12-07T02:06:46.5115100Z ##[group]Operating System
+2026-12-07T02:06:46.5116178Z Ubuntu
+2026-12-07T02:06:46.5117282Z 26.04.1
+2026-12-07T02:06:46.5118360Z LTS
+2026-12-07T02:06:46.5119274Z ##[endgroup]
+2026-12-07T02:06:46.5120216Z ##[group]Runner Image
+2026-12-07T02:06:46.5121385Z Image: ubuntu-26.04
+2026-12-07T02:06:46.5122402Z Version: 20261129.15.1
+2026-12-07T02:06:46.5124515Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T02:06:46.5127544Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T02:06:46.5129257Z ##[endgroup]
+2026-12-07T02:06:46.5131371Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T02:06:46.5134124Z Contents: read
+2026-12-07T02:06:46.5135179Z Metadata: read
+2026-12-07T02:06:46.5136145Z ##[endgroup]
+2026-12-07T02:06:46.5139570Z Secret source: Actions
+2026-12-07T02:06:46.5141276Z Cache mode: write
+2026-12-07T02:06:46.5142703Z Prepare workflow directory
+2026-12-07T02:06:46.5951653Z Prepare all required actions
+2026-12-07T02:06:46.6052736Z Getting action download info
+2026-12-07T02:06:46.7758724Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T02:06:46.8877037Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-07T02:06:47.0779100Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T02:06:47.2644349Z Complete job name: custody (hardening)
+2026-12-07T02:06:47.3588301Z ##[group]Run actions/checkout@v4
+2026-12-07T02:06:47.3589449Z with:
+2026-12-07T02:06:47.3590165Z   ref: 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:06:47.3590941Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:06:47.3595150Z   token: ***
+2026-12-07T02:06:47.3595763Z   ssh-strict: true
+2026-12-07T02:06:47.3596295Z   ssh-user: git
+2026-12-07T02:06:47.3597229Z   persist-credentials: true
+2026-12-07T02:06:47.3597950Z   clean: true
+2026-12-07T02:06:47.3598479Z   sparse-checkout-cone-mode: true
+2026-12-07T02:06:47.3599175Z   fetch-depth: 1
+2026-12-07T02:06:47.3599709Z   fetch-tags: false
+2026-12-07T02:06:47.3600275Z   show-progress: true
+2026-12-07T02:06:47.3600866Z   lfs: false
+2026-12-07T02:06:47.3601361Z   submodules: false
+2026-12-07T02:06:47.3601976Z   set-safe-directory: true
+2026-12-07T02:06:47.3602675Z   allow-unsafe-pr-checkout: false
+2026-12-07T02:06:47.3603782Z env:
+2026-12-07T02:06:47.3604452Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:06:47.3605133Z ##[endgroup]
+2026-12-07T02:06:47.7416526Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:06:47.7420086Z ##[group]Getting Git version info
+2026-12-07T02:06:47.7421874Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:06:47.7424212Z [command]/usr/bin/git version
+2026-12-07T02:06:47.7439766Z git version 2.56.1
+2026-12-07T02:06:47.7473275Z ##[endgroup]
+2026-12-07T02:06:47.7574856Z Temporarily overriding HOME='/home/runner/work/_temp/a337a372-c24b-42b1-81a0-503e957ea633' before making global git config changes
+2026-12-07T02:06:47.7577533Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:06:47.7578841Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:06:47.7602499Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:06:47.7607453Z ##[group]Initializing the repository
+2026-12-07T02:06:47.7615042Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:06:47.7774828Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T02:06:47.7776546Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T02:06:47.7778116Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T02:06:47.7779097Z hint: call:
+2026-12-07T02:06:47.7779685Z hint:
+2026-12-07T02:06:47.7780415Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T02:06:47.7781224Z hint:
+2026-12-07T02:06:47.7782009Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T02:06:47.7783154Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T02:06:47.7784180Z hint:
+2026-12-07T02:06:47.7785515Z hint: 	git branch -m <name>
+2026-12-07T02:06:47.7787224Z hint:
+2026-12-07T02:06:47.7789075Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T02:06:47.7794789Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T02:06:47.7811553Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:06:47.7899097Z ##[endgroup]
+2026-12-07T02:06:47.7900480Z ##[group]Disabling automatic garbage collection
+2026-12-07T02:06:47.7907887Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T02:06:47.7954930Z ##[endgroup]
+2026-12-07T02:06:47.7956520Z ##[group]Setting up auth
+2026-12-07T02:06:47.7963810Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:06:47.8010960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:06:47.8673521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:06:47.8715673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:06:47.9033667Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:06:47.9151819Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:06:47.9421344Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T02:06:47.9472176Z ##[endgroup]
+2026-12-07T02:06:47.9474305Z ##[group]Fetching the repository
+2026-12-07T02:06:47.9482661Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:08.5095473Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:07:08.5115537Z  * branch              28e7a088eff149dc3a50314c7cb53a83b506aa7b -> FETCH_HEAD
+2026-12-07T02:07:08.5120174Z ##[endgroup]
+2026-12-07T02:07:08.5121210Z ##[group]Determining the checkout info
+2026-12-07T02:07:08.5122351Z ##[endgroup]
+2026-12-07T02:07:08.5123040Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T02:07:08.5203601Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T02:07:08.5241916Z ##[group]Checking out the ref
+2026-12-07T02:07:08.5246485Z [command]/usr/bin/git checkout --progress --force 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:09.5905903Z Updating files:  13% (2276/17448)
+2026-12-07T02:07:09.6033482Z Updating files:  14% (2443/17448)
+2026-12-07T02:07:09.6140050Z Updating files:  15% (2618/17448)
+2026-12-07T02:07:09.8774104Z Updating files:  16% (2792/17448)
+2026-12-07T02:07:10.2598359Z Updating files:  17% (2967/17448)
+2026-12-07T02:07:10.3654179Z Updating files:  18% (3141/17448)
+2026-12-07T02:07:10.5530764Z Updating files:  19% (3316/17448)
+2026-12-07T02:07:10.6743353Z Updating files:  19% (3393/17448)
+2026-12-07T02:07:10.7525028Z Updating files:  20% (3490/17448)
+2026-12-07T02:07:10.8216546Z Updating files:  21% (3665/17448)
+2026-12-07T02:07:10.8286311Z Updating files:  22% (3839/17448)
+2026-12-07T02:07:10.8364869Z Updating files:  23% (4014/17448)
+2026-12-07T02:07:10.8637585Z Updating files:  24% (4188/17448)
+2026-12-07T02:07:10.8734611Z Updating files:  25% (4362/17448)
+2026-12-07T02:07:10.8851918Z Updating files:  26% (4537/17448)
+2026-12-07T02:07:10.8961561Z Updating files:  27% (4711/17448)
+2026-12-07T02:07:10.9065091Z Updating files:  28% (4886/17448)
+2026-12-07T02:07:10.9163691Z Updating files:  29% (5060/17448)
+2026-12-07T02:07:10.9266405Z Updating files:  30% (5235/17448)
+2026-12-07T02:07:10.9347193Z Updating files:  31% (5409/17448)
+2026-12-07T02:07:10.9433345Z Updating files:  32% (5584/17448)
+2026-12-07T02:07:10.9544434Z Updating files:  33% (5758/17448)
+2026-12-07T02:07:10.9664243Z Updating files:  34% (5933/17448)
+2026-12-07T02:07:10.9780969Z Updating files:  35% (6107/17448)
+2026-12-07T02:07:11.0233364Z Updating files:  36% (6282/17448)
+2026-12-07T02:07:11.0367596Z Updating files:  37% (6456/17448)
+2026-12-07T02:07:11.0477698Z Updating files:  38% (6631/17448)
+2026-12-07T02:07:11.0882991Z Updating files:  39% (6805/17448)
+2026-12-07T02:07:11.1095631Z Updating files:  40% (6980/17448)
+2026-12-07T02:07:11.1226547Z Updating files:  41% (7154/17448)
+2026-12-07T02:07:11.1334375Z Updating files:  42% (7329/17448)
+2026-12-07T02:07:11.1456100Z Updating files:  43% (7503/17448)
+2026-12-07T02:07:11.1530042Z Updating files:  44% (7678/17448)
+2026-12-07T02:07:11.1603794Z Updating files:  45% (7852/17448)
+2026-12-07T02:07:11.1703371Z Updating files:  46% (8027/17448)
+2026-12-07T02:07:11.1837613Z Updating files:  47% (8201/17448)
+2026-12-07T02:07:11.2115791Z Updating files:  48% (8376/17448)
+2026-12-07T02:07:11.6212964Z Updating files:  49% (8550/17448)
+2026-12-07T02:07:11.6729665Z Updating files:  49% (8552/17448)
+2026-12-07T02:07:12.1243165Z Updating files:  50% (8724/17448)
+2026-12-07T02:07:12.1378512Z Updating files:  51% (8899/17448)
+2026-12-07T02:07:12.1495738Z Updating files:  52% (9073/17448)
+2026-12-07T02:07:12.1592974Z Updating files:  53% (9248/17448)
+2026-12-07T02:07:12.1762499Z Updating files:  54% (9422/17448)
+2026-12-07T02:07:12.1872093Z Updating files:  55% (9597/17448)
+2026-12-07T02:07:12.1953028Z Updating files:  56% (9771/17448)
+2026-12-07T02:07:12.2044135Z Updating files:  57% (9946/17448)
+2026-12-07T02:07:12.2160511Z Updating files:  58% (10120/17448)
+2026-12-07T02:07:12.2317728Z Updating files:  59% (10295/17448)
+2026-12-07T02:07:12.2473658Z Updating files:  60% (10469/17448)
+2026-12-07T02:07:12.2578210Z Updating files:  61% (10644/17448)
+2026-12-07T02:07:12.2679031Z Updating files:  62% (10818/17448)
+2026-12-07T02:07:12.2784127Z Updating files:  63% (10993/17448)
+2026-12-07T02:07:12.2925450Z Updating files:  64% (11167/17448)
+2026-12-07T02:07:12.3053431Z Updating files:  65% (11342/17448)
+2026-12-07T02:07:12.3158239Z Updating files:  66% (11516/17448)
+2026-12-07T02:07:12.3243086Z Updating files:  67% (11691/17448)
+2026-12-07T02:07:12.3722836Z Updating files:  68% (11865/17448)
+2026-12-07T02:07:12.3807626Z Updating files:  69% (12040/17448)
+2026-12-07T02:07:12.4132819Z Updating files:  70% (12214/17448)
+2026-12-07T02:07:12.4407823Z Updating files:  71% (12389/17448)
+2026-12-07T02:07:12.4491978Z Updating files:  72% (12563/17448)
+2026-12-07T02:07:12.4586167Z Updating files:  73% (12738/17448)
+2026-12-07T02:07:12.4676979Z Updating files:  74% (12912/17448)
+2026-12-07T02:07:12.4780915Z Updating files:  75% (13086/17448)
+2026-12-07T02:07:12.4934401Z Updating files:  76% (13261/17448)
+2026-12-07T02:07:12.5053584Z Updating files:  77% (13435/17448)
+2026-12-07T02:07:12.5150553Z Updating files:  78% (13610/17448)
+2026-12-07T02:07:12.5504671Z Updating files:  79% (13784/17448)
+2026-12-07T02:07:12.5529557Z Updating files:  80% (13959/17448)
+2026-12-07T02:07:12.5674611Z Updating files:  80% (13961/17448)
+2026-12-07T02:07:12.5778361Z Updating files:  81% (14133/17448)
+2026-12-07T02:07:12.6723270Z Updating files:  82% (14308/17448)
+2026-12-07T02:07:12.6821943Z Updating files:  83% (14482/17448)
+2026-12-07T02:07:12.6923693Z Updating files:  84% (14657/17448)
+2026-12-07T02:07:12.7016646Z Updating files:  85% (14831/17448)
+2026-12-07T02:07:12.7120399Z Updating files:  86% (15006/17448)
+2026-12-07T02:07:12.7222668Z Updating files:  87% (15180/17448)
+2026-12-07T02:07:12.7600620Z Updating files:  88% (15355/17448)
+2026-12-07T02:07:12.7699551Z Updating files:  89% (15529/17448)
+2026-12-07T02:07:12.7797183Z Updating files:  90% (15704/17448)
+2026-12-07T02:07:12.7900184Z Updating files:  91% (15878/17448)
+2026-12-07T02:07:12.8081309Z Updating files:  92% (16053/17448)
+2026-12-07T02:07:12.8175558Z Updating files:  93% (16227/17448)
+2026-12-07T02:07:12.8269861Z Updating files:  94% (16402/17448)
+2026-12-07T02:07:12.8349822Z Updating files:  95% (16576/17448)
+2026-12-07T02:07:12.8480576Z Updating files:  96% (16751/17448)
+2026-12-07T02:07:12.8598331Z Updating files:  97% (16925/17448)
+2026-12-07T02:07:12.8705549Z Updating files:  98% (17100/17448)
+2026-12-07T02:07:12.9333813Z Updating files:  99% (17274/17448)
+2026-12-07T02:07:12.9334703Z Updating files: 100% (17448/17448)
+2026-12-07T02:07:12.9335143Z Updating files: 100% (17448/17448), done.
+2026-12-07T02:07:12.9503189Z Note: switching to '28e7a088eff149dc3a50314c7cb53a83b506aa7b'.
+2026-12-07T02:07:12.9503832Z 
+2026-12-07T02:07:12.9504263Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T02:07:12.9505164Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T02:07:12.9506003Z state without impacting any branches by switching back to a branch.
+2026-12-07T02:07:12.9506545Z 
+2026-12-07T02:07:12.9507124Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T02:07:12.9507906Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T02:07:12.9508375Z 
+2026-12-07T02:07:12.9508831Z   git switch -c <new-branch-name>
+2026-12-07T02:07:12.9509131Z 
+2026-12-07T02:07:12.9509304Z Or undo this operation with:
+2026-12-07T02:07:12.9509574Z 
+2026-12-07T02:07:12.9509712Z   git switch -
+2026-12-07T02:07:12.9509916Z 
+2026-12-07T02:07:12.9510273Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T02:07:12.9510810Z 
+2026-12-07T02:07:12.9511854Z HEAD is now at 28e7a088 Preserve the Genesis generator’s compiler output path
+2026-12-07T02:07:12.9703475Z ##[endgroup]
+2026-12-07T02:07:12.9759660Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T02:07:12.9792003Z 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:13.0112771Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-07T02:07:13.0113115Z with:
+2026-12-07T02:07:13.0113328Z   version: v1.9.0
+2026-12-07T02:07:13.0113558Z   network: ethereum
+2026-12-07T02:07:13.0113773Z   cache: true
+2026-12-07T02:07:13.0114058Z   cache-key: custody-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T02:07:13.0114437Z   cache-restore-keys: custody-
+2026-12-07T02:07:13.0114689Z env:
+2026-12-07T02:07:13.0114891Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:07:13.0115153Z ##[endgroup]
+2026-12-07T02:07:13.1634421Z Installing Foundry (version: v1.9.0)
+2026-12-07T02:07:13.1639450Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-07T02:07:13.2274335Z Running foundryup installer...
+2026-12-07T02:07:13.4928386Z Running: foundryup --install 1.9.0
+2026-12-07T02:07:16.8057379Z Added /home/runner/.foundry/bin to PATH
+2026-12-07T02:07:16.8058758Z Primary key: linux-foundry-chain-fork-custody-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T02:07:16.8065980Z Restore keys: linux-foundry-chain-fork-custody-
+2026-12-07T02:07:16.9241824Z Cache hit for restore-key: linux-foundry-chain-fork-custody-e0609d518f917536b0b7bbb72cbf92a997c9b634
+2026-12-07T02:07:17.0640430Z Received 298 of 298 (100.0%), 0.0 MBs/sec
+2026-12-07T02:07:17.0641545Z Cache Size: ~0 MB (298 B)
+2026-12-07T02:07:17.0676398Z [command]/usr/bin/tar -xf /home/runner/work/_temp/eda0faf9-b6e4-4ba6-897d-b98e7be5efba/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-07T02:07:17.0738938Z Cache restored successfully
+2026-12-07T02:07:17.0743324Z Cache restored from key: linux-foundry-chain-fork-custody-e0609d518f917536b0b7bbb72cbf92a997c9b634
+2026-12-07T02:07:17.0744429Z Running: forge --version
+2026-12-07T02:07:17.0822976Z forge Version: 1.9.0
+2026-12-07T02:07:17.0823361Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.0823814Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.0824190Z Build Profile: dist
+2026-12-07T02:07:17.0831745Z Running: cast --version
+2026-12-07T02:07:17.0981888Z cast Version: 1.9.0
+2026-12-07T02:07:17.0982469Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.0983334Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.0984043Z Build Profile: dist
+2026-12-07T02:07:17.0997469Z Running: anvil --version
+2026-12-07T02:07:17.1049221Z anvil Version: 1.9.0
+2026-12-07T02:07:17.1049755Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.1050201Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.1050589Z Build Profile: dist
+2026-12-07T02:07:17.1054067Z Running: chisel --version
+2026-12-07T02:07:17.1106414Z chisel Version: 1.9.0
+2026-12-07T02:07:17.1107100Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.1107535Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.1107912Z Build Profile: dist
+2026-12-07T02:07:17.1541695Z ##[group]Run set -euo pipefail
+2026-12-07T02:07:17.1542151Z [36;1mset -euo pipefail[0m
+2026-12-07T02:07:17.1542574Z [36;1mtest "$FIRST" = success || test "$SECOND" = success || test "$THIRD" = success[0m
+2026-12-07T02:07:17.1543055Z [36;1mfor tool in forge cast anvil; do[0m
+2026-12-07T02:07:17.1543998Z [36;1m  "$tool" --version | tee "$RUNNER_TEMP/$tool-version.txt"[0m
+2026-12-07T02:07:17.1544916Z [36;1m  grep -Eq "^($tool Version: |$tool )v?1[.]9[.]0([[:space:]]|$|[-+])" "$RUNNER_TEMP/$tool-version.txt" || {[0m
+2026-12-07T02:07:17.1545772Z [36;1m    echo "Unexpected $tool version"; exit 1;[0m
+2026-12-07T02:07:17.1546273Z [36;1m  }[0m
+2026-12-07T02:07:17.1546596Z [36;1mdone[0m
+2026-12-07T02:07:17.1596021Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:07:17.1596314Z env:
+2026-12-07T02:07:17.1596546Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:07:17.1597102Z   FIRST: success
+2026-12-07T02:07:17.1597324Z   SECOND: skipped
+2026-12-07T02:07:17.1597545Z   THIRD: skipped
+2026-12-07T02:07:17.1597822Z ##[endgroup]
+2026-12-07T02:07:17.1767491Z forge Version: 1.9.0
+2026-12-07T02:07:17.1768038Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.1768699Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.1769306Z Build Profile: dist
+2026-12-07T02:07:17.1885048Z cast Version: 1.9.0
+2026-12-07T02:07:17.1885568Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.1886007Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.1886368Z Build Profile: dist
+2026-12-07T02:07:17.1944850Z anvil Version: 1.9.0
+2026-12-07T02:07:17.1945432Z Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+2026-12-07T02:07:17.1946093Z Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+2026-12-07T02:07:17.1946660Z Build Profile: dist
+2026-12-07T02:07:17.3407589Z ##[group]Run python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/a88" --owner test/StorageCapacityRegistry420.t.sol --owner test/StorageAgreementRegistry420.t.sol --owner test/StorageObjectManifestRegistry420.t.sol --owner test/StorageObjectManifestRepair420.t.sol
+2026-12-07T02:07:17.3410364Z [36;1mpython scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/a88" --owner test/StorageCapacityRegistry420.t.sol --owner test/StorageAgreementRegistry420.t.sol --owner test/StorageObjectManifestRegistry420.t.sol --owner test/StorageObjectManifestRepair420.t.sol[0m
+2026-12-07T02:07:17.3445169Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:07:17.3445440Z env:
+2026-12-07T02:07:17.3445663Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:07:17.3445935Z ##[endgroup]
+2026-12-07T02:07:17.4547609Z Staged 36 exact source/import files
+2026-12-07T02:07:17.4693947Z ##[group]Run set -euo pipefail
+2026-12-07T02:07:17.4694362Z [36;1mset -euo pipefail[0m
+2026-12-07T02:07:17.4694687Z [36;1mmkdir -p "$RUNNER_TEMP/evidence"[0m
+2026-12-07T02:07:17.4695401Z [36;1mfor suite in StorageCapacityRegistry420 StorageAgreementRegistry420 StorageObjectManifestRegistry420 StorageObjectManifestRepair420; do[0m
+2026-12-07T02:07:17.4696370Z [36;1m  forge test --root "$RUNNER_TEMP/a88" --match-path "test/$suite.t.sol" -vvv | tee "$RUNNER_TEMP/evidence/$suite.log"[0m
+2026-12-07T02:07:17.4697307Z [36;1m  grep -Eq '[1-9][0-9]* passed; 0 failed; 0 skipped' "$RUNNER_TEMP/evidence/$suite.log"[0m
+2026-12-07T02:07:17.4697751Z [36;1mdone[0m
+2026-12-07T02:07:17.4698041Z [36;1mgit rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"[0m
+2026-12-07T02:07:17.4732882Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:07:17.4733167Z env:
+2026-12-07T02:07:17.4733385Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:07:17.4733651Z ##[endgroup]
+2026-12-07T02:07:18.0965208Z Compiling 33 files with Solc 0.8.24
+2026-12-07T02:07:58.8170765Z Solc 0.8.24 finished in 40.72s
+2026-12-07T02:07:58.8255456Z Compiler run successful!
+2026-12-07T02:07:58.8581478Z 
+2026-12-07T02:07:58.8582482Z Ran 8 tests for test/StorageCapacityRegistry420.t.sol:StorageCapacityRegistry420Test
+2026-12-07T02:07:58.8586526Z [PASS] testA88CancelledProposalReleasesCapacityExactlyOnce() (gas: 26782677)
+2026-12-07T02:07:58.8587921Z [PASS] testA8RejectsForgedAgreementAndMismatchedTerms() (gas: 26353272)
+2026-12-07T02:07:58.8588867Z [PASS] testCapacityCannotShrinkBelowReservations() (gas: 26070517)
+2026-12-07T02:07:58.8589818Z [PASS] testProviderConfiguresCapacityAndAvailability() (gas: 24890640)
+2026-12-07T02:07:58.8590770Z [PASS] testReservationCannotReleaseBeforeStorageTerm() (gas: 25873814)
+2026-12-07T02:07:58.8591668Z [PASS] testReservationIdIsCanonicalAndReplaySafe() (gas: 25965676)
+2026-12-07T02:07:58.8592508Z [PASS] testReservationsPreventOverselling() (gas: 27258097)
+2026-12-07T02:07:58.8593348Z [PASS] testUnrelatedActorCannotConfigureOrReserve() (gas: 25622345)
+2026-12-07T02:07:58.8594290Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 21.04ms (67.55ms CPU time)
+2026-12-07T02:07:58.8594926Z 
+2026-12-07T02:07:58.8595511Z Ran 1 test suite in 22.45ms (21.04ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+2026-12-07T02:07:59.0022573Z Compiling 2 files with Solc 0.8.24
+2026-12-07T02:08:37.8405379Z Solc 0.8.24 finished in 38.84s
+2026-12-07T02:08:37.8435423Z Compiler run successful!
+2026-12-07T02:08:37.8771192Z 
+2026-12-07T02:08:37.8772105Z Ran 8 tests for test/StorageAgreementRegistry420.t.sol:StorageAgreementRegistry420Test
+2026-12-07T02:08:37.8773409Z [PASS] testA53NonStoreOffersCannotBecomeStorageAgreements() (gas: 28617001)
+2026-12-07T02:08:37.8774944Z [PASS] testActivationBindsExactImmutableCommitmentAndCapacity() (gas: 27112079)
+2026-12-07T02:08:37.8776042Z [PASS] testActivationRejectsMissingCapacityReservation() (gas: 26155016)
+2026-12-07T02:08:37.8777636Z [PASS] testActivationRejectsUnauthorizedActorAndMismatchedCommitment() (gas: 27323333)
+2026-12-07T02:08:37.8778757Z [PASS] testCompletionIsDeterministicAfterEnd() (gas: 27010502)
+2026-12-07T02:08:37.8779537Z [PASS] testConsumerCanCancelOnlyBeforeActivation() (gas: 27394380)
+2026-12-07T02:08:37.8780513Z [PASS] testConsumerCanProposeCanonicalStoreAgreement() (gas: 25466549)
+2026-12-07T02:08:37.8781486Z [PASS] testInvalidErasureOrTimingPolicyFailsClosed() (gas: 25067338)
+2026-12-07T02:08:37.8782372Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 23.88ms (79.11ms CPU time)
+2026-12-07T02:08:37.8782928Z 
+2026-12-07T02:08:37.8783860Z Ran 1 test suite in 24.38ms (23.88ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+2026-12-07T02:08:38.0304573Z Compiling 2 files with Solc 0.8.24
+2026-12-07T02:09:18.6550418Z Solc 0.8.24 finished in 40.62s
+2026-12-07T02:09:18.6580206Z Compiler run successful!
+2026-12-07T02:09:18.6888808Z 
+2026-12-07T02:09:18.6890951Z Ran 6 tests for test/StorageObjectManifestRegistry420.t.sol:StorageObjectManifestRegistry420Test
+2026-12-07T02:09:18.6893227Z [PASS] testA88RejectsPartialSizeAndRepeatedBacking() (gas: 29286199)
+2026-12-07T02:09:18.6894790Z [PASS] testControllerRegistersCanonicalManifest() (gas: 26972777)
+2026-12-07T02:09:18.6895754Z [PASS] testDuplicateShardIndexFailsClosed() (gas: 29132755)
+2026-12-07T02:09:18.6896400Z [PASS] testForeignControllerCannotPlaceShard() (gas: 28851624)
+2026-12-07T02:09:18.6897535Z [PASS] testPlacementBindsActiveAgreementAndCommitment() (gas: 29145726)
+2026-12-07T02:09:18.6898147Z [PASS] testSealRequiresAllPlacementsAndMakesManifestRetrievable() (gas: 29511442)
+2026-12-07T02:09:18.6898772Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 19.33ms (58.79ms CPU time)
+2026-12-07T02:09:18.6899116Z 
+2026-12-07T02:09:18.6899390Z Ran 1 test suite in 20.91ms (19.33ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+2026-12-07T02:09:18.8577728Z Compiling 3 files with Solc 0.8.24
+2026-12-07T02:10:19.3328512Z Solc 0.8.24 finished in 60.48s
+2026-12-07T02:10:19.3375019Z Compiler run successful!
+2026-12-07T02:10:19.3789753Z 
+2026-12-07T02:10:19.3790832Z Ran 11 tests for test/StorageObjectManifestRepair420.t.sol:StorageObjectManifestRepair420Test
+2026-12-07T02:10:19.3792656Z [PASS] testA88ProviderDepartureInvalidatesQuorumAndPreservesHistory() (gas: 29643510)
+2026-12-07T02:10:19.3794730Z [PASS] testA88RejectsPartialSizeAndRepeatedBacking() (gas: 29287211)
+2026-12-07T02:10:19.3795663Z [PASS] testControllerRegistersCanonicalManifest() (gas: 26973701)
+2026-12-07T02:10:19.3796520Z [PASS] testDuplicateShardIndexFailsClosed() (gas: 29133679)
+2026-12-07T02:10:19.3797986Z [PASS] testExpiredPlacementRotatesBackingWithoutChangingContent() (gas: 31044915)
+2026-12-07T02:10:19.3799149Z [PASS] testForeignControllerCannotPlaceShard() (gas: 28852592)
+2026-12-07T02:10:19.3799701Z [PASS] testForeignControllerCannotReplaceExpiredPlacement() (gas: 30507667)
+2026-12-07T02:10:19.3800217Z [PASS] testLivePlacementCannotBeReplaced() (gas: 29405731)
+2026-12-07T02:10:19.3800911Z [PASS] testPlacementBindsActiveAgreementAndCommitment() (gas: 29146860)
+2026-12-07T02:10:19.3801440Z [PASS] testPreStartPlacementCannotBeReplaced() (gas: 29205461)
+2026-12-07T02:10:19.3812161Z [PASS] testSealRequiresAllPlacementsAndMakesManifestRetrievable() (gas: 29512388)
+2026-12-07T02:10:19.3812983Z Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 31.28ms (117.99ms CPU time)
+2026-12-07T02:10:19.3813386Z 
+2026-12-07T02:10:19.3813789Z Ran 1 test suite in 31.76ms (31.28ms CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
+2026-12-07T02:10:19.3978609Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T02:10:19.3978950Z with:
+2026-12-07T02:10:19.3979181Z   name: resource-8a8-contracts-hardening
+2026-12-07T02:10:19.3979498Z   path: /home/runner/work/_temp/evidence
+2026-12-07T02:10:19.3979797Z   if-no-files-found: error
+2026-12-07T02:10:19.3980046Z   compression-level: 6
+2026-12-07T02:10:19.3980274Z   overwrite: false
+2026-12-07T02:10:19.3980494Z   include-hidden-files: false
+2026-12-07T02:10:19.3980738Z env:
+2026-12-07T02:10:19.3980935Z   FOUNDRY_PROFILE: hardening
+2026-12-07T02:10:19.3981167Z ##[endgroup]
+2026-12-07T02:10:19.5760969Z (node:2824) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T02:10:19.5761845Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T02:10:19.5898270Z With the provided path, there will be 5 files uploaded
+2026-12-07T02:10:19.5899166Z Artifact name is valid!
+2026-12-07T02:10:19.5899669Z Root directory input is valid!
+2026-12-07T02:10:19.7803092Z Beginning upload of artifact content to blob storage
+2026-12-07T02:10:19.8124279Z (node:2824) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T02:10:19.8451949Z Uploaded bytes 2761
+2026-12-07T02:10:19.8619272Z Finished uploading artifact content to blob storage!
+2026-12-07T02:10:19.8620505Z SHA256 digest of uploaded artifact zip is 7e4054bf14b0230cd85314c36f820209be8b05a62ae18d43b674a02b63b292dc
+2026-12-07T02:10:19.8623021Z Finalizing artifact upload
+2026-12-07T02:10:20.1896303Z Artifact resource-8a8-contracts-hardening.zip successfully finalized. Artifact ID 16022886748
+2026-12-07T02:10:20.1898165Z Artifact resource-8a8-contracts-hardening has been successfully uploaded! Final size is 2761 bytes. Artifact ID is 16022886748
+2026-12-07T02:10:20.1906108Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47733273921/artifacts/16022886748
+2026-12-07T02:10:20.2099281Z Post job cleanup.
+2026-12-07T02:10:20.3667109Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T02:10:20.4963010Z Sent 305 of 305 (100.0%), 0.0 MBs/sec
+2026-12-07T02:10:20.5600615Z Cache saved with the key: linux-foundry-chain-fork-custody-c9f23dc0e19163d412d30f4962a8a8f0f7aca860
+2026-12-07T02:10:20.5762541Z Post job cleanup.
+2026-12-07T02:10:20.6801968Z [command]/usr/bin/git version
+2026-12-07T02:10:20.6860540Z git version 2.56.1
+2026-12-07T02:10:20.6904297Z Temporarily overriding HOME='/home/runner/work/_temp/01cbe191-6beb-4fb3-b770-4048ab02d4aa' before making global git config changes
+2026-12-07T02:10:20.6905906Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:10:20.6911029Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:10:20.6964274Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:10:20.7010667Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:10:20.7539865Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:10:20.7582847Z http.https://github.com/.extraheader
+2026-12-07T02:10:20.7603309Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T02:10:20.7655159Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:10:20.8136541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:10:20.8182541Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:10:20.8698080Z Cleaning up orphan processes
+2026-12-07T02:10:20.9097271Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

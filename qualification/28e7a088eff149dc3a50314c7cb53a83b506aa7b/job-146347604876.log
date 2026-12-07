@@ -1,0 +1,1095 @@
+﻿2026-12-07T02:06:47.0442844Z Current runner version: '2.338.2'
+2026-12-07T02:06:47.0467287Z ##[group]Runner Image Provisioner
+2026-12-07T02:06:47.0468243Z Hosted Compute Agent
+2026-12-07T02:06:47.0468903Z Version: 20261111.635
+2026-12-07T02:06:47.0469559Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T02:06:47.0470330Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T02:06:47.0471117Z Worker ID: {0da902ba-293b-47cb-aab0-894a28d3fcc1}
+2026-12-07T02:06:47.0471837Z Region: westcentralus
+2026-12-07T02:06:47.0472475Z Cloud: Azure
+2026-12-07T02:06:47.0473045Z ##[endgroup]
+2026-12-07T02:06:47.0475245Z ##[group]Operating System
+2026-12-07T02:06:47.0476001Z Ubuntu
+2026-12-07T02:06:47.0476521Z 26.04.1
+2026-12-07T02:06:47.0477020Z LTS
+2026-12-07T02:06:47.0477600Z ##[endgroup]
+2026-12-07T02:06:47.0478191Z ##[group]Runner Image
+2026-12-07T02:06:47.0478890Z Image: ubuntu-26.04
+2026-12-07T02:06:47.0479456Z Version: 20261129.15.1
+2026-12-07T02:06:47.0480755Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T02:06:47.0482278Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T02:06:47.0483332Z ##[endgroup]
+2026-12-07T02:06:47.0484744Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T02:06:47.0486791Z Contents: read
+2026-12-07T02:06:47.0487445Z Metadata: read
+2026-12-07T02:06:47.0488165Z ##[endgroup]
+2026-12-07T02:06:47.0490287Z Secret source: Actions
+2026-12-07T02:06:47.0491234Z Cache mode: write
+2026-12-07T02:06:47.0492026Z Prepare workflow directory
+2026-12-07T02:06:47.0884417Z Prepare all required actions
+2026-12-07T02:06:47.0953035Z Getting action download info
+2026-12-07T02:06:47.3687622Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T02:06:47.4681551Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-07T02:06:48.0388186Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T02:06:48.2253728Z Complete job name: runtime
+2026-12-07T02:06:48.3275135Z ##[group]Run actions/checkout@v4
+2026-12-07T02:06:48.3276138Z with:
+2026-12-07T02:06:48.3276682Z   ref: 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:06:48.3277389Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:06:48.3281489Z   token: ***
+2026-12-07T02:06:48.3281977Z   ssh-strict: true
+2026-12-07T02:06:48.3282467Z   ssh-user: git
+2026-12-07T02:06:48.3282961Z   persist-credentials: true
+2026-12-07T02:06:48.3283504Z   clean: true
+2026-12-07T02:06:48.3284149Z   sparse-checkout-cone-mode: true
+2026-12-07T02:06:48.3284738Z   fetch-depth: 1
+2026-12-07T02:06:48.3285219Z   fetch-tags: false
+2026-12-07T02:06:48.3285727Z   show-progress: true
+2026-12-07T02:06:48.3286229Z   lfs: false
+2026-12-07T02:06:48.3286684Z   submodules: false
+2026-12-07T02:06:48.3287182Z   set-safe-directory: true
+2026-12-07T02:06:48.3287752Z   allow-unsafe-pr-checkout: false
+2026-12-07T02:06:48.3288606Z ##[endgroup]
+2026-12-07T02:06:48.6489599Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T02:06:48.6493592Z ##[group]Getting Git version info
+2026-12-07T02:06:48.6496006Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:06:48.6499178Z [command]/usr/bin/git version
+2026-12-07T02:06:48.6503870Z git version 2.56.1
+2026-12-07T02:06:48.6537998Z ##[endgroup]
+2026-12-07T02:06:48.6547030Z Temporarily overriding HOME='/home/runner/work/_temp/ddb5b7c0-429f-4d2f-9cab-42a8ec8bc982' before making global git config changes
+2026-12-07T02:06:48.6550677Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:06:48.6554907Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:06:48.6642229Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T02:06:48.6649429Z ##[group]Initializing the repository
+2026-12-07T02:06:48.6654522Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:06:48.6788608Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T02:06:48.6791475Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T02:06:48.6793886Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T02:06:48.6796201Z hint: call:
+2026-12-07T02:06:48.6797355Z hint:
+2026-12-07T02:06:48.6798739Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T02:06:48.6800456Z hint:
+2026-12-07T02:06:48.6802048Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T02:06:48.6805059Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T02:06:48.6807465Z hint:
+2026-12-07T02:06:48.6808848Z hint: 	git branch -m <name>
+2026-12-07T02:06:48.6810191Z hint:
+2026-12-07T02:06:48.6812080Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T02:06:48.6818258Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T02:06:48.6832315Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:06:48.6913729Z ##[endgroup]
+2026-12-07T02:06:48.6917131Z ##[group]Disabling automatic garbage collection
+2026-12-07T02:06:48.6919757Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T02:06:48.6954927Z ##[endgroup]
+2026-12-07T02:06:48.6957552Z ##[group]Setting up auth
+2026-12-07T02:06:48.6961745Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:06:48.7008557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:06:48.7629621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:06:48.7673478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:06:48.7997969Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:06:48.8038563Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:06:48.8315307Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T02:06:48.8357334Z ##[endgroup]
+2026-12-07T02:06:48.8359228Z ##[group]Fetching the repository
+2026-12-07T02:06:48.8367825Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:09.9579024Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T02:07:09.9580799Z  * branch              28e7a088eff149dc3a50314c7cb53a83b506aa7b -> FETCH_HEAD
+2026-12-07T02:07:09.9585946Z ##[endgroup]
+2026-12-07T02:07:09.9587156Z ##[group]Determining the checkout info
+2026-12-07T02:07:09.9588653Z ##[endgroup]
+2026-12-07T02:07:09.9597537Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T02:07:09.9658590Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T02:07:09.9691122Z ##[group]Checking out the ref
+2026-12-07T02:07:09.9694606Z [command]/usr/bin/git checkout --progress --force 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:11.0156240Z Updating files:  13% (2299/17448)
+2026-12-07T02:07:11.0257541Z Updating files:  14% (2443/17448)
+2026-12-07T02:07:11.0362411Z Updating files:  15% (2618/17448)
+2026-12-07T02:07:11.2958142Z Updating files:  16% (2792/17448)
+2026-12-07T02:07:11.6623588Z Updating files:  17% (2967/17448)
+2026-12-07T02:07:11.7662162Z Updating files:  18% (3141/17448)
+2026-12-07T02:07:11.9977424Z Updating files:  19% (3316/17448)
+2026-12-07T02:07:12.0704296Z Updating files:  19% (3409/17448)
+2026-12-07T02:07:12.1454519Z Updating files:  20% (3490/17448)
+2026-12-07T02:07:12.2139281Z Updating files:  21% (3665/17448)
+2026-12-07T02:07:12.2207601Z Updating files:  22% (3839/17448)
+2026-12-07T02:07:12.2286719Z Updating files:  23% (4014/17448)
+2026-12-07T02:07:12.2555302Z Updating files:  24% (4188/17448)
+2026-12-07T02:07:12.2650695Z Updating files:  25% (4362/17448)
+2026-12-07T02:07:12.2766258Z Updating files:  26% (4537/17448)
+2026-12-07T02:07:12.2915608Z Updating files:  27% (4711/17448)
+2026-12-07T02:07:12.3015689Z Updating files:  28% (4886/17448)
+2026-12-07T02:07:12.3136239Z Updating files:  29% (5060/17448)
+2026-12-07T02:07:12.3287657Z Updating files:  30% (5235/17448)
+2026-12-07T02:07:12.3369561Z Updating files:  31% (5409/17448)
+2026-12-07T02:07:12.3456047Z Updating files:  32% (5584/17448)
+2026-12-07T02:07:12.3565608Z Updating files:  33% (5758/17448)
+2026-12-07T02:07:12.3683274Z Updating files:  34% (5933/17448)
+2026-12-07T02:07:12.3800776Z Updating files:  35% (6107/17448)
+2026-12-07T02:07:12.4248523Z Updating files:  36% (6282/17448)
+2026-12-07T02:07:12.4380384Z Updating files:  37% (6456/17448)
+2026-12-07T02:07:12.4487842Z Updating files:  38% (6631/17448)
+2026-12-07T02:07:12.4884462Z Updating files:  39% (6805/17448)
+2026-12-07T02:07:12.5093233Z Updating files:  40% (6980/17448)
+2026-12-07T02:07:12.5223103Z Updating files:  41% (7154/17448)
+2026-12-07T02:07:12.5330296Z Updating files:  42% (7329/17448)
+2026-12-07T02:07:12.5452105Z Updating files:  43% (7503/17448)
+2026-12-07T02:07:12.5523950Z Updating files:  44% (7678/17448)
+2026-12-07T02:07:12.5681591Z Updating files:  45% (7852/17448)
+2026-12-07T02:07:12.5696827Z Updating files:  46% (8027/17448)
+2026-12-07T02:07:12.5836202Z Updating files:  47% (8201/17448)
+2026-12-07T02:07:12.6104801Z Updating files:  48% (8376/17448)
+2026-12-07T02:07:13.0179079Z Updating files:  49% (8550/17448)
+2026-12-07T02:07:13.0692735Z Updating files:  49% (8552/17448)
+2026-12-07T02:07:13.5170846Z Updating files:  50% (8724/17448)
+2026-12-07T02:07:13.5305215Z Updating files:  51% (8899/17448)
+2026-12-07T02:07:13.5422829Z Updating files:  52% (9073/17448)
+2026-12-07T02:07:13.5518942Z Updating files:  53% (9248/17448)
+2026-12-07T02:07:13.5683283Z Updating files:  54% (9422/17448)
+2026-12-07T02:07:13.5791222Z Updating files:  55% (9597/17448)
+2026-12-07T02:07:13.5873936Z Updating files:  56% (9771/17448)
+2026-12-07T02:07:13.5967959Z Updating files:  57% (9946/17448)
+2026-12-07T02:07:13.6081691Z Updating files:  58% (10120/17448)
+2026-12-07T02:07:13.6209859Z Updating files:  59% (10295/17448)
+2026-12-07T02:07:13.6338325Z Updating files:  60% (10469/17448)
+2026-12-07T02:07:13.6439412Z Updating files:  61% (10644/17448)
+2026-12-07T02:07:13.6539165Z Updating files:  62% (10818/17448)
+2026-12-07T02:07:13.6644224Z Updating files:  63% (10993/17448)
+2026-12-07T02:07:13.6782147Z Updating files:  64% (11167/17448)
+2026-12-07T02:07:13.6906771Z Updating files:  65% (11342/17448)
+2026-12-07T02:07:13.7008894Z Updating files:  66% (11516/17448)
+2026-12-07T02:07:13.7093129Z Updating files:  67% (11691/17448)
+2026-12-07T02:07:13.7578302Z Updating files:  68% (11865/17448)
+2026-12-07T02:07:13.7665820Z Updating files:  69% (12040/17448)
+2026-12-07T02:07:13.8006163Z Updating files:  70% (12214/17448)
+2026-12-07T02:07:13.8278303Z Updating files:  71% (12389/17448)
+2026-12-07T02:07:13.8365798Z Updating files:  72% (12563/17448)
+2026-12-07T02:07:13.8462896Z Updating files:  73% (12738/17448)
+2026-12-07T02:07:13.8557314Z Updating files:  74% (12912/17448)
+2026-12-07T02:07:13.8662053Z Updating files:  75% (13086/17448)
+2026-12-07T02:07:13.8817268Z Updating files:  76% (13261/17448)
+2026-12-07T02:07:13.8934859Z Updating files:  77% (13435/17448)
+2026-12-07T02:07:13.9034925Z Updating files:  78% (13610/17448)
+2026-12-07T02:07:13.9429466Z Updating files:  79% (13784/17448)
+2026-12-07T02:07:13.9601980Z Updating files:  80% (13959/17448)
+2026-12-07T02:07:13.9701598Z Updating files:  81% (14133/17448)
+2026-12-07T02:07:13.9969980Z Updating files:  82% (14308/17448)
+2026-12-07T02:07:14.0635490Z Updating files:  82% (14443/17448)
+2026-12-07T02:07:14.0739487Z Updating files:  83% (14482/17448)
+2026-12-07T02:07:14.0843919Z Updating files:  84% (14657/17448)
+2026-12-07T02:07:14.0941314Z Updating files:  85% (14831/17448)
+2026-12-07T02:07:14.1047416Z Updating files:  86% (15006/17448)
+2026-12-07T02:07:14.1154582Z Updating files:  87% (15180/17448)
+2026-12-07T02:07:14.1263682Z Updating files:  88% (15355/17448)
+2026-12-07T02:07:14.1362387Z Updating files:  89% (15529/17448)
+2026-12-07T02:07:14.1453889Z Updating files:  90% (15704/17448)
+2026-12-07T02:07:14.1557063Z Updating files:  91% (15878/17448)
+2026-12-07T02:07:14.1742365Z Updating files:  92% (16053/17448)
+2026-12-07T02:07:14.1838900Z Updating files:  93% (16227/17448)
+2026-12-07T02:07:14.1936568Z Updating files:  94% (16402/17448)
+2026-12-07T02:07:14.2022718Z Updating files:  95% (16576/17448)
+2026-12-07T02:07:14.2155727Z Updating files:  96% (16751/17448)
+2026-12-07T02:07:14.2274630Z Updating files:  97% (16925/17448)
+2026-12-07T02:07:14.2382811Z Updating files:  98% (17100/17448)
+2026-12-07T02:07:14.3015291Z Updating files:  99% (17274/17448)
+2026-12-07T02:07:14.3016253Z Updating files: 100% (17448/17448)
+2026-12-07T02:07:14.3016963Z Updating files: 100% (17448/17448), done.
+2026-12-07T02:07:14.3185987Z Note: switching to '28e7a088eff149dc3a50314c7cb53a83b506aa7b'.
+2026-12-07T02:07:14.3186509Z 
+2026-12-07T02:07:14.3186857Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T02:07:14.3187674Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T02:07:14.3188494Z state without impacting any branches by switching back to a branch.
+2026-12-07T02:07:14.3188975Z 
+2026-12-07T02:07:14.3189294Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T02:07:14.3190051Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T02:07:14.3190493Z 
+2026-12-07T02:07:14.3190657Z   git switch -c <new-branch-name>
+2026-12-07T02:07:14.3190983Z 
+2026-12-07T02:07:14.3191453Z Or undo this operation with:
+2026-12-07T02:07:14.3191738Z 
+2026-12-07T02:07:14.3191879Z   git switch -
+2026-12-07T02:07:14.3192073Z 
+2026-12-07T02:07:14.3192429Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T02:07:14.3192965Z 
+2026-12-07T02:07:14.3194263Z HEAD is now at 28e7a088 Preserve the Genesis generator’s compiler output path
+2026-12-07T02:07:14.3387532Z ##[endgroup]
+2026-12-07T02:07:14.3437502Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T02:07:14.3477880Z 28e7a088eff149dc3a50314c7cb53a83b506aa7b
+2026-12-07T02:07:14.3760645Z ##[group]Run actions/setup-go@v5
+2026-12-07T02:07:14.3760935Z with:
+2026-12-07T02:07:14.3761137Z   go-version-file: go.mod
+2026-12-07T02:07:14.3761380Z   check-latest: false
+2026-12-07T02:07:14.3763926Z   token: ***
+2026-12-07T02:07:14.3764447Z   cache: true
+2026-12-07T02:07:14.3764661Z ##[endgroup]
+2026-12-07T02:07:14.5199383Z Setup go version spec 1.23
+2026-12-07T02:07:14.5404281Z Attempting to download 1.23...
+2026-12-07T02:07:14.5595494Z (node:2501) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T02:07:14.5596800Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T02:07:15.4135004Z matching 1.23...
+2026-12-07T02:07:15.4180392Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-07T02:07:16.3017080Z Extracting Go...
+2026-12-07T02:07:16.3185493Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7bb70cbc-9259-41c3-af10-d6e02692b17c -f /home/runner/work/_temp/5078fffd-0577-4c6f-b345-c3077bffc881
+2026-12-07T02:07:17.5659349Z Successfully extracted go to /home/runner/work/_temp/7bb70cbc-9259-41c3-af10-d6e02692b17c
+2026-12-07T02:07:17.5659869Z Adding to the cache ...
+2026-12-07T02:07:23.6568387Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-07T02:07:23.6570581Z Added go to the path
+2026-12-07T02:07:23.6573204Z Successfully set up Go version 1.23
+2026-12-07T02:07:23.6816789Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-07T02:07:23.6863157Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-07T02:07:23.6911398Z /home/runner/go/pkg/mod
+2026-12-07T02:07:23.6933087Z /home/runner/.cache/go-build
+2026-12-07T02:07:23.8888545Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-07T02:07:23.8993360Z (node:2501) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T02:07:25.0470268Z Received 51457000 of 51457000 (100.0%), 52.1 MBs/sec
+2026-12-07T02:07:25.0471546Z Cache Size: ~49 MB (51457000 B)
+2026-12-07T02:07:25.0592425Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ee38e0cc-14de-4070-88a8-856be6f56b5d/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-07T02:07:25.4413698Z Cache restored successfully
+2026-12-07T02:07:25.4446172Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-07T02:07:25.4468158Z go version go1.23.12 linux/amd64
+2026-12-07T02:07:25.4468363Z 
+2026-12-07T02:07:25.4468670Z ##[group]go env
+2026-12-07T02:07:25.4645968Z GO111MODULE=''
+2026-12-07T02:07:25.4646394Z GOARCH='amd64'
+2026-12-07T02:07:25.4646734Z GOBIN=''
+2026-12-07T02:07:25.4647089Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-07T02:07:25.4647607Z GOENV='/home/runner/.config/go/env'
+2026-12-07T02:07:25.4648049Z GOEXE=''
+2026-12-07T02:07:25.4648385Z GOEXPERIMENT=''
+2026-12-07T02:07:25.4648726Z GOFLAGS=''
+2026-12-07T02:07:25.4649033Z GOHOSTARCH='amd64'
+2026-12-07T02:07:25.4649367Z GOHOSTOS='linux'
+2026-12-07T02:07:25.4649721Z GOINSECURE=''
+2026-12-07T02:07:25.4650088Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-07T02:07:25.4650552Z GONOPROXY=''
+2026-12-07T02:07:25.4650882Z GONOSUMDB=''
+2026-12-07T02:07:25.4651201Z GOOS='linux'
+2026-12-07T02:07:25.4651534Z GOPATH='/home/runner/go'
+2026-12-07T02:07:25.4651911Z GOPRIVATE=''
+2026-12-07T02:07:25.4652323Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-07T02:07:25.4652876Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-07T02:07:25.4653374Z GOSUMDB='sum.golang.org'
+2026-12-07T02:07:25.4653754Z GOTMPDIR=''
+2026-12-07T02:07:25.4654333Z GOTOOLCHAIN='auto'
+2026-12-07T02:07:25.4655188Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-07T02:07:25.4656041Z GOVCS=''
+2026-12-07T02:07:25.4656372Z GOVERSION='go1.23.12'
+2026-12-07T02:07:25.4656728Z GODEBUG=''
+2026-12-07T02:07:25.4657063Z GOTELEMETRY='local'
+2026-12-07T02:07:25.4657509Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-07T02:07:25.4658024Z GCCGO='gccgo'
+2026-12-07T02:07:25.4658376Z GOAMD64='v1'
+2026-12-07T02:07:25.4658691Z AR='ar'
+2026-12-07T02:07:25.4658982Z CC='gcc'
+2026-12-07T02:07:25.4659276Z CXX='g++'
+2026-12-07T02:07:25.4659577Z CGO_ENABLED='1'
+2026-12-07T02:07:25.4660132Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-07T02:07:25.4660772Z GOWORK=''
+2026-12-07T02:07:25.4661101Z CGO_CFLAGS='-O2 -g'
+2026-12-07T02:07:25.4661460Z CGO_CPPFLAGS=''
+2026-12-07T02:07:25.4661819Z CGO_CXXFLAGS='-O2 -g'
+2026-12-07T02:07:25.4662192Z CGO_FFLAGS='-O2 -g'
+2026-12-07T02:07:25.4662544Z CGO_LDFLAGS='-O2 -g'
+2026-12-07T02:07:25.4662906Z PKG_CONFIG='pkg-config'
+2026-12-07T02:07:25.4664295Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build4216079553=/tmp/go-build -gno-record-gcc-switches'
+2026-12-07T02:07:25.4665349Z 
+2026-12-07T02:07:25.4665793Z ##[endgroup]
+2026-12-07T02:07:25.4875241Z ##[group]Run set -euo pipefail
+2026-12-07T02:07:25.4875633Z [36;1mset -euo pipefail[0m
+2026-12-07T02:07:25.4875929Z [36;1mmkdir -p "$RUNNER_TEMP/evidence"[0m
+2026-12-07T02:07:25.4876682Z [36;1mgo test -race -count=1 -v ./execution/storage/... ./sdk/storage420/... | tee "$RUNNER_TEMP/evidence/runtime.log"[0m
+2026-12-07T02:07:25.4877302Z [36;1mgit rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"[0m
+2026-12-07T02:07:25.4917266Z shell: /usr/bin/bash -e {0}
+2026-12-07T02:07:25.4917544Z ##[endgroup]
+2026-12-07T02:07:32.7256977Z === RUN   TestArbitrationEvidenceStoragePolicyAcceptsOnlyCanonicalScopedAuthorizedRead
+2026-12-07T02:07:32.7258564Z --- PASS: TestArbitrationEvidenceStoragePolicyAcceptsOnlyCanonicalScopedAuthorizedRead (0.00s)
+2026-12-07T02:07:32.7259967Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject
+2026-12-07T02:07:32.7261346Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/not-wallet-verified
+2026-12-07T02:07:32.7263181Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/revoked-session
+2026-12-07T02:07:32.7264683Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-subject
+2026-12-07T02:07:32.7266184Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-case
+2026-12-07T02:07:32.7267768Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-chain
+2026-12-07T02:07:32.7269343Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-round
+2026-12-07T02:07:32.7270984Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-object
+2026-12-07T02:07:32.7272166Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-manifest
+2026-12-07T02:07:32.7273084Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-shard-root
+2026-12-07T02:07:32.7274369Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-storage-commitment
+2026-12-07T02:07:32.7275243Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-size
+2026-12-07T02:07:32.7276024Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-capability
+2026-12-07T02:07:32.7276795Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/public-mode
+2026-12-07T02:07:32.7277530Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/expired
+2026-12-07T02:07:32.7278279Z === RUN   TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/over-long-access
+2026-12-07T02:07:32.7279044Z --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject (0.00s)
+2026-12-07T02:07:32.7279981Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/not-wallet-verified (0.00s)
+2026-12-07T02:07:32.7280964Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/revoked-session (0.00s)
+2026-12-07T02:07:32.7281900Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-subject (0.00s)
+2026-12-07T02:07:32.7282825Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-case (0.00s)
+2026-12-07T02:07:32.7283732Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-chain (0.00s)
+2026-12-07T02:07:32.7287035Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-round (0.00s)
+2026-12-07T02:07:32.7288724Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-object (0.00s)
+2026-12-07T02:07:32.7290445Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-manifest (0.00s)
+2026-12-07T02:07:32.7292261Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-shard-root (0.00s)
+2026-12-07T02:07:32.7294834Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-storage-commitment (0.00s)
+2026-12-07T02:07:32.7296660Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-size (0.00s)
+2026-12-07T02:07:32.7298650Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/wrong-capability (0.00s)
+2026-12-07T02:07:32.7300359Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/public-mode (0.00s)
+2026-12-07T02:07:32.7301976Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/expired (0.00s)
+2026-12-07T02:07:32.7303617Z     --- PASS: TestArbitrationEvidenceStoragePolicyRejectsBadSessionAndWrongObject/over-long-access (0.00s)
+2026-12-07T02:07:32.7305127Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence
+2026-12-07T02:07:32.7305984Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/observer
+2026-12-07T02:07:32.7306754Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/wrong-resolver
+2026-12-07T02:07:32.7307511Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/uncommitted
+2026-12-07T02:07:32.7308260Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/stale-case
+2026-12-07T02:07:32.7309008Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/chain-failed
+2026-12-07T02:07:32.7309777Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/session-failed
+2026-12-07T02:07:32.7310557Z === RUN   TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/missing-backend
+2026-12-07T02:07:32.7311315Z --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence (0.00s)
+2026-12-07T02:07:32.7312180Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/observer (0.00s)
+2026-12-07T02:07:32.7313130Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/wrong-resolver (0.00s)
+2026-12-07T02:07:32.7314436Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/uncommitted (0.00s)
+2026-12-07T02:07:32.7315770Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/stale-case (0.00s)
+2026-12-07T02:07:32.7316695Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/chain-failed (0.00s)
+2026-12-07T02:07:32.7317644Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/session-failed (0.00s)
+2026-12-07T02:07:32.7318593Z     --- PASS: TestArbitrationEvidenceStoragePolicyDeniesWrongRolesAndUnprovenEvidence/missing-backend (0.00s)
+2026-12-07T02:07:32.7319351Z === RUN   TestArbitrationEvidenceStorageExistingDeveloperGatewayDenyWithoutIssuer
+2026-12-07T02:07:32.7320039Z --- PASS: TestArbitrationEvidenceStorageExistingDeveloperGatewayDenyWithoutIssuer (0.00s)
+2026-12-07T02:07:32.7320673Z === RUN   TestArbitrationEvidenceStoragePublicHeaderDowngradeDenied
+2026-12-07T02:07:32.7321223Z --- PASS: TestArbitrationEvidenceStoragePublicHeaderDowngradeDenied (0.00s)
+2026-12-07T02:07:32.7321710Z === RUN   TestPersistentCacheRecoversVerifiedEntry
+2026-12-07T02:07:32.7322115Z --- PASS: TestPersistentCacheRecoversVerifiedEntry (0.02s)
+2026-12-07T02:07:32.7322549Z === RUN   TestPersistentCacheDropsCorruptPayloadOnRecovery
+2026-12-07T02:07:32.7323014Z --- PASS: TestPersistentCacheDropsCorruptPayloadOnRecovery (0.00s)
+2026-12-07T02:07:32.7323475Z === RUN   TestPersistentCacheDropsExpiredEntryOnRecovery
+2026-12-07T02:07:32.7323931Z --- PASS: TestPersistentCacheDropsExpiredEntryOnRecovery (0.00s)
+2026-12-07T02:07:32.7324684Z === RUN   TestPersistentCacheRejectsCorruptMetadata
+2026-12-07T02:07:32.7325096Z --- PASS: TestPersistentCacheRejectsCorruptMetadata (0.00s)
+2026-12-07T02:07:32.7325505Z === RUN   TestCacheReconcileServiceBackoffAndReset
+2026-12-07T02:07:32.7325899Z --- PASS: TestCacheReconcileServiceBackoffAndReset (0.00s)
+2026-12-07T02:07:32.7326512Z === RUN   TestCacheReconcileServiceTriggeredInvalidation
+2026-12-07T02:07:32.7327042Z --- PASS: TestCacheReconcileServiceTriggeredInvalidation (0.00s)
+2026-12-07T02:07:32.7327647Z === RUN   TestCacheReconcileServiceRejectsInvalidConfig
+2026-12-07T02:07:32.7328079Z --- PASS: TestCacheReconcileServiceRejectsInvalidConfig (0.00s)
+2026-12-07T02:07:32.7328563Z === RUN   TestPersistentCacheReconcileInvalidatesCanonicalMismatch
+2026-12-07T02:07:32.7329092Z --- PASS: TestPersistentCacheReconcileInvalidatesCanonicalMismatch (0.02s)
+2026-12-07T02:07:32.7329599Z === RUN   TestPersistentCacheReconcileDropsCorruptPayload
+2026-12-07T02:07:32.7330050Z --- PASS: TestPersistentCacheReconcileDropsCorruptPayload (0.00s)
+2026-12-07T02:07:32.7330513Z === RUN   TestPersistentCacheReconcileRemovesOrphanPayloads
+2026-12-07T02:07:32.7330983Z --- PASS: TestPersistentCacheReconcileRemovesOrphanPayloads (0.00s)
+2026-12-07T02:07:32.7331445Z === RUN   TestRepairCacheCanonicalReaderMatchesPlacement
+2026-12-07T02:07:32.7331883Z --- PASS: TestRepairCacheCanonicalReaderMatchesPlacement (0.00s)
+2026-12-07T02:07:32.7332453Z === RUN   TestRepairCacheCanonicalReaderPropagatesCanonicalFailure
+2026-12-07T02:07:32.7332982Z --- PASS: TestRepairCacheCanonicalReaderPropagatesCanonicalFailure (0.00s)
+2026-12-07T02:07:32.7333472Z === RUN   TestCacheRuntimeServiceRecoversRunsAndCancels
+2026-12-07T02:07:32.7333898Z --- PASS: TestCacheRuntimeServiceRecoversRunsAndCancels (0.00s)
+2026-12-07T02:07:32.7334675Z === RUN   TestCacheRuntimePutGetVerifiesIntegrity
+2026-12-07T02:07:32.7335070Z --- PASS: TestCacheRuntimePutGetVerifiesIntegrity (0.00s)
+2026-12-07T02:07:32.7335449Z === RUN   TestCacheRuntimeRejectsWrongRoot
+2026-12-07T02:07:32.7335790Z --- PASS: TestCacheRuntimeRejectsWrongRoot (0.00s)
+2026-12-07T02:07:32.7336142Z === RUN   TestCacheRuntimeAppliesLRUEviction
+2026-12-07T02:07:32.7336499Z --- PASS: TestCacheRuntimeAppliesLRUEviction (0.00s)
+2026-12-07T02:07:32.7336856Z === RUN   TestCacheRuntimeExpiresEntries
+2026-12-07T02:07:32.7337192Z --- PASS: TestCacheRuntimeExpiresEntries (0.00s)
+2026-12-07T02:07:32.7337533Z === RUN   TestCacheRuntimeOriginFillThenHit
+2026-12-07T02:07:32.7337878Z --- PASS: TestCacheRuntimeOriginFillThenHit (0.00s)
+2026-12-07T02:07:32.7338228Z === RUN   TestCanonicalCacheKeyStable
+2026-12-07T02:07:32.7338540Z --- PASS: TestCanonicalCacheKeyStable (0.00s)
+2026-12-07T02:07:32.7338868Z === RUN   TestCacheAdmissionRejectsOversize
+2026-12-07T02:07:32.7339213Z --- PASS: TestCacheAdmissionRejectsOversize (0.00s)
+2026-12-07T02:07:32.7339584Z === RUN   TestCacheAdmissionEvictsLeastRecentlyUsed
+2026-12-07T02:07:32.7339982Z --- PASS: TestCacheAdmissionEvictsLeastRecentlyUsed (0.00s)
+2026-12-07T02:07:32.7340389Z === RUN   TestCacheAdmissionIgnoresExpiredEntries
+2026-12-07T02:07:32.7340779Z --- PASS: TestCacheAdmissionIgnoresExpiredEntries (0.00s)
+2026-12-07T02:07:32.7341151Z === RUN   TestCacheAdmissionCapsTTL
+2026-12-07T02:07:32.7341455Z --- PASS: TestCacheAdmissionCapsTTL (0.00s)
+2026-12-07T02:07:32.7341787Z === RUN   TestCacheHTTPHandlerMissFillThenHit
+2026-12-07T02:07:32.7342150Z --- PASS: TestCacheHTTPHandlerMissFillThenHit (0.00s)
+2026-12-07T02:07:32.7342521Z === RUN   TestCacheHTTPHandlerHealthAndMetrics
+2026-12-07T02:07:32.7342896Z --- PASS: TestCacheHTTPHandlerHealthAndMetrics (0.00s)
+2026-12-07T02:07:32.7343236Z === RUN   TestHTTPCacheOrigin
+2026-12-07T02:07:32.7343508Z --- PASS: TestHTTPCacheOrigin (0.00s)
+2026-12-07T02:07:32.7343809Z === RUN   TestCacheHTTPHeadHasNoBody
+2026-12-07T02:07:32.7344229Z --- PASS: TestCacheHTTPHeadHasNoBody (0.00s)
+2026-12-07T02:07:32.7344554Z === RUN   TestCacheHTTPRangeAndConditional
+2026-12-07T02:07:32.7344890Z --- PASS: TestCacheHTTPRangeAndConditional (0.00s)
+2026-12-07T02:07:32.7345216Z === RUN   TestCacheHTTPAuth
+2026-12-07T02:07:32.7345480Z --- PASS: TestCacheHTTPAuth (0.00s)
+2026-12-07T02:07:32.7345807Z === RUN   TestCacheHTTPServiceNonLoopbackRequiresAuth
+2026-12-07T02:07:32.7346224Z --- PASS: TestCacheHTTPServiceNonLoopbackRequiresAuth (0.00s)
+2026-12-07T02:07:32.7346765Z === RUN   TestSyncerBatchesPersistsAndResumes
+2026-12-07T02:07:32.7347129Z --- PASS: TestSyncerBatchesPersistsAndResumes (0.00s)
+2026-12-07T02:07:32.7347501Z === RUN   TestSyncerDetectsReorgAndResetsProjection
+2026-12-07T02:07:32.7348007Z --- PASS: TestSyncerDetectsReorgAndResetsProjection (0.00s)
+2026-12-07T02:07:32.7348409Z === RUN   TestSyncerRejectsRemovedOrOutOfRangeLogs
+2026-12-07T02:07:32.7348801Z --- PASS: TestSyncerRejectsRemovedOrOutOfRangeLogs (0.00s)
+2026-12-07T02:07:32.7349170Z === RUN   TestFileCursorStoreIsRestartSafe
+2026-12-07T02:07:32.7349505Z --- PASS: TestFileCursorStoreIsRestartSafe (0.00s)
+2026-12-07T02:07:32.7349902Z === RUN   TestRPCBackendDecodesCanonicalEthereumResponses
+2026-12-07T02:07:32.7350351Z --- PASS: TestRPCBackendDecodesCanonicalEthereumResponses (0.00s)
+2026-12-07T02:07:32.7350828Z === RUN   TestGatewayDeveloperAPIRetrievesPublicObject
+2026-12-07T02:07:32.7351256Z --- PASS: TestGatewayDeveloperAPIRetrievesPublicObject (0.00s)
+2026-12-07T02:07:32.7351727Z === RUN   TestGatewayDeveloperAPIRejectsInvalidObjectReference
+2026-12-07T02:07:32.7352217Z --- PASS: TestGatewayDeveloperAPIRejectsInvalidObjectReference (0.00s)
+2026-12-07T02:07:32.7352706Z === RUN   TestGatewayDeveloperAPIRejectsUnsupportedVersion
+2026-12-07T02:07:32.7353171Z --- PASS: TestGatewayDeveloperAPIRejectsUnsupportedVersion (0.00s)
+2026-12-07T02:07:32.7353664Z === RUN   TestGatewayDeveloperAPIPrivateAccessRemainsDefaultDeny
+2026-12-07T02:07:32.7354291Z --- PASS: TestGatewayDeveloperAPIPrivateAccessRemainsDefaultDeny (0.00s)
+2026-12-07T02:07:32.7354832Z === RUN   TestGatewayDeveloperAPIPrivateAccessUsesExistingAuthorizer
+2026-12-07T02:07:32.7355385Z --- PASS: TestGatewayDeveloperAPIPrivateAccessUsesExistingAuthorizer (0.00s)
+2026-12-07T02:07:32.7355942Z === RUN   TestGatewayDeveloperAPIPreservesSelectedProviderMetadata
+2026-12-07T02:07:32.7356471Z --- PASS: TestGatewayDeveloperAPIPreservesSelectedProviderMetadata (0.00s)
+2026-12-07T02:07:32.7357032Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata
+2026-12-07T02:07:32.7357658Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-subject
+2026-12-07T02:07:32.7358337Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-session
+2026-12-07T02:07:32.7359221Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-capability
+2026-12-07T02:07:32.7359921Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/wrong-capability
+2026-12-07T02:07:32.7360625Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/whitespace-subject
+2026-12-07T02:07:32.7361323Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/whitespace-session
+2026-12-07T02:07:32.7362011Z === RUN   TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/unknown-mode
+2026-12-07T02:07:32.7362660Z --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata (0.00s)
+2026-12-07T02:07:32.7363464Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-subject (0.00s)
+2026-12-07T02:07:32.7364598Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-session (0.00s)
+2026-12-07T02:07:32.7365490Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/missing-capability (0.00s)
+2026-12-07T02:07:32.7366372Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/wrong-capability (0.00s)
+2026-12-07T02:07:32.7367239Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/whitespace-subject (0.00s)
+2026-12-07T02:07:32.7368116Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/whitespace-session (0.00s)
+2026-12-07T02:07:32.7368965Z     --- PASS: TestDeveloperPrivateReadRejectsIncompleteOrInvalidAuthMetadata/unknown-mode (0.00s)
+2026-12-07T02:07:32.7369562Z === RUN   TestDeveloperPrivateReadPreservesAuthorizerDeny
+2026-12-07T02:07:32.7370025Z --- PASS: TestDeveloperPrivateReadPreservesAuthorizerDeny (0.00s)
+2026-12-07T02:07:32.7370637Z === RUN   TestDeveloperPublicReadDoesNotPromotePrivateMetadata
+2026-12-07T02:07:32.7371154Z --- PASS: TestDeveloperPublicReadDoesNotPromotePrivateMetadata (0.00s)
+2026-12-07T02:07:32.7371859Z === RUN   TestDeveloperResourceDirectoryDiscoveryIsDeterministicAndNonAuthoritative
+2026-12-07T02:07:32.7372565Z --- PASS: TestDeveloperResourceDirectoryDiscoveryIsDeterministicAndNonAuthoritative (0.00s)
+2026-12-07T02:07:32.7373194Z === RUN   TestDeveloperResourceDirectoryNormalizesCapabilityRequest
+2026-12-07T02:07:32.7373750Z --- PASS: TestDeveloperResourceDirectoryNormalizesCapabilityRequest (0.00s)
+2026-12-07T02:07:32.7374455Z === RUN   TestDeveloperResourceDirectoryRejectsInvalidCapabilityAndVersion
+2026-12-07T02:07:32.7375067Z --- PASS: TestDeveloperResourceDirectoryRejectsInvalidCapabilityAndVersion (0.00s)
+2026-12-07T02:07:32.7375593Z === RUN   TestDeveloperResourceDirectoryBoundsResults
+2026-12-07T02:07:32.7376022Z --- PASS: TestDeveloperResourceDirectoryBoundsResults (0.00s)
+2026-12-07T02:07:32.7376461Z === RUN   TestDeveloperResourceDirectoryDegradedFiltering
+2026-12-07T02:07:32.7376919Z --- PASS: TestDeveloperResourceDirectoryDegradedFiltering (0.00s)
+2026-12-07T02:07:32.7377482Z === RUN   TestDeveloperResourceDirectoryRejectsNonServingStateFromDiscovery
+2026-12-07T02:07:32.7378123Z --- PASS: TestDeveloperResourceDirectoryRejectsNonServingStateFromDiscovery (0.00s)
+2026-12-07T02:07:32.7378767Z === RUN   TestDeveloperResourceDirectoryStatusProjectsRuntimeWithoutAuthority
+2026-12-07T02:07:32.7379410Z --- PASS: TestDeveloperResourceDirectoryStatusProjectsRuntimeWithoutAuthority (0.00s)
+2026-12-07T02:07:32.7379976Z === RUN   TestDeveloperCacheStatusFreshExpiredAndMissing
+2026-12-07T02:07:32.7380434Z --- PASS: TestDeveloperCacheStatusFreshExpiredAndMissing (0.00s)
+2026-12-07T02:07:32.7380986Z === RUN   TestDeveloperRepairStatusKeepsRepairSeparateFromCanonicalSettlement
+2026-12-07T02:07:32.7381628Z --- PASS: TestDeveloperRepairStatusKeepsRepairSeparateFromCanonicalSettlement (0.00s)
+2026-12-07T02:07:32.7382215Z === RUN   TestDeveloperRepairStatusRejectsIdentitySubstitution
+2026-12-07T02:07:32.7382717Z --- PASS: TestDeveloperRepairStatusRejectsIdentitySubstitution (0.00s)
+2026-12-07T02:07:32.7383447Z === RUN   TestDeveloperGatewayHelperReportsCacheToStoreFallback
+2026-12-07T02:07:32.7403279Z --- PASS: TestDeveloperGatewayHelperReportsCacheToStoreFallback (0.00s)
+2026-12-07T02:07:32.7404346Z === RUN   TestDeveloperGatewayHelperCanForbidStoreFallbackIncludingDiscovery
+2026-12-07T02:07:32.7405445Z --- PASS: TestDeveloperGatewayHelperCanForbidStoreFallbackIncludingDiscovery (0.00s)
+2026-12-07T02:07:32.7405993Z === RUN   TestDeveloperGatewayHelperCanForbidCache
+2026-12-07T02:07:32.7406416Z --- PASS: TestDeveloperGatewayHelperCanForbidCache (0.00s)
+2026-12-07T02:07:32.7406907Z === RUN   TestDeveloperHTTPGetReturnsVerifiedPayloadAndRouteMetadata
+2026-12-07T02:07:32.7407470Z --- PASS: TestDeveloperHTTPGetReturnsVerifiedPayloadAndRouteMetadata (0.00s)
+2026-12-07T02:07:32.7407994Z === RUN   TestDeveloperHTTPHeadReturnsHeadersWithoutBody
+2026-12-07T02:07:32.7408445Z --- PASS: TestDeveloperHTTPHeadReturnsHeadersWithoutBody (0.00s)
+2026-12-07T02:07:32.7408898Z === RUN   TestDeveloperHTTPRangeAndConditionalRequests
+2026-12-07T02:07:32.7409353Z --- PASS: TestDeveloperHTTPRangeAndConditionalRequests (0.00s)
+2026-12-07T02:07:32.7409812Z === RUN   TestDeveloperHTTPUsesDeterministicJSONErrors
+2026-12-07T02:07:32.7410257Z --- PASS: TestDeveloperHTTPUsesDeterministicJSONErrors (0.00s)
+2026-12-07T02:07:32.7410711Z === RUN   TestDeveloperHTTPPrivateAccessRemainsDefaultDeny
+2026-12-07T02:07:32.7411175Z --- PASS: TestDeveloperHTTPPrivateAccessRemainsDefaultDeny (0.00s)
+2026-12-07T02:07:32.7411658Z === RUN   TestDeveloperHTTPDoesNotTrustForwardedIdentityHeaders
+2026-12-07T02:07:32.7412191Z --- PASS: TestDeveloperHTTPDoesNotTrustForwardedIdentityHeaders (0.00s)
+2026-12-07T02:07:32.7412694Z === RUN   TestDeveloperHTTPRejectsBodiesAndOversizedRequests
+2026-12-07T02:07:32.7413596Z --- PASS: TestDeveloperHTTPRejectsBodiesAndOversizedRequests (0.00s)
+2026-12-07T02:07:32.7414657Z === RUN   TestDeveloperHTTPAppliesRequestTimeout
+2026-12-07T02:07:32.7415394Z --- PASS: TestDeveloperHTTPAppliesRequestTimeout (0.00s)
+2026-12-07T02:07:32.7416302Z === RUN   TestDeveloperHTTPMapsUnavailableResource
+2026-12-07T02:07:32.7416730Z --- PASS: TestDeveloperHTTPMapsUnavailableResource (0.00s)
+2026-12-07T02:07:32.7417167Z === RUN   TestDeveloperHTTPServiceRejectsUnsafePublicBind
+2026-12-07T02:07:32.7417620Z --- PASS: TestDeveloperHTTPServiceRejectsUnsafePublicBind (0.00s)
+2026-12-07T02:07:32.7418053Z === RUN   TestDeveloperHTTPPrivateRetrievalNoStore
+2026-12-07T02:07:32.7418457Z --- PASS: TestDeveloperHTTPPrivateRetrievalNoStore (0.00s)
+2026-12-07T02:07:32.7418914Z === RUN   TestDeveloperHTTPPrivateErrorsNoStorePublicUnchanged
+2026-12-07T02:07:32.7419412Z --- PASS: TestDeveloperHTTPPrivateErrorsNoStorePublicUnchanged (0.00s)
+2026-12-07T02:07:32.7419883Z === RUN   TestDeveloperManifestRejectsMalformedDigests
+2026-12-07T02:07:32.7420361Z === RUN   TestDeveloperManifestRejectsMalformedDigests/object-content-root
+2026-12-07T02:07:32.7420915Z === RUN   TestDeveloperManifestRejectsMalformedDigests/encryption-commitment
+2026-12-07T02:07:32.7421446Z === RUN   TestDeveloperManifestRejectsMalformedDigests/erasure-root
+2026-12-07T02:07:32.7421922Z === RUN   TestDeveloperManifestRejectsMalformedDigests/shard-root
+2026-12-07T02:07:32.7422390Z --- PASS: TestDeveloperManifestRejectsMalformedDigests (0.00s)
+2026-12-07T02:07:32.7423016Z     --- PASS: TestDeveloperManifestRejectsMalformedDigests/object-content-root (0.00s)
+2026-12-07T02:07:32.7423737Z     --- PASS: TestDeveloperManifestRejectsMalformedDigests/encryption-commitment (0.00s)
+2026-12-07T02:07:32.7424680Z     --- PASS: TestDeveloperManifestRejectsMalformedDigests/erasure-root (0.00s)
+2026-12-07T02:07:32.7425322Z     --- PASS: TestDeveloperManifestRejectsMalformedDigests/shard-root (0.00s)
+2026-12-07T02:07:32.7425859Z === RUN   TestDeveloperManifestHashStableAcrossManyShardPermutations
+2026-12-07T02:07:32.7426415Z --- PASS: TestDeveloperManifestHashStableAcrossManyShardPermutations (0.00s)
+2026-12-07T02:07:32.7426928Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash
+2026-12-07T02:07:32.7427365Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/object
+2026-12-07T02:07:32.7427843Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/content-root
+2026-12-07T02:07:32.7428335Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/encryption
+2026-12-07T02:07:32.7428812Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/erasure
+2026-12-07T02:07:32.7429277Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/shard-root
+2026-12-07T02:07:32.7429749Z === RUN   TestDeveloperManifestImmutableFieldsChangeHash/shard-size
+2026-12-07T02:07:32.7430221Z --- PASS: TestDeveloperManifestImmutableFieldsChangeHash (0.00s)
+2026-12-07T02:07:32.7430795Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/object (0.00s)
+2026-12-07T02:07:32.7431426Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/content-root (0.00s)
+2026-12-07T02:07:32.7432070Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/encryption (0.00s)
+2026-12-07T02:07:32.7432689Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/erasure (0.00s)
+2026-12-07T02:07:32.7433319Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/shard-root (0.00s)
+2026-12-07T02:07:32.7433943Z     --- PASS: TestDeveloperManifestImmutableFieldsChangeHash/shard-size (0.00s)
+2026-12-07T02:07:32.7434737Z === RUN   TestDeveloperObjectRefRejectsPartiallyBackedDescriptor
+2026-12-07T02:07:32.7435258Z --- PASS: TestDeveloperObjectRefRejectsPartiallyBackedDescriptor (0.00s)
+2026-12-07T02:07:32.7435795Z === RUN   TestBuildDeveloperManifestIsDeterministicAcrossShardOrder
+2026-12-07T02:07:32.7436334Z --- PASS: TestBuildDeveloperManifestIsDeterministicAcrossShardOrder (0.00s)
+2026-12-07T02:07:32.7436854Z === RUN   TestManifestHashIgnoresPlacementAndLivenessRotation
+2026-12-07T02:07:32.7437479Z --- PASS: TestManifestHashIgnoresPlacementAndLivenessRotation (0.00s)
+2026-12-07T02:07:32.7437926Z === RUN   TestDeveloperShardRootMatchesSHA256
+2026-12-07T02:07:32.7438302Z --- PASS: TestDeveloperShardRootMatchesSHA256 (0.00s)
+2026-12-07T02:07:32.7438842Z === RUN   TestBuildDeveloperManifestRejectsDuplicateShardIndex
+2026-12-07T02:07:32.7439347Z --- PASS: TestBuildDeveloperManifestRejectsDuplicateShardIndex (0.00s)
+2026-12-07T02:07:32.7439857Z === RUN   TestBuildDeveloperManifestRejectsPartialBackingIdentity
+2026-12-07T02:07:32.7440371Z --- PASS: TestBuildDeveloperManifestRejectsPartialBackingIdentity (0.00s)
+2026-12-07T02:07:32.7440847Z === RUN   TestSealReadinessIsSeparateFromRetrievability
+2026-12-07T02:07:32.7441282Z --- PASS: TestSealReadinessIsSeparateFromRetrievability (0.00s)
+2026-12-07T02:07:32.7441689Z === RUN   TestSealedIncompleteManifestRejected
+2026-12-07T02:07:32.7442051Z --- PASS: TestSealedIncompleteManifestRejected (0.00s)
+2026-12-07T02:07:32.7442413Z === RUN   TestIncompleteManifestIsNotSealReady
+2026-12-07T02:07:32.7442779Z --- PASS: TestIncompleteManifestIsNotSealReady (0.00s)
+2026-12-07T02:07:32.7443207Z === RUN   TestDeveloperPlacementCompatiblePreservesShardIdentity
+2026-12-07T02:07:32.7443724Z --- PASS: TestDeveloperPlacementCompatiblePreservesShardIdentity (0.00s)
+2026-12-07T02:07:32.7444394Z === RUN   TestDeveloperObjectRefFromManifestRequiresCanonicalManifestID
+2026-12-07T02:07:32.7444975Z --- PASS: TestDeveloperObjectRefFromManifestRequiresCanonicalManifestID (0.00s)
+2026-12-07T02:07:32.7445473Z === RUN   TestDeveloperObjectRefRequiresBackedShard
+2026-12-07T02:07:32.7445870Z --- PASS: TestDeveloperObjectRefRequiresBackedShard (0.00s)
+2026-12-07T02:07:32.7446329Z === RUN   TestDeveloperUploadPrepareSelectsQualifiedStoreProvider
+2026-12-07T02:07:32.7446852Z --- PASS: TestDeveloperUploadPrepareSelectsQualifiedStoreProvider (0.00s)
+2026-12-07T02:07:32.7447383Z === RUN   TestDeveloperUploadPrepareRequiresCanonicalPreconditions
+2026-12-07T02:07:32.7447913Z --- PASS: TestDeveloperUploadPrepareRequiresCanonicalPreconditions (0.00s)
+2026-12-07T02:07:32.7448437Z === RUN   TestDeveloperUploadPrepareEnforcesMaximumObjectSize
+2026-12-07T02:07:32.7448922Z --- PASS: TestDeveloperUploadPrepareEnforcesMaximumObjectSize (0.00s)
+2026-12-07T02:07:32.7449413Z === RUN   TestDeveloperUploadIngestVerifiesBeforeProviderWrite
+2026-12-07T02:07:32.7449898Z --- PASS: TestDeveloperUploadIngestVerifiesBeforeProviderWrite (0.00s)
+2026-12-07T02:07:32.7450476Z === RUN   TestDeveloperUploadIngestRejectsSizeMismatchBeforeProviderWrite
+2026-12-07T02:07:32.7451071Z --- PASS: TestDeveloperUploadIngestRejectsSizeMismatchBeforeProviderWrite (0.00s)
+2026-12-07T02:07:32.7451667Z === RUN   TestDeveloperUploadIngestRejectsRootMismatchBeforeProviderWrite
+2026-12-07T02:07:32.7452254Z --- PASS: TestDeveloperUploadIngestRejectsRootMismatchBeforeProviderWrite (0.00s)
+2026-12-07T02:07:32.7452789Z === RUN   TestDeveloperUploadIngestIsIdempotentAfterSuccess
+2026-12-07T02:07:32.7453258Z --- PASS: TestDeveloperUploadIngestIsIdempotentAfterSuccess (0.00s)
+2026-12-07T02:07:32.7453765Z === RUN   TestDeveloperUploadFailedProviderWriteDoesNotCreateReceipt
+2026-12-07T02:07:32.7454414Z --- PASS: TestDeveloperUploadFailedProviderWriteDoesNotCreateReceipt (0.00s)
+2026-12-07T02:07:32.7454945Z === RUN   TestDeveloperUploadCancellationPreventsProviderWrite
+2026-12-07T02:07:32.7455426Z --- PASS: TestDeveloperUploadCancellationPreventsProviderWrite (0.00s)
+2026-12-07T02:07:32.7455872Z === RUN   TestGatewayAbuseGuardRateLimitAndRecovery
+2026-12-07T02:07:32.7456268Z --- PASS: TestGatewayAbuseGuardRateLimitAndRecovery (0.06s)
+2026-12-07T02:07:32.7456686Z === RUN   TestGatewayAbuseGuardSeparatesClientAddresses
+2026-12-07T02:07:32.7457115Z --- PASS: TestGatewayAbuseGuardSeparatesClientAddresses (0.00s)
+2026-12-07T02:07:32.7457556Z === RUN   TestGatewayAbuseGuardConcurrencyLimitAndRecovery
+2026-12-07T02:07:32.7458006Z --- PASS: TestGatewayAbuseGuardConcurrencyLimitAndRecovery (0.00s)
+2026-12-07T02:07:32.7458428Z === RUN   TestGatewayHTTPServicePolicyValidation
+2026-12-07T02:07:32.7458930Z --- PASS: TestGatewayHTTPServicePolicyValidation (0.00s)
+2026-12-07T02:07:32.7459361Z === RUN   TestGatewayPrivateAccessFailsClosedWithoutAuthorizer
+2026-12-07T02:07:32.7459847Z --- PASS: TestGatewayPrivateAccessFailsClosedWithoutAuthorizer (0.00s)
+2026-12-07T02:07:32.7460502Z === RUN   TestGatewayPrivateAccessRequiresReadCapabilityAndSessionIdentity
+2026-12-07T02:07:32.7461114Z --- PASS: TestGatewayPrivateAccessRequiresReadCapabilityAndSessionIdentity (0.00s)
+2026-12-07T02:07:32.7461706Z === RUN   TestGatewayPrivateAccessAuthorizerRunsBeforeDiscoveryAndFetch
+2026-12-07T02:07:32.7462278Z --- PASS: TestGatewayPrivateAccessAuthorizerRunsBeforeDiscoveryAndFetch (0.00s)
+2026-12-07T02:07:32.7462803Z === RUN   TestGatewayPrivateAccessAuthorizedRoutesNormally
+2026-12-07T02:07:32.7463252Z --- PASS: TestGatewayPrivateAccessAuthorizedRoutesNormally (0.00s)
+2026-12-07T02:07:32.7463702Z === RUN   TestGatewayPublicAccessDoesNotRequireAuthorizer
+2026-12-07T02:07:32.7464366Z --- PASS: TestGatewayPublicAccessDoesNotRequireAuthorizer (0.00s)
+2026-12-07T02:07:32.7464793Z === RUN   TestGatewayHealthDegradesAndRecovers
+2026-12-07T02:07:32.7465158Z --- PASS: TestGatewayHealthDegradesAndRecovers (0.00s)
+2026-12-07T02:07:32.7465551Z === RUN   TestGatewayHealthEndpointsAndMetricsIsolation
+2026-12-07T02:07:32.7465972Z --- PASS: TestGatewayHealthEndpointsAndMetricsIsolation (0.00s)
+2026-12-07T02:07:32.7466397Z === RUN   TestGatewayReadinessReturns503WhenDegraded
+2026-12-07T02:07:32.7466789Z --- PASS: TestGatewayReadinessReturns503WhenDegraded (0.00s)
+2026-12-07T02:07:32.7467165Z === RUN   TestGatewayHTTPETagAndIfNoneMatch
+2026-12-07T02:07:32.7467508Z --- PASS: TestGatewayHTTPETagAndIfNoneMatch (0.00s)
+2026-12-07T02:07:32.7467843Z === RUN   TestGatewayHTTPByteRanges
+2026-12-07T02:07:32.7468135Z --- PASS: TestGatewayHTTPByteRanges (0.00s)
+2026-12-07T02:07:32.7468498Z === RUN   TestGatewayHTTPRejectsUnsatisfiableOrMultiRange
+2026-12-07T02:07:32.7468940Z --- PASS: TestGatewayHTTPRejectsUnsatisfiableOrMultiRange (0.00s)
+2026-12-07T02:07:32.7469365Z === RUN   TestGatewayHTTPHandlerPublicGETAndHEAD
+2026-12-07T02:07:32.7469740Z --- PASS: TestGatewayHTTPHandlerPublicGETAndHEAD (0.00s)
+2026-12-07T02:07:32.7470106Z === RUN   TestGatewayHTTPHandlerPrivateAccess
+2026-12-07T02:07:32.7470466Z --- PASS: TestGatewayHTTPHandlerPrivateAccess (0.00s)
+2026-12-07T02:07:32.7470858Z === RUN   TestGatewayHTTPHandlerRejectsMalformedRequest
+2026-12-07T02:07:32.7471277Z --- PASS: TestGatewayHTTPHandlerRejectsMalformedRequest (0.00s)
+2026-12-07T02:07:32.7471695Z === RUN   TestGatewayHTTPMetricsObserveSafeDimensions
+2026-12-07T02:07:32.7472103Z --- PASS: TestGatewayHTTPMetricsObserveSafeDimensions (0.00s)
+2026-12-07T02:07:32.7472540Z === RUN   TestGatewaySlogObserverDoesNotLeakRequestSecrets
+2026-12-07T02:07:32.7472992Z --- PASS: TestGatewaySlogObserverDoesNotLeakRequestSecrets (0.00s)
+2026-12-07T02:07:32.7473400Z === RUN   TestGatewayHTTPMetricsStatusClasses
+2026-12-07T02:07:32.7473750Z --- PASS: TestGatewayHTTPMetricsStatusClasses (0.00s)
+2026-12-07T02:07:32.7474255Z === RUN   TestGatewayHTTPRetryTransientStatusThenSuccess
+2026-12-07T02:07:32.7474692Z --- PASS: TestGatewayHTTPRetryTransientStatusThenSuccess (0.00s)
+2026-12-07T02:07:32.7475122Z === RUN   TestGatewayHTTPRetryDoesNotRetryPermanent4xx
+2026-12-07T02:07:32.7475544Z --- PASS: TestGatewayHTTPRetryDoesNotRetryPermanent4xx (0.00s)
+2026-12-07T02:07:32.7475954Z === RUN   TestGatewayHTTPRetryExhaustionIsBounded
+2026-12-07T02:07:32.7476337Z --- PASS: TestGatewayHTTPRetryExhaustionIsBounded (0.00s)
+2026-12-07T02:07:32.7476754Z === RUN   TestGatewayHTTPRetryCancellationInterruptsBackoff
+2026-12-07T02:07:32.7477216Z --- PASS: TestGatewayHTTPRetryCancellationInterruptsBackoff (0.00s)
+2026-12-07T02:07:32.7477666Z === RUN   TestGatewayRetryBackoffCapsDeterministically
+2026-12-07T02:07:32.7478091Z --- PASS: TestGatewayRetryBackoffCapsDeterministically (0.00s)
+2026-12-07T02:07:32.7478471Z === RUN   TestGatewayRouterCacheFirst
+2026-12-07T02:07:32.7478779Z --- PASS: TestGatewayRouterCacheFirst (0.00s)
+2026-12-07T02:07:32.7479257Z === RUN   TestGatewayRouterFallsBackToStore
+2026-12-07T02:07:32.7479606Z --- PASS: TestGatewayRouterFallsBackToStore (0.00s)
+2026-12-07T02:07:32.7480006Z === RUN   TestGatewayRouterRejectsCorruptSourceAndContinues
+2026-12-07T02:07:32.7480576Z --- PASS: TestGatewayRouterRejectsCorruptSourceAndContinues (0.00s)
+2026-12-07T02:07:32.7480985Z === RUN   TestGatewayRouterFailsClosed
+2026-12-07T02:07:32.7481298Z --- PASS: TestGatewayRouterFailsClosed (0.00s)
+2026-12-07T02:07:32.7481734Z === RUN   TestGatewayRouterDiscoveryFiltersAndFailsOverDeterministically
+2026-12-07T02:07:32.7482314Z --- PASS: TestGatewayRouterDiscoveryFiltersAndFailsOverDeterministically (0.00s)
+2026-12-07T02:07:32.7482821Z === RUN   TestGatewayRouterDiscoveryTieBreakAndDedup
+2026-12-07T02:07:32.7483234Z --- PASS: TestGatewayRouterDiscoveryTieBreakAndDedup (0.00s)
+2026-12-07T02:07:32.7483668Z === RUN   TestGatewayRouterDiscoveryFailureFallsBackToStatic
+2026-12-07T02:07:32.7484245Z --- PASS: TestGatewayRouterDiscoveryFailureFallsBackToStatic (0.00s)
+2026-12-07T02:07:32.7484658Z === RUN   TestGatewayHTTPSources
+2026-12-07T02:07:32.7484938Z --- PASS: TestGatewayHTTPSources (0.02s)
+2026-12-07T02:07:32.7485297Z === RUN   TestGatewayNonLoopbackRequiresTLSAndAllowedHosts
+2026-12-07T02:07:32.7485756Z --- PASS: TestGatewayNonLoopbackRequiresTLSAndAllowedHosts (0.00s)
+2026-12-07T02:07:32.7486158Z === RUN   TestGatewayTLSPairRequired
+2026-12-07T02:07:32.7486458Z --- PASS: TestGatewayTLSPairRequired (0.00s)
+2026-12-07T02:07:32.7486778Z === RUN   TestGatewayAllowedHostValidation
+2026-12-07T02:07:32.7487114Z --- PASS: TestGatewayAllowedHostValidation (0.00s)
+2026-12-07T02:07:32.7487456Z === RUN   TestGatewayHostGuardExactMatch
+2026-12-07T02:07:32.7487776Z --- PASS: TestGatewayHostGuardExactMatch (0.00s)
+2026-12-07T02:07:32.7488124Z === RUN   TestGatewayLoopbackMayRemainPlainHTTP
+2026-12-07T02:07:32.7488497Z --- PASS: TestGatewayLoopbackMayRemainPlainHTTP (0.00s)
+2026-12-07T02:07:32.7488915Z === RUN   TestProductionCredentialRotationOverlapAndExpiry
+2026-12-07T02:07:32.7489374Z --- PASS: TestProductionCredentialRotationOverlapAndExpiry (0.00s)
+2026-12-07T02:07:32.7489869Z === RUN   TestProductionCredentialImmediateRotationRevokesOldSecret
+2026-12-07T02:07:32.7490410Z --- PASS: TestProductionCredentialImmediateRotationRevokesOldSecret (0.00s)
+2026-12-07T02:07:32.7490898Z === RUN   TestProductionCredentialCompromiseRecovery
+2026-12-07T02:07:32.7491301Z --- PASS: TestProductionCredentialCompromiseRecovery (0.00s)
+2026-12-07T02:07:32.7491749Z === RUN   TestProductionCredentialRotationRequiresCurrentSecret
+2026-12-07T02:07:32.7492260Z --- PASS: TestProductionCredentialRotationRequiresCurrentSecret (0.00s)
+2026-12-07T02:07:32.7492760Z === RUN   TestProductionCredentialSnapshotRedactsSecretMaterial
+2026-12-07T02:07:32.7493254Z --- PASS: TestProductionCredentialSnapshotRedactsSecretMaterial (0.00s)
+2026-12-07T02:07:32.7493747Z === RUN   TestProductionCredentialConcurrentRotationValidation
+2026-12-07T02:07:32.7494349Z --- PASS: TestProductionCredentialConcurrentRotationValidation (0.00s)
+2026-12-07T02:07:32.7494880Z === RUN   TestProductionDRBackupAndRestoreReconcilesCanonicalIdentity
+2026-12-07T02:07:32.7495435Z --- PASS: TestProductionDRBackupAndRestoreReconcilesCanonicalIdentity (0.00s)
+2026-12-07T02:07:32.7495979Z === RUN   TestProductionDRRestoreRejectsCanonicalPlacementRewrite
+2026-12-07T02:07:32.7496505Z --- PASS: TestProductionDRRestoreRejectsCanonicalPlacementRewrite (0.00s)
+2026-12-07T02:07:32.7496972Z === RUN   TestProductionDRRestoreEnforcesRPOAndRTO
+2026-12-07T02:07:32.7497369Z --- PASS: TestProductionDRRestoreEnforcesRPOAndRTO (0.00s)
+2026-12-07T02:07:32.7497803Z === RUN   TestProductionDRRestoreRejectsTopologySubstitution
+2026-12-07T02:07:32.7498279Z --- PASS: TestProductionDRRestoreRejectsTopologySubstitution (0.00s)
+2026-12-07T02:07:32.7498735Z === RUN   TestProductionDiscoveryIsolatesFailedProvider
+2026-12-07T02:07:32.7499163Z --- PASS: TestProductionDiscoveryIsolatesFailedProvider (0.00s)
+2026-12-07T02:07:32.7499631Z === RUN   TestProductionDiscoveryFailsClosedWhenAllProvidersFail
+2026-12-07T02:07:32.7500260Z --- PASS: TestProductionDiscoveryFailsClosedWhenAllProvidersFail (0.00s)
+2026-12-07T02:07:32.7500783Z === RUN   TestProductionDiscoveryFiltersMalformedOrStaleEndpoints
+2026-12-07T02:07:32.7501402Z --- PASS: TestProductionDiscoveryFiltersMalformedOrStaleEndpoints (0.00s)
+2026-12-07T02:07:32.7501940Z === RUN   TestProductionGatewayRejectsCorruptCacheAndUsesVerifiedStore
+2026-12-07T02:07:32.7502509Z --- PASS: TestProductionGatewayRejectsCorruptCacheAndUsesVerifiedStore (0.00s)
+2026-12-07T02:07:32.7503036Z === RUN   TestProductionGatewayCancellationBoundsTimeoutStorm
+2026-12-07T02:07:32.7503513Z --- PASS: TestProductionGatewayCancellationBoundsTimeoutStorm (0.02s)
+2026-12-07T02:07:32.7503966Z === RUN   TestProductionPrivateReadSpoofFailsClosed
+2026-12-07T02:07:32.7504588Z --- PASS: TestProductionPrivateReadSpoofFailsClosed (0.00s)
+2026-12-07T02:07:32.7505003Z === RUN   TestProductionProviderDisappearanceAndRejoin
+2026-12-07T02:07:32.7505433Z --- PASS: TestProductionProviderDisappearanceAndRejoin (0.00s)
+2026-12-07T02:07:32.7505851Z === RUN   TestProductionConcurrentRetrievalCapacity
+2026-12-07T02:07:32.7506246Z --- PASS: TestProductionConcurrentRetrievalCapacity (0.00s)
+2026-12-07T02:07:32.7506637Z === RUN   TestProductionDiscoveryChurnUnderLoad
+2026-12-07T02:07:32.7507010Z --- PASS: TestProductionDiscoveryChurnUnderLoad (0.01s)
+2026-12-07T02:07:32.7507395Z === RUN   TestProductionGatewayConcurrentRangeLoad
+2026-12-07T02:07:32.7507789Z --- PASS: TestProductionGatewayConcurrentRangeLoad (0.00s)
+2026-12-07T02:07:32.7508205Z === RUN   TestProductionCancellationLoadDoesNotLeakWorkers
+2026-12-07T02:07:32.7508657Z --- PASS: TestProductionCancellationLoadDoesNotLeakWorkers (0.01s)
+2026-12-07T02:07:32.7509163Z === RUN   TestProductionAlertsCoverServiceCapacityRepairAndIntegrity
+2026-12-07T02:07:32.7509708Z --- PASS: TestProductionAlertsCoverServiceCapacityRepairAndIntegrity (0.00s)
+2026-12-07T02:07:32.7510209Z === RUN   TestProductionAlertsMapEveryResourceCapability
+2026-12-07T02:07:32.7510647Z --- PASS: TestProductionAlertsMapEveryResourceCapability (0.00s)
+2026-12-07T02:07:32.7511137Z === RUN   TestProductionSLOEvidencePassesOnlyWhenAllObjectivesMeet
+2026-12-07T02:07:32.7511842Z --- PASS: TestProductionSLOEvidencePassesOnlyWhenAllObjectivesMeet (0.00s)
+2026-12-07T02:07:32.7512318Z === RUN   TestProductionSLORejectsInvalidEvidence
+2026-12-07T02:07:32.7512707Z --- PASS: TestProductionSLORejectsInvalidEvidence (0.00s)
+2026-12-07T02:07:32.7513145Z === RUN   TestProductionUploadConcurrentReplayIsSingleFlight
+2026-12-07T02:07:32.7513625Z --- PASS: TestProductionUploadConcurrentReplayIsSingleFlight (0.00s)
+2026-12-07T02:07:32.7514313Z === RUN   TestProductionUploadRejectsOversizedIdempotencyKey
+2026-12-07T02:07:32.7514787Z --- PASS: TestProductionUploadRejectsOversizedIdempotencyKey (0.00s)
+2026-12-07T02:07:32.7515259Z === RUN   TestProductionGatewayHostGuardIgnoresForwardedHost
+2026-12-07T02:07:32.7515724Z --- PASS: TestProductionGatewayHostGuardIgnoresForwardedHost (0.00s)
+2026-12-07T02:07:32.7516216Z === RUN   TestProductionPrivateReadDefaultsDenyWithoutAuthorizer
+2026-12-07T02:07:32.7516718Z --- PASS: TestProductionPrivateReadDefaultsDenyWithoutAuthorizer (0.00s)
+2026-12-07T02:07:32.7517275Z === RUN   TestProductionDeveloperHTTPRejectsHeaderExhaustionBeforeRouting
+2026-12-07T02:07:32.7517869Z --- PASS: TestProductionDeveloperHTTPRejectsHeaderExhaustionBeforeRouting (0.00s)
+2026-12-07T02:07:32.7518434Z === RUN   TestProductionAllowedHostPolicyRejectsURLAndWildcardForms
+2026-12-07T02:07:32.7518976Z --- PASS: TestProductionAllowedHostPolicyRejectsURLAndWildcardForms (0.00s)
+2026-12-07T02:07:32.7519514Z === RUN   TestProductionTestnetEvidenceBindsDeploymentAndFingerprint
+2026-12-07T02:07:32.7520050Z --- PASS: TestProductionTestnetEvidenceBindsDeploymentAndFingerprint (0.00s)
+2026-12-07T02:07:32.7520608Z === RUN   TestProductionTestnetEvidenceFailsClosedOnMissingRequiredCheck
+2026-12-07T02:07:32.7521189Z --- PASS: TestProductionTestnetEvidenceFailsClosedOnMissingRequiredCheck (0.00s)
+2026-12-07T02:07:32.7521890Z === RUN   TestProductionTestnetEvidenceFailsClosedOnCriticalBlocker
+2026-12-07T02:07:32.7522430Z --- PASS: TestProductionTestnetEvidenceFailsClosedOnCriticalBlocker (0.00s)
+2026-12-07T02:07:32.7523036Z === RUN   TestProductionTestnetEvidenceRequiresPassingSLO
+2026-12-07T02:07:32.7523487Z --- PASS: TestProductionTestnetEvidenceRequiresPassingSLO (0.00s)
+2026-12-07T02:07:32.7523962Z === RUN   TestProductionTestnetEvidenceRejectsDeploymentMismatch
+2026-12-07T02:07:32.7524721Z --- PASS: TestProductionTestnetEvidenceRejectsDeploymentMismatch (0.00s)
+2026-12-07T02:07:32.7525204Z === RUN   TestProductionTopologyRequiresMultipleProviders
+2026-12-07T02:07:32.7525832Z --- PASS: TestProductionTopologyRequiresMultipleProviders (0.00s)
+2026-12-07T02:07:32.7526630Z === RUN   TestProductionTopologyDeterministicDiscoveryAndLifecycle
+2026-12-07T02:07:32.7527882Z --- PASS: TestProductionTopologyDeterministicDiscoveryAndLifecycle (0.00s)
+2026-12-07T02:07:32.7528992Z === RUN   TestProductionTopologyGatewayFailsOverAcrossProviders
+2026-12-07T02:07:32.7530034Z --- PASS: TestProductionTopologyGatewayFailsOverAcrossProviders (0.00s)
+2026-12-07T02:07:32.7530815Z === RUN   TestProductionTopologyDegradedEndpointsAreAdvisoryOnly
+2026-12-07T02:07:32.7531347Z --- PASS: TestProductionTopologyDegradedEndpointsAreAdvisoryOnly (0.00s)
+2026-12-07T02:07:32.7531958Z === RUN   TestProductionUpgradePlanAllowsSoftwareRollingUpgradeWithFrozenContracts
+2026-12-07T02:07:32.7532657Z --- PASS: TestProductionUpgradePlanAllowsSoftwareRollingUpgradeWithFrozenContracts (0.00s)
+2026-12-07T02:07:32.7533219Z === RUN   TestProductionUpgradeRejectsSilentAPIDrift
+2026-12-07T02:07:32.7533631Z --- PASS: TestProductionUpgradeRejectsSilentAPIDrift (0.00s)
+2026-12-07T02:07:32.7534443Z === RUN   TestProductionUpgradeRejectsSchemaDriftAndNodeSubstitution
+2026-12-07T02:07:32.7535101Z --- PASS: TestProductionUpgradeRejectsSchemaDriftAndNodeSubstitution (0.00s)
+2026-12-07T02:07:32.7535623Z === RUN   TestProductionUpgradeSupportsNoopAndRollbackPlans
+2026-12-07T02:07:32.7536098Z --- PASS: TestProductionUpgradeSupportsNoopAndRollbackPlans (0.00s)
+2026-12-07T02:07:32.7536604Z === RUN   TestProductionManifestIdentitySurvivesRuntimeUpgrade
+2026-12-07T02:07:32.7537102Z --- PASS: TestProductionManifestIdentitySurvivesRuntimeUpgrade (0.00s)
+2026-12-07T02:07:32.7537604Z === RUN   TestProjectionHydratesCanonicalAssignmentOnActivation
+2026-12-07T02:07:32.7538103Z --- PASS: TestProjectionHydratesCanonicalAssignmentOnActivation (0.00s)
+2026-12-07T02:07:32.7538641Z === RUN   TestProjectionRejectsActivationThatDisagreesWithCanonicalRead
+2026-12-07T02:07:32.7539213Z --- PASS: TestProjectionRejectsActivationThatDisagreesWithCanonicalRead (0.00s)
+2026-12-07T02:07:32.7539764Z === RUN   TestProjectionDeactivatesCompletedAgreementAndPersists
+2026-12-07T02:07:32.7540274Z --- PASS: TestProjectionDeactivatesCompletedAgreementAndPersists (0.00s)
+2026-12-07T02:07:32.7540812Z === RUN   TestSettlementOpenAttachesSettlementIDFromCanonicalAgreement
+2026-12-07T02:07:32.7541411Z --- PASS: TestSettlementOpenAttachesSettlementIDFromCanonicalAgreement (0.00s)
+2026-12-07T02:07:32.7541974Z === RUN   TestProofSchedulerOnlyReturnsOpenCanonicalWindowAndAdvances
+2026-12-07T02:07:32.7542532Z --- PASS: TestProofSchedulerOnlyReturnsOpenCanonicalWindowAndAdvances (0.00s)
+2026-12-07T02:07:32.7543030Z === RUN   TestProjectionResetClearsRuntimeAuthority
+2026-12-07T02:07:32.7543434Z --- PASS: TestProjectionResetClearsRuntimeAuthority (0.00s)
+2026-12-07T02:07:32.7543901Z === RUN   TestRPCProofSubmitterSendsCanonicalCallAndWaitsForSuccess
+2026-12-07T02:07:32.7544731Z --- PASS: TestRPCProofSubmitterSendsCanonicalCallAndWaitsForSuccess (0.00s)
+2026-12-07T02:07:32.7545221Z === RUN   TestRPCProofSubmitterRejectsRevertedReceipt
+2026-12-07T02:07:32.7545633Z --- PASS: TestRPCProofSubmitterRejectsRevertedReceipt (0.00s)
+2026-12-07T02:07:32.7546072Z === RUN   TestRPCProofSubmitterValidatesConfigurationAndProof
+2026-12-07T02:07:32.7546556Z --- PASS: TestRPCProofSubmitterValidatesConfigurationAndProof (0.00s)
+2026-12-07T02:07:32.7547170Z === RUN   TestProviderReconcilerRepairsLocalDrift
+2026-12-07T02:07:32.7547575Z --- PASS: TestProviderReconcilerRepairsLocalDrift (0.01s)
+2026-12-07T02:07:32.7547941Z === RUN   TestProviderReconcilerBackoff
+2026-12-07T02:07:32.7548378Z --- PASS: TestProviderReconcilerBackoff (0.00s)
+2026-12-07T02:07:32.7548709Z === RUN   TestRepairJobIDDeterministic
+2026-12-07T02:07:32.7549024Z --- PASS: TestRepairJobIDDeterministic (0.00s)
+2026-12-07T02:07:32.7549340Z === RUN   TestRebuildRepairJobState
+2026-12-07T02:07:32.7549639Z --- PASS: TestRebuildRepairJobState (0.00s)
+2026-12-07T02:07:32.7549948Z === RUN   TestFileRepairJournalRoundTrip
+2026-12-07T02:07:32.7550275Z --- PASS: TestFileRepairJournalRoundTrip (0.00s)
+2026-12-07T02:07:32.7550677Z === RUN   TestJournaledWriterRecordsFailureAndRetry
+2026-12-07T02:07:32.7551081Z --- PASS: TestJournaledWriterRecordsFailureAndRetry (0.00s)
+2026-12-07T02:07:32.7551482Z === RUN   TestJournalRejectsBackwardSuccessfulStage
+2026-12-07T02:07:32.7551876Z --- PASS: TestJournalRejectsBackwardSuccessfulStage (0.00s)
+2026-12-07T02:07:32.7552286Z === RUN   TestExecuteRepairSelectionOrdersLifecycle
+2026-12-07T02:07:32.7552669Z --- PASS: TestExecuteRepairSelectionOrdersLifecycle (0.00s)
+2026-12-07T02:07:32.7553085Z === RUN   TestExecuteRepairSelectionResumesPartialLifecycle
+2026-12-07T02:07:32.7553542Z --- PASS: TestExecuteRepairSelectionResumesPartialLifecycle (0.00s)
+2026-12-07T02:07:32.7554204Z === RUN   TestExecuteRepairSelectionStopsBeforePlacementOnTransferFailure
+2026-12-07T02:07:32.7554813Z --- PASS: TestExecuteRepairSelectionStopsBeforePlacementOnTransferFailure (0.00s)
+2026-12-07T02:07:32.7555349Z === RUN   TestExecuteRepairSelectionAlreadyCompleteIsNoop
+2026-12-07T02:07:32.7555802Z --- PASS: TestExecuteRepairSelectionAlreadyCompleteIsNoop (0.00s)
+2026-12-07T02:07:32.7556276Z === RUN   TestExecuteRepairSelectionRejectsMismatchedSelection
+2026-12-07T02:07:32.7556765Z --- PASS: TestExecuteRepairSelectionRejectsMismatchedSelection (0.00s)
+2026-12-07T02:07:32.7557223Z === RUN   TestEvaluateRepairResolvesPolicyAndPlans
+2026-12-07T02:07:32.7557618Z --- PASS: TestEvaluateRepairResolvesPolicyAndPlans (0.00s)
+2026-12-07T02:07:32.7558014Z === RUN   TestEvaluateRepairRejectsUnknownPolicy
+2026-12-07T02:07:32.7558401Z --- PASS: TestEvaluateRepairRejectsUnknownPolicy (0.00s)
+2026-12-07T02:07:32.7558786Z === RUN   TestEvaluateRepairRejectsManifestMismatch
+2026-12-07T02:07:32.7559180Z --- PASS: TestEvaluateRepairRejectsManifestMismatch (0.00s)
+2026-12-07T02:07:32.7559589Z === RUN   TestStaticRepairPolicyResolverBoundsTarget
+2026-12-07T02:07:32.7559995Z --- PASS: TestStaticRepairPolicyResolverBoundsTarget (0.00s)
+2026-12-07T02:07:32.7560523Z === RUN   TestBuildRepairReconstructionPlanSelectsMinimalDeterministicSources
+2026-12-07T02:07:32.7561262Z --- PASS: TestBuildRepairReconstructionPlanSelectsMinimalDeterministicSources (0.00s)
+2026-12-07T02:07:32.7562063Z === RUN   TestReconstructRepairShardsValidatesCanonicalOutput
+2026-12-07T02:07:32.7562791Z --- PASS: TestReconstructRepairShardsValidatesCanonicalOutput (0.00s)
+2026-12-07T02:07:32.7563369Z === RUN   TestReconstructRepairShardsRejectsWrongRoot
+2026-12-07T02:07:32.7563899Z --- PASS: TestReconstructRepairShardsRejectsWrongRoot (0.00s)
+2026-12-07T02:07:32.7564533Z === RUN   TestBuildRepairReconstructionPlanRejectsUnrecoverable
+2026-12-07T02:07:32.7565036Z --- PASS: TestBuildRepairReconstructionPlanRejectsUnrecoverable (0.00s)
+2026-12-07T02:07:32.7565469Z === RUN   TestRepairRPCDeterministicIDs
+2026-12-07T02:07:32.7565806Z --- PASS: TestRepairRPCDeterministicIDs (0.00s)
+2026-12-07T02:07:32.7566188Z === RUN   TestFixedCalldataUsesCanonicalSelectorAndWords
+2026-12-07T02:07:32.7566626Z --- PASS: TestFixedCalldataUsesCanonicalSelectorAndWords (0.00s)
+2026-12-07T02:07:32.7567026Z === RUN   TestAddressWordRightAlignsAddress
+2026-12-07T02:07:32.7567376Z --- PASS: TestAddressWordRightAlignsAddress (0.00s)
+2026-12-07T02:07:32.7567827Z === RUN   TestSelectRepairProvidersDeterministicByPriceCapacityAndNode
+2026-12-07T02:07:32.7568541Z --- PASS: TestSelectRepairProvidersDeterministicByPriceCapacityAndNode (0.00s)
+2026-12-07T02:07:32.7569075Z === RUN   TestSelectRepairProvidersSkipsRejectedAndLiveNode
+2026-12-07T02:07:32.7569548Z --- PASS: TestSelectRepairProvidersSkipsRejectedAndLiveNode (0.00s)
+2026-12-07T02:07:32.7570191Z === RUN   TestSelectRepairProvidersRequiresProviderDiversity
+2026-12-07T02:07:32.7570664Z --- PASS: TestSelectRepairProvidersRequiresProviderDiversity (0.00s)
+2026-12-07T02:07:32.7571130Z === RUN   TestSelectRepairProvidersRequiresEnoughCapacity
+2026-12-07T02:07:32.7571588Z --- PASS: TestSelectRepairProvidersRequiresEnoughCapacity (0.00s)
+2026-12-07T02:07:32.7572085Z === RUN   TestPlanRepairHealthyManifest
+2026-12-07T02:07:32.7572576Z --- PASS: TestPlanRepairHealthyManifest (0.00s)
+2026-12-07T02:07:32.7572928Z === RUN   TestPlanRepairDegradedButRecoverable
+2026-12-07T02:07:32.7573301Z --- PASS: TestPlanRepairDegradedButRecoverable (0.00s)
+2026-12-07T02:07:32.7573665Z === RUN   TestPlanRepairUnrecoverableManifest
+2026-12-07T02:07:32.7574241Z --- PASS: TestPlanRepairUnrecoverableManifest (0.00s)
+2026-12-07T02:07:32.7575062Z === RUN   TestPlanRepairHonorsLowerDurabilityTarget
+2026-12-07T02:07:32.7575542Z --- PASS: TestPlanRepairHonorsLowerDurabilityTarget (0.00s)
+2026-12-07T02:07:32.7575978Z === RUN   TestPlanRepairLimitsReplacementToPolicyDeficit
+2026-12-07T02:07:32.7576421Z --- PASS: TestPlanRepairLimitsReplacementToPolicyDeficit (0.00s)
+2026-12-07T02:07:32.7576833Z === RUN   TestPlanRepairRejectsUnsealedManifest
+2026-12-07T02:07:32.7577213Z --- PASS: TestPlanRepairRejectsUnsealedManifest (0.00s)
+2026-12-07T02:07:32.7577588Z === RUN   TestPlanRepairRejectsDuplicateShardIndex
+2026-12-07T02:07:32.7577983Z --- PASS: TestPlanRepairRejectsDuplicateShardIndex (0.00s)
+2026-12-07T02:07:32.7578356Z === RUN   TestPlanRepairRejectsInvalidTarget
+2026-12-07T02:07:32.7578707Z --- PASS: TestPlanRepairRejectsInvalidTarget (0.00s)
+2026-12-07T02:07:32.7579038Z === RUN   TestResource8A9RateBound
+2026-12-07T02:07:32.7579325Z --- PASS: TestResource8A9RateBound (0.02s)
+2026-12-07T02:07:32.7579639Z === RUN   TestResource8A9PrivateIsolation
+2026-12-07T02:07:32.7579971Z --- PASS: TestResource8A9PrivateIsolation (0.00s)
+2026-12-07T02:07:32.7580318Z === RUN   TestResource8A9CacheAuthAndTransport
+2026-12-07T02:07:32.7580681Z --- PASS: TestResource8A9CacheAuthAndTransport (0.00s)
+2026-12-07T02:07:32.7581072Z === RUN   TestA88ConcurrentCapacityAndRetrievalIntegrity
+2026-12-07T02:07:32.7581511Z --- PASS: TestA88ConcurrentCapacityAndRetrievalIntegrity (0.00s)
+2026-12-07T02:07:32.7581918Z === RUN   TestA88FailedUploadReleasesReservation
+2026-12-07T02:07:32.7582292Z --- PASS: TestA88FailedUploadReleasesReservation (0.00s)
+2026-12-07T02:07:32.7582715Z === RUN   TestResourceAccountingReadValidatesCanonicalIdentity
+2026-12-07T02:07:32.7583210Z --- PASS: TestResourceAccountingReadValidatesCanonicalIdentity (0.00s)
+2026-12-07T02:07:32.7583712Z === RUN   TestResourceAccountingRejectsGatewayEconomicAuthority
+2026-12-07T02:07:32.7584502Z --- PASS: TestResourceAccountingRejectsGatewayEconomicAuthority (0.00s)
+2026-12-07T02:07:32.7584986Z === RUN   TestResourceAccountingRejectsInactiveService
+2026-12-07T02:07:32.7585402Z --- PASS: TestResourceAccountingRejectsInactiveService (0.00s)
+2026-12-07T02:07:32.7585868Z === RUN   TestResourceAccountingAllowsDegradedReadOnlyProjection
+2026-12-07T02:07:32.7586376Z --- PASS: TestResourceAccountingAllowsDegradedReadOnlyProjection (0.00s)
+2026-12-07T02:07:32.7586891Z === RUN   TestResourceAccountingRejectsMismatchedReaderSnapshot
+2026-12-07T02:07:32.7587384Z --- PASS: TestResourceAccountingRejectsMismatchedReaderSnapshot (0.00s)
+2026-12-07T02:07:32.7587867Z === RUN   TestResourceAccountingSettledRequiresSettlementID
+2026-12-07T02:07:32.7588330Z --- PASS: TestResourceAccountingSettledRequiresSettlementID (0.00s)
+2026-12-07T02:07:32.7588781Z === RUN   TestResourceAccountingBatchIsDeterministic
+2026-12-07T02:07:32.7589185Z --- PASS: TestResourceAccountingBatchIsDeterministic (0.00s)
+2026-12-07T02:07:32.7589627Z === RUN   TestResourceAccountingCancellationStopsBeforeReader
+2026-12-07T02:07:32.7590271Z --- PASS: TestResourceAccountingCancellationStopsBeforeReader (0.00s)
+2026-12-07T02:07:32.7590741Z === RUN   TestResourceConfigSharedAndServiceIsolation
+2026-12-07T02:07:32.7591254Z --- PASS: TestResourceConfigSharedAndServiceIsolation (0.00s)
+2026-12-07T02:07:32.7591724Z === RUN   TestResourceConfigRejectsSharedSecretsAndUnknownServices
+2026-12-07T02:07:32.7592251Z --- PASS: TestResourceConfigRejectsSharedSecretsAndUnknownServices (0.00s)
+2026-12-07T02:07:32.7592759Z === RUN   TestResourceConfigSnapshotRedactsSecretsAndSorts
+2026-12-07T02:07:32.7593215Z --- PASS: TestResourceConfigSnapshotRedactsSecretsAndSorts (0.00s)
+2026-12-07T02:07:32.7593645Z === RUN   TestResourceConfigReplacementRemainsScoped
+2026-12-07T02:07:32.7594168Z --- PASS: TestResourceConfigReplacementRemainsScoped (0.00s)
+2026-12-07T02:07:32.7594685Z === RUN   TestResourceLifecycleDeterministicDependencyOrderAndReverseShutdown
+2026-12-07T02:07:32.7595321Z --- PASS: TestResourceLifecycleDeterministicDependencyOrderAndReverseShutdown (0.00s)
+2026-12-07T02:07:32.7595875Z === RUN   TestResourceLifecycleRejectsMissingBindingAndCycle
+2026-12-07T02:07:32.7596343Z --- PASS: TestResourceLifecycleRejectsMissingBindingAndCycle (0.00s)
+2026-12-07T02:07:32.7596865Z === RUN   TestResourceLifecycleStartupFailureRollsBackStartedServices
+2026-12-07T02:07:32.7597418Z --- PASS: TestResourceLifecycleStartupFailureRollsBackStartedServices (0.00s)
+2026-12-07T02:07:32.7597943Z === RUN   TestResourceLifecycleCancellationStopsBeforeNextStart
+2026-12-07T02:07:32.7598451Z --- PASS: TestResourceLifecycleCancellationStopsBeforeNextStart (0.00s)
+2026-12-07T02:07:32.7598867Z === RUN   TestResource8A9Metering
+2026-12-07T02:07:32.7599150Z --- PASS: TestResource8A9Metering (0.04s)
+2026-12-07T02:07:32.7599559Z === RUN   TestRuntimeResourceDiscoveryFiltersByLifecycleAndCapability
+2026-12-07T02:07:32.7600113Z --- PASS: TestRuntimeResourceDiscoveryFiltersByLifecycleAndCapability (0.00s)
+2026-12-07T02:07:32.7600664Z === RUN   TestRuntimeResourceDiscoveryDeterministicPriorityOrdering
+2026-12-07T02:07:32.7601201Z --- PASS: TestRuntimeResourceDiscoveryDeterministicPriorityOrdering (0.00s)
+2026-12-07T02:07:32.7601759Z === RUN   TestRuntimeResourceDiscoveryRejectsInvalidBindingsAndRequests
+2026-12-07T02:07:32.7602338Z --- PASS: TestRuntimeResourceDiscoveryRejectsInvalidBindingsAndRequests (0.00s)
+2026-12-07T02:07:32.7602872Z === RUN   TestRuntimeResourceDiscoveryDegradedIsExplicitOptIn
+2026-12-07T02:07:32.7603348Z --- PASS: TestRuntimeResourceDiscoveryDegradedIsExplicitOptIn (0.00s)
+2026-12-07T02:07:32.7603890Z === RUN   TestResourceGatewayDiscoveryAdaptsOnlyRunningCacheAndStoreSources
+2026-12-07T02:07:32.7604619Z --- PASS: TestResourceGatewayDiscoveryAdaptsOnlyRunningCacheAndStoreSources (0.00s)
+2026-12-07T02:07:32.7605154Z === RUN   TestRuntimeResourceDiscoveryHonorsCancellation
+2026-12-07T02:07:32.7605591Z --- PASS: TestRuntimeResourceDiscoveryHonorsCancellation (0.00s)
+2026-12-07T02:07:32.7606042Z === RUN   TestA53FourServiceDiscoveryAndForeignNodeIsolation
+2026-12-07T02:07:32.7606517Z --- PASS: TestA53FourServiceDiscoveryAndForeignNodeIsolation (0.00s)
+2026-12-07T02:07:32.7607027Z === RUN   TestResourceNetworkStatusSummarizesLifecycleAndCapabilities
+2026-12-07T02:07:32.7607576Z --- PASS: TestResourceNetworkStatusSummarizesLifecycleAndCapabilities (0.00s)
+2026-12-07T02:07:32.7608070Z === RUN   TestResourceNetworkStatusCapabilityCounts
+2026-12-07T02:07:32.7608470Z --- PASS: TestResourceNetworkStatusCapabilityCounts (0.00s)
+2026-12-07T02:07:32.7608953Z === RUN   TestResourceMetricsArePerServiceAndIgnoreInvalidObservations
+2026-12-07T02:07:32.7609521Z --- PASS: TestResourceMetricsArePerServiceAndIgnoreInvalidObservations (0.00s)
+2026-12-07T02:07:32.7610020Z === RUN   TestResourceMetricsSnapshotIsCopySafe
+2026-12-07T02:07:32.7610397Z --- PASS: TestResourceMetricsSnapshotIsCopySafe (0.00s)
+2026-12-07T02:07:32.7610818Z === RUN   TestResourceStatusDoesNotMutateRuntimeCapabilities
+2026-12-07T02:07:32.7611291Z --- PASS: TestResourceStatusDoesNotMutateRuntimeCapabilities (0.00s)
+2026-12-07T02:07:32.7611885Z === RUN   TestResourceNetworkRegisterNormalizesCapabilities
+2026-12-07T02:07:32.7612519Z --- PASS: TestResourceNetworkRegisterNormalizesCapabilities (0.00s)
+2026-12-07T02:07:32.7613142Z === RUN   TestResourceNetworkRejectsDuplicateAndForeignIdentity
+2026-12-07T02:07:32.7613645Z --- PASS: TestResourceNetworkRejectsDuplicateAndForeignIdentity (0.00s)
+2026-12-07T02:07:32.7614368Z === RUN   TestResourceNetworkRejectsUnknownCapability
+2026-12-07T02:07:32.7614808Z --- PASS: TestResourceNetworkRejectsUnknownCapability (0.00s)
+2026-12-07T02:07:32.7615226Z === RUN   TestResourceNetworkLifecycleTransitions
+2026-12-07T02:07:32.7615755Z --- PASS: TestResourceNetworkLifecycleTransitions (0.00s)
+2026-12-07T02:07:32.7616258Z === RUN   TestResourceNetworkSnapshotAndCapabilityLookupAreDeterministic
+2026-12-07T02:07:32.7616849Z --- PASS: TestResourceNetworkSnapshotAndCapabilityLookupAreDeterministic (0.00s)
+2026-12-07T02:07:32.7617414Z === RUN   TestResourceNetworkSnapshotDoesNotLeakMutableCapabilities
+2026-12-07T02:07:32.7617954Z --- PASS: TestResourceNetworkSnapshotDoesNotLeakMutableCapabilities (0.00s)
+2026-12-07T02:07:32.7618450Z === RUN   TestResourceTrustRejectsCrossDomainAuthority
+2026-12-07T02:07:32.7618879Z --- PASS: TestResourceTrustRejectsCrossDomainAuthority (0.00s)
+2026-12-07T02:07:32.7619347Z === RUN   TestResourceTrustRejectsUnknownServiceAndDuplicateGrant
+2026-12-07T02:07:32.7619871Z --- PASS: TestResourceTrustRejectsUnknownServiceAndDuplicateGrant (0.00s)
+2026-12-07T02:07:32.7620360Z === RUN   TestResourceTrustAuthorizedIsExactAndFailClosed
+2026-12-07T02:07:32.7620804Z --- PASS: TestResourceTrustAuthorizedIsExactAndFailClosed (0.00s)
+2026-12-07T02:07:32.7621259Z === RUN   TestResourceTrustSnapshotDeterministicAndCopySafe
+2026-12-07T02:07:32.7621730Z --- PASS: TestResourceTrustSnapshotDeterministicAndCopySafe (0.00s)
+2026-12-07T02:07:32.7622211Z === RUN   TestResourceTrustControlCredentialAuthorityIsExplicit
+2026-12-07T02:07:32.7622714Z --- PASS: TestResourceTrustControlCredentialAuthorityIsExplicit (0.00s)
+2026-12-07T02:07:32.7623149Z === RUN   TestKeccakSelectorMatchesEthereum
+2026-12-07T02:07:32.7623503Z --- PASS: TestKeccakSelectorMatchesEthereum (0.00s)
+2026-12-07T02:07:32.7623916Z === RUN   TestRPCStorageReaderHydratesCanonicalShardPlacement
+2026-12-07T02:07:32.7624672Z --- PASS: TestRPCStorageReaderHydratesCanonicalShardPlacement (0.01s)
+2026-12-07T02:07:32.7625154Z === RUN   TestRPCStorageReaderFailsClosedOnUnsealedManifest
+2026-12-07T02:07:32.7625620Z --- PASS: TestRPCStorageReaderFailsClosedOnUnsealedManifest (0.00s)
+2026-12-07T02:07:32.7626101Z === RUN   TestRPCStorageReaderFailsClosedOnReservationMismatch
+2026-12-07T02:07:32.7626926Z --- PASS: TestRPCStorageReaderFailsClosedOnReservationMismatch (0.00s)
+2026-12-07T02:07:32.7627364Z === RUN   TestEthCallRejectsMalformedResult
+2026-12-07T02:07:32.7627716Z --- PASS: TestEthCallRejectsMalformedResult (0.00s)
+2026-12-07T02:07:32.7628071Z === RUN   TestStoreRetrieveRestartAndDelete
+2026-12-07T02:07:32.7628418Z --- PASS: TestStoreRetrieveRestartAndDelete (0.00s)
+2026-12-07T02:07:32.7628799Z === RUN   TestStoreRejectsWrongRootAndCapacityOverflow
+2026-12-07T02:07:32.7629231Z --- PASS: TestStoreRejectsWrongRootAndCapacityOverflow (0.00s)
+2026-12-07T02:07:32.7629648Z === RUN   TestProofBuildAndSubmitIsDeterministic
+2026-12-07T02:07:32.7630031Z --- PASS: TestProofBuildAndSubmitIsDeterministic (0.00s)
+2026-12-07T02:07:32.7630424Z === RUN   TestInactiveOrForeignAssignmentFailsClosed
+2026-12-07T02:07:32.7630835Z --- PASS: TestInactiveOrForeignAssignmentFailsClosed (0.00s)
+2026-12-07T02:07:32.7631283Z === RUN   TestS3GetAndHeadPreserve420IdentityAndUseDistinctETag
+2026-12-07T02:07:32.7631778Z --- PASS: TestS3GetAndHeadPreserve420IdentityAndUseDistinctETag (0.00s)
+2026-12-07T02:07:32.7632256Z === RUN   TestS3PutUsesIdempotent420UploadAndSinglePartETag
+2026-12-07T02:07:32.7632719Z --- PASS: TestS3PutUsesIdempotent420UploadAndSinglePartETag (0.00s)
+2026-12-07T02:07:32.7633175Z === RUN   TestS3PrivatePutFailsClosedWithoutWriteAuthorizer
+2026-12-07T02:07:32.7633790Z --- PASS: TestS3PrivatePutFailsClosedWithoutWriteAuthorizer (0.00s)
+2026-12-07T02:07:32.7634488Z === RUN   TestS3PrivatePutUsesExplicitWriteAuthorizer
+2026-12-07T02:07:32.7635037Z --- PASS: TestS3PrivatePutUsesExplicitWriteAuthorizer (0.00s)
+2026-12-07T02:07:32.7635457Z === RUN   TestS3PrivatePutPropagatesAuthorizationDenial
+2026-12-07T02:07:32.7635882Z --- PASS: TestS3PrivatePutPropagatesAuthorizationDenial (0.00s)
+2026-12-07T02:07:32.7636301Z === RUN   TestS3PutRejectsReceiptIdentitySubstitution
+2026-12-07T02:07:32.7636713Z --- PASS: TestS3PutRejectsReceiptIdentitySubstitution (0.00s)
+2026-12-07T02:07:32.7637128Z === RUN   TestS3PutRejectsMissingIdempotencyAndOversize
+2026-12-07T02:07:32.7637552Z --- PASS: TestS3PutRejectsMissingIdempotencyAndOversize (0.00s)
+2026-12-07T02:07:32.7637995Z === RUN   TestS3DeleteRequiresExplicitCanonicalAwareDeleter
+2026-12-07T02:07:32.7638451Z --- PASS: TestS3DeleteRequiresExplicitCanonicalAwareDeleter (0.00s)
+2026-12-07T02:07:32.7638885Z === RUN   TestS3UnsupportedSemanticsFailExplicitly
+2026-12-07T02:07:32.7639282Z --- PASS: TestS3UnsupportedSemanticsFailExplicitly (0.00s)
+2026-12-07T02:07:32.7639677Z === RUN   TestProviderAuthNormalizationAndScopes
+2026-12-07T02:07:32.7640066Z --- PASS: TestProviderAuthNormalizationAndScopes (0.00s)
+2026-12-07T02:07:32.7640477Z === RUN   TestProviderNonLoopbackRequiresTLSAndScopedAuth
+2026-12-07T02:07:32.7640923Z --- PASS: TestProviderNonLoopbackRequiresTLSAndScopedAuth (0.00s)
+2026-12-07T02:07:32.7641335Z === RUN   TestStorageRangeCloseoutSemantics
+2026-12-07T02:07:32.7641680Z --- PASS: TestStorageRangeCloseoutSemantics (0.00s)
+2026-12-07T02:07:32.7642011Z === RUN   TestStorageETagMatching
+2026-12-07T02:07:32.7642297Z --- PASS: TestStorageETagMatching (0.00s)
+2026-12-07T02:07:32.7642712Z === RUN   TestRetrieveStreamReturnsBoundedRangeWithoutBufferingAPI
+2026-12-07T02:07:32.7643245Z --- PASS: TestRetrieveStreamReturnsBoundedRangeWithoutBufferingAPI (0.00s)
+2026-12-07T02:07:32.7643720Z === RUN   TestStreamingRootMismatchPersistsNothing
+2026-12-07T02:07:32.7644247Z --- PASS: TestStreamingRootMismatchPersistsNothing (0.00s)
+2026-12-07T02:07:32.7644677Z === RUN   TestConcurrentSameCommitmentCollapsesToOneWrite
+2026-12-07T02:07:32.7645122Z --- PASS: TestConcurrentSameCommitmentCollapsesToOneWrite (0.00s)
+2026-12-07T02:07:32.7645556Z === RUN   TestTransportBearerAuthorizationAndHeaders
+2026-12-07T02:07:32.7645968Z --- PASS: TestTransportBearerAuthorizationAndHeaders (0.00s)
+2026-12-07T02:07:32.7646377Z === RUN   TestNonLoopbackTransportRequiresAuthToken
+2026-12-07T02:07:32.7646772Z --- PASS: TestNonLoopbackTransportRequiresAuthToken (0.00s)
+2026-12-07T02:07:32.7647214Z === RUN   TestServiceProofSchedulerAdvancesOnlyAfterSubmission
+2026-12-07T02:07:32.7647708Z --- PASS: TestServiceProofSchedulerAdvancesOnlyAfterSubmission (0.00s)
+2026-12-07T02:07:32.7648183Z === RUN   TestTransportFailsClosedUntilProjectionReady
+2026-12-07T02:07:32.7648605Z --- PASS: TestTransportFailsClosedUntilProjectionReady (0.00s)
+2026-12-07T02:07:32.7649007Z === RUN   TestTransportUploadRetrieveAndRange
+2026-12-07T02:07:32.7649365Z --- PASS: TestTransportUploadRetrieveAndRange (0.00s)
+2026-12-07T02:07:32.7649728Z === RUN   TestTransportCapacityAndMethodGuards
+2026-12-07T02:07:32.7650095Z --- PASS: TestTransportCapacityAndMethodGuards (0.00s)
+2026-12-07T02:07:32.7650530Z === RUN   TestTransportRejectsForeignOrExpiredAssignment
+2026-12-07T02:07:32.7650971Z --- PASS: TestTransportRejectsForeignOrExpiredAssignment (0.00s)
+2026-12-07T02:07:32.7651429Z === RUN   TestTransportRejectsOversizedFixedAndChunkedBodies
+2026-12-07T02:07:32.7651900Z --- PASS: TestTransportRejectsOversizedFixedAndChunkedBodies (0.00s)
+2026-12-07T02:07:32.7652333Z === RUN   TestTransportDuplicatePutIsIdempotent
+2026-12-07T02:07:32.7652710Z --- PASS: TestTransportDuplicatePutIsIdempotent (0.00s)
+2026-12-07T02:07:32.7653161Z === RUN   TestCancelledUploadReleasesReservationAndPersistsNothing
+2026-12-07T02:07:32.7653687Z --- PASS: TestCancelledUploadReleasesReservationAndPersistsNothing (0.00s)
+2026-12-07T02:07:32.7654690Z === RUN   TestConcurrentUploadsCannotOversubscribeCapacity
+2026-12-07T02:07:32.7655183Z --- PASS: TestConcurrentUploadsCannotOversubscribeCapacity (0.00s)
+2026-12-07T02:07:32.7655750Z === RUN   TestReferenceSDKAgainstDeveloperHTTPHandler
+2026-12-07T02:07:32.7656171Z --- PASS: TestReferenceSDKAgainstDeveloperHTTPHandler (0.00s)
+2026-12-07T02:07:32.7656568Z === RUN   FuzzDeveloperRetrieveRequestFromHTTP
+2026-12-07T02:07:32.7656952Z === RUN   FuzzDeveloperRetrieveRequestFromHTTP/seed#0
+2026-12-07T02:07:32.7657335Z === RUN   FuzzDeveloperRetrieveRequestFromHTTP/seed#1
+2026-12-07T02:07:32.7657712Z --- PASS: FuzzDeveloperRetrieveRequestFromHTTP (0.00s)
+2026-12-07T02:07:32.7658189Z     --- PASS: FuzzDeveloperRetrieveRequestFromHTTP/seed#0 (0.00s)
+2026-12-07T02:07:32.7658697Z     --- PASS: FuzzDeveloperRetrieveRequestFromHTTP/seed#1 (0.00s)
+2026-12-07T02:07:32.7659033Z PASS
+2026-12-07T02:07:32.7659341Z ok  	github.com/420integrated/420-integrated/execution/storage	1.398s
+2026-12-07T02:07:32.7659765Z === RUN   TestClientRetriesOnlyRetryableErrors
+2026-12-07T02:07:32.7660146Z --- PASS: TestClientRetriesOnlyRetryableErrors (0.00s)
+2026-12-07T02:07:32.7660505Z === RUN   TestClientCancellationStopsRetry
+2026-12-07T02:07:32.7660851Z --- PASS: TestClientCancellationStopsRetry (0.00s)
+2026-12-07T02:07:32.7661219Z === RUN   TestPrepareUploadRequiresIdempotencyKey
+2026-12-07T02:07:32.7661619Z --- PASS: TestPrepareUploadRequiresIdempotencyKey (0.00s)
+2026-12-07T02:07:32.7662009Z === RUN   TestHTTPTransportRetrievalWireContract
+2026-12-07T02:07:32.7662395Z --- PASS: TestHTTPTransportRetrievalWireContract (0.00s)
+2026-12-07T02:07:32.7662809Z === RUN   TestHTTPTransportRejectsPayloadRootSubstitution
+2026-12-07T02:07:32.7663271Z --- PASS: TestHTTPTransportRejectsPayloadRootSubstitution (0.00s)
+2026-12-07T02:07:32.7663722Z === RUN   TestHTTPTransportRequiresTLSForRemoteEndpoints
+2026-12-07T02:07:32.7664422Z --- PASS: TestHTTPTransportRequiresTLSForRemoteEndpoints (0.00s)
+2026-12-07T02:07:32.7664858Z === RUN   TestHTTPTransportMapsTypedServerErrors
+2026-12-07T02:07:32.7665248Z --- PASS: TestHTTPTransportMapsTypedServerErrors (0.00s)
+2026-12-07T02:07:32.7665598Z === RUN   TestCollateralStrictABI
+2026-12-07T02:07:32.7665886Z --- PASS: TestCollateralStrictABI (0.00s)
+2026-12-07T02:07:32.7666228Z === RUN   TestCollateralNonceAndInvalidTransactions
+2026-12-07T02:07:32.7666633Z --- PASS: TestCollateralNonceAndInvalidTransactions (0.00s)
+2026-12-07T02:07:32.7667006Z === RUN   TestCollateralRPCIntegration
+2026-12-07T02:07:32.7667328Z --- PASS: TestCollateralRPCIntegration (0.02s)
+2026-12-07T02:07:32.7667655Z === RUN   TestRetrieveRequestGoldenFixture
+2026-12-07T02:07:32.7667996Z --- PASS: TestRetrieveRequestGoldenFixture (0.00s)
+2026-12-07T02:07:32.7668356Z === RUN   TestUploadPrepareRequestGoldenFixture
+2026-12-07T02:07:32.7668730Z --- PASS: TestUploadPrepareRequestGoldenFixture (0.00s)
+2026-12-07T02:07:32.7669097Z === RUN   TestManifestDescriptorGoldenFixture
+2026-12-07T02:07:32.7669464Z --- PASS: TestManifestDescriptorGoldenFixture (0.00s)
+2026-12-07T02:07:32.7669815Z === RUN   TestDiscoveryResultGoldenFixture
+2026-12-07T02:07:32.7670147Z --- PASS: TestDiscoveryResultGoldenFixture (0.00s)
+2026-12-07T02:07:32.7670489Z === RUN   TestV1CompatibilityVersionFrozen
+2026-12-07T02:07:32.7670823Z --- PASS: TestV1CompatibilityVersionFrozen (0.00s)
+2026-12-07T02:07:32.7671151Z === RUN   TestCanonicalResourceNodeID
+2026-12-07T02:07:32.7671464Z --- PASS: TestCanonicalResourceNodeID (0.00s)
+2026-12-07T02:07:32.7671789Z === RUN   TestCanonicalResourceProviderID
+2026-12-07T02:07:32.7672115Z --- PASS: TestCanonicalResourceProviderID (0.00s)
+2026-12-07T02:07:32.7672441Z === RUN   TestA112CrossLanguage
+2026-12-07T02:07:32.7672711Z --- PASS: TestA112CrossLanguage (0.00s)
+2026-12-07T02:07:32.7673010Z === RUN   TestResourceIdentifierVectors
+2026-12-07T02:07:32.7673328Z --- PASS: TestResourceIdentifierVectors (0.00s)
+2026-12-07T02:07:32.7673640Z === RUN   TestA112SDK
+2026-12-07T02:07:32.7673870Z --- PASS: TestA112SDK (0.00s)
+2026-12-07T02:07:32.7674402Z === RUN   TestResourceSessionMigration
+2026-12-07T02:07:32.7674740Z --- PASS: TestResourceSessionMigration (0.00s)
+2026-12-07T02:07:32.7675030Z PASS
+2026-12-07T02:07:32.7675425Z ok  	github.com/420integrated/420-integrated/sdk/storage420	1.059s
+2026-12-07T02:07:32.8215837Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T02:07:32.8216160Z with:
+2026-12-07T02:07:32.8216370Z   name: resource-8a8-runtime
+2026-12-07T02:07:32.8216648Z   path: /home/runner/work/_temp/evidence
+2026-12-07T02:07:32.8216945Z   if-no-files-found: error
+2026-12-07T02:07:32.8217186Z   compression-level: 6
+2026-12-07T02:07:32.8217405Z   overwrite: false
+2026-12-07T02:07:32.8217621Z   include-hidden-files: false
+2026-12-07T02:07:32.8217858Z ##[endgroup]
+2026-12-07T02:07:33.0027978Z (node:2757) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T02:07:33.0029493Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T02:07:33.0094974Z With the provided path, there will be 2 files uploaded
+2026-12-07T02:07:33.0100884Z Artifact name is valid!
+2026-12-07T02:07:33.0103015Z Root directory input is valid!
+2026-12-07T02:07:33.3468123Z Beginning upload of artifact content to blob storage
+2026-12-07T02:07:33.3745158Z (node:2757) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T02:07:33.5851229Z Uploaded bytes 7063
+2026-12-07T02:07:33.6468535Z Finished uploading artifact content to blob storage!
+2026-12-07T02:07:33.6469520Z SHA256 digest of uploaded artifact zip is 9fbfcd866084c54a8d0d805b56339ca09c16d8b2ab59f214856e798d271a9cc7
+2026-12-07T02:07:33.6470750Z Finalizing artifact upload
+2026-12-07T02:07:34.0177998Z Artifact resource-8a8-runtime.zip successfully finalized. Artifact ID 16022931545
+2026-12-07T02:07:34.0179045Z Artifact resource-8a8-runtime has been successfully uploaded! Final size is 7063 bytes. Artifact ID is 16022931545
+2026-12-07T02:07:34.0187333Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47733273921/artifacts/16022931545
+2026-12-07T02:07:34.0382542Z Post job cleanup.
+2026-12-07T02:07:34.1660419Z (node:2769) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T02:07:34.1661546Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T02:07:34.1740986Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-07T02:07:34.1816054Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-07T02:07:34.1841028Z /home/runner/go/pkg/mod
+2026-12-07T02:07:34.1865933Z /home/runner/.cache/go-build
+2026-12-07T02:07:34.1874555Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81, not saving cache.
+2026-12-07T02:07:34.2003100Z Post job cleanup.
+2026-12-07T02:07:34.2939179Z [command]/usr/bin/git version
+2026-12-07T02:07:34.2987322Z git version 2.56.1
+2026-12-07T02:07:34.3032156Z Temporarily overriding HOME='/home/runner/work/_temp/68ca9938-b866-4f26-8b02-25f967075094' before making global git config changes
+2026-12-07T02:07:34.3033482Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:07:34.3038337Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T02:07:34.3078068Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:07:34.3116812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:07:34.3487734Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:07:34.3532151Z http.https://github.com/.extraheader
+2026-12-07T02:07:34.3546366Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T02:07:34.3599524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:07:34.3976062Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:07:34.4027804Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:07:34.4516332Z Cleaning up orphan processes
+2026-12-07T02:07:34.4928581Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

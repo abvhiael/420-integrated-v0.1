@@ -51,7 +51,7 @@ require(
     "computeFunding.funded",
     "c.payer != b.payer",
     "c.deposited > b.maxSpend",
-    "c.maximumSpend > b.maxSpend",
+    "c.maximumSpend != b.maxSpend",
     "jobs.confirmCanonicalFunding",
     "computeEntitlements.settled",
     "jobs.confirmCanonicalSettlement",

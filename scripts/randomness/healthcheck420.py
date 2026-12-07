@@ -6,10 +6,12 @@ import http.client
 import json
 import logging
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from network420 import tls_context
+from operations_monitor420 import watch
 
 PORT = 10000
 SECRETS = Path("/etc/secrets")
@@ -71,6 +73,14 @@ def main():
         checks = {role: executor.submit(health, os.environ[f"RANDOM420_{role}_HOST"], pin, context)
                   for role, pin in zip(roles, pins, strict=True)}
         errors = assess({role: result.result() for role, result in checks.items()}, signing_required)
+    monitoring = SECRETS / "random420-operations-monitor.json"
+    if signing_required or monitoring.exists():
+        try:
+            counts, signals = watch(json.loads(monitoring.read_text()), SECRETS, int(time.time()))
+            LOG.info("random420_operations %s", json.dumps(counts, sort_keys=True))
+            errors.extend(signals)
+        except Exception:
+            errors.append("canonical_request_monitor_unavailable")
     for error in errors:
         LOG.error(error)
     if errors:

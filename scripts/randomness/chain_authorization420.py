@@ -35,6 +35,10 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class FulfillmentRejection(RuntimeError):
+    """Allowlisted EVM rejection from fulfillment simulation."""
+
+
 class AuthenticatedRPC:
     def __init__(self, url, token):
         parsed = urlsplit(url)
@@ -55,9 +59,20 @@ class AuthenticatedRPC:
             if len(payload) > 2 * 1024 * 1024:
                 raise ValueError("RPC body limit")
             result = json.loads(payload)
-            if result.get("jsonrpc") != "2.0" or result.get("id") != 1 or "error" in result:
+            if result.get("jsonrpc") != "2.0" or result.get("id") != 1:
+                raise ValueError("invalid RPC reply")
+            if "error" in result:
+                error = result["error"]
+                if (method == "eth_call" and params[0].get("data", "").startswith("0x60fe2236")
+                        and isinstance(error, dict)):
+                    for selector, signal in (("0x09bde339", "invalid_fulfillment_proof"),
+                                             ("0x4d739bfe", "unauthorized_fulfillment")):
+                        if error.get("data") == selector:
+                            raise FulfillmentRejection(signal)
                 raise ValueError("invalid RPC reply")
             return result["result"]
+        except FulfillmentRejection:
+            raise
         except Exception:
             # Exceptions from urllib can contain endpoint URLs.
             raise RuntimeError("authenticated chain RPC failed") from None

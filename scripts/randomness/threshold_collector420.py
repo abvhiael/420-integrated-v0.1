@@ -4,13 +4,17 @@ from dataclasses import dataclass
 from http.client import HTTPException, HTTPSConnection
 from itertools import combinations
 import json
+import logging
 import ssl
 
 from eth_abi import encode
 from eth_hash.auto import keccak
 
+from chain_authorization420 import FulfillmentRejection
 from provider420 import entropy, reconstruct
 from transport420 import canonical, hash_bytes
+
+LOG = logging.getLogger("random420-collector")
 
 
 @dataclass(frozen=True)
@@ -70,7 +74,14 @@ def collect(request, chain_id, verifier, providers, threshold, tls, rpc, verifie
     for member, endpoint in sorted(providers.items()):
         try:
             proofs.append(fetch_share(endpoint, tls, member, request))
-        except (OSError, HTTPException, TypeError, ValueError):
+        except ssl.SSLError:
+            LOG.warning("random420_alarm provider_tls_rejected member=%d", member)
+            continue
+        except (TypeError, ValueError):
+            LOG.warning("random420_alarm invalid_proof_encoding member=%d", member)
+            continue
+        except (OSError, HTTPException):
+            LOG.warning("random420_alarm provider_unavailable member=%d", member)
             continue
         if len(proofs) < threshold:
             continue
@@ -82,6 +93,7 @@ def collect(request, chain_id, verifier, providers, threshold, tls, rpc, verifie
                 gamma = reconstruct(subset, count, threshold)
                 output = entropy(chain_id, verifier, request.request_id, request.domain, request.purpose, gamma)
             except ValueError:
+                LOG.warning("random420_alarm invalid_proof_point")
                 continue
             proof = b"".join(subset)
             selector = keccak(b"verifyRandomness(bytes32,bytes32,bytes32,bytes32,bytes)")[:4]
@@ -91,4 +103,25 @@ def collect(request, chain_id, verifier, providers, threshold, tls, rpc, verifie
             result = rpc("eth_call", [{"to": verifier, "data": "0x" + (selector + arguments).hex()}, snapshot])
             if result == "0x" + "00" * 31 + "01":
                 return output, proof
+            LOG.warning("random420_alarm proof_verification_rejected")
     raise PermissionError("no verified threshold subset available")
+
+
+
+def prepare_fulfillment(request, output, proof, router, operator, rpc):
+    """Simulate the exact operator call at a canonical block before signing."""
+    selector = keccak(b"fulfillRandomness(bytes32,bytes32,bytes)")[:4]
+    arguments = encode(["bytes32", "bytes32", "bytes"], [request.request_id, output, proof])
+    transaction = {"from": operator, "to": router, "data": "0x" + (selector + arguments).hex()}
+    head = rpc("eth_getBlockByNumber", ["latest", False])
+    snapshot = {"blockHash": head["hash"], "requireCanonical": True}
+    try:
+        if rpc("eth_call", [transaction, snapshot]) != "0x":
+            raise RuntimeError("unexpected fulfillment simulation reply")
+    except FulfillmentRejection as rejection:
+        LOG.warning("random420_alarm %s", rejection)
+        raise
+    except RuntimeError:
+        LOG.warning("random420_alarm fulfillment_simulation_failed")
+        raise
+    return transaction

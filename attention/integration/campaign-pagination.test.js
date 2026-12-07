@@ -66,7 +66,7 @@ test('Chromium paginates the built Attention UI through live local service and I
     let result;
     if(method==='eth_chainId')result='0x1a4';
     if(method==='eth_blockNumber')result='0x1';
-    if(method==='eth_getBlockByNumber')result={number:'0x1',hash:checkpoint};
+    if(method==='eth_getBlockByNumber')result={number:'0x1',hash:checkpoint,timestamp:'0x6553f100'};
     if(method==='eth_call'){
       const [call,block]=params;
       assert.equal(call.to,campaignRegistry);

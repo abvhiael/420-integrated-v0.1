@@ -15,6 +15,7 @@ contract CannaseurCampaignRegistry is SystemAccess, I420System {
         address verifier;
         bytes32 metadataHash;
         bytes32 audiencePolicyHash;
+        // Immutable funding target and maximum reward spend.
         uint256 declaredBudget;
         uint256 rewardPerUnit;
         uint256 maxRewardPerAccount;
@@ -89,6 +90,7 @@ contract CannaseurCampaignRegistry is SystemAccess, I420System {
         Campaign storage c = _campaigns[campaignId];
         if (c.sponsor != msg.sender) revert Unauthorized();
         if (c.state != CampaignState.DRAFT && c.state != CampaignState.PAUSED) revert InvalidState();
+        if (block.timestamp >= c.endsAt) revert InvalidWindow();
         AttentionTreasury.CampaignFunds memory f = attentionTreasury.campaignFunds(campaignId);
         if (f.funded < c.declaredBudget || f.closed) revert InsufficientFunding();
         c.state = CampaignState.ACTIVE;
@@ -124,8 +126,13 @@ contract CannaseurCampaignRegistry is SystemAccess, I420System {
 
     function campaign(bytes32 campaignId) external view returns (Campaign memory) { return _campaigns[campaignId]; }
 
+    function campaignBudget(bytes32 campaignId) external view returns (uint256) {
+        return _campaigns[campaignId].declaredBudget;
+    }
+
     function acceptsProof(bytes32 campaignId, uint64 observedAt) external view returns (bool) {
         Campaign storage c = _campaigns[campaignId];
-        return c.state == CampaignState.ACTIVE && observedAt >= c.startsAt && observedAt <= c.endsAt;
+        return c.state == CampaignState.ACTIVE && block.timestamp >= c.startsAt && block.timestamp < c.endsAt
+            && observedAt >= c.startsAt && observedAt < c.endsAt;
     }
 }

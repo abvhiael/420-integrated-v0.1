@@ -32,7 +32,7 @@ function canRefund(){
 function campaignButton(c){
   const b=document.createElement('button');b.type='button';b.className='campaign-card';
   const title=document.createElement('strong');title.textContent=short(c.campaignId);
-  const stateEl=document.createElement('span');stateEl.textContent=c.state;
+  const stateEl=document.createElement('span');stateEl.textContent=c.lifecycle;
   const sponsor=document.createElement('small');sponsor.textContent='Sponsor '+short(c.sponsor);
   const economics=document.createElement('small');economics.textContent='Reward '+c.rewardPerUnit+' wei · cap '+c.maxRewardPerAccount+' wei';
   b.append(title,stateEl,sponsor,economics);b.addEventListener('click',()=>openCampaign(c.campaignId));return b;
@@ -40,7 +40,7 @@ function campaignButton(c){
 function renderCampaigns(){const list=$('#campaign-list');list.replaceChildren(...state.campaigns.map(campaignButton));$('#campaign-empty').hidden=state.campaigns.length>0;}
 function renderCampaign(c){
   state.selected=c;$('#campaign-detail').hidden=false;
-  const pairs=[['#campaign-id',c.campaignId],['#campaign-state',c.state],['#campaign-sponsor',c.sponsor],['#campaign-verifier',c.verifier],['#campaign-budget',format420(c.declaredBudget)],['#campaign-funded',format420(c.funded)],['#campaign-rate',format420(c.rewardPerUnit)],['#campaign-cap',format420(c.maxRewardPerAccount)],['#campaign-reserved',format420(c.reserved)],['#campaign-paid',format420(c.paid)],['#campaign-refunded',format420(c.refunded)],['#campaign-refundable',format420(c.refundable)],['#campaign-window',c.startsAt+' → '+c.endsAt],['#campaign-metadata',c.metadataHash],['#campaign-policy',c.audiencePolicyHash]];
+  const pairs=[['#campaign-id',c.campaignId],['#campaign-state',c.lifecycle],['#campaign-sponsor',c.sponsor],['#campaign-verifier',c.verifier],['#campaign-budget',format420(c.declaredBudget)],['#campaign-funded',format420(c.funded)],['#campaign-funding-remaining',format420(c.remainingFunding)],['#campaign-rate',format420(c.rewardPerUnit)],['#campaign-cap',format420(c.maxRewardPerAccount)],['#campaign-reserved',format420(c.reserved)],['#campaign-paid',format420(c.paid)],['#campaign-refunded',format420(c.refunded)],['#campaign-refundable',format420(c.refundable)],['#campaign-window',c.startsAt+' → '+c.endsAt],['#campaign-checkpoint-time',c.blockTimestamp??'Unavailable'],['#campaign-metadata',c.metadataHash],['#campaign-policy',c.audiencePolicyHash]];
   for(const [s,v] of pairs)setText(s,v);
   $('#campaign-consent-form [name="campaignId"]').value=c.campaignId;$('#sponsor-campaign-id').value=c.campaignId;
 }
@@ -57,7 +57,7 @@ async function loadCampaigns({append=false}={}){
       (typeof page.nextCursor!=='string'||!page.nextCursor||page.nextCursor===cursor))){
       throw new Error('Invalid campaign page');
     }
-    const items=page.items.map(normalizeCampaign);
+    const items=page.items.map(item=>normalizeCampaign(item,page.source));
     state.campaigns=append?[...state.campaigns,...items]:items;
     state.campaignCursor=page.nextCursor;
     renderCampaigns();
@@ -73,7 +73,7 @@ async function loadCampaigns({append=false}={}){
 }
 async function openCampaign(id){
   if(!state.service)return;busy(true);status('Loading campaign…');
-  try{const p=await state.service.campaign(id);renderCampaign(normalizeCampaign(p.campaign));status('Campaign canonical projection loaded.');}
+  try{const p=await state.service.campaign(id);renderCampaign(normalizeCampaign(p.campaign,p.source));status('Campaign canonical projection loaded.');}
   catch(e){status(e.message||String(e),true);}finally{busy(false);}
 }
 async function loadAccount(){

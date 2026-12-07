@@ -23,7 +23,7 @@ function fixture(){
       const {method,params}=JSON.parse(options.body);
       const number='0x'+state.height.toString(16);
       const result=method==='eth_chainId'?'0x1a4':method==='eth_blockNumber'?number:
-        method==='eth_getBlockByNumber'?{number,hash:state.rpcHash??state.blockHash}:null;
+        method==='eth_getBlockByNumber'?{number,hash:state.rpcHash??state.blockHash,timestamp:'0x100'}:null;
       assert.ok(result, JSON.stringify({method,params}));
       return Response.json({result});
     }
@@ -56,6 +56,7 @@ test('running HTTP service refreshes events, removes orphaned state and recovers
   const accountPath='/v1/attention/accounts/'+account;
   const initial=await until(()=>get('/ready'),r=>r.ready);
   assert.equal(initial.checkpoint.blockHash,hash(10));
+  assert.equal(initial.checkpoint.blockTimestamp,'256');
   assert.equal((await get(accountPath)).source.blockHash,hash(10));
 
   state.height=1;

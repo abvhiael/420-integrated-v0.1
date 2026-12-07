@@ -42,17 +42,38 @@ export class AttentionService420{
     return p;
   }
 }
-export function normalizeCampaign(item){
+function lifecycleLabel(state, closed, reserved, now, startsAt, endsAt, available, rate) {
+  if(closed&&reserved>0n)return 'Settling';
+  if(state==='CLOSED')return 'Closed';
+  if(state==='CANCELLED')return 'Cancelled';
+  if(now!==null&&now>=endsAt)return 'Ended';
+  if(state==='PAUSED')return 'Paused';
+  if(state==='DRAFT')return 'Draft';
+  if(state!=='ACTIVE'||now===null)return 'Timing unavailable';
+  if(now<startsAt)return 'Scheduled';
+  return rate>0n&&available>=rate?'Accepting proofs':'Budget exhausted';
+}
+
+export function normalizeCampaign(item,source){
   if(!item?.campaignId||!ADDRESS.test(String(item.sponsor||''))||!ADDRESS.test(String(item.verifier||'')))throw new Error('campaign identity incomplete');
   const funded=BigInt(item.funded||0), paid=BigInt(item.paid||0), refunded=BigInt(item.refunded||0);
   const reserved=BigInt(item.reserved||0);
   const unused=funded-paid-refunded;
   const refundable=['CLOSED','CANCELLED'].includes(item.state)&&item.closed===true&&
     reserved===0n&&paid>=0n&&refunded>=0n&&unused>0n?unused:0n;
+  const declaredBudget=BigInt(item.declaredBudget||0);
+  const rewardPerUnit=BigInt(item.rewardPerUnit||0);
+  const startsAt=BigInt(item.startsAt||0),endsAt=BigInt(item.endsAt||0);
+  const timestamp=typeof source?.blockTimestamp==='string'&&/^\d{1,20}$/.test(source.blockTimestamp)
+    ? BigInt(source.blockTimestamp):null;
+  const remainingFunding=declaredBudget>funded?declaredBudget-funded:0n;
+  const escrow=funded<declaredBudget?funded:declaredBudget;
+  const lifecycle=lifecycleLabel(item.state,item.closed,reserved,timestamp,startsAt,endsAt,
+    escrow-paid-reserved-refunded,rewardPerUnit);
   return Object.freeze({
     campaignId:String(item.campaignId),sponsor:String(item.sponsor).toLowerCase(),verifier:String(item.verifier).toLowerCase(),
     state:String(item.state||'UNKNOWN'),metadataHash:String(item.metadataHash||''),audiencePolicyHash:String(item.audiencePolicyHash||''),
-    declaredBudget:BigInt(item.declaredBudget||0),rewardPerUnit:BigInt(item.rewardPerUnit||0),maxRewardPerAccount:BigInt(item.maxRewardPerAccount||0),
-    startsAt:Number(item.startsAt||0),endsAt:Number(item.endsAt||0),funded,reserved,paid,refunded,refundable
+    declaredBudget,rewardPerUnit,remainingFunding,lifecycle,maxRewardPerAccount:BigInt(item.maxRewardPerAccount||0),
+    startsAt,endsAt,blockTimestamp:timestamp,funded,reserved,paid,refunded,refundable
   });
 }

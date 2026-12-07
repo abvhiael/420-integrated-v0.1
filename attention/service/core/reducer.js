@@ -19,7 +19,7 @@ export class AttentionProjection420{
   apply(e){
     const f=e.fields||{},ev=e.eventName;
     if(ev==='CampaignCreated'){
-      const id=text(f.campaignId,'campaignId');this.campaigns.set(lower(id),{campaignId:id,sponsor:lower(f.sponsor),verifier:lower(f.verifier),metadataHash:text(f.metadataHash,'metadataHash'),audiencePolicyHash:text(f.audiencePolicyHash,'audiencePolicyHash'),declaredBudget:decimal(f.declaredBudget,'declaredBudget'),rewardPerUnit:decimal(f.rewardPerUnit,'rewardPerUnit'),maxRewardPerAccount:decimal(f.maxRewardPerAccount,'maxRewardPerAccount'),startsAt:Number(decimal(f.startsAt,'startsAt')),endsAt:Number(decimal(f.endsAt,'endsAt')),state:'DRAFT',funded:'0',reserved:'0',paid:'0',refunded:'0',closed:false,source:source(e)});
+      const id=text(f.campaignId,'campaignId');this.campaigns.set(lower(id),{campaignId:id,sponsor:lower(f.sponsor),verifier:lower(f.verifier),metadataHash:text(f.metadataHash,'metadataHash'),audiencePolicyHash:text(f.audiencePolicyHash,'audiencePolicyHash'),declaredBudget:decimal(f.declaredBudget,'declaredBudget'),rewardPerUnit:decimal(f.rewardPerUnit,'rewardPerUnit'),maxRewardPerAccount:decimal(f.maxRewardPerAccount,'maxRewardPerAccount'),startsAt:decimal(f.startsAt,'startsAt'),endsAt:decimal(f.endsAt,'endsAt'),state:'DRAFT',funded:'0',reserved:'0',paid:'0',refunded:'0',closed:false,source:source(e)});
       return;
     }
     if(['CampaignActivated','CampaignPaused','CampaignClosed','CampaignCancelled'].includes(ev)){

@@ -84,15 +84,16 @@ contract AttentionAudit420Test is AttentionGenesis420Test {
         );
         rewards.accrue(p1);
 
-        bytes32 secondNullifier = keccak256("n-cap-2");
+        bytes32 key = _globalKey(id, keccak256("audit-policy"));
+        _submitObservation(id, 2, keccak256("e2"), keccak256("n-cap-2"), keccak256("e2"), key);
+        require(rewards.earnedByCampaign(id, USER) == 3 ether, "exact cap rejected");
+        bytes32 thirdNullifier = keccak256("n-cap-3");
         vm.expectRevert(AttentionRewardRegistry420.CapExceeded.selector);
         vm.prank(VERIFIER);
         vm.warp(2);
-        proofs.commitProof(
-            id, USER, 2, 2, keccak256("e2"), secondNullifier, keccak256("e2"), _globalKey(id, keccak256("audit-policy"))
-        );
-        require(!proofs.nullifierUsed(secondNullifier), "rejected proof used nullifier");
-        require(treasury.campaignFunds(id).reserved == 2 ether, "cap changed reservations");
+        proofs.commitProof(id, USER, 2, 1, keccak256("e3"), thirdNullifier, keccak256("e3"), key);
+        require(!proofs.nullifierUsed(thirdNullifier), "rejected proof used nullifier");
+        require(treasury.campaignFunds(id).reserved == 3 ether, "cap changed reservations");
     }
 
     function testReservedRewardBlocksSponsorRefund() public {
@@ -430,5 +431,98 @@ contract AttentionAudit420Test is AttentionGenesis420Test {
         vm.prank(SPONSOR);
         proofs.setEligibility(id, USER, keccak256("fixture-campaign-subject"), false);
         assert(!router.eligibleForProof(id, USER, 2));
+    }
+
+    function testBudgetIsExactFundingTargetAndOverfundingRollsBack() public {
+        uint256 budget = 10 ether;
+        vm.prank(SPONSOR);
+        bytes32 id = campaigns.createCampaign(
+            keccak256("budget"), keccak256("audience"), VERIFIER, budget, 1 ether, budget, 10, 20
+        );
+        vm.deal(address(this), 1 ether);
+        vm.expectRevert(AttentionTreasury.InvalidInput.selector);
+        treasury.fundCampaign{ value: 1 ether }(id);
+        vm.prank(SPONSOR);
+        treasury.fundCampaign{ value: 9 ether }(id);
+        vm.expectRevert(CannaseurCampaignRegistry.InsufficientFunding.selector);
+        vm.prank(SPONSOR);
+        campaigns.activate(id);
+
+        vm.expectRevert(AttentionTreasury.CampaignBudgetExceeded.selector);
+        vm.prank(SPONSOR);
+        treasury.fundCampaign{ value: 1 ether + 1 }(id);
+        assert(treasury.totalCampaignLiability() == 9 ether);
+        assert(address(treasury).balance == 9 ether);
+
+        vm.prank(SPONSOR);
+        treasury.fundCampaign{ value: 1 ether }(id);
+        vm.prank(SPONSOR);
+        campaigns.activate(id);
+        vm.expectRevert(AttentionTreasury.CampaignBudgetExceeded.selector);
+        vm.prank(SPONSOR);
+        treasury.fundCampaign{ value: 1 }(id);
+        assert(treasury.campaignFunds(id).funded == budget);
+        assert(campaigns.campaignBudget(id) == budget);
+    }
+
+    function testCampaignSpendCeilingAccountsForAlreadyPaidRewards() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 20 ether);
+        _optIn(USER);
+        vm.warp(2);
+        bytes32 key = _globalKey(id, keccak256("audit-policy"));
+        vm.prank(VERIFIER);
+        bytes32 proofId =
+            proofs.commitProof(id, USER, 2, 10, keccak256("e-max"), keccak256("n-max"), keccak256("g-max"), key);
+        bytes32 rewardId = rewards.accrue(proofId);
+        vm.prank(USER);
+        rewards.claim(rewardId, USER);
+        vm.expectRevert(AttentionTreasury.InsufficientCampaignFunds.selector);
+        _submitObservation(id, 2, keccak256("e-over"), keccak256("n-over"), keccak256("g-over"), key);
+        AttentionTreasury.CampaignFunds memory funds = treasury.campaignFunds(id);
+        assert(funds.paid == 10 ether && funds.reserved == 0);
+        assert(treasury.totalCampaignLiability() == 0 && address(treasury).balance == 0);
+    }
+
+    function testScheduledStartInclusiveEndExclusiveAndGovernanceRoles() public {
+        bytes32 id = _activeCampaign(10, 20, 10 ether);
+        _optIn(USER);
+        AttentionRouter420 router = new AttentionRouter420(address(campaigns), address(treasury), address(consent));
+        assert(!router.campaignReady(id));
+        assert(!campaigns.acceptsProof(id, 10));
+        vm.expectRevert(SystemAccess.Unauthorized.selector);
+        vm.prank(USER);
+        campaigns.pause(id);
+
+        vm.warp(10);
+        assert(router.campaignReady(id));
+        assert(campaigns.acceptsProof(id, 10));
+        assert(!campaigns.acceptsProof(id, 9));
+        vm.expectRevert(CannaseurCampaignRegistry.InvalidWindow.selector);
+        vm.prank(SPONSOR);
+        campaigns.close(id);
+        campaigns.pause(id);
+        assert(!router.campaignReady(id));
+        vm.expectRevert(SystemAccess.Unauthorized.selector);
+        campaigns.activate(id);
+        vm.prank(SPONSOR);
+        campaigns.activate(id);
+
+        vm.warp(19);
+        assert(campaigns.acceptsProof(id, 19));
+        assert(!campaigns.acceptsProof(id, 20));
+        vm.warp(20);
+        assert(!router.campaignReady(id));
+        assert(!campaigns.acceptsProof(id, 19));
+        vm.prank(SPONSOR);
+        campaigns.close(id);
+
+        vm.warp(21);
+        bytes32 ended = _activeCampaign(21, 22, 5 ether);
+        campaigns.pause(ended);
+        vm.warp(22);
+        vm.expectRevert(CannaseurCampaignRegistry.InvalidWindow.selector);
+        vm.prank(SPONSOR);
+        campaigns.activate(ended);
+        campaigns.cancel(ended);
     }
 }

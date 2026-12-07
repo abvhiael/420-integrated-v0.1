@@ -49,8 +49,10 @@
     <div class="facts">
       <div><small>Sponsor</small><code id="campaign-sponsor"></code></div>
       <div><small>Verifier</small><code id="campaign-verifier"></code></div>
-      <div><small>Declared budget</small><strong id="campaign-budget"></strong></div>
+      <div><small>Funding target and spend ceiling</small><strong id="campaign-budget"></strong></div>
       <div><small>Funded</small><strong id="campaign-funded"></strong></div>
+      <div><small>Verified chain time (Unix seconds)</small><strong id="campaign-checkpoint-time"></strong></div>
+      <div><small>Funding remaining</small><strong id="campaign-funding-remaining"></strong></div>
       <div><small>Reward / unit</small><strong id="campaign-rate"></strong></div>
       <div><small>Per-account cap</small><strong id="campaign-cap"></strong></div>
       <div><small>Reserved</small><strong id="campaign-reserved"></strong></div>
@@ -113,7 +115,7 @@
       <label>Metadata hash<input name="metadataHash" placeholder="0x… bytes32"></label>
       <label>Audience policy hash<input name="audiencePolicyHash" placeholder="0x… bytes32"></label>
       <label>Verifier<input name="verifier" placeholder="0x… address"></label>
-      <label>Declared budget<input name="declaredBudget" inputmode="numeric" placeholder="wei"></label>
+      <label>Funding target and spend ceiling<input name="declaredBudget" inputmode="numeric" placeholder="wei"></label>
       <label>Reward / unit<input name="rewardPerUnit" inputmode="numeric" placeholder="wei"></label>
       <label>Per-account cap<input name="maxRewardPerAccount" inputmode="numeric" placeholder="wei"></label>
       <label>Starts at<input name="startsAt" inputmode="numeric" placeholder="unix seconds"></label>

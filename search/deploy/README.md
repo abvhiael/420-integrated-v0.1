@@ -90,3 +90,18 @@ SEARCH_LIVE_MANIFEST=./release-qualification.json searchlivevalidate > search-li
 Release mode is the default. Retain the manifest and the JSON report for the candidate. A release PASS requires `mode: "release"`, `qualified: true`, and one passing, unambiguous seed record per approved domain. Each probe uses an exact typed query and checks the returned canonical source key and authority at the manifest checkpoint. Run while the deployment checkpoint is stable. If the Indexer advances, record a newly approved checkpoint and rerun the complete qualification.
 
 For operational diagnostics, use `SEARCH_LIVE_MODE=diagnostic SEARCH_LIVE_URL=https://search.testnet.example searchlivevalidate`. Diagnostic reports always carry `qualified: false`.
+
+### Repository release gate and retained evidence
+
+The audit distinguishes `MANIFEST_ABSENT`, `NETWORK_PUBLISHED_SEARCH_PENDING`, and `LIVE_QUALIFIED`. Publication is recorded by the official `developer-hub/manifests/testnet.json` file. Publishing it changes Search readiness to pending until evidence for an approved Search deployment is available.
+
+For a live readiness declaration, commit the reviewed originals under `testnet/public-services/search/evidence/`:
+
+- `deployment.json` is the approved release manifest passed to `searchlivevalidate`.
+- `search-live-report.json` and `search-smoke.json` are the original JSON reports from the deployed services.
+- `operations.json` uses schema `420-search-live-operations-v1`. Its `deployment` object repeats the manifest's `releaseSha`, `searchUrl`, `indexerUrl`, `chainId`, `genesisHash`, and `checkpoint`. Its `checks` array contains unique `name`, `passed`, and `sha256` records for `wrong_chain`, `stale`, `unavailable`, `invalid_provenance`, `restart`, `rebuild`, `bounded_reorg`, and `recovery`. Each record hashes `receipts/<name>.json`, which carries the same deployment binding, check name, pass result, and recorded `observations`.
+- `index.json` uses schema `420-search-live-evidence-v1`. Set `networkManifestSha256` to the published manifest's file digest. Its `sha256` object maps the four top-level evidence filenames above to their file digests.
+
+Set the readiness backend URL to the verified Search URL and the integration status to `INDEXER_V1_CONSUMER_LIVE_QUALIFIED` when declaring a live pass. Evidence review establishes approval of the retained originals. The repository verifier checks their digests, identity binding, and required results offline.
+
+Pull requests, affected changes merged to main, and manual runs qualify the exact checked-out SHA. Each run retains a checksummed artifact for 90 days with the candidate SHA, attempt, test output, tool versions, and container identity.

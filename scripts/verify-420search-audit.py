@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import json, pathlib, re, sys
 
+from search_release_readiness import load, verify_readiness
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 errors=[]
 
@@ -41,11 +43,17 @@ docker=(ROOT/"search/deploy/Dockerfile").read_text()
 for binary in ["search420","searchsmoke","searchlivevalidate"]:
     need(binary in docker,f"Dockerfile missing {binary}")
 
-readiness=json.loads((ROOT/"testnet/public-services/search/readiness.json").read_text())
+readiness=load(ROOT/"testnet/public-services/search/readiness.json")
 need(readiness.get("schema")=="420-testnet-search-readiness-v1","Search readiness schema drift")
-need(readiness.get("live_testnet",{}).get("qualified") is False,"live testnet must not be overpromoted")
+try:
+    state = verify_readiness(ROOT, readiness)
+    print(f"420Search live readiness: {state}")
+except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+    errors.append(str(exc))
 need(readiness.get("repository",{}).get("implementation_status")=="REPOSITORY_QUALIFIED","repository readiness status drift")
-need(readiness.get("repository",{}).get("integration_status")=="INDEXER_V1_CONSUMER_REPOSITORY_QUALIFIED_LIVE_BINDING_PENDING","repository integration status drift")
+integration = ("INDEXER_V1_CONSUMER_LIVE_QUALIFIED" if readiness.get("live_testnet",{}).get("qualified") is True
+               else "INDEXER_V1_CONSUMER_REPOSITORY_QUALIFIED_LIVE_BINDING_PENDING")
+need(readiness.get("repository",{}).get("integration_status")==integration,"repository integration status drift")
 indexer_readiness=json.loads((ROOT/"testnet/public-services/indexer/readiness.json").read_text())
 need(indexer_readiness.get("consumer_gates",{}).get("420Search")=="QUALIFIED_INDEXER_API_CONSUMER_EXACT_HEAD","420Indexer Search consumer gate drift")
 

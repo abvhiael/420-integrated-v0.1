@@ -60,8 +60,9 @@
   "deferred_search_domains": ["public_town"],
   "live_testnet": {
     "qualified": false,
+    "state": "MANIFEST_ABSENT",
     "phase": "SEARCH-AUDIT-5",
-    "blocker": "approved production-equivalent testnet, qualified live 420Indexer endpoint and public 420Search endpoint are not yet provisioned",
+    "blocker": "official testnet network manifest is absent",
     "required_evidence": [
       "exact repository and deployed release identity",
       "public Search and Indexer endpoints",

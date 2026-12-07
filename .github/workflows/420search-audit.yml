@@ -4,12 +4,41 @@ on:
   pull_request:
     paths:
       - 'search/**'
+      - '420-indexer/**'
+      - 'indexer/**'
+      - 'deployments/indexer/**'
+      - 'docker/Dockerfile.420indexer'
+      - 'developer-hub/manifests/testnet.json'
+      - 'testnet/public-services/search/evidence/**'
+      - 'go.mod'
+      - 'go.sum'
       - 'contracts/config/420search-genesis.json'
       - 'testnet/public-services/search/readiness.json'
       - 'testnet/public-services/indexer/readiness.json'
       - 'docs/420SEARCH*'
       - 'docs/audit/420SEARCH-*'
       - 'scripts/verify-420search-audit.py'
+      - 'scripts/*search_release_readiness.py'
+      - '.github/workflows/420search-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'search/**'
+      - '420-indexer/**'
+      - 'indexer/**'
+      - 'deployments/indexer/**'
+      - 'docker/Dockerfile.420indexer'
+      - 'developer-hub/manifests/testnet.json'
+      - 'testnet/public-services/search/evidence/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'contracts/config/420search-genesis.json'
+      - 'testnet/public-services/search/readiness.json'
+      - 'testnet/public-services/indexer/readiness.json'
+      - 'docs/420SEARCH*'
+      - 'docs/audit/420SEARCH-*'
+      - 'scripts/verify-420search-audit.py'
+      - 'scripts/*search_release_readiness.py'
       - '.github/workflows/420search-audit.yml'
   workflow_dispatch:
 
@@ -24,19 +53,37 @@ jobs:
   qualify:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      GOTOOLCHAIN: local
+      EVIDENCE_DIR: /tmp/420search-qualification
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
       - name: Verify exact qualification head
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-go@v5
+        shell: bash
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          git rev-parse HEAD > "$EVIDENCE_DIR/commit.txt"
+          printf '%s\n' "$EXPECTED_SHA" > "$EVIDENCE_DIR/expected-commit.txt"
+          test "$(cat "$EVIDENCE_DIR/commit.txt")" = "$EXPECTED_SHA"
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
-          go-version: '1.23.x'
+          go-version: '1.23.12'
+          cache: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: Verify canonical Search model
-        run: python3 scripts/verify-420search-audit.py
+        shell: bash
+        run: |
+          python3 scripts/verify-420search-audit.py 2>&1 | tee "$EVIDENCE_DIR/readiness.log"
+      - name: Search release gate regressions
+        if: always()
+        shell: bash
+        run: python3 -m unittest discover -s scripts -p test_search_release_readiness.py -v 2>&1 | tee "$EVIDENCE_DIR/readiness-tests.log"
       - name: Formatting
         shell: bash
         run: |
@@ -50,7 +97,8 @@ jobs:
           fi
       - name: Search unit and integration tests
         if: always()
-        run: go test ./search/... -count=1
+        shell: bash
+        run: go test -json ./search/... -count=1 2>&1 | tee "$EVIDENCE_DIR/go-tests.jsonl"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.22.0'
@@ -58,14 +106,16 @@ jobs:
         working-directory: search/web
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          npm exec -- playwright install --with-deps chromium
+          npm exec -- playwright install chromium
       - name: Verify rendered Search privacy and checkpoint recovery
         env:
           SEARCH_BROWSER_TEST: '1'
-        run: go test ./search/cmd/search420 -run '^TestBrowser(PublicAdmission|SearchCheckpoint)$' -count=1 -v
+        shell: bash
+        run: go test ./search/cmd/search420 -run '^TestBrowser(PublicAdmission|SearchCheckpoint)$' -count=1 -v 2>&1 | tee "$EVIDENCE_DIR/browser.log"
       - name: Go vet
         if: always()
-        run: go vet ./search/...
+        shell: bash
+        run: go vet ./search/... 2>&1 | tee "$EVIDENCE_DIR/go-vet.log"
       - name: Build runtime and qualification binaries
         if: always()
         run: |
@@ -74,7 +124,10 @@ jobs:
           go build ./search/cmd/searchlivevalidate
       - name: Build production container
         if: always()
-        run: docker build -f search/deploy/Dockerfile --build-arg SEARCH_RELEASE_SHA="$(git rev-parse HEAD)" -t 420search:audit .
+        shell: bash
+        run: |
+          docker build --progress=plain -f search/deploy/Dockerfile --build-arg SEARCH_RELEASE_SHA="$EXPECTED_SHA" -t 420search:audit . 2>&1 | tee "$EVIDENCE_DIR/container.log"
+          docker image inspect --format '{{.Id}}' 420search:audit > "$EVIDENCE_DIR/image-id.txt"
       - name: Reject direct RPC and dangerous authority drift
         if: always()
         shell: bash
@@ -84,3 +137,31 @@ jobs:
             echo 'Forbidden direct-RPC or authority primitive found in 420Search' >&2
             exit 1
           fi
+
+      - name: Seal qualification evidence
+        if: always()
+        shell: bash
+        env:
+          QUALIFICATION_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          {
+            printf 'candidate=%s\nrun=%s\nattempt=%s\nstatus=%s\n' "$EXPECTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$QUALIFICATION_STATUS"
+            if command -v go >/dev/null; then go version; fi
+            if command -v node >/dev/null; then node --version; fi
+            if command -v python3 >/dev/null; then python3 --version; fi
+            if command -v docker >/dev/null; then docker --version; fi
+          } > "$EVIDENCE_DIR/run.txt"
+          for input in search/deploy/Dockerfile search/web/package-lock.json; do
+            if test -f "$input"; then cp "$input" "$EVIDENCE_DIR/"; fi
+          done
+          cd "$EVIDENCE_DIR"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 420search-qualification-${{ env.EXPECTED_SHA }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_DIR }}
+          if-no-files-found: error
+          retention-days: 90

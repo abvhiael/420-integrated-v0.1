@@ -72,6 +72,8 @@ func TestDM6PostgreSQLMultiplayer(t *testing.T){
  next,e:=sessions.Act(ctx,ids[seat],session.ID,action);if e!=nil{t.Fatal("move",e)}
  again,e:=sessions.Act(ctx,ids[seat],session.ID,action);if e!=nil||again.Sequence!=next.Sequence{t.Fatal("duplicate mutation",e)}
  for i:=0;i<n;i++{v,e:=sessions.Get(ctx,ids[i],session.ID);if e!=nil||v.Sequence!=next.Sequence{t.Fatal("synchronization",e)}}
+ if e=Migrate(ctx,db);e!=nil{t.Fatal("populated database migration replay",e)}
+ resumed,e:=sessions.Get(ctx,ids[seat],session.ID);if e!=nil||resumed.Sequence!=next.Sequence{t.Fatal("session lost after migration replay",e)}
  t.Logf("DM-6 PostgreSQL seats=%d format=%s sequence=%d",n,format,next.Sequence)
  }
  if _,e=rooms.CreateWithFormat(ctx,ids[0],DominoesGameID,"private",3,"draw:partnerships:50");e==nil{t.Fatal("invalid partnership accepted")}

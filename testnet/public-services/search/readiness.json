@@ -57,6 +57,7 @@
     "sponsored placement cannot mutate canonical fields",
     "alternative clients/rankers remain possible"
   ],
+  "deferred_search_domains": ["public_town"],
   "live_testnet": {
     "qualified": false,
     "phase": "SEARCH-AUDIT-5",
@@ -67,7 +68,8 @@
       "chain/genesis identity and indexed/finality snapshot",
       "searchsmoke PASS",
       "searchlivevalidate PASS",
-      "seeded probes across every required public result domain",
+      "seeded probes across every supported public result domain",
+      "Town discovery rejects filtered and exact queries across Search, Suggest and Resolve",
       "wrong-chain stale unavailable and provenance-invalid fail-closed behavior",
       "restart full rebuild bounded reorg and recovery evidence",
       "privacy negative probes",

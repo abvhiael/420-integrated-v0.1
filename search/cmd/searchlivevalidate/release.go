@@ -8,6 +8,7 @@ import (
 
 	"github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/pagination"
+	"github.com/420integrated/420-integrated/search/privacy"
 	"github.com/420integrated/420-integrated/search/qualification"
 	"github.com/420integrated/420-integrated/search/query"
 	"github.com/420integrated/420-integrated/search/result"
@@ -42,23 +43,6 @@ type seedEvidence struct {
 	Checkpoint pagination.Snapshot       `json:"checkpoint"`
 }
 
-// This is the deployed public domain inventory in the Search testnet manifest.
-var approvedSources = map[architecture.ResultDomain]architecture.SourceBoundary{
-	architecture.DomainBlock:          architecture.SourceIndexer,
-	architecture.DomainTransaction:    architecture.SourceIndexer,
-	architecture.DomainAddress:        architecture.SourceIndexer,
-	architecture.DomainContract:       architecture.SourceIndexer,
-	architecture.DomainService:        architecture.SourceRegistry,
-	architecture.DomainName:           architecture.SourceNames,
-	architecture.DomainPublicIdentity: architecture.SourceIdentity,
-	architecture.DomainAsset:          architecture.SourceIndexer,
-	architecture.DomainValidator:      architecture.SourceIndexer,
-	architecture.DomainMarketListing:  architecture.SourceMarket,
-	architecture.DomainRightsRecord:   architecture.SourceRights,
-	architecture.DomainPublicCommons:  architecture.SourceCommons,
-	architecture.DomainPublicPulse:    architecture.SourcePulse,
-}
-
 func readDeployment(r io.Reader) (*deployment, error) {
 	var d deployment
 	if err := readJSON(r, &d, true); err != nil {
@@ -78,13 +62,13 @@ func readDeployment(r io.Reader) (*deployment, error) {
 		return nil, errors.New("release chain ID does not match recorded checkpoint")
 	}
 
-	seen := make(map[architecture.ResultDomain]bool, len(approvedSources))
+	seen := make(map[architecture.ResultDomain]bool, len(architecture.GenesisDomains))
 	for _, seed := range d.Seeds {
 		if seen[seed.Domain] {
 			return nil, fmt.Errorf("duplicate seed for %s", seed.Domain)
 		}
 		seen[seed.Domain] = true
-		source, approved := approvedSources[seed.Domain]
+		source, approved := privacy.GenesisSource(seed.Domain)
 		plan, err := query.Parse(seed.Query)
 		if !approved || err != nil || plan.Kind != query.KindTypedExact || plan.TargetDomain != seed.Domain ||
 			seed.Source != source || strings.TrimSpace(seed.SourceKey) == "" ||
@@ -92,7 +76,7 @@ func readDeployment(r io.Reader) (*deployment, error) {
 			return nil, fmt.Errorf("invalid exact seed or canonical source for %s", seed.Domain)
 		}
 	}
-	if len(seen) != len(approvedSources) {
+	if len(seen) != len(architecture.GenesisDomains) {
 		return nil, errors.New("release manifest requires one seed per approved domain, including contract")
 	}
 	return &d, nil
@@ -103,7 +87,7 @@ func validateRows(rows []result.Result) error {
 		return errors.New("missing Search results array")
 	}
 	for _, row := range rows {
-		expected, approved := approvedSources[row.Domain]
+		expected, approved := privacy.GenesisSource(row.Domain)
 		if !approved || row.Provenance.Source != expected || strings.TrimSpace(row.Provenance.Authority) == "" {
 			return fmt.Errorf("unapproved Search domain or source for %s", row.Domain)
 		}

@@ -9,9 +9,11 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
 	"github.com/420integrated/420-integrated/search/pagination"
@@ -121,14 +123,36 @@ func (v *validator) run() report {
 		v.record("search."+path, err, nil)
 	}
 	var caps struct {
-		API          string `json:"api"`
-		CursorSchema string `json:"cursorSchema"`
+		API             string                      `json:"api"`
+		CursorSchema    string                      `json:"cursorSchema"`
+		Domains         []architecture.ResultDomain `json:"domains"`
+		DeferredDomains []architecture.ResultDomain `json:"deferredDomains"`
 	}
 	err := v.get("/v1/capabilities", http.StatusOK, &caps)
 	if err == nil && (caps.API != "420-search-http-v1" || caps.CursorSchema != pagination.CursorSchema) {
 		err = errors.New("unexpected Search API or cursor schema")
 	}
+	if err == nil && (!slices.Equal(caps.Domains, architecture.GenesisDomains) ||
+		!slices.Equal(caps.DeferredDomains, architecture.GenesisDeferredDomains())) {
+		err = errors.New("Search capabilities do not match the Genesis domain scope")
+	}
 	v.record("search.capabilities", err, nil)
+	for _, surface := range []string{"search", "suggest", "resolve"} {
+		for _, probe := range []struct{ name, query string }{
+			{"filter", "domain:public_town probe"}, {"object", "420town:probe"},
+		} {
+			var rejected struct {
+				Error struct {
+					Code string `json:"code"`
+				} `json:"error"`
+			}
+			err := v.get("/v1/"+surface+"?q="+url.QueryEscape(probe.query), http.StatusBadRequest, &rejected)
+			if err == nil && rejected.Error.Code != "domain_deferred" {
+				err = errors.New("Town query did not return domain_deferred")
+			}
+			v.record("scope.town."+surface+"."+probe.name, err, nil)
+		}
+	}
 
 	body, err := v.search(v.query)
 	if err == nil {

@@ -2,6 +2,7 @@ package closeout
 
 import (
 	"errors"
+	"slices"
 
 	"github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/httpapi"
@@ -59,6 +60,7 @@ type Manifest struct {
 	ContractsRequired            bool
 	SearchIndexRebuildable       bool
 	GenesisDomains               []architecture.ResultDomain
+	DeferredDomains              []architecture.ResultDomain
 	PrivacyExclusions            []architecture.PrivacyExclusion
 	InvariantIDs                 []string
 	CompletedPhases              []string
@@ -83,6 +85,7 @@ func GenesisManifest() Manifest {
 		ContractsRequired:            profile.ContractsRequired,
 		SearchIndexRebuildable:       profile.SearchIndexRebuildable,
 		GenesisDomains:               append([]architecture.ResultDomain(nil), profile.Domains...),
+		DeferredDomains:              architecture.GenesisDeferredDomains(),
 		PrivacyExclusions:            append([]architecture.PrivacyExclusion(nil), profile.PrivacyExclusions...),
 		InvariantIDs:                 append([]string(nil), profile.InvariantIDs...),
 		CompletedPhases:              append([]string(nil), CompletedPhases...),
@@ -105,7 +108,10 @@ func ValidateGenesisManifest(m Manifest) error {
 	if m.CanonicalAuthority || m.DirectRPC || m.ContractsRequired || !m.SearchIndexRebuildable {
 		return errors.New("420Search architecture authority boundary drifted")
 	}
-	if len(m.GenesisDomains) != len(architecture.GenesisDomains) || len(m.PrivacyExclusions) != len(architecture.PrivacyExclusions) || len(m.InvariantIDs) != len(architecture.InvariantIDs) {
+	if !slices.Equal(m.GenesisDomains, architecture.GenesisDomains) || !slices.Equal(m.DeferredDomains, architecture.GenesisDeferredDomains()) {
+		return errors.New("420Search domain scope drifted")
+	}
+	if len(m.PrivacyExclusions) != len(architecture.PrivacyExclusions) || len(m.InvariantIDs) != len(architecture.InvariantIDs) {
 		return errors.New("420Search genesis profile cardinality drifted")
 	}
 	if len(m.CompletedPhases) != 22 || m.CompletedPhases[len(m.CompletedPhases)-1] != CloseoutPhase {

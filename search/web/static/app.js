@@ -54,6 +54,10 @@ function setNav(name) {
 }
 
 function renderError(err) {
+  if (err.code === 'domain_deferred') {
+    route.innerHTML = `<div class="panel error" role="status"><p>${esc(err.message)}</p></div>`;
+    return;
+  }
   route.innerHTML = `<div class="panel error"><strong>Search unavailable</strong><p>${esc(err.message)}</p><p class="muted">420Search fails closed when qualified source context cannot be established.</p></div>`;
 }
 
@@ -201,7 +205,9 @@ async function capabilities() {
   setNav('capabilities');
   try {
     const c = await api('/v1/capabilities');
-    route.innerHTML = `<div class="panel"><h2>Capabilities</h2><p class="muted">API ${esc(c.api)}</p><div class="capability-grid"><div><span>Maximum results</span><strong>${esc(c.maxSearchResults)}</strong></div><div><span>Maximum suggestions</span><strong>${esc(c.maxSuggestions)}</strong></div><div><span>Query schema</span><strong class="mono">${esc(c.querySchema || '—')}</strong></div><div><span>Cursor schema</span><strong class="mono">${esc(c.cursorSchema || '—')}</strong></div></div></div>`;
+    const supported = (c.domains || []).map(domain => domainPresentation[domain]?.label || domain).join(', ');
+    const townDeferred = (c.deferredDomains || []).includes('public_town');
+    route.innerHTML = `<div class="panel"><h2>Capabilities</h2><p class="muted">API ${esc(c.api)}</p><p><strong>Launch domains</strong> ${esc(supported)}</p>${townDeferred ? '<p>Town discovery is deferred for Genesis Search.</p>' : ''}<div class="capability-grid"><div><span>Maximum results</span><strong>${esc(c.maxSearchResults)}</strong></div><div><span>Maximum suggestions</span><strong>${esc(c.maxSuggestions)}</strong></div><div><span>Query schema</span><strong class="mono">${esc(c.querySchema || '—')}</strong></div><div><span>Cursor schema</span><strong class="mono">${esc(c.cursorSchema || '—')}</strong></div></div></div>`;
   } catch (err) { renderError(err); }
 }
 

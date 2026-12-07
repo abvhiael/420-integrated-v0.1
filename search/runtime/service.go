@@ -150,12 +150,8 @@ func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]s
 		if err := bindProvenance(&candidate.Provenance, snapshot); err != nil {
 			return nil, pagination.Snapshot{}, publicBackendError(err)
 		}
-		class := privacy.ClassPublicOnChain
-		if candidate.Provenance.Source == architecture.SourceTown {
-			class = privacy.ClassPublicApplication
-		}
-		if err := privacy.Admit(privacy.Candidate{Source: candidate.Provenance.Source,
-			Domain: candidate.Domain, Classification: class, Public: true}); err != nil {
+		if err := privacy.AdmitGenesis(privacy.Candidate{Source: candidate.Provenance.Source,
+			Domain: candidate.Domain, Classification: privacy.ClassPublicOnChain, Public: true}); err != nil {
 			return nil, pagination.Snapshot{}, publicBackendError(err)
 		}
 	}

@@ -45,3 +45,5 @@
 ## Qualification policy
 
 Every phase must remain green before moving forward. The branch is not merged phase-by-phase. SEARCH-0 through SEARCH-10 stay stacked on the same feature branch, with final reconciliation against current `main` immediately before the single GEN-10.3 merge.
+
+Town discovery is deferred from Genesis Search. A future Search release must qualify the Town adapter, query grammar, result presentation and seeded discovery before adding `public_town` to the supported inventory.

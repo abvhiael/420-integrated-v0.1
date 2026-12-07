@@ -1,5 +1,7 @@
 package architecture
 
+import "slices"
+
 const (
 	ServiceName = "420Search"
 	ServiceID   = "420/service/search/v1"
@@ -72,7 +74,15 @@ var GenesisDomains = []ResultDomain{
 	DomainRightsRecord,
 	DomainPublicCommons,
 	DomainPublicPulse,
-	DomainPublicTown,
+}
+
+// GenesisDeferredDomains identifies recognized domains outside the launch inventory.
+func GenesisDeferredDomains() []ResultDomain {
+	return []ResultDomain{DomainPublicTown}
+}
+
+func IsGenesisDomain(domain ResultDomain) bool {
+	return slices.Contains(GenesisDomains, domain)
 }
 
 var PrivacyExclusions = []PrivacyExclusion{

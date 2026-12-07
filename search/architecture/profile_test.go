@@ -38,9 +38,11 @@ func TestGenesisProfileContainsRequiredDomains(t *testing.T) {
 		DomainRightsRecord:   true,
 		DomainPublicCommons:  true,
 		DomainPublicPulse:    true,
-		DomainPublicTown:     true,
 	}
 	for _, domain := range p.Domains {
+		if !required[domain] {
+			t.Fatalf("unexpected or duplicate Genesis domain: %s", domain)
+		}
 		delete(required, domain)
 	}
 	if len(required) != 0 {

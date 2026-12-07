@@ -23,6 +23,17 @@ try {
       assert.ok(!rendered.includes(marker), 'private marker leaked into Search DOM');
     }
   }
+  await page.getByRole('link', {name:'Capabilities'}).click();
+  await results.getByText('Town discovery is deferred for Genesis Search.', {exact:true}).waitFor();
+  assert.equal(await page.locator('[data-domain="public_town"]').count(), 0);
+  for (const query of ['domain:public_town probe', '420town:probe']) {
+    await input.fill(query);
+    const response = page.waitForResponse(response => new URL(response.url()).pathname === '/v1/search');
+    await submit.click();
+    assert.equal((await response).status(), 400);
+    await results.getByRole('status').getByText('Town discovery is deferred for Genesis Search', {exact:true}).waitFor();
+    assert.equal(await results.locator('.result').count(), 0);
+  }
   assert.ok(logs.every(line => privateMarkers.every(marker => !line.includes(marker))),
     'private marker found in browser logs');
   console.log('Rendered public control and withheld private Search results and browser logs');

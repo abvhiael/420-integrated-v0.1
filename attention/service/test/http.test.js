@@ -5,3 +5,26 @@ const event={chainId:'420',blockNumber:'1',blockHash:h(1),transactionHash:h(2),t
 test('read API carries canonical-source provenance while remaining non-authoritative',async()=>{const s=new AttentionProjectionService420({config,source:{rebuildSnapshot:async()=>({checkpoint:{chainId:config.chainId,blockNumber:event.blockNumber,blockHash:event.blockHash},events:[event]})}});await s.rebuild();const r=await routeAttentionHttp420(s,'GET','/v1/attention/campaigns?limit=10');assert.equal(r.status,200);assert.equal(r.body.schema,'420-attention-projection-v1');assert.equal(r.body.canonical,true);assert.equal(r.body.authoritative,false);assert.equal(r.body.source.blockHash,h(1));assert.equal(r.body.items.length,1);});
 test('transaction preparation is bounded to canonical Attention targets',async()=>{const s=new AttentionProjectionService420({config,source:{rebuildSnapshot:async()=>({checkpoint:{chainId:config.chainId,blockNumber:event.blockNumber,blockHash:event.blockHash},events:[event]})}});await s.rebuild();const r=await routeAttentionHttp420(s,'POST','/v1/attention/prepare/fund-campaign',{account:a(2),campaignId:h(11),amount:'25'});assert.equal(r.status,200);assert.equal(r.body.transaction.to,a(0x421));assert.equal(r.body.transaction.value,'0x19');assert.equal(r.body.canonical,true);assert.equal(r.body.authoritative,false);});
 test('unknown mutation and invalid page limit fail closed',async()=>{const s=new AttentionProjectionService420({config,source:{rebuildSnapshot:async()=>({checkpoint:{chainId:config.chainId,blockNumber:event.blockNumber,blockHash:event.blockHash},events:[event]})}});await s.rebuild();assert.equal((await routeAttentionHttp420(s,'POST','/v1/attention/prepare/give-admin',{account:a(2)})).status,400);assert.equal((await routeAttentionHttp420(s,'GET','/v1/attention/campaigns?limit=0')).status,400);});
+
+test('campaign cursors survive unrelated checkpoints and reject changed projections',async()=>{
+  let events=[event,{...event,logIndex:1,fields:{...event.fields,campaignId:h(12)}}];
+  let checkpoint={chainId:config.chainId,blockNumber:'1',blockHash:h(1)};
+  const service=new AttentionProjectionService420({config,source:{rebuildSnapshot:async()=>({events,checkpoint})}});
+  const request=cursor=>routeAttentionHttp420(service,'GET',
+    '/v1/attention/campaigns?limit=1'+(cursor===undefined?'':'&cursor='+encodeURIComponent(cursor)));
+  await service.rebuild();
+  const first=await request();
+  assert.deepEqual(first.body.items.map(c=>c.campaignId),[h(11)]);
+  assert.ok(first.body.nextCursor);
+  assert.equal((await request('invalid')).status,400);
+  checkpoint={...checkpoint,blockNumber:'2',blockHash:h(2)};
+  await service.rebuild();
+  const second=await request(first.body.nextCursor);
+  assert.deepEqual(second.body.items.map(c=>c.campaignId),[h(12)]);
+  assert.equal(second.body.nextCursor,null);
+  events=events.slice(1);
+  await service.rebuild();
+  const stale=await request(first.body.nextCursor);
+  assert.equal(stale.status,409);
+  assert.equal(stale.body.error.code,'campaign_cursor_stale');
+});

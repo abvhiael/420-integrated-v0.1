@@ -1,7 +1,7 @@
 function cleanBase(base){return String(base||'').replace(/\/$/,'');}
 async function json(fetchImpl,url,options={}){
   const response=await fetchImpl(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...options});
-  if(!response.ok){const body=await response.json().catch(()=>null);throw new Error(body?.error?.message||body?.message||`Attention service ${response.status}`);}
+  if(!response.ok){const body=await response.json().catch(()=>null);throw Object.assign(new Error(body?.error?.message||body?.message||`Attention service ${response.status}`),{code:body?.error?.code});}
   return response.json();
 }
 const ADDRESS=/^0x[0-9a-fA-F]{40}$/;

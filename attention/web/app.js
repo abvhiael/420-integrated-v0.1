@@ -3,7 +3,7 @@ import {AttentionService420,normalizeCampaign} from './core/service.js';
 import {createAttentionIntent} from './core/intent.js';
 import {AttentionWallet420,executionGate,submitReviewedAttentionTransaction,waitForAttentionTransaction} from './core/wallet.js';
 
-const state={config:null,service:null,wallet:null,campaigns:[],selected:null,accountProjection:null,reward:null,review:null};
+const state={config:null,service:null,wallet:null,campaigns:[],campaignCursor:null,campaignLoading:false,selected:null,accountProjection:null,reward:null,review:null};
 const $=s=>document.querySelector(s);
 const setText=(s,v)=>{const n=$(s);if(n)n.textContent=String(v??'');};
 function status(message,error=false){setText('#status',message);$('#status')?.setAttribute('data-state',error?'error':'ready');}
@@ -36,10 +36,32 @@ function renderCampaign(c){
   for(const [s,v] of pairs)setText(s,v);
   $('#campaign-consent-form [name="campaignId"]').value=c.campaignId;$('#sponsor-campaign-id').value=c.campaignId;
 }
-async function loadCampaigns(){
-  if(!state.service)return;busy(true);status('Loading campaigns…');
-  try{const p=await state.service.campaigns();state.campaigns=(p.items||[]).map(normalizeCampaign);renderCampaigns();status(state.campaigns.length?'Campaigns loaded.':'No campaigns are currently published.');}
-  catch(e){state.campaigns=[];renderCampaigns();status(e.message||String(e),true);}finally{busy(false);}
+async function loadCampaigns({append=false}={}){
+  if(!state.service||state.campaignLoading||(append&&!state.campaignCursor))return;
+  const more=$('#load-more-campaigns');
+  state.campaignLoading=true;
+  busy(true);
+  status('Loading campaigns…');
+  try{
+    const cursor=append?state.campaignCursor:undefined;
+    const page=await state.service.campaigns({cursor});
+    if(!Array.isArray(page.items)||(page.nextCursor!==null&&
+      (typeof page.nextCursor!=='string'||!page.nextCursor||page.nextCursor===cursor))){
+      throw new Error('Invalid campaign page');
+    }
+    const items=page.items.map(normalizeCampaign);
+    state.campaigns=append?[...state.campaigns,...items]:items;
+    state.campaignCursor=page.nextCursor;
+    renderCampaigns();
+    status(state.campaigns.length?'Campaigns loaded.':'No campaigns are currently published.');
+  }catch(error){
+    if(error.code==='campaign_cursor_stale')state.campaignCursor=null;
+    status(error.message||String(error),true);
+  }finally{
+    state.campaignLoading=false;
+    more.hidden=!state.campaignCursor;
+    busy(false);
+  }
 }
 async function openCampaign(id){
   if(!state.service)return;busy(true);status('Loading campaign…');
@@ -131,7 +153,8 @@ async function boot(){
   }catch(e){status(e.message||String(e),true);}
 }
 $('#connect-wallet')?.addEventListener('click',connect);
-$('#refresh-campaigns')?.addEventListener('click',loadCampaigns);
+$('#refresh-campaigns')?.addEventListener('click',()=>loadCampaigns());
+$('#load-more-campaigns')?.addEventListener('click',()=>loadCampaigns({append:true}));
 $('#global-consent-form')?.addEventListener('submit',e=>{e.preventDefault();const v=formObject(e.currentTarget);prepare('set-global-consent',{enabled:v.enabled==='true',policyHash:v.policyHash});});
 $('#campaign-consent-form')?.addEventListener('submit',e=>{e.preventDefault();const v=formObject(e.currentTarget);prepare('set-campaign-consent',{campaignId:v.campaignId,enabled:v.enabled==='true',policyHash:v.policyHash});});
 $('#lookup-proof')?.addEventListener('click',lookupProof);

@@ -72,3 +72,21 @@ The Search API reports the chain ID, indexed height, indexed block hash, and Ind
 Cursor v2 binds the query and ranker to that checkpoint and finality context. A changed checkpoint or an older cursor returns HTTP 409 with `snapshot_changed`. Restart from page one without the cursor. The browser clears stale results and offers that restart.
 
 Search verifies Indexer status before collection, at adapter status reads, and after collection. The Indexer serves these reads over separate HTTP requests, so the guard detects observed changes and conflicting tip provenance. The Indexer API does not provide a multi-request database snapshot.
+
+### Release discovery qualification
+
+Build the Search image with the full SHA of the checked-out release. Release qualification verifies this SHA against Search API responses.
+
+```sh
+docker build -f search/deploy/Dockerfile --build-arg SEARCH_RELEASE_SHA="$(git rev-parse HEAD)" -t 420search:release .
+```
+
+Copy `testnet-validation-manifest.example.json` and replace the illustrative deployment and seed values with approved records. Use the same Indexer base URL in the manifest and in the deployed Search configuration. Run the validator from a host that can reach both services. It verifies the Search build SHA and configured Indexer endpoint identity, reads genesis directly from the Indexer, and compares the recorded chain ID, indexed block hash, and finality context with live observations.
+
+```sh
+SEARCH_LIVE_MANIFEST=./release-qualification.json searchlivevalidate > search-live-report.json
+```
+
+Release mode is the default. Retain the manifest and the JSON report for the candidate. A release PASS requires `mode: "release"`, `qualified: true`, and one passing, unambiguous seed record per approved domain. Each probe uses an exact typed query and checks the returned canonical source key and authority at the manifest checkpoint. Run while the deployment checkpoint is stable. If the Indexer advances, record a newly approved checkpoint and rerun the complete qualification.
+
+For operational diagnostics, use `SEARCH_LIVE_MODE=diagnostic SEARCH_LIVE_URL=https://search.testnet.example searchlivevalidate`. Diagnostic reports always carry `qualified: false`.

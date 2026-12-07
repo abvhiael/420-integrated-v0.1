@@ -74,7 +74,7 @@ jobs:
           go build ./search/cmd/searchlivevalidate
       - name: Build production container
         if: always()
-        run: docker build -f search/deploy/Dockerfile -t 420search:audit .
+        run: docker build -f search/deploy/Dockerfile --build-arg SEARCH_RELEASE_SHA="$(git rev-parse HEAD)" -t 420search:audit .
       - name: Reject direct RPC and dangerous authority drift
         if: always()
         shell: bash

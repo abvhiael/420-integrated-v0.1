@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/420integrated/420-integrated/search/qualification"
 )
 
 func env(values map[string]string) func(string) string {
@@ -76,5 +78,25 @@ func TestHTTPServerRoutesAPIAndEmbeddedWeb(t *testing.T) {
 	server.Handler.ServeHTTP(api, httptest.NewRequest(http.MethodGet, "/v1/capabilities", nil))
 	if api.Code != http.StatusOK || !strings.Contains(api.Body.String(), "420-search-http-v1") {
 		t.Fatalf("api status=%d body=%s", api.Code, api.Body.String())
+	}
+}
+
+func TestReleaseHeadersBindBuildAndIndexer(t *testing.T) {
+	previous := releaseSHA
+	releaseSHA = strings.Repeat("a", 40)
+	t.Cleanup(func() { releaseSHA = previous })
+	cfg, err := loadConfig(env(map[string]string{"SEARCH_INDEXER_URL": "http://indexer.invalid:8420/"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	server, err := newHTTPServer(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	api := httptest.NewRecorder()
+	server.Handler.ServeHTTP(api, httptest.NewRequest(http.MethodGet, "/v1/capabilities", nil))
+	want := qualification.IndexerIdentity("http://indexer.invalid:8420")
+	if api.Header().Get(qualification.ReleaseHeader) != releaseSHA || api.Header().Get(qualification.IndexerHeader) != want {
+		t.Fatalf("unexpected deployment identities: %v", api.Header())
 	}
 }

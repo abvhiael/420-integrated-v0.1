@@ -9,6 +9,7 @@ on:
       - 'contracts/src/system/AttentionTreasury.sol'
       - 'contracts/src/system/CannaseurCampaignRegistry.sol'
       - 'contracts/test/Attention*420.t.sol'
+      - 'scripts/qualify-attention-solidity.sh'
       - 'contracts/config/420attention-genesis.json'
       - 'contracts/config/genesis-dapp-contract-map.json'
       - 'contracts/config/genesis-address-namespace.json'
@@ -24,6 +25,7 @@ on:
       - 'contracts/src/system/AttentionTreasury.sol'
       - 'contracts/src/system/CannaseurCampaignRegistry.sol'
       - 'contracts/test/Attention*420.t.sol'
+      - 'scripts/qualify-attention-solidity.sh'
       - 'contracts/config/420attention-genesis.json'
       - 'contracts/config/genesis-dapp-contract-map.json'
       - 'contracts/config/genesis-address-namespace.json'
@@ -65,8 +67,7 @@ jobs:
         working-directory: contracts
         run: forge build src/attention src/system/AttentionTreasury.sol src/system/CannaseurCampaignRegistry.sol test/AttentionGenesis420.t.sol test/AttentionAudit420.t.sol --sizes
       - name: Run focused Attention tests
-        working-directory: contracts
-        run: forge test --match-path 'test/Attention*420.t.sol' -vvv
+        run: bash scripts/qualify-attention-solidity.sh
       - name: Shared Genesis verification
         run: python3 scripts/verify-genesis-dapps.py
       - name: Attention audit verification

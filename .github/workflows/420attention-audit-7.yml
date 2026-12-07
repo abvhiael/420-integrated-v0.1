@@ -24,6 +24,7 @@ on:
       - 'contracts/src/system/AttentionTreasury.sol'
       - 'contracts/src/system/CannaseurCampaignRegistry.sol'
       - 'contracts/test/Attention*420.t.sol'
+      - 'scripts/qualify-attention-solidity.sh'
       - 'docs/apps/attention/**'
       - 'docs/audit/420ATTENTION-AUDIT-7-QUALIFICATION.md'
       - 'docs/audit/420ATTENTION-AUDIT-REMEDIATION-ROADMAP.md'
@@ -50,6 +51,7 @@ on:
       - 'contracts/src/system/AttentionTreasury.sol'
       - 'contracts/src/system/CannaseurCampaignRegistry.sol'
       - 'contracts/test/Attention*420.t.sol'
+      - 'scripts/qualify-attention-solidity.sh'
       - 'docs/apps/attention/**'
       - 'docs/audit/420ATTENTION-AUDIT-7-QUALIFICATION.md'
       - 'docs/audit/420ATTENTION-AUDIT-REMEDIATION-ROADMAP.md'
@@ -121,17 +123,7 @@ jobs:
         with:
           version: v1.10.1
       - name: Retained focused Attention contract suite
-        working-directory: contracts
-        run: |
-          set -euo pipefail
-          workspace="$(mktemp -d)"
-          trap 'rm -rf "$workspace"' EXIT
-          mkdir "$workspace/test"
-          cp foundry.toml "$workspace/"
-          cp -a src "$workspace/src"
-          cp test/Attention*420.t.sol "$workspace/test/"
-          cd "$workspace"
-          FOUNDRY_SRC=src/attention forge test --match-path 'test/Attention*420.t.sol' -vvv
+        run: bash scripts/qualify-attention-solidity.sh
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.13.5'

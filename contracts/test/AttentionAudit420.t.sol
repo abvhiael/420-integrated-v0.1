@@ -62,10 +62,12 @@ contract AttentionAudit420Test is AttentionGenesis420Test {
         bytes32 p1 = proofs.commitProof(id, USER, 1, 2, keccak256("e1"), keccak256("n-cap-1"));
         rewards.accrue(p1);
 
-        vm.prank(VERIFIER);
-        bytes32 p2 = proofs.commitProof(id, USER, 1, 2, keccak256("e2"), keccak256("n-cap-2"));
+        bytes32 secondNullifier = keccak256("n-cap-2");
         vm.expectRevert(AttentionRewardRegistry420.CapExceeded.selector);
-        rewards.accrue(p2);
+        vm.prank(VERIFIER);
+        proofs.commitProof(id, USER, 1, 2, keccak256("e2"), secondNullifier);
+        require(!proofs.nullifierUsed(secondNullifier), "rejected proof used nullifier");
+        require(treasury.campaignFunds(id).reserved == 2 ether, "cap changed reservations");
     }
 
     function testReservedRewardBlocksSponsorRefund() public {
@@ -123,5 +125,116 @@ contract AttentionAudit420Test is AttentionGenesis420Test {
         vm.prank(SPONSOR);
         treasury.claimUnused(id);
         require(SPONSOR.balance == beforeBalance + 10 ether, "refund amount");
+    }
+
+    function _commit(
+        bytes32 id
+    ) internal returns (bytes32) {
+        vm.prank(VERIFIER);
+        return proofs.commitProof(id, USER, 1, 2, keccak256("settlement-evidence"), keccak256("settlement-nullifier"));
+    }
+
+    function _checkClaimAndRefund(
+        bytes32 id,
+        bytes32 rewardId
+    ) internal {
+        vm.expectRevert(AttentionTreasury.InvalidInput.selector);
+        vm.prank(SPONSOR);
+        treasury.claimUnused(id);
+
+        uint256 participantBefore = USER.balance;
+        vm.prank(USER);
+        rewards.claim(rewardId, USER);
+        require(USER.balance == participantBefore + 2 ether, "reserved reward lost");
+
+        uint256 sponsorBefore = SPONSOR.balance;
+        vm.prank(SPONSOR);
+        treasury.claimUnused(id);
+        require(SPONSOR.balance == sponsorBefore + 8 ether, "sponsor received wrong refund");
+        AttentionTreasury.CampaignFunds memory funds = treasury.campaignFunds(id);
+        require(funds.funded == funds.paid + funds.refunded && funds.reserved == 0, "campaign does not reconcile");
+        require(treasury.totalCampaignLiability() == 0 && address(treasury).balance == 0, "treasury does not reconcile");
+    }
+
+    function testCommitWinsCloseRaceAndAccrueAfterCloseReturnsReservation() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 5 ether);
+        _optIn(USER);
+        bytes32 proofId = _commit(id);
+        require(treasury.campaignFunds(id).reserved == 2 ether, "proof accepted without funding");
+
+        campaigns.close(id);
+        bytes32 rewardId = rewards.accrue(proofId);
+        require(rewards.accrue(proofId) == rewardId, "retry changed reward ID");
+        require(treasury.campaignFunds(id).reserved == 2 ether, "retry reserved again");
+        _checkClaimAndRefund(id, rewardId);
+        require(rewards.accrue(proofId) == rewardId, "paid reward changed on retry");
+        require(rewards.reward(rewardId).state == AttentionRewardRegistry420.RewardState.PAID, "paid reward reopened");
+    }
+
+    function testCloseWinsRaceAndNoUnfundedProofCanAccrue() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 5 ether);
+        _optIn(USER);
+        campaigns.close(id);
+        bytes32 nullifier = keccak256("settlement-nullifier");
+        vm.expectRevert(AttentionProofRegistry420.CampaignNotAcceptingProofs.selector);
+        _commit(id);
+        require(!proofs.nullifierUsed(nullifier), "close consumed nullifier");
+        bytes32 proofId = keccak256(
+            abi.encode(
+                "420/ATTENTION/PROOF/V1",
+                block.chainid,
+                id,
+                USER,
+                uint64(1),
+                uint64(2),
+                keccak256("settlement-evidence"),
+                nullifier
+            )
+        );
+        vm.expectRevert(AttentionRewardRegistry420.InvalidInput.selector);
+        rewards.accrue(proofId);
+        vm.prank(SPONSOR);
+        treasury.claimUnused(id);
+        require(treasury.campaignFunds(id).refunded == 10 ether, "close stranded unused funds");
+        require(treasury.totalCampaignLiability() == 0, "close left a liability");
+    }
+
+    function testPauseThenCancelPreservesReservationAndStopsProofs() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 5 ether);
+        _optIn(USER);
+        bytes32 rewardId = rewards.accrue(_commit(id));
+        vm.prank(SPONSOR);
+        campaigns.pause(id);
+        vm.expectRevert(AttentionProofRegistry420.CampaignNotAcceptingProofs.selector);
+        _commit(id);
+        vm.prank(SPONSOR);
+        campaigns.cancel(id);
+        vm.expectRevert(AttentionProofRegistry420.CampaignNotAcceptingProofs.selector);
+        _commit(id);
+        _checkClaimAndRefund(id, rewardId);
+    }
+
+    function testInsufficientFundsRollBackProofAndNullifier() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 20 ether);
+        _optIn(USER);
+        bytes32 nullifier = keccak256("insufficient-funding");
+        vm.expectRevert(AttentionTreasury.InsufficientCampaignFunds.selector);
+        vm.prank(VERIFIER);
+        proofs.commitProof(id, USER, 1, 11, keccak256("unfunded"), nullifier);
+        require(!proofs.nullifierUsed(nullifier), "unfunded proof consumed nullifier");
+        require(rewards.earnedByCampaign(id, USER) == 0, "unfunded proof changed earnings");
+        require(treasury.campaignFunds(id).reserved == 0, "unfunded proof reserved funds");
+    }
+
+    function testProofCannotSettleAgainstMismatchedRewardRegistry() public {
+        bytes32 id = _activeCampaign(1, type(uint64).max, 5 ether);
+        _optIn(USER);
+        AttentionProofRegistry420 otherProofs = new AttentionProofRegistry420(address(campaigns), address(consent));
+        bytes32 nullifier = keccak256("mismatched-binding");
+        vm.expectRevert(AttentionProofRegistry420.RewardRegistryNotBound.selector);
+        vm.prank(VERIFIER);
+        otherProofs.commitProof(id, USER, 1, 1, keccak256("evidence"), nullifier);
+        require(!otherProofs.nullifierUsed(nullifier), "mismatched binding consumed nullifier");
+        require(treasury.campaignFunds(id).reserved == 0, "mismatched binding reserved funds");
     }
 }

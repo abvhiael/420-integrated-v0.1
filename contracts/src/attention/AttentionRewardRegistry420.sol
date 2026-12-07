@@ -29,7 +29,6 @@ contract AttentionRewardRegistry420 is I420System {
     mapping(bytes32 => mapping(address => uint256)) public earnedByCampaign;
 
     error InvalidInput();
-    error AlreadyConsumed();
     error CapExceeded();
     error Unauthorized();
     error InvalidState();
@@ -48,15 +47,19 @@ contract AttentionRewardRegistry420 is I420System {
     function systemName() external pure returns (string memory) { return "AttentionRewardRegistry420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
 
+    /// @notice Reserve a proof reward, or return its existing ID without changing settlement.
+    /// @dev Proof acceptance calls this atomically. A subsequent caller can retrieve the same
+    ///      ID even after closure or payment, without creating another entitlement.
     function accrue(bytes32 proofId) external returns (bytes32 rewardId) {
-        if (proofConsumed[proofId]) revert AlreadyConsumed();
         AttentionProofRegistry420.ProofRecord memory p = proofs.proof(proofId);
         if (!p.exists) revert InvalidInput();
         CannaseurCampaignRegistry.Campaign memory c = campaigns.campaign(p.campaignId);
         uint256 amount = uint256(p.attentionUnits) * c.rewardPerUnit;
+        rewardId = keccak256(abi.encode("420/ATTENTION/REWARD/V1", block.chainid, proofId, p.account, amount));
+        if (proofConsumed[proofId]) return rewardId;
+
         uint256 previous = earnedByCampaign[p.campaignId][p.account];
         if (previous + amount > c.maxRewardPerAccount) revert CapExceeded();
-        rewardId = keccak256(abi.encode("420/ATTENTION/REWARD/V1", block.chainid, proofId, p.account, amount));
         proofConsumed[proofId] = true;
         earnedByCampaign[p.campaignId][p.account] = previous + amount;
         _rewards[rewardId] = Reward(p.campaignId, proofId, p.account, amount, RewardState.RESERVED);

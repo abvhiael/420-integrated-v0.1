@@ -3,7 +3,7 @@
   "service": "420Analytics",
   "serviceId": "420/service/analytics/v1",
   "phase": "ANALYTICS-9",
-  "status": "LIVE_QUALIFICATION_READY",
+  "status": "MANIFEST_ABSENT",
   "authority": {
     "canonicalState": false,
     "contractsRequired": false,
@@ -24,6 +24,7 @@
   "qualification": {
     "contract": "testnet/public-services/analytics/qualification.json",
     "validator": "go run ./analytics/cmd/analyticslivevalidate",
-    "urlEnvironment": "ANALYTICS_LIVE_URL"
-  }
+    "manifestEnvironment": "ANALYTICS_RELEASE_MANIFEST"
+  },
+  "launchScope": "network-overview"
 }

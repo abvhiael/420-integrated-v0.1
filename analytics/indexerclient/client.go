@@ -5,12 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/420integrated/420-integrated/indexer/treasuryread"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"time"
- "github.com/420integrated/420-integrated/indexer/treasuryread"
 )
 
 var (
@@ -64,37 +64,40 @@ type ProtocolObject struct {
 }
 
 type TreasuryBudget struct {
- BlockHash string `json:"blockHash"`
- TransactionHash string `json:"transactionHash"`
- TransactionIndex uint64 `json:"transactionIndex"`
- LogIndex uint64 `json:"logIndex"`
-	ChainID         string `json:"chainId"`
-	BudgetID        string `json:"budgetId"`
-	Asset           string `json:"asset"`
-	Ceiling         string `json:"ceiling"`
-	Committed       string `json:"committed"`
-	Executed        string `json:"executed"`
-	BlockNumber     string `json:"blockNumber"`
-	Authoritative   bool   `json:"authoritative"`
-}
-
-type TreasuryDisbursement struct {
- BlockHash string `json:"blockHash"`
- TransactionHash string `json:"transactionHash"`
- TransactionIndex uint64 `json:"transactionIndex"`
- LogIndex uint64 `json:"logIndex"`
+	BlockHash        string `json:"blockHash"`
+	TransactionHash  string `json:"transactionHash"`
+	TransactionIndex uint64 `json:"transactionIndex"`
+	LogIndex         uint64 `json:"logIndex"`
 	ChainID          string `json:"chainId"`
-	DisbursementID   string `json:"disbursementId"`
 	BudgetID         string `json:"budgetId"`
 	Asset            string `json:"asset"`
-	Amount           string `json:"amount"`
-	State            string `json:"state"`
-	VaultReleaseHash *string `json:"vaultReleaseHash"`
+	Ceiling          string `json:"ceiling"`
+	Committed        string `json:"committed"`
+	Executed         string `json:"executed"`
 	BlockNumber      string `json:"blockNumber"`
 	Authoritative    bool   `json:"authoritative"`
 }
 
+type TreasuryDisbursement struct {
+	BlockHash        string  `json:"blockHash"`
+	TransactionHash  string  `json:"transactionHash"`
+	TransactionIndex uint64  `json:"transactionIndex"`
+	LogIndex         uint64  `json:"logIndex"`
+	ChainID          string  `json:"chainId"`
+	DisbursementID   string  `json:"disbursementId"`
+	BudgetID         string  `json:"budgetId"`
+	Asset            string  `json:"asset"`
+	Amount           string  `json:"amount"`
+	State            string  `json:"state"`
+	VaultReleaseHash *string `json:"vaultReleaseHash"`
+	BlockNumber      string  `json:"blockNumber"`
+	Authoritative    bool    `json:"authoritative"`
+}
+
 type SnapshotProvenance struct {
+	FinalityMode    string
+	FinalizedHeight uint64
+	Confirmations   uint64
 	ChainID         uint64
 	IndexedHeight   uint64
 	IndexedHeadHash string
@@ -255,15 +258,15 @@ func (c *Client) ProtocolObject(ctx context.Context, protocol, objectKey string)
 }
 
 func (c *Client) TreasuryBudget(ctx context.Context, budgetID string) (TreasuryBudget, error) {
- var out TreasuryBudget
- err := c.treasuryRead(ctx,"budgets",budgetID,&out)
- return out,err
+	var out TreasuryBudget
+	err := c.treasuryRead(ctx, "budgets", budgetID, &out)
+	return out, err
 }
 
 func (c *Client) TreasuryDisbursement(ctx context.Context, disbursementID string) (TreasuryDisbursement, error) {
- var out TreasuryDisbursement
- err := c.treasuryRead(ctx,"disbursements",disbursementID,&out)
- return out,err
+	var out TreasuryDisbursement
+	err := c.treasuryRead(ctx, "disbursements", disbursementID, &out)
+	return out, err
 }
 
 func (c *Client) getData(ctx context.Context, path string, out any) error {
@@ -310,35 +313,42 @@ func (c *Client) getRaw(ctx context.Context, path string, out any) error {
 	return nil
 }
 
-func (c *Client) treasuryRead(ctx context.Context, kind,id string,out any) error {
- var raw json.RawMessage
- path:="/v1/treasury/"+kind+"/"+url.PathEscape(strings.TrimSpace(id))+"?chainId="+strconv.FormatUint(c.requiredChainID,10)
- if err:=c.getData(ctx,path,&raw);err!=nil{return err}
- if err:=treasuryread.Validate(raw,c.requiredChainID,kind,strings.TrimSpace(id));err!=nil {
-  if errors.Is(err,treasuryread.ErrWrongChain){return ErrWrongChain}
-  if errors.Is(err,treasuryread.ErrAuthority){return ErrIndexerAuthoritative}
-  return err
- }
- return json.Unmarshal(raw,out)
+func (c *Client) treasuryRead(ctx context.Context, kind, id string, out any) error {
+	var raw json.RawMessage
+	path := "/v1/treasury/" + kind + "/" + url.PathEscape(strings.TrimSpace(id)) + "?chainId=" + strconv.FormatUint(c.requiredChainID, 10)
+	if err := c.getData(ctx, path, &raw); err != nil {
+		return err
+	}
+	if err := treasuryread.Validate(raw, c.requiredChainID, kind, strings.TrimSpace(id)); err != nil {
+		if errors.Is(err, treasuryread.ErrWrongChain) {
+			return ErrWrongChain
+		}
+		if errors.Is(err, treasuryread.ErrAuthority) {
+			return ErrIndexerAuthoritative
+		}
+		return err
+	}
+	return json.Unmarshal(raw, out)
 }
 
 type TreasuryAssetPolicy struct {
- ChainID string `json:"chainId"`
- Asset string `json:"asset"`
- Allowed bool `json:"allowed"`
- MaxSingleDisbursement string `json:"maxSingleDisbursement"`
- MaxEpochDisbursement string `json:"maxEpochDisbursement"`
- EpochSeconds string `json:"epochSeconds"`
- Revision string `json:"revision"`
- BlockNumber string `json:"blockNumber"`
- BlockHash string `json:"blockHash"`
- TransactionHash string `json:"transactionHash"`
- TransactionIndex uint64 `json:"transactionIndex"`
- LogIndex uint64 `json:"logIndex"`
- Authoritative bool `json:"authoritative"`
+	ChainID               string `json:"chainId"`
+	Asset                 string `json:"asset"`
+	Allowed               bool   `json:"allowed"`
+	MaxSingleDisbursement string `json:"maxSingleDisbursement"`
+	MaxEpochDisbursement  string `json:"maxEpochDisbursement"`
+	EpochSeconds          string `json:"epochSeconds"`
+	Revision              string `json:"revision"`
+	BlockNumber           string `json:"blockNumber"`
+	BlockHash             string `json:"blockHash"`
+	TransactionHash       string `json:"transactionHash"`
+	TransactionIndex      uint64 `json:"transactionIndex"`
+	LogIndex              uint64 `json:"logIndex"`
+	Authoritative         bool   `json:"authoritative"`
 }
-func (c *Client) TreasuryAssetPolicy(ctx context.Context,asset string)(TreasuryAssetPolicy,error){
- var out TreasuryAssetPolicy
- err:=c.treasuryRead(ctx,"asset-policies",asset,&out)
- return out,err
+
+func (c *Client) TreasuryAssetPolicy(ctx context.Context, asset string) (TreasuryAssetPolicy, error) {
+	var out TreasuryAssetPolicy
+	err := c.treasuryRead(ctx, "asset-policies", asset, &out)
+	return out, err
 }

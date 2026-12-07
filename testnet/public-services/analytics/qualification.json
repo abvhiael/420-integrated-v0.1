@@ -1,5 +1,5 @@
 {
-  "schema": "420-analytics-testnet-qualification-v1",
+  "schema": "420-analytics-release-v1",
   "service": "420Analytics",
   "serviceId": "420/service/analytics/v1",
   "phase": "ANALYTICS-9",
@@ -10,28 +10,36 @@
     "directRpcAllowed": false
   },
   "requiredChecks": [
+    "indexer.before",
     "health",
     "readiness",
-    "status.contract",
-    "capabilities.authority",
-    "metrics.seeded-network",
-    "snapshots.seeded",
-    "methodologies.seeded",
-    "restart-rebuild-determinism",
-    "non-safe-reorg-reconciliation",
-    "safe-height-regression-fail-closed"
+    "capabilities",
+    "overview",
+    "methodologies",
+    "scope",
+    "indexer.after"
   ],
   "requiredSeedMetrics": [
-    "network.indexed_height",
-    "network.safe_height",
-    "network.finality_depth",
-    "network.projection_lag"
+    "network.indexed_height"
   ],
   "live": {
     "validator": "go run ./analytics/cmd/analyticslivevalidate",
-    "urlEnvironment": "ANALYTICS_LIVE_URL",
-    "timeoutEnvironment": "ANALYTICS_LIVE_TIMEOUT",
-    "evidenceFormat": "stdout JSON matching this schema identity",
-    "status": "READY_FOR_LIVE_EXECUTION"
-  }
+    "manifestEnvironment": "ANALYTICS_RELEASE_MANIFEST",
+    "networkManifest": "developer-hub/manifests/testnet.json",
+    "evidenceFormat": "exact release report and checksum-bound operational receipts"
+  },
+  "launchScope": "network-overview",
+  "conditionalMetrics": [
+    "network.observed_head",
+    "network.safe_height",
+    "network.finalized_height",
+    "network.projection_lag"
+  ],
+  "requiredDrills": [
+    "restart-rebuild-determinism",
+    "nonfinalized-reorg-reconciliation",
+    "finality-regression-fail-closed",
+    "outage-recovery",
+    "dashboard-load"
+  ]
 }

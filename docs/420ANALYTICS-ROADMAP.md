@@ -65,8 +65,27 @@ Development is stacked on `feature/gen10-4-420analytics-v1` and merged once afte
   - Level 3 repository-wide closeout qualification remains intentionally deferred;
   - live testnet and Genesis closeout gates remain incomplete and unchanged.
 - **Next canonical roadmap step: ANALYTICS-9 — Testnet qualification.**
-- Canonical product phase remains **ANALYTICS-9 / LIVE_QUALIFICATION_READY**; this audit bookkeeping does not advance or fabricate live-testnet evidence.
+- Canonical product phase remains **ANALYTICS-9 / MANIFEST_ABSENT**; the Network Overview candidate awaits the published testnet manifest.
 
 ## Qualification policy
 
 Every phase must remain green before moving forward. ANALYTICS-0 through ANALYTICS-10 remain stacked on this branch; the branch is reconciled against current `main`, fully requalified, and merged once at GEN-10.4 closeout.
+
+
+## Testnet launch scope
+
+The first testnet release exposes the Network Overview. It includes indexed height, observed source head and lag when Indexer reports lag, safe height under the confirmations or finalized policy, and finalized height under the finalized policy. The browser and origin use one bounded overview response and label missing finality information as unavailable. Data routes return 503 during stale or unqualified projection intervals.
+
+Validator, protocol, economic, cohort, ranking, time-series, forecast and anomaly views move to post-overview qualification. Their implementation packages remain available for future work. The live API advertises only overview, metrics, snapshots and their methodologies.
+
+The in-memory catalog keeps the latest observation and at most 256 total records, retaining prior snapshots only when their indexed head was finalized. Restart reconstructs the current checkpoint from Indexer; it begins a new local history. Each origin process permits 120 API requests per second with a burst of 240. Health and readiness remain available during throttling. A 429 includes Retry-After.
+
+### Release evidence
+
+Build with `--build-arg ANALYTICS_RELEASE_SHA=<full commit SHA>` and configure `ANALYTICS_GENESIS_HASH` from the approved deployment. The exact SHA and bound Indexer endpoint identity are checked at the public Analytics endpoint.
+
+Release qualification requires the published testnet network manifest and an approved deployment manifest passed in `ANALYTICS_RELEASE_MANIFEST`. Its schema is `420-analytics-release-v1`. Supply `deployment` with `releaseSha`, `analyticsUrl`, `indexerUrl`, `chainId`, `genesisHash`, `networkSha256` (the official manifest file hash) and `checkpoint` (exact Overview snapshot provenance). Supply one `drills` record per required drill with `name` and `sha256`. Each receipt resides at `receipts/<name>.json` beside the manifest and contains its name, the same deployment, a boolean pass result and concrete observations. Review original drill receipts before recording them.
+
+Run the validator during a stable approved checkpoint. Save the original qualified report as `testnet/public-services/analytics/evidence/live-report.json`, place the approved manifest beside it as `deployment.json`, and preserve the referenced receipts. CI verifies bindings and checksums offline. The live validator checks Indexer health, readiness, genesis and checkpoint directly before and after public API probes. Use `ANALYTICS_LIVE_MODE=diagnostic` for the legacy diagnostic; those reports carry `qualified: false`.
+
+Repository status is `MANIFEST_ABSENT`, `NETWORK_PUBLISHED_ANALYTICS_PENDING`, or `LIVE_QUALIFIED`, according to the published network and verified release evidence. The candidate artifact contains SHA-256 sums, tool versions, job identity and logs. Preserve release candidates beyond the repository's Actions retention window on the evidence branch.

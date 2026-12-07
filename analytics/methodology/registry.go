@@ -17,6 +17,8 @@ type Entry struct {
 }
 
 var registry = map[string]model.Methodology{
+	"network.finalized_height": {ID: "finalized-height", Version: "v1", Description: "420Indexer finalized projection target under its finalized policy"},
+	"network.observed_head":    {ID: "observed-head", Version: "v1", Description: "indexed height plus 420Indexer-reported lag to its observed source head"},
 	"network.indexed_height": {
 		ID: "indexed-height", Version: "v1", Description: "420Indexer indexed head at the qualified analytics snapshot",
 	},

@@ -1,66 +1,54 @@
-const byId = (id) => document.getElementById(id);
+const byId = id => document.getElementById(id);
+const fmt = value => value === undefined || value === null || value === '' ? '—' : String(value);
+let generation = 0;
+let expires;
+const labels = ['chainId','indexedHeight','safeHeight','finalizedHeight','indexedAt'];
 
-function fmt(value) {
-  return value === undefined || value === null || value === "" ? "—" : String(value);
-}
-
-function metricValue(metric) {
-  if (metric.value !== undefined) return metric.value;
-  if (metric.latest !== undefined) return metric.latest;
-  return "—";
-}
-
-async function loadStatus() {
-  const readiness = byId("readiness");
-  const notice = byId("backendNotice");
-  try {
-    const response = await fetch("/v1/status", { headers: { accept: "application/json" } });
-    if (!response.ok) throw new Error(`status ${response.status}`);
-    const data = await response.json();
-    const indexed = Number(data.indexedHeight ?? data.indexed_height ?? 0);
-    const safe = Number(data.safeHeight ?? data.safe_height ?? 0);
-
-    byId("chainId").textContent = fmt(data.chainId ?? data.chain_id);
-    byId("indexedHeight").textContent = fmt(indexed || data.indexedHeight);
-    byId("safeHeight").textContent = fmt(safe || data.safeHeight);
-    byId("finalityDepth").textContent = Number.isFinite(indexed - safe) && indexed >= safe ? String(indexed - safe) : "—";
-    byId("indexedAt").textContent = fmt(data.indexedAt ?? data.indexed_at);
-    readiness.textContent = data.stale ? "stale" : "ready";
-    readiness.className = data.stale ? "warn" : "good";
-    notice.hidden = true;
-  } catch {
-    readiness.textContent = "backend pending";
-    readiness.className = "warn";
-    notice.hidden = false;
-  }
-}
-
-async function loadMetrics() {
-  const grid = byId("metricGrid");
-  try {
-    const response = await fetch("/v1/metrics", { headers: { accept: "application/json" } });
-    if (!response.ok) throw new Error(`metrics ${response.status}`);
-    const data = await response.json();
-    const metrics = Array.isArray(data) ? data : (data.metrics || data.items || []);
-    if (!metrics.length) throw new Error("empty");
-    grid.replaceChildren(...metrics.slice(0, 24).map((metric) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      const label = document.createElement("span");
-      label.textContent = metric.label || metric.id || metric.metricId || "metric";
-      const value = document.createElement("strong");
-      value.textContent = `${fmt(metricValue(metric))}${metric.unit ? " " + metric.unit : ""}`;
-      card.append(label, value);
-      return card;
-    }));
-  } catch {
-    grid.innerHTML = '<article class="card placeholder">No qualified metrics available yet.</article>';
-  }
+function unavailable() {
+  clearTimeout(expires);
+  for (const id of labels) byId(id).textContent = '—';
+  byId('readiness').textContent = 'projection unavailable';
+  byId('readiness').className = 'warn';
+  byId('backendNotice').hidden = false;
+  byId('metricGrid').replaceChildren();
 }
 
 async function refresh() {
-  await Promise.all([loadStatus(), loadMetrics()]);
+  const request = ++generation;
+  const notice = byId('backendNotice');
+  const readiness = byId('readiness');
+  const grid = byId('metricGrid');
+  try {
+    const response = await fetch('/v1/overview', { headers: { accept:'application/json' }, cache:'no-store', signal:AbortSignal.timeout(7000) });
+    const data = await response.json();
+    if (request !== generation) return;
+    if (!response.ok || data.ready !== true || data.status?.stale !== false) throw new Error('Projection unavailable');
+    const status = data.status;
+    const remaining = Date.parse(status.freshUntil) - Date.now();
+    if (!Number.isFinite(remaining) || remaining <= 0) throw new Error('Projection expired');
+    clearTimeout(expires);
+    expires = setTimeout(unavailable, Math.min(remaining, 2147483647));
+    for (const id of labels) byId(id).textContent = fmt(status[id]);
+    readiness.textContent = `ready · ${status.finalityMode}`;
+    readiness.className = 'good';
+    notice.hidden = true;
+    grid.replaceChildren(...data.metrics.map(metric => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const name = document.createElement('span');
+      name.textContent = metric.label;
+      const value = document.createElement('strong');
+      value.textContent = `${fmt(metric.value)} ${metric.unit}`;
+      const provenance = document.createElement('span');
+      provenance.textContent = `${metric.provenance.source} · ${metric.methodology.id} ${metric.methodology.version} · ${metric.window.kind} · ${metric.provenance.indexedHeadHash}`;
+      card.append(name,value,provenance);
+      return card;
+    }));
+  } catch {
+    if (request !== generation) return;
+    unavailable();
+  }
 }
 
-byId("refresh").addEventListener("click", refresh);
+byId('refresh').addEventListener('click',refresh);
 refresh();

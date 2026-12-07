@@ -4,6 +4,31 @@ on:
   pull_request:
     paths:
       - 'analytics/**'
+      - '420-indexer/**'
+      - 'indexer/**'
+      - 'deployments/indexer/**'
+      - 'docker/Dockerfile.420indexer'
+      - 'developer-hub/manifests/testnet.json'
+      - 'search/web/package-lock.json'
+      - 'go.mod'
+      - 'go.sum'
+      - 'docs/420ANALYTICS*'
+      - 'docs/apps/analytics/**'
+      - 'contracts/config/420analytics-genesis.json'
+      - 'testnet/public-services/analytics/**'
+      - '.github/workflows/analytics-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analytics/**'
+      - '420-indexer/**'
+      - 'indexer/**'
+      - 'deployments/indexer/**'
+      - 'docker/Dockerfile.420indexer'
+      - 'developer-hub/manifests/testnet.json'
+      - 'search/web/package-lock.json'
+      - 'go.mod'
+      - 'go.sum'
       - 'docs/420ANALYTICS*'
       - 'docs/apps/analytics/**'
       - 'contracts/config/420analytics-genesis.json'
@@ -20,29 +45,45 @@ concurrency:
 
 jobs:
   qualify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EVIDENCE_DIR: /tmp/analytics-qualification
+      GOTOOLCHAIN: local
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-go@v5
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
-          go-version: '1.23.x'
-          cache: true
+          go-version: '1.23.12'
+          cache: false
       - name: Verify exact implementation SHA
         shell: bash
         run: |
           ACTUAL_SHA="$(git rev-parse HEAD)"
-          EXPECTED_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          mkdir -p "$EVIDENCE_DIR"
+          printf '%s\n' "$ACTUAL_SHA" > "$EVIDENCE_DIR/commit.txt"
           echo "QUALIFICATION_SHA=$ACTUAL_SHA"
           test "$ACTUAL_SHA" = "$EXPECTED_SHA"
           test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
       - name: Unit and integration tests
-        run: go test ./analytics/...
+        shell: bash
+        run: go test -json ./analytics/... -count=1 2>&1 | tee "$EVIDENCE_DIR/go-tests.jsonl"
       - name: Race qualification
-        run: go test -race ./analytics/...
+        shell: bash
+        run: go test -race ./analytics/... -count=1 2>&1 | tee "$EVIDENCE_DIR/race.log"
       - name: Static analysis
-        run: go vet ./analytics/...
+        shell: bash
+        run: go vet ./analytics/... 2>&1 | tee "$EVIDENCE_DIR/vet.log"
       - name: Build runtime and live validator
         run: |
           go build ./analytics/cmd/analytics420
@@ -83,17 +124,49 @@ jobs:
           for invariant in [f"ANL-INV-{n:03d}" for n in range(1, 13)]:
               assert invariant in invariant_text, invariant
           PY
-      - name: Verify live gate remains explicit
+      - name: Verify repository release gate
+        shell: bash
+        run: bash analytics/deploy-readiness.sh 2>&1 | tee "$EVIDENCE_DIR/readiness.log"
+      - name: Worker and dashboard tests
+        shell: bash
+        run: node --test analytics/cloudflare/test/*.test.mjs 2>&1 | tee "$EVIDENCE_DIR/worker.log"
+      - name: Install locked Chromium fixture
+        working-directory: search/web
+        shell: bash
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          d=json.loads(Path("testnet/public-services/analytics/readiness.json").read_text())
-          q=json.loads(Path("testnet/public-services/analytics/qualification.json").read_text())
-          assert d["phase"]=="ANALYTICS-9"
-          assert d["status"]=="LIVE_QUALIFICATION_READY"
-          assert d["gates"]["liveTestnetEvidence"] is False
-          assert d["gates"]["genesisCloseout"] is False
-          assert q["phase"]=="ANALYTICS-9"
-          assert q["live"]["status"]=="READY_FOR_LIVE_EXECUTION"
-          PY
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- playwright install chromium
+      - name: Chromium outage, overload and recovery
+        shell: bash
+        run: node analytics/cloudflare/test/overview.browser.mjs 2>&1 | tee "$EVIDENCE_DIR/browser.log"
+      - name: Build pinned release image
+        shell: bash
+        run: |
+          docker build --progress=plain -f analytics/Dockerfile --build-arg ANALYTICS_RELEASE_SHA="$EXPECTED_SHA" -t analytics:qualification . 2>&1 | tee "$EVIDENCE_DIR/image.log"
+          docker image inspect --format '{{.Id}}' analytics:qualification > "$EVIDENCE_DIR/image-id.txt"
+      - name: Seal exact-candidate results
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          {
+            printf 'candidate=%s\nrun=%s\nattempt=%s\nstatus=%s\n' "$EXPECTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$JOB_STATUS"
+            if command -v go >/dev/null; then go version; fi
+            if command -v node >/dev/null; then node --version; fi
+            if command -v python3 >/dev/null; then python3 --version; fi
+          } > "$EVIDENCE_DIR/run.txt"
+          for input in analytics/Dockerfile search/web/package-lock.json; do
+            if test -f "$input"; then cp "$input" "$EVIDENCE_DIR/"; fi
+          done
+          cd "$EVIDENCE_DIR"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 420analytics-qualification-${{ env.EXPECTED_SHA }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_DIR }}
+          retention-days: 90
+          if-no-files-found: error

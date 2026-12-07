@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/analytics/methodology"
+	"github.com/420integrated/420-integrated/analytics/metrics"
 	"github.com/420integrated/420-integrated/analytics/model"
 	"github.com/420integrated/420-integrated/analytics/predictive"
 	"github.com/420integrated/420-integrated/analytics/timeseries"
@@ -33,17 +34,25 @@ type Catalog interface {
 }
 
 type Status struct {
-	ChainID       uint64    `json:"chainId"`
-	IndexedHeight uint64    `json:"indexedHeight"`
-	SafeHeight    uint64    `json:"safeHeight"`
-	IndexedAt     time.Time `json:"indexedAt"`
-	Stale         bool      `json:"stale"`
-	Canonical     bool      `json:"canonical"`
+	FreshUntil      time.Time `json:"freshUntil"`
+	FinalityMode    string    `json:"finalityMode,omitempty"`
+	FinalizedHeight uint64    `json:"finalizedHeight,omitempty"`
+	Confirmations   uint64    `json:"confirmations,omitempty"`
+	IndexedHeadHash string    `json:"indexedHeadHash,omitempty"`
+	GenesisHash     string    `json:"genesisHash,omitempty"`
+	SnapshotID      string    `json:"snapshotId,omitempty"`
+	ChainID         uint64    `json:"chainId"`
+	IndexedHeight   uint64    `json:"indexedHeight"`
+	SafeHeight      uint64    `json:"safeHeight,omitempty"`
+	IndexedAt       time.Time `json:"indexedAt"`
+	Stale           bool      `json:"stale"`
+	Canonical       bool      `json:"canonical"`
 }
 
 type Server struct {
-	catalog Catalog
-	limiter RateLimiter
+	catalog     Catalog
+	limiter     RateLimiter
+	rateLimited bool
 }
 
 func New(catalog Catalog) (*Server, error) {
@@ -54,10 +63,11 @@ func NewWithRateLimiter(catalog Catalog, limiter RateLimiter) (*Server, error) {
 	if catalog == nil {
 		return nil, errors.New("analytics HTTP API catalog required")
 	}
+	active := limiter != nil
 	if limiter == nil {
 		limiter = allowAllLimiter{}
 	}
-	return &Server{catalog: catalog, limiter: limiter}, nil
+	return &Server{catalog: catalog, limiter: limiter, rateLimited: active}, nil
 }
 
 func (s *Server) Handler() http.Handler {
@@ -66,6 +76,18 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /ready", s.ready)
 	mux.HandleFunc("GET /v1/status", s.status)
 	mux.HandleFunc("GET /v1/capabilities", s.capabilities)
+	if _, launch := s.catalog.(overviewCatalog); launch {
+		mux.HandleFunc("GET /v1/overview", s.launchOverview)
+		mux.HandleFunc("GET /v1/methodologies", s.launchMethodologies)
+		mux.HandleFunc("GET /v1/metrics", func(w http.ResponseWriter, r *http.Request) { s.launchData(w, r, false) })
+		mux.HandleFunc("GET /v1/snapshots", func(w http.ResponseWriter, r *http.Request) { s.launchData(w, r, true) })
+		for _, resource := range []string{"series", "forecasts", "anomalies", "cohorts", "rankings"} {
+			mux.HandleFunc("GET /v1/"+resource, func(w http.ResponseWriter, _ *http.Request) {
+				writeJSON(w, http.StatusNotFound, map[string]any{"error": "feature_deferred", "scope": LaunchScope})
+			})
+		}
+		return s.resourceGuard(mux)
+	}
 	mux.HandleFunc("GET /v1/methodologies", s.methodologies)
 	mux.HandleFunc("GET /v1/metrics", s.metrics)
 	mux.HandleFunc("GET /v1/snapshots", s.snapshots)
@@ -80,7 +102,11 @@ func (s *Server) health(w http.ResponseWriter, _ *http.Request) {
 }
 
 func (s *Server) ready(w http.ResponseWriter, _ *http.Request) {
-	if !s.catalog.Ready() {
+	ready := s.catalog.Ready()
+	if launch, ok := s.catalog.(overviewCatalog); ok {
+		_, ready = launch.ProjectionStatus()
+	}
+	if !ready {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"ready": false, "apiVersion": APIVersion})
 		return
 	}
@@ -89,163 +115,303 @@ func (s *Server) ready(w http.ResponseWriter, _ *http.Request) {
 
 func (s *Server) status(w http.ResponseWriter, _ *http.Request) {
 	st := s.catalog.Status()
+	if launch, ok := s.catalog.(overviewCatalog); ok {
+		st, _ = launch.ProjectionStatus()
+	}
 	st.Canonical = false
 	writeJSON(w, http.StatusOK, st)
 }
 
 func (s *Server) capabilities(w http.ResponseWriter, _ *http.Request) {
+	if _, launch := s.catalog.(overviewCatalog); launch {
+		writeJSON(w, http.StatusOK, map[string]any{"apiVersion": APIVersion, "scope": LaunchScope, "canonical": false,
+			"rebuildable": true, "resources": []string{"overview", "metrics", "snapshots", "methodologies"},
+			"metricIds": metrics.OverviewMetricIDs, "requiredMetricIds": []string{metrics.MetricIndexedHeight},
+			"deferred":     []string{"series", "forecasts", "anomalies", "cohorts", "rankings", "validator", "protocol", "economic"},
+			"historyLimit": HistoryLimit, "rateLimited": s.rateLimited})
+		return
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"apiVersion": APIVersion,
-		"canonical": false,
-		"rebuildable": true,
-		"resources": []string{"metrics", "snapshots", "series", "methodologies", "forecasts", "anomalies"},
-		"maxLimit": MaxLimit,
-		"maxWindowHours": MaxWindowHours,
-		"maxQueryBytes": MaxQueryBytes,
-		"maxCatalogItems": MaxCatalogItems,
+		"apiVersion":       APIVersion,
+		"canonical":        false,
+		"rebuildable":      true,
+		"resources":        []string{"metrics", "snapshots", "series", "methodologies", "forecasts", "anomalies"},
+		"maxLimit":         MaxLimit,
+		"maxWindowHours":   MaxWindowHours,
+		"maxQueryBytes":    MaxQueryBytes,
+		"maxCatalogItems":  MaxCatalogItems,
 		"maxResponseBytes": MaxResponseBytes,
 		"requestTimeoutMs": MaxRequestDuration.Milliseconds(),
-		"rateLimitHook": true,
+		"rateLimitHook":    true,
 	})
 }
 
 func (s *Server) methodologies(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	entries := methodology.Entries()
-	if err := ensureCatalogBound(len(entries)); err != nil { resourceUnavailable(w, err); return }
-	if len(entries) > limit { entries = entries[:limit] }
+	if err := ensureCatalogBound(len(entries)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
+	if len(entries) > limit {
+		entries = entries[:limit]
+	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": entries, "count": len(entries)})
 }
 
 func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit", "metricId"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit", "metricId"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	metricID, err := boundedMetricID(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	items := append([]model.Metric(nil), s.catalog.Metrics()...)
-	if err := ensureCatalogBound(len(items)); err != nil { resourceUnavailable(w, err); return }
+	if err := ensureCatalogBound(len(items)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
 	out := make([]model.Metric, 0, min(limit, len(items)))
 	for _, item := range items {
-		if metricID != "" && item.ID != metricID { continue }
-		if err := model.ValidateMetric(item); err != nil { continue }
+		if metricID != "" && item.ID != metricID {
+			continue
+		}
+		if err := model.ValidateMetric(item); err != nil {
+			continue
+		}
 		out = append(out, item)
-		if len(out) == limit { break }
+		if len(out) == limit {
+			break
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": out, "count": len(out)})
 }
 
 func (s *Server) snapshots(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	items := append([]model.Snapshot(nil), s.catalog.Snapshots()...)
-	if err := ensureCatalogBound(len(items)); err != nil { resourceUnavailable(w, err); return }
+	if err := ensureCatalogBound(len(items)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
 	sort.Slice(items, func(i, j int) bool {
-		if items[i].GeneratedAt.Equal(items[j].GeneratedAt) { return items[i].ID < items[j].ID }
+		if items[i].GeneratedAt.Equal(items[j].GeneratedAt) {
+			return items[i].ID < items[j].ID
+		}
 		return items[i].GeneratedAt.After(items[j].GeneratedAt)
 	})
 	out := make([]model.Snapshot, 0, min(limit, len(items)))
 	for _, item := range items {
-		if err := model.ValidateSnapshot(item); err != nil { continue }
+		if err := model.ValidateSnapshot(item); err != nil {
+			continue
+		}
 		out = append(out, item)
-		if len(out) == limit { break }
+		if len(out) == limit {
+			break
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": out, "count": len(out)})
 }
 
 func (s *Server) series(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit", "metricId", "start", "end"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit", "metricId", "start", "end"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	metricID, err := boundedMetricID(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	start, end, err := boundedWindow(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	items := append([]timeseries.Series(nil), s.catalog.Series()...)
-	if err := ensureCatalogBound(len(items)); err != nil { resourceUnavailable(w, err); return }
+	if err := ensureCatalogBound(len(items)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
 	out := make([]timeseries.Series, 0, min(limit, len(items)))
 	for _, item := range items {
-		if metricID != "" && item.MetricID != metricID { continue }
-		if !start.IsZero() && item.End.Before(start) { continue }
-		if !end.IsZero() && item.Start.After(end) { continue }
-		if err := timeseries.Validate(item); err != nil { continue }
+		if metricID != "" && item.MetricID != metricID {
+			continue
+		}
+		if !start.IsZero() && item.End.Before(start) {
+			continue
+		}
+		if !end.IsZero() && item.Start.After(end) {
+			continue
+		}
+		if err := timeseries.Validate(item); err != nil {
+			continue
+		}
 		out = append(out, item)
-		if len(out) == limit { break }
+		if len(out) == limit {
+			break
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": out, "count": len(out)})
 }
 
 func (s *Server) forecasts(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit", "metricId"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit", "metricId"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	metricID, err := boundedMetricID(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	items := append([]predictive.Forecast(nil), s.catalog.Forecasts()...)
-	if err := ensureCatalogBound(len(items)); err != nil { resourceUnavailable(w, err); return }
+	if err := ensureCatalogBound(len(items)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
 	out := make([]predictive.Forecast, 0, min(limit, len(items)))
 	for _, item := range items {
-		if metricID != "" && item.MetricID != metricID { continue }
-		if err := predictive.ValidateForecast(item); err != nil { continue }
+		if metricID != "" && item.MetricID != metricID {
+			continue
+		}
+		if err := predictive.ValidateForecast(item); err != nil {
+			continue
+		}
 		out = append(out, item)
-		if len(out) == limit { break }
+		if len(out) == limit {
+			break
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": out, "count": len(out), "predictive": true, "canonical": false})
 }
 
 func (s *Server) anomalies(w http.ResponseWriter, r *http.Request) {
-	if err := validateQuery(r, "limit", "metricId"); err != nil { badRequest(w, err); return }
+	if err := validateQuery(r, "limit", "metricId"); err != nil {
+		badRequest(w, err)
+		return
+	}
 	limit, err := boundedLimit(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	metricID, err := boundedMetricID(r)
-	if err != nil { badRequest(w, err); return }
+	if err != nil {
+		badRequest(w, err)
+		return
+	}
 	items := append([]predictive.AnomalySet(nil), s.catalog.Anomalies()...)
-	if err := ensureCatalogBound(len(items)); err != nil { resourceUnavailable(w, err); return }
+	if err := ensureCatalogBound(len(items)); err != nil {
+		resourceUnavailable(w, err)
+		return
+	}
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
 	out := make([]predictive.AnomalySet, 0, min(limit, len(items)))
 	for _, item := range items {
-		if metricID != "" && item.MetricID != metricID { continue }
-		if err := predictive.ValidateAnomalies(item); err != nil { continue }
+		if metricID != "" && item.MetricID != metricID {
+			continue
+		}
+		if err := predictive.ValidateAnomalies(item); err != nil {
+			continue
+		}
 		out = append(out, item)
-		if len(out) == limit { break }
+		if len(out) == limit {
+			break
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"items": out, "count": len(out), "predictive": true, "canonical": false})
 }
 
 func boundedLimit(r *http.Request) (int, error) {
 	raw := strings.TrimSpace(r.URL.Query().Get("limit"))
-	if raw == "" { return DefaultLimit, nil }
+	if raw == "" {
+		return DefaultLimit, nil
+	}
 	limit, err := strconv.Atoi(raw)
-	if err != nil || limit < 1 || limit > MaxLimit { return 0, errors.New("limit must be between 1 and 500") }
+	if err != nil || limit < 1 || limit > MaxLimit {
+		return 0, errors.New("limit must be between 1 and 500")
+	}
 	return limit, nil
 }
 
 func boundedWindow(r *http.Request) (time.Time, time.Time, error) {
 	parse := func(key string) (time.Time, error) {
 		raw := strings.TrimSpace(r.URL.Query().Get(key))
-		if raw == "" { return time.Time{}, nil }
+		if raw == "" {
+			return time.Time{}, nil
+		}
 		t, err := time.Parse(time.RFC3339, raw)
-		if err != nil { return time.Time{}, errors.New(key + " must be RFC3339") }
+		if err != nil {
+			return time.Time{}, errors.New(key + " must be RFC3339")
+		}
 		return t.UTC(), nil
 	}
-	start, err := parse("start"); if err != nil { return time.Time{}, time.Time{}, err }
-	end, err := parse("end"); if err != nil { return time.Time{}, time.Time{}, err }
-	if start.IsZero() != end.IsZero() { return time.Time{}, time.Time{}, errors.New("start and end must be provided together") }
+	start, err := parse("start")
+	if err != nil {
+		return time.Time{}, time.Time{}, err
+	}
+	end, err := parse("end")
+	if err != nil {
+		return time.Time{}, time.Time{}, err
+	}
+	if start.IsZero() != end.IsZero() {
+		return time.Time{}, time.Time{}, errors.New("start and end must be provided together")
+	}
 	if !start.IsZero() {
-		if !start.Before(end) { return time.Time{}, time.Time{}, errors.New("start must be before end") }
-		if end.Sub(start) > MaxWindowHours*time.Hour { return time.Time{}, time.Time{}, errors.New("requested window exceeds maximum") }
+		if !start.Before(end) {
+			return time.Time{}, time.Time{}, errors.New("start must be before end")
+		}
+		if end.Sub(start) > MaxWindowHours*time.Hour {
+			return time.Time{}, time.Time{}, errors.New("requested window exceeds maximum")
+		}
 	}
 	return start, end, nil
 }
 
-func badRequest(w http.ResponseWriter, err error) { writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()}) }
-func resourceUnavailable(w http.ResponseWriter, err error) { writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": err.Error()}) }
+func badRequest(w http.ResponseWriter, err error) {
+	writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+}
+func resourceUnavailable(w http.ResponseWriter, err error) {
+	writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": err.Error()})
+}
 
 func writeJSON(w http.ResponseWriter, status int, value any) {
 	payload, err := json.Marshal(value)

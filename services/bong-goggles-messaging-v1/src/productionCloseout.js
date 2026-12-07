@@ -1,8 +1,10 @@
-const SECRET_KEYS = new Set([
-  'body', 'message', 'plaintext', 'ciphertext', 'privateKey', 'sessionSecret', 'credential',
-  'token', 'cookie', 'authorization', 'signedUrl', 'privateUrl', 'providerUrl', 'payload',
-  'attachmentKey', 'decryptionKey', 'epochMaterial'
+const METRIC_OPERATIONS = new Set(['send', 'receive', 'receipt', 'attachment', 'recovery']);
+const METRIC_OUTCOMES = new Set(['success', 'failure', 'denied']);
+const METRIC_REASONS = new Set([
+  'transport-unavailable', 'unauthorized', 'blocked-peer', 'stale-epoch',
+  'duplicate-replay', 'device-unavailable', 'attachment-unavailable', 'internal-error'
 ]);
+const CONVERSATION_CLASSES = new Set(['direct', 'group']);
 
 export const CLOSEOUT_DRILLS = Object.freeze([
   'transport-loss',
@@ -24,30 +26,26 @@ function boundedInteger(value, field, min, max) {
   return n;
 }
 
-export function redactTelemetry(value) {
-  if (Array.isArray(value)) return value.map(redactTelemetry);
-  if (!value || typeof value !== 'object') return value;
-  const out = {};
-  for (const [key, item] of Object.entries(value)) {
-    if (SECRET_KEYS.has(key)) out[key] = '[REDACTED]';
-    else out[key] = redactTelemetry(item);
-  }
-  return out;
-}
-
 export function buildMessagingMetric({ operation, outcome, latencyMs, retries = 0, reason = null, labels = {} }) {
-  const op = String(required(operation, 'operation')).trim();
-  const result = String(required(outcome, 'outcome')).trim().toLowerCase();
-  if (!['success', 'failure', 'denied'].includes(result)) throw new Error('invalid outcome');
-  return redactTelemetry({
+  if (!METRIC_OPERATIONS.has(operation)) throw new Error('invalid metric operation');
+  if (!METRIC_OUTCOMES.has(outcome)) throw new Error('invalid metric outcome');
+  if (reason !== null && !METRIC_REASONS.has(reason)) throw new Error('invalid metric reason code');
+  if (!Number.isSafeInteger(latencyMs) || !Number.isSafeInteger(retries)) {
+    throw new Error('invalid metric measurements');
+  }
+  const safeLabels = {};
+  if (labels && Object.hasOwn(labels, 'conversationClass') && CONVERSATION_CLASSES.has(labels.conversationClass)) {
+    safeLabels.conversationClass = labels.conversationClass;
+  }
+  return {
     subsystem: 'bong-goggles-messaging',
-    operation: op,
-    outcome: result,
+    operation,
+    outcome,
     latencyMs: boundedInteger(latencyMs, 'latencyMs', 0, 300000),
     retries: boundedInteger(retries, 'retries', 0, 100),
-    reason: reason === null ? null : String(reason).slice(0, 160),
-    labels
-  });
+    reason,
+    labels: safeLabels
+  };
 }
 
 export function qualifyDrill({ name, expected, observed }) {
@@ -69,9 +67,17 @@ export function buildLoadQualification(input = {}) {
 
 export function evaluateCloseoutReadiness({ drills, load, telemetryRedactionVerified, runbookPresent }) {
   const normalizedDrills = Array.isArray(drills) ? drills : [];
-  const byName = new Map(normalizedDrills.map((d) => [d.name, d]));
+  const byName = new Map();
+  const duplicates = new Set();
+  for (const drill of normalizedDrills) {
+    if (!drill || !CLOSEOUT_DRILLS.includes(drill.name)) {
+      throw new Error('invalid closeout drill record');
+    }
+    if (byName.has(drill.name)) duplicates.add(drill.name);
+    byName.set(drill.name, drill);
+  }
   const missingDrills = CLOSEOUT_DRILLS.filter((name) => !byName.has(name));
-  const failedDrills = CLOSEOUT_DRILLS.filter((name) => byName.has(name) && byName.get(name).passed !== true);
+  const failedDrills = CLOSEOUT_DRILLS.filter((name) => byName.has(name) && (duplicates.has(name) || byName.get(name).passed !== true));
   const loadQualified = Boolean(load && load.passed === true);
   const ready = missingDrills.length === 0 && failedDrills.length === 0 && loadQualified && telemetryRedactionVerified === true && runbookPresent === true;
   return {

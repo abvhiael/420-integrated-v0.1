@@ -63,12 +63,6 @@ Blocked until the approved testnet and deployment infrastructure are live. Retai
 - exact release/evidence reconciliation and separate readiness declarations.
 **Exit:** GENESIS READY / PRODUCTION READY only after all applicable gates pass.
 
-## MESSENGER-AUDIT-6 reconciliation candidate
-
-- reconciled base: `b338b9c9c140957b0ea8619b0b20bfed415f2c6d`
-- branch is 0 commits behind `main` at reconciliation
-- exact-head qualification: pending on this reconciled PR candidate
-
 ## Repository closeout / testnet handoff
 
 - **MESSENGER-AUDIT-1 through MESSENGER-AUDIT-6: COMPLETE.**
@@ -76,4 +70,7 @@ Blocked until the approved testnet and deployment infrastructure are live. Retai
 - Exact-head qualification: 420Messenger Audit Qualification run `37274317403` (#26), contract-core `111647872131` PASS, security `111647872463` PASS.
 - **MESSENGER-AUDIT-7/8 testnet handoff recorded** in `docs/ROADMAP.md`; no live-testnet, Genesis-ready or production-ready claim is made by this repository closeout.
 
-- Final pre-merge reconciliation base: `b5703dd932f28129a7898fafc579e084e5619b2f`; exact-head requalification required on the resulting candidate.
+- Historical pre-merge reconciliation base: `b5703dd932f28129a7898fafc579e084e5619b2f`; exact-head requalification required on the resulting candidate.
+
+
+The repository verifier reports `PENDING_PUBLIC_TESTNET` before the official manifest exists, then `PENDING_MESSENGER_QUALIFICATION` once a valid manifest is published. Neither state authorizes live messaging. Claims of a live PASS remain rejected until AUDIT-7 adds verification against the deployed contracts, canonical receipts, and client/provider evidence.

@@ -1,0 +1,909 @@
+﻿2026-12-07T20:05:39.7151102Z Current runner version: '2.338.2'
+2026-12-07T20:05:39.7167024Z ##[group]Runner Image Provisioner
+2026-12-07T20:05:39.7168038Z Hosted Compute Agent
+2026-12-07T20:05:39.7168473Z Version: 20261111.635
+2026-12-07T20:05:39.7168928Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T20:05:39.7169468Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T20:05:39.7169980Z Worker ID: {563e1604-2a00-4188-8b31-6827cd81b15f}
+2026-12-07T20:05:39.7170497Z Region: us-west-2
+2026-12-07T20:05:39.7170897Z Cloud: AWS
+2026-12-07T20:05:39.7171272Z ##[endgroup]
+2026-12-07T20:05:39.7172248Z ##[group]Operating System
+2026-12-07T20:05:39.7172723Z Ubuntu
+2026-12-07T20:05:39.7173094Z 26.04.1
+2026-12-07T20:05:39.7173480Z LTS
+2026-12-07T20:05:39.7173844Z ##[endgroup]
+2026-12-07T20:05:39.7174231Z ##[group]Runner Image
+2026-12-07T20:05:39.7174679Z Image: ubuntu-26.04
+2026-12-07T20:05:39.7175084Z Version: 20261129.15.1
+2026-12-07T20:05:39.7175993Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T20:05:39.7177108Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T20:05:39.7177977Z ##[endgroup]
+2026-12-07T20:05:39.7178778Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T20:05:39.7180295Z Contents: read
+2026-12-07T20:05:39.7180688Z Metadata: read
+2026-12-07T20:05:39.7181113Z ##[endgroup]
+2026-12-07T20:05:39.7182542Z Secret source: Actions
+2026-12-07T20:05:39.7183215Z Cache mode: write
+2026-12-07T20:05:39.7183751Z Prepare workflow directory
+2026-12-07T20:05:39.7467084Z Prepare all required actions
+2026-12-07T20:05:39.7516511Z Getting action download info
+2026-12-07T20:05:40.1209360Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T20:05:42.6261147Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-07T20:05:43.0446582Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T20:05:43.4923478Z Complete job name: memory
+2026-12-07T20:05:43.5328081Z ##[group]Checking docker version
+2026-12-07T20:05:43.5337368Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-07T20:05:46.0705539Z '1.54'
+2026-12-07T20:05:46.0713656Z Docker daemon API version: '1.54'
+2026-12-07T20:05:46.0714188Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-07T20:05:46.0852398Z '1.54'
+2026-12-07T20:05:46.0859775Z Docker client API version: '1.54'
+2026-12-07T20:05:46.0864016Z ##[endgroup]
+2026-12-07T20:05:46.0865428Z ##[group]Clean up resources from previous jobs
+2026-12-07T20:05:46.0869013Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=30d8c5"
+2026-12-07T20:05:46.0985587Z ##[command]/usr/bin/docker network prune --force --filter "label=30d8c5"
+2026-12-07T20:05:46.1093550Z ##[endgroup]
+2026-12-07T20:05:46.1093774Z ##[group]Create local container network
+2026-12-07T20:05:46.1100403Z ##[command]/usr/bin/docker network create --label 30d8c5 github_network_cd30ad34c5ba43c397aa98b38b10d7ba
+2026-12-07T20:05:46.1405813Z 733243fd3a3a5f1989e330b5209276e881c75a40bf56a10f1eb4b89954889b82
+2026-12-07T20:05:46.1414812Z ##[endgroup]
+2026-12-07T20:05:46.1434335Z ##[group]Starting postgres service container
+2026-12-07T20:05:46.1450132Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-07T20:05:46.8963698Z 16: Pulling from library/postgres
+2026-12-07T20:05:47.1232576Z 40748add9f4f: Pulling fs layer
+2026-12-07T20:05:47.1233694Z 9be9d0609035: Pulling fs layer
+2026-12-07T20:05:47.1234179Z 34ff39ac908b: Pulling fs layer
+2026-12-07T20:05:47.1235190Z cfa3776983f1: Pulling fs layer
+2026-12-07T20:05:47.1235515Z 91d82016f303: Pulling fs layer
+2026-12-07T20:05:47.1235746Z 46e4f78fd254: Pulling fs layer
+2026-12-07T20:05:47.1236022Z 1be8baae3c53: Pulling fs layer
+2026-12-07T20:05:47.1236244Z 111f378001d9: Pulling fs layer
+2026-12-07T20:05:47.1236465Z cc2ed79b34db: Pulling fs layer
+2026-12-07T20:05:47.1236662Z 3b9319a24e33: Pulling fs layer
+2026-12-07T20:05:47.1237323Z e91b6b814ba6: Pulling fs layer
+2026-12-07T20:05:47.1237539Z 72bd85048465: Pulling fs layer
+2026-12-07T20:05:47.1237725Z c362828e9ca3: Pulling fs layer
+2026-12-07T20:05:47.3571399Z 72bd85048465: Download complete
+2026-12-07T20:05:47.3578582Z cfa3776983f1: Download complete
+2026-12-07T20:05:47.3579014Z 91d82016f303: Download complete
+2026-12-07T20:05:47.3581246Z 1be8baae3c53: Download complete
+2026-12-07T20:05:47.3587529Z 9be9d0609035: Download complete
+2026-12-07T20:05:47.3590823Z cc2ed79b34db: Download complete
+2026-12-07T20:05:47.3593411Z 34ff39ac908b: Download complete
+2026-12-07T20:05:47.4899918Z 111f378001d9: Download complete
+2026-12-07T20:05:47.4908785Z e91b6b814ba6: Download complete
+2026-12-07T20:05:47.4921307Z 46e4f78fd254: Download complete
+2026-12-07T20:05:47.4938292Z c362828e9ca3: Download complete
+2026-12-07T20:05:47.4948516Z 40748add9f4f: Download complete
+2026-12-07T20:05:47.5566298Z 7aa47411d7c7: Download complete
+2026-12-07T20:05:47.6560630Z 636bc81cf18f: Download complete
+2026-12-07T20:05:47.8562577Z 3b9319a24e33: Download complete
+2026-12-07T20:05:48.0598896Z 1be8baae3c53: Pull complete
+2026-12-07T20:05:48.0664619Z 40748add9f4f: Pull complete
+2026-12-07T20:05:48.1648775Z e91b6b814ba6: Pull complete
+2026-12-07T20:05:48.1656694Z 46e4f78fd254: Pull complete
+2026-12-07T20:05:48.2563534Z 72bd85048465: Pull complete
+2026-12-07T20:05:48.2594548Z 9be9d0609035: Pull complete
+2026-12-07T20:05:48.2618850Z 111f378001d9: Pull complete
+2026-12-07T20:05:48.2624996Z c362828e9ca3: Pull complete
+2026-12-07T20:05:49.5349104Z cfa3776983f1: Pull complete
+2026-12-07T20:05:49.5355075Z 91d82016f303: Pull complete
+2026-12-07T20:05:49.5361733Z cc2ed79b34db: Pull complete
+2026-12-07T20:05:49.5367964Z 34ff39ac908b: Pull complete
+2026-12-07T20:05:49.5376657Z 3b9319a24e33: Pull complete
+2026-12-07T20:05:49.5377606Z Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+2026-12-07T20:05:49.5378606Z Status: Downloaded newer image for postgres:16
+2026-12-07T20:05:49.5389999Z docker.io/library/postgres:16
+2026-12-07T20:05:49.5450694Z ##[command]/usr/bin/docker create --name e18f1be235ce44519930c9d3e80a4cd9_postgres16_a503ec --label 30d8c5 --network github_network_cd30ad34c5ba43c397aa98b38b10d7ba --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U account420_test -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_DB=account420_test" -e "POSTGRES_USER=account420_test" -e "POSTGRES_PASSWORD=local_test_only" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-07T20:05:50.7712237Z d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:50.7730108Z ##[command]/usr/bin/docker start d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:51.7061461Z d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:51.7094848Z ##[command]/usr/bin/docker ps --all --filter id=d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-07T20:05:51.7317512Z d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02 Up Less than a second (health: starting)
+2026-12-07T20:05:51.7333882Z ##[command]/usr/bin/docker port d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:51.7430411Z 5432/tcp -> 0.0.0.0:5432
+2026-12-07T20:05:51.7430736Z 5432/tcp -> [::]:5432
+2026-12-07T20:05:51.7460842Z ##[endgroup]
+2026-12-07T20:05:51.7467069Z ##[group]Waiting for all services to be ready
+2026-12-07T20:05:51.7476856Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:51.7578521Z starting
+2026-12-07T20:05:51.7592613Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-07T20:05:53.7595125Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:53.7716126Z starting
+2026-12-07T20:05:53.7744595Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-07T20:05:57.9749173Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:05:57.9856992Z healthy
+2026-12-07T20:05:57.9869199Z postgres service is healthy.
+2026-12-07T20:05:57.9869745Z ##[endgroup]
+2026-12-07T20:05:58.0092484Z ##[group]Run actions/checkout@v4
+2026-12-07T20:05:58.0092832Z with:
+2026-12-07T20:05:58.0093029Z   ref: 2aff54ce2b40973d2b065925e17f919f83f0e560
+2026-12-07T20:05:58.0093270Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T20:05:58.0095325Z   token: ***
+2026-12-07T20:05:58.0095488Z   ssh-strict: true
+2026-12-07T20:05:58.0095643Z   ssh-user: git
+2026-12-07T20:05:58.0095803Z   persist-credentials: true
+2026-12-07T20:05:58.0095982Z   clean: true
+2026-12-07T20:05:58.0096165Z   sparse-checkout-cone-mode: true
+2026-12-07T20:05:58.0096356Z   fetch-depth: 1
+2026-12-07T20:05:58.0096517Z   fetch-tags: false
+2026-12-07T20:05:58.0096677Z   show-progress: true
+2026-12-07T20:05:58.0096836Z   lfs: false
+2026-12-07T20:05:58.0096979Z   submodules: false
+2026-12-07T20:05:58.0097362Z   set-safe-directory: true
+2026-12-07T20:05:58.0097563Z   allow-unsafe-pr-checkout: false
+2026-12-07T20:05:58.0097885Z ##[endgroup]
+2026-12-07T20:06:02.2036576Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T20:06:02.2038140Z ##[group]Getting Git version info
+2026-12-07T20:06:02.2038501Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T20:06:02.2039007Z [command]/usr/bin/git version
+2026-12-07T20:06:02.2039200Z git version 2.56.1
+2026-12-07T20:06:02.2040004Z ##[endgroup]
+2026-12-07T20:06:02.2043172Z Temporarily overriding HOME='/home/runner/work/_temp/f2ef907e-c1d3-4659-8218-ec6582490a13' before making global git config changes
+2026-12-07T20:06:02.2043829Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T20:06:02.2045384Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T20:06:02.2395156Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T20:06:02.2404359Z ##[group]Initializing the repository
+2026-12-07T20:06:02.2404918Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T20:06:02.3313527Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T20:06:02.3313974Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T20:06:02.3314336Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T20:06:02.3314612Z hint: call:
+2026-12-07T20:06:02.3314780Z hint:
+2026-12-07T20:06:02.3314993Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T20:06:02.3315236Z hint:
+2026-12-07T20:06:02.3315456Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T20:06:02.3315804Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T20:06:02.3316072Z hint:
+2026-12-07T20:06:02.3316226Z hint: 	git branch -m <name>
+2026-12-07T20:06:02.3316393Z hint:
+2026-12-07T20:06:02.3316625Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T20:06:02.3342188Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T20:06:02.3349677Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T20:06:02.3411683Z ##[endgroup]
+2026-12-07T20:06:02.3411981Z ##[group]Disabling automatic garbage collection
+2026-12-07T20:06:02.3414340Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T20:06:02.3434506Z ##[endgroup]
+2026-12-07T20:06:02.3434798Z ##[group]Setting up auth
+2026-12-07T20:06:02.3439588Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T20:06:02.3461982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T20:06:02.8470966Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T20:06:02.8494866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T20:06:02.8667930Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T20:06:02.8688847Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T20:06:02.8860609Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T20:06:02.8887724Z ##[endgroup]
+2026-12-07T20:06:02.8888081Z ##[group]Fetching the repository
+2026-12-07T20:06:02.8893730Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2aff54ce2b40973d2b065925e17f919f83f0e560
+2026-12-07T20:06:45.5057445Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T20:06:45.5058118Z  * branch              2aff54ce2b40973d2b065925e17f919f83f0e560 -> FETCH_HEAD
+2026-12-07T20:06:45.5062912Z ##[endgroup]
+2026-12-07T20:06:45.5063272Z ##[group]Determining the checkout info
+2026-12-07T20:06:45.5063779Z ##[endgroup]
+2026-12-07T20:06:45.5068720Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T20:06:45.5114495Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T20:06:45.5136412Z ##[group]Checking out the ref
+2026-12-07T20:06:45.5139435Z [command]/usr/bin/git checkout --progress --force 2aff54ce2b40973d2b065925e17f919f83f0e560
+2026-12-07T20:06:46.7490298Z Updating files:  16% (2863/17467)
+2026-12-07T20:06:47.1481209Z Updating files:  17% (2970/17467)
+2026-12-07T20:06:47.2653617Z Updating files:  18% (3145/17467)
+2026-12-07T20:06:47.5378344Z Updating files:  19% (3319/17467)
+2026-12-07T20:06:47.5715389Z Updating files:  19% (3432/17467)
+2026-12-07T20:06:47.6568162Z Updating files:  20% (3494/17467)
+2026-12-07T20:06:47.7254090Z Updating files:  21% (3669/17467)
+2026-12-07T20:06:47.7279122Z Updating files:  22% (3843/17467)
+2026-12-07T20:06:47.7312343Z Updating files:  23% (4018/17467)
+2026-12-07T20:06:47.7543229Z Updating files:  24% (4193/17467)
+2026-12-07T20:06:47.7593896Z Updating files:  25% (4367/17467)
+2026-12-07T20:06:47.7669184Z Updating files:  26% (4542/17467)
+2026-12-07T20:06:47.7728906Z Updating files:  27% (4717/17467)
+2026-12-07T20:06:47.7786620Z Updating files:  28% (4891/17467)
+2026-12-07T20:06:47.7839112Z Updating files:  29% (5066/17467)
+2026-12-07T20:06:47.7895458Z Updating files:  30% (5241/17467)
+2026-12-07T20:06:47.7933818Z Updating files:  31% (5415/17467)
+2026-12-07T20:06:47.7979196Z Updating files:  32% (5590/17467)
+2026-12-07T20:06:47.8042586Z Updating files:  33% (5765/17467)
+2026-12-07T20:06:47.8114745Z Updating files:  34% (5939/17467)
+2026-12-07T20:06:47.8183191Z Updating files:  35% (6114/17467)
+2026-12-07T20:06:47.8592106Z Updating files:  36% (6289/17467)
+2026-12-07T20:06:47.8678550Z Updating files:  37% (6463/17467)
+2026-12-07T20:06:47.8738647Z Updating files:  38% (6638/17467)
+2026-12-07T20:06:47.9096276Z Updating files:  39% (6813/17467)
+2026-12-07T20:06:47.9275637Z Updating files:  40% (6987/17467)
+2026-12-07T20:06:47.9352520Z Updating files:  41% (7162/17467)
+2026-12-07T20:06:47.9415408Z Updating files:  42% (7337/17467)
+2026-12-07T20:06:47.9492810Z Updating files:  43% (7511/17467)
+2026-12-07T20:06:47.9525443Z Updating files:  44% (7686/17467)
+2026-12-07T20:06:47.9560538Z Updating files:  45% (7861/17467)
+2026-12-07T20:06:47.9618607Z Updating files:  46% (8035/17467)
+2026-12-07T20:06:47.9708586Z Updating files:  47% (8210/17467)
+2026-12-07T20:06:47.9951307Z Updating files:  48% (8385/17467)
+2026-12-07T20:06:48.4511662Z Updating files:  49% (8559/17467)
+2026-12-07T20:06:48.6100924Z Updating files:  50% (8734/17467)
+2026-12-07T20:06:48.8765747Z Updating files:  50% (8820/17467)
+2026-12-07T20:06:48.8851149Z Updating files:  51% (8909/17467)
+2026-12-07T20:06:48.8924204Z Updating files:  52% (9083/17467)
+2026-12-07T20:06:48.8983348Z Updating files:  53% (9258/17467)
+2026-12-07T20:06:48.9110461Z Updating files:  54% (9433/17467)
+2026-12-07T20:06:48.9182791Z Updating files:  55% (9607/17467)
+2026-12-07T20:06:48.9221101Z Updating files:  56% (9782/17467)
+2026-12-07T20:06:48.9272304Z Updating files:  57% (9957/17467)
+2026-12-07T20:06:48.9344541Z Updating files:  58% (10131/17467)
+2026-12-07T20:06:48.9429814Z Updating files:  59% (10306/17467)
+2026-12-07T20:06:48.9513374Z Updating files:  60% (10481/17467)
+2026-12-07T20:06:48.9571327Z Updating files:  61% (10655/17467)
+2026-12-07T20:06:48.9633570Z Updating files:  62% (10830/17467)
+2026-12-07T20:06:48.9696857Z Updating files:  63% (11005/17467)
+2026-12-07T20:06:48.9790395Z Updating files:  64% (11179/17467)
+2026-12-07T20:06:48.9869581Z Updating files:  65% (11354/17467)
+2026-12-07T20:06:48.9928120Z Updating files:  66% (11529/17467)
+2026-12-07T20:06:48.9974545Z Updating files:  67% (11703/17467)
+2026-12-07T20:06:49.0408994Z Updating files:  68% (11878/17467)
+2026-12-07T20:06:49.0446353Z Updating files:  69% (12053/17467)
+2026-12-07T20:06:49.0721599Z Updating files:  70% (12227/17467)
+2026-12-07T20:06:49.0936507Z Updating files:  71% (12402/17467)
+2026-12-07T20:06:49.0982601Z Updating files:  72% (12577/17467)
+2026-12-07T20:06:49.1029892Z Updating files:  73% (12751/17467)
+2026-12-07T20:06:49.1076175Z Updating files:  74% (12926/17467)
+2026-12-07T20:06:49.1133087Z Updating files:  75% (13101/17467)
+2026-12-07T20:06:49.1227765Z Updating files:  76% (13275/17467)
+2026-12-07T20:06:49.1290336Z Updating files:  77% (13450/17467)
+2026-12-07T20:06:49.1336275Z Updating files:  78% (13625/17467)
+2026-12-07T20:06:49.1673019Z Updating files:  79% (13799/17467)
+2026-12-07T20:06:49.1772793Z Updating files:  80% (13974/17467)
+2026-12-07T20:06:49.1820520Z Updating files:  81% (14149/17467)
+2026-12-07T20:06:49.2751901Z Updating files:  82% (14323/17467)
+2026-12-07T20:06:49.2808072Z Updating files:  83% (14498/17467)
+2026-12-07T20:06:49.2866948Z Updating files:  84% (14673/17467)
+2026-12-07T20:06:49.2917975Z Updating files:  85% (14847/17467)
+2026-12-07T20:06:49.2973767Z Updating files:  86% (15022/17467)
+2026-12-07T20:06:49.3032009Z Updating files:  87% (15197/17467)
+2026-12-07T20:06:49.3091240Z Updating files:  88% (15371/17467)
+2026-12-07T20:06:49.3139528Z Updating files:  89% (15546/17467)
+2026-12-07T20:06:49.3192551Z Updating files:  90% (15721/17467)
+2026-12-07T20:06:49.3246789Z Updating files:  91% (15895/17467)
+2026-12-07T20:06:49.3377827Z Updating files:  92% (16070/17467)
+2026-12-07T20:06:49.3429887Z Updating files:  93% (16245/17467)
+2026-12-07T20:06:49.3477821Z Updating files:  94% (16419/17467)
+2026-12-07T20:06:49.3512053Z Updating files:  95% (16594/17467)
+2026-12-07T20:06:49.3589051Z Updating files:  96% (16769/17467)
+2026-12-07T20:06:49.3658142Z Updating files:  97% (16943/17467)
+2026-12-07T20:06:49.3722768Z Updating files:  98% (17118/17467)
+2026-12-07T20:06:49.4316208Z Updating files:  99% (17293/17467)
+2026-12-07T20:06:49.4316550Z Updating files: 100% (17467/17467)
+2026-12-07T20:06:49.4316835Z Updating files: 100% (17467/17467), done.
+2026-12-07T20:06:49.4444534Z Note: switching to '2aff54ce2b40973d2b065925e17f919f83f0e560'.
+2026-12-07T20:06:49.4444917Z 
+2026-12-07T20:06:49.4445253Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T20:06:49.4445770Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T20:06:49.4446273Z state without impacting any branches by switching back to a branch.
+2026-12-07T20:06:49.4446651Z 
+2026-12-07T20:06:49.4446936Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T20:06:49.4447810Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T20:06:49.4448154Z 
+2026-12-07T20:06:49.4448401Z   git switch -c <new-branch-name>
+2026-12-07T20:06:49.4448613Z 
+2026-12-07T20:06:49.4448728Z Or undo this operation with:
+2026-12-07T20:06:49.4448960Z 
+2026-12-07T20:06:49.4449167Z   git switch -
+2026-12-07T20:06:49.4449296Z 
+2026-12-07T20:06:49.4449508Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T20:06:49.4449918Z 
+2026-12-07T20:06:49.4450382Z HEAD is now at 2aff54ce Reduce repeated verified journal serialization on unchanged session reads without relaxing integrity checks
+2026-12-07T20:06:49.4569208Z ##[endgroup]
+2026-12-07T20:06:49.4609643Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T20:06:49.4628306Z 2aff54ce2b40973d2b065925e17f919f83f0e560
+2026-12-07T20:06:49.4803011Z ##[group]Run actions/setup-go@v5
+2026-12-07T20:06:49.4803212Z with:
+2026-12-07T20:06:49.4803496Z   go-version-file: go.mod
+2026-12-07T20:06:49.4803702Z   check-latest: false
+2026-12-07T20:06:49.4805662Z   token: ***
+2026-12-07T20:06:49.4805813Z   cache: true
+2026-12-07T20:06:49.4805963Z ##[endgroup]
+2026-12-07T20:06:49.5771946Z Setup go version spec 1.23
+2026-12-07T20:06:49.6478941Z Attempting to download 1.23...
+2026-12-07T20:06:49.7201349Z (node:2976) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T20:06:49.7202116Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T20:06:50.4912920Z matching 1.23...
+2026-12-07T20:06:50.4930655Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-07T20:06:51.1985435Z Extracting Go...
+2026-12-07T20:06:51.2080522Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c3c03d36-6b56-4c35-bece-f382aa057cf0 -f /home/runner/work/_temp/98f3d220-37d4-4f7a-8980-d4c727941da4
+2026-12-07T20:06:52.0569740Z Successfully extracted go to /home/runner/work/_temp/c3c03d36-6b56-4c35-bece-f382aa057cf0
+2026-12-07T20:06:52.0570240Z Adding to the cache ...
+2026-12-07T20:06:54.3565824Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-07T20:06:54.3567587Z Added go to the path
+2026-12-07T20:06:54.3569626Z Successfully set up Go version 1.23
+2026-12-07T20:06:54.3710176Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-07T20:06:54.3734638Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-07T20:06:54.3755768Z /home/runner/.cache/go-build
+2026-12-07T20:06:54.3767030Z /home/runner/go/pkg/mod
+2026-12-07T20:06:54.6671380Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-07T20:06:54.6739153Z (node:2976) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T20:06:56.0270498Z Received 0 of 51457000 (0.0%), 0.0 MBs/sec
+2026-12-07T20:06:57.0279871Z Received 47262696 of 51457000 (91.8%), 22.5 MBs/sec
+2026-12-07T20:06:57.0626371Z Received 51457000 of 51457000 (100.0%), 24.1 MBs/sec
+2026-12-07T20:06:57.0626772Z Cache Size: ~49 MB (51457000 B)
+2026-12-07T20:06:57.0657466Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4cc6ec17-82d5-4541-8998-4d8d0189934e/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-07T20:06:57.3031005Z Cache restored successfully
+2026-12-07T20:06:57.3088870Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-07T20:06:57.3115353Z go version go1.23.12 linux/amd64
+2026-12-07T20:06:57.3115906Z 
+2026-12-07T20:06:57.3116414Z ##[group]go env
+2026-12-07T20:06:57.5148752Z GO111MODULE=''
+2026-12-07T20:06:57.5160329Z GOARCH='amd64'
+2026-12-07T20:06:57.5160809Z GOBIN=''
+2026-12-07T20:06:57.5160998Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-07T20:06:57.5161280Z GOENV='/home/runner/.config/go/env'
+2026-12-07T20:06:57.5161475Z GOEXE=''
+2026-12-07T20:06:57.5161642Z GOEXPERIMENT=''
+2026-12-07T20:06:57.5161802Z GOFLAGS=''
+2026-12-07T20:06:57.5161956Z GOHOSTARCH='amd64'
+2026-12-07T20:06:57.5162120Z GOHOSTOS='linux'
+2026-12-07T20:06:57.5162286Z GOINSECURE=''
+2026-12-07T20:06:57.5162460Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-07T20:06:57.5162659Z GONOPROXY=''
+2026-12-07T20:06:57.5162805Z GONOSUMDB=''
+2026-12-07T20:06:57.5162949Z GOOS='linux'
+2026-12-07T20:06:57.5163114Z GOPATH='/home/runner/go'
+2026-12-07T20:06:57.5163420Z GOPRIVATE=''
+2026-12-07T20:06:57.5163643Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-07T20:06:57.5163899Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-07T20:06:57.5164287Z GOSUMDB='sum.golang.org'
+2026-12-07T20:06:57.5164489Z GOTMPDIR=''
+2026-12-07T20:06:57.5164665Z GOTOOLCHAIN='auto'
+2026-12-07T20:06:57.5164922Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-07T20:06:57.5165202Z GOVCS=''
+2026-12-07T20:06:57.5165358Z GOVERSION='go1.23.12'
+2026-12-07T20:06:57.5165649Z GODEBUG=''
+2026-12-07T20:06:57.5165839Z GOTELEMETRY='local'
+2026-12-07T20:06:57.5166114Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-07T20:06:57.5166484Z GCCGO='gccgo'
+2026-12-07T20:06:57.5166702Z GOAMD64='v1'
+2026-12-07T20:06:57.5166913Z AR='ar'
+2026-12-07T20:06:57.5167494Z CC='gcc'
+2026-12-07T20:06:57.5167793Z CXX='g++'
+2026-12-07T20:06:57.5167988Z CGO_ENABLED='1'
+2026-12-07T20:06:57.5168313Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-07T20:06:57.5168655Z GOWORK=''
+2026-12-07T20:06:57.5168842Z CGO_CFLAGS='-O2 -g'
+2026-12-07T20:06:57.5169045Z CGO_CPPFLAGS=''
+2026-12-07T20:06:57.5169243Z CGO_CXXFLAGS='-O2 -g'
+2026-12-07T20:06:57.5169467Z CGO_FFLAGS='-O2 -g'
+2026-12-07T20:06:57.5169635Z CGO_LDFLAGS='-O2 -g'
+2026-12-07T20:06:57.5169816Z PKG_CONFIG='pkg-config'
+2026-12-07T20:06:57.5170339Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1958684394=/tmp/go-build -gno-record-gcc-switches'
+2026-12-07T20:06:57.5170753Z 
+2026-12-07T20:06:57.5171096Z ##[endgroup]
+2026-12-07T20:06:57.5336109Z ##[group]Run go test -tags account420_integration -c -o /tmp/salad-memory.test ./services/bong-goggles-account-social
+2026-12-07T20:06:57.5336823Z [36;1mgo test -tags account420_integration -c -o /tmp/salad-memory.test ./services/bong-goggles-account-social[0m
+2026-12-07T20:06:57.5362994Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:06:57.5363394Z ##[endgroup]
+2026-12-07T20:07:00.3819782Z ##[group]Run docker run --name salad-memory --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 /salad-memory.test -test.run '^Test(WordSaladMemoryQualification|CheckersResourceMemoryQualification|CheckersComputerConcurrentGameplayMemory)$' -test.v -test.timeout=15m
+2026-12-07T20:07:00.3821625Z [36;1mdocker run --name salad-memory --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 /salad-memory.test -test.run '^Test(WordSaladMemoryQualification|CheckersResourceMemoryQualification|CheckersComputerConcurrentGameplayMemory)$' -test.v -test.timeout=15m[0m
+2026-12-07T20:07:00.3822840Z [36;1mdocker inspect salad-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'[0m
+2026-12-07T20:07:00.3840906Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:07:00.3841195Z ##[endgroup]
+2026-12-07T20:07:00.3999132Z Unable to find image 'ubuntu:24.04' locally
+2026-12-07T20:07:01.0995583Z 24.04: Pulling from library/ubuntu
+2026-12-07T20:07:01.3135761Z 245c91b0e5fd: Pulling fs layer
+2026-12-07T20:07:01.6020797Z 245c91b0e5fd: Download complete
+2026-12-07T20:07:01.8020860Z 76ff2a55b4b8: Download complete
+2026-12-07T20:07:02.0275412Z 245c91b0e5fd: Pull complete
+2026-12-07T20:07:02.0276522Z Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+2026-12-07T20:07:02.0277081Z Status: Downloaded newer image for ubuntu:24.04
+2026-12-07T20:07:03.4078692Z === RUN   TestCheckersComputerConcurrentGameplayMemory
+2026-12-07T20:07:05.0623158Z     classic_checkers_computer_qualification_test.go:104: complete easy/medium: 43 actions, no-legal-moves, scores=[1 0]
+2026-12-07T20:07:06.0608027Z     classic_checkers_computer_qualification_test.go:104: complete hard/easy: 82 actions, no-legal-moves, scores=[1 0]
+2026-12-07T20:07:06.0617422Z     classic_checkers_computer_qualification_test.go:104: complete medium/hard: 100 actions, no-legal-moves, scores=[1 0]
+2026-12-07T20:07:06.0672416Z     classic_checkers_computer_qualification_test.go:108: concurrent match batch 0 heap=17728448 baseline=17707080 sys=65099016
+2026-12-07T20:07:07.3724001Z     classic_checkers_computer_qualification_test.go:104: complete easy/medium: 51 actions, no-legal-moves, scores=[1 0]
+2026-12-07T20:07:07.7735242Z     classic_checkers_computer_qualification_test.go:104: complete medium/hard: 85 actions, no-legal-moves, scores=[0 1]
+2026-12-07T20:07:07.8939278Z     classic_checkers_computer_qualification_test.go:104: complete hard/easy: 80 actions, no-legal-moves, scores=[1 0]
+2026-12-07T20:07:07.9566073Z     classic_checkers_computer_qualification_test.go:108: concurrent match batch 1 heap=17734288 baseline=17707080 sys=65361160
+2026-12-07T20:07:07.9566664Z --- PASS: TestCheckersComputerConcurrentGameplayMemory (4.55s)
+2026-12-07T20:07:07.9567077Z === RUN   TestCheckersResourceMemoryQualification
+2026-12-07T20:07:08.4821925Z     classic_checkers_resources_test.go:57: round 0 retained heap 17736128 baseline 17733472 runtime Sys 65361160
+2026-12-07T20:07:08.8779876Z     classic_checkers_resources_test.go:57: round 1 retained heap 17737904 baseline 17733472 runtime Sys 65361160
+2026-12-07T20:07:09.3708980Z     classic_checkers_resources_test.go:57: round 2 retained heap 17738064 baseline 17733472 runtime Sys 65361160
+2026-12-07T20:07:09.9557789Z     classic_checkers_resources_test.go:57: round 3 retained heap 17736736 baseline 17733472 runtime Sys 65361160
+2026-12-07T20:07:09.9558649Z --- PASS: TestCheckersResourceMemoryQualification (2.00s)
+2026-12-07T20:07:13.0749773Z === RUN   TestWordSaladMemoryQualification
+2026-12-07T20:07:13.0750816Z     classic_word_salad_memory_test.go:14: retained heap: 23659264 bytes; runtime Sys: 65361160
+2026-12-07T20:07:16.6863010Z     classic_word_salad_memory_test.go:15: round 0 heap 23680680 sys 65950984
+2026-12-07T20:07:19.2648638Z     classic_word_salad_memory_test.go:15: round 1 heap 23680568 sys 65950984
+2026-12-07T20:07:22.6850660Z     classic_word_salad_memory_test.go:15: round 2 heap 23680584 sys 65950984
+2026-12-07T20:07:22.6851158Z --- PASS: TestWordSaladMemoryQualification (12.73s)
+2026-12-07T20:07:22.6851607Z PASS
+2026-12-07T20:07:22.7484675Z false 0
+2026-12-07T20:07:22.7515296Z ##[group]Run set -o pipefail
+2026-12-07T20:07:22.7515658Z [36;1mset -o pipefail[0m
+2026-12-07T20:07:22.7517653Z [36;1mdocker run --name ck74-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='***127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestCK74MixedPersistentMemory$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; exit "$result"' | tee ck74-memory.log[0m
+2026-12-07T20:07:22.7519127Z [36;1mdocker inspect ck74-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'[0m
+2026-12-07T20:07:22.7536902Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:07:22.7537336Z ##[endgroup]
+2026-12-07T20:07:22.8440390Z === RUN   TestCK74MixedPersistentMemory
+2026-12-07T20:07:23.6591280Z === RUN   TestCK74CrashWorker
+2026-12-07T20:07:23.7212147Z     ck74_memory_integration_test.go:109: CK74 baseline heap=17855328 sys=38622472 goroutines=3
+2026-12-07T20:07:23.7214604Z === RUN   TestCK74MixedPersistentMemory/chess-batch-0
+2026-12-07T20:07:23.7215453Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-0
+2026-12-07T20:07:23.7215932Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-0
+2026-12-07T20:07:23.7219204Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-0
+2026-12-07T20:07:24.8733598Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:24.8734519Z     ck74_memory_integration_test.go:175: CK74 batch=0 heap=17930408 sys=48190728 goroutines=3
+2026-12-07T20:07:24.8735855Z === RUN   TestCK74MixedPersistentMemory/chess-batch-1
+2026-12-07T20:07:24.8736565Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-1
+2026-12-07T20:07:24.8738528Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-1
+2026-12-07T20:07:24.8739933Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-1
+2026-12-07T20:07:26.1451493Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:26.1452567Z     ck74_memory_integration_test.go:175: CK74 batch=1 heap=17940784 sys=48715016 goroutines=3
+2026-12-07T20:07:26.1453242Z === RUN   TestCK74MixedPersistentMemory/chess-batch-2
+2026-12-07T20:07:26.1453741Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-2
+2026-12-07T20:07:26.1454200Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-2
+2026-12-07T20:07:26.1454732Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-2
+2026-12-07T20:07:27.4749421Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:27.4750418Z     ck74_memory_integration_test.go:175: CK74 batch=2 heap=17950608 sys=52909320 goroutines=3
+2026-12-07T20:07:27.4752889Z === RUN   TestCK74MixedPersistentMemory/chess-batch-3
+2026-12-07T20:07:27.4755288Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-3
+2026-12-07T20:07:27.4756135Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-3
+2026-12-07T20:07:27.4757035Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-3
+2026-12-07T20:07:28.9363081Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:28.9363958Z     ck74_memory_integration_test.go:175: CK74 batch=3 heap=17952912 sys=53302536 goroutines=3
+2026-12-07T20:07:28.9368752Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-4
+2026-12-07T20:07:28.9369276Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-4
+2026-12-07T20:07:28.9369720Z === RUN   TestCK74MixedPersistentMemory/chess-batch-4
+2026-12-07T20:07:28.9370224Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-4
+2026-12-07T20:07:30.2631205Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:30.2631898Z     ck74_memory_integration_test.go:175: CK74 batch=4 heap=17953328 sys=53302536 goroutines=3
+2026-12-07T20:07:30.2638428Z === RUN   TestCK74MixedPersistentMemory/chess-batch-5
+2026-12-07T20:07:30.2638875Z === RUN   TestCK74MixedPersistentMemory/scrabble-batch-5
+2026-12-07T20:07:30.2639218Z === RUN   TestCK74MixedPersistentMemory/checkers-batch-5
+2026-12-07T20:07:30.2640203Z === RUN   TestCK74MixedPersistentMemory/cribbage-batch-5
+2026-12-07T20:07:31.7373349Z === NAME  TestCK74MixedPersistentMemory
+2026-12-07T20:07:31.7374136Z     ck74_memory_integration_test.go:175: CK74 batch=5 heap=17975176 sys=53564680 goroutines=3
+2026-12-07T20:07:31.9337862Z     ck74_memory_integration_test.go:189: CK74 game=chess actions=36 computer=18 matches=1 journalMoves=36
+2026-12-07T20:07:32.0476571Z     ck74_memory_integration_test.go:189: CK74 game=cribbage actions=36 computer=18 matches=1 journalMoves=36
+2026-12-07T20:07:32.1717806Z     ck74_memory_integration_test.go:189: CK74 game=scrabble actions=36 computer=18 matches=1 journalMoves=36
+2026-12-07T20:07:32.2623964Z     ck74_memory_integration_test.go:189: CK74 game=checkers actions=36 computer=19 matches=1 journalMoves=37
+2026-12-07T20:07:32.2624680Z     ck74_memory_integration_test.go:191: CK74 peak sampled heap=42165672 peak goroutines=29
+2026-12-07T20:07:32.2718448Z --- PASS: TestCK74MixedPersistentMemory (9.43s)
+2026-12-07T20:07:32.2719264Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-0 (1.02s)
+2026-12-07T20:07:32.2720312Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-0 (1.03s)
+2026-12-07T20:07:32.2721530Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-0 (1.11s)
+2026-12-07T20:07:32.2722173Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-0 (1.15s)
+2026-12-07T20:07:32.2722829Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-1 (1.09s)
+2026-12-07T20:07:32.2723478Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-1 (1.16s)
+2026-12-07T20:07:32.2724278Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-1 (1.26s)
+2026-12-07T20:07:32.2724912Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-1 (1.27s)
+2026-12-07T20:07:32.2725532Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-2 (1.01s)
+2026-12-07T20:07:32.2726122Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-2 (1.21s)
+2026-12-07T20:07:32.2726765Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-2 (1.29s)
+2026-12-07T20:07:32.2727562Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-2 (1.32s)
+2026-12-07T20:07:32.2728210Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-3 (1.27s)
+2026-12-07T20:07:32.2728896Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-3 (1.28s)
+2026-12-07T20:07:32.2729521Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-3 (1.37s)
+2026-12-07T20:07:32.2730121Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-3 (1.40s)
+2026-12-07T20:07:32.2730871Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-4 (1.20s)
+2026-12-07T20:07:32.2731475Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-4 (1.21s)
+2026-12-07T20:07:32.2732101Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-4 (1.30s)
+2026-12-07T20:07:32.2732730Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-4 (1.32s)
+2026-12-07T20:07:32.2733364Z     --- PASS: TestCK74MixedPersistentMemory/checkers-batch-5 (1.27s)
+2026-12-07T20:07:32.2733878Z     --- PASS: TestCK74MixedPersistentMemory/chess-batch-5 (1.29s)
+2026-12-07T20:07:32.2734367Z     --- PASS: TestCK74MixedPersistentMemory/cribbage-batch-5 (1.40s)
+2026-12-07T20:07:32.2734938Z     --- PASS: TestCK74MixedPersistentMemory/scrabble-batch-5 (1.41s)
+2026-12-07T20:07:32.2735350Z PASS
+2026-12-07T20:07:32.2749455Z cgroup peak bytes:
+2026-12-07T20:07:32.2754641Z 52736000
+2026-12-07T20:07:32.3076981Z false 0
+2026-12-07T20:07:32.3122609Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T20:07:32.3122899Z with:
+2026-12-07T20:07:32.3123120Z   name: ck74-memory-evidence
+2026-12-07T20:07:32.3123436Z   path: ck74-memory.log
+2026-12-07T20:07:32.3123678Z   if-no-files-found: warn
+2026-12-07T20:07:32.3124048Z   compression-level: 6
+2026-12-07T20:07:32.3124287Z   overwrite: false
+2026-12-07T20:07:32.3124563Z   include-hidden-files: false
+2026-12-07T20:07:32.3124820Z ##[endgroup]
+2026-12-07T20:07:32.4331598Z (node:3547) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T20:07:32.4332256Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T20:07:32.4363184Z With the provided path, there will be 1 file uploaded
+2026-12-07T20:07:32.4367866Z Artifact name is valid!
+2026-12-07T20:07:32.4377323Z Root directory input is valid!
+2026-12-07T20:07:32.8052873Z Beginning upload of artifact content to blob storage
+2026-12-07T20:07:32.9755094Z (node:3547) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T20:07:33.3304105Z Uploaded bytes 787
+2026-12-07T20:07:33.4205007Z Finished uploading artifact content to blob storage!
+2026-12-07T20:07:33.4205642Z SHA256 digest of uploaded artifact zip is 4aa843435391f6efe4e7064cfe3df73b32956c80c87fc5edc1813b9c4330fb72
+2026-12-07T20:07:33.4206264Z Finalizing artifact upload
+2026-12-07T20:07:33.8241428Z Artifact ck74-memory-evidence.zip successfully finalized. Artifact ID 16099104817
+2026-12-07T20:07:33.8242283Z Artifact ck74-memory-evidence has been successfully uploaded! Final size is 787 bytes. Artifact ID is 16099104817
+2026-12-07T20:07:33.8246472Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47905691622/artifacts/16099104817
+2026-12-07T20:07:33.8342669Z ##[group]Run set -o pipefail
+2026-12-07T20:07:33.8343016Z [36;1mset -o pipefail[0m
+2026-12-07T20:07:33.8344880Z [36;1mdocker run --name bg90-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='***127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestBG90(ResourceAndPersistence|AbandonedRoomCapacity)$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee bg90-memory.log[0m
+2026-12-07T20:07:33.8346552Z [36;1mdocker inspect bg90-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'[0m
+2026-12-07T20:07:33.8347089Z [36;1mgrep -F -- '--- PASS: TestBG90ResourceAndPersistence (' bg90-memory.log[0m
+2026-12-07T20:07:33.8347859Z [36;1mgrep -F -- '--- PASS: TestBG90AbandonedRoomCapacity (' bg90-memory.log[0m
+2026-12-07T20:07:33.8348305Z [36;1m# Full-speed stress is intentionally unpaced. Derive the sustainable[0m
+2026-12-07T20:07:33.8348741Z [36;1m# action rate at 70% of the actual half-core allocation, including[0m
+2026-12-07T20:07:33.8349152Z [36;1m# cold recovery, history, duplicate commands and cleanup overhead.[0m
+2026-12-07T20:07:33.8349540Z [36;1mpython3 - <<'PY' | tee bg90-cpu-headroom.log[0m
+2026-12-07T20:07:33.8349868Z [36;1mimport re[0m
+2026-12-07T20:07:33.8350110Z [36;1mfrom pathlib import Path[0m
+2026-12-07T20:07:33.8350500Z [36;1mlog = Path("bg90-memory.log").read_text()[0m
+2026-12-07T20:07:33.8350855Z [36;1mcpu = int(re.findall(r"^usage_usec (\d+)$", log, re.M)[-1]) / 1e6[0m
+2026-12-07T20:07:33.8351286Z [36;1mactions = int(re.search(r"BG90 concurrentMatches=4 actions=(\d+)", log)[1])[0m
+2026-12-07T20:07:33.8351702Z [36;1massert actions == 192 and cpu > 0[0m
+2026-12-07T20:07:33.8352024Z [36;1mcapacity = 0.5[0m
+2026-12-07T20:07:33.8352302Z [36;1mtarget = 0.70[0m
+2026-12-07T20:07:33.8352623Z [36;1m# Four concurrent matches, one authoritative action per match[0m
+2026-12-07T20:07:33.8353048Z [36;1m# per second, consistent with the production bot sweep cadence.[0m
+2026-12-07T20:07:33.8353375Z [36;1mrequired = 4.0[0m
+2026-12-07T20:07:33.8353645Z [36;1msustainable = capacity * target * actions / cpu[0m
+2026-12-07T20:07:33.8354136Z [36;1mprojected = required * cpu / actions / capacity[0m
+2026-12-07T20:07:33.8354582Z [36;1mprint(f"CPU seconds={cpu:.6f}; actions={actions}; sustainable actions/s at 70%={sustainable:.3f}")[0m
+2026-12-07T20:07:33.8355142Z [36;1mprint(f"Declared demand={required:.1f} actions/s; projected utilization={projected:.2%}")[0m
+2026-12-07T20:07:33.8355632Z [36;1massert sustainable >= required, "insufficient CPU headroom at declared demand"[0m
+2026-12-07T20:07:33.8356030Z [36;1mPY[0m
+2026-12-07T20:07:33.8372517Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:07:33.8372825Z ##[endgroup]
+2026-12-07T20:07:33.9248915Z === RUN   TestBG90AbandonedRoomCapacity
+2026-12-07T20:07:34.1061450Z     bg90_resource_integration_test.go:40: BG90 abandoned room cancelled, capacity reclaimed, active and expired journals preserved
+2026-12-07T20:07:34.1062305Z --- PASS: TestBG90AbandonedRoomCapacity (0.18s)
+2026-12-07T20:07:34.1062865Z === RUN   TestBG90ResourceAndPersistence
+2026-12-07T20:07:34.3956390Z === RUN   TestBG90ResourceAndPersistence/easy-batch
+2026-12-07T20:07:34.3960652Z === RUN   TestBG90ResourceAndPersistence/medium-batch
+2026-12-07T20:07:34.3961332Z === RUN   TestBG90ResourceAndPersistence/hard-batch
+2026-12-07T20:07:34.3961850Z === RUN   TestBG90ResourceAndPersistence/human-batch
+2026-12-07T20:07:35.0373037Z === NAME  TestBG90ResourceAndPersistence/hard-batch
+2026-12-07T20:07:35.0374498Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=5 entries=5 elapsed=13.210852ms
+2026-12-07T20:07:35.0386651Z === NAME  TestBG90ResourceAndPersistence/easy-batch
+2026-12-07T20:07:35.0387759Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=5 entries=5 elapsed=12.260846ms
+2026-12-07T20:07:35.0473684Z === NAME  TestBG90ResourceAndPersistence/medium-batch
+2026-12-07T20:07:35.0474479Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=5 entries=5 elapsed=18.378298ms
+2026-12-07T20:07:35.1530194Z === NAME  TestBG90ResourceAndPersistence/human-batch
+2026-12-07T20:07:35.1531167Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=5 entries=5 elapsed=7.97771ms
+2026-12-07T20:07:35.1534131Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:35.1535166Z     bg90_resource_integration_test.go:111: BG90 batch=0 retainedHeap=391032 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:35.1544532Z === RUN   TestBG90ResourceAndPersistence/human-batch#01
+2026-12-07T20:07:35.1545080Z === RUN   TestBG90ResourceAndPersistence/medium-batch#01
+2026-12-07T20:07:35.1545717Z === RUN   TestBG90ResourceAndPersistence/hard-batch#01
+2026-12-07T20:07:35.1546179Z === RUN   TestBG90ResourceAndPersistence/easy-batch#01
+2026-12-07T20:07:35.8391488Z === NAME  TestBG90ResourceAndPersistence/medium-batch#01
+2026-12-07T20:07:35.8392562Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=9 entries=9 elapsed=95.476644ms
+2026-12-07T20:07:35.8393459Z === NAME  TestBG90ResourceAndPersistence/easy-batch#01
+2026-12-07T20:07:35.8394296Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=9 entries=9 elapsed=96.18193ms
+2026-12-07T20:07:36.1397575Z === NAME  TestBG90ResourceAndPersistence/hard-batch#01
+2026-12-07T20:07:36.1398236Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=9 entries=9 elapsed=93.180852ms
+2026-12-07T20:07:36.1469287Z === NAME  TestBG90ResourceAndPersistence/human-batch#01
+2026-12-07T20:07:36.1470188Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=9 entries=9 elapsed=18.765065ms
+2026-12-07T20:07:36.1472989Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:36.1474390Z     bg90_resource_integration_test.go:111: BG90 batch=1 retainedHeap=398040 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:36.1479753Z === RUN   TestBG90ResourceAndPersistence/human-batch#02
+2026-12-07T20:07:36.1482322Z === RUN   TestBG90ResourceAndPersistence/medium-batch#02
+2026-12-07T20:07:36.1484090Z === RUN   TestBG90ResourceAndPersistence/hard-batch#02
+2026-12-07T20:07:36.1484902Z === RUN   TestBG90ResourceAndPersistence/easy-batch#02
+2026-12-07T20:07:37.0459952Z === NAME  TestBG90ResourceAndPersistence/hard-batch#02
+2026-12-07T20:07:37.0460978Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=13 entries=13 elapsed=101.632412ms
+2026-12-07T20:07:37.2283478Z === NAME  TestBG90ResourceAndPersistence/medium-batch#02
+2026-12-07T20:07:37.2284549Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=13 entries=13 elapsed=178.955601ms
+2026-12-07T20:07:37.3306919Z === NAME  TestBG90ResourceAndPersistence/easy-batch#02
+2026-12-07T20:07:37.3307838Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=13 entries=13 elapsed=105.142514ms
+2026-12-07T20:07:37.3494657Z === NAME  TestBG90ResourceAndPersistence/human-batch#02
+2026-12-07T20:07:37.3495319Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=13 entries=13 elapsed=19.941172ms
+2026-12-07T20:07:37.3497321Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:37.3498472Z     bg90_resource_integration_test.go:111: BG90 batch=2 retainedHeap=396376 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:37.3506330Z === RUN   TestBG90ResourceAndPersistence/medium-batch#03
+2026-12-07T20:07:37.3507875Z === RUN   TestBG90ResourceAndPersistence/easy-batch#03
+2026-12-07T20:07:37.3509643Z === RUN   TestBG90ResourceAndPersistence/human-batch#03
+2026-12-07T20:07:37.3510206Z === RUN   TestBG90ResourceAndPersistence/hard-batch#03
+2026-12-07T20:07:38.2422639Z === NAME  TestBG90ResourceAndPersistence/easy-batch#03
+2026-12-07T20:07:38.2423724Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=17 entries=17 elapsed=189.496232ms
+2026-12-07T20:07:38.4390313Z === NAME  TestBG90ResourceAndPersistence/medium-batch#03
+2026-12-07T20:07:38.4391321Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=17 entries=17 elapsed=105.506986ms
+2026-12-07T20:07:38.6293212Z === NAME  TestBG90ResourceAndPersistence/hard-batch#03
+2026-12-07T20:07:38.6294403Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=17 entries=17 elapsed=179.570269ms
+2026-12-07T20:07:38.6614955Z === NAME  TestBG90ResourceAndPersistence/human-batch#03
+2026-12-07T20:07:38.6618587Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=17 entries=17 elapsed=24.944796ms
+2026-12-07T20:07:38.6619264Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:38.6620297Z     bg90_resource_integration_test.go:111: BG90 batch=3 retainedHeap=398600 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:38.6628446Z === RUN   TestBG90ResourceAndPersistence/human-batch#04
+2026-12-07T20:07:38.6629102Z === RUN   TestBG90ResourceAndPersistence/easy-batch#04
+2026-12-07T20:07:38.6629571Z === RUN   TestBG90ResourceAndPersistence/hard-batch#04
+2026-12-07T20:07:38.6630031Z === RUN   TestBG90ResourceAndPersistence/medium-batch#04
+2026-12-07T20:07:39.4283054Z === NAME  TestBG90ResourceAndPersistence/hard-batch#04
+2026-12-07T20:07:39.4284307Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=21 entries=21 elapsed=193.992895ms
+2026-12-07T20:07:39.9264283Z === NAME  TestBG90ResourceAndPersistence/medium-batch#04
+2026-12-07T20:07:39.9265242Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=21 entries=21 elapsed=200.313937ms
+2026-12-07T20:07:39.9334352Z === NAME  TestBG90ResourceAndPersistence/easy-batch#04
+2026-12-07T20:07:39.9335294Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=21 entries=21 elapsed=207.714774ms
+2026-12-07T20:07:40.0436067Z === NAME  TestBG90ResourceAndPersistence/human-batch#04
+2026-12-07T20:07:40.0436997Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=21 entries=21 elapsed=83.917904ms
+2026-12-07T20:07:40.0441106Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:40.0442518Z     bg90_resource_integration_test.go:111: BG90 batch=4 retainedHeap=400024 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:40.0449101Z === RUN   TestBG90ResourceAndPersistence/human-batch#05
+2026-12-07T20:07:40.0449935Z === RUN   TestBG90ResourceAndPersistence/medium-batch#05
+2026-12-07T20:07:40.0450903Z === RUN   TestBG90ResourceAndPersistence/hard-batch#05
+2026-12-07T20:07:40.0452109Z === RUN   TestBG90ResourceAndPersistence/easy-batch#05
+2026-12-07T20:07:40.9328498Z === NAME  TestBG90ResourceAndPersistence/medium-batch#05
+2026-12-07T20:07:40.9330089Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=25 entries=25 elapsed=190.629293ms
+2026-12-07T20:07:41.4239975Z === NAME  TestBG90ResourceAndPersistence/hard-batch#05
+2026-12-07T20:07:41.4240850Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=25 entries=25 elapsed=289.437917ms
+2026-12-07T20:07:41.4363589Z === NAME  TestBG90ResourceAndPersistence/easy-batch#05
+2026-12-07T20:07:41.4364631Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=25 entries=25 elapsed=301.064157ms
+2026-12-07T20:07:41.5533727Z === NAME  TestBG90ResourceAndPersistence/human-batch#05
+2026-12-07T20:07:41.5534586Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=25 entries=25 elapsed=94.966296ms
+2026-12-07T20:07:41.5540199Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:41.5541470Z     bg90_resource_integration_test.go:111: BG90 batch=5 retainedHeap=395192 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:41.5549339Z === RUN   TestBG90ResourceAndPersistence/human-batch#06
+2026-12-07T20:07:41.5549799Z === RUN   TestBG90ResourceAndPersistence/medium-batch#06
+2026-12-07T20:07:41.5551601Z === RUN   TestBG90ResourceAndPersistence/hard-batch#06
+2026-12-07T20:07:41.5552101Z === RUN   TestBG90ResourceAndPersistence/easy-batch#06
+2026-12-07T20:07:42.6299645Z === NAME  TestBG90ResourceAndPersistence/hard-batch#06
+2026-12-07T20:07:42.6301465Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=29 entries=29 elapsed=292.938414ms
+2026-12-07T20:07:42.6432031Z === NAME  TestBG90ResourceAndPersistence/easy-batch#06
+2026-12-07T20:07:42.6433141Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=29 entries=29 elapsed=301.538454ms
+2026-12-07T20:07:42.9489127Z === NAME  TestBG90ResourceAndPersistence/medium-batch#06
+2026-12-07T20:07:42.9489871Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=29 entries=29 elapsed=123.036736ms
+2026-12-07T20:07:43.0707496Z === NAME  TestBG90ResourceAndPersistence/human-batch#06
+2026-12-07T20:07:43.0708292Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=29 entries=29 elapsed=41.318475ms
+2026-12-07T20:07:43.0710651Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:43.0711787Z     bg90_resource_integration_test.go:111: BG90 batch=6 retainedHeap=401592 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:43.0721226Z === RUN   TestBG90ResourceAndPersistence/human-batch#07
+2026-12-07T20:07:43.0722290Z === RUN   TestBG90ResourceAndPersistence/medium-batch#07
+2026-12-07T20:07:43.0723099Z === RUN   TestBG90ResourceAndPersistence/easy-batch#07
+2026-12-07T20:07:43.0723763Z === RUN   TestBG90ResourceAndPersistence/hard-batch#07
+2026-12-07T20:07:44.0507100Z === NAME  TestBG90ResourceAndPersistence/medium-batch#07
+2026-12-07T20:07:44.0507994Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=33 entries=33 elapsed=226.437145ms
+2026-12-07T20:07:44.3384991Z === NAME  TestBG90ResourceAndPersistence/easy-batch#07
+2026-12-07T20:07:44.3386050Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=33 entries=33 elapsed=294.144192ms
+2026-12-07T20:07:44.7461022Z === NAME  TestBG90ResourceAndPersistence/human-batch#07
+2026-12-07T20:07:44.7462011Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=33 entries=33 elapsed=206.319674ms
+2026-12-07T20:07:44.8269385Z === NAME  TestBG90ResourceAndPersistence/hard-batch#07
+2026-12-07T20:07:44.8270206Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=33 entries=33 elapsed=285.409581ms
+2026-12-07T20:07:44.8271605Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:44.8272799Z     bg90_resource_integration_test.go:111: BG90 batch=7 retainedHeap=394984 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:44.8281662Z === RUN   TestBG90ResourceAndPersistence/human-batch#08
+2026-12-07T20:07:44.8285462Z === RUN   TestBG90ResourceAndPersistence/medium-batch#08
+2026-12-07T20:07:44.8287323Z === RUN   TestBG90ResourceAndPersistence/hard-batch#08
+2026-12-07T20:07:44.8288200Z === RUN   TestBG90ResourceAndPersistence/easy-batch#08
+2026-12-07T20:07:46.1456178Z === NAME  TestBG90ResourceAndPersistence/hard-batch#08
+2026-12-07T20:07:46.1456927Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=37 entries=37 elapsed=410.078616ms
+2026-12-07T20:07:46.6254374Z === NAME  TestBG90ResourceAndPersistence/medium-batch#08
+2026-12-07T20:07:46.6255377Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=37 entries=37 elapsed=296.739123ms
+2026-12-07T20:07:46.6279474Z === NAME  TestBG90ResourceAndPersistence/easy-batch#08
+2026-12-07T20:07:46.6280411Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=37 entries=37 elapsed=381.531996ms
+2026-12-07T20:07:46.8288966Z === NAME  TestBG90ResourceAndPersistence/human-batch#08
+2026-12-07T20:07:46.8289778Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=37 entries=37 elapsed=102.980505ms
+2026-12-07T20:07:46.8293927Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:46.8295230Z     bg90_resource_integration_test.go:111: BG90 batch=8 retainedHeap=398424 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:46.8303037Z === RUN   TestBG90ResourceAndPersistence/human-batch#09
+2026-12-07T20:07:46.8303822Z === RUN   TestBG90ResourceAndPersistence/medium-batch#09
+2026-12-07T20:07:46.8304312Z === RUN   TestBG90ResourceAndPersistence/easy-batch#09
+2026-12-07T20:07:46.8304707Z === RUN   TestBG90ResourceAndPersistence/hard-batch#09
+2026-12-07T20:07:47.9462300Z === NAME  TestBG90ResourceAndPersistence/easy-batch#09
+2026-12-07T20:07:48.3368314Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=41 entries=41 elapsed=394.1586ms
+2026-12-07T20:07:48.3369167Z === NAME  TestBG90ResourceAndPersistence/medium-batch#09
+2026-12-07T20:07:48.3370389Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=41 entries=41 elapsed=386.733918ms
+2026-12-07T20:07:48.8244667Z === NAME  TestBG90ResourceAndPersistence/hard-batch#09
+2026-12-07T20:07:48.8245572Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=41 entries=41 elapsed=472.757169ms
+2026-12-07T20:07:48.8618141Z === NAME  TestBG90ResourceAndPersistence/human-batch#09
+2026-12-07T20:07:48.8618874Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=41 entries=41 elapsed=221.412091ms
+2026-12-07T20:07:48.8622882Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:48.8624065Z     bg90_resource_integration_test.go:111: BG90 batch=9 retainedHeap=399400 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:48.8630863Z === RUN   TestBG90ResourceAndPersistence/human-batch#10
+2026-12-07T20:07:48.8631446Z === RUN   TestBG90ResourceAndPersistence/medium-batch#10
+2026-12-07T20:07:48.8632018Z === RUN   TestBG90ResourceAndPersistence/hard-batch#10
+2026-12-07T20:07:48.8632486Z === RUN   TestBG90ResourceAndPersistence/easy-batch#10
+2026-12-07T20:07:50.1266749Z === NAME  TestBG90ResourceAndPersistence/medium-batch#10
+2026-12-07T20:07:50.1268048Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=45 entries=45 elapsed=479.334938ms
+2026-12-07T20:07:50.3442368Z === NAME  TestBG90ResourceAndPersistence/hard-batch#10
+2026-12-07T20:07:50.3443248Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=45 entries=45 elapsed=498.836323ms
+2026-12-07T20:07:50.9321711Z === NAME  TestBG90ResourceAndPersistence/easy-batch#10
+2026-12-07T20:07:50.9322904Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=45 entries=45 elapsed=396.464847ms
+2026-12-07T20:07:51.0250966Z === NAME  TestBG90ResourceAndPersistence/human-batch#10
+2026-12-07T20:07:51.0252344Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=45 entries=45 elapsed=283.962938ms
+2026-12-07T20:07:51.0258348Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:51.0259508Z     bg90_resource_integration_test.go:111: BG90 batch=10 retainedHeap=397240 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:51.0266934Z === RUN   TestBG90ResourceAndPersistence/human-batch#11
+2026-12-07T20:07:51.0269057Z === RUN   TestBG90ResourceAndPersistence/hard-batch#11
+2026-12-07T20:07:51.0269757Z === RUN   TestBG90ResourceAndPersistence/medium-batch#11
+2026-12-07T20:07:51.0270650Z === RUN   TestBG90ResourceAndPersistence/easy-batch#11
+2026-12-07T20:07:52.5418345Z     bg90_resource_integration_test.go:102: BG90 history level=easy sequence=49 entries=49 elapsed=591.723896ms
+2026-12-07T20:07:53.1359745Z === NAME  TestBG90ResourceAndPersistence/medium-batch#11
+2026-12-07T20:07:53.1360939Z     bg90_resource_integration_test.go:102: BG90 history level=medium sequence=49 entries=49 elapsed=405.036397ms
+2026-12-07T20:07:53.1422091Z === NAME  TestBG90ResourceAndPersistence/hard-batch#11
+2026-12-07T20:07:53.1423143Z     bg90_resource_integration_test.go:102: BG90 history level=hard sequence=49 entries=49 elapsed=509.028752ms
+2026-12-07T20:07:53.4637770Z === NAME  TestBG90ResourceAndPersistence/human-batch#11
+2026-12-07T20:07:53.4638417Z     bg90_resource_integration_test.go:102: BG90 history level=human sequence=49 entries=49 elapsed=132.166288ms
+2026-12-07T20:07:53.4641060Z === NAME  TestBG90ResourceAndPersistence
+2026-12-07T20:07:53.4642169Z     bg90_resource_integration_test.go:111: BG90 batch=11 retainedHeap=404136 goroutines=4 pool={MaxOpenConnections:12 OpenConnections:4 InUse:0 Idle:4 WaitCount:1 WaitDuration:100.237242ms MaxIdleClosed:8 MaxIdleTimeClosed:0 MaxLifetimeClosed:0}
+2026-12-07T20:07:53.6343910Z     bg90_resource_integration_test.go:127: BG90 level=human actions=48 bots=0 botWall=0s journalBytes=12816
+2026-12-07T20:07:53.7563998Z     bg90_resource_integration_test.go:127: BG90 level=easy actions=48 bots=26 botWall=1.168006643s journalBytes=12744
+2026-12-07T20:07:53.8645486Z     bg90_resource_integration_test.go:127: BG90 level=medium actions=48 bots=24 botWall=648.278461ms journalBytes=12672
+2026-12-07T20:07:54.0413619Z     bg90_resource_integration_test.go:127: BG90 level=hard actions=48 bots=23 botWall=700.129585ms journalBytes=12816
+2026-12-07T20:07:54.7355442Z     bg90_resource_integration_test.go:132: BG90 statistics latency=678.840891ms matches=4
+2026-12-07T20:07:54.7356557Z     bg90_resource_integration_test.go:133: BG90 concurrentMatches=4 actions=192 elapsed=20.338887255s peakHeap=11327200 peakDB=4
+2026-12-07T20:07:54.7357653Z --- PASS: TestBG90ResourceAndPersistence (20.63s)
+2026-12-07T20:07:54.7358258Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch (0.64s)
+2026-12-07T20:07:54.7358939Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch (0.64s)
+2026-12-07T20:07:54.7359631Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch (0.65s)
+2026-12-07T20:07:54.7360526Z     --- PASS: TestBG90ResourceAndPersistence/human-batch (0.76s)
+2026-12-07T20:07:54.7368406Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#01 (0.68s)
+2026-12-07T20:07:54.7369302Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#01 (0.68s)
+2026-12-07T20:07:54.7369917Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#01 (0.99s)
+2026-12-07T20:07:54.7370559Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#01 (0.99s)
+2026-12-07T20:07:54.7371273Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#02 (0.90s)
+2026-12-07T20:07:54.7371902Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#02 (1.08s)
+2026-12-07T20:07:54.7372555Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#02 (1.18s)
+2026-12-07T20:07:54.7373086Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#02 (1.20s)
+2026-12-07T20:07:54.7373992Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#03 (0.89s)
+2026-12-07T20:07:54.7374581Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#03 (1.09s)
+2026-12-07T20:07:54.7375175Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#03 (1.28s)
+2026-12-07T20:07:54.7375800Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#03 (1.31s)
+2026-12-07T20:07:54.7376374Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#04 (0.77s)
+2026-12-07T20:07:54.7377056Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#04 (1.26s)
+2026-12-07T20:07:54.7377870Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#04 (1.27s)
+2026-12-07T20:07:54.7378432Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#04 (1.38s)
+2026-12-07T20:07:54.7379008Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#05 (0.89s)
+2026-12-07T20:07:54.7379564Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#05 (1.38s)
+2026-12-07T20:07:54.7380148Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#05 (1.39s)
+2026-12-07T20:07:54.7380715Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#05 (1.51s)
+2026-12-07T20:07:54.7381297Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#06 (1.07s)
+2026-12-07T20:07:54.7381862Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#06 (1.09s)
+2026-12-07T20:07:54.7382592Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#06 (1.39s)
+2026-12-07T20:07:54.7383171Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#06 (1.52s)
+2026-12-07T20:07:54.7383717Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#07 (0.98s)
+2026-12-07T20:07:54.7384295Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#07 (1.27s)
+2026-12-07T20:07:54.7384825Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#07 (1.67s)
+2026-12-07T20:07:54.7385340Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#07 (1.75s)
+2026-12-07T20:07:54.7385810Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#08 (1.32s)
+2026-12-07T20:07:54.7386305Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#08 (1.80s)
+2026-12-07T20:07:54.7386858Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#08 (1.80s)
+2026-12-07T20:07:54.7387686Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#08 (2.00s)
+2026-12-07T20:07:54.7388324Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#09 (1.12s)
+2026-12-07T20:07:54.7388885Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#09 (1.51s)
+2026-12-07T20:07:54.7389427Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#09 (1.99s)
+2026-12-07T20:07:54.7389957Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#09 (2.03s)
+2026-12-07T20:07:54.7390537Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#10 (1.26s)
+2026-12-07T20:07:54.7391059Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#10 (1.48s)
+2026-12-07T20:07:54.7391629Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#10 (2.07s)
+2026-12-07T20:07:54.7392164Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#10 (2.16s)
+2026-12-07T20:07:54.7392717Z     --- PASS: TestBG90ResourceAndPersistence/easy-batch#11 (1.51s)
+2026-12-07T20:07:54.7393302Z     --- PASS: TestBG90ResourceAndPersistence/medium-batch#11 (2.11s)
+2026-12-07T20:07:54.7393864Z     --- PASS: TestBG90ResourceAndPersistence/hard-batch#11 (2.12s)
+2026-12-07T20:07:54.7394441Z     --- PASS: TestBG90ResourceAndPersistence/human-batch#11 (2.44s)
+2026-12-07T20:07:54.7394897Z PASS
+2026-12-07T20:07:54.7395161Z cgroup peak bytes:
+2026-12-07T20:07:54.7395455Z 25174016
+2026-12-07T20:07:54.7395758Z cgroup CPU accounting:
+2026-12-07T20:07:54.7396093Z usage_usec 10259094
+2026-12-07T20:07:54.7396452Z user_usec 9391049
+2026-12-07T20:07:54.7396757Z system_usec 868045
+2026-12-07T20:07:54.7397038Z nice_usec 0
+2026-12-07T20:07:54.7397925Z core_sched.force_idle_usec 0
+2026-12-07T20:07:54.7398250Z nr_periods 209
+2026-12-07T20:07:54.7398502Z nr_throttled 203
+2026-12-07T20:07:54.7398808Z throttled_usec 20931072
+2026-12-07T20:07:54.7399401Z nr_bursts 0
+2026-12-07T20:07:54.7399690Z burst_usec 0
+2026-12-07T20:07:54.7743491Z false 0
+2026-12-07T20:07:54.7753132Z --- PASS: TestBG90ResourceAndPersistence (20.63s)
+2026-12-07T20:07:54.7760780Z --- PASS: TestBG90AbandonedRoomCapacity (0.18s)
+2026-12-07T20:07:54.7905991Z CPU seconds=10.259094; actions=192; sustainable actions/s at 70%=6.550
+2026-12-07T20:07:54.7907480Z Declared demand=4.0 actions/s; projected utilization=42.75%
+2026-12-07T20:07:54.7984733Z ##[group]Run actions/upload-artifact@v4
+2026-12-07T20:07:54.7985039Z with:
+2026-12-07T20:07:54.7985271Z   name: bg90-resource-evidence
+2026-12-07T20:07:54.7985551Z   path: bg90-memory.log
+bg90-cpu-headroom.log
+
+2026-12-07T20:07:54.7985879Z   if-no-files-found: warn
+2026-12-07T20:07:54.7986142Z   compression-level: 6
+2026-12-07T20:07:54.7986381Z   overwrite: false
+2026-12-07T20:07:54.7986627Z   include-hidden-files: false
+2026-12-07T20:07:54.7986869Z ##[endgroup]
+2026-12-07T20:07:54.9177519Z (node:3782) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T20:07:54.9178371Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T20:07:54.9247928Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-07T20:07:54.9249552Z The least common ancestor is /home/runner/work/420-integrated-v0.1/420-integrated-v0.1. This will be the root directory of the artifact
+2026-12-07T20:07:54.9250157Z With the provided path, there will be 2 files uploaded
+2026-12-07T20:07:54.9250691Z Artifact name is valid!
+2026-12-07T20:07:54.9251089Z Root directory input is valid!
+2026-12-07T20:07:55.3474031Z Beginning upload of artifact content to blob storage
+2026-12-07T20:07:55.3611535Z (node:3782) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T20:07:55.6988529Z Uploaded bytes 2449
+2026-12-07T20:07:55.7883650Z Finished uploading artifact content to blob storage!
+2026-12-07T20:07:55.7884623Z SHA256 digest of uploaded artifact zip is 21933b0e0355b8bae82b7efa0ae2960497c951473f1c670b2c9d94c52a696b1f
+2026-12-07T20:07:55.7885376Z Finalizing artifact upload
+2026-12-07T20:07:56.1964535Z Artifact bg90-resource-evidence.zip successfully finalized. Artifact ID 16099645657
+2026-12-07T20:07:56.1965160Z Artifact bg90-resource-evidence has been successfully uploaded! Final size is 2449 bytes. Artifact ID is 16099645657
+2026-12-07T20:07:56.1968607Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47905691622/artifacts/16099645657
+2026-12-07T20:07:56.2105386Z Post job cleanup.
+2026-12-07T20:07:56.2972808Z (node:3794) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T20:07:56.2973543Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T20:07:56.3016499Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-07T20:07:56.3048142Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-07T20:07:56.3086879Z /home/runner/go/pkg/mod
+2026-12-07T20:07:56.3088048Z /home/runner/.cache/go-build
+2026-12-07T20:07:56.3088994Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81, not saving cache.
+2026-12-07T20:07:56.3220968Z Post job cleanup.
+2026-12-07T20:07:56.3864532Z [command]/usr/bin/git version
+2026-12-07T20:07:56.3891849Z git version 2.56.1
+2026-12-07T20:07:56.3914755Z Temporarily overriding HOME='/home/runner/work/_temp/9b46dd0d-0fc7-46ec-9055-5b9eacc6a4bb' before making global git config changes
+2026-12-07T20:07:56.3915733Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T20:07:56.3919101Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T20:07:56.3943889Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T20:07:56.3966681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T20:07:56.4203928Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T20:07:56.4257777Z http.https://github.com/.extraheader
+2026-12-07T20:07:56.4263878Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T20:07:56.4308392Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T20:07:56.4568374Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T20:07:56.4586687Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T20:07:56.4887055Z Print service container logs: e18f1be235ce44519930c9d3e80a4cd9_postgres16_a503ec
+2026-12-07T20:07:56.4890969Z ##[command]/usr/bin/docker logs --details d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:07:56.4993520Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-07T20:07:56.5001778Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-07T20:07:56.5002593Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-07T20:07:56.5003318Z  2026-12-07 20:05:52.324 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-07T20:07:56.5004056Z  2026-12-07 20:05:52.324 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-07T20:07:56.5004564Z  2026-12-07 20:05:52.324 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-07T20:07:56.5005048Z  2026-12-07 20:05:52.324 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-07T20:07:56.5005570Z  2026-12-07 20:05:52.326 UTC [64] LOG:  database system was shut down at 2026-12-07 20:05:52 UTC
+2026-12-07T20:07:56.5006091Z  2026-12-07 20:05:52.328 UTC [1] LOG:  database system is ready to accept connections
+2026-12-07T20:07:56.5006557Z  This user must also own the server process.
+2026-12-07T20:07:56.5006865Z  
+2026-12-07T20:07:56.5007413Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-07T20:07:56.5007860Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-07T20:07:56.5008238Z  The default text search configuration will be set to "english".
+2026-12-07T20:07:56.5008592Z  
+2026-12-07T20:07:56.5008851Z  Data page checksums are disabled.
+2026-12-07T20:07:56.5009100Z  
+2026-12-07T20:07:56.5009428Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-07T20:07:56.5009804Z  creating subdirectories ... ok
+2026-12-07T20:07:56.5010146Z  selecting dynamic shared memory implementation ... posix
+2026-12-07T20:07:56.5010502Z  selecting default max_connections ... 100
+2026-12-07T20:07:56.5010802Z  selecting default shared_buffers ... 128MB
+2026-12-07T20:07:56.5011133Z  selecting default time zone ... Etc/UTC
+2026-12-07T20:07:56.5011424Z  creating configuration files ... ok
+2026-12-07T20:07:56.5011742Z  running bootstrap script ... ok
+2026-12-07T20:07:56.5012061Z  performing post-bootstrap initialization ... ok
+2026-12-07T20:07:56.5012371Z  syncing data to disk ... ok
+2026-12-07T20:07:56.5012643Z  
+2026-12-07T20:07:56.5012864Z  
+2026-12-07T20:07:56.5013126Z  Success. You can now start the database server using:
+2026-12-07T20:07:56.5013418Z  
+2026-12-07T20:07:56.5013702Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-07T20:07:56.5014190Z  
+2026-12-07T20:07:56.5014704Z  waiting for server to start....2026-12-07 20:05:52.066 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-07T20:07:56.5015408Z  2026-12-07 20:05:52.067 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-07T20:07:56.5015960Z  2026-12-07 20:05:52.068 UTC [51] LOG:  database system was shut down at 2026-12-07 20:05:52 UTC
+2026-12-07T20:07:56.5016378Z  2026-12-07 20:05:52.070 UTC [48] LOG:  database system is ready to accept connections
+2026-12-07T20:07:56.5016760Z   done
+2026-12-07T20:07:56.5016973Z  server started
+2026-12-07T20:07:56.5017399Z  CREATE DATABASE
+2026-12-07T20:07:56.5017625Z  
+2026-12-07T20:07:56.5017864Z  
+2026-12-07T20:07:56.5018198Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-07T20:07:56.5018553Z  
+2026-12-07T20:07:56.5018926Z  waiting for server to shut down...2026-12-07 20:05:52.213 UTC [48] LOG:  received fast shutdown request
+2026-12-07T20:07:56.5019463Z  .2026-12-07 20:05:52.213 UTC [48] LOG:  aborting any active transactions
+2026-12-07T20:07:56.5019979Z  2026-12-07 20:05:52.214 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-07T20:07:56.5020441Z  2026-12-07 20:05:52.215 UTC [49] LOG:  shutting down
+2026-12-07T20:07:56.5020833Z  2026-12-07 20:05:52.215 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-07T20:07:56.5021656Z  2026-12-07 20:05:52.225 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.001 s, total=0.011 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-07T20:07:56.5022489Z  2026-12-07 20:05:52.228 UTC [48] LOG:  database system is shut down
+2026-12-07T20:07:56.5022786Z   done
+2026-12-07T20:07:56.5023049Z  server stopped
+2026-12-07T20:07:56.5023288Z  
+2026-12-07T20:07:56.5023535Z  PostgreSQL init process complete; ready for start up.
+2026-12-07T20:07:56.5023843Z  
+2026-12-07T20:07:56.5027985Z Stop and remove container: e18f1be235ce44519930c9d3e80a4cd9_postgres16_a503ec
+2026-12-07T20:07:56.5031449Z ##[command]/usr/bin/docker rm --force d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:07:56.5924343Z d5f11fab7c76f8caebac5ebb41d0051886e363fe3cd4e011e6660574c8579e02
+2026-12-07T20:07:56.5940350Z Remove container network: github_network_cd30ad34c5ba43c397aa98b38b10d7ba
+2026-12-07T20:07:56.5944957Z ##[command]/usr/bin/docker network rm github_network_cd30ad34c5ba43c397aa98b38b10d7ba
+2026-12-07T20:07:56.6663511Z github_network_cd30ad34c5ba43c397aa98b38b10d7ba
+2026-12-07T20:07:56.6721533Z Cleaning up orphan processes
+2026-12-07T20:07:56.6969905Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

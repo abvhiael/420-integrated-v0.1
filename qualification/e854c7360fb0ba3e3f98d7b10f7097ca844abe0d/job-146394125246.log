@@ -1,0 +1,493 @@
+﻿2026-12-07T04:15:43.9777246Z Current runner version: '2.338.2'
+2026-12-07T04:15:43.9793481Z ##[group]Runner Image Provisioner
+2026-12-07T04:15:43.9794108Z Hosted Compute Agent
+2026-12-07T04:15:43.9794594Z Version: 20261111.635
+2026-12-07T04:15:43.9795040Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T04:15:43.9795550Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T04:15:43.9796087Z Worker ID: {2b653b93-50c1-4f6e-a740-3655cdc6ffbd}
+2026-12-07T04:15:43.9796606Z Region: us-west-2
+2026-12-07T04:15:43.9797006Z Cloud: AWS
+2026-12-07T04:15:43.9797376Z ##[endgroup]
+2026-12-07T04:15:43.9798211Z ##[group]Operating System
+2026-12-07T04:15:43.9798665Z Ubuntu
+2026-12-07T04:15:43.9799033Z 24.04.5
+2026-12-07T04:15:43.9799414Z LTS
+2026-12-07T04:15:43.9800021Z ##[endgroup]
+2026-12-07T04:15:43.9800439Z ##[group]Runner Image
+2026-12-07T04:15:43.9800910Z Image: ubuntu-24.04
+2026-12-07T04:15:43.9801319Z Version: 20261129.29.1
+2026-12-07T04:15:43.9802281Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T04:15:43.9803350Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T04:15:43.9804045Z ##[endgroup]
+2026-12-07T04:15:43.9804820Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T04:15:43.9806461Z Contents: read
+2026-12-07T04:15:43.9806866Z Metadata: read
+2026-12-07T04:15:43.9807262Z ##[endgroup]
+2026-12-07T04:15:43.9808679Z Secret source: Actions
+2026-12-07T04:15:43.9809354Z Cache mode: write
+2026-12-07T04:15:43.9810220Z Prepare workflow directory
+2026-12-07T04:15:44.0068071Z Prepare all required actions
+2026-12-07T04:15:44.0117158Z Getting action download info
+2026-12-07T04:15:44.3651918Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T04:15:45.2049091Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-07T04:15:45.3604090Z Download action repository 'foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-07T04:15:45.8114395Z Complete job name: oracle-contracts
+2026-12-07T04:15:45.8898687Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T04:15:45.8900302Z with:
+2026-12-07T04:15:45.8901160Z   ref: e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:15:45.8902234Z   persist-credentials: false
+2026-12-07T04:15:45.8903184Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:45.8909549Z   token: ***
+2026-12-07T04:15:45.8910424Z   ssh-strict: true
+2026-12-07T04:15:45.8911190Z   ssh-user: git
+2026-12-07T04:15:45.8911915Z   clean: true
+2026-12-07T04:15:45.8912745Z   sparse-checkout-cone-mode: true
+2026-12-07T04:15:45.8913642Z   fetch-depth: 1
+2026-12-07T04:15:45.8914397Z   fetch-tags: false
+2026-12-07T04:15:45.8915168Z   show-progress: true
+2026-12-07T04:15:45.8915962Z   lfs: false
+2026-12-07T04:15:45.8916696Z   submodules: false
+2026-12-07T04:15:45.8917544Z   set-safe-directory: true
+2026-12-07T04:15:45.8918420Z   allow-unsafe-pr-checkout: false
+2026-12-07T04:15:45.8919473Z env:
+2026-12-07T04:15:45.8920327Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:15:45.8921187Z ##[endgroup]
+2026-12-07T04:15:47.9175548Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:47.9176707Z ##[group]Getting Git version info
+2026-12-07T04:15:47.9177079Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:47.9177584Z [command]/usr/bin/git version
+2026-12-07T04:15:47.9957067Z git version 2.56.1
+2026-12-07T04:15:47.9974894Z ##[endgroup]
+2026-12-07T04:15:47.9988420Z Temporarily overriding HOME='/home/runner/work/_temp/23ca819b-0e58-46ce-bd71-fd6b259a2633' before making global git config changes
+2026-12-07T04:15:47.9989280Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:15:47.9993265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:48.0366434Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:48.0371026Z ##[group]Initializing the repository
+2026-12-07T04:15:48.0373333Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:48.1198808Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T04:15:48.1199297Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T04:15:48.1199735Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T04:15:48.1200234Z hint: call:
+2026-12-07T04:15:48.1200428Z hint:
+2026-12-07T04:15:48.1200725Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T04:15:48.1200998Z hint:
+2026-12-07T04:15:48.1201267Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T04:15:48.1201674Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T04:15:48.1202180Z hint:
+2026-12-07T04:15:48.1202398Z hint: 	git branch -m <name>
+2026-12-07T04:15:48.1202630Z hint:
+2026-12-07T04:15:48.1202933Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T04:15:48.1209406Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T04:15:48.1216836Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:15:48.1255874Z ##[endgroup]
+2026-12-07T04:15:48.1256268Z ##[group]Disabling automatic garbage collection
+2026-12-07T04:15:48.1258231Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T04:15:48.1278847Z ##[endgroup]
+2026-12-07T04:15:48.1279222Z ##[group]Setting up auth
+2026-12-07T04:15:48.1283782Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:15:48.1308795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:15:48.2201489Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:15:48.2223162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:15:48.2367864Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:15:48.2390574Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:15:48.2536285Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T04:15:48.2561542Z ##[endgroup]
+2026-12-07T04:15:48.2561938Z ##[group]Fetching the repository
+2026-12-07T04:15:48.2569320Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:12.0862049Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:16:12.0862693Z  * branch              e854c7360fb0ba3e3f98d7b10f7097ca844abe0d -> FETCH_HEAD
+2026-12-07T04:16:12.0863575Z ##[endgroup]
+2026-12-07T04:16:12.0863919Z ##[group]Determining the checkout info
+2026-12-07T04:16:12.0864213Z ##[endgroup]
+2026-12-07T04:16:12.0864400Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T04:16:12.0917728Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T04:16:12.0946266Z ##[group]Checking out the ref
+2026-12-07T04:16:12.0950423Z [command]/usr/bin/git checkout --progress --force e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:13.3714383Z Updating files:  16% (2819/17451)
+2026-12-07T04:16:13.7785402Z Updating files:  17% (2967/17451)
+2026-12-07T04:16:13.8836363Z Updating files:  18% (3142/17451)
+2026-12-07T04:16:14.1145644Z Updating files:  19% (3316/17451)
+2026-12-07T04:16:14.2067645Z Updating files:  19% (3409/17451)
+2026-12-07T04:16:14.2854428Z Updating files:  20% (3491/17451)
+2026-12-07T04:16:14.3571428Z Updating files:  21% (3665/17451)
+2026-12-07T04:16:14.3598059Z Updating files:  22% (3840/17451)
+2026-12-07T04:16:14.3631426Z Updating files:  23% (4014/17451)
+2026-12-07T04:16:14.3871608Z Updating files:  24% (4189/17451)
+2026-12-07T04:16:14.3921427Z Updating files:  25% (4363/17451)
+2026-12-07T04:16:14.3997882Z Updating files:  26% (4538/17451)
+2026-12-07T04:16:14.4059044Z Updating files:  27% (4712/17451)
+2026-12-07T04:16:14.4117333Z Updating files:  28% (4887/17451)
+2026-12-07T04:16:14.4170956Z Updating files:  29% (5061/17451)
+2026-12-07T04:16:14.4228660Z Updating files:  30% (5236/17451)
+2026-12-07T04:16:14.4266684Z Updating files:  31% (5410/17451)
+2026-12-07T04:16:14.4310734Z Updating files:  32% (5585/17451)
+2026-12-07T04:16:14.4375826Z Updating files:  33% (5759/17451)
+2026-12-07T04:16:14.4447612Z Updating files:  34% (5934/17451)
+2026-12-07T04:16:14.4516280Z Updating files:  35% (6108/17451)
+2026-12-07T04:16:14.4945794Z Updating files:  36% (6283/17451)
+2026-12-07T04:16:14.5032338Z Updating files:  37% (6457/17451)
+2026-12-07T04:16:14.5105071Z Updating files:  38% (6632/17451)
+2026-12-07T04:16:14.5457298Z Updating files:  39% (6806/17451)
+2026-12-07T04:16:14.5627077Z Updating files:  40% (6981/17451)
+2026-12-07T04:16:14.5703815Z Updating files:  41% (7155/17451)
+2026-12-07T04:16:14.5771050Z Updating files:  42% (7330/17451)
+2026-12-07T04:16:14.5847355Z Updating files:  43% (7504/17451)
+2026-12-07T04:16:14.5881095Z Updating files:  44% (7679/17451)
+2026-12-07T04:16:14.5915117Z Updating files:  45% (7853/17451)
+2026-12-07T04:16:14.5973649Z Updating files:  46% (8028/17451)
+2026-12-07T04:16:14.6066485Z Updating files:  47% (8202/17451)
+2026-12-07T04:16:14.6315180Z Updating files:  48% (8377/17451)
+2026-12-07T04:16:15.0949667Z Updating files:  49% (8551/17451)
+2026-12-07T04:16:15.1109128Z Updating files:  50% (8726/17451)
+2026-12-07T04:16:15.5374234Z Updating files:  50% (8805/17451)
+2026-12-07T04:16:15.5459670Z Updating files:  51% (8901/17451)
+2026-12-07T04:16:15.5537438Z Updating files:  52% (9075/17451)
+2026-12-07T04:16:15.5595150Z Updating files:  53% (9250/17451)
+2026-12-07T04:16:15.5729064Z Updating files:  54% (9424/17451)
+2026-12-07T04:16:15.5821059Z Updating files:  55% (9599/17451)
+2026-12-07T04:16:15.5866557Z Updating files:  56% (9773/17451)
+2026-12-07T04:16:15.5915694Z Updating files:  57% (9948/17451)
+2026-12-07T04:16:15.5989152Z Updating files:  58% (10122/17451)
+2026-12-07T04:16:15.6076197Z Updating files:  59% (10297/17451)
+2026-12-07T04:16:15.6160635Z Updating files:  60% (10471/17451)
+2026-12-07T04:16:15.6218899Z Updating files:  61% (10646/17451)
+2026-12-07T04:16:15.6279766Z Updating files:  62% (10820/17451)
+2026-12-07T04:16:15.6344850Z Updating files:  63% (10995/17451)
+2026-12-07T04:16:15.6440175Z Updating files:  64% (11169/17451)
+2026-12-07T04:16:15.6532013Z Updating files:  65% (11344/17451)
+2026-12-07T04:16:15.6593178Z Updating files:  66% (11518/17451)
+2026-12-07T04:16:15.6637832Z Updating files:  67% (11693/17451)
+2026-12-07T04:16:15.7081115Z Updating files:  68% (11867/17451)
+2026-12-07T04:16:15.7126995Z Updating files:  69% (12042/17451)
+2026-12-07T04:16:15.7403923Z Updating files:  70% (12216/17451)
+2026-12-07T04:16:15.7621453Z Updating files:  71% (12391/17451)
+2026-12-07T04:16:15.7667457Z Updating files:  72% (12565/17451)
+2026-12-07T04:16:15.7715741Z Updating files:  73% (12740/17451)
+2026-12-07T04:16:15.7762066Z Updating files:  74% (12914/17451)
+2026-12-07T04:16:15.7819382Z Updating files:  75% (13089/17451)
+2026-12-07T04:16:15.7928049Z Updating files:  76% (13263/17451)
+2026-12-07T04:16:15.8008119Z Updating files:  77% (13438/17451)
+2026-12-07T04:16:15.8080426Z Updating files:  78% (13612/17451)
+2026-12-07T04:16:15.8394642Z Updating files:  79% (13787/17451)
+2026-12-07T04:16:15.8487586Z Updating files:  80% (13961/17451)
+2026-12-07T04:16:15.8530784Z Updating files:  81% (14136/17451)
+2026-12-07T04:16:15.9482544Z Updating files:  82% (14310/17451)
+2026-12-07T04:16:15.9537477Z Updating files:  83% (14485/17451)
+2026-12-07T04:16:15.9597974Z Updating files:  84% (14659/17451)
+2026-12-07T04:16:15.9648913Z Updating files:  85% (14834/17451)
+2026-12-07T04:16:15.9707485Z Updating files:  86% (15008/17451)
+2026-12-07T04:16:15.9764873Z Updating files:  87% (15183/17451)
+2026-12-07T04:16:15.9826358Z Updating files:  88% (15357/17451)
+2026-12-07T04:16:15.9876028Z Updating files:  89% (15532/17451)
+2026-12-07T04:16:15.9924002Z Updating files:  90% (15706/17451)
+2026-12-07T04:16:15.9981236Z Updating files:  91% (15881/17451)
+2026-12-07T04:16:16.0111736Z Updating files:  92% (16055/17451)
+2026-12-07T04:16:16.0164640Z Updating files:  93% (16230/17451)
+2026-12-07T04:16:16.0213412Z Updating files:  94% (16404/17451)
+2026-12-07T04:16:16.0249639Z Updating files:  95% (16579/17451)
+2026-12-07T04:16:16.0324828Z Updating files:  96% (16753/17451)
+2026-12-07T04:16:16.0395532Z Updating files:  97% (16928/17451)
+2026-12-07T04:16:16.0460463Z Updating files:  98% (17102/17451)
+2026-12-07T04:16:16.1070019Z Updating files:  99% (17277/17451)
+2026-12-07T04:16:16.1070375Z Updating files: 100% (17451/17451)
+2026-12-07T04:16:16.1070627Z Updating files: 100% (17451/17451), done.
+2026-12-07T04:16:16.1202525Z Note: switching to 'e854c7360fb0ba3e3f98d7b10f7097ca844abe0d'.
+2026-12-07T04:16:16.1202801Z 
+2026-12-07T04:16:16.1203184Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T04:16:16.1203747Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T04:16:16.1204330Z state without impacting any branches by switching back to a branch.
+2026-12-07T04:16:16.1204629Z 
+2026-12-07T04:16:16.1204873Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T04:16:16.1205428Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T04:16:16.1205753Z 
+2026-12-07T04:16:16.1205900Z   git switch -c <new-branch-name>
+2026-12-07T04:16:16.1206150Z 
+2026-12-07T04:16:16.1206273Z Or undo this operation with:
+2026-12-07T04:16:16.1206492Z 
+2026-12-07T04:16:16.1206637Z   git switch -
+2026-12-07T04:16:16.1207051Z 
+2026-12-07T04:16:16.1207344Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T04:16:16.1207670Z 
+2026-12-07T04:16:16.1207985Z HEAD is now at e854c736 Qualify Oracle Solidity suites through their scoped import closure
+2026-12-07T04:16:16.1312346Z ##[endgroup]
+2026-12-07T04:16:16.1347459Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T04:16:16.1367637Z e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:16.1375496Z ##[group]Removing auth
+2026-12-07T04:16:16.1378705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:16:16.1401680Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:16:16.1580126Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:16:16.1591030Z http.https://github.com/.extraheader
+2026-12-07T04:16:16.1596396Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T04:16:16.1619592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:16:16.1783219Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:16:16.1804703Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:16:16.1965949Z ##[endgroup]
+2026-12-07T04:16:16.2148739Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-07T04:16:16.2149033Z with:
+2026-12-07T04:16:16.2149288Z   python-version: 3.13.5
+2026-12-07T04:16:16.2149465Z   check-latest: false
+2026-12-07T04:16:16.2151433Z   token: ***
+2026-12-07T04:16:16.2151605Z   update-environment: true
+2026-12-07T04:16:16.2151891Z   allow-prereleases: false
+2026-12-07T04:16:16.2152098Z   freethreaded: false
+2026-12-07T04:16:16.2152249Z env:
+2026-12-07T04:16:16.2152396Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:16.2152551Z ##[endgroup]
+2026-12-07T04:16:16.3117539Z ##[group]Installed versions
+2026-12-07T04:16:16.3133409Z Version 3.13.5 was not found in the local cache
+2026-12-07T04:16:16.3280421Z (node:2234) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:16.3280928Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:16.9681235Z Version 3.13.5 is available for downloading
+2026-12-07T04:16:16.9681949Z Download from "https://github.com/actions/python-versions/releases/download/3.13.5-15601068749/python-3.13.5-linux-24.04-x64.tar.gz"
+2026-12-07T04:16:17.7663275Z Extract downloaded archive
+2026-12-07T04:16:17.7765932Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/dfb268ef-a980-4286-af0d-6c4adf0c71ca -f /home/runner/work/_temp/fc96eeb5-a84f-4874-9bcb-99c408ac46dc
+2026-12-07T04:16:19.6668208Z Execute installation script
+2026-12-07T04:16:19.6752322Z Check if Python hostedtoolcache folder exist...
+2026-12-07T04:16:19.6752687Z Create Python 3.13.5 folder
+2026-12-07T04:16:19.6761294Z Copy Python binaries to hostedtoolcache folder
+2026-12-07T04:16:19.9025013Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-07T04:16:19.9056802Z Upgrading pip...
+2026-12-07T04:16:22.4940889Z Looking in links: /tmp/tmpqdg_209x
+2026-12-07T04:16:22.4942130Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.5/x64/lib/python3.13/site-packages (25.1.1)
+2026-12-07T04:16:23.9642211Z Collecting pip
+2026-12-07T04:16:24.1804593Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-07T04:16:24.2621738Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-07T04:16:24.6758903Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 8.4 MB/s eta 0:00:00
+2026-12-07T04:16:24.6759225Z 
+2026-12-07T04:16:24.6882574Z Installing collected packages: pip
+2026-12-07T04:16:24.6883525Z Attempting uninstall: pip
+2026-12-07T04:16:24.6900968Z Found existing installation: pip 25.1.1
+2026-12-07T04:16:24.7070275Z Uninstalling pip-25.1.1:
+2026-12-07T04:16:24.7098394Z Successfully uninstalled pip-25.1.1
+2026-12-07T04:16:25.3291823Z Successfully installed pip-26.3
+2026-12-07T04:16:25.3806276Z Create complete file
+2026-12-07T04:16:25.3836086Z Successfully set up CPython (3.13.5)
+2026-12-07T04:16:25.3836976Z ##[endgroup]
+2026-12-07T04:16:25.3963749Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T04:16:25.3964116Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T04:16:25.7437198Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:25.7437438Z env:
+2026-12-07T04:16:25.7437601Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:25.7437824Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7438132Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:25.7438436Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7438701Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7438965Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7439234Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:25.7439506Z   EXPECTED_SHA: e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:25.7439726Z ##[endgroup]
+2026-12-07T04:16:25.7577731Z ##[group]Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+2026-12-07T04:16:25.7578028Z with:
+2026-12-07T04:16:25.7578184Z   version: v1.10.1
+2026-12-07T04:16:25.7578348Z   network: ethereum
+2026-12-07T04:16:25.7578608Z   cache: true
+2026-12-07T04:16:25.7578838Z   cache-key: oracle-contracts-31f686ce145a006cfb973494d44d97769aa5a626
+2026-12-07T04:16:25.7579122Z   cache-restore-keys: oracle-contracts-
+2026-12-07T04:16:25.7579337Z env:
+2026-12-07T04:16:25.7579482Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:25.7579695Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7580210Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:25.7580506Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7580767Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7581023Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:25.7581335Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:25.7581559Z ##[endgroup]
+2026-12-07T04:16:25.8537978Z Installing Foundry (version: v1.10.1)
+2026-12-07T04:16:25.8540234Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-07T04:16:25.8969403Z Running foundryup installer...
+2026-12-07T04:16:26.3571939Z Running: foundryup --install 1.10.1
+2026-12-07T04:16:29.3238937Z Added /home/runner/.foundry/bin to PATH
+2026-12-07T04:16:29.3239409Z Primary key: linux-foundry-chain-fork-oracle-contracts-31f686ce145a006cfb973494d44d97769aa5a626
+2026-12-07T04:16:29.3244920Z Restore keys: linux-foundry-chain-fork-oracle-contracts-
+2026-12-07T04:16:29.5603772Z Cache not found
+2026-12-07T04:16:29.5604029Z Running: forge --version
+2026-12-07T04:16:29.5663100Z forge Version: 1.10.1
+2026-12-07T04:16:29.5663390Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:16:29.5663720Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:16:29.5663961Z Build Profile: build
+2026-12-07T04:16:29.5667914Z Running: cast --version
+2026-12-07T04:16:29.5748261Z cast Version: 1.10.1
+2026-12-07T04:16:29.5748546Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:16:29.5748862Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:16:29.5749100Z Build Profile: build
+2026-12-07T04:16:29.5753255Z Running: anvil --version
+2026-12-07T04:16:29.5785641Z anvil Version: 1.10.1
+2026-12-07T04:16:29.5785943Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:16:29.5786274Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:16:29.5786517Z Build Profile: build
+2026-12-07T04:16:29.5787908Z Running: chisel --version
+2026-12-07T04:16:29.5818178Z chisel Version: 1.10.1
+2026-12-07T04:16:29.5818469Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:16:29.5818788Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:16:29.5819059Z Build Profile: build
+2026-12-07T04:16:29.5908003Z ##[group]Run forge fmt --check test/Oracle420DeploymentBinding.t.sol
+2026-12-07T04:16:29.5908418Z [36;1mforge fmt --check test/Oracle420DeploymentBinding.t.sol[0m
+2026-12-07T04:16:29.5938294Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:29.5938513Z env:
+2026-12-07T04:16:29.5938681Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:29.5938911Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.5939226Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:29.5939543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.5939988Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.5940270Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.5940547Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:29.5940786Z ##[endgroup]
+2026-12-07T04:16:29.6088616Z ##[group]Run forge build src/oracle src/interfaces/IOracle420.sol src/interfaces/IOracleSourceAdapter420.sol src/interfaces/IRandomnessRouter420.sol src/apps/ProtocolRegistry.sol test/Oracle420.t.sol test/Oracle420Epoch.t.sol test/Oracle420Risk.t.sol test/Oracle420Hardening.t.sol test/Oracle420DeploymentBinding.t.sol --sizes
+2026-12-07T04:16:29.6090745Z [36;1mforge build src/oracle src/interfaces/IOracle420.sol src/interfaces/IOracleSourceAdapter420.sol src/interfaces/IRandomnessRouter420.sol src/apps/ProtocolRegistry.sol test/Oracle420.t.sol test/Oracle420Epoch.t.sol test/Oracle420Risk.t.sol test/Oracle420Hardening.t.sol test/Oracle420DeploymentBinding.t.sol --sizes[0m
+2026-12-07T04:16:29.6116298Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:29.6116488Z env:
+2026-12-07T04:16:29.6116645Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:29.6116861Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.6117217Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:29.6117512Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.6117780Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.6118040Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:29.6118308Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:29.6118547Z ##[endgroup]
+2026-12-07T04:16:29.8502405Z Compiling 20 files with Solc 0.8.24
+2026-12-07T04:16:37.3315187Z Solc 0.8.24 finished in 7.48s
+2026-12-07T04:16:37.3341713Z Compiler run successful!
+2026-12-07T04:16:37.3347415Z 
+2026-12-07T04:16:37.3349749Z ╭----------------------------+------------------+-------------------+--------------------+---------------------╮
+2026-12-07T04:16:37.3350452Z | Contract                   | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
+2026-12-07T04:16:37.3350862Z +==============================================================================================================+
+2026-12-07T04:16:37.3351200Z | OracleFeedRegistry420      | 3,391            | 3,627             | 21,185             | 45,525              |
+2026-12-07T04:16:37.3351582Z |----------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-07T04:16:37.3351970Z | OracleProviderRegistry420  | 2,070            | 2,231             | 22,506             | 46,921              |
+2026-12-07T04:16:37.3352362Z |----------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-07T04:16:37.3352730Z | OracleRiskPolicy420        | 1,056            | 1,218             | 23,520             | 47,934              |
+2026-12-07T04:16:37.3353093Z |----------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-07T04:16:37.3353448Z | OracleRouter420            | 8,430            | 8,941             | 16,146             | 40,211              |
+2026-12-07T04:16:37.3353808Z |----------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-07T04:16:37.3354186Z | ProtocolRegistry           | 7,841            | 8,038             | 16,735             | 41,114              |
+2026-12-07T04:16:37.3354545Z |----------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-07T04:16:37.3354922Z | TWAPOracleSourceAdapter420 | 1,031            | 1,240             | 23,545             | 47,912              |
+2026-12-07T04:16:37.3355412Z ╰----------------------------+------------------+-------------------+--------------------+---------------------╯
+2026-12-07T04:16:37.3355638Z 
+2026-12-07T04:16:37.3452864Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-07T04:16:37.3453625Z     ╭▸ src/apps/ProtocolRegistry.sol:184:13
+2026-12-07T04:16:37.3454172Z     │
+2026-12-07T04:16:37.3455634Z 184 │             uint64(block.timestamp),
+2026-12-07T04:16:37.3456491Z     │             ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-07T04:16:37.3456775Z     │
+2026-12-07T04:16:37.3457182Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-07T04:16:37.3457591Z     │       
+2026-12-07T04:16:37.3457921Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-07T04:16:37.3458536Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-07T04:16:37.3458879Z     │       
+2026-12-07T04:16:37.3459095Z     │       
+2026-12-07T04:16:37.3459443Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-07T04:16:37.3459707Z 
+2026-12-07T04:16:37.3522090Z ##[group]Run python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Oracle420*.t.sol' --output /tmp/oracle-contracts
+2026-12-07T04:16:37.3522723Z [36;1mpython3 scripts/qualify-pay-regression.py --profile pr --match 'test/Oracle420*.t.sol' --output /tmp/oracle-contracts[0m
+2026-12-07T04:16:37.3553455Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:37.3553670Z env:
+2026-12-07T04:16:37.3553829Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:37.3554050Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:37.3554356Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:37.3554655Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:37.3554939Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:37.3555198Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:37.3555465Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:37.3555741Z ##[endgroup]
+2026-12-07T04:16:43.4108425Z Tracked test owners: 673
+2026-12-07T04:16:43.4108772Z Selected Pay and supporting owners: 55
+2026-12-07T04:16:43.4109040Z Compiling 13 files with Solc 0.8.24
+2026-12-07T04:16:43.4109241Z Solc 0.8.24 finished in 4.81s
+2026-12-07T04:16:43.4109435Z Compiler run successful!
+2026-12-07T04:16:43.4109587Z 
+2026-12-07T04:16:43.4109724Z Ran 7 tests for test/Oracle420.t.sol:Oracle420Test
+2026-12-07T04:16:43.4110308Z [PASS] testConflictingExactQuorumsFailClosed() (gas: 5238760)
+2026-12-07T04:16:43.4110653Z [PASS] testExactResultQuorum() (gas: 4999959)
+2026-12-07T04:16:43.4110924Z [PASS] testInactiveProviderDropsOutOfQuorum() (gas: 5082626)
+2026-12-07T04:16:43.4111227Z [PASS] testMedianNumericRequiresFreshQuorum() (gas: 5151627)
+2026-12-07T04:16:43.4111556Z [PASS] testObservationIdCannotReplay() (gas: 4668013)
+2026-12-07T04:16:43.4111826Z [PASS] testProviderTimestampMustAdvance() (gas: 4670250)
+2026-12-07T04:16:43.4112123Z [PASS] testUnauthorizedProviderCannotSubmit() (gas: 4489677)
+2026-12-07T04:16:43.4112448Z Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 2.38ms (6.24ms CPU time)
+2026-12-07T04:16:43.4112669Z 
+2026-12-07T04:16:43.4112850Z Ran 1 test suite in 4.95ms (2.38ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+2026-12-07T04:16:47.1479277Z Compiling 1 files with Solc 0.8.24
+2026-12-07T04:16:47.1479663Z Solc 0.8.24 finished in 3.69s
+2026-12-07T04:16:47.1480076Z Compiler run successful!
+2026-12-07T04:16:47.1480243Z 
+2026-12-07T04:16:47.1480537Z Ran 1 test for test/Oracle420DeploymentBinding.t.sol:Oracle420DeploymentBindingTest
+2026-12-07T04:16:47.1481178Z [PASS] testCanonicalDeploymentGraphPublishesRouterThroughProtocolRegistry() (gas: 5684624)
+2026-12-07T04:16:47.1482118Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 632.27µs (507.85µs CPU time)
+2026-12-07T04:16:47.1482501Z 
+2026-12-07T04:16:47.1482905Z Ran 1 test suite in 4.33ms (632.27µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+2026-12-07T04:16:50.1027471Z Compiling 1 files with Solc 0.8.24
+2026-12-07T04:16:50.1027779Z Solc 0.8.24 finished in 2.92s
+2026-12-07T04:16:50.1027975Z Compiler run successful!
+2026-12-07T04:16:50.1028089Z 
+2026-12-07T04:16:50.1028222Z Ran 3 tests for test/Oracle420Epoch.t.sol:Oracle420EpochTest
+2026-12-07T04:16:50.1028559Z [PASS] testFeedRevisionInvalidatesPriorObservation() (gas: 4349241)
+2026-12-07T04:16:50.1028926Z [PASS] testProviderReactivationInvalidatesPriorObservation() (gas: 4315500)
+2026-12-07T04:16:50.1029306Z [PASS] testSourceReactivationInvalidatesPriorObservation() (gas: 4305563)
+2026-12-07T04:16:50.1029688Z Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.63ms (2.84ms CPU time)
+2026-12-07T04:16:50.1030087Z 
+2026-12-07T04:16:50.1030309Z Ran 1 test suite in 4.48ms (1.63ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+2026-12-07T04:16:53.1574395Z Compiling 1 files with Solc 0.8.24
+2026-12-07T04:16:53.1574725Z Solc 0.8.24 finished in 3.01s
+2026-12-07T04:16:53.1575157Z Compiler run successful!
+2026-12-07T04:16:53.1575287Z 
+2026-12-07T04:16:53.1575431Z Ran 4 tests for test/Oracle420Hardening.t.sol:Oracle420HardeningTest
+2026-12-07T04:16:53.1575784Z [PASS] testConfiguredSourceSetIsBoundedToSixteen() (gas: 4499768)
+2026-12-07T04:16:53.1576133Z [PASS] testInactiveFeedCannotAcceptOrReturnObservations() (gas: 3922511)
+2026-12-07T04:16:53.1576477Z [PASS] testRejectsInvalidObservationEnvelope() (gas: 4032539)
+2026-12-07T04:16:53.1576792Z [PASS] testRiskPolicyRejectsOutOfRangeBasisPoints() (gas: 365945)
+2026-12-07T04:16:53.1577142Z Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.27ms (2.53ms CPU time)
+2026-12-07T04:16:53.1577351Z 
+2026-12-07T04:16:53.1577526Z Ran 1 test suite in 4.30ms (1.27ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+2026-12-07T04:16:56.2177265Z Compiling 1 files with Solc 0.8.24
+2026-12-07T04:16:56.2177594Z Solc 0.8.24 finished in 3.02s
+2026-12-07T04:16:56.2177789Z Compiler run successful!
+2026-12-07T04:16:56.2177916Z 
+2026-12-07T04:16:56.2178074Z Ran 3 tests for test/Oracle420Risk.t.sol:Oracle420RiskTest
+2026-12-07T04:16:56.2178480Z [PASS] testCircuitBreakerHaltsReadWithoutDeletingObservations() (gas: 4872406)
+2026-12-07T04:16:56.2178856Z [PASS] testExcessiveDeviationFailsClosed() (gas: 4842691)
+2026-12-07T04:16:56.2179170Z [PASS] testLowConfidenceSourcesDoNotSatisfyQuorum() (gas: 4686633)
+2026-12-07T04:16:56.2179530Z Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.16ms (2.70ms CPU time)
+2026-12-07T04:16:56.2179744Z 
+2026-12-07T04:16:56.2180056Z Ran 1 test suite in 4.42ms (1.16ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+2026-12-07T04:16:56.2536174Z ##[group]Run set -euo pipefail
+2026-12-07T04:16:56.2536523Z [36;1mset -euo pipefail[0m
+2026-12-07T04:16:56.2536915Z [36;1mif grep -R -nE '\btx\.origin\b|\bselfdestruct\s*\(|\.delegatecall\s*\(' contracts/src/oracle; then[0m
+2026-12-07T04:16:56.2537387Z [36;1m  echo 'Forbidden primitive found in 420Oracle sources' >&2[0m
+2026-12-07T04:16:56.2537694Z [36;1m  exit 1[0m
+2026-12-07T04:16:56.2537911Z [36;1mfi[0m
+2026-12-07T04:16:56.2538280Z [36;1mif grep -R -nE '\.transfer\s*\(|\.transferFrom\s*\(|\.safeTransferFrom\s*\(|\.call\{value:' contracts/src/oracle; then[0m
+2026-12-07T04:16:56.2538795Z [36;1m  echo 'Unexpected custody/value-transfer primitive found in 420Oracle sources' >&2[0m
+2026-12-07T04:16:56.2539215Z [36;1m  exit 1[0m
+2026-12-07T04:16:56.2539428Z [36;1mfi[0m
+2026-12-07T04:16:56.2571747Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T04:16:56.2572188Z env:
+2026-12-07T04:16:56.2572434Z   FOUNDRY_PROFILE: pr
+2026-12-07T04:16:56.2572827Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:56.2573205Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:56.2573611Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:56.2573966Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:56.2574297Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:56.2574629Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:56.2574945Z ##[endgroup]
+2026-12-07T04:16:56.2702068Z Post job cleanup.
+2026-12-07T04:16:56.3782140Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T04:16:57.0491701Z Sent 3650 of 3650 (100.0%), 0.0 MBs/sec
+2026-12-07T04:16:57.3294903Z Cache saved with the key: linux-foundry-chain-fork-oracle-contracts-31f686ce145a006cfb973494d44d97769aa5a626
+2026-12-07T04:16:57.3401477Z Post job cleanup.
+2026-12-07T04:16:57.4337469Z (node:2785) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:57.4338721Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:57.4468133Z Post job cleanup.
+2026-12-07T04:16:57.5137422Z [command]/usr/bin/git version
+2026-12-07T04:16:57.5158601Z git version 2.56.1
+2026-12-07T04:16:57.5193493Z Temporarily overriding HOME='/home/runner/work/_temp/6923c54e-0d0e-418f-b73f-04ed0e9ef25d' before making global git config changes
+2026-12-07T04:16:57.5196314Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:16:57.5197310Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:16:57.5226257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:16:57.5250023Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:16:57.5439022Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:16:57.5463163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:16:57.5682189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:16:57.5708148Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:16:57.5995679Z Cleaning up orphan processes
+2026-12-07T04:16:57.6280755Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

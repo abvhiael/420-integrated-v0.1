@@ -1,0 +1,10 @@
+{
+  "pr": 1584,
+  "implementation_sha": "e854c7360fb0ba3e3f98d7b10f7097ca844abe0d",
+  "base_sha": "5ab5d3c6b8146497ff601bf5ffde08f5d991ee8a",
+  "passed_component_runs": [
+    47748002175,
+    47748002105
+  ],
+  "scope": "Oracle readiness, Oracle contracts, Swap adapter integration, and Automation lockfile. Live testnet qualification is pending network publication."
+}

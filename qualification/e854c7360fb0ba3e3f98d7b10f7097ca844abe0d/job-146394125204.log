@@ -1,0 +1,330 @@
+﻿2026-12-07T04:15:43.0955100Z Current runner version: '2.338.2'
+2026-12-07T04:15:43.0984313Z ##[group]Runner Image Provisioner
+2026-12-07T04:15:43.0985427Z Hosted Compute Agent
+2026-12-07T04:15:43.0986136Z Version: 20261111.635
+2026-12-07T04:15:43.0986981Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T04:15:43.0987917Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T04:15:43.0988814Z Worker ID: {a76189ac-c331-4296-9077-d51edfe96d83}
+2026-12-07T04:15:43.0989775Z Region: eastus2
+2026-12-07T04:15:43.0990440Z Cloud: Azure
+2026-12-07T04:15:43.0991175Z ##[endgroup]
+2026-12-07T04:15:43.0992865Z ##[group]Operating System
+2026-12-07T04:15:43.0993845Z Ubuntu
+2026-12-07T04:15:43.0994565Z 24.04.5
+2026-12-07T04:15:43.0995180Z LTS
+2026-12-07T04:15:43.0995762Z ##[endgroup]
+2026-12-07T04:15:43.0996523Z ##[group]Runner Image
+2026-12-07T04:15:43.0997340Z Image: ubuntu-24.04
+2026-12-07T04:15:43.0998112Z Version: 20261129.29.1
+2026-12-07T04:15:43.0999680Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T04:15:43.1001684Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T04:15:43.1002978Z ##[endgroup]
+2026-12-07T04:15:43.1004545Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T04:15:43.1007025Z Contents: read
+2026-12-07T04:15:43.1007870Z Metadata: read
+2026-12-07T04:15:43.1008587Z ##[endgroup]
+2026-12-07T04:15:43.1010948Z Secret source: Actions
+2026-12-07T04:15:43.1012087Z Cache mode: write
+2026-12-07T04:15:43.1013540Z Prepare workflow directory
+2026-12-07T04:15:43.1382534Z Prepare all required actions
+2026-12-07T04:15:43.1464948Z Getting action download info
+2026-12-07T04:15:43.3223454Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T04:15:43.4589385Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-07T04:15:43.6577018Z Complete job name: audit-state
+2026-12-07T04:15:43.7257787Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T04:15:43.7258565Z with:
+2026-12-07T04:15:43.7258945Z   ref: e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:15:43.7259438Z   persist-credentials: false
+2026-12-07T04:15:43.7259868Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:43.7262918Z   token: ***
+2026-12-07T04:15:43.7263410Z   ssh-strict: true
+2026-12-07T04:15:43.7263765Z   ssh-user: git
+2026-12-07T04:15:43.7264099Z   clean: true
+2026-12-07T04:15:43.7264463Z   sparse-checkout-cone-mode: true
+2026-12-07T04:15:43.7264883Z   fetch-depth: 1
+2026-12-07T04:15:43.7265224Z   fetch-tags: false
+2026-12-07T04:15:43.7265580Z   show-progress: true
+2026-12-07T04:15:43.7265935Z   lfs: false
+2026-12-07T04:15:43.7266265Z   submodules: false
+2026-12-07T04:15:43.7266620Z   set-safe-directory: true
+2026-12-07T04:15:43.7267018Z   allow-unsafe-pr-checkout: false
+2026-12-07T04:15:43.7267564Z ##[endgroup]
+2026-12-07T04:15:43.9827170Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:43.9829477Z ##[group]Getting Git version info
+2026-12-07T04:15:43.9830716Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:43.9832380Z [command]/usr/bin/git version
+2026-12-07T04:15:43.9908396Z git version 2.56.1
+2026-12-07T04:15:43.9924716Z ##[endgroup]
+2026-12-07T04:15:43.9936647Z Temporarily overriding HOME='/home/runner/work/_temp/eb698dcc-90fd-4d90-9609-6e9a40307f00' before making global git config changes
+2026-12-07T04:15:43.9938669Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:15:43.9941387Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:43.9985324Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:43.9989648Z ##[group]Initializing the repository
+2026-12-07T04:15:43.9993585Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:44.0109928Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T04:15:44.0111569Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T04:15:44.0113294Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T04:15:44.0114580Z hint: call:
+2026-12-07T04:15:44.0115329Z hint:
+2026-12-07T04:15:44.0116163Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T04:15:44.0117016Z hint:
+2026-12-07T04:15:44.0117817Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T04:15:44.0119226Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T04:15:44.0120278Z hint:
+2026-12-07T04:15:44.0120850Z hint: 	git branch -m <name>
+2026-12-07T04:15:44.0121492Z hint:
+2026-12-07T04:15:44.0122343Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T04:15:44.0131297Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T04:15:44.0141340Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:15:44.0198840Z ##[endgroup]
+2026-12-07T04:15:44.0199536Z ##[group]Disabling automatic garbage collection
+2026-12-07T04:15:44.0200165Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T04:15:44.0231361Z ##[endgroup]
+2026-12-07T04:15:44.0232266Z ##[group]Setting up auth
+2026-12-07T04:15:44.0235770Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:15:44.0271684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:15:44.0645124Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:15:44.0694971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:15:44.0918824Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:15:44.0947616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:15:44.1166473Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T04:15:44.1209382Z ##[endgroup]
+2026-12-07T04:15:44.1210555Z ##[group]Fetching the repository
+2026-12-07T04:15:44.1220253Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:06.3755714Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:16:06.3756562Z  * branch              e854c7360fb0ba3e3f98d7b10f7097ca844abe0d -> FETCH_HEAD
+2026-12-07T04:16:06.3759400Z ##[endgroup]
+2026-12-07T04:16:06.3759984Z ##[group]Determining the checkout info
+2026-12-07T04:16:06.3761268Z ##[endgroup]
+2026-12-07T04:16:06.3767117Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T04:16:06.3833224Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T04:16:06.3865734Z ##[group]Checking out the ref
+2026-12-07T04:16:06.3868639Z [command]/usr/bin/git checkout --progress --force e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:07.4649810Z Updating files:  16% (2950/17451)
+2026-12-07T04:16:07.7779721Z Updating files:  17% (2967/17451)
+2026-12-07T04:16:07.8635838Z Updating files:  18% (3142/17451)
+2026-12-07T04:16:08.1179974Z Updating files:  19% (3316/17451)
+2026-12-07T04:16:08.1814140Z Updating files:  20% (3491/17451)
+2026-12-07T04:16:08.2386612Z Updating files:  21% (3665/17451)
+2026-12-07T04:16:08.2444982Z Updating files:  22% (3840/17451)
+2026-12-07T04:16:08.2502666Z Updating files:  23% (4014/17451)
+2026-12-07T04:16:08.2720092Z Updating files:  24% (4189/17451)
+2026-12-07T04:16:08.2795620Z Updating files:  25% (4363/17451)
+2026-12-07T04:16:08.2885092Z Updating files:  26% (4538/17451)
+2026-12-07T04:16:08.2966614Z Updating files:  27% (4712/17451)
+2026-12-07T04:16:08.3043823Z Updating files:  28% (4887/17451)
+2026-12-07T04:16:08.3118298Z Updating files:  29% (5061/17451)
+2026-12-07T04:16:08.3196105Z Updating files:  30% (5236/17451)
+2026-12-07T04:16:08.3256762Z Updating files:  31% (5410/17451)
+2026-12-07T04:16:08.3321983Z Updating files:  32% (5585/17451)
+2026-12-07T04:16:08.3406826Z Updating files:  33% (5759/17451)
+2026-12-07T04:16:08.3516977Z Updating files:  34% (5934/17451)
+2026-12-07T04:16:08.3635425Z Updating files:  35% (6108/17451)
+2026-12-07T04:16:08.4001250Z Updating files:  36% (6283/17451)
+2026-12-07T04:16:08.4033739Z Updating files:  37% (6457/17451)
+2026-12-07T04:16:08.4104577Z Updating files:  37% (6503/17451)
+2026-12-07T04:16:08.4188143Z Updating files:  38% (6632/17451)
+2026-12-07T04:16:08.4511413Z Updating files:  39% (6806/17451)
+2026-12-07T04:16:08.4685276Z Updating files:  40% (6981/17451)
+2026-12-07T04:16:08.4784577Z Updating files:  41% (7155/17451)
+2026-12-07T04:16:08.4868371Z Updating files:  42% (7330/17451)
+2026-12-07T04:16:08.4963782Z Updating files:  43% (7504/17451)
+2026-12-07T04:16:08.5017946Z Updating files:  44% (7679/17451)
+2026-12-07T04:16:08.5072842Z Updating files:  45% (7853/17451)
+2026-12-07T04:16:08.5148842Z Updating files:  46% (8028/17451)
+2026-12-07T04:16:08.5252268Z Updating files:  47% (8202/17451)
+2026-12-07T04:16:08.5476365Z Updating files:  48% (8377/17451)
+2026-12-07T04:16:08.9327575Z Updating files:  49% (8551/17451)
+2026-12-07T04:16:09.3086614Z Updating files:  50% (8726/17451)
+2026-12-07T04:16:09.3191070Z Updating files:  51% (8901/17451)
+2026-12-07T04:16:09.3281790Z Updating files:  52% (9075/17451)
+2026-12-07T04:16:09.3356036Z Updating files:  53% (9250/17451)
+2026-12-07T04:16:09.3486752Z Updating files:  54% (9424/17451)
+2026-12-07T04:16:09.3571143Z Updating files:  55% (9599/17451)
+2026-12-07T04:16:09.3630601Z Updating files:  56% (9773/17451)
+2026-12-07T04:16:09.3700728Z Updating files:  57% (9948/17451)
+2026-12-07T04:16:09.3789968Z Updating files:  58% (10122/17451)
+2026-12-07T04:16:09.3890613Z Updating files:  59% (10297/17451)
+2026-12-07T04:16:09.3990194Z Updating files:  60% (10471/17451)
+2026-12-07T04:16:09.4033828Z Updating files:  61% (10646/17451)
+2026-12-07T04:16:09.4069188Z Updating files:  61% (10738/17451)
+2026-12-07T04:16:09.4148054Z Updating files:  62% (10820/17451)
+2026-12-07T04:16:09.4229772Z Updating files:  63% (10995/17451)
+2026-12-07T04:16:09.4339066Z Updating files:  64% (11169/17451)
+2026-12-07T04:16:09.4435562Z Updating files:  65% (11344/17451)
+2026-12-07T04:16:09.4515107Z Updating files:  66% (11518/17451)
+2026-12-07T04:16:09.4578931Z Updating files:  67% (11693/17451)
+2026-12-07T04:16:09.4966283Z Updating files:  68% (11867/17451)
+2026-12-07T04:16:09.5029983Z Updating files:  69% (12042/17451)
+2026-12-07T04:16:09.5290649Z Updating files:  70% (12216/17451)
+2026-12-07T04:16:09.5504030Z Updating files:  71% (12391/17451)
+2026-12-07T04:16:09.5567555Z Updating files:  72% (12565/17451)
+2026-12-07T04:16:09.5638284Z Updating files:  73% (12740/17451)
+2026-12-07T04:16:09.5706239Z Updating files:  74% (12914/17451)
+2026-12-07T04:16:09.5782898Z Updating files:  75% (13089/17451)
+2026-12-07T04:16:09.5897342Z Updating files:  76% (13263/17451)
+2026-12-07T04:16:09.5982832Z Updating files:  77% (13438/17451)
+2026-12-07T04:16:09.6054999Z Updating files:  78% (13612/17451)
+2026-12-07T04:16:09.6349637Z Updating files:  79% (13787/17451)
+2026-12-07T04:16:09.6464631Z Updating files:  80% (13961/17451)
+2026-12-07T04:16:09.6529044Z Updating files:  81% (14136/17451)
+2026-12-07T04:16:09.7292088Z Updating files:  82% (14310/17451)
+2026-12-07T04:16:09.7366297Z Updating files:  83% (14485/17451)
+2026-12-07T04:16:09.7444962Z Updating files:  84% (14659/17451)
+2026-12-07T04:16:09.7516498Z Updating files:  85% (14834/17451)
+2026-12-07T04:16:09.7600619Z Updating files:  86% (15008/17451)
+2026-12-07T04:16:09.7678800Z Updating files:  87% (15183/17451)
+2026-12-07T04:16:09.7759843Z Updating files:  88% (15357/17451)
+2026-12-07T04:16:09.7831440Z Updating files:  89% (15532/17451)
+2026-12-07T04:16:09.7899279Z Updating files:  90% (15706/17451)
+2026-12-07T04:16:09.7975324Z Updating files:  91% (15881/17451)
+2026-12-07T04:16:09.8116871Z Updating files:  92% (16055/17451)
+2026-12-07T04:16:09.8187932Z Updating files:  93% (16230/17451)
+2026-12-07T04:16:09.8259523Z Updating files:  94% (16404/17451)
+2026-12-07T04:16:09.8318950Z Updating files:  95% (16579/17451)
+2026-12-07T04:16:09.8417056Z Updating files:  96% (16753/17451)
+2026-12-07T04:16:09.8507336Z Updating files:  97% (16928/17451)
+2026-12-07T04:16:09.9577029Z Updating files:  98% (17102/17451)
+2026-12-07T04:16:10.0518417Z Updating files:  99% (17277/17451)
+2026-12-07T04:16:10.0518832Z Updating files: 100% (17451/17451)
+2026-12-07T04:16:10.0519199Z Updating files: 100% (17451/17451), done.
+2026-12-07T04:16:10.1444385Z Note: switching to 'e854c7360fb0ba3e3f98d7b10f7097ca844abe0d'.
+2026-12-07T04:16:10.1444900Z 
+2026-12-07T04:16:10.1445407Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T04:16:10.1445893Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T04:16:10.1446386Z state without impacting any branches by switching back to a branch.
+2026-12-07T04:16:10.1446681Z 
+2026-12-07T04:16:10.1446876Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T04:16:10.1447385Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T04:16:10.1447673Z 
+2026-12-07T04:16:10.1447784Z   git switch -c <new-branch-name>
+2026-12-07T04:16:10.1447990Z 
+2026-12-07T04:16:10.1448107Z Or undo this operation with:
+2026-12-07T04:16:10.1448281Z 
+2026-12-07T04:16:10.1448383Z   git switch -
+2026-12-07T04:16:10.1448506Z 
+2026-12-07T04:16:10.1449143Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T04:16:10.1449492Z 
+2026-12-07T04:16:10.1449775Z HEAD is now at e854c736 Qualify Oracle Solidity suites through their scoped import closure
+2026-12-07T04:16:10.1624040Z ##[endgroup]
+2026-12-07T04:16:10.1671947Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T04:16:10.1703596Z e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:10.1712435Z ##[group]Removing auth
+2026-12-07T04:16:10.1715813Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:16:10.1749964Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:16:10.1976803Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:16:10.2004333Z http.https://github.com/.extraheader
+2026-12-07T04:16:10.2009834Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T04:16:10.2449514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:16:10.2678901Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:16:10.2712399Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:16:10.2930052Z ##[endgroup]
+2026-12-07T04:16:10.3168726Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-07T04:16:10.3169041Z with:
+2026-12-07T04:16:10.3169215Z   python-version: 3.13.5
+2026-12-07T04:16:10.3169408Z   check-latest: false
+2026-12-07T04:16:10.3171280Z   token: ***
+2026-12-07T04:16:10.3171457Z   update-environment: true
+2026-12-07T04:16:10.3171655Z   allow-prereleases: false
+2026-12-07T04:16:10.3171991Z   freethreaded: false
+2026-12-07T04:16:10.3172158Z ##[endgroup]
+2026-12-07T04:16:10.4264225Z ##[group]Installed versions
+2026-12-07T04:16:10.4279124Z Version 3.13.5 was not found in the local cache
+2026-12-07T04:16:10.4622730Z (node:2216) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:10.4623867Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:11.0451040Z Version 3.13.5 is available for downloading
+2026-12-07T04:16:11.0451656Z Download from "https://github.com/actions/python-versions/releases/download/3.13.5-15601068749/python-3.13.5-linux-24.04-x64.tar.gz"
+2026-12-07T04:16:11.7646290Z Extract downloaded archive
+2026-12-07T04:16:11.7764571Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d2868dd5-a669-419a-a824-c8c9c8e5bad9 -f /home/runner/work/_temp/f8005f74-9419-4e14-b05f-629042d1bde6
+2026-12-07T04:16:13.6268337Z Execute installation script
+2026-12-07T04:16:13.6372317Z Check if Python hostedtoolcache folder exist...
+2026-12-07T04:16:13.6375509Z Create Python 3.13.5 folder
+2026-12-07T04:16:13.6385556Z Copy Python binaries to hostedtoolcache folder
+2026-12-07T04:16:14.0153803Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-07T04:16:14.0189412Z Upgrading pip...
+2026-12-07T04:16:19.1357258Z Looking in links: /tmp/tmp9hr2n8u4
+2026-12-07T04:16:19.1360075Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.5/x64/lib/python3.13/site-packages (25.1.1)
+2026-12-07T04:16:20.0566050Z Collecting pip
+2026-12-07T04:16:20.0921635Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-07T04:16:20.1037668Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-07T04:16:20.1652716Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 39.8 MB/s eta 0:00:00
+2026-12-07T04:16:20.1653269Z 
+2026-12-07T04:16:20.1787190Z Installing collected packages: pip
+2026-12-07T04:16:20.1788591Z Attempting uninstall: pip
+2026-12-07T04:16:20.1808036Z Found existing installation: pip 25.1.1
+2026-12-07T04:16:20.2041353Z Uninstalling pip-25.1.1:
+2026-12-07T04:16:20.2081773Z Successfully uninstalled pip-25.1.1
+2026-12-07T04:16:21.0087144Z Successfully installed pip-26.3
+2026-12-07T04:16:21.0546029Z Create complete file
+2026-12-07T04:16:21.0583773Z Successfully set up CPython (3.13.5)
+2026-12-07T04:16:21.0584597Z ##[endgroup]
+2026-12-07T04:16:21.0771672Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T04:16:21.0772068Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T04:16:21.0816310Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:21.0816526Z env:
+2026-12-07T04:16:21.0816753Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0817103Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:21.0817448Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0817754Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0818098Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0818392Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:21.0818681Z   EXPECTED_SHA: e854c7360fb0ba3e3f98d7b10f7097ca844abe0d
+2026-12-07T04:16:21.0818920Z ##[endgroup]
+2026-12-07T04:16:21.0944579Z ##[group]Run python3 scripts/verify-420oracle-audit.py
+2026-12-07T04:16:21.0944917Z [36;1mpython3 scripts/verify-420oracle-audit.py[0m
+2026-12-07T04:16:21.0980144Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:21.0980348Z env:
+2026-12-07T04:16:21.0980570Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0980900Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:21.0981220Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0981507Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0981968Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.0982257Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:21.0982503Z ##[endgroup]
+2026-12-07T04:16:21.1257022Z {
+2026-12-07T04:16:21.1257283Z   "pass": true,
+2026-12-07T04:16:21.1257532Z   "errors": [],
+2026-12-07T04:16:21.1257781Z   "required_artifacts": 22,
+2026-12-07T04:16:21.1258050Z   "frozen_invariants": 18,
+2026-12-07T04:16:21.1258316Z   "runtime_interface": "contracts/src/interfaces/IOracle420.sol",
+2026-12-07T04:16:21.1258688Z   "legacy_frozen_interface": "contracts/src/interfaces/genesis/IOracle420.sol",
+2026-12-07T04:16:21.1258999Z   "service_id": "420/service/oracle/v1",
+2026-12-07T04:16:21.1259214Z   "fixed_genesis_address": null
+2026-12-07T04:16:21.1259407Z }
+2026-12-07T04:16:21.1318994Z ##[group]Run python3 scripts/verify-genesis-interface-layer.py
+2026-12-07T04:16:21.1319371Z [36;1mpython3 scripts/verify-genesis-interface-layer.py[0m
+2026-12-07T04:16:21.1358083Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:21.1358302Z env:
+2026-12-07T04:16:21.1358517Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.1358862Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:16:21.1359181Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.1359481Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.1359763Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:16:21.1360055Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:16:21.1360311Z ##[endgroup]
+2026-12-07T04:16:21.1642910Z {
+2026-12-07T04:16:21.1643345Z   "pass": true,
+2026-12-07T04:16:21.1643609Z   "errors": [],
+2026-12-07T04:16:21.1643966Z   "status": "FROZEN_V1_0",
+2026-12-07T04:16:21.1644261Z   "version": "1.0.0",
+2026-12-07T04:16:21.1644523Z   "interfaces": 25,
+2026-12-07T04:16:21.1644784Z   "dependency_suites": 11,
+2026-12-07T04:16:21.1645380Z   "protocol_registry_interface_sha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224"
+2026-12-07T04:16:21.1646017Z }
+2026-12-07T04:16:21.1762877Z Post job cleanup.
+2026-12-07T04:16:21.2738523Z (node:2306) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:21.2739129Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:21.2959435Z Post job cleanup.
+2026-12-07T04:16:21.3685929Z [command]/usr/bin/git version
+2026-12-07T04:16:21.3728442Z git version 2.56.1
+2026-12-07T04:16:21.3760230Z Temporarily overriding HOME='/home/runner/work/_temp/e9446997-a244-4393-a66f-d4fe27107b8f' before making global git config changes
+2026-12-07T04:16:21.3761314Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:16:21.3765421Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:16:21.3800269Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:16:21.3832283Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:16:21.4096774Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:16:21.4133581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:16:21.4403591Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:16:21.4486284Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:16:21.4873379Z Cleaning up orphan processes
+2026-12-07T04:16:21.5198051Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,1048 @@
+﻿2026-12-07T04:15:43.0310967Z Current runner version: '2.338.2'
+2026-12-07T04:15:43.0328188Z ##[group]Runner Image Provisioner
+2026-12-07T04:15:43.0328800Z Hosted Compute Agent
+2026-12-07T04:15:43.0329249Z Version: 20261111.635
+2026-12-07T04:15:43.0329691Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T04:15:43.0330208Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T04:15:43.0330713Z Worker ID: {a406267f-08eb-45ac-bf83-c90c6cb79f32}
+2026-12-07T04:15:43.0331205Z Region: us-east-1
+2026-12-07T04:15:43.0331585Z Cloud: AWS
+2026-12-07T04:15:43.0331974Z ##[endgroup]
+2026-12-07T04:15:43.0333311Z ##[group]Operating System
+2026-12-07T04:15:43.0333768Z Ubuntu
+2026-12-07T04:15:43.0334123Z 24.04.5
+2026-12-07T04:15:43.0334480Z LTS
+2026-12-07T04:15:43.0334829Z ##[endgroup]
+2026-12-07T04:15:43.0335208Z ##[group]Runner Image
+2026-12-07T04:15:43.0335635Z Image: ubuntu-24.04
+2026-12-07T04:15:43.0336018Z Version: 20261129.29.1
+2026-12-07T04:15:43.0336933Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T04:15:43.0337992Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T04:15:43.0338674Z ##[endgroup]
+2026-12-07T04:15:43.0340922Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T04:15:43.0342987Z Actions: write
+2026-12-07T04:15:43.0343413Z ArtifactMetadata: write
+2026-12-07T04:15:43.0343865Z Attestations: write
+2026-12-07T04:15:43.0344261Z Checks: write
+2026-12-07T04:15:43.0344652Z CodeQuality: write
+2026-12-07T04:15:43.0345069Z Contents: write
+2026-12-07T04:15:43.0345467Z CopilotRequests: write
+2026-12-07T04:15:43.0345913Z Deployments: write
+2026-12-07T04:15:43.0346292Z Discussions: write
+2026-12-07T04:15:43.0346793Z Drives: write
+2026-12-07T04:15:43.0347174Z Issues: write
+2026-12-07T04:15:43.0347623Z Metadata: read
+2026-12-07T04:15:43.0348004Z Models: read
+2026-12-07T04:15:43.0348374Z Packages: write
+2026-12-07T04:15:43.0348730Z Pages: write
+2026-12-07T04:15:43.0349176Z PullRequests: write
+2026-12-07T04:15:43.0349633Z RepositoryProjects: write
+2026-12-07T04:15:43.0350081Z SecurityEvents: write
+2026-12-07T04:15:43.0350471Z Statuses: write
+2026-12-07T04:15:43.0350860Z VulnerabilityAlerts: read
+2026-12-07T04:15:43.0351280Z ##[endgroup]
+2026-12-07T04:15:43.0353391Z Secret source: Actions
+2026-12-07T04:15:43.0354055Z Cache mode: write
+2026-12-07T04:15:43.0354526Z Prepare workflow directory
+2026-12-07T04:15:43.0618258Z Prepare all required actions
+2026-12-07T04:15:43.0669330Z Getting action download info
+2026-12-07T04:15:43.2177761Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T04:15:44.1566268Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T04:15:44.3978163Z Complete job name: test
+2026-12-07T04:15:44.4715490Z ##[group]Run actions/checkout@v4
+2026-12-07T04:15:44.4716582Z with:
+2026-12-07T04:15:44.4717401Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:44.4724795Z   token: ***
+2026-12-07T04:15:44.4725574Z   ssh-strict: true
+2026-12-07T04:15:44.4726324Z   ssh-user: git
+2026-12-07T04:15:44.4727073Z   persist-credentials: true
+2026-12-07T04:15:44.4727890Z   clean: true
+2026-12-07T04:15:44.4728630Z   sparse-checkout-cone-mode: true
+2026-12-07T04:15:44.4729520Z   fetch-depth: 1
+2026-12-07T04:15:44.4730302Z   fetch-tags: false
+2026-12-07T04:15:44.4731057Z   show-progress: true
+2026-12-07T04:15:44.4731831Z   lfs: false
+2026-12-07T04:15:44.4732785Z   submodules: false
+2026-12-07T04:15:44.4733544Z   set-safe-directory: true
+2026-12-07T04:15:44.4734419Z   allow-unsafe-pr-checkout: false
+2026-12-07T04:15:44.4735502Z ##[endgroup]
+2026-12-07T04:15:47.0715916Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:15:47.0717214Z ##[group]Getting Git version info
+2026-12-07T04:15:47.0717831Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:47.0718459Z [command]/usr/bin/git version
+2026-12-07T04:15:47.3741878Z git version 2.56.1
+2026-12-07T04:15:47.3756419Z ##[endgroup]
+2026-12-07T04:15:47.3766653Z Temporarily overriding HOME='/home/runner/work/_temp/01360a4c-fdd8-441e-9b35-f23e80b866eb' before making global git config changes
+2026-12-07T04:15:47.3767342Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:15:47.3770358Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:47.4166635Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:15:47.4169036Z ##[group]Initializing the repository
+2026-12-07T04:15:47.4173445Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:15:47.4884456Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T04:15:47.4885460Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T04:15:47.4886055Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T04:15:47.4886600Z hint: call:
+2026-12-07T04:15:47.4887297Z hint:
+2026-12-07T04:15:47.4888164Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T04:15:47.4888497Z hint:
+2026-12-07T04:15:47.4888814Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T04:15:47.4889282Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T04:15:47.4889680Z hint:
+2026-12-07T04:15:47.4889961Z hint: 	git branch -m <name>
+2026-12-07T04:15:47.4890222Z hint:
+2026-12-07T04:15:47.4894946Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T04:15:47.4895723Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T04:15:47.4902187Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:15:47.4937595Z ##[endgroup]
+2026-12-07T04:15:47.4938113Z ##[group]Disabling automatic garbage collection
+2026-12-07T04:15:47.4939966Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T04:15:47.4961343Z ##[endgroup]
+2026-12-07T04:15:47.4961746Z ##[group]Setting up auth
+2026-12-07T04:15:47.4966054Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:15:47.4990828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:15:47.8540621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:15:47.8560656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:15:47.8707995Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:15:47.8731579Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:15:47.8877317Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T04:15:47.8901760Z ##[endgroup]
+2026-12-07T04:15:47.8902379Z ##[group]Fetching the repository
+2026-12-07T04:15:47.8912590Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +31f686ce145a006cfb973494d44d97769aa5a626:refs/remotes/pull/1584/merge
+2026-12-07T04:16:08.0751749Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:16:08.0753346Z  * [new ref]           31f686ce145a006cfb973494d44d97769aa5a626 -> pull/1584/merge
+2026-12-07T04:16:08.0755225Z ##[endgroup]
+2026-12-07T04:16:08.0755627Z ##[group]Determining the checkout info
+2026-12-07T04:16:08.0756333Z ##[endgroup]
+2026-12-07T04:16:08.0761588Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T04:16:08.0823205Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T04:16:08.0857633Z ##[group]Checking out the ref
+2026-12-07T04:16:08.0861325Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1584/merge
+2026-12-07T04:16:09.3548330Z Updating files:  16% (2834/17451)
+2026-12-07T04:16:09.7583211Z Updating files:  17% (2967/17451)
+2026-12-07T04:16:09.8622894Z Updating files:  18% (3142/17451)
+2026-12-07T04:16:10.1091214Z Updating files:  19% (3316/17451)
+2026-12-07T04:16:10.1837939Z Updating files:  19% (3410/17451)
+2026-12-07T04:16:10.2620053Z Updating files:  20% (3491/17451)
+2026-12-07T04:16:10.3331817Z Updating files:  21% (3665/17451)
+2026-12-07T04:16:10.3356407Z Updating files:  22% (3840/17451)
+2026-12-07T04:16:10.3391293Z Updating files:  23% (4014/17451)
+2026-12-07T04:16:10.3624514Z Updating files:  24% (4189/17451)
+2026-12-07T04:16:10.3675167Z Updating files:  25% (4363/17451)
+2026-12-07T04:16:10.3750193Z Updating files:  26% (4538/17451)
+2026-12-07T04:16:10.3811017Z Updating files:  27% (4712/17451)
+2026-12-07T04:16:10.3867315Z Updating files:  28% (4887/17451)
+2026-12-07T04:16:10.3921802Z Updating files:  29% (5061/17451)
+2026-12-07T04:16:10.3976992Z Updating files:  30% (5236/17451)
+2026-12-07T04:16:10.4014422Z Updating files:  31% (5410/17451)
+2026-12-07T04:16:10.4059671Z Updating files:  32% (5585/17451)
+2026-12-07T04:16:10.4124862Z Updating files:  33% (5759/17451)
+2026-12-07T04:16:10.4218809Z Updating files:  34% (5934/17451)
+2026-12-07T04:16:10.4298090Z Updating files:  35% (6108/17451)
+2026-12-07T04:16:10.4723959Z Updating files:  36% (6283/17451)
+2026-12-07T04:16:10.4809772Z Updating files:  37% (6457/17451)
+2026-12-07T04:16:10.4880086Z Updating files:  38% (6632/17451)
+2026-12-07T04:16:10.5228381Z Updating files:  39% (6806/17451)
+2026-12-07T04:16:10.5396074Z Updating files:  40% (6981/17451)
+2026-12-07T04:16:10.5473430Z Updating files:  41% (7155/17451)
+2026-12-07T04:16:10.5538915Z Updating files:  42% (7330/17451)
+2026-12-07T04:16:10.5614453Z Updating files:  43% (7504/17451)
+2026-12-07T04:16:10.5648173Z Updating files:  44% (7679/17451)
+2026-12-07T04:16:10.5682396Z Updating files:  45% (7853/17451)
+2026-12-07T04:16:10.5740207Z Updating files:  46% (8028/17451)
+2026-12-07T04:16:10.5826854Z Updating files:  47% (8202/17451)
+2026-12-07T04:16:10.6075572Z Updating files:  48% (8377/17451)
+2026-12-07T04:16:11.0694560Z Updating files:  49% (8551/17451)
+2026-12-07T04:16:11.2328873Z Updating files:  50% (8726/17451)
+2026-12-07T04:16:11.5085503Z Updating files:  50% (8811/17451)
+2026-12-07T04:16:11.5172674Z Updating files:  51% (8901/17451)
+2026-12-07T04:16:11.5246013Z Updating files:  52% (9075/17451)
+2026-12-07T04:16:11.5304936Z Updating files:  53% (9250/17451)
+2026-12-07T04:16:11.5441208Z Updating files:  54% (9424/17451)
+2026-12-07T04:16:11.5520646Z Updating files:  55% (9599/17451)
+2026-12-07T04:16:11.5560255Z Updating files:  56% (9773/17451)
+2026-12-07T04:16:11.5611281Z Updating files:  57% (9948/17451)
+2026-12-07T04:16:11.5683606Z Updating files:  58% (10122/17451)
+2026-12-07T04:16:11.5772997Z Updating files:  59% (10297/17451)
+2026-12-07T04:16:11.5856824Z Updating files:  60% (10471/17451)
+2026-12-07T04:16:11.5915512Z Updating files:  61% (10646/17451)
+2026-12-07T04:16:11.5976857Z Updating files:  62% (10820/17451)
+2026-12-07T04:16:11.6040487Z Updating files:  63% (10995/17451)
+2026-12-07T04:16:11.6136685Z Updating files:  64% (11169/17451)
+2026-12-07T04:16:11.6215679Z Updating files:  65% (11344/17451)
+2026-12-07T04:16:11.6276176Z Updating files:  66% (11518/17451)
+2026-12-07T04:16:11.6320495Z Updating files:  67% (11693/17451)
+2026-12-07T04:16:11.6764721Z Updating files:  68% (11867/17451)
+2026-12-07T04:16:11.6808928Z Updating files:  69% (12042/17451)
+2026-12-07T04:16:11.7083589Z Updating files:  70% (12216/17451)
+2026-12-07T04:16:11.7302470Z Updating files:  71% (12391/17451)
+2026-12-07T04:16:11.7347777Z Updating files:  72% (12565/17451)
+2026-12-07T04:16:11.7395478Z Updating files:  73% (12740/17451)
+2026-12-07T04:16:11.7441319Z Updating files:  74% (12914/17451)
+2026-12-07T04:16:11.7500506Z Updating files:  75% (13089/17451)
+2026-12-07T04:16:11.7609507Z Updating files:  76% (13263/17451)
+2026-12-07T04:16:11.7682868Z Updating files:  77% (13438/17451)
+2026-12-07T04:16:11.7729162Z Updating files:  78% (13612/17451)
+2026-12-07T04:16:11.8045330Z Updating files:  79% (13787/17451)
+2026-12-07T04:16:11.8135412Z Updating files:  80% (13961/17451)
+2026-12-07T04:16:11.8177121Z Updating files:  81% (14136/17451)
+2026-12-07T04:16:11.9115901Z Updating files:  82% (14310/17451)
+2026-12-07T04:16:11.9169979Z Updating files:  83% (14485/17451)
+2026-12-07T04:16:11.9233983Z Updating files:  84% (14659/17451)
+2026-12-07T04:16:11.9285540Z Updating files:  85% (14834/17451)
+2026-12-07T04:16:11.9342933Z Updating files:  86% (15008/17451)
+2026-12-07T04:16:11.9401458Z Updating files:  87% (15183/17451)
+2026-12-07T04:16:11.9461746Z Updating files:  88% (15357/17451)
+2026-12-07T04:16:11.9511939Z Updating files:  89% (15532/17451)
+2026-12-07T04:16:11.9559185Z Updating files:  90% (15706/17451)
+2026-12-07T04:16:11.9618453Z Updating files:  91% (15881/17451)
+2026-12-07T04:16:11.9748776Z Updating files:  92% (16055/17451)
+2026-12-07T04:16:11.9799589Z Updating files:  93% (16230/17451)
+2026-12-07T04:16:11.9849090Z Updating files:  94% (16404/17451)
+2026-12-07T04:16:11.9885055Z Updating files:  95% (16579/17451)
+2026-12-07T04:16:11.9960349Z Updating files:  96% (16753/17451)
+2026-12-07T04:16:12.0031868Z Updating files:  97% (16928/17451)
+2026-12-07T04:16:12.0094156Z Updating files:  98% (17102/17451)
+2026-12-07T04:16:12.0697448Z Updating files:  99% (17277/17451)
+2026-12-07T04:16:12.0697940Z Updating files: 100% (17451/17451)
+2026-12-07T04:16:12.0698472Z Updating files: 100% (17451/17451), done.
+2026-12-07T04:16:12.0826736Z Note: switching to 'refs/remotes/pull/1584/merge'.
+2026-12-07T04:16:12.0827268Z 
+2026-12-07T04:16:12.0827525Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T04:16:12.0828310Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T04:16:12.0828965Z state without impacting any branches by switching back to a branch.
+2026-12-07T04:16:12.0829272Z 
+2026-12-07T04:16:12.0829842Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T04:16:12.0830390Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T04:16:12.0830714Z 
+2026-12-07T04:16:12.0830852Z   git switch -c <new-branch-name>
+2026-12-07T04:16:12.0831078Z 
+2026-12-07T04:16:12.0831220Z Or undo this operation with:
+2026-12-07T04:16:12.0831480Z 
+2026-12-07T04:16:12.0831621Z   git switch -
+2026-12-07T04:16:12.0831769Z 
+2026-12-07T04:16:12.0832179Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T04:16:12.0832506Z 
+2026-12-07T04:16:12.0833074Z HEAD is now at 31f686ce Merge e854c7360fb0ba3e3f98d7b10f7097ca844abe0d into 5ab5d3c6b8146497ff601bf5ffde08f5d991ee8a
+2026-12-07T04:16:12.0934558Z ##[endgroup]
+2026-12-07T04:16:12.0968792Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T04:16:12.0990351Z 31f686ce145a006cfb973494d44d97769aa5a626
+2026-12-07T04:16:12.1195105Z ##[group]Run actions/setup-node@v4
+2026-12-07T04:16:12.1195390Z with:
+2026-12-07T04:16:12.1195608Z   node-version: 22
+2026-12-07T04:16:12.1195824Z   always-auth: false
+2026-12-07T04:16:12.1196067Z   check-latest: false
+2026-12-07T04:16:12.1198073Z   token: ***
+2026-12-07T04:16:12.1198301Z ##[endgroup]
+2026-12-07T04:16:12.3333972Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-07T04:16:12.3337423Z (node:2147) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:12.3338160Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:12.3338988Z ##[group]Environment details
+2026-12-07T04:16:14.4024304Z node: v22.23.5
+2026-12-07T04:16:14.4024639Z npm: 10.9.9
+2026-12-07T04:16:14.4024894Z yarn: 1.22.22
+2026-12-07T04:16:14.4026037Z ##[endgroup]
+2026-12-07T04:16:14.4129871Z ##[group]Run npm install --no-package-lock
+2026-12-07T04:16:14.4130411Z [36;1mnpm install --no-package-lock[0m
+2026-12-07T04:16:14.8340104Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:14.8340414Z ##[endgroup]
+2026-12-07T04:16:16.8424635Z 
+2026-12-07T04:16:16.8432957Z added 3 packages, and audited 4 packages in 2s
+2026-12-07T04:16:16.8433585Z 
+2026-12-07T04:16:16.8433847Z found 0 vulnerabilities
+2026-12-07T04:16:16.8661605Z ##[group]Run npm test
+2026-12-07T04:16:16.8661949Z [36;1mnpm test[0m
+2026-12-07T04:16:16.8689512Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:16:16.8689813Z ##[endgroup]
+2026-12-07T04:16:16.9399155Z 
+2026-12-07T04:16:16.9399772Z > @420/automation@0.1.0 test
+2026-12-07T04:16:16.9400314Z > npm run build && node --test dist/test/*.test.js
+2026-12-07T04:16:16.9400727Z 
+2026-12-07T04:16:17.0081128Z 
+2026-12-07T04:16:17.0081937Z > @420/automation@0.1.0 build
+2026-12-07T04:16:17.0082619Z > tsc -p tsconfig.json
+2026-12-07T04:16:17.0082824Z 
+2026-12-07T04:16:18.3623752Z TAP version 13
+2026-12-07T04:16:18.4187722Z # Subtest: AUT-9 authenticates scoped application credentials without storing raw material
+2026-12-07T04:16:18.4207882Z ok 1 - AUT-9 authenticates scoped application credentials without storing raw material
+2026-12-07T04:16:18.4214722Z   ---
+2026-12-07T04:16:18.4215502Z   duration_ms: 2.662324
+2026-12-07T04:16:18.4216103Z   type: 'test'
+2026-12-07T04:16:18.4218499Z   ...
+2026-12-07T04:16:18.4219379Z # Subtest: AUT-9 rejects wrong audience, scope, binding, terminal and expired records
+2026-12-07T04:16:18.4220200Z ok 2 - AUT-9 rejects wrong audience, scope, binding, terminal and expired records
+2026-12-07T04:16:18.4226300Z   ---
+2026-12-07T04:16:18.4226969Z   duration_ms: 0.689937
+2026-12-07T04:16:18.4227446Z   type: 'test'
+2026-12-07T04:16:18.4231468Z   ...
+2026-12-07T04:16:18.4232361Z # Subtest: AUT-9 read surfaces filter jobs by application binding
+2026-12-07T04:16:18.4233111Z ok 3 - AUT-9 read surfaces filter jobs by application binding
+2026-12-07T04:16:18.4233704Z   ---
+2026-12-07T04:16:18.4234085Z   duration_ms: 6.957896
+2026-12-07T04:16:18.4234531Z   type: 'test'
+2026-12-07T04:16:18.4234916Z   ...
+2026-12-07T04:16:18.4235493Z # Subtest: AUT-9 submit and manage scopes are separate and binding-aware
+2026-12-07T04:16:18.4236391Z ok 4 - AUT-9 submit and manage scopes are separate and binding-aware
+2026-12-07T04:16:18.4260934Z   ---
+2026-12-07T04:16:18.4261504Z   duration_ms: 0.469012
+2026-12-07T04:16:18.4262254Z   type: 'test'
+2026-12-07T04:16:18.4262755Z   ...
+2026-12-07T04:16:18.4267701Z # Subtest: AUT-9 admin crosses service bindings but not AUT-1 validation
+2026-12-07T04:16:18.4268642Z ok 5 - AUT-9 admin crosses service bindings but not AUT-1 validation
+2026-12-07T04:16:18.4269230Z   ---
+2026-12-07T04:16:18.4269602Z   duration_ms: 0.319617
+2026-12-07T04:16:18.4270215Z   type: 'test'
+2026-12-07T04:16:18.4270635Z   ...
+2026-12-07T04:16:18.4276309Z # Subtest: AUT-9 rejects unauthenticated and over-fielded requests
+2026-12-07T04:16:18.4277110Z ok 6 - AUT-9 rejects unauthenticated and over-fielded requests
+2026-12-07T04:16:18.4277687Z   ---
+2026-12-07T04:16:18.4278108Z   duration_ms: 0.219071
+2026-12-07T04:16:18.4278539Z   type: 'test'
+2026-12-07T04:16:18.4278910Z   ...
+2026-12-07T04:16:18.4279524Z # Subtest: AUT-0 default architecture is valid and pinned to chain 420
+2026-12-07T04:16:18.4280338Z ok 7 - AUT-0 default architecture is valid and pinned to chain 420
+2026-12-07T04:16:18.4280876Z   ---
+2026-12-07T04:16:18.4281264Z   duration_ms: 1.419949
+2026-12-07T04:16:18.4281662Z   type: 'test'
+2026-12-07T04:16:18.4282352Z   ...
+2026-12-07T04:16:18.4282925Z # Subtest: triggers never grant ambient execution authority
+2026-12-07T04:16:18.4289108Z ok 8 - triggers never grant ambient execution authority
+2026-12-07T04:16:18.4289678Z   ---
+2026-12-07T04:16:18.4290065Z   duration_ms: 0.137837
+2026-12-07T04:16:18.4290501Z   type: 'test'
+2026-12-07T04:16:18.4290910Z   ...
+2026-12-07T04:16:18.4291477Z # Subtest: workers cannot custody user keys or sign user transactions
+2026-12-07T04:16:18.4292668Z ok 9 - workers cannot custody user keys or sign user transactions
+2026-12-07T04:16:18.4293479Z   ---
+2026-12-07T04:16:18.4309987Z   duration_ms: 1.179379
+2026-12-07T04:16:18.4310523Z   type: 'test'
+2026-12-07T04:16:18.4311005Z   ...
+2026-12-07T04:16:18.4311467Z # Subtest: workers cannot invent execution intent
+2026-12-07T04:16:18.4312203Z ok 10 - workers cannot invent execution intent
+2026-12-07T04:16:18.4313007Z   ---
+2026-12-07T04:16:18.4313412Z   duration_ms: 0.154151
+2026-12-07T04:16:18.4313821Z   type: 'test'
+2026-12-07T04:16:18.4314296Z   ...
+2026-12-07T04:16:18.4314888Z # Subtest: automation cannot become chain, finality, bridge, or Engine authority
+2026-12-07T04:16:18.4315921Z ok 11 - automation cannot become chain, finality, bridge, or Engine authority
+2026-12-07T04:16:18.4316485Z   ---
+2026-12-07T04:16:18.4316887Z   duration_ms: 0.126529
+2026-12-07T04:16:18.4317376Z   type: 'test'
+2026-12-07T04:16:18.4317833Z   ...
+2026-12-07T04:16:18.4318512Z # Subtest: all planned trigger classes are explicit
+2026-12-07T04:16:18.4319157Z ok 12 - all planned trigger classes are explicit
+2026-12-07T04:16:18.4319688Z   ---
+2026-12-07T04:16:18.4320113Z   duration_ms: 0.222219
+2026-12-07T04:16:18.4320514Z   type: 'test'
+2026-12-07T04:16:18.4321103Z   ...
+2026-12-07T04:16:18.4321718Z # Subtest: validator fails closed when a forbidden authority is enabled
+2026-12-07T04:16:18.4322677Z ok 13 - validator fails closed when a forbidden authority is enabled
+2026-12-07T04:16:18.4323281Z   ---
+2026-12-07T04:16:18.4323661Z   duration_ms: 0.247388
+2026-12-07T04:16:18.4324163Z   type: 'test'
+2026-12-07T04:16:18.4324515Z   ...
+2026-12-07T04:16:18.4325022Z # Subtest: validator rejects wrong-chain configuration
+2026-12-07T04:16:18.4325622Z ok 14 - validator rejects wrong-chain configuration
+2026-12-07T04:16:18.4326104Z   ---
+2026-12-07T04:16:18.4326513Z   duration_ms: 0.163475
+2026-12-07T04:16:18.4327074Z   type: 'test'
+2026-12-07T04:16:18.4327525Z   ...
+2026-12-07T04:16:18.4328176Z # Subtest: AUT-4 builds immutable plan from AUT-1 envelope and AUT-3 occurrence
+2026-12-07T04:16:18.4328963Z ok 15 - AUT-4 builds immutable plan from AUT-1 envelope and AUT-3 occurrence
+2026-12-07T04:16:18.4329548Z   ---
+2026-12-07T04:16:18.4329931Z   duration_ms: 1.005752
+2026-12-07T04:16:18.4330381Z   type: 'test'
+2026-12-07T04:16:18.4330753Z   ...
+2026-12-07T04:16:18.4331384Z # Subtest: AUT-4 rejects calldata that does not match committed selector or hash
+2026-12-07T04:16:18.4332340Z ok 16 - AUT-4 rejects calldata that does not match committed selector or hash
+2026-12-07T04:16:18.4333072Z   ---
+2026-12-07T04:16:18.4333501Z   duration_ms: 0.488428
+2026-12-07T04:16:18.4333906Z   type: 'test'
+2026-12-07T04:16:18.4334292Z   ...
+2026-12-07T04:16:18.4334818Z # Subtest: AUT-4 refuses disabled or ineligible occurrences
+2026-12-07T04:16:18.4335494Z ok 17 - AUT-4 refuses disabled or ineligible occurrences
+2026-12-07T04:16:18.4335998Z   ---
+2026-12-07T04:16:18.4336356Z   duration_ms: 0.162808
+2026-12-07T04:16:18.4336775Z   type: 'test'
+2026-12-07T04:16:18.4337132Z   ...
+2026-12-07T04:16:18.4337665Z # Subtest: AUT-4 requires canonical-ready RPC on the same chain
+2026-12-07T04:16:18.4338521Z ok 18 - AUT-4 requires canonical-ready RPC on the same chain
+2026-12-07T04:16:18.4339044Z   ---
+2026-12-07T04:16:18.4339455Z   duration_ms: 0.260632
+2026-12-07T04:16:18.4339854Z   type: 'test'
+2026-12-07T04:16:18.4340241Z   ...
+2026-12-07T04:16:18.4340878Z # Subtest: AUT-4 records accepted, rejected and ambiguous outcomes without implicit replay
+2026-12-07T04:16:18.4341749Z ok 19 - AUT-4 records accepted, rejected and ambiguous outcomes without implicit replay
+2026-12-07T04:16:18.4342567Z   ---
+2026-12-07T04:16:18.4342974Z   duration_ms: 0.590886
+2026-12-07T04:16:18.4343371Z   type: 'test'
+2026-12-07T04:16:18.4343776Z   ...
+2026-12-07T04:16:18.4344500Z # Subtest: AUT-4 rejects malformed worker and signed payload identities
+2026-12-07T04:16:18.4345225Z ok 20 - AUT-4 rejects malformed worker and signed payload identities
+2026-12-07T04:16:18.4345783Z   ---
+2026-12-07T04:16:18.4346140Z   duration_ms: 0.426536
+2026-12-07T04:16:18.4346575Z   type: 'test'
+2026-12-07T04:16:18.4347171Z   ...
+2026-12-07T04:16:18.4607020Z # Subtest: AUT-5 authorizes a bounded worker-funded execution
+2026-12-07T04:16:18.4623051Z ok 21 - AUT-5 authorizes a bounded worker-funded execution
+2026-12-07T04:16:18.4623681Z   ---
+2026-12-07T04:16:18.4624190Z   duration_ms: 1.072128
+2026-12-07T04:16:18.4624603Z   type: 'test'
+2026-12-07T04:16:18.4625361Z   ...
+2026-12-07T04:16:18.4625943Z # Subtest: AUT-5 rejects fee, value, gas and total budget overruns
+2026-12-07T04:16:18.4626778Z ok 22 - AUT-5 rejects fee, value, gas and total budget overruns
+2026-12-07T04:16:18.4627346Z   ---
+2026-12-07T04:16:18.4627851Z   duration_ms: 0.445449
+2026-12-07T04:16:18.4628351Z   type: 'test'
+2026-12-07T04:16:18.4628750Z   ...
+2026-12-07T04:16:18.4629324Z # Subtest: AUT-5 rejects stale funding and stale fee evidence
+2026-12-07T04:16:18.4630024Z ok 23 - AUT-5 rejects stale funding and stale fee evidence
+2026-12-07T04:16:18.4630541Z   ---
+2026-12-07T04:16:18.4631102Z   duration_ms: 0.228089
+2026-12-07T04:16:18.4631546Z   type: 'test'
+2026-12-07T04:16:18.4631975Z   ...
+2026-12-07T04:16:18.4632749Z # Subtest: AUT-5 rejects insufficient balance or allowance before execution
+2026-12-07T04:16:18.4633454Z ok 24 - AUT-5 rejects insufficient balance or allowance before execution
+2026-12-07T04:16:18.4634046Z   ---
+2026-12-07T04:16:18.4634402Z   duration_ms: 0.129484
+2026-12-07T04:16:18.4634833Z   type: 'test'
+2026-12-07T04:16:18.4635183Z   ...
+2026-12-07T04:16:18.4635822Z # Subtest: GAS-8 paymaster quote is bound to the exact Automation execution plan and 420Gas digest
+2026-12-07T04:16:18.4636872Z ok 25 - GAS-8 paymaster quote is bound to the exact Automation execution plan and 420Gas digest
+2026-12-07T04:16:18.4637450Z   ---
+2026-12-07T04:16:18.4637803Z   duration_ms: 0.337532
+2026-12-07T04:16:18.4638210Z   type: 'test'
+2026-12-07T04:16:18.4638604Z   ...
+2026-12-07T04:16:18.4640707Z # Subtest: GAS-8 rejects sponsorship replay onto a different occurrence, target, calldata, value, gas or intent
+2026-12-07T04:16:18.4641828Z ok 26 - GAS-8 rejects sponsorship replay onto a different occurrence, target, calldata, value, gas or intent
+2026-12-07T04:16:18.4642937Z   ---
+2026-12-07T04:16:18.4643380Z   duration_ms: 0.343792
+2026-12-07T04:16:18.4643791Z   type: 'test'
+2026-12-07T04:16:18.4644204Z   ...
+2026-12-07T04:16:18.4644814Z # Subtest: GAS-8 rejects malformed sponsorship binding evidence
+2026-12-07T04:16:18.4645509Z ok 27 - GAS-8 rejects malformed sponsorship binding evidence
+2026-12-07T04:16:18.4646061Z   ---
+2026-12-07T04:16:18.4646414Z   duration_ms: 0.176404
+2026-12-07T04:16:18.4646808Z   type: 'test'
+2026-12-07T04:16:18.4647167Z   ...
+2026-12-07T04:16:18.4647737Z # Subtest: AUT-5 enforces paymaster identity, expiry and bounded sponsorship
+2026-12-07T04:16:18.4653064Z ok 28 - AUT-5 enforces paymaster identity, expiry and bounded sponsorship
+2026-12-07T04:16:18.4654178Z   ---
+2026-12-07T04:16:18.4654845Z   duration_ms: 0.134734
+2026-12-07T04:16:18.4655233Z   type: 'test'
+2026-12-07T04:16:18.4655668Z   ...
+2026-12-07T04:16:18.4656263Z # Subtest: AUT-5 budget validation fails closed on malformed policy
+2026-12-07T04:16:18.4656922Z ok 29 - AUT-5 budget validation fails closed on malformed policy
+2026-12-07T04:16:18.4657528Z   ---
+2026-12-07T04:16:18.4657931Z   duration_ms: 0.266243
+2026-12-07T04:16:18.4658447Z   type: 'test'
+2026-12-07T04:16:18.4658834Z   ...
+2026-12-07T04:16:18.4725169Z # Subtest: GAS-8.6 rejects mid-flight execution-plan mutation while a quote is outstanding
+2026-12-07T04:16:18.4744919Z ok 30 - GAS-8.6 rejects mid-flight execution-plan mutation while a quote is outstanding
+2026-12-07T04:16:18.4764141Z   ---
+2026-12-07T04:16:18.4766593Z   duration_ms: 2.316712
+2026-12-07T04:16:18.4766963Z   type: 'test'
+2026-12-07T04:16:18.4767353Z   ...
+2026-12-07T04:16:18.4767956Z # Subtest: GAS-8.6 refuses sponsorship for ambiguous and retry-wait attempts
+2026-12-07T04:16:18.4768743Z ok 31 - GAS-8.6 refuses sponsorship for ambiguous and retry-wait attempts
+2026-12-07T04:16:18.4769321Z   ---
+2026-12-07T04:16:18.4769712Z   duration_ms: 0.401063
+2026-12-07T04:16:18.4770357Z   type: 'test'
+2026-12-07T04:16:18.4770828Z   ...
+2026-12-07T04:16:18.4771399Z # Subtest: GAS-8.6 requires a fresh attempt-bound quote after retry opens
+2026-12-07T04:16:18.4772371Z ok 32 - GAS-8.6 requires a fresh attempt-bound quote after retry opens
+2026-12-07T04:16:18.4772978Z   ---
+2026-12-07T04:16:18.4773515Z   duration_ms: 1.417835
+2026-12-07T04:16:18.4774034Z   type: 'test'
+2026-12-07T04:16:18.4774419Z   ...
+2026-12-07T04:16:18.4775125Z # Subtest: GAS-8.6 rejects wrong-chain plans and wrong canonical bindings
+2026-12-07T04:16:18.4775902Z ok 33 - GAS-8.6 rejects wrong-chain plans and wrong canonical bindings
+2026-12-07T04:16:18.4776442Z   ---
+2026-12-07T04:16:18.4776819Z   duration_ms: 0.4543
+2026-12-07T04:16:18.4777237Z   type: 'test'
+2026-12-07T04:16:18.4777691Z   ...
+2026-12-07T04:16:18.4778384Z # Subtest: GAS-8.6 keeps sponsorship authority funding-only through the complete preparation path
+2026-12-07T04:16:18.4779345Z ok 34 - GAS-8.6 keeps sponsorship authority funding-only through the complete preparation path
+2026-12-07T04:16:18.4780043Z   ---
+2026-12-07T04:16:18.4780454Z   duration_ms: 0.434338
+2026-12-07T04:16:18.4780929Z   type: 'test'
+2026-12-07T04:16:18.4781309Z   ...
+2026-12-07T04:16:18.4864992Z # Subtest: GAS-8.2 binds sponsorship to the exact ready Automation attempt
+2026-12-07T04:16:18.4875861Z ok 35 - GAS-8.2 binds sponsorship to the exact ready Automation attempt
+2026-12-07T04:16:18.4876573Z   ---
+2026-12-07T04:16:18.4877128Z   duration_ms: 1.368156
+2026-12-07T04:16:18.4877587Z   type: 'test'
+2026-12-07T04:16:18.4878024Z   ...
+2026-12-07T04:16:18.4878723Z # Subtest: GAS-8.2 refuses sponsorship while execution status is ambiguous or already submitted
+2026-12-07T04:16:18.4879659Z ok 36 - GAS-8.2 refuses sponsorship while execution status is ambiguous or already submitted
+2026-12-07T04:16:18.4880287Z   ---
+2026-12-07T04:16:18.4880700Z   duration_ms: 0.62428
+2026-12-07T04:16:18.4881159Z   type: 'test'
+2026-12-07T04:16:18.4881531Z   ...
+2026-12-07T04:16:18.4882423Z # Subtest: GAS-8.2 requires a fresh paymaster quote for every retry attempt
+2026-12-07T04:16:18.4883389Z ok 37 - GAS-8.2 requires a fresh paymaster quote for every retry attempt
+2026-12-07T04:16:18.4884005Z   ---
+2026-12-07T04:16:18.4884412Z   duration_ms: 0.348514
+2026-12-07T04:16:18.4884838Z   type: 'test'
+2026-12-07T04:16:18.4885218Z   ...
+2026-12-07T04:16:18.4885848Z # Subtest: GAS-8.2 rejects attempt identity drift from the authorized plan
+2026-12-07T04:16:18.4886637Z ok 38 - GAS-8.2 rejects attempt identity drift from the authorized plan
+2026-12-07T04:16:18.4887205Z   ---
+2026-12-07T04:16:18.4887626Z   duration_ms: 0.332425
+2026-12-07T04:16:18.4888048Z   type: 'test'
+2026-12-07T04:16:18.4888460Z   ...
+2026-12-07T04:16:18.4896621Z # Subtest: GAS-8.2 rejects malformed attempt binding and non-paymaster mode
+2026-12-07T04:16:18.4899761Z ok 39 - GAS-8.2 rejects malformed attempt binding and non-paymaster mode
+2026-12-07T04:16:18.4900429Z   ---
+2026-12-07T04:16:18.4900947Z   duration_ms: 0.906846
+2026-12-07T04:16:18.4901397Z   type: 'test'
+2026-12-07T04:16:18.4901772Z   ...
+2026-12-07T04:16:18.5271831Z # Subtest: GAS-8.4 builds canonical 420Gas request fields from the exact ready Automation attempt
+2026-12-07T04:16:18.5282226Z ok 40 - GAS-8.4 builds canonical 420Gas request fields from the exact ready Automation attempt
+2026-12-07T04:16:18.5283206Z   ---
+2026-12-07T04:16:18.5283650Z   duration_ms: 1.810264
+2026-12-07T04:16:18.5284041Z   type: 'test'
+2026-12-07T04:16:18.5284439Z   ...
+2026-12-07T04:16:18.5285017Z # Subtest: GAS-8.4 refuses to build a quote request from a non-ready or mismatched attempt
+2026-12-07T04:16:18.5285863Z ok 41 - GAS-8.4 refuses to build a quote request from a non-ready or mismatched attempt
+2026-12-07T04:16:18.5286467Z   ---
+2026-12-07T04:16:18.5286827Z   duration_ms: 0.531335
+2026-12-07T04:16:18.5287270Z   type: 'test'
+2026-12-07T04:16:18.5287648Z   ...
+2026-12-07T04:16:18.5288441Z # Subtest: GAS-8.4 enforces chain, sponsorship digest, sponsor budget and validity window before request
+2026-12-07T04:16:18.5289723Z ok 42 - GAS-8.4 enforces chain, sponsorship digest, sponsor budget and validity window before request
+2026-12-07T04:16:18.5290418Z   ---
+2026-12-07T04:16:18.5290858Z   duration_ms: 0.240034
+2026-12-07T04:16:18.5291334Z   type: 'test'
+2026-12-07T04:16:18.5291809Z   ...
+2026-12-07T04:16:18.5292807Z # Subtest: GAS-9.4 rejects malformed Automation gas and fee envelopes before request
+2026-12-07T04:16:18.5294558Z ok 43 - GAS-9.4 rejects malformed Automation gas and fee envelopes before request
+2026-12-07T04:16:18.5295284Z   ---
+2026-12-07T04:16:18.5295735Z   duration_ms: 0.271301
+2026-12-07T04:16:18.5296216Z   type: 'test'
+2026-12-07T04:16:18.5296594Z   ...
+2026-12-07T04:16:18.5297228Z # Subtest: GAS-8.3 converts a canonical 420Gas quote into an attempt-bound Automation quote
+2026-12-07T04:16:18.5298237Z ok 44 - GAS-8.3 converts a canonical 420Gas quote into an attempt-bound Automation quote
+2026-12-07T04:16:18.5298926Z   ---
+2026-12-07T04:16:18.5299360Z   duration_ms: 0.545748
+2026-12-07T04:16:18.5299824Z   type: 'test'
+2026-12-07T04:16:18.5300226Z   ...
+2026-12-07T04:16:18.5316926Z # Subtest: GAS-9.4 rejects returned quotes that mutate signed gas or fee economics
+2026-12-07T04:16:18.5336044Z ok 45 - GAS-9.4 rejects returned quotes that mutate signed gas or fee economics
+2026-12-07T04:16:18.5337028Z   ---
+2026-12-07T04:16:18.5337468Z   duration_ms: 0.264387
+2026-12-07T04:16:18.5337930Z   type: 'test'
+2026-12-07T04:16:18.5338353Z   ...
+2026-12-07T04:16:18.5338954Z # Subtest: GAS-8.3 binds canonical authorizationId to the exact Automation attemptId
+2026-12-07T04:16:18.5339772Z ok 46 - GAS-8.3 binds canonical authorizationId to the exact Automation attemptId
+2026-12-07T04:16:18.5340336Z   ---
+2026-12-07T04:16:18.5340776Z   duration_ms: 0.133509
+2026-12-07T04:16:18.5341215Z   type: 'test'
+2026-12-07T04:16:18.5341570Z   ...
+2026-12-07T04:16:18.5342376Z # Subtest: GAS-8.3 rejects wrong chain, entrypoint, paymaster, account or policy
+2026-12-07T04:16:18.5343151Z ok 47 - GAS-8.3 rejects wrong chain, entrypoint, paymaster, account or policy
+2026-12-07T04:16:18.5343847Z   ---
+2026-12-07T04:16:18.5344224Z   duration_ms: 0.229016
+2026-12-07T04:16:18.5344583Z   type: 'test'
+2026-12-07T04:16:18.5344986Z   ...
+2026-12-07T04:16:18.5345522Z # Subtest: GAS-8.3 rejects expired, future, malformed and over-budget quotes
+2026-12-07T04:16:18.5346196Z ok 48 - GAS-8.3 rejects expired, future, malformed and over-budget quotes
+2026-12-07T04:16:18.5346702Z   ---
+2026-12-07T04:16:18.5347101Z   duration_ms: 0.326678
+2026-12-07T04:16:18.5347585Z   type: 'test'
+2026-12-07T04:16:18.5348002Z   ...
+2026-12-07T04:16:18.5348629Z # Subtest: GAS-8.3 rejects any quote that claims execution, wallet or protocol authority
+2026-12-07T04:16:18.5349436Z ok 49 - GAS-8.3 rejects any quote that claims execution, wallet or protocol authority
+2026-12-07T04:16:18.5350042Z   ---
+2026-12-07T04:16:18.5352586Z   duration_ms: 0.349618
+2026-12-07T04:16:18.5355014Z   type: 'test'
+2026-12-07T04:16:18.5355389Z   ...
+2026-12-07T04:16:18.5417935Z # Subtest: GAS-8.5 prepares a canonical request, validates the returned quote and authorizes sponsorship
+2026-12-07T04:16:18.5419153Z ok 50 - GAS-8.5 prepares a canonical request, validates the returned quote and authorizes sponsorship
+2026-12-07T04:16:18.5419917Z   ---
+2026-12-07T04:16:18.5420377Z   duration_ms: 2.040454
+2026-12-07T04:16:18.5420840Z   type: 'test'
+2026-12-07T04:16:18.5421306Z   ...
+2026-12-07T04:16:18.5421918Z # Subtest: GAS-8.5 fails closed when sponsorship is unavailable by default
+2026-12-07T04:16:18.5423330Z ok 51 - GAS-8.5 fails closed when sponsorship is unavailable by default
+2026-12-07T04:16:18.5423872Z   ---
+2026-12-07T04:16:18.5424314Z   duration_ms: 0.713008
+2026-12-07T04:16:18.5424737Z   type: 'test'
+2026-12-07T04:16:18.5425107Z   ...
+2026-12-07T04:16:18.5425764Z # Subtest: GAS-8.5 allows explicit self-funded fallback only through the existing AUT-5 budget gates
+2026-12-07T04:16:18.5426606Z ok 52 - GAS-8.5 allows explicit self-funded fallback only through the existing AUT-5 budget gates
+2026-12-07T04:16:18.5427590Z   ---
+2026-12-07T04:16:18.5427969Z   duration_ms: 0.522356
+2026-12-07T04:16:18.5428351Z   type: 'test'
+2026-12-07T04:16:18.5428718Z   ...
+2026-12-07T04:16:18.5446934Z # Subtest: GAS-8.5 never downgrades malformed or authority-escalating quotes to self-funded fallback
+2026-12-07T04:16:18.5448353Z ok 53 - GAS-8.5 never downgrades malformed or authority-escalating quotes to self-funded fallback
+2026-12-07T04:16:18.5449133Z   ---
+2026-12-07T04:16:18.5449594Z   duration_ms: 0.423724
+2026-12-07T04:16:18.5450031Z   type: 'test'
+2026-12-07T04:16:18.5450665Z   ...
+2026-12-07T04:16:18.5475198Z # Subtest: derives stable job identity from immutable execution intent
+2026-12-07T04:16:18.5489725Z ok 54 - derives stable job identity from immutable execution intent
+2026-12-07T04:16:18.5490370Z   ---
+2026-12-07T04:16:18.5490797Z   duration_ms: 1.502801
+2026-12-07T04:16:18.5491147Z   type: 'test'
+2026-12-07T04:16:18.5491457Z   ...
+2026-12-07T04:16:18.5491830Z # Subtest: job identity changes if execution intent changes
+2026-12-07T04:16:18.5492499Z ok 55 - job identity changes if execution intent changes
+2026-12-07T04:16:18.5492951Z   ---
+2026-12-07T04:16:18.5493221Z   duration_ms: 0.37292
+2026-12-07T04:16:18.5493583Z   type: 'test'
+2026-12-07T04:16:18.5493836Z   ...
+2026-12-07T04:16:18.5496780Z # Subtest: registers and discovers immutable jobs
+2026-12-07T04:16:18.5497221Z ok 56 - registers and discovers immutable jobs
+2026-12-07T04:16:18.5497523Z   ---
+2026-12-07T04:16:18.5497847Z   duration_ms: 0.591464
+2026-12-07T04:16:18.5498117Z   type: 'test'
+2026-12-07T04:16:18.5498376Z   ...
+2026-12-07T04:16:18.5498687Z # Subtest: rejects duplicate registration
+2026-12-07T04:16:18.5499070Z ok 57 - rejects duplicate registration
+2026-12-07T04:16:18.5499400Z   ---
+2026-12-07T04:16:18.5499674Z   duration_ms: 0.732236
+2026-12-07T04:16:18.5499958Z   type: 'test'
+2026-12-07T04:16:18.5500202Z   ...
+2026-12-07T04:16:18.5500504Z # Subtest: rejects wrong-chain jobs
+2026-12-07T04:16:18.5500893Z ok 58 - rejects wrong-chain jobs
+2026-12-07T04:16:18.5501176Z   ---
+2026-12-07T04:16:18.5501465Z   duration_ms: 0.203516
+2026-12-07T04:16:18.5501733Z   type: 'test'
+2026-12-07T04:16:18.5502207Z   ...
+2026-12-07T04:16:18.5502563Z # Subtest: rejects mismatched job IDs
+2026-12-07T04:16:18.5502915Z ok 59 - rejects mismatched job IDs
+2026-12-07T04:16:18.5503258Z   ---
+2026-12-07T04:16:18.5503508Z   duration_ms: 0.219558
+2026-12-07T04:16:18.5503786Z   type: 'test'
+2026-12-07T04:16:18.5504048Z   ...
+2026-12-07T04:16:18.5504452Z # Subtest: rejects malformed targets, selectors and calldata commitments
+2026-12-07T04:16:18.5504997Z ok 60 - rejects malformed targets, selectors and calldata commitments
+2026-12-07T04:16:18.5505393Z   ---
+2026-12-07T04:16:18.5505674Z   duration_ms: 0.418109
+2026-12-07T04:16:18.5505948Z   type: 'test'
+2026-12-07T04:16:18.5506190Z   ...
+2026-12-07T04:16:18.5506596Z # Subtest: rejects negative native value and non-positive gas limits
+2026-12-07T04:16:18.5507189Z ok 61 - rejects negative native value and non-positive gas limits
+2026-12-07T04:16:18.5507645Z   ---
+2026-12-07T04:16:18.5507914Z   duration_ms: 0.240467
+2026-12-07T04:16:18.5508165Z   type: 'test'
+2026-12-07T04:16:18.5508371Z   ...
+2026-12-07T04:16:18.5508739Z # Subtest: status transitions advance revision without mutating execution envelope
+2026-12-07T04:16:18.5509256Z ok 62 - status transitions advance revision without mutating execution envelope
+2026-12-07T04:16:18.5509579Z   ---
+2026-12-07T04:16:18.5509772Z   duration_ms: 1.858459
+2026-12-07T04:16:18.5509987Z   type: 'test'
+2026-12-07T04:16:18.5510188Z   ...
+2026-12-07T04:16:18.5510483Z # Subtest: registry never exposes an execution-intent replacement path
+2026-12-07T04:16:18.5510940Z ok 63 - registry never exposes an execution-intent replacement path
+2026-12-07T04:16:18.5511229Z   ---
+2026-12-07T04:16:18.5511426Z   duration_ms: 0.41813
+2026-12-07T04:16:18.5511646Z   type: 'test'
+2026-12-07T04:16:18.5511826Z   ...
+2026-12-07T04:16:18.5512300Z # Subtest: returned registry entries are defensive copies
+2026-12-07T04:16:18.5512851Z ok 64 - returned registry entries are defensive copies
+2026-12-07T04:16:18.5513135Z   ---
+2026-12-07T04:16:18.5513357Z   duration_ms: 1.006265
+2026-12-07T04:16:18.5513565Z   type: 'test'
+2026-12-07T04:16:18.5513778Z   ...
+2026-12-07T04:16:18.5881959Z # Subtest: readiness requires consecutive healthy observations before reopening
+2026-12-07T04:16:18.5904867Z ok 65 - readiness requires consecutive healthy observations before reopening
+2026-12-07T04:16:18.5922969Z   ---
+2026-12-07T04:16:18.5933629Z   duration_ms: 1.306924
+2026-12-07T04:16:18.5934082Z   type: 'test'
+2026-12-07T04:16:18.5934583Z   ...
+2026-12-07T04:16:18.5935188Z # Subtest: wrong chain, stale safety, scheduler failure and missing workers fail closed
+2026-12-07T04:16:18.5935969Z ok 66 - wrong chain, stale safety, scheduler failure and missing workers fail closed
+2026-12-07T04:16:18.5936466Z   ---
+2026-12-07T04:16:18.5936798Z   duration_ms: 2.138161
+2026-12-07T04:16:18.5937196Z   type: 'test'
+2026-12-07T04:16:18.5937556Z   ...
+2026-12-07T04:16:18.5938069Z # Subtest: oracle degradation does not impersonate canonical chain failure
+2026-12-07T04:16:18.5938774Z ok 67 - oracle degradation does not impersonate canonical chain failure
+2026-12-07T04:16:18.5939263Z   ---
+2026-12-07T04:16:18.5939645Z   duration_ms: 0.20534
+2026-12-07T04:16:18.5939979Z   type: 'test'
+2026-12-07T04:16:18.5940330Z   ...
+2026-12-07T04:16:18.5940888Z # Subtest: receipt journal is bounded and records only execution outcome fields
+2026-12-07T04:16:18.5941627Z ok 68 - receipt journal is bounded and records only execution outcome fields
+2026-12-07T04:16:18.5942360Z   ---
+2026-12-07T04:16:18.5942708Z   duration_ms: 0.583119
+2026-12-07T04:16:18.5943063Z   type: 'test'
+2026-12-07T04:16:18.5943403Z   ...
+2026-12-07T04:16:18.5944015Z # Subtest: operational snapshot uses bounded low-cardinality counts and explicit non-authority flags
+2026-12-07T04:16:18.5944933Z ok 69 - operational snapshot uses bounded low-cardinality counts and explicit non-authority flags
+2026-12-07T04:16:18.5945517Z   ---
+2026-12-07T04:16:18.5945881Z   duration_ms: 0.419078
+2026-12-07T04:16:18.5946286Z   type: 'test'
+2026-12-07T04:16:18.5946621Z   ...
+2026-12-07T04:16:18.5947078Z # Subtest: bad readiness policy fails closed
+2026-12-07T04:16:18.5947695Z ok 70 - bad readiness policy fails closed
+2026-12-07T04:16:18.5948135Z   ---
+2026-12-07T04:16:18.5948527Z   duration_ms: 0.307204
+2026-12-07T04:16:18.5948892Z   type: 'test'
+2026-12-07T04:16:18.5949267Z   ...
+2026-12-07T04:16:18.6052757Z # Subtest: AUT-8 consumes canonical provider-neutral numeric automation reads
+2026-12-07T04:16:18.6059946Z ok 71 - AUT-8 consumes canonical provider-neutral numeric automation reads
+2026-12-07T04:16:18.6062656Z   ---
+2026-12-07T04:16:18.6063030Z   duration_ms: 1.054518
+2026-12-07T04:16:18.6063568Z   type: 'test'
+2026-12-07T04:16:18.6063989Z   ...
+2026-12-07T04:16:18.6073302Z # Subtest: AUT-8 rejects wrong chain, router, feed type and provider-shaped extra fields
+2026-12-07T04:16:18.6083094Z ok 72 - AUT-8 rejects wrong chain, router, feed type and provider-shaped extra fields
+2026-12-07T04:16:18.6083975Z   ---
+2026-12-07T04:16:18.6084373Z   duration_ms: 1.542664
+2026-12-07T04:16:18.6084801Z   type: 'test'
+2026-12-07T04:16:18.6085446Z   ...
+2026-12-07T04:16:18.6086080Z # Subtest: AUT-8 enforces local freshness, confidence, quorum and spread policy
+2026-12-07T04:16:18.6086893Z ok 73 - AUT-8 enforces local freshness, confidence, quorum and spread policy
+2026-12-07T04:16:18.6087459Z   ---
+2026-12-07T04:16:18.6087860Z   duration_ms: 0.325466
+2026-12-07T04:16:18.6088271Z   type: 'test'
+2026-12-07T04:16:18.6088665Z   ...
+2026-12-07T04:16:18.6089183Z # Subtest: AUT-8 consumes exact-result quorum reads
+2026-12-07T04:16:18.6089786Z ok 74 - AUT-8 consumes exact-result quorum reads
+2026-12-07T04:16:18.6090281Z   ---
+2026-12-07T04:16:18.6090678Z   duration_ms: 0.655708
+2026-12-07T04:16:18.6091104Z   type: 'test'
+2026-12-07T04:16:18.6091476Z   ...
+2026-12-07T04:16:18.6092290Z # Subtest: AUT-8 exact-result trigger uses canonical router fact as eligibility evidence only
+2026-12-07T04:16:18.6093398Z ok 75 - AUT-8 exact-result trigger uses canonical router fact as eligibility evidence only
+2026-12-07T04:16:18.6094043Z   ---
+2026-12-07T04:16:18.6094403Z   duration_ms: 1.766868
+2026-12-07T04:16:18.6094802Z   type: 'test'
+2026-12-07T04:16:18.6095186Z   ...
+2026-12-07T04:16:18.6166278Z # Subtest: AUT-6 derives deterministic attempt IDs per occurrence and attempt number
+2026-12-07T04:16:18.6178425Z ok 76 - AUT-6 derives deterministic attempt IDs per occurrence and attempt number
+2026-12-07T04:16:18.6179142Z   ---
+2026-12-07T04:16:18.6179570Z   duration_ms: 1.363805
+2026-12-07T04:16:18.6180018Z   type: 'test'
+2026-12-07T04:16:18.6180384Z   ...
+2026-12-07T04:16:18.6181039Z # Subtest: AUT-6 schedules bounded exponential backoff for retryable rejections
+2026-12-07T04:16:18.6181965Z ok 77 - AUT-6 schedules bounded exponential backoff for retryable rejections
+2026-12-07T04:16:18.6182687Z   ---
+2026-12-07T04:16:18.6183073Z   duration_ms: 0.905602
+2026-12-07T04:16:18.6183485Z   type: 'test'
+2026-12-07T04:16:18.6183884Z   ...
+2026-12-07T04:16:18.6184478Z # Subtest: AUT-6 never retries non-retryable rejection and stops at max attempts
+2026-12-07T04:16:18.6185293Z ok 78 - AUT-6 never retries non-retryable rejection and stops at max attempts
+2026-12-07T04:16:18.6185817Z   ---
+2026-12-07T04:16:18.6186213Z   duration_ms: 0.274792
+2026-12-07T04:16:18.6186635Z   type: 'test'
+2026-12-07T04:16:18.6187001Z   ...
+2026-12-07T04:16:18.6187880Z # Subtest: AUT-6 holds ambiguous submissions until explicit fresh canonical-safe resolution
+2026-12-07T04:16:18.6188803Z ok 79 - AUT-6 holds ambiguous submissions until explicit fresh canonical-safe resolution
+2026-12-07T04:16:18.6189475Z   ---
+2026-12-07T04:16:18.6189856Z   duration_ms: 0.35611
+2026-12-07T04:16:18.6190256Z   type: 'test'
+2026-12-07T04:16:18.6190650Z   ...
+2026-12-07T04:16:18.6191259Z # Subtest: AUT-6 converts ambiguous accepted evidence into submitted state without replay
+2026-12-07T04:16:18.6192306Z ok 80 - AUT-6 converts ambiguous accepted evidence into submitted state without replay
+2026-12-07T04:16:18.6192916Z   ---
+2026-12-07T04:16:18.6193311Z   duration_ms: 0.292952
+2026-12-07T04:16:18.6193726Z   type: 'test'
+2026-12-07T04:16:18.6194122Z   ...
+2026-12-07T04:16:18.6194697Z # Subtest: AUT-6 finalizes submitted transactions and fails closed on uncertain absence
+2026-12-07T04:16:18.6195476Z ok 81 - AUT-6 finalizes submitted transactions and fails closed on uncertain absence
+2026-12-07T04:16:18.6196050Z   ---
+2026-12-07T04:16:18.6196458Z   duration_ms: 0.290924
+2026-12-07T04:16:18.6196887Z   type: 'test'
+2026-12-07T04:16:18.6197278Z   ...
+2026-12-07T04:16:18.6197835Z # Subtest: AUT-6 only retries reorged submissions after safe non-inclusion evidence
+2026-12-07T04:16:18.6198607Z ok 82 - AUT-6 only retries reorged submissions after safe non-inclusion evidence
+2026-12-07T04:16:18.6199190Z   ---
+2026-12-07T04:16:18.6199535Z   duration_ms: 0.249873
+2026-12-07T04:16:18.6199907Z   type: 'test'
+2026-12-07T04:16:18.6200247Z   ...
+2026-12-07T04:16:18.6200803Z # Subtest: AUT-6 rejects duplicate active attempts for one occurrence
+2026-12-07T04:16:18.6201516Z ok 83 - AUT-6 rejects duplicate active attempts for one occurrence
+2026-12-07T04:16:18.6201987Z   ---
+2026-12-07T04:16:18.6202729Z   duration_ms: 0.285731
+2026-12-07T04:16:18.6203100Z   type: 'test'
+2026-12-07T04:16:18.6204407Z   ...
+2026-12-07T04:16:18.6205124Z # Subtest: AUT-6 validates retry policy and receipt identity bindings
+2026-12-07T04:16:18.6205903Z ok 84 - AUT-6 validates retry policy and receipt identity bindings
+2026-12-07T04:16:18.6207035Z   ---
+2026-12-07T04:16:18.6207507Z   duration_ms: 0.483413
+2026-12-07T04:16:18.6208017Z   type: 'test'
+2026-12-07T04:16:18.6208423Z   ...
+2026-12-07T04:16:18.6495093Z # Subtest: time once and interval triggers produce deterministic occurrences
+2026-12-07T04:16:18.6502901Z ok 85 - time once and interval triggers produce deterministic occurrences
+2026-12-07T04:16:18.6503935Z   ---
+2026-12-07T04:16:18.6504343Z   duration_ms: 2.600765
+2026-12-07T04:16:18.6505016Z   type: 'test'
+2026-12-07T04:16:18.6505377Z   ...
+2026-12-07T04:16:18.6505975Z # Subtest: block scheduling uses safe head and returns next block
+2026-12-07T04:16:18.6506685Z ok 86 - block scheduling uses safe head and returns next block
+2026-12-07T04:16:18.6507175Z   ---
+2026-12-07T04:16:18.6507746Z   duration_ms: 0.345809
+2026-12-07T04:16:18.6508338Z   type: 'test'
+2026-12-07T04:16:18.6508789Z   ...
+2026-12-07T04:16:18.6509523Z # Subtest: event matching requires configured confirmations
+2026-12-07T04:16:18.6510197Z ok 87 - event matching requires configured confirmations
+2026-12-07T04:16:18.6510745Z   ---
+2026-12-07T04:16:18.6511174Z   duration_ms: 0.396184
+2026-12-07T04:16:18.6511675Z   type: 'test'
+2026-12-07T04:16:18.6512226Z   ...
+2026-12-07T04:16:18.6512907Z # Subtest: oracle triggers require fresh values and exact decimal comparison
+2026-12-07T04:16:18.6513634Z ok 88 - oracle triggers require fresh values and exact decimal comparison
+2026-12-07T04:16:18.6514191Z   ---
+2026-12-07T04:16:18.6514648Z   duration_ms: 0.615801
+2026-12-07T04:16:18.6515235Z   type: 'test'
+2026-12-07T04:16:18.6515615Z   ...
+2026-12-07T04:16:18.6516149Z # Subtest: manual trigger enforces owner/protocol identity policy
+2026-12-07T04:16:18.6516857Z ok 89 - manual trigger enforces owner/protocol identity policy
+2026-12-07T04:16:18.6517430Z   ---
+2026-12-07T04:16:18.6517856Z   duration_ms: 0.459824
+2026-12-07T04:16:18.6518282Z   type: 'test'
+2026-12-07T04:16:18.6518702Z   ...
+2026-12-07T04:16:18.6519328Z # Subtest: disabled jobs, binding mismatch, wrong chain and stale chain fail closed
+2026-12-07T04:16:18.6520122Z ok 90 - disabled jobs, binding mismatch, wrong chain and stale chain fail closed
+2026-12-07T04:16:18.6520639Z   ---
+2026-12-07T04:16:18.6521013Z   duration_ms: 1.710267
+2026-12-07T04:16:18.6521420Z   type: 'test'
+2026-12-07T04:16:18.6526354Z   ...
+2026-12-07T04:16:18.6527151Z # Subtest: scheduler scan is deterministic and bounded
+2026-12-07T04:16:18.6527859Z ok 91 - scheduler scan is deterministic and bounded
+2026-12-07T04:16:18.6528392Z   ---
+2026-12-07T04:16:18.6528855Z   duration_ms: 8.49858
+2026-12-07T04:16:18.6529261Z   type: 'test'
+2026-12-07T04:16:18.6529680Z   ...
+2026-12-07T04:16:18.6726971Z # Subtest: AUT-11 cross-layer: spoofed manual trigger cannot create execution eligibility
+2026-12-07T04:16:18.6728852Z ok 92 - AUT-11 cross-layer: spoofed manual trigger cannot create execution eligibility
+2026-12-07T04:16:18.6729628Z   ---
+2026-12-07T04:16:18.6730132Z   duration_ms: 1.186523
+2026-12-07T04:16:18.6730676Z   type: 'test'
+2026-12-07T04:16:18.6731141Z   ...
+2026-12-07T04:16:18.6734274Z # Subtest: AUT-11 cross-layer: consumed occurrence remains suppressed under repeated trigger delivery
+2026-12-07T04:16:18.6736643Z ok 93 - AUT-11 cross-layer: consumed occurrence remains suppressed under repeated trigger delivery
+2026-12-07T04:16:18.6737392Z   ---
+2026-12-07T04:16:18.6738019Z   duration_ms: 0.216014
+2026-12-07T04:16:18.6738454Z   type: 'test'
+2026-12-07T04:16:18.6738976Z   ...
+2026-12-07T04:16:18.6741541Z # Subtest: AUT-11 cross-layer: trigger eligibility cannot mutate immutable execution intent
+2026-12-07T04:16:18.6743361Z ok 94 - AUT-11 cross-layer: trigger eligibility cannot mutate immutable execution intent
+2026-12-07T04:16:18.6743986Z   ---
+2026-12-07T04:16:18.6744406Z   duration_ms: 0.93738
+2026-12-07T04:16:18.6744819Z   type: 'test'
+2026-12-07T04:16:18.6745183Z   ...
+2026-12-07T04:16:18.6756799Z # Subtest: AUT-11 cross-layer: finalized-chain conflict fails closed before further trust
+2026-12-07T04:16:18.6776211Z ok 95 - AUT-11 cross-layer: finalized-chain conflict fails closed before further trust
+2026-12-07T04:16:18.6790696Z   ---
+2026-12-07T04:16:18.6791302Z   duration_ms: 0.305386
+2026-12-07T04:16:18.6791884Z   type: 'test'
+2026-12-07T04:16:18.6792471Z   ...
+2026-12-07T04:16:18.6793123Z # Subtest: AUT-11 cross-layer: hostile diagnostic payloads are redacted before operator output
+2026-12-07T04:16:18.6794044Z ok 96 - AUT-11 cross-layer: hostile diagnostic payloads are redacted before operator output
+2026-12-07T04:16:18.6794940Z   ---
+2026-12-07T04:16:18.6795326Z   duration_ms: 1.006903
+2026-12-07T04:16:18.6795744Z   type: 'test'
+2026-12-07T04:16:18.6796072Z   ...
+2026-12-07T04:16:18.6824743Z # Subtest: AUT-11 rejects spoofed, stale, future, and wrong-chain observations
+2026-12-07T04:16:18.6833575Z ok 97 - AUT-11 rejects spoofed, stale, future, and wrong-chain observations
+2026-12-07T04:16:18.6834295Z   ---
+2026-12-07T04:16:18.6834771Z   duration_ms: 1.223104
+2026-12-07T04:16:18.6835174Z   type: 'test'
+2026-12-07T04:16:18.6835540Z   ...
+2026-12-07T04:16:18.6836296Z # Subtest: AUT-11 replay guard suppresses duplicate keys and non-monotonic source sequences
+2026-12-07T04:16:18.6837175Z ok 98 - AUT-11 replay guard suppresses duplicate keys and non-monotonic source sequences
+2026-12-07T04:16:18.6837809Z   ---
+2026-12-07T04:16:18.6838197Z   duration_ms: 0.220618
+2026-12-07T04:16:18.6838625Z   type: 'test'
+2026-12-07T04:16:18.6839061Z   ...
+2026-12-07T04:16:18.6839681Z # Subtest: AUT-11 replay capacity fails closed instead of evicting live protections
+2026-12-07T04:16:18.6840653Z ok 99 - AUT-11 replay capacity fails closed instead of evicting live protections
+2026-12-07T04:16:18.6841229Z   ---
+2026-12-07T04:16:18.6841662Z   duration_ms: 0.174841
+2026-12-07T04:16:18.6842271Z   type: 'test'
+2026-12-07T04:16:18.6842690Z   ...
+2026-12-07T04:16:18.6843316Z # Subtest: AUT-11 rejects malicious execution envelopes and resource abuse
+2026-12-07T04:16:18.6844066Z ok 100 - AUT-11 rejects malicious execution envelopes and resource abuse
+2026-12-07T04:16:18.6844683Z   ---
+2026-12-07T04:16:18.6845075Z   duration_ms: 0.393214
+2026-12-07T04:16:18.6845483Z   type: 'test'
+2026-12-07T04:16:18.6845878Z   ...
+2026-12-07T04:16:18.6846471Z # Subtest: AUT-11 finality guard rejects rollback and finalized hash conflicts
+2026-12-07T04:16:18.6847266Z ok 101 - AUT-11 finality guard rejects rollback and finalized hash conflicts
+2026-12-07T04:16:18.6847804Z   ---
+2026-12-07T04:16:18.6848174Z   duration_ms: 0.258143
+2026-12-07T04:16:18.6848586Z   type: 'test'
+2026-12-07T04:16:18.6848996Z   ...
+2026-12-07T04:16:18.6849546Z # Subtest: AUT-11 redaction removes common secret fields recursively
+2026-12-07T04:16:18.6850193Z ok 102 - AUT-11 redaction removes common secret fields recursively
+2026-12-07T04:16:18.6850703Z   ---
+2026-12-07T04:16:18.6851091Z   duration_ms: 0.841788
+2026-12-07T04:16:18.6851535Z   type: 'test'
+2026-12-07T04:16:18.6851909Z   ...
+2026-12-07T04:16:18.6852799Z # Subtest: AUT-11 observability labels remain bounded and low-cardinality
+2026-12-07T04:16:18.6853562Z ok 103 - AUT-11 observability labels remain bounded and low-cardinality
+2026-12-07T04:16:18.6854146Z   ---
+2026-12-07T04:16:18.6854566Z   duration_ms: 0.489974
+2026-12-07T04:16:18.6854989Z   type: 'test'
+2026-12-07T04:16:18.6855377Z   ...
+2026-12-07T04:16:18.6990557Z # Subtest: AUT-12 accepts an internally complete synthetic public-testnet evidence set
+2026-12-07T04:16:18.6994981Z ok 104 - AUT-12 accepts an internally complete synthetic public-testnet evidence set
+2026-12-07T04:16:18.6995745Z   ---
+2026-12-07T04:16:18.6996189Z   duration_ms: 1.909829
+2026-12-07T04:16:18.6996596Z   type: 'test'
+2026-12-07T04:16:18.6996947Z   ...
+2026-12-07T04:16:18.6997606Z # Subtest: AUT-12 requires HTTPS and rejects secret-bearing public endpoints
+2026-12-07T04:16:18.7005005Z ok 105 - AUT-12 requires HTTPS and rejects secret-bearing public endpoints
+2026-12-07T04:16:18.7023028Z   ---
+2026-12-07T04:16:18.7023453Z   duration_ms: 0.234445
+2026-12-07T04:16:18.7023818Z   type: 'test'
+2026-12-07T04:16:18.7024301Z   ...
+2026-12-07T04:16:18.7024913Z # Subtest: AUT-12 fails closed on wrong chain or genesis evidence
+2026-12-07T04:16:18.7025552Z ok 106 - AUT-12 fails closed on wrong chain or genesis evidence
+2026-12-07T04:16:18.7026013Z   ---
+2026-12-07T04:16:18.7026343Z   duration_ms: 0.238584
+2026-12-07T04:16:18.7026804Z   type: 'test'
+2026-12-07T04:16:18.7027160Z   ...
+2026-12-07T04:16:18.7027979Z # Subtest: AUT-12 requires concrete live worker and registered-job witnesses plus scheduler/readiness evidence
+2026-12-07T04:16:18.7029116Z ok 107 - AUT-12 requires concrete live worker and registered-job witnesses plus scheduler/readiness evidence
+2026-12-07T04:16:18.7029859Z   ---
+2026-12-07T04:16:18.7030236Z   duration_ms: 0.151232
+2026-12-07T04:16:18.7030630Z   type: 'test'
+2026-12-07T04:16:18.7031075Z   ...
+2026-12-07T04:16:18.7031706Z # Subtest: AUT-12 rejects duplicate worker witnesses and malformed job IDs
+2026-12-07T04:16:18.7032698Z ok 108 - AUT-12 rejects duplicate worker witnesses and malformed job IDs
+2026-12-07T04:16:18.7033221Z   ---
+2026-12-07T04:16:18.7033582Z   duration_ms: 0.192491
+2026-12-07T04:16:18.7034022Z   type: 'test'
+2026-12-07T04:16:18.7034424Z   ...
+2026-12-07T04:16:18.7035046Z # Subtest: AUT-12 requires compatibility witnesses for all trigger classes
+2026-12-07T04:16:18.7035783Z ok 109 - AUT-12 requires compatibility witnesses for all trigger classes
+2026-12-07T04:16:18.7036276Z   ---
+2026-12-07T04:16:18.7036703Z   duration_ms: 0.168569
+2026-12-07T04:16:18.7037185Z   type: 'test'
+2026-12-07T04:16:18.7037616Z   ...
+2026-12-07T04:16:18.7038189Z # Subtest: AUT-12 requires cross-service compatibility evidence
+2026-12-07T04:16:18.7038866Z ok 110 - AUT-12 requires cross-service compatibility evidence
+2026-12-07T04:16:18.7039411Z   ---
+2026-12-07T04:16:18.7039837Z   duration_ms: 0.12879
+2026-12-07T04:16:18.7040249Z   type: 'test'
+2026-12-07T04:16:18.7040625Z   ...
+2026-12-07T04:16:18.7041167Z # Subtest: AUT-12 requires failure drills, replay safety and ambiguous recovery
+2026-12-07T04:16:18.7042195Z ok 111 - AUT-12 requires failure drills, replay safety and ambiguous recovery
+2026-12-07T04:16:18.7042836Z   ---
+2026-12-07T04:16:18.7043233Z   duration_ms: 0.122436
+2026-12-07T04:16:18.7043642Z   type: 'test'
+2026-12-07T04:16:18.7043986Z   ...
+2026-12-07T04:16:18.7044717Z # Subtest: AUT-12 requires hostile-input, resource, auth, recovery and redaction drills
+2026-12-07T04:16:18.7045612Z ok 112 - AUT-12 requires hostile-input, resource, auth, recovery and redaction drills
+2026-12-07T04:16:18.7046229Z   ---
+2026-12-07T04:16:18.7046586Z   duration_ms: 0.269593
+2026-12-07T04:16:18.7046997Z   type: 'test'
+2026-12-07T04:16:18.7047422Z   ...
+2026-12-07T04:16:18.7048003Z # Subtest: AUT-12 fails closed on missing release or artifact identity
+2026-12-07T04:16:18.7048751Z ok 113 - AUT-12 fails closed on missing release or artifact identity
+2026-12-07T04:16:18.7049292Z   ---
+2026-12-07T04:16:18.7049683Z   duration_ms: 0.321689
+2026-12-07T04:16:18.7050144Z   type: 'test'
+2026-12-07T04:16:18.7050493Z   ...
+2026-12-07T04:16:18.7133723Z # Subtest: normalizes one-shot and interval time triggers deterministically
+2026-12-07T04:16:18.7134624Z ok 114 - normalizes one-shot and interval time triggers deterministically
+2026-12-07T04:16:18.7135305Z   ---
+2026-12-07T04:16:18.7135726Z   duration_ms: 1.912259
+2026-12-07T04:16:18.7136595Z   type: 'test'
+2026-12-07T04:16:18.7137026Z   ...
+2026-12-07T04:16:18.7143574Z # Subtest: normalizes cron whitespace without changing schedule identity
+2026-12-07T04:16:18.7144586Z ok 115 - normalizes cron whitespace without changing schedule identity
+2026-12-07T04:16:18.7145207Z   ---
+2026-12-07T04:16:18.7145829Z   duration_ms: 3.572949
+2026-12-07T04:16:18.7146330Z   type: 'test'
+2026-12-07T04:16:18.7146607Z   ...
+2026-12-07T04:16:18.7155831Z # Subtest: normalizes block triggers using bigint-safe material
+2026-12-07T04:16:18.7156646Z ok 116 - normalizes block triggers using bigint-safe material
+2026-12-07T04:16:18.7157153Z   ---
+2026-12-07T04:16:18.7157598Z   duration_ms: 0.15421
+2026-12-07T04:16:18.7158055Z   type: 'test'
+2026-12-07T04:16:18.7158448Z   ...
+2026-12-07T04:16:18.7159122Z # Subtest: normalizes event filters with lowercased address/topics and wildcard positions
+2026-12-07T04:16:18.7166386Z ok 117 - normalizes event filters with lowercased address/topics and wildcard positions
+2026-12-07T04:16:18.7167227Z   ---
+2026-12-07T04:16:18.7167647Z   duration_ms: 0.762105
+2026-12-07T04:16:18.7168124Z   type: 'test'
+2026-12-07T04:16:18.7168485Z   ...
+2026-12-07T04:16:18.7169078Z # Subtest: normalizes oracle thresholds and keeps oracle data as eligibility facts
+2026-12-07T04:16:18.7170101Z ok 118 - normalizes oracle thresholds and keeps oracle data as eligibility facts
+2026-12-07T04:16:18.7170711Z   ---
+2026-12-07T04:16:18.7171088Z   duration_ms: 0.367806
+2026-12-07T04:16:18.7171439Z   type: 'test'
+2026-12-07T04:16:18.7171742Z   ...
+2026-12-07T04:16:18.7172693Z # Subtest: normalizes manual policy without granting execution authority
+2026-12-07T04:16:18.7173526Z ok 119 - normalizes manual policy without granting execution authority
+2026-12-07T04:16:18.7174126Z   ---
+2026-12-07T04:16:18.7174551Z   duration_ms: 0.195501
+2026-12-07T04:16:18.7174986Z   type: 'test'
+2026-12-07T04:16:18.7175562Z   ...
+2026-12-07T04:16:18.7176156Z # Subtest: rejects unknown trigger fields and execution-authority smuggling
+2026-12-07T04:16:18.7176904Z ok 120 - rejects unknown trigger fields and execution-authority smuggling
+2026-12-07T04:16:18.7177440Z   ---
+2026-12-07T04:16:18.7177805Z   duration_ms: 0.338052
+2026-12-07T04:16:18.7178238Z   type: 'test'
+2026-12-07T04:16:18.7178600Z   ...
+2026-12-07T04:16:18.7179121Z # Subtest: rejects malformed trigger-specific bounds
+2026-12-07T04:16:18.7179740Z ok 121 - rejects malformed trigger-specific bounds
+2026-12-07T04:16:18.7180241Z   ---
+2026-12-07T04:16:18.7180606Z   duration_ms: 0.189187
+2026-12-07T04:16:18.7181027Z   type: 'test'
+2026-12-07T04:16:18.7181436Z   ...
+2026-12-07T04:16:18.7181936Z # Subtest: validates registered trigger class/ref binding exactly
+2026-12-07T04:16:18.7182873Z ok 122 - validates registered trigger class/ref binding exactly
+2026-12-07T04:16:18.7183413Z   ---
+2026-12-07T04:16:18.7183775Z   duration_ms: 0.764212
+2026-12-07T04:16:18.7184218Z   type: 'test'
+2026-12-07T04:16:18.7184580Z   ...
+2026-12-07T04:16:18.7296090Z # Subtest: AUT-7 registers live workers and acquires one occurrence lease
+2026-12-07T04:16:18.7296687Z ok 123 - AUT-7 registers live workers and acquires one occurrence lease
+2026-12-07T04:16:18.7297014Z   ---
+2026-12-07T04:16:18.7297260Z   duration_ms: 1.192393
+2026-12-07T04:16:18.7297506Z   type: 'test'
+2026-12-07T04:16:18.7297709Z   ...
+2026-12-07T04:16:18.7299962Z # Subtest: AUT-7 lease ownership, release and expiry fail closed
+2026-12-07T04:16:18.7300679Z ok 124 - AUT-7 lease ownership, release and expiry fail closed
+2026-12-07T04:16:18.7301329Z   ---
+2026-12-07T04:16:18.7301710Z   duration_ms: 0.261953
+2026-12-07T04:16:18.7302689Z   type: 'test'
+2026-12-07T04:16:18.7303017Z   ...
+2026-12-07T04:16:18.7303588Z # Subtest: AUT-7 stale, draining, disabled and malformed workers cannot acquire work
+2026-12-07T04:16:18.7304333Z ok 125 - AUT-7 stale, draining, disabled and malformed workers cannot acquire work
+2026-12-07T04:16:18.7304798Z   ---
+2026-12-07T04:16:18.7305194Z   duration_ms: 0.198759
+2026-12-07T04:16:18.7305541Z   type: 'test'
+2026-12-07T04:16:18.7305856Z   ...
+2026-12-07T04:16:18.7306290Z # Subtest: AUT-7 enforces worker and lease cardinality caps
+2026-12-07T04:16:18.7306874Z ok 126 - AUT-7 enforces worker and lease cardinality caps
+2026-12-07T04:16:18.7307311Z   ---
+2026-12-07T04:16:18.7307728Z   duration_ms: 0.139697
+2026-12-07T04:16:18.7308073Z   type: 'test'
+2026-12-07T04:16:18.7308371Z   ...
+2026-12-07T04:16:18.7344209Z 1..126
+2026-12-07T04:16:18.7344639Z # tests 126
+2026-12-07T04:16:18.7344959Z # suites 0
+2026-12-07T04:16:18.7345219Z # pass 126
+2026-12-07T04:16:18.7345541Z # fail 0
+2026-12-07T04:16:18.7345805Z # cancelled 0
+2026-12-07T04:16:18.7346137Z # skipped 0
+2026-12-07T04:16:18.7346424Z # todo 0
+2026-12-07T04:16:18.7352936Z # duration_ms 390.601774
+2026-12-07T04:16:18.7551269Z Post job cleanup.
+2026-12-07T04:16:18.8435511Z (node:2356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:16:18.8436152Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:16:18.8571413Z Post job cleanup.
+2026-12-07T04:16:18.9265577Z [command]/usr/bin/git version
+2026-12-07T04:16:18.9292588Z git version 2.56.1
+2026-12-07T04:16:18.9317318Z Temporarily overriding HOME='/home/runner/work/_temp/0700f54a-93da-4c7c-a69c-164346dba1cf' before making global git config changes
+2026-12-07T04:16:18.9318694Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:16:18.9320123Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:16:18.9452809Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:16:18.9477625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:16:18.9714682Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:16:18.9732822Z http.https://github.com/.extraheader
+2026-12-07T04:16:18.9743270Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T04:16:18.9804117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:16:18.9984235Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:16:19.0011685Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:16:19.0280513Z Cleaning up orphan processes
+2026-12-07T04:16:19.0548956Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

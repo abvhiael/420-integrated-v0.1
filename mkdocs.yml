@@ -382,6 +382,7 @@ nav:
               - Security & Privacy: apps/ai/security.md
               - Deployment & Operations: apps/ai/deployment-operations.md
               - Pre-Testnet Qualification: apps/ai/pretestnet-qualification.md
+              - Testnet Launch Scope: apps/ai/testnet-launch-scope.md
               - Troubleshooting: apps/ai/troubleshooting.md
               - FAQ: apps/ai/faq.md
               - Developer Integration:

@@ -13,6 +13,7 @@ import (
 )
 
 var (
+	ErrCheckpointChanged    = errors.New("420Indexer checkpoint changed")
 	ErrWrongChain           = errors.New("420Indexer wrong chain")
 	ErrIndexerNotReady      = errors.New("420Indexer not ready")
 	ErrIndexerAuthoritative = errors.New("420Indexer claimed canonical authority")
@@ -52,6 +53,22 @@ type Status struct {
 		Confirmations string `json:"confirmations"`
 		SafeHead      string `json:"safeHead"`
 	} `json:"finality"`
+}
+
+type checkpointKey struct{}
+
+// WithCheckpoint checks adapter status reads against the request's initial checkpoint.
+func WithCheckpoint(ctx context.Context, status Status) context.Context {
+	return context.WithValue(ctx, checkpointKey{}, status)
+}
+
+func (s Status) CheckCheckpoint(ctx context.Context) error {
+	expected, bound := ctx.Value(checkpointKey{}).(Status)
+	if bound && (s.ChainID != expected.ChainID || s.IndexedHead != expected.IndexedHead ||
+		!strings.EqualFold(s.IndexedHeadHash, expected.IndexedHeadHash) || s.Finality != expected.Finality) {
+		return ErrCheckpointChanged
+	}
+	return nil
 }
 
 type SearchResult struct {
@@ -139,6 +156,9 @@ func (c *Client) Status(ctx context.Context) (Status, error) {
 	var out Status
 	path := "/v1/status?chainId=" + strconv.FormatUint(c.requiredChainID, 10)
 	if err := c.getData(ctx, path, &out); err != nil {
+		return out, err
+	}
+	if err := out.CheckCheckpoint(ctx); err != nil {
 		return out, err
 	}
 	if out.ChainID != strconv.FormatUint(c.requiredChainID, 10) {

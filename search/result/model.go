@@ -33,6 +33,7 @@ type Provenance struct {
 	Finality        Finality                    `json:"finality"`
 	IndexedAt       time.Time                   `json:"indexedAt"`
 	IndexedHeight   *uint64                     `json:"indexedHeight,omitempty"`
+	SafeHeight      *uint64                     `json:"safeHeight,omitempty"`
 	FinalizedHeight *uint64                     `json:"finalizedHeight,omitempty"`
 }
 

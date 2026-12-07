@@ -59,10 +59,10 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm exec -- playwright install --with-deps chromium
-      - name: Verify rendered Search privacy and browser logs
+      - name: Verify rendered Search privacy and checkpoint recovery
         env:
           SEARCH_BROWSER_TEST: '1'
-        run: go test ./search/cmd/search420 -run '^TestBrowserPublicAdmission$' -count=1 -v
+        run: go test ./search/cmd/search420 -run '^TestBrowser(PublicAdmission|SearchCheckpoint)$' -count=1 -v
       - name: Go vet
         if: always()
         run: go vet ./search/...

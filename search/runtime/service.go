@@ -74,13 +74,9 @@ func New(reader Reader, publicCommonsVisibility []string) (*Service, error) {
 }
 
 func (s *Service) Search(ctx context.Context, req httpapi.SearchRequest) (httpapi.SearchResponse, error) {
-	ranked, err := s.rankedPublicResults(ctx, req.Plan)
+	ranked, snapshot, err := s.rankedPublicResults(ctx, req.Plan)
 	if err != nil {
 		return httpapi.SearchResponse{}, err
-	}
-	snapshot, err := s.snapshot(ctx)
-	if err != nil {
-		return httpapi.SearchResponse{}, publicBackendError(err)
 	}
 	page, err := pagination.Paginate(req.Plan, ranked, snapshot, req.Limit, req.Cursor)
 	if err != nil {
@@ -97,7 +93,7 @@ func (s *Service) Suggest(ctx context.Context, req httpapi.SuggestRequest) ([]ht
 	if err != nil {
 		return nil, &httpapi.StatusError{Status: 400, Code: "invalid_query", Err: errors.New("invalid suggest query")}
 	}
-	ranked, err := s.rankedPublicResults(ctx, plan)
+	ranked, _, err := s.rankedPublicResults(ctx, plan)
 	if err != nil {
 		return nil, err
 	}
@@ -118,7 +114,7 @@ func (s *Service) Suggest(ctx context.Context, req httpapi.SuggestRequest) ([]ht
 }
 
 func (s *Service) Resolve(ctx context.Context, req httpapi.ResolveRequest) (httpapi.ResolveResponse, error) {
-	ranked, err := s.rankedPublicResults(ctx, req.Plan)
+	ranked, _, err := s.rankedPublicResults(ctx, req.Plan)
 	if err != nil {
 		return httpapi.ResolveResponse{}, err
 	}
@@ -128,27 +124,77 @@ func (s *Service) Resolve(ctx context.Context, req httpapi.ResolveRequest) (http
 	return httpapi.ResolveResponse{Result: &ranked[0]}, nil
 }
 
-func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]searchresult.Result, error) {
+func (s *Service) rankedPublicResults(ctx context.Context, plan query.Plan) ([]searchresult.Result, pagination.Snapshot, error) {
+	status, err := s.reader.Status(ctx)
+	if err != nil {
+		return nil, pagination.Snapshot{}, publicBackendError(err)
+	}
+	snapshot, err := checkpoint(status)
+	if err != nil {
+		return nil, pagination.Snapshot{}, publicBackendError(err)
+	}
+	ctx = indexerclient.WithCheckpoint(ctx, status)
 	candidates, err := s.candidates(ctx, plan)
 	if err != nil {
-		return nil, publicBackendError(err)
+		return nil, pagination.Snapshot{}, publicBackendError(err)
 	}
-	for _, candidate := range candidates {
-		// Discovery adapters construct these results only from qualified public records.
+	after, err := s.reader.Status(ctx)
+	if err == nil {
+		err = after.CheckCheckpoint(ctx)
+	}
+	if err != nil {
+		return nil, pagination.Snapshot{}, publicBackendError(err)
+	}
+	for i := range candidates {
+		candidate := &candidates[i]
+		if err := bindProvenance(&candidate.Provenance, snapshot); err != nil {
+			return nil, pagination.Snapshot{}, publicBackendError(err)
+		}
 		class := privacy.ClassPublicOnChain
 		if candidate.Provenance.Source == architecture.SourceTown {
 			class = privacy.ClassPublicApplication
 		}
 		if err := privacy.Admit(privacy.Candidate{Source: candidate.Provenance.Source,
 			Domain: candidate.Domain, Classification: class, Public: true}); err != nil {
-			return nil, publicBackendError(err)
+			return nil, pagination.Snapshot{}, publicBackendError(err)
 		}
 	}
 	ranked, err := ranking.Rank(plan, candidates)
 	if err != nil {
-		return nil, publicBackendError(err)
+		return nil, pagination.Snapshot{}, publicBackendError(err)
 	}
-	return ranked, nil
+	return ranked, snapshot, nil
+}
+
+func bindProvenance(p *searchresult.Provenance, snapshot pagination.Snapshot) error {
+	if p.IndexedHeight != nil && *p.IndexedHeight != snapshot.IndexedHeight {
+		return indexerclient.ErrCheckpointChanged
+	}
+	p.SafeHeight, p.FinalizedHeight = nil, nil
+	if snapshot.SafeHeight != 0 {
+		p.SafeHeight = &snapshot.SafeHeight
+	}
+	if snapshot.FinalizedHeight != 0 {
+		p.FinalizedHeight = &snapshot.FinalizedHeight
+	}
+	p.Finality = searchresult.FinalityUnknown
+	if p.BlockNumber == nil {
+		return nil
+	}
+	block := *p.BlockNumber
+	if block > snapshot.IndexedHeight || (block == snapshot.IndexedHeight && p.BlockHash != "" &&
+		!strings.EqualFold(p.BlockHash, snapshot.IndexedBlockHash)) {
+		return indexerclient.ErrCheckpointChanged
+	}
+	switch {
+	case snapshot.FinalizedHeight != 0 && block <= snapshot.FinalizedHeight:
+		p.Finality = searchresult.FinalityFinalized
+	case snapshot.SafeHeight != 0 && block <= snapshot.SafeHeight:
+		p.Finality = searchresult.FinalitySafe
+	default:
+		p.Finality = searchresult.FinalityHead
+	}
+	return nil
 }
 
 func (s *Service) Health(ctx context.Context) (httpapi.OperationalStatus, error) {
@@ -174,37 +220,42 @@ func (s *Service) operational(ctx context.Context) (httpapi.OperationalStatus, e
 	if err != nil {
 		return degraded(classifyReason(err)), nil
 	}
-	indexed, err := parseHeight(status.IndexedHead)
+	snapshot, err := checkpoint(status)
 	if err != nil {
-		return degraded("invalid indexed height"), nil
+		return degraded("invalid indexed checkpoint"), nil
 	}
-	finalized, err := parseHeight(status.Finality.SafeHead)
-	if err != nil {
-		return degraded("invalid finality height"), nil
-	}
-	if finalized > indexed {
-		return degraded("finality height exceeds indexed height"), nil
-	}
-	return httpapi.OperationalStatus{OK: true, State: "ready", IndexedHeight: indexed, FinalizedHeight: finalized}, nil
+	return httpapi.OperationalStatus{OK: true, State: "ready", Snapshot: snapshot}, nil
 }
 
-func (s *Service) snapshot(ctx context.Context) (pagination.Snapshot, error) {
-	status, err := s.reader.Status(ctx)
+func checkpoint(status indexerclient.Status) (pagination.Snapshot, error) {
+	chainID, err := strconv.ParseUint(status.ChainID, 10, 64)
 	if err != nil {
 		return pagination.Snapshot{}, err
 	}
 	indexed, err := parseHeight(status.IndexedHead)
-	if err != nil || indexed == 0 {
-		return pagination.Snapshot{}, errors.New("qualified indexed height required")
-	}
-	finalized, err := parseHeight(status.Finality.SafeHead)
 	if err != nil {
 		return pagination.Snapshot{}, err
 	}
-	if finalized > indexed {
-		return pagination.Snapshot{}, errors.New("finalized height exceeds indexed height")
+	safe, err := parseHeight(status.Finality.SafeHead)
+	if err != nil || safe > indexed {
+		return pagination.Snapshot{}, errors.New("invalid checkpoint safe height")
 	}
-	return pagination.Snapshot{IndexedHeight: indexed, FinalizedHeight: finalized}, nil
+	confirmations, err := parseHeight(status.Finality.Confirmations)
+	if err != nil {
+		return pagination.Snapshot{}, err
+	}
+	snapshot := pagination.Snapshot{
+		ChainID: chainID, IndexedHeight: indexed, IndexedBlockHash: strings.ToLower(status.IndexedHeadHash),
+		FinalityMode: status.Finality.Mode, Confirmations: confirmations,
+	}
+	// Indexer safeHead is its policy target. Head mode carries no safety claim.
+	switch snapshot.FinalityMode {
+	case "confirmations":
+		snapshot.SafeHeight = safe
+	case "finalized":
+		snapshot.SafeHeight, snapshot.FinalizedHeight = safe, safe
+	}
+	return snapshot, snapshot.Validate()
 }
 
 func (s *Service) candidates(ctx context.Context, plan query.Plan) ([]searchresult.Result, error) {
@@ -343,6 +394,8 @@ func publicBackendError(err error) error {
 	code := "backend_unavailable"
 	status := 503
 	switch {
+	case errors.Is(err, indexerclient.ErrCheckpointChanged):
+		status, code = 409, "snapshot_changed"
 	case errors.Is(err, indexerclient.ErrWrongChain):
 		code = "wrong_chain"
 	case errors.Is(err, indexerclient.ErrIndexerStale):

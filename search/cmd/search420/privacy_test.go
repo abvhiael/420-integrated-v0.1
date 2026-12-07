@@ -57,8 +57,8 @@ func privacyFixture(t *testing.T) (*httptest.Server, *capturedLogs) {
 		case "/ready":
 			data = map[string]any{"ready": true, "databaseReady": true, "chainId": "420", "indexedHead": "100"}
 		case "/v1/status":
-			data = map[string]any{"chainId": "420", "indexedHead": "100", "indexedHeadTimestamp": strconv.FormatInt(time.Now().Unix(), 10),
-				"finality": map[string]any{"safeHead": "90"}}
+			data = map[string]any{"chainId": "420", "indexedHead": "100", "indexedHeadHash": "0x" + strings.Repeat("c", 64), "indexedHeadTimestamp": strconv.FormatInt(time.Now().Unix(), 10),
+				"finality": map[string]any{"mode": "confirmations", "confirmations": "10", "safeHead": "90"}}
 		case "/v1/search":
 			if r.URL.Query().Get("q") == "upstream error" {
 				w.WriteHeader(http.StatusBadGateway)

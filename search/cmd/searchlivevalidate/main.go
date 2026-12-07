@@ -10,6 +10,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/420integrated/420-integrated/search/pagination"
 )
 
 type check struct {
@@ -82,7 +84,11 @@ func (v *validator) run() report {
 	status := v.operational("status", "/v1/status")
 	if status != nil {
 		v.report.Samples["indexedHeight"] = uint64(number(status["indexedHeight"]))
-		v.report.Samples["finalizedHeight"] = uint64(number(status["finalizedHeight"]))
+		for _, field := range []string{"indexedBlockHash", "finalityMode", "confirmations", "safeHeight", "finalizedHeight"} {
+			if value, present := status[field]; present {
+				v.report.Samples[field] = value
+			}
+		}
 	}
 	caps := v.require("capabilities", "/v1/capabilities")
 	if caps != nil {
@@ -90,6 +96,11 @@ func (v *validator) run() report {
 			v.fail("capabilities.api", fmt.Sprintf("api=%v", caps["api"]))
 		} else {
 			v.pass("capabilities.api", "420-search-http-v1")
+		}
+		if stringValue(caps["cursorSchema"]) != pagination.CursorSchema {
+			v.fail("capabilities.cursor", fmt.Sprintf("cursorSchema=%v", caps["cursorSchema"]))
+		} else {
+			v.pass("capabilities.cursor", pagination.CursorSchema)
 		}
 	}
 	search := v.require("search", "/v1/search?q="+url.QueryEscape(v.query)+"&limit=25")
@@ -132,29 +143,32 @@ func (v *validator) operational(name, path string) map[string]any {
 		return nil
 	}
 	ok, _ := body["ok"].(bool)
-	indexed := number(body["indexedHeight"])
-	finalized := number(body["finalizedHeight"])
-	if !ok || stringValue(body["state"]) != "ready" || indexed < 1 || finalized < 0 || finalized > indexed {
-		v.fail(name+".contract", fmt.Sprintf("ok=%v state=%v indexed=%v finalized=%v", body["ok"], body["state"], body["indexedHeight"], body["finalizedHeight"]))
+	if !ok || stringValue(body["state"]) != "ready" {
+		v.fail(name+".contract", fmt.Sprintf("ok=%v state=%v", body["ok"], body["state"]))
 	} else {
-		v.pass(name+".contract", fmt.Sprintf("indexed=%.0f finalized=%.0f", indexed, finalized))
+		v.validateCheckpoint(name+".contract", body)
 	}
 	return body
 }
 
+func (v *validator) validateCheckpoint(name string, raw any) {
+	var snapshot pagination.Snapshot
+	encoded, err := json.Marshal(raw)
+	if err == nil {
+		err = json.Unmarshal(encoded, &snapshot)
+	}
+	if err == nil {
+		err = snapshot.Validate()
+	}
+	if err != nil {
+		v.fail(name, err.Error())
+		return
+	}
+	v.pass(name, fmt.Sprintf("indexed=%d hash=%s policy=%s", snapshot.IndexedHeight, snapshot.IndexedBlockHash, snapshot.FinalityMode))
+}
+
 func (v *validator) validateSearch(body map[string]any) {
-	snapshot, ok := body["snapshot"].(map[string]any)
-	if !ok {
-		v.fail("search.snapshot", "missing snapshot")
-		return
-	}
-	indexed := number(snapshot["indexedHeight"])
-	finalized := number(snapshot["finalizedHeight"])
-	if indexed < 1 || finalized < 0 || finalized > indexed {
-		v.fail("search.snapshot", fmt.Sprintf("indexed=%v finalized=%v", snapshot["indexedHeight"], snapshot["finalizedHeight"]))
-		return
-	}
-	v.pass("search.snapshot", fmt.Sprintf("indexed=%.0f finalized=%.0f", indexed, finalized))
+	v.validateCheckpoint("search.snapshot", body["snapshot"])
 	rows, _ := body["results"].([]any)
 	domains := map[string]struct{}{}
 	for _, raw := range rows {

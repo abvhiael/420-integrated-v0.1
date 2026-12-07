@@ -57,11 +57,10 @@ type ResolveResponse struct {
 }
 
 type OperationalStatus struct {
-	OK              bool   `json:"ok"`
-	State           string `json:"state"`
-	Reason          string `json:"reason,omitempty"`
-	IndexedHeight   uint64 `json:"indexedHeight,omitempty"`
-	FinalizedHeight uint64 `json:"finalizedHeight,omitempty"`
+	OK     bool   `json:"ok"`
+	State  string `json:"state"`
+	Reason string `json:"reason,omitempty"`
+	pagination.Snapshot
 }
 
 type Backend interface {

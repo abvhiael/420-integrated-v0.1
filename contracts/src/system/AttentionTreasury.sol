@@ -4,6 +4,10 @@ pragma solidity ^0.8.24;
 import "./ProtocolTreasury.sol";
 import "../interfaces/I420System.sol";
 
+interface IAttentionCampaignBudget420 {
+    function campaignBudget(bytes32 campaignId) external view returns (uint256);
+}
+
 contract AttentionTreasury is ProtocolTreasury, I420System {
     struct CampaignFunds {
         address sponsor;
@@ -25,6 +29,7 @@ contract AttentionTreasury is ProtocolTreasury, I420System {
     error AlreadyBound();
     error InvalidInput();
     error InsufficientCampaignFunds();
+    error CampaignBudgetExceeded();
     error InvalidRewardState();
 
     event CampaignRegistryBound(address indexed registry);
@@ -67,6 +72,8 @@ contract AttentionTreasury is ProtocolTreasury, I420System {
     function fundCampaign(bytes32 campaignId) external payable {
         CampaignFunds storage f = _campaignFunds[campaignId];
         if (f.sponsor == address(0) || f.sponsor != msg.sender || f.closed || msg.value == 0) revert InvalidInput();
+        uint256 ceiling = IAttentionCampaignBudget420(campaignRegistry).campaignBudget(campaignId);
+        if (f.funded >= ceiling || msg.value > ceiling - f.funded) revert CampaignBudgetExceeded();
         f.funded += msg.value;
         totalCampaignLiability += msg.value;
         emit CampaignFunded(campaignId, msg.sender, msg.value);
@@ -77,6 +84,9 @@ contract AttentionTreasury is ProtocolTreasury, I420System {
         if (rewardId == bytes32(0) || amount == 0 || rewardReserved[rewardId]) revert InvalidRewardState();
         CampaignFunds storage f = _campaignFunds[campaignId];
         if (f.closed || f.funded - f.paid - f.refunded - f.reserved < amount) revert InsufficientCampaignFunds();
+        uint256 ceiling = IAttentionCampaignBudget420(campaignRegistry).campaignBudget(campaignId);
+        // Paid rewards count toward the immutable ceiling even after escrow leaves the Treasury.
+        if (amount > ceiling || f.paid + f.reserved > ceiling - amount) revert CampaignBudgetExceeded();
         rewardReserved[rewardId] = true;
         f.reserved += amount;
         emit RewardReserved(campaignId, rewardId, amount);

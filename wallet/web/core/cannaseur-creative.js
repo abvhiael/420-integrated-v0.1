@@ -74,7 +74,7 @@ export async function verifyCreativeAccess({provider, release, campaignId, accou
   const campaign = words(campaignResult,10);
   const hash = '0x'+campaign[2];
   check(isHash(hash) && campaign[0] !== '0'.repeat(64) && BigInt('0x'+campaign[9]) === 2n &&
-    BigInt('0x'+campaign[7]) <= time && time <= BigInt('0x'+campaign[8]), 'Campaign is unavailable');
+    BigInt('0x'+campaign[7]) <= time && time < BigInt('0x'+campaign[8]), 'Campaign is unavailable');
   check(words(optedIn,1)[0] === '1'.padStart(64,'0'), 'Campaign opt-in required');
   check(await session() === active, 'Wallet account changed');
   return {account:active,hash};

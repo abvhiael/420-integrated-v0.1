@@ -35,6 +35,7 @@ export class AttentionIndexerSource420{
   async verifyBlock(blockNumber,blockHash){
     const block=await this.rpcRequest('eth_getBlockByNumber',[quantity(blockNumber),false]);
     if(block.number!==quantity(blockNumber)||block.hash?.toLowerCase()!==blockHash)throw new Error('Attention canonical block mismatch');
+    return block;
   }
   async checkpoint(){
     const response=await fetchJson(this.fetch,`${this.indexer}/v1/status?chainId=${this.chainId}`,{},this.maxRetries,this.retryBaseMs);
@@ -46,10 +47,14 @@ export class AttentionIndexerSource420{
   async verifyCheckpoint(checkpoint){
     const chain=await this.rpcRequest('eth_chainId',[]);
     if(chain!==quantity(this.chainId))throw new Error('Attention RPC chain mismatch');
-    await this.verifyBlock(checkpoint.blockNumber,checkpoint.blockHash);
+    const block=await this.verifyBlock(checkpoint.blockNumber,checkpoint.blockHash);
+    if(typeof block.timestamp!=='string'||!/^0x[0-9a-f]{1,16}$/i.test(block.timestamp)){
+      throw new Error('Attention checkpoint timestamp unavailable');
+    }
     const latest=await this.rpcRequest('eth_blockNumber',[]);
     if(!/^0x[0-9a-f]+$/i.test(latest)||BigInt(latest)<BigInt(checkpoint.blockNumber)||
       BigInt(latest)-BigInt(checkpoint.blockNumber)>12n)throw new Error('Attention Indexer checkpoint lag exceeds limit');
+    return BigInt(block.timestamp).toString();
   }
   async logs(address){
     const out=[];const seen=new Set();let cursor=null;
@@ -62,7 +67,7 @@ export class AttentionIndexerSource420{
   }
   async rebuildSnapshot(previousCheckpoint){
     const checkpoint=await this.checkpoint();
-    await this.verifyCheckpoint(checkpoint);
+    checkpoint.blockTimestamp=await this.verifyCheckpoint(checkpoint);
     if(previousCheckpoint?.blockHash===checkpoint.blockHash&&previousCheckpoint.blockNumber===checkpoint.blockNumber){
       return {checkpoint,events:null};
     }
@@ -93,7 +98,9 @@ export class AttentionIndexerSource420{
     }
     const end=await this.checkpoint();
     if(end.blockNumber!==checkpoint.blockNumber||end.blockHash!==checkpoint.blockHash)throw new Error('Attention Indexer checkpoint changed during rebuild');
-    await this.verifyCheckpoint(checkpoint);
+    if(await this.verifyCheckpoint(checkpoint)!==checkpoint.blockTimestamp){
+      throw new Error('Attention checkpoint timestamp changed during rebuild');
+    }
     return {checkpoint,events};
   }
 }

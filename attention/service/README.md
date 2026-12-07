@@ -62,3 +62,11 @@ After an uncertain submission, check `engagementProof(campaignId, engagementId)`
 3. Keep `cannaseurCreative.enabled` false until release qualification. Authorized Wallet release configuration must pin the approved network chain ID, genesis hash, Cannaseur Campaign Registry runtime Keccak hash, and verified Consent Registry address and runtime Keccak hash. Then expose the Wallet Apps creative viewer only on that release. It uses the active injected Wallet account, a user-entered campaign ID, and read-only canonical RPC. Verify the ingress MIME and CSP headers and the host's privacy configuration before enabling it.
 
 No application-side view telemetry, tracking callback, or media-derived projection is emitted. Creative display requires both effective on-chain consent and an explicit viewing request. Account or network transitions hide media immediately. The viewer revalidates consent every two seconds while open and removes the image if consent or canonical verification fails.
+
+## Campaign funding and lifecycle
+
+`declaredBudget` is the immutable native 420 funding target and total reward-spend ceiling. A new campaign must be fully funded to activate. Deposits that would exceed the target revert in full. Paid and reserved rewards both count toward the ceiling. The independent per-account cap and segregated escrow still apply, and sponsors can reclaim unspent funds after closure or cancellation once reservations clear.
+
+Sponsors alone fund, activate, or resume a campaign. Sponsors can close it starting at its end timestamp. Governance retains its existing authority to pause, cancel, or close early through the registry's allowed transitions. An activated campaign is scheduled before the start time. It accepts proofs only when both the chain submission time and the observation time are inside the start-inclusive, end-exclusive window. At the end timestamp it stops accepting even earlier observations. Closing or cancelling preserves funded reservations until settlement.
+
+The browser shows the effective lifecycle at the verified RPC checkpoint timestamp supplied by the projection service. Campaign labels distinguish scheduled, accepting proofs, paused, ended, and settling. The source campaign state remains available to API consumers.

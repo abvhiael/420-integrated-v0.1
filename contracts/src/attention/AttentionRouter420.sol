@@ -21,7 +21,10 @@ contract AttentionRouter420 {
     function campaignReady(bytes32 campaignId) external view returns (bool) {
         CannaseurCampaignRegistry.Campaign memory c = campaigns.campaign(campaignId);
         AttentionTreasury.CampaignFunds memory f = treasury.campaignFunds(campaignId);
-        return c.state == CannaseurCampaignRegistry.CampaignState.ACTIVE && !f.closed && f.funded >= c.declaredBudget;
+        if (f.closed || !campaigns.acceptsProof(campaignId, uint64(block.timestamp))) return false;
+        uint256 spent = f.paid + f.reserved;
+        return f.funded >= c.declaredBudget && spent < c.declaredBudget
+            && c.declaredBudget - spent >= c.rewardPerUnit;
     }
 
     function eligibleForProof(bytes32 campaignId, address account, uint64 observedAt) external view returns (bool) {

@@ -14,3 +14,21 @@ test('campaign accounting exposes refundable native 420 only after settlement',(
     assert.equal(normalizeCampaign({...item,...patch}).refundable,0n);
   }
 });
+
+test('campaign lifecycle derives from verified chain time, settlement and funded spend',()=>{
+  const item={campaignId:'campaign',sponsor:'0x'+'1'.repeat(40),verifier:'0x'+'2'.repeat(40),
+    state:'ACTIVE',closed:false,declaredBudget:'100',funded:'100',reserved:'0',paid:'0',
+    refunded:'0',rewardPerUnit:'10',startsAt:'100',endsAt:'200'};
+  const label=(timestamp,patch={})=>normalizeCampaign({...item,...patch},{blockTimestamp:timestamp}).lifecycle;
+  assert.equal(label(undefined),'Timing unavailable');
+  assert.equal(label('99'),'Scheduled');
+  assert.equal(label('100'),'Accepting proofs');
+  assert.equal(label('199'),'Accepting proofs');
+  assert.equal(label('200'),'Ended');
+  assert.equal(label('150',{state:'PAUSED'}),'Paused');
+  assert.equal(label('150',{paid:'91'}),'Budget exhausted');
+  assert.equal(label('201',{state:'CANCELLED',closed:true,reserved:'1'}),'Settling');
+  assert.equal(label('201',{state:'CLOSED',closed:true}),'Closed');
+  assert.equal(normalizeCampaign({...item,funded:'90'}).remainingFunding,10n);
+  assert.equal(label('18446744073709551614',{startsAt:'18446744073709551614',endsAt:'18446744073709551615'}),'Accepting proofs');
+});

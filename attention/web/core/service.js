@@ -32,7 +32,7 @@ export class AttentionService420{
   proof(proofId){return json(this.fetch,`${this.baseUrl}/v1/attention/proofs/${encodeURIComponent(proofId)}`).then(p=>this._projection(p));}
   reward(rewardId){return json(this.fetch,`${this.baseUrl}/v1/attention/rewards/${encodeURIComponent(rewardId)}`).then(p=>this._projection(p));}
   async prepare(kind,payload){
-    const allowed=new Set(['set-global-consent','set-campaign-consent','claim-reward','create-campaign','fund-campaign','activate-campaign','pause-campaign','close-campaign','cancel-campaign']);
+    const allowed=new Set(['set-global-consent','set-campaign-consent','claim-reward','claim-unused','create-campaign','fund-campaign','activate-campaign','pause-campaign','close-campaign','cancel-campaign']);
     if(!allowed.has(kind))throw new Error('unsupported Attention transaction kind');
     const p=await json(this.fetch,`${this.baseUrl}/v1/attention/prepare/${kind}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
     if(p?.schema!=='420-attention-transaction-review-v1'||p?.canonical!==true)throw new Error('untrusted Attention transaction review');
@@ -44,10 +44,15 @@ export class AttentionService420{
 }
 export function normalizeCampaign(item){
   if(!item?.campaignId||!ADDRESS.test(String(item.sponsor||''))||!ADDRESS.test(String(item.verifier||'')))throw new Error('campaign identity incomplete');
+  const funded=BigInt(item.funded||0), paid=BigInt(item.paid||0), refunded=BigInt(item.refunded||0);
+  const reserved=BigInt(item.reserved||0);
+  const unused=funded-paid-refunded;
+  const refundable=['CLOSED','CANCELLED'].includes(item.state)&&item.closed===true&&
+    reserved===0n&&paid>=0n&&refunded>=0n&&unused>0n?unused:0n;
   return Object.freeze({
     campaignId:String(item.campaignId),sponsor:String(item.sponsor).toLowerCase(),verifier:String(item.verifier).toLowerCase(),
     state:String(item.state||'UNKNOWN'),metadataHash:String(item.metadataHash||''),audiencePolicyHash:String(item.audiencePolicyHash||''),
     declaredBudget:BigInt(item.declaredBudget||0),rewardPerUnit:BigInt(item.rewardPerUnit||0),maxRewardPerAccount:BigInt(item.maxRewardPerAccount||0),
-    startsAt:Number(item.startsAt||0),endsAt:Number(item.endsAt||0),funded:BigInt(item.funded||0),reserved:BigInt(item.reserved||0),paid:BigInt(item.paid||0)
+    startsAt:Number(item.startsAt||0),endsAt:Number(item.endsAt||0),funded,reserved,paid,refunded,refundable
   });
 }

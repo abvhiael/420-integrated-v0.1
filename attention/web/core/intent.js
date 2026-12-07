@@ -7,6 +7,7 @@ const ACTIONS=new Map([
   ['claim-reward',['rewardRegistryAddress','96c144f0',['rewardId:bytes32','account:address']]],
   ['create-campaign',[CAMPAIGN,'563930af',['metadataHash:bytes32','audiencePolicyHash:bytes32','verifier:address',
     'declaredBudget:uint256','rewardPerUnit:uint256','maxRewardPerAccount:uint256','startsAt:uint64','endsAt:uint64']]],
+  ['claim-unused',['attentionTreasuryAddress','f4dab2f5',['campaignId:bytes32']]],
   ['fund-campaign',['attentionTreasuryAddress','bc9d87f3',['campaignId:bytes32']]],
   ['activate-campaign',[CAMPAIGN,'59db6e85',['campaignId:bytes32']]],
   ['pause-campaign',[CAMPAIGN,'ed56531a',['campaignId:bytes32']]],
@@ -50,8 +51,10 @@ export function createAttentionIntent({config,wallet,kind,payload}) {
   });
   const amount=kind==='fund-campaign'?unsigned(input.amount,256):0n;
   if(kind==='fund-campaign'&&amount===0n)throw new Error('INVALID_ATTENTION_AMOUNT');
+  const refundAmount=kind==='claim-unused'?unsigned(input.refundAmount,256):null;
+  if(refundAmount===0n)throw new Error('INVALID_ATTENTION_AMOUNT');
   return Object.freeze({
-    kind,targetKey,account:account.toLowerCase(),chainId,
+    kind,targetKey,account:account.toLowerCase(),chainId,refundAmount:refundAmount?.toString(),
     transaction:Object.freeze({to:target.toLowerCase(),data:'0x'+selector+encoded.join(''),value:'0x'+amount.toString(16)})
   });
 }

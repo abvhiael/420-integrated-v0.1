@@ -102,3 +102,25 @@ test('valid claim submits exactly the locally encoded call from the connected ac
   const send=args.provider.calls.find(x=>x.method==='eth_sendTransaction');
   assert.deepEqual(send.params[0],{from:account,to:config.registry.rewardRegistryAddress,data:expectedData,value:'0x0',chainId,gas:'0x5208'});
 });
+
+test('refund review rejects altered campaign, payout quote, target and transaction value',async()=>{
+  const payload={campaignId:hash(31),refundAmount:'65'};
+  for(const mutate of [
+    r=>{r.refundAmount='66';},
+    r=>{r.transaction.data='0xf4dab2f5'+hash(32).slice(2);},
+    r=>{r.transaction.to=config.registry.campaignRegistryAddress;},
+    r=>{r.transaction.value='0x41';}
+  ]){
+    const args=await setup('claim-unused',payload);
+    args.review.refundAmount='65';
+    mutate(args.review);
+    await assert.rejects(submitReviewedAttentionTransaction(args),/ATTENTION_REVIEW_MISMATCH|UNEXPECTED_TRANSACTION_TARGET/);
+    assert.equal(args.provider.calls.some(c=>c.method==='eth_sendTransaction'),false);
+  }
+  const args=await setup('claim-unused',payload);
+  args.review.refundAmount='65';
+  await submitReviewedAttentionTransaction(args);
+  const send=args.provider.calls.find(c=>c.method==='eth_sendTransaction');
+  assert.deepEqual(send.params[0],{from:account,to:config.registry.attentionTreasuryAddress,
+    data:'0xf4dab2f5'+hash(31).slice(2),value:'0x0',chainId,gas:'0x5208'});
+});

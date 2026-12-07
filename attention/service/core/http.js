@@ -51,7 +51,11 @@ export async function routeAttentionHttp420(service,method,urlString,body=null){
   m=/^\/v1\/attention\/accounts\/([^/]+)$/.exec(path);if(method==='GET'&&m)return {status:200,body:projectionEnvelope420(service,p.account(decode(m[1])))};
   m=/^\/v1\/attention\/proofs\/([^/]+)$/.exec(path);if(method==='GET'&&m){const proof=p.proof(decode(m[1]));return proof?{status:200,body:projectionEnvelope420(service,{proof})}:{status:404,body:{error:{code:'not_found',message:'proof not found'}}};}
   m=/^\/v1\/attention\/rewards\/([^/]+)$/.exec(path);if(method==='GET'&&m){const reward=p.reward(decode(m[1]));return reward?{status:200,body:projectionEnvelope420(service,{reward})}:{status:404,body:{error:{code:'not_found',message:'reward not found'}}};}
-  m=/^\/v1\/attention\/prepare\/([^/]+)$/.exec(path);if(method==='POST'&&m){try{return {status:200,body:prepareAttentionTransaction420(service.config,decode(m[1]),body??{},service.source())};}catch(e){return {status:400,body:{error:{code:'invalid_request',message:e.message}}};}}
+  m=/^\/v1\/attention\/prepare\/([^/]+)$/.exec(path);if(method==='POST'&&m){try{
+    const kind=decode(m[1]);
+    const campaign=kind==='claim-unused'?p.campaign(body?.campaignId):undefined;
+    return {status:200,body:prepareAttentionTransaction420(service.config,kind,body??{},service.source(),campaign)};
+  }catch(e){return {status:400,body:{error:{code:'invalid_request',message:e.message}}};}}
   return {status:404,body:{error:{code:'not_found',message:'route not found'}}};
 }
 export function createAttentionHttpServer420(service){return createServer(async(req,res)=>{try{const body=req.method==='POST'?await readBody(req):null;const out=await routeAttentionHttp420(service,req.method||'GET',req.url||'/',body);send(res,out.status,out.body);}catch(e){send(res,400,{error:{code:'invalid_request',message:e.message}});}});}

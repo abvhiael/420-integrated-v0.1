@@ -1,0 +1,566 @@
+﻿2026-12-07T04:42:56.0374967Z Current runner version: '2.338.2'
+2026-12-07T04:42:56.0398859Z ##[group]Runner Image Provisioner
+2026-12-07T04:42:56.0399581Z Hosted Compute Agent
+2026-12-07T04:42:56.0400179Z Version: 20261111.635
+2026-12-07T04:42:56.0400725Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T04:42:56.0401315Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T04:42:56.0401942Z Worker ID: {ffc733f4-f53a-494e-96ac-65c7361748b4}
+2026-12-07T04:42:56.0402526Z Region: westus3
+2026-12-07T04:42:56.0402971Z Cloud: Azure
+2026-12-07T04:42:56.0403482Z ##[endgroup]
+2026-12-07T04:42:56.0405177Z ##[group]Operating System
+2026-12-07T04:42:56.0405822Z Ubuntu
+2026-12-07T04:42:56.0406288Z 24.04.5
+2026-12-07T04:42:56.0406750Z LTS
+2026-12-07T04:42:56.0407283Z ##[endgroup]
+2026-12-07T04:42:56.0407754Z ##[group]Runner Image
+2026-12-07T04:42:56.0408313Z Image: ubuntu-24.04
+2026-12-07T04:42:56.0408816Z Version: 20261129.29.1
+2026-12-07T04:42:56.0409935Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T04:42:56.0411146Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T04:42:56.0411987Z ##[endgroup]
+2026-12-07T04:42:56.0412938Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T04:42:56.0414808Z Contents: read
+2026-12-07T04:42:56.0415324Z Metadata: read
+2026-12-07T04:42:56.0415822Z ##[endgroup]
+2026-12-07T04:42:56.0417700Z Secret source: Actions
+2026-12-07T04:42:56.0418524Z Cache mode: write
+2026-12-07T04:42:56.0419177Z Prepare workflow directory
+2026-12-07T04:42:56.0712469Z Prepare all required actions
+2026-12-07T04:42:56.0783664Z Getting action download info
+2026-12-07T04:42:56.4044350Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T04:42:56.5768152Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-07T04:42:56.7493309Z Download action repository 'foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-07T04:42:57.6175798Z Complete job name: security
+2026-12-07T04:42:57.6995687Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T04:42:57.6996571Z with:
+2026-12-07T04:42:57.6996960Z   ref: a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:42:57.6997457Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:42:57.7000742Z   token: ***
+2026-12-07T04:42:57.7001109Z   ssh-strict: true
+2026-12-07T04:42:57.7001454Z   ssh-user: git
+2026-12-07T04:42:57.7001808Z   persist-credentials: true
+2026-12-07T04:42:57.7002186Z   clean: true
+2026-12-07T04:42:57.7002535Z   sparse-checkout-cone-mode: true
+2026-12-07T04:42:57.7002936Z   fetch-depth: 1
+2026-12-07T04:42:57.7003271Z   fetch-tags: false
+2026-12-07T04:42:57.7003613Z   show-progress: true
+2026-12-07T04:42:57.7003981Z   lfs: false
+2026-12-07T04:42:57.7004319Z   submodules: false
+2026-12-07T04:42:57.7004881Z   set-safe-directory: true
+2026-12-07T04:42:57.7005288Z   allow-unsafe-pr-checkout: false
+2026-12-07T04:42:57.7005923Z ##[endgroup]
+2026-12-07T04:42:57.9219882Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:42:57.9221720Z ##[group]Getting Git version info
+2026-12-07T04:42:57.9222603Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:42:57.9224002Z [command]/usr/bin/git version
+2026-12-07T04:42:57.9265024Z git version 2.56.1
+2026-12-07T04:42:57.9282631Z ##[endgroup]
+2026-12-07T04:42:57.9295562Z Temporarily overriding HOME='/home/runner/work/_temp/14d6c4ed-e97a-46b4-9d2c-9bab83e8cbdc' before making global git config changes
+2026-12-07T04:42:57.9297371Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:42:57.9301163Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:42:57.9346025Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:42:57.9352837Z ##[group]Initializing the repository
+2026-12-07T04:42:57.9353870Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:42:57.9431345Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T04:42:57.9432707Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T04:42:57.9433888Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T04:42:57.9434910Z hint: call:
+2026-12-07T04:42:57.9435387Z hint:
+2026-12-07T04:42:57.9436055Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T04:42:57.9436803Z hint:
+2026-12-07T04:42:57.9437526Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T04:42:57.9438764Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T04:42:57.9439725Z hint:
+2026-12-07T04:42:57.9440308Z hint: 	git branch -m <name>
+2026-12-07T04:42:57.9440902Z hint:
+2026-12-07T04:42:57.9441697Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T04:42:57.9443104Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T04:42:57.9446193Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:42:57.9500379Z ##[endgroup]
+2026-12-07T04:42:57.9501031Z ##[group]Disabling automatic garbage collection
+2026-12-07T04:42:57.9525278Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T04:42:57.9558112Z ##[endgroup]
+2026-12-07T04:42:57.9558989Z ##[group]Setting up auth
+2026-12-07T04:42:57.9563995Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:42:57.9601485Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:42:57.9922738Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:42:57.9961788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:42:58.0191531Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:42:58.0230502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:42:58.0437973Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T04:42:58.0480932Z ##[endgroup]
+2026-12-07T04:42:58.0481708Z ##[group]Fetching the repository
+2026-12-07T04:42:58.0490607Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:43:23.9181435Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:43:23.9182758Z  * branch              a8345ade8305a66734935faceacb7bf2acf11aaa -> FETCH_HEAD
+2026-12-07T04:43:23.9186067Z ##[endgroup]
+2026-12-07T04:43:23.9188316Z ##[group]Determining the checkout info
+2026-12-07T04:43:23.9189085Z ##[endgroup]
+2026-12-07T04:43:23.9194354Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T04:43:23.9260535Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T04:43:23.9296399Z ##[group]Checking out the ref
+2026-12-07T04:43:23.9300145Z [command]/usr/bin/git checkout --progress --force a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:43:25.0265593Z Updating files:  16% (2949/17453)
+2026-12-07T04:43:25.3375780Z Updating files:  17% (2968/17453)
+2026-12-07T04:43:25.4235412Z Updating files:  18% (3142/17453)
+2026-12-07T04:43:25.6778489Z Updating files:  19% (3317/17453)
+2026-12-07T04:43:25.7415056Z Updating files:  20% (3491/17453)
+2026-12-07T04:43:25.7996774Z Updating files:  21% (3666/17453)
+2026-12-07T04:43:25.8056561Z Updating files:  22% (3840/17453)
+2026-12-07T04:43:25.8113952Z Updating files:  23% (4015/17453)
+2026-12-07T04:43:25.8343726Z Updating files:  24% (4189/17453)
+2026-12-07T04:43:25.8447093Z Updating files:  25% (4364/17453)
+2026-12-07T04:43:25.8538652Z Updating files:  26% (4538/17453)
+2026-12-07T04:43:25.8619406Z Updating files:  27% (4713/17453)
+2026-12-07T04:43:25.8698970Z Updating files:  28% (4887/17453)
+2026-12-07T04:43:25.8778609Z Updating files:  29% (5062/17453)
+2026-12-07T04:43:25.8863390Z Updating files:  30% (5236/17453)
+2026-12-07T04:43:25.8924385Z Updating files:  31% (5411/17453)
+2026-12-07T04:43:25.8994093Z Updating files:  32% (5585/17453)
+2026-12-07T04:43:25.9078703Z Updating files:  33% (5760/17453)
+2026-12-07T04:43:25.9170398Z Updating files:  34% (5935/17453)
+2026-12-07T04:43:25.9260136Z Updating files:  35% (6109/17453)
+2026-12-07T04:43:25.9604930Z Updating files:  36% (6284/17453)
+2026-12-07T04:43:25.9633406Z Updating files:  36% (6376/17453)
+2026-12-07T04:43:25.9743413Z Updating files:  37% (6458/17453)
+2026-12-07T04:43:25.9827147Z Updating files:  38% (6633/17453)
+2026-12-07T04:43:26.0153744Z Updating files:  39% (6807/17453)
+2026-12-07T04:43:26.0320240Z Updating files:  40% (6982/17453)
+2026-12-07T04:43:26.0419859Z Updating files:  41% (7156/17453)
+2026-12-07T04:43:26.0504008Z Updating files:  42% (7331/17453)
+2026-12-07T04:43:26.0598874Z Updating files:  43% (7505/17453)
+2026-12-07T04:43:26.0657668Z Updating files:  44% (7680/17453)
+2026-12-07T04:43:26.0711898Z Updating files:  45% (7854/17453)
+2026-12-07T04:43:26.0788249Z Updating files:  46% (8029/17453)
+2026-12-07T04:43:26.0913266Z Updating files:  47% (8203/17453)
+2026-12-07T04:43:26.1138968Z Updating files:  48% (8378/17453)
+2026-12-07T04:43:26.5003404Z Updating files:  49% (8552/17453)
+2026-12-07T04:43:26.8765120Z Updating files:  50% (8727/17453)
+2026-12-07T04:43:26.8870878Z Updating files:  51% (8902/17453)
+2026-12-07T04:43:26.8962006Z Updating files:  52% (9076/17453)
+2026-12-07T04:43:26.9046860Z Updating files:  53% (9251/17453)
+2026-12-07T04:43:26.9178748Z Updating files:  54% (9425/17453)
+2026-12-07T04:43:26.9262668Z Updating files:  55% (9600/17453)
+2026-12-07T04:43:26.9322541Z Updating files:  56% (9774/17453)
+2026-12-07T04:43:26.9393368Z Updating files:  57% (9949/17453)
+2026-12-07T04:43:26.9483844Z Updating files:  58% (10123/17453)
+2026-12-07T04:43:26.9553901Z Updating files:  59% (10298/17453)
+2026-12-07T04:43:26.9597405Z Updating files:  59% (10391/17453)
+2026-12-07T04:43:26.9700291Z Updating files:  60% (10472/17453)
+2026-12-07T04:43:26.9778148Z Updating files:  61% (10647/17453)
+2026-12-07T04:43:26.9868062Z Updating files:  62% (10821/17453)
+2026-12-07T04:43:26.9949536Z Updating files:  63% (10996/17453)
+2026-12-07T04:43:27.0060731Z Updating files:  64% (11170/17453)
+2026-12-07T04:43:27.0165457Z Updating files:  65% (11345/17453)
+2026-12-07T04:43:27.0239489Z Updating files:  66% (11519/17453)
+2026-12-07T04:43:27.0304032Z Updating files:  67% (11694/17453)
+2026-12-07T04:43:27.0695932Z Updating files:  68% (11869/17453)
+2026-12-07T04:43:27.0760103Z Updating files:  69% (12043/17453)
+2026-12-07T04:43:27.1023422Z Updating files:  70% (12218/17453)
+2026-12-07T04:43:27.1236256Z Updating files:  71% (12392/17453)
+2026-12-07T04:43:27.1299516Z Updating files:  72% (12567/17453)
+2026-12-07T04:43:27.1369909Z Updating files:  73% (12741/17453)
+2026-12-07T04:43:27.1437208Z Updating files:  74% (12916/17453)
+2026-12-07T04:43:27.1514841Z Updating files:  75% (13090/17453)
+2026-12-07T04:43:27.1629251Z Updating files:  76% (13265/17453)
+2026-12-07T04:43:27.1714322Z Updating files:  77% (13439/17453)
+2026-12-07T04:43:27.1785469Z Updating files:  78% (13614/17453)
+2026-12-07T04:43:27.2088648Z Updating files:  79% (13788/17453)
+2026-12-07T04:43:27.2191096Z Updating files:  80% (13963/17453)
+2026-12-07T04:43:27.2254363Z Updating files:  81% (14137/17453)
+2026-12-07T04:43:27.3010737Z Updating files:  82% (14312/17453)
+2026-12-07T04:43:27.3084924Z Updating files:  83% (14486/17453)
+2026-12-07T04:43:27.3162850Z Updating files:  84% (14661/17453)
+2026-12-07T04:43:27.3233816Z Updating files:  85% (14836/17453)
+2026-12-07T04:43:27.3312427Z Updating files:  86% (15010/17453)
+2026-12-07T04:43:27.3942077Z Updating files:  87% (15185/17453)
+2026-12-07T04:43:27.4027535Z Updating files:  88% (15359/17453)
+2026-12-07T04:43:27.4105637Z Updating files:  89% (15534/17453)
+2026-12-07T04:43:27.4171301Z Updating files:  90% (15708/17453)
+2026-12-07T04:43:27.4246624Z Updating files:  91% (15883/17453)
+2026-12-07T04:43:27.4389503Z Updating files:  92% (16057/17453)
+2026-12-07T04:43:27.4461633Z Updating files:  93% (16232/17453)
+2026-12-07T04:43:27.4532054Z Updating files:  94% (16406/17453)
+2026-12-07T04:43:27.4592040Z Updating files:  95% (16581/17453)
+2026-12-07T04:43:27.4690682Z Updating files:  96% (16755/17453)
+2026-12-07T04:43:27.4783035Z Updating files:  97% (16930/17453)
+2026-12-07T04:43:27.4865806Z Updating files:  98% (17104/17453)
+2026-12-07T04:43:27.5380489Z Updating files:  99% (17279/17453)
+2026-12-07T04:43:27.5381267Z Updating files: 100% (17453/17453)
+2026-12-07T04:43:27.5381805Z Updating files: 100% (17453/17453), done.
+2026-12-07T04:43:27.6104651Z Note: switching to 'a8345ade8305a66734935faceacb7bf2acf11aaa'.
+2026-12-07T04:43:27.6105288Z 
+2026-12-07T04:43:27.6105624Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T04:43:27.6106210Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T04:43:27.6106774Z state without impacting any branches by switching back to a branch.
+2026-12-07T04:43:27.6107098Z 
+2026-12-07T04:43:27.6107316Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T04:43:27.6107836Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T04:43:27.6108137Z 
+2026-12-07T04:43:27.6108270Z   git switch -c <new-branch-name>
+2026-12-07T04:43:27.6108470Z 
+2026-12-07T04:43:27.6108583Z Or undo this operation with:
+2026-12-07T04:43:27.6108794Z 
+2026-12-07T04:43:27.6108898Z   git switch -
+2026-12-07T04:43:27.6109029Z 
+2026-12-07T04:43:27.6109571Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T04:43:27.6109946Z 
+2026-12-07T04:43:27.6110232Z HEAD is now at a8345ade Harden Messenger telemetry and pre-testnet readiness qualification
+2026-12-07T04:43:27.6274422Z ##[endgroup]
+2026-12-07T04:43:27.6327398Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T04:43:27.6358465Z a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:43:27.7129220Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-07T04:43:27.7129540Z with:
+2026-12-07T04:43:27.7129704Z   python-version: 3.13.5
+2026-12-07T04:43:27.7129904Z   check-latest: false
+2026-12-07T04:43:27.7131809Z   token: ***
+2026-12-07T04:43:27.7131978Z   update-environment: true
+2026-12-07T04:43:27.7132183Z   allow-prereleases: false
+2026-12-07T04:43:27.7132375Z   freethreaded: false
+2026-12-07T04:43:27.7132578Z ##[endgroup]
+2026-12-07T04:43:27.8586196Z ##[group]Installed versions
+2026-12-07T04:43:27.8668094Z Version 3.13.5 was not found in the local cache
+2026-12-07T04:43:27.8806288Z (node:2141) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:43:27.8807178Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:43:29.2033025Z Version 3.13.5 is available for downloading
+2026-12-07T04:43:29.2034711Z Download from "https://github.com/actions/python-versions/releases/download/3.13.5-15601068749/python-3.13.5-linux-24.04-x64.tar.gz"
+2026-12-07T04:43:29.9147033Z Extract downloaded archive
+2026-12-07T04:43:29.9530458Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/09eee137-e310-419d-ab5e-a259557cd934 -f /home/runner/work/_temp/7b6f4453-a057-4c80-ad95-e02df1f8a66d
+2026-12-07T04:43:31.7964176Z Execute installation script
+2026-12-07T04:43:31.8062796Z Check if Python hostedtoolcache folder exist...
+2026-12-07T04:43:31.8063682Z Create Python 3.13.5 folder
+2026-12-07T04:43:31.8074621Z Copy Python binaries to hostedtoolcache folder
+2026-12-07T04:43:32.2781233Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-07T04:43:32.2819897Z Upgrading pip...
+2026-12-07T04:43:36.5815470Z Looking in links: /tmp/tmptd0ydb79
+2026-12-07T04:43:36.5817724Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.13.5/x64/lib/python3.13/site-packages (25.1.1)
+2026-12-07T04:43:37.4667192Z Collecting pip
+2026-12-07T04:43:37.5177599Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-07T04:43:37.5325082Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-07T04:43:37.5940818Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 48.7 MB/s eta 0:00:00
+2026-12-07T04:43:37.5941190Z 
+2026-12-07T04:43:37.6079015Z Installing collected packages: pip
+2026-12-07T04:43:37.6079331Z Attempting uninstall: pip
+2026-12-07T04:43:37.6101298Z Found existing installation: pip 25.1.1
+2026-12-07T04:43:37.6335986Z Uninstalling pip-25.1.1:
+2026-12-07T04:43:37.6376998Z Successfully uninstalled pip-25.1.1
+2026-12-07T04:43:38.4569211Z Successfully installed pip-26.3
+2026-12-07T04:43:38.5091598Z Create complete file
+2026-12-07T04:43:38.5124159Z Successfully set up CPython (3.13.5)
+2026-12-07T04:43:38.5125346Z ##[endgroup]
+2026-12-07T04:43:38.5315777Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T04:43:38.5316200Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T04:43:38.5361215Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:43:38.5361436Z env:
+2026-12-07T04:43:38.5361659Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5362006Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:43:38.5362347Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5362646Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5362951Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5363236Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:43:38.5363526Z   EXPECTED_SHA: a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:43:38.5363766Z ##[endgroup]
+2026-12-07T04:43:38.5531077Z ##[group]Run foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+2026-12-07T04:43:38.5531414Z with:
+2026-12-07T04:43:38.5531582Z   version: v1.10.1
+2026-12-07T04:43:38.5531752Z   network: ethereum
+2026-12-07T04:43:38.5531921Z   cache: true
+2026-12-07T04:43:38.5532151Z   cache-key: security-bf88ebabf9ca4364ece674c8df671689bf171de8
+2026-12-07T04:43:38.5532433Z   cache-restore-keys: security-
+2026-12-07T04:43:38.5532625Z env:
+2026-12-07T04:43:38.5532836Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5533167Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:43:38.5533493Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5533806Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5534101Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:38.5534397Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:43:38.5534948Z ##[endgroup]
+2026-12-07T04:43:38.6588888Z Installing Foundry (version: v1.10.1)
+2026-12-07T04:43:38.6591399Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-07T04:43:38.7293705Z Running foundryup installer...
+2026-12-07T04:43:39.6625055Z Running: foundryup --install 1.10.1
+2026-12-07T04:43:42.0213622Z Added /home/runner/.foundry/bin to PATH
+2026-12-07T04:43:42.0214710Z Primary key: linux-foundry-chain-fork-security-bf88ebabf9ca4364ece674c8df671689bf171de8
+2026-12-07T04:43:42.0220282Z Restore keys: linux-foundry-chain-fork-security-
+2026-12-07T04:43:42.2465868Z Cache not found
+2026-12-07T04:43:42.2466174Z Running: forge --version
+2026-12-07T04:43:42.2532863Z forge Version: 1.10.1
+2026-12-07T04:43:42.2533233Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:43:42.2533655Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:43:42.2533928Z Build Profile: build
+2026-12-07T04:43:42.2539635Z Running: cast --version
+2026-12-07T04:43:42.2647509Z cast Version: 1.10.1
+2026-12-07T04:43:42.2647903Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:43:42.2648367Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:43:42.2648777Z Build Profile: build
+2026-12-07T04:43:42.2657735Z Running: anvil --version
+2026-12-07T04:43:42.2706246Z anvil Version: 1.10.1
+2026-12-07T04:43:42.2706615Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:43:42.2707068Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:43:42.2707333Z Build Profile: build
+2026-12-07T04:43:42.2710316Z Running: chisel --version
+2026-12-07T04:43:42.2756065Z chisel Version: 1.10.1
+2026-12-07T04:43:42.2756458Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+2026-12-07T04:43:42.2756915Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+2026-12-07T04:43:42.2757310Z Build Profile: build
+2026-12-07T04:43:42.2907642Z ##[group]Run python -m pip install --only-binary=:all: -r scripts/randomness/qualification-slither.txt
+2026-12-07T04:43:42.2908263Z [36;1mpython -m pip install --only-binary=:all: -r scripts/randomness/qualification-slither.txt[0m
+2026-12-07T04:43:42.2908633Z [36;1mpython -m pip check[0m
+2026-12-07T04:43:42.2947025Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:43:42.2947230Z env:
+2026-12-07T04:43:42.2947449Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:42.2947785Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:43:42.2948113Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:42.2948404Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:42.2948708Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:42.2948997Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:43:42.2949246Z ##[endgroup]
+2026-12-07T04:43:42.6556394Z Collecting aiohappyeyeballs==2.7.1 (from -r scripts/randomness/qualification-slither.txt (line 2))
+2026-12-07T04:43:42.7601086Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-07T04:43:43.1358512Z Collecting aiohttp==3.14.5 (from -r scripts/randomness/qualification-slither.txt (line 3))
+2026-12-07T04:43:43.1396394Z   Downloading aiohttp-3.14.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-07T04:43:43.1499669Z Collecting aiosignal==1.4.0 (from -r scripts/randomness/qualification-slither.txt (line 4))
+2026-12-07T04:43:43.1531719Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-07T04:43:43.1621404Z Collecting annotated-types==0.8.0 (from -r scripts/randomness/qualification-slither.txt (line 5))
+2026-12-07T04:43:43.1650384Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-07T04:43:43.1754940Z Collecting attrs==26.1.0 (from -r scripts/randomness/qualification-slither.txt (line 6))
+2026-12-07T04:43:43.1783469Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-07T04:43:43.3941748Z Collecting bitarray==3.12.5 (from -r scripts/randomness/qualification-slither.txt (line 7))
+2026-12-07T04:43:43.3985737Z   Downloading bitarray-3.12.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-07T04:43:43.4566954Z Collecting cbor2==6.3.0 (from -r scripts/randomness/qualification-slither.txt (line 8))
+2026-12-07T04:43:43.4610708Z   Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
+2026-12-07T04:43:43.4757581Z Collecting certifi==2026.11.20 (from -r scripts/randomness/qualification-slither.txt (line 9))
+2026-12-07T04:43:43.4789501Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-07T04:43:43.5694074Z Collecting charset-normalizer==3.5.3 (from -r scripts/randomness/qualification-slither.txt (line 10))
+2026-12-07T04:43:43.5728717Z   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-07T04:43:43.6276042Z Collecting ckzg==2.1.8 (from -r scripts/randomness/qualification-slither.txt (line 11))
+2026-12-07T04:43:43.6327561Z   Downloading ckzg-2.1.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2026-12-07T04:43:43.6437786Z Collecting crytic-compile==0.3.11 (from -r scripts/randomness/qualification-slither.txt (line 12))
+2026-12-07T04:43:43.6472611Z   Downloading crytic_compile-0.3.11-py3-none-any.whl.metadata (3.8 kB)
+2026-12-07T04:43:43.6994037Z Collecting cytoolz==1.2.0 (from -r scripts/randomness/qualification-slither.txt (line 13))
+2026-12-07T04:43:43.7036289Z   Downloading cytoolz-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-07T04:43:43.7183836Z Collecting eth-account==0.14.0 (from -r scripts/randomness/qualification-slither.txt (line 14))
+2026-12-07T04:43:43.7256182Z   Downloading eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-07T04:43:43.7379444Z Collecting eth-hash==0.8.0 (from -r scripts/randomness/qualification-slither.txt (line 15))
+2026-12-07T04:43:43.7416232Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-07T04:43:43.7541988Z Collecting eth-keyfile==0.10.0 (from -r scripts/randomness/qualification-slither.txt (line 16))
+2026-12-07T04:43:43.7582218Z   Downloading eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+2026-12-07T04:43:43.7706757Z Collecting eth-keys==0.8.0 (from -r scripts/randomness/qualification-slither.txt (line 17))
+2026-12-07T04:43:43.7740880Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2026-12-07T04:43:43.7856649Z Collecting eth-rlp==3.0.0 (from -r scripts/randomness/qualification-slither.txt (line 18))
+2026-12-07T04:43:43.7887278Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2026-12-07T04:43:43.8014073Z Collecting eth-typing==6.0.0 (from -r scripts/randomness/qualification-slither.txt (line 19))
+2026-12-07T04:43:43.8049858Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-07T04:43:43.8201933Z Collecting eth-utils==6.0.0 (from -r scripts/randomness/qualification-slither.txt (line 20))
+2026-12-07T04:43:43.8242343Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-07T04:43:43.8378087Z Collecting eth_abi==6.0.0 (from -r scripts/randomness/qualification-slither.txt (line 21))
+2026-12-07T04:43:43.8410027Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-07T04:43:43.8874198Z Collecting frozenlist==1.8.0 (from -r scripts/randomness/qualification-slither.txt (line 22))
+2026-12-07T04:43:43.8909131Z   Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-07T04:43:43.9033748Z Collecting hexbytes==2.0.0 (from -r scripts/randomness/qualification-slither.txt (line 23))
+2026-12-07T04:43:43.9065353Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-07T04:43:43.9173803Z Collecting idna==3.21 (from -r scripts/randomness/qualification-slither.txt (line 24))
+2026-12-07T04:43:43.9205831Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-07T04:43:44.1330933Z Collecting multidict==7.2.1 (from -r scripts/randomness/qualification-slither.txt (line 25))
+2026-12-07T04:43:44.1363459Z   Downloading multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-07T04:43:44.1478490Z Collecting packaging==26.4 (from -r scripts/randomness/qualification-slither.txt (line 26))
+2026-12-07T04:43:44.1511283Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-07T04:43:44.1609179Z Collecting parsimonious==0.10.0 (from -r scripts/randomness/qualification-slither.txt (line 27))
+2026-12-07T04:43:44.1646815Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2026-12-07T04:43:44.1765375Z Collecting prettytable==3.19.0 (from -r scripts/randomness/qualification-slither.txt (line 28))
+2026-12-07T04:43:44.1794265Z   Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+2026-12-07T04:43:44.2288243Z Collecting propcache==0.5.4 (from -r scripts/randomness/qualification-slither.txt (line 29))
+2026-12-07T04:43:44.2352390Z   Downloading propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-07T04:43:44.2474699Z Collecting py-ecc==8.0.0 (from -r scripts/randomness/qualification-slither.txt (line 30))
+2026-12-07T04:43:44.2515515Z   Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-07T04:43:44.3166704Z Collecting pycryptodome==3.24.1 (from -r scripts/randomness/qualification-slither.txt (line 31))
+2026-12-07T04:43:44.3204940Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-12-07T04:43:44.3913747Z Collecting pydantic==2.14.4 (from -r scripts/randomness/qualification-slither.txt (line 32))
+2026-12-07T04:43:44.3944932Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-07T04:43:44.8910404Z Collecting pydantic_core==2.50.5 (from -r scripts/randomness/qualification-slither.txt (line 33))
+2026-12-07T04:43:44.8948383Z   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-07T04:43:44.9048850Z Collecting pyunormalize==18.0.0 (from -r scripts/randomness/qualification-slither.txt (line 34))
+2026-12-07T04:43:44.9091959Z   Downloading pyunormalize-18.0.0-py3-none-any.whl.metadata (5.5 kB)
+2026-12-07T04:43:45.2229782Z Collecting regex==2026.12.6 (from -r scripts/randomness/qualification-slither.txt (line 35))
+2026-12-07T04:43:45.2307418Z   Downloading regex-2026.12.6-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-07T04:43:45.2501823Z Collecting requests==2.34.2 (from -r scripts/randomness/qualification-slither.txt (line 36))
+2026-12-07T04:43:45.2532270Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-07T04:43:45.2661959Z Collecting rlp==5.0.0 (from -r scripts/randomness/qualification-slither.txt (line 37))
+2026-12-07T04:43:45.2693809Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-07T04:43:45.2804160Z Collecting slither-analyzer==0.11.5 (from -r scripts/randomness/qualification-slither.txt (line 38))
+2026-12-07T04:43:45.2850070Z   Downloading slither_analyzer-0.11.5-py3-none-any.whl.metadata (35 kB)
+2026-12-07T04:43:45.2960390Z Collecting solc-select==1.2.0 (from -r scripts/randomness/qualification-slither.txt (line 39))
+2026-12-07T04:43:45.3010922Z   Downloading solc_select-1.2.0-py3-none-any.whl.metadata (47 kB)
+2026-12-07T04:43:45.3195409Z Collecting toolz==1.2.0 (from -r scripts/randomness/qualification-slither.txt (line 40))
+2026-12-07T04:43:45.3226020Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2026-12-07T04:43:45.3395733Z Collecting types-requests==2.33.0.20261030 (from -r scripts/randomness/qualification-slither.txt (line 41))
+2026-12-07T04:43:45.3427892Z   Downloading types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+2026-12-07T04:43:45.3514633Z Collecting typing-inspection==0.4.5 (from -r scripts/randomness/qualification-slither.txt (line 42))
+2026-12-07T04:43:45.3546221Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-07T04:43:45.3660927Z Collecting typing_extensions==4.16.0 (from -r scripts/randomness/qualification-slither.txt (line 43))
+2026-12-07T04:43:45.3692896Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-07T04:43:45.3830421Z Collecting urllib3==2.8.0 (from -r scripts/randomness/qualification-slither.txt (line 44))
+2026-12-07T04:43:45.3860148Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-07T04:43:45.4395728Z Collecting wcwidth==0.9.6 (from -r scripts/randomness/qualification-slither.txt (line 45))
+2026-12-07T04:43:45.4427526Z   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-12-07T04:43:45.4730611Z Collecting web3==7.16.0 (from -r scripts/randomness/qualification-slither.txt (line 46))
+2026-12-07T04:43:45.4781030Z   Downloading web3-7.16.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-07T04:43:45.5735908Z Collecting websockets==15.0.1 (from -r scripts/randomness/qualification-slither.txt (line 47))
+2026-12-07T04:43:45.5770806Z   Downloading websockets-15.0.1-cp313-cp313-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+2026-12-07T04:43:45.7619815Z Collecting yarl==1.25.1 (from -r scripts/randomness/qualification-slither.txt (line 48))
+2026-12-07T04:43:45.7650906Z   Downloading yarl-1.25.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-07T04:43:45.8192421Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-07T04:43:45.8244019Z Downloading aiohttp-3.14.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-07T04:43:45.8637572Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 54.1 MB/s  0:00:00
+2026-12-07T04:43:45.8670378Z Downloading multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+2026-12-07T04:43:45.8779507Z Downloading yarl-1.25.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-07T04:43:45.8865583Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-07T04:43:45.8932229Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-07T04:43:45.8985125Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-07T04:43:45.9053475Z Downloading bitarray-3.12.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (393 kB)
+2026-12-07T04:43:45.9165824Z Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (473 kB)
+2026-12-07T04:43:45.9267006Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-07T04:43:45.9326134Z Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+2026-12-07T04:43:45.9420917Z Downloading ckzg-2.1.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2026-12-07T04:43:45.9497045Z Downloading crytic_compile-0.3.11-py3-none-any.whl (99 kB)
+2026-12-07T04:43:45.9575543Z Downloading cytoolz-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.1 MB)
+2026-12-07T04:43:45.9900011Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 98.4 MB/s  0:00:00
+2026-12-07T04:43:45.9936779Z Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+2026-12-07T04:43:46.0012732Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 586.3/586.3 kB 66.5 MB/s  0:00:00
+2026-12-07T04:43:46.0050011Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2026-12-07T04:43:46.0099702Z Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+2026-12-07T04:43:46.0154777Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-07T04:43:46.0397496Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 102.9 MB/s  0:00:00
+2026-12-07T04:43:46.0431237Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2026-12-07T04:43:46.0486883Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2026-12-07T04:43:46.0533964Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2026-12-07T04:43:46.0658326Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2026-12-07T04:43:46.0710017Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-07T04:43:46.0921830Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2026-12-07T04:43:46.0974390Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2026-12-07T04:43:46.1027072Z Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+2026-12-07T04:43:46.1082429Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2026-12-07T04:43:46.1139705Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-07T04:43:46.1190515Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-07T04:43:46.1242305Z Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+2026-12-07T04:43:46.1305673Z Downloading propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (234 kB)
+2026-12-07T04:43:46.1359228Z Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+2026-12-07T04:43:46.1411796Z Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-07T04:43:46.1617825Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 109.3 MB/s  0:00:00
+2026-12-07T04:43:46.1670497Z Downloading pyunormalize-18.0.0-py3-none-any.whl (78 kB)
+2026-12-07T04:43:46.1727291Z Downloading regex-2026.12.6-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (822 kB)
+2026-12-07T04:43:46.1813919Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.8/822.8 kB 116.0 MB/s  0:00:00
+2026-12-07T04:43:46.1848646Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-07T04:43:46.1903891Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-07T04:43:46.1959439Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2026-12-07T04:43:46.2016966Z Downloading slither_analyzer-0.11.5-py3-none-any.whl (752 kB)
+2026-12-07T04:43:46.2133843Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 103.2 MB/s  0:00:00
+2026-12-07T04:43:46.2187312Z Downloading web3-7.16.0-py3-none-any.whl (1.4 MB)
+2026-12-07T04:43:46.2317946Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 105.2 MB/s  0:00:00
+2026-12-07T04:43:46.2357022Z Downloading websockets-15.0.1-cp313-cp313-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+2026-12-07T04:43:46.2431419Z Downloading solc_select-1.2.0-py3-none-any.whl (36 kB)
+2026-12-07T04:43:46.2486128Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2026-12-07T04:43:46.2542934Z Downloading types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+2026-12-07T04:43:46.2603724Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-07T04:43:46.2660786Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-07T04:43:46.2719237Z Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+2026-12-07T04:43:46.2793871Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 108.4 MB/s  0:00:00
+2026-12-07T04:43:46.4970082Z Installing collected packages: ckzg, websockets, wcwidth, urllib3, typing_extensions, toolz, regex, pyunormalize, pycryptodome, propcache, packaging, multidict, idna, hexbytes, frozenlist, eth-hash, charset-normalizer, certifi, cbor2, bitarray, attrs, annotated-types, aiohappyeyeballs, yarl, typing-inspection, types-requests, requests, pydantic_core, prettytable, parsimonious, eth-typing, cytoolz, aiosignal, solc-select, pydantic, aiohttp, eth-utils, crytic-compile, rlp, py-ecc, eth-keys, eth_abi, eth-rlp, eth-keyfile, eth-account, web3, slither-analyzer
+2026-12-07T04:43:50.6648872Z 
+2026-12-07T04:43:50.6685820Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 attrs-26.1.0 bitarray-3.12.5 cbor2-6.3.0 certifi-2026.11.20 charset-normalizer-3.5.3 ckzg-2.1.8 crytic-compile-0.3.11 cytoolz-1.2.0 eth-account-0.14.0 eth-hash-0.8.0 eth-keyfile-0.10.0 eth-keys-0.8.0 eth-rlp-3.0.0 eth-typing-6.0.0 eth-utils-6.0.0 eth_abi-6.0.0 frozenlist-1.8.0 hexbytes-2.0.0 idna-3.21 multidict-7.2.1 packaging-26.4 parsimonious-0.10.0 prettytable-3.19.0 propcache-0.5.4 py-ecc-8.0.0 pycryptodome-3.24.1 pydantic-2.14.4 pydantic_core-2.50.5 pyunormalize-18.0.0 regex-2026.12.6 requests-2.34.2 rlp-5.0.0 slither-analyzer-0.11.5 solc-select-1.2.0 toolz-1.2.0 types-requests-2.33.0.20261030 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.0 wcwidth-0.9.6 web3-7.16.0 websockets-15.0.1 yarl-1.25.1
+2026-12-07T04:43:51.0698914Z No broken requirements found.
+2026-12-07T04:43:51.1141361Z ##[group]Run forge build --use 0.8.24 src/messenger
+2026-12-07T04:43:51.1141687Z [36;1mforge build --use 0.8.24 src/messenger[0m
+2026-12-07T04:43:51.1181975Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:43:51.1182206Z env:
+2026-12-07T04:43:51.1182426Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:51.1182777Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:43:51.1183102Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:51.1183399Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:51.1183681Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:51.1183968Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:43:51.1184216Z ##[endgroup]
+2026-12-07T04:43:51.6228000Z Compiling 10 files with Solc 0.8.24
+2026-12-07T04:43:53.2633531Z Solc 0.8.24 finished in 1.64s
+2026-12-07T04:43:53.2645921Z Compiler run successful!
+2026-12-07T04:43:53.2983616Z ##[group]Run cat > MessengerAuditSlitherTarget.sol <<'SOL'
+2026-12-07T04:43:53.2984023Z [36;1mcat > MessengerAuditSlitherTarget.sol <<'SOL'[0m
+2026-12-07T04:43:53.2984299Z [36;1m// SPDX-License-Identifier: GPL-3.0[0m
+2026-12-07T04:43:53.2984786Z [36;1mpragma solidity ^0.8.24;[0m
+2026-12-07T04:43:53.2985025Z [36;1mimport "./src/messenger/MessengerIds420.sol";[0m
+2026-12-07T04:43:53.2985323Z [36;1mimport "./src/messenger/MessengerAuthorization420.sol";[0m
+2026-12-07T04:43:53.2985661Z [36;1mimport "./src/messenger/MessengerEndpointRegistry420.sol";[0m
+2026-12-07T04:43:53.2985986Z [36;1mimport "./src/messenger/MessengerBlockRegistry420.sol";[0m
+2026-12-07T04:43:53.2986318Z [36;1mimport "./src/messenger/MessengerConversationRegistry420.sol";[0m
+2026-12-07T04:43:53.2986676Z [36;1mimport "./src/messenger/MessengerEnvelopeRegistry420.sol";[0m
+2026-12-07T04:43:53.2987051Z [36;1mimport "./src/messenger/MessengerReceiptRegistry420.sol";[0m
+2026-12-07T04:43:53.2987425Z [36;1mimport "./src/messenger/MessengerRouter420.sol";[0m
+2026-12-07T04:43:53.2987668Z [36;1mSOL[0m
+2026-12-07T04:43:53.2987842Z [36;1msolc="$HOME/.svm/0.8.24/solc-0.8.24"[0m
+2026-12-07T04:43:53.2988074Z [36;1mif [[ ! -x "$solc" ]]; then[0m
+2026-12-07T04:43:53.2988344Z [36;1m  solc="${XDG_DATA_HOME:-$HOME/.local/share}/svm/0.8.24/solc-0.8.24"[0m
+2026-12-07T04:43:53.2988615Z [36;1mfi[0m
+2026-12-07T04:43:53.2988781Z [36;1mtest -x "$solc"[0m
+2026-12-07T04:43:53.2989018Z [36;1mtrap 'rm -f MessengerAuditSlitherTarget.sol' EXIT[0m
+2026-12-07T04:43:53.2989421Z [36;1mslither MessengerAuditSlitherTarget.sol --compile-force-framework solc --solc "$solc" \[0m
+2026-12-07T04:43:53.2989892Z [36;1m  --solc-args '--via-ir --optimize --optimize-runs 200 --evm-version cancun' \[0m
+2026-12-07T04:43:53.2990328Z [36;1m  --json /tmp/420messenger-slither.json >/tmp/420messenger-slither.txt 2>&1 || true[0m
+2026-12-07T04:43:53.2990667Z [36;1mpython - <<'PY'[0m
+2026-12-07T04:43:53.2990855Z [36;1mimport json, pathlib[0m
+2026-12-07T04:43:53.2991123Z [36;1mreport_path = pathlib.Path("/tmp/420messenger-slither.json")[0m
+2026-12-07T04:43:53.2991461Z [36;1mlog_path = pathlib.Path("/tmp/420messenger-slither.txt")[0m
+2026-12-07T04:43:53.2991728Z [36;1mif not report_path.exists():[0m
+2026-12-07T04:43:53.2991967Z [36;1m    print(log_path.read_text(errors="replace"))[0m
+2026-12-07T04:43:53.2992264Z [36;1m    raise SystemExit("Slither did not produce JSON output")[0m
+2026-12-07T04:43:53.2992556Z [36;1mreport = json.loads(report_path.read_text())[0m
+2026-12-07T04:43:53.2992812Z [36;1mif report.get("success") is not True:[0m
+2026-12-07T04:43:53.2993065Z [36;1m    print(log_path.read_text(errors="replace"))[0m
+2026-12-07T04:43:53.2993327Z [36;1m    raise SystemExit("Slither analysis failed")[0m
+2026-12-07T04:43:53.2993563Z [36;1mhigh = [][0m
+2026-12-07T04:43:53.2993804Z [36;1mfor detector in report.get("results", {}).get("detectors", []):[0m
+2026-12-07T04:43:53.2994243Z [36;1m    scoped = [[0m
+2026-12-07T04:43:53.2994561Z [36;1m        e for e in detector.get("elements", [])[0m
+2026-12-07T04:43:53.2994911Z [36;1m        if "/src/messenger/" in "/" + e.get("source_mapping", {}).get("filename_relative", "")[0m
+2026-12-07T04:43:53.2995219Z [36;1m    ][0m
+2026-12-07T04:43:53.2995445Z [36;1m    if scoped and detector.get("impact") in {"High", "Critical"}:[0m
+2026-12-07T04:43:53.2995791Z [36;1m        high.append((detector.get("check"), detector.get("impact")))[0m
+2026-12-07T04:43:53.2996070Z [36;1mif high:[0m
+2026-12-07T04:43:53.2996240Z [36;1m    for finding in high:[0m
+2026-12-07T04:43:53.2996461Z [36;1m        print(f"{finding[1]}: {finding[0]}")[0m
+2026-12-07T04:43:53.2996752Z [36;1m    raise SystemExit("High/Critical Messenger Slither finding")[0m
+2026-12-07T04:43:53.2997073Z [36;1mprint("No High/Critical Messenger Slither findings")[0m
+2026-12-07T04:43:53.2997327Z [36;1mPY[0m
+2026-12-07T04:43:53.3038643Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T04:43:53.3039102Z env:
+2026-12-07T04:43:53.3039321Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:53.3039657Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib/pkgconfig
+2026-12-07T04:43:53.3039974Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:53.3040261Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:53.3040547Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.5/x64
+2026-12-07T04:43:53.3040834Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.5/x64/lib
+2026-12-07T04:43:53.3041087Z ##[endgroup]
+2026-12-07T04:43:56.1501442Z No High/Critical Messenger Slither findings
+2026-12-07T04:43:56.1601348Z Post job cleanup.
+2026-12-07T04:43:56.2812496Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T04:43:56.7741281Z Sent 1794 of 1794 (100.0%), 0.0 MBs/sec
+2026-12-07T04:43:57.0130197Z Cache saved with the key: linux-foundry-chain-fork-security-bf88ebabf9ca4364ece674c8df671689bf171de8
+2026-12-07T04:43:57.0271441Z Post job cleanup.
+2026-12-07T04:43:57.1291009Z (node:2427) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:43:57.1291958Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:43:57.1412889Z Post job cleanup.
+2026-12-07T04:43:57.2168321Z [command]/usr/bin/git version
+2026-12-07T04:43:57.2236709Z git version 2.56.1
+2026-12-07T04:43:57.2266941Z Temporarily overriding HOME='/home/runner/work/_temp/57faab59-0990-4677-a2da-ec0bc70994fd' before making global git config changes
+2026-12-07T04:43:57.2267954Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:43:57.2271548Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:43:57.2309982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:43:57.2343131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:43:57.2615645Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:43:57.2637270Z http.https://github.com/.extraheader
+2026-12-07T04:43:57.2647903Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T04:43:57.2683036Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:43:57.2945253Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:43:57.2982790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:43:57.3382757Z Cleaning up orphan processes
+2026-12-07T04:43:57.3722965Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

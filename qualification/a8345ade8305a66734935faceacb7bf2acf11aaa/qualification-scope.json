@@ -1,0 +1,11 @@
+{
+  "pr": 1585,
+  "implementation_sha": "a8345ade8305a66734935faceacb7bf2acf11aaa",
+  "base_sha": "bab6e3b0f5dd3cf7eb5c05ac9afe61671c349fe0",
+  "passed_runs": [
+    47750881736,
+    47750881564,
+    47750881609
+  ],
+  "scope": "Messenger contract/security, client/service, readiness regressions, and PuffBuddies consumer compatibility. Live testnet qualification is outside this evidence."
+}

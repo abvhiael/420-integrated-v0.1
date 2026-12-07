@@ -1,0 +1,1809 @@
+﻿2026-12-07T04:44:46.5777307Z Current runner version: '2.338.2'
+2026-12-07T04:44:46.5797913Z ##[group]Runner Image Provisioner
+2026-12-07T04:44:46.5798662Z Hosted Compute Agent
+2026-12-07T04:44:46.5799152Z Version: 20261111.635
+2026-12-07T04:44:46.5799691Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T04:44:46.5800336Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T04:44:46.5800901Z Worker ID: {a33539fd-32c1-48fa-82b4-badeca064add}
+2026-12-07T04:44:46.5801491Z Region: westus3
+2026-12-07T04:44:46.5801955Z Cloud: Azure
+2026-12-07T04:44:46.5802424Z ##[endgroup]
+2026-12-07T04:44:46.5803888Z ##[group]Operating System
+2026-12-07T04:44:46.5804396Z Ubuntu
+2026-12-07T04:44:46.5804877Z 26.04.1
+2026-12-07T04:44:46.5805310Z LTS
+2026-12-07T04:44:46.5806013Z ##[endgroup]
+2026-12-07T04:44:46.5806514Z ##[group]Runner Image
+2026-12-07T04:44:46.5807010Z Image: ubuntu-26.04
+2026-12-07T04:44:46.5807462Z Version: 20261129.15.1
+2026-12-07T04:44:46.5808556Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T04:44:46.5809830Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T04:44:46.5810606Z ##[endgroup]
+2026-12-07T04:44:46.5811544Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T04:44:46.5813056Z Contents: read
+2026-12-07T04:44:46.5813578Z Metadata: read
+2026-12-07T04:44:46.5814166Z ##[endgroup]
+2026-12-07T04:44:46.5816004Z Secret source: Actions
+2026-12-07T04:44:46.5816830Z Cache mode: write
+2026-12-07T04:44:46.5817423Z Prepare workflow directory
+2026-12-07T04:44:46.6749851Z Prepare all required actions
+2026-12-07T04:44:46.6803747Z Getting action download info
+2026-12-07T04:44:46.9667257Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T04:44:47.0352694Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T04:44:47.5128427Z Complete job name: pb15
+2026-12-07T04:44:47.8083934Z ##[group]Run actions/checkout@v4
+2026-12-07T04:44:47.8084640Z with:
+2026-12-07T04:44:47.8085027Z   ref: a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:44:47.8085539Z   repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:44:47.8088724Z   token: ***
+2026-12-07T04:44:47.8089082Z   ssh-strict: true
+2026-12-07T04:44:47.8089448Z   ssh-user: git
+2026-12-07T04:44:47.8089805Z   persist-credentials: true
+2026-12-07T04:44:47.8090194Z   clean: true
+2026-12-07T04:44:47.8090563Z   sparse-checkout-cone-mode: true
+2026-12-07T04:44:47.8090982Z   fetch-depth: 1
+2026-12-07T04:44:47.8091334Z   fetch-tags: false
+2026-12-07T04:44:47.8091697Z   show-progress: true
+2026-12-07T04:44:47.8092056Z   lfs: false
+2026-12-07T04:44:47.8092391Z   submodules: false
+2026-12-07T04:44:47.8092757Z   set-safe-directory: true
+2026-12-07T04:44:47.8093169Z   allow-unsafe-pr-checkout: false
+2026-12-07T04:44:47.8093789Z ##[endgroup]
+2026-12-07T04:44:48.0177047Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-07T04:44:48.0179125Z ##[group]Getting Git version info
+2026-12-07T04:44:48.0180124Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:44:48.0181515Z [command]/usr/bin/git version
+2026-12-07T04:44:48.0207551Z git version 2.56.1
+2026-12-07T04:44:48.0222379Z ##[endgroup]
+2026-12-07T04:44:48.0234341Z Temporarily overriding HOME='/home/runner/work/_temp/4faa6bbf-0d90-4734-af77-98b8b35d2f1f' before making global git config changes
+2026-12-07T04:44:48.0236376Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:44:48.0238421Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:44:48.0287492Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-07T04:44:48.0291109Z ##[group]Initializing the repository
+2026-12-07T04:44:48.0294496Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:44:48.0362727Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T04:44:48.0364609Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T04:44:48.0366200Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T04:44:48.0367349Z hint: call:
+2026-12-07T04:44:48.0368057Z hint:
+2026-12-07T04:44:48.0368871Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T04:44:48.0369840Z hint:
+2026-12-07T04:44:48.0370766Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T04:44:48.0372157Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T04:44:48.0373316Z hint:
+2026-12-07T04:44:48.0373985Z hint: 	git branch -m <name>
+2026-12-07T04:44:48.0374768Z hint:
+2026-12-07T04:44:48.0375881Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T04:44:48.0377648Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-07T04:44:48.0380810Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:44:48.0422967Z ##[endgroup]
+2026-12-07T04:44:48.0423926Z ##[group]Disabling automatic garbage collection
+2026-12-07T04:44:48.0426319Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T04:44:48.0463232Z ##[endgroup]
+2026-12-07T04:44:48.0464214Z ##[group]Setting up auth
+2026-12-07T04:44:48.0468044Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:44:48.0498745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:44:48.0970109Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:44:48.1001042Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:44:48.1239099Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:44:48.1268520Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:44:48.1498740Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T04:44:48.1533395Z ##[endgroup]
+2026-12-07T04:44:48.1539980Z ##[group]Fetching the repository
+2026-12-07T04:44:48.1541074Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:45:13.1105892Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-07T04:45:13.1107286Z  * branch              a8345ade8305a66734935faceacb7bf2acf11aaa -> FETCH_HEAD
+2026-12-07T04:45:13.1136383Z ##[endgroup]
+2026-12-07T04:45:13.1137373Z ##[group]Determining the checkout info
+2026-12-07T04:45:13.1138268Z ##[endgroup]
+2026-12-07T04:45:13.1138893Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T04:45:13.1170480Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T04:45:13.1200298Z ##[group]Checking out the ref
+2026-12-07T04:45:13.1203176Z [command]/usr/bin/git checkout --progress --force a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:45:14.2438783Z Updating files:  16% (2938/17453)
+2026-12-07T04:45:14.5651310Z Updating files:  17% (2968/17453)
+2026-12-07T04:45:14.6545962Z Updating files:  18% (3142/17453)
+2026-12-07T04:45:14.9166167Z Updating files:  19% (3317/17453)
+2026-12-07T04:45:14.9818099Z Updating files:  20% (3491/17453)
+2026-12-07T04:45:15.0402346Z Updating files:  21% (3666/17453)
+2026-12-07T04:45:15.0450600Z Updating files:  22% (3840/17453)
+2026-12-07T04:45:15.0508113Z Updating files:  23% (4015/17453)
+2026-12-07T04:45:15.0729292Z Updating files:  24% (4189/17453)
+2026-12-07T04:45:15.0801351Z Updating files:  25% (4364/17453)
+2026-12-07T04:45:15.0892215Z Updating files:  26% (4538/17453)
+2026-12-07T04:45:15.0977713Z Updating files:  27% (4713/17453)
+2026-12-07T04:45:15.1055398Z Updating files:  28% (4887/17453)
+2026-12-07T04:45:15.1130063Z Updating files:  29% (5062/17453)
+2026-12-07T04:45:15.1209202Z Updating files:  30% (5236/17453)
+2026-12-07T04:45:15.1286090Z Updating files:  31% (5411/17453)
+2026-12-07T04:45:15.1351682Z Updating files:  32% (5585/17453)
+2026-12-07T04:45:15.1356842Z Updating files:  33% (5760/17453)
+2026-12-07T04:45:15.1438461Z Updating files:  33% (5761/17453)
+2026-12-07T04:45:15.1531095Z Updating files:  34% (5935/17453)
+2026-12-07T04:45:15.1621024Z Updating files:  35% (6109/17453)
+2026-12-07T04:45:15.1991379Z Updating files:  36% (6284/17453)
+2026-12-07T04:45:15.2095844Z Updating files:  37% (6458/17453)
+2026-12-07T04:45:15.2180533Z Updating files:  38% (6633/17453)
+2026-12-07T04:45:15.2509675Z Updating files:  39% (6807/17453)
+2026-12-07T04:45:15.2678584Z Updating files:  40% (6982/17453)
+2026-12-07T04:45:15.2779425Z Updating files:  41% (7156/17453)
+2026-12-07T04:45:15.2865262Z Updating files:  42% (7331/17453)
+2026-12-07T04:45:15.2961551Z Updating files:  43% (7505/17453)
+2026-12-07T04:45:15.3016445Z Updating files:  44% (7680/17453)
+2026-12-07T04:45:15.3072754Z Updating files:  45% (7854/17453)
+2026-12-07T04:45:15.3150605Z Updating files:  46% (8029/17453)
+2026-12-07T04:45:15.3256661Z Updating files:  47% (8203/17453)
+2026-12-07T04:45:15.3484321Z Updating files:  48% (8378/17453)
+2026-12-07T04:45:15.7393509Z Updating files:  49% (8552/17453)
+2026-12-07T04:45:16.1197812Z Updating files:  50% (8727/17453)
+2026-12-07T04:45:16.1303784Z Updating files:  51% (8902/17453)
+2026-12-07T04:45:16.1352151Z Updating files:  52% (9076/17453)
+2026-12-07T04:45:16.1396849Z Updating files:  52% (9164/17453)
+2026-12-07T04:45:16.1472329Z Updating files:  53% (9251/17453)
+2026-12-07T04:45:16.1605539Z Updating files:  54% (9425/17453)
+2026-12-07T04:45:16.1691068Z Updating files:  55% (9600/17453)
+2026-12-07T04:45:16.1751951Z Updating files:  56% (9774/17453)
+2026-12-07T04:45:16.1822795Z Updating files:  57% (9949/17453)
+2026-12-07T04:45:16.1914394Z Updating files:  58% (10123/17453)
+2026-12-07T04:45:16.2016464Z Updating files:  59% (10298/17453)
+2026-12-07T04:45:16.2118531Z Updating files:  60% (10472/17453)
+2026-12-07T04:45:16.2197095Z Updating files:  61% (10647/17453)
+2026-12-07T04:45:16.2277231Z Updating files:  62% (10821/17453)
+2026-12-07T04:45:16.2359127Z Updating files:  63% (10996/17453)
+2026-12-07T04:45:16.2470196Z Updating files:  64% (11170/17453)
+2026-12-07T04:45:16.2568782Z Updating files:  65% (11345/17453)
+2026-12-07T04:45:16.2649267Z Updating files:  66% (11519/17453)
+2026-12-07T04:45:16.2715152Z Updating files:  67% (11694/17453)
+2026-12-07T04:45:16.3108622Z Updating files:  68% (11869/17453)
+2026-12-07T04:45:16.3173598Z Updating files:  69% (12043/17453)
+2026-12-07T04:45:16.3439971Z Updating files:  70% (12218/17453)
+2026-12-07T04:45:16.3658699Z Updating files:  71% (12392/17453)
+2026-12-07T04:45:16.3723335Z Updating files:  72% (12567/17453)
+2026-12-07T04:45:16.3795654Z Updating files:  73% (12741/17453)
+2026-12-07T04:45:16.3864720Z Updating files:  74% (12916/17453)
+2026-12-07T04:45:16.3944648Z Updating files:  75% (13090/17453)
+2026-12-07T04:45:16.4061808Z Updating files:  76% (13265/17453)
+2026-12-07T04:45:16.4148149Z Updating files:  77% (13439/17453)
+2026-12-07T04:45:16.4220250Z Updating files:  78% (13614/17453)
+2026-12-07T04:45:16.4500721Z Updating files:  79% (13788/17453)
+2026-12-07T04:45:16.4603973Z Updating files:  80% (13963/17453)
+2026-12-07T04:45:16.4668556Z Updating files:  81% (14137/17453)
+2026-12-07T04:45:16.5459140Z Updating files:  82% (14312/17453)
+2026-12-07T04:45:16.5535451Z Updating files:  83% (14486/17453)
+2026-12-07T04:45:16.5616142Z Updating files:  84% (14661/17453)
+2026-12-07T04:45:16.5688119Z Updating files:  85% (14836/17453)
+2026-12-07T04:45:16.5767885Z Updating files:  86% (15010/17453)
+2026-12-07T04:45:16.5846699Z Updating files:  87% (15185/17453)
+2026-12-07T04:45:16.5928855Z Updating files:  88% (15359/17453)
+2026-12-07T04:45:16.6001008Z Updating files:  89% (15534/17453)
+2026-12-07T04:45:16.6069958Z Updating files:  90% (15708/17453)
+2026-12-07T04:45:16.6150833Z Updating files:  91% (15883/17453)
+2026-12-07T04:45:16.6295233Z Updating files:  92% (16057/17453)
+2026-12-07T04:45:16.6366905Z Updating files:  93% (16232/17453)
+2026-12-07T04:45:16.6439730Z Updating files:  94% (16406/17453)
+2026-12-07T04:45:16.6499297Z Updating files:  95% (16581/17453)
+2026-12-07T04:45:16.6598264Z Updating files:  96% (16755/17453)
+2026-12-07T04:45:16.6689740Z Updating files:  97% (16930/17453)
+2026-12-07T04:45:16.6773217Z Updating files:  98% (17104/17453)
+2026-12-07T04:45:16.9793959Z Updating files:  99% (17279/17453)
+2026-12-07T04:45:16.9794534Z Updating files: 100% (17453/17453)
+2026-12-07T04:45:16.9795074Z Updating files: 100% (17453/17453), done.
+2026-12-07T04:45:16.9922651Z Note: switching to 'a8345ade8305a66734935faceacb7bf2acf11aaa'.
+2026-12-07T04:45:16.9923243Z 
+2026-12-07T04:45:16.9923755Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T04:45:16.9924363Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T04:45:17.0083603Z state without impacting any branches by switching back to a branch.
+2026-12-07T04:45:17.0083934Z 
+2026-12-07T04:45:17.0084154Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T04:45:17.0084675Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T04:45:17.0084958Z 
+2026-12-07T04:45:17.0085123Z   git switch -c <new-branch-name>
+2026-12-07T04:45:17.0085325Z 
+2026-12-07T04:45:17.0085449Z Or undo this operation with:
+2026-12-07T04:45:17.0085650Z 
+2026-12-07T04:45:17.0085944Z   git switch -
+2026-12-07T04:45:17.0086111Z 
+2026-12-07T04:45:17.0086353Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T04:45:17.0087044Z 
+2026-12-07T04:45:17.0087362Z HEAD is now at a8345ade Harden Messenger telemetry and pre-testnet readiness qualification
+2026-12-07T04:45:17.0089286Z ##[endgroup]
+2026-12-07T04:45:17.0130285Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T04:45:17.0152816Z a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:45:17.1792827Z ##[group]Run actions/setup-node@v4
+2026-12-07T04:45:17.1793064Z with:
+2026-12-07T04:45:17.1793221Z   node-version: 22
+2026-12-07T04:45:17.1793394Z   always-auth: false
+2026-12-07T04:45:17.1793564Z   check-latest: false
+2026-12-07T04:45:17.1795525Z   token: ***
+2026-12-07T04:45:17.1795835Z ##[endgroup]
+2026-12-07T04:45:17.2972070Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-07T04:45:17.2975925Z (node:2214) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:45:17.2976852Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:45:17.2978588Z ##[group]Environment details
+2026-12-07T04:45:20.1068374Z node: v22.23.5
+2026-12-07T04:45:20.1068754Z npm: 10.9.9
+2026-12-07T04:45:20.1068982Z yarn: 1.22.22
+2026-12-07T04:45:20.1070611Z ##[endgroup]
+2026-12-07T04:45:20.1911668Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-07T04:45:20.1912057Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-07T04:45:20.1989316Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:20.1989537Z env:
+2026-12-07T04:45:20.1989759Z   EXPECTED_SHA: a8345ade8305a66734935faceacb7bf2acf11aaa
+2026-12-07T04:45:20.1990021Z ##[endgroup]
+2026-12-07T04:45:20.2722747Z ##[group]Run python3 scripts/verify-puffbuddies-pb15.py
+2026-12-07T04:45:20.2723160Z [36;1mpython3 scripts/verify-puffbuddies-pb15.py[0m
+2026-12-07T04:45:20.2753096Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:20.2753307Z ##[endgroup]
+2026-12-07T04:45:20.3047017Z PASS: PuffBuddies PB-15 accumulated qualification reconciliation
+2026-12-07T04:45:20.3716392Z ##[group]Run python3 -m compileall -q puffbuddies
+2026-12-07T04:45:20.3716716Z [36;1mpython3 -m compileall -q puffbuddies[0m
+2026-12-07T04:45:20.3747023Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:20.3747234Z ##[endgroup]
+2026-12-07T04:45:20.5542789Z ##[group]Run python3 -m unittest discover -s puffbuddies/tests -p 'test_*.py' -v
+2026-12-07T04:45:20.5543284Z [36;1mpython3 -m unittest discover -s puffbuddies/tests -p 'test_*.py' -v[0m
+2026-12-07T04:45:20.5574553Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:20.5574765Z ##[endgroup]
+2026-12-07T04:45:20.6659162Z test_active_premium_cannot_manufacture_match_intent_authority_for_blocked_pair (test_pb_10_integration.PB10IntegrationTests.test_active_premium_cannot_manufacture_match_intent_authority_for_blocked_pair) ... ok
+2026-12-07T04:45:20.6661603Z test_active_premium_cannot_manufacture_messaging_without_match (test_pb_10_integration.PB10IntegrationTests.test_active_premium_cannot_manufacture_messaging_without_match) ... ok
+2026-12-07T04:45:20.6663536Z test_active_premium_cannot_override_suspension (test_pb_10_integration.PB10IntegrationTests.test_active_premium_cannot_override_suspension) ... ok
+2026-12-07T04:45:20.6665492Z test_block_stays_authoritative_despite_entitlement (test_pb_10_premium_entitlements.PB10PremiumTests.test_block_stays_authoritative_despite_entitlement) ... ok
+2026-12-07T04:45:20.6667725Z test_entitlement_record_has_no_interpersonal_authority_fields (test_pb_10_premium_entitlements.PB10PremiumTests.test_entitlement_record_has_no_interpersonal_authority_fields) ... ok
+2026-12-07T04:45:20.6669907Z test_exact_invoice_merchant_asset_amount_and_payer_binding_required (test_pb_10_premium_entitlements.PB10PremiumTests.test_exact_invoice_merchant_asset_amount_and_payer_binding_required) ... ok
+2026-12-07T04:45:20.6671800Z test_lifecycle_overrides_active_premium (test_pb_10_premium_entitlements.PB10PremiumTests.test_lifecycle_overrides_active_premium) ... ok
+2026-12-07T04:45:20.6673570Z test_only_exact_settled_offer_grants_bounded_features (test_pb_10_premium_entitlements.PB10PremiumTests.test_only_exact_settled_offer_grants_bounded_features) ... ok
+2026-12-07T04:45:20.6675581Z test_optimistic_concurrency_rejects_stale_entitlement_write (test_pb_10_premium_entitlements.PB10PremiumTests.test_optimistic_concurrency_rejects_stale_entitlement_write) ... ok
+2026-12-07T04:45:20.6677519Z test_pay_outage_fails_closed (test_pb_10_premium_entitlements.PB10PremiumTests.test_pay_outage_fails_closed) ... ok
+2026-12-07T04:45:20.6679218Z test_persistence_excludes_payment_and_wallet_linkage (test_pb_10_premium_entitlements.PB10PremiumTests.test_persistence_excludes_payment_and_wallet_linkage) ... ok
+2026-12-07T04:45:20.6681290Z test_policy_change_revokes_without_treating_pay_as_policy_owner (test_pb_10_premium_entitlements.PB10PremiumTests.test_policy_change_revokes_without_treating_pay_as_policy_owner) ... ok
+2026-12-07T04:45:20.6683381Z test_premium_does_not_create_match_message_or_private_access (test_pb_10_premium_entitlements.PB10PremiumTests.test_premium_does_not_create_match_message_or_private_access) ... ok
+2026-12-07T04:45:20.6685370Z test_refund_and_expiry_revoke_existing_entitlement (test_pb_10_premium_entitlements.PB10PremiumTests.test_refund_and_expiry_revoke_existing_entitlement) ... ok
+2026-12-07T04:45:20.6687719Z test_submitted_finalized_failed_refunded_or_partial_do_not_grant (test_pb_10_premium_entitlements.PB10PremiumTests.test_submitted_finalized_failed_refunded_or_partial_do_not_grant) ... ok
+2026-12-07T04:45:20.6689646Z test_analytics_accepts_only_privacy_safe_aggregate (test_pb_13_cross_app_integration.PB13CrossAppTests.test_analytics_accepts_only_privacy_safe_aggregate) ... ok
+2026-12-07T04:45:20.6691625Z test_appstore_cannot_rewrite_registry_identity_version_or_active_state (test_pb_13_cross_app_integration.PB13CrossAppTests.test_appstore_cannot_rewrite_registry_identity_version_or_active_state) ... ok
+2026-12-07T04:45:20.6693475Z test_authority_map_conflict_fails_closed (test_pb_13_cross_app_integration.PB13CrossAppTests.test_authority_map_conflict_fails_closed) ... ok
+2026-12-07T04:45:20.6695614Z test_canonical_service_ids_match_expected_repository_v1_ids (test_pb_13_cross_app_integration.PB13CrossAppTests.test_canonical_service_ids_match_expected_repository_v1_ids) ... ok
+2026-12-07T04:45:20.6697807Z test_capabilities_are_allowlisted_per_dependency (test_pb_13_cross_app_integration.PB13CrossAppTests.test_capabilities_are_allowlisted_per_dependency) ... ok
+2026-12-07T04:45:20.6699671Z test_dependencies_cannot_inherit_puffbuddies_authority (test_pb_13_cross_app_integration.PB13CrossAppTests.test_dependencies_cannot_inherit_puffbuddies_authority) ... ok
+2026-12-07T04:45:20.6701681Z test_dependency_inventory_is_exact_and_has_no_puffbuddies_service_id (test_pb_13_cross_app_integration.PB13CrossAppTests.test_dependency_inventory_is_exact_and_has_no_puffbuddies_service_id) ... ok
+2026-12-07T04:45:20.6703734Z test_derived_services_are_noncanonical_fresh_and_right_chain (test_pb_13_cross_app_integration.PB13CrossAppTests.test_derived_services_are_noncanonical_fresh_and_right_chain) ... ok
+2026-12-07T04:45:20.6705846Z test_indexer_has_no_registry_service_identity_requirement (test_pb_13_cross_app_integration.PB13CrossAppTests.test_indexer_has_no_registry_service_identity_requirement) ... ok
+2026-12-07T04:45:20.6708093Z test_registry_admission_rejects_stale_inactive_deprecated_wrong_chain_and_wrong_id (test_pb_13_cross_app_integration.PB13CrossAppTests.test_registry_admission_rejects_stale_inactive_deprecated_wrong_chain_and_wrong_id) ... ok
+2026-12-07T04:45:20.6710394Z test_verify_evidence_is_bounded_to_deployment_source_correspondence (test_pb_13_cross_app_integration.PB13CrossAppTests.test_verify_evidence_is_bounded_to_deployment_source_correspondence) ... ok
+2026-12-07T04:45:20.6712657Z test_appstore_analytics_and_indexer_failure_cannot_broaden_private_access (test_pb_13_integration.PB13RetainedIntegrationTests.test_appstore_analytics_and_indexer_failure_cannot_broaden_private_access) ... ok
+2026-12-07T04:45:20.6715030Z test_dependency_authority_conflict_is_rejected_before_domain_decision (test_pb_13_integration.PB13RetainedIntegrationTests.test_dependency_authority_conflict_is_rejected_before_domain_decision) ... ok
+2026-12-07T04:45:20.6717385Z test_healthy_dependencies_do_not_create_relationship_authority (test_pb_13_integration.PB13RetainedIntegrationTests.test_healthy_dependencies_do_not_create_relationship_authority) ... ok
+2026-12-07T04:45:20.6719380Z test_audit_metadata_excludes_body_token_and_subject (test_pb_14_backend_api_hardening.PB14TransportTests.test_audit_metadata_excludes_body_token_and_subject) ... ok
+2026-12-07T04:45:20.6721287Z test_duplicate_json_keys_and_oversized_bodies_fail_before_gateway (test_pb_14_backend_api_hardening.PB14TransportTests.test_duplicate_json_keys_and_oversized_bodies_fail_before_gateway) ... ok
+2026-12-07T04:45:20.6723174Z test_https_host_origin_and_cross_site_fail_closed (test_pb_14_backend_api_hardening.PB14TransportTests.test_https_host_origin_and_cross_site_fail_closed) ... ok
+2026-12-07T04:45:20.6724853Z test_media_boundary_and_size_are_enforced (test_pb_14_backend_api_hardening.PB14TransportTests.test_media_boundary_and_size_are_enforced) ... ok
+2026-12-07T04:45:20.6726891Z test_missing_revoked_expired_and_dependency_failed_session_deny (test_pb_14_backend_api_hardening.PB14TransportTests.test_missing_revoked_expired_and_dependency_failed_session_deny) ... ok
+2026-12-07T04:45:20.6729066Z test_mutations_require_json_and_idempotency_and_replay_is_rejected (test_pb_14_backend_api_hardening.PB14TransportTests.test_mutations_require_json_and_idempotency_and_replay_is_rejected) ... ok
+2026-12-07T04:45:20.6731172Z test_rate_limit_and_dependency_failures_do_not_broaden_access (test_pb_14_backend_api_hardening.PB14TransportTests.test_rate_limit_and_dependency_failures_do_not_broaden_access) ... ok
+2026-12-07T04:45:20.6733100Z test_read_request_is_hardened_and_generation_bound (test_pb_14_backend_api_hardening.PB14TransportTests.test_read_request_is_hardened_and_generation_bound) ... ok
+2026-12-07T04:45:20.6734801Z test_stale_gateway_generation_is_rejected (test_pb_14_backend_api_hardening.PB14TransportTests.test_stale_gateway_generation_is_rejected) ... ok
+2026-12-07T04:45:20.6736969Z test_unknown_routes_and_methods_do_not_dispatch (test_pb_14_backend_api_hardening.PB14TransportTests.test_unknown_routes_and_methods_do_not_dispatch) ... ok
+2026-12-07T04:45:20.6739066Z test_wsgi_adapter_uses_effective_scheme_and_does_not_trust_forwarded_proto (test_pb_14_backend_api_hardening.PB14TransportTests.test_wsgi_adapter_uses_effective_scheme_and_does_not_trust_forwarded_proto) ... ok
+2026-12-07T04:45:20.6741161Z test_client_request_id_is_not_audit_authority (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_client_request_id_is_not_audit_authority) ... ok
+2026-12-07T04:45:20.7490922Z test_no_dangerous_dynamic_execution_or_shell_primitives (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_no_dangerous_dynamic_execution_or_shell_primitives) ... ok
+2026-12-07T04:45:20.7492903Z test_no_puffbuddies_contract_surface_exists (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_no_puffbuddies_contract_surface_exists) ... ok
+2026-12-07T04:45:20.7494914Z test_privacy_aggregate_and_wallet_membership_fail_closed (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_privacy_aggregate_and_wallet_membership_fail_closed) ... ok
+2026-12-07T04:45:20.7497057Z test_runtime_configs_do_not_claim_live_release (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_runtime_configs_do_not_claim_live_release) ... ok
+2026-12-07T04:45:20.7776408Z test_runtime_source_has_no_secret_or_public_graph_assignments (test_pb_16_security_privacy_audit.PB16SecurityPrivacyAuditTests.test_runtime_source_has_no_secret_or_public_graph_assignments) ... ok
+2026-12-07T04:45:20.7778375Z test_aggregate_rejects_identifying_dimensions (test_pb_1_10_privacy.PB110PrivacyTests.test_aggregate_rejects_identifying_dimensions) ... ok
+2026-12-07T04:45:20.7780047Z test_aggregate_rejects_singleton_and_boolean_count (test_pb_1_10_privacy.PB110PrivacyTests.test_aggregate_rejects_singleton_and_boolean_count) ... ok
+2026-12-07T04:45:20.7782020Z test_derived_payload_can_carry_nonidentifying_invalidation_metadata (test_pb_1_10_privacy.PB110PrivacyTests.test_derived_payload_can_carry_nonidentifying_invalidation_metadata) ... ok
+2026-12-07T04:45:20.7783901Z test_derived_payload_rejects_sensitive_dimensions (test_pb_1_10_privacy.PB110PrivacyTests.test_derived_payload_rejects_sensitive_dimensions) ... ok
+2026-12-07T04:45:20.7785620Z test_membership_cannot_be_disclosed_by_wallet_lookup (test_pb_1_10_privacy.PB110PrivacyTests.test_membership_cannot_be_disclosed_by_wallet_lookup) ... ok
+2026-12-07T04:45:20.7787230Z test_no_canonical_table_is_public (test_pb_1_10_privacy.PB110PrivacyTests.test_no_canonical_table_is_public) ... ok
+2026-12-07T04:45:20.7788674Z test_no_derived_table_becomes_public_authority (test_pb_1_10_privacy.PB110PrivacyTests.test_no_derived_table_becomes_public_authority) ... ok
+2026-12-07T04:45:20.7790173Z test_non_explicit_visibility_never_public (test_pb_1_10_privacy.PB110PrivacyTests.test_non_explicit_visibility_never_public) ... ok
+2026-12-07T04:45:20.7791843Z test_public_explicit_allows_only_nonprotected_field_key (test_pb_1_10_privacy.PB110PrivacyTests.test_public_explicit_allows_only_nonprotected_field_key) ... ok
+2026-12-07T04:45:20.7793725Z test_public_explicit_still_cannot_expose_protected_categories (test_pb_1_10_privacy.PB110PrivacyTests.test_public_explicit_still_cannot_expose_protected_categories) ... ok
+2026-12-07T04:45:20.7795613Z test_safe_aggregate_accepts_minimal_nonidentifying_cohort (test_pb_1_10_privacy.PB110PrivacyTests.test_safe_aggregate_accepts_minimal_nonidentifying_cohort) ... ok
+2026-12-07T04:45:20.7798063Z test_block_bypass_fails_authorization_even_if_matched (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_block_bypass_fails_authorization_even_if_matched) ... ok
+2026-12-07T04:45:20.7800120Z test_block_is_terminal_for_relationship_machine (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_block_is_terminal_for_relationship_machine) ... ok
+2026-12-07T04:45:20.7803069Z test_conflicting_eligibility_lifecycle_relationship_fails_closed (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_conflicting_eligibility_lifecycle_relationship_fails_closed) ... ok
+2026-12-07T04:45:20.7805597Z test_deletion_resurrection_fails_restore_write_and_migration (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_deletion_resurrection_fails_restore_write_and_migration) ... ok
+2026-12-07T04:45:20.7808200Z test_denied_transition_cannot_be_recorded_as_successful_evidence (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_denied_transition_cannot_be_recorded_as_successful_evidence) ... ok
+2026-12-07T04:45:20.7810401Z test_invalid_lifecycle_transitions_fail_closed (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_invalid_lifecycle_transitions_fail_closed) ... ok
+2026-12-07T04:45:20.7812540Z test_invalid_relationship_and_consent_fabrication_fail (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_invalid_relationship_and_consent_fabrication_fail) ... ok
+2026-12-07T04:45:20.7815037Z test_payment_admin_algorithm_ai_are_not_transition_authorities (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_payment_admin_algorithm_ai_are_not_transition_authorities) ... ok
+2026-12-07T04:45:20.7817518Z test_replay_same_transition_fails_after_state_advance (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_replay_same_transition_fails_after_state_advance) ... ok
+2026-12-07T04:45:20.7819839Z test_revoked_lifecycle_conflicts_with_stale_match_and_denies (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_revoked_lifecycle_conflicts_with_stale_match_and_denies) ... ok
+2026-12-07T04:45:20.7822018Z test_stale_match_cannot_authorize_after_unmatch (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_stale_match_cannot_authorize_after_unmatch) ... ok
+2026-12-07T04:45:20.7823975Z test_stale_write_and_delete_conflicts (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_stale_write_and_delete_conflicts) ... ok
+2026-12-07T04:45:20.7826055Z test_unauthorized_repository_reads_fail_policy (test_pb_1_11_adversarial_state_machine.PB111AdversarialStateMachineTests.test_unauthorized_repository_reads_fail_policy) ... ok
+2026-12-07T04:45:20.7828079Z test_authoritative_unavailable_fails_closed (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_authoritative_unavailable_fails_closed) ... ok
+2026-12-07T04:45:20.7830024Z test_concurrent_stale_write_and_delete_fail (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_concurrent_stale_write_and_delete_fail) ... ok
+2026-12-07T04:45:20.7832020Z test_conflicting_same_version_replica_rejected (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_conflicting_same_version_replica_rejected) ... ok
+2026-12-07T04:45:20.7834055Z test_conflicting_snapshot_records_rejected (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_conflicting_snapshot_records_rejected) ... ok
+2026-12-07T04:45:20.7836186Z test_current_nonconflicting_restore_validates (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_current_nonconflicting_restore_validates) ... ok
+2026-12-07T04:45:20.7837932Z test_exact_replica_accepted (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_exact_replica_accepted) ... ok
+2026-12-07T04:45:20.7839797Z test_missing_replica_cannot_stand_in_for_authority (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_missing_replica_cannot_stand_in_for_authority) ... ok
+2026-12-07T04:45:20.7841932Z test_old_restore_snapshot_rejected_after_revocation (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_old_restore_snapshot_rejected_after_revocation) ... ok
+2026-12-07T04:45:20.7844355Z test_partial_batch_failure_is_not_publishable_success (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_partial_batch_failure_is_not_publishable_success) ... ok
+2026-12-07T04:45:20.7846821Z test_restore_rejected_after_deletion_complete (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_restore_rejected_after_deletion_complete) ... ok
+2026-12-07T04:45:20.7848827Z test_rollback_uses_known_good_before_image (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_rollback_uses_known_good_before_image) ... ok
+2026-12-07T04:45:20.7850562Z test_stale_replica_rejected (test_pb_1_12_persistence_recovery.PB112PersistenceFailureRecoveryTests.test_stale_replica_rejected) ... ok
+2026-12-07T04:45:20.7852307Z test_block_overrides_match_and_invalidates_all_derived (test_pb_1_13_integration.PB113IntegrationTests.test_block_overrides_match_and_invalidates_all_derived) ... ok
+2026-12-07T04:45:20.7854203Z test_conflicting_authorities_choose_restrictive_result (test_pb_1_13_integration.PB113IntegrationTests.test_conflicting_authorities_choose_restrictive_result) ... ok
+2026-12-07T04:45:20.7856475Z test_deletion_lifecycle_revokes_authority_restore_and_derived_state (test_pb_1_13_integration.PB113IntegrationTests.test_deletion_lifecycle_revokes_authority_restore_and_derived_state) ... ok
+2026-12-07T04:45:20.7858732Z test_migration_cannot_restore_revoked_lifecycle_or_manufacture_match (test_pb_1_13_integration.PB113IntegrationTests.test_migration_cannot_restore_revoked_lifecycle_or_manufacture_match) ... ok
+2026-12-07T04:45:20.7860859Z test_private_membership_remains_nondiscoverable_by_wallet (test_pb_1_13_integration.PB113IntegrationTests.test_private_membership_remains_nondiscoverable_by_wallet) ... ok
+2026-12-07T04:45:20.7863062Z test_reciprocal_match_authorizes_then_unmatch_revokes_and_invalidates (test_pb_1_13_integration.PB113IntegrationTests.test_reciprocal_match_authorizes_then_unmatch_revokes_and_invalidates) ... ok
+2026-12-07T04:45:20.7865418Z test_repository_concurrency_plus_revocation_prevents_stale_resurrection (test_pb_1_13_integration.PB113IntegrationTests.test_repository_concurrency_plus_revocation_prevents_stale_resurrection) ... ok
+2026-12-07T04:45:20.7867759Z test_stale_replica_cannot_override_current_private_state (test_pb_1_13_integration.PB113IntegrationTests.test_stale_replica_cannot_override_current_private_state) ... ok
+2026-12-07T04:45:20.7870077Z test_transition_evidence_tracks_valid_transition_but_cannot_create_consent (test_pb_1_13_integration.PB113IntegrationTests.test_transition_evidence_tracks_valid_transition_but_cannot_create_consent) ... ok
+2026-12-07T04:45:20.7871857Z test_cannabis_is_optional_not_identity (test_pb_1_1_domain.PB11DomainTests.test_cannabis_is_optional_not_identity) ... ok
+2026-12-07T04:45:20.7873217Z test_derived_systems_are_not_authority (test_pb_1_1_domain.PB11DomainTests.test_derived_systems_are_not_authority) ... ok
+2026-12-07T04:45:20.7874511Z test_external_authority_is_bounded (test_pb_1_1_domain.PB11DomainTests.test_external_authority_is_bounded) ... ok
+2026-12-07T04:45:20.7875639Z test_modes_are_canonical (test_pb_1_1_domain.PB11DomainTests.test_modes_are_canonical) ... ok
+2026-12-07T04:45:20.7877167Z test_private_types_have_no_wallet_or_public_ids (test_pb_1_1_domain.PB11DomainTests.test_private_types_have_no_wallet_or_public_ids) ... ok
+2026-12-07T04:45:20.7878561Z test_relationship_is_private_pair_state (test_pb_1_1_domain.PB11DomainTests.test_relationship_is_private_pair_state) ... ok
+2026-12-07T04:45:20.7879906Z test_sensitive_defaults_are_not_public (test_pb_1_1_domain.PB11DomainTests.test_sensitive_defaults_are_not_public) ... ok
+2026-12-07T04:45:20.7881237Z test_visibility_vocabulary_is_complete (test_pb_1_1_domain.PB11DomainTests.test_visibility_vocabulary_is_complete) ... ok
+2026-12-07T04:45:20.7882820Z test_algorithm_admin_payment_have_no_authority_enum (test_pb_1_2_state_machines.PB12StateMachineTests.test_algorithm_admin_payment_have_no_authority_enum) ... ok
+2026-12-07T04:45:20.7884407Z test_appeal_does_not_restore_access (test_pb_1_2_state_machines.PB12StateMachineTests.test_appeal_does_not_restore_access) ... ok
+2026-12-07T04:45:20.7886576Z test_block_supremacy_no_unblock_shortcut (test_pb_1_2_state_machines.PB12StateMachineTests.test_block_supremacy_no_unblock_shortcut) ... ok
+2026-12-07T04:45:20.7888061Z test_client_payment_dependency_cannot_activate (test_pb_1_2_state_machines.PB12StateMachineTests.test_client_payment_dependency_cannot_activate) ... ok
+2026-12-07T04:45:20.7889677Z test_deletion_is_one_way_for_ordinary_participation (test_pb_1_2_state_machines.PB12StateMachineTests.test_deletion_is_one_way_for_ordinary_participation) ... ok
+2026-12-07T04:45:20.7891042Z test_entry_and_activation (test_pb_1_2_state_machines.PB12StateMachineTests.test_entry_and_activation) ... ok
+2026-12-07T04:45:20.7892230Z test_lifecycle_vocabulary (test_pb_1_2_state_machines.PB12StateMachineTests.test_lifecycle_vocabulary) ... ok
+2026-12-07T04:45:20.7893580Z test_match_requires_reciprocal_users (test_pb_1_2_state_machines.PB12StateMachineTests.test_match_requires_reciprocal_users) ... ok
+2026-12-07T04:45:20.7894945Z test_safety_overrides_active (test_pb_1_2_state_machines.PB12StateMachineTests.test_safety_overrides_active) ... ok
+2026-12-07T04:45:20.7896494Z test_unknown_transition_fails_closed (test_pb_1_2_state_machines.PB12StateMachineTests.test_unknown_transition_fails_closed) ... ok
+2026-12-07T04:45:20.7897853Z test_cannabis_remains_private (test_pb_1_3_persistence_schema.PB13SchemaTests.test_cannabis_remains_private) ... ok
+2026-12-07T04:45:20.7899709Z test_entitlement_is_private_and_excludes_payment_or_interpersonal_authority (test_pb_1_3_persistence_schema.PB13SchemaTests.test_entitlement_is_private_and_excludes_payment_or_interpersonal_authority) ... ok
+2026-12-07T04:45:20.7901730Z test_forbidden_secret_and_public_identity_material (test_pb_1_3_persistence_schema.PB13SchemaTests.test_forbidden_secret_and_public_identity_material) ... ok
+2026-12-07T04:45:20.7903293Z test_identity_source_evidence_not_persisted (test_pb_1_3_persistence_schema.PB13SchemaTests.test_identity_source_evidence_not_persisted) ... ok
+2026-12-07T04:45:20.7904971Z test_location_does_not_expose_precise_coordinates (test_pb_1_3_persistence_schema.PB13SchemaTests.test_location_does_not_expose_precise_coordinates) ... ok
+2026-12-07T04:45:20.7906720Z test_no_public_or_external_authority_tables (test_pb_1_3_persistence_schema.PB13SchemaTests.test_no_public_or_external_authority_tables) ... ok
+2026-12-07T04:45:20.7908263Z test_ordinary_private_state_is_deletable (test_pb_1_3_persistence_schema.PB13SchemaTests.test_ordinary_private_state_is_deletable) ... ok
+2026-12-07T04:45:20.7909704Z test_relationship_graph_is_private (test_pb_1_3_persistence_schema.PB13SchemaTests.test_relationship_graph_is_private) ... ok
+2026-12-07T04:45:20.7911180Z test_required_private_state_classes_exist (test_pb_1_3_persistence_schema.PB13SchemaTests.test_required_private_state_classes_exist) ... ok
+2026-12-07T04:45:20.7912696Z test_safety_retention_requires_purpose (test_pb_1_3_persistence_schema.PB13SchemaTests.test_safety_retention_requires_purpose) ... ok
+2026-12-07T04:45:20.7914503Z test_verification_is_private_and_excludes_raw_or_scored_material (test_pb_1_3_persistence_schema.PB13SchemaTests.test_verification_is_private_and_excludes_raw_or_scored_material) ... ok
+2026-12-07T04:45:20.7916491Z test_version_fields_support_stale_invalidation (test_pb_1_3_persistence_schema.PB13SchemaTests.test_version_fields_support_stale_invalidation) ... ok
+2026-12-07T04:45:20.7918097Z test_wallet_profile_link_not_schema_field (test_pb_1_3_persistence_schema.PB13SchemaTests.test_wallet_profile_link_not_schema_field) ... ok
+2026-12-07T04:45:20.7919687Z test_adapter_does_not_enumerate_membership (test_pb_1_4_repository_layer.PB14RepositoryTests.test_adapter_does_not_enumerate_membership) ... ok
+2026-12-07T04:45:20.7921278Z test_create_read_update_with_optimistic_version (test_pb_1_4_repository_layer.PB14RepositoryTests.test_create_read_update_with_optimistic_version) ... ok
+2026-12-07T04:45:20.7922893Z test_current_delete_removes_canonical_record (test_pb_1_4_repository_layer.PB14RepositoryTests.test_current_delete_removes_canonical_record) ... ok
+2026-12-07T04:45:20.7924868Z test_derived_shadow_tables_rejected (test_pb_1_4_repository_layer.PB14RepositoryTests.test_derived_shadow_tables_rejected) ... ok
+2026-12-07T04:45:20.7926535Z test_forbidden_or_extra_fields_rejected (test_pb_1_4_repository_layer.PB14RepositoryTests.test_forbidden_or_extra_fields_rejected) ... ok
+2026-12-07T04:45:20.7927973Z test_missing_delete_fails_closed (test_pb_1_4_repository_layer.PB14RepositoryTests.test_missing_delete_fails_closed) ... ok
+2026-12-07T04:45:20.7929308Z test_stale_delete_fails_closed (test_pb_1_4_repository_layer.PB14RepositoryTests.test_stale_delete_fails_closed) ... ok
+2026-12-07T04:45:20.7930600Z test_stale_write_fails_closed (test_pb_1_4_repository_layer.PB14RepositoryTests.test_stale_write_fails_closed) ... ok
+2026-12-07T04:45:20.7931873Z test_unknown_table_rejected (test_pb_1_4_repository_layer.PB14RepositoryTests.test_unknown_table_rejected) ... ok
+2026-12-07T04:45:20.7933363Z test_aggregate_requires_approved_and_safe (test_pb_1_5_authorization.PB15AuthorizationTests.test_aggregate_requires_approved_and_safe) ... ok
+2026-12-07T04:45:20.7934979Z test_block_overrides_discovery_and_match (test_pb_1_5_authorization.PB15AuthorizationTests.test_block_overrides_discovery_and_match) ... ok
+2026-12-07T04:45:20.7936954Z test_discovery_requires_current_eligible_active_user (test_pb_1_5_authorization.PB15AuthorizationTests.test_discovery_requires_current_eligible_active_user) ... ok
+2026-12-07T04:45:20.7938718Z test_match_visibility_requires_current_match (test_pb_1_5_authorization.PB15AuthorizationTests.test_match_visibility_requires_current_match) ... ok
+2026-12-07T04:45:20.7940306Z test_moderator_requires_case_purpose (test_pb_1_5_authorization.PB15AuthorizationTests.test_moderator_requires_case_purpose) ... ok
+2026-12-07T04:45:20.7941724Z test_never_public_denies_public (test_pb_1_5_authorization.PB15AuthorizationTests.test_never_public_denies_public) ... ok
+2026-12-07T04:45:20.7943327Z test_payment_admin_algorithm_are_not_principals (test_pb_1_5_authorization.PB15AuthorizationTests.test_payment_admin_algorithm_are_not_principals) ... ok
+2026-12-07T04:45:20.7944804Z test_private_self_only_self (test_pb_1_5_authorization.PB15AuthorizationTests.test_private_self_only_self) ... ok
+2026-12-07T04:45:20.7946823Z test_public_explicit_requires_both_public_principal_and_explicit_flag (test_pb_1_5_authorization.PB15AuthorizationTests.test_public_explicit_requires_both_public_principal_and_explicit_flag) ... ok
+2026-12-07T04:45:20.7948814Z test_relationship_action_fail_closed_on_revocation (test_pb_1_5_authorization.PB15AuthorizationTests.test_relationship_action_fail_closed_on_revocation) ... ok
+2026-12-07T04:45:20.7959222Z test_repository_access_is_table_specific_and_unknown_denied (test_pb_1_5_authorization.PB15AuthorizationTests.test_repository_access_is_table_specific_and_unknown_denied) ... ok
+2026-12-07T04:45:20.7961185Z test_require_raises_instead_of_default_allow (test_pb_1_5_authorization.PB15AuthorizationTests.test_require_raises_instead_of_default_allow) ... ok
+2026-12-07T04:45:20.7962932Z test_service_minimum_requires_approved_service (test_pb_1_5_authorization.PB15AuthorizationTests.test_service_minimum_requires_approved_service) ... ok
+2026-12-07T04:45:20.7964805Z test_deletion_evidence_is_bounded_to_deletion_transitions (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_deletion_evidence_is_bounded_to_deletion_transitions) ... ok
+2026-12-07T04:45:20.7967206Z test_evidence_schema_has_no_sensitive_payload_fields (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_evidence_schema_has_no_sensitive_payload_fields) ... ok
+2026-12-07T04:45:20.7969028Z test_invalid_transition_cannot_be_audited_as_success (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_invalid_transition_cannot_be_audited_as_success) ... ok
+2026-12-07T04:45:20.7970992Z test_lifecycle_transition_records_minimum_protected_evidence (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_lifecycle_transition_records_minimum_protected_evidence) ... ok
+2026-12-07T04:45:20.7973515Z test_match_evidence_requires_canonical_reciprocal_authority (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_match_evidence_requires_canonical_reciprocal_authority) ... ok
+2026-12-07T04:45:20.7975473Z test_moderation_requires_safety_or_review_authority (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_moderation_requires_safety_or_review_authority) ... ok
+2026-12-07T04:45:20.7977314Z test_reason_and_sequence_are_bounded (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_reason_and_sequence_are_bounded) ... ok
+2026-12-07T04:45:20.7978957Z test_subject_reference_requires_protected_pepper (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_subject_reference_requires_protected_pepper) ... ok
+2026-12-07T04:45:20.7980861Z test_unmatch_and_block_are_auditable_without_graph (test_pb_1_6_audit_evidence.PB16AuditEvidenceTests.test_unmatch_and_block_are_auditable_without_graph) ... ok
+2026-12-07T04:45:20.7982476Z test_backfill_is_all_or_nothing_staging (test_pb_1_7_migrations.PB17MigrationTests.test_backfill_is_all_or_nothing_staging) ... ok
+2026-12-07T04:45:20.7983996Z test_canonical_identity_cannot_be_rewritten (test_pb_1_7_migrations.PB17MigrationTests.test_canonical_identity_cannot_be_rewritten) ... ok
+2026-12-07T04:45:20.7985508Z test_forbidden_field_backfill_fails (test_pb_1_7_migrations.PB17MigrationTests.test_forbidden_field_backfill_fails) ... ok
+2026-12-07T04:45:20.7987113Z test_migration_cannot_manufacture_match (test_pb_1_7_migrations.PB17MigrationTests.test_migration_cannot_manufacture_match) ... ok
+2026-12-07T04:45:20.7988711Z test_migration_cannot_resurrect_revoked_lifecycle (test_pb_1_7_migrations.PB17MigrationTests.test_migration_cannot_resurrect_revoked_lifecycle) ... ok
+2026-12-07T04:45:20.7990228Z test_monotonic_single_step_only (test_pb_1_7_migrations.PB17MigrationTests.test_monotonic_single_step_only) ... ok
+2026-12-07T04:45:20.7991804Z test_safe_schema_evolution_preserves_private_record (test_pb_1_7_migrations.PB17MigrationTests.test_safe_schema_evolution_preserves_private_record) ... ok
+2026-12-07T04:45:20.7993409Z test_unknown_fields_fail_before_and_after (test_pb_1_7_migrations.PB17MigrationTests.test_unknown_fields_fail_before_and_after) ... ok
+2026-12-07T04:45:20.7994873Z test_visibility_can_preserve_or_restrict (test_pb_1_7_migrations.PB17MigrationTests.test_visibility_can_preserve_or_restrict) ... ok
+2026-12-07T04:45:20.7996366Z test_visibility_cannot_widen (test_pb_1_7_migrations.PB17MigrationTests.test_visibility_cannot_widen) ... ok
+2026-12-07T04:45:20.7997942Z test_all_writes_rejected_after_deletion_complete (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_all_writes_rejected_after_deletion_complete) ... ok
+2026-12-07T04:45:20.7999824Z test_current_token_invalid_after_deletion_complete (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_current_token_invalid_after_deletion_complete) ... ok
+2026-12-07T04:45:20.8001663Z test_deletion_plan_excludes_safety_retention (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_deletion_plan_excludes_safety_retention) ... ok
+2026-12-07T04:45:20.8003268Z test_generation_is_monotonic (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_generation_is_monotonic) ... ok
+2026-12-07T04:45:20.8004786Z test_marker_validation_fail_closed (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_marker_validation_fail_closed) ... ok
+2026-12-07T04:45:20.8006900Z test_no_restore_after_deletion_complete_even_same_generation (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_no_restore_after_deletion_complete_even_same_generation) ... ok
+2026-12-07T04:45:20.8008851Z test_old_backup_restore_cannot_resurrect (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_old_backup_restore_cannot_resurrect) ... ok
+2026-12-07T04:45:20.8010541Z test_purge_deletes_ordinary_records (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_purge_deletes_ordinary_records) ... ok
+2026-12-07T04:45:20.8012561Z test_purge_refuses_safety_record (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_purge_refuses_safety_record) ... ok
+2026-12-07T04:45:20.8014463Z test_safety_retention_requires_reason_and_canonical_fields (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_safety_retention_requires_reason_and_canonical_fields) ... ok
+2026-12-07T04:45:20.8016569Z test_stale_cache_projection_token_is_invalid (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_stale_cache_projection_token_is_invalid) ... ok
+2026-12-07T04:45:20.8018361Z test_stale_write_rejected_after_revocation (test_pb_1_8_deletion_revocation.PB18DeletionRevocationTests.test_stale_write_rejected_after_revocation) ... ok
+2026-12-07T04:45:20.8020095Z test_block_invalidates_every_derived_surface (test_pb_1_9_invalidation.PB19InvalidationTests.test_block_invalidates_every_derived_surface) ... ok
+2026-12-07T04:45:20.8021787Z test_current_generation_is_usable_until_revoked (test_pb_1_9_invalidation.PB19InvalidationTests.test_current_generation_is_usable_until_revoked) ... ok
+2026-12-07T04:45:20.8023515Z test_delete_invalidates_every_derived_surface (test_pb_1_9_invalidation.PB19InvalidationTests.test_delete_invalidates_every_derived_surface) ... ok
+2026-12-07T04:45:20.8025307Z test_deletion_complete_kills_even_current_generation (test_pb_1_9_invalidation.PB19InvalidationTests.test_deletion_complete_kills_even_current_generation) ... ok
+2026-12-07T04:45:20.8027335Z test_invalidation_has_no_payload_or_public_linkage (test_pb_1_9_invalidation.PB19InvalidationTests.test_invalidation_has_no_payload_or_public_linkage) ... ok
+2026-12-07T04:45:20.8029341Z test_lifecycle_safety_eligibility_are_global_derived_invalidators (test_pb_1_9_invalidation.PB19InvalidationTests.test_lifecycle_safety_eligibility_are_global_derived_invalidators) ... ok
+2026-12-07T04:45:20.8031606Z test_profile_preference_location_cannabis_invalidate_discovery_matching (test_pb_1_9_invalidation.PB19InvalidationTests.test_profile_preference_location_cannabis_invalidate_discovery_matching) ... ok
+2026-12-07T04:45:20.8033635Z test_stale_generation_is_unusable_on_every_surface (test_pb_1_9_invalidation.PB19InvalidationTests.test_stale_generation_is_unusable_on_every_surface) ... ok
+2026-12-07T04:45:20.8035441Z test_unmatch_kills_messaging_and_matching_authority (test_pb_1_9_invalidation.PB19InvalidationTests.test_unmatch_kills_messaging_and_matching_authority) ... ok
+2026-12-07T04:45:20.8037736Z test_visibility_change_invalidates_discovery_index_and_cached_visibility (test_pb_1_9_invalidation.PB19InvalidationTests.test_visibility_change_invalidates_discovery_index_and_cached_visibility) ... ok
+2026-12-07T04:45:20.8039505Z test_wrong_subject_is_unusable (test_pb_1_9_invalidation.PB19InvalidationTests.test_wrong_subject_is_unusable) ... ok
+2026-12-07T04:45:20.8041235Z test_conclusion_does_not_encode_reason_or_identity (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_conclusion_does_not_encode_reason_or_identity) ... ok
+2026-12-07T04:45:20.8042977Z test_denial_reason_is_uniform (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_denial_reason_is_uniform) ... ok
+2026-12-07T04:45:20.8044732Z test_existing_pb1_sensitive_tokens_remain_rejected (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_existing_pb1_sensitive_tokens_remain_rejected) ... ok
+2026-12-07T04:45:20.8047146Z test_nonidentifying_operational_metadata_can_remain_internal_derived (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_nonidentifying_operational_metadata_can_remain_internal_derived) ... ok
+2026-12-07T04:45:20.8049396Z test_pb2_internal_metadata_cannot_enter_external_payload (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_pb2_internal_metadata_cannot_enter_external_payload) ... ok
+2026-12-07T04:45:20.8051362Z test_private_conclusion_is_minimum_boolean_only (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_private_conclusion_is_minimum_boolean_only) ... ok
+2026-12-07T04:45:20.8053802Z test_public_eligibility_and_authorization_enumeration_are_prohibited (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_public_eligibility_and_authorization_enumeration_are_prohibited) ... ok
+2026-12-07T04:45:20.8056310Z test_relationship_and_messaging_state_are_private (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_relationship_and_messaging_state_are_private) ... ok
+2026-12-07T04:45:20.8058279Z test_source_policy_sequence_and_expiry_are_private (test_pb_2_10_eligibility_privacy.PB210EligibilityPrivacyTests.test_source_policy_sequence_and_expiry_are_private) ... ok
+2026-12-07T04:45:20.8060628Z test_block_and_unmatch_override_current_eligibility (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_block_and_unmatch_override_current_eligibility) ... ok
+2026-12-07T04:45:20.8063171Z test_cross_subject_verification_replay_fails (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_cross_subject_verification_replay_fails) ... ok
+2026-12-07T04:45:20.8070067Z test_expired_or_policy_stale_record_cannot_be_bound_as_eligible (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_expired_or_policy_stale_record_cannot_be_bound_as_eligible) ... ok
+2026-12-07T04:45:20.8073125Z test_external_payload_rejects_identity_policy_and_relationship_metadata (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_external_payload_rejects_identity_policy_and_relationship_metadata) ... ok
+2026-12-07T04:45:20.8076061Z test_nonce_replay_and_stale_response_fail (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_nonce_replay_and_stale_response_fail) ... ok
+2026-12-07T04:45:20.8078663Z test_payment_admin_or_messenger_state_cannot_manufacture_access (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_payment_admin_or_messenger_state_cannot_manufacture_access) ... ok
+2026-12-07T04:45:20.8081349Z test_proof_audience_predicate_and_subject_replay_fail (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_proof_audience_predicate_and_subject_replay_fail) ... ok
+2026-12-07T04:45:20.8084313Z test_revocation_after_match_invalidates_stale_discovery_matching_and_messaging (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_revocation_after_match_invalidates_stale_discovery_matching_and_messaging) ... ok
+2026-12-07T04:45:20.8087542Z test_self_assertion_or_untrusted_authority_cannot_create_eligibility (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_self_assertion_or_untrusted_authority_cannot_create_eligibility) ... ok
+2026-12-07T04:45:20.8090443Z test_stale_sequence_policy_drift_and_authority_outage_fail_closed (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_stale_sequence_policy_drift_and_authority_outage_fail_closed) ... ok
+2026-12-07T04:45:20.8093265Z test_uniform_denial_and_no_public_probe_prevent_state_oracle (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_uniform_denial_and_no_public_probe_prevent_state_oracle) ... ok
+2026-12-07T04:45:20.8096727Z test_untrusted_verifier_and_policy_mismatch_fail (test_pb_2_11_adversarial_identity_eligibility.PB211AdversarialIdentityEligibilityQualificationTests.test_untrusted_verifier_and_policy_mismatch_fail) ... ok
+2026-12-07T04:45:20.8098986Z test_authoritative_store_outage_fails_closed (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_authoritative_store_outage_fails_closed) ... ok
+2026-12-07T04:45:20.8101355Z test_current_generation_restore_still_requires_nonconflicting_snapshot (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_current_generation_restore_still_requires_nonconflicting_snapshot) ... ok
+2026-12-07T04:45:20.8104274Z test_known_good_rollback_plan_never_uses_partial_after_image (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_known_good_rollback_plan_never_uses_partial_after_image) ... ok
+2026-12-07T04:45:20.8106830Z test_optimistic_concurrency_prevents_stale_eligibility_rewrite (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_optimistic_concurrency_prevents_stale_eligibility_rewrite) ... ok
+2026-12-07T04:45:20.8109176Z test_partial_storage_failure_is_not_publishable_authority (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_partial_storage_failure_is_not_publishable_authority) ... ok
+2026-12-07T04:45:20.8111624Z test_recovered_record_must_still_pass_policy_and_expiry_authorization (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_recovered_record_must_still_pass_policy_and_expiry_authorization) ... ok
+2026-12-07T04:45:20.8114074Z test_recovery_does_not_turn_private_metadata_into_external_payload (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_recovery_does_not_turn_private_metadata_into_external_payload) ... ok
+2026-12-07T04:45:20.8116798Z test_recovery_payload_cannot_add_raw_identity_or_proof_fields (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_recovery_payload_cannot_add_raw_identity_or_proof_fields) ... ok
+2026-12-07T04:45:20.8119192Z test_restore_before_eligibility_revocation_generation_is_rejected (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_restore_before_eligibility_revocation_generation_is_rejected) ... ok
+2026-12-07T04:45:20.8121420Z test_same_version_conflicting_replica_rejected (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_same_version_conflicting_replica_rejected) ... ok
+2026-12-07T04:45:20.8123710Z test_stale_replica_cannot_restore_old_eligible_after_newer_decision (test_pb_2_12_failure_recovery.PB212FailureRecoveryQualificationTests.test_stale_replica_cannot_restore_old_eligible_after_newer_decision) ... ok
+2026-12-07T04:45:20.8126350Z test_authoritative_verification_persistence_and_authorization_compose (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_authoritative_verification_persistence_and_authorization_compose) ... ok
+2026-12-07T04:45:20.8128667Z test_conflicting_authorities_resolve_restrictively_end_to_end (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_conflicting_authorities_resolve_restrictively_end_to_end) ... ok
+2026-12-07T04:45:20.8131009Z test_current_eligibility_flows_into_discovery_match_and_matched_messaging (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_current_eligibility_flows_into_discovery_match_and_matched_messaging) ... ok
+2026-12-07T04:45:20.8133186Z test_policy_drift_and_expiry_fail_closed_after_reload (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_policy_drift_and_expiry_fail_closed_after_reload) ... ok
+2026-12-07T04:45:20.8135284Z test_privacy_boundary_survives_integrated_authorization_flow (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_privacy_boundary_survives_integrated_authorization_flow) ... ok
+2026-12-07T04:45:20.8137840Z test_privacy_preserving_proof_path_reaches_same_minimum_eligibility_contract (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_privacy_preserving_proof_path_reaches_same_minimum_eligibility_contract) ... ok
+2026-12-07T04:45:20.8140069Z test_recovery_cannot_resurrect_pre_revocation_eligibility (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_recovery_cannot_resurrect_pre_revocation_eligibility) ... ok
+2026-12-07T04:45:20.8142405Z test_revocation_persists_and_invalidates_stale_discovery_matching_messaging (test_pb_2_13_integration.PB213IntegrationMilestoneTests.test_revocation_persists_and_invalidates_stale_discovery_matching_messaging) ... ok
+2026-12-07T04:45:20.8144696Z test_assertion_shape_contains_no_wallet_dob_name_or_document (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_assertion_shape_contains_no_wallet_dob_name_or_document) ... ok
+2026-12-07T04:45:20.8147265Z test_authority_is_split_without_transfer (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_authority_is_split_without_transfer) ... ok
+2026-12-07T04:45:20.8149153Z test_current_adult_assertion_projects_minimum_decision (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_current_adult_assertion_projects_minimum_decision) ... ok
+2026-12-07T04:45:20.8150912Z test_expired_and_revoked_fail_closed (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_expired_and_revoked_fail_closed) ... ok
+2026-12-07T04:45:20.8152600Z test_identity_material_is_not_persisted_or_public (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_identity_material_is_not_persisted_or_public) ... ok
+2026-12-07T04:45:20.8154499Z test_nonadult_is_ineligible_and_cannot_participate (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_nonadult_is_ineligible_and_cannot_participate) ... ok
+2026-12-07T04:45:20.8156339Z test_projection_requires_expiry (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_projection_requires_expiry) ... ok
+2026-12-07T04:45:20.8158218Z test_wrong_profile_untrusted_source_future_and_bad_window_fail (test_pb_2_1_identity_boundaries.PB21IdentityBoundaryTests.test_wrong_profile_untrusted_source_future_and_bad_window_fail) ... ok
+2026-12-07T04:45:20.8160461Z test_authoritative_eligible_is_current_only_until_expiry (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_authoritative_eligible_is_current_only_until_expiry) ... ok
+2026-12-07T04:45:20.8162491Z test_authority_failure_is_unknown_not_eligible (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_authority_failure_is_unknown_not_eligible) ... ok
+2026-12-07T04:45:20.8164555Z test_eligibility_change_invalidates_all_derived_authority (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_eligibility_change_invalidates_all_derived_authority) ... ok
+2026-12-07T04:45:20.8166704Z test_eligible_does_not_override_lifecycle (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_eligible_does_not_override_lifecycle) ... ok
+2026-12-07T04:45:20.8168654Z test_ineligible_revoked_and_expired_never_participate (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_ineligible_revoked_and_expired_never_participate) ... ok
+2026-12-07T04:45:20.8170697Z test_old_policy_assertion_cannot_preserve_eligible (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_old_policy_assertion_cannot_preserve_eligible) ... ok
+2026-12-07T04:45:20.8172819Z test_policy_change_forces_unknown_until_fresh_reevaluation (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_policy_change_forces_unknown_until_fresh_reevaluation) ... ok
+2026-12-07T04:45:20.8175007Z test_reverification_after_revocation_requires_new_sequence (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_reverification_after_revocation_requires_new_sequence) ... ok
+2026-12-07T04:45:20.8177240Z test_stale_replay_and_time_rollback_fail (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_stale_replay_and_time_rollback_fail) ... ok
+2026-12-07T04:45:20.8179015Z test_unknown_is_initial_and_fails_closed (test_pb_2_2_adult_eligibility_state.PB22AdultEligibilityStateTests.test_unknown_is_initial_and_fails_closed) ... ok
+2026-12-07T04:45:20.8181052Z test_current_eligible_response_projects_minimum_state (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_current_eligible_response_projects_minimum_state) ... ok
+2026-12-07T04:45:20.8183178Z test_freshness_and_time_boundaries_fail_closed (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_freshness_and_time_boundaries_fail_closed) ... ok
+2026-12-07T04:45:20.8185136Z test_ineligible_and_unknown_map_fail_closed (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_ineligible_and_unknown_map_fail_closed) ... ok
+2026-12-07T04:45:20.8187195Z test_interface_contains_no_raw_identity_or_wallet_fields (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_interface_contains_no_raw_identity_or_wallet_fields) ... ok
+2026-12-07T04:45:20.8188481Z test_interface_does_not_grant_lifecycle_or_consent_authority (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_interface_does_not_grant_lifecycle_or_consent_authority) ... ok
+2026-12-07T04:45:20.8189799Z test_request_requires_private_profile_policy_nonce_and_time (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_request_requires_private_profile_policy_nonce_and_time) ... ok
+2026-12-07T04:45:20.8190966Z test_revocation_overrides_positive_decision (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_revocation_overrides_positive_decision) ... ok
+2026-12-07T04:45:20.8192125Z test_subject_policy_nonce_and_source_binding_fail_closed (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_subject_policy_nonce_and_source_binding_fail_closed) ... ok
+2026-12-07T04:45:20.8193236Z test_unknown_does_not_require_fake_expiry (test_pb_2_3_age_verification_interface.PB23AgeVerificationInterfaceTests.test_unknown_does_not_require_fake_expiry) ... ok
+2026-12-07T04:45:20.8194448Z test_challenge_is_domain_separated_and_replay_resistant (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_challenge_is_domain_separated_and_replay_resistant) ... ok
+2026-12-07T04:45:20.8195998Z test_ineligible_unknown_revoked_and_expired_fail_closed (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_ineligible_unknown_revoked_and_expired_fail_closed) ... ok
+2026-12-07T04:45:20.8197347Z test_proof_result_feeds_existing_pb2_authority (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_proof_result_feeds_existing_pb2_authority) ... ok
+2026-12-07T04:45:20.8198705Z test_raw_identity_and_raw_proof_material_are_not_in_interface (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_raw_identity_and_raw_proof_material_are_not_in_interface) ... ok
+2026-12-07T04:45:20.8200154Z test_subject_policy_nonce_audience_predicate_and_verifier_binding (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_subject_policy_nonce_audience_predicate_and_verifier_binding) ... ok
+2026-12-07T04:45:20.8201457Z test_time_freshness_and_expiry_boundaries (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_time_freshness_and_expiry_boundaries) ... ok
+2026-12-07T04:45:20.8202738Z test_valid_minimum_disclosure_proof_projects_eligibility (test_pb_2_4_privacy_preserving_eligibility_proofs.PB24PrivacyPreservingEligibilityProofTests.test_valid_minimum_disclosure_proof_projects_eligibility) ... ok
+2026-12-07T04:45:20.8203918Z test_current_policy_must_match (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_current_policy_must_match) ... ok
+2026-12-07T04:45:20.8205107Z test_monotonic_sequence_survives_repository_reload (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_monotonic_sequence_survives_repository_reload) ... ok
+2026-12-07T04:45:20.8206532Z test_optimistic_concurrency_remains_authoritative (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_optimistic_concurrency_remains_authoritative) ... ok
+2026-12-07T04:45:20.8207829Z test_round_trip_preserves_replay_and_time_authority (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_round_trip_preserves_replay_and_time_authority) ... ok
+2026-12-07T04:45:20.8209183Z test_schema_persists_only_minimum_disclosure_lifecycle_metadata (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_schema_persists_only_minimum_disclosure_lifecycle_metadata) ... ok
+2026-12-07T04:45:20.8210747Z test_subject_mismatch_and_malformed_rows_fail_closed (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_subject_mismatch_and_malformed_rows_fail_closed) ... ok
+2026-12-07T04:45:20.8211965Z test_unknown_is_fail_closed_and_has_no_expiry (test_pb_2_5_eligibility_persistence_lifecycle.PB25EligibilityPersistenceLifecycleTests.test_unknown_is_fail_closed_and_has_no_expiry) ... ok
+2026-12-07T04:45:20.8213299Z test_authoritative_revocation_advances_state_and_invalidates_all_derived (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_authoritative_revocation_advances_state_and_invalidates_all_derived) ... ok
+2026-12-07T04:45:20.8214587Z test_expiry_only_fires_when_due_and_advances_sequence (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_expiry_only_fires_when_due_and_advances_sequence) ... ok
+2026-12-07T04:45:20.8215927Z test_expiry_rejects_replay_and_invalid_eligible_expiry (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_expiry_rejects_replay_and_invalid_eligible_expiry) ... ok
+2026-12-07T04:45:20.8217021Z test_noneligible_state_is_not_reexpired (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_noneligible_state_is_not_reexpired) ... ok
+2026-12-07T04:45:20.8218134Z test_outcome_contains_no_raw_identity_or_proof_payload (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_outcome_contains_no_raw_identity_or_proof_payload) ... ok
+2026-12-07T04:45:20.8219223Z test_outcomes_persist_and_survive_reload (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_outcomes_persist_and_survive_reload) ... ok
+2026-12-07T04:45:20.8220255Z test_revocation_of_unknown_is_rejected (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_revocation_of_unknown_is_rejected) ... ok
+2026-12-07T04:45:20.8221406Z test_revocation_rejects_old_source_replay_and_time_rollback (test_pb_2_6_revocation_expiry_handling.PB26RevocationExpiryHandlingTests.test_revocation_rejects_old_source_replay_and_time_rollback) ... ok
+2026-12-07T04:45:20.8222670Z test_binding_does_not_broaden_service_or_moderator_authority (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_binding_does_not_broaden_service_or_moderator_authority) ... ok
+2026-12-07T04:45:20.8223818Z test_bound_metadata_is_minimum_and_auditable (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_bound_metadata_is_minimum_and_auditable) ... ok
+2026-12-07T04:45:20.8225007Z test_current_record_enables_existing_authorization_primitives (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_current_record_enables_existing_authorization_primitives) ... ok
+2026-12-07T04:45:20.8226551Z test_expired_revoked_ineligible_unknown_all_fail_ordinary_authorization (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_expired_revoked_ineligible_unknown_all_fail_ordinary_authorization) ... ok
+2026-12-07T04:45:20.8227908Z test_lifecycle_block_and_relationship_authority_still_override (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_lifecycle_block_and_relationship_authority_still_override) ... ok
+2026-12-07T04:45:20.8229143Z test_policy_mismatch_becomes_unknown_and_fails_closed (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_policy_mismatch_becomes_unknown_and_fails_closed) ... ok
+2026-12-07T04:45:20.8230198Z test_subject_mismatch_fails_closed (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_subject_mismatch_fails_closed) ... ok
+2026-12-07T04:45:20.8231221Z test_time_before_checked_state_is_rejected (test_pb_2_7_authorization_integration.PB27AuthorizationIntegrationTests.test_time_before_checked_state_is_rejected) ... ok
+2026-12-07T04:45:20.8232379Z test_current_generations_and_current_eligibility_pass (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_current_generations_and_current_eligibility_pass) ... ok
+2026-12-07T04:45:20.8233909Z test_discovery_hard_exclusions_precede_visibility_or_ranking (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_discovery_hard_exclusions_precede_visibility_or_ranking) ... ok
+2026-12-07T04:45:20.8235192Z test_discovery_requires_both_current_eligible_active (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_discovery_requires_both_current_eligible_active) ... ok
+2026-12-07T04:45:20.8236633Z test_eligibility_gate_does_not_manufacture_reciprocal_match (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_eligibility_gate_does_not_manufacture_reciprocal_match) ... ok
+2026-12-07T04:45:20.8237919Z test_match_intent_requires_both_current_eligible_active (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_match_intent_requires_both_current_eligible_active) ... ok
+2026-12-07T04:45:20.8239183Z test_pair_contains_no_profile_payload_or_ranking_output (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_pair_contains_no_profile_payload_or_ranking_output) ... ok
+2026-12-07T04:45:20.8240480Z test_stale_discovery_generation_is_rejected_for_either_side (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_stale_discovery_generation_is_rejected_for_either_side) ... ok
+2026-12-07T04:45:20.8241779Z test_stale_matching_generation_is_rejected_for_either_side (test_pb_2_8_discovery_matching_eligibility.PB28DiscoveryMatchingEligibilityTests.test_stale_matching_generation_is_rejected_for_either_side) ... ok
+2026-12-07T04:45:20.8242991Z test_current_generations_and_current_authority_pass (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_current_generations_and_current_authority_pass) ... ok
+2026-12-07T04:45:20.8244101Z test_current_mutual_match_and_eligibility_allows_gate (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_current_mutual_match_and_eligibility_allows_gate) ... ok
+2026-12-07T04:45:20.8245153Z test_either_side_ineligible_fails_closed (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_either_side_ineligible_fails_closed) ... ok
+2026-12-07T04:45:20.8246378Z test_gate_contains_no_message_payload_transport_or_public_graph (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_gate_contains_no_message_payload_transport_or_public_graph) ... ok
+2026-12-07T04:45:20.8247566Z test_lifecycle_and_block_revocation_override_prior_match (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_lifecycle_and_block_revocation_override_prior_match) ... ok
+2026-12-07T04:45:20.8248565Z test_match_required_on_both_sides (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_match_required_on_both_sides) ... ok
+2026-12-07T04:45:20.8249615Z test_messenger_native_deny_is_additional_deny_never_grant (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_messenger_native_deny_is_additional_deny_never_grant) ... ok
+2026-12-07T04:45:20.8250772Z test_stale_match_cannot_be_resurrected_by_messaging_gate (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_stale_match_cannot_be_resurrected_by_messaging_gate) ... ok
+2026-12-07T04:45:20.8251884Z test_stale_messaging_generation_on_either_side_fails (test_pb_2_9_messaging_eligibility.PB29MessagingEligibilityTests.test_stale_messaging_generation_on_either_side_fails) ... ok
+2026-12-07T04:45:20.8252910Z test_complete_profile_gates_activation_and_reactivation (test_pb_3_profiles.PB3ProfilesTests.test_complete_profile_gates_activation_and_reactivation) ... ok
+2026-12-07T04:45:20.8253994Z test_create_requires_current_eligibility_and_profile_incomplete_lifecycle (test_pb_3_profiles.PB3ProfilesTests.test_create_requires_current_eligibility_and_profile_incomplete_lifecycle) ... ok
+2026-12-07T04:45:20.8255134Z test_defaults_are_in_app_only_and_sensitive_presentation_is_narrower (test_pb_3_profiles.PB3ProfilesTests.test_defaults_are_in_app_only_and_sensitive_presentation_is_narrower) ... ok
+2026-12-07T04:45:20.8256479Z test_delete_request_revokes_all_derived_authority (test_pb_3_profiles.PB3ProfilesTests.test_delete_request_revokes_all_derived_authority) ... ok
+2026-12-07T04:45:20.8257565Z test_discoverable_projection_obeys_server_authorization_and_current_lifecycle (test_pb_3_profiles.PB3ProfilesTests.test_discoverable_projection_obeys_server_authorization_and_current_lifecycle) ... ok
+2026-12-07T04:45:20.8258609Z test_missing_or_stale_visibility_policy_fails_closed (test_pb_3_profiles.PB3ProfilesTests.test_missing_or_stale_visibility_policy_fails_closed) ... ok
+2026-12-07T04:45:20.8259473Z test_only_owner_can_edit_or_change_visibility (test_pb_3_profiles.PB3ProfilesTests.test_only_owner_can_edit_or_change_visibility) ... ok
+2026-12-07T04:45:20.8260397Z test_persistence_round_trip_and_optimistic_concurrency (test_pb_3_profiles.PB3ProfilesTests.test_persistence_round_trip_and_optimistic_concurrency) ... ok
+2026-12-07T04:45:20.8261612Z test_profile_edit_invalidates_derived_discovery_matching_visibility_cache_index_analytics (test_pb_3_profiles.PB3ProfilesTests.test_profile_edit_invalidates_derived_discovery_matching_visibility_cache_index_analytics) ... ok
+2026-12-07T04:45:20.8262662Z test_profile_fields_media_and_mode_are_bounded (test_pb_3_profiles.PB3ProfilesTests.test_profile_fields_media_and_mode_are_bounded) ... ok
+2026-12-07T04:45:20.8263601Z test_public_explicit_never_allowed_for_pb3_profile_fields (test_pb_3_profiles.PB3ProfilesTests.test_public_explicit_never_allowed_for_pb3_profile_fields) ... ok
+2026-12-07T04:45:20.8264576Z test_suspended_banned_or_deletion_profile_cannot_be_edited (test_pb_3_profiles.PB3ProfilesTests.test_suspended_banned_or_deletion_profile_cannot_be_edited) ... ok
+2026-12-07T04:45:20.8265661Z test_visibility_change_invalidates_messaging_and_bumps_visibility_version (test_pb_3_profiles.PB3ProfilesTests.test_visibility_change_invalidates_messaging_and_bumps_visibility_version) ... ok
+2026-12-07T04:45:20.8266941Z test_visibility_records_use_existing_private_visibility_table (test_pb_3_profiles.PB3ProfilesTests.test_visibility_records_use_existing_private_visibility_table) ... ok
+2026-12-07T04:45:20.8267683Z test_bounded_limit (test_pb_4_discovery.PB4DiscoveryTests.test_bounded_limit) ... ok
+2026-12-07T04:45:20.8268728Z test_candidate_preferences_are_also_respected (test_pb_4_discovery.PB4DiscoveryTests.test_candidate_preferences_are_also_respected) ... ok
+2026-12-07T04:45:20.8270200Z test_cannabis_compatibility_is_private_hard_filter_without_coercion (test_pb_4_discovery.PB4DiscoveryTests.test_cannabis_compatibility_is_private_hard_filter_without_coercion) ... ok
+2026-12-07T04:45:20.8271977Z test_coarse_distance_is_hard_filter_and_never_returned (test_pb_4_discovery.PB4DiscoveryTests.test_coarse_distance_is_hard_filter_and_never_returned) ... ok
+2026-12-07T04:45:20.8274095Z test_current_allowed_candidate_is_returned_with_only_discoverable_profile_presentation (test_pb_4_discovery.PB4DiscoveryTests.test_current_allowed_candidate_is_returned_with_only_discoverable_profile_presentation) ... ok
+2026-12-07T04:45:20.8276179Z test_hard_exclusions_run_before_ranking (test_pb_4_discovery.PB4DiscoveryTests.test_hard_exclusions_run_before_ranking) ... ok
+2026-12-07T04:45:20.8277782Z test_inputs_exclude_wealth_payment_precise_location_and_safety_scores (test_pb_4_discovery.PB4DiscoveryTests.test_inputs_exclude_wealth_payment_precise_location_and_safety_scores) ... ok
+2026-12-07T04:45:20.8279667Z test_missing_or_non_discoverable_profile_presentation_excludes_candidate (test_pb_4_discovery.PB4DiscoveryTests.test_missing_or_non_discoverable_profile_presentation_excludes_candidate) ... ok
+2026-12-07T04:45:20.8281036Z test_mode_compatibility_is_mutual (test_pb_4_discovery.PB4DiscoveryTests.test_mode_compatibility_is_mutual) ... ok
+2026-12-07T04:45:20.8282499Z test_preferences_persist_privately_with_optimistic_concurrency (test_pb_4_discovery.PB4DiscoveryTests.test_preferences_persist_privately_with_optimistic_concurrency) ... ok
+2026-12-07T04:45:20.8284338Z test_ranking_does_not_create_relationship_or_messaging_authority (test_pb_4_discovery.PB4DiscoveryTests.test_ranking_does_not_create_relationship_or_messaging_authority) ... ok
+2026-12-07T04:45:20.8285393Z test_ranking_failure_degrades_to_safe_deterministic_order (test_pb_4_discovery.PB4DiscoveryTests.test_ranking_failure_degrades_to_safe_deterministic_order) ... ok
+2026-12-07T04:45:20.8286615Z test_ranking_is_derived_and_deterministic_after_hard_filters (test_pb_4_discovery.PB4DiscoveryTests.test_ranking_is_derived_and_deterministic_after_hard_filters) ... ok
+2026-12-07T04:45:20.8287453Z test_self_discovery_is_excluded (test_pb_4_discovery.PB4DiscoveryTests.test_self_discovery_is_excluded) ... ok
+2026-12-07T04:45:20.8288233Z test_stale_discovery_generation_is_excluded (test_pb_4_discovery.PB4DiscoveryTests.test_stale_discovery_generation_is_excluded) ... ok
+2026-12-07T04:45:20.8289186Z test_stale_visibility_version_excludes_fields_and_candidate (test_pb_4_discovery.PB4DiscoveryTests.test_stale_visibility_version_excludes_fields_and_candidate) ... ok
+2026-12-07T04:45:20.8290064Z test_unknown_proximity_fails_closed (test_pb_4_discovery.PB4DiscoveryTests.test_unknown_proximity_fails_closed) ... ok
+2026-12-07T04:45:20.8290971Z test_current_block_defeats_old_reciprocal_likes (test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_current_block_defeats_old_reciprocal_likes) ... ok
+2026-12-07T04:45:20.8292065Z test_discovery_to_reciprocal_match_to_unmatch_lifecycle (test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_discovery_to_reciprocal_match_to_unmatch_lifecycle) ... ok
+2026-12-07T04:45:20.8293148Z test_fresh_epoch_requires_two_new_user_actions (test_pb_5_integration.PB5DiscoveryMatchingIntegrationTests.test_fresh_epoch_requires_two_new_user_actions) ... ok
+2026-12-07T04:45:20.8294163Z test_admin_service_or_algorithm_principal_cannot_like (test_pb_5_likes_matching.PB5LikesMatchingTests.test_admin_service_or_algorithm_principal_cannot_like) ... ok
+2026-12-07T04:45:20.8295161Z test_directional_intents_and_pair_persist_privately (test_pb_5_likes_matching.PB5LikesMatchingTests.test_directional_intents_and_pair_persist_privately) ... ok
+2026-12-07T04:45:20.8296384Z test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch (test_pb_5_likes_matching.PB5LikesMatchingTests.test_fresh_reciprocal_intent_can_form_new_match_in_new_epoch) ... ok
+2026-12-07T04:45:20.8297354Z test_match_rechecks_current_pair_authority (test_pb_5_likes_matching.PB5LikesMatchingTests.test_match_rechecks_current_pair_authority) ... ok
+2026-12-07T04:45:20.8298382Z test_one_sided_like_is_private_intent_not_match_or_message_consent (test_pb_5_likes_matching.PB5LikesMatchingTests.test_one_sided_like_is_private_intent_not_match_or_message_consent) ... ok
+2026-12-07T04:45:20.8299504Z test_optimistic_concurrency_prevents_stale_relationship_write (test_pb_5_likes_matching.PB5LikesMatchingTests.test_optimistic_concurrency_prevents_stale_relationship_write) ... ok
+2026-12-07T04:45:20.8300702Z test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields (test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_and_intent_records_expose_no_payment_admin_or_public_graph_fields) ... ok
+2026-12-07T04:45:20.8301811Z test_pair_binding_enables_messaging_only_after_match (test_pb_5_likes_matching.PB5LikesMatchingTests.test_pair_binding_enables_messaging_only_after_match) ... ok
+2026-12-07T04:45:20.8302863Z test_pass_prevents_match_until_actor_explicitly_changes_intent (test_pb_5_likes_matching.PB5LikesMatchingTests.test_pass_prevents_match_until_actor_explicitly_changes_intent) ... ok
+2026-12-07T04:45:20.8303815Z test_reciprocal_current_likes_form_match (test_pb_5_likes_matching.PB5LikesMatchingTests.test_reciprocal_current_likes_form_match) ... ok
+2026-12-07T04:45:20.8304668Z test_stale_generation_cannot_like_or_match (test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_generation_cannot_like_or_match) ... ok
+2026-12-07T04:45:20.8305538Z test_stale_pre_unmatch_likes_cannot_rematch (test_pb_5_likes_matching.PB5LikesMatchingTests.test_stale_pre_unmatch_likes_cannot_rematch) ... ok
+2026-12-07T04:45:20.8306822Z test_unmatch_is_unilateral_immediate_and_advances_epoch (test_pb_5_likes_matching.PB5LikesMatchingTests.test_unmatch_is_unilateral_immediate_and_advances_epoch) ... ok
+2026-12-07T04:45:20.8307941Z test_current_pb5_match_hands_off_to_current_messenger_authority (test_pb_6_integration.PB6MessengerMilestoneTests.test_current_pb5_match_hands_off_to_current_messenger_authority) ... ok
+2026-12-07T04:45:20.8309128Z test_messenger_native_block_revokes_handoff_without_mutating_pb_match (test_pb_6_integration.PB6MessengerMilestoneTests.test_messenger_native_block_revokes_handoff_without_mutating_pb_match) ... ok
+2026-12-07T04:45:20.8310369Z test_pb5_unmatch_revokes_puffbuddies_send_even_if_messenger_still_active (test_pb_6_integration.PB6MessengerMilestoneTests.test_pb5_unmatch_revokes_puffbuddies_send_even_if_messenger_still_active) ... ok
+2026-12-07T04:45:20.8311632Z test_accept_requires_pending_exact_participants_and_nonrequester (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_accept_requires_pending_exact_participants_and_nonrequester) ... ok
+2026-12-07T04:45:20.8312881Z test_close_handoff_is_best_effort_and_does_not_restore_authority (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_close_handoff_is_best_effort_and_does_not_restore_authority) ... ok
+2026-12-07T04:45:20.8314042Z test_conversation_participant_mismatch_denies (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_conversation_participant_mismatch_denies) ... ok
+2026-12-07T04:45:20.8315063Z test_messenger_authority_outage_fails_closed (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_messenger_authority_outage_fails_closed) ... ok
+2026-12-07T04:45:20.8316337Z test_messenger_native_block_is_additional_deny_not_puffbuddies_authority (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_messenger_native_block_is_additional_deny_not_puffbuddies_authority) ... ok
+2026-12-07T04:45:20.8317610Z test_no_message_payload_envelope_or_receipt_state_is_owned_here (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_no_message_payload_envelope_or_receipt_state_is_owned_here) ... ok
+2026-12-07T04:45:20.8318927Z test_profile_account_binding_is_transient_and_not_in_authorization_conclusion (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_profile_account_binding_is_transient_and_not_in_authorization_conclusion) ... ok
+2026-12-07T04:45:20.8320333Z test_request_handoff_contains_messenger_fields_not_puffbuddies_profile_ids (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_request_handoff_contains_messenger_fields_not_puffbuddies_profile_ids) ... ok
+2026-12-07T04:45:20.8321683Z test_request_requires_current_match_active_endpoints_and_no_messenger_block (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_request_requires_current_match_active_endpoints_and_no_messenger_block) ... ok
+2026-12-07T04:45:20.8323036Z test_send_requires_active_exact_conversation_and_current_native_block_state (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_send_requires_active_exact_conversation_and_current_native_block_state) ... ok
+2026-12-07T04:45:20.8324360Z test_stale_puffbuddies_generation_denies_active_messenger_conversation (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_stale_puffbuddies_generation_denies_active_messenger_conversation) ... ok
+2026-12-07T04:45:20.8325648Z test_unmatched_pair_denies_even_if_messenger_conversation_is_active (test_pb_6_messenger_integration.PB6MessengerIntegrationTests.test_unmatched_pair_denies_even_if_messenger_conversation_is_active) ... ok
+2026-12-07T04:45:20.8327169Z test_notifications_preference_can_suppress_without_rewriting_match_or_messenger_authority (test_pb_7_integration.PB7CrossAppIntegrationTests.test_notifications_preference_can_suppress_without_rewriting_match_or_messenger_authority) ... ok
+2026-12-07T04:45:20.8328612Z test_pb6_authorized_message_can_create_non_authoritative_pb7_handoff (test_pb_7_integration.PB7CrossAppIntegrationTests.test_pb6_authorized_message_can_create_non_authoritative_pb7_handoff) ... ok
+2026-12-07T04:45:20.8329912Z test_unmatch_revokes_notification_despite_prior_pb6_authorization (test_pb_7_integration.PB7CrossAppIntegrationTests.test_unmatch_revokes_notification_despite_prior_pb6_authorization) ... ok
+2026-12-07T04:45:20.8331175Z test_current_match_and_selected_operational_subscription_handoff (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_current_match_and_selected_operational_subscription_handoff) ... ok
+2026-12-07T04:45:20.8332532Z test_destination_and_subscription_are_handoff_only_not_puffbuddies_state (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_destination_and_subscription_are_handoff_only_not_puffbuddies_state) ... ok
+2026-12-07T04:45:20.8333719Z test_handoff_payload_is_minimum_disclosure (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_handoff_payload_is_minimum_disclosure) ... ok
+2026-12-07T04:45:20.8334703Z test_kind_topic_mismatch_rejected (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_kind_topic_mismatch_rejected) ... ok
+2026-12-07T04:45:20.8335873Z test_message_notification_requires_current_pb6_handoff (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_message_notification_requires_current_pb6_handoff) ... ok
+2026-12-07T04:45:20.8337090Z test_multiple_channels_use_notifications_provider_mapping (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_multiple_channels_use_notifications_provider_mapping) ... ok
+2026-12-07T04:45:20.8338358Z test_muted_inactive_or_no_operational_consent_suppresses_delivery (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_muted_inactive_or_no_operational_consent_suppresses_delivery) ... ok
+2026-12-07T04:45:20.8339548Z test_notification_dependency_outage_fails_closed (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_notification_dependency_outage_fails_closed) ... ok
+2026-12-07T04:45:20.8340743Z test_promotional_consent_does_not_grant_operational_delivery (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_promotional_consent_does_not_grant_operational_delivery) ... ok
+2026-12-07T04:45:20.8341873Z test_recipient_must_be_current_pair_member (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_recipient_must_be_current_pair_member) ... ok
+2026-12-07T04:45:20.8343048Z test_subscription_filters_and_severity_are_notifications_owned (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_subscription_filters_and_severity_are_notifications_owned) ... ok
+2026-12-07T04:45:20.8344283Z test_unmatched_or_stale_pair_denies_notification_intent (test_pb_7_notifications_integration.PB7NotificationsIntegrationTests.test_unmatched_or_stale_pair_denies_notification_intent) ... ok
+2026-12-07T04:45:20.8345307Z test_appeal_never_manufactures_match_or_contact (test_pb_8_integration.PB8IntegrationTests.test_appeal_never_manufactures_match_or_contact) ... ok
+2026-12-07T04:45:20.8346292Z test_block_immediately_defeats_matched_messaging (test_pb_8_integration.PB8IntegrationTests.test_block_immediately_defeats_matched_messaging) ... ok
+2026-12-07T04:45:20.8347390Z test_suspension_defeats_old_match_without_changing_other_users_block_choice (test_pb_8_integration.PB8IntegrationTests.test_suspension_defeats_old_match_without_changing_other_users_block_choice) ... ok
+2026-12-07T04:45:20.8348424Z test_all_twelve_canonical_report_classes_exist (test_pb_8_safety_moderation.PB8SafetyTests.test_all_twelve_canonical_report_classes_exist) ... ok
+2026-12-07T04:45:20.8349413Z test_appeal_adjudication_requires_appeals_or_senior_authority (test_pb_8_safety_moderation.PB8SafetyTests.test_appeal_adjudication_requires_appeals_or_senior_authority) ... ok
+2026-12-07T04:45:20.8350397Z test_appeal_does_not_restore_lifecycle_or_unblock (test_pb_8_safety_moderation.PB8SafetyTests.test_appeal_does_not_restore_lifecycle_or_unblock) ... ok
+2026-12-07T04:45:20.8351619Z test_block_is_immediate_independent_and_invalidates_both_sides (test_pb_8_safety_moderation.PB8SafetyTests.test_block_is_immediate_independent_and_invalidates_both_sides) ... ok
+2026-12-07T04:45:20.8352706Z test_case_has_no_payment_wallet_public_score_or_message_fields (test_pb_8_safety_moderation.PB8SafetyTests.test_case_has_no_payment_wallet_public_score_or_message_fields) ... ok
+2026-12-07T04:45:20.8353768Z test_evidence_is_digest_plus_opaque_reference_not_raw_payload (test_pb_8_safety_moderation.PB8SafetyTests.test_evidence_is_digest_plus_opaque_reference_not_raw_payload) ... ok
+2026-12-07T04:45:20.8354670Z test_final_action_requires_human_review (test_pb_8_safety_moderation.PB8SafetyTests.test_final_action_requires_human_review) ... ok
+2026-12-07T04:45:20.8355526Z test_no_action_does_not_remove_independent_block (test_pb_8_safety_moderation.PB8SafetyTests.test_no_action_does_not_remove_independent_block) ... ok
+2026-12-07T04:45:20.8356676Z test_pending_restriction_changes_lifecycle_and_invalidates_all_derived (test_pb_8_safety_moderation.PB8SafetyTests.test_pending_restriction_changes_lifecycle_and_invalidates_all_derived) ... ok
+2026-12-07T04:45:20.8357813Z test_private_safety_case_persistence_and_optimistic_concurrency (test_pb_8_safety_moderation.PB8SafetyTests.test_private_safety_case_persistence_and_optimistic_concurrency) ... ok
+2026-12-07T04:45:20.8358706Z test_report_does_not_silently_block (test_pb_8_safety_moderation.PB8SafetyTests.test_report_does_not_silently_block) ... ok
+2026-12-07T04:45:20.8359652Z test_report_is_received_only_and_does_not_block_or_establish_guilt (test_pb_8_safety_moderation.PB8SafetyTests.test_report_is_received_only_and_does_not_block_or_establish_guilt) ... ok
+2026-12-07T04:45:20.8360707Z test_suspend_and_ban_use_canonical_lifecycle_authority (test_pb_8_safety_moderation.PB8SafetyTests.test_suspend_and_ban_use_canonical_lifecycle_authority) ... ok
+2026-12-07T04:45:20.8361675Z test_triage_review_state_machine_and_least_privilege (test_pb_8_safety_moderation.PB8SafetyTests.test_triage_review_state_machine_and_least_privilege) ... ok
+2026-12-07T04:45:20.8362593Z test_revoked_indicator_cannot_survive_as_badge (test_pb_9_integration.PB9IntegrationTests.test_revoked_indicator_cannot_survive_as_badge) ... ok
+2026-12-07T04:45:20.8363536Z test_safety_and_report_history_are_not_reputation_inputs (test_pb_9_integration.PB9IntegrationTests.test_safety_and_report_history_are_not_reputation_inputs) ... ok
+2026-12-07T04:45:20.8364688Z test_verification_badge_does_not_create_eligibility_lifecycle_match_or_consent (test_pb_9_integration.PB9IntegrationTests.test_verification_badge_does_not_create_eligibility_lifecycle_match_or_consent) ... ok
+2026-12-07T04:45:20.8365923Z test_verification_does_not_change_private_discovery_preferences (test_pb_9_integration.PB9IntegrationTests.test_verification_does_not_change_private_discovery_preferences) ... ok
+2026-12-07T04:45:20.8367045Z test_420verify_is_not_interpersonal_identity_source (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_420verify_is_not_interpersonal_identity_source) ... ok
+2026-12-07T04:45:20.8368104Z test_cross_profile_indicator_set_is_rejected (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_cross_profile_indicator_set_is_rejected) ... ok
+2026-12-07T04:45:20.8369180Z test_current_verified_indicator_is_private_by_default (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_current_verified_indicator_is_private_by_default) ... ok
+2026-12-07T04:45:20.8370345Z test_expiry_and_revocation_remove_badge_and_matching_input (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_expiry_and_revocation_remove_badge_and_matching_input) ... ok
+2026-12-07T04:45:20.8371427Z test_future_issued_indicator_fails_closed (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_future_issued_indicator_fails_closed) ... ok
+2026-12-07T04:45:20.8372423Z test_matching_input_is_bounded_set_not_score (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_matching_input_is_bounded_set_not_score) ... ok
+2026-12-07T04:45:20.8373650Z test_non_owner_cannot_expose_indicator (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_non_owner_cannot_expose_indicator) ... ok
+2026-12-07T04:45:20.8374663Z test_owner_can_opt_in_to_bounded_positive_badge (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_owner_can_opt_in_to_bounded_positive_badge) ... ok
+2026-12-07T04:45:20.8375805Z test_presentation_is_non_scored_and_positive_only (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_presentation_is_non_scored_and_positive_only) ... ok
+2026-12-07T04:45:20.8376928Z test_private_persistence_and_optimistic_concurrency (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_private_persistence_and_optimistic_concurrency) ... ok
+2026-12-07T04:45:20.8378022Z test_public_explicit_presentation_is_rejected (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_public_explicit_presentation_is_rejected) ... ok
+2026-12-07T04:45:20.8379150Z test_record_has_no_raw_evidence_or_reputation_score_fields (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_record_has_no_raw_evidence_or_reputation_score_fields) ... ok
+2026-12-07T04:45:20.8380260Z test_source_authority_is_bound_to_indicator_kind (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_source_authority_is_bound_to_indicator_kind) ... ok
+2026-12-07T04:45:20.8381215Z test_wrong_source_cannot_revoke (test_pb_9_verification_reputation.PB9VerificationReputationTests.test_wrong_source_cannot_revoke) ... ok
+2026-12-07T04:45:20.8381633Z 
+2026-12-07T04:45:20.8381843Z ----------------------------------------------------------------------
+2026-12-07T04:45:20.8382135Z Ran 412 tests in 0.128s
+2026-12-07T04:45:20.8382257Z 
+2026-12-07T04:45:20.8382331Z OK
+2026-12-07T04:45:20.8543534Z ##[group]Run npm test && npm run build
+2026-12-07T04:45:20.8543802Z [36;1mnpm test && npm run build[0m
+2026-12-07T04:45:20.8574312Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:20.8574530Z ##[endgroup]
+2026-12-07T04:45:21.0192883Z 
+2026-12-07T04:45:21.0193495Z > @420integrated/puffbuddies-web@0.1.0 test
+2026-12-07T04:45:21.0193971Z > node --test test/*.test.js
+2026-12-07T04:45:21.0194143Z 
+2026-12-07T04:45:21.0976783Z TAP version 13
+2026-12-07T04:45:21.1976001Z # Subtest: authority generation invalidates all derived client state
+2026-12-07T04:45:21.1979650Z ok 1 - authority generation invalidates all derived client state
+2026-12-07T04:45:21.1980389Z   ---
+2026-12-07T04:45:21.1980864Z   duration_ms: 1.703856
+2026-12-07T04:45:21.1981323Z   type: 'test'
+2026-12-07T04:45:21.1981729Z   ...
+2026-12-07T04:45:21.1982309Z # Subtest: stale authority generation fails closed
+2026-12-07T04:45:21.1986649Z ok 2 - stale authority generation fails closed
+2026-12-07T04:45:21.1987289Z   ---
+2026-12-07T04:45:21.1987578Z   duration_ms: 0.352741
+2026-12-07T04:45:21.1987781Z   type: 'test'
+2026-12-07T04:45:21.1987967Z   ...
+2026-12-07T04:45:21.1988307Z # Subtest: sign out clears token and derived state
+2026-12-07T04:45:21.1990210Z ok 3 - sign out clears token and derived state
+2026-12-07T04:45:21.1991676Z   ---
+2026-12-07T04:45:21.1991924Z   duration_ms: 0.136041
+2026-12-07T04:45:21.1992333Z   type: 'test'
+2026-12-07T04:45:21.1992594Z   ...
+2026-12-07T04:45:21.1993133Z # Subtest: API client is same-origin, no-store, memory-token and fail-closed
+2026-12-07T04:45:21.1994031Z ok 4 - API client is same-origin, no-store, memory-token and fail-closed
+2026-12-07T04:45:21.1994607Z   ---
+2026-12-07T04:45:21.1994880Z   duration_ms: 0.401202
+2026-12-07T04:45:21.1995183Z   type: 'test'
+2026-12-07T04:45:21.1995501Z   ...
+2026-12-07T04:45:21.1996153Z # Subtest: API denial does not become successful client authority
+2026-12-07T04:45:21.1996965Z ok 5 - API denial does not become successful client authority
+2026-12-07T04:45:21.1997513Z   ---
+2026-12-07T04:45:21.1997797Z   duration_ms: 0.268947
+2026-12-07T04:45:21.1998099Z   type: 'test'
+2026-12-07T04:45:21.1998798Z   ...
+2026-12-07T04:45:21.1999368Z # Subtest: profile media handoff is bounded to supported image types and size
+2026-12-07T04:45:21.2032431Z ok 6 - profile media handoff is bounded to supported image types and size
+2026-12-07T04:45:21.2039098Z   ---
+2026-12-07T04:45:21.2039388Z   duration_ms: 61.293168
+2026-12-07T04:45:21.2039696Z   type: 'test'
+2026-12-07T04:45:21.2039955Z   ...
+2026-12-07T04:45:21.2040450Z # Subtest: core web MVP and baseline safety controls are always present
+2026-12-07T04:45:21.2040891Z ok 7 - core web MVP and baseline safety controls are always present
+2026-12-07T04:45:21.2041158Z   ---
+2026-12-07T04:45:21.2041322Z   duration_ms: 0.573848
+2026-12-07T04:45:21.2041505Z   type: 'test'
+2026-12-07T04:45:21.2041725Z   ...
+2026-12-07T04:45:21.2042291Z # Subtest: web surface includes basic accessibility and responsive requirements
+2026-12-07T04:45:21.2043123Z ok 8 - web surface includes basic accessibility and responsive requirements
+2026-12-07T04:45:21.2043464Z   ---
+2026-12-07T04:45:21.2043624Z   duration_ms: 0.210171
+2026-12-07T04:45:21.2043807Z   type: 'test'
+2026-12-07T04:45:21.2043966Z   ...
+2026-12-07T04:45:21.2044256Z # Subtest: runtime configuration never claims live deployment
+2026-12-07T04:45:21.2044902Z ok 9 - runtime configuration never claims live deployment
+2026-12-07T04:45:21.2045312Z   ---
+2026-12-07T04:45:21.2045570Z   duration_ms: 0.305211
+2026-12-07T04:45:21.2046068Z   type: 'test'
+2026-12-07T04:45:21.2046313Z   ...
+2026-12-07T04:45:21.2046858Z # Subtest: browser source contains no persistent-authority storage primitive
+2026-12-07T04:45:21.2047642Z ok 10 - browser source contains no persistent-authority storage primitive
+2026-12-07T04:45:21.2048126Z   ---
+2026-12-07T04:45:21.2048387Z   duration_ms: 0.424096
+2026-12-07T04:45:21.2048668Z   type: 'test'
+2026-12-07T04:45:21.2048830Z   ...
+2026-12-07T04:45:21.2049450Z # Subtest: API action surface delegates protected decisions to server endpoints
+2026-12-07T04:45:21.2050161Z ok 11 - API action surface delegates protected decisions to server endpoints
+2026-12-07T04:45:21.2050667Z   ---
+2026-12-07T04:45:21.2050922Z   duration_ms: 0.18325
+2026-12-07T04:45:21.2051205Z   type: 'test'
+2026-12-07T04:45:21.2051454Z   ...
+2026-12-07T04:45:21.2330273Z 1..11
+2026-12-07T04:45:21.2330666Z # tests 11
+2026-12-07T04:45:21.2340924Z # suites 0
+2026-12-07T04:45:21.2341342Z # pass 11
+2026-12-07T04:45:21.2341742Z # fail 0
+2026-12-07T04:45:21.2341985Z # cancelled 0
+2026-12-07T04:45:21.2342251Z # skipped 0
+2026-12-07T04:45:21.2342502Z # todo 0
+2026-12-07T04:45:21.2342785Z # duration_ms 155.869469
+2026-12-07T04:45:21.4241915Z 
+2026-12-07T04:45:21.4242581Z > @420integrated/puffbuddies-web@0.1.0 build
+2026-12-07T04:45:21.4243253Z > node scripts/build.mjs
+2026-12-07T04:45:21.4243779Z 
+2026-12-07T04:45:21.4521244Z PB-11 static build: PASS
+2026-12-07T04:45:21.4776302Z ##[group]Run npm test && npm run build
+2026-12-07T04:45:21.4776582Z [36;1mnpm test && npm run build[0m
+2026-12-07T04:45:21.4806897Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:21.4807113Z ##[endgroup]
+2026-12-07T04:45:21.5583694Z 
+2026-12-07T04:45:21.5584295Z > @420integrated/puffbuddies-mobile@0.1.0 test
+2026-12-07T04:45:21.5584681Z > node --test test/*.test.js
+2026-12-07T04:45:21.5584824Z 
+2026-12-07T04:45:21.5931161Z TAP version 13
+2026-12-07T04:45:21.6315892Z # Subtest: authority generation invalidates mobile derived caches
+2026-12-07T04:45:21.6322854Z ok 1 - authority generation invalidates mobile derived caches
+2026-12-07T04:45:21.6323405Z   ---
+2026-12-07T04:45:21.6323850Z   duration_ms: 1.312037
+2026-12-07T04:45:21.6324216Z   type: 'test'
+2026-12-07T04:45:21.6324491Z   ...
+2026-12-07T04:45:21.6326320Z # Subtest: resume clears derived state before server revalidation
+2026-12-07T04:45:21.6327977Z ok 2 - resume clears derived state before server revalidation
+2026-12-07T04:45:21.6328838Z   ---
+2026-12-07T04:45:21.6329132Z   duration_ms: 0.171433
+2026-12-07T04:45:21.6329438Z   type: 'test'
+2026-12-07T04:45:21.6329689Z   ...
+2026-12-07T04:45:21.6330312Z # Subtest: secure session adapter never exposes alternate persistence
+2026-12-07T04:45:21.6332804Z ok 3 - secure session adapter never exposes alternate persistence
+2026-12-07T04:45:21.6333392Z   ---
+2026-12-07T04:45:21.6333928Z   duration_ms: 0.237871
+2026-12-07T04:45:21.6334473Z   type: 'test'
+2026-12-07T04:45:21.6335012Z   ...
+2026-12-07T04:45:21.6335525Z # Subtest: mobile API requires injected HTTPS and fails closed
+2026-12-07T04:45:21.6336349Z ok 4 - mobile API requires injected HTTPS and fails closed
+2026-12-07T04:45:21.6336770Z   ---
+2026-12-07T04:45:21.6337032Z   duration_ms: 0.642789
+2026-12-07T04:45:21.6337328Z   type: 'test'
+2026-12-07T04:45:21.6337733Z   ...
+2026-12-07T04:45:21.6338232Z # Subtest: mobile screens cover complete web-equivalent MVP surfaces
+2026-12-07T04:45:21.6338950Z ok 5 - mobile screens cover complete web-equivalent MVP surfaces
+2026-12-07T04:45:21.6339398Z   ---
+2026-12-07T04:45:21.6339647Z   duration_ms: 0.271771
+2026-12-07T04:45:21.6339935Z   type: 'test'
+2026-12-07T04:45:21.6340185Z   ...
+2026-12-07T04:45:21.6340588Z # Subtest: client authority manufacturing is rejected
+2026-12-07T04:45:21.6341141Z ok 6 - client authority manufacturing is rejected
+2026-12-07T04:45:21.6341533Z   ---
+2026-12-07T04:45:21.6341792Z   duration_ms: 0.199004
+2026-12-07T04:45:21.6342088Z   type: 'test'
+2026-12-07T04:45:21.6342348Z   ...
+2026-12-07T04:45:21.6342795Z # Subtest: device media and push inputs are bounded and opaque
+2026-12-07T04:45:21.6343436Z ok 7 - device media and push inputs are bounded and opaque
+2026-12-07T04:45:21.6343851Z   ---
+2026-12-07T04:45:21.6344104Z   duration_ms: 0.388484
+2026-12-07T04:45:21.6344394Z   type: 'test'
+2026-12-07T04:45:21.6344641Z   ...
+2026-12-07T04:45:21.6345116Z # Subtest: app links accept only verified HTTPS supported routes
+2026-12-07T04:45:21.6350464Z ok 8 - app links accept only verified HTTPS supported routes
+2026-12-07T04:45:21.6366911Z   ---
+2026-12-07T04:45:21.6367233Z   duration_ms: 0.204972
+2026-12-07T04:45:21.6367564Z   type: 'test'
+2026-12-07T04:45:21.6367883Z   ...
+2026-12-07T04:45:21.6368446Z # Subtest: shell cannot operate network without deployed API config
+2026-12-07T04:45:21.6369181Z ok 9 - shell cannot operate network without deployed API config
+2026-12-07T04:45:21.6369680Z   ---
+2026-12-07T04:45:21.6369947Z   duration_ms: 0.465658
+2026-12-07T04:45:21.6370261Z   type: 'test'
+2026-12-07T04:45:21.6370511Z   ...
+2026-12-07T04:45:21.6370920Z # Subtest: protected denial clears mobile derived state
+2026-12-07T04:45:21.6371447Z ok 10 - protected denial clears mobile derived state
+2026-12-07T04:45:21.6371814Z   ---
+2026-12-07T04:45:21.6371976Z   duration_ms: 0.445017
+2026-12-07T04:45:21.6372159Z   type: 'test'
+2026-12-07T04:45:21.6372330Z   ...
+2026-12-07T04:45:21.6372747Z # Subtest: native projects use device-bound secure storage and no precise-location permission
+2026-12-07T04:45:21.6373789Z ok 11 - native projects use device-bound secure storage and no precise-location permission
+2026-12-07T04:45:21.6374134Z   ---
+2026-12-07T04:45:21.6374299Z   duration_ms: 0.730839
+2026-12-07T04:45:21.6374483Z   type: 'test'
+2026-12-07T04:45:21.6374645Z   ...
+2026-12-07T04:45:21.6374967Z # Subtest: iOS and Android source expose baseline safety without premium condition
+2026-12-07T04:45:21.6375434Z ok 12 - iOS and Android source expose baseline safety without premium condition
+2026-12-07T04:45:21.6375920Z   ---
+2026-12-07T04:45:21.6376160Z   duration_ms: 0.282788
+2026-12-07T04:45:21.6376448Z   type: 'test'
+2026-12-07T04:45:21.6376708Z   ...
+2026-12-07T04:45:21.6417355Z 1..12
+2026-12-07T04:45:21.6417597Z # tests 12
+2026-12-07T04:45:21.6417923Z # suites 0
+2026-12-07T04:45:21.6418187Z # pass 12
+2026-12-07T04:45:21.6418485Z # fail 0
+2026-12-07T04:45:21.6418783Z # cancelled 0
+2026-12-07T04:45:21.6419104Z # skipped 0
+2026-12-07T04:45:21.6419393Z # todo 0
+2026-12-07T04:45:21.6419720Z # duration_ms 57.386188
+2026-12-07T04:45:21.7260479Z 
+2026-12-07T04:45:21.7260872Z > @420integrated/puffbuddies-mobile@0.1.0 build
+2026-12-07T04:45:21.7261311Z > node scripts/build.mjs
+2026-12-07T04:45:21.7261724Z 
+2026-12-07T04:45:21.7545899Z PB-12 repository mobile bundle build: PASS
+2026-12-07T04:45:21.7787776Z ##[group]Run python3 scripts/verify-puffbuddies-pb0.py
+2026-12-07T04:45:21.7788124Z [36;1mpython3 scripts/verify-puffbuddies-pb0.py[0m
+2026-12-07T04:45:21.7818739Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:21.7818948Z ##[endgroup]
+2026-12-07T04:45:21.8197205Z {
+2026-12-07T04:45:21.8197493Z   "pass": true,
+2026-12-07T04:45:21.8197781Z   "step": "PB-0.20",
+2026-12-07T04:45:21.8198087Z   "qualificationLevel": 3,
+2026-12-07T04:45:21.8198390Z   "pb01": {
+2026-12-07T04:45:21.8198707Z     "canonicalName": "PuffBuddies",
+2026-12-07T04:45:21.8199099Z     "identityInvariants": [
+2026-12-07T04:45:21.8199418Z       "PB-ID-001",
+2026-12-07T04:45:21.8199683Z       "PB-ID-002",
+2026-12-07T04:45:21.8199962Z       "PB-ID-003",
+2026-12-07T04:45:21.8200212Z       "PB-ID-004",
+2026-12-07T04:45:21.8200469Z       "PB-ID-005",
+2026-12-07T04:45:21.8200721Z       "PB-ID-006",
+2026-12-07T04:45:21.8200968Z       "PB-ID-007",
+2026-12-07T04:45:21.8201233Z       "PB-ID-008"
+2026-12-07T04:45:21.8201536Z     ],
+2026-12-07T04:45:21.8201774Z     "complete": true
+2026-12-07T04:45:21.8202026Z   },
+2026-12-07T04:45:21.8202243Z   "pb02": {
+2026-12-07T04:45:21.8202496Z     "mvpCapabilities": [
+2026-12-07T04:45:21.8202793Z       "PB-MVP-001",
+2026-12-07T04:45:21.8203048Z       "PB-MVP-002",
+2026-12-07T04:45:21.8203298Z       "PB-MVP-003",
+2026-12-07T04:45:21.8203554Z       "PB-MVP-004",
+2026-12-07T04:45:21.8203779Z       "PB-MVP-005",
+2026-12-07T04:45:21.8203949Z       "PB-MVP-006",
+2026-12-07T04:45:21.8204121Z       "PB-MVP-007",
+2026-12-07T04:45:21.8204282Z       "PB-MVP-008",
+2026-12-07T04:45:21.8204441Z       "PB-MVP-009",
+2026-12-07T04:45:21.8204601Z       "PB-MVP-010",
+2026-12-07T04:45:21.8204760Z       "PB-MVP-011",
+2026-12-07T04:45:21.8204922Z       "PB-MVP-012",
+2026-12-07T04:45:21.8205091Z       "PB-MVP-013",
+2026-12-07T04:45:21.8205252Z       "PB-MVP-014",
+2026-12-07T04:45:21.8205415Z       "PB-MVP-015"
+2026-12-07T04:45:21.8205586Z     ],
+2026-12-07T04:45:21.8205997Z     "scopeInvariants": [
+2026-12-07T04:45:21.8206266Z       "PB-SCOPE-001",
+2026-12-07T04:45:21.8206449Z       "PB-SCOPE-002",
+2026-12-07T04:45:21.8206624Z       "PB-SCOPE-003",
+2026-12-07T04:45:21.8206792Z       "PB-SCOPE-004",
+2026-12-07T04:45:21.8206962Z       "PB-SCOPE-005",
+2026-12-07T04:45:21.8207129Z       "PB-SCOPE-006",
+2026-12-07T04:45:21.8207295Z       "PB-SCOPE-007",
+2026-12-07T04:45:21.8207465Z       "PB-SCOPE-008"
+2026-12-07T04:45:21.8207634Z     ],
+2026-12-07T04:45:21.8207785Z     "webFirst": true,
+2026-12-07T04:45:21.8208087Z     "nativeMobileDeferred": true,
+2026-12-07T04:45:21.8208332Z     "claimsImplementation": false,
+2026-12-07T04:45:21.8208559Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8208768Z     "inventsServiceId": false
+2026-12-07T04:45:21.8208967Z   },
+2026-12-07T04:45:21.8209118Z   "pb03": {
+2026-12-07T04:45:21.8209289Z     "boundaryInvariants": [
+2026-12-07T04:45:21.8209497Z       "PB-BOUNDARY-001",
+2026-12-07T04:45:21.8209681Z       "PB-BOUNDARY-002",
+2026-12-07T04:45:21.8209862Z       "PB-BOUNDARY-003",
+2026-12-07T04:45:21.8210049Z       "PB-BOUNDARY-004",
+2026-12-07T04:45:21.8210231Z       "PB-BOUNDARY-005",
+2026-12-07T04:45:21.8210413Z       "PB-BOUNDARY-006",
+2026-12-07T04:45:21.8210592Z       "PB-BOUNDARY-007",
+2026-12-07T04:45:21.8210767Z       "PB-BOUNDARY-008",
+2026-12-07T04:45:21.8210949Z       "PB-BOUNDARY-009",
+2026-12-07T04:45:21.8211139Z       "PB-BOUNDARY-010",
+2026-12-07T04:45:21.8211335Z       "PB-BOUNDARY-011",
+2026-12-07T04:45:21.8211521Z       "PB-BOUNDARY-012",
+2026-12-07T04:45:21.8211701Z       "PB-BOUNDARY-013",
+2026-12-07T04:45:21.8211881Z       "PB-BOUNDARY-014",
+2026-12-07T04:45:21.8212060Z       "PB-BOUNDARY-015",
+2026-12-07T04:45:21.8212239Z       "PB-BOUNDARY-016",
+2026-12-07T04:45:21.8212423Z       "PB-BOUNDARY-017",
+2026-12-07T04:45:21.8212607Z       "PB-BOUNDARY-018"
+2026-12-07T04:45:21.8212784Z     ],
+2026-12-07T04:45:21.8212989Z     "publicChainZonesDefined": true,
+2026-12-07T04:45:21.8213252Z     "privateDatingStateOffChain": true,
+2026-12-07T04:45:21.8213957Z     "encryptedMessagingOffChain": true,
+2026-12-07T04:45:21.8214237Z     "minimumDisclosureAttestations": true,
+2026-12-07T04:45:21.8214500Z     "walletProfileUnlinkability": true,
+2026-12-07T04:45:21.8214752Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8214999Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8215225Z     "claimsImplementation": false
+2026-12-07T04:45:21.8215426Z   },
+2026-12-07T04:45:21.8215583Z   "pb04": {
+2026-12-07T04:45:21.8215944Z     "privacyInvariants": [
+2026-12-07T04:45:21.8216152Z       "PB-PRIV-001",
+2026-12-07T04:45:21.8216342Z       "PB-PRIV-002",
+2026-12-07T04:45:21.8216513Z       "PB-PRIV-003",
+2026-12-07T04:45:21.8216683Z       "PB-PRIV-004",
+2026-12-07T04:45:21.8216852Z       "PB-PRIV-005",
+2026-12-07T04:45:21.8217021Z       "PB-PRIV-006",
+2026-12-07T04:45:21.8217193Z       "PB-PRIV-007",
+2026-12-07T04:45:21.8217362Z       "PB-PRIV-008",
+2026-12-07T04:45:21.8217536Z       "PB-PRIV-009",
+2026-12-07T04:45:21.8217716Z       "PB-PRIV-010",
+2026-12-07T04:45:21.8217894Z       "PB-PRIV-011",
+2026-12-07T04:45:21.8218071Z       "PB-PRIV-012",
+2026-12-07T04:45:21.8218241Z       "PB-PRIV-013",
+2026-12-07T04:45:21.8218412Z       "PB-PRIV-014",
+2026-12-07T04:45:21.8218585Z       "PB-PRIV-015",
+2026-12-07T04:45:21.8218756Z       "PB-PRIV-016",
+2026-12-07T04:45:21.8218926Z       "PB-PRIV-017",
+2026-12-07T04:45:21.8219098Z       "PB-PRIV-018",
+2026-12-07T04:45:21.8219269Z       "PB-PRIV-019",
+2026-12-07T04:45:21.8219446Z       "PB-PRIV-020"
+2026-12-07T04:45:21.8219621Z     ],
+2026-12-07T04:45:21.8219806Z     "minimumDisclosure": true,
+2026-12-07T04:45:21.8220042Z     "relationshipConfidentiality": true,
+2026-12-07T04:45:21.8220310Z     "walletProfileUnlinkability": true,
+2026-12-07T04:45:21.8220556Z     "deletionIndependence": true,
+2026-12-07T04:45:21.8220782Z     "metadataProtected": true,
+2026-12-07T04:45:21.8220994Z     "leastPrivilege": true,
+2026-12-07T04:45:21.8221215Z     "inferenceThreatsCovered": true,
+2026-12-07T04:45:21.8221458Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8221682Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8221896Z     "claimsImplementation": false
+2026-12-07T04:45:21.8222089Z   },
+2026-12-07T04:45:21.8222248Z   "pb05": {
+2026-12-07T04:45:21.8222425Z     "consentInvariants": [
+2026-12-07T04:45:21.8222621Z       "PB-CONSENT-001",
+2026-12-07T04:45:21.8222808Z       "PB-CONSENT-002",
+2026-12-07T04:45:21.8222982Z       "PB-CONSENT-003",
+2026-12-07T04:45:21.8223160Z       "PB-CONSENT-004",
+2026-12-07T04:45:21.8223342Z       "PB-CONSENT-005",
+2026-12-07T04:45:21.8223524Z       "PB-CONSENT-006",
+2026-12-07T04:45:21.8223702Z       "PB-CONSENT-007",
+2026-12-07T04:45:21.8223880Z       "PB-CONSENT-008",
+2026-12-07T04:45:21.8224057Z       "PB-CONSENT-009",
+2026-12-07T04:45:21.8224232Z       "PB-CONSENT-010",
+2026-12-07T04:45:21.8224409Z       "PB-CONSENT-011",
+2026-12-07T04:45:21.8224595Z       "PB-CONSENT-012",
+2026-12-07T04:45:21.8224775Z       "PB-CONSENT-013",
+2026-12-07T04:45:21.8224956Z       "PB-CONSENT-014",
+2026-12-07T04:45:21.8225133Z       "PB-CONSENT-015",
+2026-12-07T04:45:21.8225310Z       "PB-CONSENT-016",
+2026-12-07T04:45:21.8225486Z       "PB-CONSENT-017",
+2026-12-07T04:45:21.8225672Z       "PB-CONSENT-018",
+2026-12-07T04:45:21.8226115Z       "PB-CONSENT-019",
+2026-12-07T04:45:21.8226298Z       "PB-CONSENT-020"
+2026-12-07T04:45:21.8226475Z     ],
+2026-12-07T04:45:21.8226661Z     "mutualMatchRequired": true,
+2026-12-07T04:45:21.8226884Z     "unmatchUnilateral": true,
+2026-12-07T04:45:21.8227091Z     "blockSupremacy": true,
+2026-12-07T04:45:21.8227283Z     "revocable": true,
+2026-12-07T04:45:21.8227479Z     "noPurchasedAccess": true,
+2026-12-07T04:45:21.8227712Z     "noAdministrativeFabrication": true,
+2026-12-07T04:45:21.8227971Z     "staleAuthorizationFailsClosed": true,
+2026-12-07T04:45:21.8228219Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8228453Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8228667Z     "claimsImplementation": false
+2026-12-07T04:45:21.8228982Z   },
+2026-12-07T04:45:21.8229141Z   "pb06": {
+2026-12-07T04:45:21.8229453Z     "eligibilityInvariants": [
+2026-12-07T04:45:21.8229657Z       "PB-ELIG-001",
+2026-12-07T04:45:21.8229832Z       "PB-ELIG-002",
+2026-12-07T04:45:21.8230010Z       "PB-ELIG-003",
+2026-12-07T04:45:21.8230180Z       "PB-ELIG-004",
+2026-12-07T04:45:21.8230349Z       "PB-ELIG-005",
+2026-12-07T04:45:21.8230517Z       "PB-ELIG-006",
+2026-12-07T04:45:21.8230687Z       "PB-ELIG-007",
+2026-12-07T04:45:21.8230861Z       "PB-ELIG-008",
+2026-12-07T04:45:21.8231031Z       "PB-ELIG-009",
+2026-12-07T04:45:21.8231202Z       "PB-ELIG-010",
+2026-12-07T04:45:21.8231371Z       "PB-ELIG-011",
+2026-12-07T04:45:21.8231542Z       "PB-ELIG-012",
+2026-12-07T04:45:21.8231708Z       "PB-ELIG-013",
+2026-12-07T04:45:21.8231875Z       "PB-ELIG-014",
+2026-12-07T04:45:21.8232055Z       "PB-ELIG-015",
+2026-12-07T04:45:21.8232218Z       "PB-ELIG-016",
+2026-12-07T04:45:21.8232388Z       "PB-ELIG-017",
+2026-12-07T04:45:21.8232557Z       "PB-ELIG-018",
+2026-12-07T04:45:21.8232725Z       "PB-ELIG-019",
+2026-12-07T04:45:21.8232941Z       "PB-ELIG-020"
+2026-12-07T04:45:21.8233188Z     ],
+2026-12-07T04:45:21.8233414Z     "adultFloor": 18,
+2026-12-07T04:45:21.8233714Z     "unknownFailsClosed": true,
+2026-12-07T04:45:21.8234061Z     "minimumDisclosure": true,
+2026-12-07T04:45:21.8234424Z     "revocationAndReverification": true,
+2026-12-07T04:45:21.8234837Z     "jurisdictionCanOnlyTighten": true,
+2026-12-07T04:45:21.8235186Z     "noEconomicBypass": true,
+2026-12-07T04:45:21.8235542Z     "noAdminFabrication": true,
+2026-12-07T04:45:21.8236207Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8236579Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8236931Z     "claimsImplementation": false
+2026-12-07T04:45:21.8237150Z   },
+2026-12-07T04:45:21.8237314Z   "pb07": {
+2026-12-07T04:45:21.8237491Z     "threatInvariants": [
+2026-12-07T04:45:21.8237686Z       "PB-THREAT-001",
+2026-12-07T04:45:21.8237870Z       "PB-THREAT-002",
+2026-12-07T04:45:21.8238046Z       "PB-THREAT-003",
+2026-12-07T04:45:21.8238226Z       "PB-THREAT-004",
+2026-12-07T04:45:21.8238414Z       "PB-THREAT-005",
+2026-12-07T04:45:21.8238590Z       "PB-THREAT-006",
+2026-12-07T04:45:21.8238768Z       "PB-THREAT-007",
+2026-12-07T04:45:21.8238942Z       "PB-THREAT-008",
+2026-12-07T04:45:21.8239114Z       "PB-THREAT-009",
+2026-12-07T04:45:21.8239289Z       "PB-THREAT-010",
+2026-12-07T04:45:21.8239460Z       "PB-THREAT-011",
+2026-12-07T04:45:21.8239643Z       "PB-THREAT-012",
+2026-12-07T04:45:21.8239817Z       "PB-THREAT-013",
+2026-12-07T04:45:21.8239989Z       "PB-THREAT-014",
+2026-12-07T04:45:21.8240159Z       "PB-THREAT-015",
+2026-12-07T04:45:21.8240331Z       "PB-THREAT-016",
+2026-12-07T04:45:21.8240509Z       "PB-THREAT-017",
+2026-12-07T04:45:21.8240690Z       "PB-THREAT-018",
+2026-12-07T04:45:21.8240864Z       "PB-THREAT-019",
+2026-12-07T04:45:21.8241040Z       "PB-THREAT-020",
+2026-12-07T04:45:21.8241216Z       "PB-THREAT-021",
+2026-12-07T04:45:21.8241392Z       "PB-THREAT-022",
+2026-12-07T04:45:21.8241565Z       "PB-THREAT-023",
+2026-12-07T04:45:21.8241747Z       "PB-THREAT-024",
+2026-12-07T04:45:21.8241923Z       "PB-THREAT-025",
+2026-12-07T04:45:21.8242099Z       "PB-THREAT-026",
+2026-12-07T04:45:21.8242276Z       "PB-THREAT-027",
+2026-12-07T04:45:21.8242446Z       "PB-THREAT-028",
+2026-12-07T04:45:21.8242618Z       "PB-THREAT-029",
+2026-12-07T04:45:21.8242796Z       "PB-THREAT-030",
+2026-12-07T04:45:21.8242969Z       "PB-THREAT-031",
+2026-12-07T04:45:21.8243142Z       "PB-THREAT-032",
+2026-12-07T04:45:21.8243317Z       "PB-THREAT-033",
+2026-12-07T04:45:21.8243486Z       "PB-THREAT-034",
+2026-12-07T04:45:21.8243659Z       "PB-THREAT-035",
+2026-12-07T04:45:21.8243832Z       "PB-THREAT-036",
+2026-12-07T04:45:21.8244014Z       "PB-THREAT-037",
+2026-12-07T04:45:21.8244190Z       "PB-THREAT-038",
+2026-12-07T04:45:21.8244361Z       "PB-THREAT-039",
+2026-12-07T04:45:21.8244537Z       "PB-THREAT-040"
+2026-12-07T04:45:21.8244706Z     ],
+2026-12-07T04:45:21.8244876Z     "actorsDefined": true,
+2026-12-07T04:45:21.8245108Z     "trustBoundariesDefined": true,
+2026-12-07T04:45:21.8245579Z     "abuseCasesDefined": true,
+2026-12-07T04:45:21.8245981Z     "authorityOwnersRequired": true,
+2026-12-07T04:45:21.8246204Z     "failClosed": true,
+2026-12-07T04:45:21.8246438Z     "capabilityLimitedDependencies": true,
+2026-12-07T04:45:21.8246702Z     "residualRiskRuleDefined": true,
+2026-12-07T04:45:21.8246946Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8247174Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8247393Z     "claimsImplementation": false
+2026-12-07T04:45:21.8247586Z   },
+2026-12-07T04:45:21.8247736Z   "pb08": {
+2026-12-07T04:45:21.8254062Z     "dependencyInvariants": [
+2026-12-07T04:45:21.8254306Z       "PB-DEP-001",
+2026-12-07T04:45:21.8254486Z       "PB-DEP-002",
+2026-12-07T04:45:21.8254652Z       "PB-DEP-003",
+2026-12-07T04:45:21.8254817Z       "PB-DEP-004",
+2026-12-07T04:45:21.8254979Z       "PB-DEP-005",
+2026-12-07T04:45:21.8255143Z       "PB-DEP-006",
+2026-12-07T04:45:21.8255309Z       "PB-DEP-007",
+2026-12-07T04:45:21.8255487Z       "PB-DEP-008",
+2026-12-07T04:45:21.8255648Z       "PB-DEP-009",
+2026-12-07T04:45:21.8256012Z       "PB-DEP-010",
+2026-12-07T04:45:21.8256192Z       "PB-DEP-011",
+2026-12-07T04:45:21.8256359Z       "PB-DEP-012",
+2026-12-07T04:45:21.8256517Z       "PB-DEP-013",
+2026-12-07T04:45:21.8256686Z       "PB-DEP-014",
+2026-12-07T04:45:21.8256849Z       "PB-DEP-015",
+2026-12-07T04:45:21.8257013Z       "PB-DEP-016",
+2026-12-07T04:45:21.8257172Z       "PB-DEP-017",
+2026-12-07T04:45:21.8257332Z       "PB-DEP-018",
+2026-12-07T04:45:21.8257494Z       "PB-DEP-019",
+2026-12-07T04:45:21.8257663Z       "PB-DEP-020",
+2026-12-07T04:45:21.8257827Z       "PB-DEP-021",
+2026-12-07T04:45:21.8257989Z       "PB-DEP-022",
+2026-12-07T04:45:21.8258149Z       "PB-DEP-023",
+2026-12-07T04:45:21.8258312Z       "PB-DEP-024"
+2026-12-07T04:45:21.8258478Z     ],
+2026-12-07T04:45:21.8258651Z     "walletBounded": true,
+2026-12-07T04:45:21.8258864Z     "identityBounded": true,
+2026-12-07T04:45:21.8259061Z     "namesBounded": true,
+2026-12-07T04:45:21.8259297Z     "messengerConsentExternal": true,
+2026-12-07T04:45:21.8259557Z     "notificationsNonCanonical": true,
+2026-12-07T04:45:21.8259810Z     "payCannotPurchaseConsent": true,
+2026-12-07T04:45:21.8260047Z     "registryDiscoveryOnly": true,
+2026-12-07T04:45:21.8260287Z     "appStoreNonCanonical": true,
+2026-12-07T04:45:21.8260515Z     "analyticsNonCanonical": true,
+2026-12-07T04:45:21.8260750Z     "derivedServicesSubordinate": true,
+2026-12-07T04:45:21.8260992Z     "noAuthorityInheritance": true,
+2026-12-07T04:45:21.8261222Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8261441Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8261668Z     "claimsImplementation": false
+2026-12-07T04:45:21.8261862Z   },
+2026-12-07T04:45:21.8262014Z   "pb09": {
+2026-12-07T04:45:21.8262179Z     "stateInvariants": [
+2026-12-07T04:45:21.8262371Z       "PB-STATE-001",
+2026-12-07T04:45:21.8262553Z       "PB-STATE-002",
+2026-12-07T04:45:21.8262730Z       "PB-STATE-003",
+2026-12-07T04:45:21.8262899Z       "PB-STATE-004",
+2026-12-07T04:45:21.8263072Z       "PB-STATE-005",
+2026-12-07T04:45:21.8263242Z       "PB-STATE-006",
+2026-12-07T04:45:21.8263409Z       "PB-STATE-007",
+2026-12-07T04:45:21.8263576Z       "PB-STATE-008",
+2026-12-07T04:45:21.8263749Z       "PB-STATE-009",
+2026-12-07T04:45:21.8263915Z       "PB-STATE-010",
+2026-12-07T04:45:21.8264081Z       "PB-STATE-011",
+2026-12-07T04:45:21.8264252Z       "PB-STATE-012",
+2026-12-07T04:45:21.8264423Z       "PB-STATE-013",
+2026-12-07T04:45:21.8264592Z       "PB-STATE-014",
+2026-12-07T04:45:21.8264763Z       "PB-STATE-015",
+2026-12-07T04:45:21.8264934Z       "PB-STATE-016",
+2026-12-07T04:45:21.8265101Z       "PB-STATE-017",
+2026-12-07T04:45:21.8265268Z       "PB-STATE-018",
+2026-12-07T04:45:21.8265433Z       "PB-STATE-019",
+2026-12-07T04:45:21.8265604Z       "PB-STATE-020",
+2026-12-07T04:45:21.8265936Z       "PB-STATE-021",
+2026-12-07T04:45:21.8266118Z       "PB-STATE-022",
+2026-12-07T04:45:21.8266290Z       "PB-STATE-023",
+2026-12-07T04:45:21.8266463Z       "PB-STATE-024",
+2026-12-07T04:45:21.8266794Z       "PB-STATE-025",
+2026-12-07T04:45:21.8267060Z       "PB-STATE-026",
+2026-12-07T04:45:21.8267234Z       "PB-STATE-027",
+2026-12-07T04:45:21.8267413Z       "PB-STATE-028",
+2026-12-07T04:45:21.8267585Z       "PB-STATE-029",
+2026-12-07T04:45:21.8267762Z       "PB-STATE-030",
+2026-12-07T04:45:21.8267935Z       "PB-STATE-031",
+2026-12-07T04:45:21.8268104Z       "PB-STATE-032",
+2026-12-07T04:45:21.8268271Z       "PB-STATE-033",
+2026-12-07T04:45:21.8268445Z       "PB-STATE-034",
+2026-12-07T04:45:21.8268617Z       "PB-STATE-035",
+2026-12-07T04:45:21.8268789Z       "PB-STATE-036",
+2026-12-07T04:45:21.8268965Z       "PB-STATE-037",
+2026-12-07T04:45:21.8269137Z       "PB-STATE-038",
+2026-12-07T04:45:21.8269308Z       "PB-STATE-039",
+2026-12-07T04:45:21.8269481Z       "PB-STATE-040"
+2026-12-07T04:45:21.8269661Z     ],
+2026-12-07T04:45:21.8269860Z     "singleCanonicalOwnerPerClass": true,
+2026-12-07T04:45:21.8270118Z     "derivedCopiesNonCanonical": true,
+2026-12-07T04:45:21.8270408Z     "eligibilityEvidenceSeparatedFromDecision": true,
+2026-12-07T04:45:21.8270719Z     "paymentSeparatedFromEntitlement": true,
+2026-12-07T04:45:21.8271032Z     "messengerSeparatedFromRelationshipAuthority": true,
+2026-12-07T04:45:21.8271332Z     "conflictsResolveToCanonical": true,
+2026-12-07T04:45:21.8271585Z     "staleCopiesFailClosed": true,
+2026-12-07T04:45:21.8271822Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8272051Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8272273Z     "claimsImplementation": false
+2026-12-07T04:45:21.8272477Z   },
+2026-12-07T04:45:21.8272633Z   "pb10": {
+2026-12-07T04:45:21.8272802Z     "safetyInvariants": [
+2026-12-07T04:45:21.8272998Z       "PB-SAFETY-001",
+2026-12-07T04:45:21.8273180Z       "PB-SAFETY-002",
+2026-12-07T04:45:21.8273360Z       "PB-SAFETY-003",
+2026-12-07T04:45:21.8273542Z       "PB-SAFETY-004",
+2026-12-07T04:45:21.8273717Z       "PB-SAFETY-005",
+2026-12-07T04:45:21.8273893Z       "PB-SAFETY-006",
+2026-12-07T04:45:21.8274068Z       "PB-SAFETY-007",
+2026-12-07T04:45:21.8274242Z       "PB-SAFETY-008",
+2026-12-07T04:45:21.8274421Z       "PB-SAFETY-009",
+2026-12-07T04:45:21.8274595Z       "PB-SAFETY-010",
+2026-12-07T04:45:21.8274780Z       "PB-SAFETY-011",
+2026-12-07T04:45:21.8274953Z       "PB-SAFETY-012",
+2026-12-07T04:45:21.8275128Z       "PB-SAFETY-013",
+2026-12-07T04:45:21.8275302Z       "PB-SAFETY-014",
+2026-12-07T04:45:21.8275478Z       "PB-SAFETY-015",
+2026-12-07T04:45:21.8275654Z       "PB-SAFETY-016",
+2026-12-07T04:45:21.8275978Z       "PB-SAFETY-017",
+2026-12-07T04:45:21.8276154Z       "PB-SAFETY-018",
+2026-12-07T04:45:21.8276329Z       "PB-SAFETY-019",
+2026-12-07T04:45:21.8276501Z       "PB-SAFETY-020",
+2026-12-07T04:45:21.8276673Z       "PB-SAFETY-021",
+2026-12-07T04:45:21.8276847Z       "PB-SAFETY-022",
+2026-12-07T04:45:21.8277027Z       "PB-SAFETY-023",
+2026-12-07T04:45:21.8277200Z       "PB-SAFETY-024",
+2026-12-07T04:45:21.8277375Z       "PB-SAFETY-025",
+2026-12-07T04:45:21.8277549Z       "PB-SAFETY-026",
+2026-12-07T04:45:21.8277726Z       "PB-SAFETY-027",
+2026-12-07T04:45:21.8277901Z       "PB-SAFETY-028",
+2026-12-07T04:45:21.8278085Z       "PB-SAFETY-029",
+2026-12-07T04:45:21.8278260Z       "PB-SAFETY-030",
+2026-12-07T04:45:21.8278435Z       "PB-SAFETY-031",
+2026-12-07T04:45:21.8278608Z       "PB-SAFETY-032",
+2026-12-07T04:45:21.8278776Z       "PB-SAFETY-033",
+2026-12-07T04:45:21.8278950Z       "PB-SAFETY-034",
+2026-12-07T04:45:21.8279123Z       "PB-SAFETY-035",
+2026-12-07T04:45:21.8279298Z       "PB-SAFETY-036",
+2026-12-07T04:45:21.8279472Z       "PB-SAFETY-037",
+2026-12-07T04:45:21.8279646Z       "PB-SAFETY-038",
+2026-12-07T04:45:21.8279822Z       "PB-SAFETY-039",
+2026-12-07T04:45:21.8279996Z       "PB-SAFETY-040"
+2026-12-07T04:45:21.8280166Z     ],
+2026-12-07T04:45:21.8280355Z     "reportClassesDefined": true,
+2026-12-07T04:45:21.8280588Z     "moderationStatesDefined": true,
+2026-12-07T04:45:21.8280819Z     "blockIndependent": true,
+2026-12-07T04:45:21.8281047Z     "reportBlockSeparated": true,
+2026-12-07T04:45:21.8281271Z     "reportCountNotGuilt": true,
+2026-12-07T04:45:21.8281783Z     "noPurchasedSafetyException": true,
+2026-12-07T04:45:21.8282039Z     "noManufacturedConsent": true,
+2026-12-07T04:45:21.8282399Z     "privateModerationState": true,
+2026-12-07T04:45:21.8282623Z     "leastPrivilege": true,
+2026-12-07T04:45:21.8282862Z     "staleAuthorizationFailsClosed": true,
+2026-12-07T04:45:21.8283125Z     "escalationBoundariesDefined": true,
+2026-12-07T04:45:21.8283377Z     "appealsDoNotRestoreConsent": true,
+2026-12-07T04:45:21.8283622Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8283847Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8284075Z     "claimsImplementation": false
+2026-12-07T04:45:21.8284270Z   },
+2026-12-07T04:45:21.8284414Z   "pb11": {
+2026-12-07T04:45:21.8284569Z     "dataInvariants": [
+2026-12-07T04:45:21.8284756Z       "PB-DATA-001",
+2026-12-07T04:45:21.8284928Z       "PB-DATA-002",
+2026-12-07T04:45:21.8285090Z       "PB-DATA-003",
+2026-12-07T04:45:21.8285253Z       "PB-DATA-004",
+2026-12-07T04:45:21.8285414Z       "PB-DATA-005",
+2026-12-07T04:45:21.8285574Z       "PB-DATA-006",
+2026-12-07T04:45:21.8285922Z       "PB-DATA-007",
+2026-12-07T04:45:21.8286098Z       "PB-DATA-008",
+2026-12-07T04:45:21.8286263Z       "PB-DATA-009",
+2026-12-07T04:45:21.8286424Z       "PB-DATA-010",
+2026-12-07T04:45:21.8286585Z       "PB-DATA-011",
+2026-12-07T04:45:21.8286746Z       "PB-DATA-012",
+2026-12-07T04:45:21.8286908Z       "PB-DATA-013",
+2026-12-07T04:45:21.8287074Z       "PB-DATA-014",
+2026-12-07T04:45:21.8287232Z       "PB-DATA-015",
+2026-12-07T04:45:21.8287391Z       "PB-DATA-016",
+2026-12-07T04:45:21.8287550Z       "PB-DATA-017",
+2026-12-07T04:45:21.8287709Z       "PB-DATA-018",
+2026-12-07T04:45:21.8287869Z       "PB-DATA-019",
+2026-12-07T04:45:21.8288046Z       "PB-DATA-020",
+2026-12-07T04:45:21.8288210Z       "PB-DATA-021",
+2026-12-07T04:45:21.8288372Z       "PB-DATA-022",
+2026-12-07T04:45:21.8288531Z       "PB-DATA-023",
+2026-12-07T04:45:21.8288688Z       "PB-DATA-024",
+2026-12-07T04:45:21.8288847Z       "PB-DATA-025",
+2026-12-07T04:45:21.8289012Z       "PB-DATA-026",
+2026-12-07T04:45:21.8289184Z       "PB-DATA-027",
+2026-12-07T04:45:21.8289345Z       "PB-DATA-028",
+2026-12-07T04:45:21.8289506Z       "PB-DATA-029",
+2026-12-07T04:45:21.8289667Z       "PB-DATA-030",
+2026-12-07T04:45:21.8289827Z       "PB-DATA-031",
+2026-12-07T04:45:21.8289988Z       "PB-DATA-032",
+2026-12-07T04:45:21.8290151Z       "PB-DATA-033",
+2026-12-07T04:45:21.8290308Z       "PB-DATA-034",
+2026-12-07T04:45:21.8290466Z       "PB-DATA-035",
+2026-12-07T04:45:21.8290629Z       "PB-DATA-036"
+2026-12-07T04:45:21.8290785Z     ],
+2026-12-07T04:45:21.8290986Z     "deactivationDistinctFromDeletion": true,
+2026-12-07T04:45:21.8291288Z     "deletionRevokesParticipationImmediately": true,
+2026-12-07T04:45:21.8291569Z     "retentionPurposeBounded": true,
+2026-12-07T04:45:21.8291781Z     "backupsBounded": true,
+2026-12-07T04:45:21.8291998Z     "restoreReappliesDeletion": true,
+2026-12-07T04:45:21.8292240Z     "derivedCopiesFollowLifecycle": true,
+2026-12-07T04:45:21.8292491Z     "moderationRetentionNarrow": true,
+2026-12-07T04:45:21.8292744Z     "dependenciesRemainIndependent": true,
+2026-12-07T04:45:21.8293006Z     "immutableChainLimitationExplicit": true,
+2026-12-07T04:45:21.8293258Z     "honestDeletionCompletion": true,
+2026-12-07T04:45:21.8293484Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8293699Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8293911Z     "claimsImplementation": false
+2026-12-07T04:45:21.8294109Z   },
+2026-12-07T04:45:21.8294252Z   "pb12": {
+2026-12-07T04:45:21.8294415Z     "lifecycleInvariants": [
+2026-12-07T04:45:21.8294603Z       "PB-LIFE-001",
+2026-12-07T04:45:21.8294762Z       "PB-LIFE-002",
+2026-12-07T04:45:21.8294926Z       "PB-LIFE-003",
+2026-12-07T04:45:21.8295091Z       "PB-LIFE-004",
+2026-12-07T04:45:21.8295252Z       "PB-LIFE-005",
+2026-12-07T04:45:21.8295412Z       "PB-LIFE-006",
+2026-12-07T04:45:21.8295578Z       "PB-LIFE-007",
+2026-12-07T04:45:21.8295893Z       "PB-LIFE-008",
+2026-12-07T04:45:21.8296059Z       "PB-LIFE-009",
+2026-12-07T04:45:21.8296350Z       "PB-LIFE-010",
+2026-12-07T04:45:21.8296624Z       "PB-LIFE-011",
+2026-12-07T04:45:21.8296790Z       "PB-LIFE-012",
+2026-12-07T04:45:21.8296950Z       "PB-LIFE-013",
+2026-12-07T04:45:21.8297110Z       "PB-LIFE-014",
+2026-12-07T04:45:21.8297271Z       "PB-LIFE-015",
+2026-12-07T04:45:21.8297430Z       "PB-LIFE-016",
+2026-12-07T04:45:21.8297594Z       "PB-LIFE-017",
+2026-12-07T04:45:21.8297756Z       "PB-LIFE-018",
+2026-12-07T04:45:21.8297912Z       "PB-LIFE-019",
+2026-12-07T04:45:21.8298074Z       "PB-LIFE-020",
+2026-12-07T04:45:21.8298228Z       "PB-LIFE-021",
+2026-12-07T04:45:21.8298385Z       "PB-LIFE-022",
+2026-12-07T04:45:21.8298547Z       "PB-LIFE-023",
+2026-12-07T04:45:21.8298709Z       "PB-LIFE-024",
+2026-12-07T04:45:21.8298871Z       "PB-LIFE-025",
+2026-12-07T04:45:21.8299032Z       "PB-LIFE-026",
+2026-12-07T04:45:21.8299195Z       "PB-LIFE-027",
+2026-12-07T04:45:21.8299356Z       "PB-LIFE-028",
+2026-12-07T04:45:21.8299525Z       "PB-LIFE-029",
+2026-12-07T04:45:21.8299699Z       "PB-LIFE-030",
+2026-12-07T04:45:21.8299863Z       "PB-LIFE-031",
+2026-12-07T04:45:21.8300026Z       "PB-LIFE-032",
+2026-12-07T04:45:21.8300184Z       "PB-LIFE-033",
+2026-12-07T04:45:21.8300343Z       "PB-LIFE-034",
+2026-12-07T04:45:21.8300507Z       "PB-LIFE-035",
+2026-12-07T04:45:21.8300673Z       "PB-LIFE-036",
+2026-12-07T04:45:21.8300836Z       "PB-LIFE-037",
+2026-12-07T04:45:21.8300997Z       "PB-LIFE-038",
+2026-12-07T04:45:21.8301156Z       "PB-LIFE-039",
+2026-12-07T04:45:21.8301316Z       "PB-LIFE-040"
+2026-12-07T04:45:21.8301474Z     ],
+2026-12-07T04:45:21.8301636Z     "statesDefined": true,
+2026-12-07T04:45:21.8301846Z     "transitionsDefined": true,
+2026-12-07T04:45:21.8302077Z     "eligibilityGatesActivation": true,
+2026-12-07T04:45:21.8302333Z     "deactivationRevokesParticipation": true,
+2026-12-07T04:45:21.8302594Z     "safetyOverridesParticipation": true,
+2026-12-07T04:45:21.8302845Z     "appealDoesNotRestoreAccess": true,
+2026-12-07T04:45:21.8303109Z     "postDeletionRequiresNewRegistration": true,
+2026-12-07T04:45:21.8303405Z     "dependenciesDoNotOwnLifecycle": true,
+2026-12-07T04:45:21.8303660Z     "staleAuthorizationInvalidated": true,
+2026-12-07T04:45:21.8303905Z     "unknownLifecycleFailsClosed": true,
+2026-12-07T04:45:21.8304142Z     "privateAndAuditable": true,
+2026-12-07T04:45:21.8304370Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8304589Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8304800Z     "claimsImplementation": false
+2026-12-07T04:45:21.8304986Z   },
+2026-12-07T04:45:21.8305129Z   "pb13": {
+2026-12-07T04:45:21.8305285Z     "matchingInvariants": [
+2026-12-07T04:45:21.8305471Z       "PB-MATCH-001",
+2026-12-07T04:45:21.8305647Z       "PB-MATCH-002",
+2026-12-07T04:45:21.8306002Z       "PB-MATCH-003",
+2026-12-07T04:45:21.8306172Z       "PB-MATCH-004",
+2026-12-07T04:45:21.8306336Z       "PB-MATCH-005",
+2026-12-07T04:45:21.8306499Z       "PB-MATCH-006",
+2026-12-07T04:45:21.8306665Z       "PB-MATCH-007",
+2026-12-07T04:45:21.8306834Z       "PB-MATCH-008",
+2026-12-07T04:45:21.8307000Z       "PB-MATCH-009",
+2026-12-07T04:45:21.8307168Z       "PB-MATCH-010",
+2026-12-07T04:45:21.8307337Z       "PB-MATCH-011",
+2026-12-07T04:45:21.8307501Z       "PB-MATCH-012",
+2026-12-07T04:45:21.8307661Z       "PB-MATCH-013",
+2026-12-07T04:45:21.8307821Z       "PB-MATCH-014",
+2026-12-07T04:45:21.8307994Z       "PB-MATCH-015",
+2026-12-07T04:45:21.8308157Z       "PB-MATCH-016",
+2026-12-07T04:45:21.8308325Z       "PB-MATCH-017",
+2026-12-07T04:45:21.8308489Z       "PB-MATCH-018",
+2026-12-07T04:45:21.8308651Z       "PB-MATCH-019",
+2026-12-07T04:45:21.8308813Z       "PB-MATCH-020",
+2026-12-07T04:45:21.8308982Z       "PB-MATCH-021",
+2026-12-07T04:45:21.8309149Z       "PB-MATCH-022",
+2026-12-07T04:45:21.8309307Z       "PB-MATCH-023",
+2026-12-07T04:45:21.8309466Z       "PB-MATCH-024",
+2026-12-07T04:45:21.8309628Z       "PB-MATCH-025",
+2026-12-07T04:45:21.8309786Z       "PB-MATCH-026",
+2026-12-07T04:45:21.8309950Z       "PB-MATCH-027",
+2026-12-07T04:45:21.8310115Z       "PB-MATCH-028",
+2026-12-07T04:45:21.8310397Z       "PB-MATCH-029",
+2026-12-07T04:45:21.8310655Z       "PB-MATCH-030",
+2026-12-07T04:45:21.8310823Z       "PB-MATCH-031",
+2026-12-07T04:45:21.8310988Z       "PB-MATCH-032",
+2026-12-07T04:45:21.8311155Z       "PB-MATCH-033",
+2026-12-07T04:45:21.8311322Z       "PB-MATCH-034",
+2026-12-07T04:45:21.8311486Z       "PB-MATCH-035",
+2026-12-07T04:45:21.8311649Z       "PB-MATCH-036",
+2026-12-07T04:45:21.8311812Z       "PB-MATCH-037",
+2026-12-07T04:45:21.8311976Z       "PB-MATCH-038",
+2026-12-07T04:45:21.8312139Z       "PB-MATCH-039",
+2026-12-07T04:45:21.8312308Z       "PB-MATCH-040"
+2026-12-07T04:45:21.8312466Z     ],
+2026-12-07T04:45:21.8312646Z     "allowedInputsDefined": true,
+2026-12-07T04:45:21.8312871Z     "hardExclusionsDefined": true,
+2026-12-07T04:45:21.8313094Z     "rankingNonCanonical": true,
+2026-12-07T04:45:21.8313307Z     "staleRankingRevoked": true,
+2026-12-07T04:45:21.8313539Z     "sensitiveInferenceMinimized": true,
+2026-12-07T04:45:21.8313810Z     "economicInfluenceCannotCreateConsent": true,
+2026-12-07T04:45:21.8314112Z     "oneSidedLikeNotMessagingConsent": true,
+2026-12-07T04:45:21.8314389Z     "mutualMatchRequiresReciprocalIntent": true,
+2026-12-07T04:45:21.8314679Z     "adminAlgorithmCannotFabricateConsent": true,
+2026-12-07T04:45:21.8314949Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8315170Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8315391Z     "claimsImplementation": false
+2026-12-07T04:45:21.8315584Z   },
+2026-12-07T04:45:21.8315876Z   "pb14": {
+2026-12-07T04:45:21.8316079Z     "cannabisInvariants": [
+2026-12-07T04:45:21.8316275Z       "PB-CANNABIS-001",
+2026-12-07T04:45:21.8316472Z       "PB-CANNABIS-002",
+2026-12-07T04:45:21.8316649Z       "PB-CANNABIS-003",
+2026-12-07T04:45:21.8316830Z       "PB-CANNABIS-004",
+2026-12-07T04:45:21.8317007Z       "PB-CANNABIS-005",
+2026-12-07T04:45:21.8317188Z       "PB-CANNABIS-006",
+2026-12-07T04:45:21.8317364Z       "PB-CANNABIS-007",
+2026-12-07T04:45:21.8317548Z       "PB-CANNABIS-008",
+2026-12-07T04:45:21.8317729Z       "PB-CANNABIS-009",
+2026-12-07T04:45:21.8317909Z       "PB-CANNABIS-010",
+2026-12-07T04:45:21.8318090Z       "PB-CANNABIS-011",
+2026-12-07T04:45:21.8318264Z       "PB-CANNABIS-012",
+2026-12-07T04:45:21.8318446Z       "PB-CANNABIS-013",
+2026-12-07T04:45:21.8318632Z       "PB-CANNABIS-014",
+2026-12-07T04:45:21.8318811Z       "PB-CANNABIS-015",
+2026-12-07T04:45:21.8318993Z       "PB-CANNABIS-016",
+2026-12-07T04:45:21.8319172Z       "PB-CANNABIS-017",
+2026-12-07T04:45:21.8319349Z       "PB-CANNABIS-018",
+2026-12-07T04:45:21.8319530Z       "PB-CANNABIS-019",
+2026-12-07T04:45:21.8319715Z       "PB-CANNABIS-020",
+2026-12-07T04:45:21.8319894Z       "PB-CANNABIS-021",
+2026-12-07T04:45:21.8320076Z       "PB-CANNABIS-022",
+2026-12-07T04:45:21.8320255Z       "PB-CANNABIS-023",
+2026-12-07T04:45:21.8320431Z       "PB-CANNABIS-024",
+2026-12-07T04:45:21.8320613Z       "PB-CANNABIS-025",
+2026-12-07T04:45:21.8320799Z       "PB-CANNABIS-026",
+2026-12-07T04:45:21.8320976Z       "PB-CANNABIS-027",
+2026-12-07T04:45:21.8321158Z       "PB-CANNABIS-028",
+2026-12-07T04:45:21.8321345Z       "PB-CANNABIS-029",
+2026-12-07T04:45:21.8321521Z       "PB-CANNABIS-030",
+2026-12-07T04:45:21.8321697Z       "PB-CANNABIS-031",
+2026-12-07T04:45:21.8321877Z       "PB-CANNABIS-032",
+2026-12-07T04:45:21.8322064Z       "PB-CANNABIS-033",
+2026-12-07T04:45:21.8322259Z       "PB-CANNABIS-034",
+2026-12-07T04:45:21.8322444Z       "PB-CANNABIS-035",
+2026-12-07T04:45:21.8322621Z       "PB-CANNABIS-036",
+2026-12-07T04:45:21.8322795Z       "PB-CANNABIS-037",
+2026-12-07T04:45:21.8322977Z       "PB-CANNABIS-038",
+2026-12-07T04:45:21.8323164Z       "PB-CANNABIS-039",
+2026-12-07T04:45:21.8323348Z       "PB-CANNABIS-040"
+2026-12-07T04:45:21.8323520Z     ],
+2026-12-07T04:45:21.8323691Z     "nonUseFirstClass": true,
+2026-12-07T04:45:21.8323930Z     "preferNotToSaySupported": true,
+2026-12-07T04:45:21.8324161Z     "privateByDefault": true,
+2026-12-07T04:45:21.8324385Z     "notPublicIdentity": true,
+2026-12-07T04:45:21.8324609Z     "notTokenizedIdentity": true,
+2026-12-07T04:45:21.8325075Z     "notMedicalLegalImpairmentProof": true,
+2026-12-07T04:45:21.8325347Z     "noMarketplaceEntitlement": true,
+2026-12-07T04:45:21.8325573Z     "noCoercion": true,
+2026-12-07T04:45:21.8325995Z     "matchingConsentBoundariesPreserved": true,
+2026-12-07T04:45:21.8326277Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8326502Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8326718Z     "claimsImplementation": false
+2026-12-07T04:45:21.8326910Z   },
+2026-12-07T04:45:21.8327054Z   "pb15": {
+2026-12-07T04:45:21.8327221Z     "visibilityInvariants": [
+2026-12-07T04:45:21.8327425Z       "PB-VIS-001",
+2026-12-07T04:45:21.8327589Z       "PB-VIS-002",
+2026-12-07T04:45:21.8327751Z       "PB-VIS-003",
+2026-12-07T04:45:21.8327914Z       "PB-VIS-004",
+2026-12-07T04:45:21.8328075Z       "PB-VIS-005",
+2026-12-07T04:45:21.8328236Z       "PB-VIS-006",
+2026-12-07T04:45:21.8328396Z       "PB-VIS-007",
+2026-12-07T04:45:21.8328555Z       "PB-VIS-008",
+2026-12-07T04:45:21.8328710Z       "PB-VIS-009",
+2026-12-07T04:45:21.8328866Z       "PB-VIS-010",
+2026-12-07T04:45:21.8329028Z       "PB-VIS-011",
+2026-12-07T04:45:21.8329230Z       "PB-VIS-012",
+2026-12-07T04:45:21.8329384Z       "PB-VIS-013",
+2026-12-07T04:45:21.8329542Z       "PB-VIS-014",
+2026-12-07T04:45:21.8329698Z       "PB-VIS-015",
+2026-12-07T04:45:21.8329857Z       "PB-VIS-016",
+2026-12-07T04:45:21.8330018Z       "PB-VIS-017",
+2026-12-07T04:45:21.8330176Z       "PB-VIS-018",
+2026-12-07T04:45:21.8330330Z       "PB-VIS-019",
+2026-12-07T04:45:21.8330495Z       "PB-VIS-020",
+2026-12-07T04:45:21.8330654Z       "PB-VIS-021",
+2026-12-07T04:45:21.8330818Z       "PB-VIS-022",
+2026-12-07T04:45:21.8330979Z       "PB-VIS-023",
+2026-12-07T04:45:21.8331140Z       "PB-VIS-024",
+2026-12-07T04:45:21.8331300Z       "PB-VIS-025",
+2026-12-07T04:45:21.8331464Z       "PB-VIS-026",
+2026-12-07T04:45:21.8331630Z       "PB-VIS-027",
+2026-12-07T04:45:21.8331790Z       "PB-VIS-028",
+2026-12-07T04:45:21.8331951Z       "PB-VIS-029",
+2026-12-07T04:45:21.8332113Z       "PB-VIS-030",
+2026-12-07T04:45:21.8332274Z       "PB-VIS-031",
+2026-12-07T04:45:21.8332434Z       "PB-VIS-032",
+2026-12-07T04:45:21.8332596Z       "PB-VIS-033",
+2026-12-07T04:45:21.8332759Z       "PB-VIS-034",
+2026-12-07T04:45:21.8332923Z       "PB-VIS-035",
+2026-12-07T04:45:21.8333081Z       "PB-VIS-036",
+2026-12-07T04:45:21.8333241Z       "PB-VIS-037",
+2026-12-07T04:45:21.8333401Z       "PB-VIS-038",
+2026-12-07T04:45:21.8333569Z       "PB-VIS-039",
+2026-12-07T04:45:21.8333728Z       "PB-VIS-040"
+2026-12-07T04:45:21.8333888Z     ],
+2026-12-07T04:45:21.8334051Z     "audiencesDefined": true,
+2026-12-07T04:45:21.8334272Z     "discoverableNotPublic": true,
+2026-12-07T04:45:21.8334505Z     "fieldAudiencesDefined": true,
+2026-12-07T04:45:21.8334747Z     "staleVisibilityRevoked": true,
+2026-12-07T04:45:21.8334998Z     "clientHidingNotAuthorization": true,
+2026-12-07T04:45:21.8335254Z     "searchExplorerCannotPromote": true,
+2026-12-07T04:45:21.8335516Z     "economicStateCannotBuyVisibility": true,
+2026-12-07T04:45:21.8335928Z     "privateAndAuditable": true,
+2026-12-07T04:45:21.8336157Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8336388Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8336611Z     "claimsImplementation": false
+2026-12-07T04:45:21.8336803Z   },
+2026-12-07T04:45:21.8336949Z   "pb16": {
+2026-12-07T04:45:21.8337112Z     "nonGoalInvariants": [
+2026-12-07T04:45:21.8337310Z       "PB-NONGOAL-001",
+2026-12-07T04:45:21.8337495Z       "PB-NONGOAL-002",
+2026-12-07T04:45:21.8337680Z       "PB-NONGOAL-003",
+2026-12-07T04:45:21.8337862Z       "PB-NONGOAL-004",
+2026-12-07T04:45:21.8338041Z       "PB-NONGOAL-005",
+2026-12-07T04:45:21.8338215Z       "PB-NONGOAL-006",
+2026-12-07T04:45:21.8338387Z       "PB-NONGOAL-007",
+2026-12-07T04:45:21.8338559Z       "PB-NONGOAL-008",
+2026-12-07T04:45:21.8338740Z       "PB-NONGOAL-009",
+2026-12-07T04:45:21.8338912Z       "PB-NONGOAL-010",
+2026-12-07T04:45:21.8339088Z       "PB-NONGOAL-011",
+2026-12-07T04:45:21.8339262Z       "PB-NONGOAL-012",
+2026-12-07T04:45:21.8339568Z       "PB-NONGOAL-013",
+2026-12-07T04:45:21.8339836Z       "PB-NONGOAL-014",
+2026-12-07T04:45:21.8340021Z       "PB-NONGOAL-015",
+2026-12-07T04:45:21.8340194Z       "PB-NONGOAL-016",
+2026-12-07T04:45:21.8340365Z       "PB-NONGOAL-017",
+2026-12-07T04:45:21.8340538Z       "PB-NONGOAL-018",
+2026-12-07T04:45:21.8340708Z       "PB-NONGOAL-019",
+2026-12-07T04:45:21.8340883Z       "PB-NONGOAL-020",
+2026-12-07T04:45:21.8341059Z       "PB-NONGOAL-021",
+2026-12-07T04:45:21.8341229Z       "PB-NONGOAL-022",
+2026-12-07T04:45:21.8341401Z       "PB-NONGOAL-023",
+2026-12-07T04:45:21.8341577Z       "PB-NONGOAL-024",
+2026-12-07T04:45:21.8341749Z       "PB-NONGOAL-025",
+2026-12-07T04:45:21.8341922Z       "PB-NONGOAL-026",
+2026-12-07T04:45:21.8342093Z       "PB-NONGOAL-027",
+2026-12-07T04:45:21.8342274Z       "PB-NONGOAL-028",
+2026-12-07T04:45:21.8342445Z       "PB-NONGOAL-029",
+2026-12-07T04:45:21.8342618Z       "PB-NONGOAL-030",
+2026-12-07T04:45:21.8342789Z       "PB-NONGOAL-031",
+2026-12-07T04:45:21.8342961Z       "PB-NONGOAL-032",
+2026-12-07T04:45:21.8343136Z       "PB-NONGOAL-033",
+2026-12-07T04:45:21.8343316Z       "PB-NONGOAL-034",
+2026-12-07T04:45:21.8343487Z       "PB-NONGOAL-035",
+2026-12-07T04:45:21.8343659Z       "PB-NONGOAL-036",
+2026-12-07T04:45:21.8343831Z       "PB-NONGOAL-037",
+2026-12-07T04:45:21.8343998Z       "PB-NONGOAL-038",
+2026-12-07T04:45:21.8344172Z       "PB-NONGOAL-039",
+2026-12-07T04:45:21.8344353Z       "PB-NONGOAL-040"
+2026-12-07T04:45:21.8344522Z     ],
+2026-12-07T04:45:21.8344716Z     "reconcilesPb01ThroughPb15": true,
+2026-12-07T04:45:21.8344983Z     "deferredSeparatedFromProhibited": true,
+2026-12-07T04:45:21.8345293Z     "economicAdminAlgorithmicBypassProhibited": true,
+2026-12-07T04:45:21.8345589Z     "dependencyAuthorityPreserved": true,
+2026-12-07T04:45:21.8346013Z     "deletionHonestyPreserved": true,
+2026-12-07T04:45:21.8346280Z     "staleStateResurrectionProhibited": true,
+2026-12-07T04:45:21.8346545Z     "changeControlDefined": true,
+2026-12-07T04:45:21.8346773Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8346997Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8347222Z     "claimsImplementation": false
+2026-12-07T04:45:21.8347421Z   },
+2026-12-07T04:45:21.8347569Z   "pb17": {
+2026-12-07T04:45:21.8347736Z     "structureInvariants": [
+2026-12-07T04:45:21.8347933Z       "PB-STRUCT-001",
+2026-12-07T04:45:21.8348111Z       "PB-STRUCT-002",
+2026-12-07T04:45:21.8348284Z       "PB-STRUCT-003",
+2026-12-07T04:45:21.8348462Z       "PB-STRUCT-004",
+2026-12-07T04:45:21.8348633Z       "PB-STRUCT-005",
+2026-12-07T04:45:21.8348803Z       "PB-STRUCT-006",
+2026-12-07T04:45:21.8348978Z       "PB-STRUCT-007",
+2026-12-07T04:45:21.8349151Z       "PB-STRUCT-008",
+2026-12-07T04:45:21.8349325Z       "PB-STRUCT-009",
+2026-12-07T04:45:21.8349503Z       "PB-STRUCT-010",
+2026-12-07T04:45:21.8349676Z       "PB-STRUCT-011",
+2026-12-07T04:45:21.8349852Z       "PB-STRUCT-012",
+2026-12-07T04:45:21.8350028Z       "PB-STRUCT-013",
+2026-12-07T04:45:21.8350198Z       "PB-STRUCT-014",
+2026-12-07T04:45:21.8350370Z       "PB-STRUCT-015",
+2026-12-07T04:45:21.8350552Z       "PB-STRUCT-016",
+2026-12-07T04:45:21.8350733Z       "PB-STRUCT-017",
+2026-12-07T04:45:21.8350905Z       "PB-STRUCT-018",
+2026-12-07T04:45:21.8351078Z       "PB-STRUCT-019",
+2026-12-07T04:45:21.8351249Z       "PB-STRUCT-020"
+2026-12-07T04:45:21.8351414Z     ],
+2026-12-07T04:45:21.8351613Z     "reservedPathsNotImplementation": true,
+2026-12-07T04:45:21.8351876Z     "inwardDependencyDirection": true,
+2026-12-07T04:45:21.8352115Z     "singleCanonicalOwner": true,
+2026-12-07T04:45:21.8352344Z     "sourceControlRulesDefined": true,
+2026-12-07T04:45:21.8352592Z     "revocationCrossesBoundaries": true,
+2026-12-07T04:45:21.8352833Z     "changeControlDefined": true,
+2026-12-07T04:45:21.8353059Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8353272Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8353491Z     "claimsImplementation": false
+2026-12-07T04:45:21.8353685Z   },
+2026-12-07T04:45:21.8353830Z   "pb18": {
+2026-12-07T04:45:21.8354016Z     "documentationInvariantIds": [
+2026-12-07T04:45:21.8354435Z       "PB-DOCINV-001",
+2026-12-07T04:45:21.8354625Z       "PB-DOCINV-002",
+2026-12-07T04:45:21.8354827Z       "PB-DOCINV-003",
+2026-12-07T04:45:21.8355009Z       "PB-DOCINV-004",
+2026-12-07T04:45:21.8355184Z       "PB-DOCINV-005",
+2026-12-07T04:45:21.8355363Z       "PB-DOCINV-006",
+2026-12-07T04:45:21.8355536Z       "PB-DOCINV-007",
+2026-12-07T04:45:21.8355856Z       "PB-DOCINV-008",
+2026-12-07T04:45:21.8356037Z       "PB-DOCINV-009",
+2026-12-07T04:45:21.8356215Z       "PB-DOCINV-010",
+2026-12-07T04:45:21.8356387Z       "PB-DOCINV-011",
+2026-12-07T04:45:21.8356559Z       "PB-DOCINV-012",
+2026-12-07T04:45:21.8356728Z       "PB-DOCINV-013",
+2026-12-07T04:45:21.8356903Z       "PB-DOCINV-014",
+2026-12-07T04:45:21.8357078Z       "PB-DOCINV-015",
+2026-12-07T04:45:21.8357247Z       "PB-DOCINV-016",
+2026-12-07T04:45:21.8357420Z       "PB-DOCINV-017",
+2026-12-07T04:45:21.8357593Z       "PB-DOCINV-018",
+2026-12-07T04:45:21.8357766Z       "PB-DOCINV-019",
+2026-12-07T04:45:21.8357944Z       "PB-DOCINV-020"
+2026-12-07T04:45:21.8358111Z     ],
+2026-12-07T04:45:21.8358294Z     "globalInvariantIdsUnique": true,
+2026-12-07T04:45:21.8358545Z     "roadmapContinuityThroughPb017": true,
+2026-12-07T04:45:21.8358807Z     "evidenceContinuityThroughPb017": true,
+2026-12-07T04:45:21.8359064Z     "crossStepInvariantsChecked": true,
+2026-12-07T04:45:21.8359342Z     "adversarialMutationHarnessRequired": true,
+2026-12-07T04:45:21.8359605Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8359826Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8360046Z     "claimsImplementation": false
+2026-12-07T04:45:21.8360235Z   },
+2026-12-07T04:45:21.8360380Z   "pb19": {
+2026-12-07T04:45:21.8360551Z     "roadmapInvariants": [
+2026-12-07T04:45:21.8360751Z       "PB-ROADMAP-001",
+2026-12-07T04:45:21.8360937Z       "PB-ROADMAP-002",
+2026-12-07T04:45:21.8361119Z       "PB-ROADMAP-003",
+2026-12-07T04:45:21.8361298Z       "PB-ROADMAP-004",
+2026-12-07T04:45:21.8361472Z       "PB-ROADMAP-005",
+2026-12-07T04:45:21.8361659Z       "PB-ROADMAP-006",
+2026-12-07T04:45:21.8361840Z       "PB-ROADMAP-007",
+2026-12-07T04:45:21.8362018Z       "PB-ROADMAP-008",
+2026-12-07T04:45:21.8362193Z       "PB-ROADMAP-009",
+2026-12-07T04:45:21.8362366Z       "PB-ROADMAP-010",
+2026-12-07T04:45:21.8362544Z       "PB-ROADMAP-011",
+2026-12-07T04:45:21.8362723Z       "PB-ROADMAP-012",
+2026-12-07T04:45:21.8362906Z       "PB-ROADMAP-013",
+2026-12-07T04:45:21.8363078Z       "PB-ROADMAP-014",
+2026-12-07T04:45:21.8363255Z       "PB-ROADMAP-015",
+2026-12-07T04:45:21.8363430Z       "PB-ROADMAP-016",
+2026-12-07T04:45:21.8363602Z       "PB-ROADMAP-017",
+2026-12-07T04:45:21.8363779Z       "PB-ROADMAP-018",
+2026-12-07T04:45:21.8363962Z       "PB-ROADMAP-019",
+2026-12-07T04:45:21.8364140Z       "PB-ROADMAP-020",
+2026-12-07T04:45:21.8364316Z       "PB-ROADMAP-021",
+2026-12-07T04:45:21.8364488Z       "PB-ROADMAP-022",
+2026-12-07T04:45:21.8364663Z       "PB-ROADMAP-023",
+2026-12-07T04:45:21.8364839Z       "PB-ROADMAP-024"
+2026-12-07T04:45:21.8365021Z     ],
+2026-12-07T04:45:21.8365180Z     "orderedPhases": [
+2026-12-07T04:45:21.8365355Z       "PB-1",
+2026-12-07T04:45:21.8365516Z       "PB-2",
+2026-12-07T04:45:21.8365668Z       "PB-3",
+2026-12-07T04:45:21.8366033Z       "PB-4",
+2026-12-07T04:45:21.8366199Z       "PB-5",
+2026-12-07T04:45:21.8366365Z       "PB-6",
+2026-12-07T04:45:21.8366520Z       "PB-7",
+2026-12-07T04:45:21.8366677Z       "PB-8",
+2026-12-07T04:45:21.8366832Z       "PB-9",
+2026-12-07T04:45:21.8366990Z       "PB-10",
+2026-12-07T04:45:21.8367153Z       "PB-11"
+2026-12-07T04:45:21.8367314Z     ],
+2026-12-07T04:45:21.8367494Z     "pb0AuthorityMapped": true,
+2026-12-07T04:45:21.8367728Z     "level2MilestonesDefined": true,
+2026-12-07T04:45:21.8367972Z     "level3OwnershipDefined": true,
+2026-12-07T04:45:21.8368220Z     "testnetPrerequisitesExplicit": true,
+2026-12-07T04:45:21.8368484Z     "launchOperationalGatesDefined": true,
+2026-12-07T04:45:21.8368738Z     "assignsFixedAddress": false,
+2026-12-07T04:45:21.8368963Z     "inventsServiceId": false,
+2026-12-07T04:45:21.8369407Z     "claimsFutureImplementation": false
+2026-12-07T04:45:21.8369627Z   },
+2026-12-07T04:45:21.8369799Z   "pb20": {
+2026-12-07T04:45:21.8369965Z     "closeoutInvariants": [
+2026-12-07T04:45:21.8370171Z       "PB-CLOSE-001",
+2026-12-07T04:45:21.8370353Z       "PB-CLOSE-002",
+2026-12-07T04:45:21.8370535Z       "PB-CLOSE-003",
+2026-12-07T04:45:21.8370710Z       "PB-CLOSE-004",
+2026-12-07T04:45:21.8370886Z       "PB-CLOSE-005",
+2026-12-07T04:45:21.8371058Z       "PB-CLOSE-006",
+2026-12-07T04:45:21.8371230Z       "PB-CLOSE-007",
+2026-12-07T04:45:21.8371410Z       "PB-CLOSE-008",
+2026-12-07T04:45:21.8371581Z       "PB-CLOSE-009",
+2026-12-07T04:45:21.8371757Z       "PB-CLOSE-010",
+2026-12-07T04:45:21.8371931Z       "PB-CLOSE-011",
+2026-12-07T04:45:21.8372107Z       "PB-CLOSE-012",
+2026-12-07T04:45:21.8372277Z       "PB-CLOSE-013",
+2026-12-07T04:45:21.8372455Z       "PB-CLOSE-014",
+2026-12-07T04:45:21.8372629Z       "PB-CLOSE-015",
+2026-12-07T04:45:21.8372802Z       "PB-CLOSE-016",
+2026-12-07T04:45:21.8372982Z       "PB-CLOSE-017",
+2026-12-07T04:45:21.8373157Z       "PB-CLOSE-018",
+2026-12-07T04:45:21.8373330Z       "PB-CLOSE-019",
+2026-12-07T04:45:21.8373512Z       "PB-CLOSE-020"
+2026-12-07T04:45:21.8373685Z     ],
+2026-12-07T04:45:21.8373866Z     "priorStepsComplete": true,
+2026-12-07T04:45:21.8374125Z     "currentMainReconciliationRequired": true,
+2026-12-07T04:45:21.8374406Z     "singleExactCandidateRequired": true,
+2026-12-07T04:45:21.8374661Z     "canonicalSolidityOwnerDefined": true,
+2026-12-07T04:45:21.8374931Z     "genesisAuthorityOwnerDefined": true,
+2026-12-07T04:45:21.8375200Z     "duplicateFoundryProhibited": true,
+2026-12-07T04:45:21.8375448Z     "falseGreenProhibited": true,
+2026-12-07T04:45:21.8375836Z     "pb1NextAfterCloseout": true
+2026-12-07T04:45:21.8376092Z   }
+2026-12-07T04:45:21.8376247Z }
+2026-12-07T04:45:21.8504032Z ##[group]Run python3 scripts/verify-puffbuddies-pb13.py
+2026-12-07T04:45:21.8504385Z [36;1mpython3 scripts/verify-puffbuddies-pb13.py[0m
+2026-12-07T04:45:21.8533985Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:21.8534195Z ##[endgroup]
+2026-12-07T04:45:21.8860965Z PB-13 canonical service identity verification: PASS
+2026-12-07T04:45:21.9065674Z ##[group]Run python3 scripts/verify-puffbuddies-pb14.py
+2026-12-07T04:45:21.9066164Z [36;1mpython3 scripts/verify-puffbuddies-pb14.py[0m
+2026-12-07T04:45:21.9097389Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:21.9097599Z ##[endgroup]
+2026-12-07T04:45:21.9319261Z PASS: PuffBuddies PB-14 backend/API hardening verifier
+2026-12-07T04:45:21.9502984Z ##[group]Run python3 scripts/verify-genesis-dapps.py
+2026-12-07T04:45:21.9503332Z [36;1mpython3 scripts/verify-genesis-dapps.py[0m
+2026-12-07T04:45:21.9533751Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:21.9533968Z ##[endgroup]
+2026-12-07T04:45:21.9794641Z {
+2026-12-07T04:45:21.9794926Z   "pass": true,
+2026-12-07T04:45:21.9795196Z   "errors": [],
+2026-12-07T04:45:21.9795461Z   "genesis_apps": 21,
+2026-12-07T04:45:21.9795660Z   "genesis_user_apps": 20,
+2026-12-07T04:45:21.9796071Z   "genesis_protocol_only": 1,
+2026-12-07T04:45:21.9796282Z   "testnet_only_apps": 1,
+2026-12-07T04:45:21.9796539Z   "explorer_profile": "420-explorer-genesis-v1",
+2026-12-07T04:45:21.9796824Z   "search_profile": "420-search-genesis-v1",
+2026-12-07T04:45:21.9797106Z   "analytics_profile": "420-analytics-genesis-v1",
+2026-12-07T04:45:21.9797395Z   "appstore_profile": "420-appstore-genesis-v1",
+2026-12-07T04:45:21.9797670Z   "verify_profile": "420-verify-genesis-v1",
+2026-12-07T04:45:21.9798039Z   "notifications_profile": "420-notifications-genesis-v1",
+2026-12-07T04:45:21.9798363Z   "arbitration_profile": "420-arbitration-genesis-v1",
+2026-12-07T04:45:21.9798638Z   "token_profile": "420-token-genesis-v1"
+2026-12-07T04:45:21.9798853Z }
+2026-12-07T04:45:21.9986951Z ##[group]Run python3 scripts/verify-reg-audit-7-integration.py
+2026-12-07T04:45:21.9987352Z [36;1mpython3 scripts/verify-reg-audit-7-integration.py[0m
+2026-12-07T04:45:22.0017373Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:22.0017749Z ##[endgroup]
+2026-12-07T04:45:22.0309766Z REG-AUDIT-7 qualification PASS
+2026-12-07T04:45:22.0310426Z ProtocolRegistry source blob: 9ab3d53a68b6533978f41e0202e5268f1d615c19
+2026-12-07T04:45:22.0311300Z Registry descriptor SHA-256: 0bb8d571d38eeb66d7b277253cdae65b6b14c7538f95dc809db6818c8a79db81
+2026-12-07T04:45:22.0510454Z ##[group]Run python3 scripts/verify-420pay-audit.py
+2026-12-07T04:45:22.0510786Z [36;1mpython3 scripts/verify-420pay-audit.py[0m
+2026-12-07T04:45:22.0541014Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:22.0541219Z ##[endgroup]
+2026-12-07T04:45:22.0771281Z {
+2026-12-07T04:45:22.0771716Z   "schema": "420pay-complete-audit-verifier-v1",
+2026-12-07T04:45:22.0772128Z   "pass": true,
+2026-12-07T04:45:22.0772400Z   "errors": [],
+2026-12-07T04:45:22.0772705Z   "known_blockers_enforced": [
+2026-12-07T04:45:22.0773220Z     "deployment binding remains unverified until live evidence",
+2026-12-07T04:45:22.0773865Z     "external security audit remains separate production gate"
+2026-12-07T04:45:22.0774338Z   ]
+2026-12-07T04:45:22.0774570Z }
+2026-12-07T04:45:22.0946419Z ##[group]Run python3 scripts/verify-420messenger-audit.py
+2026-12-07T04:45:22.0947030Z [36;1mpython3 scripts/verify-420messenger-audit.py[0m
+2026-12-07T04:45:22.0988888Z shell: /usr/bin/bash -e {0}
+2026-12-07T04:45:22.0989215Z ##[endgroup]
+2026-12-07T04:45:22.1274460Z 420Messenger audit qualification PASS
+2026-12-07T04:45:22.1275392Z Canonical contract inventory: 8 files / 7 deployed contracts
+2026-12-07T04:45:22.1276460Z Address policy: REGISTRY_RESOLVED_NO_FIXED_GENESIS_ADDRESS
+2026-12-07T04:45:22.1277099Z MESSENGER_AUDIT_7_READINESS=PENDING_PUBLIC_TESTNET
+2026-12-07T04:45:22.1277582Z Live testnet evidence: false
+2026-12-07T04:45:22.1508580Z ##[group]Run set -euo pipefail
+2026-12-07T04:45:22.1508850Z [36;1mset -euo pipefail[0m
+2026-12-07T04:45:22.1509074Z [36;1mtest ! -e contracts/src/puffbuddies[0m
+2026-12-07T04:45:22.1509581Z [36;1m! grep -RIE '(FORCE_MATCH|FORCE_UNBLOCK|ADMIN_MATCH|BLOCK_OVERRIDE|UNSUSPEND|UNBAN)' puffbuddies/api puffbuddies/integrations[0m
+2026-12-07T04:45:22.1510327Z [36;1m! grep -RIE '(private_key|mnemonic|seed_phrase|government_id|date_of_birth|production_secret|provider_secret)[[:space:]]*[:=]' puffbuddies[0m
+2026-12-07T04:45:22.1511085Z [36;1m! grep -RIE '(public_member_search|public_match_graph|public_block_graph|public_safety_graph|public_moderation_graph)[[:space:]]*[:=]' puffbuddies[0m
+2026-12-07T04:45:22.1511791Z [36;1m! grep -RIE '"(deploymentStatus|distributionStatus)"[[:space:]]*:[[:space:]]*"(live|production|mainnet)"' puffbuddies[0m
+2026-12-07T04:45:22.1543965Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T04:45:22.1544243Z ##[endgroup]
+2026-12-07T04:45:22.2207530Z Post job cleanup.
+2026-12-07T04:45:22.3161264Z (node:2367) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T04:45:22.3161912Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T04:45:22.4143176Z Post job cleanup.
+2026-12-07T04:45:22.4825418Z [command]/usr/bin/git version
+2026-12-07T04:45:22.4862299Z git version 2.56.1
+2026-12-07T04:45:22.4891952Z Temporarily overriding HOME='/home/runner/work/_temp/2c728422-e84c-43d6-9569-3e2690c14afa' before making global git config changes
+2026-12-07T04:45:22.4893246Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T04:45:22.4895970Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-07T04:45:22.5771344Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T04:45:22.5806789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T04:45:22.6062809Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T04:45:22.6083368Z http.https://github.com/.extraheader
+2026-12-07T04:45:22.6091579Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T04:45:22.6828147Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T04:45:22.7087162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T04:45:22.7116942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T04:45:22.7487731Z Cleaning up orphan processes
+2026-12-07T04:45:22.7820038Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

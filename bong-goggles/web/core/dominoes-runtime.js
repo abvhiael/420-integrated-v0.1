@@ -1,3 +1,4 @@
+import {mountDominoesMyGames} from './dominoes-lifecycle.js';
 import {mountDominoesNetwork} from './dominoes-network.js';
 import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {createLocalDominoes,chooseLocalDominoes} from './dominoes-local.js';
@@ -12,6 +13,7 @@ function clear(){network?.dispose();network=null;sessionKey=null;epoch++;clearTi
 export function preserveDominoes(root,win=window){return win.location.pathname===path&&sessionKey===new URLSearchParams(win.location.search).get('session')&&host?.isConnected&&root.contains(host);}
 export function bindDominoes(root,win=window,{enabled=false}={}){
  if(win.location.pathname!==path){clear();
+ const listing=enabled&&root.querySelector('[data-dm-my-games]');if(listing&&!listing.dataset.bound){listing.dataset.bound='true';void mountDominoesMyGames(listing,win);}
  const form=enabled&&root.querySelector('[data-dm-room-start]');if(form&&!form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',async e=>{e.preventDefault();const roomId=win.location.pathname.split('/').at(-1);if(!isSubjectID(roomId))return;const b=form.querySelector('button');b.disabled=true;try{const client=createAccountSocialClient({enabled:true});const r=await client.request('/v1/classic-sessions',{method:'POST',body:{roomId}});const s=r.data?.session;if(r.status!==201||s?.gameId!=='dominoes'||s.roomId!==roomId||!isSubjectID(s.id))throw Error('Start not confirmed');win.location.assign(path+'?session='+s.id);}catch{form.querySelector('[role=status]').textContent='Start not confirmed. Refresh the room before retrying.';}finally{b.disabled=false;}});}
  return;}
  const node=root.querySelector('[data-dm-local]');const key=new URLSearchParams(win.location.search).get('session');if(!node||node===host&&sessionKey===key)return;

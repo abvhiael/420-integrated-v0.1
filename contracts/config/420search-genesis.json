@@ -56,6 +56,7 @@
     "public Commons space",
     "public Pulse publication/topic"
   ],
+  "deferredSearchDomains": ["public_town"],
   "invariants": [
     "SRCH-INV-001: 420Search owns no canonical protocol state and requires no Search-specific Genesis contract.",
     "SRCH-INV-002: Every result identifies or preserves the authority of its underlying source; a search index cannot overwrite canonical chain or protocol state.",

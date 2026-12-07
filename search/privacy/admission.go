@@ -44,8 +44,8 @@ var allowedSourceDomains = map[architecture.SourceBoundary]map[architecture.Resu
 	architecture.SourceTown:     {architecture.DomainPublicTown: {}},
 }
 
-// Admit is the Search source-admission boundary for privacy-sensitive material.
-// Anything not explicitly public and mapped to a frozen public source/domain pair
+// Admit validates a public source projection, including Town application projections.
+// Anything outside the registered public source/domain pairs
 // is rejected. Private/encrypted classifications fail closed even if a caller
 // accidentally marks the record Public.
 func Admit(candidate Candidate) error {
@@ -80,4 +80,30 @@ func Admit(candidate Candidate) error {
 		return errors.New("search source/domain pair is not admitted")
 	}
 	return nil
+}
+
+// GenesisSource returns the canonical source for a launch domain.
+func GenesisSource(domain architecture.ResultDomain) (architecture.SourceBoundary, bool) {
+	if !architecture.IsGenesisDomain(domain) {
+		return "", false
+	}
+	var canonical architecture.SourceBoundary
+	for source, domains := range allowedSourceDomains {
+		if _, ok := domains[domain]; ok {
+			if canonical != "" {
+				return "", false
+			}
+			canonical = source
+		}
+	}
+	return canonical, canonical != ""
+}
+
+// AdmitGenesis gates the public Search runtime separately from producer-side admission.
+func AdmitGenesis(candidate Candidate) error {
+	source, included := GenesisSource(candidate.Domain)
+	if !included || source != candidate.Source {
+		return errors.New("source/domain pair is outside Genesis Search scope")
+	}
+	return Admit(candidate)
 }

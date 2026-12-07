@@ -24,18 +24,12 @@ func TestGenesisManifestQualifies(t *testing.T) {
 
 func TestGenesisManifestFreezesAllDomainsAndPrivacyExclusions(t *testing.T) {
 	m := GenesisManifest()
-	if len(m.GenesisDomains) != 14 {
-		t.Fatalf("genesis domains=%d want=14", len(m.GenesisDomains))
+	if len(m.GenesisDomains) != 13 || len(m.DeferredDomains) != 1 || m.DeferredDomains[0] != architecture.DomainPublicTown {
+		t.Fatalf("unexpected launch scope: %v deferred: %v", m.GenesisDomains, m.DeferredDomains)
 	}
-	foundTown := false
-	for _, got := range m.GenesisDomains {
-		if got == architecture.DomainPublicTown {
-			foundTown = true
-			break
-		}
-	}
-	if !foundTown {
-		t.Fatal("missing public Town discovery domain")
+	m.GenesisDomains[0] = architecture.DomainPublicTown
+	if err := ValidateGenesisManifest(m); err == nil {
+		t.Fatal("same-length scope substitution admitted Town")
 	}
 	if len(m.PrivacyExclusions) != 5 {
 		t.Fatalf("privacy exclusions=%d want=5", len(m.PrivacyExclusions))

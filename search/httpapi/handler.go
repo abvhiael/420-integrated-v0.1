@@ -155,6 +155,9 @@ func (h *Handler) handleSuggest(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if _, ok := parsePlan(w, q); !ok {
+		return
+	}
 	response, err := h.backend.Suggest(r.Context(), SuggestRequest{Query: q, Limit: limit})
 	if err != nil {
 		writeBackendError(w, err)
@@ -197,6 +200,8 @@ func (h *Handler) handleCapabilities(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"api":              APIVersion,
+		"domains":          architecture.GenesisDomains,
+		"deferredDomains":  architecture.GenesisDeferredDomains(),
 		"querySchema":      query.SchemaVersion,
 		"cursorSchema":     pagination.CursorSchema,
 		"maxQueryBytes":    MaxQueryBytes,
@@ -231,7 +236,11 @@ func parsePlan(w http.ResponseWriter, raw string) (query.Plan, bool) {
 	}
 	plan, err := query.Parse(raw)
 	if err != nil {
-		writeError(w, http.StatusBadRequest, "invalid_query", err.Error())
+		code := "invalid_query"
+		if errors.Is(err, query.ErrTownDeferred) {
+			code = "domain_deferred"
+		}
+		writeError(w, http.StatusBadRequest, code, err.Error())
 		return query.Plan{}, false
 	}
 	return plan, true

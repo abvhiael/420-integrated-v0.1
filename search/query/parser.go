@@ -9,6 +9,8 @@ import (
 	"github.com/420integrated/420-integrated/search/architecture"
 )
 
+var ErrTownDeferred = errors.New("Town discovery is deferred for Genesis Search")
+
 const SchemaVersion = "420-search-query-v1"
 
 // Kind identifies how a normalized user query should be routed before ranking.
@@ -123,6 +125,9 @@ func Parse(raw string) (Plan, error) {
 	}
 
 	normalized := strings.ToLower(strings.TrimSpace(term))
+	if prefix, _, qualified := strings.Cut(normalized, ":"); qualified && isTownAlias(strings.TrimSpace(prefix)) {
+		return Plan{}, ErrTownDeferred
+	}
 	plan := Plan{
 		Schema:     SchemaVersion,
 		Raw:        trimmed,
@@ -196,8 +201,14 @@ func extractDomainFilters(raw string) (string, []architecture.ResultDomain, erro
 		}
 		for _, token := range strings.Split(value, ",") {
 			alias := strings.ToLower(strings.TrimSpace(token))
+			if isTownAlias(alias) {
+				return "", nil, ErrTownDeferred
+			}
 			domain, ok := domainAliases[alias]
 			if !ok {
+				domain = architecture.ResultDomain(alias)
+			}
+			if !architecture.IsGenesisDomain(domain) {
 				return "", nil, errors.New("unsupported domain filter: " + alias)
 			}
 			set[domain] = struct{}{}
@@ -210,4 +221,13 @@ func extractDomainFilters(raw string) (string, []architecture.ResultDomain, erro
 	}
 	sort.Slice(domains, func(i, j int) bool { return domains[i] < domains[j] })
 	return strings.TrimSpace(strings.Join(remaining, " ")), domains, nil
+}
+
+func isTownAlias(value string) bool {
+	switch value {
+	case "town", "420town", "public_town", "public-town":
+		return true
+	default:
+		return false
+	}
 }

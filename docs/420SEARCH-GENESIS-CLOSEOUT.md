@@ -30,6 +30,8 @@ Genesis Search may return only these public result domains:
 - public Commons
 - public Pulse
 
+Town discovery (`public_town`) is deferred from Genesis Search. The capabilities endpoint lists it as deferred. Search, Suggest and Resolve reject Town filters and typed identifiers with HTTP 400 and `domain_deferred`. Town may continue preparing explicitly public application projections for future discovery.
+
 Private Messenger content, private Commons content, private Identity payloads, encrypted Resource Protocol payloads, and raw Attention telemetry remain excluded. Commitments, hashes, ciphertext references, or public transaction metadata do not authorize recovery of protected payloads.
 
 ## Frozen runtime contracts
@@ -43,7 +45,7 @@ The deployed `search420` process serves the versioned API and embedded frontend 
 SEARCH-9 supplies two deployment validators:
 
 - `searchsmoke` — verifies deployed liveness/readiness/status, capabilities, Search API response shape, snapshot integrity, and public provenance.
-- `searchlivevalidate` — verifies representative live Search behavior, domain allowlisting, snapshot/provenance bounds, privacy exclusions, and optional seeded probes across genesis result domains.
+- `searchlivevalidate` — verifies representative live Search behavior, domain allowlisting, snapshot/provenance bounds, privacy exclusions, and mandatory seeded probes across the 13 launch domains and explicit Town rejection checks in release mode.
 
 A deployment does not become genesis-qualified merely because code compiles. Testnet evidence must be captured against the intended deployment and chain.
 

@@ -14,6 +14,7 @@ import (
 	"github.com/420integrated/420-integrated/search/architecture"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/pagination"
+	"github.com/420integrated/420-integrated/search/privacy"
 	"github.com/420integrated/420-integrated/search/qualification"
 	"github.com/420integrated/420-integrated/search/result"
 )
@@ -31,8 +32,9 @@ func fixtureDeployment() deployment {
 		"name": "name", "public_identity": "identity", "asset": "asset", "validator": "validator",
 		"market_listing": "market", "rights_record": "rights", "public_commons": "commons", "public_pulse": "pulse",
 	} {
+		source, _ := privacy.GenesisSource(domain)
 		d.Seeds = append(d.Seeds, seed{Domain: domain, Query: prefix + ":seed", SourceKey: string(domain) + "-key",
-			Source: approvedSources[domain], Authority: "expected authority"})
+			Source: source, Authority: "expected authority"})
 	}
 	return d
 }
@@ -88,7 +90,7 @@ func TestReleaseManifestRejectsIncompleteAndDuplicateSeeds(t *testing.T) {
 func TestLiveReleaseQualification(t *testing.T) {
 	for _, scenario := range []string{
 		"pass", "empty contract", "duplicate contract", "wrong object", "wrong domain", "wrong source",
-		"wrong authority", "wrong provenance chain", "wrong result checkpoint", "missing Search SHA",
+		"wrong authority", "Town advertised", "Town accepted", "wrong provenance chain", "wrong result checkpoint", "missing Search SHA",
 		"wrong Search SHA", "wrong Indexer identity", "duplicate identity header", "wrong genesis", "wrong Indexer checkpoint",
 		"diagnostic",
 	} {
@@ -111,7 +113,7 @@ func TestLiveReleaseQualification(t *testing.T) {
 					}
 				}
 			}
-			if scenario != "diagnostic" && (seeds != len(approvedSources) || !names["seed.contract"]) {
+			if scenario != "diagnostic" && (seeds != len(architecture.GenesisDomains) || !names["seed.contract"]) {
 				t.Fatalf("incomplete seed checks: %v", names)
 			}
 		})
@@ -166,13 +168,27 @@ func runFixture(t *testing.T, scenario string) report {
 			endpoint = "http://different-indexer.example"
 		}
 		w.Header().Set(qualification.IndexerHeader, qualification.IndexerIdentity(endpoint))
+		q := r.URL.Query().Get("q")
+		if q == "domain:public_town probe" || q == "420town:probe" {
+			if scenario != "Town accepted" {
+				w.WriteHeader(http.StatusBadRequest)
+				_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "domain_deferred"}})
+			}
+			return
+		}
 		switch r.URL.Path {
 		case "/v1/health", "/v1/readiness", "/v1/status":
 			_ = json.NewEncoder(w).Encode(httpapi.OperationalStatus{OK: true, State: "ready", Snapshot: d.Checkpoint})
 		case "/v1/capabilities":
-			_ = json.NewEncoder(w).Encode(map[string]string{"api": "420-search-http-v1", "cursorSchema": pagination.CursorSchema})
+			domains := architecture.GenesisProfile().Domains
+			if scenario == "Town advertised" {
+				domains = append(domains, architecture.DomainPublicTown)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"api": "420-search-http-v1", "cursorSchema": pagination.CursorSchema,
+				"domains": domains, "deferredDomains": architecture.GenesisDeferredDomains(),
+			})
 		case "/v1/search":
-			q := r.URL.Query().Get("q")
 			if strings.HasPrefix(q, "domain:") {
 				w.WriteHeader(http.StatusBadRequest)
 				return

@@ -6,7 +6,7 @@ TOWN-AUDIT-8 implements the repository-side 420Town browser application under `t
 
 The browser is never Town authority.
 
-- Community discovery comes from 420Search using the `public_town` domain and remains non-authoritative.
+- Community discovery through the `public_town` domain is deferred for Genesis Search. Future 420Search results remain non-authoritative.
 - Community feed/content/moderation operations use the versioned Town `/v1` API.
 - Community ownership, membership, roles, subscriptions and entitlements are read from and written to canonical `TownAuthority420`.
 - Authority-bearing writes are sent only through an EIP-1193 wallet after wallet, chain and contract-target validation.

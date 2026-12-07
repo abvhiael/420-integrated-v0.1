@@ -16,7 +16,7 @@ Large Town content remains off-chain. Town uses the repository `sdk/storage420` 
 
 ### 420Search
 
-Only explicitly PUBLIC and active Town documents can be projected. Search admits the exact source/domain pair `420Town:public` → `public_town`. Search results remain derived, rebuildable and non-canonical. Restricted/private Town material and encrypted payloads remain excluded.
+Only explicitly PUBLIC and active Town documents can be projected. The Town producer validates the exact source/domain pair `420Town:public` → `public_town`. Genesis Search defers Town discovery and rejects queries for this domain. Search results remain derived, rebuildable and non-canonical. Restricted/private Town material and encrypted payloads remain excluded.
 
 ### 420Notifications
 

@@ -188,3 +188,20 @@ func TestLoadConfigRejectsNonPublicCommonsVisibility(t *testing.T) {
 		}
 	}
 }
+
+func TestTownDiscoveryDeferredAcrossAPI(t *testing.T) {
+	app, _ := privacyFixture(t)
+	for _, surface := range []string{"search", "suggest", "resolve"} {
+		for _, q := range []string{"domain:public_town probe", "domain:blocks,town probe", "420Town:probe", "town:probe", "public_town:probe"} {
+			resp, err := app.Client().Get(app.URL + "/v1/" + surface + "?q=" + url.QueryEscape(q))
+			if err != nil {
+				t.Fatal(err)
+			}
+			body, err := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			if err != nil || resp.StatusCode != http.StatusBadRequest || !strings.Contains(string(body), `"code":"domain_deferred"`) {
+				t.Fatalf("%s rejected %q incorrectly: %d %s (%v)", surface, q, resp.StatusCode, body, err)
+			}
+		}
+	}
+}

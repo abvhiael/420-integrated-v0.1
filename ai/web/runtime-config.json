@@ -29,5 +29,6 @@
     "requestCancellation": false,
     "disputeOpening": false,
     "fundingDisplay": true
-  }
+  },
+  "launchScope": "420ai-testnet-single-inference-v1"
 }

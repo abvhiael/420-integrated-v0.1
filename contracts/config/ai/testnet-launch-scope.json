@@ -1,0 +1,86 @@
+{
+  "schema": "420ai-testnet-single-inference-v1",
+  "status": "RELEASE_PENDING",
+  "lane": {
+    "workload": "text_inference",
+    "modelVersion": null,
+    "deployment": null,
+    "provider": null,
+    "resource": null,
+    "paymentAsset": null,
+    "pricingPolicy": null,
+    "verificationProfile": null
+  },
+  "browserFeatures": {
+    "walletConnection": true,
+    "requestCreation": false,
+    "requestCancellation": false,
+    "disputeOpening": false,
+    "fundingDisplay": true
+  },
+  "publicReadApi": {
+    "method": "GET",
+    "schema": "420-ai-read-v1",
+    "authoritative": false,
+    "routes": [
+      "/v1/ai/providers",
+      "/v1/ai/providers/:providerId",
+      "/v1/ai/models",
+      "/v1/ai/models/:modelId",
+      "/v1/ai/model-versions",
+      "/v1/ai/model-versions/:modelVersionId",
+      "/v1/ai/deployments",
+      "/v1/ai/deployments/:deploymentId",
+      "/v1/ai/jobs",
+      "/v1/ai/jobs/:jobId",
+      "/v1/ai/policies",
+      "/v1/ai/policies/:policyId",
+      "/v1/ai/reputation",
+      "/v1/ai/reputation/:providerId"
+    ]
+  },
+  "deferred": [
+    "paid_mutations_until_qualified",
+    "training",
+    "rewards",
+    "additional_workloads"
+  ],
+  "transitions": {
+    "activation": {
+      "authority": "Governance timelock",
+      "evidence": "ProtocolRegistry active component graph, verified bindings and runtime code hashes"
+    },
+    "request": {
+      "authority": "Requester via Wallet",
+      "evidence": "AIJobManager caller identity; local CREATED intent only"
+    },
+    "funding": {
+      "authority": "Canonical ComputeMarket funding adapter and Vault",
+      "evidence": "Payer-bound credit; AI adapter mirrors canonical evidence"
+    },
+    "match": {
+      "authority": "ComputeMarket matching and acceptance",
+      "evidence": "Bound job, assignment, provider and accepted price"
+    },
+    "execution": {
+      "authority": "Assigned provider",
+      "evidence": "Scoped execution manifest and signed receipt"
+    },
+    "verification": {
+      "authority": "Canonical ComputeMarket verification",
+      "evidence": "Job-bound verification and entitlement; AI mirrors canonical evidence"
+    },
+    "dispute": {
+      "authority": "Requester opens; canonical ComputeMarket resolver decides",
+      "evidence": "Matching case, assignment and verification evidence; observation is separate from resolution authority"
+    },
+    "settlement": {
+      "authority": "Canonical ComputeMarket settlement and Vault",
+      "evidence": "Verified entitlement and bound beneficiary or canonical payer refund"
+    },
+    "publication": {
+      "authority": "420Indexer",
+      "evidence": "Read-only projection; no transaction or settlement authority"
+    }
+  }
+}

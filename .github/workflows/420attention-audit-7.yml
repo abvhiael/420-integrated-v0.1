@@ -95,7 +95,13 @@ jobs:
         working-directory: contracts
         run: |
           set -euo pipefail
-          source scripts/cadc-foundry-env.sh
-          forge test --match-path 'test/Attention*420.t.sol' -vvv
+          workspace="$(mktemp -d)"
+          trap 'rm -rf "$workspace"' EXIT
+          mkdir "$workspace/test"
+          cp foundry.toml "$workspace/"
+          cp -a src "$workspace/src"
+          cp test/Attention*420.t.sol "$workspace/test/"
+          cd "$workspace"
+          FOUNDRY_SRC=src/attention forge test --match-path 'test/Attention*420.t.sol' -vvv
       - name: Browser-service contract verifier
         run: python3 scripts/verify-420attention-audit-7.py

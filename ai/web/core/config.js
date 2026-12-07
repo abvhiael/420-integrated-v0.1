@@ -40,6 +40,10 @@ export function validateAiRuntimeConfig420(config){
     if(typeof config.features?.[key]!=='boolean')throw new Error('missing feature flag '+key);
   }
   if((config.features.requestCreation||config.features.requestCancellation||config.features.disputeOpening)&&!config.network.chainId)throw new Error('transaction features require configured chainId');
+  if(config.launchScope!=null){
+    if(config.launchScope!=='420ai-testnet-single-inference-v1')throw new Error('unsupported AI launch scope');
+    if(config.features.requestCreation||config.features.requestCancellation||config.features.disputeOpening)throw new Error('AI launch scope is release pending');
+  }
   return config;
 }
 export function clientReadiness420(config){

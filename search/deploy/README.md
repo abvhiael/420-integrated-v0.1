@@ -64,3 +64,11 @@ The process logs one JSON startup record that states the chain requirement and e
 Run behind the ecosystem ingress/TLS layer. Apply external request-rate controls in addition to SEARCH-6.3's in-process admission hooks. Probe `/v1/health` for liveness and `/v1/readiness` for traffic admission. Do not route production traffic when readiness is `503`.
 
 The Search database/index, when introduced by deployment infrastructure, is disposable/rebuildable state. Operators must never treat Search storage as a source of canonical protocol truth.
+
+### Search checkpoints and pagination
+
+The Search API reports the chain ID, indexed height, indexed block hash, and Indexer finality policy. In confirmation-depth mode it reports a safe height and the confirmation depth. In finalized mode it reports the finalized and safe heights. Head mode reports the indexed checkpoint alone.
+
+Cursor v2 binds the query and ranker to that checkpoint and finality context. A changed checkpoint or an older cursor returns HTTP 409 with `snapshot_changed`. Restart from page one without the cursor. The browser clears stale results and offers that restart.
+
+Search verifies Indexer status before collection, at adapter status reads, and after collection. The Indexer serves these reads over separate HTTP requests, so the guard detects observed changes and conflicting tip provenance. The Indexer API does not provide a multi-request database snapshot.

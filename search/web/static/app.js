@@ -6,6 +6,7 @@ const filters = [...document.querySelectorAll('[data-domain]')];
 let activeDomain = '';
 let nextCursor = null;
 let lastQuery = '';
+let searchSequence = 0;
 
 const esc = (v) => String(v ?? '').replace(/[&<>'\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[c]));
 const short = (value, left=14, right=10) => {
@@ -34,7 +35,11 @@ async function api(path) {
   const response = await fetch(path, {headers:{Accept:'application/json'}, cache:'no-store'});
   let body = null;
   try { body = await response.json(); } catch { body = {error:{message:`HTTP ${response.status}`}}; }
-  if (!response.ok) throw new Error(body?.error?.message || `HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(body?.error?.message || `HTTP ${response.status}`);
+    error.code = body?.error?.code;
+    throw error;
+  }
   return body;
 }
 
@@ -84,6 +89,7 @@ function trustMeta(result) {
     ${metaValue('Block hash', short(p.blockHash), true)}
     ${metaValue('Tx', short(p.transactionHash), true)}
     ${metaValue('Indexed height', p.indexedHeight)}
+    ${metaValue('Safe height', p.safeHeight)}
     ${metaValue('Finalized height', p.finalizedHeight)}
   </div>`;
 }
@@ -119,12 +125,11 @@ function resultCard(result, sponsored=false) {
 }
 
 function snapshotBanner(snapshot) {
-  const indexed = Number(snapshot?.indexedHeight || 0);
-  const finalized = Number(snapshot?.finalizedHeight || 0);
-  const lag = Math.max(0, indexed - finalized);
-  const state = indexed === 0 ? 'unknown' : lag === 0 ? 'finalized' : lag <= 12 ? 'safe' : 'head';
-  const message = indexed === 0 ? 'Snapshot unavailable' : `snapshot ${indexed} · finalized ${finalized} · ${lag} block${lag===1?'':'s'} ahead of finality`;
-  return `<div class="snapshot-banner snapshot-${esc(state)}"><div><strong>${esc(message)}</strong><span>Search results are rebuildable projections. Canonical truth remains with the source protocol & chain.</span></div><span class="badge trust-${esc(state)}">${esc(state)}</span></div>`;
+  const { indexedHeight, indexedBlockHash, safeHeight, finalizedHeight, finalityMode, confirmations } = snapshot;
+  const state = finalizedHeight === indexedHeight ? 'finalized' : safeHeight === indexedHeight ? 'safe' : 'head';
+  const policy = finalityMode === 'confirmations' ? `${confirmations} confirmations` : finalityMode;
+  const message = `Indexed ${indexedHeight} · Safe ${safeHeight ?? 'unavailable'} · Finalized ${finalizedHeight ?? 'unavailable'}`;
+  return `<div class="snapshot-banner snapshot-${esc(state)}"><div><strong>${esc(message)}</strong><span title="${esc(indexedBlockHash)}">${esc(short(indexedBlockHash))} · ${esc(policy)}</span><span>Search results are rebuildable projections of canonical chain and protocol data.</span></div>${finalityBadge(state)}</div>`;
 }
 
 function renderResults(payload, append=false) {
@@ -136,7 +141,8 @@ function renderResults(payload, append=false) {
   const pager = payload.nextCursor ? '<div class="pager"><button id="load-more" type="button">Load more</button></div>' : '';
   if (append) {
     const organic = route.querySelector('.organic-section');
-    if (organic && results.length) organic.querySelector('.section-heading')?.insertAdjacentHTML('afterend', results.map(r => resultCard(r, false)).join(''));
+    if (organic && results.length) organic.insertAdjacentHTML('beforeend', results.map(r => resultCard(r, false)).join(''));
+    if (organic) organic.querySelector('.section-heading .muted').textContent = `${organic.querySelectorAll('.result').length} shown`;
     route.querySelector('.pager')?.remove();
     route.insertAdjacentHTML('beforeend', pager);
   } else {
@@ -148,6 +154,11 @@ function renderResults(payload, append=false) {
 
 async function runSearch(raw, append=false) {
   const q = String(raw || '').trim();
+  const pager = route.querySelector('#load-more');
+  if (append && (!nextCursor || !pager || pager.disabled)) return;
+  if (append) pager.disabled = true;
+  const request = ++searchSequence;
+  if (!append) nextCursor = null;
   if (!q) {
     route.innerHTML = '<div class="panel"><div class="empty-state"><strong>Search public 420 Integrated data</strong><p>Enter a block, transaction, address, service, name, identity, asset, validator, listing, rights record, Commons space, or Pulse publication.</p></div></div>';
     return;
@@ -160,8 +171,17 @@ async function runSearch(raw, append=false) {
   if (!append) route.innerHTML = '<div class="panel"><div class="loading-state" role="status"><span class="loading-dot"></span><span>Searching qualified public data…</span></div></div>';
   try {
     const payload = await api(`/v1/search?${params.toString()}`);
-    renderResults(payload, append);
-  } catch (err) { renderError(err); }
+    if (request === searchSequence) renderResults(payload, append);
+  } catch (err) {
+    if (request !== searchSequence) return;
+    nextCursor = null;
+    if (err.code === 'snapshot_changed') {
+      route.innerHTML = '<div class="panel error" role="status"><strong>Search snapshot changed</strong><p>Start again from the first page at the latest indexed block.</p><button id="retry-search" type="button">Restart search</button></div>';
+      route.querySelector('#retry-search').addEventListener('click', () => runSearch(q));
+      return;
+    }
+    renderError(err);
+  }
 }
 
 async function refreshStatus() {
@@ -169,7 +189,7 @@ async function refreshStatus() {
     const status = await api('/v1/status');
     statusPill.dataset.state = status.ok ? 'ready' : 'warn';
     statusPill.textContent = status.ok ? `ready · ${status.indexedHeight || 'indexed'}` : (status.state || 'degraded');
-    statusPill.title = status.ok ? `qualified projection · finalized ${status.finalizedHeight || 'unknown'}` : (status.reason || 'search degraded');
+    statusPill.title = status.ok ? `qualified projection · safe ${status.safeHeight ?? 'unavailable'} · finalized ${status.finalizedHeight ?? 'unavailable'}` : (status.reason || 'search degraded');
   } catch {
     statusPill.dataset.state = 'bad';
     statusPill.textContent = 'search unavailable';
@@ -190,14 +210,17 @@ async function statusView() {
   try {
     const s = await api('/v1/status');
     const trustState = s.ok ? 'qualified' : 'degraded';
-    route.innerHTML = `<div class="panel"><h2>Status</h2><div class="trust-callout ${s.ok ? 'trust-callout-ok' : 'trust-callout-warn'}"><strong>${esc(trustState)}</strong><span>420Search is non-canonical. It presents qualified source provenance and fails closed when source context is not trustworthy.</span></div><div class="capability-grid"><div><span>State</span><strong>${esc(s.state)}</strong></div><div><span>Indexed height</span><strong>${esc(s.indexedHeight || '—')}</strong></div><div><span>Finalized height</span><strong>${esc(s.finalizedHeight || '—')}</strong></div><div><span>Availability</span><strong>${s.ok ? 'ready' : 'degraded'}</strong></div></div>${s.reason ? `<p class="muted">Reason: ${esc(s.reason)}</p>` : ''}</div>`;
+    route.innerHTML = `<div class="panel"><h2>Status</h2><div class="trust-callout ${s.ok ? 'trust-callout-ok' : 'trust-callout-warn'}"><strong>${esc(trustState)}</strong><span>420Search is non-canonical. It presents qualified source provenance and fails closed when source context is not trustworthy.</span></div><div class="capability-grid"><div><span>State</span><strong>${esc(s.state)}</strong></div><div><span>Indexed height</span><strong>${esc(s.indexedHeight || '—')}</strong></div><div><span>Indexed block hash</span><strong class="mono" title="${esc(s.indexedBlockHash)}">${esc(short(s.indexedBlockHash) || '—')}</strong></div><div><span>Finality policy</span><strong>${esc(s.finalityMode || '—')}</strong></div><div><span>Safe height</span><strong>${esc(s.safeHeight ?? '—')}</strong></div><div><span>Finalized height</span><strong>${esc(s.finalizedHeight || '—')}</strong></div><div><span>Availability</span><strong>${s.ok ? 'ready' : 'degraded'}</strong></div></div>${s.reason ? `<p class="muted">Reason: ${esc(s.reason)}</p>` : ''}</div>`;
   } catch (err) { renderError(err); }
 }
 
 function routeHash() {
   const hash = location.hash || '#/search';
-  if (hash === '#/capabilities') return capabilities();
-  if (hash === '#/status') return statusView();
+  if (hash === '#/capabilities' || hash === '#/status') {
+    searchSequence++;
+    nextCursor = null;
+    return hash === '#/status' ? statusView() : capabilities();
+  }
   if (hash === '#/filters') setNav('filters'); else setNav('search');
 }
 

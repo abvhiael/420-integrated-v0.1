@@ -15,7 +15,7 @@ import (
 	searchresult "github.com/420integrated/420-integrated/search/result"
 )
 
-const CursorSchema = "420-search-cursor-v1"
+const CursorSchema = "420-search-cursor-v2"
 
 const (
 	MinPageSize = 1
@@ -23,18 +23,50 @@ const (
 )
 
 type Snapshot struct {
-	IndexedHeight   uint64 `json:"indexedHeight"`
-	FinalizedHeight uint64 `json:"finalizedHeight"`
+	ChainID          uint64 `json:"chainId,omitempty"`
+	IndexedHeight    uint64 `json:"indexedHeight,omitempty"`
+	IndexedBlockHash string `json:"indexedBlockHash,omitempty"`
+	FinalityMode     string `json:"finalityMode,omitempty"`
+	Confirmations    uint64 `json:"confirmations,omitempty"`
+	SafeHeight       uint64 `json:"safeHeight,omitempty"`
+	FinalizedHeight  uint64 `json:"finalizedHeight,omitempty"`
+}
+
+func (s Snapshot) Validate() error {
+	if s.ChainID == 0 || s.IndexedHeight == 0 || !strings.HasPrefix(s.IndexedBlockHash, "0x") {
+		return errors.New("indexed checkpoint identity required")
+	}
+	hash, err := hex.DecodeString(s.IndexedBlockHash[2:])
+	if err != nil || len(hash) != 32 || s.IndexedBlockHash == "0x"+strings.Repeat("0", 64) {
+		return errors.New("invalid indexed checkpoint hash")
+	}
+	if s.FinalizedHeight > s.SafeHeight || s.SafeHeight > s.IndexedHeight {
+		return errors.New("invalid checkpoint finality ordering")
+	}
+	switch s.FinalityMode {
+	case "head":
+		if s.SafeHeight == 0 && s.FinalizedHeight == 0 && s.Confirmations == 0 {
+			return nil
+		}
+	case "confirmations":
+		if s.SafeHeight > 0 && s.FinalizedHeight == 0 && s.Confirmations > 0 {
+			return nil
+		}
+	case "finalized":
+		if s.FinalizedHeight > 0 && s.Confirmations == 0 {
+			return nil
+		}
+	}
+	return errors.New("invalid checkpoint finality context")
 }
 
 type cursorPayload struct {
-	Schema          string  `json:"schema"`
-	PlanDigest      string  `json:"planDigest"`
-	Ranker          string  `json:"ranker"`
-	IndexedHeight   uint64  `json:"indexedHeight"`
-	FinalizedHeight uint64  `json:"finalizedHeight"`
-	LastScore       float64 `json:"lastScore"`
-	LastID          string  `json:"lastId"`
+	Schema     string   `json:"schema"`
+	PlanDigest string   `json:"planDigest"`
+	Ranker     string   `json:"ranker"`
+	Snapshot   Snapshot `json:"snapshot"`
+	LastScore  float64  `json:"lastScore"`
+	LastID     string   `json:"lastId"`
 }
 
 type Page struct {
@@ -50,11 +82,8 @@ func Paginate(plan query.Plan, ranked []searchresult.Result, snapshot Snapshot, 
 	if plan.Schema != query.SchemaVersion {
 		return Page{}, errors.New("unsupported query schema")
 	}
-	if snapshot.IndexedHeight == 0 {
-		return Page{}, errors.New("indexed snapshot height required")
-	}
-	if snapshot.FinalizedHeight > snapshot.IndexedHeight {
-		return Page{}, errors.New("finalized height cannot exceed indexed height")
+	if err := snapshot.Validate(); err != nil {
+		return Page{}, err
 	}
 	if limit < MinPageSize || limit > MaxPageSize {
 		return Page{}, fmt.Errorf("page size must be between %d and %d", MinPageSize, MaxPageSize)
@@ -77,7 +106,7 @@ func Paginate(plan query.Plan, ranked []searchresult.Result, snapshot Snapshot, 
 		if payload.Schema != CursorSchema || payload.PlanDigest != planDigest || payload.Ranker != ranking.RankerVersion {
 			return Page{}, errors.New("cursor does not match search plan or ranker")
 		}
-		if payload.IndexedHeight != snapshot.IndexedHeight || payload.FinalizedHeight != snapshot.FinalizedHeight {
+		if payload.Snapshot != snapshot {
 			return Page{}, errors.New("cursor does not match search snapshot")
 		}
 		start = positionAfter(ranked, payload.LastScore, payload.LastID)
@@ -99,7 +128,7 @@ func Paginate(plan query.Plan, ranked []searchresult.Result, snapshot Snapshot, 
 		last := ranked[end-1]
 		encoded, err := encodeCursor(cursorPayload{
 			Schema: CursorSchema, PlanDigest: planDigest, Ranker: ranking.RankerVersion,
-			IndexedHeight: snapshot.IndexedHeight, FinalizedHeight: snapshot.FinalizedHeight,
+			Snapshot:  snapshot,
 			LastScore: last.Ranking.Score, LastID: last.ID,
 		})
 		if err != nil {

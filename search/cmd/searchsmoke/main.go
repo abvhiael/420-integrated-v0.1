@@ -10,6 +10,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/420integrated/420-integrated/search/pagination"
 )
 
 type config struct {
@@ -19,10 +21,9 @@ type config struct {
 }
 
 type operational struct {
-	OK              bool   `json:"ok"`
-	State           string `json:"state"`
-	IndexedHeight   uint64 `json:"indexedHeight"`
-	FinalizedHeight uint64 `json:"finalizedHeight"`
+	OK    bool   `json:"ok"`
+	State string `json:"state"`
+	pagination.Snapshot
 }
 
 type capabilities struct {
@@ -41,10 +42,7 @@ type searchResponse struct {
 			Authority string `json:"authority"`
 		} `json:"provenance"`
 	} `json:"results"`
-	Snapshot struct {
-		IndexedHeight   uint64 `json:"indexedHeight"`
-		FinalizedHeight uint64 `json:"finalizedHeight"`
-	} `json:"snapshot"`
+	Snapshot pagination.Snapshot `json:"snapshot"`
 }
 
 type smokeResult struct {
@@ -103,7 +101,7 @@ func qualify(ctx context.Context, client *http.Client, cfg config) error {
 		if err := getJSON(ctx, client, cfg.BaseURL+path, &op); err != nil {
 			return fmt.Errorf("%s: %w", path, err)
 		}
-		if !op.OK || op.State != "ready" || op.IndexedHeight == 0 || op.FinalizedHeight > op.IndexedHeight {
+		if !op.OK || op.State != "ready" || op.Snapshot.Validate() != nil {
 			return fmt.Errorf("%s operational contract mismatch: %+v", path, op)
 		}
 	}
@@ -111,7 +109,7 @@ func qualify(ctx context.Context, client *http.Client, cfg config) error {
 	if err := getJSON(ctx, client, cfg.BaseURL+"/v1/capabilities", &caps); err != nil {
 		return fmt.Errorf("capabilities: %w", err)
 	}
-	if caps.API != "420-search-http-v1" || caps.QuerySchema != "420-search-query-v1" || caps.CursorSchema != "420-search-cursor-v1" || caps.MaxSearchResults < 1 || len(caps.Endpoints) < 7 {
+	if caps.API != "420-search-http-v1" || caps.QuerySchema != "420-search-query-v1" || caps.CursorSchema != pagination.CursorSchema || caps.MaxSearchResults < 1 || len(caps.Endpoints) < 7 {
 		return fmt.Errorf("capabilities contract mismatch: %+v", caps)
 	}
 	var result searchResponse
@@ -119,8 +117,8 @@ func qualify(ctx context.Context, client *http.Client, cfg config) error {
 	if err := getJSON(ctx, client, endpoint, &result); err != nil {
 		return fmt.Errorf("search: %w", err)
 	}
-	if result.Snapshot.IndexedHeight == 0 || result.Snapshot.FinalizedHeight > result.Snapshot.IndexedHeight {
-		return errors.New("search snapshot invalid")
+	if err := result.Snapshot.Validate(); err != nil {
+		return fmt.Errorf("search snapshot: %w", err)
 	}
 	for _, item := range result.Results {
 		if strings.TrimSpace(item.Domain) == "" || strings.TrimSpace(item.Provenance.Source) == "" || strings.TrimSpace(item.Provenance.Authority) == "" {

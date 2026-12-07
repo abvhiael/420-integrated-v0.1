@@ -1,0 +1,19 @@
+{
+  "id": 16017969551,
+  "name": "resource-8a8-runtime",
+  "size_in_bytes": 7075,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16017969551",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16017969551/zip",
+  "expired": false,
+  "created_at": "2026-12-07T00:47:39Z",
+  "expires_at": "2026-12-14T00:45:49Z",
+  "updated_at": "2026-12-07T00:47:39Z",
+  "digest": "sha256:4e633393d9a3a81bd7177fc576a4819f0f74350d37feb77665bf96166e61c77a",
+  "workflow_run": {
+    "id": 47724558578,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "audit/random-audit-5-8",
+    "head_sha": "8ac291db521a83d12b694bb8becb03770b6913af"
+  }
+}

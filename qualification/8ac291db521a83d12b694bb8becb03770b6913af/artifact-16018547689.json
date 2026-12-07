@@ -1,0 +1,19 @@
+{
+  "id": 16018547689,
+  "name": "resource-8a8-contracts-hardening",
+  "size_in_bytes": 2759,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16018547689",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16018547689/zip",
+  "expired": false,
+  "created_at": "2026-12-07T00:50:00Z",
+  "expires_at": "2026-12-14T00:45:49Z",
+  "updated_at": "2026-12-07T00:50:00Z",
+  "digest": "sha256:16f07f90119dda5b27da21979b15ab5a4ee8798337be7372ba3200d4a47b8307",
+  "workflow_run": {
+    "id": 47724558578,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "audit/random-audit-5-8",
+    "head_sha": "8ac291db521a83d12b694bb8becb03770b6913af"
+  }
+}

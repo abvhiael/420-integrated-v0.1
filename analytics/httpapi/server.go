@@ -34,6 +34,7 @@ type Catalog interface {
 }
 
 type Status struct {
+	FreshUntil      time.Time `json:"freshUntil"`
 	FinalityMode    string    `json:"finalityMode,omitempty"`
 	FinalizedHeight uint64    `json:"finalizedHeight,omitempty"`
 	Confirmations   uint64    `json:"confirmations,omitempty"`

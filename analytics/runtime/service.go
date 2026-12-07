@@ -110,7 +110,7 @@ func (s *Service) Refresh(ctx context.Context) (err error) {
 	}
 	st := httpapi.Status{ChainID: p.ChainID, IndexedHeight: p.IndexedHeight, SafeHeight: p.SafeHeight,
 		FinalizedHeight: p.FinalizedHeight, FinalityMode: p.FinalityMode, Confirmations: p.Confirmations,
-		IndexedHeadHash: p.IndexedHeadHash, IndexedAt: p.IndexedAt, GenesisHash: s.genesisHash,
+		IndexedHeadHash: p.IndexedHeadHash, IndexedAt: p.IndexedAt, FreshUntil: p.IndexedAt.Add(s.staleAfter), GenesisHash: s.genesisHash,
 		Stale: stale(p.IndexedAt, s.now(), s.staleAfter), SnapshotID: snapshot.ID}
 	s.catalog.Publish(st, !st.Stale, derived, snapshots, snapshot)
 	return nil

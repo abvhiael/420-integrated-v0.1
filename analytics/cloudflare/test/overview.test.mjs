@@ -11,15 +11,17 @@ function harness() {
       replaceChildren(...children){this.children=children;},addEventListener(_,fn){this.click=fn;}};
   }
   const get=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
-  const context=vm.createContext({document:{getElementById:get,createElement:element},fetch:path=>{
+  const timers=new Map();
+  let next=0;
+  const context=vm.createContext({AbortSignal,setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);},document:{getElementById:get,createElement:element},fetch:path=>{
     assert.equal(path,'/v1/overview');
     return new Promise(resolve=>pending.push(resolve));
   }});
   vm.runInContext(app,context);
-  return {get,pending,refresh:()=>get('refresh').click()};
+  return {get,pending,expire:()=>[...timers.values()].forEach(fn=>fn()),refresh:()=>get('refresh').click()};
 }
 function response(height) {
-  return {ok:true,json:async()=>({ready:true,status:{stale:false,chainId:420,indexedHeight:height,finalityMode:'head'},
+  return {ok:true,json:async()=>({ready:true,status:{stale:false,chainId:420,indexedHeight:height,finalityMode:'head',freshUntil:new Date(Date.now()+60000).toISOString()},
     metrics:[{label:'Indexed height',value:String(height),unit:'blocks',provenance:{source:'420Indexer',indexedHeadHash:'hash'},
       methodology:{id:'indexed-height',version:'v1'},window:{kind:'point'}}]})};
 }
@@ -53,4 +55,13 @@ test('overlapping dashboard refreshes cannot replace the latest result with olde
   await Promise.all(calls);
   assert.equal(h.get('indexedHeight').textContent,'200');
   assert.equal(h.get('metricGrid').children[0].children[1].textContent,'200 blocks');
+});
+
+test('an idle dashboard stops displaying values at the projection expiry',async()=>{
+  const h=harness();
+  h.pending.shift()(response(100));
+  await flush();
+  h.expire();
+  assert.equal(h.get('metricGrid').children.length,0);
+  assert.match(h.get('readiness').textContent,/unavailable/);
 });

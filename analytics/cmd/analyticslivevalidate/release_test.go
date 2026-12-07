@@ -27,7 +27,7 @@ func retainedFixture(t *testing.T) (releaseManifest, releaseReport) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	overview := httpapi.Overview{Ready: true, Status: httpapi.Status{ChainID: 420, GenesisHash: hash, IndexedHeight: 100, IndexedAt: now,
+	overview := httpapi.Overview{Ready: true, Status: httpapi.Status{ChainID: 420, GenesisHash: hash, IndexedHeight: 100, IndexedAt: now, FreshUntil: now.Add(time.Minute),
 		IndexedHeadHash: hash, FinalityMode: "head", SnapshotID: s.ID}, Metrics: list, Snapshot: s}
 	var checks []check
 	for _, name := range probeNames {

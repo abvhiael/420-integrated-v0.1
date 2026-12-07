@@ -16,7 +16,7 @@ const server = createServer(async (req,res) => {
     if (phase === 'overlap' && captured === 101) await new Promise(r=>setTimeout(r,350));
     res.writeHead(status,{'content-type':'application/json'});
     res.end(JSON.stringify(status!==200 ? {ready:false} : {
-      ready:true,status:{stale:false,chainId:420,indexedHeight:captured,finalityMode:'head'},
+      ready:true,status:{stale:false,chainId:420,indexedHeight:captured,finalityMode:'head',freshUntil:new Date(Date.now()+60000).toISOString()},
       metrics:[{label:'Indexed height',value:String(captured),unit:'blocks',provenance:{source:'420Indexer',indexedHeadHash:'hash'},
         methodology:{id:'indexed-height',version:'v1'},window:{kind:'point'}}]
     }));

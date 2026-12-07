@@ -192,7 +192,7 @@ func validateOverview(o httpapi.Overview, d identity, at time.Time) error {
 	if !o.Ready || s.Stale || s.Canonical || s.ChainID != d.ChainID || s.GenesisHash != d.GenesisHash ||
 		s.IndexedHeight != p.IndexedHeight || s.IndexedHeadHash != p.IndexedHeadHash || s.SafeHeight != p.SafeHeight ||
 		s.FinalizedHeight != p.FinalizedHeight || s.FinalityMode != p.FinalityMode || s.Confirmations != p.Confirmations ||
-		!s.IndexedAt.Equal(p.IndexedAt) || at.Sub(p.IndexedAt) < 0 || at.Sub(p.IndexedAt) > 2*time.Minute {
+		!s.IndexedAt.Equal(p.IndexedAt) || !s.FreshUntil.After(at) || at.Sub(p.IndexedAt) < 0 || at.Sub(p.IndexedAt) > 2*time.Minute {
 		return errors.New("overview does not match the fresh approved checkpoint")
 	}
 	if o.Snapshot.SchemaVersion != model.SnapshotSchemaVersion {

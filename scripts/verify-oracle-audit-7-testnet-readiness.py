@@ -2,6 +2,9 @@
 import json
 import pathlib
 import sys
+from subprocess import SubprocessError
+
+from oracle_audit_7_live import check_records, manifest_endpoint, rpc_client, verify_live
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 QUAL = ROOT / "contracts/config/oracle-audit-7-testnet-qualification.json"
@@ -69,9 +72,11 @@ required_ids = {
     "RESTART_REORG_RECONCILIATION",
 }
 checks = q.get("live_checks", [])
-ids = {item.get("id") for item in checks}
-if ids != required_ids:
-    fail(f"live check inventory drift: {sorted(ids)}")
+try:
+    check_records(checks, required_ids)
+except ValueError as exc:
+    fail(str(exc))
+    checks = []
 for item in checks:
     if item.get("required") is not True:
         fail(f"{item.get('id')} not required")
@@ -137,25 +142,18 @@ launch = load(LAUNCH)
 endpoints = load(ENDPOINTS)
 official_exists = OFFICIAL.exists()
 
+live_complete = False
 if official_exists:
-    manifest = load(OFFICIAL)
-    if manifest.get("network", {}).get("environment") != "testnet":
-        fail("official testnet manifest is not testnet")
-    rpc = manifest.get("rpc", {}).get("http", [])
-    if not rpc or any(
-        not isinstance(v, str) or not v.startswith("https://") or "REPLACE" in v or "PLACEHOLDER" in v
-        for v in rpc
-    ):
-        fail("official testnet RPC absent/insecure/placeholder")
-    if not EVIDENCE.exists():
-        fail("official testnet manifest exists but ORACLE-AUDIT-7 live evidence is absent")
-    else:
-        ev = load(EVIDENCE)
-        if ev.get("phase") != "ORACLE-AUDIT-7" or ev.get("status") != "PASS":
-            fail("retained ORACLE-AUDIT-7 evidence is not PASS")
-        ev_ids = {x.get("id") for x in ev.get("live_checks", []) if x.get("status") == "PASS"}
-        if ev_ids != required_ids:
-            fail("not every required Oracle live check is retained as PASS")
+    try:
+        manifest = load(OFFICIAL)
+        _, url = manifest_endpoint(manifest)
+        if EVIDENCE.exists():
+            verify_live(manifest, q, load(EVIDENCE), required_ids, rpc_client(url))
+            live_complete = True
+        elif q.get("live_qualified") is not False:
+            fail("live qualification claimed without retained evidence")
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, SubprocessError) as exc:
+        fail(str(exc) if type(exc) is ValueError else "invalid or unverifiable Oracle live evidence")
 else:
     if EVIDENCE.exists():
         fail("live Oracle evidence exists without official testnet manifest")
@@ -172,6 +170,8 @@ else:
     dep = q.get("deployment_evidence", {})
     nullable = (
         "governance_timelock_address",
+        "governance_timelock_code_hash",
+        "publication_transaction",
         "protocol_registry_address",
         "protocol_registry_code_hash",
         "provider_registry_address",
@@ -235,11 +235,13 @@ if errors:
         print("ERROR:", e, file=sys.stderr)
     raise SystemExit(1)
 
-if official_exists:
-    print("ORACLE_AUDIT_7_READINESS=LIVE_EVIDENCE_RETAINED")
-    print("liveQualificationComplete=true")
+if live_complete:
+    status = "LIVE_EVIDENCE_RETAINED"
+elif official_exists:
+    status = "PENDING_ORACLE_QUALIFICATION"
 else:
-    print("ORACLE_AUDIT_7_READINESS=BLOCKED_OFFICIAL_TESTNET_NOT_LIVE")
-    print("liveQualificationComplete=false")
+    status = "BLOCKED_OFFICIAL_TESTNET_NOT_LIVE"
+print(f"ORACLE_AUDIT_7_READINESS={status}")
+print(f"liveQualificationComplete={str(live_complete).lower()}")
 print("requiredLiveChecks=" + str(len(required_ids)))
 print("retainedEvidence=docs/audit/ORACLE-AUDIT-7-LIVE-TESTNET-EVIDENCE.json")

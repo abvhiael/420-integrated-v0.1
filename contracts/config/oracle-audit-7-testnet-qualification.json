@@ -28,6 +28,8 @@
   },
   "deployment_evidence": {
     "governance_timelock_address": null,
+    "governance_timelock_code_hash": null,
+    "publication_transaction": null,
     "protocol_registry_address": null,
     "protocol_registry_code_hash": null,
     "provider_registry_address": null,

@@ -24,6 +24,7 @@ on:
       - 'docs/apps/oracle/**'
       - 'docs/audit/ORACLE-AUDIT-7-LIVE-TESTNET-EVIDENCE.json'
       - 'scripts/*oracle*'
+      - 'scripts/qualify-pay-regression.py'
       - 'scripts/verify-genesis-interface-layer.py'
       - '.github/workflows/420oracle-audit.yml'
   workflow_dispatch:
@@ -81,9 +82,8 @@ jobs:
       - name: Build Oracle release graph
         working-directory: contracts
         run: forge build src/oracle src/interfaces/IOracle420.sol src/interfaces/IOracleSourceAdapter420.sol src/interfaces/IRandomnessRouter420.sol src/apps/ProtocolRegistry.sol test/Oracle420.t.sol test/Oracle420Epoch.t.sol test/Oracle420Risk.t.sol test/Oracle420Hardening.t.sol test/Oracle420DeploymentBinding.t.sol --sizes
-      - name: Run Oracle suites
-        working-directory: contracts
-        run: forge test --match-path 'test/Oracle420*.t.sol' -vvv
+      - name: Run Oracle suites using their import closure
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Oracle420*.t.sol' --output /tmp/oracle-contracts
       - name: Static security scan
         shell: bash
         run: |
@@ -127,9 +127,8 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
         with:
           version: v1.10.1
-      - name: Run Swap-to-Oracle source adapter integration
-        working-directory: contracts
-        run: forge test --match-path test/SwapTWAPOracle420.t.sol -vvv
+      - name: Run Swap-to-Oracle source adapter integration using its import closure
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/SwapTWAPOracle420.t.sol' --output /tmp/oracle-swap
 
   testnet-readiness:
     runs-on: ubuntu-24.04

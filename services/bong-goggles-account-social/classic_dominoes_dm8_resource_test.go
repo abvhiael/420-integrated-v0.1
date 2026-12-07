@@ -52,7 +52,7 @@ func TestDM8ConcurrentResource(t *testing.T){
     for _,c:=range []ClassicSessionAction{cmd,rival}{c:=c;go func(){<-start;_,err:=sessions.Act(ctx,m.actors[seat],m.id,c);results<-err==nil}()}
     close(start);first,second:=<-results,<-results
     if first==second{t.Error("expected exactly one competing request to commit");return}
-    winner:=cmd;if second&&!first{ /* result order is not command order; determine from durable command rows */ }
+    winner:=cmd // determine the winner from the durable command row
     var committed string;if e=db.QueryRowContext(ctx,"SELECT request_id FROM bg_account_social.classic_session_commands WHERE session_id=$1 AND sequence=$2",m.id,s.Sequence+1).Scan(&committed);e!=nil{t.Error(e);return}
     if committed==other{winner=rival}else if committed!=id{t.Error("unexpected command");return}
     again,e:=sessions.Act(ctx,m.actors[seat],m.id,winner);if e!=nil||again.Sequence!=s.Sequence+1{t.Error("idempotent recovery",e);return}

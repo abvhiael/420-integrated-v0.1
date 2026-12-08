@@ -81,7 +81,7 @@ jobs:
           mkdir -p ../../qualification/dm-6
           node --test test/dominoes-local.test.js test/dominoes-multiplayer.test.js | tee ../../qualification/dm-6/frontend.log
           grep -F 'DM-6 anonymous matches=36' ../../qualification/dm-6/frontend.log
-          grep -Fx '# pass 7' <(sed -E 's/^.*# pass /# pass /' ../../qualification/dm-6/frontend.log)
+          grep -Fx '# pass 7' ../../qualification/dm-6/frontend.log
           grep -F 'DM-10 production authorization, dependency and rollback gates' ../../qualification/dm-6/frontend.log
           grep -Fx '# fail 0' ../../qualification/dm-6/frontend.log
           grep -Fx '# skipped 0' ../../qualification/dm-6/frontend.log
@@ -102,6 +102,17 @@ jobs:
             test "$result" = 1
           fi
           echo 'Frontend secret scan passed' | tee -a ../../qualification/dm-6/security.log
+          # Exercise the actual authorized production build, including existing Backgammon activation.
+          (
+            export CF_PAGES=1 CF_PAGES_BRANCH=main BG_DOMINOES_ACTIVATION=production
+            export BG_DOMINOES_RELEASE_AUTHORIZATION=dm10:1da43764504496aad2d9a2c2ac2056e3caaae5c1:d70860c557fa40bae9854224be1211fbd6e10d95f213ebd652c0f0c99c0954f5
+            export BG_BACKGAMMON_ACTIVATION=production BG_BACKGAMMON_RELEASE_AUTHORIZATION=bg11:064d215949b886f631d2162db5179ce817eee71a:6022dd0387daf5257df72024374d8335726e7ef9d03ec5e90841a88f93c1fed7
+            export BG_SOCIAL_API_URL=https://bonggoggles-social.onrender.com
+            npm run build | tee ../../qualification/dm-6/production-build.log
+            node scripts/verify-account-social-output.mjs enabled | tee ../../qualification/dm-6/production-publication.log
+            node scripts/qualify-web.mjs | tee ../../qualification/dm-6/production-budget.log
+          )
+
           git rev-parse HEAD > ../../qualification/dm-6/frontend-head.txt
           sha256sum ../../qualification/dm-6/*.log ../../qualification/dm-6/frontend-head.txt > ../../qualification/dm-6/frontend.sha256
       - uses: actions/upload-artifact@v4

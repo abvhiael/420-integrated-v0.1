@@ -42,7 +42,7 @@ function transactionState(event){
 function onControllerState(event){
   if(event.type==='readiness'&&!event.ready)setStatus('Client code loaded; deployment materialization pending: '+event.reasons.join(', '));
   if(event.type==='wallet-connected'){state.wallet={account:event.account,chainId:event.chainId};$('#connect-wallet').textContent='Connected '+short(event.account,6);$('#connect-wallet').disabled=true;$('#network-badge').textContent=event.chainId;$('#submit-reviewed').disabled=!state.review;setStatus('Wallet connected on expected network.','ok');if(state.job)renderJob(state.job);}
-  if(event.type==='wallet-invalidated'){state.wallet=null;clearReview();$('#connect-wallet').disabled=false;$('#connect-wallet').textContent='Reconnect wallet';setStatus('Wallet authority invalidated by '+event.reason+'. Reconnect and review again.','error');}
+  if(event.type==='wallet-invalidated'){state.wallet=null;$('#private-result').textContent='';$('#private-result').hidden=true;clearReview();$('#connect-wallet').disabled=false;$('#connect-wallet').textContent='Reconnect wallet';setStatus('Wallet authority invalidated by '+event.reason+'. Reconnect and review again.','error');}
   if(event.type==='discovery')renderDiscovery(event);
   if(event.type==='job')renderJob(event.job);
   if(event.type==='review')renderReview(event.kind,event.intent);
@@ -56,6 +56,7 @@ async function loadConfig(){
   $('#connect-wallet').disabled=!config.features.walletConnection||!config.network.chainId;
   $('#refresh-discovery').disabled=!config.readApi.baseUrl;
   $('#prepare-request').disabled=!config.features.requestCreation;
+  $('#retry-private').hidden=$('#retrieve-private').hidden=!config.privateExecution;
   if(ready.ready){setStatus('420AI client ready. Connect a wallet or browse indexed models.','ok');await state.controller.discover();}
   else setStatus('Client deployed in fail-closed mode pending AI-AUDIT-9 materialization: '+ready.reasons.join(', '));
 }
@@ -63,10 +64,19 @@ $('#connect-wallet').addEventListener('click',async()=>{try{if(!globalThis.ether
 $('#refresh-discovery').addEventListener('click',async()=>{try{setStatus('Refreshing model and deployment discovery…');await state.controller.discover();setStatus('Discovery refreshed.','ok');}catch(e){setStatus(e.message,'error');}});
 $('#request-form').addEventListener('submit',(event)=>{event.preventDefault();try{const input=$('#private-input').value;const pending=state.controller.prepareRequest({modelVersionId:$('#model-version-id').value.trim(),workloadClass:$('#workload-class').value.trim(),privateInput:input,privacyPolicyId:$('#privacy-policy-id').value.trim(),verificationProfileId:$('#verification-profile-id').value.trim(),maxSpend:$('#max-spend').value.trim(),deadline:$('#deadline').value.trim()});$('#private-input').value='';renderReview(pending.kind,pending.intent);setStatus('Request commitment prepared locally. Review before wallet approval.');}catch(e){setStatus(e.message,'error');}});
 $('#clear-review').addEventListener('click',clearReview);
-$('#submit-reviewed').addEventListener('click',async()=>{try{if(!state.review)throw Error('No reviewed transaction');$('#submit-reviewed').disabled=true;setStatus('Simulating reviewed transaction…');await state.controller.submitReviewed();clearReview();if(state.job)await state.controller.loadJob(state.job.jobId);}catch(e){clearReview();setStatus(e.message+' Review cleared; inspect canonical state before preparing another transaction.','error');}});
+$('#submit-reviewed').addEventListener('click',async()=>{try{if(!state.review)throw Error('No reviewed transaction');$('#submit-reviewed').disabled=true;setStatus('Simulating reviewed transaction…');if(state.review.kind==='CREATE')$('#job-id').value=state.review.intent.jobId;await state.controller.submitReviewed();clearReview();if(state.job)await state.controller.loadJob(state.job.jobId);}catch(e){clearReview();setStatus(e.message+' Review cleared; inspect canonical state before preparing another transaction.','error');}});
 $('#job-form').addEventListener('submit',async(event)=>{event.preventDefault();try{setStatus('Loading indexed AI lifecycle…');await state.controller.loadJob($('#job-id').value.trim());setStatus('Indexed AI lifecycle loaded.','ok');}catch(e){setStatus(e.message,'error');}});
 $('#prepare-cancel').addEventListener('click',()=>{try{const p=state.controller.prepareCancel(state.job.jobId);renderReview(p.kind,p.intent);}catch(e){setStatus(e.message,'error');}});
 $('#prepare-dispute').addEventListener('click',()=>{$('#dispute-box').hidden=false;$('#dispute-ref').focus();});
 $('#confirm-dispute-review').addEventListener('click',()=>{try{const p=state.controller.prepareDispute(state.job.jobId,$('#dispute-ref').value.trim());$('#dispute-box').hidden=true;renderReview(p.kind,p.intent);}catch(e){setStatus(e.message,'error');}});
+$('#retry-private').addEventListener('click',async()=>{
+  try{await state.controller.deliverPrivateInput($('#job-id').value.trim());setStatus('Encrypted input delivered.','ok');}
+  catch(e){setStatus(e.message,'error');}
+});
+$('#retrieve-private').addEventListener('click',async()=>{
+  const output=$('#private-result');output.hidden=true;output.textContent='';
+  try{output.textContent=await state.controller.retrievePrivateResult($('#job-id').value.trim());output.hidden=false;}
+  catch(e){setStatus(e.message,'error');}
+});
 window.addEventListener('pagehide',()=>state.controller?.dispose(),{once:true});
 loadConfig().catch(e=>setStatus('Configuration error: '+e.message,'error'));

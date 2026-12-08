@@ -88,6 +88,8 @@ Implement the architecture-named modules that are still absent from current `mai
 - Exercise real wallet -> AI request -> CMP match -> provider execution -> receipt -> verification -> settlement/refund paths.
 - Record tx hashes, deployed addresses, code hashes, Registry publication evidence, provider/runtime logs and recovery drills.
 
+The deployed private execution acceptance run for [PR #1608](https://github.com/abvhiael/420-integrated-v0.1/pull/1608) is deferred to the [420AI testnet handoff](../ROADMAP.md). The testnet run owns the deployed route, worker handoff, verifier, Vault settlement, private retrieval, and public API and Indexer leakage checks. Local HTTP and fixture results remain pre-testnet evidence.
+
 ## AI-AUDIT-12 — Genesis / production release gate
 **BLOCKED until AI-AUDIT-11 is complete. This is post-testnet closeout work and remains on the testnet/release handoff path rather than repository remediation.**
 - Governance/operations acceptance where required.

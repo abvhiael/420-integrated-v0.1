@@ -8,3 +8,5 @@ Operational qualification references:
 
 - [AI deployment operations](../deployment-operations.md)
 - [AI pre-testnet qualification](../pretestnet-qualification.md)
+
+- [Private execution integration](private-execution.md)

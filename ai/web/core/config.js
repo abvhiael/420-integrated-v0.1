@@ -32,6 +32,9 @@ export function validateAiRuntimeConfig420(config){
   if(config.readApi?.schema!=='420-ai-read-v1')throw new Error('unsupported AI read schema');
   address(config.contracts?.jobManager,'contracts.jobManager');
   address(config.contracts?.jobEscrow,'contracts.jobEscrow');
+  if(config.privateExecution!=null&&(!/^04[0-9a-f]{128}$/.test(config.privateExecution.providerPublicKey??'')||
+      !config.network?.chainId||!config.contracts?.jobManager||!config.features?.requestCreation))
+    throw Error('private execution requires a configured provider and Wallet request route');
   const tx=config.transactions??{};
   if(!Number.isInteger(tx.minConfirmations)||tx.minConfirmations<1||tx.minConfirmations>64)throw new Error('transactions.minConfirmations invalid');
   if(!Number.isInteger(tx.pollIntervalMs)||tx.pollIntervalMs<250||tx.pollIntervalMs>30000)throw new Error('transactions.pollIntervalMs invalid');

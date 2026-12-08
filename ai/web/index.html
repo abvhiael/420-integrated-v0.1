@@ -44,7 +44,7 @@
   <section aria-labelledby="request-title">
     <p class="eyebrow">Requester transaction</p>
     <h2 id="request-title">Create AI request</h2>
-    <p class="muted">Your private input is hashed locally into a commitment. Plaintext is not placed in calldata, the public indexer, browser storage, or runtime configuration.</p>
+    <p class="muted">When private execution is configured, Wallet approval releases encrypted input to the provider. Keep this tab open to retrieve the result.</p>
     <form id="request-form">
       <div class="form-grid">
         <label>Model version ID<input id="model-version-id" autocomplete="off" spellcheck="false" required placeholder="0x…"></label>
@@ -74,6 +74,8 @@
     <form id="job-form" class="inline-form">
       <label>Job ID<input id="job-id" required autocomplete="off" spellcheck="false" placeholder="0x…"></label>
       <button type="submit">Load job</button>
+      <button id="retry-private" type="button" hidden>Retry private delivery</button>
+      <button id="retrieve-private" type="button" hidden>Retrieve private result</button>
     </form>
     <article id="job-detail" class="job-detail" aria-live="polite">Enter a job ID to inspect indexed lifecycle state.</article>
     <div class="actions">
@@ -97,6 +99,7 @@
 <footer>
   <p>420AI browser client · no provider credentials or privileged secrets are stored in the page.</p>
 </footer>
+<pre id="private-result" hidden></pre>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

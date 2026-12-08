@@ -47,6 +47,9 @@ function onControllerState(event){
   if(event.type==='job')renderJob(event.job);
   if(event.type==='review')renderReview(event.kind,event.intent);
   if(event.type==='transaction')transactionState(event);
+  if(event.type==='indexer-pending')setStatus('Wallet transaction confirmed. Waiting for the Indexer to catch up.');
+  if(event.type==='indexer-caught-up')setStatus('The Indexer has indexed the Wallet receipt.','ok');
+  if(event.type==='indexer-reorged'){state.job=null;$('#prepare-cancel').disabled=true;$('#prepare-dispute').disabled=true;setStatus('The Wallet receipt block was replaced.','error');}
   if(event.type==='transaction-confirmed'){setStatus(event.kind+' transaction confirmed. Indexed lifecycle will refresh when available.','ok');transactionState({state:'CONFIRMED',confirmations:event.result.confirmations});}
 }
 async function loadConfig(){
@@ -64,7 +67,7 @@ $('#connect-wallet').addEventListener('click',async()=>{try{if(!globalThis.ether
 $('#refresh-discovery').addEventListener('click',async()=>{try{setStatus('Refreshing model and deployment discovery…');await state.controller.discover();setStatus('Discovery refreshed.','ok');}catch(e){setStatus(e.message,'error');}});
 $('#request-form').addEventListener('submit',(event)=>{event.preventDefault();try{const input=$('#private-input').value;const pending=state.controller.prepareRequest({modelVersionId:$('#model-version-id').value.trim(),workloadClass:$('#workload-class').value.trim(),privateInput:input,privacyPolicyId:$('#privacy-policy-id').value.trim(),verificationProfileId:$('#verification-profile-id').value.trim(),maxSpend:$('#max-spend').value.trim(),deadline:$('#deadline').value.trim()});$('#private-input').value='';renderReview(pending.kind,pending.intent);setStatus('Request commitment prepared locally. Review before wallet approval.');}catch(e){setStatus(e.message,'error');}});
 $('#clear-review').addEventListener('click',clearReview);
-$('#submit-reviewed').addEventListener('click',async()=>{try{if(!state.review)throw Error('No reviewed transaction');$('#submit-reviewed').disabled=true;setStatus('Simulating reviewed transaction…');if(state.review.kind==='CREATE')$('#job-id').value=state.review.intent.jobId;await state.controller.submitReviewed();clearReview();if(state.job)await state.controller.loadJob(state.job.jobId);}catch(e){clearReview();setStatus(e.message+' Review cleared; inspect canonical state before preparing another transaction.','error');}});
+$('#submit-reviewed').addEventListener('click',async()=>{try{if(!state.review)throw Error('No reviewed transaction');$('#submit-reviewed').disabled=true;setStatus('Simulating reviewed transaction…');if(state.review.kind==='CREATE')$('#job-id').value=state.review.intent.jobId;await state.controller.submitReviewed();clearReview();}catch(e){clearReview();setStatus(e.message+' Review cleared; inspect canonical state before preparing another transaction.','error');}});
 $('#job-form').addEventListener('submit',async(event)=>{event.preventDefault();try{setStatus('Loading indexed AI lifecycle…');await state.controller.loadJob($('#job-id').value.trim());setStatus('Indexed AI lifecycle loaded.','ok');}catch(e){setStatus(e.message,'error');}});
 $('#prepare-cancel').addEventListener('click',()=>{try{const p=state.controller.prepareCancel(state.job.jobId);renderReview(p.kind,p.intent);}catch(e){setStatus(e.message,'error');}});
 $('#prepare-dispute').addEventListener('click',()=>{$('#dispute-box').hidden=false;$('#dispute-ref').focus();});

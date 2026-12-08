@@ -1,3 +1,4 @@
+import { InvalidAiCursor420 } from './ai-read-model.js';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { INDEXER_API_VERSION_420, type IndexerPublicApi420 } from './api-surface.js';
 import type { QueryDirection420 } from './query-layer.js';
@@ -333,6 +334,7 @@ export async function routeIndexerHttp420(api: IndexerPublicApi420, method: stri
     return error420(404, 'not_found', 'route not found');
   } catch (error) {
     if (error instanceof InvalidRequest420) return error420(400, 'invalid_request', error.message);
+    if (error instanceof InvalidAiCursor420) return error420(400, 'invalid_cursor', error.message);
     if (error instanceof ArbitrationProjectionUnavailable420) return error420(503,'unavailable','Arbitration canonical projection unavailable or reorganized');
     return error420(500, 'internal_error', 'internal server error');
   }

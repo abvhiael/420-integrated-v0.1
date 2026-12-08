@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
 INVENTORY = ROOT / "docs/audit/420AI-AUDIT-10.1-CURRENT-MAIN-INVENTORY.json"
 
+RECONCILIATION_SOURCE = "3f898f28ae31513a40bf9313a505b9e6bbd2c2be"
+RECONCILED_SOURCES = (
+    "contracts/src/ai/AIComputeAdapter420.sol",
+    "contracts/src/ai/AIJobManager.sol",
+)
+
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
 
@@ -21,6 +27,8 @@ def main():
     inventory = json.loads(INVENTORY.read_text())
     sources = sorted((CONTRACTS / "src/ai").glob("*.sol"))
     expected = {r["path"]: r["blob"] for r in inventory["sources"]}
+    for path in RECONCILED_SOURCES:
+        expected[path] = git("rev-parse", f"{RECONCILIATION_SOURCE}:{path}")
     actual = {str(p.relative_to(ROOT)): git("hash-object", str(p)) for p in sources}
     if actual != expected:
         raise SystemExit("AI source inventory drift")
@@ -28,7 +36,8 @@ def main():
     subprocess.run(["forge", "clean"], cwd=CONTRACTS, check=True)
     subprocess.run(["forge", "build", "src/ai"], cwd=CONTRACTS, check=True)
     result = {"schema": "420ai-compiled-abi-inventory-v1", "head": git("rev-parse", "HEAD"),
-              "sourceBaseline": inventory["baseline"], "compiler": {}, "sources": {}}
+              "sourceBaseline": inventory["baseline"], "reconciliationSource": RECONCILIATION_SOURCE,
+              "compiler": {}, "sources": {}}
     queue = list(sources)
     visited = set()
     closure = {}

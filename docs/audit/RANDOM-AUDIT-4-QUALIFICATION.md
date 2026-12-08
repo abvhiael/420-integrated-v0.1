@@ -58,7 +58,7 @@ The Registry profile additionally freezes nonzero metadata, manifest and interfa
 
 ## Current deployment procedure after RANDOM-AUDIT-5.6
 
-Use the current [deployment bundle](../../contracts/config/randomness/random-audit-4-deployment-bundle.json) for the publication commitments. The manifest hash is Keccak-256 over the exact committed bundle bytes. The interface hash is Keccak-256 over the compact, key-sorted compiler ABI for `IRandomnessRouter420`, including the persistent-request interface. The historical label hashes in the original qualification fixture describe that historical run.
+Use the current [deployment bundle](https://github.com/abvhiael/420-integrated-v0.1/blob/c5531afa8f230648a588d60528b62703c4520423/contracts/config/randomness/random-audit-4-deployment-bundle.json) for the publication commitments. The manifest hash is Keccak-256 over the exact committed bundle bytes. The interface hash is Keccak-256 over the compact, key-sorted compiler ABI for `IRandomnessRouter420`, including the persistent-request interface. The historical label hashes in the original qualification fixture describe that historical run.
 
 The active repository commitment is frozen V3. The unsigned V4 source commitment is eligible for explicit local rehearsal only. Use the canonical retained runtimes and initial storage for `0x0428`, `0x0429`, and `0x0434`. Do not redeploy these three Genesis contracts or materialize a fixed router address. Deploy the route/profile registries and router, with governance rooted at the canonical timelock, then register and publish the same router through that timelock.
 

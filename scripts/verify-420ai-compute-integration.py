@@ -38,7 +38,10 @@ for token in [
     "p.providerId != b.computeProviderId",
     "p.payer != b.payer",
     "p.acceptedAmount > b.maxSpend",
-    "p.beneficiary != cp.settlementAccount",
+    "m.priceReservationRef != priceRef",
+    "j.acceptanceRef != m.acceptanceRef",
+    "p.beneficiary == address(0)",
+    "b.beneficiary = p.beneficiary",
     "e.resultCommitment != b.resultCommitment",
     "e.verificationRef != j.verificationRef",
     "e.earnedAmount > b.acceptedPrice",
@@ -53,6 +56,10 @@ for token in [
     "testRefundEvidenceBindsToOriginalCMPJob",
     "testBroadenedSpendOrManifestFailsClosed",
     "testWrongAcceptedProviderOrBeneficiaryFailsClosed",
+    "testLateFundingUsesImmutableCreditAfterAllocationAndProviderSuspension",
+    "testBoundCancellationAndExpiryFollowCMPAndRefundReplaysAreNoOps",
+    "testProviderWinSettlesAfterDisputeOpenedBeforeAIVerification",
+    "testPayerWinRefundsAfterDisputeOpenedBeforeAIVerification",
 ]:
     if token not in test:
         errors.append(f"targeted integration test missing: {token}")
@@ -76,4 +83,4 @@ if errors:
 print("420AI AI-AUDIT-4 ComputeMarket integration qualification PASSED")
 print("verified signed request narrowing, accepted provider/resource/price/payer/beneficiary binding")
 print("verified immutable result/verification/entitlement and settlement/refund evidence binding")
-print("verified AI-AUDIT-5 custody-state reconciliation remains a later boundary")
+print("inventoried regression coverage for delayed funding, canonical termination, and dispute outcomes")

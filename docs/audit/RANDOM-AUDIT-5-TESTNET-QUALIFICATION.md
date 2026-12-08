@@ -7,7 +7,7 @@ Qualification model: **Level 1 retained Randomness + Level 2 app-focused integra
 
 ## Canonical requirement
 
-RANDOM-AUDIT-5 requires the [current Randomness deployment bundle](../../contracts/config/randomness/random-audit-4-deployment-bundle.json) to be exercised on a production-equivalent testnet after network authorization. Follow the [RANDOM-AUDIT-5.6 reconciled deployment procedure](RANDOM-AUDIT-4-QUALIFICATION.md#current-deployment-procedure-after-random-audit-56) for commitment calculation and irreversible binding checks. The unsigned V4 source candidate is scoped to local rehearsal.
+RANDOM-AUDIT-5 requires the [current Randomness deployment bundle](https://github.com/abvhiael/420-integrated-v0.1/blob/c5531afa8f230648a588d60528b62703c4520423/contracts/config/randomness/random-audit-4-deployment-bundle.json) to be exercised on a production-equivalent testnet after network authorization. Follow the [RANDOM-AUDIT-5.6 reconciled deployment procedure](RANDOM-AUDIT-4-QUALIFICATION.md#current-deployment-procedure-after-random-audit-56) for commitment calculation and irreversible binding checks. The unsigned V4 source candidate is scoped to local rehearsal.
 
 1. deploy the exact route registry, profile registry and router artifacts;
 2. verify live runtime/code and frozen RandomnessRegistry storage/identity;

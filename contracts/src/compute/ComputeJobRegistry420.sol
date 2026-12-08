@@ -274,7 +274,7 @@ contract ComputeJobRegistry420 {
         if (j.status == Status.NONE) revert UnknownJob();
         if (j.revision != expectedRevision) revert StaleRevision();
         if (msg.sender != j.owner) revert Unauthorized();
-        if (j.status != Status.FUNDED && j.status != Status.MATCHED && j.status != Status.ACCEPTED)
+        if (j.status != Status.CREATED && j.status != Status.FUNDED && j.status != Status.MATCHED && j.status != Status.ACCEPTED)
             revert WrongState();
         cancellationRef = keccak256(abi.encode(
             CANCEL_DOMAIN, block.chainid, address(this), jobId, j.requestId, expectedRevision, msg.sender
@@ -288,7 +288,7 @@ contract ComputeJobRegistry420 {
         if (j.status == Status.NONE) revert UnknownJob();
         if (j.revision != expectedRevision) revert StaleRevision();
         if (block.timestamp <= j.deadline) revert BadInput();
-        if (j.status != Status.FUNDED && j.status != Status.MATCHED && j.status != Status.ACCEPTED)
+        if (j.status != Status.CREATED && j.status != Status.FUNDED && j.status != Status.MATCHED && j.status != Status.ACCEPTED)
             revert WrongState();
         expiryRef = keccak256(abi.encode(
             EXPIRY_DOMAIN, block.chainid, address(this), jobId, j.requestId, expectedRevision, j.deadline

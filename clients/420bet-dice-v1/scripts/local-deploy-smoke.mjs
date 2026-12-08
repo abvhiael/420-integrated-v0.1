@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -13,6 +14,8 @@ import {
   zeroAddress,
 } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
+
+import { deployDiceGraph, diceDeploymentSources, loadDiceArtifact } from './deployment-graph.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDir = path.resolve(here, '..');
@@ -61,21 +64,7 @@ function run(command, args, options = {}) {
   if (result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed with ${result.status}`);
 }
 
-function artifact(file, contract, directory = outDir) {
-  const folder = path.join(directory, `${file}.sol`);
-  const candidates = fs.readdirSync(folder).filter(n=>n.endsWith('.json')&&(n===contract+'.json'||n.startsWith(contract+'.')));
-  const required = directory === canonicalOut ? ['randomnessRegistry','profileRegistry','routeRegistry','requestPersistentRandomness'] : ['bindCanonicalAuthority','bindCanonicalProfile','authorization','wagerRegistry'];
-  const matches = candidates.map(n=>JSON.parse(fs.readFileSync(path.join(folder,n),'utf8'))).filter(a=>{
-    if(contract!=='RandomnessRouter420')return true;
-    const methods = new Set(a.abi.filter(e=>e.type==='function').map(e=>e.name));
-    return required.every(n=>methods.has(n)) && !(directory===canonicalOut ? methods.has('bindCanonicalAuthority') : methods.has('requestPersistentRandomness'));
-  });
-  if(matches.length!==1)throw Error('ambiguous or missing artifact '+contract+' '+directory+' candidates='+candidates.join(','));
-  const value=matches[0];
-  const object = value.bytecode?.object;
-  if (!object) throw new Error(`missing bytecode for ${contract}`);
-  return { abi: value.abi, bytecode: object.startsWith('0x') ? object : `0x${object}` };
-}
+const artifact = (file, contract, directory = outDir) => loadDiceArtifact(directory, file, contract, directory === canonicalOut);
 
 async function waitForRpc() {
   for (let attempt = 0; attempt < 100; attempt += 1) {
@@ -86,10 +75,13 @@ async function waitForRpc() {
 }
 
 async function deploy(file, contract, args = [], directory = outDir) {
-  const a = artifact(file, contract, directory);
+  return deployArtifact(contract, artifact(file, contract, directory), args);
+}
+
+async function deployArtifact(contract, a, args) {
   const hash = await wallet.deployContract({ abi: a.abi, bytecode: a.bytecode, args });
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
-  if (!receipt.contractAddress) throw new Error(`${contract} deployment had no contract address`);
+  if (receipt.status !== 'success' || !receipt.contractAddress) throw new Error(`${contract} deployment had no contract address`);
   const address = getAddress(receipt.contractAddress);
   console.log(`deployed ${contract}: ${address}`);
   return { ...a, address };
@@ -110,9 +102,8 @@ let anvil;
 try {
   // Build exactly the local Dice deployment inventory and its imported dependencies.
   // A global forge build on every PR compiles >1,000 unrelated files and can exhaust CI runners.
-  const diceSources = ["src/bet/local/DiceLocalMocks420.sol","src/bet/BetAuthorization420.sol","src/bet/BetModuleRegistry420.sol","src/bet/BetProfileRegistry420.sol","src/bet/BetAccessPolicy420.sol","src/bet/BetOperatorRegistry420.sol","src/bet/BetGameRegistry420.sol","src/bet/VaultAccounting420.sol","src/bet/WithdrawalQueue420.sol","src/bet/BetEconomics420.sol","src/bet/BankrollVault420.sol","src/bet/RiskManager420.sol","src/bet/BetRegistry420.sol","src/bet/WagerRouter420.sol","src/bet/RandomnessRouter420.sol","src/bet/DiceV1420.sol","src/bet/SettlementEngine420.sol","src/bet/DiceV1View420.sol"];
   if (chainId !== 31337) throw new Error('local proof fixture restricted to chain 31337');
-  run('forge', ['build', ...diceSources], { cwd: contractsDir });
+  run('forge', ['build', 'src/bet/local/DiceLocalMocks420.sol', ...diceDeploymentSources], { cwd: contractsDir });
   run('forge', ['build', 'src/randomness/RandomnessRouter420.sol', 'src/bet/local/DiceLocalCanonicalVerifier420.sol', '--out', canonicalOut], { cwd: contractsDir });
   anvil = spawn('anvil', ['--port', port, '--chain-id', String(chainId), '--mnemonic', mnemonic, '--silent'], {
     cwd: repoRoot,
@@ -123,27 +114,25 @@ try {
   if ((await publicClient.getChainId()) !== chainId) throw new Error('unexpected Anvil chain id');
 
   const caps = await deploy('DiceLocalMocks420', 'DiceLocalCapabilityRegistry420', [deployer.address]);
-  const auth = await deploy('BetAuthorization420', 'BetAuthorization420', [caps.address]);
-  const modules = await deploy('BetModuleRegistry420', 'BetModuleRegistry420', [auth.address]);
-  const profiles = await deploy('BetProfileRegistry420', 'BetProfileRegistry420', [auth.address]);
-  const access = await deploy('BetAccessPolicy420', 'BetAccessPolicy420', [auth.address, profiles.address]);
-  const operators = await deploy('BetOperatorRegistry420', 'BetOperatorRegistry420', [auth.address]);
-  const games = await deploy('BetGameRegistry420', 'BetGameRegistry420', [auth.address, modules.address, profiles.address]);
-  const accounting = await deploy('VaultAccounting420', 'VaultAccounting420', [auth.address]);
-  const queue = await deploy('WithdrawalQueue420', 'WithdrawalQueue420', [auth.address]);
   const token = await deploy('DiceLocalMocks420', 'DiceLocalToken420');
-  const economics = await deploy('BetEconomics420', 'BetEconomics420', [auth.address, operators.address, token.address]);
-  const vault = await deploy('BankrollVault420', 'BankrollVault420', [VAULT, token.address, auth.address, accounting.address, queue.address, 86400n]);
-  const risk = await deploy('RiskManager420', 'RiskManager420', [auth.address, profiles.address, accounting.address]);
-  const registry = await deploy('BetRegistry420', 'BetRegistry420', [auth.address]);
-  const wagerRouter = await deploy('WagerRouter420', 'WagerRouter420', [
-    auth.address, games.address, modules.address, operators.address, profiles.address,
-    access.address, economics.address, risk.address, registry.address, vault.address,
-  ]);
-  const randomness = await deploy('RandomnessRouter420', 'RandomnessRouter420', [auth.address, profiles.address, registry.address]);
-  const dice = await deploy('DiceV1420', 'DiceV1420', [registry.address, randomness.address, GAME, GAME_V1, RULESET]);
-  const settlement = await deploy('SettlementEngine420', 'SettlementEngine420', [auth.address, registry.address, risk.address, vault.address, economics.address]);
-  const diceView = await deploy('DiceV1View420', 'DiceV1View420', [registry.address, randomness.address, dice.address]);
+  const graphInputs = {
+    capabilityRegistry: caps.address, asset: token.address, withdrawalCooldown: 86400n,
+    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V1, rulesetId: RULESET,
+  };
+  await assert.rejects(deployDiceGraph(graphInputs, (file, name) => {
+    const compiled = artifact(file, name);
+    if (name !== 'SettlementEngine420') return compiled;
+    return { ...compiled, abi: compiled.abi.map(entry => entry.type === 'constructor'
+      ? { ...entry, inputs: entry.inputs.slice(0, -1) }
+      : entry) };
+  }, () => assert.fail('constructor mismatch must stop all graph broadcasts')), /preflight failed for SettlementEngine420/);
+
+  const {
+    auth, modules, profiles, access, operators, games, accounting, queue, economics, vault, risk,
+    registry, wagerRouter, randomness, dice, settlement, diceView,
+  } = await deployDiceGraph(graphInputs, artifact, deployArtifact);
+  assert.equal(getAddress(await read(wagerRouter, 'economics')), economics.address);
+  assert.equal(getAddress(await read(settlement, 'economics')), economics.address);
 
   const scopeVault = await read(auth, 'scopeForVault', [VAULT]);
   const scopeRandomness = await read(auth, 'scopeForProfile', [RANDOMNESS]);

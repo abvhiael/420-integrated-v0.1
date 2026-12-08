@@ -21,6 +21,9 @@ import (
 
 const CompositionInputsSchemaVersion = 1
 
+// ProtocolRegistry.ComponentType.APPLICATION in the canonical Solidity ABI.
+const registryApplication = 2
+
 var (
 	ErrInvalidCompositionInputs = errors.New("invalid appstore ApplicationView composition inputs")
 	ErrUnknownCompositionApp    = errors.New("ApplicationView input does not match canonical Registry service")
@@ -157,6 +160,9 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 	for _, id := range ids {
 		record := latest[id].record
 		input := byID[id]
+		if doc.Checkpoint.Valid() && record.ComponentType != registryApplication {
+			continue
+		}
 
 		metadata := input.Curation
 		if strings.TrimSpace(metadata.ServiceID) == "" {
@@ -181,6 +187,10 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 			return nil, fmt.Errorf("compose security evidence for %s: %w", id, err)
 		}
 
+		if doc.Checkpoint.Valid() && !record.Active {
+			input.Wallet = WalletInput{}
+			input.Links.Direct = ""
+		}
 		links := input.Links
 		appURL := strings.TrimSpace(input.Wallet.AppURL)
 		directURL := strings.TrimSpace(links.Direct)

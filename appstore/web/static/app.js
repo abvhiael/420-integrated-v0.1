@@ -49,7 +49,7 @@ async function browse(q='', category=''){
   ]);
   const registeredItems=registered.value?.items||[];
   const curatedItems=curated.value?.items||[];
-  const curatedIDs=new Set(curatedItems.map(app=>app.serviceId));
+  const curatedIDs=new Set(curatedItems.flatMap(app=>[app.serviceId,app.registryServiceId]));
   const cards=curatedItems.map(curatedCard).concat(registeredItems.filter(app=>!curatedIDs.has(app.serviceId)).map(appCard));
   const messages=[
     registered.value?.disclaimer,
@@ -83,7 +83,7 @@ async function curatedDetail(id){
         <p class="muted">Service reference: ${esc(app.serviceId)}. Registry and chain state establish contract and settlement provenance.</p>
         <div class="links">
           ${help?`<a href="${esc(help)}" rel="noreferrer">Application guide</a>`:''}
-          <a href="#/app/${encodeURIComponent(app.serviceId)}">Check Registry-backed details</a>
+          <a href="#/app/${encodeURIComponent(app.registryServiceId||app.serviceId)}">Check Registry-backed details</a>
         </div>
       </section>
       <section class="section panel"><h3>Application expressions</h3>

@@ -31,6 +31,7 @@ type FileStore struct {
 
 type fileState struct {
 	Version        uint64                               `json:"version"`
+	RegistryCheckpoint *model.RegistryCheckpoint `json:"registryCheckpoint,omitempty"`
 	Checkpoint     *model.ChainCheckpoint               `json:"checkpoint,omitempty"`
 	Blocks         map[uint64]model.BlockRecord         `json:"blocks"`
 	Transactions   map[string]model.TransactionRecord   `json:"transactions"`
@@ -111,6 +112,10 @@ func (s *FileStore) validateLoadedState() error {
 			}
 		}
 	}
+	if anchor := s.data.RegistryCheckpoint; anchor != nil && !s.registryCheckpointMatchesLocked(*anchor) {
+		return errors.New("persisted Registry checkpoint does not match durable finalized history")
+	}
+
 	s.committed, _ = json.Marshal(s.data)
 	return nil
 }

@@ -18,6 +18,8 @@ import (
 	appstorepublic "github.com/420integrated/420-integrated/appstore/publicservice"
 	appstoreregistry "github.com/420integrated/420-integrated/appstore/registry"
 	appstoreruntime "github.com/420integrated/420-integrated/appstore/runtime"
+	"github.com/420integrated/420-integrated/indexer/model"
+	indexerrpc "github.com/420integrated/420-integrated/indexer/rpc"
 )
 
 const catalogueRefreshInterval = 30 * time.Second
@@ -32,7 +34,15 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	source, err := appstoreregistry.NewIndexerSource(cfg.IndexerURL, cfg.ChainID, cfg.RegistryAddress, 10*time.Second)
+	binding := model.RegistryBinding{
+		ChainID:             cfg.ChainID,
+		GenesisHash:         strings.ToLower(strings.TrimSpace(os.Getenv("APPSTORE_EXPECTED_GENESIS_HASH"))),
+		RegistryAddress:     strings.ToLower(cfg.RegistryAddress),
+		RegistryRuntimeHash: strings.ToLower(strings.TrimSpace(os.Getenv("APPSTORE_REGISTRY_RUNTIME_HASH"))),
+		FinalityMode:        model.RPCFinalized,
+	}
+	rpcClient := indexerrpc.NewClient(cfg.RPCURL, 10*time.Second)
+	source, err := appstoreregistry.NewBoundIndexerSource(cfg.IndexerURL, binding, rpcClient, 10*time.Second)
 	if err != nil {
 		fatal(err)
 	}

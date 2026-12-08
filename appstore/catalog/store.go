@@ -11,6 +11,7 @@ import (
 	"sync"
 
 	appregistry "github.com/420integrated/420-integrated/appstore/registry"
+	"github.com/420integrated/420-integrated/indexer/model"
 )
 
 const SchemaVersion = 1
@@ -22,6 +23,7 @@ var (
 )
 
 type Document struct {
+	Checkpoint      model.RegistryCheckpoint    `json:"checkpoint"`
 	SchemaVersion   int                         `json:"schemaVersion"`
 	ChainID         uint64                      `json:"chainId"`
 	RegistryAddress string                      `json:"registryAddress"`
@@ -147,6 +149,7 @@ func RebuildFromSnapshot(snapshot appregistry.Snapshot) (Document, error) {
 	sortVersions(versions)
 	return Document{
 		SchemaVersion:   SchemaVersion,
+		Checkpoint:      snapshot.Checkpoint,
 		ChainID:         snapshot.ChainID,
 		RegistryAddress: strings.ToLower(strings.TrimSpace(snapshot.RegistryAddress)),
 		FinalizedBlock:  projection.FinalizedBlock(),
@@ -163,6 +166,7 @@ func RestoreProjection(doc Document) (*appregistry.Projection, error) {
 		return nil, err
 	}
 	if err := projection.Rebuild(appregistry.Snapshot{
+		Checkpoint:      doc.Checkpoint,
 		ChainID:         doc.ChainID,
 		RegistryAddress: doc.RegistryAddress,
 		FinalizedBlock:  doc.FinalizedBlock,

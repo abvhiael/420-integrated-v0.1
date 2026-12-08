@@ -2,6 +2,7 @@ package decoder
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/420integrated/420-integrated/indexer/model"
@@ -34,25 +35,41 @@ func trackedProtocolRegistryTopic420(topic string) bool {
 // Registry projection from the store's current canonical indexed history. Rebuilding from
 // canonical logs makes non-finalized rollback/replay naturally discard orphaned Registry events.
 func RebuildProtocolRegistryCatalog420(store RegistryProjectionStore420) (*Catalog, error) {
-	if store == nil { return nil, fmt.Errorf("registry projection store required") }
+	if store == nil {
+		return nil, fmt.Errorf("registry projection store required")
+	}
 	cp, ok, err := store.Checkpoint()
-	if err != nil { return nil, err }
-	if !ok { return NewCatalog(), nil }
-	if cp.ChainID == 0 || cp.IndexedHash == "" { return nil, fmt.Errorf("invalid registry projection checkpoint") }
+	if err != nil {
+		return nil, err
+	}
+	if !ok {
+		return NewCatalog(), nil
+	}
+	if cp.ChainID == 0 || cp.IndexedHash == "" {
+		return nil, fmt.Errorf("invalid registry projection checkpoint")
+	}
 
 	catalog := NewCatalog()
 	decoder := NewRegistryABIDecoder(protocolRegistryTopics420)
 	for height := uint64(0); height <= cp.IndexedHeight; height++ {
 		block, found, err := store.Block(height)
-		if err != nil { return nil, fmt.Errorf("registry projection block %d: %w", height, err) }
-		if !found { return nil, fmt.Errorf("registry projection block %d missing", height) }
+		if err != nil {
+			return nil, fmt.Errorf("registry projection block %d: %w", height, err)
+		}
+		if !found {
+			return nil, fmt.Errorf("registry projection block %d missing", height)
+		}
 		if block.ChainID != cp.ChainID || block.Number != height || block.Hash == "" {
 			return nil, fmt.Errorf("registry projection block %d provenance mismatch", height)
 		}
 		logs, err := store.LogsByBlock(height)
-		if err != nil { return nil, fmt.Errorf("registry projection logs %d: %w", height, err) }
+		if err != nil {
+			return nil, fmt.Errorf("registry projection logs %d: %w", height, err)
+		}
 		for _, log := range logs {
-			if !strings.EqualFold(log.Address, ProtocolRegistryCanonicalAddress420) { continue }
+			if !strings.EqualFold(log.Address, ProtocolRegistryCanonicalAddress420) {
+				continue
+			}
 			if log.ChainID != cp.ChainID || log.BlockNumber != height || !strings.EqualFold(log.BlockHash, block.Hash) {
 				return nil, fmt.Errorf("registry projection log provenance mismatch at block %d", height)
 			}
@@ -64,6 +81,52 @@ func RebuildProtocolRegistryCatalog420(store RegistryProjectionStore420) (*Catal
 			if err := decoder.DecodeAndApply(catalog, log); err != nil {
 				return nil, fmt.Errorf("registry projection decode block %d log %d: %w", height, log.LogIndex, err)
 			}
+		}
+	}
+	return catalog, nil
+}
+
+// DecodeRegistrySnapshot reconstructs the catalogue from a finalized public event set.
+func DecodeRegistrySnapshot(logs []model.LogRecord) (*Catalog, error) {
+	logs = append([]model.LogRecord(nil), logs...)
+	sort.Slice(logs, func(i, j int) bool {
+		if logs[i].BlockNumber != logs[j].BlockNumber {
+			return logs[i].BlockNumber < logs[j].BlockNumber
+		}
+		return logs[i].LogIndex < logs[j].LogIndex
+	})
+	catalog := NewCatalog()
+	decoder := NewRegistryABIDecoder(protocolRegistryTopics420)
+	published := make(map[string]model.LogRecord)
+	profiled := make(map[string]bool)
+	for i, log := range logs {
+		if i > 0 && logs[i-1].BlockNumber == log.BlockNumber && logs[i-1].LogIndex == log.LogIndex {
+			return nil, fmt.Errorf("duplicate Registry log at block %d index %d", log.BlockNumber, log.LogIndex)
+		}
+		if len(log.Topics) == 0 || !trackedProtocolRegistryTopic420(log.Topics[0]) {
+			continue
+		}
+		event, err := decoder.Decode(log)
+		if err != nil {
+			return nil, err
+		}
+		key := serviceKey(event.ServiceID, event.Version)
+		switch event.Kind {
+		case RegistryEventVersionPublished:
+			if _, exists := published[key]; exists {
+				return nil, ErrInvalidVersionHistory
+			}
+			published[key] = log
+		case RegistryEventProfilePublished:
+			version, exists := published[key]
+			if !exists || profiled[key] || version.BlockNumber != log.BlockNumber ||
+				version.TransactionIndex != log.TransactionIndex || !strings.EqualFold(version.TransactionHash, log.TransactionHash) {
+				return nil, ErrInvalidVersionHistory
+			}
+			profiled[key] = true
+		}
+		if err := catalog.ApplyRegistryEvent(event); err != nil {
+			return nil, err
 		}
 	}
 	return catalog, nil

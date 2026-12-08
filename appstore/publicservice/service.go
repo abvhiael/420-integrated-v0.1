@@ -80,6 +80,8 @@ func (s *Service) Handler() http.Handler {
 	mux.HandleFunc("GET /readyz", s.handleReady)
 	mux.Handle("GET /v1/apps/curated", s.limit(s.genesis))
 	mux.Handle("/v1/apps", s.limit(http.HandlerFunc(s.handleAPI)))
+	mux.Handle("/v1/app-history", s.limit(http.HandlerFunc(s.handleAPI)))
+	mux.Handle("/v1/app-history/", s.limit(http.HandlerFunc(s.handleAPI)))
 	mux.Handle("/v1/apps/", s.limit(http.HandlerFunc(s.handleAPI)))
 	mux.Handle("/", s.web)
 	return securityHeaders(mux)
@@ -108,6 +110,7 @@ func (s *Service) handleReady(w http.ResponseWriter, _ *http.Request) {
 }
 
 func (s *Service) handleAPI(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
 	assessment := s.assessment()
 	if assessment.Mode == hardening.ModeBlocked || !assessment.CanServeCanonical || !assessment.CanBrowse {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{

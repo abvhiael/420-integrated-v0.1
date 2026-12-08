@@ -21,6 +21,7 @@
     "verificationMode": "registry-or-signed-manifest"
   },
   "services": [],
+  "appstoreLaunch": null,
   "features": {
     "readOnlyPortfolio": true,
     "smartAccountDiscovery": true,

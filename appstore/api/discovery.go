@@ -10,6 +10,7 @@ import (
 
 	"github.com/420integrated/420-integrated/appstore/curation"
 	"github.com/420integrated/420-integrated/appstore/hardening"
+	"github.com/420integrated/420-integrated/appstore/registry"
 	"github.com/420integrated/420-integrated/appstore/security"
 	"github.com/420integrated/420-integrated/appstore/wallet"
 )
@@ -25,11 +26,18 @@ type Links struct {
 	Direct   string `json:"direct,omitempty"`
 }
 
+type HistoricalVersion struct {
+	Record registry.VersionRecord `json:"record"`
+	State  string                 `json:"state"`
+}
+
 type ApplicationView struct {
-	Listing     curation.Listing      `json:"listing"`
-	Security    security.Presentation `json:"security"`
-	Wallet      wallet.Presentation   `json:"wallet"`
-	Links       Links                 `json:"links"`
+	State    string                `json:"state,omitempty"`
+	History  []HistoricalVersion   `json:"-"`
+	Listing  curation.Listing      `json:"listing"`
+	Security security.Presentation `json:"security"`
+	Wallet   wallet.Presentation   `json:"wallet"`
+	Links    Links                 `json:"links"`
 }
 
 type Summary struct {
@@ -111,6 +119,8 @@ func (s *Service) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/apps", s.handleBrowse)
 	mux.HandleFunc("GET /v1/apps/search", s.handleSearch)
 	mux.HandleFunc("GET /v1/apps/categories", s.handleCategories)
+	mux.HandleFunc("GET /v1/app-history", s.handleHistoryIndex)
+	mux.HandleFunc("GET /v1/app-history/{serviceID...}", s.handleHistory)
 	// Registry service IDs are slash-delimited (for example
 	// 420/service/alpha/v1), so the detail route must capture the entire
 	// remaining path rather than a single path segment.
@@ -141,7 +151,7 @@ func (s *Service) writeList(w http.ResponseWriter, r *http.Request, query string
 		if category != "" && !contains(view.Listing.Curation.Categories, category) {
 			continue
 		}
-		if activeOnly && !view.Listing.Canonical.Active {
+		if (view.State != "" && view.State != "active") || (activeOnly && !view.Listing.Canonical.Active) {
 			continue
 		}
 		if featuredOnly && !view.Listing.Curation.Featured {
@@ -160,7 +170,10 @@ func (s *Service) writeList(w http.ResponseWriter, r *http.Request, query string
 	if limit > 100 {
 		limit = 100
 	}
-	start := (page - 1) * limit
+	start := len(items)
+	if page-1 <= len(items)/limit {
+		start = (page - 1) * limit
+	}
 	if start > len(items) {
 		start = len(items)
 	}
@@ -187,9 +200,53 @@ func (s *Service) handleDetail(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, DetailResponse{Application: view, Disclaimer: discoveryDisclaimer})
 }
 
+func (s *Service) handleHistoryIndex(w http.ResponseWriter, _ *http.Request) {
+	items := make([]string, 0)
+	for id, view := range s.byID {
+		if len(view.History) != 0 {
+			items = append(items, id)
+		}
+	}
+	sort.Strings(items)
+	writeJSON(w, http.StatusOK, struct {
+		Items []string `json:"items"`
+	}{items})
+}
+
+func (s *Service) handleHistory(w http.ResponseWriter, r *http.Request) {
+	id := strings.ToLower(strings.TrimSpace(r.PathValue("serviceID")))
+	view, ok := s.byID[id]
+	if !ok {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "application not found"})
+		return
+	}
+	entries := append([]HistoricalVersion{}, view.History...)
+	if raw := r.URL.Query().Get("version"); raw != "" {
+		version, err := strconv.ParseUint(raw, 10, 32)
+		if err != nil || version == 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid historical version"})
+			return
+		}
+		for _, entry := range entries {
+			if entry.Record.Version == uint32(version) {
+				writeJSON(w, http.StatusOK, entry)
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "historical version not found"})
+		return
+	}
+	writeJSON(w, http.StatusOK, struct {
+		Items []HistoricalVersion `json:"items"`
+	}{entries})
+}
+
 func (s *Service) handleCategories(w http.ResponseWriter, _ *http.Request) {
 	seen := map[string]struct{}{}
 	for _, view := range s.byID {
+		if view.State != "" && view.State != "active" {
+			continue
+		}
 		for _, category := range view.Listing.Curation.Categories {
 			seen[strings.ToLower(category)] = struct{}{}
 		}

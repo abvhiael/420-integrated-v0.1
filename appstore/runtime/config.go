@@ -14,6 +14,8 @@ type Config struct {
 	RegistryAddress string
 	CatalogueStore  string
 	ViewInputs      string
+	LaunchPolicy    string
+	WalletReceiver  string
 	VerifyURL       string
 	ListenAddr      string
 }

@@ -46,8 +46,9 @@ type ViewInput struct {
 }
 
 type CompositionInputs struct {
-	SchemaVersion int         `json:"schemaVersion"`
-	Applications  []ViewInput `json:"applications,omitempty"`
+	LaunchPolicy  *wallet.LaunchPolicy `json:"-"`
+	SchemaVersion int                  `json:"schemaVersion"`
+	Applications  []ViewInput          `json:"applications,omitempty"`
 }
 
 type ViewSet struct {
@@ -123,11 +124,16 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 		return nil, fmt.Errorf("%w: canonical catalogue validation failed: %v", ErrInvalidCompositionInputs, err)
 	}
 
+	bound := doc.Checkpoint.Valid()
 	latest := make(map[string]catalogVersion)
+	applicationHistory := make(map[string][]appregistry.VersionRecord)
 	for _, record := range doc.Versions {
 		id := strings.ToLower(strings.TrimSpace(record.ServiceID))
 		if id == "" {
 			return nil, ErrInvalidCompositionInputs
+		}
+		if bound && record.ComponentType == registryApplication {
+			applicationHistory[id] = append(applicationHistory[id], record)
 		}
 		current, ok := latest[id]
 		if !ok || record.Version > current.record.Version {
@@ -160,8 +166,22 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 	for _, id := range ids {
 		record := latest[id].record
 		input := byID[id]
-		if doc.Checkpoint.Valid() && record.ComponentType != registryApplication {
-			continue
+		state := ""
+		var historical []HistoricalVersion
+		if bound {
+			records := applicationHistory[id]
+			if len(records) == 0 {
+				continue
+			}
+			sort.Slice(records, func(i, j int) bool { return records[i].Version > records[j].Version })
+			latestVersion := record.Version
+			record = records[0]
+			state = versionState(record, latestVersion)
+			for _, entry := range records {
+				if status := versionState(entry, latestVersion); status != "active" {
+					historical = append(historical, HistoricalVersion{Record: entry, State: status})
+				}
+			}
 		}
 
 		metadata := input.Curation
@@ -187,44 +207,55 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 			return nil, fmt.Errorf("compose security evidence for %s: %w", id, err)
 		}
 
-		if doc.Checkpoint.Valid() && !record.Active {
-			input.Wallet = WalletInput{}
-			input.Links.Direct = ""
-		}
 		links := input.Links
-		appURL := strings.TrimSpace(input.Wallet.AppURL)
-		directURL := strings.TrimSpace(links.Direct)
-		if appURL == "" {
-			appURL = directURL
-		}
-		if directURL == "" {
-			links.Direct = appURL
-			directURL = appURL
-		}
-		if appURL != "" && directURL != "" && appURL != directURL {
-			return nil, fmt.Errorf("%w: wallet/direct URL mismatch for %s", ErrInvalidCompositionInputs, id)
-		}
-
 		var walletView wallet.Presentation
-		if appURL != "" {
-			walletView, err = wallet.Build(wallet.Request{
-				ChainID:              chainID,
-				ServiceID:            id,
-				AppURL:               appURL,
-				Action:               input.Wallet.Action,
-				Permissions:          input.Wallet.Permissions,
-				Capabilities:         input.Wallet.Capabilities,
-				RequiresConfirmation: input.Wallet.RequiresConfirmation,
-			})
-			if err != nil {
-				return nil, fmt.Errorf("compose wallet handoff for %s: %w", id, err)
+		if bound {
+			links.Direct = ""
+			if state == "active" {
+				walletView = wallet.Presentation{
+					URI:                   inputs.LaunchPolicy.URI(doc.Checkpoint, id, record.Version),
+					Permissions:           input.Wallet.Permissions,
+					Capabilities:          input.Wallet.Capabilities,
+					AuthorizationBoundary: "420Wallet/Smart Accounts",
+				}
 			}
-		} else if strings.TrimSpace(input.Wallet.Action) != "" || len(input.Wallet.Permissions) != 0 || len(input.Wallet.Capabilities) != 0 || input.Wallet.RequiresConfirmation {
-			return nil, fmt.Errorf("%w: wallet metadata requires app URL for %s", ErrInvalidCompositionInputs, id)
+		} else {
+			appURL := strings.TrimSpace(input.Wallet.AppURL)
+			directURL := strings.TrimSpace(links.Direct)
+			if appURL == "" {
+				appURL = directURL
+			}
+			if directURL == "" {
+				links.Direct = appURL
+				directURL = appURL
+			}
+			if appURL != "" && directURL != "" && appURL != directURL {
+				return nil, fmt.Errorf("%w: wallet/direct URL mismatch for %s", ErrInvalidCompositionInputs, id)
+			}
+
+			if appURL != "" {
+				walletView, err = wallet.Build(wallet.Request{
+					ChainID:              chainID,
+					ServiceID:            id,
+					AppURL:               appURL,
+					Action:               input.Wallet.Action,
+					Permissions:          input.Wallet.Permissions,
+					Capabilities:         input.Wallet.Capabilities,
+					RequiresConfirmation: input.Wallet.RequiresConfirmation,
+				})
+				if err != nil {
+					return nil, fmt.Errorf("compose wallet handoff for %s: %w", id, err)
+				}
+			} else if strings.TrimSpace(input.Wallet.Action) != "" || len(input.Wallet.Permissions) != 0 || len(input.Wallet.Capabilities) != 0 || input.Wallet.RequiresConfirmation {
+				return nil, fmt.Errorf("%w: wallet metadata requires app URL for %s", ErrInvalidCompositionInputs, id)
+			}
+
 		}
 
 		view := ApplicationView{
 			Listing:  listing,
+			State:    state,
+			History:  historical,
 			Security: sec,
 			Wallet:   walletView,
 			Links:    links,
@@ -250,6 +281,7 @@ func cloneApplicationViews(in []ApplicationView) []ApplicationView {
 	out := make([]ApplicationView, len(in))
 	for i, view := range in {
 		out[i] = view
+		out[i].History = append([]HistoricalVersion(nil), view.History...)
 		out[i].Listing.Curation.Categories = append([]string(nil), view.Listing.Curation.Categories...)
 		out[i].Listing.Curation.Screenshots = append([]string(nil), view.Listing.Curation.Screenshots...)
 		if view.Listing.Curation.Presentation != nil {
@@ -265,4 +297,14 @@ func cloneApplicationViews(in []ApplicationView) []ApplicationView {
 		out[i].Wallet.HighRiskActions = append([]string(nil), view.Wallet.HighRiskActions...)
 	}
 	return out
+}
+
+func versionState(record appregistry.VersionRecord, latest uint32) string {
+	if record.Version != latest {
+		return "superseded"
+	}
+	if !record.Active {
+		return "inactive"
+	}
+	return "active"
 }

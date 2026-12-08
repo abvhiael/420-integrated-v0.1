@@ -7,9 +7,13 @@ import {
   type Transport,
   type WalletClient,
   parseEventLogs,
+  keccak256,
+  toBytes,
   zeroAddress,
 } from 'viem';
-import { diceAbi, diceViewAbi, wagerRouterAbi } from './abis.js';
+import { canonicalDicePlacementAbi, diceAbi, diceViewAbi, wagerRouterAbi } from './abis.js';
+
+export const CANONICAL_DICE_VERSION = keccak256(toBytes('420BET.GAME.DICE.V2'));
 
 const erc20Abi = [
   {
@@ -94,23 +98,32 @@ export class DiceV1Client420 {
     });
   }
 
+  async quoteGross(stake: bigint, rollUnder: boolean, threshold: number): Promise<bigint> {
+    return this.publicClient.readContract({
+      address: this.addresses.dice, abi: diceAbi, functionName: 'quoteGross', args: [stake, rollUnder, threshold],
+    });
+  }
+
   async placeWager(request: PlaceDiceWagerRequest): Promise<PlacedDiceWager> {
     const paramsHash = await this.hashParams(request.params);
-    const transactionHash = await this.walletClient.writeContract({
+    const args = {
+      operatorId: request.operatorId,
+      gameVersionId: request.gameVersionId,
+      stake: request.stake,
+      maxGrossPayout: request.maxGrossPayout,
+      paramsHash,
+      correlationKey: request.correlationKey,
+      deadline: request.deadline,
+    };
+    const target = {
       address: this.addresses.wagerRouter,
-      abi: wagerRouterAbi,
-      functionName: 'placeWager',
-      args: [{
-        operatorId: request.operatorId,
-        gameVersionId: request.gameVersionId,
-        stake: request.stake,
-        maxGrossPayout: request.maxGrossPayout,
-        paramsHash,
-        correlationKey: request.correlationKey,
-        deadline: request.deadline,
-      }],
       value: this.addresses.asset === zeroAddress ? request.stake : 0n,
-    });
+    };
+    const transactionHash = request.gameVersionId === CANONICAL_DICE_VERSION
+      ? await this.walletClient.writeContract({
+          ...target, abi: canonicalDicePlacementAbi, functionName: 'placeDiceWager', args: [args, request.params],
+        })
+      : await this.walletClient.writeContract({ ...target, abi: wagerRouterAbi, functionName: 'placeWager', args: [args] });
 
     const receipt = await this.publicClient.waitForTransactionReceipt({ hash: transactionHash });
     const events = parseEventLogs({

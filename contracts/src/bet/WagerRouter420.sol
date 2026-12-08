@@ -16,6 +16,7 @@ import "./BetRegistry420.sol";
 import "./BetTypes420.sol";
 import "./RiskManager420.sol";
 import "./KenoV1420.sol";
+import "./DiceV2420.sol";
 import "./KenoPaytableAuthority420.sol";
 import "./PlinkoV1420.sol";
 import "./PlinkoPaytableAuthority420.sol";
@@ -381,12 +382,27 @@ contract WagerRouter420 is I420System {
         return _placeWager(request);
     }
 
+    function diceV2Resolver() public view returns (DiceV2420 resolver) {
+        BetGameRegistry420.GameVersion memory game = games.getGame(BetIds420.DICE_V2);
+        resolver = DiceV2420(modules.getModule(game.moduleVersionId).implementation);
+        if (!resolver.matchesVersion(game.gameId, game.rulesetId, address(betRegistry))) revert InvalidRequest();
+    }
+
+    function placeDiceWager(AcceptanceRequest calldata request, DiceV1420.Params calldata params)
+        external payable nonReentrant returns (bytes32 wagerId, uint256 reservedLiability)
+    {
+        if (request.gameVersionId != BetIds420.DICE_V2) revert InvalidRequest();
+        diceV2Resolver().verifyPlacement(request.stake, request.maxGrossPayout, request.paramsHash, params);
+        return _placeWager(request);
+    }
+
     function placeWager(AcceptanceRequest calldata request)
         external
         payable
         nonReentrant
         returns (bytes32 wagerId, uint256 reservedLiability)
     {
+        if (request.gameVersionId == BetIds420.DICE_V2) revert InvalidRequest();
         bytes32 gameId = games.getGame(request.gameVersionId).gameId;
         if (gameId == KENO_GAME_ID) revert KenoAuthorityRequired();
         if (gameId == PLINKO_GAME_ID) revert PlinkoAuthorityRequired();

@@ -196,6 +196,8 @@ export class DicePlayerShell420 {
         try { this.controller.setBetDraft({ stake: amountInputToBigInt(value) }); } catch { /* keep prior valid draft */ }
         this.render();
       }, editingDisabled),
+    );
+    if (!this.controller.usesCanonicalPayout) grid.append(
       this.input('win gross payout', state.draft.winGrossPayout.toString(), (value) => {
         try { this.controller.setBetDraft({ winGrossPayout: amountInputToBigInt(value) }); } catch { /* keep prior valid draft */ }
         this.render();
@@ -213,7 +215,7 @@ export class DicePlayerShell420 {
     metrics.append(
       this.metric('win chance', `${(chance / 100).toFixed(2)}%`),
       this.metric('stake', this.formatAmount(state.draft.stake)),
-      this.metric('gross win', this.formatAmount(state.draft.winGrossPayout)),
+      this.metric('gross win', this.controller.usesCanonicalPayout ? 'Quoted by contract' : this.formatAmount(state.draft.winGrossPayout)),
     );
     panel.append(metrics);
 

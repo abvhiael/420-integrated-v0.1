@@ -11,6 +11,7 @@ import "./BetRegistry420.sol";
 import "./BetTypes420.sol";
 import "./RiskManager420.sol";
 import "./KenoV1420.sol";
+import "./WagerRouter420.sol";
 import "./PlinkoV1420.sol";
 import "./ReferenceSlotV1420.sol";
 import "./RouletteV1420.sol";
@@ -342,12 +343,35 @@ contract SettlementEngine420 is I420System {
         settlement = _settle(wager, outcome, gross, true);
     }
 
+    WagerRouter420 public diceWagerRouter;
+
+    function bindDiceWagerRouter(WagerRouter420 router) external {
+        if (address(diceWagerRouter) != address(0) || address(router.betRegistry()) != address(registry)
+            || address(router.vault()) != address(vault) || address(router.authorization()) != address(authorization)) {
+            revert InvalidStatus();
+        }
+        if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_GAME_REGISTER,
+            authorization.scopeForGame(BetIds420.DICE_GAME_ID, BetIds420.DICE_V2), 0)) revert Unauthorized();
+        router.diceV2Resolver();
+        diceWagerRouter = router;
+    }
+
+    function settleDice(bytes32 wagerId, DiceV1420.Params calldata params)
+        external nonReentrant returns (BetTypes420.Settlement memory settlement)
+    {
+        BetTypes420.Wager memory wager = registry.getWager(wagerId);
+        if (wager.gameVersionId != BetIds420.DICE_V2) revert InvalidStatus();
+        DiceV1420.Result memory result = diceWagerRouter.diceV2Resolver().resolve(wagerId, params);
+        settlement = _settle(wager, result.outcome, result.grossPayout, true);
+    }
+
     function settle(bytes32 wagerId, BetTypes420.TerminalOutcome outcome, uint256 grossPayout)
         external
         nonReentrant
         returns (BetTypes420.Settlement memory settlement)
     {
         BetTypes420.Wager memory wager = registry.getWager(wagerId);
+        if (wager.gameVersionId == BetIds420.DICE_V2) revert InvalidStatus();
         if (wager.gameId == KENO_GAME_ID) revert KenoCanonicalSettlementRequired();
         if (wager.gameId == PLINKO_GAME_ID) revert PlinkoCanonicalSettlementRequired();
         if (wager.gameId == SLOT_GAME_ID) revert SlotCanonicalSettlementRequired();

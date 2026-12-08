@@ -40,16 +40,17 @@ const id = (value) => keccak256(toBytes(value));
 const COMPONENT_BET = id('420.BET.CORE');
 const VAULT = id('420BET.VAULT.CADC.1');
 const MODULE = id('420BET.MODULE.DICE');
-const MODULE_V1 = id('420BET.MODULE.DICE.V1');
+const MODULE_V2 = id('420BET.MODULE.DICE.V2');
 const GAME = id('420BET.GAME.DICE');
-const GAME_V1 = id('420BET.GAME.DICE.V1');
+const GAME_V2 = id('420BET.GAME.DICE.V2');
 const OPERATOR = id('420BET.OPERATOR.1');
 const RANDOMNESS = id('profile/randomness/v1');
 const RISK = id('profile/risk/v1');
 const SETTLEMENT = id('profile/settlement/v1');
 const ACCESS = id('profile/access/v1');
-const RULESET = id('ruleset/dice/v1');
-const FEE_SCHEDULE = id('420BET.FEES.DICE.V1.ZERO');
+const RULESET = id('ruleset/dice/v2');
+const houseEdgeBps = 100; // Local fixture only.
+const FEE_SCHEDULE = id('420BET.FEES.DICE.V2.ZERO');
 
 const ACTION = Object.fromEntries([
   'VAULT_REGISTER','VAULT_RECORD_DEPOSIT','VAULT_SETTLE_WAGER','VAULT_RESERVE_LIABILITY','VAULT_RELEASE_LIABILITY',
@@ -117,7 +118,7 @@ try {
   const token = await deploy('DiceLocalMocks420', 'DiceLocalToken420');
   const graphInputs = {
     capabilityRegistry: caps.address, asset: token.address, withdrawalCooldown: 86400n,
-    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V1, rulesetId: RULESET,
+    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V2, rulesetId: RULESET, houseEdgeBps,
   };
   await assert.rejects(deployDiceGraph(graphInputs, (file, name) => {
     const compiled = artifact(file, name);
@@ -139,10 +140,10 @@ try {
   const scopeRisk = await read(auth, 'scopeForProfile', [RISK]);
   const scopeSettlement = await read(auth, 'scopeForProfile', [SETTLEMENT]);
   const scopeAccess = await read(auth, 'scopeForProfile', [ACCESS]);
-  const scopeModule = await read(auth, 'scopeForModule', [MODULE, MODULE_V1]);
+  const scopeModule = await read(auth, 'scopeForModule', [MODULE, MODULE_V2]);
   const scopeOperator = await read(auth, 'scopeForOperator', [OPERATOR]);
-  const scopeGame = await read(auth, 'scopeForGame', [GAME, GAME_V1]);
-  const scopeGameVersion = await read(auth, 'scopeForGameVersion', [GAME_V1]);
+  const scopeGame = await read(auth, 'scopeForGame', [GAME, GAME_V2]);
+  const scopeGameVersion = await read(auth, 'scopeForGameVersion', [GAME_V2]);
 
   const allow = async (principal, action, scope) => write(caps, 'setAllowed', [principal, COMPONENT_BET, action, scope, true]);
 
@@ -168,8 +169,8 @@ try {
 
   await allow(deployer.address, ACTION.MODULE_REGISTER, scopeModule);
   await allow(deployer.address, ACTION.MODULE_APPROVE, scopeModule);
-  await write(modules, 'registerModule', [MODULE, MODULE_V1, dice.address, id('module-manifest'), id('module-code')]);
-  await write(modules, 'approve', [MODULE_V1]);
+  await write(modules, 'registerModule', [MODULE, MODULE_V2, dice.address, id('module-manifest'), id('module-code')]);
+  await write(modules, 'approve', [MODULE_V2]);
 
   await allow(deployer.address, ACTION.OPERATOR_REGISTER, scopeOperator);
   await allow(deployer.address, ACTION.OPERATOR_ACTIVATE, scopeOperator);
@@ -180,8 +181,8 @@ try {
   await allow(deployer.address, ACTION.GAME_ACTIVATE, scopeGame);
   await write(games, 'registerGame', [{
     gameId: GAME,
-    gameVersionId: GAME_V1,
-    moduleVersionId: MODULE_V1,
+    gameVersionId: GAME_V2,
+    moduleVersionId: MODULE_V2,
     rulesetId: RULESET,
     randomnessProfileId: RANDOMNESS,
     riskProfileId: RISK,
@@ -198,11 +199,11 @@ try {
   await allow(deployer.address, ACTION.ECONOMICS_CONFIGURE, scopeGameVersion);
   await write(economics, 'configureFeeSchedule', [{
     scheduleId: FEE_SCHEDULE,
-    gameVersionId: GAME_V1,
+    gameVersionId: GAME_V2,
     protocolFeeBps: 0,
     operatorFeeBps: 0,
     protocolRecipient: zeroAddress,
-    manifestHash: id('dice-zero-fee-v1'),
+    manifestHash: id('dice-zero-fee-v2'),
     exists: false,
   }]);
 
@@ -265,7 +266,8 @@ try {
   await allow(player.address, ACTION.PLACE, scopeGame);
   await write(token, 'mint', [player.address, parseEther('100')]);
 
-  await write(games, 'activate', [GAME_V1]);
+  await write(settlement, 'bindDiceWagerRouter', [wagerRouter.address]);
+  await write(games, 'activate', [GAME_V2]);
   fs.mkdirSync(localDir, { recursive: true });
   const sourceCommit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).stdout.trim();
   const manifest = {
@@ -288,7 +290,7 @@ try {
       asset: token.address,
       betAuthorization: auth.address,
     },
-    ids: { gameId: GAME, gameVersionId: GAME_V1, operatorId: OPERATOR },
+    ids: { gameId: GAME, gameVersionId: GAME_V2, operatorId: OPERATOR },
     economics: { feeScheduleId: FEE_SCHEDULE, protocolFeeBps: 0, operatorFeeBps: 0 },
     promotion: {
       deployer: deployer.address,

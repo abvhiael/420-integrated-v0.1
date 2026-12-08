@@ -33,3 +33,10 @@ An `error` state is entered when session authorization fails or a submission/rea
 8. Expose `verifyRoll()` as the player's independent verification view.
 
 Frontend animation has no outcome authority. A UI must never invent a result while `resultAvailable` is false or substitute local parameters when `paramsMatch` is false.
+
+
+## Funded Dice V2
+
+The shared deployment registers Dice V2. Set `DICE_HOUSE_EDGE_BPS` to the governance-approved schedule input for both staging and promotion. The stage manifest records the input and deployed module runtime hash. Promotion checks both before registering the module and binding settlement to the placement router.
+
+Dice V2 quotes a winning gross payout in base units as `floor(stake × (10,000 − houseEdgeBps) / winningRollCount)`. Roll-under has `threshold` winning rolls and roll-over has `10,000 − threshold`. Quotes that do not exceed stake are rejected. `placeDiceWager` verifies the quote and commitment before reserving exactly the quoted gross exposure. Settlers call `settleDice(wagerId, params)` with the committed parameters. `voidExpired` remains available at expiry.

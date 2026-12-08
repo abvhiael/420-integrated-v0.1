@@ -4,6 +4,9 @@ pragma solidity ^0.8.24;
 library BetIds420 {
     bytes32 internal constant COMPONENT_BET = keccak256("420.BET.CORE");
 
+    bytes32 internal constant DICE_GAME_ID = keccak256("420BET.GAME.DICE");
+    bytes32 internal constant DICE_V2 = keccak256("420BET.GAME.DICE.V2");
+
     // Player economic actions.
     bytes32 internal constant ACTION_PLACE = keccak256("BET_PLACE");
     bytes32 internal constant ACTION_GAME_ACTION = keccak256("BET_GAME_ACTION");

@@ -57,7 +57,7 @@ contract DiceV1420 is I420System {
         rulesetId = rulesetId_;
     }
 
-    function systemName() external pure returns (string memory) { return "DiceV1420"; }
+    function systemName() external pure virtual returns (string memory) { return "DiceV1420"; }
     function protocolVersion() external pure returns (uint32) { return 1; }
 
     function hashParams(Params memory params) public view returns (bytes32) {
@@ -77,7 +77,7 @@ contract DiceV1420 is I420System {
 
         bytes32 paramsHash = hashParams(params);
         if (paramsHash != wager.paramsHash) revert ParamsMismatch();
-        if (params.winGrossPayout <= wager.stake || params.winGrossPayout > wager.maxGrossPayout) revert InvalidPayout();
+        _validatePayout(wager.stake, wager.maxGrossPayout, params);
 
         bytes32 root = randomnessRouter.rootOf(wagerId);
         uint16 roll = uint16((uint256(keccak256(abi.encode(ROLL_DOMAIN, wagerId, gameVersionId, rulesetId, root))) % ROLL_SCALE) + 1);
@@ -91,6 +91,10 @@ contract DiceV1420 is I420System {
             paramsHash: paramsHash,
             randomnessRoot: root
         });
+    }
+
+    function _validatePayout(uint256 stake, uint256 maxGross, Params calldata params) internal view virtual {
+        if (params.winGrossPayout <= stake || params.winGrossPayout > maxGross) revert InvalidPayout();
     }
 
     function _validateParams(Params memory params) private pure {

@@ -1,13 +1,20 @@
+export const diceParamsComponents = [
+  { name: 'rollUnder', type: 'bool' },
+  { name: 'threshold', type: 'uint16' },
+  { name: 'winGrossPayout', type: 'uint256' },
+] as const;
+
 export const diceAbi = [
+  {
+    type: 'function', name: 'quoteGross', stateMutability: 'view',
+    inputs: [{ name: 'stake', type: 'uint256' }, { name: 'rollUnder', type: 'bool' }, { name: 'threshold', type: 'uint16' }],
+    outputs: [{ name: '', type: 'uint256' }],
+  },
   {
     type: 'function',
     name: 'hashParams',
     stateMutability: 'view',
-    inputs: [{ name: 'params', type: 'tuple', components: [
-      { name: 'rollUnder', type: 'bool' },
-      { name: 'threshold', type: 'uint16' },
-      { name: 'winGrossPayout', type: 'uint256' }
-    ]}],
+    inputs: [{ name: 'params', type: 'tuple', components: diceParamsComponents}],
     outputs: [{ name: '', type: 'bytes32' }]
   }
 ] as const;
@@ -47,6 +54,12 @@ export const wagerRouterAbi = [
     ]
   }
 ] as const;
+
+export const canonicalDicePlacementAbi = [{
+  ...wagerRouterAbi[0],
+  name: 'placeDiceWager',
+  inputs: [...wagerRouterAbi[0].inputs, { name: 'params', type: 'tuple', components: diceParamsComponents }],
+}] as const;
 
 export const diceViewAbi = [
   {

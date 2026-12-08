@@ -1,4 +1,4 @@
-import { createPublicClient, getAddress, http } from 'viem';
+import { createPublicClient, getAddress, http, keccak256, toBytes } from 'viem';
 import { loadDeploymentManifest } from './deployment-manifest.mjs';
 
 const manifestPath = process.env.DICE_DEPLOYMENT_MANIFEST ?? process.argv[2];
@@ -31,7 +31,7 @@ const systemAbi = [
 ];
 
 const expectedSystems = {
-  dice: 'DiceV1420',
+  dice: manifest.ids.gameVersionId === keccak256(toBytes('420BET.GAME.DICE.V2')) ? 'DiceV2420' : 'DiceV1420',
   diceView: 'DiceV1View420',
   betAuthorization: 'BetAuthorization420',
 };

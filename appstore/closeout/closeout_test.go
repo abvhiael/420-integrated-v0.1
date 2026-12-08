@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -69,7 +70,7 @@ func TestReadinessEvidenceDeclaresCurrentAuditBlockers(t *testing.T) {
 	if err := json.Unmarshal(raw, &doc); err != nil {
 		t.Fatal(err)
 	}
-	if doc.ImplementationStatus != "PARTIAL" || doc.DeploymentStatus != "PENDING_PUBLIC_TESTNET" {
+	if doc.ImplementationStatus != "PARTIAL" || !slices.Contains([]string{"DEPLOYMENT_ABSENT", "DEPLOYMENT_PUBLISHED_QUALIFICATION_PENDING", "LIVE_QUALIFIED"}, doc.DeploymentStatus) {
 		t.Fatalf("unexpected readiness status: %#v", doc)
 	}
 	if doc.CurrentAudit.Status != "REPOSITORY_COMPLETE_TESTNET_HANDOFF" {

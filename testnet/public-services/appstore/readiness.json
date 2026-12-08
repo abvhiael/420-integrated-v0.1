@@ -1,7 +1,8 @@
 {
   "schema": "420-testnet-appstore-readiness-v1",
   "implementation_status": "PARTIAL",
-  "deployment_status": "PENDING_PUBLIC_TESTNET",
+  "deployment_status": "DEPLOYMENT_ABSENT",
+  "live_qualified": false,
   "invariant_coverage": [
     "APP-INV-001",
     "APP-INV-002",

@@ -7,17 +7,21 @@ const script = readFileSync(require.resolve('./static/app.js'), 'utf8');
 const [pay, token] = require('../curation/genesis-apps.json');
 pay.registryServiceId = '0x' + 'a'.repeat(64);
 
-async function render(hash, { registryAvailable = true, app = pay } = {}) {
+async function render(hash, { registryAvailable = true, app = pay, detail } = {}) {
   const route = { innerHTML: '' };
   const requests = [];
   await vm.runInNewContext(script, {
-    URLSearchParams,
+    URLSearchParams, URL,
     location: { hash },
     document: { getElementById: id => id === 'route-content' ? route : { addEventListener() {} } },
     window: { addEventListener() {} },
     fetch: async path => {
       requests.push(path);
       const curated = path.startsWith('/v1/apps/curated');
+      if (path.startsWith('/v1/app-history/')) {
+        return { ok: true, json: async () => ({ items: [{ record: { version: 1, implementation:'0x1234' }, state:'superseded' }] }) };
+      }
+      if (detail) return { ok: true, json: async () => ({ application: detail }) };
       const items = curated ? [app] : [{ serviceId: app.registryServiceId || app.serviceId, active: true, version: 1 }];
       return { ok: curated || registryAvailable, status: 503, json: async () => ({ items }) };
     },
@@ -59,4 +63,28 @@ test('Token is discoverable without duplicating a Registry listing or enabling l
  assert.match(html,/apps\/token\/user-guide\//);assert.match(html,/Check Registry-backed details/);
  for(const e of token.expressions)assert.ok(html.includes(e.name));
  assert.doesNotMatch(html,/Open in 420Wallet|Direct app|Production ready/);
+});
+
+test('registered and historical browser routes stay separate', async () => {
+  const { html: registered } = await render('#/registered');
+  assert.match(registered, /Active registered apps/);
+  assert.doesNotMatch(registered, /Curated Genesis apps/);
+  const { html: history } = await render('#/history/' + pay.registryServiceId);
+  assert.match(history, /Historical versions/);
+  assert.match(history, /Version 1 · superseded/);
+  assert.doesNotMatch(history, /Open in 420Wallet|Direct app/);
+});
+
+test('application detail renders only the supported Wallet receiver for an active release', async () => {
+  const launch = 'https://wallet.example.org/appstore-launch.html#version=1';
+  const detail = { state:'active', listing:{canonical:{serviceId:pay.registryServiceId,version:1,active:true}}, wallet:{uri:launch},
+    links:{direct:'https://curation.example.org/unapproved'} };
+  const { html: active } = await render('#/app/' + pay.registryServiceId, { detail });
+  assert.match(active, /href="https:\/\/wallet.example.org\/appstore-launch.html#version=1"/);
+  assert.doesNotMatch(active, /curation.example.org/);
+  for (const bad of [{...detail,state:'superseded'}, {...detail,wallet:{uri:'420wallet://open'}}, {...detail,wallet:{}}]) {
+    const { html } = await render('#/app/' + pay.registryServiceId, { detail:bad });
+    assert.match(html, /Wallet handoff unavailable/);
+    assert.doesNotMatch(html, /href="[^"]*appstore-launch\.html|href="420wallet:/);
+  }
 });

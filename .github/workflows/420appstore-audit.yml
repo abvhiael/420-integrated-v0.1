@@ -6,6 +6,7 @@ on:
       - 'appstore-remediation-*'
     paths:
       - 'appstore/**'
+      - 'wallet/web/**/appstore-launch*'
       - 'indexer/**'
       - 'contracts/src/apps/ProtocolRegistry.sol'
       - 'contracts/artifacts/ProtocolRegistry.json'
@@ -19,6 +20,7 @@ on:
   pull_request:
     paths:
       - 'appstore/**'
+      - 'wallet/web/**/appstore-launch*'
       - 'indexer/**'
       - 'contracts/src/apps/ProtocolRegistry.sol'
       - 'contracts/artifacts/ProtocolRegistry.json'
@@ -124,7 +126,7 @@ jobs:
           APPSTORE_QUALIFY_REGISTRY: '1'
         run: go test -race -count=1 -v ./appstore/qualification
       - name: Curated catalogue frontend qualification
-        run: node --test appstore/web/catalogue.test.cjs
+        run: node --test appstore/web/catalogue.test.cjs wallet/web/test/appstore-launch.test.js
       - name: AppStore vet
         run: go vet ./appstore/...
       - name: Production entrypoint build

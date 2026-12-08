@@ -18,6 +18,7 @@ import (
 	appstorepublic "github.com/420integrated/420-integrated/appstore/publicservice"
 	appstoreregistry "github.com/420integrated/420-integrated/appstore/registry"
 	appstoreruntime "github.com/420integrated/420-integrated/appstore/runtime"
+	appstorewallet "github.com/420integrated/420-integrated/appstore/wallet"
 	"github.com/420integrated/420-integrated/indexer/model"
 	indexerrpc "github.com/420integrated/420-integrated/indexer/rpc"
 )
@@ -156,6 +157,13 @@ func rebuildApplicationViews(cfg appstoreruntime.Config, lifecycle *appstorecata
 	if err != nil {
 		return err
 	}
+	policy, err := appstorewallet.LoadLaunchPolicy(cfg.LaunchPolicy, cfg.WalletReceiver, cfg.ChainID)
+	if err != nil {
+		return err
+	}
+	if policy.Available(context.Background()) {
+		inputs.LaunchPolicy = policy
+	}
 	if err := views.Rebuild(doc, cfg.ChainID, inputs); err != nil {
 		return err
 	}
@@ -178,6 +186,8 @@ func loadConfig(getenv func(string) string) (appstoreruntime.Config, error) {
 		RegistryAddress: strings.TrimSpace(getenv("APPSTORE_REGISTRY_ADDRESS")),
 		CatalogueStore:  strings.TrimSpace(getenv("APPSTORE_CATALOGUE_STORE")),
 		ViewInputs:      strings.TrimSpace(getenv("APPSTORE_VIEW_INPUTS")),
+		LaunchPolicy:    strings.TrimSpace(getenv("APPSTORE_LAUNCH_POLICY")),
+		WalletReceiver:  strings.TrimSpace(getenv("APPSTORE_WALLET_RECEIVER_URL")),
 		VerifyURL:       strings.TrimSpace(getenv("APPSTORE_VERIFY_URL")),
 		ListenAddr:      strings.TrimSpace(getenv("APPSTORE_LISTEN_ADDR")),
 	}

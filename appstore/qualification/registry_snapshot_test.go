@@ -9,6 +9,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -19,6 +20,7 @@ import (
 	appapi "github.com/420integrated/420-integrated/appstore/api"
 	"github.com/420integrated/420-integrated/appstore/catalog"
 	"github.com/420integrated/420-integrated/appstore/registry"
+	appwallet "github.com/420integrated/420-integrated/appstore/wallet"
 	indexerapi "github.com/420integrated/420-integrated/indexer/api"
 	"github.com/420integrated/420-integrated/indexer/decoder"
 	"github.com/420integrated/420-integrated/indexer/ingest"
@@ -35,7 +37,7 @@ func TestLocalProtocolRegistrySnapshot(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 75*time.Second)
 	defer cancel()
 	dir := t.TempDir()
-	url := startAnvil(t, ctx)
+	rpcURL := startAnvil(t, ctx)
 	address := decoder.ProtocolRegistryCanonicalAddress420
 	var artifact struct {
 		DeployedBytecode string
@@ -54,7 +56,7 @@ func TestLocalProtocolRegistrySnapshot(t *testing.T) {
 	}
 	cast := func(args ...string) string {
 		t.Helper()
-		cmd := exec.CommandContext(ctx, "cast", append(args, "--rpc-url", url)...)
+		cmd := exec.CommandContext(ctx, "cast", append(args, "--rpc-url", rpcURL)...)
 		out, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("cast %s: %v\n%s", args[0], err, out)
@@ -82,7 +84,7 @@ func TestLocalProtocolRegistrySnapshot(t *testing.T) {
 	}
 	cast("rpc", "anvil_mine", "0x4")
 
-	rpcClient := rpc.NewClient(url, time.Second)
+	rpcClient := rpc.NewClient(rpcURL, time.Second)
 	genesis, err := rpcClient.BlockByTag(ctx, 420, "0x0", model.FinalityFinalized, version.Schema)
 	if err != nil {
 		t.Fatal(err)
@@ -191,6 +193,83 @@ func TestLocalProtocolRegistrySnapshot(t *testing.T) {
 			}
 		})
 	}
+	// Use the real AppStore-generated fragment and the production Wallet
+	// resolver against the same deployed Registry over execution RPC.
+	serviceID := views[0].Listing.Canonical.ServiceID
+	release := appwallet.Release{ServiceID: serviceID, Version: 1, Origin: "https://apps.example.org", URL: "https://apps.example.org/launch"}
+	walletConfig, err := json.Marshal(map[string]any{
+		"network": map[string]any{"chainId": 420},
+		"appstoreLaunch": map[string]any{
+			"schema": "420-appstore-launch-v1", "chainId": 420, "registryAddress": address,
+			"genesisHash": genesis.Hash, "registryRuntimeHash": artifact.RuntimeCodeHash,
+			"releases": []appwallet.Release{release},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	releaseConfig, err := json.Marshal(map[string]any{
+		"schema": "420-appstore-launch-v1", "chainId": 420, "releases": []appwallet.Release{release},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	policyPath := filepath.Join(dir, "launch-policy.json")
+	if err := os.WriteFile(policyPath, releaseConfig, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	policy, err := appwallet.LoadLaunchPolicy(policyPath, "https://wallet.example.org/appstore-launch.html", 420)
+	if err != nil {
+		t.Fatal(err)
+	}
+	launchViews, err := appapi.ComposeApplications(first, 420, appapi.CompositionInputs{
+		SchemaVersion: appapi.CompositionInputsSchemaVersion, LaunchPolicy: policy,
+	})
+	if err != nil || len(launchViews) != 1 {
+		t.Fatalf("launch composition: %v", err)
+	}
+	handoff, err := url.Parse(launchViews[0].Wallet.URI)
+	if err != nil || handoff.Fragment == "" {
+		t.Fatalf("Wallet handoff: %v", err)
+	}
+	walletReview := func(want string) {
+		t.Helper()
+		cmd := exec.CommandContext(ctx, "node", "--input-type=module", "-e", `
+import { parseAppStoreLaunch, resolveAppStoreLaunch } from '../../wallet/web/core/appstore-launch.js';
+const [endpoint, handoff, config, expected] = process.argv.slice(1);
+let id = 0;
+const rpc = async (method, params) => {
+  const response = await fetch(endpoint, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params }),
+  });
+  const result = await response.json();
+  if (result.error) throw new Error(result.error.message);
+  return result.result;
+};
+try {
+  const route = await resolveAppStoreLaunch(parseAppStoreLaunch(new URL(handoff).hash), JSON.parse(config), rpc);
+  if (expected !== 'pass' || route.url !== 'https://apps.example.org/launch') throw new Error('Unexpected Wallet continuation');
+} catch (error) {
+  if (expected === 'pass' || !error.message.includes(expected)) throw error;
+}
+`, rpcURL, handoff.String(), string(walletConfig), want)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("Wallet review (%s): %v\n%s", want, err, out)
+		}
+	}
+	t.Run("wallet-active-release", func(t *testing.T) { walletReview("pass") })
+	t.Run("wallet-deprecated-release", func(t *testing.T) {
+		cast("send", "--unlocked", "--from", governance, address, "deprecateService(bytes32)", serviceID)
+		walletReview("inactive or deprecated")
+	})
+	t.Run("wallet-superseded-release", func(t *testing.T) {
+		cast("send", "--unlocked", "--from", governance, address,
+			"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",
+			serviceID, address, hash, "2", "true", "2", hash, hash, hash)
+		walletReview("superseded")
+	})
+
 	checkpoint := first.Checkpoint
 	checkpoint.RegistryRuntimeHash = wrongHash
 	if err := rpcClient.VerifyRegistryCheckpoint(ctx, checkpoint); err == nil || !strings.Contains(err.Error(), "runtime hash mismatch") {

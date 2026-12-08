@@ -45,7 +45,7 @@ test('AI read model fails closed on wrong network and private-field contaminatio
 
 test('AI collection reads use bounded opaque keyset pagination and chain scope',async()=>{
  const db=new QueueDb();
- db.queue.push({rows:[{object_id:h(1),block_number:'9',tx_index:1,log_index:2},{object_id:h(2),block_number:'8',tx_index:1,log_index:1}]});
+ db.queue.push({rows:[{object_id:h(1),block_number:'9',block_hash:h(109),tx_index:1,log_index:2},{object_id:h(2),block_number:'8',tx_index:1,log_index:1}]});
  db.queue.push({rows:[row('JobCreated',{jobId:h(1),requester:a(1),modelVersionId:h(2),workloadClass:h(3),maxSpend:'1',deadline:'9'},9)]});
  const page=await aiJobs420(db,420n,{limit:1},{expectedChainId:420n});
  assert.equal(page.items.length,1);assert.ok(page.nextCursor);assert.match(db.calls[0]!.sql,/with latest/);assert.deepEqual(db.calls[0]!.params?.slice(0,2),['420','jobId']);
@@ -79,4 +79,13 @@ test('AI reputation projection follows Trust-applied evidence counters without i
   row('ReputationApplied',{providerId:h(1),completed:'4',disputed:'1',upheld:'1'},6)
  ]});
  const s=await aiReputationState420(db,420n,h(1));assert.equal(s?.completed,'4');assert.equal(s?.failed,'0');assert.equal(s?.latestEvidenceId,h(2));assert.equal(s?.latestOutcome,h(3));assert.equal('score' in (s??{}),false);
+});
+
+
+test('AI list cursor rejects a replacement block at the same event position',async()=>{
+ const db=new QueueDb();
+ const cursor=[Buffer.from(JSON.stringify({b:'9',t:1,l:2})).toString('base64url'),h(109),'420:jobId:desc'].join('.');
+ db.queue.push({rows:[{block_hash:h(209)}]});
+ await assert.rejects(aiJobs420(db,420n,{cursor}),/stale AI cursor/);
+ assert.equal(db.calls.length,1);
 });

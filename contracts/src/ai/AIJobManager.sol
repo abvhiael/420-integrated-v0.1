@@ -70,6 +70,7 @@ contract AIJobManager is SystemAccess, I420System {
     mapping(bytes32 => uint64) public disputeSequence;
     mapping(bytes32 => mapping(uint64 => DisputeContext)) private _disputeContexts;
     mapping(bytes32 => bool) public disputeReferenceUsed;
+    mapping(bytes32 => bool) public canonicalRequestBound;
     error InvalidDisputeEvidence();
     event DisputeContextRecorded(bytes32 indexed jobId, uint64 indexed sequence, bytes32 indexed disputeRef,
         Status originalStatus, bytes32 computeJobId, bytes32 resultCommitment, bytes32 verificationRef);
@@ -224,6 +225,24 @@ contract AIJobManager is SystemAccess, I420System {
         emit FundingConfirmed(jobId, fundingRef, amount);
     }
 
+    /// @notice Delegate lifecycle authority to the bound CMP request.
+    function recordCanonicalRequestBinding(bytes32 jobId) external onlyComputeAdapter {
+        if (_get(jobId).status != Status.CREATED || canonicalRequestBound[jobId]) revert InvalidTransition();
+        canonicalRequestBound[jobId] = true;
+    }
+
+    /// @notice Mirror a terminal CMP disposition. This grants no refund authority.
+    function confirmCanonicalTermination(bytes32 jobId, Status next) external onlyComputeAdapter {
+        Job storage j = _get(jobId);
+        if (!canonicalRequestBound[jobId] || (next != Status.CANCELLED && next != Status.EXPIRED && next != Status.FAILED))
+            revert InvalidTransition();
+        if (j.status == next) return;
+        if (j.status == Status.DISPUTED || j.status == Status.SETTLED || j.status == Status.REFUNDED
+            || j.status == Status.CANCELLED || j.status == Status.EXPIRED || j.status == Status.FAILED)
+            revert InvalidTransition();
+        _setStatus(jobId, j, next);
+    }
+
     /// @notice Mirror canonical CMP/Vault funding after the bound compute adapter has
     ///         independently verified payer, obligation, funding reference and spend ceiling.
     /// @dev This records no assets and grants no transfer authority.
@@ -302,21 +321,25 @@ contract AIJobManager is SystemAccess, I420System {
     /// @notice Mirror an already-executed canonical CMP payer refund.
     function confirmCanonicalRefund(bytes32 jobId) external onlyComputeAdapter {
         Job storage j = _get(jobId);
-        if (
-            j.status != Status.FUNDED && j.status != Status.EXPIRED && j.status != Status.FAILED
-                
-        ) revert InvalidTransition();
+        bool terminalOrFunded = j.status == Status.CANCELLED || j.status == Status.EXPIRED
+            || j.status == Status.FAILED || j.status == Status.FUNDED;
+        bool missedIntermediate = canonicalRequestBound[jobId] && (
+            j.status == Status.MATCHED || j.status == Status.ACCEPTED || j.status == Status.RUNNING
+                || j.status == Status.RESULT_COMMITTED || j.status == Status.VERIFIED
+        );
+        if (!terminalOrFunded && !missedIntermediate) revert InvalidTransition();
         _setStatus(jobId, j, Status.REFUNDED);
     }
 
     function cancel(bytes32 jobId) external {
         Job storage j = _requester(jobId);
-        if (j.status != Status.CREATED) revert InvalidTransition();
+        if (canonicalRequestBound[jobId] || j.status != Status.CREATED) revert InvalidTransition();
         _setStatus(jobId, j, Status.CANCELLED);
     }
 
     function expire(bytes32 jobId) external {
         Job storage j = _get(jobId);
+        if (canonicalRequestBound[jobId]) revert InvalidTransition();
         if (block.timestamp <= j.deadline) revert InvalidDeadline();
         if (
             j.status != Status.CREATED && j.status != Status.FUNDED && j.status != Status.MATCHED

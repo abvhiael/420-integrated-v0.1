@@ -1,3 +1,20 @@
+import {bytes32Word,keccak256} from './abi.js';
+
+const jobCreated=keccak256('JobCreated(bytes32,address,bytes32,bytes32,uint256,uint64)');
+
+export function validateAiCreatedReceipt420(result,{to,account,intent,data}){
+  const receipt=result.receipt;
+  const words=data.slice(10).match(/.{64}/g);
+  const expected=[jobCreated,intent.jobId.toLowerCase(),'0x'+account.slice(2).padStart(64,'0'),'0x'+bytes32Word(intent.modelVersionId)];
+  const matches=receipt?.logs?.filter(log=>!log.removed&&log.address?.toLowerCase()===to.toLowerCase()&&
+    log.topics?.length===expected.length&&expected.every((topic,index)=>log.topics[index]?.toLowerCase()===topic)&&
+    log.data?.toLowerCase()==='0x'+words[2]+words[6]+words[7])??[];
+  if(receipt?.transactionHash?.toLowerCase()!==result.txHash.toLowerCase()||matches.length!==1)
+    throw Error('confirmed transaction is missing the expected JobCreated event');
+  return {transactionHash:result.txHash.toLowerCase(),blockHash:receipt.blockHash.toLowerCase(),
+    blockNumber:BigInt(receipt.blockNumber).toString()};
+}
+
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 function hexBig(v,label){if(typeof v!=='string'||!/^0x[0-9a-fA-F]+$/.test(v))throw Error('invalid '+label);return BigInt(v);}
 export async function inspectAiTransaction420(provider,txHash,{minConfirmations=1}={}){

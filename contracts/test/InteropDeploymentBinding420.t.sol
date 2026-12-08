@@ -171,7 +171,8 @@ contract InteropDeploymentBinding420Test {
         e.adapter = new InteropReleaseAdapter420(ADAPTER_TYPE, ADAPTER_MANIFEST);
         e.adapter.setSupported(DOMAIN, true);
 
-        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST);
+        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST, address(e.adapter).codehash);
+        e.checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 1 hours);
         e.namespaces.registerNamespace(NAMESPACE, PROVIDER, keccak256("420/IS/LOCAL/SCHEMA/V1"));
 
         bytes32 externalIdHash = keccak256("external/local/1");
@@ -198,7 +199,8 @@ contract InteropDeploymentBinding420Test {
         Env memory e = _deploy();
         e.adapter = new InteropReleaseAdapter420(ADAPTER_TYPE, ADAPTER_MANIFEST);
         e.adapter.setSupported(DOMAIN, true);
-        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST);
+        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST, address(e.adapter).codehash);
+        e.checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 1 hours);
         e.namespaces.registerNamespace(NAMESPACE, PROVIDER, keccak256("schema"));
 
         bytes32 externalId = keccak256("external");
@@ -206,7 +208,7 @@ contract InteropDeploymentBinding420Test {
         bytes32 attestation = keccak256("attestation");
         bytes32 mappingKey = e.adapter.publish(e.namespaces, NAMESPACE, externalId, canonicalId, attestation);
 
-        vm.expectRevert(InteropRouter420.CheckpointUnavailable.selector);
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
         e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, bytes32(0), 0);
 
         bytes32 checkpointHash = e.adapter.checkpoint(
@@ -223,7 +225,7 @@ contract InteropDeploymentBinding420Test {
         e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, keccak256("wrong checkpoint"), 0);
         vm.expectRevert(InteropRouter420.CheckpointUnavailable.selector);
         e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, uint64(block.timestamp + 1));
-        vm.expectRevert(InteropRouter420.ProviderUnavailable.selector);
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
         e.router.resolveCurrent(NAMESPACE, externalId, 1, keccak256("unsupported domain"), checkpointHash, 0);
 
         e.providers.setActive(PROVIDER, false);

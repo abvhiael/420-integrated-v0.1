@@ -104,6 +104,7 @@ need(pub.get("component_id_preimage") == "420/IS/COMPONENT/V1", "420-IS componen
 bootstrap = d.get("bootstrap_policy", {})
 need(bootstrap.get("initial_live_providers") == [], "invented live provider bootstrap")
 need(bootstrap.get("initial_live_namespaces") == [], "invented live namespace bootstrap")
+need(bootstrap.get("initial_live_domains") == [], "invented live domain bootstrap")
 
 for token in [
     "new InteropProviderRegistry420(address(this))",

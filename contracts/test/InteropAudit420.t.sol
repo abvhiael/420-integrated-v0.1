@@ -10,6 +10,8 @@ import "../src/interop/InteropRouter420.sol";
 
 interface VmInteropAudit420 {
     function prank(address) external;
+    function warp(uint256) external;
+    function etch(address, bytes calldata) external;
     function expectRevert(bytes4) external;
 }
 
@@ -90,10 +92,11 @@ contract InteropAudit420Test {
         providers = new InteropProviderRegistry420(address(this));
         adapter = new InteropAuditAdapter420(TYPE, MANIFEST);
         adapter.setSupported(DOMAIN, true);
-        providers.registerProvider(PROVIDER, address(adapter), TYPE, MANIFEST);
+        providers.registerProvider(PROVIDER, address(adapter), TYPE, MANIFEST, address(adapter).codehash);
         namespaces = new InteropNamespaceRegistry420(address(this), address(providers));
         namespaces.registerNamespace(NS, PROVIDER, keccak256("schema/audit"));
         checkpoints = new InteropCheckpointRegistry420(address(providers));
+        checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 1 hours);
         ProtocolRegistry registry = new ProtocolRegistry(address(this));
         router = new InteropRouter420(address(providers), address(namespaces), address(checkpoints), address(registry));
     }
@@ -105,14 +108,15 @@ contract InteropAudit420Test {
             keccak256("provider/wrong"),
             address(wrong),
             keccak256("wrong/type"),
-            keccak256("wrong/manifest")
+            keccak256("wrong/manifest"),
+            address(wrong).codehash
         );
     }
 
     function testProviderRevisionPreservesTypeAndAdvancesRevision() public {
         bytes32 secondManifest = keccak256("manifest/audit/v2");
         InteropAuditAdapter420 second = new InteropAuditAdapter420(TYPE, secondManifest);
-        providers.reviseProvider(PROVIDER, address(second), secondManifest);
+        providers.reviseProvider(PROVIDER, address(second), secondManifest, address(second).codehash);
 
         InteropProviderRegistry420.Provider memory p = providers.provider(PROVIDER);
         require(p.adapter == address(second), "adapter revised");
@@ -127,7 +131,7 @@ contract InteropAudit420Test {
         InteropAuditAdapter420 wrongType =
             new InteropAuditAdapter420(keccak256("adapter/other"), secondManifest);
         vm.expectRevert(InteropProviderRegistry420.InvalidProvider.selector);
-        providers.reviseProvider(PROVIDER, address(wrongType), secondManifest);
+        providers.reviseProvider(PROVIDER, address(wrongType), secondManifest, address(wrongType).codehash);
     }
 
     function testNamespaceAdministrationIsGovernanceBound() public {
@@ -228,6 +232,98 @@ contract InteropAudit420Test {
             keccak256("state/5/2"),
             keccak256("wrong/previous")
         );
+    }
+
+    function testCheckpointDomainRequiresGovernedAdmissionAndAdapterSupport() public {
+        bytes32 newDomain = keccak256("unadmitted");
+        bytes32 state = keccak256("state");
+        adapter.setSupported(newDomain, true);
+        vm.expectRevert(InteropCheckpointRegistry420.DomainUnavailable.selector);
+        adapter.checkpoint(checkpoints, PROVIDER, newDomain, 1, state, bytes32(0));
+
+        vm.prank(ALICE);
+        vm.expectRevert(SystemAccess.Unauthorized.selector);
+        checkpoints.setDomainPolicy(PROVIDER, newDomain, 1 hours);
+
+        adapter.setSupported(newDomain, false);
+        vm.expectRevert(InteropCheckpointRegistry420.DomainUnavailable.selector);
+        checkpoints.setDomainPolicy(PROVIDER, newDomain, 1 hours);
+
+        adapter.setSupported(DOMAIN, false);
+        vm.expectRevert(InteropCheckpointRegistry420.DomainUnavailable.selector);
+        adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 1, state, bytes32(0));
+    }
+
+    function testCheckpointFreshnessAndPolicyCutoverKeepHistoricalHead() public {
+        bytes32 state = keccak256("state");
+        bytes32 first = adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 1, state, bytes32(0));
+        uint256 publishedAt = block.timestamp;
+        vm.warp(publishedAt + 1 hours);
+        require(checkpoints.currentCheckpoint(PROVIDER, DOMAIN).checkpointHash == first, "fresh at boundary");
+        vm.warp(publishedAt + 1 hours + 1);
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        checkpoints.currentCheckpoint(PROVIDER, DOMAIN);
+
+        checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 0);
+        vm.expectRevert(InteropCheckpointRegistry420.DomainUnavailable.selector);
+        adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 2, state, first);
+        checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 2 hours);
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        checkpoints.currentCheckpoint(PROVIDER, DOMAIN);
+        require(checkpoints.latest(PROVIDER, DOMAIN).checkpointHash == first, "historical head preserved");
+
+        bytes32 second = adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 2, state, first);
+        require(checkpoints.currentCheckpoint(PROVIDER, DOMAIN).checkpointHash == second, "fresh policy head");
+    }
+
+    function testApprovedRuntimeAndRotationCutover() public {
+        bytes32 state = keccak256("state");
+        bytes32 first = adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 1, state, bytes32(0));
+        InteropAuditAdapter420 next = new InteropAuditAdapter420(TYPE, MANIFEST);
+        next.setSupported(DOMAIN, true);
+
+        vm.expectRevert(InteropProviderRegistry420.InvalidProvider.selector);
+        providers.reviseProvider(PROVIDER, address(next), MANIFEST, bytes32(uint256(1)));
+        providers.reviseProvider(PROVIDER, address(next), MANIFEST, address(next).codehash);
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        checkpoints.currentCheckpoint(PROVIDER, DOMAIN);
+        vm.expectRevert(InteropCheckpointRegistry420.UnauthorizedAdapter.selector);
+        adapter.checkpoint(checkpoints, PROVIDER, DOMAIN, 2, state, first);
+
+        bytes32 second = next.checkpoint(checkpoints, PROVIDER, DOMAIN, 2, state, first);
+        InteropCheckpointRegistry420.Checkpoint memory head = checkpoints.currentCheckpoint(PROVIDER, DOMAIN);
+        require(head.checkpointHash == second && head.providerRevision == 2, "rotation head");
+
+        vm.etch(address(next), hex"60006000fd");
+        require(!providers.isActiveAdapter(PROVIDER, address(next)), "changed runtime authorized");
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        checkpoints.currentCheckpoint(PROVIDER, DOMAIN);
+    }
+
+    function testGovernanceCorrectionPreservesRevokedMappingAndCannotFork() public {
+        bytes32 externalId = keccak256("external");
+        bytes32 wrong = keccak256("wrong");
+        bytes32 corrected = keccak256("corrected");
+        bytes32 attestation = keccak256("proof");
+        bytes32 reason = keccak256("reason");
+        bytes32 oldKey = adapter.publish(namespaces, NS, externalId, wrong, keccak256("old proof"));
+
+        vm.expectRevert(InteropNamespaceRegistry420.InvalidSupersession.selector);
+        namespaces.correctRevokedMapping(NS, externalId, 1, corrected, attestation, reason);
+        namespaces.revokeMapping(oldKey);
+        vm.prank(ALICE);
+        vm.expectRevert(SystemAccess.Unauthorized.selector);
+        namespaces.correctRevokedMapping(NS, externalId, 1, corrected, attestation, reason);
+
+        bytes32 newKey = namespaces.correctRevokedMapping(NS, externalId, 1, corrected, attestation, reason);
+        InteropNamespaceRegistry420.ExternalMapping memory old = namespaces.externalMapping(oldKey);
+        require(old.status == InteropNamespaceRegistry420.MappingStatus.REVOKED && old.canonicalId == wrong, "old");
+        InteropNamespaceRegistry420.ExternalMapping memory current = namespaces.externalMapping(newKey);
+        require(current.status == InteropNamespaceRegistry420.MappingStatus.ACTIVE, "new active");
+        require(current.canonicalId == corrected && current.supersedesKey == oldKey && current.revision == 2, "link");
+
+        vm.expectRevert(InteropNamespaceRegistry420.InvalidSupersession.selector);
+        namespaces.correctRevokedMapping(NS, externalId, 1, corrected, attestation, reason);
     }
 
     function testRouterResolvesExactRevisionAndStandardVersion() public {

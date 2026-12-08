@@ -77,7 +77,7 @@ def main() -> None:
         "InteropCheckpointRegistry420",
         "InteropRouter420",
         "420/IS/MAPPING/V1",
-        "420/IS/CHECKPOINT/V1",
+        "420/IS/CHECKPOINT/V2",
         "DISC-011",
         "DISC-012",
         "DISC-013",
@@ -113,9 +113,9 @@ def main() -> None:
         "active adapter gate": (namespaces, "providers.isActiveAdapter(n.providerId, msg.sender)"),
         "explicit supersession": (namespaces, "MappingStatus.SUPERSEDED"),
         "explicit revocation": (namespaces, "MappingStatus.REVOKED"),
-        "checkpoint chain binding": (checkpoints, '"420/IS/CHECKPOINT/V1", block.chainid'),
+        "checkpoint chain binding": (checkpoints, '"420/IS/CHECKPOINT/V2", block.chainid'),
         "checkpoint sequence gate": (checkpoints, "sequence != prior.sequence + 1"),
-        "router activation fail-closed": (router, "if (!p.active) return false;"),
+        "router activation fail-closed": (router, "!providers.isActiveAdapter(namespaceRecord.providerId, provider.adapter)"),
     }
     for name, (source, needle) in source_assertions.items():
         if needle not in source:

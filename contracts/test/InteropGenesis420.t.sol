@@ -51,7 +51,7 @@ contract InteropGenesis420Test {
     function setUp() public {
         providers = new InteropProviderRegistry420(address(this));
         adapter = new MockInteropAdapter420(TYPE, MANIFEST);
-        providers.registerProvider(PROVIDER, address(adapter), TYPE, MANIFEST);
+        providers.registerProvider(PROVIDER, address(adapter), TYPE, MANIFEST, address(adapter).codehash);
         namespaces = new InteropNamespaceRegistry420(address(this), address(providers));
         namespaces.registerNamespace(NS, PROVIDER, keccak256("schema/isrc"));
         checkpoints = new InteropCheckpointRegistry420(address(providers));
@@ -61,7 +61,7 @@ contract InteropGenesis420Test {
         MockInteropAdapter420 second = new MockInteropAdapter420(TYPE, keccak256("second"));
         vm.prank(ALICE);
         vm.expectRevert(SystemAccess.Unauthorized.selector);
-        providers.registerProvider(keccak256("other"), address(second), TYPE, keccak256("second"));
+        providers.registerProvider(keccak256("other"), address(second), TYPE, keccak256("second"), address(second).codehash);
         InteropProviderRegistry420.Provider memory p = providers.provider(PROVIDER);
         require(p.active && p.standardVersion == 1 && p.revision == 1, "provider registered");
     }
@@ -85,6 +85,8 @@ contract InteropGenesis420Test {
 
     function testCheckpointSequenceAndHashChainAreStrict() public {
         bytes32 domain = keccak256("domain/app-state");
+        adapter.setSupported(domain, true);
+        checkpoints.setDomainPolicy(PROVIDER, domain, 1 hours);
         bytes32 first = adapter.checkpoint(checkpoints, PROVIDER, domain, 1, keccak256("state/1"), bytes32(0));
         vm.expectRevert(InteropCheckpointRegistry420.InvalidSequence.selector);
         adapter.checkpoint(checkpoints, PROVIDER, domain, 3, keccak256("state/3"), first);

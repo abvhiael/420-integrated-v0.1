@@ -69,24 +69,19 @@ contract InteropRouter420 {
         if (!namespaceRecord.active) revert NamespaceUnavailable();
 
         InteropProviderRegistry420.Provider memory provider = providers.provider(namespaceRecord.providerId);
-        if (
-            domainId == bytes32(0) || !provider.active || provider.adapter.code.length == 0
-                || !I420ISAdapter(provider.adapter).supportsDomain(domainId)
-        ) revert ProviderUnavailable();
+        if (!providers.isActiveAdapter(namespaceRecord.providerId, provider.adapter)) revert ProviderUnavailable();
 
         mappingRecord = namespaces.externalMapping(namespaces.mappingKey(namespaceId, externalIdHash, revision));
         if (mappingRecord.status != InteropNamespaceRegistry420.MappingStatus.ACTIVE) revert MappingUnavailable();
 
-        checkpoint = checkpoints.latest(namespaceRecord.providerId, domainId);
+        checkpoint = checkpoints.currentCheckpoint(namespaceRecord.providerId, domainId);
         if (
-            checkpoint.sequence == 0 || checkpoint.checkpointHash != expectedCheckpointHash
+            checkpoint.checkpointHash != expectedCheckpointHash
                 || checkpoint.publishedAt < minPublishedAt
         ) revert CheckpointUnavailable();
     }
 
     function providerSupports(bytes32 providerId, bytes32 domainId) external view returns (bool) {
-        InteropProviderRegistry420.Provider memory p = providers.provider(providerId);
-        if (!p.active) return false;
-        return I420ISAdapter(p.adapter).supportsDomain(domainId);
+        return checkpoints.providerSupports(providerId, domainId);
     }
 }

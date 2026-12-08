@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateRuntimeConfig} from '../core/runtime-config.js';
+import {validateRuntimeConfig,DOMINOES_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {renderApplicationShell} from '../core/app-shell.js';
 import {resolveRoute} from '../core/routes.js';
 import {normalizeClassicRoom,validDominoesFormat} from '../core/classic-rooms.js';
@@ -63,4 +63,14 @@ test('DM-6 anonymous computer match matrix',()=>{
  const v=g.view(-1);assert.equal(v.phase,'finished');assert.ok(v.scores[v.winnerTeam]>=50);matches++;
  }
  assert.equal(matches,36);console.log('DM-6 anonymous matches='+matches+' actions='+actions);
+});
+
+test('DM-10 production authorization, dependency and rollback gates',async()=>{
+ const base=JSON.parse(await readFile(new URL('../runtime-config.example.json',import.meta.url),'utf8'));
+ const config={...base,environment:'production',appOrigin:'https://bonggoggles.420integrated.org',socialApiUrl:'https://social.example.org',dominoesReleaseAuthorization:DOMINOES_RELEASE_EVIDENCE,features:{...base.features,accountSocial:true,accountGames:true,classicRooms:true,classicCommunications:true,dominoesProduction:true}};
+ assert.equal(validateRuntimeConfig(config).features.dominoesProduction,true);
+ assert.equal(validateRuntimeConfig(config).features.dominoesRestricted,true);
+ for(const flag of ['accountSocial','accountGames','classicRooms','classicCommunications','dominoesProduction'])assert.equal(validateRuntimeConfig({...config,features:{...config.features,[flag]:false}}).features.dominoesProduction,false);
+ for(const auth of [undefined,'invalid'])assert.equal(validateRuntimeConfig({...config,dominoesReleaseAuthorization:auth}).features.dominoesProduction,false);
+ assert.equal(validateRuntimeConfig({...config,socialApiUrl:null}).features.dominoesProduction,false);
 });

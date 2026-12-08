@@ -57,6 +57,8 @@ type DeliveryReceipt struct {
 type privateDeliveryRecord struct {
  Receipt DeliveryReceipt `json:"receipt"`
  Request DeliverySubmit `json:"request"`
+ Attempts int `json:"attempts,omitempty"`
+ RetryAt int64 `json:"retryAt,omitempty"`
 }
 type deliveryDisk struct {
  Schema int `json:"schema"`
@@ -94,8 +96,9 @@ func validateDeliverySubmit(req DeliverySubmit) error {
   e.Finality!="finalized" {return errors.New("invalid finalized event envelope")}
  return nil
 }
-func fileWriteAtomic(name string,data deliveryDisk) error {
+func fileWriteAtomic(name string,data any) error {
  b,err:=json.Marshal(data);if err!=nil{return err}
+ if _,ok:=data.(deliveryDisk);ok && len(b)>8<<20{return errors.New("delivery store at capacity")}
  tmp:=name+"."+randomDeliveryID()+".tmp"
  f,err:=os.OpenFile(tmp,os.O_WRONLY|os.O_CREATE|os.O_EXCL,0600)
  if err!=nil{return err}
@@ -163,6 +166,13 @@ func (s *DeliveryStore) Enqueue(req DeliverySubmit)(DeliveryReceipt,int,error){
   if prior.Request!=req {return DeliveryReceipt{},0,errors.New("idempotency conflict")}
   return prior.Receipt,http.StatusOK,nil
  }
+ for _, prior := range s.data.Records {
+  old := prior.Request
+  if old.Tenant == req.Tenant && old.UserID == req.UserID && old.SubscriptionID == req.SubscriptionID &&
+   old.Recipient == req.Recipient && old.Event.ChainID == req.Event.ChainID && old.Event.EventID == req.Event.EventID {
+   return DeliveryReceipt{},0,errors.New("idempotency conflict")
+  }
+ }
  if len(s.data.Records)>=10000{return DeliveryReceipt{},0,errors.New("delivery store at capacity")}
  r:=DeliveryReceipt{ID:randomDeliveryID(),IdempotencyKey:req.IdempotencyKey,Status:"pending",Version:1}
  next:=deliveryDisk{Schema:1,Records:make(map[string]privateDeliveryRecord,len(s.data.Records)+1)}
@@ -189,7 +199,7 @@ func (s *DeliveryStore) SetStatus(id,status string)(DeliveryReceipt,error){
   if rec.Receipt.Status!="pending"{return DeliveryReceipt{},errors.New("terminal delivery cannot transition")}
   next:=deliveryDisk{Schema:1,Records:make(map[string]privateDeliveryRecord,len(s.data.Records))}
   for k,v:=range s.data.Records{next.Records[k]=v}
-  rec.Receipt.Status=status;rec.Receipt.Version++;next.Records[key]=rec
+  rec.Receipt.Status=status;rec.Receipt.Version++;rec.RetryAt=0;next.Records[key]=rec
   if err:=s.save(next);err!=nil{return DeliveryReceipt{},err}
   return rec.Receipt,nil
  }
@@ -206,6 +216,7 @@ type DeliveryAPI struct{
  authenticate DeliveryAuthenticate
  consent DeliveryConsent
  provenance DeliveryProvenance
+ dispatchMu sync.Mutex
 }
 func NewDeliveryAPI(store *DeliveryStore,authenticate DeliveryAuthenticate,consent DeliveryConsent,provenance DeliveryProvenance)(*DeliveryAPI,error){
  if store==nil||authenticate==nil||consent==nil||provenance==nil{return nil,errors.New("authenticated delivery store, private consent and canonical provenance authorities required")}
@@ -280,14 +291,16 @@ func (a *DeliveryAPI) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if !ok||rec.Request.Tenant!=p.Tenant{
   apiReply(w,404,map[string]string{"error":"not_found"});return
  }
- decision,e:=a.consent(r.Context(),p,rec.Request)
- if e!=nil||!decision.Owner {
+ decision,_:=a.consent(r.Context(),p,rec.Request)
+ if !decision.Owner {
   apiReply(w,403,map[string]string{"error":"scope_denied"});return
  }
  // Consent may be revoked, but the verified owner must still be able
  // to see and cancel the previous delivery receipt.
  if cancelling{
-  receipt,e:=a.store.SetStatus(path,"cancelled")
+  a.dispatchMu.Lock()
+ defer a.dispatchMu.Unlock()
+ receipt,e:=a.store.SetStatus(path,"cancelled")
   if e!=nil{apiReply(w,409,map[string]string{"error":"delivery_terminal"});return}
   apiReply(w,200,receipt);return
  }

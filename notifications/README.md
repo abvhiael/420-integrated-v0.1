@@ -21,43 +21,31 @@ The implementation is under `notifications/`:
 
 The service requires no Notifications-specific smart contract or frozen contract address. The canonical service identifier is `420/service/notifications/v1`; service discovery does not grant protocol authority.
 
-## Required configuration
+## Supported runtime
 
-- `NOTIFICATIONS_CHAIN_ID` — non-zero decimal target chain ID.
-- `NOTIFICATIONS_INDEXER_URL` — qualified public 420Indexer endpoint.
+The supported source is the Go `indexer/cmd/indexer420` finalized Registry snapshot endpoint. Enable it with `INDEXER_EXPECTED_GENESIS_HASH` and `INDEXER_REGISTRY_RUNTIME_HASH` and use an independently qualified execution RPC. The initial in-app allowlist contains the finalized `APPLICATION` registration publication for `420/service/notifications/v1`. Notifications checks its canonical successful receipt and registration profile before recording it.
 
-Optional:
+- `NOTIFICATIONS_CHAIN_ID` is the positive decimal chain ID.
+- `NOTIFICATIONS_INDEXER_URL` names the Go Indexer origin.
+- `NOTIFICATIONS_RPC_URL` names the independent execution RPC.
+- `NOTIFICATIONS_RELEASE_BINDING` names a JSON file with `chainId`, `genesisHash`, `registryAddress`, `registryRuntimeHash`, `finalityMode` set to `rpc-finalized`, `finalizedBlock` and `finalizedHash`. The approved checkpoint is the first replay boundary.
+- `NOTIFICATIONS_INBOX_STORE` is an absolute JSON state path in a private directory on a persistent Linux volume. Run one writer. The initial release retains the latest 128 alerts per owner. The OS lock is released when the process exits.
+- `NOTIFICATIONS_OWNER_CREDENTIALS` names a private JSON object mapping each opaque owner ID to the SHA-256 hex digest of a random, separately provisioned bearer token. Give each owner a different token through a secure channel. The browser keeps it in memory for the page session. Rotating a token retains the same owner ID and inbox.
+- `NOTIFICATIONS_LISTEN_ADDR`, `NOTIFICATIONS_REQUEST_TIMEOUT` and `NOTIFICATIONS_POLL_INTERVAL` default to `:8421`, `5s` and `5s`.
+- Optional `NOTIFICATIONS_WALLET_LAUNCH_POLICY` and `NOTIFICATIONS_WALLET_RECEIVER_URL` use the same approved release pins and HTTPS Wallet review page as AppStore. Wallet resolves the active service and destination independently; an alert grants no execution permission.
+- Private 420Bet delivery is disabled unless the complete credential and provider configuration in [the delivery API guide](runtime/DELIVERY-API.md) is supplied.
 
-- `NOTIFICATIONS_LISTEN_ADDR` — defaults to `:8421`.
-- `NOTIFICATIONS_REQUEST_TIMEOUT` — defaults to `5s`.
+Expose the browser and APIs through a trusted HTTPS edge. The private 420Bet receipt API additionally belongs behind private service ingress. Loopback HTTP to Indexer and RPC is supported for local qualification. `/healthz` reports process liveness. `/readyz` reports qualified ingest and recovers after a successful poll. Owner-authenticated retained inbox data remains readable during an outage, with handoffs suppressed. Preferences default to off. Saving an off preference opts out; saving it on starts delivery of subsequent finalized publications.
 
-## Build and test
+## Build and qualify
 
-From a clean checkout with Go 1.23:
-
-```sh
-go test -count=1 ./notifications/...
-go test -race -count=1 ./notifications/...
-go vet ./notifications/...
-go build ./notifications/cmd/notifications420
-python3 scripts/verify-genesis-dapps.py
-```
-
-The dedicated `420Notifications Audit Qualification` workflow runs the app-local Go qualification against the exact pull-request head.
-
-The service ID is also covered by `contracts/test/NotificationsGenesis420.t.sol` and the repository's normal Solidity qualification.
-
-## Run locally
-
-A reachable, matching-chain public 420Indexer endpoint is required for successful readiness:
+Install the pinned toolchain from `.github/workflows/notifications-audit.yml` and the locked AppStore Playwright Chromium package. Run:
 
 ```sh
-export NOTIFICATIONS_CHAIN_ID=420
-export NOTIFICATIONS_INDEXER_URL=https://indexer.example
-go run ./notifications/cmd/notifications420
+bash scripts/qualify-notifications.sh "$(git rev-parse HEAD)" /path/to/new-evidence-directory
 ```
 
-The runtime exposes liveness/readiness endpoints and the embedded notification centre/API surface. Wrong-chain or unavailable Indexer evidence fails closed.
+The local-stack test uses the production Go Indexer and Notifications executables with Anvil and an explicit Engine-edge fixture for non-Registry native accounting and consensus attribution. It qualifies the actual Registry receipt, restart, pre-finality reorg, outage, owner sessions and Wallet resolver. The private 420Bet worker uses TLS provider fixtures for its local qualification. The workflow publishes a checksum-verified archive on the exact checkout.
 
 ## Authority and privacy
 
@@ -67,7 +55,7 @@ Subscriptions, watchlists, notification history, replay checkpoints and provider
 
 ## Replay, reorg and failure behavior
 
-420Notifications consumes replayable public 420Indexer envelopes through the qualified Notifications adapter boundary. Consumer checkpoints are chain-bound and advance only after successful batch processing. Delivery uses deterministic deduplication plus bounded retry/backoff. Reorg/retraction/supersession is represented as append-only presentation updates; finalized canonical history is never rewritten.
+Notifications consumes the qualified, non-authoritative Go Indexer projection. The first verified poll creates a baseline at the approved checkpoint. Inbox deliveries, opt-in state, and checkpoint advancement use the same atomic write. Only finalized publications are delivered, so a pre-finality reorg cannot produce an inbox item. A conflicting durable finalized block stops ingest. Newer registered versions mark prior inbox items as superseded and remove their Wallet handoff.
 
 A notification provider or the entire Notifications service may fail without blocking the underlying protocol operation. Users and operators must fall back to canonical Wallet, Explorer, RPC or originating-app state.
 
@@ -78,13 +66,13 @@ A production-equivalent testnet sequence is:
 1. freeze the target chain/genesis identity;
 2. deploy and qualify the public 420Indexer;
 3. deploy `notifications420` with the matching chain ID and Indexer URL;
-4. configure real in-app/web/push providers and private endpoint storage;
+4. configure private owner access and a durable inbox, then provision providers for approved optional channels;
 5. exercise subscriptions, replay, deduplication, retry, rate limiting and provider failure isolation;
 6. exercise reorg/retraction/supersession and restart recovery;
 7. verify frontend/backend public URLs, TLS/security headers and service discovery;
 8. retain exact-release deployment, configuration and live evidence.
 
-The current repository readiness record intentionally remains pending until those live steps exist.
+The repository readiness record is `DEPLOYMENT_ABSENT`. See the canonical testnet roadmap for publication and live evidence.
 
 ## Release states
 

@@ -17,6 +17,10 @@
       <button id="refresh" type="button">refresh</button>
     </header>
 
+    <form id="session-form" class="panel">
+      <label>Private inbox access token <input id="access-token" type="password" autocomplete="off" required></label>
+      <button type="submit">Open private inbox</button>
+    </form>
     <section class="toolbar" aria-label="notification filters">
       <label>source <select id="source-filter"><option value="">all</option></select></label>
       <label>severity <select id="severity-filter"><option value="">all</option><option value="info">info</option><option value="warning">warning</option><option value="critical">critical</option></select></label>
@@ -34,14 +38,11 @@
         <h2>preferences</h2>
         <p class="subtle">subscriptions remain private presentation state.</p>
         <form id="preferences-form">
-          <label><input id="channel-in-app" type="checkbox" checked> in-app</label>
-          <label><input id="channel-web" type="checkbox"> web</label>
-          <label><input id="channel-push" type="checkbox"> push</label>
-          <label><input id="promotional-consent" type="checkbox"> promotional notifications</label>
+          <label><input id="channel-in-app" type="checkbox"> in-app Registry alerts</label>
           <button type="submit">save preferences</button>
         </form>
         <hr>
-        <p><strong>security:</strong> notification actions only hand off to 420Wallet or the registered origin. They cannot sign, spend, grant permissions, or bypass confirmation.</p>
+        <p><strong>security:</strong> notification actions open the approved 420Wallet review page. They cannot sign, spend, grant permissions, or bypass confirmation.</p>
       </aside>
     </section>
   </main>

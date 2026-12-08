@@ -4,6 +4,32 @@ on:
   pull_request:
     paths:
       - 'notifications/**'
+      - 'indexer/**'
+      - '420-indexer/**'
+      - 'consensus/storage/**'
+      - 'consensus/engine/**'
+      - 'appstore/registry/**'
+      - 'appstore/wallet/**'
+      - 'appstore/qualification/browser/package*.json'
+      - 'wallet/web/**/appstore-launch*'
+      - 'wallet/web/core/genesis-wallet-integration420.js'
+      - 'wallet/web/core/genesis-app-catalog.js'
+      - 'wallet/web/core/keccak.js'
+      - 'docs/ROADMAP.md'
+      - 'testnet/public-services/notifications/**'
+      - 'testnet/public/state.json'
+      - 'developer-hub/manifests/testnet.json'
+      - 'scripts/qualify-notifications.sh'
+      - 'scripts/qualify-resource-solidity.py'
+      - 'scripts/appstore_readiness.py'
+      - 'scripts/*notifications-readiness.py'
+      - 'contracts/foundry.toml'
+      - 'contracts/src/apps/ProtocolRegistry.sol'
+      - 'contracts/src/interfaces/I420System.sol'
+      - 'contracts/src/interfaces/genesis/IProtocolRegistry420.sol'
+      - 'contracts/src/interfaces/genesis/Types420.sol'
+      - 'contracts/src/system/SystemAccess.sol'
+      - 'contracts/artifacts/ProtocolRegistry.json'
       - 'docs/420NOTIFICATIONS*.md'
       - 'contracts/config/420notifications-genesis.json'
       - 'contracts/src/libraries/ServiceIds420.sol'
@@ -23,26 +49,42 @@ permissions:
 
 jobs:
   notifications:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact qualification head
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Verify exact qualification head
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
-          go-version: '1.23.x'
-      - name: Unit and integration qualification
-        run: go test -count=1 ./notifications/...
-      - name: Race qualification
-        run: go test -race -count=1 ./notifications/...
-      - name: Vet
-        run: go vet ./notifications/...
-      - name: Build notifications420
-        run: go build ./notifications/cmd/notifications420
-      - name: Verify Genesis application/service invariants
-        run: python3 scripts/verify-genesis-dapps.py
+          go-version: '1.23.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.11'
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.0
+      - name: Install pinned Chromium
+        working-directory: appstore/qualification/browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+      - name: Qualify exact Notifications candidate
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/qualify-notifications.sh "$EXPECTED_SHA" "$RUNNER_TEMP/notifications-evidence"
+      - name: Publish verified evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notifications-qualification-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/notifications-evidence/notifications-qualification.zip
+            ${{ runner.temp }}/notifications-evidence/SHA256SUMS
+          if-no-files-found: error

@@ -1,6 +1,6 @@
 # Native 420Notifications delivery HTTP API (pre-testnet)
 
-The Go `notifications/runtime` package now defines a private, native authenticated delivery API that can be mounted by `Service.ConfigureDeliveryAPI(api)` **before** starting the HTTP listener. It is deliberately not enabled by `cmd/notifications420` until the upstream trusted service-identity and recipient consent/ownership sources are configured. With no delivery API attached, the running service exposes only its existing `/healthz` and `/readyz` routes. With an API attached but Indexer qualification not ready, all delivery routes return 503.
+The Go runtime provides a private 420Bet delivery API and a supervised provider worker behind explicit configuration. Both use the pinned Indexer readiness gate. The general in-app inbox uses separate owner credentials and state. Expose private delivery routes through service-to-service ingress.
 
 ## Routes
 
@@ -44,24 +44,26 @@ A receipt contains `deliveryId`, `idempotencyKey`, `status` (`pending`, `deliver
 
 `OpenDeliveryStore(path)` uses a private absolute filesystem path, a `0600` atomic/fsynced JSON file, a single-writer directory lock, bounded record retention and fail-closed startup if the file or its permissions are corrupt/unsafe. Do not share this store between instances; it is intended for explicitly supervised single-instance operation. A stale lock requires operator investigation, not automatic forced takeover. A replicated deployment needs a transactional shared store.
 
-The native API provides durable queueing, owner-scoped receipt reads, cancellation, internal `MarkDelivered`/`MarkFailed` status transitions and restart survival. It does **not** fabricate a Mail/push provider, send on behalf of a user or mark a receipt delivered from an HTTP request. A separately qualified private worker using the existing `notifications/providers` implementation must actually dispatch, obey revocation at send-time and call `MarkDelivered` only after verified provider acknowledgement. Live provider credentials, cross-service identity/consent authority and operational acceptance remain open under `TN-BET-7-NOTIFY-MAIL`.
+The worker checks owner, current consent and canonical provenance before provider submission. A verified owner cancellation is serialized with dispatch. An in-flight call completes before cancellation resolves; a terminal delivery cannot be undone. Transient failures use durable retry timing and a five-attempt cap. The provider must deduplicate the stable `Idempotency-Key` even if an acknowledgement was lost. A failed receipt denotes that successful delivery was not confirmed by this worker.
 
 ## Qualification
 
 `go test ./notifications/...`, `go test -race ./notifications/...`, `go vet ./notifications/...` and `go build ./notifications/cmd/notifications420` run in `.github/workflows/notifications-audit.yml`. `delivery_api_test.go` covers authentication, readiness gate, cross-tenant/owner rejection, strict JSON, idempotency conflicts, privacy, cancellation with revoked consent, stale terminal state and persistence on restart.
 
-**Pre-testnet follow-on:** wire actual service-owned authenticated subscription/recipient authorization and a provider worker to the new API, add distributed store if multi-instance topology is chosen, complete the retry/dead-letter and reorg delivery recovery, and rerun multi-service integration tests. These are local engineering work, not claims of a live official network.
+The repository tests use controlled TLS provider and independent authority fixtures. Live credential custody, real producer/authority/provider integration, and operational drills belong to the testnet roadmap.
 
 ## Optional real Go service configuration (all-or-nothing)
 
-The `notifications/cmd/notifications420` binary mounts native delivery routes only if **all five** environment variables are supplied; any partial configuration is a startup error:
+The `notifications/cmd/notifications420` binary mounts native delivery routes only if **all seven** environment variables are supplied; any partial configuration is a startup error:
 
 - `NOTIFICATIONS_DELIVERY_STORE` — absolute private single-writer durable receipt file path
 - `NOTIFICATIONS_DELIVERY_API_TOKEN` — at least 32-character internal 420Bet bearer secret, not browser-facing
 - `NOTIFICATIONS_DELIVERY_TENANT=420bet` — exact tenant binding
 - `NOTIFICATIONS_DELIVERY_AUTHORITY_URL` — independently approved HTTPS authority **root origin**
 - `NOTIFICATIONS_DELIVERY_AUTHORITY_TOKEN` — distinct server-to-server authority credential
+- `NOTIFICATIONS_DELIVERY_PROVIDER_URL` — approved HTTPS provider root
+- `NOTIFICATIONS_DELIVERY_PROVIDER_TOKEN` — separate provider credential
 
 The authority is **not** yet deployed by this change. It must implement three POST checks, all authenticated with the authority token and all returning scoped JSON decisions: `/v1/notifications/owner`, `/v1/notifications/consent`, and `/v1/notifications/provenance`. Request JSON contains `principal:{ServiceID,Tenant}` (Go field names) and `delivery` (as above). Responses include `approved` plus exact `tenant,userId,subscriptionId,recipient,policyVersion,eventId,chainId,serviceId`. The Go client rejects transport failures, wrong chain/owner/tenant/subscription/version or scope, and unapproved responses. Ownership is independently rechecked for receipt lookup and cancellation. If consent is revoked, the owner may still cancel their already queued notice.
 
-An authenticated POST returning `pending` means **accepted to the private durable queue**, not delivered. Dispatch and external provider settlement remain the separate pre-testnet worker workstream. Activation also requires actual approved upstream identity/consent provenance authority and legitimate provider custody; a local positive fixture alone is not release acceptance.
+An authenticated POST returning `pending` means **accepted to the private durable queue**, not delivered. The worker posts the stored scope and receipt to `/v1/notifications/send`. The provider must return HTTP 200 with exact `deliveryId`, `idempotencyKey` and `status: delivered` only after actual delivery. Live activation also requires approved upstream identity, consent and provenance authority and provider custody.

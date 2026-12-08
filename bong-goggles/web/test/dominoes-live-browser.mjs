@@ -103,10 +103,14 @@ try{
     const tile=actor.locator('[data-tile="'+key(move.tile)+'"]');
     const end=actor.locator('[data-endpoint="'+move.endpoint+'"]');
     await tile.waitFor({state:'visible'});
+    const originalTile=await tile.elementHandle();
+    const originalEnd=await end.elementHandle();
     const selectedAt=performance.now();
     await tile.click();
     await actor.locator('[data-tile="'+key(move.tile)+'"][aria-pressed=true]').waitFor();
     selectionMs=performance.now()-selectedAt;
+    assert.ok(await originalTile.evaluate(e=>e.isConnected),'selection replaced tile node');
+    assert.ok(await originalEnd.evaluate(e=>e.isConnected),'selection replaced placement node');
     await end.waitFor({state:'visible'});
     commitAt=performance.now();await end.click();
    }else{const control=actor.locator('[data-action="'+move.kind+'"]');await control.waitFor({state:'visible'});commitAt=performance.now();await control.click();}

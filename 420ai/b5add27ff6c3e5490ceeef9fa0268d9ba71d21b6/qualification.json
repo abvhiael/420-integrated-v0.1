@@ -1,0 +1,190 @@
+{
+  "candidate": "b5add27ff6c3e5490ceeef9fa0268d9ba71d21b6",
+  "pullRequest": 1610,
+  "qualification": "PASS",
+  "scope": "Repository and pre-testnet qualification. Live tests deferred to AI-AUDIT-11 in docs/ROADMAP.md.",
+  "workflows": [
+    {
+      "workflow": "420Docs Qualification",
+      "runId": 47952574087,
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47952574087",
+      "jobs": [
+        {
+          "id": 147094198538,
+          "name": "qualify",
+          "conclusion": "success",
+          "log": "logs/47952574087-147094198538.log"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "workflow": "Compute Market Qualification",
+      "runId": 47952573953,
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47952573953",
+      "jobs": [
+        {
+          "id": 147094197771,
+          "name": "evidence-qualification",
+          "conclusion": "success",
+          "log": "logs/47952573953-147094197771.log"
+        },
+        {
+          "id": 147094198183,
+          "name": "solidity-qualification",
+          "conclusion": "success",
+          "log": "logs/47952573953-147094198183.log"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "workflow": "420Indexer",
+      "runId": 47952574170,
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47952574170",
+      "jobs": [
+        {
+          "id": 147094199310,
+          "name": "content-scope / scope",
+          "conclusion": "success",
+          "log": "logs/47952574170-147094199310.log"
+        },
+        {
+          "id": 147097520200,
+          "name": "scope",
+          "conclusion": "success",
+          "log": "logs/47952574170-147097520200.log"
+        },
+        {
+          "id": 147098957088,
+          "name": "qualify",
+          "conclusion": "success",
+          "log": "logs/47952574170-147098957088.log"
+        },
+        {
+          "id": 147098959350,
+          "name": "stake-recovery",
+          "conclusion": "skipped",
+          "log": null
+        },
+        {
+          "id": 147098959799,
+          "name": "stake-accounting",
+          "conclusion": "skipped",
+          "log": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16119697594,
+          "name": "qualification-content-decision-353734404",
+          "digest": "sha256:8ca2e5ccebecb213f4455691fd694bd42cdc70d03e6ebd67e9f4b71eec95bfb9",
+          "file": "artifacts/16119697594.zip"
+        }
+      ]
+    },
+    {
+      "workflow": "420AI Audit Qualification",
+      "runId": 47952573827,
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/47952573827",
+      "jobs": [
+        {
+          "id": 147094198046,
+          "name": "compute-integration",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198046.log"
+        },
+        {
+          "id": 147094198234,
+          "name": "genesis-compatibility",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198234.log"
+        },
+        {
+          "id": 147094198262,
+          "name": "ai-read-api",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198262.log"
+        },
+        {
+          "id": 147094198307,
+          "name": "current-main-inventory",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198307.log"
+        },
+        {
+          "id": 147094198318,
+          "name": "focused-ai-contracts",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198318.log"
+        },
+        {
+          "id": 147094198345,
+          "name": "audit-state",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198345.log"
+        },
+        {
+          "id": 147094198354,
+          "name": "provider-runtime",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198354.log"
+        },
+        {
+          "id": 147094198367,
+          "name": "v1-modules",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198367.log"
+        },
+        {
+          "id": 147094198408,
+          "name": "pretestnet-security",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198408.log"
+        },
+        {
+          "id": 147094198410,
+          "name": "custody-settlement",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198410.log"
+        },
+        {
+          "id": 147094198436,
+          "name": "deployment-materialization",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198436.log"
+        },
+        {
+          "id": 147094198502,
+          "name": "pretestnet-qualification",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198502.log"
+        },
+        {
+          "id": 147094198577,
+          "name": "ai-client",
+          "conclusion": "success",
+          "log": "logs/47952573827-147094198577.log"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16119507031,
+          "name": "420ai-abi-storage-compatibility",
+          "digest": "sha256:557db160851be788dfe4a106bc1dafaaa19e1bf11325f790762fb38267b595b2",
+          "file": "artifacts/16119507031.zip"
+        },
+        {
+          "id": 16119342463,
+          "name": "420ai-compiled-inventory",
+          "digest": "sha256:00236a452d0089def88d4ab2c6eb9ee36d3bb35f83fbcae6d87dc4d74f34b12d",
+          "file": "artifacts/16119342463.zip"
+        }
+      ]
+    }
+  ]
+}

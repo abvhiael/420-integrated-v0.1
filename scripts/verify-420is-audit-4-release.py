@@ -82,6 +82,7 @@ expected = [
             "InteropProviderRegistry420",
             "InteropNamespaceRegistry420",
             "InteropCheckpointRegistry420",
+            "ProtocolRegistry",
         ],
     ),
 ]
@@ -108,7 +109,7 @@ for token in [
     "new InteropProviderRegistry420(address(this))",
     "new InteropNamespaceRegistry420(address(this), address(e.providers))",
     "new InteropCheckpointRegistry420(address(e.providers))",
-    "new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints))",
+    "new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints), address(e.registry))",
     "registerComponent(",
     "InteropIds420.COMPONENT_420_IS",
     "publishRegisteredService(",

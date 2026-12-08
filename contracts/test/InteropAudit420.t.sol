@@ -94,7 +94,8 @@ contract InteropAudit420Test {
         namespaces = new InteropNamespaceRegistry420(address(this), address(providers));
         namespaces.registerNamespace(NS, PROVIDER, keccak256("schema/audit"));
         checkpoints = new InteropCheckpointRegistry420(address(providers));
-        router = new InteropRouter420(address(providers), address(namespaces), address(checkpoints));
+        ProtocolRegistry registry = new ProtocolRegistry(address(this));
+        router = new InteropRouter420(address(providers), address(namespaces), address(checkpoints), address(registry));
     }
 
     function testProviderRegistrationRejectsWrongStandardVersion() public {

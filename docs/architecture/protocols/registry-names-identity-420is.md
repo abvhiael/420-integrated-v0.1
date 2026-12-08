@@ -265,6 +265,8 @@ It can:
 
 The router is a convenience integration surface. Canonical state remains in the underlying registries, and consumers that require stronger policy should validate mapping status, provider activation, checkpoint requirements, and protocol-specific evidence directly.
 
+Use `resolve` to inspect an exact revision's stored lifecycle state. Use `resolveCurrent` for current-use decisions. The Router is constructed with the canonical ProtocolRegistry and checks that the active 420-IS service points to itself with the registered runtime hash. It also checks the active namespace, active adapter and domain support, the mapping revision's active state, and the latest checkpoint for the namespace's provider and requested domain. The consumer supplies the expected checkpoint hash and its minimum acceptable publication time. Consumer policy still defines external evidence verification and finality. When reading through RPC, evaluate against a single approved finalized block.
+
 ## Typical discovery flow
 
 A protocol-aware client should generally:

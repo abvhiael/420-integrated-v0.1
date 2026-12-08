@@ -55,7 +55,8 @@
       "constructor": [
         "InteropProviderRegistry420",
         "InteropNamespaceRegistry420",
-        "InteropCheckpointRegistry420"
+        "InteropCheckpointRegistry420",
+        "ProtocolRegistry"
       ]
     },
     {

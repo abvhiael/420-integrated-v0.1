@@ -14,6 +14,8 @@ import {
 } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 
+import { deployDiceGraph, diceDeploymentSources, loadDiceArtifact } from './deployment-graph.mjs';
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDir = path.resolve(here, '..');
 const repoRoot = path.resolve(clientDir, '..', '..');
@@ -67,11 +69,20 @@ const RISK = id('profile/risk/v1');
 const SETTLEMENT = id('profile/settlement/v1');
 const ACCESS = id('profile/access/v1');
 const RULESET = id('ruleset/dice/v1');
+const feeSchedule = {
+  scheduleId: id('420BET.FEES.DICE.V1.ZERO'),
+  gameVersionId: GAME_V1,
+  protocolFeeBps: 0,
+  operatorFeeBps: 0,
+  protocolRecipient: zeroAddress,
+  manifestHash: id('dice-zero-fee-v1'),
+  exists: false,
+};
 
 const ACTION = Object.fromEntries([
   'VAULT_REGISTER','VAULT_RECORD_DEPOSIT','VAULT_SETTLE_WAGER','VAULT_RESERVE_LIABILITY','VAULT_RELEASE_LIABILITY',
   'PROFILE_REGISTER','MODULE_REGISTER','MODULE_APPROVE','OPERATOR_REGISTER','OPERATOR_ACTIVATE','GAME_REGISTER','GAME_ACTIVATE',
-  'ACCESS_CONFIGURE','ACCESS_RECORD','RISK_CONFIGURE','RANDOMNESS_CONFIGURE','LP_DEPOSIT','VAULT_ESCROW_STAKE','RISK_RESERVE','WAGER_RECORD','RISK_RELEASE',
+  'ACCESS_CONFIGURE','ACCESS_RECORD','ECONOMICS_CONFIGURE','ECONOMICS_BIND','ECONOMICS_FINALIZE','RISK_CONFIGURE','RANDOMNESS_CONFIGURE','LP_DEPOSIT','VAULT_ESCROW_STAKE','RISK_RESERVE','WAGER_RECORD','RISK_RELEASE',
 ].map((name) => [name, id(`BET_${name}`)]));
 
 const riskTerms = {
@@ -109,15 +120,9 @@ function run(commandName, args, options = {}) {
   if (result.status !== 0) throw new Error(`${commandName} ${args.join(' ')} failed with ${result.status}`);
 }
 
-function artifact(file, contract) {
-  const value = JSON.parse(fs.readFileSync(path.join(outDir, `${file}.sol`, `${contract}.json`), 'utf8'));
-  const object = value.bytecode?.object;
-  if (!object) throw new Error(`missing bytecode for ${contract}`);
-  return { abi: value.abi, bytecode: object.startsWith('0x') ? object : `0x${object}` };
-}
+const artifact = (file, contract) => loadDiceArtifact(outDir, file, contract);
 
-async function deploy(file, contract, args = []) {
-  const a = artifact(file, contract);
+async function deploy(contract, a, args) {
   const hash = await wallet.deployContract({ abi: a.abi, bytecode: a.bytecode, args });
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
   if (receipt.status !== 'success' || !receipt.contractAddress) throw new Error(`${contract} deployment failed`);
@@ -187,27 +192,15 @@ async function deployStage() {
   await requireCode(capabilityRegistry, 'capability registry');
   await requireCode(asset, 'stake asset');
   if (accessCredentialVerifier !== zeroAddress) await requireCode(accessCredentialVerifier, 'access credential verifier');
-  run('forge', ['build'], { cwd: contractsDir });
+  run('forge', ['build', ...diceDeploymentSources], { cwd: contractsDir });
 
-  const auth = await deploy('BetAuthorization420', 'BetAuthorization420', [capabilityRegistry]);
-  const modules = await deploy('BetModuleRegistry420', 'BetModuleRegistry420', [auth.address]);
-  const profiles = await deploy('BetProfileRegistry420', 'BetProfileRegistry420', [auth.address]);
-  const access = await deploy('BetAccessPolicy420', 'BetAccessPolicy420', [auth.address, profiles.address]);
-  const operators = await deploy('BetOperatorRegistry420', 'BetOperatorRegistry420', [auth.address]);
-  const games = await deploy('BetGameRegistry420', 'BetGameRegistry420', [auth.address, modules.address, profiles.address]);
-  const accounting = await deploy('VaultAccounting420', 'VaultAccounting420', [auth.address]);
-  const queue = await deploy('WithdrawalQueue420', 'WithdrawalQueue420', [auth.address]);
-  const vault = await deploy('BankrollVault420', 'BankrollVault420', [VAULT, asset, auth.address, accounting.address, queue.address, withdrawalCooldown]);
-  const risk = await deploy('RiskManager420', 'RiskManager420', [auth.address, profiles.address, accounting.address]);
-  const registry = await deploy('BetRegistry420', 'BetRegistry420', [auth.address]);
-  const wagerRouter = await deploy('WagerRouter420', 'WagerRouter420', [
-    auth.address, games.address, modules.address, operators.address, profiles.address,
-    access.address, risk.address, registry.address, vault.address,
-  ]);
-  const randomness = await deploy('RandomnessRouter420', 'RandomnessRouter420', [auth.address, profiles.address, registry.address]);
-  const dice = await deploy('DiceV1420', 'DiceV1420', [registry.address, randomness.address, GAME, GAME_V1, RULESET]);
-  const settlement = await deploy('SettlementEngine420', 'SettlementEngine420', [auth.address, registry.address, risk.address, vault.address]);
-  const diceView = await deploy('DiceV1View420', 'DiceV1View420', [registry.address, randomness.address, dice.address]);
+  const {
+    auth, modules, profiles, access, operators, games, accounting, queue, economics, vault, risk,
+    registry, wagerRouter, randomness, dice, settlement, diceView,
+  } = await deployDiceGraph({
+    capabilityRegistry, asset, withdrawalCooldown,
+    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V1, rulesetId: RULESET,
+  }, artifact, deploy);
 
   const scopes = {
     global: await read(auth, 'scopeGlobal'),
@@ -219,12 +212,16 @@ async function deployStage() {
     module: await read(auth, 'scopeForModule', [MODULE, MODULE_V1]),
     operator: await read(auth, 'scopeForOperator', [OPERATOR]),
     game: await read(auth, 'scopeForGame', [GAME, GAME_V1]),
+    gameVersion: await read(auth, 'scopeForGameVersion', [GAME_V1]),
   };
 
   const grant = (principal, action, scope, amount, reason) => ({
     principal, componentId: COMPONENT_BET, capabilityId: action, scopeHash: scope, requiredAmount: amount.toString(), reason,
   });
   const grants = [
+    grant(account.address, ACTION.ECONOMICS_CONFIGURE, scopes.gameVersion, 0n, 'configure the zero-fee Dice schedule'),
+    grant(wagerRouter.address, ACTION.ECONOMICS_BIND, scopes.gameVersion, 0n, 'bind Dice wager fees'),
+    grant(settlement.address, ACTION.ECONOMICS_FINALIZE, scopes.gameVersion, 0n, 'finalize Dice wager fees'),
     grant(account.address, ACTION.VAULT_REGISTER, scopes.vault, 0n, 'register vault accounting asset'),
     grant(vault.address, ACTION.VAULT_RECORD_DEPOSIT, scopes.vault, seedLiquidity, 'record seeded and future LP deposits'),
     grant(vault.address, ACTION.VAULT_SETTLE_WAGER, scopes.vault, riskTerms.maxGrossPayoutPerWager, 'record wager settlement accounting'),
@@ -290,6 +287,7 @@ async function deployStage() {
       canonicalRandomnessRegistry: CANONICAL_REGISTRY,
       canonicalRandomnessRouter,
       settlementEngine: settlement.address,
+      economics: economics.address,
       randomnessProvider,
       accessCredentialVerifier,
     },
@@ -312,6 +310,7 @@ async function deployStage() {
       seedLiquidity,
       ...riskTerms,
     },
+    economics: feeSchedule,
     scopes,
     requiredCapabilities: grants,
   };
@@ -331,7 +330,7 @@ async function promoteStage() {
   const chainId = await publicClient.getChainId();
   if (chainId !== configuredChainId) throw new Error(`RPC chain id ${chainId} does not match DICE_CHAIN_ID ${configuredChainId}`);
 
-  run('forge', ['build'], { cwd: contractsDir });
+  run('forge', ['build', ...diceDeploymentSources], { cwd: contractsDir });
   for (const [label, address] of Object.entries({ ...manifest.contracts, ...manifest.deployment })) {
     if (label === 'randomnessProvider' || label === 'accessCredentialVerifier') continue;
     if (typeof address === 'string' && /^0x[0-9a-fA-F]{40}$/.test(address)) await requireCode(address, label);
@@ -344,8 +343,41 @@ async function promoteStage() {
     address: getAddress(manifest.deployment.capabilityRegistry),
     abi: artifact('ICapabilityRegistry420', 'ICapabilityRegistry420').abi,
   };
+  const economics = targetFromManifest(manifest, 'economics', 'BetEconomics420', 'BetEconomics420');
+  const wagerRouter = targetFromManifest(manifest, 'wagerRouter', 'WagerRouter420', 'WagerRouter420');
+  const settlement = targetFromManifest(manifest, 'settlementEngine', 'SettlementEngine420', 'SettlementEngine420');
+  const auth = targetFromManifest(manifest, 'betAuthorization', 'BetAuthorization420', 'BetAuthorization420');
+  for (const [target, getter, expected] of [
+    [auth, 'capabilityRegistry', capabilityRegistry.address],
+    [economics, 'authorization', auth.address],
+    [economics, 'operators', manifest.deployment.operators],
+    [economics, 'asset', manifest.contracts.asset],
+    [wagerRouter, 'economics', economics.address],
+    [settlement, 'economics', economics.address],
+    [wagerRouter, 'authorization', auth.address],
+    [settlement, 'authorization', auth.address],
+    [wagerRouter, 'vault', manifest.contracts.vault],
+    [settlement, 'vault', manifest.contracts.vault],
+  ]) {
+    if (getAddress(await read(target, getter)) !== getAddress(expected)) {
+      throw new Error(`Dice deployment binding mismatch at ${target.address}.${getter}`);
+    }
+  }
+  for (const [key, expected] of Object.entries(feeSchedule)) {
+    if (manifest.economics?.[key] !== expected) throw new Error(`staged Dice fee schedule mismatch: ${key}`);
+  }
+  const gameVersionScope = await read(auth, 'scopeForGameVersion', [GAME_V1]);
+  const economicsGrants = [
+    [account.address, ACTION.ECONOMICS_CONFIGURE],
+    [wagerRouter.address, ACTION.ECONOMICS_BIND],
+    [settlement.address, ACTION.ECONOMICS_FINALIZE],
+  ].map(([principal, capabilityId]) => ({
+    principal, capabilityId, componentId: COMPONENT_BET, scopeHash: gameVersionScope, requiredAmount: '0',
+    reason: 'Dice economics capability',
+  }));
+
   const missing = [];
-  for (const grant of manifest.requiredCapabilities || []) {
+  for (const grant of [...manifest.requiredCapabilities, ...economicsGrants]) {
     const ok = await publicClient.readContract({
       address: capabilityRegistry.address,
       abi: capabilityRegistry.abi,
@@ -378,6 +410,10 @@ async function promoteStage() {
     { type: 'function', name: 'approve', stateMutability: 'nonpayable', inputs: [{ name: 'spender', type: 'address' }, { name: 'amount', type: 'uint256' }], outputs: [{ name: '', type: 'bool' }] },
     { type: 'function', name: 'balanceOf', stateMutability: 'view', inputs: [{ name: 'account', type: 'address' }], outputs: [{ name: '', type: 'uint256' }] },
   ] };
+
+  const balance = await read(token, 'balanceOf', [account.address]);
+  const seed = BigInt(manifest.parameters.seedLiquidity);
+  if (balance < seed) throw new Error(`deployer stake-asset balance ${balance} is below seed liquidity ${seed}`);
 
   await write(accounting, 'registerVault', [VAULT, token.address]);
   for (const [profileId, profileType] of [
@@ -429,13 +465,13 @@ async function promoteStage() {
   await write(randomness, 'bindCanonicalAuthority', [CANONICAL_REGISTRY, canonical]);
   await write(randomness, 'bindCanonicalProfile', [RANDOMNESS, canonicalProfile]);
   if (getAddress(await read(randomness, 'canonicalRegistry')) !== CANONICAL_REGISTRY || getAddress(await read(randomness, 'canonicalRouter')) !== canonical || (await read(randomness, 'canonicalProfile', [RANDOMNESS])).toLowerCase() !== canonicalProfile.toLowerCase()) throw new Error('canonical authority binding verification failed');
-  await write(games, 'activate', [GAME_V1]);
-
-  const balance = await publicClient.readContract({ address: token.address, abi: token.abi, functionName: 'balanceOf', args: [account.address] });
-  const seed = BigInt(manifest.parameters.seedLiquidity);
-  if (balance < seed) throw new Error(`deployer stake-asset balance ${balance} is below seed liquidity ${seed}`);
+  await write(economics, 'configureFeeSchedule', [feeSchedule]);
+  if (await read(economics, 'feeScheduleForGameVersion', [GAME_V1]) !== feeSchedule.scheduleId) {
+    throw new Error('Dice fee schedule binding verification failed');
+  }
   await write(token, 'approve', [vault.address, seed]);
   await write(vault, 'depositToken', [seed]);
+  await write(games, 'activate', [GAME_V1]);
 
   const promoted = {
     ...manifest,

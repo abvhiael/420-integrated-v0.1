@@ -55,7 +55,8 @@
       "constructor": [
         "InteropProviderRegistry420",
         "InteropNamespaceRegistry420",
-        "InteropCheckpointRegistry420"
+        "InteropCheckpointRegistry420",
+        "ProtocolRegistry"
       ]
     },
     {
@@ -77,6 +78,9 @@
   "bootstrap_policy": {
     "initial_live_providers": [],
     "initial_live_namespaces": [],
+    "initial_live_domains": [],
+    "provider_runtime_policy": "Governance supplies the reviewed immutable adapter runtime code hash at registration and revision",
+    "checkpoint_policy": "Governance admits each provider/domain pair with a positive maximum age in seconds. Use the V2 checkpoint commitment format",
     "rule": "DO_NOT_INVENT_PROVIDER_OR_NAMESPACE_BOOTSTRAP; governance materializes only approved live integrations"
   },
   "artifact_identity": {

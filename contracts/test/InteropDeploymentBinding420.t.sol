@@ -48,7 +48,13 @@ contract InteropReleaseAdapter420 is I420ISAdapter {
     }
 }
 
+interface VmInteropDeployment420 {
+    function expectRevert(bytes4 selector) external;
+}
+
 contract InteropDeploymentBinding420Test {
+    VmInteropDeployment420 private constant vm =
+        VmInteropDeployment420(address(uint160(uint256(keccak256("hevm cheat code")))));
     bytes32 internal constant INTEROP_SERVICE_ID = keccak256("420/service/420-is/v1");
     bytes32 internal constant METADATA_HASH = keccak256("420/IS/RELEASE/METADATA/LOCAL-QUALIFICATION/V1");
     bytes32 internal constant MANIFEST_HASH = keccak256("420/IS/AUDIT-4/RELEASE-MATERIALIZATION/V1");
@@ -79,7 +85,7 @@ contract InteropDeploymentBinding420Test {
         e.providers = new InteropProviderRegistry420(address(this));
         e.namespaces = new InteropNamespaceRegistry420(address(this), address(e.providers));
         e.checkpoints = new InteropCheckpointRegistry420(address(e.providers));
-        e.router = new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints));
+        e.router = new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints), address(e.registry));
 
         e.dependencyRoot = keccak256(
             abi.encode(
@@ -132,6 +138,7 @@ contract InteropDeploymentBinding420Test {
         require(e.namespaces.governanceTimelock() == address(this), "namespace/timelock");
         require(address(e.namespaces.providers()) == address(e.providers), "namespace/providers");
         require(address(e.checkpoints.providers()) == address(e.providers), "checkpoint/providers");
+        require(address(e.router.protocolRegistry()) == address(e.registry), "router/registry");
         require(address(e.router.providers()) == address(e.providers), "router/providers");
         require(address(e.router.namespaces()) == address(e.namespaces), "router/namespaces");
         require(address(e.router.checkpoints()) == address(e.checkpoints), "router/checkpoints");
@@ -164,7 +171,8 @@ contract InteropDeploymentBinding420Test {
         e.adapter = new InteropReleaseAdapter420(ADAPTER_TYPE, ADAPTER_MANIFEST);
         e.adapter.setSupported(DOMAIN, true);
 
-        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST);
+        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST, address(e.adapter).codehash);
+        e.checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 1 hours);
         e.namespaces.registerNamespace(NAMESPACE, PROVIDER, keccak256("420/IS/LOCAL/SCHEMA/V1"));
 
         bytes32 externalIdHash = keccak256("external/local/1");
@@ -185,6 +193,78 @@ contract InteropDeploymentBinding420Test {
         require(sequence == 1, "checkpoint sequence");
         require(stateHash == keccak256("state/local/1"), "checkpoint state");
         require(latestHash == checkpointHash, "checkpoint hash");
+    }
+
+    function testCurrentResolutionRequiresLiveDependenciesAndPinnedCheckpoint() public {
+        Env memory e = _deploy();
+        e.adapter = new InteropReleaseAdapter420(ADAPTER_TYPE, ADAPTER_MANIFEST);
+        e.adapter.setSupported(DOMAIN, true);
+        e.providers.registerProvider(PROVIDER, address(e.adapter), ADAPTER_TYPE, ADAPTER_MANIFEST, address(e.adapter).codehash);
+        e.checkpoints.setDomainPolicy(PROVIDER, DOMAIN, 1 hours);
+        e.namespaces.registerNamespace(NAMESPACE, PROVIDER, keccak256("schema"));
+
+        bytes32 externalId = keccak256("external");
+        bytes32 canonicalId = keccak256("canonical");
+        bytes32 attestation = keccak256("attestation");
+        bytes32 mappingKey = e.adapter.publish(e.namespaces, NAMESPACE, externalId, canonicalId, attestation);
+
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, bytes32(0), 0);
+
+        bytes32 checkpointHash = e.adapter.checkpoint(
+            e.checkpoints, PROVIDER, DOMAIN, 1, keccak256("state"), bytes32(0)
+        );
+        (
+            InteropNamespaceRegistry420.ExternalMapping memory record,
+            InteropCheckpointRegistry420.Checkpoint memory checkpoint
+        ) = e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, uint64(block.timestamp));
+        require(record.canonicalId == canonicalId && record.attestationHash == attestation, "current mapping");
+        require(checkpoint.checkpointHash == checkpointHash, "current checkpoint");
+
+        vm.expectRevert(InteropRouter420.CheckpointUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, keccak256("wrong checkpoint"), 0);
+        vm.expectRevert(InteropRouter420.CheckpointUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, uint64(block.timestamp + 1));
+        vm.expectRevert(InteropCheckpointRegistry420.CheckpointUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, keccak256("unsupported domain"), checkpointHash, 0);
+
+        e.providers.setActive(PROVIDER, false);
+        vm.expectRevert(InteropRouter420.ProviderUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, 0);
+        (,, InteropNamespaceRegistry420.MappingStatus storedStatus) = e.router.resolve(NAMESPACE, externalId, 1);
+        require(storedStatus == InteropNamespaceRegistry420.MappingStatus.ACTIVE, "historical provider state");
+        e.providers.setActive(PROVIDER, true);
+
+        e.namespaces.setNamespaceActive(NAMESPACE, false);
+        vm.expectRevert(InteropRouter420.NamespaceUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, 0);
+        (,, storedStatus) = e.router.resolve(NAMESPACE, externalId, 1);
+        require(storedStatus == InteropNamespaceRegistry420.MappingStatus.ACTIVE, "historical namespace state");
+        e.namespaces.setNamespaceActive(NAMESPACE, true);
+
+        e.registry.deprecateService(INTEROP_SERVICE_ID);
+        vm.expectRevert(InteropRouter420.ServiceUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, 0);
+        (,, storedStatus) = e.router.resolve(NAMESPACE, externalId, 1);
+        require(storedStatus == InteropNamespaceRegistry420.MappingStatus.ACTIVE, "historical service state");
+
+        e.registry.publishRegisteredService(
+            INTEROP_SERVICE_ID, address(e.router), METADATA_HASH, 2, true, ProtocolRegistry.ComponentType.SERVICE,
+            MANIFEST_HASH, e.dependencyRoot, INTERFACE_HASH
+        );
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, 0);
+        bytes32 nextCheckpointHash = e.adapter.checkpoint(
+            e.checkpoints, PROVIDER, DOMAIN, 2, keccak256("next state"), checkpointHash
+        );
+        vm.expectRevert(InteropRouter420.CheckpointUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, checkpointHash, 0);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, nextCheckpointHash, 0);
+
+        e.namespaces.revokeMapping(mappingKey);
+        vm.expectRevert(InteropRouter420.MappingUnavailable.selector);
+        e.router.resolveCurrent(NAMESPACE, externalId, 1, DOMAIN, nextCheckpointHash, 0);
+        (,, storedStatus) = e.router.resolve(NAMESPACE, externalId, 1);
+        require(storedStatus == InteropNamespaceRegistry420.MappingStatus.REVOKED, "historical revocation");
     }
 
     function testServiceDeprecationFailsClosedAndSequentialPublicationRecovers() public {

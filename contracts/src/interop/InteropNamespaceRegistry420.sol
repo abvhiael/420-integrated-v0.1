@@ -39,6 +39,11 @@ contract InteropNamespaceRegistry420 is SystemAccess {
     event ExternalIdSuperseded(bytes32 indexed oldMappingKey, bytes32 indexed newMappingKey, bytes32 indexed canonicalId);
     event ExternalIdRevoked(bytes32 indexed mappingKey);
 
+    event ExternalIdCorrected(
+        bytes32 indexed revokedKey, bytes32 indexed newKey, bytes32 indexed canonicalId,
+        bytes32 attestationHash, bytes32 reasonHash
+    );
+
     constructor(address timelock_, address providers_) SystemAccess(timelock_) {
         if (providers_ == address(0)) revert ZeroAddress();
         providers = InteropProviderRegistry420(providers_);
@@ -95,6 +100,34 @@ contract InteropNamespaceRegistry420 is SystemAccess {
         if (m.status != MappingStatus.ACTIVE) revert NotFound();
         m.status = MappingStatus.REVOKED;
         emit ExternalIdRevoked(mappingKey_);
+    }
+
+    /// @notice Amend a revoked head with a new canonical ID and evidence commitment.
+    function correctRevokedMapping(
+        bytes32 namespaceId,
+        bytes32 externalIdHash,
+        uint64 revokedRevision,
+        bytes32 canonicalId,
+        bytes32 attestationHash,
+        bytes32 reasonHash
+    ) external onlyGovernance returns (bytes32 newKey) {
+        Namespace storage n = _namespaces[namespaceId];
+        if (!n.active) revert NamespaceInactive();
+        InteropProviderRegistry420.Provider memory provider = providers.provider(n.providerId);
+        if (!providers.isActiveAdapter(n.providerId, provider.adapter)) revert UnauthorizedAdapter();
+
+        bytes32 oldKey = mappingKey(namespaceId, externalIdHash, revokedRevision);
+        ExternalMapping storage oldMap = _mappings[oldKey];
+        uint64 nextRevision = revokedRevision + 1;
+        newKey = mappingKey(namespaceId, externalIdHash, nextRevision);
+        if (
+            oldMap.status != MappingStatus.REVOKED || _mappings[newKey].status != MappingStatus.NONE
+                || canonicalId == bytes32(0) || canonicalId == oldMap.canonicalId
+                || attestationHash == bytes32(0) || attestationHash == oldMap.attestationHash || reasonHash == bytes32(0)
+        ) revert InvalidSupersession();
+
+        _mappings[newKey] = ExternalMapping(canonicalId, attestationHash, oldKey, nextRevision, MappingStatus.ACTIVE);
+        emit ExternalIdCorrected(oldKey, newKey, canonicalId, attestationHash, reasonHash);
     }
 
     function namespace(bytes32 namespaceId) external view returns (Namespace memory) { return _namespaces[namespaceId]; }

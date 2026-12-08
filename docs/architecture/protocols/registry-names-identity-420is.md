@@ -204,12 +204,12 @@ Providers are registered by governance using a provider ID, adapter contract, ad
 
 Registration/revision validates that:
 
-- the adapter address contains code;
+- the adapter address contains code whose runtime hash matches the governance-approved hash;
 - the adapter reports the expected 420-IS standard version;
 - its adapter type matches the governed provider type;
 - its adapter manifest hash matches the committed manifest.
 
-Provider revisions increment a revision counter. Providers can be deactivated without deleting their history.
+Provider revisions increment a revision counter. Adapter publications and current reads recheck the approved runtime hash. Approve immutable, reviewed adapters for this release. A runtime hash for a proxy would bind the proxy bytecode while leaving its delegated implementation mutable. Provider rotation retains mapping history and the checkpoint chain. Current resolution requires a new checkpoint from the replacement adapter. Providers can be deactivated without deleting their history.
 
 A registered provider gains no authority outside the adapter type/domains and registries that explicitly recognize it.
 
@@ -233,7 +233,7 @@ Mapping keys are domain separated with:
 
 Mappings move through explicit states: `ACTIVE`, `SUPERSEDED`, or `REVOKED`.
 
-Supersession creates a new revision and preserves the previous key. It does not mutate history into a different claim. Governance can revoke an active mapping.
+Supersession creates a new revision and preserves the previous key. It does not mutate history into a different claim. Governance can revoke an active mapping. To repair a wrong canonical ID, governance first revokes the current head, then calls `correctRevokedMapping` with the corrected ID, a new attestation commitment and a reason commitment. The successor links to the revoked revision, which retains its original ID and status. An existing successor prevents a second correction from the same revision.
 
 ## Checkpoints
 
@@ -245,11 +245,11 @@ Providers may publish ordered checkpoints per provider/domain pair. A checkpoint
 - computed checkpoint hash;
 - publication time.
 
-Only the active provider adapter can publish. Sequences must increment by exactly one and every checkpoint after the first must reference the previous checkpoint hash.
+Only the active, runtime-pinned provider adapter can publish to a domain admitted by governance that the adapter reports supporting. Governance sets a positive maximum checkpoint age in seconds for each provider/domain pair and uses zero to suspend it. Each policy change advances a policy revision. The current checkpoint must match both the policy and adapter revisions and be at most the governed age. A disabled or changed policy requires a fresh checkpoint on resumption, continuing the previous sequence and hash. Sequences must increment by exactly one and every checkpoint after the first must reference the previous checkpoint hash.
 
 Checkpoint hashes are domain separated and chain-bound:
 
-`420/IS/CHECKPOINT/V1`, chain ID, provider ID, domain ID, sequence, state hash, previous checkpoint hash.
+`420/IS/CHECKPOINT/V2`, chain ID, checkpoint registry address, provider ID, domain ID, sequence, state hash, previous checkpoint hash, adapter revision, policy revision, and publication time. The V2 commitment format applies to fresh deployments. Historical readers can still read the latest stored commitment after freshness or policy expires.
 
 This produces an append-only commitment chain for the provider/domain state presented through 420-IS. It does not independently prove that the external source was honest; consuming protocols must still apply any required verification, finality, quorum, challenge, or dispute policy.
 
@@ -264,6 +264,8 @@ It can:
 - expose the 420-IS standard version.
 
 The router is a convenience integration surface. Canonical state remains in the underlying registries, and consumers that require stronger policy should validate mapping status, provider activation, checkpoint requirements, and protocol-specific evidence directly.
+
+Use `resolve` to inspect an exact revision's stored lifecycle state. Use `resolveCurrent` for current-use decisions. The Router is constructed with the canonical ProtocolRegistry and checks that the active 420-IS service points to itself with the registered runtime hash. It also checks the active namespace, active adapter and domain support, the mapping revision's active state, and the latest checkpoint for the namespace's provider and requested domain. The consumer supplies the expected checkpoint hash and its minimum acceptable publication time. Consumer policy still defines external evidence verification and finality. When reading through RPC, evaluate against a single approved finalized block.
 
 ## Typical discovery flow
 

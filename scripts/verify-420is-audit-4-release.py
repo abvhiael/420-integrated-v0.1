@@ -82,6 +82,7 @@ expected = [
             "InteropProviderRegistry420",
             "InteropNamespaceRegistry420",
             "InteropCheckpointRegistry420",
+            "ProtocolRegistry",
         ],
     ),
 ]
@@ -103,12 +104,13 @@ need(pub.get("component_id_preimage") == "420/IS/COMPONENT/V1", "420-IS componen
 bootstrap = d.get("bootstrap_policy", {})
 need(bootstrap.get("initial_live_providers") == [], "invented live provider bootstrap")
 need(bootstrap.get("initial_live_namespaces") == [], "invented live namespace bootstrap")
+need(bootstrap.get("initial_live_domains") == [], "invented live domain bootstrap")
 
 for token in [
     "new InteropProviderRegistry420(address(this))",
     "new InteropNamespaceRegistry420(address(this), address(e.providers))",
     "new InteropCheckpointRegistry420(address(e.providers))",
-    "new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints))",
+    "new InteropRouter420(address(e.providers), address(e.namespaces), address(e.checkpoints), address(e.registry))",
     "registerComponent(",
     "InteropIds420.COMPONENT_420_IS",
     "publishRegisteredService(",

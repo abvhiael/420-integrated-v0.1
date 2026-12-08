@@ -1,5 +1,7 @@
 {
   "schema": "420-testnet-notifications-readiness-v1",
+  "deployment_status": "DEPLOYMENT_ABSENT",
+  "live_qualified": false,
   "backend": {
     "url": "REPLACE",
     "status": "PENDING",

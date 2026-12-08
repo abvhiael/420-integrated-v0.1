@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"net/http"
 	"sync/atomic"
+
+	"github.com/420integrated/420-integrated/notifications/web"
 )
 
 type IndexerProbe interface {
@@ -15,10 +17,11 @@ type IndexerProbe interface {
 }
 
 type Service struct {
-	cfg   Config
-	probe IndexerProbe
-	ready atomic.Bool
- deliveryAPI *DeliveryAPI
+	cfg         Config
+	probe       IndexerProbe
+	ready       atomic.Bool
+	deliveryAPI *DeliveryAPI
+	inbox       *Inbox
 }
 
 func NewService(cfg Config, probe IndexerProbe) (*Service, error) {
@@ -31,7 +34,22 @@ func NewService(cfg Config, probe IndexerProbe) (*Service, error) {
 	return &Service{cfg: cfg, probe: probe}, nil
 }
 
+func NewInboxService(cfg Config, inbox *Inbox) (*Service, error) {
+	if err := cfg.Validate(); err != nil {
+		return nil, err
+	}
+	if inbox == nil || inbox.pin.ChainID != cfg.ChainID {
+		return nil, errors.New("inbox release chain mismatch")
+	}
+	return &Service{cfg: cfg, inbox: inbox}, nil
+}
+
 func (s *Service) Qualify(ctx context.Context) error {
+	if s.inbox != nil {
+		err := s.inbox.Poll(ctx)
+		s.ready.Store(err == nil)
+		return err
+	}
 	actualChainID, err := s.probe.ChainID(ctx)
 	if err != nil {
 		s.ready.Store(false)
@@ -51,17 +69,30 @@ func (s *Service) Qualify(ctx context.Context) error {
 
 // ConfigureDeliveryAPI is startup-only. A nil or unqualified API is never mounted.
 func (s *Service) ConfigureDeliveryAPI(api *DeliveryAPI) error {
- if api==nil { return errors.New("qualified delivery API required") }
- if s.deliveryAPI!=nil { return errors.New("delivery API already configured") }
- s.deliveryAPI=api
- return nil
+	if api == nil {
+		return errors.New("qualified delivery API required")
+	}
+	if s.deliveryAPI != nil {
+		return errors.New("delivery API already configured")
+	}
+	s.deliveryAPI = api
+	return nil
 }
+func (s *Service) Ready() bool { return s.ready.Load() }
+
 func (s *Service) Handler() http.Handler {
 	mux := http.NewServeMux()
- if s.deliveryAPI!=nil {
-  mux.Handle("/v1/deliveries",s.readyDeliveryHandler())
-  mux.Handle("/v1/deliveries/",s.readyDeliveryHandler())
- }
+	if s.inbox != nil {
+		api := s.inbox.handler(s.ready.Load)
+		for _, path := range []string{"/v1/notifications", "/v1/notifications/", "/v1/notification-preferences", "/v1/notification-subscriptions/"} {
+			mux.Handle(path, api)
+		}
+		mux.Handle("/", web.Handler())
+	}
+	if s.deliveryAPI != nil {
+		mux.Handle("/v1/deliveries", s.readyDeliveryHandler())
+		mux.Handle("/v1/deliveries/", s.readyDeliveryHandler())
+	}
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{
 			"service":   "420Notifications",
@@ -92,11 +123,11 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 }
 
 func (s *Service) readyDeliveryHandler() http.Handler {
- return http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
-  if !s.ready.Load(){
-   apiReply(w,http.StatusServiceUnavailable,map[string]string{"error":"not_ready"})
-   return
-  }
-  s.deliveryAPI.ServeHTTP(w,r)
- })
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !s.ready.Load() {
+			apiReply(w, http.StatusServiceUnavailable, map[string]string{"error": "not_ready"})
+			return
+		}
+		s.deliveryAPI.ServeHTTP(w, r)
+	})
 }

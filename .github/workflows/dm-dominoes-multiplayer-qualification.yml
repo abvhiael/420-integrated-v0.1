@@ -81,7 +81,10 @@ jobs:
           mkdir -p ../../qualification/dm-6
           node --test test/dominoes-local.test.js test/dominoes-multiplayer.test.js | tee ../../qualification/dm-6/frontend.log
           grep -F 'DM-6 anonymous matches=36' ../../qualification/dm-6/frontend.log
-          grep -F '# pass 6' ../../qualification/dm-6/frontend.log
+          grep -Fx '# pass 7' <(sed -E 's/^.*# pass /# pass /' ../../qualification/dm-6/frontend.log)
+          grep -F 'DM-10 production authorization, dependency and rollback gates' ../../qualification/dm-6/frontend.log
+          grep -Fx '# fail 0' ../../qualification/dm-6/frontend.log
+          grep -Fx '# skipped 0' ../../qualification/dm-6/frontend.log
           npm run build | tee ../../qualification/dm-6/build.log
           node --input-type=module -e "import {readFileSync} from 'node:fs';import {validateRuntimeConfig} from './dist/core/runtime-config.js';const c=validateRuntimeConfig(JSON.parse(readFileSync('dist/runtime-config.json')));if(!c.features.dominoesRestricted||c.features.dominoesProduction)throw Error('incorrect activation')"
           node scripts/qualify-web.mjs | tee ../../qualification/dm-6/budget.log

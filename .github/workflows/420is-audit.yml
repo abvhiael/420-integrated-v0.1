@@ -5,6 +5,11 @@ on:
     paths:
       - 'contracts/src/interfaces/I420IS.sol'
       - 'contracts/src/interop/**'
+      - 'contracts/src/apps/ProtocolRegistry.sol'
+      - 'contracts/src/interfaces/genesis/**'
+      - 'contracts/src/system/SystemAccess.sol'
+      - 'contracts/foundry.toml'
+      - 'scripts/qualify-resource-solidity.py'
       - 'contracts/test/Interop*.t.sol'
       - 'contracts/src/libraries/ServiceIds420.sol'
       - 'contracts/config/genesis-dapp-contract-map.json'
@@ -45,12 +50,18 @@ jobs:
         run: python3 scripts/verify-420is-audit.py
       - name: Verify IS-AUDIT-4 release materialization
         run: python3 scripts/verify-420is-audit-4-release.py
+      - name: Stage Interop suites and their Solidity imports
+        shell: bash
+        run: |
+          owners=()
+          for test in contracts/test/Interop*.t.sol; do
+            owners+=(--owner "${test#contracts/}")
+          done
+          python3 scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/420is-contracts" "${owners[@]}"
       - name: Build 420-IS graph
-        working-directory: contracts
-        run: forge build src/interop test/InteropGenesis420.t.sol test/InteropAudit420.t.sol test/InteropDeploymentBinding420.t.sol --sizes
+        run: forge build --root "$RUNNER_TEMP/420is-contracts" --sizes
       - name: Run 420-IS qualification suites
-        working-directory: contracts
-        run: forge test --match-path 'test/Interop*.t.sol' -vvv
+        run: forge test --root "$RUNNER_TEMP/420is-contracts" -vvv
       - name: Reject dangerous 420-IS primitives
         run: |
           set -euo pipefail
@@ -75,15 +86,25 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: stable
-      - name: Run 420-IS hardening suite
-        working-directory: contracts
-        run: forge test --match-path 'test/Interop*.t.sol' -vvv
-      - name: Install Slither
-        run: python -m pip install --disable-pip-version-check slither-analyzer
-      - name: Targeted 420-IS Slither high-severity gate
-        working-directory: contracts
+      - name: Stage Interop suites and their Solidity imports
         shell: bash
         run: |
+          owners=()
+          for test in contracts/test/Interop*.t.sol; do
+            owners+=(--owner "${test#contracts/}")
+          done
+          python3 scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/420is-contracts" "${owners[@]}"
+      - name: Run 420-IS hardening suite
+        run: forge test --root "$RUNNER_TEMP/420is-contracts" -vvv
+      - name: Install Slither and Solidity compiler
+        run: |
+          python -m pip install --disable-pip-version-check slither-analyzer
+          solc-select install 0.8.24
+          solc-select use 0.8.24
+      - name: Targeted 420-IS Slither high-severity gate
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/420is-contracts"
           cat > InteropAuditSlitherTarget.sol <<'SOL'
           // SPDX-License-Identifier: GPL-3.0
           pragma solidity ^0.8.24;
@@ -95,7 +116,7 @@ jobs:
           import "./src/interop/InteropRouter420.sol";
           SOL
           set +e
-          slither InteropAuditSlitherTarget.sol --json /tmp/420is-slither.json >/tmp/420is-slither.txt 2>&1
+          slither InteropAuditSlitherTarget.sol --compile-force-framework solc --solc-args "--via-ir --optimize --evm-version cancun" --json /tmp/420is-slither.json >/tmp/420is-slither.txt 2>&1
           set -e
           rm -f InteropAuditSlitherTarget.sol
           python - <<'PY'

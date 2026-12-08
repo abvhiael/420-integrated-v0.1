@@ -18,7 +18,7 @@ import sharp from 'sharp';
 import {chessArt,chessArtPrefix,chessArtBudget} from './chess-art.mjs';
 import {LABYRINTH_HOLE_CENTERS} from '../core/labyrinth-hole-survey.js';
 import {verifyChaosCardCatalog} from './verify-chaos-card-catalog.mjs';
-import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG,CLASSIC_COMMUNICATIONS_BUILD_FLAG,withAccountSocialBuildFlags,resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -73,12 +73,17 @@ const bgOn=bgMode==='restricted-acceptance';
 if(bgOn&&(!runtimeConfig.features.classicCommunications||runtimeConfig.environment==='production'))throw Error('Backgammon restricted acceptance requires non-production authenticated rooms and communications');
 runtimeConfig.features.backgammonRestricted=bgOn;
 const dmMode=process.env.BG_DOMINOES_ACTIVATION??'disabled';
-if(!['disabled','restricted-acceptance'].includes(dmMode))throw Error('Dominoes production is not authorized');
+if(!['disabled','restricted-acceptance','production'].includes(dmMode))throw Error('Invalid Dominoes activation');
+const dmProduction=dmMode==='production';
+if(dmProduction){
+ if(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main'||!runtimeConfig.features.classicCommunications||!process.env.BG_SOCIAL_API_URL||process.env.BG_DOMINOES_RELEASE_AUTHORIZATION!==DOMINOES_RELEASE_EVIDENCE||bgOn)throw Error('Unauthorized Dominoes production');
+ runtimeConfig.environment='production';runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;runtimeConfig.dominoesReleaseAuthorization=DOMINOES_RELEASE_EVIDENCE;
+}
 const dmOn=dmMode==='restricted-acceptance';
 if(dmOn)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(dmOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Dominoes restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.dominoesRestricted=dmOn;
-runtimeConfig.features.dominoesProduction=false;
+runtimeConfig.features.dominoesProduction=dmProduction;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

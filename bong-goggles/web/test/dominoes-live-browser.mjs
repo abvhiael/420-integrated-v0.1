@@ -120,7 +120,15 @@ try{
     assert.ok(await originalEnd.evaluate(e=>e.isConnected),'selection replaced placement node');
     assert.ok(await end.isEnabled(),'selected placement not enabled');
     response=await commit(end);
-   }else{const control=actor.locator('[data-action="'+move.kind+'"]');await control.waitFor({state:'visible'});response=await commit(control);}
+   }else{
+    const control=actor.locator('[data-action="'+move.kind+'"]');
+    // A visible control may still be disabled while the rendered state catches up
+    // with authoritative bot advancement. Measure readiness separately from dispatch.
+    const readinessStarted=performance.now();
+    await poll(async()=>await control.isVisible()&&await control.isEnabled(),6000);
+    console.log('DM9 CONTROL READY '+JSON.stringify({seats:n,mode,kind:move.kind,readinessMs:performance.now()-readinessStarted}));
+    response=await commit(control);
+   }
    const ackAt=performance.now();assert.equal(response.status(),200);
    const result=await response.json();assert.equal(result.acknowledgement.requestId,sent.requestId);assert.equal(result.acknowledgement.sequence,before.sequence+1);
    await poll(async()=> (await read(host,id)).sequence>=before.sequence+1);

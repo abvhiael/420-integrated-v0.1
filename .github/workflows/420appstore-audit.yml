@@ -7,7 +7,32 @@ on:
     paths:
       - 'appstore/**'
       - 'wallet/web/**/appstore-launch*'
+      - 'wallet/web/core/genesis-wallet-integration420.js'
+      - 'wallet/web/core/genesis-app-catalog.js'
+      - 'wallet/web/core/keccak.js'
+      - 'verify/**'
+      - 'developer-hub/manifests/testnet.json'
+      - 'testnet/public/state.json'
+      - 'contracts/foundry.toml'
+      - 'contracts/test/AppStoreGenesis420.t.sol'
+      - 'contracts/test/VerifyGenesis420.t.sol'
+      - 'contracts/src/interfaces/I420System.sol'
+      - 'contracts/src/interfaces/genesis/IProtocolRegistry420.sol'
+      - 'contracts/src/interfaces/genesis/Types420.sol'
+      - 'contracts/src/libraries/ServiceIds420.sol'
+      - 'contracts/src/system/SystemAccess.sol'
+      - 'go.mod'
+      - 'go.sum'
+      - 'scripts/qualify-resource-solidity.py'
+      - 'scripts/qualify-appstore.sh'
+      - 'scripts/appstore_readiness.py'
+      - 'scripts/test-appstore-readiness.py'
       - 'indexer/**'
+      - '420-indexer/**'
+      - 'consensus/engine/**'
+      - 'execution/storage/**'
+      - 'wallet/web/_headers'
+      - 'wallet/web/runtime-config.example.json'
       - 'contracts/src/apps/ProtocolRegistry.sol'
       - 'contracts/artifacts/ProtocolRegistry.json'
       - 'contracts/config/420appstore-genesis.json'
@@ -21,7 +46,32 @@ on:
     paths:
       - 'appstore/**'
       - 'wallet/web/**/appstore-launch*'
+      - 'wallet/web/core/genesis-wallet-integration420.js'
+      - 'wallet/web/core/genesis-app-catalog.js'
+      - 'wallet/web/core/keccak.js'
+      - 'verify/**'
+      - 'developer-hub/manifests/testnet.json'
+      - 'testnet/public/state.json'
+      - 'contracts/foundry.toml'
+      - 'contracts/test/AppStoreGenesis420.t.sol'
+      - 'contracts/test/VerifyGenesis420.t.sol'
+      - 'contracts/src/interfaces/I420System.sol'
+      - 'contracts/src/interfaces/genesis/IProtocolRegistry420.sol'
+      - 'contracts/src/interfaces/genesis/Types420.sol'
+      - 'contracts/src/libraries/ServiceIds420.sol'
+      - 'contracts/src/system/SystemAccess.sol'
+      - 'go.mod'
+      - 'go.sum'
+      - 'scripts/qualify-resource-solidity.py'
+      - 'scripts/qualify-appstore.sh'
+      - 'scripts/appstore_readiness.py'
+      - 'scripts/test-appstore-readiness.py'
       - 'indexer/**'
+      - '420-indexer/**'
+      - 'consensus/engine/**'
+      - 'execution/storage/**'
+      - 'wallet/web/_headers'
+      - 'wallet/web/runtime-config.example.json'
       - 'contracts/src/apps/ProtocolRegistry.sol'
       - 'contracts/artifacts/ProtocolRegistry.json'
       - 'contracts/config/420appstore-genesis.json'
@@ -42,10 +92,10 @@ concurrency:
 
 jobs:
   exact-head:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact qualification head
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
@@ -53,9 +103,15 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.23.x'
+          go-version: '1.23.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.11'
       - name: APPSTORE-AUDIT-5 formatting
         run: |
           unformatted="$(gofmt -l \
@@ -116,20 +172,23 @@ jobs:
             echo "$unformatted"
             exit 1
           fi
-      - name: AppStore unit and race qualification
-        run: go test -race ./appstore/...
-      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
           version: v1.10.0
-      - name: Local ProtocolRegistry to Indexer to AppStore qualification
+      - name: Install locked Chromium
+        working-directory: appstore/qualification/browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+      - name: Run exact-head AppStore contract, consumer, browser and recovery qualification
         env:
-          APPSTORE_QUALIFY_REGISTRY: '1'
-        run: go test -race -count=1 -v ./appstore/qualification
-      - name: Curated catalogue frontend qualification
-        run: node --test appstore/web/catalogue.test.cjs wallet/web/test/appstore-launch.test.js
-      - name: AppStore vet
-        run: go vet ./appstore/...
-      - name: Production entrypoint build
-        run: go build ./appstore/cmd/appstore420
-      - name: Audit evidence qualification
-        run: python3 scripts/verify-420appstore-audit.py
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash scripts/qualify-appstore.sh "$EXPECTED_SHA" "$RUNNER_TEMP/appstore-evidence"
+      - name: Publish checksum-verified AppStore qualification evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: appstore-qualification-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/appstore-evidence/appstore-qualification.zip
+            ${{ runner.temp }}/appstore-evidence/SHA256SUMS
+          if-no-files-found: error

@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
+import argparse
 import json
+from subprocess import SubprocessError
 from pathlib import Path
+from zipfile import BadZipFile
+
+from appstore_readiness import json_document, verify_readiness
+
+parser = argparse.ArgumentParser(description="Verify AppStore audit and deployment readiness")
+parser.add_argument("--live-evidence-dir", type=Path, help="Verified release archive and detached signature from evidence storage")
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -65,11 +74,15 @@ if cfg_path.is_file():
             errors.append(f"missing invariant {token[:-1]}")
 
 if readiness_path.is_file():
-    readiness = json.loads(readiness_path.read_text())
+    try:
+        readiness = json_document(readiness_path.read_bytes())
+        readiness_state = verify_readiness(ROOT, readiness, args.live_evidence_dir)
+    except (ValueError, OSError, TypeError, KeyError, AttributeError, BadZipFile, SubprocessError) as exc:
+        errors.append(f"invalid AppStore readiness: {exc}")
+        readiness = {}
+
     if readiness.get("implementation_status") != "PARTIAL":
         errors.append("current audit must not claim implementation complete while runtime wiring blockers remain")
-    if readiness.get("deployment_status") != "PENDING_PUBLIC_TESTNET":
-        errors.append("public-testnet deployment status drifted")
     audit = readiness.get("current_audit", {})
     blockers = audit.get("blockers", [])
     if audit.get("status") != "REPOSITORY_COMPLETE_TESTNET_HANDOFF":
@@ -124,4 +137,4 @@ print("APPSTORE-AUDIT-2 source: 420Indexer-backed finalized ProtocolRegistry pro
 print("APPSTORE-AUDIT-3 lifecycle: persistent restore/rebuild/refresh/history wired")
 print("APPSTORE-AUDIT-4 composition: canonical-bound ApplicationView state wired")
 print("APPSTORE-AUDIT-5 public service: API/frontend/abuse/dependency composition wired")
-print("Current readiness: PARTIAL / repository complete / public testnet handoff pending")
+print(f"Verified deployment readiness: {readiness_state}")

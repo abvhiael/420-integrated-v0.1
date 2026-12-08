@@ -57,7 +57,12 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
   catch(e){failure=true;}
   finally{busy=false;if(!disposed){render();if(failure)status.textContent='Action rejected. Please try again.';}}
  }
- function update(next){if(disposed)return;const old=current;current=next;revision++;if(old.turn!==next.turn||!next.hand?.some(t=>selected===tileKey(t)))selected=null;render();if(old.round!==next.round||old.scores.some((n,i)=>n!==next.scores[i])){shell.classList.remove('dm-score-flash');void shell.offsetWidth;shell.classList.add('dm-score-flash');}}
+ function update(next){if(disposed)return;const old=current;if(JSON.stringify(old)===JSON.stringify(next))return;current=next;revision++;if(old.turn!==next.turn||!next.hand?.some(t=>selected===tileKey(t)))selected=null;render();if(old.round!==next.round||old.scores.some((n,i)=>n!==next.scores[i])){shell.classList.remove('dm-score-flash');void shell.offsetWidth;shell.classList.add('dm-score-flash');}}
+ function renderSelection(){
+  const legal=dominoesLegalView(current,seat).filter(m=>m.kind==='place');
+  for(const b of rack.querySelectorAll('[data-tile]'))b.setAttribute('aria-pressed',String(b.dataset.tile===selected));
+  for(const b of board.querySelectorAll('[data-endpoint]')){const m=legal.find(m=>m.endpoint===b.dataset.endpoint&&tileKey(m.tile)===selected);b.disabled=!m||busy;b.dataset.legal=String(!!m);}
+ }
  function render(){
   const v=current,moves=dominoesLegalView(v,seat),legal=moves.filter(m=>m.kind==='place');
   status.textContent=busy?'Applying move…':v.phase==='finished'?'Match complete · team '+(v.winnerTeam+1)+' wins':v.phase==='round-over'?'Round complete':v.turn===seat?'Your turn · select a tile':'Player '+(v.turn+1)+' to play';
@@ -72,7 +77,7 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
   if(!v.board.length)ends.set('opening',{id:'opening',pip:null});
   function target(e){
    const m=legal.find(m=>m.endpoint===e.id&&tileKey(m.tile)===selected);
-   const b=button(e.pip===null?'Open here':'Place on '+e.pip,()=>m&&action(m));b.className='dm-end';b.dataset.endpoint=e.id;b.disabled=!m||busy;b.dataset.legal=String(!!m);b.setAttribute('aria-label','Placement '+e.id+(e.pip===null?'':' matching '+e.pip));return b;
+   const b=button(e.pip===null?'Open here':'Place on '+e.pip,()=>{const move=dominoesLegalView(current,seat).find(m=>m.kind==='place'&&m.endpoint===e.id&&tileKey(m.tile)===selected);if(move)void action(move);});b.className='dm-end';b.dataset.endpoint=e.id;b.disabled=!m||busy;b.dataset.legal=String(!!m);b.setAttribute('aria-label','Placement '+e.id+(e.pip===null?'':' matching '+e.pip));return b;
   }
   for(const branch of dominoesBranches(v.board)){
    const strip=el('div','dm-branch');
@@ -88,7 +93,7 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
   for(const e of ends.values())chain.append(target(e));board.append(chain);
   rack.replaceChildren();
   for(const t of v.hand??[]){
-   const b=button('',()=>{selected=selected===tileKey(t)?null:tileKey(t);render();rack.querySelector('[data-tile="'+tileKey(t)+'"]')?.focus();});
+   const b=button('',()=>{selected=selected===tileKey(t)?null:tileKey(t);renderSelection();});
    b.dataset.tile=tileKey(t);b.setAttribute('aria-label','Tile '+t.low+'–'+t.high);b.setAttribute('aria-pressed',String(selected===tileKey(t)));b.disabled=busy||!legal.some(m=>tileKey(m.tile)===tileKey(t));b.append(image(tileName(t),'','dm-hand-tile'));rack.append(b);
   }
   controls.replaceChildren(el('span','','Round '+v.round+' · Target '+v.config.target+' · Stock '+v.boneyardCount));

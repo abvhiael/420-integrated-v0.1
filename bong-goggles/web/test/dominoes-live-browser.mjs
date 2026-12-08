@@ -1,6 +1,8 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {performance} from 'node:perf_hooks';
+const latency=[];
 const {DM62_BASE:base,DM62_COOKIE_NAME:name,DM62_COOKIES:raw}=process.env;
 assert.ok(base?.startsWith('https://')&&name&&raw);
 const cookies=raw.split(',');assert.equal(cookies.length,5);
@@ -93,17 +95,49 @@ try{
    if(human>1){const wrong=await request(peers[(before.turnSeat+1)%human].page,'/classic-sessions/'+id+'/action',command);assert.ok([403,409,400].includes(wrong.status()));}
    let navigations=0;actor.on('framenavigated',f=>{if(f===actor.mainFrame())navigations++;});
    const mounted=await actor.locator('.dm-game').elementHandle();
-   let sent;
-   const capture=r=>{if(r.method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action'))sent=r.postDataJSON();};
+   let sent,requestAt,commitAt,selectionMs=null;
+   const capture=r=>{if(r.method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action')){sent=r.postDataJSON();requestAt=performance.now();}};
    actor.on('request',capture);
-   const ack=actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST');
+   const commit=async control=>{
+    // Attach both handlers immediately: a failed click must not leave an unhandled response waiter.
+    commitAt=performance.now();
+    const [response]=await Promise.all([actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST'),control.click()]);
+    return response;
+   };
+   let response;
    if(move.kind==='place'){
-    await actor.locator('[data-tile="'+key(move.tile)+'"]').click();
-    await actor.locator('[data-endpoint="'+move.endpoint+'"]').click();
-   }else await actor.locator('[data-action="'+move.kind+'"]').click();
-   const response=await ack;assert.equal(response.status(),200);
+    const tile=actor.locator('[data-tile="'+key(move.tile)+'"]');
+    const end=actor.locator('[data-endpoint="'+move.endpoint+'"]');
+    // Authoritative bot advancement can precede the next rendered poll. Wait for the actual legal control before timing.
+    await poll(async()=>await tile.isVisible()&&await tile.isEnabled());
+    const originalTile=await tile.elementHandle();
+    const originalEnd=await end.elementHandle();
+    const selectedAt=performance.now();
+    await tile.click();
+    await actor.locator('[data-tile="'+key(move.tile)+'"][aria-pressed=true]').waitFor();
+    selectionMs=performance.now()-selectedAt;
+    assert.ok(await originalTile.evaluate(e=>e.isConnected),'selection replaced tile node');
+    assert.ok(await originalEnd.evaluate(e=>e.isConnected),'selection replaced placement node');
+    assert.ok(await end.isEnabled(),'selected placement not enabled');
+    response=await commit(end);
+   }else{
+    const control=actor.locator('[data-action="'+move.kind+'"]');
+    // A visible control may still be disabled while the rendered state catches up
+    // with authoritative bot advancement. Measure readiness separately from dispatch.
+    const readinessStarted=performance.now();
+    await poll(async()=>await control.isVisible()&&await control.isEnabled(),6000);
+    console.log('DM9 CONTROL READY '+JSON.stringify({seats:n,mode,kind:move.kind,readinessMs:performance.now()-readinessStarted}));
+    response=await commit(control);
+   }
+   const ackAt=performance.now();assert.equal(response.status(),200);
    const result=await response.json();assert.equal(result.acknowledgement.requestId,sent.requestId);assert.equal(result.acknowledgement.sequence,before.sequence+1);
    await poll(async()=> (await read(host,id)).sequence>=before.sequence+1);
+   await poll(checkViews);
+   const syncedAt=performance.now();
+   const row={seats:n,mode,viewport:width+'x'+height,kind:move.kind,selectionMs,dispatchMs:requestAt-commitAt,ackMs:ackAt-commitAt,convergenceMs:syncedAt-commitAt};
+   for(const [metric,limit] of Object.entries({dispatchMs:1000,ackMs:2500,convergenceMs:6000}))assert.ok(Number.isFinite(row[metric])&&row[metric]>=0&&row[metric]<=limit,JSON.stringify(row));
+   if(selectionMs!==null)assert.ok(selectionMs<=1000,JSON.stringify(row));
+   latency.push(row);console.log('DM9 LATENCY '+JSON.stringify(row));
    assert.equal(actor.url(),url);assert.equal(navigations,0);assert.ok(await mounted.evaluate(e=>e.isConnected));
    const retry=await request(actor,'/classic-sessions/'+id+'/action',sent);assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,before.sequence+1);
    actor.off('request',capture);
@@ -151,6 +185,9 @@ try{
     console.log('DM7 PASS reopen auth-loss account-switch reauth durable-retry history rematch');
    }
    console.log('DM62 PASS seats='+n+' mode='+mode+' viewport='+width+'x'+height);
-  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
+  }catch(error){console.error('DM9 scenario failure seats='+n+' mode='+mode,error);throw error;}
+  finally{await Promise.allSettled([...peers,outsider].map(x=>x.context.close()));}
  }
+ assert.equal(latency.length,9);
+ await writeFile(out+'/dm9-latency.json',JSON.stringify({environment:'isolated authenticated Chromium and PostgreSQL',clock:'Node monotonic performance.now; includes Playwright interaction overhead',limitsMs:{selectionMs:1000,dispatchMs:1000,ackMs:2500,convergenceMs:6000},samples:latency},null,2)+'\n');
 }finally{await browser.close();}

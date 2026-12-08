@@ -164,9 +164,32 @@ jobs:
               if image.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
                   raise SystemExit(f"Invalid PNG screenshot: {image}")
           print("DM-6.3 exact nine-scenario matrix and 18 screenshots verified")
+          import json, math
+          report = json.loads((root / "dm9-latency.json").read_text())
+          samples = report["samples"]
+          assert Counter((str(x["seats"]), x["mode"], x["viewport"]) for x in samples) == expected
+          logged = [json.loads(x) for x in re.findall(r"DM9 LATENCY (\{[^\n]+\})", log)]
+          assert logged == samples, "latency log and artifact mismatch"
+          budgets = {"selectionMs":1000,"dispatchMs":1000,"ackMs":2500,"convergenceMs":6000}
+          assert report["limitsMs"] == budgets
+          summary = {}
+          for metric, limit in budgets.items():
+              values = []
+              for sample in samples:
+                  value = sample[metric]
+                  if metric == "selectionMs" and sample["kind"] != "place":
+                      assert value is None
+                      continue
+                  assert isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value) and 0 <= value <= limit, (metric,sample)
+                  values.append(value)
+              assert values, metric
+              values.sort()
+              summary[metric] = {"count":len(values),"p50":values[math.ceil(len(values)*.5)-1],"p95":values[math.ceil(len(values)*.95)-1],"max":values[-1],"limit":limit}
+          (root / "dm9-latency-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("DM9 PASS latency matrix",json.dumps(summary,sort_keys=True))
           PY
           git rev-parse HEAD > qualification/dm-62/head.txt
-          sha256sum qualification/dm-62/*.png qualification/dm-62/browser.log qualification/dm-62/head.txt > qualification/dm-62/SHA256SUMS
+          sha256sum qualification/dm-62/*.png qualification/dm-62/browser.log qualification/dm-62/head.txt qualification/dm-62/dm9-latency.json qualification/dm-62/dm9-latency-summary.json > qualification/dm-62/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

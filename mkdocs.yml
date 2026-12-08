@@ -117,6 +117,7 @@ nav:
               - User Guide: apps/appstore/user-guide.md
               - Concepts: apps/appstore/concepts.md
               - Architecture: apps/appstore/architecture.md
+              - Discovery and Wallet Launch: apps/appstore/discovery-and-wallet-launch.md
               - Permissions: apps/appstore/permissions.md
               - Fees: apps/appstore/fees.md
               - Security: apps/appstore/security.md

@@ -19,7 +19,7 @@ export class AiClientController420{
     if(evidence){
       const block=await this.ethereum.request({method:'eth_getBlockByNumber',params:['0x'+BigInt(evidence.blockNumber).toString(16),false]});
       if(block?.hash?.toLowerCase()!==evidence.blockHash){
-        this.createdEvidence.delete(id);this.privateResults.delete(id);
+        this.privateResults.delete(id);
         this.onState({type:'indexer-reorged',jobId:id});
         throw Object.assign(Error('Wallet receipt block was replaced'),{code:'AI_RECEIPT_REORG'});
       }

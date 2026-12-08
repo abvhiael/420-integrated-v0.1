@@ -23,3 +23,22 @@ test('only one matching JobCreated from the reviewed contract establishes Wallet
     assert.throws(()=>validateAiCreatedReceipt420({...result,receipt:{...result.receipt,logs}},{to,account,intent,data}),/expected JobCreated/);
   }
 });
+
+test('Indexer catch-up requires the creation receipt even when newer job events exist',async()=>{
+  const {AiClientController420}=await import('../core/controller.js');
+  const jobId=id('3'),blockHash=id('a'),transactionHash=id('9'),events=[];
+  let walletHash=blockHash;
+  const controller=new AiClientController420({config:{},
+    ethereum:{request:async()=>({hash:walletHash})},onState:event=>events.push(event.type)});
+  let job={jobId,chainId:'420',creation:{blockHash,blockNumber:'17',transactionHash:id('8')}};
+  controller.readApi={chainId:'420',job:async()=>job};
+  controller.createdEvidence.set(jobId,{blockHash,transactionHash,blockNumber:'17'});
+  await assert.rejects(controller.loadJob(jobId),/not caught up/);
+  job={...job,transactionHash:id('7'),creation:{...job.creation,transactionHash}};
+  assert.equal(await controller.loadJob(jobId),job);
+  assert.ok(events.includes('indexer-caught-up'));
+  walletHash=id('f');
+  await assert.rejects(controller.loadJob(jobId),/block was replaced/);
+  await assert.rejects(controller.loadJob(jobId),/block was replaced/);
+  assert.equal(events.at(-1),'indexer-reorged');
+});

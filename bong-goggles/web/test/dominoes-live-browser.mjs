@@ -36,8 +36,17 @@ try{
    await host.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);
    const room=host.url().split('/').at(-1),roomPath='/classic-rooms/'+room;
    for(let i=1;i<human;i++){
-    const p=peers[i].page;await p.goto(lobby);
-    await p.locator('a[href="/games/rooms/'+room+'"]').click();
+    const p=peers[i].page;
+    // The room catalogue is a snapshot. Revisit it while publication catches up;
+    // require actual discoverability and a clickable rendered room, never bypass it.
+    const link=p.locator('a[href="/games/rooms/'+room+'"]');
+    await poll(async()=>{
+     await p.goto(lobby);
+     try{await link.waitFor({state:'visible',timeout:2500});return true;}
+     catch{return false;}
+    },30000);
+    await link.click();
+    await p.waitForURL(base+'/games/rooms/'+room);
     const join=p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"]');
     await join.getByRole('button').click();
     await poll(async()=>{const r=await request(p,roomPath);return r.ok()&&(await r.json()).room.seats[i].controller==='human';});

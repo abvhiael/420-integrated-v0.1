@@ -56,16 +56,19 @@ try{
   console.log('DM-5 viewport geometry',width,JSON.stringify(layout));
   if(width>=900){assert.equal(layout.vertical,false);assert.ok(layout.controlsBottom<=height);assert.ok(layout.chatX>=layout.stageRight);}
   await page.screenshot({path:resolve(evidence,'gameplay-'+width+'.png'),fullPage:true});
-  // Long four-arm spinner journal, all 28 identities (render geometry fixture).
+  // Valid four-arm spinner journal, all directions and matching preview.
   const fixture=await page.evaluate(()=>{
-   const tiles=Array.from({length:7},(_,low)=>Array.from({length:7-low},(_,j)=>({low,high:low+j}))).flat();
-   const board=tiles.slice(0,25).map((tile,i)=>({tile,id:'p'+(i+1),endpoint:i===0?'opening':i<5?'p1:s'+(i-1):'p'+(i-3)+':b',reversed:false}));
-   const endpoints=[{id:'p25:b',pip:6,contribution:6}];
-   const view={config:{variant:'all-fives',seatCount:2,target:100,partnerships:false},round:2,phase:'playing',turn:0,board,endpoints,hand:tiles.slice(25,27),handCounts:[2,1],boneyardCount:0,scores:[10,5]};
+   const tiles=[{low:5,high:5},{low:2,high:5},{low:3,high:5},{low:4,high:5},{low:1,high:5}];
+   const board=tiles.map((tile,i)=>({tile,id:'p'+(i+1),endpoint:i===0?'opening':'p1:s'+(i-1),reversed:i!==0}));
+   const endpoints=tiles.slice(1).map((tile,i)=>({id:'p'+(i+2)+':b',pip:tile.low,contribution:tile.low}));
+   const view={config:{variant:'all-fives',seatCount:2,target:100,partnerships:false},round:2,phase:'playing',turn:0,board,endpoints,hand:[{low:0,high:2},{low:0,high:3}],handCounts:[2,1],boneyardCount:0,scores:[10,5]};
    window.fixture(view);
-   return {placements:document.querySelectorAll('[data-placement]').length,branches:document.querySelectorAll('.dm-branch').length};
+   return {placements:document.querySelectorAll('[data-placement]').length,rotations:[...document.querySelectorAll('[data-placement]')].map(p=>Number(p.dataset.rotation))};
   });
-  assert.equal(fixture.placements,25);assert.ok(fixture.branches>=4);
+  assert.equal(fixture.placements,5);assert.equal(new Set(fixture.rotations.slice(1)).size,4);
+  await page.locator('[data-tile="0:2"]').click();
+  assert.equal(await page.locator('.dm-preview').count(),1);
+  assert.equal(await page.locator('[data-endpoint="p2:b"]').isEnabled(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.screenshot({path:resolve(evidence,'spinner-'+width+'.png'),fullPage:true});
   assert.deepEqual(errors,[]);await page.close();

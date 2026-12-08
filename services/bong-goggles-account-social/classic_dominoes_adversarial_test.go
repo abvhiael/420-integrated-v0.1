@@ -28,7 +28,7 @@ func TestDominoesDM8InjectionAndScores(t *testing.T){
  for _,n:=range []int{2,3,4}{
   c:=DominoesConfig{Variant:"all-fives",SeatCount:n,Target:100,Partnerships:n==4}
   format,e:=c.Format();if e!=nil{t.Fatal(e)}
-  seats:=make([]ClassicSeat,n);for i:=range seats{seats[i]=ClassicSeat{Index:i,Team:dmTeam(c,i),Controller:"human"}}
+  seats:=make([]ClassicSeat,n);for i:=range seats{seats[i]=ClassicSeat{Index:i,Team:dmTeam(c,i),Controller:"human",Subject:[]string{"11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222","33333333-3333-4333-8333-333333333333","44444444-4444-4444-8444-444444444444"}[i]}}
   seed:=sha256.Sum256([]byte{byte(n),42})
   raw,turn,e:=a.InitialWithSeed(seed,ClassicRoom{GameID:DominoesGameID,SeatCount:n,Format:format},seats);if e!=nil{t.Fatal(e)}
   frame,e:=a.decode(raw);if e!=nil{t.Fatal(e)}

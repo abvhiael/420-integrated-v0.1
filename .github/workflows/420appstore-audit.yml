@@ -6,6 +6,9 @@ on:
       - 'appstore-remediation-*'
     paths:
       - 'appstore/**'
+      - 'indexer/**'
+      - 'contracts/src/apps/ProtocolRegistry.sol'
+      - 'contracts/artifacts/ProtocolRegistry.json'
       - 'contracts/config/420appstore-genesis.json'
       - 'testnet/public-services/appstore/**'
       - 'docs/420APPSTORE-ROADMAP.md'
@@ -16,6 +19,9 @@ on:
   pull_request:
     paths:
       - 'appstore/**'
+      - 'indexer/**'
+      - 'contracts/src/apps/ProtocolRegistry.sol'
+      - 'contracts/artifacts/ProtocolRegistry.json'
       - 'contracts/config/420appstore-genesis.json'
       - 'testnet/public-services/appstore/**'
       - 'docs/420APPSTORE-ROADMAP.md'
@@ -110,6 +116,13 @@ jobs:
           fi
       - name: AppStore unit and race qualification
         run: go test -race ./appstore/...
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.0
+      - name: Local ProtocolRegistry to Indexer to AppStore qualification
+        env:
+          APPSTORE_QUALIFY_REGISTRY: '1'
+        run: go test -race -count=1 -v ./appstore/qualification
       - name: Curated catalogue frontend qualification
         run: node --test appstore/web/catalogue.test.cjs
       - name: AppStore vet

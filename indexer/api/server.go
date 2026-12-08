@@ -45,6 +45,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/contracts/{address}", s.contract)
 	mux.HandleFunc("GET /v1/asset-transfers", s.assetTransfers)
 	mux.HandleFunc("GET /v1/services", s.services)
+	mux.HandleFunc("GET /v1/registry/finalized-snapshot", s.registryFinalizedSnapshot)
 	mux.HandleFunc("GET /v1/services/{service}", s.service)
 	mux.HandleFunc("GET /v1/services/{service}/versions/{version}", s.serviceVersion)
 	mux.HandleFunc("GET /v1/stake/activity", s.stakeActivity)

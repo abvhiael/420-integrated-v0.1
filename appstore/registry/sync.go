@@ -7,6 +7,8 @@ import (
 	"sort"
 	"strings"
 	"sync"
+
+	"github.com/420integrated/420-integrated/indexer/model"
 )
 
 var (
@@ -31,10 +33,11 @@ type VersionRecord struct {
 }
 
 type Snapshot struct {
-	ChainID         uint64          `json:"chainId"`
-	RegistryAddress string          `json:"registryAddress"`
-	FinalizedBlock  uint64          `json:"finalizedBlock"`
-	Versions        []VersionRecord `json:"versions"`
+	Checkpoint      model.RegistryCheckpoint `json:"checkpoint"`
+	ChainID         uint64                   `json:"chainId"`
+	RegistryAddress string                   `json:"registryAddress"`
+	FinalizedBlock  uint64                   `json:"finalizedBlock"`
+	Versions        []VersionRecord          `json:"versions"`
 }
 
 type Source interface {
@@ -139,7 +142,7 @@ func stageVersions(base map[string]VersionRecord, versions []VersionRecord) (map
 }
 
 func (p *Projection) Apply(snapshot Snapshot) error {
-	if snapshot.ChainID != p.chainID || !strings.EqualFold(snapshot.RegistryAddress, p.registry) {
+	if !snapshot.validIdentity(p.chainID, p.registry) {
 		return ErrInvalidCanonicalRecord
 	}
 
@@ -158,8 +161,16 @@ func (p *Projection) Apply(snapshot Snapshot) error {
 }
 
 func (p *Projection) Rebuild(snapshot Snapshot) error {
-	if snapshot.ChainID != p.chainID || !strings.EqualFold(snapshot.RegistryAddress, p.registry) {
+	if !snapshot.validIdentity(p.chainID, p.registry) {
 		return ErrInvalidCanonicalRecord
+	}
+	if snapshot.Checkpoint.Valid() {
+		for _, v := range snapshot.Versions {
+			if v.BlockNumber > snapshot.FinalizedBlock ||
+				(v.BlockNumber == snapshot.FinalizedBlock && !strings.EqualFold(v.BlockHash, snapshot.Checkpoint.FinalizedHash)) {
+				return ErrInvalidCanonicalRecord
+			}
+		}
 	}
 	staged, err := stageVersions(nil, snapshot.Versions)
 	if err != nil {
@@ -215,4 +226,15 @@ func Sync(ctx context.Context, source Source, projection *Projection) error {
 		return fmt.Errorf("apply canonical registry snapshot: %w", err)
 	}
 	return nil
+}
+
+func (s Snapshot) validIdentity(chain uint64, registry string) bool {
+	if s.ChainID != chain || !strings.EqualFold(s.RegistryAddress, registry) {
+		return false
+	}
+	if s.Checkpoint == (model.RegistryCheckpoint{}) {
+		return true
+	}
+	return s.Checkpoint.Valid() && s.Checkpoint.ChainID == chain &&
+		strings.EqualFold(s.Checkpoint.RegistryAddress, registry) && s.Checkpoint.FinalizedBlock == s.FinalizedBlock
 }

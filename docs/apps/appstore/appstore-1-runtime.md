@@ -15,7 +15,9 @@ The service is configured through:
 
 - `APPSTORE_CHAIN_ID` — expected chain ID; defaults to `420`;
 - `APPSTORE_RPC_URL` — canonical RPC endpoint;
-- `APPSTORE_INDEXER_URL` — 420Indexer read API used by the production APPSTORE-2 Registry source;
+- `APPSTORE_INDEXER_URL` — the first-party Go 420Indexer read API, with `GET /v1/registry/finalized-snapshot` enabled;
+- `APPSTORE_EXPECTED_GENESIS_HASH` — release-approved execution genesis block hash;
+- `APPSTORE_REGISTRY_RUNTIME_HASH` — release-approved Keccak-256 of deployed ProtocolRegistry runtime bytecode;
 - `APPSTORE_REGISTRY_ADDRESS` — canonical Registry/ProtocolRegistry deployment used for startup qualification;
 - `APPSTORE_CATALOGUE_STORE` — path for the non-canonical finalized catalogue projection;
 - `APPSTORE_VIEW_INPUTS` — optional strict JSON file containing non-canonical curation, security-evidence, Wallet-request and provenance-link inputs used by APPSTORE-AUDIT-4 composition;

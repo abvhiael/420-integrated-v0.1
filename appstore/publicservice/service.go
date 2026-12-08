@@ -16,6 +16,7 @@ import (
 	"github.com/420integrated/420-integrated/appstore/security"
 	"github.com/420integrated/420-integrated/appstore/wallet"
 	appstoreweb "github.com/420integrated/420-integrated/appstore/web"
+	"github.com/420integrated/420-integrated/indexer/decoder"
 )
 
 var ErrInvalidPublicService = errors.New("invalid appstore public service")
@@ -60,6 +61,7 @@ func New(runtime *appstoreruntime.Service, views ViewSource, dependencies Depend
 	ids := make(map[string]bool, len(apps))
 	for _, app := range apps {
 		ids[app.ServiceID] = true
+		ids[decoder.ProtocolRegistryServiceID(app.ServiceID)] = true
 	}
 	return &Service{
 		runtime:      runtime,

@@ -19,18 +19,8 @@ var (
 	ErrIndexerRegistryMismatch = errors.New("420Indexer Registry projection address does not match configured ProtocolRegistry")
 )
 
-// IndexerSource is the production APPSTORE-2 Registry catalogue source.
-//
-// 420Indexer supplies a rebuildable projection of ProtocolRegistry events, but
-// it never becomes canonical authority. AppStore binds the projection to the
-// configured chain, the frozen ProtocolRegistry address and the indexer's
-// finalized height before converting it into a Snapshot.
-//
-// ProtocolRegistry publishRegisteredService emits the version and registration
-// profile in the same transaction/block. Filtering out versions activated above
-// the finalized boundary therefore also excludes unfinalized profile data.
-// Deprecations above the finalized boundary are ignored when reconstructing the
-// finalized active state.
+// IndexerSource reads the legacy unbound projection for existing library callers.
+// The AppStore process uses BoundIndexerSource for finalized ingestion.
 type IndexerSource struct {
 	baseURL         string
 	chainID         uint64

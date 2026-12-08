@@ -81,12 +81,12 @@ if readiness_path.is_file():
             errors.append(f"readiness evidence missing blocker: {phrase}")
 
 main = (ROOT / "appstore/cmd/appstore420/main.go").read_text()
-for token in ("APPSTORE_INDEXER_URL", "APPSTORE_VIEW_INPUTS", "APPSTORE_VERIFY_URL", "NewIndexerSource", "appstorecatalog.Open", "NewLifecycle", "lifecycle.Bootstrap", "NewViewSet", "rebuildApplicationViews", "runCatalogueComposition", "appstorepublic.New", "publicService.Handler"):
+for token in ("APPSTORE_INDEXER_URL", "APPSTORE_VIEW_INPUTS", "APPSTORE_VERIFY_URL", "NewBoundIndexerSource", "APPSTORE_EXPECTED_GENESIS_HASH", "APPSTORE_REGISTRY_RUNTIME_HASH", "appstorecatalog.Open", "NewLifecycle", "lifecycle.Bootstrap", "NewViewSet", "rebuildApplicationViews", "runCatalogueComposition", "appstorepublic.New", "publicService.Handler"):
     if token not in main:
         errors.append(f"APPSTORE-AUDIT-2 production source wiring missing: {token}")
 
-source = (ROOT / "appstore/registry/indexer_source.go").read_text()
-for token in ("FinalizedHeight", "CanonicalAuthority", "ProtocolRegistryCanonicalAddress420", "projection.Rebuild"):
+source = (ROOT / "appstore/registry/bound_source.go").read_text()
+for token in ("/v1/registry/finalized-snapshot", "CanonicalAuthority", "RegistryBinding", "VerifyRegistryCheckpoint", "VerifyRegistryBlock", "DecodeRegistrySnapshot"):
     if token not in source:
         errors.append(f"APPSTORE-AUDIT-2 source invariant missing: {token}")
 

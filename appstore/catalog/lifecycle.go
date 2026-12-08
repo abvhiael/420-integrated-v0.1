@@ -10,6 +10,7 @@ import (
 	"time"
 
 	appregistry "github.com/420integrated/420-integrated/appstore/registry"
+	"github.com/420integrated/420-integrated/indexer/model"
 )
 
 var (
@@ -20,6 +21,7 @@ var (
 
 type Lifecycle struct {
 	mu       sync.RWMutex
+	updateMu sync.Mutex
 	store    *Store
 	source   appregistry.Source
 	chainID  uint64
@@ -46,6 +48,8 @@ func NewLifecycle(store *Store, source appregistry.Source, chainID uint64, regis
 }
 
 func (l *Lifecycle) Bootstrap(ctx context.Context) error {
+	l.updateMu.Lock()
+	defer l.updateMu.Unlock()
 	var persisted *Document
 	doc, err := l.store.Load()
 	switch {
@@ -72,7 +76,7 @@ func (l *Lifecycle) Bootstrap(ctx context.Context) error {
 		return err
 	}
 	if persisted != nil {
-		if err := validateTransition(*persisted, fresh); err != nil {
+		if err := l.validateTransition(ctx, *persisted, fresh); err != nil {
 			return err
 		}
 	}
@@ -106,6 +110,8 @@ func (l *Lifecycle) Run(ctx context.Context, interval time.Duration) error {
 }
 
 func (l *Lifecycle) Refresh(ctx context.Context) error {
+	l.updateMu.Lock()
+	defer l.updateMu.Unlock()
 	l.mu.RLock()
 	if !l.ready {
 		l.mu.RUnlock()
@@ -125,7 +131,7 @@ func (l *Lifecycle) Refresh(ctx context.Context) error {
 	if err := l.validateIdentity(fresh); err != nil {
 		return err
 	}
-	if err := validateTransition(current, fresh); err != nil {
+	if err := l.validateTransition(ctx, current, fresh); err != nil {
 		return err
 	}
 	if err := l.store.Save(fresh); err != nil {
@@ -178,7 +184,23 @@ func cloneDocument(doc Document) Document {
 	return out
 }
 
-func validateTransition(previous, next Document) error {
+func (l *Lifecycle) validateTransition(ctx context.Context, previous, next Document) error {
+	if previous.Checkpoint.Valid() {
+		if previous.Checkpoint.RegistryBinding != next.Checkpoint.RegistryBinding {
+			return ErrCatalogueIdentity
+		}
+		if previous.FinalizedBlock == next.FinalizedBlock && previous.Checkpoint.FinalizedHash != next.Checkpoint.FinalizedHash {
+			return ErrFinalizedConflict
+		}
+		if verifier, ok := l.source.(interface {
+			VerifyPersistedCheckpoint(context.Context, model.RegistryCheckpoint) error
+		}); ok {
+			if err := verifier.VerifyPersistedCheckpoint(ctx, previous.Checkpoint); err != nil {
+				return fmt.Errorf("%w: %v", ErrFinalizedConflict, err)
+			}
+		}
+	}
+
 	if previous.ChainID != next.ChainID || !strings.EqualFold(previous.RegistryAddress, next.RegistryAddress) {
 		return ErrCatalogueIdentity
 	}
@@ -186,6 +208,9 @@ func validateTransition(previous, next Document) error {
 		return ErrStaleCanonicalSource
 	}
 
+	if previous.Checkpoint.Valid() && previous.FinalizedBlock == next.FinalizedBlock && len(previous.Versions) != len(next.Versions) {
+		return ErrFinalizedConflict
+	}
 	nextByKey := make(map[string]appregistry.VersionRecord, len(next.Versions))
 	for _, record := range next.Versions {
 		nextByKey[versionKey(record)] = record

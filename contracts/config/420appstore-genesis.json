@@ -15,6 +15,15 @@
     "chain": ["runtime bytecode", "transactions", "receipts", "logs"],
     "appProtocols": "application/service manifests and public protocol records discovered through 420Registry"
   },
+  "launchScope": {
+    "indexerImplementation": "indexer/cmd/indexer420",
+    "indexerSnapshotEndpoint": "/v1/registry/finalized-snapshot",
+    "finalityMode": "rpc-finalized",
+    "catalogueAdmission": "Latest RPC-finalized ProtocolRegistry service version with ComponentType.APPLICATION. Inactive applications are readable without launch actions.",
+    "requiredForCatalogue": ["ProtocolRegistry", "420RPC", "420Indexer", "AppStore catalogue persistence"],
+    "requiredForWalletAuthorization": ["420Wallet"],
+    "optionalEnrichment": ["420Search", "420Explorer", "420Verify", "420Identity public publisher records", "420Trust public signals"]
+  },
   "catalogue": {
     "databaseIsNonCanonical": true,
     "rebuildableFromCanonicalSources": true,

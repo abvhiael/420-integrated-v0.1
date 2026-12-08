@@ -5,6 +5,7 @@ const vm = require('node:vm');
 
 const script = readFileSync(require.resolve('./static/app.js'), 'utf8');
 const [pay, token] = require('../curation/genesis-apps.json');
+pay.registryServiceId = '0x' + 'a'.repeat(64);
 
 async function render(hash, { registryAvailable = true, app = pay } = {}) {
   const route = { innerHTML: '' };
@@ -17,7 +18,7 @@ async function render(hash, { registryAvailable = true, app = pay } = {}) {
     fetch: async path => {
       requests.push(path);
       const curated = path.startsWith('/v1/apps/curated');
-      const items = curated ? [app] : [{ serviceId: app.serviceId, active: true, version: 1 }];
+      const items = curated ? [app] : [{ serviceId: app.registryServiceId || app.serviceId, active: true, version: 1 }];
       return { ok: curated || registryAvailable, status: 503, json: async () => ({ items }) };
     },
   });

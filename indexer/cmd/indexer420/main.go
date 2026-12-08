@@ -5,17 +5,19 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	eng "github.com/420integrated/420-integrated/consensus/engine"
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
+	eng "github.com/420integrated/420-integrated/consensus/engine"
 	"github.com/420integrated/420-integrated/indexer/api"
 	"github.com/420integrated/420-integrated/indexer/consensusview"
 	"github.com/420integrated/420-integrated/indexer/decoder"
 	"github.com/420integrated/420-integrated/indexer/ingest"
+	"github.com/420integrated/420-integrated/indexer/model"
 	indexerrpc "github.com/420integrated/420-integrated/indexer/rpc"
 	"github.com/420integrated/420-integrated/indexer/store"
 	"github.com/420integrated/420-integrated/indexer/version"
@@ -144,6 +146,19 @@ func run() error {
 	runtimeHealth := api.NewRuntimeHealth()
 	runtimeHealth.MarkHealthy()
 	backend := api.NewStoreBackend(durable, registryCatalog).WithConsensusProvider(consensusProvider).WithRuntimeHealth(runtimeHealth)
+	if runtimeHash := strings.ToLower(strings.TrimSpace(os.Getenv("INDEXER_REGISTRY_RUNTIME_HASH"))); runtimeHash != "" {
+		binding := model.RegistryBinding{
+			ChainID: 420,
+			GenesisHash: strings.ToLower(strings.TrimSpace(expectedGenesisHash)),
+			RegistryAddress: decoder.ProtocolRegistryCanonicalAddress420,
+			RegistryRuntimeHash: runtimeHash,
+			FinalityMode: model.RPCFinalized,
+		}
+		if err := backend.ConfigureRegistrySnapshot(binding, client); err != nil {
+			return fmt.Errorf("configure finalized Registry snapshot: %w", err)
+		}
+	}
+
 	if treasuryBinding := os.Getenv("INDEXER_TREASURY_DEPLOYMENT"); treasuryBinding != "" {
   if err := backend.ConfigureTreasury(treasuryBinding); err != nil { return fmt.Errorf("Treasury deployment binding: %w", err) }
  }

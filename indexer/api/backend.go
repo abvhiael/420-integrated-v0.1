@@ -49,6 +49,7 @@ type CanonicalRegistryReader interface {
 
 type StoreBackend struct {
 	store ReadStore
+	registrySnapshot *registrySnapshotSource
 	catalogMu sync.RWMutex
 	catalog *decoder.Catalog
 	canonicalRegistry CanonicalRegistryReader

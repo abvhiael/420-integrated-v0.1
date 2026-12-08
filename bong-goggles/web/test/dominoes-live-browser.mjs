@@ -98,11 +98,18 @@ try{
    let sent,requestAt,commitAt,selectionMs=null;
    const capture=r=>{if(r.method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action')){sent=r.postDataJSON();requestAt=performance.now();}};
    actor.on('request',capture);
-   const ack=actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST');
+   const commit=async control=>{
+    // Attach both handlers immediately: a failed click must not leave an unhandled response waiter.
+    commitAt=performance.now();
+    const [response]=await Promise.all([actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST'),control.click()]);
+    return response;
+   };
+   let response;
    if(move.kind==='place'){
     const tile=actor.locator('[data-tile="'+key(move.tile)+'"]');
     const end=actor.locator('[data-endpoint="'+move.endpoint+'"]');
-    await tile.waitFor({state:'visible'});
+    // Authoritative bot advancement can precede the next rendered poll. Wait for the actual legal control before timing.
+    await poll(async()=>await tile.isVisible()&&await tile.isEnabled());
     const originalTile=await tile.elementHandle();
     const originalEnd=await end.elementHandle();
     const selectedAt=performance.now();
@@ -111,10 +118,10 @@ try{
     selectionMs=performance.now()-selectedAt;
     assert.ok(await originalTile.evaluate(e=>e.isConnected),'selection replaced tile node');
     assert.ok(await originalEnd.evaluate(e=>e.isConnected),'selection replaced placement node');
-    await end.waitFor({state:'visible'});
-    commitAt=performance.now();await end.click();
-   }else{const control=actor.locator('[data-action="'+move.kind+'"]');await control.waitFor({state:'visible'});commitAt=performance.now();await control.click();}
-   const response=await ack;const ackAt=performance.now();assert.equal(response.status(),200);
+    assert.ok(await end.isEnabled(),'selected placement not enabled');
+    response=await commit(end);
+   }else{const control=actor.locator('[data-action="'+move.kind+'"]');await control.waitFor({state:'visible'});response=await commit(control);}
+   const ackAt=performance.now();assert.equal(response.status(),200);
    const result=await response.json();assert.equal(result.acknowledgement.requestId,sent.requestId);assert.equal(result.acknowledgement.sequence,before.sequence+1);
    await poll(async()=> (await read(host,id)).sequence>=before.sequence+1);
    await poll(checkViews);
@@ -170,7 +177,8 @@ try{
     console.log('DM7 PASS reopen auth-loss account-switch reauth durable-retry history rematch');
    }
    console.log('DM62 PASS seats='+n+' mode='+mode+' viewport='+width+'x'+height);
-  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
+  }catch(error){console.error('DM9 scenario failure seats='+n+' mode='+mode,error);throw error;}
+  finally{await Promise.allSettled([...peers,outsider].map(x=>x.context.close()));}
  }
  assert.equal(latency.length,9);
  await writeFile(out+'/dm9-latency.json',JSON.stringify({environment:'isolated authenticated Chromium and PostgreSQL',clock:'Node monotonic performance.now; includes Playwright interaction overhead',limitsMs:{selectionMs:1000,dispatchMs:1000,ackMs:2500,convergenceMs:6000},samples:latency},null,2)+'\n');

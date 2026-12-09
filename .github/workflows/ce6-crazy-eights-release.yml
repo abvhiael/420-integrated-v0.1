@@ -1,0 +1,79 @@
+name: CE-6 Crazy Eights packaged release qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/**'
+      - 'services/bong-goggles-account-social/**'
+      - 'cmd/bong-goggles-social/**'
+      - '.github/workflows/ce6-crazy-eights-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticated-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm62
+          POSTGRES_PASSWORD: dm62_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm62 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+      BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+      BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+      BG_CRAZY_EIGHTS_ACTIVATION: restricted-acceptance
+      BG_SOCIAL_API_URL: https://social.fixture.example
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated browser matrix
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/ce-6
+          (
+            cd bong-goggles/web
+            node --test test/crazy-eights-*.test.js | tee ../../qualification/ce-6/rules-frontend.log
+            npm run build | tee ../../qualification/ce-6/build.log
+            node scripts/verify-account-social-output.mjs enabled | tee ../../qualification/ce-6/config.log
+            node scripts/qualify-web.mjs | tee ../../qualification/ce-6/budget.log
+            npm run check | tee ../../qualification/ce-6/security.log
+            find dist/assets/games/crazy-eights -type f -name '*.png' -print0 | sort -z | xargs -0 sha256sum > ../../qualification/ce-6/assets.sha256
+            sha256sum -c ../../qualification/ce-6/assets.sha256
+            sha256sum dist/index.html dist/app.js dist/_headers dist/runtime-config.json > ../../qualification/ce-6/package.sha256
+            sha256sum -c ../../qualification/ce-6/package.sha256
+          )
+          go test -tags 'account420_integration ce6_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestCE6PackagedBrowser$' | tee qualification/ce-6/browser.log
+          grep -F -- '--- PASS: TestCE6PackagedBrowser' qualification/ce-6/browser.log
+          test "$(grep -c 'CE6 PASS seats=' qualification/ce-6/browser.log)" = 3
+          test "$(find qualification/ce-6 -name '*.png' | wc -l)" = 9
+          git rev-parse HEAD > qualification/ce-6/head.txt
+          sha256sum qualification/ce-6/*.png qualification/ce-6/*.log qualification/ce-6/*.sha256 qualification/ce-6/head.txt > qualification/ce-6/SHA256SUMS
+          sha256sum -c qualification/ce-6/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce6-release-evidence
+          path: qualification/ce-6/
+          if-no-files-found: error

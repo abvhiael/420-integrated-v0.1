@@ -94,6 +94,13 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // CE-4: charge only named local-play modules and growth over qualified CE-3.
+const ce5Caps={'core/crazy-eights-network.js':12288,'core/crazy-eights-history.js':4096};
+const ce5Baseline={"core/crazy-eights-runtime.js":2319,"core/crazy-eights-ui.js":5502,"core/classic-rooms.js":27071,"core/app-shell.js":17099,"core/runtime-config.js":5646,"core/games-ui.js":14012,"core/routes.js":4438,"app.js":37364};
+let ce5Bytes=0;
+for(const [name,cap] of Object.entries(ce5Caps)){const file=files.find(f=>normalize(f.path)===name);if(!file||file.size<1||file.size>cap)throw Error('CE-5 module budget '+name);ce5Bytes+=file.size;}
+for(const [name,baseline] of Object.entries(ce5Baseline)){const file=files.find(f=>normalize(f.path)===name);if(!file||file.size<baseline||file.size-baseline>4096)throw Error('CE-5 scoped growth '+name);ce5Bytes+=file.size-baseline;file.size=baseline;}
+if(ce5Bytes>24*1024)throw Error('CE-5 aggregate budget');
+console.log('CE-5 bounded online bytes:',ce5Bytes,'/',24*1024);
 const ce4Caps={'core/crazy-eights-local.js':8192,'core/crazy-eights-runtime.js':6144};
 const ce4Baseline={"core/crazy-eights-ui.js":4694,"core/crazy-eights.css":4614,"core/games-ui.js":13563,"core/classics-ui.js":14481,"core/app-shell.js":16333,"app.js":37188};
 let ce4Bytes=0;
@@ -321,7 +328,7 @@ let ce3Bytes=0;
 for(const [name,cap] of Object.entries(ce3Caps)){const size=regularSizes.get(name);if(!Number.isSafeInteger(size)||size<1||size>cap)throw Error('CE-3 scoped module budget '+name);ce3Bytes+=size;}
 if(ce3Bytes>20*1024)throw Error('CE-3 aggregate module budget');
 console.log('CE-3 bounded tabletop bytes:',ce3Bytes,'/',20*1024);
-const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0)-messengerGrowth-ce2EngineBytes-ce3Bytes-Object.keys(ce4Caps).reduce((n,p)=>n+regularSizes.get(p),0);
+const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0)-messengerGrowth-ce2EngineBytes-ce3Bytes-Object.keys(ce4Caps).reduce((n,p)=>n+regularSizes.get(p),0)-Object.keys(ce5Caps).reduce((n,p)=>n+regularSizes.get(p),0);
 const practiceJs=regularFiles.find(f=>normalize(f.path)==='core/chaos-practice-table.js')?.size;
 const practiceCss=regularFiles.find(f=>normalize(f.path)==='ccc-practice.css')?.size;
 if(!Number.isSafeInteger(practiceJs)||practiceJs<4000||practiceJs>12*1024||
@@ -737,7 +744,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

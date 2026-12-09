@@ -39,6 +39,7 @@ export function validateRuntimeConfig(input){
     backgammonRestricted:bgProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonRestricted===true&&input.socialApiUrl!=null,
     dominoesProduction:dmProduction,
     dominoesRestricted:dmProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.dominoesRestricted===true&&input.socialApiUrl!=null,
+    crazyEightsRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.crazyEightsRestricted===true&&input.socialApiUrl!=null,
     checkersProduction:false,
     checkersRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.checkersRestricted===true,
     chessRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.chessRestricted===true,

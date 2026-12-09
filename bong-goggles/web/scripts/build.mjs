@@ -85,6 +85,11 @@ if(dmOn)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(dmOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Dominoes restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.dominoesRestricted=dmOn;
 runtimeConfig.features.dominoesProduction=dmProduction;
+const ceMode=process.env.BG_CRAZY_EIGHTS_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance'].includes(ceMode))throw Error('Invalid Crazy Eights activation');
+const ceOn=ceMode==='restricted-acceptance';
+if(ceOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Crazy Eights restricted acceptance requires non-production authenticated dependencies');
+runtimeConfig.features.crazyEightsRestricted=ceOn;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

@@ -102,13 +102,15 @@ financial_raw = Path("artifacts/ws8-financial/results.json")
 financial = json.loads(financial_path.read_text(encoding="utf-8"))
 assert financial["qualifiedSHA"] == sha
 assert financial["rawSHA256"] == hashlib.sha256(financial_raw.read_bytes()).hexdigest()
-expected_financial = set(["BetBankrollRisk420Test","BetEconomics420Test","BetSettlementEngine420Test","BetCasinoConvergence420Test","BetCasinoEmergencyConvergence420Test","BetCasinoSolvencyConvergence420Test","BetCasinoSettlementInvariant420Test","BetTerminalPathInvariant420Test","BetProfitAccounting420Test","BetGovernedProfitEpoch420Test","BetGenesisCapitalization420Test"])
+expected_financial = set(["BetDiceVerticalSlice420Test","BetWagerAcceptance420Test","BetBankrollRisk420Test","BetEconomics420Test","BetSettlementEngine420Test","BetCasinoConvergence420Test","BetCasinoEmergencyConvergence420Test","BetCasinoSolvencyConvergence420Test","BetCasinoSettlementInvariant420Test","BetTerminalPathInvariant420Test","BetProfitAccounting420Test","BetGovernedProfitEpoch420Test","BetGenesisCapitalization420Test"])
 actual_financial = {}
 for key, suite in json.loads(financial_raw.read_text(encoding="utf-8")).items():
     name = key.split(":")[-1]
     assert name in expected_financial and name not in actual_financial
     tests = suite["test_results"]
     assert tests and all(t["status"] == "Success" for t in tests.values()), key
+    if name == "BetDiceVerticalSlice420Test":
+        assert "testDiceV2CanonicalPlacementSettlementAndExpiry()" in tests
     actual_financial[name] = len(tests)
 assert set(actual_financial) == expected_financial
 assert financial["suites"] == actual_financial

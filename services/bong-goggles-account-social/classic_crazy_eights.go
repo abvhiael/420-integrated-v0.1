@@ -126,3 +126,25 @@ func(ceRules)View(f RuleFrame,seat int)(json.RawMessage,error){
  if s.Phase=="complete"{if s.Winner!=nil{outcome=map[string]any{"type":"win","seat":*s.Winner}}else{outcome=map[string]any{"type":"draw"}}}
  return json.Marshal(map[string]any{"hand":append([]string{},s.Hands[seat]...),"handCounts":counts,"turn":f.Turn,"seat":seat,"topDiscard":s.Discard[len(s.Discard)-1],"activeSuit":s.ActiveSuit,"stockCount":len(s.Stock),"recyclable":len(s.Discard)>1,"discardCount":len(s.Discard),"phase":s.Phase,"outcome":outcome,"legal":ceCards(s,seat),"scores":f.Scores})
 }
+
+type ceBot struct{level string}
+func NewCrazyEightsBotPolicies()ClassicBotPolicies{return ClassicBotPolicies{Easy:ceBot{"easy"},Medium:ceBot{"medium"},Hard:ceBot{"hard"}}}
+func(p ceBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage,b *RuleBudget)(json.RawMessage,error){
+ if p.level!=level||len(legal)==0{return nil,ErrInvalid}
+ if e:=b.Charge(len(legal)*52);e!=nil{return nil,e}
+ var v struct{Hand []string `json:"hand"`; HandCounts []int `json:"handCounts"`; Seat int `json:"seat"`}
+ if json.Unmarshal(raw,&v)!=nil||v.Seat<0||v.Seat>=len(v.HandCounts){return nil,ErrInvalid}
+ if level=="easy"{h:=sha256.Sum256(raw);return legal[binary.BigEndian.Uint64(h[:8])%uint64(len(legal))],nil}
+ best:=0;bestScore:=-100000
+ for i,item:=range legal{
+  var m ceMove;if !strictRuleJSON(item,&m){return nil,ErrInvalid}
+  score:=0
+  if m.Type=="choose-suit"{for _,c:=range v.Hand{if ceRank(c)!="8"&&ceSuit(c)==m.Suit{score++}}}
+  if m.Type=="play"{
+   if ceRank(m.Card)=="8"{score-=5}
+   if level=="hard"{for _,c:=range v.Hand{if c!=m.Card&&ceRank(c)!="8"{if ceSuit(c)==ceSuit(m.Card){score+=3};if ceRank(c)==ceRank(m.Card){score+=2}}}}
+  }
+  if score>bestScore{best=i;bestScore=score}
+ }
+ return legal[best],nil
+}

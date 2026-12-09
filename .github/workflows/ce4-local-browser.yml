@@ -1,0 +1,121 @@
+name: CE-4 Crazy Eights local browser qualification
+on:
+  push:
+    branches: [qualification/ce4-browser-fdecf00]
+    paths: ['.github/workflows/ce4-local-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fdecf00e8e85bad1150e9526c0958d572a0f3a88
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and compiled frontend
+        run: |
+          test "$(git rev-parse HEAD)" = "fdecf00e8e85bad1150e9526c0958d572a0f3a88"
+          npm install --no-audit --no-fund
+          npm run build
+          node scripts/qualify-web.mjs
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Local gameplay in Chromium
+        run: |
+          mkdir -p ce4-evidence
+          cat > ce4-browser-check.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import {createServer} from 'node:http';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {resolve,extname,sep} from 'node:path';
+          import {chromium} from 'playwright';
+          const root=resolve('dist'),out=resolve('ce4-evidence');
+          const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+          const headers=Object.fromEntries((await readFile(resolve(root,'_headers'),'utf8')).split(/\n\s*\n/)[0].split('\n').slice(1).filter(l=>l.includes(':')).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}));
+          const server=createServer(async(req,res)=>{
+            try{
+              const url=new URL(req.url,'http://localhost'),path=resolve(root,'.'+decodeURIComponent(url.pathname));
+              if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403).end();return;}
+              const target=url.pathname==='/'||url.pathname==='/games'||url.pathname.startsWith('/games/')?resolve(root,'index.html'):path;
+              res.writeHead(200,{...headers,'Content-Type':mime[extname(target)]||'application/octet-stream'}).end(await readFile(target));
+            }catch{if(!res.headersSent)res.writeHead(404);res.end();}
+          });
+          await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+          const origin='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch(),results=[];
+          const scenarios=[['human',2,1366,768],['human',3,768,1024],['human',4,390,844],['easy',2,1920,1080],['medium',3,1366,768],['hard',4,390,844]];
+          try{
+            for(const [mode,players,width,height] of scenarios){
+              const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+              const writes=[],errors=[];
+              await context.route('**/*',r=>{if(r.request().method()!=='GET')writes.push(r.request().url());return new URL(r.request().url()).origin===origin?r.continue():r.abort();});
+              const page=await context.newPage();
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(origin+'/games');
+              await page.getByRole('link',{name:'Play Crazy Eights',exact:true}).click();
+              await page.waitForURL('**/games/crazy-eights/play');
+              const form=page.locator('.ce-setup');await form.waitFor();
+              await form.locator('[name=players]').selectOption(String(players));
+              await form.locator('[name=mode]').selectOption(mode);
+              await form.getByRole('button',{name:'Start local match'}).click();
+              const table=page.locator('.ce-game');await table.waitFor();
+              assert.equal(await table.locator('.ce-player').count(),players);
+              await page.evaluate(()=>{window.__ceTable=document.querySelector('.ce-game');window.__ceHost=document.querySelector('[data-ce-local]');});
+              let navigations=0;page.on('framenavigated',f=>{if(f===page.mainFrame())navigations++;});
+              const stable=async()=>{assert.equal(await page.evaluate(()=>window.__ceTable===document.querySelector('.ce-game')&&window.__ceHost===document.querySelector('[data-ce-local]')),true);assert.equal(new URL(page.url()).pathname,'/games/crazy-eights/play');assert.equal(navigations,0);};
+              const revealed=table.locator('[data-ce-action=reveal]');
+              const rematch=table.locator('[data-ce-action=rematch]');
+              const counts={reveal:0,play:0,draw:0,pass:0,'choose-suit':0};
+              const tag=mode+'-'+players+'-'+width+'x'+height;
+              if(mode==='human'){assert.equal(await table.locator('.ce-hand [data-card]').count(),0);await page.screenshot({path:resolve(out,tag+'-concealed.png'),fullPage:true});}
+              for(let step=0;step<1200;step++){
+                if(await rematch.isEnabled())break;
+                if(await revealed.count()){
+                  assert.equal(await table.locator('.ce-hand [data-card]').count(),0);
+                  await revealed.click();counts.reveal++;await stable();
+                  if(counts.reveal===1)await page.screenshot({path:resolve(out,tag+'-revealed.png'),fullPage:true});
+                  continue;
+                }
+                const actions=table.locator('[data-ce-action]:enabled').filter({hasNotText:'Rematch'});
+                if(!await actions.count()){await page.waitForTimeout(50);continue;}
+                const action=actions.first(),type=await action.getAttribute('data-ce-action');
+                if(!Object.hasOwn(counts,type))throw Error('Unexpected action '+type);
+                await action.click();counts[type]++;await stable();
+                if(mode==='human'&&await revealed.count())assert.equal(await table.locator('.ce-hand [data-card]').count(),0);
+                if(mode!=='human'&&counts.play===1)await page.screenshot({path:resolve(out,tag+'-practice.png'),fullPage:true});
+              }
+              assert.equal(await rematch.isEnabled(),true,'Round did not finish');
+              await page.screenshot({path:resolve(out,tag+'-result.png'),fullPage:true});
+              await rematch.click();await stable();
+              if(mode==='human'){assert.equal(await revealed.count(),1);assert.equal(await table.locator('.ce-hand [data-card]').count(),0);}
+              assert.ok(counts.play+counts.draw>0);assert.deepEqual(errors,[]);
+              assert.deepEqual(writes.filter(u=>/classic-sessions|classic-rooms/.test(u)),[]);
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+              results.push({mode,players,width,height,counts,navigations,errors});
+              await writeFile(resolve(out,'results.json'),JSON.stringify({sha:'fdecf00e8e85bad1150e9526c0958d572a0f3a88',results},null,2));
+              await context.close();
+            }
+            console.log('CE-4 PASS: six complete browser matches, concealed handoffs, three AI levels and in-place rematches');
+          }finally{await browser.close();await new Promise(ok=>server.close(ok));}
+          EOF
+          node ce4-browser-check.mjs
+      - name: Checksums
+        if: always()
+        run: |
+          cd ce4-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce4-browser-fdecf00
+          path: bong-goggles/web/ce4-evidence/
+          retention-days: 90

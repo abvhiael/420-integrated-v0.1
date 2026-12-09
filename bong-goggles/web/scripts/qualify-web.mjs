@@ -106,6 +106,12 @@ for(const part of cePageParts)if(cePageSource.split(part).length!==2)throw Error
 const cePageBytes=cePageParts.reduce((n,p)=>n+Buffer.byteLength(p),0);
 if(cePageBytes>1024)throw Error('CE-3 game page integration budget');
 cePageFile.size-=cePageBytes;
+const ceShellPart=" if(route.id==='classic-game'&&route.gameId==='crazy-eights'&&route.screen==='table'&&bootstrapState==='ready')return '<main id=\"main-content\" class=\"ce-fullscreen\" aria-label=\"Crazy Eights\">'+content+'</main>';\n";
+const ceShellFile=files.find(f=>normalize(f.path)==='core/app-shell.js');
+if((await readFile(ceShellFile.path,'utf8')).split(ceShellPart).length!==2)throw Error('CE-3 full screen integration missing');
+const ceShellBytes=Buffer.byteLength(ceShellPart);
+if(ceShellBytes>512)throw Error('CE-3 full screen integration budget');
+ceShellFile.size-=ceShellBytes;
 // DM-6: account for only enumerated growth above the qualified DM-5 source.
 const dm7Baseline={"core/dominoes-network.js":5544,"core/dominoes-runtime.js":5760,"core/app-shell.js":16019};
 const dm7Module=files.find(f=>normalize(f.path)==='core/dominoes-lifecycle.js');
@@ -715,7 +721,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ceArtBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

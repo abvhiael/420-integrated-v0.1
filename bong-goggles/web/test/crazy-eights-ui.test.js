@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {renderClassicGamePage} from '../core/games-ui.js';
+import {resolveRoute} from '../core/routes.js';
 import {DECK,createRound} from '../core/crazy-eights-engine.js';
 import {CE_ART,CE_ART_BYTES,CE_AVATARS,ceArtUrl} from '../core/crazy-eights-art.js';
 import {renderCrazyEightsCard,renderCrazyEightsTable,crazyEightsView} from '../core/crazy-eights-ui.js';
@@ -18,4 +20,12 @@ test('CE-3 tabletop consumes seat-local data, provides layout and legal controls
  assert.ok(!html.includes('<script>'));assert.equal((html.match(/class="ce-avatar"/g)||[]).length,4);
  assert.equal((html.match(/data-ce-action="choose-suit"/g)||[]).length,4);
  for(const card of state.hands.flatMap((h,i)=>i===state.turn?[]:h))assert.ok(!html.includes('data-card="'+card+'"'));
+});
+test('CE-3 planned title exposes a routed tabletop preview without releasing gameplay',()=>{
+ const route=resolveRoute('/games/crazy-eights/table');
+ assert.equal(route.gameId,'crazy-eights');assert.equal(route.screen,'table');
+ assert.match(renderClassicGamePage('crazy-eights'),/Preview tabletop/);
+ const html=renderClassicGamePage('crazy-eights',{screen:'table'});
+ assert.match(html,/Tabletop preview/);assert.match(html,/ce-chat/);
+ assert.equal((html.match(/data-ce-action=/g)||[]).length,(html.match(/ disabled/g)||[]).length);
 });

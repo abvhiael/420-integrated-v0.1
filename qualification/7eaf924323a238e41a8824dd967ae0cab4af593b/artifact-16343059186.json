@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16343059186/zip",
+  "created_at": "2026-12-09T22:54:44Z",
+  "digest": "sha256:4b4573dd8b594c5e296344d12b9d7de4d5ea2d922535abb348e174cacc287e88",
+  "expired": false,
+  "expires_at": "2026-12-16T22:47:32Z",
+  "id": 16343059186,
+  "name": "resource-8a8-contracts-hardening",
+  "node_id": "MDg6QXJ0aWZhY3QxNjM0MzA1OTE4Ng==",
+  "size_in_bytes": 2759,
+  "updated_at": "2026-12-09T22:54:44Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16343059186",
+  "workflow_run": {
+    "head_branch": "codex/bet-r7-canonical-wager-history",
+    "head_repository_id": 1345598861,
+    "head_sha": "7eaf924323a238e41a8824dd967ae0cab4af593b",
+    "id": 48423938988,
+    "repository_id": 1345598861
+  }
+}

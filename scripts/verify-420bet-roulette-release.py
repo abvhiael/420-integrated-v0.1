@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
+import argparse
 import copy
 import json
 import re
-import sys
+import subprocess
 from pathlib import Path
+
+from roulette_release_evidence import parse, promote
 
 SCHEMA = "420bet-roulette-v1-deployment-v1"
 ZERO_ADDRESS = "0x" + "00" * 20
@@ -158,16 +161,29 @@ def self_test() -> None:
 
 
 def main() -> None:
-    if len(sys.argv) == 1:
+    parser = argparse.ArgumentParser(description="Roulette V1 schema preflight and signed release verification")
+    parser.add_argument("manifest", nargs="?", type=Path)
+    parser.add_argument("--promote", action="store_true", help="verify signed finalized-chain release evidence")
+    parser.add_argument("--signature", type=Path, help="detached binary manifest signature")
+    parser.add_argument("--public-key", type=Path, help="trusted release signer public key")
+    parser.add_argument("--trust", type=Path, help="designated chain and source policy")
+    args = parser.parse_args()
+    if not args.manifest and not (args.promote or args.signature or args.public_key or args.trust):
         self_test()
         return
-    if len(sys.argv) != 2:
-        print(f"usage: {sys.argv[0]} [manifest.json]", file=sys.stderr)
-        raise SystemExit(2)
-    path = Path(sys.argv[1])
-    manifest = json.loads(path.read_text())
-    validate(manifest)
-    print(f"RouletteV1 deployment manifest: PASS ({path})")
+    try:
+        if args.promote:
+            if not all((args.manifest, args.signature, args.public_key, args.trust)):
+                parser.error("--promote requires manifest, --signature, --public-key and --trust")
+            report = promote(args.manifest, args.signature, args.public_key, args.trust, validate, REQUIRED_CONTRACTS)
+            print(json.dumps(report, sort_keys=True))
+        else:
+            if not args.manifest or args.signature or args.public_key or args.trust:
+                parser.error("preflight accepts only a manifest path")
+            validate(parse(args.manifest.read_bytes()))
+            print("RouletteV1 schema preflight: PASS (live release evidence is unverified)")
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, IndexError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"RouletteV1 verification rejected: {error}\n")
 
 
 if __name__ == "__main__":

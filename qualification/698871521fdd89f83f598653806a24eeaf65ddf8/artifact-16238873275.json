@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16238873275/zip",
+  "created_at": "2026-12-09T01:58:17Z",
+  "digest": "sha256:cd8440cfdfe4b8203c0ed5a2ad6c0739fbb3864eba90dab03bd49220cc615316",
+  "expired": false,
+  "expires_at": "2026-12-16T01:57:29Z",
+  "id": 16238873275,
+  "name": "resource-8a8-dependency-decision",
+  "node_id": "MDg6QXJ0aWZhY3QxNjIzODg3MzI3NQ==",
+  "size_in_bytes": 333,
+  "updated_at": "2026-12-09T01:58:17Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16238873275",
+  "workflow_run": {
+    "head_branch": "fix/bet-r2-dice-payout-authority",
+    "head_repository_id": 1345598861,
+    "head_sha": "698871521fdd89f83f598653806a24eeaf65ddf8",
+    "id": 48209109065,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16242536344/zip",
+  "created_at": "2026-12-09T02:25:00Z",
+  "digest": "sha256:6a2e58210b59d1cff686e7800f29cf905dae2dcab83eb943cc88f52e610342b0",
+  "expired": false,
+  "expires_at": "2026-12-16T01:57:29Z",
+  "id": 16242536344,
+  "name": "poker-5a5-level1-native-execution",
+  "node_id": "MDg6QXJ0aWZhY3QxNjI0MjUzNjM0NA==",
+  "size_in_bytes": 1764665,
+  "updated_at": "2026-12-09T02:25:00Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16242536344",
+  "workflow_run": {
+    "head_branch": "fix/bet-r2-dice-payout-authority",
+    "head_repository_id": 1345598861,
+    "head_sha": "698871521fdd89f83f598653806a24eeaf65ddf8",
+    "id": 48209108835,
+    "repository_id": 1345598861
+  }
+}

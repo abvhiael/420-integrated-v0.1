@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16240631390/zip",
+  "created_at": "2026-12-09T02:01:47Z",
+  "digest": "sha256:f39d6c5639afa0501bec7c59edadf06d585e8cb789ce0f825355e6ebf6de8e55",
+  "expired": false,
+  "expires_at": "2026-12-16T01:57:29Z",
+  "id": 16240631390,
+  "name": "resource-8a3-compiler-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjI0MDYzMTM5MA==",
+  "size_in_bytes": 74568,
+  "updated_at": "2026-12-09T02:01:47Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16240631390",
+  "workflow_run": {
+    "head_branch": "fix/bet-r2-dice-payout-authority",
+    "head_repository_id": 1345598861,
+    "head_sha": "698871521fdd89f83f598653806a24eeaf65ddf8",
+    "id": 48209109063,
+    "repository_id": 1345598861
+  }
+}

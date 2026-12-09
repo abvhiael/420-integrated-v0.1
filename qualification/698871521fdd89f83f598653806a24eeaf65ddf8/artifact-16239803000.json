@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16239803000/zip",
+  "created_at": "2026-12-09T02:03:05Z",
+  "digest": "sha256:82220fe909180c06938bb1f0ac6aa696bafe426362da93183bc2c9cee9fe3951",
+  "expired": false,
+  "expires_at": "2026-12-16T01:57:29Z",
+  "id": 16239803000,
+  "name": "ws8-level2-funded-hand-execution",
+  "node_id": "MDg6QXJ0aWZhY3QxNjIzOTgwMzAwMA==",
+  "size_in_bytes": 364650,
+  "updated_at": "2026-12-09T02:03:05Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16239803000",
+  "workflow_run": {
+    "head_branch": "fix/bet-r2-dice-payout-authority",
+    "head_repository_id": 1345598861,
+    "head_sha": "698871521fdd89f83f598653806a24eeaf65ddf8",
+    "id": 48209108835,
+    "repository_id": 1345598861
+  }
+}

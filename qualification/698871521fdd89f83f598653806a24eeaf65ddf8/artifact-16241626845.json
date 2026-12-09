@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16241626845/zip",
+  "created_at": "2026-12-09T02:26:03Z",
+  "digest": "sha256:e919b490cb06d371d95090a01c28cefcbc5eaa358b0e8594e4f9833646ae6e24",
+  "expired": false,
+  "expires_at": "2026-12-16T01:57:29Z",
+  "id": 16241626845,
+  "name": "ws8-level2-exact-sha-certificate",
+  "node_id": "MDg6QXJ0aWZhY3QxNjI0MTYyNjg0NQ==",
+  "size_in_bytes": 36124,
+  "updated_at": "2026-12-09T02:26:03Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16241626845",
+  "workflow_run": {
+    "head_branch": "fix/bet-r2-dice-payout-authority",
+    "head_repository_id": 1345598861,
+    "head_sha": "698871521fdd89f83f598653806a24eeaf65ddf8",
+    "id": 48209108835,
+    "repository_id": 1345598861
+  }
+}

@@ -81,7 +81,7 @@ jobs:
           mkdir -p ../../qualification/dm-6
           node --test test/dominoes-local.test.js test/dominoes-multiplayer.test.js | tee ../../qualification/dm-6/frontend.log
           grep -F 'DM-6 anonymous matches=36' ../../qualification/dm-6/frontend.log
-          grep -Fx '# pass 7' ../../qualification/dm-6/frontend.log
+          grep -Fx '# pass 8' ../../qualification/dm-6/frontend.log
           grep -F 'DM-10 production authorization, dependency and rollback gates' ../../qualification/dm-6/frontend.log
           grep -Fx '# fail 0' ../../qualification/dm-6/frontend.log
           grep -Fx '# skipped 0' ../../qualification/dm-6/frontend.log

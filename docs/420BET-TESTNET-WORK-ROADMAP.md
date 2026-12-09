@@ -12,6 +12,33 @@
 5. **Testnet proof:** real deployment transactions and receipts, chain/network identity, runtime bytecode hashes, version and owner/capability bindings, VRF/oracle proofs, successful normal/negative/expiry/dispute workflows, vault and fee conservation, reorg/replay/adversarial smoke, recorded run IDs and evidence hashes. Never substitute mocks for live evidence.
 6. **Production acceptance:** independent go/no-go, live configuration and jurisdiction gates, budget/liquidity verification, production change control, monitoring/alerts, incident pause/rollback/refund runbook and authorized post-deploy smoke. No production privileges before all gates pass.
 
+## BET-R5 · Operational randomness acceptance
+
+**Status: pending controlled testnet commissioning.** The [provider runtime](audit/RANDOM-AUDIT-5.3-OPERATIONAL-COMMISSIONING.md) admits chain 31337 for isolated commissioning and requires a configured genesis hash. That admission does not cover a public testnet. The checked-in [public chain metadata](https://github.com/abvhiael/420-integrated-v0.1/blob/main/testnet/public/metadata/chain.json) is still a candidate. The release owner must identify the selected game versions and randomness method in the signed release manifest before commissioning. The current Dice shared deployment declares native threshold VRF. Use the [Roulette release verifier](https://github.com/abvhiael/420-integrated-v0.1/blob/main/testnet/runbooks/420BET-ROULETTE-V1-SMOKE.md) for Roulette deployment evidence and the [Randomness testnet workflow](https://github.com/abvhiael/420-integrated-v0.1/blob/main/.github/workflows/randomness-live-testnet.yml) for shared live evidence.
+
+| Gate | Required evidence at the designated testnet |
+| --- | --- |
+| Network admission | Governance-approved exact chain ID and genesis hash, a narrowly scoped provider admission for that pair, and matching RPC genesis readbacks. Pin a finalized block number and hash for release verification. |
+| Authority and profile | At the pinned checkpoint, verify deployment receipts and runtime hashes for the canonical registry, router, route/profile registries, verifier and each selected BET consumer. Verify ProtocolRegistry publication and reciprocal registry/router links. Record the BET profile, canonical profile, active route/revisions, verifier, operator, exact method, security tier and VOID policy. |
+| Artifact and operational authority | Bind tested source commit, build/toolchain, runtime and binary digests, approval statements and deploy identifiers. For native threshold VRF, retain reviewed roster, quorum, transcript, distinct member identities, independent custody/control evidence, witness isolation/recovery and explicit signing enablement. Confirm equivalent approved operator and provider evidence for any external VRF route. |
+| Wager, fulfillment and timeout | For each admitted game version, archive finalized acceptance, request, proof/output, consumption and terminal receipts. Reconcile the wager ID, immutable inputs, request ID, requester, domain, purpose, profile/route and deadline. Reproduce the result from released rules and canonical entropy. Withhold output through expiry and verify deterministic stake-only VOID, reserve release, and terminal exclusivity under late delivery or retry. |
+| Live acceptance | Retain checksummed receipts, independent review and the per-game go/no-go. Every admitted version needs its own evidence. A fixture run, practice result or proof from another version cannot satisfy the live gate. |
+
+The game-specific replay below supplements the common checks for every version in the signed scope.
+
+| Game | Canonical randomness consumption to replay |
+| --- | --- |
+| Dice | Bound root to roll, committed threshold and payout. |
+| Roulette | Bound root to European wheel pocket and wager payout. |
+| Keno | Bound root to the unique draw, hit count and paytable row. |
+| Plinko | Bound root to the complete path and final payout bucket. |
+| Reference Slots or admitted cabinet | Bound stream to symbol selection, feature/retrigger sequence and capped terminal payout. |
+| Blackjack | Bound entropy to shoe/deal and reshuffle lifecycle, then reconcile hand settlement. |
+| Mines | Bound seed commitment to board/proofs, reveals and terminal settlement. Exercise withholding of the required seed disclosure. |
+| Crash | Bound entropy to crash point and the accepted auto-cashout terms. |
+| Video Poker | Bind initial deal and separately approved replacement randomness to the hold/draw sequence and settlement. |
+| Live NLHE or tournaments | Bind canonical shuffle/proof to the prospective hand, and for tournaments also trace admission, seating and round entropy through hand assignment and recovery. |
+
 ## Product-specific open items
 
 | Product | Required independent production and testnet acceptance |

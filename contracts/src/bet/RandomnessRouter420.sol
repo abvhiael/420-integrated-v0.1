@@ -111,7 +111,7 @@ contract RandomnessRouter420 is I420System {
         RandomnessProfileRegistry420.Profile memory p = authority.profileRegistry().profile(randomnessProfile);
         RandomnessRouteRegistry420.Route memory route = authority.routeRegistry().route(p.primaryRoute);
         if (!p.active || p.revision == 0 || p.securityTier < RandomnessIds420.SECURITY_HIGH || p.fallbackPolicy != RandomnessIds420.FALLBACK_VOID || p.fallbackRoute != bytes32(0) || betting.fallbackProvider != address(0) || !route.active || route.revision == 0 || route.operator != betting.primaryProvider || route.verifier.code.length == 0) revert InvalidConfiguration();
-        if (route.methodId != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF && route.methodId != RandomnessIds420.METHOD_EXTERNAL_VRF) revert InvalidConfiguration();
+        if (route.methodId != _canonicalMethod(betting.method)) revert InvalidConfiguration();
         canonicalProfile[bettingProfile] = randomnessProfile;
         emit CanonicalProfileBound(bettingProfile, randomnessProfile);
     }
@@ -149,7 +149,7 @@ contract RandomnessRouter420 is I420System {
         if (id == bytes32(0) || bound.requester != address(this) || bound.domain != RandomnessIds420.DOMAIN_BET || bound.purpose != purpose || bound.profileId != canonicalProfile[profile.profileId] || bound.deadline != wager.deadline || bound.securityTier < RandomnessIds420.SECURITY_HIGH || bound.status != IRandomnessRouter420.Status.REQUESTED || !canonicalRouter.persistentRequest(id)) revert CanonicalAuthorityRequired();
         // Wagers must not switch entropy sources after the initial commitment.
         if (bound.fallbackPolicy != RandomnessIds420.FALLBACK_VOID || bound.fallbackRoute != bytes32(0) || profile.fallbackProvider != address(0) || bound.primaryOperator != profile.primaryProvider) revert InvalidConfiguration();
-        if (bound.primaryMethod != RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF && bound.primaryMethod != RandomnessIds420.METHOD_EXTERNAL_VRF) revert InvalidConfiguration();
+        if (bound.primaryMethod != _canonicalMethod(profile.method)) revert InvalidConfiguration();
         canonicalRequest[wagerId] = id;
         canonicalPurpose[wagerId] = purpose;
         emit CanonicalWagerRequestBound(wagerId, id, purpose);
@@ -234,6 +234,12 @@ contract RandomnessRouter420 is I420System {
             source,
             entropy
         ));
+    }
+
+    function _canonicalMethod(Method method) private pure returns (bytes32) {
+        if (method == Method.THRESHOLD_VRF) return RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF;
+        if (method == Method.EXTERNAL_VRF) return RandomnessIds420.METHOD_EXTERNAL_VRF;
+        revert InvalidConfiguration();
     }
 
     function _getProfile(bytes32 profileId) private view returns (RandomnessProfile storage p) { p = _profiles[profileId]; if (!p.exists) revert NotFound(); }

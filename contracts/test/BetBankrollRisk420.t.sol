@@ -108,7 +108,9 @@ contract BetBankrollRisk420Test {
         s.caps.setAllowed(principal, BetIds420.COMPONENT_BET, action, scope, true);
     }
 
-    function _seedRisk(Suite memory s) private {
+    function _seedRisk(Suite memory s) private { _seedRisk(s, 600 ether); }
+
+    function _seedRisk(Suite memory s, uint256 correlationCap) private {
         _allow(s, ADMIN, BetIds420.ACTION_PROFILE_REGISTER, s.auth.scopeForProfile(RISK_PROFILE));
         vm.prank(ADMIN);
         s.profiles.registerProfile(RISK_PROFILE, keccak256("RISK"), keccak256("risk-manifest"), keccak256("risk-artifact"));
@@ -121,7 +123,7 @@ contract BetBankrollRisk420Test {
             maxReservedLiabilityPerWager: 500 ether,
             maxReservedLiabilityPerGame: 700 ether,
             maxReservedLiabilityPerVault: 800 ether,
-            maxReservedLiabilityPerCorrelationKey: 600 ether,
+            maxReservedLiabilityPerCorrelationKey: correlationCap,
             manifestHash: keccak256("risk-terms"),
             exists: false
         });
@@ -210,12 +212,43 @@ contract BetBankrollRisk420Test {
         Suite memory s = _deploy();
         _grantLpAndDeposit(s, 2_000 ether);
         _seedRisk(s);
+        bytes32 first = keccak256("wager-a");
+        bytes32 second = keccak256("wager-b");
+        bytes32 group = s.risk.correlationGroupFor(GAME_V1, RISK_PROFILE);
+        require(group != bytes32(0) && group != CORRELATION, "wrong canonical group");
         vm.prank(ROUTER);
-        s.risk.reserveExposure(keccak256("wager-a"), VAULT, GAME_V1, RISK_PROFILE, 100 ether, 500 ether, CORRELATION);
+        s.risk.reserveExposure(first, VAULT, GAME_V1, RISK_PROFILE, 100 ether, 500 ether, CORRELATION);
+        require(s.risk.getReservation(first).correlationKey == group, "caller supplied group");
+        require(s.risk.reservedByCorrelationKey(VAULT, group) == 400 ether, "missing canonical exposure");
 
         vm.prank(ROUTER);
         vm.expectRevert(RiskManager420.LimitExceeded.selector);
-        s.risk.reserveExposure(keccak256("wager-b"), VAULT, GAME_V1, RISK_PROFILE, 100 ether, 400 ether, CORRELATION);
+        s.risk.reserveExposure(second, VAULT, GAME_V1, RISK_PROFILE, 100 ether, 400 ether, bytes32(0));
+        vm.prank(ROUTER);
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        s.risk.reserveExposure(second, VAULT, GAME_V1, RISK_PROFILE, 100 ether, 400 ether, keccak256("other group"));
+
+        vm.prank(ROUTER);
+        s.risk.releaseExposure(first);
+        require(s.risk.reservedByCorrelationKey(VAULT, group) == 0, "canonical group was not released");
+        vm.prank(ROUTER);
+        s.risk.reserveExposure(second, VAULT, GAME_V1, RISK_PROFILE, 100 ether, 400 ether, bytes32(0));
+        require(s.risk.reservedByCorrelationKey(VAULT, group) == 300 ether, "missing second reservation");
+    }
+
+    function testIndependentProfileHasNoCorrelationBucket() public {
+        Suite memory s = _deploy();
+        _grantLpAndDeposit(s, 2_000 ether);
+        _seedRisk(s, 0);
+        require(s.risk.correlationGroupFor(GAME_V1, RISK_PROFILE) == bytes32(0), "policy is not independent");
+        bytes32 wagerId = keccak256("independent");
+        vm.prank(ROUTER);
+        s.risk.reserveExposure(wagerId, VAULT, GAME_V1, RISK_PROFILE, 100 ether, 500 ether, CORRELATION);
+        require(s.risk.getReservation(wagerId).correlationKey == bytes32(0), "unexpected bucket");
+        require(s.risk.reservedByCorrelationKey(VAULT, CORRELATION) == 0, "caller created a bucket");
+        vm.prank(ROUTER);
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        s.risk.reserveExposure(keccak256("over-game-cap"), VAULT, GAME_V1, RISK_PROFILE, 100 ether, 450 ether, bytes32(0));
     }
 
     function testReleaseSurvivesLaterProfileDeprecation() public {

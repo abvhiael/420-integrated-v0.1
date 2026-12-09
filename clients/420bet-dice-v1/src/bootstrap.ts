@@ -7,6 +7,7 @@ import {
   http,
   keccak256,
   toBytes,
+  zeroHash,
   type Address,
   type Hex,
 } from 'viem';
@@ -134,7 +135,7 @@ export async function bootstrapDiceV1420(
     {
       operatorId: config.ids.operatorId,
       gameVersionId: config.ids.gameVersionId,
-      correlationKey: () => keccak256(toBytes(`${account}:${Date.now()}:${crypto.randomUUID()}`)),
+      correlationKey: () => zeroHash,
       deadlineSeconds: config.deadlineSeconds ?? 300n,
     },
     validateSession,

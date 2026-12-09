@@ -34,7 +34,7 @@ contract WagerRouter420 is I420System {
         uint256 stake;
         uint256 maxGrossPayout;
         bytes32 paramsHash;
-        bytes32 correlationKey;
+        bytes32 correlationKey; // Legacy ABI field. RiskManager derives the canonical group.
         uint64 deadline;
     }
 
@@ -477,7 +477,7 @@ contract WagerRouter420 is I420System {
             game.riskProfileId,
             request.stake,
             request.maxGrossPayout,
-            request.correlationKey
+            bytes32(0)
         );
         uint256 expectedLiability = request.maxGrossPayout - request.stake;
         if (reservedLiability != expectedLiability) revert InvalidLiability();

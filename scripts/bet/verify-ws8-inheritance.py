@@ -73,7 +73,15 @@ fantasy_binding = {
 # Casino and local deployment owners are not inherited from Poker; current consumer qualification is mandatory.
 consumer_owners = {"contracts/src/bet/CrashV1420.sol","contracts/src/bet/MinesV1420.sol","contracts/src/bet/VideoPokerDealV1420.sol","contracts/src/bet/VideoPokerDrawV1420.sol","contracts/src/bet/local/DiceLocalCanonicalVerifier420.sol"}
 consumer_tests = {"contracts/test/BetCrashV1420.t.sol","contracts/test/BetCanonicalCasinoConsumers420.t.sol"}
-paths = [p for p in paths if p not in fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
+# Dice payout and shared wager entry points receive fresh candidate tests in
+# the WS8 financial job. Historical Poker proof inputs remain byte-pinned.
+dice_owners = {
+    "contracts/src/bet/BetIds420.sol",
+    "contracts/src/bet/DiceV1420.sol",
+    "contracts/src/bet/DiceV2420.sol",
+    "contracts/src/bet/WagerRouter420.sol",
+}
+paths = [p for p in paths if p not in dice_owners | fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -141,7 +149,47 @@ changed = set(subprocess.check_output([
     "contracts/remappings.txt", "contracts/lib", "clients/420bet-poker",
     ".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",
 ], text=True).splitlines())
-unexpected = changed - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
+# These already-merged application and core-randomness changes are outside
+# historical Poker proof approval. Pin their exact state at the BET-R2
+# comparison base; subsequent drift still requires independent classification.
+preexisting_owners = {
+    "contracts/src/ai/AIComputeAdapter420.sol",
+    "contracts/src/ai/AIJobManager.sol",
+    "contracts/src/attention/AttentionConsentRegistry420.sol",
+    "contracts/src/attention/AttentionProofRegistry420.sol",
+    "contracts/src/attention/AttentionRewardRegistry420.sol",
+    "contracts/src/attention/AttentionRouter420.sol",
+    "contracts/src/compute/ComputeEscrowFunding420.sol",
+    "contracts/src/compute/ComputeJobRegistry420.sol",
+    "contracts/src/interop/InteropCheckpointRegistry420.sol",
+    "contracts/src/interop/InteropNamespaceRegistry420.sol",
+    "contracts/src/interop/InteropProviderRegistry420.sol",
+    "contracts/src/interop/InteropRouter420.sol",
+    "contracts/src/randomness/Bn254MultiProvider420.sol",
+    "contracts/src/randomness/Bn254RandomnessVerifier420.sol",
+    "contracts/src/randomness/Bn254Threshold420.sol",
+    "contracts/src/randomness/RandomnessRouteRegistry420.sol",
+    "contracts/src/randomness/RandomnessRouter420.sol",
+    "contracts/src/system/AttentionTreasury.sol",
+    "contracts/src/system/CannaseurCampaignRegistry.sol",
+    "contracts/test/AIComputeIntegration420.t.sol",
+    "contracts/test/AttentionAudit420.t.sol",
+    "contracts/test/AttentionGenesis420.t.sol",
+    "contracts/test/ComputeVerifiedEntitlement420.t.sol",
+    "contracts/test/InteropAudit420.t.sol",
+    "contracts/test/InteropDeploymentBinding420.t.sol",
+    "contracts/test/InteropGenesis420.t.sol",
+    "contracts/test/Randomness420.t.sol",
+    "contracts/test/RandomnessAggregate420.t.sol",
+    "contracts/test/RandomnessAuthorization420.t.sol",
+    "contracts/test/RandomnessCrypto420.t.sol",
+    "contracts/test/RandomnessInvariant420.t.sol",
+    "contracts/test/StorageSettlementRegistry420.t.sol",
+    "contracts/test/helpers/RandomnessProofFixture420.sol",
+}
+preexisting_base = "9720819b3fcbbddc322f5a626210d339a55e3aaa"
+subprocess.run(["git", "diff", "--exit-code", preexisting_base, "HEAD", "--", *sorted(preexisting_owners)], check=True)
+unexpected = changed - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
 # Verify the successful funded Fantasy owner, not just an exclusion.
@@ -165,6 +213,8 @@ if changed & fantasy_binding:
         assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "freshDiceOwners": sorted(changed & dice_owners),
+    "preexistingChangesNotInherited": sorted(changed & preexisting_owners),
     "freshConsumerOwners": sorted(changed & consumer_owners),
     "freshConsumerTests": sorted(changed & consumer_tests),
     "consumerHistoricalApprovalInherited": False,

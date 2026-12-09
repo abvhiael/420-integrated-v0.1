@@ -167,15 +167,15 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           scope="$(mktemp -d "$PWD/.ws8-financial.XXXXXX")"
           trap 'rm -rf "$scope"' EXIT
-          python3 ../scripts/bet/scope-foundry-suites.py "$scope" BetBankrollRisk420 BetEconomics420 BetSettlementEngine420 BetCasinoConvergence420 BetCasinoEmergencyConvergence420 BetCasinoSolvencyConvergence420 BetCasinoSettlementInvariant420 BetTerminalPathInvariant420 BetProfitAccounting420 BetGovernedProfitEpoch420 BetGenesisCapitalization420
+          python3 ../scripts/bet/scope-foundry-suites.py "$scope" BetDiceVerticalSlice420 BetWagerAcceptance420 BetBankrollRisk420 BetEconomics420 BetSettlementEngine420 BetCasinoConvergence420 BetCasinoEmergencyConvergence420 BetCasinoSolvencyConvergence420 BetCasinoSettlementInvariant420 BetTerminalPathInvariant420 BetProfitAccounting420 BetGovernedProfitEpoch420 BetGenesisCapitalization420
           export FOUNDRY_SRC="$scope/empty-src" FOUNDRY_TEST="$scope" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT" ../artifacts/ws8-financial
-          forge test --match-contract '^(BetBankrollRisk420|BetEconomics420|BetSettlementEngine420|BetCasinoConvergence420|BetCasinoEmergencyConvergence420|BetCasinoSolvencyConvergence420|BetCasinoSettlementInvariant420|BetTerminalPathInvariant420|BetProfitAccounting420|BetGovernedProfitEpoch420|BetGenesisCapitalization420)Test$' --json > ../artifacts/ws8-financial/results.json
+          forge test --match-contract '^(BetDiceVerticalSlice420|BetWagerAcceptance420|BetBankrollRisk420|BetEconomics420|BetSettlementEngine420|BetCasinoConvergence420|BetCasinoEmergencyConvergence420|BetCasinoSolvencyConvergence420|BetCasinoSettlementInvariant420|BetTerminalPathInvariant420|BetProfitAccounting420|BetGovernedProfitEpoch420|BetGenesisCapitalization420)Test$' --json > ../artifacts/ws8-financial/results.json
           python3 - <<'PY'
           import hashlib, json, os, pathlib, subprocess
           root = pathlib.Path('../artifacts/ws8-financial')
           data = json.loads((root/'results.json').read_text())
-          expected = set(["BetBankrollRisk420Test","BetEconomics420Test","BetSettlementEngine420Test","BetCasinoConvergence420Test","BetCasinoEmergencyConvergence420Test","BetCasinoSolvencyConvergence420Test","BetCasinoSettlementInvariant420Test","BetTerminalPathInvariant420Test","BetProfitAccounting420Test","BetGovernedProfitEpoch420Test","BetGenesisCapitalization420Test"])
+          expected = set(["BetDiceVerticalSlice420Test","BetWagerAcceptance420Test","BetBankrollRisk420Test","BetEconomics420Test","BetSettlementEngine420Test","BetCasinoConvergence420Test","BetCasinoEmergencyConvergence420Test","BetCasinoSolvencyConvergence420Test","BetCasinoSettlementInvariant420Test","BetTerminalPathInvariant420Test","BetProfitAccounting420Test","BetGovernedProfitEpoch420Test","BetGenesisCapitalization420Test"])
           seen = {}
           for key, suite in data.items():
               name = key.split(':')[-1]
@@ -183,6 +183,8 @@ jobs:
               tests = suite['test_results']
               assert tests and all(t['status'] == 'Success' for t in tests.values()), key
               seen[name] = len(tests)
+          dice = next(suite["test_results"] for key, suite in data.items() if key.endswith(":BetDiceVerticalSlice420Test"))
+          assert "testDiceV2CanonicalPlacementSettlementAndExpiry()" in dice
           assert set(seen) == expected, (expected-set(seen), set(seen)-expected)
           assert subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip() == os.environ['EXPECTED_SHA']
           assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'], text=True).strip()

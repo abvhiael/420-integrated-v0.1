@@ -48,7 +48,7 @@ test('Existing 420Bet lobby launches a dedicated immersive fantasy route and pre
  const catalogue=readFileSync(new URL('../src/catalogue.js',import.meta.url),'utf8');
  assert(main.includes("active.id==='fantasy'"));
  assert(main.includes("createFantasySportsView(document"));
- assert(main.includes("active.id!=='fantasy'"));
+ assert.match(main,/if\(!\['fantasy','sportsbook'\]\.includes\(active\.id\)\)bar\.append/);
  assert(main.includes("history.pushState(null,'',location.pathname+'#game=fantasy'"));
  assert(main.includes("window.addEventListener('popstate',restoreRoute)"));
  assert(main.includes('createPokerRoomLive(document'));

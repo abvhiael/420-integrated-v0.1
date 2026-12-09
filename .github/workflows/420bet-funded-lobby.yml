@@ -1,0 +1,28 @@
+name: 420Bet funded lobby navigation
+on:
+  pull_request:
+    paths:
+      - 'clients/420bet-lobby/src/main.js'
+      - 'clients/420bet-lobby/src/catalogue.js'
+      - 'clients/420bet-lobby/src/funded-routes.js'
+      - 'clients/420bet-lobby/tests/navigation.test.mjs'
+      - '.github/workflows/420bet-funded-lobby.yml'
+permissions:
+  contents: read
+jobs:
+  funded-lobby:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: clients/420bet-lobby
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+      - run: npm install --no-audit --no-fund
+      - run: node --test tests/catalogue.test.mjs tests/navigation.test.mjs tests/wallet.test.mjs
+      - run: npm run build

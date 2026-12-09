@@ -7,6 +7,7 @@ import {
   type Transport,
   type WalletClient,
   parseEventLogs,
+  encodeFunctionData,
   keccak256,
   toBytes,
   zeroAddress,
@@ -67,6 +68,7 @@ export class DiceV1Client420 {
     readonly publicClient: ConnectedPublicClient,
     readonly walletClient: ConnectedWalletClient,
     readonly addresses: DiceClientAddresses,
+    readonly assertWalletIdentity: () => Promise<void> = async () => {},
   ) {}
 
   async hashParams(params: DiceParams): Promise<Hex> {
@@ -90,6 +92,7 @@ export class DiceV1Client420 {
   async approveStake(amount: bigint): Promise<Hex | null> {
     if (this.addresses.asset === zeroAddress) return null;
 
+    await this.assertWalletIdentity();
     return this.walletClient.writeContract({
       address: this.addresses.asset,
       abi: erc20Abi,
@@ -104,7 +107,7 @@ export class DiceV1Client420 {
     });
   }
 
-  async placeWager(request: PlaceDiceWagerRequest): Promise<PlacedDiceWager> {
+  private async placement(request: PlaceDiceWagerRequest) {
     const paramsHash = await this.hashParams(request.params);
     const args = {
       operatorId: request.operatorId,
@@ -115,31 +118,70 @@ export class DiceV1Client420 {
       correlationKey: request.correlationKey,
       deadline: request.deadline,
     };
-    const target = {
-      address: this.addresses.wagerRouter,
-      value: this.addresses.asset === zeroAddress ? request.stake : 0n,
-    };
-    const transactionHash = request.gameVersionId === CANONICAL_DICE_VERSION
-      ? await this.walletClient.writeContract({
-          ...target, abi: canonicalDicePlacementAbi, functionName: 'placeDiceWager', args: [args, request.params],
-        })
-      : await this.walletClient.writeContract({ ...target, abi: wagerRouterAbi, functionName: 'placeWager', args: [args] });
+    const data = request.gameVersionId === CANONICAL_DICE_VERSION
+      ? encodeFunctionData({ abi: canonicalDicePlacementAbi, functionName: 'placeDiceWager', args: [args, request.params] })
+      : encodeFunctionData({ abi: wagerRouterAbi, functionName: 'placeWager', args: [args] });
+    const value = this.addresses.asset === zeroAddress ? request.stake : 0n;
+    return { data, value, paramsHash };
+  }
 
-    const receipt = await this.publicClient.waitForTransactionReceipt({ hash: transactionHash });
+  async placeWager(
+    request: PlaceDiceWagerRequest,
+    onBroadcast: (hash: Hex) => void = () => {},
+    beforeBroadcast: () => void = () => {},
+  ): Promise<PlacedDiceWager> {
+    const { data, value } = await this.placement(request);
+    await this.assertWalletIdentity();
+    beforeBroadcast();
+    const hash = await this.walletClient.sendTransaction({ to: this.addresses.wagerRouter, data, value });
+    onBroadcast(hash);
+    return this.confirmWager(request, hash, onBroadcast);
+  }
+
+  async confirmWager(
+    request: PlaceDiceWagerRequest,
+    hash: Hex,
+    onReplacement: (hash: Hex) => void = () => {},
+  ): Promise<PlacedDiceWager> {
+    const { data, value, paramsHash } = await this.placement(request);
+    const receipt = await this.publicClient.waitForTransactionReceipt({
+      hash,
+      timeout: 30_000,
+      onReplaced: ({ reason, transaction }) => { if (reason === 'repriced') onReplacement(transaction.hash); },
+    });
+    const transaction = await this.publicClient.getTransaction({ hash: receipt.transactionHash });
+    if (transaction.from.toLowerCase() !== this.walletClient.account.address.toLowerCase()
+        || transaction.to?.toLowerCase() !== this.addresses.wagerRouter.toLowerCase()
+        || transaction.input.toLowerCase() !== data.toLowerCase()
+        || transaction.value !== value) {
+      throw new DiceReceiptError('The transaction was replaced with a different action.', transaction.from.toLowerCase() === this.walletClient.account.address.toLowerCase() && receipt.transactionHash !== hash);
+    }
+    if (receipt.status !== 'success') throw new DiceReceiptError('The wager transaction reverted.', true);
+
     const events = parseEventLogs({
       abi: wagerRouterAbi,
       logs: receipt.logs,
       eventName: 'WagerAcceptanceCompleted',
       strict: true,
     });
-    const accepted = events.find((event) => event.address.toLowerCase() === this.addresses.wagerRouter.toLowerCase());
-    if (!accepted) throw new Error('WagerAcceptanceCompleted not found');
+    const accepted = events.filter(({ address, args }) =>
+      address.toLowerCase() === this.addresses.wagerRouter.toLowerCase()
+      && args.player.toLowerCase() === this.walletClient.account.address.toLowerCase()
+      && args.gameVersionId.toLowerCase() === request.gameVersionId.toLowerCase()
+      && args.stake === request.stake && args.maxGrossPayout === request.maxGrossPayout);
+    if (accepted.length !== 1) throw new Error('No unique canonical wager acceptance was found.');
 
     return {
-      transactionHash,
-      wagerId: accepted.args.wagerId,
-      reservedLiability: accepted.args.reservedLiability,
+      transactionHash: receipt.transactionHash,
+      wagerId: accepted[0].args.wagerId,
+      reservedLiability: accepted[0].args.reservedLiability,
       paramsHash,
     };
+  }
+}
+
+export class DiceReceiptError extends Error {
+  constructor(message: string, readonly terminal: boolean) {
+    super(message);
   }
 }

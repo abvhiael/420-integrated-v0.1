@@ -1,6 +1,8 @@
+import type { DiceSessionJournal, PendingDiceWager } from './session.js';
 import type { Address, Hex } from 'viem';
 import {
   DiceV1Client420,
+  DiceReceiptError,
   CANONICAL_DICE_VERSION,
   type DiceParams,
   type PlaceDiceWagerRequest,
@@ -99,10 +101,13 @@ export class DicePlayerController420 {
     history: [],
   };
 
+  private submitting = false;
+
   constructor(
     readonly client: DiceV1Client420,
     readonly config: DicePlayerConfig,
     readonly validateSession: SessionValidator,
+    readonly journal?: DiceSessionJournal,
   ) {}
 
   get state(): Readonly<DicePlayerState> {
@@ -112,7 +117,9 @@ export class DicePlayerController420 {
   async connect(): Promise<Readonly<DicePlayerState>> {
     const account = this.client.walletClient.account.address;
     this.stateValue = { ...this.stateValue, phase: 'validating-session', account, error: undefined };
-    return this.revalidateSession();
+    await this.revalidateSession();
+    if (this.journal) await this.resume();
+    return this.stateValue;
   }
 
   disconnect(): void {
@@ -154,64 +161,102 @@ export class DicePlayerController420 {
     return this.config.gameVersionId === CANONICAL_DICE_VERSION;
   }
 
+  get hasPendingSubmission(): boolean {
+    return Boolean(this.journal?.read().pending);
+  }
+
   async submit(): Promise<PlacedDiceWager> {
-    if (!this.stateValue.account) throw new Error('wallet not connected');
-    assertDraft(this.stateValue.draft, this.usesCanonicalPayout);
-
-    const session = await this.validateSession({
-      account: this.stateValue.account,
-      gameVersionId: this.config.gameVersionId,
-      stake: this.stateValue.draft.stake,
-    });
-    if (!session.authorized) {
-      this.stateValue = {
-        ...this.stateValue,
-        phase: 'error',
-        session,
-        error: session.reason ?? 'session is not authorized for DiceV1',
-      };
-      throw new Error(this.stateValue.error);
-    }
-
-    this.stateValue = { ...this.stateValue, phase: 'submitting', session, error: undefined };
+    if (this.submitting) throw new Error('A Dice submission is already in progress.');
+    this.submitting = true;
     try {
-      const { rollUnder, threshold, stake, winGrossPayout, maxGrossPayout } = this.stateValue.draft;
-      const gross = this.usesCanonicalPayout
-        ? await this.client.quoteGross(stake, rollUnder, threshold)
-        : winGrossPayout;
-      const params: DiceParams = { rollUnder, threshold, winGrossPayout: gross };
-      const request: PlaceDiceWagerRequest = {
-        operatorId: this.config.operatorId,
-        gameVersionId: this.config.gameVersionId,
-        stake,
-        maxGrossPayout: this.usesCanonicalPayout ? gross : maxGrossPayout,
-        correlationKey: this.config.correlationKey(),
-        deadline: BigInt(Math.floor(Date.now() / 1000)) + this.config.deadlineSeconds,
-        params,
-      };
-      const placed = await this.client.placeWager(request);
-      const active: DiceHistoryEntry = {
-        wagerId: placed.wagerId,
-        params,
-        stake: request.stake,
-        maxGrossPayout: request.maxGrossPayout,
-        transactionHash: placed.transactionHash,
-      };
-      this.stateValue = {
-        ...this.stateValue,
-        phase: 'waiting-randomness',
-        active,
-        snapshot: undefined,
-        history: [active, ...this.stateValue.history.filter((entry) => entry.wagerId !== active.wagerId)],
-      };
+      return await (this.journal ? this.journal.run(() => this.submitWager()) : this.submitWager());
+    } catch (error) {
+      this.stateValue = { ...this.stateValue, phase: 'error', error: error instanceof Error ? error.message : String(error) };
+      throw error;
+    } finally {
+      this.submitting = false;
+    }
+  }
+
+  private async submitWager(): Promise<PlacedDiceWager> {
+    const { account, draft } = this.stateValue;
+    if (!account) throw new Error('wallet not connected');
+    if (this.hasPendingSubmission) throw new Error('Recover the pending Dice submission before placing another wager.');
+    assertDraft(draft, this.usesCanonicalPayout);
+    this.stateValue = { ...this.stateValue, phase: 'submitting', error: undefined };
+
+    const session = await this.validateSession({ account, gameVersionId: this.config.gameVersionId, stake: draft.stake });
+    this.stateValue = { ...this.stateValue, session };
+    if (!session.authorized) throw new Error(session.reason ?? 'session is not authorized for Dice');
+
+    const { rollUnder, threshold, stake, winGrossPayout, maxGrossPayout } = draft;
+    const gross = this.usesCanonicalPayout ? await this.client.quoteGross(stake, rollUnder, threshold) : winGrossPayout;
+    const params = { rollUnder, threshold, winGrossPayout: gross };
+    const request = {
+      operatorId: this.config.operatorId,
+      gameVersionId: this.config.gameVersionId,
+      stake, maxGrossPayout: this.usesCanonicalPayout ? gross : maxGrossPayout,
+      correlationKey: this.config.correlationKey(),
+      deadline: BigInt(Math.floor(Date.now() / 1000)) + this.config.deadlineSeconds,
+      params,
+    };
+    const journal = this.journal;
+    const stored = journal?.read() ?? {};
+    let pending: PendingDiceWager | undefined;
+    try {
+      const placed = await this.client.placeWager(request, hash => {
+        pending = { request, hash };
+        journal?.write({ ...stored, pending });
+      }, () => {
+        pending = { request };
+        journal?.write({ ...stored, pending });
+      });
+      journal?.write({ latest: { request, hash: placed.transactionHash, placed } });
+      this.track(request, placed);
       return placed;
     } catch (error) {
-      this.stateValue = {
-        ...this.stateValue,
-        phase: 'error',
-        error: error instanceof Error ? error.message : String(error),
-      };
+      if (pending && ((!pending.hash && walletRejected(error)) || (error instanceof DiceReceiptError && error.terminal))) journal?.write(stored);
       throw error;
+    }
+  }
+
+  private track(request: PlaceDiceWagerRequest, placed: PlacedDiceWager): void {
+    const active = {
+      wagerId: placed.wagerId,
+      params: request.params,
+      stake: request.stake,
+      maxGrossPayout: request.maxGrossPayout,
+      transactionHash: placed.transactionHash,
+    };
+    this.stateValue = {
+      ...this.stateValue, phase: 'waiting-randomness', active, snapshot: undefined, error: undefined,
+      history: [active, ...this.stateValue.history.filter(entry => entry.wagerId !== active.wagerId)],
+    };
+  }
+
+  async resume(walletHash?: Hex): Promise<void> {
+    const journal = this.journal;
+    if (!journal) return;
+    try {
+      await journal.run(async () => {
+        const { latest, pending } = journal.read();
+        if (latest) this.track(latest.request, latest.placed);
+        if (pending) {
+          const hash = walletHash || pending.hash;
+          if (!hash) throw new Error('Enter the transaction hash from your wallet to recover the pending submission.');
+          try {
+            const placed = await this.client.confirmWager(pending.request, hash);
+            journal.write({ latest: { request: pending.request, hash: placed.transactionHash, placed } });
+            this.track(pending.request, placed);
+          } catch (error) {
+            if (error instanceof DiceReceiptError && error.terminal && !walletHash) journal.write({ latest });
+            throw error;
+          }
+        }
+        if (this.stateValue.active) await this.refresh();
+      });
+    } catch (error) {
+      this.stateValue = { ...this.stateValue, error: error instanceof Error ? error.message : String(error) };
     }
   }
 
@@ -221,6 +266,11 @@ export class DicePlayerController420 {
     if (!entry) throw new Error('wager is not tracked by this controller');
 
     const snapshot = await this.client.snapshot(wagerId, entry.params);
+    if (!snapshot.paramsMatch || snapshot.wager.player.toLowerCase() !== this.client.walletClient.account.address.toLowerCase()
+        || snapshot.wager.gameVersionId.toLowerCase() !== this.config.gameVersionId.toLowerCase()
+        || snapshot.wager.stake !== entry.stake || snapshot.wager.maxGrossPayout !== entry.maxGrossPayout) {
+      throw new Error('Saved Dice wager does not match the canonical account, version or terms.');
+    }
     let phase: DicePlayerPhase = 'waiting-randomness';
     if (snapshot.resultAvailable) phase = 'result-ready';
     if (snapshot.settlementExists) phase = 'settled';
@@ -267,4 +317,11 @@ export class DicePlayerController420 {
       grossPayout: snapshot.resultAvailable ? snapshot.result.grossPayout : undefined,
     };
   }
+}
+
+function walletRejected(error: unknown): boolean {
+  for (let current = error; current && typeof current === 'object'; current = (current as { cause?: unknown }).cause) {
+    if ('code' in current && current.code === 4001) return true;
+  }
+  return false;
 }

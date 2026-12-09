@@ -50,3 +50,29 @@ Two artwork assets belong in these **exact repository paths**:
 - `clients/420bet-lobby/public/assets/420bet/dice/neon-dice.png` (transparent-edged two-dice overlay)
 
 The UI uses a CSS gradient fallback until assets are committed. Uploading these exact files is an artwork-only change and does not activate any game economy or transaction route. Neither file is present in this PR until verified; do not claim asset integration complete before upload. Rendering and viewport tests should be rechecked once the PNG/WebP assets are committed.
+
+## BET-R6 funded Dice entry
+
+The host may add a separate funded Dice link after it approves and promotes a Dice V2 deployment. Publish the Dice client at the same-origin `/games/dice/` path with its generated `config.js`. Build that client with `npm run build -- --base /games/dice/`. Run `npm run manifest:config -- /path/to/promoted-dice.json` from the Dice client to generate the config and print the deployment SHA-256.
+
+Supply the selected chain and exact deployment digest in the trusted lobby host configuration before the lobby loads.
+
+```js
+window.BET_LOBBY_CONFIG = {
+  fundedRelease: {
+    schema: '420bet-lobby-funded-v1',
+    status: 'PROMOTED',
+    products: {
+      dice: {
+        path: '/games/dice/',
+        chainId: approvedChainId,
+        deploymentSha256: approvedDeploymentSha256,
+      },
+    },
+  },
+};
+```
+
+Only Dice V2 has this funded adapter. The standard Dice tile and the casino, Video Poker, fantasy, sportsbook, and poker routes continue to use their existing practice, preview, or read-only clients. The host configuration is a release pin. Wallet identity and on-chain capability remain separate checks. Publish real values only after governance approves the release and verifies the deployment against the designated testnet.
+
+Dice keeps pending placement and the latest accepted wager in browser storage scoped to chain, account, router and game version. Returning to the lobby and reopening funded Dice with that identity reloads the canonical receipt and game state. A browser refresh or connection failure can leave a submission pending. Resume it in Dice and supply the matching hash from the wallet if the tab closed before saving the hash. Keep the journal until the wallet and chain resolve the submission. The lobby exit never submits, cancels, voids or settles a wager.

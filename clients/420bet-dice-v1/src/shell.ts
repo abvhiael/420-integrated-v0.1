@@ -45,6 +45,7 @@ export class DicePlayerShell420 {
   mount(): void {
     if (this.mounted) return;
     this.mounted = true;
+    if (this.controller.state.active) this.startPolling();
     this.render();
   }
 
@@ -219,11 +220,11 @@ export class DicePlayerShell420 {
     );
     panel.append(metrics);
 
-    const canSubmit = state.account && state.session?.authorized && !editingDisabled;
+    const canSubmit = state.account && state.session?.authorized && !editingDisabled && !this.controller.hasPendingSubmission;
     panel.append(this.button('place wager', () => {
       void this.run(async () => {
         await this.controller.submit();
-        this.startPolling();
+        if (this.mounted) this.startPolling();
       });
     }, !canSubmit, 'primary'));
     return panel;
@@ -235,6 +236,24 @@ export class DicePlayerShell420 {
     const h = document.createElement('h2');
     h.textContent = 'live wager';
     panel.append(h);
+
+    if (this.controller.hasPendingSubmission) {
+      const hash = document.createElement('input');
+      hash.placeholder = 'Optional wallet transaction hash';
+      hash.setAttribute('aria-label', 'Wallet transaction hash');
+      panel.append(hash, this.button('Resume pending submission', () => {
+        const value = hash.value.trim();
+        if (value && !/^0x[0-9a-f]{64}$/i.test(value)) {
+          hash.setCustomValidity('Enter a 32-byte transaction hash.');
+          hash.reportValidity();
+          return;
+        }
+        void this.run(async () => {
+          await this.controller.resume(value ? value as Hex : undefined);
+          if (this.controller.state.active && this.mounted) this.startPolling();
+        }, false);
+      }, this.busy));
+    }
 
     if (!state.active) {
       const empty = document.createElement('p');

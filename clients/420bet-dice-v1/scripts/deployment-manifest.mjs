@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
@@ -12,9 +13,10 @@ export function loadDeploymentManifest(filePath) {
   if (!filePath) fail('manifest path is required');
   const resolved = path.resolve(filePath);
   if (!fs.existsSync(resolved)) fail(`not found: ${resolved}`);
-  const manifest = JSON.parse(fs.readFileSync(resolved, 'utf8'));
+  const bytes = fs.readFileSync(resolved);
+  const manifest = JSON.parse(bytes);
   validateDeploymentManifest(manifest);
-  return { manifest, resolved };
+  return { manifest, resolved, deploymentSha256: createHash('sha256').update(bytes).digest('hex') };
 }
 
 export function validateDeploymentManifest(manifest) {

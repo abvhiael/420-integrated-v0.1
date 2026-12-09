@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16247389663/zip",
+  "created_at": "2026-12-09T04:21:23Z",
+  "digest": "sha256:5fbe2e353c1d540dcee8ce8959b6a79af031aaff41de731d64b0d166a8562aba",
+  "expired": false,
+  "expires_at": "2026-12-16T04:05:27Z",
+  "id": 16247389663,
+  "name": "ws7-native-exact-sha",
+  "node_id": "MDg6QXJ0aWZhY3QxNjI0NzM4OTY2Mw==",
+  "size_in_bytes": 620,
+  "updated_at": "2026-12-09T04:21:23Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16247389663",
+  "workflow_run": {
+    "head_branch": "fix/bet-r3-canonical-correlation",
+    "head_repository_id": 1345598861,
+    "head_sha": "829abf49d73c98a573aaaf13bbd8b3634b2768b8",
+    "id": 48225793257,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16248241225/zip",
+  "created_at": "2026-12-09T04:10:18Z",
+  "digest": "sha256:a5ec3c24f06d42e5c6d7a231adaab47275106d3f2724efcb7620485922052377",
+  "expired": false,
+  "expires_at": "2026-12-16T04:05:27Z",
+  "id": 16248241225,
+  "name": "resource-8a2-compiler-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjI0ODI0MTIyNQ==",
+  "size_in_bytes": 44821,
+  "updated_at": "2026-12-09T04:10:18Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16248241225",
+  "workflow_run": {
+    "head_branch": "fix/bet-r3-canonical-correlation",
+    "head_repository_id": 1345598861,
+    "head_sha": "829abf49d73c98a573aaaf13bbd8b3634b2768b8",
+    "id": 48225793203,
+    "repository_id": 1345598861
+  }
+}

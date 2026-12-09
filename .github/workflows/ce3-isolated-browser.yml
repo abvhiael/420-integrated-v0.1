@@ -1,0 +1,127 @@
+name: CE-3 isolated Crazy Eights browser qualification
+on:
+  push:
+    branches: [qualification/ce3-browser-6cc5a7e]
+    paths: ['.github/workflows/ce3-isolated-browser.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6cc5a7ebf7e22f1bfe1a7b2311509f21f35545c4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and actual built frontend
+        run: |
+          test "$(git rev-parse HEAD)" = "6cc5a7ebf7e22f1bfe1a7b2311509f21f35545c4"
+          npm install --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Crazy Eights browser and visual geometry
+        env:
+          CE3_SHA: 6cc5a7ebf7e22f1bfe1a7b2311509f21f35545c4
+        run: |
+          mkdir -p ce3-browser-evidence
+          cat > ce3-browser-check.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import {createServer} from 'node:http';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {resolve,extname,sep} from 'node:path';
+          import {chromium} from 'playwright';
+          import {CE_ART} from './core/crazy-eights-art.js';
+          const root=resolve('dist'),out=resolve('ce3-browser-evidence');
+          const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+          const headers=Object.fromEntries((await readFile(resolve(root,'_headers'),'utf8')).split(/\n\s*\n/)[0].split('\n').slice(1).filter(l=>l.includes(':')).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}));
+          const server=createServer(async(req,res)=>{
+            try{
+              const url=new URL(req.url,'http://localhost'),path=resolve(root,'.'+decodeURIComponent(url.pathname));
+              if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403).end();return;}
+              const target=url.pathname==='/'||url.pathname.startsWith('/games/')?resolve(root,'index.html'):path;
+              res.writeHead(200,{...headers,'Content-Type':mime[extname(target)]||'application/octet-stream'}).end(await readFile(target));
+            }catch{if(!res.headersSent)res.writeHead(404);res.end();}
+          });
+          await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+          const origin='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch();
+          const results=[];
+          try{
+            for(const viewport of [{width:1920,height:1080},{width:1366,height:768},{width:768,height:1024},{width:390,height:844}]){
+              const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+              await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+              const page=await context.newPage(),errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('response',r=>{if(r.url().includes('/assets/games/crazy-eights/')&&r.status()>=400)errors.push('Artwork HTTP '+r.status()+': '+r.url())});
+              const response=await page.goto(origin+'/games/crazy-eights/table');
+              assert.match(await response.headerValue('content-security-policy'),/frame-ancestors 'none'/);
+              assert.equal(await response.headerValue('x-frame-options'),'DENY');
+              const table=page.locator('.ce-game');
+              await table.waitFor({timeout:45000});
+              await page.locator('.ce-fullscreen .ce-logo').waitFor({state:'visible'});
+              assert.equal(await table.locator('.ce-player').count(),4);
+              assert.equal(await table.locator('.ce-hand .ce-card').count(),5);
+              assert.equal(await table.locator('.ce-suits button').count(),4);
+              assert.equal(await table.locator('button:not(:disabled)').count(),0);
+              assert.equal(await page.locator('.ce-preview-nav [aria-current=page]').innerText(),'Game table');
+              assert.equal(await page.locator('.app-rail,.app-sidebar,.ecosystem-rail').count(),0);
+              const geometry=await table.evaluate(async(el,assets)=>{
+                const failures=[];
+                for(const image of el.querySelectorAll('img')){try{await image.decode();if(!image.naturalWidth)failures.push('empty '+image.src);}catch{failures.push('broken '+image.src);}}
+                for(const name of assets){const img=new Image();img.src='/assets/games/crazy-eights/'+name;try{await img.decode();if(!img.naturalWidth)failures.push('empty '+name);}catch{failures.push('broken '+name);}}
+                for(const selector of ['.ce-game','.ce-card']){
+                  const node=selector==='.ce-game'?el:el.querySelector(selector),url=getComputedStyle(node).backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];
+                  if(!url)failures.push('missing background '+selector);else{const img=new Image();img.src=url;try{await img.decode();}catch{failures.push('broken background '+selector);}}
+                }
+                const rect=node=>{const r=node.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+                const boxes=Object.fromEntries(['.ce-logo','.ce-stage','.ce-players','.ce-piles','.ce-suits','.ce-hand','.ce-controls','.ce-chat'].map(s=>[s,rect(el.querySelector(s))]));
+                const game=rect(el),nav=rect(document.querySelector('.ce-preview-nav'));
+                if(document.documentElement.scrollWidth>innerWidth+2)failures.push('document horizontal overflow');
+                for(const [key,b] of Object.entries(boxes))if(b.left<game.left-1||b.right>game.right+1||b.width<=0||b.height<=0)failures.push('invalid bounds '+key);
+                if(Math.abs((boxes['.ce-logo'].left+boxes['.ce-logo'].right)/2-innerWidth/2)>3)failures.push('logo not centered');
+                if(innerWidth>720&&boxes['.ce-chat'].left<boxes['.ce-stage'].right-1)failures.push('chat not on right');
+                if(innerWidth<=720&&boxes['.ce-chat'].top<boxes['.ce-stage'].bottom-1)failures.push('mobile chat overlaps table');
+                if(innerWidth>=1100&&(game.bottom>innerHeight+2||document.documentElement.scrollHeight>innerHeight+2||boxes['.ce-controls'].bottom>innerHeight+2))failures.push('desktop viewport overflow');
+                const hand=el.querySelector('.ce-hand');hand.scrollLeft=hand.scrollWidth;
+                if(hand.lastElementChild.getBoundingClientRect().right>hand.getBoundingClientRect().right+2)failures.push('last card unreachable');hand.scrollLeft=0;
+                return {failures,boxes,game,nav,viewport:{width:innerWidth,height:innerHeight},document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},decodedAssets:assets.length};
+              },Object.keys(CE_ART));
+              await page.screenshot({path:resolve(out,'table-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
+              const deck=await page.evaluate(async()=>{
+                const {DECK}=await import('/core/crazy-eights-engine.js');
+                const {renderCrazyEightsCard}=await import('/core/crazy-eights-ui.js');
+                const host=document.createElement('div');host.innerHTML=DECK.map(renderCrazyEightsCard).join('');
+                const cards=[...host.querySelectorAll('.ce-card')];
+                await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode()));
+                return {total:cards.length,unique:new Set(cards.map(c=>c.dataset.card)).size,labels:cards.map(c=>c.getAttribute('aria-label'))};
+              });
+              assert.equal(deck.total,52);assert.equal(deck.unique,52);assert.equal(new Set(deck.labels).size,52);
+              results.push({viewport,geometry,deck,errors});
+              await writeFile(resolve(out,'results.json'),JSON.stringify({sha:process.env.CE3_SHA,results},null,2));
+              assert.deepEqual(geometry.failures,[]);assert.deepEqual(errors,[]);
+              await context.close();
+            }
+            console.log('CE-3 PASS: 4 viewport classes, 28 decoded assets, 52 unique cards, preview release controls, desktop containment and right chat');
+          }finally{await browser.close();await new Promise(ok=>server.close(ok));}
+          EOF
+          node ce3-browser-check.mjs
+      - name: Evidence checksum
+        if: always()
+        run: |
+          cd ce3-browser-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce3-browser-6cc5a7e
+          path: bong-goggles/web/ce3-browser-evidence/
+          retention-days: 90

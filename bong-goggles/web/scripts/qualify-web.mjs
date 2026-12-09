@@ -1,3 +1,4 @@
+import {verifyCrazyEightsArt,ceArtPaths} from './crazy-eights-art-publish.mjs';
 import {verifyDominoesArt,paths as dominoesPaths,budget as dominoesBudget} from './dominoes-art-publish.mjs';
 import {verifyBackgammonArt,paths as backgammonPaths} from './backgammon-art-publish.mjs';
 import {measureBackgammonFrontend,backgammonFrontendLimit,measureBackgammonReleaseGrowth,backgammonReleaseLimit} from './backgammon-frontend-budget.mjs';
@@ -92,6 +93,19 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // CK-4.2 only charges explicitly named player/session modules and changes
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+const ceLink="  <link rel=\"stylesheet\" href=\"/core/crazy-eights.css\">\n";
+const ceLinkFile=files.find(f=>normalize(f.path)==='index.html');
+const ceLinkSource=await readFile(ceLinkFile.path,'utf8');
+if(ceLinkSource.split(ceLink).length!==2)throw Error('CE-3 stylesheet link missing or repeated');
+const ceLinkBytes=Buffer.byteLength(ceLink);
+ceLinkFile.size-=ceLinkBytes;
+const cePageParts=["import {createRound} from './crazy-eights-engine.js';\nimport {renderCrazyEightsTable,crazyEightsView} from './crazy-eights-ui.js';\n","if(game.id==='crazy-eights'&&screen==='table')return '<p>Tabletop preview — gameplay not released. <a href=\"/games/crazy-eights\" data-route=\"classic-game\">Back to rules</a></p>'+renderCrazyEightsTable({...crazyEightsView(createRound({players:4,seed:420}),1),phase:'preview'});\n","game.id==='crazy-eights'?'<a href=\"/games/crazy-eights/table\" data-route=\"classic-game\">Preview tabletop</a>':"];
+const cePageFile=files.find(f=>normalize(f.path)==='core/games-ui.js');
+const cePageSource=await readFile(cePageFile.path,'utf8');
+for(const part of cePageParts)if(cePageSource.split(part).length!==2)throw Error('CE-3 game page integration mismatch');
+const cePageBytes=cePageParts.reduce((n,p)=>n+Buffer.byteLength(p),0);
+if(cePageBytes>1024)throw Error('CE-3 game page integration budget');
+cePageFile.size-=cePageBytes;
 // DM-6: account for only enumerated growth above the qualified DM-5 source.
 const dm7Baseline={"core/dominoes-network.js":5544,"core/dominoes-runtime.js":5760,"core/app-shell.js":16019};
 const dm7Module=files.find(f=>normalize(f.path)==='core/dominoes-lifecycle.js');
@@ -118,7 +132,7 @@ const dm5Paths=new Set(Object.keys(dm5Caps));let dm5Bytes=0;
 for(const [name,cap] of Object.entries(dm5Caps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('DM-5 module budget '+name);dm5Bytes+=f.size;}
 for(const [name,growth] of Object.entries({'app.js':512,'core/app-shell.js':768,'index.html':64,'core/games-ui.js':384})){
  const f=files.find(x=>normalize(x.path)===name);if(!f)throw Error('DM-5 integration missing '+name);
- const data=await readFile(f.path,'utf8');let prior=data;
+ const data=(await readFile(f.path,'utf8')).replace(ceLink,'');let prior=data;
  if(Object.hasOwn(dm6Baseline,name)){const delta=dm5IntegrationBaseline[name];if(!delta||delta>growth)throw Error('DM-5 pinned integration growth '+name);dm5Bytes+=delta;f.size-=delta;continue;}
  if(name==='app.js')prior=prior.replace("import {bindDominoes,preserveDominoes} from './core/dominoes-runtime.js';\n",'').replace("if(bootstrap.state==='ready'&&preserveDominoes(root))return;",'').replace("bindDominoes(root);",'');
  if(name==='core/app-shell.js')prior=prior.replace(/^ if\(route.id==='classic-game'&&route.gameId==='dominoes'.*\n/gm,'');
@@ -260,7 +274,9 @@ if(ck8Bytes>16*1024)throw Error('CK-8 scoped history and achievements budget exc
 console.log('CK-8 scoped history and achievements bytes:',ck8Bytes);
 const {bytes:backgammonFrontendBytes,paths:backgammonFrontendPaths}=measureBackgammonFrontend(files,normalize);
 console.log('BG-5 scoped frontend bytes:',backgammonFrontendBytes,'/',backgammonFrontendLimit);
-const regularFiles=files.filter(f=>normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const ceArtBytes=await verifyCrazyEightsArt(root);
+console.log('CE-3 exact artwork bytes:',ceArtBytes);
+const regularFiles=files.filter(f=>!ceArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const regularSizes=new Map(regularFiles.map(f=>[normalize(f.path),ck12Baseline[normalize(f.path)]??historicalSize(f)]));
 // Charge only private Messenger additions to this allowance. Keep the prior UI bytes in the base.
 const privateMessengerBytes=regularSizes.get('core/messaging-private.js');
@@ -278,7 +294,12 @@ const ce2EngineLimit=6*1024;
 if(!Number.isSafeInteger(ce2EngineBytes)||ce2EngineBytes<1||ce2EngineBytes>ce2EngineLimit)
  throw new Error('CE-2 standalone rules engine budget exceeded or missing');
 console.log('CE-2 bounded rules engine bytes:',ce2EngineBytes,'/',ce2EngineLimit);
-const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0)-messengerGrowth-ce2EngineBytes;
+const ce3Caps={'core/crazy-eights-art.js':8192,'core/crazy-eights-ui.js':8192,'core/crazy-eights.css':8192};
+let ce3Bytes=0;
+for(const [name,cap] of Object.entries(ce3Caps)){const size=regularSizes.get(name);if(!Number.isSafeInteger(size)||size<1||size>cap)throw Error('CE-3 scoped module budget '+name);ce3Bytes+=size;}
+if(ce3Bytes>20*1024)throw Error('CE-3 aggregate module budget');
+console.log('CE-3 bounded tabletop bytes:',ce3Bytes,'/',20*1024);
+const baseTotal=regularFiles.reduce((sum,f)=>sum+(ck12Baseline[normalize(f.path)]??historicalSize(f)),0)-messengerGrowth-ce2EngineBytes-ce3Bytes;
 const practiceJs=regularFiles.find(f=>normalize(f.path)==='core/chaos-practice-table.js')?.size;
 const practiceCss=regularFiles.find(f=>normalize(f.path)==='ccc-practice.css')?.size;
 if(!Number.isSafeInteger(practiceJs)||practiceJs<4000||practiceJs>12*1024||
@@ -694,7 +715,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=ceArtBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');
@@ -798,7 +819,7 @@ if(!computerJs.includes('chaosActionOptions(s)')||
 for(const [name,ok] of Object.entries({'document language':/<html\s+lang="[a-z-]+"/i.test(html),'viewport':/name="viewport"/.test(html),'main landmark':/<main\b/.test(app),'focus treatment':/:focus-visible\b/.test(css),'reduced motion':/prefers-reduced-motion/.test(css),'forced colors':/forced-colors/.test(css),'noindex private default':/name="robots"[^>]*noindex/i.test(html)}))if(!ok)throw new Error(`static accessibility/privacy gate missing: ${name}`);
 const names=new Map(files.map(file=>[relative(root,file.path).replaceAll('\\','/'),file.size]));
 for(const asset of DASHBOARD_ASSETS){const size=names.get(asset);if(!size||size>128*1024)throw new Error('missing or oversized dashboard artwork: '+asset);}
-for(const name of names.keys())if(name.startsWith('assets/')&&name!==CHAOS_IMAGE_MANIFEST_PATH&&!DASHBOARD_ASSETS.includes(name)&&!cardAllowlist.has(name)&&!mapAllowlist.has(name)&&!vehicleAllowlist.has(name)&&!chessArtPaths.has(name)&&!checkersPaths.has(name)&&!backgammonPaths.has(name)&&!dominoesPaths.has(name)&&!saladAllowlist.has(name)&&!bc14Allowed.has(name)&&name!==wallpaperPath&&name!==labyrinthWallpaperPath&&name!==originalCribbageArt&&name!=='assets/games/labyrinth-cribbage/labyrinth.png')
+for(const name of names.keys())if(name.startsWith('assets/')&&name!==CHAOS_IMAGE_MANIFEST_PATH&&!DASHBOARD_ASSETS.includes(name)&&!cardAllowlist.has(name)&&!mapAllowlist.has(name)&&!vehicleAllowlist.has(name)&&!chessArtPaths.has(name)&&!checkersPaths.has(name)&&!backgammonPaths.has(name)&&!dominoesPaths.has(name)&&!ceArtPaths.has(name)&&!saladAllowlist.has(name)&&!bc14Allowed.has(name)&&name!==wallpaperPath&&name!==labyrinthWallpaperPath&&name!==originalCribbageArt&&name!=='assets/games/labyrinth-cribbage/labyrinth.png')
  throw new Error('unexpected published asset: '+name);
 for(const asset of CHAOS_CARD_ART_OUTPUTS)if(!names.has(asset))throw new Error('missing approved card art: '+asset);
 if(names.has('bong-goggles-logo.png'))throw new Error('oversized original brand master must remain source-only');

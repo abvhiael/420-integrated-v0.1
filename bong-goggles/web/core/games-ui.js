@@ -1,3 +1,5 @@
+import {createRound} from './crazy-eights-engine.js';
+import {renderCrazyEightsTable,crazyEightsView} from './crazy-eights-ui.js';
 import {renderCrazyEightsRules} from './crazy-eights-rules.js';
 import {renderBackgammonFoundation} from './backgammon-ui.js';
 import {renderCheckersFoundation} from './checkers-ui.js';
@@ -29,6 +31,7 @@ renderGameAccountPanel(accountIdentityState,{enabled:accountIdentityEnabled})+
 export function renderClassicGamePage(gameId,{screen='intro',view=null,cribbageState=null,labyrinthState=null,chessState=null,checkersEnabled=false,accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false,dominoesEnabled=false}={}){
 const game=classicGameById(gameId);
 if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not found',message:'Choose a title from the Games catalogue.'})});
+if(game.id==='crazy-eights'&&screen==='table')return '<p>Tabletop preview — gameplay not released. <a href="/games/crazy-eights" data-route="classic-game">Back to rules</a></p>'+renderCrazyEightsTable({...crazyEightsView(createRound({players:4,seed:420}),1),phase:'preview'});
 if(game.id==='backgammon')return renderBackgammonFoundation({screen,accountIdentityState,accountIdentityEnabled,backgammonEnabled});
 if(game.id==='checkers')return renderCheckersFoundation({screen,accountIdentityState,accountIdentityEnabled,checkersEnabled});
 if(game.id==='chess'&&chessState&&chessState.status!=='disabled')return renderChessScreen(screen,chessState);
@@ -36,7 +39,7 @@ if(game.id==='cribbage')return renderCribbageRoute({screen,state:cribbageState,i
 if(game.id==='labyrinth-cribbage'&&['play','table'].includes(screen)&&labyrinthState?.view)return renderSharedGameScreen({game,screen,view,labyrinthState});
 const step=CLASSIC_ROADMAP.find(item=>item.id===gameId);
 const roomPath=game.id==='labyrinth-cribbage'?'/games/rooms/labyrinth-cribbage':'/games/rooms';
-const playLink=game.id==='dominoes'?('<a href="/games/dominoes/play" data-route="classic-game">Play locally or against computers</a>'+(dominoesEnabled?' <a href="/games/rooms/dominoes" data-route="classic-rooms">Online multiplayer</a>':'')):game.id==='chess'?'':game.status==='account'?'<a class="ccc-link" href="/classics/cross-country-chaos" data-route="chaos-game">Play Cross-Country Chaos online</a> <a class="ccc-link" href="/classics/cross-country-chaos/practice" data-route="chaos-game">Play against computers</a>':game.status==='playable'?'<a class="ccc-link" href="'+roomPath+'" data-route="classic-rooms">Play in a room</a> <a class="ccc-link" href="/games/'+escapeHtml(game.id)+'/history" data-route="classic-game">My Games</a>':'';
+const playLink=game.id==='crazy-eights'?'<a href="/games/crazy-eights/table" data-route="classic-game">Preview tabletop</a>':game.id==='dominoes'?('<a href="/games/dominoes/play" data-route="classic-game">Play locally or against computers</a>'+(dominoesEnabled?' <a href="/games/rooms/dominoes" data-route="classic-rooms">Online multiplayer</a>':'')):game.id==='chess'?'':game.status==='account'?'<a class="ccc-link" href="/classics/cross-country-chaos" data-route="chaos-game">Play Cross-Country Chaos online</a> <a class="ccc-link" href="/classics/cross-country-chaos/practice" data-route="chaos-game">Play against computers</a>':game.status==='playable'?'<a class="ccc-link" href="'+roomPath+'" data-route="classic-rooms">Play in a room</a> <a class="ccc-link" href="/games/'+escapeHtml(game.id)+'/history" data-route="classic-game">My Games</a>':'';
 const status=game.id==='dominoes'?(dominoesEnabled?'Restricted multiplayer acceptance':'Local practice'):game.id==='chess'?'Not yet playable in this deployment':game.status==='account'?'Online multiplayer — separate 420ID accounts':statusText(game);
 const rulesHelp=game.id==='crazy-eights'?renderCrazyEightsRules():'';
 const note=game.id==='dominoes'?(dominoesEnabled?'Local and restricted authenticated multiplayer acceptance.':'Local pass-and-play and computer practice available. Account multiplayer is not yet released.'):game.id==='chess'?'Chess is release-authorized but not enabled in this deployment.':game.status==='registry'?'The legacy on-chain session type exists, but no qualified interactive game board or match creation is available.':

@@ -1,1 +1,0 @@
-LIFTd logos

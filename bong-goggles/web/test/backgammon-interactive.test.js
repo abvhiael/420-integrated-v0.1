@@ -1,7 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {validateBackgammonBoard} from '../core/backgammon-interactive.js';
-const position=()=>{const points=Array(24).fill(0);points[5]=15;points[18]=-15;return {points,bar:[0,0],off:[0,0]};};
-const view=()=>({position:position(),dice:[1,2],phase:'move',turn:0,cube:{value:1,owner:-1,offer:-1},crawford:false});
-const move={type:'move',move:{from:5,to:4,die:1}};
-test('projection conservation and immutable canonical action copy',()=>{const v=view(),a=[structuredClone(move)];const s=validateBackgammonBoard(v,a,0,1);a[0].move.to=3;v.position.points[5]=0;assert.equal(s.legal[0].move.to,4);assert.equal(s.view.position.points[5],15);});
-test('reject invalid source, blocked destination, wrong seat, invalid die and duplicates',()=>{for(const a of [{type:'move',move:{from:18,to:17,die:1}},{type:'move',move:{from:5,to:18,die:1}},{type:'move',move:{from:5,to:0,die:6}}])assert.throws(()=>validateBackgammonBoard(view(),[a],0,1));assert.throws(()=>validateBackgammonBoard(view(),[move],1,1));assert.throws(()=>validateBackgammonBoard(view(),[move,move],0,1));const v=view();v.position.points[5]--;assert.throws(()=>validateBackgammonBoard(v,[],0,1));});
-test('Crawford and cube ownership restrictions',()=>{const v=view();v.phase='roll';v.dice=[0,0];v.crawford=true;assert.throws(()=>validateBackgammonBoard(v,[{type:'double'}],0,1));assert.doesNotThrow(()=>validateBackgammonBoard(v,[{type:'roll'}],0,1));v.crawford=false;v.cube.owner=1;assert.throws(()=>validateBackgammonBoard(v,[{type:'double'}],0,1));});

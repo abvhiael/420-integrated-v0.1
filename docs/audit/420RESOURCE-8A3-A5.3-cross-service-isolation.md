@@ -1,9 +1,0 @@
-# A5.3 — Cross-service isolation
-
-Canonical node identifiers bind provider, service, operator and original endpoint/capacity commitments. Service identity never changes on metadata updates. Routing requires the exact active service; offers derive their service from the stored node and receipts derive their node from the stored session offer. RELAY, STORE, CACHE and GATEWAY use the same node-scoped authorization adapter, not four parallel authorization systems.
-
-Storage capacity and commitment admission additionally require an active STORE node, regardless of caller ownership or grant. Storage agreements require an effective STORE offer. Proof submission is permissionless, and acceptance is bound to an existing STORE commitment and active verifier; it is not an administrative grant. Verifier/challenge binding remains A8 scope. Runtime descriptors are local host discovery metadata, not a substitute for canonical on-chain node authority. Multiple local service capabilities on a host remain supported.
-
-Regression coverage: full four-by-four routing matrix; offer/session/receipt node binding; suspension and update invariance; four-by-four publication grant isolation and same-service sibling denial; storage capacity and reservation rejection for every non-STORE class with positive STORE control; non-STORE commitment and proof rejection with valid STORE proof control. Existing qualification suites remain enabled. No production ABI or storage layout changes. Qualification pending exact HEAD execution.
-
-Additional qualification: all three non-STORE effective offers must fail storage agreement admission with the exact service error; a valid STORE proposal remains possible. Four-class runtime discovery tests reject foreign host identity and mismatched capability binding, and gateway retrieval discovery accepts only CACHE/STORE sources. Storage proof and agreement A5.3 cases are also executed under the hardening profile.

@@ -1,0 +1,10 @@
+{
+  "pr": 1622,
+  "qualified_head": "df140749032b4928f3133940a84eb2554347b0dc",
+  "run_ids": [
+    48352345557,
+    48352345883
+  ],
+  "scope": "Web and Classics release. Dominoes failed in room discovery before entering the game page. 232 other game route variants and the catalogue rendered byte-identically.",
+  "format": "Run receipts and decoded job logs"
+}

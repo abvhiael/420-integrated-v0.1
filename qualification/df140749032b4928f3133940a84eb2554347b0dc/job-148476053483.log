@@ -1,0 +1,482 @@
+﻿2026-12-09T16:42:06.7512999Z Current runner version: '2.338.2'
+2026-12-09T16:42:06.7531421Z ##[group]Runner Image Provisioner
+2026-12-09T16:42:06.7532127Z Hosted Compute Agent
+2026-12-09T16:42:06.7532538Z Version: 20261111.635
+2026-12-09T16:42:06.7533000Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T16:42:06.7533543Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T16:42:06.7534080Z Worker ID: {1ef6edbd-3d7f-4ed3-8bec-c17d0ecf8f2a}
+2026-12-09T16:42:06.7534766Z Region: us-west-2
+2026-12-09T16:42:06.7535189Z Cloud: AWS
+2026-12-09T16:42:06.7535587Z ##[endgroup]
+2026-12-09T16:42:06.7536738Z ##[group]Operating System
+2026-12-09T16:42:06.7537207Z Ubuntu
+2026-12-09T16:42:06.7537587Z 26.04.1
+2026-12-09T16:42:06.7537974Z LTS
+2026-12-09T16:42:06.7538365Z ##[endgroup]
+2026-12-09T16:42:06.7539023Z ##[group]Runner Image
+2026-12-09T16:42:06.7539506Z Image: ubuntu-26.04
+2026-12-09T16:42:06.7539906Z Version: 20261129.15.1
+2026-12-09T16:42:06.7540859Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T16:42:06.7541983Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T16:42:06.7542667Z ##[endgroup]
+2026-12-09T16:42:06.7543490Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T16:42:06.7545176Z Contents: read
+2026-12-09T16:42:06.7545567Z Metadata: read
+2026-12-09T16:42:06.7545994Z ##[endgroup]
+2026-12-09T16:42:06.7547477Z Secret source: Actions
+2026-12-09T16:42:06.7548154Z Cache mode: write
+2026-12-09T16:42:06.7548659Z Prepare workflow directory
+2026-12-09T16:42:06.7776015Z Prepare all required actions
+2026-12-09T16:42:06.7826650Z Getting action download info
+2026-12-09T16:42:07.2231352Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T16:42:08.6877874Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-09T16:42:08.9924957Z Complete job name: unit-property-ui
+2026-12-09T16:42:09.0668711Z ##[group]Run actions/checkout@v4
+2026-12-09T16:42:09.0670339Z with:
+2026-12-09T16:42:09.0671140Z   ref: df140749032b4928f3133940a84eb2554347b0dc
+2026-12-09T16:42:09.0672163Z   persist-credentials: false
+2026-12-09T16:42:09.0673176Z   repository: abvhiael/420-integrated-v0.1
+2026-12-09T16:42:09.0680262Z   token: ***
+2026-12-09T16:42:09.0681060Z   ssh-strict: true
+2026-12-09T16:42:09.0681820Z   ssh-user: git
+2026-12-09T16:42:09.0682540Z   clean: true
+2026-12-09T16:42:09.0683341Z   sparse-checkout-cone-mode: true
+2026-12-09T16:42:09.0684236Z   fetch-depth: 1
+2026-12-09T16:42:09.0684976Z   fetch-tags: false
+2026-12-09T16:42:09.0685819Z   show-progress: true
+2026-12-09T16:42:09.0686604Z   lfs: false
+2026-12-09T16:42:09.0687351Z   submodules: false
+2026-12-09T16:42:09.0688147Z   set-safe-directory: true
+2026-12-09T16:42:09.0689212Z   allow-unsafe-pr-checkout: false
+2026-12-09T16:42:09.0690313Z ##[endgroup]
+2026-12-09T16:42:11.5342119Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-09T16:42:11.5344365Z ##[group]Getting Git version info
+2026-12-09T16:42:11.5345119Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-09T16:42:11.5346188Z [command]/usr/bin/git version
+2026-12-09T16:42:11.5346657Z git version 2.56.1
+2026-12-09T16:42:11.5357419Z ##[endgroup]
+2026-12-09T16:42:11.5368321Z Temporarily overriding HOME='/home/runner/work/_temp/edd3310f-5bbe-4775-854a-46b2e430d51a' before making global git config changes
+2026-12-09T16:42:11.5369504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T16:42:11.5372669Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-09T16:42:11.5755613Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-09T16:42:11.5759297Z ##[group]Initializing the repository
+2026-12-09T16:42:11.5763481Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-09T16:42:11.6342681Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T16:42:11.6343669Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T16:42:11.6344290Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T16:42:11.6344690Z hint: call:
+2026-12-09T16:42:11.6344961Z hint:
+2026-12-09T16:42:11.6345305Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T16:42:11.6345614Z hint:
+2026-12-09T16:42:11.6345969Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T16:42:11.6346412Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T16:42:11.6347153Z hint:
+2026-12-09T16:42:11.6347436Z hint: 	git branch -m <name>
+2026-12-09T16:42:11.6347720Z hint:
+2026-12-09T16:42:11.6348092Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T16:42:11.6368454Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-09T16:42:11.6376261Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-09T16:42:11.6438319Z ##[endgroup]
+2026-12-09T16:42:11.6439089Z ##[group]Disabling automatic garbage collection
+2026-12-09T16:42:11.6440480Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T16:42:11.6462231Z ##[endgroup]
+2026-12-09T16:42:11.6462684Z ##[group]Setting up auth
+2026-12-09T16:42:11.6467478Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T16:42:11.6488706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T16:42:11.9117546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T16:42:11.9141167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T16:42:11.9315091Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T16:42:11.9339450Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T16:42:11.9512384Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T16:42:11.9537146Z ##[endgroup]
+2026-12-09T16:42:11.9537811Z ##[group]Fetching the repository
+2026-12-09T16:42:11.9543484Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin df140749032b4928f3133940a84eb2554347b0dc
+2026-12-09T16:42:38.2769633Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-09T16:42:38.2770448Z  * branch              df140749032b4928f3133940a84eb2554347b0dc -> FETCH_HEAD
+2026-12-09T16:42:38.2780666Z ##[endgroup]
+2026-12-09T16:42:38.2781289Z ##[group]Determining the checkout info
+2026-12-09T16:42:38.2781793Z ##[endgroup]
+2026-12-09T16:42:38.2782152Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T16:42:38.2860695Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T16:42:38.2867355Z ##[group]Checking out the ref
+2026-12-09T16:42:38.2870661Z [command]/usr/bin/git checkout --progress --force df140749032b4928f3133940a84eb2554347b0dc
+2026-12-09T16:42:39.3047339Z Updating files:  15% (2771/17589)
+2026-12-09T16:42:39.4097479Z Updating files:  16% (2815/17589)
+2026-12-09T16:42:39.9170190Z Updating files:  17% (2991/17589)
+2026-12-09T16:42:39.9936363Z Updating files:  18% (3167/17589)
+2026-12-09T16:42:40.3188276Z Updating files:  19% (3342/17589)
+2026-12-09T16:42:40.3638021Z Updating files:  19% (3484/17589)
+2026-12-09T16:42:40.4679089Z Updating files:  20% (3518/17589)
+2026-12-09T16:42:40.5397082Z Updating files:  21% (3694/17589)
+2026-12-09T16:42:40.5422852Z Updating files:  22% (3870/17589)
+2026-12-09T16:42:40.5452761Z Updating files:  23% (4046/17589)
+2026-12-09T16:42:40.5694951Z Updating files:  24% (4222/17589)
+2026-12-09T16:42:40.5747136Z Updating files:  25% (4398/17589)
+2026-12-09T16:42:40.5823090Z Updating files:  26% (4574/17589)
+2026-12-09T16:42:40.5872201Z Updating files:  27% (4750/17589)
+2026-12-09T16:42:40.5939745Z Updating files:  28% (4925/17589)
+2026-12-09T16:42:40.5994701Z Updating files:  29% (5101/17589)
+2026-12-09T16:42:40.6053502Z Updating files:  30% (5277/17589)
+2026-12-09T16:42:40.6095442Z Updating files:  31% (5453/17589)
+2026-12-09T16:42:40.6140744Z Updating files:  32% (5629/17589)
+2026-12-09T16:42:40.6205055Z Updating files:  33% (5805/17589)
+2026-12-09T16:42:40.6275164Z Updating files:  34% (5981/17589)
+2026-12-09T16:42:40.6343082Z Updating files:  35% (6157/17589)
+2026-12-09T16:42:40.6763539Z Updating files:  36% (6333/17589)
+2026-12-09T16:42:40.6845645Z Updating files:  37% (6508/17589)
+2026-12-09T16:42:40.6909594Z Updating files:  38% (6684/17589)
+2026-12-09T16:42:40.7207761Z Updating files:  39% (6860/17589)
+2026-12-09T16:42:40.7451862Z Updating files:  40% (7036/17589)
+2026-12-09T16:42:40.7530986Z Updating files:  41% (7212/17589)
+2026-12-09T16:42:40.7596512Z Updating files:  42% (7388/17589)
+2026-12-09T16:42:40.7674617Z Updating files:  43% (7564/17589)
+2026-12-09T16:42:40.7706428Z Updating files:  44% (7740/17589)
+2026-12-09T16:42:40.7743215Z Updating files:  45% (7916/17589)
+2026-12-09T16:42:40.7799095Z Updating files:  46% (8091/17589)
+2026-12-09T16:42:40.7891351Z Updating files:  47% (8267/17589)
+2026-12-09T16:42:40.8133552Z Updating files:  48% (8443/17589)
+2026-12-09T16:42:41.2647097Z Updating files:  49% (8619/17589)
+2026-12-09T16:42:41.4311873Z Updating files:  50% (8795/17589)
+2026-12-09T16:42:41.7112014Z Updating files:  50% (8890/17589)
+2026-12-09T16:42:41.7206487Z Updating files:  51% (8971/17589)
+2026-12-09T16:42:41.7281122Z Updating files:  52% (9147/17589)
+2026-12-09T16:42:41.7341217Z Updating files:  53% (9323/17589)
+2026-12-09T16:42:41.7471276Z Updating files:  54% (9499/17589)
+2026-12-09T16:42:41.7543379Z Updating files:  55% (9674/17589)
+2026-12-09T16:42:41.7584266Z Updating files:  56% (9850/17589)
+2026-12-09T16:42:41.7634767Z Updating files:  57% (10026/17589)
+2026-12-09T16:42:41.7709808Z Updating files:  58% (10202/17589)
+2026-12-09T16:42:41.7795870Z Updating files:  59% (10378/17589)
+2026-12-09T16:42:41.7882317Z Updating files:  60% (10554/17589)
+2026-12-09T16:42:41.7940215Z Updating files:  61% (10730/17589)
+2026-12-09T16:42:41.8003756Z Updating files:  62% (10906/17589)
+2026-12-09T16:42:41.8064148Z Updating files:  63% (11082/17589)
+2026-12-09T16:42:41.8160787Z Updating files:  64% (11257/17589)
+2026-12-09T16:42:41.8242422Z Updating files:  65% (11433/17589)
+2026-12-09T16:42:41.8303963Z Updating files:  66% (11609/17589)
+2026-12-09T16:42:41.8348400Z Updating files:  67% (11785/17589)
+2026-12-09T16:42:41.8789842Z Updating files:  68% (11961/17589)
+2026-12-09T16:42:41.8826119Z Updating files:  69% (12137/17589)
+2026-12-09T16:42:41.9148226Z Updating files:  70% (12313/17589)
+2026-12-09T16:42:41.9325591Z Updating files:  71% (12489/17589)
+2026-12-09T16:42:41.9372611Z Updating files:  72% (12665/17589)
+2026-12-09T16:42:41.9421127Z Updating files:  73% (12840/17589)
+2026-12-09T16:42:41.9467686Z Updating files:  74% (13016/17589)
+2026-12-09T16:42:41.9525419Z Updating files:  75% (13192/17589)
+2026-12-09T16:42:41.9645470Z Updating files:  76% (13368/17589)
+2026-12-09T16:42:41.9710644Z Updating files:  77% (13544/17589)
+2026-12-09T16:42:41.9761760Z Updating files:  78% (13720/17589)
+2026-12-09T16:42:42.0126582Z Updating files:  79% (13896/17589)
+2026-12-09T16:42:42.0200062Z Updating files:  80% (14072/17589)
+2026-12-09T16:42:42.0242650Z Updating files:  81% (14248/17589)
+2026-12-09T16:42:42.1175661Z Updating files:  82% (14423/17589)
+2026-12-09T16:42:42.1232138Z Updating files:  83% (14599/17589)
+2026-12-09T16:42:42.1292162Z Updating files:  84% (14775/17589)
+2026-12-09T16:42:42.1345778Z Updating files:  85% (14951/17589)
+2026-12-09T16:42:42.1407910Z Updating files:  86% (15127/17589)
+2026-12-09T16:42:42.1466434Z Updating files:  87% (15303/17589)
+2026-12-09T16:42:42.1526770Z Updating files:  88% (15479/17589)
+2026-12-09T16:42:42.1580167Z Updating files:  89% (15655/17589)
+2026-12-09T16:42:42.1631667Z Updating files:  90% (15831/17589)
+2026-12-09T16:42:42.1688420Z Updating files:  91% (16006/17589)
+2026-12-09T16:42:42.1821506Z Updating files:  92% (16182/17589)
+2026-12-09T16:42:42.1875029Z Updating files:  93% (16358/17589)
+2026-12-09T16:42:42.1922692Z Updating files:  94% (16534/17589)
+2026-12-09T16:42:42.1960042Z Updating files:  95% (16710/17589)
+2026-12-09T16:42:42.2038508Z Updating files:  96% (16886/17589)
+2026-12-09T16:42:42.2109899Z Updating files:  97% (17062/17589)
+2026-12-09T16:42:42.2173453Z Updating files:  98% (17238/17589)
+2026-12-09T16:42:42.2770487Z Updating files:  99% (17414/17589)
+2026-12-09T16:42:42.2771186Z Updating files: 100% (17589/17589)
+2026-12-09T16:42:42.2771622Z Updating files: 100% (17589/17589), done.
+2026-12-09T16:42:42.2925319Z Note: switching to 'df140749032b4928f3133940a84eb2554347b0dc'.
+2026-12-09T16:42:42.2925989Z 
+2026-12-09T16:42:42.2926324Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T16:42:42.2926834Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T16:42:42.2927341Z state without impacting any branches by switching back to a branch.
+2026-12-09T16:42:42.2927597Z 
+2026-12-09T16:42:42.2927824Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T16:42:42.2928688Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T16:42:42.2929125Z 
+2026-12-09T16:42:42.2929249Z   git switch -c <new-branch-name>
+2026-12-09T16:42:42.2929453Z 
+2026-12-09T16:42:42.2929562Z Or undo this operation with:
+2026-12-09T16:42:42.2929776Z 
+2026-12-09T16:42:42.2929907Z   git switch -
+2026-12-09T16:42:42.2930032Z 
+2026-12-09T16:42:42.2930506Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T16:42:42.2930793Z 
+2026-12-09T16:42:42.2931026Z HEAD is now at df140749 Lock Crazy Eights launch rules and publish game help
+2026-12-09T16:42:42.3036364Z ##[endgroup]
+2026-12-09T16:42:42.3069964Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T16:42:42.3088890Z df140749032b4928f3133940a84eb2554347b0dc
+2026-12-09T16:42:42.3099722Z ##[group]Removing auth
+2026-12-09T16:42:42.3100963Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T16:42:42.3123730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T16:42:42.3322597Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T16:42:42.3337973Z http.https://github.com/.extraheader
+2026-12-09T16:42:42.3342742Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T16:42:42.3364251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T16:42:42.3553597Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T16:42:42.3572903Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T16:42:42.3756879Z ##[endgroup]
+2026-12-09T16:42:42.3928350Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED"
+2026-12-09T16:42:42.3928759Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED"[0m
+2026-12-09T16:42:42.3951014Z shell: /usr/bin/bash -e {0}
+2026-12-09T16:42:42.3951373Z env:
+2026-12-09T16:42:42.3951629Z   EXPECTED: df140749032b4928f3133940a84eb2554347b0dc
+2026-12-09T16:42:42.3951921Z ##[endgroup]
+2026-12-09T16:42:42.4097002Z ##[group]Run actions/setup-node@v4
+2026-12-09T16:42:42.4097431Z with:
+2026-12-09T16:42:42.4097658Z   node-version: 22
+2026-12-09T16:42:42.4097882Z   always-auth: false
+2026-12-09T16:42:42.4098136Z   check-latest: false
+2026-12-09T16:42:42.4100332Z   token: ***
+2026-12-09T16:42:42.4100557Z ##[endgroup]
+2026-12-09T16:42:42.6460351Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-09T16:42:42.6464030Z (node:2536) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T16:42:42.6464551Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T16:42:42.6466227Z ##[group]Environment details
+2026-12-09T16:42:46.2925332Z node: v22.23.5
+2026-12-09T16:42:46.2925864Z npm: 10.9.9
+2026-12-09T16:42:46.2926135Z yarn: 1.22.22
+2026-12-09T16:42:46.2927371Z ##[endgroup]
+2026-12-09T16:42:46.3022692Z ##[group]Run node --check scripts/classics-release-gate.mjs
+2026-12-09T16:42:46.3023135Z [36;1mnode --check scripts/classics-release-gate.mjs[0m
+2026-12-09T16:42:46.3023516Z [36;1mnode --check test/classics-release-qualification.test.js[0m
+2026-12-09T16:42:46.3023905Z [36;1mnode --check test/classics-browser-qualification.mjs[0m
+2026-12-09T16:42:46.3024296Z [36;1mnode --check test/classics-live-acceptance.mjs[0m
+2026-12-09T16:42:46.3367408Z shell: /usr/bin/bash -e {0}
+2026-12-09T16:42:46.3367785Z ##[endgroup]
+2026-12-09T16:42:46.4177164Z ##[group]Run node --test test/classics-release-qualification.test.js test/classics-menu.test.js \
+2026-12-09T16:42:46.4177761Z [36;1mnode --test test/classics-release-qualification.test.js test/classics-menu.test.js \[0m
+2026-12-09T16:42:46.4178283Z [36;1m  test/tabletop-components.test.js test/classic-communications.test.js[0m
+2026-12-09T16:42:46.4178678Z [36;1mnode scripts/classics-release-gate.mjs --audit[0m
+2026-12-09T16:42:46.4196586Z shell: /usr/bin/bash -e {0}
+2026-12-09T16:42:46.4196962Z ##[endgroup]
+2026-12-09T16:42:46.5771825Z TAP version 13
+2026-12-09T16:42:46.6366854Z # Subtest: BC-0.10 multi-account same-origin room heartbeat + revision reconciliation and turn notification
+2026-12-09T16:42:46.6383680Z ok 1 - BC-0.10 multi-account same-origin room heartbeat + revision reconciliation and turn notification
+2026-12-09T16:42:46.6384668Z   ---
+2026-12-09T16:42:46.6385161Z   duration_ms: 4.524894
+2026-12-09T16:42:46.6385652Z   type: 'test'
+2026-12-09T16:42:46.6386273Z   ...
+2026-12-09T16:42:46.6386885Z # Subtest: BC-0.10 second device on the next turn gets its own seat-only notification
+2026-12-09T16:42:46.6387831Z ok 2 - BC-0.10 second device on the next turn gets its own seat-only notification
+2026-12-09T16:42:46.6388399Z   ---
+2026-12-09T16:42:46.6389047Z   duration_ms: 0.694968
+2026-12-09T16:42:46.6389538Z   type: 'test'
+2026-12-09T16:42:46.6389921Z   ...
+2026-12-09T16:42:46.6390615Z # Subtest: BC-0.10 event gaps resnapshot without fabricating moves, stale or future revisions reject
+2026-12-09T16:42:46.6397688Z ok 3 - BC-0.10 event gaps resnapshot without fabricating moves, stale or future revisions reject
+2026-12-09T16:42:46.6398361Z   ---
+2026-12-09T16:42:46.6430070Z   duration_ms: 1.563567
+2026-12-09T16:42:46.6430571Z   type: 'test'
+2026-12-09T16:42:46.6431029Z   ...
+2026-12-09T16:42:46.6431700Z # Subtest: BC-0.10 revoked cookie, removed room and disabled backend fail closed without cached state
+2026-12-09T16:42:46.6432639Z ok 4 - BC-0.10 revoked cookie, removed room and disabled backend fail closed without cached state
+2026-12-09T16:42:46.6433262Z   ---
+2026-12-09T16:42:46.6433590Z   duration_ms: 0.679002
+2026-12-09T16:42:46.6433988Z   type: 'test'
+2026-12-09T16:42:46.6434368Z   ...
+2026-12-09T16:42:46.6435090Z # Subtest: BC-0.10 stale in-flight requests after sign-out/navigation never restore old 420ID projections
+2026-12-09T16:42:46.6436094Z ok 5 - BC-0.10 stale in-flight requests after sign-out/navigation never restore old 420ID projections
+2026-12-09T16:42:46.6436718Z   ---
+2026-12-09T16:42:46.6437057Z   duration_ms: 0.791458
+2026-12-09T16:42:46.6437447Z   type: 'test'
+2026-12-09T16:42:46.6437792Z   ...
+2026-12-09T16:42:46.6438359Z # Subtest: BC-0.10 authorized cursor URL only; arbitrary query, identity and cross-origin URLs rejected
+2026-12-09T16:42:46.6439765Z ok 6 - BC-0.10 authorized cursor URL only; arbitrary query, identity and cross-origin URLs rejected
+2026-12-09T16:42:46.6440402Z   ---
+2026-12-09T16:42:46.6440748Z   duration_ms: 0.671351
+2026-12-09T16:42:46.6441130Z   type: 'test'
+2026-12-09T16:42:46.6441475Z   ...
+2026-12-09T16:42:46.6442033Z # Subtest: BC-0.10 UI communications is an independent opt-in requiring activated rooms and 420ID
+2026-12-09T16:42:46.6442744Z ok 7 - BC-0.10 UI communications is an independent opt-in requiring activated rooms and 420ID
+2026-12-09T16:42:46.6443173Z   ---
+2026-12-09T16:42:46.6443475Z   duration_ms: 0.931574
+2026-12-09T16:42:46.6443812Z   type: 'test'
+2026-12-09T16:42:46.6444318Z   ...
+2026-12-09T16:42:46.6608265Z # Subtest: BC-0.2 maintains the exact 25-game order, category and public deep links
+2026-12-09T16:42:46.6609669Z ok 8 - BC-0.2 maintains the exact 25-game order, category and public deep links
+2026-12-09T16:42:46.6610722Z   ---
+2026-12-09T16:42:46.6639801Z   duration_ms: 1.584606
+2026-12-09T16:42:46.6640516Z   type: 'test'
+2026-12-09T16:42:46.6641005Z   ...
+2026-12-09T16:42:46.6641673Z # Subtest: BC-0.2 public /games lists all games as clickable links without fake play buttons
+2026-12-09T16:42:46.6642870Z ok 9 - BC-0.2 public /games lists all games as clickable links without fake play buttons
+2026-12-09T16:42:46.6643456Z   ---
+2026-12-09T16:42:46.6643851Z   duration_ms: 2.145648
+2026-12-09T16:42:46.6644250Z   type: 'test'
+2026-12-09T16:42:46.6644577Z   ...
+2026-12-09T16:42:46.6645207Z # Subtest: BC-0.2 all 25 and legacy game detail pages survive direct loads without fake start controls
+2026-12-09T16:42:46.6646052Z ok 10 - BC-0.2 all 25 and legacy game detail pages survive direct loads without fake start controls
+2026-12-09T16:42:46.6646671Z   ---
+2026-12-09T16:42:46.6647041Z   duration_ms: 7.833378
+2026-12-09T16:42:46.6647441Z   type: 'test'
+2026-12-09T16:42:46.6647800Z   ...
+2026-12-09T16:42:46.6648362Z # Subtest: BC-0.2 preserves /classics, Cross-Country Chaos and previous unrelated entries
+2026-12-09T16:42:46.6649498Z ok 11 - BC-0.2 preserves /classics, Cross-Country Chaos and previous unrelated entries
+2026-12-09T16:42:46.6650104Z   ---
+2026-12-09T16:42:46.6650464Z   duration_ms: 0.45871
+2026-12-09T16:42:46.6650837Z   type: 'test'
+2026-12-09T16:42:46.6651267Z   ...
+2026-12-09T16:42:46.6651796Z # Subtest: BC-0.2 unknown and nested game slugs fail closed
+2026-12-09T16:42:46.6652361Z ok 12 - BC-0.2 unknown and nested game slugs fail closed
+2026-12-09T16:42:46.6652813Z   ---
+2026-12-09T16:42:46.6653156Z   duration_ms: 0.332825
+2026-12-09T16:42:46.6653519Z   type: 'test'
+2026-12-09T16:42:46.6653885Z   ...
+2026-12-09T16:42:46.6654633Z # Subtest: BC-0.2 Games link appears in desktop/mobile navigation; legacy account and messaging links remain
+2026-12-09T16:42:46.6655583Z ok 13 - BC-0.2 Games link appears in desktop/mobile navigation; legacy account and messaging links remain
+2026-12-09T16:42:46.6656211Z   ---
+2026-12-09T16:42:46.6656556Z   duration_ms: 0.460006
+2026-12-09T16:42:46.6657011Z   type: 'test'
+2026-12-09T16:42:46.6657371Z   ...
+2026-12-09T16:42:46.6657943Z # Subtest: BC-0.2 same-origin game links work with existing no-reload navigation
+2026-12-09T16:42:46.6658619Z ok 14 - BC-0.2 same-origin game links work with existing no-reload navigation
+2026-12-09T16:42:46.6659338Z   ---
+2026-12-09T16:42:46.6659713Z   duration_ms: 0.184056
+2026-12-09T16:42:46.6660099Z   type: 'test'
+2026-12-09T16:42:46.6660420Z   ...
+2026-12-09T16:42:46.6661039Z # Subtest: BC-0.2 wallet-based sessions remain separately protected and do not create fabricated projections
+2026-12-09T16:42:46.6662240Z ok 15 - BC-0.2 wallet-based sessions remain separately protected and do not create fabricated projections
+2026-12-09T16:42:46.6663047Z   ---
+2026-12-09T16:42:46.6663417Z   duration_ms: 0.321782
+2026-12-09T16:42:46.6663963Z   type: 'test'
+2026-12-09T16:42:46.6664308Z   ...
+2026-12-09T16:42:46.6664938Z # Subtest: BC-2.1 canonical Labyrinth title, URL and legacy deep links
+2026-12-09T16:42:46.6666191Z ok 16 - BC-2.1 canonical Labyrinth title, URL and legacy deep links
+2026-12-09T16:42:46.6666734Z   ---
+2026-12-09T16:42:46.6667294Z   duration_ms: 0.240795
+2026-12-09T16:42:46.6667878Z   type: 'test'
+2026-12-09T16:42:46.6668393Z   ...
+2026-12-09T16:42:46.7028274Z # Subtest: BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-closed default
+2026-12-09T16:42:46.7029480Z ok 17 - BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-closed default
+2026-12-09T16:42:46.7030204Z   ---
+2026-12-09T16:42:46.7030550Z   duration_ms: 55.591898
+2026-12-09T16:42:46.7030922Z   type: 'test'
+2026-12-09T16:42:46.7031388Z   ...
+2026-12-09T16:42:46.7031995Z # Subtest: BC-0.12 seeded property probes reject all altered title order, statuses and unauthorized proofs
+2026-12-09T16:42:46.7032920Z ok 18 - BC-0.12 seeded property probes reject all altered title order, statuses and unauthorized proofs
+2026-12-09T16:42:46.7033484Z   ---
+2026-12-09T16:42:46.7033812Z   duration_ms: 10.910542
+2026-12-09T16:42:46.7034156Z   type: 'test'
+2026-12-09T16:42:46.7034441Z   ...
+2026-12-09T16:42:46.7035125Z # Subtest: BC-0.12 release proof requires two distinct 420IDs, one deployed origin, exact source hash and live workflow
+2026-12-09T16:42:46.7036381Z ok 19 - BC-0.12 release proof requires two distinct 420IDs, one deployed origin, exact source hash and live workflow
+2026-12-09T16:42:46.7037037Z   ---
+2026-12-09T16:42:46.7037347Z   duration_ms: 0.216069
+2026-12-09T16:42:46.7037707Z   type: 'test'
+2026-12-09T16:42:46.7038017Z   ...
+2026-12-09T16:42:46.7038608Z # Subtest: BC-0.12 GitHub runs must be successful and independent at exactly the game source
+2026-12-09T16:42:46.7039680Z ok 20 - BC-0.12 GitHub runs must be successful and independent at exactly the game source
+2026-12-09T16:42:46.7040168Z   ---
+2026-12-09T16:42:46.7040482Z   duration_ms: 1.179493
+2026-12-09T16:42:46.7040814Z   type: 'test'
+2026-12-09T16:42:46.7041085Z   ...
+2026-12-09T16:42:46.7041623Z # Subtest: BC-0.12 public rule previews and local fixture projections never grant an unqualified move
+2026-12-09T16:42:46.7042457Z ok 21 - BC-0.12 public rule previews and local fixture projections never grant an unqualified move
+2026-12-09T16:42:46.7043017Z   ---
+2026-12-09T16:42:46.7043353Z   duration_ms: 1.333654
+2026-12-09T16:42:46.7043647Z   type: 'test'
+2026-12-09T16:42:46.7043875Z   ...
+2026-12-09T16:42:46.7044421Z # Subtest: BC-1.8 Playable is exclusive to validated release evidence, not a registry/account label
+2026-12-09T16:42:46.7045156Z ok 22 - BC-1.8 Playable is exclusive to validated release evidence, not a registry/account label
+2026-12-09T16:42:46.7045653Z   ---
+2026-12-09T16:42:46.7045923Z   duration_ms: 0.250869
+2026-12-09T16:42:46.7046208Z   type: 'test'
+2026-12-09T16:42:46.7046504Z   ...
+2026-12-09T16:42:46.7047142Z # Subtest: owner-authorized release needs no second account or earlier title, and does not claim live match
+2026-12-09T16:42:46.7048010Z ok 23 - owner-authorized release needs no second account or earlier title, and does not claim live match
+2026-12-09T16:42:46.7048549Z   ---
+2026-12-09T16:42:46.7049092Z   duration_ms: 1.756909
+2026-12-09T16:42:46.7049456Z   type: 'test'
+2026-12-09T16:42:46.7049771Z   ...
+2026-12-09T16:42:47.0745739Z # Subtest: BC-0.9 canonical 52-card manifest is deterministic, unique and immutable, not a shuffled dealt hand
+2026-12-09T16:42:47.0747054Z ok 24 - BC-0.9 canonical 52-card manifest is deterministic, unique and immutable, not a shuffled dealt hand
+2026-12-09T16:42:47.0748041Z   ---
+2026-12-09T16:42:47.0749374Z   duration_ms: 1.909428
+2026-12-09T16:42:47.0749871Z   type: 'test'
+2026-12-09T16:42:47.0750234Z   ...
+2026-12-09T16:42:47.0750919Z # Subtest: BC-0.9 verified tabletop composes decks, discards, own hand and tiles, board pieces, dice and scorecards
+2026-12-09T16:42:47.0751797Z ok 25 - BC-0.9 verified tabletop composes decks, discards, own hand and tiles, board pieces, dice and scorecards
+2026-12-09T16:42:47.0752374Z   ---
+2026-12-09T16:42:47.0753116Z   duration_ms: 370.276853
+2026-12-09T16:42:47.0753489Z   type: 'test'
+2026-12-09T16:42:47.0753803Z   ...
+2026-12-09T16:42:47.0754514Z # Subtest: BC-0.9 server-verified seat permissions are required for all private cards and tiles
+2026-12-09T16:42:47.0770350Z ok 26 - BC-0.9 server-verified seat permissions are required for all private cards and tiles
+2026-12-09T16:42:47.0771174Z   ---
+2026-12-09T16:42:47.0772066Z   duration_ms: 0.421864
+2026-12-09T16:42:47.0772637Z   type: 'test'
+2026-12-09T16:42:47.0772985Z   ...
+2026-12-09T16:42:47.0773648Z # Subtest: BC-0.9 rejects invalid boards, duplicate locations, invalid card/dice values and untrusted schema
+2026-12-09T16:42:47.0774775Z ok 27 - BC-0.9 rejects invalid boards, duplicate locations, invalid card/dice values and untrusted schema
+2026-12-09T16:42:47.0775411Z   ---
+2026-12-09T16:42:47.0775737Z   duration_ms: 1.714921
+2026-12-09T16:42:47.0776125Z   type: 'test'
+2026-12-09T16:42:47.0776428Z   ...
+2026-12-09T16:42:47.0777130Z # Subtest: BC-0.9 all reusable public renderers escape malicious labels and never inject URLs or active action hooks
+2026-12-09T16:42:47.0778170Z ok 28 - BC-0.9 all reusable public renderers escape malicious labels and never inject URLs or active action hooks
+2026-12-09T16:42:47.0779032Z   ---
+2026-12-09T16:42:47.0779635Z   duration_ms: 0.703921
+2026-12-09T16:42:47.0779979Z   type: 'test'
+2026-12-09T16:42:47.0780489Z   ...
+2026-12-09T16:42:47.0781136Z # Subtest: BC-0.9 full generic multi-column scorecards support 1, 2, 3 and 6 complete scoring rows
+2026-12-09T16:42:47.0782032Z ok 29 - BC-0.9 full generic multi-column scorecards support 1, 2, 3 and 6 complete scoring rows
+2026-12-09T16:42:47.0782563Z   ---
+2026-12-09T16:42:47.0782838Z   duration_ms: 0.503329
+2026-12-09T16:42:47.0783162Z   type: 'test'
+2026-12-09T16:42:47.0783441Z   ...
+2026-12-09T16:42:47.0784092Z # Subtest: BC-0.9 chess/checkers and 9, 13, 19 Go boards render bounded, accessible squares
+2026-12-09T16:42:47.0784855Z ok 30 - BC-0.9 chess/checkers and 9, 13, 19 Go boards render bounded, accessible squares
+2026-12-09T16:42:47.0785352Z   ---
+2026-12-09T16:42:47.0785679Z   duration_ms: 1.335565
+2026-12-09T16:42:47.0785989Z   type: 'test'
+2026-12-09T16:42:47.0786331Z   ...
+2026-12-09T16:42:47.0798001Z # Subtest: BC-0.9 responsive and forced-color accessibility skin is packaged with Classics
+2026-12-09T16:42:47.0798718Z ok 31 - BC-0.9 responsive and forced-color accessibility skin is packaged with Classics
+2026-12-09T16:42:47.0799476Z   ---
+2026-12-09T16:42:47.0799824Z   duration_ms: 5.098188
+2026-12-09T16:42:47.0800163Z   type: 'test'
+2026-12-09T16:42:47.0800435Z   ...
+2026-12-09T16:42:47.0800995Z # Subtest: BC-0.9 rule-localization, feedback and server deadline are validated and never invent client time
+2026-12-09T16:42:47.0801819Z ok 32 - BC-0.9 rule-localization, feedback and server deadline are validated and never invent client time
+2026-12-09T16:42:47.0802337Z   ---
+2026-12-09T16:42:47.0802629Z   duration_ms: 2.010654
+2026-12-09T16:42:47.0802922Z   type: 'test'
+2026-12-09T16:42:47.0803177Z   ...
+2026-12-09T16:42:47.0803752Z # Subtest: BC-0.9 local symbol asset manifest and feedback helpers never fetch unqualified artwork or run controls
+2026-12-09T16:42:47.0810203Z ok 33 - BC-0.9 local symbol asset manifest and feedback helpers never fetch unqualified artwork or run controls
+2026-12-09T16:42:47.0810992Z   ---
+2026-12-09T16:42:47.0811351Z   duration_ms: 0.501835
+2026-12-09T16:42:47.0811683Z   type: 'test'
+2026-12-09T16:42:47.0812002Z   ...
+2026-12-09T16:42:47.0858035Z 1..33
+2026-12-09T16:42:47.0858291Z # tests 33
+2026-12-09T16:42:47.0877495Z # suites 0
+2026-12-09T16:42:47.0878229Z # pass 33
+2026-12-09T16:42:47.0879016Z # fail 0
+2026-12-09T16:42:47.0879486Z # cancelled 0
+2026-12-09T16:42:47.0879777Z # skipped 0
+2026-12-09T16:42:47.0880040Z # todo 0
+2026-12-09T16:42:47.0880339Z # duration_ms 638.325909
+2026-12-09T16:42:47.1140666Z BC-0.12 catalogue/release audit: {"count":25,"released":4,"locked":21} (mocked tests cannot authorize Play)
+2026-12-09T16:42:47.1246234Z Post job cleanup.
+2026-12-09T16:42:47.2257987Z (node:2661) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T16:42:47.2259094Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T16:42:47.2445050Z Post job cleanup.
+2026-12-09T16:42:47.3175431Z [command]/usr/bin/git version
+2026-12-09T16:42:47.3209601Z git version 2.56.1
+2026-12-09T16:42:47.3241478Z Temporarily overriding HOME='/home/runner/work/_temp/fdb02048-0889-4797-8ee9-056e47bf85c3' before making global git config changes
+2026-12-09T16:42:47.3242226Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T16:42:47.3249845Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-09T16:42:47.3444213Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T16:42:47.3473606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T16:42:47.3708426Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T16:42:47.3734339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T16:42:47.3956236Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T16:42:47.3976961Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T16:42:47.4277567Z Cleaning up orphan processes
+2026-12-09T16:42:47.4550816Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

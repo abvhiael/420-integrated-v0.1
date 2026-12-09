@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16309136054/zip",
+  "created_at": "2026-12-09T16:48:27Z",
+  "digest": "sha256:ec89a99b8b525db482e7039ec7603352346cd3dff893aa0dc60a765d909bd1aa",
+  "expired": false,
+  "expires_at": "2026-12-16T16:46:03Z",
+  "id": 16309136054,
+  "name": "resource-8a8-runtime",
+  "node_id": "MDg6QXJ0aWZhY3QxNjMwOTEzNjA1NA==",
+  "size_in_bytes": 7096,
+  "updated_at": "2026-12-09T16:48:27Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16309136054",
+  "workflow_run": {
+    "head_branch": "fix/bet-r4-roulette-release-evidence",
+    "head_repository_id": 1345598861,
+    "head_sha": "b01a9d7adba8dcc949dd4c5187c53691982f870e",
+    "id": 48353195175,
+    "repository_id": 1345598861
+  }
+}

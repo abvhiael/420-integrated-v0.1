@@ -1,0 +1,18 @@
+{
+  "base_sha": "db6f57be9eebdedea2bd305768232e09e723ecbc",
+  "pr": 1623,
+  "qualified_head": "b01a9d7adba8dcc949dd4c5187c53691982f870e",
+  "repository": "abvhiael/420-integrated-v0.1",
+  "required_workflow_ids": [
+    346293331,
+    373712775,
+    439933151,
+    447204685
+  ],
+  "run_ids": [
+    48353195175,
+    48353195211,
+    48353195229,
+    48353195355
+  ]
+}

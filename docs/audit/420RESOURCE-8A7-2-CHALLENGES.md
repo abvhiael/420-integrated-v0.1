@@ -1,0 +1,3 @@
+# 8A.7.2 canonical 420Random scheduling
+
+Permissionless scheduling for a funded reserved agreement window at its canonical epoch; fixed entropy deadline halfway through the existing proof grace period. One request per window per scheduler instance. Governance must designate exactly one canonical scheduler in the subsequent verifier binding; multiple independently deployed instances are not interchangeable. Immutable router, registry, profile revision, route revision and verifier runtime are pinned. Historical resolved challenges remain queryable. No payment eligibility enabled. Tests exercise the actual 420Random router with a test-only verifier; production entropy security depends on the approved VRF route. No live deployment claimed.

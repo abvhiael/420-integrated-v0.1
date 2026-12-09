@@ -1,0 +1,7 @@
+__pycache__
+test_*.py
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+*.env

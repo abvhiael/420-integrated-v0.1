@@ -1,0 +1,58 @@
+name: DM-2 Dominoes artwork qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/assets/games/dominoes/**'
+      - 'bong-goggles/web/scripts/dominoes-art*'
+      - 'bong-goggles/web/test/dominoes-art*'
+      - 'bong-goggles/web/scripts/build.mjs'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
+      - 'bong-goggles/web/package*.json'
+      - '.github/workflows/dm-dominoes-art-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - name: Validate exact source SHA and all tile faces
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p ../../qualification
+          node --test test/dominoes-art.test.js | tee ../../qualification/dominoes-art-tests.log
+          node --input-type=module -e 'import {auditInventory} from "./scripts/dominoes-art-publish.mjs"; console.log(JSON.stringify(await auditInventory(process.cwd()),null,2))' > ../../qualification/dominoes-art-manifest.json
+      - name: Production build and independent budget
+        run: |
+          set -euo pipefail
+          npm run build | tee ../../qualification/dominoes-build.log
+          node scripts/qualify-web.mjs | tee ../../qualification/dominoes-budget.log
+          grep -F 'DM-2 Dominoes exact artwork budget: 2124771 / 2124771' ../../qualification/dominoes-budget.log
+      - name: Browser visual artwork qualification
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+          node test/dominoes-art-browser.mjs | tee ../../qualification/dominoes-browser.log
+          for width in 1366 768 390; do
+            test -s ../../qualification/dominoes-art-$width.png
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominoes-art-qualification
+          path: qualification/
+          if-no-files-found: error

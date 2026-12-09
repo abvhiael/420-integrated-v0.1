@@ -1,0 +1,23 @@
+{
+  "address": "0x0000000000000000000000000000000000000429",
+  "constructorMaterialization": {
+    "bootstrapGovernor": "0x0000000000000000000000000000000000000437",
+    "civicAuthorityActivated": false,
+    "scheduler": "0x0000000000000000000000000000000000000437"
+  },
+  "contractName": "GovernanceTimelock",
+  "invariants": [
+    "bootstrapGovernor immutable is Governance420@0x0437",
+    "scheduler begins as Governance420@0x0437",
+    "civicAuthorityActivated begins false",
+    "runtimeCodeHash equals keccak256(materialized deployed bytecode)"
+  ],
+  "runtimeArtifact": "contracts/artifacts/GovernanceTimelock.json",
+  "runtimeCodeHash": "0x9f3b61e71f625ee8bc36d62ccfd261aa7d6998bd073e784c1141cb619f777ed4",
+  "schema": "420-governance-timelock-predeploy-state-v1",
+  "status": "GOV_AUDIT_6_PREDEPLOY_READY",
+  "storage": {
+    "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000437"
+  },
+  "storageSlotCount": 1
+}

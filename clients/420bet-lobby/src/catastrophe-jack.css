@@ -1,0 +1,153 @@
+
+/* Catastrophe Jack #9 – full-bleed comic-noir artwork and independent 3x3 reels. */
+.immersive:has(.cj-stage){position:relative;min-height:100dvh;--cj-wallpaper:url('/assets/420bet/slots/catastrophe-jack/backgrounds/background-main.png');background-color:#160d25;background-image:var(--cj-wallpaper);background-position:center;background-size:100% 100%;background-repeat:no-repeat;}
+.immersive:has(.cj-stage)>.gamebar{position:relative;z-index:5;background:rgba(11,9,19,.52);border-bottom:1px solid rgba(255,213,65,.48);backdrop-filter:blur(5px);}
+ .immersive:has(.cj-stage) .view-scroll{background:transparent;overflow:auto;}
+.cj-stage{--cj-wallpaper:url('/assets/420bet/slots/catastrophe-jack/backgrounds/background-main.png');position:relative;min-height:calc(100dvh - 60px);isolation:isolate;color:#fff4d4;font-family:system-ui,Arial,sans-serif;}
+.cj-stage::before{content:'';position:absolute;inset:-60px 0 0;background-image:linear-gradient(90deg,rgba(16,5,29,.25),rgba(13,4,24,.12),rgba(18,4,26,.18)),var(--cj-wallpaper);background-size:100% 100%;background-position:center;z-index:-2;}
+.cj-stage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,5,24,.06),rgba(9,4,16,.22) 82%,rgba(9,4,16,.55));z-index:-1;pointer-events:none;}
+.cj-surface{width:100%;min-height:calc(100dvh - 60px);margin:0;padding:0 clamp(12px,2.8vw,48px) 35px;display:flex;flex-direction:column;align-items:center;}
+.cj-title{height:clamp(106px,16vw,195px);display:flex;justify-content:center;align-items:center;max-width:100%;}
+.cj-logo{display:block;width:min(560px,80vw);height:100%;object-fit:contain;filter:drop-shadow(0 5px 9px #0b0319);}
+.cj-notice{font-size:clamp(10px,.95vw,13px);font-weight:800;letter-spacing:.09em;text-align:center;text-shadow:0 2px 5px #000;color:#ffe67b;margin:0 0 9px;}
+.cj-layout{display:grid;grid-template-columns:minmax(270px,600px) minmax(235px,305px);gap:clamp(14px,3vw,45px);width:min(100%,1090px);align-items:start;justify-content:center;padding-top:4px;margin:auto 0;}
+.cj-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1;gap:clamp(3px,.55vw,8px);padding:clamp(7px,1vw,15px);background:linear-gradient(145deg,#ffc742,#4f2876 35%,#220821 50%,#efab3c);border:6px ridge #dfaf54;border-radius:18px;box-shadow:0 0 0 5px #260826,0 0 30px #b537e988,inset 0 0 18px #000;}
+.cj-cell{min-width:0;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#411e5e,#140b20 78%);border:2px solid #d69a43;border-radius:7px;box-shadow:inset 0 0 9px #000c;}
+.cj-symbol{display:block;width:94%;height:94%;object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 2px 4px #000);}
+.cj-cell.cj-moving .cj-symbol{animation:cj-spin-blur 100ms linear infinite;opacity:.72;}
+@keyframes cj-spin-blur{0%{transform:translateY(-22%);filter:blur(2px)}100%{transform:translateY(22%);filter:blur(2px)}}
+.cj-side{background:linear-gradient(160deg,rgba(21,8,33,.94),rgba(36,11,35,.90));border:2px solid #dfa84a;border-radius:15px;padding:15px;box-shadow:0 7px 25px #000b,0 0 15px #af29c777;}
+.cj-side h2{font-size:clamp(16px,1.6vw,21px);line-height:1.1;letter-spacing:.04em;text-align:center;margin:0 0 10px;color:#ffe153;text-shadow:2px 2px #a02976;}
+.cj-rules{margin:0 0 12px;font-size:12px;line-height:1.4;color:#f6d9ef;}
+.cj-counters{display:grid;gap:5px;border-top:1px solid #80614b;border-bottom:1px solid #80614b;padding:8px 0;}
+.cj-stat{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;}
+.cj-stat strong{font-size:18px;color:#ffdc4f;font-variant-numeric:tabular-nums;}
+.cj-message{min-height:58px;font-size:12px;line-height:1.4;color:#ffe4b9;}
+.cj-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 16px;}
+.cj-controls button,.cj-test,.cj-reset,.cj-folder{border:2px solid #f7be42;border-radius:11px;font-weight:900;}
+.cj-bet{width:40px;height:46px;background:#401a48;color:white;font-size:24px;}
+.cj-spin{background:linear-gradient(#c3ff64,#32ba3e);color:#071e0c;min-height:53px;flex:1;font-size:21px;box-shadow:0 0 11px #40cf5599;}
+.cj-controls button:disabled,.cj-test:disabled{opacity:.55;cursor:not-allowed;}
+.cj-testing{display:grid;gap:7px;border-top:1px dashed #9b7c9d;padding-top:12px;}
+.cj-testing strong{text-align:center;font-size:12px;letter-spacing:.06em;color:#ffdd51;}
+.cj-test,.cj-reset{background:#51245d;color:#fff6d5;padding:8px;font-size:12px;}
+.cj-reset{background:#312231;}
+.cj-claims{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0;}
+.cj-folder{background:#c69b60;color:#26141b;padding:7px 2px;min-height:42px;font-size:11px;}
+.cj-folder:disabled{background:#9efa75;}
+.cj-disclaimer{font-size:11px;text-align:center;color:#fff6d5;text-shadow:0 2px 3px black;padding:16px;margin:0;}
+@media(max-width:800px){.cj-layout{grid-template-columns:minmax(0,1fr);max-width:540px;gap:18px}.cj-side{max-width:540px}.cj-title{height:130px}.cj-stage::before{background-size:cover;}.cj-reels{width:100%}.cj-surface{padding-bottom:35px}}
+@media(prefers-reduced-motion:reduce){.cj-cell.cj-moving .cj-symbol{animation:none;filter:none;}}
+
+/* The immersive container owns the wallpaper so it continues beneath the gamebar. */
+.cj-stage::before{display:none;}
+
+/* Slot #9: the paytable occupies its own column immediately right of the spin box. */
+.cj-layout{grid-template-columns:minmax(310px,600px) minmax(230px,300px) minmax(235px,300px);width:min(100%,1480px);gap:clamp(10px,1.8vw,28px);}
+.cj-reference{min-width:0;background:linear-gradient(160deg,rgba(21,8,33,.95),rgba(36,11,35,.92));border:2px solid #dfa84a;border-radius:15px;padding:14px;box-shadow:0 7px 25px #000b,0 0 15px #af29c777;}
+.cj-reference-title{margin:0 0 10px;color:#ffe153;text-align:center;font-size:clamp(16px,1.5vw,20px);letter-spacing:.04em;text-shadow:2px 2px #a02976;}
+.cj-reference h3{margin:9px 0;font-size:12px;color:#ffdc71;letter-spacing:.07em;text-align:center;}
+.cj-pay-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:7px;align-items:center;padding:3px 0;border-bottom:1px solid #ffffff26;min-height:45px;}
+.cj-pay-symbol{width:41px;height:41px;object-fit:contain;filter:drop-shadow(0 2px 3px #000);}
+.cj-pay-name{font-size:11px;line-height:1.2;color:#fff5e6;}
+.cj-pay-value{font-size:16px;white-space:nowrap;color:#ffe153;}
+.cj-pay-note{font-size:11px;line-height:1.45;color:#e9c8e8;margin:9px 0;}
+.cj-line-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.cj-line-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:#210f2eaa;border:1px solid #9c6d46;border-radius:7px;padding:5px 3px;}
+.cj-line-number{font-weight:900;color:#ffe15c;font-size:11px;}
+.cj-line-mini{width:100%;max-width:47px;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.cj-line-mini span{border-radius:2px;border:1px solid #7f6095;}
+.cj-line-on{background:#ffdb43;box-shadow:0 0 3px #ffcc2f;}
+.cj-line-off{background:#412750;}
+@media(max-width:1100px) and (min-width:801px){
+ .cj-layout{grid-template-columns:minmax(280px,1.2fr) minmax(220px,1fr);max-width:920px;}
+ .cj-reference{grid-column:2;grid-row:2;}
+ .cj-reels{grid-row:1 / span 2;}
+}
+@media(max-width:800px){
+ .cj-layout{grid-template-columns:minmax(0,1fr);max-width:540px;}
+ .cj-reference{grid-column:1;grid-row:auto;}
+ .cj-line-list{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+
+/* JACK'S COMIC-BOOK POSTERS: live HTML text and exact game artwork, not flattened graphics. */
+.cj-layout{grid-template-columns:minmax(295px,560px) minmax(215px,285px) minmax(215px,285px) minmax(255px,320px);width:min(100%,1570px);gap:clamp(9px,1.2vw,20px);align-items:start;}
+.cj-poster{position:relative;isolation:isolate;overflow:hidden;border:4px solid #16101d;border-radius:6px;background:linear-gradient(137deg,#fff2bd 0%,#f8d789 58%,#eec276 100%);color:#241126;box-shadow:5px 6px 0 #9c1e91,10px 11px 0 #16091d,0 0 24px #fd4af866;padding:12px;}
+.cj-poster::before{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(#722a61 1px,transparent 1.1px);background-size:7px 7px;mix-blend-mode:multiply;}
+.cj-poster::after{content:'';pointer-events:none;position:absolute;inset:4px;border:2px dashed #7d4160;opacity:.27;}
+.cj-poster-title{position:relative;margin:0 0 15px!important;padding:11px 6px!important;line-height:1.02!important;color:#fff343!important;font-family:Impact,'Arial Black',system-ui,sans-serif;font-size:clamp(20px,2vw,30px)!important;letter-spacing:.02em!important;font-style:italic;text-align:center;-webkit-text-stroke:.65px #1d0b18;text-shadow:2px 3px 0 #180b1c,4px 5px 0 #b62665!important;background:linear-gradient(112deg,#8014a5,#d02374 80%);border:3px solid #1a071f;transform:rotate(-1deg);clip-path:polygon(1% 0,99% 2%,100% 94%,2% 100%);}
+.cj-reference h3{font-family:Impact,'Arial Black',system-ui,sans-serif;letter-spacing:.05em;color:#2c1234;font-size:15px;text-shadow:none;background:#ffda46;border:2px solid #27142f;transform:rotate(.5deg);padding:6px 2px;margin:10px 0;}
+.cj-reference .cj-pay-row{grid-template-columns:44px minmax(0,1fr) auto;border:2px solid #25122a;background:#ffedc6;min-height:47px;margin:4px 0;padding:2px 6px 2px 2px;box-shadow:2px 2px 0 #c8488f;}
+.cj-reference .cj-pay-symbol{width:40px;height:40px;}
+.cj-reference .cj-pay-name{font-weight:900;color:#2a172b;font-size:11px;}
+.cj-reference .cj-pay-value{font-family:Impact,'Arial Black',sans-serif;font-size:22px;color:#c6233a;text-shadow:1px 1px #ffce55;}
+.cj-reference .cj-pay-note{color:#381834;background:#ffd960a8;border-left:4px solid #bd2d69;padding:5px 7px;font-weight:750;}
+.cj-reference .cj-line-list{gap:6px;}
+.cj-reference .cj-line-item{background:#fbebcc;border:2px solid #291326;border-radius:3px;box-shadow:2px 2px 0 #be4396;}
+.cj-reference .cj-line-number{color:#ba2154;font-family:Impact,'Arial Black',sans-serif;font-size:15px;}
+.cj-reference .cj-line-off{background:#cdaec9;}
+.cj-reference .cj-line-on{background:#ffe12a;border-color:#ba2a58;box-shadow:0 0 3px #f97b22;}
+.cj-bonus-guide{min-width:0;}
+.cj-poster-intro{text-align:center;font-size:11px;font-weight:1000;color:#512247;letter-spacing:.04em;line-height:1.3;margin:-5px 2px 12px;}
+.cj-bonus-list{display:grid;gap:12px;}
+.cj-bonus-card{position:relative;isolation:isolate;border:3px solid #1d0d25;background:linear-gradient(140deg,#f7e4b9,#e9bcd3);padding:11px 8px 9px;box-shadow:3px 4px 0 #b93687;transform:rotate(-.4deg);}
+.cj-bonus-card:nth-child(2){background:linear-gradient(145deg,#eff3a2,#c3e0ac);transform:rotate(.5deg);}
+.cj-bonus-card:nth-child(3){background:linear-gradient(135deg,#ffcf98,#ffaf9e);transform:rotate(-.3deg);}
+.cj-bonus-number{position:absolute;right:-5px;top:-9px;border:2px solid #170a22;background:#f5ef44;color:#1b0b1b;padding:3px 5px;font-size:10px;font-weight:1000;transform:rotate(6deg);}
+.cj-bonus-name{font-family:Impact,'Arial Black',sans-serif;font-style:italic;font-size:clamp(15px,1.25vw,20px);line-height:1.05;margin:0 24px 10px 0;color:#e52b57;-webkit-text-stroke:.3px #210a25;text-shadow:1.4px 2px #270c28;}
+.cj-bonus-body{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;}
+.cj-trigger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px;background:#301337;border:2px solid #16101d;aspect-ratio:1;box-shadow:2px 2px 0 #e22f77;}
+.cj-trigger-cell{display:flex;align-items:center;justify-content:center;min-width:0;background:#a57ba1;color:#f7ecdf;font-size:8px;font-weight:800;border:1px solid #532849;}
+.cj-trigger-active{background:#ffe64c;border-color:#f16f31;box-shadow:inset 0 0 5px #ff8933;}
+.cj-trigger-symbol{width:100%;height:100%;object-fit:contain;}
+.cj-bonus-details{min-width:0;}
+.cj-trigger-label{display:inline-block;background:#ffdb33;color:#281025;border:2px solid #2b0d24;font-family:Impact,'Arial Black',sans-serif;font-size:12px;transform:rotate(-2deg);padding:2px 5px;}
+.cj-bonus-trigger{font-size:11px;font-weight:900;line-height:1.25;color:#2f162b;margin:4px 0;}
+.cj-bonus-award{display:block;font-family:Impact,'Arial Black',sans-serif;font-size:15px;color:#d21850;text-shadow:1px 1px #fff2a8;margin:4px 0;}
+.cj-bonus-small{font-size:10px;line-height:1.3;color:#462547;font-weight:700;margin:4px 0 0;}
+.cj-bonus-art{position:absolute;right:0;bottom:0;width:52px;height:46px;overflow:hidden;opacity:.22;pointer-events:none;}
+.cj-bonus-art-img{width:100%;height:100%;object-fit:contain;}
+.cj-poster-footnote{margin:16px 0 0;padding:7px;background:#291127;color:#ffe54a;border:2px solid #fdc549;font-size:10px;letter-spacing:.04em;text-align:center;font-weight:900;transform:rotate(1deg);}
+@media(max-width:1350px) and (min-width:801px){
+ .cj-layout{grid-template-columns:minmax(290px,1.3fr) minmax(220px,1fr) minmax(235px,1fr);max-width:1150px;}
+ .cj-reels{grid-column:1;grid-row:1 / span 2;}
+ .cj-side{grid-column:2;grid-row:1;}
+ .cj-reference{grid-column:3;grid-row:1 / span 2;}
+ .cj-bonus-guide{grid-column:2;grid-row:2;}
+}
+@media(max-width:1000px) and (min-width:801px){
+ .cj-layout{grid-template-columns:minmax(280px,1.2fr) minmax(235px,1fr);max-width:860px;}
+ .cj-reels{grid-column:1;grid-row:1 / span 3;}
+ .cj-side{grid-column:2;grid-row:1;}
+ .cj-reference{grid-column:2;grid-row:2;}
+ .cj-bonus-guide{grid-column:2;grid-row:3;}
+}
+@media(max-width:800px){
+ .cj-layout{grid-template-columns:minmax(0,1fr);max-width:540px;}
+ .cj-reels,.cj-side,.cj-reference,.cj-bonus-guide{grid-column:1;grid-row:auto;}
+ .cj-bonus-body{grid-template-columns:82px minmax(0,1fr);}
+}
+
+/* Insurance Claim: nine artwork-backed picks occupy the playboard, NOT sidebar. */
+.cj-playfield{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);}
+.cj-playfield>.cj-reels,.cj-playfield>.cj-insurance-play{grid-area:1/1;min-width:0;}
+.cj-insurance-play[hidden],.cj-splash[hidden]{display:none!important;}
+.cj-insurance-play{position:relative;z-index:2;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:clamp(9px,1.1vw,16px);border:6px ridge #dda84b;border-radius:16px;background:linear-gradient(160deg,rgba(31,10,47,.88),rgba(33,11,40,.91));box-shadow:inset 0 0 23px #000b,0 0 20px #e9ac3e88;}
+.cj-insurance-head{font-family:Impact,'Arial Black',sans-serif;color:#ffe149;text-align:center;letter-spacing:.045em;font-size:clamp(15px,2vw,28px);text-shadow:3px 3px #a51d6d;}
+.cj-insurance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(3px,.7vw,9px);min-height:0;flex:1;}
+.cj-insurance-grid>.cj-folder{position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;min-width:0;min-height:0;padding:0;border:2px solid #e6af3e;border-radius:7px;background:rgba(20,8,35,.62);cursor:pointer;box-shadow:0 0 7px #0008;}
+.cj-folder-image{width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.cj-insurance-grid>.cj-folder:not(:disabled):hover,.cj-insurance-grid>.cj-folder:focus-visible{transform:scale(1.04);z-index:1;box-shadow:0 0 13px #f8e04d;}
+.cj-insurance-grid>.cj-folder:disabled{cursor:default;opacity:1;}
+.cj-folder-picked .cj-folder-image{filter:brightness(.5) saturate(.7);}
+.cj-folder-reveal{position:absolute;inset:35% 9% auto;z-index:1;text-align:center;background:#ffe054;color:#3d1536;border:3px solid #351030;border-radius:5px;font:900 clamp(14px,2vw,27px)/1 Impact,'Arial Black',sans-serif;transform:rotate(-4deg);box-shadow:0 2px 7px #000b;padding:5px 1px;}
+.cj-insurance-count{text-align:center;color:#fbdc5c;font-weight:900;font-size:clamp(10px,1vw,14px);letter-spacing:.03em;}
+/* Click-anywhere splash: full size original art with runtime winnings printed in the blank panel. */
+.cj-splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(10,3,19,.92);padding:clamp(6px,1vw,18px);}
+.cj-splash-button{display:block;position:relative;overflow:hidden;width:min(96vw,1280px);aspect-ratio:16/9;border:4px solid #f3c252;border-radius:12px;padding:0;background:#260c36;cursor:pointer;box-shadow:0 0 35px #da2bba88;}
+.cj-splash-art{display:block;width:100%;height:100%;object-fit:contain;}
+.cj-splash-total{position:absolute;top:71%;left:72%;transform:translate(-50%,-50%);width:37%;color:#fff251;font:900 clamp(18px,4vw,55px)/1 Impact,'Arial Black',sans-serif;text-shadow:3px 4px #511276,0 0 16px #fff7a6;text-align:center;pointer-events:none;white-space:nowrap;}
+.cj-splash[data-splash="insurance-claim-complete"] .cj-splash-total{left:72%;top:69%;font-size:clamp(18px,3.2vw,48px);}
+.cj-splash-total[hidden]{display:none!important;}
+.cj-splash-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#23102bdf;color:#fff5c2;border:2px solid #eec34e;padding:6px 15px;border-radius:30px;white-space:nowrap;font-size:clamp(10px,1vw,14px);font-weight:900;}
+@media(max-width:800px){.cj-playfield{grid-column:1;grid-row:auto;}.cj-insurance-play{aspect-ratio:1;}.cj-splash-button{width:min(98vw,820px)}}

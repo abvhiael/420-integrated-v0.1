@@ -1,0 +1,91 @@
+name: BongGoggles 512 MiB Memory Qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/**'
+      - 'cmd/bong-goggles-social/**'
+      - 'bong-goggles/**'
+      - '.github/workflows/bonggoggles-memory-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-scope:
+    uses: ./.github/workflows/qualification-dependency-scope.yml
+    with:
+      scope: memory
+  memory:
+    needs: dependency-scope
+    if: needs.dependency-scope.outputs.required == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build actual production dictionary and bot qualification executable
+        run: go test -tags account420_integration -c -o /tmp/salad-memory.test ./services/bong-goggles-account-social
+      - name: Run under enforced cgroup memory and CPU limits
+        run: |
+          docker run --name salad-memory --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 /salad-memory.test -test.run '^Test(WordSaladMemoryQualification|CheckersResourceMemoryQualification|CheckersComputerConcurrentGameplayMemory)$' -test.v -test.timeout=15m
+          docker inspect salad-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
+      - name: CK-7.4 concurrent authenticated persistent gameplay and process termination
+        run: |
+          set -o pipefail
+          docker run --name ck74-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=384MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestCK74MixedPersistentMemory$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; exit "$result"' | tee ck74-memory.log
+          docker inspect ck74-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ck74-memory-evidence
+          path: ck74-memory.log
+      - name: BG-9 sustained persistent gameplay under actual Render limits
+        run: |
+          set -o pipefail
+          docker run --name bg90-memory --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN='postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable' -v /tmp/salad-memory.test:/salad-memory.test:ro ubuntu:24.04 sh -c '/salad-memory.test -test.run "^TestBG90(ResourceAndPersistence|AbandonedRoomCapacity)$" -test.v -test.timeout=12m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee bg90-memory.log
+          docker inspect bg90-memory --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
+          grep -F -- '--- PASS: TestBG90ResourceAndPersistence (' bg90-memory.log
+          grep -F -- '--- PASS: TestBG90AbandonedRoomCapacity (' bg90-memory.log
+          # Full-speed stress is intentionally unpaced. Derive the sustainable
+          # action rate at 70% of the actual half-core allocation, including
+          # cold recovery, history, duplicate commands and cleanup overhead.
+          python3 - <<'PY' | tee bg90-cpu-headroom.log
+          import re
+          from pathlib import Path
+          log = Path("bg90-memory.log").read_text()
+          cpu = int(re.findall(r"^usage_usec (\d+)$", log, re.M)[-1]) / 1e6
+          actions = int(re.search(r"BG90 concurrentMatches=4 actions=(\d+)", log)[1])
+          assert actions == 192 and cpu > 0
+          capacity = 0.5
+          target = 0.70
+          # Four concurrent matches, one authoritative action per match
+          # per second, consistent with the production bot sweep cadence.
+          required = 4.0
+          sustainable = capacity * target * actions / cpu
+          projected = required * cpu / actions / capacity
+          print(f"CPU seconds={cpu:.6f}; actions={actions}; sustainable actions/s at 70%={sustainable:.3f}")
+          print(f"Declared demand={required:.1f} actions/s; projected utilization={projected:.2%}")
+          assert sustainable >= required, "insufficient CPU headroom at declared demand"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bg90-resource-evidence
+          path: |
+            bg90-memory.log
+            bg90-cpu-headroom.log

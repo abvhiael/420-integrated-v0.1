@@ -1,0 +1,176 @@
+name: 420Randomness audit qualification
+
+on:
+  push:
+    branches:
+      - 'audit/420randomness-*'
+    paths:
+      - 'contracts/src/randomness/**'
+      - 'contracts/src/interfaces/IRandomness*.sol'
+      - 'contracts/test/Randomness*.t.sol'
+      - 'contracts/config/genesis-dapp-contract-map.json'
+      - 'contracts/config/genesis-address-namespace.json'
+      - 'contracts/config/predeploy/predeploy-plan.json'
+      - 'contracts/config/predeploy/RandomnessRegistry-predeploy-state.json'
+      - 'contracts/artifacts/RandomnessRegistry.json'
+      - 'contracts/config/deployment-manifest.json'
+      - 'contracts/config/randomness/random-audit-4-deployment-bundle.json'
+      - 'scripts/generate-random-audit-3-genesis.py'
+      - 'scripts/verify-random-audit-4-deployment.py'
+      - 'scripts/qualify-randomness-genesis-rehearsal.py'
+      - 'scripts/test-randomness-genesis-publication.py'
+      - 'contracts/script/randomness/GenesisDeploymentRehearsal.t.sol'
+      - 'scripts/test-random-audit-3-genesis.py'
+      - 'scripts/qualify-randomness-artifacts.py'
+      - 'scripts/verify-420randomness-audit.py'
+      - 'docs/audit/420RANDOMNESS-*'
+      - 'docs/apps/randomness/**'
+      - '420-indexer/descriptors/randomness-v1.json'
+      - '420-indexer/src/randomness-descriptors.ts'
+      - '420-indexer/src/lifecycle-reducer.ts'
+      - '420-indexer/test/randomness420-release-descriptor.test.ts'
+      - 'scripts/qualify-randomness-testnet.py'
+      - 'scripts/verify-random-audit-5-testnet-readiness.py'
+      - '.github/workflows/randomness-live-testnet.yml'
+      - '.github/workflows/randomness-audit-5.yml'
+      - 'docs/audit/RANDOM-AUDIT-5-*'
+      - '.github/workflows/420randomness-audit.yml'
+      - 'scripts/randomness/qualification-slither.txt'
+  pull_request:
+    paths:
+      - 'contracts/src/randomness/**'
+      - 'contracts/src/interfaces/IRandomness*.sol'
+      - 'contracts/test/Randomness*.t.sol'
+      - 'contracts/config/genesis-dapp-contract-map.json'
+      - 'contracts/config/genesis-address-namespace.json'
+      - 'contracts/config/predeploy/predeploy-plan.json'
+      - 'contracts/config/randomness/random-audit-4-deployment-bundle.json'
+      - 'scripts/verify-random-audit-4-deployment.py'
+      - 'scripts/qualify-randomness-genesis-rehearsal.py'
+      - 'scripts/test-randomness-genesis-publication.py'
+      - 'contracts/script/randomness/GenesisDeploymentRehearsal.t.sol'
+      - 'scripts/qualify-randomness-artifacts.py'
+      - 'scripts/verify-420randomness-audit.py'
+      - 'docs/audit/420RANDOMNESS-*'
+      - 'docs/apps/randomness/**'
+      - '420-indexer/descriptors/randomness-v1.json'
+      - '420-indexer/src/randomness-descriptors.ts'
+      - '420-indexer/src/lifecycle-reducer.ts'
+      - '420-indexer/test/randomness420-release-descriptor.test.ts'
+      - 'scripts/qualify-randomness-testnet.py'
+      - 'scripts/verify-random-audit-5-testnet-readiness.py'
+      - '.github/workflows/randomness-live-testnet.yml'
+      - '.github/workflows/randomness-audit-5.yml'
+      - 'docs/audit/RANDOM-AUDIT-5-*'
+      - '.github/workflows/420randomness-audit.yml'
+      - 'scripts/randomness/qualification-slither.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: randomness-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FOUNDRY_PROFILE: pr
+      AUDIT_OUTPUT: /tmp/420randomness-audit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Verify exact qualification head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.10.1
+      - name: Record qualification identity
+        run: |
+          mkdir -p "$AUDIT_OUTPUT"
+          git rev-parse HEAD > "$AUDIT_OUTPUT/qualified-sha.txt"
+          forge --version > "$AUDIT_OUTPUT/foundry-version.txt"
+          grep -Eq '^forge Version: 1\.10\.1(-stable)?$' "$AUDIT_OUTPUT/foundry-version.txt"
+          python3 --version > "$AUDIT_OUTPUT/python-version.txt"
+      - name: Verify canonical Randomness inventory and Genesis wiring
+        run: python3 scripts/verify-420randomness-audit.py
+      - name: Verify RANDOM-AUDIT-4 deployment bundle
+        run: python3 scripts/verify-random-audit-4-deployment.py
+      - name: Check Randomness Solidity formatting
+        working-directory: contracts
+        run: forge fmt --check src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol test/Randomness420.t.sol test/RandomnessAudit420.t.sol test/RandomnessDeploymentBinding420.t.sol test/RandomnessDraw420.t.sol
+      - name: Build canonical Randomness graph
+        working-directory: contracts
+        run: |
+          forge build src/randomness src/interfaces/IRandomnessRouter420.sol src/interfaces/IRandomnessVerifier420.sol
+          cp -a out "$AUDIT_OUTPUT/evm"
+      - name: Check Randomness EVM deployment size limits
+        run: python3 scripts/qualify-randomness-artifacts.py "$AUDIT_OUTPUT/evm" > "$AUDIT_OUTPUT/deployment-sizes.json"
+      - name: Targeted static security analysis
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/slither-venv"
+          "$RUNNER_TEMP/slither-venv/bin/pip" install --only-binary=:all: -r scripts/randomness/qualification-slither.txt
+          "$RUNNER_TEMP/slither-venv/bin/pip" check
+          "$RUNNER_TEMP/slither-venv/bin/pip" freeze > "$AUDIT_OUTPUT/slither-environment.txt"
+          solc="$HOME/.svm/0.8.24/solc-0.8.24"
+          if [[ ! -x "$solc" ]]; then
+            solc="${XDG_DATA_HOME:-$HOME/.local/share}/svm/0.8.24/solc-0.8.24"
+          fi
+          test -x "$solc"
+          "$solc" --version > "$AUDIT_OUTPUT/solc-version.txt"
+          for contract in RandomnessRouter420 RandomnessRouteRegistry420 RandomnessProfileRegistry420 RandomnessRegistry Bn254RandomnessVerifier420 Bn254Threshold420 Bn254MultiProvider420; do
+            "$RUNNER_TEMP/slither-venv/bin/slither" "contracts/src/randomness/$contract.sol" \
+              --compile-force-framework solc --solc "$solc" --solc-args '--via-ir --optimize --optimize-runs 200 --evm-version cancun' \
+              --detect arbitrary-send-eth,controlled-delegatecall,reentrancy-eth,tx-origin,suicidal \
+              2>&1 | tee "$AUDIT_OUTPUT/slither-$contract.log"
+          done
+      - name: Verify deterministic RandomnessRegistry Genesis materialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/generate-random-audit-3-genesis.py --check --print
+          python3 scripts/test-random-audit-3-genesis.py
+          git status --porcelain -- contracts/artifacts/RandomnessRegistry.json contracts/config/predeploy/RandomnessRegistry-predeploy-state.json contracts/config/predeploy/predeploy-plan.json contracts/config/deployment-manifest.json | tee /tmp/randomness-genesis-status.txt
+          if [ -s /tmp/randomness-genesis-status.txt ]; then
+            echo 'Committed RandomnessRegistry Genesis materialization is stale.' >&2
+            exit 1
+          fi
+      - name: Rehearse canonical Randomness Genesis deployment
+        run: |
+          python3 scripts/qualify-randomness-genesis-rehearsal.py
+          python3 scripts/test-randomness-genesis-publication.py
+      - name: Run Randomness qualification suite
+        run: python3 scripts/qualify-pay-regression.py --profile pr --match 'test/Randomness*.t.sol' --output "$AUDIT_OUTPUT/foundry-tests"
+      - name: Forbidden primitive scan
+        run: |
+          set -euo pipefail
+          if grep -R -nE '\btx\.origin\b|\bselfdestruct\s*\(|\.delegatecall\s*\(' contracts/src/randomness; then
+            echo 'Forbidden primitive found in 420Randomness sources' >&2
+            exit 1
+          fi
+
+      - name: Generate and verify qualification artifact manifest
+        if: always()
+        shell: bash
+        run: |
+          cd "$AUDIT_OUTPUT"
+          find . -type f ! -path './SHA256SUMS' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: randomness-canonical-security-qualification
+          path: /tmp/420randomness-audit
+          if-no-files-found: error

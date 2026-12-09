@@ -1,0 +1,21 @@
+label,address,liquid_420,bonded_420,locked_420,category,notes
+Attention Treasury,,,,,protocol,TBD bootstrap reserve
+Development Treasury,,,,,protocol,TBD bootstrap reserve
+Founder — Founding Administrator,,250000,0,250000,founder_core_contributor,"50% of 1m Founders allocation; verified public address required; 250k liquid and 250k vested over 13 fortnightly releases"
+Founder — Andrew,,125000,0,125000,founder_core_contributor,"25% of 1m Founders allocation; verified public address required; 125k liquid and 125k vested over 13 fortnightly releases"
+Founder — Janet,,125000,0,125000,founder_core_contributor,"25% of 1m Founders allocation; verified public address required; 125k liquid and 125k vested over 13 fortnightly releases"
+Validator 01,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 02,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 03,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 04,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 05,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 06,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 07,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 08,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 09,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 10,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 11,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 12,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 13,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 14,,0,42000,0,validator,provisional bootstrap/bond treatment
+Validator 15,,0,42000,0,validator,provisional bootstrap/bond treatment

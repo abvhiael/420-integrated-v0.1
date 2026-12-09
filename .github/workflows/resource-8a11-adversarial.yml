@@ -1,0 +1,152 @@
+name: Resource 8A11 comprehensive adversarial qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/resource-8a11-adversarial.yml'
+      - 'scripts/resource-8a11-security.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resource-8a11-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  hardening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [identity, collateral, authorization, governance, payments, storage]
+    env:
+      FOUNDRY_PROFILE: hardening
+      TARGET: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TARGET }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Stage exact source and verify hardening configuration
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          case "$SUITE" in
+            identity) owners=(ResourceIdentifierDomains420 ResourceDeploymentBinding420 ResourceGenesis420);;
+            collateral) owners=(ResourceCollateralPolicy420 ResourceCollateralInvariant420 ResourceProviderCollateral420);;
+            authorization) owners=(CapabilityRegistry420 ResourceAuthorizationHardening420 ResourceSmartAccountOwnership420 ResourceSessionPermissions420 ResourceAccountLifecycle420);;
+            governance) owners=(ResourceGovernanceAdministration420 ResourceGovernanceNegative420 ResourceEmergencyBehaviour420);;
+            payments) owners=(ResourcePaymentSettlement420 ResourceSessionMetering420 StorageSettlementRegistry420);;
+            storage) owners=(StorageCapacityRegistry420 StorageProofProtocol420 StorageAgreementRegistry420 StorageObjectManifestRegistry420 StorageObjectManifestRepair420 StorageSourceRegistry420);;
+            *) exit 1;;
+          esac
+          args=()
+          for owner in "${owners[@]}"; do args+=(--owner "test/$owner.t.sol"); done
+          python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/resource8a11" "${args[@]}"
+          forge config --root "$RUNNER_TEMP/resource8a11" --json > "$RUNNER_TEMP/profile.json"
+          python -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c["fuzz"]["runs"]>=100000 and c["invariant"]["runs"]>=4096 and c["invariant"]["depth"]>=384 and c["invariant"]["fail_on_revert"]' "$RUNNER_TEMP/profile.json"
+      - name: Execute all selected hardening tests
+        run: |
+          set -euo pipefail
+          forge test --root "$RUNNER_TEMP/resource8a11" --list --json > "$RUNNER_TEMP/discovery.json"
+          forge test --root "$RUNNER_TEMP/resource8a11" --json > "$RUNNER_TEMP/results.json"
+          python scripts/resource-8a11-security.py results "$RUNNER_TEMP/discovery.json" "$RUNNER_TEMP/results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a11-hardening-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/profile.json
+            ${{ runner.temp }}/discovery.json
+            ${{ runner.temp }}/results.json
+          if-no-files-found: error
+  static-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - run: python -m pip install --disable-pip-version-check slither-analyzer
+      - name: Analyze full Resource family and transitive production dependencies
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          python ../scripts/resource-8a11-security.py target "$RUNNER_TEMP/resource-closure.json"
+          trap 'rm -f Resource8A11SlitherTarget.sol' EXIT
+          slither Resource8A11SlitherTarget.sol --json "$RUNNER_TEMP/slither.json" > "$RUNNER_TEMP/slither.log" 2>&1 || true
+          python ../scripts/resource-8a11-security.py slither "$RUNNER_TEMP/slither.json" "$RUNNER_TEMP/resource-closure.json" "$RUNNER_TEMP/findings.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a11-static-analysis
+          path: |
+            ${{ runner.temp }}/resource-closure.json
+            ${{ runner.temp }}/slither.json
+            ${{ runner.temp }}/slither.log
+            ${{ runner.temp }}/findings.json
+          if-no-files-found: error
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Runtime and SDK adversarial regression
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -json ./execution/storage/... ./sdk/storage420/... | tee "$RUNNER_TEMP/runtime.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a11-runtime
+          path: ${{ runner.temp }}/runtime.jsonl
+          if-no-files-found: error
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: indexer
+          POSTGRES_PASSWORD: indexer
+          POSTGRES_DB: indexer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U indexer -d indexer"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      INDEXER_PG_URL: postgres://indexer:indexer@localhost:5432/indexer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mandatory Resource receipt and recovery tests
+        working-directory: 420-indexer
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock
+          npm run build
+          node --test --test-concurrency=1 dist/test/resource-indexer.test.js dist/test/resource-recovery-postgres.test.js | tee "$RUNNER_TEMP/recovery.tap"
+          grep -Eq '^# skipped 0$' "$RUNNER_TEMP/recovery.tap"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-8a11-recovery
+          path: ${{ runner.temp }}/recovery.tap
+          if-no-files-found: error

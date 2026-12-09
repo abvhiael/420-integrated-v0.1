@@ -1,0 +1,40 @@
+{
+  "schema": "420-extended-system-addresses-v1",
+  "note": "Historical Step 6 application-layer mirror retained for provenance only. Active fixed assignments are owned by contracts/config/system-addresses.json and the canonical namespace record.",
+  "assignments": [
+    {
+      "address": "0x0000000000000000000000000000000000000434",
+      "name": "ProtocolRegistry"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000435",
+      "name": "Names420"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000436",
+      "name": "Identity420"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000437",
+      "name": "Governance420"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000438",
+      "name": "VerifiedGateway420"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000439",
+      "name": "ApprovedQuoteAssetRegistry"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000043a",
+      "name": "Stake420"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000043b",
+      "name": "CannaseurCampaignRegistry"
+    }
+  ],
+  "status": "SUPERSEDED_BY_SYSTEM_ADDRESSES_V4",
+  "authority": "contracts/config/genesis-address-namespace.json"
+}

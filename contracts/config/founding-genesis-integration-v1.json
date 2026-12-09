@@ -1,0 +1,119 @@
+{
+  "schema": "420-founding-genesis-integration-v1",
+  "status": "UNDEPLOYED_FAIL_CLOSED",
+  "genesis": {
+    "modeledTotalSupply": "42000000",
+    "network": null,
+    "chainId": null,
+    "approvedGenesisHash": null,
+    "exactRuntimeManifestHash": null,
+    "networkGenesisBlockHash": null
+  },
+  "budget": {
+    "operationsTokens": "4200000",
+    "contingencyTokens": "840000",
+    "supplyReconciled": false,
+    "operationsVaultId": null,
+    "contingencyVaultId": null,
+    "communityVaultId": null,
+    "allThreeFunded": false,
+    "fundingSourceAllocationId": "protocol-reserve",
+    "fundingSourcePredeploy": "0x0000000000000000000000000000000000000424",
+    "unearmarkedProtocolReserveTokens": "3560000",
+    "ledgerEarmarksReconciled": true
+  },
+  "founderWallets": {
+    "manifest": "contracts/config/founder-wallet-reservations.json",
+    "allThreeEip191ProofsVerified": false,
+    "claimRegistryAddress": null,
+    "allThreeOnChainClaimsVerified": false,
+    "allThreeOwnershipProofsVerified": false,
+    "claimRuntimeCodeHash": null
+  },
+  "founderFunding": {
+    "treasuryAuthorityAddress": null,
+    "communityCommitteeAddress": null,
+    "retirementVerifierAddress": null,
+    "communitySweepAddress": null,
+    "sponsorAuthorityAddress": null,
+    "fullySponsoredRewardBasisPoints": 1000,
+    "sponsorBondPrincipalReserve": "0x0000000000000000000000000000000000000425",
+    "sponsorRewardsDestination": "0x0000000000000000000000000000000000000426"
+  },
+  "developmentCompensation": {
+    "splitterAddress": null,
+    "developmentCompensationVaultAddress": null,
+    "immutableDevelopmentCompensationBeneficiaryIsSplitter": false,
+    "adminBps": 5000,
+    "andrewBps": 2500,
+    "janetBps": 2500,
+    "vaultBoundOnChain": false,
+    "actualAuthorizedRevenuePaymentVerifiedOnChain": false,
+    "splitterOnlyCreditsVaultRevenue": true,
+    "tokenCreditRequiresAtomicVaultNotification": true,
+    "genesisFundsNeverCompensationRevenue": true,
+    "deploymentPlan": "scripts/prepare-founder-financial-deployment.py",
+    "governedDeploymentStatus": "UNDEPLOYED_THREE_VERIFIED_WALLETS_V4_REQUIRED",
+    "localVaultSplitAndERC20Qualified": true,
+    "realSourceVaultCodehashAndDeploymentVerified": false,
+    "finalizedPayoutReceiptsVerified": false
+  },
+  "retirement": {
+    "validatorEligibleOwnerMinimum": 60,
+    "committeeMemberMinimum": 15,
+    "continuousDays": 30,
+    "witnessProofsVerified": false,
+    "civicDualHouseExecutionRequired": true,
+    "communityVaultRouteGrantRegistered": false,
+    "unspentCustodyActuallyTransferred": false,
+    "retirementOperationalEvidence": null
+  },
+  "rewards": {
+    "communityBackingMethod": "GETH_CONSENSUS_STATE_CREDIT_EXACT_REALIZED_BEFORE_ZERO_VALUE_SYSTEM_CALL",
+    "consensusGatewaySupportsPayableRewardFunding": false,
+    "actualCommunitySettlementVerified": false,
+    "predeployRuntimeRequalified": false,
+    "consensusIndexerReconciliationRequalified": false,
+    "nativeIssuerPatchVerified": false,
+    "patchedGethUpstreamTag": "v1.17.5",
+    "rewardControllerCandidateProtocolVersion": 3,
+    "communityRewardReserve": "0x0000000000000000000000000000000000000426",
+    "nativeRewardPayoutsVerifiedOnTestnet": false,
+    "genesisV4DeploymentRequired": true
+  },
+  "governance": {
+    "postGenesisInitialElectorateEnrollmentOperational": false,
+    "genesisGraphCommitmentFrozen": false
+  },
+  "signoff": {
+    "signedGenesisPlanHash": null,
+    "exactHeadQualificationHash": null,
+    "independentSecurityReview": false
+  },
+  "founderVesting": {
+    "founderCount": 3,
+    "genesisFounderTotal420": "1000000",
+    "vestingPredeploy": "0x0000000000000000000000000000000000000427",
+    "lockedPredeploy420": "500000",
+    "liquidDirectToFounders420": "500000",
+    "founderSharesBps": [
+      5000,
+      2500,
+      2500
+    ],
+    "releaseCount": 13,
+    "releaseIntervalDays": 14,
+    "vestingCompletesAfterDays": 182,
+    "predeployActuallyFunded": false,
+    "liquidAllocationsActuallyFunded": false,
+    "newFrozenGenesisCommitmentApproved": false,
+    "candidateContractVersion": 2,
+    "genesisRuntimeDepositsForbidden": true,
+    "sourceRejectsBackdatedStartTime": true,
+    "localThirteenReleaseQualified": true,
+    "genesisStartActuallyVerifiedOnChain": false,
+    "totalLockedActuallyPaid420": null,
+    "blockZeroVestingBalanceVerified": false,
+    "blockZeroLiquidBalancesVerified": false
+  }
+}

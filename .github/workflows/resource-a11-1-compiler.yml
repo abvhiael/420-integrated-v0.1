@@ -1,0 +1,48 @@
+name: Resource A11.1 Compiler artifact qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/resource-a11-1-compiler.py'
+      - 'scripts/resource-8a3-artifacts.py'
+      - 'scripts/resource-8a2-artifacts.py'
+      - 'scripts/qualify-resource-solidity.py'
+      - 'contracts/src/resource/**'
+      - 'contracts/src/accounts/**'
+      - 'contracts/src/system/CapabilityRegistry420.sol'
+      - 'contracts/src/vault/**'
+      - 'contracts/src/governance/GovernanceTimelock.sol'
+      - 'contracts/src/apps/ProtocolRegistry.sol'
+      - 'contracts/src/interfaces/**'
+      - 'contracts/foundry.toml'
+      - 'contracts/config/resource/resource-audit-8-deployment-package.json'
+      - 'docs/audit/420RESOURCE-8A2-artifacts/**'
+      - '.github/workflows/resource-a11-1-compiler.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Qualify exact compiler artifacts
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python scripts/resource-a11-1-compiler.py --out "$RUNNER_TEMP/resource-a11-1"
+          git diff --exit-code -- docs/audit/420RESOURCE-8A2-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-a11-1-compiler-evidence
+          path: ${{ runner.temp }}/resource-a11-1
+          if-no-files-found: error
+          retention-days: 90

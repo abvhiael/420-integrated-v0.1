@@ -1,0 +1,42 @@
+{
+  "schema": "random-audit-5-3-providers-v1",
+  "releaseAuthorized": false,
+  "methods": [
+    {
+      "method": "NATIVE_THRESHOLD_VRF",
+      "implementation": "contracts/src/randomness/Bn254Threshold420.sol",
+      "status": "CANDIDATE_SHARE_VERIFIER_DKG_PENDING"
+    },
+    {
+      "method": "COMMIT_REVEAL",
+      "implementation": "contracts/src/bet/fantasy/FantasyDraftEntropy420.sol",
+      "status": "APPLICATION_SPECIFIC_NOT_GENERAL_VRF"
+    },
+    {
+      "method": "EXTERNAL_VRF",
+      "implementation": "contracts/src/randomness/Bn254RandomnessVerifier420.sol",
+      "status": "CANDIDATE_DLEQ_PENDING_REVIEW"
+    },
+    {
+      "method": "MULTI_PROVIDER",
+      "implementation": "contracts/src/randomness/Bn254MultiProvider420.sol",
+      "status": "CANDIDATE_ALL_PROVIDER_PENDING_QUALIFICATION"
+    }
+  ],
+  "primary": {
+    "operator": null,
+    "verifier": null,
+    "runtimeCodeHash": null,
+    "publicKey": null,
+    "approval": null
+  },
+  "fallback": {
+    "operator": null,
+    "verifier": null,
+    "runtimeCodeHash": null,
+    "publicKey": null,
+    "approval": null
+  },
+  "wageringFallback": "VOID",
+  "fixtureKeysForbidden": true
+}

@@ -1,0 +1,288 @@
+/* Pest Control: isolated responsive game art and controls. */
+.pc-game{--pc-green:#9aff28;--pc-gold:#f7cc57;--pc-purple:#a14dde;position:relative;isolation:isolate;max-width:1600px;margin:auto;min-height:680px;padding:20px;color:#f5edcd;font-family:system-ui,sans-serif;border:4px solid #9b51bf;border-radius:20px;background:linear-gradient(#090e13b8,#060e0dd9),url('/assets/420bet/pest-control/grow-room.svg') center/cover no-repeat,radial-gradient(ellipse at 40% 0,#8928ab 0,#1d5933 44%,#08140e 90%);box-shadow:inset 0 0 70px #101112,0 0 20px #6400a055;overflow:hidden}
+.pc-game *{box-sizing:border-box}.pc-game button{font:inherit;cursor:pointer}.pc-game button:disabled{opacity:.45;cursor:not-allowed}.pc-game button:focus-visible{outline:3px solid #fff78d;outline-offset:3px}
+.pc-game:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:repeating-linear-gradient(90deg,transparent 0 125px,#a852b8 126px 129px,transparent 131px 260px),linear-gradient(145deg,transparent 45%,#32892d 70%,transparent 95%);pointer-events:none}
+.pc-title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 12px 15px}.pc-heading small{color:#e9e9a7;font-weight:800;letter-spacing:.17em}.pc-heading h1{margin:0;font:italic 1000 clamp(31px,4vw,66px)/1 Georgia,serif;letter-spacing:-.05em;color:var(--pc-green);-webkit-text-stroke:1px #1a3f19;text-shadow:3px 5px #49036d,0 0 20px #63f51f}.pc-heading p{margin:5px 0 0;color:#f7df8e;font-weight:800;letter-spacing:.14em;font-size:12px}
+.pc-layout{display:grid;grid-template-columns:minmax(215px,25fr) minmax(350px,48fr) minmax(205px,27fr);gap:14px;align-items:stretch}
+.pc-side,.pc-center{border:2px solid #a877d0;border-radius:17px;padding:14px;background:linear-gradient(160deg,#071b17f5,#151128ef);box-shadow:0 0 17px #a346ee44,inset 0 0 30px #1a2f2380}
+.pc-left{display:flex;flex-direction:column;gap:13px}
+.pc-mascot{position:relative;min-height:225px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,#3e9543aa,transparent 60%),linear-gradient(125deg,#371045,#133121);border-radius:14px;border:2px solid #6ec856}
+.pc-mascot-art{height:205px;max-width:75%;object-fit:contain;filter:drop-shadow(3px 7px 4px #050409)}
+.pc-mood-nervous .pc-mascot-art{transform:rotate(-3deg)}.pc-mood-infested .pc-mascot-art{filter:drop-shadow(0 0 16px red) saturate(.7)}.pc-mood-harvest .pc-mascot-art{filter:drop-shadow(0 0 13px #ffdd4a)}
+.pc-speech{position:absolute;right:5px;top:9px;max-width:48%;padding:8px;background:#fff5cf;border:2px solid #332619;border-radius:17px;color:#16191c;font:800 12px/1.2 system-ui;text-align:center;transform:rotate(2deg)}
+.pc-settings{display:grid;gap:9px}.pc-setting{border:1px solid #78af41;border-radius:11px;padding:9px;background:#0c301ce0}.pc-setting label{display:block;font:800 12px system-ui;color:#f0d883;letter-spacing:.04em;margin-bottom:6px}.pc-stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}.pc-stepper strong{font:800 25px system-ui}.pc-adjust{background:linear-gradient(#9dff3a,#226c29);color:#071509;border:2px solid #fce670;border-radius:6px;font-size:23px!important;font-weight:900!important;width:39px;height:38px}
+.pc-setting-note{text-align:center;color:#b8ff9c;font-size:12px;font-weight:700}.pc-actions{display:grid;gap:8px;margin-top:auto}
+.pc-primary,.pc-secondary{border-radius:11px;padding:12px 8px;font-weight:950!important;text-align:center;min-height:45px}.pc-primary{border:3px ridge #fff07a;background:linear-gradient(145deg,#acff36,#36b932 55%,#13752c);color:#071a09;box-shadow:0 0 16px #56ff3288;text-shadow:0 1px #c9fc92}.pc-harvest{background:linear-gradient(#ffe27a,#b98a23);box-shadow:0 0 18px #f2d44388}.pc-secondary{border:1px solid #aa8cc8;color:#f1ebff;background:linear-gradient(#49395a,#15152c);font-size:12px!important}.pc-primary:hover:not(:disabled),.pc-secondary:hover:not(:disabled),.pc-tile:hover:not(:disabled){filter:brightness(1.2)}
+.pc-center{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;background:radial-gradient(ellipse at center,#2c4832,#151123 80%)}.pc-board-title{font:900 17px system-ui;letter-spacing:.13em;color:#d3ff9a;text-align:center}.pc-board{width:100%;max-width:570px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:11px;border:4px ridge #7ce93a;border-radius:14px;background:#120f21;box-shadow:0 0 23px #2bf13d66,inset 0 0 18px #14051e}
+.pc-tile{min-width:0;aspect-ratio:1;display:grid;place-items:center;padding:2px;border-radius:9px;border:3px ridge #776e90;background:linear-gradient(145deg,#67607b,#292238 65%,#16161e);box-shadow:inset 0 0 7px #c4b4d077,2px 4px 1px #08090b;transition:transform .14s,filter .14s}.pc-tile:enabled:hover{transform:translateY(-3px);border-color:#c6fe66}.pc-tile-safe{border-color:#7aff47;background:radial-gradient(circle,#194d20,#0b2419);box-shadow:0 0 14px #2dfc35aa}.pc-tile-bust{border-color:#f74b43;background:radial-gradient(circle,#8d1727,#230e19);box-shadow:0 0 14px #f72b2baa}.pc-tile-disclosed{opacity:.53}.pc-icon{max-height:94%;max-width:94%;width:100%;object-fit:contain}.pc-leaf{font:900 clamp(22px,3vw,52px)/1 Georgia,serif;color:#8c7ca6;text-shadow:0 0 7px #614687}.pc-board-legend{font:700 12px system-ui;color:#cde6bd;text-align:center}.pc-result{font:italic 1000 clamp(23px,3vw,44px) Georgia,serif;letter-spacing:.04em;text-align:center;text-shadow:3px 3px #1a080b}.pc-result-infested{color:#ff5654}.pc-result-harvest{color:#ffda64}.pc-result-cancelled{color:#ccccd2}
+.pc-right h2{font:900 19px Georgia,serif;color:#f5ce6d;text-align:center;margin:3px 0 14px}.pc-stat{display:grid;gap:5px;background:linear-gradient(90deg,#203326,#0b1a1e);border:1px solid #5d873d;border-radius:10px;padding:10px 13px;margin-bottom:9px}.pc-stat-label{font-size:11px;color:#bde7ba;letter-spacing:.08em;font-weight:800}.pc-stat strong{font:900 clamp(18px,2vw,27px)/1.2 system-ui;color:#fff3c8;overflow-wrap:anywhere}.pc-multiplier strong{color:#85ff4e;font-size:32px}.pc-value strong{color:#ffe26c}.pc-right h3{color:#f7d777;font-size:13px;letter-spacing:.1em;margin:15px 0 8px}.pc-log{background:#0b1118;border:1px solid #5e4776;border-radius:10px;min-height:118px;padding:12px 10px 12px 30px;margin:0;color:#c5e4bb;font:12px/1.5 system-ui}.pc-log li{margin-bottom:7px}.pc-foot{text-align:center;margin:14px 0 1px;color:#b3c4ab;letter-spacing:.06em;font:700 11px system-ui}
+.pc-info-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#000c;z-index:5;padding:12px}.pc-info{width:min(640px,100%);max-height:90%;overflow:auto;border:3px solid #baff6f;background:#101c20;padding:25px;border-radius:17px;box-shadow:0 0 35px #58ff5a}.pc-info h2{color:#aaff6e}.pc-info p{line-height:1.5;color:#f0ebd2}.pc-info button{width:100%}
+@media(max-width:1160px){.pc-layout{grid-template-columns:minmax(195px,28fr) minmax(290px,45fr) minmax(175px,27fr);gap:8px}.pc-game{padding:12px}.pc-side,.pc-center{padding:8px}.pc-board{gap:5px;padding:6px}.pc-mascot{min-height:170px}.pc-mascot-art{height:165px}.pc-speech{font-size:10px}}
+@media(max-width:800px){.pc-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pc-center{grid-column:1/-1;grid-row:1}.pc-left{grid-column:1}.pc-right{grid-column:2}.pc-board{max-width:510px}.pc-mascot{min-height:120px}.pc-mascot-art{height:140px}.pc-title{flex-wrap:wrap}}
+@media(max-width:530px){.pc-game{padding:8px;min-height:0}.pc-layout{display:flex;flex-direction:column}.pc-center{order:0}.pc-right{order:1}.pc-left{order:2}.pc-board{gap:4px;padding:5px}.pc-tile{border-width:2px;border-radius:6px}.pc-side,.pc-center{padding:8px}.pc-right{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pc-right h2,.pc-right h3,.pc-log{grid-column:1/-1}.pc-stat{margin:0;padding:7px}.pc-stat strong{font-size:19px}.pc-multiplier strong{font-size:22px}.pc-title{padding:5px}.pc-heading h1{font-size:34px}.pc-heading p{font-size:9px}.pc-mascot{min-height:140px}.pc-actions{position:sticky;bottom:0;z-index:2;background:#0d171c;padding:5px}.pc-setting{padding:6px}}
+@media(prefers-reduced-motion:reduce){.pc-game *{transition:none!important;animation:none!important}}
+
+/* Lobby discovery art uses Pest Control's own grow-room artwork. */
+.art-pest-control{background:linear-gradient(90deg,#15101e88,#0a211588),url('/assets/420bet/pest-control/grow-room.svg') center/cover!important;color:#acff6d!important;text-shadow:0 0 14px #a8ff50,3px 3px #160b24}
+
+/* Composite logo artwork, visually rendered at original wide proportions. */
+.pc-heading .pc-logo{display:block;width:clamp(245px,34vw,560px);max-width:100%;aspect-ratio:2.6/1;object-fit:contain;border-radius:8px;filter:drop-shadow(0 0 14px #67e82d66)}
+.pc-heading .pc-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.pc-heading p{margin:2px 0 0;font-weight:900}
+@media(max-width:530px){.pc-heading .pc-logo{width:min(100%,340px)}}
+
+/* HD artwork — independent authored illustrations, no low-resolution sprite atlas. */
+.pc-game .pc-mascot::after{content:none!important;display:none!important}
+.pc-game .pc-mascot .pc-mascot-art{
+ display:block!important;flex:none;height:225px;max-height:100%;width:auto;max-width:75%;
+ object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 8px #0009);
+}
+.pc-game .pc-tile{position:relative;overflow:hidden;padding:0;background:#141022;border:2px solid #715088}
+.pc-game .pc-tile .pc-icon,.pc-game .pc-tile .pc-tile-image{
+ display:block;visibility:visible;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:center;pointer-events:none;user-select:none;
+}
+.pc-game .pc-tile-closed .pc-tile-image{position:absolute;inset:0;transition:opacity .14s ease}
+.pc-game .pc-tile-closed .pc-closed-art{opacity:1}
+.pc-game .pc-tile-closed .pc-hover-art{opacity:0}
+.pc-game .pc-tile-closed:enabled:hover .pc-closed-art,
+.pc-game .pc-tile-closed:enabled:focus-visible .pc-closed-art{opacity:0}
+.pc-game .pc-tile-closed:enabled:hover .pc-hover-art,
+.pc-game .pc-tile-closed:enabled:focus-visible .pc-hover-art{opacity:1}
+.pc-game .pc-tile-safe{border-color:#83f65d;box-shadow:0 0 11px #2dfc3566}
+.pc-game .pc-tile-bust{border-color:#f64b58;box-shadow:0 0 12px #ff3e5666}
+.pc-game .pc-tile-bust.pc-hazard-fungus-gnats{background:#351020}
+.pc-game .pc-tile-disclosed{filter:grayscale(.3) brightness(.7)}
+.pc-game .pc-heading .pc-logo{aspect-ratio:1890/704;object-fit:contain}
+@media(max-width:1160px){.pc-game .pc-mascot .pc-mascot-art{height:170px}}
+@media(max-width:800px){.pc-game .pc-mascot .pc-mascot-art{height:140px}}
+@media(max-width:530px){.pc-game .pc-mascot .pc-mascot-art{height:140px}}
+@media(prefers-reduced-motion:reduce){.pc-game .pc-tile-closed .pc-tile-image{transition:none}}
+
+/* PC-VISUAL-02: reference-faithful casino composition.
+   Keep every override scoped to Pest Control; no rule or payout changes. */
+.pc-game{
+ --pc-neon:#a3ff34;--pc-violet:#e65aff;--pc-glass:#0a0715dc;
+ max-width:1580px;min-height:0;padding:12px 16px 18px;
+ border:3px solid #e2b65b;border-radius:15px;
+ background:
+   linear-gradient(180deg,#06020d16 0%,#06010b0a 42%,#0705124d 100%),
+   url('/assets/420bet/pest-control/grow-room-wallpaper-illustrated.webp') center center / cover no-repeat,
+   #0b0b14;
+ box-shadow:inset 0 0 0 2px #af3fd488,inset 0 0 32px #e13fff77,0 12px 35px #000a;
+}
+.pc-game::before{content:none}
+.pc-game .pc-title{
+ min-height:47px;margin:0 0 10px;padding:5px 13px;
+ display:flex;align-items:center;justify-content:space-between;
+ border:2px solid #ba79d5;border-radius:12px;
+ background:linear-gradient(100deg,#090b16f5,#1c142cdb 55%,#070b15f5);
+ box-shadow:0 0 16px #cb5aff55,inset 0 0 13px #7124ad35;
+}
+.pc-game .pc-brand-label{font:900 clamp(11px,1.2vw,16px) system-ui,sans-serif;letter-spacing:.1em;color:#e5ffb4;text-shadow:0 0 7px #6cff65}
+.pc-game .pc-title .pc-stat{display:flex;align-items:center;gap:11px;padding:5px 10px;margin:0;min-width:0;border-color:#61d453;background:#09271bd9}
+.pc-game .pc-title .pc-stat strong{font-size:clamp(14px,1.3vw,20px);color:#fff7d2}
+.pc-game .pc-title .pc-stat-label{font-size:10px}
+.pc-game .pc-layout{grid-template-columns:minmax(210px,25fr) minmax(320px,49fr) minmax(190px,26fr);gap:10px;align-items:stretch}
+.pc-game .pc-side,.pc-game .pc-center{
+ border:2px solid #cd76f5;border-radius:17px;padding:12px;
+ background:linear-gradient(145deg,#130a21c9,#09091bc5);
+ box-shadow:inset 0 0 0 1px #fcaeff38,0 0 13px #e34dff85,inset 0 0 28px #3e185f66;
+ backdrop-filter:blur(2px);
+}
+.pc-game .pc-left{gap:8px;justify-content:start}
+.pc-game .pc-heading{display:flex;flex-direction:column;align-items:center;gap:0}
+.pc-game .pc-heading .pc-logo{
+ width:100%;max-width:340px;height:auto;aspect-ratio:1890 / 704;object-fit:contain;
+ border-radius:0;filter:drop-shadow(0 0 9px #a1fa4f99);
+}
+.pc-game .pc-heading p{margin:0;text-align:center;font-size:10px;letter-spacing:.08em;color:#e8db9c}
+.pc-game .pc-mascot{
+ flex:none;min-height:220px;height:clamp(200px,20vw,285px);
+ margin-top:0;border:0;border-radius:12px;
+ background:radial-gradient(ellipse at 50% 90%,#72fa4d42,transparent 70%),linear-gradient(#3f194b3c,#0d141631);
+ box-shadow:inset 0 -12px 19px #080c14b9;overflow:hidden;
+}
+.pc-game .pc-mascot .pc-mascot-art{
+ height:100%;max-height:100%;max-width:100%;width:100%;
+ object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 7px 8px #020308bc);
+}
+.pc-game .pc-speech{top:auto;bottom:8px;right:6px;max-width:59%;padding:5px 8px;font-size:11px;line-height:1.2;background:#fff8dd;border:2px solid #50385a}
+.pc-game .pc-settings{
+ gap:0;border:2px solid #a55ddb;border-radius:16px;
+ background:linear-gradient(160deg,#080e16ef,#171020f5);
+ padding:8px;box-shadow:inset 0 0 12px #ec59ff34,0 0 13px #aa42ef77;
+}
+.pc-game .pc-setting{
+ border:0;border-bottom:1px solid #8b4ec17d;border-radius:0;
+ background:transparent;padding:7px 5px 8px;text-align:center;
+}
+.pc-game .pc-setting:last-of-type{border-bottom:0}
+.pc-game .pc-setting label{
+ color:#fff4ce;font:900 12px system-ui,sans-serif;
+ text-shadow:0 1px 3px #000;letter-spacing:.04em;
+}
+.pc-game .pc-stepper{gap:6px}
+.pc-game .pc-stepper strong{
+ flex:1;min-width:0;border-radius:6px;padding:6px 0;
+ font:900 clamp(17px,1.8vw,25px) system-ui,sans-serif;
+ color:#fff6df;background:linear-gradient(#10151e,#111824);
+ border:1px solid #524862;
+ box-shadow:inset 0 0 9px #000b;
+}
+.pc-game .pc-adjust{
+ flex:none;width:36px;height:34px;
+ border:1px solid #abfc6b;border-radius:6px;
+ background:linear-gradient(#258340,#064020);color:#e8ffb2;
+ text-shadow:0 1px 2px #001300;box-shadow:inset 0 1px 7px #88ff6566,0 0 6px #47e23944;
+}
+.pc-game .pc-setting-note{
+ margin:5px auto;font-size:12px;color:#ebffc7;
+}
+.pc-game .pc-actions{
+ margin-top:4px;gap:7px;
+}
+.pc-game .pc-primary{
+ background:linear-gradient(180deg,#a4ff24,#4dc820 65%,#107b18);
+ border:3px ridge #f8f592;border-radius:24px;min-height:48px;
+ font-size:clamp(12px,1.2vw,17px)!important;color:#101d05;
+ box-shadow:0 0 12px #96ff42ab,inset 0 2px 7px #edffb0a1;
+}
+.pc-game .pc-harvest{background:linear-gradient(#ffeb64,#dda72c 70%,#835214);color:#221502;box-shadow:0 0 15px #ffd9539c}
+.pc-game .pc-secondary{min-height:35px;padding:7px;font-weight:850!important;border:1px solid #a66dd9;background:linear-gradient(#38294e,#111320);color:#e8d7fe}
+.pc-game .pc-center{
+ gap:8px;align-items:center;justify-content:center;
+ background:linear-gradient(#190d29a8,#0f0c1bc0);
+}
+.pc-game .pc-board-title{margin:0;font:900 13px system-ui;letter-spacing:.11em;color:#dcffb4;text-shadow:0 0 8px #6cff90}
+.pc-game .pc-board{
+ width:min(100%,520px);max-width:520px;margin-inline:auto;
+ padding:12px;gap:7px;
+ border:4px ridge #a768cd;border-radius:18px;
+ background:linear-gradient(150deg,#190d2af0,#090e19fa);
+ box-shadow:0 0 0 2px #7bff5860,0 0 23px #de4efa8c,inset 0 0 23px #731c9d9c;
+}
+.pc-game .pc-board .pc-tile{
+ min-width:0;width:100%;aspect-ratio:1;
+ display:grid;place-items:center;padding:0;
+ border:2px solid #a06abb;border-radius:9px;
+ background:linear-gradient(140deg,#27182f,#080c18);
+ box-shadow:inset 0 0 0 1px #d9adfc55,0 3px 5px #000a;
+ overflow:hidden;
+}
+.pc-game .pc-board .pc-tile .pc-tile-image{
+ position:absolute;inset:50% auto auto 50%;
+ transform:translate(-50%,-50%);
+ width:89%;height:89%;
+ object-fit:contain;object-position:center;
+ border-radius:5px;
+}
+.pc-game .pc-board .pc-tile .pc-icon{
+ width:88%;height:88%;max-height:88%;max-width:88%;
+ object-fit:contain;object-position:center;margin:auto;
+}
+.pc-game .pc-board .pc-tile-safe{border-color:#71fc5a;box-shadow:0 0 10px #8eff70b8,inset 0 0 5px #31c64166}
+.pc-game .pc-board .pc-tile-bust{border-color:#f6616a;box-shadow:0 0 12px #ff4966c5}
+.pc-game .pc-board .pc-tile:enabled:hover,.pc-game .pc-board .pc-tile:enabled:focus-visible{
+ transform:none;border-color:#c4ff91;box-shadow:0 0 13px #94ff4b;
+}
+.pc-game .pc-board-legend{font-size:11px;color:#f1dfd5}
+.pc-game .pc-right{
+ gap:0;display:flex;flex-direction:column;align-items:stretch;
+ padding:12px 10px;background:linear-gradient(160deg,#0b0d19eb,#090818eb);
+}
+.pc-game .pc-right h2{
+ margin:0 0 7px;padding:8px 4px 10px;
+ color:#baff36;font:italic 900 clamp(16px,1.7vw,23px) Georgia,serif;
+ text-shadow:1px 2px #000,0 0 12px #88f94a;
+ border-bottom:2px solid #d253f0;
+}
+.pc-game .pc-right .pc-stat{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:10px 6px;margin:0;border:0;border-bottom:1px solid #864ea8a6;
+ border-radius:0;background:transparent;min-height:54px;
+}
+.pc-game .pc-right .pc-stat-label{
+ color:#fff3e3;font-weight:800;font-size:clamp(10px,1vw,13px);
+ letter-spacing:0;
+}
+.pc-game .pc-right .pc-stat strong{
+ text-align:right;color:#e3ff94;font-size:clamp(16px,1.8vw,24px);
+ text-shadow:0 0 10px #72e95277;
+}
+.pc-game .pc-right .pc-multiplier strong{color:#83ff4c;font-size:clamp(19px,2.1vw,30px)}
+.pc-game .pc-right .pc-value strong{color:#ffe07e}
+.pc-game .pc-right h3{margin:12px 0 8px;font-size:12px}
+.pc-game .pc-right .pc-odds-heading{margin:13px 0 5px;color:#f5e5ad;font-size:12px;text-align:left;letter-spacing:.05em}
+.pc-game .pc-odds-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pc-game .pc-right .pc-odds{
+ min-width:0;min-height:60px;margin:0;padding:6px 4px;
+ border:2px solid #aaff87;border-radius:9px;
+ display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;
+ background:linear-gradient(#35c349,#075b23);
+ box-shadow:inset 0 0 10px #c6ff8a8c,0 0 8px #56ed4799;
+}
+.pc-game .pc-right .pc-odds-danger{
+ border-color:#ff8b7c;background:linear-gradient(#c23850,#761328);
+ box-shadow:inset 0 0 10px #ff777c99,0 0 9px #ff435777;
+}
+.pc-game .pc-right .pc-odds .pc-stat-label{color:#fff;font-size:11px;text-align:center}
+.pc-game .pc-right .pc-odds strong{color:#fff;font-size:clamp(14px,1.5vw,20px);text-align:center;text-shadow:0 2px #0008}
+.pc-game .pc-log{
+ border-color:#a96bd2;border-radius:9px;background:#070b14b8;
+ box-shadow:inset 0 0 12px #5b1b8e66;
+}
+.pc-game .pc-foot{color:#def2c2}
+@media(max-width:1100px){
+ .pc-game .pc-layout{grid-template-columns:minmax(170px,26fr) minmax(265px,48fr) minmax(170px,26fr);gap:8px}
+ .pc-game .pc-side,.pc-game .pc-center{padding:8px}
+ .pc-game .pc-mascot{height:205px;min-height:185px}
+ .pc-game .pc-board{max-width:455px;padding:8px;gap:5px}
+ .pc-game .pc-right .pc-stat{min-height:45px;padding:7px 3px}
+ .pc-game .pc-heading .pc-logo{max-width:245px}
+}
+@media(max-width:800px){
+ .pc-game .pc-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pc-game .pc-center{grid-column:1/-1;grid-row:1}
+ .pc-game .pc-left{grid-column:1;grid-row:2}
+ .pc-game .pc-right{grid-column:2;grid-row:2}
+ .pc-game .pc-board{max-width:530px}
+ .pc-game .pc-mascot{min-height:175px}
+}
+@media(max-width:530px){
+ .pc-game{padding:7px;background-position:50% 0}
+ .pc-game .pc-layout{display:flex;flex-direction:column}
+ .pc-game .pc-center{order:0}
+ .pc-game .pc-left{order:1}
+ .pc-game .pc-right{order:2}
+ .pc-game .pc-board{width:100%;max-width:100%;padding:6px;gap:4px}
+ .pc-game .pc-board .pc-tile{border-width:1px;border-radius:6px}
+ .pc-game .pc-board .pc-tile .pc-tile-image{width:92%;height:92%}
+ .pc-game .pc-board .pc-tile .pc-icon{width:90%;height:90%}
+ .pc-game .pc-title{padding:5px 7px}
+ .pc-game .pc-brand-label{font-size:10px}
+ .pc-game .pc-title .pc-stat-label{display:none}
+ .pc-game .pc-heading .pc-logo{max-width:340px}
+ .pc-game .pc-mascot{height:200px}
+ .pc-game .pc-actions{position:static;background:none;padding:0}
+ .pc-game .pc-right{display:flex}
+}
+
+/* PC-FRAME-FILL: The artwork occupies each entire tray and stays centered.
+   Keep frame dimensions/borders unchanged across desktop and mobile. */
+.pc-game .pc-board .pc-tile .pc-tile-image,
+.pc-game .pc-board .pc-tile .pc-icon{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  transform:none;
+  object-fit:cover;
+  object-position:center center;
+  pointer-events:none;
+}

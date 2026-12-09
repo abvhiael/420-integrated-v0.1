@@ -1,0 +1,45 @@
+name: Qualification content inheritance
+on:
+  pull_request:
+    paths:
+      - 'scripts/qualification-policy/content_gate.py'
+      - 'scripts/qualification-policy/test_content_gate.py'
+      - '.github/workflows/qualification-content-inheritance.yml'
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      workflow:
+        type: string
+        required: true
+    outputs:
+      required:
+        value: ${{ jobs.scope.outputs.required }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      required: ${{ steps.decision.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - run: python3 scripts/qualification-policy/test_content_gate.py
+      - name: Verify qualification content
+        id: decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: ${{ inputs.workflow }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/qualification-policy/content_gate.py "$GITHUB_REPOSITORY" "$WORKFLOW" "$HEAD" "$BASE" "$PR" "$EVENT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualification-content-decision-${{ inputs.workflow || 'self-test' }}
+          path: qualification-content-decision.json
+          if-no-files-found: error

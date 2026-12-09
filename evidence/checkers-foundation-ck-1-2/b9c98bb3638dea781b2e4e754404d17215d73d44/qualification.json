@@ -1,0 +1,762 @@
+{
+  "schema": 1,
+  "repository": "abvhiael/420-integrated-v0.1",
+  "pr": 1465,
+  "qualifiedHead": "b9c98bb3638dea781b2e4e754404d17215d73d44",
+  "scope": "CK-1.2",
+  "evidenceType": "GitHub Actions workflow records and selected job/step results; not binary artifacts",
+  "workflows": [
+    {
+      "id": 46115572980,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1296,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572980/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572980/logs",
+      "workflow_id": 427331612
+    },
+    {
+      "id": 46115573167,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 91,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573167/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573167/logs",
+      "workflow_id": 429365165
+    },
+    {
+      "id": 46115573148,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 148,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573148/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573148/logs",
+      "workflow_id": 427241559
+    },
+    {
+      "id": 46115573073,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 14,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573073/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573073/logs",
+      "workflow_id": 433284932
+    },
+    {
+      "id": 46115572989,
+      "name": "BC-2.6 Labyrinth History and Social Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 66,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572989/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572989/logs",
+      "workflow_id": 428422280
+    },
+    {
+      "id": 46115573111,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1773,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573111/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573111/logs",
+      "workflow_id": 361846473
+    },
+    {
+      "id": 46115572996,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 448,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572996/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572996/logs",
+      "workflow_id": 426414570
+    },
+    {
+      "id": 46115572969,
+      "name": "BC-3.4 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 150,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572969/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572969/logs",
+      "workflow_id": 429470329
+    },
+    {
+      "id": 46115573091,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 132,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573091/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573091/logs",
+      "workflow_id": 430631799
+    },
+    {
+      "id": 46115573161,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 107,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573161/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573161/logs",
+      "workflow_id": 432046175
+    },
+    {
+      "id": 46115573098,
+      "name": "BC-3.5 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 148,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573098/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573098/logs",
+      "workflow_id": 429517307
+    },
+    {
+      "id": 46115573071,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 621,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573071/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573071/logs",
+      "workflow_id": 425547946
+    },
+    {
+      "id": 46115573076,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 147,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573076/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573076/logs",
+      "workflow_id": 429558163
+    },
+    {
+      "id": 46115573096,
+      "name": "BC-1.6 Authenticated Cribbage Challenges and Social",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 139,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573096/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573096/logs",
+      "workflow_id": 427191679
+    },
+    {
+      "id": 46115572991,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 60,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572991/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115572991/logs",
+      "workflow_id": 428468850
+    },
+    {
+      "id": 46115573144,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 721,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573144/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573144/logs",
+      "workflow_id": 426329429
+    },
+    {
+      "id": 46115573178,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 144,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573178/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573178/logs",
+      "workflow_id": 429612951
+    },
+    {
+      "id": 46115573160,
+      "name": "BC-2.5 Labyrinth Authenticated Human Multiplayer",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 789,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573160/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573160/logs",
+      "workflow_id": 428374312
+    },
+    {
+      "id": 46115573001,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 284,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573001/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573001/logs",
+      "workflow_id": 427133283
+    },
+    {
+      "id": 46115573083,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 267,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573083/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573083/logs",
+      "workflow_id": 427102744
+    },
+    {
+      "id": 46115573018,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 430,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573018/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573018/logs",
+      "workflow_id": 426513903
+    },
+    {
+      "id": 46115573135,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 183,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573135/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/46115573135/logs",
+      "workflow_id": 428167912
+    }
+  ],
+  "jobRecords": [
+    {
+      "runId": 46115573111,
+      "jobs": [
+        {
+          "id": 140888525133,
+          "name": "verify-bong-goggles-web",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115573111,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Install web build dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Static web checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Web unit tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Public social feed HTTP route regression tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Default web build keeps account features disabled",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Explicit Cloudflare account-social activation build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Main-branch Pages production activation build (dashboard variables absent)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "BG-19.13 static asset and accessibility qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Frontend secret scan",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 46115572996,
+      "jobs": [
+        {
+          "id": 140888584268,
+          "name": "qualify-rooms",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115572996,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact qualification SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Qualify room presence, reconnect/replay, rules and bots (PostgreSQL 16, race)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Static analysis and restricted service build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Qualify targeted room, account and shared-games web regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 46115573018,
+      "jobs": [
+        {
+          "id": 140888527481,
+          "name": "chromium-accessibility-multiplayer",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115573018,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact commit",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install pinned test-only browser tooling",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Real Chromium desktop/mobile + axe + two independent 420ID transport fixtures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Fail closed on any published Classic without independently verified live evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 140888527654,
+          "name": "server-integration-ai-recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115573018,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact commit",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Reproduce 420ID two-account, multiplayer/AI, failure injection and recovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Vet and build account-social serving boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        },
+        {
+          "id": 140888527675,
+          "name": "unit-property-ui",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115573018,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact commit",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify scripts and shell syntax",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Qualify unit/property, shared UI, turn/recovery and release fail-closed",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 46115573071,
+      "jobs": [
+        {
+          "id": 140888527230,
+          "name": "qualify-social",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 46115573071,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Social API PostgreSQL and race qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Social API static analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Build restricted social service",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Verify no implicit production startup",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Focused wallet-independent browser tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

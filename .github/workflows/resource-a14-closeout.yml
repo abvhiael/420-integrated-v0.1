@@ -1,0 +1,38 @@
+name: Resource A14 permanent closeout
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/resource-a14-closeout.yml'
+      - 'scripts/resource-a14-closeout.py'
+permissions:
+  contents: read
+jobs:
+  retain:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/resource-8a3-final-closeout'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Retain original evidence and reconcile canonical records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          python scripts/resource-a14-closeout.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/audit/420RESOURCE-8A3-final-evidence
+          git add docs/audit/420RESOURCE-AUDIT-REPORT.md docs/audit/420RESOURCE-AUDIT-REMEDIATION-ROADMAP.md contracts/config/resource/resource-audit-8-deployment-package.json
+          git diff --cached --stat
+          git diff --cached --check
+          test "$(git ls-remote origin refs/heads/audit/resource-8a3-final-closeout | cut -f1)" = "$EXPECTED_HEAD"
+          git commit -m "Retain verified 8A.3 original CI evidence and canonical closeout records"
+          git push origin HEAD:refs/heads/audit/resource-8a3-final-closeout

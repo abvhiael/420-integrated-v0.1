@@ -1,0 +1,276 @@
+{
+  "schema": "420-registry-complete-audit-v1",
+  "application": "420Registry",
+  "repository": "abvhiael/420-integrated-v0.1",
+  "auditedMainSha": "ac1b9c5a5d7e1b031ea63c210b8c38ac3abee6df",
+  "historicalRegistryPr": {
+    "number": 31,
+    "headSha": "94255bebd8b639c4cb4edaf8caa8a976e170bf85",
+    "mergeCommitSha": "a54ebdb4b6e80352cf901d146d5dd7d198a0d783",
+    "exactHeadHistoricalQualification": "PASS",
+    "note": "Historical evidence only; it is not exact-head qualification for the audited current main or remediation branch."
+  },
+  "canonicalSources": [
+    "contracts/src/apps/ProtocolRegistry.sol",
+    "contracts/config/420registry-genesis.json",
+    "contracts/src/libraries/ServiceIds420.sol",
+    "contracts/src/system/SystemAccess.sol",
+    "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+    "contracts/src/system/GenesisResidentAccess420.sol",
+    "contracts/config/interfaces/genesis-interface-layer.json",
+    "contracts/config/interfaces/interface-layer-v1-freeze.json",
+    "config/system-addresses.json",
+    "contracts/config/system-addresses.json",
+    "contracts/config/deployment-manifest.json",
+    "contracts/config/predeploy/predeploy-plan.json",
+    "contracts/config/wallet-authority-address-reconciliation.json",
+    "contracts/test/RegistryGenesis420.t.sol",
+    "contracts/test/RegistryIdentityNames420.t.sol",
+    "docs/apps/registry/architecture.md",
+    "docs/apps/registry/user-guide.md",
+    "docs/apps/registry/developer/index.md",
+    "docs/apps/registry/developer/contracts.md",
+    "docs/developers/registry-and-publishing.md",
+    "docs/architecture/protocols/registry-names-identity-420is.md",
+    "contracts/artifacts/ProtocolRegistry.json",
+    "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+    "docs/audit/REG-AUDIT-5-REGISTRY-PREDEPLOY-QUALIFICATION.md",
+    "docs/audit/REG-AUDIT-5-REGISTRY-PREDEPLOY-QUALIFICATION.json"
+  ],
+  "blockers": [
+    {
+      "id": "REG-BLK-001",
+      "category": "code/integration",
+      "severity": "release_blocking",
+      "status": "CLOSED",
+      "title": "Frozen Genesis Registry interface is incompatible with ProtocolRegistry runtime ABI",
+      "evidence": [
+        "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+        "contracts/src/apps/ProtocolRegistry.sol",
+        "contracts/src/system/GenesisResidentAccess420.sol"
+      ],
+      "requiredResolution": "Resolved by REG-AUDIT-1/2. ProtocolRegistry directly implements frozen IProtocolRegistry420 v1 and final evidence head a63023f47c992661b22b344e051455a330722e97 passed retained qualification before PR #393 merged as 6c0a70ae020bfa911c57f6148fd585c9036c5f78."
+    },
+    {
+      "id": "REG-BLK-002",
+      "category": "genesis-addressing",
+      "severity": "release_blocking",
+      "status": "CLOSED",
+      "title": "Global Genesis address namespace reconciliation is unresolved",
+      "evidence": [
+        "config/system-addresses.json",
+        "contracts/config/system-addresses.json",
+        "contracts/config/wallet-authority-address-reconciliation.json"
+      ],
+      "requiredResolution": "Closed by REG-AUDIT-4. The complete Genesis address namespace is frozen with ProtocolRegistry at 0x0000000000000000000000000000000000000434. Reconciled exact head 9baaa5c6e89cf08bf152d36c83477890a41ae727, zero-behind main 76e7f5732247efc091c8842efaecce2b11c6fc61, passed REG-AUDIT-4, Genesis Address Authority, all Solidity PR shards, Integrated, Docs, Developer Hub, Indexer, Wallet Web, and retained Registry gates."
+    },
+    {
+      "id": "REG-BLK-003",
+      "category": "deployment",
+      "severity": "release_blocking",
+      "status": "OPEN",
+      "title": "No pinned final Registry runtime artifact/code hash and canonical deployed evidence",
+      "evidence": [
+        "contracts/artifacts/ProtocolRegistry.json",
+        "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+        "contracts/config/predeploy/predeploy-plan.json",
+        "contracts/config/deployment-manifest.json",
+        "docs/audit/REG-AUDIT-5-REGISTRY-PREDEPLOY-QUALIFICATION.md"
+      ],
+      "requiredResolution": "REG-AUDIT-5 satisfies the pinned runtime artifact/code-hash and direct-Genesis predeploy-state portion: ProtocolRegistry runtime hash 0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330 is reproducibly generated from source blob 9ab3d53a68b6533978f41e0202e5268f1d615c19; governanceTimelock 0x0429 is compiler-reference materialized as an immutable; mutable constructor storage is empty with root 0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421. Blocker remains OPEN only for production-equivalent deployed evidence, which is REG-AUDIT-8."
+    },
+    {
+      "id": "REG-BLK-004",
+      "category": "tests/qualification",
+      "severity": "release_blocking",
+      "status": "CLOSED",
+      "title": "Current exact-head Registry qualification is absent",
+      "evidence": [
+        "contracts/test/RegistryGenesis420.t.sol",
+        "contracts/config/420registry-genesis.json"
+      ],
+      "requiredResolution": "Closed by REG-AUDIT-3. Exact reconciled head 942d2ac7f2cc3f37262147b105812db02965f296 passed REG-AUDIT-1/2/3, Solidity Contracts (all 16 PR shards), Integrated, Docs, and Indexer retained gates."
+    },
+    {
+      "id": "REG-BLK-005",
+      "category": "documentation/evidence",
+      "severity": "release_blocking",
+      "status": "OPEN",
+      "title": "Registry-specific final closeout and canonical generated metadata are incomplete/stale",
+      "evidence": [
+        "docs/reference/generated/contracts.md",
+        "docs/reference/generated/deployments.md",
+        "developer-hub/catalogue/local.example.json",
+        "developer-hub/manifests/local.example.json"
+      ],
+      "requiredResolution": "After API/address/deployment reconciliation, regenerate references and commit exact-head closeout evidence."
+    }
+  ],
+  "invariantStatus": {
+    "REG-INV-001": "COMPLETE",
+    "REG-INV-002": "COMPLETE",
+    "REG-INV-003": "COMPLETE",
+    "REG-INV-004": "COMPLETE",
+    "REG-INV-005": "COMPLETE",
+    "REG-INV-006": "COMPLETE",
+    "REG-INV-007": "COMPLETE",
+    "REG-INV-008": "COMPLETE",
+    "REG-INV-009": "COMPLETE",
+    "REG-INV-010": "COMPLETE",
+    "REG-INV-011": "COMPLETE",
+    "REG-INV-012": "COMPLETE"
+  },
+  "readiness": {
+    "codeComplete": false,
+    "buildComplete": false,
+    "contractComplete": false,
+    "testComplete": false,
+    "documentationComplete": false,
+    "integrationComplete": false,
+    "securityQualified": false,
+    "testnetReady": false,
+    "genesisReady": false,
+    "productionReady": false
+  },
+  "decision": "NO_GO",
+  "remediationSequence": [
+    "REG-AUDIT-1",
+    "REG-AUDIT-2",
+    "REG-AUDIT-3",
+    "REG-AUDIT-4",
+    "REG-AUDIT-5",
+    "REG-AUDIT-6",
+    "REG-AUDIT-7",
+    "REG-AUDIT-8",
+    "REG-AUDIT-9",
+    "REG-AUDIT-10"
+  ],
+  "report": "docs/audit/420REGISTRY-COMPLETE-AUDIT-20260928.md",
+  "remediationStepStatus": {
+    "REG-AUDIT-1": {
+      "title": "authoritative Registry API decision",
+      "status": "COMPLETE",
+      "decision": "A_DIRECT_PROTOCOL_REGISTRY_IMPLEMENTATION",
+      "record": "docs/audit/REG-AUDIT-1-AUTHORITATIVE-REGISTRY-API-DECISION.json",
+      "implementationOwnerStep": "REG-AUDIT-2",
+      "candidateQualifiedSha": "ec7484ed68073a02bb0f87a7c6006e921a3a38e0",
+      "candidateRuns": {
+        "registryDecision": 36510366989,
+        "integrated": 36510367027,
+        "docs": 36510366960
+      },
+      "reconciledQualifiedSha": "7f3158acedd5255b7f927b8cdbccd9b94870881f",
+      "reconciledRuns": {
+        "registryDecision": 36511054370,
+        "docs": 36511054371,
+        "integrated": 36511054406
+      },
+      "nextStep": "REG-AUDIT-2"
+    },
+    "REG-AUDIT-2": {
+      "title": "implement and test the API reconciliation",
+      "status": "COMPLETE",
+      "record": "docs/audit/REG-AUDIT-2-API-RECONCILIATION-QUALIFICATION.json",
+      "pr": 393,
+      "finalEvidenceHeadSha": "a63023f47c992661b22b344e051455a330722e97",
+      "finalEvidenceRuns": {
+        "registryDecision": 36519077950,
+        "registryApiReconciliation": 36519077956,
+        "docs": 36519077931,
+        "indexer": 36519077959,
+        "integrated": 36519077935,
+        "solidityContracts": 36519078002
+      },
+      "mergeCommitSha": "6c0a70ae020bfa911c57f6148fd585c9036c5f78",
+      "nextStep": "REG-AUDIT-3"
+    },
+    "REG-AUDIT-3": {
+      "title": "complete REG invariant coverage",
+      "status": "COMPLETE",
+      "record": "docs/audit/REG-AUDIT-3-INVARIANT-COVERAGE-QUALIFICATION.json",
+      "focusedTest": "contracts/test/RegistryInvariantCoverage420.t.sol",
+      "namedInvariantEvidence": "REG-INV-001..012",
+      "nextStep": "REG-AUDIT-4",
+      "candidateQualifiedSha": "4773f9d7cf3a60373f6b93116a6b126deaf5524b",
+      "candidateBaseSha": "6c0a70ae020bfa911c57f6148fd585c9036c5f78",
+      "candidateRuns": {
+        "registryDecision": 36525288252,
+        "registryApiReconciliation": 36525288318,
+        "registryInvariantCoverage": 36525288262,
+        "solidityContracts": 36525288319,
+        "integrated": 36525288284,
+        "docs": 36525288298,
+        "indexer": 36525288205
+      },
+      "currentMainObservedAfterCandidate": "3758148416e394ad3da0572ef3b39861764a9141",
+      "finalReconciledEvidenceHeadSha": "942d2ac7f2cc3f37262147b105812db02965f296",
+      "finalRuns": {
+        "registryDecision": 36601685224,
+        "registryApiReconciliation": 36601685516,
+        "registryInvariantCoverage": 36601685085,
+        "solidityContracts": 36601685167,
+        "integrated": 36601685108,
+        "docs": 36601685032,
+        "indexer": 36601685162
+      },
+      "finalReconciledMainBaseSha": "3758148416e394ad3da0572ef3b39861764a9141",
+      "completionNote": "Completion evidence is committed after qualification of the final reconciled head. The retained suite is rerun on the resulting evidence-recording head; those rerun IDs are retained in PR metadata to avoid recursive evidence-only commits."
+    },
+    "REG-AUDIT-4": {
+      "title": "reconcile the Genesis address namespace",
+      "status": "COMPLETE",
+      "record": "docs/audit/REG-AUDIT-4-GENESIS-ADDRESS-NAMESPACE-QUALIFICATION.json",
+      "namespaceAuthority": "contracts/config/genesis-address-namespace.json",
+      "canonicalRegistry": "0x0000000000000000000000000000000000000434",
+      "verifier": "scripts/verify-reg-audit-4-genesis-address-namespace.py",
+      "collisionAudit": "scripts/audit-genesis-address-collisions.py",
+      "nextStep": "REG-AUDIT-5",
+      "pr": 402,
+      "qualifiedSha": "9baaa5c6e89cf08bf152d36c83477890a41ae727",
+      "mainBaseSha": "76e7f5732247efc091c8842efaecce2b11c6fc61",
+      "finalRuns": {
+        "regAudit4": 36646631416,
+        "genesisAddressAuthority": 36646631542,
+        "solidityContracts": 36646631526,
+        "integrated": 36646631449,
+        "docs": 36646631558,
+        "registryDecision": 36646631591,
+        "registryInvariantCoverage": 36646631447,
+        "developerHub": 36646631548,
+        "indexer": 36646631496,
+        "walletWeb": 36646631624
+      },
+      "exitCriteria": "one canonical Registry address, with no contradictory authoritative assignment"
+    },
+    "REG-AUDIT-5": {
+      "title": "generate final Registry artifact and predeploy state",
+      "status": "COMPLETE_PENDING_FINAL_CLEANUP_HEAD_RERUN",
+      "record": "docs/audit/REG-AUDIT-5-REGISTRY-PREDEPLOY-QUALIFICATION.json",
+      "pr": 409,
+      "canonicalRegistry": "0x0000000000000000000000000000000000000434",
+      "sourceBlobSha1": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "runtimeArtifact": "contracts/artifacts/ProtocolRegistry.json",
+      "runtimeCodeHash": "0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330",
+      "predeployState": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+      "storageRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+      "substantiveQualifiedSha": "f0a4065a1e685f318f67dc1b737b343451a8e1d0",
+      "substantiveMainBaseSha": "2a45a2c8847f40b7aa1b27ae4556bf8d547a1f91",
+      "substantiveRuns": {
+        "regAudit5": 36663143982,
+        "genesisAddressAuthority": 36663144012,
+        "solidityContracts": 36663144215,
+        "integrated": 36663143955,
+        "docs": 36663143995,
+        "registryDecision": 36663144013,
+        "registryInvariantCoverage": 36663143989,
+        "registryAddressNamespace": 36663144053,
+        "developerHub": 36663144098,
+        "indexer": 36663143967,
+        "walletWeb": 36663143993
+      },
+      "finalCleanupQualifiedSha": "RECORDED_IN_PR_409_METADATA_AFTER_FINAL_EXACT_HEAD_QUALIFICATION",
+      "nextStep": "REG-AUDIT-6",
+      "exitCriteria": "reproducible Registry predeploy artifact tied to exact source SHA"
+    }
+  }
+}

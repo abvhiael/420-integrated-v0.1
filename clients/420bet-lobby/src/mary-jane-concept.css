@@ -1,0 +1,206 @@
+/* Mary Jane's Sticky Wilds: original generated concept artwork is the cabinet.
+   The engine owns every result, balance and feature; the raster is decorative only.
+   Coordinates are percentages of the canonical 1672×941 concept image. */
+.mary-jane-game.mj-concept{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100%;padding:0 0 9px;background:radial-gradient(ellipse at 50% 30%,#42163c,#10051e 75%);color:#ffe6bd}
+.mj-concept .mj-scene{position:relative;width:min(100%,1672px);min-width:830px;aspect-ratio:1672/941;flex:none;background:url('/assets/420bet/mary-jane/mj-concept-cabinet.webp') 50% 50%/100% 100% no-repeat;isolation:isolate}
+.mj-concept .mj-reels{position:absolute;z-index:2;left:19.7%;top:17.5%;width:61.15%;height:64.7%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:0}
+.mj-concept .mj-reel{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:.45%;min-height:0;min-width:0}
+.mj-concept .mj-cell{position:relative;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;display:block;border:clamp(1px,.16vw,3px) solid #c98439;border-radius:5px;background:radial-gradient(ellipse at 50% 40%,#4a154d 0%,#20082b 74%,#0d061e 100%);box-shadow:inset 0 0 14px #03000bcc,0 0 4px #ffb44d73}
+.mj-concept .mj-cell.mj-framed,.mj-concept .mj-cell.mj-sticky{z-index:3;border:clamp(2px,.31vw,5px) solid #ffe07a;box-shadow:inset 0 0 15px #ffc34caa,0 0 17px #ffd76bd9}
+.mj-concept .mj-cell.mj-converted{border-color:#ffdd76;box-shadow:inset 0 0 19px #ff7fa5,0 0 19px #ffe361}
+.mj-concept .mj-symbol-art{position:absolute;inset:0;display:block;background-image:url('/assets/420bet/mary-jane/mj-symbol-atlas.webp');background-repeat:no-repeat;background-size:400% 400%;background-color:#260a32}
+.mj-concept .mj-portrait-part{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#380c37}
+.mj-concept .mj-portrait-part img{position:absolute;left:0;max-width:none;width:100%;height:400%;object-fit:fill;display:block}
+.mj-concept .mj-live{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.06;min-height:0;min-width:0;font-family:Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;font-weight:900;text-align:center;color:#fff2bc;text-shadow:0 2px 2px #000,0 0 10px #c97c3e}
+.mj-concept .mj-live-cycle{left:85.2%;top:31.6%;width:11.4%;height:7.4%;padding:1%;border:2px solid #f8c66b;border-radius:10%;background:linear-gradient(165deg,#54152d,#2e0829);color:#ffe88d;font-size:clamp(11px,1.58vw,27px);box-shadow:inset 0 0 11px #ff93648c}
+.mj-concept .mj-live-buzz{left:86.3%;top:48.2%;width:10.6%;height:10.1%;background:radial-gradient(ellipse at 50% 30%,#2c915c,#124227 75%);border:3px ridge #ffd470;border-radius:22%;font-size:clamp(23px,3.3vw,60px);color:#aeff64;text-shadow:0 0 10px #59ed43,0 2px 3px #061e17}
+.mj-concept .mj-live-bet{left:21.0%;top:89.4%;width:7.45%;height:5.8%;background:#260d2c;border-radius:7px;font-size:clamp(12px,1.7vw,28px)}
+.mj-concept .mj-live-total{left:32.7%;top:89.1%;width:10.7%;height:6.15%;background:#280e2f;border-radius:9px;font-size:clamp(12px,1.8vw,29px)}
+.mj-concept .mj-live-win{left:75.1%;top:88.9%;width:8.6%;height:6.1%;background:#280d2c;border-radius:8px;font-size:clamp(12px,1.85vw,30px)}
+.mj-concept .mj-live-balance{left:84.6%;top:88.9%;width:11.1%;height:6.1%;background:#280d2c;border-radius:8px;font-size:clamp(12px,1.85vw,30px)}
+.mj-concept .mj-scene>.mj-message{position:absolute;z-index:5;left:38.6%;top:81.5%;width:25.9%;height:4.1%;min-height:0;margin:0;padding:3px 7px;border:1px solid #ffd66d77;border-radius:12px;background:#230a2be5;box-shadow:0 0 14px #ffdd6847;color:#caff8e;font:900 clamp(9px,1vw,17px)/1.15 system-ui,Arial,sans-serif;text-align:center;letter-spacing:0;white-space:normal;overflow:hidden;text-shadow:0 0 8px #35d761}
+.mj-concept .mj-hit{position:absolute;z-index:8;display:block;padding:0;margin:0;border:0;border-radius:999px;background:transparent;cursor:pointer;color:transparent;font-size:0;touch-action:manipulation}
+.mj-concept .mj-hit:focus-visible{outline:3px solid #d8ff83;outline-offset:2px;box-shadow:0 0 18px #d2ff72}
+.mj-concept .mj-hit:hover:not(:disabled){background:#ffe9741f;box-shadow:inset 0 0 9px #ffe57b99}
+.mj-concept .mj-hit:disabled{cursor:not-allowed}
+.mj-concept .mj-hit-menu{left:3.4%;top:87.3%;width:3.8%;height:8.5%}
+.mj-concept .mj-hit-info{left:7.7%;top:87.3%;width:3.9%;height:8.5%}
+.mj-concept .mj-hit-sound{left:11.75%;top:87.3%;width:3.9%;height:8.5%}
+.mj-concept .mj-hit-minus{left:17.9%;top:87.8%;width:3.8%;height:7.2%}
+.mj-concept .mj-hit-plus{left:28.0%;top:87.8%;width:3.8%;height:7.2%}
+.mj-concept .mj-hit-spin{left:45.0%;top:79.9%;width:9.6%;height:19.4%;border-radius:50%;min-width:0;min-height:0;box-shadow:none}
+.mj-concept .mj-hit-spin:not(:disabled):hover{background:#a7ff5030;box-shadow:0 0 26px #afff78}
+.mj-concept .mj-hit-auto{left:55.1%;top:88.1%;width:7.3%;height:8.1%;border-radius:13%}
+.mj-concept .mj-hit-turbo{left:63.8%;top:88.1%;width:7.3%;height:8.1%;border-radius:13%}
+.mj-concept .mj-hit.mj-activated{background:#a5ff6460;box-shadow:0 0 15px #bfff6ca6,inset 0 0 12px #ffe68b}
+.mj-concept .mj-legal{margin:5px 0 0;padding:4px 8px;text-align:center;color:#e7d39d;font-size:clamp(9px,.7vw,12px);font-weight:800;letter-spacing:.05em}
+.mj-concept .mj-modal{font-size:15px}
+.mj-concept .mj-overlay{position:fixed;z-index:1300}
+@media(max-width:850px){.mj-concept .mj-scene{min-width:830px}.mary-jane-game.mj-concept{align-items:flex-start}.mj-concept .mj-legal{min-width:830px}}
+@media(prefers-reduced-motion:reduce){.mj-concept .mj-hit,.mj-concept .mj-live{animation:none!important;transition:none!important}}
+
+.mj-concept .mj-assistive{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
+/* Viewport-fit qualification: the entire 1672x941 cabinet, including its
+   painted controls, stays in the available game viewport. A single responsive
+   scene scales the background, reel masks, readouts and clickable hotspots
+   together; no independent transforms or coordinate offsets. */
+#app:has(.mary-jane-game.mj-concept){height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#app:has(.mary-jane-game.mj-concept)>.immersive{flex:1 1 auto;height:auto;min-height:0}
+#app:has(.mary-jane-game.mj-concept)>.game-footer{flex:0 0 auto;padding:7px 18px;gap:10px}
+#app:has(.mary-jane-game.mj-concept)>.game-footer .brand-logo{width:64px;height:auto;max-height:40px;object-fit:contain}
+.immersive .view-scroll:has(.mary-jane-game.mj-concept){flex:1 1 auto;min-height:0;min-width:0;container-type:size;display:flex;align-items:center;justify-content:center;overflow:auto}
+.mary-jane-game.mj-concept{height:100%;min-height:0;width:100%;flex:0 0 auto;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:3px;padding:2px 6px;overflow:visible}
+.mj-concept .mj-scene{width:min(100%,1672px,calc((100dvh - 190px)*1.776833));min-width:0;max-width:100%;height:auto;aspect-ratio:1672/941;flex:0 0 auto}
+@supports (width: 1cqh){
+  .mj-concept .mj-scene{width:min(100%,1672px,calc((100cqh - 30px)*1.776833))}
+}
+.mj-concept .mj-legal{flex:0 0 auto;min-width:0;max-width:100%;margin:0;padding:2px 4px;font-size:clamp(8px,.65vw,11px);line-height:1.15}
+@media(max-width:850px){
+ .mj-concept .mj-scene{min-width:0}
+ .mary-jane-game.mj-concept{align-items:center}
+ .mj-concept .mj-legal{min-width:0}
+}
+@media(max-height:600px){
+ #app:has(.mary-jane-game.mj-concept)>.game-footer{padding:3px 10px}
+ #app:has(.mary-jane-game.mj-concept)>.game-footer .brand-logo{max-height:28px;width:45px}
+ .mj-concept .mj-legal{font-size:8px}
+}
+
+
+/* Approved symbol-art calibration (Nov 3, 2026): keep the painted cabinet
+   unchanged and give the individual reel objects consistent breathing room.
+   Percentage insets scale with the original 1672x941 scene at every size. */
+.mj-concept .mj-cell .mj-symbol-art{
+  inset:9% 9%;
+  background-color:transparent;
+  background-size:400% 400%;
+}
+.mj-concept .mj-cell .mj-symbol-art.mj-roachclip-art{
+  inset:5% 6%;
+  background-image:url('/assets/420bet/mary-jane/mj-feather-roachclip.webp');
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-color:transparent;
+  filter:drop-shadow(0 0 4px #ec78b688);
+}
+
+
+/* Reel polish: consistent optical center with per-shape padding. The 4x4
+   atlas continues to use the same coordinates; image and reels scale together. */
+.mj-concept .mj-cell .mj-symbol-art{inset:13% 13%;background-color:transparent}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-compact{inset:15% 15%}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-wide{inset:18% 8%}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-tall{inset:8% 19%}
+.mj-concept .mj-cell .mj-symbol-art.mj-roachclip-art{
+ inset:9% 11%;
+ background-image:url('/assets/420bet/mary-jane/mj-feather-roachclip.webp');
+ background-position:center;background-size:contain;background-repeat:no-repeat;
+}
+/* A framed position is a persistent gold-leaf slot, not an ordinary
+   payline border. Distinct inner rim, corner jewel and alternating glow. */
+.mj-concept .mj-cell.mj-framed,.mj-concept .mj-cell.mj-sticky{
+ border:clamp(3px,.42vw,7px) solid #ffed8b;
+ outline:2px solid #b97615;
+ outline-offset:-8px;
+ box-shadow:inset 0 0 0 3px #fbcf54,inset 0 0 18px 5px #ffdb6b91,
+ 0 0 11px 3px #ffd86bcc,0 0 23px #fdb744b0;
+ animation:mj-gold-leaf-glow 1.35s ease-in-out infinite alternate;
+}
+.mj-concept .mj-cell.mj-framed::after,.mj-concept .mj-cell.mj-sticky::after{
+ content:"";position:absolute;z-index:5;inset:3%;pointer-events:none;
+ border:2px solid #fff3b9;border-radius:5px;
+ box-shadow:0 0 5px #ffe686, inset 0 0 6px #ffe686;
+}
+.mj-concept .mj-cell.mj-framed::before,.mj-concept .mj-cell.mj-sticky::before{
+ content:"✦";position:absolute;top:0;right:1%;z-index:6;pointer-events:none;
+ color:#fff5bb;font:900 clamp(9px,1.15vw,19px)/1 Georgia,serif;
+ text-shadow:0 0 5px #ffe26a,0 0 12px #ffb62e;
+}
+@keyframes mj-gold-leaf-glow{
+ from{filter:brightness(1);box-shadow:inset 0 0 0 3px #fbcf54,inset 0 0 12px #ffd86a8c,0 0 9px #ffca63bb}
+ to{filter:brightness(1.14);box-shadow:inset 0 0 0 3px #ffeb9a,inset 0 0 22px 5px #ffdf9dc4,0 0 16px 5px #ffe47c,0 0 30px #ffca54}
+}
+/* Every reel stops independently. The animated movement and soft blur apply
+   only to reels which have not reached their precomputed stop. */
+.mj-concept .mj-reel.mj-reel-moving{overflow:hidden}
+.mj-concept .mj-reel.mj-reel-moving .mj-cell{
+ filter:blur(1.7px) brightness(.78);
+ animation:mj-reel-rolling .14s linear infinite;
+}
+.mj-concept .mj-reel.mj-reel-next{box-shadow:0 0 12px #ffe2a5a6}
+@keyframes mj-reel-rolling{
+ 0%{transform:translateY(-6%)}50%{transform:translateY(6%)}100%{transform:translateY(-6%)}
+}
+/* Cover the text-only 420 in the painted bottom-right help panel with
+   the exact Vegas 420 Scatter symbol from the existing symbol atlas. */
+.mj-concept .mj-bonus-trigger{
+ position:absolute;z-index:6;left:87.0%;top:68.3%;width:9.3%;height:5.1%;
+ display:flex;align-items:center;justify-content:center;gap:2%;
+ border-radius:9px;background:linear-gradient(125deg,#4d0b46,#5b104b 55%,#4c0947);
+ color:#ffef92;font:900 clamp(10px,1.35vw,23px)/1 Georgia,serif;
+ text-shadow:0 1px 2px #000,0 0 6px #f7c353;
+ pointer-events:none;
+}
+.mj-concept .mj-bonus-three{flex:0 0 auto}
+.mj-concept .mj-scatter-trigger-icon{
+ display:block;width:62%;height:100%;
+ background-image:url('/assets/420bet/mary-jane/mj-symbol-atlas.webp');
+ background-size:400% 400%;background-position:33.333% 100%;
+ background-repeat:no-repeat;background-color:transparent;
+ filter:drop-shadow(0 0 3px #ffc15b);
+}
+@media(prefers-reduced-motion:reduce){
+ .mj-concept .mj-cell.mj-framed,.mj-concept .mj-cell.mj-sticky,
+ .mj-concept .mj-reel.mj-reel-moving .mj-cell{animation:none!important}
+}
+
+/* True reel movement: the UI advances consecutive symbols from each 60-stop
+   strip during the staggered stop interval. This styling creates the vertical
+   motion feel while the engine's single chosen outcome stays authoritative. */
+.mj-concept .mj-reel.mj-reel-moving{position:relative;isolation:isolate}
+.mj-concept .mj-reel.mj-reel-moving .mj-cell:not(.mj-sticky){
+ filter:blur(1.1px) brightness(.88);
+ animation:mj-symbol-scroll .11s linear infinite;
+}
+.mj-concept .mj-reel.mj-reel-moving::after{
+ content:"";position:absolute;inset:0;z-index:7;pointer-events:none;
+ background:linear-gradient(to bottom,#2106288c 0%,transparent 16%,transparent 82%,#18062099 100%);
+}
+@keyframes mj-symbol-scroll{
+ from{transform:translateY(-9%)}
+ to{transform:translateY(9%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .mj-concept .mj-reel.mj-reel-moving .mj-cell:not(.mj-sticky){animation:none!important;filter:none}
+}
+
+/* Four artwork-specific optical corrections. These inset boxes are measured
+   against the actual 4x4 approved symbol atlas and share the scene's scaling.
+   NEVER override background-position: JS supplies the precise atlas tile
+   coordinates for each symbol. Only the box size/offset is adjusted. */
+/* Nudge Neon 420 (H03) right while retaining its original size and atlas coordinate. */
+.mj-concept .mj-cell .mj-symbol-art.mj-art-neon420{
+ inset:15% 15%;
+ transform:translate(18%,0);
+}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-bar{
+ inset:21% 13% 21% 13%;
+ transform:translate(4%,1.5%);
+}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-joint{
+ inset:23% 14% 22% 14%;
+ transform:translate(2%,1.5%);
+}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-bong{
+ inset:13% 23% 14% 23%;
+ transform:translate(-2%,1.5%);
+}
+.mj-concept .mj-cell .mj-symbol-art.mj-art-lighter{
+ inset:14% 24% 14% 24%;
+ transform:translate(2%,1%);
+}
+/* While the reel is moving, retain existing blur/scroll animation. The
+   optical offsets apply consistently to moving and settled symbol cells. */

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>420 Wallet</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/420wallet-logo.svg?v=2" />
+  <link rel="apple-touch-icon" href="./assets/420wallet-logo.svg?v=2" />
+  <link rel="stylesheet" href="./design-tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./wallet-shell.css" />
+  <link rel="stylesheet" href="./arbitration-management.css" />
+</head>
+<body>
+  <a class="skip-link" href="#wallet-main">Skip to wallet content</a>
+  <div class="wallet-layout">
+    <aside class="sidebar" aria-label="Wallet navigation">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/420wallet-logo.svg?v=2" alt="" width="44" height="44" />
+        <div><strong>420Wallet</strong><small>420Integrated</small></div>
+      </div>
+      <nav id="wallet-section-nav" aria-label="Wallet sections" tabindex="0" aria-describedby="wallet-nav-hint">
+        <span class="nav-group-label">Wallet</span>
+        <button type="button" class="nav-item active" data-scroll-target="#overview" aria-current="page"><span aria-hidden="true" class="nav-mark">◈</span>Overview</button>
+        <button type="button" class="nav-item" data-scroll-target="#wallet-assets"><span aria-hidden="true" class="nav-mark">◉</span>Assets</button>
+        <button type="button" class="nav-item" data-scroll-target="#wallet-receive"><span aria-hidden="true" class="nav-mark">↓</span>Receive</button>
+        <button type="button" class="nav-item" data-scroll-target="#execution-panel"><span aria-hidden="true" class="nav-mark">↗</span>Send / Execute</button>
+        <button type="button" class="nav-item" data-scroll-target="#wallet-activity"><span aria-hidden="true" class="nav-mark">◷</span>Activity</button>
+        <span class="nav-group-label">Ecosystem</span>
+        <button type="button" class="nav-item" data-scroll-target="#services-section"><span aria-hidden="true" class="nav-mark">▦</span>420 Apps</button>
+        <button type="button" class="nav-item" data-scroll-target="#network-verification"><span aria-hidden="true" class="nav-mark">◎</span>Network &amp; Services</button>
+        <button type="button" class="nav-item" data-scroll-target="#names-management-panel"><span aria-hidden="true" class="nav-mark">#</span>420 Names</button>
+        <button type="button" class="nav-item" data-scroll-target="#identity-management-panel"><span aria-hidden="true" class="nav-mark">◎</span>Identity</button>
+        <button type="button" class="nav-item" data-scroll-target="#governance-management-panel"><span aria-hidden="true" class="nav-mark">◇</span>Governance</button>
+        <button type="button" class="nav-item" data-scroll-target="#arbitration-management-panel"><span aria-hidden="true" class="nav-mark">⚖</span>420 Arbitration</button>
+        <button type="button" class="nav-item" data-scroll-target="#stake-management-panel"><span aria-hidden="true" class="nav-mark">✦</span>420 Stake</button>
+        <span class="nav-group-label">Security</span>
+        <button type="button" class="nav-item" data-scroll-target="#security-centre"><span aria-hidden="true" class="nav-mark">✧</span>Security Centre</button>
+        <button type="button" class="nav-item" data-scroll-target="#capability-panel"><span aria-hidden="true" class="nav-mark">◇</span>Permissions</button>
+        <button type="button" class="nav-item" data-scroll-target="#session-panel"><span aria-hidden="true" class="nav-mark">⌘</span>Sessions</button>
+      </nav>
+      <p id="wallet-nav-hint" class="wallet-nav-hint">Use Tab to reach wallet sections. On a small screen, scroll this navigation horizontally to reveal more sections.</p>
+      <div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><span>Canonical account authority enforced by Wallet Core</span></div>
+    </aside>
+
+    <main id="wallet-main" class="shell" tabindex="-1">
+      <header class="topbar">
+        <div><p class="eyebrow">420Integrated / Wallet</p><h1>Your wallet, your control.</h1><p class="subtitle">Manage your assets and canonical Smart Account with confidence.</p></div>
+        <button id="connect" class="primary-action" type="button">Connect wallet</button>
+      </header>
+
+      <section id="wallet-420id-panel" class="panel" aria-labelledby="wallet-420id-heading" data-420id-app data-420id-enabled="false" hidden>
+        <div class="section-heading"><div><p class="eyebrow">420ID · separate application login</p><h2 id="wallet-420id-heading">Your 420ID session</h2></div></div>
+        <p class="muted">420ID authenticates this browser's application session. It cannot sign, select an on-chain account, authorize Governance votes or spend funds. Every transaction still needs your independently verified wallet and explicit approval.</p>
+        <div class="button-row">
+          <a data-420id-login class="ghost-button">Sign in with 420ID</a>
+          <button data-420id-logout type="button" hidden>Sign out of 420ID</button>
+          <button data-420id-refresh type="button">Recheck 420ID session</button>
+        </div>
+        <p data-420id-status role="status" aria-live="polite">420ID is unavailable until the app's confidential gateway is qualified.</p>
+      </section>
+
+      <section id="overview" class="wallet-overview" aria-labelledby="overview-heading">
+        <div class="wallet-overview-heading"><div><p class="eyebrow">Account overview</p><h2 id="overview-heading">Smart Account dashboard</h2></div><span class="status-pill" id="dashboard-account-state">Not connected</span></div>
+        <div class="wallet-overview-grid">
+          <div class="wallet-balance-card">
+            <p class="eyebrow">Native 420 · Smart Account</p>
+            <p id="dashboard-native-balance" class="wallet-balance-value" aria-live="polite">Unavailable</p>
+            <p id="dashboard-balance-context" class="wallet-balance-caption">Connect a controller and verify your Smart Account to read its balance.</p>
+            <div class="wallet-quick-actions" aria-label="Wallet quick actions">
+              <button type="button" class="primary-action" data-scroll-target="#execution-panel">Send 420</button>
+              <button type="button" class="ghost-button" data-scroll-target="#wallet-receive">Receive</button>
+              <button type="button" class="ghost-button" data-scroll-target="#wallet-assets">View assets</button>
+              <button type="button" class="ghost-button" data-scroll-target="#wallet-activity">Activity</button>
+            </div>
+          </div>
+          <div class="wallet-identity-card">
+            <p class="eyebrow">Canonical Smart Account</p>
+            <h3 id="smart-account">—</h3>
+            <p id="owner-line" class="muted">Connect a controller to discover your canonical SmartAccount420.</p>
+            <div class="hero-actions"><button id="create-account" type="button" hidden disabled>Create Smart Account</button><button class="ghost-button" data-copy-source="#receive-address" type="button" disabled>Copy address</button></div>
+            <div class="network-card"><span class="network-indicator" aria-hidden="true"></span><div><span class="label">Connected network</span><strong id="network">420 Integrated</strong><small id="rpc-status">Not checked</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-grid account-card wallet-account-metrics" aria-labelledby="account-heading">
+        <div><p class="label" id="account-heading">Controller</p><strong id="account">Not connected</strong></div>
+        <div><p class="label">On-chain owner</p><strong id="owner">—</strong></div>
+        <div><p class="label">Latest block</p><strong id="block">—</strong></div>
+        <div><p class="label">Controller native 420</p><strong id="dashboard-controller-balance">Unavailable</strong></div>
+      </section>
+
+      <section id="wallet-assets" class="wallet-assets-section" aria-labelledby="assets-heading">
+        <div class="section-heading"><div><p class="eyebrow">Portfolio</p><h2 id="assets-heading">Assets</h2></div><span class="section-kicker">Read-only chain state · balances shown per account</span></div>
+        <p class="wallet-section-help">Balances are displayed separately for your Smart Account and connected controller. No asset prices are assumed.</p>
+        <div id="portfolio" class="service-grid asset-grid" aria-live="polite" aria-atomic="false">Connect a wallet to load read-only balances.</div>
+      </section>
+      
+      <section id="wallet-receive" class="panel wallet-receive" aria-labelledby="receive-heading">
+        <div class="section-heading"><div><p class="eyebrow">Receiving assets</p><h2 id="receive-heading">Receive 420</h2></div><span class="section-kicker">Exact canonical Smart Account address</span></div>
+        <div class="wallet-receive-grid">
+          <div class="wallet-receive-address-card">
+            <p class="label">Smart Account address</p>
+            <output id="receive-address" class="wallet-address-value" aria-live="polite">Unavailable</output>
+            <p id="receive-status" class="muted" role="status" aria-live="polite" aria-atomic="true">Connect a controller and verify the network to discover a receiving address.</p>
+            <div class="button-row">
+              <button type="button" class="primary-action" id="copy-receive-address" data-copy-source="#receive-address" disabled>Copy full address</button>
+              <button type="button" class="ghost-button" data-scroll-target="#wallet-assets">View supported assets</button>
+            </div>
+          </div>
+          <aside class="wallet-receive-note" aria-label="Network safety information">
+            <h3>Check the network before receiving</h3>
+            <p>Only send supported assets on the approved 420Integrated network. Sending from another network can permanently lose funds.</p>
+            <p>Contract deployment and account discovery must be verified before we display the receiving address.</p>
+            <p class="wallet-plain-disclaimer">A QR code is not shown until a locally verified QR renderer is qualified. Copy the full address above instead.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="treasury-panel" class="panel" aria-labelledby="treasury-heading">
+        <div class="section-heading"><div><p class="eyebrow">Covered protocol · canonical authority</p><h2 id="treasury-heading">420 Treasury</h2></div></div>
+        <p id="treasury-availability" class="muted" role="status">Unavailable until qualified Registry configuration and network connection</p>
+        <p class="wallet-field-help">Treasury is a governed budget control plane, not custody. Governance actions are prepared for Civic review; release execution is available only to a configured, independently authorized operator.</p>
+        <label><span class="label">Disbursement ID (bytes32)</span><input id="treasury-id" autocomplete="off" spellcheck="false"/></label>
+        <div class="button-row"><button id="treasury-read" type="button" disabled>Read record</button><button id="treasury-preview-release" type="button" disabled>Simulate release</button><button id="treasury-submit-release" type="button" disabled>Approve release</button><button id="treasury-check-receipt" type="button" disabled>Check receipt</button></div>
+        <details class="wallet-advanced-details"><summary>Prepare governed Civic action</summary>
+          <p class="wallet-field-help">Use setAssetPolicy, createBudget, schedule or cancel. Numeric amounts and timestamps must be decimal strings. Copy the returned action into the exact Civic batch; this does not execute governance.</p>
+          <textarea id="treasury-action-input" rows="5" spellcheck="false" placeholder='{"kind":"cancel","disbursementId":"0x…"}'></textarea>
+          <button id="treasury-build-action" type="button" disabled>Prepare Civic action</button>
+        </details>
+        <p id="treasury-status" role="status" aria-live="polite"></p><pre id="treasury-output" class="wallet-address-break" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre>
+      </section>
+      <section id="execution-panel" class="panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Owner authority · simulation required</p><h2>Send / Execute</h2></div><span id="review-state" class="status-pill" data-state="idle">Awaiting simulation</span></div>
+        <p class="wallet-section-help">Prepare an asset transfer, simulate it, review the exact transaction, then approve it with your controller. No transfer occurs when you prepare or simulate.</p>
+        <ol class="wallet-send-steps" aria-label="Transaction steps"><li>1 · Enter transfer</li><li>2 · Simulate and review</li><li>3 · Approve and confirm</li></ol>
+
+        <div class="account-card">
+          <div class="section-heading"><div><p class="eyebrow">Guided send</p><h3>Send an asset</h3></div><span class="section-kicker">Builds a guarded execution request</span></div>
+          <div class="form-grid">
+            <label><span class="label">Asset</span><select id="send-asset"><option>420 · native</option></select></label>
+            <label><span class="label">Recipient (420Integrated address)</span><input id="send-recipient" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="0x…" aria-describedby="send-recipient-help" /><small id="send-recipient-help" class="wallet-field-help">Paste the full 42-character address. The wallet checks its format before preparing a transaction.</small></label>
+            <label><span class="label">Amount</span><input id="send-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="4.20" /></label>
+          </div>
+          <div class="section-heading"><p id="send-preview" class="muted" role="status" aria-live="polite" aria-atomic="true">Enter a recipient and amount, then prepare the guarded transaction.</p><button id="prepare-send" type="button">Prepare send</button></div>
+        </div>
+
+        <div class="split-panel">
+          <div class="form-card">
+            <p class="eyebrow">Simulate and approve</p>
+            <p class="wallet-section-help">After preparing a transfer, run the required simulation. Review the exact target, value and calldata before executing.</p>
+            <details id="wallet-advanced-execution" class="wallet-advanced-details">
+              <summary>Advanced transaction details</summary>
+              <p class="wallet-field-help">These technical fields are authoritative execution inputs. Editing them invalidates the previous simulation.</p>
+              <label><span class="label">Target address</span><input id="execute-target" type="text" autocomplete="off" placeholder="0x…" /></label>
+              <label><span class="label">Native value (wei)</span><input id="execute-value" type="text" inputmode="numeric" autocomplete="off" value="0" /></label>
+              <label><span class="label">Calldata</span><textarea id="execute-data" autocomplete="off" rows="5">0x</textarea></label>
+            </details>
+            <div class="button-row"><button id="simulate-execution" type="button" disabled>Simulate</button><button id="send-execution" class="primary-action" type="button" disabled>Execute</button></div>
+            <p class="wallet-field-help">Execution requires successful simulation, a separate confirmation, controller approval and canonical receipt verification.</p>
+          </div>
+          <aside class="review-card" aria-label="Transaction review">
+            <p class="eyebrow">Transaction review</p>
+            <dl><div><dt>Target</dt><dd id="review-target">—</dd></div><div><dt>Value</dt><dd id="review-value">0 wei</dd></div><div><dt>Selector</dt><dd id="review-selector">none</dd></div><div><dt>Calldata</dt><dd id="review-calldata">0 bytes</dd></div><div><dt>Estimated gas</dt><dd id="review-gas">Simulate first</dd></div></dl>
+            <div class="security-check"><span>✓</span><p><strong id="execution-authority">On-chain owner</strong><small>Wallet authority contracts are blocked as direct targets.</small></p></div>
+            <p class="simulation-line"><span class="label">Simulation</span><strong id="execute-simulation">Not simulated</strong></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="security-centre" class="wallet-security-centre" aria-labelledby="security-centre-heading">
+        <div class="section-heading"><div><p class="eyebrow">420Wallet · Account protection</p><h2 id="security-centre-heading">Security Centre</h2><p class="wallet-section-help">Review existing Wallet Core security features from one place. Availability is not proof of contract deployment or permission validity.</p></div></div>
+        <div class="wallet-security-overview" role="note"><div><p class="label">Controller</p><strong id="security-controller">Not connected</strong></div><div><p class="label">Smart Account</p><strong id="security-account">Not discovered</strong></div><div><p class="label">Account state</p><strong id="security-authority-status">Not verified</strong></div></div>
+        <div class="wallet-security-grid">
+          <article class="wallet-security-card"><div class="wallet-security-card-top"><span class="wallet-security-glyph" aria-hidden="true">◇</span><span id="security-capabilities-status" class="wallet-security-availability">Unavailable</span></div><h3>Capability permissions</h3><p>Review a known on-chain grant by ID, principal, scope, limits, usage and revocation state. A website connection is not the same as a grant.</p><button class="ghost-button" type="button" data-scroll-target="#capability-panel">Inspect capability</button></article>
+          <article class="wallet-security-card"><div class="wallet-security-card-top"><span class="wallet-security-glyph" aria-hidden="true">⌘</span><span id="security-sessions-status" class="wallet-security-availability">Unavailable</span></div><h3>Sessions and delegation</h3><p>Manage scoped session signers and the limits, period and expiry of their on-chain authorization. Execution remains nonce-, scope- and epoch-gated.</p><button class="ghost-button" type="button" data-scroll-target="#session-panel">Manage sessions</button></article>
+          <article class="wallet-security-card"><div class="wallet-security-card-top"><span class="wallet-security-glyph" aria-hidden="true">✦</span><span id="security-passkeys-status" class="wallet-security-availability">Unavailable</span></div><h3>Passkey security</h3><p>Review device credential enrollment and binding for this authorization epoch. Passkey operations still require their established WebAuthn and EntryPoint checks.</p><button class="ghost-button" type="button" data-scroll-target="#passkey-panel">Manage passkeys</button></article>
+          <article class="wallet-security-card"><div class="wallet-security-card-top"><span class="wallet-security-glyph" aria-hidden="true">↺</span><span id="security-recovery-status" class="wallet-security-availability">Unavailable</span></div><h3>Account recovery</h3><p>Inspect the recovery authority, pending ownership change and safety timelock. Confirm, cancel or finalize only through Wallet Core.</p><button class="ghost-button" type="button" data-scroll-target="#recovery-panel">Manage recovery</button></article>
+          <article id="security-connected-apps" class="wallet-security-card wallet-security-connected-apps"><div class="wallet-security-card-top"><span class="wallet-security-glyph" aria-hidden="true">▦</span><span class="wallet-security-availability">Inventory unavailable</span></div><h3>Connected applications</h3><p>This wallet web interface does not currently provide an authoritative inventory of connected website origins. No website is shown as authorized or disconnected without evidence.</p><p>Disconnecting a website does not revoke its separate on-chain capability grant. Inspect and revoke a known grant in Capability permissions.</p><button type="button" class="ghost-button" data-scroll-target="#services-section">Explore verified 420 apps</button></article>
+        </div>
+        <p id="security-centre-status" class="wallet-section-help" role="status">Security controls are shown when their feature gates permit them. Actions remain subject to canonical Wallet Core authorization.</p>
+      </section>
+
+      <section id="capability-panel" class="panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Security Centre / Canonical permissions</p><h2>Capability inspector</h2><p class="wallet-section-help">Grant inspection requires an exact ID. Revocation is an independently confirmed on-chain operation.</p></div></div>
+        <div class="account-card permission-grid">
+          <label><span class="label">Grant ID (bytes32)</span><input id="capability-grant-id" type="text" autocomplete="off" placeholder="0x…64 hex chars" /></label>
+          <div><p class="label">Capability Registry</p><strong id="capability-registry">—</strong></div>
+          <div><p class="label">Grant state</p><strong id="capability-state">Not inspected</strong></div>
+          <div><p class="label">Principal</p><strong id="capability-principal">—</strong></div>
+          <div><p class="label">Capability ID</p><strong id="capability-id">—</strong></div>
+          <div><p class="label">Scope hash</p><strong id="capability-scope">—</strong></div>
+          <div><p class="label">Limits / usage</p><strong id="capability-limits">—</strong></div>
+        </div>
+        <div class="button-row"><button id="inspect-capability" type="button" disabled>Inspect permission</button><button id="revoke-capability" class="danger-button" type="button" disabled>Revoke grant</button></div>
+      </section>
+
+      <section id="gas-sponsor-panel" class="panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Owner-controlled capability</p><h2>Gas sponsor grant</h2></div></div>
+        <div class="form-grid account-card">
+          <label><span class="label">Sponsor address</span><input id="sponsor-address" type="text" autocomplete="off" placeholder="0x…" /></label>
+          <label><span class="label">Operation ID (bytes32)</span><input id="sponsor-operation" type="text" autocomplete="off" placeholder="0x…64 hex chars" /></label>
+          <label><span class="label">Per-call limit</span><input id="sponsor-per-call" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Period limit</span><input id="sponsor-period-limit" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Period seconds</span><input id="sponsor-period-seconds" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Valid from</span><input id="sponsor-valid-from" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Valid until</span><input id="sponsor-valid-until" type="text" inputmode="numeric" value="0" /></label>
+        </div>
+        <button id="create-sponsor-grant" type="button" disabled>Create gas sponsor grant</button>
+      </section>
+
+      <section id="session-panel" class="panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">Security Centre / Delegated authorization</p><h2>Session key administration</h2><p class="wallet-section-help">Grant and revoke session authorization only within canonical epoch, target and spending policies.</p></div><span class="status-pill">Policy-gated EntryPoint420 transport</span></div>
+        <div class="form-grid account-card">
+          <label><span class="label">Session key address</span><input id="session-key" type="text" autocomplete="off" placeholder="0x…" /></label>
+          <label><span class="label">Scoped target</span><input id="session-target" type="text" autocomplete="off" placeholder="0x…" /></label>
+          <label><span class="label">Target selector</span><input id="session-selector" type="text" autocomplete="off" placeholder="0xa9059cbb" /></label>
+          <label><span class="label">Per-call limit</span><input id="session-per-call" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Period limit</span><input id="session-period-limit" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Period seconds</span><input id="session-period-seconds" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Valid from</span><input id="session-valid-from" type="text" inputmode="numeric" value="0" /></label>
+          <label><span class="label">Valid until</span><input id="session-valid-until" type="text" inputmode="numeric" value="0" /></label>
+        </div>
+        <div class="button-row"><button id="enable-session-key" type="button" disabled>Enable key</button><button id="revoke-session-key" type="button" disabled>Revoke key</button><button id="create-session-grant" type="button" disabled>Create session grant</button></div>
+      </section>
+
+      <section id="wallet-activity" class="panel" aria-labelledby="activity-heading">
+        <div class="section-heading"><div><p class="eyebrow">This browser session</p><h2 id="activity-heading">Activity</h2></div><span class="section-kicker">No private history storage</span></div>
+        <p class="wallet-section-help">Only wallet actions observed in this tab are shown. This is not a complete on-chain transaction history.</p>
+        <div class="wallet-activity-toolbar">
+          <label for="activity-filter" class="wallet-filter-label">Filter session activity</label>
+          <select id="activity-filter" aria-controls="activity-list">
+            <option value="all">All activity</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="reorganized">Reorganizations</option>
+          </select>
+        </div>
+        <div id="activity-list" class="activity-list" aria-live="polite" aria-atomic="false"></div>
+      </section>
+
+      <section id="network-verification" class="wallet-verification-section" aria-labelledby="verification-heading">
+        <div class="section-heading"><div>
+          <p class="eyebrow">420Integrated · Runtime evidence</p>
+          <h2 id="verification-heading">Network &amp; contract status</h2>
+          <p class="wallet-section-help">Connection, configured addresses, contract discovery and ecosystem manifest acceptance are separate checks. A configured address is not proof of a deployed, verified contract.</p>
+        </div></div>
+        <div id="verification-banner" class="wallet-verification-banner" role="status" data-state="loading">
+          <strong id="verification-banner-title">Checking wallet configuration</strong>
+          <span id="verification-banner-detail">Wallet Core must load approved runtime configuration before any network or contract status can be established.</span>
+        </div>
+        <div class="wallet-verification-grid" aria-label="Wallet runtime evidence">
+          <article class="wallet-verification-card"><p class="label">Wallet connection</p><strong id="verification-wallet">Checking</strong><small id="verification-wallet-detail">Waiting for wallet state</small></article>
+          <article class="wallet-verification-card"><p class="label">Expected chain and RPC</p><strong id="verification-network">Checking</strong><small id="verification-network-detail">Not verified</small></article>
+          <article class="wallet-verification-card"><p class="label">SmartAccountFactory420</p><strong id="verification-factory">Checking</strong><small id="verification-factory-detail">Deployment not verified</small></article>
+          <article class="wallet-verification-card"><p class="label">EntryPoint420</p><strong id="verification-entrypoint">Checking</strong><small id="verification-entrypoint-detail">Deployment not verified</small></article>
+          <article class="wallet-verification-card"><p class="label">CapabilityRegistry420</p><strong id="verification-registry">Checking</strong><small id="verification-registry-detail">Deployment not verified</small></article>
+          <article class="wallet-verification-card"><p class="label">Canonical Smart Account</p><strong id="verification-account">Checking</strong><small id="verification-account-detail">Discovery unavailable until configured</small></article>
+          <article class="wallet-verification-card"><p class="label">420Integrated ecosystem</p><strong id="verification-services">Checking</strong><small id="verification-services-detail">Waiting for manifest resolver</small></article>
+        </div>
+        <p class="wallet-verification-footnote">Live contract bytecode, deployment manifests, and network service readiness require their own authoritative qualification. No status on this page replaces Wallet Core safety checks.</p>
+      </section>
+
+      <section id="services-section">
+        <div class="section-heading"><div><p class="eyebrow">420Integrated ecosystem navigation</p><h2>Explore 420</h2></div></div>
+        <div id="services" class="service-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="security-note"><h2>Wallet Core security boundary</h2><p>Account creation is routed only through canonical SmartAccountFactory420. Guided sends and guarded owner batches compile into SmartAccount420 execution paths with mandatory simulation, authority-contract target blocking and canonical owner-state re-verification. Recovery mutation is guarded and timelocked. Scoped session execution is transported through EntryPoint420 with nonce, grant and authorization-epoch hardening.</p></section>
+
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready.</p>
+    </main>
+  </div>
+  <script type="module" src="./network-verification.js"></script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./names-management-ui.js"></script>
+  <script type="module" src="./identity-management-ui.js"></script>
+  <script type="module" src="./420id-session-ui.mjs"></script>
+   <script type="module" src="./governance-management-ui.js"></script>
+  <script type="module" src="./arbitration-management-ui.js"></script>
+  <script type="module" src="./stake-management-ui.js"></script>
+  <script type="module" src="./ui-v1.js"></script>
+  <script type="module" src="./wallet-shell.js"></script>
+  <script type="module" src="./security-centre.js"></script>
+  <script type="module" src="./session-execution-ui.js"></script>
+  <script type="module" src="./batch-execution-ui.js"></script>
+  <script type="module" src="./passkey-ui.js"></script>
+</body>
+</html>

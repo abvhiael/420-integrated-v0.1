@@ -1,0 +1,56 @@
+:root{--bg:#091610;--surface:#10241b;--surface-2:#18352a;--line:#315346;--text:#f5fbf6;--muted:#b5cec0;--brand-green:#50c779;--brand-yellow:#ffd247;color-scheme:dark;background:var(--bg)}
+body{background:radial-gradient(circle at 50% 0%,#194431 0%,#091610 55%,#07100c 100%);color:var(--text)}
+.app-header{background:rgba(7,26,17,.96);border-bottom:1px solid #32614c;box-shadow:0 5px 22px #0003}
+.brand{gap:12px;min-width:0}
+/* Render the exact approved mascot, optimized from the source PNG during the build. */
+.brand__mark{display:block;width:58px;height:58px;flex:none;overflow:hidden;border-radius:12px;background:#fff url('/bong-goggles-header-256.webp') center / contain no-repeat;border:2px solid #426a4e;box-shadow:0 2px 14px #0005;font-size:0;color:transparent}
+.brand strong{color:#f5fff7;font-size:1.12rem;letter-spacing:.01em}
+.brand small{color:#a9dac0}
+.app-nav__item:hover,.app-nav__item[aria-current="page"]{background:#1c4330;color:#eaffef}
+.app-nav__item[aria-current="page"]{box-shadow:inset 3px 0 0 var(--brand-green)}
+.route-heading .eyebrow{color:#9de9af}
+.ui-card,.feed-object,.profile-hero,.community-card{border-color:var(--line);background:var(--surface)}
+.ui-button--primary{background:#9aecab;color:#082414;border-color:#9aecab;font-weight:700}
+.ui-button--secondary,button.secondary{background:var(--surface-2);color:var(--text);border-color:var(--line)}
+.ui-button:focus-visible,.app-nav__item:focus-visible,.brand:focus-visible{outline:3px solid #ffe070;outline-offset:3px}
+.profile-banner{background:linear-gradient(135deg,#14402b,#2d7046)}
+.field textarea,.field select,.upload-state{background:#0b1c14;color:var(--text);border-color:var(--line)}
+.system-banner--info{background:#173b31;border-color:#407761}
+.app-nav--mobile{background:rgba(7,26,17,.97)}
+@media(max-width:760px){.brand__mark{width:44px;height:44px;border-radius:10px}.brand strong{font-size:1rem}.app-header{gap:8px}.app-nav__item[aria-current="page"]{box-shadow:inset 0 3px 0 var(--brand-green)}}
+@media(forced-colors:active){.brand__mark{border:1px solid CanvasText;font-size:.75rem;color:CanvasText;background-image:none}.app-nav__item[aria-current="page"]{outline:2px solid Highlight}}
+
+/* BG-WEB-2.1: presentation-only responsive homepage and navigation polish. */
+.app-layout{width:min(1480px,100%);grid-template-columns:208px minmax(0,1fr) 262px;gap:clamp(16px,2vw,30px);padding:clamp(16px,2.2vw,32px)}
+.app-header{padding:10px clamp(16px,2vw,32px)}
+.app-sidebar,.app-rail{top:92px}
+.app-nav--desktop{padding:12px;border:1px solid #254537;border-radius:20px;background:linear-gradient(180deg,#102a1f,#0c2118);box-shadow:0 12px 34px #0002}
+.app-nav--desktop .app-nav__item{min-height:46px;padding:10px 13px;font-weight:550;transition:background-color .15s ease,color .15s ease}
+.app-nav__item>span:first-child{display:inline-grid;place-items:center;flex:none;width:25px;height:25px;border-radius:8px;background:#ffffff0a;font-size:1rem}
+.app-nav__item[aria-current="page"]{background:linear-gradient(90deg,#285e43,#1b4330);color:#fff;box-shadow:inset 3px 0 0 #80df9b}
+.app-nav__item.is-locked:not([aria-current="page"]){opacity:.65}
+.canonical-handoffs{margin-top:12px;gap:9px}
+.canonical-handoffs a{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:11px}
+.app-content{max-width:860px;width:100%;margin:0 auto}
+.route-heading{display:grid;gap:4px;margin-bottom:22px;padding:4px 0 2px}
+.route-heading h1{font-weight:800;letter-spacing:-.045em;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.1}
+.route-heading .eyebrow{font-weight:750;letter-spacing:.18em}
+.home-surface{gap:20px}
+.home-surface>.ui-card,.home-surface>.composer,.home-surface>.feed-list{min-width:0}
+.home-surface .composer,.home-surface .feed-object,.home-surface>.ui-card{border-radius:20px;box-shadow:0 14px 36px #0002}
+.home-surface .composer{padding:clamp(16px,2vw,24px);background:linear-gradient(140deg,#143227,#10241b 70%)}
+.home-surface .composer h2{font-size:1.3rem;letter-spacing:-.02em}
+.home-surface textarea{min-height:90px;resize:vertical;line-height:1.55}
+.home-surface .field textarea:focus-visible,.home-surface .field select:focus-visible{outline:2px solid var(--brand-yellow);outline-offset:2px}
+.home-surface .feed-list{gap:16px}
+.home-surface .feed-object__header{padding:16px 18px}
+.home-surface .feed-object__body{padding:18px;overflow-wrap:anywhere}
+.home-surface .ui-empty{padding:clamp(22px,3vw,36px);border-color:#3c6954;background:#112b20}
+.app-rail .ui-card{border-radius:18px;background:linear-gradient(180deg,#11271d,#10221a);box-shadow:0 12px 30px #0002}
+.app-rail .ui-card h2{letter-spacing:-.01em}
+.system-banner--info{line-height:1.45;border-left:4px solid var(--brand-green)}
+@media(max-width:1100px){.app-layout{grid-template-columns:198px minmax(0,1fr)}.app-rail{display:none}}
+@media(max-width:760px){.app-header{padding:10px 14px}.app-layout{display:block;padding:18px 14px calc(98px + env(safe-area-inset-bottom))}.app-sidebar{display:none}.route-heading{margin-bottom:18px}.route-heading h1{font-size:2.15rem}.home-surface{gap:16px}.home-surface .composer{padding:16px}.app-nav--mobile{padding:7px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(8,30,19,.97);border-top:1px solid #36634b;box-shadow:0 -8px 28px #0006}.app-nav--mobile .app-nav__item{min-width:0;gap:4px;font-size:.68rem;font-weight:600}.app-nav--mobile .app-nav__item>span:first-child{width:27px;height:27px;font-size:1.15rem}.app-nav--mobile .app-nav__item[aria-current="page"]{border-radius:12px;box-shadow:inset 0 3px 0 #80df9b}}
+@media(max-width:380px){.account-chip{max-width:100px}.app-nav--mobile .app-nav__item{font-size:.61rem;padding:6px 2px}.brand strong{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.app-nav--desktop .app-nav__item{transition:none}}
+@media(forced-colors:active){.app-nav--desktop,.app-rail .ui-card,.home-surface .composer{border:1px solid CanvasText}.app-nav__item[aria-current="page"]{outline:2px solid Highlight;box-shadow:none}}

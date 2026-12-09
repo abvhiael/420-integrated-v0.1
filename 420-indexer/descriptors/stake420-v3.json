@@ -1,0 +1,45 @@
+{
+  "schema": "420-stake-release-descriptor-v1",
+  "descriptorVersion": 1,
+  "protocol": "420Stake",
+  "contracts": [
+    {
+      "contractName": "ValidatorRegistry",
+      "protocolVersion": 3,
+      "canonicalAddress": "0x0000000000000000000000000000000000000423",
+      "artifact": {
+        "path": "contracts/artifacts/ValidatorRegistry.govpre04.abi.json",
+        "gitBlobSha": "adce03428228e49621cbacd900ea32ca75af1484"
+      }
+    },
+    {
+      "contractName": "RewardController",
+      "protocolVersion": 3,
+      "canonicalAddress": "0x0000000000000000000000000000000000000420",
+      "artifact": {
+        "path": "contracts/artifacts/RewardController.v3.abi.json",
+        "gitBlobSha": "d03a376e93a638a394baada274cbf1e0517c3476"
+      }
+    }
+  ],
+  "requiredEvents": [
+    "CommunityValidatorReserveBound(address)",
+    "ProtocolCreditReceived(bytes32,address,uint256)",
+    "PendingProtocolCreditReturned(bytes32,uint256)",
+    "ValidatorRegistered(bytes32,address,address,uint256,uint256)",
+    "OwnedBondToppedUp(bytes32,uint256,uint256)",
+    "ProtocolCreditReplaced(bytes32,uint256,uint256,uint256)",
+    "ValidatorBondWithdrawn(bytes32,address,uint256,uint256)",
+    "ConsensusStateApplied(bytes32,uint8,uint8,uint64,uint64,uint64,uint64)",
+    "ExitNoticeApplied(bytes32,uint64,uint64)",
+    "SlashApplied(bytes32,uint8,uint8,uint256,uint256,bytes32,uint8)",
+    "RotationSnapshotApplied(uint64,uint256,uint16,uint16)",
+    "ActiveTargetChanged(uint16,uint16,uint64,bool)",
+    "RewardApplied(uint64,address,uint256,uint256,uint256,uint256)",
+    "SponsoredValidatorRewardAllocated(address,address,uint256,uint256)",
+    "CommunityRewardBackingReceived(address,uint256,uint256)",
+    "NativeRewardPaid(uint64,address,uint8,uint256)",
+    "CommunityRewardSettled(address,uint256,uint256)"
+  ],
+  "authority": "repository_descriptor_only_not_live_stake_authority"
+}

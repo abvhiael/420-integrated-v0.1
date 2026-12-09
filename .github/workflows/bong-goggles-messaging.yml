@@ -1,0 +1,41 @@
+name: Bong Goggles Messaging Verification
+
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-messaging-v1/**'
+      - 'bong-goggles/web/core/messaging*.js'
+      - 'bong-goggles/web/test/messaging.test.js'
+      - 'services/bong-goggles-indexer-v1/src/notificationPipeline.js'
+      - 'docs/BONG-GOGGLES-BG-14.md'
+      - '.github/workflows/bong-goggles-messaging.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-messaging:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: services/bong-goggles-messaging-v1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.0'
+      - name: Verify exact qualification head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Run messaging and Indexer privacy tests
+        working-directory: .
+        run: |
+          node --test bong-goggles/web/test/messaging.test.js \
+            services/bong-goggles-messaging-v1/test/*.test.js \
+            services/bong-goggles-indexer-v1/test/notificationGamesMessaging.test.js

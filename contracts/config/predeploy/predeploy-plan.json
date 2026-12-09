@@ -1,0 +1,340 @@
+{
+  "namespace_authority": "contracts/config/genesis-address-namespace.json",
+  "namespace_policy": "FROZEN_STEP6_2_PRESERVED",
+  "predeploys": [
+    {
+      "address": "0x0000000000000000000000000000000000000420",
+      "artifact": "contracts/artifacts/RewardController.json",
+      "artifact_status": "STAKE_AUDIT_7_ARTIFACT_READY",
+      "constructor_strategy": "DIRECT_GENESIS_RUNTIME_AND_STORAGE_MATERIALIZATION",
+      "name": "RewardController",
+      "notes": "STAKE-AUDIT-7 deterministic offline Genesis runtime/storage materialization; live deployment verification remains STAKE-AUDIT-8.",
+      "predeploy_state": "contracts/config/predeploy/RewardController-predeploy-state.json",
+      "runtime_code_hash": "0xc1468f48a745511b99577d9381462fc75b2357725d58c59cd5102cc6fd0df30d",
+      "source": "system/RewardController.sol",
+      "source_blob_sha1": "012c9e24b4e7a37ca89aad1c887529a19c70bb16",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000421",
+      "artifact": "contracts/artifacts/AttentionTreasury.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AttentionTreasury",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/AttentionTreasury.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000422",
+      "artifact": "contracts/artifacts/DevelopmentTreasury.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "DevelopmentTreasury",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/DevelopmentTreasury.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000423",
+      "artifact": "contracts/artifacts/ValidatorRegistry.json",
+      "artifact_status": "STAKE_AUDIT_7_ARTIFACT_READY",
+      "constructor_strategy": "DIRECT_GENESIS_RUNTIME_AND_STORAGE_MATERIALIZATION",
+      "name": "ValidatorRegistry",
+      "notes": "STAKE-AUDIT-7 deterministic offline Genesis runtime/storage materialization; live deployment verification remains STAKE-AUDIT-8.",
+      "predeploy_state": "contracts/config/predeploy/ValidatorRegistry-predeploy-state.json",
+      "runtime_code_hash": "0x9f67ac365954920c3e06a73a0af5cb2f114bf504108cec9ea3a516bc8d32731b",
+      "source": "system/ValidatorRegistry.sol",
+      "source_blob_sha1": "e534624f007024d65fcbb9e0f730bafbb8077767",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000424",
+      "artifact": "contracts/artifacts/ProtocolReserve.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "ProtocolReserve",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/ProtocolReserve.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000425",
+      "artifact": "contracts/artifacts/CommunityValidatorReserve.json",
+      "artifact_status": "STAKE_AUDIT_7_ARTIFACT_READY",
+      "constructor_strategy": "DIRECT_GENESIS_RUNTIME_AND_STORAGE_MATERIALIZATION",
+      "name": "CommunityValidatorReserve",
+      "notes": "STAKE-AUDIT-7 deterministic offline Genesis runtime/storage materialization; live deployment verification remains STAKE-AUDIT-8.",
+      "predeploy_state": "contracts/config/predeploy/CommunityValidatorReserve-predeploy-state.json",
+      "runtime_code_hash": "0xbba4f158ad05a0397a8a711dee181f2f3035e374d063293f06786393dd69b90e",
+      "source": "system/CommunityValidatorReserve.sol",
+      "source_blob_sha1": "6ae1657a5ab45e97c76013ea45a310ae8fcd411c",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000426",
+      "artifact": "contracts/artifacts/CommunityRewardReserve.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "CommunityRewardReserve",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/CommunityRewardReserve.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000427",
+      "artifact": "contracts/artifacts/FounderVestingRegistry.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "FounderVestingRegistry",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/FounderVestingRegistry.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000428",
+      "artifact": "contracts/artifacts/RandomnessRegistry.json",
+      "compiler_runtime_template_sha256": "530bbc0a72108e2965c9be94d94716eab93612193c467d88b27ad28e16b6bb17",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "RandomnessRegistry",
+      "notes": "RANDOM-AUDIT-3: canonical generalized 420Random registry; governanceTimelock immutable materialized to 0x0429 from compiler-reported references; constructor has no mutable storage writes; randomnessRouter begins zero and _records empty. Live deployment/binding remains later audit work.",
+      "predeploy_state": "contracts/config/predeploy/RandomnessRegistry-predeploy-state.json",
+      "runtime_code_hash": "0x0c921ab8b2282ea3ed2d7f64b5ca0f6ecb54c67d52e421a347a1449d43e8345a",
+      "source": "randomness/RandomnessRegistry.sol",
+      "source_blob_sha1": "4f5548314eb37c7c52f8199560439f97c6c837ce",
+      "status": "RANDOM_AUDIT_3_ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000429",
+      "artifact": "contracts/artifacts/GovernanceTimelock.json",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_AND_STORAGE_MATERIALIZATION",
+      "name": "GovernanceTimelock",
+      "notes": "GOV-AUDIT-6 exact runtime and constructor state materialized from pinned compiler outputs.",
+      "predeploy_state": "contracts/config/predeploy/GovernanceTimelock-predeploy-state.json",
+      "runtime_code_hash": "0x9f3b61e71f625ee8bc36d62ccfd261aa7d6998bd073e784c1141cb619f777ed4",
+      "source": "governance/GovernanceTimelock.sol",
+      "source_blob_sha1": "e972f80fc023baa2e48d2a1a938c0edba11e4437",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042a",
+      "artifact": "contracts/artifacts/PublicDistributionVault.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "PublicDistributionVault",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/PublicDistributionVault.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042b",
+      "artifact": "contracts/artifacts/GenesisDEXFactory.json",
+      "compiler_runtime_template_keccak256": "0x2e9c0c4a7fbcf8bcdb3c38fda23c886bd7af446c1598d59ba807e2aae154d60f",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "GenesisDEXFactory",
+      "notes": "SWAP-AUDIT-6: deterministic Solidity 0.8.24/Cancun runtime and empty mutable storage materialized from frozen GovernanceTimelock, ProtocolRegistry and canonical global genesisConfigHash. Live deployment verification remains SWAP-AUDIT-7/8.",
+      "predeploy_state": "contracts/config/predeploy/GenesisDEXFactory-predeploy-state.json",
+      "runtime_code_hash": "0x519e5cdd3cd37335c124a2d27b48a2e9bc3594eba7ee3b32daa0e599e18a88d2",
+      "source": "swap/GenesisDEXFactory.sol",
+      "source_blob_sha1": "70f996054cae7dc1c8620cffa40628a4ceb930cd",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042c",
+      "artifact": "contracts/artifacts/PublicBatchAuction.json",
+      "compiler_runtime_template_keccak256": "0x8402f58df988b874eb7a1d3e3c05ca471e5de8dbecd987454c53ef139991da98",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "PublicBatchAuction",
+      "notes": "SWAP-AUDIT-6: deterministic Solidity 0.8.24/Cancun runtime and empty mutable storage materialized from frozen GovernanceTimelock, ProtocolRegistry and canonical global genesisConfigHash. Live deployment verification remains SWAP-AUDIT-7/8.",
+      "predeploy_state": "contracts/config/predeploy/PublicBatchAuction-predeploy-state.json",
+      "runtime_code_hash": "0xf794f35a60d71f93c948b889f100223a3336355ca37d3468a47519721b8adcec",
+      "source": "swap/PublicBatchAuction.sol",
+      "source_blob_sha1": "403f502898ad445d38075bfb648a64fe73fc8f29",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042d",
+      "artifact": "contracts/artifacts/TWAPOracle.json",
+      "compiler_runtime_template_keccak256": "0x43b55b63656c9a0b3c6ed863298fe4baf9fa0f28afa511e62de79d697b429865",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "TWAPOracle",
+      "notes": "SWAP-AUDIT-6: deterministic Solidity 0.8.24/Cancun runtime and empty mutable storage materialized from frozen GovernanceTimelock, ProtocolRegistry and canonical global genesisConfigHash. Live deployment verification remains SWAP-AUDIT-7/8.",
+      "predeploy_state": "contracts/config/predeploy/TWAPOracle-predeploy-state.json",
+      "runtime_code_hash": "0x6937dd180dbfd2470b33d9d4912d35f95c44334bf6af19e116edd1c7f9adfebe",
+      "source": "swap/TWAPOracle.sol",
+      "source_blob_sha1": "55802efd2331c6278ca4482f116c72e7cc590466",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042e",
+      "artifact": "contracts/artifacts/ValidatorBootstrapReserve.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "ValidatorBootstrapReserve",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/ValidatorBootstrapReserve.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000042f",
+      "artifact": "contracts/artifacts/AIProviderRegistry.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AIProviderRegistry",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "ai/AIProviderRegistry.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000430",
+      "artifact": "contracts/artifacts/AIModelRegistry.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AIModelRegistry",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "ai/AIModelRegistry.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000431",
+      "artifact": "contracts/artifacts/AIJobManager.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AIJobManager",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "ai/AIJobManager.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000432",
+      "artifact": "contracts/artifacts/AIJobEscrow.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AIJobEscrow",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "ai/AIJobEscrow.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000433",
+      "artifact": "contracts/artifacts/AIReputationRegistry.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "AIReputationRegistry",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "ai/AIReputationRegistry.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000434",
+      "artifact": "contracts/artifacts/ProtocolRegistry.json",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "ProtocolRegistry",
+      "notes": "REG-AUDIT-5: pinned Solidity 0.8.24/Cancun runtime retained; governanceTimelock immutable materialized to 0x0429 from compiler immutableReferences; constructor mutable storage is empty with canonical empty storage root. Live deployment verification remains REG-AUDIT-8.",
+      "predeploy_state": "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json",
+      "runtime_code_hash": "0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330",
+      "source": "apps/ProtocolRegistry.sol",
+      "source_blob_sha1": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000435",
+      "artifact": "contracts/artifacts/Names420.json",
+      "artifact_payload_sha256": "c40970d3a04503309f9467eaca00c915f5ce3dd1e993c2df3318aa6cd149ab2c",
+      "compiler_runtime_template_sha256": "7b34c5506c526d9c7015d4d2c4514cacac585bd571050a53655ea2270d1210bd",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "Names420",
+      "notes": "NAMES-AUDIT-6: governanceTimelock immutable materialized to 0x0429 at the compiler-reported 32-byte reference; constructor performs no mutable storage writes; records/commitments/primaryNameByAddress begin empty; final runtime hash and empty storage root are retained in Names420 predeploy state. Live deployment verification remains NAMES-AUDIT-9.",
+      "predeploy_state": "contracts/config/predeploy/Names420-predeploy-state.json",
+      "runtime_code_hash": "0xa974fffd3a40e7f28db41e4ae30656b33789d2483b18b47c809ce2385de709b7",
+      "source": "apps/Names420.sol",
+      "source_blob_sha1": "4cb9b06b4a3febb3bf024c087f3ade1eebdcf31d",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000436",
+      "artifact": "contracts/artifacts/Identity420.json",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "Identity420",
+      "notes": "ID-AUDIT-5: pinned Solidity 0.8.24/Cancun runtime materialized from retained ID-AUDIT-4 artifact; governanceTimelock immutable patched to 0x0429 from compiler immutableReferences; mutable Genesis storage is explicitly empty. Live-chain verification remains ID-AUDIT-9.",
+      "predeploy_state": "contracts/config/predeploy/Identity420-predeploy-state.json",
+      "runtime_code_hash": "0xda0fcd565d7aea6590b3e0ec468f7b99af50138b62527e770ca367a57e6cfd86",
+      "source": "apps/Identity420.sol",
+      "source_blob_sha1": "9d6bbfecf6cbb406312138acc735c5390513cd5a",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000437",
+      "artifact": "contracts/artifacts/Governance420.json",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_AND_STORAGE_MATERIALIZATION",
+      "name": "Governance420",
+      "notes": "GOV-AUDIT-6 exact runtime and constructor state materialized from pinned compiler outputs.",
+      "predeploy_state": "contracts/config/predeploy/Governance420-predeploy-state.json",
+      "runtime_code_hash": "0xa24c01291937a88fbb95466a97b82def07f30d4a9d405a9ad337cb701a42ff04",
+      "source": "governance/Governance420.sol",
+      "source_blob_sha1": "e7f3f4e822f9addf8373aade670f02edf5670072",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000438",
+      "artifact": "contracts/artifacts/VerifiedGateway420.json",
+      "artifact_status": "BRIDGE_AUDIT_12_ARTIFACT_READY",
+      "constructor_strategy": "EXECUTE_CONSTRUCTOR_AND_MATERIALIZE_RUNTIME_IMMUTABLES_AND_STORAGE",
+      "name": "VerifiedGateway420",
+      "notes": "BRIDGE-AUDIT-12: canonical V3 constructor runtime and empty storage qualified locally; disabled until existing governance/route admission qualification. Live network acceptance remains testnet work.",
+      "predeploy_state": "contracts/config/predeploy/VerifiedGateway420-predeploy-state.json",
+      "runtime_code_hash": "0x0394edbbc023e40f8989513baba196c1c968d2f8b139da87add95b33433f8c41",
+      "source": "bridge/VerifiedGateway420.sol",
+      "source_blob_sha1": "dfb0f95ef701143469718bb397453cc28b541e11",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000439",
+      "artifact": "contracts/artifacts/ApprovedQuoteAssetRegistry.json",
+      "compiler_runtime_template_keccak256": "0x06bc16d6c6b3a78d4c81aa4588e74f71e9c441dffa4cecb6668cc2b3c061222b",
+      "constructor_strategy": "DIRECT_GENESIS_IMMUTABLE_MATERIALIZATION",
+      "name": "ApprovedQuoteAssetRegistry",
+      "notes": "SWAP-AUDIT-6: deterministic Solidity 0.8.24/Cancun runtime and empty mutable storage materialized from frozen GovernanceTimelock, ProtocolRegistry and canonical global genesisConfigHash. Live deployment verification remains SWAP-AUDIT-7/8.",
+      "predeploy_state": "contracts/config/predeploy/ApprovedQuoteAssetRegistry-predeploy-state.json",
+      "runtime_code_hash": "0x67f5eb0d0d65f5ae1ef8eac7ece468ab1d013829a75aaf74d68b657c11c569f1",
+      "source": "swap/ApprovedQuoteAssetRegistry.sol",
+      "source_blob_sha1": "c374a9754eb9aadef96a2b761788df1dbc33e69e",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000043a",
+      "artifact": "contracts/artifacts/Stake420.json",
+      "artifact_status": "STAKE_AUDIT_7_ARTIFACT_READY",
+      "constructor_strategy": "DIRECT_GENESIS_RUNTIME_AND_STORAGE_MATERIALIZATION",
+      "name": "Stake420",
+      "notes": "STAKE-AUDIT-7 deterministic offline Genesis runtime/storage materialization; live deployment verification remains STAKE-AUDIT-8.",
+      "predeploy_state": "contracts/config/predeploy/Stake420-predeploy-state.json",
+      "runtime_code_hash": "0x7de1130ee3db2866b6ea0a88de44d5699cec5444a0010c03e9a6b4f13a4be8ea",
+      "source": "apps/Stake420.sol",
+      "source_blob_sha1": "e26b6ec304bb9db2742796821caa0e549a145bba",
+      "status": "ARTIFACT_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000043b",
+      "artifact": "contracts/artifacts/CannaseurCampaignRegistry.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "CannaseurCampaignRegistry",
+      "notes": "Runtime bytecode and storage must be generated from pinned compiler artifacts.",
+      "source": "system/CannaseurCampaignRegistry.sol",
+      "status": "SOURCE_READY"
+    },
+    {
+      "address": "0x000000000000000000000000000000000000043c",
+      "artifact": "contracts/artifacts/ConsensusSystemCall420.json",
+      "constructor_strategy": "GENESIS_STORAGE_INITIALIZATION",
+      "name": "ConsensusSystemCall420",
+      "notes": "Runtime bytecode is placed at 0x043c. Gateway trusts only go-ethereum params.SystemAddress; ValidatorRegistry and RewardController bind their consensus-system caller to 0x043c.",
+      "source": "system/ConsensusSystemCall420.sol",
+      "status": "SOURCE_READY"
+    }
+  ],
+  "rules": [
+    "Runtime bytecode, not creation bytecode, is written to genesis alloc.code.",
+    "Constructor effects must be represented explicitly in genesis storage because constructors do not execute for direct predeploy placement.",
+    "Every predeploy must have a compiled runtime code hash and storage root manifest before launch.",
+    "Address collisions or missing artifacts are fatal.",
+    "Genesis generator must never infer storage layouts from source text.",
+    "ConsensusSystemCall420 MUST be present at 0x043c before ValidatorRegistry or RewardController consensus writes can succeed."
+  ],
+  "schema": "420-genesis-predeploy-plan-v1",
+  "solidity": {
+    "evm_version": "cancun",
+    "optimizer": true,
+    "optimizer_runs": 200,
+    "version": "0.8.24"
+  },
+  "status": "FROZEN_ADDRESS_MAP_ARTIFACTS_PENDING"
+}

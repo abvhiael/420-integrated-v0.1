@@ -1,0 +1,15 @@
+{
+  "name": "@420integrated/wallet-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-qualified.mjs && node scripts/check-passkey-runtime.mjs",
+    "generate:runtime": "node scripts/generate-runtime-config.mjs",
+    "qualify:testnet": "node scripts/qualify-live-testnet.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

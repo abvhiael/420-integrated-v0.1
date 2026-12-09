@@ -1,0 +1,43 @@
+name: RANDOM-AUDIT-5.2 Indexer adversarial qualification
+on:
+  pull_request:
+    paths:
+      - '420-indexer/src/bet-randomness-provenance.ts'
+      - '420-indexer/src/randomness-descriptors.ts'
+      - '420-indexer/src/protocol-projections.ts'
+      - '420-indexer/src/protocol-decoder.ts'
+      - '420-indexer/test/bet-randomness-adversarial.test.ts'
+      - '.github/workflows/random-audit-5-2-indexer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 420-indexer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Execute adversarial cases
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/random-indexer
+          git rev-parse HEAD > /tmp/random-indexer/qualified-sha.txt
+          node --test dist/test/bet-randomness-adversarial.test.js dist/test/randomness420-release-descriptor.test.js | tee /tmp/random-indexer/results.tap
+          grep -Eq '^# tests [2-9][0-9]$' /tmp/random-indexer/results.tap
+          grep -Eq '^# fail 0$' /tmp/random-indexer/results.tap
+          (cd /tmp/random-indexer && sha256sum qualified-sha.txt results.tap > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: random-audit-5-2-indexer
+          path: /tmp/random-indexer
+          if-no-files-found: error

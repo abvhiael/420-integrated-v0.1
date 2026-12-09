@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "archive_count": 14,
+  "original_zip_bytes": 49248915,
+  "archive_members": 114,
+  "internal_sha256_matches": 90,
+  "png_decode_checks": 64,
+  "embedded_head_matches": 11,
+  "consolidated_archive": {
+    "filename": "DM-6.5-consolidated-evidence.zip",
+    "sha256": "1420a197123d152f74919d57b7b84e735ea0b1654cb484fd3690b97d2d1949a5",
+    "bytes": 49257848,
+    "library_file_id": "libfile_5d9060d78ddc81919ebc843b710c6d4b",
+    "library_path": "/420integrated/Qualification/DM-6.5-consolidated-evidence.zip"
+  },
+  "verification_scope": "Independent Python hashlib, ZIP CRC, manifest member SHA-256, PNG verify and full decode, embedded HEAD matching, outer ZIP reopening and manifest rehash. Three shared archives have no internal SHA-256 manifest; original ZIP digest and CRC verified. Standalone execution logs retained separately on this branch, not inside binary bundle.",
+  "candidate": "1fafba098d6bd80620e85256eff9a9dbfec747f4",
+  "merge": "5c59a52e889165d5352afe8c539ad1163b875e63",
+  "historical_run_ids": [
+    47881349018,
+    47891788099,
+    47905690779,
+    47916726059,
+    47905691622,
+    47905691218
+  ]
+}

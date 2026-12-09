@@ -1,0 +1,32 @@
+name: 420Wallet W15.2 Authorization Boundaries
+
+on:
+  pull_request:
+    paths:
+      - 'contracts/test/WalletAuthorizationBoundaries420.t.sol'
+      - 'contracts/src/accounts/**'
+      - 'contracts/src/system/CapabilityRegistry420.sol'
+      - '.github/workflows/wallet-w15-2-authorization-boundaries.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  authorization-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Verify exact qualification head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Qualify actual Wallet authorization dependency closure
+        run: |
+          python scripts/qualify-resource-solidity.py --stage "$RUNNER_TEMP/wallet-auth" --owner test/WalletAuthorizationBoundaries420.t.sol
+          forge test --root "$RUNNER_TEMP/wallet-auth" --match-path test/WalletAuthorizationBoundaries420.t.sol -vv

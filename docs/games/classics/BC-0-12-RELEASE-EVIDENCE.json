@@ -1,0 +1,41 @@
+{
+  "schema": "bc-0-12-release-evidence-v1",
+  "games": {
+    "labyrinth-cribbage": {
+      "gameId": "labyrinth-cribbage",
+      "sourceSha": "c72a04a14df938be8c9466aa7cc71ac254353af0",
+      "rulesHash": "9eed3af244d95dd1757b2ce82c1f66d85581a9b0656e0f36eba825cf8ddbc791",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
+    },
+    "chess": {
+      "gameId": "chess",
+      "sourceSha": "0c9760f30bdee9a3c04a36691d2b6c56d476b18e",
+      "rulesHash": "fe037f8feae11b0b7284407cdd334ad6f11ed4bcbd37c7506f815bdcb2bad526",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
+    },
+    "scrabble": {
+      "gameId": "scrabble",
+      "sourceSha": "53dcc20ee6301367885397d7b658fcdc11cabe49",
+      "rulesHash": "9d99898d37c674270cf386bfde04b877b3c835aafc53c2e4c26be45d4ab174a6",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
+    },
+    "backgammon": {
+      "gameId": "backgammon",
+      "sourceSha": "064d215949b886f631d2162db5179ce817eee71a",
+      "rulesHash": "a90d2d46306434d70c11d0a3d8113e20c4fd349add7a416acc7b27f68dde125a",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
+    }
+  }
+}

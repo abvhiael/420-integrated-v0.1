@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a14">
+  <title>420 Wallet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wallet-app">
+    <a class="skip-link" href="#primary-content">Skip to wallet content</a>
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><b>420</b></span><div><strong>420<span class="brand-green">Wallet</span></strong><small>420 INTEGRATED</small></div></div>
+      <button id="header-settings" class="icon-button" type="button" aria-label="Network and wallet settings" title="Settings">⚙</button>
+    </header>
+
+    <main id="primary-content" tabindex="-1">
+      <section id="dashboard" class="view" aria-labelledby="dashboard-title">
+        <div class="topline"><span class="eyebrow">MY WALLET</span><span id="network-pill" class="network-pill warning"><span class="status-dot"></span><span id="network-label">Checking network</span></span></div>
+        <h1 id="dashboard-title" class="screen-title">Overview</h1>
+        <div id="vault-banner" class="vault-banner"><div><strong id="vault-title">Secure wallet</strong><span id="vault-description">Create or unlock your encrypted wallet.</span></div><button id="open-wallet" type="button" class="secondary">Open vault</button></div>
+        <div class="account-panel">
+          <div class="account-head"><span class="eyebrow">SELECTED EVM ACCOUNT</span><button id="copy-account" class="quiet-button" type="button" disabled>Copy <span aria-hidden="true">⧉</span></button></div>
+          <label class="sr-only" for="account-select">Controller account</label>
+          <select id="account-select" aria-label="Select controller account" disabled><option>Connect an account</option></select>
+          <div id="account-address" class="account-address" aria-live="polite">No verified wallet address</div>
+          <span id="account-state" class="account-footnote">SmartAccount verification required</span>
+          <div class="balance-label">NATIVE BALANCE</div>
+          <div class="balance-line"><span id="native-balance" class="balance-number">—</span><span class="currency" id="native-symbol">420</span></div>
+          <p class="balance-detail" id="balance-note">Actual network balances will appear here when your account and chain are verified.</p>
+        </div>
+        <div class="quick-actions" aria-label="Wallet actions">
+          <button id="quick-send" class="action" type="button" disabled><span class="action-icon" aria-hidden="true">↗</span><span>Send</span></button>
+          <button id="quick-receive" class="action" type="button" disabled><span class="action-icon" aria-hidden="true">↙</span><span>Receive</span></button>
+          <button id="quick-activity" class="action" type="button"><span class="action-icon" aria-hidden="true">◷</span><span>Activity</span></button>
+          <button id="quick-refresh" class="action" type="button"><span class="action-icon" aria-hidden="true">↻</span><span>Refresh</span></button>
+        </div>
+        <div class="section-head"><h2>Assets</h2><span class="subtle">On-chain balances</span></div>
+        <div class="portfolio-tabs" role="group" aria-label="Portfolio sections">
+          <button type="button" id="tab-tokens" class="secondary">Tokens</button>
+          <button type="button" id="tab-nfts" class="secondary">NFTs</button>
+          <button type="button" id="tab-activity" class="secondary">Activity</button>
+        </div>
+        <p id="portfolio-status" class="notice" role="status">Portfolio has not been verified.</p>
+        <button id="discover-assets" type="button" class="secondary">Discover tokens and NFTs (recent blocks)</button>
+        <button id="portfolio-refresh" type="button" class="secondary">Refresh portfolio</button>
+        <button id="show-hidden-assets" type="button" class="secondary" aria-pressed="false">Show hidden/spam tokens</button>
+        <div class="portfolio-price" id="portfolio-fiat" aria-live="polite">Fiat value unavailable without verified quotes.</div>
+        <div class="network-assets"><button id="aggregate-assets" type="button" class="secondary">Balances across enabled networks</button><div id="aggregate-list" aria-live="polite"></div></div>
+        <div id="asset-list" class="asset-list" aria-live="polite"><p class="empty">Checking your wallet…</p></div>
+        <div class="notice" id="dashboard-notice" role="status">Wallet status will appear here.</div>
+      </section>
+
+      <section id="nfts-view" class="view" hidden aria-labelledby="nfts-title">
+        <div class="topline"><span class="eyebrow">COLLECTIBLES</span><span class="chip">VERIFIED OWNERSHIP</span></div>
+        <h1 id="nfts-title" class="screen-title">NFTs</h1>
+        <p class="intro">ERC-721 ownerOf and ERC-1155 balanceOf are checked against the current chain. Discovery scans bounded event windows, not a complete chain-wide inventory. Metadata is never proof of ownership.</p>
+        <p id="nft-index-status" class="notice">Discover collectibles to scan the next supported block window.</p>
+        <form id="nft-import-form" class="settings-panel">
+          <h2>Add a known collectible</h2>
+          <p class="intro">Older or 420Integrated game NFTs can be imported from a contract and token ID, but only after current ownerOf/balanceOf verification.</p>
+          <label for="nft-import-standard">NFT standard</label>
+          <select id="nft-import-standard"><option value="ERC721">ERC-721</option><option value="ERC1155">ERC-1155</option></select>
+          <label for="nft-import-contract">Contract address</label>
+          <input id="nft-import-contract" type="text" pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" required spellcheck="false" autocomplete="off">
+          <label for="nft-import-id">Token ID (unsigned decimal)</label>
+          <input id="nft-import-id" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="42" required spellcheck="false" autocomplete="off">
+          <button type="submit" class="secondary wide">Verify and add to my collection</button>
+        </form>
+        <button id="nfts-show-hidden" type="button" class="secondary" aria-pressed="false">Show hidden/spam NFTs</button>
+        <button id="nfts-refresh" type="button" class="secondary">Check NFT ownership</button>
+        <div class="review-actions">
+          <button id="nfts-scan-recent" type="button" class="secondary">Scan next recent events</button>
+          <button id="nfts-scan-older" type="button" class="secondary">Backfill older history</button>
+        </div>
+        <div id="nft-list" class="stack" aria-live="polite"><p class="empty">No verified NFTs found.</p></div>
+      </section>
+
+      <section id="nft-detail-view" class="view" hidden aria-labelledby="nft-detail-title">
+        <button type="button" class="back-button" data-back>‹ Collections</button>
+        <h1 id="nft-detail-title" class="screen-title">NFT details</h1>
+        <p id="nft-detail-status" class="notice" role="status" aria-live="polite">On-chain ownership required.</p>
+        <div id="nft-detail-facts" class="stack"></div>
+        <div id="nft-detail-metadata" class="stack"></div>
+        <button id="nft-load-metadata" type="button" class="secondary wide">Load untrusted metadata text (external request)</button>
+        <div class="review-actions">
+          <button id="nft-hide" type="button" class="secondary">Hide collectible</button>
+          <button id="nft-spam" type="button" class="secondary">Mark as spam</button>
+        </div>
+        <form id="nft-action-form" class="settings-panel">
+          <h2>Review on-chain action</h2>
+          <label for="nft-action">Action</label>
+          <select id="nft-action">
+            <option value="transfer">Safe transfer</option>
+            <option value="approve">Approve operator</option>
+            <option value="revoke">Revoke operator</option>
+          </select>
+          <label for="nft-recipient">Recipient / operator (EVM address)</label>
+          <input id="nft-recipient" type="text" pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" required autocomplete="off" spellcheck="false">
+          <label for="nft-quantity">Quantity (ERC-721: 1)</label>
+          <input id="nft-quantity" type="number" min="1" step="1" value="1" required>
+          <label for="nft-collection-wide"><input id="nft-collection-wide" type="checkbox">
+            Collection-wide approval — gives this operator permission for all NFTs in this collection</label>
+          <button id="nft-inspect-approval" type="button" class="secondary wide">Inspect on-chain approval state</button>
+          <p id="nft-approval-status" class="notice" role="status">On-chain operator approval has not been inspected.</p>
+          <button id="nft-review-button" class="primary wide" type="submit">Review transaction and network fees</button>
+        </form>
+        <div id="nft-review" class="review-box" hidden>
+          <h2>Confirm NFT action</h2>
+          <p id="nft-review-warning" class="notice warn"></p>
+          <div id="nft-review-details" class="stack"></div>
+          <label for="nft-review-ack"><input id="nft-review-ack" type="checkbox">
+            I checked the collection, chain, recipient/operator, quantity and fees. This is an on-chain action.</label>
+          <div class="review-actions">
+            <button id="nft-review-cancel" type="button" class="secondary">Cancel</button>
+            <button id="nft-review-confirm" type="button" class="primary" disabled>Confirm and authorize locally</button>
+          </div>
+        </div>
+      </section>
+      <section id="asset-view" class="view" hidden aria-labelledby="asset-detail-title">
+        <button type="button" class="back-button" data-back>‹ Tokens</button>
+        <h1 id="asset-detail-title" class="screen-title">Asset details</h1>
+        <div class="settings-panel">
+          <div id="asset-detail" class="stack"></div>
+          <div class="review-actions">
+            <button id="asset-hide" type="button" class="secondary">Hide token</button>
+            <button id="asset-spam" type="button" class="secondary">Mark spam</button>
+          </div>
+        </div>
+      </section>
+      <section id="activity-view" class="view" hidden aria-labelledby="activity-title">
+        <div class="topline"><span class="eyebrow">TRANSACTION HISTORY</span><span class="chip">THIS DEVICE</span></div>
+        <h1 id="activity-title" class="screen-title">Activity</h1>
+        <p class="intro">Transactions initiated by this browser extension. This is not a complete blockchain history.</p>
+        <div id="activity-list" class="stack" aria-live="polite"><p class="empty">No extension transactions yet.</p></div>
+      </section>
+
+      <section id="sites-view" class="view" hidden aria-labelledby="sites-title">
+        <div class="topline"><span class="eyebrow">PERMISSIONS</span><span class="chip">DAPP CONNECTIONS</span></div>
+        <h1 id="sites-title" class="screen-title">Connected sites</h1>
+        <button id="open-security-centre" type="button" class="primary wide">Open Security Centre · approvals, capabilities &amp; alerts</button>
+        <p class="intro">Manage websites permitted to see your account. Disconnecting a site removes browser permission; it does not revoke any independent on-chain capability grant.</p>
+        <div id="site-list" class="stack"><p class="empty">No websites connected.</p></div>
+      </section>
+
+
+      <section id="security-view" class="view" hidden aria-labelledby="security-title">
+        <button type="button" class="back-button" data-back>‹ Connected sites</button>
+        <div class="topline"><span class="eyebrow">PERMISSIONS &amp; AUTHORITIES</span><span class="chip alert">SECURITY</span></div>
+        <h1 id="security-title" class="screen-title">Security Centre</h1>
+        <p class="intro">Website Disconnect removes only local browser account access. ERC-20 approvals, SmartAccount capability grants, session keys and passkeys are independent on-chain authorities. They require their own verified transaction to revoke.</p>
+        <div id="security-status" class="notice" role="status" aria-live="polite">Inspecting security authorities…</div>
+        <div class="security-section">
+          <h2>Connected websites &amp; granted accounts</h2>
+          <p class="intro">Account permission, website risks and local disconnect controls. This is not an on-chain revocation.</p>
+          <div id="security-sites" class="stack" aria-live="polite"></div>
+        </div>
+        <div class="security-section">
+          <h2>Security alerts</h2>
+          <p class="intro">Heuristic warnings are not a live threat-intelligence feed or an assertion that a site is safe.</p>
+          <div id="security-alerts" class="stack" aria-live="polite"></div>
+        </div>
+        <div class="security-section">
+          <h2>Signature history</h2>
+          <p class="intro">Successful signatures made through this extension on this account and network, recorded locally. This is not a complete global history.</p>
+          <div id="security-signatures" class="stack" aria-live="polite"></div>
+        </div>
+        <div class="security-section">
+          <h2>Token allowances</h2>
+          <p class="intro">Inspect a specific ERC-20 contract and spender. Values are read from that contract on the selected chain; this does not discover every spender. Revocation calls approve(spender,0) and costs network fees.</p>
+          <form id="security-allowance-form" class="security-form">
+            <label for="security-token">ERC-20 token contract</label><input id="security-token" placeholder="0x…" required pattern="0x[0-9a-fA-F]{40}" spellcheck="false">
+            <label for="security-spender">Authorized spender</label><input id="security-spender" placeholder="0x…" required pattern="0x[0-9a-fA-F]{40}" spellcheck="false">
+            <label for="security-allowance-owner">Allowance owner</label>
+            <select id="security-allowance-owner"><option value="eoa">Selected EOA account</option><option value="smart-account">Verified SmartAccount420</option></select>
+            <button class="secondary wide" type="submit">Verify allowance on chain &amp; watch</button>
+          </form>
+          <div id="security-allowances" class="stack" aria-live="polite"></div>
+          <h3>Recently observed approvals</h3>
+          <p class="intro" id="security-discovery-note">Recent event discovery is bounded and never a complete allowance inventory.</p>
+          <div id="security-discovered" class="stack" aria-live="polite"></div>
+        </div>
+        <div class="security-section">
+          <h2>SmartAccount420 authority</h2>
+          <div id="security-account" class="stack" aria-live="polite"></div>
+          <h3>Capability grants</h3>
+          <p class="intro">Inspect an exact canonical grant ID. Revoke via the SmartAccount420 owner and canonical CapabilityRegistry420, never by disconnecting a website.</p>
+          <form class="security-form" id="security-capability-form">
+            <label for="security-grant">Grant ID (bytes32)</label>
+            <input id="security-grant" placeholder="0x…" required pattern="0x[0-9a-fA-F]{64}" spellcheck="false">
+            <button class="secondary wide" type="submit">Verify capability grant &amp; watch</button>
+          </form>
+          <div id="security-capabilities" class="stack"></div>
+          <h3>Session keys</h3>
+          <p class="intro">A session key is active only in its authorization epoch. Expiry can also be imposed by its canonical session grants; merely hiding a key locally does not revoke it.</p>
+          <form class="security-form" id="security-session-form">
+            <label for="security-key">Session key address</label>
+            <input id="security-key" placeholder="0x…" required pattern="0x[0-9a-fA-F]{40}" spellcheck="false">
+            <button class="secondary wide" type="submit">Inspect session key &amp; watch</button>
+          </form>
+          <div id="security-sessions" class="stack"></div>
+          <h3>Passkeys</h3>
+          <p class="intro">Only locally enrolled credential references are shown. A passkey revocation requires the current canonical SmartAccount420 owner's on-chain approval.</p>
+          <div id="security-passkeys" class="stack"></div>
+          <h3>Recovery authority</h3>
+          <p class="intro">Changing recovery authority or resolving a pending recovery is a distinct SmartAccount owner/recovery authority action, not a website permission change.</p>
+          <div id="security-recovery" class="stack"></div>
+        </div>
+        <div class="security-section">
+          <h2>Review on-chain revocation</h2>
+          <div id="security-revocation-review" class="review-box" hidden>
+            <dl><div><dt>Authority</dt><dd id="security-review-kind">—</dd></div>
+              <div><dt>Target contract</dt><dd id="security-review-target" class="wrap">—</dd></div>
+              <div><dt>Current authorization</dt><dd id="security-review-current" class="wrap">—</dd></div>
+              <div><dt>Maximum network fee (wei)</dt><dd id="security-review-fee">—</dd></div>
+              <div><dt>Simulation</dt><dd id="security-review-simulation">—</dd></div></dl>
+            <p id="security-review-warning" class="notice warn">This transaction has not been submitted.</p>
+            <label class="security-check-label" for="security-review-ack">
+              <input id="security-review-ack" type="checkbox">
+              I understand the difference between a local website disconnect and this on-chain transaction. Submission alone does not confirm revocation.
+            </label>
+            <div class="review-actions">
+              <button id="security-cancel-review" type="button" class="secondary">Cancel review</button>
+              <button id="security-submit-review" type="button" class="primary" disabled>Confirm &amp; authorize on-chain</button>
+            </div>
+          </div>
+        </div>
+        <button id="security-refresh" type="button" class="secondary wide">Refresh verified security state</button>
+        <p class="intro">The Security Centre is scoped to the selected account and network. It can only inventory explicitly watched contracts, locally recorded signatures and locally configured passkeys. No unsupported remote authority is silently treated as revoked.</p>
+      </section>
+      <section id="settings-view" class="view" hidden aria-labelledby="settings-title">
+        <div class="topline"><span class="eyebrow">PREFERENCES</span><span class="chip">NETWORK</span></div>
+        <h1 id="settings-title" class="screen-title">Settings</h1>
+        <div class="settings-panel">
+          <h2>Network configuration</h2>
+          <label for="network-select">Active network</label>
+          <select id="network-select" aria-label="Select EVM network"></select>
+          <button id="switch-network" type="button" class="secondary">Switch &amp; verify network</button>
+          <div id="network-health" class="notice" role="status">Network health not checked.</div>
+          <h2>Add a custom network</h2>
+          <form id="add-network-form">
+            <label for="new-chain-name">Network name</label><input id="new-chain-name" maxlength="80" required placeholder="EVM network">
+            <label for="new-chain-id">Chain ID (hex)</label><input id="new-chain-id" required placeholder="0x1">
+            <label for="new-rpc-urls">RPC endpoints (one per line, HTTPS)</label><textarea id="new-rpc-urls" rows="3" required placeholder="https://rpc.example.org"></textarea>
+            <label for="new-currency-name">Native currency name</label><input id="new-currency-name" required placeholder="Ether">
+            <label for="new-currency-symbol">Native currency symbol</label><input id="new-currency-symbol" required maxlength="12" placeholder="ETH">
+            <label for="new-currency-decimals">Native currency decimals</label><input id="new-currency-decimals" required type="number" min="0" max="36" value="18">
+            <label for="new-explorers">Explorer URLs (one per line, optional)</label><textarea id="new-explorers" rows="2" placeholder="https://explorer.example.org"></textarea>
+            <button class="primary wide" type="submit">Validate &amp; add network</button>
+          </form>
+          <p class="intro">Custom network endpoints are untrusted until their chain IDs are verified. They do not provide SmartAccount420 signing authority. Use multiple RPC endpoints for failover. Any chain switch clears the transaction review.</p>
+          <form id="network-form">
+            <label for="rpc-url">RPC endpoint</label><input id="rpc-url" type="url" placeholder="https://rpc.example.org" autocomplete="off" spellcheck="false">
+            <label for="expected-chain">Expected chain ID (hex)</label><input id="expected-chain" type="text" placeholder="0x1a4" autocomplete="off" spellcheck="false">
+            <label for="explorer-url">Block explorer URL (optional)</label><input id="explorer-url" type="url" placeholder="https://explorer.example.org" autocomplete="off" spellcheck="false">
+            <button class="primary wide" type="submit">Save &amp; verify network</button>
+          </form>
+          <div class="rule"></div>
+          <h2>Custom ERC-20</h2>
+          <p class="intro">Verify contract code, symbol and decimals from the current chain. Imported token symbols are not trusted as metadata.</p>
+          <form id="token-import-form">
+            <label for="token-address">Token contract address</label>
+            <input id="token-address" required pattern="0x[0-9a-fA-F]{40}" spellcheck="false" autocomplete="off" placeholder="0x…">
+            <button type="submit" class="secondary">Verify and import token</button>
+          </form>
+          <div class="rule"></div>
+          <h2>Fiat price provider</h2>
+          <p class="intro">Optional explicit HTTPS price API. The provider must return chain ID, asset address, fiat currency, exact decimal price and timestamp. No configured provider means no fiat valuation.</p>
+          <form id="price-provider-form">
+            <label for="price-provider-url">HTTPS price API (optional)</label>
+            <input id="price-provider-url" type="url" placeholder="https://price-provider.example/quote">
+            <label for="fiat-currency">Display currency</label>
+            <select id="fiat-currency"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+            <button type="submit" class="secondary">Save price settings</button>
+          </form>
+          <div class="rule"></div>
+          <h2>Account &amp; security</h2>
+          <div class="config-row"><span>Controller</span><strong id="settings-controller">Not provisioned</strong></div>
+          <div class="config-row"><span>SmartAccountFactory420</span><strong id="settings-factory">Not provisioned</strong></div>
+          <div class="config-row"><span>Passkey authority</span><strong>Device-local only</strong></div>
+          <p class="intro">Controller enrollment and account recovery require the approved Wallet Core provisioning flow. No private-key import or hidden server signer is offered here.</p>
+        </div>
+      </section>
+
+      <section id="receive-view" class="view" hidden aria-labelledby="receive-title">
+        <button type="button" class="back-button" data-back>‹ Wallet</button>
+        <h1 id="receive-title" class="screen-title">Receive</h1>
+        <p class="intro">Receive the selected network's native currency or ERC-20 tokens at this address only after confirming your network.</p>
+        <div class="receive-card"><div class="receive-icon" aria-hidden="true">↙</div><strong>Selected account</strong><div id="receive-address" class="full-address">Unavailable</div>
+          <canvas id="receive-qr" width="264" height="264" aria-label="QR code for the verified receiving address on the selected network" role="img" hidden></canvas>
+          <p id="receive-qr-network" class="intro">QR is unavailable until the network and address are verified.</p>
+          <button id="copy-receive" class="primary wide" type="button" disabled>Copy address</button></div>
+        <p id="receive-warning" class="notice">Network and account verification required.</p>
+      </section>
+
+      <section id="convenience-view" class="view" hidden aria-labelledby="convenience-title">
+        <div class="topline"><span class="eyebrow">WALLET TOOLS</span><span class="chip">OPT-IN</span></div>
+        <h1 id="convenience-title" class="screen-title">Wallet tools &amp; ecosystem</h1>
+        <p class="intro">Convenience information cannot authorize accounts, control funds or prove an on-chain identity. No contact data is uploaded automatically.</p>
+        <p id="convenience-status" class="notice" role="status" aria-live="polite">Checking local settings…</p>
+        <button id="convenience-full-page" class="secondary wide" type="button">Open full-page wallet</button>
+        <section class="settings-panel" aria-label="Portfolio insights">
+          <h2>Portfolio insights</h2>
+          <p class="intro">Current verified holdings and activity status only; historic returns and cost basis are not inferred.</p>
+          <pre id="convenience-insights" class="request-details" aria-live="polite"></pre>
+        </section>
+        <section class="settings-panel">
+          <h2>Contacts &amp; address labels</h2>
+          <form id="convenience-label-form">
+            <label for="convenience-label-address">Verified chain address</label><input id="convenience-label-address" placeholder="0x…" autocomplete="off" required>
+            <label for="convenience-label-name">Label (local only)</label><input id="convenience-label-name" maxlength="64" autocomplete="off" required>
+            <div class="review-actions">
+              <button type="submit" class="secondary">Save label</button>
+              <button id="convenience-label-remove" type="button" class="secondary">Remove label</button>
+            </div>
+          </form>
+          <div id="convenience-label-list" class="stack" aria-live="polite"></div>
+        </section>
+        <section class="settings-panel">
+          <h2>Privacy &amp; permissions</h2>
+          <label><input type="checkbox" id="convenience-privacy-analytics" data-convenience-privacy="portfolioAnalytics"> Allow local portfolio analytics</label>
+          <label><input type="checkbox" id="convenience-privacy-fiat" data-convenience-privacy="showFiat"> Show verified fiat values</label>
+          <label><input type="checkbox" id="convenience-privacy-balances" data-convenience-privacy="hideBalances"> Mask balances on screen</label>
+          <label><input type="checkbox" id="convenience-privacy-services" data-convenience-privacy="serviceDiscovery"> Show approved 420Integrated service directory</label>
+          <label><input type="checkbox" id="convenience-privacy-alerts" data-convenience-privacy="notifications"> Enable local transaction-status notifications</label>
+          <label><input type="checkbox" id="convenience-privacy-pair" data-convenience-privacy="allowDeepLinks"> Allow explicit WalletConnect v2 pairing URI review</label>
+          <p class="intro">Notifications require a separate browser permission. No notification content is sent to a cloud push provider. External contact/backup sync stays off without an independently verified end-to-end encrypted sync service.</p>
+        </section>
+        <section class="settings-panel">
+          <h2>Encrypted convenience backup</h2>
+          <p class="intro">Exports local labels and privacy preferences only. Recovery phrases, vaults, private keys, passkeys, account grants, RPC endpoints and transactions are never exported. Encrypt with a separate passphrase of at least 12 characters.</p>
+          <label for="convenience-backup-pass">Backup encryption passphrase</label>
+          <input id="convenience-backup-pass" type="password" autocomplete="new-password" minlength="12">
+          <button id="convenience-backup-export" type="button" class="secondary wide">Create encrypted local backup</button>
+          <label for="convenience-backup-file">Restore encrypted backup</label>
+          <input id="convenience-backup-file" type="file" accept=".json,application/json">
+          <button id="convenience-backup-import" type="button" class="secondary wide">Decrypt, inspect and restore labels</button>
+        </section>
+        <section class="settings-panel">
+          <h2>Mobile &amp; WalletConnect v2 pairing</h2>
+          <p class="intro">Review a pairing request from your own device. A pairing URI alone grants no permissions. A qualified relay project and session authorization must be available before any account can be shared.</p>
+          <form id="walletconnect-project-form">
+            <label for="walletconnect-project-id">Approved WalletConnect relay project ID</label>
+            <input id="walletconnect-project-id" type="password" autocomplete="off" placeholder="32 hexadecimal characters" maxlength="32">
+            <label for="walletconnect-app-url">Approved wallet application HTTPS URL</label>
+            <input id="walletconnect-app-url" type="url" placeholder="https://your-wallet-site.example/" autocomplete="off" required>
+            <button type="submit" class="secondary wide">Configure WalletKit v2 relay</button>
+          </form>
+          <div id="walletconnect-sessions" class="stack" aria-live="polite"></div>
+          <form id="convenience-pair-form">
+            <label for="convenience-pair-uri">WalletConnect v2 URI</label>
+            <textarea id="convenience-pair-uri" rows="3" maxlength="3072" autocomplete="off" placeholder="wc:…"></textarea>
+            <button class="secondary wide" type="submit">Review and pair through WalletKit</button>
+          </form>
+          <pre id="convenience-pair-result" class="request-details" aria-live="polite"></pre>
+        </section>
+        <section class="settings-panel">
+          <h2>Verified 420Integrated applications</h2>
+          <p class="intro">Only services with explicitly approved HTTPS origin, service identity and active chain are displayed. Opening a service never connects it to your wallet automatically.</p>
+          <div id="convenience-services" class="stack" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section id="finance-view" class="view" hidden aria-labelledby="finance-title">
+        <div class="topline"><span class="eyebrow">ON-CHAIN FINANCE</span><span class="chip">DEPLOYMENT GATED</span></div>
+        <h1 id="finance-title" class="screen-title">Swap · Bridge · Stake</h1>
+        <p class="intro">Only release-approved deployed contracts and verified routes are eligible. Quotes are indicative until executed. Testnet/liquidity and independently reviewed third-party providers are required for live transactions.</p>
+        <p class="notice" id="finance-status" role="status" aria-live="polite">Checking approved finance services…</p>
+        <form id="finance-options-form" class="settings-panel">
+          <label for="finance-kind">Operation</label>
+          <select id="finance-kind"><option value="swap">Swap tokens</option><option value="bridge">Bridge assets</option><option value="stake">Validator staking information</option></select>
+          <div id="finance-trade-fields">
+            <label for="finance-amount">Input amount (verified token units)</label>
+            <input id="finance-amount" inputmode="decimal" placeholder="0.0" autocomplete="off" required>
+            <label for="finance-slippage">Maximum swap slippage</label>
+            <select id="finance-slippage"><option value="50">0.5%</option><option value="100">1%</option><option value="200">2%</option><option value="500">5% (high risk)</option></select>
+            <button class="primary wide" id="finance-find" type="submit">Compare verified routes</button>
+          </div>
+        </form>
+        <div id="finance-stake-fields" class="settings-panel" hidden>
+          <p class="intro">420Stake genesis has no public delegation. Validator bond, status, slashing and rewards may be read when the approved contract is deployed; this screen does not invent a staking or unstaking transaction.</p>
+          <form id="finance-stake-form">
+            <label for="finance-validator">Validator ID (bytes32)</label>
+            <input id="finance-validator" placeholder="0x…" autocomplete="off" spellcheck="false" maxlength="66" required>
+            <button class="secondary wide" type="submit">Read verified validator state</button>
+          </form>
+          <pre id="finance-stake-result" class="request-details"></pre>
+        </div>
+        <div id="finance-route-list" class="stack" aria-live="polite"></div>
+        <div id="finance-review-box" class="review-box" hidden>
+          <h2>Review exact transaction</h2>
+          <pre id="finance-review-detail" class="request-details"></pre>
+          <label for="finance-risk-ack"><input type="checkbox" id="finance-risk-ack"> I reviewed token amount, spender, router, fees, slippage or bridge destination. An approval is a separate on-chain transaction; source submission is not destination delivery.</label>
+          <div class="review-actions"><button type="button" class="secondary" id="finance-clear">Change route</button><button type="button" class="primary" id="finance-confirm" disabled>Authorize reviewed action</button></div>
+        </div>
+        <section class="settings-panel">
+          <h2>Cross-chain transfer status</h2>
+          <p class="intro">Source receipt, reorg and confirmation checks are on-chain. Destination proof and beneficiary payment are never inferred from source submission.</p>
+          <form id="finance-track-form">
+            <label for="finance-activity-id">Bridge activity ID from transaction history</label>
+            <input id="finance-activity-id" autocomplete="off" required placeholder="finance-…">
+            <label for="finance-destination-hash">Verified destination transaction hash (optional)</label><input id="finance-destination-hash" autocomplete="off" placeholder="0x… destination receipt" spellcheck="false">
+            <button type="submit" class="secondary wide">Verify source bridge status</button>
+          </form>
+          <pre id="finance-track-result" class="request-details" aria-live="polite"></pre>
+        </section>
+      </section>
+
+      <section id="send-view" class="view" hidden aria-labelledby="send-title">
+        <button type="button" class="back-button" data-back>‹ Wallet</button>
+        <h1 id="send-title" class="screen-title">Send assets</h1>
+        <p class="intro">Review the recipient, amount and network. The local passkey authority will independently verify ownership and simulate before submission.</p>
+        <form id="send-form" class="settings-panel">
+          <label for="send-asset">Asset</label><select id="send-asset"><option value="native">420 · Native</option></select>
+          <label for="send-recipient">Recipient</label><input id="send-recipient" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" list="send-address-suggestions" required>
+          <datalist id="send-address-suggestions"></datalist>
+          <label for="send-contact">Saved recipient (selected chain)</label>
+          <select id="send-contact"><option value="">Choose a saved contact</option></select>
+          <label for="send-contact-label">Contact nickname (optional)</label>
+          <input id="send-contact-label" type="text" maxlength="48" autocomplete="off" placeholder="e.g. My hardware wallet">
+          <div class="review-actions"><button id="send-save-contact" class="secondary" type="button">Save recipient</button><button id="send-delete-contact" class="secondary" type="button">Remove selected contact</button></div>
+          <label for="send-amount">Amount</label><input id="send-amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
+          <button id="send-max" type="button" class="secondary">Max verified ERC-20 balance</button>
+          <label for="send-fee-choice">Network fee preference</label>
+          <select id="send-fee-choice"><option value="economy">Economy</option><option value="standard" selected>Standard</option><option value="priority">Priority</option><option value="custom">Custom (EIP-1559)</option></select>
+          <label for="send-max-fee">Custom max fee (wei per gas, hex 0x…)</label>
+          <input id="send-max-fee" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" disabled>
+          <label for="send-priority-fee">Custom priority fee (wei per gas, hex 0x…)</label>
+          <input id="send-priority-fee" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" disabled>
+          <button id="send-review-button" type="submit" class="primary wide">Review transaction</button>
+        </form>
+        <div id="send-review" class="review-box" hidden>
+          <h2>Confirm send</h2>
+          <dl><div><dt>Asset</dt><dd id="review-asset">—</dd></div><div><dt>Amount</dt><dd id="review-amount">—</dd></div><div><dt>Recipient</dt><dd id="review-recipient" class="wrap">—</dd></div><div><dt>Network</dt><dd id="review-chain">—</dd></div><div><dt>From</dt><dd id="review-sender" class="wrap">—</dd></div>
+          <div><dt>Max fee per gas</dt><dd id="review-max-fee">—</dd></div>
+          <div><dt>Priority fee per gas</dt><dd id="review-priority-fee">—</dd></div>
+          <div><dt>Estimated AA gas budget</dt><dd id="review-aa-gas">—</dd></div>
+          <div><dt>Maximum reviewed execution fee</dt><dd id="review-total-fee">—</dd></div>
+          <div><dt>Preflight</dt><dd id="review-simulation">—</dd></div>
+          <div><dt>EntryPoint simulation</dt><dd id="review-entrypoint">—</dd></div></dl>
+          <div class="review-actions"><button id="send-edit" class="secondary" type="button">Edit</button><button id="send-confirm" class="primary" type="button">Confirm &amp; authorize</button></div>
+        </div>
+        <p id="send-state" class="notice" role="status" aria-live="polite">No transaction prepared.</p>
+      </section>
+
+      <section id="approval-view" class="view" hidden aria-labelledby="approval-title">
+        <div class="topline"><span class="eyebrow">SECURITY REVIEW</span><span class="chip alert">ACTION REQUESTED</span></div>
+        <h1 id="approval-title" class="screen-title">Review request</h1>
+        <p id="status" class="intro" role="status" aria-live="polite">Loading request…</p>
+        <section id="request" class="review-box" hidden aria-label="Approval request details">
+          <div class="config-row"><span>Method</span><strong id="kind"></strong></div>
+          <div class="config-row"><span>Requesting site</span><strong id="origin" class="wrap"></strong></div>
+          <pre id="details" class="request-details"></pre>
+          <div id="account-picker" hidden><label for="account">Account to share</label><select id="account"></select></div>
+          <div id="approval-risk-ack" class="notice warn" hidden>
+            <label for="approval-risk-check"><input id="approval-risk-check" type="checkbox">
+              I understand this contract approval/interaction could transfer assets or grant spending permissions.</label>
+          </div>
+        </section>
+        <div id="actions" class="review-actions approval-actions" hidden><button id="reject" type="button" class="secondary">Reject</button><button id="approve" type="button" class="primary">Approve</button></div>
+      </section>
+    </main>
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Wallet navigation">
+      <button type="button" class="nav-item active" data-screen="dashboard" aria-current="page"><span aria-hidden="true">⌂</span><small>Wallet</small></button>
+      <button type="button" class="nav-item" data-screen="nfts-view"><span aria-hidden="true">◇</span><small>NFTs</small></button>
+      <button type="button" class="nav-item" data-screen="finance-view"><span aria-hidden="true">⇄</span><small>Finance</small></button>
+      <button type="button" class="nav-item" data-screen="activity-view"><span aria-hidden="true">◷</span><small>Activity</small></button>
+      <button type="button" class="nav-item" data-screen="sites-view"><span aria-hidden="true">◫</span><small>Sites</small></button>
+      <button type="button" class="nav-item" data-screen="convenience-view"><span aria-hidden="true">☷</span><small>Tools</small></button>
+      <button type="button" class="nav-item" data-screen="settings-view"><span aria-hidden="true">⚙</span><small>Settings</small></button>
+    </nav>
+    <div id="global-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

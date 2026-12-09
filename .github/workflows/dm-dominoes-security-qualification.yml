@@ -1,0 +1,98 @@
+name: DM-8 Dominoes security and resource qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/classic_dominoes*.go'
+      - 'services/bong-goggles-account-social/classic_sessions*.go'
+      - 'services/bong-goggles-account-social/classic_rules*.go'
+      - 'services/bong-goggles-account-social/classic_room_chat*.go'
+      - '.github/workflows/dm-dominoes-security-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Exact candidate adversarial rules
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/dm-8
+          go test -race -count=1 -v ./services/bong-goggles-account-social -run '^TestDominoes(DM8|PrivateProjection|MoveContract|RulesConservationRejectsCorruption)' | tee qualification/dm-8/adversarial.log
+          grep -F -- '--- PASS: TestDominoesDM8ShuffleIntegrity' qualification/dm-8/adversarial.log
+          grep -F -- '--- PASS: TestDominoesDM8InjectionAndScores' qualification/dm-8/adversarial.log
+          grep -F -- '--- PASS: TestDominoesPrivateProjection' qualification/dm-8/adversarial.log
+          go vet ./services/bong-goggles-account-social
+          git rev-parse HEAD > qualification/dm-8/adversarial-head.txt
+          sha256sum qualification/dm-8/adversarial.log qualification/dm-8/adversarial-head.txt > qualification/dm-8/adversarial.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm8-adversarial
+          path: qualification/dm-8/
+          if-no-files-found: error
+  concurrent-resource:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm8
+          POSTGRES_PASSWORD: dm8_ci
+          POSTGRES_DB: dm8
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm8 -d dm8" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DM6_DATABASE_URL: postgres://dm8:dm8_ci@127.0.0.1:5432/dm8?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: PostgreSQL adversarial concurrency and cgroup resource gate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/dm-8
+          go test -c -o /tmp/dm8-resource.test ./services/bong-goggles-account-social
+          docker run --name dm8-resource --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e DM6_DATABASE_URL -v /tmp/dm8-resource.test:/dm8-resource.test:ro ubuntu:24.04 sh -c '/dm8-resource.test -test.run "^TestDM8ConcurrentResource$" -test.v -test.timeout=10m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee qualification/dm-8/resource.log
+          docker inspect dm8-resource --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
+          grep -F 'DM8 PASS concurrentMatches=4 actions=192' qualification/dm-8/resource.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("qualification/dm-8/resource.log").read_text()
+          samples = re.findall(r"^usage_usec (\d+)$", log, re.M)
+          if len(samples) != 1: raise SystemExit("Missing CPU accounting")
+          cpu = int(samples[0]) / 1e6
+          if cpu <= 0: raise SystemExit("Invalid CPU accounting")
+          rate = 192 * 0.5 * 0.7 / cpu
+          print(f"DM8 sustainable actions/s={rate:.3f}; CPU seconds={cpu:.6f}")
+          if rate < 4: raise SystemExit("Insufficient CPU headroom")
+          Path("qualification/dm-8/cpu-headroom.txt").write_text(f"cpu_seconds={cpu:.6f}\nsustainable_actions_per_second={rate:.6f}\nminimum=4\n")
+          PY
+          git rev-parse HEAD > qualification/dm-8/resource-head.txt
+          sha256sum qualification/dm-8/resource.log qualification/dm-8/cpu-headroom.txt qualification/dm-8/resource-head.txt > qualification/dm-8/resource.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dm8-concurrent-resource
+          path: qualification/dm-8/
+          if-no-files-found: error

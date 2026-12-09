@@ -1,0 +1,7 @@
+# A7.3 — Session lifecycle authorization
+
+The qualified A7.1 canonical opening and A7.2 ABI migration are retained. Production session lifecycle controls already require the actual consumer for closing/cancelling, exact session-scoped ACTION_SETTLE for CLOSED -> SETTLED, and the immutable maximum spend ceiling. Receipt authority is a distinct node scope. Settlement is a lifecycle marker, not proof of economic discharge; it cannot independently release collateral.
+
+New integration regressions in ResourceGenesis420.t.sol use the real CapabilityRegistry, ResourceAuthorization, offer/receipt/session registries and Vault-backed collateral. They exercise direct consumer cancellation and closing, actual delegated receipt submission, node operator/delegate/settler denial of consumer operations, legacy identifier preemption, exact settlement scope, sibling grants, per-call limit, period-quota denial, revocation, future and expired grants, settlement before close, exact maximum and over-limit settlement, terminal close/cancel/settle/open replay, receipt rejection after cancellation, and unauthorized collateral release. Every rejected lifecycle call snapshots and compares complete session terms and collateral reservation, exposure, reservation count, position and penalty/withdrawal/slash counters. Successful settlement must not alter a sibling session. No production ABI or storage change is intended.
+
+Qualification is pending actual CI results; historical evidence remains unchanged.

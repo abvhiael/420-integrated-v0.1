@@ -1,0 +1,76 @@
+name: 420Registry REG-AUDIT-4
+on:
+  pull_request:
+    paths:
+      - 'contracts/config/**'
+      - '!contracts/config/bridge/verifier-identity-policy.json'
+      - '!contracts/config/bridge/production-admission-policy.json'
+      - '!contracts/config/bridge/verification-policy.json'
+      - 'config/**'
+      - 'wallet/deployment-inventory.json'
+      - 'developer-hub/catalogue/local.example.json'
+      - 'developer-hub/manifests/local.example.json'
+      - 'scripts/verify-reg-audit-4-genesis-address-namespace.py'
+      - 'scripts/test-reg-audit-4-genesis-address-namespace.py'
+      - 'scripts/audit-genesis-address-collisions.py'
+      - 'docs/audit/REG-AUDIT-4-GENESIS-ADDRESS-NAMESPACE-QUALIFICATION.*'
+      - 'docs/audit/420REGISTRY-COMPLETE-AUDIT-20260928.*'
+      - '.github/workflows/registry-reg-audit-4.yml'
+      - '!contracts/config/bridge/pirate-mainnet-v12.5.12.json'
+      - '!contracts/config/bridge/usdc-cctp-v2-v1.json'
+      - '!contracts/config/bridge/cadc.json'
+      - '!contracts/config/bridge/aave-ethereum-v12.5.18.json'
+      - '!contracts/config/bridge/audio-ethereum-v12.5.8.json'
+      - '!contracts/config/bridge/bnb-mainnet-v12.5.3.json'
+      - '!contracts/config/bridge/eurc-ethereum-v12.5.21.json'
+      - '!contracts/config/bridge/eurc-solana-v12.5.22.json'
+      - '!contracts/config/bridge/link-ethereum-v12.5.17.json'
+      - '!contracts/config/bridge/qcad-ethereum-v12.5.20.json'
+      - '!contracts/config/bridge/ray-solana-v12.5.23.json'
+      - '!contracts/config/bridge/uni-ethereum-v12.5.16.json'
+      - '!contracts/config/bridge/usdt-ethereum-v12.5.19.json'
+      - '!contracts/config/bridge/supported-token-routes-v1.json'
+      - '!contracts/config/bridge/token-route-dependencies/**'
+      - '!contracts/config/bridge/adversarial-sources-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: registry-reg-audit-4-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualify:
+    if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact qualification head
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retained REG-AUDIT-1 decision
+        run: python scripts/verify-reg-audit-1-api-decision.py
+      - name: Retained REG-AUDIT-2 API reconciliation
+        run: python scripts/verify-reg-audit-2-api-reconciliation.py
+      - name: Retained REG-AUDIT-3 invariant coverage
+        run: python scripts/verify-reg-audit-3-invariant-coverage.py
+      - name: REG-AUDIT-4 complete namespace authority
+        run: python scripts/verify-reg-audit-4-genesis-address-namespace.py
+      - name: REG-AUDIT-4 adversarial namespace fixtures
+        run: python scripts/test-reg-audit-4-genesis-address-namespace.py
+      - name: Canonical Genesis owner validation
+        run: python scripts/verify-genesis-canonical-addresses.py
+      - name: Predeploy/deployment authority parity
+        run: python scripts/verify-genesis-predeploy-authority.py
+      - name: Current frozen namespace validation
+        run: python scripts/verify-wallet-w14-7-1-namespace.py
+      - name: Current namespace regression fixtures
+        run: python scripts/test-wallet-w14-7-1-namespace.py
+      - name: Active collision/frozen-range audit
+        run: python scripts/audit-genesis-address-collisions.py

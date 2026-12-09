@@ -1,0 +1,70 @@
+name: CK-9 Comprehensive Checkers Qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ck-9-checkers-qualification.yml'
+      - 'bong-goggles/web/test/checkers-ck9.test.js'
+      - 'bong-goggles/web/test/ck9-complete-browser.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  complete-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Complete seeded games and achievements
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ck9
+          git rev-parse HEAD > /tmp/ck9/source.txt
+          node --test bong-goggles/web/test/checkers-ck9.test.js | tee /tmp/ck9/complete-games.tap
+      - name: Evidence integrity
+        if: always()
+        run: cd /tmp/ck9 && sha256sum source.txt complete-games.tap > SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ck9-complete-games
+          path: /tmp/ck9/
+          if-no-files-found: error
+  browser-terminal-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - run: npm run build
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Browser games through natural terminal state and offline recovery
+        run: |
+          set -o pipefail
+          node test/ck9-complete-browser.mjs | tee ck9-browser.log
+      - name: Verify original evidence
+        run: sha256sum ck9-*.png ck9-browser.log > ck9-browser-SHA256SUMS && sha256sum -c ck9-browser-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ck9-terminal-browser
+          path: |
+            bong-goggles/web/ck9-*.png
+            bong-goggles/web/ck9-browser.log
+            bong-goggles/web/ck9-browser-SHA256SUMS
+          if-no-files-found: error

@@ -1,0 +1,50 @@
+name: CK-9 Authenticated Process Restart
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/ck9_process_restart_integration_test.go'
+      - '.github/workflows/ck-9-process-restart.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  process-restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Actual authenticated process restart
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/ck9-restart
+          git rev-parse HEAD > /tmp/ck9-restart/source.txt
+          go test -tags account420_integration -race -count=1 -timeout=5m -v -run '^TestCK9AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee /tmp/ck9-restart/restart.log
+      - name: Evidence integrity
+        run: cd /tmp/ck9-restart && sha256sum source.txt restart.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ck9-process-restart
+          path: /tmp/ck9-restart/
+          if-no-files-found: error

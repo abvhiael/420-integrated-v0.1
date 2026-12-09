@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/pay-favicon.png">
+  <link rel="apple-touch-icon" href="./icons/pay-192.png">
+  <meta name="theme-color" content="#142019">
+  <meta name="color-scheme" content="dark">
+  <title>Personal account · 420 Pay</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to account</a>
+  <header class="top">
+    <div class="bar">
+      <a href="./" class="brand"><img class="brand-image" src="./icons/pay-brand.webp" width="352" height="139" alt="420Pay home"></a>
+      <nav aria-label="Dashboard">
+        <a href="#balances" data-wallet-route>Balances</a>
+        <a href="#payments">Send &amp; request</a>
+        <a href="#activity" data-wallet-route>Activity</a>
+        <a href="#settings">Settings</a>
+        <a href="#business" data-wallet-route>Business</a>
+      </nav>
+      <button type="button" id="install-pay" class="secondary" hidden>Install 420 Pay</button>
+      <button type="button" id="connect">Connect 420 Wallet</button>
+    </div>
+  </header>
+<section class="app420id-panel" data-420id-app="420pay" data-420id-enabled="false" aria-label="420Pay optional 420ID account" hidden>
+  <strong>420ID account</strong>
+  <p data-420id-status role="status" aria-live="polite">Account status not verified.</p>
+  <a data-420id-login href="/420id-api/auth/start" hidden>Sign in with 420ID</a>
+  <button data-420id-logout type="button" hidden>Sign out of 420Pay</button>
+  <button data-420id-refresh type="button">Check account</button>
+  <small>Optional account access only. Wallet permissions, paid features and existing app authorization remain separate.</small>
+</section>
+  <main id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="mode" id="mode">Personal</p>
+        <h1 id="title">Your account</h1>
+        <p class="muted" id="account">Connect 420 Wallet to view your account.</p>
+      </div>
+      <button type="button" id="fixture" class="secondary">Open fixture mode</button>
+    </section>
+    <div id="offline-notice" class="banner" hidden>
+      <p role="status">Offline · Only local drafts are available.</p>
+      <button id="retry-network" type="button" class="secondary">Check connection</button>
+    </div>
+    <p id="banner" class="banner" hidden>Fixture mode · Sample balances, activity and receipts</p>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <div class="grid">
+      <section id="balances" class="card balances" aria-labelledby="balance-title">
+        <div class="card-head">
+          <div><h2 id="balance-title">Wallet balances</h2><p class="muted">Available assets for your selected address</p></div>
+          <button type="button" id="refresh" class="secondary" disabled>Refresh</button>
+        </div>
+        <ul id="asset-list" class="rows"></ul>
+        <p class="empty" id="asset-empty">Balances appear when you connect.</p>
+      </section>
+      <section id="settings" class="card settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset>
+          <legend>Display preferences</legend>
+          <label class="toggle"><input id="privacy" type="checkbox"> Hide balances and payment amounts</label>
+        </fieldset>
+        <dl class="details">
+          <div><dt>Network</dt><dd id="network">Disconnected</dd></div>
+          <div><dt>Account mode</dt><dd>Personal</dd></div>
+        </dl>
+      </section>
+      <section id="payments" class="card activity" aria-labelledby="payments-title">
+        <h2 id="payments-title">Send &amp; request</h2>
+        <p id="payment-mode" class="muted">Connect 420 Wallet to review payments and create requests.</p>
+        <div class="payment-grid">
+          <form id="send-form">
+            <h3>Send 420</h3>
+            <fieldset id="send-fields" disabled>
+              <label for="recipient">Address, .420 name or Pay link</label>
+              <input id="recipient" type="text" autocomplete="off" maxlength="1024" required>
+              <label for="qr-file">Read a QR image</label>
+              <input id="qr-file" type="file" accept="image/*">
+              <button id="scan-pay-qr" type="button" class="secondary" hidden>Scan with camera</button>
+              <button id="stop-pay-qr" type="button" class="secondary" hidden>Stop camera</button>
+              <video id="pay-qr-video" playsinline muted hidden aria-label="Payment QR camera preview"></video>
+              <label for="send-amount">Amount in 420</label>
+              <input id="send-amount" type="text" inputmode="decimal" autocomplete="off" maxlength="79">
+              <button type="submit" class="secondary">Review payment</button>
+            </fieldset>
+            <p id="payment-review" class="payment-result" tabindex="-1" hidden></p>
+            <section id="hosted-checkout" aria-labelledby="checkout-title" hidden>
+              <h3 id="checkout-title">Hosted checkout</h3>
+              <p id="checkout-terms" class="payment-result"></p>
+              <button id="checkout-pay" type="button" hidden>Continue to Wallet for invoice</button>
+              <label for="checkout-payment-id">Existing payment ID</label>
+              <input id="checkout-payment-id" type="text" autocomplete="off" maxlength="66">
+              <button id="checkout-check" class="secondary" type="button">Check payment status</button>
+              <p id="checkout-status" class="payment-result" role="status"></p>
+            </section>
+            <button id="confirm-send" type="button" hidden>Continue in 420 Wallet</button>
+            <button id="repeat-send" type="button" class="secondary" hidden>Prepare a separate send</button>
+          </form>
+          <form id="request-form">
+            <h3>Request payment</h3>
+            <fieldset id="request-fields" disabled>
+              <label for="request-kind">QR and link type</label>
+              <select id="request-kind">
+                <option value="address">Receiving address</option>
+                <option value="request">Amount request</option>
+                <option value="invoice">Existing invoice</option>
+              </select>
+              <div id="request-terms" hidden>
+                <label for="request-amount">Requested amount in 420</label>
+                <input id="request-amount" type="text" inputmode="decimal" autocomplete="off" maxlength="79">
+                <label for="request-expiry">Expires at (local time)</label>
+                <input id="request-expiry" type="datetime-local">
+              </div>
+              <div id="invoice-field" hidden>
+                <label for="request-invoice">Canonical invoice ID</label>
+                <input id="request-invoice" type="text" autocomplete="off" maxlength="66">
+              </div>
+              <button type="submit" class="secondary">Create QR and link</button>
+            </fieldset>
+            <div id="share-payment" hidden>
+              <img id="payment-qr" alt="" width="184" height="184">
+              <label for="payment-link">Share link</label>
+              <input id="payment-link" type="text" readonly>
+              <button id="native-share-payment" type="button" class="secondary" hidden>Share payment link</button>
+              <button id="copy-payment" class="secondary" type="button">Copy link</button>
+              <a id="download-qr" download="420-pay-qr.gif">Download QR image</a>
+            </div>
+          </form>
+        </div>
+        <p id="payment-status" class="notice" role="status"></p>
+      </section>
+      <section id="business" class="card activity" aria-labelledby="business-title">
+        <h2 id="business-title">Business dashboard</h2>
+        <p id="business-hint" class="muted">Connect 420 Wallet to manage a merchant account.</p>
+        <form id="business-open">
+          <fieldset disabled id="business-selector">
+            <label>Merchant ID <input name="merchantId" required maxlength="66" autocomplete="off"></label>
+            <label>Location ID for scoped access <input name="locationId" maxlength="66" autocomplete="off"></label>
+            <button type="submit">View merchant</button>
+            <button id="business-new" type="button" class="secondary">Generate merchant ID</button>
+          </fieldset>
+        </form>
+        <p id="business-status" class="notice" role="status"></p>
+        <p id="business-credential"></p>
+        <section id="pos" aria-labelledby="pos-title" hidden>
+          <h3 id="pos-title">Point of sale</h3>
+          <form id="pos-cart">
+            <label>Quick amount in 420 <input name="quick" inputmode="decimal"></label>
+            <label>Cart items, one per line (name | quantity | unit price in 420)
+              <textarea name="items" rows="4" maxlength="4000"></textarea></label>
+            <label>Tax in 420 <input name="tax" inputmode="decimal"></label>
+            <label>Tip in 420 <input name="tip" inputmode="decimal"></label>
+            <label>POS expiry (local time) <input name="expiry" type="datetime-local" required></label>
+            <label>POS refund window ends (local time) <input name="refund" type="datetime-local" required></label>
+            <button id="pos-save" type="button">Save cart draft</button>
+            <button type="submit">Review POS invoice in Wallet</button>
+          </form>
+          <button id="pos-show" type="button">Open customer display</button>
+          <button id="pos-new" type="button">New sale</button>
+          <p id="pos-status" role="status"></p>
+          <dialog id="pos-display" aria-labelledby="pos-display-title">
+            <h4 id="pos-display-title">Pay with 420 Wallet</h4>
+            <p id="pos-customer-terms"></p>
+            <p id="pos-customer-status" role="status"></p>
+            <div id="pos-share" hidden>
+              <img id="pos-qr" alt="Scan to open this invoice" width="248" height="248">
+              <a id="pos-link">Open checkout</a>
+            </div>
+            <button id="pos-refresh" type="button">Check finalized checkout</button>
+            <button id="pos-close" type="button">Close display</button>
+          </dialog>
+        </section>
+        <form id="business-register" hidden>
+          <label>Payout address <input name="payout" required maxlength="42" autocomplete="off"></label>
+          <button type="submit">Review registration in Wallet</button>
+        </form>
+        <div id="business-management" hidden>
+          <form id="business-location">
+            <h3>Locations</h3>
+            <label>Location ID <input name="locationId" required maxlength="66" autocomplete="off"></label>
+            <label>Location status <select name="active"><option value="on">Active</option><option value="off">Inactive</option></select></label>
+            <button type="submit">Review location change in Wallet</button>
+          </form>
+          <form id="business-role">
+            <h3>Roles and cashiers</h3>
+            <label>Delegate address <input name="account" required maxlength="42" autocomplete="off"></label>
+            <label>Role location ID <input name="locationId" maxlength="66" autocomplete="off"></label>
+            <label>Role <select name="role"><option value="1">Reporter</option><option value="2">Location manager</option><option value="3">Cashier</option><option value="0">Revoke</option></select></label>
+            <button type="submit">Review role change in Wallet</button>
+          </form>
+        </div>
+        <section id="business-invoices" aria-labelledby="business-invoice-title" hidden>
+          <h3 id="business-invoice-title">Invoice builder</h3>
+          <label>Saved invoice drafts <select id="invoice-saved"><option value="">Choose draft</option></select></label>
+          <form id="invoice-draft">
+            <label>Invoice ID <input name="invoiceId" maxlength="66" required autocomplete="off"></label>
+            <button id="invoice-new" class="secondary" type="button">New invoice draft</button>
+            <label>Invoice currency <select name="currency"><option>420</option><option>CAD</option><option>USD</option></select></label>
+            <label>Invoice amount in base units <input name="amount" inputmode="numeric" maxlength="78" required></label>
+            <label>Invoice expiry (local time) <input name="expiresAt" type="datetime-local" required></label>
+            <label>Refund window ends (local time) <input name="refundUntil" type="datetime-local" required></label>
+            <label>Invoice mode <select name="mode"><option value="0">Single use</option><option value="1">Multi-use</option>
+              <option value="2">Partial payment</option></select></label>
+            <label>Acceptance <select name="acceptance"><option value="1">Finalized</option><option value="0">Fast</option>
+              <option value="2">High value</option></select></label>
+            <label>Accepted asset commitment <input name="assets" maxlength="66" placeholder="Blank uses the canonical native 420 policy"></label>
+            <label>Optional tip policy commitment <input name="tip" maxlength="66"></label>
+            <p class="muted">Tip policy is recorded on the invoice. Hosted checkout requires a compatible settlement route.</p>
+            <div>
+              <button type="button" id="invoice-save" class="secondary">Save local draft</button>
+              <button type="submit">Review invoice in Wallet</button>
+              <button type="button" id="invoice-inspect" class="secondary">Check finalized invoice</button>
+            </div>
+          </form>
+          <p id="invoice-summary" role="status"></p>
+          <button type="button" id="invoice-close" hidden>Review invoice closure in Wallet</button>
+          <div id="invoice-share" hidden>
+            <label>Verified invoice link <input id="invoice-link" readonly></label>
+            <button type="button" id="invoice-copy">Copy invoice link</button>
+          </div>
+        </section>
+        <section id="business-reports" aria-labelledby="business-reports-title" hidden>
+          <h3 id="business-reports-title">Finalized payment report</h3>
+          <button type="button" id="business-report">Load report</button>
+          <button type="button" id="business-older" hidden>Load earlier blocks</button>
+          <p id="business-report-range" class="muted"></p>
+          <div id="business-report-actions" hidden>
+            <button type="button" id="business-csv">Download CSV</button>
+            <button type="button" id="business-json">Download JSON</button>
+            <button type="button" id="business-print">Print report</button>
+          </div>
+          <ul id="business-records" class="rows"></ul>
+        </section>
+      </section>
+      <section id="activity" class="card activity" aria-labelledby="activity-title">
+        <div class="card-head">
+          <div><h2 id="activity-title">Payment activity</h2><p id="coverage" class="muted">Verified payment records and receipts</p></div>
+          <label class="filter">Show <select id="filter"><option value="all">All activity</option><option value="sent">Sent</option><option value="received">Received</option></select></label>
+        </div>
+        <ul id="history" class="rows"></ul>
+        <p id="history-empty" class="empty">Activity appears when you connect.</p>
+        <button id="older" class="secondary" type="button" hidden>Load earlier activity</button>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <img class="brand-image" src="./icons/pay-brand.webp" width="352" height="139" alt="420Pay">
+  </footer>
+<script type="module" src="./420id-client.mjs"></script>
+</body>
+</html>

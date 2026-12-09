@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>420 Wallet Authority</title>
+</head>
+<body>
+  <main>
+    <h1>420 Wallet</h1>
+    <p id="status">Preparing local wallet authority…</p>
+    <section id="request" hidden>
+      <strong id="kind"></strong>
+      <div id="origin"></div>
+      <pre id="details"></pre>
+    </section>
+    <form id="eoa-authority" hidden>
+      <p>This transaction will be signed locally with your encrypted EOA key. Its password and key never leave this extension window.</p>
+      <label for="eoa-password">Wallet password</label>
+      <input id="eoa-password" type="password" autocomplete="current-password" required minlength="12">
+      <button id="eoa-authorize" type="submit">Sign and broadcast this exact transaction</button>
+    </form>
+    <form id="hardware-authority" hidden>
+      <p>Review the exact sender, network, recipient, transaction fees or typed-data fields here and on your physical hardware wallet before confirming. No recovery phrase is ever requested.</p>
+      <p id="hardware-device-hint">Reconnect the originally selected Ledger or Trezor device. A different address or derivation path is rejected.</p>
+      <label id="hardware-hash-label" hidden><input id="hardware-hash-ack" type="checkbox">
+        I understand this Ledger firmware may show only EIP-712 hashes, not readable message fields, and I compared the complete request above.
+      </label>
+      <button id="hardware-authorize" type="submit">Verify device and sign exact reviewed request</button>
+    </form>
+  </main>
+  <script type="module" src="authority.js"></script>
+</body>
+</html>

@@ -29,3 +29,9 @@ test('CE-3 planned title exposes a routed tabletop preview without releasing gam
  assert.match(html,/Tabletop preview/);assert.match(html,/ce-chat/);
  assert.equal((html.match(/data-ce-action=/g)||[]).length,(html.match(/ disabled/g)||[]).length);
 });
+
+test('CE-3 preview preserves shared screen identity and navigation',()=>{
+ const html=renderClassicGamePage('crazy-eights',{screen:'table'});
+ assert.match(html,/data-game-screen="table"/);assert.match(html,/aria-current="page">Game table<\/a>/);assert.match(html,/href="\/games" data-route="games"/);assert.match(html,/not yet playable/);
+ for(const screen of ['rules','play','setup','table','results','history','rematch'])assert.ok(html.includes('/games/crazy-eights/'+screen+'"'));
+});

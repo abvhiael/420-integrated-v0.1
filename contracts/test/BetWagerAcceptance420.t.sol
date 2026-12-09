@@ -314,6 +314,30 @@ contract BetWagerAcceptance420Test {
         require(fees.scheduleId == FEE_SCHEDULE && fees.protocolFee == 0 && fees.operatorFee == 0, "fee terms not bound");
     }
 
+    function testCallerCannotSplitCasinoExposureAcrossCorrelationHints() public {
+        Suite memory s = _deploy();
+        _approvePlayer(s, 200 ether);
+
+        vm.prank(PLAYER);
+        (bytes32 accepted,) = s.router.placeWager(_request(100 ether, 500 ether));
+        bytes32 group = s.risk.correlationGroupFor(GAME_V1, RISK);
+        require(s.risk.getReservation(accepted).correlationKey == group, "wrong approved group");
+
+        WagerRouter420.AcceptanceRequest memory request = _request(100 ether, 400 ether);
+        request.correlationKey = bytes32(0);
+        vm.prank(PLAYER);
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        s.router.placeWager(request);
+        request.correlationKey = keccak256("alternate group");
+        vm.prank(PLAYER);
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        s.router.placeWager(request);
+
+        require(s.router.nextNonce(PLAYER) == 1, "rejected wager consumed nonce");
+        require(s.token.balanceOf(PLAYER) == 100 ether, "rejected wager consumed stake");
+        require(s.risk.reservedByCorrelationKey(VAULT, group) == 400 ether, "rejected wager altered exposure");
+    }
+
     function testRiskFailureRollsBackStakeEscrowNonceAndAccessUsage() public {
         Suite memory s = _deploy();
         _approvePlayer(s, 100 ether);

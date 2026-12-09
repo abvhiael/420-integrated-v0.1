@@ -17,6 +17,7 @@ contract RiskManager420 is I420System {
         uint256 maxReservedLiabilityPerWager;
         uint256 maxReservedLiabilityPerGame;
         uint256 maxReservedLiabilityPerVault;
+        // Zero declares independent exposure. A positive cap groups all wagers for a game version in each vault.
         uint256 maxReservedLiabilityPerCorrelationKey;
         bytes32 manifestHash;
         bool exists;
@@ -93,6 +94,12 @@ contract RiskManager420 is I420System {
         emit RiskProfileConfigured(input.profileId, input.manifestHash);
     }
 
+    /// @notice Returns the correlation group required by the approved risk profile.
+    /// @dev The vault scopes the resulting bucket in reservedByCorrelationKey.
+    function correlationGroupFor(bytes32 gameVersionId, bytes32 riskProfileId) external view returns (bytes32) {
+        return _correlationGroup(gameVersionId, _getProfile(riskProfileId).maxReservedLiabilityPerCorrelationKey);
+    }
+
     function reserveExposure(
         bytes32 wagerId,
         bytes32 vaultId,
@@ -100,7 +107,7 @@ contract RiskManager420 is I420System {
         bytes32 riskProfileId,
         uint256 stake,
         uint256 grossPayout,
-        bytes32 correlationKey
+        bytes32 /* legacy client hint */
     ) external returns (uint256 reservedLiability) {
         if (wagerId == bytes32(0) || vaultId == bytes32(0) || gameVersionId == bytes32(0)) revert InvalidId();
         if (_reservations[wagerId].wagerId != bytes32(0)) revert AlreadyReserved();
@@ -116,19 +123,15 @@ contract RiskManager420 is I420System {
         if (nextVault > p.maxReservedLiabilityPerVault) revert LimitExceeded();
         uint256 nextGame = reservedByGame[vaultId][gameVersionId] + reservedLiability;
         if (p.maxReservedLiabilityPerGame != 0 && nextGame > p.maxReservedLiabilityPerGame) revert LimitExceeded();
-        uint256 nextCorrelation;
-        if (correlationKey != bytes32(0)) {
-            nextCorrelation = reservedByCorrelationKey[vaultId][correlationKey] + reservedLiability;
-            if (
-                p.maxReservedLiabilityPerCorrelationKey != 0
-                    && nextCorrelation > p.maxReservedLiabilityPerCorrelationKey
-            ) revert LimitExceeded();
-        }
+        uint256 correlationCap = p.maxReservedLiabilityPerCorrelationKey;
+        bytes32 correlationKey = _correlationGroup(gameVersionId, correlationCap);
+        // The per-version total includes any already-open reservation for this version.
+        if (correlationCap != 0 && nextGame > correlationCap) revert LimitExceeded();
 
         if (reservedLiability != 0) accounting.reserveLiability(vaultId, wagerId, reservedLiability);
         reservedByVault[vaultId] = nextVault;
         reservedByGame[vaultId][gameVersionId] = nextGame;
-        if (correlationKey != bytes32(0)) reservedByCorrelationKey[vaultId][correlationKey] = nextCorrelation;
+        if (correlationKey != bytes32(0)) reservedByCorrelationKey[vaultId][correlationKey] += reservedLiability;
         _reservations[wagerId] = ExposureReservation(
             wagerId,
             vaultId,
@@ -175,6 +178,11 @@ contract RiskManager420 is I420System {
 
     function previewReservedLiability(uint256 stake, uint256 grossPayout) external pure returns (uint256) {
         return grossPayout > stake ? grossPayout - stake : 0;
+    }
+
+    function _correlationGroup(bytes32 gameVersionId, uint256 cap) private pure returns (bytes32) {
+        if (cap == 0) return bytes32(0);
+        return keccak256(abi.encode("420.BET.CASINO.GAME.VERSION.RISK.V1", gameVersionId));
     }
 
     function _getProfile(bytes32 profileId) private view returns (RiskProfile storage p) {

@@ -47,6 +47,7 @@ financial = {
     "contracts/src/bet/BankrollVault420.sol",
     "contracts/src/bet/BetEconomics420.sol",
     "contracts/src/bet/SettlementEngine420.sol",
+    "contracts/src/bet/RiskManager420.sol",
 }
 # RANDOM-AUDIT-5.2 changes the shared betting randomness authority.
 # Its historical approval is not inherited. The WS8 authority regression
@@ -115,6 +116,8 @@ subprocess.run(["git", "fetch", "--no-tags", "origin", REPLACEMENT], check=True)
 # Other application changes are outside the inherited Poker result; their
 # own qualification workflows remain required independently.
 financial_related = {
+    "contracts/test/BetBankrollRisk420.t.sol",
+    "contracts/test/BetWagerAcceptance420.t.sol",
     "contracts/src/bet/BetCasinoProfitAccounting420.sol",
     "contracts/src/bet/BetFantasyProfitEpochSource420.sol",
     "contracts/src/bet/BetGenesisCapitalization420.sol",

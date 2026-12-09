@@ -95,7 +95,7 @@ const riskTerms = {
   maxReservedLiabilityPerWager: parsePositive('DICE_MAX_LIABILITY_PER_WAGER_WEI', parseEther('500').toString()),
   maxReservedLiabilityPerGame: parsePositive('DICE_MAX_LIABILITY_PER_GAME_WEI', parseEther('800').toString()),
   maxReservedLiabilityPerVault: parsePositive('DICE_MAX_LIABILITY_PER_VAULT_WEI', parseEther('800').toString()),
-  maxReservedLiabilityPerCorrelationKey: parsePositive('DICE_MAX_LIABILITY_PER_CORRELATION_WEI', parseEther('600').toString()),
+  maxReservedLiabilityPerCorrelationKey: parseNonnegative('DICE_MAX_LIABILITY_PER_CORRELATION_WEI', parseEther('600').toString()),
 };
 if (riskTerms.maxGrossPayoutPerWager < riskTerms.maxStakePerWager) throw new Error('max gross payout must be >= max stake');
 const seedLiquidity = parsePositive('DICE_SEED_LIQUIDITY_WEI', parseEther('1000').toString());

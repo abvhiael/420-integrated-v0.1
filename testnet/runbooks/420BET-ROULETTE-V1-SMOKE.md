@@ -18,47 +18,37 @@ The release package must contain and deploy the qualified contracts:
 
 Use `testnet/apps/420bet/roulette-v1.deployment.example.json` only as a schema example. It is intentionally non-promotable placeholder evidence and must never be treated as a live deployment.
 
-## 2. Produce a promoted deployment manifest
+## 2. Prepare the release manifest
 
-A live RouletteV1 deployment manifest uses schema:
+Populate the single `420bet-roulette-v1-deployment-v1` JSON manifest using the example as a field inventory. Keep addresses and typed IDs in `contracts` and `ids`. Populate `verification` with the genesis hash, finalized checkpoint (decimal block number and hash), Keccak-256 runtime bytecode hashes, successful deployment transaction hashes, and the three funded wager IDs with their placement and settlement transaction hashes.
 
-`420bet-roulette-v1-deployment-v1`
+Include deployment receipts for each runtime in the inventory. For an approved genesis predeploy, omit its deployment receipt and declare the exact address and runtime hash in the independently approved trust policy. For native 420 use the zero stake-asset address and omit its runtime and deployment entries.
 
-and must record:
-
-- target chain ID, name, live HTTP(S) RPC URL and native-currency metadata;
-- nonzero deployed addresses for RouletteV1, RouletteV1View, WagerRouter, RandomnessRouter, SettlementEngine, BetRegistry, AccessPolicy, vault and BetAuthorization;
-- the stake asset address, where zero is permitted only to mean native 420;
-- canonical `gameId`, `gameVersionId`, `rulesetId` and `operatorId`;
-- promotion deployer;
-- exact nonzero 40-character source commit;
-- UTC ISO-8601 deployment timestamp;
-- status `PROMOTED`.
-
-Validate it before use:
+Run schema preflight before collecting live evidence:
 
 ```bash
-python3 scripts/verify-420bet-roulette-release.py path/to/roulette-v1.deployment.json
+python3 scripts/verify-420bet-roulette-release.py roulette-v1.deployment.json
 ```
 
-The validator fails closed on unpromoted status, placeholder RPCs, missing/zero required contract addresses, malformed asset address, missing/zero canonical IDs, zero/malformed promotion deployer, zero/malformed source commit, or malformed deployment timestamp.
+Preflight reports only presence and shape, including rejection of the example. The manifest's `PROMOTED` field declares the proposed release. Release automation must consume successful promotion verification before publishing or enabling that release.
 
-The same validator self-test is part of `scripts/contracts-verify.sh`, so schema/validation regressions fail the Genesis Contract Verification workflow.
+## 3. Verify before promotion
 
-## 3. Verify deployed identities and bindings
+The release operator supplies trusted inputs separately from the candidate bytes. Use a designated RPC with archive state, the `finalized` tag, and EIP-1898 block-hash references for codes and calls. The trust policy must contain `chainId`, `genesisHash`, `rpcUrl` and independently qualified `sourceCommit`. Its optional `genesisPredeploys` object maps contract names to `address` and `runtimeHash`. Obtain the expected Ed25519 public key through the approved release authority. The detached signature covers the exact JSON bytes, including the checkpoint and evidence inventory.
 
-Against the promoted manifest, verify via RPC that:
+```bash
+openssl pkeyutl -sign -rawin -inkey "$ROULETTE_SIGNER_KEY" \
+  -in roulette-v1.deployment.json -out roulette-v1.deployment.sig
 
-1. every required deployed contract address contains runtime bytecode;
-2. `RouletteV1420.systemName()` returns `RouletteV1420` and `protocolVersion()` returns `1`;
-3. `RouletteV1View420.systemName()` returns `RouletteV1View420` and `protocolVersion()` returns `1`;
-4. Roulette's immutable `gameId`, `gameVersionId` and `rulesetId` exactly match the manifest;
-5. Roulette's immutable registry and randomness-router dependencies are the promoted BetRegistry and RandomnessRouter;
-6. RouletteV1View's registry/randomness/Roulette dependencies point to those same promoted contracts;
-7. the registered active game version points to the approved Roulette module and the expected randomness, risk, settlement and access profiles;
-8. the configured vault asset matches the manifest asset.
+python3 scripts/verify-420bet-roulette-release.py roulette-v1.deployment.json \
+  --promote --signature roulette-v1.deployment.sig \
+  --public-key "$ROULETTE_TRUSTED_PUBLIC_KEY" --trust "$ROULETTE_TRUST_POLICY" \
+  > roulette-v1.verification.json
+```
 
-Any mismatch is a release failure. Do not repair it in the UI or by substituting addresses client-side; deploy/promote a corrected package.
+Require exit zero and a `VERIFIED` report bound to the exact manifest SHA-256 before advancing. The report records the designated chain, checkpoint and number of independently identified funded wagers. The verifier checks canonical finality before and after collecting evidence, reads bytecode and bindings at the pinned hash, and checks each receipt block against the canonical chain. It verifies both resolver mappings, active game/module/profile/operator identities, custody and randomness bindings, and authentic placement and economic settlement events for the three recorded wagers.
+
+Target deployments and approval keys must come from release governance. Fixture success exercises the verifier only. The wager smoke below supplies separately reviewed coverage of bet categories, replay and expiry.
 
 ## 4. Execute a real wager smoke
 
@@ -122,8 +112,7 @@ RouletteV1 is release-qualified only when all of the following are true on the s
 - 420 Genesis Contract Verification is green, including the Roulette release-manifest validator;
 - 420 Genesis Contract Hardening is green, including the Slither high-severity gate;
 - the existing 420Bet Dice Client compatibility workflow remains green;
-- the promoted Roulette manifest passes `verify-420bet-roulette-release.py`;
-- the deployed identity/binding checks pass;
+- the signed Roulette manifest passes `verify-420bet-roulette-release.py --promote` at the approved finalized checkpoint;
 - a live/staging wager smoke reproduces the canonical result through `RouletteV1View420`.
 
 The authoritative release path is:
@@ -132,6 +121,6 @@ The authoritative release path is:
 
 Frontend animation, wheel graphics, client-selected multipliers, or locally generated pockets are never evidence of outcome correctness.
 
-## 6. BET-AUDIT-4.5 release-authorization boundary
+## 8. BET-AUDIT-4.5 release-authorization boundary
 
-This runbook is a **testnet/production acceptance gate**, not evidence that a live environment has been deployed. `bindRouletteResolver` is version-scoped and single-use; the module registry implementation and wager registry must match the approved Roulette resolver before admission. Generic wager entry and generic economic settlement are prohibited for Roulette. The selected 37-pocket rules and 36x/3x/2x gross schedules are executable local rules; live funding, jurisdiction policy and operator/risk approval remain in `docs/420BET-TESTNET-WORK-ROADMAP.md`. The release verifier validates *manifest structure*, not live RPC state; successful local validation must never be substituted for deployed bytecode, on-chain governance bindings or funded wager receipts.
+This runbook is a **testnet/production acceptance gate**, not evidence that a live environment has been deployed. `bindRouletteResolver` is version-scoped and single-use; the module registry implementation and wager registry must match the approved Roulette resolver before admission. Generic wager entry and generic economic settlement are prohibited for Roulette. The selected 37-pocket rules and 36x/3x/2x gross schedules are executable local rules; live funding, jurisdiction policy and operator/risk approval remain in `docs/420BET-TESTNET-WORK-ROADMAP.md`. Release activation requires the finalized-chain verification report and the approved funded smoke record.

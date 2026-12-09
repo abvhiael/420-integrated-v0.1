@@ -1,6 +1,7 @@
 import type { Address, Hex } from 'viem';
 import {
   DiceV1Client420,
+  CANONICAL_DICE_VERSION,
   type DiceParams,
   type PlaceDiceWagerRequest,
   type PlacedDiceWager,
@@ -79,9 +80,10 @@ const DEFAULT_DRAFT: DiceBetDraft = {
   winGrossPayout: 0n,
 };
 
-function assertDraft(draft: DiceBetDraft): void {
-  if (draft.threshold <= 0 || draft.threshold >= 10_000) throw new Error('threshold must be between 1 and 9999');
+function assertDraft(draft: DiceBetDraft, canonical: boolean): void {
+  if (!Number.isInteger(draft.threshold) || draft.threshold <= 0 || draft.threshold >= 10_000) throw new Error('threshold must be between 1 and 9999');
   if (draft.stake <= 0n) throw new Error('stake must be positive');
+  if (canonical) return;
   if (draft.winGrossPayout <= draft.stake) throw new Error('win gross payout must exceed stake');
   if (draft.maxGrossPayout < draft.winGrossPayout) throw new Error('max gross payout must cover win gross payout');
 }
@@ -148,9 +150,13 @@ export class DicePlayerController420 {
     return this.stateValue;
   }
 
+  get usesCanonicalPayout(): boolean {
+    return this.config.gameVersionId === CANONICAL_DICE_VERSION;
+  }
+
   async submit(): Promise<PlacedDiceWager> {
     if (!this.stateValue.account) throw new Error('wallet not connected');
-    assertDraft(this.stateValue.draft);
+    assertDraft(this.stateValue.draft, this.usesCanonicalPayout);
 
     const session = await this.validateSession({
       account: this.stateValue.account,
@@ -168,22 +174,21 @@ export class DicePlayerController420 {
     }
 
     this.stateValue = { ...this.stateValue, phase: 'submitting', session, error: undefined };
-    const params: DiceParams = {
-      rollUnder: this.stateValue.draft.rollUnder,
-      threshold: this.stateValue.draft.threshold,
-      winGrossPayout: this.stateValue.draft.winGrossPayout,
-    };
-    const request: PlaceDiceWagerRequest = {
-      operatorId: this.config.operatorId,
-      gameVersionId: this.config.gameVersionId,
-      stake: this.stateValue.draft.stake,
-      maxGrossPayout: this.stateValue.draft.maxGrossPayout,
-      correlationKey: this.config.correlationKey(),
-      deadline: BigInt(Math.floor(Date.now() / 1000)) + this.config.deadlineSeconds,
-      params,
-    };
-
     try {
+      const { rollUnder, threshold, stake, winGrossPayout, maxGrossPayout } = this.stateValue.draft;
+      const gross = this.usesCanonicalPayout
+        ? await this.client.quoteGross(stake, rollUnder, threshold)
+        : winGrossPayout;
+      const params: DiceParams = { rollUnder, threshold, winGrossPayout: gross };
+      const request: PlaceDiceWagerRequest = {
+        operatorId: this.config.operatorId,
+        gameVersionId: this.config.gameVersionId,
+        stake,
+        maxGrossPayout: this.usesCanonicalPayout ? gross : maxGrossPayout,
+        correlationKey: this.config.correlationKey(),
+        deadline: BigInt(Math.floor(Date.now() / 1000)) + this.config.deadlineSeconds,
+        params,
+      };
       const placed = await this.client.placeWager(request);
       const active: DiceHistoryEntry = {
         wagerId: placed.wagerId,

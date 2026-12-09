@@ -19,7 +19,7 @@ const contracts = [
     d.auth, d.games, d.modules, d.operators, d.profiles, d.access, d.economics, d.risk, d.registry, d.vault,
   ]],
   ['randomness', 'RandomnessRouter420', d => [d.auth, d.profiles, d.registry]],
-  ['dice', 'DiceV1420', d => [d.registry, d.randomness, d.gameId, d.gameVersionId, d.rulesetId]],
+  ['dice', 'DiceV2420', d => [d.registry, d.randomness, d.gameId, d.gameVersionId, d.rulesetId, d.houseEdgeBps]],
   ['settlement', 'SettlementEngine420', d => [d.auth, d.registry, d.risk, d.vault, d.economics]],
   ['diceView', 'DiceV1View420', d => [d.registry, d.randomness, d.dice]],
 ];

@@ -60,22 +60,26 @@ const id = (value) => keccak256(toBytes(value));
 const COMPONENT_BET = id('420.BET.CORE');
 const VAULT = id(process.env.DICE_VAULT_ID || '420BET.VAULT.CADC.1');
 const MODULE = id('420BET.MODULE.DICE');
-const MODULE_V1 = id('420BET.MODULE.DICE.V1');
+const MODULE_V2 = id('420BET.MODULE.DICE.V2');
 const GAME = id('420BET.GAME.DICE');
-const GAME_V1 = id('420BET.GAME.DICE.V1');
+const GAME_V2 = id('420BET.GAME.DICE.V2');
 const OPERATOR = id(process.env.DICE_OPERATOR_ID || '420BET.OPERATOR.1');
 const RANDOMNESS = id('profile/randomness/v1');
 const RISK = id('profile/risk/v1');
 const SETTLEMENT = id('profile/settlement/v1');
 const ACCESS = id('profile/access/v1');
-const RULESET = id('ruleset/dice/v1');
+const RULESET = id('ruleset/dice/v2');
+const houseEdgeBps = Number(requiredEnv('DICE_HOUSE_EDGE_BPS'));
+if (!Number.isInteger(houseEdgeBps) || houseEdgeBps < 0 || houseEdgeBps >= 10_000) {
+  throw new Error('DICE_HOUSE_EDGE_BPS must be an integer from 0 to 9999');
+}
 const feeSchedule = {
-  scheduleId: id('420BET.FEES.DICE.V1.ZERO'),
-  gameVersionId: GAME_V1,
+  scheduleId: id('420BET.FEES.DICE.V2.ZERO'),
+  gameVersionId: GAME_V2,
   protocolFeeBps: 0,
   operatorFeeBps: 0,
   protocolRecipient: zeroAddress,
-  manifestHash: id('dice-zero-fee-v1'),
+  manifestHash: id('dice-zero-fee-v2'),
   exists: false,
 };
 
@@ -199,7 +203,7 @@ async function deployStage() {
     registry, wagerRouter, randomness, dice, settlement, diceView,
   } = await deployDiceGraph({
     capabilityRegistry, asset, withdrawalCooldown,
-    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V1, rulesetId: RULESET,
+    vaultId: VAULT, gameId: GAME, gameVersionId: GAME_V2, rulesetId: RULESET, houseEdgeBps,
   }, artifact, deploy);
 
   const scopes = {
@@ -209,10 +213,10 @@ async function deployStage() {
     risk: await read(auth, 'scopeForProfile', [RISK]),
     settlement: await read(auth, 'scopeForProfile', [SETTLEMENT]),
     access: await read(auth, 'scopeForProfile', [ACCESS]),
-    module: await read(auth, 'scopeForModule', [MODULE, MODULE_V1]),
+    module: await read(auth, 'scopeForModule', [MODULE, MODULE_V2]),
     operator: await read(auth, 'scopeForOperator', [OPERATOR]),
-    game: await read(auth, 'scopeForGame', [GAME, GAME_V1]),
-    gameVersion: await read(auth, 'scopeForGameVersion', [GAME_V1]),
+    game: await read(auth, 'scopeForGame', [GAME, GAME_V2]),
+    gameVersion: await read(auth, 'scopeForGameVersion', [GAME_V2]),
   };
 
   const grant = (principal, action, scope, amount, reason) => ({
@@ -265,7 +269,7 @@ async function deployStage() {
       asset,
       betAuthorization: auth.address,
     },
-    ids: { gameId: GAME, gameVersionId: GAME_V1, operatorId: OPERATOR },
+    ids: { gameId: GAME, gameVersionId: GAME_V2, operatorId: OPERATOR },
     promotion: {
       deployer: account.address,
       sourceCommit: sourceCommit(),
@@ -294,7 +298,7 @@ async function deployStage() {
     parameters: {
       vaultId: VAULT,
       moduleId: MODULE,
-      moduleVersionId: MODULE_V1,
+      moduleVersionId: MODULE_V2,
       randomnessProfileId: RANDOMNESS,
       canonicalRandomnessProfileId,
       riskProfileId: RISK,
@@ -311,6 +315,7 @@ async function deployStage() {
       ...riskTerms,
     },
     economics: feeSchedule,
+    payoutSchedule: { houseEdgeBps, runtimeHash: keccak256(await publicClient.getCode({ address: dice.address })) },
     scopes,
     requiredCapabilities: grants,
   };
@@ -366,7 +371,7 @@ async function promoteStage() {
   for (const [key, expected] of Object.entries(feeSchedule)) {
     if (manifest.economics?.[key] !== expected) throw new Error(`staged Dice fee schedule mismatch: ${key}`);
   }
-  const gameVersionScope = await read(auth, 'scopeForGameVersion', [GAME_V1]);
+  const gameVersionScope = await read(auth, 'scopeForGameVersion', [GAME_V2]);
   const economicsGrants = [
     [account.address, ACTION.ECONOMICS_CONFIGURE],
     [wagerRouter.address, ACTION.ECONOMICS_BIND],
@@ -405,7 +410,14 @@ async function promoteStage() {
   const vault = targetFromManifest(manifest, 'vault', 'BankrollVault420', 'BankrollVault420');
   const risk = targetFromManifest(manifest, 'riskManager', 'RiskManager420', 'RiskManager420');
   const randomness = targetFromManifest(manifest, 'randomnessRouter', 'RandomnessRouter420', 'RandomnessRouter420');
-  const dice = targetFromManifest(manifest, 'dice', 'DiceV1420', 'DiceV1420');
+  const dice = targetFromManifest(manifest, 'dice', 'DiceV2420', 'DiceV2420');
+  const diceRuntimeHash = keccak256(await publicClient.getCode({ address: dice.address }));
+  if (manifest.ids.gameVersionId !== GAME_V2 || manifest.payoutSchedule?.houseEdgeBps !== houseEdgeBps
+      || manifest.payoutSchedule.runtimeHash !== diceRuntimeHash || await read(dice, 'houseEdgeBps') !== houseEdgeBps
+      || getAddress(await read(dice, 'randomnessRouter')) !== randomness.address
+      || !await read(dice, 'matchesVersion', [GAME, RULESET, getAddress(manifest.deployment.wagerRegistry)])) {
+    throw new Error('staged Dice payout schedule or resolver binding mismatch');
+  }
   const token = { address: getAddress(manifest.contracts.asset), abi: [
     { type: 'function', name: 'approve', stateMutability: 'nonpayable', inputs: [{ name: 'spender', type: 'address' }, { name: 'amount', type: 'uint256' }], outputs: [{ name: '', type: 'bool' }] },
     { type: 'function', name: 'balanceOf', stateMutability: 'view', inputs: [{ name: 'account', type: 'address' }], outputs: [{ name: '', type: 'uint256' }] },
@@ -431,12 +443,12 @@ async function promoteStage() {
     BigInt(manifest.parameters.accessPeriodSeconds || 0),
     id('access-policy'),
   ]);
-  await write(modules, 'registerModule', [MODULE, MODULE_V1, dice.address, id('module-manifest'), id('module-code')]);
-  await write(modules, 'approve', [MODULE_V1]);
+  await write(modules, 'registerModule', [MODULE, MODULE_V2, dice.address, id('module-manifest'), diceRuntimeHash]);
+  await write(modules, 'approve', [MODULE_V2]);
   await write(operators, 'registerOperator', [OPERATOR, account.address, id('operator-manifest')]);
   await write(operators, 'activate', [OPERATOR]);
   await write(games, 'registerGame', [{
-    gameId: GAME, gameVersionId: GAME_V1, moduleVersionId: MODULE_V1, rulesetId: RULESET,
+    gameId: GAME, gameVersionId: GAME_V2, moduleVersionId: MODULE_V2, rulesetId: RULESET,
     randomnessProfileId: RANDOMNESS, riskProfileId: RISK, settlementProfileId: SETTLEMENT, accessPolicyId: ACCESS,
     manifestHash: id('game-manifest'), productClass: 1, gameMode: 1, registeredAt: 0n, status: 0, exists: false,
   }]);
@@ -466,12 +478,13 @@ async function promoteStage() {
   await write(randomness, 'bindCanonicalProfile', [RANDOMNESS, canonicalProfile]);
   if (getAddress(await read(randomness, 'canonicalRegistry')) !== CANONICAL_REGISTRY || getAddress(await read(randomness, 'canonicalRouter')) !== canonical || (await read(randomness, 'canonicalProfile', [RANDOMNESS])).toLowerCase() !== canonicalProfile.toLowerCase()) throw new Error('canonical authority binding verification failed');
   await write(economics, 'configureFeeSchedule', [feeSchedule]);
-  if (await read(economics, 'feeScheduleForGameVersion', [GAME_V1]) !== feeSchedule.scheduleId) {
+  if (await read(economics, 'feeScheduleForGameVersion', [GAME_V2]) !== feeSchedule.scheduleId) {
     throw new Error('Dice fee schedule binding verification failed');
   }
   await write(token, 'approve', [vault.address, seed]);
   await write(vault, 'depositToken', [seed]);
-  await write(games, 'activate', [GAME_V1]);
+  await write(settlement, 'bindDiceWagerRouter', [wagerRouter.address]);
+  await write(games, 'activate', [GAME_V2]);
 
   const promoted = {
     ...manifest,

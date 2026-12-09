@@ -26,9 +26,43 @@ export function dominoesBranches(board){
  for(const n of roots)walk(n,[]);
  return branches;
 }
+// Each unit is half a tile face. Ports point outward from the matching half.
+// Replay derives the same physical layout on every client without changing rules.
+const directions=[[1,0],[0,1],[-1,0],[0,-1]];
+const angle=d=>[270,0,90,180][d];
+const offset=(p,d,n)=>({x:p.x+directions[d][0]*n,y:p.y+directions[d][1]*n});
+export function dominoesGeometry(board,variant){
+ const pieces=[],ports=new Map();
+ let spinner=false;
+ function put(id,p,d,dist,pip){ports.set(id,{...offset(p,d,dist),d,pip});}
+ function placement(tile,port,reversed=false){
+  const double=tile.low===tile.high,d=port?.d??0;
+  const center=port?offset(port,d,double?1:2):{x:0,y:0};
+  return {...center,rotation:angle((d+(double?1:reversed?2:0))%4),d,double};
+ }
+ for(const p of board){
+  const parent=ports.get(p.endpoint),g=placement(p.tile,parent,p.reversed);
+  const a=p.reversed?p.tile.high:p.tile.low,b=p.reversed?p.tile.low:p.tile.high;
+  pieces.push({...p,...g});ports.delete(p.endpoint);
+  if(variant==='all-fives'&&g.double&&!spinner){
+   spinner=true;
+   const dirs=parent?[g.d,(g.d+1)%4,(g.d+3)%4]:[2,0,3,1];
+   dirs.forEach((d,i)=>put(p.id+':s'+i,g,d,d%2===g.d%2?1:2,a));
+  }else{
+   const dist=g.double?1:2;
+   if(!parent)put(p.id+':a',g,(g.d+2)%4,dist,a);
+   put(p.id+':b',g,g.d,dist,b);
+  }
+ }
+ if(!board.length)ports.set('opening',{x:0,y:0,d:0,pip:null});
+ return {pieces,ports,preview:(tile,id)=>{const port=ports.get(id);return placement(tile,id==='opening'?null:port,!!port&&port.pip!==null&&port.pip!==tile.low);}};
+}
 export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=null,localChat=false}){
  if(typeof submit!=='function')throw Error('Dominoes action adapter required');
- const doc=root.ownerDocument,win=doc.defaultView;
+ const doc=root.ownerDocument;
+ const svg=(tag,attrs={})=>{const n=doc.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
+ let geometry,previews=new Map();
+ function artwork(tile,g,cls){return svg('image',{href:art+tileName(tile),x:-1,y:-2,width:2,height:4,transform:'translate('+g.x+' '+g.y+') rotate('+g.rotation+')',class:cls});}
  const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const button=(text,fn)=>{const b=el('button','',text);b.type='button';b.addEventListener('click',fn);return b;};
  const image=(name,alt,cls)=>{const n=el('img',cls);n.src=art+name;n.alt=alt;n.draggable=false;return n;};
@@ -61,7 +95,10 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
  function renderSelection(){
   const legal=dominoesLegalView(current,seat).filter(m=>m.kind==='place');
   for(const b of rack.querySelectorAll('[data-tile]'))b.setAttribute('aria-pressed',String(b.dataset.tile===selected));
-  for(const b of board.querySelectorAll('[data-endpoint]')){const m=legal.find(m=>m.endpoint===b.dataset.endpoint&&tileKey(m.tile)===selected);b.disabled=!m||busy;b.dataset.legal=String(!!m);}
+  for(const b of board.querySelectorAll('[data-endpoint]')){const m=legal.find(m=>m.endpoint===b.dataset.endpoint&&tileKey(m.tile)===selected);b.disabled=!m||busy;b.dataset.legal=String(!!m);
+   const preview=previews.get(b.dataset.endpoint);
+   preview.replaceChildren(...(m?[artwork(m.tile,geometry.preview(m.tile,m.endpoint),'dm-preview')]:[]));
+  }
  }
  function render(){
   const v=current,moves=dominoesLegalView(v,seat),legal=moves.filter(m=>m.kind==='place');
@@ -72,30 +109,36 @@ export function mountDominoesTable(root,{view,seat,players=[],submit,roomChat=nu
    p.append(image('dominoes-avatar-'+avatars[i]+'.png','', 'dm-avatar'),info);return p;
   }));
   board.replaceChildren();
-  const chain=el('div','dm-chain');
-  const ends=new Map(v.endpoints.map(e=>[e.id,e]));
-  if(!v.board.length)ends.set('opening',{id:'opening',pip:null});
-  function target(e){
-   const m=legal.find(m=>m.endpoint===e.id&&tileKey(m.tile)===selected);
-   const b=button(e.pip===null?'Open here':'Place on '+e.pip,()=>{const move=dominoesLegalView(current,seat).find(m=>m.kind==='place'&&m.endpoint===e.id&&tileKey(m.tile)===selected);if(move)void action(move);});b.className='dm-end';b.dataset.endpoint=e.id;b.disabled=!m||busy;b.dataset.legal=String(!!m);b.setAttribute('aria-label','Placement '+e.id+(e.pip===null?'':' matching '+e.pip));return b;
+  geometry=dominoesGeometry(v.board,v.config.variant);previews=new Map();
+  const chain=svg('svg',{class:'dm-chain',role:'group','aria-label':'Connected domino chain'});
+  const positions=[...geometry.pieces,...geometry.ports.values(),{x:0,y:0}];
+  const left=Math.min(...positions.map(p=>p.x))-5,top=Math.min(...positions.map(p=>p.y))-5;
+  const width=Math.max(...positions.map(p=>p.x))+5-left,height=Math.max(...positions.map(p=>p.y))+5-top;
+  chain.setAttribute('viewBox',[left,top,width,height].join(' '));
+  chain.setAttribute('width',width*16);chain.setAttribute('height',height*16);
+  for(const p of geometry.pieces){
+   const group=svg('g',{'data-placement':p.id,'data-rotation':p.rotation,class:'dm-piece'});
+   group.append(artwork(p.tile,p,'dm-board-tile'),svg('title'));
+   group.lastChild.textContent=p.tile.low+'–'+p.tile.high;
+   chain.append(group);
   }
-  for(const branch of dominoesBranches(v.board)){
-   const strip=el('div','dm-branch');
-   for(const p of branch){
-    if(p.connector){strip.append(el('span','dm-connector','↳ '+p.connector));continue;}
-    const group=el('div','dm-piece');group.dataset.placement=p.id;
-    const img=image(tileName(p.tile),p.tile.low+'–'+p.tile.high,'dm-board-tile');if(p.reversed)img.classList.add('dm-reversed');if(p===v.board.at(-1)||p.id===v.board.at(-1)?.id)group.classList.add('dm-last');
-    group.append(img);for(const e of ends.values())if(e.id.startsWith(p.id+':')){group.append(target(e));ends.delete(e.id);}
-    strip.append(group);
-   }
-   chain.append(strip);
+  const ends=v.board.length?v.endpoints:[{id:'opening',pip:null}];
+  for(const e of ends){
+   const port=geometry.ports.get(e.id);if(!port)continue;
+   const preview=svg('g',{'aria-hidden':'true'});previews.set(e.id,preview);chain.append(preview);
+   const p=e.id==='opening'?port:offset(port,port.d,1.5);
+   const holder=svg('foreignObject',{x:p.x-1,y:p.y-1,width:2,height:2});
+   const b=button(e.pip===null?'Open':String(e.pip),()=>{const move=dominoesLegalView(current,seat).find(m=>m.kind==='place'&&m.endpoint===e.id&&tileKey(m.tile)===selected);if(move)void action(move);});
+   b.className='dm-end';b.dataset.endpoint=e.id;b.setAttribute('aria-label','Placement '+e.id+(e.pip===null?'':' matching '+e.pip));
+   holder.append(b);chain.append(holder);
   }
-  for(const e of ends.values())chain.append(target(e));board.append(chain);
+  board.append(chain);
   rack.replaceChildren();
   for(const t of v.hand??[]){
    const b=button('',()=>{selected=selected===tileKey(t)?null:tileKey(t);renderSelection();});
    b.dataset.tile=tileKey(t);b.setAttribute('aria-label','Tile '+t.low+'–'+t.high);b.setAttribute('aria-pressed',String(selected===tileKey(t)));b.disabled=busy||!legal.some(m=>tileKey(m.tile)===tileKey(t));b.append(image(tileName(t),'','dm-hand-tile'));rack.append(b);
   }
+  renderSelection();
   controls.replaceChildren(el('span','','Round '+v.round+' · Target '+v.config.target+' · Stock '+v.boneyardCount));
   for(const [kind,label] of [['draw','Draw'],['pass','Pass'],['next-round','Next round']]){const b=button(label,()=>action({kind}));b.dataset.action=kind;b.disabled=busy||!moves.some(m=>m.kind===kind);if(kind!=='next-round'||v.phase==='round-over')controls.append(b);}
  }

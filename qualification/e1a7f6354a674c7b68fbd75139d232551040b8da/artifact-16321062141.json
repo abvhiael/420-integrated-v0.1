@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16321062141/zip",
+  "created_at": "2026-12-09T18:41:59Z",
+  "digest": "sha256:75e4fc344557956940ab6fb4ba1878a0244d2cea30dd3a17a66e85a8fe5049fc",
+  "expired": false,
+  "expires_at": "2026-12-16T18:01:43Z",
+  "id": 16321062141,
+  "name": "ws8-level2-exact-sha-certificate",
+  "node_id": "MDg6QXJ0aWZhY3QxNjMyMTA2MjE0MQ==",
+  "size_in_bytes": 36118,
+  "updated_at": "2026-12-09T18:41:59Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16321062141",
+  "workflow_run": {
+    "head_branch": "codex/bet-r5-testnet-roadmap",
+    "head_repository_id": 1345598861,
+    "head_sha": "e1a7f6354a674c7b68fbd75139d232551040b8da",
+    "id": 48368825596,
+    "repository_id": 1345598861
+  }
+}

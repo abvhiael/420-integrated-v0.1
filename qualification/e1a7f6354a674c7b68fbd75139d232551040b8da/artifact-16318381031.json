@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16318381031/zip",
+  "created_at": "2026-12-09T18:20:49Z",
+  "digest": "sha256:fecb4024128e9b85e46e0262e5c25eb5976c46873e484f709a123643209229ed",
+  "expired": false,
+  "expires_at": "2026-12-16T18:01:43Z",
+  "id": 16318381031,
+  "name": "resource-8a8-contracts-ci",
+  "node_id": "MDg6QXJ0aWZhY3QxNjMxODM4MTAzMQ==",
+  "size_in_bytes": 2758,
+  "updated_at": "2026-12-09T18:20:49Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16318381031",
+  "workflow_run": {
+    "head_branch": "codex/bet-r5-testnet-roadmap",
+    "head_repository_id": 1345598861,
+    "head_sha": "e1a7f6354a674c7b68fbd75139d232551040b8da",
+    "id": 48368825300,
+    "repository_id": 1345598861
+  }
+}

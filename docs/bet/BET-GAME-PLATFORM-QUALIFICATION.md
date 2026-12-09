@@ -14,9 +14,9 @@ An optional `--release-inventory` parses a strict per-vertical evidence inventor
 ## Qualification remaining before integration into main can be called complete
 - Run each actual game engine's exact-revision economic verifier and published approved configuration (Dice, Keno, Plinko, Slots, Roulette, Blackjack, Mines, Crash, Video Poker).
 - Qualify poker/tournament and fantasy escrow, multi-party liabilities, live lifecycle and dispute/refund accounting against their actual contract and service implementations.
-- Finish sportsbook TN-BOOK-00 engine, exposure and local funded settlement qualification and private ownership authority TN-BET-7-OWNERSHIP; the odds-display cache is not a bookmaker.
+- Reconcile the merged sportsbook funded stack and scoped 5D.9 evidence against the full TN-BOOK-00 local client, exposure and settlement matrix. Complete private ownership authority under TN-BET-7-OWNERSHIP.
 - Qualify actual cross-service Wallet/Identity, Registry, Indexer, Notifications/Mail, Search and Analytics adapters, including reorg/replay/restart and authorization failures.
-- Resolve the eight reported BET-AUDIT-7 lobby regression failures and exact-head CI; reconcile the separate unmerged BET-AUDIT-7 branch before merging this increment.
+- Use the current lobby regression inventory under TN-BET-7-INDEXER in the testnet work roadmap. Resolve the reproduced local failures and preserve exact-candidate CI and the separate unmerged BET-AUDIT-7 ecosystem branch reconciliation.
 - Move **only** genuine official-network proofs, deployed runtime identity, independent policy/math/risk signoff and funded live acceptance to the testnet roadmap. Existing gate statuses remain OPEN.
 
 **Safety invariant:** browser practice, an Indexer projection, a fabricated approval JSON or successful model tests never authorize funded wagers. Product-specific approvals and universal release gates in `docs/420BET-TESTNET-WORK-ROADMAP.md` remain authoritative.

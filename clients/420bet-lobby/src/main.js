@@ -20,6 +20,7 @@ import {createSlotsLobby,slotMachineFromHash,slotMachinePath} from './slots-lobb
 import {createCannabisCowboyShell} from './cannabis-cowboy-ui.js';
 import {createCannabisCowboyPractice} from './cannabis-cowboy-game.js';
 import {WalletIdentity,loadHistory} from './wallet.js';
+import {fundedEntry} from './funded-routes.js';
 import './style.css';
 import './prickly-pete-plinko.css';
 import './rackets-loaded-dice.css';
@@ -45,7 +46,7 @@ import {categories,resolveCatalogue,filterGames} from './catalogue.js';
 const app=document.querySelector('#app');
 const config=window.BET_LOBBY_CONFIG || {};
 const historyEndpoint=config.historyEndpoint===undefined?'/api/420bet/player-history':config.historyEndpoint;
-const catalogue=resolveCatalogue(config);
+const catalogue=resolveCatalogue(config).map(game=>({ ...game, fundedUrl: fundedEntry(config.fundedRelease, game.id) }));
 let filter='All Games',term='',active=null,selectedSlotMachine=null,activePractice=null;
 let walletState={account:null,chainId:null},historyItems=[],historyError='',historyNonce=0,historyGame='dice';
 const wallet=new WalletIdentity(window.ethereum,state=>{walletState=state;historyItems=[];historyError='';void refreshHistory();if(!active)render();});
@@ -130,7 +131,12 @@ function updateGrid(){
   matched.forEach(g=>{
     const card=node('article','card');const art=node('div','art art-'+g.category.toLowerCase().replace(' ','-')+(g.id==='mines'?' art-pest-control':g.id==='crash'?' art-buzzkill':g.id==='video-poker'?' art-royal-kush':g.id==='live-poker'?' art-live-poker':g.id==='poker-tournaments'?' art-poker-tournaments':g.id==='fantasy'?' art-fantasy-lounge':g.id==='sportsbook'?' art-bud-ball-sportsbook':g.id==='plinko'?' art-prickly-plinko':''));art.setAttribute('aria-hidden','true');art.textContent=g.id==='mines'?'🌿':g.id==='crash'?'☮':g.id==='video-poker'?'♛':g.id==='live-poker'?'♠':g.id==='poker-tournaments'?'♛':g.id==='fantasy'?'🏒':g.id==='sportsbook'?'🏈':({'Casino':'✦','Poker':'♠','Fantasy':'★','Sportsbook':'◆'})[g.category];card.append(art);
     const details=node('div','details');details.append(node('small','category',g.category),node('h2','',g.title),node('span','status',['slots','mines','crash','video-poker','plinko'].includes(g.id)?'Practice available':g.id==='poker-tournaments'?'Testnet preview':g.id==='fantasy'?'Fantasy preview':g.id==='sportsbook'?'Sportsbook preview':statusText[g.status]));
-    details.append(button(g.id==='slots'?'Browse Slots':g.id==='plinko'?'Play Plinko':g.id==='mines'?'Play Pest Control':g.id==='crash'?'Play BUZZKILL!':g.id==='video-poker'?'Play Royal Kush':g.id==='live-poker'?'View Poker Room':g.id==='poker-tournaments'?'Explore Tournaments':g.id==='fantasy'?'Explore Fantasy Sports':g.id==='sportsbook'?'Enter Sportsbook':g.route?'Enter game':'View preview',()=>launch(g),'open'));card.append(details);grid.append(card);
+    details.append(button(g.id==='slots'?'Browse Slots':g.id==='plinko'?'Play Plinko':g.id==='mines'?'Play Pest Control':g.id==='crash'?'Play BUZZKILL!':g.id==='video-poker'?'Play Royal Kush':g.id==='live-poker'?'View Poker Room':g.id==='poker-tournaments'?'Explore Tournaments':g.id==='fantasy'?'Explore Fantasy Sports':g.id==='sportsbook'?'Enter Sportsbook':g.route?'Enter game':'View preview',()=>launch(g),'open'));if(g.fundedUrl){
+      const funded=node('a','open funded-entry','Open funded Dice');
+      funded.href=g.fundedUrl;
+      details.append(funded);
+    }
+    card.append(details);grid.append(card);
   });
 }
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&!document.querySelector('.es-info-overlay'))close();});

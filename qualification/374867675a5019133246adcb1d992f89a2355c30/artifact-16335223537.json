@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16335223537/zip",
+  "created_at": "2026-12-09T21:16:39Z",
+  "digest": "sha256:971570257f4137f9da94bdbeb335ff6d3d561b5c978f6d6daff48e760a9bf2aa",
+  "expired": false,
+  "expires_at": "2026-12-16T20:36:17Z",
+  "id": 16335223537,
+  "name": "resource-protocol-dependency-decision",
+  "node_id": "MDg6QXJ0aWZhY3QxNjMzNTIyMzUzNw==",
+  "size_in_bytes": 363,
+  "updated_at": "2026-12-09T21:16:39Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16335223537",
+  "workflow_run": {
+    "head_branch": "codex/bet-r6-funded-dice-lobby",
+    "head_repository_id": 1345598861,
+    "head_sha": "374867675a5019133246adcb1d992f89a2355c30",
+    "id": 48399573336,
+    "repository_id": 1345598861
+  }
+}

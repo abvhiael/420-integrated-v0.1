@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16330919346/zip",
+  "created_at": "2026-12-09T20:38:12Z",
+  "digest": "sha256:9b121edfccb8060c4facd6c61b520b3d86e9ad79eedbca47f1aea3812d04dcf3",
+  "expired": false,
+  "expires_at": "2026-12-16T20:36:17Z",
+  "id": 16330919346,
+  "name": "resource-8a8-runtime",
+  "node_id": "MDg6QXJ0aWZhY3QxNjMzMDkxOTM0Ng==",
+  "size_in_bytes": 7068,
+  "updated_at": "2026-12-09T20:38:12Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16330919346",
+  "workflow_run": {
+    "head_branch": "codex/bet-r6-funded-dice-lobby",
+    "head_repository_id": 1345598861,
+    "head_sha": "374867675a5019133246adcb1d992f89a2355c30",
+    "id": 48399573365,
+    "repository_id": 1345598861
+  }
+}

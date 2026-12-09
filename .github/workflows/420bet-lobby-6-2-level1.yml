@@ -2,6 +2,10 @@ name: BET-AUDIT-6.2 targeted Level 1 wallet-history
 on:
   pull_request:
     paths:
+      - 'clients/420bet-lobby/package.json'
+      - '420-indexer/sql/001-core-projections.sql'
+      - '420-indexer/sql/007-durable-recovery.sql'
+      - '420-indexer/sql/008-finalized-recovery.sql'
       - 'clients/420bet-lobby/src/wallet.js'
       - 'clients/420bet-lobby/server/**'
       - 'clients/420bet-lobby/tests/wallet.test.mjs'
@@ -16,15 +20,21 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact implementation commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24.20.0'
       - name: Install scoped dependencies
         working-directory: clients/420bet-lobby
         run: npm install --no-audit --no-fund
       - name: Run affected wallet and lobby regression tests
         working-directory: clients/420bet-lobby
-        run: npm test
+        run: node --test tests/catalogue.test.mjs tests/navigation.test.mjs tests/wallet.test.mjs tests/history-service.test.mjs
       - name: Build affected web shell
         working-directory: clients/420bet-lobby
         run: npm run build

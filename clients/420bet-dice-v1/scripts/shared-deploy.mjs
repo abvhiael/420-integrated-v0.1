@@ -11,6 +11,7 @@ import {
   parseEther,
   toBytes,
   zeroAddress,
+  zeroHash,
 } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 
@@ -180,6 +181,30 @@ async function resolveCanonicalAuthority() {
   if (getAddress(reciprocal) !== CANONICAL_REGISTRY) throw new Error('canonical router reciprocal binding mismatch');
   return getAddress(bound);
 }
+const DICE_RANDOMNESS_METHOD = 1; // BET Method.THRESHOLD_VRF
+const DICE_CANONICAL_METHOD = id('420.RANDOM.METHOD.NATIVE_THRESHOLD_VRF.V1');
+
+async function verifyDiceRandomnessProfile(router, profileId, operator) {
+  const canonical = {
+    address: router,
+    abi: [view('profileRegistry', [addr]), view('routeRegistry', [addr])],
+  };
+  const [profileRegistry, routeRegistry] = await Promise.all([
+    read(canonical, 'profileRegistry'),
+    read(canonical, 'routeRegistry'),
+  ]);
+  const profileArtifact = artifact('RandomnessProfileRegistry420', 'RandomnessProfileRegistry420');
+  const routeArtifact = artifact('RandomnessRouteRegistry420', 'RandomnessRouteRegistry420');
+  const profile = await read({ ...profileArtifact, address: profileRegistry }, 'profile', [profileId]);
+  const route = await read({ ...routeArtifact, address: routeRegistry }, 'route', [profile.primaryRoute]);
+  if (!profile.active || !profile.revision || profile.securityTier < 2 || profile.fallbackPolicy !== 0
+      || profile.fallbackRoute !== zeroHash || !route.active || !route.revision
+      || route.methodId !== DICE_CANONICAL_METHOD || getAddress(route.operator) !== operator) {
+    throw new Error('Dice requires an active high-security native threshold VRF profile with the selected operator and VOID fallback');
+  }
+  await requireCode(route.verifier, 'canonical Dice randomness verifier');
+}
+
 async function deployStage() {
   const capabilityRegistry = getAddress(requiredEnv('DICE_CAPABILITY_REGISTRY'));
   const asset = getAddress(requiredEnv('DICE_STAKE_ASSET'));
@@ -197,6 +222,7 @@ async function deployStage() {
   await requireCode(asset, 'stake asset');
   if (accessCredentialVerifier !== zeroAddress) await requireCode(accessCredentialVerifier, 'access credential verifier');
   run('forge', ['build', ...diceDeploymentSources], { cwd: contractsDir });
+  await verifyDiceRandomnessProfile(canonicalRandomnessRouter, canonicalRandomnessProfileId, randomnessProvider);
 
   const {
     auth, modules, profiles, access, operators, games, accounting, queue, economics, vault, risk,
@@ -401,6 +427,7 @@ async function promoteStage() {
   if (getAddress(manifest.deployment.canonicalRandomnessRegistry) !== CANONICAL_REGISTRY || getAddress(manifest.deployment.canonicalRandomnessRouter) !== canonical) throw new Error('staged canonical authority changed');
   const canonicalProfile = manifest.parameters.canonicalRandomnessProfileId;
   if (!/^0x[0-9a-fA-F]{64}$/.test(canonicalProfile || '') || /^0x0{64}$/i.test(canonicalProfile)) throw new Error('missing canonical profile');
+  await verifyDiceRandomnessProfile(canonical, canonicalProfile, getAddress(manifest.deployment.randomnessProvider));
   const modules = targetFromManifest(manifest, 'modules', 'BetModuleRegistry420', 'BetModuleRegistry420');
   const profiles = targetFromManifest(manifest, 'profiles', 'BetProfileRegistry420', 'BetProfileRegistry420');
   const access = targetFromManifest(manifest, 'accessPolicy', 'BetAccessPolicy420', 'BetAccessPolicy420');
@@ -464,7 +491,7 @@ async function promoteStage() {
   }]);
   await write(randomness, 'configureProfile', [{
     profileId: RANDOMNESS,
-    method: 1,
+    method: DICE_RANDOMNESS_METHOD,
     primaryProvider: getAddress(manifest.deployment.randomnessProvider),
     fallbackProvider: zeroAddress,
     fallbackDelay: BigInt(process.env.DICE_RANDOMNESS_FALLBACK_DELAY ?? '100'),

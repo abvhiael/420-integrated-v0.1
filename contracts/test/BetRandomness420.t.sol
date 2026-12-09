@@ -61,7 +61,13 @@ contract BetRandomness420Test {
         s.caps.setAllowed(principal, BetIds420.COMPONENT_BET, action, scope, true);
     }
 
-    function _deploy() private returns (Suite memory s) {
+    function _deploy() private returns (Suite memory) {
+        Suite memory s = _deployWithMethod(RandomnessRouter420.Method.THRESHOLD_VRF, RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF);
+        vm.prank(ADMIN); s.router.bindCanonicalProfile(PROFILE, PROFILE);
+        return s;
+    }
+
+    function _deployWithMethod(RandomnessRouter420.Method method, bytes32 canonicalMethod) private returns (Suite memory s) {
         s.caps = new MockCapabilityRegistryBetRandomness420();
         s.auth = new BetAuthorization420(address(s.caps));
         s.profiles = new BetProfileRegistry420(address(s.auth));
@@ -71,20 +77,19 @@ contract BetRandomness420Test {
         vm.prank(ADMIN);
         s.profiles.registerProfile(PROFILE, keccak256("RANDOMNESS"), keccak256("manifest"), keccak256("artifact"));
         _allow(s, ADMIN, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeForProfile(PROFILE));
-        RandomnessRouter420.RandomnessProfile memory p = RandomnessRouter420.RandomnessProfile(PROFILE, RandomnessRouter420.Method.THRESHOLD_VRF, PRIMARY, address(0), 100, keccak256("security"), keccak256("dice-domain"), keccak256("randomness-manifest"), false);
+        RandomnessRouter420.RandomnessProfile memory p = RandomnessRouter420.RandomnessProfile(PROFILE, method, PRIMARY, address(0), 100, keccak256("security"), keccak256("dice-domain"), keccak256("randomness-manifest"), false);
         vm.prank(ADMIN);
         s.router.configureProfile(p);
         RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));
         RandomnessProfileRegistry420 profiles = new RandomnessProfileRegistry420(address(this));
         RandomnessRegistry registry = new RandomnessRegistry(address(this));
         AuthorityFixtureVerifier verifier = new AuthorityFixtureVerifier();
-        routes.setRoute(PROFILE, PRIMARY, address(verifier), RandomnessIds420.METHOD_NATIVE_THRESHOLD_VRF, keccak256("stake"), keccak256("meta"), true);
+        routes.setRoute(PROFILE, PRIMARY, address(verifier), canonicalMethod, keccak256("stake"), keccak256("meta"), true);
         profiles.setProfile(PROFILE, PROFILE, bytes32(0), 100, 1 days, RandomnessIds420.SECURITY_HIGH, RandomnessIds420.FALLBACK_VOID, keccak256("meta"), true);
         s.canonical = new CanonicalRouter(address(profiles), address(routes), address(registry));
         registry.bindRouter(address(s.canonical));
         _allow(s, ADMIN, BetIds420.ACTION_RANDOMNESS_CONFIGURE, s.auth.scopeGlobal());
         vm.prank(ADMIN); s.router.bindCanonicalAuthority(address(registry), address(s.canonical));
-        vm.prank(ADMIN); s.router.bindCanonicalProfile(PROFILE, PROFILE);
         _allow(s, RECORDER, BetIds420.ACTION_WAGER_RECORD, s.auth.scopeForVault(VAULT));
         BetTypes420.Wager memory w = BetTypes420.Wager(WAGER, PLAYER, keccak256("operator"), GAME, GAME_V1, address(0x4444), 1 ether, 2 ether, keccak256("params"), VAULT, PROFILE, keccak256("risk"), keccak256("settlement"), keccak256("access"), keccak256("rules"), 0, uint64(block.timestamp + 1 days), BetTypes420.WagerStatus.NONE);
         vm.prank(RECORDER);
@@ -104,6 +109,28 @@ contract BetRandomness420Test {
         bytes memory proof = abi.encode(id, request_.domain, request_.purpose, raw);
         vm.prank(PRIMARY); s.canonical.fulfillRandomness(id, raw, proof);
         return s.canonical.result(id);
+    }
+
+    function testProfileBindingRejectsMethodMismatch() public {
+        Suite memory s = _deployWithMethod(RandomnessRouter420.Method.THRESHOLD_VRF, RandomnessIds420.METHOD_EXTERNAL_VRF);
+        vm.expectRevert(RandomnessRouter420.InvalidConfiguration.selector);
+        vm.prank(ADMIN); s.router.bindCanonicalProfile(PROFILE, PROFILE);
+    }
+
+    function testMatchingExternalMethodBindsAndRequests() public {
+        Suite memory s = _deployWithMethod(RandomnessRouter420.Method.EXTERNAL_VRF, RandomnessIds420.METHOD_EXTERNAL_VRF);
+        vm.prank(ADMIN); s.router.bindCanonicalProfile(PROFILE, PROFILE);
+        _request(s);
+        require(s.canonical.request(s.router.canonicalRequest(WAGER)).primaryMethod == RandomnessIds420.METHOD_EXTERNAL_VRF);
+    }
+
+    function testNewRequestRequiresMethodMatchAfterCanonicalRouteUpdate() public {
+        Suite memory s = _deploy();
+        RandomnessRouteRegistry420 routes = s.canonical.routeRegistry();
+        routes.setRoute(PROFILE, PRIMARY, routes.route(PROFILE).verifier, RandomnessIds420.METHOD_EXTERNAL_VRF, keccak256("stake"), keccak256("meta"), true);
+        _allow(s, REQUESTER, BetIds420.ACTION_RANDOMNESS_REQUEST, s.auth.scopeForWager(WAGER));
+        vm.expectRevert(RandomnessRouter420.InvalidConfiguration.selector);
+        vm.prank(REQUESTER); s.router.requestRandomness(WAGER, keccak256("draw-context/base"));
     }
 
     function testRequestDefaultDeny() public {

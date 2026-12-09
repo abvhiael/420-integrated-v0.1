@@ -46,7 +46,7 @@ contract BetCanonicalCasinoConsumers420Test {
         allow(address(this),BetIds420.ACTION_PROFILE_REGISTER,auth.scopeForProfile(PROFILE));
         profiles.registerProfile(PROFILE,keccak256("RANDOMNESS"),keccak256("manifest"),keccak256("artifact"));
         allow(address(this),BetIds420.ACTION_RANDOMNESS_CONFIGURE,auth.scopeForProfile(PROFILE));
-        router.configureProfile(RandomnessRouter420.RandomnessProfile(PROFILE,RandomnessRouter420.Method.THRESHOLD_VRF,PROVIDER,address(0),100,keccak256("security"),keccak256("domain"),keccak256("manifest"),false));
+        router.configureProfile(RandomnessRouter420.RandomnessProfile(PROFILE,RandomnessRouter420.Method.EXTERNAL_VRF,PROVIDER,address(0),100,keccak256("security"),keccak256("domain"),keccak256("manifest"),false));
         allow(address(this),BetIds420.ACTION_RANDOMNESS_CONFIGURE,auth.scopeGlobal());
         RandomnessRegistry registry = new RandomnessRegistry(address(this));
         RandomnessRouteRegistry420 routes = new RandomnessRouteRegistry420(address(this));

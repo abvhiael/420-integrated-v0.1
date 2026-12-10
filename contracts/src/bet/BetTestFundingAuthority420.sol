@@ -30,6 +30,13 @@ contract BetTestFundingAuthority420 {
     Mandate public mandate;
     bytes32 public immutable mandateDigest;
     uint256 public funded;
+    uint256 public refunded;
+    uint256 public queuedRefundAssets;
+    uint256 public fundingReceiptCount;
+    uint256 public refundReceiptCount;
+    struct Receipt { bytes32 authorizationDigest; address actor; address beneficiary; uint256 amount; uint256 shares; }
+    mapping(bytes32 => Receipt) public fundingReceipts;
+    mapping(bytes32 => Receipt) public refundReceipts;
     mapping(bytes32 => bool) public consumed;
     mapping(bytes32 => bool) public pendingRefund;
     uint256 private entered;
@@ -112,6 +119,8 @@ contract BetTestFundingAuthority420 {
         uint256 beforeShares = vault.shareBalance(address(this));
         shares = vault.depositNative{value: amount}();
         if (shares == 0 || vault.shareBalance(address(this)) != beforeShares + shares) revert InvalidFunding();
+        fundingReceipts[id] = Receipt(mandateDigest, msg.sender, address(this), amount, shares);
+        ++fundingReceiptCount;
         emit Funded(id, mandateDigest, amount, shares);
     }
 
@@ -120,6 +129,8 @@ contract BetTestFundingAuthority420 {
         _requireRole(mandate.custodyAuthority, REFUND_ACTION, BankrollVault420(mandate.vault).previewRedeem(shares));
         (id, assets) = BankrollVault420(mandate.vault).requestWithdrawal(shares);
         pendingRefund[id] = true;
+        queuedRefundAssets += assets;
+        refundReceipts[id] = Receipt(mandateDigest, msg.sender, beneficiary, assets, shares);
         emit RefundRequested(id, shares, assets);
     }
 
@@ -135,7 +146,26 @@ contract BetTestFundingAuthority420 {
         if (address(this).balance != beforeBalance + assets) revert TransferFailed();
         (bool ok,) = payable(beneficiary).call{value: assets}("");
         if (!ok) revert TransferFailed();
+        if (assets != refundReceipts[id].amount) revert TransferFailed();
+        queuedRefundAssets -= assets;
+        refunded += assets;
+        ++refundReceiptCount;
         emit Refunded(id, beneficiary, assets);
+    }
+
+    /// @notice Test-only capital and its recoverable equity never constitute distributable receipts.
+    function capitalReport() external view returns (uint256 deposits, uint256 refunds, uint256 queued, uint256 equity, int256 result, bool reconciled) {
+        BankrollVault420 vault = BankrollVault420(mandate.vault);
+        deposits = funded;
+        refunds = refunded;
+        queued = queuedRefundAssets;
+        equity = vault.previewRedeem(vault.shareBalance(address(this)));
+        uint256 recovered = refunds + queued + equity;
+        if (recovered > uint256(type(int256).max) || deposits > uint256(type(int256).max)) revert InvalidFunding();
+        result = int256(recovered) - int256(deposits);
+        reconciled = address(this).balance == 0 && deposits <= CAP
+            && deposits <= vault.totalDeposited() && refunds <= vault.totalWithdrawn()
+            && queued <= vault.accounting().getVault(vault.vaultId()).pendingWithdrawals;
     }
 
     receive() external payable {

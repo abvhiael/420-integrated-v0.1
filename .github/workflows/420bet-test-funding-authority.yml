@@ -45,7 +45,22 @@ jobs:
           cp test/BetTestFundingAuthority420.t.sol "$scope/"
           export FOUNDRY_SRC="$scope/empty-src" FOUNDRY_TEST="$scope" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
-          forge test --match-contract '^BetTestFundingAuthority420Test$' --json > "$RUNNER_TEMP/test-funding.json"
+          forge test --match-contract '^BetTestFundingAuthority420Test
+          python3 - "$RUNNER_TEMP/test-funding.json" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1]))
+          suites = [v["test_results"] for k,v in data.items() if k.endswith(":BetTestFundingAuthority420Test")]
+          assert len(suites) == 1 and len(suites[0]) == 8
+          assert all(v["status"] == "Success" for v in suites[0].values())
+          print("PASS: 8 funding authority integration tests")
+          PY
+      - name: Retain qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-funding-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/test-funding.json
+ --json | tee "$RUNNER_TEMP/test-funding.json"
           python3 - "$RUNNER_TEMP/test-funding.json" <<'PY'
           import json, sys
           data = json.load(open(sys.argv[1]))

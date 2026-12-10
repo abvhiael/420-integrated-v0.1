@@ -233,8 +233,20 @@ try{
  assert.equal(ended.status,'resigned');
  assert.equal(ended.winnerSeat,0);
  assert.equal(await B.page.getByRole('button',{name:'Resign match',exact:true}).count(),0);
- await B.page.getByRole('button',{name:'Request rematch',exact:true}).click();
- await B.page.waitForURL('**/games/rooms/*');
+ // Rematch must also supersede a read-only poll, without replaying a mutation.
+ let releaseRematchPoll,markRematchPoll,heldRematch=false;
+ const rematchGate=new Promise(resolve=>{releaseRematchPoll=resolve;});
+ const rematchHeld=new Promise(resolve=>{markRematchPoll=resolve;});
+ const rematchPollHandler=async route=>{if(!heldRematch&&route.request().method()==='GET'){heldRematch=true;const response=await route.fetch();markRematchPoll();await rematchGate;await route.fulfill({response});}else await route.continue();};
+ await B.page.route(resignPollPattern,rematchPollHandler);
+ try{
+  await B.page.evaluate(()=>dispatchEvent(new Event('online')));
+  await Promise.race([rematchHeld,new Promise((_,reject)=>setTimeout(()=>reject(Error('Rematch poll not held')),10000))]);
+  const ack=B.page.waitForResponse(r=>r.url().endsWith(api+'/rematch')&&r.request().method()==='POST',{timeout:10000});
+  await B.page.getByRole('button',{name:'Request rematch',exact:true}).click();
+  assert.equal((await ack).status(),201,'Rematch POST rejected');
+  await B.page.waitForURL('**/games/rooms/*');
+ }finally{releaseRematchPoll();await B.page.unroute(resignPollPattern,rematchPollHandler);}
  const nextRoom=B.page.url().split('/').at(-1);
  assert.notEqual(nextRoom,room);
  const next=await B.page.request.get(base+'/social-api/v1/classic-rooms/'+nextRoom);

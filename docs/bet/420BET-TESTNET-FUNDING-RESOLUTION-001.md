@@ -10,7 +10,7 @@ The project owner approves a cumulative allocation of 1,000,000 native testnet $
 - Destination: canonical testnet 420Bet BankrollVault.
 - Funding beneficiary: dedicated test funding authority contract holding LP shares.
 - Refund beneficiary: designated testnet treasury.
-- Governance approver and funding operator must be distinct authorized accounts.
+- Governance approver, funding executor and custody authority must be three distinct authorized accounts. The adapter enforces vault-scoped BET_TEST_FUNDING_APPROVE, BET_TEST_FUNDING_EXECUTE and BET_TEST_FUNDING_REFUND capabilities respectively. Refunds remain directed to the approved treasury; revocation of funding does not revoke custody refund access. Live grants and exact reserve/exposure parameters must be bound in operational approval; qualification fixture limits are not live policy.
 - Cumulative funding is not replenished by refunds.
 - Base-unit cap: 1000000000000000000000000.
 - Base-unit initial tranche: 100000000000000000000000.

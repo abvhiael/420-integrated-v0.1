@@ -99,7 +99,23 @@ try{
     const s=await read(host,id);if(s.status!=='active')break;
     const p=peers[s.turnSeat].page,w=(await read(p,id)).privateView;
     const m=w.phase==='choose-suit'?{type:'choose-suit',suit:'hearts'}:w.legal.length?{type:'play',card:w.legal[0]}:{type:w.stockCount||w.recyclable?'draw':'pass'};
-    const rr=await request(p,'/classic-sessions/'+id+'/action',{requestId:crypto.randomUUID(),expectedSequence:s.sequence+1,action:'move',move:m});assert.equal(rr.status(),200);
+    // Pace the synthetic full-round completion; respect server throttling without altering limits.
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const body={requestId:crypto.randomUUID(),expectedSequence:s.sequence+1,action:'move',move:m};
+    let rr=await request(p,'/classic-sessions/'+id+'/action',body);
+    for(let attempt=0;rr.status()===429&&attempt<3;attempt++){
+     const retryAfter=rr.headers()['retry-after'];
+     const seconds=Number(retryAfter);
+     const delay=retryAfter&&Number.isFinite(seconds)?Math.max(1000,seconds*1000):retryAfter&&Number.isFinite(Date.parse(retryAfter))?Math.max(1000,Date.parse(retryAfter)-Date.now()):60000;
+     assert.ok(delay<=120000,'rate-limit recovery exceeds test deadline');
+     console.log('Crazy Eights synthetic match throttled; respecting retry delay '+delay+'ms');
+     await new Promise(resolve=>setTimeout(resolve,delay));
+     rr=await request(p,'/classic-sessions/'+id+'/action',body);
+    }
+    assert.equal(rr.status(),200);
+    const committed=await rr.json();
+    assert.equal(committed.acknowledgement.requestId,body.requestId);
+    assert.equal(committed.acknowledgement.sequence,body.expectedSequence);
    }
    assert.notEqual((await read(host,id)).status,'active');
    await host.getByRole('button',{name:'Rematch',exact:true}).click();await host.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);

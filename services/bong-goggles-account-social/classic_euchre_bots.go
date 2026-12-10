@@ -50,7 +50,13 @@ func euBotTactical(v euBotView,card string,advanced bool)float64{
   if euRank(card)=="A"||cost>=5{return cost+1};return -cost
  }
  leader:=euWinner(v.Trick,v.Trump);tr:=append(append([]euPlay(nil),v.Trick...),euPlay{v.Seat,card});wins:=euWinner(tr,v.Trump)==v.Seat
- if leader%2==v.Seat%2{return -cost}
+ if leader%2==v.Seat%2{
+  // Do not overtake a partner in last position, but protect a vulnerable
+  // trick when opponents have yet to act. Trump and high cards remain costly.
+  remaining:=4-len(v.Trick)-1;if v.Alone{remaining--}
+  if advanced&&wins&&remaining>0&&euEffective(card,v.Trump)==v.Trump{return 2-cost}
+  return -cost
+ }
  if wins{return 10-cost};return -cost
 }
 // Build hypothetical deals exclusively from seat-visible cards, played cards,
@@ -77,7 +83,12 @@ func euBotRollout(v euBotView,hands [4][]string,card string,advanced bool)float6
   legal:=euBotLegal(hands[seat],tr,v.Trump);if len(legal)==0{break}
   x:=v;x.Seat=seat;x.Trick=tr;best:=legal[0];for _,c:=range legal[1:]{if euBotTactical(x,c,true)>euBotTactical(x,best,true){best=c}}
   hands[seat]=euRemove(hands[seat],best);tr=append(tr,euPlay{seat,best});seat=euBotNext(v,seat)
- };if !advanced{return won};team:=v.Seat%2;total:=v.Tricks[team]+int(won);maker:=v.Maker%2;makerTricks:=total;if maker!=team{makerTricks=5-total};winner,points:=euPoints(maker,makerTricks,v.Alone);if winner==team{return float64(points)+0.15*won};return -float64(points)+0.15*won
+ };if !advanced{return won}
+ // Keep the expected trick value on the same scale as the Medium policy.
+ // Match points supplement rather than replace it: otherwise a threshold
+ // discontinuity can reward sacrificing likely tricks on sampled deals.
+ team:=v.Seat%2;total:=v.Tricks[team]+int(won);maker:=v.Maker%2;makerTricks:=total;if maker!=team{makerTricks=5-total};winner,points:=euPoints(maker,makerTricks,v.Alone)
+ bonus:=float64(points)*0.25;if winner!=team{bonus=-bonus};return won+bonus
 }
 func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage,b *RuleBudget)(json.RawMessage,error){
  if p.level!=level||len(legal)==0||len(legal)>13{return nil,ErrInvalid}
@@ -112,7 +123,13 @@ func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage
     // Common random numbers make action comparisons reproducible.
     sampleRNG:=rand.New(rand.NewSource(euBotHash(raw)))
     for k:=0;k<samples;k++{charge:=800;if level=="hard"{charge=1000};if e:=b.Charge(charge);e!=nil{return nil,e};h,ok:=euBotSample(v,sampleRNG,level=="hard");if ok{sum+=euBotRollout(v,h,m.Card,level=="hard");n++}}
-    if n>0{weight:=3.0;if level=="hard"{weight=4};score+=weight*sum/float64(n)}
+    if n>0{
+     if level=="hard"{
+      // Immediate tactical value is a prior, not the dominant objective.
+      // The common-deal estimate evaluates all remaining tricks.
+      score=0.35*score+8*sum/float64(n)
+     }else{score+=3*sum/float64(n)}
+    }
    }
   default:return nil,ErrInvalid
   }

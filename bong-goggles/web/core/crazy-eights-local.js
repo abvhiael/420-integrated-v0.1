@@ -12,12 +12,12 @@ export function chooseCrazyEightsComputer(view,level,random=Math.random){
   const best=[...SUITS].sort((a,b)=>count(hand,b)-count(hand,a))[0];
   return {type:'choose-suit',suit:level==='easy'?choose(SUITS,random):best};
  }
- if(!legal.length)return {type:view.stockCount||view.recyclable?'draw':'pass'};
+ if(!legal.length)return {type:view.pendingDraw||view.stockCount||view.recyclable?'draw':'pass'};
  if(level==='easy')return {type:'play',card:choose(legal,random)};
  if(hand.length===1)return {type:'play',card:legal[0]};
  const normal=legal.filter(c=>rank(c)!=='8');
  if(level==='medium')return {type:'play',card:normal[0]??legal[0]};
- const next=(view.seat+1)%view.handCounts.length,urgent=view.handCounts[next]===1;
+ const next=(view.seat+(view.direction??1)+view.handCounts.length)%view.handCounts.length,urgent=view.handCounts[next]===1;
  const publicCards=new Set([...(view.publicDiscard??[]),...hand]);
  const unseen=s=>DECK.filter(c=>suit(c)===s&&rank(c)!=='8'&&!publicCards.has(c)).length;
  const score=c=>{

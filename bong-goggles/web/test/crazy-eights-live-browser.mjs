@@ -33,8 +33,13 @@ try{
    await form.locator('[name=seatCount]').selectOption(String(n));
    await form.locator('[name=visibility]').selectOption('public');
    // Trigger an ordinary shell update while the draft is populated.
+   const originalForm=await form.elementHandle();
+   assert.ok(originalForm);
    await host.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-   await host.waitForFunction(()=>document.querySelector('[data-classic-room-create] [name=seatCount]')?.value!=null);
+   // Use direct DOM evaluation and locator waits, not waitForFunction's
+   // string-evaluation polling, which violates the production CSP.
+   await poll(async()=>!(await originalForm.evaluate(el=>el.isConnected)),15000);
+   await form.locator('[name=seatCount]').waitFor({state:'visible'});
    assert.equal(await form.locator('[name=seatCount]').inputValue(),String(n));
    assert.equal(await form.locator('[name=visibility]').inputValue(),'public');
    const [created]=await Promise.all([host.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname===api+'/classic-rooms'),form.getByRole('button',{name:'Create room'}).click()]);

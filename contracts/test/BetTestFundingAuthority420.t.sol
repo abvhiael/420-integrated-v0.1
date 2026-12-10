@@ -12,6 +12,8 @@ import {CapabilityRegistry420} from "../src/system/CapabilityRegistry420.sol";
 import {RiskManager420} from "../src/bet/RiskManager420.sol";
 import {BetProfileRegistry420} from "../src/bet/BetProfileRegistry420.sol";
 
+import {BetProfitAccounting420} from "../src/bet/BetProfitAccounting420.sol";
+
 interface VmTestFunding420 {
     function deal(address, uint256) external;
     function prank(address) external;
@@ -324,5 +326,35 @@ contract BetTestFundingAuthority420Test {
         require(address(vault).balance == 40_000 ether, "custody conservation");
         require(accounting.getVault(VAULT).totalAssets == 40_000 ether, "accounting conservation");
         require(accounting.availableForWithdrawal(VAULT) == 30_000 ether, "reserve preserved");
+    }
+
+    function testCapitalReceiptsAndOpeningClosingReconciliation() public {
+        _approve();
+        _fund(FIRST, INITIAL);
+        (bytes32 digest, address actor, address beneficiary, uint256 amount, uint256 shares) = adapter.fundingReceipts(FIRST);
+        require(digest == adapter.mandateDigest() && actor == SOURCE && beneficiary == address(adapter), "fund provenance");
+        require(amount == INITIAL && shares == INITIAL && adapter.fundingReceiptCount() == 1, "fund receipt");
+        BetProfitAccounting420 report = new BetProfitAccounting420(address(vault), address(0));
+        require(report.report().reconciled && report.report().eligibleRevenue == 0, "opening");
+        (bytes32 id,) = _request(40_000 ether);
+        _assertCapital(0, 40_000 ether, 60_000 ether);
+        vm.warp(block.timestamp + 1 days);
+        _claim(id);
+        _assertCapital(40_000 ether, 0, 60_000 ether);
+        (digest, actor, beneficiary, amount, shares) = adapter.refundReceipts(id);
+        require(digest == adapter.mandateDigest() && actor == CUSTODY && beneficiary == SOURCE, "refund provenance");
+        require(amount == 40_000 ether && shares == amount && adapter.refundReceiptCount() == 1, "refund receipt");
+        vm.expectRevert(BetTestFundingAuthority420.InvalidFunding.selector);
+        _claim(id);
+        require(adapter.refundReceiptCount() == 1 && adapter.refunded() == amount, "duplicate receipt");
+        BetProfitAccounting420.Report memory closing = report.report();
+        require(closing.reconciled && closing.deposits == INITIAL && closing.withdrawals == amount, "closing");
+        require(closing.assets == 60_000 ether && closing.eligibleRevenue == 0, "capital not revenue");
+    }
+
+    function _assertCapital(uint256 expectedRefunds, uint256 expectedQueued, uint256 expectedEquity) private view {
+        (uint256 deposits, uint256 refunds, uint256 queued, uint256 equity, int256 result, bool reconciled) = adapter.capitalReport();
+        require(reconciled && deposits == INITIAL && refunds == expectedRefunds, "capital totals");
+        require(queued == expectedQueued && equity == expectedEquity && result == 0, "capital conservation");
     }
 }

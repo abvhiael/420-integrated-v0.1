@@ -60,6 +60,25 @@ contract BetEconomics420 is I420System {
     mapping(address => uint256) public feeClaimable;
     mapping(bytes32 => Claim) private _claims;
 
+    struct AccountingReceipt {
+        bytes32 action;
+        bytes32 scope;
+        bytes32 referenceId;
+        address actor;
+        address beneficiary;
+        uint256 amount;
+    }
+    uint256 public receiptCount;
+    mapping(uint256 => AccountingReceipt) public accountingReceipts;
+    event AccountingReceiptRecorded(uint256 indexed sequence, bytes32 indexed action, bytes32 indexed referenceId,
+        bytes32 scope, address actor, address beneficiary, uint256 amount);
+
+    function _receipt(bytes32 action, bytes32 scope, bytes32 referenceId, address beneficiary, uint256 amount) private {
+        uint256 sequence = ++receiptCount;
+        accountingReceipts[sequence] = AccountingReceipt(action, scope, referenceId, msg.sender, beneficiary, amount);
+        emit AccountingReceiptRecorded(sequence, action, referenceId, scope, msg.sender, beneficiary, amount);
+    }
+
     uint256 public feeAvailable;
     uint256 public feeReserved;
     uint256 public feeClaimableTotal;
@@ -127,6 +146,8 @@ contract BetEconomics420 is I420System {
         copy.exists = true;
         _feeSchedules[input.scheduleId] = copy;
         feeScheduleForGameVersion[input.gameVersionId] = input.scheduleId;
+        _receipt(BetIds420.ACTION_ECONOMICS_CONFIGURE, authorization.scopeForGameVersion(copy.gameVersionId),
+            copy.scheduleId, copy.protocolRecipient, 0);
         emit FeeScheduleConfigured(copy.scheduleId, copy.gameVersionId, copy.protocolFeeBps, copy.operatorFeeBps, copy.protocolRecipient, copy.manifestHash);
     }
 
@@ -160,6 +181,8 @@ contract BetEconomics420 is I420System {
             finalized: false,
             charged: false
         });
+        _receipt(BetIds420.ACTION_ECONOMICS_BIND, authorization.scopeForGameVersion(gameVersionId),
+            wagerId, address(0), total);
         emit WagerFeesBound(wagerId, scheduleId, operatorId, protocolFee, operatorFee);
     }
 
@@ -182,6 +205,8 @@ contract BetEconomics420 is I420System {
         } else {
             feeAvailable += total;
         }
+        _receipt(BetIds420.ACTION_ECONOMICS_FINALIZE, authorization.scopeForGameVersion(binding.gameVersionId),
+            wagerId, address(0), charge ? total : 0);
         emit WagerFeesFinalized(wagerId, charge, binding.protocolFee, binding.operatorFee);
     }
 
@@ -192,6 +217,7 @@ contract BetEconomics420 is I420System {
         feeClaimableTotal -= amount;
         feesPaid += amount;
         _pay(msg.sender, amount);
+        _receipt(BetIds420.ACTION_CLAIM_FEE, authorization.scopeForPlayer(msg.sender), bytes32(0), msg.sender, amount);
         emit FeeClaimed(msg.sender, amount);
     }
 
@@ -214,6 +240,7 @@ contract BetEconomics420 is I420System {
         if (c.kind == ClaimKind.REWARD) { rewardReserved -= c.amount; rewardsPaid += c.amount; }
         else { promotionReserved -= c.amount; promotionsPaid += c.amount; }
         _pay(c.beneficiary, c.amount);
+        _receipt(action, authorization.scopeForPlayer(c.beneficiary), claimId, c.beneficiary, c.amount);
         emit ClaimPaid(claimId, c.kind, c.beneficiary, c.amount);
     }
 
@@ -268,6 +295,7 @@ contract BetEconomics420 is I420System {
             promotionReserved += amount;
         }
         _claims[claimId] = Claim(claimId, kind, beneficiary, amount, expiresAt, epoch, sourceId, false, false);
+        _receipt(action, authorization.scopeGlobal(), claimId, beneficiary, amount);
         emit ClaimAccrued(claimId, kind, beneficiary, amount, expiresAt, epoch, sourceId);
     }
 
@@ -280,6 +308,7 @@ contract BetEconomics420 is I420System {
             if (msg.value != 0) revert InvalidValue();
             if (!IERC20BetEconomics420(asset).transferFrom(msg.sender, address(this), amount)) revert TransferFailed();
         }
+        _receipt(BetIds420.ACTION_ECONOMICS_FUND, authorization.scopeForAsset(asset), bytes32(uint256(domain)), address(this), amount);
         emit EconomicsFunded(domain, msg.sender, amount);
     }
 

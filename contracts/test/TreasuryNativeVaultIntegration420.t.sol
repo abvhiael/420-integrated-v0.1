@@ -12,6 +12,7 @@ interface VmTreasuryVault {
     function deal(address, uint256) external;
     function prank(address) external;
     function warp(uint256) external;
+    function expectRevert(bytes4) external;
 }
 
 contract RejectTreasuryNative420 {
@@ -167,6 +168,70 @@ contract TreasuryNativeVaultIntegration420Test {
         require(record.committed == amount && record.executed == 0, "budget changed");
         require(disb.disbursement(id).state == TreasuryDisbursementRegistry420.State.SCHEDULED, "state changed");
         require(disb.epochSpent(record.asset, 10) == 0, "epoch changed");
+    }
+
+    function testCasinoTestFundingIsSeparateFromExpensesAndRequiresScopedCustody() public {
+        bytes32 fundingBudget = keccak256("420Bet local test funding");
+        bytes32 expenseBudget = keccak256("420Bet local operating expenses");
+        address releaseOperator = address(0x420F);
+        TreasuryReleaseExecutor420 executor = new TreasuryReleaseExecutor420(address(registry), releaseOperator);
+        _allow(address(0), 100);
+        _budget(fundingBudget, VAULT, address(0), 60);
+        _budget(expenseBudget, VAULT, address(0), 40);
+        _deposit(vault, 100);
+
+        BetTreasuryExpenseEpochSource420 expenses = new BetTreasuryExpenseEpochSource420(
+            address(0), disb, executor, expenseBudget, address(executor).codehash
+        );
+        bytes32 id = _schedule(fundingBudget, RECIPIENT, 60);
+        bytes32 excess = disb.canonicalId(fundingBudget, RECIPIENT, 1, 1000, 1200, CIVIC, RELEASE);
+        (bool overBudget,) = address(disb).call(
+            abi.encodeCall(disb.schedule, (excess, fundingBudget, RECIPIENT, 1, 1000, 1200, CIVIC, RELEASE))
+        );
+        require(!overBudget && budgets.budget(fundingBudget).committed == 60, "funding ceiling");
+
+        bytes32 expenseId = disb.canonicalId(expenseBudget, RECIPIENT, 1, 1000, 1200, CIVIC, RELEASE);
+        vm.prank(releaseOperator);
+        (bool operatorCanSchedule,) = address(disb).call(
+            abi.encodeCall(disb.schedule, (expenseId, expenseBudget, RECIPIENT, 1, 1000, 1200, CIVIC, RELEASE))
+        );
+        require(!operatorCanSchedule, "release operator scheduled");
+        (, bytes32 commitment) = executor.preview(id);
+        vm.expectRevert(TreasuryReleaseExecutor420.UnauthorizedOperator.selector);
+        executor.execute(id, commitment);
+
+        caps.createGrant(
+            keccak256("test funding treasury"), address(executor), TreasuryIds420.COMPONENT_TREASURY,
+            TreasuryIds420.ACTION_EXECUTE_DISBURSEMENT, treasuryAuth.scopeForDisbursement(id), 60, 0, 0, 0, 0
+        );
+        caps.createGrant(
+            keccak256("test funding wrong route"), address(executor), VaultIds420.COMPONENT_VAULT,
+            VaultIds420.ACTION_WITHDRAW,
+            vaultAuth.scopeForRoute(VAULT, address(token), address(0xFACE), VaultIds420.ACTION_WITHDRAW),
+            60, 0, 0, 0, 0
+        );
+        vm.expectRevert(TreasuryReleaseExecutor420.UnauthorizedRelease.selector);
+        vm.prank(releaseOperator);
+        executor.execute(id, commitment);
+        _assertScheduled(fundingBudget, id, 60);
+        require(address(vault).balance == 100 && RECIPIENT.balance == 0, "denied release moved funds");
+
+        caps.createGrant(
+            keccak256("test funding exact route"), address(executor), VaultIds420.COMPONENT_VAULT,
+            VaultIds420.ACTION_WITHDRAW,
+            vaultAuth.scopeForRoute(VAULT, address(0), RECIPIENT, VaultIds420.ACTION_WITHDRAW), 60, 0, 0, 0, 0
+        );
+        vm.prank(releaseOperator);
+        require(executor.execute(id, commitment) == commitment, "release commitment");
+        require(disb.disbursement(id).state == TreasuryDisbursementRegistry420.State.EXECUTED, "missing receipt");
+        require(executor.paidByBudgetAsset(address(disb), fundingBudget, address(0)) == 60, "funding attribution");
+        require(RECIPIENT.balance == 60 && address(vault).balance == 40, "funding custody");
+        vm.prank(releaseOperator);
+        (bool replayed,) = address(executor).call(abi.encodeCall(executor.execute, (id, commitment)));
+        require(!replayed && RECIPIENT.balance == 60 && address(vault).balance == 40, "funding replay");
+
+        IBetProfitEpochSource420.Totals memory totals = expenses.profitTotals();
+        require(totals.reconciled && totals.operatingExpenses == 0 && totals.freeProtocolCash == 0, "funding counted");
     }
 
     function testCasinoExpensesRequireAnExecutedExactVaultRelease() public {

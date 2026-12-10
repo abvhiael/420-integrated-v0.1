@@ -1,0 +1,8 @@
+{
+  "candidate": "5660b655dc10e4bd26616f0397d4e643be23b77b",
+  "pr": 1644,
+  "passed": 21,
+  "failed": 1,
+  "disposition": "Dedicated EU-3 and shared framework green; BG-9 CPU headroom failure in unchanged Backgammon path, five external Cloudflare app failures outside changed files. No root-cause repair claimed. Rules-only scope, no production registration.",
+  "limitations": "Workflow records and dedicated full job log retained; original artifact ZIP not copied."
+}

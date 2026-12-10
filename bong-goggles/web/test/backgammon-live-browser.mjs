@@ -211,9 +211,23 @@ try{
  B.page.once('dialog',d=>d.dismiss());
  await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
  assert.equal((await read(B.page)).status,'active');
- B.page.once('dialog',d=>d.accept());
- await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
- await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ // Force the background-read race: lifecycle commands must supersede a read-only poll.
+ let releaseResignPoll,markResignPoll,heldResign=false;
+ const resignGate=new Promise(resolve=>{releaseResignPoll=resolve;});
+ const resignHeld=new Promise(resolve=>{markResignPoll=resolve;});
+ const resignPollPattern='**'+api;
+ const resignPollHandler=async route=>{if(!heldResign&&route.request().method()==='GET'){heldResign=true;const response=await route.fetch();markResignPoll();await resignGate;await route.fulfill({response});}else await route.continue();};
+ await B.page.route(resignPollPattern,resignPollHandler);
+ try{
+  await B.page.evaluate(()=>dispatchEvent(new Event('online')));
+  await Promise.race([resignHeld,new Promise((_,reject)=>setTimeout(()=>reject(Error('Lifecycle poll not held')),10000))]);
+  const ack=B.page.waitForResponse(r=>r.url().endsWith(api+'/action')&&r.request().method()==='POST',{timeout:10000});
+  B.page.once('dialog',d=>d.accept());
+  await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
+  const response=await ack;assert.equal(response.status(),200,'Resignation POST rejected');
+  const result=await response.json();assert.equal(result.session.status,'resigned');assert.equal(result.acknowledgement.sequence,postRoll.sequence+1);
+  await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ }finally{releaseResignPoll();await B.page.unroute(resignPollPattern,resignPollHandler);}
  await history(B.page).getByText(/Resigned match/).waitFor();
  const ended=await read(B.page);
  assert.equal(ended.status,'resigned');

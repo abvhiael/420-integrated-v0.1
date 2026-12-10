@@ -6,6 +6,8 @@ import "../src/bet/BankrollVault420.sol";
 import "../src/bet/BetAccessPolicy420.sol";
 import "../src/bet/BetAuthorization420.sol";
 import "../src/bet/BetEconomics420.sol";
+import "../src/bet/BetEmergencyState420.sol";
+import {Wrapped420} from "../src/exchange/Wrapped420.sol";
 import "../src/bet/BetGameRegistry420.sol";
 import "../src/bet/BetIds420.sol";
 import "../src/bet/BetModuleRegistry420.sol";
@@ -24,7 +26,9 @@ import "../src/bet/WithdrawalQueue420.sol";
 
 interface VmBetDiceVerticalSlice420 {
     function prank(address) external;
+    function deal(address, uint256) external;
     function expectRevert(bytes4) external;
+    function expectRevert(bytes calldata) external;
     function warp(uint256) external;
 }
 
@@ -95,6 +99,7 @@ contract BetDiceVerticalSlice420Test {
 
     struct Suite {
         bytes32 version;
+        address asset;
         MockCapabilityRegistryBetDiceVerticalSlice420 caps;
         BetAuthorization420 auth;
         BetModuleRegistry420 modules;
@@ -120,6 +125,11 @@ contract BetDiceVerticalSlice420Test {
     }
 
     function _deploy(bool canonical) private returns (Suite memory s) {
+        return _deploy(canonical, false, address(new MockBetDiceVerticalSliceToken420()));
+    }
+
+    function _deploy(bool canonical, bool releaseAsset, address asset) private returns (Suite memory s) {
+        s.asset = asset;
         s.version = canonical ? BetIds420.DICE_V2 : GAME_V1;
         s.caps = new MockCapabilityRegistryBetDiceVerticalSlice420();
         s.auth = new BetAuthorization420(address(s.caps));
@@ -130,9 +140,9 @@ contract BetDiceVerticalSlice420Test {
         s.games = new BetGameRegistry420(address(s.auth), address(s.modules), address(s.profiles));
         s.accounting = new VaultAccounting420(address(s.auth));
         s.queue = new WithdrawalQueue420(address(s.auth));
-        s.token = new MockBetDiceVerticalSliceToken420();
-        s.vault = new BankrollVault420(VAULT, address(s.token), address(s.auth), address(s.accounting), address(s.queue), 1 days);
-        s.economics = new BetEconomics420(address(s.auth), address(s.operators), address(s.token));
+        s.token = MockBetDiceVerticalSliceToken420(asset);
+        s.vault = new BankrollVault420(VAULT, s.asset, address(s.auth), address(s.accounting), address(s.queue), 1 days);
+        s.economics = new BetEconomics420(address(s.auth), address(s.operators), s.asset);
         s.risk = new RiskManager420(address(s.auth), address(s.profiles), address(s.accounting));
         s.registry = new BetRegistry420(address(s.auth));
         s.wagerRouter = new WagerRouter420(
@@ -149,7 +159,7 @@ contract BetDiceVerticalSlice420Test {
 
         _allow(s, ADMIN, BetIds420.ACTION_VAULT_REGISTER, s.auth.scopeForVault(VAULT));
         vm.prank(ADMIN);
-        s.accounting.registerVault(VAULT, address(s.token));
+        s.accounting.registerVault(VAULT, s.asset);
         _allow(s, address(s.vault), BetIds420.ACTION_VAULT_RECORD_DEPOSIT, s.auth.scopeForVault(VAULT));
         _allow(s, address(s.vault), BetIds420.ACTION_VAULT_SETTLE_WAGER, s.auth.scopeForVault(VAULT));
         _allow(s, address(s.risk), BetIds420.ACTION_VAULT_RESERVE_LIABILITY, s.auth.scopeForVault(VAULT));
@@ -158,10 +168,10 @@ contract BetDiceVerticalSlice420Test {
         _seedProfiles(s);
         _seedAccess(s);
         _seedModuleGameOperator(s);
-        _seedEconomics(s);
+        _seedEconomics(s, releaseAsset);
         _seedRisk(s);
         _seedRandomness(s);
-        _seedLiquidity(s, 1_000 ether);
+        _seedLiquidity(s, 1_000 ether, releaseAsset);
 
         _allow(s, address(s.wagerRouter), BetIds420.ACTION_ACCESS_RECORD, s.auth.scopeForProfile(ACCESS));
         _allow(s, address(s.wagerRouter), BetIds420.ACTION_ECONOMICS_BIND, s.auth.scopeForGameVersion(s.version));
@@ -184,18 +194,18 @@ contract BetDiceVerticalSlice420Test {
         _allow(s, ADMIN, BetIds420.ACTION_ACCESS_CONFIGURE, s.auth.scopeForProfile(ACCESS));
         bytes32[] memory requirements = new bytes32[](0);
         vm.prank(ADMIN);
-        s.access.configurePolicy(ACCESS, address(s.token), address(0), requirements, 0, 0, 0, keccak256("access-policy"));
+        s.access.configurePolicy(ACCESS, s.asset, address(0), requirements, 0, 0, 0, keccak256("access-policy"));
     }
 
-    function _seedEconomics(Suite memory s) private {
+    function _seedEconomics(Suite memory s, bool releaseAsset) private {
         _allow(s, ADMIN, BetIds420.ACTION_ECONOMICS_CONFIGURE, s.auth.scopeForGameVersion(s.version));
         vm.prank(ADMIN);
         s.economics.configureFeeSchedule(BetEconomics420.FeeSchedule({
             scheduleId: FEE_SCHEDULE,
             gameVersionId: s.version,
-            protocolFeeBps: 0,
+            protocolFeeBps: releaseAsset ? 100 : 0,
             operatorFeeBps: 0,
-            protocolRecipient: address(0),
+            protocolRecipient: releaseAsset ? ADMIN : address(0),
             manifestHash: keccak256("fees/dice/v1"),
             exists: false
         }));
@@ -289,13 +299,194 @@ contract BetDiceVerticalSlice420Test {
         CanonicalBetFixture.bind(s.randomness, ADMIN, RANDOMNESS, RANDOMNESS_PROVIDER);
     }
 
-    function _seedLiquidity(Suite memory s, uint256 amount) private {
+    function _seedLiquidity(Suite memory s, uint256 amount, bool releaseAsset) private {
         _allow(s, LP, BetIds420.ACTION_LP_DEPOSIT, s.auth.scopeForVault(VAULT));
+        if (releaseAsset) {
+            _fundAndApprove(s, LP, address(s.vault), amount);
+            vm.prank(LP);
+            if (s.asset == address(0)) s.vault.depositNative{value: amount}();
+            else s.vault.depositToken(amount);
+            return;
+        }
         s.token.mint(LP, amount);
         vm.prank(LP);
         s.token.approve(address(s.vault), amount);
         vm.prank(LP);
         s.vault.depositToken(amount);
+    }
+
+    function _fundAndApprove(Suite memory s, address owner, address spender, uint256 amount) private {
+        vm.deal(owner, amount);
+        if (s.asset == address(0)) return;
+        vm.prank(owner);
+        Wrapped420(payable(s.asset)).deposit{value: amount}();
+        vm.prank(owner);
+        Wrapped420(payable(s.asset)).approve(spender, amount);
+    }
+
+    function _balance(Suite memory s, address account) private view returns (uint256) {
+        return s.asset == address(0) ? account.balance : Wrapped420(payable(s.asset)).balanceOf(account);
+    }
+
+    function _assertVault(Suite memory s, uint256 assets, uint256 escrow, uint256 reserved, uint256 pending)
+        private view
+    {
+        VaultAccounting420.VaultState memory state = s.accounting.getVault(VAULT);
+        require(state.totalAssets == assets, "bankroll assets");
+        require(_balance(s, address(s.vault)) == assets + escrow, "vault custody");
+        require(s.vault.activeWagerStakeEscrow() == escrow, "aggregate escrow");
+        require(state.activeReservedLiability == reserved && s.risk.reservedByVault(VAULT) == reserved, "reserves");
+        require(state.pendingWithdrawals == pending, "withdrawal queue");
+        require(s.accounting.lpEquity(VAULT) == assets - pending, "LP equity");
+        require(s.accounting.availableForWithdrawal(VAULT) == assets - pending - reserved, "free withdrawals");
+        require(s.accounting.availableForNewRisk(VAULT) == assets - pending - reserved, "free risk");
+    }
+
+    function _bindEmergency(Suite memory s) private returns (BetEmergencyState420 emergency) {
+        emergency = new BetEmergencyState420(address(s.auth));
+        _allow(s, ADMIN, BetIds420.ACTION_EMERGENCY_SET, s.auth.scopeGlobal());
+        vm.prank(ADMIN);
+        s.wagerRouter.bindEmergencyState(address(emergency));
+        vm.prank(ADMIN);
+        s.settlement.bindEmergencyState(address(emergency));
+        require(
+            address(s.wagerRouter.emergencyState()) == address(emergency)
+                && address(s.settlement.emergencyState()) == address(emergency),
+            "emergency graph"
+        );
+    }
+
+    function _halt(Suite memory s, BetEmergencyState420 emergency, BetTypes420.EmergencyDomain domain, bytes32 subject,
+        bool halted) private
+    {
+        _allow(s, ADMIN, BetIds420.ACTION_EMERGENCY_SET, s.auth.scopeForEmergency(domain, subject));
+        vm.prank(ADMIN);
+        emergency.setEmergency(domain, subject, halted);
+    }
+
+    function _placeReleaseWager(
+        Suite memory s,
+        WagerRouter420.AcceptanceRequest memory request,
+        DiceV1420.Params memory params
+    ) private returns (bytes32 id) {
+        vm.prank(PLAYER);
+        uint256 value = s.asset == address(0) ? request.stake : 0;
+        (id,) = s.wagerRouter.placeDiceWager{value: value}(request, params);
+        _allow(s, address(s.settlement), BetIds420.ACTION_WAGER_SETTLE_RECORD, s.auth.scopeForWager(id));
+        require(s.registry.getWager(id).asset == s.asset && s.vault.wagerStakeEscrow(id) == request.stake, "accepted asset");
+    }
+
+    function testDiceV2ConcurrentCustodyAndRecoveryNative() public {
+        _runConcurrentCustody(address(0));
+    }
+
+    function testDiceV2ConcurrentCustodyAndRecoveryWrapped420() public {
+        Wrapped420 wrapped = new Wrapped420();
+        require(wrapped.decimals() == 18, "wrapped precision");
+        _runConcurrentCustody(address(wrapped));
+        require(address(wrapped).balance == wrapped.totalSupply(), "wrapped backing");
+    }
+
+    function _runConcurrentCustody(address asset) private {
+        Suite memory s = _deploy(true, true, asset);
+        require(s.wagerRouter.asset() == asset && s.settlement.asset() == asset && s.economics.asset() == asset, "asset graph");
+        require(address(s.wagerRouter.economics()) == address(s.economics)
+            && address(s.settlement.economics()) == address(s.economics), "economics graph");
+        require(address(s.wagerRouter.vault()) == address(s.vault)
+            && address(s.settlement.vault()) == address(s.vault)
+            && address(s.wagerRouter.riskManager()) == address(s.risk)
+            && address(s.settlement.riskManager()) == address(s.risk), "custody graph");
+        require(address(s.settlement.diceWagerRouter()) == address(s.wagerRouter)
+            && address(s.wagerRouter.diceV2Resolver()) == address(s.dice)
+            && address(s.dice.wagerRegistry()) == address(s.registry), "resolver graph");
+
+        BetEmergencyState420 emergency = _bindEmergency(s);
+        _allow(s, ADMIN, BetIds420.ACTION_ECONOMICS_FUND, s.auth.scopeForAsset(asset));
+        _fundAndApprove(s, ADMIN, address(s.economics), 3 ether);
+        vm.prank(ADMIN);
+        s.economics.fundFees{value: asset == address(0) ? 3 ether : 0}(3 ether);
+        _allow(s, PLAYER, BetIds420.ACTION_PLACE, s.auth.scopeForGame(GAME, s.version));
+        _fundAndApprove(s, PLAYER, address(s.vault), 300 ether);
+
+        DiceV1420.Params memory params = DiceV1420.Params({rollUnder: true, threshold: 5000, winGrossPayout: 190 ether});
+        WagerRouter420.AcceptanceRequest memory request = WagerRouter420.AcceptanceRequest({
+            operatorId: OPERATOR,
+            gameVersionId: s.version,
+            stake: 100 ether,
+            maxGrossPayout: 190 ether,
+            paramsHash: s.dice.hashParams(params),
+            correlationKey: bytes32(0),
+            deadline: uint64(block.timestamp + 1 hours)
+        });
+        bytes32 first = _placeReleaseWager(s, request, params);
+        request.deadline += 2 days;
+        bytes32 second = _placeReleaseWager(s, request, params);
+        require(first != second, "wager identity reused");
+        _assertVault(s, 1_000 ether, 200 ether, 180 ether, 0);
+        require(s.economics.feeReserved() == 2 ether && s.economics.feeAvailable() == 1 ether, "fee reservations");
+
+        bytes32 vaultScope = s.auth.scopeForVault(VAULT);
+        _allow(s, LP, BetIds420.ACTION_LP_REQUEST_WITHDRAWAL, vaultScope);
+        _allow(s, LP, BetIds420.ACTION_LP_CLAIM_WITHDRAWAL, vaultScope);
+        _allow(s, address(s.vault), BetIds420.ACTION_VAULT_QUEUE_WITHDRAWAL, vaultScope);
+        _allow(s, address(s.vault), BetIds420.ACTION_VAULT_CLAIM_WITHDRAWAL, vaultScope);
+        vm.prank(LP);
+        (bytes32 withdrawal, uint256 amount) = s.vault.requestWithdrawal(800 ether);
+        require(amount == 800 ether, "withdrawal valuation");
+        _assertVault(s, 1_000 ether, 200 ether, 180 ether, 800 ether);
+
+        _halt(s, emergency, BetTypes420.EmergencyDomain.NEW_WAGERS, bytes32(0), true);
+        _halt(s, emergency, BetTypes420.EmergencyDomain.SETTLEMENT_HOLD, SETTLEMENT, true);
+        vm.expectRevert(abi.encodeWithSelector(
+            WagerRouter420.EmergencyHalted.selector, BetTypes420.EmergencyDomain.NEW_WAGERS, bytes32(0)
+        ));
+        vm.prank(PLAYER);
+        s.wagerRouter.placeDiceWager{value: asset == address(0) ? 100 ether : 0}(request, params);
+
+        _allow(s, REQUESTER, BetIds420.ACTION_RANDOMNESS_REQUEST, s.auth.scopeForWager(second));
+        vm.prank(REQUESTER);
+        s.randomness.requestRandomness(second, keccak256("custody-qualification"));
+        _allow(s, RANDOMNESS_PROVIDER, BetIds420.ACTION_RANDOMNESS_FULFILL, s.auth.scopeForWager(second));
+        CanonicalBetFixture.resolve(s.randomness, RANDOMNESS_PROVIDER, second, keccak256("custody-entropy"));
+        _allow(s, SETTLER, BetIds420.ACTION_SETTLE, s.auth.scopeForWager(second));
+        vm.expectRevert(abi.encodeWithSelector(
+            SettlementEngine420.EmergencyHalted.selector, BetTypes420.EmergencyDomain.SETTLEMENT_HOLD, SETTLEMENT
+        ));
+        vm.prank(SETTLER);
+        s.settlement.settleDice(second, params);
+        _assertVault(s, 1_000 ether, 200 ether, 180 ether, 800 ether);
+
+        vm.warp(block.timestamp + 1 days);
+        BetTypes420.Settlement memory refund = s.settlement.voidExpired(first);
+        require(refund.outcome == BetTypes420.TerminalOutcome.VOID && refund.grossPayout == 100 ether, "stake-only VOID");
+        require(_balance(s, PLAYER) == 200 ether && s.vault.wagerStakeEscrow(first) == 0, "refund custody");
+        require(s.economics.feeReserved() == 1 ether && s.economics.feeAvailable() == 2 ether, "refunded fee reserve");
+        require(keccak256(abi.encode(s.settlement.voidExpired(first))) == keccak256(abi.encode(refund)), "refund retry");
+        require(_balance(s, PLAYER) == 200 ether && s.economics.feeAvailable() == 2 ether, "retry transferred assets");
+        _assertVault(s, 1_000 ether, 100 ether, 90 ether, 800 ether);
+
+        vm.prank(LP);
+        require(s.vault.claimWithdrawal(withdrawal) == 800 ether, "withdrawal amount");
+        require(_balance(s, LP) == 800 ether, "withdrawal custody");
+        _assertVault(s, 200 ether, 100 ether, 90 ether, 0);
+
+        _halt(s, emergency, BetTypes420.EmergencyDomain.SETTLEMENT_HOLD, SETTLEMENT, false);
+        vm.prank(SETTLER);
+        BetTypes420.Settlement memory terminal = s.settlement.settleDice(second, params);
+        require(terminal.outcome == BetTypes420.TerminalOutcome.WIN
+            || terminal.outcome == BetTypes420.TerminalOutcome.LOSS, "normal settlement did not resume");
+        vm.prank(SETTLER);
+        require(keccak256(abi.encode(s.settlement.settleDice(second, params))) == keccak256(abi.encode(terminal)), "terminal retry");
+        require(_balance(s, PLAYER) == 200 ether + terminal.grossPayout, "settlement custody");
+        require(s.economics.feeReserved() == 0 && s.economics.feeAvailable() == 2 ether
+            && s.economics.feeClaimable(ADMIN) == 1 ether, "terminal fee conservation");
+        require(_balance(s, address(s.economics)) == 3 ether, "fee custody");
+        _assertVault(s, 300 ether - terminal.grossPayout, 0, 0, 0);
+
+        _halt(s, emergency, BetTypes420.EmergencyDomain.NEW_WAGERS, bytes32(0), false);
+        bytes32 resumed = _placeReleaseWager(s, request, params);
+        require(resumed != first && resumed != second, "resumed wager identity");
+        _assertVault(s, 300 ether - terminal.grossPayout, 100 ether, 90 ether, 0);
     }
 
     function testDiceEndToEndVerticalSlice() public { _runDice(false); }

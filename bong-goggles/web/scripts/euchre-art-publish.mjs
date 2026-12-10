@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {EU_ART_PREFIX,EU_ART,EU_ART_BYTES} from '../core/euchre-art.js';
 export const euArtPaths=new Set(Object.keys(EU_ART).map(n=>EU_ART_PREFIX+n));
-export const euArtBudget=6*1024*1024;
+export const euArtBudget=7*1024*1024;
 async function inventory(dir,base=''){
  const result=[];
  for(const entry of await readdir(dir,{withFileTypes:true})){

@@ -120,9 +120,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
  if game==CrazyEightsGameID{
-  frame,err:=adapter.decode(rec.State);if err!=nil{return false,err}
-  delay:=500*time.Millisecond
-  if frame.Version=="v2"{state,err:=ceDecode(frame);if err!=nil{return false,err};if state.Announcement!=""{delay=time.Second}}
+  delay:=1500*time.Millisecond
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
  chess:=isClassicChess(adapter)

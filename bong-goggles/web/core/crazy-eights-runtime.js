@@ -32,7 +32,7 @@ export function bindCrazyEights(root,win=window,{enabled=false}={}){
   timer=setTimeout(()=>{
    if(generation!==epoch||!host?.isConnected||!session?.botPending())return;
    table.update(session.bot());schedule();
-  },session.view().announcement?1000:500);
+  },1500);
  }
  form.addEventListener('submit',e=>{
   e.preventDefault();if(session||generation!==epoch)return;

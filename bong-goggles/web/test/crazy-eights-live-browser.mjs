@@ -71,7 +71,7 @@ try{
    await poll(checkViews);
    const before=await read(host,id),actor=peers[before.turnSeat].page;
    const v=(await read(actor,id)).privateView;
-   const move=v.legal.length?{type:'play',card:v.legal[0]}:{type:v.stockCount||v.recyclable?'draw':'pass'};
+   const move=v.legal.length?{type:'play',card:v.legal[0]}:{type:v.pendingDraw||v.stockCount||v.recyclable?'draw':'pass'};
    const wrong={requestId:crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
    assert.ok([400,403,409].includes((await request(peers[(before.turnSeat+1)%n].page,'/classic-sessions/'+id+'/action',wrong)).status()));
    let nav=0;actor.on('framenavigated',f=>{if(f===actor.mainFrame())nav++;});
@@ -98,7 +98,7 @@ try{
    for(let step=0;step<500;step++){
     const s=await read(host,id);if(s.status!=='active')break;
     const p=peers[s.turnSeat].page,w=(await read(p,id)).privateView;
-    const m=w.phase==='choose-suit'?{type:'choose-suit',suit:'hearts'}:w.legal.length?{type:'play',card:w.legal[0]}:{type:w.stockCount||w.recyclable?'draw':'pass'};
+    const m=w.phase==='choose-suit'?{type:'choose-suit',suit:'hearts'}:w.legal.length?{type:'play',card:w.legal[0]}:{type:w.pendingDraw||w.stockCount||w.recyclable?'draw':'pass'};
     // Pace the synthetic full-round completion; respect server throttling without altering limits.
     await new Promise(resolve=>setTimeout(resolve,1000));
     const body={requestId:crypto.randomUUID(),expectedSequence:s.sequence+1,action:'move',move:m};

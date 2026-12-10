@@ -64,6 +64,7 @@ jobs:
             sha256sum dist/index.html dist/app.js dist/_headers dist/runtime-config.json > ../../qualification/ce-6/package.sha256
             sha256sum -c ../../qualification/ce-6/package.sha256
           )
+          go test -count=1 -v ./services/bong-goggles-account-social -run '^TestCrazyEightsSpecial' | tee qualification/ce-6/special-rules.log
           go test -tags 'account420_integration ce6_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestCE6PackagedBrowser$' | tee qualification/ce-6/browser.log
           grep -F -- '--- PASS: TestCE6PackagedBrowser' qualification/ce-6/browser.log
           test "$(grep -c 'CE6 PASS seats=' qualification/ce-6/browser.log)" = 3

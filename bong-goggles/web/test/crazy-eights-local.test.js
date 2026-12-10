@@ -4,7 +4,7 @@ import {createCrazyEightsLocal,chooseCrazyEightsComputer,CE_LEVELS} from '../cor
 import {renderApplicationShell} from '../core/app-shell.js';
 import {renderGameCatalogue} from '../core/games-ui.js';
 import {renderCrazyEightsTable} from '../core/crazy-eights-ui.js';
-const move=v=>v.phase==='choose-suit'?{type:'choose-suit',suit:'hearts'}:v.legal.length?{type:'play',card:v.legal[0]}:{type:v.stockCount||v.recyclable?'draw':'pass'};
+const move=v=>v.phase==='choose-suit'?{type:'choose-suit',suit:'hearts'}:v.legal.length?{type:'play',card:v.legal[0]}:{type:v.pendingDraw||v.stockCount||v.recyclable?'draw':'pass'};
 test('CE-4 wallet-free route and catalogue links preserve local boundaries',()=>{
  assert.match(renderGameCatalogue(),/href="\/games\/crazy-eights\/play" data-route="classic-game">Play Crazy Eights/);
  const html=renderApplicationShell({pathname:'/games/crazy-eights/play',walletView:{connected:false}});

@@ -3,16 +3,12 @@ pragma solidity ^0.8.24;
 
 import {BankrollVault420} from "./BankrollVault420.sol";
 
-interface ITestFundingToken420 {
-    function decimals() external view returns (uint8);
-    function balanceOf(address account) external view returns (uint256);
-    function transferFrom(address from, address to, uint256 amount) external returns (bool);
-    function approve(address spender, uint256 amount) external returns (bool);
-    function transfer(address to, uint256 amount) external returns (bool);
-}
-
 /// @notice Dedicated test-only LP custody adapter. Deployment and capability grants are separate.
 contract BetTestFundingAuthority420 {
+    uint256 public constant CAP = 1_000_000 ether;
+    uint256 public constant INITIAL_TRANCHE = 100_000 ether;
+    bytes32 public constant RESOLUTION = keccak256("420/BET/TESTNET/FUNDING/RESOLUTION/001/2026-12-09/NATIVE/18/1000000/100000");
+
     struct Mandate {
         uint256 chainId;
         address approver;
@@ -51,18 +47,15 @@ contract BetTestFundingAuthority420 {
 
     constructor(Mandate memory m) {
         if (m.chainId != block.chainid || m.approver == address(0) || m.source == address(0)
-            || m.approver == m.source || m.cap == 0 || m.vault.code.length == 0
-            || m.fundingBeneficiary == address(0) || m.refundBeneficiary == address(0)
-            || m.approvalReference == bytes32(0)) revert InvalidMandate();
+            || m.approver == m.source || m.cap != CAP || m.asset != address(0) || m.precision != 18 || m.vault.code.length == 0
+            || m.refundBeneficiary == address(0)
+            || m.approvalReference != RESOLUTION || m.refundBeneficiary != m.source) revert InvalidMandate();
         BankrollVault420 vault = BankrollVault420(m.vault);
         if (vault.asset() != m.asset || vault.accounting().assetOf(vault.vaultId()) != m.asset
-            || m.fundingBeneficiary != address(this) || m.refundBeneficiary == address(this))
+            || m.fundingBeneficiary != address(0) || m.refundBeneficiary == address(this))
             revert InvalidMandate();
-        if (m.asset == address(0)) {
-            if (m.precision != 18) revert InvalidMandate();
-        } else if (m.asset.code.length == 0 || ITestFundingToken420(m.asset).decimals() != m.precision) {
-            revert InvalidMandate();
-        }
+        // The funding beneficiary is this adapter; callers cannot substitute a share recipient.
+        m.fundingBeneficiary = address(this);
         mandate = m;
         mandateDigest = keccak256(abi.encode(block.chainid, address(this), m));
     }
@@ -96,24 +89,13 @@ contract BetTestFundingAuthority420 {
             || beneficiary != m.fundingBeneficiary) revert InvalidFunding();
         if (consumed[id]) revert Replay();
         if (amount > m.cap - funded) revert CapExceeded();
+        if (funded == 0 && amount != INITIAL_TRANCHE) revert InvalidFunding();
+        if (msg.value != amount) revert InvalidFunding();
         consumed[id] = true;
         funded += amount;
         BankrollVault420 vault = BankrollVault420(m.vault);
         uint256 beforeShares = vault.shareBalance(address(this));
-        if (asset == address(0)) {
-            if (msg.value != amount) revert InvalidFunding();
-            shares = vault.depositNative{value: amount}();
-        } else {
-            if (msg.value != 0) revert InvalidFunding();
-            ITestFundingToken420 token = ITestFundingToken420(asset);
-            uint256 beforeBalance = token.balanceOf(address(this));
-            if (!token.transferFrom(msg.sender, address(this), amount)
-                || token.balanceOf(address(this)) != beforeBalance + amount
-                || !token.approve(destination, amount)) revert TransferFailed();
-            shares = vault.depositToken(amount);
-            if (!token.approve(destination, 0) || token.balanceOf(address(this)) != beforeBalance)
-                revert TransferFailed();
-        }
+        shares = vault.depositNative{value: amount}();
         if (shares == 0 || vault.shareBalance(address(this)) != beforeShares + shares) revert InvalidFunding();
         emit Funded(id, mandateDigest, amount, shares);
     }
@@ -129,20 +111,11 @@ contract BetTestFundingAuthority420 {
         if (msg.sender != mandate.approver || beneficiary != mandate.refundBeneficiary) revert Unauthorized();
         if (!pendingRefund[id]) revert InvalidFunding();
         pendingRefund[id] = false;
-        address asset = mandate.asset;
-        uint256 beforeBalance = asset == address(0) ? address(this).balance : ITestFundingToken420(asset).balanceOf(address(this));
+        uint256 beforeBalance = address(this).balance;
         assets = BankrollVault420(mandate.vault).claimWithdrawal(id);
-        if (asset == address(0)) {
-            if (address(this).balance != beforeBalance + assets) revert TransferFailed();
-            (bool ok,) = payable(beneficiary).call{value: assets}("");
-            if (!ok) revert TransferFailed();
-        } else {
-            ITestFundingToken420 token = ITestFundingToken420(asset);
-            uint256 recipientBefore = token.balanceOf(beneficiary);
-            if (token.balanceOf(address(this)) != beforeBalance + assets || !token.transfer(beneficiary, assets)
-                || token.balanceOf(beneficiary) != recipientBefore + assets
-                || token.balanceOf(address(this)) != beforeBalance) revert TransferFailed();
-        }
+        if (address(this).balance != beforeBalance + assets) revert TransferFailed();
+        (bool ok,) = payable(beneficiary).call{value: assets}("");
+        if (!ok) revert TransferFailed();
         emit Refunded(id, beneficiary, assets);
     }
 

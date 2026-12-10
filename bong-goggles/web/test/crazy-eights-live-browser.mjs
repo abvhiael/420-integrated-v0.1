@@ -32,9 +32,20 @@ try{
    const form=host.locator('[data-classic-room-create]');
    await form.locator('[name=seatCount]').selectOption(String(n));
    await form.locator('[name=visibility]').selectOption('public');
-   await form.getByRole('button',{name:'Create room'}).click();
+   // Trigger an ordinary shell update while the draft is populated.
+   await host.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+   await host.waitForFunction(()=>document.querySelector('[data-classic-room-create] [name=seatCount]')?.value!=null);
+   assert.equal(await form.locator('[name=seatCount]').inputValue(),String(n));
+   assert.equal(await form.locator('[name=visibility]').inputValue(),'public');
+   const [created]=await Promise.all([host.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname===api+'/classic-rooms'),form.getByRole('button',{name:'Create room'}).click()]);
+   assert.equal(created.request().postDataJSON().seatCount,n,'submitted player count');
+   assert.equal(created.request().postDataJSON().visibility,'public');
    await host.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);
    const room=host.url().split('/').at(-1),roomPath='/classic-rooms/'+room;
+   const initial=await request(host,roomPath);assert.equal(initial.status(),200);
+   const initialRoom=(await initial.json()).room;
+   assert.equal(initialRoom.id,room);assert.equal(initialRoom.seatCount,n,'authoritative created room seat count');assert.equal(initialRoom.seats.length,n);
+   console.log('CE5 CREATE seats='+n+' verified');
    for(let i=1;i<n;i++){
     const p=peers[i].page,link=p.locator('a[href="/games/rooms/'+room+'"]');
     await poll(async()=>{await p.goto(lobby);try{await link.waitFor({timeout:2500});return true;}catch{return false;}},30000);

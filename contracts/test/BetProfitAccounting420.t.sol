@@ -181,4 +181,22 @@ contract BetProfitAccounting420Test is IProfitSettlementFixture420 {
         require(r.lpEquity==r.genesisEquity+r.otherLpEquity,"LP equity");
         require(r.gamingResult == expectedResult, "realized settlement result");
     }
+
+    function testExpenseReceiptAttributionAndReplay() public {
+        bytes32 id = keccak256("attributed expense");
+        uint256 beforeCount = economics.receiptCount();
+        economics.accrueReward(id,PLAYER,10 ether,uint64(block.timestamp+1 days),1,GAME);
+        (bytes32 action, bytes32 scope, bytes32 referenceId, address actor, address beneficiary, uint256 amount) =
+            economics.accountingReceipts(beforeCount+1);
+        require(action == BetIds420.ACTION_REWARD_ACCRUE && scope == auth.scopeGlobal(), "accrual grant");
+        require(referenceId == id && actor == address(this) && beneficiary == PLAYER && amount == 10 ether, "accrual");
+        vm.prank(PLAYER);
+        economics.claim(id);
+        (action,scope,referenceId,actor,beneficiary,amount) = economics.accountingReceipts(beforeCount+2);
+        require(action == BetIds420.ACTION_CLAIM_REWARD && referenceId == id && actor == PLAYER && beneficiary == PLAYER, "payment");
+        vm.expectRevert(BetEconomics420.InvalidState.selector);
+        economics.claim(id);
+        require(economics.receiptCount() == beforeCount+2 && economics.rewardsPaid() == amount, "replayed receipt");
+        require(casino.report().reconciled && casino.report().eligibleRevenue == 0, "expense reconciliation");
+    }
 }

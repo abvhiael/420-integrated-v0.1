@@ -44,6 +44,9 @@ contract TreasuryReleaseExecutor420 {
     /// @notice Cumulative completed payments keyed by Treasury registry, budget and asset.
     mapping(address => mapping(bytes32 => mapping(address => uint256))) public paidByBudgetAsset;
 
+    mapping(bytes32 => bytes32) public completedReleaseCommitment;
+    mapping(bytes32 => uint256) public completedReleaseAmount;
+
     error InvalidConfiguration();
     error UnauthorizedOperator();
     error UnauthorizedRelease();
@@ -93,7 +96,7 @@ contract TreasuryReleaseExecutor420 {
 
         AssetVault420 vault = AssetVault420(payable(e.vault));
         TreasuryDisbursementRegistry420 disb = TreasuryDisbursementRegistry420(e.disbursementRegistry);
-        if (vault.executedOperation(e.operationId)) revert ExistingVaultOperation();
+        if (completedReleaseCommitment[e.operationId] != bytes32(0) || vault.executedOperation(e.operationId)) revert ExistingVaultOperation();
         if (!disb.authorization().isDisbursementAuthorized(
             address(this), id, TreasuryIds420.ACTION_EXECUTE_DISBURSEMENT, e.amount
         ) || !vault.authorization().isRouteAuthorized(
@@ -123,6 +126,8 @@ contract TreasuryReleaseExecutor420 {
         ) revert InvalidReleaseTarget();
 
         disb.markExecuted(id, commitment);
+        completedReleaseCommitment[e.operationId] = commitment;
+        completedReleaseAmount[e.operationId] = e.amount;
         paidByBudgetAsset[e.disbursementRegistry][e.budgetId][e.asset] += e.amount;
         emit VaultReleaseCommitted(id, e.operationId, commitment, abi.encode(e));
         _entered = 0;

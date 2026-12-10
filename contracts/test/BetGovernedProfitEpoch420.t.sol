@@ -35,7 +35,7 @@ contract BetGovernedProfitEpoch420Test {
             fixtures[i] = new ProfitEpochSourceFixture420();
             inventory[i] = BetGovernedProfitEpoch420.Source(BetGovernedProfitEpoch420.Kind(i), fixtures[i]);
         }
-        epoch = new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory);
+        epoch = new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory, false);
     }
 
     function testNettingExcludesFantasyAndDoesNotReuseReceipts() public {
@@ -75,7 +75,7 @@ contract BetGovernedProfitEpoch420Test {
             new BetFantasyProfitEpochSource420(address(0), vault, address(vault).codehash);
         inventory[uint256(BetGovernedProfitEpoch420.Kind.Fantasy)].adapter = source;
         BetGovernedProfitEpoch420 realEpoch =
-            new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory);
+            new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory, false);
 
         vm.deal(address(this), 6);
         bytes32 pool = keccak256("final-pool");
@@ -126,6 +126,24 @@ contract BetGovernedProfitEpoch420Test {
     function testRejectsIncompleteInventory() public {
         BetGovernedProfitEpoch420.Source[] memory inventory = new BetGovernedProfitEpoch420.Source[](0);
         vm.expectRevert(BetGovernedProfitEpoch420.InvalidInventory.selector);
-        new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory);
+        new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory, false);
+    }
+
+    function testTestOnlyEpochCannotAllocateProfitOrCompensation() public {
+        BetGovernedProfitEpoch420.Source[] memory inventory = new BetGovernedProfitEpoch420.Source[](7);
+        for (uint256 i; i < inventory.length; ++i) {
+            inventory[i] = BetGovernedProfitEpoch420.Source(BetGovernedProfitEpoch420.Kind(i), fixtures[i]);
+        }
+        BetGovernedProfitEpoch420 testEpoch = new BetGovernedProfitEpoch420(address(this), address(0), 1 days, inventory, true);
+        fixtures[0].set(IBetProfitEpochSource420.Totals(100, 0, 0, 0, 100, true));
+        fixtures[6].set(IBetProfitEpochSource420.Totals(0, 0, 20, 0, 0, true));
+        vm.warp(testEpoch.nextClose());
+        (uint256 id, BetGovernedProfitEpoch420.Epoch memory first) = testEpoch.finalize();
+        require(!testEpoch.distributionEnabled() && first.eligibleRevenue == 0 && first.developerReserve == 0, "test distribution");
+        require(testEpoch.accountingSurplus(id) == 80 && testEpoch.allocationReference(id) != bytes32(0), "audit attribution");
+        vm.warp(testEpoch.nextClose());
+        (uint256 next, BetGovernedProfitEpoch420.Epoch memory second) = testEpoch.finalize();
+        require(second.eligibleRevenue == 0 && testEpoch.accountingSurplus(next) == 0, "replayed basis");
+        require(testEpoch.allocationReference(next) != testEpoch.allocationReference(id), "duplicate reference");
     }
 }

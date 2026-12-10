@@ -195,6 +195,11 @@ contract TreasuryNativeVaultIntegration420Test {
         totals = source.profitTotals();
         require(totals.reconciled && totals.operatingExpenses == 30 && totals.freeProtocolCash == 0, "paid expense");
         require(RECIPIENT.balance == 30 && address(vault).balance == 70, "exact custody movement");
+        {
+            (bytes32 operation, bytes32 receipt, bytes32 civic, bytes32 purpose, address recipient, uint256 amount) = source.expenseReceipt(id);
+            require(operation == executor.operationId(address(disb), id) && receipt == commitment, "receipt identity");
+            require(civic == CIVIC && purpose == disb.disbursement(id).purposeHash && recipient == RECIPIENT && amount == 30, "expense authorization");
+        }
 
         bytes32 alternate = _schedule(budgetId, address(0xFACE), 20);
         _grant(alternate, VAULT, address(0), address(0xFACE), 20);

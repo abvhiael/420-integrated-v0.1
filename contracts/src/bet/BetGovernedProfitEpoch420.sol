@@ -48,6 +48,12 @@ contract BetGovernedProfitEpoch420 is SystemAccess {
     uint256 public epochCount;
     uint256 public carriedLoss;
     uint256 public accountedRevenue;
+    // No live distribution authority has been approved for testnet qualification.
+    // Epochs retain accounting checkpoints but cannot authorize distributable value.
+    bool public immutable distributionEnabled;
+    mapping(uint256 => uint256) public accountingSurplus;
+    mapping(uint256 => bytes32) public allocationReference;
+    event AccountingEpochClosed(uint256 indexed epoch, bytes32 indexed referenceId, uint256 surplus, uint256 deductions, uint256 receipts);
     mapping(uint256 => Epoch) public epochs;
     Source[] private sources;
     address[] private custody;
@@ -55,10 +61,11 @@ contract BetGovernedProfitEpoch420 is SystemAccess {
 
     event EpochFinalized(uint256 indexed epoch, uint256 eligibleRevenue, uint256 developerReserve, uint256 carriedLoss);
 
-    constructor(address governance, address asset_, uint64 duration_, Source[] memory inventory)
+    constructor(address governance, address asset_, uint64 duration_, Source[] memory inventory, bool testOnly)
         SystemAccess(governance)
     {
         if (duration_ == 0) revert InvalidInventory();
+        distributionEnabled = !testOnly;
         asset = asset_;
         duration = duration_;
         uint256 coverage;
@@ -112,13 +119,17 @@ contract BetGovernedProfitEpoch420 is SystemAccess {
         if (deductions > receipts) carriedLoss = deductions - receipts;
         else {
             carriedLoss = 0;
-            result.eligibleRevenue = receipts - deductions;
+            uint256 surplus = receipts - deductions;
             // The checkpointed basis remains charged against cash in later epochs.
             // Counter deltas alone cannot authorize the same cash a second time.
-            if (result.eligibleRevenue != 0 && accountedRevenue + result.eligibleRevenue > freeCash) {
+            if (surplus != 0 && (distributionEnabled ? accountedRevenue + surplus : surplus) > freeCash) {
                 revert UnreconciledSource();
             }
-            accountedRevenue += result.eligibleRevenue;
+            accountingSurplus[epochCount + 1] = surplus;
+            if (distributionEnabled) {
+                result.eligibleRevenue = surplus;
+                accountedRevenue += surplus;
+            }
         }
         result.developerReserve = result.eligibleRevenue / 10;
         result.carriedLoss = carriedLoss;
@@ -126,6 +137,9 @@ contract BetGovernedProfitEpoch420 is SystemAccess {
         nextClose = result.finalizedAt + duration;
         id = ++epochCount;
         epochs[id] = result;
+        bytes32 referenceId = keccak256(abi.encode(block.chainid, address(this), inventoryHash, id));
+        allocationReference[id] = referenceId;
+        emit AccountingEpochClosed(id, referenceId, accountingSurplus[id], deductions, receipts);
         emit EpochFinalized(id, result.eligibleRevenue, result.developerReserve, result.carriedLoss);
     }
 }

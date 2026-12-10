@@ -7,6 +7,7 @@ on:
       - 'contracts/src/bet/BetTestFundingAuthority420.sol'
       - 'contracts/test/BetTestFundingAuthority420.t.sol'
       - 'contracts/src/bet/BankrollVault420.sol'
+      - 'contracts/src/bet/BetProfitAccounting420.sol'
       - 'contracts/src/bet/RiskManager420.sol'
       - 'contracts/src/bet/BetProfileRegistry420.sol'
       - 'contracts/src/bet/BetAuthorization420.sol'
@@ -52,9 +53,9 @@ jobs:
           import json, sys
           data = json.load(open(sys.argv[1]))
           suites = [v["test_results"] for k,v in data.items() if k.endswith(":BetTestFundingAuthority420Test")]
-          assert len(suites) == 1 and len(suites[0]) == 11
+          assert len(suites) == 1 and len(suites[0]) == 12
           assert all(v["status"] == "Success" for v in suites[0].values())
-          print("PASS: 11 funding authority integration tests")
+          print("PASS: 12 funding authority integration tests")
           PY
       - name: Retain qualification evidence
         if: always()

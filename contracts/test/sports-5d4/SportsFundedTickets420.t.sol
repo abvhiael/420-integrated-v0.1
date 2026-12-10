@@ -32,6 +32,7 @@ contract SportsFundedTickets420Test is SportsBetAcceptance420Test {
 
     function _fund(uint256 amount) internal returns (bytes32 id) {
         SportsBetAcceptance420.Offer memory offer = _offer(amount);
+        offer.fundingReceipt = vault.authorizationDigest(offer, PLAYER);
         vm.prank(PLAYER);
         id = vault.fund(offer);
     }

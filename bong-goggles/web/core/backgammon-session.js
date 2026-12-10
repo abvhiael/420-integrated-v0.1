@@ -44,7 +44,7 @@ export class BackgammonController{
  }
  async rematch(){
  const s=this.state.session,actor=this.actor;if((this.busy&&!this.reading)||this.pending||this.state.status!=='ready'||!s||s.status==='active'||!actor)return null;
- const g=++this.generation;this.busy=true;
+ const g=++this.generation;this.busy=true;this.reading=false;
  try{
  if(await this.principal()!==actor||g!==this.generation)return null;
  const key='bg.rematch.v1:'+actor+':'+s.id;

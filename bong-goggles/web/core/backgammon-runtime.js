@@ -29,7 +29,7 @@ export function createBackgammonRuntime({enabled=false,win=window,doc=document,f
   if(lifecycleKey!==key){lifecycleKey=key;lifecycle.replaceChildren();
   const control=doc.createElement('button');control.type='button';
   const message=doc.createElement('p');message.setAttribute('role','status');
-  const current=()=>target===id()&&c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session?.sequence===s.sequence&&!c.busy;
+  const current=()=>target===id()&&c.state.status==='ready'&&c.state.session?.id===s.id&&c.state.session?.sequence===s.sequence&&(!c.busy||c.reading);
   if(s.status==='active'){
    control.textContent='Resign match';
    control.addEventListener('click',async()=>{if(!current()||!win.confirm('Resign this entire match? Your opponent wins.')||!current())return;control.disabled=true;try{await c.act(null,s.sequence,'resign');}catch{message.textContent='Resignation not confirmed. Refresh to recover.';control.disabled=false;}});

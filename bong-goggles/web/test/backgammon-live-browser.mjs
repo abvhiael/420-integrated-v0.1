@@ -211,16 +211,74 @@ try{
  B.page.once('dialog',d=>d.dismiss());
  await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
  assert.equal((await read(B.page)).status,'active');
- B.page.once('dialog',d=>d.accept());
- await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
- await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ // Force the background-read race: lifecycle commands must supersede a read-only poll.
+ let releaseResignPoll,markResignPoll,heldResign=false;
+ const resignGate=new Promise(resolve=>{releaseResignPoll=resolve;});
+ const resignHeld=new Promise(resolve=>{markResignPoll=resolve;});
+ const resignPollPattern='**'+api;
+ let finishResignPoll;
+ const resignDrained=new Promise(resolve=>{finishResignPoll=resolve;});
+ const resignPollHandler=async route=>{
+  if(heldResign||route.request().method()!=='GET'){await route.continue();return;}
+  heldResign=true;
+  try{
+   const response=await route.fetch();markResignPoll();await resignGate;
+   try{await route.fulfill({response});}
+   catch(error){
+    // A superseding lifecycle command or navigation may cancel the held GET.
+    // Only tolerate Playwright's already-handled route; acceptance still requires
+    // the real mutation acknowledgement and authoritative state below.
+    if(!String(error?.message).includes('Route is already handled!'))throw error;
+    console.log('BG81 resign: superseded GET already handled');
+   }
+  }finally{finishResignPoll();}
+ };
+ await B.page.route(resignPollPattern,resignPollHandler);
+ try{
+  await B.page.evaluate(()=>dispatchEvent(new Event('online')));
+  await Promise.race([resignHeld,new Promise((_,reject)=>setTimeout(()=>reject(Error('Lifecycle poll not held')),10000))]);
+  const ack=B.page.waitForResponse(r=>r.url().endsWith(api+'/action')&&r.request().method()==='POST',{timeout:10000});
+  B.page.once('dialog',d=>d.accept());
+  await B.page.getByRole('button',{name:'Resign match',exact:true}).click();
+  const response=await ack;assert.equal(response.status(),200,'Resignation POST rejected');
+  const result=await response.json();assert.equal(result.session.status,'resigned');assert.equal(result.acknowledgement.sequence,postRoll.sequence+1);
+  await B.page.getByRole('button',{name:'Request rematch',exact:true}).waitFor();
+ }finally{releaseResignPoll();if(heldResign)await resignDrained;await B.page.unroute(resignPollPattern,resignPollHandler);}
  await history(B.page).getByText(/Resigned match/).waitFor();
  const ended=await read(B.page);
  assert.equal(ended.status,'resigned');
  assert.equal(ended.winnerSeat,0);
  assert.equal(await B.page.getByRole('button',{name:'Resign match',exact:true}).count(),0);
- await B.page.getByRole('button',{name:'Request rematch',exact:true}).click();
- await B.page.waitForURL('**/games/rooms/*');
+ // Rematch must also supersede a read-only poll, without replaying a mutation.
+ let releaseRematchPoll,markRematchPoll,heldRematch=false;
+ const rematchGate=new Promise(resolve=>{releaseRematchPoll=resolve;});
+ const rematchHeld=new Promise(resolve=>{markRematchPoll=resolve;});
+ let finishRematchPoll;
+ const rematchDrained=new Promise(resolve=>{finishRematchPoll=resolve;});
+ const rematchPollHandler=async route=>{
+  if(heldRematch||route.request().method()!=='GET'){await route.continue();return;}
+  heldRematch=true;
+  try{
+   const response=await route.fetch();markRematchPoll();await rematchGate;
+   try{await route.fulfill({response});}
+   catch(error){
+    // A superseding lifecycle command or navigation may cancel the held GET.
+    // Only tolerate Playwright's already-handled route; acceptance still requires
+    // the real mutation acknowledgement and authoritative state below.
+    if(!String(error?.message).includes('Route is already handled!'))throw error;
+    console.log('BG81 rematch: superseded GET already handled');
+   }
+  }finally{finishRematchPoll();}
+ };
+ await B.page.route(resignPollPattern,rematchPollHandler);
+ try{
+  await B.page.evaluate(()=>dispatchEvent(new Event('online')));
+  await Promise.race([rematchHeld,new Promise((_,reject)=>setTimeout(()=>reject(Error('Rematch poll not held')),10000))]);
+  const ack=B.page.waitForResponse(r=>r.url().endsWith(api+'/rematch')&&r.request().method()==='POST',{timeout:10000});
+  await B.page.getByRole('button',{name:'Request rematch',exact:true}).click();
+  assert.equal((await ack).status(),201,'Rematch POST rejected');
+  await B.page.waitForURL('**/games/rooms/*');
+ }finally{releaseRematchPoll();if(heldRematch)await rematchDrained;await B.page.unroute(resignPollPattern,rematchPollHandler);}
  const nextRoom=B.page.url().split('/').at(-1);
  assert.notEqual(nextRoom,room);
  const next=await B.page.request.get(base+'/social-api/v1/classic-rooms/'+nextRoom);

@@ -43,8 +43,8 @@ export class BackgammonController{
  }catch(e){if(g===this.generation)this.fail(e);}finally{if(g===this.generation){this.busy=false;this.reading=false;}}
  }
  async rematch(){
- const s=this.state.session,actor=this.actor;if(this.busy||this.pending||this.state.status!=='ready'||!s||s.status==='active'||!actor)return null;
- const g=++this.generation;this.busy=true;
+ const s=this.state.session,actor=this.actor;if((this.busy&&!this.reading)||this.pending||this.state.status!=='ready'||!s||s.status==='active'||!actor)return null;
+ const g=++this.generation;this.busy=true;this.reading=false;
  try{
  if(await this.principal()!==actor||g!==this.generation)return null;
  const key='bg.rematch.v1:'+actor+':'+s.id;

@@ -132,6 +132,11 @@ financial_related = {
     "contracts/test/BetTerminalPathInvariant420.t.sol",
 }
 other_application = {
+    # Standalone native test funding adapter and its dedicated integration suite.
+    # No Poker proof approval is inherited for these files; the separate
+    # 420Bet Test Funding Authority workflow must qualify them.
+    "contracts/src/bet/BetTestFundingAuthority420.sol",
+    "contracts/test/BetTestFundingAuthority420.t.sol",
     "contracts/src/bet/fantasy/FantasyContestEngine420.sol",
     "contracts/src/bet/fantasy/FantasyDisputeController420.sol",
     "contracts/src/bet/fantasy/FantasyFormatEscrow420.sol",

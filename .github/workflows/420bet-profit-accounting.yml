@@ -47,20 +47,21 @@ jobs:
           cp test/BetGovernedProfitEpoch420.t.sol test/BetProfitAccounting420.t.sol test/BetEconomics420.t.sol "$scope/"
           export FOUNDRY_SRC="$scope/empty-src" FOUNDRY_TEST="$scope" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
-          forge test --match-contract '^(BetGovernedProfitEpoch420Test|BetProfitAccounting420Test|BetEconomics420Test)$' --json > "$RUNNER_TEMP/profit.json"
+          forge test --match-contract '^(BetGovernedProfitEpoch420Test|BetProfitAccounting420Test|BetEconomics420Test)$' --json | tee "$RUNNER_TEMP/profit.json"
           python3 - "$RUNNER_TEMP/profit.json" <<'PY'
           import json,sys
           data=json.load(open(sys.argv[1]))
           suites={k.split(':')[-1]:v['test_results'] for k,v in data.items()}
           assert set(suites)=={'BetGovernedProfitEpoch420Test','BetProfitAccounting420Test','BetEconomics420Test'}
-          assert len(suites['BetProfitAccounting420Test'])>=9
-          assert len(suites['BetGovernedProfitEpoch420Test'])>=4
+          assert len(suites['BetProfitAccounting420Test'])>=10
+          assert len(suites['BetGovernedProfitEpoch420Test'])>=6
           assert any(k.startswith('testFuzz') for k in suites['BetProfitAccounting420Test'])
           assert any(k.startswith('invariant_') for k in suites['BetProfitAccounting420Test'])
           assert all(v['status']=='Success' for s in suites.values() for v in s.values())
           print('PASS:',sum(map(len,suites.values())),'accounting and economics tests')
           PY
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: profit-accounting-execution
           path: ${{ runner.temp }}/profit.json

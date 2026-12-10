@@ -9,15 +9,17 @@ func TestEuchreBotPacing(t *testing.T){
 }
 func TestEuchreBotDifferentiation(t *testing.T){
  p:=NewEuchreBotPolicies();a,e:=NewEuchreRulesAdapter();if e!=nil{t.Fatal(e)}
- scores:=map[string]int64{};wins:=map[string]int{};diff:=0
+ scores:=map[string]int64{};wins:=map[string]int{};diff:=0;headToHead:=map[string]int{}
  for trial:=0;trial<12;trial++{for _,pair:=range [][2]string{{"hard","easy"},{"medium","easy"},{"hard","medium"}}{
  levels:=[]string{pair[0],pair[1],pair[0],pair[1]};if trial%2==1{levels=[]string{pair[1],pair[0],pair[1],pair[0]}}
- seed:=[32]byte{byte(trial),byte(42)};match,e:=QualifyBotMatch(a,seed,levels,p);if e!=nil{t.Fatal(trial,levels,e)};if match.Winner==nil{t.Fatal("no winner")};wins[levels[*match.Winner]]++;scores[levels[0]]+=match.Scores[0];scores[levels[1]]+=match.Scores[1]
+ seed:=[32]byte{byte(trial),byte(42)};match,e:=QualifyBotMatch(a,seed,levels,p);if e!=nil{t.Fatal(trial,levels,e)};if match.Winner==nil{t.Fatal("no winner")};wins[levels[*match.Winner]]++;if pair[0]=="hard"&&pair[1]=="medium"{headToHead[levels[*match.Winner]]++};scores[levels[0]]+=match.Scores[0];scores[levels[1]]+=match.Scores[1]
  // Observe strategy divergence on identical seat projections and legal lists.
  f,e:=a.initial(seed,4);if e!=nil{t.Fatal(e)};fr,_:=a.decode(f);view,e:=a.View(f,fr.Turn);if e!=nil{t.Fatal(e)};legal,e:=a.LegalActions(f,fr.Turn);if e!=nil{t.Fatal(e)}
  x,e:=p.Easy.ChooseMove(view,"easy",legal,NewRuleBudget(1000));if e!=nil{t.Fatal(e)};y,e:=p.Hard.ChooseMove(view,"hard",legal,NewRuleBudget(100000));if e!=nil{t.Fatal(e)};if !bytes.Equal(x,y){diff++}
  }}
  t.Logf("paired simulations wins=%v score totals=%v opening decision differences=%d",wins,scores,diff)
+ t.Logf("hard-medium direct results=%v",headToHead)
+ if headToHead["hard"]<=headToHead["medium"]{t.Fatal("Hard must outperform Medium in paired matches")}
  if diff==0{t.Fatal("no observed differentiation")}
  for _,l:=range []string{"easy","medium","hard"}{if scores[l]==0{t.Fatal(l)}}
 }

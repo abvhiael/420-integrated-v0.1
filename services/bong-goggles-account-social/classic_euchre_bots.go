@@ -69,7 +69,7 @@ func euBotSample(v euBotView,r *rand.Rand,advanced bool)([4][]string,bool){
   };if ok{return hands,true}
  };return hands,false
 }
-func euBotRollout(v euBotView,hands [4][]string,card string)float64{
+func euBotRollout(v euBotView,hands [4][]string,card string,advanced bool)float64{
  tr:=append(append([]euPlay(nil),v.Trick...),euPlay{v.Seat,card});hands[v.Seat]=euRemove(hands[v.Seat],card);seat:=euBotNext(v,v.Seat);count:=4;if v.Alone{count=3};won:=0.0
  for step:=0;step<20;step++{
   if len(tr)==count{w:=euWinner(tr,v.Trump);if w%2==v.Seat%2{won++};tr=nil;seat=w}
@@ -77,7 +77,7 @@ func euBotRollout(v euBotView,hands [4][]string,card string)float64{
   legal:=euBotLegal(hands[seat],tr,v.Trump);if len(legal)==0{break}
   x:=v;x.Seat=seat;x.Trick=tr;best:=legal[0];for _,c:=range legal[1:]{if euBotTactical(x,c,true)>euBotTactical(x,best,true){best=c}}
   hands[seat]=euRemove(hands[seat],best);tr=append(tr,euPlay{seat,best});seat=euBotNext(v,seat)
- };return won
+ };if !advanced{return won};team:=v.Seat%2;total:=v.Tricks[team]+int(won);maker:=v.Maker%2;makerTricks:=total;if maker!=team{makerTricks=5-total};winner,points:=euPoints(maker,makerTricks,v.Alone);if winner==team{return float64(points)+0.15*won};return -float64(points)+0.15*won
 }
 func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage,b *RuleBudget)(json.RawMessage,error){
  if p.level!=level||len(legal)==0||len(legal)>13{return nil,ErrInvalid}
@@ -92,10 +92,10 @@ func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage
   case "next-hand":score=1
   case "call":
    hand:=euBotCallHand(v,m.Suit);q:=euBotQuality(hand,m.Suit)
-   threshold:=8.0;if level=="easy"{threshold=9.0};if level=="hard"{threshold=7.7}
+   threshold:=8.0;if level=="easy"{threshold=9.0};if level=="hard"{threshold=8.0}
    if v.Phase=="bid-first"&&v.Dealer!=v.Seat{bonus:=euBotValue(v.Upcard,m.Suit)*0.25;if v.Dealer%2==v.Seat%2{q+=bonus}else{q-=bonus}}
    score=q-threshold
-   if m.Alone{aloneThreshold:=15.0;if level=="hard"{aloneThreshold=13.0};score+=q-aloneThreshold}
+   if m.Alone{aloneThreshold:=15.0;if level=="hard"{aloneThreshold=15.0};score+=q-aloneThreshold}
    if level=="easy"{score+=rng.Float64()*4-2}
   case "discard":
    if level=="easy"{score=-euBotValue(m.Card,v.Trump)+rng.Float64()}else{score=euBotQuality(euRemove(v.Hand,m.Card),v.Trump)}
@@ -111,8 +111,8 @@ func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage
     samples:=2;if level=="hard"{samples=12};sum:=0.0;n:=0
     // Common random numbers make action comparisons reproducible.
     sampleRNG:=rand.New(rand.NewSource(euBotHash(raw)))
-    for k:=0;k<samples;k++{charge:=800;if level=="hard"{charge=1000};if e:=b.Charge(charge);e!=nil{return nil,e};h,ok:=euBotSample(v,sampleRNG,level=="hard");if ok{sum+=euBotRollout(v,h,m.Card);n++}}
-    if n>0{weight:=3.0;if level=="hard"{weight=12};score+=weight*sum/float64(n)}
+    for k:=0;k<samples;k++{charge:=800;if level=="hard"{charge=1000};if e:=b.Charge(charge);e!=nil{return nil,e};h,ok:=euBotSample(v,sampleRNG,level=="hard");if ok{sum+=euBotRollout(v,h,m.Card,level=="hard");n++}}
+    if n>0{weight:=3.0;if level=="hard"{weight=4};score+=weight*sum/float64(n)}
    }
   default:return nil,ErrInvalid
   }

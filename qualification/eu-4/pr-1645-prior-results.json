@@ -1,0 +1,215 @@
+{
+  "pr": 1645,
+  "qualified_head": "a3a18eaf1e78356d8149432b83616b1bf65c9099",
+  "scope": "Prior successful workflow metadata; not a substitute for independently verified artifact bytes",
+  "successful_workflows": [
+    {
+      "id": 48660294291,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294291"
+    },
+    {
+      "id": 48660294415,
+      "name": "EU-3 Euchre authoritative rules qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294415"
+    },
+    {
+      "id": 48660294379,
+      "name": "DM-5 Dominoes interface qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294379"
+    },
+    {
+      "id": 48660294473,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294473"
+    },
+    {
+      "id": 48660294274,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294274"
+    },
+    {
+      "id": 48660294329,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294329"
+    },
+    {
+      "id": 48660294253,
+      "name": "BC-2.2 Labyrinth Cribbage Authoritative Engine",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294253"
+    },
+    {
+      "id": 48660294483,
+      "name": "EU-4 Euchre computer opponents",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294483"
+    },
+    {
+      "id": 48660294440,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294440"
+    },
+    {
+      "id": 48660294304,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294304"
+    },
+    {
+      "id": 48660294364,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294364"
+    },
+    {
+      "id": 48660294400,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294400"
+    },
+    {
+      "id": 48660294403,
+      "name": "Bong Goggles Web Verification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294403"
+    },
+    {
+      "id": 48660294420,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294420"
+    },
+    {
+      "id": 48660294416,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294416"
+    },
+    {
+      "id": 48660294372,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294372"
+    },
+    {
+      "id": 48660294546,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294546"
+    },
+    {
+      "id": 48660294382,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294382"
+    },
+    {
+      "id": 48660294484,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294484"
+    },
+    {
+      "id": 48660294455,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294455"
+    },
+    {
+      "id": 48660294604,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294604"
+    },
+    {
+      "id": 48660294324,
+      "name": "BC-3.4 Chess Player Interface",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294324"
+    },
+    {
+      "id": 48660294475,
+      "name": "BC-3.5 Chess Player Interface",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294475"
+    },
+    {
+      "id": 48660294474,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294474"
+    },
+    {
+      "id": 48660294441,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294441"
+    },
+    {
+      "id": 48660294418,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48660294418"
+    }
+  ],
+  "eu4_artifacts": [
+    {
+      "id": 16462609433,
+      "name": "euchre-eu4-bots",
+      "size_in_bytes": 3154488,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16462609433",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16462609433/zip",
+      "expired": false,
+      "created_at": "2026-12-10T22:22:32Z",
+      "expires_at": "2026-12-17T22:14:50Z",
+      "updated_at": "2026-12-10T22:22:32Z",
+      "digest": "sha256:752d5e0f3183376f192ef891bd9b1940ad33a6b4a4739ece99be870c055cbea9",
+      "workflow_run": {
+        "id": 48660294483,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/eu-4-computer-opponents",
+        "head_sha": "a3a18eaf1e78356d8149432b83616b1bf65c9099"
+      }
+    }
+  ],
+  "corrections": [
+    "fa2d6a773e829a34db30c593d50dc97bd8b59956",
+    "bba9fd177e1152341127ea9cd4306dccaf64b37e"
+  ],
+  "archive_verification": "pending final affected qualification and artifact byte verification"
+}

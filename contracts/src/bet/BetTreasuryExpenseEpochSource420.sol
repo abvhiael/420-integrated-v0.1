@@ -51,6 +51,22 @@ contract BetTreasuryExpenseEpochSource420 is IBetProfitEpochSource420 {
         totals.reconciled = disbursements.budgets().budget(budgetId).executed
             == totals.operatingExpenses;
     }
+    /// @notice Resolve the exact executed authorization and release receipt, never a scheduled commitment.
+    function expenseReceipt(bytes32 id) external view returns (bytes32 operation, bytes32 commitment, bytes32 civicAction,
+        bytes32 purpose, address recipient, uint256 amount) {
+        TreasuryDisbursementRegistry420 disbursements = TreasuryDisbursementRegistry420(custody);
+        TreasuryDisbursementRegistry420.Disbursement memory d = disbursements.disbursement(id);
+        operation = executor.operationId(custody, id);
+        commitment = executor.completedReleaseCommitment(operation);
+        amount = executor.completedReleaseAmount(operation);
+        if (address(executor).codehash != executorCodeHash || custody.codehash != registryCodeHash
+            || !_registered(executor, disbursements) || d.budgetId != budgetId || d.asset != asset
+            || d.state != TreasuryDisbursementRegistry420.State.EXECUTED
+            || commitment == bytes32(0) || commitment != d.vaultReleaseHash || amount != d.amount)
+            revert InvalidExpenseBudget();
+        return (operation, commitment, d.civicActionHash, d.purposeHash, d.recipient, amount);
+    }
+
     function _registered(TreasuryReleaseExecutor420 release, TreasuryDisbursementRegistry420 disbursements)
         private view returns (bool)
     {

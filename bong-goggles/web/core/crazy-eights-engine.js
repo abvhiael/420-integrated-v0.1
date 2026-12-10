@@ -25,7 +25,7 @@ export function createRound({players, seed, dealer = 0}) {
   requireRule(Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff, 'Invalid seed');
   const s = {hands: Array.from({length: players}, () => []), stock: [], discard: [],
     activeSuit: null, dealer, turn: (dealer + 1) % players, phase: 'play',
-    blockedPasses: 0, outcome: null, rng: seed};
+    direction: 1, pendingDraw: 0, announcement: '', blockedPasses: 0, outcome: null, rng: seed};
   s.stock = shuffle([...DECK], s);
   for (let n = 0; n < 5; n++) {
     for (let i = 1; i <= players; i++) s.hands[(dealer + i) % players].push(s.stock.pop());
@@ -39,11 +39,30 @@ export function createRound({players, seed, dealer = 0}) {
 }
 export function legalCards(s, seat) {
   if (s.phase !== 'play' || seat !== s.turn) return [];
+  if (s.pendingDraw) return s.hands[seat].filter(c => rank(c) === '2');
   return s.hands[seat].filter(c => rank(c) === '8' || suit(c) === s.activeSuit ||
     (rank(top(s)) !== '8' && rank(c) === rank(top(s))));
 }
-function advance(s) { s.phase = 'play'; s.turn = (s.turn + 1) % s.hands.length; }
+function advance(s) { s.phase = 'play'; s.turn = (s.turn + (s.direction ?? 1) + s.hands.length) % s.hands.length; }
 function finish(s, outcome) { s.phase = 'complete'; s.outcome = outcome; }
+function drawOne(s) {
+  if (!s.stock.length && s.discard.length > 1) {
+    const retained = s.discard.pop();
+    s.stock = shuffle(s.discard, s);
+    s.discard = [retained];
+  }
+  return s.stock.pop();
+}
+function penalty(s, count) {
+  for (let i = 0; i < count; i++) {
+    const card = drawOne(s);
+    if (!card) break;
+    s.hands[s.turn].push(card);
+  }
+  s.pendingDraw = 0;
+  s.blockedPasses = 0;
+  advance(s);
+}
 function play(s, card) {
   const hand = s.hands[s.turn];
   hand.splice(hand.indexOf(card), 1);
@@ -51,15 +70,22 @@ function play(s, card) {
   s.blockedPasses = 0;
   if (rank(card) !== '8') s.activeSuit = suit(card);
   else s.activeSuit = null;
-  if (!hand.length) { finish(s, {type: 'win', seat: s.turn}); return; }
-  if (rank(card) === '8') s.phase = 'choose-suit';
-  else advance(s);
+  if (rank(card) === '2') { s.pendingDraw = (s.pendingDraw ?? 0) + 2; s.announcement = '+' + s.pendingDraw + ' cards'; }
+  else if (card === 'Q:spades') s.announcement = '+5 cards';
+  else if (rank(card) === 'Q') s.announcement = 'miss a turn';
+  else if (rank(card) === 'A') { s.direction = -(s.direction ?? 1); s.announcement = 'reverse direction'; }
+  if (!hand.length) { s.pendingDraw = 0; finish(s, {type: 'win', seat: s.turn}); return; }
+  if (rank(card) === '8') { s.phase = 'choose-suit'; return; }
+  advance(s);
+  if (card === 'Q:spades') penalty(s, 5);
+  else if (rank(card) === 'Q') advance(s);
 }
 // Returns a new state; invalid actions never mutate the input.
 export function applyAction(state, seat, action) {
   requireRule(state.phase !== 'complete' && seat === state.turn, 'Not your turn');
   requireRule(action && typeof action === 'object', 'Invalid action');
   const s = structuredClone(state);
+  s.announcement = '';
   if (s.phase === 'choose-suit') {
     requireRule(action.type === 'choose-suit' && SUITS.includes(action.suit), 'Choose a valid suit');
     s.activeSuit = action.suit;
@@ -74,6 +100,12 @@ export function applyAction(state, seat, action) {
     return s;
   }
   requireRule(action.type === 'draw' || action.type === 'pass', 'Invalid action');
+  if (s.pendingDraw) {
+    requireRule(action.type === 'draw', 'Accept penalty or stack a two');
+    s.announcement = '+' + s.pendingDraw + ' cards';
+    penalty(s, s.pendingDraw);
+    return s;
+  }
   requireRule(!legal.length, 'A legal play is mandatory');
   const available = s.stock.length > 0 || s.discard.length > 1;
   if (action.type === 'pass') {

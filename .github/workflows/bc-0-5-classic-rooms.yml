@@ -34,7 +34,8 @@ concurrency:
 jobs:
   qualify-rooms:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Full race suite now includes EU-4 and the expanded classics matrices.
+    timeout-minutes: 65
     services:
       postgres:
         image: postgres:16
@@ -64,7 +65,21 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Qualify room presence, reconnect/replay, rules and bots (PostgreSQL 16, race)
-        run: go test -v -timeout=24m -race -tags account420_integration -count=1 ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+        # The previous 24m package cap expired after successful EU-4 (360s)
+        # and Labyrinth bot matrices (173s). Keep all tests and race coverage.
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/bc-0-5
+          go test -v -timeout=40m -race -tags account420_integration -count=1 ./services/bong-goggles-account-social ./cmd/bong-goggles-social | tee qualification/bc-0-5/race.log
+          git rev-parse HEAD > qualification/bc-0-5/head.txt
+          sha256sum qualification/bc-0-5/race.log qualification/bc-0-5/head.txt > qualification/bc-0-5/SHA256SUMS
+          sha256sum -c qualification/bc-0-5/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bc-0-5-race-evidence
+          path: qualification/bc-0-5/
+          if-no-files-found: warn
       - name: Static analysis and restricted service build
         run: |
           go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social

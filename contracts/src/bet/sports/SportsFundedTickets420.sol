@@ -91,6 +91,18 @@ contract SportsFundedTickets420 is SportsAuthority420 {
         return settlementReceipts[id];
     }
 
+    mapping(bytes32 => bytes32) public frozenAuthorization;
+    event FundedAuthorizationBound(bytes32 indexed ticketId, bytes32 indexed authorizationDigest, bytes32 indexed eventId);
+
+    /// @notice Wallet review digest; the native transaction must be sent by the bound payer.
+    function authorizationDigest(SportsBetAcceptance420.Offer calldata offer, address payer) public view returns (bytes32) {
+        SportsMarketRegistry420.Record memory m = markets.get(offer.marketId);
+        return keccak256(abi.encode("420.SPORT.FUND.AUTHORIZATION.V1", block.chainid, address(this),
+            payer, m.config.eventId, m.config.asset, m.termsHash, m.quoteEpoch, offer.marketId,
+            offer.selection, offer.quoteDigest, offer.stake, offer.minGrossReturn, offer.maxGrossReturn,
+            offer.expiry, offer.nonce));
+    }
+
     mapping(bytes32 => bool) public consumedIntent;
     mapping(bytes32 => uint256) public collateral;
     mapping(bytes32 => uint256) public reserved;
@@ -173,6 +185,8 @@ contract SportsFundedTickets420 is SportsAuthority420 {
         if (!ok || (oracleOnlyFunding &&
             (marketOracleGate[offer.marketId] == address(0) || marketRiskGroup[offer.marketId] == bytes32(0))))
             revert State();
+        bytes32 approvedDigest = authorizationDigest(offer, msg.sender);
+        if (oracleOnlyFunding && offer.fundingReceipt != approvedDigest) revert State();
         bytes32 intent = keccak256(abi.encode(msg.sender, offer.nonce));
         if (consumedIntent[intent]) revert Conflict();
         SportsBetAcceptance420.Risk memory r = admission.getRisk(offer.marketId);
@@ -203,7 +217,9 @@ contract SportsFundedTickets420 is SportsAuthority420 {
         playerExposure[offer.marketId][msg.sender] += offer.stake;
         tickets[id] = Ticket(msg.sender, offer.marketId, offer.selection, q.digest, m.termsHash,
             offer.nonce, offer.stake, gross, profit, q.quoteEpoch, q.sequence, TicketState.FUNDED);
+        frozenAuthorization[id] = approvedDigest;
         _receive(m.config.asset, msg.sender, offer.stake);
+        emit FundedAuthorizationBound(id, approvedDigest, m.config.eventId);
         emit TicketFunded(id, offer.marketId, msg.sender, q.digest, offer.stake, gross);
     }
 

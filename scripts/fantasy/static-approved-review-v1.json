@@ -52,8 +52,8 @@
     "contracts/src/randomness/RandomnessIds420.sol": "e37d4e7ae6629526b55e920b4318b3bc08b87d2db4f7ea2e25dca604d813b711",
     "contracts/src/randomness/RandomnessProfileRegistry420.sol": "6474ada3f985f9ad6bd35f7b1951a32135ba172b7b4cbbe463581efe1bfcede1",
     "contracts/src/randomness/RandomnessRegistry.sol": "9e83b1d6069cab8fe7f00f58308732ba3b79d2b2f77bbd9632185126ab8a3623",
-    "contracts/src/randomness/RandomnessRouteRegistry420.sol": "e32a0b95e998b8f7962140c5b62ce35bcb7340f296178eb316e3bb9ec810a346",
-    "contracts/src/randomness/RandomnessRouter420.sol": "b87536938815c839c64bf46a87ab817298b67877887c713660d45f6a612f0f83"
+    "contracts/src/randomness/RandomnessRouteRegistry420.sol": "ed997b021f90b9706287e4ee4953fa3e9e59792bc669bfb95570af4b9c9769ba",
+    "contracts/src/randomness/RandomnessRouter420.sol": "c160c9791f94b8fd6c137a2d8e3ce0973b68980113283952174817b1d793dcc8"
   },
   "dispositions": {
     "ccd78e2bb29ff74359107520ac9c5ce5baf4f671e4ba33140420db6365adcfe0": {

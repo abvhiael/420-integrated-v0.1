@@ -290,11 +290,22 @@ abstract contract FantasyDisputeFixture420 {
 }
 
 contract FantasyDisputeController420Test is FantasyDisputeFixture420 {
-    function testUnchallengedCanonicalCandidateFinalizesWithoutLiveFeedDependency() public {
+    function testUnchallengedCanonicalCandidateRequiresCurrentQuorumBeforeFinality() public {
         _review();
-        vm.warp(d.poolOf(POOL).challengeEnd + 20 days);
+        uint256 reviewEnd = d.poolOf(POOL).challengeEnd;
+        uint256 deadline = d.poolOf(POOL).deadline;
+        vm.warp(reviewEnd);
+        require(d.candidateSourceCurrent(POOL), "fresh quorum");
+        feeds.setSource(FEED, PB, false);
+        require(!d.candidateSourceCurrent(POOL), "revoked source");
+        vm.expectRevert(FantasyDisputeController420.InvalidState.selector);
         d.finalize(POOL);
-        require(d.canSettle(POOL), "accepted root frozen");
+        feeds.setSource(FEED, PB, true);
+        _report(FEED, currentCandidate);
+        require(block.timestamp < deadline && d.candidateSourceCurrent(POOL), "restored quorum");
+        d.finalize(POOL);
+        vm.warp(block.timestamp + 20 days);
+        require(d.canSettle(POOL), "finalized root remains frozen");
     }
 
     function testDeniedBondGoesOnlyToCommunity() public {

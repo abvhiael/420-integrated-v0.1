@@ -179,6 +179,7 @@ contract SportsRealOracleRouterIntegration420Test is SportsFundedTickets420Test 
         (SportsOddsIngestion420.Latest memory latest,) = odds.current(second);
         secondOffer.quoteDigest = latest.digest;
         secondOffer.nonce = keccak256("second-market-nonce");
+        secondOffer.fundingReceipt = vault.authorizationDigest(secondOffer, PLAYER);
         vm.prank(PLAYER);
         (bool ok, bytes memory returned) = address(vault).call(abi.encodeCall(vault.fund, (secondOffer)));
         uint256 secondProfit = (secondStake * 1_850_000 / 1_000_000) - secondStake;

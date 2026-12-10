@@ -102,7 +102,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if game=="checkers"&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID)&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  var controller string
  var difficulty,subject sql.NullString
@@ -119,6 +119,12 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=s.verifyRulesTx(ctx,tx,rec,adapter);e!=nil{return false,fmt.Errorf("%w: bot journal verification: %v",ErrUnavailable,e)}
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
+ if game==CrazyEightsGameID{
+  frame,err:=adapter.decode(rec.State);if err!=nil{return false,err}
+  delay:=500*time.Millisecond
+  if frame.Version=="v2"{state,err:=ceDecode(frame);if err!=nil{return false,err};if state.Announcement!=""{delay=time.Second}}
+  if now.Sub(rec.UpdatedAt)<delay{return false,nil}
+ }
  chess:=isClassicChess(adapter)
  salad:=rec.GameID=="scrabble"
  if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline){

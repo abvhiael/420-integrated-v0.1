@@ -68,6 +68,7 @@ func (s *ClassicSessions) rule(game,version,hash string)(ClassicRule,error){
  v,h:=impl.Identity()
  if v==""||len(v)>80||!classicRuleHash.MatchString(h){return nil,ErrUnavailable}
  if version!=""&&(v!=version||h!=hash){
+  if game==CrazyEightsGameID&&version=="v1"{old,e:=newCrazyEightsLegacyAdapter();if e==nil{ov,oh:=old.Identity();if ov==version&&oh==hash{return old,nil}}}
   if game=="scrabble"{if old:=s.historicalWordSalad[hash];old!=nil{ov,oh:=old.Identity();if ov==version&&oh==hash{return old,nil}}}
   return nil,ErrUnavailable
  }

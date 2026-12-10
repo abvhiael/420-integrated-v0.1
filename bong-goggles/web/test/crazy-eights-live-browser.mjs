@@ -38,9 +38,33 @@ try{
    for(let i=1;i<n;i++){
     const p=peers[i].page,link=p.locator('a[href="/games/rooms/'+room+'"]');
     await poll(async()=>{await p.goto(lobby);try{await link.waitFor({timeout:2500});return true;}catch{return false;}},30000);
-    await link.click();
-    await p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"] button').click();
-    await poll(async()=>{const r=await request(p,roomPath);return r.ok()&&(await r.json()).room.seats[i].controller==='human';});
+    const observations=[];
+    const observe=async response=>{
+     if(response.request().method()!=='GET'||!response.url().includes('/social-api/v1/'))return;
+     const path=new URL(response.url()).pathname;
+     if(!['/social-api/v1/me','/social-api/v1/classic-rooms','/social-api/v1/classic-rooms/friends','/social-api/v1'+roomPath].includes(path))return;
+     const entry={path,status:response.status()};
+     if(path.endsWith(roomPath)){try{const data=await response.json();const r=data.room;entry.room=r?{id:r.id,gameId:r.gameId,revision:r.revision,status:r.status,visibility:r.visibility,seats:r.seats.map(s=>({index:s.index,controller:s.controller}))}:null;}catch{entry.invalidJSON=true;}}
+     if(observations.length<40)observations.push(entry);
+    };
+    p.on('response',observe);
+    try{
+     await link.click();
+     const join=p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"] button');
+     await join.click();
+     const viewer=(await (await request(p,'/me')).json()).profile.subject;
+     await poll(async()=>{const r=await request(p,roomPath);if(!r.ok())return false;const seat=(await r.json()).room.seats[i];return seat.controller==='human'&&seat.subject===viewer;});
+     console.log('CE5 JOIN seats='+n+' seat='+i+' verified');
+    }catch(error){
+     const me=await request(p,'/me'),detail=await request(p,roomPath);
+     const identity=me.ok()?(await me.json()).profile?.subject:null;
+     const room=detail.ok()?(await detail.json()).room:null;
+     const diagnostic={players:n,seat:i,route:new URL(p.url()).pathname,meStatus:me.status(),detailStatus:detail.status(),room:room?{id:room.id,gameId:room.gameId,revision:room.revision,status:room.status,visibility:room.visibility,seatCount:room.seatCount,seats:room.seats.map(s=>({index:s.index,controller:s.controller,isViewer:identity!==null&&s.subject===identity}))}:null,notices:await p.locator('.classic-room__notice').allTextContents(),joinControls:await p.locator('[data-classic-room-action="join"]').evaluateAll(xs=>xs.map(x=>x.dataset.roomSeat)),responses:observations};
+     await writeFile(out+'/join-failure-'+n+'-'+i+'.json',JSON.stringify(diagnostic,null,2));
+     console.error('CE5 JOIN FAILURE '+JSON.stringify(diagnostic));
+     throw error;
+    }finally{p.off('response',observe);}
+
    }
    await host.reload();await host.locator('[data-ce-room-start] button').click();
    await host.waitForURL(/\/games\/crazy-eights\/play\?session=/);

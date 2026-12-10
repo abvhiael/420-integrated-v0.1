@@ -114,10 +114,10 @@ test('BC-0.5 same-origin 420ID loading and server room/friend reads',async()=>{
  assert.equal(state.status,'ready');
  assert.equal(state.viewer,host);
  assert.equal(state.selected.id,roomId);
- assert.equal(state.rooms[0].gameId,gameId);
+ assert.deepEqual(state.rooms,[]);
  assert.equal(state.friends[0].subject,friend);
- assert.deepEqual(calls.map(x=>x.url),['/social-api/v1/me','/social-api/v1/classic-rooms',
-  '/social-api/v1/classic-rooms/friends','/social-api/v1/classic-rooms/'+roomId]);
+ assert.deepEqual(calls.map(x=>x.url),['/social-api/v1/me','/social-api/v1/classic-rooms/'+roomId,
+  '/social-api/v1/classic-rooms/friends']);
  assert.ok(calls.every(x=>x.opts.credentials==='same-origin'&&x.opts.cache==='no-store'&&x.opts.redirect==='error'));
  assert.ok(calls.every(x=>x.opts.method==='GET'&&x.opts.body===undefined));
 });
@@ -165,7 +165,7 @@ test('BC-0.5 invalid 420ID, bad room data, private data and false on-chain flag 
  ];
  for(const mockResponses of invalids){
   const client=new ClassicRoomsController({enabled:true,fetchImpl:mock(mockResponses)});
-  const result=await client.refresh(roomId);
+  const result=await client.refresh(Object.hasOwn(mockResponses,'/social-api/v1/classic-rooms')?null:roomId);
   assert.ok(result.status==='guest'||result.status==='error');
   assert.equal(result.selected,undefined);
  }
@@ -268,5 +268,36 @@ test('room lifecycle diagnostics distinguish HTTP failures without exposing upst
  for(const [status,expected] of [[400,/configuration/],[401,/420ID/],[403,/not authorized/],[404,/unavailable/],[409,/limit/],[429,/rate limit/],[502,/Gateway/],[503,/temporarily unavailable/],[504,/timed out/],[201,/did not match/]]){
   const message=classicRequestFailure({status,data:{error:'secret database credentials'}},'Room creation');
   assert.match(message,expected);assert.match(message,new RegExp('HTTP '+status));assert.doesNotMatch(message,/secret/);
+ }
+});
+
+test('CE5 public room detail is independent of lobby listing and friend directory',async()=>{
+ for(const count of [2,3,4]){
+  const calls=[];
+  const publicRoom={...room,gameId:'crazy-eights',visibility:'public',seatCount:count,seats:room.seats.slice(0,count).map((s,i)=>({...s,team:i}))};
+  const c=new ClassicRoomsController({enabled:true,fetchImpl:async(url,opts)=>{
+   calls.push(url);
+   if(url.endsWith('/v1/me'))return res(200,{walletRequired:false,profile:{subject:friend}});
+   if(url.endsWith('/'+roomId))return res(200,env({room:publicRoom}));
+   throw Error('Unrelated endpoint must not be requested');
+  }});
+  const state=await c.refresh(roomId);
+  assert.equal(state.status,'ready');
+  assert.deepEqual(calls,['/social-api/v1/me','/social-api/v1/classic-rooms/'+roomId]);
+  for(const live of [null,{status:'reconnecting'}]){
+   const html=renderClassicRooms(state,{enabled:true,roomId,live,crazyEightsEnabled:true});
+   for(let i=1;i<count;i++)assert.ok(html.includes('data-classic-room-action="join" data-room-seat="'+i+'"'));
+  }
+  for(const status of ['guest','revoked'])assert.doesNotMatch(renderClassicRooms(state,{enabled:true,roomId,live:{status}}),/data-classic-room-action="join"/);
+  const member={...state,viewer:host};
+  assert.doesNotMatch(renderClassicRooms(member,{enabled:true,roomId,live:{status:'reconnecting'}}),/data-classic-room-action=/);
+ }
+});
+test('CE5 selected detail remains fail-closed on authentication and authorization errors',async()=>{
+ for(const status of [401,403,404,429,503]){
+  const c=new ClassicRoomsController({enabled:true,fetchImpl:mock({['/social-api/v1/classic-rooms/'+roomId]:()=>res(status,{})})});
+  const state=await c.refresh(roomId);
+  assert.ok(!state.selected);
+  assert.doesNotMatch(renderClassicRooms(state,{enabled:true,roomId}),/data-classic-room-action="join"/);
  }
 });

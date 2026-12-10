@@ -1,0 +1,42 @@
+name: EU-3 Euchre authoritative rules qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/classic_euchre*.go'
+      - 'services/bong-goggles-account-social/classic_rules_framework.go'
+      - 'services/bong-goggles-account-social/classic_rules_random.go'
+      - '.github/workflows/eu3-euchre-rules.yml'
+      - 'go.mod'
+      - 'go.sum'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Exact-head deterministic, randomized and adversarial tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification
+          go test -race -count=1 -v ./services/bong-goggles-account-social -run '^TestEuchre' | tee qualification/euchre-rules.log
+          for test in DeckDeal BowersFollowSuit BiddingDiscardRedeal Scoring Adversarial RandomizedMatches; do
+            grep -F -- "--- PASS: TestEuchre$test (" qualification/euchre-rules.log
+          done
+          git rev-parse HEAD > qualification/head.txt
+          sha256sum services/bong-goggles-account-social/classic_euchre*.go > qualification/source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euchre-eu3-rules
+          path: qualification/
+          if-no-files-found: error

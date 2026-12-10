@@ -192,7 +192,7 @@ contract FantasySlateBook420 {
 
     function _read(bytes32 id, bytes32 digest, uint64 earliest) private view {
         IOracle420.ResultRead memory r = oracle.readResult(slates[id].feed);
-        if (r.resultHash != digest || r.agreeingSources == 0 || r.updatedAt < earliest || r.updatedAt > block.timestamp)
+        if (r.resultHash != digest || r.agreeingSources < 2 || r.confidenceBps < 9000 || r.updatedAt == 0 || r.updatedAt < earliest || r.updatedAt > block.timestamp)
         {
             revert InvalidEvidence();
         }

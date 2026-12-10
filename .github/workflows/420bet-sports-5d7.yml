@@ -19,4 +19,8 @@ jobs:
           version: v1.8.6
       - name: Run bounded settlement tests
         working-directory: contracts
+        env:
+          FOUNDRY_SRC: src/bet/sports
+          FOUNDRY_TEST: test/sports-5d7
+          FOUNDRY_SCRIPT: script/__empty__
         run: forge test --match-path 'test/sports-5d7/*.t.sol' -vvv

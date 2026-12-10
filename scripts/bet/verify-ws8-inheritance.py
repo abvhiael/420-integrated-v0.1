@@ -82,7 +82,15 @@ dice_owners = {
     "contracts/src/bet/DiceV2420.sol",
     "contracts/src/bet/WagerRouter420.sol",
 }
-paths = [p for p in paths if p not in dice_owners | fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
+# Sportsbook owners require independent exact-candidate qualification, not Poker inheritance.
+sports_owners = {
+    "contracts/src/bet/sports/SportsFundedTickets420.sol",
+    "contracts/src/bet/sports/SportsOddsIngestion420.sol",
+    "contracts/test/sports-5d4/SportsFundedTickets420.t.sol",
+    "contracts/test/sports-5d6/SportsOracleOutcomeGate420.t.sol",
+    "contracts/test/sports-5d6/SportsRealOracleRouterIntegration420.t.sol",
+}
+paths = [p for p in paths if p not in sports_owners | dice_owners | fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -197,7 +205,7 @@ preexisting_owners = {
 }
 preexisting_base = "9720819b3fcbbddc322f5a626210d339a55e3aaa"
 subprocess.run(["git", "diff", "--exit-code", preexisting_base, "HEAD", "--", *sorted(preexisting_owners)], check=True)
-unexpected = changed - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
+unexpected = changed - sports_owners - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
 # Verify the successful funded Fantasy owner, not just an exclusion.
@@ -233,6 +241,7 @@ print(json.dumps({
     "freshRandomnessAuthorityTests": sorted(changed & randomness_tests),
     "randomnessAuthorityHistoricalApprovalInherited": False,
     "freshFinancialRelated": sorted(changed & financial_related),
+    "sportsbookChangesNotInherited": sorted(changed & sports_owners),
     "otherApplicationChangesNotInherited": sorted(changed & other_application),
     "qualifiedSHA": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
 }, sort_keys=True))

@@ -21,6 +21,11 @@ func TestEuchreBotDifferentiation(t *testing.T){
  if diff==0{t.Fatal("no observed differentiation")}
  for _,l:=range []string{"easy","medium","hard"}{if scores[l]==0{t.Fatal(l)}}
 }
+func TestEuchreBotFullHandBudget(t *testing.T){
+ v:=euBotView{Seat:0,Turn:0,Dealer:3,Maker:0,Phase:"play",Trump:"hearts",Hand:[]string{"J:hearts","J:diamonds","A:clubs","K:spades","9:hearts"},HandCounts:[4]int{5,5,5,5}}
+ raw,_:=json.Marshal(v);legal:=[]json.RawMessage{};for _,c:=range v.Hand{m,_:=json.Marshal(euMove{Type:"play",Card:c});legal=append(legal,m)}
+ for _,level:=range []string{"easy","medium","hard"}{p,_:=NewEuchreBotPolicies().policy(level);n,_,_:=botLimits(level);if _,e:=p.ChooseMove(raw,level,legal,NewRuleBudget(n));e!=nil{t.Fatal(level,e)}}
+}
 func TestEuchreBotSeatPrivacy(t *testing.T){
  a,e:=NewEuchreRulesAdapter();if e!=nil{t.Fatal(e)};raw,e:=a.initial([32]byte{5},4);if e!=nil{t.Fatal(e)};f,_:=a.decode(raw);v,e:=a.View(raw,f.Turn);if e!=nil{t.Fatal(e)};var obj map[string]json.RawMessage;json.Unmarshal(v,&obj);for _,k:=range []string{"seed","hands","kitty","journal"}{if _,ok:=obj[k];ok{t.Fatal(k)}}
  legal,e:=a.LegalActions(raw,f.Turn);if e!=nil{t.Fatal(e)};for _,level:=range []string{"easy","medium","hard"}{p,_:=NewEuchreBotPolicies().policy(level);n,_,_:=botLimits(level);m,e:=p.ChooseMove(v,level,legal,NewRuleBudget(n));if e!=nil{t.Fatal(e)};found:=false;for _,x:=range legal{if bytes.Equal(m,x){found=true}};if !found{t.Fatal("illegal",level)}}

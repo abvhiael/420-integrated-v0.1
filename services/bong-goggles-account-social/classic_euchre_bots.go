@@ -111,7 +111,7 @@ func(p euBot)ChooseMove(raw json.RawMessage,level string,legal []json.RawMessage
     samples:=2;if level=="hard"{samples=12};sum:=0.0;n:=0
     // Common random numbers make action comparisons reproducible.
     sampleRNG:=rand.New(rand.NewSource(euBotHash(raw)))
-    for k:=0;k<samples;k++{if e:=b.Charge(1000);e!=nil{return nil,e};h,ok:=euBotSample(v,sampleRNG,level=="hard");if ok{sum+=euBotRollout(v,h,m.Card);n++}}
+    for k:=0;k<samples;k++{charge:=800;if level=="hard"{charge=1000};if e:=b.Charge(charge);e!=nil{return nil,e};h,ok:=euBotSample(v,sampleRNG,level=="hard");if ok{sum+=euBotRollout(v,h,m.Card);n++}}
     if n>0{weight:=3.0;if level=="hard"{weight=12};score+=weight*sum/float64(n)}
    }
   default:return nil,ErrInvalid

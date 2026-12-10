@@ -9,10 +9,15 @@ contract BetTestFundingAuthority420 {
     uint256 public constant INITIAL_TRANCHE = 100_000 ether;
     bytes32 public constant RESOLUTION = keccak256("420/BET/TESTNET/FUNDING/RESOLUTION/001/2026-12-09/NATIVE/18/1000000/100000");
 
+    bytes32 public constant APPROVE_ACTION = keccak256("BET_TEST_FUNDING_APPROVE");
+    bytes32 public constant FUND_ACTION = keccak256("BET_TEST_FUNDING_EXECUTE");
+    bytes32 public constant REFUND_ACTION = keccak256("BET_TEST_FUNDING_REFUND");
+
     struct Mandate {
         uint256 chainId;
         address approver;
         address source;
+        address custodyAuthority;
         address asset;
         uint8 precision;
         uint256 cap;
@@ -47,7 +52,8 @@ contract BetTestFundingAuthority420 {
 
     constructor(Mandate memory m) {
         if (m.chainId != block.chainid || m.approver == address(0) || m.source == address(0)
-            || m.approver == m.source || m.cap != CAP || m.asset != address(0) || m.precision != 18 || m.vault.code.length == 0
+            || m.approver == m.source || m.custodyAuthority == address(0)
+            || m.custodyAuthority == m.source || m.custodyAuthority == m.approver || m.cap != CAP || m.asset != address(0) || m.precision != 18 || m.vault.code.length == 0
             || m.refundBeneficiary == address(0)
             || m.approvalReference != RESOLUTION || m.refundBeneficiary != m.source) revert InvalidMandate();
         BankrollVault420 vault = BankrollVault420(m.vault);
@@ -67,15 +73,23 @@ contract BetTestFundingAuthority420 {
         entered = 0;
     }
 
+    function _requireRole(address principal, bytes32 action, uint256 amount) private view {
+        BankrollVault420 v = BankrollVault420(mandate.vault);
+        if (msg.sender != principal || !v.authorization().isAuthorized(
+            principal, action, v.authorization().scopeForVault(v.vaultId()), amount
+        )) revert Unauthorized();
+    }
+
     function approve(bytes32 digest) external {
-        if (msg.sender != mandate.approver || revoked) revert Unauthorized();
+        _requireRole(mandate.approver, APPROVE_ACTION, 0);
+        if (revoked) revert Unauthorized();
         if (digest != mandateDigest || approved) revert InvalidMandate();
         approved = true;
         emit Approved(digest, msg.sender);
     }
 
     function revoke() external {
-        if (msg.sender != mandate.approver) revert Unauthorized();
+        _requireRole(mandate.approver, APPROVE_ACTION, 0);
         revoked = true;
         emit Revoked(mandateDigest);
     }
@@ -84,7 +98,8 @@ contract BetTestFundingAuthority420 {
         external payable lock returns (uint256 shares)
     {
         Mandate memory m = mandate;
-        if (!approved || revoked || msg.sender != m.source || block.chainid != m.chainId) revert Unauthorized();
+        _requireRole(m.source, FUND_ACTION, amount);
+        if (!approved || revoked || block.chainid != m.chainId) revert Unauthorized();
         if (id == bytes32(0) || amount == 0 || asset != m.asset || destination != m.vault
             || beneficiary != m.fundingBeneficiary) revert InvalidFunding();
         if (consumed[id]) revert Replay();
@@ -101,15 +116,19 @@ contract BetTestFundingAuthority420 {
     }
 
     function requestRefund(uint256 shares, address beneficiary) external lock returns (bytes32 id, uint256 assets) {
-        if (msg.sender != mandate.approver || beneficiary != mandate.refundBeneficiary) revert Unauthorized();
+        if (beneficiary != mandate.refundBeneficiary) revert Unauthorized();
+        _requireRole(mandate.custodyAuthority, REFUND_ACTION, BankrollVault420(mandate.vault).previewRedeem(shares));
         (id, assets) = BankrollVault420(mandate.vault).requestWithdrawal(shares);
         pendingRefund[id] = true;
         emit RefundRequested(id, shares, assets);
     }
 
     function claimRefund(bytes32 id, address beneficiary) external lock returns (uint256 assets) {
-        if (msg.sender != mandate.approver || beneficiary != mandate.refundBeneficiary) revert Unauthorized();
+        if (beneficiary != mandate.refundBeneficiary) revert Unauthorized();
+        _requireRole(mandate.custodyAuthority, REFUND_ACTION, 0);
         if (!pendingRefund[id]) revert InvalidFunding();
+        BankrollVault420 vault = BankrollVault420(mandate.vault);
+        _requireRole(mandate.custodyAuthority, REFUND_ACTION, vault.withdrawalQueue().getRequest(id).amount);
         pendingRefund[id] = false;
         uint256 beforeBalance = address(this).balance;
         assets = BankrollVault420(mandate.vault).claimWithdrawal(id);

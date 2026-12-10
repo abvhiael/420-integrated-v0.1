@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16355933074/zip",
+  "created_at": "2026-12-10T01:40:16Z",
+  "digest": "sha256:502775b02395a3e42855501f044519efb1c3fd1efa476dd36bd1aa1ce49af0c2",
+  "expired": false,
+  "expires_at": "2026-12-17T01:39:22Z",
+  "id": 16355933074,
+  "name": "qualification-content-decision-394768134",
+  "node_id": "MDg6QXJ0aWZhY3QxNjM1NTkzMzA3NA==",
+  "size_in_bytes": 254,
+  "updated_at": "2026-12-10T01:40:16Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16355933074",
+  "workflow_run": {
+    "head_branch": "bet/casino-custody-qualification",
+    "head_repository_id": 1345598861,
+    "head_sha": "4104558c5fc6d7ff937f199c2604f5a6a98ad971",
+    "id": 48450172603,
+    "repository_id": 1345598861
+  }
+}

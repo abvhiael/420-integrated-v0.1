@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16357175390/zip",
+  "created_at": "2026-12-10T01:43:03Z",
+  "digest": "sha256:8ba4501b8260823bc512a2cf7b4df72aade459a89c5bac8367f12cf7056f2724",
+  "expired": false,
+  "expires_at": "2026-12-17T01:39:23Z",
+  "id": 16357175390,
+  "name": "resource-8a8-contracts-ci",
+  "node_id": "MDg6QXJ0aWZhY3QxNjM1NzE3NTM5MA==",
+  "size_in_bytes": 2758,
+  "updated_at": "2026-12-10T01:43:03Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16357175390",
+  "workflow_run": {
+    "head_branch": "bet/casino-custody-qualification",
+    "head_repository_id": 1345598861,
+    "head_sha": "4104558c5fc6d7ff937f199c2604f5a6a98ad971",
+    "id": 48450172657,
+    "repository_id": 1345598861
+  }
+}

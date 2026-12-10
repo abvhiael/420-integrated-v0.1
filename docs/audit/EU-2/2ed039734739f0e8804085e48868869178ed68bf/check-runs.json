@@ -1,0 +1,607 @@
+{
+  "candidate": "2ed039734739f0e8804085e48868869178ed68bf",
+  "check_count": 75,
+  "checks": [
+    {
+      "id": 149388643930,
+      "name": "qualification-summary",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149388643930"
+    },
+    {
+      "id": 149379797780,
+      "name": "chess-postgresql",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487879/job/149379797780"
+    },
+    {
+      "id": 149379797450,
+      "name": "chess-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487879/job/149379797450"
+    },
+    {
+      "id": 149376519931,
+      "name": "word-salad-postgresql",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487491/job/149376519931"
+    },
+    {
+      "id": 149376424355,
+      "name": "chess-postgresql",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487614/job/149376424355"
+    },
+    {
+      "id": 149376424247,
+      "name": "chess-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487614/job/149376424247"
+    },
+    {
+      "id": 149376222048,
+      "name": "qualify-social",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487865/job/149376222048"
+    },
+    {
+      "id": 149376204883,
+      "name": "chess-postgresql",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487749/job/149376204883"
+    },
+    {
+      "id": 149376201877,
+      "name": "chess-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487749/job/149376201877"
+    },
+    {
+      "id": 149376075213,
+      "name": "chess-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487751/job/149376075213"
+    },
+    {
+      "id": 149376074916,
+      "name": "chess-postgresql",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487751/job/149376074916"
+    },
+    {
+      "id": 149375698503,
+      "name": "ai",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149375698503"
+    },
+    {
+      "id": 149375688489,
+      "name": "rules",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149375688489"
+    },
+    {
+      "id": 149375197607,
+      "name": "frontend",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149375197607"
+    },
+    {
+      "id": 149374645770,
+      "name": "art",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149374645770"
+    },
+    {
+      "id": 149374621342,
+      "name": "integration",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149374621342"
+    },
+    {
+      "id": 149373878077,
+      "name": "backend",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149373878077"
+    },
+    {
+      "id": 149373691017,
+      "name": "players",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487559/job/149373691017"
+    },
+    {
+      "id": 149373396328,
+      "name": "distinct-browser-accounts",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487557/job/149373396328"
+    },
+    {
+      "id": 149373394215,
+      "name": "two-account-postgres",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487557/job/149373394215"
+    },
+    {
+      "id": 149373393835,
+      "name": "frontend-room-and-recovery",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487557/job/149373393835"
+    },
+    {
+      "id": 149373393560,
+      "name": "startup-safety",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487557/job/149373393560"
+    },
+    {
+      "id": 149373054637,
+      "name": "two-identity-postgres-social",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487798/job/149373054637"
+    },
+    {
+      "id": 149373054546,
+      "name": "verified-social-ui",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487798/job/149373054546"
+    },
+    {
+      "id": 149372518498,
+      "name": "frontend-unit-asset",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487691/job/149372518498"
+    },
+    {
+      "id": 149372518044,
+      "name": "chromium-accessibility",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487691/job/149372518044"
+    },
+    {
+      "id": 149372517991,
+      "name": "server-score-events",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487691/job/149372517991"
+    },
+    {
+      "id": 149371977383,
+      "name": "players",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487485/job/149371977383"
+    },
+    {
+      "id": 149371964766,
+      "name": "memory",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487941/job/149371964766"
+    },
+    {
+      "id": 149370798924,
+      "name": "ordered-physical-peg-map",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487501/job/149370798924"
+    },
+    {
+      "id": 149370398302,
+      "name": "complete-325-rule-and-bot-matrix",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487520/job/149370398302"
+    },
+    {
+      "id": 149370397991,
+      "name": "two-isolated-chromium-and-accessibility",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487520/job/149370397991"
+    },
+    {
+      "id": 149370397941,
+      "name": "real-postgres-two-human-325-finish",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487520/job/149370397941"
+    },
+    {
+      "id": 149369388947,
+      "name": "live-authenticated",
+      "conclusion": "skipped",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487524/job/149369388947"
+    },
+    {
+      "id": 149369385433,
+      "name": "responsive-browser",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487524/job/149369385433"
+    },
+    {
+      "id": 149368179717,
+      "name": "board",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487534/job/149368179717"
+    },
+    {
+      "id": 149364340405,
+      "name": "Workers Builds: doobtube",
+      "conclusion": "failure",
+      "status": "completed",
+      "app": "cloudflare-workers-and-pages",
+      "details_url": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/doobtube/production/builds/5b017880-8e37-4bf3-bf66-ab9893264ac9"
+    },
+    {
+      "id": 149364308506,
+      "name": "Workers Builds: reeferreview",
+      "conclusion": "failure",
+      "status": "completed",
+      "app": "cloudflare-workers-and-pages",
+      "details_url": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/reeferreview/production/builds/269b3188-c1f0-4bfa-b1b5-b2ab6cff86db"
+    },
+    {
+      "id": 149364226809,
+      "name": "Workers Builds: 420wallet",
+      "conclusion": "failure",
+      "status": "completed",
+      "app": "cloudflare-workers-and-pages",
+      "details_url": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/420wallet/production/builds/f12a98af-11d2-435c-8f68-909b3b3f48bb"
+    },
+    {
+      "id": 149364188762,
+      "name": "Workers Builds: 420-integrated-status",
+      "conclusion": "failure",
+      "status": "completed",
+      "app": "cloudflare-workers-and-pages",
+      "details_url": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/420-integrated-status/production/builds/09064b3e-8ebb-4c2b-b6ad-4cdc7fe174b3"
+    },
+    {
+      "id": 149364151216,
+      "name": "Workers Builds: 420-integrated-explorer",
+      "conclusion": "failure",
+      "status": "completed",
+      "app": "cloudflare-workers-and-pages",
+      "details_url": "https://dash.cloudflare.com/62684286fa42d945b61754a5a7a8fe93/workers/services/view/420-integrated-explorer/production/builds/9152f114-90c3-404f-baa9-0083ff8a5b48"
+    },
+    {
+      "id": 149363321020,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487491/job/149363321020"
+    },
+    {
+      "id": 149363313223,
+      "name": "qualify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487505/job/149363313223"
+    },
+    {
+      "id": 149363309030,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487879/job/149363309030"
+    },
+    {
+      "id": 149363159116,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487865/job/149363159116"
+    },
+    {
+      "id": 149363129859,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487614/job/149363129859"
+    },
+    {
+      "id": 149363129067,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487749/job/149363129067"
+    },
+    {
+      "id": 149363124851,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487751/job/149363124851"
+    },
+    {
+      "id": 149363114576,
+      "name": "scope-rules / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363114576"
+    },
+    {
+      "id": 149363114447,
+      "name": "scope-frontend / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363114447"
+    },
+    {
+      "id": 149363114362,
+      "name": "scope-art / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363114362"
+    },
+    {
+      "id": 149363114247,
+      "name": "scope-integration / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363114247"
+    },
+    {
+      "id": 149363113984,
+      "name": "scope-backend / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363113984"
+    },
+    {
+      "id": 149363113937,
+      "name": "frontend",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487461/job/149363113937"
+    },
+    {
+      "id": 149363113902,
+      "name": "authoritative",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487461/job/149363113902"
+    },
+    {
+      "id": 149363113470,
+      "name": "scope-ai / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487687/job/149363113470"
+    },
+    {
+      "id": 149363113146,
+      "name": "authenticated-browser",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487461/job/149363113146"
+    },
+    {
+      "id": 149363113126,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487557/job/149363113126"
+    },
+    {
+      "id": 149363112974,
+      "name": "original-art-provenance",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487501/job/149363112974"
+    },
+    {
+      "id": 149363112803,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487559/job/149363112803"
+    },
+    {
+      "id": 149363112752,
+      "name": "browser-board-device-qualification",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487501/job/149363112752"
+    },
+    {
+      "id": 149363112403,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487941/job/149363112403"
+    },
+    {
+      "id": 149363112264,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487798/job/149363112264"
+    },
+    {
+      "id": 149363112212,
+      "name": "verify-bong-goggles-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487497/job/149363112212"
+    },
+    {
+      "id": 149363112140,
+      "name": "scoped-interface-and-rule-replay",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487501/job/149363112140"
+    },
+    {
+      "id": 149363112043,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487691/job/149363112043"
+    },
+    {
+      "id": 149363111780,
+      "name": "artwork",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487498/job/149363111780"
+    },
+    {
+      "id": 149363111455,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487520/job/149363111455"
+    },
+    {
+      "id": 149363111361,
+      "name": "authenticated-browser",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487511/job/149363111361"
+    },
+    {
+      "id": 149363111353,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487485/job/149363111353"
+    },
+    {
+      "id": 149363111300,
+      "name": "authenticated-browser",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487515/job/149363111300"
+    },
+    {
+      "id": 149363111291,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487524/job/149363111291"
+    },
+    {
+      "id": 149363111041,
+      "name": "interface",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487502/job/149363111041"
+    },
+    {
+      "id": 149363111005,
+      "name": "dependency-scope / classify",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605487534/job/149363111005"
+    },
+    {
+      "id": 149363041022,
+      "name": "verify-bong-goggles-web",
+      "conclusion": "success",
+      "status": "completed",
+      "app": "github-actions",
+      "details_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48605467256/job/149363041022"
+    }
+  ],
+  "disposition": "Five Cloudflare Workers build failures concern doobtube, reeferreview, 420wallet, status and explorer; PR changes only five BongGoggles web files. Root cause of external builds not established. All 25 GitHub Actions runs succeeded."
+}

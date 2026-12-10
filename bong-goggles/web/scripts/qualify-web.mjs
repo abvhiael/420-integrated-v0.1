@@ -1,4 +1,4 @@
-import {verifyEuchreArt,euArtPaths} from './euchre-art-publish.mjs';
+import {verifyPublishedEuchreArt,euArtPaths} from './euchre-art-publish.mjs';
 import {verifyCrazyEightsArt,ceArtPaths} from './crazy-eights-art-publish.mjs';
 import {verifyDominoesArt,paths as dominoesPaths,budget as dominoesBudget} from './dominoes-art-publish.mjs';
 import {verifyBackgammonArt,paths as backgammonPaths} from './backgammon-art-publish.mjs';
@@ -305,7 +305,7 @@ console.log('CK-8 scoped history and achievements bytes:',ck8Bytes);
 const {bytes:backgammonFrontendBytes,paths:backgammonFrontendPaths}=measureBackgammonFrontend(files,normalize);
 console.log('BG-5 scoped frontend bytes:',backgammonFrontendBytes,'/',backgammonFrontendLimit);
 const ceArtBytes=await verifyCrazyEightsArt(root);
-const euArtBytes=await verifyEuchreArt(root);
+const euArtBytes=await verifyPublishedEuchreArt(resolve(root,'..'),root);
 const euModule=files.find(f=>normalize(f.path)==='core/euchre-art.js');
 if(!euModule||euModule.size>16*1024)throw Error('EU-2 independent module budget');
 const euModuleBytes=euModule.size;

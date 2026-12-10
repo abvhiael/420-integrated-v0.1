@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "pr": 1642,
+  "candidate": "2ed039734739f0e8804085e48868869178ed68bf",
+  "workflow_count": 25,
+  "success": 25,
+  "frontend_runs": [
+    48605487497,
+    48605467256
+  ],
+  "frontend_job_logs": [
+    {
+      "job_id": 149363112212,
+      "file": "job-149363112212.log",
+      "characters": 327050
+    },
+    {
+      "job_id": 149363041022,
+      "file": "job-149363041022.log",
+      "characters": 326260
+    }
+  ],
+  "qualification": "All automated workflow runs succeeded; source integrity, shared assets, deterministic publication, transparent margin and mockup exclusion tests passed.",
+  "limitations": [
+    "Independent inspection of generated sprites and HTTP asset URL checks not established.",
+    "This archive retains all run metadata and both full frontend logs, not all regression job logs or binary artifacts."
+  ]
+}

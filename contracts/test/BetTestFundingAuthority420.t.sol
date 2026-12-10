@@ -188,9 +188,10 @@ contract BetTestFundingAuthority420Test {
     }
 
     function testRejectWrongApprovalAndRevocation() public {
+        bytes32 digest = adapter.mandateDigest();
         vm.prank(SOURCE);
         vm.expectRevert(BetTestFundingAuthority420.Unauthorized.selector);
-        adapter.approve(adapter.mandateDigest());
+        adapter.approve(digest);
         vm.expectRevert(BetTestFundingAuthority420.InvalidMandate.selector);
         adapter.approve(bytes32(uint256(1)));
         _approve();

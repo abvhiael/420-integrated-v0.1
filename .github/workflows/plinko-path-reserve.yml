@@ -29,5 +29,29 @@ jobs:
           cp test/BetPlinkoVerticalSlice420.t.sol "$scope/"
           export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          set +e
           forge test --match-contract '^BetPlinkoVerticalSlice420Test$' --json > "$RUNNER_TEMP/plinko.json"
+          rc=$?
+          set -e
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"plinko.json"
+          try:
+              d=json.loads(p.read_text())
+              for suite in d.values():
+                  for name,r in suite["test_results"].items():
+                      print(name, r.get("status"), r.get("reason"))
+          except Exception:
+              print(p.read_text())
+              raise
+          PY
+          test "$rc" = 0
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); r={k:v for s in d.values() for k,v in s["test_results"].items()}; print(r.keys()); assert len(r)==5 and all(v["status"]=="Success" for v in r.values())' "$RUNNER_TEMP/plinko.json"
+      - name: Retain raw Foundry diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plinko-foundry-results
+          path: ${{ runner.temp }}/plinko.json
+          if-no-files-found: warn

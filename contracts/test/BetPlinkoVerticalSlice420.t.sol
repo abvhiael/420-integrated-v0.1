@@ -468,14 +468,15 @@ contract BetPlinkoVerticalSlice420Test {
             authority.verify(stake,maximum,hash,p,address(s.plinko));
             --p.grossPayoutByBucket[b];
         }
+        bytes32 validHash=s.plinko.hashParams(p);
         vm.expectRevert(PlinkoPaytableAuthority420.InvalidSchedule.selector);
-        authority.verify(stake,maximum+1,s.plinko.hashParams(p),p,address(s.plinko));
+        authority.verify(stake,maximum+1,validHash,p,address(s.plinko));
         vm.expectRevert(PlinkoPaytableAuthority420.AlreadyActivated.selector);
         vm.prank(ADMIN); authority.activate(bps);
         PlinkoPaytableAuthority420 pending=new PlinkoPaytableAuthority420(address(s.auth),GAME_V1,RULESET,
             keccak256("plinko/test/fractional"),keccak256("plinko/test/fractional/manifest"),keccak256(abi.encode(bps)));
         vm.expectRevert(PlinkoPaytableAuthority420.NotActivated.selector);
-        pending.verify(stake,maximum,s.plinko.hashParams(p),p,address(s.plinko));
+        pending.verify(stake,maximum,validHash,p,address(s.plinko));
         vm.expectRevert(PlinkoPaytableAuthority420.Unauthorized.selector);
         vm.prank(PLAYER); pending.activate(bps);
         vm.prank(ADMIN); pending.activate(bps);

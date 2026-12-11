@@ -365,7 +365,10 @@ contract BetBlackjackVerticalSlice420Test {
             if (hand.phase == BlackjackV1420.Phase.TERMINAL) break;
             require(hand.pendingPurpose != BlackjackV1420.DrawPurpose.NONE, "non-terminal hand stalled");
             vm.prank(RANDOMNESS_PROVIDER);
-            s.blackjack.revealNext(wagerId, secrets[next]);
+            uint16 card = s.blackjack.revealNext(wagerId, secrets[next]);
+            require(card < 312 && !seen[card], "shoe duplicate");
+            seen[card] = true;
+            drawn[next] = card;
             next += 1;
         }
 
@@ -484,19 +487,23 @@ contract BetBlackjackVerticalSlice420Test {
         s.token.mint(PLAYER,600 ether);
         vm.prank(PLAYER); s.token.approve(address(s.vault),600 ether);
         WagerRouter420.AcceptanceRequest memory req=WagerRouter420.AcceptanceRequest(
-            OPERATOR,GAME_V1,200 ether,500 ether,s.blackjack.hashParams(p),keccak256("blackjack/aggregate/1"),uint64(block.timestamp+1 hours));
+            OPERATOR,GAME_V1,100 ether,250 ether,s.blackjack.hashParams(p),keccak256("blackjack/aggregate/1"),uint64(block.timestamp+1 hours));
         vm.prank(PLAYER); (bytes32 id,uint256 liability)=s.wagerRouter.placeBlackjackWager(req,p);
-        require(liability==300 ether,"first reserve");
+        require(liability==150 ether,"first reserve");
         req.correlationKey=keccak256("blackjack/aggregate/2");
         vm.prank(PLAYER); (bytes32 second,uint256 secondReserve)=s.wagerRouter.placeBlackjackWager(req,p);
-        require(second!=id && secondReserve==300 ether,"second reserve");
-        require(s.accounting.getVault(VAULT).activeReservedLiability==600 ether,"aggregate reserve");
+        require(second!=id && secondReserve==150 ether,"second reserve");
+        require(s.accounting.getVault(VAULT).activeReservedLiability==300 ether,"aggregate reserve");
         req.correlationKey=keccak256("blackjack/aggregate/3");
+        vm.prank(PLAYER); (bytes32 third,uint256 thirdReserve)=s.wagerRouter.placeBlackjackWager(req,p);
+        require(third!=id && third!=second && thirdReserve==150 ether,"third reserve");
+        require(s.accounting.getVault(VAULT).activeReservedLiability==450 ether,"aggregate reserve below 500 ceiling");
+        req.correlationKey=keccak256("blackjack/aggregate/4");
         vm.prank(PLAYER); vm.expectRevert(RiskManager420.LimitExceeded.selector);
         s.wagerRouter.placeBlackjackWager(req,p);
-        require(s.accounting.getVault(VAULT).activeReservedLiability==600 ether &&
-            s.vault.activeWagerStakeEscrow()==400 ether && s.token.balanceOf(PLAYER)==200 ether &&
-            s.wagerRouter.nextNonce(PLAYER)==2,"rejected hand changed custody");
+        require(s.accounting.getVault(VAULT).activeReservedLiability==450 ether &&
+            s.vault.activeWagerStakeEscrow()==300 ether && s.token.balanceOf(PLAYER)==300 ether &&
+            s.wagerRouter.nextNonce(PLAYER)==3,"rejected hand changed custody");
         vm.warp(req.deadline+1);
         vm.expectRevert(BlackjackV1420.InvalidWagerStatus.selector);
         s.blackjack.startHand(id,p);

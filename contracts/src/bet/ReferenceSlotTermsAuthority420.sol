@@ -61,7 +61,20 @@ contract ReferenceSlotTermsAuthority420 {
             s.gameVersionId() != gameVersionId || s.rulesetId() != rulesetId ||
             address(s.wagerRegistry()) == address(0) ||
             requestedHash != termsHash || s.hashParams(params) != termsHash ||
+            keccak256(abi.encode(params.baseReels, params.featureReels)) != reelSetHash ||
+            keccak256(abi.encode(params.payoutPerWay, params.scatter3, params.scatter4, params.scatter5, params.maxGrossPayout)) != paytableHash ||
             maxGross != s.requiredMaxGrossPayout(stake, params) ||
-            maxGross > stake * maxMultiplierBps / 10_000) revert InvalidTerms();
+            !_withinMultiplier(stake, maxGross)) revert InvalidTerms();
+    }
+    // Compare floor(stake * multiplier / 10000) without overflowing.
+    function _withinMultiplier(uint256 stake, uint256 gross) private view returns (bool) {
+        uint256 whole = stake / 10_000;
+        if (whole != 0 && maxMultiplierBps > type(uint256).max / whole) return true;
+        uint256 high = whole * maxMultiplierBps;
+        if (gross <= high) return true;
+        uint256 remainder = stake % 10_000;
+        uint256 tail = remainder * (maxMultiplierBps / 10_000)
+            + remainder * (maxMultiplierBps % 10_000) / 10_000;
+        return gross - high <= tail;
     }
 }

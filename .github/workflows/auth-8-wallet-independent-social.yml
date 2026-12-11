@@ -24,7 +24,8 @@ jobs:
     needs: dependency-scope
     if: needs.dependency-scope.outputs.required == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Match the qualified BC-0.5 shared race-suite execution budget.
+    timeout-minutes: 65
     services:
       postgres:
         image: postgres:16
@@ -54,7 +55,19 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Social API PostgreSQL and race qualification
-        run: go test -timeout=24m -race -tags account420_integration -count=1 -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/auth-8
+          go test -timeout=40m -race -tags account420_integration -count=1 -v ./services/bong-goggles-account-social ./cmd/bong-goggles-social | tee qualification/auth-8/race.log
+          git rev-parse HEAD > qualification/auth-8/head.txt
+          sha256sum qualification/auth-8/race.log qualification/auth-8/head.txt > qualification/auth-8/SHA256SUMS
+          sha256sum -c qualification/auth-8/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth-8-race-evidence
+          path: qualification/auth-8/
+          if-no-files-found: warn
       - name: Social API static analysis
         run: go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
       - name: Build restricted social service

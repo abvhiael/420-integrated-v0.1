@@ -1,0 +1,478 @@
+{
+  "pr": 1648,
+  "head": "03cd10cfb0743600d96c468e98f0175d95d15d90",
+  "previous": {
+    "pr": 1648,
+    "head": "1a8b331aac353b68c6665256d1d208bb3e058f5a",
+    "base": "718ae2a688143bdeeb6928a6566a4fab1596cfd3",
+    "scope": "Original successful workflow records; evidence metadata, not binary archive verification",
+    "passed": [
+      {
+        "id": 48863693528,
+        "name": "BC-2.2 Labyrinth Cribbage Authoritative Engine",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693528"
+      },
+      {
+        "id": 48863693624,
+        "name": "BC-3.3 Chess Computer Opponents",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693624"
+      },
+      {
+        "id": 48863693273,
+        "name": "BC-0.12 Classics Test and Release Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693273"
+      },
+      {
+        "id": 48863693290,
+        "name": "BC-1.6 Authenticated Cribbage Challenges and Social",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693290"
+      },
+      {
+        "id": 48863693573,
+        "name": "CE-6 Crazy Eights packaged release qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693573"
+      },
+      {
+        "id": 48863693471,
+        "name": "EU-5 Euchre local gameplay qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693471"
+      },
+      {
+        "id": 48863693510,
+        "name": "Resource 8A8 capacity and manifest qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693510"
+      },
+      {
+        "id": 48863693533,
+        "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693533"
+      },
+      {
+        "id": 48863693500,
+        "name": "Bong Goggles CCC Account Multiplayer",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693500"
+      },
+      {
+        "id": 48863693419,
+        "name": "CK-2.1 Checkers Standard Rules Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693419"
+      },
+      {
+        "id": 48863693376,
+        "name": "CK-4.2 Checkers Authenticated Player Interface",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693376"
+      },
+      {
+        "id": 48863693483,
+        "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693483"
+      },
+      {
+        "id": 48863693395,
+        "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693395"
+      },
+      {
+        "id": 48863693296,
+        "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693296"
+      },
+      {
+        "id": 48863693312,
+        "name": "BC-2.5 Labyrinth Authenticated Human Multiplayer",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693312"
+      },
+      {
+        "id": 48863693357,
+        "name": "DM-6 Dominoes multiplayer qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693357"
+      },
+      {
+        "id": 48863693447,
+        "name": "BC-4.4.2-B Word Salad Browser Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693447"
+      },
+      {
+        "id": 48863693539,
+        "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693539"
+      },
+      {
+        "id": 48863693422,
+        "name": "BC-2.7 Labyrinth Final Repository Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693422"
+      },
+      {
+        "id": 48863693656,
+        "name": "BC-3.6 Chess History and Social Integration",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693656"
+      },
+      {
+        "id": 48863693578,
+        "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693578"
+      },
+      {
+        "id": 48863693597,
+        "name": "BC-3.4 Chess Player Interface",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693597"
+      },
+      {
+        "id": 48863693423,
+        "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693423"
+      },
+      {
+        "id": 48863693648,
+        "name": "BC-4.2 Word Salad Backend Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693648"
+      },
+      {
+        "id": 48863693595,
+        "name": "BC-1.4 Cribbage Player Frontend",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693595"
+      },
+      {
+        "id": 48863693541,
+        "name": "BC-3.5 Chess Player Interface",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693541"
+      },
+      {
+        "id": 48863693584,
+        "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693584"
+      },
+      {
+        "id": 48863693687,
+        "name": "BC-2.6 Labyrinth History and Social Integration",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693687"
+      },
+      {
+        "id": 48863693460,
+        "name": "CK-4.1 Checkers Board Rendering",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693460"
+      },
+      {
+        "id": 48863693277,
+        "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693277"
+      },
+      {
+        "id": 48863693668,
+        "name": "BG Backgammon dependency qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693668"
+      },
+      {
+        "id": 48863693546,
+        "name": "420ResourceProtocol Audit Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693546"
+      },
+      {
+        "id": 48863693302,
+        "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693302"
+      },
+      {
+        "id": 48863693230,
+        "name": "DM-5 Dominoes interface qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693230"
+      },
+      {
+        "id": 48863693199,
+        "name": "DM-2 Dominoes artwork qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693199"
+      },
+      {
+        "id": 48863693254,
+        "name": "Bong Goggles Web Verification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48863693254"
+      }
+    ],
+    "failed": [
+      {
+        "id": 48863693407,
+        "name": "DM-8 Dominoes security and resource qualification"
+      },
+      {
+        "id": 48863693588,
+        "name": "EU-6 Euchre authenticated multiplayer qualification"
+      },
+      {
+        "id": 48863693565,
+        "name": "BongGoggles 512 MiB Memory Qualification"
+      }
+    ]
+  },
+  "passed": [
+    {
+      "id": 48872553398,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553398"
+    },
+    {
+      "id": 48872553436,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553436"
+    },
+    {
+      "id": 48872553522,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553522"
+    },
+    {
+      "id": 48872553043,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553043"
+    },
+    {
+      "id": 48872553080,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553080"
+    },
+    {
+      "id": 48872553226,
+      "name": "EU-5 Euchre local gameplay qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553226"
+    },
+    {
+      "id": 48872553257,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553257"
+    },
+    {
+      "id": 48872552861,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552861"
+    },
+    {
+      "id": 48872552495,
+      "name": "Bong Goggles Web Verification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552495"
+    },
+    {
+      "id": 48872553283,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553283"
+    },
+    {
+      "id": 48872552713,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552713"
+    },
+    {
+      "id": 48872552488,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552488"
+    },
+    {
+      "id": 48872552714,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552714"
+    },
+    {
+      "id": 48872552610,
+      "name": "BC-2.2 Labyrinth Cribbage Authoritative Engine",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552610"
+    },
+    {
+      "id": 48872552498,
+      "name": "DM-8 Dominoes security and resource qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552498"
+    },
+    {
+      "id": 48872552422,
+      "name": "BC-1.6 Authenticated Cribbage Challenges and Social",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552422"
+    },
+    {
+      "id": 48872552607,
+      "name": "BC-2.5 Labyrinth Authenticated Human Multiplayer",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552607"
+    },
+    {
+      "id": 48872553032,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553032"
+    },
+    {
+      "id": 48872552597,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552597"
+    },
+    {
+      "id": 48872552765,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552765"
+    },
+    {
+      "id": 48872552982,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552982"
+    },
+    {
+      "id": 48872552605,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552605"
+    },
+    {
+      "id": 48872552561,
+      "name": "DM-5 Dominoes interface qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552561"
+    },
+    {
+      "id": 48872552433,
+      "name": "DM-2 Dominoes artwork qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552433"
+    },
+    {
+      "id": 48872552538,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552538"
+    },
+    {
+      "id": 48872552739,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552739"
+    },
+    {
+      "id": 48872553082,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553082"
+    },
+    {
+      "id": 48872552754,
+      "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552754"
+    },
+    {
+      "id": 48872552689,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552689"
+    },
+    {
+      "id": 48872553188,
+      "name": "BC-2.6 Labyrinth History and Social Integration",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553188"
+    },
+    {
+      "id": 48872552925,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552925"
+    },
+    {
+      "id": 48872553108,
+      "name": "BC-3.5 Chess Player Interface",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553108"
+    },
+    {
+      "id": 48872553091,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553091"
+    },
+    {
+      "id": 48872553071,
+      "name": "BC-3.4 Chess Player Interface",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553071"
+    },
+    {
+      "id": 48872553106,
+      "name": "BG Backgammon dependency qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872553106"
+    },
+    {
+      "id": 48872552527,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552527"
+    },
+    {
+      "id": 48872552646,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552646"
+    },
+    {
+      "id": 48872552903,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48872552903"
+    }
+  ],
+  "failed": [
+    {
+      "id": 48872552577,
+      "name": "EU-6 Euchre authenticated multiplayer qualification"
+    }
+  ]
+}

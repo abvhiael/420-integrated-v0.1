@@ -1,0 +1,32 @@
+name: Dice funded outcome and fee reconciliation
+on:
+  push:
+    branches: [bet/dice-funded-outcome-replay]
+    paths:
+      - 'contracts/test/BetDiceVerticalSlice420.t.sol'
+      - '.github/workflows/dice-funded-outcome-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Execute only new funded outcome cases
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          scope="$(mktemp -d "$PWD/.dice-replay.XXXXXX")"
+          trap 'rm -rf "$scope"' EXIT
+          cp test/BetDiceVerticalSlice420.t.sol "$scope/"
+          export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
+          mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          forge test --match-contract '^BetDiceVerticalSlice420Test$' --match-test '^testFundedDiceOutcomeReplay(Native|Wrapped420)\(\)$' --json > "$RUNNER_TEMP/dice-replay.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); r={k:v for s in d.values() for k,v in s["test_results"].items()}; print(r.keys()); assert len(r)==2 and all(v["status"]=="Success" for v in r.values())' "$RUNNER_TEMP/dice-replay.json"

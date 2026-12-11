@@ -16,6 +16,8 @@ import "../src/bet/BetProfileRegistry420.sol";
 import "../src/bet/BetRegistry420.sol";
 import "../src/bet/BetTypes420.sol";
 import "../src/bet/DiceV1420.sol";
+import {IRandomnessRouter420} from "../src/interfaces/IRandomnessRouter420.sol";
+import {RandomnessIds420} from "../src/randomness/RandomnessIds420.sol";
 import "../src/bet/RandomnessRouter420.sol";
 import {CanonicalBetFixture} from "../test/helpers/CanonicalBetFixture.sol";
 import "../src/bet/RiskManager420.sol";
@@ -607,5 +609,111 @@ contract BetDiceVerticalSlice420Test {
             require(refund.outcome == BetTypes420.TerminalOutcome.VOID && refund.grossPayout == stake, "wrong expiry refund");
             require(s.token.balanceOf(PLAYER) == balanceBefore, "stake not refunded");
         }
+    }
+
+    // Deterministic test-only entropy selection. No production provider, retry or reroll path.
+    function _replayEntropy(Suite memory s, bytes32 id, bytes32 context, DiceV1420.Params memory p, bool win)
+        private view returns (bytes32 raw, uint16 roll)
+    {
+        bytes32 requestId = s.randomness.canonicalRequest(id);
+        IRandomnessRouter420 canonical = s.randomness.canonicalRouter();
+        IRandomnessRouter420.Request memory r = canonical.request(requestId);
+        for (uint256 i; i < 256; ++i) {
+            raw = bytes32(i + 1);
+            bytes32 entropy = keccak256(abi.encode(
+                RandomnessIds420.ROOT_TYPEHASH, block.chainid, address(canonical), requestId,
+                r.profileId, r.profileRevision, r.primaryRoute, r.primaryRouteRevision, r.primaryMethod, raw
+            ));
+            bytes32 root = keccak256(abi.encode(
+                keccak256("420.BET.RANDOMNESS.ROOT.V2"), block.chainid, address(s.randomness), id,
+                s.version, s.dice.hashParams(p), context, RANDOMNESS, uint8(1),
+                keccak256("security"), keccak256("dice-randomness-domain"), RANDOMNESS_PROVIDER,
+                address(0), uint64(100), uint8(1), entropy
+            ));
+            roll = uint16(uint256(keccak256(abi.encode(
+                keccak256("420.BET.DICE.V1.ROLL"), id, s.version, RULESET, root
+            ))) % 10000 + 1);
+            if ((p.rollUnder ? roll <= p.threshold : roll > p.threshold) == win) return (raw, roll);
+        }
+        revert("fixture entropy search exhausted");
+    }
+
+    function testFundedDiceOutcomeReplayNative() public {
+        _replayFundedDice(address(0));
+    }
+    function testFundedDiceOutcomeReplayWrapped420() public {
+        Wrapped420 wrapped = new Wrapped420();
+        _replayFundedDice(address(wrapped));
+        require(address(wrapped).balance == wrapped.totalSupply(), "wrapped backing");
+    }
+
+    function _replayFundedDice(address asset) private {
+        Suite memory s = _deploy(true, true, asset);
+        _allow(s, ADMIN, BetIds420.ACTION_ECONOMICS_FUND, s.auth.scopeForAsset(asset));
+        _fundAndApprove(s, ADMIN, address(s.economics), 5 ether);
+        vm.prank(ADMIN);
+        s.economics.fundFees{value: asset == address(0) ? 5 ether : 0}(5 ether);
+        _allow(s, PLAYER, BetIds420.ACTION_PLACE, s.auth.scopeForGame(GAME, s.version));
+        _fundAndApprove(s, PLAYER, address(s.vault), 500 ether);
+        uint256 assets = 1000 ether;
+        uint256 player = 500 ether;
+        uint256 charged;
+        for (uint256 i; i < 5; ++i) {
+            bool under = i < 2 || i == 4;
+            bool win = i == 0 || i == 2;
+            uint16 threshold = under ? 6000 : 4000;
+            uint256 gross = uint256(100 ether) * 9500 / 6000;
+            DiceV1420.Params memory p = DiceV1420.Params(under, threshold, gross);
+            WagerRouter420.AcceptanceRequest memory request = WagerRouter420.AcceptanceRequest({
+                operatorId: OPERATOR, gameVersionId: s.version, stake: 100 ether,
+                maxGrossPayout: gross, paramsHash: s.dice.hashParams(p), correlationKey: bytes32(0),
+                deadline: uint64(block.timestamp + 1 hours)
+            });
+            require(DiceV2420(address(s.dice)).quoteGross(100 ether, under, threshold) == gross, "independent gross");
+            bytes32 id = _placeReleaseWager(s, request, p);
+            player -= 100 ether;
+            _assertVault(s, assets, 100 ether, gross - 100 ether, 0);
+            require(s.economics.feeReserved() == 1 ether && s.economics.feeAvailable() == 4 ether - charged, "fee reservation");
+            require(_balance(s, PLAYER) == player, "funded stake");
+            BetTypes420.Settlement memory terminal;
+            if (i == 4) {
+                vm.warp(request.deadline);
+                terminal = s.settlement.voidExpired(id);
+                require(terminal.outcome == BetTypes420.TerminalOutcome.VOID && terminal.grossPayout == 100 ether, "void refund");
+                require(keccak256(abi.encode(s.settlement.voidExpired(id))) == keccak256(abi.encode(terminal)), "void replay");
+            } else {
+                bytes32 context = keccak256(abi.encode("funded-replay", i));
+                _allow(s, REQUESTER, BetIds420.ACTION_RANDOMNESS_REQUEST, s.auth.scopeForWager(id));
+                vm.prank(REQUESTER);
+                s.randomness.requestRandomness(id, context);
+                (bytes32 raw, uint16 roll) = _replayEntropy(s, id, context, p, win);
+                _allow(s, RANDOMNESS_PROVIDER, BetIds420.ACTION_RANDOMNESS_FULFILL, s.auth.scopeForWager(id));
+                CanonicalBetFixture.resolve(s.randomness, RANDOMNESS_PROVIDER, id, raw);
+                DiceV1420.Result memory result = s.dice.resolve(id, p);
+                require(result.roll == roll && result.grossPayout == (win ? gross : 0), "independent roll and payout");
+                _allow(s, SETTLER, BetIds420.ACTION_SETTLE, s.auth.scopeForWager(id));
+                vm.prank(SETTLER);
+                terminal = s.settlement.settleDice(id, p);
+                require(terminal.outcome == (win ? BetTypes420.TerminalOutcome.WIN : BetTypes420.TerminalOutcome.LOSS), "expected outcome");
+                require(terminal.grossPayout == (win ? gross : 0), "expected gross");
+                vm.prank(SETTLER);
+                require(keccak256(abi.encode(s.settlement.settleDice(id, p))) == keccak256(abi.encode(terminal)), "terminal replay");
+                charged += 1 ether;
+            }
+            assets = assets + 100 ether - terminal.grossPayout;
+            player += terminal.grossPayout;
+            _assertVault(s, assets, 0, 0, 0);
+            require(_balance(s, PLAYER) == player && s.vault.wagerStakeEscrow(id) == 0, "terminal custody");
+            require(s.accounting.getVault(VAULT).realizedPnl == int256(assets) - int256(1000 ether), "independent pnl");
+            BetEconomics420.WagerFeeBinding memory fee = s.economics.getWagerFee(id);
+            require(fee.finalized && fee.charged == (i != 4) && fee.protocolFee == 1 ether && fee.operatorFee == 0, "terminal fee binding");
+            require(s.economics.feeReserved() == 0 && s.economics.feeAvailable() == 5 ether - charged && s.economics.feeClaimable(ADMIN) == charged, "terminal fee reconciliation");
+            require(s.economics.accountedBalance() == 5 ether && _balance(s, address(s.economics)) == 5 ether, "fee custody");
+        }
+        _allow(s, ADMIN, BetIds420.ACTION_CLAIM_FEE, s.auth.scopeForPlayer(ADMIN));
+        vm.prank(ADMIN);
+        s.economics.claimFees(charged);
+        require(_balance(s, ADMIN) == charged && s.economics.feeClaimableTotal() == 0 && s.economics.feesPaid() == charged, "fee payment");
+        require(_balance(s, address(s.economics)) == 1 ether && s.economics.accountedBalance() == 1 ether, "remaining fee custody");
     }
 }

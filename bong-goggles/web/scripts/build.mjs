@@ -92,6 +92,12 @@ const ceOn=ceMode==='restricted-acceptance';
 if(ceOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(ceOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Crazy Eights restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.crazyEightsRestricted=ceOn;
+const euMode=process.env.BG_EUCHRE_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance'].includes(euMode))throw Error('Invalid Euchre activation');
+const euOn=euMode==='restricted-acceptance';
+if(euOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+if(euOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Euchre restricted acceptance requires non-production authenticated dependencies');
+runtimeConfig.features.euchreRestricted=euOn;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

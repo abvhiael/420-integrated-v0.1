@@ -95,13 +95,13 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // EU-5: charge only enumerated gameplay modules and exact integration growth.
-const eu5Caps={'core/euchre-local.js':8192,'core/euchre-ui.js':12288,'core/euchre-runtime.js':4096,'core/euchre.css':8192};
+const eu5Caps={'core/euchre-local.js':8192,'core/euchre-ui.js':12288,'core/euchre-runtime.js':8192,'core/euchre-network.js':16384,'core/euchre-history.js':4096,'core/euchre.css':8192};
 let eu5Bytes=0;
 for(const [name,cap] of Object.entries(eu5Caps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('EU-5 module budget '+name);eu5Bytes+=f.size;}
-const eu5Integration={"app.js":143,"core/app-shell.js":383,"core/games-ui.js":233,"index.html":50};
+const eu5Integration={"app.js":268,"core/app-shell.js":518,"core/games-ui.js":512,"index.html":50,"core/classic-rooms.js":772,"core/runtime-config.js":171};
 for(const [name,growth] of Object.entries(eu5Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('EU-5 integration budget '+name);eu5Bytes+=growth;f.size-=growth;}
-if(eu5Bytes>32*1024)throw Error('EU-5 aggregate frontend budget');
-console.log('EU-5 bounded frontend bytes:',eu5Bytes,'/',32*1024);
+if(eu5Bytes>56*1024)throw Error('EU-5/EU-6 aggregate frontend budget');
+console.log('EU-5 bounded frontend bytes:',eu5Bytes,'/',56*1024);
 
 // CE-4: charge only named local-play modules and growth over qualified CE-3.
 const ce5Caps={'core/crazy-eights-network.js':12288,'core/crazy-eights-history.js':4096};

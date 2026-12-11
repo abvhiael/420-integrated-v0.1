@@ -1,0 +1,73 @@
+name: EU-6 Euchre authenticated multiplayer qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/euchre*'
+      - 'bong-goggles/web/test/euchre-live-browser.mjs'
+      - 'bong-goggles/web/core/classic-rooms.js'
+      - 'bong-goggles/web/core/app-shell.js'
+      - 'bong-goggles/web/app.js'
+      - 'services/bong-goggles-account-social/classic_euchre*'
+      - 'services/bong-goggles-account-social/eu6*'
+      - 'services/bong-goggles-account-social/classic_sessions*'
+      - 'services/bong-goggles-account-social/classic_bots.go'
+      - 'cmd/bong-goggles-social/**'
+      - '.github/workflows/eu6-euchre-multiplayer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticated-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm62
+          POSTGRES_PASSWORD: dm62_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm62 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Selected-room isolation regression
+        working-directory: bong-goggles/web
+        run: node --test test/classic-rooms.test.js
+      - name: Authenticated browser matrix
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/eu-6
+          go test -tags 'account420_integration eu6_browser' -count=1 -timeout=50m -v ./services/bong-goggles-account-social -run '^TestEU6AuthenticatedBrowser$' | tee qualification/eu-6/browser.log
+          grep -F -- '--- PASS: TestEU6AuthenticatedBrowser' qualification/eu-6/browser.log
+          test "$(grep -c 'EU6 PASS seats=' qualification/eu-6/browser.log)" = 4
+          test "$(grep -c 'EU6 JOIN seats=' qualification/eu-6/browser.log)" = 6
+          test "$(find qualification/eu-6 -name '*.png' | wc -l)" = 10
+          git rev-parse HEAD > qualification/eu-6/head.txt
+          sha256sum qualification/eu-6/*.png qualification/eu-6/browser.log qualification/eu-6/head.txt > qualification/eu-6/SHA256SUMS
+          sha256sum -c qualification/eu-6/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eu6-authenticated-browser
+          path: qualification/eu-6/
+          if-no-files-found: error

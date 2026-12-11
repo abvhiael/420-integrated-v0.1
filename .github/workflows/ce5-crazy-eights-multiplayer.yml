@@ -42,6 +42,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Selected-room isolation regression
+        working-directory: bong-goggles/web
+        run: node --test test/classic-rooms.test.js
       - name: Authenticated browser matrix
         run: |
           set -euo pipefail
@@ -50,6 +53,7 @@ jobs:
           go test -tags 'account420_integration ce5_browser' -count=1 -timeout=20m -v ./services/bong-goggles-account-social -run '^TestCE5AuthenticatedBrowser$' | tee qualification/ce-5/browser.log
           grep -F -- '--- PASS: TestCE5AuthenticatedBrowser' qualification/ce-5/browser.log
           test "$(grep -c 'CE5 PASS seats=' qualification/ce-5/browser.log)" = 3
+          test "$(grep -c 'CE5 JOIN seats=' qualification/ce-5/browser.log)" = 6
           test "$(find qualification/ce-5 -name '*.png' | wc -l)" = 9
           git rev-parse HEAD > qualification/ce-5/head.txt
           sha256sum qualification/ce-5/*.png qualification/ce-5/browser.log qualification/ce-5/head.txt > qualification/ce-5/SHA256SUMS

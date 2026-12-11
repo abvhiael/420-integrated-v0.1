@@ -102,33 +102,39 @@ if(gen!==this.generation)return this.state;
 if(me.status===401)return this.emit({status:'guest'});
 if(me.status!==200||me.data?.walletRequired!==false||!isSubjectID(me.data.profile?.subject))
 throw Error('Unverified 420ID identity');
-const list=await this.client.request('/v1/classic-rooms');
-if(gen!==this.generation)return this.state;
-if(list.status===401)return this.emit({status:'guest'});
-const rooms=verifiedEnvelope(list,'rooms');
-if(!Array.isArray(rooms)||rooms.length>50)throw Error('Unverified rooms');
-const safeRooms=rooms.map(r=>normalizedRoom(r));
-if(safeRooms.some(r=>!r))throw Error('Invalid room list');
-const friendsPage=await this.client.request('/v1/classic-rooms/friends');
-if(gen!==this.generation)return this.state;
-if(friendsPage.status===401)return this.emit({status:'guest'});
-if(friendsPage.status!==200||friendsPage.data?.onChain!==false||
-!Array.isArray(friendsPage.data.friends)||friendsPage.data.friends.length>100)
-throw Error('Friend list unavailable');
-const friends=friendsPage.data.friends.map(f=>f&&id(f.subject)&&limited(f.displayName)&&
-f.displayName.length>0?Object.freeze({subject:f.subject,displayName:f.displayName}):null);
-if(friends.some(f=>!f))throw Error('Unverified friend');
-let selected=null,notFound=false;
+let selected=null,notFound=false,safeRooms=[],friends=[];
 if(roomId!=null){
-if(!id(roomId))throw Error('Invalid room ID');
-const detail=await this.client.request('/v1/classic-rooms/'+roomId);
-if(gen!==this.generation)return this.state;
-if(detail.status===401)return this.emit({status:'guest'});
-if(detail.status===404)notFound=true;
-else {
-selected=normalizedRoom(verifiedEnvelope(detail,'room'),true);
-if(!selected||selected.id!==roomId)throw Error('Unverified room detail');
+ if(!id(roomId))throw Error('Invalid room ID');
+ const detail=await this.client.request('/v1/classic-rooms/'+roomId);
+ if(gen!==this.generation)return this.state;
+ if(detail.status===401)return this.emit({status:'guest'});
+ if(detail.status===404)notFound=true;
+ else {
+  selected=normalizedRoom(verifiedEnvelope(detail,'room'),true);
+  if(!selected||selected.id!==roomId)throw Error('Unverified room detail');
+ }
+}else{
+ const list=await this.client.request('/v1/classic-rooms');
+ if(gen!==this.generation)return this.state;
+ if(list.status===401)return this.emit({status:'guest'});
+ const rooms=verifiedEnvelope(list,'rooms');
+ if(!Array.isArray(rooms)||rooms.length>50)throw Error('Unverified rooms');
+ safeRooms=rooms.map(r=>normalizedRoom(r));
+ if(safeRooms.some(r=>!r))throw Error('Invalid room list');
 }
+// A non-host does not need a friend directory to join a verified room.
+// Hosts need it only for invitations; ancillary failure cannot erase a
+// verified detail. Authentication loss always remains fail-closed.
+if(roomId==null||selected?.host===me.data.profile.subject){
+ const friendsPage=await this.client.request('/v1/classic-rooms/friends');
+ if(gen!==this.generation)return this.state;
+ if(friendsPage.status===401)return this.emit({status:'guest'});
+ if(friendsPage.status===200&&friendsPage.data?.onChain===false&&
+ Array.isArray(friendsPage.data.friends)&&friendsPage.data.friends.length<=100){
+  const valid=friendsPage.data.friends.map(f=>f&&id(f.subject)&&limited(f.displayName)&&
+  f.displayName.length>0?Object.freeze({subject:f.subject,displayName:f.displayName}):null);
+  if(valid.every(Boolean))friends=valid;
+ }
 }
 const found=selected?.gameId==='labyrinth-cribbage'?await findLabyrinthRoomMatch(this.client,selected,me.data.profile.subject):await findCribbageRoomMatch(this.client,selected);
 if(gen!==this.generation)return this.state;
@@ -296,7 +302,8 @@ const heading=start+(state.notice?note(state.notice):'');
 if(roomId!=null){
 if(!state.selected)return heading+note(state.notFound?'Room not found or access denied.':'Room details are not available.')+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section>';
-if(live&&['reconnecting','guest','revoked'].includes(live.status))
+const publicVisitor=state.selected.visibility==='public'&&['open','ready'].includes(state.selected.status)&&!state.selected.seats.some(s=>s.controller==='human'&&s.subject===state.viewer);
+if(live&&['reconnecting','guest','revoked'].includes(live.status)&&!(publicVisitor&&live.status==='reconnecting'))
 return heading+note('Connection lost or room access changed. Checking 420ID and the latest authoritative state; cached private room data is hidden.')+
 '<button type="button" data-classic-room-refresh>Reconnect to room</button></section>';
 return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled,dominoesEnabled,crazyEightsEnabled)+'</section>';

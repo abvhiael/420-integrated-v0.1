@@ -1,0 +1,36 @@
+name: EU-4 Euchre computer opponents
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/classic_euchre*.go'
+      - 'services/bong-goggles-account-social/classic_bots.go'
+      - '.github/workflows/eu4-euchre-bots.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Qualify computer opponents and nonblocking pacing
+        run: |
+          set -euo pipefail
+          mkdir -p qualification
+          go test -count=1 -v ./services/bong-goggles-account-social -run '^TestEuchreBot' -timeout 15m | tee qualification/euchre-bots.log
+          for test in Pacing Differentiation SeatPrivacy; do
+            grep -F -- "--- PASS: TestEuchreBot$test (" qualification/euchre-bots.log
+          done
+          git rev-parse HEAD > qualification/head.txt
+          sha256sum services/bong-goggles-account-social/classic_euchre*.go services/bong-goggles-account-social/classic_bots.go > qualification/source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euchre-eu4-bots
+          path: qualification/
+          if-no-files-found: error

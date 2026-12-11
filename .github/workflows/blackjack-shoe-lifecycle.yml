@@ -29,7 +29,7 @@ jobs:
           export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
           set +e
-          forge test --match-contract '^BetBlackjackVerticalSlice420Test > "$RUNNER_TEMP/blackjack.json"
+          forge test --match-contract '^BetBlackjackVerticalSlice420Test$' --match-test '^(testBlackjackAggregateExposureAndExpiredStart|testBlackjackEndToEndVerticalSlice)$' --json > "$RUNNER_TEMP/blackjack.json"
           rc=$?
           set -e
           python3 - <<'PY'
@@ -41,52 +41,6 @@ jobs:
               r={k:v for s in d.values() for k,v in s["test_results"].items()}
               for k,v in r.items(): print(k,v.get("status"),v.get("reason"))
               assert len(r)==2 and all(v["status"]=="Success" for v in r.values())
-          except Exception:
-              print(p.read_text())
-              raise
-          PY
-          test "$rc" = 0
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: blackjack-foundry-results
-          path: ${{ runner.temp }}/blackjack.json
-          if-no-files-found: warn
- --match-test '^(testBlackjackAggregateExposureAndExpiredStart|testBlackjackEndToEndVerticalSlice) > "$RUNNER_TEMP/blackjack.json"
-          rc=$?
-          set -e
-          python3 - <<'PY'
-          import json,os
-          from pathlib import Path
-          p=Path(os.environ["RUNNER_TEMP"])/"blackjack.json"
-          try:
-              d=json.loads(p.read_text())
-              r={k:v for s in d.values() for k,v in s["test_results"].items()}
-              for k,v in r.items(): print(k,v.get("status"),v.get("reason"))
-              assert len(r)>=20 and all(v["status"]=="Success" for v in r.values())
-          except Exception:
-              print(p.read_text())
-              raise
-          PY
-          test "$rc" = 0
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: blackjack-foundry-results
-          path: ${{ runner.temp }}/blackjack.json
-          if-no-files-found: warn
- --json > "$RUNNER_TEMP/blackjack.json"
-          rc=$?
-          set -e
-          python3 - <<'PY'
-          import json,os
-          from pathlib import Path
-          p=Path(os.environ["RUNNER_TEMP"])/"blackjack.json"
-          try:
-              d=json.loads(p.read_text())
-              r={k:v for s in d.values() for k,v in s["test_results"].items()}
-              for k,v in r.items(): print(k,v.get("status"),v.get("reason"))
-              assert len(r)>=20 and all(v["status"]=="Success" for v in r.values())
           except Exception:
               print(p.read_text())
               raise

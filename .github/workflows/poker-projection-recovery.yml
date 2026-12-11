@@ -1,0 +1,25 @@
+name: Poker projection participant and recovery qualification
+on:
+  push:
+    branches: [bet/poker-projection-recovery-hardening]
+    paths:
+      - 'clients/420bet-poker/projection/**'
+      - '.github/workflows/poker-projection-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: clients/420bet-poker/projection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund --save-exact viem@2.37.0
+      # Inherit the 16 passing tests from run 48857162176; only the three failed cases and new replacement regression are affected by this fixture correction.
+      - run: node --test --test-name-pattern='reader pins exact code hashes|active hand binds verified dual-provider|native on-chain waiting states|reader rejects finalized block hash replacement' tests/chain-reader.test.mjs

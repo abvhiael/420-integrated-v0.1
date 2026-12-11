@@ -10,11 +10,16 @@ const contractNames=['registry','ledger','engine','deals','shuffle','reveals'];
 const contracts={...Object.fromEntries(contractNames.map((k,i)=>[k,'0x'+(i+4).toString(16).repeat(40)])),
  codeHashes:Object.fromEntries(contractNames.map(k=>[k,runtimeHash]))};
 const binding={tableId:id,configHash,name:'Garden',smallBlind:5,bigBlind:10,tableVersion:1};
-function mock({active=false,phase=3,badCode=false,badSlot=false,wrongPot=false}={}){
- const calls=[];
+function mock({active=false,phase=3,badCode=false,badSlot=false,wrongPot=false,replacedBlock=false}={}){
+ const calls=[],blockCalls=[];
  const rpc={
   async getChainId(){return chainId;},
-  async getBlock({blockTag}){assert.equal(blockTag,'finalized');return {number:120n,hash:'0x'+'f'.repeat(64),timestamp:1800000000n};},
+  async getBlock(query){
+   blockCalls.push(query);
+   if(blockCalls.length===1)assert.deepEqual(query,{blockTag:'finalized'});
+   else assert.deepEqual(query,{blockNumber:120n});
+   return {number:120n,hash:'0x'+(replacedBlock&&blockCalls.length>1?'9':'f').repeat(64),timestamp:1800000000n};
+  },
   async getBytecode({address,blockNumber}){assert.equal(blockNumber,120n);return badCode&&address===contracts.reveals?'0x6000':bytecode;},
   async readContract(args){
    calls.push(args);
@@ -45,10 +50,10 @@ function mock({active=false,phase=3,badCode=false,badSlot=false,wrongPot=false}=
    }
   }
  };
- return {rpc,calls};
+ return {rpc,calls,blockCalls};
 }
 test('reader pins exact code hashes, finalized block, config, seat ledger and rejects wrong network',async()=>{
- const {rpc,calls}=mock();
+ const {rpc,calls,blockCalls}=mock();
  const reader=createCanonicalPokerReader({chainId,contracts,clientOverride:rpc});
  const v=await reader.readTable(binding,{subject:wallet,chainId});
  assert.equal(v.blockNumber,120);assert.equal(v.finalized,true);
@@ -56,6 +61,8 @@ test('reader pins exact code hashes, finalized block, config, seat ledger and re
  assert.equal(v.seats[1].owner,other);assert.equal(v.hand.phase,'TABLE_OPEN');
  assert.deepEqual(v.hand.community,[]);
  assert(calls.length>=6);
+ assert.deepEqual(blockCalls,[{blockTag:'finalized'},{blockNumber:120n}]);
+ assert.equal(v.blockHash,'0x'+'f'.repeat(64));
  await assert.rejects(()=>reader.readTable(binding,{subject:wallet,chainId:1}),/scope/i);
 });
 test('reader refuses a deployment with unexpected on-chain runtime bytecode',async()=>{
@@ -92,5 +99,14 @@ test('reader rejects any missing proof-verified public reveal or invalid native 
   const {rpc}=mock({active:true,phase:3,...variant});
   await assert.rejects(()=>createCanonicalPokerReader({chainId,contracts,clientOverride:rpc})
    .readTable(binding,{subject:wallet,chainId}));
+ }
+});
+
+test('reader rejects finalized block hash replacement during pinned reads',async()=>{
+ for(const active of [false,true]){
+  const {rpc,blockCalls}=mock({active,replacedBlock:true});
+  await assert.rejects(()=>createCanonicalPokerReader({chainId,contracts,clientOverride:rpc})
+   .readTable(binding,{subject:wallet,chainId}),/finalized block changed during read/);
+  assert.deepEqual(blockCalls,[{blockTag:'finalized'},{blockNumber:120n}]);
  }
 });

@@ -172,7 +172,9 @@ export function createCanonicalPokerReader({rpcUrl,chainId,contracts,clientOverr
    dealProofVerified=seatEpochVerified=revealsVerified=engineVerified=tableVersionVerified=true;
    deckRoot=s.finalDeckRoot;
   }
-  return {verified:true,finalized:true,finalityBlock:safe(at),
+  const confirmed=await rpc.getBlock({blockNumber:at});
+  if(!confirmed||!confirmed.hash||confirmed.hash.toLowerCase()!==block.hash.toLowerCase())throw Error('finalized block changed during read');
+  return {verified:true,finalized:true,finalityBlock:safe(at),blockHash:block.hash,handId:active,
    blockNumber:safe(at),sequence:safe(at),chainId,tableId:binding.tableId,
    tableVersion:binding.tableVersion??1,ledgerVersion:safe(epoch),stateHash,
    config:{hash:r.configHash,seatCount:safe(r.config.seats),

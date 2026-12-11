@@ -8,7 +8,7 @@ const address='0x'+'1'.repeat(40),other='0x'+'2'.repeat(40),zero='0x'+'0'.repeat
 const now=Date.now(),chainId=1337;
 const manifest={chainId,tables:[{tableId:id,configHash:hash,name:'Green Room',smallBlind:5,bigBlind:10,tableVersion:1}]};
 const session={viewerId:'alice',subject:address,chainId,expiresAt:now+100000};
-const raw=()=>({verified:true,finalized:true,finalityBlock:100,blockNumber:100,sequence:100,
+const raw=()=>({verified:true,finalized:true,finalityBlock:100,blockNumber:100,blockHash:hash,sequence:100,
  chainId,tableId:id,stateHash:'0x'+'c'.repeat(64),tableVersion:1,ledgerVersion:3,
  config:{hash,seatCount:2,smallBlind:5,bigBlind:10},
  seats:[{index:0,status:'active',owner:address,stack:500,committed:0},
@@ -109,4 +109,36 @@ test('native hand phases preserve waiting-for-proof vs completed meaning',async(
  assert.notEqual(NATIVE_PHASES[9],'SETTLED','uncontested is not necessarily settled');
  const r=raw();r.hand={...r.hand,phase:'AWAIT_FLOP'};
  assert.equal(projectCanonicalTable(r,session,{...manifest.tables[0],chainId},now).table.phase,'AWAIT_FLOP');
+});
+
+function privateHand(){
+ const r=raw();r.hand={...r.hand,nonce:9,phase:'PREFLOP'};
+ Object.assign(r,{dealProofVerified:true,seatEpochVerified:true,revealsVerified:true,engineVerified:true,tableVersionVerified:true,deckRoot:hash,
+ participantMask:3,handId:id,privateHandId:id,privateSeatEpoch:r.ledgerVersion,privateHandNonce:9,privateRecipient:address,privateDeliveryVerified:true,
+ privateCards:[{rank:'A',suit:'♥'},{rank:'K',suit:'♥'}]});
+ return r;
+}
+test('private delivery requires current participating seat, hand identity and epoch',()=>{
+ const m={...manifest.tables[0],chainId};
+ assert.equal(projectCanonicalTable(privateHand(),session,m,now).table.viewer.holeCards.length,2);
+ for(const patch of [{participantMask:2},{privateHandId:hash},{privateSeatEpoch:2},{privateHandNonce:8},{privateRecipient:other}]){
+  assert.throws(()=>projectCanonicalTable({...privateHand(),...patch},session,m,now),/private-card/i);
+ }
+ for(const phase of ['SETTLED','ABORTED','REFUNDED','DISPUTED','TABLE_OPEN']){
+  const r=privateHand();r.hand.phase=phase;
+  assert.throws(()=>projectCanonicalTable(r,session,m,now),/private-card/i);
+ }
+ const r=privateHand();r.seats[0].status='sitting-out';
+ assert.throws(()=>projectCanonicalTable(r,session,m,now),/private-card/i);
+ const duplicate=privateHand();duplicate.seats[1].owner=address;
+ assert.throws(()=>projectCanonicalTable(duplicate,session,m,now),/duplicate seat/i);
+});
+test('session expires during canonical read and cannot deliver cards',async()=>{
+ let clock=now;const service=createPokerProjection({manifest,secret,clock:()=>clock,reader:{readTable:async()=>{clock=session.expiresAt;return privateHand();}}});
+ await assert.rejects(()=>service.snapshot(id,session),/expired/i);
+});
+test('discovery rejects different finalized hashes at same height',async()=>{
+ const second='0x'+'e'.repeat(64);
+ const service=createPokerProjection({manifest:{chainId,tables:[manifest.tables[0],{...manifest.tables[0],tableId:second}]},secret,clock:()=>now,reader:{readTable:async binding=>({...raw(),tableId:binding.tableId,blockHash:binding.tableId===id?hash:second})}});
+ await assert.rejects(()=>service.tables(session),/inconsistent finalized/i);
 });

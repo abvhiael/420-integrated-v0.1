@@ -1,0 +1,260 @@
+{
+  "pr": 1645,
+  "qualified_head": "bba9fd177e1152341127ea9cd4306dccaf64b37e",
+  "successful_workflows": [
+    {
+      "id": 48669163551,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163551"
+    },
+    {
+      "id": 48669163818,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163818"
+    },
+    {
+      "id": 48669163562,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163562"
+    },
+    {
+      "id": 48669163897,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163897"
+    },
+    {
+      "id": 48669164052,
+      "name": "BC-2.2 Labyrinth Cribbage Authoritative Engine",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669164052"
+    },
+    {
+      "id": 48669164378,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669164378"
+    },
+    {
+      "id": 48669163861,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163861"
+    },
+    {
+      "id": 48669163964,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163964"
+    },
+    {
+      "id": 48669163792,
+      "name": "EU-4 Euchre computer opponents",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163792"
+    },
+    {
+      "id": 48669163568,
+      "name": "DM-5 Dominoes interface qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163568"
+    },
+    {
+      "id": 48669163797,
+      "name": "BG Backgammon dependency qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163797"
+    },
+    {
+      "id": 48669163885,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163885"
+    },
+    {
+      "id": 48669163628,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163628"
+    },
+    {
+      "id": 48669163678,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163678"
+    },
+    {
+      "id": 48669163860,
+      "name": "BC-3.5 Chess Player Interface",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163860"
+    },
+    {
+      "id": 48669163811,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163811"
+    },
+    {
+      "id": 48669163794,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163794"
+    },
+    {
+      "id": 48669164155,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669164155"
+    },
+    {
+      "id": 48669163916,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163916"
+    },
+    {
+      "id": 48669163807,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163807"
+    },
+    {
+      "id": 48669163703,
+      "name": "BC-3.4 Chess Player Interface",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163703"
+    },
+    {
+      "id": 48669163806,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163806"
+    },
+    {
+      "id": 48669163900,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163900"
+    },
+    {
+      "id": 48669163716,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163716"
+    },
+    {
+      "id": 48669163707,
+      "name": "EU-3 Euchre authoritative rules qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163707"
+    },
+    {
+      "id": 48669163578,
+      "name": "Bong Goggles Web Verification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163578"
+    },
+    {
+      "id": 48669163561,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163561"
+    },
+    {
+      "id": 48669163666,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163666"
+    },
+    {
+      "id": 48669163831,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "conclusion": "success",
+      "run_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48669163831"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16467353523,
+      "name": "euchre-eu4-bots",
+      "size_in_bytes": 3154488,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16467353523",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16467353523/zip",
+      "expired": false,
+      "created_at": "2026-12-10T23:18:21Z",
+      "expires_at": "2026-12-17T23:06:45Z",
+      "updated_at": "2026-12-10T23:18:21Z",
+      "digest": "sha256:bfe3c83c27952e84ca4fed2c1e603ee1df5b8ec618ac5940623a6cee58a96f0b",
+      "workflow_run": {
+        "id": 48669163792,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/eu-4-computer-opponents",
+        "head_sha": "bba9fd177e1152341127ea9cd4306dccaf64b37e"
+      }
+    },
+    {
+      "id": 16469426745,
+      "name": "bg73-live-browser-evidence",
+      "size_in_bytes": 15260591,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16469426745",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16469426745/zip",
+      "expired": false,
+      "created_at": "2026-12-10T23:41:58Z",
+      "expires_at": "2026-12-17T23:06:45Z",
+      "updated_at": "2026-12-10T23:41:58Z",
+      "digest": "sha256:883da1868b35fdb0af80e35715f848cda6717e496e743a7f3f6569383a67aecc",
+      "workflow_run": {
+        "id": 48669163794,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/eu-4-computer-opponents",
+        "head_sha": "bba9fd177e1152341127ea9cd4306dccaf64b37e"
+      }
+    },
+    {
+      "id": 16468172815,
+      "name": "bc-0-5-race-evidence",
+      "size_in_bytes": 13794,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16468172815",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16468172815/zip",
+      "expired": false,
+      "created_at": "2026-12-10T23:38:50Z",
+      "expires_at": "2026-12-17T23:06:45Z",
+      "updated_at": "2026-12-10T23:38:50Z",
+      "digest": "sha256:7c2c0127cf3b4bb8ae53eb5585a314f28b398ba2dd8c1dce9e5b12c207b3758e",
+      "workflow_run": {
+        "id": 48669163794,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/eu-4-computer-opponents",
+        "head_sha": "bba9fd177e1152341127ea9cd4306dccaf64b37e"
+      }
+    },
+    {
+      "id": 16467861836,
+      "name": "euchre-eu3-rules",
+      "size_in_bytes": 3154546,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16467861836",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16467861836/zip",
+      "expired": false,
+      "created_at": "2026-12-10T23:29:34Z",
+      "expires_at": "2026-12-17T23:06:45Z",
+      "updated_at": "2026-12-10T23:29:34Z",
+      "digest": "sha256:5cbcc8f5e09dcdc7a7a661c20a79801ed43091576f86ef12d7ca2613a82b7e4b",
+      "workflow_run": {
+        "id": 48669163707,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/eu-4-computer-opponents",
+        "head_sha": "bba9fd177e1152341127ea9cd4306dccaf64b37e"
+      }
+    }
+  ],
+  "scope": "Retained workflow metadata and published artifact digests; final byte verification pending",
+  "corrective_head": "b1acd8b0d9d7149e1b8c1682d7077be7bc379d81"
+}

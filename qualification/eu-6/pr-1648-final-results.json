@@ -1,0 +1,171 @@
+{
+  "pr": 1648,
+  "head": "c21f5b02ca311af052d75e5370be451073d7e823",
+  "passed": [
+    {
+      "id": 48882223909,
+      "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer"
+    },
+    {
+      "id": 48882223628,
+      "name": "BG Backgammon dependency qualification"
+    },
+    {
+      "id": 48882223579,
+      "name": "BC-3.5 Chess Player Interface"
+    },
+    {
+      "id": 48882223810,
+      "name": "DM-5 Dominoes interface qualification"
+    },
+    {
+      "id": 48882223695,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification"
+    },
+    {
+      "id": 48882223262,
+      "name": "BC-1.4 Cribbage Player Frontend"
+    },
+    {
+      "id": 48882223689,
+      "name": "Resource 8A8 capacity and manifest qualification"
+    },
+    {
+      "id": 48882223365,
+      "name": "CK-4.2 Checkers Authenticated Player Interface"
+    },
+    {
+      "id": 48882223535,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification"
+    },
+    {
+      "id": 48882223539,
+      "name": "BC-3.3 Chess Computer Opponents"
+    },
+    {
+      "id": 48882223873,
+      "name": "BC-2.2 Labyrinth Cribbage Authoritative Engine"
+    },
+    {
+      "id": 48882223777,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight"
+    },
+    {
+      "id": 48882223161,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications"
+    },
+    {
+      "id": 48882223789,
+      "name": "BC-3.6 Chess History and Social Integration"
+    },
+    {
+      "id": 48882223454,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification"
+    },
+    {
+      "id": 48882223492,
+      "name": "BC-1.6 Authenticated Cribbage Challenges and Social"
+    },
+    {
+      "id": 48882223428,
+      "name": "BongGoggles 512 MiB Memory Qualification"
+    },
+    {
+      "id": 48882223463,
+      "name": "CE-6 Crazy Eights packaged release qualification"
+    },
+    {
+      "id": 48882223357,
+      "name": "CK-2.1 Checkers Standard Rules Qualification"
+    },
+    {
+      "id": 48882223532,
+      "name": "BC-4.2 Word Salad Backend Qualification"
+    },
+    {
+      "id": 48882222612,
+      "name": "Bong Goggles CCC Account Multiplayer"
+    },
+    {
+      "id": 48882222876,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification"
+    },
+    {
+      "id": 48882222544,
+      "name": "DM-8 Dominoes security and resource qualification"
+    },
+    {
+      "id": 48882222556,
+      "name": "BC-2.5 Labyrinth Authenticated Human Multiplayer"
+    },
+    {
+      "id": 48882222479,
+      "name": "EU-6 Euchre authenticated multiplayer qualification"
+    },
+    {
+      "id": 48882222588,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate"
+    },
+    {
+      "id": 48882222577,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification"
+    },
+    {
+      "id": 48882222875,
+      "name": "BC-0.12 Classics Test and Release Qualification"
+    },
+    {
+      "id": 48882222586,
+      "name": "BC-2.6 Labyrinth History and Social Integration"
+    },
+    {
+      "id": 48882222482,
+      "name": "DM-2 Dominoes artwork qualification"
+    },
+    {
+      "id": 48882222671,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery"
+    },
+    {
+      "id": 48882222525,
+      "name": "CK-4.1 Checkers Board Rendering"
+    },
+    {
+      "id": 48882222575,
+      "name": "BC-3.4 Chess Player Interface"
+    },
+    {
+      "id": 48882222774,
+      "name": "EU-5 Euchre local gameplay qualification"
+    },
+    {
+      "id": 48882222532,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility"
+    },
+    {
+      "id": 48882222694,
+      "name": "Bong Goggles Web Verification"
+    },
+    {
+      "id": 48882222696,
+      "name": "DM-6 Dominoes multiplayer qualification"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 48882223590,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "status": "in_progress"
+    },
+    {
+      "id": 48882222493,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "in_progress"
+    }
+  ],
+  "artifact": {
+    "id": 16574946087,
+    "sha256": "77734d1f7c6a90accbbc0f6ff3733073a10197d3b87daf6d493b860e577b208b",
+    "verified_entries": 12
+  }
+}

@@ -124,3 +124,7 @@ Frontend animation, wheel graphics, client-selected multipliers, or locally gene
 ## 8. BET-AUDIT-4.5 release-authorization boundary
 
 This runbook is a **testnet/production acceptance gate**, not evidence that a live environment has been deployed. `bindRouletteResolver` is version-scoped and single-use; the module registry implementation and wager registry must match the approved Roulette resolver before admission. Generic wager entry and generic economic settlement are prohibited for Roulette. The selected 37-pocket rules and 36x/3x/2x gross schedules are executable local rules; live funding, jurisdiction policy and operator/risk approval remain in `docs/420BET-TESTNET-WORK-ROADMAP.md`. Release activation requires the finalized-chain verification report and the approved funded smoke record.
+
+### Finalized deterministic replay
+
+Each signed `verification.wagerReceipts` entry must include integer `kind` (1 straight, 2 red, 3 black, 4 even, 5 odd, 6 low, 7 high, 8 dozen, 9 column) and `selection` (0–36 straight; 1–3 dozen/column; otherwise 0). The release verifier independently recomputes the immutable terms hash, canonical root-derived pocket, European gross return and reserve; compares the pinned resolver, registry terminal record and acceptance/settlement receipts; and rejects any discrepancy. Placeholder examples are not live evidence.

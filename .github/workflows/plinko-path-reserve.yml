@@ -1,0 +1,33 @@
+name: Plinko path and reserve qualification
+on:
+  push:
+    branches: [bet/plinko-path-reserve-qualification]
+    paths:
+      - 'contracts/src/bet/PlinkoPaytableAuthority420.sol'
+      - 'contracts/test/BetPlinkoVerticalSlice420.t.sol'
+      - '.github/workflows/plinko-path-reserve.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Qualify affected Plinko authority and funded path
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          scope="$(mktemp -d "$PWD/.plinko-replay.XXXXXX")"
+          trap 'rm -rf "$scope"' EXIT
+          cp test/BetPlinkoVerticalSlice420.t.sol "$scope/"
+          export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
+          mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          forge test --match-contract '^BetPlinkoVerticalSlice420Test$' --json > "$RUNNER_TEMP/plinko.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); r={k:v for s in d.values() for k,v in s["test_results"].items()}; print(r.keys()); assert len(r)==5 and all(v["status"]=="Success" for v in r.values())' "$RUNNER_TEMP/plinko.json"

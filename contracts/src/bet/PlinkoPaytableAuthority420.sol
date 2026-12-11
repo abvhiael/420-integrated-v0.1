@@ -61,16 +61,21 @@ contract PlinkoPaytableAuthority420 {
         PlinkoV1420.Params calldata params, address resolver) external view {
         if (!activated) revert NotActivated();
         PlinkoV1420 plinko = PlinkoV1420(resolver);
-        if (stake == 0 || plinko.gameVersionId() != gameVersionId ||
+        if (stake == 0 || plinko.gameId() != keccak256("420BET.GAME.PLINKO") ||
+            plinko.gameVersionId() != gameVersionId ||
             plinko.rulesetId() != rulesetId || paramsHash != plinko.hashParams(params))
             revert InvalidSchedule();
         uint256 maximum;
         for (uint8 bucket = 0; bucket < 13; ++bucket) {
-            uint256 expected = stake * _multiplierBps[bucket] / 10_000;
+            uint256 expected = _gross(stake, _multiplierBps[bucket]);
             if (params.grossPayoutByBucket[bucket] != expected) revert InvalidSchedule();
             if (expected > maximum) maximum = expected;
         }
         if (maximum == 0 || maximum != maxGrossPayout ||
             plinko.requiredMaxGrossPayout(stake, params) != maximum) revert InvalidSchedule();
+    }
+    function _gross(uint256 stake, uint256 bps) private pure returns (uint256) {
+        return (stake / 10_000) * bps + (stake % 10_000) * (bps / 10_000)
+            + ((stake % 10_000) * (bps % 10_000)) / 10_000;
     }
 }

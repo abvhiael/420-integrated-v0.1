@@ -115,6 +115,15 @@ class Chain:
                 if index:own.append({'id':index,**self.entry(pool,index,snap['number'])})
         return {"payoutWeights":self.policy.functions.weightsFor(b32(pool),2 if c["cap"]==2 else 3).call(block_identifier=snap["number"]),"ownEntries":own,"pageStart":start,"nextPage":start+50 if start+50<=p['count'] else None,"id":pool,"config":c,"pool":p,"slate":s,"dispute":named(DPOOL_FIELDS,self.disputes.functions.poolOf(b32(pool)).call(block_identifier=snap["number"])),"entries":rows,"claims":claims,
                 "nativeBalance":str(self.w3.eth.get_balance(actor,snap["number"])),"balance":str(self.token.functions.balanceOf(actor).call(block_identifier=snap["number"])),"credit":str(self.engine.functions.credit(actor).call(block_identifier=snap["number"])),"bondCredit":str(self.disputes.functions.credit(actor).call(block_identifier=snap["number"])),"challengeBond":str(self.disputes.functions.bondFor(b32(pool)).call(block_identifier=snap["number"])),"timestamp":snap["timestamp"]}
+    def indexed_settlement(self,pool,tx_hash,entry=None):
+        from indexer_receipts import IndexerReceipts
+        verifier=IndexerReceipts(self.w3,self.config["indexer"],self.config["chainID"],self.config["genesisHash"],self.config["codeHashes"])
+        if entry is None:return verifier.fantasy_settlement(self.engine,pool,tx_hash)
+        return verifier.fantasy_credit(self.engine,self.rankings,pool,entry,tx_hash)
+    def indexed_withdrawal(self,actor,amount,tx_hash):
+        from indexer_receipts import IndexerReceipts
+        verifier=IndexerReceipts(self.w3,self.config["indexer"],self.config["chainID"],self.config["genesisHash"],self.config["codeHashes"])
+        return verifier.withdrawal(self.engine.address,self.token.address,actor,amount,tx_hash)
     def draft(self,action,payload,actor):
         actor=Web3.to_checksum_address(actor);pid=b32(payload.get("pool",ZERO));value=0;approval=None
         if action in ("wrap","unwrap"):

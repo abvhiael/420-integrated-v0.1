@@ -2,7 +2,13 @@ name: EU-5 Euchre local gameplay qualification
 on:
   pull_request:
     paths:
-      - 'bong-goggles/web/core/euchre-local.js'
+      - 'bong-goggles/web/core/euchre*'
+      - 'bong-goggles/web/test/euchre-browser.mjs'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
+      - 'bong-goggles/web/app.js'
+      - 'bong-goggles/web/core/app-shell.js'
+      - 'bong-goggles/web/core/games-ui.js'
+      - 'bong-goggles/web/index.html'
       - 'bong-goggles/web/test/euchre-local.test.js'
       - '.github/workflows/eu5-euchre-local.yml'
   workflow_dispatch:
@@ -30,4 +36,38 @@ jobs:
         with:
           name: eu5-local-regression
           path: qualification/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify packaged frontend
+        working-directory: bong-goggles/web
+        run: |
+          npm ci
+          npm run build
+          node scripts/qualify-web.mjs
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Actual Chromium gameplay and viewport acceptance
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/eu-5
+          node bong-goggles/web/test/euchre-browser.mjs | tee qualification/eu-5/browser.log
+          git rev-parse HEAD > qualification/eu-5/head.txt
+          cd qualification/eu-5
+          sha256sum *.png browser.log head.txt > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eu5-browser-visual
+          path: qualification/eu-5/
           if-no-files-found: error

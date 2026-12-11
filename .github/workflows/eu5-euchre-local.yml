@@ -1,0 +1,33 @@
+name: EU-5 Euchre local gameplay qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/euchre-local.js'
+      - 'bong-goggles/web/test/euchre-local.test.js'
+      - '.github/workflows/eu5-euchre-local.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Local gameplay regression
+        run: |
+          set -euo pipefail
+          mkdir -p qualification
+          node --test bong-goggles/web/test/euchre-local.test.js | tee qualification/euchre-local.log
+          git rev-parse HEAD > qualification/head.txt
+          sha256sum bong-goggles/web/core/euchre-local.js bong-goggles/web/test/euchre-local.test.js > qualification/source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eu5-local-regression
+          path: qualification/
+          if-no-files-found: error

@@ -35,6 +35,7 @@ function text(v,max){if(typeof v!=='string'||!v.length||v.length>max)fail('inval
 function int(v){if(!safeInt(v))fail('unsafe numeric chain result');return v;}
 const ph=(value)=>{if(!allowedPhases.has(value))fail('invalid canonical phase');return value;};
 export function projectCanonicalTable(raw,session,manifest,now=Date.now()){
+ if(!session||session.chainId!==manifest.chainId||!ADDR.test(session.subject)||!safeInt(session.expiresAt)||session.expiresAt<=now)fail('expired or unauthorized poker session');
  if(!raw||raw.verified!==true||raw.chainId!==manifest.chainId||
     raw.tableId!==manifest.tableId||!int(raw.blockNumber)||
     raw.blockNumber<1||!int(raw.sequence)||!int(raw.tableVersion)||
@@ -57,7 +58,9 @@ export function projectCanonicalTable(raw,session,manifest,now=Date.now()){
    displayName:owner===session.subject?'YOU':owner?'PLAYER '+(i+1):'EMPTY',
    stack:s.stack,committed:s.committed};
  });
- const viewerSeat=seats.findIndex(s=>s.playerId===session.viewerId);
+ const owners=raw.seats.filter(s=>s.owner!==null).map(s=>String(s.owner).toLowerCase());
+ if(new Set(owners).size!==owners.length)fail('duplicate seat owner');
+ const viewerSeat=raw.seats.findIndex(s=>s.owner!==null&&String(s.owner).toLowerCase()===session.subject.toLowerCase());
  const viewer=viewerSeat>=0?viewerSeat+1:0;
  const hand=raw.hand;
  if(!hand||!safeInt(hand.nonce)||!safeInt(hand.actionNonce)||!safeInt(hand.pot)||
@@ -80,7 +83,12 @@ export function projectCanonicalTable(raw,session,manifest,now=Date.now()){
  // A public deal commitment is not equivalent to a private-card proof.
  let hole=[];
  if(raw.privateCards!==undefined){
-  if(viewer===0||raw.privateDeliveryVerified!==true||
+  const livePrivatePhases=new Set(['PREFLOP','AWAIT_FLOP','FLOP','AWAIT_TURN','TURN','AWAIT_RIVER','RIVER','SHOWDOWN','UNCONTESTED']);
+  if(viewer===0||hand.nonce===0||!livePrivatePhases.has(hand.phase)||
+    !safeInt(raw.participantMask,511)||(raw.participantMask&(1<<viewerSeat))===0||
+    !HASH.test(raw.handId)||/^0x0{64}$/i.test(raw.handId)||raw.privateHandId!==raw.handId||
+    !safeInt(raw.privateSeatEpoch)||raw.privateSeatEpoch!==raw.ledgerVersion||
+    !['active','folded','all-in','disconnected'].includes(seats[viewerSeat].status)||raw.privateDeliveryVerified!==true||
     raw.privateRecipient?.toLowerCase()!==session.subject||
     raw.privateHandNonce!==hand.nonce||!Array.isArray(raw.privateCards)||
     raw.privateCards.length!==2||!raw.privateCards.every(isCard))
@@ -97,7 +105,7 @@ export function projectCanonicalTable(raw,session,manifest,now=Date.now()){
   seats,viewer:{seatPlusOne:viewer,holeCards:hole}};
  return {source:'canonical-poker-projection-v1',authority:'verified',
   viewerId:session.viewerId,chainId:session.chainId,stateHash:hash,
-  blockNumber:raw.blockNumber,sequence:raw.sequence,observedAt:now,table};
+  blockNumber:raw.blockNumber,blockHash:checkedRoot(raw.blockHash),sequence:raw.sequence,observedAt:now,table};
 }
 export function createPokerProjection({manifest,reader,secret,clock=()=>Date.now()}={}){
  if(!manifest||!safeInt(manifest.chainId)||!Array.isArray(manifest.tables)||
@@ -117,6 +125,7 @@ export function createPokerProjection({manifest,reader,secret,clock=()=>Date.now
   return verifyPokerSession(token,secret,{chainId:manifest.chainId,now:clock()});
  }
  async function snapshot(id,session){
+  if(!session||session.chainId!==manifest.chainId||session.expiresAt<=clock())fail('expired or unauthorized poker session');
   const binding=byId.get(id);if(!binding)fail('table not registered');
   const raw=await reader.readTable(binding,{chainId:manifest.chainId,subject:session.subject});
   return projectCanonicalTable(raw,session,{...binding,chainId:manifest.chainId},clock());
@@ -130,7 +139,8 @@ export function createPokerProjection({manifest,reader,secret,clock=()=>Date.now
     phase:t.phase,tableVersion:t.tableVersion}));
   const heads=entries.map(e=>e.blockNumber),hashes=entries.map(e=>e.stateHash);
   // To prevent mixed-finality table discovery, all reads must share a finalized block.
-  if(new Set(heads).size!==1)fail('inconsistent finalized snapshot block');
+  if(new Set(heads).size!==1||new Set(entries.map(e=>e.blockHash)).size!==1)fail('inconsistent finalized snapshot block');
+  if(session.expiresAt<=clock())fail('expired or unauthorized poker session');
   return {source:'canonical-poker-projection-v1',authority:'verified',
     viewerId:session.viewerId,chainId:session.chainId,
     blockNumber:heads[0],sequence:Math.max(...entries.map(e=>e.sequence)),

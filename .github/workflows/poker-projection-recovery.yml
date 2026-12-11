@@ -1,0 +1,24 @@
+name: Poker projection participant and recovery qualification
+on:
+  push:
+    branches: [bet/poker-projection-recovery-hardening]
+    paths:
+      - 'clients/420bet-poker/projection/**'
+      - '.github/workflows/poker-projection-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: clients/420bet-poker/projection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm test

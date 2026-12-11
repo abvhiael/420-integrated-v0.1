@@ -159,6 +159,12 @@ other_application = {
     "contracts/test/TreasuryNativeVaultIntegration420.t.sol",
     "contracts/test/fantasy/FantasyContestEngine420.t.sol",
 }
+# The NHL dispute regression has its own successful Daily NHL qualification.
+# Pin the precise independently qualified test revision; subsequent changes
+# must receive new evidence rather than inheriting this classification.
+fantasy_dispute_tests = {
+    "contracts/test/fantasy/FantasyDisputeController420.t.sol",
+}
 changed = set(subprocess.check_output([
     "git", "diff", "--name-only", "--no-renames", REPLACEMENT, "HEAD", "--",
     "contracts/src", "contracts/test", "contracts/foundry.toml",
@@ -205,9 +211,26 @@ preexisting_owners = {
 }
 preexisting_base = "9720819b3fcbbddc322f5a626210d339a55e3aaa"
 subprocess.run(["git", "diff", "--exit-code", preexisting_base, "HEAD", "--", *sorted(preexisting_owners)], check=True)
-unexpected = changed - sports_owners - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
+unexpected = changed - fantasy_dispute_tests - sports_owners - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
+if changed & fantasy_dispute_tests:
+    qualified_fantasy_sha = "5b2a54965a9dcfccee44f016664770ec553fffc7"
+    fantasy_run_id = 48669101631
+    record = get(f"actions/runs/{fantasy_run_id}")
+    assert record["head_sha"] == qualified_fantasy_sha and record["conclusion"] == "success"
+    assert record["path"] == ".github/workflows/420bet-fantasy-contest-level2.yml"
+    jobs = {j["id"]: j for j in get(f"actions/runs/{fantasy_run_id}/jobs?per_page=100")["jobs"]}
+    assert jobs[149590031595]["name"] == "scoped-integration"
+    assert jobs[149590031595]["conclusion"] == "success"
+    artifacts = {a["id"]: a for a in get(f"actions/runs/{fantasy_run_id}/artifacts?per_page=100")["artifacts"]}
+    artifact = artifacts[16464734989]
+    assert artifact["workflow_run"]["id"] == fantasy_run_id
+    assert artifact["workflow_run"]["head_sha"] == qualified_fantasy_sha
+    assert artifact["digest"] == "sha256:220461501d028e54d838b126e2b7e35b3a888545a895a5f19c3507c72fa00e9a"
+    subprocess.run(["git", "fetch", "--no-tags", "origin", qualified_fantasy_sha], check=True)
+    subprocess.run(["git", "diff", "--exit-code", qualified_fantasy_sha, "HEAD", "--",
+                    *sorted(fantasy_dispute_tests)], check=True)
 # Verify the successful funded Fantasy owner, not just an exclusion.
 if changed & fantasy_binding:
     fantasy_run = get("actions/runs/47412478205")
@@ -229,6 +252,8 @@ if changed & fantasy_binding:
         assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "independentlyQualifiedFantasyDisputeTests": sorted(changed & fantasy_dispute_tests),
+    "fantasyDisputeHistoricalApprovalInherited": False,
     "freshDiceOwners": sorted(changed & dice_owners),
     "preexistingChangesNotInherited": sorted(changed & preexisting_owners),
     "freshConsumerOwners": sorted(changed & consumer_owners),

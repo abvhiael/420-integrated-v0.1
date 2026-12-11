@@ -1,5 +1,7 @@
 name: 420Bet Roulette Release Verifier
 on:
+  push:
+    branches: [bet/roulette-finalized-payout-replay]
   pull_request:
     paths:
       - '.github/workflows/420bet-roulette-release-verifier.yml'

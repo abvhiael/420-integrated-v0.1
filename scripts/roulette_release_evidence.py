@@ -94,6 +94,27 @@ class Rpc:
         return value["result"]
 
 
+RED = frozenset((1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36))
+
+
+def odds(kind, selection, pocket):
+    check(type(kind) is int and type(selection) is int and type(pocket) is int
+          and 0 <= pocket <= 36 and 1 <= kind <= 9, "invalid roulette terms")
+    check((kind == 1 and 0 <= selection <= 36) or
+          (kind in (8,9) and 1 <= selection <= 3) or
+          (2 <= kind <= 7 and selection == 0), "invalid roulette selection")
+    if kind == 1:
+        return 36, pocket == selection
+    wins = (pocket in RED, pocket not in RED, pocket % 2 == 0, pocket % 2 == 1,
+            pocket <= 18, pocket >= 19, (pocket-1)//12+1 == selection,
+            (pocket-1)%3+1 == selection)
+    return (3 if kind >= 8 else 2), pocket != 0 and wins[kind-2]
+
+
+def abi_word(n):
+    return f"{n:064x}"
+
+
 def verify(manifest, required_contracts, trust, rpc):
     evidence, chain, ids = (manifest[k] for k in ("verification", "chain", "ids"))
     contracts = manifest["contracts"]
@@ -237,6 +258,7 @@ def verify(manifest, required_contracts, trust, rpc):
         sn, settled = receipt(settle, bn)
         check(sn > bn or quantity(settled["transactionIndex"]) > quantity(accepted["transactionIndex"]),
               "settlement precedes placement")
+        event_data = {}
         for result, name, event in (
             (accepted, "wagerRouter", "WagerAcceptanceCompleted(bytes32,address,bytes32,bytes32,uint256,uint256,uint256,uint256)"),
             (settled, "settlementEngine", "SettlementCompleted(bytes32,uint8,uint256,uint256)"),
@@ -248,6 +270,7 @@ def verify(manifest, required_contracts, trust, rpc):
                        and log["transactionHash"].lower() == result["transactionHash"].lower()
                        and log.get("removed") is False]
             check(len(matches) == 1, f"{name}: smoke event missing or duplicated")
+            event_data[name] = matches[0]
             if name == "wagerRouter":
                 check(len(matches[0]["topics"]) == 4 and matches[0]["topics"][3] == version,
                       "smoke game version mismatch")
@@ -258,6 +281,37 @@ def verify(manifest, required_contracts, trust, rpc):
         check(record[0] == wager[2:] and record[2:6] ==
               [hash_field(ids["operatorId"])[2:], game[0], game[1], word("asset")],
               "smoke wager registry identity mismatch")
+        kind, selection = smoke["kind"], smoke["selection"]
+        multiplier, _ = odds(kind, selection, 0)
+        stake, cap = int(record[6],16), int(record[7],16)
+        check(stake > 0 and cap == stake * multiplier, "canonical gross cap mismatch")
+        check(record[9:15] == [hash_field(ids["vaultId"])[2:],
+              *[hash_field(ids[k])[2:] for k in PROFILES], game[3]]
+              and int(record[17],16) == 3, "terminal wager bindings mismatch")
+        terms = abi_word(kind) + abi_word(selection)
+        expected_hash = keccak("0x" + keccak("420.BET.ROULETTE.V1.PARAMS")[2:] +
+                               game[1] + game[3] + terms)
+        check(record[8] == expected_hash[2:], "wager terms hash mismatch")
+        root = hash_field("0x" + read("randomnessRouter", "rootOf(bytes32)", wager)[0])
+        pocket = int(keccak("0x" + keccak("420.BET.ROULETTE.V1.SPIN")[2:] +
+                            wager[2:] + game[1] + game[3] + root[2:]),16) % 37
+        _, won = odds(kind, selection, pocket)
+        outcome, gross = (3, cap) if won else (1, 0)
+        resolved = read("roulette", "resolve(bytes32,(uint8,uint8))", wager+terms, 8)
+        check(resolved == [wager[2:], abi_word(pocket), abi_word(kind), abi_word(selection),
+                           abi_word(outcome), abi_word(gross), expected_hash[2:], root[2:]],
+              "resolver pocket or payout replay mismatch")
+        terminal = read("betRegistry", "getSettlement(bytes32)", wager, 4)
+        check(terminal[:3] == [wager[2:], abi_word(outcome), abi_word(gross)],
+              "registry terminal payout mismatch")
+        accepted_log = event_data["wagerRouter"]
+        acceptance = hex_field(accepted_log["data"], 160)[2:]
+        check(accepted_log["topics"][2][2:].lower() == record[1]
+              and acceptance[:256] == record[9]+record[6]+record[7]+abi_word(cap-stake),
+              "acceptance stake or reserve mismatch")
+        settlement = hex_field(event_data["settlementEngine"]["data"],96)[2:]
+        check(settlement[:128] == abi_word(outcome)+abi_word(gross),
+              "settlement event payout mismatch")
     finalized()
     return {"chainId": chain["id"], "genesisHash": genesis,
             "checkpoint": {"number": number, "hash": block_hash}, "verifiedWagers": len(wagers)}

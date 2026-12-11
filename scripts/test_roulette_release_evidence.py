@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from roulette_release_evidence import EXTRA, PROFILES, ZERO, parse, verify, verify_signature
+from roulette_release_evidence import EXTRA, PROFILES, ZERO, odds, abi_word, parse, verify, verify_signature
 
 BASE = ("roulette", "rouletteView", "wagerRouter", "randomnessRouter", "settlementEngine",
         "betRegistry", "accessPolicy", "vault", "betAuthorization")
@@ -45,15 +45,16 @@ class CheckpointTest(unittest.TestCase):
         smokes = []
         for i in range(400, 406, 2):
             wager = h(i+10)
-            smokes.append({"wagerId": wager, "placeTx": h(i), "settleTx": h(i+1)})
+            smokes.append({"wagerId": wager, "placeTx": h(i), "settleTx": h(i+1), "kind": 1, "selection": 0})
+            pocket, outcome, gross, _ = self.replay(wager)
             self.receipts[h(i)] = self.make_receipt(h(i), 2, None, None)
             self.receipts[h(i+1)] = self.make_receipt(h(i+1), 3, None, None)
             for tx, emitter, event, tail, data in (
                 (h(i), "wagerRouter",
                  "WagerAcceptanceCompleted(bytes32,address,bytes32,bytes32,uint256,uint256,uint256,uint256)",
-                 [h(255), self.ids["gameVersionId"]], "0x"),
+                 [h(255), self.ids["gameVersionId"]], self.ids["vaultId"] + h(1)[2:] + h(36)[2:] + h(35)[2:] + h(i)[2:]),
                 (h(i+1), "settlementEngine", "SettlementCompleted(bytes32,uint8,uint256,uint256)",
-                 [], h(3) + h(2)[2:] + h(1)[2:]),
+                 [], h(outcome) + h(gross)[2:] + h(35)[2:]),
             ):
                 r = self.receipts[tx]
                 r["logs"] = [{"address": self.contracts[emitter], "topics": [fake_keccak(event), wager, *tail],
@@ -73,8 +74,18 @@ class CheckpointTest(unittest.TestCase):
                        "canonicalRegistry", "randomnessRegistry", "protocolVersion", "systemName", "gameId",
                        "gameVersionId", "rulesetId", "vaultId"):
             self.selectors[fake_keccak(getter+"()")[:10]] = getter
-        for getter in ("rouletteResolver", "getGame", "getModule", "getWager", "isActive", "canonicalProfile"):
+        for getter in ("rouletteResolver", "getGame", "getModule", "getWager", "isActive", "canonicalProfile", "rootOf", "getSettlement"):
             self.selectors[fake_keccak(getter+"(bytes32)")[:10]] = getter
+
+        self.selectors[fake_keccak("resolve(bytes32,(uint8,uint8))")[:10]] = "resolve"
+
+    def replay(self, wager):
+        ids=self.ids
+        root=h(9999)
+        terms=abi_word(1)+abi_word(0)
+        commitment=fake_keccak("0x"+fake_keccak("420.BET.ROULETTE.V1.PARAMS")[2:]+ids["gameVersionId"][2:]+ids["rulesetId"][2:]+terms)
+        pocket=int(fake_keccak("0x"+fake_keccak("420.BET.ROULETTE.V1.SPIN")[2:]+wager[2:]+ids["gameVersionId"][2:]+ids["rulesetId"][2:]+root[2:]),16)%37
+        return pocket, 3 if pocket==0 else 1, 36 if pocket==0 else 0, commitment
 
     def block_hash(self, number):
         return {0: self.genesis, 4: self.checkpoint}.get(number, h(500+number))
@@ -117,9 +128,16 @@ class CheckpointTest(unittest.TestCase):
         elif getter == "getModule":
             fields = [h(0), self.ids["moduleVersionId"], addr("roulette"), h(0),
                       fake_keccak(self.code), h(0), h(2), h(1)]
-        elif getter == "getWager":
-            fields = ["0x"+req["data"][10:], h(255), self.ids["operatorId"], self.ids["gameId"],
-                      self.ids["gameVersionId"], h(0)] + [h(0)] * 12
+        elif getter in ("getWager","getSettlement","resolve","rootOf"):
+            wager="0x"+req["data"][10:74]
+            pocket,outcome,gross,commitment=self.replay(wager)
+            if getter=="rootOf": return h(9999)
+            if getter=="getSettlement": fields=[wager,h(outcome),h(gross),h(3)]
+            elif getter=="resolve": fields=[wager,h(pocket),h(1),h(0),h(outcome),h(gross),commitment,h(9999)]
+            else:
+                fields=[wager,h(255),self.ids["operatorId"],self.ids["gameId"],self.ids["gameVersionId"],h(0),
+                        h(1),h(36),commitment,self.ids["vaultId"],*[self.ids[k] for k in PROFILES],
+                        self.ids["rulesetId"],h(1),h(99),h(3)]
         else:
             names = {"authorization":"betAuthorization","wagerRegistry":"betRegistry","registry":"betRegistry",
                      "profileRegistry":"profiles","rouletteResolver":"roulette","canonicalRouter":"canonicalRandomnessRouter",
@@ -191,6 +209,26 @@ class CheckpointTest(unittest.TestCase):
         smokes = self.manifest["verification"]["wagerReceipts"]
         smokes[1] = copy.deepcopy(smokes[0])
         with self.assertRaisesRegex(ValueError, "duplicate smoke"):
+            self.verify()
+
+    def test_every_european_selection(self):
+        for kind in range(1,10):
+            selections=range(37) if kind==1 else range(1,4) if kind>=8 else (0,)
+            for selection in selections:
+                outcomes=[odds(kind,selection,p) for p in range(37)]
+                self.assertEqual(sum(m for m,win in outcomes if win),36)
+                self.assertEqual(sum(win for _,win in outcomes),1 if kind==1 else 12 if kind>=8 else 18)
+                self.assertEqual(outcomes[0][1],kind==1 and selection==0)
+
+    def test_replay_rejects_wrong_terms(self):
+        self.manifest["verification"]["wagerReceipts"][0]["selection"]=1
+        with self.assertRaisesRegex(ValueError,"terms hash mismatch"):
+            self.verify()
+
+    def test_replay_rejects_wrong_event_payout(self):
+        event=self.receipts[h(401)]["logs"][0]
+        event["data"]=h(3)+h(999)[2:]+h(35)[2:]
+        with self.assertRaisesRegex(ValueError,"settlement event payout mismatch"):
             self.verify()
 
     def test_exact_bytes_and_pinned_signer(self):

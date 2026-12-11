@@ -28,5 +28,5 @@ jobs:
           cp test/BetDiceVerticalSlice420.t.sol "$scope/"
           export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
-          forge test --match-contract '^BetDiceVerticalSlice420Test$' --match-test '^testFundedDiceOutcomeReplay(Native|Wrapped420)$' --json > "$RUNNER_TEMP/dice-replay.json"
+          forge test --match-contract '^BetDiceVerticalSlice420Test$' --match-test '^testFundedDiceOutcomeReplay(Native|Wrapped420)\(\)$' --json > "$RUNNER_TEMP/dice-replay.json"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); r={k:v for s in d.values() for k,v in s["test_results"].items()}; print(r.keys()); assert len(r)==2 and all(v["status"]=="Success" for v in r.values())' "$RUNNER_TEMP/dice-replay.json"

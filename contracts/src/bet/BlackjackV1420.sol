@@ -112,7 +112,8 @@ contract BlackjackV1420 is I420System {
         // V1 pays an exact 3:2 natural-blackjack profit. Odd base units cannot represent
         // stake + 3/2 profit without silently rounding, so they are not valid V1 stakes.
         if (stake == 0 || stake % 2 != 0) revert InvalidPayout();
-        return (stake * 5) / 2;
+        if (stake / 2 > type(uint256).max / 5) revert InvalidPayout();
+        return (stake / 2) * 5;
     }
 
     /// @notice Commit a future-card hash chain before canonical randomness fulfillment.
@@ -120,6 +121,7 @@ contract BlackjackV1420 is I420System {
     function commitDrawStream(bytes32 wagerId, RandomnessRouter420.Source source, bytes32 head, uint8 maxDraws) external {
         if (source != RandomnessRouter420.Source.PRIMARY && source != RandomnessRouter420.Source.FALLBACK) revert InvalidSource();
         if (head == bytes32(0) || maxDraws < 4 || maxDraws > MAX_STREAM_DRAWS) revert InvalidParams();
+        _requireLiveWager(wagerId);
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (request.fulfilled) revert RandomnessAlreadyReady();
         RandomnessRouter420.RandomnessProfile memory profile = randomnessRouter.getProfile(request.profileId);
@@ -142,6 +144,7 @@ contract BlackjackV1420 is I420System {
         if (hand.exists) revert HandAlreadyStarted();
         BetTypes420.Wager memory wager = wagerRegistry.getWager(wagerId);
         _validateWager(wager, params);
+        _requireLiveWager(wagerId);
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (!request.fulfilled) revert RandomnessNotReady();
         StreamCommitment storage stream = _streams[wagerId][uint8(request.source)];
@@ -159,6 +162,7 @@ contract BlackjackV1420 is I420System {
         HandState storage hand = _hands[wagerId];
         if (!hand.exists || hand.phase == Phase.NONE || hand.phase == Phase.TERMINAL || hand.pendingPurpose == DrawPurpose.NONE) revert InvalidPhase();
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
+        _requireLiveWager(wagerId);
         if (!request.fulfilled || request.source != hand.source) revert RandomnessNotReady();
         RandomnessRouter420.RandomnessProfile memory profile = randomnessRouter.getProfile(request.profileId);
         address expected = hand.source == RandomnessRouter420.Source.PRIMARY ? profile.primaryProvider : profile.fallbackProvider;
@@ -185,6 +189,7 @@ contract BlackjackV1420 is I420System {
     function hit(bytes32 wagerId) external {
         HandState storage hand = _hands[wagerId];
         if (!hand.exists || hand.phase != Phase.PLAYER_TURN || hand.pendingPurpose != DrawPurpose.NONE) revert InvalidPhase();
+        _requireLiveWager(wagerId);
         if (msg.sender != wagerRegistry.getWager(wagerId).player) revert NotPlayer();
         if (hand.playerCount >= MAX_HAND_CARDS) revert HandTooLong();
         hand.phase = Phase.AWAITING_PLAYER_HIT;
@@ -195,6 +200,7 @@ contract BlackjackV1420 is I420System {
     function stand(bytes32 wagerId) external {
         HandState storage hand = _hands[wagerId];
         if (!hand.exists || hand.phase != Phase.PLAYER_TURN || hand.pendingPurpose != DrawPurpose.NONE) revert InvalidPhase();
+        _requireLiveWager(wagerId);
         if (msg.sender != wagerRegistry.getWager(wagerId).player) revert NotPlayer();
         emit PlayerStand(wagerId);
         _enterDealerTurn(wagerId, hand);
@@ -214,6 +220,14 @@ contract BlackjackV1420 is I420System {
         HandState storage hand = _hands[wagerId];
         if (!hand.exists) revert InvalidPhase();
         return player ? _score(hand.playerCards, hand.playerCount) : _score(hand.dealerCards, hand.dealerCount);
+    }
+
+    function _requireLiveWager(bytes32 wagerId) private view {
+        BetTypes420.Wager memory w = wagerRegistry.getWager(wagerId);
+        if (w.gameId != gameId || w.gameVersionId != gameVersionId) revert WrongGame();
+        if (w.rulesetId != rulesetId) revert WrongRuleset();
+        if (block.timestamp >= w.deadline || (w.status != BetTypes420.WagerStatus.ACCEPTED &&
+            w.status != BetTypes420.WagerStatus.OUTCOME_READY)) revert InvalidWagerStatus();
     }
 
     function _validateWager(BetTypes420.Wager memory wager, Params memory params) private view {

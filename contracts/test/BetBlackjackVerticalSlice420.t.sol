@@ -24,6 +24,7 @@ import "../src/bet/WithdrawalQueue420.sol";
 
 interface VmBetBlackjackVerticalSlice420 {
     function prank(address) external;
+    function warp(uint256) external;
     function expectRevert(bytes4) external;
 }
 
@@ -343,9 +344,14 @@ contract BetBlackjackVerticalSlice420Test {
 
         s.blackjack.startHand(wagerId, params);
         uint8 next;
+        bool[312] memory seen;
+        uint16[24] memory drawn;
         for (; next < 3; ++next) {
             vm.prank(RANDOMNESS_PROVIDER);
-            s.blackjack.revealNext(wagerId, secrets[next]);
+            uint16 card = s.blackjack.revealNext(wagerId, secrets[next]);
+            require(card < 312 && !seen[card], "shoe duplicate");
+            seen[card] = true;
+            drawn[next] = card;
         }
 
         BlackjackV1420.HandState memory hand = s.blackjack.getHand(wagerId);
@@ -401,6 +407,17 @@ contract BetBlackjackVerticalSlice420Test {
         require(replay.grossPayout == hand.grossPayout, "terminal payout changed");
 
         BlackjackV1420.StreamCommitment memory stream = s.blackjack.getStream(wagerId, RandomnessRouter420.Source.PRIMARY);
+        require(stream.revealed == next && next == hand.playerCount + hand.dealerCount, "draw accounting");
+        for (uint8 i=0;i<next;++i) {
+            uint16 candidate;
+            for (uint16 nonce=0;nonce<312;++nonce) {
+                candidate=uint16(uint256(keccak256(abi.encode(keccak256("420.BET.BLACKJACK.V1.CARD"),wagerId,GAME_V1,RULESET,root,uint8(i+1),secrets[i],nonce)))%312);
+                bool used;
+                for(uint8 j=0;j<i;++j) if(drawn[j]==candidate) used=true;
+                if(!used) break;
+            }
+            require(candidate==drawn[i],"independent shoe replay");
+        }
         require(stream.revealed <= stream.maxDraws, "stream bound");
     }
     function testForgedBlackjackAdmissionFailsWithoutCustodyOrNonceConsumption() public {
@@ -451,4 +468,37 @@ contract BetBlackjackVerticalSlice420Test {
         require(s.accounting.getVault(VAULT).activeReservedLiability == reserved, "premature release");
     }
 
+
+    function testBlackjackExactPayoutBoundary() public {
+        Suite memory s=_deploy();
+        uint256 half=type(uint256).max/5;
+        require(s.blackjack.requiredMaxGrossPayout(half*2)==half*5,"representable maximum");
+        vm.expectRevert(BlackjackV1420.InvalidPayout.selector);
+        s.blackjack.requiredMaxGrossPayout((half+1)*2);
+    }
+
+    function testBlackjackAggregateExposureAndExpiredStart() public {
+        Suite memory s=_deploy();
+        BlackjackV1420.Params memory p=BlackjackV1420.Params(1);
+        _allow(s,PLAYER,BetIds420.ACTION_PLACE,s.auth.scopeForGame(GAME,GAME_V1));
+        s.token.mint(PLAYER,600 ether);
+        vm.prank(PLAYER); s.token.approve(address(s.vault),600 ether);
+        WagerRouter420.AcceptanceRequest memory req=WagerRouter420.AcceptanceRequest(
+            OPERATOR,GAME_V1,200 ether,500 ether,s.blackjack.hashParams(p),keccak256("blackjack/aggregate/1"),uint64(block.timestamp+1 hours));
+        vm.prank(PLAYER); (bytes32 id,uint256 liability)=s.wagerRouter.placeBlackjackWager(req,p);
+        require(liability==300 ether,"first reserve");
+        req.correlationKey=keccak256("blackjack/aggregate/2");
+        vm.prank(PLAYER); (bytes32 second,uint256 secondReserve)=s.wagerRouter.placeBlackjackWager(req,p);
+        require(second!=id && secondReserve==300 ether,"second reserve");
+        require(s.accounting.getVault(VAULT).activeReservedLiability==600 ether,"aggregate reserve");
+        req.correlationKey=keccak256("blackjack/aggregate/3");
+        vm.prank(PLAYER); vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        s.wagerRouter.placeBlackjackWager(req,p);
+        require(s.accounting.getVault(VAULT).activeReservedLiability==600 ether &&
+            s.vault.activeWagerStakeEscrow()==400 ether && s.token.balanceOf(PLAYER)==200 ether &&
+            s.wagerRouter.nextNonce(PLAYER)==2,"rejected hand changed custody");
+        vm.warp(req.deadline+1);
+        vm.expectRevert(BlackjackV1420.InvalidWagerStatus.selector);
+        s.blackjack.startHand(id,p);
+    }
 }

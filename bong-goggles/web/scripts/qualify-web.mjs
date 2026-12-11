@@ -94,6 +94,15 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // CK-4.2 only charges explicitly named player/session modules and changes
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+// EU-5: charge only enumerated gameplay modules and exact integration growth.
+const eu5Caps={'core/euchre-local.js':8192,'core/euchre-ui.js':12288,'core/euchre-runtime.js':4096,'core/euchre.css':8192};
+let eu5Bytes=0;
+for(const [name,cap] of Object.entries(eu5Caps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('EU-5 module budget '+name);eu5Bytes+=f.size;}
+const eu5Integration={"app.js":143,"core/app-shell.js":383,"core/games-ui.js":233,"index.html":50};
+for(const [name,growth] of Object.entries(eu5Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('EU-5 integration budget '+name);eu5Bytes+=growth;f.size-=growth;}
+if(eu5Bytes>32*1024)throw Error('EU-5 aggregate frontend budget');
+console.log('EU-5 bounded frontend bytes:',eu5Bytes,'/',32*1024);
+
 // CE-4: charge only named local-play modules and growth over qualified CE-3.
 const ce5Caps={'core/crazy-eights-network.js':12288,'core/crazy-eights-history.js':4096};
 const ce5Baseline={"core/crazy-eights-runtime.js":2319,"core/crazy-eights-ui.js":5502,"core/classic-rooms.js":27071,"core/app-shell.js":17099,"core/runtime-config.js":5646,"core/games-ui.js":14012,"core/routes.js":4438,"app.js":37364};
@@ -310,7 +319,7 @@ const euModule=files.find(f=>normalize(f.path)==='core/euchre-art.js');
 if(!euModule||euModule.size>16*1024)throw Error('EU-2 independent module budget');
 const euModuleBytes=euModule.size;
 console.log('CE-3 exact artwork bytes:',ceArtBytes);
-const regularFiles=files.filter(f=>!euArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/euchre-art.js'&&!ceArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const regularFiles=files.filter(f=>!Object.hasOwn(eu5Caps,normalize(f.path))&&!euArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/euchre-art.js'&&!ceArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const regularSizes=new Map(regularFiles.map(f=>[normalize(f.path),ck12Baseline[normalize(f.path)]??historicalSize(f)]));
 // Charge only private Messenger additions to this allowance. Keep the prior UI bytes in the base.
 const privateMessengerBytes=regularSizes.get('core/messaging-private.js');
@@ -749,7 +758,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

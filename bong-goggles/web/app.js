@@ -1,3 +1,4 @@
+import {bindEuchre,preserveEuchre} from './core/euchre-runtime.js';
 import {bindCrazyEights,preserveCrazyEights} from './core/crazy-eights-runtime.js';
 import {bindDominoes,preserveDominoes} from './core/dominoes-runtime.js';
 import {createBackgammonRuntime} from './core/backgammon-runtime.js';
@@ -319,7 +320,7 @@ function captureClassicRoomDraft(){
  }
  classicRoomDraft={route:window.location.pathname,values};
 }
-function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;captureClassicRoomDraft();
+function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;captureClassicRoomDraft();
 const roomDraft=classicRoomDraft?.route===window.location.pathname?classicRoomDraft.values:null;
 const existingInput=root.querySelector('[data-chaos-online-chat] textarea');const draft=existingInput?.value;
 const focused=existingInput===document.activeElement;const selection=focused?[existingInput.selectionStart,existingInput.selectionEnd]:null;
@@ -347,7 +348,7 @@ if(nextRoomForm){
  }
  nextRoomForm.addEventListener('change',captureClassicRoomDraft);
 }
-updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});
+updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root);
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

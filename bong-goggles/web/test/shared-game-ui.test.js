@@ -30,6 +30,12 @@ test('BC-0.3 eight screen routes resolve for all 25 games and legacy entries wit
    if(game.id==='cross-country-chaos'){
     assert.match(html,/Play against computers/);
     assert.doesNotMatch(html,/New game — not yet available|<fieldset disabled>/);
+   }else if(game.id==='euchre'&&screen==='play'){
+    assert.match(html,/class="eu-fullscreen"/);
+    assert.match(html,/data-eu-local/);
+    assert.match(html,/Local match setup/);
+    assert.doesNotMatch(html,/class="app-rail"|class="app-sidebar"/);
+    continue; // Dedicated fullscreen route has its own runtime navigation.
    }else{
     assert.ok(html.includes('data-game-screen="'+screen+'"'),path);
     assert.ok(html.includes('aria-current="page">'+

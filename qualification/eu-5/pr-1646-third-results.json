@@ -1,0 +1,463 @@
+{
+  "head": "02a5f62e33ebb31643f1246b9b869318272b45e5",
+  "successful": [
+    {
+      "id": 48844633278,
+      "name": "DM-5 Dominoes interface qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 49,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633278/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633278/logs",
+      "workflow_id": 443463737
+    },
+    {
+      "id": 48844633316,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 662,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633316/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633316/logs",
+      "workflow_id": 426513903
+    },
+    {
+      "id": 48844633397,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 30,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633397/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633397/logs",
+      "workflow_id": 447624816
+    },
+    {
+      "id": 48844633266,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1391,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633266/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633266/logs",
+      "workflow_id": 427331612
+    },
+    {
+      "id": 48844633465,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 201,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633465/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633465/logs",
+      "workflow_id": 427241559
+    },
+    {
+      "id": 48844633263,
+      "name": "DM-2 Dominoes artwork qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 41,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633263/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633263/logs",
+      "workflow_id": 443294130
+    },
+    {
+      "id": 48844633309,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 29,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633309/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633309/logs",
+      "workflow_id": 447692447
+    },
+    {
+      "id": 48844633338,
+      "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 66,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633338/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633338/logs",
+      "workflow_id": 434928228
+    },
+    {
+      "id": 48844634223,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 128,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634223/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634223/logs",
+      "workflow_id": 434392566
+    },
+    {
+      "id": 48844634119,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 396,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634119/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634119/logs",
+      "workflow_id": 427102744
+    },
+    {
+      "id": 48844634143,
+      "name": "BC-3.5 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 408,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634143/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634143/logs",
+      "workflow_id": 429517307
+    },
+    {
+      "id": 48844633488,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 404,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633488/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633488/logs",
+      "workflow_id": 429612951
+    },
+    {
+      "id": 48844634246,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 415,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634246/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634246/logs",
+      "workflow_id": 432046175
+    },
+    {
+      "id": 48844633487,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 407,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633487/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633487/logs",
+      "workflow_id": 429558163
+    },
+    {
+      "id": 48844633613,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 392,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633613/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633613/logs",
+      "workflow_id": 430631799
+    },
+    {
+      "id": 48844634140,
+      "name": "BC-3.4 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 410,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634140/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634140/logs",
+      "workflow_id": 429470329
+    },
+    {
+      "id": 48844633557,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 144,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633557/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633557/logs",
+      "workflow_id": 428468850
+    },
+    {
+      "id": 48844633579,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 275,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633579/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633579/logs",
+      "workflow_id": 433284932
+    },
+    {
+      "id": 48844633542,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 180,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633542/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633542/logs",
+      "workflow_id": 434820065
+    },
+    {
+      "id": 48844634074,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 175,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634074/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634074/logs",
+      "workflow_id": 434889721
+    },
+    {
+      "id": 48844634203,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 413,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634203/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634203/logs",
+      "workflow_id": 427133283
+    },
+    {
+      "id": 48844633425,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2387,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633425/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633425/logs",
+      "workflow_id": 361846473
+    },
+    {
+      "id": 48844633352,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 323,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633352/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633352/logs",
+      "workflow_id": 428167912
+    },
+    {
+      "id": 48844633477,
+      "name": "BC-2.6 Labyrinth History and Social Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 184,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633477/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633477/logs",
+      "workflow_id": 428422280
+    },
+    {
+      "id": 48844633534,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 236,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633534/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844633534/logs",
+      "workflow_id": 439933151
+    },
+    {
+      "id": 48844634092,
+      "name": "BG Backgammon dependency qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 167,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634092/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48844634092/logs",
+      "workflow_id": 437364702
+    }
+  ],
+  "previous": {
+    "head": "53b29ec38a462fbd57c1df52b05b40765c5b98d9",
+    "excluded": "ResourceProtocol (user-directed)",
+    "successful": [
+      {
+        "id": 48830353243,
+        "name": "BongGoggles 512 MiB Memory Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353243"
+      },
+      {
+        "id": 48830353178,
+        "name": "BC-2.7 Labyrinth Final Repository Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353178"
+      },
+      {
+        "id": 48830353210,
+        "name": "CK-4.1 Checkers Board Rendering",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353210"
+      },
+      {
+        "id": 48830353418,
+        "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353418"
+      },
+      {
+        "id": 48830353357,
+        "name": "BC-4.4.2-B Word Salad Browser Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353357"
+      },
+      {
+        "id": 48830352845,
+        "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352845"
+      },
+      {
+        "id": 48830352885,
+        "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352885"
+      },
+      {
+        "id": 48830352836,
+        "name": "CE-6 Crazy Eights packaged release qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352836"
+      },
+      {
+        "id": 48830352849,
+        "name": "BC-0.12 Classics Test and Release Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352849"
+      },
+      {
+        "id": 48830352742,
+        "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352742"
+      },
+      {
+        "id": 48830352919,
+        "name": "DM-6 Dominoes multiplayer qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352919"
+      },
+      {
+        "id": 48830352855,
+        "name": "DM-2 Dominoes artwork qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352855"
+      },
+      {
+        "id": 48830352787,
+        "name": "DM-5 Dominoes interface qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352787"
+      },
+      {
+        "id": 48830352746,
+        "name": "Resource 8A8 capacity and manifest qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352746"
+      },
+      {
+        "id": 48830352871,
+        "name": "BC-2.6 Labyrinth History and Social Integration",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352871"
+      },
+      {
+        "id": 48830352878,
+        "name": "BC-1.4 Cribbage Player Frontend",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352878"
+      },
+      {
+        "id": 48830353016,
+        "name": "BC-4.2 Word Salad Backend Qualification",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353016"
+      },
+      {
+        "id": 48830353033,
+        "name": "CK-4.2 Checkers Authenticated Player Interface",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830353033"
+      },
+      {
+        "id": 48830352999,
+        "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+        "conclusion": "success",
+        "url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/48830352999"
+      }
+    ],
+    "previous": {
+      "head": "eb1e1806eff067643475231aaf293daa0d9c5e9e",
+      "successful_workflows": [
+        {
+          "id": 48695373203,
+          "name": "EU-5 Euchre local gameplay qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373203/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373203/logs",
+          "workflow_id": 449221527
+        },
+        {
+          "id": 48695373082,
+          "name": "Resource 8A8 capacity and manifest qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 226,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373082/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373082/logs",
+          "workflow_id": 439933151
+        },
+        {
+          "id": 48695373059,
+          "name": "BongGoggles 512 MiB Memory Qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 267,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373059/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373059/logs",
+          "workflow_id": 433284932
+        },
+        {
+          "id": 48695373028,
+          "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 22,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373028/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373028/logs",
+          "workflow_id": 447624816
+        },
+        {
+          "id": 48695373030,
+          "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 873,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373030/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373030/logs",
+          "workflow_id": 425547946
+        },
+        {
+          "id": 48695373099,
+          "name": "420ResourceProtocol Audit Qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 489,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373099/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373099/logs",
+          "workflow_id": 373712775
+        },
+        {
+          "id": 48695373110,
+          "name": "BC-4.2 Word Salad Backend Qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 384,
+          "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373110/jobs",
+          "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48695373110/logs",
+          "workflow_id": 430631799
+        }
+      ]
+    },
+    "note": "Workflow result records, not binary evidence archive."
+  },
+  "excluded": "420ResourceProtocol Audit",
+  "note": "Retained workflow records; binary evidence separately required"
+}

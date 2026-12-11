@@ -270,14 +270,25 @@ print(json.dumps({
     "otherApplicationChangesNotInherited": sorted(changed & other_application),
     "qualifiedSHA": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
 }, sort_keys=True))
-artifacts = {a["id"]: a for a in get(f"actions/runs/{RUN}/artifacts?per_page=100")["artifacts"]}
+# The original replacement archives have aged out. Preserve their run/job
+# provenance above and use freshly executed evidence on the exact previously
+# qualified candidate, not a reconstructed ZIP or an unverified metadata waiver.
+EVIDENCE_SHA = "47d1eb21d64155c5a845a6137688fdcc05ffe7fd"
+EVIDENCE_RUN = 48832364858
+verify_run(EVIDENCE_RUN, EVIDENCE_SHA, {
+    150152511987: "cryptographic-attacks",
+    150152511990: "replay-and-economics",
+    150166552022: "consolidated-gate",
+})
+subprocess.run(["git", "fetch", "--no-tags", "origin", EVIDENCE_SHA], check=True)
+artifacts = {a["id"]: a for a in get(f"actions/runs/{EVIDENCE_RUN}/artifacts?per_page=100")["artifacts"]}
 expected = {
-    15862617802: ("ws7-crypto-exact-sha",
-        "27e350d990d9d0f413b32ef2c057abd2cff5edda1f1cbbea3557c7fd650f70a5",
+    16550422389: ("ws7-crypto-exact-sha",
+        "a000f723b2812aaf219f0f26c4fec53771d5d2b2a8d90c02dc8a660ea69f5f22",
         ["clients/420bet-poker/zkshuffle/" + p for p in (
             "partial_decryption_circuit.go", "card_unmask_circuit.go", "ws4_joint_revelation_test.go")]),
-    15862394659: ("ws7-native-exact-sha",
-        "bf3511c1adb2f225024c769bf7b3977a0da17d9236f8065620648826f44b306c",
+    16551192955: ("ws7-native-exact-sha",
+        "f18f982e655034d638f5eb4e8a5b7f65366b5c0d23e7a96f1b0a199ad0acecf7",
         ["contracts/src/bet/" + p + ".sol" for p in (
             "PokerNLHEBetting420", "PokerNativeOutcome420", "PokerLiveCardReveals420",
             "PokerSeatLedger420", "PokerCanonicalSettlement420")]),
@@ -285,7 +296,7 @@ expected = {
 for ident, (name, digest, files) in expected.items():
     a = artifacts[ident]
     assert a["name"] == name and not a["expired"]
-    assert a["workflow_run"]["id"] == RUN and a["workflow_run"]["head_sha"] == REPLACEMENT
+    assert a["workflow_run"]["id"] == EVIDENCE_RUN and a["workflow_run"]["head_sha"] == EVIDENCE_SHA
     assert a["digest"] == "sha256:" + digest
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/actions/artifacts/{ident}/zip",
@@ -324,7 +335,7 @@ for ident, (name, digest, files) in expected.items():
     assert hashlib.sha256(raw).hexdigest() == digest
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         assert sorted(archive.namelist()) == ["qualified-sha.txt", "source-sha256.txt"]
-        assert archive.read("qualified-sha.txt").decode().strip() == REPLACEMENT
+        assert archive.read("qualified-sha.txt").decode().strip() == EVIDENCE_SHA
         checksums = {}
         for line in archive.read("source-sha256.txt").decode().splitlines():
             checksum, path = line.split("  ", 1)
@@ -332,7 +343,7 @@ for ident, (name, digest, files) in expected.items():
             checksums[path] = checksum
         assert set(checksums) == set(files)
         for path, checksum in checksums.items():
-            original = subprocess.check_output(["git", "show", REPLACEMENT + ":" + path])
+            original = subprocess.check_output(["git", "show", EVIDENCE_SHA + ":" + path])
             current = subprocess.check_output(["git", "show", "HEAD:" + path])
             assert hashlib.sha256(original).hexdigest() == checksum
             assert hashlib.sha256(current).hexdigest() == checksum

@@ -1,0 +1,46 @@
+name: Keno candidate immutable schedule qualification
+on:
+  push:
+    branches: [bet/keno-candidate-exhaustive-qualification]
+    paths:
+      - 'contracts/src/bet/KenoPaytableAuthority420.sol'
+      - 'contracts/test/BetKenoVerticalSlice420.t.sol'
+      - '.github/workflows/keno-candidate-exhaustive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Verify candidate fixture equals ledger
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from fractions import Fraction
+          from pathlib import Path
+          c=json.loads(Path('contracts/config/420bet-keno-v1-paytable-candidate.json').read_text())
+          s=Path('contracts/test/BetKenoVerticalSlice420.t.sol').read_text().split('function _candidateSchedule()')[1].split('function testCandidate')[0]
+          actual={(int(n),int(h)):int(v) for n,h,v in re.findall(r'bps\[(\d+)\]\[(\d+)\] = (\d+);',s)}
+          expected={(int(n),int(h)):int(Fraction(v)*10000) for n,row in c['paytable'].items() for h,v in row.items()}
+          assert actual==expected
+          assert c['approval']['independentReviewer'] is None and c['approval']['approvedRulesetHash'] is None
+          PY
+      - name: Qualify affected authority and candidate cases
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          scope="$(mktemp -d "$PWD/.keno-candidate.XXXXXX")"
+          trap 'rm -rf "$scope"' EXIT
+          cp test/BetKenoVerticalSlice420.t.sol "$scope/"
+          export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
+          mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          forge test --match-contract '^BetKenoVerticalSlice420Test$' --json > "$RUNNER_TEMP/keno.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); r={k:v for s in d.values() for k,v in s["test_results"].items()}; print(r.keys()); assert len(r)==5 and all(v["status"]=="Success" for v in r.values())' "$RUNNER_TEMP/keno.json"

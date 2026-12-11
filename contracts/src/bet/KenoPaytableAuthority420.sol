@@ -41,6 +41,7 @@ contract KenoPaytableAuthority420 {
         if (!authorization.isAuthorized(msg.sender, BetIds420.ACTION_GAME_ACTIVATE,
             authorization.scopeForGame(keccak256("420BET.GAME.KENO"), gameVersionId), 0))
             revert Unauthorized();
+        for (uint256 h=0;h<=10;++h) if (multipliers[0][h]!=0) revert InvalidSchedule();
         for (uint256 n=1;n<=10;++n) {
             uint256 maxMultiplier;
             for (uint256 h=0;h<=10;++h) {
@@ -68,15 +69,21 @@ contract KenoPaytableAuthority420 {
         if (!activated) revert NotActivated();
         KenoV1420 keno=KenoV1420(kenoAddress);
         if (keno.gameVersionId()!=gameVersionId || keno.rulesetId()!=rulesetId ||
+            keno.gameId()!=keccak256("420BET.GAME.KENO") ||
             stake==0 || paramsHash!=keno.hashParams(params)) revert InvalidSchedule();
         uint256 maximum;
         for (uint8 h=0;h<=10;++h) {
             uint256 expected= h<=params.pickCount
-                ? stake*_multiplierBps[params.pickCount][h]/10_000 : 0;
+                ? _gross(stake,_multiplierBps[params.pickCount][h]) : 0;
             if (params.grossPayoutByHits[h]!=expected) revert InvalidSchedule();
             if (expected>maximum) maximum=expected;
         }
         if (maximum==0 || maximum!=maxGrossPayout ||
             keno.requiredMaxGrossPayout(stake,params)!=maximum) revert InvalidSchedule();
+    }
+    // Floor in smallest asset units without overflowing the intermediate stake * bps.
+    function _gross(uint256 stake,uint256 bps) private pure returns(uint256) {
+        return (stake/10_000)*bps + (stake%10_000)* (bps/10_000)
+            + ((stake%10_000)*(bps%10_000))/10_000;
     }
 }

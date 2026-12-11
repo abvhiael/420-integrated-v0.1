@@ -20,8 +20,8 @@ try{for(const [label,width,height,touch] of [['desktop',1280,720,false],['large'
   if(await game.getAttribute('data-phase')==='finished')break;
   const control=game.locator('button[data-eu-action]:enabled').first();await control.waitFor({timeout:60000});if(await control.getAttribute('data-eu-action')==='rematch')break;
   const rev=await game.getAttribute('data-revision');if(touch)await control.tap();else await control.click();
-  await page.waitForFunction(r=>document.querySelector('.eu-game')?.dataset.revision!==r,rev,{timeout:10000});actions++;assert.equal(page.url(),initial);assert.ok(await handle.evaluate(e=>e.isConnected));
+  await page.locator('.eu-game:not([data-revision="'+rev+'"])').waitFor({timeout:10000});actions++;assert.equal(page.url(),initial);assert.ok(await handle.evaluate(e=>e.isConnected));
  }
- assert.ok(actions>0);if(label==='desktop'){assert.equal(await game.getAttribute('data-phase'),'finished');await page.screenshot({path:out+'/completed-match.png'});await game.getByRole('button',{name:'Rematch'}).click();assert.notEqual(await game.getAttribute('data-phase'),'finished');}
+ assert.ok(actions>0);if(label==='desktop'){assert.equal(await game.getAttribute('data-phase'),'finished');await page.screenshot({path:out+'/completed-match.png'});await game.getByRole('button',{name:'Rematch'}).click();await page.locator('.eu-game:not([data-phase="finished"])').waitFor({timeout:10000});}
  assert.deepEqual(errors,[]);console.log(label+' PASS '+actions+' actions '+JSON.stringify(dims));await context.close();
 }}finally{await browser.close();await new Promise(r=>server.close(r));}

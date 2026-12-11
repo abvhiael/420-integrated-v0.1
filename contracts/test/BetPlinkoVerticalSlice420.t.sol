@@ -369,6 +369,17 @@ contract BetPlinkoVerticalSlice420Test {
             if (((result.pathBits >> row) & 1) == 1) counted += 1;
         }
         require(counted == result.rightMoves, "path count mismatch");
+        uint16 expectedPath;
+        uint8 expectedBucket;
+        for (uint8 row=0;row<12;++row) {
+            if (uint256(keccak256(abi.encode(keccak256("420.BET.PLINKO.V1.PATH"),
+                wagerId,GAME_V1,RULESET,root,row))) % 2 != 0) {
+                expectedPath += uint16(2 ** uint256(row));
+                ++expectedBucket;
+            }
+        }
+        require(result.pathBits==expectedPath && result.bucket==expectedBucket,"independent path");
+        require(result.grossPayout==params.grossPayoutByBucket[expectedBucket],"independent gross");
 
         if (result.grossPayout == 0) {
             require(result.outcome == BetTypes420.TerminalOutcome.LOSS, "loss mismatch");
@@ -436,4 +447,80 @@ contract BetPlinkoVerticalSlice420Test {
         require(s.accounting.getVault(VAULT).activeReservedLiability == 0, "accounting reserve changed");
     }
 
+
+    function testPlinkoAllBucketsImmutableScheduleAndRounding() public {
+        Suite memory s = _deploy();
+        PlinkoPaytableAuthority420 authority=PlinkoPaytableAuthority420(s.wagerRouter.plinkoAuthority(GAME_V1));
+        uint256[13] memory bps=[uint256(100000),50000,20000,10000,0,0,0,0,0,10000,20000,50000,100000];
+        require(authority.activated() && authority.scheduleHash()==keccak256(abi.encode(bps)),"schedule binding");
+        PlinkoV1420.Params memory p;
+        uint256 stake=10003;
+        for(uint8 b=0;b<13;++b) {
+            require(authority.multiplier(b)==bps[b],"bucket schedule");
+            p.grossPayoutByBucket[b]=stake*bps[b]/10000;
+        }
+        uint256 maximum=stake*10;
+        authority.verify(stake,maximum,s.plinko.hashParams(p),p,address(s.plinko));
+        for(uint8 b=0;b<13;++b) {
+            ++p.grossPayoutByBucket[b];
+            bytes32 hash=s.plinko.hashParams(p);
+            vm.expectRevert(PlinkoPaytableAuthority420.InvalidSchedule.selector);
+            authority.verify(stake,maximum,hash,p,address(s.plinko));
+            --p.grossPayoutByBucket[b];
+        }
+        bytes32 validHash=s.plinko.hashParams(p);
+        vm.expectRevert(PlinkoPaytableAuthority420.InvalidSchedule.selector);
+        authority.verify(stake,maximum+1,validHash,p,address(s.plinko));
+        vm.expectRevert(PlinkoPaytableAuthority420.AlreadyActivated.selector);
+        vm.prank(ADMIN); authority.activate(bps);
+        PlinkoPaytableAuthority420 pending=new PlinkoPaytableAuthority420(address(s.auth),GAME_V1,RULESET,
+            keccak256("plinko/test/fractional"),keccak256("plinko/test/fractional/manifest"),keccak256(abi.encode(bps)));
+        vm.expectRevert(PlinkoPaytableAuthority420.NotActivated.selector);
+        pending.verify(stake,maximum,validHash,p,address(s.plinko));
+        vm.expectRevert(PlinkoPaytableAuthority420.Unauthorized.selector);
+        vm.prank(PLAYER); pending.activate(bps);
+        vm.prank(ADMIN); pending.activate(bps);
+        vm.expectRevert(WagerRouter420.PlinkoAuthorityAlreadyBound.selector);
+        vm.prank(ADMIN); s.wagerRouter.bindPlinkoPaytable(GAME_V1,address(s.plinko),address(pending));
+    }
+
+    function testPlinkoFractionalRoundingAndLargeRepresentableGross() public {
+        Suite memory s=_deploy();
+        uint256[13] memory bps;
+        bps[0]=15001;
+        PlinkoPaytableAuthority420 authority=new PlinkoPaytableAuthority420(address(s.auth),GAME_V1,RULESET,
+            keccak256("plinko/fractional"),keccak256("plinko/fractional/manifest"),keccak256(abi.encode(bps)));
+        vm.prank(ADMIN); authority.activate(bps);
+        PlinkoV1420.Params memory p;
+        p.grossPayoutByBucket[0]=15005;
+        authority.verify(10003,15005,s.plinko.hashParams(p),p,address(s.plinko));
+        uint256 stake=type(uint256).max/2;
+        uint256 gross=stake+stake/2+stake/10000;
+        // stake is odd; combine remainders before rounding.
+        gross=stake+stake/2+stake/10000+((stake%2)*5000+stake%10000)/10000;
+        p.grossPayoutByBucket[0]=gross;
+        authority.verify(stake,gross,s.plinko.hashParams(p),p,address(s.plinko));
+    }
+
+    function testPlinkoFundedReserveCeiling() public {
+        Suite memory s=_deploy();
+        uint256 stake=100 ether+1;
+        PlinkoV1420.Params memory p=_params();
+        for(uint8 b=0;b<13;++b) p.grossPayoutByBucket[b]=p.grossPayoutByBucket[b]/100 ether*stake;
+        _allow(s,PLAYER,BetIds420.ACTION_PLACE,s.auth.scopeForGame(GAME,GAME_V1));
+        s.token.mint(PLAYER,stake);
+        vm.prank(PLAYER); s.token.approve(address(s.vault),stake);
+        WagerRouter420.AcceptanceRequest memory req=WagerRouter420.AcceptanceRequest(
+            OPERATOR,GAME_V1,stake,stake*10,s.plinko.hashParams(p),bytes32(0),uint64(block.timestamp+1 hours));
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        vm.prank(PLAYER); s.wagerRouter.placePlinkoWager(req,p);
+        require(s.token.balanceOf(PLAYER)==stake && s.vault.activeWagerStakeEscrow()==0 &&
+            s.risk.reservedByVault(VAULT)==0 && s.wagerRouter.nextNonce(PLAYER)==0,"ceiling changed custody");
+        p=_params(); req.stake=100 ether; req.maxGrossPayout=1000 ether; req.paramsHash=s.plinko.hashParams(p);
+        vm.prank(PLAYER);
+        (bytes32 id,uint256 liability)=s.wagerRouter.placePlinkoWager(req,p);
+        require(liability==900 ether && s.vault.wagerStakeEscrow(id)==100 ether &&
+            s.risk.reservedByVault(VAULT)==liability &&
+            s.accounting.getVault(VAULT).activeReservedLiability==liability,"full reserve");
+    }
 }

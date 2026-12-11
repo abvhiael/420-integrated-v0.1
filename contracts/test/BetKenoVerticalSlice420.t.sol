@@ -131,7 +131,9 @@ contract BetKenoVerticalSlice420Test {
         params.grossPayoutByHits[5] = 5_000 ether;
     }
 
-    function _deploy() private returns (Suite memory s) {
+    function _deploy() private returns (Suite memory s) { return _deployWithSchedule(false); }
+
+    function _deployWithSchedule(bool candidate) private returns (Suite memory s) {
         s.caps = new MockCapabilityRegistryBetKenoVerticalSlice420();
         s.auth = new BetAuthorization420(address(s.caps));
         s.modules = new BetModuleRegistry420(address(s.auth));
@@ -174,6 +176,7 @@ contract BetKenoVerticalSlice420Test {
         bps[5][3]=20_000;
         bps[5][4]=100_000;
         bps[5][5]=500_000;
+        if (candidate) bps = _candidateSchedule();
         KenoPaytableAuthority420 paytable = new KenoPaytableAuthority420(
             address(s.auth), GAME_V1, RULESET, keccak256("keno/test-schedule/v1"),
             keccak256("keno/test-schedule-manifest"), keccak256(abi.encode(bps)));
@@ -475,4 +478,102 @@ contract BetKenoVerticalSlice420Test {
         s.wagerRouter.bindKenoPaytable(GAME_V1,address(s.keno),address(pending));
     }
 
+
+    // Candidate is deliberately activated ONLY by the isolated test authority.
+    function _candidateSchedule() private pure returns(uint256[11][11] memory bps) {
+        bps[1][1] = 36000;
+        bps[2][2] = 150000;
+        bps[3][2] = 20000;
+        bps[3][3] = 450000;
+        bps[4][2] = 10000;
+        bps[4][3] = 90000;
+        bps[4][4] = 1000000;
+        bps[5][3] = 30000;
+        bps[5][4] = 250000;
+        bps[5][5] = 5500000;
+        bps[6][3] = 20000;
+        bps[6][4] = 80000;
+        bps[6][5] = 800000;
+        bps[6][6] = 12000000;
+        bps[7][4] = 30000;
+        bps[7][5] = 250000;
+        bps[7][6] = 4500000;
+        bps[7][7] = 80000000;
+        bps[8][4] = 20000;
+        bps[8][5] = 120000;
+        bps[8][6] = 1000000;
+        bps[8][7] = 14000000;
+        bps[8][8] = 140000000;
+        bps[9][4] = 20000;
+        bps[9][5] = 80000;
+        bps[9][6] = 300000;
+        bps[9][7] = 2600000;
+        bps[9][8] = 22000000;
+        bps[9][9] = 200000000;
+        bps[10][5] = 30000;
+        bps[10][6] = 270000;
+        bps[10][7] = 1300000;
+        bps[10][8] = 12000000;
+        bps[10][9] = 100000000;
+        bps[10][10] = 200000000;
+    }
+
+    function testCandidateAllSixtyFiveLegalHitsAndRounding() public {
+        Suite memory s = _deployWithSchedule(true);
+        KenoPaytableAuthority420 authority = KenoPaytableAuthority420(s.wagerRouter.kenoAuthority(GAME_V1));
+        uint256[11][11] memory bps = _candidateSchedule();
+        require(authority.scheduleHash() == keccak256(abi.encode(bps)) && authority.activated(), "test binding");
+        uint256 stake = 10003;
+        for (uint8 n=1;n<=10;++n) {
+            KenoV1420.Params memory p;
+            p.pickCount=n;
+            uint256 maxGross;
+            for(uint8 j=0;j<n;++j) p.picks[j]=j+1;
+            for(uint8 h=0;h<=n;++h) {
+                require(authority.multiplier(n,h)==bps[n][h], "candidate row");
+                uint256 gross=stake*bps[n][h]/10000;
+                p.grossPayoutByHits[h]=gross;
+                if(gross>maxGross) maxGross=gross;
+            }
+            authority.verify(stake,maxGross,s.keno.hashParams(p),p,address(s.keno));
+            for(uint8 h=0;h<=n;++h) {
+                if(h==0) continue; // zero-hit positive payout is rejected by engine validation
+                ++p.grossPayoutByHits[h];
+                bytes32 commitment=s.keno.hashParams(p);
+                vm.expectRevert(KenoPaytableAuthority420.InvalidSchedule.selector);
+                authority.verify(stake,maxGross,commitment,p,address(s.keno));
+                --p.grossPayoutByHits[h];
+            }
+            bytes32 correct=s.keno.hashParams(p);
+            vm.expectRevert(KenoPaytableAuthority420.InvalidSchedule.selector);
+            authority.verify(stake,maxGross+1,correct,p,address(s.keno));
+        }
+    }
+
+    function testCandidateFundedReserveCeiling() public {
+        Suite memory s = _deployWithSchedule(true);
+        uint256[11][11] memory bps = _candidateSchedule();
+        KenoV1420.Params memory p;
+        p.pickCount=10;
+        for(uint8 j=0;j<10;++j) p.picks[j]=j+1;
+        uint256 stake=1 ether;
+        for(uint8 h=0;h<=10;++h) p.grossPayoutByHits[h]=stake*bps[10][h]/10000;
+        _allow(s,PLAYER,BetIds420.ACTION_PLACE,s.auth.scopeForGame(GAME,GAME_V1));
+        s.token.mint(PLAYER,stake);
+        vm.prank(PLAYER); s.token.approve(address(s.vault),stake);
+        WagerRouter420.AcceptanceRequest memory req=WagerRouter420.AcceptanceRequest(
+            OPERATOR,GAME_V1,stake,20000 ether,s.keno.hashParams(p),bytes32(0),uint64(block.timestamp+1 hours));
+        vm.expectRevert(RiskManager420.LimitExceeded.selector);
+        vm.prank(PLAYER); s.wagerRouter.placeKenoWager(req,p);
+        require(s.token.balanceOf(PLAYER)==stake && s.vault.activeWagerStakeEscrow()==0 &&
+            s.risk.reservedByVault(VAULT)==0 && s.wagerRouter.nextNonce(PLAYER)==0,"ceiling changed custody");
+        stake=0.2 ether;
+        for(uint8 h=0;h<=10;++h) p.grossPayoutByHits[h]=stake*bps[10][h]/10000;
+        req.stake=stake; req.maxGrossPayout=4000 ether; req.paramsHash=s.keno.hashParams(p);
+        vm.prank(PLAYER);
+        (bytes32 id,uint256 liability)=s.wagerRouter.placeKenoWager(req,p);
+        require(liability==4000 ether-stake && s.vault.wagerStakeEscrow(id)==stake &&
+            s.risk.reservedByVault(VAULT)==liability &&
+            s.accounting.getVault(VAULT).activeReservedLiability==liability,"full reserve");
+    }
 }

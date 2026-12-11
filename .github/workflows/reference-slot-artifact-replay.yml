@@ -1,0 +1,55 @@
+name: Reference slot artifact and retrigger replay
+on:
+  push:
+    branches: [bet/reference-slot-artifact-replay]
+    paths:
+      - 'contracts/src/bet/ReferenceSlotTermsAuthority420.sol'
+      - 'contracts/test/BetReferenceSlotVerticalSlice420.t.sol'
+      - '.github/workflows/reference-slot-artifact-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Qualify affected reference slot integration
+        working-directory: contracts
+        run: |
+          set -euo pipefail
+          scope="$(mktemp -d "$PWD/.slot-replay.XXXXXX")"
+          trap 'rm -rf "$scope"' EXIT
+          cp test/BetReferenceSlotVerticalSlice420.t.sol "$scope/"
+          export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
+          mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          set +e
+          forge test --match-contract '^BetReferenceSlotVerticalSlice420Test$' --json > "$RUNNER_TEMP/slot.json"
+          rc=$?
+          set -e
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"slot.json"
+          try:
+              d=json.loads(p.read_text())
+              r={k:v for s in d.values() for k,v in s["test_results"].items()}
+              for k,v in r.items(): print(k,v.get("status"),v.get("reason"))
+              assert len(r)==4 and all(v["status"]=="Success" for v in r.values())
+          except Exception:
+              print(p.read_text())
+              raise
+          PY
+          test "$rc" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-slot-foundry-results
+          path: ${{ runner.temp }}/slot.json
+          if-no-files-found: warn

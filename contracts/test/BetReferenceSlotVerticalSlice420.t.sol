@@ -124,7 +124,9 @@ contract BetReferenceSlotVerticalSlice420Test {
         p.maxGrossPayout = 5_000 ether;
     }
 
-    function _deploy() private returns (Suite memory s) {
+    function _deploy() private returns (Suite memory s) { return _deployWithParams(_params()); }
+
+    function _deployWithParams(ReferenceSlotV1420.Params memory p) private returns (Suite memory s) {
         s.caps = new MockCapabilityRegistryBetReferenceSlotVerticalSlice420();
         s.auth = new BetAuthorization420(address(s.caps));
         s.modules = new BetModuleRegistry420(address(s.auth));
@@ -152,7 +154,7 @@ contract BetReferenceSlotVerticalSlice420Test {
         _allow(s, address(s.risk), BetIds420.ACTION_VAULT_RESERVE_LIABILITY, s.auth.scopeForVault(VAULT));
         _allow(s, address(s.risk), BetIds420.ACTION_VAULT_RELEASE_LIABILITY, s.auth.scopeForVault(VAULT));
 
-        _seedProfiles(s); _seedAccess(s); _seedModuleGameOperator(s); _bindSlotTerms(s); _seedEconomics(s); _seedRisk(s); _seedRandomness(s); _seedLiquidity(s, 20_000 ether);
+        _seedProfiles(s); _seedAccess(s); _seedModuleGameOperator(s); _bindSlotTerms(s,p); _seedEconomics(s); _seedRisk(s); _seedRandomness(s); _seedLiquidity(s, 20_000 ether);
 
         _allow(s, address(s.wagerRouter), BetIds420.ACTION_ACCESS_RECORD, s.auth.scopeForProfile(ACCESS));
         _allow(s, address(s.wagerRouter), BetIds420.ACTION_ECONOMICS_BIND, s.auth.scopeForGameVersion(GAME_V1));
@@ -164,17 +166,19 @@ contract BetReferenceSlotVerticalSlice420Test {
         _allow(s, address(s.settlement), BetIds420.ACTION_ECONOMICS_FINALIZE, s.auth.scopeForGameVersion(GAME_V1));
     }
 
-    function _bindSlotTerms(Suite memory s) private {
+    function _bindSlotTerms(Suite memory s, ReferenceSlotV1420.Params memory p) private {
+        bytes32 reels = keccak256(abi.encode(p.baseReels,p.featureReels));
+        bytes32 paytable = keccak256(abi.encode(p.payoutPerWay,p.scatter3,p.scatter4,p.scatter5,p.maxGrossPayout));
         BetSlotArtifactRegistry420 artifacts = new BetSlotArtifactRegistry420(address(s.auth), address(s.games));
         _allow(s, ADMIN, BetIds420.ACTION_SLOT_ARTIFACT_REGISTER, s.auth.scopeForGame(GAME, GAME_V1));
         vm.prank(ADMIN);
-        artifacts.registerSlotArtifacts(GAME_V1, keccak256("slot/test/reels"),
-            keccak256("slot/test/paytable"), keccak256("slot/test/rtp"),
+        artifacts.registerSlotArtifacts(GAME_V1, reels,
+            paytable, keccak256("slot/test/rtp"),
             keccak256("slot/test/liability"), 500_000);
         ReferenceSlotTermsAuthority420 terms = new ReferenceSlotTermsAuthority420(
             address(s.auth), address(artifacts), GAME_V1, RULESET,
-            s.slot.hashParams(_params()), keccak256("slot/test/reels"),
-            keccak256("slot/test/paytable"), keccak256("slot/test/rtp"),
+            s.slot.hashParams(p), reels,
+            paytable, keccak256("slot/test/rtp"),
             keccak256("slot/test/liability"), 500_000);
         vm.prank(ADMIN); terms.activate();
         vm.prank(ADMIN); s.wagerRouter.bindSlotTerms(GAME_V1, address(s.slot), address(terms));
@@ -325,4 +329,57 @@ contract BetReferenceSlotVerticalSlice420Test {
         require(s.accounting.getVault(VAULT).activeReservedLiability == 0, "liability reserved");
     }
 
+
+    function testArtifactMismatchRejectsOtherwiseCommittedTerms() public {
+        Suite memory s=_deploy();
+        ReferenceSlotV1420.Params memory p=_params();
+        BetSlotArtifactRegistry420 artifacts=new BetSlotArtifactRegistry420(address(s.auth),address(s.games));
+        bytes32 wrong=keccak256("unrelated reels");
+        bytes32 pay=keccak256(abi.encode(p.payoutPerWay,p.scatter3,p.scatter4,p.scatter5,p.maxGrossPayout));
+        bytes32 rtp=keccak256("test rtp");
+        bytes32 risk=keccak256("test risk");
+        bytes32 terms=s.slot.hashParams(p);
+        vm.prank(ADMIN); artifacts.registerSlotArtifacts(GAME_V1,wrong,pay,rtp,risk,500000);
+        ReferenceSlotTermsAuthority420 authority=new ReferenceSlotTermsAuthority420(address(s.auth),address(artifacts),
+            GAME_V1,RULESET,terms,wrong,pay,rtp,risk,500000);
+        vm.prank(ADMIN); authority.activate();
+        vm.expectRevert(ReferenceSlotTermsAuthority420.InvalidTerms.selector);
+        authority.verify(100 ether,5000 ether,terms,p,address(s.slot));
+    }
+
+    function testMaximumRetriggersCappedFundedTerminalReplay() public {
+        ReferenceSlotV1420.Params memory p=_params();
+        for(uint16 pos=0;pos<32;++pos) for(uint8 reel=0;reel<5;++reel) {
+            p.baseReels[pos][reel]=6;
+            p.featureReels[pos][reel]=6;
+        }
+        Suite memory s=_deployWithParams(p);
+        uint256 stake=100 ether;
+        _allow(s,PLAYER,BetIds420.ACTION_PLACE,s.auth.scopeForGame(GAME,GAME_V1));
+        s.token.mint(PLAYER,stake);
+        vm.prank(PLAYER); s.token.approve(address(s.vault),stake);
+        WagerRouter420.AcceptanceRequest memory req=WagerRouter420.AcceptanceRequest(
+            OPERATOR,GAME_V1,stake,5000 ether,s.slot.hashParams(p),bytes32(0),uint64(block.timestamp+1 hours));
+        vm.prank(PLAYER); (bytes32 id,uint256 reserve)=s.wagerRouter.placeSlotWager(req,p);
+        require(reserve==4900 ether && s.accounting.getVault(VAULT).activeReservedLiability==reserve,"reserve");
+        _allow(s,REQUESTER,BetIds420.ACTION_RANDOMNESS_REQUEST,s.auth.scopeForWager(id));
+        vm.prank(REQUESTER); s.randomness.requestRandomness(id,keccak256("slot/spin/0"));
+        _allow(s,RANDOMNESS_PROVIDER,BetIds420.ACTION_RANDOMNESS_FULFILL,s.auth.scopeForWager(id));
+        bytes32 root=CanonicalBetFixture.resolve(s.randomness,RANDOMNESS_PROVIDER,id,keccak256("slot/retrigger/entropy"));
+        ReferenceSlotV1420.Result memory r=s.slot.resolve(id,p);
+        require(r.baseScatterCount==20 && r.basePayout==500 ether,"base award");
+        require(r.freeSpinsPlayed==12 && r.retriggers==2 && r.featurePayout==12000 ether,"feature replay");
+        require(r.capped && r.grossPayout==5000 ether && r.outcome==BetTypes420.TerminalOutcome.WIN,"terminal cap");
+        for(uint8 reel=0;reel<5;++reel) {
+            uint16 expected=uint16(uint256(keccak256(abi.encode(keccak256("420.BET.SLOT.RANDOM.STREAM.V1"),
+                root,id,GAME_V1,RULESET,keccak256("420.BET.SLOT.PHASE.BASE"),uint16(0),reel)))%32);
+            require(r.baseStops[reel]==expected,"independent stop");
+        }
+        _allow(s,SETTLER,BetIds420.ACTION_SETTLE,s.auth.scopeForWager(id));
+        _allow(s,address(s.settlement),BetIds420.ACTION_WAGER_SETTLE_RECORD,s.auth.scopeForWager(id));
+        vm.prank(SETTLER); s.settlement.settleSlot(id,p);
+        require(s.registry.getSettlement(id).grossPayout==5000 ether && s.token.balanceOf(PLAYER)==5000 ether,"terminal custody");
+        require(s.accounting.getVault(VAULT).activeReservedLiability==0 && s.vault.activeWagerStakeEscrow()==0,"released");
+        require(keccak256(abi.encode(s.slot.resolve(id,p)))==keccak256(abi.encode(r)),"immutable replay");
+    }
 }

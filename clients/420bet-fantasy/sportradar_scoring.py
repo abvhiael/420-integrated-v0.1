@@ -70,7 +70,18 @@ def bootstrap_mapping(summary):
             "scheduled":summary["scheduled"],"rows":sorted(rows,key=lambda p:p["athlete"]),"mode":"historical-replay-not-preentry-evidence"}
 
 
-def normalise(records, mapping, as_of, cutoff):
+def normalise(records, mapping, as_of, cutoff, identity=None):
+    identity_result=None
+    mode=mapping.get("mode")
+    if mode=="frozen-preentry":
+        if identity is None:fail("independent frozen identity evidence required")
+        from official_identity import verify_event_identity
+        context=identity["context"]
+        frozen_at=context["frozenAt"]
+        if type(frozen_at) is not int or not 0<frozen_at<context["lockAt"] or frozen_at>as_of:fail("invalid identity freeze time")
+        if context["lockAt"]>timestamp(mapping["scheduled"]):fail("identity lock after scheduled start")
+        identity_result=verify_event_identity(mapping,identity["approvals"],identity["policy"],context,frozen_at)
+    elif mode!="historical-replay-not-preentry-evidence":fail("unsupported mapping mode")
     if type(as_of) is not int or type(cutoff) is not int or not 0<as_of<2**64 or not 0<cutoff<2**64:fail("invalid revision time")
     if set(records)!={"summary","pbp","time-on-ice"}:fail("all three captures required")
     gid=mapping.get("providerGameID");endpoint("summary",gid)
@@ -88,6 +99,10 @@ def normalise(records, mapping, as_of, cutoff):
         if not re.fullmatch(r"[0-9a-f]{64}",meta.get("bodySHA256","")):fail("invalid capture digest")
         raw[kind]=data;digests.append((kind,meta["bodySHA256"]))
     summary,pbp,ice=(raw[k] for k in ("summary","pbp","time-on-ice"))
+    if identity_result:
+        for side in ("home","away"):
+            if summary[side]["id"]!=mapping["provider"+side.capitalize()+"TeamID"]:fail("frozen provider team mismatch")
+        if timestamp(mapping["scheduled"])<identity["context"]["lockAt"]:fail("frozen schedule mismatch")
     start=timestamp(summary.get("start_time"));end=timestamp(summary.get("end_time"))
     if not 0<start<end<cutoff or as_of<end:fail("game not eligible within fixed cutoff")
     duration=seconds(summary.get("total_game_duration"))
@@ -222,15 +237,15 @@ def normalise(records, mapping, as_of, cutoff):
     evidence=k256(encode(["bytes32","bytes32","bytes32[]"],[EVIDENCE_DOMAIN,mapping_hash,[bytes.fromhex(h) for _,h in sorted(digests)]]))
     return {"providerGameID":gid,"game":mapping["game"],"scheduled":timestamp(mapping["scheduled"]),"actualStart":start,"finalAt":end,"decidedAt":end,
             "asOf":as_of,"cutoff":cutoff,"mappingMode":mapping.get("mode","unspecified"),"evidence":"0x"+evidence.hex(),"mappingHash":"0x"+mapping_hash.hex(),"rows":sorted(output,key=lambda r:r["athlete"]),
-            "upstreamSources":1,"oracleAccepted":False,"sourceValidation":"summary/PBP/ice-time cross-check; single upstream"}
+            "identityVerification":identity_result,"identityContext":identity["context"] if identity_result else None,"upstreamSources":1,"oracleAccepted":False,"sourceValidation":"summary/PBP/ice-time cross-check; single upstream"}
 
 
-def normalise_captures(summary,pbp,ice,mapping,as_of,cutoff):
+def normalise_captures(summary,pbp,ice,mapping,as_of,cutoff,identity=None):
     records={kind:load_capture(path) for kind,path in (("summary",summary),("pbp",pbp),("time-on-ice",ice))}
-    return normalise(records,mapping,as_of,cutoff)
+    return normalise(records,mapping,as_of,cutoff,identity)
 
 
-def oracle_plan(games, chain_id, slate_book, slate, manifest, feed, revision, as_of):
+def oracle_plan(games, chain_id, slate_book, slate, manifest, feed, revision, as_of, *, official=False):
     """ABI calldata for real router observations, resolve and verifyStats calls.
 
     Operators must read actual immutable slate/manifest/feed context on chain,
@@ -244,6 +259,10 @@ def oracle_plan(games, chain_id, slate_book, slate, manifest, feed, revision, as
     s,m,f=b32(slate),b32(manifest),b32(feed)
     rows=[];results=[];ids=set();gameids=set()
     for game in games:
+        if official or game.get("mappingMode")=="frozen-preentry":
+            verified=game.get("identityVerification") or {}
+            ctx=game.get("identityContext") or {}
+            if not verified.get("identityVerified") or verified.get("mappingHash")!=game.get("mappingHash") or ctx.get("chainID")!=chain_id or ctx.get("slateBook","").lower()!=slate_book.lower() or ctx.get("slate")!=slate or ctx.get("manifest")!=manifest or ctx.get("game")!=game["game"]:fail("identity evidence not bound to exact slate context")
         if game["game"] in gameids or game["asOf"]!=as_of:fail("mixed or duplicate game revision")
         if as_of>=game["cutoff"]:fail("report after fixed scoring cutoff")
         gameids.add(game["game"])
@@ -282,12 +301,12 @@ def observation_calldata(plan, phase, provider, observation, observed_at, confid
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--summary",required=True);p.add_argument("--pbp",required=True);p.add_argument("--ice",required=True);p.add_argument("--mapping",required=True);p.add_argument("--as-of",required=True,type=int);p.add_argument("--cutoff",required=True,type=int);p.add_argument("--output",required=True);p.add_argument("--context",help="JSON chainID/slateBook/slate/manifest/feed/revision read from the target chain");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--summary",required=True);p.add_argument("--pbp",required=True);p.add_argument("--ice",required=True);p.add_argument("--mapping",required=True);p.add_argument("--as-of",required=True,type=int);p.add_argument("--cutoff",required=True,type=int);p.add_argument("--output",required=True);p.add_argument("--identity",help="Governance-approved frozen identity bundle; historical replay is non-live");p.add_argument("--context",help="JSON chainID/slateBook/slate/manifest/feed/revision read from the target chain");a=p.parse_args()
     try:
-        result=normalise_captures(a.summary,a.pbp,a.ice,json.loads(Path(a.mapping).read_text()),a.as_of,a.cutoff)
+        result=normalise_captures(a.summary,a.pbp,a.ice,json.loads(Path(a.mapping).read_text()),a.as_of,a.cutoff,json.loads(Path(a.identity).read_text()) if a.identity else None)
         if a.context:
             context=json.loads(Path(a.context).read_text())
-            result={"normalized":result,"oraclePlan":oracle_plan([result],context["chainID"],context["slateBook"],context["slate"],context["manifest"],context["feed"],context["revision"],a.as_of)}
+            result={"normalized":result,"oraclePlan":oracle_plan([result],context["chainID"],context["slateBook"],context["slate"],context["manifest"],context["feed"],context["revision"],a.as_of,official=context.get("official",False))}
         Path(a.output).write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
         print(json.dumps({"validatedAthletes":len(result.get("normalized",result)["rows"]),"evidence":result.get("normalized",result)["evidence"],"oracleAccepted":False}))
     except (CaptureError,ValueError,KeyError,TypeError) as e:raise SystemExit("normalization rejected: "+str(e))

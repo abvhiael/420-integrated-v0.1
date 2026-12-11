@@ -291,6 +291,17 @@ class FundedFormats(LocalFixture):
                 else:self.tx(c['host'].functions.recover(c['pool']));c['canceled']=True;c['precredited']={self.admin:c['prize']}
                 self.tx(self.disputes.functions.collectBond(c['claim']))
 
+    def finalize_current(self, child, feed):
+        # House children share the configured feed but have distinct frozen digests.
+        # Submit the exact current child digest using both authorized fixture operators.
+        # Never replace the accepted digest or bypass the contract's finality check.
+        candidate=self.disputes.functions.poolOf(child).call()[8]
+        if not self.disputes.functions.candidateSourceCurrent(child).call():
+            self.report(feed,candidate)
+        if not self.disputes.functions.candidateSourceCurrent(child).call():
+            raise AssertionError('current child candidate quorum not restored')
+        self.tx(self.disputes.functions.finalize(child))
+
     def finish(self):
         self.advance(self.start+2000+2*86400+2000)
         for c in self.cases:
@@ -299,7 +310,7 @@ class FundedFormats(LocalFixture):
             if c['kind']==4:
                 for i in range(1,c['users']+1):
                     if not c.get('houseCanceled'):
-                        child=host.functions.houseDisputeId(c['pool'],i).call();self.tx(self.disputes.functions.finalize(child));self.tx(host.functions.settleHouse(c['pool'],i));self.reject(c['label']+' duplicate house settlement',host.functions.settleHouse(c['pool'],i))
+                        child=host.functions.houseDisputeId(c['pool'],i).call();self.finalize_current(child,c['candidateFeed']);self.tx(host.functions.settleHouse(c['pool'],i));self.reject(c['label']+' duplicate house settlement',host.functions.settleHouse(c['pool'],i))
                     if host.functions.entryOf(c['pool'],i).call()[16]!=c['stake']*(1 if c.get('houseCanceled') else c['expected'][i-1][2]):raise AssertionError('quoted gross payout/refund mismatch')
                 self.tx(host.functions.releaseHouseBankroll(c['pool']))
                 expected_credit={row[0]:c['stake']*(1 if c.get('houseCanceled') else c['expected'][i][2]) for i,row in enumerate(c['entries'])}
@@ -308,7 +319,7 @@ class FundedFormats(LocalFixture):
                 expected_credit[self.admin]=c['stake']*6*c['users']+c['stake']*c['users']-sum(expected_credit.values())
             else:
                 if not c.get('canceled'):
-                    self.tx(self.disputes.functions.finalize(c['pool']));self.tx(host.functions.settle(c['pool']))
+                    self.finalize_current(c['pool'],c['candidateFeed']);self.tx(host.functions.settle(c['pool']))
                 for i in range(1,c['users']+1):self.tx(host.functions.collect(c['pool'],i));self.reject(c['label']+' duplicate collection',host.functions.collect(c['pool'],i))
                 if c.get('canceled'):
                     expected_credit={row[0]:c['stake'] for row in c['entries']};expected_credit[self.admin]=c['prize']

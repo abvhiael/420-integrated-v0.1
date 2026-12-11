@@ -32,6 +32,10 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_verify_sports_5d6_deployment.py'
       - name: Bounded Oracle hardening, real-router integration and inherited regression
         working-directory: contracts
+        env:
+          FOUNDRY_SRC: src/bet/sports
+          FOUNDRY_TEST: test/sports-5d6
+          FOUNDRY_SCRIPT: script/__empty__
         run: forge test --match-path 'test/sports-5d6/*.t.sol' -vvv
       - name: Assert production gate rejects incomplete prelaunch manifest
         shell: bash

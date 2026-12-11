@@ -143,6 +143,7 @@ contract SportsOracleOutcomeGate420Test is SportsFundedTickets420Test {
         _submit(_quote(1));
         _call(CONTROL, address(vault), abi.encodeCall(vault.deposit, (market, 2000)));
         SportsBetAcceptance420.Offer memory o = _offer(500);
+        o.fundingReceipt = vault.authorizationDigest(o, PLAYER);
         _fails(PLAYER, address(vault), abi.encodeCall(vault.fund, (o)));
         _bindGate();
         _call(CONTROL, address(vault), abi.encodeCall(vault.bindRiskGroup, (market, vault.correlationGroupFor(market), 1000)));

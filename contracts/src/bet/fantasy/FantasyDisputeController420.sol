@@ -260,7 +260,7 @@ contract FantasyDisputeController420 {
         IOracle420.ResultRead memory r = oracle.readResult(feed);
         if (
             r.resultHash != expected || r.updatedAt < earliest || r.updatedAt > block.timestamp
-                || r.agreeingSources == 0
+                || r.agreeingSources < 2 || r.confidenceBps < 9000 || r.updatedAt == 0
         ) revert InvalidEvidence();
     }
 
@@ -472,10 +472,22 @@ contract FantasyDisputeController420 {
         return p.state == PoolState.FINAL;
     }
 
+    /// Recheck the live canonical quorum before making the reviewed revision irrevocable.
+    function candidateSourceCurrent(bytes32 id) public view returns (bool) {
+        Pool storage p = pools[id];
+        if (p.candidate == bytes32(0)) return false;
+        try oracle.readResult(configs[id].candidateFeed) returns (IOracle420.ResultRead memory r) {
+            return r.resultHash == p.candidate && r.agreeingSources >= 2 && r.confidenceBps >= 9000
+                && r.updatedAt != 0 && r.updatedAt <= block.timestamp
+                && r.updatedAt >= p.correctionEnd - CORRECTION_WINDOW;
+        } catch { return false; }
+    }
+
     function _ready(bytes32 id) private view returns (bool) {
         Pool storage p = pools[id];
         if (!(p.state == PoolState.REVIEW && p.candidate != bytes32(0) && !p.invalidated && p.pending == 0
                     && block.timestamp >= p.reviewUntil && block.timestamp >= p.challengeEnd)) return false;
+        if (!candidateSourceCurrent(id)) return false;
         try IFantasyDisputeHost420(configs[id].host).candidateIsCurrent(id, p.candidate) returns (bool current) {
             return current;
         } catch {

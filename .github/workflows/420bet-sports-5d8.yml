@@ -21,4 +21,8 @@ jobs:
           version: v1.8.6
       - name: Scoped exposure, emergency and inherited regression
         working-directory: contracts
+        env:
+          FOUNDRY_SRC: src/bet/sports
+          FOUNDRY_TEST: test/sports-5d8
+          FOUNDRY_SCRIPT: script/__empty__
         run: forge test --match-path 'test/sports-5d8/*.t.sol' -vvv

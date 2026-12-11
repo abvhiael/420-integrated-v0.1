@@ -37,13 +37,13 @@ def normalized_format_tree(chain,book,id,manifest,revision,rows):
     root,proofs=merkle(leaves);return {'root':root,'facts':facts,'proofs':dict(zip(sorted(facts),proofs))}
 
 
-def normalise_extended_captures(summary,pbp,ice,mapping,as_of,cutoff):
+def normalise_extended_captures(summary,pbp,ice,mapping,as_of,cutoff,identity=None):
     records={kind:load_capture(path) for kind,path in [('summary',summary),('pbp',pbp),('time-on-ice',ice)]}
-    return normalise_extended(records,mapping,as_of,cutoff)
+    return normalise_extended(records,mapping,as_of,cutoff,identity)
 
 
-def normalise_extended(records,mapping,as_of,cutoff):
-    result=normalise(records,mapping,as_of,cutoff);summary=records['summary'][1];pbp=records['pbp'][1]
+def normalise_extended(records,mapping,as_of,cutoff,identity=None):
+    result=normalise(records,mapping,as_of,cutoff,identity);summary=records['summary'][1];pbp=records['pbp'][1]
     players={};sideof={};starts=Counter();powerplay=Counter()
     for side in ('home','away'):
         for pid,p in roster(summary,side).items():players[pid]=p;sideof[pid]=side

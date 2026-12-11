@@ -21,4 +21,8 @@ jobs:
           version: v1.8.6
       - name: 5D.4–5D.9 funded lifecycle and adversarial inheritance
         working-directory: contracts
+        env:
+          FOUNDRY_SRC: src/bet/sports
+          FOUNDRY_TEST: test/sports-5d9
+          FOUNDRY_SCRIPT: script/__empty__
         run: forge test --match-path 'test/sports-5d9/*.t.sol' -vvv

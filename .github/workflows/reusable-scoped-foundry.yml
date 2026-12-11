@@ -37,4 +37,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          case "$MATCH_PATH" in
+            test/sports-5d*/*.t.sol)
+              export FOUNDRY_SRC=src/bet/sports FOUNDRY_TEST="$(dirname "$MATCH_PATH")" FOUNDRY_SCRIPT=script/__empty__
+              ;;
+          esac
           forge test --match-path "$MATCH_PATH" -vv

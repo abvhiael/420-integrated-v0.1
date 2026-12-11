@@ -133,6 +133,14 @@ contract SportsOddsIngestion420 is SportsAuthority420 {
             && block.timestamp < quote.validUntil && markets.eligible(marketId)
             && markets.get(marketId).quoteEpoch == quote.quoteEpoch
             && authorization.isAuthorized(quote.signer, SIGN, scope(marketId), 0);
+        if (usable) {
+            SportsMarketRegistry420.Record memory m = markets.get(marketId);
+            SportsCompetitionRegistry420.Record memory c =
+                markets.competitions().get(markets.eventsRegistry().competitionOf(m.config.eventId));
+            usable = quote.observedAt != 0 && quote.observedAt <= block.timestamp
+                && block.timestamp - quote.observedAt <= c.config.maxSourceAge
+                && quote.sourceDigest == keccak256(abi.encode(c.config.provider, c.config.feed, c.config.sourcePolicy));
+        }
     }
 
     function _recover(bytes32 d, bytes calldata signature) private pure returns (address signer) {

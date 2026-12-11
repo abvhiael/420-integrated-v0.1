@@ -82,7 +82,15 @@ dice_owners = {
     "contracts/src/bet/DiceV2420.sol",
     "contracts/src/bet/WagerRouter420.sol",
 }
-paths = [p for p in paths if p not in dice_owners | fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
+# Sportsbook owners require independent exact-candidate qualification, not Poker inheritance.
+sports_owners = {
+    "contracts/src/bet/sports/SportsFundedTickets420.sol",
+    "contracts/src/bet/sports/SportsOddsIngestion420.sol",
+    "contracts/test/sports-5d4/SportsFundedTickets420.t.sol",
+    "contracts/test/sports-5d6/SportsOracleOutcomeGate420.t.sol",
+    "contracts/test/sports-5d6/SportsRealOracleRouterIntegration420.t.sol",
+}
+paths = [p for p in paths if p not in sports_owners | dice_owners | fresh | financial | randomness_authority | fantasy_binding | consumer_owners]
 subprocess.run(["git", "diff", "--exit-code", SOURCE, "HEAD", "--", *paths], check=True)
 repo = os.environ["GITHUB_REPOSITORY"]
 def get(path):
@@ -151,6 +159,12 @@ other_application = {
     "contracts/test/TreasuryNativeVaultIntegration420.t.sol",
     "contracts/test/fantasy/FantasyContestEngine420.t.sol",
 }
+# The NHL dispute regression has its own successful Daily NHL qualification.
+# Pin the precise independently qualified test revision; subsequent changes
+# must receive new evidence rather than inheriting this classification.
+fantasy_dispute_tests = {
+    "contracts/test/fantasy/FantasyDisputeController420.t.sol",
+}
 changed = set(subprocess.check_output([
     "git", "diff", "--name-only", "--no-renames", REPLACEMENT, "HEAD", "--",
     "contracts/src", "contracts/test", "contracts/foundry.toml",
@@ -197,9 +211,26 @@ preexisting_owners = {
 }
 preexisting_base = "9720819b3fcbbddc322f5a626210d339a55e3aaa"
 subprocess.run(["git", "diff", "--exit-code", preexisting_base, "HEAD", "--", *sorted(preexisting_owners)], check=True)
-unexpected = changed - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
+unexpected = changed - fantasy_dispute_tests - sports_owners - preexisting_owners - dice_owners - financial - financial_related - other_application - randomness_authority - randomness_tests - fantasy_binding - consumer_owners - consumer_tests
 if unexpected:
     raise RuntimeError("Unclassified historical source drift: " + repr(sorted(unexpected)))
+if changed & fantasy_dispute_tests:
+    qualified_fantasy_sha = "5b2a54965a9dcfccee44f016664770ec553fffc7"
+    fantasy_run_id = 48669101631
+    record = get(f"actions/runs/{fantasy_run_id}")
+    assert record["head_sha"] == qualified_fantasy_sha and record["conclusion"] == "success"
+    assert record["path"] == ".github/workflows/420bet-fantasy-contest-level2.yml"
+    jobs = {j["id"]: j for j in get(f"actions/runs/{fantasy_run_id}/jobs?per_page=100")["jobs"]}
+    assert jobs[149590031595]["name"] == "scoped-integration"
+    assert jobs[149590031595]["conclusion"] == "success"
+    artifacts = {a["id"]: a for a in get(f"actions/runs/{fantasy_run_id}/artifacts?per_page=100")["artifacts"]}
+    artifact = artifacts[16464734989]
+    assert artifact["workflow_run"]["id"] == fantasy_run_id
+    assert artifact["workflow_run"]["head_sha"] == qualified_fantasy_sha
+    assert artifact["digest"] == "sha256:220461501d028e54d838b126e2b7e35b3a888545a895a5f19c3507c72fa00e9a"
+    subprocess.run(["git", "fetch", "--no-tags", "origin", qualified_fantasy_sha], check=True)
+    subprocess.run(["git", "diff", "--exit-code", qualified_fantasy_sha, "HEAD", "--",
+                    *sorted(fantasy_dispute_tests)], check=True)
 # Verify the successful funded Fantasy owner, not just an exclusion.
 if changed & fantasy_binding:
     fantasy_run = get("actions/runs/47412478205")
@@ -221,6 +252,8 @@ if changed & fantasy_binding:
         assert hashlib.sha256(subprocess.check_output(["git", "show", "HEAD:" + path])).hexdigest() == digest
 print(json.dumps({
     "historicalProofInputsUnchanged": True,
+    "independentlyQualifiedFantasyDisputeTests": sorted(changed & fantasy_dispute_tests),
+    "fantasyDisputeHistoricalApprovalInherited": False,
     "freshDiceOwners": sorted(changed & dice_owners),
     "preexistingChangesNotInherited": sorted(changed & preexisting_owners),
     "freshConsumerOwners": sorted(changed & consumer_owners),
@@ -233,17 +266,29 @@ print(json.dumps({
     "freshRandomnessAuthorityTests": sorted(changed & randomness_tests),
     "randomnessAuthorityHistoricalApprovalInherited": False,
     "freshFinancialRelated": sorted(changed & financial_related),
+    "sportsbookChangesNotInherited": sorted(changed & sports_owners),
     "otherApplicationChangesNotInherited": sorted(changed & other_application),
     "qualifiedSHA": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
 }, sort_keys=True))
-artifacts = {a["id"]: a for a in get(f"actions/runs/{RUN}/artifacts?per_page=100")["artifacts"]}
+# The original replacement archives have aged out. Preserve their run/job
+# provenance above and use freshly executed evidence on the exact previously
+# qualified candidate, not a reconstructed ZIP or an unverified metadata waiver.
+EVIDENCE_SHA = "47d1eb21d64155c5a845a6137688fdcc05ffe7fd"
+EVIDENCE_RUN = 48832364858
+verify_run(EVIDENCE_RUN, EVIDENCE_SHA, {
+    150152511987: "cryptographic-attacks",
+    150152511990: "replay-and-economics",
+    150166552022: "consolidated-gate",
+})
+subprocess.run(["git", "fetch", "--no-tags", "origin", EVIDENCE_SHA], check=True)
+artifacts = {a["id"]: a for a in get(f"actions/runs/{EVIDENCE_RUN}/artifacts?per_page=100")["artifacts"]}
 expected = {
-    15862617802: ("ws7-crypto-exact-sha",
-        "27e350d990d9d0f413b32ef2c057abd2cff5edda1f1cbbea3557c7fd650f70a5",
+    16550422389: ("ws7-crypto-exact-sha",
+        "a000f723b2812aaf219f0f26c4fec53771d5d2b2a8d90c02dc8a660ea69f5f22",
         ["clients/420bet-poker/zkshuffle/" + p for p in (
             "partial_decryption_circuit.go", "card_unmask_circuit.go", "ws4_joint_revelation_test.go")]),
-    15862394659: ("ws7-native-exact-sha",
-        "bf3511c1adb2f225024c769bf7b3977a0da17d9236f8065620648826f44b306c",
+    16551192955: ("ws7-native-exact-sha",
+        "f18f982e655034d638f5eb4e8a5b7f65366b5c0d23e7a96f1b0a199ad0acecf7",
         ["contracts/src/bet/" + p + ".sol" for p in (
             "PokerNLHEBetting420", "PokerNativeOutcome420", "PokerLiveCardReveals420",
             "PokerSeatLedger420", "PokerCanonicalSettlement420")]),
@@ -251,7 +296,7 @@ expected = {
 for ident, (name, digest, files) in expected.items():
     a = artifacts[ident]
     assert a["name"] == name and not a["expired"]
-    assert a["workflow_run"]["id"] == RUN and a["workflow_run"]["head_sha"] == REPLACEMENT
+    assert a["workflow_run"]["id"] == EVIDENCE_RUN and a["workflow_run"]["head_sha"] == EVIDENCE_SHA
     assert a["digest"] == "sha256:" + digest
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/actions/artifacts/{ident}/zip",
@@ -290,7 +335,7 @@ for ident, (name, digest, files) in expected.items():
     assert hashlib.sha256(raw).hexdigest() == digest
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         assert sorted(archive.namelist()) == ["qualified-sha.txt", "source-sha256.txt"]
-        assert archive.read("qualified-sha.txt").decode().strip() == REPLACEMENT
+        assert archive.read("qualified-sha.txt").decode().strip() == EVIDENCE_SHA
         checksums = {}
         for line in archive.read("source-sha256.txt").decode().splitlines():
             checksum, path = line.split("  ", 1)
@@ -298,7 +343,7 @@ for ident, (name, digest, files) in expected.items():
             checksums[path] = checksum
         assert set(checksums) == set(files)
         for path, checksum in checksums.items():
-            original = subprocess.check_output(["git", "show", REPLACEMENT + ":" + path])
+            original = subprocess.check_output(["git", "show", EVIDENCE_SHA + ":" + path])
             current = subprocess.check_output(["git", "show", "HEAD:" + path])
             assert hashlib.sha256(original).hexdigest() == checksum
             assert hashlib.sha256(current).hexdigest() == checksum

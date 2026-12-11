@@ -32,14 +32,14 @@ export function mountEuchreNetwork(root,id,{win=window,fetchImpl=fetch}={}){
  const key=who=>'eu.pending.v1:'+who+':'+id;
  const clear=message=>{chat?.destroy();chat=null;table?.dispose();table=null;session=null;root.textContent=message;};
  const load=(who,seat)=>{try{const p=JSON.parse(storage.getItem(key(who)));return p?.actor===who&&p.id===id&&p.seat===seat&&isSubjectID(p.body?.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&p.body.action==='move'&&['pass','call','discard','play','next-hand'].includes(p.body.move?.type)?p.body:null;}catch{return null;}};
- const forget=who=>storage.removeItem(key(who));
+ const forget=(who,body)=>{try{const saved=JSON.parse(storage.getItem(key(who)));if(saved?.body?.requestId===body.requestId)storage.removeItem(key(who));}catch{}};
  async function send(body,who,seat){
   if(await principal()!==who||!current())throw Error('Identity changed');
   const r=await client.request('/v1/classic-sessions/'+id+'/action',{method:'POST',body});
   if(await principal()!==who||!current())throw Error('Identity changed');
   const next=normalizeEuchreSession(r,id),ack=r.data?.acknowledgement;
-  if(next&&next.seat===seat&&next.sequence>=body.expectedSequence&&ack?.requestId===body.requestId&&ack.sequence===body.expectedSequence){forget(who);return next;}
-  if([400,403,409].includes(r.status)){forget(who);return null;}
+  if(next&&next.seat===seat&&next.sequence>=body.expectedSequence&&ack?.requestId===body.requestId&&ack.sequence===body.expectedSequence){forget(who,body);return next;}
+  if([400,403,409].includes(r.status)){forget(who,body);return null;}
   throw Error('Action awaiting recovery');
  }
  async function read(){
@@ -53,7 +53,7 @@ export function mountEuchreNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   if(session&&(next.sequence<session.sequence||next.seat!==session.seat))throw Error('Stale session');
   const recovery=load(who,next.seat);
   if(recovery&&!pending){const accepted=await send(recovery,who,next.seat);if(accepted)next=accepted;else next=normalizeEuchreSession(await client.request('/v1/classic-sessions/'+id),id);}
-  if(!next||await principal()!==who||!current())throw Error('Session unavailable');
+  if(!next||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
   const players=room.seats.map(s=>({name:s.controller==='bot'?'Computer · '+s.difficulty:s.subject===who?'You':'Player '+(s.index+1)}));
   const previousSequence=session?.sequence;next.view={...next.view,players,online:true};session=next;
   if(!table){table=mountEuchreTable(root,{view:next.view,submit});chat=mountRoomChat(root.querySelector('[data-eu-room-chat]'),{client,roomId:next.roomId,actor:who,principal,win});}
@@ -76,6 +76,8 @@ export function mountEuchreNetwork(root,id,{win=window,fetchImpl=fetch}={}){
     win.location.assign('/games/rooms/'+room.id);return;
    }
    if(before.status!=='active'||before.view.turn!==before.seat||!['pass','call','discard','play','next-hand'].includes(move.type))throw Error('Action unavailable');
+   const outstanding=load(who,before.seat);
+   if(outstanding){await send(outstanding,who,before.seat);await read();throw Error('Previous action reconciled; select from the current state');}
    pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
    storage.setItem(key(who),JSON.stringify({actor:who,id,seat:before.seat,body:pending}));
    const accepted=await send(pending,who,before.seat);if(!accepted)throw Error('Action rejected');

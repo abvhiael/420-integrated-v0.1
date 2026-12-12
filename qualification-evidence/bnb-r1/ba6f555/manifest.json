@@ -225,7 +225,11 @@
     "name": "bnb32-infrastructure-ba6f555f304833189683dcffa881691b8eb50fc3",
     "digest": "sha256:f65d9732fa99de98f81b5f2bf1f3ad421181363d4685d461077083dccfe638d8",
     "expires_at": "2026-12-19T05:01:03Z",
-    "archive_bytes_independently_verified": false
+    "archive_bytes_independently_verified": true,
+    "independent_sha256": "f65d9732fa99de98f81b5f2bf1f3ad421181363d4685d461077083dccfe638d8",
+    "zip_integrity": "PASS",
+    "archive_encoding": "base64",
+    "archive_base64": "UEsDBBQACAAIAI4ojF0AAAAAAAAAAAAAAAATAAAAYnVpbGQtZXZpZGVuY2UuanNvbo1SuY7bQAzt/RWC6sDg3DOu8icCOSTtAWTZq8OBsdh/DywnxaZKw4LHO4j3eei6Hu+tP3Wfh67run68VRyHdsWzDPU2aTsPjftT1y8XtCGePNRqqxAHnyk6jKmakkshmy0aTZATF2ejOqtqshafQgSMJamRCrn/8ebZFplfsDRRf+i6r1e7b9N5lmUZrjg1lWV9LVRkfv78w04YvCkcLKWk1UmwnLI32XkrbJMCFC7sIhNKKsDGYmAlYjHkkdLO3o/tIQPWKvdVXt4Ux0X2yf25Xm7TQLjINxHv/l8VgYJKhsAuJs0a0IXCwhHJxpc0LWgh+uBEokjKpQL4QBilmgAmvlV8bDg2bcLDcsH9FRg1hKAOfHbO5BKz46qKOZtYDGWhAFrd+3yWc1vW+TncNxpbxbXdpuEh8w75zdRSL3LdGbyFI010bJPOuKzzVtdtlmNtx4d5o/4S+v8skOOSfNDkjIViCpN1mGKoDo33CayzYJljDSWCMIM3pOpNMmCL9ebfLBgAMKe97pk4fP0GUEsHCJp1yzyOAQAAoAIAAFBLAQItAxQACAAIAI4ojF2adcs8jgEAAKACAAATAAAAAAAAAAAAIACkgQAAAABidWlsZC1ldmlkZW5jZS5qc29uUEsFBgAAAAABAAEAQQAAAM8BAAAAAA=="
   },
   "live_accepted": false
 }

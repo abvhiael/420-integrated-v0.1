@@ -1,0 +1,260 @@
+{
+  "head": "4d5e35c285260ae9581936d6472355c481f11290",
+  "runs": [
+    {
+      "id": 48911988012,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 264,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988012/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988012/logs",
+      "workflow_id": 429365165
+    },
+    {
+      "id": 48911987956,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 669,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987956/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987956/logs",
+      "workflow_id": 426513903
+    },
+    {
+      "id": 48911987962,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 38,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987962/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987962/logs",
+      "workflow_id": 447624816
+    },
+    {
+      "id": 48911987971,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2415,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987971/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987971/logs",
+      "workflow_id": 361846473
+    },
+    {
+      "id": 48911987938,
+      "name": "BC-3.5 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 416,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987938/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987938/logs",
+      "workflow_id": 429517307
+    },
+    {
+      "id": 48911987989,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 415,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987989/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987989/logs",
+      "workflow_id": 429558163
+    },
+    {
+      "id": 48911987936,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 251,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987936/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987936/logs",
+      "workflow_id": 439933151
+    },
+    {
+      "id": 48911988055,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 412,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988055/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988055/logs",
+      "workflow_id": 429612951
+    },
+    {
+      "id": 48911987941,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 514,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987941/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987941/logs",
+      "workflow_id": 373712775
+    },
+    {
+      "id": 48911988031,
+      "name": "BG Backgammon dependency qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 175,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988031/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988031/logs",
+      "workflow_id": 437364702
+    },
+    {
+      "id": 48911988024,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 687,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988024/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988024/logs",
+      "workflow_id": 426414570
+    },
+    {
+      "id": 48911987979,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 889,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987979/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987979/logs",
+      "workflow_id": 425547946
+    },
+    {
+      "id": 48911987939,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 37,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987939/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987939/logs",
+      "workflow_id": 447692447
+    },
+    {
+      "id": 48911987988,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 426,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987988/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987988/logs",
+      "workflow_id": 432046175
+    },
+    {
+      "id": 48911988033,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 172,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988033/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988033/logs",
+      "workflow_id": 433927117
+    },
+    {
+      "id": 48911988052,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 187,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988052/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988052/logs",
+      "workflow_id": 434820065
+    },
+    {
+      "id": 48911987931,
+      "name": "BC-3.4 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 418,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987931/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987931/logs",
+      "workflow_id": 429470329
+    },
+    {
+      "id": 48911988007,
+      "name": "EU-8 Euchre adversarial security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 6,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988007/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988007/logs",
+      "workflow_id": 450517212
+    },
+    {
+      "id": 48911987980,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1124,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987980/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987980/logs",
+      "workflow_id": 426329429
+    },
+    {
+      "id": 48911987930,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 400,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987930/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911987930/logs",
+      "workflow_id": 430631799
+    },
+    {
+      "id": 48911988069,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 75,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988069/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988069/logs",
+      "workflow_id": 443652719
+    },
+    {
+      "id": 48911988039,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 283,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988039/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988039/logs",
+      "workflow_id": 433284932
+    },
+    {
+      "id": 48911988048,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 182,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988048/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/48911988048/logs",
+      "workflow_id": 434889721
+    }
+  ],
+  "archives": [
+    {
+      "name": "eu8-final-security.zip",
+      "id": 16589580339,
+      "sha256": "dbe6fb6e700106f70e711022e2c6d5d4c55ac4ebc08905c3a9a2bb7e11b3115f",
+      "verifiedManifestEntries": 7
+    },
+    {
+      "name": "eu8-final-bg90-resource.zip",
+      "id": 16589816756,
+      "sha256": "990c8626821a5a386e46fc49019a933205bf0a45f8df86b686e87e44e61e651f"
+    },
+    {
+      "name": "eu8-final-ck74-memory.zip",
+      "id": 16590481372,
+      "sha256": "507d98ea8264f51c0ed2b8c0a804f2cbdbcf4646581d8036efd2687b8ee44f02"
+    }
+  ],
+  "verification": "All three downloaded ZIP digests match GitHub artifact metadata; ZIP integrity and seven internal manifest entries independently verified; security head.txt matches exact candidate.",
+  "remainingSecurityCoverage": [
+    "runtime telemetry and server logs",
+    "production CSP",
+    "explicit AI observation noninterference"
+  ],
+  "closure": "Merge explicitly requested; full EU-8 security closure not asserted."
+}

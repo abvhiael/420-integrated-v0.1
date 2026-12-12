@@ -1,0 +1,188 @@
+{
+  "head": "80c8a5069724226ad3bf35e65dc0c64bfc606fd4",
+  "qualification": "PASS",
+  "archive": {
+    "artifact": 16600447376,
+    "sha256": "99456a1b554f74d40cdf3a909465119d291d70b49c0ab85ec5187718e4bb1d04",
+    "internalChecksumsVerified": 16,
+    "exactHeadVerified": true,
+    "libraryPath": "/qualification/eu-9/eu9-final-80c8a506.zip",
+    "libraryFileId": "libfile_058a3b33966881918afaf873497936ac"
+  },
+  "runs": [
+    {
+      "id": 48934026727,
+      "name": "BC-0.5–0.10 Account Rooms, Sessions, Rules, Bots and Communications",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026863,
+      "name": "BG Backgammon dependency qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026742,
+      "name": "EU-9 Euchre performance and gameplay qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026641,
+      "name": "BC-3.3 Chess Computer Opponents",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026702,
+      "name": "Bong Goggles CCC Account Multiplayer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026794,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026923,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026664,
+      "name": "DM-5 Dominoes interface qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026871,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026647,
+      "name": "EU-8 Euchre adversarial security qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026741,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026820,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026660,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026706,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026719,
+      "name": "BC-3.5 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026792,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026874,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026687,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026630,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026798,
+      "name": "EU-5 Euchre local gameplay qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026888,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026803,
+      "name": "BC-3.4 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026936,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026835,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026932,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026839,
+      "name": "CK-2.1 Checkers Standard Rules Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026772,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026815,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48934026626,
+      "name": "EU-6 Euchre authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

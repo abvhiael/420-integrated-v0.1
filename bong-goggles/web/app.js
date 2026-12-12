@@ -309,7 +309,18 @@ apply({action:form.dataset.chaosMove,index:Number(form.dataset.card),target:data
 // Keep only non-sensitive room configuration in memory across loading renders.
 // A refresh temporarily removes the form; never overwrite a draft with absence.
 let classicRoomDraft=null;
-function clearClassicRoomDraft(){classicRoomDraft=null;}
+let classicRoomInteractionUntil=0;
+let classicRoomDeferredRender=null;
+// Defer nonessential ready-to-ready shell replacement during native select
+// interaction. A guest/disabled/loading transition still renders immediately.
+function deferClassicRoomRender(){
+ const form=root.querySelector('[data-classic-room-create]');
+ if(!form||form.dataset.draftRoute!==window.location.pathname||classicRoomsController?.state?.status!=='ready')return false;
+ if(performance.now()>=classicRoomInteractionUntil)return false;
+ clearTimeout(classicRoomDeferredRender);classicRoomDeferredRender=setTimeout(()=>{classicRoomDeferredRender=null;renderCurrent();},Math.max(1,classicRoomInteractionUntil-performance.now()+10));
+ return true;
+}
+function clearClassicRoomDraft(){classicRoomDraft=null;classicRoomInteractionUntil=0;clearTimeout(classicRoomDeferredRender);classicRoomDeferredRender=null;}
 function captureClassicRoomDraft(event){
  const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
  if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
@@ -319,8 +330,9 @@ function captureClassicRoomDraft(event){
   if(control?.tagName==='SELECT')values[name]=control.value;
  }
  classicRoomDraft={route:window.location.pathname,values};
+ if(event)classicRoomInteractionUntil=performance.now()+400;
 }
-function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;captureClassicRoomDraft();
+function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;if(deferClassicRoomRender())return;captureClassicRoomDraft();
 const roomDraft=classicRoomDraft?.route===window.location.pathname?classicRoomDraft.values:null;
 const existingInput=root.querySelector('[data-chaos-online-chat] textarea');const draft=existingInput?.value;
 const focused=existingInput===document.activeElement;const selection=focused?[existingInput.selectionStart,existingInput.selectionEnd]:null;

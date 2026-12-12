@@ -37,6 +37,7 @@ try{
    await form.getByRole('button',{name:'Create room'}).click();
    await host.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);
    const room=host.url().split('/').at(-1),roomPath='/classic-rooms/'+room;
+   const created=await request(host,roomPath);assert.equal(created.status(),200);const initialRoom=(await created.json()).room;assert.equal(initialRoom.visibility,'public');assert.equal(initialRoom.seatCount,n);assert.equal(initialRoom.seats.length,n);
    for(let i=1;i<human;i++){
     const p=peers[i].page;
     // The room catalogue is a snapshot. Revisit it while publication catches up;
@@ -50,7 +51,7 @@ try{
     await link.click();
     await p.waitForURL(base+'/games/rooms/'+room);
     const join=p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"]');
-    await join.getByRole('button').click();
+    try{await join.getByRole('button').click();}catch(error){const detail=await request(p,roomPath),me=await request(p,'/me');const r=detail.ok()?(await detail.json()).room:null;const identity=me.ok()?(await me.json()).profile?.subject:null;const diagnostic={seats:n,mode,seat:i,detailStatus:detail.status(),meStatus:me.status(),room:r?{visibility:r.visibility,status:r.status,revision:r.revision,seatCount:r.seatCount,seats:r.seats.map(s=>({index:s.index,controller:s.controller,isViewer:s.subject===identity}))}:null,joinControls:await p.locator('[data-classic-room-action="join"]').evaluateAll(xs=>xs.map(x=>x.dataset.roomSeat)),notices:await p.locator('.classic-room__notice').allTextContents()};await writeFile(out+'/join-failure-'+n+'-'+mode+'-'+i+'.json',JSON.stringify(diagnostic,null,2));console.error('DM JOIN FAILURE '+JSON.stringify(diagnostic));throw error;}
     await poll(async()=>{const r=await request(p,roomPath);return r.ok()&&(await r.json()).room.seats[i].controller==='human';});
    }
    for(let i=human;i<n;i++){

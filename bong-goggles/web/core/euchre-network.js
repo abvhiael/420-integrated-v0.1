@@ -55,7 +55,7 @@ export function mountEuchreNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   if(recovery&&!pending){const accepted=await send(recovery,who,next.seat);if(accepted)next=accepted;else next=normalizeEuchreSession(await client.request('/v1/classic-sessions/'+id),id);}
   if(!next||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
   const players=room.seats.map(s=>({name:s.controller==='bot'?'Computer · '+s.difficulty:s.subject===who?'You':'Player '+(s.index+1)}));
-  const previousSequence=session?.sequence;next.view={...next.view,players,online:true};session=next;
+  const previousSequence=session?.sequence,previous=session?.view;const v=next.view;let announcement='';if(previous&&next.sequence>previousSequence){if(v.trump&&(!previous.trump||previous.round!==v.round))announcement=v.trump.toUpperCase()+' ARE TRUMP'+(v.alone?' · GOING ALONE':'');if(v.round===previous.round&&v.completed.length>previous.completed.length){const team=v.tricks[0]>previous.tricks[0]?0:1;announcement='TRICK WON — TEAM '+(team+1);const delta=v.scores.map((score,i)=>score-previous.scores[i]);const scored=delta.findIndex(x=>x>0);if(scored>=0)announcement+=' · '+(scored!==v.maker%2?'EUCHRED! — 2 POINTS':delta[scored]===4?'LONER! — 4 POINTS':delta[scored]===2?'MARCH! — 2 POINTS':'1 POINT');}if(v.phase==='redeal')announcement='REDEAL';}next.view={...v,players,online:true,announcement};session=next;
   if(!table){table=mountEuchreTable(root,{view:next.view,submit});chat=mountRoomChat(root.querySelector('[data-eu-room-chat]'),{client,roomId:next.roomId,actor:who,principal,win});}
   else if(next.sequence!==previousSequence)table.update(next.view);
   return next;

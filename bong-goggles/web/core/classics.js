@@ -34,7 +34,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('mahjong','Four-Player Mahjong','4','planned','Traditional multiplayer Mahjong, not solitaire matching.')
  ])}),
  Object.freeze({id:'dice',title:'Dice Games',games:Object.freeze([
-  item('rollin-stoned','Rollin’ Stoned','2–4','planned','Full five-dice scorecards with 1, 2, 3 or 6 rows; rules implementation pending.'),
+  item('rollin-stoned','Rollin’ Stoned','2–4','planned','Five-dice scoring: 1, 2, 3 or 6 rows.'),
   item('five-dice-one','Five-Dice Scoring — Single Row','2–4','planned','Single-column scorecard.'),
   item('five-dice-six','Five-Dice Scoring — Six Rows','2–4','planned','Six-row variation; scoring to be agreed before implementation.')
  ])})
@@ -49,7 +49,7 @@ if(BY_ID.size!==ALL_CLASSICS.length||ROADMAP_IDS.length!==25||
 export const CLASSIC_ROADMAP=Object.freeze(ROADMAP_IDS.map((id,index)=>
  Object.freeze({...BY_ID.get(id),milestone:'BC-'+(index+1),
  collection:index<17?'main':'canadian',href:'/games/'+id})));
-export function classicGameById(id){return typeof id==='string'?BY_ID.get(id==='russian-cribbage'?'labyrinth-cribbage':id==='yahtzee'?'rollin-stoned':id)??null:null;}
+export function classicGameById(id){return typeof id==='string'?BY_ID.get(({'russian-cribbage':'labyrinth-cribbage',yahtzee:'rollin-stoned'})[id]??id)??null:null;}
 
 // Editorial registry status remains locked by default; only validated runtime availability promotes it.
 export function effectiveClassicGame(game,backgammonEnabled=false){

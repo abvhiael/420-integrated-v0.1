@@ -70,6 +70,21 @@ def https_origin(value):
 ACTIVATION_FILES = ("activation.json", "activation.sig", "activation-trust.pub",
                     "activation-network.json", "activation-revoked.json")
 
+def load_activation_network(*, root=Path("/run/secrets")):
+    """Independent network identity remains readable for recovery after expiry."""
+    try:
+        network=json.loads(read_mount(str(root / "activation-network.json"),root))
+        from activation import HEX64
+        if (not isinstance(network,dict) or set(network)!={"kind","chain_id","genesis_hash"}
+            or network["kind"]!="testnet" or type(network["chain_id"]) is not int
+            or network["chain_id"]<=0 or not isinstance(network["genesis_hash"],str)
+            or not HEX64.fullmatch(network["genesis_hash"])):
+            return None
+        return network
+    except (ConfigurationError,ValueError,TypeError,KeyError):
+        return None
+
+
 def load_activation(contract, *, root=Path("/run/secrets")):
     """Recheck mounted authorization on each restricted operation.
 

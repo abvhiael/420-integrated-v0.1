@@ -1,0 +1,231 @@
+{
+  "schema": "420.bnb.qualification.evidence.v1",
+  "qualified_sha": "ba6f555f304833189683dcffa881691b8eb50fc3",
+  "scope": "Intermediate candidate; merchant invoice integration not closed",
+  "runs": [
+    {
+      "name": "420ResourceProtocol Audit Qualification",
+      "id": 48933882744,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "id": 48933882534,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.2 Product Contract",
+      "id": 48933882588,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "id": 48933882544,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "id": 48933882607,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "id": 48933882584,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "id": 48933882643,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "id": 48933882557,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "id": 48933882611,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "id": 48933882565,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420Docs Qualification",
+      "id": 48933882535,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "id": 48933882627,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB Runtime Slice",
+      "id": 48933882500,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "runtime_job": {
+    "id": 150502420606,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Initialize containers",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact SHA",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install runtime dependencies",
+        "conclusion": "success"
+      },
+      {
+        "name": "Transactional PostgreSQL schema qualification",
+        "conclusion": "success"
+      },
+      {
+        "name": "BNB-3.2 isolated verified-TLS PostgreSQL fixture",
+        "conclusion": "success"
+      },
+      {
+        "name": "Migration ledger and parallel deployment tests",
+        "conclusion": "success"
+      },
+      {
+        "name": "Runtime security and API tests",
+        "conclusion": "success"
+      },
+      {
+        "name": "Isolated logical backup and restore integrity smoke",
+        "conclusion": "success"
+      },
+      {
+        "name": "Compile runtime module",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build non-root BnB container from resolved immutable base",
+        "conclusion": "success"
+      },
+      {
+        "name": "Migrate from packaged non-root deploy image",
+        "conclusion": "success"
+      },
+      {
+        "name": "BNB-5.2 packaged worker rejects missing production bindings",
+        "conclusion": "success"
+      },
+      {
+        "name": "Container staging smoke (isolated CI PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Validate host UI script syntax",
+        "conclusion": "success"
+      },
+      {
+        "name": "Host browser accessibility smoke",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify front-end surfaces",
+        "conclusion": "success"
+      },
+      {
+        "name": "BNB-3.2 immutable web image and restricted static surface",
+        "conclusion": "success"
+      },
+      {
+        "name": "BNB-3.2 fail-closed packaged production command",
+        "conclusion": "success"
+      },
+      {
+        "name": "BNB-3.2 deployment topology and TLS ingress syntax",
+        "conclusion": "success"
+      },
+      {
+        "name": "Retain exact-source infrastructure build evidence",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Stop containers",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "test_summaries": [
+      "2026-12-12T05:02:14.3855101Z 8 passed, 1 warning in 0.73s",
+      "2026-12-12T05:03:06.2899632Z 610 passed, 1 warning in 51.15s"
+    ]
+  },
+  "build_evidence_extracted_from_job_log": {
+    "api": {
+      "local_image_config_id": "sha256:40cc2cebd548b63a67c19899b282a1f7087d9326f32ff18f947560a697f1ec08",
+      "user": "bnb"
+    },
+    "ingress_manifest": "caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7",
+    "live_accepted": false,
+    "python_base_manifest": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "qualified_sha": "ba6f555f304833189683dcffa881691b8eb50fc3",
+    "registry_publication_verified": false,
+    "schema": "420.bnb.infrastructure.ci.v1",
+    "web": {
+      "local_image_config_id": "sha256:b3d9745f73120919db23a765c3a1447023202dd6c5960edd041bff4171029241",
+      "user": "10001:10001"
+    }
+  },
+  "artifact_metadata": {
+    "id": 16599332846,
+    "name": "bnb32-infrastructure-ba6f555f304833189683dcffa881691b8eb50fc3",
+    "digest": "sha256:f65d9732fa99de98f81b5f2bf1f3ad421181363d4685d461077083dccfe638d8",
+    "expires_at": "2026-12-19T05:01:03Z",
+    "archive_bytes_independently_verified": false
+  },
+  "live_accepted": false
+}

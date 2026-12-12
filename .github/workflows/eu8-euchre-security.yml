@@ -57,28 +57,14 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           mkdir -p qualification/eu-8
-          go test -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestEU8(AdversarialRules|BotIsolationAndBudget) 'account420_integration eu8_browser' -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestEU8AuthenticatedBrowser$' | tee qualification/eu-8/browser.log
+          go test -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestEU8(AdversarialRules|BotIsolationAndBudget)$' | tee qualification/eu-8/rules.log
+          go test -tags 'account420_integration eu8_browser' -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestEU8AuthenticatedBrowser$' | tee qualification/eu-8/browser.log
           grep -F -- '--- PASS: TestEU8AuthenticatedBrowser' qualification/eu-8/browser.log
           grep -F 'EU8 PASS authenticated network storage HTML events replay and scoring' qualification/eu-8/browser.log
           test "$(grep -c 'EU8 JOIN seats=' qualification/eu-8/browser.log)" = 3
           test "$(find qualification/eu-8 -name '*.png' | wc -l)" = 4
           git rev-parse HEAD > qualification/eu-8/head.txt
           sha256sum qualification/eu-8/*.png qualification/eu-8/rules.log qualification/eu-8/browser.log qualification/eu-8/head.txt > qualification/eu-8/SHA256SUMS
-          sha256sum -c qualification/eu-8/SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: eu8-security-evidence
-          path: qualification/eu-8/
-          if-no-files-found: error
- | tee qualification/eu-8/rules.log
-          go test -tags 'account420_integration eu8_browser' -count=1 -timeout=50m -v ./services/bong-goggles-account-social -run '^TestEU8AuthenticatedBrowser$' | tee qualification/eu-8/browser.log
-          grep -F -- '--- PASS: TestEU8AuthenticatedBrowser' qualification/eu-8/browser.log
-          test "$(grep -c 'EU6 PASS seats=' qualification/eu-8/browser.log)" = 4
-          test "$(grep -c 'EU6 JOIN seats=' qualification/eu-8/browser.log)" = 6
-          test "$(find qualification/eu-8 -name '*.png' | wc -l)" = 10
-          git rev-parse HEAD > qualification/eu-8/head.txt
-          sha256sum qualification/eu-8/*.png qualification/eu-8/browser.log qualification/eu-8/head.txt > qualification/eu-8/SHA256SUMS
           sha256sum -c qualification/eu-8/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()

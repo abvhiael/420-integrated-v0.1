@@ -133,7 +133,20 @@ contract MinesV1420 is I420System {
             numerator *= uint256(BOARD_CELLS - i);
             denominator *= uint256(safeCells - i);
         }
-        grossPayout = (stake * numerator * RETURN_BPS) / (denominator * BPS);
+        // Reduce the ratio before multiplying the stake. Both factors are bounded by 25! * BPS.
+        numerator *= RETURN_BPS;
+        denominator *= BPS;
+        uint256 a = numerator;
+        uint256 b = denominator;
+        while (b != 0) { uint256 r = a % b; a = b; b = r; }
+        numerator /= a;
+        denominator /= a;
+        uint256 whole = stake / denominator;
+        if (whole > type(uint256).max / numerator) revert InvalidPayout();
+        uint256 base = whole * numerator;
+        uint256 tail = ((stake % denominator) * numerator) / denominator;
+        if (tail > type(uint256).max - base) revert InvalidPayout();
+        grossPayout = base + tail;
         if (grossPayout < stake) grossPayout = stake;
     }
 
@@ -146,6 +159,7 @@ contract MinesV1420 is I420System {
     function commitSeed(bytes32 wagerId, RandomnessRouter420.Source source, bytes32 seedCommitment) external {
         if (source != RandomnessRouter420.Source.PRIMARY) revert InvalidSource();
         if (seedCommitment == bytes32(0)) revert InvalidCommitment();
+        _requireLiveWager(wagerId);
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (request.fulfilled) revert RandomnessAlreadyReady();
         _requireProvider(request.profileId, source);
@@ -159,6 +173,7 @@ contract MinesV1420 is I420System {
 
     function bindBoard(bytes32 wagerId, bytes32 boardRoot) external {
         if (boardRoot == bytes32(0)) revert InvalidCommitment();
+        _requireLiveWager(wagerId);
         RandomnessRouter420.RandomnessRequest memory request = randomnessRouter.getRequest(wagerId);
         if (!request.fulfilled) revert RandomnessNotReady();
         if (request.source != RandomnessRouter420.Source.PRIMARY) revert InvalidSource();
@@ -177,6 +192,7 @@ contract MinesV1420 is I420System {
         if (session.exists) revert SessionAlreadyStarted();
         BetTypes420.Wager memory wager = wagerRegistry.getWager(wagerId);
         _validateWager(wager, params);
+        _requireLiveWager(wagerId);
         if (msg.sender != wager.player) revert NotPlayer();
         uint256 requiredMaximum = requiredMaxGrossPayout(wager.stake, params.mineCount);
         if (wager.maxGrossPayout < requiredMaximum) revert PayoutExceedsReservedMaximum();
@@ -335,6 +351,14 @@ contract MinesV1420 is I420System {
         if (expected == address(0) || msg.sender != expected) revert WrongProvider();
     }
 
+    function _requireLiveWager(bytes32 wagerId) private view {
+        BetTypes420.Wager memory w = wagerRegistry.getWager(wagerId);
+        if (w.gameId != gameId || w.gameVersionId != gameVersionId) revert WrongGame();
+        if (w.rulesetId != rulesetId) revert WrongRuleset();
+        if (block.timestamp >= w.deadline || (w.status != BetTypes420.WagerStatus.ACCEPTED &&
+            w.status != BetTypes420.WagerStatus.OUTCOME_READY)) revert InvalidWagerStatus();
+    }
+
     function _validateWager(BetTypes420.Wager memory wager, Params memory params) private view {
         if (wager.gameId != gameId || wager.gameVersionId != gameVersionId) revert WrongGame();
         if (wager.rulesetId != rulesetId) revert WrongRuleset();
@@ -346,6 +370,7 @@ contract MinesV1420 is I420System {
         session = _sessions[wagerId];
         if (!session.exists) revert SessionMissing();
         if (session.phase != Phase.ACTIVE) revert InvalidPhase();
+        _requireLiveWager(wagerId);
     }
 
     function _verifyMerkle(bytes32 leaf, bytes32[] calldata proof, bytes32 root) private pure returns (bool) {

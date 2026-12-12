@@ -7,6 +7,7 @@ import "../src/bet/RandomnessRouter420.sol";
 
 interface VmMinesHardening420 {
     function prank(address) external;
+    function warp(uint256) external;
     function expectRevert(bytes4) external;
 }
 
@@ -320,4 +321,49 @@ contract BetMinesHardening420Test {
         require(!s.mines.boardVerified(WAGER), "uncanonical board certified");
     }
 
+
+    function _choose(uint256 n, uint256 k) private pure returns (uint256 v) {
+        v=1;
+        for(uint256 i=1;i<=k;++i) v=v*(n-i+1)/i;
+    }
+
+    function testAllProgressiveQuotesAgainstIndependentCombinations() public {
+        Suite memory s=_deploy(5);
+        for(uint8 m=1;m<=24;++m) {
+            uint256 prior=STAKE;
+            for(uint8 k=1;k<=25-m;++k) {
+                uint256 expected=STAKE*99*_choose(25,k)/(100*_choose(25-m,k));
+                if(expected<STAKE) expected=STAKE;
+                uint256 actual=s.mines.quoteGrossPayout(STAKE,m,k);
+                require(actual==expected && actual>=prior,"independent quote");
+                require(actual<=s.mines.requiredMaxGrossPayout(STAKE,m),"reserve bound");
+                prior=actual;
+            }
+        }
+    }
+
+    function testLargeRepresentableQuoteAndOverflowRejection() public {
+        Suite memory s=_deploy(1);
+        uint256 stake=type(uint256).max/2;
+        // 25/24 * 99/100 = 33/32.
+        uint256 expected=stake/32*33+(stake%32)*33/32;
+        require(s.mines.quoteGrossPayout(stake,1,1)==expected,"large quote");
+        vm.expectRevert(MinesV1420.InvalidPayout.selector);
+        s.mines.requiredMaxGrossPayout(type(uint256).max,24);
+    }
+
+    function testExpiredActiveSessionCannotProgressOrCashOut() public {
+        Suite memory s=_deploy(5);
+        bytes32[32] memory leaves=_prepare(s);
+        vm.prank(PLAYER);
+        s.mines.revealCell(WAGER,7,false,_salt(7),_proof(leaves,7));
+        vm.warp(block.timestamp+1 hours);
+        vm.prank(PLAYER);
+        vm.expectRevert(MinesV1420.InvalidWagerStatus.selector);
+        s.mines.cashOut(WAGER);
+        vm.prank(PLAYER);
+        vm.expectRevert(MinesV1420.InvalidWagerStatus.selector);
+        s.mines.revealCell(WAGER,8,false,_salt(8),_proof(leaves,8));
+        require(s.mines.getSession(WAGER).safeReveals==1,"expired mutation");
+    }
 }

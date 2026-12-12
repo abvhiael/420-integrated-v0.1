@@ -33,6 +33,7 @@
     "dominoesProduction": false,
     "dominoesRestricted": false,
     "crazyEightsRestricted": false,
+    "euchreProduction": false,
     "euchreRestricted": false
   }
 }

@@ -71,4 +71,24 @@ contract BetCrashProgression420Test {
         bytes32 wagerId=keccak256("replay"); (bytes32 root,)=_rootAbove(wagerId,30_000); _prepare(wagerId,CrashV1420.Params({autoCashoutBps:15_000}),root); vm.warp(block.timestamp+10); crash.advance(wagerId);
         vm.expectRevert(CrashV1420.InvalidPhase.selector); crash.advance(wagerId); vm.prank(PLAYER); vm.expectRevert(CrashV1420.InvalidPhase.selector); crash.cashOut(wagerId);
     }
+
+    function testExactTimingAndExpiredProgression() public {
+        bytes32 id=keccak256("timing/exact");
+        (bytes32 root,)=_rootAbove(id,30000);
+        _prepare(id,CrashV1420.Params(15501),root);
+        uint256 started=block.timestamp;
+        vm.warp(started+5);
+        require(crash.advance(id)==CrashV1420.TerminalReason.NONE,"early auto");
+        vm.warp(started+6);
+        require(crash.advance(id)==CrashV1420.TerminalReason.AUTO_CASHOUT,"due auto");
+        require(crash.currentMultiplierBps(id)==15501,"locked target");
+        bytes32 other=keccak256("timing/expired");
+        _prepare(other,CrashV1420.Params(20000),root);
+        vm.warp(block.timestamp+1 hours);
+        vm.expectRevert(CrashV1420.WagerExpired.selector);
+        crash.advance(other);
+        require(crash.getSession(other).phase==CrashV1420.Phase.ACTIVE,"expired mutation");
+        vm.warp(block.timestamp+2000000);
+        require(crash.currentMultiplierBps(other)==1000000000,"multiplier ceiling");
+    }
 }

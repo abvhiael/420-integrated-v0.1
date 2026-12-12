@@ -110,7 +110,7 @@ contract CrashV1420 is ICasinoGame420 {
         if (wager.gameId != gameId || wager.gameVersionId != gameVersionId) revert WrongGame();
         if (wager.rulesetId != rulesetId) revert WrongRuleset();
         if (wager.status != BetTypes420.WagerStatus.ACCEPTED && wager.status != BetTypes420.WagerStatus.OUTCOME_READY) revert InvalidWagerStatus();
-        if (block.timestamp > wager.deadline) revert WagerExpired();
+        if (block.timestamp >= wager.deadline) revert WagerExpired();
         if (hashParams(params) != wager.paramsHash) revert ParamsMismatch();
         if (msg.sender != wager.player) revert NotPlayer();
         if (params.autoCashoutBps == 0) revert ManualCashoutDisabled();
@@ -137,6 +137,8 @@ contract CrashV1420 is ICasinoGame420 {
             return session.cashoutMultiplierBps;
         }
         uint256 elapsed = block.timestamp - uint256(session.startedAt);
+        uint256 ceilingTime = (uint256(MAX_CRASH_BPS) - BPS) / GROWTH_BPS_PER_SECOND;
+        if (elapsed >= ceilingTime) return MAX_CRASH_BPS;
         uint256 raw = uint256(BPS) + elapsed * uint256(GROWTH_BPS_PER_SECOND);
         if (raw > MAX_CRASH_BPS) raw = MAX_CRASH_BPS;
         multiplierBps = uint64(raw);
@@ -172,6 +174,9 @@ contract CrashV1420 is ICasinoGame420 {
         session = _sessions[wagerId];
         if (!session.exists) revert SessionMissing();
         if (session.phase != Phase.ACTIVE) revert InvalidPhase();
+        BetTypes420.Wager memory wager = wagerRegistry.getWager(wagerId);
+        if (block.timestamp >= wager.deadline) revert WagerExpired();
+        if (wager.status != BetTypes420.WagerStatus.ACCEPTED && wager.status != BetTypes420.WagerStatus.OUTCOME_READY) revert InvalidWagerStatus();
     }
 
     function _terminalize(SessionState storage session,bytes32 wagerId,TerminalReason reason,uint64 cashoutMultiplierBps) private {

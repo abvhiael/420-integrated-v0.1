@@ -1,0 +1,266 @@
+{
+  "qualified_sha": "2e0776892f7dd508818512fe777b49b2f8b9b766",
+  "scope": "CI qualification; dedicated cross-app Wallet lifecycle not established",
+  "runs": [
+    {
+      "name": "420BnB Runtime Slice",
+      "id": 49036242690,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "id": 49036242650,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "id": 49036242661,
+      "conclusion": "success"
+    },
+    {
+      "name": "PAY-APP consumer dashboard qualification",
+      "id": 49036242718,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "id": 49036242651,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "id": 49036242642,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.2 Product Contract",
+      "id": 49036242831,
+      "conclusion": "success"
+    },
+    {
+      "name": "420Docs Qualification",
+      "id": 49036242659,
+      "conclusion": "success"
+    },
+    {
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "id": 49036242727,
+      "conclusion": "success"
+    },
+    {
+      "name": "AUTH-13 Ecosystem 420ID Application Integration",
+      "id": 49036242695,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "id": 49036243201,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "id": 49036242694,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "id": 49036242688,
+      "conclusion": "success"
+    },
+    {
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "id": 49036242671,
+      "conclusion": "success"
+    },
+    {
+      "name": "420ResourceProtocol Audit Qualification",
+      "id": 49036242707,
+      "conclusion": "success"
+    }
+  ],
+  "runtime_jobs": [
+    {
+      "id": 150831658094,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact SHA",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install runtime dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Transactional PostgreSQL schema qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "BNB-3.2 isolated verified-TLS PostgreSQL fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Migration ledger and parallel deployment tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Runtime security and API tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Isolated logical backup and restore integrity smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Compile runtime module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build non-root BnB container from resolved immutable base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Migrate from packaged non-root deploy image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "BNB-5.2 packaged worker rejects missing production bindings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Container staging smoke (isolated CI PostgreSQL)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Validate host UI script syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Host browser accessibility smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify front-end surfaces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "BNB-3.2 immutable web image and restricted static surface",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "BNB-3.2 fail-closed packaged production command",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "BNB-3.2 deployment topology and TLS ingress syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Retain exact-source infrastructure build evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 16643432530,
+    "digest": "sha256:513034b650c14b82ec651067feaa6955979d0347e681642bdbfa57a64f64fbf5",
+    "independent_sha256": "513034b650c14b82ec651067feaa6955979d0347e681642bdbfa57a64f64fbf5",
+    "zip_integrity": "PASS",
+    "encoding": "base64",
+    "archive": "UEsDBBQACAAIABS3jF0AAAAAAAAAAAAAAAATAAAAYnVpbGQtZXZpZGVuY2UuanNvbo2Su47bQAxFe3+FoDowZjhPusqfCOSQYw8gy44kOzAW+++B5E2xqdKw4OOeS+B+HLqup3vrT93Hoeu6rh9vhcahXemsQ7lNtZ2HJv2p65cLQYin5ACDyVSRbC7OSmIgY70UqBzBslTnFH2QpGCLoEMCLVjUVac59z/enMei8ybLE/eHrvvc2n2bzrMuy3ClqVVd1m2hkMjr5xedKXiLEoBTqsVpAEnZ2+w8qECqxqCguChMmtCIBQpSmUUte+K00/uxPXWgUvS+6vZbpXHRfXJ/rZfbNDAt+s3Eu//XReBQNZsgLqaaayAXUFQiMcTNWkUCE31wqlE1ZSzG+MAUtdhgbHy7+PWgsdWmMiwX2iCgJqWYEWoSCSZnm4OFqikl9shQMyOn+HU+67kt6/wa7g8eW6G13abhqfMu+e2ppVz0uhM8mCNPfGxTnWlZ50dZH7MeSzs+7Vv1t/L/ZwGBis3io0uYIXJ2GFCwekrWJQgBs/FeionqHBR0aCpaMhghmWrp3yxYY4w97XXPxOHzD1BLBwjfW7oRjwEAAKACAABQSwECLQMUAAgACAAUt4xd31u6EY8BAACgAgAAEwAAAAAAAAAAACAApIEAAAAAYnVpbGQtZXZpZGVuY2UuanNvblBLBQYAAAAAAQABAEEAAADQAQAAAAA="
+  },
+  "live_accepted": false
+}

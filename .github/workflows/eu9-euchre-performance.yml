@@ -1,0 +1,76 @@
+name: EU-9 Euchre performance and gameplay qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/euchre*'
+      - 'bong-goggles/web/test/euchre-performance-browser.mjs'
+      - 'bong-goggles/web/core/classic-rooms.js'
+      - 'bong-goggles/web/core/app-shell.js'
+      - 'bong-goggles/web/app.js'
+      - 'services/bong-goggles-account-social/classic_euchre*'
+      - 'services/bong-goggles-account-social/eu9*'
+      - 'services/bong-goggles-account-social/classic_sessions*'
+      - 'services/bong-goggles-account-social/classic_bots.go'
+      - 'cmd/bong-goggles-social/**'
+      - '.github/workflows/eu9-euchre-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticated-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dm62
+          POSTGRES_PASSWORD: dm62_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U dm62 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Selected-room isolation regression
+        working-directory: bong-goggles/web
+        run: node --test test/euchre-performance.test.js test/classic-rooms.test.js
+      - name: Complete matches and performance
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p qualification/eu-9
+          go test -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestEU9(BotMatchPerformance|RulesProcessing)$' | tee qualification/eu-9/rules.log
+          go test -tags 'account420_integration eu9_browser' -count=1 -timeout=55m -v ./services/bong-goggles-account-social -run '^TestEU9AuthenticatedBrowser$' | tee qualification/eu-9/browser.log
+          grep -F -- '--- PASS: TestEU9AuthenticatedBrowser' qualification/eu-9/browser.log
+          test "$(grep -c 'EU9 PASS seats=' qualification/eu-9/browser.log)" = 4
+          grep -F 'EU9 backend processing samples=' qualification/eu-9/browser.log
+          grep -F 'EU9 latency samples=' qualification/eu-9/browser.log
+          test "$(grep -c 'EU9 JOIN seats=' qualification/eu-9/browser.log)" = 6
+          test "$(find qualification/eu-9 -name '*.png' | wc -l)" = 10
+          git rev-parse HEAD > qualification/eu-9/head.txt
+          sha256sum qualification/eu-9/*.png qualification/eu-9/latency.json qualification/eu-9/rules.log qualification/eu-9/browser.log qualification/eu-9/head.txt > qualification/eu-9/SHA256SUMS
+          sha256sum -c qualification/eu-9/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eu9-performance-evidence
+          path: qualification/eu-9/
+          if-no-files-found: error

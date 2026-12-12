@@ -34,14 +34,14 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('mahjong','Four-Player Mahjong','4','planned','Traditional multiplayer Mahjong, not solitaire matching.')
  ])}),
  Object.freeze({id:'dice',title:'Dice Games',games:Object.freeze([
-  item('yahtzee','Yahtzee','2–4','planned','Full five-dice scorecards with 1, 2, 3 or 6 rows; scoring and branding qualification pending.'),
+  item('rollin-stoned','Rollin’ Stoned','2–4','planned','Full five-dice scorecards with 1, 2, 3 or 6 rows; rules implementation pending.'),
   item('five-dice-one','Five-Dice Scoring — Single Row','2–4','planned','Single-column scorecard.'),
   item('five-dice-six','Five-Dice Scoring — Six Rows','2–4','planned','Six-row variation; scoring to be agreed before implementation.')
  ])})
 ]);
 export const ALL_CLASSICS=Object.freeze(CLASSIC_COLLECTIONS.flatMap(c=>c.games));
 
-const ROADMAP_IDS=Object.freeze(["cribbage","labyrinth-cribbage","chess","scrabble","checkers","backgammon","dominoes","crazy-eights","euchre","yahtzee","go-fish","hearts","go","mahjong","spades","500","canasta","tarabish","45s","120s","deux-cents","hola","rook","nines","kaiser"]);
+const ROADMAP_IDS=Object.freeze(["cribbage","labyrinth-cribbage","chess","scrabble","checkers","backgammon","dominoes","crazy-eights","euchre","rollin-stoned","go-fish","hearts","go","mahjong","spades","500","canasta","tarabish","45s","120s","deux-cents","hola","rook","nines","kaiser"]);
 const BY_ID=new Map(ALL_CLASSICS.map(game=>[game.id,game]));
 if(BY_ID.size!==ALL_CLASSICS.length||ROADMAP_IDS.length!==25||
    new Set(ROADMAP_IDS).size!==25||ROADMAP_IDS.some(id=>!BY_ID.has(id)))
@@ -49,7 +49,7 @@ if(BY_ID.size!==ALL_CLASSICS.length||ROADMAP_IDS.length!==25||
 export const CLASSIC_ROADMAP=Object.freeze(ROADMAP_IDS.map((id,index)=>
  Object.freeze({...BY_ID.get(id),milestone:'BC-'+(index+1),
  collection:index<17?'main':'canadian',href:'/games/'+id})));
-export function classicGameById(id){return typeof id==='string'?BY_ID.get(id==='russian-cribbage'?'labyrinth-cribbage':id)??null:null;}
+export function classicGameById(id){return typeof id==='string'?BY_ID.get(id==='russian-cribbage'?'labyrinth-cribbage':id==='yahtzee'?'rollin-stoned':id)??null:null;}
 
 // Editorial registry status remains locked by default; only validated runtime availability promotes it.
 export function effectiveClassicGame(game,backgammonEnabled=false){

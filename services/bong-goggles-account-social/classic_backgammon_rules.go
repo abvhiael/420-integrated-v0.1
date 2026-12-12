@@ -104,28 +104,34 @@ func (p BackgammonPosition) bgApply(seat int,m BackgammonMove) BackgammonPositio
 // be played. A blocked turn is represented by one empty sequence.
 func LegalBackgammonTurns(p BackgammonPosition,seat int,dice [2]int)([][]BackgammonMove,error){
  if p.Validate()!=nil||seat<0||seat>1||dice[0]<1||dice[0]>6||dice[1]<1||dice[1]>6||p.Winner()!=-1{return nil,ErrInvalid}
- remaining:=[]int{dice[0],dice[1]}
- if dice[0]==dice[1]{remaining=append(remaining,dice[0],dice[0])}
+ // Fixed-size recursion scratch avoids allocating a dice slice and a path
+ // slice at every explored edge. Only surviving complete turns are copied.
+ remaining:=[4]int{dice[0],dice[1]}
+ count:=2
+ if dice[0]==dice[1]{remaining[2],remaining[3]=dice[0],dice[0];count=4}
  var best [][]BackgammonMove
  max:=-1
- var walk func(BackgammonPosition,[]int,[]BackgammonMove)
- walk=func(pos BackgammonPosition,left []int,seq []BackgammonMove){
+ var path [4]BackgammonMove
+ var walk func(BackgammonPosition,[4]int,int,int)
+ walk=func(pos BackgammonPosition,left [4]int,n,depth int){
   extended:=false
   seen:=[7]bool{}
-  for i,die:=range left{
+  for i:=0;i<n;i++{
+   die:=left[i]
    if seen[die]{continue};seen[die]=true
+   next:=left
+   copy(next[i:n-1],left[i+1:n])
    for _,m:=range pos.bgMoves(seat,die){
     extended=true
-    next:=append([]int{},left[:i]...);next=append(next,left[i+1:]...)
-    path:=append(append([]BackgammonMove{},seq...),m)
-    walk(pos.bgApply(seat,m),next,path)
+    path[depth]=m
+    walk(pos.bgApply(seat,m),next,n-1,depth+1)
    }
   }
   if extended{return}
-  if len(seq)>max{max=len(seq);best=nil}
-  if len(seq)==max{best=append(best,append([]BackgammonMove{},seq...))}
+  if depth>max{max=depth;best=nil}
+  if depth==max{best=append(best,append([]BackgammonMove{},path[:depth]...))}
  }
- walk(p,remaining,nil)
+ walk(p,remaining,count,0)
  if max==1&&dice[0]!=dice[1]{
   high:=dice[0];if dice[1]>high{high=dice[1]}
   var filtered [][]BackgammonMove

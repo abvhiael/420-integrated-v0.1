@@ -2409,6 +2409,13 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
         if not grant.permits("test_asset_payments") or payload.chain_id!=grant.chain_id or payload.asset not in grant.test_assets:
             raise HTTPException(403,"PAY_ACTIVATION_DOMAIN_MISMATCH")
     proof=signed_pay_claim(x_pay_authority_proof,"intent",payload)
+    if _release_contract is not None:
+        if (proof.get("genesis_hash")!=grant.genesis_hash or
+            payload.pay_invoice_id!=booking_invoice_identifier(payload.reservation_id,payload.quote_id,grant) or
+            proof.get("invoice_finalized") is not True or
+            proof.get("invoice_mode")!="single_use" or proof.get("invoice_acceptance")!="finalized" or
+            payload.pay_invoice_expires.timestamp()>grant.expires_at):
+            raise HTTPException(403,"PAY_CANONICAL_INVOICE_BINDING_REQUIRED")
     now=datetime.now(timezone.utc)
     if (payload.pay_invoice_expires.tzinfo is None or
         payload.pay_invoice_expires<=now or
@@ -2560,6 +2567,13 @@ def guest_canonical_receipt(reservation_id:UUID,authorization:str|None=Header(No
 def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=Header(None)):
     """Finality only from independently authorized canonical Pay signer, no callback shortcuts."""
     proof=signed_pay_claim(x_pay_authority_proof,"finality",payload)
+    if _release_contract is not None:
+        from production import load_activation_network
+        # A finality report is recovery evidence even after revocation; the
+        # independent network binding is not the current capability grant.
+        network=load_activation_network()
+        if not network or proof.get("genesis_hash")!=network.get("genesis_hash") or payload.chain_id!=network.get("chain_id"):
+            raise HTTPException(403,"PAY_FINALITY_NETWORK_MISMATCH")
     if proof.get("finality_verified") is not True or not proof.get("canonical_receipt"):
         raise HTTPException(403,"FINALITY_NOT_INDEPENDENTLY_VERIFIED")
     with db() as c:
@@ -3293,6 +3307,42 @@ def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
                     (hold_id,)).fetchone()
     if not h or h[0]!=subject:raise HTTPException(404,"NOT_FOUND")
     return {"id":hold_id,"status":("expired" if h[1]=="held" and h[2]<datetime.now(timezone.utc) else h[1])}
+
+
+def booking_invoice_identifier(reservation_id,quote_id,grant):
+    """Stable, domain-separated invoice identity; no guest or host secrets."""
+    return "0x"+hashlib.sha256(
+        ("420bnb.invoice.v1:"+str(grant.chain_id)+":"+grant.genesis_hash+
+         ":"+str(reservation_id)+":"+str(quote_id)).encode("ascii")).hexdigest()
+
+
+@app.get("/v1/bnb/reservations/{reservation_id}/merchant-invoice")
+def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(None)):
+    """Host-only immutable invoice request; merchant publishes in canonical Pay."""
+    grant=current_activation()
+    if not grant.permits("test_asset_payments"):
+        raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+    actor=active_subject(authorization)
+    with db() as c:
+        row=c.execute("""SELECT p.host_subject,r.guest_subject,r.status,r.quote_id,
+            q.calculation,q.currency,h.status,h.expires_at,i.pay_invoice_id
+            FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
+            JOIN bnb_hold h ON h.id=r.hold_id JOIN bnb_price_quote q ON q.id=r.quote_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id WHERE r.id=%s""",
+            (reservation_id,)).fetchone()
+    if not row or row[0]!=actor or row[1]==actor:
+        raise HTTPException(404,"NOT_FOUND")
+    now=datetime.now(timezone.utc)
+    expiry=min(row[7],datetime.fromtimestamp(grant.expires_at,timezone.utc))
+    if row[2]!="payment_pending" or row[6]!="held" or expiry<=now or row[4]["total_minor"]<=0:
+        raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
+    return {"schema":"420.bnb.merchant-invoice.v1","reservation_id":str(reservation_id),
+            "quote_id":str(row[3]),"invoice_id":booking_invoice_identifier(reservation_id,row[3],grant),
+            "currency":row[5].strip(),"amount_minor":str(row[4]["total_minor"]),
+            "expires_at":expiry.isoformat(),"chain_id":grant.chain_id,
+            "mode":"single_use","acceptance":"finalized","already_bound":row[8] is not None,
+            "merchant_console":"https://pay.420integrated.org/#business",
+            "confirmed":False}
 
 
 @app.post("/v1/bnb/payments/intents")

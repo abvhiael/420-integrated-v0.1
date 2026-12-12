@@ -75,4 +75,25 @@ contract BetCrashV1420Test {
     function testDuplicateSessionStartFailsClosed() public { bytes32 wagerId=keccak256("dup"); CrashV1420.Params memory params=CrashV1420.Params({autoCashoutBps:20_000}); _prepare(wagerId,params,keccak256("root/dup")); vm.prank(PLAYER); crash.startSession(wagerId,params); vm.prank(PLAYER); vm.expectRevert(CrashV1420.SessionAlreadyStarted.selector); crash.startSession(wagerId,params); }
 
     function testFallbackSourceRejected() public { bytes32 wagerId=keccak256("fallback"); CrashV1420.Params memory params=CrashV1420.Params({autoCashoutBps:20_000}); BetTypes420.Wager memory wager=_wager(wagerId,params); registry.setWager(wager); _setFulfilled(wager,keccak256("fallback/root"),RandomnessRouter420.Source.FALLBACK); vm.expectRevert(CrashV1420.RandomnessNotReady.selector); vm.prank(PLAYER); crash.startSession(wagerId,params); }
+
+    function testDistributionIndependentReplay() public view {
+        bytes32 id=keccak256("distribution/replay");
+        for(uint256 i=1;i<=512;++i) {
+            bytes32 root=keccak256(abi.encode(i));
+            uint256 e=uint256(keccak256(abi.encode(keccak256("420.BET.CRASH.V1.CRASH.POINT"),id,GAME_V1,RULESET,root)))/(2**204);
+            uint256 expected=9900*(2**52)/((2**52)-e);
+            if(expected<10000) expected=10000;
+            if(expected>1000000000) expected=1000000000;
+            require(crash.deriveCrashPoint(id,root)==expected,"independent distribution");
+        }
+    }
+    function testExactDeadlineRejectsActivation() public {
+        bytes32 id=keccak256("deadline/exact");
+        CrashV1420.Params memory p=CrashV1420.Params(20000);
+        BetTypes420.Wager memory wager=_prepare(id,p,keccak256("deadline/root"));
+        vm.warp(wager.deadline);
+        vm.prank(PLAYER);
+        vm.expectRevert(CrashV1420.WagerExpired.selector);
+        crash.startSession(id,p);
+    }
 }

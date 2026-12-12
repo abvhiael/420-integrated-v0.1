@@ -130,7 +130,7 @@ try{
    if(move.alone)await actor.locator('[data-eu-alone]').check();
    const control=actor.locator('button[data-eu-action="'+move.type+'"]'+(move.card?'[data-card="'+move.card+'"]':'')+(move.suit?'[data-suit="'+move.suit+'"]':''));
    await poll(async()=>await control.isVisible()&&await control.isEnabled(),30000);
-   await actor.evaluate(()=>{window.eu9Feedback=[];document.addEventListener('click',e=>{const b=e.target.closest('[data-eu-action]');if(!b)return;const start=performance.now();queueMicrotask(()=>{if(b.dataset.euPending==='true'&&b.style.outline)window.eu9Feedback.push(performance.now()-start);});},{capture:true});});
+   await actor.evaluate(()=>{window.eu9Feedback=[];document.addEventListener('click',e=>{const b=e.target.closest('[data-eu-action]');if(!b)return;const start=performance.now();const observer=new MutationObserver(records=>{if(records.some(r=>r.attributeName==='data-eu-pending')&&b.dataset.euPending==='true'&&getComputedStyle(b).outlineStyle==='solid'){window.eu9Feedback.push(performance.now()-start);observer.disconnect();}});observer.observe(b,{attributes:true,attributeFilter:['data-eu-pending','style']});},{capture:true,once:true});});
    const [response]=await Promise.all([actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST'),control.click()]);
    assert.equal(response.status(),200);const measured=await actor.evaluate(()=>window.eu9Feedback);assert.ok(measured.length>0,'missing immediate feedback');timing.push(...measured);
    const sent=response.request().postDataJSON(),ack=(await response.json()).acknowledgement;

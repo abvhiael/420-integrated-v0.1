@@ -758,6 +758,29 @@ async function loadHostWorkspace(){
  " · finalized payout "+item.payout_finalized+" · Pay authority only";
  else line.textContent=item.subject+" · "+item.capability+" · expires "+item.expires_at;
  details.append(line);
+ if(paths[i]==="/host-reservations"&&property.owner&&item.state==="payment_pending"){
+  const invoice=document.createElement("button");invoice.type="button";
+  invoice.textContent="Prepare canonical merchant invoice";
+  invoice.dataset.capability="test_asset_payments";invoice.hidden=!capabilities.test_asset_payments;
+  const feedback=document.createElement("div");feedback.setAttribute("role","status");
+  invoice.addEventListener("click",async()=>{
+   invoice.disabled=true;
+   try{
+    await refreshActivation();if(!capabilities.test_asset_payments)throw Error("Invoice preparation disabled.");
+    const response=await fetch("/v1/bnb/reservations/"+encodeURIComponent(item.id)+"/merchant-invoice",{
+     headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+    if(!response.ok)throw Error("Invoice request unavailable ("+response.status+").");
+    const request=await response.json();
+    const url=new URL(request.merchant_console);
+    if(url.origin!=="https://pay.420integrated.org"||url.pathname!=="/"||url.hash!=="#business")throw Error("Invalid merchant console.");
+    const terms=document.createElement("p");
+    terms.textContent="Canonical invoice "+request.invoice_id+" · "+request.amount_minor+" "+request.currency+" minor units · chain "+request.chain_id+" · expires "+request.expires_at+" · single use, finalized acceptance. Use the canonical merchant invoice builder and Wallet review. Do not create a second invoice or substitute the invoice ID.";
+    const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open 420Pay merchant invoice builder";
+    feedback.replaceChildren(terms,link);
+   }catch(error){feedback.textContent=error.message;}finally{invoice.disabled=false;}
+  });
+  details.append(invoice,feedback);
+ }
  if(paths[i]==="/managers"){
  const revoke=document.createElement("button");revoke.type="button";revoke.textContent="Revoke "+item.capability;
  const feedback=document.createElement("p");feedback.setAttribute("role","status");

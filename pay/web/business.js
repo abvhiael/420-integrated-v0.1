@@ -11,6 +11,21 @@ function identifier(value) {
   return id;
 }
 
+// BnB handoffs are untrusted draft data, not payment or merchant authority.
+export function parseBnbInvoiceDraft(hash, chainId, now = Math.floor(Date.now()/1000)) {
+  if (!hash.startsWith('#bnb-invoice?')) return null;
+  const q = new URLSearchParams(hash.slice(13));
+  const keys = ['v','chain','id','currency','amount','expires'];
+  if (q.size !== keys.length || keys.some(k => q.getAll(k).length !== 1) ||
+      q.get('v') !== '1' || q.get('chain') !== String(chainId) ||
+      !['CAD','USD'].includes(q.get('currency')) ||
+      !/^[1-9][0-9]{0,17}$/.test(q.get('amount')) ||
+      !/^[1-9][0-9]{0,11}$/.test(q.get('expires'))) throw new Error('Invalid BnB invoice draft.');
+  const expires = Number(q.get('expires'));
+  if (expires <= now || expires > now + 86400) throw new Error('BnB invoice draft expired or outside activation window.');
+  return { invoiceId: identifier(q.get('id')), currency:q.get('currency'), amount:q.get('amount'), expires };
+}
+
 export function createBusinessPanel() {
   const byId = id => document.getElementById(id);
   const open = byId('business-open');
@@ -98,7 +113,28 @@ export function createBusinessPanel() {
       management.hidden = !detail?.controller || !detail.active;
       reports.hidden = !detail?.reports;
       invoicePanel.hidden = !detail?.controller || !detail.active;
-      if (!invoicePanel.hidden) restoreDraft();
+      if (!invoicePanel.hidden) {
+        restoreDraft();
+        try {
+          const imported = parseBnbInvoiceDraft(window.location.hash, chainId);
+          if (imported) {
+            const localDate = seconds => {
+              const date = new Date(seconds*1000);
+              return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+            };
+            draft.reset();
+            draft.elements.invoiceId.value = imported.invoiceId;
+            draft.elements.currency.value = imported.currency;
+            draft.elements.amount.value = imported.amount;
+            draft.elements.expiresAt.value = localDate(imported.expires);
+            // Refund policy remains explicit merchant input, never fabricated.
+            draft.elements.refundUntil.value = '';
+            draft.elements.mode.value = '0';
+            draft.elements.acceptance.value = '1';
+            invoiceSummary.textContent = 'BnB terms imported for review. Select the refund window and review in Wallet. Import is not authorization or publication.';
+          }
+        } catch (error) { invoiceSummary.textContent = error.message; }
+      }
       if (location && detail?.active && detail.locationActive &&
           (detail.controller || detail.role === 2 || detail.role === 3)) pos.open(chainId, account, id, location);
       credential.textContent = detail ? detail.status + ' · ' + (detail.active ? 'Active' : 'Inactive') +

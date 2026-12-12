@@ -294,7 +294,7 @@ contract BetMinesVerticalSlice420Test {
 
     function _withheld(bool discloseBoard) private {
         Suite memory s = _deploy();
-        uint256 stake = 100 ether;
+        uint256 stake = 10 ether;
         MinesV1420.Params memory params = MinesV1420.Params(1);
         uint256 maximum = s.mines.requiredMaxGrossPayout(stake, 1);
         _allow(s, PLAYER, BetIds420.ACTION_PLACE, s.auth.scopeForGame(GAME, GAME_V1));

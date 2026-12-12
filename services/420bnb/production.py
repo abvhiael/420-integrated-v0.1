@@ -67,6 +67,31 @@ def https_origin(value):
         raise ConfigurationError("HTTPS_PORT_INVALID") from None
 
 
+ACTIVATION_FILES = ("activation.json", "activation.sig", "activation-trust.pub",
+                    "activation-network.json", "activation-revoked.json")
+
+def load_activation(contract, *, root=Path("/run/secrets")):
+    """Recheck mounted authorization on each restricted operation.
+
+    Invalid, expired or revoked authorization disables new operations but
+    never prevents startup of the recovery/read-only service.
+    """
+    from activation import Activation, verify
+    if contract.get("activation") != {"schema": "420.bnb.activation.v1"}:
+        return Activation()
+    try:
+        manifest, signature, key, network, revoked = [
+            read_mount(str(root / name), root) for name in ACTIVATION_FILES]
+        revoked = json.loads(revoked)
+        require(isinstance(revoked, list) and all(isinstance(v, str) for v in revoked),
+                "ACTIVATION_REVOCATION_INVALID")
+        return verify(json.loads(manifest), signature, key,
+                      release_sha=contract["release_sha"], images=contract["images"],
+                      network=json.loads(network), revoked_ids=revoked)
+    except (ConfigurationError, ValueError, TypeError, KeyError):
+        return Activation()
+
+
 def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runtime"):
     env = dict(os.environ if environment is None else environment)
     require(os.geteuid() != 0, "NONROOT_PRODUCTION_REQUIRED")
@@ -123,6 +148,14 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
     require(isinstance(issuers, dict) and set(issuers) == set(PREFIXES), "ISSUER_INVENTORY_INVALID")
     bindings = {}
     allowed_files = {Path(env["BNB_DEPLOYMENT_FILE"])}
+    from activation import Activation
+    activation = Activation()
+    if contract.get("activation") is not None:
+        require(contract["activation"] == {"schema": "420.bnb.activation.v1"},
+                "ACTIVATION_CONFIGURATION_INVALID")
+        allowed_files.update(root / name for name in ACTIVATION_FILES)
+        activation = load_activation(contract, root=root)
+    contract["_verified_activation"] = activation
     for prefix, item in issuers.items():
         require(isinstance(item, dict), "ISSUER_BINDING_INVALID")
         https_origin(item.get("issuer"))
@@ -159,7 +192,7 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
     try:
         present = set(root.rglob("*"))
         require(len(present) <= 64 and not any(path.is_symlink() for path in present), "MOUNT_INVENTORY_INVALID")
-        require({path for path in present if path.is_file()} == allowed_files, "UNREFERENCED_MOUNT_FILE")
+        require({path for path in present if path.is_file()} <= allowed_files, "UNREFERENCED_MOUNT_FILE")
     except OSError:
         raise ConfigurationError("MOUNT_UNAVAILABLE") from None
     values["connect_timeout"] = "5"

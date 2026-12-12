@@ -79,7 +79,14 @@ def test_m4b_recovery_gates_never_mint_live_operations():
 
 def test_m4b_preview_travel_and_wallet_do_not_activate_financial_authority():
     html=(ROOT.parent.parent/"web"/"bnb"/"index.html").read_text()
-    assert "Bookings and payments are not enabled" in html
+    assert "discovery:false,reservation_requests:false,booking_confirmation:false,test_asset_payments:false" in html
+    assert 'fetch("/v1/bnb/activation"' in html
+    assert 'result.capabilities?.[key]===true' in html
+    assert 'if(!capabilities.test_asset_payments)' in html
+    assert not any(api.activation_status()["capabilities"].values())
+    with pytest.raises(HTTPException) as err:
+        api.payment_disabled()
+    assert err.value.status_code == 503
     assert "no wallet custody" in html
     assert "payment not independently confirmed" in html.lower() or "Payment not independently confirmed" in html
     assert "aria-live" in html

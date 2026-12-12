@@ -1,0 +1,19 @@
+{
+  "head": "6fcabe6ed6331a1e4cc2b2e3ba7e06a60d524308",
+  "run": 48910496438,
+  "conclusion": "success",
+  "artifact": 16588643999,
+  "sha256": "d7347fa13d69081f988ea10288b175b6bc4d1bcf6b99d9f275efba8ebc6d5850",
+  "verifiedManifestEntries": 7,
+  "archive": "/eu8-security-evidence.zip",
+  "priorRegressionRunCount": 21,
+  "unrelatedFailure": {
+    "run": 48910496659,
+    "reason": "Backgammon CPU headroom assertion; no production code changed by workflow repair"
+  },
+  "remaining": [
+    "runtime telemetry and server-log hidden-information inspection",
+    "production CSP browser qualification",
+    "explicit AI observation noninterference"
+  ]
+}

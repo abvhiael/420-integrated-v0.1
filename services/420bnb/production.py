@@ -123,6 +123,29 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
     require(isinstance(issuers, dict) and set(issuers) == set(PREFIXES), "ISSUER_INVENTORY_INVALID")
     bindings = {}
     allowed_files = {Path(env["BNB_DEPLOYMENT_FILE"])}
+    from activation import Activation, ActivationError, verify
+    activation = Activation()
+    if contract.get("activation") is not None:
+        # Fixed independently provisioned mount paths; never take a trust root
+        # from the signed manifest or an environment override.
+        names = ("activation.json", "activation.sig", "activation-trust.pub",
+                 "activation-network.json", "activation-revoked.json")
+        files = [root / name for name in names]
+        require(contract["activation"] == {"schema": "420.bnb.activation.v1"},
+                "ACTIVATION_CONFIGURATION_INVALID")
+        try:
+            manifest, signature, key, network, revoked = [
+                read_mount(str(path), root) for path in files]
+            revoked = json.loads(revoked)
+            require(isinstance(revoked, list) and all(isinstance(v, str) for v in revoked),
+                    "ACTIVATION_REVOCATION_INVALID")
+            activation = verify(json.loads(manifest), signature, key,
+                                release_sha=contract["release_sha"], images=images,
+                                network=json.loads(network), revoked_ids=revoked)
+        except (ActivationError, ValueError, TypeError) as error:
+            raise ConfigurationError("ACTIVATION_AUTHORIZATION_INVALID") from None
+        allowed_files.update(files)
+    contract["_verified_activation"] = activation
     for prefix, item in issuers.items():
         require(isinstance(item, dict), "ISSUER_BINDING_INVALID")
         https_origin(item.get("issuer"))

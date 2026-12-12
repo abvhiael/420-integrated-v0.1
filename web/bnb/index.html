@@ -54,7 +54,7 @@ img,video,canvas{max-width:100%}:focus-visible{outline:3px solid #dca93c;outline
 <section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><div class="hero-copy"><img class="hero-brand" src="/assets/420bnb-hero-lockup.webp" alt="420BnB — Get away. Light up. Relax." width="1200" height="450"><h1 id="hero-title">Unique stays for elevated getaways.</h1><p>Explore welcoming cabins, retreats and unique places to stay through the 420 Integrated ecosystem.</p><a class="hero-cta" href="#explore">Explore stays →</a></div></div></section>
 <main id="main-content" class="main-content" tabindex="-1">
 <section id="explore" class="search-panel" aria-labelledby="explore-title"><h2 id="explore-title">Find your next stay</h2><form id="stay-search"><label>Region<input name="region" maxlength="100" placeholder="Public region"></label><label>Stay name<input name="q" maxlength="100" placeholder="Optional stay name"></label><label>Guests<input name="min_capacity" type="number" min="1" max="1000" value="1"></label><button type="submit">Search stays</button></form><p id="results-status" role="status" aria-live="polite">Search public stays by region and guest capacity.</p><button id="refresh" type="button">Refresh public listings</button></section>
-<p class="warning" role="status">Preview service. Bookings and payments are not enabled. Listings depend on authorized data from the configured API; no reservation is confirmed here.</p>
+<p id="activation-status" class="warning" role="status">Checking authorized service capabilities.</p>
 <div class="value-strip" aria-label="420BnB features"><div class="value"><span class="value-icon" aria-hidden="true">✦</span><span><strong>Welcoming stays</strong><small>Explore accommodation options</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">△</span><span><strong>Inspiring locations</strong><small>Discover public regions</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">⌂</span><span><strong>Relax &amp; recharge</strong><small>Stay planning without payment</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">◎</span><span><strong>420 Integrated</strong><small>Part of the connected ecosystem</small></span></div></div>
 <div class="feature-categories" aria-label="Explore destinations"><a class="category" href="#explore"><strong>Cabins →</strong></a><a class="category" href="#travel-discovery"><strong>Lake escapes →</strong></a><a class="category" href="#explore"><strong>Retreats →</strong></a><a class="category" href="#hosting"><strong>Unique stays →</strong></a></div>
 <div class="grid" id="listings" aria-live="polite"></div>
@@ -68,8 +68,22 @@ img,video,canvas{max-width:100%}:focus-visible{outline:3px solid #dca93c;outline
 <label>Currency<select name="currency"><option>CAD</option><option>USD</option></select></label>
 <button type="submit" disabled aria-describedby="host-note" id="save-draft">Save unpublished draft</button>
 <p id="host-note" class="muted">Drafts never grant verified hosting, publication or financial permissions.</p></form><section aria-labelledby="my-drafts"><h3 id="my-drafts">Your private drafts</h3><button type="button" id="load-drafts" disabled>Refresh drafts</button><div id="host-drafts"></div></section><section aria-labelledby="booking-inbox-title"><h3 id="booking-inbox-title">Your booking requests</h3><p class="muted">Approval is not a confirmed or paid reservation.</p><button type="button" id="refresh-bookings">Refresh booking requests</button><div id="booking-inbox" aria-live="polite"></div></section><section aria-labelledby="workspace-title"><h3 id="workspace-title">Host operations</h3><p class="muted">Reservation management, calendar, audit notices and Pay-reported earnings. Delegated managers have no financial permission.</p><button type="button" id="host-workspace-refresh">Refresh host workspace</button><div id="host-workspace" aria-live="polite"></div></section></section></main>
-<footer class="site-footer"><div class="footer-inner"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"><div><strong>Explore</strong><p><a href="#explore">Stays</a> · <a href="#travel-discovery">Destinations</a> · <a href="#hosting">Hosting</a></p></div><p class="muted">Part of the 420 Integrated ecosystem.<br>No public precise property addresses • no wallet custody • payments disabled</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"><div><strong>Explore</strong><p><a href="#explore">Stays</a> · <a href="#travel-discovery">Destinations</a> · <a href="#hosting">Hosting</a></p></div><p class="muted">Part of the 420 Integrated ecosystem.<br>No public precise property addresses • no wallet custody • governed testnet checkout</p></div></footer>
 <script>
+let capabilities={discovery:false,reservation_requests:false,booking_confirmation:false,test_asset_payments:false};
+async function refreshActivation(){
+ try{
+  const response=await fetch("/v1/bnb/activation",{cache:"no-store",credentials:"omit"});
+  if(!response.ok)throw Error("Unavailable");
+  const result=await response.json();
+  if(result.schema!=="420.bnb.activation-status.v1")throw Error("Unknown policy");
+  for(const key of Object.keys(capabilities))capabilities[key]=result.capabilities?.[key]===true;
+ }catch{for(const key of Object.keys(capabilities))capabilities[key]=false;}
+ document.querySelector("#activation-status").textContent="Discovery: "+(capabilities.discovery?"enabled":"disabled")+" · Requests: "+(capabilities.reservation_requests?"enabled":"disabled")+" · Confirmation: "+(capabilities.booking_confirmation?"enabled":"disabled")+" · Test-asset payments: "+(capabilities.test_asset_payments?"enabled":"disabled");
+ for(const el of document.querySelectorAll("[data-capability]"))el.hidden=!capabilities[el.dataset.capability];
+}
+refreshActivation();
+setInterval(refreshActivation,15000);
 const status=document.querySelector("#results-status"),list=document.querySelector("#listings");
 const travelHandoffID=new URLSearchParams(window.location.search).get("property_id");
 if(travelHandoffID){
@@ -210,6 +224,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  }
  bookingChoice.append(bookingType);
  const requestBooking=document.createElement("button");requestBooking.type="button";
+ requestBooking.dataset.capability="reservation_requests";requestBooking.hidden=!capabilities.reservation_requests;
  requestBooking.textContent="Submit nonbinding booking request";requestBooking.disabled=true;
  const bookingResult=document.createElement("p");bookingResult.setAttribute("role","status");
  bookingResult.setAttribute("aria-live","polite");
@@ -217,6 +232,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  field.addEventListener("change",()=>{selectedQuote=null;requestBooking.disabled=true;});
  }
  requestBooking.addEventListener("click",async()=>{
+ await refreshActivation();if(!capabilities.reservation_requests)return;
  if(!hostProof||!selectedQuote){bookingResult.textContent="Sign in and obtain a current quote.";return;}
  requestBooking.disabled=true;bookingResult.textContent="Requesting a temporary inventory hold…";
  try{
@@ -244,7 +260,9 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  }catch(error){bookingResult.textContent=error.message;}
  });
  const quoteOutput=document.createElement("p");quoteOutput.setAttribute("role","status");quoteOutput.setAttribute("aria-live","polite");
+ quoteBtn.dataset.capability="reservation_requests";quoteBtn.hidden=!capabilities.reservation_requests;
  quoteBtn.addEventListener("click",async()=>{
+ await refreshActivation();if(!capabilities.reservation_requests)return;
  if(!hostProof){quoteOutput.textContent="Sign in with a valid 420Identity session first.";return;}
  if(!startInput.value||!endInput.value||startInput.value>=endInput.value){
  quoteOutput.textContent="Select valid check-in and checkout dates.";return;}
@@ -593,6 +611,24 @@ async function loadGuestDashboard(){
    "No authorized payment is available for this reservation.";})
   .catch(()=>{payStatus.textContent="Payment state unavailable. No payment confirmation can be assumed.";});
  if(stay.state==="payment_pending"){
+  const checkout=document.createElement("button");checkout.type="button";
+  checkout.textContent="Review authorized invoice in 420Pay";
+  checkout.dataset.capability="test_asset_payments";checkout.hidden=!capabilities.test_asset_payments;
+  checkout.addEventListener("click",async()=>{
+   checkout.disabled=true;
+   try{
+    await refreshActivation();if(!capabilities.test_asset_payments)throw Error("Checkout disabled.");
+    const response=await fetch("/v1/bnb/payments/intents?reservation_id="+encodeURIComponent(stay.id),{
+     method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+    if(!response.ok)throw Error("Authorized invoice unavailable ("+response.status+").");
+    const result=await response.json(),url=new URL(result.checkout_url);
+    if(url.origin!=="https://pay.420integrated.org"||url.pathname!=="/"||!url.hash.startsWith("#pay?"))throw Error("Invalid checkout destination.");
+    const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
+    link.textContent="Continue to 420Pay and Wallet";link.dataset.capability="test_asset_payments";
+    payStatus.replaceChildren(link);
+   }catch(error){payStatus.textContent=error.message;}finally{checkout.disabled=false;}
+  });
+  card.append(checkout);
   const cancel=document.createElement("button");cancel.type="button";
   cancel.textContent="Cancel unpaid reservation";
   const cancelStatus=document.createElement("p");cancelStatus.setAttribute("role","status");
@@ -738,6 +774,7 @@ async function loadHostWorkspace(){
  for(const decision of ["accept","decline"]){
  const button=document.createElement("button");button.type="button";
  button.textContent=decision==="accept"?"Accept (payment pending)":"Decline";
+ if(decision==="accept"){button.dataset.capability="reservation_requests";button.hidden=!capabilities.reservation_requests;}
  const result=document.createElement("p");result.setAttribute("role","status");
  button.addEventListener("click",async()=>{
  button.disabled=true;

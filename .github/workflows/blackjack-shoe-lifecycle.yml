@@ -29,7 +29,7 @@ jobs:
           export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
           mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
           set +e
-          forge test --match-contract '^BetBlackjackVerticalSlice420Test$' --match-test '^(testBlackjackAggregateExposureAndExpiredStart|testBlackjackEndToEndVerticalSlice)$' --json > "$RUNNER_TEMP/blackjack.json"
+          forge test --match-contract '^BetBlackjackVerticalSlice420Test$' --match-test '^(testBlackjackAggregateExposureAndExpiredStart|testBlackjackEndToEndVerticalSlice)' --json > "$RUNNER_TEMP/blackjack.json"
           rc=$?
           set -e
           python3 - <<'PY'

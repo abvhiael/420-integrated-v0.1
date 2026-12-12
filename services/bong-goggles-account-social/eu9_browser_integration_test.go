@@ -72,4 +72,9 @@ func TestEU9AuthenticatedBrowser(t *testing.T){
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();t.Fatal(e)};ids=append(ids,id)}
  if e=rows.Err();e!=nil{rows.Close();t.Fatal(e)};rows.Close()
  for _,id:=range ids{if e=h.Sessions.VerifyRules(context.Background(),id);e!=nil{t.Fatal("journal verification",e)}}
+ var botCount int;var minimum float64
+ if e=store.DB.QueryRow(`WITH gaps AS (SELECT e.session_id,e.actor_seat,e.kind,extract(epoch FROM e.created_at-lag(e.created_at) OVER(PARTITION BY e.session_id ORDER BY e.sequence)) AS gap FROM bg_account_social.classic_session_events e JOIN bg_account_social.classic_sessions s ON s.id=e.session_id WHERE s.game_id='euchre') SELECT count(*),coalesce(min(g.gap),0) FROM gaps g JOIN bg_account_social.classic_sessions s ON s.id=g.session_id JOIN bg_account_social.classic_room_seats seat ON seat.room_id=s.room_id AND seat.seat_index=g.actor_seat WHERE seat.controller='bot' AND g.kind IN ('move','finished')`).Scan(&botCount,&minimum);e!=nil{t.Fatal(e)}
+ if botCount<20||minimum<1.5{t.Fatal("bot spacing",botCount,minimum)}
+ t.Logf("EU9 authoritative bot spacing minimum=%.6fs samples=%d",minimum,botCount)
+
 }

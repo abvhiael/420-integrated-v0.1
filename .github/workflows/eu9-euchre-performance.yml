@@ -47,8 +47,22 @@ jobs:
       - name: Install Chromium
         working-directory: bong-goggles/web
         run: |
+          npm ci
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Publish and verify approved artwork
+        working-directory: bong-goggles/web
+        env:
+          BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+          BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+          BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+          BG_EUCHRE_ACTIVATION: restricted-acceptance
+          BG_SOCIAL_API_URL: https://social.fixture.example
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/eu-9
+          npm run build
+          node --input-type=module -e "import {verifyPublishedEuchreArt,euArtBudget} from './scripts/euchre-art-publish.mjs'; console.log('EU9 published art bytes='+await verifyPublishedEuchreArt('.', 'dist')+' budget='+euArtBudget)" | tee ../../qualification/eu-9/publication.log
       - name: Selected-room isolation regression
         working-directory: bong-goggles/web
         run: node --test test/euchre-performance.test.js test/classic-rooms.test.js
@@ -66,7 +80,7 @@ jobs:
           test "$(grep -c 'EU9 JOIN seats=' qualification/eu-9/browser.log)" = 6
           test "$(find qualification/eu-9 -name '*.png' | wc -l)" = 10
           git rev-parse HEAD > qualification/eu-9/head.txt
-          sha256sum qualification/eu-9/*.png qualification/eu-9/latency.json qualification/eu-9/rules.log qualification/eu-9/browser.log qualification/eu-9/head.txt > qualification/eu-9/SHA256SUMS
+          sha256sum qualification/eu-9/*.png qualification/eu-9/latency.json qualification/eu-9/publication.log qualification/eu-9/rules.log qualification/eu-9/browser.log qualification/eu-9/head.txt > qualification/eu-9/SHA256SUMS
           sha256sum -c qualification/eu-9/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()

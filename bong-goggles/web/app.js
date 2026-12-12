@@ -310,9 +310,9 @@ apply({action:form.dataset.chaosMove,index:Number(form.dataset.card),target:data
 // A refresh temporarily removes the form; never overwrite a draft with absence.
 let classicRoomDraft=null;
 function clearClassicRoomDraft(){classicRoomDraft=null;}
-function captureClassicRoomDraft(){
- const form=root.querySelector('[data-classic-room-create]');
- if(!form||form.dataset.draftRoute!==window.location.pathname)return;
+function captureClassicRoomDraft(event){
+ const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
+ if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
  const values={};
  for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget']){
   const control=form.elements.namedItem(name);
@@ -346,7 +346,8 @@ if(nextRoomForm){
   const control=nextRoomForm.elements.namedItem(name);
   if(control?.tagName==='SELECT'&&Array.from(control.options).some(option=>option.value===value))control.value=value;
  }
- nextRoomForm.addEventListener('change',captureClassicRoomDraft);
+ nextRoomForm.addEventListener('input',captureClassicRoomDraft,true);
+ nextRoomForm.addEventListener('change',captureClassicRoomDraft,true);
 }
 updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});
 const effect=chaosEffects;

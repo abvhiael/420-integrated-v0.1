@@ -774,8 +774,8 @@ async function loadHostWorkspace(){
     const url=new URL(request.merchant_console);
     if(url.origin!=="https://pay.420integrated.org"||url.pathname!=="/"||url.hash!=="#business")throw Error("Invalid merchant console.");
     const terms=document.createElement("p");
-    terms.textContent="Canonical invoice "+request.invoice_id+" · "+request.amount_minor+" "+request.currency+" minor units · chain "+request.chain_id+" · expires "+request.expires_at+" · single use, finalized acceptance. Use the canonical merchant invoice builder and Wallet review. Do not create a second invoice or substitute the invoice ID.";
-    const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open 420Pay merchant invoice builder";
+    terms.textContent="Canonical invoice "+request.invoice_id+" · "+request.amount_minor+" "+request.currency+" minor units · chain "+request.chain_id+" · expires "+request.expires_at+" · single use, finalized acceptance. Open the canonical merchant invoice builder to import these terms, select your authorized merchant and review in Wallet.";
+    const link=document.createElement("a");url.hash="bnb-invoice?"+new URLSearchParams({v:"1",chain:String(request.chain_id),id:request.invoice_id,currency:request.currency,amount:request.amount_minor,expires:String(Math.floor(Date.parse(request.expires_at)/1000))});link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Import terms into 420Pay merchant invoice builder";
     feedback.replaceChildren(terms,link);
    }catch(error){feedback.textContent=error.message;}finally{invoice.disabled=false;}
   });

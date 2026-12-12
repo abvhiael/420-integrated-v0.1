@@ -130,8 +130,9 @@ try{
    if(move.alone)await actor.locator('[data-eu-alone]').check();
    const control=actor.locator('button[data-eu-action="'+move.type+'"]'+(move.card?'[data-card="'+move.card+'"]':'')+(move.suit?'[data-suit="'+move.suit+'"]':''));
    await poll(async()=>await control.isVisible()&&await control.isEnabled(),30000);
+   await actor.evaluate(()=>{window.eu9Feedback=[];document.addEventListener('click',e=>{const b=e.target.closest('[data-eu-action]');if(!b)return;const start=performance.now();queueMicrotask(()=>{if(b.dataset.euPending==='true'&&b.style.outline)window.eu9Feedback.push(performance.now()-start);});},{capture:true});});
    const [response]=await Promise.all([actor.waitForResponse(r=>r.url().endsWith('/classic-sessions/'+id+'/action')&&r.request().method()==='POST'),control.click()]);
-   assert.equal(response.status(),200);
+   assert.equal(response.status(),200);const measured=await actor.evaluate(()=>window.eu9Feedback);assert.ok(measured.length>0,'missing immediate feedback');timing.push(...measured);
    const sent=response.request().postDataJSON(),ack=(await response.json()).acknowledgement;
    assert.equal(ack.requestId,sent.requestId);assert.equal(ack.sequence,before.sequence+1);
    await poll(checkViews);assert.equal(actor.url(),url);assert.equal(nav,0);assert.ok(await mounted.evaluate(e=>e.isConnected));
@@ -194,4 +195,5 @@ try{
   }finally{await Promise.allSettled([...peers,outsider].map(x=>x.context.close()));}
  }
 }finally{await browser.close();}
-latency.sort((a,b)=>a-b);assert.ok(latency.length>=20);const p95=latency[Math.ceil(latency.length*.95)-1];await writeFile(out+'/latency.json',JSON.stringify({loopbackActionRoundTripP95Ms:p95,samples:latency.length,unintendedNavigation:navigation},null,2));console.log('EU9 latency samples='+latency.length+' loopback p95='+p95+' navigation='+navigation);
+timing.sort((a,b)=>a-b);assert.ok(timing.length>=4);const selectionP95=timing[Math.ceil(timing.length*.95)-1];assert.ok(selectionP95<=50,'selection feedback p95 exceeds 50ms');console.log('EU9 selection p95='+selectionP95+' samples='+timing.length);
+latency.sort((a,b)=>a-b);assert.ok(latency.length>=20);const p95=latency[Math.ceil(latency.length*.95)-1];await writeFile(out+'/latency.json',JSON.stringify({selectionFeedbackP95Ms:selectionP95,selectionSamples:timing.length,loopbackActionRoundTripP95Ms:p95,samples:latency.length,unintendedNavigation:navigation},null,2));console.log('EU9 latency samples='+latency.length+' loopback p95='+p95+' navigation='+navigation);

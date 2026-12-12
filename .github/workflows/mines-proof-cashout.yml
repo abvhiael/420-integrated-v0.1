@@ -1,0 +1,41 @@
+name: Mines proof and cashout qualification
+on:
+  push:
+    branches: [bet/mines-proof-cashout-refund]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - working-directory: contracts
+        run: |
+          set -euo pipefail
+          scope="$(mktemp -d "$PWD/.mines-qualification.XXXXXX")"
+          trap 'rm -rf "$scope"' EXIT
+          cp test/BetMines*.t.sol "$scope/"
+          export FOUNDRY_TEST="$scope" FOUNDRY_SRC="$scope/empty-src" FOUNDRY_SCRIPT="$scope/empty-script"
+          mkdir -p "$FOUNDRY_SRC" "$FOUNDRY_SCRIPT"
+          forge test --match-contract 'BetMines.*Test' --json > "$RUNNER_TEMP/mines.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"mines.json").read_text())
+          r={k:v for s in d.values() for k,v in s["test_results"].items()}
+          for k,v in r.items(): print(k,v.get("status"),v.get("reason"))
+          assert len(r)>=20 and all(v["status"]=="Success" for v in r.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mines-foundry-results
+          path: ${{ runner.temp }}/mines.json
+          if-no-files-found: warn

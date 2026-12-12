@@ -19,7 +19,7 @@ permissions:
 jobs:
   authenticated-browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 65
+    timeout-minutes: 80
     services:
       postgres:
         image: postgres:16
@@ -47,8 +47,7 @@ jobs:
       - name: Install Chromium
         working-directory: bong-goggles/web
         run: |
-          npm ci
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1 sharp@0.34.3
           npx playwright install --with-deps chromium
       - name: Publish and verify approved artwork
         working-directory: bong-goggles/web
@@ -66,6 +65,14 @@ jobs:
       - name: Selected-room isolation regression
         working-directory: bong-goggles/web
         run: node --test test/euchre-performance.test.js test/classic-rooms.test.js
+      - name: Concurrent persistent games under Render service limits
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/eu-9
+          go test -c -tags account420_integration -o /tmp/eu9-concurrent.test ./services/bong-goggles-account-social
+          docker run --name eu9-concurrent --network host --memory=512m --memory-swap=512m --cpus=0.5 -e GOMEMLIMIT=358MiB -e GOMAXPROCS=2 -e ACCOUNT420_TEST_DSN -v /tmp/eu9-concurrent.test:/eu9-concurrent.test:ro ubuntu:24.04 sh -c '/eu9-concurrent.test -test.run "^TestEU9ConcurrentPersistentMatches$" -test.v -test.timeout=10m; result=$?; echo "cgroup peak bytes:"; cat /sys/fs/cgroup/memory.peak; echo "cgroup CPU accounting:"; cat /sys/fs/cgroup/cpu.stat; test "$result" = 0 && test "$(cat /sys/fs/cgroup/memory.peak)" -le 429496729' | tee qualification/eu-9/concurrent.log
+          docker inspect eu9-concurrent --format '{{.State.OOMKilled}} {{.State.ExitCode}}' | grep -Fx 'false 0'
+          grep -F 'EU9 concurrentMatches=4 actions=192' qualification/eu-9/concurrent.log
       - name: Complete matches and performance
         run: |
           set -euo pipefail
@@ -80,7 +87,7 @@ jobs:
           test "$(grep -c 'EU9 JOIN seats=' qualification/eu-9/browser.log)" = 6
           test "$(find qualification/eu-9 -name '*.png' | wc -l)" = 10
           git rev-parse HEAD > qualification/eu-9/head.txt
-          sha256sum qualification/eu-9/*.png qualification/eu-9/latency.json qualification/eu-9/publication.log qualification/eu-9/rules.log qualification/eu-9/browser.log qualification/eu-9/head.txt > qualification/eu-9/SHA256SUMS
+          sha256sum qualification/eu-9/*.png qualification/eu-9/latency.json qualification/eu-9/publication.log qualification/eu-9/concurrent.log qualification/eu-9/rules.log qualification/eu-9/browser.log qualification/eu-9/head.txt > qualification/eu-9/SHA256SUMS
           sha256sum -c qualification/eu-9/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()

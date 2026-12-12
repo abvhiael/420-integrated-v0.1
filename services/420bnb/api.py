@@ -3296,9 +3296,37 @@ def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
 
 
 @app.post("/v1/bnb/payments/intents")
-def payment_disabled():
-    # Never infer financial authority from a local reservation, caller or callback.
-    raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header(None)):
+    # Existing independently authorized Pay invoice only; never mint an invoice,
+    # sign a transaction, or accept a client-provided destination or amount.
+    grant=current_activation()
+    if not grant.permits("test_asset_payments") or not grant.permits("booking_confirmation"):
+        raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+    if reservation_id is None:
+        raise HTTPException(422,"RESERVATION_REQUIRED")
+    actor=active_subject(authorization)
+    with db() as c:
+        row=c.execute("""SELECT r.guest_subject,r.status,i.pay_invoice_id,i.state,
+            i.chain_id,i.asset,i.pay_invoice_expires,h.status,h.expires_at
+            FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
+            WHERE r.id=%s""",(reservation_id,)).fetchone()
+    if not row or row[0]!=actor:
+        raise HTTPException(404,"NOT_FOUND")
+    now=datetime.now(timezone.utc)
+    if (row[1]!="payment_pending" or row[3]!="pending" or row[4]!=grant.chain_id
+        or row[5] not in grant.test_assets or not row[6] or row[6]<=now
+        or row[7]!="held" or row[8]<=now):
+        raise HTTPException(409,"PAY_INVOICE_NOT_CHECKOUT_ELIGIBLE")
+    import re
+    if not isinstance(row[2],str) or not re.fullmatch(r"0x[0-9a-f]{64}",row[2]) or int(row[2],16)==0:
+        raise HTTPException(409,"CANONICAL_INVOICE_ID_REQUIRED")
+    from urllib.parse import urlencode
+    # Canonical Pay hosted invoice grammar; Wallet performs review and signing.
+    return {"checkout_url":"https://pay.420integrated.org/#pay?"+urlencode(
+        {"v":"1","kind":"invoice","chain":grant.chain_id,"id":row[2]}),
+        "reservation_id":str(reservation_id),"confirmed":False,
+        "expires_at":min(row[6],row[8]).isoformat()}
 
 
 @app.post("/v1/bnb/account/session", status_code=201)
@@ -3738,6 +3766,7 @@ def discovery_feed_claim(proof,consumer,action,scope):
 @app.get("/v1/bnb/internal/discovery-feeds/{consumer}")
 def internal_incremental_discovery(consumer:str,after:int=0,limit:int=50,
         until:int|None=None,epoch:str|None=None,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import page
     discovery_feed_claim(x_discovery_proof,consumer,"discovery-feed",
         {"after":after,"limit":limit,"until":until,"epoch":epoch})
@@ -3746,6 +3775,7 @@ def internal_incremental_discovery(consumer:str,after:int=0,limit:int=50,
 
 @app.post("/v1/bnb/internal/discovery-feeds/{consumer}/resync",status_code=201)
 def internal_discovery_resync(consumer:str,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import begin_resync
     claims=discovery_feed_claim(x_discovery_proof,consumer,"discovery-resync",
         {"resync_requested":True})
@@ -3756,6 +3786,7 @@ def internal_discovery_resync(consumer:str,x_discovery_proof:str|None=Header(Non
 @app.get("/v1/bnb/internal/discovery-feeds/{consumer}/resync/{resync_id}")
 def internal_discovery_resync_page(consumer:str,resync_id:UUID,
         after_property:str|None=None,limit:int=50,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import resync_page
     claims=discovery_feed_claim(x_discovery_proof,consumer,"discovery-resync-read",
         {"resync_id":str(resync_id),"after_property":after_property,"limit":limit})

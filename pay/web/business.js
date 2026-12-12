@@ -14,7 +14,7 @@ function identifier(value) {
 // BnB handoffs are untrusted draft data, not payment or merchant authority.
 export function parseBnbInvoiceDraft(hash, chainId, now = Math.floor(Date.now()/1000)) {
   if (!hash.startsWith('#bnb-invoice?')) return null;
-  const q = new URLSearchParams(hash.slice(13));
+  const q = new URLSearchParams(hash.slice('#bnb-invoice?'.length));
   const keys = ['v','chain','id','currency','amount','expires'];
   if (q.size !== keys.length || keys.some(k => q.getAll(k).length !== 1) ||
       q.get('v') !== '1' || q.get('chain') !== String(chainId) ||

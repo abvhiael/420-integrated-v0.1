@@ -13,6 +13,8 @@ import (
  "strings"
  "sync"
  "sort"
+ "runtime"
+ "syscall"
  "testing"
  "time"
 )
@@ -27,8 +29,9 @@ func TestEU9AuthenticatedBrowser(t *testing.T){
  h.Sessions.Rules=func(game string)ClassicRule{if game==EuchreGameID{return adapter};return nil}
  if e=h.Sessions.EnableBots(map[string]ClassicBotPolicies{EuchreGameID:NewEuchreBotPolicies()});e!=nil{t.Fatal(e)}
  root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)}
- files:=http.FileServer(http.Dir(root))
+ published:=filepath.Join(root,"dist");files:=http.FileServer(http.Dir(published))
  var mu sync.Mutex;var actionTimes []time.Duration
+ var initialCPU syscall.Rusage;_ = syscall.Getrusage(syscall.RUSAGE_SELF,&initialCPU);started:=time.Now();var peakHeap uint64
  server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   if strings.HasPrefix(r.URL.Path,"/social-api/"){
    r.URL.Path=strings.TrimPrefix(r.URL.Path,"/social-api")
@@ -37,7 +40,7 @@ func TestEU9AuthenticatedBrowser(t *testing.T){
    start:=time.Now();h.ServeHTTP(w,r);if r.Method=="POST"&&strings.HasSuffix(r.URL.Path,"/action"){mu.Lock();actionTimes=append(actionTimes,time.Since(start));mu.Unlock()};return
   }
   if r.URL.Path=="/runtime-config.json"{
-   raw,err:=os.ReadFile(filepath.Join(root,"runtime-config.example.json"));if err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
+   raw,err:=os.ReadFile(filepath.Join(published,"runtime-config.json"));if err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
    var cfg map[string]any;if err=json.Unmarshal(raw,&cfg);err!=nil{t.Error(err);http.Error(w,"fixture config",500);return}
    cfg["socialApiUrl"]="https://social.fixture.example"
    flags:=cfg["features"].(map[string]any)
@@ -45,14 +48,14 @@ func TestEU9AuthenticatedBrowser(t *testing.T){
    w.Header().Set("Content-Type","application/json");_ = json.NewEncoder(w).Encode(cfg);return
   }
   if r.URL.Path=="/account/games"||strings.HasPrefix(r.URL.Path,"/games/rooms")||r.URL.Path=="/games/euchre/play"{
-   http.ServeFile(w,r,filepath.Join(root,"index.html"));return
+   http.ServeFile(w,r,filepath.Join(published,"index.html"));return
   }
   files.ServeHTTP(w,r)
  }))
  defer server.Close()
  ctx,cancel:=context.WithTimeout(context.Background(),50*time.Minute);defer cancel()
  done:=make(chan struct{})
- go func(){defer close(done);ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctx.Done():return;case <-ticker.C:if _,err:=h.Sessions.SweepBots(ctx);err!=nil&&ctx.Err()==nil{t.Error("bot worker",err);return}}}}()
+ go func(){defer close(done);ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctx.Done():return;case <-ticker.C:var mem runtime.MemStats;runtime.ReadMemStats(&mem);mu.Lock();if mem.HeapAlloc>peakHeap{peakHeap=mem.HeapAlloc};mu.Unlock();if _,err:=h.Sessions.SweepBots(ctx);err!=nil&&ctx.Err()==nil{t.Error("bot worker",err);return}}}}()
  defer func(){cancel();<-done}()
  cmd:=exec.CommandContext(ctx,"node","test/euchre-performance-browser.mjs")
  cmd.Dir=root
@@ -61,6 +64,7 @@ func TestEU9AuthenticatedBrowser(t *testing.T){
  if e!=nil{t.Fatalf("Chromium: %v\n%s",e,output)}
  t.Logf("%s",output)
  mu.Lock();sort.Slice(actionTimes,func(i,j int)bool{return actionTimes[i]<actionTimes[j]});if len(actionTimes)<20{mu.Unlock();t.Fatal("insufficient backend action measurements")};p95:=actionTimes[(95*len(actionTimes)+99)/100-1];t.Logf("EU9 backend processing samples=%d p95=%s",len(actionTimes),p95);mu.Unlock();if p95>250*time.Millisecond{t.Fatal("backend processing p95 exceeds 250ms",p95)}
+ mu.Lock();peak:=peakHeap;mu.Unlock();var finalCPU syscall.Rusage;if e=syscall.Getrusage(syscall.RUSAGE_SELF,&finalCPU);e!=nil{t.Fatal(e)};cpu:=float64(finalCPU.Utime.Sec-initialCPU.Utime.Sec+finalCPU.Stime.Sec-initialCPU.Stime.Sec)+float64(finalCPU.Utime.Usec-initialCPU.Utime.Usec+finalCPU.Stime.Usec-initialCPU.Stime.Usec)/1e6;t.Logf("EU9 browser service CPU seconds=%.3f elapsed=%s peak Go heap=%d",cpu,time.Since(started),peak);if peak>128<<20{t.Fatal("heap headroom exceeded",peak)}
  var count int
  if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_sessions WHERE game_id='euchre'").Scan(&count);e!=nil||count!=4{t.Fatal("expected four persisted matches",count,e)}
  rows,e:=store.DB.Query("SELECT id FROM bg_account_social.classic_sessions WHERE game_id='euchre'");if e!=nil{t.Fatal(e)}

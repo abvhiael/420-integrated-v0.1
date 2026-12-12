@@ -60,3 +60,21 @@ def test_discovery_only(signed):
     grant=verify(m,key.sign(canonical(m)),key.public_key().public_bytes_raw(),**c)
     assert grant.permits("discovery",150)
     assert not grant.permits("reservation_requests",150)
+
+
+def test_bnb_invoice_identity_and_disabled_checkout(monkeypatch):
+    import api
+    from uuid import uuid4
+    from fastapi import HTTPException
+    r,q=uuid4(),uuid4()
+    grant=Activation(chain_id=420,genesis_hash="a"*64)
+    invoice=api.booking_invoice_identifier(r,q,grant)
+    assert len(invoice)==66 and invoice.startswith("0x")
+    assert invoice==api.booking_invoice_identifier(r,q,grant)
+    assert invoice!=api.booking_invoice_identifier(r,uuid4(),grant)
+    assert invoice!=api.booking_invoice_identifier(r,q,Activation(chain_id=421,genesis_hash="a"*64))
+    monkeypatch.setattr(api,"current_activation",lambda:Activation())
+    for operation in (api.merchant_invoice_request,api.payment_disabled):
+        with pytest.raises(HTTPException) as exc:
+            operation(r,None)
+        assert exc.value.status_code==503

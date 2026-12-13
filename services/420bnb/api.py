@@ -57,6 +57,7 @@ async def bounded_api_security_headers(request,call_next):
     return response
 
 
+_release_contract = None
 DATABASE_URL = os.getenv("BNB_DATABASE_URL", "")
 if os.getenv("BNB_ENV") == "production":
     # Mandatory even when an operator starts uvicorn directly rather than the wrapper.
@@ -64,12 +65,38 @@ if os.getenv("BNB_ENV") == "production":
         from production import load_contract, verify_database
         from psycopg.conninfo import make_conninfo
         _contract, _bindings, _database_values = load_contract()
+        _release_contract = _contract
         with psycopg.connect(**_database_values) as _startup_connection:
             verify_database(_startup_connection)
         os.environ.update(_bindings)
         DATABASE_URL = make_conninfo(**_database_values)
     except Exception:
         raise RuntimeError("PRODUCTION_START_FAILED") from None
+
+
+def current_activation():
+    from activation import Activation
+    if _release_contract is None:
+        return Activation()
+    from production import load_activation
+    return load_activation(_release_contract)
+
+
+def capability_allowed(name):
+    # Nonproduction isolated fixtures retain their existing rehearsal behavior.
+    # No real checkout is enabled without a verified mounted grant.
+    return _release_contract is None or current_activation().permits(name)
+
+
+def require_capability(name):
+    if not capability_allowed(name):
+        raise HTTPException(503, "CAPABILITY_UNAVAILABLE")
+
+
+@app.get("/v1/bnb/activation")
+def activation_status():
+    return {"schema":"420.bnb.activation-status.v1",
+            "capabilities":current_activation().status()}
 
 
 def db():
@@ -198,6 +225,7 @@ def revise_rate_plan(property_id:str,payload:RatePlanInput,authorization:str|Non
 
 @app.post("/v1/bnb/quotes",status_code=201)
 def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
+    require_capability("reservation_requests")
     from datetime import date
     subject=active_subject(authorization)
     try:
@@ -369,6 +397,7 @@ class GuestReviewInput(BaseModel):
 
 @app.get("/v1/bnb/search")
 def guest_search(region:str="",q:str="",min_capacity:int=1,limit:int=20,offset:int=0):
+    require_capability("discovery")
     if min_capacity<1 or min_capacity>1000 or limit<1 or limit>50 or offset<0 or offset>5000:
         raise HTTPException(422,"INVALID_SEARCH_WINDOW")
     if len(region)>100 or len(q)>100:raise HTTPException(422,"SEARCH_TOO_LONG")
@@ -555,6 +584,7 @@ def ingest_travel_jurisdiction_policy(payload:TravelBindingProof):
 @app.get("/v1/bnb/internal/discovery/{consumer}/{property_id}")
 def internal_discovery_sync(consumer:str,property_id:UUID,
                             x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     """Pull-time revalidation: immutable revision or immediate retraction tombstone.
 
     Internal consumers must present a signed external issuer capability. No public
@@ -575,6 +605,7 @@ def internal_discovery_sync(consumer:str,property_id:UUID,
 
 @app.get("/v1/bnb/travel/discovery")
 def travel_discovery(destination:str="",min_capacity:int=1,limit:int=20,offset:int=0,place_id:str=""):
+    require_capability("discovery")
     """Public, nonbinding Travel discovery projection; no geolocation or legal authority inferred."""
     if len(destination)>100:
         raise HTTPException(422,"DESTINATION_TOO_LONG")
@@ -661,6 +692,7 @@ def revoke_travel_jurisdiction_policy(payload:TravelBindingProof):
 
 @app.get("/v1/bnb/travel/authorized")
 def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
+    require_capability("discovery")
     """Only current approved property/place bindings with active allowed policy."""
     response.headers["Cache-Control"]="no-store, private"
     response.headers["X-Content-Type-Options"]="nosniff"
@@ -697,6 +729,7 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
 
 @app.get("/v1/bnb/reputation/public/{property_id}")
 def public_verified_stay_reputation(property_id:UUID,response:Response):
+    require_capability("discovery")
     """420Reputation consumer-safe facts only. No scoring or authoritative profile mutation."""
     response.headers["Cache-Control"]="no-store"
     with db() as c:
@@ -726,6 +759,7 @@ def public_verified_stay_reputation(property_id:UUID,response:Response):
 
 @app.get("/v1/bnb/listings/{property_id}")
 def guest_listing_detail(property_id:UUID):
+    require_capability("discovery")
     with db() as c:
         row=c.execute("""SELECT id,title,public_region,capacity,nightly_minor,currency
             FROM bnb_property p WHERE p.id=%s AND p.status='published' AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
@@ -1288,6 +1322,7 @@ def authorized_guest_review_decision(review_id:UUID,payload:GuestReviewDecision,
 
 @app.get("/v1/bnb/listings")
 def listings():
+    require_capability("discovery")
     with db() as c:
         rows = c.execute("""SELECT id,title,public_region,capacity,nightly_minor,currency,version
             FROM bnb_property p WHERE p.status='published' AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
@@ -1385,6 +1420,7 @@ def ingest_calendar(payload:CalendarSyncInput,x_calendar_sync_proof:str|None=Hea
 
 @app.get("/v1/bnb/availability")
 def guest_availability(property_id:str,start:datetime,end:datetime):
+    require_capability("discovery")
     """Public published-only read. No address, guest identity or booking commitment."""
     validate_window(start,end)
     with db() as c:
@@ -1408,6 +1444,7 @@ def guest_availability(property_id:str,start:datetime,end:datetime):
 
 @app.get("/v1/bnb/availability/projected")
 def projected_availability(property_id:UUID,start:datetime,end:datetime):
+    require_capability("discovery")
     """Nonbinding, revisioned live-source projection; refreshes under property lock.
 
     The read model never grants calendar/provider authority or admits a booking.
@@ -1427,6 +1464,7 @@ def projected_availability(property_id:UUID,start:datetime,end:datetime):
 
 @app.get("/v1/bnb/availability/local")
 def guest_local_availability(property_id:str,checkin:str,checkout:str):
+    require_capability("discovery")
     from datetime import date
     try:
         begin=date.fromisoformat(checkin)
@@ -2153,6 +2191,7 @@ def submit_booking_request(payload:BookingRequestInput,
                            idempotency_key:str=Header(min_length=8,max_length=128),
                            authorization:str|None=Header(None),
                            x_guest_eligibility_proof:str|None=Header(None)):
+    require_capability("reservation_requests")
     guest=active_subject(authorization)
     digest=hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
     with db() as c:
@@ -2224,6 +2263,7 @@ def submit_booking_request(payload:BookingRequestInput,
 @app.post("/v1/bnb/booking-requests/{request_id}/{decision}")
 def decide_booking_request(request_id:UUID,decision:str,
                            authorization:str|None=Header(None)):
+    if decision=="accept":require_capability("reservation_requests")
     if decision not in ("accept","decline","withdraw"):
         raise HTTPException(422,"INVALID_BOOKING_DECISION")
     actor=active_subject(authorization)
@@ -2363,15 +2403,32 @@ def signed_pay_claim(token,purpose,payload):
 @app.post("/v1/bnb/internal/pay/intents",status_code=202)
 def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Header(None)):
     """Only an independently authorized 420Pay invoice issuer may bind an intent."""
+    require_capability("test_asset_payments")
+    if _release_contract is not None:
+        grant=current_activation()
+        if not grant.permits("test_asset_payments") or payload.chain_id!=grant.chain_id or payload.asset not in grant.test_assets:
+            raise HTTPException(403,"PAY_ACTIVATION_DOMAIN_MISMATCH")
     proof=signed_pay_claim(x_pay_authority_proof,"intent",payload)
+    if _release_contract is not None:
+        if (proof.get("genesis_hash")!=grant.genesis_hash or
+            payload.pay_invoice_id!=booking_invoice_identifier(payload.reservation_id,payload.quote_id,grant) or
+            proof.get("invoice_finalized") is not True or
+            proof.get("invoice_mode")!="single_use" or proof.get("invoice_acceptance")!="finalized" or
+            payload.pay_invoice_expires.timestamp()>grant.expires_at):
+            raise HTTPException(403,"PAY_CANONICAL_INVOICE_BINDING_REQUIRED")
     now=datetime.now(timezone.utc)
     if (payload.pay_invoice_expires.tzinfo is None or
         payload.pay_invoice_expires<=now or
         payload.pay_invoice_expires>now+timedelta(hours=1)):
         raise HTTPException(422,"INVALID_PAY_INVOICE_EXPIRY")
-    # Wallet consent is witnessed by the independent Pay issuer, never by a guest
-    # header, an unsigned client callback or BnB's own authority.
-    if (proof.get("wallet_consent_verified") is not True or
+    # Merchant publication and guest payment are separate Wallet approvals.
+    if _release_contract is not None:
+        if (proof.get("merchant_wallet_publication_verified") is not True or
+            proof.get("merchant_wallet_invoice_id")!=payload.pay_invoice_id or
+            proof.get("merchant_wallet_quote_id")!=str(payload.quote_id) or
+            proof.get("merchant_wallet_reservation_id")!=str(payload.reservation_id)):
+            raise HTTPException(403,"PAY_MERCHANT_WALLET_PUBLICATION_NOT_VERIFIED")
+    elif (proof.get("wallet_consent_verified") is not True or
         proof.get("wallet_consent_invoice_id")!=payload.pay_invoice_id or
         proof.get("wallet_consent_quote_id")!=str(payload.quote_id) or
         proof.get("wallet_consent_reservation_id")!=str(payload.reservation_id)):
@@ -2420,6 +2477,8 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
             if not row or row[1]!="payment_pending" or row[4]!="held" or row[3]<=now:
                 raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
             if row[2]!=payload.quote_id:raise HTTPException(409,"QUOTE_MISMATCH")
+            if _release_contract is not None and payload.pay_invoice_expires>row[3]:
+                raise HTTPException(409,"INVOICE_EXCEEDS_HOLD_EXPIRY")
             if row[5]["total_minor"]<0 or payload.merchant_id!=proof.get("merchant_id") or (
                 payload.payout_controller!=proof.get("payout_controller") or
                 proof.get("merchant_activated") is not True):
@@ -2515,6 +2574,13 @@ def guest_canonical_receipt(reservation_id:UUID,authorization:str|None=Header(No
 def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=Header(None)):
     """Finality only from independently authorized canonical Pay signer, no callback shortcuts."""
     proof=signed_pay_claim(x_pay_authority_proof,"finality",payload)
+    if _release_contract is not None:
+        from production import load_activation_network
+        # A finality report is recovery evidence even after revocation; the
+        # independent network binding is not the current capability grant.
+        network=load_activation_network()
+        if not network or proof.get("genesis_hash")!=network.get("genesis_hash") or payload.chain_id!=network.get("chain_id"):
+            raise HTTPException(403,"PAY_FINALITY_NETWORK_MISMATCH")
     if proof.get("finality_verified") is not True or not proof.get("canonical_receipt"):
         raise HTTPException(403,"FINALITY_NOT_INDEPENDENTLY_VERIFIED")
     with db() as c:
@@ -2532,6 +2598,15 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
                 WHERE i.id=%s AND i.reservation_id=%s FOR UPDATE OF i,r,h""",
                 (payload.intent_id,payload.reservation_id)).fetchone()
             if not record:raise HTTPException(404,"PAY_INTENT_NOT_FOUND")
+            if _release_contract is not None:
+                guest=c.execute("SELECT guest_subject FROM bnb_reservation WHERE id=%s",
+                                (payload.reservation_id,)).fetchone()[0]
+                if (proof.get("guest_wallet_payment_verified") is not True or
+                    proof.get("guest_subject")!=guest or
+                    proof.get("guest_wallet_invoice_id")!=payload.pay_invoice_id or
+                    proof.get("guest_wallet_payment_id")!=payload.pay_payment_id or
+                    proof.get("guest_wallet_reservation_id")!=str(payload.reservation_id)):
+                    raise HTTPException(403,"PAY_GUEST_WALLET_CONSENT_NOT_VERIFIED")
             if (record[1]!=payload.pay_invoice_id or record[2]!=payload.chain_id or
                 record[3]!=payload.asset or record[4]!=payload.asset_amount or
                 record[5]!=payload.merchant_id or record[6]!=payload.payout_controller):
@@ -2566,7 +2641,7 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             if record[10] and record[10]!=payload.pay_payment_id:
                 raise HTTPException(409,"PAY_ALREADY_RECONCILED")
             now=datetime.now(timezone.utc)
-            viable=(record[11]=="payment_pending" and record[13]=="held" and
+            viable=(capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))
             next_state="finalized" if viable else "recovery_required"
@@ -2983,6 +3058,7 @@ class ReservationReplaceInput(BaseModel):
 def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceInput,
     idempotency_key:str=Header(min_length=8,max_length=128),
     authorization:str|None=Header(None)):
+    require_capability("reservation_requests")
     """Atomic consented prepayment replacement; never rewrite frozen terms."""
     guest=active_subject(authorization)
     digest=hashlib.sha256(json.dumps({"original":str(reservation_id),
@@ -3114,6 +3190,7 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
          x_authenticated_role: str | None = Header(None),
                     x_authenticated_at: str | None = Header(None),
                     x_authenticated_signature: str | None = Header(None), authorization: str | None = Header(None)):
+    require_capability("reservation_requests")
     subject=active_subject(authorization)
     role="guest"
     if role!="guest": raise HTTPException(403,"FORBIDDEN")
@@ -3248,10 +3325,74 @@ def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
     return {"id":hold_id,"status":("expired" if h[1]=="held" and h[2]<datetime.now(timezone.utc) else h[1])}
 
 
+def booking_invoice_identifier(reservation_id,quote_id,grant):
+    """Stable, domain-separated invoice identity; no guest or host secrets."""
+    return "0x"+hashlib.sha256(
+        ("420bnb.invoice.v1:"+str(grant.chain_id)+":"+grant.genesis_hash+
+         ":"+str(reservation_id)+":"+str(quote_id)).encode("ascii")).hexdigest()
+
+
+@app.get("/v1/bnb/reservations/{reservation_id}/merchant-invoice")
+def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(None)):
+    """Host-only immutable invoice request; merchant publishes in canonical Pay."""
+    grant=current_activation()
+    if not grant.permits("test_asset_payments"):
+        raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+    actor=active_subject(authorization)
+    with db() as c:
+        row=c.execute("""SELECT p.host_subject,r.guest_subject,r.status,r.quote_id,
+            q.calculation,q.currency,h.status,h.expires_at,i.pay_invoice_id
+            FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
+            JOIN bnb_hold h ON h.id=r.hold_id JOIN bnb_price_quote q ON q.id=r.quote_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id WHERE r.id=%s""",
+            (reservation_id,)).fetchone()
+    if not row or row[0]!=actor or row[1]==actor:
+        raise HTTPException(404,"NOT_FOUND")
+    now=datetime.now(timezone.utc)
+    expiry=min(row[7],now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
+    if row[2]!="payment_pending" or row[6]!="held" or expiry<=now or row[4]["total_minor"]<=0:
+        raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
+    return {"schema":"420.bnb.merchant-invoice.v1","reservation_id":str(reservation_id),
+            "quote_id":str(row[3]),"invoice_id":booking_invoice_identifier(reservation_id,row[3],grant),
+            "currency":row[5].strip(),"amount_minor":str(row[4]["total_minor"]),
+            "expires_at":expiry.isoformat(),"chain_id":grant.chain_id,
+            "mode":"single_use","acceptance":"finalized","already_bound":row[8] is not None,
+            "merchant_console":"https://pay.420integrated.org/#business",
+            "confirmed":False}
+
+
 @app.post("/v1/bnb/payments/intents")
-def payment_disabled():
-    # Never infer financial authority from a local reservation, caller or callback.
-    raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header(None)):
+    # Existing independently authorized Pay invoice only; never mint an invoice,
+    # sign a transaction, or accept a client-provided destination or amount.
+    grant=current_activation()
+    if not grant.permits("test_asset_payments") or not grant.permits("booking_confirmation"):
+        raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+    if reservation_id is None:
+        raise HTTPException(422,"RESERVATION_REQUIRED")
+    actor=active_subject(authorization)
+    with db() as c:
+        row=c.execute("""SELECT r.guest_subject,r.status,i.pay_invoice_id,i.state,
+            i.chain_id,i.asset,i.pay_invoice_expires,h.status,h.expires_at
+            FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
+            WHERE r.id=%s""",(reservation_id,)).fetchone()
+    if not row or row[0]!=actor:
+        raise HTTPException(404,"NOT_FOUND")
+    now=datetime.now(timezone.utc)
+    if (row[1]!="payment_pending" or row[3]!="pending" or row[4]!=grant.chain_id
+        or row[5] not in grant.test_assets or row[5]!="native:$420" or not row[6] or row[6]<=now
+        or row[7]!="held" or row[8]<=now):
+        raise HTTPException(409,"PAY_INVOICE_NOT_CHECKOUT_ELIGIBLE")
+    import re
+    if not isinstance(row[2],str) or not re.fullmatch(r"0x[0-9a-f]{64}",row[2]) or int(row[2],16)==0:
+        raise HTTPException(409,"CANONICAL_INVOICE_ID_REQUIRED")
+    from urllib.parse import urlencode
+    # Canonical Pay hosted invoice grammar; Wallet performs review and signing.
+    return {"checkout_url":"https://pay.420integrated.org/#pay?"+urlencode(
+        {"v":"1","kind":"invoice","chain":grant.chain_id,"id":row[2]}),
+        "reservation_id":str(reservation_id),"confirmed":False,
+        "expires_at":min(row[6],row[8],datetime.fromtimestamp(grant.expires_at,timezone.utc)).isoformat()}
 
 
 @app.post("/v1/bnb/account/session", status_code=201)
@@ -3691,6 +3832,7 @@ def discovery_feed_claim(proof,consumer,action,scope):
 @app.get("/v1/bnb/internal/discovery-feeds/{consumer}")
 def internal_incremental_discovery(consumer:str,after:int=0,limit:int=50,
         until:int|None=None,epoch:str|None=None,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import page
     discovery_feed_claim(x_discovery_proof,consumer,"discovery-feed",
         {"after":after,"limit":limit,"until":until,"epoch":epoch})
@@ -3699,6 +3841,7 @@ def internal_incremental_discovery(consumer:str,after:int=0,limit:int=50,
 
 @app.post("/v1/bnb/internal/discovery-feeds/{consumer}/resync",status_code=201)
 def internal_discovery_resync(consumer:str,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import begin_resync
     claims=discovery_feed_claim(x_discovery_proof,consumer,"discovery-resync",
         {"resync_requested":True})
@@ -3709,6 +3852,7 @@ def internal_discovery_resync(consumer:str,x_discovery_proof:str|None=Header(Non
 @app.get("/v1/bnb/internal/discovery-feeds/{consumer}/resync/{resync_id}")
 def internal_discovery_resync_page(consumer:str,resync_id:UUID,
         after_property:str|None=None,limit:int=50,x_discovery_proof:str|None=Header(None)):
+    require_capability("discovery")
     from discovery_feed import resync_page
     claims=discovery_feed_claim(x_discovery_proof,consumer,"discovery-resync-read",
         {"resync_id":str(resync_id),"after_property":after_property,"limit":limit})

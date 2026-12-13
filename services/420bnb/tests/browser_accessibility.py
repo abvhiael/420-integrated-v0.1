@@ -10,7 +10,8 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(PAGE.as_uri())
-    assert page.get_by_role("heading", name="Stay a little longer.").count() == 1
+    assert page.get_by_role("heading", name="Unique stays for elevated getaways.", level=1, exact=True).count() == 1
+    expect(page.locator("#activation-status")).to_contain_text("Test-asset payments: disabled")
     assert page.get_by_role("navigation", name="Main").count() == 1
     assert page.locator("form").count() >= 2
     assert page.get_by_role("button", name="Save unpublished draft").is_disabled()
@@ -49,6 +50,9 @@ with sync_playwright() as p:
         url=route.request.url
         if url.endswith("/"):
             route.fulfill(status=200,content_type="text/html",body=PAGE.read_text())
+        elif url.endswith("/v1/bnb/activation"):
+            route.fulfill(json={"schema":"420.bnb.activation-status.v1","capabilities":{
+                "discovery":True,"reservation_requests":True,"booking_confirmation":False,"test_asset_payments":False}})
         elif "/v1/bnb/search?" in url or url.endswith("/v1/bnb/listings"):
             route.fulfill(json=[{"id":listing_id,"title":"Accessible cabin","public_region":"Prairies",
                                  "capacity":2,"nightly_minor":1000,"currency":"CAD"}])
@@ -122,9 +126,10 @@ with sync_playwright() as p:
         else:route.fulfill(status=404,json={"detail":"NOT_FOUND"})
     session.route("http://bnb.test/**",stub)
     session.goto("http://bnb.test/")
+    expect(session.locator("#activation-status")).to_contain_text("Requests: enabled")
     session.get_by_role("button",name="Refresh public listings").click()
     expect(session.get_by_role("heading",name="Accessible cabin")).to_have_count(1)
-    section=session.locator("#explore")
+    section=session.locator("#listings")
     section.get_by_role("button",name="View listing details").click()
     expect(section).to_contain_text("0 approved review(s)")
     section.get_by_role("button",name="Save stay").click()
@@ -144,6 +149,7 @@ with sync_playwright() as p:
     expect(session.locator("#saved-stays")).to_contain_text("Accessible cabin")
     expect(session.locator("#guest-reservations")).to_contain_text("payment_pending")
     expect(session.locator("#guest-reservations")).to_contain_text("Payment reconciliation required.")
+    expect(session.locator("#guest-reservations").get_by_role("button",name="Review authorized invoice in 420Pay")).to_be_hidden()
     expect(session.locator("#guest-reservations").get_by_role("button",name="Cancel unpaid reservation")).to_be_visible()
     session.locator("#guest-reservations").get_by_role("button",name="View receipt").click()
     expect(session.locator("#guest-reservations")).to_contain_text("No independently authorized finalized Pay receipt available.")

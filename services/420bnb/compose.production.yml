@@ -1,5 +1,9 @@
 # Operator supplies immutable image digests and approved mounted bindings.
 # External managed PostgreSQL; no privileged DB credentials in API containers.
+# Optional signed activation files are provisioned within the existing read-only
+# runtime bindings directory shared by both API replicas and the validation worker.
+# Legacy flags remain false; never provide activation signing keys to containers.
+# See docs/bnb/BNB-R1-ACTIVATION.md for exact mount inventory.
 x-api: &api
   image: ${BNB_API_IMAGE:?digest-pinned-api-image-required}
   user: "10001:10001"

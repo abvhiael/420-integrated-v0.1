@@ -1,0 +1,97 @@
+name: Archive qualified PR 1670 separately
+on:
+  push:
+    branches: [qualification-evidence]
+    paths: ['.github/workflows/archive-pr-1670.yml']
+permissions:
+  contents: read
+concurrency:
+  group: permanent-qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4bba64169c9b3261d89ea1a5babd9a857081168f
+      - name: Retain original evidence off implementation branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: "1670"
+          QUALIFIED_SHA: "4bba64169c9b3261d89ea1a5babd9a857081168f"
+          EXPECTED_WORKFLOWS: "355414356,361846473,425547946,427133283,428167912,428422280,428468850,429470329,430631799,432046175,433284932,434392566,434820065,434889721,434928228,437364702,439933151,443294130,443463737,443652719,447624816,447692447,449221527,451938696,451995347,452485021"
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/qualification-evidence
+          archive="$RUNNER_TEMP/qualification-archive"
+          git worktree add --detach "$archive" FETCH_HEAD
+          # Exclude only the explicitly out-of-scope ResourceProtocol audit from archival selection.
+          sed -i '/workflow = run\["workflow_id"\]/a\        if workflow in {373712775,429612951,429558163,429517307}: continue' scripts/retain_qualification_evidence.py
+          python3 scripts/retain_qualification_evidence.py "$GITHUB_REPOSITORY" "$PR" "$QUALIFIED_SHA" "$EXPECTED_WORKFLOWS" "$archive"
+          export ROOT="$archive/qualification/$QUALIFIED_SHA"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, zipfile, hashlib
+          root=pathlib.Path(os.environ["ROOT"])
+          repo=os.environ["GITHUB_REPOSITORY"]
+          sha=os.environ["QUALIFIED_SHA"]
+          def gh(endpoint):
+              return subprocess.check_output(["gh","api",f"repos/{repo}/{endpoint}"])
+          def save(name, endpoint):
+              p=root/name
+              p.write_bytes(gh(endpoint))
+              if p.suffix==".zip":
+                  with zipfile.ZipFile(p) as z:
+                      assert z.testzip() is None
+              return p
+          cancelled=[49136382416,49136382244,49136382216]
+          for rid in cancelled:
+              receipt=json.loads(save(f"cancelled-run-{rid}.json",f"actions/runs/{rid}").read_bytes())
+              assert receipt["head_sha"]==sha and receipt["conclusion"]=="cancelled"
+              jobs=json.loads(save(f"cancelled-jobs-{rid}.json",f"actions/runs/{rid}/jobs?per_page=100").read_bytes())
+              assert any(j["name"]=="chess-postgresql" and j["conclusion"]=="success" for j in jobs["jobs"])
+              assert any(j["name"]=="chess-web" and j["conclusion"]=="cancelled" for j in jobs["jobs"])
+              save(f"cancelled-logs-{rid}.zip",f"actions/runs/{rid}/attempts/{receipt['run_attempt']}/logs")
+          rid=49142999856
+          receipt=json.loads(save(f"reconciliation-run-{rid}.json",f"actions/runs/{rid}").read_bytes())
+          assert receipt["head_sha"]=="847979b7f768c300108fdfb54e27437559a6bbbf" and receipt["conclusion"]=="success"
+          jobs=json.loads(save(f"reconciliation-jobs-{rid}.json",f"actions/runs/{rid}/jobs?per_page=100").read_bytes())
+          assert len(jobs["jobs"])==1 and jobs["jobs"][0]["conclusion"]=="success"
+          save(f"reconciliation-logs-{rid}.zip",f"actions/runs/{rid}/attempts/{receipt['run_attempt']}/logs")
+          arts=json.loads(gh(f"actions/runs/{rid}/artifacts?per_page=100"))
+          assert arts["total_count"]==len(arts["artifacts"]) and len(arts["artifacts"])>=1
+          found=False
+          for a in arts["artifacts"]:
+              assert not a["expired"]
+              aid=a["id"]
+              save(f"reconciliation-artifact-{aid}.json",f"actions/artifacts/{aid}")
+              p=save(f"reconciliation-artifact-{aid}.zip",f"actions/artifacts/{aid}/zip")
+              if a.get("digest"):
+                  assert a["digest"]=="sha256:"+hashlib.sha256(p.read_bytes()).hexdigest()
+              if a["name"]=="rs4-chess-reconciliation":
+                  with zipfile.ZipFile(p) as z:
+                      assert z.read("head.txt").decode().strip()==sha
+                      for name in ["chess-browser-qualification","chess-multiplayer-browser","chess-history-browser","chess-disconnection-browser"]:
+                          assert name+".log" in z.namelist()
+                  found=True
+          assert found
+          (root/"reconciliation-manifest.json").write_text(json.dumps({"qualified_head":sha,"original_cancelled_runs":cancelled,"replacement_run":rid,"replacement_workflow_commit":receipt["head_sha"],"scope":"BC-3.5, BC-3.6, BC-3.7 chess-web; successful original PostgreSQL and dependency classification retained","excluded_workflow":373712775},indent=2)+"\n")
+          (root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(root.iterdir()) if p.name!="SHA256SUMS"))
+          PY
+          cd "$archive"
+          (cd "qualification/$QUALIFIED_SHA"; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- "qualification/$QUALIFIED_SHA"
+          git commit -m "Retain original qualification evidence for $QUALIFIED_SHA"
+          commit="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          git worktree add --detach "$RUNNER_TEMP/qualification-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/qualification-readback/qualification/$QUALIFIED_SHA"; sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$commit" "$QUALIFIED_SHA" >> "$GITHUB_STEP_SUMMARY"

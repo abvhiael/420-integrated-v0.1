@@ -996,14 +996,6 @@ def test_bnb26_fail_closed_unprovisioned_pay_and_signed_finality(fixture_propert
             "x-pay-authority-proof":sign(proof,"finality",authorized)})
         assert repeated.status_code==202,repeated.text
         assert repeated.json()["replayed"] is False or repeated.json()["confirmed"] is True
-        # Revocation denies user mutations without disabling independent Pay.
-        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
-            c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(guest,))
-        assert client.post(checkout_path,headers=headers).status_code==401
-        assert client.post(f"/v1/bnb/reservations/{reservation_id}/cancel",headers=headers).status_code==401
-        after_revocation=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
-            "x-pay-authority-proof":sign(proof,"finality",authorized)})
-        assert after_revocation.status_code==202,after_revocation.text
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             assert c.execute("SELECT COUNT(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",
                              (reservation_id,)).fetchone()[0]==1
@@ -1889,6 +1881,14 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
             "x-pay-authority-proof":sign(proof,"finality",authorized)})
         assert repeated.status_code==202,repeated.text
         assert repeated.json()["replayed"] is False or repeated.json()["confirmed"] is True
+        # Revocation denies user mutations without disabling independent Pay.
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(guest,))
+        assert client.post(checkout_path,headers=headers).status_code==401
+        assert client.post(f"/v1/bnb/reservations/{reservation_id}/cancel",headers=headers).status_code==401
+        after_revocation=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
+            "x-pay-authority-proof":sign(proof,"finality",authorized)})
+        assert after_revocation.status_code==202,after_revocation.text
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             assert c.execute("SELECT COUNT(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",
                              (reservation_id,)).fetchone()[0]==1

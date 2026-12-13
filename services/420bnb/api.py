@@ -1,6 +1,5 @@
 """420BnB bounded runtime slice. NEVER accepts client financial finality."""
 import hashlib
-import hmac
 import json
 import logging
 import time
@@ -135,28 +134,6 @@ def active_subject(authorization):
     with db() as c:
         return fence_session(c,proof)
 
-
-
-def principal(subject: str | None, role: str | None, signed_at: str | None, signature: str | None):
-    # This is a service-to-service adapter, not a raw user session verifier.
-    # Deploy only behind an ingress that verifies the real Identity issuer and
-    # signs these scoped assertions; strip incoming x-authenticated-* headers.
-    raise HTTPException(503, "IDENTITY_SESSION_REQUIRED")
-    secret = os.getenv("BNB_IDENTITY_ASSERTION_SECRET", "")
-    if len(secret) < 32:
-        raise HTTPException(503, "IDENTITY_NOT_CONFIGURED")
-    if not subject or not role or role not in ("host", "guest"):
-        raise HTTPException(401, "UNAUTHORIZED")
-    try:
-        timestamp = int(signed_at or "")
-        if abs(datetime.now(timezone.utc).timestamp() - timestamp) > 30:
-            raise ValueError("stale")
-    except ValueError:
-        raise HTTPException(401, "UNAUTHORIZED")
-    expected = hmac.new(secret.encode(), f"bnb-v1\\n{subject}\\n{role}\\n{timestamp}".encode(), hashlib.sha256).hexdigest()
-    if not signature or not hmac.compare_digest(expected, signature):
-        raise HTTPException(401, "UNAUTHORIZED")
-    return subject, role
 
 
 class PropertyInput(BaseModel):
@@ -3313,10 +3290,7 @@ def read_booking_reservation(reservation_id:UUID,authorization:str|None=Header(N
 
 @app.post("/v1/bnb/holds", status_code=201)
 def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_length=128),
-         x_authenticated_subject: str | None = Header(None),
-         x_authenticated_role: str | None = Header(None),
-                    x_authenticated_at: str | None = Header(None),
-                    x_authenticated_signature: str | None = Header(None), authorization: str | None = Header(None)):
+         authorization: str | None = Header(None)):
     require_capability("reservation_requests")
     _session_proof=session_proof(authorization)
     subject=_session_proof["subject"]
@@ -3444,10 +3418,7 @@ def release_hold(hold_id:str,authorization:str|None=Header(None)):
 
 
 @app.get("/v1/bnb/holds/{hold_id}")
-def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
-             x_authenticated_role: str | None=Header(None),
-             x_authenticated_at: str | None=Header(None),
-             x_authenticated_signature: str | None=Header(None), authorization: str | None=Header(None)):
+def get_hold(hold_id: str, authorization: str | None=Header(None)):
     _session_proof=session_proof(authorization)
     subject=_session_proof["subject"]
     with db() as c:

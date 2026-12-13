@@ -3290,10 +3290,7 @@ def read_booking_reservation(reservation_id:UUID,authorization:str|None=Header(N
 
 @app.post("/v1/bnb/holds", status_code=201)
 def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_length=128),
-         x_authenticated_subject: str | None = Header(None),
-         x_authenticated_role: str | None = Header(None),
-                    x_authenticated_at: str | None = Header(None),
-                    x_authenticated_signature: str | None = Header(None), authorization: str | None = Header(None)):
+         authorization: str | None = Header(None)):
     require_capability("reservation_requests")
     _session_proof=session_proof(authorization)
     subject=_session_proof["subject"]
@@ -3421,10 +3418,7 @@ def release_hold(hold_id:str,authorization:str|None=Header(None)):
 
 
 @app.get("/v1/bnb/holds/{hold_id}")
-def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
-             x_authenticated_role: str | None=Header(None),
-             x_authenticated_at: str | None=Header(None),
-             x_authenticated_signature: str | None=Header(None), authorization: str | None=Header(None)):
+def get_hold(hold_id: str, authorization: str | None=Header(None)):
     _session_proof=session_proof(authorization)
     subject=_session_proof["subject"]
     with db() as c:

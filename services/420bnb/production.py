@@ -300,7 +300,11 @@ def controlled_migration(connection):
         tables = connection.execute("""SELECT tablename FROM pg_tables WHERE schemaname='public'
             AND tablename ~ '^bnb_'""").fetchall()
         for (name,) in tables:
-            actions = sql.SQL("SELECT") if name in ("bnb_schema_migration","bnb_discovery_clock","bnb_discovery_change") else sql.SQL("SELECT, INSERT, UPDATE, DELETE")
+            actions = (sql.SQL("SELECT") if name in ("bnb_schema_migration","bnb_discovery_clock","bnb_discovery_change")
+                       else sql.SQL("SELECT, INSERT") if name=="bnb_property_controller_revision"
+                       else sql.SQL("SELECT, INSERT, UPDATE, DELETE"))
+            if name=="bnb_property_controller_revision":
+                connection.execute("REVOKE UPDATE, DELETE ON TABLE public.bnb_property_controller_revision FROM bnb_runtime")
             if name=="bnb_discovery_resync":
                 actions=sql.SQL("SELECT, INSERT")
             connection.execute(sql.SQL("REVOKE ALL ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))

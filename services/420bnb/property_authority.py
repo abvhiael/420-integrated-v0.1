@@ -60,6 +60,8 @@ def apply(c,claims,action):
         if not binding:raise HTTPException(403,"CONTROLLER_LOCATION_MISMATCH")
     if claims["exp"]<=datetime.now(timezone.utc).timestamp():
         raise HTTPException(401,"PROPERTY_PROOF_EXPIRED")
+    if action=="verify" and prior and (prior[3],prior[4])!=(place,jurisdiction):
+        raise HTTPException(409,"CONTROLLER_LOCATION_CHANGE_REQUIRES_REVIEW")
     # Transfer or withdrawal suspends publication and prevents old quotes,
     # grants and pending booking commitments from being reused.
     if action in ("transfer","revoke"):

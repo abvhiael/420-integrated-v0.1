@@ -613,7 +613,7 @@ async function loadGuestDashboard(){
   .catch(()=>{payStatus.textContent="Payment state unavailable. No payment confirmation can be assumed.";});
  if(stay.state==="payment_pending"){
   const checkout=document.createElement("button");checkout.type="button";
-  checkout.textContent="Review authorized invoice in 420Pay";
+  checkout.textContent="Request or review authorized invoice in 420Pay";
   checkout.dataset.capability="test_asset_payments";checkout.hidden=!capabilities.test_asset_payments;
   checkout.addEventListener("click",async()=>{
    checkout.disabled=true;
@@ -621,6 +621,14 @@ async function loadGuestDashboard(){
     await refreshActivation();if(!capabilities.test_asset_payments)throw Error("Checkout disabled.");
     const response=await fetch("/v1/bnb/payments/intents?reservation_id="+encodeURIComponent(stay.id),{
      method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+    if(response.status===409){
+     const requested=await fetch("/v1/bnb/reservations/"+encodeURIComponent(stay.id)+"/invoice-request",{
+      method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+     if(!requested.ok)throw Error("Invoice request unavailable ("+requested.status+"). Obtain a current quote before retrying.");
+     const state=await requested.json();
+     payStatus.textContent=state.state==="invoice_bound"?"Invoice ready. Select Review authorized invoice again.":"Invoice requested. Merchant must approve publication in Wallet. Return here to review the authorized invoice; no payment has been made.";
+     return;
+    }
     if(!response.ok)throw Error("Authorized invoice unavailable ("+response.status+").");
     const result=await response.json(),url=new URL(result.checkout_url);
     if(url.origin!=="https://pay.420integrated.org"||url.pathname!=="/"||!url.hash.startsWith("#pay?"))throw Error("Invalid checkout destination.");

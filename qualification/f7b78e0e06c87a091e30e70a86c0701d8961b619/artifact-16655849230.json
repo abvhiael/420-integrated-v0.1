@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16655849230/zip",
+  "created_at": "2026-12-13T04:28:26Z",
+  "digest": "sha256:de695c25d834a33a5f524a1abcbf768705bf4c44cd40084c07ae3f62f1cb5094",
+  "expired": false,
+  "expires_at": "2026-12-20T04:04:13Z",
+  "id": 16655849230,
+  "name": "bg90-resource-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY1NTg0OTIzMA==",
+  "size_in_bytes": 2486,
+  "updated_at": "2026-12-13T04:28:26Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16655849230",
+  "workflow_run": {
+    "head_branch": "rs-1-specification",
+    "head_repository_id": 1345598861,
+    "head_sha": "f7b78e0e06c87a091e30e70a86c0701d8961b619",
+    "id": 49064718959,
+    "repository_id": 1345598861
+  }
+}

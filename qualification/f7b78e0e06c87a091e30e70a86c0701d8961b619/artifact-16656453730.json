@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16656453730/zip",
+  "created_at": "2026-12-13T04:54:28Z",
+  "digest": "sha256:c45d9b44e2c4b8493056eb1d12eeeabf9d8b5d5a1f5dffae09cc2bb1ab438353",
+  "expired": false,
+  "expires_at": "2026-12-20T04:04:13Z",
+  "id": 16656453730,
+  "name": "auth-8-race-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY1NjQ1MzczMA==",
+  "size_in_bytes": 14137,
+  "updated_at": "2026-12-13T04:54:28Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16656453730",
+  "workflow_run": {
+    "head_branch": "rs-1-specification",
+    "head_repository_id": 1345598861,
+    "head_sha": "f7b78e0e06c87a091e30e70a86c0701d8961b619",
+    "id": 49064718961,
+    "repository_id": 1345598861
+  }
+}

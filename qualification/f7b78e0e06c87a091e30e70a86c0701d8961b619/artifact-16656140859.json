@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16656140859/zip",
+  "created_at": "2026-12-13T04:18:31Z",
+  "digest": "sha256:5e211db3e6b39c680e3aa0482ec5002308ef0c79ef63abb25d5aeabc97ed6208",
+  "expired": false,
+  "expires_at": "2026-12-20T04:04:13Z",
+  "id": 16656140859,
+  "name": "ce6-release-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY1NjE0MDg1OQ==",
+  "size_in_bytes": 5791091,
+  "updated_at": "2026-12-13T04:18:31Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16656140859",
+  "workflow_run": {
+    "head_branch": "rs-1-specification",
+    "head_repository_id": 1345598861,
+    "head_sha": "f7b78e0e06c87a091e30e70a86c0701d8961b619",
+    "id": 49064718805,
+    "repository_id": 1345598861
+  }
+}

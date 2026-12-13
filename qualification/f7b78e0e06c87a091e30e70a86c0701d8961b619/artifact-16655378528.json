@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16655378528/zip",
+  "created_at": "2026-12-13T04:09:29Z",
+  "digest": "sha256:c3e410506fdbf3de387f1c1ab2b872de6a4c13d258df79c869ac5b786dcfeb84",
+  "expired": false,
+  "expires_at": "2026-12-20T04:04:13Z",
+  "id": 16655378528,
+  "name": "eu8-security-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY1NTM3ODUyOA==",
+  "size_in_bytes": 1013060,
+  "updated_at": "2026-12-13T04:09:29Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16655378528",
+  "workflow_run": {
+    "head_branch": "rs-1-specification",
+    "head_repository_id": 1345598861,
+    "head_sha": "f7b78e0e06c87a091e30e70a86c0701d8961b619",
+    "id": 49064718760,
+    "repository_id": 1345598861
+  }
+}

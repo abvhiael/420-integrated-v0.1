@@ -11,7 +11,7 @@ Status: repository implementation candidate; Phase 2 Level 3 acceptance is gover
 
 ## Authentication and independent authority
 
-Protected user routes use a bearer assertion verified by `verify_external_token`, then require an active, unexpired, non-revoked PostgreSQL session and matching recovery epoch. The legacy `principal` adapter immediately returns `503 IDENTITY_SESSION_REQUIRED`; configuring `BNB_IDENTITY_ASSERTION_SECRET` does not enable that rejected shared-secret path. Do not use the superseded proxy-header setup as a deployment instruction.
+Protected user routes use a bearer assertion verified by `verify_external_token`, then require an active, unexpired, non-revoked PostgreSQL session and matching recovery epoch. The retired HMAC proxy-header adapter has been removed. User authorization exclusively uses the signed Identity bearer proof and persisted session fence within the protected database transaction. Caller-provided `x-authenticated-*` headers never establish identity or privilege. Production startup continues to reject the retired `BNB_IDENTITY_ASSERTION_SECRET` setting; do not configure it.
 
 Independent property, recovery, Pay, calendar, Location, jurisdiction, Compliance, reviewer and service assertions require separately configured approved issuer/audience/public-key trust roots. `verify_authority` accepts only RS256 and required issuer, audience, subject, issuance/not-before/expiry, JTI and purpose claims, enforces the intended purpose/subject and limits proof lifetime. Protected ingestions additionally enforce object, payload and economic bindings plus durable replay checks. The service does not mint issuer approval or signing keys. Synthetic test keys establish verifier behavior only.
 

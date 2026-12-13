@@ -1,6 +1,5 @@
 """420BnB bounded runtime slice. NEVER accepts client financial finality."""
 import hashlib
-import hmac
 import json
 import logging
 import time
@@ -135,28 +134,6 @@ def active_subject(authorization):
     with db() as c:
         return fence_session(c,proof)
 
-
-
-def principal(subject: str | None, role: str | None, signed_at: str | None, signature: str | None):
-    # This is a service-to-service adapter, not a raw user session verifier.
-    # Deploy only behind an ingress that verifies the real Identity issuer and
-    # signs these scoped assertions; strip incoming x-authenticated-* headers.
-    raise HTTPException(503, "IDENTITY_SESSION_REQUIRED")
-    secret = os.getenv("BNB_IDENTITY_ASSERTION_SECRET", "")
-    if len(secret) < 32:
-        raise HTTPException(503, "IDENTITY_NOT_CONFIGURED")
-    if not subject or not role or role not in ("host", "guest"):
-        raise HTTPException(401, "UNAUTHORIZED")
-    try:
-        timestamp = int(signed_at or "")
-        if abs(datetime.now(timezone.utc).timestamp() - timestamp) > 30:
-            raise ValueError("stale")
-    except ValueError:
-        raise HTTPException(401, "UNAUTHORIZED")
-    expected = hmac.new(secret.encode(), f"bnb-v1\\n{subject}\\n{role}\\n{timestamp}".encode(), hashlib.sha256).hexdigest()
-    if not signature or not hmac.compare_digest(expected, signature):
-        raise HTTPException(401, "UNAUTHORIZED")
-    return subject, role
 
 
 class PropertyInput(BaseModel):

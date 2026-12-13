@@ -64,19 +64,28 @@ try{
   // The application replaces the route DOM while the peg atlas/configuration
   // settles. Wait for the live image and its own parent to satisfy the same
   // geometric invariant, rather than sampling a detached element.
-  await page.waitForFunction(()=>{
+  // Capture the actual passing geometry in the same browser task that checks it.
+  // The old wait followed by a separate locator evaluation allowed a route
+  // replacement between the two calls, sampling a different image/layout.
+  const geometry=await page.waitForFunction(()=>{
    const image=document.querySelector('.lab-board-art img[src="/assets/games/labyrinth-cribbage/labyrinth.png"]');
    if(!image?.isConnected||!image.complete||image.naturalWidth!==1254)return false;
-   const width=image.getBoundingClientRect().width;
-   const container=image.closest('.lab-board-art').getBoundingClientRect().width;
-   return width>0&&Math.abs(width-container)<2;
-  },null,{timeout:10000});
-  const metrics=await board.evaluate(image=>({
-   width:image.getBoundingClientRect().width,
-   container:image.closest('.lab-board-art').getBoundingClientRect().width,
-   viewport:window.innerWidth,
-   document:document.documentElement.scrollWidth
-  }));
+   const rect=image.getBoundingClientRect(),parent=image.closest('.lab-board-art').getBoundingClientRect();
+   const metrics={width:rect.width,height:rect.height,container:parent.width,containerHeight:parent.height,
+    viewport:window.innerWidth,document:document.documentElement.scrollWidth};
+   return metrics.width>0&&Math.abs(metrics.width-metrics.container)<2&&
+    Math.abs(metrics.height-metrics.containerHeight)<2&&Math.abs(metrics.width-metrics.height)<2&&
+    metrics.document<=metrics.viewport+2?metrics:false;
+  },null,{timeout:10000}).catch(async error=>{
+   console.error('Labyrinth preview geometry diagnostics',await page.locator('.lab-board-art').evaluateAll(arts=>arts.map(art=>{
+    const img=art.querySelector('img'),r=img?.getBoundingClientRect(),p=art.getBoundingClientRect();
+    return {image:r?.toJSON(),parent:p.toJSON(),imageStyle:img?getComputedStyle(img).cssText:null,viewport:innerWidth,document:document.documentElement.scrollWidth};
+   })));throw error;
+  });
+  const metrics=await geometry.jsonValue();await geometry.dispose();
+  assert.ok(Math.abs(metrics.width-metrics.height)<2&&Math.abs(metrics.height-metrics.containerHeight)<2,
+   'board and parent must be square and share both dimensions');
+  console.log('Labyrinth responsive preview',JSON.stringify({viewport,...metrics}));
   assert.ok(metrics.width>0&&Math.abs(metrics.width-metrics.container)<2,
    'board image must occupy the responsive square');
   assert.ok(metrics.document<=metrics.viewport+2,

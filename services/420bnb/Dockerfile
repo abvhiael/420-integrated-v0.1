@@ -29,6 +29,7 @@ COPY services/420bnb/consumer_delivery.py /app/consumer_delivery.py
 COPY services/420bnb/projection_refresh.py /app/projection_refresh.py
 COPY services/420bnb/worker.py /app/worker.py
 COPY services/420bnb/pricing.py /app/pricing.py
+COPY services/420bnb/economic_quote.py /app/economic_quote.py
 COPY services/420bnb/travel_location.py /app/travel_location.py
 USER bnb
 EXPOSE 8080

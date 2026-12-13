@@ -1,0 +1,84 @@
+"""Canonical economic quote validation. BnB never originates tax or Pay authority."""
+import hashlib
+import json
+from datetime import datetime,timezone
+from fastapi import HTTPException
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+def invalid():
+    raise HTTPException(409,"ECONOMIC_QUOTE_REAUTHORIZATION_REQUIRED")
+
+def uint(value):
+    if type(value) is not str or not value.isascii() or not value.isdecimal() or len(value)>78 or str(int(value))!=value or int(value)>=2**256:
+        invalid()
+    return int(value)
+
+def validate_terms(terms,snapshot,host,jurisdiction,grant,now):
+    if not isinstance(terms,dict):invalid()
+    if (terms.get("schema")!="420.bnb.economic-quote.v1" or
+        terms.get("stay_digest")!=digest(snapshot) or terms.get("host_subject")!=host or
+        terms.get("jurisdiction_id")!=jurisdiction or
+        terms.get("chain_id")!=grant.chain_id or terms.get("genesis_hash")!=grant.genesis_hash or
+        terms.get("asset") not in grant.test_assets or
+        terms.get("tax_minor")!=snapshot["calculation"]["tax_minor"] or
+        terms.get("currency")!=snapshot["currency"]):invalid()
+    if type(terms.get("expires_at")) is not int or not now.timestamp()<terms["expires_at"]<=grant.expires_at:invalid()
+    for field in ("merchant_id","payout_controller","tax_revision","compensation_policy_version","conversion_quote_id"):
+        if not isinstance(terms.get(field),str) or not 1<=len(terms[field])<=200:invalid()
+    total=uint(terms.get("asset_amount"))
+    maximum=uint(terms.get("maximum_payment"))
+    if not 0<total<=maximum:invalid()
+    if terms.get("route_kind")!="native_420" or terms.get("asset")!="native:$420":invalid()
+    numerator=uint(terms.get("conversion_numerator"))
+    denominator=uint(terms.get("conversion_denominator"))
+    if not numerator or not denominator or (snapshot["calculation"]["total_minor"]*numerator+denominator-1)//denominator!=total:invalid()
+    allocation=terms.get("allocations")
+    if not isinstance(allocation,dict) or set(allocation)!={"host","tax","platform","developer"}:invalid()
+    recipients=[]
+    amounts=[]
+    for role in ("host","tax","platform","developer"):
+        entry=allocation[role]
+        if not isinstance(entry,dict) or set(entry)!={"recipient","amount"}:invalid()
+        recipient=entry["recipient"]
+        if not isinstance(recipient,str) or not 1<=len(recipient)<=200:invalid()
+        recipients.append(recipient)
+        amounts.append(uint(entry["amount"]))
+    if recipients[0]!=terms["payout_controller"] or len(set(recipients))!=4 or sum(amounts)!=total:invalid()
+    if amounts[1]!=(snapshot["calculation"]["tax_minor"]*numerator+denominator-1)//denominator:invalid()
+    return terms
+
+def current(c,quote_id,*,required=False):
+    row=c.execute("""SELECT q.status,q.expires_at,q.property_version,q.rate_version,
+        q.policy_snapshot,p.version,r.version,p.status,q.snapshot_sha256
+        FROM bnb_price_quote q JOIN bnb_property p ON p.id=q.property_id
+        JOIN bnb_rate_plan r ON r.property_id=p.id WHERE q.id=%s""",(quote_id,)).fetchone()
+    if not row:return False
+    snap=row[4]
+    if (row[0]!="issued" or row[1]<=datetime.now(timezone.utc) or row[2]!=row[5] or
+        row[3]!=row[6] or row[7]!="published" or digest(snap)!=row[8]):return False
+    terms=snap.get("economic_authority")
+    if required and not terms:return False
+    if terms and terms["expires_at"]<=datetime.now(timezone.utc).timestamp():return False
+    return True
+
+def require_current(c,quote_id,*,required=False):
+    if not current(c,quote_id,required=required):invalid()
+
+def terms_for(c,quote_id):
+    row=c.execute("SELECT policy_snapshot,snapshot_sha256 FROM bnb_price_quote WHERE id=%s",(quote_id,)).fetchone()
+    return (row[0].get("economic_authority"),row[1]) if row else (None,None)
+
+def validate_invoice(terms,sha,payload,proof):
+    if not terms or proof.get("economic_quote_sha256")!=sha:invalid()
+    if (payload.merchant_id!=terms["merchant_id"] or payload.payout_controller!=terms["payout_controller"] or
+        payload.chain_id!=terms["chain_id"] or payload.asset!=terms["asset"] or
+        payload.asset_amount!=terms["asset_amount"] or payload.pay_invoice_expires.timestamp()>terms["expires_at"] or
+        proof.get("economic_quote_maximum_payment")!=terms["maximum_payment"] or
+        proof.get("economic_quote_conversion_id")!=terms["conversion_quote_id"]):invalid()
+
+def wallet_matches(terms,sha,proof):
+    return bool(terms and proof.get("guest_wallet_economic_quote_sha256")==sha and
+        proof.get("guest_wallet_maximum_payment")==terms["maximum_payment"] and
+        proof.get("guest_wallet_asset")==terms["asset"])

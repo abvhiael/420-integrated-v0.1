@@ -111,5 +111,8 @@
       "approval_reference": "REPLACE_WITH_INDEPENDENT_APPROVAL_REFERENCE"
     }
   },
-  "activation": null
+  "activation": null,
+  "protocol_release": {
+    "schema": "420.bnb.protocol-release.v1"
+  }
 }

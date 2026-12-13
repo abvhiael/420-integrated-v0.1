@@ -170,6 +170,20 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
                 "ACTIVATION_CONFIGURATION_INVALID")
         allowed_files.update(root / name for name in ACTIVATION_FILES)
         activation = load_activation(contract, root=root)
+    from protocol_binding import FILES, load_release
+    if contract.get("protocol_release") is not None:
+        require(contract["protocol_release"] == {"schema": "420.bnb.protocol-release.v1"}, "PROTOCOL_BINDING_INVALID")
+        allowed_files.update(root / name for name in FILES)
+        try:
+            manifest = load_release(contract, root)
+            if activation.grants:
+                require(manifest["network"]["chain_id"] == activation.chain_id and
+                        manifest["network"]["genesis_hash"] == activation.genesis_hash and
+                        set(activation.test_assets) <= set(manifest["assets"]), "PROTOCOL_ACTIVATION_MISMATCH")
+        except Exception:
+            raise ConfigurationError("PROTOCOL_BINDING_INVALID") from None
+    elif activation.grants:
+        raise ConfigurationError("PROTOCOL_BINDING_REQUIRED")
     contract["_verified_activation"] = activation
     for prefix, item in issuers.items():
         require(isinstance(item, dict), "ISSUER_BINDING_INVALID")

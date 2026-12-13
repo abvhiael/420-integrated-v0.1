@@ -33,4 +33,6 @@ def verify_authority(token, prefix, purpose, subject=None):
         or not 8<=len(claims["jti"])<=256
         or any(ord(c)<33 or ord(c)>126 for c in claims["jti"])):
         raise HTTPException(401,"INVALID_AUTHORITY_SUBJECT")
+    from protocol_binding import verify_claim
+    verify_claim(claims, prefix)
     return claims

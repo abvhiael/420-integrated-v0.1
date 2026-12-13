@@ -184,6 +184,15 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
             raise ConfigurationError("PROTOCOL_BINDING_INVALID") from None
     elif activation.grants:
         raise ConfigurationError("PROTOCOL_BINDING_REQUIRED")
+    from issuer_keyset import FILES as KEYSET_FILES, load_keyset
+    if contract.get("issuer_keyset") is not None:
+        allowed_files.update(root / name for name in KEYSET_FILES)
+        try:
+            load_keyset(contract, root)
+        except Exception:
+            raise ConfigurationError("ISSUER_KEYSET_INVALID") from None
+    elif activation.grants:
+        raise ConfigurationError("ISSUER_KEYSET_REQUIRED")
     contract["_verified_activation"] = activation
     for prefix, item in issuers.items():
         require(isinstance(item, dict), "ISSUER_BINDING_INVALID")

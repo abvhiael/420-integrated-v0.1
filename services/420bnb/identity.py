@@ -14,6 +14,8 @@ def verify_external_token(token: str) -> dict:
     public_key=os.environ.get("BNB_IDENTITY_PUBLIC_KEY_PEM")
     if not all((issuer,audience,public_key)):
         raise HTTPException(503,"IDENTITY_PROVIDER_UNAVAILABLE")
+    from issuer_keyset import resolve, verify_window
+    public_key, selection = resolve(token, "BNB_IDENTITY", "identity", public_key)
     try:
         claims=jwt.decode(token,public_key,algorithms=["RS256"],issuer=issuer,
                           audience=audience,options={"require":["sub","iss","aud","exp","nbf","iat","jti"]},
@@ -32,6 +34,7 @@ def verify_external_token(token: str) -> dict:
         or claims["iat"]>now+5 or claims["nbf"]<claims["iat"]-5
         or claims["exp"]<=claims["iat"] or claims["exp"]-claims["iat"]>3600):
         raise HTTPException(401,"INVALID_IDENTITY_PROOF")
+    verify_window(claims, selection)
     from protocol_binding import verify_claim
     verify_claim(claims, "BNB_IDENTITY")
     # Caller-controlled 'host', 'verified', or 'admin' claims are NOT authoritative.

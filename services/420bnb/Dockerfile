@@ -17,6 +17,7 @@ COPY services/420bnb/casework_policy.py /app/casework_policy.py
 COPY services/420bnb/identity.py /app/identity.py
 COPY services/420bnb/authority.py /app/authority.py
 COPY services/420bnb/protocol_binding.py /app/protocol_binding.py
+COPY services/420bnb/issuer_keyset.py /app/issuer_keyset.py
 COPY services/420bnb/calendar_engine.py /app/calendar_engine.py
 COPY services/420bnb/availability_projection.py /app/availability_projection.py
 COPY services/420bnb/discovery_feed.py /app/discovery_feed.py

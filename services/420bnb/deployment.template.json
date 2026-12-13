@@ -114,5 +114,9 @@
   "activation": null,
   "protocol_release": {
     "schema": "420.bnb.protocol-release.v1"
+  },
+  "issuer_keyset": {
+    "schema": "420.bnb.issuer-keyset.v1",
+    "trust_sha256": "REPLACE_WITH_INDEPENDENTLY_APPROVED_KEYSET_ROOT_SHA256"
   }
 }

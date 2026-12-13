@@ -61,9 +61,9 @@ def current(c,quote_id,*,required=False):
     terms=snap.get("economic_authority")
     if required and not terms:return False
     if terms and terms["expires_at"]<=datetime.now(timezone.utc).timestamp():return False
-    if terms and required:
-        if not revision_matches(c,snap["property_id"],"tax",terms["tax_revision"]):return False
-        if not revision_matches(c,snap["property_id"],"pay",revision_reference(terms)):return False
+    if terms:
+        if not revision_matches(c,snap["property_id"],"tax",terms["tax_revision"],snap.get("authority_revisions",{}).get("tax",0)):return False
+        if not revision_matches(c,snap["property_id"],"pay",revision_reference(terms),snap.get("authority_revisions",{}).get("pay",0)):return False
     return True
 
 def require_current(c,quote_id,*,required=False):
@@ -105,10 +105,10 @@ def authority_revision(c,property_id,kind,claims):
         (property_id,kind,revision,reference,decision,claims["iss"],claims["jti"],now,expires))
     return revision
 
-def revision_matches(c,pid,kind,reference):
-    row=c.execute("""SELECT authority_reference,decision,expires_at FROM bnb_economic_authority_revision
+def revision_matches(c,pid,kind,reference,revision=None):
+    row=c.execute("""SELECT authority_reference,decision,expires_at,revision FROM bnb_economic_authority_revision
         WHERE property_id=%s AND authority_kind=%s ORDER BY revision DESC LIMIT 1""",(pid,kind)).fetchone()
-    return bool(row and row[0]==reference and row[1]=="allowed" and row[2]>datetime.now(timezone.utc))
+    return bool(row and row[0]==reference and row[1]=="allowed" and row[2]>datetime.now(timezone.utc) and (revision is None or row[3]==revision))
 
 def revision_reference(terms):
     return digest({k:terms[k] for k in ("merchant_id","payout_controller","chain_id","genesis_hash","asset","compensation_policy_version")})

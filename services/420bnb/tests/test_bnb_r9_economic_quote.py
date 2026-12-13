@@ -72,3 +72,30 @@ def test_changed_terms_reject_booking(fixture_property,change):
     assert r.status_code==409 and r.json()["detail"]=="ECONOMIC_QUOTE_REAUTHORIZATION_REQUIRED",r.text
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
         assert c.execute("SELECT count(*) FROM bnb_booking_request WHERE property_id=%s",(pid,)).fetchone()==(0,)
+
+def test_refund_reversals_bind_frozen_policy(economic):
+    terms,snapshot,grant,now=economic
+    policy="Fixture cancellation policy"
+    sha=e.digest(snapshot)
+    proof={"economic_quote_sha256":sha,"cancellation_policy_sha256":e.digest(policy),"cancellation_determination_verified":True,
+           "refund_allocations":{"host":"90","tax":"10","platform":"7","developer":"3"}}
+    assert e.refund_allocations(terms,proof,sha,110,policy)==proof["refund_allocations"]
+    for change in ({"cancellation_policy_sha256":"wrong"},{"cancellation_determination_verified":False},{"refund_allocations":{"host":"110","tax":"0","platform":"0","developer":"1"}}):
+        with pytest.raises(HTTPException):e.refund_allocations(terms,{**proof,**change},sha,110,policy)
+
+def test_authority_revision_and_revocation(fixture_property):
+    pid,_=fixture_property
+    now=int(datetime.now(timezone.utc).timestamp())
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(pid,))
+        claims={"iss":"independent-fixture","jti":str(uuid4()),"exp":now+180,"revision":1,"authority_reference":"tax-1","decision":"allowed"}
+        assert e.authority_revision(c,pid,"tax",claims)==1
+        assert e.revision_matches(c,pid,"tax","tax-1")
+        assert not e.revision_matches(c,pid,"tax","tax-2")
+        with pytest.raises(HTTPException):e.authority_revision(c,pid,"tax",claims)
+        with pytest.raises(HTTPException):e.authority_revision(c,pid,"tax",{**claims,"revision":2,"iss":"unapproved"})
+        assert e.authority_revision(c,pid,"tax",{**claims,"revision":2,"jti":str(uuid4()),"decision":"revoked"})==2
+        assert not e.revision_matches(c,pid,"tax","tax-1")
+        assert e.authority_revision(c,pid,"tax",{**claims,"revision":3,"jti":str(uuid4()),"authority_reference":"tax-2"})==3
+        assert not e.revision_matches(c,pid,"tax","tax-1")
+        assert e.revision_matches(c,pid,"tax","tax-2")

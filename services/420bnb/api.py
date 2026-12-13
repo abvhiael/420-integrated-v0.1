@@ -333,6 +333,7 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None),
                     raise HTTPException(403,"ECONOMIC_AUTHORITY_NOT_APPROVED")
                 if not economic_quote.revision_matches(c,payload.property_id,"tax",terms["tax_revision"]) or not economic_quote.revision_matches(c,payload.property_id,"pay",economic_quote.revision_reference(terms)):
                     economic_quote.invalid()
+                snapshot["authority_revisions"]={k:c.execute("SELECT max(revision) FROM bnb_economic_authority_revision WHERE property_id=%s AND authority_kind=%s",(payload.property_id,k)).fetchone()[0] for k in ("tax","pay")}
                 snapshot["economic_authority"]=terms
             data=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
             signature=hashlib.sha256(data.encode()).hexdigest()

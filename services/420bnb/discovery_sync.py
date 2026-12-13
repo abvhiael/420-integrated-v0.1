@@ -8,6 +8,7 @@ import hashlib
 import json
 from uuid import UUID
 from fastapi import HTTPException
+import property_authority
 
 def _eligible(conn, property_id):
     return conn.execute("""SELECT p.id,p.version,p.title,p.public_region,p.capacity,
@@ -29,7 +30,7 @@ def snapshot(conn,property_id):
     pid=UUID(str(property_id))
     prop=conn.execute("SELECT version FROM bnb_property WHERE id=%s FOR UPDATE",(pid,)).fetchone()
     if prop is None:raise HTTPException(404,"NOT_FOUND")
-    row=_eligible(conn,pid)
+    row=_eligible(conn,pid) if property_authority.eligible(conn,pid) else None
     if row is None:
         return {"property_id":str(pid),"visible":False,"property_version":prop[0]}
     coarse=None

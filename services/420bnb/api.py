@@ -13,6 +13,7 @@ import psycopg
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from identity import verify_external_token
 from authority import verify_authority
+import property_authority
 from calendar_engine import peak_used,strict_local_instant,local_stay_window
 from availability_projection import refresh as refresh_availability_projection
 from discovery_sync import synchronize as sync_discovery_projection
@@ -242,6 +243,7 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
             prop=c.execute("""SELECT capacity,nightly_minor,status,version,currency,title
                 FROM bnb_property WHERE id=%s FOR UPDATE""",(payload.property_id,)).fetchone()
             if not prop or prop[2]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,payload.property_id)
             prior=c.execute("""SELECT id,request_digest,expires_at,status,calculation
                 FROM bnb_price_quote WHERE guest_subject=%s AND nonce=%s FOR UPDATE""",
                 (subject,payload.nonce)).fetchone()
@@ -379,13 +381,13 @@ def ready():
             if current is None:
                 raise HTTPException(503,"SCHEMA_NOT_MIGRATED")
             records=c.execute("SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()
-            if [row[0] for row in records]!=list(range(1,31)):
+            if [row[0] for row in records]!=list(range(1,32)):
                 raise HTTPException(503,"SCHEMA_VERSION_MISMATCH")
     except psycopg.Error:
         # A database outage or connection exhaustion is not a ready API.
         # Never leak DSNs, SQL statements, hostnames or credentials to probes.
         raise HTTPException(503,"DATABASE_UNAVAILABLE") from None
-    return {"status":"ready","transactions_enabled":False,"schema_version":30}
+    return {"status":"ready","transactions_enabled":False,"schema_version":31}
 
 
 class GuestMessageInput(BaseModel):
@@ -405,7 +407,7 @@ def guest_search(region:str="",q:str="",min_capacity:int=1,limit:int=20,offset:i
     if len(region)>100 or len(q)>100:raise HTTPException(422,"SEARCH_TOO_LONG")
     with db() as c:
         rows=c.execute("""SELECT id,title,public_region,capacity,nightly_minor,currency
-            FROM bnb_property p WHERE p.status='published' AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
+            FROM bnb_property p WHERE p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id))) AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
                 JOIN bnb_travel_place_binding b ON b.property_id=e.property_id
                     AND b.jurisdiction_id=e.jurisdiction_id
                 JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=e.jurisdiction_id
@@ -474,6 +476,16 @@ def ingest_travel_place_binding(payload:TravelBindingProof):
                 property_version=excluded.property_version,revoked_at=NULL,updated_at=now()""",
                 (property_id,place_id,place["region"],place["country"],jurisdiction,grid_lat,grid_lon,claims["iss"],claims["jti"],claims["exp"],prop[0]))
     return {"accepted":True,"replayed":False}
+
+@app.post("/v1/bnb/internal/property-controller/{action}")
+def ingest_property_controller(action:str,payload:TravelBindingProof):
+    if action not in ("verify","transfer","revoke"):
+        raise HTTPException(422,"INVALID_CONTROLLER_ACTION")
+    claims=verify_authority(payload.proof,"BNB_PROPERTY","property-controller-"+action)
+    with db() as c:
+        with c.transaction():
+            return property_authority.apply(c,claims,action)
+
 
 class ComplianceProofInput(BaseModel):
     proof:str=Field(min_length=32,max_length=8192)
@@ -555,8 +567,8 @@ def revoke_compliance_eligibility(payload:ComplianceProofInput):
                 or claims["revision"]<prior[4]):
                 raise HTTPException(403,"COMPLIANCE_REVOKE_SCOPE_MISMATCH")
             if prior[1] is not None:raise HTTPException(409,"COMPLIANCE_ALREADY_REVOKED")
-            c.execute("""UPDATE bnb_compliance_eligibility SET revoked_at=now()
-                WHERE property_id=%s""",(property_id,))
+            c.execute("""UPDATE bnb_compliance_eligibility SET revoked_at=now(),revision=%s
+                WHERE property_id=%s""",(claims["revision"],property_id))
     return {"revoked":True}
 
 
@@ -570,7 +582,8 @@ def ingest_travel_jurisdiction_policy(payload:TravelBindingProof):
         raise HTTPException(422,"INVALID_JURISDICTION_POLICY")
     with db() as c:
         with c.transaction():
-            previous=c.execute("SELECT revision,proof_jti FROM bnb_travel_jurisdiction_policy WHERE jurisdiction_id=%s FOR UPDATE",(jurisdiction,)).fetchone()
+            previous=c.execute("SELECT revision,proof_jti,issuer FROM bnb_travel_jurisdiction_policy WHERE jurisdiction_id=%s FOR UPDATE",(jurisdiction,)).fetchone()
+            if previous and previous[2]!=claims["iss"]:raise HTTPException(403,"POLICY_ISSUER_MISMATCH")
             if previous and revision<=previous[0]:
                 raise HTTPException(409,"STALE_POLICY_REVISION")
             c.execute("""INSERT INTO bnb_travel_jurisdiction_policy
@@ -708,7 +721,7 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
             JOIN bnb_travel_place_binding b ON b.property_id=p.id
             JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=b.jurisdiction_id
             JOIN bnb_compliance_eligibility e ON e.property_id=p.id AND e.jurisdiction_id=b.jurisdiction_id
-            WHERE p.status='published' AND b.place_id=%s
+            WHERE p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id))) AND b.place_id=%s
             AND b.region=%s AND b.country=%s
             AND b.property_version=p.version AND b.revoked_at IS NULL
             AND b.proof_expires_at>now()
@@ -739,7 +752,7 @@ def public_verified_stay_reputation(property_id:UUID,response:Response):
             JOIN bnb_compliance_eligibility e ON e.property_id=p.id
             JOIN bnb_travel_place_binding b ON b.property_id=p.id AND b.jurisdiction_id=e.jurisdiction_id
             JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=e.jurisdiction_id
-            WHERE p.id=%s AND p.status='published'
+            WHERE p.id=%s AND p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id)))
             AND e.decision='allowed' AND e.revoked_at IS NULL AND e.property_version=p.version
             AND e.effective_at<=now() AND e.expires_at>now()
             AND b.revoked_at IS NULL AND b.property_version=p.version AND b.proof_expires_at>now()
@@ -764,7 +777,7 @@ def guest_listing_detail(property_id:UUID):
     require_capability("discovery")
     with db() as c:
         row=c.execute("""SELECT id,title,public_region,capacity,nightly_minor,currency
-            FROM bnb_property p WHERE p.id=%s AND p.status='published' AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
+            FROM bnb_property p WHERE p.id=%s AND p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id))) AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
                 JOIN bnb_travel_place_binding b ON b.property_id=e.property_id
                     AND b.jurisdiction_id=e.jurisdiction_id
                 JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=e.jurisdiction_id
@@ -796,7 +809,7 @@ def guest_saved_stays(authorization:str|None=Header(None)):
         fence_session(c,_session_proof)
         rows=c.execute("""SELECT p.id,p.title,p.public_region FROM bnb_guest_saved_stay s
             JOIN bnb_property p ON p.id=s.property_id
-            WHERE s.guest_subject=%s AND p.status='published'
+            WHERE s.guest_subject=%s AND p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id)))
             ORDER BY s.created_at DESC LIMIT 100""",(actor,)).fetchall()
     return [{"id":str(x[0]),"title":x[1],"public_region":x[2]} for x in rows]
 
@@ -811,6 +824,7 @@ def save_guest_stay(property_id:UUID,authorization:str|None=Header(None)):
             found=c.execute("""SELECT 1 FROM bnb_property WHERE id=%s AND status='published'""",
                             (property_id,)).fetchone()
             if not found:raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,property_id)
             c.execute("""INSERT INTO bnb_guest_saved_stay(guest_subject,property_id)
                 VALUES (%s,%s) ON CONFLICT DO NOTHING""",(actor,property_id))
     return {"saved":True,"property_id":str(property_id)}
@@ -1354,7 +1368,7 @@ def listings():
     require_capability("discovery")
     with db() as c:
         rows = c.execute("""SELECT id,title,public_region,capacity,nightly_minor,currency,version
-            FROM bnb_property p WHERE p.status='published' AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
+            FROM bnb_property p WHERE p.status='published' AND (bnb_current_legal_authority(p.id) OR (NOT """+("TRUE" if os.getenv("BNB_ENV")=="production" else "FALSE")+""" AND NOT EXISTS(SELECT 1 FROM bnb_property_controller_revision ca WHERE ca.property_id=p.id))) AND EXISTS (SELECT 1 FROM bnb_compliance_eligibility e
                 JOIN bnb_travel_place_binding b ON b.property_id=e.property_id
                     AND b.jurisdiction_id=e.jurisdiction_id
                 JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=e.jurisdiction_id
@@ -1456,6 +1470,7 @@ def guest_availability(property_id:str,start:datetime,end:datetime):
         row=c.execute("""SELECT id,title,public_region,capacity,status,version
             FROM bnb_property WHERE id=%s""",(property_id,)).fetchone()
         if not row or row[4]!="published":raise HTTPException(404,"NOT_FOUND")
+        property_authority.require_current(c,property_id)
         units=c.execute("""SELECT id,label,quantity FROM bnb_unit WHERE property_id=%s
             ORDER BY label,id""",(property_id,)).fetchall()
         if not units:units=[(None,"Entire property",row[3])]
@@ -1483,6 +1498,7 @@ def projected_availability(property_id:UUID,start:datetime,end:datetime):
         with c.transaction():
             prop=c.execute("SELECT status,capacity FROM bnb_property WHERE id=%s",(property_id,)).fetchone()
             if not prop or prop[0]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,property_id)
             units=c.execute("SELECT id FROM bnb_unit WHERE property_id=%s ORDER BY id LIMIT 101",(property_id,)).fetchall()
             if len(units)>100:raise HTTPException(422,"PROJECTION_UNIT_LIMIT")
             current=[x[0] for x in units] if units else [None]
@@ -1540,6 +1556,8 @@ def host_scope(c,property_id,actor,capability):
     owner=c.execute("SELECT host_subject,status FROM bnb_property WHERE id=%s FOR UPDATE",
                     (property_id,)).fetchone()
     if not owner:raise HTTPException(404,"NOT_FOUND")
+    if owner[1]!="draft" or owner[0]!=actor:
+        property_authority.require_current(c,property_id)
     if owner[0]==actor:return owner
     grant=c.execute("""SELECT 1 FROM bnb_property_grant g
         JOIN bnb_account a ON a.subject=g.grantee_subject
@@ -1770,6 +1788,9 @@ def require_verified_property_owner(c, property_id: str, subject: str):
                     (property_id,)).fetchone()
     if not owner or owner[0]!=subject:
         raise HTTPException(404,"NOT_FOUND")
+    if property_authority.required(c,property_id):
+        property_authority.require_current(c,property_id)
+        return
     verified=c.execute("""SELECT 1 FROM bnb_property_claim WHERE
         property_id=%s AND subject=%s AND state='verified' AND
         expires_at>now() AND reviewed_at IS NOT NULL LIMIT 1""",
@@ -2260,6 +2281,15 @@ def require_guest_accommodation_eligibility(c,property_id,guest,age_identity_pro
             claims.get("jurisdiction_id")!=jurisdiction or
             claims.get("identity_verified") is not True):
             raise HTTPException(403,"GUEST_ELIGIBILITY_SCOPE_MISMATCH")
+        if property_authority.required(c,property_id):
+            revisions=c.execute("""SELECT a.revision,e.revision,j.revision,p.version
+                FROM bnb_current_property_controller a JOIN bnb_property p ON p.id=a.property_id
+                JOIN bnb_compliance_eligibility e ON e.property_id=p.id
+                JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=e.jurisdiction_id
+                WHERE p.id=%s""",(property_id,)).fetchone()
+            if not revisions or tuple(claims.get(k) for k in
+                ("controller_revision","compliance_revision","jurisdiction_revision","property_version"))!=revisions:
+                raise HTTPException(403,"GUEST_ELIGIBILITY_REVISION_MISMATCH")
         if min_age is not None:
             verified_age=claims.get("verified_minimum_age")
             if type(verified_age)!=int or verified_age<min_age:
@@ -2285,6 +2315,7 @@ def submit_booking_request(payload:BookingRequestInput,
             prop=c.execute("""SELECT host_subject,status FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(ref[0],)).fetchone()
             if not prop or prop[1]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,ref[0])
             require_guest_accommodation_eligibility(c,ref[0],guest,x_guest_eligibility_proof)
             prior=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='booking_request' AND key=%s FOR UPDATE""",
@@ -2370,6 +2401,7 @@ def decide_booking_request(request_id:UUID,decision:str,
                     current_property[0]!=record[2] or current_property[1]!="published"):
                     raise HTTPException(404,"NOT_FOUND")
                 host_scope(c,info[0],actor,"handle_requests")
+                if decision=="accept":property_authority.require_current(c,info[0])
             if record[3]!="requested":
                 raise HTTPException(409,"REQUEST_NOT_PENDING")
             h=c.execute("""SELECT status,expires_at,policy_snapshot FROM bnb_hold
@@ -2556,6 +2588,7 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
             if not ref:raise HTTPException(404,"RESERVATION_NOT_FOUND")
             prop=c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",
                            (ref[0],)).fetchone()
+            property_authority.require_current(c,ref[0])
             row=c.execute("""SELECT r.guest_subject,r.status,r.quote_id,
                 h.expires_at,h.status,q.calculation,q.currency,p.host_subject
                 FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
@@ -2733,7 +2766,7 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             if record[10] and record[10]!=payload.pay_payment_id:
                 raise HTTPException(409,"PAY_ALREADY_RECONCILED")
             now=datetime.now(timezone.utc)
-            viable=(capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
+            viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))
             next_state="finalized" if viable else "recovery_required"
@@ -3172,6 +3205,7 @@ def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceIn
             prop=c.execute("""SELECT host_subject,status,capacity FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(source[0],)).fetchone()
             if not prop or prop[1]!="published":raise HTTPException(409,"LISTING_NOT_PUBLISHED")
+            property_authority.require_current(c,source[0])
             prior=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='reservation_replace' AND key=%s FOR UPDATE""",
                 (guest,idempotency_key)).fetchone()
@@ -3306,6 +3340,7 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
                 WHERE id=%s FOR UPDATE""",(payload.property_id,)).fetchone()
             if not property_row or property_row[2]!="published":
                 raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,payload.property_id)
             old=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='hold' AND key=%s FOR UPDATE""",
                 (subject,idempotency_key)).fetchone()
@@ -3446,6 +3481,10 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
     actor=_session_proof["subject"]
     with db() as c:
         fence_session(c,_session_proof)
+        ref=c.execute("SELECT property_id FROM bnb_reservation WHERE id=%s",(reservation_id,)).fetchone()
+        if ref:
+            c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(ref[0],))
+            property_authority.require_current(c,ref[0])
         row=c.execute("""SELECT p.host_subject,r.guest_subject,r.status,r.quote_id,
             q.calculation,q.currency,h.status,h.expires_at,i.pay_invoice_id
             FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
@@ -3480,6 +3519,10 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
     actor=_session_proof["subject"]
     with db() as c:
         fence_session(c,_session_proof)
+        ref=c.execute("SELECT property_id FROM bnb_reservation WHERE id=%s",(reservation_id,)).fetchone()
+        if ref:
+            c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(ref[0],))
+            property_authority.require_current(c,ref[0])
         row=c.execute("""SELECT r.guest_subject,r.status,i.pay_invoice_id,i.state,
             i.chain_id,i.asset,i.pay_invoice_expires,h.status,h.expires_at
             FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
@@ -3587,10 +3630,13 @@ def check_property_access(property_id: str,capability: str,
             ON pc.property_id=p.id AND pc.subject=p.host_subject
             WHERE p.id=%s AND pc.state='verified' AND pc.expires_at>now()
               AND pc.reviewed_at IS NOT NULL LIMIT 1""",(property_id,)).fetchone()
+        if property_authority.required(c,property_id):
+            verified=property_authority.eligible(c,property_id)
         host=c.execute("""SELECT 1 FROM bnb_property WHERE id=%s AND host_subject=%s""",
                        (property_id,proof["subject"])).fetchone() if verified else None
         delegated=c.execute("""SELECT 1 FROM bnb_property_grant WHERE property_id=%s
-            AND grantee_subject=%s AND capability=%s AND revoked_at IS NULL AND expires_at>now()""",
+            AND grantee_subject=%s AND capability=%s AND revoked_at IS NULL AND expires_at>now()
+            AND granted_by=(SELECT host_subject FROM bnb_property WHERE id=bnb_property_grant.property_id)""",
             (property_id,proof["subject"],capability)).fetchone() if verified else None
     return {"allowed":bool(host or delegated),"capability":capability,"property_id":property_id}
 

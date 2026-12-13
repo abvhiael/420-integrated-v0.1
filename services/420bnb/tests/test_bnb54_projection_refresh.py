@@ -163,7 +163,7 @@ def test_all_required_mutation_owners_have_transactional_triggers(fixture):
     connect,_,_,_=fixture
     expected={'bnb_property','bnb_unit','bnb_block','bnb_hold','bnb_reservation',
         'bnb_calendar_sync_event','bnb_travel_place_binding','bnb_compliance_eligibility',
-        'bnb_property_claim','bnb_property_grant','bnb_listing_review','bnb_listing_policy',
+        'bnb_property_claim','bnb_property_controller_revision','bnb_property_grant','bnb_listing_review','bnb_listing_policy',
         'bnb_listing_media','bnb_rate_plan','bnb_travel_jurisdiction_policy'}
     with connect() as c:
         rows=c.execute("""SELECT c.relname FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid

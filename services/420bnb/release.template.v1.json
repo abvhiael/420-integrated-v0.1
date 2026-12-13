@@ -7,7 +7,7 @@
     "ingress": "APPROVED_IMAGE_DIGEST_REQUIRED",
     "worker": "APPROVED_IMAGE_DIGEST_REQUIRED"
   },
-  "migration_version": 30,
+  "migration_version": 31,
   "flags": {
     "booking_enabled": false,
     "financial_execution": false,

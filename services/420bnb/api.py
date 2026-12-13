@@ -2421,9 +2421,14 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
         payload.pay_invoice_expires<=now or
         payload.pay_invoice_expires>now+timedelta(hours=1)):
         raise HTTPException(422,"INVALID_PAY_INVOICE_EXPIRY")
-    # Wallet consent is witnessed by the independent Pay issuer, never by a guest
-    # header, an unsigned client callback or BnB's own authority.
-    if (proof.get("wallet_consent_verified") is not True or
+    # Merchant publication and guest payment are separate Wallet approvals.
+    if _release_contract is not None:
+        if (proof.get("merchant_wallet_publication_verified") is not True or
+            proof.get("merchant_wallet_invoice_id")!=payload.pay_invoice_id or
+            proof.get("merchant_wallet_quote_id")!=str(payload.quote_id) or
+            proof.get("merchant_wallet_reservation_id")!=str(payload.reservation_id)):
+            raise HTTPException(403,"PAY_MERCHANT_WALLET_PUBLICATION_NOT_VERIFIED")
+    elif (proof.get("wallet_consent_verified") is not True or
         proof.get("wallet_consent_invoice_id")!=payload.pay_invoice_id or
         proof.get("wallet_consent_quote_id")!=str(payload.quote_id) or
         proof.get("wallet_consent_reservation_id")!=str(payload.reservation_id)):
@@ -2472,6 +2477,8 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
             if not row or row[1]!="payment_pending" or row[4]!="held" or row[3]<=now:
                 raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
             if row[2]!=payload.quote_id:raise HTTPException(409,"QUOTE_MISMATCH")
+            if _release_contract is not None and payload.pay_invoice_expires>row[3]:
+                raise HTTPException(409,"INVOICE_EXCEEDS_HOLD_EXPIRY")
             if row[5]["total_minor"]<0 or payload.merchant_id!=proof.get("merchant_id") or (
                 payload.payout_controller!=proof.get("payout_controller") or
                 proof.get("merchant_activated") is not True):
@@ -2591,6 +2598,15 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
                 WHERE i.id=%s AND i.reservation_id=%s FOR UPDATE OF i,r,h""",
                 (payload.intent_id,payload.reservation_id)).fetchone()
             if not record:raise HTTPException(404,"PAY_INTENT_NOT_FOUND")
+            if _release_contract is not None:
+                guest=c.execute("SELECT guest_subject FROM bnb_reservation WHERE id=%s",
+                                (payload.reservation_id,)).fetchone()[0]
+                if (proof.get("guest_wallet_payment_verified") is not True or
+                    proof.get("guest_subject")!=guest or
+                    proof.get("guest_wallet_invoice_id")!=payload.pay_invoice_id or
+                    proof.get("guest_wallet_payment_id")!=payload.pay_payment_id or
+                    proof.get("guest_wallet_reservation_id")!=str(payload.reservation_id)):
+                    raise HTTPException(403,"PAY_GUEST_WALLET_CONSENT_NOT_VERIFIED")
             if (record[1]!=payload.pay_invoice_id or record[2]!=payload.chain_id or
                 record[3]!=payload.asset or record[4]!=payload.asset_amount or
                 record[5]!=payload.merchant_id or record[6]!=payload.payout_controller):
@@ -3333,7 +3349,7 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
     if not row or row[0]!=actor or row[1]==actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
-    expiry=min(row[7],datetime.fromtimestamp(grant.expires_at,timezone.utc))
+    expiry=min(row[7],now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
     if row[2]!="payment_pending" or row[6]!="held" or expiry<=now or row[4]["total_minor"]<=0:
         raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
     return {"schema":"420.bnb.merchant-invoice.v1","reservation_id":str(reservation_id),
@@ -3365,7 +3381,7 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
     if (row[1]!="payment_pending" or row[3]!="pending" or row[4]!=grant.chain_id
-        or row[5] not in grant.test_assets or not row[6] or row[6]<=now
+        or row[5] not in grant.test_assets or row[5]!="native:$420" or not row[6] or row[6]<=now
         or row[7]!="held" or row[8]<=now):
         raise HTTPException(409,"PAY_INVOICE_NOT_CHECKOUT_ELIGIBLE")
     import re
@@ -3376,7 +3392,7 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
     return {"checkout_url":"https://pay.420integrated.org/#pay?"+urlencode(
         {"v":"1","kind":"invoice","chain":grant.chain_id,"id":row[2]}),
         "reservation_id":str(reservation_id),"confirmed":False,
-        "expires_at":min(row[6],row[8]).isoformat()}
+        "expires_at":min(row[6],row[8],datetime.fromtimestamp(grant.expires_at,timezone.utc)).isoformat()}
 
 
 @app.post("/v1/bnb/account/session", status_code=201)

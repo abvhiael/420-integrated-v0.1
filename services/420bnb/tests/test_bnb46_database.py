@@ -45,11 +45,13 @@ def reservation_fixture(monkeypatch):
 
 def test_database_scoped_orchestration_prevents_cross_tenant_idor(reservation_fixture,monkeypatch):
     _,_,_,reservation=reservation_fixture
-    monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-stranger")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-stranger")(None),database=True)
     with pytest.raises(HTTPException) as e:
         api.read_booking_orchestration(reservation,None)
     assert e.value.status_code==404
-    monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-guest")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=True)
     r=api.read_booking_orchestration(reservation,None)
     assert r["state"]=="payment_pending"
     assert r["confirmation_verified"] is False
@@ -62,7 +64,8 @@ def test_database_recovery_state_never_synthetic_confirmed(reservation_fixture,m
     with psycopg.connect(dsn) as c:
         c.execute("UPDATE bnb_reservation SET status='recovery_required' WHERE id=%s",
                   (reservation,))
-    monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-host")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-host")(None),database=True)
     response=api.read_booking_orchestration(reservation,None)
     assert response["state"]=="reconciliation_required"
     assert response["reason"]=="PAY_RECOVERY_REQUIRED"
@@ -78,7 +81,8 @@ def test_postgres_pay_reorg_history_overrides_stale_booking_state(reservation_fi
             VALUES ('pay-test',%s,%s,%s,'invoice-test','reorg','fixture-hash')""",
             (str(uuid4()),attempt,reservation))
     try:
-        monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-guest")
+        from r4_test_sessions import authenticated_fixture
+        authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=True)
         response=api.read_booking_orchestration(reservation,None)
         assert response["state"]=="reconciliation_required"
         assert response["reason"]=="PAY_FINALITY_REVOKED"

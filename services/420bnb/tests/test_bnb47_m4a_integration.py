@@ -94,11 +94,13 @@ def test_m4a_provider_retraction_outbox_private_location_and_inventory_fence(sce
 
 def test_m4a_cross_tenant_financial_recovery_never_authorizes_booking(scenario,monkeypatch):
     dsn,_,hid,rid,_=scenario
-    monkeypatch.setattr(api,"active_subject",lambda *_:"different-tenant")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"different-tenant")(None),database=True)
     with pytest.raises(HTTPException) as denied:
         api.read_booking_orchestration(rid,None)
     assert denied.value.status_code==404
-    monkeypatch.setattr(api,"active_subject",lambda *_:"m4a-guest")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"m4a-guest")(None),database=True)
     pending=api.read_booking_orchestration(rid,None)
     assert pending["state"]=="payment_pending"
     assert pending["payment_execution_available"] is False

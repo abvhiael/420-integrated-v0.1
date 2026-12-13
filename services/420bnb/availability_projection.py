@@ -8,6 +8,7 @@ import json
 from datetime import datetime,timezone,timedelta
 from uuid import UUID
 from fastapi import HTTPException
+import property_authority
 
 MAX_WINDOW=timedelta(days=90)
 MAX_STALENESS=timedelta(seconds=30)
@@ -19,6 +20,7 @@ def refresh(c,property_id,unit_id,start,end,*,occupancy):
     row=c.execute("SELECT status,version,capacity FROM bnb_property WHERE id=%s FOR UPDATE",(pid,)).fetchone()
     if not row or row[0]!="published":
         raise HTTPException(404,"NOT_FOUND")
+    property_authority.require_current(c,pid)
     if unit_id is None:
         unitkey=UUID(int=0)
         cap=row[2]
@@ -60,6 +62,7 @@ def read(c,property_id,unit_id,start,end,*,expected_version,max_age=MAX_STALENES
           (UUID(str(property_id)),uid,start,end)).fetchone()
     if not row or row[4] is not None or row[6]!="published" or row[2]!=row[5] or row[2]!=expected_version or datetime.now(timezone.utc)-row[3]>max_age:
         raise HTTPException(503,"PROJECTION_STALE")
+    if not property_authority.eligible(c,property_id):raise HTTPException(503,"PROJECTION_STALE")
     return {"available":row[0],"revision":row[1],"property_version":row[2],
             "as_of":row[3].isoformat(),"nonbinding":True}
 

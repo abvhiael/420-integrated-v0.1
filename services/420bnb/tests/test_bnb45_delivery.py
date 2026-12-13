@@ -60,6 +60,9 @@ def test_thread_role_scope_blocks_strangers_revoked_accounts_and_closed_threads(
                 return Result((self.account_state,))
             if "SELECT host_subject,status FROM bnb_property" in sql:
                 return Result(("host","published"))
+            if "SELECT EXISTS(SELECT 1 FROM bnb_property_controller_revision" in sql:
+                assert params==(property_id,)
+                return Result((False,))
             if "FROM bnb_property_grant g" in sql:
                 return Result(None)
             raise AssertionError("unexpected query")

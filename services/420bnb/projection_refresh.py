@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import HTTPException
 import availability_projection
 import discovery_sync
+import property_authority
 
 def once(conn, *, occupancy, property_id=None, window_limit=50):
     if conn.autocommit:
@@ -32,6 +33,9 @@ def once(conn, *, occupancy, property_id=None, window_limit=50):
     windows = conn.execute("""SELECT unit_id,window_start,window_end FROM bnb_availability_projection
         WHERE property_id=%s AND invalidated_at IS NOT NULL
         ORDER BY window_start,window_end,unit_id LIMIT %s""",(pid,window_limit)).fetchall()
+    if not property_authority.eligible(conn,pid):
+        conn.execute("DELETE FROM bnb_availability_projection WHERE property_id=%s",(pid,))
+        windows=[]
     retry = False
     for uid,start,end in windows:
         try:

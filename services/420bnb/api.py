@@ -3618,6 +3618,49 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
             "economic_quote_sha256":sha,"economic_authority":terms,"confirmed":False}
 
 
+@app.post("/v1/bnb/reservations/{reservation_id}/invoice-request",status_code=202)
+def request_guest_invoice(reservation_id:UUID,authorization:str|None=Header(None)):
+    """Guest initiates a merchant-authorized invoice, never a custody operation."""
+    grant=current_activation()
+    if not grant.permits("test_asset_payments") or not grant.permits("booking_confirmation"):
+        raise HTTPException(503,"PAYMENT_UNAVAILABLE")
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
+    with db() as c:
+        fence_session(c,_session_proof)
+        ref=c.execute("SELECT property_id FROM bnb_reservation WHERE id=%s AND guest_subject=%s",(reservation_id,actor)).fetchone()
+        if not ref:raise HTTPException(404,"NOT_FOUND")
+        c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(ref[0],))
+        property_authority.require_current(c,ref[0])
+        row=c.execute("""SELECT r.status,r.quote_id,h.status,h.expires_at,q.expires_at,
+            p.host_subject,i.state,i.pay_invoice_id
+            FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
+            JOIN bnb_price_quote q ON q.id=r.quote_id JOIN bnb_property p ON p.id=r.property_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
+            WHERE r.id=%s AND r.guest_subject=%s FOR UPDATE OF r,h""",(reservation_id,actor)).fetchone()
+        now=datetime.now(timezone.utc)
+        if not row or row[0]!="payment_pending" or row[2]!="held" or min(row[3],row[4])<=now:
+            raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
+        economic_quote.require_current(c,row[1],required=True)
+        terms,sha=economic_quote.terms_for(c,row[1])
+        if not terms or terms["chain_id"]!=grant.chain_id or terms["genesis_hash"]!=grant.genesis_hash or terms["asset"] not in grant.test_assets:
+            raise HTTPException(403,"PAY_ACTIVATION_DOMAIN_MISMATCH")
+        invoice=booking_invoice_identifier(reservation_id,row[1],grant)
+        if row[6] is not None:
+            if row[6]!="pending" or row[7]!=invoice:raise HTTPException(409,"PAY_INVOICE_NOT_CHECKOUT_ELIGIBLE")
+            return {"state":"invoice_bound","invoice_id":invoice,"confirmed":False}
+        # Property lock serializes repeated requests across API instances.
+        # Existing durable outbox, no client-controlled financial destinations.
+        event=c.execute("""SELECT id FROM bnb_outbox WHERE event_type='bnb.pay.invoice_requested'
+            AND payload->>'reservation_id'=%s AND payload->>'quote_sha256'=%s LIMIT 1""",(str(reservation_id),sha)).fetchone()
+        if not event:
+            c.execute("""INSERT INTO bnb_outbox(id,event_type,payload)
+                VALUES (%s,'bnb.pay.invoice_requested',%s::jsonb)""",
+                (uuid4(),json.dumps({"reservation_id":str(reservation_id),"quote_sha256":sha,"invoice_id":invoice})))
+        return {"state":"merchant_authorization_required","invoice_id":invoice,"confirmed":False,
+                "expires_at":min(row[3],row[4],datetime.fromtimestamp(grant.expires_at,timezone.utc)).isoformat(),
+                "economic_quote_sha256":sha}
+
 @app.post("/v1/bnb/payments/intents")
 def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header(None)):
     # Existing independently authorized Pay invoice only; never mint an invoice,

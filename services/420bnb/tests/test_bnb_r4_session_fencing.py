@@ -26,7 +26,7 @@ def test_all_session_routes_fenced():
                     fences=[n for n in w.body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=="fence_session"]
                     assert len(fences)==1,fn.name
                     count+=1
-    assert count==68
+    assert count==69
 
 def wait_for_lock(dsn,pid):
     deadline=time.monotonic()+8

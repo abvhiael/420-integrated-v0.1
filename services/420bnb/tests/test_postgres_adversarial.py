@@ -1789,6 +1789,19 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
     import production
     monkeypatch.setattr(production,"load_activation_network",
                         lambda:{"kind":"testnet","chain_id":420,"genesis_hash":"a"*64})
+    # R10 guest initiation creates exactly one durable request and never an invoice/payment.
+    from concurrent.futures import ThreadPoolExecutor
+    invoice_path=f"/v1/bnb/reservations/{reservation_id}/invoice-request"
+    assert client.post(invoice_path).status_code==401
+    assert client.post(f"/v1/bnb/reservations/{uuid4()}/invoice-request",headers=headers).status_code==404
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        requests=list(pool.map(lambda _:client.post(invoice_path,headers=headers),range(4)))
+    assert all(r.status_code==202 for r in requests),[r.text for r in requests]
+    expected=api.booking_invoice_identifier(reservation_id,quote_id,grant)
+    assert all(r.json()["state"]=="merchant_authorization_required" and r.json()["invoice_id"]==expected and not r.json()["confirmed"] for r in requests)
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        assert c.execute("SELECT count(*) FROM bnb_outbox WHERE event_type='bnb.pay.invoice_requested' AND payload->>'reservation_id'=%s",(str(reservation_id),)).fetchone()==(1,)
+        assert c.execute("SELECT count(*) FROM bnb_pay_intent WHERE reservation_id=%s",(reservation_id,)).fetchone()==(0,)
     # Existing fixture authenticates the guest via a real RSA-signed Identity token.
     # Host-only endpoint scope is independently checked before using a test host.
     assert client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=headers).status_code==404
@@ -1805,6 +1818,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
         session=client.post("/v1/bnb/account/session",headers=host_headers)
         assert session.status_code==201,session.text
         try:
+            assert client.post(invoice_path,headers=host_headers).status_code==404
             request=client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=host_headers)
             assert request.status_code==200,request.text
             draft=request.json()
@@ -1872,6 +1886,8 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
         assert checkout.status_code==200,checkout.text
         assert checkout.json()["checkout_url"]=="https://pay.420integrated.org/#pay?v=1&kind=invoice&chain=420&id="+draft["invoice_id"]
         assert checkout.json()["confirmed"] is False
+        resumed=client.post(invoice_path,headers=headers)
+        assert resumed.status_code==202 and resumed.json()["state"]=="invoice_bound"
         intent_id=intent.json()["intent_id"]
         conflicting={**body,"pay_invoice_id":"different-pay-invoice-001"}
         mismatch=client.post(endpoint,json=conflicting,headers={"x-pay-authority-proof":sign(
@@ -1935,6 +1951,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(guest,))
         assert client.post(checkout_path,headers=headers).status_code==401
+        assert client.post(invoice_path,headers=headers).status_code==401
         assert client.post(f"/v1/bnb/reservations/{reservation_id}/cancel",headers=headers).status_code==401
         after_revocation=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
             "x-pay-authority-proof":sign(proof,"finality",authorized)})
@@ -1944,6 +1961,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
                              (reservation_id,)).fetchone()[0]==1
     finally:
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("DELETE FROM bnb_outbox WHERE event_type=\'bnb.pay.invoice_requested\' AND payload->>\'reservation_id\'=%s",(str(reservation_id),))
             c.execute("DELETE FROM bnb_pay_finality_event WHERE reservation_id=%s",
                       (reservation_id,))
             c.execute("DELETE FROM bnb_pay_intent WHERE reservation_id=%s",(reservation_id,))

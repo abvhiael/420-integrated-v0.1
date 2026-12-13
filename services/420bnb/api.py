@@ -868,9 +868,12 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
 
 def message_thread_scope(c,request_id,actor):
     """Current request participant or independent valid handle_requests grant."""
+    property_ref=c.execute("SELECT property_id FROM bnb_booking_request WHERE id=%s",(request_id,)).fetchone()
+    if not property_ref:raise HTTPException(404,"NOT_FOUND")
+    c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(property_ref[0],)).fetchone()
     ref=c.execute("""SELECT r.property_id,r.guest_subject,r.host_subject,r.state,p.host_subject,p.status
        FROM bnb_booking_request r JOIN bnb_property p ON p.id=r.property_id
-       WHERE r.id=%s FOR UPDATE OF p,r""",(request_id,)).fetchone()
+       WHERE r.id=%s FOR UPDATE OF r""",(request_id,)).fetchone()
     if not ref:raise HTTPException(404,"NOT_FOUND")
     account=c.execute("SELECT state FROM bnb_account WHERE subject=%s",(actor,)).fetchone()
     if not account or account[0]!="active":raise HTTPException(404,"NOT_FOUND")
@@ -1813,6 +1816,8 @@ def grant_property_manager(property_id: str, payload: ManagerGrantInput,
     ):
         raise HTTPException(422,"INVALID_GRANT_EXPIRY")
     with db() as c:
+        # Multi-account operation: acquire account locks in canonical order before property.
+        c.execute("SELECT subject FROM bnb_account WHERE subject=ANY(%s) ORDER BY subject FOR UPDATE",([subject,payload.subject],)).fetchall()
         fence_session(c,_session_proof)
         with c.transaction():
             require_verified_property_owner(c,property_id,subject)
@@ -3542,7 +3547,9 @@ def establish_session(authorization: str | None = Header(None)):
                             (proof["subject"],)).fetchone()
             if not state or state[0]!="active":
                 raise HTTPException(403,"ACCOUNT_DISABLED")
-            existing=c.execute("""SELECT id,revoked_at,subject,recovery_epoch FROM bnb_identity_session
+            if proof["expires_at"]<=datetime.now(timezone.utc):
+                raise HTTPException(401,"SESSION_NOT_ACTIVE")
+            existing=c.execute("""SELECT id,revoked_at,subject,recovery_epoch,expires_at FROM bnb_identity_session
                 WHERE issuer=%s AND issuer_session_id=%s FOR UPDATE""",
                 (proof["issuer"],proof["issuer_session_id"])).fetchone()
             if existing:
@@ -3553,6 +3560,8 @@ def establish_session(authorization: str | None = Header(None)):
                 epoch=c.execute("SELECT recovery_epoch FROM bnb_account WHERE subject=%s",(proof["subject"],)).fetchone()[0]
                 if existing[3]!=epoch:
                     raise HTTPException(401,"SESSION_EPOCH_REVOKED")
+                if existing[4]<=datetime.now(timezone.utc):
+                    raise HTTPException(401,"SESSION_NOT_ACTIVE")
                 sid=existing[0]
             else:
                 c.execute("""INSERT INTO bnb_identity_session

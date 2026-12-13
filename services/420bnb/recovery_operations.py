@@ -30,7 +30,7 @@ def assess(conn, *, action, expected_schema=30, live_booking=False,
         raise RecoveryBlocked("LIVE_RECOVERY_APPROVAL_REQUIRED")
     rows=conn.execute("""SELECT version FROM bnb_schema_migration
         ORDER BY version""").fetchall()
-    if [r[0] for r in rows]!=list(range(1,31)):
+    if [r[0] for r in rows]!=list(range(1,32)):
         raise RecoveryBlocked("RECOVERY_SCHEMA_DRIFT")
     pending, expired, dead=conn.execute("""SELECT
         count(*) FILTER (WHERE delivered_at IS NULL AND dead_lettered_at IS NULL),

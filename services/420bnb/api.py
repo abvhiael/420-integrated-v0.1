@@ -13,6 +13,7 @@ import psycopg
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from identity import verify_external_token
 from authority import verify_authority
+import property_authority
 from calendar_engine import peak_used,strict_local_instant,local_stay_window
 from availability_projection import refresh as refresh_availability_projection
 from discovery_sync import synchronize as sync_discovery_projection
@@ -242,6 +243,7 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
             prop=c.execute("""SELECT capacity,nightly_minor,status,version,currency,title
                 FROM bnb_property WHERE id=%s FOR UPDATE""",(payload.property_id,)).fetchone()
             if not prop or prop[2]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,payload.property_id)
             prior=c.execute("""SELECT id,request_digest,expires_at,status,calculation
                 FROM bnb_price_quote WHERE guest_subject=%s AND nonce=%s FOR UPDATE""",
                 (subject,payload.nonce)).fetchone()
@@ -379,13 +381,13 @@ def ready():
             if current is None:
                 raise HTTPException(503,"SCHEMA_NOT_MIGRATED")
             records=c.execute("SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()
-            if [row[0] for row in records]!=list(range(1,31)):
+            if [row[0] for row in records]!=list(range(1,32)):
                 raise HTTPException(503,"SCHEMA_VERSION_MISMATCH")
     except psycopg.Error:
         # A database outage or connection exhaustion is not a ready API.
         # Never leak DSNs, SQL statements, hostnames or credentials to probes.
         raise HTTPException(503,"DATABASE_UNAVAILABLE") from None
-    return {"status":"ready","transactions_enabled":False,"schema_version":30}
+    return {"status":"ready","transactions_enabled":False,"schema_version":31}
 
 
 class GuestMessageInput(BaseModel):
@@ -474,6 +476,16 @@ def ingest_travel_place_binding(payload:TravelBindingProof):
                 property_version=excluded.property_version,revoked_at=NULL,updated_at=now()""",
                 (property_id,place_id,place["region"],place["country"],jurisdiction,grid_lat,grid_lon,claims["iss"],claims["jti"],claims["exp"],prop[0]))
     return {"accepted":True,"replayed":False}
+
+@app.post("/v1/bnb/internal/property-controller/{action}")
+def ingest_property_controller(action:str,payload:TravelBindingProof):
+    if action not in ("verify","transfer","revoke"):
+        raise HTTPException(422,"INVALID_CONTROLLER_ACTION")
+    claims=verify_authority(payload.proof,"BNB_PROPERTY","property-controller-"+action)
+    with db() as c:
+        with c.transaction():
+            return property_authority.apply(c,claims,action)
+
 
 class ComplianceProofInput(BaseModel):
     proof:str=Field(min_length=32,max_length=8192)
@@ -1456,6 +1468,7 @@ def guest_availability(property_id:str,start:datetime,end:datetime):
         row=c.execute("""SELECT id,title,public_region,capacity,status,version
             FROM bnb_property WHERE id=%s""",(property_id,)).fetchone()
         if not row or row[4]!="published":raise HTTPException(404,"NOT_FOUND")
+        property_authority.require_current(c,property_id)
         units=c.execute("""SELECT id,label,quantity FROM bnb_unit WHERE property_id=%s
             ORDER BY label,id""",(property_id,)).fetchall()
         if not units:units=[(None,"Entire property",row[3])]
@@ -1483,6 +1496,7 @@ def projected_availability(property_id:UUID,start:datetime,end:datetime):
         with c.transaction():
             prop=c.execute("SELECT status,capacity FROM bnb_property WHERE id=%s",(property_id,)).fetchone()
             if not prop or prop[0]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,property_id)
             units=c.execute("SELECT id FROM bnb_unit WHERE property_id=%s ORDER BY id LIMIT 101",(property_id,)).fetchall()
             if len(units)>100:raise HTTPException(422,"PROJECTION_UNIT_LIMIT")
             current=[x[0] for x in units] if units else [None]
@@ -1540,6 +1554,8 @@ def host_scope(c,property_id,actor,capability):
     owner=c.execute("SELECT host_subject,status FROM bnb_property WHERE id=%s FOR UPDATE",
                     (property_id,)).fetchone()
     if not owner:raise HTTPException(404,"NOT_FOUND")
+    if owner[1]!="draft" or owner[0]!=actor:
+        property_authority.require_current(c,property_id)
     if owner[0]==actor:return owner
     grant=c.execute("""SELECT 1 FROM bnb_property_grant g
         JOIN bnb_account a ON a.subject=g.grantee_subject
@@ -2285,6 +2301,7 @@ def submit_booking_request(payload:BookingRequestInput,
             prop=c.execute("""SELECT host_subject,status FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(ref[0],)).fetchone()
             if not prop or prop[1]!="published":raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,ref[0])
             require_guest_accommodation_eligibility(c,ref[0],guest,x_guest_eligibility_proof)
             prior=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='booking_request' AND key=%s FOR UPDATE""",
@@ -2370,6 +2387,7 @@ def decide_booking_request(request_id:UUID,decision:str,
                     current_property[0]!=record[2] or current_property[1]!="published"):
                     raise HTTPException(404,"NOT_FOUND")
                 host_scope(c,info[0],actor,"handle_requests")
+                if decision=="accept":property_authority.require_current(c,info[0])
             if record[3]!="requested":
                 raise HTTPException(409,"REQUEST_NOT_PENDING")
             h=c.execute("""SELECT status,expires_at,policy_snapshot FROM bnb_hold
@@ -2556,6 +2574,7 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
             if not ref:raise HTTPException(404,"RESERVATION_NOT_FOUND")
             prop=c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",
                            (ref[0],)).fetchone()
+            property_authority.require_current(c,ref[0])
             row=c.execute("""SELECT r.guest_subject,r.status,r.quote_id,
                 h.expires_at,h.status,q.calculation,q.currency,p.host_subject
                 FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
@@ -2733,7 +2752,7 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             if record[10] and record[10]!=payload.pay_payment_id:
                 raise HTTPException(409,"PAY_ALREADY_RECONCILED")
             now=datetime.now(timezone.utc)
-            viable=(capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
+            viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))
             next_state="finalized" if viable else "recovery_required"
@@ -3172,6 +3191,7 @@ def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceIn
             prop=c.execute("""SELECT host_subject,status,capacity FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(source[0],)).fetchone()
             if not prop or prop[1]!="published":raise HTTPException(409,"LISTING_NOT_PUBLISHED")
+            property_authority.require_current(c,source[0])
             prior=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='reservation_replace' AND key=%s FOR UPDATE""",
                 (guest,idempotency_key)).fetchone()
@@ -3306,6 +3326,7 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
                 WHERE id=%s FOR UPDATE""",(payload.property_id,)).fetchone()
             if not property_row or property_row[2]!="published":
                 raise HTTPException(404,"NOT_FOUND")
+            property_authority.require_current(c,payload.property_id)
             old=c.execute("""SELECT digest,result FROM bnb_request_dedupe
                 WHERE actor=%s AND operation='hold' AND key=%s FOR UPDATE""",
                 (subject,idempotency_key)).fetchone()

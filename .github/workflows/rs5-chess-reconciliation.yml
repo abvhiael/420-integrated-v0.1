@@ -1,0 +1,65 @@
+name: RS-5 targeted Chess cancellation reconciliation
+on:
+  push:
+    branches: [qualification-evidence]
+    paths: ['.github/workflows/rs5-chess-reconciliation.yml']
+permissions:
+  contents: read
+jobs:
+  chess-web-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 904020fc9776c3efd353f67484f247e2372cb72c
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and retain successful shared gate receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "904020fc9776c3efd353f67484f247e2372cb72c"
+          mkdir -p qualification
+          git rev-parse HEAD > qualification/head.txt
+          for id in 49151289961 49151289419; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "qualification/reused-$id.json"
+            jq -e --arg sha "904020fc9776c3efd353f67484f247e2372cb72c" '.head_sha == $sha and .conclusion == "success"' "qualification/reused-$id.json"
+          done
+          for id in 49151289651 49151289871 49151289981 49151289790; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "qualification/cancelled-$id.json"
+            jq -e --arg sha "904020fc9776c3efd353f67484f247e2372cb72c" '.head_sha == $sha and .conclusion == "cancelled"' "qualification/cancelled-$id.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" > "qualification/jobs-$id.json"
+            jq -e '[.jobs[] | select(.name == "chess-postgresql" and .conclusion == "success")] | length == 1' "qualification/jobs-$id.json"
+            jq -e '[.jobs[] | select(.name == "chess-web" and .conclusion == "cancelled")] | length == 1' "qualification/jobs-$id.json"
+          done
+      - name: Install dependencies and build exact candidate without repeating full unit suite
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --no-audit --no-fund
+          npm run build
+          node scripts/qualify-web.mjs
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Outstanding Chess browser acceptance from BC-3.4 through BC-3.7
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          for script in chess-browser-qualification chess-multiplayer-browser chess-history-browser chess-disconnection-browser; do
+            node "test/$script.mjs" | tee "../../qualification/$script.log"
+          done
+      - name: Preserve public release lock
+        working-directory: bong-goggles/web
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/classics-release-gate.mjs --audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs5-chess-reconciliation
+          path: qualification/
+          if-no-files-found: error

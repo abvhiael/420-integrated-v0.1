@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16693041612/zip",
+  "created_at": "2026-12-13T19:31:11Z",
+  "digest": "sha256:321e1f9bd3eb3e05491003d9faa839d5c4fd87f272d7ee5c82c559ffcd869472",
+  "expired": false,
+  "expires_at": "2026-12-20T19:08:43Z",
+  "id": 16693041612,
+  "name": "eu9-performance-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY5MzA0MTYxMg==",
+  "size_in_bytes": 4433154,
+  "updated_at": "2026-12-13T19:31:11Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16693041612",
+  "workflow_run": {
+    "head_branch": "rs-5-browser-local",
+    "head_repository_id": 1345598861,
+    "head_sha": "904020fc9776c3efd353f67484f247e2372cb72c",
+    "id": 49151289701,
+    "repository_id": 1345598861
+  }
+}

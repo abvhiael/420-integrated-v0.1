@@ -1,0 +1,13 @@
+{
+  "qualified_head": "904020fc9776c3efd353f67484f247e2372cb72c",
+  "original_cancelled_runs": [
+    49151289651,
+    49151289871,
+    49151289981,
+    49151289790
+  ],
+  "replacement_run": 49156702953,
+  "replacement_workflow_commit": "31cdad537bafe9350b33a78b6449f418d0b73784",
+  "scope": "BC-3.4 through BC-3.7 chess-web; successful original PostgreSQL and dependency classification retained",
+  "excluded_workflow": 373712775
+}

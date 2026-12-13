@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16692888302/zip",
+  "created_at": "2026-12-13T19:36:12Z",
+  "digest": "sha256:cd55b805fee629365c0f63936f8283f0bff95637b75c31f3237c63c8f3cbca53",
+  "expired": false,
+  "expires_at": "2026-12-20T19:08:43Z",
+  "id": 16692888302,
+  "name": "backgammon-integration-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY5Mjg4ODMwMg==",
+  "size_in_bytes": 18423019,
+  "updated_at": "2026-12-13T19:36:12Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16692888302",
+  "workflow_run": {
+    "head_branch": "rs-5-browser-local",
+    "head_repository_id": 1345598861,
+    "head_sha": "904020fc9776c3efd353f67484f247e2372cb72c",
+    "id": 49151289832,
+    "repository_id": 1345598861
+  }
+}

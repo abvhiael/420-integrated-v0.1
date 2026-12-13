@@ -1,3 +1,4 @@
+import {verifyPublishedRsArt,rsArtPaths} from './rollin-stoned-art-publish.mjs';
 import {verifyPublishedEuchreArt,euArtPaths} from './euchre-art-publish.mjs';
 import {verifyCrazyEightsArt,ceArtPaths} from './crazy-eights-art-publish.mjs';
 import {verifyDominoesArt,paths as dominoesPaths,budget as dominoesBudget} from './dominoes-art-publish.mjs';
@@ -94,6 +95,13 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // CK-4.2 only charges explicitly named player/session modules and changes
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
+const rsArtBytes=await verifyPublishedRsArt(resolve(root,'..'),root);
+const rsCaps={'core/rollin-stoned-art.js':40*1024,'core/rollin-stoned-ui.js':8*1024,'core/rollin-stoned.css':8*1024};
+let rsCodeBytes=0;
+for(const [name,cap] of Object.entries(rsCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('RS-2 code budget '+name);rsCodeBytes+=f.size;}
+for(const [name,growth] of Object.entries({"core/games-ui.js":155,"index.html":57})){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>512||f.size<=growth)throw Error('RS-2 integration budget '+name);rsCodeBytes+=growth;f.size-=growth;}
+if(rsCodeBytes>57*1024)throw Error('RS-2 code budget');
+console.log('RS-2 artwork bytes:',rsArtBytes,'code bytes:',rsCodeBytes);
 // EU-5: charge only enumerated gameplay modules and exact integration growth.
 const eu5Caps={'core/euchre-local.js':8192,'core/euchre-ui.js':12288,'core/euchre-runtime.js':8192,'core/euchre-network.js':16384,'core/euchre-history.js':4096,'core/euchre.css':8192};
 let eu5Bytes=0;
@@ -319,7 +327,7 @@ const euModule=files.find(f=>normalize(f.path)==='core/euchre-art.js');
 if(!euModule||euModule.size>16*1024)throw Error('EU-2 independent module budget');
 const euModuleBytes=euModule.size;
 console.log('CE-3 exact artwork bytes:',ceArtBytes);
-const regularFiles=files.filter(f=>!Object.hasOwn(eu5Caps,normalize(f.path))&&!euArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/euchre-art.js'&&!ceArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
+const regularFiles=files.filter(f=>!rsArtPaths.has(normalize(f.path))&&!Object.hasOwn(rsCaps,normalize(f.path))&&!Object.hasOwn(eu5Caps,normalize(f.path))&&!euArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/euchre-art.js'&&!ceArtPaths.has(normalize(f.path))&&normalize(f.path)!=='core/dominoes-lifecycle.js'&&normalize(f.path)!=='core/dominoes-network.js'&&!dm5Paths.has(normalize(f.path))&&!backgammonFrontendPaths.has(normalize(f.path))&&!backgammonPaths.has(normalize(f.path))&&!dominoesPaths.has(normalize(f.path))&&!Object.hasOwn(ck8New,normalize(f.path))&&!Object.hasOwn(ck51New,normalize(f.path))&&!Object.hasOwn(ck42New,normalize(f.path))&&!Object.hasOwn(ck12New,normalize(f.path))&&!checkersPaths.has(normalize(f.path))&&normalize(f.path)!=='core/checkers-art.js'&&normalize(f.path)!=='core/checkers-board.js'&&normalize(f.path)!==wallpaperPath&&!dictionaryPaths.has(normalize(f.path))&&!chessArtPaths.has(normalize(f.path))&&!normalize(f.path).startsWith(saladPrefix)&&!normalize(f.path).startsWith(artPrefix)&&!normalize(f.path).startsWith(mapPrefix)&&!normalize(f.path).startsWith(vehiclePrefix)&&!normalize(f.path).startsWith(labyrinthArtPrefix)&&normalize(f.path)!=='assets/games/cribbage/board-cannabis-leaf.png');
 const regularSizes=new Map(regularFiles.map(f=>[normalize(f.path),ck12Baseline[normalize(f.path)]??historicalSize(f)]));
 // Charge only private Messenger additions to this allowance. Keep the prior UI bytes in the base.
 const privateMessengerBytes=regularSizes.get('core/messaging-private.js');
@@ -758,7 +766,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');
@@ -862,7 +870,7 @@ if(!computerJs.includes('chaosActionOptions(s)')||
 for(const [name,ok] of Object.entries({'document language':/<html\s+lang="[a-z-]+"/i.test(html),'viewport':/name="viewport"/.test(html),'main landmark':/<main\b/.test(app),'focus treatment':/:focus-visible\b/.test(css),'reduced motion':/prefers-reduced-motion/.test(css),'forced colors':/forced-colors/.test(css),'noindex private default':/name="robots"[^>]*noindex/i.test(html)}))if(!ok)throw new Error(`static accessibility/privacy gate missing: ${name}`);
 const names=new Map(files.map(file=>[relative(root,file.path).replaceAll('\\','/'),file.size]));
 for(const asset of DASHBOARD_ASSETS){const size=names.get(asset);if(!size||size>128*1024)throw new Error('missing or oversized dashboard artwork: '+asset);}
-for(const name of names.keys())if(name.startsWith('assets/')&&name!==CHAOS_IMAGE_MANIFEST_PATH&&!DASHBOARD_ASSETS.includes(name)&&!cardAllowlist.has(name)&&!mapAllowlist.has(name)&&!vehicleAllowlist.has(name)&&!chessArtPaths.has(name)&&!checkersPaths.has(name)&&!backgammonPaths.has(name)&&!dominoesPaths.has(name)&&!euArtPaths.has(name)&&!ceArtPaths.has(name)&&!saladAllowlist.has(name)&&!bc14Allowed.has(name)&&name!==wallpaperPath&&name!==labyrinthWallpaperPath&&name!==originalCribbageArt&&name!=='assets/games/labyrinth-cribbage/labyrinth.png')
+for(const name of names.keys())if(name.startsWith('assets/')&&name!==CHAOS_IMAGE_MANIFEST_PATH&&!DASHBOARD_ASSETS.includes(name)&&!cardAllowlist.has(name)&&!mapAllowlist.has(name)&&!vehicleAllowlist.has(name)&&!chessArtPaths.has(name)&&!checkersPaths.has(name)&&!backgammonPaths.has(name)&&!dominoesPaths.has(name)&&!rsArtPaths.has(name)&&!euArtPaths.has(name)&&!ceArtPaths.has(name)&&!saladAllowlist.has(name)&&!bc14Allowed.has(name)&&name!==wallpaperPath&&name!==labyrinthWallpaperPath&&name!==originalCribbageArt&&name!=='assets/games/labyrinth-cribbage/labyrinth.png')
  throw new Error('unexpected published asset: '+name);
 for(const asset of CHAOS_CARD_ART_OUTPUTS)if(!names.has(asset))throw new Error('missing approved card art: '+asset);
 if(names.has('bong-goggles-logo.png'))throw new Error('oversized original brand master must remain source-only');

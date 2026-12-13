@@ -1,0 +1,23 @@
+name: RS-6 Rollin Stoned authoritative qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/classic_rollin_stoned*'
+      - 'cmd/bong-goggles-social/rollin_stoned_activation.go'
+      - '.github/workflows/rs6-authoritative.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test -race -count=1 -run '^TestRS6' ./services/bong-goggles-account-social ./cmd/bong-goggles-social
+      - run: go build ./cmd/bong-goggles-social

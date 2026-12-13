@@ -243,7 +243,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  const holdResponse=await fetch("/v1/bnb/holds",{method:"POST",headers:{
  ...hostHeaders(),"idempotency-key":idempotency+"-hold"},credentials:"omit",
  body:JSON.stringify(params)});
- if(!holdResponse.ok)throw Error("Temporary inventory hold unavailable ("+holdResponse.status+").");
+ if(!holdResponse.ok){selectedQuote=null;requestBooking.disabled=true;throw Error(holdResponse.status===409?"Quote changed or expired. Request a new quote and review revised terms.":"Temporary inventory hold unavailable ("+holdResponse.status+").");}
  const held=await holdResponse.json();
  const booking=await fetch("/v1/bnb/booking-requests",{method:"POST",headers:{
  ...hostHeaders(),"idempotency-key":idempotency+"-request"},credentials:"omit",
@@ -280,7 +280,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  " · Base "+bill.subtotal_minor+" · Discount -"+bill.discount_minor+
  " · Cleaning "+bill.cleaning_minor+" · Service "+bill.service_minor+
  " · Tax "+bill.tax_minor+" · Total "+bill.total_minor+" "+priced.currency+
- " minor units. Expires "+priced.expires_at+". No payment or booking.";
+ " minor units. Expires "+priced.expires_at+". No payment or booking. "+economicTermsText(priced.policy_snapshot?.economic_authority,priced.expires_at);
  }catch(error){quoteOutput.textContent=error.message;}
  });
  dateForm.append(startLabel,endLabel,check,choose,quoteBtn,out,quoteOutput,bookingChoice,requestBooking,bookingResult);
@@ -307,6 +307,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
 
 let hostProof=null;
 const hostStatus=document.querySelector("#host-status");
+function economicTermsText(terms,expiry){if(!terms)return "Nonbinding estimate only; independent economic authorization required.";return "Settlement: "+terms.asset_amount+" smallest units of "+terms.asset+" · Maximum payment: "+terms.maximum_payment+" · Tax: "+terms.tax_minor+" "+terms.currency+" minor units · Platform: "+terms.allocations.platform.amount+" · Developer: "+terms.allocations.developer.amount+" · Expires "+expiry+". Changed terms require a new quote and fresh Wallet approval.";}
 function hostHeaders(){return {"authorization":"Bearer "+hostProof,"content-type":"application/json"};}
 function restoreFocus(previous,fallback){const target=previous&&previous.isConnected&&!previous.disabled?previous:fallback;if(target&&target.isConnected&&typeof target.focus==="function")target.focus({preventScroll:true});}
 function resetHost(){hostProof=null;document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
@@ -625,7 +626,7 @@ async function loadGuestDashboard(){
     if(url.origin!=="https://pay.420integrated.org"||url.pathname!=="/"||!url.hash.startsWith("#pay?"))throw Error("Invalid checkout destination.");
     const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
     link.textContent="Continue to 420Pay and Wallet";link.dataset.capability="test_asset_payments";
-    payStatus.replaceChildren(link);
+    const terms=document.createElement("p");terms.textContent=economicTermsText(result.economic_authority,result.expires_at);payStatus.replaceChildren(terms,link);
    }catch(error){payStatus.textContent=error.message;}finally{checkout.disabled=false;}
   });
   card.append(checkout);
@@ -776,7 +777,7 @@ async function loadHostWorkspace(){
     const terms=document.createElement("p");
     terms.textContent="Canonical invoice "+request.invoice_id+" · "+request.amount_minor+" "+request.currency+" minor units · chain "+request.chain_id+" · expires "+request.expires_at+" · single use, finalized acceptance. Open the canonical merchant invoice builder to import these terms, select your authorized merchant and review in Wallet.";
     const link=document.createElement("a");url.hash="bnb-invoice?"+new URLSearchParams({v:"1",chain:String(request.chain_id),id:request.invoice_id,currency:request.currency,amount:request.amount_minor,expires:String(Math.floor(Date.parse(request.expires_at)/1000))});link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Import terms into 420Pay merchant invoice builder";
-    feedback.replaceChildren(terms,link);
+    const economics=document.createElement("p");economics.textContent=economicTermsText(request.economic_authority,request.expires_at);feedback.replaceChildren(terms,economics,link);
    }catch(error){feedback.textContent=error.message;}finally{invoice.disabled=false;}
   });
   details.append(invoice,feedback);

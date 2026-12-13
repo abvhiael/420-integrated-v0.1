@@ -61,6 +61,9 @@ def current(c,quote_id,*,required=False):
     terms=snap.get("economic_authority")
     if required and not terms:return False
     if terms and terms["expires_at"]<=datetime.now(timezone.utc).timestamp():return False
+    if terms and required:
+        if not revision_matches(c,snap["property_id"],"tax",terms["tax_revision"]):return False
+        if not revision_matches(c,snap["property_id"],"pay",revision_reference(terms)):return False
     return True
 
 def require_current(c,quote_id,*,required=False):
@@ -82,3 +85,50 @@ def wallet_matches(terms,sha,proof):
     return bool(terms and proof.get("guest_wallet_economic_quote_sha256")==sha and
         proof.get("guest_wallet_maximum_payment")==terms["maximum_payment"] and
         proof.get("guest_wallet_asset")==terms["asset"])
+
+def authority_revision(c,property_id,kind,claims):
+    revision=claims.get("revision")
+    reference=claims.get("authority_reference")
+    decision=claims.get("decision")
+    if (type(revision) is not int or not 0<revision<2**63 or
+        not isinstance(reference,str) or not 1<=len(reference)<=200 or
+        decision not in ("allowed","revoked")):invalid()
+    previous=c.execute("""SELECT revision,issuer FROM bnb_economic_authority_revision
+        WHERE property_id=%s AND authority_kind=%s ORDER BY revision DESC LIMIT 1""",(property_id,kind)).fetchone()
+    if previous and (revision<=previous[0] or claims["iss"]!=previous[1]):invalid()
+    now=datetime.now(timezone.utc)
+    expires=datetime.fromtimestamp(claims["exp"],timezone.utc)
+    if expires<=now:invalid()
+    c.execute("""INSERT INTO bnb_economic_authority_revision
+        (property_id,authority_kind,revision,authority_reference,decision,issuer,proof_jti,effective_at,expires_at)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+        (property_id,kind,revision,reference,decision,claims["iss"],claims["jti"],now,expires))
+    return revision
+
+def revision_matches(c,pid,kind,reference):
+    row=c.execute("""SELECT authority_reference,decision,expires_at FROM bnb_economic_authority_revision
+        WHERE property_id=%s AND authority_kind=%s ORDER BY revision DESC LIMIT 1""",(pid,kind)).fetchone()
+    return bool(row and row[0]==reference and row[1]=="allowed" and row[2]>datetime.now(timezone.utc))
+
+def revision_reference(terms):
+    return digest({k:terms[k] for k in ("merchant_id","payout_controller","chain_id","genesis_hash","asset","compensation_policy_version")})
+
+def refund_allocations(terms,proof,sha,amount,policy):
+    if (proof.get("economic_quote_sha256")!=sha or proof.get("cancellation_policy_sha256")!=digest(policy) or
+        proof.get("cancellation_determination_verified") is not True):invalid()
+    values=proof.get("refund_allocations")
+    if not isinstance(values,dict) or set(values)!=set(terms["allocations"]):invalid()
+    parsed={k:uint(v) for k,v in values.items()}
+    if sum(parsed.values())!=amount or any(parsed[k]>uint(terms["allocations"][k]["amount"]) for k in parsed):invalid()
+    return values
+
+def refund_usage(c,reservation_id,terms,used):
+    rows=c.execute("""SELECT a.allocations FROM bnb_refund_allocation a JOIN bnb_pay_disbursement d
+        ON d.pay_operation_id=a.pay_operation_id WHERE a.reservation_id=%s AND d.state IN ('reserved','finalized')""",(reservation_id,)).fetchall()
+    reversed_amount={k:0 for k in terms["allocations"]}
+    for (allocation,) in rows:
+        for k,v in allocation.items():reversed_amount[k]+=uint(v)
+    if sum(reversed_amount.values())!=used.get("refund",0):invalid()
+    for k,v in reversed_amount.items():
+        disbursement_kind="retained" if k=="tax" else k
+        if v+used.get(disbursement_kind,0)>uint(terms["allocations"][k]["amount"]):invalid()

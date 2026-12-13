@@ -279,7 +279,7 @@ def verify_database(connection, purpose="runtime"):
         require(not connection.execute("""SELECT EXISTS(SELECT 1 FROM pg_tables
             WHERE schemaname='public' AND tablename ~ '^bnb_'
             AND tableowner <> 'bnb_owner')""").fetchone()[0], "DATABASE_TABLE_OWNER_INVALID")
-        require(connection.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 31,
+        require(connection.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 32,
                 "DATABASE_SCHEMA_VERSION_INVALID")
         for journal_table in ("bnb_discovery_clock","bnb_discovery_change"):
             journal=connection.execute("""SELECT has_table_privilege(current_user,%s,'SELECT'),
@@ -301,10 +301,10 @@ def controlled_migration(connection):
             AND tablename ~ '^bnb_'""").fetchall()
         for (name,) in tables:
             actions = (sql.SQL("SELECT") if name in ("bnb_schema_migration","bnb_discovery_clock","bnb_discovery_change")
-                       else sql.SQL("SELECT, INSERT") if name=="bnb_property_controller_revision"
+                       else sql.SQL("SELECT, INSERT") if name in ("bnb_property_controller_revision","bnb_economic_authority_revision","bnb_refund_allocation")
                        else sql.SQL("SELECT, INSERT, UPDATE, DELETE"))
             if name=="bnb_property_controller_revision":
-                connection.execute("REVOKE UPDATE, DELETE ON TABLE public.bnb_property_controller_revision FROM bnb_runtime")
+                connection.execute(sql.SQL("REVOKE UPDATE, DELETE ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))
             if name=="bnb_discovery_resync":
                 actions=sql.SQL("SELECT, INSERT")
             connection.execute(sql.SQL("REVOKE ALL ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))

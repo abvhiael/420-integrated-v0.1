@@ -11,7 +11,7 @@ export function mountRollinStoned(node,win=window){
  let state=null,seats=[],timer=null,busy=false,dead=false,fallback=false,notice='',epoch=0;
  const alive=()=>!dead&&node.isConnected&&pathOK(win);
  const cancel=()=>{epoch++;win.clearTimeout(timer);timer=null;busy=false;};
- const header=()=>'<header class="rs-live-header"><a href="/games/rollin-stoned" data-route="classic-game">← Lobby</a>'+img(rsArtUrl('logos/rollin-stoned-logo.png'),'Rollin’ Stoned')+'<span>Local · no wallet</span></header>';
+ const header=()=>'<header class="rs-live-header"><nav aria-label="Game screens"><a href="/games" data-route="games">All Games</a> · <a href="/games/rollin-stoned" data-route="classic-game">Lobby</a></nav>'+img(rsArtUrl('logos/rollin-stoned-logo.png'),'Rollin’ Stoned')+'<span aria-label="Local match — no wallet">Local play</span></header>';
  function setup(){cancel();state=null;node.innerHTML=header()+'<form class="rs-live-setup" data-rs-setup><h1>Start a local match</h1><label>Format <select name="variant">'+Object.keys(FORMATS).map(v=>'<option value="'+v+'">'+label(v)+'</option>').join('')+'</select></label><label>Seats <select name="players">'+[1,2,3,4].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Opponents <select name="level"><option value="human">Pass and play</option>'+DIFFICULTIES.map(d=>'<option value="'+d+'"'+(d==='medium'?' selected':'')+'>'+label(d)+'</option>').join('')+'</select></label><button type="submit">Start local match</button></form>';}
  const canHuman=()=>state?.phase==='active'&&seats[state.turn]==='human'&&!busy;
  function render(){

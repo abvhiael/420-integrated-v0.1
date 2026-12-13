@@ -99,7 +99,7 @@ const rsArtBytes=await verifyPublishedRsArt(resolve(root,'..'),root);
 const rs5Module=files.find(f=>normalize(f.path)==='core/rollin-stoned-local.js');
 if(!rs5Module||rs5Module.size<1||rs5Module.size>16*1024)throw Error('RS-5 runtime budget');
 let rs5Bytes=rs5Module.size;
-for(const [name,growth] of Object.entries({"app.js":179,"core/app-shell.js":403,"core/games-ui.js":273,"core/rollin-stoned.css":3266})){
+for(const [name,growth] of Object.entries({"app.js":179,"core/app-shell.js":602,"core/games-ui.js":273,"core/rollin-stoned.css":3527})){
  const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>8192||f.size<=growth)throw Error('RS-5 integration budget '+name);rs5Bytes+=growth;f.size-=growth;
 }
 if(rs5Bytes>32*1024)throw Error('RS-5 aggregate budget');

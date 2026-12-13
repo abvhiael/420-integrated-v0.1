@@ -32,5 +32,7 @@ def verify_external_token(token: str) -> dict:
         or claims["iat"]>now+5 or claims["nbf"]<claims["iat"]-5
         or claims["exp"]<=claims["iat"] or claims["exp"]-claims["iat"]>3600):
         raise HTTPException(401,"INVALID_IDENTITY_PROOF")
+    from protocol_binding import verify_claim
+    verify_claim(claims, "BNB_IDENTITY")
     # Caller-controlled 'host', 'verified', or 'admin' claims are NOT authoritative.
     return {"subject":claims["sub"],"issuer":issuer,"issuer_session_id":claims["jti"],"expires_at":datetime.fromtimestamp(claims["exp"],tz=timezone.utc)}

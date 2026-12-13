@@ -1706,3 +1706,178 @@ def test_bnb311_end_to_end_guest_host_privacy_unfunded_withdrawal(fixture_proper
             c.execute("DELETE FROM bnb_booking_request WHERE property_id=%s",(pid,))
             c.execute("DELETE FROM bnb_audit WHERE resource_id=%s",(pid,))
             c.execute("DELETE FROM bnb_guest_saved_stay WHERE property_id=%s",(pid,))
+
+
+def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixture_property,monkeypatch):
+    pid,headers=fixture_property
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        c.execute("INSERT INTO bnb_booking_policy(property_id,instant_enabled) VALUES (%s,true)",(pid,))
+    hold=make_bnb25_hold(pid,headers,"bnbr1-quote-00001","bnbr1-held-00001")
+    assert hold.status_code==201,hold.text
+    sent=client.post("/v1/bnb/booking-requests",headers={
+        **headers,"idempotency-key":"bnbr1-booking-00001"},json={
+        "hold_id":hold.json()["id"],"request_type":"instant"})
+    assert sent.status_code==201,sent.text
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        row=c.execute("""SELECT r.id,r.quote_id,q.calculation,p.currency,
+            r.guest_subject,p.host_subject FROM bnb_reservation r
+            JOIN bnb_price_quote q ON q.id=r.quote_id
+            JOIN bnb_property p ON p.id=r.property_id WHERE r.booking_request_id=%s""",
+            (sent.json()["id"],)).fetchone()
+    reservation_id,quote_id,calc,currency,guest,host=row
+    from activation import Activation,CAPABILITIES
+    grant=Activation(frozenset(CAPABILITIES),int(time.time())+3600,
+                     "local-test-only",420,"a"*64,("native:$420",))
+    monkeypatch.setattr(api,"_release_contract",{"activation":{"schema":"420.bnb.activation.v1"}})
+    monkeypatch.setattr(api,"current_activation",lambda:grant)
+    import production
+    monkeypatch.setattr(production,"load_activation_network",
+                        lambda:{"kind":"testnet","chain_id":420,"genesis_hash":"a"*64})
+    # Existing fixture authenticates the guest via a real RSA-signed Identity token.
+    # Host-only endpoint scope is independently checked before using a test host.
+    assert client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=headers).status_code==404
+    original_subject=api.active_subject
+    with monkeypatch.context() as host_scope:
+        host_scope.setattr(api,"active_subject",lambda _:host)
+        request=client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=headers)
+        assert request.status_code==200,request.text
+        draft=request.json()
+    assert draft["confirmed"] is False and draft["amount_minor"]==str(calc["total_minor"])
+    assert draft["invoice_id"]==api.booking_invoice_identifier(reservation_id,quote_id,grant)
+    checkout_path=f"/v1/bnb/payments/intents?reservation_id={reservation_id}"
+    assert client.post(checkout_path,headers=headers).status_code==409
+    body={"reservation_id":str(reservation_id),"quote_id":str(quote_id),
+          "merchant_id":"merchant-fixture","payout_controller":"controller-fixture",
+          "chain_id":420,"asset":"native:$420","asset_amount":"1000000000000000000",
+          "pay_invoice_id":draft["invoice_id"],
+          "pay_invoice_expires":min(datetime.fromisoformat(draft["expires_at"]),datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()}
+    endpoint="/v1/bnb/internal/pay/intents"
+    assert client.post(endpoint,json=body).status_code==401
+    assert client.post(endpoint,json=body,headers={"x-pay-authority-proof":"invalid"}).status_code==503
+    private=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    issuer="https://pay.test.invalid"
+    monkeypatch.setenv("BNB_PAY_PUBLIC_KEY_PEM",private.public_key().public_bytes(
+        Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+    monkeypatch.setenv("BNB_PAY_ISSUER",issuer)
+    monkeypatch.setenv("BNB_PAY_AUDIENCE","bnb-pay")
+    def sign(model,purpose,extra=None):
+        now=int(time.time())
+        claims={"iss":issuer,"aud":"bnb-pay","sub":"pay-service-fixture",
+            "iat":now,"nbf":now,"exp":now+120,"jti":str(uuid4()),
+            "purpose":"pay-"+purpose,"authority":"420Pay",
+            "registry_version":"test-registry-v1",
+            "payload_hash":hashlib.sha256(model.model_dump_json().encode()).hexdigest(),
+            **(extra or {})}
+        return jwt.encode(claims,private,algorithm="RS256")
+    model=api.PayIntentInput(**body)
+    trust={"merchant_id":body["merchant_id"],"payout_controller":body["payout_controller"],
+           "merchant_activated":True,"guest_subject":guest,"host_subject":host,
+           "merchant_wallet_publication_verified":True,"merchant_wallet_invoice_id":body["pay_invoice_id"],
+           "merchant_wallet_quote_id":str(quote_id),
+           "merchant_wallet_reservation_id":str(reservation_id),
+           "genesis_hash":"a"*64,"invoice_finalized":True,"invoice_mode":"single_use","invoice_acceptance":"finalized",
+           "quoted_minor":calc["total_minor"],"currency":currency,
+           "chain_id":420,"asset":"native:$420","asset_amount":body["asset_amount"],
+           "route_kind":"native_420","native_420_route_approved":True,
+           "priced_asset_conversion_approved":True}
+    try:
+        bad=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",{**trust,"quoted_minor":1})})
+        assert bad.status_code==409
+        wrong_chain=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",{**trust,"chain_id":421})})
+        assert wrong_chain.status_code==403
+        unapproved=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",{**trust,"native_420_route_approved":False})})
+        assert unapproved.status_code==403
+        assert client.get(f"/v1/bnb/reservations/{reservation_id}/payment").status_code==401
+        before=client.get(f"/v1/bnb/reservations/{reservation_id}/payment",headers=headers)
+        assert before.status_code==200 and before.json()["payment_state"]=="unavailable"
+        missing_consent=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",{**trust,"merchant_wallet_publication_verified":False})})
+        assert missing_consent.status_code==403
+        wrong_consent=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",{**trust,"merchant_wallet_invoice_id":"foreign-invoice"})})
+        assert wrong_consent.status_code==403
+        intent=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(model,"intent",trust)})
+        assert intent.status_code==202,intent.text
+        assert intent.json()["confirmed"] is False
+        pending=client.get(f"/v1/bnb/reservations/{reservation_id}/payment",headers=headers)
+        assert pending.status_code==200 and pending.json()["payment_state"]=="pending"
+        assert not pending.json()["confirmed"]
+        checkout=client.post(checkout_path,headers=headers)
+        assert checkout.status_code==200,checkout.text
+        assert checkout.json()["checkout_url"]=="https://pay.420integrated.org/#pay?v=1&kind=invoice&chain=420&id="+draft["invoice_id"]
+        assert checkout.json()["confirmed"] is False
+        intent_id=intent.json()["intent_id"]
+        conflicting={**body,"pay_invoice_id":"different-pay-invoice-001"}
+        mismatch=client.post(endpoint,json=conflicting,headers={"x-pay-authority-proof":sign(
+            api.PayIntentInput(**conflicting),"intent",{**trust,
+                "merchant_wallet_invoice_id":conflicting["pay_invoice_id"]})})
+        assert mismatch.status_code==403
+        # Same invoice identifier with mutated immutable economic terms is not an idempotent replay.
+        revised={**body,"asset_amount":"2000000000000000000"}
+        revised_trust={**trust,"asset_amount":revised["asset_amount"]}
+        changed=client.post(endpoint,json=revised,headers={"x-pay-authority-proof":sign(
+            api.PayIntentInput(**revised),"intent",revised_trust)})
+        assert changed.status_code==409,changed.text
+        identical=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
+            model,"intent",trust)})
+        assert identical.status_code==202 and identical.json()["intent_id"]==intent_id
+        claims={"reservation_id":str(reservation_id),"intent_id":intent_id,
+                "pay_invoice_id":body["pay_invoice_id"],"pay_payment_id":"pay-bnbr1-001",
+                "receipt_hash":"0x"+"a"*64,"chain_id":420,"asset":body["asset"],
+                "asset_amount":body["asset_amount"],"merchant_id":body["merchant_id"],
+                "payout_controller":body["payout_controller"],"finality":"FINALIZED"}
+        proof=api.PayFinalityInput(**claims)
+        no_finality=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
+            "x-pay-authority-proof":sign(proof,"finality",{"chain_id":420,
+                "asset":body["asset"],"payment_id":claims["pay_payment_id"],"genesis_hash":"a"*64})})
+        assert no_finality.status_code==403
+        assert client.get(f"/v1/bnb/reservations/{reservation_id}/receipt",headers=headers).status_code==404
+        authorized={"finality_verified":True,"canonical_receipt":"fixture-block-log-proof",
+                    "chain_id":420,"asset":body["asset"],
+                    "payment_id":claims["pay_payment_id"],"genesis_hash":"a"*64",
+                    "guest_wallet_payment_verified":True,"guest_subject":guest,
+                    "guest_wallet_invoice_id":draft["invoice_id"],
+                    "guest_wallet_payment_id":claims["pay_payment_id"],
+                    "guest_wallet_reservation_id":str(reservation_id)}
+        missing_guest=client.post("/v1/bnb/internal/pay/finality",json=claims,
+            headers={"x-pay-authority-proof":sign(proof,"finality",{**authorized,"guest_wallet_payment_verified":False})})
+        assert missing_guest.status_code==403,missing_guest.text
+        result=client.post("/v1/bnb/internal/pay/finality",json=claims,
+            headers={"x-pay-authority-proof":sign(proof,"finality",authorized)})
+        assert result.status_code==202,result.text
+        assert result.json()["confirmed"] is True
+        assert client.get(f"/v1/bnb/reservations/{reservation_id}",
+                          headers=headers).json()["confirmed"] is True
+        checked=client.get(f"/v1/bnb/reservations/{reservation_id}/payment",headers=headers)
+        assert checked.status_code==200 and checked.json()["confirmed"] is True
+        assert checked.json()["payment_id"]==claims["pay_payment_id"]
+        canonical=client.get(f"/v1/bnb/reservations/{reservation_id}/receipt",headers=headers)
+        assert canonical.status_code==200
+        assert canonical.json()["receipt_hash"]==claims["receipt_hash"]
+        assert canonical.json()["finality"]=="FINALIZED"
+        assert canonical.json()["onchain_receipt_verified_by_bnb"] is False
+        assert client.get(f"/v1/bnb/reservations/{reservation_id}/receipt").status_code==401
+        assert client.post(f"/v1/bnb/reservations/{reservation_id}/cancel",
+                           headers=headers).status_code==409
+        assert client.post(f"/v1/bnb/reservations/{reservation_id}/expire",
+                           headers=headers).status_code==409
+        repeated=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
+            "x-pay-authority-proof":sign(proof,"finality",authorized)})
+        assert repeated.status_code==202,repeated.text
+        assert repeated.json()["replayed"] is False or repeated.json()["confirmed"] is True
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            assert c.execute("SELECT COUNT(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",
+                             (reservation_id,)).fetchone()[0]==1
+    finally:
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("DELETE FROM bnb_pay_finality_event WHERE reservation_id=%s",
+                      (reservation_id,))
+            c.execute("DELETE FROM bnb_pay_intent WHERE reservation_id=%s",(reservation_id,))
+            c.execute("DELETE FROM bnb_reservation WHERE property_id=%s",(pid,))
+            c.execute("DELETE FROM bnb_booking_request WHERE property_id=%s",(pid,))
+            c.execute("DELETE FROM bnb_booking_policy WHERE property_id=%s",(pid,))
+            c.execute("DELETE FROM bnb_audit WHERE resource_id=%s",(pid,))
+

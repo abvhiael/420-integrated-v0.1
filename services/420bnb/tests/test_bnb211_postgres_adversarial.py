@@ -101,7 +101,8 @@ def test_simultaneous_abuse_decisions_one_wins(records):
         assert c.execute("SELECT count(*) FROM bnb_review_moderation_nonce WHERE target_id=%s",(records["abuse"],)).fetchone()[0]==1
 
 def test_cross_property_host_cannot_reply(records,monkeypatch):
-    monkeypatch.setattr(api,"active_subject",lambda _:records["host_b"])
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda _:records["host_b"])(None),database=True)
     result=client.post(f"/v1/bnb/reviews/{records['review']}/host-response",
        json={"body":"Wrong property host"},headers={"authorization":"Bearer verified"})
     assert result.status_code==404,result.text
@@ -137,7 +138,8 @@ def test_bnb39_appeal_replay_independent_decision_and_retention_hold(records,mon
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
         c.execute("UPDATE bnb_abuse_report SET status='accepted',decided_by='original-moderator' WHERE id=%s",
                   (records["abuse"],))
-    monkeypatch.setattr(api,"active_subject",lambda token:records["guest"])
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda token:records["guest"])(None),database=True)
     route=f"/v1/bnb/abuse-reports/{records['abuse']}/appeals"
     initial=client.post(route,headers={"authorization":"Bearer test-fixture"},
                         json={"grounds":"I request independent review of this decision."})

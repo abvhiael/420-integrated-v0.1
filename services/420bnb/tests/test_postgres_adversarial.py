@@ -1736,12 +1736,25 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
     # Existing fixture authenticates the guest via a real RSA-signed Identity token.
     # Host-only endpoint scope is independently checked before using a test host.
     assert client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=headers).status_code==404
-    original_subject=api.active_subject
+    # Authenticate a distinct merchant with its own signed Identity assertion.
+    host_key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
     with monkeypatch.context() as host_scope:
-        host_scope.setattr(api,"active_subject",lambda _:host)
-        request=client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=headers)
-        assert request.status_code==200,request.text
-        draft=request.json()
+        host_scope.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",host_key.public_key().public_bytes(
+            Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+        now=int(time.time())
+        host_token=jwt.encode(dict(sub=host,iss=os.environ["BNB_IDENTITY_ISSUER"],
+            aud=os.environ["BNB_IDENTITY_AUDIENCE"],iat=now,nbf=now,exp=now+300,
+            jti="r4-merchant-"+uuid4().hex),host_key,algorithm="RS256")
+        host_headers={"authorization":"Bearer "+host_token}
+        session=client.post("/v1/bnb/account/session",headers=host_headers)
+        assert session.status_code==201,session.text
+        try:
+            request=client.get(f"/v1/bnb/reservations/{reservation_id}/merchant-invoice",headers=host_headers)
+            assert request.status_code==200,request.text
+            draft=request.json()
+        finally:
+            with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+                c.execute("DELETE FROM bnb_identity_session WHERE id=%s",(session.json()["session_id"],))
     assert draft["confirmed"] is False and draft["amount_minor"]==str(calc["total_minor"])
     assert draft["invoice_id"]==api.booking_invoice_identifier(reservation_id,quote_id,grant)
     checkout_path=f"/v1/bnb/payments/intents?reservation_id={reservation_id}"
@@ -1868,6 +1881,14 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
             "x-pay-authority-proof":sign(proof,"finality",authorized)})
         assert repeated.status_code==202,repeated.text
         assert repeated.json()["replayed"] is False or repeated.json()["confirmed"] is True
+        # Revocation denies user mutations without disabling independent Pay.
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(guest,))
+        assert client.post(checkout_path,headers=headers).status_code==401
+        assert client.post(f"/v1/bnb/reservations/{reservation_id}/cancel",headers=headers).status_code==401
+        after_revocation=client.post("/v1/bnb/internal/pay/finality",json=claims,headers={
+            "x-pay-authority-proof":sign(proof,"finality",authorized)})
+        assert after_revocation.status_code==202,after_revocation.text
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             assert c.execute("SELECT COUNT(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",
                              (reservation_id,)).fetchone()[0]==1

@@ -34,7 +34,8 @@ class DB:
 def test_abuse_report_replay_requires_identical_allegations(monkeypatch):
     report_id=uuid4()
     db=DB((uuid4(),"test-guest","other-host"),report_id)
-    monkeypatch.setattr(api,"active_subject",lambda _:"test-guest")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda _:"test-guest")(None),database=False)
     monkeypatch.setattr(api,"db",lambda:db)
     item=uuid4()
     original=api.AbuseReportInput(target_type="review",target_id=item,

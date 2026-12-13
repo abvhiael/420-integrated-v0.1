@@ -11,13 +11,15 @@ spec=importlib.util.spec_from_file_location("bnb45_api",Path(__file__).resolve()
 api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api)
 
 def test_control_character_rejected_before_database(monkeypatch):
-    monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-guest")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=False)
     with pytest.raises(HTTPException) as exc:
         api.send_guest_message(uuid4(),api.GuestMessageInput(body="malicious\u0000text",nonce="87654321"),"Bearer synthetic")
     assert exc.value.status_code==422
 
 def test_delivery_limits_rejected_before_database(monkeypatch):
-    monkeypatch.setattr(api,"active_subject",lambda *_:"fixture-guest")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=False)
     with pytest.raises(HTTPException) as exc:
         api.message_delivery(uuid4(),"short",50,"Bearer synthetic")
     assert exc.value.status_code==422
@@ -45,7 +47,14 @@ def test_thread_role_scope_blocks_strangers_revoked_accounts_and_closed_threads(
         account_state="active"
         state="accepted"
         def execute(self,sql,params):
+            if "SELECT property_id FROM bnb_booking_request" in sql:
+                assert params==(request_id,)
+                return Result((property_id,))
+            if "SELECT id FROM bnb_property" in sql:
+                assert "FOR UPDATE" in sql and params==(property_id,)
+                return Result((property_id,))
             if "FROM bnb_booking_request r JOIN bnb_property" in sql:
+                assert "FOR UPDATE OF r" in sql
                 return Result((property_id,"guest","host",self.state,"host","published"))
             if "SELECT state FROM bnb_account" in sql:
                 return Result((self.account_state,))

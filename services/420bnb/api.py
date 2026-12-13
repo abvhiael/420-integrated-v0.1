@@ -105,19 +105,36 @@ def db():
     return psycopg.connect(DATABASE_URL)
 
 
-def active_subject(authorization):
+def session_proof(authorization):
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401, "UNAUTHORIZED")
-    proof=verify_external_token(authorization[7:])
-    with db() as c:
-        row=c.execute("""SELECT a.state,a.recovery_epoch,s.recovery_epoch FROM bnb_account a
-            JOIN bnb_identity_session s ON a.subject=s.subject
-            WHERE s.subject=%s AND s.issuer=%s AND s.issuer_session_id=%s
-            AND s.revoked_at IS NULL AND s.expires_at>now()""",
-            (proof["subject"],proof["issuer"],proof["issuer_session_id"])).fetchone()
-    if not row or row[0]!="active" or row[1]!=row[2]:
+    return verify_external_token(authorization[7:])
+
+
+def fence_session(c, proof):
+    """Lock account before session; retain both locks until the caller commits.
+    Recovery, establishment and revocation serialize on the same account row.
+    Use wall clock after lock acquisition, not transaction-start now().
+    """
+    account=c.execute("""SELECT state,recovery_epoch FROM bnb_account
+        WHERE subject=%s FOR UPDATE""",(proof["subject"],)).fetchone()
+    if not account or account[0]!="active":
+        raise HTTPException(401,"SESSION_NOT_ACTIVE")
+    session=c.execute("""SELECT recovery_epoch,revoked_at,expires_at FROM bnb_identity_session
+        WHERE subject=%s AND issuer=%s AND issuer_session_id=%s FOR UPDATE""",
+        (proof["subject"],proof["issuer"],proof["issuer_session_id"])).fetchone()
+    now=datetime.now(timezone.utc)
+    if (not session or session[0]!=account[1] or session[1] is not None
+        or session[2]<=now or proof["expires_at"]<=now):
         raise HTTPException(401,"SESSION_NOT_ACTIVE")
     return proof["subject"]
+
+
+def active_subject(authorization):
+    proof=session_proof(authorization)
+    with db() as c:
+        return fence_session(c,proof)
+
 
 
 def principal(subject: str | None, role: str | None, signed_at: str | None, signature: str | None):
@@ -203,8 +220,10 @@ def revise_rate_plan(property_id:str,payload:RatePlanInput,authorization:str|Non
     periods.sort()
     if any(periods[i][0]<periods[i-1][1] for i in range(1,len(periods))):
         raise HTTPException(422,"OVERLAPPING_SEASONAL_RATES")
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner_draft(c,property_id,subject,payload.expected_property_version)
             rates=[x.model_dump() for x in payload.seasonal_rates]
@@ -227,7 +246,8 @@ def revise_rate_plan(property_id:str,payload:RatePlanInput,authorization:str|Non
 def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
     require_capability("reservation_requests")
     from datetime import date
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     try:
         UUID(payload.property_id)
         if payload.unit_id is not None:UUID(payload.unit_id)
@@ -237,6 +257,7 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
     except ValueError:raise HTTPException(422,"INVALID_LOCAL_DATE")
     digest=hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             # Same-guest nonce collision across distinct properties is serialized
             # before property locking, avoiding unhandled unique-constraint races.
@@ -308,8 +329,10 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
 
 @app.post("/v1/bnb/quotes/{quote_id}/revoke")
 def revoke_quote(quote_id:UUID,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             row=c.execute("""SELECT property_id,guest_subject,status,expires_at FROM
                 bnb_price_quote WHERE id=%s""",(quote_id,)).fetchone()
@@ -332,8 +355,10 @@ def revoke_quote(quote_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/quotes/{quote_id}")
 def get_quote(quote_id:UUID,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT guest_subject,status,expires_at,calculation,currency,
             snapshot_sha256,policy_snapshot,lower(period),upper(period) FROM bnb_price_quote WHERE id=%s""",(quote_id,)).fetchone()
     if not row or row[0]!=subject:raise HTTPException(404,"NOT_FOUND")
@@ -788,8 +813,10 @@ def guest_listing_detail(property_id:UUID):
 
 @app.get("/v1/bnb/account/saved-stays")
 def guest_saved_stays(authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         rows=c.execute("""SELECT p.id,p.title,p.public_region FROM bnb_guest_saved_stay s
             JOIN bnb_property p ON p.id=s.property_id
             WHERE s.guest_subject=%s AND p.status='published'
@@ -799,8 +826,10 @@ def guest_saved_stays(authorization:str|None=Header(None)):
 
 @app.put("/v1/bnb/account/saved-stays/{property_id}")
 def save_guest_stay(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             found=c.execute("""SELECT 1 FROM bnb_property WHERE id=%s AND status='published'""",
                             (property_id,)).fetchone()
@@ -812,8 +841,10 @@ def save_guest_stay(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.delete("/v1/bnb/account/saved-stays/{property_id}")
 def unsave_guest_stay(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         c.execute("DELETE FROM bnb_guest_saved_stay WHERE guest_subject=%s AND property_id=%s",
                   (actor,property_id))
     return {"saved":False,"property_id":str(property_id)}
@@ -821,8 +852,10 @@ def unsave_guest_stay(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/account/reservations")
 def guest_reservation_dashboard(authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         rows=c.execute("""SELECT r.id,r.status,r.booking_request_id,p.title,p.public_region,
             lower(h.period),upper(h.period) FROM bnb_reservation r
             JOIN bnb_property p ON p.id=r.property_id
@@ -835,9 +868,12 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
 
 def message_thread_scope(c,request_id,actor):
     """Current request participant or independent valid handle_requests grant."""
+    property_ref=c.execute("SELECT property_id FROM bnb_booking_request WHERE id=%s",(request_id,)).fetchone()
+    if not property_ref:raise HTTPException(404,"NOT_FOUND")
+    c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(property_ref[0],)).fetchone()
     ref=c.execute("""SELECT r.property_id,r.guest_subject,r.host_subject,r.state,p.host_subject,p.status
        FROM bnb_booking_request r JOIN bnb_property p ON p.id=r.property_id
-       WHERE r.id=%s""",(request_id,)).fetchone()
+       WHERE r.id=%s FOR UPDATE OF r""",(request_id,)).fetchone()
     if not ref:raise HTTPException(404,"NOT_FOUND")
     account=c.execute("SELECT state FROM bnb_account WHERE subject=%s",(actor,)).fetchone()
     if not account or account[0]!="active":raise HTTPException(404,"NOT_FOUND")
@@ -852,8 +888,10 @@ def message_thread_scope(c,request_id,actor):
 
 @app.get("/v1/bnb/booking-requests/{request_id}/messages")
 def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         message_thread_scope(c,request_id,actor)
         data=c.execute("""SELECT id,sender_subject,body,created_at FROM bnb_guest_message
             WHERE booking_request_id=%s AND moderation_status='visible' ORDER BY created_at,id LIMIT 100""",(request_id,)).fetchall()
@@ -864,10 +902,12 @@ def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
 @app.post("/v1/bnb/booking-requests/{request_id}/messages",status_code=201)
 def send_guest_message(request_id:UUID,payload:GuestMessageInput,
                        authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     if not payload.body.strip():raise HTTPException(422,"EMPTY_MESSAGE")
     if any(ord(ch)<32 and ch not in "\\n\\t" for ch in payload.body):raise HTTPException(422,"MESSAGE_CONTROL_CHARACTER")
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             account=c.execute("SELECT state FROM bnb_account WHERE subject=%s FOR UPDATE",(actor,)).fetchone()
             if not account or account[0]!="active":raise HTTPException(401,"ACCOUNT_REVOKED")
@@ -899,10 +939,12 @@ def send_guest_message(request_id:UUID,payload:GuestMessageInput,
 def message_delivery(request_id:UUID,device_id:str,limit:int=50,
                      authorization:str|None=Header(None)):
     """Authenticated, read-only multi-device recovery without public delivery."""
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     if not 8<=len(device_id)<=128 or limit<1 or limit>100:
         raise HTTPException(422,"DELIVERY_WINDOW_INVALID")
     with db() as c:
+        fence_session(c,_session_proof)
         message_thread_scope(c,request_id,actor)
         import notification_delivery
         notification_delivery.active_device(c,actor,device_id)
@@ -928,8 +970,10 @@ class MessageDeliveryAck(BaseModel):
 @app.post("/v1/bnb/booking-requests/{request_id}/messages/delivery/ack")
 def acknowledge_message_delivery(request_id:UUID,payload:MessageDeliveryAck,
                                  authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             message_thread_scope(c,request_id,actor)
             import notification_delivery
@@ -953,8 +997,10 @@ def acknowledge_message_delivery(request_id:UUID,payload:MessageDeliveryAck,
 @app.post("/v1/bnb/reservations/{reservation_id}/guest-review",status_code=201)
 def submit_guest_review(reservation_id:UUID,payload:GuestReviewInput,
                         authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             ref=c.execute("""SELECT r.property_id,r.guest_subject,r.status,upper(h.period)
                 FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
@@ -1029,9 +1075,11 @@ class HostReviewResponseInput(BaseModel):
 @app.post("/v1/bnb/reviews/{review_id}/host-response",status_code=201)
 def respond_to_guest_review(review_id:UUID,payload:HostReviewResponseInput,
                           authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     if not payload.body.strip():raise HTTPException(422,"EMPTY_RESPONSE")
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             review=c.execute("SELECT property_id,status FROM bnb_guest_review WHERE id=%s",
                              (review_id,)).fetchone()
@@ -1057,8 +1105,10 @@ class AbuseReportInput(BaseModel):
 
 @app.post("/v1/bnb/abuse-reports",status_code=201)
 def submit_abuse_report(payload:AbuseReportInput,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             c.execute("SELECT subject FROM bnb_account WHERE subject=%s FOR UPDATE",(actor,))
             if payload.target_type=="review":
@@ -1151,8 +1201,10 @@ class ModerationAppealInput(BaseModel):
 @app.post("/v1/bnb/abuse-reports/{report_id}/appeals",status_code=201)
 def file_moderation_appeal(report_id:UUID,payload:ModerationAppealInput,
                            authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             report=c.execute("""SELECT reporter_subject,property_id,target_type,target_id,status
                 FROM bnb_abuse_report WHERE id=%s FOR UPDATE""",(report_id,)).fetchone()
@@ -1486,9 +1538,11 @@ def guest_local_availability(property_id:str,checkin:str,checkout:str):
 @app.post("/v1/bnb/properties", status_code=201)
 def create_property(payload: PropertyInput, authorization: str | None = Header(None)):
     """Authenticated draft intake only. No verified host or publication grant."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     uid=uuid4()
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             c.execute("""INSERT INTO bnb_property
                 (id,host_subject,title,public_region,capacity,nightly_minor,currency)
@@ -1506,15 +1560,15 @@ class PropertyRevision(PropertyInput):
 
 def host_scope(c,property_id,actor,capability):
     """Current owner or fresh, unrevoked, scoped nonfinancial delegation."""
-    owner=c.execute("SELECT host_subject,status FROM bnb_property WHERE id=%s",
+    owner=c.execute("SELECT host_subject,status FROM bnb_property WHERE id=%s FOR UPDATE",
                     (property_id,)).fetchone()
     if not owner:raise HTTPException(404,"NOT_FOUND")
     if owner[0]==actor:return owner
     grant=c.execute("""SELECT 1 FROM bnb_property_grant g
         JOIN bnb_account a ON a.subject=g.grantee_subject
         WHERE g.property_id=%s AND g.grantee_subject=%s AND g.capability=%s
-        AND g.revoked_at IS NULL AND g.expires_at>now() AND a.state='active'
-        AND g.granted_by=%s""",(property_id,actor,capability,owner[0])).fetchone()
+        AND g.revoked_at IS NULL AND g.expires_at>clock_timestamp() AND a.state='active'
+        AND g.granted_by=%s FOR UPDATE OF g""",(property_id,actor,capability,owner[0])).fetchone()
     if not grant:raise HTTPException(404,"NOT_FOUND")
     return owner
 
@@ -1532,8 +1586,10 @@ def calendar_draft(c,property_id,actor,expected_version):
 
 @app.get("/v1/bnb/account/hosting")
 def host_dashboard(authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         rows=c.execute("""SELECT DISTINCT p.id,p.title,p.public_region,p.status,p.version,
             (p.host_subject=%s) AS owner FROM bnb_property p
             LEFT JOIN bnb_property_grant g ON g.property_id=p.id
@@ -1544,6 +1600,7 @@ def host_dashboard(authorization:str|None=Header(None)):
                WHERE a.subject=%s AND a.state='active'))
             ORDER BY p.id LIMIT 100""",(actor,actor,actor,actor)).fetchall()
     with db() as c:
+        fence_session(c,_session_proof)
         grants=c.execute("""SELECT g.property_id,g.capability FROM bnb_property_grant g
             JOIN bnb_property p ON p.id=g.property_id
             JOIN bnb_account a ON a.subject=g.grantee_subject
@@ -1567,8 +1624,10 @@ class HostPresentationInput(BaseModel):
 @app.put("/v1/bnb/account/properties/{property_id}/presentation")
 def update_host_presentation(property_id:UUID,payload:HostPresentationInput,
                              authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             row=c.execute("""SELECT host_subject,status,version FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(property_id,)).fetchone()
@@ -1590,8 +1649,10 @@ def update_host_presentation(property_id:UUID,payload:HostPresentationInput,
 
 @app.get("/v1/bnb/account/properties/{property_id}/host-requests")
 def host_booking_inbox(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         owner=host_scope(c,property_id,actor,"handle_requests")
         if owner[1]!="published":raise HTTPException(404,"NOT_FOUND")
         rows=c.execute("""SELECT id,state,request_type,deadline,hold_id FROM
@@ -1603,8 +1664,10 @@ def host_booking_inbox(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/account/properties/{property_id}/host-reservations")
 def host_reservations(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         host_scope(c,property_id,actor,"view_reservations")
         rows=c.execute("""SELECT r.id,r.status,r.booking_request_id,lower(h.period),
             upper(h.period),h.units FROM bnb_reservation r
@@ -1618,8 +1681,10 @@ def host_reservations(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/account/properties/{property_id}/earnings")
 def host_earnings(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         owner=host_scope(c,property_id,actor,"view_reservations")
         if owner[0]!=actor:raise HTTPException(403,"FINANCIAL_SCOPE_RESTRICTED")
         rows=c.execute("""SELECT s.asset,s.chain_id,s.host_amount,
@@ -1640,8 +1705,10 @@ def host_earnings(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/account/properties/{property_id}/notifications")
 def host_notifications(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         host_scope(c,property_id,actor,"view_reservations")
         events=c.execute("""SELECT id,action,happened_at FROM bnb_audit
             WHERE resource_id=%s ORDER BY happened_at DESC,id LIMIT 100""",
@@ -1652,8 +1719,10 @@ def host_notifications(property_id:UUID,authorization:str|None=Header(None)):
 
 @app.get("/v1/bnb/account/properties/{property_id}/managers")
 def host_manager_grants(property_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         owner=c.execute("SELECT host_subject FROM bnb_property WHERE id=%s",
                         (property_id,)).fetchone()
         if not owner or owner[0]!=actor:raise HTTPException(404,"NOT_FOUND")
@@ -1669,8 +1738,10 @@ def host_manager_grants(property_id:UUID,authorization:str|None=Header(None)):
 @app.get("/v1/bnb/account/properties")
 def my_properties(authorization: str | None = Header(None)):
     """Return own drafts, never any private address or third-party inventory."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         rows=c.execute("""SELECT id,title,public_region,status,version FROM bnb_property
             WHERE host_subject=%s ORDER BY created_at,id LIMIT 100""",(subject,)).fetchall()
     return [{"id":str(row[0]),"title":row[1],"public_region":row[2],
@@ -1681,8 +1752,10 @@ def my_properties(authorization: str | None = Header(None)):
 def revise_draft_property(property_id: str, payload: PropertyRevision,
                           authorization: str | None = Header(None)):
     """Optimistic version lock; no mutation of externally reviewed/public property."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             row=c.execute("""SELECT host_subject,status,version FROM bnb_property
                 WHERE id=%s FOR UPDATE""",(property_id,)).fetchone()
@@ -1732,7 +1805,8 @@ def require_verified_property_owner(c, property_id: str, subject: str):
 def grant_property_manager(property_id: str, payload: ManagerGrantInput,
                            authorization: str | None = Header(None)):
     """No grants without independently reviewed ownership and fresh actor session."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     if payload.capability not in ("view_reservations","edit_calendar","edit_listing","handle_requests"):
         raise HTTPException(422,"INVALID_CAPABILITY")
     if payload.subject==subject:
@@ -1742,6 +1816,9 @@ def grant_property_manager(property_id: str, payload: ManagerGrantInput,
     ):
         raise HTTPException(422,"INVALID_GRANT_EXPIRY")
     with db() as c:
+        # Multi-account operation: acquire account locks in canonical order before property.
+        c.execute("SELECT subject FROM bnb_account WHERE subject=ANY(%s) ORDER BY subject FOR UPDATE",([subject,payload.subject],)).fetchall()
+        fence_session(c,_session_proof)
         with c.transaction():
             require_verified_property_owner(c,property_id,subject)
             account=c.execute("SELECT state FROM bnb_account WHERE subject=%s FOR UPDATE",
@@ -1765,8 +1842,10 @@ def grant_property_manager(property_id: str, payload: ManagerGrantInput,
 @app.delete("/v1/bnb/account/properties/{property_id}/managers/{grantee_subject}/{capability}")
 def revoke_property_manager(property_id: str,grantee_subject: str,capability: str,
                             authorization: str | None = Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             require_verified_property_owner(c,property_id,subject)
             changed=c.execute("""UPDATE bnb_property_grant SET revoked_at=now()
@@ -1802,8 +1881,10 @@ def update_listing_policy(property_id:str,payload:ListingPolicyInput,
         zone=ZoneInfo(payload.timezone_id)
     except (ZoneInfoNotFoundError,ValueError,KeyError):
         raise HTTPException(422,"INVALID_IANA_TIMEZONE")
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner_draft(c,property_id,subject,payload.expected_version)
             c.execute("""INSERT INTO bnb_listing_policy(property_id,house_rules,cancellation_policy,timezone_id,min_nights)
@@ -1824,8 +1905,10 @@ def submit_listing_media(property_id:str,payload:ListingMediaInput,
         raise HTTPException(422,"INVALID_MEDIA_URL")
     # Store a reference only; publication and remote fetching require independent
     # rights moderation and a separately approved asset provider.
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner_draft(c,property_id,subject,payload.expected_version)
             mid=uuid4()
@@ -1911,8 +1994,10 @@ def bump_property(c,property_id,subject,action):
 
 @app.post("/v1/bnb/account/properties/{property_id}/units",status_code=201)
 def create_unit(property_id:str,payload:UnitInput,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             row=owner_draft(c,property_id,subject,payload.expected_version)
             total=c.execute("SELECT COALESCE(SUM(quantity),0) FROM bnb_unit WHERE property_id=%s",
@@ -1930,8 +2015,10 @@ def create_unit(property_id:str,payload:UnitInput,authorization:str|None=Header(
 
 @app.get("/v1/bnb/account/properties/{property_id}/units")
 def host_units(property_id:str,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         owner=c.execute("SELECT 1 FROM bnb_property WHERE id=%s AND host_subject=%s",
                         (property_id,subject)).fetchone()
         if not owner:raise HTTPException(404,"NOT_FOUND")
@@ -1943,9 +2030,11 @@ def host_units(property_id:str,authorization:str|None=Header(None)):
 @app.post("/v1/bnb/account/properties/{property_id}/calendar/blocks",status_code=201)
 def block_unit_dates(property_id:str,payload:CalendarBlockInput,unit_id:str|None=None,
                      authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     validate_window(payload.start,payload.end)
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             calendar_draft(c,property_id,subject,payload.expected_version)
             policy=c.execute("SELECT timezone_id FROM bnb_listing_policy WHERE property_id=%s",
@@ -1993,9 +2082,11 @@ def block_unit_dates(property_id:str,payload:CalendarBlockInput,unit_id:str|None
 def revise_calendar_block(property_id:str,block_id:str,payload:CalendarBlockInput,
                           authorization:str|None=Header(None)):
     """Atomic rescheduling under the same property-row inventory lock."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     validate_window(payload.start,payload.end)
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             calendar_draft(c,property_id,subject,payload.expected_version)
             old=c.execute("""SELECT unit_id,reason,created_by FROM bnb_block
@@ -2034,8 +2125,10 @@ def revise_calendar_block(property_id:str,block_id:str,payload:CalendarBlockInpu
 
 @app.get("/v1/bnb/account/properties/{property_id}/calendar")
 def property_calendar(property_id:str,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         host_scope(c,property_id,subject,"edit_calendar")
         rows=c.execute("""SELECT id,unit_id,lower(period),upper(period),reason
             FROM bnb_block WHERE property_id=%s ORDER BY lower(period) LIMIT 500""",
@@ -2047,8 +2140,10 @@ def property_calendar(property_id:str,authorization:str|None=Header(None)):
 @app.delete("/v1/bnb/account/properties/{property_id}/calendar/blocks/{block_id}")
 def remove_calendar_block(property_id:str,block_id:str,expected_version:int,
                           authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             calendar_draft(c,property_id,subject,expected_version)
             deleted=c.execute("""DELETE FROM bnb_block WHERE id=%s AND property_id=%s
@@ -2060,8 +2155,10 @@ def remove_calendar_block(property_id:str,block_id:str,expected_version:int,
 
 @app.post("/v1/bnb/account/properties/{property_id}/review",status_code=202)
 def request_listing_review(property_id:str,payload:ReviewInput,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             row=owner_draft(c,property_id,subject,payload.expected_version)
             units=c.execute("SELECT label,quantity FROM bnb_unit WHERE property_id=%s ORDER BY label",
@@ -2101,8 +2198,10 @@ def request_listing_review(property_id:str,payload:ReviewInput,authorization:str
 @app.post("/v1/bnb/account/properties/{property_id}/reviews/{review_id}/withdraw")
 def withdraw_listing_review(property_id:str,review_id:str,
                             authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner=c.execute("SELECT host_subject FROM bnb_property WHERE id=%s FOR UPDATE",
                             (property_id,)).fetchone()
@@ -2118,8 +2217,10 @@ def withdraw_listing_review(property_id:str,review_id:str,
 
 @app.get("/v1/bnb/account/properties/{property_id}/reviews")
 def my_listing_reviews(property_id:str,authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         if not c.execute("SELECT 1 FROM bnb_property WHERE id=%s AND host_subject=%s",
                          (property_id,subject)).fetchone():
             raise HTTPException(404,"NOT_FOUND")
@@ -2142,8 +2243,10 @@ class BookingPolicyInput(BaseModel):
 @app.put("/v1/bnb/account/properties/{property_id}/booking-policy")
 def set_booking_policy(property_id:UUID,payload:BookingPolicyInput,
                        authorization:str|None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner_draft(c,str(property_id),subject,payload.expected_version)
             c.execute("""INSERT INTO bnb_booking_policy(property_id,instant_enabled)
@@ -2192,9 +2295,11 @@ def submit_booking_request(payload:BookingRequestInput,
                            authorization:str|None=Header(None),
                            x_guest_eligibility_proof:str|None=Header(None)):
     require_capability("reservation_requests")
-    guest=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    guest=_session_proof["subject"]
     digest=hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             # Lock ordering mirrors hold admission / cancellation.
             ref=c.execute("SELECT property_id,guest_subject FROM bnb_hold WHERE id=%s",
@@ -2266,8 +2371,10 @@ def decide_booking_request(request_id:UUID,decision:str,
     if decision=="accept":require_capability("reservation_requests")
     if decision not in ("accept","decline","withdraw"):
         raise HTTPException(422,"INVALID_BOOKING_DECISION")
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             info=c.execute("""SELECT property_id FROM bnb_booking_request
                 WHERE id=%s""",(request_id,)).fetchone()
@@ -2322,9 +2429,11 @@ def decide_booking_request(request_id:UUID,decision:str,
 
 @app.get("/v1/bnb/account/booking-requests")
 def list_my_booking_requests(role:str="guest",authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     if role not in ("guest","host"):raise HTTPException(422,"INVALID_ROLE")
     with db() as c:
+        fence_session(c,_session_proof)
         if role=="guest":
             records=c.execute("""SELECT id,state,request_type,deadline,property_id,hold_id
                 FROM bnb_booking_request WHERE guest_subject=%s
@@ -2344,8 +2453,10 @@ def list_my_booking_requests(role:str="guest",authorization:str|None=Header(None
 
 @app.get("/v1/bnb/booking-requests/{request_id}")
 def read_booking_request(request_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,r.host_subject,r.state,r.request_type,
             r.deadline,r.hold_id,p.host_subject,p.status FROM bnb_booking_request r
             JOIN bnb_property p ON p.id=r.property_id WHERE r.id=%s""",
@@ -2529,8 +2640,10 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
 
 @app.get("/v1/bnb/reservations/{reservation_id}/payment")
 def guest_payment_projection(reservation_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,r.status,i.id,i.state,i.pay_invoice_id,
             i.asset,i.asset_amount,i.chain_id,i.pay_invoice_expires,i.pay_payment_id
             FROM bnb_reservation r LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
@@ -2550,8 +2663,10 @@ def guest_payment_projection(reservation_id:UUID,authorization:str|None=Header(N
 
 @app.get("/v1/bnb/reservations/{reservation_id}/receipt")
 def guest_canonical_receipt(reservation_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         record=c.execute("""SELECT r.guest_subject,r.status,e.issuer,e.pay_payment_id,
             e.pay_invoice_id,e.receipt_hash,e.chain_id,e.finality,e.received_at,i.asset,
             i.asset_amount,i.merchant_id
@@ -2966,8 +3081,10 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
 
 @app.get("/v1/bnb/reservations/{reservation_id}/settlement")
 def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,p.host_subject,s.captured_amount,
             s.asset,s.chain_id,s.host_amount,s.platform_amount,s.developer_amount
             FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
@@ -2991,8 +3108,10 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
 @app.post("/v1/bnb/reservations/{reservation_id}/expire")
 def expire_payment_pending_reservation(reservation_id:UUID,
                                        authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             ref=c.execute("SELECT property_id FROM bnb_reservation WHERE id=%s",
                           (reservation_id,)).fetchone()
@@ -3023,8 +3142,10 @@ def expire_payment_pending_reservation(reservation_id:UUID,
 @app.post("/v1/bnb/reservations/{reservation_id}/cancel")
 def cancel_pending_reservation(reservation_id:UUID,authorization:str|None=Header(None)):
     """Pre-payment cancellation only; canonical funded refunds require 420Pay."""
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             ref=c.execute("SELECT property_id FROM bnb_reservation WHERE id=%s",
                           (reservation_id,)).fetchone()
@@ -3060,11 +3181,13 @@ def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceIn
     authorization:str|None=Header(None)):
     require_capability("reservation_requests")
     """Atomic consented prepayment replacement; never rewrite frozen terms."""
-    guest=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    guest=_session_proof["subject"]
     digest=hashlib.sha256(json.dumps({"original":str(reservation_id),
         "quote":str(payload.new_quote_id),"type":payload.request_type},
         sort_keys=True).encode()).hexdigest()
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             source=c.execute("""SELECT property_id FROM bnb_reservation WHERE id=%s""",
                              (reservation_id,)).fetchone()
@@ -3161,8 +3284,10 @@ def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceIn
 @app.post("/v1/bnb/reservations/{reservation_id}/modify")
 def modification_requires_new_quote(reservation_id:UUID,authorization:str|None=Header(None)):
     """Never mutate an accepted frozen stay or price in place."""
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,p.host_subject FROM bnb_reservation r
             JOIN bnb_property p ON p.id=r.property_id WHERE r.id=%s""",
             (reservation_id,)).fetchone()
@@ -3172,8 +3297,10 @@ def modification_requires_new_quote(reservation_id:UUID,authorization:str|None=H
 
 @app.get("/v1/bnb/reservations/{reservation_id}")
 def read_booking_reservation(reservation_id:UUID,authorization:str|None=Header(None)):
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,p.host_subject,r.status,
             r.booking_request_id,r.policy_snapshot,r.booking_public_id FROM bnb_reservation r
             JOIN bnb_property p ON p.id=r.property_id WHERE r.id=%s""",
@@ -3191,12 +3318,14 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
                     x_authenticated_at: str | None = Header(None),
                     x_authenticated_signature: str | None = Header(None), authorization: str | None = Header(None)):
     require_capability("reservation_requests")
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     role="guest"
     if role!="guest": raise HTTPException(403,"FORBIDDEN")
     validate_window(payload.start,payload.end)
     digest=hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             # Serialize all inventory mutations via property-scoped lock.
             property_row=c.execute("""SELECT capacity, nightly_minor, status FROM bnb_property
@@ -3289,8 +3418,10 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
 @app.post("/v1/bnb/holds/{hold_id}/release")
 def release_hold(hold_id:str,authorization:str|None=Header(None)):
     """Owner releases a nonbinding hold atomically; cannot cancel confirmed stays."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             ref=c.execute("SELECT property_id,guest_subject FROM bnb_hold WHERE id=%s",
                           (hold_id,)).fetchone()
@@ -3317,8 +3448,10 @@ def get_hold(hold_id: str,x_authenticated_subject: str | None=Header(None),
              x_authenticated_role: str | None=Header(None),
              x_authenticated_at: str | None=Header(None),
              x_authenticated_signature: str | None=Header(None), authorization: str | None=Header(None)):
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         h=c.execute("SELECT guest_subject,status,expires_at FROM bnb_hold WHERE id=%s",
                     (hold_id,)).fetchone()
     if not h or h[0]!=subject:raise HTTPException(404,"NOT_FOUND")
@@ -3338,8 +3471,10 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
     grant=current_activation()
     if not grant.permits("test_asset_payments"):
         raise HTTPException(503,"PAYMENT_UNAVAILABLE")
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT p.host_subject,r.guest_subject,r.status,r.quote_id,
             q.calculation,q.currency,h.status,h.expires_at,i.pay_invoice_id
             FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
@@ -3370,8 +3505,10 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
         raise HTTPException(503,"PAYMENT_UNAVAILABLE")
     if reservation_id is None:
         raise HTTPException(422,"RESERVATION_REQUIRED")
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,r.status,i.pay_invoice_id,i.state,
             i.chain_id,i.asset,i.pay_invoice_expires,h.status,h.expires_at
             FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
@@ -3410,7 +3547,9 @@ def establish_session(authorization: str | None = Header(None)):
                             (proof["subject"],)).fetchone()
             if not state or state[0]!="active":
                 raise HTTPException(403,"ACCOUNT_DISABLED")
-            existing=c.execute("""SELECT id,revoked_at,subject,recovery_epoch FROM bnb_identity_session
+            if proof["expires_at"]<=datetime.now(timezone.utc):
+                raise HTTPException(401,"SESSION_NOT_ACTIVE")
+            existing=c.execute("""SELECT id,revoked_at,subject,recovery_epoch,expires_at FROM bnb_identity_session
                 WHERE issuer=%s AND issuer_session_id=%s FOR UPDATE""",
                 (proof["issuer"],proof["issuer_session_id"])).fetchone()
             if existing:
@@ -3421,6 +3560,8 @@ def establish_session(authorization: str | None = Header(None)):
                 epoch=c.execute("SELECT recovery_epoch FROM bnb_account WHERE subject=%s",(proof["subject"],)).fetchone()[0]
                 if existing[3]!=epoch:
                     raise HTTPException(401,"SESSION_EPOCH_REVOKED")
+                if existing[4]<=datetime.now(timezone.utc):
+                    raise HTTPException(401,"SESSION_NOT_ACTIVE")
                 sid=existing[0]
             else:
                 c.execute("""INSERT INTO bnb_identity_session
@@ -3437,9 +3578,11 @@ def revoke_session(session_id: str,authorization: str | None = Header(None)):
     """Revocation may only be requested by the bearer of independent Identity proof."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401,"UNAUTHORIZED")
-    subject=active_subject(authorization)
-    proof=verify_external_token(authorization[7:])
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
+    proof=_session_proof
     with db() as c:
+        fence_session(c,_session_proof)
         result=c.execute("""UPDATE bnb_identity_session SET revoked_at=now()
             WHERE id=%s AND subject=%s AND revoked_at IS NULL
               AND issuer=%s AND expires_at>now() RETURNING id""",
@@ -3454,11 +3597,13 @@ def check_property_access(property_id: str,capability: str,
     """Read-only property permission check; never grants ownership or payouts."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401,"UNAUTHORIZED")
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     proof=verify_external_token(authorization[7:])
     if capability not in ("view_reservations","edit_calendar","edit_listing","handle_requests"):
         raise HTTPException(422,"INVALID_CAPABILITY")
     with db() as c:
+        fence_session(c,_session_proof)
         active=c.execute("""SELECT 1 FROM bnb_identity_session WHERE
             issuer=%s AND issuer_session_id=%s AND subject=%s
             AND revoked_at IS NULL AND expires_at>now()""",
@@ -3511,13 +3656,15 @@ def recover_account(authorization: str | None = Header(None),
 def submit_property_claim(property_id: str, authorization: str | None = Header(None),
                           x_property_proof: str | None = Header(None)):
     """Record external proof only; never auto-publish or grant financial rights."""
-    subject=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    subject=_session_proof["subject"]
     if not x_property_proof:
         raise HTTPException(401,"PROPERTY_PROOF_REQUIRED")
     claim=verify_authority(x_property_proof,"BNB_PROPERTY","property-control",subject)
     if claim.get("property_id")!=property_id:
         raise HTTPException(403,"PROPERTY_MISMATCH")
     with db() as c:
+        fence_session(c,_session_proof)
         with c.transaction():
             owner=c.execute("SELECT host_subject FROM bnb_property WHERE id=%s FOR UPDATE",
                             (property_id,)).fetchone()
@@ -3539,8 +3686,10 @@ def submit_property_claim(property_id: str, authorization: str | None = Header(N
 def read_booking_orchestration(reservation_id:UUID,authorization:str|None=Header(None)):
     """Read-only authenticated saga projection; Pay/Wallet remain execution owners."""
     from booking_saga import project_saga
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,p.host_subject,r.status,h.status,
             i.state,i.pay_payment_id,s.captured_amount,s.host_amount,
             s.platform_amount,s.developer_amount,s.retained_amount
@@ -3694,8 +3843,10 @@ def ingest_pay_case_event(payload:PayCaseEventInput,
 @app.get("/v1/bnb/reservations/{reservation_id}/host-casework")
 def host_casework_view(reservation_id:UUID,authorization:str|None=Header(None)):
     """Host-only minimized dispute status, never a reviewer or Pay authority."""
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as c:
+        fence_session(c,_session_proof)
         row=c.execute("""SELECT p.host_subject,r.status,r.property_id
             FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
             WHERE r.id=%s""",(reservation_id,)).fetchone()
@@ -3900,8 +4051,10 @@ class DevicePreference(BaseModel):
 @app.post("/v1/bnb/account/notification-devices",status_code=201)
 def register_notification_device(payload:DeviceRegistration,authorization:str|None=Header(None)):
     import notification_delivery as delivery
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as conn:
+        fence_session(conn,_session_proof)
         with conn.transaction():
             account=conn.execute("SELECT state FROM bnb_account WHERE subject=%s FOR UPDATE",(actor,)).fetchone()
             if not account or account[0]!="active":raise HTTPException(403,"ACCOUNT_REVOKED")
@@ -3911,16 +4064,20 @@ def register_notification_device(payload:DeviceRegistration,authorization:str|No
 def set_notification_preferences(device_id:str,payload:DevicePreference,
                                  authorization:str|None=Header(None)):
     import notification_delivery as delivery
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as conn:
+        fence_session(conn,_session_proof)
         with conn.transaction():
             return delivery.preferences(conn,actor,device_id,payload.enabled)
 
 @app.delete("/v1/bnb/account/notification-devices/{device_id}")
 def revoke_notification_device(device_id:str,authorization:str|None=Header(None)):
     import notification_delivery as delivery
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as conn:
+        fence_session(conn,_session_proof)
         with conn.transaction():
             return delivery.revoke(conn,actor,device_id)
 
@@ -3928,16 +4085,20 @@ def revoke_notification_device(device_id:str,authorization:str|None=Header(None)
 def pending_notification_notices(device_id:str,limit:int=50,
                                   authorization:str|None=Header(None)):
     import notification_delivery as delivery
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as conn:
+        fence_session(conn,_session_proof)
         return delivery.pending(conn,actor,device_id,limit=limit)
 
 @app.post("/v1/bnb/account/notification-devices/{device_id}/notices/{notice_id}/ack")
 def ack_notification_notice(device_id:str,notice_id:UUID,
                              authorization:str|None=Header(None)):
     import notification_delivery as delivery
-    actor=active_subject(authorization)
+    _session_proof=session_proof(authorization)
+    actor=_session_proof["subject"]
     with db() as conn:
+        fence_session(conn,_session_proof)
         with conn.transaction():
             return delivery.ack(conn,actor,device_id,notice_id)
 

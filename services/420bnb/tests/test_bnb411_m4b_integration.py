@@ -22,7 +22,8 @@ recovery=module("recovery_operations")
 
 def test_m4b_identity_permission_loss_prevents_guest_host_admin_entry(monkeypatch):
     rid=uuid4()
-    monkeypatch.setattr(api,"active_subject",lambda *_:"untrusted-other-user")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"untrusted-other-user")(None),database=False)
     class Denied:
         def execute(self,*_):
             class Row:

@@ -43,11 +43,13 @@ def case_fixture(monkeypatch):
 def test_host_only_casework_excludes_guest_and_sensitive_financial_data(case_fixture,monkeypatch):
     rid=case_fixture
     for subject in ("m48-guest","other-tenant"):
-        monkeypatch.setattr(api,"active_subject",lambda *_s,subject=subject:subject)
+        from r4_test_sessions import authenticated_fixture
+        authenticated_fixture(monkeypatch,api,(lambda *_s,subject=subject:subject)(None),database=True)
         with pytest.raises(HTTPException) as denied:
             api.host_casework_view(rid,None)
         assert denied.value.status_code==404
-    monkeypatch.setattr(api,"active_subject",lambda *_:"m48-host")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"m48-host")(None),database=True)
     view=api.host_casework_view(rid,None)
     assert view["cases"]==[]
     assert view["reviewer_authority"] is False
@@ -60,7 +62,8 @@ def test_host_only_casework_excludes_guest_and_sensitive_financial_data(case_fix
 
 
 def test_missing_casework_never_enumerates_reservations(monkeypatch):
-    monkeypatch.setattr(api,"active_subject",lambda *_:"m48-host")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"m48-host")(None),database=True)
     with pytest.raises(HTTPException) as denied:
         api.host_casework_view(uuid4(),None)
     assert denied.value.status_code==404
@@ -132,7 +135,8 @@ def test_manager_casework_requires_current_least_privilege_grant(case_fixture,mo
             (property_id,grantee_subject,capability,expires_at,granted_by)
             VALUES (%s,'m48-viewer','view_reservations',
                     now()+interval '1 hour','m48-host')""",(pid,))
-    monkeypatch.setattr(api,"active_subject",lambda *_:"m48-viewer")
+    from r4_test_sessions import authenticated_fixture
+    authenticated_fixture(monkeypatch,api,(lambda *_:"m48-viewer")(None),database=True)
     try:
         view=api.host_casework_view(rid,None)
         assert view["cases"]==[]

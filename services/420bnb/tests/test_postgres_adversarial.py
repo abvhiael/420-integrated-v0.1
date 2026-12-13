@@ -1766,6 +1766,10 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
     total=calc["total_minor"]*10
     terms={"schema":"420.bnb.economic-quote.v1","stay_digest":economic_quote.digest(snapshot),"host_subject":"verified-host","jurisdiction_id":"FIXTURE_ONLY","chain_id":420,"genesis_hash":"a"*64,"asset":"native:$420","tax_minor":0,"currency":"CAD","expires_at":now+180,"merchant_id":"merchant-fixture","payout_controller":"controller-fixture","tax_revision":"tax-fixture-1","compensation_policy_version":"fixture-policy-1","conversion_quote_id":"fixture-conversion-1","asset_amount":str(total),"maximum_payment":str(total),"route_kind":"native_420","conversion_numerator":"10","conversion_denominator":"1","allocations":{"host":{"recipient":"controller-fixture","amount":str(total-200)},"tax":{"recipient":"tax-fixture-wallet","amount":"0"},"platform":{"recipient":"platform-fixture-wallet","amount":"100"},"developer":{"recipient":"developer-fixture-wallet","amount":"100"}}}
     econ_claim={"iss":issuer,"aud":"bnb-pay","sub":"pay-service-fixture","iat":now,"nbf":now,"exp":now+240,"jti":str(uuid4()),"purpose":"pay-economic-quote","economic_terms":terms,"merchant_activated":True,"compensation_policy_approved":True}
+    for kind,claim,key,reference,purpose in (("tax",tax_claim,tax_key,terms["tax_revision"],"bnb-tax-revision"),("pay",econ_claim,private,economic_quote.revision_reference(terms),"pay-economic-revision")):
+        revision={**claim,"jti":str(uuid4()),"purpose":purpose,"property_id":str(pid),"revision":1,"authority_reference":reference,"decision":"allowed"}
+        result=client.post(f"/v1/bnb/internal/economic-authority/{kind}/{pid}",json={"proof":jwt.encode(revision,key,algorithm="RS256")})
+        assert result.status_code==202,result.text
     quote=client.post("/v1/bnb/quotes",json=quote_body,headers={**headers,"x-tax-authority-proof":jwt.encode(tax_claim,tax_key,algorithm="RS256"),"x-economic-authority-proof":jwt.encode(econ_claim,private,algorithm="RS256")})
     assert quote.status_code==201,quote.text
     frozen=quote.json()

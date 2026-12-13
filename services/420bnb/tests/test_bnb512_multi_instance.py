@@ -76,7 +76,7 @@ def test_migration_ledger_compatible_with_new_instances(database):
     # reject drift instead of silently applying new production migrations.
     with connect() as c:
         assert [r[0] for r in c.execute(
-            "SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()] == list(range(1,32))
+            "SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()] == list(range(1,33))
         assert recovery.assess(c,action="restart",approved=True).reason=="MANUAL_EXECUTION_REQUIRED"
     with connect() as c:
         with pytest.raises(recovery.RecoveryBlocked,match="RECOVERY_SCHEMA_DRIFT"):
@@ -86,7 +86,7 @@ def test_migration_ledger_compatible_with_new_instances(database):
                 def execute(self,query):
                     if "bnb_schema_migration" in query:
                         class Result:
-                            def fetchall(self):return [(n,) for n in range(1,31)]
+                            def fetchall(self):return [(n,) for n in range(1,32)]
                         return Result()
                     raise AssertionError("unexpected DB access")
             recovery.assess(Drift(),action="restart",approved=True)

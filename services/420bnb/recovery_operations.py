@@ -18,11 +18,11 @@ class RecoveryAssessment:
     expired_leases: int
     dead_letters: int
 
-def assess(conn, *, action, expected_schema=30, live_booking=False,
+def assess(conn, *, action, expected_schema=31, live_booking=False,
            financial_execution=False, approved=False):
     if action not in ("restart","restore","rollback","replay"):
         raise RecoveryBlocked("RECOVERY_ACTION_INVALID")
-    if type(expected_schema) is not int or expected_schema!=30:
+    if type(expected_schema) is not int or expected_schema!=31:
         raise RecoveryBlocked("RECOVERY_SCHEMA_UNKNOWN")
     if not approved:
         raise RecoveryBlocked("INDEPENDENT_OPERATOR_AUTHORITY_REQUIRED")

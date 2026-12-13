@@ -32,7 +32,7 @@ def evaluate(item,*,rto_limit_ms=300000,rpo_limit_events=0):
     if item.elapsed_ms>rto_limit_ms: failures.append("RTO_EXCEEDED")
     if item.lost_committed_events>rpo_limit_events: failures.append("RPO_EXCEEDED")
     if item.unresolved_deliveries: failures.append("DELIVERY_RECONCILIATION_REQUIRED")
-    if item.restored_schema!=30: failures.append("SCHEMA_RESTORE_UNVERIFIED")
+    if item.restored_schema!=31: failures.append("SCHEMA_RESTORE_UNVERIFIED")
     if item.healthy_instances<item.required_instances: failures.append("INSTANCE_DEGRADED")
     if not item.manually_authorized: failures.append("OPERATOR_APPROVAL_REQUIRED")
     # A rehearsal is not a signed production exercise. Never grant live recovery.

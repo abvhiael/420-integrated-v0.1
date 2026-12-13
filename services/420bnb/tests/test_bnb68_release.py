@@ -8,7 +8,7 @@ m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 def valid():
  return {"schema":"420.bnb.release.v1","release_sha":"a"*40,
   "images":{k:f"example/{k}@sha256:"+"b"*64 for k in ("api","web","ingress","worker")},
-  "migration_version":30,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
+  "migration_version":31,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
   "rollback_policy":{"automatic_database_down_migration":False,"restore_requires_verified_backup":True,
   "previous_binary_requires_compatibility_proof":True},
   "approval":{"independent_operator_verified":False,"live_accepted":False}}
@@ -19,7 +19,7 @@ def test_valid_release_remains_blocked_even_if_caller_claims_all_proofs(valid):
  assert "INDEPENDENT_DEPLOYMENT_ACCEPTANCE_REQUIRED" in r["blocked"]
 @pytest.mark.parametrize("field,value,code",[
  ("release_sha","head","RELEASE_SHA_INVALID"),
- ("migration_version",29,"SCHEMA_VERSION_INVALID"),
+ ("migration_version",30,"SCHEMA_VERSION_INVALID"),
  ("images",{"api":"latest"},"IMMUTABLE_IMAGES_REQUIRED")])
 def test_mutations_rejected(valid,field,value,code):
  valid[field]=value

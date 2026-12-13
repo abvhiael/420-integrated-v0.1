@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681886964/zip",
+  "created_at": "2026-12-13T15:30:15Z",
+  "digest": "sha256:19a8a34dbb52793e43cf4cbd9abf3a1dde2d02353c5713d8337f5eea943be93d",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16681886964,
+  "name": "rs2-artwork-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MTg4Njk2NA==",
+  "size_in_bytes": 6683165,
+  "updated_at": "2026-12-13T15:30:15Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681886964",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127430746,
+    "repository_id": 1345598861
+  }
+}

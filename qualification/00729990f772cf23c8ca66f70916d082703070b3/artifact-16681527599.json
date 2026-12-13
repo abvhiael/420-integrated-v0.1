@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681527599/zip",
+  "created_at": "2026-12-13T15:29:18Z",
+  "digest": "sha256:bd2818bb126ae42107d805f8c283302bb448d92401cb72f4c1013c0c06794dae",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16681527599,
+  "name": "dominoes-art-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MTUyNzU5OQ==",
+  "size_in_bytes": 8291960,
+  "updated_at": "2026-12-13T15:29:18Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681527599",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127430928,
+    "repository_id": 1345598861
+  }
+}

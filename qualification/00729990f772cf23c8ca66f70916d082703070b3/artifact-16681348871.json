@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681348871/zip",
+  "created_at": "2026-12-13T15:30:11Z",
+  "digest": "sha256:c2dda7fe555651312d420d29b750913619aed8e45f715dfcb35f4aadf1167acd",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16681348871,
+  "name": "ck51-game-creation-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MTM0ODg3MQ==",
+  "size_in_bytes": 2362583,
+  "updated_at": "2026-12-13T15:30:11Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681348871",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127430779,
+    "repository_id": 1345598861
+  }
+}

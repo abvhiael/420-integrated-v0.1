@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16682431030/zip",
+  "created_at": "2026-12-13T15:35:03Z",
+  "digest": "sha256:3413a9e18721704d53a997b9c6e77530ff3ec6f0795b55c3994e3dde01623e80",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16682431030,
+  "name": "bc442-fixture-browser-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MjQzMTAzMA==",
+  "size_in_bytes": 37973958,
+  "updated_at": "2026-12-13T15:35:03Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16682431030",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127430935,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681587791/zip",
+  "created_at": "2026-12-13T15:30:32Z",
+  "digest": "sha256:5b0275ad13e8d356e3532d2afdf3eecfc15312b8e29e08eed86b94e696647f00",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16681587791,
+  "name": "dm6-authoritative-postgresql",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MTU4Nzc5MQ==",
+  "size_in_bytes": 228235,
+  "updated_at": "2026-12-13T15:30:32Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16681587791",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127430836,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16682072312/zip",
+  "created_at": "2026-12-13T15:34:44Z",
+  "digest": "sha256:954f20adaece814a9f7dade5f7289dc7cabfb922f7afe747b5a862ac8ecce218",
+  "expired": false,
+  "expires_at": "2026-12-20T15:24:02Z",
+  "id": 16682072312,
+  "name": "bg90-resource-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4MjA3MjMxMg==",
+  "size_in_bytes": 2488,
+  "updated_at": "2026-12-13T15:34:44Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16682072312",
+  "workflow_run": {
+    "head_branch": "rs-3-rules-engine",
+    "head_repository_id": 1345598861,
+    "head_sha": "00729990f772cf23c8ca66f70916d082703070b3",
+    "id": 49127431081,
+    "repository_id": 1345598861
+  }
+}

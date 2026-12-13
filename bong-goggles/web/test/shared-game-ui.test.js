@@ -66,12 +66,12 @@ test('BC-0.3 overview and rules are honest and variants do not masquerade as rul
  assert.match(labyrinth,/Approved original artwork/);
  assert.doesNotMatch(labyrinth,/data-lab-card/);
  assert.doesNotMatch(labyrinth,/aria-current="page">Play<\/a>/);
- const yahtzee=renderClassicGamePage('yahtzee',{screen:'rules'});
- for(const row of [1,2,3,6])assert.ok(yahtzee.includes(row+' full scoring row'),row);
+ const rollinStoned=renderClassicGamePage('rollin-stoned',{screen:'rules'});
+ for(const row of [1,2,3,6])assert.ok(rollinStoned.includes(row+' full scoring row'),row);
  assert.match(renderClassicGamePage('go',{screen:'rules'}),/19×19 board/);
 });
 test('BC-0.3 opponent setup exposes seat types and all bot difficulties but cannot submit',()=>{
- for(const gameId of ['kaiser','mahjong','yahtzee']){
+ for(const gameId of ['kaiser','mahjong','rollin-stoned']){
   const html=renderClassicGamePage(gameId,{screen:'setup'});
   assert.match(html,/Opponent setup/);
   assert.match(html,/New game — not yet available/);

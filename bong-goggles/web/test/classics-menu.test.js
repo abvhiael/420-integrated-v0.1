@@ -6,7 +6,7 @@ import {renderGameCatalogue,renderClassicGamePage,renderGamesHub,renderGamesRout
 import {renderClassicsCatalogue} from '../core/classics-ui.js';
 import {renderApplicationShell,navigateWithoutReload} from '../core/app-shell.js';
 
-const main=['Cribbage','Labyrinth Cribbage','Chess','Word Salad','Checkers','Backgammon','Dominoes','Crazy Eights','Euchre','Yahtzee','Go Fish','Hearts','Go','Four-Player Mahjong','Spades','500','Canasta'];
+const main=['Cribbage','Labyrinth Cribbage','Chess','Word Salad','Checkers','Backgammon','Dominoes','Crazy Eights','Euchre','Rollin’ Stoned','Go Fish','Hearts','Go','Four-Player Mahjong','Spades','500','Canasta'];
 const canadian=['Tarabish','Forty-Fives (45s)','120s','Deux Cents (200)','Hola','Rook','Nines','Kaiser'];
 
 test('BC-0.2 maintains the exact 25-game order, category and public deep links',()=>{
@@ -65,7 +65,7 @@ test('BC-0.2 all 25 and legacy game detail pages survive direct loads without fa
  assert.match(cribbage,/BC-1\.5 · Authenticated rooms/);
  assert.match(cribbage,/not yet playable until real 420ID room activation/);
  assert.doesNotMatch(cribbage,/<button[^>]*>Start game/);
- assert.match(renderClassicGamePage('yahtzee'),/1, 2, 3 or 6 rows/);
+ assert.match(renderClassicGamePage('rollin-stoned'),/1, 2, 3 or 6 rows/);
  assert.equal(classicGameById('scrabble').status,'playable');
  const salad=renderClassicGamePage('scrabble');
  assert.match(salad,/Playable · 420ID/);

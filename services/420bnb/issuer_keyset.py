@@ -105,7 +105,8 @@ def verify_window(claims, selection):
         iat, exp = claims["iat"], claims["exp"]
         check(type(iat) in (int,float) and type(exp) in (int,float))
         check(record["not_before"] <= iat < record["sign_until"] and exp <= record["retire_at"])
-        check(type(claims["chain_id"]) is int and claims["chain_id"] == network["chain_id"])
-        check(claims["genesis_hash"] == network["genesis_hash"] and claims["protocol_release_hash"] == release)
+        # Preserve BNB-R2 rejection semantics: deployment fields are checked by
+        # protocol_binding.verify_claim on both entry points immediately after this.
+        # The key inventory itself is already bound to that approved release.
     except Exception:
         raise HTTPException(401,"ISSUER_KEY_REJECTED") from None

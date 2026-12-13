@@ -3564,6 +3564,9 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
             JOIN bnb_hold h ON h.id=r.hold_id JOIN bnb_price_quote q ON q.id=r.quote_id
             LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id WHERE r.id=%s""",
             (reservation_id,)).fetchone()
+        if row and row[0]==actor and row[1]!=actor:
+            economic_quote.require_current(c,row[3],required=_release_contract is not None)
+            terms,sha=economic_quote.terms_for(c,row[3])
     if not row or row[0]!=actor or row[1]==actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
@@ -3576,7 +3579,7 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
             "expires_at":expiry.isoformat(),"chain_id":grant.chain_id,
             "mode":"single_use","acceptance":"finalized","already_bound":row[8] is not None,
             "merchant_console":"https://pay.420integrated.org/#business",
-            "confirmed":False}
+            "economic_quote_sha256":sha,"economic_authority":terms,"confirmed":False}
 
 
 @app.post("/v1/bnb/payments/intents")
@@ -3601,6 +3604,10 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
             FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
             LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
             WHERE r.id=%s""",(reservation_id,)).fetchone()
+        if row and row[0]==actor:
+            quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(reservation_id,)).fetchone()[0]
+            economic_quote.require_current(c,quote_id,required=_release_contract is not None)
+            terms,sha=economic_quote.terms_for(c,quote_id)
     if not row or row[0]!=actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
@@ -3615,7 +3622,7 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
     # Canonical Pay hosted invoice grammar; Wallet performs review and signing.
     return {"checkout_url":"https://pay.420integrated.org/#pay?"+urlencode(
         {"v":"1","kind":"invoice","chain":grant.chain_id,"id":row[2]}),
-        "reservation_id":str(reservation_id),"confirmed":False,
+        "reservation_id":str(reservation_id),"economic_quote_sha256":sha,"economic_authority":terms,"confirmed":False,
         "expires_at":min(row[6],row[8],datetime.fromtimestamp(grant.expires_at,timezone.utc)).isoformat()}
 
 

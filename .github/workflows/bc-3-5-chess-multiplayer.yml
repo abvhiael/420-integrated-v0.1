@@ -19,7 +19,7 @@ jobs:
   chess-web:
     needs: dependency-scope
     if: needs.dependency-scope.outputs.required == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     defaults:
       run:

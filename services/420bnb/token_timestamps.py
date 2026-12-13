@@ -31,11 +31,13 @@ def validate_timestamps(claims, *, max_lifetime, invalid, ordering, expired, now
            or not math.isfinite(v) for v in values):
         raise HTTPException(401, invalid)
     iat, nbf, exp = values
-    if exp <= iat or nbf < iat-CLOCK_SKEW or nbf >= exp or exp-iat > max_lifetime:
-        raise HTTPException(401, ordering)
+    # Preserve the public expired/not-yet-valid error before lifetime checks,
+    # as in the prior PyJWT validation path. All checks remain mandatory.
     now = time.time() if now is None else now
     if iat > now+CLOCK_SKEW or nbf > now+CLOCK_SKEW or exp <= now-CLOCK_SKEW:
         raise HTTPException(401, expired)
+    if exp <= iat or nbf < iat-CLOCK_SKEW or nbf >= exp or exp-iat > max_lifetime:
+        raise HTTPException(401, ordering)
     # Confirm representability, including on platforms with restricted time_t.
     try:
         return datetime.fromtimestamp(exp, tz=timezone.utc)

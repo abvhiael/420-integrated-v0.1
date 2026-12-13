@@ -1732,7 +1732,48 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
     pid,headers=fixture_property
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
         c.execute("INSERT INTO bnb_booking_policy(property_id,instant_enabled) VALUES (%s,true)",(pid,))
-    hold=make_bnb25_hold(pid,headers,"bnbr1-quote-00001","bnbr1-held-00001")
+    from activation import Activation,CAPABILITIES
+    grant=Activation(frozenset(CAPABILITIES),int(time.time())+3600,
+                     "local-test-only",420,"a"*64,("native:$420",))
+    monkeypatch.setattr(api,"_release_contract",{"activation":{"schema":"420.bnb.activation.v1"}})
+    monkeypatch.setattr(api,"current_activation",lambda:grant)
+    private=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    issuer="https://pay.test.invalid"
+    monkeypatch.setenv("BNB_PAY_PUBLIC_KEY_PEM",private.public_key().public_bytes(
+        Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+    monkeypatch.setenv("BNB_PAY_ISSUER",issuer)
+    monkeypatch.setenv("BNB_PAY_AUDIENCE","bnb-pay")
+    from zoneinfo import ZoneInfo
+    import economic_quote
+    from pricing import quote_breakdown
+    tax_key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    tax_issuer="https://tax.test.invalid"
+    monkeypatch.setenv("BNB_COMPLIANCE_AUTHORITY_PUBLIC_KEY_PEM",tax_key.public_key().public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+    monkeypatch.setenv("BNB_COMPLIANCE_AUTHORITY_ISSUER",tax_issuer)
+    monkeypatch.setenv("BNB_COMPLIANCE_AUTHORITY_AUDIENCE","bnb-tax")
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        c.execute("INSERT INTO bnb_listing_policy(property_id,house_rules,cancellation_policy,timezone_id,min_nights) VALUES (%s,'Quiet hours','Fixture cancellation policy','America/Regina',1)",(pid,))
+        c.execute("INSERT INTO bnb_rate_plan(property_id,cleaning_minor) VALUES (%s,100)",(pid,))
+    checkin=(datetime.now(ZoneInfo("America/Regina"))+timedelta(days=11)).date()
+    checkout=checkin+timedelta(days=2)
+    quote_body={"property_id":str(pid),"checkin":checkin.isoformat(),"checkout":checkout.isoformat(),"nonce":"bnbr1-quote-00001","units":1}
+    now=int(time.time())
+    calc=quote_breakdown(checkin,checkout,1,1000,[],100,0,0,0,1)
+    tax_claim={"iss":tax_issuer,"aud":"bnb-tax","sub":"tax-fixture","iat":now,"nbf":now,"exp":now+240,"jti":str(uuid4()),"purpose":"bnb-tax-determination",
+        "jurisdiction_id":"FIXTURE_ONLY","property_id":str(pid),"guest_subject":"guest-fixture","checkin":checkin.isoformat(),"checkout":checkout.isoformat(),"currency":"CAD","rate_version":1,
+        "taxable_components":["accommodation_net","cleaning","service"],"tax_bps":0,"tax_minor":0,"revision":"tax-fixture-1"}
+    snapshot={"property_id":str(pid),"unit_id":None,"guest":"guest-fixture","property_version":1,"rate_version":1,"timezone":"America/Regina","house_rules":"Quiet hours","cancellation_policy":"Fixture cancellation policy","calculation":calc,"currency":"CAD","checkin":checkin.isoformat(),"checkout":checkout.isoformat(),"payer_max_minor":None,"quantity":1,"pricing_schema":"420.bnb.stay-quote.v2","tax_authority":{"issuer":tax_issuer,"revision":"tax-fixture-1","jurisdiction_id":"FIXTURE_ONLY","tax_bps":0}}
+    total=calc["total_minor"]*10
+    terms={"schema":"420.bnb.economic-quote.v1","stay_digest":economic_quote.digest(snapshot),"host_subject":"verified-host","jurisdiction_id":"FIXTURE_ONLY","chain_id":420,"genesis_hash":"a"*64,"asset":"native:$420","tax_minor":0,"currency":"CAD","expires_at":now+180,"merchant_id":"merchant-fixture","payout_controller":"controller-fixture","tax_revision":"tax-fixture-1","compensation_policy_version":"fixture-policy-1","conversion_quote_id":"fixture-conversion-1","asset_amount":str(total),"maximum_payment":str(total),"route_kind":"native_420","conversion_numerator":"10","conversion_denominator":"1","allocations":{"host":{"recipient":"controller-fixture","amount":str(total-200)},"tax":{"recipient":"tax-fixture-wallet","amount":"0"},"platform":{"recipient":"platform-fixture-wallet","amount":"100"},"developer":{"recipient":"developer-fixture-wallet","amount":"100"}}}
+    econ_claim={"iss":issuer,"aud":"bnb-pay","sub":"pay-service-fixture","iat":now,"nbf":now,"exp":now+240,"jti":str(uuid4()),"purpose":"pay-economic-quote","economic_terms":terms,"merchant_activated":True,"compensation_policy_approved":True}
+    for kind,claim,key,reference,purpose in (("tax",tax_claim,tax_key,terms["tax_revision"],"bnb-tax-revision"),("pay",econ_claim,private,economic_quote.revision_reference(terms),"pay-economic-revision")):
+        revision={**claim,"jti":str(uuid4()),"purpose":purpose,"property_id":str(pid),"revision":1,"authority_reference":reference,"decision":"allowed"}
+        result=client.post(f"/v1/bnb/internal/economic-authority/{kind}/{pid}",json={"proof":jwt.encode(revision,key,algorithm="RS256")})
+        assert result.status_code==202,result.text
+    quote=client.post("/v1/bnb/quotes",json=quote_body,headers={**headers,"x-tax-authority-proof":jwt.encode(tax_claim,tax_key,algorithm="RS256"),"x-economic-authority-proof":jwt.encode(econ_claim,private,algorithm="RS256")})
+    assert quote.status_code==201,quote.text
+    frozen=quote.json()
+    hold=client.post("/v1/bnb/holds",json={"property_id":str(pid),"quote_id":frozen["id"],"start":frozen["start"],"end":frozen["end"],"units":1,"policy_snapshot":frozen["policy_snapshot_text"]},headers={**headers,"idempotency-key":"bnbr1-held-00001"})
     assert hold.status_code==201,hold.text
     sent=client.post("/v1/bnb/booking-requests",headers={
         **headers,"idempotency-key":"bnbr1-booking-00001"},json={
@@ -1745,11 +1786,6 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
             JOIN bnb_property p ON p.id=r.property_id WHERE r.booking_request_id=%s""",
             (sent.json()["id"],)).fetchone()
     reservation_id,quote_id,calc,currency,guest,host=row
-    from activation import Activation,CAPABILITIES
-    grant=Activation(frozenset(CAPABILITIES),int(time.time())+3600,
-                     "local-test-only",420,"a"*64,("native:$420",))
-    monkeypatch.setattr(api,"_release_contract",{"activation":{"schema":"420.bnb.activation.v1"}})
-    monkeypatch.setattr(api,"current_activation",lambda:grant)
     import production
     monkeypatch.setattr(production,"load_activation_network",
                         lambda:{"kind":"testnet","chain_id":420,"genesis_hash":"a"*64})
@@ -1781,18 +1817,12 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
     assert client.post(checkout_path,headers=headers).status_code==409
     body={"reservation_id":str(reservation_id),"quote_id":str(quote_id),
           "merchant_id":"merchant-fixture","payout_controller":"controller-fixture",
-          "chain_id":420,"asset":"native:$420","asset_amount":"1000000000000000000",
+          "chain_id":420,"asset":"native:$420","asset_amount":terms["asset_amount"],
           "pay_invoice_id":draft["invoice_id"],
           "pay_invoice_expires":min(datetime.fromisoformat(draft["expires_at"]),datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()}
     endpoint="/v1/bnb/internal/pay/intents"
     assert client.post(endpoint,json=body).status_code==401
-    assert client.post(endpoint,json=body,headers={"x-pay-authority-proof":"invalid"}).status_code==503
-    private=rsa.generate_private_key(public_exponent=65537,key_size=2048)
-    issuer="https://pay.test.invalid"
-    monkeypatch.setenv("BNB_PAY_PUBLIC_KEY_PEM",private.public_key().public_bytes(
-        Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
-    monkeypatch.setenv("BNB_PAY_ISSUER",issuer)
-    monkeypatch.setenv("BNB_PAY_AUDIENCE","bnb-pay")
+    assert client.post(endpoint,json=body,headers={"x-pay-authority-proof":"invalid"}).status_code==401
     def sign(model,purpose,extra=None):
         now=int(time.time())
         claims={"iss":issuer,"aud":"bnb-pay","sub":"pay-service-fixture",
@@ -1812,7 +1842,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
            "quoted_minor":calc["total_minor"],"currency":currency,
            "chain_id":420,"asset":"native:$420","asset_amount":body["asset_amount"],
            "route_kind":"native_420","native_420_route_approved":True,
-           "priced_asset_conversion_approved":True}
+           "priced_asset_conversion_approved":True,"economic_quote_sha256":frozen["snapshot_sha256"],"economic_quote_maximum_payment":terms["maximum_payment"],"economic_quote_conversion_id":terms["conversion_quote_id"]}
     try:
         bad=client.post(endpoint,json=body,headers={"x-pay-authority-proof":sign(
             model,"intent",{**trust,"quoted_minor":1})})
@@ -1874,7 +1904,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
                     "guest_wallet_payment_verified":True,"guest_subject":guest,
                     "guest_wallet_invoice_id":draft["invoice_id"],
                     "guest_wallet_payment_id":claims["pay_payment_id"],
-                    "guest_wallet_reservation_id":str(reservation_id)}
+                    "guest_wallet_reservation_id":str(reservation_id),"guest_wallet_economic_quote_sha256":frozen["snapshot_sha256"],"guest_wallet_maximum_payment":terms["maximum_payment"],"guest_wallet_asset":terms["asset"]}
         missing_guest=client.post("/v1/bnb/internal/pay/finality",json=claims,
             headers={"x-pay-authority-proof":sign(proof,"finality",{**authorized,"guest_wallet_payment_verified":False})})
         assert missing_guest.status_code==403,missing_guest.text

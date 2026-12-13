@@ -14,6 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from identity import verify_external_token
 from authority import verify_authority
 import property_authority
+import economic_quote
 from calendar_engine import peak_used,strict_local_instant,local_stay_window
 from availability_projection import refresh as refresh_availability_projection
 from discovery_sync import synchronize as sync_discovery_projection
@@ -220,8 +221,26 @@ def revise_rate_plan(property_id:str,payload:RatePlanInput,authorization:str|Non
             "property_version":version,"financial_finality":False}
 
 
+class EconomicAuthorityRevisionInput(BaseModel):
+    proof:str=Field(min_length=1,max_length=30000)
+
+@app.post("/v1/bnb/internal/economic-authority/{kind}/{property_id}",status_code=202)
+def revise_economic_authority(kind:str,property_id:UUID,payload:EconomicAuthorityRevisionInput):
+    if kind not in ("tax","pay"):raise HTTPException(404,"NOT_FOUND")
+    prefix="BNB_COMPLIANCE_AUTHORITY" if kind=="tax" else "BNB_PAY"
+    purpose="bnb-tax-revision" if kind=="tax" else "pay-economic-revision"
+    claims=verify_authority(payload.proof,prefix,purpose)
+    if claims.get("property_id")!=str(property_id):raise HTTPException(403,"ECONOMIC_PROPERTY_MISMATCH")
+    with db() as c:
+        with c.transaction():
+            if not c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(property_id,)).fetchone():
+                raise HTTPException(404,"NOT_FOUND")
+            revision=economic_quote.authority_revision(c,property_id,kind,claims)
+    return {"revision":revision,"decision":claims["decision"]}
+
 @app.post("/v1/bnb/quotes",status_code=201)
-def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
+def issue_quote(payload:QuoteInput,authorization:str|None=Header(None),
+                x_tax_authority_proof:str|None=Header(None),x_economic_authority_proof:str|None=Header(None)):
     require_capability("reservation_requests")
     from datetime import date
     _session_proof=session_proof(authorization)
@@ -275,9 +294,24 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
             used=occupancy_in_window(c,payload.property_id,payload.unit_id,start,end)
             if used is None or capacity-used<payload.units:
                 raise HTTPException(409,"CAPACITY_EXHAUSTED")
+            tax_bps=rate[4]
+            tax=None
+            if x_tax_authority_proof or _release_contract is not None:
+                if not x_tax_authority_proof:raise HTTPException(403,"INDEPENDENT_TAX_AUTHORITY_REQUIRED")
+                tax=verify_authority(x_tax_authority_proof,"BNB_COMPLIANCE_AUTHORITY","bnb-tax-determination")
+                jurisdiction=c.execute("SELECT jurisdiction_id FROM bnb_travel_place_binding WHERE property_id=%s",(payload.property_id,)).fetchone()
+                if (not jurisdiction or tax.get("jurisdiction_id")!=jurisdiction[0] or
+                    tax.get("property_id")!=payload.property_id or tax.get("guest_subject")!=subject or
+                    tax.get("checkin")!=payload.checkin or tax.get("checkout")!=payload.checkout or
+                    tax.get("currency")!=prop[4] or tax.get("rate_version")!=rate[0] or
+                    tax.get("taxable_components")!=["accommodation_net","cleaning","service"] or
+                    type(tax.get("tax_bps")) is not int or not 0<=tax["tax_bps"]<=10000 or
+                    not isinstance(tax.get("revision"),str) or not tax["revision"]):
+                    raise HTTPException(403,"TAX_DETERMINATION_SCOPE_MISMATCH")
+                tax_bps=tax["tax_bps"]
             try:
                 calculation=quote_breakdown(checkin,checkout,payload.units,prop[1],
-                    rate[1],rate[2],rate[4],rate[5],rate[3],policy[1])
+                    rate[1],rate[2],tax_bps,rate[5],rate[3],policy[1])
             except (ValueError,OverflowError) as e:raise HTTPException(422,str(e))
             if payload.payer_max_minor is not None and calculation["total_minor"]>payload.payer_max_minor:
                 raise HTTPException(409,"PAYER_MAX_EXCEEDED")
@@ -285,11 +319,28 @@ def issue_quote(payload:QuoteInput,authorization:str|None=Header(None)):
                 "guest":subject,"property_version":prop[3],"rate_version":rate[0],
                 "timezone":policy[0],"house_rules":policy[2],"cancellation_policy":policy[3],
                 "calculation":calculation,"currency":prop[4],"checkin":payload.checkin,
-                "checkout":payload.checkout}
+                "checkout":payload.checkout,"payer_max_minor":payload.payer_max_minor,
+                "quantity":payload.units,"pricing_schema":"420.bnb.stay-quote.v2"}
+            if tax:
+                if tax.get("tax_minor")!=calculation["tax_minor"]:raise HTTPException(409,"TAX_AMOUNT_MISMATCH")
+                snapshot["tax_authority"]={"issuer":tax["iss"],"revision":tax["revision"],"jurisdiction_id":tax["jurisdiction_id"],"tax_bps":tax_bps}
+            if x_economic_authority_proof or _release_contract is not None:
+                if not tax or not x_economic_authority_proof:raise HTTPException(403,"INDEPENDENT_ECONOMIC_AUTHORITY_REQUIRED")
+                proof=verify_authority(x_economic_authority_proof,"BNB_PAY","pay-economic-quote")
+                host=c.execute("SELECT host_subject FROM bnb_property WHERE id=%s",(payload.property_id,)).fetchone()[0]
+                terms=economic_quote.validate_terms(proof.get("economic_terms"),snapshot,host,tax["jurisdiction_id"],current_activation(),datetime.now(timezone.utc))
+                if terms["tax_revision"]!=tax["revision"] or proof.get("merchant_activated") is not True or proof.get("compensation_policy_approved") is not True:
+                    raise HTTPException(403,"ECONOMIC_AUTHORITY_NOT_APPROVED")
+                if not economic_quote.revision_matches(c,payload.property_id,"tax",terms["tax_revision"]) or not economic_quote.revision_matches(c,payload.property_id,"pay",economic_quote.revision_reference(terms)):
+                    economic_quote.invalid()
+                snapshot["authority_revisions"]={k:c.execute("SELECT max(revision) FROM bnb_economic_authority_revision WHERE property_id=%s AND authority_kind=%s",(payload.property_id,k)).fetchone()[0] for k in ("tax","pay")}
+                snapshot["economic_authority"]=terms
             data=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
             signature=hashlib.sha256(data.encode()).hexdigest()
             uid=uuid4()
             expires=datetime.now(timezone.utc)+timedelta(minutes=10)
+            if tax:expires=min(expires,datetime.fromtimestamp(tax["exp"],timezone.utc))
+            if snapshot.get("economic_authority"):expires=min(expires,datetime.fromtimestamp(snapshot["economic_authority"]["expires_at"],timezone.utc))
             c.execute("""INSERT INTO bnb_price_quote
                 (id,guest_subject,property_id,unit_id,property_version,rate_version,
                 period,checkin,checkout,currency,quantity,calculation,policy_snapshot,
@@ -340,8 +391,9 @@ def get_quote(quote_id:UUID,authorization:str|None=Header(None)):
         fence_session(c,_session_proof)
         row=c.execute("""SELECT guest_subject,status,expires_at,calculation,currency,
             snapshot_sha256,policy_snapshot,lower(period),upper(period) FROM bnb_price_quote WHERE id=%s""",(quote_id,)).fetchone()
+        valid=bool(row and row[0]==subject and economic_quote.current(c,quote_id,required=_release_contract is not None))
     if not row or row[0]!=subject:raise HTTPException(404,"NOT_FOUND")
-    state="expired" if row[2]<=datetime.now(timezone.utc) else row[1]
+    state="expired" if row[2]<=datetime.now(timezone.utc) else row[1] if valid or row[1]=="revoked" else "superseded"
     return {"id":quote_id,"status":state,"expires_at":row[2].isoformat(),
             "calculation":row[3],"currency":row[4].strip(),
             "snapshot_sha256":row[5],"policy_snapshot":row[6],
@@ -381,13 +433,13 @@ def ready():
             if current is None:
                 raise HTTPException(503,"SCHEMA_NOT_MIGRATED")
             records=c.execute("SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()
-            if [row[0] for row in records]!=list(range(1,32)):
+            if [row[0] for row in records]!=list(range(1,33)):
                 raise HTTPException(503,"SCHEMA_VERSION_MISMATCH")
     except psycopg.Error:
         # A database outage or connection exhaustion is not a ready API.
         # Never leak DSNs, SQL statements, hostnames or credentials to probes.
         raise HTTPException(503,"DATABASE_UNAVAILABLE") from None
-    return {"status":"ready","transactions_enabled":False,"schema_version":31}
+    return {"status":"ready","transactions_enabled":False,"schema_version":32}
 
 
 class GuestMessageInput(BaseModel):
@@ -2342,6 +2394,7 @@ def submit_booking_request(payload:BookingRequestInput,
                     WHERE id=%s""",(hold[2],)).fetchone()
                 if not quote or quote[0]!="issued" or quote[1]<=datetime.now(timezone.utc):
                     raise HTTPException(409,"PRICE_QUOTE_INVALID")
+                economic_quote.require_current(c,hold[2],required=_release_contract is not None)
             policy=c.execute("SELECT instant_enabled FROM bnb_booking_policy WHERE property_id=%s",
                              (ref[0],)).fetchone()
             if payload.request_type=="instant" and (not policy or not policy[0]):
@@ -2413,7 +2466,7 @@ def decide_booking_request(request_id:UUID,decision:str,
             if record[6] is not None:
                 q=c.execute("SELECT status,expires_at FROM bnb_price_quote WHERE id=%s",
                             (record[6],)).fetchone()
-                q_invalid=not q or q[0]!="issued" or q[1]<=now
+                q_invalid=not q or q[0]!="issued" or q[1]<=now or not economic_quote.current(c,record[6],required=_release_contract is not None)
             if now>=record[4] or h[0]!="held" or h[1]<=now or q_invalid:
                 c.execute("""UPDATE bnb_booking_request SET state='expired',
                     decided_at=now(),version=version+1 WHERE id=%s""",(request_id,))
@@ -2600,6 +2653,9 @@ def ingest_pay_intent(payload:PayIntentInput,x_pay_authority_proof:str|None=Head
             if not row or row[1]!="payment_pending" or row[4]!="held" or row[3]<=now:
                 raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
             if row[2]!=payload.quote_id:raise HTTPException(409,"QUOTE_MISMATCH")
+            economic_quote.require_current(c,payload.quote_id,required=_release_contract is not None)
+            terms,sha=economic_quote.terms_for(c,payload.quote_id)
+            if terms or _release_contract is not None:economic_quote.validate_invoice(terms,sha,payload,proof)
             if _release_contract is not None and payload.pay_invoice_expires>row[3]:
                 raise HTTPException(409,"INVOICE_EXCEEDS_HOLD_EXPIRY")
             if row[5]["total_minor"]<0 or payload.merchant_id!=proof.get("merchant_id") or (
@@ -2771,6 +2827,11 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))
+            if viable:
+                quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
+                terms,sha=economic_quote.terms_for(c,quote_id)
+                viable=economic_quote.current(c,quote_id,required=_release_contract is not None)
+                if terms or _release_contract is not None:viable=viable and economic_quote.wallet_matches(terms,sha,proof)
             if viable:
                 # Revalidate inventory at finality under the same property lock.
                 # Stale external observations must not discard genuine Pay evidence.
@@ -2945,6 +3006,15 @@ def ingest_settlement_split(payload:SettlementSplitInput,x_pay_authority_proof:s
             if (item[1]!=payload.pay_payment_id or item[2]!=payload.chain_id or
                 item[3]!=payload.asset or int(item[4])!=amount):
                 raise HTTPException(409,"CAPTURE_MISMATCH")
+            quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
+            terms,sha=economic_quote.terms_for(c,quote_id)
+            if terms:
+                a=terms["allocations"]
+                if (proof.get("economic_quote_sha256")!=sha or payload.policy_version!=terms["compensation_policy_version"] or
+                    tuple(components)!=tuple(int(a[k]["amount"]) for k in ("host","platform","developer","tax")) or
+                    (payload.host_recipient,payload.platform_recipient,payload.developer_recipient)!=tuple(a[k]["recipient"] for k in ("host","platform","developer"))):
+                    economic_quote.invalid()
+            elif _release_contract is not None:economic_quote.invalid()
             previous=c.execute("""SELECT canonical_split_id,host_amount,platform_amount,
                 developer_amount,retained_amount,host_recipient,platform_recipient,
                 developer_recipient,policy_version FROM bnb_settlement_split
@@ -2998,6 +3068,8 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                 FROM bnb_settlement_split WHERE reservation_id=%s FOR UPDATE""",
                 (payload.reservation_id,)).fetchone()
             if not split:raise HTTPException(409,"SPLIT_NOT_AUTHORIZED")
+            quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
+            terms,sha=economic_quote.terms_for(c,quote_id)
             # Pay-signed financial instructions remain authoritative, but BnB
             # must not admit fresh non-refund liability while a booking's
             # canonical Pay finality is under dispute/reorganization recovery.
@@ -3050,6 +3122,8 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                     proof.get("original_payer_recipient_verified") is not True):
                     raise HTTPException(403,"ORIGINAL_PAYER_REFUND_REQUIRED")
             else:
+                if terms and payload.recipient!=terms["allocations"]["tax"]["recipient"]:
+                    raise HTTPException(403,"TAX_BENEFICIARY_MISMATCH")
                 if proof.get("retained_distribution_approved") is not True:
                     raise HTTPException(403,"RETAINED_DISTRIBUTION_NOT_APPROVED")
             prior_event=c.execute("""SELECT event_digest FROM bnb_pay_disbursement_event
@@ -3064,6 +3138,13 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                 FROM bnb_pay_disbursement WHERE pay_operation_id=%s FOR UPDATE""",
                 (payload.pay_operation_id,)).fetchone()
             amount=int(payload.amount)
+            refund_allocation=None
+            if terms and payload.kind=="refund":
+                policy=c.execute("SELECT policy_snapshot FROM bnb_price_quote WHERE id=%s",(quote_id,)).fetchone()[0]["cancellation_policy"]
+                refund_allocation=economic_quote.refund_allocations(terms,proof,sha,amount,policy)
+                if existing:
+                    frozen=c.execute("SELECT allocations FROM bnb_refund_allocation WHERE pay_operation_id=%s",(payload.pay_operation_id,)).fetchone()
+                    if not frozen or frozen[0]!=refund_allocation:economic_quote.invalid()
             if existing:
                 if (existing[0]!=payload.kind or existing[1]!=payload.recipient or
                     existing[2]!=amount or existing[4]!=payload.chain_id or
@@ -3085,10 +3166,13 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                     (uuid4(),payload.reservation_id,payload.kind,
                      payload.pay_operation_id,payload.recipient,amount,
                      payload.chain_id,payload.asset,payload.policy_version))
+            if refund_allocation is not None and not existing:
+                c.execute("INSERT INTO bnb_refund_allocation(pay_operation_id,reservation_id,quote_sha256,allocations) VALUES (%s,%s,%s,%s::jsonb)",(payload.pay_operation_id,payload.reservation_id,sha,json.dumps(refund_allocation)))
             usage=c.execute("""SELECT kind,COALESCE(sum(amount),0) FROM bnb_pay_disbursement
                 WHERE reservation_id=%s AND state IN ('reserved','finalized')
                 GROUP BY kind""",(payload.reservation_id,)).fetchall()
             used=dict(usage)
+            if terms:economic_quote.refund_usage(c,payload.reservation_id,terms,used)
             if sum(used.values())>split[0]:
                 raise HTTPException(409,"OVERALLOCATED_CAPTURE")
             limits={"host":split[1],"platform":split[2],"developer":split[3],"retained":split[4]}
@@ -3252,6 +3336,7 @@ def replace_pending_reservation(reservation_id:UUID,payload:ReservationReplaceIn
                 raise HTTPException(404,"NEW_QUOTE_NOT_FOUND")
             if quote[6]!="issued" or quote[7]<=now:
                 raise HTTPException(409,"NEW_QUOTE_EXPIRED_OR_REVOKED")
+            economic_quote.require_current(c,payload.new_quote_id,required=_release_contract is not None)
             if c.execute("SELECT 1 FROM bnb_hold WHERE quote_id=%s LIMIT 1",
                          (payload.new_quote_id,)).fetchone():
                 raise HTTPException(409,"NEW_QUOTE_ALREADY_USED")
@@ -3390,13 +3475,14 @@ def hold(payload: HoldInput, idempotency_key: str = Header(min_length=8,max_leng
                 if not quote or quote[0]!=subject:raise HTTPException(404,"QUOTE_NOT_FOUND")
                 if quote[5]<=datetime.now(timezone.utc) or quote[6]!="issued":
                     raise HTTPException(409,"QUOTE_EXPIRED_OR_REVOKED")
+                economic_quote.require_current(c,payload.quote_id,required=_release_contract is not None)
                 if (str(quote[1]) if quote[1] else None)!=payload.unit_id or (
                     quote[2]!=payload.start.astimezone(timezone.utc) or
                     quote[3]!=payload.end.astimezone(timezone.utc) or quote[4]!=payload.units
                 ):raise HTTPException(409,"QUOTE_STAY_MISMATCH")
                 if payload.policy_snapshot!=json.dumps(quote[9],sort_keys=True,separators=(",",":")):
                     raise HTTPException(409,"QUOTE_POLICY_SNAPSHOT_MISMATCH")
-            elif payload.quote_id:
+            elif payload.quote_id or _release_contract is not None:
                 raise HTTPException(409,"QUOTE_NOT_CONFIGURED")
             unit_capacity=property_row[0]
             if payload.unit_id:
@@ -3513,10 +3599,14 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
             JOIN bnb_hold h ON h.id=r.hold_id JOIN bnb_price_quote q ON q.id=r.quote_id
             LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id WHERE r.id=%s""",
             (reservation_id,)).fetchone()
+        if row and row[0]==actor and row[1]!=actor:
+            economic_quote.require_current(c,row[3],required=_release_contract is not None)
+            terms,sha=economic_quote.terms_for(c,row[3])
+            quote_expiry=c.execute("SELECT expires_at FROM bnb_price_quote WHERE id=%s",(row[3],)).fetchone()[0]
     if not row or row[0]!=actor or row[1]==actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
-    expiry=min(row[7],now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
+    expiry=min(row[7],quote_expiry,now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
     if row[2]!="payment_pending" or row[6]!="held" or expiry<=now or row[4]["total_minor"]<=0:
         raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
     return {"schema":"420.bnb.merchant-invoice.v1","reservation_id":str(reservation_id),
@@ -3525,7 +3615,7 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
             "expires_at":expiry.isoformat(),"chain_id":grant.chain_id,
             "mode":"single_use","acceptance":"finalized","already_bound":row[8] is not None,
             "merchant_console":"https://pay.420integrated.org/#business",
-            "confirmed":False}
+            "economic_quote_sha256":sha,"economic_authority":terms,"confirmed":False}
 
 
 @app.post("/v1/bnb/payments/intents")
@@ -3550,6 +3640,10 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
             FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
             LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
             WHERE r.id=%s""",(reservation_id,)).fetchone()
+        if row and row[0]==actor:
+            quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(reservation_id,)).fetchone()[0]
+            economic_quote.require_current(c,quote_id,required=_release_contract is not None)
+            terms,sha=economic_quote.terms_for(c,quote_id)
     if not row or row[0]!=actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
@@ -3564,7 +3658,7 @@ def payment_disabled(reservation_id:UUID|None=None,authorization:str|None=Header
     # Canonical Pay hosted invoice grammar; Wallet performs review and signing.
     return {"checkout_url":"https://pay.420integrated.org/#pay?"+urlencode(
         {"v":"1","kind":"invoice","chain":grant.chain_id,"id":row[2]}),
-        "reservation_id":str(reservation_id),"confirmed":False,
+        "reservation_id":str(reservation_id),"economic_quote_sha256":sha,"economic_authority":terms,"confirmed":False,
         "expires_at":min(row[6],row[8],datetime.fromtimestamp(grant.expires_at,timezone.utc)).isoformat()}
 
 

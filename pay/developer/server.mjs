@@ -19,6 +19,23 @@ const rpc = { async request(method, params) {
     throw new Error('Invalid Pay RPC response');
   return body.result;
 } };
+// Pin genesis independently of chain ID: a fork can reuse the same chain ID.
+if (!/^0x[0-9a-f]{64}$/.test(config.genesisHash ?? '') || /^0x0{64}$/.test(config.genesisHash))
+  throw new Error('Configure an independently approved Pay genesis hash');
+const rawRequest = rpc.request.bind(rpc);
+async function verifyNetwork() {
+  const chain = await rawRequest('eth_chainId', []);
+  const genesis = await rawRequest('eth_getBlockByNumber', ['0x0', false]);
+  if (BigInt(chain) !== chainId || genesis?.hash !== config.genesisHash || genesis?.number !== '0x0')
+    throw new Error('Pay RPC network identity mismatch');
+}
+await verifyNetwork();
+rpc.request = async (method, params) => {
+  await verifyNetwork();
+  const result = await rawRequest(method, params);
+  await verifyNetwork();
+  return result;
+};
 const registry = createPayRegistry(rpc, { ...config.deployment, chainId });
 const service = createPayDeveloperService({
   file: config.database, origin: registry.origin, chainId,

@@ -3567,10 +3567,11 @@ def merchant_invoice_request(reservation_id:UUID,authorization:str|None=Header(N
         if row and row[0]==actor and row[1]!=actor:
             economic_quote.require_current(c,row[3],required=_release_contract is not None)
             terms,sha=economic_quote.terms_for(c,row[3])
+            quote_expiry=c.execute("SELECT expires_at FROM bnb_price_quote WHERE id=%s",(row[3],)).fetchone()[0]
     if not row or row[0]!=actor or row[1]==actor:
         raise HTTPException(404,"NOT_FOUND")
     now=datetime.now(timezone.utc)
-    expiry=min(row[7],now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
+    expiry=min(row[7],quote_expiry,now+timedelta(hours=1),datetime.fromtimestamp(grant.expires_at,timezone.utc))
     if row[2]!="payment_pending" or row[6]!="held" or expiry<=now or row[4]["total_minor"]<=0:
         raise HTTPException(409,"RESERVATION_NOT_PAYMENT_ELIGIBLE")
     return {"schema":"420.bnb.merchant-invoice.v1","reservation_id":str(reservation_id),

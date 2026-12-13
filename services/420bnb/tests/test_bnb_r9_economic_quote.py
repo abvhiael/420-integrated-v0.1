@@ -64,7 +64,10 @@ def test_changed_terms_reject_booking(fixture_property,change):
     assert h.status_code==201,h.text
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
         if change=="price":c.execute("UPDATE bnb_rate_plan SET version=version+1 WHERE property_id=%s",(pid,))
-        else:c.execute("UPDATE bnb_property SET version=version+1 WHERE id=%s",(pid,))
+        else:
+            c.execute("UPDATE bnb_property SET version=version+1 WHERE id=%s",(pid,))
+            c.execute("UPDATE bnb_travel_place_binding SET property_version=2 WHERE property_id=%s",(pid,))
+            c.execute("UPDATE bnb_compliance_eligibility SET property_version=2 WHERE property_id=%s",(pid,))
     r=client.post("/v1/bnb/booking-requests",json={"hold_id":h.json()["id"],"request_type":"request"},headers={**headers,"idempotency-key":"r9-book-"+str(uuid4())})
     assert r.status_code==409 and r.json()["detail"]=="ECONOMIC_QUOTE_REAUTHORIZATION_REQUIRED",r.text
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:

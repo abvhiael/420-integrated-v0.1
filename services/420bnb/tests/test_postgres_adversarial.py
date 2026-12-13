@@ -1250,6 +1250,25 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
                 (rid,)).fetchone()
             assert record==("recovery_required","confirmed","recovery_required")
         assert event("platform",1,"platform-wallet","payout-during-reorg").status_code==409
+        recovery_view=client.get(f"/v1/bnb/reservations/{rid}/settlement",headers=guest_headers)
+        assert recovery_view.status_code==200
+        assert recovery_view.json()["recovery_required"] is True
+        assert recovery_view.json()["capture_requires_reconciliation"] is True
+        terminal_case={**opened,"case_id":"case-bnb27-terminal","event_id":"case-bnb27-terminal-open"}
+        assert client.post(case_route,json=terminal_case,headers=case_proof(terminal_case,{})).status_code==202
+        terminal_request={**terminal_case,"event_id":"case-bnb27-terminal-request","revision":2,"state":"refund_requested"}
+        assert client.post(case_route,json=terminal_request,headers=case_proof(terminal_request,{**refund_proof,"refund_request_verified":True})).status_code==202
+        terminal={**terminal_request,"event_id":"case-bnb27-terminal-resolve","revision":3,"state":"resolved","resolution":"refund_completed"}
+        terminal_claim={**refund_proof,"independent_dispute_resolution_verified":True,
+            "case_resolution":"refund_completed","refund_receipt_verified":True}
+        assert client.post(case_route,json=terminal,headers=case_proof(terminal,terminal_claim)).status_code==403
+        blocked=client.post(case_route,json=terminal,headers=case_proof(terminal,{**terminal_claim,
+            "recovery_inventory_release_verified":True,"recovery_liabilities_reconciled":True,
+            "original_receipt_hash":"0x"+"f"*64,"chain_id":420,"asset":"native:$420"}))
+        assert blocked.status_code==409 and blocked.json()["detail"]=="PAY_RECOVERY_LIABILITIES_UNRESOLVED"
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            assert c.execute("SELECT status FROM bnb_hold WHERE id=%s",(hold.json()["id"],)).fetchone()[0]=="confirmed"
+
     finally:
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             c.execute("DELETE FROM bnb_pay_failure_event WHERE reservation_id=%s",(rid,))

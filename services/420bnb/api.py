@@ -3238,7 +3238,7 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
     with db() as c:
         fence_session(c,_session_proof)
         row=c.execute("""SELECT r.guest_subject,p.host_subject,s.captured_amount,
-            s.asset,s.chain_id,s.host_amount,s.platform_amount,s.developer_amount
+            s.asset,s.chain_id,s.host_amount,s.platform_amount,s.developer_amount,r.status
             FROM bnb_reservation r JOIN bnb_property p ON p.id=r.property_id
             LEFT JOIN bnb_settlement_split s ON s.reservation_id=r.id
             WHERE r.id=%s""",(reservation_id,)).fetchone()
@@ -3252,6 +3252,9 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
             "captured_amount":str(captured),"reserved_amount":str(pending),
             "finalized_amount":str(paid),
             "remaining_liability":str(captured-pending-paid),
+            "reservation_status":row[8],
+            "recovery_required":row[8]=="recovery_required",
+            "capture_requires_reconciliation":row[8]=="recovery_required",
             "refunded_amount":str(sum(int(x[1]) for x in ops if x[0]=="refund" and x[2]=="finalized")),
             "disbursements":[{"kind":k,"amount":str(a),"state":state} for k,a,state in ops],
             "canonical_pay_source":True,"bnb_custody":False}
@@ -3989,6 +3992,37 @@ def ingest_pay_case_event(payload:PayCaseEventInput,
                         (payload.reservation_id,)).fetchone()[0]
                     if not refunded or proof.get("refund_receipt_verified") is not True:
                         raise HTTPException(409,"PAY_REFUND_NOT_FINALIZED")
+            terminal_recovery=(record[0]=="recovery_required" and record[1]=="recovery_required"
+                and payload.state=="resolved" and payload.resolution=="refund_completed")
+            if terminal_recovery:
+                if proof.get("recovery_inventory_release_verified") is not True:
+                    raise HTTPException(403,"PAY_RECOVERY_INVENTORY_RELEASE_REQUIRED")
+                binding=c.execute("""SELECT i.receipt_hash,i.chain_id,i.asset,r.hold_id,h.status
+                    FROM bnb_pay_intent i JOIN bnb_reservation r ON r.id=i.reservation_id
+                    JOIN bnb_hold h ON h.id=r.hold_id
+                    WHERE r.id=%s FOR UPDATE OF h""",(payload.reservation_id,)).fetchone()
+                if (not binding or proof.get("original_receipt_hash")!=binding[0]
+                    or proof.get("chain_id")!=binding[1] or proof.get("asset")!=binding[2]
+                    or proof.get("recovery_liabilities_reconciled") is not True):
+                    raise HTTPException(403,"PAY_RECOVERY_RESOLUTION_BINDING_REQUIRED")
+                if _release_contract is not None:
+                    from production import load_activation_network
+                    network=load_activation_network()
+                    if not network or proof.get("genesis_hash")!=network.get("genesis_hash") or binding[1]!=network.get("chain_id"):
+                        raise HTTPException(403,"PAY_RECOVERY_NETWORK_MISMATCH")
+                balances=c.execute("""SELECT s.captured_amount,
+                    COALESCE(sum(d.amount) FILTER (WHERE d.state='reserved'),0),
+                    COALESCE(sum(d.amount) FILTER (WHERE d.state='finalized' AND d.kind='refund'),0),
+                    COALESCE(sum(d.amount) FILTER (WHERE d.state='finalized' AND d.kind!='refund'),0)
+                    FROM bnb_settlement_split s LEFT JOIN bnb_pay_disbursement d ON d.reservation_id=s.reservation_id
+                    WHERE s.reservation_id=%s GROUP BY s.captured_amount""",(payload.reservation_id,)).fetchone()
+                if (not balances or balances[1]!=0 or balances[2]!=balances[0] or balances[3]!=0):
+                    raise HTTPException(409,"PAY_RECOVERY_LIABILITIES_UNRESOLVED")
+                if binding[4]!="confirmed":
+                    raise HTTPException(409,"PAY_RECOVERY_INVENTORY_NOT_FENCED")
+                c.execute("UPDATE bnb_hold SET status='cancelled' WHERE id=%s",(binding[3],))
+                c.execute("UPDATE bnb_reservation SET status='cancelled' WHERE id=%s",(payload.reservation_id,))
+                c.execute("UPDATE bnb_pay_intent SET state='expired' WHERE reservation_id=%s",(payload.reservation_id,))
             release=(payload.state=="resolved" and payload.resolution=="upheld" and
                      proof.get("payout_release_verified") is True)
             if payload.state=="resolved" and payload.resolution=="upheld" and not release:

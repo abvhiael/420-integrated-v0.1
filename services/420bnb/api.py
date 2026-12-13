@@ -1387,7 +1387,7 @@ def occupancy_in_window(c,property_id,unit_id,start,end):
     holds=c.execute("""SELECT lower(period),upper(period),units FROM bnb_hold
         WHERE property_id=%s AND unit_id IS NOT DISTINCT FROM %s
         AND period && tstzrange(%s,%s,'[)')
-        AND (status='confirmed' OR (status='held' AND expires_at>now()))""",
+        AND (status='confirmed' OR (status='held' AND expires_at>clock_timestamp()))""",
         (property_id,unit_id,start,end)).fetchall()
     blocks=c.execute("""SELECT lower(period),upper(period),quantity FROM bnb_block
         WHERE property_id=%s AND (unit_id IS NULL OR unit_id=%s)
@@ -1395,7 +1395,7 @@ def occupancy_in_window(c,property_id,unit_id,start,end):
         (property_id,unit_id,start,end)).fetchall()
     if any(x[2] is None for x in blocks):
         return None
-    synced=c.execute("""SELECT lower(period),upper(period),quantity,received_at FROM bnb_calendar_sync_event
+    synced=c.execute("""SELECT lower(period),upper(period),quantity,LEAST(received_at,source_updated_at) FROM bnb_calendar_sync_event
         WHERE property_id=%s AND (unit_id IS NULL OR unit_id=%s)
         AND period && tstzrange(%s,%s,'[)')""",
         (property_id,unit_id,start,end)).fetchall()
@@ -1438,6 +1438,8 @@ def ingest_calendar(payload:CalendarSyncInput,x_calendar_sync_proof:str|None=Hea
             prop=c.execute("SELECT status FROM bnb_property WHERE id=%s FOR UPDATE",
                            (payload.property_id,)).fetchone()
             if not prop:raise HTTPException(404,"NOT_FOUND")
+            if payload.source_updated_at<datetime.now(timezone.utc)-timedelta(hours=24):
+                raise HTTPException(422,"STALE_CALENDAR_SOURCE")
             unit=c.execute("SELECT quantity FROM bnb_unit WHERE id=%s AND property_id=%s",
                            (payload.unit_id,payload.property_id)).fetchone()
             if not unit:raise HTTPException(404,"UNIT_NOT_FOUND")
@@ -2064,7 +2066,7 @@ def block_unit_dates(property_id:str,payload:CalendarBlockInput,unit_id:str|None
             else:
                 other=c.execute("""SELECT 1 FROM bnb_hold WHERE property_id=%s
                     AND period && tstzrange(%s,%s,'[)')
-                    AND (status='confirmed' OR (status='held' AND expires_at>now())) LIMIT 1""",
+                    AND (status='confirmed' OR (status='held' AND expires_at>clock_timestamp())) LIMIT 1""",
                     (property_id,payload.start,payload.end)).fetchone()
                 if other:raise HTTPException(409,"EXISTING_BOOKING_CONFLICT")
             bid=uuid4()
@@ -2769,6 +2771,26 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))
+            if viable:
+                # Revalidate inventory at finality under the same property lock.
+                # Stale external observations must not discard genuine Pay evidence.
+                inventory=c.execute("""SELECT h.unit_id,lower(h.period),upper(h.period),
+                    h.units,p.capacity,p.status,u.quantity FROM bnb_hold h
+                    JOIN bnb_property p ON p.id=h.property_id
+                    LEFT JOIN bnb_unit u ON u.id=h.unit_id AND u.property_id=p.id
+                    WHERE h.id=%s""",(record[12],)).fetchone()
+                if not inventory or inventory[5]!="published":
+                    viable=False
+                else:
+                    unit,left,right,quantity,property_capacity,_,unit_capacity=inventory
+                    capacity=property_capacity if unit is None else unit_capacity
+                    try:
+                        used=occupancy_in_window(c,ref[0],unit,left,right)
+                    except HTTPException as error:
+                        if error.detail!="CALENDAR_SYNC_STALE":raise
+                        used=None
+                    viable=(capacity is not None and used is not None and
+                            quantity<=used<=capacity and record[14]>datetime.now(timezone.utc))
             next_state="finalized" if viable else "recovery_required"
             c.execute("""INSERT INTO bnb_pay_finality_event
                 (issuer,jti,pay_payment_id,pay_invoice_id,reservation_id,

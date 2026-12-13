@@ -8,7 +8,7 @@ from migrate import MIGRATIONS, LOCK_KEY
 class LifecycleBlocked(RuntimeError):
     pass
 
-SCHEMA_VERSION=31
+SCHEMA_VERSION=32
 
 def inventory(directory=MIGRATIONS):
     files=sorted(Path(directory).glob("[0-9][0-9][0-9]_*.sql"))

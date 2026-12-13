@@ -978,7 +978,7 @@ def test_bnb26_fail_closed_unprovisioned_pay_and_signed_finality(fixture_propert
             with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
                 original=c.execute("SELECT hold_id FROM bnb_reservation WHERE id=%s",(reservation_id,)).fetchone()[0]
                 c.execute("UPDATE bnb_hold SET expires_at=clock_timestamp()-interval '1 second' WHERE id=%s",(original,))
-            replacement=client.post("/v1/bnb/holds",json=payload(pid),headers={**headers,"idempotency-key":"r8-reallocated-"+str(uuid4())})
+            replacement=make_bnb25_hold(pid,headers,"r8-requote-"+str(uuid4()),"r8-reallocated-"+str(uuid4()))
             assert replacement.status_code==201,replacement.text
             result=client.post("/v1/bnb/internal/pay/finality",json=claims,
                 headers={"x-pay-authority-proof":sign(proof,"finality",authorized)})

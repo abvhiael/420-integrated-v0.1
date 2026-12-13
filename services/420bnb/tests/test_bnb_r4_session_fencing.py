@@ -83,3 +83,46 @@ def test_mutation_first_serializes_revocation_and_rollback(fixture_property):
             api.fence_session(c,proof)
         c.rollback()
         assert c.execute("SELECT count(*) FROM bnb_audit WHERE id=%s",(event,)).fetchone()[0]==0
+
+
+@pytest.mark.parametrize("capability",["edit_listing","edit_calendar","handle_requests"])
+def test_manager_removal_serializes_with_actual_scope(fixture_property,capability):
+    pid,headers=fixture_property
+    dsn=os.environ["BNB_DATABASE_URL"]
+    proof=api.session_proof(headers["authorization"])
+    with psycopg.connect(dsn) as c:
+        c.execute("""INSERT INTO bnb_property_grant(property_id,grantee_subject,capability,expires_at,granted_by)
+            VALUES (%s,%s,%s,now()+interval '1 hour','verified-host')""",(pid,proof["subject"],capability))
+    try:
+        with psycopg.connect(dsn) as c, psycopg.connect(dsn) as revoke:
+            api.fence_session(c,proof)
+            api.host_scope(c,pid,proof["subject"],capability)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                def remove():
+                    revoke.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(pid,))
+                    revoke.execute("UPDATE bnb_property_grant SET revoked_at=now() WHERE property_id=%s AND capability=%s",(pid,capability))
+                    revoke.commit()
+                future=pool.submit(remove)
+                try:wait_for_lock(dsn,revoke.info.backend_pid)
+                finally:c.commit()
+                future.result(timeout=10)
+            api.fence_session(c,proof)
+            with pytest.raises(HTTPException,match="NOT_FOUND"):
+                api.host_scope(c,pid,proof["subject"],capability)
+            c.rollback()
+    finally:
+        with psycopg.connect(dsn) as c:
+            c.execute("DELETE FROM bnb_property_grant WHERE property_id=%s",(pid,))
+
+def test_recovery_epoch_and_revoked_session_cannot_reestablish(fixture_property):
+    _,headers=fixture_property
+    dsn=os.environ["BNB_DATABASE_URL"]
+    proof=api.session_proof(headers["authorization"])
+    with psycopg.connect(dsn) as c:
+        c.execute("UPDATE bnb_account SET recovery_epoch=recovery_epoch+1 WHERE subject=%s",(proof["subject"],))
+    response=client.post("/v1/bnb/account/session",headers=headers)
+    assert response.status_code==401
+    assert response.json()["detail"]=="SESSION_EPOCH_REVOKED"
+    with psycopg.connect(dsn) as c:
+        c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(proof["subject"],))
+    assert client.post("/v1/bnb/account/session",headers=headers).status_code==401

@@ -1837,7 +1837,7 @@ def test_bnb_r1_activated_merchant_to_guest_checkout_and_signed_settlement(fixtu
         assert client.get(f"/v1/bnb/reservations/{reservation_id}/receipt",headers=headers).status_code==404
         authorized={"finality_verified":True,"canonical_receipt":"fixture-block-log-proof",
                     "chain_id":420,"asset":body["asset"],
-                    "payment_id":claims["pay_payment_id"],"genesis_hash":"a"*64",
+                    "payment_id":claims["pay_payment_id"],"genesis_hash":"a"*64,
                     "guest_wallet_payment_verified":True,"guest_subject":guest,
                     "guest_wallet_invoice_id":draft["invoice_id"],
                     "guest_wallet_payment_id":claims["pay_payment_id"],

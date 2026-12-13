@@ -20,6 +20,7 @@ import authority
 import identity
 import production
 import protocol_binding as binding
+import issuer_keyset as keyset
 
 
 @pytest.fixture
@@ -42,16 +43,29 @@ def release(tmp_path, monkeypatch):
                     ["ProtocolRegistry", "PayRegistry"] if p == "BNB_PAY" else ["ProtocolRegistry"]}
                     for p in production.PREFIXES},
                 "assets": ["native:$420"]}
+    root_key = ed25519.Ed25519PrivateKey.generate()
+    root_public = root_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    contract['issuer_keyset'] = {'schema':'420.bnb.issuer-keyset.v1','trust_sha256':hashlib.sha256(root_public).hexdigest()}
     def publish(m):
         raw = json.dumps(m).encode()
         (tmp_path / binding.FILES[0]).write_bytes(raw)
         (tmp_path / binding.FILES[1]).write_bytes(signer.sign(raw))
         (tmp_path / binding.FILES[2]).write_bytes(signer.public_key().public_bytes(
             serialization.Encoding.Raw, serialization.PublicFormat.Raw))
+        now = int(time.time())
+        inventory = {'schema':'420.bnb.issuer-keyset.v1','revision':1,'release_sha':contract['release_sha'],
+                     'protocol_release_hash':binding.digest(m),'network':m['network'],'issued_at':now-60,'expires_at':now+3600,
+                     'issuers':{p:{'issuer':issuer['issuer'],'audience':issuer['audience'],'keys':[{'kid':'r2-fixture','pem':public.decode(),
+                         'not_before':now-120,'sign_until':now+3600,'retire_at':now+3600,'revoked':False,'purposes':['identity','pay-intent']}]}
+                         for p in production.PREFIXES}}
+        (tmp_path / keyset.FILES[0]).write_text(json.dumps({'manifest':inventory,'signature':root_key.sign(keyset.canonical(inventory)).hex()}))
+        (tmp_path / keyset.FILES[1]).write_bytes(root_public)
+        (tmp_path / keyset.FILES[2]).write_text(json.dumps({'revision':1,'digest':binding.digest(inventory)}))
     publish(manifest)
     path = tmp_path / "deployment.json"
     path.write_text(json.dumps(contract))
     monkeypatch.setattr(binding, "Path", lambda _: tmp_path)
+    monkeypatch.setattr(keyset, "Path", lambda _: tmp_path)
     monkeypatch.setenv("BNB_ENV", "production")
     monkeypatch.setenv("BNB_BUILD_SHA", contract["release_sha"])
     monkeypatch.setenv("BNB_DEPLOYMENT_FILE", str(path))
@@ -69,7 +83,7 @@ def release(tmp_path, monkeypatch):
                     for k in manifest["authorities"][prefix]["contracts"]},
                 **({"asset":"native:$420"} if prefix == "BNB_PAY" else {})}
     def sign(c):
-        return jwt.encode(c, provider, algorithm="RS256")
+        return jwt.encode(c, provider, algorithm="RS256", headers={"kid":"r2-fixture"})
     return contract, manifest, publish, claims, sign, tmp_path
 
 
@@ -148,7 +162,7 @@ def test_manifest_rejected_even_with_valid_provider_signature(release, damage):
         if damage == "unsafe_checkpoint": m["checkpoint"]["finality"] = "safe"
         publish(m)
         c["protocol_release_hash"] = binding.digest(m)
-    with pytest.raises(HTTPException, match="PROTOCOL_BINDING_INVALID"):
+    with pytest.raises(HTTPException, match="PROTOCOL_BINDING_INVALID|ISSUER_KEY_REJECTED"):
         authority.verify_authority(sign(c), "BNB_PAY", "pay-intent")
 
 

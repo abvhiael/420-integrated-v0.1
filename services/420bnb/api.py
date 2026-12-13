@@ -2739,8 +2739,8 @@ def guest_canonical_receipt(reservation_id:UUID,authorization:str|None=Header(No
             e.pay_invoice_id,e.receipt_hash,e.chain_id,e.finality,e.received_at,i.asset,
             i.asset_amount,i.merchant_id
             FROM bnb_reservation r
-            LEFT JOIN bnb_pay_finality_event e ON e.reservation_id=r.id
             LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
+            LEFT JOIN bnb_pay_finality_event e ON e.reservation_id=r.id AND e.pay_payment_id=i.pay_payment_id
             WHERE r.id=%s""",(reservation_id,)).fetchone()
     if not record or record[0]!=actor:raise HTTPException(404,"NOT_FOUND")
     if record[2] is None:raise HTTPException(404,"FINALIZED_PAY_RECEIPT_NOT_AVAILABLE")
@@ -2750,6 +2750,7 @@ def guest_canonical_receipt(reservation_id:UUID,authorization:str|None=Header(No
             "recorded_at":record[8].isoformat(),"asset":record[9],
             "asset_amount":record[10],"merchant_id":record[11],
             "source":"420Pay_authorized_assertion",
+            "confirmation_current":record[1]=="confirmed",
             "onchain_receipt_verified_by_bnb":False}
 
 
@@ -2895,17 +2896,12 @@ def ingest_pay_failure(payload:PayFailureInput,x_pay_authority_proof:str|None=He
                           (payload.reservation_id,)).fetchone()
             if not ref:raise HTTPException(404,"RESERVATION_NOT_FOUND")
             c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(ref[0],))
-            row=c.execute("""SELECT i.pay_invoice_id,i.state,r.status
+            row=c.execute("""SELECT i.pay_invoice_id,i.state,r.status,i.pay_payment_id,i.receipt_hash,i.chain_id,i.asset
                 FROM bnb_pay_intent i JOIN bnb_reservation r ON r.id=i.reservation_id
                 WHERE i.reservation_id=%s FOR UPDATE OF i,r""",
                 (payload.reservation_id,)).fetchone()
             if not row or row[0]!=payload.pay_invoice_id:
                 raise HTTPException(404,"PAY_INVOICE_NOT_FOUND")
-            reversal=payload.failure_code in ("reorg","finality_revoked")
-            if row[1]=="finalized" or row[2]=="confirmed":
-                if (not reversal or proof.get("canonical_finality_revocation_verified") is not True or
-                    proof.get("original_pay_invoice_id")!=payload.pay_invoice_id):
-                    raise HTTPException(409,"FINALIZED_PAYMENT_REQUIRES_PAY_RECOVERY")
             digest=hashlib.sha256(payload.model_dump_json().encode()).hexdigest()
             prior=c.execute("""SELECT reservation_id,pay_invoice_id,failure_code,digest
                 FROM bnb_pay_failure_event WHERE pay_attempt_id=%s""",
@@ -2914,7 +2910,23 @@ def ingest_pay_failure(payload:PayFailureInput,x_pay_authority_proof:str|None=He
                 if prior!=(payload.reservation_id,payload.pay_invoice_id,
                           payload.failure_code,digest):
                     raise HTTPException(409,"PAY_FAILURE_REPLAY_CONFLICT")
-                return {"state":"recovery_required","replayed":True,"confirmed":False}
+                return {"state":row[1],"replayed":True,"confirmed":row[2]=="confirmed"}
+            reversal=payload.failure_code in ("reorg","finality_revoked")
+            if row[3] or row[1]=="finalized" or row[2]=="confirmed":
+                if (not reversal or proof.get("canonical_finality_revocation_verified") is not True or
+                    proof.get("original_pay_invoice_id")!=payload.pay_invoice_id or
+                    not row[3] or not row[4] or
+                    proof.get("original_pay_payment_id")!=row[3] or
+                    proof.get("original_receipt_hash")!=row[4] or
+                    proof.get("chain_id")!=row[5] or proof.get("asset")!=row[6]):
+                    raise HTTPException(409,"FINALIZED_PAYMENT_REQUIRES_PAY_RECOVERY")
+                if _release_contract is not None:
+                    from production import load_activation_network
+                    network=load_activation_network()
+                    if not network or proof.get("genesis_hash")!=network.get("genesis_hash") or row[5]!=network.get("chain_id"):
+                        raise HTTPException(403,"PAY_RECOVERY_NETWORK_MISMATCH")
+            if row[2] not in ("payment_pending","confirmed","recovery_required"):
+                raise HTTPException(409,"PAY_RECOVERY_RESERVATION_TERMINAL")
             if c.execute("""SELECT 1 FROM bnb_pay_failure_event WHERE issuer=%s AND jti=%s""",
                          (proof["iss"],proof["jti"])).fetchone():
                 raise HTTPException(409,"PAY_FAILURE_JTI_REUSED")

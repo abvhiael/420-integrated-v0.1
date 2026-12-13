@@ -1220,7 +1220,19 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
         signed_reorg=signed(api.PayFailureInput(**reversal),"failure",{
             "pay_attempt_id":"attempt-bnb27-reorg","failure_code":"reorg",
             "original_pay_invoice_id":"invoice-bnb27",
+            "original_pay_payment_id":"payment-bnb27",
+            "original_receipt_hash":"0x"+"f"*64,"chain_id":420,"asset":"native:$420",
             "canonical_finality_revocation_verified":True})
+        for wrong in ({"original_pay_payment_id":"unrelated-payment"},
+                      {"original_receipt_hash":"0x"+"0"*64},{"chain_id":421},
+                      {"asset":"unrelated-asset"}):
+            invalid_claim={"pay_attempt_id":reversal["pay_attempt_id"],
+                "failure_code":"reorg","original_pay_invoice_id":"invoice-bnb27",
+                "original_pay_payment_id":"payment-bnb27","original_receipt_hash":"0x"+"f"*64,
+                "chain_id":420,"asset":"native:$420",
+                "canonical_finality_revocation_verified":True,**wrong}
+            assert client.post("/v1/bnb/internal/pay/failures",json=reversal,
+                headers=signed(api.PayFailureInput(**reversal),"failure",invalid_claim)).status_code==409
         accepted=client.post("/v1/bnb/internal/pay/failures",json=reversal,
                              headers=signed_reorg)
         assert accepted.status_code==202,accepted.text
@@ -1228,7 +1240,9 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
                            json=reversal,headers=signed(api.PayFailureInput(**reversal),
                            "failure",{"pay_attempt_id":"attempt-bnb27-reorg",
                            "failure_code":"reorg","original_pay_invoice_id":"invoice-bnb27",
-                           "canonical_finality_revocation_verified":True})).json()["replayed"]
+                           "original_pay_payment_id":"payment-bnb27",
+            "original_receipt_hash":"0x"+"f"*64,"chain_id":420,"asset":"native:$420",
+            "canonical_finality_revocation_verified":True})).json()["replayed"]
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             record=c.execute("""SELECT r.status,h.status,i.state
                 FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id

@@ -2822,12 +2822,34 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             if receipt_owner and (receipt_owner[0]!=payload.pay_payment_id or
                                   receipt_owner[1]!=payload.reservation_id):
                 raise HTTPException(409,"CANONICAL_RECEIPT_ALREADY_CLAIMED")
-            if record[10] and record[10]!=payload.pay_payment_id:
-                raise HTTPException(409,"PAY_ALREADY_RECONCILED")
+            replacement=bool(record[10] and record[10]!=payload.pay_payment_id)
+            if replacement:
+                prior=c.execute("""SELECT receipt_hash FROM bnb_pay_finality_event
+                    WHERE reservation_id=%s AND pay_payment_id=%s""",
+                    (payload.reservation_id,record[10])).fetchone()
+                revoked=c.execute("""SELECT 1 FROM bnb_pay_failure_event
+                    WHERE reservation_id=%s AND pay_attempt_id=%s
+                    AND failure_code IN ('reorg','finality_revoked')""",
+                    (payload.reservation_id,proof.get("revocation_attempt_id"))).fetchone()
+                current_receipt=c.execute("SELECT receipt_hash FROM bnb_pay_intent WHERE id=%s",(payload.intent_id,)).fetchone()[0]
+                if (record[7]!="recovery_required" or record[11]!="recovery_required"
+                    or record[13]!="confirmed" or not prior or not revoked
+                    or prior[0]!=current_receipt
+                    or proof.get("original_pay_payment_id")!=record[10]
+                    or proof.get("original_receipt_hash")!=current_receipt
+                    or proof.get("replacement_finality_verified") is not True
+                    or proof.get("independent_dispute_resolution_verified") is not True
+                    or proof.get("payout_release_verified") is not True):
+                    raise HTTPException(409,"PAY_REPLACEMENT_AUTHORITY_REQUIRED")
+                # Existing financial obligations cannot silently migrate to a new capture.
+                if c.execute("SELECT 1 FROM bnb_settlement_split WHERE reservation_id=%s",(payload.reservation_id,)).fetchone():
+                    raise HTTPException(409,"PAY_REPLACEMENT_LIABILITY_RECONCILIATION_REQUIRED")
+                if c.execute("SELECT 1 FROM bnb_pay_case_event WHERE reservation_id=%s",(payload.reservation_id,)).fetchone():
+                    raise HTTPException(409,"PAY_REPLACEMENT_CASE_RECONCILIATION_REQUIRED")
             now=datetime.now(timezone.utc)
-            viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and record[11]=="payment_pending" and record[13]=="held" and
+            viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and ((replacement and record[13]=="confirmed") or (record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
-                    (record[9] is None or record[9]>now))
+                    (record[9] is None or record[9]>now))))
             if viable:
                 quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
                 terms,sha=economic_quote.terms_for(c,quote_id)
@@ -2852,7 +2874,9 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
                         if error.detail!="CALENDAR_SYNC_STALE":raise
                         used=None
                     viable=(capacity is not None and used is not None and
-                            quantity<=used<=capacity and record[14]>datetime.now(timezone.utc))
+                            quantity<=used<=capacity and right>datetime.now(timezone.utc) and (replacement or record[14]>datetime.now(timezone.utc)))
+            if replacement and not viable:
+                raise HTTPException(409,"PAY_REPLACEMENT_INVENTORY_OR_AUTHORITY_INVALID")
             next_state="finalized" if viable else "recovery_required"
             c.execute("""INSERT INTO bnb_pay_finality_event
                 (issuer,jti,pay_payment_id,pay_invoice_id,reservation_id,

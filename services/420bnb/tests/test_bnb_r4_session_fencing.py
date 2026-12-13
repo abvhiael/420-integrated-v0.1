@@ -126,3 +126,50 @@ def test_recovery_epoch_and_revoked_session_cannot_reestablish(fixture_property)
     with psycopg.connect(dsn) as c:
         c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(proof["subject"],))
     assert client.post("/v1/bnb/account/session",headers=headers).status_code==401
+
+
+def test_two_api_processes_observe_committed_revocation(fixture_property):
+    import json,socket,subprocess,sys,urllib.request,urllib.error
+    pid,headers=fixture_property
+    dsn=os.environ["BNB_DATABASE_URL"]
+    proof=api.session_proof(headers["authorization"])
+    def port():
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1",0))
+            return sock.getsockname()[1]
+    ports=[port(),port()]
+    processes=[]
+    def request(p):
+        req=urllib.request.Request(f"http://127.0.0.1:{p}/v1/bnb/account/saved-stays/{pid}",
+            data=b"",headers=headers,method="PUT")
+        try:
+            with urllib.request.urlopen(req,timeout=15) as result:return result.status
+        except urllib.error.HTTPError as error:return error.code
+    try:
+        for p in ports:
+            processes.append(subprocess.Popen([sys.executable,"-m","uvicorn","api:app","--host","127.0.0.1","--port",str(p)],
+                cwd=str(Path(api.__file__).parent),env=os.environ.copy(),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+        for p in ports:
+            for attempt in range(80):
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{p}/health/ready",timeout=1) as result:
+                        if result.status==200:break
+                except OSError:time.sleep(.15)
+            else:pytest.fail("independent API did not start")
+        with psycopg.connect(dsn) as c:
+            c.execute("SELECT subject FROM bnb_account WHERE subject=%s FOR UPDATE",(proof["subject"],))
+            c.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(proof["subject"],))
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                jobs=[pool.submit(request,p) for p in ports]
+                time.sleep(.2)
+                c.commit()
+                assert [job.result(timeout=20) for job in jobs]==[401,401]
+        with psycopg.connect(dsn) as c:
+            assert c.execute("SELECT count(*) FROM bnb_guest_saved_stay WHERE property_id=%s",(pid,)).fetchone()[0]==0
+    finally:
+        for proc in processes:
+            proc.terminate()
+        for proc in processes:
+            try:proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill();proc.wait()

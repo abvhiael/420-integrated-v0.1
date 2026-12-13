@@ -14,6 +14,8 @@ def verify_authority(token, prefix, purpose, subject=None):
     key=os.getenv(prefix+"_PUBLIC_KEY_PEM")
     if not issuer or not audience or not key:
         raise HTTPException(503,"AUTHORITY_UNAVAILABLE")
+    from issuer_keyset import resolve, verify_window
+    key, selection = resolve(token, prefix, purpose, key)
     try:
         claims=jwt.decode(token,key,algorithms=["RS256"],issuer=issuer,audience=audience,
           options={"require":["iss","aud","sub","iat","nbf","exp","jti","purpose"]},leeway=5)
@@ -33,6 +35,7 @@ def verify_authority(token, prefix, purpose, subject=None):
         or not 8<=len(claims["jti"])<=256
         or any(ord(c)<33 or ord(c)>126 for c in claims["jti"])):
         raise HTTPException(401,"INVALID_AUTHORITY_SUBJECT")
+    verify_window(claims, selection)
     from protocol_binding import verify_claim
     verify_claim(claims, prefix)
     return claims

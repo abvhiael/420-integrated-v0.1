@@ -1,0 +1,285 @@
+{
+  "qualified_sha": "1935c8da7deacf68e395d2db398bb14562cc9a63",
+  "scope": "CI; actual Pay attestation delivery outstanding",
+  "runs": [
+    {
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "id": 49065328533,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "id": 49065328541,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "id": 49065328577,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "id": 49065328519,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.2 Product Contract",
+      "id": 49065328596,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "id": 49065328581,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB Runtime Slice",
+      "id": 49065328592,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "AUTH-13 Ecosystem 420ID Application Integration",
+      "id": 49065328571,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420ResourceProtocol Audit Qualification",
+      "id": 49065328604,
+      "conclusion": null,
+      "excluded": true
+    },
+    {
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "id": 49065328543,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "id": 49065328524,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "id": 49065328531,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "PAY-APP consumer dashboard qualification",
+      "id": 49065328552,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420Docs Qualification",
+      "id": 49065328667,
+      "conclusion": "success",
+      "excluded": false
+    },
+    {
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "id": 49065328583,
+      "conclusion": "success",
+      "excluded": false
+    }
+  ],
+  "runtime_jobs": [
+    {
+      "id": 150926178496,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact SHA",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install runtime dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Transactional PostgreSQL schema qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "BNB-3.2 isolated verified-TLS PostgreSQL fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Migration ledger and parallel deployment tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Runtime security and API tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Isolated logical backup and restore integrity smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Compile runtime module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build non-root BnB container from resolved immutable base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Migrate from packaged non-root deploy image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "BNB-5.2 packaged worker rejects missing production bindings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Container staging smoke (isolated CI PostgreSQL)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Validate host UI script syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Host browser accessibility smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify front-end surfaces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "BNB-3.2 immutable web image and restricted static surface",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "BNB-3.2 fail-closed packaged production command",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "BNB-3.2 deployment topology and TLS ingress syntax",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Retain exact-source infrastructure build evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49
+        }
+      ]
+    }
+  ],
+  "runtime_tests": 612,
+  "migration_tests": 8,
+  "artifact": {
+    "id": 16655233874,
+    "bytes": 551,
+    "sha256": "4fd509ea1b50f502502661aa0faaa5d1ad55f5cc93f7f26f6e1b2010170ddcfa",
+    "independently_verified": true,
+    "zip_integrity": "PASS",
+    "embedded_sha": "1935c8da7deacf68e395d2db398bb14562cc9a63",
+    "encoding": "base64",
+    "archive": "UEsDBBQACAAIAEUijV0AAAAAAAAAAAAAAAATAAAAYnVpbGQtZXZpZGVuY2UuanNvbo2Sy47bMAxF9/kKw+sikChRj6z6JwYpUokAx8nYTopgMP9e2GkX01U3XPBxzyVwPw9d19O99afu89B1XdePt0Lj0K501qHcptrOQ5P+1PXLhQDDKfpsjRb2BitEbwUgQHBa2GoyWtEhRKqGA1pwibNFEA8UwSSwifofb85j0XmT5Yn7Q9d9be2+TedZl2W40tSqLuu2UEjk9fMPnQm9zYLAMdbiFEFi8jY5DyoQqzFZsrggTBqzEQuEUplFLXviuNP7sT11oFL0vur2W6Vx0X1yf62X2zQwLfrNxLv/1wUyVk0GxYVYU0VymEUlEEPYrNVMYIJHpxpUY8rFGI9MQYtFY8PbxceDxlabyrBcaIPY7LAkoShKpYakLqOAsMuJ2XoMUEqm4N7ns57bss6v4f7gsRVa220anjrvkt+eWspFrzvBgznyxMc21ZmWdX6U9THrsbTj075Vfyn/fxZcYEmKXmM1xTvjOXHIwMpFAJKNGoqiOjLACUoOVaJLIalY9Snxv1mwxhh72uueicPXb1BLBwi6HeaYjwEAAKACAABQSwECLQMUAAgACABFIo1duh3mmI8BAACgAgAAEwAAAAAAAAAAACAApIEAAAAAYnVpbGQtZXZpZGVuY2UuanNvblBLBQYAAAAAAQABAEEAAADQAQAAAAA="
+  },
+  "live_accepted": false
+}

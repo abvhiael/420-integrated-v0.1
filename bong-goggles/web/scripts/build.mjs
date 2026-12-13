@@ -1,3 +1,4 @@
+import {publishRsArt} from './rollin-stoned-art-publish.mjs';
 import {publishEuchreArt} from './euchre-art-publish.mjs';
 import {publishCrazyEightsArt} from './crazy-eights-art-publish.mjs';
 import {publishDominoesArt} from './dominoes-art-publish.mjs';
@@ -109,6 +110,7 @@ await publishBackgammonArt(root,out);
 await publishDominoesArt(root,out);
 await publishCrazyEightsArt(root,out);
 await publishEuchreArt(root,out);
+await publishRsArt(root,out);
 // Word Salad: publish only explicit, validated approved PNG artwork.
 for(const asset of SALAD_ART){
  const relative='assets/games/word-salad/'+asset;

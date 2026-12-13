@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685947772/zip",
+  "created_at": "2026-12-13T17:00:52Z",
+  "digest": "sha256:8b6aa82c14235b0ef88359853a875e441666023d4ea1cfc4c9e350871593cf82",
+  "expired": false,
+  "expires_at": "2026-12-20T16:48:26Z",
+  "id": 16685947772,
+  "name": "bg90-resource-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4NTk0Nzc3Mg==",
+  "size_in_bytes": 2469,
+  "updated_at": "2026-12-13T17:00:52Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685947772",
+  "workflow_run": {
+    "head_branch": "rs-4-computer-opponents",
+    "head_repository_id": 1345598861,
+    "head_sha": "4bba64169c9b3261d89ea1a5babd9a857081168f",
+    "id": 49136382435,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685632524/zip",
+  "created_at": "2026-12-13T16:55:52Z",
+  "digest": "sha256:544be73bd25a1f55da81f0af17474e22354f62fd7b7664b41b714d2178652ee3",
+  "expired": false,
+  "expires_at": "2026-12-20T16:48:26Z",
+  "id": 16685632524,
+  "name": "bc442-fixture-browser-evidence",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4NTYzMjUyNA==",
+  "size_in_bytes": 37973957,
+  "updated_at": "2026-12-13T16:55:52Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685632524",
+  "workflow_run": {
+    "head_branch": "rs-4-computer-opponents",
+    "head_repository_id": 1345598861,
+    "head_sha": "4bba64169c9b3261d89ea1a5babd9a857081168f",
+    "id": 49136382248,
+    "repository_id": 1345598861
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16686180908/zip",
+  "created_at": "2026-12-13T16:56:39Z",
+  "digest": "sha256:ef4673dde931b794c7bd7cbf4538d56318a9608076e8cd2875fc3b7402007c08",
+  "expired": false,
+  "expires_at": "2026-12-20T16:48:25Z",
+  "id": 16686180908,
+  "name": "backgammon-backend-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4NjE4MDkwOA==",
+  "size_in_bytes": 3153801,
+  "updated_at": "2026-12-13T16:56:39Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16686180908",
+  "workflow_run": {
+    "head_branch": "rs-4-computer-opponents",
+    "head_repository_id": 1345598861,
+    "head_sha": "4bba64169c9b3261d89ea1a5babd9a857081168f",
+    "id": 49136382172,
+    "repository_id": 1345598861
+  }
+}

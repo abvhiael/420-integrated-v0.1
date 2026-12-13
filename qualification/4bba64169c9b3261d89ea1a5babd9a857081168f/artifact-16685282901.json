@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685282901/zip",
+  "created_at": "2026-12-13T16:52:27Z",
+  "digest": "sha256:f848b65fbb875d876c594b7bdfaed35919ce66879341fecd59e8265d66bddc90",
+  "expired": false,
+  "expires_at": "2026-12-20T16:48:25Z",
+  "id": 16685282901,
+  "name": "rs2-artwork-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4NTI4MjkwMQ==",
+  "size_in_bytes": 6683160,
+  "updated_at": "2026-12-13T16:52:27Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685282901",
+  "workflow_run": {
+    "head_branch": "rs-4-computer-opponents",
+    "head_repository_id": 1345598861,
+    "head_sha": "4bba64169c9b3261d89ea1a5babd9a857081168f",
+    "id": 49136382158,
+    "repository_id": 1345598861
+  }
+}

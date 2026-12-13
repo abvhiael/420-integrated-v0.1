@@ -1,0 +1,20 @@
+{
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685549207/zip",
+  "created_at": "2026-12-13T16:55:19Z",
+  "digest": "sha256:ca61b3ae59c409b4b1096c6d73ff7a29e60c10d4f211ab831ca25ff6a459d4de",
+  "expired": false,
+  "expires_at": "2026-12-20T16:48:26Z",
+  "id": 16685549207,
+  "name": "dominoes-interface-qualification",
+  "node_id": "MDg6QXJ0aWZhY3QxNjY4NTU0OTIwNw==",
+  "size_in_bytes": 4466560,
+  "updated_at": "2026-12-13T16:55:19Z",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/16685549207",
+  "workflow_run": {
+    "head_branch": "rs-4-computer-opponents",
+    "head_repository_id": 1345598861,
+    "head_sha": "4bba64169c9b3261d89ea1a5babd9a857081168f",
+    "id": 49136382419,
+    "repository_id": 1345598861
+  }
+}

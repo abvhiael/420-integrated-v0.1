@@ -204,7 +204,9 @@ if "--browser" in sys.argv:
     ingress=os.urandom(32)
     config.update(signing_key=base64.b64encode(signing.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
                   ingress=base64.b64encode(ingress).decode(),manifest_sha256="a"*64)
-    trusted=dict(service="420Messenger",chain_id=1,origin="https://messenger.invalid",device_proof_key=public_server,
+    trusted=dict(service="420Messenger",chain_id=1,genesis_hash=config["genesis_hash"],
+                 checkpoint=dict(**config["checkpoint"],finality="finalized"),
+                 origin="https://messenger.invalid",device_proof_key=public_server,
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     service.binding=transport.binding=lambda _:trusted

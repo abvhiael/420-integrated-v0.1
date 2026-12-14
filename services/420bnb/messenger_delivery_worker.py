@@ -89,7 +89,7 @@ def main():
     import psycopg, json
     from communication_binding import binding, unique
     from pathlib import Path
-    from messenger_service import initialize
+    from messenger_service import initialize, verify_chain_binding
     from messenger_journal import Journal
     journal = Journal(os.environ["MESSENGER_DB"])
     initialize(journal)
@@ -112,8 +112,8 @@ def main():
                     AND CASE notice.channel WHEN 'mail' THEN p.mail ELSE p.notifications END=1)""",(int(time.time()),))
             try:
                 cfg=json.loads(Path("/run/secrets/messenger.json").read_bytes(),object_pairs_hook=unique)
-                if binding("messenger")["manifest_sha256"]==cfg["manifest_sha256"]:
-                    reconcile(journal,cfg)
+                verify_chain_binding(cfg,binding("messenger"))
+                reconcile(journal,cfg)
             except (HTTPException,ValueError,KeyError,OSError):
                 print("messenger_chain_unavailable",flush=True)
             try:

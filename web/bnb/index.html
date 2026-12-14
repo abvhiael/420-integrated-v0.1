@@ -344,7 +344,28 @@ const bnbCrypto = (() => {
    const mac=await crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:utf("420Messenger/BnB/device/v1"),info:utf("proof")},source,{name:"HMAC",hash:"SHA-256",length:256},false,["sign"]);
    return b64(await crypto.subtle.sign("HMAC",mac,utf(message)));
  }
- return {id,keyPair,publicKey,encrypt,decrypt,store,possession};
+ // Attachment metadata and bytes are inside the authenticated ciphertext.
+ // The existing envelope limits apply; larger files are explicitly rejected.
+ const attachmentPrefix="420bnb:attachment:v1:";
+ function attachment(name,data){
+   if(typeof name!=="string"||!name.length||name.length>255||/[\\/\x00-\x1f\x7f]/.test(name))throw Error("Invalid attachment name.");
+   const raw=new Uint8Array(data);
+   if(!raw.length||raw.length>11000)throw Error("Attachment must be 1–11000 bytes.");
+   const value=attachmentPrefix+JSON.stringify({name,data:b64(raw)});
+   if(utf(value).length>16368)throw Error("Attachment exceeds encrypted envelope limit.");
+   return value;
+ }
+ function parseAttachment(value){
+   if(!value.startsWith(attachmentPrefix))return null;
+   try{
+     const item=JSON.parse(value.slice(attachmentPrefix.length));
+     if(Object.keys(item).sort().join(",")!=="data,name"||typeof item.data!=="string")return null;
+     const raw=bytes(item.data);
+     if(attachment(item.name,raw)!==value)return null;
+     return {name:item.name,data:raw};
+   }catch{return null;}
+ }
+ return {id,keyPair,publicKey,encrypt,decrypt,store,possession,attachment,parseAttachment};
 })();
 function messengerHandoff(requestId){
  const panel=document.createElement("section"), status=document.createElement("p");
@@ -381,6 +402,7 @@ function messengerHandoff(requestId){
      check();return from;
    }
    const body=field("Encrypted message","textarea");body.maxLength=16000;
+   const file=field("Encrypted attachment (up to 11,000 bytes)","file");
    const target=field("Device ID to revoke","text");
    const reportId=field("Message ID to report or delete","text");
    const reason=document.createElement("select");reason.setAttribute("aria-label","Report reason");for(const x of ["harassment","fraud","spam","other"]){const o=document.createElement("option");o.value=x;o.textContent=x;reason.append(o);}controls.append(reason);
@@ -462,14 +484,18 @@ function messengerHandoff(requestId){
        if(keys.status!=="accepted"||keys.peer_subject!==ctx.peer_subject||typeof keys.public_key!=="string"||typeof keys.device!=="string"||!Number.isSafeInteger(keys.revision)||keys.revision<1)throw Error("Peer endpoint unavailable.");
        const targets=keys.devices;
        if(!Array.isArray(targets)||!targets.length||targets.length>100||new Set(targets.map(k=>k.device)).size!==targets.length)throw Error("Invalid endpoints.");
-       const pending=[],plain=body.value;
+       const pending=[];
+       if(file.files.length&&body.value)throw Error("Send text and attachment separately.");
+       const selected=file.files[0];
+       if(selected&&(!selected.size||selected.size>11000))throw Error("Invalid attachment size.");
+       const plain=selected?bnbCrypto.attachment(selected.name,await selected.arrayBuffer()):body.value;
        for(const k of targets){
          if(!Number.isSafeInteger(k.revision)||k.revision<1)throw Error("Invalid endpoint.");
          pending.push(await bnbCrypto.encrypt(d.pair.privateKey,k.public_key,requestId,{device:d.id,recipient_device:k.device,message_id:bnbCrypto.id(),sender_revision:d.revision,recipient_revision:k.revision},plain));
        }
        device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.revision===d.revision&&!old.rotation&&!old.pending?{...old,pending:pending[0],remaining:pending.slice(1),pendingContext:requestId}:old);
        if(device?.pending?.message_id!==pending[0].message_id)throw Error("Device changed.");
-       body.value="";
+       body.value="";file.value="";
      }
      while(device?.pending){
        if(device.pendingContext!==requestId||device.id!==d.id)throw Error("Device changed.");
@@ -482,6 +508,18 @@ function messengerHandoff(requestId){
        });
      }
    });
+   function renderMessage(entry,text,suffix){
+     const attachment=bnbCrypto.parseAttachment(text);
+     if(!attachment){entry.textContent=text+suffix;return;}
+     const label=document.createElement("span");label.textContent="Encrypted attachment: "+attachment.name+suffix;
+     const save=document.createElement("button");save.type="button";save.textContent="Save attachment";
+     save.addEventListener("click",()=>{
+       const url=URL.createObjectURL(new Blob([attachment.data],{type:"application/octet-stream"}));
+       const link=document.createElement("a");link.href=url;link.download=attachment.name;
+       link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+     });
+     entry.append(label,save);
+   }
    action("Sent messages and receipts",async()=>{
      const d=needDevice(),result=await op("history",{device:d.id});confirmed(result);
      messages.replaceChildren();
@@ -490,7 +528,7 @@ function messengerHandoff(requestId){
        if(!owner||m.device!==d.id||m.sender_subject!==ctx.actor_subject)continue;
        const text=await bnbCrypto.decrypt(owner.pair.privateKey,m.recipient_public_key,requestId,m);
        const entry=document.createElement("p");
-       entry.textContent=text+" · "+(m.read_at?"Read":m.delivered_at?"Delivered":"Committed");
+       renderMessage(entry,text," · "+(m.read_at?"Read":m.delivered_at?"Delivered":"Committed"));
        messages.append(entry);
      }
    });
@@ -503,7 +541,7 @@ function messengerHandoff(requestId){
        const revision=m.recipient_revision===d.revision?d:(d.previous||[]).find(x=>x.revision===m.recipient_revision);
        if(!revision)continue;
        const text=await bnbCrypto.decrypt(revision.pair.privateKey,m.sender_public_key,requestId,m);
-       const entry=document.createElement("p");entry.textContent=text+" · "+m.message_id;
+       const entry=document.createElement("p");renderMessage(entry,text," · "+m.message_id);
        messages.append(entry);
        for(const read of [false,true]){const ack=document.createElement("button");ack.type="button";ack.textContent=read?"Acknowledge read":"Acknowledge delivery";
        ack.addEventListener("click",async()=>{try{confirmed(await op("ack",{device:d.id,message_id:m.message_id,read}));ack.disabled=true;}catch{status.textContent="Receipt not confirmed.";}});messages.append(ack);}

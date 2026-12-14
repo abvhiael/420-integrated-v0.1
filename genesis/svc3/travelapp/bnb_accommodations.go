@@ -26,6 +26,7 @@ type bnbStay struct {
  Title string `json:"title"`
  PublicRegion string `json:"public_region"`
  Capacity int `json:"capacity"`
+ PublicationRevision int64 `json:"publication_revision"`
  MapMarker *bnbCoarseMarker `json:"map_marker"`
 }
 type bnbMapDot struct { X, Y float64; Title, PropertyID string }
@@ -53,6 +54,8 @@ func withBnBAccommodations(next http.Handler)http.Handler{
    if !bnbPropertyID.MatchString(id)||err!=nil||destination.Scheme!="https"||destination.Host==""||destination.User!=nil||destination.RawQuery!=""||destination.Fragment!=""||destination.Path!=""&&destination.Path!="/" {
     http.Error(w,"handoff unavailable",503);return
    }
+   manifest,_,approvalErr:=bnbApprovedManifest()
+   if approvalErr!=nil||strings.TrimSuffix(destination.String(),"/")!=strings.TrimSuffix(manifest.WebOrigin,"/"){http.Error(w,"handoff unavailable",503);return}
    destination.Path="/"
    destination.RawQuery=url.Values{"property_id":[]string{id}}.Encode()
    http.Redirect(w,r,destination.String(),http.StatusSeeOther)
@@ -69,20 +72,26 @@ func withBnBAccommodations(next http.Handler)http.Handler{
   if err!=nil||endpoint.Scheme!="https"||endpoint.Host==""||endpoint.User!=nil||endpoint.RawQuery!=""||endpoint.Fragment!=""||endpoint.Path!=""&&endpoint.Path!="/" {
    http.Error(w,"BnB discovery not configured",503);return
   }
+  manifest,manifestHash,approvalErr:=bnbApprovedManifest()
+  if approvalErr!=nil||strings.TrimSuffix(base,"/")!=strings.TrimSuffix(manifest.Origin,"/"){http.Error(w,"discovery authority unavailable",503);return}
+  nonce,nonceErr:=bnbNonce();if nonceErr!=nil{http.Error(w,"discovery unavailable",503);return}
   query:=endpoint.ResolveReference(&url.URL{Path:"/v1/bnb/travel/authorized",RawQuery:url.Values{"place_id":[]string{id}}.Encode()})
   request,err:=http.NewRequestWithContext(r.Context(),"GET",query.String(),nil)
   if err!=nil {http.Error(w,"discovery unavailable",503);return}
+  request.Header.Set("X-Discovery-Nonce",nonce)
   response,err:=client.Do(request)
   if err!=nil {http.Error(w,"discovery unavailable",503);return}
   defer response.Body.Close()
   if response.StatusCode!=200 {http.Error(w,"discovery unavailable",503);return}
   var data bnbDiscovery
-  if err=json.NewDecoder(io.LimitReader(response.Body,262144)).Decode(&data);err!=nil||data.Version!="bnb-travel-authorized/v1"||!data.Nonbinding||data.TransactionEnabled||data.PlaceID!=id||len(data.Listings)>50 {
+  raw,readErr:=io.ReadAll(io.LimitReader(response.Body,262145))
+  if readErr!=nil||len(raw)>262144||!bnbVerifyResponse(manifest,manifestHash,nonce,"travel:"+id+":20",raw,response.Header){http.Error(w,"invalid discovery provenance",502);return}
+  if err=json.Unmarshal(raw,&data);err!=nil||data.Version!="bnb-travel-authorized/v1"||!data.Nonbinding||data.TransactionEnabled||data.PlaceID!=id||len(data.Listings)>50 {
    http.Error(w,"invalid discovery response",502);return
   }
   page:=bnbPage{Listings:data.Listings}
   for _,item:=range data.Listings {
-   if !bnbPropertyID.MatchString(item.PropertyID)||item.Title==""||len(item.Title)>160||len(item.PublicRegion)>100||item.Capacity<1||item.Capacity>1000 {
+   if !bnbPropertyID.MatchString(item.PropertyID)||item.Title==""||len(item.Title)>160||len(item.PublicRegion)>100||item.Capacity<1||item.Capacity>1000||item.PublicationRevision<1 {
     http.Error(w,"invalid discovery listing",502);return
    }
   }

@@ -372,3 +372,31 @@ def test_release_service_identity_and_secret_root(bindings):
     path.write_text(json.dumps(contract))
     with pytest.raises(p.ConfigurationError, match="SECRET_ROOT_MISMATCH"):
         p.load_contract(env, root=root, purpose="migration")
+
+
+def test_controller_view_read_only_and_reconciled_on_existing_schema(database):
+    admin,migrator,runtime=database
+    with psycopg.connect(**runtime) as c:
+        p.verify_database(c)
+        assert c.execute("SELECT bnb_current_legal_authority(gen_random_uuid())").fetchone()==(False,)
+        assert c.execute("SELECT count(*) FROM bnb_current_property_controller").fetchone()==(0,)
+    with psycopg.connect(**admin) as c:
+        c.execute("REVOKE SELECT ON public.bnb_current_property_controller FROM bnb_runtime")
+    with psycopg.connect(**runtime) as c:
+        with pytest.raises(p.ConfigurationError,match="DATABASE_CONTROLLER_VIEW_PRIVILEGE_INVALID"):
+            p.verify_database(c)
+    with psycopg.connect(**migrator) as c:
+        assert p.controlled_migration(c)==32
+    with psycopg.connect(**runtime) as c:
+        p.verify_database(c)
+        assert c.execute("SELECT bnb_current_legal_authority(gen_random_uuid())").fetchone()==(False,)
+    with psycopg.connect(**admin) as c:
+        c.execute("GRANT UPDATE ON public.bnb_current_property_controller TO bnb_runtime")
+    with psycopg.connect(**runtime) as c:
+        with pytest.raises(p.ConfigurationError,match="DATABASE_CONTROLLER_VIEW_PRIVILEGE_INVALID"):
+            p.verify_database(c)
+    with psycopg.connect(**migrator) as c:
+        assert p.controlled_migration(c)==32
+    with psycopg.connect(**runtime) as c:
+        p.verify_database(c)
+        assert not c.execute("SELECT has_table_privilege(current_user,'public.bnb_current_property_controller','UPDATE')").fetchone()[0]

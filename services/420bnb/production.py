@@ -286,6 +286,22 @@ def verify_database(connection, purpose="runtime"):
                 has_table_privilege(current_user,%s,'INSERT'),has_table_privilege(current_user,%s,'UPDATE'),
                 has_table_privilege(current_user,%s,'DELETE')""",(journal_table,)*4).fetchone()
             require(journal[0] and not any(journal[1:]),"DATABASE_DISCOVERY_JOURNAL_WRITE_FORBIDDEN")
+        controller_view=connection.execute("""SELECT
+            has_table_privilege(current_user,'public.bnb_current_property_controller','SELECT'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','INSERT'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','UPDATE'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','DELETE'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','TRUNCATE'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','REFERENCES'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','TRIGGER'),
+            has_table_privilege(current_user,'public.bnb_current_property_controller','SELECT WITH GRANT OPTION'),
+            has_any_column_privilege(current_user,'public.bnb_current_property_controller','INSERT'),
+            has_any_column_privilege(current_user,'public.bnb_current_property_controller','UPDATE'),
+            has_any_column_privilege(current_user,'public.bnb_current_property_controller','REFERENCES')""").fetchone()
+        require(controller_view[0] and not any(controller_view[1:]),"DATABASE_CONTROLLER_VIEW_PRIVILEGE_INVALID")
+        require(connection.execute("""SELECT viewowner='bnb_owner' FROM pg_views
+            WHERE schemaname='public' AND viewname='bnb_current_property_controller'""").fetchone()==(True,),
+            "DATABASE_CONTROLLER_VIEW_OWNER_INVALID")
     else:
         require(connection.execute("SELECT pg_has_role(current_user,'bnb_owner','MEMBER')").fetchone()[0],
                 "DATABASE_MIGRATOR_OWNER_BINDING_REQUIRED")
@@ -309,6 +325,10 @@ def controlled_migration(connection):
                 actions=sql.SQL("SELECT, INSERT")
             connection.execute(sql.SQL("REVOKE ALL ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))
             connection.execute(sql.SQL("GRANT {} ON TABLE public.{} TO bnb_runtime").format(actions, sql.Identifier(name)))
+        # The authority function and controller reconciliation read this view.
+        # pg_tables excludes views; do not extend table mutation privileges to it.
+        connection.execute("REVOKE ALL ON TABLE public.bnb_current_property_controller FROM PUBLIC, bnb_runtime")
+        connection.execute("GRANT SELECT ON TABLE public.bnb_current_property_controller TO bnb_runtime")
         connection.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO bnb_runtime")
     return version
 

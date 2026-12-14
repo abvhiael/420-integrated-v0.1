@@ -42,6 +42,11 @@ def create_consumer_app(consumer, connect, *, receipt_signer=None):
 
 def main():
     import uvicorn
+    if os.getenv("BNB_CONSUMER_MODE")=="verified-read":
+        from discovery_read_consumer import create_read_app
+        app=create_read_app(os.environ["BNB_CONSUMER_KIND"],os.environ["BNB_CONSUMER_STATE_PATH"])
+        uvicorn.run(app,host="127.0.0.1",port=int(os.getenv("BNB_CONSUMER_PORT","8765")))
+        return
     # This worker is not a separately approved production consumer deployment.
     if os.getenv("BNB_CONSUMER_FIXTURE")!="isolated-ci":
         raise RuntimeError("CONSUMER_DEPLOYMENT_NOT_APPROVED")

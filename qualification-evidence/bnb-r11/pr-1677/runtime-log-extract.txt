@@ -1,0 +1,22 @@
+2026-12-14T03:11:04.0661001Z [command]/usr/bin/git rev-parse --verify --quiet 53c4d67cdeaf0a2958c323fc2ec2326d84da819b^{object}
+2026-12-14T03:11:08.5514167Z ##[group]Run test "$(git rev-parse HEAD)" = "53c4d67cdeaf0a2958c323fc2ec2326d84da819b"
+2026-12-14T03:11:08.5514632Z [36;1mtest "$(git rev-parse HEAD)" = "53c4d67cdeaf0a2958c323fc2ec2326d84da819b"[0m
+2026-12-14T03:11:23.0358294Z ##[group]Run pytest -q services/420bnb/tests/test_bnb214_operations.py
+2026-12-14T03:11:23.0358669Z [36;1mpytest -q services/420bnb/tests/test_bnb214_operations.py[0m
+2026-12-14T03:11:24.5716165Z 8 passed, 1 warning in 0.72s
+2026-12-14T03:11:24.6675774Z ##[group]Run pytest -q services/420bnb/tests
+2026-12-14T03:11:24.6676056Z [36;1mpytest -q services/420bnb/tests[0m
+2026-12-14T03:12:29.7502161Z 813 passed, 1 warning in 64.54s (0:01:04)
+2026-12-14T03:12:46.7024575Z ##[group]Run npm install --no-save --no-package-lock axe-core@4.10.3
+2026-12-14T03:12:46.7025114Z [36;1mnpm install --no-save --no-package-lock axe-core@4.10.3[0m
+2026-12-14T03:12:46.7025904Z [36;1mpython -m playwright install --with-deps chromium[0m
+2026-12-14T03:12:46.7026327Z [36;1mpython services/420bnb/tests/browser_accessibility.py[0m
+2026-12-14T03:13:24.9299420Z Downloading Chromium 140.0.7339.16 (playwright build v1187) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1187/chromium-linux.zip
+2026-12-14T03:13:28.4366263Z Chromium 140.0.7339.16 (playwright build v1187) downloaded to /home/runner/.cache/ms-playwright/chromium-1187
+2026-12-14T03:13:28.6509252Z Downloading Chromium Headless Shell 140.0.7339.16 (playwright build v1187) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1187/chromium-headless-shell-linux.zip
+2026-12-14T03:13:30.5635235Z Chromium Headless Shell 140.0.7339.16 (playwright build v1187) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1187
+2026-12-14T03:13:52.6775578Z [36;1mresult={'schema':'420.bnb.infrastructure.ci.v1','qualified_sha':os.environ['QUALIFIED_SHA'],[0m
+2026-12-14T03:13:52.6809443Z   QUALIFIED_SHA: 53c4d67cdeaf0a2958c323fc2ec2326d84da819b
+2026-12-14T03:13:52.7225828Z {"api": {"local_image_config_id": "sha256:565be2f67991868d642d5a43da9881620c8e6dff7336c0f87e0defe6487d977f", "user": "bnb"}, "ingress_manifest": "caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7", "live_accepted": false, "python_base_manifest": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016", "qualified_sha": "53c4d67cdeaf0a2958c323fc2ec2326d84da819b", "registry_publication_verified": false, "schema": "420.bnb.infrastructure.ci.v1", "web": {"local_image_config_id": "sha256:3bdca68fedc0a0163ef4de59cfbbc231fa90a1be56f9d0eaf37add009122c06d", "user": "10001:10001"}}
+2026-12-14T03:13:53.3090856Z SHA256 digest of uploaded artifact zip is ae6c43176350d79457c2ab640da84f2d22827500c3a64144df051c529840797f
+2026-12-14T03:13:53.6216069Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49202956868/artifacts/16713842148

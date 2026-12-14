@@ -46,6 +46,7 @@ with sync_playwright() as p:
     # authority or manual screen-reader acceptance is simulated as genuine.
     session=browser.new_page(viewport={"width":390,"height":844})
     listing_id="00000000-0000-0000-0000-000000000123"
+    recovery={"state":"pending"}
     def stub(route):
         url=route.request.url
         if url.endswith("/"):
@@ -67,30 +68,35 @@ with sync_playwright() as p:
             route.fulfill(json=[{"id":listing_id,"title":"Draft cabin","public_region":"Prairies",
                 "status":"draft","version":1,"owner":True}])
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/host-reservations"):
-            route.fulfill(json=[])
+            route.fulfill(json=[] if recovery["state"]=="pending" else [{"id":"00000000-0000-0000-0000-000000000126","state":"recovery_required","checkin":"2027-02-10","checkout":"2027-02-12","confirmed":False}])
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/host-requests"):
             route.fulfill(json=[])
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/calendar"):
             route.fulfill(json=[])
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/notifications"):
-            route.fulfill(status=503,json={"detail":"PROVIDER_UNAVAILABLE"})
+            if recovery["state"]=="pending":route.fulfill(status=503,json={"detail":"PROVIDER_UNAVAILABLE"})
+            else:route.fulfill(json=[{"id":"notice-r11","type":"confirmation_withdrawn","created_at":"2027-01-01T00:00:00Z","delivery_status":"in_app_only"}])
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/earnings"):
             route.fulfill(json={"payment_authority":"420Pay","bnb_custody":False,"rows":[]})
         elif url.endswith("/v1/bnb/account/properties/"+listing_id+"/managers"):
             route.fulfill(json=[])
         elif url.endswith("/v1/bnb/account/reservations"):
             route.fulfill(json=[{"id":"00000000-0000-0000-0000-000000000126",
-                "title":"Accessible cabin","state":"payment_pending",
+                "title":"Accessible cabin","state":{"pending":"payment_pending","revoked":"recovery_required","restored":"confirmed"}[recovery["state"]],
+                "recovery_notices":[] if recovery["state"]=="pending" else [{"id":"notice-r11","type":"confirmation_withdrawn","created_at":"2027-01-01T00:00:00Z"}],
                 "checkin":"2027-02-10","checkout":"2027-02-12",
-                "confirmed":False,"request_id":"00000000-0000-0000-0000-000000000125"}])
+                "confirmed":recovery["state"]=="restored","request_id":"00000000-0000-0000-0000-000000000125"}])
         elif "/v1/bnb/reservations/" in url and url.endswith("/payment"):
-            route.fulfill(json={"payment_state":"recovery_required","confirmed":False,
+            route.fulfill(json={"payment_state":"finalized" if recovery["state"]=="restored" else "recovery_required","confirmed":recovery["state"]=="restored",
                                 "wallet_execution_available":False})
         elif "/v1/bnb/reservations/" in url and url.endswith("/cancel"):
             route.fulfill(json={"state":"cancelled","refund_status":"not_applicable",
                                 "confirmed":False})
+        elif "/v1/bnb/reservations/" in url and url.endswith("/settlement"):
+            route.fulfill(json={"recovery_required":True,"payout_suspended":True,"refunded_amount":"0","asset":"native:$420"})
         elif "/v1/bnb/reservations/" in url and url.endswith("/receipt"):
-            route.fulfill(status=404,json={"detail":"NOT_FINALIZED"})
+            if recovery["state"]=="pending":route.fulfill(status=404,json={"detail":"NOT_FINALIZED"})
+            else:route.fulfill(json={"confirmation_current":recovery["state"]=="restored","receipt_hash":"0x"+("b" if recovery["state"]=="restored" else "a")*64})
         elif "/v1/bnb/booking-requests/" in url and url.endswith("/messages"):
             route.fulfill(status=201,json={"id":"fixture-message","replayed":False})
         elif "/v1/bnb/availability/local?" in url:
@@ -168,6 +174,26 @@ with sync_playwright() as p:
     expect(session.locator("#host-workspace")).to_contain_text("This section is unavailable or your access has been revoked.")
     expect(session.locator("#host-workspace")).to_contain_text("Reservations")
     expect(session.locator("#host-workspace")).to_contain_text("Pay-reported earnings")
+    # Dedicated R11 recovery transitions using the actual browser UI.
+    recovery["state"]="revoked"
+    session.get_by_role("button",name="Refresh saved stays & reservations").click()
+    guest=session.locator("#guest-reservations")
+    expect(guest).to_contain_text("Confirmation withdrawn. Payment capture requires reconciliation.")
+    expect(guest).to_contain_text("Payouts suspended.")
+    expect(guest).to_contain_text("Payment finality withdrawn; reconciliation required")
+    expect(guest.get_by_role("button",name="Cancel unpaid reservation")).to_have_count(0)
+    expect(guest.get_by_role("button",name="Review authorized invoice in 420Pay")).to_have_count(0)
+    guest.get_by_role("button",name="View receipt").click()
+    expect(guest).to_contain_text("Historical Pay receipt; reservation is not currently confirmed:")
+    session.get_by_role("button",name="Refresh host workspace").click()
+    session.get_by_role("button",name="Manage property operations").click()
+    expect(session.locator("#host-workspace")).to_contain_text("Payment finality withdrawn; reconciliation required")
+    recovery["state"]="restored"
+    session.get_by_role("button",name="Refresh saved stays & reservations").click()
+    expect(guest).to_contain_text("Pay-reported confirmed.")
+    guest.get_by_role("button",name="View receipt").click()
+    expect(guest).to_contain_text("Pay receipt reference: 0x"+"b"*64)
+    expect(guest).not_to_contain_text("Payouts suspended.")
     session.get_by_role("button",name="Refresh drafts").click()
     expect(session.get_by_role("heading",name="Draft cabin")).to_have_count(1)
     expect(session.get_by_label("Minimum stay in nights")).to_have_count(1)

@@ -66,7 +66,7 @@ def binding(service):
         require(entry["key_id"] not in os.getenv(prefix+"_REVOKED_KEYS","").split(","))
         u=urlsplit(entry["origin"])
         require(u.scheme=="https" and u.hostname and not u.username and not u.password and not u.query and not u.fragment and u.path in ("","/") and u.port in (None,443))
-        return {"device_proof_key":entry.get("device_proof_key"),"chain_id":chain,"service":SERVICES[service],"origin":entry["origin"].rstrip("/"),"api_version":1,
+        return {"device_proof_key":entry.get("device_proof_key"),"chain_id":chain,"genesis_hash":genesis,"checkpoint":checkpoint,"service":SERVICES[service],"origin":entry["origin"].rstrip("/"),"api_version":1,
                 "manifest_sha256":hashlib.sha256(raw).hexdigest(),"receipt_key":entry.get("receipt_key"),"key_id":entry["key_id"]}
     except Exception:
         raise HTTPException(503,"COMMUNICATION_BINDING_UNAVAILABLE") from None

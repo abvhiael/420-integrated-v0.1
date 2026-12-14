@@ -14,6 +14,7 @@ from test_postgres_adversarial import api, client, fixture_property, make_bnb25_
 def test_all_session_routes_fenced():
     tree=ast.parse(Path(api.__file__).read_text())
     count=0
+    fenced_routes=set()
     for fn in tree.body:
         if not isinstance(fn,ast.FunctionDef) or not any(isinstance(d,ast.Call) and isinstance(d.func,ast.Attribute) and isinstance(d.func.value,ast.Name) and d.func.value.id=="app" for d in fn.decorator_list):
             continue
@@ -26,7 +27,9 @@ def test_all_session_routes_fenced():
                     fences=[n for n in w.body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=="fence_session"]
                     assert len(fences)==1,fn.name
                     count+=1
-    assert count==68
+                    fenced_routes.add(fn.name)
+    assert count==70
+    assert {'canonical_messenger_authorization','canonical_messenger_operation'} <= fenced_routes
 
 def wait_for_lock(dsn,pid):
     deadline=time.monotonic()+8
@@ -173,3 +176,26 @@ def test_two_api_processes_observe_committed_revocation(fixture_property):
             try:proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 proc.kill();proc.wait()
+
+
+@pytest.mark.parametrize("change",["revoke","recover","disable"])
+def test_messenger_context_session_fence_precedes_resource_lookup(fixture_property,change):
+    _,headers=fixture_property
+    dsn=os.environ["BNB_DATABASE_URL"]
+    proof=api.session_proof(headers["authorization"])
+    url="/v1/bnb/booking-requests/"+str(uuid4())+"/messenger/authorization"
+    assert client.get(url,headers=headers).status_code==404
+    with psycopg.connect(dsn) as lock:
+        lock.execute("SELECT subject FROM bnb_account WHERE subject=%s FOR UPDATE",(proof["subject"],))
+        if change=="revoke":
+            lock.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject=%s",(proof["subject"],))
+        elif change=="recover":
+            lock.execute("UPDATE bnb_account SET recovery_epoch=recovery_epoch+1 WHERE subject=%s",(proof["subject"],))
+        else:
+            lock.execute("UPDATE bnb_account SET state='suspended' WHERE subject=%s",(proof["subject"],))
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future=pool.submit(client.get,url,headers=headers)
+            time.sleep(.15)
+            lock.commit()
+            result=future.result(timeout=15)
+            assert result.status_code==401,result.text

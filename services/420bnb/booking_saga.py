@@ -5,6 +5,37 @@ This module performs no payment, custody, refund, booking confirmation or mutati
 """
 from __future__ import annotations
 
+from decimal import Decimal
+import re
+
+# Match the canonical Pay split/disbursement ingress: at most 77 ASCII digits.
+_MAX_AMOUNT = 10**77 - 1
+_CANONICAL_AMOUNT = re.compile(r"(?:0|[1-9][0-9]{0,76})", re.ASCII)
+
+
+def _exact_amount(value: object) -> int:
+    """Accept exact native integers, canonical text and PostgreSQL NUMERIC values.
+
+    Never coerce floats, booleans, arbitrary numeric objects or fractional Decimal.
+    PostgreSQL NUMERIC is returned as Decimal by psycopg.
+    """
+    if type(value) is int:
+        amount = value
+    elif type(value) is str:
+        if _CANONICAL_AMOUNT.fullmatch(value) is None:
+            raise ValueError("noncanonical amount")
+        amount = int(value)
+    elif type(value) is Decimal:
+        if (not value.is_finite() or value.is_signed() or value > _MAX_AMOUNT
+                or value != value.to_integral_value()):
+            raise ValueError("invalid numeric amount")
+        amount = int(value)
+    else:
+        raise ValueError("invalid amount type")
+    if not 0 <= amount <= _MAX_AMOUNT:
+        raise ValueError("amount outside canonical range")
+    return amount
+
 
 def project_saga(*, reservation_state: str, hold_state: str,
                  intent_state: str | None, payment_id: str | None,
@@ -62,7 +93,7 @@ def project_saga(*, reservation_state: str, hold_state: str,
     if split is not None:
         keys = ("captured", "host", "platform", "developer", "retained")
         try:
-            amounts = {k: int(split[k]) for k in keys}
+            amounts = {k: _exact_amount(split[k]) for k in keys}
         except (ValueError, TypeError, KeyError):
             return {"state": "reconciliation_required", "reason": "INVALID_SPLIT",
                     "confirmation_verified": False, "bnb_custody": False}
@@ -86,7 +117,7 @@ def project_saga(*, reservation_state: str, hold_state: str,
             return {"state": "reconciliation_required", "reason": "UNKNOWN_PAY_OPERATION",
                     "confirmation_verified": False, "bnb_custody": False}
         try:
-            amount = int(op["amount"])
+            amount = _exact_amount(op["amount"])
         except (ValueError, TypeError, KeyError):
             amount = -1
         if amount <= 0:
@@ -104,7 +135,7 @@ def project_saga(*, reservation_state: str, hold_state: str,
     if (total_committed and captured is None) or (
         captured is not None and (
             total_committed > captured or
-            any(totals[k] > int(split[k]) for k in
+            any(totals[k] > amounts[k] for k in
                 ("host", "platform", "developer", "retained"))
         )
     ):

@@ -1,5 +1,7 @@
 """BNB-4.6 deterministic saga and economic boundary tests."""
 import importlib.util
+from decimal import Decimal
+import pytest
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
@@ -137,3 +139,54 @@ def test_pay_finalized_partial_refund_remains_distinct_from_dispute_and_full_ref
                     "payout_release_authorized":False}]))
     assert full["state"]=="refunded"
     assert full["remaining_amount"]=="0"
+
+
+# BNB-R12: strict independent validation of every economic amount.
+INVALID_AMOUNTS = [True, False, 1.0, 1.5, float("inf"), float("nan"),
+                   Decimal("1.5"), Decimal("NaN"), Decimal("sNaN"),
+                   Decimal("Infinity"), Decimal("-0"), Decimal("-1"),
+                   -1, 10**77, Decimal("1e1000000"), Decimal("1e-1000000"),
+                   "1"*78, "9"*5000, "", "01", "+1", "-0", "-1", " 1",
+                   "1 ", "1\\n", "1.0", "1e0", "1_0", "١", "１",
+                   None, b"1", [], {}]
+
+
+@pytest.mark.parametrize("field", ["captured", "host", "platform", "developer", "retained"])
+@pytest.mark.parametrize("amount", INVALID_AMOUNTS)
+def test_r12_rejects_noncanonical_split_amounts(field, amount):
+    result = project(**dict(BASE, split=dict(BASE["split"], **{field: amount})))
+    assert result == {"state": "reconciliation_required", "reason": "INVALID_SPLIT",
+                      "confirmation_verified": False, "bnb_custody": False}
+
+
+@pytest.mark.parametrize("state", ["reserved", "finalized", "failed"])
+@pytest.mark.parametrize("amount", INVALID_AMOUNTS + [0, "0", Decimal(0)])
+def test_r12_rejects_noncanonical_disbursements(state, amount):
+    result = project(**dict(BASE, disbursements=[dict(kind="refund", amount=amount, state=state)]))
+    assert result == {"state": "reconciliation_required", "reason": "INVALID_DISBURSEMENT",
+                      "confirmation_verified": False, "bnb_custody": False}
+
+
+@pytest.mark.parametrize("convert", [int, str, Decimal])
+def test_r12_exact_types_and_upper_bound_preserve_conservation(convert):
+    maximum = 10**77 - 1
+    split = dict(captured=maximum, host=maximum-1, platform=1, developer=0, retained=0)
+    result = project(**dict(BASE, split={k: convert(v) for k,v in split.items()},
+                            disbursements=[dict(kind="host", amount=convert(maximum-1), state="finalized"),
+                                           dict(kind="refund", amount=convert(1), state="reserved")]))
+    assert result["captured_amount"] == str(maximum)
+    assert result["committed_amount"] == str(maximum)
+    assert result["remaining_amount"] == "0"
+    assert result["refund_reserved_amount"] == "1"
+    assert result["bnb_custody"] is False
+    over = project(**dict(BASE, split={k: convert(v) for k,v in split.items()},
+                          disbursements=[dict(kind="host", amount=convert(maximum), state="reserved")]))
+    assert over["reason"] == "ECONOMIC_OVERALLOCATION"
+
+
+def test_r12_postgres_integral_decimal_and_zero_allocation():
+    result = project(**dict(BASE, split=dict(captured=Decimal("100.00"), host=Decimal("100"),
+                                               platform="0", developer=0, retained=Decimal(0)),
+                            disbursements=[dict(kind="host", amount=Decimal("100.000"), state="finalized")]))
+    assert result["remaining_amount"] == "0"
+    assert result["confirmation_verified"] is True

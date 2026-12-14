@@ -85,7 +85,26 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  await host.context().addCookies([{name,value:cookies[scenario*5],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
  const recovered=await open(0,width,height);
- try{await recovered.page.goto(base+'/account/games');const select=recovered.page.getByLabel('Rollin’ Stoned variant');await select.waitFor();await select.selectOption(variant);const resume=recovered.page.locator('a[href="/games/rollin-stoned/play?session='+id+'"]');await resume.waitFor();await resume.click();await ready(recovered.page);assert.equal((await read(recovered.page,id)).viewerSeat,0);}finally{await recovered.context.close();}
+ try{
+  const page=recovered.page;
+  await page.goto(base+'/account/games');
+  const select=page.getByLabel('Rollin’ Stoned variant');
+  await select.waitFor();
+  await select.selectOption(variant);
+  const resume=page.locator('[data-rs-my-games] a[href="/games/rollin-stoned/play?session='+id+'"]');
+  try{
+   await resume.waitFor({state:'visible'});
+   assert.equal(await select.inputValue(),variant);
+   await resume.click();
+   await ready(page);
+   assert.equal((await read(page,id)).viewerSeat,0);
+  }catch(error){
+   const diagnostic=await page.evaluate(()=>({path:location.pathname,variant:document.querySelector('[aria-label="Rollin’ Stoned variant"]')?.value??null,historyMounted:!!document.querySelector('[data-rs-my-games]'),resumeLinks:document.querySelectorAll('[data-rs-my-games] a').length})).catch(()=>null);
+   console.error('RS7 MY GAMES RECOVERY FAILURE '+JSON.stringify({n,variant,diagnostic}));
+   await writeFile(out+'/my-games-failure-'+n+'-'+variant+'.json',JSON.stringify({n,variant,diagnostic},null,2));
+   throw error;
+  }
+ }finally{await recovered.context.close();}
  const history=await host.request.get(api+'/classic-sessions/history-rollin-stoned');assert.equal(history.status(),200);const hist=(await history.json()).history;assert.equal(hist.matches.find(m=>m.id===id).variantId,variant);assert.equal(Object.keys(hist.variants).length,4);
  const other=await outsider.page.request.get(api+'/classic-sessions/history-rollin-stoned');assert.equal(other.status(),200);assert.ok(!(await other.json()).history.matches.some(m=>m.id===id));
  const msg='RS7 '+n+' '+variant+' <script>literal</script>';await host.locator('.classic-room-chat textarea').fill(msg);await host.getByRole('button',{name:'Send',exact:true}).click();

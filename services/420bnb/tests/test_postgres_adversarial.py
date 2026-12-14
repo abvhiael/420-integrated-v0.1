@@ -2139,6 +2139,20 @@ def test_bnb_r11_replacement_finality_notifications_and_process_restart(fixture_
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             assert c.execute("SELECT COUNT(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",
                              (reservation_id,)).fetchone()[0]==1
+        # R13: retain an immutable allocation and a previously delivered payout.
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("""INSERT INTO bnb_settlement_split
+                (reservation_id,pay_payment_id,chain_id,asset,captured_amount,
+                 host_recipient,platform_recipient,developer_recipient,host_amount,
+                 platform_amount,developer_amount,retained_amount,policy_version,canonical_split_id)
+                VALUES (%s,%s,420,'native:$420',1000000000000000000,
+                'host-wallet','platform-wallet','developer-wallet',700000000000000000,
+                150000000000000000,50000000000000000,100000000000000000,'r13-policy','r13-recovery-split')""",
+                (reservation_id,claims["pay_payment_id"]))
+            c.execute("""INSERT INTO bnb_pay_disbursement
+                (id,reservation_id,kind,pay_operation_id,recipient,amount,chain_id,asset,state,policy_version,pay_receipt_hash)
+                VALUES (%s,%s,'developer','r13-recovery-developer','developer-wallet',50000000000000000,420,'native:$420','finalized','r13-policy',%s)""",
+                (uuid4(),reservation_id,"0x"+"d"*64))
         reversal={"reservation_id":str(reservation_id),"pay_invoice_id":body["pay_invoice_id"],
                   "pay_attempt_id":"r11-revocation","failure_code":"reorg"}
         revocation={"pay_attempt_id":reversal["pay_attempt_id"],"failure_code":"reorg",
@@ -2222,12 +2236,16 @@ def test_bnb_r11_replacement_finality_notifications_and_process_restart(fixture_
             "original_pay_payment_id":claims["pay_payment_id"],
             "original_receipt_hash":claims["receipt_hash"],
             "replacement_finality_verified":True,"independent_dispute_resolution_verified":True,
-            "payout_release_verified":True}
+            "payout_release_verified":True,
+            "recovery_liabilities_reconciled":True,"canonical_split_id":"r13-recovery-split",
+            "replacement_same_economic_obligation_verified":True,
+            "recovery_ledger_sha256":hashlib.sha256(json.dumps([{"operation_id":"r13-recovery-developer","kind":"developer","amount":"50000000000000000","state":"finalized","recipient":"developer-wallet"}],sort_keys=True,separators=(",",":")).encode()).hexdigest()}
         def replace_finality(proof):
             return client.post("/v1/bnb/internal/pay/finality",json=replacement,headers={
                 "x-pay-authority-proof":sign(api.PayFinalityInput(**replacement),"finality",proof)})
         denied=replace_finality({**replacement_proof,"payout_release_verified":False})
         assert denied.status_code==409,denied.text
+        assert replace_finality({**replacement_proof,"recovery_ledger_sha256":"wrong"}).status_code==409
         accepted=replace_finality(replacement_proof)
         assert accepted.status_code==202,accepted.text
         assert accepted.json()["confirmed"] is True
@@ -2237,7 +2255,11 @@ def test_bnb_r11_replacement_finality_notifications_and_process_restart(fixture_
         assert current["receipt_hash"]==replacement["receipt_hash"]
         assert len(after)==len(before)+1
         assert {n["id"] for n in before} < {n["id"] for n in after}
-        assert client.get(f"/v1/bnb/reservations/{reservation_id}/settlement",headers=headers).json()["payout_suspended"] is False
+        settlement=client.get(f"/v1/bnb/reservations/{reservation_id}/settlement",headers=headers).json()
+        assert settlement["payout_suspended"] is False
+        assert settlement["captured_amount"]=="1000000000000000000"
+        assert settlement["finalized_amount"]=="50000000000000000"
+        assert settlement["available_funds"] is None
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             assert c.execute("SELECT count(*) FROM bnb_pay_finality_event WHERE reservation_id=%s",(reservation_id,)).fetchone()==(2,)
             assert c.execute("SELECT status FROM bnb_hold WHERE id=%s",(hold.json()["id"],)).fetchone()==("confirmed",)
@@ -2247,6 +2269,8 @@ def test_bnb_r11_replacement_finality_notifications_and_process_restart(fixture_
             c.execute("DELETE FROM bnb_pay_failure_event WHERE reservation_id=%s",(reservation_id,))
             c.execute("DELETE FROM bnb_pay_finality_event WHERE reservation_id=%s",
                       (reservation_id,))
+            c.execute("DELETE FROM bnb_pay_disbursement WHERE reservation_id=%s",(reservation_id,))
+            c.execute("DELETE FROM bnb_settlement_split WHERE reservation_id=%s",(reservation_id,))
             c.execute("DELETE FROM bnb_pay_intent WHERE reservation_id=%s",(reservation_id,))
             c.execute("DELETE FROM bnb_reservation WHERE property_id=%s",(pid,))
             c.execute("DELETE FROM bnb_booking_request WHERE property_id=%s",(pid,))

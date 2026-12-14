@@ -180,6 +180,7 @@ with sync_playwright() as p:
     guest=session.locator("#guest-reservations")
     expect(guest).to_contain_text("Confirmation withdrawn. Payment capture requires reconciliation.")
     expect(guest).to_contain_text("Payouts suspended.")
+    expect(guest).to_contain_text("Accounting only; available funds not verified.")
     expect(guest).to_contain_text("Payment finality withdrawn; reconciliation required")
     expect(guest.get_by_role("button",name="Cancel unpaid reservation")).to_have_count(0)
     expect(guest.get_by_role("button",name="Review authorized invoice in 420Pay")).to_have_count(0)

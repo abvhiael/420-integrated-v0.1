@@ -6,6 +6,7 @@ on:
       - 'services/bong-goggles-account-social/rs7_*'
       - 'services/bong-goggles-account-social/classic_sessions_http.go'
       - 'bong-goggles/web/core/rollin-stoned-history.js'
+      - 'bong-goggles/web/test/rollin-stoned-recovery-browser.mjs'
       - '.github/workflows/rs7-lifecycle.yml'
 permissions:
   contents: read
@@ -34,11 +35,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
       - run: |
           set -euo pipefail
           mkdir -p qualification/rs7
           go test -race -count=1 -run '^TestRS7VariantStatistics$' ./services/bong-goggles-account-social | tee qualification/rs7/unit.log
           go test -race -tags account420_integration -count=1 -v -run '^TestRS7AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee qualification/rs7/restart.log
+          go test -race -tags 'account420_integration rs7_acceptance' -count=1 -timeout=25m -v -run '^TestRS7AuthenticatedBrowser
+          node --check bong-goggles/web/core/rollin-stoned-history.js
+          git rev-parse HEAD > qualification/rs7/head.txt
+          sha256sum qualification/rs7/*.log qualification/rs7/*.png qualification/rs7/head.txt > qualification/rs7/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs7-lifecycle-evidence
+          path: qualification/rs7/
+ ./services/bong-goggles-account-social | tee qualification/rs7/browser.log
+          test "$(grep -c 'RS7 BROWSER PASS seats=' qualification/rs7/browser.log)" = 12
+          go vet ./services/bong-goggles-account-social
           go build ./cmd/bong-goggles-social
           node --check bong-goggles/web/core/rollin-stoned-history.js
           git rev-parse HEAD > qualification/rs7/head.txt

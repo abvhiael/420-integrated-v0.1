@@ -368,7 +368,7 @@ function messengerHandoff(requestId){
      if(!r.ok)throw Error("Messenger operation unavailable or rejected.");
      const result=await r.json();if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");return result;
    }
-   function needDevice(){if(!device||!device.registered)throw Error("Register this device first.");return device;}
+   function needDevice(){if(!device||!device.registered||device.rotation)throw Error("Register this device or finish its pending rotation first.");return device;}
    function confirmed(result){if(result.status!=="accepted")throw Error("Canonical operation not confirmed.");}
    function action(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",async()=>{if(busy)return;busy=true;b.disabled=true;const credential=proof.value;proof.value="";try{if(credential.length<32)throw Error("A scoped Wallet authorization is required.");await fn(credential);status.textContent="Operation confirmed by canonical service.";}catch{status.textContent="Operation not confirmed. Verify authorization, service availability and device state before retrying.";}finally{busy=false;b.disabled=false;}});controls.append(b);}
    action("Register / retry device",async p=>{
@@ -376,15 +376,39 @@ function messengerHandoff(requestId){
      confirmed(await op("register",{device:device.id,public_key:await bnbCrypto.publicKey(device.pair),revision:device.revision},p));
      const current=device;device=await bnbCrypto.store(scope,old=>old&&old.id===current.id?{...old,registered:true}:old);if(!device||!device.registered)throw Error("Device changed.");
    });
+   action("Rotate encryption key / retry",async p=>{
+     device=await bnbCrypto.store(scope);
+     if(!device||!device.registered||device.pending)throw Error("Finish the pending message before rotating.");
+     if(!device.rotation){
+       const pair=await bnbCrypto.keyPair(), current=device;
+       if(!Number.isSafeInteger(current.revision+1))throw Error("Revision exhausted.");
+       device=await bnbCrypto.store(scope,old=>old&&old.id===current.id&&old.revision===current.revision&&!old.pending?{...old,rotation:old.rotation||{pair,revision:old.revision+1}}:old);
+     }
+     if(!device||!device.rotation||device.pending)throw Error("Device state changed.");
+     const d=device, next=d.rotation;
+     confirmed(await op("rotate",{device:d.id,public_key:await bnbCrypto.publicKey(next.pair),revision:next.revision},p));
+     device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.rotation&&old.rotation.revision===next.revision?
+       {...old,pair:old.rotation.pair,revision:old.rotation.revision,rotation:null,previous:[...(old.previous||[]),{revision:old.revision,pair:old.pair}].slice(-8)}:old);
+     if(!device||device.rotation||device.revision!==next.revision)throw Error("Rotation state changed.");
+   });
    action("Request conversation",async p=>confirmed(await op("request",{device:needDevice().id},p)));
    action("Accept conversation",async p=>confirmed(await op("accept",{device:needDevice().id},p)));
+   action("Close conversation",async p=>confirmed(await op("close",{device:needDevice().id},p)));
+   action("List registered devices",async p=>{
+     const result=await op("devices",{device:needDevice().id},p);confirmed(result);
+     if(!Array.isArray(result.devices)||result.devices.length>100)throw Error("Invalid device list.");
+     messages.replaceChildren();
+     for(const d of result.devices){if(typeof d.device!=="string"||!Number.isSafeInteger(d.revision))throw Error("Invalid device.");const row=document.createElement("p");row.textContent=d.device+" · revision "+d.revision+" · "+(d.revoked===true?"revoked":"registered");messages.append(row);}
+   });
+   const notifications=field("Enable private notifications","checkbox"), mail=field("Enable private mail notices","checkbox");
+   action("Save notification preferences",async p=>confirmed(await op("preferences",{device:needDevice().id,notifications:notifications.checked,mail:mail.checked},p)));
    action("Send encrypted message / retry",async p=>{
-     const d=needDevice();
+     device=await bnbCrypto.store(scope);const d=needDevice();
      if(!d.pending){
        const keys=await op("keys",{device:d.id},p);
        if(keys.status!=="accepted"||keys.peer_subject!==ctx.peer_subject||typeof keys.public_key!=="string"||typeof keys.device!=="string"||!Number.isSafeInteger(keys.revision)||keys.revision<1)throw Error("Peer endpoint unavailable.");
        const envelope=await bnbCrypto.encrypt(d.pair.privateKey,keys.public_key,requestId,{device:d.id,recipient_device:keys.device,message_id:bnbCrypto.id(),sender_revision:d.revision,recipient_revision:keys.revision},body.value);
-       device=await bnbCrypto.store(scope,old=>old&&old.id===d.id?{...old,pending:old.pending||envelope}:old);
+       device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.revision===d.revision&&!old.rotation?{...old,pending:old.pending||envelope}:old);
        body.value="";
      }
      if(!device||!device.pending)throw Error("Device changed.");
@@ -397,18 +421,21 @@ function messengerHandoff(requestId){
      if(!Array.isArray(result.messages)||result.messages.length>100)throw Error("Invalid inbox.");
      messages.replaceChildren();
      for(const m of result.messages){
-       if(m.recipient_device!==d.id||m.recipient_revision!==d.revision||m.sender_subject!==ctx.peer_subject)continue;
-       const text=await bnbCrypto.decrypt(d.pair.privateKey,m.sender_public_key,requestId,m);
+       if(m.recipient_device!==d.id||m.sender_subject!==ctx.peer_subject)continue;
+       const revision=m.recipient_revision===d.revision?d:(d.previous||[]).find(x=>x.revision===m.recipient_revision);
+       if(!revision)continue;
+       const text=await bnbCrypto.decrypt(revision.pair.privateKey,m.sender_public_key,requestId,m);
        const entry=document.createElement("p");entry.textContent=text+" · "+m.message_id;
-       const ack=document.createElement("button");ack.type="button";ack.textContent="Acknowledge read";
-       ack.addEventListener("click",async()=>{const credential=proof.value;proof.value="";try{confirmed(await op("ack",{device:d.id,message_id:m.message_id,read:true},credential));ack.disabled=true;}catch{status.textContent="Receipt not confirmed.";}});messages.append(entry,ack);
+       messages.append(entry);
+       for(const read of [false,true]){const ack=document.createElement("button");ack.type="button";ack.textContent=read?"Acknowledge read":"Acknowledge delivery";
+       ack.addEventListener("click",async()=>{const credential=proof.value;proof.value="";try{confirmed(await op("ack",{device:d.id,message_id:m.message_id,read},credential));ack.disabled=true;}catch{status.textContent="Receipt not confirmed.";}});messages.append(ack);}
      }
    });
    action("Block participant",async p=>confirmed(await op("block",{device:needDevice().id,blocked:true},p)));
    action("Unblock participant",async p=>confirmed(await op("block",{device:needDevice().id,blocked:false},p)));
    action("Report message",async p=>confirmed(await op("report",{device:needDevice().id,message_id:reportId.value,reason:reason.value},p)));
    action("Delete message",async p=>confirmed(await op("delete",{device:needDevice().id,message_id:reportId.value},p)));
-   action("Revoke device",async p=>{const d=needDevice(),id=target.value||d.id;confirmed(await op("revoke",{device:id},p));if(id===d.id){device=await bnbCrypto.store(scope,old=>old&&old.id===id?null:old);messages.replaceChildren();}});
+   action("Revoke device",async p=>{device=await bnbCrypto.store(scope);const id=target.value||(device&&device.id);if(!id)throw Error("Enter the lost device ID.");confirmed(await op("revoke",{device:id},p));if(device&&id===device.id){device=await bnbCrypto.store(scope,old=>old&&old.id===id?null:old);messages.replaceChildren();}});
    panel.append(controls,messages);status.textContent="Device-local encryption available. Each action requires canonical Wallet authorization.";
   }catch{status.textContent="Encrypted Messenger is unavailable or not authorized.";open.disabled=false;}
  });

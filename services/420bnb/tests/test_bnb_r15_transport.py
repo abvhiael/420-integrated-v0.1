@@ -38,3 +38,24 @@ def test_signed_response_exact_request(monkeypatch,tamper):
 
 def test_notice_no_arbitrary_private_fields():
     with pytest.raises(HTTPException):t.notify("mail",{},"event-001","private message","x"*32)
+
+
+@pytest.mark.parametrize("operation",["close","devices","history"])
+def test_device_scoped_operations(operation):
+    t.validate(operation,{"device":"device-0001"})
+    with pytest.raises(ValueError):t.validate(operation,{"device":"device-0001","actor":"other"})
+
+def test_preferences_are_boolean_and_metadata_only():
+    p={"device":"device-0001","notifications":True,"mail":False}
+    t.validate("preferences",p)
+    with pytest.raises(ValueError):t.validate("preferences",{**p,"mail":"yes"})
+    with pytest.raises(ValueError):t.validate("preferences",{**p,"address":"private@example.invalid"})
+
+def test_rotate_requires_valid_public_point_and_positive_revision():
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
+    pub=ec.generate_private_key(ec.SECP256R1()).public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)
+    p={"device":"device-0001","public_key":base64.b64encode(pub).decode(),"revision":2}
+    t.validate("rotate",p)
+    with pytest.raises(ValueError):t.validate("rotate",{**p,"revision":0})
+    with pytest.raises(ValueError):t.validate("rotate",{**p,"private_key":"forbidden"})

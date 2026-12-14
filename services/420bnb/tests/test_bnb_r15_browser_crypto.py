@@ -14,7 +14,11 @@ def test_device_local_encryption_and_context_binding():
  const encrypted=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(b),"booking-1",e,"private text");
  if(encrypted.ciphertext.includes("private text"))throw Error("plaintext leak");
  if(await bnbCrypto.decrypt(b.privateKey,await bnbCrypto.publicKey(a),"booking-1",encrypted)!=="private text")throw Error("round trip");
- for(const [scope,env] of [["booking-2",encrypted],["booking-1",{...encrypted,message_id:"message-2"}]]){
+ const rotated=await bnbCrypto.keyPair();
+ const newer=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(rotated),"booking-1",{...e,recipient_revision:2},"after rotation");
+ if(await bnbCrypto.decrypt(rotated.privateKey,await bnbCrypto.publicKey(a),"booking-1",newer)!=="after rotation")throw Error("rotation round trip");
+ let wrong=false;try{await bnbCrypto.decrypt(b.privateKey,await bnbCrypto.publicKey(a),"booking-1",newer);}catch{wrong=true;}if(!wrong)throw Error("stale key accepted");
+ for(const [scope,env] of [["booking-2",encrypted],["booking-1",{...encrypted,message_id:"message-2"}],["booking-1",{...encrypted,recipient_revision:2}]]){
    let rejected=false;try{await bnbCrypto.decrypt(b.privateKey,await bnbCrypto.publicKey(a),scope,env);}catch{rejected=true;}
    if(!rejected)throw Error("binding bypass");
  }

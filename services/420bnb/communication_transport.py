@@ -41,14 +41,17 @@ def validate(operation,payload):
         need(all(token(payload[k]) for k in ("device","recipient_device","message_id")))
         need(all(type(payload[k]) is int and 0<payload[k]<2**53 for k in ("sender_revision","recipient_revision")))
         binary(payload["ciphertext"],17,16384);binary(payload["iv"],12,12)
-    elif operation=="register":
+    elif operation in ("register","rotate"):
         need(set(payload)=={"device","public_key","revision"} and token(payload["device"]))
         raw=binary(payload["public_key"],65,65)
         from cryptography.hazmat.primitives.asymmetric import ec
         ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(),raw)
         need(type(payload["revision"]) is int and 0<payload["revision"]<2**53)
-    elif operation in ("revoke","inbox","keys","request","accept"):
+    elif operation in ("revoke","inbox","keys","request","accept","close","devices","history"):
         need(set(payload)=={"device"} and token(payload["device"]))
+    elif operation=="preferences":
+        need(set(payload)=={"device","notifications","mail"} and token(payload["device"]))
+        need(type(payload["notifications"]) is bool and type(payload["mail"]) is bool)
     elif operation=="ack":
         need(set(payload)=={"device","message_id","read"} and token(payload["device"]) and token(payload["message_id"]) and type(payload["read"]) is bool)
     elif operation=="block":

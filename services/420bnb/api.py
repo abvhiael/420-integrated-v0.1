@@ -1007,7 +1007,7 @@ def canonical_messenger_authorization(request_id:UUID,authorization:str|None=Hea
     import communication_binding
     transport=communication_binding.binding("messenger")
     return {"schema":"bnb-messenger-context/v1","client_origin":transport["origin"],"context_id":str(request_id),
-            "peer_subject":peer,"transport_authority":"420Messenger",
+            "actor_subject":actor,"peer_subject":peer,"transport_authority":"420Messenger",
             "wallet_authorization_required":True,"delivery_confirmed":False}
 
 

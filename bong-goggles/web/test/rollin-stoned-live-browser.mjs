@@ -3,15 +3,17 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const {RS6_BASE:base,RS6_COOKIE_NAME:name,RS6_COOKIES:raw}=process.env;
 assert.ok(base?.startsWith('https://')&&name&&raw);
-const cookies=raw.split(',');assert.equal(cookies.length,5);
+const cookies=raw.split(',');assert.equal(cookies.length,60);
 const browser=await chromium.launch({headless:true});
 const out='../../qualification/rs6';await mkdir(out,{recursive:true});
 const api=base+'/social-api/v1',lobby=base+'/games/rooms/rollin-stoned';
-async function open(i,width,height){const context=await browser.newContext({viewport:{width,height},ignoreHTTPSErrors:true});await context.addCookies([{name,value:cookies[i],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);const page=await context.newPage();assert.equal((await page.request.get(api+'/me')).status(),200);return {context,page};}
+let scenario=0;
+async function open(i,width,height){const context=await browser.newContext({viewport:{width,height},ignoreHTTPSErrors:true});await context.addCookies([{name,value:cookies[scenario*5+i],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);const page=await context.newPage();assert.equal((await page.request.get(api+'/me')).status(),200);return {context,page};}
 async function read(p,id){const r=await p.request.get(api+'/classic-sessions/'+id);assert.equal(r.status(),200);return (await r.json()).session;}
 async function poll(fn,timeout=30000){const end=Date.now()+timeout;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,250));}throw Error('condition timed out');}
 try{
 for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe']){
+ scenario=([2,3,4].indexOf(n)*4)+['classic','double','triple','deluxe'].indexOf(variant);
  const human=variant==='classic'?n:variant==='double'?1:n-1;
  const width=n===2?1366:n===3?768:390,height=n===2?768:n===3?1024:844;
  const peers=await Promise.all(Array.from({length:human},(_,i)=>open(i,width,height)));const outsider=await open(4,width,height);
@@ -24,8 +26,8 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const room=host.url().split('/').at(-1),roomPath=api+'/classic-rooms/'+room;
  const roomRead=async p=>{const r=await p.request.get(roomPath);assert.equal(r.status(),200);return (await r.json()).room;};
  assert.equal((await roomRead(host)).variantId,variant);
- for(let i=1;i<human;i++){const p=peers[i].page;const link=p.locator('a[href="/games/rooms/'+room+'"]');await poll(async()=>{await p.goto(lobby);try{await link.waitFor({timeout:2500});return true;}catch{return false;}});await link.click();await p.waitForURL(base+'/games/rooms/'+room);await p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"] button').click();await poll(async()=> (await roomRead(p)).seats[i].controller==='human');}
- for(let i=human;i<n;i++){await host.reload();const bot=host.locator('[data-classic-room-action="bot"][data-room-seat="'+i+'"]');await bot.locator('select[name=difficulty]').selectOption(['easy','medium','hard'][(i-1)%3]);await bot.getByRole('button').click();await poll(async()=> (await roomRead(host)).seats[i].controller==='bot');}
+ for(let i=1;i<human;i++){const p=peers[i].page;const link=p.locator('a[href="/games/rooms/'+room+'"]');await poll(async()=>{await p.goto(lobby);try{await link.waitFor({timeout:2500});return true;}catch{return false;}});await link.click();await p.waitForURL(base+'/games/rooms/'+room);const changed=p.waitForResponse(r=>r.request().method()==='POST'&&r.url()===roomPath+'/change');await p.locator('[data-classic-room-action="join"][data-room-seat="'+i+'"] button').click();const joined=await changed;assert.equal(joined.status(),200,'join seat '+i+' rejected');await poll(async()=> (await roomRead(p)).seats[i].controller==='human');}
+ for(let i=human;i<n;i++){await host.reload();const bot=host.locator('[data-classic-room-action="bot"][data-room-seat="'+i+'"]');await bot.locator('select[name=difficulty]').selectOption(['easy','medium','hard'][(i-1)%3]);const changed=host.waitForResponse(r=>r.request().method()==='POST'&&r.url()===roomPath+'/change');await bot.getByRole('button').click();const response=await changed;const submitted=response.request().postDataJSON();assert.equal(submitted.action,'bot');assert.equal(submitted.seat,i);if(response.status()!==200){const current=await roomRead(host);throw Error('RS6 bot assignment rejected: '+JSON.stringify({status:response.status(),seat:i,revision:current.revision,submittedRevision:submitted.expectedRevision,controller:current.seats[i].controller}));}await poll(async()=> (await roomRead(host)).seats[i].controller==='bot');}
  await host.reload();await host.locator('[data-rs-room-start] button').click();await host.waitForURL(/\/games\/rollin-stoned\/play\?session=/);
  const url=host.url(),id=new URL(url).searchParams.get('session');for(const peer of peers.slice(1))await peer.page.goto(url);
  const ready=async p=>{await p.locator('.rs-live-board').waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};

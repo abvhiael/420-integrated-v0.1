@@ -5,6 +5,7 @@ package social
 import (
  "context"
  "encoding/json"
+ "fmt"
  "net/http"
  "net/http/httptest"
  "os"
@@ -21,6 +22,15 @@ func TestRS6AuthenticatedBrowser(t *testing.T){
  c:=bc05Login(t,h,broker,extraThird,"198.51.100.230")
  d:=bc05Login(t,h,broker,"40000000-4444-4444-8444-444444444444","198.51.100.231")
  outsider:=bc05Login(t,h,broker,"50000000-5555-4555-8555-555555555555","198.51.100.232")
+ // Give each matrix case independent authenticated principals. The shared
+ // production write budget must remain active; one user must not generate
+ // twelve matches worth of synthetic actions in a single rate window.
+ cookies:=[]string{a.Value,b.Value,c.Value,d.Value,outsider.Value}
+ for i:=5;i<60;i++{
+  subject,err:=newID();if err!=nil{t.Fatal(err)}
+  cookie:=bc05Login(t,h,broker,subject,fmt.Sprintf("198.51.100.%d",i+20))
+  cookies=append(cookies,cookie.Value)
+ }
  adapter,e:=NewRollinStonedRulesAdapter();if e!=nil{t.Fatal(e)}
  h.Sessions.Rules=func(game string)ClassicRule{if game==RollinStonedGameID{return adapter};return nil}
  if e=h.Sessions.EnableBots(map[string]ClassicBotPolicies{RollinStonedGameID:NewRollinStonedBotPolicies()});e!=nil{t.Fatal(e)}
@@ -53,7 +63,7 @@ func TestRS6AuthenticatedBrowser(t *testing.T){
  defer func(){cancel();<-done}()
  cmd:=exec.CommandContext(ctx,"node","test/rollin-stoned-live-browser.mjs")
  cmd.Dir=root
- cmd.Env=append(os.Environ(),"RS6_BASE="+server.URL,"RS6_COOKIE_NAME="+a.Name,"RS6_COOKIES="+strings.Join([]string{a.Value,b.Value,c.Value,d.Value,outsider.Value},","))
+ cmd.Env=append(os.Environ(),"RS6_BASE="+server.URL,"RS6_COOKIE_NAME="+a.Name,"RS6_COOKIES="+strings.Join(cookies,","))
  output,e:=cmd.CombinedOutput()
  if e!=nil{t.Fatalf("Chromium: %v\n%s",e,output)}
  t.Logf("%s",output)

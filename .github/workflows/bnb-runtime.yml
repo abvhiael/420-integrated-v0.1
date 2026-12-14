@@ -39,8 +39,17 @@ jobs:
           python-version: '3.12'
       - name: Exact SHA
         run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Classify exact-head qualification dependencies
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: python services/420bnb/qualification_scope.py --base "$BASE_SHA" --head "$HEAD_SHA" --event "$EVENT_NAME" --receipt artifacts/bnb-scope/scope.json
       - name: Install runtime dependencies
         run: python -m pip install -r services/420bnb/requirements.txt
+      - name: Qualification classifier regression
+        run: pytest -q services/420bnb/tests/test_qualification_scope.py
       - name: Transactional PostgreSQL schema qualification
         run: |
           python services/420bnb/migrate.py
@@ -55,10 +64,32 @@ jobs:
           BNB32_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: python services/420bnb/tests/prepare_tls_fixture.py
       - name: Migration ledger and parallel deployment tests
+        if: steps.scope.outputs.mode == 'full'
         run: pytest -q services/420bnb/tests/test_bnb214_operations.py
       - name: Runtime security and API tests
+        if: steps.scope.outputs.mode == 'full'
         run: pytest -q services/420bnb/tests
+      - name: Focused communication and shared security qualification
+        if: steps.scope.outputs.mode == 'focused'
+        env:
+          CLIENT: ${{ steps.scope.outputs.client }}
+          TRANSPORT: ${{ steps.scope.outputs.transport }}
+          DELIVERY: ${{ steps.scope.outputs.delivery }}
+        run: |
+          set -euo pipefail
+          cd services/420bnb
+          tests=(tests/test_bnb_r15_*.py tests/test_bnb213_security.py tests/test_bnb69_authority.py tests/test_bnb_r4_session_fencing.py)
+          if [[ "$TRANSPORT" == true || "$DELIVERY" == true ]]; then
+            tests+=(tests/test_bnb45_delivery.py tests/test_bnb58_notifications.py tests/test_bnb48_retention.py
+              tests/test_postgres_adversarial.py::test_bnb28_guest_message_nonce_privacy_and_closed_thread
+              tests/test_postgres_adversarial.py::test_bnb29_host_workspace_privacy_and_financial_scope)
+          fi
+          if [[ "$DELIVERY" == true ]]; then
+            tests+=(tests/test_bnb42_outbox.py tests/test_bnb53_consumers.py)
+          fi
+          pytest -q "${tests[@]}"
       - name: Isolated logical backup and restore integrity smoke
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           backup="$(mktemp)"
@@ -92,6 +123,7 @@ jobs:
       - name: Compile runtime module
         run: python -m py_compile services/420bnb/api.py
       - name: Build non-root BnB container from resolved immutable base
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           docker pull python:3.12-slim
@@ -102,10 +134,12 @@ jobs:
             -f services/420bnb/Dockerfile -t bnb-test:${{ github.sha }} .
           test "$(docker image inspect bnb-test:${{ github.sha }} --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "${{ github.event.pull_request.head.sha || github.sha }}"
       - name: Migrate from packaged non-root deploy image
+        if: steps.scope.outputs.mode == 'full'
         run: |
           docker run --rm --network host -e BNB_DATABASE_URL="$BNB_DATABASE_URL" \
             bnb-test:${{ github.sha }} python migrate.py
       - name: BNB-5.2 packaged worker rejects missing production bindings
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           if docker run --rm -e BNB_WORKER_SINK=local-validation -e BNB_DATABASE_URL=DO-NOT-PRINT bnb-test:${{ github.sha }} python worker.py > /tmp/bnb-worker-output 2>&1; then
@@ -114,6 +148,7 @@ jobs:
           grep -Fx WORKER_START_FAILED /tmp/bnb-worker-output
           if grep -F DO-NOT-PRINT /tmp/bnb-worker-output; then exit 1; fi
       - name: Container staging smoke (isolated CI PostgreSQL)
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           docker run -d --name bnb-smoke --network host \
@@ -154,6 +189,7 @@ jobs:
         run: python -c "from pathlib import Path; s=Path('web/bnb/index.html').read_text(); assert 'aria-live' in s and 'Payments' not in s.split('<script>')[0] or 'disabled' in s"
 
       - name: BNB-3.2 immutable web image and restricted static surface
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           docker build --build-arg "PYTHON_IMAGE=$BNB32_PYTHON_BASE" -f services/420bnb/Dockerfile.web -t bnb-web:${{ github.sha }} .
@@ -168,6 +204,7 @@ jobs:
           grep -Ei "content-security-policy:.*sha256-" /tmp/bnb-web-headers
           test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/production.py)" = 404
       - name: BNB-3.2 fail-closed packaged production command
+        if: steps.scope.outputs.mode == 'full'
         run: |
           set -euo pipefail
           if docker run --rm bnb-test:${{ github.sha }} python production.py validate > /tmp/bnb-production-output 2>&1; then
@@ -183,6 +220,7 @@ jobs:
             echo 'Production startup leaked input' >&2; exit 1
           fi
       - name: BNB-3.2 deployment topology and TLS ingress syntax
+        if: steps.scope.outputs.mode == 'full'
         env:
           BNB_API_IMAGE: example/api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
           BNB_WEB_IMAGE: example/web@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -220,6 +258,7 @@ jobs:
             "$ingress" caddy validate --config /etc/caddy/Caddyfile
 
       - name: Retain exact-source infrastructure build evidence
+        if: steps.scope.outputs.mode == 'full'
         env:
           QUALIFIED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -239,7 +278,16 @@ jobs:
           print(json.dumps(result,sort_keys=True))
           PY
       - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.mode == 'full'
         with:
           name: bnb32-infrastructure-${{ github.event.pull_request.head.sha || github.sha }}
           path: artifacts/bnb32/build-evidence.json
+          retention-days: 7
+      - name: Retain exact-head dependency selection
+        if: always() && steps.scope.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnb-runtime-scope-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/bnb-scope/scope.json
+          if-no-files-found: error
           retention-days: 7

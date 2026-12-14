@@ -46,6 +46,12 @@ func TestRS6PostgreSQLMultiplayer(t *testing.T){
  if e=sessions.VerifyRules(ctx,session.ID);e!=nil{t.Fatal("journal",e)}
  restarted,e:=NewClassicSessions(store,rooms,func(game string)ClassicRule{if game==RollinStonedGameID{return a};return nil});if e!=nil{t.Fatal(e)}
  recovered,e:=restarted.Get(ctx,ids[seat],session.ID);if e!=nil||recovered.Sequence!=next.Sequence{t.Fatal("restart recovery",e)}
+ // Close each qualified match through the authoritative lifecycle, not by deleting rows.
+ request,e=newID();if e!=nil{t.Fatal(e)}
+ ended,e:=sessions.Act(ctx,ids[0],session.ID,ClassicSessionAction{RequestID:request,Action:"resign",ExpectedSequence:next.Sequence+1});if e!=nil||ended.Status!="resigned"{t.Fatal("terminal cleanup",e)}
+ if e=sessions.VerifyRules(ctx,session.ID);e!=nil{t.Fatal("terminal journal",e)}
+ var active int
+ if e=db.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_rooms WHERE host=$1 AND status IN ('open','ready','in_game')",ids[0]).Scan(&active);e!=nil||active!=0{t.Fatal("room quota not released",active,e)}
  t.Logf("RS6 PostgreSQL seats=%d format=%s sequence=%d",n,format,next.Sequence)
  }
  }

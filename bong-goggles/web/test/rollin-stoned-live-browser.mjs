@@ -44,6 +44,11 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  for(const peer of peers){await peer.page.locator('.classic-room-chat li').filter({hasText:msg}).waitFor();assert.equal(await peer.page.locator('.classic-room-chat li script').count(),0);}
  assert.equal((await outsider.page.request.get(roomPath+'/chat')).status(),404);
  for(let i=0;i<human;i++)await peers[i].page.screenshot({path:out+'/'+n+'-'+variant+'-'+i+'.png'});
+ // Release the host's active-room quota through the real session API.
+ const final=await read(host,id);
+ const ended=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:{requestId:crypto.randomUUID(),expectedSequence:final.sequence+1,action:'resign'}});
+ assert.equal(ended.status(),200);assert.equal((await ended.json()).session.status,'resigned');
+ assert.equal((await roomRead(host)).status,'completed');
  console.log('RS6 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);
  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
 }

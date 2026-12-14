@@ -962,6 +962,12 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
             "recovery_notices":recovery_notices.get(x[0],[])} for x in rows]
 
 
+def require_legacy_message_transport():
+    # Never expose application-local plaintext in production. A separately
+    # qualified canonical Messenger client is required for production messaging.
+    if os.getenv("BNB_ENV")=="production":
+        raise HTTPException(503,"CANONICAL_MESSENGER_REQUIRED")
+
 def message_thread_scope(c,request_id,actor):
     """Current request participant or independent valid handle_requests grant."""
     property_ref=c.execute("SELECT property_id FROM bnb_booking_request WHERE id=%s",(request_id,)).fetchone()
@@ -984,6 +990,7 @@ def message_thread_scope(c,request_id,actor):
 
 @app.get("/v1/bnb/booking-requests/{request_id}/messages")
 def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
+    require_legacy_message_transport()
     _session_proof=session_proof(authorization)
     actor=_session_proof["subject"]
     with db() as c:
@@ -998,6 +1005,7 @@ def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
 @app.post("/v1/bnb/booking-requests/{request_id}/messages",status_code=201)
 def send_guest_message(request_id:UUID,payload:GuestMessageInput,
                        authorization:str|None=Header(None)):
+    require_legacy_message_transport()
     _session_proof=session_proof(authorization)
     actor=_session_proof["subject"]
     if not payload.body.strip():raise HTTPException(422,"EMPTY_MESSAGE")
@@ -1035,6 +1043,7 @@ def send_guest_message(request_id:UUID,payload:GuestMessageInput,
 def message_delivery(request_id:UUID,device_id:str,limit:int=50,
                      authorization:str|None=Header(None)):
     """Authenticated, read-only multi-device recovery without public delivery."""
+    require_legacy_message_transport()
     _session_proof=session_proof(authorization)
     actor=_session_proof["subject"]
     if not 8<=len(device_id)<=128 or limit<1 or limit>100:
@@ -1066,6 +1075,7 @@ class MessageDeliveryAck(BaseModel):
 @app.post("/v1/bnb/booking-requests/{request_id}/messages/delivery/ack")
 def acknowledge_message_delivery(request_id:UUID,payload:MessageDeliveryAck,
                                  authorization:str|None=Header(None)):
+    require_legacy_message_transport()
     _session_proof=session_proof(authorization)
     actor=_session_proof["subject"]
     with db() as c:

@@ -1,4 +1,14 @@
 -- Preserve previously qualified formats; admit only canonical sealed Dominoes formats.
+-- The startup runner replays all migrations. Preserve an already validated
+-- RS identity/format constraint rather than narrowing it over durable rows.
+DO $rs_replay$
+BEGIN
+ IF NOT EXISTS (
+  SELECT 1 FROM pg_constraint
+  WHERE conrelid = 'bg_account_social.classic_rooms'::regclass
+    AND conname = 'classic_rooms_word_salad_format_check'
+    AND convalidated AND position('rollin-stoned' in pg_get_constraintdef(oid)) > 0
+ ) THEN
 ALTER TABLE bg_account_social.classic_rooms
  DROP CONSTRAINT IF EXISTS classic_rooms_word_salad_format_check;
 ALTER TABLE bg_account_social.classic_rooms
@@ -20,3 +30,6 @@ ALTER TABLE bg_account_social.classic_rooms
      AND (split_part(format, ':', 2) = 'individual' OR seat_count = 4)
    )
  );
+ END IF;
+END;
+$rs_replay$;

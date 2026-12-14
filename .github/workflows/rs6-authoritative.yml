@@ -6,6 +6,8 @@ on:
       - 'cmd/bong-goggles-social/rollin_stoned_activation.go'
       - '.github/workflows/rs6-authoritative.yml'
       - 'services/bong-goggles-account-social/rs6_*'
+      - 'services/bong-goggles-account-social/migrations/*.sql'
+      - 'services/bong-goggles-account-social/store.go'
       - 'bong-goggles/web/core/rollin-stoned-*'
       - 'bong-goggles/web/test/rollin-stoned-live-browser.mjs'
   workflow_dispatch:

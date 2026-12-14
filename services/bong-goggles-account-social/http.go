@@ -236,7 +236,12 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
    deny(w,403);return
   }
  }else if r.URL.RawQuery!=""&&r.URL.Path!="/v1/feed"&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-sessions/")&&(strings.HasSuffix(r.URL.Path,"/events")||strings.HasSuffix(r.URL.Path,"/backgammon-history")))&&!(strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat")){deny(w,400);return}
- ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
+ // Rollin Stoned history replays complete durable journals, including cold
+ // process starts. Give this account-bound read a distinct bounded deadline;
+ // preserve the standard eight-second deadline for all other requests.
+ timeout:=8*time.Second
+ if r.Method=="GET"&&r.URL.Path=="/v1/classic-sessions/history-rollin-stoned"{timeout=30*time.Second}
+ ctx,cancel:=context.WithTimeout(r.Context(),timeout);defer cancel()
  cookie:=getCookie(r,sessionCookieName)
  viewer,e:=h.SignOn.Verify(ctx,cookie)
  if errors.Is(e,ErrForbidden)||errors.Is(e,ErrInvalid){deny(w,401);return}

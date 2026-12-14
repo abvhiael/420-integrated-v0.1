@@ -10,6 +10,7 @@ import (
  "reflect"
  "testing"
  "os"
+ "time"
 )
 
 // Every scorecard is produced through the authoritative action API, never
@@ -26,9 +27,11 @@ func TestRS7CompletedMatchStatistics(t *testing.T){
  who:=[]string{}
  for _,cookie:=range []*http.Cookie{host,peer}{id,err:=h.SignOn.Verify(ctx,cookie.Value);if err!=nil{t.Fatal(err)};who=append(who,id)}
  history:=func(cookie *http.Cookie)RSHistory{
+  started:=time.Now()
   req:=httptest.NewRequest("GET","https://bonggoggles.420integrated.org/v1/classic-sessions/history-rollin-stoned",nil)
   req.AddCookie(cookie);w:=httptest.NewRecorder();h.ServeHTTP(w,req)
-  if w.Code!=200{t.Fatalf("history %d %s",w.Code,w.Body.String())}
+  if w.Code!=200{t.Fatalf("history %d after %s: %s",w.Code,time.Since(started),w.Body.String())}
+  t.Logf("RS7 history latency=%s",time.Since(started))
   var r struct{History RSHistory};if err:=json.Unmarshal(w.Body.Bytes(),&r);err!=nil{t.Fatal(err)};return r.History
  }
  expected:=map[string]map[string]any{}
@@ -85,5 +88,7 @@ func TestRS7CompletedMatchStatistics(t *testing.T){
  for _,s:=range history(outsider).Variants{if s.GamesPlayed!=0{t.Fatal("outsider statistics leak")}}
  restarted,err:=NewClassicSessions(store,h.Sessions.Rooms,h.Sessions.Rules);if err!=nil{t.Fatal(err)}
  h.Sessions=restarted
+ t.Log("RS7 cold service: reverify all eight durable journals via authenticated HTTP")
  verify(history(host))
+ t.Log("RS7 COLD HISTORY PASS matches=8 variants=4")
 }

@@ -80,7 +80,7 @@ func(s *ClassicSessions) RollinStonedHistory(ctx context.Context,viewer string)(
   seat,err:=s.participant(ctx,tx,r.RoomID,viewer);if err!=nil{return out,err}
   rule,err:=s.rule(r.GameID,r.RulesVersion,r.RulesHash);if err!=nil{return out,err}
   a,ok:=rule.(*RulesAdapter);if !ok{return out,ErrUnavailable}
-  if err=s.verifyRulesTx(ctx,tx,r,a);err!=nil{return out,ErrUnavailable}
+  if err=s.verifyRulesTx(ctx,tx,r,a);err!=nil{if ctx.Err()!=nil{return out,ctx.Err()};return out,ErrUnavailable}
   f,err:=a.decode(r.State);if err!=nil{return out,err}
   state,err:=rsDecode(f);if err!=nil{return out,err}
   stats:=out.Variants[f.Variant];if stats==nil||seat<0||seat>=len(state.Cards){return out,ErrUnavailable}

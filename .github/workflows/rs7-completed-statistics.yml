@@ -4,6 +4,9 @@ on:
     paths:
       - 'services/bong-goggles-account-social/rs7_completed_statistics_integration_test.go'
       - '.github/workflows/rs7-completed-statistics.yml'
+      - 'services/bong-goggles-account-social/classic_rollin_stoned_history.go'
+      - 'services/bong-goggles-account-social/http.go'
+      - 'services/bong-goggles-account-social/classic_rules_replay.go'
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +40,7 @@ jobs:
           git rev-parse HEAD > qualification/rs7-statistics/head.txt
           go test -race -tags account420_integration -count=1 -timeout=35m -v -run '^TestRS7CompletedMatchStatistics$' ./services/bong-goggles-account-social | tee qualification/rs7-statistics/statistics.log
           test "$(grep -c 'RS7 COMPLETED variant=' qualification/rs7-statistics/statistics.log)" = 4
+          grep -F 'RS7 COLD HISTORY PASS matches=8 variants=4' qualification/rs7-statistics/statistics.log
           grep -F -- '--- PASS: TestRS7CompletedMatchStatistics' qualification/rs7-statistics/statistics.log
           sha256sum qualification/rs7-statistics/*.log qualification/rs7-statistics/head.txt > qualification/rs7-statistics/SHA256SUMS
           sha256sum -c qualification/rs7-statistics/SHA256SUMS

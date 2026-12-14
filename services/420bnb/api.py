@@ -758,7 +758,7 @@ def revoke_travel_jurisdiction_policy(payload:TravelBindingProof):
 
 
 @app.get("/v1/bnb/travel/authorized")
-def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
+def travel_authorized_listings(place_id:str,response:Response,limit:int=20,x_discovery_nonce:str|None=Header(None)):
     require_capability("discovery")
     """Only current approved property/place bindings with active allowed policy."""
     response.headers["Cache-Control"]="no-store, private"
@@ -784,7 +784,7 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
             AND e.effective_at<=now() AND e.expires_at>now()
             ORDER BY p.id LIMIT %s""",
             (place_id,place["region"],place["country"],limit)).fetchall()
-    return {"version":"bnb-travel-authorized/v1","nonbinding":True,
+    payload={"version":"bnb-travel-authorized/v1","nonbinding":True,
             "transaction_enabled":False,"place_id":place_id,
             "map_precision":"region_only","listings":[
                 {"property_id":str(row[0]),"title":row[1],
@@ -792,6 +792,10 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20):
                  "map_marker":({"latitude":row[4]+0.5,"longitude":row[5]+0.5,"precision":"coarse_1_degree_grid"} if row[4] is not None and row[5] is not None else None),
                  "booking_handoff":{"method":"GET","path":"/v1/bnb/listings/"+str(row[0]),"side_effects":False}}
                 for row in rows]}
+    if x_discovery_nonce is not None:
+        from discovery_provenance import signed_response
+        return signed_response(payload,x_discovery_nonce,"travel:"+place_id+":"+str(limit))
+    return payload
 
 
 @app.get("/v1/bnb/reputation/public/{property_id}")

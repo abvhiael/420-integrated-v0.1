@@ -31,6 +31,7 @@ COPY services/420bnb/worker.py /app/worker.py
 COPY services/420bnb/pricing.py /app/pricing.py
 COPY services/420bnb/economic_quote.py /app/economic_quote.py
 COPY services/420bnb/travel_location.py /app/travel_location.py
+COPY services/420bnb/discovery_provenance.py /app/discovery_provenance.py
 USER bnb
 EXPOSE 8080
 CMD ["uvicorn","api:app","--host","0.0.0.0","--port","8080","--no-proxy-headers"]

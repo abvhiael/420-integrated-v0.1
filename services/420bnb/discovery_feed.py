@@ -27,7 +27,7 @@ def _safe(conn,pid,revision,payload):
     # Journal identity/revision never changes. A stale visible entry becomes a redacted
     # tombstone; source_digest remains provenance, payload_digest binds returned content.
     row=conn.execute('SELECT version FROM bnb_property WHERE id=%s',(pid,)).fetchone()
-    eligible=discovery_sync._eligible(conn,pid) if row else None
+    eligible=discovery_sync._eligible(conn,pid) if row and discovery_sync.property_authority.eligible(conn,pid) else None
     same=eligible and payload.get('visible') is True and (
         payload.get('property_version'),payload.get('title'),payload.get('public_region'),
         payload.get('capacity'),payload.get('place_id'),payload.get('jurisdiction_id')) == (

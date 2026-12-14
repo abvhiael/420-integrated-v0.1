@@ -14,9 +14,14 @@ import subprocess
 API = "services/420bnb/api.py"
 UI = "web/bnb/index.html"
 PREFIX = "services/420bnb/"
-TRANSPORT = {PREFIX + "communication_binding.py", PREFIX + "communication_transport.py"}
-DELIVERY = {PREFIX + "notification_delivery.py"}
+TRANSPORT = {PREFIX + "communication_binding.py", PREFIX + "communication_transport.py",
+             PREFIX + "messenger_chain.py", PREFIX + "messenger_service.py"}
+DELIVERY = {PREFIX + "notification_delivery.py", PREFIX + "messenger_delivery_worker.py",
+            PREFIX + "messenger_journal.py"}
 TESTS = {
+    PREFIX + "tests/test_bnb_r15_service.py": "transport",
+    PREFIX + "tests/test_bnb_r15_messenger_journal.py": "delivery",
+    PREFIX + "tests/test_bnb_r15_delivery_worker.py": "delivery",
     PREFIX + "tests/test_bnb_r15_binding.py": "transport",
     PREFIX + "tests/test_bnb_r15_transport.py": "transport",
     PREFIX + "tests/test_bnb_r15_privacy.py": "transport",
@@ -74,6 +79,8 @@ def classify(changes, read):
     for status, path in changes:
         if status not in ("A", "M"):
             return "full", [], "deletion or nonordinary change"
+        if path.startswith(("internal/bnbnotice/", "notifications/", "mail/", "wallet/", "contracts/src/messenger/")):
+            return "full", [], "shared service authority requires consumer qualification"
         if path in TRANSPORT:
             groups.add("transport")
         elif path in DELIVERY:

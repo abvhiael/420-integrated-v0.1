@@ -58,6 +58,7 @@ func (s *Service) ConfigureDeliveryAPI(api *DeliveryAPI) error {
 }
 func (s *Service) Handler() http.Handler {
 	mux := http.NewServeMux()
+ mux.HandleFunc("POST /v1/bnb/communication",s.bnb)
  if s.deliveryAPI!=nil {
   mux.Handle("/v1/deliveries",s.readyDeliveryHandler())
   mux.Handle("/v1/deliveries/",s.readyDeliveryHandler())

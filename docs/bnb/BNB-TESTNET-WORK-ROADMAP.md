@@ -216,3 +216,7 @@ Repository implementation separates immediate Pay distribution (SettlementRouter
 
 ### BNB-R14 — Discovery provenance
 Repository candidate: manifest-bound nonce-signed Travel discovery, revisioned authenticated property pull for Search/Location/Travel, current authority checks and redacted withdrawals. Retain existing durable discovery journal and consumer fences. Independent official Registry/checkpoint and service deployment acceptance remains open; no on-chain verification claim or new transaction authority. Qualification pending.
+
+### BNB-R15 — Encrypted communication and recovery
+
+Open. See the [communication acceptance register](BNB-R15-COMMUNICATION-BOUNDARY.md) for implementation scope, dependencies and release evidence. Local EVM execution cannot authorize testnet activation.

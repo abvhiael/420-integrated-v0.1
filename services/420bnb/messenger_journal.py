@@ -45,6 +45,7 @@ class Journal:
                 lease_until INTEGER NOT NULL DEFAULT 0, lease_token TEXT,
                 state TEXT NOT NULL DEFAULT 'pending', receipt TEXT,
                 PRIMARY KEY(event_id,channel));
+            CREATE TABLE IF NOT EXISTS notice_kind(event_id TEXT PRIMARY KEY,kind TEXT NOT NULL);
             """)
 
     @contextmanager
@@ -54,6 +55,7 @@ class Journal:
         try:
             db.execute("PRAGMA busy_timeout=10000")
             db.execute("PRAGMA synchronous=FULL")
+            db.execute("PRAGMA secure_delete=ON")
             db.execute("BEGIN IMMEDIATE")
             yield db
             db.commit()
@@ -165,7 +167,8 @@ class Journal:
                 return None
             token=secrets.token_hex(32)
             db.execute("UPDATE notice SET lease_until=?,lease_token=?,attempts=attempts+1 WHERE event_id=? AND channel=?",(now+lease,token,row["event_id"],row["channel"]))
-            return {"event_id":row["event_id"],"channel":row["channel"],"recipient":row["recipient"],"lease_token":token}
+            kind=db.execute("SELECT kind FROM notice_kind WHERE event_id=?",(row["event_id"],)).fetchone()
+            return {"kind":kind[0] if kind else "message_available","event_id":row["event_id"],"channel":row["channel"],"recipient":row["recipient"],"lease_token":token}
 
     def finish_notice(self, claim, now, verify_delivery):
         """Only authenticated provider acceptance can settle a notice.

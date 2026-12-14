@@ -352,31 +352,70 @@ function messengerHandoff(requestId){
    if(!response.ok)throw Error("Encrypted Messenger is unavailable or not authorized.");
    const ctx=await response.json();
    if(ctx.schema!=="bnb-messenger-context/v1"||ctx.context_id!==requestId||ctx.transport_authority!=="420Messenger"||ctx.wallet_authorization_required!==true||typeof ctx.actor_subject!=="string"||typeof ctx.peer_subject!=="string")throw Error("Invalid Messenger context.");
-   const scope=JSON.stringify([ctx.actor_subject,requestId]);
+   const scope=JSON.stringify([ctx.actor_subject,ctx.chain_id]);
+   panel.style.overflowWrap="anywhere";
+   panel.style.minWidth="0";
    let device=await bnbCrypto.store(scope);
+   if(!device){
+     const prior=await bnbCrypto.store(JSON.stringify([ctx.actor_subject,requestId]));
+     if(prior)device=await bnbCrypto.store(scope,old=>old||{...prior,pendingContext:prior.pending?requestId:null});
+   }
    const controls=document.createElement("div"), messages=document.createElement("div");
    const field=(label,type)=>{const l=document.createElement("label"),v=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")v.type=type;l.textContent=label;l.append(v);controls.append(l);return v;};
-   const proof=field("Scoped Messenger authorization (Wallet-approved bearer, not a private key)","password");proof.autocomplete="off";
+   const wallet=window.ethereum;
+   if(!wallet?.request||!Number.isSafeInteger(ctx.chain_id)||!/[a-f0-9]{64}/.test(ctx.manifest_sha256))throw Error("Connect Wallet.");
+   const check=()=>{if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");};
+   const hex=v=>"0x"+Array.from(new TextEncoder().encode(v),x=>x.toString(16).padStart(2,"0")).join("");
+   const methods={register:["95083065",3],rotate:["95083065",3],revoke:["95083065",3],request:["a29b1b3d",3],accept:["33146b7d",2],close:["8a345eee",2],send:["fa6b357d",5],ack:["2f2b120a",3],block:["e3027216",3]};
+   async function identity(){
+     check();
+     const [from]=await wallet.request({method:"eth_requestAccounts"});
+     if(!from||Number(await wallet.request({method:"eth_chainId"}))!==ctx.chain_id)throw Error("Wallet chain mismatch.");
+     check();return from;
+   }
    const body=field("Encrypted message","textarea");body.maxLength=16000;
    const target=field("Device ID to revoke","text");
    const reportId=field("Message ID to report or delete","text");
    const reason=document.createElement("select");reason.setAttribute("aria-label","Report reason");for(const x of ["harassment","fraud","spam","other"]){const o=document.createElement("option");o.value=x;o.textContent=x;reason.append(o);}controls.append(reason);
    let busy=false;
-   async function op(operation,payload,credential){
-     if(hostProof!==session||!panel.isConnected)throw Error("Sign in again.");
-     const r=await fetch(route+"operation",{method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store",body:JSON.stringify({operation,payload,wallet_proof:credential})});
-     if(!r.ok)throw Error("Messenger operation unavailable or rejected.");
-     const result=await r.json();if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");return result;
+   async function op(operation,payload){
+     const from=await identity();
+     async function submit(){
+       const expiry=Math.floor(Date.now()/1000)+110,salt=crypto.randomUUID().replaceAll("-","");
+       const message=JSON.stringify(["420BnB Messenger v1",ctx.chain_id,ctx.manifest_sha256,requestId,ctx.actor_subject,ctx.peer_subject,operation,Object.keys(payload).sort().map(k=>[k,payload[k]]),expiry,salt]).replace(/[^ -~]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+       const signature=await wallet.request({method:"personal_sign",params:[hex(message),from]});
+       check();
+       const wallet_proof=btoa(JSON.stringify([expiry,salt,signature]));
+       const r=await fetch(route+"operation",{method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store",body:JSON.stringify({operation,payload,wallet_proof})});
+       if(!r.ok)throw Error("Messenger operation rejected.");
+       const result=await r.json();check();return result;
+     }
+     const result=await submit();
+     if(result.status!=="wallet_transaction")return result;
+     const {to,data}=result.transaction,[selector,count]=methods[operation];
+     if(!/^0x[a-f0-9]{40}$/.test(to)||!/^0x[a-f0-9]+$/.test(data)||!data.startsWith("0x"+selector)||data.length!==10+64*count||await identity()!==from)throw Error("Invalid transaction.");
+     const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to,data,chainId:"0x"+ctx.chain_id.toString(16)}]});
+     for(let i=0;i<60;i++){
+       check();status.textContent="Waiting for finalized Wallet transaction…";
+       const receipt=await wallet.request({method:"eth_getTransactionReceipt",params:[hash]});
+       if(receipt){
+         if(receipt.status!=="0x1")throw Error("Transaction rejected.");
+         const block=await wallet.request({method:"eth_getBlockByNumber",params:["finalized",false]});
+         if(block&&BigInt(block.number)>=BigInt(receipt.blockNumber)){check();return submit();}
+       }
+       await new Promise(resolve=>setTimeout(resolve,2000));
+     }
+     throw Error("Retry after finality.");
    }
    function needDevice(){if(!device||!device.registered||device.rotation)throw Error("Register this device or finish its pending rotation first.");return device;}
    function confirmed(result){if(result.status!=="accepted")throw Error("Canonical operation not confirmed.");}
-   function action(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",async()=>{if(busy)return;busy=true;b.disabled=true;const credential=proof.value;proof.value="";try{if(credential.length<32)throw Error("A scoped Wallet authorization is required.");await fn(credential);status.textContent="Operation confirmed by canonical service.";}catch{status.textContent="Operation not confirmed. Verify authorization, service availability and device state before retrying.";}finally{busy=false;b.disabled=false;}});controls.append(b);}
-   action("Register / retry device",async p=>{
+   function action(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",async()=>{if(busy)return;busy=true;b.disabled=true;try{device=await bnbCrypto.store(scope);await fn();status.textContent="Operation confirmed by canonical service.";}catch{status.textContent="Operation not confirmed. Verify authorization, service availability and device state before retrying.";}finally{busy=false;b.disabled=false;}});controls.append(b);}
+   action("Register / retry device",async()=>{
      if(!device){const pair=await bnbCrypto.keyPair();const candidate={id:bnbCrypto.id(),revision:1,pair,registered:false};device=await bnbCrypto.store(scope,old=>old||candidate);}
-     confirmed(await op("register",{device:device.id,public_key:await bnbCrypto.publicKey(device.pair),revision:device.revision},p));
+     confirmed(await op("register",{device:device.id,public_key:await bnbCrypto.publicKey(device.pair),revision:device.revision}));
      const current=device;device=await bnbCrypto.store(scope,old=>old&&old.id===current.id?{...old,registered:true}:old);if(!device||!device.registered)throw Error("Device changed.");
    });
-   action("Rotate encryption key / retry",async p=>{
+   action("Rotate encryption key / retry",async()=>{
      device=await bnbCrypto.store(scope);
      if(!device||!device.registered||device.pending)throw Error("Finish the pending message before rotating.");
      if(!device.rotation){
@@ -386,38 +425,64 @@ function messengerHandoff(requestId){
      }
      if(!device||!device.rotation||device.pending)throw Error("Device state changed.");
      const d=device, next=d.rotation;
-     confirmed(await op("rotate",{device:d.id,public_key:await bnbCrypto.publicKey(next.pair),revision:next.revision},p));
+     confirmed(await op("rotate",{device:d.id,public_key:await bnbCrypto.publicKey(next.pair),revision:next.revision}));
      device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.rotation&&old.rotation.revision===next.revision?
-       {...old,pair:old.rotation.pair,revision:old.rotation.revision,rotation:null,previous:[...(old.previous||[]),{revision:old.revision,pair:old.pair}].slice(-8)}:old);
+       {...old,pair:old.rotation.pair,revision:old.rotation.revision,rotation:null,previous:[...(old.previous||[]),{revision:old.revision,pair:old.pair}]}:old);
      if(!device||device.rotation||device.revision!==next.revision)throw Error("Rotation state changed.");
    });
-   action("Request conversation",async p=>confirmed(await op("request",{device:needDevice().id},p)));
-   action("Accept conversation",async p=>confirmed(await op("accept",{device:needDevice().id},p)));
-   action("Close conversation",async p=>confirmed(await op("close",{device:needDevice().id},p)));
-   action("List registered devices",async p=>{
-     const result=await op("devices",{device:needDevice().id},p);confirmed(result);
+   action("Request conversation",async()=>confirmed(await op("request",{device:needDevice().id})));
+   action("Accept conversation",async()=>confirmed(await op("accept",{device:needDevice().id})));
+   action("Close conversation",async()=>confirmed(await op("close",{device:needDevice().id})));
+   action("List registered devices",async()=>{
+     const result=await op("devices",{device:needDevice().id});confirmed(result);
      if(!Array.isArray(result.devices)||result.devices.length>100)throw Error("Invalid device list.");
      messages.replaceChildren();
      for(const d of result.devices){if(typeof d.device!=="string"||!Number.isSafeInteger(d.revision))throw Error("Invalid device.");const row=document.createElement("p");row.textContent=d.device+" · revision "+d.revision+" · "+(d.revoked===true?"revoked":"registered");messages.append(row);}
    });
    const notifications=field("Enable private notifications","checkbox"), mail=field("Enable private mail notices","checkbox");
-   action("Save notification preferences",async p=>confirmed(await op("preferences",{device:needDevice().id,notifications:notifications.checked,mail:mail.checked},p)));
-   action("Send encrypted message / retry",async p=>{
+   action("Save notification preferences",async()=>confirmed(await op("preferences",{device:needDevice().id,notifications:notifications.checked,mail:mail.checked})));
+   action("Send encrypted message / retry",async()=>{
      device=await bnbCrypto.store(scope);const d=needDevice();
+     if(d.pending&&d.pendingContext!==requestId)throw Error("Pending in another conversation.");
      if(!d.pending){
-       const keys=await op("keys",{device:d.id},p);
+       const keys=await op("keys",{device:d.id});
        if(keys.status!=="accepted"||keys.peer_subject!==ctx.peer_subject||typeof keys.public_key!=="string"||typeof keys.device!=="string"||!Number.isSafeInteger(keys.revision)||keys.revision<1)throw Error("Peer endpoint unavailable.");
-       const envelope=await bnbCrypto.encrypt(d.pair.privateKey,keys.public_key,requestId,{device:d.id,recipient_device:keys.device,message_id:bnbCrypto.id(),sender_revision:d.revision,recipient_revision:keys.revision},body.value);
-       device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.revision===d.revision&&!old.rotation?{...old,pending:old.pending||envelope}:old);
+       const targets=keys.devices;
+       if(!Array.isArray(targets)||!targets.length||targets.length>100||new Set(targets.map(k=>k.device)).size!==targets.length)throw Error("Invalid endpoints.");
+       const pending=[],plain=body.value;
+       for(const k of targets){
+         if(!Number.isSafeInteger(k.revision)||k.revision<1)throw Error("Invalid endpoint.");
+         pending.push(await bnbCrypto.encrypt(d.pair.privateKey,k.public_key,requestId,{device:d.id,recipient_device:k.device,message_id:bnbCrypto.id(),sender_revision:d.revision,recipient_revision:k.revision},plain));
+       }
+       device=await bnbCrypto.store(scope,old=>old&&old.id===d.id&&old.revision===d.revision&&!old.rotation&&!old.pending?{...old,pending:pending[0],remaining:pending.slice(1),pendingContext:requestId}:old);
+       if(device?.pending?.message_id!==pending[0].message_id)throw Error("Device changed.");
        body.value="";
      }
-     if(!device||!device.pending)throw Error("Device changed.");
-     const sent=device.pending;
-     confirmed(await op("send",sent,p));
-     device=await bnbCrypto.store(scope,old=>old&&old.pending&&old.pending.message_id===sent.message_id?{...old,pending:null}:old);
+     while(device?.pending){
+       if(device.pendingContext!==requestId||device.id!==d.id)throw Error("Device changed.");
+       const sent=device.pending;
+       confirmed(await op("send",sent));
+       device=await bnbCrypto.store(scope,old=>{
+         if(old?.pending?.message_id!==sent.message_id)return old;
+         const [next,...remaining]=old.remaining||[];
+         return {...old,pending:next||null,remaining,pendingContext:next?requestId:null};
+       });
+     }
    });
-   action("Refresh encrypted inbox",async p=>{
-     const d=needDevice(), result=await op("inbox",{device:d.id},p);confirmed(result);
+   action("Sent messages and receipts",async()=>{
+     const d=needDevice(),result=await op("history",{device:d.id});confirmed(result);
+     messages.replaceChildren();
+     for(const m of result.messages){
+       const owner=m.sender_revision===d.revision?d:(d.previous||[]).find(x=>x.revision===m.sender_revision);
+       if(!owner||m.device!==d.id||m.sender_subject!==ctx.actor_subject)continue;
+       const text=await bnbCrypto.decrypt(owner.pair.privateKey,m.recipient_public_key,requestId,m);
+       const entry=document.createElement("p");
+       entry.textContent=text+" · "+(m.read_at?"Read":m.delivered_at?"Delivered":"Committed");
+       messages.append(entry);
+     }
+   });
+   action("Refresh encrypted inbox",async()=>{
+     const d=needDevice(), result=await op("inbox",{device:d.id});confirmed(result);
      if(!Array.isArray(result.messages)||result.messages.length>100)throw Error("Invalid inbox.");
      messages.replaceChildren();
      for(const m of result.messages){
@@ -428,14 +493,15 @@ function messengerHandoff(requestId){
        const entry=document.createElement("p");entry.textContent=text+" · "+m.message_id;
        messages.append(entry);
        for(const read of [false,true]){const ack=document.createElement("button");ack.type="button";ack.textContent=read?"Acknowledge read":"Acknowledge delivery";
-       ack.addEventListener("click",async()=>{const credential=proof.value;proof.value="";try{confirmed(await op("ack",{device:d.id,message_id:m.message_id,read},credential));ack.disabled=true;}catch{status.textContent="Receipt not confirmed.";}});messages.append(ack);}
+       ack.addEventListener("click",async()=>{try{confirmed(await op("ack",{device:d.id,message_id:m.message_id,read}));ack.disabled=true;}catch{status.textContent="Receipt not confirmed.";}});messages.append(ack);}
      }
    });
-   action("Block participant",async p=>confirmed(await op("block",{device:needDevice().id,blocked:true},p)));
-   action("Unblock participant",async p=>confirmed(await op("block",{device:needDevice().id,blocked:false},p)));
-   action("Report message",async p=>confirmed(await op("report",{device:needDevice().id,message_id:reportId.value,reason:reason.value},p)));
-   action("Delete message",async p=>confirmed(await op("delete",{device:needDevice().id,message_id:reportId.value},p)));
-   action("Revoke device",async p=>{device=await bnbCrypto.store(scope);const id=target.value||(device&&device.id);if(!id)throw Error("Enter the lost device ID.");confirmed(await op("revoke",{device:id},p));if(device&&id===device.id){device=await bnbCrypto.store(scope,old=>old&&old.id===id?null:old);messages.replaceChildren();}});
+   action("Block participant",async()=>confirmed(await op("block",{device:needDevice().id,blocked:true})));
+   action("Unblock participant",async()=>confirmed(await op("block",{device:needDevice().id,blocked:false})));
+   action("Report message",async()=>confirmed(await op("report",{device:needDevice().id,message_id:reportId.value,reason:reason.value})));
+   action("Delete message",async()=>confirmed(await op("delete",{device:needDevice().id,message_id:reportId.value})));
+   action("Revoke device",async()=>{device=await bnbCrypto.store(scope);const id=target.value||(device&&device.id);if(!id)throw Error("Enter the lost device ID.");confirmed(await op("revoke",{device:id}));if(device&&id===device.id){device=await bnbCrypto.store(scope,old=>old&&old.id===id?null:old);messages.replaceChildren();}});
+   for(const el of controls.querySelectorAll("button,input,textarea,select")){el.style.maxWidth="100%";el.style.boxSizing="border-box";}
    panel.append(controls,messages);status.textContent="Device-local encryption available. Each action requires canonical Wallet authorization.";
   }catch{status.textContent="Encrypted Messenger is unavailable or not authorized.";open.disabled=false;}
  });

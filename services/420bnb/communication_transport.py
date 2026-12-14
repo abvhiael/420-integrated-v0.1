@@ -73,7 +73,13 @@ def exchange(service,operation,scope,payload,proof,*,opener=None):
         need(len(request)<=65536)
         req=Request(config["origin"]+"/v1/bnb/communication",data=request,method="POST",
             headers={"Content-Type":"application/json","Authorization":"Bearer "+proof})
-        with (opener or build_opener(ProxyHandler({}),NoRedirect())).open(req,timeout=5) as response:
+        if service=="messenger" and opener is None:
+            import hmac
+            from pathlib import Path
+            key=Path("/run/secrets/bnb-messenger-ingress").read_bytes()
+            need(len(key)==32)
+            req.add_header("X-Bnb-Ingress",hmac.digest(key,request+proof.encode(),"sha256").hex())
+        with (opener or build_opener(ProxyHandler({}),NoRedirect())).open(req,timeout=20 if service=="messenger" else 5) as response:
             raw=response.read(262145)
         need(len(raw)<=262144)
         envelope=json.loads(raw,object_pairs_hook=unique)

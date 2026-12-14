@@ -20,6 +20,7 @@ DELIVERY = {PREFIX + "notification_delivery.py", PREFIX + "messenger_delivery_wo
             PREFIX + "messenger_journal.py"}
 TESTS = {
     PREFIX + "tests/test_bnb_r15_service.py": "transport",
+    PREFIX + "messenger_backup.py": "delivery",
     PREFIX + "tests/test_bnb_r15_messenger_journal.py": "delivery",
     PREFIX + "tests/test_bnb_r15_delivery_worker.py": "delivery",
     PREFIX + "tests/test_bnb_r15_binding.py": "transport",

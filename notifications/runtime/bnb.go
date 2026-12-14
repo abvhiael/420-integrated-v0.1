@@ -23,6 +23,10 @@ func (s *Service) bnb(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(403)
 		return
 	}
+	deliverBnB(w, r, c, http.DefaultTransport)
+}
+
+func deliverBnB(w http.ResponseWriter, r *http.Request, c *bnbnotice.Call, transport http.RoundTripper) {
 	if !c.Route.Consent {
 		c.Reply(w, "suppressed")
 		return
@@ -42,7 +46,7 @@ func (s *Service) bnb(w http.ResponseWriter, r *http.Request) {
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+cfg.ProviderCredential)
 	req.Header.Set("Idempotency-Key", c.ID)
-	client := http.Client{Timeout: 4 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := http.Client{Transport: transport, Timeout: 4 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	resp, err := client.Do(req)
 	if err != nil {
 		w.WriteHeader(503)

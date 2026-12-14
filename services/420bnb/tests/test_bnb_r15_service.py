@@ -41,3 +41,22 @@ def test_abi_word():
     for invalid in (True,-1,2**256,"0x1234"):
         with pytest.raises(ValueError):
             word(invalid)
+
+
+def test_backup_restore_and_expiry(tmp_path):
+    import hashlib
+    from messenger_backup import snapshot
+    from test_bnb_r15_messenger_journal import envelope
+    source=tmp_path/"journal.db"
+    destination=tmp_path/"backup.db"
+    journal=Journal(source)
+    journal.stage("ctx","guest","host",envelope(),0)
+    assert snapshot(source,destination)==hashlib.sha256(destination.read_bytes()).hexdigest()
+    with pytest.raises(FileExistsError):
+        snapshot(source,destination)
+    restored=Journal(destination)
+    assert restored.stage("ctx","guest","host",envelope(),0)["sequence"]==1
+    now=int(time.time())+91*86400
+    assert restored.purge(now-90*86400,now)==1
+    with restored.tx() as db:
+        assert db.execute("SELECT payload FROM envelope").fetchone()[0] is None

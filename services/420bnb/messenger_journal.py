@@ -155,7 +155,7 @@ class Journal:
         if type(cutoff) is not int or cutoff>now-90*86400:
             raise Conflict("retention floor")
         with self.tx() as db:
-            return db.execute("UPDATE envelope SET payload=NULL,deleted=? WHERE created<=? AND deleted IS NULL AND canonical_id IS NOT NULL",(now,cutoff)).rowcount
+            return db.execute("UPDATE envelope SET payload=NULL,deleted=? WHERE created<=? AND deleted IS NULL",(now,cutoff)).rowcount
 
     def claim_notice(self, now, lease=60):
         import secrets

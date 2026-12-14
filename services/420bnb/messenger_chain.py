@@ -36,7 +36,7 @@ class Chain:
         self.config = config
         self.url = config["rpc"]
         need(self.url.startswith("https://"))
-        self.contracts = config["contracts"]
+        self.contracts = dict(config["contracts"])
         self.http = build_opener(ProxyHandler({}), NoRedirect())
         need(int(self.rpc("eth_chainId"), 16) == config["chain_id"])
         anchor = config["checkpoint"]
@@ -72,7 +72,7 @@ class Chain:
         return "0x"+keccak.new(digest_bits=256,data=raw).hexdigest()
 
     def transaction(self, name, signature, *args):
-        return {"to":self.contracts[name], "data":self.keccak(signature.encode())[:10]+"".join(map(word,args))}
+        return {"to":self.contracts[name] if name in self.contracts else addr(name), "data":self.keccak(signature.encode())[:10]+"".join(map(word,args))}
 
     def read(self, name, signature, *args, at=None):
         tx = self.transaction(name, signature, *args)
@@ -89,6 +89,22 @@ class Chain:
         raw = self.rpc("eth_call", {"to":"0x"+"0"*39+"1","data":data}, self.pin)
         need(re.fullmatch("0x0{24}[0-9a-f]{40}",raw))
         return addr("0x"+raw[-40:])
+
+    def controller(self, principal, account):
+        """Resolve a Wallet ECDSA controller to its approved SmartAccount420."""
+        pins = self.config.get("account_code_sha256",{})
+        if not self.config.get("require_smart_accounts",True) and account not in pins:
+            return principal
+        # A delegated controller executes through its own independently pinned
+        # SmartAccount. The capability still has to cover the actor account.
+        executor = addr(self.config.get("executors",{}).get(principal,account))
+        for pin in (self.pin,"latest"):
+            for address in {account,executor}:
+                code = bytes.fromhex(self.rpc("eth_getCode",address,pin)[2:])
+                need(code and hashlib.sha256(code).hexdigest()==pins[address])
+                need(self.read(address,"capabilityRegistry()",at=pin)==[int(self.contracts["capabilities"],16)])
+            need(self.read(executor,"owner()",at=pin)==[int(principal,16)])
+        return executor
 
     def authorize(self, principal, account, action):
         if principal == account:

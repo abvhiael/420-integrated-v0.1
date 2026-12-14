@@ -79,11 +79,27 @@ def update_package(journal, chain, account, op, p, devices, revision):
                              "0x"+digest(content),chain.config["transport_hash"])
 
 
-def execute(journal, chain, scope, op, p, principal):
+def device_mac(private, public, message):
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    remote=ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(),binary(public,65,65))
+    secret=private.exchange(ec.ECDH(),remote)
+    key=HKDF(algorithm=hashes.SHA256(),length=32,salt=b"420Messenger/BnB/device/v1",info=b"proof").derive(secret)
+    return base64.b64encode(hmac.digest(key,message,"sha256")).decode()
+
+
+def server_key(config):
+    from cryptography.hazmat.primitives.asymmetric import ec
+    return ec.derive_private_key(int.from_bytes(binary(config["device_secret"],32,32),"big"),ec.SECP256R1())
+
+
+def execute(journal, chain, scope, op, p, principal, proofs, message):
     actor, peer, context = (scope[k] for k in ("actor","peer","context_id"))
     accounts = chain.config["accounts"]
     a, b = addr(accounts[actor]), addr(accounts[peer])
     need(a != b)
+    principal=chain.controller(principal,a)
     if op in OWNER_ONLY:
         need(principal == a)
     else:
@@ -94,6 +110,23 @@ def execute(journal, chain, scope, op, p, principal):
         return dict(status="wallet_transaction",transaction=tx)
     own, revision = package(journal,chain,a)
     device = p["device"]
+    need(type(proofs) is list)
+    if op=="revoke":
+        need(principal==a and not proofs)
+    else:
+        private=server_key(chain.config)
+        if op in ("register","rotate"):
+            need(len(proofs)==(2 if op=="rotate" else 1))
+            need(hmac.compare_digest(device_mac(private,p["public_key"],message),proofs[-1]))
+        if op!="register":
+            need(device in own and not own[device]["revoked"])
+            keys=own[device]["keys"]
+            index=-1
+            if op=="rotate" and len(keys)==p["revision"]:
+                need(len(keys)>=2 and keys[-1]==p["public_key"])
+                index=-2
+            need(len(proofs)==(2 if op=="rotate" else 1))
+            need(hmac.compare_digest(device_mac(private,keys[index],message),proofs[0]))
     if op in ("register","rotate","revoke"):
         tx = update_package(journal,chain,a,op,p,own,revision)
         return pending(tx) if tx else done()
@@ -201,7 +234,7 @@ def authorize_request(journal,chain,request,proof):
     op,p,scope = request["operation"], request["payload"], request["scope"]
     validate(op,p)
     need(set(scope)=={"actor","peer","context_id"})
-    expiry,salt,signature = json.loads(binary(proof,64,4096))
+    expiry,salt,signature,proofs = json.loads(binary(proof,64,4096))
     now = int(time.time())
     need(type(expiry) is int and now<expiry<=now+120 and isinstance(salt,str) and len(salt)==32)
     message = ["420BnB Messenger v1",chain.config["chain_id"],request["manifest_sha256"],
@@ -210,7 +243,8 @@ def authorize_request(journal,chain,request,proof):
     with journal.tx() as db:
         db.execute("DELETE FROM used_proof WHERE expiry<=?",(now,))
         db.execute("INSERT INTO used_proof VALUES(?,?)",(digest(message),expiry))
-    return execute(journal,chain,scope,op,p,principal)
+    need(int(time.time())<expiry)
+    return execute(journal,chain,scope,op,p,principal,proofs,encode(message))
 
 
 @app.post("/v1/bnb/communication")
@@ -220,7 +254,9 @@ def receive(request:Request, body:dict):
         raw = encode(body)
         need(len(raw)<=65536 and body["schema"]=="bnb-communication-request/v1")
         service = binding("messenger")
-        need(config["chain_id"]==service["chain_id"])
+        need(server_key(config).public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)==binary(service["device_proof_key"],65,65))
+        need(config["chain_id"]==service["chain_id"] and config.get("require_smart_accounts",True) is True)
+        need(len(config["accounts"])==len(set(config["accounts"].values())))
         need(body["manifest_sha256"]==config["manifest_sha256"]==service["manifest_sha256"])
         proof = request.headers["authorization"].removeprefix("Bearer ")
         mac = hmac.digest(binary(config["ingress"],32,32), raw+proof.encode(),"sha256").hex()

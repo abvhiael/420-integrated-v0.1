@@ -14,7 +14,7 @@ from eth_account import Account
 from eth_account.messages import encode_defunct
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
-from messenger_service import initialize, authorize_request, Journal, encode, Chain
+from messenger_service import device_mac, initialize, authorize_request, Journal, encode, Chain
 from messenger_chain import word, GRAPH
 
 
@@ -36,7 +36,11 @@ def send(sender,tx):
 
 
 def deploy(name, contract, *args):
-    binary = next(Path(sys.argv[1]).glob("*_sol_"+contract+".bin")).read_text().strip()
+    folder=Path(sys.argv[1])
+    filename=folder/(contract+".bin")
+    if not filename.exists():
+        filename=next(folder.glob("*_sol_"+contract+".bin"))
+    binary=filename.read_text().strip()
     contracts[name] = send(admin,{"data":"0x"+binary+"".join(map(word,args))}).lower()
 
 
@@ -75,10 +79,14 @@ def admin_call(name,sig,*args):
 admin_call("protocol","setService(bytes32,address,bytes32,bytes32,uint32,bool)",
            hexhash(b"420/service/messenger/v1"),contracts["router"],
            hexhash(bytes.fromhex(evm.get_code(contracts["router"])[2:])),1,1,1)
-config = dict(accounts=accounts,contracts=contracts,chain_id=1,service_version=1,rpc="https://local.invalid",
+config = dict(require_smart_accounts=False,accounts=accounts,contracts=contracts,chain_id=1,service_version=1,rpc="https://local.invalid",
               transport_hash=hexhash(b"transport"),genesis_hash=evm.get_block_by_number(0)["hash"][2:],
               checkpoint=dict(height=1,hash=evm.get_block_by_number(1)["hash"][2:]),
               code_sha256={k:hashlib.sha256(bytes.fromhex(evm.get_code(v)[2:])).hexdigest() for k,v in contracts.items()})
+device_keys={}
+proof_secret=ec.generate_private_key(ec.SECP256R1())
+config["device_secret"]=base64.b64encode(proof_secret.private_numbers().private_value.to_bytes(32,"big")).decode()
+public_server=base64.b64encode(proof_secret.public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)).decode()
 tmp = tempfile.TemporaryDirectory()
 path = Path(tmp.name)/"db"
 initialize(Journal(path))
@@ -95,7 +103,9 @@ def run(actor,op,p,signer=None):
         msg = encode(["420BnB Messenger v1",1,"a"*64,"booking",actor,peer,op,sorted(p.items()),expiry,salt])
         key = evm.backend.account_keys[[admin,guest,host,delegate].index(principal)]
         sig = Account.sign_message(encode_defunct(primitive=msg),key.to_bytes()).signature
-        proof = base64.b64encode(encode([expiry,salt,"0x"+sig.hex()])).decode()
+        keys=device_keys[p["device"]]
+        proofs=[] if op=="revoke" else [device_mac(k,public_server,msg) for k in (keys[-2:] if op=="rotate" else keys[-1:])]
+        proof = base64.b64encode(encode([expiry,salt,"0x"+sig.hex(),proofs])).decode()
         result = authorize_request(Journal(path),Local(config),req,proof)
         if result["status"]=="accepted":
             return result
@@ -113,7 +123,9 @@ def reject(*args):
 
 
 def fresh(d,rev):
-    key=ec.generate_private_key(ec.SECP256R1()).public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)
+    private=ec.generate_private_key(ec.SECP256R1())
+    device_keys.setdefault(d["device"],[]).append(private)
+    key=private.public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)
     return dict(**d,revision=rev,public_key=base64.b64encode(key).decode())
 
 
@@ -168,14 +180,59 @@ if "--browser" in sys.argv:
     import json
     import os
     from playwright.sync_api import sync_playwright
+    from eth_abi import encode as abi
+    controllers=dict(accounts)
+    for name,owner in controllers.items():
+        deploy(name,"SmartAccount420",admin,contracts["capabilities"],owner,admin)
+        accounts[name]=contracts.pop(name)
+        send(admin,{"to":accounts[name],"value":10**18})
+    config["require_smart_accounts"]=True
+    config["account_code_sha256"]={a:hashlib.sha256(bytes.fromhex(evm.get_code(a)[2:])).hexdigest()
+                                   for a in accounts.values()}
+    # Exercise both signed HTTP boundaries with a local ASGI transport.
+    # Only the chain transport, secret mounts and approved test directory are local.
+    from fastapi.testclient import TestClient
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import PrivateFormat, NoEncryption
+    import communication_transport as transport
+    import messenger_service as service
+    from io import BytesIO
+    service.Chain=Local
+    client=TestClient(service.app)
+    os.environ["MESSENGER_DB"]=str(path)
+    signing=Ed25519PrivateKey.generate()
+    ingress=os.urandom(32)
+    config.update(signing_key=base64.b64encode(signing.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
+                  ingress=base64.b64encode(ingress).decode(),manifest_sha256="a"*64)
+    trusted=dict(service="420Messenger",chain_id=1,origin="https://messenger.invalid",device_proof_key=public_server,
+                 manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
+                     signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
+    service.binding=transport.binding=lambda _:trusted
+    original_read=Path.read_bytes
+    def read_fixture(self):
+        if str(self)=="/run/secrets/messenger.json":
+            return encode(config)
+        if str(self)=="/run/secrets/bnb-messenger-ingress":
+            return ingress
+        return original_read(self)
+    Path.read_bytes=read_fixture
+    class ASGI:
+        def open(self,req,timeout):
+            assert req.full_url=="https://messenger.invalid/v1/bnb/communication"
+            response=client.post("/v1/bnb/communication",content=req.data,headers=dict(req.header_items()))
+            response.raise_for_status()
+            return BytesIO(response.content)
+    transport.build_opener=lambda *args:ASGI()
+    provider=(Path(__file__).resolve().parents[3]/"wallet/web/core/extension-provider.js").read_text()
     source=(Path(__file__).resolve().parents[3]/"web/bnb/index.html").read_text()
     script=source[source.index("const bnbCrypto ="):source.index("function hostHeaders()")]
+    interruptions=[]
     def browser_page(browser,actor,width):
         page=browser.new_page(viewport={"width":width,"height":780})
         peer="host" if actor=="guest" else "guest"
         def wallet(req):
             method=req["method"]
-            who=accounts[actor]
+            who=controllers[actor]
             if method=="eth_requestAccounts":
                 return [who]
             if method=="eth_chainId":
@@ -187,7 +244,8 @@ if "--browser" in sys.argv:
             if method=="eth_sendTransaction":
                 tx=req["params"][0]
                 assert tx["from"]==who and tx["to"] in contracts.values()
-                return evm.send_transaction(dict(to=tx["to"],data=tx["data"],gas=9500000,**{"from":who}))
+                data=hexhash(b"execute(address,uint256,bytes)")[:10]+abi(["address","uint256","bytes"],[tx["to"],0,bytes.fromhex(tx["data"][2:])]).hex()
+                return evm.send_transaction(dict(to=accounts[actor],data=data,gas=9500000,**{"from":who}))
             if method=="eth_getTransactionReceipt":
                 r=evm.get_transaction_receipt(req["params"][0])
                 return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))
@@ -196,20 +254,32 @@ if "--browser" in sys.argv:
         def request(route):
             if route.request.url.endswith("/authorization"):
                 return route.fulfill(json=dict(schema="bnb-messenger-context/v1",context_id="browser",
-                    actor_subject=actor,peer_subject=peer,chain_id=1,manifest_sha256="a"*64,
+                    actor_subject=actor,peer_subject=peer,device_proof_key=public_server,chain_id=1,manifest_sha256="a"*64,
                     transport_authority="420Messenger",wallet_authorization_required=True))
             if route.request.url.endswith("/operation"):
                 body=route.request.post_data_json
                 assert "private browser message" not in route.request.post_data
                 req=dict(operation=body["operation"],payload=body["payload"],manifest_sha256="a"*64,
                          scope=dict(actor=actor,peer=peer,context_id="browser"))
-                result=authorize_request(Journal(path),Local(config),req,body["wallet_proof"])
+                result=transport.messenger(req["operation"],req["scope"],req["payload"],body["wallet_proof"])
+                if interruptions and body["operation"]==interruptions[0] and result["status"]=="accepted":
+                    interruptions.pop(0)
+                    return route.abort()
                 return route.fulfill(json=result)
             return route.fulfill(content_type="text/html",body="<main></main>")
         page.expose_function("walletRequest",wallet)
         page.route("**/*",request)
         page.goto("https://bnb.invalid/")
-        page.add_script_tag(content="window.ethereum={request:walletRequest};let hostProof='local';function hostHeaders(){return {}};"+script+
+        page.add_script_tag(content=provider.replace("export ","")+"""
+            installExtensionProvider420();
+            window.addEventListener("message",async event=>{
+              const m=event.data;
+              if(m.source!=="420-wallet-inpage")return;
+              const result=await walletRequest(m);
+              window.postMessage({source:"420-wallet-extension",channel:m.channel,kind:"response",id:m.id,result},location.origin);
+            });
+        """)
+        page.add_script_tag(content="let hostProof='local';function hostHeaders(){return {}};"+script+
                             'document.querySelector("main").append(messengerHandoff("browser"))')
         page.get_by_text("Open encrypted Messenger conversation").click()
         return page
@@ -239,6 +309,22 @@ if "--browser" in sys.argv:
         click(hb,"Rotate encryption key / retry")
         click(hb,"Refresh encrypted inbox")
         assert "private browser message" in hb.locator("main").inner_text()
+        extra=browser_page(browser,"host",768)
+        click(extra,"Register / retry device")
+        ga.locator("textarea").fill("private browser message after outage")
+        interruptions.append("send")
+        ga.get_by_role("button",name="Send encrypted message / retry").click()
+        ga.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        assert not interruptions
+        click(ga,"Send encrypted message / retry")
+        for receiver in (hb,extra):
+            click(receiver,"Refresh encrypted inbox")
+            assert receiver.locator("main").inner_text().count("private browser message after outage")==1
+            assert receiver.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        click(extra,"Revoke device")
+        click(extra,"Register / retry device")
+        click(extra,"Refresh encrypted inbox")
+        assert "private browser message" not in extra.locator("main").inner_text()
         browser.close()
     print("Chromium WebCrypto with local EVM and test Wallet bridge passed")
 tmp.cleanup()

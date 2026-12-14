@@ -337,7 +337,14 @@ const bnbCrypto = (() => {
    const db=await new Promise((resolve,reject)=>{const r=indexedDB.open("420bnb-encrypted-device-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("devices");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(Error("Device storage unavailable."));});
    try{return await new Promise((resolve,reject)=>{const tx=db.transaction("devices",mutate?"readwrite":"readonly");const s=tx.objectStore("devices");let value;const r=s.get(scope);r.onsuccess=()=>{value=mutate?mutate(r.result):r.result;if(mutate){if(value===null)s.delete(scope);else s.put(value,scope);}};tx.oncomplete=()=>resolve(value);tx.onabort=tx.onerror=()=>reject(Error("Device storage failed."));});}finally{db.close();}
  }
- return {id,keyPair,publicKey,encrypt,decrypt,store};
+ async function possession(privateKey,server,message){
+   const pub=await crypto.subtle.importKey("raw",bytes(server),{name:"ECDH",namedCurve:"P-256"},false,[]);
+   const secret=await crypto.subtle.deriveBits({name:"ECDH",public:pub},privateKey,256);
+   const source=await crypto.subtle.importKey("raw",secret,"HKDF",false,["deriveKey"]);
+   const mac=await crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:utf("420Messenger/BnB/device/v1"),info:utf("proof")},source,{name:"HMAC",hash:"SHA-256",length:256},false,["sign"]);
+   return b64(await crypto.subtle.sign("HMAC",mac,utf(message)));
+ }
+ return {id,keyPair,publicKey,encrypt,decrypt,store,possession};
 })();
 function messengerHandoff(requestId){
  const panel=document.createElement("section"), status=document.createElement("p");
@@ -385,7 +392,13 @@ function messengerHandoff(requestId){
        const message=JSON.stringify(["420BnB Messenger v1",ctx.chain_id,ctx.manifest_sha256,requestId,ctx.actor_subject,ctx.peer_subject,operation,Object.keys(payload).sort().map(k=>[k,payload[k]]),expiry,salt]).replace(/[^ -~]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
        const signature=await wallet.request({method:"personal_sign",params:[hex(message),from]});
        check();
-       const wallet_proof=btoa(JSON.stringify([expiry,salt,signature]));
+       const proofs=[];
+       if(operation!=="revoke"){
+         if(!device||payload.device!==device.id)throw Error("Device changed.");
+         proofs.push(await bnbCrypto.possession(device.pair.privateKey,ctx.device_proof_key,message));
+         if(operation==="rotate")proofs.push(await bnbCrypto.possession(device.rotation.pair.privateKey,ctx.device_proof_key,message));
+       }
+       const wallet_proof=btoa(JSON.stringify([expiry,salt,signature,proofs]));
        const r=await fetch(route+"operation",{method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store",body:JSON.stringify({operation,payload,wallet_proof})});
        if(!r.ok)throw Error("Messenger operation rejected.");
        const result=await r.json();check();return result;

@@ -177,6 +177,7 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-8 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-9 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-10 / RS-6 | QUALIFIED — Rollin’ Stoned authoritative multiplayer; RS-6 CLOSED | [Merged PR #1675](https://github.com/abvhiael/420-integrated-v0.1/pull/1675), main `b4813648cbe6e9acb2cc2e13d6563ae8cf1c2c65` | [RS-6 closure record](games/classics/RS-6-QUALIFICATION.md); 46/46 workflows, 12/12 PostgreSQL, 12/12 authenticated Chromium | Restricted acceptance only; production release and later milestones remain separately gated |
+| BC-10 / RS-7 | QUALIFIED — Rollin’ Stoned lifecycle recovery and completed-match statistics; RS-7 CLOSED | [Merged PR #1680](https://github.com/abvhiael/420-integrated-v0.1/pull/1680), main `6255f99a2d14a7a748acb3586f163ceec39fb445` | [RS-7 closure record](games/classics/RS-7-QUALIFICATION.md); 44/44 workflows, 12/12 authenticated Chromium, 8 completed matches across 4 variants | Restricted repository acceptance; production release and later milestones remain separately gated |
 | BC-11 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-12 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-13 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |

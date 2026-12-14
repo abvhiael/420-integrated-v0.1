@@ -105,6 +105,13 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const distinct=await host.request.post(rematchPath,{data:{requestId:crypto.randomUUID()}});assert.equal(distinct.status(),409);
  assert.equal((await read(host,id)).status,'resigned');
  console.log('RS7 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);
+ }catch(error){
+  // Capture only bounded, non-secret diagnostic state. Never log cookies,
+  // request IDs, private projections, or authenticated response bodies.
+  const diagnostic=await peers[0].page.evaluate(()=>({path:location.pathname,board:document.querySelector('.rs-live-board')?.dataset.revision??null,phase:document.querySelector('.rs-live-board')?.dataset.phase??null,holdEnabled:!!document.querySelector('[data-rs-action="hold"]:enabled'),rollEnabled:!!document.querySelector('[data-rs-action="roll"]:enabled'),status:document.querySelector('.rs-live-status')?.textContent?.slice(0,160)??null})).catch(()=>null);
+  await writeFile(out+'/scenario-failure-'+n+'-'+variant+'.json',JSON.stringify({n,variant,diagnostic},null,2));
+  console.error('Scenario failure '+JSON.stringify({n,variant,diagnostic}));
+  throw error;
  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
 }
 }finally{await browser.close();}

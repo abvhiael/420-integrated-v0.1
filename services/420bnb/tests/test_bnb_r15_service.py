@@ -60,3 +60,19 @@ def test_backup_restore_and_expiry(tmp_path):
     assert restored.purge(now-90*86400,now)==1
     with restored.tx() as db:
         assert db.execute("SELECT payload FROM envelope").fetchone()[0] is None
+
+
+def test_chain_binding_rejects_network_substitution():
+    from copy import deepcopy
+    from messenger_service import verify_chain_binding
+    approved = dict(manifest_sha256="a"*64, chain_id=420,
+                    genesis_hash="b"*64, checkpoint=dict(height=12, hash="c"*64))
+    verify_chain_binding(deepcopy(approved), approved)
+    for field, value in (("manifest_sha256", "d"*64), ("chain_id", 421),
+                         ("genesis_hash", "d"*64), ("checkpoint", dict(height=13, hash="c"*64)),
+                         ("checkpoint", dict(height=12, hash="d"*64)),
+                         ("require_smart_accounts", False)):
+        candidate = deepcopy(approved)
+        candidate[field] = value
+        with pytest.raises(ValueError):
+            verify_chain_binding(candidate, approved)

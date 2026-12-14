@@ -10,6 +10,8 @@ on:
       - 'services/bong-goggles-account-social/store.go'
       - 'bong-goggles/web/core/rollin-stoned-*'
       - 'bong-goggles/web/test/rollin-stoned-live-browser.mjs'
+      - 'bong-goggles/web/test/rollin-stoned-room-route.test.js'
+      - 'bong-goggles/web/core/routes.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,6 +55,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify restricted lobby route and form gates
+        working-directory: bong-goggles/web
+        run: node --test test/rollin-stoned-room-route.test.js
       - name: Install pinned Chromium
         working-directory: bong-goggles/web
         run: |

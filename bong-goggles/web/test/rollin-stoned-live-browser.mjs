@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 const {RS6_BASE:base,RS6_COOKIE_NAME:name,RS6_COOKIES:raw}=process.env;
 assert.ok(base?.startsWith('https://')&&name&&raw);
 const cookies=raw.split(',');assert.equal(cookies.length,5);
@@ -18,6 +18,7 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  try{
  const host=peers[0].page;await host.goto(lobby);
  const form=host.locator('[data-classic-room-create]');
+ try{await form.waitFor({state:'visible',timeout:15000});}catch(error){const diagnostic=await host.evaluate(()=>({path:location.pathname,heading:document.querySelector('main')?.innerText?.slice(0,2000),state:document.querySelector('#app')?.dataset.state??null}));await writeFile(out+'/lobby-failure-'+n+'-'+variant+'.json',JSON.stringify(diagnostic,null,2));await host.screenshot({path:out+'/lobby-failure-'+n+'-'+variant+'.png'});console.error('RS6 LOBBY FAILURE '+JSON.stringify(diagnostic));throw error;}
  await form.locator('[name=seatCount]').selectOption(String(n));await form.locator('[name=visibility]').selectOption('public');await form.locator('[name=rsFormat]').selectOption(variant);
  await form.getByRole('button',{name:'Create room'}).click();await host.waitForURL(/\/games\/rooms\/[0-9a-f-]{36}$/);
  const room=host.url().split('/').at(-1),roomPath=api+'/classic-rooms/'+room;

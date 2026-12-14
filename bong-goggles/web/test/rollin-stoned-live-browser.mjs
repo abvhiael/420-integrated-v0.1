@@ -38,10 +38,32 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  if(human>1){const r=await peers[1].page.request.post(api+'/classic-sessions/'+id+'/action',{data:command});assert.ok([400,403,409].includes(r.status()));}
  let sent;host.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/action'))sent=r.postDataJSON();});
  const action=async selector=>{const [r]=await Promise.all([host.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action')),host.locator(selector).first().click()]);assert.equal(r.status(),200);const data=await r.json();assert.equal(data.acknowledgement.requestId,sent.requestId);return data;};
- const rolled=await action('[data-rs-action="roll"]');assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
+ // Deliberately overlap an authenticated polling read with the human roll.
+ let releaseRead,enteredRead;const entered=new Promise(r=>enteredRead=r),release=new Promise(r=>releaseRead=r);
+ await host.route('**/classic-sessions/'+id,async route=>{if(route.request().method()!=='GET')return route.continue();enteredRead();await release;await route.continue();},{times:1});
+ await entered;const rolling=action('[data-rs-action="roll"]');await host.waitForTimeout(150);releaseRead();const rolled=await rolling;assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
  const retry=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:sent});assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,rolled.session.sequence);
  await action('[data-rs-action="hold"][data-index="0"]');await action('[data-rs-action="score"]');assert.equal(host.url(),url);
  await poll(async()=>{const s=await read(host,id);return s.privateView.cards[0].some(c=>c.cells.some(v=>v!==null));});
+ if(human===1){
+  // Observe real persisted bot turns and compare every visible roll/hold to
+  // the authenticated server projection; no browser-generated outcomes.
+  const scored=await read(host,id);let prev=scored,rolls=0,holds=0,scoring=0;
+  const deadline=Date.now()+90000;
+  while(Date.now()<deadline&&prev.turnSeat!==0&&prev.status==='active'){
+   await host.waitForTimeout(200);const next=await read(host,id);if(next.sequence===prev.sequence)continue;
+   assert.equal(next.sequence,prev.sequence+1,'bot committed more than one action between observations');
+   const dt=Date.parse(next.updatedAt)-Date.parse(prev.updatedAt),a=prev.privateView,b=next.privateView;
+   if(b.rolls>a.rolls){assert.ok(dt>=(a.rolls===0?3750:2250)-50,'roll pacing '+dt);rolls++;}
+   else if(b.rolls===0&&a.rolls>0){assert.ok(dt>=1200,'score pacing '+dt);scoring++;}
+   else if(b.held.some((v,i)=>v!==a.held[i])){assert.ok(dt>=1200,'hold pacing '+dt);holds++;}
+   await host.waitForFunction(rev=>Number(document.querySelector('.rs-live-board')?.dataset.revision)>=rev,next.privateView.revision);
+   const visible=await host.evaluate(()=>({rev:Number(document.querySelector('.rs-live-board')?.dataset.revision),dice:[...document.querySelectorAll('.rs-live-die')].map(x=>x.getAttribute('aria-label')),held:[...document.querySelectorAll('.rs-live-die')].map(x=>x.getAttribute('aria-pressed')==='true')}));
+   if(visible.rev===b.revision){assert.deepEqual(visible.held,b.held);if(b.rolls)assert.deepEqual(visible.dice,b.dice.map((d,i)=>'Die '+(i+1)+', '+d));}
+   prev=next;
+  }
+  assert.equal(prev.turnSeat,0);assert.ok(rolls>0&&scoring>0);console.log('RS8 ONLINE PACING PASS seats='+n+' rolls='+rolls+' holds='+holds+' scores='+scoring);
+ }
  await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
  const msg='RS6 '+n+' '+variant+' <script>literal</script>';await host.locator('.classic-room-chat textarea').fill(msg);await host.getByRole('button',{name:'Send',exact:true}).click();
  for(const peer of peers){await peer.page.locator('.classic-room-chat li').filter({hasText:msg}).waitFor();assert.equal(await peer.page.locator('.classic-room-chat li script').count(),0);}

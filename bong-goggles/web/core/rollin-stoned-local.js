@@ -48,5 +48,5 @@ export function mountRollinStoned(node,win=window,{view=null,seats:onlineSeats=[
  const preference=e=>fx.change(e);const visibility=()=>{if(node.ownerDocument.hidden)fx.clear();};node.addEventListener('change',preference);node.ownerDocument.addEventListener('visibilitychange',visibility);
  node.addEventListener('submit',submit);node.addEventListener('click',click);node.addEventListener('error',imageError,true);if(send)render();else setup();
  const cleanup=()=>{dead=true;cancel();fx.dispose();node.removeEventListener('change',preference);node.ownerDocument.removeEventListener('visibilitychange',visibility);node.removeEventListener('submit',submit);node.removeEventListener('click',click);node.removeEventListener('error',imageError,true);};
- return send?{dispose:cleanup,update(next){if(next.revision<=state.revision)return;const prior=state;state=next;render();fx.observe(prior,next);}}:cleanup;
+ return send?{dispose:cleanup,update(next){if(next.revision<state.revision||next.revision===state.revision&&next.phase===state.phase)return;const prior=state;state=next;notice='';render();try{fx.observe(prior,next);}catch{ /* presentation must never prevent authoritative controls */ }}}:cleanup;
 }

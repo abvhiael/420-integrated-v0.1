@@ -46,6 +46,8 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const rolled=lost;
  await poll(async()=>{const s=await read(host,id);return s.sequence===rolled.session.sequence;});
  await ready(host);
+ await host.waitForFunction(rev=>Number(document.querySelector('.rs-live-board')?.dataset.revision)===rev,rolled.session.privateView.revision);
+ assert.equal(await host.locator('[data-rs-action=hold]').first().isEnabled(),true);
  assert.deepEqual((await read(host,id)).privateView.dice,rolled.session.privateView.dice);
  assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
  const retry=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:sent});assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,rolled.session.sequence);

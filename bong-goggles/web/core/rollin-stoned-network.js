@@ -21,7 +21,7 @@ export function normalizeRollinStonedSession(r,id){
 }
 export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mountTable}={}){
  const client=createAccountSocialClient({enabled:true,fetchImpl}),storage=win.localStorage;
- let disposed=false,busy=false,timer=null,actor=null,session=null,table=null,chat=null,pending=null;
+ let disposed=false,busy=false,reading=null,timer=null,actor=null,session=null,table=null,chat=null,pending=null;
  const current=()=>!disposed&&root.isConnected&&new URLSearchParams(win.location.search).get('session')===id;
  const principal=async()=>{const r=await client.request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
  const key=who=>'rs.pending.v1:'+who+':'+id;
@@ -55,12 +55,15 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
   else if(next.sequence!==previousSequence)table.update(next.view);
   return next;
  }
- function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,session?.view.phase==='active'?500:1500);}
- async function refresh(){if(busy||!current())return;busy=true;try{await read();}catch{if(current())clear('Online match unavailable. Reconnecting…');}finally{busy=false;schedule();}}
+ function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,session?.view.phase==='active'&&session.view.turn!==session.seat?750:1500);}
+ function refresh(){if(busy||reading||!current())return;reading=(async()=>{try{await read();}catch{if(current())clear('Online match unavailable. Reconnecting…');}finally{reading=null;if(!busy)schedule();}})();return reading;}
  async function submit(move){
   if(busy||!session||!current())throw Error('Action unavailable');
-  busy=true;win.clearTimeout(timer);const who=actor,before=session;
+  busy=true;win.clearTimeout(timer);const intendedActor=actor;
   try{
+   if(reading)await reading;
+   if(!session||!current()||actor!==intendedActor)throw Error('Session changed');
+   const who=actor,before=session;
    if(move.type==='rematch'){
     if(before.status==='active')throw Error('Match not complete');
     const k='rs.rematch.v1:'+who+':'+id;let requestId=storage.getItem(k);if(!isSubjectID(requestId)){requestId=win.crypto.randomUUID();storage.setItem(k,requestId);}
@@ -70,14 +73,14 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
     if(!room||room.gameId!=='rollin-stoned'||room.host!==who||await principal()!==who||!current())throw Error('Rematch not confirmed');
     win.location.assign('/games/rooms/'+room.id);return;
    }
-   if(before.status!=='active'||before.view.turn!==before.seat||!['roll','hold','score'].includes(move.type))throw Error('Action unavailable');
+   if(move.revision!==before.view.revision||before.status!=='active'||before.view.turn!==before.seat||!['roll','hold','score'].includes(move.type))throw Error('Action unavailable');
    const outstanding=load(who,before.seat);
    if(outstanding){await send(outstanding,who,before.seat);await read();throw Error('Previous action reconciled; select from the current state');}
    pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
    storage.setItem(key(who),JSON.stringify({actor:who,id,seat:before.seat,body:pending}));
    const accepted=await send(pending,who,before.seat);if(!accepted)throw Error('Action rejected');
    const next=await read();if(!next||next.sequence<accepted.sequence)throw Error('Action not synchronized');return next.view;
-  }catch(e){if(current())clear('Checking authoritative match state…');throw e;}
+  }catch(e){pending=null;if(current()){try{await read();}catch{clear('Checking authoritative match state…');}}throw e;}
   finally{pending=null;busy=false;schedule();}
  }
  win.addEventListener('online',refresh);win.addEventListener('offline',refresh);void refresh();

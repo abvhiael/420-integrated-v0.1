@@ -1,0 +1,46 @@
+{
+  "source": "92b71bc28fe9f5a2c06a92281ed5569f66122b44",
+  "archive_commit": "632c862b0c499fa7c506546c94661bdc10f65ff8",
+  "sha256": "01482e1f606624b3ede699236f1f45343ad3da905894cc6abbbb360eb4b4db18",
+  "readback": "Fetched manifest and ZIP by immutable GitHub commit. Recomputed ZIP digest and compared every uncompressed member against its SHA-256 manifest.",
+  "verified_members": 40,
+  "workflow_runs": [
+    49396874548,
+    49396874459,
+    49396874484,
+    49396874408,
+    49396874428,
+    49396874652,
+    49396874430,
+    49396874573,
+    49396874562,
+    49396874429,
+    49396874530,
+    49396874486,
+    49396874539,
+    49396874491
+  ],
+  "prior_archives": [
+    {
+      "commit": "c458d57aba90d8f00619c689871389d510c2f8e9",
+      "verified_members": 141,
+      "successful_runs": 60,
+      "missing_job_logs": [
+        151962742072
+      ]
+    },
+    {
+      "commit": "63bab12d2e8bd565b162f1d16814389a4e6630d9",
+      "verified_members": 28,
+      "successful_runs": 13
+    }
+  ],
+  "live_acceptance": false,
+  "cloudflare_build_failures": [
+    "420wallet",
+    "420-integrated-explorer",
+    "420-integrated-status",
+    "reeferreview",
+    "doobtube"
+  ]
+}

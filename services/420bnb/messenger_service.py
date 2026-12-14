@@ -230,6 +230,16 @@ def execute(journal, chain, scope, op, p, principal, proofs, message):
     return done(messages=messages)
 
 
+def verify_chain_binding(config, service):
+    """Reject RPC configuration which disagrees with independently signed network pins."""
+    need(config["manifest_sha256"] == service["manifest_sha256"])
+    need(config["chain_id"] == service["chain_id"])
+    need(config["genesis_hash"] == service["genesis_hash"])
+    for field in ("height", "hash"):
+        need(config["checkpoint"][field] == service["checkpoint"][field])
+    need(config.get("require_smart_accounts", True) is True)
+
+
 def authorize_request(journal,chain,request,proof):
     op,p,scope = request["operation"], request["payload"], request["scope"]
     validate(op,p)
@@ -255,7 +265,7 @@ def receive(request:Request, body:dict):
         need(len(raw)<=65536 and body["schema"]=="bnb-communication-request/v1")
         service = binding("messenger")
         need(server_key(config).public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)==binary(service["device_proof_key"],65,65))
-        need(config["chain_id"]==service["chain_id"] and config.get("require_smart_accounts",True) is True)
+        verify_chain_binding(config, service)
         need(len(config["accounts"])==len(set(config["accounts"].values())))
         need(body["manifest_sha256"]==config["manifest_sha256"]==service["manifest_sha256"])
         proof = request.headers["authorization"].removeprefix("Bearer ")

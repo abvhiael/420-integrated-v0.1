@@ -1,3 +1,4 @@
+export const EUCHRE_RELEASE_EVIDENCE='eu10:80c8a5069724226ad3bf35e65dc0c64bfc606fd4:99456a1b554f74d40cdf3a909465119d291d70b49c0ab85ec5187718e4bb1d04';
 export const DOMINOES_RELEASE_EVIDENCE='dm10:1da43764504496aad2d9a2c2ac2056e3caaae5c1:d70860c557fa40bae9854224be1211fbd6e10d95f213ebd652c0f0c99c0954f5';
 export const BACKGAMMON_RELEASE_EVIDENCE='bg11:064d215949b886f631d2162db5179ce817eee71a:6022dd0387daf5257df72024374d8335726e7ef9d03ec5e90841a88f93c1fed7';
 const ENVIRONMENTS=new Set(['testnet','staging','production']);
@@ -27,6 +28,7 @@ export function validateRuntimeConfig(input){
   const roomsOn=input.features?.accountSocial===true&&input.features?.accountGames===true&&input.features?.classicRooms===true;
   const bgProduction=environment==='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.backgammonProduction===true&&input.backgammonReleaseAuthorization===BACKGAMMON_RELEASE_EVIDENCE&&input.socialApiUrl!=null;
   const dmProduction=environment==='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.dominoesProduction===true&&input.dominoesReleaseAuthorization===DOMINOES_RELEASE_EVIDENCE&&input.socialApiUrl!=null;
+  const euProduction=environment==='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.euchreProduction===true&&input.euchreReleaseAuthorization===EUCHRE_RELEASE_EVIDENCE&&input.socialApiUrl!=null;
   const features=Object.freeze({...input.features,
     accountSocial:input.features?.accountSocial===true,
     accountMessaging:input.features?.accountSocial===true&&input.features?.accountMessaging===true,
@@ -40,7 +42,8 @@ export function validateRuntimeConfig(input){
     dominoesProduction:dmProduction,
     dominoesRestricted:dmProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.dominoesRestricted===true&&input.socialApiUrl!=null,
     crazyEightsRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.crazyEightsRestricted===true&&input.socialApiUrl!=null,
-    euchreRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.euchreRestricted===true&&input.socialApiUrl!=null,
+    euchreProduction:euProduction,
+    euchreRestricted:euProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.euchreRestricted===true&&input.socialApiUrl!=null,
     checkersProduction:false,
     checkersRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.checkersRestricted===true,
     chessRestricted:roomsOn&&input.features?.classicCommunications===true&&input.features?.chessRestricted===true,

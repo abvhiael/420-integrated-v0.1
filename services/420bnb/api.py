@@ -826,6 +826,13 @@ def verified_discovery_property(consumer:str,property_id:UUID,x_discovery_nonce:
         response=signed_response(payload,x_discovery_nonce,consumer+":"+str(property_id))
     return response
 
+@app.get("/v1/bnb/discovery/handoff/{property_id}")
+def discovery_handoff(property_id:UUID,response:Response):
+    response.headers["Cache-Control"]="no-store"
+    current=guest_listing_detail(property_id)
+    return {"property":current,"nonbinding":True,"transaction_enabled":False,
+            "availability_recheck_required":True,"quote_required":True}
+
 @app.get("/v1/bnb/reputation/public/{property_id}")
 def public_verified_stay_reputation(property_id:UUID,response:Response):
     require_capability("discovery")

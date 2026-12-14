@@ -326,12 +326,12 @@ function captureClassicRoomDraft(event){
  const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
  if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
  const values={};
- for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget']){
+ for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat']){
   const control=form.elements.namedItem(name);
   if(control?.tagName==='SELECT')values[name]=control.value;
  }
  classicRoomDraft={route:window.location.pathname,values};
- if(event)classicRoomInteractionUntil=performance.now()+400;
+ if(event)classicRoomInteractionUntil=performance.now()+1500;
 }
 function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveRollinStoned(root))return;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;if(deferClassicRoomRender())return;captureClassicRoomDraft();
 const roomDraft=classicRoomDraft?.route===window.location.pathname?classicRoomDraft.values:null;
@@ -347,7 +347,7 @@ accountMessagesState:accountExtras?.messages.state,accountGamesState:accountExtr
 accountMessagingEnabled:runtimeConfig.features.accountMessaging===true,accountGamesEnabled:runtimeConfig.features.accountGames===true,
 accountXPState:xpController?.state,accountXPEnabled:runtimeConfig.features.accountXP===true,
 accountMonetizationState:monetizationController?.state,
-accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true});
+accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true,rollinStonedEnabled:runtimeConfig.features.rollinStonedRestricted===true});
 const nextInput=root.querySelector('[data-chaos-online-chat] textarea');
 if(nextInput&&draft!==undefined){nextInput.value=draft;if(focused){nextInput.focus({preventScroll:true});if(selection)nextInput.setSelectionRange(...selection);}}
 const nextLog=root.querySelector('[data-chaos-chat-log]');
@@ -359,10 +359,11 @@ if(nextRoomForm){
   const control=nextRoomForm.elements.namedItem(name);
   if(control?.tagName==='SELECT'&&Array.from(control.options).some(option=>option.value===value))control.value=value;
  }
+ nextRoomForm.addEventListener('pointerdown',captureClassicRoomDraft,true);
  nextRoomForm.addEventListener('input',captureClassicRoomDraft,true);
  nextRoomForm.addEventListener('change',captureClassicRoomDraft,true);
 }
-updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window);
+updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

@@ -179,6 +179,7 @@ func main(){
   if err:=configureDominoesMultiplayer(os.Getenv("SOCIAL420_DOMINOES_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureCrazyEightsMultiplayer(os.Getenv("SOCIAL420_CRAZY_EIGHTS_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureEuchreMultiplayer(os.Getenv("SOCIAL420_EUCHRE_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
+  if err:=configureRollinStonedMultiplayer(os.Getenv("SOCIAL420_ROLLIN_STONED_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,
   os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",
   os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",

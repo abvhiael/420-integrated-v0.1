@@ -102,7 +102,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID)&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID)&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  var controller string
  var difficulty,subject sql.NullString
@@ -119,6 +119,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=s.verifyRulesTx(ctx,tx,rec,adapter);e!=nil{return false,fmt.Errorf("%w: bot journal verification: %v",ErrUnavailable,e)}
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
+ if game==RollinStonedGameID&&now.Sub(rec.UpdatedAt)<RollinStonedBotDelay(){return false,nil}
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }

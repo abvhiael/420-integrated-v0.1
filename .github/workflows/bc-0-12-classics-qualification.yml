@@ -105,7 +105,7 @@ jobs:
           go vet -tags account420_integration ./services/bong-goggles-account-social ./cmd/bong-goggles-social
           go build -o /tmp/bc12-social ./cmd/bong-goggles-social
   chromium-accessibility-multiplayer:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4

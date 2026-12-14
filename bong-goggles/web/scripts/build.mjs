@@ -99,6 +99,12 @@ const euOn=euMode==='restricted-acceptance';
 if(euOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(euOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Euchre restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.euchreRestricted=euOn;
+const rsMode=process.env.BG_ROLLIN_STONED_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance'].includes(rsMode))throw Error('Invalid Rollin Stoned activation');
+const rsOn=rsMode==='restricted-acceptance';
+if(rsOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+if(rsOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Rollin Stoned restricted acceptance requires non-production authenticated dependencies');
+runtimeConfig.features.rollinStonedRestricted=rsOn;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

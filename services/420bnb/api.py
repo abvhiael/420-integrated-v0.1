@@ -2841,10 +2841,32 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
                     or proof.get("independent_dispute_resolution_verified") is not True
                     or proof.get("payout_release_verified") is not True):
                     raise HTTPException(409,"PAY_REPLACEMENT_AUTHORITY_REQUIRED")
-                # Existing financial obligations cannot silently migrate to a new capture.
-                if c.execute("SELECT 1 FROM bnb_settlement_split WHERE reservation_id=%s",(payload.reservation_id,)).fetchone():
-                    raise HTTPException(409,"PAY_REPLACEMENT_LIABILITY_RECONCILIATION_REQUIRED")
-                if c.execute("SELECT 1 FROM bnb_pay_case_event WHERE reservation_id=%s",(payload.reservation_id,)).fetchone():
+                # Preserve the original immutable split; replacement is a new
+                # finality observation of the same economic obligation, not a second capture.
+                split=c.execute("""SELECT pay_payment_id,canonical_split_id,captured_amount
+                    FROM bnb_settlement_split WHERE reservation_id=%s FOR UPDATE""",
+                    (payload.reservation_id,)).fetchone()
+                if split:
+                    ops=c.execute("""SELECT pay_operation_id,kind,amount,state,recipient
+                        FROM bnb_pay_disbursement WHERE reservation_id=%s
+                        ORDER BY pay_operation_id FOR UPDATE""",(payload.reservation_id,)).fetchall()
+                    ledger=[{"operation_id":x[0],"kind":x[1],"amount":str(x[2]),
+                        "state":x[3],"recipient":x[4]} for x in ops]
+                    ledger_digest=hashlib.sha256(json.dumps(ledger,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+                    if (int(split[2])!=int(record[4])
+                        or proof.get("recovery_liabilities_reconciled") is not True
+                        or proof.get("canonical_split_id")!=split[1]
+                        or proof.get("recovery_ledger_sha256")!=ledger_digest
+                        or proof.get("replacement_same_economic_obligation_verified") is not True
+                        or any(x[3]=="reserved" for x in ops)
+                        or sum(int(x[2]) for x in ops if x[3]=="finalized")>int(split[2])):
+                        raise HTTPException(409,"PAY_REPLACEMENT_LIABILITY_RECONCILIATION_REQUIRED")
+                unresolved=c.execute("""SELECT 1 FROM (
+                    SELECT DISTINCT ON (case_id) event_state,resolution,payout_release_authorized
+                    FROM bnb_pay_case_event WHERE reservation_id=%s ORDER BY case_id,revision DESC
+                    ) latest WHERE NOT (event_state='resolved' AND resolution='upheld'
+                    AND payout_release_authorized) LIMIT 1""",(payload.reservation_id,)).fetchone()
+                if unresolved:
                     raise HTTPException(409,"PAY_REPLACEMENT_CASE_RECONCILIATION_REQUIRED")
             now=datetime.now(timezone.utc)
             viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and ((replacement and record[13]=="confirmed") or (record[11]=="payment_pending" and record[13]=="held" and
@@ -3255,6 +3277,7 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
             "reservation_status":row[8],
             "recovery_required":row[8]=="recovery_required",
             "capture_requires_reconciliation":row[8]=="recovery_required",
+            "payout_suspended":row[8]!="confirmed",
             "refunded_amount":str(sum(int(x[1]) for x in ops if x[0]=="refund" and x[2]=="finalized")),
             "disbursements":[{"kind":k,"amount":str(a),"state":state} for k,a,state in ops],
             "canonical_pay_source":True,"bnb_custody":False}

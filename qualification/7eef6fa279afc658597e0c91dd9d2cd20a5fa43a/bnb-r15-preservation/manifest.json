@@ -1,0 +1,11 @@
+{
+  "source": "7eef6fa279afc658597e0c91dd9d2cd20a5fa43a",
+  "missing_job_logs": [],
+  "purpose": "Historical successful workflow evidence, not integrated acceptance",
+  "files": {
+    "49374667134/151956571366.log": "078a9c05253ca44eb959278d12fc1a12b8ea4b21532adf69f7909114a1184687",
+    "49374667134/16799934200.zip": "c92ba453fed27b6f5b66ab8a2c33269945b8072af1cea4c75383f6a6a4f74144",
+    "49374667134/receipt.json": "42397590865f3fdf6776678b2df83d9fc06cfe414c8efc74b88d10e63d52fe0b"
+  },
+  "archive_sha256": "b911cf45d97da69c85ffbf2964555b1bfb589ce84e81ee3eb54cc27993e9cb48"
+}

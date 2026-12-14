@@ -9,9 +9,9 @@ export function scoreCelebrations(before,after){
   const a=before.cards[seat][j],b=after.cards[seat][j];
   for(let i=0;i<13;i++)if(a.cells[i]===null&&b.cells[i]!==null){
    const category=CATEGORIES[i],repeat=b.repeats>a.repeats;
-   if(repeat||category==='rollin-stoned'&&b.cells[i]===50)events.push({kind:'rollin-stoned',points:repeat?100:50});
-   else if(b.cells[i]>0&&Object.hasOwn(RS_CELEBRATIONS,category))events.push({kind:category,points:b.cells[i]});
-   if(!columnTotal(a).upperBonus&&columnTotal(b).upperBonus)events.push({kind:'upper',points:35});
+   if(repeat||category==='rollin-stoned'&&b.cells[i]===50)events.push({kind:'rollin-stoned',points:repeat?100:50,dice:before.dice});
+   else if(b.cells[i]>0&&Object.hasOwn(RS_CELEBRATIONS,category))events.push({kind:category,points:b.cells[i],dice:before.dice});
+   if(!columnTotal(a).upperBonus&&columnTotal(b).upperBonus)events.push({kind:'upper',points:35,dice:before.dice});
    if(after.phase==='finished'&&after.outcome?.winners.length)events.push({kind:'victory',points:null,winners:after.outcome.winners});
    return events;
   }
@@ -29,7 +29,7 @@ export function presentation(root,win){
   if(noise){const buf=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const src=audio.createBufferSource(),f=audio.createBiquadFilter();f.type='lowpass';f.frequency.value=kind==='land'?400:kind==='roll'?1700:kind==='release'?900:1200;src.buffer=buf;src.connect(f);f.connect(gain);src.start(now);}
   else for(const [i,hz] of (kind==='victory'?[392,494,587,784]:kind==='rollin-stoned'?[330,440,660]:[440,554]).entries()){const o=audio.createOscillator();o.type='sine';o.frequency.value=hz;o.connect(gain);o.start(now+i*.055);o.stop(now+duration);}
  }
- function markup(){if(!event||win.performance.now()>=until)return '';const [name]=RS_CELEBRATIONS[event.kind],art=RS_EFFECTS[{'three-kind':'three-of-a-kind','four-kind':'four-of-a-kind'}[event.kind]||event.kind];return '<div class="rs-celebration rs-celebrate-'+event.kind+'" role="status" data-rs-celebration="'+event.kind+'">'+(art?'<img alt="" src="'+rsArtUrl(art)+'">':'')+'<strong>'+name+'</strong>'+(event.points!==null?' <span>+'+event.points+'</span>':'')+(event.winners?' · '+event.winners.map(i=>'Player '+(i+1)).join(', '):'')+'</div>';}
+ function markup(){if(!event||win.performance.now()>=until)return '';const [name]=RS_CELEBRATIONS[event.kind],art=RS_EFFECTS[{'three-kind':'three-of-a-kind','four-kind':'four-of-a-kind'}[event.kind]||event.kind];return '<div class="rs-celebration rs-celebrate-'+event.kind+'" role="status" data-rs-celebration="'+event.kind+'">'+(art?'<img alt="" src="'+rsArtUrl(art)+'">':'')+'<strong>'+name+'</strong>'+(event.points!==null?' <span>+'+event.points+'</span>':'')+(event.winners?' · '+event.winners.map(i=>'Player '+(i+1)).join(', '):'')+(event.dice?'<span class="rs-celebration-dice">'+event.dice.join(' · ')+'</span>':'')+(['rollin-stoned','victory'].includes(event.kind)?'<span aria-hidden="true" class="rs-particles">✦ 🍃 ✦ ✦ 🍃 ✦</span>':'')+(event.kind==='victory'?'<img alt="" src="'+rsArtUrl('decor/laurel-game.png')+'">':'')+'</div>';}
  function draw(){const tray=root.querySelector('.rs-live-tray');if(!tray)return;root.querySelector('.rs-celebration')?.remove();tray.dataset.celebration=event?.kind||'';if(event)tray.insertAdjacentHTML('afterend',markup());}
  function advance(){win.clearTimeout(timer);event=queue.shift()||null;if(event){const ms=RS_CELEBRATIONS[event.kind][1];until=win.performance.now()+ms;sound(event.kind);timer=win.setTimeout(advance,ms);}draw();}
  function clear(){win.clearTimeout(timer);queue=[];event=null;until=0;draw();}

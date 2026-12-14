@@ -55,7 +55,7 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
   else if(next.sequence!==previousSequence)table.update(next.view);
   return next;
  }
- function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,1500);}
+ function schedule(){win.clearTimeout(timer);if(current())timer=win.setTimeout(refresh,session?.view.phase==='active'?500:1500);}
  async function refresh(){if(busy||!current())return;busy=true;try{await read();}catch{if(current())clear('Online match unavailable. Reconnecting…');}finally{busy=false;schedule();}}
  async function submit(move){
   if(busy||!session||!current())throw Error('Action unavailable');

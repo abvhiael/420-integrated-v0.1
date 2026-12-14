@@ -14,6 +14,17 @@ def test_device_local_encryption_and_context_binding():
  const encrypted=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(b),"booking-1",e,"private text");
  if(encrypted.ciphertext.includes("private text"))throw Error("plaintext leak");
  if(await bnbCrypto.decrypt(b.privateKey,await bnbCrypto.publicKey(a),"booking-1",encrypted)!=="private text")throw Error("round trip");
+ const binary=Uint8Array.from([0,255,42,13,10,128]);
+ const packet=bnbCrypto.attachment("private.bin",binary);
+ const attached=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(b),"booking-1",{...e,message_id:"attachment-1"},packet);
+ if(JSON.stringify(attached).includes("private.bin"))throw Error("attachment metadata leak");
+ const recovered=bnbCrypto.parseAttachment(await bnbCrypto.decrypt(b.privateKey,await bnbCrypto.publicKey(a),"booking-1",attached));
+ if(recovered.name!=="private.bin"||String(recovered.data)!==String(binary))throw Error("binary round trip");
+ if(bnbCrypto.parseAttachment("ordinary message")!==null)throw Error("text misclassified");
+ for(const [name,bytes] of [["../escape",binary],["empty",new Uint8Array(0)],["large",new Uint8Array(11001)]]){
+   let rejected=false;try{bnbCrypto.attachment(name,bytes);}catch{rejected=true;}
+   if(!rejected)throw Error("invalid attachment accepted");
+ }
  const rotated=await bnbCrypto.keyPair();
  const newer=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(rotated),"booking-1",{...e,recipient_revision:2},"after rotation");
  if(await bnbCrypto.decrypt(rotated.privateKey,await bnbCrypto.publicKey(a),"booking-1",newer)!=="after rotation")throw Error("rotation round trip");

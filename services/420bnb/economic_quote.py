@@ -132,3 +132,30 @@ def refund_usage(c,reservation_id,terms,used):
     for k,v in reversed_amount.items():
         disbursement_kind="retained" if k=="tax" else k
         if v+used.get(disbursement_kind,0)>uint(terms["allocations"][k]["amount"]):invalid()
+
+
+def require_disbursement_authority(terms,sha,payload,proof,captured):
+    """Activated routes require Pay-attested funding/delivery, not BnB custody.
+
+    Immediate settlement cannot itself establish a deferred payout reserve.
+    Failed events release existing commitments without demanding new funding.
+    """
+    if not terms or proof.get("economic_quote_sha256")!=sha:
+        invalid()
+    if payload.policy_version!=terms["compensation_policy_version"]:
+        invalid()
+    if payload.state=="failed":
+        return
+    if proof.get("pay_operation_funding_verified") is not True:
+        raise HTTPException(403,"PAY_DISBURSEMENT_FUNDING_REQUIRED")
+    amount=uint(proof.get("pay_operation_funded_amount"))
+    if amount!=uint(payload.amount) or amount>captured:
+        raise HTTPException(409,"PAY_DISBURSEMENT_FUNDING_MISMATCH")
+    if payload.kind=="refund":
+        if proof.get("refund_funding_source") not in ("authorized_refund_escrow","merchant_funded"):
+            raise HTTPException(403,"PAY_REFUND_FUNDING_SOURCE_REQUIRED")
+    elif proof.get("deferred_payout_funding_verified") is not True:
+        raise HTTPException(403,"PAY_DEFERRED_PAYOUT_FUNDING_REQUIRED")
+    if payload.state=="finalized" and (proof.get("pay_funds_delivered") is not True or
+        proof.get("pay_delivery_receipt_hash")!=payload.receipt_hash):
+        raise HTTPException(403,"PAY_DISBURSEMENT_DELIVERY_REQUIRED")

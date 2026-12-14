@@ -99,3 +99,24 @@ def test_authority_revision_and_revocation(fixture_property):
         assert e.authority_revision(c,pid,"tax",{**claims,"revision":3,"jti":str(uuid4()),"authority_reference":"tax-2"})==3
         assert not e.revision_matches(c,pid,"tax","tax-1")
         assert e.revision_matches(c,pid,"tax","tax-2")
+
+
+@pytest.mark.parametrize("kind",["refund","host","platform","developer","retained"])
+@pytest.mark.parametrize("state",["reserved","finalized","failed"])
+def test_r13_funding_and_delivery_contract(economic,kind,state):
+    terms,snapshot,grant,now=economic
+    sha=e.digest(snapshot)
+    payload=SimpleNamespace(kind=kind,state=state,amount="100",policy_version="policy-1",receipt_hash="receipt-fixture")
+    proof={"economic_quote_sha256":sha,"pay_operation_funding_verified":True,
+           "pay_operation_funded_amount":"100","refund_funding_source":"merchant_funded",
+           "deferred_payout_funding_verified":True,"pay_funds_delivered":True,
+           "pay_delivery_receipt_hash":"receipt-fixture"}
+    e.require_disbursement_authority(terms,sha,payload,proof,1100)
+    with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,"economic_quote_sha256":"wrong"},1100)
+    if state!="failed":
+        for change in ({"pay_operation_funding_verified":False},{"pay_operation_funded_amount":"99"},
+                       {"refund_funding_source":"unfunded"} if kind=="refund" else {"deferred_payout_funding_verified":False}):
+            with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,**change},1100)
+    if state=="finalized":
+        for change in ({"pay_funds_delivered":False},{"pay_delivery_receipt_hash":"other"}):
+            with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,**change},1100)

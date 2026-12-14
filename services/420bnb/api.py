@@ -3154,6 +3154,8 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
             if not split:raise HTTPException(409,"SPLIT_NOT_AUTHORIZED")
             quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
             terms,sha=economic_quote.terms_for(c,quote_id)
+            if _release_contract is not None:
+                economic_quote.require_disbursement_authority(terms,sha,payload,proof,split[0])
             # Pay-signed financial instructions remain authoritative, but BnB
             # must not admit fresh non-refund liability while a booking's
             # canonical Pay finality is under dispute/reorganization recovery.
@@ -3164,9 +3166,9 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                 (payload.reservation_id,)).fetchone()
             if (not financial_state or
                 financial_state!=("confirmed","finalized")):
-                if payload.kind!="refund":
+                if payload.kind!="refund" and payload.state!="failed":
                     raise HTTPException(409,"PAY_RECOVERY_PAYOUT_FROZEN")
-                if proof.get("pay_recovery_refund_approved") is not True:
+                if payload.kind=="refund" and proof.get("pay_recovery_refund_approved") is not True:
                     raise HTTPException(403,"PAY_RECOVERY_REFUND_AUTHORITY_REQUIRED")
             active_case=c.execute("""SELECT 1 FROM (
                 SELECT DISTINCT ON (case_id) case_id,event_state,resolution,
@@ -3176,12 +3178,12 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                 ) latest WHERE NOT (event_state='resolved'
                        AND payout_release_authorized) LIMIT 1""",
                 (payload.reservation_id,)).fetchone()
-            if active_case and payload.kind!="refund":
+            if active_case and payload.kind!="refund" and payload.state!="failed":
                 raise HTTPException(409,"PAY_DISPUTE_PAYOUT_FROZEN")
             if (split[8]!=payload.chain_id or split[9]!=payload.asset or
                 split[10]!=payload.policy_version):
                 raise HTTPException(409,"DISBURSEMENT_ASSET_POLICY_MISMATCH")
-            if payload.kind=="host":
+            if payload.kind=="host" and payload.state!="failed":
                 checkout=c.execute("""SELECT upper(h.period) FROM bnb_reservation r
                     JOIN bnb_hold h ON h.id=r.hold_id WHERE r.id=%s""",
                     (payload.reservation_id,)).fetchone()
@@ -3252,6 +3254,17 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
                      payload.chain_id,payload.asset,payload.policy_version))
             if refund_allocation is not None and not existing:
                 c.execute("INSERT INTO bnb_refund_allocation(pay_operation_id,reservation_id,quote_sha256,allocations) VALUES (%s,%s,%s,%s::jsonb)",(payload.pay_operation_id,payload.reservation_id,sha,json.dumps(refund_allocation)))
+            if payload.receipt_hash:
+                c.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 13))",(payload.receipt_hash,))
+            if payload.receipt_hash and c.execute("""SELECT 1 FROM bnb_pay_disbursement
+                WHERE pay_receipt_hash=%s AND pay_operation_id!=%s""",
+                (payload.receipt_hash,payload.pay_operation_id)).fetchone():
+                raise HTTPException(409,"PAY_RECEIPT_REUSED")
+            if existing and payload.state!=existing[3]:
+                c.execute("""UPDATE bnb_pay_disbursement SET state=%s,pay_event_id=%s,
+                    pay_receipt_hash=%s,updated_at=now() WHERE pay_operation_id=%s""",
+                    (payload.state,payload.event_id,payload.receipt_hash,
+                     payload.pay_operation_id))
             usage=c.execute("""SELECT kind,COALESCE(sum(amount),0) FROM bnb_pay_disbursement
                 WHERE reservation_id=%s AND state IN ('reserved','finalized')
                 GROUP BY kind""",(payload.reservation_id,)).fetchall()
@@ -3262,15 +3275,6 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
             limits={"host":split[1],"platform":split[2],"developer":split[3],"retained":split[4]}
             if any(used.get(k,0)>v for k,v in limits.items()):
                 raise HTTPException(409,"PAYOUT_SHARE_EXCEEDED")
-            if payload.receipt_hash and c.execute("""SELECT 1 FROM bnb_pay_disbursement
-                WHERE pay_receipt_hash=%s AND pay_operation_id!=%s""",
-                (payload.receipt_hash,payload.pay_operation_id)).fetchone():
-                raise HTTPException(409,"PAY_RECEIPT_REUSED")
-            if existing and payload.state!=existing[3]:
-                c.execute("""UPDATE bnb_pay_disbursement SET state=%s,pay_event_id=%s,
-                    pay_receipt_hash=%s,updated_at=now() WHERE pay_operation_id=%s""",
-                    (payload.state,payload.event_id,payload.receipt_hash,
-                     payload.pay_operation_id))
             c.execute("""INSERT INTO bnb_pay_disbursement_event
                 (issuer,jti,pay_operation_id,event_id,event_digest,state)
                 VALUES (%s,%s,%s,%s,%s,%s)""",
@@ -3306,7 +3310,9 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
             "payout_suspended":row[8]!="confirmed",
             "refunded_amount":str(sum(int(x[1]) for x in ops if x[0]=="refund" and x[2]=="finalized")),
             "disbursements":[{"kind":k,"amount":str(a),"state":state} for k,a,state in ops],
-            "canonical_pay_source":True,"bnb_custody":False}
+            "canonical_pay_source":True,"bnb_custody":False,
+            "available_funds":None,"funding_verified_by_bnb":False,
+            "accounting_only":True}
 
 
 @app.post("/v1/bnb/reservations/{reservation_id}/expire")

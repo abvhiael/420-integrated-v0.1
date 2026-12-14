@@ -1157,6 +1157,21 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
             c.execute("""UPDATE bnb_hold SET period=tstzrange(
                 now()-interval '3 days',now()-interval '2 days','[)')
                 WHERE id=%s""",(hold.json()["id"],))
+        # R13: race independently signed requests against the same capture.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            outcomes=list(pool.map(lambda n:event("refund",600,"guest-payer-wallet",f"refund-r13-race-{n}"),range(4)))
+        assert sorted(r.status_code for r in outcomes)==[202,409,409,409]
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            winner=c.execute("SELECT pay_operation_id FROM bnb_pay_disbursement WHERE reservation_id=%s AND state='reserved'",(rid,)).fetchone()[0]
+        assert event("refund",600,"guest-payer-wallet",winner,"failed").status_code==202
+        assert event("refund",600,"guest-payer-wallet",winner).status_code==409
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes=list(pool.map(lambda n:event("host",500,"host-wallet",f"host-r13-race-{n}"),range(2)))
+        assert sorted(r.status_code for r in outcomes)==[202,409]
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            winner=c.execute("SELECT pay_operation_id FROM bnb_pay_disbursement WHERE reservation_id=%s AND state='reserved'",(rid,)).fetchone()[0]
+        assert event("host",500,"host-wallet",winner,"failed").status_code==202
+        assert event("developer",1,"rotated-wallet","developer-r13-rotation").status_code==403
         assert event("refund",200,"guest-payer-wallet","refund-1").status_code==202
         assert event("refund",150,"guest-payer-wallet","refund-2").status_code==202
         assert event("host",600,"host-wallet","host-payout-1").status_code==202
@@ -1168,6 +1183,10 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
         final=event("refund",200,"guest-payer-wallet","refund-1","finalized",
             receipt="0x"+"a"*64)
         assert final.status_code==202,final.text
+        assert event("refund",150,"guest-payer-wallet","refund-2","finalized",
+            receipt="0x"+"a"*64).status_code==409
+        assert event("refund",200,"guest-payer-wallet","refund-1","finalized",
+            receipt="0x"+"a"*64).status_code==409
         assert event("host",600,"host-wallet","host-payout-1","failed").status_code==202
         recovered=event("host",600,"host-wallet","host-payout-2")
         assert recovered.status_code==202,recovered.text
@@ -1254,6 +1273,9 @@ def test_bnb27_pay_owned_split_partial_refunds_and_payout_conservation(fixture_p
         assert recovery_view.status_code==200
         assert recovery_view.json()["recovery_required"] is True
         assert recovery_view.json()["capture_requires_reconciliation"] is True
+        assert recovery_view.json()["available_funds"] is None
+        assert recovery_view.json()["funding_verified_by_bnb"] is False
+        assert event("host",600,"host-wallet","host-payout-2","failed").status_code==202
         terminal_case={**opened,"case_id":"case-bnb27-terminal","event_id":"case-bnb27-terminal-open"}
         assert client.post(case_route,json=terminal_case,headers=case_proof(terminal_case,{})).status_code==202
         terminal_request={**terminal_case,"event_id":"case-bnb27-terminal-request","revision":2,"state":"refund_requested"}

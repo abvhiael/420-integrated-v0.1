@@ -568,6 +568,27 @@ document.querySelector("#refresh-bookings").addEventListener("click",loadBooking
 document.querySelector("#stay-search").addEventListener("submit",event=>{
  event.preventDefault();document.querySelector("#refresh").click();
 });
+function recoveryNoticeText(type){
+ const labels={confirmation_withdrawn:"Payment finality withdrawn; reconciliation required",
+ payment_recovery_required:"Payment recovery required",
+ payment_finality_recorded:"Pay finality recorded; check current reservation status",
+ payment_case_reconciled:"Pay case updated; check current recovery status"};
+ return labels[type]||type;
+}
+function appendRecoveryDetails(parent,reservationId){
+ const status=document.createElement("p");status.setAttribute("role","status");
+ status.textContent="Reading Pay settlement and recovery state…";parent.append(status);
+ fetch("/v1/bnb/reservations/"+encodeURIComponent(reservationId)+"/settlement",
+ {headers:hostHeaders(),credentials:"omit",cache:"no-store"})
+ .then(async response=>{if(!response.ok)throw Error("Unavailable");return response.json();})
+ .then(item=>{status.textContent=(item.recovery_required?
+ "Confirmation withdrawn. Payment capture requires reconciliation. ":
+ "Reservation: "+item.reservation_status+". ")+
+ (item.payout_suspended?"Payouts suspended. ":"")+
+ "Pay-reported finalized refunds: "+item.refunded_amount+" "+(item.asset||"")+
+ ". BnB does not hold funds.";})
+ .catch(()=>{status.textContent="Pay recovery details unavailable; no refund or confirmation can be assumed.";});
+}
 async function loadGuestDashboard(){
  const saved=document.querySelector("#saved-stays"),bookings=document.querySelector("#guest-reservations");
  saved.textContent="Loading saved stays…";bookings.replaceChildren();
@@ -595,6 +616,14 @@ async function loadGuestDashboard(){
  " · "+stay.checkin+" to "+stay.checkout+
  (stay.confirmed?" · Pay-finalized reservation":" · Not confirmed");
  card.append(summary);
+ for(const notice of (stay.recovery_notices||[])){
+  const entry=document.createElement("p");
+  entry.textContent=recoveryNoticeText(notice.type)+" · "+notice.created_at;
+  card.append(entry);
+ }
+ if(stay.state==="recovery_required"||stay.state==="cancelled"){
+  appendRecoveryDetails(card,stay.id);
+ }
  // A Pay finality or recovery state is always read from BnB's authorized projection.
  // Never equate an accepted booking request with a paid/confirmed stay.
  const payStatus=document.createElement("p");payStatus.setAttribute("role","status");
@@ -655,8 +684,9 @@ async function loadGuestDashboard(){
  receipt.addEventListener("click",async()=>{
  const r=await fetch("/v1/bnb/reservations/"+encodeURIComponent(stay.id)+"/receipt",
  {headers:hostHeaders(),credentials:"omit"});
- receiptText.textContent=r.ok?"Pay receipt reference: "+(await r.json()).receipt_hash:
- "No independently authorized finalized Pay receipt available.";
+ if(r.ok){const evidence=await r.json();
+ receiptText.textContent=(evidence.confirmation_current?"Pay receipt reference: ":"Historical Pay receipt; reservation is not currently confirmed: ")+evidence.receipt_hash;
+ }else receiptText.textContent="No independently authorized finalized Pay receipt available.";
  });card.append(receipt,receiptText);
  const message=document.createElement("textarea");message.placeholder="Message about this stay";
  message.maxLength=3000;message.setAttribute("aria-label","Booking message");
@@ -754,11 +784,14 @@ async function loadHostWorkspace(){
  if(paths[i]==="/host-reservations")line.textContent=item.state+" · "+item.checkin+" to "+item.checkout+" · "+item.units+" unit(s)";
  else if(paths[i]==="/host-requests")line.textContent=item.state+" · deadline "+item.deadline;
  else if(paths[i]==="/calendar")line.textContent=item.start+" to "+item.end+" · "+item.reason;
- else if(paths[i]==="/notifications")line.textContent=item.type+" · "+item.created_at;
+ else if(paths[i]==="/notifications")line.textContent=recoveryNoticeText(item.type)+" · "+item.created_at;
  else if(paths[i]==="/earnings")line.textContent=item.asset+" · host allocated "+item.host_allocated+
  " · finalized payout "+item.payout_finalized+" · Pay authority only";
  else line.textContent=item.subject+" · "+item.capability+" · expires "+item.expires_at;
  details.append(line);
+ if(paths[i]==="/host-reservations"&&property.owner&&(item.state==="recovery_required"||item.state==="cancelled")){
+  appendRecoveryDetails(details,item.id);
+ }
  if(paths[i]==="/host-reservations"&&property.owner&&item.state==="payment_pending"){
   const invoice=document.createElement("button");invoice.type="button";
   invoice.textContent="Prepare canonical merchant invoice";

@@ -904,9 +904,23 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
             JOIN bnb_property p ON p.id=r.property_id
             JOIN bnb_hold h ON h.id=r.hold_id
             WHERE r.guest_subject=%s ORDER BY r.id DESC LIMIT 100""",(actor,)).fetchall()
+        notices=c.execute("""SELECT b.id,CASE
+                WHEN b.event_type='bnb.pay.failure_requires_reconciliation' THEN 'confirmation_withdrawn'
+                WHEN b.event_type='bnb.pay.recovery_required' THEN 'payment_recovery_required'
+                WHEN b.event_type='bnb.pay.finalized' THEN 'payment_finality_recorded'
+                ELSE 'payment_case_reconciled' END,b.created_at,r.id
+                FROM bnb_outbox b JOIN bnb_reservation r ON b.payload->>'reservation_id'=r.id::text
+                WHERE b.event_type IN ('bnb.pay.failure_requires_reconciliation','bnb.pay.recovery_required',
+                    'bnb.pay.finalized','bnb.pay.case_reconciled') AND r.guest_subject=%s
+                ORDER BY b.created_at DESC,b.id DESC LIMIT 500""",(actor,)).fetchall()
+    recovery_notices={}
+    for notice in notices:
+        recovery_notices.setdefault(notice[3],[]).append({"id":str(notice[0]),"type":notice[1],
+            "created_at":notice[2].isoformat(),"delivery_status":"in_app_only"})
     return [{"id":str(x[0]),"state":x[1],"request_id":str(x[2]),
             "title":x[3],"public_region":x[4],"checkin":x[5].isoformat(),
-            "checkout":x[6].isoformat(),"confirmed":x[1]=="confirmed"} for x in rows]
+            "checkout":x[6].isoformat(),"confirmed":x[1]=="confirmed",
+            "recovery_notices":recovery_notices.get(x[0],[])} for x in rows]
 
 
 def message_thread_scope(c,request_id,actor):
@@ -1762,8 +1776,20 @@ def host_notifications(property_id:UUID,authorization:str|None=Header(None)):
         events=c.execute("""SELECT id,action,happened_at FROM bnb_audit
             WHERE resource_id=%s ORDER BY happened_at DESC,id LIMIT 100""",
             (property_id,)).fetchall()
-    return [{"id":str(x[0]),"type":x[1],"created_at":x[2].isoformat(),
+        notices=c.execute("""SELECT b.id,CASE
+                WHEN b.event_type='bnb.pay.failure_requires_reconciliation' THEN 'confirmation_withdrawn'
+                WHEN b.event_type='bnb.pay.recovery_required' THEN 'payment_recovery_required'
+                WHEN b.event_type='bnb.pay.finalized' THEN 'payment_finality_recorded'
+                ELSE 'payment_case_reconciled' END,b.created_at,r.id
+                FROM bnb_outbox b JOIN bnb_reservation r ON b.payload->>'reservation_id'=r.id::text
+                WHERE b.event_type IN ('bnb.pay.failure_requires_reconciliation','bnb.pay.recovery_required',
+                    'bnb.pay.finalized','bnb.pay.case_reconciled') AND r.property_id=%s
+                ORDER BY b.created_at DESC,b.id DESC LIMIT 100""",(property_id,)).fetchall()
+    entries=[{"id":str(x[0]),"type":x[1],"created_at":x[2].isoformat(),
              "delivery_status":"in_app_only"} for x in events]
+    entries.extend({"id":str(x[0]),"type":x[1],"created_at":x[2].isoformat(),
+             "reservation_id":str(x[3]),"delivery_status":"in_app_only"} for x in notices)
+    return sorted(entries,key=lambda x:(x["created_at"],x["id"]),reverse=True)[:100]
 
 
 @app.get("/v1/bnb/account/properties/{property_id}/managers")

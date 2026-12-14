@@ -111,7 +111,7 @@ def revision_matches(c,pid,kind,reference,revision=None):
     return bool(row and row[0]==reference and row[1]=="allowed" and row[2]>datetime.now(timezone.utc) and (revision is None or row[3]==revision))
 
 def revision_reference(terms):
-    return digest({k:terms[k] for k in ("merchant_id","payout_controller","chain_id","genesis_hash","asset","compensation_policy_version")})
+    return digest({k:terms[k] for k in ("merchant_id","payout_controller","chain_id","genesis_hash","asset","compensation_policy_version","allocations")})
 
 def refund_allocations(terms,proof,sha,amount,policy):
     if (proof.get("economic_quote_sha256")!=sha or proof.get("cancellation_policy_sha256")!=digest(policy) or
@@ -159,3 +159,37 @@ def require_disbursement_authority(terms,sha,payload,proof,captured):
     if payload.state=="finalized" and (proof.get("pay_funds_delivered") is not True or
         proof.get("pay_delivery_receipt_hash")!=payload.receipt_hash):
         raise HTTPException(403,"PAY_DISBURSEMENT_DELIVERY_REQUIRED")
+
+
+def require_canonical_settlement(terms, sha, payload, proof, invoice_id, payment_id):
+    """Verify the signed Pay contract reconciliation against the frozen booking.
+    This is an attestation boundary, not an on-chain query or a custody grant.
+    """
+    if not terms or proof.get("economic_quote_sha256") != sha:
+        invalid()
+    expected = {
+        "canonical_invoice_id": invoice_id,
+        "canonical_payment_id": payment_id,
+        "canonical_merchant_id": terms["merchant_id"],
+        "canonical_payout_controller": terms["payout_controller"],
+        "canonical_policy_version": terms["compensation_policy_version"],
+        "canonical_allocation_sha256": digest(terms["allocations"]),
+        "canonical_genesis_hash": terms["genesis_hash"],
+    }
+    if any(proof.get(k) != v for k,v in expected.items()):
+        invalid()
+    if any(proof.get(k) is not True for k in (
+        "pay_contract_bindings_verified", "merchant_active_verified",
+        "payout_profile_active_verified", "fee_policy_approved",
+        "developer_beneficiary_approved", "settlement_plan_verified")):
+        raise HTTPException(403,"PAY_CANONICAL_SETTLEMENT_AUTHORITY_REQUIRED")
+    if proof.get("settlement_mode") not in ("immediate_distribution", "independently_funded_deferred"):
+        raise HTTPException(403,"PAY_SETTLEMENT_MODE_REQUIRED")
+    if proof.get("settlement_mode") == "immediate_distribution" and proof.get("deferred_payout_funding_verified") is not True:
+        raise HTTPException(409,"PAY_DEFERRED_LIABILITY_NOT_FUNDED")
+
+
+def frozen_terms_match(c,quote_id):
+    """Historical quote integrity only; current inventory and authority are checked separately."""
+    row=c.execute("SELECT policy_snapshot,snapshot_sha256 FROM bnb_price_quote WHERE id=%s",(quote_id,)).fetchone()
+    return bool(row and digest(row[0])==row[1])

@@ -585,7 +585,7 @@ function appendRecoveryDetails(parent,reservationId){
  "Confirmation withdrawn. Payment capture requires reconciliation. ":
  "Reservation: "+item.reservation_status+". ")+
  (item.payout_suspended?"Payouts suspended. ":"")+
- "Pay-reported finalized refunds: "+item.refunded_amount+" "+(item.asset||"")+
+ "Pay-reported finalized refunds: "+item.refunded_amount+" "+(item.asset||"")+". Accounting only; available funds not verified. "+
  ". BnB does not hold funds.";})
  .catch(()=>{status.textContent="Pay recovery details unavailable; no refund or confirmation can be assumed.";});
 }
@@ -786,7 +786,7 @@ async function loadHostWorkspace(){
  else if(paths[i]==="/calendar")line.textContent=item.start+" to "+item.end+" · "+item.reason;
  else if(paths[i]==="/notifications")line.textContent=recoveryNoticeText(item.type)+" · "+item.created_at;
  else if(paths[i]==="/earnings")line.textContent=item.asset+" · host allocated "+item.host_allocated+
- " · finalized payout "+item.payout_finalized+" · Pay authority only";
+ " · finalized payout "+item.payout_finalized+" · Pay authority only; available funds not verified";
  else line.textContent=item.subject+" · "+item.capability+" · expires "+item.expires_at;
  details.append(line);
  if(paths[i]==="/host-reservations"&&property.owner&&(item.state==="recovery_required"||item.state==="cancelled")){

@@ -120,3 +120,26 @@ def test_r13_funding_and_delivery_contract(economic,kind,state):
     if state=="finalized":
         for change in ({"pay_funds_delivered":False},{"pay_delivery_receipt_hash":"other"}):
             with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,**change},1100)
+
+
+def test_r13_canonical_settlement_and_rotation(economic):
+    terms,snapshot,grant,now=economic
+    sha=e.digest(snapshot)
+    proof={"economic_quote_sha256":sha,"canonical_invoice_id":"invoice","canonical_payment_id":"payment",
+           "canonical_merchant_id":terms["merchant_id"],"canonical_payout_controller":terms["payout_controller"],
+           "canonical_policy_version":terms["compensation_policy_version"],"canonical_allocation_sha256":e.digest(terms["allocations"]),
+           "canonical_genesis_hash":terms["genesis_hash"],"pay_contract_bindings_verified":True,"merchant_active_verified":True,
+           "payout_profile_active_verified":True,"fee_policy_approved":True,"developer_beneficiary_approved":True,
+           "settlement_plan_verified":True,"settlement_mode":"immediate_distribution","deferred_payout_funding_verified":True}
+    e.require_canonical_settlement(terms,sha,None,proof,"invoice","payment")
+    for key in proof:
+        if key=="settlement_mode": bad="unsupported"
+        elif key=="deferred_payout_funding_verified": bad=False
+        else: bad=None
+        with pytest.raises(HTTPException):
+            e.require_canonical_settlement(terms,sha,None,{**proof,key:bad},"invoice","payment")
+    rotated=deepcopy(terms)
+    rotated["allocations"]["developer"]["recipient"]="new-wallet"
+    assert e.revision_reference(rotated)!=e.revision_reference(terms)
+    with pytest.raises(HTTPException):
+        e.require_canonical_settlement(rotated,sha,None,proof,"invoice","payment")

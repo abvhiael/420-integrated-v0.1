@@ -2901,7 +2901,10 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             if viable:
                 quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
                 terms,sha=economic_quote.terms_for(c,quote_id)
-                viable=economic_quote.current(c,quote_id,required=_release_contract is not None)
+                # Replacement reconciles a previously authorized obligation, not a new quote.
+                # Expiry or beneficiary rotation must not rewrite the historical allocation.
+                viable=(economic_quote.frozen_terms_match(c,quote_id) if replacement else
+                        economic_quote.current(c,quote_id,required=_release_contract is not None))
                 if terms or _release_contract is not None:viable=viable and economic_quote.wallet_matches(terms,sha,proof)
             if viable:
                 # Revalidate inventory at finality under the same property lock.
@@ -3099,6 +3102,9 @@ def ingest_settlement_split(payload:SettlementSplitInput,x_pay_authority_proof:s
                     (payload.host_recipient,payload.platform_recipient,payload.developer_recipient)!=tuple(a[k]["recipient"] for k in ("host","platform","developer"))):
                     economic_quote.invalid()
             elif _release_contract is not None:economic_quote.invalid()
+            if _release_contract is not None:
+                invoice_id=c.execute("SELECT pay_invoice_id FROM bnb_pay_intent WHERE reservation_id=%s",(payload.reservation_id,)).fetchone()[0]
+                economic_quote.require_canonical_settlement(terms,sha,payload,proof,invoice_id,item[1])
             previous=c.execute("""SELECT canonical_split_id,host_amount,platform_amount,
                 developer_amount,retained_amount,host_recipient,platform_recipient,
                 developer_recipient,policy_version FROM bnb_settlement_split
@@ -3156,6 +3162,10 @@ def ingest_pay_disbursement(payload:PayDisbursementInput,
             terms,sha=economic_quote.terms_for(c,quote_id)
             if _release_contract is not None:
                 economic_quote.require_disbursement_authority(terms,sha,payload,proof,split[0])
+                identity=c.execute("SELECT pay_invoice_id,pay_payment_id FROM bnb_pay_intent WHERE reservation_id=%s",(payload.reservation_id,)).fetchone()
+                if not identity: economic_quote.invalid()
+                if payload.state!="failed":
+                    economic_quote.require_canonical_settlement(terms,sha,payload,proof,*identity)
             # Pay-signed financial instructions remain authoritative, but BnB
             # must not admit fresh non-refund liability while a booking's
             # canonical Pay finality is under dispute/reorganization recovery.

@@ -99,3 +99,47 @@ def test_authority_revision_and_revocation(fixture_property):
         assert e.authority_revision(c,pid,"tax",{**claims,"revision":3,"jti":str(uuid4()),"authority_reference":"tax-2"})==3
         assert not e.revision_matches(c,pid,"tax","tax-1")
         assert e.revision_matches(c,pid,"tax","tax-2")
+
+
+@pytest.mark.parametrize("kind",["refund","host","platform","developer","retained"])
+@pytest.mark.parametrize("state",["reserved","finalized","failed"])
+def test_r13_funding_and_delivery_contract(economic,kind,state):
+    terms,snapshot,grant,now=economic
+    sha=e.digest(snapshot)
+    payload=SimpleNamespace(kind=kind,state=state,amount="100",policy_version="policy-1",receipt_hash="receipt-fixture")
+    proof={"economic_quote_sha256":sha,"pay_operation_funding_verified":True,
+           "pay_operation_funded_amount":"100","refund_funding_source":"merchant_funded",
+           "deferred_payout_funding_verified":True,"pay_funds_delivered":True,
+           "pay_delivery_receipt_hash":"receipt-fixture"}
+    e.require_disbursement_authority(terms,sha,payload,proof,1100)
+    with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,"economic_quote_sha256":"wrong"},1100)
+    if state!="failed":
+        for change in ({"pay_operation_funding_verified":False},{"pay_operation_funded_amount":"99"},
+                       {"refund_funding_source":"unfunded"} if kind=="refund" else {"deferred_payout_funding_verified":False}):
+            with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,**change},1100)
+    if state=="finalized":
+        for change in ({"pay_funds_delivered":False},{"pay_delivery_receipt_hash":"other"}):
+            with pytest.raises(HTTPException):e.require_disbursement_authority(terms,sha,payload,{**proof,**change},1100)
+
+
+def test_r13_canonical_settlement_and_rotation(economic):
+    terms,snapshot,grant,now=economic
+    sha=e.digest(snapshot)
+    proof={"economic_quote_sha256":sha,"canonical_invoice_id":"invoice","canonical_payment_id":"payment",
+           "canonical_merchant_id":terms["merchant_id"],"canonical_payout_controller":terms["payout_controller"],
+           "canonical_policy_version":terms["compensation_policy_version"],"canonical_allocation_sha256":e.digest(terms["allocations"]),
+           "canonical_genesis_hash":terms["genesis_hash"],"pay_contract_bindings_verified":True,"merchant_active_verified":True,
+           "payout_profile_active_verified":True,"fee_policy_approved":True,"developer_beneficiary_approved":True,
+           "settlement_plan_verified":True,"settlement_mode":"immediate_distribution","deferred_payout_funding_verified":True}
+    e.require_canonical_settlement(terms,sha,None,proof,"invoice","payment")
+    for key in proof:
+        if key=="settlement_mode": bad="unsupported"
+        elif key=="deferred_payout_funding_verified": bad=False
+        else: bad=None
+        with pytest.raises(HTTPException):
+            e.require_canonical_settlement(terms,sha,None,{**proof,key:bad},"invoice","payment")
+    rotated=deepcopy(terms)
+    rotated["allocations"]["developer"]["recipient"]="new-wallet"
+    assert e.revision_reference(rotated)!=e.revision_reference(terms)
+    with pytest.raises(HTTPException):
+        e.require_canonical_settlement(rotated,sha,None,proof,"invoice","payment")

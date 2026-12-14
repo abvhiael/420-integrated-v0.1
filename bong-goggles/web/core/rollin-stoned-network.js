@@ -22,15 +22,22 @@ export function normalizeRollinStonedSession(r,id){
 export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mountTable}={}){
  const client=createAccountSocialClient({enabled:true,fetchImpl}),storage=win.localStorage;
  let disposed=false,busy=false,reading=null,timer=null,actor=null,session=null,table=null,chat=null,pending=null;
+ // Bound stalled polling and writes. An uncertain write is recovered with its
+ // original persisted request ID; a timeout is never permission to invent a move.
+ const request=async(path,options={})=>{
+  const controller=new AbortController(),deadline=win.setTimeout(()=>controller.abort(),8000);
+  try{return await client.request(path,{...options,signal:controller.signal});}
+  finally{win.clearTimeout(deadline);}
+ };
  const current=()=>!disposed&&root.isConnected&&new URLSearchParams(win.location.search).get('session')===id;
- const principal=async()=>{const r=await client.request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
+ const principal=async()=>{const r=await request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
  const key=who=>'rs.pending.v1:'+who+':'+id;
  const clear=message=>{chat?.destroy();chat=null;table?.dispose();table=null;session=null;root.textContent=message;};
  const load=(who,seat)=>{try{const p=JSON.parse(storage.getItem(key(who)));return p?.actor===who&&p.id===id&&p.seat===seat&&isSubjectID(p.body?.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&p.body.action==='move'&&['roll','hold','score'].includes(p.body.move?.type)?p.body:null;}catch{return null;}};
  const forget=(who,body)=>{try{const saved=JSON.parse(storage.getItem(key(who)));if(saved?.body?.requestId===body.requestId)storage.removeItem(key(who));}catch{}};
  async function send(body,who,seat){
   if(await principal()!==who||!current())throw Error('Identity changed');
-  const r=await client.request('/v1/classic-sessions/'+id+'/action',{method:'POST',body});
+  const r=await request('/v1/classic-sessions/'+id+'/action',{method:'POST',body});
   if(await principal()!==who||!current())throw Error('Identity changed');
   const next=normalizeRollinStonedSession(r,id),ack=r.data?.acknowledgement;
   if(next&&next.seat===seat&&next.sequence>=body.expectedSequence&&ack?.requestId===body.requestId&&ack.sequence===body.expectedSequence){forget(who,body);return next;}
@@ -41,15 +48,22 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
   const who=await principal();if(!current())return;
   if(actor&&who!==actor)clear('Account changed. Reconnecting.');
   actor=who;
-  let next=normalizeRollinStonedSession(await client.request('/v1/classic-sessions/'+id),id);
+  let next=normalizeRollinStonedSession(await request('/v1/classic-sessions/'+id),id);
   if(!next||!current())throw Error('Session unavailable');
-  const rr=await client.request('/v1/classic-rooms/'+next.roomId),room=rr.status===200&&safe(rr)?normalizeClassicRoom(rr.data.room,true):null;
+  const rr=await request('/v1/classic-rooms/'+next.roomId),room=rr.status===200&&safe(rr)?normalizeClassicRoom(rr.data.room,true):null;
   if(!room||room.gameId!=='rollin-stoned'||room.variantId!==next.view.variant||room.id!==next.roomId||room.seats[next.seat]?.controller!=='human'||room.seats[next.seat]?.subject!==who||await principal()!==who||!current())throw Error('Room access denied');
-  if(session&&(next.sequence<session.sequence||next.seat!==session.seat))throw Error('Stale session');
+  if(session&&next.seat!==session.seat)throw Error('Seat changed');
   const recovery=load(who,next.seat);
-  if(recovery&&!pending){const accepted=await send(recovery,who,next.seat);if(accepted)next=accepted;else next=normalizeRollinStonedSession(await client.request('/v1/classic-sessions/'+id),id);}
-  if(!next||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
+  if(recovery&&!pending){
+   // An idempotent replay may return the historical acknowledged snapshot.
+   // Keep the newer authenticated read, never replace it with that snapshot.
+   const accepted=await send(recovery,who,next.seat);
+   if(accepted&&accepted.sequence>=next.sequence)next=accepted;
+   else if(!accepted)next=normalizeRollinStonedSession(await request('/v1/classic-sessions/'+id),id);
+  }
+  if(!next||next.roomId!==room.id||next.view.variant!==room.variantId||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
   const seats=room.seats.map(s=>s.controller==='bot'?s.difficulty:s.subject===who?'you':'human');
+  if(session&&(next.sequence<session.sequence||next.view.revision<session.view.revision))return session;
   const previousSequence=session?.sequence;session=next;
   if(!table){root.replaceChildren();const board=root.ownerDocument.createElement('div'),chatNode=root.ownerDocument.createElement('aside');root.append(board,chatNode);table=mountTable(board,{view:next.view,seats,seat:next.seat,submit});chat=mountRoomChat(chatNode,{client,roomId:next.roomId,actor:who,principal,win});}
   else if(next.sequence!==previousSequence)table.update(next.view);
@@ -68,7 +82,7 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
     if(before.status==='active')throw Error('Match not complete');
     const k='rs.rematch.v1:'+who+':'+id;let requestId=storage.getItem(k);if(!isSubjectID(requestId)){requestId=win.crypto.randomUUID();storage.setItem(k,requestId);}
     if(await principal()!==who||!current())throw Error('Identity changed');
-    const r=await client.request('/v1/classic-sessions/'+id+'/rematch',{method:'POST',body:{requestId}});
+    const r=await request('/v1/classic-sessions/'+id+'/rematch',{method:'POST',body:{requestId}});
     const room=r.status===201&&safe(r)&&r.data.playable===false?normalizeClassicRoom(r.data.room,true):null;
     if(!room||room.gameId!=='rollin-stoned'||room.host!==who||await principal()!==who||!current())throw Error('Rematch not confirmed');
     win.location.assign('/games/rooms/'+room.id);return;
@@ -79,8 +93,22 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
    pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
    storage.setItem(key(who),JSON.stringify({actor:who,id,seat:before.seat,body:pending}));
    const accepted=await send(pending,who,before.seat);if(!accepted)throw Error('Action rejected');
-   const next=await read();if(!next||next.sequence<accepted.sequence)throw Error('Action not synchronized');return next.view;
-  }catch(e){pending=null;if(current()){try{await read();}catch{clear('Checking authoritative match state…');}}throw e;}
+   // send() has revalidated the principal and acknowledgement. The previous
+   // room membership remains bound to this session and seat. Publish the
+   // accepted frame before another network round trip can stall the controls.
+   if(accepted.roomId!==before.roomId||accepted.view.variant!==before.view.variant||accepted.view.revision<before.view.revision)throw Error('Action not synchronized');
+   if(session&&accepted.sequence>=session.sequence&&accepted.view.revision>=session.view.revision){session=accepted;table?.update(accepted.view);}
+   return session.view;
+  }catch(e){
+   pending=null;
+   if(current()){
+    try{
+     const recovered=await read();
+     if(recovered&&actor===intendedActor&&!load(actor,recovered.seat)&&move.type!=='rematch'&&recovered.view.revision>move.revision)return recovered.view;
+    }catch{clear('Checking authoritative match state…');}
+   }
+   throw e;
+  }
   finally{pending=null;busy=false;schedule();}
  }
  win.addEventListener('online',refresh);win.addEventListener('offline',refresh);void refresh();

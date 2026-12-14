@@ -51,7 +51,7 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
  }
  if path=="/v1/classic-sessions/history-rollin-stoned"&&r.Method=="GET"{
   if _,e:=h.Sessions.rule(RollinStonedGameID,"","");e!=nil{deny(w,404);return}
-  history,e:=h.Sessions.HistoryForGame(ctx,viewer,RollinStonedGameID);if e!=nil{classicRoomError(w,e);return}
+  history,e:=h.Sessions.RollinStonedHistory(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
  if path=="/v1/classic-sessions/history-backgammon"&&r.Method=="GET"{

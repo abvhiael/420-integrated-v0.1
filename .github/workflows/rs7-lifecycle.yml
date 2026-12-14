@@ -1,0 +1,50 @@
+name: RS-7 Rollin Stoned lifecycle qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/*rollin_stoned*'
+      - 'services/bong-goggles-account-social/rs7_*'
+      - 'services/bong-goggles-account-social/classic_sessions_http.go'
+      - 'bong-goggles/web/core/rollin-stoned-history.js'
+      - '.github/workflows/rs7-lifecycle.yml'
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rs7
+          POSTGRES_PASSWORD: rs7_ci
+          POSTGRES_DB: account420_test
+        ports: [5432:5432]
+        options: --health-cmd "pg_isready -U rs7 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://rs7:rs7_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p qualification/rs7
+          go test -race -count=1 -run '^TestRS7VariantStatistics$' ./services/bong-goggles-account-social | tee qualification/rs7/unit.log
+          go test -race -tags account420_integration -count=1 -v -run '^TestRS7AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee qualification/rs7/restart.log
+          go build ./cmd/bong-goggles-social
+          node --check bong-goggles/web/core/rollin-stoned-history.js
+          git rev-parse HEAD > qualification/rs7/head.txt
+          sha256sum qualification/rs7/*.log qualification/rs7/head.txt > qualification/rs7/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs7-lifecycle-evidence
+          path: qualification/rs7/

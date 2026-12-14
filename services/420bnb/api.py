@@ -794,9 +794,37 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20,x_dis
                 for row in rows]}
     if x_discovery_nonce is not None:
         from discovery_provenance import signed_response
-        return signed_response(payload,x_discovery_nonce,"travel:"+place_id+":"+str(limit))
+        import discovery_sync
+        with db() as c:
+            verified=[]
+            for item in payload["listings"]:
+                current=discovery_sync.synchronize(c,item["property_id"])
+                record=current["payload"]
+                if record["visible"] and record["place_id"]==place_id:
+                    verified.append({"property_id":record["property_id"],"title":record["title"],
+                        "public_region":record["public_region"],"capacity":record["capacity"],
+                        "map_marker":record["map_marker"],"publication_revision":current["revision"],
+                        "booking_handoff":{"method":"GET","path":"/v1/bnb/listings/"+record["property_id"],"side_effects":False}})
+            payload["listings"]=verified
+            return signed_response(payload,x_discovery_nonce,"travel:"+place_id+":"+str(limit))
     return payload
 
+
+@app.get("/v1/bnb/discovery/verified/{consumer}/{property_id}")
+def verified_discovery_property(consumer:str,property_id:UUID,x_discovery_nonce:str=Header(...)):
+    require_capability("discovery")
+    if consumer not in ("search","location","travel"):
+        raise HTTPException(404,"CONSUMER_NOT_FOUND")
+    from discovery_provenance import signed_response
+    import discovery_sync
+    with db() as c:
+        result=discovery_sync.synchronize(c,property_id)
+        payload={"version":"bnb-discovery-verified/v1","consumer":consumer,
+            "revision":result["revision"],"property":result["payload"],
+            "nonbinding":True,"transaction_enabled":False,
+            "onchain_verified_by_bnb":False}
+        response=signed_response(payload,x_discovery_nonce,consumer+":"+str(property_id))
+    return response
 
 @app.get("/v1/bnb/reputation/public/{property_id}")
 def public_verified_stay_reputation(property_id:UUID,response:Response):

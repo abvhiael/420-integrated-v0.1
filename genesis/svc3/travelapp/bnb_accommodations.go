@@ -26,6 +26,7 @@ type bnbStay struct {
  Title string `json:"title"`
  PublicRegion string `json:"public_region"`
  Capacity int `json:"capacity"`
+ PublicationRevision int64 `json:"publication_revision"`
  MapMarker *bnbCoarseMarker `json:"map_marker"`
 }
 type bnbMapDot struct { X, Y float64; Title, PropertyID string }
@@ -90,7 +91,7 @@ func withBnBAccommodations(next http.Handler)http.Handler{
   }
   page:=bnbPage{Listings:data.Listings}
   for _,item:=range data.Listings {
-   if !bnbPropertyID.MatchString(item.PropertyID)||item.Title==""||len(item.Title)>160||len(item.PublicRegion)>100||item.Capacity<1||item.Capacity>1000 {
+   if !bnbPropertyID.MatchString(item.PropertyID)||item.Title==""||len(item.Title)>160||len(item.PublicRegion)>100||item.Capacity<1||item.Capacity>1000||item.PublicationRevision<1 {
     http.Error(w,"invalid discovery listing",502);return
    }
   }

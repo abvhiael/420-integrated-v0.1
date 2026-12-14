@@ -10,6 +10,8 @@ import (
  "errors"
  "net/http"
  "os"
+ "strconv"
+ "strings"
  "time"
 )
 
@@ -45,6 +47,11 @@ func bnbApprovedManifest()(bnbManifest,string,error){
  if e!=nil||se!=nil||ke!=nil||len(key)!=ed25519.PublicKeySize||!ed25519.Verify(ed25519.PublicKey(key),raw,sig)||json.Unmarshal(raw,&m)!=nil{return m,"",bad}
  now:=time.Now().Unix()
  if m.Schema!="bnb-discovery-manifest/v1"||m.Service!="420BnB"||m.Environment==""||m.Environment!=os.Getenv("TRAVEL_BNB_DISCOVERY_ENVIRONMENT")||m.Revoked||m.RegistryRevision<1||m.ChainID<1||!bnbHex(m.GenesisHash)||m.ExpiresAt<=now||m.Checkpoint.Height<1||!bnbHex(m.Checkpoint.Hash)||m.Checkpoint.Finality!="finalized"||m.Checkpoint.ExpiresAt<=now||m.KeyID==""{return m,"",bad}
+ revision,re:=strconv.ParseInt(os.Getenv("TRAVEL_BNB_DISCOVERY_REGISTRY_REVISION"),10,64)
+ chain,ce:=strconv.ParseInt(os.Getenv("TRAVEL_BNB_DISCOVERY_CHAIN_ID"),10,64)
+ height,he:=strconv.ParseInt(os.Getenv("TRAVEL_BNB_DISCOVERY_CHECKPOINT_HEIGHT"),10,64)
+ if re!=nil||ce!=nil||he!=nil||revision!=m.RegistryRevision||chain!=m.ChainID||height!=m.Checkpoint.Height||m.GenesisHash!=os.Getenv("TRAVEL_BNB_DISCOVERY_GENESIS_HASH")||m.Checkpoint.Hash!=os.Getenv("TRAVEL_BNB_DISCOVERY_CHECKPOINT_HASH"){return m,"",bad}
+ for _,id:=range strings.Split(os.Getenv("TRAVEL_BNB_DISCOVERY_REVOKED_KEYS"),","){if id==m.KeyID{return m,"",bad}}
  return m,bnbHash(raw),nil
 }
 

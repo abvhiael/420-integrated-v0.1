@@ -16,7 +16,7 @@ import (
 func TestBnBAccommodationConsumerFailsClosedAndRendersOnlyPublicFields(t *testing.T) {
  upstream:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   if r.URL.Path!="/v1/bnb/travel/authorized"||r.URL.Query().Get("place_id")!="place_1"{t.Errorf("unexpected upstream route: %s",r.URL.String())}
-  fmt.Fprint(w,`{"version":"bnb-travel-authorized/v1","nonbinding":true,"transaction_enabled":false,"place_id":"place_1","listings":[{"property_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","title":"Public & safe","public_region":"SK","capacity":2,"map_marker":null}]}`)
+  fmt.Fprint(w,`{"version":"bnb-travel-authorized/v1","nonbinding":true,"transaction_enabled":false,"place_id":"place_1","listings":[{"property_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","title":"Public & safe","public_region":"SK","capacity":2,"publication_revision":1,"map_marker":null}]}`)
  }))
  defer upstream.Close()
  t.Setenv("TRAVEL_BNB_PUBLIC_URL",upstream.URL)
@@ -59,7 +59,7 @@ func TestBnBConsumerCoarseMarkerAndInvalidPrecision(t *testing.T){
  var manifest string
  marker:=`{"latitude":52.5,"longitude":-106.5,"precision":"coarse_1_degree_grid"}`
  upstream:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
-  body:=fmt.Sprintf(`{"version":"bnb-travel-authorized/v1","nonbinding":true,"transaction_enabled":false,"place_id":"place_1","listings":[{"property_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","title":"Public stay","public_region":"SK","capacity":2,"map_marker":%s}]}`,marker)
+  body:=fmt.Sprintf(`{"version":"bnb-travel-authorized/v1","nonbinding":true,"transaction_enabled":false,"place_id":"place_1","listings":[{"property_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","title":"Public stay","public_region":"SK","capacity":2,"publication_revision":1,"map_marker":%s}]}`,marker)
   signBnBFixture(w,r,body,key,manifest)
  }))
  defer upstream.Close()
@@ -89,6 +89,12 @@ func approveBnBFixture(t *testing.T, origin,web string)(ed25519.PrivateKey,strin
  t.Setenv("TRAVEL_BNB_DISCOVERY_APPROVAL_KEY",base64.StdEncoding.EncodeToString(rootPub))
  t.Setenv("TRAVEL_BNB_DISCOVERY_MANIFEST_SIGNATURE",base64.StdEncoding.EncodeToString(ed25519.Sign(rootPriv,raw)))
  t.Setenv("TRAVEL_BNB_DISCOVERY_ENVIRONMENT","fixture")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REGISTRY_REVISION","1")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_CHAIN_ID","420")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_GENESIS_HASH",strings.Repeat("a",64))
+ t.Setenv("TRAVEL_BNB_DISCOVERY_CHECKPOINT_HASH",strings.Repeat("b",64))
+ t.Setenv("TRAVEL_BNB_DISCOVERY_CHECKPOINT_HEIGHT","1")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REVOKED_KEYS","")
  return priv,bnbHash(raw)
 }
 func signBnBFixture(w http.ResponseWriter,r *http.Request,body string,key ed25519.PrivateKey,manifest string){
@@ -97,4 +103,26 @@ func signBnBFixture(w http.ResponseWriter,r *http.Request,body string,key ed2551
  w.Header().Set("X-Discovery-Claims",base64.StdEncoding.EncodeToString(raw))
  w.Header().Set("X-Discovery-Signature",base64.StdEncoding.EncodeToString(ed25519.Sign(key,raw)))
  fmt.Fprint(w,body)
+}
+
+func TestBnBManifestPinsAndKeyRevocation(t *testing.T){
+ approveBnBFixture(t,"https://bnb.example","https://stays.example")
+ if _,_,err:=bnbApprovedManifest();err!=nil{t.Fatal(err)}
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REVOKED_KEYS","fixture")
+ if _,_,err:=bnbApprovedManifest();err==nil{t.Fatal("revoked key accepted")}
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REVOKED_KEYS","")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REGISTRY_REVISION","2")
+ if _,_,err:=bnbApprovedManifest();err==nil{t.Fatal("old manifest accepted")}
+ t.Setenv("TRAVEL_BNB_DISCOVERY_REGISTRY_REVISION","1")
+ t.Setenv("TRAVEL_BNB_DISCOVERY_CHECKPOINT_HASH",strings.Repeat("c",64))
+ if _,_,err:=bnbApprovedManifest();err==nil{t.Fatal("revoked checkpoint accepted")}
+}
+func TestBnBResponseTamperingAndReplay(t *testing.T){
+ key,hash:=approveBnBFixture(t,"https://bnb.example","https://stays.example")
+ manifest,_,err:=bnbApprovedManifest();if err!=nil{t.Fatal(err)}
+ r:=httptest.NewRequest("GET","/",nil);r.Header.Set("X-Discovery-Nonce",strings.Repeat("d",64))
+ w:=httptest.NewRecorder();signBnBFixture(w,r,"{}",key,hash)
+ if !bnbVerifyResponse(manifest,hash,strings.Repeat("d",64),"travel:place_1:20",[]byte("{}"),w.Header()){t.Fatal("valid signature rejected")}
+ if bnbVerifyResponse(manifest,hash,strings.Repeat("e",64),"travel:place_1:20",[]byte("{}"),w.Header()){t.Fatal("replay accepted")}
+ if bnbVerifyResponse(manifest,hash,strings.Repeat("d",64),"travel:place_1:20",[]byte("{\"bad\":true}"),w.Header()){t.Fatal("tampered body accepted")}
 }

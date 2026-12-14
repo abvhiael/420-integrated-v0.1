@@ -8,6 +8,10 @@ import time
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from fastapi import HTTPException, Response
 
+def require(ok):
+    if not ok:
+        raise ValueError("DISCOVERY_PROVENANCE_INVALID")
+
 def manifest():
     try:
         raw=base64.b64decode(os.environ["BNB_DISCOVERY_MANIFEST"],validate=True)
@@ -15,17 +19,36 @@ def manifest():
             base64.b64decode(os.environ["BNB_DISCOVERY_MANIFEST_SIGNATURE"],validate=True),raw)
         m=json.loads(raw)
         now=int(time.time())
-        assert m["schema"]=="bnb-discovery-manifest/v1" and m["service"]=="420BnB"
-        assert m["environment"]==os.environ["BNB_DISCOVERY_ENVIRONMENT"]
-        assert m["revoked"] is False and type(m["registry_revision"]) is int and m["registry_revision"]>0
-        assert type(m["expires_at"]) is int and now<m["expires_at"]
-        assert type(m["chain_id"]) is int and m["chain_id"]>0
-        assert re.fullmatch("[0-9a-f]{64}",m["genesis_hash"])
-        assert m["checkpoint"]["finality"]=="finalized" and type(m["checkpoint"]["height"]) is int and m["checkpoint"]["height"]>0
-        assert re.fullmatch("[0-9a-f]{64}",m["checkpoint"]["hash"])
-        assert type(m["checkpoint"]["expires_at"]) is int and now<m["checkpoint"]["expires_at"]
-        assert m["origin"].startswith("https://") and m["web_origin"].startswith("https://")
-        assert re.fullmatch("[A-Za-z0-9_-]{1,128}",m["key_id"])
+        require(m["schema"]=="bnb-discovery-manifest/v1" and m["service"]=="420BnB")
+        require(m["environment"]==os.environ["BNB_DISCOVERY_ENVIRONMENT"])
+        require(m["revoked"] is False and type(m["registry_revision"]) is int and m["registry_revision"]>0)
+        require(type(m["expires_at"]) is int and now<m["expires_at"])
+        require(type(m["chain_id"]) is int and m["chain_id"]>0)
+        require(re.fullmatch("[0-9a-f]{64}",m["genesis_hash"]))
+        require(m["checkpoint"]["finality"]=="finalized" and type(m["checkpoint"]["height"]) is int and m["checkpoint"]["height"]>0)
+        require(re.fullmatch("[0-9a-f]{64}",m["checkpoint"]["hash"]))
+        require(type(m["checkpoint"]["expires_at"]) is int and now<m["checkpoint"]["expires_at"])
+        require(m["origin"].startswith("https://") and m["web_origin"].startswith("https://"))
+        require(re.fullmatch("[A-Za-z0-9_-]{1,128}",m["key_id"]))
+        require(m["registry_revision"]==int(os.environ["BNB_DISCOVERY_REGISTRY_REVISION"]))
+        require(m["chain_id"]==int(os.environ["BNB_DISCOVERY_CHAIN_ID"]))
+        require(m["genesis_hash"]==os.environ["BNB_DISCOVERY_GENESIS_HASH"])
+        require(m["checkpoint"]["hash"]==os.environ["BNB_DISCOVERY_CHECKPOINT_HASH"])
+        require(m["checkpoint"]["height"]==int(os.environ["BNB_DISCOVERY_CHECKPOINT_HEIGHT"]))
+        require(m["key_id"] not in os.getenv("BNB_DISCOVERY_REVOKED_KEYS","").split(","))
+        from urllib.parse import urlsplit
+        for origin in (m["origin"],m["web_origin"]):
+            u=urlsplit(origin)
+            require(u.scheme=="https" and bool(u.hostname) and not u.username and not u.password and not u.query and not u.fragment and u.path in ("","/"))
+        if os.getenv("BNB_ENV")=="production":
+            from pathlib import Path
+            from production import read_mount
+            from protocol_binding import load_release
+            root=Path("/run/secrets")
+            contract=json.loads(read_mount(os.environ["BNB_DEPLOYMENT_FILE"],root))
+            release=load_release(contract,root)
+            require(m["chain_id"]==release["network"]["chain_id"] and m["genesis_hash"]==release["network"]["genesis_hash"])
+            require(all(m["checkpoint"][k]==release["checkpoint"][k] for k in ("height","hash","finality")))
         return m,hashlib.sha256(raw).hexdigest()
     except Exception:
         raise HTTPException(503,"DISCOVERY_MANIFEST_UNAVAILABLE") from None
@@ -37,7 +60,7 @@ def signed_response(payload,nonce,query):
     try:
         key=Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["BNB_DISCOVERY_SIGNING_KEY"],validate=True))
         from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
-        assert key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)==base64.b64decode(m["public_key"],validate=True)
+        require(key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)==base64.b64decode(m["public_key"],validate=True))
         now=int(time.time())
         body=json.dumps(payload,ensure_ascii=True,separators=(",",":"),allow_nan=False).encode()
         claims={"schema":"bnb-discovery-response/v1","manifest_sha256":manifest_hash,

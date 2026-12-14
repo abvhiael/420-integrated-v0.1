@@ -23,3 +23,13 @@ def test_production_plaintext_routes_fail_closed(monkeypatch,method,suffix,body)
 def test_local_legacy_transport_retained(monkeypatch):
     monkeypatch.setenv("BNB_ENV","test")
     api.require_legacy_message_transport()
+
+def test_canonical_context_requires_authenticated_session(monkeypatch):
+    from fastapi import HTTPException
+    def reject(*args,**kwargs):
+        raise HTTPException(401,"SESSION_REQUIRED")
+    monkeypatch.setattr(api,"session_proof",reject)
+    response=TestClient(api.app).get(
+        "/v1/bnb/booking-requests/00000000-0000-4000-8000-000000000001/messenger/authorization")
+    assert response.status_code==401
+    assert response.json()["detail"]=="SESSION_REQUIRED"

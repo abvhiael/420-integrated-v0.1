@@ -988,6 +988,27 @@ def message_thread_scope(c,request_id,actor):
     return ref
 
 
+@app.get("/v1/bnb/booking-requests/{request_id}/messenger/authorization")
+def canonical_messenger_authorization(request_id:UUID,authorization:str|None=Header(None)):
+    """Participant-scoped context only; never a Messenger capability or delivery receipt."""
+    proof=session_proof(authorization)
+    actor=proof["subject"]
+    with db() as c:
+        fence_session(c,proof)
+        ref=message_thread_scope(c,request_id,actor)
+        # Delegated property management does not confer access to private peer messages.
+        if actor not in (ref[1],ref[2]) or ref[2]!=ref[4] or ref[5]!="published":
+            raise HTTPException(404,"NOT_FOUND")
+        import property_authority
+        property_authority.require_current(c,ref[0])
+        peer=ref[2] if actor==ref[1] else ref[1]
+        if peer==actor or not c.execute("SELECT 1 FROM bnb_account WHERE subject=%s AND state='active'",(peer,)).fetchone():
+            raise HTTPException(404,"NOT_FOUND")
+    return {"schema":"bnb-messenger-context/v1","context_id":str(request_id),
+            "peer_subject":peer,"transport_authority":"420Messenger",
+            "wallet_authorization_required":True,"delivery_confirmed":False}
+
+
 @app.get("/v1/bnb/booking-requests/{request_id}/messages")
 def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
     require_legacy_message_transport()

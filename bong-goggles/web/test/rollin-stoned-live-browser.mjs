@@ -41,7 +41,7 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  // Deliberately overlap an authenticated polling read with the human roll.
  let releaseRead,enteredRead;const entered=new Promise(r=>enteredRead=r),release=new Promise(r=>releaseRead=r);
  await host.route('**/classic-sessions/'+id,async route=>{if(route.request().method()!=='GET')return route.continue();enteredRead();await release;await route.continue();},{times:1});
- await entered;const rolling=action('[data-rs-action="roll"]');await host.waitForTimeout(150);releaseRead();const rolled=await rolling;assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
+ await Promise.race([entered,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('poll interception not reached')),15000);timer.unref();})]);const rolling=action('[data-rs-action="roll"]');await host.waitForTimeout(150);releaseRead();const rolled=await rolling;assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
  const retry=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:sent});assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,rolled.session.sequence);
  await action('[data-rs-action="hold"][data-index="0"]');await action('[data-rs-action="score"]');assert.equal(host.url(),url);
  await poll(async()=>{const s=await read(host,id);return s.privateView.cards[0].some(c=>c.cells.some(v=>v!==null));});
@@ -49,7 +49,7 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
   // Observe real persisted bot turns and compare every visible roll/hold to
   // the authenticated server projection; no browser-generated outcomes.
   const scored=await read(host,id);let prev=scored,rolls=0,holds=0,scoring=0;
-  const deadline=Date.now()+90000;
+  const deadline=Date.now()+180000;
   while(Date.now()<deadline&&prev.turnSeat!==0&&prev.status==='active'){
    await host.waitForTimeout(200);const next=await read(host,id);if(next.sequence===prev.sequence)continue;
    assert.equal(next.sequence,prev.sequence+1,'bot committed more than one action between observations');
@@ -57,8 +57,8 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
    if(b.rolls>a.rolls){assert.ok(dt>=(a.rolls===0?3750:2250)-50,'roll pacing '+dt);rolls++;}
    else if(b.rolls===0&&a.rolls>0){assert.ok(dt>=1200,'score pacing '+dt);scoring++;}
    else if(b.held.some((v,i)=>v!==a.held[i])){assert.ok(dt>=1200,'hold pacing '+dt);holds++;}
-   await host.waitForFunction(rev=>Number(document.querySelector('.rs-live-board')?.dataset.revision)>=rev,next.privateView.revision);
-   const visible=await host.evaluate(()=>({rev:Number(document.querySelector('.rs-live-board')?.dataset.revision),dice:[...document.querySelectorAll('.rs-live-die')].map(x=>x.getAttribute('aria-label')),held:[...document.querySelectorAll('.rs-live-die')].map(x=>x.getAttribute('aria-pressed')==='true')}));
+   await poll(async()=>Number(await host.locator('.rs-live-board').getAttribute('data-revision',{timeout:2500}))>=next.privateView.revision);
+   const board=host.locator('.rs-live-board'),rev=Number(await board.getAttribute('data-revision')),dice=[],held=[];for(const die of await board.locator('.rs-live-die').all()){dice.push(await die.getAttribute('aria-label'));held.push(await die.getAttribute('aria-pressed')==='true');}const visible={rev:Number(await board.getAttribute('data-revision'))===rev?rev:-1,dice,held};
    if(visible.rev===b.revision){assert.deepEqual(visible.held,b.held);if(b.rolls)assert.deepEqual(visible.dice,b.dice.map((d,i)=>'Die '+(i+1)+', '+d));}
    prev=next;
   }

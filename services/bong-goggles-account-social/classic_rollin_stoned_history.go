@@ -3,7 +3,6 @@ package social
 import (
  "context"
  "database/sql"
- "encoding/json"
 )
 
 type RSVariantStatistics struct {

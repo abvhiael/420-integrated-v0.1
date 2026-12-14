@@ -56,8 +56,31 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const rerolled=await action('[data-rs-action="roll"]');assert.equal(rerolled.session.privateView.rolls,2);assert.equal(rerolled.session.privateView.dice[0],held.privateView.dice[0]);
  const stale={requestId:crypto.randomUUID(),expectedSequence:held.sequence+1,action:'move',move:{type:'roll',revision:held.privateView.revision}};
  assert.ok([400,403,409].includes((await host.request.post(api+'/classic-sessions/'+id+'/action',{data:stale})).status()));
- await action('[data-rs-action="score"]');assert.equal(host.url(),url);
+ // Lose the scoring acknowledgement; recovery must not score twice.
+ let lostScore=null,scoreCommand=null;
+ await host.route('**/classic-sessions/'+id+'/action',async route=>{scoreCommand=route.request().postDataJSON();const response=await route.fetch();assert.equal(response.status(),200);lostScore=await response.json();await route.abort('failed');},{times:1});
+ await host.locator('[data-rs-action="score"]').first().click();
+ await poll(()=>lostScore!==null);
+ await ready(host);
+ const scored=await read(host,id);
+ assert.deepEqual(scored.privateView.cards[0],lostScore.session.privateView.cards[0]);
+ const duplicates=await Promise.all([1,2].map(()=>host.request.post(api+'/classic-sessions/'+id+'/action',{data:scoreCommand})));
+ for(const duplicate of duplicates){assert.equal(duplicate.status(),200);assert.equal((await duplicate.json()).acknowledgement.sequence,scoreCommand.expectedSequence);}
+ assert.deepEqual((await read(host,id)).privateView.cards[0],scored.privateView.cards[0]);
+ const conflict=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:{...scoreCommand,move:{type:'roll',revision:scoreCommand.move.revision}}});
+ assert.ok([400,403,409].includes(conflict.status()));
+ assert.equal(host.url(),url);
  await poll(async()=>{const s=await read(host,id);return s.privateView.cards[0].some(c=>c.cells.some(v=>v!==null));});
+ await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
+ // Remove the authentication cookie and verify the projection is withdrawn.
+ await host.context().clearCookies();
+ await poll(async()=> (await host.request.get(api+'/classic-sessions/'+id)).status()===401);
+ await host.locator('.rs-live-board').waitFor({state:'detached'});
+ // Simulate a different authenticated principal in the same browser.
+ await host.context().addCookies([{name,value:cookies[scenario*5+4],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
+ assert.equal((await host.request.get(api+'/classic-sessions/'+id)).status(),404);
+ await host.reload();assert.equal(await host.locator('.rs-live-board').count(),0);
+ await host.context().addCookies([{name,value:cookies[scenario*5],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
  const recovered=await open(0,width,height);
  try{await recovered.page.goto(base+'/account/games');const select=recovered.page.getByLabel('Rollin’ Stoned variant');await select.waitFor();await select.selectOption(variant);const resume=recovered.page.locator('a[href="/games/rollin-stoned/play?session='+id+'"]');await resume.waitFor();await resume.click();await ready(recovered.page);assert.equal((await read(recovered.page,id)).viewerSeat,0);}finally{await recovered.context.close();}
@@ -72,6 +95,13 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const ended=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:{requestId:crypto.randomUUID(),expectedSequence:final.sequence+1,action:'resign'}});
  assert.equal(ended.status(),200);assert.equal((await ended.json()).session.status,'resigned');
  assert.equal((await roomRead(host)).status,'completed');
+ const rematchPath=api+'/classic-sessions/'+id+'/rematch',rematchRequest={requestId:crypto.randomUUID()};
+ assert.equal((await outsider.page.request.post(rematchPath,{data:rematchRequest})).status(),404);
+ const created=await host.request.post(rematchPath,{data:rematchRequest});assert.equal(created.status(),201);
+ const nextRoom=(await created.json()).room;assert.notEqual(nextRoom.id,room);assert.equal(nextRoom.variantId,variant);
+ const repeated=await host.request.post(rematchPath,{data:rematchRequest});assert.equal(repeated.status(),201);assert.equal((await repeated.json()).room.id,nextRoom.id);
+ const distinct=await host.request.post(rematchPath,{data:{requestId:crypto.randomUUID()}});assert.equal(distinct.status(),409);
+ assert.equal((await read(host,id)).status,'resigned');
  console.log('RS7 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);
  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
 }

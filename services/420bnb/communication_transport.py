@@ -47,7 +47,7 @@ def validate(operation,payload):
         from cryptography.hazmat.primitives.asymmetric import ec
         ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(),raw)
         need(type(payload["revision"]) is int and 0<payload["revision"]<2**53)
-    elif operation in ("revoke","inbox","keys"):
+    elif operation in ("revoke","inbox","keys","request","accept"):
         need(set(payload)=={"device"} and token(payload["device"]))
     elif operation=="ack":
         need(set(payload)=={"device","message_id","read"} and token(payload["device"]) and token(payload["message_id"]) and type(payload["read"]) is bool)

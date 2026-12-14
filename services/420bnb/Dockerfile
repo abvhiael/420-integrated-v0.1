@@ -12,6 +12,7 @@ COPY services/420bnb/activation.py /app/activation.py
 COPY services/420bnb/migrate.py /app/migrate.py
 COPY services/420bnb/migrations/ /app/migrations/
 COPY services/420bnb/api.py /app/api.py
+COPY services/420bnb/communication_binding.py /app/communication_binding.py
 COPY services/420bnb/booking_saga.py /app/booking_saga.py
 COPY services/420bnb/casework_policy.py /app/casework_policy.py
 COPY services/420bnb/identity.py /app/identity.py

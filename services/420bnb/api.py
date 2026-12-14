@@ -1004,7 +1004,9 @@ def canonical_messenger_authorization(request_id:UUID,authorization:str|None=Hea
         peer=ref[2] if actor==ref[1] else ref[1]
         if peer==actor or not c.execute("SELECT 1 FROM bnb_account WHERE subject=%s AND state='active'",(peer,)).fetchone():
             raise HTTPException(404,"NOT_FOUND")
-    return {"schema":"bnb-messenger-context/v1","context_id":str(request_id),
+    import communication_binding
+    transport=communication_binding.binding("messenger")
+    return {"schema":"bnb-messenger-context/v1","client_origin":transport["origin"],"context_id":str(request_id),
             "peer_subject":peer,"transport_authority":"420Messenger",
             "wallet_authorization_required":True,"delivery_confirmed":False}
 

@@ -308,6 +308,27 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
 let hostProof=null;
 const hostStatus=document.querySelector("#host-status");
 function economicTermsText(terms,expiry){if(!terms)return "Nonbinding estimate only; independent economic authorization required.";return "Settlement: "+terms.asset_amount+" smallest units of "+terms.asset+" · Maximum payment: "+terms.maximum_payment+" · Tax: "+terms.tax_minor+" "+terms.currency+" minor units · Platform: "+terms.allocations.platform.amount+" · Developer: "+terms.allocations.developer.amount+" · Expires "+expiry+". Changed terms require a new quote and fresh Wallet approval.";}
+function messengerHandoff(requestId){
+ const panel=document.createElement("div");
+ const button=document.createElement("button");button.type="button";button.textContent="Open encrypted Messenger conversation";
+ const status=document.createElement("p");status.setAttribute("role","status");
+ button.addEventListener("click",async()=>{
+  button.disabled=true;
+  try{
+   const response=await fetch("/v1/bnb/booking-requests/"+encodeURIComponent(requestId)+"/messenger/authorization",{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+   if(!response.ok)throw Error("Encrypted Messenger is unavailable or not authorized.");
+   const context=await response.json();
+   if(context.schema!=="bnb-messenger-context/v1"||context.context_id!==requestId||context.transport_authority!=="420Messenger"||context.wallet_authorization_required!==true)throw Error("Invalid Messenger context.");
+   const origin=new URL(context.client_origin);
+   if(origin.protocol!=="https:"||origin.username||origin.password||origin.pathname!=="/"||origin.search||origin.hash)throw Error("Invalid Messenger service origin.");
+   // No identity token, message body, peer identity or booking reference in URLs.
+   const link=document.createElement("a");link.href=origin.origin;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Continue to authorized 420Messenger client";
+   status.replaceChildren(link,document.createTextNode(" — authenticate in Messenger and authorize the booking conversation in Wallet. Delivery is not yet confirmed."));
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+ });
+ panel.append(button,status);return panel;
+}
 function hostHeaders(){return {"authorization":"Bearer "+hostProof,"content-type":"application/json"};}
 function restoreFocus(previous,fallback){const target=previous&&previous.isConnected&&!previous.disabled?previous:fallback;if(target&&target.isConnected&&typeof target.focus==="function")target.focus({preventScroll:true});}
 function resetHost(){hostProof=null;document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
@@ -512,32 +533,7 @@ async function loadBookingInbox(){
  caption.textContent="Request "+entry.id+" · "+entry.state+" · "+entry.type+
  " · deadline "+entry.deadline+" · No payment finality.";
  article.append(caption);
- const conversation=document.createElement("div");conversation.setAttribute("aria-live","polite");
- const retrieve=document.createElement("button");retrieve.type="button";retrieve.textContent="View request messages";
- retrieve.addEventListener("click",async()=>{
- try{
- const response=await fetch("/v1/bnb/booking-requests/"+
- encodeURIComponent(entry.id)+"/messages",{headers:hostHeaders(),credentials:"omit"});
- if(!response.ok)throw Error("Messages unavailable.");
- const messages=await response.json();conversation.replaceChildren();
- for(const msg of messages){const item=document.createElement("p");
- item.textContent=msg.sender+": "+msg.body;conversation.append(item);}
- if(!messages.length)conversation.textContent="No messages yet.";
- }catch(e){conversation.textContent=e.message;}
- });
- article.append(retrieve,conversation);
- if(entry.state==="requested"||entry.state==="accepted"){
- const replyText=document.createElement("textarea");replyText.setAttribute("aria-label","Request message");replyText.maxLength=3000;
- const sendReply=document.createElement("button");sendReply.type="button";sendReply.textContent="Send request message";
- const sendStatus=document.createElement("p");sendStatus.setAttribute("role","status");
- sendReply.addEventListener("click",async()=>{
- const response=await fetch("/v1/bnb/booking-requests/"+encodeURIComponent(entry.id)+"/messages",{
- method:"POST",headers:hostHeaders(),credentials:"omit",
- body:JSON.stringify({body:replyText.value,nonce:"request-message-"+Date.now()})});
- sendStatus.textContent=response.ok?"Message recorded.":"Message unavailable ("+response.status+").";
- });
- article.append(replyText,sendReply,sendStatus);
- }
+ article.append(messengerHandoff(entry.id));
  if(entry.state==="requested"){
  const actions=k===0?[["withdraw","Withdraw request"]]:[
  ["accept","Accept request (payment pending)"],["decline","Decline request"]];
@@ -688,31 +684,7 @@ async function loadGuestDashboard(){
  receiptText.textContent=(evidence.confirmation_current?"Pay receipt reference: ":"Historical Pay receipt; reservation is not currently confirmed: ")+evidence.receipt_hash;
  }else receiptText.textContent="No independently authorized finalized Pay receipt available.";
  });card.append(receipt,receiptText);
- const message=document.createElement("textarea");message.placeholder="Message about this stay";
- message.maxLength=3000;message.setAttribute("aria-label","Booking message");
- const send=document.createElement("button");send.type="button";send.textContent="Send message";
- const reply=document.createElement("p");reply.setAttribute("role","status");
- send.addEventListener("click",async()=>{
- const r=await fetch("/v1/bnb/booking-requests/"+encodeURIComponent(stay.request_id)+"/messages",{
- method:"POST",headers:hostHeaders(),credentials:"omit",
- body:JSON.stringify({body:message.value,nonce:"guest-message-"+Date.now()})});
- reply.textContent=r.ok?"Message recorded privately.":"Message unavailable ("+r.status+").";
- });
- const conversation=document.createElement("div");conversation.setAttribute("aria-live","polite");
- const readMessages=document.createElement("button");readMessages.type="button";readMessages.textContent="Read conversation";
- readMessages.addEventListener("click",async()=>{
- conversation.textContent="Loading private messages…";
- try{const response=await fetch("/v1/bnb/booking-requests/"+
- encodeURIComponent(stay.request_id)+"/messages",{
- headers:hostHeaders(),credentials:"omit",cache:"no-store"});
- if(!response.ok)throw Error("Conversation unavailable.");
- const messages=await response.json();conversation.replaceChildren();
- for(const entry of messages){const line=document.createElement("p");
- line.textContent=entry.sender+": "+entry.body;conversation.append(line);}
- if(!messages.length)conversation.textContent="No messages yet.";
- }catch(error){conversation.textContent=error.message;}
- });
- card.append(message,send,reply,readMessages,conversation);
+ card.append(messengerHandoff(stay.request_id));
  const rating=document.createElement("select");rating.setAttribute("aria-label","Stay rating");
  for(let i=1;i<=5;i++){const op=document.createElement("option");op.value=i;op.textContent=i+" star(s)";rating.append(op);}
  const review=document.createElement("textarea");review.setAttribute("aria-label","Stay review");

@@ -60,13 +60,13 @@ def binding(service):
         require(type(manifest["registry_revision"]) is int and manifest["registry_revision"]>0)
         require(set(manifest["services"])==set(SERVICES))
         entry=manifest["services"][service]
-        require(set(entry)=={"identity","origin","api_version","key_id","revoked"})
+        require(set(entry) in ({"identity","origin","api_version","key_id","revoked"},{"identity","origin","api_version","key_id","revoked","receipt_key"}))
         require(entry["identity"]==SERVICES[service] and entry["api_version"]==1 and entry["revoked"] is False)
         require(re.fullmatch("[A-Za-z0-9_-]{1,128}",entry["key_id"]))
         require(entry["key_id"] not in os.getenv(prefix+"_REVOKED_KEYS","").split(","))
         u=urlsplit(entry["origin"])
         require(u.scheme=="https" and u.hostname and not u.username and not u.password and not u.query and not u.fragment and u.path in ("","/") and u.port in (None,443))
         return {"service":SERVICES[service],"origin":entry["origin"].rstrip("/"),"api_version":1,
-                "manifest_sha256":hashlib.sha256(raw).hexdigest()}
+                "manifest_sha256":hashlib.sha256(raw).hexdigest(),"receipt_key":entry.get("receipt_key"),"key_id":entry["key_id"]}
     except Exception:
         raise HTTPException(503,"COMMUNICATION_BINDING_UNAVAILABLE") from None

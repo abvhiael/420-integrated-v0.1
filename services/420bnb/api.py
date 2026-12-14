@@ -1011,6 +1011,30 @@ def canonical_messenger_authorization(request_id:UUID,authorization:str|None=Hea
             "wallet_authorization_required":True,"delivery_confirmed":False}
 
 
+
+class CanonicalCommunicationInput(BaseModel):
+    operation:str=Field(max_length=24)
+    payload:dict
+    wallet_proof:str=Field(min_length=32,max_length=8192)
+
+@app.post("/v1/bnb/booking-requests/{request_id}/messenger/operation")
+def canonical_messenger_operation(request_id:UUID,payload:CanonicalCommunicationInput,
+                                  authorization:str|None=Header(None)):
+    proof=session_proof(authorization)
+    actor=proof["subject"]
+    with db() as c:
+        fence_session(c,proof)
+        ref=message_thread_scope(c,request_id,actor)
+        if actor not in (ref[1],ref[2]) or ref[2]!=ref[4] or ref[5]!="published":
+            raise HTTPException(404,"NOT_FOUND")
+        property_authority.require_current(c,ref[0])
+        peer=ref[2] if actor==ref[1] else ref[1]
+        if peer==actor or not c.execute("SELECT 1 FROM bnb_account WHERE subject=%s AND state='active'",(peer,)).fetchone():
+            raise HTTPException(404,"NOT_FOUND")
+        from communication_transport import messenger
+        return messenger(payload.operation,{"context_id":str(request_id),"actor":actor,"peer":peer},
+                         payload.payload,payload.wallet_proof)
+
 @app.get("/v1/bnb/booking-requests/{request_id}/messages")
 def guest_messages(request_id:UUID,authorization:str|None=Header(None)):
     require_legacy_message_transport()

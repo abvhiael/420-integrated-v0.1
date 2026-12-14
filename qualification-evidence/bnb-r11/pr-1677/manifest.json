@@ -1,0 +1,127 @@
+{
+  "schema": "420.bnb.r11.qualification.v1",
+  "pr": 1677,
+  "qualified_sha": "53c4d67cdeaf0a2958c323fc2ec2326d84da819b",
+  "workflows": [
+    {
+      "id": 49202957112,
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 850,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202957112/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202957112/logs",
+      "workflow_id": 380022650
+    },
+    {
+      "id": 49202956885,
+      "name": "420Docs Qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15076,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956885/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956885/logs",
+      "workflow_id": 355414356
+    },
+    {
+      "id": 49202956868,
+      "name": "420BnB Runtime Slice",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 810,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956868/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956868/logs",
+      "workflow_id": 380183281
+    },
+    {
+      "id": 49202956906,
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 820,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956906/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956906/logs",
+      "workflow_id": 380034618
+    },
+    {
+      "id": 49202956910,
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 807,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956910/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956910/logs",
+      "workflow_id": 380121038
+    },
+    {
+      "id": 49202956888,
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 803,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956888/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956888/logs",
+      "workflow_id": 380129461
+    },
+    {
+      "id": 49202956889,
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 815,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956889/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956889/logs",
+      "workflow_id": 380061384
+    },
+    {
+      "id": 49202956894,
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 800,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956894/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956894/logs",
+      "workflow_id": 380133894
+    },
+    {
+      "id": 49202956882,
+      "name": "420BnB BNB-1.2 Product Contract",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 824,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956882/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956882/logs",
+      "workflow_id": 380024597
+    },
+    {
+      "id": 49202956938,
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 804,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956938/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956938/logs",
+      "workflow_id": 380162207
+    },
+    {
+      "id": 49202956998,
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 812,
+      "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956998/jobs",
+      "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/49202956998/logs",
+      "workflow_id": 380062813
+    }
+  ],
+  "prior_success": {
+    "head": "90467b73d7d451d362a30c10b33524efe3691308",
+    "run": 49200106029
+  },
+  "artifact": {
+    "id": 16713842148,
+    "sha256": "ae6c43176350d79457c2ab640da84f2d22827500c3a64144df051c529840797f",
+    "size": 550
+  },
+  "scope": "repository qualification only; external acceptance deferred"
+}

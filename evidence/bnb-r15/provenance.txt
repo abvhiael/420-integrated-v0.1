@@ -1,0 +1,7 @@
+Repository abvhiael/420-integrated-v0.1
+PR 1686
+Source 0cd0411c6e8ae8904ba9f4bbf9cfa0894150fa87
+Parent 956e2b7283a4f629e73033424844af8daf4b06fd
+Tests run locally on the modified files before publication. All 18 source files compared byte for byte with published commit. Other dependencies were not independently verified against the full tree.
+Chromium 133, local py-evm, Solidity 0.8.24 Cancun, PostgreSQL 19, authenticated HTTP BnB, synthetic sessions and signing bridge, in-process Messenger. Two intentional lost responses yield 503, revoked session yields 401.
+This partial archive excludes release qualification, deployed services and the complete 25-scenario register.

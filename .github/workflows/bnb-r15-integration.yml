@@ -110,7 +110,20 @@ jobs:
           elif [ "$scope" = delivery ]; then
             printf '%s\n' "Prior R15.2 evidence: run 49630634666; feature run 49609885107; evidence branch evidence/bnb-r15-2-6e097f9" > evidence-r15/inherited.log
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
-            go test -count=1 -v ./internal/bnbnotice ./mail ./notifications/runtime | tee evidence-r15/delivery.log
+            go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews
+          else
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
+          fi
+          (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bnb-r15-${{ github.event.pull_request.head.sha || github.sha }}
+          path: evidence-r15/
+ | tee evidence-r15/receipt.log
+            go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
           else
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log

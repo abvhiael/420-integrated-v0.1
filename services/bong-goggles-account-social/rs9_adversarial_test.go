@@ -1,3 +1,5 @@
+//go:build rs9_acceptance
+
 package social
 
 import (

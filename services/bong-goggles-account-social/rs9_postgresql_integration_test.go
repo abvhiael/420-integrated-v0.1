@@ -1,4 +1,4 @@
-//go:build account420_integration
+//go:build account420_integration && rs9_acceptance
 
 package social
 

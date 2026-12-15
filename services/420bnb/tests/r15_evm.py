@@ -419,6 +419,76 @@ if "--browser" in sys.argv:
             click(page,"Register / retry device")
         click(ga,"Request conversation")
         click(hb,"Accept conversation")
+        if packaged:
+            wallet=page_wallets[hb]
+            label="Refresh encrypted inbox"
+            posts=[]
+            hb.on("request",lambda req:posts.append(req.url) if req.method=="POST" and req.url.endswith("/operation") else None)
+            def interrupted_signature(change,stage="approval"):
+                before=len(posts),len(broadcasts)
+                button=hb.get_by_role("button",name=label,exact=True)
+                button.click()
+                prompt=wallet.pending(hb,"personal_sign")
+                if stage=="authority":
+                    wallet.approve(prompt)
+                    prompt=wallet.pending(hb,"personal_sign",authority=True)
+                change(prompt)
+                finish_action(hb,button)
+                assert hb.get_by_role("status").inner_text().startswith("Operation not confirmed")
+                assert (len(posts),len(broadcasts))==before
+            def account_switch(prompt):
+                wallet.command("set-account",account=controllers["delegate"])
+                wallet.approve(prompt)
+                wallet.command("set-account",account=controllers["host"])
+            interrupted_signature(account_switch)
+            click(hb,label)
+            print("R15.1 PASS: interrupted account selection and explicit reconnection")
+            def network_switch(prompt):
+                wallet.command("switch-network",chainId="0x1")
+                wallet.approve(prompt)
+                wallet.command("switch-network",chainId=hex(config["chain_id"]))
+            interrupted_signature(network_switch)
+            click(hb,label)
+            print("R15.1 PASS: interrupted network switch and original-chain recovery")
+            def revoke(prompt):
+                hb.evaluate("""()=>window.ethereum.request({method:'wallet_revokePermissions',params:[{eth_accounts:{}}]})""")
+                prompt.close()
+            interrupted_signature(revoke,stage="authority")
+            click(hb,label)
+            print("R15.1 PASS: pending signing authority revoked and recovered")
+            interrupted_signature(lambda prompt:prompt.locator("#reject").click())
+            click(hb,label)
+            interrupted_signature(lambda prompt:prompt.close())
+            click(hb,label)
+            interrupted_signature(lambda prompt:prompt.close(),stage="authority")
+            click(hb,label)
+            print("R15.1 PASS: rejection and interrupted approval/authority windows")
+            # Rotate a real endpoint: reject the transaction after the signed service
+            # request, then retry. The pending local rotation must survive.
+            rotate="Rotate encryption key / retry"
+            button=hb.get_by_role("button",name=rotate,exact=True)
+            before=len(broadcasts)
+            button.click()
+            wallet.approve(wallet.pending(hb,"personal_sign"))
+            authority=wallet.pending(hb,"personal_sign",authority=True)
+            authority.locator("#eoa-password").fill(wallet.password)
+            authority.locator("#eoa-authorize").click()
+            wallet.processed.add(authority)
+            tx=wallet.pending(hb,"eth_sendTransaction")
+            wallet.command("set-account",account=controllers["delegate"])
+            wallet.approve(tx)
+            finish_action(hb,button)
+            assert len(broadcasts)==before
+            assert hb.get_by_role("status").inner_text().startswith("Operation not confirmed")
+            wallet.command("set-account",account=controllers["host"])
+            # Loss after the real local EVM accepts the signed raw transaction.
+            wallet.interrupt_broadcast=True
+            click(hb,rotate,success=False)
+            assert wallet.broadcast_interrupted and len(broadcasts)==before+1
+            open_panel(hb,"host")
+            click(hb,rotate)
+            assert len(broadcasts)==before+1,"Recovery rebroadcast a committed rotation"
+            print("R15.1 PASS: pending transaction authorization change, response loss and exactly-once recovery")
         for a,b in ((ga,hb),(hb,ga)):
             a.locator("textarea").fill("private browser message")
             click(a,"Send encrypted message / retry")

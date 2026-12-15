@@ -1,0 +1,8 @@
+Repository abvhiael/420-integrated-v0.1
+PR 1686
+Source e001cbfc2a98bfc4b97f659bd7ef9d15f0b09f90
+Parent 0cd0411c6e8ae8904ba9f4bbf9cfa0894150fa87
+Tests run locally on the modified files before publication. All 24 source files compared byte for byte with published commit. Other dependencies were not independently verified against the full tree.
+Chromium 133, local py-evm, Solidity 0.8.24 Cancun, PostgreSQL 19, authenticated HTTP BnB, synthetic sessions and signing bridge, in-process Messenger. Three intentional lost responses yield 503, revoked session yields 401.
+This partial archive excludes release qualification, deployed services and the complete 25-scenario register.
+The browser run preceded the test-only legacy route restriction. The separate PostgreSQL privacy suite covers that change. Directory and Go package logs carried forward from the parent. The archived browser log supersedes the initial run which used local Solidity changes prior to publication.

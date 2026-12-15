@@ -408,7 +408,7 @@ async function executeWithLocalAuthority(request, context) {
   if (!LOCAL_AUTHORITY_METHODS.has(request.method)) {
     throw Object.assign(new Error(`unsupported local authority method: ${request.method}`), { code: 4200 });
   }
-  if(request.method==='eth_sendTransaction')await assertSiteTransactionGrant420(context);
+  await assertSiteTransactionGrant420(context);
   const authorityRequestId = `authority-${context.tabId ?? 'tab'}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   const pending = await readObject(AUTHORITY_KEY);
   pending[authorityRequestId] = {
@@ -419,7 +419,7 @@ async function executeWithLocalAuthority(request, context) {
     createdAt: Date.now(),
   };
   await chrome.storage.local.set({ [AUTHORITY_KEY]: pending });
-  await chrome.windows.create({
+  const authorityWindow=await chrome.windows.create({
     url: chrome.runtime.getURL(`authority.html?request=${encodeURIComponent(authorityRequestId)}`),
     type: 'popup',
     width: 460,
@@ -430,8 +430,11 @@ async function executeWithLocalAuthority(request, context) {
     const timeout = setTimeout(() => {
       cleanup().finally(() => reject(Object.assign(new Error('local wallet authority timed out'), { code: 4001 })));
     }, 120000);
-    const listener = (message) => {
-      if (!message || message.source !== LOCAL_AUTHORITY_SOURCE || message.kind !== 'authority-result' || message.authorityRequestId !== authorityRequestId) return;
+    let settled=false;
+    const removed=id=>{if(id===authorityWindow.id&&!settled){settled=true;cleanup().finally(()=>reject(Object.assign(new Error('Local authority window closed'),{code:4001})));}};
+    const listener = (message,sender) => {
+      if (!message || message.source !== LOCAL_AUTHORITY_SOURCE || message.kind !== 'authority-result' || message.authorityRequestId !== authorityRequestId || sender?.id!==chrome.runtime.id || sender?.url!==chrome.runtime.getURL('authority.html?request='+encodeURIComponent(authorityRequestId)) || settled) return;
+      settled=true;
       cleanup().then(() => {
         if (message.error) {
           reject(Object.assign(new Error(message.error.message || 'local wallet authority rejected the request'), {
@@ -444,7 +447,7 @@ async function executeWithLocalAuthority(request, context) {
           reject(Object.assign(new Error('420 Wallet local authority returned no result'), { code: -32603 }));
           return;
         }
-        Promise.all([effectiveChain420(context.origin),accountsFor(context.origin)]).then(([now,stillGranted])=>{
+        Promise.all([effectiveChain420(context.origin),context.origin?accountsFor(context.origin):Promise.resolve(context.accounts),assertSiteTransactionGrant420(context)]).then(([now,stillGranted])=>{
           if(now.chainId!==context.chainId||now.epoch!==context.epoch)
             throw Object.assign(new Error('Network context changed during signing'),{code:4901});
           // Approval may be revoked while the password/passkey window is open.
@@ -460,11 +463,13 @@ async function executeWithLocalAuthority(request, context) {
     async function cleanup() {
       clearTimeout(timeout);
       chrome.runtime.onMessage.removeListener(listener);
+      chrome.windows.onRemoved.removeListener(removed);
       const current = await readObject(AUTHORITY_KEY);
       delete current[authorityRequestId];
       await chrome.storage.local.set({ [AUTHORITY_KEY]: current });
     }
     chrome.runtime.onMessage.addListener(listener);
+    chrome.windows.onRemoved.addListener(removed);
   });
 }
 
@@ -473,17 +478,19 @@ async function createApproval(request, context) {
   const approvalId = `${context.tabId ?? 'tab'}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   approvals[approvalId] = { approvalId, request, context, createdAt: Date.now() };
   await chrome.storage.local.set({ [APPROVALS_KEY]: approvals });
-  await chrome.windows.create({ url: chrome.runtime.getURL(`popup.html?approval=${encodeURIComponent(approvalId)}`), type: 'popup', width: 420, height: 620 });
+  const approvalWindow=await chrome.windows.create({ url: chrome.runtime.getURL(`popup.html?approval=${encodeURIComponent(approvalId)}`), type: 'popup', width: 420, height: 620 });
   return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => { cleanup(); reject(Object.assign(new Error('approval timed out'), { code: 4001 })); }, 120000);
-    const listener = (message) => {
-      if (!message || message.source !== '420-wallet-popup' || message.kind !== 'approval-result' || message.approvalId !== approvalId) return;
-      cleanup();
-      if (!message.approved) reject(Object.assign(new Error('User rejected the request'), { code: 4001 }));
-      else resolve(message);
+    let settled=false;
+    const finish=(message,error)=>{if(settled)return;settled=true;cleanup().then(()=>error?reject(error):resolve(message),reject);};
+    const timeout=setTimeout(()=>finish(null,Object.assign(new Error('approval timed out'),{code:4001})),120000);
+    const removed=id=>{if(id===approvalWindow.id)finish(null,Object.assign(new Error('Approval window closed'),{code:4001}));};
+    const listener=(message,sender)=>{
+      if(!message||message.source!=='420-wallet-popup'||message.kind!=='approval-result'||message.approvalId!==approvalId||sender?.id!==chrome.runtime.id||sender?.url!==chrome.runtime.getURL('popup.html?approval='+encodeURIComponent(approvalId)))return;
+      finish(message,message.approved?null:Object.assign(new Error('User rejected the request'),{code:4001}));
     };
-    function cleanup() { clearTimeout(timeout); chrome.runtime.onMessage.removeListener(listener); }
+    async function cleanup(){clearTimeout(timeout);chrome.runtime.onMessage.removeListener(listener);chrome.windows.onRemoved.removeListener(removed);const current=await readObject(APPROVALS_KEY);delete current[approvalId];await chrome.storage.local.set({[APPROVALS_KEY]:current});}
     chrome.runtime.onMessage.addListener(listener);
+    chrome.windows.onRemoved.addListener(removed);
   });
 }
 
@@ -572,15 +579,15 @@ async function handleApprovalMethod(request, context) {
       throw Object.assign(new Error('EIP-712 domain chain ID mismatch'),{code:4901});
   }
   const before=await effectiveChain420(origin),pinned=before.chainId;
-  let feePreview=null,approvedTxRequest=request,grantedAt;
+  let feePreview=null,approvedTxRequest=request;
+  const grantedAt=(await readObject(PERMISSIONS_KEY))[origin]?.grantedAt??null;
+  await assertSiteTransactionGrant420({origin,accounts:granted,grantedAt});
   if(request.method==='eth_sendTransaction'){
     const tx=request.params?.[0];
     if(!tx||!tx.to||!tx.from||normalizeExtensionAddress420(tx.from)!==granted[0])
       throw Object.assign(new Error('Exact granted account and transaction target required'),{code:4100});
     if(tx.chainId!==undefined&&chainId420(tx.chainId)!==pinned)
       throw Object.assign(new Error('Transaction chain does not match the site Wallet network'),{code:4901});
-    grantedAt=(await readObject(PERMISSIONS_KEY))[origin]?.grantedAt??null;
-    await assertSiteTransactionGrant420({origin,accounts:granted,grantedAt});
     const config=normalizeExtensionConfig420(await readObject(EXTENSION_CONFIG_KEY_420));
     const provider={request:(method,params)=>rpcRequest(method,params,{origin,expectedChainId:pinned})};
     const accountMeta=await accountMetadata420(),hardware=accountMeta[granted[0]]?.type==='hardware';
@@ -619,11 +626,12 @@ async function handleApprovalMethod(request, context) {
     ...(signatureRisk?{securityRisk:signatureRisk}:
        siteRisk.flags.length?{securityRisk:{severity:'high',flags:siteRisk.flags,
          summary:'Suspicious website domain'}}:{})
-  },{ ...context, accounts: granted,chainId:pinned,epoch:before.epoch });
+  },{ ...context, accounts: granted,chainId:pinned,epoch:before.epoch,grantedAt });
   if((await effectiveChain420(origin)).epoch!==before.epoch)
     throw Object.assign(new Error('Chain changed during approval'),{code:4901});
   const current=await accountsFor(origin);
   if(current.length!==1||current[0]!==granted[0])throw Object.assign(new Error('Account was changed or disconnected during approval'),{code:4100});
+  await assertSiteTransactionGrant420({origin,accounts:current,grantedAt});
   if(request.method==='eth_sendTransaction'){
     const after=await effectiveChain420(origin);
     if(after.chainId!==pinned||after.epoch!==before.epoch)
@@ -695,7 +703,7 @@ async function handleApprovalMethod(request, context) {
     throw Object.assign(new Error('Unlock the local EOA vault before signing'),{code:4100});
   const result=await executeWithLocalAuthority(
     isEoaSignature?{...request,executionModel:signerMeta[current[0]]?.type==='hardware'?'hardware':'eoa'}:request,
-    { ...context, accounts: current,chainId:pinned,epoch:before.epoch });
+    { ...context, accounts: current,chainId:pinned,epoch:before.epoch,grantedAt });
   if(signatureRisk){
     const item=securityRecordSignature420({origin,method:request.method,
       account:current[0],chainId:pinned,risk:signatureRisk});
@@ -983,6 +991,7 @@ async function recordAuthoritySignedEoa420(sender,requestId,submission){
   if(!pending||pending.request?.method!=='eth_sendTransaction'||
      !['eoa','hardware'].includes(pending.request?.params?.[0]?.executionModel))
     throw Object.assign(new Error('No pending EOA signing authority'),{code:4100});
+  await assertSiteTransactionGrant420(pending.context);
   const tx=pending.request.params[0];
   const prefs=normalizeExtensionPreferences420(await readObject(EXTENSION_UI_KEY_420));
   if(prefs.selectedAccount!==tx.from?.toLowerCase())
@@ -2838,8 +2847,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const effective=await effectiveChain420(approval?.context?.origin);
         if(!approval?.context?.chainId||effective.chainId!==approval.context.chainId||effective.epoch!==approval.context.epoch)
           throw Object.assign(new Error('Network changed; authority request cancelled'),{code:4901});
-        if(approval.request?.method==='eth_sendTransaction')
-          await assertSiteTransactionGrant420(approval.context);
+        await assertSiteTransactionGrant420(approval.context);
         if(request.method==='eth_sendRawTransaction'){
           if(approval.request?.method!=='eth_sendTransaction'||
              !['eoa','hardware'].includes(approval.request?.params?.[0]?.executionModel))

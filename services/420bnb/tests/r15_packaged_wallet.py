@@ -120,7 +120,7 @@ class PackagedWallet:
         marker = "/authority.html?request=" if authority else "/popup.html?approval="
         while time.monotonic()<deadline:
             for popup in self.context.pages:
-                if popup not in self.processed and marker in popup.url:
+                if not popup.is_closed() and popup not in self.processed and marker in popup.url:
                     popup.locator("#kind").wait_for(state="visible",timeout=10000)
                     if popup.locator("#kind").inner_text()==method:
                         return popup
@@ -128,10 +128,18 @@ class PackagedWallet:
         raise AssertionError("Missing real Wallet prompt: "+method)
 
     def approve(self, popup):
+        self.processed.add(popup)
         risk=popup.locator("#approval-risk-check")
         if risk.is_visible():risk.check()
         popup.locator("#approve").click()
+
+    def reject(self, popup):
         self.processed.add(popup)
+        popup.locator("#reject").click()
+
+    def dismiss(self, popup):
+        self.processed.add(popup)
+        popup.close()
 
     def page(self, width):
         page = self.context.new_page()
@@ -139,24 +147,27 @@ class PackagedWallet:
         return page
 
     def pump(self, reject=False):
-        """Drive real approval/password UI; never fabricate extension responses."""
+        """Drive each actual prompt once; a handled prompt may still be closing."""
+        from playwright.sync_api import Error
         for popup in self.context.pages:
-            if popup in self.processed or not popup.url.startswith("chrome-extension://" + self.extension + "/"):
+            if popup.is_closed() or popup in self.processed or not popup.url.startswith("chrome-extension://" + self.extension + "/"):
                 continue
-            if "/popup.html?approval=" in popup.url:
-                popup.locator("#kind").wait_for(state="visible", timeout=10000)
-                if reject:
-                    popup.locator("#reject").click()
-                else:
-                    risk = popup.locator("#approval-risk-check")
-                    if risk.is_visible():
-                        risk.check()
-                    popup.locator("#approve").click()
-                self.processed.add(popup)
-                return True
-            if "/authority.html?request=" in popup.url:
-                popup.locator("#eoa-password").fill(self.password, timeout=10000)
-                popup.locator("#eoa-authorize").click()
+            try:
+                if "/popup.html?approval=" in popup.url:
+                    popup.locator("#kind").wait_for(state="visible", timeout=10000)
+                    if reject:
+                        self.reject(popup)
+                    else:
+                        self.approve(popup)
+                    return True
+                if "/authority.html?request=" in popup.url:
+                    popup.locator("#eoa-password").fill(self.password, timeout=10000)
+                    self.processed.add(popup)
+                    popup.locator("#eoa-authorize").click()
+                    return True
+            except Error:
+                if not popup.is_closed():
+                    raise
                 self.processed.add(popup)
                 return True
         return False

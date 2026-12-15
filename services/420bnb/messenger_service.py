@@ -197,9 +197,10 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         choices = [dict(device=k,revision=len(v["keys"]),public_key=v["keys"][-1])
                    for k,v in other.items() if not v["revoked"]]
         need(choices)
-        return done(peer_subject=peer,devices=choices,**choices[0])
+        return done(peer_subject=peer,devices=choices,own_devices=[dict(device=k,revision=len(v["keys"]),public_key=v["keys"][-1]) for k,v in own.items() if not v["revoked"] and k!=device],**choices[0])
     if op=="send":
-        target = other[p["recipient_device"]]
+        target = other.get(p["recipient_device"]) or own.get(p["recipient_device"])
+        need(target is not None and p["recipient_device"]!=device)
         need(not target["revoked"] and len(target["keys"])==p["recipient_revision"]
              and len(own[device]["keys"])==p["sender_revision"])
         last, = chain.read("envelopes","lastSequence(bytes32,address)",cid,a)
@@ -225,7 +226,10 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
     for row in rows:
         m = json.loads(row["payload"])
         need(digest(dict(context=context,actor=sender,peer=recipient,envelope=m))==row["digest"])
-        if m["device" if outgoing else "recipient_device"] != device:
+        if outgoing:
+            if m["device"] != device and m["recipient_device"] != device:
+                continue
+        elif m["recipient_device"] != device:
             continue
         if op=="ack" and m["message_id"]!=p["message_id"]:
             continue
@@ -238,7 +242,8 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
                     return done()
                 return pending(chain.transaction("receipts","acknowledge(address,bytes32,bool)",a,mid,int(p["read"])))
             m.update(delivered_at=delivered,read_at=read,
-                     recipient_public_key=other[m["recipient_device"]]["keys"][m["recipient_revision"]-1])
+                     recipient_public_key=(other.get(m["recipient_device"]) or own[m["recipient_device"]])["keys"][m["recipient_revision"]-1],
+                     sender_public_key=own[m["device"]]["keys"][m["sender_revision"]-1])
         else:
             m.update(sender_public_key=other[m["device"]]["keys"][m["sender_revision"]-1])
         item = dict(**m,sender_subject=sender,canonical_id=mid)

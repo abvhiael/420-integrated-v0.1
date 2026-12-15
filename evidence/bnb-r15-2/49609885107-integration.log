@@ -1,0 +1,1258 @@
+﻿2026-12-15T18:02:24.5926182Z Current runner version: '2.338.2'
+2026-12-15T18:02:24.5944152Z ##[group]Runner Image Provisioner
+2026-12-15T18:02:24.5945143Z Hosted Compute Agent
+2026-12-15T18:02:24.5945623Z Version: 20261111.635
+2026-12-15T18:02:24.5946107Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T18:02:24.5946626Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T18:02:24.5947129Z Worker ID: {d242a35a-adbc-4e2c-9711-76974ac29753}
+2026-12-15T18:02:24.5947637Z Region: us-east-1
+2026-12-15T18:02:24.5948014Z Cloud: AWS
+2026-12-15T18:02:24.5948427Z ##[endgroup]
+2026-12-15T18:02:24.5949634Z ##[group]Operating System
+2026-12-15T18:02:24.5950073Z Ubuntu
+2026-12-15T18:02:24.5950453Z 24.04.5
+2026-12-15T18:02:24.5950879Z LTS
+2026-12-15T18:02:24.5951250Z ##[endgroup]
+2026-12-15T18:02:24.5951632Z ##[group]Runner Image
+2026-12-15T18:02:24.5952061Z Image: ubuntu-24.04
+2026-12-15T18:02:24.5952458Z Version: 20261129.29.1
+2026-12-15T18:02:24.5953413Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T18:02:24.5954499Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T18:02:24.5955463Z ##[endgroup]
+2026-12-15T18:02:24.5956258Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T18:02:24.5958012Z Contents: read
+2026-12-15T18:02:24.5958416Z Metadata: read
+2026-12-15T18:02:24.5958824Z ##[endgroup]
+2026-12-15T18:02:24.5960310Z Secret source: Actions
+2026-12-15T18:02:24.5961051Z Cache mode: write
+2026-12-15T18:02:24.5961658Z Prepare workflow directory
+2026-12-15T18:02:24.6230553Z Prepare all required actions
+2026-12-15T18:02:24.6283731Z Getting action download info
+2026-12-15T18:02:24.9480308Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T18:02:26.4512527Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T18:02:26.6286297Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T18:02:26.8067597Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-15T18:02:26.9649139Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T18:02:27.3245806Z Complete job name: integration
+2026-12-15T18:02:27.4012496Z ##[group]Run actions/checkout@v4
+2026-12-15T18:02:27.4013526Z with:
+2026-12-15T18:02:27.4014331Z   ref: 6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+2026-12-15T18:02:27.4015558Z   persist-credentials: false
+2026-12-15T18:02:27.4016458Z   repository: abvhiael/420-integrated-v0.1
+2026-12-15T18:02:27.4023277Z   token: ***
+2026-12-15T18:02:27.4023978Z   ssh-strict: true
+2026-12-15T18:02:27.4024855Z   ssh-user: git
+2026-12-15T18:02:27.4025582Z   clean: true
+2026-12-15T18:02:27.4026354Z   sparse-checkout-cone-mode: true
+2026-12-15T18:02:27.4027243Z   fetch-depth: 1
+2026-12-15T18:02:27.4027968Z   fetch-tags: false
+2026-12-15T18:02:27.4028727Z   show-progress: true
+2026-12-15T18:02:27.4029489Z   lfs: false
+2026-12-15T18:02:27.4030149Z   submodules: false
+2026-12-15T18:02:27.4030956Z   set-safe-directory: true
+2026-12-15T18:02:27.4031792Z   allow-unsafe-pr-checkout: false
+2026-12-15T18:02:27.4032814Z env:
+2026-12-15T18:02:27.4033503Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:02:27.4034427Z   PYTHONPATH: services/420bnb
+2026-12-15T18:02:27.4035352Z ##[endgroup]
+2026-12-15T18:02:29.9516970Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-15T18:02:29.9518259Z ##[group]Getting Git version info
+2026-12-15T18:02:29.9518789Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-15T18:02:29.9519453Z [command]/usr/bin/git version
+2026-12-15T18:02:30.2094236Z git version 2.56.1
+2026-12-15T18:02:30.2108615Z ##[endgroup]
+2026-12-15T18:02:30.2121850Z Temporarily overriding HOME='/home/runner/work/_temp/5cec70fe-bc77-49af-bbb5-e0592b151d12' before making global git config changes
+2026-12-15T18:02:30.2122934Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T18:02:30.2126860Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-15T18:02:30.2178124Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-15T18:02:30.2181080Z ##[group]Initializing the repository
+2026-12-15T18:02:30.2184780Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-15T18:02:30.3774883Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T18:02:30.3775636Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T18:02:30.3776181Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T18:02:30.3776572Z hint: call:
+2026-12-15T18:02:30.3776846Z hint:
+2026-12-15T18:02:30.3777202Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T18:02:30.3777580Z hint:
+2026-12-15T18:02:30.3777967Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T18:02:30.3778423Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T18:02:30.3778804Z hint:
+2026-12-15T18:02:30.3779070Z hint: 	git branch -m <name>
+2026-12-15T18:02:30.3779376Z hint:
+2026-12-15T18:02:30.3779761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T18:02:30.3788893Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-15T18:02:30.3800443Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-15T18:02:30.3851581Z ##[endgroup]
+2026-12-15T18:02:30.3852172Z ##[group]Disabling automatic garbage collection
+2026-12-15T18:02:30.3853886Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T18:02:30.3876385Z ##[endgroup]
+2026-12-15T18:02:30.3876821Z ##[group]Setting up auth
+2026-12-15T18:02:30.3881452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T18:02:30.3912132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T18:02:30.8190478Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T18:02:30.8214435Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T18:02:30.8368339Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T18:02:30.8391959Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T18:02:30.8538575Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T18:02:30.8563614Z ##[endgroup]
+2026-12-15T18:02:30.8564059Z ##[group]Fetching the repository
+2026-12-15T18:02:30.8576895Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+2026-12-15T18:02:57.0634708Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-15T18:02:57.0637719Z  * branch              6e097f9c8ea316389aa042279cb62ec6c4ad2f2e -> FETCH_HEAD
+2026-12-15T18:02:57.0639597Z ##[endgroup]
+2026-12-15T18:02:57.0640384Z ##[group]Determining the checkout info
+2026-12-15T18:02:57.0641299Z ##[endgroup]
+2026-12-15T18:02:57.0646860Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T18:02:57.0745859Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T18:02:57.0747000Z ##[group]Checking out the ref
+2026-12-15T18:02:57.0747399Z [command]/usr/bin/git checkout --progress --force 6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+2026-12-15T18:02:58.1190188Z Updating files:  14% (2604/18098)
+2026-12-15T18:02:58.1405719Z Updating files:  15% (2715/18098)
+2026-12-15T18:02:58.1471018Z Updating files:  16% (2896/18098)
+2026-12-15T18:02:58.1527615Z Updating files:  17% (3077/18098)
+2026-12-15T18:02:58.4592213Z Updating files:  18% (3258/18098)
+2026-12-15T18:02:58.8365570Z Updating files:  19% (3439/18098)
+2026-12-15T18:02:58.9444471Z Updating files:  20% (3620/18098)
+2026-12-15T18:02:59.0954830Z Updating files:  21% (3801/18098)
+2026-12-15T18:02:59.3347666Z Updating files:  21% (3846/18098)
+2026-12-15T18:02:59.3525519Z Updating files:  22% (3982/18098)
+2026-12-15T18:02:59.4151118Z Updating files:  23% (4163/18098)
+2026-12-15T18:02:59.4177243Z Updating files:  24% (4344/18098)
+2026-12-15T18:02:59.4223647Z Updating files:  25% (4525/18098)
+2026-12-15T18:02:59.4468353Z Updating files:  26% (4706/18098)
+2026-12-15T18:02:59.4542961Z Updating files:  27% (4887/18098)
+2026-12-15T18:02:59.4592710Z Updating files:  28% (5068/18098)
+2026-12-15T18:02:59.4657678Z Updating files:  29% (5249/18098)
+2026-12-15T18:02:59.4721135Z Updating files:  30% (5430/18098)
+2026-12-15T18:02:59.4779740Z Updating files:  31% (5611/18098)
+2026-12-15T18:02:59.4830051Z Updating files:  32% (5792/18098)
+2026-12-15T18:02:59.4869435Z Updating files:  33% (5973/18098)
+2026-12-15T18:02:59.4930786Z Updating files:  34% (6154/18098)
+2026-12-15T18:02:59.5002982Z Updating files:  35% (6335/18098)
+2026-12-15T18:02:59.5075065Z Updating files:  36% (6516/18098)
+2026-12-15T18:02:59.5521261Z Updating files:  37% (6697/18098)
+2026-12-15T18:02:59.5599467Z Updating files:  38% (6878/18098)
+2026-12-15T18:02:59.5665278Z Updating files:  39% (7059/18098)
+2026-12-15T18:02:59.5907562Z Updating files:  40% (7240/18098)
+2026-12-15T18:02:59.6196402Z Updating files:  41% (7421/18098)
+2026-12-15T18:02:59.6278419Z Updating files:  42% (7602/18098)
+2026-12-15T18:02:59.6343775Z Updating files:  43% (7783/18098)
+2026-12-15T18:02:59.6425058Z Updating files:  44% (7964/18098)
+2026-12-15T18:02:59.6460005Z Updating files:  45% (8145/18098)
+2026-12-15T18:02:59.6496281Z Updating files:  46% (8326/18098)
+2026-12-15T18:02:59.6556818Z Updating files:  47% (8507/18098)
+2026-12-15T18:02:59.6649976Z Updating files:  48% (8688/18098)
+2026-12-15T18:03:00.1020870Z Updating files:  49% (8869/18098)
+2026-12-15T18:03:00.1195307Z Updating files:  49% (9032/18098)
+2026-12-15T18:03:00.1565522Z Updating files:  50% (9049/18098)
+2026-12-15T18:03:00.6052761Z Updating files:  51% (9230/18098)
+2026-12-15T18:03:00.6140362Z Updating files:  52% (9411/18098)
+2026-12-15T18:03:00.6205258Z Updating files:  53% (9592/18098)
+2026-12-15T18:03:00.6273510Z Updating files:  54% (9773/18098)
+2026-12-15T18:03:00.6405476Z Updating files:  55% (9954/18098)
+2026-12-15T18:03:00.6484133Z Updating files:  56% (10135/18098)
+2026-12-15T18:03:00.6518890Z Updating files:  57% (10316/18098)
+2026-12-15T18:03:00.6596887Z Updating files:  58% (10497/18098)
+2026-12-15T18:03:00.6691239Z Updating files:  59% (10678/18098)
+2026-12-15T18:03:00.6770343Z Updating files:  60% (10859/18098)
+2026-12-15T18:03:00.6836348Z Updating files:  61% (11040/18098)
+2026-12-15T18:03:00.6895941Z Updating files:  62% (11221/18098)
+2026-12-15T18:03:00.6965567Z Updating files:  63% (11402/18098)
+2026-12-15T18:03:00.7034155Z Updating files:  64% (11583/18098)
+2026-12-15T18:03:00.7125493Z Updating files:  65% (11764/18098)
+2026-12-15T18:03:00.7206335Z Updating files:  66% (11945/18098)
+2026-12-15T18:03:00.7258917Z Updating files:  67% (12126/18098)
+2026-12-15T18:03:00.7691438Z Updating files:  68% (12307/18098)
+2026-12-15T18:03:00.7765777Z Updating files:  69% (12488/18098)
+2026-12-15T18:03:00.8025553Z Updating files:  70% (12669/18098)
+2026-12-15T18:03:00.8286144Z Updating files:  71% (12850/18098)
+2026-12-15T18:03:00.8334766Z Updating files:  72% (13031/18098)
+2026-12-15T18:03:00.8387189Z Updating files:  73% (13212/18098)
+2026-12-15T18:03:00.8438093Z Updating files:  74% (13393/18098)
+2026-12-15T18:03:00.8498781Z Updating files:  75% (13574/18098)
+2026-12-15T18:03:00.8594469Z Updating files:  76% (13755/18098)
+2026-12-15T18:03:00.8662694Z Updating files:  77% (13936/18098)
+2026-12-15T18:03:00.8710775Z Updating files:  78% (14117/18098)
+2026-12-15T18:03:00.9051616Z Updating files:  79% (14298/18098)
+2026-12-15T18:03:00.9150181Z Updating files:  80% (14479/18098)
+2026-12-15T18:03:00.9193991Z Updating files:  81% (14660/18098)
+2026-12-15T18:03:01.0142895Z Updating files:  82% (14841/18098)
+2026-12-15T18:03:01.0199046Z Updating files:  83% (15022/18098)
+2026-12-15T18:03:01.0261384Z Updating files:  84% (15203/18098)
+2026-12-15T18:03:01.0318372Z Updating files:  85% (15384/18098)
+2026-12-15T18:03:01.0383294Z Updating files:  86% (15565/18098)
+2026-12-15T18:03:01.0441258Z Updating files:  87% (15746/18098)
+2026-12-15T18:03:01.0499805Z Updating files:  88% (15927/18098)
+2026-12-15T18:03:01.0551440Z Updating files:  89% (16108/18098)
+2026-12-15T18:03:01.0610615Z Updating files:  90% (16289/18098)
+2026-12-15T18:03:01.0669843Z Updating files:  91% (16470/18098)
+2026-12-15T18:03:01.0801687Z Updating files:  92% (16651/18098)
+2026-12-15T18:03:01.0851860Z Updating files:  93% (16832/18098)
+2026-12-15T18:03:01.0905931Z Updating files:  94% (17013/18098)
+2026-12-15T18:03:01.0906484Z Updating files:  94% (17190/18098)
+2026-12-15T18:03:01.0950284Z Updating files:  95% (17194/18098)
+2026-12-15T18:03:01.1023387Z Updating files:  96% (17375/18098)
+2026-12-15T18:03:01.1099108Z Updating files:  97% (17556/18098)
+2026-12-15T18:03:01.1164806Z Updating files:  98% (17737/18098)
+2026-12-15T18:03:01.1770994Z Updating files:  99% (17918/18098)
+2026-12-15T18:03:01.1771582Z Updating files: 100% (18098/18098)
+2026-12-15T18:03:01.1771924Z Updating files: 100% (18098/18098), done.
+2026-12-15T18:03:01.1914756Z Note: switching to '6e097f9c8ea316389aa042279cb62ec6c4ad2f2e'.
+2026-12-15T18:03:01.1915234Z 
+2026-12-15T18:03:01.1915465Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T18:03:01.1915974Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T18:03:01.1916560Z state without impacting any branches by switching back to a branch.
+2026-12-15T18:03:01.1916879Z 
+2026-12-15T18:03:01.1917108Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T18:03:01.1917550Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T18:03:01.1917839Z 
+2026-12-15T18:03:01.1918253Z   git switch -c <new-branch-name>
+2026-12-15T18:03:01.1918429Z 
+2026-12-15T18:03:01.1918570Z Or undo this operation with:
+2026-12-15T18:03:01.1918762Z 
+2026-12-15T18:03:01.1918873Z   git switch -
+2026-12-15T18:03:01.1919034Z 
+2026-12-15T18:03:01.1919226Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T18:03:01.1919574Z 
+2026-12-15T18:03:01.1919999Z HEAD is now at 6e097f9c BNB-R15.2: qualify authenticated browser rejection of corrupt and conflicting attachment chunks
+2026-12-15T18:03:01.2029377Z ##[endgroup]
+2026-12-15T18:03:01.2063502Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T18:03:01.2083065Z 6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+2026-12-15T18:03:01.2092390Z ##[group]Removing auth
+2026-12-15T18:03:01.2095471Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T18:03:01.2120096Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T18:03:01.2289417Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T18:03:01.2307381Z http.https://github.com/.extraheader
+2026-12-15T18:03:01.2314872Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T18:03:01.2337818Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T18:03:01.2496518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T18:03:01.2518263Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T18:03:01.2676899Z ##[endgroup]
+2026-12-15T18:03:01.2869941Z ##[group]Run actions/setup-python@v5
+2026-12-15T18:03:01.2870252Z with:
+2026-12-15T18:03:01.2870472Z   python-version: 3.12
+2026-12-15T18:03:01.2870704Z   check-latest: false
+2026-12-15T18:03:01.2872600Z   token: ***
+2026-12-15T18:03:01.2872836Z   update-environment: true
+2026-12-15T18:03:01.2873211Z   allow-prereleases: false
+2026-12-15T18:03:01.2873480Z   freethreaded: false
+2026-12-15T18:03:01.2873694Z env:
+2026-12-15T18:03:01.2873913Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:03:01.2874165Z   PYTHONPATH: services/420bnb
+2026-12-15T18:03:01.2874427Z ##[endgroup]
+2026-12-15T18:03:01.3912133Z ##[group]Installed versions
+2026-12-15T18:03:01.7888027Z (node:2177) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T18:03:01.7889010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T18:03:01.7889469Z Successfully set up CPython (3.12.16)
+2026-12-15T18:03:01.7890362Z ##[endgroup]
+2026-12-15T18:03:01.8245237Z ##[group]Run actions/setup-node@v4
+2026-12-15T18:03:01.8245467Z with:
+2026-12-15T18:03:01.8245625Z   node-version: 22
+2026-12-15T18:03:01.8245786Z   always-auth: false
+2026-12-15T18:03:01.8245957Z   check-latest: false
+2026-12-15T18:03:01.8247812Z   token: ***
+2026-12-15T18:03:01.8247958Z env:
+2026-12-15T18:03:01.8248103Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:03:01.8248287Z   PYTHONPATH: services/420bnb
+2026-12-15T18:03:01.8248513Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:01.8248846Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T18:03:01.8249155Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:01.8249431Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:01.8249717Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:01.8249994Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T18:03:01.8250316Z ##[endgroup]
+2026-12-15T18:03:02.1449135Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-15T18:03:02.1453000Z (node:2185) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T18:03:02.1453632Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T18:03:02.1455171Z ##[group]Environment details
+2026-12-15T18:03:05.6374369Z node: v22.23.5
+2026-12-15T18:03:05.6374905Z npm: 10.9.9
+2026-12-15T18:03:05.6375088Z yarn: 1.22.22
+2026-12-15T18:03:05.6375568Z ##[endgroup]
+2026-12-15T18:03:05.6473377Z ##[group]Run actions/setup-go@v5
+2026-12-15T18:03:05.6473575Z with:
+2026-12-15T18:03:05.6473786Z   go-version-file: go.mod
+2026-12-15T18:03:05.6474026Z   check-latest: false
+2026-12-15T18:03:05.6476201Z   token: ***
+2026-12-15T18:03:05.6476420Z   cache: true
+2026-12-15T18:03:05.6476641Z env:
+2026-12-15T18:03:05.6476891Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:03:05.6477146Z   PYTHONPATH: services/420bnb
+2026-12-15T18:03:05.6477473Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:05.6477887Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T18:03:05.6478252Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:05.6478617Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:05.6478947Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:05.6479290Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T18:03:05.6479677Z ##[endgroup]
+2026-12-15T18:03:05.7435835Z Setup go version spec 1.23
+2026-12-15T18:03:05.8540279Z Attempting to download 1.23...
+2026-12-15T18:03:05.9011707Z (node:2216) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T18:03:05.9012716Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T18:03:06.3658777Z matching 1.23...
+2026-12-15T18:03:06.3679665Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-15T18:03:07.0835425Z Extracting Go...
+2026-12-15T18:03:07.0930492Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/0ecdf791-fc26-4d8a-a111-5cf345741788 -f /home/runner/work/_temp/ae31f7bd-925f-4e72-830d-d2c4f94effeb
+2026-12-15T18:03:08.4495903Z Successfully extracted go to /home/runner/work/_temp/0ecdf791-fc26-4d8a-a111-5cf345741788
+2026-12-15T18:03:08.4496421Z Adding to the cache ...
+2026-12-15T18:03:13.5768651Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-15T18:03:13.5769563Z Added go to the path
+2026-12-15T18:03:13.5772056Z Successfully set up Go version 1.23
+2026-12-15T18:03:13.5939988Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOMODCACHE
+2026-12-15T18:03:13.5981448Z [command]/opt/hostedtoolcache/go/1.23.12/x64/bin/go env GOCACHE
+2026-12-15T18:03:13.5994139Z /home/runner/go/pkg/mod
+2026-12-15T18:03:13.6005805Z /home/runner/.cache/go-build
+2026-12-15T18:03:13.6603792Z Cache hit for: setup-go-Linux-x64-ubuntu24-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-15T18:03:13.6674219Z (node:2216) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T18:03:13.8972228Z Received 24480752 of 24480752 (100.0%), 140.6 MBs/sec
+2026-12-15T18:03:13.8972905Z Cache Size: ~23 MB (24480752 B)
+2026-12-15T18:03:13.9078791Z [command]/usr/bin/tar -xf /home/runner/work/_temp/732de63f-9dd5-4b75-b40b-830c64064e04/cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --use-compress-program unzstd
+2026-12-15T18:03:14.0178703Z Cache restored successfully
+2026-12-15T18:03:14.0189377Z Cache restored from key: setup-go-Linux-x64-ubuntu24-go-1.23.12-7dac93c9c517668571e68881346e2a398a899ababebcbbc3ee3e6e630fa6cb81
+2026-12-15T18:03:14.0193688Z go version go1.23.12 linux/amd64
+2026-12-15T18:03:14.0193878Z 
+2026-12-15T18:03:14.0194180Z ##[group]go env
+2026-12-15T18:03:14.1756876Z GO111MODULE=''
+2026-12-15T18:03:14.1757160Z GOARCH='amd64'
+2026-12-15T18:03:14.1757367Z GOBIN=''
+2026-12-15T18:03:14.1757647Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-15T18:03:14.1758137Z GOENV='/home/runner/.config/go/env'
+2026-12-15T18:03:14.1758394Z GOEXE=''
+2026-12-15T18:03:14.1758632Z GOEXPERIMENT=''
+2026-12-15T18:03:14.1758872Z GOFLAGS=''
+2026-12-15T18:03:14.1759433Z GOHOSTARCH='amd64'
+2026-12-15T18:03:14.1759610Z GOHOSTOS='linux'
+2026-12-15T18:03:14.1759782Z GOINSECURE=''
+2026-12-15T18:03:14.1759987Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-15T18:03:14.1760184Z GONOPROXY=''
+2026-12-15T18:03:14.1760357Z GONOSUMDB=''
+2026-12-15T18:03:14.1760505Z GOOS='linux'
+2026-12-15T18:03:14.1760673Z GOPATH='/home/runner/go'
+2026-12-15T18:03:14.1760847Z GOPRIVATE=''
+2026-12-15T18:03:14.1761129Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-15T18:03:14.1761409Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-15T18:03:14.1761643Z GOSUMDB='sum.golang.org'
+2026-12-15T18:03:14.1761844Z GOTMPDIR=''
+2026-12-15T18:03:14.1762009Z GOTOOLCHAIN='auto'
+2026-12-15T18:03:14.1762297Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-15T18:03:14.1762566Z GOVCS=''
+2026-12-15T18:03:14.1762728Z GOVERSION='go1.23.12'
+2026-12-15T18:03:14.1762928Z GODEBUG=''
+2026-12-15T18:03:14.1763095Z GOTELEMETRY='local'
+2026-12-15T18:03:14.1763330Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-15T18:03:14.1763549Z GCCGO='gccgo'
+2026-12-15T18:03:14.1763704Z GOAMD64='v1'
+2026-12-15T18:03:14.1763856Z AR='ar'
+2026-12-15T18:03:14.1764002Z CC='gcc'
+2026-12-15T18:03:14.1764155Z CXX='g++'
+2026-12-15T18:03:14.1764411Z CGO_ENABLED='1'
+2026-12-15T18:03:14.1764972Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-15T18:03:14.1765272Z GOWORK=''
+2026-12-15T18:03:14.1765480Z CGO_CFLAGS='-O2 -g'
+2026-12-15T18:03:14.1765656Z CGO_CPPFLAGS=''
+2026-12-15T18:03:14.1765839Z CGO_CXXFLAGS='-O2 -g'
+2026-12-15T18:03:14.1766025Z CGO_FFLAGS='-O2 -g'
+2026-12-15T18:03:14.1766219Z CGO_LDFLAGS='-O2 -g'
+2026-12-15T18:03:14.1766415Z PKG_CONFIG='pkg-config'
+2026-12-15T18:03:14.1767044Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build703202049=/tmp/go-build -gno-record-gcc-switches'
+2026-12-15T18:03:14.1767474Z 
+2026-12-15T18:03:14.1767779Z ##[endgroup]
+2026-12-15T18:03:14.1924352Z ##[group]Run set -euo pipefail
+2026-12-15T18:03:14.1924965Z [36;1mset -euo pipefail[0m
+2026-12-15T18:03:14.1925172Z [36;1mmkdir evidence-r15[0m
+2026-12-15T18:03:14.1925418Z [36;1mgit rev-parse HEAD > evidence-r15/source.txt[0m
+2026-12-15T18:03:14.1925775Z [36;1mtest "$(cat evidence-r15/source.txt)" = "6e097f9c8ea316389aa042279cb62ec6c4ad2f2e"[0m
+2026-12-15T18:03:14.1926375Z [36;1mpython -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1' 'playwright==1.62.0'[0m
+2026-12-15T18:03:14.1926849Z [36;1mpython -m playwright install --with-deps chromium[0m
+2026-12-15T18:03:14.1927124Z [36;1mnode wallet/extension/scripts/build.mjs[0m
+2026-12-15T18:03:14.1927376Z [36;1mtest -f wallet/extension/dist/manifest.json[0m
+2026-12-15T18:03:14.1927948Z [36;1msha256sum wallet/extension/dist/{manifest.json,service-worker.js,inpage.js,content-script.js,authority.js,popup.js} > evidence-r15/wallet-package.sha256[0m
+2026-12-15T18:03:14.1928602Z [36;1mnpm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24[0m
+2026-12-15T18:03:14.1929074Z [36;1mNODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"[0m
+2026-12-15T18:03:14.1929536Z [36;1msha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256[0m
+2026-12-15T18:03:14.7735296Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:03:14.7735524Z env:
+2026-12-15T18:03:14.7735702Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:03:14.7735958Z   PYTHONPATH: services/420bnb
+2026-12-15T18:03:14.7736198Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:14.7736515Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T18:03:14.7736826Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:14.7737112Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:14.7737393Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:03:14.7737692Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T18:03:14.7737939Z ##[endgroup]
+2026-12-15T18:03:19.5345372Z Collecting eth-tester==0.14.0b1 (from eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.5752395Z   Downloading eth_tester-0.14.0b1-py3-none-any.whl.metadata (36 kB)
+2026-12-15T18:03:19.6141001Z Collecting playwright==1.62.0
+2026-12-15T18:03:19.6180766Z   Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-12-15T18:03:19.6481400Z Collecting fastapi<1,>=0.115 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:19.6514277Z   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+2026-12-15T18:03:19.6827126Z Collecting uvicorn<1,>=0.30 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-15T18:03:19.6855636Z   Downloading uvicorn-0.57.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-15T18:03:19.6974185Z Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 3))
+2026-12-15T18:03:19.7009998Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2026-12-15T18:03:19.7625152Z Collecting pydantic<3,>=2 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-15T18:03:19.7652504Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-15T18:03:19.7918059Z Collecting pytest<9,>=8 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-15T18:03:19.7943994Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-15T18:03:19.8062152Z Collecting httpx<1,>=0.27 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-15T18:03:19.8089113Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-15T18:03:19.8192565Z Collecting PyJWT<3,>=2.9 (from PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-15T18:03:19.8224248Z   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-12-15T18:03:19.8737772Z Collecting pycryptodome<4,>=3.21 (from -r services/420bnb/requirements-messenger.txt (line 2))
+2026-12-15T18:03:19.8765794Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-12-15T18:03:19.8857864Z Collecting eth-abi>=6 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.8885006Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-15T18:03:19.8971783Z Collecting eth-account>=0.14 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.9001285Z   Downloading eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-15T18:03:19.9078516Z Collecting eth-keys>=0.5 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.9103814Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2026-12-15T18:03:19.9229210Z Collecting eth-utils>=6 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.9258544Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-15T18:03:19.9375048Z Collecting rlp>=5 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.9403632Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-15T18:03:19.9483413Z Collecting semantic_version>=2.6.0 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:19.9519203Z   Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+2026-12-15T18:03:19.9631165Z Collecting pyee<14,>=13 (from playwright==1.62.0)
+2026-12-15T18:03:19.9667775Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-15T18:03:20.0504205Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.62.0)
+2026-12-15T18:03:20.0542719Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-15T18:03:20.0704152Z Collecting py-evm<0.13.0b1,>=0.12.0b2 (from eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.0755606Z   Downloading py_evm-0.12.1b1-py3-none-any.whl.metadata (6.1 kB)
+2026-12-15T18:03:20.0862687Z Collecting eth-hash<1.0.0,>=0.1.4 (from eth-hash[pysha3]<1.0.0,>=0.1.4; implementation_name == "cpython" and extra == "py-evm"->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.0890316Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-15T18:03:20.1036600Z Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1099444Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-15T18:03:20.1220256Z Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1253272Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-15T18:03:20.1373157Z Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1402411Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-15T18:03:20.1488100Z Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1514223Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-15T18:03:20.1595592Z Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1622388Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-15T18:03:20.1740489Z Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-15T18:03:20.1770193Z   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+2026-12-15T18:03:20.1880335Z Collecting click>=7.0 (from uvicorn<1,>=0.30->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-15T18:03:20.1906727Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-15T18:03:20.2034018Z Collecting h11>=0.8 (from uvicorn<1,>=0.30->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-15T18:03:20.2069342Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-15T18:03:20.2157803Z Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-15T18:03:20.2230729Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-15T18:03:20.6323452Z Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-15T18:03:20.6361527Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-15T18:03:20.6468018Z Collecting iniconfig>=1 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-15T18:03:20.6502219Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-15T18:03:20.6615086Z Collecting packaging>=20 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-15T18:03:20.6640593Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-15T18:03:20.6726346Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-15T18:03:20.6755459Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-15T18:03:20.6869859Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-15T18:03:20.6918544Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T18:03:20.7040872Z Collecting certifi (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-15T18:03:20.7072451Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T18:03:20.7167277Z Collecting httpcore==1.* (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-15T18:03:20.7205436Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-15T18:03:20.7304500Z Collecting idna (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-15T18:03:20.7333575Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-15T18:03:20.7457398Z Collecting safe-pysha3>=1.0.0 (from eth-hash[pysha3]<1.0.0,>=0.1.4; implementation_name == "cpython" and extra == "py-evm"->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.7521087Z   Downloading safe_pysha3-1.0.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+2026-12-15T18:03:20.8675484Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]<4,>=3.2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 3))
+2026-12-15T18:03:20.8704970Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-12-15T18:03:20.8802007Z Collecting cached-property>=1.5.1 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.8866044Z   Downloading cached_property-2.0.1-py3-none-any.whl.metadata (10 kB)
+2026-12-15T18:03:20.8941307Z Collecting eth-bloom>=1.0.3 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.8982231Z   Downloading eth_bloom-4.0.0-py3-none-any.whl.metadata (7.5 kB)
+2026-12-15T18:03:20.9086455Z Collecting eth-typing>=5.2.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.9123711Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-15T18:03:20.9296200Z Collecting lru-dict>=1.1.6 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.9344770Z   Downloading lru_dict-1.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (4.8 kB)
+2026-12-15T18:03:20.9456368Z Collecting py-ecc>=8.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.9529975Z   Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-15T18:03:20.9648643Z Collecting trie>=2.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:20.9674931Z   Downloading trie-4.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-15T18:03:21.0167251Z Collecting ckzg>=2.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.0193810Z   Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2026-12-15T18:03:21.1260639Z Collecting cryptography>=3.4.0 (from PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-15T18:03:21.1291293Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-15T18:03:21.1934146Z Collecting cffi>=2.0.0 (from cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-15T18:03:21.1970815Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-15T18:03:21.2054853Z Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-15T18:03:21.2083235Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-15T18:03:21.2165526Z Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.2194305Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2026-12-15T18:03:21.5020544Z Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.5053746Z   Downloading regex-2026.12.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-15T18:03:21.6842973Z Collecting bitarray>=2.4 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.6876520Z   Downloading bitarray-3.12.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-15T18:03:21.6987863Z Collecting eth-keyfile>=0.10 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.7016027Z   Downloading eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+2026-12-15T18:03:21.7095485Z Collecting eth-rlp>=3 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.7123310Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2026-12-15T18:03:21.7202775Z Collecting hexbytes>=2 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.7232463Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-15T18:03:21.8014501Z Collecting cytoolz>=0.10.1 (from eth-utils>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.8042650Z   Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-15T18:03:21.8140436Z Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.8170641Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2026-12-15T18:03:21.8376347Z Collecting sortedcontainers>=2.1.0 (from trie>=2.0.0->py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-15T18:03:21.8405011Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-15T18:03:21.8513839Z Downloading eth_tester-0.14.0b1-py3-none-any.whl (75 kB)
+2026-12-15T18:03:21.8568331Z Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl (47.7 MB)
+2026-12-15T18:03:22.0575860Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 MB 250.3 MB/s  0:00:00
+2026-12-15T18:03:22.0620574Z Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+2026-12-15T18:03:22.0665669Z Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+2026-12-15T18:03:22.0704279Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2026-12-15T18:03:22.0765731Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-15T18:03:22.0829270Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-15T18:03:22.0931506Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 248.0 MB/s  0:00:00
+2026-12-15T18:03:22.0961872Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-15T18:03:22.1017057Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-15T18:03:22.1065740Z Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-12-15T18:03:22.1118211Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-15T18:03:22.1306719Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 128.7 MB/s  0:00:00
+2026-12-15T18:03:22.1336137Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2026-12-15T18:03:22.1377191Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+2026-12-15T18:03:22.1416550Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 186.2 MB/s  0:00:00
+2026-12-15T18:03:22.1455983Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-15T18:03:22.1493985Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-15T18:03:22.1533479Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-12-15T18:03:22.1703997Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 243.1 MB/s  0:00:00
+2026-12-15T18:03:22.1773238Z Downloading py_evm-0.12.1b1-py3-none-any.whl (798 kB)
+2026-12-15T18:03:22.1817960Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.6/798.6 kB 189.2 MB/s  0:00:00
+2026-12-15T18:03:22.1843232Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-15T18:03:22.1880168Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-15T18:03:22.1920308Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-15T18:03:22.1957334Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-15T18:03:22.1994523Z Downloading cached_property-2.0.1-py3-none-any.whl (7.4 kB)
+2026-12-15T18:03:22.2060955Z Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2026-12-15T18:03:22.2101130Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-15T18:03:22.2142938Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-15T18:03:22.2337419Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 264.3 MB/s  0:00:00
+2026-12-15T18:03:22.2381210Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-15T18:03:22.2423464Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2026-12-15T18:03:22.2463652Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2026-12-15T18:03:22.2573067Z Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+2026-12-15T18:03:22.2609214Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 586.3/586.3 kB 159.2 MB/s  0:00:00
+2026-12-15T18:03:22.2639014Z Downloading bitarray-3.12.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (393 kB)
+2026-12-15T18:03:22.2723712Z Downloading eth_bloom-4.0.0-py3-none-any.whl (5.5 kB)
+2026-12-15T18:03:22.2767359Z Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+2026-12-15T18:03:22.2805064Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2026-12-15T18:03:22.2842246Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2026-12-15T18:03:22.2886659Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2026-12-15T18:03:22.2929435Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2026-12-15T18:03:22.3017868Z Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+2026-12-15T18:03:22.3215034Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 161.7 MB/s  0:00:00
+2026-12-15T18:03:22.3243086Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-15T18:03:22.3280551Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2026-12-15T18:03:22.3321598Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-15T18:03:22.3368468Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-15T18:03:22.3442524Z Downloading lru_dict-1.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (31 kB)
+2026-12-15T18:03:22.3490277Z Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+2026-12-15T18:03:22.3531896Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-15T18:03:22.3575729Z Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+2026-12-15T18:03:22.3613816Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-15T18:03:22.3689928Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 181.7 MB/s  0:00:00
+2026-12-15T18:03:22.3721068Z Downloading regex-2026.12.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (824 kB)
+2026-12-15T18:03:22.3768137Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 824.5/824.5 kB 204.6 MB/s  0:00:00
+2026-12-15T18:03:22.3800199Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2026-12-15T18:03:22.3853304Z Downloading safe_pysha3-1.0.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (197 kB)
+2026-12-15T18:03:22.3897774Z Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+2026-12-15T18:03:22.3936382Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-15T18:03:22.3982718Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2026-12-15T18:03:22.4076289Z Downloading trie-4.0.0-py3-none-any.whl (41 kB)
+2026-12-15T18:03:22.4114701Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-15T18:03:22.4152586Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-15T18:03:22.4194251Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-15T18:03:22.4235007Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-15T18:03:22.4276579Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-15T18:03:23.0073996Z Installing collected packages: sortedcontainers, ckzg, typing-extensions, toolz, semantic_version, safe-pysha3, regex, PyJWT, pygments, pycryptodome, pycparser, psycopg-binary, pluggy, packaging, lru-dict, iniconfig, idna, hexbytes, h11, greenlet, eth-hash, click, certifi, cached-property, bitarray, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pyee, pydantic-core, psycopg, parsimonious, opentelemetry-api, httpcore, eth-typing, cytoolz, cffi, anyio, starlette, pydantic, playwright, httpx, eth-bloom, cryptography, fastapi, eth-utils, rlp, py-ecc, eth-keys, eth-abi, trie, eth-rlp, eth-keyfile, py-evm, eth-account, eth-tester
+2026-12-15T18:03:26.6255914Z 
+2026-12-15T18:03:26.6290357Z Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 bitarray-3.12.5 cached-property-2.0.1 certifi-2026.11.20 cffi-2.1.1 ckzg-2.1.8 click-8.5.1 cryptography-51.0.1 cytoolz-1.2.0 eth-abi-6.0.0 eth-account-0.14.0 eth-bloom-4.0.0 eth-hash-0.8.0 eth-keyfile-0.10.0 eth-keys-0.8.0 eth-rlp-3.0.0 eth-tester-0.14.0b1 eth-typing-6.0.0 eth-utils-6.0.0 fastapi-0.168.1 greenlet-3.5.6 h11-0.16.0 hexbytes-2.0.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 lru-dict-1.4.1 opentelemetry-api-1.46.1 packaging-26.4 parsimonious-0.10.0 playwright-1.62.0 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 py-ecc-8.0.0 py-evm-0.12.1b1 pycparser-3.12 pycryptodome-3.24.1 pydantic-2.14.4 pydantic-core-2.50.5 pyee-13.0.1 pygments-2.21.0 pytest-8.4.2 regex-2026.12.10 rlp-5.0.0 safe-pysha3-1.0.7 semantic_version-2.10.0 sortedcontainers-2.4.0 starlette-1.10.0 toolz-1.2.0 trie-4.0.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.57.0
+2026-12-15T18:03:26.6298189Z 
+2026-12-15T18:03:26.6298968Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T18:03:26.6299378Z [notice] To update, run: pip install --upgrade pip
+2026-12-15T18:03:27.0087004Z Installing dependencies...
+2026-12-15T18:03:27.0136785Z Switching to root user to install dependencies...
+2026-12-15T18:03:27.1554920Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-15T18:03:27.1736079Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-15T18:03:27.1743959Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-15T18:03:27.1801981Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-15T18:03:27.2192359Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-15T18:03:27.2207755Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-15T18:03:27.3310049Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-15T18:03:27.3581262Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-15T18:03:27.3657286Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-15T18:03:27.3822202Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-15T18:03:27.3865490Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-15T18:03:27.4155733Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-15T18:03:27.4199651Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-15T18:03:27.4223676Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-15T18:03:27.4247593Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-15T18:03:27.4288168Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+2026-12-15T18:03:27.4400644Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-15T18:03:27.4417787Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-15T18:03:27.4466125Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [887 kB]
+2026-12-15T18:03:27.4471216Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1289 kB]
+2026-12-15T18:03:27.4592666Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+2026-12-15T18:03:27.4668015Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-15T18:03:27.4687060Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+2026-12-15T18:03:27.4833278Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-15T18:03:27.4893412Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-15T18:03:27.4946987Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-15T18:03:43.1973219Z Fetched 14.5 MB in 1s (11.5 MB/s)
+2026-12-15T18:03:44.4025653Z Reading package lists...
+2026-12-15T18:03:44.4281385Z Reading package lists...
+2026-12-15T18:03:44.6837070Z Building dependency tree...
+2026-12-15T18:03:44.6842894Z Reading state information...
+2026-12-15T18:03:44.8320203Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-15T18:03:44.8320769Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-15T18:03:44.8321179Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-15T18:03:44.8321496Z libatk1.0-0t64 set to manually installed.
+2026-12-15T18:03:44.8321902Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-15T18:03:44.8322366Z libatspi2.0-0t64 set to manually installed.
+2026-12-15T18:03:44.8322768Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-15T18:03:44.8323140Z libcairo2 set to manually installed.
+2026-12-15T18:03:44.8323546Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-15T18:03:44.8323951Z libdrm2 set to manually installed.
+2026-12-15T18:03:44.8324334Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-15T18:03:44.8325023Z libgbm1 set to manually installed.
+2026-12-15T18:03:44.8325359Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-15T18:03:44.8325687Z libglib2.0-0t64 set to manually installed.
+2026-12-15T18:03:44.8326001Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-15T18:03:44.8326319Z libnspr4 set to manually installed.
+2026-12-15T18:03:44.8326688Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-15T18:03:44.8327035Z libnss3 set to manually installed.
+2026-12-15T18:03:44.8327389Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-15T18:03:44.8327666Z libx11-6 set to manually installed.
+2026-12-15T18:03:44.8327939Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-15T18:03:44.8328210Z libxcb1 set to manually installed.
+2026-12-15T18:03:44.8328511Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-15T18:03:44.8328824Z libxcomposite1 set to manually installed.
+2026-12-15T18:03:44.8329132Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-15T18:03:44.8329426Z libxdamage1 set to manually installed.
+2026-12-15T18:03:44.8329721Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-15T18:03:44.8329996Z libxext6 set to manually installed.
+2026-12-15T18:03:44.8330298Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-15T18:03:44.8330581Z libxfixes3 set to manually installed.
+2026-12-15T18:03:44.8330877Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-15T18:03:44.8331175Z libxkbcommon0 set to manually installed.
+2026-12-15T18:03:44.8331472Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-15T18:03:44.8331749Z libxrandr2 set to manually installed.
+2026-12-15T18:03:44.8332046Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-15T18:03:44.8332442Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-15T18:03:44.8333428Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-15T18:03:44.8333749Z libfontconfig1 set to manually installed.
+2026-12-15T18:03:44.8334083Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-15T18:03:44.8334389Z libfreetype6 set to manually installed.
+2026-12-15T18:03:44.8334875Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-15T18:03:44.8335180Z fonts-liberation set to manually installed.
+2026-12-15T18:03:44.8335490Z The following additional packages will be installed:
+2026-12-15T18:03:44.8335991Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-15T18:03:44.8336445Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-15T18:03:44.8336775Z   xfonts-encodings xfonts-utils
+2026-12-15T18:03:44.8336995Z Suggested packages:
+2026-12-15T18:03:44.8337228Z   alsa-utils libasound2-plugins cups-common
+2026-12-15T18:03:44.8337462Z Recommended packages:
+2026-12-15T18:03:44.8337790Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-15T18:03:44.9313229Z The following NEW packages will be installed:
+2026-12-15T18:03:44.9313846Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-15T18:03:44.9321190Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-15T18:03:44.9321693Z   xfonts-utils
+2026-12-15T18:03:44.9324465Z The following packages will be upgraded:
+2026-12-15T18:03:44.9325313Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-15T18:03:44.9327673Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+2026-12-15T18:03:44.9331942Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-15T18:03:44.9483235Z 13 upgraded, 9 newly installed, 0 to remove and 170 not upgraded.
+2026-12-15T18:03:44.9483701Z Need to get 22.7 MB of archives.
+2026-12-15T18:03:44.9484207Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-15T18:03:44.9484883Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-15T18:03:44.9624492Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-15T18:03:44.9944953Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-15T18:03:44.9980092Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-15T18:03:45.0011209Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+2026-12-15T18:03:45.0026387Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+2026-12-15T18:03:45.0050397Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+2026-12-15T18:03:45.0081681Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+2026-12-15T18:03:45.0099841Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-15T18:03:45.0138402Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-15T18:03:45.0495895Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-15T18:03:45.0523477Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-15T18:03:45.0718547Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-15T18:03:45.1157985Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-15T18:03:45.1194364Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-15T18:03:45.1211305Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+2026-12-15T18:03:45.1255056Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+2026-12-15T18:03:45.1282928Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+2026-12-15T18:03:45.1320083Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+2026-12-15T18:03:45.1379683Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-15T18:03:45.1457403Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-15T18:03:45.1479172Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-15T18:03:45.1513140Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-15T18:03:46.1623882Z Fetched 22.7 MB in 0s (105 MB/s)
+2026-12-15T18:03:46.2923982Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-15T18:03:46.7194166Z (Reading database ... 
+2026-12-15T18:03:46.7194717Z (Reading database ... 5%
+2026-12-15T18:03:46.7194959Z (Reading database ... 10%
+2026-12-15T18:03:46.7195157Z (Reading database ... 15%
+2026-12-15T18:03:46.7195353Z (Reading database ... 20%
+2026-12-15T18:03:46.7195541Z (Reading database ... 25%
+2026-12-15T18:03:46.7195725Z (Reading database ... 30%
+2026-12-15T18:03:46.7195927Z (Reading database ... 35%
+2026-12-15T18:03:46.7196109Z (Reading database ... 40%
+2026-12-15T18:03:46.7196292Z (Reading database ... 45%
+2026-12-15T18:03:46.7196478Z (Reading database ... 50%
+2026-12-15T18:03:46.8413016Z (Reading database ... 55%
+2026-12-15T18:03:47.3550028Z (Reading database ... 60%
+2026-12-15T18:03:47.5827437Z (Reading database ... 65%
+2026-12-15T18:03:47.8391231Z (Reading database ... 70%
+2026-12-15T18:03:47.9303059Z (Reading database ... 75%
+2026-12-15T18:03:48.7853686Z (Reading database ... 80%
+2026-12-15T18:03:49.9539036Z (Reading database ... 85%
+2026-12-15T18:03:51.5696523Z (Reading database ... 90%
+2026-12-15T18:03:52.8079786Z (Reading database ... 95%
+2026-12-15T18:03:52.8080177Z (Reading database ... 100%
+2026-12-15T18:03:52.8080510Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-15T18:03:52.8122225Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-15T18:03:52.8197205Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-15T18:03:53.0288611Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-15T18:03:53.0296561Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.0590403Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-15T18:03:53.0598966Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.0857408Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-15T18:03:53.0866630Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.1157208Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-15T18:03:53.1165841Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.2155235Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-15T18:03:53.2163740Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.3177201Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-15T18:03:53.3233563Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.3549158Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-15T18:03:53.3883761Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-15T18:03:53.4046772Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-15T18:03:53.4150907Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-15T18:03:53.4156901Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-15T18:03:53.4854875Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-15T18:03:53.4956096Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-15T18:03:53.4958778Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-15T18:03:53.5099413Z Selecting previously unselected package fonts-unifont.
+2026-12-15T18:03:53.5199973Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-15T18:03:53.5203886Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-15T18:03:53.6143438Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-15T18:03:53.6245512Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-15T18:03:53.6323138Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-15T18:03:54.0470588Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-15T18:03:54.0484048Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-15T18:03:54.1117638Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-15T18:03:54.1125009Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-15T18:03:54.1842016Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+2026-12-15T18:03:54.1853538Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-15T18:03:54.2128626Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-15T18:03:54.2140826Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-15T18:03:54.2391425Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-15T18:03:54.2406468Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-15T18:03:54.2655358Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-15T18:03:54.2668882Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-15T18:03:54.2821959Z Selecting previously unselected package xfonts-encodings.
+2026-12-15T18:03:54.2918987Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-15T18:03:54.2921486Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-15T18:03:54.3087594Z Selecting previously unselected package xfonts-utils.
+2026-12-15T18:03:54.3181926Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-15T18:03:54.3186187Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-15T18:03:54.3832993Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-15T18:03:54.3936678Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-15T18:03:54.3938536Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-15T18:03:54.4125257Z Selecting previously unselected package xfonts-scalable.
+2026-12-15T18:03:54.4227622Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-15T18:03:54.4230180Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-15T18:03:54.4500066Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-15T18:03:54.4508921Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-15T18:03:54.4582922Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-15T18:03:54.4591545Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-15T18:03:54.4600425Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-15T18:03:54.4609228Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-15T18:03:54.4617926Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.4626632Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-15T18:03:54.4635160Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-15T18:03:54.4676254Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-15T18:03:54.4684081Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.4692822Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-15T18:03:54.4701301Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.5453050Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-15T18:03:54.5461370Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.5468669Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-15T18:03:54.5476679Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-15T18:03:54.5485691Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.5544263Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-15T18:03:54.5570177Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.5586747Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-15T18:03:54.5668819Z A reboot is required to replace the running dbus-daemon.
+2026-12-15T18:03:54.5669158Z Please reboot the system when convenient.
+2026-12-15T18:03:54.7527119Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-15T18:03:54.7773134Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-15T18:03:54.7969281Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-15T18:04:00.6594910Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-15T18:04:00.6619306Z Not building database; man-db/auto-update is not 'true'.
+2026-12-15T18:04:00.6628696Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-15T18:04:01.2926164Z 
+2026-12-15T18:04:01.2926924Z Running kernel seems to be up-to-date.
+2026-12-15T18:04:01.2927181Z 
+2026-12-15T18:04:01.2927304Z Restarting services...
+2026-12-15T18:04:01.3023574Z 
+2026-12-15T18:04:01.3024070Z Service restarts being deferred:
+2026-12-15T18:04:01.3029083Z  /etc/needrestart/restart.d/dbus.service
+2026-12-15T18:04:01.3029456Z  systemctl restart networkd-dispatcher.service
+2026-12-15T18:04:01.3029677Z 
+2026-12-15T18:04:01.3029870Z No containers need to be restarted.
+2026-12-15T18:04:01.3030040Z 
+2026-12-15T18:04:01.3030196Z No user sessions are running outdated binaries.
+2026-12-15T18:04:01.3030357Z 
+2026-12-15T18:04:01.3030570Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-15T18:04:02.2586350Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-15T18:04:08.1351968Z Error: Download failed: server returned code 429 body 'This workload is drawing too much egress bandwidth from Cloud Storage and has exceeded the MultiRegionInternetEgressBandwidth (multiregion_internet_egress_bandwidth) Quota in the us-east4 region. This quota applies at a per-project, per-region level to egress bandwidth from multi-regional buckets to the Internet. Please reduce your request rate or traffic volume. For guidance, see https://cloud.google.com/storage/docs/bandwidth-usage. To request a quota increase, visit the Google Cloud Console Quotas page.'. URL: https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-15T18:04:08.1354087Z     at IncomingMessage.handleError (/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/driver/package/lib/coreBundle.js:32138:23)
+2026-12-15T18:04:08.1355485Z     at IncomingMessage.emit (node:events:521:24)
+2026-12-15T18:04:08.1355836Z     at endReadableNT (node:internal/streams/readable:1729:12)
+2026-12-15T18:04:08.1356271Z     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+2026-12-15T18:04:08.1408389Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-15T18:04:09.0336236Z |                                                                                |   0% of 184.3 MiB
+2026-12-15T18:04:13.5053302Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-15T18:04:18.7982772Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-15T18:04:19.6170399Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-15T18:04:19.7182047Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-15T18:04:20.3348302Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-15T18:04:21.5816005Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-15T18:04:22.6833183Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-15T18:04:22.7429745Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-15T18:04:22.7942436Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-15T18:04:22.8603839Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-15T18:04:25.4522544Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-15T18:04:25.4524190Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-15T18:04:26.3136693Z |                                                                                |   0% of 2.3 MiB
+2026-12-15T18:04:26.3173596Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-15T18:04:26.3188601Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-15T18:04:26.3198838Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-15T18:04:26.3212833Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-15T18:04:26.3220317Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-15T18:04:26.3226914Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-15T18:04:26.3233833Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-15T18:04:26.3249834Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-15T18:04:26.3257280Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-15T18:04:26.3266510Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-15T18:04:26.3662885Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-15T18:04:26.3665319Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-15T18:04:27.2541456Z |                                                                                |   0% of 114.7 MiB
+2026-12-15T18:04:31.8736708Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-15T18:04:37.8653732Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-15T18:04:38.2098562Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-15T18:04:38.2969064Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-15T18:04:38.3331772Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-15T18:04:38.3696094Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-15T18:04:38.4006664Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-15T18:04:38.4394879Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-15T18:04:38.4711325Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-15T18:04:38.5116688Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-15T18:04:40.4167483Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-15T18:04:40.4841227Z 420 Wallet extension build complete: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/wallet/extension/dist
+2026-12-15T18:04:42.5513851Z 
+2026-12-15T18:04:42.5514948Z added 9 packages in 2s
+2026-12-15T18:04:42.5515548Z 
+2026-12-15T18:04:42.5515784Z 1 package is looking for funding
+2026-12-15T18:04:42.5516134Z   run `npm fund` for details
+2026-12-15T18:04:46.3547824Z ##[group]Run set -euo pipefail
+2026-12-15T18:04:46.3548122Z [36;1mset -euo pipefail[0m
+2026-12-15T18:04:46.3548339Z [36;1mexport PATH="$(pg_config --bindir):$PATH"[0m
+2026-12-15T18:04:46.3548600Z [36;1mdb="$(mktemp -d)"[0m
+2026-12-15T18:04:46.3548815Z [36;1mopenssl rand -hex 24 > "$RUNNER_TEMP/pg-pass"[0m
+2026-12-15T18:04:46.3549057Z [36;1mchmod 600 "$RUNNER_TEMP/pg-pass"[0m
+2026-12-15T18:04:46.3549329Z [36;1minitdb -D "$db" -A scram-sha-256 --pwfile="$RUNNER_TEMP/pg-pass"[0m
+2026-12-15T18:04:46.3549884Z [36;1mopenssl req -new -x509 -nodes -days 1 -newkey rsa:2048 -keyout "$db/server.key" -out "$db/server.crt" -subj /CN=localhost -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost'[0m
+2026-12-15T18:04:46.3550369Z [36;1mchmod 600 "$db/server.key"[0m
+2026-12-15T18:04:46.3550681Z [36;1mpg_ctl -D "$db" -l "$RUNNER_TEMP/pg.log" -o "-h 127.0.0.1 -k $db -p 55434 -c ssl=on" -w start[0m
+2026-12-15T18:04:46.3551024Z [36;1mtrap 'pg_ctl -D "$db" -m fast -w stop' EXIT[0m
+2026-12-15T18:04:46.3551298Z [36;1mexport PGSSLROOTCERT="$db/server.crt"[0m
+2026-12-15T18:04:46.3551564Z [36;1mexport PGPASSWORD="$(cat "$RUNNER_TEMP/pg-pass")"[0m
+2026-12-15T18:04:46.3551814Z [36;1mecho "::add-mask::$PGPASSWORD"[0m
+2026-12-15T18:04:46.3552175Z [36;1mexport R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/postgres?sslmode=verify-full"[0m
+2026-12-15T18:04:46.3552536Z [36;1mcreatedb -h 127.0.0.1 -p 55434 bnb[0m
+2026-12-15T18:04:46.3552858Z [36;1mexport BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"[0m
+2026-12-15T18:04:46.3553293Z [36;1mpython services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log[0m
+2026-12-15T18:04:46.3553919Z [36;1mgo test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log[0m
+2026-12-15T18:04:46.3554441Z [36;1mpython services/420bnb/migrate.py[0m
+2026-12-15T18:04:46.3555114Z [36;1mpython -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log[0m
+2026-12-15T18:04:46.3555709Z [36;1m(cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)[0m
+2026-12-15T18:04:46.3585772Z shell: /usr/bin/bash -e {0}
+2026-12-15T18:04:46.3585989Z env:
+2026-12-15T18:04:46.3586157Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:04:46.3586354Z   PYTHONPATH: services/420bnb
+2026-12-15T18:04:46.3586588Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:04:46.3586906Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T18:04:46.3587209Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:04:46.3587485Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:04:46.3587758Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:04:46.3588042Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T18:04:46.3588289Z ##[endgroup]
+2026-12-15T18:04:46.7807870Z The files belonging to this database system will be owned by user "runner".
+2026-12-15T18:04:46.7808668Z This user must also own the server process.
+2026-12-15T18:04:46.7809327Z 
+2026-12-15T18:04:46.7816120Z The database cluster will be initialized with locale "C.UTF-8".
+2026-12-15T18:04:46.7816522Z The default database encoding has accordingly been set to "UTF8".
+2026-12-15T18:04:46.7816893Z The default text search configuration will be set to "english".
+2026-12-15T18:04:46.7817080Z 
+2026-12-15T18:04:46.7817199Z Data page checksums are disabled.
+2026-12-15T18:04:46.7817334Z 
+2026-12-15T18:04:46.7817539Z fixing permissions on existing directory /tmp/tmp.166CpXEU53 ... ok
+2026-12-15T18:04:46.7819235Z creating subdirectories ... ok
+2026-12-15T18:04:46.7819700Z selecting dynamic shared memory implementation ... posix
+2026-12-15T18:04:47.0266765Z selecting default max_connections ... 100
+2026-12-15T18:04:47.0398976Z selecting default shared_buffers ... 128MB
+2026-12-15T18:04:47.0431904Z selecting default time zone ... Etc/UTC
+2026-12-15T18:04:47.1032859Z creating configuration files ... ok
+2026-12-15T18:04:47.2681832Z running bootstrap script ... ok
+2026-12-15T18:04:47.9781146Z performing post-bootstrap initialization ... ok
+2026-12-15T18:04:48.0045089Z syncing data to disk ... ok
+2026-12-15T18:04:48.0045313Z 
+2026-12-15T18:04:48.0045518Z Success. You can now start the database server using:
+2026-12-15T18:04:48.0045703Z 
+2026-12-15T18:04:48.0045877Z     pg_ctl -D /tmp/tmp.166CpXEU53 -l logfile start
+2026-12-15T18:04:48.0046053Z 
+2026-12-15T18:04:48.0950203Z ..........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+..+.......+...+.....+....+...+..+....+..+.........+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+.........+..+....+......+...+..+...+......+.........+............+............+...+...+....+..+.........+.........+............+...+......+....+...+.....+............+.+......+.....+...+...+............+..........+......+.....+.......+............+...........+....+......+...........+................+..+.+.....+.........+......+.+.....+.+........+................+...+..+......+....+........+......+.+..............+.+.....+................+............+......+...........+.+.....+.......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-15T18:04:48.1246105Z .....+...+..+...+.........+.......+...+..+......+...+....+..+......+.......+......+.....+....+.....+.+..+.........+..........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..................+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+.....+...+................+...........+..................+.+.........+.....+............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-15T18:04:48.1270806Z -----
+2026-12-15T18:04:48.2385221Z waiting for server to start.... done
+2026-12-15T18:04:48.2385518Z server started
+2026-12-15T18:04:49.0140257Z === RUN   TestVerifiedRecipientViews
+2026-12-15T18:04:49.0547475Z --- PASS: TestVerifiedRecipientViews (0.04s)
+2026-12-15T18:04:49.0547780Z PASS
+2026-12-15T18:04:49.0560098Z ok  	github.com/420integrated/420-integrated/internal/bnbnotice	0.044s
+2026-12-15T18:04:49.2938259Z === RUN   TestBnBDurableGuestAndHostAcknowledgments
+2026-12-15T18:04:49.2938731Z --- PASS: TestBnBDurableGuestAndHostAcknowledgments (0.01s)
+2026-12-15T18:04:49.2939000Z PASS
+2026-12-15T18:04:49.2939303Z ok  	github.com/420integrated/420-integrated/mail	(cached)
+2026-12-15T18:04:49.2939614Z === RUN   TestPrivateBnBProviderRecovery
+2026-12-15T18:04:49.2939911Z --- PASS: TestPrivateBnBProviderRecovery (0.00s)
+2026-12-15T18:04:49.2940177Z PASS
+2026-12-15T18:04:49.2940469Z ok  	github.com/420integrated/420-integrated/notifications/runtime	(cached)
+2026-12-15T18:04:49.6118081Z Applied/reconciled 32 BnB migrations
+2026-12-15T18:04:54.8192442Z Local registry and Messenger EVM assertions passed
+2026-12-15T18:04:56.1104938Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-12-15T18:04:56.1106208Z   from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-15T18:04:59.9985848Z BnB HTTP 200 r15-test
+2026-12-15T18:05:00.0116733Z BnB HTTP 200 inpage.js
+2026-12-15T18:05:00.0996661Z BnB HTTP 200 authorization
+2026-12-15T18:05:00.5740149Z BnB HTTP 200 r15-test
+2026-12-15T18:05:00.5881582Z BnB HTTP 200 inpage.js
+2026-12-15T18:05:00.6836225Z BnB HTTP 200 authorization
+2026-12-15T18:05:00.9120982Z Signed hosts isolated across two bookings for context and operations
+2026-12-15T18:05:01.8500122Z BnB HTTP 200 operation
+2026-12-15T18:05:03.1573354Z BnB HTTP 200 operation
+2026-12-15T18:05:04.1256453Z BnB HTTP 200 operation
+2026-12-15T18:05:05.3862426Z BnB HTTP 200 operation
+2026-12-15T18:05:06.2073331Z BnB HTTP 200 operation
+2026-12-15T18:05:07.5351301Z BnB HTTP 200 operation
+2026-12-15T18:05:08.3486690Z BnB HTTP 200 operation
+2026-12-15T18:05:09.6570570Z BnB HTTP 200 operation
+2026-12-15T18:05:10.9207696Z BnB HTTP 200 operation
+2026-12-15T18:05:10.9512222Z R15.1 PASS: interrupted account selection and explicit reconnection
+2026-12-15T18:05:12.2530450Z BnB HTTP 200 operation
+2026-12-15T18:05:12.2999237Z R15.1 PASS: interrupted network switch and original-chain recovery
+2026-12-15T18:05:13.5509262Z BnB HTTP 200 operation
+2026-12-15T18:05:13.5531807Z R15.1 PASS: pending signing authority revoked and recovered
+2026-12-15T18:05:14.5700521Z BnB HTTP 200 operation
+2026-12-15T18:05:15.5998252Z BnB HTTP 200 operation
+2026-12-15T18:05:16.7663802Z BnB HTTP 200 operation
+2026-12-15T18:05:16.7974971Z R15.1 PASS: rejection and interrupted approval/authority windows
+2026-12-15T18:05:17.6169398Z BnB HTTP 200 operation
+2026-12-15T18:05:18.8701764Z BnB HTTP 200 operation
+2026-12-15T18:05:19.4302865Z BnB HTTP 200 r15-test
+2026-12-15T18:05:19.4410254Z BnB HTTP 200 inpage.js
+2026-12-15T18:05:19.5195678Z BnB HTTP 200 authorization
+2026-12-15T18:05:20.3302792Z BnB HTTP 200 operation
+2026-12-15T18:05:20.3694923Z R15.1 PASS: pending transaction authorization change, response loss and exactly-once recovery
+2026-12-15T18:05:21.1951109Z BnB HTTP 200 operation
+2026-12-15T18:05:22.0060766Z BnB HTTP 200 operation
+2026-12-15T18:05:23.4419380Z BnB HTTP 200 operation
+2026-12-15T18:05:24.2994356Z BnB HTTP 200 operation
+2026-12-15T18:05:25.6246319Z BnB HTTP 503 operation
+2026-12-15T18:05:28.4320032Z BnB HTTP 503 operation
+2026-12-15T18:05:29.6856111Z BnB HTTP 503 operation
+2026-12-15T18:05:31.0253882Z BnB HTTP 200 operation
+2026-12-15T18:05:32.2983517Z BnB HTTP 200 operation
+2026-12-15T18:05:34.1328336Z BnB HTTP 200 operation
+2026-12-15T18:05:35.0467431Z BnB HTTP 200 operation
+2026-12-15T18:05:37.1341219Z BnB HTTP 503 operation
+2026-12-15T18:05:39.3398077Z BnB HTTP 200 operation
+2026-12-15T18:05:41.4941681Z BnB HTTP 503 operation
+2026-12-15T18:05:42.5293864Z BnB HTTP 200 operation
+2026-12-15T18:05:42.5708644Z Delegated SmartAccount browser execution, missing/wrong capability, revocation and expiry passed
+2026-12-15T18:05:43.4449619Z BnB HTTP 200 operation
+2026-12-15T18:05:44.9285993Z BnB HTTP 200 operation
+2026-12-15T18:05:45.8244476Z BnB HTTP 200 operation
+2026-12-15T18:05:46.7808746Z BnB HTTP 200 operation
+2026-12-15T18:05:47.6695049Z BnB HTTP 200 operation
+2026-12-15T18:05:49.1360646Z BnB HTTP 200 operation
+2026-12-15T18:05:50.0639349Z BnB HTTP 200 operation
+2026-12-15T18:05:51.0029872Z BnB HTTP 200 operation
+2026-12-15T18:05:52.4261758Z BnB HTTP 200 operation
+2026-12-15T18:05:53.3625657Z BnB HTTP 200 operation
+2026-12-15T18:05:54.3568448Z BnB HTTP 200 operation
+2026-12-15T18:05:55.2872773Z BnB HTTP 200 operation
+2026-12-15T18:05:56.8997013Z BnB HTTP 503 operation
+2026-12-15T18:05:56.9383407Z Switched Messenger to independently checked restored journal
+2026-12-15T18:05:56.9456242Z BnB HTTP 200 r15-test
+2026-12-15T18:05:56.9567735Z BnB HTTP 200 inpage.js
+2026-12-15T18:05:57.0359620Z BnB HTTP 200 authorization
+2026-12-15T18:05:58.0229716Z BnB HTTP 200 operation
+2026-12-15T18:05:58.9894472Z BnB HTTP 200 operation
+2026-12-15T18:06:00.5664968Z BnB HTTP 200 operation
+2026-12-15T18:06:01.5348802Z BnB HTTP 200 operation
+2026-12-15T18:06:03.2027048Z BnB HTTP 200 operation
+2026-12-15T18:06:04.1623066Z BnB HTTP 200 operation
+2026-12-15T18:06:05.7531945Z BnB HTTP 200 operation
+2026-12-15T18:06:06.7280318Z BnB HTTP 200 operation
+2026-12-15T18:06:07.5043244Z Wallet transfer progress: handled 25 prompts
+2026-12-15T18:06:08.3455918Z BnB HTTP 200 operation
+2026-12-15T18:06:09.3311717Z BnB HTTP 200 operation
+2026-12-15T18:06:10.9312616Z BnB HTTP 200 operation
+2026-12-15T18:06:11.9153709Z BnB HTTP 200 operation
+2026-12-15T18:06:13.5504358Z BnB HTTP 200 operation
+2026-12-15T18:06:14.5843347Z BnB HTTP 200 operation
+2026-12-15T18:06:16.2362576Z BnB HTTP 200 operation
+2026-12-15T18:06:17.2848250Z BnB HTTP 200 operation
+2026-12-15T18:06:18.2891048Z BnB HTTP 200 operation
+2026-12-15T18:06:18.3565086Z Recovered 192 KiB chunked attachment after reload, byte comparison passed
+2026-12-15T18:06:19.3582959Z BnB HTTP 200 operation
+2026-12-15T18:06:20.8537291Z BnB HTTP 503 operation
+2026-12-15T18:06:20.8985607Z BnB HTTP 200 r15-test
+2026-12-15T18:06:20.9075226Z BnB HTTP 200 inpage.js
+2026-12-15T18:06:20.9834439Z BnB HTTP 200 authorization
+2026-12-15T18:06:22.0009451Z BnB HTTP 200 operation
+2026-12-15T18:06:23.1012747Z BnB HTTP 200 operation
+2026-12-15T18:06:24.1400169Z BnB HTTP 200 operation
+2026-12-15T18:06:24.6482458Z BnB HTTP 200 r15-test
+2026-12-15T18:06:24.6622679Z BnB HTTP 200 inpage.js
+2026-12-15T18:06:24.7412610Z BnB HTTP 200 authorization
+2026-12-15T18:06:25.9354994Z BnB HTTP 200 operation
+2026-12-15T18:06:27.5005741Z BnB HTTP 200 operation
+2026-12-15T18:06:28.5710714Z BnB HTTP 200 operation
+2026-12-15T18:06:29.5879966Z BnB HTTP 200 operation
+2026-12-15T18:06:31.2746533Z BnB HTTP 503 operation
+2026-12-15T18:06:32.3590833Z BnB HTTP 200 operation
+2026-12-15T18:06:33.3747796Z BnB HTTP 200 operation
+2026-12-15T18:06:35.0596254Z BnB HTTP 200 operation
+2026-12-15T18:06:36.2554884Z BnB HTTP 200 operation
+2026-12-15T18:06:37.3130005Z BnB HTTP 200 operation
+2026-12-15T18:06:38.4107020Z BnB HTTP 200 operation
+2026-12-15T18:06:38.8953814Z BnB HTTP 200 r15-test
+2026-12-15T18:06:38.9078399Z BnB HTTP 200 inpage.js
+2026-12-15T18:06:38.9880067Z BnB HTTP 200 authorization
+2026-12-15T18:06:40.2327344Z BnB HTTP 200 operation
+2026-12-15T18:06:41.8072279Z BnB HTTP 200 operation
+2026-12-15T18:06:42.9034305Z BnB HTTP 200 operation
+2026-12-15T18:06:43.9572230Z BnB HTTP 200 operation
+2026-12-15T18:06:45.6587159Z BnB HTTP 200 operation
+2026-12-15T18:06:46.7182443Z BnB HTTP 200 operation
+2026-12-15T18:06:48.4422559Z BnB HTTP 200 operation
+2026-12-15T18:06:49.5319047Z BnB HTTP 200 operation
+2026-12-15T18:06:51.2362172Z BnB HTTP 200 operation
+2026-12-15T18:06:52.3939057Z BnB HTTP 200 operation
+2026-12-15T18:06:53.5369780Z BnB HTTP 200 operation
+2026-12-15T18:06:54.6389547Z BnB HTTP 200 operation
+2026-12-15T18:06:56.3319491Z BnB HTTP 200 operation
+2026-12-15T18:06:57.4655724Z BnB HTTP 200 operation
+2026-12-15T18:06:59.2135828Z BnB HTTP 200 operation
+2026-12-15T18:07:00.3699495Z BnB HTTP 200 operation
+2026-12-15T18:07:02.1612218Z BnB HTTP 200 operation
+2026-12-15T18:07:03.3956196Z BnB HTTP 200 operation
+2026-12-15T18:07:04.5645616Z BnB HTTP 200 operation
+2026-12-15T18:07:04.6028980Z R15.2 PASS: independently encrypted bidirectional sent history
+2026-12-15T18:07:05.9240210Z BnB HTTP 200 operation
+2026-12-15T18:07:06.7579974Z BnB HTTP 200 operation
+2026-12-15T18:07:07.6013304Z BnB HTTP 200 operation
+2026-12-15T18:07:08.7124906Z BnB HTTP 503 operation
+2026-12-15T18:07:09.9427049Z BnB HTTP 200 operation
+2026-12-15T18:07:11.1243531Z BnB HTTP 200 operation
+2026-12-15T18:07:12.9366053Z BnB HTTP 200 operation
+2026-12-15T18:07:14.0915769Z BnB HTTP 200 operation
+2026-12-15T18:07:15.8814702Z BnB HTTP 200 operation
+2026-12-15T18:07:17.1253613Z BnB HTTP 200 operation
+2026-12-15T18:07:18.9329851Z BnB HTTP 200 operation
+2026-12-15T18:07:20.1231045Z BnB HTTP 200 operation
+2026-12-15T18:07:21.9105627Z BnB HTTP 200 operation
+2026-12-15T18:07:23.1198042Z BnB HTTP 200 operation
+2026-12-15T18:07:24.9439397Z BnB HTTP 200 operation
+2026-12-15T18:07:26.2670056Z BnB HTTP 200 operation
+2026-12-15T18:07:27.5079516Z BnB HTTP 200 operation
+2026-12-15T18:07:28.8236740Z BnB HTTP 200 operation
+2026-12-15T18:07:28.8499818Z R15.2 PASS: concurrent independent writers with exactly-once recovery
+2026-12-15T18:07:30.0986685Z BnB HTTP 200 operation
+2026-12-15T18:07:31.3184797Z BnB HTTP 200 operation
+2026-12-15T18:07:33.1656215Z BnB HTTP 503 operation
+2026-12-15T18:07:42.5248933Z BnB HTTP 200 operation
+2026-12-15T18:07:43.7966159Z BnB HTTP 200 operation
+2026-12-15T18:07:45.1444514Z BnB HTTP 200 operation
+2026-12-15T18:07:45.1933293Z R15.2 PASS: pending ciphertext recovered after complete Chromium shutdown
+2026-12-15T18:07:51.4533389Z BnB HTTP 200 operation
+2026-12-15T18:07:52.7766098Z BnB HTTP 200 operation
+2026-12-15T18:08:06.8994536Z Wallet transfer progress: handled 25 prompts
+2026-12-15T18:08:20.7982931Z Wallet transfer progress: handled 50 prompts
+2026-12-15T18:08:36.5142339Z Wallet transfer progress: handled 75 prompts
+2026-12-15T18:08:51.5640693Z Wallet transfer progress: handled 100 prompts
+2026-12-15T18:09:08.5625806Z Wallet transfer progress: handled 125 prompts
+2026-12-15T18:09:24.6621223Z Wallet transfer progress: handled 150 prompts
+2026-12-15T18:09:41.6453563Z Wallet transfer progress: handled 175 prompts
+2026-12-15T18:09:59.0778065Z Wallet transfer progress: handled 200 prompts
+2026-12-15T18:10:18.6608601Z Wallet transfer progress: handled 225 prompts
+2026-12-15T18:10:37.5096208Z Wallet transfer progress: handled 250 prompts
+2026-12-15T18:10:59.1924900Z Wallet transfer progress: handled 275 prompts
+2026-12-15T18:11:19.6742377Z Wallet transfer progress: handled 300 prompts
+2026-12-15T18:11:41.4576208Z Wallet transfer progress: handled 325 prompts
+2026-12-15T18:12:04.1060777Z Wallet transfer progress: handled 350 prompts
+2026-12-15T18:12:30.1729644Z Wallet transfer progress: handled 375 prompts
+2026-12-15T18:12:54.7373777Z Wallet transfer progress: handled 400 prompts
+2026-12-15T18:13:23.0037765Z Wallet transfer progress: handled 425 prompts
+2026-12-15T18:13:49.5351183Z Wallet transfer progress: handled 450 prompts
+2026-12-15T18:14:17.4345545Z Wallet transfer progress: handled 475 prompts
+2026-12-15T18:14:45.9662967Z Wallet transfer progress: handled 500 prompts
+2026-12-15T18:15:18.9486944Z Wallet transfer progress: handled 525 prompts
+2026-12-15T18:15:50.0142944Z Wallet transfer progress: handled 550 prompts
+2026-12-15T18:16:25.8624768Z Wallet transfer progress: handled 575 prompts
+2026-12-15T18:16:59.1105369Z Wallet transfer progress: handled 600 prompts
+2026-12-15T18:17:33.8768972Z Wallet transfer progress: handled 625 prompts
+2026-12-15T18:18:10.0088034Z Wallet transfer progress: handled 650 prompts
+2026-12-15T18:18:51.4743617Z Wallet transfer progress: handled 675 prompts
+2026-12-15T18:19:30.6554876Z Wallet transfer progress: handled 700 prompts
+2026-12-15T18:20:15.9373510Z Wallet transfer progress: handled 725 prompts
+2026-12-15T18:20:58.3357659Z Wallet transfer progress: handled 750 prompts
+2026-12-15T18:21:41.5591368Z BnB HTTP 200 operation
+2026-12-15T18:21:46.7087561Z BnB HTTP 200 operation
+2026-12-15T18:21:51.8838926Z BnB HTTP 200 operation
+2026-12-15T18:21:57.0887649Z BnB HTTP 200 operation
+2026-12-15T18:22:02.2570971Z BnB HTTP 200 operation
+2026-12-15T18:22:07.4622660Z BnB HTTP 200 operation
+2026-12-15T18:22:12.6595250Z BnB HTTP 200 operation
+2026-12-15T18:22:17.8213360Z BnB HTTP 200 operation
+2026-12-15T18:22:22.9956622Z BnB HTTP 200 operation
+2026-12-15T18:22:28.1661348Z BnB HTTP 200 operation
+2026-12-15T18:22:33.3043291Z BnB HTTP 200 operation
+2026-12-15T18:22:38.6711876Z BnB HTTP 200 operation
+2026-12-15T18:22:43.8230051Z BnB HTTP 200 operation
+2026-12-15T18:22:48.9479014Z BnB HTTP 200 operation
+2026-12-15T18:22:54.1864987Z BnB HTTP 200 operation
+2026-12-15T18:22:59.3333081Z BnB HTTP 200 operation
+2026-12-15T18:23:04.5480046Z BnB HTTP 200 operation
+2026-12-15T18:23:09.7047685Z BnB HTTP 200 operation
+2026-12-15T18:23:14.9368235Z BnB HTTP 200 operation
+2026-12-15T18:23:20.1090730Z BnB HTTP 200 operation
+2026-12-15T18:23:20.2841436Z R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients
+2026-12-15T18:23:20.7557024Z BnB HTTP 200 r15-test
+2026-12-15T18:23:20.7722999Z BnB HTTP 200 inpage.js
+2026-12-15T18:23:20.8723284Z BnB HTTP 200 authorization
+2026-12-15T18:23:21.3245793Z BnB HTTP 200 r15-test
+2026-12-15T18:23:21.3364276Z BnB HTTP 200 inpage.js
+2026-12-15T18:23:21.4165345Z BnB HTTP 200 authorization
+2026-12-15T18:23:27.0779229Z BnB HTTP 200 operation
+2026-12-15T18:23:32.2633069Z BnB HTTP 503 operation
+2026-12-15T18:23:37.1217759Z BnB HTTP 200 operation
+2026-12-15T18:23:42.3352220Z BnB HTTP 200 operation
+2026-12-15T18:23:47.9839729Z BnB HTTP 200 operation
+2026-12-15T18:23:53.2439002Z BnB HTTP 200 operation
+2026-12-15T18:23:58.6447055Z BnB HTTP 200 operation
+2026-12-15T18:24:03.8902676Z BnB HTTP 503 operation
+2026-12-15T18:24:08.8010782Z BnB HTTP 200 operation
+2026-12-15T18:24:14.0360654Z BnB HTTP 200 operation
+2026-12-15T18:24:19.7886830Z BnB HTTP 200 operation
+2026-12-15T18:24:25.1494019Z BnB HTTP 200 operation
+2026-12-15T18:24:30.6450477Z BnB HTTP 200 operation
+2026-12-15T18:24:35.9871608Z BnB HTTP 503 operation
+2026-12-15T18:24:40.9609364Z BnB HTTP 200 operation
+2026-12-15T18:24:46.3009060Z BnB HTTP 200 operation
+2026-12-15T18:24:52.1198602Z BnB HTTP 200 operation
+2026-12-15T18:24:57.5138789Z BnB HTTP 200 operation
+2026-12-15T18:24:57.5307246Z R15.2 PASS: simultaneous registration rotation revocation preserved independent endpoint packages
+2026-12-15T18:27:48.7066477Z BnB HTTP 200 operation
+2026-12-15T18:27:54.6325363Z BnB HTTP 200 operation
+2026-12-15T18:28:00.5943003Z BnB HTTP 200 operation
+2026-12-15T18:28:06.5739270Z BnB HTTP 200 operation
+2026-12-15T18:28:12.5749816Z BnB HTTP 200 operation
+2026-12-15T18:28:18.5914243Z BnB HTTP 200 operation
+2026-12-15T18:28:24.5684755Z BnB HTTP 200 operation
+2026-12-15T18:28:30.5175705Z BnB HTTP 200 operation
+2026-12-15T18:28:36.4909242Z BnB HTTP 200 operation
+2026-12-15T18:28:42.4060025Z BnB HTTP 200 operation
+2026-12-15T18:28:48.2917770Z BnB HTTP 200 operation
+2026-12-15T18:28:54.4889822Z BnB HTTP 200 operation
+2026-12-15T18:29:00.4071366Z BnB HTTP 200 operation
+2026-12-15T18:29:06.3182217Z BnB HTTP 200 operation
+2026-12-15T18:29:12.2360806Z BnB HTTP 200 operation
+2026-12-15T18:29:18.1637112Z BnB HTTP 200 operation
+2026-12-15T18:29:24.1150766Z BnB HTTP 200 operation
+2026-12-15T18:29:30.0520774Z BnB HTTP 200 operation
+2026-12-15T18:29:35.9915249Z BnB HTTP 200 operation
+2026-12-15T18:29:41.9609602Z BnB HTTP 200 operation
+2026-12-15T18:29:42.1290355Z R15.2 PASS: corrupt and conflicting encrypted attachments rejected without suppressing valid transfers
+2026-12-15T18:29:48.0131267Z BnB HTTP 200 operation
+2026-12-15T18:29:54.4237153Z BnB HTTP 200 operation
+2026-12-15T18:30:00.4497262Z BnB HTTP 200 operation
+2026-12-15T18:30:06.8590834Z BnB HTTP 200 operation
+2026-12-15T18:30:12.8436823Z BnB HTTP 200 operation
+2026-12-15T18:30:43.1095456Z Traceback (most recent call last):
+2026-12-15T18:30:43.1096610Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/tests/r15_evm.py", line 764, in <module>
+2026-12-15T18:30:43.1097639Z     with ga.expect_response(lambda response: response.url.endswith("/operation")) as denied:
+2026-12-15T18:30:43.1098456Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15T18:30:43.1099372Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 85, in __exit__
+2026-12-15T18:30:43.1100054Z     self._event.value
+2026-12-15T18:30:43.1100834Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 59, in value
+2026-12-15T18:30:43.1101434Z     raise exception
+2026-12-15T18:30:43.1102119Z playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded while waiting for event "response"
+2026-12-15T18:30:43.1356455Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/tempfile.py:1019: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp017x_pd0'>
+2026-12-15T18:30:43.1358226Z   _warnings.warn(warn_message, ResourceWarning)
+2026-12-15T18:30:43.6368497Z waiting for server to shut down.... done
+2026-12-15T18:30:43.6369573Z server stopped
+2026-12-15T18:30:43.6382713Z ##[error]Process completed with exit code 1.
+2026-12-15T18:30:43.6442007Z ##[group]Run actions/upload-artifact@v4
+2026-12-15T18:30:43.6442320Z with:
+2026-12-15T18:30:43.6442597Z   name: bnb-r15-6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+2026-12-15T18:30:43.6442939Z   path: evidence-r15/
+2026-12-15T18:30:43.6443171Z   if-no-files-found: warn
+2026-12-15T18:30:43.6443442Z   compression-level: 6
+2026-12-15T18:30:43.6443853Z   overwrite: false
+2026-12-15T18:30:43.6444125Z   include-hidden-files: false
+2026-12-15T18:30:43.6444374Z env:
+2026-12-15T18:30:43.6444769Z   R15_DISPOSABLE_DATABASE: yes
+2026-12-15T18:30:43.6445229Z   PYTHONPATH: services/420bnb
+2026-12-15T18:30:43.6445545Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:30:43.6445959Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T18:30:43.6446376Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:30:43.6446760Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:30:43.6447200Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T18:30:43.6447592Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T18:30:43.6447906Z ##[endgroup]
+2026-12-15T18:30:43.7733306Z (node:14102) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T18:30:43.7734305Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T18:30:43.7851632Z With the provided path, there will be 6 files uploaded
+2026-12-15T18:30:43.7852615Z Artifact name is valid!
+2026-12-15T18:30:43.7853113Z Root directory input is valid!
+2026-12-15T18:30:43.9772921Z Beginning upload of artifact content to blob storage
+2026-12-15T18:30:44.0377626Z (node:14102) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T18:30:44.0792021Z Uploaded bytes 3211
+2026-12-15T18:30:44.0965134Z Finished uploading artifact content to blob storage!
+2026-12-15T18:30:44.0965982Z SHA256 digest of uploaded artifact zip is 352877301bb45f655be8ba36915d9ce8afa81b536d38d9ddae46d57acfc0e301
+2026-12-15T18:30:44.0966605Z Finalizing artifact upload
+2026-12-15T18:30:44.4282663Z Artifact bnb-r15-6e097f9c8ea316389aa042279cb62ec6c4ad2f2e.zip successfully finalized. Artifact ID 16915069545
+2026-12-15T18:30:44.4283635Z Artifact bnb-r15-6e097f9c8ea316389aa042279cb62ec6c4ad2f2e has been successfully uploaded! Final size is 3211 bytes. Artifact ID is 16915069545
+2026-12-15T18:30:44.4288390Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49609885107/artifacts/16915069545
+2026-12-15T18:30:44.4463509Z Post job cleanup.
+2026-12-15T18:30:44.5109704Z [command]/usr/bin/git version
+2026-12-15T18:30:44.5139715Z git version 2.56.1
+2026-12-15T18:30:44.5166357Z Temporarily overriding HOME='/home/runner/work/_temp/45e710e5-02e7-4b8e-9615-6b6925ef2b98' before making global git config changes
+2026-12-15T18:30:44.5167435Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T18:30:44.5168735Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-15T18:30:44.5197477Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T18:30:44.5220066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T18:30:44.5436284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T18:30:44.5464414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T18:30:44.5684974Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T18:30:44.5712215Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T18:30:44.6005497Z Cleaning up orphan processes
+2026-12-15T18:30:44.6245667Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

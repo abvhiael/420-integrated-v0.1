@@ -1,0 +1,184 @@
+{
+  "repo": "abvhiael/420-integrated-v0.1",
+  "pr": 1686,
+  "head": "0e73f0356fe2212df18ea2230ddda139463bea15",
+  "local_evidence": "83b50fde41d63e7ea737ac7d388b0cf3beb6b7a6",
+  "workflow_checks": [
+    {
+      "id": 49451330369,
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330515,
+      "name": "420BnB BNB-1.2 Product Contract",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330444,
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330385,
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330459,
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330368,
+      "name": "Reefer Review RR-6",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330341,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 49451330420,
+      "name": "420Bet Poker WS7 Consolidated Adversarial Security",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 49451330400,
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330335,
+      "name": "420Notifications Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330425,
+      "name": "420Docs Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330377,
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330350,
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330498,
+      "name": "420BnB Runtime Slice",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330557,
+      "name": "420BnB R15 authenticated communication",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330395,
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330381,
+      "name": "Resource 8A2 compiler artifact reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330466,
+      "name": "420Mail Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330439,
+      "name": "420Messenger Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330398,
+      "name": "420Bet Dice Level 1",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 49451330406,
+      "name": "420Bet Dice Client",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49451330405,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16838367734,
+      "runId": 49451330557,
+      "name": "bnb-r15-0e73f0356fe2212df18ea2230ddda139463bea15",
+      "digest": "sha256:47bc8622ab75d0577fee011fdbed59589a7bd48a4ea17c5bbd0d87c6db925d9a",
+      "size_in_bytes": 2558,
+      "workflow_run": {
+        "id": 49451330557,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "fix/bnb-r15-device-recovery",
+        "head_sha": "0e73f0356fe2212df18ea2230ddda139463bea15"
+      }
+    },
+    {
+      "id": 16839411267,
+      "runId": 49451330498,
+      "name": "bnb-runtime-scope-0e73f0356fe2212df18ea2230ddda139463bea15",
+      "digest": "sha256:c5625450aa64c5f16e684213b14a442c525ef06810a2e2c4f6b54a761c236059",
+      "size_in_bytes": 834,
+      "workflow_run": {
+        "id": 49451330498,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "fix/bnb-r15-device-recovery",
+        "head_sha": "0e73f0356fe2212df18ea2230ddda139463bea15"
+      }
+    },
+    {
+      "id": 16838312749,
+      "runId": 49451330498,
+      "name": "bnb32-infrastructure-0e73f0356fe2212df18ea2230ddda139463bea15",
+      "digest": "sha256:22fdef6bd61676dea2093aa46dfe4dfbccfe0e0b39b9e9f64149f5fe1d7a37bb",
+      "size_in_bytes": 551,
+      "workflow_run": {
+        "id": 49451330498,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "fix/bnb-r15-device-recovery",
+        "head_sha": "0e73f0356fe2212df18ea2230ddda139463bea15"
+      }
+    }
+  ]
+}

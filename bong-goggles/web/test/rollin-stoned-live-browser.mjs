@@ -30,8 +30,8 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  for(let i=human;i<n;i++){await host.reload();const bot=host.locator('[data-classic-room-action="bot"][data-room-seat="'+i+'"]');await bot.locator('select[name=difficulty]').selectOption(['easy','medium','hard'][(i-1)%3]);const changed=host.waitForResponse(r=>r.request().method()==='POST'&&r.url()===roomPath+'/change');await bot.getByRole('button').click();const response=await changed;const submitted=response.request().postDataJSON();assert.equal(submitted.action,'bot');assert.equal(submitted.seat,i);if(response.status()!==200){const current=await roomRead(host);throw Error('RS6 bot assignment rejected: '+JSON.stringify({status:response.status(),seat:i,revision:current.revision,submittedRevision:submitted.expectedRevision,controller:current.seats[i].controller}));}await poll(async()=> (await roomRead(host)).seats[i].controller==='bot');}
  await host.reload();await host.locator('[data-rs-room-start] button').click();await host.waitForURL(/\/games\/rollin-stoned\/play\?session=/);
  const url=host.url(),id=new URL(url).searchParams.get('session');for(const peer of peers.slice(1))await peer.page.goto(url);
- const ready=async p=>{await p.locator('.rs-live-board').waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();};
- await Promise.all(peers.map(x=>ready(x.page)));await outsider.page.goto(url);assert.equal((await outsider.page.request.get(api+'/classic-sessions/'+id)).status(),404);assert.equal(await outsider.page.locator('.rs-live-board').count(),0);
+ const ready=async p=>{await p.locator('.rs-live-board').waitFor();await p.locator('.classic-room-chat [role=status]').filter({hasText:'Connected'}).waitFor();const chat=p.locator('.rs-room-chat .classic-room-chat');assert.equal(await chat.count(),1);assert.ok(await chat.isVisible());assert.ok(await chat.locator('textarea').isVisible());assert.ok(await chat.getByRole('button',{name:'Send',exact:true}).isVisible());const g=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const c=r('.rs-room-chat'),a=r('.rs-live-play'),b=r('.rs-live-score');return {top:c.top,bottom:c.bottom,left:c.left,right:c.right,tableBottom:Math.max(a.bottom,b.bottom),tableLeft:Math.min(a.left,b.left),tableRight:Math.max(a.right,b.right),width:innerWidth,height:innerHeight};});assert.ok(g.top>=g.tableBottom-1&&g.left<=g.tableLeft+1&&g.right>=g.tableRight-1&&g.left>=-1&&g.right<=g.width+1,JSON.stringify(g));if(g.width>=1200)assert.ok(g.bottom<=g.height+2,JSON.stringify(g));};
+ await Promise.all(peers.map(x=>ready(x.page)));await outsider.page.goto(url);assert.equal((await outsider.page.request.get(api+'/classic-sessions/'+id)).status(),404);assert.equal(await outsider.page.locator('.rs-live-board,.rs-room-chat').count(),0);
  const before=await read(host,id);assert.equal(before.turnSeat,0);assert.equal(before.privateView.variant,variant);
  for(let i=0;i<human;i++){const s=await read(peers[i].page,id);assert.equal(s.viewerSeat,i);assert.equal(s.seatCount,n);assert.ok(!Object.hasOwn(s.privateView,'seed'));}
  const command={requestId:crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move:{type:'roll',revision:before.privateView.revision}};
@@ -48,6 +48,7 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  if(human===1){
   // Observe real persisted bot turns and compare every visible roll/hold to
   // the authenticated server projection; no browser-generated outcomes.
+  await ready(host);await host.screenshot({path:out+'/chat-bot-active-'+n+'-'+variant+'.png',fullPage:true});
   const scored=await read(host,id);let prev=scored,rolls=0,holds=0,scoring=0;
   const deadline=Date.now()+180000;
   while(Date.now()<deadline&&prev.turnSeat!==0&&prev.status==='active'){
@@ -68,7 +69,7 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const msg='RS6 '+n+' '+variant+' <script>literal</script>';await host.locator('.classic-room-chat textarea').fill(msg);await host.getByRole('button',{name:'Send',exact:true}).click();
  for(const peer of peers){await peer.page.locator('.classic-room-chat li').filter({hasText:msg}).waitFor();assert.equal(await peer.page.locator('.classic-room-chat li script').count(),0);}
  assert.equal((await outsider.page.request.get(roomPath+'/chat')).status(),404);
- for(let i=0;i<human;i++)await peers[i].page.screenshot({path:out+'/'+n+'-'+variant+'-'+i+'.png'});
+ for(let i=0;i<human;i++){await ready(peers[i].page);await peers[i].page.screenshot({path:out+'/'+n+'-'+variant+'-'+i+'.png',fullPage:true});}
  // Release the host's active-room quota through the real session API.
  const final=await read(host,id);
  const ended=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:{requestId:crypto.randomUUID(),expectedSequence:final.sequence+1,action:'resign'}});

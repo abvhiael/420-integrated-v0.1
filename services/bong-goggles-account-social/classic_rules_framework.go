@@ -382,6 +382,17 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
    if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
   }
  }
+ // Rollin' Stoned uses a finite enumeration (at most 84 legal actions),
+ // not an unbounded search. Measure its policy budget after verified state
+ // decoding, and account for a single 100ms fractional-CPU quota period.
+ // Preserve compute charges, paired deterministic validation, outer request
+ // cancellation and the authoritative turn deadline.
+ if p,ok:=policy.(rsBot);ok&&a.definition.GameID==RollinStonedGameID&&p.level==difficulty&&!deadline.IsZero(){
+  if _,ok:=a.module.(rsRules);!ok{return nil,ErrInvalid}
+  _,duration,err:=botLimits(difficulty);if err!=nil{return nil,err}
+  deadline=time.Now().Add(duration+100*time.Millisecond)
+  if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+ }
  // Run twice on isolated copies to reject nondeterministic decisions and
  // mutation of the legal action list or the seat projection. Never pass
  // RuleFrame, the seed or another seat's view to policy code.

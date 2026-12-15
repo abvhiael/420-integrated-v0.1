@@ -604,6 +604,60 @@ if "--browser" in sys.argv:
             click(receiver,"Refresh encrypted inbox")
             assert receiver.locator("main").inner_text().count("private browser message after outage")==1
             assert receiver.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # Independent sender profiles must decrypt one another's sent history
+        # without sharing private keys or exposing pre-enrollment ciphertext.
+        if packaged:
+            guest_extra=browser_page(browser,"guest",768)
+            click(guest_extra,"Register / retry device")
+            ga.locator("textarea").fill("independent sender history after enrollment")
+            click(ga,"Send encrypted message / retry")
+            click(guest_extra,"Sent messages and receipts")
+            assert guest_extra.locator("main").inner_text().count("independent sender history after enrollment")==1
+            assert "private browser message after outage" not in guest_extra.locator("main").inner_text()
+            guest_extra.locator("textarea").fill("independent second writer history")
+            click(guest_extra,"Send encrypted message / retry")
+            click(ga,"Sent messages and receipts")
+            assert ga.locator("main").inner_text().count("independent second writer history")==1
+            print("R15.2 PASS: independently encrypted bidirectional sent history")
+
+            def cold_restart(page,actor):
+                driver=page_wallets.pop(page)
+                driver.restart()
+                reopened=driver.page(768)
+                page_wallets[reopened]=driver
+                return open_panel(reopened,actor)
+
+            guest_extra.locator("textarea").fill("cold restart pending ciphertext")
+            interruptions.append("send")
+            click(guest_extra,"Send encrypted message / retry",success=False)
+            assert not interruptions
+            guest_extra=cold_restart(guest_extra,"guest")
+            click(guest_extra,"Send encrypted message / retry")
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                assert receiver.locator("main").inner_text().count("cold restart pending ciphertext")==1
+            print("R15.2 PASS: pending ciphertext recovered after complete Chromium shutdown")
+
+            # Boundary-sized transfer, interrupted after a committed chunk and
+            # resumed from the actual persistent encrypted device queue.
+            boundary=os.urandom(1024*1024)
+            guest_extra.locator('input[type=file]').set_input_files(dict(
+                name="r15-boundary.bin",mimeType="application/octet-stream",buffer=boundary))
+            interruptions.append("send")
+            click(guest_extra,"Send encrypted message / retry",success=False)
+            assert not interruptions
+            click(hb,"Refresh encrypted inbox")
+            assert "Encrypted attachment incomplete" in hb.locator("main").inner_text()
+            guest_extra=cold_restart(guest_extra,"guest")
+            click(guest_extra,"Send encrypted message / retry")
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                entry=receiver.locator("p").filter(has_text="r15-boundary.bin")
+                assert entry.count()==1
+                with receiver.expect_download() as downloaded:
+                    entry.get_by_role("button",name="Save attachment").click()
+                assert downloaded.value.path().read_bytes()==boundary
+            print("R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients")
         click(extra,"Revoke device")
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")

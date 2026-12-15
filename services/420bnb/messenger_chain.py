@@ -90,6 +90,10 @@ class Chain:
         need(re.fullmatch("0x0{24}[0-9a-f]{40}",raw))
         return addr("0x"+raw[-40:])
 
+    def resolve_participants(self, subjects):
+        from messenger_directory import participants
+        return participants(subjects, self.config["chain_id"])
+
     def controller(self, principal, account):
         """Resolve a Wallet ECDSA controller to its approved SmartAccount420."""
         pins = self.config.get("account_code_sha256",{})

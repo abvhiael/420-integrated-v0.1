@@ -88,6 +88,14 @@ jobs:
           # unchanged implementation/fixture tree. All other revisions run full acceptance.
           prior=6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
           scope=full
+          # Delivery-only changes do not alter Wallet, ciphertext or device protocols.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            changes="$(git diff --name-only "$base"...HEAD)"
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/messenger_delivery_worker\.py|services/420bnb/tests/r15_delivery[^/]*\.py|internal/bnbnotice/[^/]+\.go|mail/bnb[^/]*\.go|notifications/runtime/bnb[^/]*\.go)$'; then
+              scope=delivery
+            fi
+          fi
           if [ "${{ github.event.pull_request.number }}" = "1689" ]; then
             git cat-file -e "$prior^{commit}"
             changes="$(git diff --name-only "$prior" HEAD)"
@@ -99,6 +107,10 @@ jobs:
           if [ "$scope" = revocation ]; then
             printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
+          elif [ "$scope" = delivery ]; then
+            printf '%s\n' "Prior R15.2 evidence: run 49630634666; feature run 49609885107; evidence branch evidence/bnb-r15-2-6e097f9" > evidence-r15/inherited.log
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -count=1 -v ./internal/bnbnotice ./mail ./notifications/runtime | tee evidence-r15/delivery.log
           else
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log

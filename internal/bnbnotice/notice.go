@@ -102,14 +102,19 @@ func verify(r *http.Request, service string, cfg Config) (*Call, error) {
 	return &Call{cfg, req, route, hash([]byte(service + "\x00" + req.Scope.Recipient + "\x00" + req.Payload.Event + "\x00" + req.Payload.Kind)), hash(raw)}, nil
 }
 func hash(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
+
 // Refresh checks the independently owned directory immediately before a delivery
 // side effect. Never use a replacement destination for an existing call.
 func (c *Call) Refresh() error {
- if c.Config.resolveRoute == nil { return nil } // direct component fixtures
- route, err := c.Config.resolveRoute(c.Request.Scope.Recipient)
- if err != nil || !route.Verified || route.Expires <= time.Now().Unix() || route.Destination != c.Route.Destination { return invalid }
- c.Route = route
- return nil
+	if c.Config.resolveRoute == nil {
+		return nil // direct component fixtures
+	}
+	route, err := c.Config.resolveRoute(c.Request.Scope.Recipient)
+	if err != nil || !route.Verified || route.Expires <= time.Now().Unix() || route.Destination != c.Route.Destination {
+		return invalid
+	}
+	c.Route = route
+	return nil
 }
 
 func (c *Call) Reply(w http.ResponseWriter, status string) {

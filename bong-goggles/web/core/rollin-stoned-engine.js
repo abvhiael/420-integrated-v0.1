@@ -28,10 +28,11 @@ export function createMatch({variant,players}){
  need(Object.hasOwn(FORMATS,variant)&&integer(players,1,4),'Invalid match configuration');
  return freeze({version:1,variant,players,revision:0,turn:0,phase:'active',rolls:0,dice:null,held:[false,false,false,false,false],cards:Array.from({length:players},()=>Array.from({length:FORMATS[variant]},()=>({cells:Array(13).fill(null),repeats:0}))),outcome:null});
 }
-// An empty cell is null, never zero. Eligibility and repeat bonuses are column-local.
+// An empty cell is null, never zero. Joker eligibility is column-local; repeat bonuses require every Rollin’ Stoned cell to be filled.
 export function scoringOptions(state,seat){
  if(state.phase!=='active'||seat!==state.turn||!state.rolls)return [];
  const d=state.dice,face=d[0],five=d.every(n=>n===face);
+ const bonusUnlocked=state.cards[seat].every(col=>col.cells[12]!==null);
  return state.cards[seat].flatMap((col,column)=>{
   const repeat=five&&col.cells[12]===50;
   let eligible=col.cells.map((v,i)=>v===null?i:-1).filter(i=>i>=0),forcedZero=false;
@@ -40,7 +41,7 @@ export function scoringOptions(state,seat){
    else if(eligible.some(i=>i>=6))eligible=eligible.filter(i=>i>=6);
    else forcedZero=true;
   }
-  return eligible.map(i=>({column,category:CATEGORIES[i],score:forcedZero?0:repeat&&[8,9,10].includes(i)?[25,30,40][i-8]:rawScore(d,CATEGORIES[i]),repeatBonus:repeat?100:0}));
+  return eligible.map(i=>({column,category:CATEGORIES[i],score:forcedZero?0:repeat&&[8,9,10].includes(i)?[25,30,40][i-8]:rawScore(d,CATEGORIES[i]),repeatBonus:repeat&&bonusUnlocked?100:0}));
  });
 }
 export function standings(s){

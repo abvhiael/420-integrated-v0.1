@@ -388,31 +388,58 @@ if "--browser" in sys.argv:
                 delegated=hb.get_by_label("Delegated Wallet subject (optional)")
                 delegated.fill("delegate-fixture")
                 selected["host"]="delegate"
-                def denied(label):
+                def denied(label,operation):
                     before=len(broadcasts)
-                    hb.get_by_role("button",name=label,exact=True).click()
-                    hb.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+                    button=hb.get_by_role("button",name=label,exact=True)
+                    # A previous denial leaves the same status text visible. Wait for
+                    # this exact POST and its handler to finish, not that stale text.
+                    with hb.expect_response(lambda r: r.url.endswith("/operation")
+                            and r.request.method=="POST"
+                            and r.request.post_data_json.get("operation")==operation) as response:
+                        button.click()
+                    assert response.value.status in (403,503), (operation,response.value.status)
+                    from playwright.sync_api import expect
+                    expect(button).to_be_enabled()
+                    expect(hb.get_by_role("status")).to_have_text(
+                        "Operation not confirmed. Verify authorization, service availability and device state before retrying.")
                     assert len(broadcasts)==before
-                denied("Refresh encrypted inbox")
+                denied("Refresh encrypted inbox","inbox")
                 browser_scope,=Local(config).read("authorization","scopeForAccount(address)",accounts["host"])
                 def browser_grant(i,until):
                     admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
                        i,accounts["delegate"],component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),browser_scope,0,0,0,0,until)
+                def assert_capability(active):
+                    chain=Local(config)
+                    action=hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1")
+                    chain.controller(delegate,accounts["host"],accounts["delegate"])
+                    for at in (chain.pin,"latest"):
+                        assert chain.read("authorization","isAuthorized(address,address,bytes32)",
+                            accounts["delegate"],accounts["host"],action,at=at)==[int(active)]
+                assert_capability(False)
                 browser_grant(101,0)
-                denied("Save notification preferences")
-                denied("List registered devices")
+                assert_capability(True)
+                denied("Save notification preferences","preferences")
+                denied("List registered devices","devices")
                 click(hb,"Refresh encrypted inbox")
                 before=len(broadcasts)
                 hb.get_by_role("button",name="Acknowledge delivery",exact=True).click()
                 hb.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge delivery')")
                 assert len(broadcasts)==before+1 and broadcasts[-1][0]=="delegate"
+                # Confirm the delegate, not the host controller, produced the
+                # successful transaction and the authoritative receipt changed.
+                click(ga,"Sent messages and receipts")
+                assert "private browser message" in ga.locator("main").inner_text()
+                assert "Delivered" in ga.locator("main").inner_text()
                 admin_call("capabilities","revokeGrant(bytes32)",101)
-                denied("Refresh encrypted inbox")
+                assert_capability(False)
+                denied("Refresh encrypted inbox","inbox")
                 browser_grant(102,evm.get_block_by_number("latest")["timestamp"]+60)
+                assert_capability(True)
                 click(hb,"Refresh encrypted inbox")
                 evm.time_travel(evm.get_block_by_number("latest")["timestamp"]+61)
                 evm.mine_blocks(1)
-                denied("Refresh encrypted inbox")
+                assert_capability(False)
+                denied("Refresh encrypted inbox","inbox")
                 selected["host"]="host"
                 delegated.fill("")
                 click(hb,"Refresh encrypted inbox")

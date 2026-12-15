@@ -74,7 +74,8 @@ def reconcile(journal,config):
     chain=Chain(config)
     for row in rows:
         try:
-            a,b=(config["accounts"][row[k]] for k in ("actor","peer"))
+            accounts = chain.resolve_participants((row["actor"], row["peer"]))
+            a,b=(accounts[row[k]] for k in ("actor","peer"))
             cid,=chain.read("conversations","canonicalId(address,address,bytes32)",a,b,
                              "0x"+digest(["420BnB/v1",row["context"]]))
             if chain.read("envelopes","lastSequence(bytes32,address)",cid,a)[0]>=row["sequence"]:

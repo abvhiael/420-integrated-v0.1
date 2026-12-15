@@ -47,7 +47,11 @@ def validate(operation,payload):
         from cryptography.hazmat.primitives.asymmetric import ec
         ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(),raw)
         need(type(payload["revision"]) is int and 0<payload["revision"]<2**53)
-    elif operation in ("revoke","inbox","keys","request","accept","close","devices","history"):
+    elif operation in ("inbox","history"):
+        need(set(payload) in ({"device"},{"device","before"}) and token(payload["device"]))
+        if "before" in payload:
+            need(type(payload["before"]) is int and 0<payload["before"]<2**53)
+    elif operation in ("revoke","keys","request","accept","close","devices"):
         need(set(payload)=={"device"} and token(payload["device"]))
     elif operation=="preferences":
         need(set(payload)=={"device","notifications","mail"} and token(payload["device"]))

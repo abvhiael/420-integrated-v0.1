@@ -25,6 +25,17 @@ def test_device_local_encryption_and_context_binding():
    let rejected=false;try{bnbCrypto.attachment(name,bytes);}catch{rejected=true;}
    if(!rejected)throw Error("invalid attachment accepted");
  }
+ const large=new Uint8Array(196608);for(let i=0;i<large.length;i+=65536)crypto.getRandomValues(large.subarray(i,i+65536));
+ const parts=await bnbCrypto.attachmentParts("large.bin",large);
+ if(parts.length!==8)throw Error("wrong chunk count");
+ const chunks=parts.map(bnbCrypto.parseChunk);
+ if(await bnbCrypto.assembleChunks(chunks.slice(1))!==null)throw Error("incomplete transfer accepted");
+ const assembled=await bnbCrypto.assembleChunks([...chunks].reverse());
+ if(assembled.name!=="large.bin"||String(assembled.data)!==String(large))throw Error("chunk reassembly failed");
+ for(const damaged of [[...chunks.slice(1),chunks[1]],chunks.map((c,i)=>i?c:{...c,data:new Uint8Array(c.data.length)})]){
+   let rejected=false;try{await bnbCrypto.assembleChunks(damaged);}catch{rejected=true;}
+   if(!rejected)throw Error("corrupt or duplicate chunk accepted");
+ }
  const rotated=await bnbCrypto.keyPair();
  const newer=await bnbCrypto.encrypt(a.privateKey,await bnbCrypto.publicKey(rotated),"booking-1",{...e,recipient_revision:2},"after rotation");
  if(await bnbCrypto.decrypt(rotated.privateKey,await bnbCrypto.publicKey(a),"booking-1",newer)!=="after rotation")throw Error("rotation round trip");

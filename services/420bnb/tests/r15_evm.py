@@ -448,7 +448,7 @@ if "--browser" in sys.argv:
             b.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge read')")
             click(a,"Sent messages and receipts")
             assert "private browser message · Read" in a.locator("main").inner_text()
-        attachment=os.urandom(24576)
+        attachment=os.urandom(196608)
         ga.locator('input[type=file]').set_input_files(dict(name="integrity.bin",
             mimeType="application/octet-stream",buffer=attachment))
         interruptions.append("send")
@@ -472,7 +472,7 @@ if "--browser" in sys.argv:
         with hb.expect_download() as download:
             hb.get_by_role("button",name="Save attachment").click()
         assert download.value.path().read_bytes()==attachment
-        print("Recovered 24 KiB attachment after reload, byte comparison passed")
+        print("Recovered 192 KiB chunked attachment after reload, byte comparison passed")
         hb.set_viewport_size({"width":768,"height":1024})
         interruptions.append("rotate")
         hb.get_by_role("button",name="Rotate encryption key / retry").click()

@@ -217,9 +217,11 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
     sender,recipient = (actor,peer) if outgoing else (peer,actor)
     with journal.tx() as db:
         rows = db.execute("""SELECT * FROM envelope WHERE context=? AND actor=? AND peer=?
-            AND canonical_id IS NOT NULL AND deleted IS NULL AND created>?
-            ORDER BY sequence DESC""",(context,sender,recipient,int(time.time())-90*86400)).fetchall()
+            AND canonical_id IS NOT NULL AND deleted IS NULL AND created>? AND sequence<?
+            ORDER BY sequence DESC""",(context,sender,recipient,int(time.time())-90*86400,
+            p.get("before",2**53))).fetchall()
     messages = []
+    next_before = None
     for row in rows:
         m = json.loads(row["payload"])
         need(digest(dict(context=context,actor=sender,peer=recipient,envelope=m))==row["digest"])
@@ -240,13 +242,16 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         else:
             m.update(sender_public_key=other[m["device"]]["keys"][m["sender_revision"]-1])
         item = dict(**m,sender_subject=sender,canonical_id=mid)
-        if len(encode(messages))+len(encode(item))>230000:
+        if len(encode(messages))+len(encode(item))>230000 or len(messages)==100:
+            # Exclusive cursor refers to the last returned sequence, never the
+            # first omitted one. Other devices' ciphertext remains inaccessible.
+            need(messages)
+            next_before=last_returned
             break
         messages.append(item)
-        if len(messages)==100:
-            break
+        last_returned=row["sequence"]
     need(op in ("inbox","history"))
-    return done(messages=messages)
+    return done(messages=messages,**({"next_before":next_before} if next_before is not None else {}))
 
 
 def verify_chain_binding(config, service):

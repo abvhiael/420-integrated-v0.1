@@ -17,8 +17,8 @@ This is a reconstruction from the requested work and earlier acceptance summary.
 | 01 | Guest sends to host | Pass. Chromium decrypted the message in an independent host context. |
 | 02 | Host replies to guest | Pass. The reverse flow uses separate signed sessions and device keys. |
 | 03 | Encrypted binary transfer | Pass up to 24 KiB. Chromium compared downloaded bytes after response loss and restoration. Chunked large-file transfer remains open. |
-| 04 | Wallet provenance and signing | Partial. Local factory creation, ownership and SmartAccount execution passed. The browser uses a signing bridge. |
-| 05 | Delegation and revocation | Partial. EVM grants, expiry and revocation passed. A delegated SmartAccount browser flow remains open. |
+| 04 | Wallet provenance and signing | Partial. Local factory creation, ownership and SmartAccount execution passed. The canonical encrypted-vault Wallet signer and approval modules passed on 3e8d87f5. Packaged extension acceptance remains open. |
+| 05 | Delegation and revocation | Pass. Canonical delegated SmartAccount browser execution, missing/wrong capability, expiry and revocation passed in run 49462081365. |
 | 06 | Unauthorized access | Pass. Revoked session returned 401. An authenticated nonparticipant was denied both context and operations. |
 | 07 | Cross-booking isolation | Pass. Two simultaneous bookings with separate hosts rejected cross-booking access in both directions. |
 | 08 | Independent device synchronization | Partial. Two host devices each received one copy after retry. Full sent-history synchronization remains open. |
@@ -54,7 +54,7 @@ Build Dockerfile.messenger from the repository root with an immutable PYTHON_IMA
 
 The signed Messenger entry and RPC configuration must agree on factory fields address, sha256, height and entry_point. Use the deployment height and runtime SHA-256 of SmartAccountFactory420. Messenger verifies the indexed AccountCreated event against factory getAddress using the original creation arguments, then checks current ownership, entry point and capability registry at finalized and latest state. The optional fifth Wallet proof element is the delegated 420BnB subject, covered by both signatures and device proofs. Resolve it alongside both participants through BNB_IDENTITY_READONLY_DSN. A delegate needs an action-specific capability and cannot perform owner-only operations. The browser encodes SmartAccount420.execute with zero value. The browser test mounts the real BnB ASGI application at the root of a local server. Its test page loads the Messenger component. No browser routes are intercepted. Messenger uses an in-process ASGI transport, local EVM, test identity mappings and signing bridge.
 
-Binary attachments up to 24 KiB use one authenticated envelope with a 36 KiB ciphertext ceiling. Larger payloads require a separate chunk transport. The existing 64 KiB ingress ceiling remains in force.
+Binary attachments up to 24 KiB retain the original representation. The v2 client supports files up to 1 MiB using independently encrypted 24 KiB chunks, encrypted transfer metadata and whole-file SHA-256 verification. Bounded cursor pagination retrieves all chunks without increasing the 64 KiB ingress ceiling. The durable device queue retains unconfirmed chunks across reloads. New integrated acceptance remains pending.
 
 The signed Messenger manifest entry must include device_proof_key, the base64 uncompressed P-256 public point corresponding to a separate 32-byte base64 device_secret scalar mounted only on Messenger. The client binds a domain-separated ECDH proof to each signed request. Rotation requires proof from both the previous and replacement private keys, including on retry. An account owner may revoke a lost device without access to that device.
 

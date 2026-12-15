@@ -373,20 +373,28 @@ if "--browser" in sys.argv:
                             'document.querySelector("main").append(messengerHandoff('+json.dumps(rid)+'))')
         page.get_by_text("Open encrypted Messenger conversation").click()
         return page
-    def finish_action(page,button):
+    def finish_action(page,button,maximum=150):
         if packaged:
-            deadline=time.monotonic()+150
-            while time.monotonic()<deadline:
-                page_wallets[page].pump()
+            # The boundary transfer has 43 chunks per device and three
+            # destinations. Each requires genuine Wallet prompts. Bound both
+            # total execution and idle time, not just the whole UI action.
+            deadline=time.monotonic()+maximum
+            idle=time.monotonic()+45
+            count=0
+            while time.monotonic()<min(deadline,idle):
                 if button.is_enabled():return
+                if page_wallets[page].pump():
+                    count+=1
+                    idle=time.monotonic()+45
+                    if count%25==0:print("Wallet transfer progress: handled",count,"prompts",flush=True)
                 page.wait_for_timeout(50)
-            raise AssertionError("Packaged Wallet action timed out")
+            raise AssertionError(f"Packaged Wallet action timed out after {count} prompts; status={page.get_by_role('status').inner_text()}")
         else:
             page.wait_for_function("()=>![...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent!=='Open encrypted Messenger conversation'&&!x.textContent.startsWith('Acknowledge'))")
-    def click(page,label,success=True):
+    def click(page,label,success=True,maximum=150):
         button=page.get_by_role("button",name=label,exact=True)
         button.click()
-        finish_action(page,button)
+        finish_action(page,button,maximum)
         assert page.get_by_role("status").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
     def acknowledge(page,label):
         button=page.get_by_role("button",name=label,exact=True)
@@ -649,9 +657,9 @@ if "--browser" in sys.argv:
             click(hb,"Refresh encrypted inbox")
             assert "Encrypted attachment incomplete" in hb.locator("main").inner_text()
             guest_extra=cold_restart(guest_extra,"guest")
-            click(guest_extra,"Send encrypted message / retry")
+            click(guest_extra,"Send encrypted message / retry",maximum=1200)
             for receiver in (hb,extra):
-                click(receiver,"Refresh encrypted inbox")
+                click(receiver,"Refresh encrypted inbox",maximum=300)
                 entry=receiver.locator("p").filter(has_text="r15-boundary.bin")
                 assert entry.count()==1
                 with receiver.expect_download() as downloaded:

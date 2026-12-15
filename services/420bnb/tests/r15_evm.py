@@ -628,6 +628,33 @@ if "--browser" in sys.argv:
             assert ga.locator("main").inner_text().count("independent second writer history")==1
             print("R15.2 PASS: independently encrypted bidirectional sent history")
 
+            # Start both independent Wallet-authorized actions before servicing
+            # either approval queue. Alternate real approvals across profiles.
+            def concurrent_actions(actions, maximum=300):
+                buttons=[(page,page.get_by_role("button",name=label,exact=True)) for page,label in actions]
+                for page,button in buttons:button.click()
+                deadline=time.monotonic()+maximum
+                while time.monotonic()<deadline:
+                    if all(button.is_enabled() for _,button in buttons):break
+                    for page,button in buttons:
+                        if not button.is_enabled():page_wallets[page].pump()
+                    buttons[0][0].wait_for_timeout(50)
+                else:raise AssertionError("Concurrent device actions timed out")
+                return [page.get_by_role("status").inner_text().startswith("Operation confirmed") for page,_ in buttons]
+
+            ga.locator("textarea").fill("simultaneous writer alpha")
+            guest_extra.locator("textarea").fill("simultaneous writer beta")
+            writers=[(ga,"Send encrypted message / retry"),(guest_extra,"Send encrypted message / retry")]
+            results=concurrent_actions(writers)
+            for (page,label),accepted in zip(writers,results):
+                if not accepted:click(page,label)
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                for message in ("simultaneous writer alpha","simultaneous writer beta"):
+                    assert receiver.locator("main").inner_text().count(message)==1
+            print("R15.2 PASS: concurrent independent writers with exactly-once recovery")
+
+
             def cold_restart(page,actor):
                 driver=page_wallets.pop(page)
                 driver.restart()

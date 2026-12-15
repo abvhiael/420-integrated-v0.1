@@ -1,5 +1,5 @@
 // GF-2: canonical artwork mapping derived from the qualified GF-1 inventory.
-export const GF_PREFIX='assets/games/go-fish/';
+export const GF_PREFIX='/assets/games/go-fish/';
 export const GF_ART=Object.freeze({
   "avatar-blaze.png": {
     "bytes": 47198,

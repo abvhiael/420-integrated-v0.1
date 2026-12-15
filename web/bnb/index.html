@@ -427,14 +427,21 @@ function messengerHandoff(requestId){
    }
    const controls=document.createElement("div"), messages=document.createElement("div");
    const field=(label,type)=>{const l=document.createElement("label"),v=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")v.type=type;l.textContent=label;l.append(v);controls.append(l);return v;};
-   const wallet=window.ethereum;
+   // Prefer the packaged 420Wallet EIP-6963 announcement, including when another wallet owns window.ethereum.
+   let wallet=null;
+   const discover=event=>{const candidate=event.detail?.provider;if(event.detail?.info?.name==="420 Wallet"&&candidate?.is420Wallet===true&&typeof candidate.request==="function")wallet=candidate;};
+   window.addEventListener("eip6963:announceProvider",discover);
+   try{window.dispatchEvent(new Event("eip6963:requestProvider"));}finally{window.removeEventListener("eip6963:announceProvider",discover);}
+   wallet=wallet||window.ethereum;
    if(!wallet?.request||wallet.is420Wallet!==true||!Number.isSafeInteger(ctx.chain_id)||!/^[a-f0-9]{64}$/.test(ctx.manifest_sha256))throw Error("Connect 420 Wallet.");
    const check=()=>{if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");};
    const hex=v=>"0x"+Array.from(new TextEncoder().encode(v),x=>x.toString(16).padStart(2,"0")).join("");
    const methods={register:["a5988566",4],rotate:["a5988566",4],revoke:["a5988566",4],request:["a29b1b3d",3],accept:["33146b7d",2],close:["8a345eee",2],send:["fa6b357d",5],ack:["2f2b120a",3],block:["e3027216",3]};
-   async function identity(){
+   async function identity(connect=false){
      check();
-     const [from]=await wallet.request({method:"eth_requestAccounts"});
+     const accounts=await wallet.request({method:connect?"eth_requestAccounts":"eth_accounts"});
+     if(!Array.isArray(accounts)||accounts.length!==1)throw Error("Select exactly one authorized Wallet account.");
+     const [from]=accounts;
      if(typeof from!=="string"||!/^0x[0-9a-fA-F]{40}$/.test(from)||Number(await wallet.request({method:"eth_chainId"}))!==ctx.chain_id)throw Error("Wallet chain or account mismatch.");
      check();return from.toLowerCase();
    }
@@ -446,24 +453,30 @@ function messengerHandoff(requestId){
    const reason=document.createElement("select");reason.setAttribute("aria-label","Report reason");for(const x of ["harassment","fraud","spam","other"]){const o=document.createElement("option");o.value=x;o.textContent=x;reason.append(o);}controls.append(reason);
    let busy=false, walletEpoch=0;
    const changed=()=>{walletEpoch++;};
-   for(const event of ["accountsChanged","chainChanged","disconnect"])wallet.on?.(event,changed);
+   const walletEvents=["accountsChanged","chainChanged","disconnect"];
+   for(const event of walletEvents)wallet.on?.(event,changed);
+   delegated.addEventListener("input",changed);
+   const cleanup=new MutationObserver(()=>{if(!panel.isConnected){cleanup.disconnect();for(const event of walletEvents)wallet.removeListener?.(event,changed);}});
+   cleanup.observe(document.documentElement,{childList:true,subtree:true});
    async function op(operation,payload){
-     const epoch=walletEpoch,from=await identity(), delegation=delegated.value.trim()?[delegated.value.trim()]:[];
+     // Initial connection may legitimately emit accountsChanged. Pin only after explicit connection, then use passive reads.
+     const from=await identity(true),epoch=walletEpoch,delegation=delegated.value.trim()?[delegated.value.trim()]:[];
      const fence=()=>{check();if(walletEpoch!==epoch||delegated.value.trim()!==(delegation[0]||""))throw Error("Wallet authorization changed.");};
+     async function assertAuthority(){fence();if(await identity()!==from)throw Error("Wallet account changed.");fence();}
      async function submit(){
        const expiry=Math.floor(Date.now()/1000)+110,salt=crypto.randomUUID().replaceAll("-","");
        const message=JSON.stringify(["420BnB Messenger v1",ctx.chain_id,ctx.manifest_sha256,requestId,ctx.actor_subject,ctx.peer_subject,operation,Object.keys(payload).sort().map(k=>[k,payload[k]]),expiry,salt,...delegation]).replace(/[^ -~]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
-       fence();if(await identity()!==from)throw Error("Wallet account changed.");
+       await assertAuthority();
        const signature=await wallet.request({method:"personal_sign",params:[hex(message),from]});
-       if(await identity()!==from||typeof signature!=="string"||!/^0x[0-9a-fA-F]{130}$/.test(signature))throw Error("Wallet signature or account changed.");
-       check();
+       await assertAuthority();
+       if(typeof signature!=="string"||!/^0x[0-9a-fA-F]{130}$/.test(signature))throw Error("Wallet signature invalid.");
        const proofs=[];
        if(operation!=="revoke"){
          if(!device||payload.device!==device.id)throw Error("Device changed.");
          proofs.push(await bnbCrypto.possession(device.pair.privateKey,ctx.device_proof_key,message));
          if(operation==="rotate")proofs.push(await bnbCrypto.possession(device.rotation.pair.privateKey,ctx.device_proof_key,message));
        }
-       fence();const wallet_proof=btoa(JSON.stringify([expiry,salt,signature,proofs,...delegation]));
+       await assertAuthority();const wallet_proof=btoa(JSON.stringify([expiry,salt,signature,proofs,...delegation]));
        const r=await fetch(route+"operation",{method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store",body:JSON.stringify({operation,payload,wallet_proof})});
        if(!r.ok)throw Error("Messenger operation rejected.");
        const result=await r.json();fence();return result;
@@ -476,15 +489,15 @@ function messengerHandoff(requestId){
      if(!/^0x[a-f0-9]{40}$/.test(result.executor))throw Error("Invalid Wallet executor.");
      const word=n=>n.toString(16).padStart(64,"0"), bytes=data.slice(2);
      const call="0xb61d27f6"+to.slice(2).padStart(64,"0")+word(0)+word(96)+word(bytes.length/2)+bytes.padEnd(Math.ceil(bytes.length/64)*64,"0");
-     fence();const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to:result.executor,value:"0x0",data:call,chainId:"0x"+ctx.chain_id.toString(16)}]});
+     await assertAuthority();const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to:result.executor,value:"0x0",data:call,chainId:"0x"+ctx.chain_id.toString(16)}]});
      if(typeof hash!=="string"||!/^0x[0-9a-fA-F]{64}$/.test(hash))throw Error("Invalid Wallet transaction hash.");
      for(let i=0;i<60;i++){
-       fence();status.textContent="Waiting for finalized Wallet transaction…";
+       await assertAuthority();status.textContent="Waiting for finalized Wallet transaction…";
        const receipt=await wallet.request({method:"eth_getTransactionReceipt",params:[hash]});
        if(receipt){
          if(receipt.status!=="0x1")throw Error("Transaction rejected.");
          const block=await wallet.request({method:"eth_getBlockByNumber",params:["finalized",false]});
-         if(block&&BigInt(block.number)>=BigInt(receipt.blockNumber)){if(await identity()!==from)throw Error("Wallet account changed.");check();return submit();}
+         if(block&&BigInt(block.number)>=BigInt(receipt.blockNumber)){await assertAuthority();return submit();}
        }
        await new Promise(resolve=>setTimeout(resolve,2000));
      }

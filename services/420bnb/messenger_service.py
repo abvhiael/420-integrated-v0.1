@@ -96,7 +96,7 @@ def server_key(config):
 
 def execute(journal, chain, scope, op, p, principal, proofs, message):
     actor, peer, context = (scope[k] for k in ("actor","peer","context_id"))
-    accounts = chain.config["accounts"]
+    accounts = chain.resolve_participants((actor, peer))
     a, b = addr(accounts[actor]), addr(accounts[peer])
     need(a != b)
     principal=chain.controller(principal,a)
@@ -266,7 +266,6 @@ def receive(request:Request, body:dict):
         service = binding("messenger")
         need(server_key(config).public_key().public_bytes(Encoding.X962,PublicFormat.UncompressedPoint)==binary(service["device_proof_key"],65,65))
         verify_chain_binding(config, service)
-        need(len(config["accounts"])==len(set(config["accounts"].values())))
         need(body["manifest_sha256"]==config["manifest_sha256"]==service["manifest_sha256"])
         proof = request.headers["authorization"].removeprefix("Bearer ")
         mac = hmac.digest(binary(config["ingress"],32,32), raw+proof.encode(),"sha256").hex()

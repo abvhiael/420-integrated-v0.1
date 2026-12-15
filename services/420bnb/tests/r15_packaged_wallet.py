@@ -41,6 +41,11 @@ class PackagedWallet:
                             response["result"] = "0x1"
                         else:
                             response["result"] = rpc(actor, req["method"], req.get("params", []))
+                            if req["method"] == "eth_sendRawTransaction" and fixture.interrupt_broadcast:
+                                fixture.interrupt_broadcast = False
+                                fixture.broadcast_interrupted = True
+                                self.close_connection = True
+                                return
                 except Exception as exc:
                     response["error"] = {"code": -32000, "message": str(exc)}
                 body = json.dumps(response).encode()
@@ -80,6 +85,8 @@ class PackagedWallet:
         }""", dict(accounts=list(controllers.values()), keys=keys, password=self.password,
                    chain=chain, base=self.endpoint(next(iter(controllers)))))
         self.processed = set()
+        self.interrupt_broadcast = False
+        self.broadcast_interrupted = False
 
     def endpoint(self, actor):
         return f"http://127.0.0.1:{self.server.server_port}/{actor}"
@@ -92,6 +99,39 @@ class PackagedWallet:
           data[configKey].rpcUrl=url;
           await chrome.storage.local.set({...data,'420-wallet-ui-preferences-v1':{selectedAccount:account}});
         }""", dict(account=self.controllers[actor], url=self.endpoint(actor), chain=self.chain))
+
+    def command(self, kind, **args):
+        response = self.settings.evaluate("""async ({kind,args})=>chrome.runtime.sendMessage({source:'420-wallet-manager-ui',kind,...args})""", dict(kind=kind,args=args)) if kind == "set-account" else self.popup_command(kind, **args)
+        if response.get("error"):
+            raise AssertionError(response["error"])
+        return response
+
+    def popup_command(self, kind, **args):
+        popup = self.context.new_page()
+        try:
+            popup.goto("chrome-extension://" + self.extension + "/popup.html")
+            return popup.evaluate("""async ({kind,args})=>chrome.runtime.sendMessage({source:'420-wallet-popup-ui',kind,...args})""",dict(kind=kind,args=args))
+        finally:
+            popup.close()
+
+    def pending(self, page, method, authority=False):
+        import time
+        deadline = time.monotonic()+20
+        marker = "/authority.html?request=" if authority else "/popup.html?approval="
+        while time.monotonic()<deadline:
+            for popup in self.context.pages:
+                if popup not in self.processed and marker in popup.url:
+                    popup.locator("#kind").wait_for(state="visible",timeout=10000)
+                    if popup.locator("#kind").inner_text()==method:
+                        return popup
+            page.wait_for_timeout(40)
+        raise AssertionError("Missing real Wallet prompt: "+method)
+
+    def approve(self, popup):
+        risk=popup.locator("#approval-risk-check")
+        if risk.is_visible():risk.check()
+        popup.locator("#approve").click()
+        self.processed.add(popup)
 
     def page(self, width):
         page = self.context.new_page()

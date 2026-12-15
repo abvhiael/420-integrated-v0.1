@@ -481,6 +481,9 @@ function messengerHandoff(requestId){
        if(!r.ok)throw Error("Messenger operation rejected.");
        const result=await r.json();fence();return result;
      }
+     const deviceMutation=["register","rotate","revoke"].includes(operation);
+     const attempts=deviceMutation?4:1;
+     for(let attempt=0;attempt<attempts;attempt++){
      const result=await submit();
      if(result.status!=="wallet_transaction")return result;
      if(!methods[operation]||!result.transaction)throw Error("Unexpected Wallet transaction.");
@@ -489,19 +492,33 @@ function messengerHandoff(requestId){
      if(!/^0x[a-f0-9]{40}$/.test(result.executor))throw Error("Invalid Wallet executor.");
      const word=n=>n.toString(16).padStart(64,"0"), bytes=data.slice(2);
      const call="0xb61d27f6"+to.slice(2).padStart(64,"0")+word(0)+word(96)+word(bytes.length/2)+bytes.padEnd(Math.ceil(bytes.length/64)*64,"0");
-     await assertAuthority();const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to:result.executor,value:"0x0",data:call,chainId:"0x"+ctx.chain_id.toString(16)}]});
+     await assertAuthority();let hash;
+     try{hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to:result.executor,value:"0x0",data:call,chainId:"0x"+ctx.chain_id.toString(16)}]});}
+     catch(error){
+       await assertAuthority();
+       // Never retry a rejected or ambiguous broadcast automatically. Only a fresh
+       // signed user action may reconcile an uncertain transaction.
+       throw error;
+     }
      if(typeof hash!=="string"||!/^0x[0-9a-fA-F]{64}$/.test(hash))throw Error("Invalid Wallet transaction hash.");
      for(let i=0;i<60;i++){
        await assertAuthority();status.textContent="Waiting for finalized Wallet transaction…";
        const receipt=await wallet.request({method:"eth_getTransactionReceipt",params:[hash]});
        if(receipt){
-         if(receipt.status!=="0x1")throw Error("Transaction rejected.");
+         if(receipt.status!=="0x1"){
+           if(deviceMutation&&attempt+1<attempts)break;
+           throw Error("Transaction rejected.");
+         }
          const block=await wallet.request({method:"eth_getBlockByNumber",params:["finalized",false]});
          if(block&&BigInt(block.number)>=BigInt(receipt.blockNumber)){await assertAuthority();return submit();}
        }
        await new Promise(resolve=>setTimeout(resolve,2000));
      }
-     throw Error("Retry after finality.");
+     // A mined reverted device transaction is safe to rebase using the current
+     // package; an unknown transaction outcome must instead remain recoverable.
+     if(!deviceMutation||attempt+1>=attempts)throw Error("Retry after finality.");
+     }
+     throw Error("Device package reconciliation exhausted.");
    }
    function needDevice(){if(!device||!device.registered||device.rotation)throw Error("Register this device or finish its pending rotation first.");return device;}
    function confirmed(result){if(result.status!=="accepted")throw Error("Canonical operation not confirmed.");}
@@ -543,8 +560,9 @@ function messengerHandoff(requestId){
      if(!d.pending){
        const keys=await op("keys",{device:d.id});
        if(keys.status!=="accepted"||keys.peer_subject!==ctx.peer_subject||typeof keys.public_key!=="string"||typeof keys.device!=="string"||!Number.isSafeInteger(keys.revision)||keys.revision<1)throw Error("Peer endpoint unavailable.");
-       const targets=keys.devices;
-       if(!Array.isArray(targets)||!targets.length||targets.length>100||new Set(targets.map(k=>k.device)).size!==targets.length)throw Error("Invalid endpoints.");
+       if(!Array.isArray(keys.devices)||!keys.devices.length||!Array.isArray(keys.own_devices))throw Error("Invalid endpoints.");
+       const targets=[...keys.devices,...keys.own_devices];
+       if(targets.length>200||targets.some(k=>k.device===d.id)||new Set(targets.map(k=>k.device)).size!==targets.length)throw Error("Invalid endpoints.");
        const pending=[];
        if(file.files.length&&body.value)throw Error("Send text and attachment separately.");
        const selected=file.files[0];
@@ -614,9 +632,13 @@ function messengerHandoff(requestId){
      const d=needDevice(),rows=await readPages("history",d),groups=new Map();
      messages.replaceChildren();
      for(const m of rows){
-       const owner=m.sender_revision===d.revision?d:(d.previous||[]).find(x=>x.revision===m.sender_revision);
-       if(!owner||m.device!==d.id||m.sender_subject!==ctx.actor_subject)continue;
-       const text=await bnbCrypto.decrypt(owner.pair.privateKey,m.recipient_public_key,requestId,m);
+       if(m.sender_subject!==ctx.actor_subject)continue;
+       const outgoing=m.device===d.id;
+       if(!outgoing&&m.recipient_device!==d.id)continue;
+       const rev=outgoing?m.sender_revision:m.recipient_revision;
+       const owner=rev===d.revision?d:(d.previous||[]).find(x=>x.revision===rev);
+       if(!owner)continue;
+       const text=await bnbCrypto.decrypt(owner.pair.privateKey,outgoing?m.recipient_public_key:m.sender_public_key,requestId,m);
        const suffix=" · "+(m.read_at?"Read":m.delivered_at?"Delivered":"Committed");
        if(collectChunk(groups,text,m,""))continue;
        const entry=document.createElement("p");

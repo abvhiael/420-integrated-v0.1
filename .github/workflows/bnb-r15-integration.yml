@@ -92,7 +92,7 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             base="${{ github.event.pull_request.base.sha }}"
             changes="$(git diff --name-only "$base"...HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/messenger_delivery_worker\.py|services/420bnb/tests/r15_delivery[^/]*\.py|internal/bnbnotice/[^/]+\.go|mail/bnb[^/]*\.go|notifications/runtime/bnb[^/]*\.go)$'; then
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/messenger_delivery_worker\.py|services/420bnb/tests/r15_delivery[^/]*\.py|services/420bnb/tests/r15_directory_check\.py|internal/bnbnotice/[^/]+\.go|mail/bnb[^/]*\.go|notifications/runtime/bnb[^/]*\.go)$'; then
               scope=delivery
             fi
           fi
@@ -108,6 +108,8 @@ jobs:
             printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
           elif [ "$scope" = delivery ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            export R15_CANONICAL_DELIVERY=yes
             printf '%s\n' "Prior R15.2 evidence: run 49630634666; feature run 49609885107; evidence branch evidence/bnb-r15-2-6e097f9" > evidence-r15/inherited.log
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log

@@ -76,7 +76,7 @@ class Journal:
         try:
             ciphertext=base64.b64decode(envelope["ciphertext"],validate=True)
             iv=base64.b64decode(envelope["iv"],validate=True)
-            if not 17<=len(ciphertext)<=16384 or len(iv)!=12:
+            if not 17<=len(ciphertext)<=36864 or len(iv)!=12:
                 raise ValueError()
             if not all(type(envelope[k]) is int and 0<envelope[k]<2**53 for k in ("sender_revision","recipient_revision")):
                 raise ValueError()

@@ -324,7 +324,7 @@ const bnbCrypto = (() => {
    return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:utf("420Messenger/BnB/v1"),info:aad(scope,envelope)},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
  }
  async function encrypt(privateKey,peer,scope,envelope,body){
-   const plain=utf(body);if(!plain.length||plain.length>16368)throw Error("Message length is invalid.");
+   const plain=utf(body);if(!plain.length||plain.length>36848)throw Error("Message length is invalid.");
    const iv=crypto.getRandomValues(new Uint8Array(12));
    const ciphertext=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(scope,envelope)},await key(privateKey,peer,scope,envelope),plain);
    return {...envelope,iv:b64(iv),ciphertext:b64(ciphertext)};
@@ -350,9 +350,9 @@ const bnbCrypto = (() => {
  function attachment(name,data){
    if(typeof name!=="string"||!name.length||name.length>255||/[\\/\x00-\x1f\x7f]/.test(name))throw Error("Invalid attachment name.");
    const raw=new Uint8Array(data);
-   if(!raw.length||raw.length>11000)throw Error("Attachment must be 1–11000 bytes.");
+   if(!raw.length||raw.length>24576)throw Error("Attachment must be 1–24576 bytes.");
    const value=attachmentPrefix+JSON.stringify({name,data:b64(raw)});
-   if(utf(value).length>16368)throw Error("Attachment exceeds encrypted envelope limit.");
+   if(utf(value).length>36848)throw Error("Attachment exceeds encrypted envelope limit.");
    return value;
  }
  function parseAttachment(value){
@@ -401,17 +401,18 @@ function messengerHandoff(requestId){
      if(!from||Number(await wallet.request({method:"eth_chainId"}))!==ctx.chain_id)throw Error("Wallet chain mismatch.");
      check();return from;
    }
+   const delegated=field("Delegated Wallet subject (optional)","text");
    const body=field("Encrypted message","textarea");body.maxLength=16000;
-   const file=field("Encrypted attachment (up to 11,000 bytes)","file");
+   const file=field("Encrypted attachment (up to 24,576 bytes)","file");
    const target=field("Device ID to revoke","text");
    const reportId=field("Message ID to report or delete","text");
    const reason=document.createElement("select");reason.setAttribute("aria-label","Report reason");for(const x of ["harassment","fraud","spam","other"]){const o=document.createElement("option");o.value=x;o.textContent=x;reason.append(o);}controls.append(reason);
    let busy=false;
    async function op(operation,payload){
-     const from=await identity();
+     const from=await identity(), delegation=delegated.value.trim()?[delegated.value.trim()]:[];
      async function submit(){
        const expiry=Math.floor(Date.now()/1000)+110,salt=crypto.randomUUID().replaceAll("-","");
-       const message=JSON.stringify(["420BnB Messenger v1",ctx.chain_id,ctx.manifest_sha256,requestId,ctx.actor_subject,ctx.peer_subject,operation,Object.keys(payload).sort().map(k=>[k,payload[k]]),expiry,salt]).replace(/[^ -~]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+       const message=JSON.stringify(["420BnB Messenger v1",ctx.chain_id,ctx.manifest_sha256,requestId,ctx.actor_subject,ctx.peer_subject,operation,Object.keys(payload).sort().map(k=>[k,payload[k]]),expiry,salt,...delegation]).replace(/[^ -~]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
        const signature=await wallet.request({method:"personal_sign",params:[hex(message),from]});
        check();
        const proofs=[];
@@ -420,7 +421,7 @@ function messengerHandoff(requestId){
          proofs.push(await bnbCrypto.possession(device.pair.privateKey,ctx.device_proof_key,message));
          if(operation==="rotate")proofs.push(await bnbCrypto.possession(device.rotation.pair.privateKey,ctx.device_proof_key,message));
        }
-       const wallet_proof=btoa(JSON.stringify([expiry,salt,signature,proofs]));
+       const wallet_proof=btoa(JSON.stringify([expiry,salt,signature,proofs,...delegation]));
        const r=await fetch(route+"operation",{method:"POST",headers:hostHeaders(),credentials:"omit",cache:"no-store",body:JSON.stringify({operation,payload,wallet_proof})});
        if(!r.ok)throw Error("Messenger operation rejected.");
        const result=await r.json();check();return result;
@@ -429,7 +430,10 @@ function messengerHandoff(requestId){
      if(result.status!=="wallet_transaction")return result;
      const {to,data}=result.transaction,[selector,count]=methods[operation];
      if(!/^0x[a-f0-9]{40}$/.test(to)||!/^0x[a-f0-9]+$/.test(data)||!data.startsWith("0x"+selector)||data.length!==10+64*count||await identity()!==from)throw Error("Invalid transaction.");
-     const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to,data,chainId:"0x"+ctx.chain_id.toString(16)}]});
+     if(!/^0x[a-f0-9]{40}$/.test(result.executor))throw Error("Invalid Wallet executor.");
+     const word=n=>n.toString(16).padStart(64,"0"), bytes=data.slice(2);
+     const call="0xb61d27f6"+to.slice(2).padStart(64,"0")+word(0)+word(96)+word(bytes.length/2)+bytes.padEnd(Math.ceil(bytes.length/64)*64,"0");
+     const hash=await wallet.request({method:"eth_sendTransaction",params:[{from,to:result.executor,data:call,chainId:"0x"+ctx.chain_id.toString(16)}]});
      for(let i=0;i<60;i++){
        check();status.textContent="Waiting for finalized Wallet transaction…";
        const receipt=await wallet.request({method:"eth_getTransactionReceipt",params:[hash]});
@@ -487,7 +491,7 @@ function messengerHandoff(requestId){
        const pending=[];
        if(file.files.length&&body.value)throw Error("Send text and attachment separately.");
        const selected=file.files[0];
-       if(selected&&(!selected.size||selected.size>11000))throw Error("Invalid attachment size.");
+       if(selected&&(!selected.size||selected.size>24576))throw Error("Invalid attachment size.");
        const plain=selected?bnbCrypto.attachment(selected.name,await selected.arrayBuffer()):body.value;
        for(const k of targets){
          if(!Number.isSafeInteger(k.revision)||k.revision<1)throw Error("Invalid endpoint.");

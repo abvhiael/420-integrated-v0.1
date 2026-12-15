@@ -94,20 +94,34 @@ class Chain:
         from messenger_directory import participants
         return participants(subjects, self.config["chain_id"])
 
-    def controller(self, principal, account):
-        """Resolve a Wallet ECDSA controller to its approved SmartAccount420."""
-        pins = self.config.get("account_code_sha256",{})
-        if not self.config.get("require_smart_accounts",True) and account not in pins:
-            return principal
-        # A delegated controller executes through its own independently pinned
-        # SmartAccount. The capability still has to cover the actor account.
-        executor = addr(self.config.get("executors",{}).get(principal,account))
-        for pin in (self.pin,"latest"):
-            for address in {account,executor}:
-                code = bytes.fromhex(self.rpc("eth_getCode",address,pin)[2:])
-                need(code and hashlib.sha256(code).hexdigest()==pins[address])
-                need(self.read(address,"capabilityRegistry()",at=pin)==[int(self.contracts["capabilities"],16)])
-            need(self.read(executor,"owner()",at=pin)==[int(principal,16)])
+    def verify_account(self, account):
+        """Prove CREATE2 provenance using the original owner, even after recovery."""
+        factory = self.config["factory"]
+        source = addr(factory["address"])
+        topic = self.keccak(b"AccountCreated(address,address,address,bytes32)")
+        query = dict(address=source, topics=[topic, "0x"+word(addr(account))],
+                     fromBlock=hex(factory["height"]), toBlock="finalized")
+        event, = self.rpc("eth_getLogs", query)
+        need(event["address"] == source and event["removed"] is False)
+        need(event["topics"][:2] == query["topics"])
+        owner, recovery = event["topics"][2:]
+        need(all(re.fullmatch("0x0{24}[a-f0-9]{40}", x) for x in (owner,recovery)))
+        need(re.fullmatch("0x[a-f0-9]{64}",event["data"]))
+        for at in (self.pin, "latest"):
+            code = bytes.fromhex(self.rpc("eth_getCode",source,at)[2:])
+            need(code and hashlib.sha256(code).hexdigest() == factory["sha256"])
+            need(self.read(source,"getAddress(address,address,bytes32)",owner,recovery,
+                           event["data"],at=at) == [int(account,16)])
+            need(bytes.fromhex(self.rpc("eth_getCode",account,at)[2:]))
+            for address in (source,account):
+                need(self.read(address,"capabilityRegistry()",at=at)==[int(self.contracts["capabilities"],16)])
+                need(self.read(address,"entryPoint()",at=at)==[int(addr(factory["entry_point"]),16)])
+
+    def controller(self, principal, account, executor):
+        for address in {account, executor}:
+            self.verify_account(address)
+        for at in (self.pin,"latest"):
+            need(self.read(executor,"owner()",at=at)==[int(addr(principal),16)])
         return executor
 
     def authorize(self, principal, account, action):

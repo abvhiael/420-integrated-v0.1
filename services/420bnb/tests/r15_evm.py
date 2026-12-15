@@ -56,7 +56,16 @@ class Local(Chain):
         # Local EVM component fixture only; directory integration is tested separately.
         return {subject: accounts[subject] for subject in subjects}
 
+    def controller(self,principal,account,executor):
+        if "factory" not in self.config:
+            return principal
+        return super().controller(principal,account,executor)
+
     def rpc(self,method,*args):
+        if method=="eth_getLogs":
+            q=args[0]
+            return [dict(log,address=log["address"].lower(),removed=False,topics=list(log["topics"])) for log in evm.get_logs(
+                address=q["address"],topics=q["topics"],from_block=int(q["fromBlock"],16),to_block="latest")]
         if method=="eth_chainId":
             return "0x1"
         if method=="web3_sha3":
@@ -83,7 +92,7 @@ def admin_call(name,sig,*args):
 admin_call("protocol","setService(bytes32,address,bytes32,bytes32,uint32,bool)",
            hexhash(b"420/service/messenger/v1"),contracts["router"],
            hexhash(bytes.fromhex(evm.get_code(contracts["router"])[2:])),1,1,1)
-config = dict(require_smart_accounts=False,accounts=accounts,contracts=contracts,chain_id=1,service_version=1,rpc="https://local.invalid",
+config = dict(contracts=contracts,chain_id=1,service_version=1,rpc="https://local.invalid",
               transport_hash=hexhash(b"transport"),genesis_hash=evm.get_block_by_number(0)["hash"][2:],
               checkpoint=dict(height=1,hash=evm.get_block_by_number(1)["hash"][2:]),
               code_sha256={k:hashlib.sha256(bytes.fromhex(evm.get_code(v)[2:])).hexdigest() for k,v in contracts.items()})
@@ -186,13 +195,18 @@ if "--browser" in sys.argv:
     from playwright.sync_api import sync_playwright
     from eth_abi import encode as abi
     controllers=dict(accounts)
+    deploy("factory","SmartAccountFactory420",admin,contracts["capabilities"])
+    factory=contracts["factory"]
     for name,owner in controllers.items():
-        deploy(name,"SmartAccount420",admin,contracts["capabilities"],owner,admin)
-        accounts[name]=contracts.pop(name)
+        admin_call("factory","createAccount(address,address,bytes32)",owner,admin,1)
+        account,=Local({**config,"contracts":{k:v for k,v in contracts.items() if k!="factory"}}).read(
+            factory,"getAddress(address,address,bytes32)",owner,admin,1)
+        accounts[name]="0x"+word(account)[-40:]
         send(admin,{"to":accounts[name],"value":10**18})
-    config["require_smart_accounts"]=True
-    config["account_code_sha256"]={a:hashlib.sha256(bytes.fromhex(evm.get_code(a)[2:])).hexdigest()
-                                   for a in accounts.values()}
+    contracts.pop("factory")
+    config["factory"]=dict(address=factory,entry_point=admin,height=0,
+        sha256=hashlib.sha256(bytes.fromhex(evm.get_code(factory)[2:])).hexdigest())
+    Local(config).controller(guest,accounts["guest"],accounts["guest"])
     # Exercise both signed HTTP boundaries with a local ASGI transport.
     # Only the chain transport, secret mounts and approved test directory are local.
     from fastapi.testclient import TestClient
@@ -208,7 +222,7 @@ if "--browser" in sys.argv:
     ingress=os.urandom(32)
     config.update(signing_key=base64.b64encode(signing.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
                   ingress=base64.b64encode(ingress).decode(),manifest_sha256="a"*64)
-    trusted=dict(service="420Messenger",chain_id=1,genesis_hash=config["genesis_hash"],
+    trusted=dict(factory=config["factory"],service="420Messenger",chain_id=1,genesis_hash=config["genesis_hash"],
                  checkpoint=dict(**config["checkpoint"],finality="finalized"),
                  origin="https://messenger.invalid",device_proof_key=public_server,
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
@@ -249,9 +263,9 @@ if "--browser" in sys.argv:
                 return "0x"+Account.sign_message(encode_defunct(primitive=msg),key.to_bytes()).signature.hex()
             if method=="eth_sendTransaction":
                 tx=req["params"][0]
-                assert tx["from"]==who and tx["to"] in contracts.values()
-                data=hexhash(b"execute(address,uint256,bytes)")[:10]+abi(["address","uint256","bytes"],[tx["to"],0,bytes.fromhex(tx["data"][2:])]).hex()
-                return evm.send_transaction(dict(to=accounts[actor],data=data,gas=9500000,**{"from":who}))
+                assert tx["from"]==who and tx["to"]==accounts[actor]
+                assert tx["data"].startswith(hexhash(b"execute(address,uint256,bytes)")[:10])
+                return evm.send_transaction(dict(to=tx["to"],data=tx["data"],gas=9500000,**{"from":who}))
             if method=="eth_getTransactionReceipt":
                 r=evm.get_transaction_receipt(req["params"][0])
                 return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))

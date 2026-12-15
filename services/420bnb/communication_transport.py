@@ -40,7 +40,7 @@ def validate(operation,payload):
         need(set(payload)=={"device","recipient_device","message_id","ciphertext","iv","sender_revision","recipient_revision"})
         need(all(token(payload[k]) for k in ("device","recipient_device","message_id")))
         need(all(type(payload[k]) is int and 0<payload[k]<2**53 for k in ("sender_revision","recipient_revision")))
-        binary(payload["ciphertext"],17,16384);binary(payload["iv"],12,12)
+        binary(payload["ciphertext"],17,36864);binary(payload["iv"],12,12)
     elif operation in ("register","rotate"):
         need(set(payload)=={"device","public_key","revision"} and token(payload["device"]))
         raw=binary(payload["public_key"],65,65)

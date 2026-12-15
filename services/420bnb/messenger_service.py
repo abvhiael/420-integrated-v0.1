@@ -94,12 +94,13 @@ def server_key(config):
     return ec.derive_private_key(int.from_bytes(binary(config["device_secret"],32,32),"big"),ec.SECP256R1())
 
 
-def execute(journal, chain, scope, op, p, principal, proofs, message):
+def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=None):
     actor, peer, context = (scope[k] for k in ("actor","peer","context_id"))
-    accounts = chain.resolve_participants((actor, peer))
+    subjects = (actor, peer) if delegate is None else (actor, peer, delegate)
+    accounts = chain.resolve_participants(subjects)
     a, b = addr(accounts[actor]), addr(accounts[peer])
     need(a != b)
-    principal=chain.controller(principal,a)
+    principal=chain.controller(principal,a,accounts[delegate] if delegate is not None else a)
     if op in OWNER_ONLY:
         need(principal == a)
     else:
@@ -107,7 +108,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message):
     def done(**values):
         return dict(status="accepted",**values)
     def pending(tx):
-        return dict(status="wallet_transaction",transaction=tx)
+        return dict(status="wallet_transaction",transaction=tx,executor=principal)
     own, revision = package(journal,chain,a)
     device = p["device"]
     need(type(proofs) is list)
@@ -237,24 +238,30 @@ def verify_chain_binding(config, service):
     need(config["genesis_hash"] == service["genesis_hash"])
     for field in ("height", "hash"):
         need(config["checkpoint"][field] == service["checkpoint"][field])
+    need(not {"accounts","executors","account_code_sha256"} & config.keys())
     need(config.get("require_smart_accounts", True) is True)
+    need(config["factory"] == service["factory"] and type(service["factory"]) is dict)
 
 
 def authorize_request(journal,chain,request,proof):
     op,p,scope = request["operation"], request["payload"], request["scope"]
     validate(op,p)
     need(set(scope)=={"actor","peer","context_id"})
-    expiry,salt,signature,proofs = json.loads(binary(proof,64,4096))
+    parts = json.loads(binary(proof,64,4096))
+    need(type(parts) is list and len(parts) in (4,5))
+    expiry,salt,signature,proofs = parts[:4]
+    if len(parts)==5:
+        need(type(parts[4]) is str and parts[4] not in (scope["actor"],scope["peer"]))
     now = int(time.time())
     need(type(expiry) is int and now<expiry<=now+120 and isinstance(salt,str) and len(salt)==32)
     message = ["420BnB Messenger v1",chain.config["chain_id"],request["manifest_sha256"],
-               scope["context_id"],scope["actor"],scope["peer"],op,sorted(p.items()),expiry,salt]
+               scope["context_id"],scope["actor"],scope["peer"],op,sorted(p.items()),expiry,salt]+parts[4:]
     principal = chain.signer(encode(message),signature)
     with journal.tx() as db:
         db.execute("DELETE FROM used_proof WHERE expiry<=?",(now,))
         db.execute("INSERT INTO used_proof VALUES(?,?)",(digest(message),expiry))
     need(int(time.time())<expiry)
-    return execute(journal,chain,scope,op,p,principal,proofs,encode(message))
+    return execute(journal,chain,scope,op,p,principal,proofs,encode(message),*parts[4:])
 
 
 @app.post("/v1/bnb/communication")

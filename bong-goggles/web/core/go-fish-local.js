@@ -1,4 +1,4 @@
-import {createMatch,applyAction,legalRequests,replay} from './go-fish-engine.js';
+import {createMatch,applyAction,legalRequests} from './go-fish-engine.js';
 import {observe,publicRequest,remember,planBot,DIFFICULTIES} from './go-fish-bot.js';
 import {renderGoFishTabletop} from './go-fish-tabletop.js';
 export const BOT_DELAY=1500;
@@ -18,6 +18,7 @@ export function restoreLocal(record){
  return {state,history};
 }
 let mounted=null,cleanup=null;
+export function preserveGoFishLocal(root,win=window){return win.location.pathname.replace(/\/+$/,'')==='/games/go-fish/play'&&!!mounted?.isConnected&&root.contains(mounted)}
 export function bindGoFishLocal(root,win=window){
  const host=root.querySelector('[data-gf-local]');
  if(host===mounted&&host?.isConnected)return;
@@ -47,7 +48,7 @@ export function mountGoFishLocal(host,win=window){
    const chosen=['human',...Array.from(seats.querySelectorAll('select'),x=>x.value)];if(!validLevels(chosen))return;
    const config={players:chosen.length,bestOf:Number(format.value),seed:seed(win),dealer:chosen.length-1};
    record={version:1,levels:chosen,config,journal:[]};state=createMatch(config);history=[];viewer=0;locked=chosen.filter(x=>x==='human').length>1;notice='Match started';save();render();schedule();
-  });panel.append(form);host.replaceChildren(panel);
+  });panel.append(form);try{if(win.localStorage.getItem(KEY))panel.append(btn('Resume saved match',()=>{try{record=JSON.parse(win.localStorage.getItem(KEY));({state,history}=restoreLocal(record));viewer=state.phase==='active'&&human(state.turn)?state.turn:0;locked=levels().filter(x=>x==='human').length>1;notice='Saved match restored';render();schedule()}catch{clear();setup()}}))}catch{}host.replaceChildren(panel);
  }
  function transition(seat,action){
   if(!alive()||!state||record.journal.length>=MAX_JOURNAL)return;
@@ -79,7 +80,7 @@ export function mountGoFishLocal(host,win=window){
   if(!active){
    const panel=el('section',null,'gf-local-panel');const result=state.matchOutcome||state.outcome;panel.append(el('h1',result.winners.length>1?'Tie':'Player '+(result.winners[0]+1)+' wins'),el('p','Final standings'));
    for(const x of state.outcome.standings)panel.append(el('p','Player '+(x.seat+1)+' · '+x.books+' books · rank '+x.rank+' · '+state.wins[x.seat]+' match wins'));
-   const type=state.phase==='between-games'?'next-game':'rematch';const seat=levels().findIndex((x,i)=>x==='human'&&!state.withdrawn[i]);panel.append(btn(type==='next-game'?'Next game':'Rematch',()=>transition(seat<0?0:seat,{type,revision:state.revision,seed:seed(win)}),type==='next-game'&&seat<0),btn('New match',()=>{clear();setup()}));frame.append(panel);host.replaceChildren(frame);return;
+   const type=state.phase==='between-games'?'next-game':'rematch';const seat=levels().findIndex((x,i)=>!state.withdrawn[i]);panel.append(btn(type==='next-game'?'Next game':'Rematch',()=>transition(seat<0?0:seat,{type,revision:state.revision,seed:seed(win)}),type==='next-game'&&seat<0),btn('New match',()=>{clear();setup()}));frame.append(panel);host.replaceChildren(frame);return;
   }
   if(humanTurn&&locked){
    const panel=el('section',null,'gf-local-panel gf-handoff');panel.append(el('h1','Private handoff'),el('p','Pass the device to Player '+(turn+1)+'. No cards are visible.'),btn('Reveal hand',()=>{viewer=turn;locked=false;render()}));frame.append(panel);host.replaceChildren(frame);return;
@@ -89,8 +90,8 @@ export function mountGoFishLocal(host,win=window){
   const selected=rank&&target!==null&&choices.some(x=>x.rank===rank&&x.target===target);
   const view={localPlayerId:String(viewer),turnPlayerId:String(turn),pondCount:state.pond.length,banner:notice+(humanTurn?'':' · Computer thinking…'),messages,players:levels().map((_,i)=>({id:String(i),name:label(levels(),i),connected:!state.withdrawn[i],cardCount:state.hands[i].length,books:state.books[i],...(i===viewer?{hand:locked?[]:state.hands[i].map(c=>{const [rank,suit]=c.split(':');return {rank,suit}})}:{})}))};
   const actions={sendMessage:text=>{messages=[...messages,{author:'Local',text}].slice(-100);render()}};
-  if(can){actions.selectCard=c=>{rank=c.rank;notice='Selected '+rank;render()};actions.selectPlayer=id=>{target=Number(id);notice='Target Player '+(target+1);render()};actions.cancel=()=>{rank=null;target=null;notice='Selection cleared';render()};if(selected)actions.ask=()=>transition(viewer,{type:'ask',revision:state.revision,target,rank})}
-  const shell=renderGoFishTabletop(table,view,actions);if(effect)shell.classList.add('gf-fx-'+effect);effect='';
+  if(can){actions.selectCard=c=>{rank=c.rank;notice='Selected '+rank;render()};actions.selectPlayer=id=>{if(!choices.some(x=>x.target===Number(id)))return;target=Number(id);notice='Target Player '+(target+1);render()};actions.cancel=()=>{rank=null;target=null;notice='Selection cleared';render()};if(selected)actions.ask=()=>transition(viewer,{type:'ask',revision:state.revision,target,rank})}
+  const shell=renderGoFishTabletop(table,view,actions);for(const b of table.querySelectorAll('.gf-seat:not(.gf-south) .gf-button')){const id=levels().findIndex((_,i)=>b.textContent==='Ask '+label(levels(),i));if(!choices.some(x=>x.target===id))b.disabled=true;}if(effect)shell.classList.add('gf-fx-'+effect);effect='';
   for(const b of table.querySelectorAll('.gf-card-button'))b.setAttribute('aria-pressed',String(!!rank&&b.getAttribute('aria-label').startsWith('Select '+rank+' of ')));
   const status=el('span',can?'Rank: '+(rank||'choose a card')+' · Target: '+(target===null?'choose opponent':'Player '+(target+1)):'', 'gf-selection');status.setAttribute('role','status');bar.append(status);
   if(can)bar.append(btn('Resign',()=>{if(win.confirm('Resign this match?'))transition(viewer,{type:'resign',revision:state.revision})}));

@@ -167,3 +167,7 @@ RS-6 authoritative multiplayer is **QUALIFIED and CLOSED** following [PR #1675](
 ### Rollin’ Stoned — RS-7 closure
 
 RS-7 lifecycle recovery and completed-match statistics is **QUALIFIED and CLOSED** for restricted repository acceptance following [PR #1680](https://github.com/abvhiael/420-integrated-v0.1/pull/1680). See the [canonical Classics roadmap](BONG-GOGGLES-CLASSICS-ROADMAP.md) and [RS-7 qualification record](games/classics/RS-7-QUALIFICATION.md). Production activation remains separately gated.
+
+### Rollin’ Stoned — RS-8 closure
+
+RS-8 presentation, audio, pacing and recovery is **QUALIFIED and CLOSED** for restricted repository acceptance following [PR #1683](https://github.com/abvhiael/420-integrated-v0.1/pull/1683). See the [canonical Classics roadmap](BONG-GOGGLES-CLASSICS-ROADMAP.md) and [RS-8 qualification record](games/classics/RS-8-QUALIFICATION.md). Production activation remains separately gated.

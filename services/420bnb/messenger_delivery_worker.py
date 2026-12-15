@@ -38,8 +38,28 @@ def deliver_one(journal, credential, *, now=None, send=exchange):
             outcome = {"status": result["status"], "receipt": hashlib.sha256(encode(result)).hexdigest()}
     except (HTTPException, Conflict, OSError, ValueError, psycopg.Error):
         pass
-    journal.finish_notice(claim, int(clock()), lambda row: outcome)
+    try:
+        journal.finish_notice(claim, int(clock()), lambda row: outcome)
+    except Conflict:
+        # A competing worker may have recovered an expired lease. Its exact
+        # idempotency key remains authoritative; do not terminate the worker.
+        pass
     return True
+
+
+def guarded_dispatch(journal, send=exchange):
+    """Apply current local preferences and participant eligibility on every attempt."""
+    def dispatch(channel,operation,scope,payload,proof):
+        if channel not in ("notifications","mail"):
+            raise Conflict("unknown channel")
+        with journal.tx() as db:
+            row=db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(scope["recipient"],)).fetchone()
+        if not row or not row[channel=="mail"]:
+            raise Conflict("consent absent")
+        if not eligible_notice(journal,payload["event_id"],scope["recipient"]):
+            raise Conflict("participant no longer eligible")
+        return send(channel,operation,scope,payload,proof)
+    return dispatch
 
 
 def import_outbox(journal, connection):
@@ -140,14 +160,7 @@ def main():
     initialize(journal)
     def credential(channel):
         return Path("/run/secrets/bnb-"+channel+"-credential").read_text().strip()
-    def dispatch(channel,operation,scope,payload,proof):
-        with journal.tx() as db:
-            row=db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(scope["recipient"],)).fetchone()
-        if not row or not row[channel]:
-            raise Conflict("consent absent")
-        if not eligible_notice(journal,payload["event_id"],scope["recipient"]):
-            raise Conflict("participant no longer eligible")
-        return exchange(channel,operation,scope,payload,proof)
+    dispatch = guarded_dispatch(journal)
     sync_at = 0
     while True:
         if time.monotonic()>=sync_at:

@@ -264,6 +264,10 @@ if "--browser" in sys.argv:
     interruptions=[]
     import subprocess
     wallet_processes={}
+    packaged="--packaged-wallet" in sys.argv
+    packaged_profiles={}
+    page_wallets={}
+    from r15_packaged_wallet import PackagedWallet
     selected={"guest":"guest","host":"host"}
     broadcasts=[]
     def rpc_for_wallet(actor,method,params):
@@ -283,16 +287,20 @@ if "--browser" in sys.argv:
             assert params[0].lower()==who
             return hex(evm.get_nonce(who))
         if method=="eth_getBalance":
-            assert params[0].lower()==who
-            return hex(evm.get_balance(who))
+            return hex(evm.get_balance(params[0]))
         if method=="eth_maxPriorityFeePerGas":
             return hex(10**9)
         if method=="eth_getBlockByNumber":
-            b=evm.get_block_by_number("latest")
+            tag=params[0]
+            b=evm.get_block_by_number("latest" if tag in ("latest","finalized","pending") else int(tag,16))
             return dict(number=hex(b["number"]),hash=b["hash"],baseFeePerGas=hex(b["base_fee_per_gas"]))
         if method=="eth_getTransactionReceipt":
-            r=evm.get_transaction_receipt(params[0])
-            return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))
+            from eth_tester.exceptions import TransactionNotFound
+            try:r=evm.get_transaction_receipt(params[0])
+            except TransactionNotFound:return None
+            return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]),blockHash=r["block_hash"],transactionHash=r["transaction_hash"])
+        if method=="eth_blockNumber":return hex(evm.get_block_by_number("latest")["number"])
+        if method=="eth_getCode":return evm.get_code(params[0])
         if method=="eth_sendRawTransaction":
             assert Account.recover_transaction(params[0]).lower()==who
             txid=evm.send_raw_transaction(params[0])
@@ -333,13 +341,25 @@ if "--browser" in sys.argv:
             except Exception as exc:
                 write({"error":str(exc)})
     def browser_page(browser,actor,width):
-        page=browser.new_page(viewport={"width":width,"height":780})
-        page.expose_function("walletRequest",lambda req:request_wallet(selected[actor],req))
+        if packaged:
+            identities={actor:controllers[actor]}
+            if actor=="host":identities["delegate"]=controllers["delegate"]
+            keys=["0x"+evm.backend.account_keys[[admin,guest,host,delegate].index(who)].to_bytes().hex() for who in identities.values()]
+            profile=Path(tmp.name)/("wallet-profile-"+str(len(packaged_profiles)))
+            driver=PackagedWallet(pw,Path(__file__).resolve().parents[3]/"wallet/extension/dist",profile,origin,hex(config["chain_id"]),identities,keys,rpc_for_wallet)
+            packaged_profiles[str(profile)]=driver
+            page=driver.page(width)
+            page_wallets[page]=driver
+        else:
+            page=browser.new_page(viewport={"width":width,"height":780})
+            page.expose_function("walletRequest",lambda req:request_wallet(selected[actor],req))
         page.on("response",lambda r: print("BnB HTTP",r.status,r.url.split("/")[-1]))
         return open_panel(page,actor)
     def open_panel(page,actor):
         page.goto(origin+"/r15-test")
-        page.add_script_tag(content=provider.replace("export ","")+"""
+        if packaged:
+            page.wait_for_function("""()=>{let wallet;const listener=e=>{if(e.detail?.info?.name==="420 Wallet")wallet=e.detail.provider;};window.addEventListener("eip6963:announceProvider",listener);window.dispatchEvent(new Event("eip6963:requestProvider"));window.removeEventListener("eip6963:announceProvider",listener);return wallet?.is420Wallet===true;}""")
+        else:page.add_script_tag(content=provider.replace("export ","")+"""
             installExtensionProvider420();
             window.addEventListener("message",async event=>{
               const m=event.data;
@@ -353,13 +373,34 @@ if "--browser" in sys.argv:
                             'document.querySelector("main").append(messengerHandoff('+json.dumps(rid)+'))')
         page.get_by_text("Open encrypted Messenger conversation").click()
         return page
-    def click(page,label):
+    def finish_action(page,button):
+        if packaged:
+            deadline=time.monotonic()+150
+            while time.monotonic()<deadline:
+                page_wallets[page].pump()
+                if button.is_enabled():return
+                page.wait_for_timeout(50)
+            raise AssertionError("Packaged Wallet action timed out")
+        else:
+            page.wait_for_function("()=>![...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent!=='Open encrypted Messenger conversation'&&!x.textContent.startsWith('Acknowledge'))")
+    def click(page,label,success=True):
         button=page.get_by_role("button",name=label,exact=True)
         button.click()
-        page.wait_for_function("()=>![...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent!=='Open encrypted Messenger conversation'&&!x.textContent.startsWith('Acknowledge'))")
-        assert page.get_by_role("status").inner_text().startswith("Operation confirmed"),label
+        finish_action(page,button)
+        assert page.get_by_role("status").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
+    def acknowledge(page,label):
+        button=page.get_by_role("button",name=label,exact=True)
+        button.click()
+        if packaged:
+            deadline=time.monotonic()+150
+            while time.monotonic()<deadline:
+                page_wallets[page].pump()
+                if button.is_disabled():return
+                page.wait_for_timeout(50)
+            raise AssertionError("Receipt acknowledgement did not finish")
+        else:page.wait_for_function("(label)=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent===label)",arg=label)
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None,args=["--no-sandbox"])
+        browser=None if packaged else pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None,args=["--no-sandbox"])
         ga=browser_page(browser,"guest",1280)
         hb=browser_page(browser,"host",375)
         for actor,booking,allowed in (("host",other_id,False),("other",rid,False),("other",other_id,True)):
@@ -388,6 +429,7 @@ if "--browser" in sys.argv:
                 delegated=hb.get_by_label("Delegated Wallet subject (optional)")
                 delegated.fill("delegate-fixture")
                 selected["host"]="delegate"
+                if packaged:page_wallets[hb].select("delegate")
                 def denied(label,operation):
                     before=len(broadcasts)
                     button=hb.get_by_role("button",name=label,exact=True)
@@ -397,6 +439,7 @@ if "--browser" in sys.argv:
                             and r.request.method=="POST"
                             and r.request.post_data_json.get("operation")==operation) as response:
                         button.click()
+                        if packaged:finish_action(hb,button)
                     assert response.value.status in (403,503), (operation,response.value.status)
                     from playwright.sync_api import expect
                     expect(button).to_be_enabled()
@@ -422,8 +465,7 @@ if "--browser" in sys.argv:
                 denied("List registered devices","devices")
                 click(hb,"Refresh encrypted inbox")
                 before=len(broadcasts)
-                hb.get_by_role("button",name="Acknowledge delivery",exact=True).click()
-                hb.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge delivery')")
+                acknowledge(hb,"Acknowledge delivery")
                 assert len(broadcasts)==before+1 and broadcasts[-1][0]=="delegate"
                 # Confirm the delegate, not the host controller, produced the
                 # successful transaction and the authoritative receipt changed.
@@ -441,19 +483,18 @@ if "--browser" in sys.argv:
                 assert_capability(False)
                 denied("Refresh encrypted inbox","inbox")
                 selected["host"]="host"
+                if packaged:page_wallets[hb].select("host")
                 delegated.fill("")
                 click(hb,"Refresh encrypted inbox")
                 print("Delegated SmartAccount browser execution, missing/wrong capability, revocation and expiry passed")
-            b.get_by_text("Acknowledge read").click()
-            b.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge read')")
+            acknowledge(b,"Acknowledge read")
             click(a,"Sent messages and receipts")
             assert "private browser message · Read" in a.locator("main").inner_text()
         attachment=os.urandom(196608)
         ga.locator('input[type=file]').set_input_files(dict(name="integrity.bin",
             mimeType="application/octet-stream",buffer=attachment))
         interruptions.append("send")
-        ga.get_by_role("button",name="Send encrypted message / retry").click()
-        ga.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        click(ga,"Send encrypted message / retry",success=False)
         assert not interruptions
         from messenger_backup import snapshot
         backup=Path(tmp.name)/"backup.db"
@@ -475,8 +516,7 @@ if "--browser" in sys.argv:
         print("Recovered 192 KiB chunked attachment after reload, byte comparison passed")
         hb.set_viewport_size({"width":768,"height":1024})
         interruptions.append("rotate")
-        hb.get_by_role("button",name="Rotate encryption key / retry").click()
-        hb.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        click(hb,"Rotate encryption key / retry",success=False)
         assert not interruptions
         open_panel(hb,"host")
         click(hb,"Rotate encryption key / retry")
@@ -486,8 +526,7 @@ if "--browser" in sys.argv:
         click(extra,"Register / retry device")
         ga.locator("textarea").fill("private browser message after outage")
         interruptions.append("send")
-        ga.get_by_role("button",name="Send encrypted message / retry").click()
-        ga.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        click(ga,"Send encrypted message / retry",success=False)
         assert not interruptions
         click(ga,"Send encrypted message / retry")
         for receiver in (hb,extra):
@@ -502,12 +541,16 @@ if "--browser" in sys.argv:
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
             db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture'")
         with ga.expect_response(lambda response: response.url.endswith("/operation")) as denied:
-            ga.get_by_role("button",name="Refresh encrypted inbox").click()
+            button=ga.get_by_role("button",name="Refresh encrypted inbox")
+            button.click()
+            if packaged:finish_action(ga,button)
         assert denied.value.status==401
-        browser.close()
+        if packaged:
+            for driver in packaged_profiles.values():driver.close()
+        else:browser.close()
         stop()
     for process in wallet_processes.values():
         process.stdin.close()
         assert process.wait(timeout=10)==0
-    print("Chromium WebCrypto with local EVM and canonical encrypted-vault Wallet signing passed")
+    print("Chromium WebCrypto with local EVM and "+("packaged MV3 extension" if packaged else "local signing harness")+" passed")
 tmp.cleanup()

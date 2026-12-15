@@ -52,6 +52,10 @@ for name,typ in zip(GRAPH,["Authorization","EndpointRegistry","BlockRegistry","C
 
 
 class Local(Chain):
+    def resolve_participants(self, subjects):
+        # Local EVM component fixture only; directory integration is tested separately.
+        return {subject: accounts[subject] for subject in subjects}
+
     def rpc(self,method,*args):
         if method=="eth_chainId":
             return "0x1"

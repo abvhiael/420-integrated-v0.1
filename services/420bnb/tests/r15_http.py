@@ -1,0 +1,70 @@
+"""Authenticated Chromium fixture. Run only against a disposable migrated database."""
+import os
+import socket
+import threading
+import time
+from uuid import uuid4
+
+import jwt
+import psycopg
+import pytest
+import uvicorn
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+from fastapi.responses import HTMLResponse
+
+
+def start():
+    if os.getenv("R15_DISPOSABLE_DATABASE") != "yes" or os.getenv("BNB_ENV")=="production":
+        raise RuntimeError("R15 browser qualification requires an isolated test database")
+    import test_postgres_adversarial as fixtures
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+        if db.execute("SELECT EXISTS(SELECT 1 FROM bnb_account)").fetchone()[0]:
+            raise RuntimeError("Expected empty BnB account table")
+    patch=pytest.MonkeyPatch()
+    fixture=fixtures.fixture_property.__wrapped__(patch)
+    pid,headers=next(fixture)
+    held=fixtures.make_bnb25_hold(pid,headers,"r15-browser-quote","r15-browser-hold")
+    assert held.status_code==201,held.text
+    created=fixtures.client.post("/v1/bnb/booking-requests",headers={
+        **headers,"idempotency-key":"r15-browser-request"},json={
+        "hold_id":held.json()["id"],"request_type":"request"})
+    assert created.status_code==201,created.text
+    rid=created.json()["id"]
+    key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    patch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(
+        Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+    issuer=os.environ["BNB_IDENTITY_ISSUER"]
+    tokens={}
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+        for actor,subject in (("guest","guest-fixture"),("host","verified-host")):
+            sid=str(uuid4())
+            now=int(time.time())
+            tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,
+                nbf=now,exp=now+600,jti=sid),key,algorithm="RS256")
+            db.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(subject,))
+            db.execute("""INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at)
+                VALUES (%s,%s,%s,%s,now()+interval '10 minutes')""",(uuid4(),subject,issuer,sid))
+    from fastapi import FastAPI
+    app=FastAPI()
+    @app.get("/r15-test",response_class=HTMLResponse)
+    def shell():
+        return '<meta name="viewport" content="width=device-width"><main></main>'
+    app.mount("/",fixtures.api.app)
+    sock=socket.socket()
+    sock.bind(("127.0.0.1",0))
+    origin="http://127.0.0.1:"+str(sock.getsockname()[1])
+    server=uvicorn.Server(uvicorn.Config(app,access_log=False,log_level="warning"))
+    thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True)
+    thread.start()
+    for _ in range(200):
+        if server.started:
+            break
+        time.sleep(.025)
+    assert server.started
+    def stop():
+        server.should_exit=True
+        thread.join(5)
+        fixture.close()
+        patch.undo()
+    return origin,rid,tokens,stop

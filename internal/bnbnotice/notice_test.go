@@ -11,7 +11,12 @@ import (
 
 func TestPrivateReceipt(t *testing.T) {
 	now := time.Now().Unix()
-	cfg := Config{Service: "420Mail", Credential: strings.Repeat("x", 32), SigningSeed: make([]byte, 32), KeyID: "mail", Manifest: strings.Repeat("a", 64), Expires: now + 60, Routes: map[string]Route{"guest": {"guest.420", true, true, now + 60}}}
+	cfg := Config{Service: "420Mail", Credential: strings.Repeat("x", 32), SigningSeed: make([]byte, 32), KeyID: "mail", Manifest: strings.Repeat("a", 64), Expires: now + 60, resolveRoute: func(id string) (Route, error) {
+		if id != "guest" {
+			return Route{}, invalid
+		}
+		return Route{"guest.420", true, true, now + 60}, nil
+	}}
 	raw := `{"schema": "bnb-communication-request/v1", "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "nonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "operation": "notify", "scope": {"recipient": "guest"}, "payload": {"kind": "message_available", "event_id": "event-001"}}`
 	open := func(body string, service string) (*Call, error) {
 		r := httptest.NewRequest("POST", "/v1/bnb/communication", strings.NewReader(body))

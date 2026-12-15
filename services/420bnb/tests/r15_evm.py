@@ -193,7 +193,7 @@ if "--browser" in sys.argv:
     import json
     import os
     from playwright.sync_api import sync_playwright
-    from eth_abi import encode as abi
+    import r15_http, communication_binding
     controllers=dict(accounts)
     deploy("factory","SmartAccountFactory420",admin,contracts["capabilities"])
     factory=contracts["factory"]
@@ -227,7 +227,9 @@ if "--browser" in sys.argv:
                  origin="https://messenger.invalid",device_proof_key=public_server,
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
-    service.binding=transport.binding=lambda _:trusted
+    service.binding=transport.binding=communication_binding.binding=lambda _:trusted
+    origin,rid,tokens,stop=r15_http.start()
+    accounts.update({"guest-fixture":accounts["guest"],"verified-host":accounts["host"]})
     original_read=Path.read_bytes
     def read_fixture(self):
         if str(self)=="/run/secrets/messenger.json":
@@ -241,6 +243,9 @@ if "--browser" in sys.argv:
             assert req.full_url=="https://messenger.invalid/v1/bnb/communication"
             response=client.post("/v1/bnb/communication",content=req.data,headers=dict(req.header_items()))
             response.raise_for_status()
+            if interruptions and json.loads(req.data)["operation"]==interruptions[0] and response.json()["claims"]["result"]["status"]=="accepted":
+                interruptions.pop(0)
+                raise ConnectionError("Simulated Messenger response loss")
             return BytesIO(response.content)
     transport.build_opener=lambda *args:ASGI()
     provider=(Path(__file__).resolve().parents[3]/"wallet/web/core/extension-provider.js").read_text()
@@ -249,7 +254,6 @@ if "--browser" in sys.argv:
     interruptions=[]
     def browser_page(browser,actor,width):
         page=browser.new_page(viewport={"width":width,"height":780})
-        peer="host" if actor=="guest" else "guest"
         def wallet(req):
             method=req["method"]
             who=controllers[actor]
@@ -271,25 +275,11 @@ if "--browser" in sys.argv:
                 return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))
             assert method=="eth_getBlockByNumber"
             return dict(number=hex(evm.get_block_by_number("latest")["number"]))
-        def request(route):
-            if route.request.url.endswith("/authorization"):
-                return route.fulfill(json=dict(schema="bnb-messenger-context/v1",context_id="browser",
-                    actor_subject=actor,peer_subject=peer,device_proof_key=public_server,chain_id=1,manifest_sha256="a"*64,
-                    transport_authority="420Messenger",wallet_authorization_required=True))
-            if route.request.url.endswith("/operation"):
-                body=route.request.post_data_json
-                assert "private browser message" not in route.request.post_data
-                req=dict(operation=body["operation"],payload=body["payload"],manifest_sha256="a"*64,
-                         scope=dict(actor=actor,peer=peer,context_id="browser"))
-                result=transport.messenger(req["operation"],req["scope"],req["payload"],body["wallet_proof"])
-                if interruptions and body["operation"]==interruptions[0] and result["status"]=="accepted":
-                    interruptions.pop(0)
-                    return route.abort()
-                return route.fulfill(json=result)
-            return route.fulfill(content_type="text/html",body="<main></main>")
         page.expose_function("walletRequest",wallet)
-        page.route("**/*",request)
-        page.goto("https://bnb.invalid/")
+        page.on("response",lambda r: print("BnB HTTP",r.status,r.url.split("/")[-1]))
+        return open_panel(page,actor)
+    def open_panel(page,actor):
+        page.goto(origin+"/r15-test")
         page.add_script_tag(content=provider.replace("export ","")+"""
             installExtensionProvider420();
             window.addEventListener("message",async event=>{
@@ -299,8 +289,9 @@ if "--browser" in sys.argv:
               window.postMessage({source:"420-wallet-extension",channel:m.channel,kind:"response",id:m.id,result},location.origin);
             });
         """)
-        page.add_script_tag(content="let hostProof='local';function hostHeaders(){return {}};"+script+
-                            'document.querySelector("main").append(messengerHandoff("browser"))')
+        page.evaluate("token=>window.hostProof=token",tokens[actor])
+        page.add_script_tag(content=script+source[source.index("function hostHeaders()"):source.index("function restoreFocus(")]+
+                            'document.querySelector("main").append(messengerHandoff('+json.dumps(rid)+'))')
         page.get_by_text("Open encrypted Messenger conversation").click()
         return page
     def click(page,label):
@@ -325,6 +316,31 @@ if "--browser" in sys.argv:
             b.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge read')")
             click(a,"Sent messages and receipts")
             assert "private browser message · Read" in a.locator("main").inner_text()
+        attachment=os.urandom(24576)
+        ga.locator('input[type=file]').set_input_files(dict(name="integrity.bin",
+            mimeType="application/octet-stream",buffer=attachment))
+        interruptions.append("send")
+        ga.get_by_role("button",name="Send encrypted message / retry").click()
+        ga.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        assert not interruptions
+        from messenger_backup import snapshot
+        backup=Path(tmp.name)/"backup.db"
+        restored=Path(tmp.name)/"restored.db"
+        checksum=snapshot(path,backup)
+        assert hashlib.sha256(backup.read_bytes()).hexdigest()==checksum
+        snapshot(backup,restored)
+        with Journal(restored).tx() as db:
+            assert db.execute("PRAGMA integrity_check").fetchall()[0][0]=="ok"
+            assert db.execute("SELECT count(*) FROM envelope WHERE context=? AND canonical_id IS NOT NULL",(rid,)).fetchone()[0]==3
+        os.environ["MESSENGER_DB"]=str(restored)
+        print("Switched Messenger to independently checked restored journal")
+        open_panel(ga,"guest")
+        click(ga,"Send encrypted message / retry")
+        click(hb,"Refresh encrypted inbox")
+        with hb.expect_download() as download:
+            hb.get_by_role("button",name="Save attachment").click()
+        assert download.value.path().read_bytes()==attachment
+        print("Recovered 24 KiB attachment after reload, byte comparison passed")
         hb.set_viewport_size({"width":768,"height":1024})
         click(hb,"Rotate encryption key / retry")
         click(hb,"Refresh encrypted inbox")
@@ -345,6 +361,13 @@ if "--browser" in sys.argv:
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in extra.locator("main").inner_text()
+        import psycopg
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+            db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture'")
+        with ga.expect_response(lambda response: response.url.endswith("/operation")) as denied:
+            ga.get_by_role("button",name="Refresh encrypted inbox").click()
+        assert denied.value.status==401
         browser.close()
+        stop()
     print("Chromium WebCrypto with local EVM and test Wallet bridge passed")
 tmp.cleanup()

@@ -26,7 +26,8 @@ type Route struct {
 type Config struct {
 	Service, Manifest, KeyID, Credential, Sender, ProviderURL, ProviderCredential string
 	SigningSeed, ProviderReceiptKey                                               []byte
-	Routes                                                                        map[string]Route
+	DirectoryDSN                                                                  string
+	resolveRoute                                                                  func(string) (Route, error)
 	Expires                                                                       int64
 }
 type Request struct {
@@ -63,6 +64,12 @@ func Open(r *http.Request, service string) (*Call, error) {
 	if json.Unmarshal(raw, &cfg) != nil {
 		return nil, invalid
 	}
+	if cfg.DirectoryDSN == "" {
+		return nil, invalid
+	}
+	cfg.resolveRoute = func(recipient string) (Route, error) {
+		return resolve(r.Context(), cfg.DirectoryDSN, service, recipient)
+	}
 	return verify(r, service, cfg)
 }
 func verify(r *http.Request, service string, cfg Config) (*Call, error) {
@@ -81,12 +88,15 @@ func verify(r *http.Request, service string, cfg Config) (*Call, error) {
 		return nil, invalid
 	}
 	switch req.Payload.Kind {
-	case "message_available", "booking_updated", "recovery_updated":
+	case "conversation_requested", "conversation_accepted", "conversation_closed", "message_available", "booking_updated", "recovery_updated":
 	default:
 		return nil, invalid
 	}
-	route, ok := cfg.Routes[req.Scope.Recipient]
-	if !ok || !route.Verified || route.Expires <= now || route.Destination == "" {
+	if cfg.resolveRoute == nil {
+		return nil, invalid
+	}
+	route, lookupErr := cfg.resolveRoute(req.Scope.Recipient)
+	if lookupErr != nil || !route.Verified || route.Expires <= now || route.Destination == "" {
 		return nil, invalid
 	}
 	return &Call{cfg, req, route, hash([]byte(service + "\x00" + req.Scope.Recipient + "\x00" + req.Payload.Event + "\x00" + req.Payload.Kind)), hash(raw)}, nil

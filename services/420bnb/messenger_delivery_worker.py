@@ -5,6 +5,8 @@ this worker. Service-specific credentials must be provisioned independently.
 The receiving service is responsible for ownership, consent and verified routing.
 """
 import hashlib
+import os
+import psycopg
 import re
 import time
 from fastapi import HTTPException
@@ -34,7 +36,7 @@ def deliver_one(journal, credential, *, now=None, send=exchange):
                 and isinstance(result["delivery_id"], str)
                 and re.fullmatch(r"[A-Za-z0-9_.:-]{8,256}", result["delivery_id"])):
             outcome = {"status": result["status"], "receipt": hashlib.sha256(encode(result)).hexdigest()}
-    except (HTTPException, Conflict, OSError, ValueError):
+    except (HTTPException, Conflict, OSError, ValueError, psycopg.Error):
         pass
     journal.finish_notice(claim, int(clock()), lambda row: outcome)
     return True
@@ -44,7 +46,7 @@ def import_outbox(journal, connection):
     """Read only reviewed reservation events. Never consume another worker's cursor."""
     from messenger_journal import digest
     with connection.cursor(name="bnb_private_notices") as cursor:
-        cursor.execute("""SELECT b.id,b.event_type,r.guest_subject,q.host_subject
+        cursor.execute("""SELECT b.id,b.event_type,r.guest_subject,q.host_subject,q.id
             FROM bnb_outbox b JOIN bnb_reservation r ON b.payload->>'reservation_id'=r.id::text
             JOIN bnb_booking_request q ON q.id=r.booking_request_id
             JOIN bnb_property p ON p.id=r.property_id AND q.host_subject=p.host_subject
@@ -53,14 +55,48 @@ def import_outbox(journal, connection):
             AND b.created_at>=current_timestamp-interval '90 days'""")
         while batch := cursor.fetchmany(200):
             with journal.tx() as db:
-                for event, name, guest, host in batch:
+                for event, name, guest, host, context in batch:
                     kind = "booking_updated" if name=="bnb.pay.finalized" else "recovery_updated"
                     for subject in (guest,host):
                         eid = digest(["bnb-private/v1",str(event),subject])
                         db.execute("INSERT OR IGNORE INTO notice_kind VALUES(?,?)",(eid,kind))
+                        db.execute("INSERT OR IGNORE INTO notice_scope VALUES(?,?,?,?)",
+                                   (eid,str(context),guest,host))
                         for channel in ("notifications","mail"):
                             db.execute("""INSERT OR IGNORE INTO notice(event_id,channel,recipient,next_attempt)
                                 VALUES(?,?,?,?)""",(eid,channel,subject,int(time.time())))
+
+
+def current_pair(context, first, second, *, ordered=False):
+    """Recheck the booking and both accounts before any background disclosure."""
+    if first == second:
+        return False
+    with psycopg.connect(os.environ["BNB_NOTICE_READONLY_DSN"],connect_timeout=5) as conn:
+        conn.read_only=True
+        row=conn.execute("""SELECT q.guest_subject,q.host_subject
+            FROM bnb_booking_request q
+            JOIN bnb_property p ON p.id=q.property_id AND p.host_subject=q.host_subject
+            JOIN bnb_account g ON g.subject=q.guest_subject AND g.state='active'
+            JOIN bnb_account h ON h.subject=q.host_subject AND h.state='active'
+            WHERE q.id=%s AND p.status='published'
+            AND q.state NOT IN ('declined','withdrawn','cancelled','expired')
+            AND bnb_current_legal_authority(p.id)""",(context,)).fetchone()
+    return row==(first,second) or (not ordered and row==(second,first))
+
+
+def eligible_notice(journal, event, recipient):
+    with journal.tx() as db:
+        message=db.execute("""SELECT context,actor,peer FROM envelope
+            WHERE canonical_id=? AND peer=? AND deleted IS NULL AND created>?""",
+            (event,recipient,int(time.time())-90*86400)).fetchone()
+        kind=db.execute("SELECT kind FROM notice_kind WHERE event_id=?",(event,)).fetchone()
+        booking=db.execute("SELECT context,guest,host FROM notice_scope WHERE event_id=?",
+                           (event,)).fetchone()
+    if message:
+        return current_pair(*message)
+    if kind and kind[0].startswith("conversation_"):
+        return bool(booking and recipient==booking[2] and current_pair(*booking))
+    return bool(booking and recipient in booking[1:] and current_pair(*booking,ordered=True))
 
 
 def reconcile(journal,config):
@@ -74,14 +110,18 @@ def reconcile(journal,config):
     chain=Chain(config)
     for row in rows:
         try:
+            if not current_pair(row["context"],row["actor"],row["peer"]):
+                continue
             accounts = chain.resolve_participants((row["actor"], row["peer"]))
             a,b=(accounts[row[k]] for k in ("actor","peer"))
+            chain.verify_account(a)
+            chain.verify_account(b)
             cid,=chain.read("conversations","canonicalId(address,address,bytes32)",a,b,
                              "0x"+digest(["420BnB/v1",row["context"]]))
             if chain.read("envelopes","lastSequence(bytes32,address)",cid,a)[0]>=row["sequence"]:
                 journal.finalize(row["context"],row["actor"],row["client_id"],
                                  lambda record:chain.commitment(cid,a,record))
-        except (ValueError,KeyError,OSError):
+        except (ValueError,KeyError,OSError,psycopg.Error,Conflict):
             print("messenger_reconciliation_pending",flush=True)
 
 
@@ -101,6 +141,8 @@ def main():
             row=db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(scope["recipient"],)).fetchone()
         if not row or not row[channel]:
             raise Conflict("consent absent")
+        if not eligible_notice(journal,payload["event_id"],scope["recipient"]):
+            raise Conflict("participant no longer eligible")
         return exchange(channel,operation,scope,payload,proof)
     sync_at = 0
     while True:

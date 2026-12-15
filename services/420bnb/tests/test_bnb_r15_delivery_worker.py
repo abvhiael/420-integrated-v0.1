@@ -47,3 +47,28 @@ def test_worker_rejects_mismatched_recipient_and_retries_outage(tmp_path):
     assert deliver_one(j, lambda _: "credential", now=now, send=outage)
     with j.tx() as db:
         assert db.execute("SELECT count(*) FROM notice WHERE state='pending'").fetchone()[0] == 2
+
+
+def test_recheck_scope_after_restart_delete_and_replacement(tmp_path,monkeypatch):
+    import messenger_delivery_worker as worker
+    path=tmp_path/"journal.db"
+    journal=Journal(path)
+    item=envelope()
+    journal.stage("booking","guest","host",item,0)
+    event=journal.finalize("booking","guest",item["message_id"],commitment)["canonical_id"]
+    pair=["guest","host"]
+    monkeypatch.setattr(worker,"current_pair",lambda context,a,b,ordered=False:
+                        context=="booking" and [a,b]==pair)
+    assert worker.eligible_notice(Journal(path),event,"host")
+    assert not worker.eligible_notice(journal,event,"guest")
+    pair[1]="replacement"
+    assert not worker.eligible_notice(journal,event,"host")
+    pair[1]="host"
+    with journal.tx() as db:
+        db.execute("UPDATE envelope SET deleted=1,payload=NULL")
+        db.execute("INSERT INTO notice_scope VALUES('booking-event','booking','guest','host')")
+    assert not worker.eligible_notice(journal,event,"host")
+    assert worker.eligible_notice(journal,"booking-event","guest")
+    assert not worker.eligible_notice(journal,"booking-event","unknown")
+    pair.reverse()
+    assert not worker.eligible_notice(journal,"booking-event","guest")

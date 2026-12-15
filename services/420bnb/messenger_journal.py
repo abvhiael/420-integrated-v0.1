@@ -45,6 +45,9 @@ class Journal:
                 lease_until INTEGER NOT NULL DEFAULT 0, lease_token TEXT,
                 state TEXT NOT NULL DEFAULT 'pending', receipt TEXT,
                 PRIMARY KEY(event_id,channel));
+            CREATE TABLE IF NOT EXISTS notice_scope(
+                event_id TEXT PRIMARY KEY, context TEXT NOT NULL,
+                guest TEXT NOT NULL, host TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS notice_kind(event_id TEXT PRIMARY KEY,kind TEXT NOT NULL);
             """)
 

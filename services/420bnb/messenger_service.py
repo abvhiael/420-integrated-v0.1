@@ -158,6 +158,19 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
                        (int(time.time()),row[0]))
         return done()
     if op in ("request","accept","close"):
+        def confirmed_transition(state):
+            need(state==chain.read("conversations","conversation(bytes32)",cid,at="latest"))
+            need(state[5]==1 and state[3]==int(context_hash,16))
+            kind={"request":"conversation_requested","accept":"conversation_accepted",
+                  "close":"conversation_closed"}[op]
+            event=digest(["bnb-conversation/v1",context,cid,kind,peer])
+            with journal.tx() as db:
+                db.execute("INSERT OR IGNORE INTO notice_kind VALUES(?,?)",(event,kind))
+                db.execute("INSERT OR IGNORE INTO notice_scope VALUES(?,?,?,?)",(event,context,actor,peer))
+                for channel in ("notifications","mail"):
+                    db.execute("""INSERT OR IGNORE INTO notice(event_id,channel,recipient,next_attempt)
+                        VALUES(?,?,?,?)""",(event,channel,peer,int(time.time())))
+            return done()
         if op=="request":
             # A successful eth_call computes the id without changing state.
             tx = chain.transaction("conversations","request(address,address,bytes32)",a,b,context_hash)
@@ -166,11 +179,13 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
             except (ValueError,KeyError):
                 state = chain.read("conversations","conversation(bytes32)",cid)
                 need(state[2]==int(a,16) and state[4] in (1,2))
-                return done()
+                return confirmed_transition(state) if state[4]==1 else done()
             return pending(tx)
         state = chain.read("conversations","conversation(bytes32)",cid)
         if state[4] == (2 if op=="accept" else 3):
-            return done()
+            if op=="accept":
+                need(state[2]==int(b,16))
+            return confirmed_transition(state)
         need(state[4] in (1,2))
         if op=="accept":
             need(state[2]==int(b,16))

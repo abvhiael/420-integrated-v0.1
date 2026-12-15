@@ -62,7 +62,7 @@ test('randomized complete matches, per-transition conservation, deterministic re
   for(let i=0;i<10000&&s.phase!=='complete';i++){
    let seat=s.turn,action;
    if(s.phase==='between-games'){seat=0;action={type:'next-game',revision:s.revision,seed:(seed*31+s.game)>>>0};games++;}
-   else{const choices=legalRequests(s,seat);assert.ok(choices.length,'no legal request');rng=(Math.imul(rng,1664525)+1013904223)>>>0;const choice=choices[rng%choices.length];action={type:'ask',revision:s.revision,...choice};requests++;}
+   else{const choices=legalRequests(s,seat);assert.ok(choices.length,'no legal request');rng=(Math.imul(rng,1664525)+1013904223)>>>0;const choice=choices[Math.floor(rng/4294967296*choices.length)];action={type:'ask',revision:s.revision,...choice};requests++;}
    journal.push({seat,action});s=applyAction(s,seat,action);assertInvariant(s);
   }
   assert.equal(s.phase,'complete','randomized match failed to terminate');assert.equal(s.books.flat().length,13);assert.ok(s.matchOutcome.winners.length);assert.deepEqual(replay(config,journal),s);games++;

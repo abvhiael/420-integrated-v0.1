@@ -70,7 +70,7 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
   const seats=room.seats.map(s=>s.controller==='bot'?s.difficulty:s.subject===who?'you':'human');
   if(session&&(next.sequence<session.sequence||next.view.revision<session.view.revision))return session;
   const previousSequence=session?.sequence;session=next;
-  if(!table){root.replaceChildren();const board=root.ownerDocument.createElement('div'),chatNode=root.ownerDocument.createElement('aside');root.append(board,chatNode);table=mountTable(board,{view:next.view,seats,seat:next.seat,submit});chat=mountRoomChat(chatNode,{client,roomId:next.roomId,actor:who,principal,win});}
+  if(!table){root.replaceChildren();const board=root.ownerDocument.createElement('div'),chatNode=root.ownerDocument.createElement('aside');root.classList.add('rs-network-layout');chatNode.className='rs-room-chat';root.append(board,chatNode);table=mountTable(board,{view:next.view,seats,seat:next.seat,submit});chat=mountRoomChat(chatNode,{client,roomId:next.roomId,actor:who,principal,win});}
   else if(next.sequence!==previousSequence)table.update(next.view);
   return next;
  }

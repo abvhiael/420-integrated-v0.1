@@ -21,7 +21,7 @@ test('all held prevents reroll; releasing restores legal roll',()=>{let s=roll(c
 test('column isolation, repeat bonus, forced upper and joker lower',()=>{
  let s=createMatch({variant:'double',players:1});const five=()=>{s=roll(s,[6,6,6,6,6]);};
  five();s=score(s,0,'rollin-stoned');assert.equal(s.cards[0][0].repeats,0);
- five();assert.throws(()=>score(s,0,'full-house'));assert.equal(scoringOptions(s,0).find(x=>x.column===1&&x.category==='full-house').score,0);s=score(s,1,'full-house');assert.equal(s.cards[0][1].cells[8],0);assert.equal(s.cards[0][0].repeats,0);five();s=score(s,0,'sixes');assert.equal(s.cards[0][0].repeats,1);five();s=score(s,0,'full-house');assert.equal(s.cards[0][0].cells[8],25);assert.equal(s.cards[0][0].repeats,2);assert.equal(columnTotal(s.cards[0][0]).repeatBonus,200);
+ five();assert.throws(()=>score(s,0,'full-house'));assert.equal(scoringOptions(s,0).find(x=>x.column===1&&x.category==='full-house').score,0);s=score(s,1,'full-house');assert.equal(s.cards[0][1].cells[8],0);assert.equal(s.cards[0][0].repeats,0);five();s=score(s,1,'rollin-stoned');assert.equal(s.cards[0][1].repeats,0);five();s=score(s,0,'sixes');assert.equal(s.cards[0][0].repeats,1);five();s=score(s,0,'full-house');assert.equal(s.cards[0][0].cells[8],25);assert.equal(s.cards[0][0].repeats,2);assert.equal(columnTotal(s.cards[0][0]).repeatBonus,200);
 });
 
 test('joker exhausted lower forces zero upper; zero five-kind never earns repeat',()=>{
@@ -47,3 +47,5 @@ test('randomized complete matches in all variants and player counts, exact repla
 });
 test('tied participants share first rank',()=>{let s=createMatch({variant:'classic',players:2});for(const k of CATEGORIES)for(let i=0;i<2;i++)s=score(roll(s,[1,2,3,4,5]),0,k);assert.deepEqual(s.outcome.winners,[0,1]);assert.deepEqual(s.outcome.standings.map(x=>x.rank),[1,1]);});
 test('unbiased local entropy rejection and bad inputs',()=>{let calls=0;const crypto={getRandomValues(a){calls++;a.fill(255);if(calls===2)a.set([0,1,2,3,5]);}};assert.deepEqual(secureDice(5,crypto),[1,2,3,4,6]);assert.equal(calls,2);assert.throws(()=>createMatch({variant:'__proto__',players:1}));assert.throws(()=>createMatch({variant:'classic',players:0}));assert.throws(()=>rawScore([1,2,3,4,7],'chance'));assert.throws(()=>replay({variant:'classic',players:1},[{seat:0,action:{type:'roll',revision:2,values:[1,2,3,4,5]}}]));});
+
+test('repeat bonus unlocks only after all variant cells are filled',()=>{for(const [variant,n] of Object.entries(FORMATS)){let s=createMatch({variant,players:1});for(let col=0;col<n;col++){s=roll(s,[6,6,6,6,6]);assert.ok(scoringOptions(s,0).every(o=>o.repeatBonus===0));s=score(s,col,'rollin-stoned');}s=roll(s,[6,6,6,6,6]);assert.ok(scoringOptions(s,0).every(o=>o.repeatBonus===100));s=score(s,0,'sixes');assert.equal(s.cards[0][0].repeats,1);}});

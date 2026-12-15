@@ -23,8 +23,8 @@ on:
       - 'wallet/web/core/extension-approval-controller.js'
       - 'wallet/web/core/extension-permissions.js'
       - 'wallet/web/core/extension-eoa-preflight.js'
-      - 'wallet/extension/core/eoa-local-signer.js'
-      - 'wallet/extension/core/vault.js'
+      - 'wallet/extension/**'
+      - 'wallet/web/core/**'
       - 'web/bnb/index.html'
   workflow_dispatch:
 permissions:
@@ -32,7 +32,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       R15_DISPOSABLE_DATABASE: 'yes'
       PYTHONPATH: services/420bnb
@@ -58,6 +58,9 @@ jobs:
           test "$(cat evidence-r15/source.txt)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           python -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1' 'playwright==1.62.0'
           python -m playwright install --with-deps chromium
+          node wallet/extension/scripts/build.mjs
+          test -f wallet/extension/dist/manifest.json
+          sha256sum wallet/extension/dist/{manifest.json,service-worker.js,inpage.js,content-script.js,authority.js,popup.js} > evidence-r15/wallet-package.sha256
           npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
           sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
@@ -82,8 +85,8 @@ jobs:
           python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
           go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
           python services/420bnb/migrate.py
-          python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser | tee evidence-r15/chromium.log
-          (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 > SHA256SUMS)
+          python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
+          (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

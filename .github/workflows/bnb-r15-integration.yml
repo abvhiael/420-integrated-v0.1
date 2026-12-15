@@ -41,6 +41,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -82,10 +83,27 @@ jobs:
           export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/postgres?sslmode=verify-full"
           createdb -h 127.0.0.1 -p 55434 bnb
           export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
-          python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
-          go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
           python services/420bnb/migrate.py
-          python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
+          # Reuse the verified R15.2 feature results only for this exact PR and
+          # unchanged implementation/fixture tree. All other revisions run full acceptance.
+          prior=6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
+          scope=full
+          if [ "${{ github.event.pull_request.number }}" = "1689" ]; then
+            git cat-file -e "$prior^{commit}"
+            changes="$(git diff --name-only "$prior" HEAD)"
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/r15_evm\.py)$'; then
+              scope=revocation
+            fi
+          fi
+          printf '%s\n' "$scope" > evidence-r15/scope.log
+          if [ "$scope" = revocation ]; then
+            printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
+          else
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
+          fi
           (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()

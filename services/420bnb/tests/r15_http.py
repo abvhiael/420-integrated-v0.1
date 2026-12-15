@@ -47,16 +47,19 @@ def start():
     patch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(
         Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
     issuer=os.environ["BNB_IDENTITY_ISSUER"]
+    # Disposable qualification spans hundreds of real Wallet approvals. Match
+    # the isolated session lifetime to the bounded 35-minute CI job; production
+    # authentication, revocation and expiry checks are unchanged.
     tokens={}
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
         for actor,subject in (("guest","guest-fixture"),("host","verified-host"),("other","second-host")):
             sid=str(uuid4())
             now=int(time.time())
             tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,
-                nbf=now,exp=now+600,jti=sid),key,algorithm="RS256")
+                nbf=now,exp=now+2100,jti=sid),key,algorithm="RS256")
             db.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(subject,))
             db.execute("""INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at)
-                VALUES (%s,%s,%s,%s,now()+interval '10 minutes')""",(uuid4(),subject,issuer,sid))
+                VALUES (%s,%s,%s,%s,now()+interval '35 minutes')""",(uuid4(),subject,issuer,sid))
     from fastapi import FastAPI
     app=FastAPI()
     @app.get("/r15-test",response_class=HTMLResponse)

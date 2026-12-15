@@ -373,20 +373,28 @@ if "--browser" in sys.argv:
                             'document.querySelector("main").append(messengerHandoff('+json.dumps(rid)+'))')
         page.get_by_text("Open encrypted Messenger conversation").click()
         return page
-    def finish_action(page,button):
+    def finish_action(page,button,maximum=150):
         if packaged:
-            deadline=time.monotonic()+150
-            while time.monotonic()<deadline:
-                page_wallets[page].pump()
+            # The boundary transfer has 43 chunks per device and three
+            # destinations. Each requires genuine Wallet prompts. Bound both
+            # total execution and idle time, not just the whole UI action.
+            deadline=time.monotonic()+maximum
+            idle=time.monotonic()+45
+            count=0
+            while time.monotonic()<min(deadline,idle):
                 if button.is_enabled():return
+                if page_wallets[page].pump():
+                    count+=1
+                    idle=time.monotonic()+45
+                    if count%25==0:print("Wallet transfer progress: handled",count,"prompts",flush=True)
                 page.wait_for_timeout(50)
-            raise AssertionError("Packaged Wallet action timed out")
+            raise AssertionError(f"Packaged Wallet action timed out after {count} prompts; status={page.get_by_role('status').inner_text()}")
         else:
             page.wait_for_function("()=>![...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent!=='Open encrypted Messenger conversation'&&!x.textContent.startsWith('Acknowledge'))")
-    def click(page,label,success=True):
+    def click(page,label,success=True,maximum=150):
         button=page.get_by_role("button",name=label,exact=True)
         button.click()
-        finish_action(page,button)
+        finish_action(page,button,maximum)
         assert page.get_by_role("status").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
     def acknowledge(page,label):
         button=page.get_by_role("button",name=label,exact=True)
@@ -417,6 +425,41 @@ if "--browser" in sys.argv:
         print("Signed hosts isolated across two bookings for context and operations")
         for page in (ga,hb):
             click(page,"Register / retry device")
+        def assert_identity_revocation():
+            # Prove the same device and real Wallet can complete an operation
+            # immediately before the server-side session revocation.
+            if packaged:
+                # The disposable extension lease may expire after long transfers.
+                # Restart the same durable profile without changing its vault.
+                driver=page_wallets.pop(ga)
+                driver.restart()
+                page=driver.page(1280)
+                page_wallets[page]=driver
+                open_panel(page,"guest")
+            else:page=ga
+            click(page,"List registered devices")
+            before=len(broadcasts)
+            import psycopg
+            with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+                changed=db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture' AND revoked_at IS NULL")
+                assert changed.rowcount>0
+            observed=[]
+            page.on("response",lambda response: observed.append(response.status) if response.url.endswith("/operation") else None)
+            click(page,"List registered devices",success=False)
+            assert observed==[401],observed
+            assert len(broadcasts)==before
+            print("R15.2 PASS: revoked identity session rejected by authenticated browser operation without broadcast")
+        if "--revocation-only" in sys.argv:
+            assert_identity_revocation()
+            if packaged:
+                for driver in packaged_profiles.values():driver.close()
+            else:browser.close()
+            stop()
+            for process in wallet_processes.values():
+                process.stdin.close()
+                assert process.wait(timeout=10)==0
+            tmp.cleanup()
+            sys.exit(0)
         click(ga,"Request conversation")
         click(hb,"Accept conversation")
         if packaged:
@@ -604,18 +647,153 @@ if "--browser" in sys.argv:
             click(receiver,"Refresh encrypted inbox")
             assert receiver.locator("main").inner_text().count("private browser message after outage")==1
             assert receiver.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # Independent sender profiles must decrypt one another's sent history
+        # without sharing private keys or exposing pre-enrollment ciphertext.
+        if packaged:
+            guest_extra=browser_page(browser,"guest",768)
+            click(guest_extra,"Register / retry device")
+            ga.locator("textarea").fill("independent sender history after enrollment")
+            click(ga,"Send encrypted message / retry")
+            click(guest_extra,"Sent messages and receipts")
+            assert guest_extra.locator("main").inner_text().count("independent sender history after enrollment")==1
+            assert "private browser message after outage" not in guest_extra.locator("main").inner_text()
+            guest_extra.locator("textarea").fill("independent second writer history")
+            click(guest_extra,"Send encrypted message / retry")
+            click(ga,"Sent messages and receipts")
+            assert ga.locator("main").inner_text().count("independent second writer history")==1
+            print("R15.2 PASS: independently encrypted bidirectional sent history")
+
+            # Start both independent Wallet-authorized actions before servicing
+            # either approval queue. Alternate real approvals across profiles.
+            def concurrent_actions(actions, maximum=300):
+                buttons=[(page,page.get_by_role("button",name=label,exact=True)) for page,label in actions]
+                for page,button in buttons:button.click()
+                deadline=time.monotonic()+maximum
+                while time.monotonic()<deadline:
+                    if all(button.is_enabled() for _,button in buttons):break
+                    for page,button in buttons:
+                        if not button.is_enabled():page_wallets[page].pump()
+                    buttons[0][0].wait_for_timeout(50)
+                else:raise AssertionError("Concurrent device actions timed out")
+                return [page.get_by_role("status").inner_text().startswith("Operation confirmed") for page,_ in buttons]
+
+            ga.locator("textarea").fill("simultaneous writer alpha")
+            guest_extra.locator("textarea").fill("simultaneous writer beta")
+            writers=[(ga,"Send encrypted message / retry"),(guest_extra,"Send encrypted message / retry")]
+            results=concurrent_actions(writers)
+            for (page,label),accepted in zip(writers,results):
+                if not accepted:click(page,label)
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                for message in ("simultaneous writer alpha","simultaneous writer beta"):
+                    assert receiver.locator("main").inner_text().count(message)==1
+            print("R15.2 PASS: concurrent independent writers with exactly-once recovery")
+
+
+            def cold_restart(page,actor):
+                driver=page_wallets.pop(page)
+                driver.restart()
+                reopened=driver.page(768)
+                page_wallets[reopened]=driver
+                return open_panel(reopened,actor)
+
+            guest_extra.locator("textarea").fill("cold restart pending ciphertext")
+            interruptions.append("send")
+            click(guest_extra,"Send encrypted message / retry",success=False)
+            assert not interruptions
+            guest_extra=cold_restart(guest_extra,"guest")
+            click(guest_extra,"Send encrypted message / retry")
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                assert receiver.locator("main").inner_text().count("cold restart pending ciphertext")==1
+            print("R15.2 PASS: pending ciphertext recovered after complete Chromium shutdown")
+
+            # Boundary-sized transfer, interrupted after a committed chunk and
+            # resumed from the actual persistent encrypted device queue.
+            boundary=os.urandom(1024*1024)
+            guest_extra.locator('input[type=file]').set_input_files(dict(
+                name="r15-boundary.bin",mimeType="application/octet-stream",buffer=boundary))
+            interruptions.append("send")
+            click(guest_extra,"Send encrypted message / retry",success=False)
+            assert not interruptions
+            click(hb,"Refresh encrypted inbox")
+            assert "Encrypted attachment incomplete" in hb.locator("main").inner_text()
+            guest_extra=cold_restart(guest_extra,"guest")
+            click(guest_extra,"Send encrypted message / retry",maximum=1200)
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox",maximum=300)
+                entry=receiver.locator("p").filter(has_text="r15-boundary.bin")
+                assert entry.count()==1
+                with receiver.expect_download() as downloaded:
+                    entry.get_by_role("button",name="Save attachment").click()
+                assert downloaded.value.path().read_bytes()==boundary
+            print("R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients")
+
+            # Two distinct profiles start competing mutations of the same
+            # account package. Reconcile stale authorizations via fresh consent.
+            lifecycle_a=browser_page(browser,"guest",768)
+            lifecycle_b=browser_page(browser,"guest",768)
+            def reconcile_pair(label):
+                actions=[(lifecycle_a,label),(lifecycle_b,label)]
+                results=concurrent_actions(actions)
+                for (page,operation),accepted in zip(actions,results):
+                    if not accepted:click(page,operation)
+            def local_device(page):
+                return page.evaluate("""async ()=>{const db=await new Promise((ok,no)=>{
+                    const r=indexedDB.open('420bnb-encrypted-device-v1');r.onsuccess=()=>ok(r.result);r.onerror=no;});
+                    try{return await new Promise((ok,no)=>{const r=db.transaction('devices').objectStore('devices').getAll();
+                    r.onsuccess=()=>{const d=r.result.find(x=>x&&x.registered);ok(d?{id:d.id,revision:d.revision}:null);};r.onerror=no;});}finally{db.close();}}""")
+            def verify_devices(expected):
+                click(ga,"List registered devices")
+                rendered=ga.locator("main").inner_text()
+                for identifier,revision,revoked in expected:
+                    assert f"{identifier} · revision {revision} · {'revoked' if revoked else 'registered'}" in rendered
+            original_device=local_device(ga)
+            reconcile_pair("Register / retry device")
+            da,db=local_device(lifecycle_a),local_device(lifecycle_b)
+            assert da and db and da["id"]!=db["id"]
+            verify_devices([(da["id"],1,False),(db["id"],1,False),(original_device["id"],original_device["revision"],False)])
+            reconcile_pair("Rotate encryption key / retry")
+            verify_devices([(da["id"],2,False),(db["id"],2,False),(original_device["id"],original_device["revision"],False)])
+            reconcile_pair("Revoke device")
+            verify_devices([(da["id"],2,True),(db["id"],2,True),(original_device["id"],original_device["revision"],False)])
+            print("R15.2 PASS: simultaneous registration rotation revocation preserved independent endpoint packages")
+
+            # Send adversarial but genuinely encrypted, Wallet-authorized
+            # attachment chunks through the same production browser action.
+            # Set the DOM value directly to model a modified sender, not a
+            # forged server response or bypassed recipient validation.
+            def malicious_parts(name, conflict):
+                return guest_extra.evaluate("""async ({name,conflict})=>{
+                    const raw=new Uint8Array(24577);raw.fill(7);
+                    const parts=await bnbCrypto.attachmentParts(name,raw);
+                    const prefix='420bnb:attachment:v2:';
+                    const chunk=JSON.parse(parts[1].slice(prefix.length));
+                    if(conflict)chunk.sha256='0'.repeat(64);
+                    else chunk.data=btoa(String.fromCharCode(8));
+                    parts[1]=prefix+JSON.stringify(chunk);
+                    return parts;
+                }""",dict(name=name,conflict=conflict))
+            for name,conflict in (("r15-corrupt.bin",False),("r15-conflicting.bin",True)):
+                for plain in malicious_parts(name,conflict):
+                    guest_extra.locator("textarea").evaluate("(el,value)=>{el.value=value;}",plain)
+                    click(guest_extra,"Send encrypted message / retry",maximum=300)
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox",maximum=300)
+                for name in ("r15-corrupt.bin","r15-conflicting.bin"):
+                    rejected=receiver.locator("p").filter(has_text="Encrypted attachment rejected: "+name)
+                    assert rejected.count()==1
+                    assert rejected.get_by_role("button",name="Save attachment").count()==0
+                    assert receiver.locator("p").filter(has_text="Encrypted attachment: "+name).count()==0
+                assert receiver.locator("p").filter(has_text="r15-boundary.bin").get_by_role("button",name="Save attachment").count()==1
+            print("R15.2 PASS: corrupt and conflicting encrypted attachments rejected without suppressing valid transfers")
+
+
         click(extra,"Revoke device")
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in extra.locator("main").inner_text()
-        import psycopg
-        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-            db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture'")
-        with ga.expect_response(lambda response: response.url.endswith("/operation")) as denied:
-            button=ga.get_by_role("button",name="Refresh encrypted inbox")
-            button.click()
-            if packaged:finish_action(ga,button)
-        assert denied.value.status==401
+        assert_identity_revocation()
         if packaged:
             for driver in packaged_profiles.values():driver.close()
         else:browser.close()

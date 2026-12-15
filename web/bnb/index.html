@@ -393,12 +393,13 @@ const bnbCrypto = (() => {
  }
  async function assembleChunks(chunks){
    const first=chunks[0];
-   if(!first||chunks.length!==first.count)return null;
+   if(!first)return null;
    const result=new Uint8Array(first.size),seen=new Set();
    for(const c of chunks){
      if(["transfer","name","size","sha256","count"].some(k=>c[k]!==first[k])||seen.has(c.index))throw Error("Conflicting attachment chunks.");
      seen.add(c.index);result.set(c.data,c.index*chunkSize);
    }
+   if(seen.size!==first.count)return null;
    if(await digestHex(result)!==first.sha256)throw Error("Attachment integrity failed.");
    return {name:first.name,data:result};
  }
@@ -622,7 +623,9 @@ function messengerHandoff(requestId){
    async function renderChunks(groups,acknowledge){
      for(const group of groups.values()){
        const entry=document.createElement("p");
-       const file=await bnbCrypto.assembleChunks(group.chunks);
+       let file;
+       try{file=await bnbCrypto.assembleChunks(group.chunks);}
+       catch{entry.textContent="Encrypted attachment rejected: "+group.chunks[0].name;messages.append(entry);continue;}
        if(!file){entry.textContent="Encrypted attachment incomplete; refresh to resume.";messages.append(entry);continue;}
        renderMessage(entry,"",group.suffix,file);messages.append(entry);
        if(acknowledge)for(const m of group.rows)acknowledge(m);

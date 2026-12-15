@@ -91,14 +91,7 @@ jobs:
           if [ "${{ github.event.pull_request.number }}" = "1689" ]; then
             git cat-file -e "$prior^{commit}"
             changes="$(git diff --name-only "$prior" HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(.github/workflows/bnb-r15-integration.yml|services/420bnb/tests/r15_evm.py)
-          (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: bnb-r15-${{ github.event.pull_request.head.sha || github.sha }}
-          path: evidence-r15/
-; then
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/r15_evm\.py)$'; then
               scope=revocation
             fi
           fi

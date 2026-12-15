@@ -124,6 +124,7 @@ jobs:
           path: evidence-r15/
  | tee evidence-r15/receipt.log
             go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log
           else
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log

@@ -173,24 +173,55 @@ type BackgammonTurnProgress struct {
 // The final turn must still be committed through ApplyBackgammonTurn.
 func AdvanceBackgammonTurn(p BackgammonPosition,seat int,dice [2]int,prefix []BackgammonMove)(BackgammonTurnProgress,error){
  rejected:=BackgammonTurnProgress{Position:p}
- if len(prefix)>4{return rejected,ErrInvalid}
- legal,err:=LegalBackgammonTurns(p,seat,dice)
- if err!=nil{return rejected,err}
- progress:=BackgammonTurnProgress{Position:p,Next:make([]BackgammonMove,0)}
- seen:=make(map[BackgammonMove]bool)
- matched:=false
- for _,seq:=range legal{
-  if len(prefix)>len(seq){continue}
-  equal:=true
-  for i,m:=range prefix{if m!=seq[i]{equal=false;break}}
-  if !equal{continue}
-  matched=true
-  if len(seq)==len(prefix){progress.Complete=true;continue}
-  next:=seq[len(prefix)]
-  if !seen[next]{seen[next]=true;progress.Next=append(progress.Next,next)}
+ if len(prefix)>4||p.Validate()!=nil||seat<0||seat>1||dice[0]<1||dice[0]>6||dice[1]<1||dice[1]>6||p.Winner()!=-1{return rejected,ErrInvalid}
+ // Compute maximum playable dice over the original roll, then project only
+ // the matching prefix. Memoization is local to this call and cannot cross
+ // sessions or revisions. Preserve enumeration order and higher-die rule.
+ type key struct{position BackgammonPosition; left [7]uint8}
+ left:=[7]uint8{}
+ left[dice[0]]++;left[dice[1]]++
+ if dice[0]==dice[1]{left[dice[0]]=4}
+ memo:=make(map[key]int)
+ var depth func(BackgammonPosition,[7]uint8)int
+ depth=func(pos BackgammonPosition,remaining [7]uint8)int{
+  k:=key{pos,remaining}
+  if n,ok:=memo[k];ok{return n}
+  total:=0;for _,n:=range remaining{total+=int(n)}
+  best:=0
+  for die:=1;die<=6;die++{
+   if remaining[die]==0{continue}
+   next:=remaining;next[die]--
+   for _,move:=range pos.bgMoves(seat,die){
+    n:=1+depth(pos.bgApply(seat,move),next)
+    if n>best{best=n}
+    if best==total{memo[k]=best;return best}
+   }
+  }
+  memo[k]=best;return best
  }
- if !matched{return rejected,ErrInvalid}
- for _,m:=range prefix{progress.Position=progress.Position.bgApply(seat,m)}
- if progress.Position.Validate()!=nil{return rejected,ErrInvalid}
+ max:=depth(p,left)
+ high:=dice[0];if dice[1]>high{high=dice[1]}
+ requireHigh:=max==1&&dice[0]!=dice[1]&&len(p.bgMoves(seat,high))>0
+ pos:=p
+ for i,move:=range prefix{
+  if move.Die<1||move.Die>6||left[move.Die]==0||i==0&&requireHigh&&move.Die!=high{return rejected,ErrInvalid}
+  found:=false
+  for _,candidate:=range pos.bgMoves(seat,move.Die){if candidate==move{found=true;break}}
+  if !found{return rejected,ErrInvalid}
+  left[move.Die]--;pos=pos.bgApply(seat,move)
+  if i+1+depth(pos,left)!=max{return rejected,ErrInvalid}
+ }
+ progress:=BackgammonTurnProgress{Position:pos,Next:make([]BackgammonMove,0),Complete:len(prefix)==max}
+ if progress.Complete{return progress,nil}
+ // Original enumeration visits remaining dice in original roll order.
+ order:=[2]int{dice[0],dice[1]}
+ for i,die:=range order{
+  if i==1&&die==order[0]||left[die]==0||len(prefix)==0&&requireHigh&&die!=high{continue}
+  next:=left;next[die]--
+  for _,move:=range pos.bgMoves(seat,die){
+   if len(prefix)+1+depth(pos.bgApply(seat,move),next)==max{progress.Next=append(progress.Next,move)}
+  }
+ }
+ if len(progress.Next)==0||pos.Validate()!=nil{return rejected,ErrInvalid}
  return progress,nil
 }

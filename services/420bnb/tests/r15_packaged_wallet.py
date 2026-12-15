@@ -58,6 +58,7 @@ class PackagedWallet:
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+        self.playwright, self.root, self.profile = playwright, root, profile
         self.context = playwright.chromium.launch_persistent_context(
             str(profile), channel="chromium", headless=True,
             args=["--disable-extensions-except=" + str(root), "--load-extension=" + str(root)])
@@ -87,6 +88,21 @@ class PackagedWallet:
         self.processed = set()
         self.interrupt_broadcast = False
         self.broadcast_interrupted = False
+
+    def restart(self):
+        """Terminate Chromium completely, then reopen the same durable profile."""
+        self.context.close()
+        self.processed.clear()
+        self.context = self.playwright.chromium.launch_persistent_context(
+            str(self.profile), channel="chromium", headless=True,
+            args=["--disable-extensions-except=" + str(self.root), "--load-extension=" + str(self.root)])
+        worker = self.context.service_workers[0] if self.context.service_workers else self.context.wait_for_event("serviceworker", timeout=20000)
+        assert worker.url.split("/")[2] == self.extension
+        self.settings = self.context.new_page()
+        self.settings.goto("chrome-extension://" + self.extension + "/wallet.html")
+        # Re-establish the disposable wallet lease, never recreate its vault or
+        # modify the Messenger origin's IndexedDB.
+        self.settings.evaluate("""async ()=>chrome.storage.session.set({'420-wallet-vault-lease-v1':{expiresAt:Date.now()+25*60*1000}})""")
 
     def endpoint(self, actor):
         return f"http://127.0.0.1:{self.server.server_port}/{actor}"

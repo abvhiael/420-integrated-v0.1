@@ -5,16 +5,19 @@ import {FORMATS,standings} from './rollin-stoned-engine.js';
 import {mountRoomChat} from './classic-room-chat.js';
 const safe=r=>r?.data?.onChain===false&&r.data.wager===false&&r.data.rewards===false;
 const statuses=['active','finished','resigned','timed_out','cancelled'];
+const scoreCell=(n,i)=>n===null||integer(n,0,50)&&(i<6?n<=5*(i+1)&&n%(i+1)===0:i===8?n===0||n===25:i===9?n===0||n===30:i===10?n===0||n===40:i===12?n===0||n===50:n<=30);
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 export function normalizeRollinStonedSession(r,id){
  const s=r?.data?.session,v=s?.privateView;
  if(r?.status!==200||!safe(r)||!isSubjectID(id)||s?.id!==id||!isSubjectID(s.roomId)||s.gameId!=='rollin-stoned'||!integer(s.seatCount,2,4)||!integer(s.viewerSeat,0,s.seatCount-1)||!integer(s.sequence,1,Number.MAX_SAFE_INTEGER)||!statuses.includes(s.status)||!v)return null;
  const keys=['seat','variant','players','revision','round','phase','turn','rolls','dice','held','cards','scores','standings','winner'];
  if(Object.keys(v).some(k=>!keys.includes(k))||v.seat!==s.viewerSeat||v.players!==s.seatCount||!Object.hasOwn(FORMATS,v.variant)||!integer(v.revision,0,8192)||!integer(v.rolls,0,3)||!['active','finished'].includes(v.phase)||!Array.isArray(v.dice)||v.dice.length!==5||v.dice.some(n=>!integer(n,v.rolls?1:0,v.rolls?6:0))||!Array.isArray(v.held)||v.held.length!==5||v.held.some(h=>typeof h!=='boolean'||!v.rolls&&h))return null;
- if(!Array.isArray(v.cards)||v.cards.length!==s.seatCount||v.cards.some(cols=>!Array.isArray(cols)||cols.length!==FORMATS[v.variant]||cols.some(c=>!c||Object.keys(c).some(k=>!['cells','repeats'].includes(k))||!integer(c.repeats,0,12)||!Array.isArray(c.cells)||c.cells.length!==13||c.cells.some(n=>n!==null&&!integer(n,0,50)))))return null;
+ if(!Array.isArray(v.cards)||v.cards.length!==s.seatCount||v.cards.some(cols=>!Array.isArray(cols)||cols.length!==FORMATS[v.variant]||cols.some(c=>!c||Object.keys(c).some(k=>!['cells','repeats'].includes(k))||!integer(c.repeats,0,12)||!Array.isArray(c.cells)||c.cells.length!==13||c.cells.some((n,i)=>!scoreCell(n,i))||c.repeats>0&&c.cells[12]!==50)))return null;
  if(!Array.isArray(v.scores)||v.scores.length!==s.seatCount||v.scores.some(n=>!integer(n,0,100000)))return null;
  if(s.status==='active'&&(v.phase!=='active'||!integer(v.turn,0,s.seatCount-1)||v.turn!==s.turnSeat))return null;
+ if(!integer(v.round,1,79)||s.winnerSeat!=null&&!integer(s.winnerSeat,0,s.seatCount-1)||s.status==='active'&&s.winnerSeat!=null)return null;
  const terminal=s.status!=='active',ranks=standings(v);
+ if(s.status==='finished'&&(v.phase!=='finished'||v.turn!==-1||v.cards.some(cols=>cols.some(c=>c.cells.some(n=>n===null)))||s.winnerSeat!==(ranks.filter(x=>x.rank===1).length===1?ranks[0].seat:null)))return null;
  if(ranks.some(x=>v.scores[x.seat]!==x.total))return null;
  const winners=s.status==='finished'?ranks.filter(x=>x.rank===1).map(x=>x.seat):s.winnerSeat==null?[]:[s.winnerSeat];
  return {id,roomId:s.roomId,seat:s.viewerSeat,sequence:s.sequence,status:s.status,view:{version:1,variant:v.variant,players:v.players,revision:v.revision,turn:terminal?null:v.turn,phase:terminal?'finished':'active',rolls:v.rolls,dice:v.rolls?v.dice:null,held:v.held,cards:v.cards,outcome:terminal?{standings:ranks,winners}:null}};
@@ -33,7 +36,9 @@ export function mountRollinStonedNetwork(root,id,{win=window,fetchImpl=fetch,mou
  const principal=async()=>{const r=await request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Identity unavailable');return p.subject;};
  const key=who=>'rs.pending.v1:'+who+':'+id;
  const clear=message=>{chat?.destroy();chat=null;table?.dispose();table=null;session=null;root.textContent=message;};
- const load=(who,seat)=>{try{const p=JSON.parse(storage.getItem(key(who)));return p?.actor===who&&p.id===id&&p.seat===seat&&isSubjectID(p.body?.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&p.body.action==='move'&&['roll','hold','score'].includes(p.body.move?.type)?p.body:null;}catch{return null;}};
+ const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+ const validMove=m=>integer(m?.revision,0,8192)&&(m.type==='roll'?exact(m,['type','revision']):m.type==='hold'?exact(m,['type','revision','index','held'])&&integer(m.index,0,4)&&typeof m.held==='boolean':m.type==='score'&&exact(m,['type','revision','column','category'])&&integer(m.column,0,5)&&['ones','twos','threes','fours','fives','sixes','three-kind','four-kind','full-house','small-straight','large-straight','chance','rollin-stoned'].includes(m.category));
+ const load=(who,seat)=>{try{const raw=storage.getItem(key(who));if(!raw)return null;if(raw.length>1024){storage.removeItem(key(who));return null;}const p=JSON.parse(raw);if(exact(p,['actor','id','seat','body'])&&p.actor===who&&p.id===id&&p.seat===seat&&exact(p.body,['requestId','expectedSequence','action','move'])&&isSubjectID(p.body.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&p.body.action==='move'&&validMove(p.body.move))return p.body;storage.removeItem(key(who));return null;}catch{return null;}};
  const forget=(who,body)=>{try{const saved=JSON.parse(storage.getItem(key(who)));if(saved?.body?.requestId===body.requestId)storage.removeItem(key(who));}catch{}};
  async function send(body,who,seat){
   if(await principal()!==who||!current())throw Error('Identity changed');

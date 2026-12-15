@@ -82,6 +82,6 @@ export function replay(config,journal){
 export function secureDice(count,cryptoProvider=globalThis.crypto){
  need(integer(count,1,5)&&cryptoProvider&&typeof cryptoProvider.getRandomValues==='function','Invalid entropy provider');
  const result=[],bytes=new Uint8Array(16);
- while(result.length<count){cryptoProvider.getRandomValues(bytes);for(const b of bytes){if(b<252)result.push(b%6+1);if(result.length===count)break;}}
- return result;
+ for(let attempt=0;attempt<128&&result.length<count;attempt++){cryptoProvider.getRandomValues(bytes);for(const b of bytes){if(b<252)result.push(b%6+1);if(result.length===count)break;}}
+ need(result.length===count,'Entropy provider unavailable');return result;
 }

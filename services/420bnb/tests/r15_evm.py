@@ -67,7 +67,7 @@ class Local(Chain):
             return [dict(log,address=log["address"].lower(),removed=False,topics=list(log["topics"])) for log in evm.get_logs(
                 address=q["address"],topics=q["topics"],from_block=int(q["fromBlock"],16),to_block="latest")]
         if method=="eth_chainId":
-            return "0x1"
+            return hex(self.config["chain_id"])
         if method=="web3_sha3":
             return hexhash(bytes.fromhex(args[0][2:]))
         if method=="eth_getBlockByNumber":
@@ -202,7 +202,8 @@ if "--browser" in sys.argv:
     import os
     from playwright.sync_api import sync_playwright
     import r15_http, communication_binding
-    controllers=dict(accounts)
+    controllers={**accounts,"delegate":delegate}
+    config["chain_id"]=evm.backend.chain.chain_id
     deploy("factory","SmartAccountFactory420",admin,contracts["capabilities"])
     factory=contracts["factory"]
     for name,owner in controllers.items():
@@ -230,14 +231,15 @@ if "--browser" in sys.argv:
     ingress=os.urandom(32)
     config.update(signing_key=base64.b64encode(signing.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
                   ingress=base64.b64encode(ingress).decode(),manifest_sha256="a"*64)
-    trusted=dict(factory=config["factory"],service="420Messenger",chain_id=1,genesis_hash=config["genesis_hash"],
+    trusted=dict(factory=config["factory"],service="420Messenger",chain_id=config["chain_id"],genesis_hash=config["genesis_hash"],
                  checkpoint=dict(**config["checkpoint"],finality="finalized"),
                  origin="https://messenger.invalid",device_proof_key=public_server,
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     service.binding=transport.binding=communication_binding.binding=lambda _:trusted
     origin,rid,other_id,tokens,stop=r15_http.start()
-    accounts.update({"guest-fixture":accounts["guest"],"verified-host":accounts["host"]})
+    accounts.update({"guest-fixture":accounts["guest"],"verified-host":accounts["host"],
+                     "delegate-fixture":accounts["delegate"]})
     original_read=Path.read_bytes
     def read_fixture(self):
         if str(self)=="/run/secrets/messenger.json":
@@ -260,30 +262,79 @@ if "--browser" in sys.argv:
     source=(Path(__file__).resolve().parents[3]/"web/bnb/index.html").read_text()
     script=source[source.index("const bnbCrypto ="):source.index("function hostHeaders()")]
     interruptions=[]
+    import subprocess
+    wallet_processes={}
+    selected={"guest":"guest","host":"host"}
+    broadcasts=[]
+    def rpc_for_wallet(actor,method,params):
+        who=controllers[actor]
+        if method=="eth_chainId":
+            return hex(config["chain_id"])
+        if method in ("eth_call","eth_estimateGas"):
+            tx=dict(params[0])
+            assert tx.get("from",who).lower()==who
+            tx["from"]=who
+            for k in ("value","gas"):
+                if k in tx:tx[k]=int(tx[k],16)
+            if method=="eth_call":
+                return evm.call(tx,"latest")
+            return hex(evm.estimate_gas(tx))
+        if method=="eth_getTransactionCount":
+            assert params[0].lower()==who
+            return hex(evm.get_nonce(who))
+        if method=="eth_getBalance":
+            assert params[0].lower()==who
+            return hex(evm.get_balance(who))
+        if method=="eth_maxPriorityFeePerGas":
+            return hex(10**9)
+        if method=="eth_getBlockByNumber":
+            b=evm.get_block_by_number("latest")
+            return dict(number=hex(b["number"]),hash=b["hash"],baseFeePerGas=hex(b["base_fee_per_gas"]))
+        if method=="eth_getTransactionReceipt":
+            r=evm.get_transaction_receipt(params[0])
+            return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))
+        if method=="eth_sendRawTransaction":
+            assert Account.recover_transaction(params[0]).lower()==who
+            txid=evm.send_raw_transaction(params[0])
+            receipt=evm.get_transaction_receipt(txid)
+            assert receipt["status"]==1
+            tx=evm.get_transaction_by_hash(txid)
+            assert tx["to"].lower()==accounts[actor]
+            assert tx["data"].startswith(hexhash(b"execute(address,uint256,bytes)")[:10])
+            broadcasts.append((actor,txid))
+            return txid
+        raise ValueError("Unapproved local Wallet RPC "+method)
+    def process_for(actor):
+        if actor not in wallet_processes:
+            who=controllers[actor]
+            key=evm.backend.account_keys[[admin,guest,host,delegate].index(who)]
+            process=subprocess.Popen(["node",str(Path(__file__).with_name("r15_wallet_authority.mjs"))],
+                stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
+            wallet_processes[actor]=process
+            process.stdin.write(json.dumps(dict(account=who,key="0x"+key.to_bytes().hex(),
+                origin=origin,chainId=hex(config["chain_id"])))+"\n")
+            process.stdin.flush()
+            assert json.loads(process.stdout.readline())=={"ready":True}
+        return wallet_processes[actor]
+    def request_wallet(actor,req):
+        process=process_for(actor)
+        def write(value):
+            process.stdin.write(json.dumps(value)+"\n")
+            process.stdin.flush()
+        write(dict(method=req["method"],params=req.get("params",[])))
+        while True:
+            response=json.loads(process.stdout.readline())
+            if "rpc" not in response:
+                return response
+            rpc=response["rpc"]
+            try:
+                value=rpc_for_wallet(actor,rpc["method"],rpc["params"])
+                write({"result":value})
+            except Exception as exc:
+                write({"error":str(exc)})
     def browser_page(browser,actor,width):
         page=browser.new_page(viewport={"width":width,"height":780})
-        def wallet(req):
-            method=req["method"]
-            who=controllers[actor]
-            if method=="eth_requestAccounts":
-                return [who]
-            if method=="eth_chainId":
-                return "0x1"
-            if method=="personal_sign":
-                msg=bytes.fromhex(req["params"][0][2:])
-                key=evm.backend.account_keys[[admin,guest,host].index(who)]
-                return "0x"+Account.sign_message(encode_defunct(primitive=msg),key.to_bytes()).signature.hex()
-            if method=="eth_sendTransaction":
-                tx=req["params"][0]
-                assert tx["from"]==who and tx["to"]==accounts[actor]
-                assert tx["data"].startswith(hexhash(b"execute(address,uint256,bytes)")[:10])
-                return evm.send_transaction(dict(to=tx["to"],data=tx["data"],gas=9500000,**{"from":who}))
-            if method=="eth_getTransactionReceipt":
-                r=evm.get_transaction_receipt(req["params"][0])
-                return dict(status=hex(r["status"]),blockNumber=hex(r["block_number"]))
-            assert method=="eth_getBlockByNumber"
-            return dict(number=hex(evm.get_block_by_number("latest")["number"]))
-        page.expose_function("walletRequest",wallet)
+        page.expose_function("walletRequest",lambda req:request_wallet(selected[actor],req))
         page.on("response",lambda r: print("BnB HTTP",r.status,r.url.split("/")[-1]))
         return open_panel(page,actor)
     def open_panel(page,actor):
@@ -293,8 +344,8 @@ if "--browser" in sys.argv:
             window.addEventListener("message",async event=>{
               const m=event.data;
               if(m.source!=="420-wallet-inpage")return;
-              const result=await walletRequest(m);
-              window.postMessage({source:"420-wallet-extension",channel:m.channel,kind:"response",id:m.id,result},location.origin);
+              const outcome=await walletRequest(m);
+              window.postMessage({source:"420-wallet-extension",channel:m.channel,kind:"response",id:m.id,...outcome},location.origin);
             });
         """)
         page.evaluate("token=>window.hostProof=token",tokens[actor])
@@ -332,6 +383,40 @@ if "--browser" in sys.argv:
             click(a,"Send encrypted message / retry")
             click(b,"Refresh encrypted inbox")
             assert "private browser message" in b.locator("main").inner_text()
+            if b==hb:
+                # Authenticated booking participant and device, separate delegated Wallet.
+                delegated=hb.get_by_label("Delegated Wallet subject (optional)")
+                delegated.fill("delegate-fixture")
+                selected["host"]="delegate"
+                def denied(label):
+                    before=len(broadcasts)
+                    hb.get_by_role("button",name=label,exact=True).click()
+                    hb.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+                    assert len(broadcasts)==before
+                denied("Refresh encrypted inbox")
+                browser_scope,=Local(config).read("authorization","scopeForAccount(address)",accounts["host"])
+                def browser_grant(i,until):
+                    admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
+                       i,accounts["delegate"],component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),browser_scope,0,0,0,0,until)
+                browser_grant(101,0)
+                denied("Save notification preferences")
+                denied("List registered devices")
+                click(hb,"Refresh encrypted inbox")
+                before=len(broadcasts)
+                hb.get_by_role("button",name="Acknowledge delivery",exact=True).click()
+                hb.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge delivery')")
+                assert len(broadcasts)==before+1 and broadcasts[-1][0]=="delegate"
+                admin_call("capabilities","revokeGrant(bytes32)",101)
+                denied("Refresh encrypted inbox")
+                browser_grant(102,evm.get_block_by_number("latest")["timestamp"]+60)
+                click(hb,"Refresh encrypted inbox")
+                evm.time_travel(evm.get_block_by_number("latest")["timestamp"]+61)
+                evm.mine_blocks(1)
+                denied("Refresh encrypted inbox")
+                selected["host"]="host"
+                delegated.fill("")
+                click(hb,"Refresh encrypted inbox")
+                print("Delegated SmartAccount browser execution, missing/wrong capability, revocation and expiry passed")
             b.get_by_text("Acknowledge read").click()
             b.wait_for_function("()=>[...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent==='Acknowledge read')")
             click(a,"Sent messages and receipts")
@@ -394,5 +479,8 @@ if "--browser" in sys.argv:
         assert denied.value.status==401
         browser.close()
         stop()
-    print("Chromium WebCrypto with local EVM and test Wallet bridge passed")
+    for process in wallet_processes.values():
+        process.stdin.close()
+        assert process.wait(timeout=10)==0
+    print("Chromium WebCrypto with local EVM and canonical encrypted-vault Wallet signing passed")
 tmp.cleanup()

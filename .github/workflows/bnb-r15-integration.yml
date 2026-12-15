@@ -20,6 +20,11 @@ on:
       - 'mail/bnb*.go'
       - 'notifications/runtime/bnb*.go'
       - 'wallet/web/core/extension-provider.js'
+      - 'wallet/web/core/extension-approval-controller.js'
+      - 'wallet/web/core/extension-permissions.js'
+      - 'wallet/web/core/extension-eoa-preflight.js'
+      - 'wallet/extension/core/eoa-local-signer.js'
+      - 'wallet/extension/core/vault.js'
       - 'web/bnb/index.html'
   workflow_dispatch:
 permissions:
@@ -39,6 +44,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod

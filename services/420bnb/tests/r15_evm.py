@@ -432,6 +432,7 @@ if "--browser" in sys.argv:
                 if stage=="authority":
                     wallet.approve(prompt)
                     prompt=wallet.pending(hb,"personal_sign",authority=True)
+                wallet.processed.add(prompt)
                 change(prompt)
                 finish_action(hb,button)
                 assert hb.get_by_role("status").inner_text().startswith("Operation not confirmed")
@@ -456,11 +457,11 @@ if "--browser" in sys.argv:
             interrupted_signature(revoke,stage="authority")
             click(hb,label)
             print("R15.1 PASS: pending signing authority revoked and recovered")
-            interrupted_signature(lambda prompt:prompt.locator("#reject").click())
+            interrupted_signature(wallet.reject)
             click(hb,label)
-            interrupted_signature(lambda prompt:prompt.close())
+            interrupted_signature(wallet.dismiss)
             click(hb,label)
-            interrupted_signature(lambda prompt:prompt.close(),stage="authority")
+            interrupted_signature(wallet.dismiss,stage="authority")
             click(hb,label)
             print("R15.1 PASS: rejection and interrupted approval/authority windows")
             # Rotate a real endpoint: reject the transaction after the signed service

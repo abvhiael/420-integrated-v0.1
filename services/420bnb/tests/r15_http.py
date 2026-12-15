@@ -31,13 +31,25 @@ def start():
         "hold_id":held.json()["id"],"request_type":"request"})
     assert created.status_code==201,created.text
     rid=created.json()["id"]
+    other_fixture=fixtures.fixture_property.__wrapped__(patch)
+    other_pid,other_headers=next(other_fixture)
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+        db.execute("INSERT INTO bnb_account(subject) VALUES ('second-host')")
+        db.execute("UPDATE bnb_property SET host_subject='second-host' WHERE id=%s",(other_pid,))
+    other_hold=fixtures.make_bnb25_hold(other_pid,other_headers,"r15-other-quote","r15-other-hold")
+    assert other_hold.status_code==201,other_hold.text
+    other=fixtures.client.post("/v1/bnb/booking-requests",headers={
+        **other_headers,"idempotency-key":"r15-other-request"},json={
+        "hold_id":other_hold.json()["id"],"request_type":"request"})
+    assert other.status_code==201,other.text
+    other_id=other.json()["id"]
     key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
     patch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(
         Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
     issuer=os.environ["BNB_IDENTITY_ISSUER"]
     tokens={}
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-        for actor,subject in (("guest","guest-fixture"),("host","verified-host")):
+        for actor,subject in (("guest","guest-fixture"),("host","verified-host"),("other","second-host")):
             sid=str(uuid4())
             now=int(time.time())
             tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,
@@ -65,6 +77,7 @@ def start():
     def stop():
         server.should_exit=True
         thread.join(5)
+        other_fixture.close()
         fixture.close()
         patch.undo()
-    return origin,rid,tokens,stop
+    return origin,rid,other_id,tokens,stop

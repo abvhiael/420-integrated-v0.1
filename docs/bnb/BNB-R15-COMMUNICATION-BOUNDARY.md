@@ -4,19 +4,41 @@ BnB owns booking context and current participant eligibility, not Messenger endp
 
 420Notifications owns consent and private delivery; the current native API is scoped to 420Bet and must not be impersonated by BnB. 420Mail owns verified recipient routing and delivery. Neither service may receive message plaintext, private addresses, financial details, credentials or identity documents. Indexer and analytics must not receive private communication context.
 
-## R15 release acceptance register
+## Repository acceptance
 
-All rows remain open for integrated release acceptance.
+R15.1 covers Identity and Wallet authority. R15.2 covers Messenger and device lifecycle. R15.3 covers service delivery. R15.4 covers privacy, moderation and recovery. R15.5 covers the client. R15.6 covers integration infrastructure. R15.7 covers release evidence. R15.8 covers responsive and security checks. R15.9 records integrated acceptance.
 
-| Scope | Implemented path and checks | Release evidence still required |
+### R15.9 — Integrated acceptance register
+
+This is a reconstruction from the requested work and earlier acceptance summary. The original numbered list could not be recovered. Pass refers only to the named local exercise. Partial rows retain the missing integration check. The official testnet gates are separate.
+
+| ID | Scenario | Local outcome and evidence |
 | --- | --- | --- |
-| R15.1 | BnB session fence, private HMAC ingress, signed Wallet request, Messenger authorization, protocol resolution, bytecode pins, registry graph, consent, commitments and read receipts in messenger_chain.py and messenger_service.py | Official deployment, independent account mappings, Wallet principal and capability lifecycle, live finality |
-| R15.2 | Endpoint key package commits account, revision and device key histories. IndexedDB retains non-exportable keys, pending rotation and outgoing ciphertext. Local EVM covers rotation and lost device revocation. | Concurrent package changes, historical access on replacement hardware and synchronized independent devices |
-| R15.3 | messenger_delivery_worker.py reads reservation events, recovers leases and polls signed terminal outcomes. internal/bnbnotice, mail/bnb.go and notifications/runtime/bnb.go implement private routes. | Provider receipts, outage, opt-out and restart across deployed services. Mail delivery denotes a 420Mail mailbox, not external SMTP. |
-| R15.4 | Block registry, metadata-only signed case review, recipient deletion, journal integrity, expiry and reconciliation | Data-flow review across projections, production retention enforcement, durable volume restore and finality disruption |
-| R15.5 | web/bnb/index.html requests Wallet signatures and transactions through an injected EIP-1193 provider. Each peer endpoint receives independently encrypted ciphertext. | Production Wallet compatibility, authenticated guest and host UI, accessibility and interrupted multi-device use |
-| R15.6 | tests/r15_evm.py uses actual local registry bytecode with an in-process EVM. Its browser mode uses isolated Chromium contexts with a test signing bridge, signed guest and host sessions and HTTP requests to the PostgreSQL-backed BnB API. | Five-service acceptance, security gates and authenticated Chromium against actual services |
-| R15.7 | Release remains deferred | Exact-source checks, verified evidence branch, protected merge, testnet monitoring, rollback and closure |
+| 01 | Guest sends to host | Pass. Chromium decrypted the message in an independent host context. |
+| 02 | Host replies to guest | Pass. The reverse flow uses separate signed sessions and device keys. |
+| 03 | Encrypted binary transfer | Pass up to 24 KiB. Chromium compared downloaded bytes after response loss and restoration. Chunked large-file transfer remains open. |
+| 04 | Wallet provenance and signing | Partial. Local factory creation, ownership and SmartAccount execution passed. The browser uses a signing bridge. |
+| 05 | Delegation and revocation | Partial. EVM grants, expiry and revocation passed. A delegated SmartAccount browser flow remains open. |
+| 06 | Unauthorized access | Pass. Revoked session returned 401. An authenticated nonparticipant was denied both context and operations. |
+| 07 | Cross-booking isolation | Pass. Two simultaneous bookings with separate hosts rejected cross-booking access in both directions. |
+| 08 | Independent device synchronization | Partial. Two host devices each received one copy after retry. Full sent-history synchronization remains open. |
+| 09 | Concurrent device revisions | Partial. A stale write reverted. Two simultaneous independent Wallet writers remain to be exercised. |
+| 10 | Interrupted rotation | Pass. Chromium retried after response loss and reload and decrypted pre-rotation history. |
+| 11 | Replacement history isolation | Pass. Re-enrollment after revocation excluded earlier messages. |
+| 12 | Delivery acknowledgment | Pass in local EVM. Signed delivery preceded read acknowledgment. |
+| 13 | Read acknowledgment | Pass in Chromium. Each participant saw the counterparty's read receipt. |
+| 14 | Notifications | Partial. TLS directory resolution, provider outage, altered signature and retry passed separately. End-to-end journal dispatch remains open. |
+| 15 | Mail | Partial. Both durable test inboxes contained one item after retry and signed acknowledgment. Directory and inbox tests ran separately. |
+| 16 | Consent and preferences | Partial. SQL consent, revision mismatch and revocation passed. Live preference changes during a provider retry remain open. |
+| 17 | Conversation lifecycle | Partial. Local request, acceptance and closure passed. Both-channel terminal receipts remain open. |
+| 18 | Blocking and moderation | Partial. EVM blocking, reports, deletion and signed review passed separately. Combined moderation and retention remain open. |
+| 19 | Duplicate and replay rejection | Pass. Conflicting ciphertext was rejected and retry did not duplicate received messages. |
+| 20 | Browser interruption | Pass for document reload with retained IndexedDB. Cold browser restart remains open. |
+| 21 | Backend restore | Partial. Restored Messenger journal passed integrity and attachment checks. Coordinated multi-service restore remains open. |
+| 22 | PostgreSQL persistence | Pass for 32 BnB migrations, TLS service reader checks and account revocation. |
+| 23 | Plaintext leakage | Partial. Default plaintext rejection and encrypted payload tests passed. Complete log and projection audit remains open. |
+| 24 | Responsive authenticated Chromium | Pass for the Messenger component at 1280, 768 and 375 pixels. Actual BnB HTTP requests used separate signed sessions. Full-page acceptance remains open. |
+| 25 | Cross-service security | Partial. Shared security, authority, TLS and recovery tests ran. A single integrated service run and final CI qualification remain open. |
 
 ## Runtime bindings
 

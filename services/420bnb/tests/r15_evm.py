@@ -236,7 +236,7 @@ if "--browser" in sys.argv:
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     service.binding=transport.binding=communication_binding.binding=lambda _:trusted
-    origin,rid,tokens,stop=r15_http.start()
+    origin,rid,other_id,tokens,stop=r15_http.start()
     accounts.update({"guest-fixture":accounts["guest"],"verified-host":accounts["host"]})
     original_read=Path.read_bytes
     def read_fixture(self):
@@ -311,6 +311,18 @@ if "--browser" in sys.argv:
         browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None,args=["--no-sandbox"])
         ga=browser_page(browser,"guest",1280)
         hb=browser_page(browser,"host",375)
+        for actor,booking,allowed in (("host",other_id,False),("other",rid,False),("other",other_id,True)):
+            url=origin+"/v1/bnb/booking-requests/"+booking+"/messenger/"
+            auth={"authorization":"Bearer "+tokens[actor]}
+            res=hb.request.get(url+"authorization",headers=auth)
+            if allowed:
+                assert res.status==200 and res.json()["actor_subject"]=="second-host"
+            else:
+                assert res.status in (403,404),res.status
+                denied=hb.request.post(url+"operation",headers=auth,data={
+                    "operation":"inbox","payload":{"device":"fixture-device"},"wallet_proof":"x"*64})
+                assert denied.status in (403,404),denied.status
+        print("Signed hosts isolated across two bookings for context and operations")
         for page in (ga,hb):
             click(page,"Register / retry device")
         click(ga,"Request conversation")

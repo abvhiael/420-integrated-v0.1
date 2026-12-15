@@ -219,7 +219,7 @@ Repository candidate: manifest-bound nonce-signed Travel discovery, revisioned a
 
 ### BNB-R15 — Encrypted communication and recovery
 
-Open. See the [communication acceptance register](BNB-R15-COMMUNICATION-BOUNDARY.md) for implementation scope, dependencies and release evidence. Local EVM execution cannot authorize testnet activation.
+Deployment remains open. Repository acceptance is tracked in the [R15.9 communication register](BNB-R15-COMMUNICATION-BOUNDARY.md#r159--integrated-acceptance-register).
 
 
 #### Mandatory BNB-R15 official-testnet release gates (owner direction, 2026-12-14)

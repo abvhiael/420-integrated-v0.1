@@ -171,3 +171,7 @@ RS-7 lifecycle recovery and completed-match statistics is **QUALIFIED and CLOSED
 ### Rollin’ Stoned — RS-8 closure
 
 RS-8 presentation, audio, pacing and recovery is **QUALIFIED and CLOSED** for restricted repository acceptance following [PR #1683](https://github.com/abvhiael/420-integrated-v0.1/pull/1683). See the [canonical Classics roadmap](BONG-GOGGLES-CLASSICS-ROADMAP.md) and [RS-8 qualification record](games/classics/RS-8-QUALIFICATION.md). Production activation remains separately gated.
+
+### Rollin’ Stoned — RS-9 closure
+
+RS-9 dedicated security, concurrency, browser and capacity qualification is **QUALIFIED and CLOSED for restricted repository acceptance** following [PR #1687](https://github.com/abvhiael/420-integrated-v0.1/pull/1687), merge `0ce14586cf82ebde93a2e18957e77db4a8532a53`. See [RS-9 qualification record](games/classics/RS-9-QUALIFICATION.md) and [canonical Classics roadmap](BONG-GOGGLES-CLASSICS-ROADMAP.md). The later BG-9 CPU-headroom failure remains a separate capacity risk; previous passing evidence on unchanged production code is accepted for this repository milestone only. RS-10 production activation remains gated.

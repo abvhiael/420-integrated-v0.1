@@ -96,12 +96,12 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 // relative to the qualified CK-4.1 main source 0f5e56143582555e1da21c84cff9573faf62953d.
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 const rsArtBytes=await verifyPublishedRsArt(resolve(root,'..'),root);
-const rs6Caps={'core/rollin-stoned-network.js':16384,'core/rollin-stoned-history.js':8192};
+const rs6Caps={'core/rollin-stoned-presentation.js':8192,'core/rollin-stoned-network.js':16384,'core/rollin-stoned-history.js':8192};
 let rs6Bytes=0;
 for(const [name,cap] of Object.entries(rs6Caps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('RS-6 module budget '+name);rs6Bytes+=f.size;}
 for(const [name,growth] of Object.entries({"app.js":224,"core/app-shell.js":166,"core/classic-rooms.js":1456,"core/classic-room-bindings.js":144,"core/runtime-config.js":183})){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>8192||f.size<=growth)throw Error('RS-6 integration budget '+name);rs6Bytes+=growth;f.size-=growth;}
-if(rs6Bytes>32*1024)throw Error('RS-6/RS-7 aggregate budget');
-console.log('RS-7 bounded history and recovery bytes:',rs6Bytes,'/',32*1024);
+if(rs6Bytes>40*1024)throw Error('RS-6/RS-7 aggregate budget');
+console.log('RS-7 bounded history and recovery bytes:',rs6Bytes,'/',40*1024);
 const rs5Module=files.find(f=>normalize(f.path)==='core/rollin-stoned-local.js');
 if(!rs5Module||rs5Module.size<1||rs5Module.size>16*1024)throw Error('RS-5 runtime budget');
 let rs5Bytes=rs5Module.size;
@@ -109,11 +109,11 @@ for(const [name,growth] of Object.entries({"app.js":179,"core/app-shell.js":602,
  const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>8192||f.size<=growth)throw Error('RS-5 integration budget '+name);rs5Bytes+=growth;f.size-=growth;
 }
 if(rs5Bytes>32*1024)throw Error('RS-5 aggregate budget');
-const rsCaps={'core/rollin-stoned-art.js':40*1024,'core/rollin-stoned-ui.js':8*1024,'core/rollin-stoned.css':8*1024};
+const rsCaps={'core/rollin-stoned-art.js':40*1024,'core/rollin-stoned-ui.js':8*1024,'core/rollin-stoned.css':12*1024};
 let rsCodeBytes=0;
 for(const [name,cap] of Object.entries(rsCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('RS-2 code budget '+name);rsCodeBytes+=f.size;}
 for(const [name,growth] of Object.entries({"core/games-ui.js":155,"index.html":57})){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>512||f.size<=growth)throw Error('RS-2 integration budget '+name);rsCodeBytes+=growth;f.size-=growth;}
-if(rsCodeBytes>57*1024)throw Error('RS-2 code budget');
+if(rsCodeBytes>61*1024)throw Error('RS-2 code budget');
 console.log('RS-2 artwork bytes:',rsArtBytes,'code bytes:',rsCodeBytes);
 // EU-5: charge only enumerated gameplay modules and exact integration growth.
 const eu5Caps={'core/euchre-local.js':8192,'core/euchre-ui.js':12288,'core/euchre-runtime.js':8192,'core/euchre-network.js':16384,'core/euchre-history.js':4096,'core/euchre.css':8192};

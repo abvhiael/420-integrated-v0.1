@@ -38,10 +38,32 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  if(human>1){const r=await peers[1].page.request.post(api+'/classic-sessions/'+id+'/action',{data:command});assert.ok([400,403,409].includes(r.status()));}
  let sent;host.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/action'))sent=r.postDataJSON();});
  const action=async selector=>{const [r]=await Promise.all([host.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action')),host.locator(selector).first().click()]);assert.equal(r.status(),200);const data=await r.json();assert.equal(data.acknowledgement.requestId,sent.requestId);return data;};
- const rolled=await action('[data-rs-action="roll"]');assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
+ // Deliberately overlap an authenticated polling read with the human roll.
+ let releaseRead,enteredRead;const entered=new Promise(r=>enteredRead=r),release=new Promise(r=>releaseRead=r);
+ await host.route('**/classic-sessions/'+id,async route=>{if(route.request().method()!=='GET')return route.continue();enteredRead();await release;await route.continue();},{times:1});
+ await Promise.race([entered,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('poll interception not reached')),15000);timer.unref();})]);const rolling=action('[data-rs-action="roll"]');await host.waitForTimeout(150);releaseRead();const rolled=await rolling;assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
  const retry=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:sent});assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,rolled.session.sequence);
  await action('[data-rs-action="hold"][data-index="0"]');await action('[data-rs-action="score"]');assert.equal(host.url(),url);
  await poll(async()=>{const s=await read(host,id);return s.privateView.cards[0].some(c=>c.cells.some(v=>v!==null));});
+ if(human===1){
+  // Observe real persisted bot turns and compare every visible roll/hold to
+  // the authenticated server projection; no browser-generated outcomes.
+  const scored=await read(host,id);let prev=scored,rolls=0,holds=0,scoring=0;
+  const deadline=Date.now()+180000;
+  while(Date.now()<deadline&&prev.turnSeat!==0&&prev.status==='active'){
+   await host.waitForTimeout(200);const next=await read(host,id);if(next.sequence===prev.sequence)continue;
+   assert.equal(next.sequence,prev.sequence+1,'bot committed more than one action between observations');
+   const dt=Date.parse(next.updatedAt)-Date.parse(prev.updatedAt),a=prev.privateView,b=next.privateView;
+   if(b.rolls>a.rolls){assert.ok(dt>=(a.rolls===0?3750:2250)-50,'roll pacing '+dt);rolls++;}
+   else if(b.rolls===0&&a.rolls>0){assert.ok(dt>=1200,'score pacing '+dt);scoring++;}
+   else if(b.held.some((v,i)=>v!==a.held[i])){assert.ok(dt>=1200,'hold pacing '+dt);holds++;}
+   await poll(async()=>Number(await host.locator('.rs-live-board').getAttribute('data-revision',{timeout:2500}))>=next.privateView.revision);
+   const board=host.locator('.rs-live-board'),rev=Number(await board.getAttribute('data-revision')),dice=[],held=[];for(const die of await board.locator('.rs-live-die').all()){dice.push(await die.getAttribute('aria-label'));held.push(await die.getAttribute('aria-pressed')==='true');}const visible={rev:Number(await board.getAttribute('data-revision'))===rev?rev:-1,dice,held};
+   if(visible.rev===b.revision){assert.deepEqual(visible.held,b.held);if(b.rolls)assert.deepEqual(visible.dice,b.dice.map((d,i)=>'Die '+(i+1)+', '+d));}
+   prev=next;
+  }
+  assert.equal(prev.turnSeat,0);assert.ok(rolls>0&&scoring>0);console.log('RS8 ONLINE PACING PASS seats='+n+' rolls='+rolls+' holds='+holds+' scores='+scoring);
+ }
  await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
  const msg='RS6 '+n+' '+variant+' <script>literal</script>';await host.locator('.classic-room-chat textarea').fill(msg);await host.getByRole('button',{name:'Send',exact:true}).click();
  for(const peer of peers){await peer.page.locator('.classic-room-chat li').filter({hasText:msg}).waitFor();assert.equal(await peer.page.locator('.classic-room-chat li script').count(),0);}
@@ -53,6 +75,13 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  assert.equal(ended.status(),200);assert.equal((await ended.json()).session.status,'resigned');
  assert.equal((await roomRead(host)).status,'completed');
  console.log('RS6 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);
+ }catch(error){
+  // Capture only bounded, non-secret diagnostic state. Never log cookies,
+  // request IDs, private projections, or authenticated response bodies.
+  const diagnostic=await peers[0].page.evaluate(()=>({path:location.pathname,board:document.querySelector('.rs-live-board')?.dataset.revision??null,phase:document.querySelector('.rs-live-board')?.dataset.phase??null,holdEnabled:!!document.querySelector('[data-rs-action="hold"]:enabled'),rollEnabled:!!document.querySelector('[data-rs-action="roll"]:enabled'),status:document.querySelector('.rs-live-status')?.textContent?.slice(0,160)??null})).catch(()=>null);
+  await writeFile(out+'/scenario-failure-'+n+'-'+variant+'.json',JSON.stringify({n,variant,diagnostic},null,2));
+  console.error('Scenario failure '+JSON.stringify({n,variant,diagnostic}));
+  throw error;
  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
 }
 }finally{await browser.close();}

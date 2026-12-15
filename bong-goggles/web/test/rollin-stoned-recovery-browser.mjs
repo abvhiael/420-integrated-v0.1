@@ -46,6 +46,8 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const rolled=lost;
  await poll(async()=>{const s=await read(host,id);return s.sequence===rolled.session.sequence;});
  await ready(host);
+ await host.locator('.rs-live-board[data-revision="'+rolled.session.privateView.revision+'"] [data-rs-action="hold"][data-index="0"]:enabled').waitFor({state:'visible'});
+ assert.equal(await host.locator('[data-rs-action=hold]').first().isEnabled(),true);
  assert.deepEqual((await read(host,id)).privateView.dice,rolled.session.privateView.dice);
  assert.equal(rolled.session.privateView.rolls,1);assert.equal(rolled.session.sequence,before.sequence+1);assert.ok(rolled.session.privateView.dice.every(d=>d>=1&&d<=6));
  const retry=await host.request.post(api+'/classic-sessions/'+id+'/action',{data:sent});assert.equal(retry.status(),200);assert.equal((await retry.json()).acknowledgement.sequence,rolled.session.sequence);
@@ -83,7 +85,26 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  await host.context().addCookies([{name,value:cookies[scenario*5],url:base+'/',httpOnly:true,secure:true,sameSite:'Lax'}]);
  await host.reload();await ready(host);assert.equal((await read(host,id)).viewerSeat,0);
  const recovered=await open(0,width,height);
- try{await recovered.page.goto(base+'/account/games');const select=recovered.page.getByLabel('Rollin’ Stoned variant');await select.waitFor();await select.selectOption(variant);const resume=recovered.page.locator('a[href="/games/rollin-stoned/play?session='+id+'"]');await resume.waitFor();await resume.click();await ready(recovered.page);assert.equal((await read(recovered.page,id)).viewerSeat,0);}finally{await recovered.context.close();}
+ try{
+  const page=recovered.page;
+  await page.goto(base+'/account/games');
+  const select=page.getByLabel('Rollin’ Stoned variant');
+  await select.waitFor();
+  await select.selectOption(variant);
+  const resume=page.locator('[data-rs-my-games] a[href="/games/rollin-stoned/play?session='+id+'"]');
+  try{
+   await resume.waitFor({state:'visible'});
+   assert.equal(await select.inputValue(),variant);
+   await resume.click();
+   await ready(page);
+   assert.equal((await read(page,id)).viewerSeat,0);
+  }catch(error){
+   const diagnostic=await page.evaluate(()=>({path:location.pathname,variant:document.querySelector('[aria-label="Rollin’ Stoned variant"]')?.value??null,historyMounted:!!document.querySelector('[data-rs-my-games]'),resumeLinks:document.querySelectorAll('[data-rs-my-games] a').length})).catch(()=>null);
+   console.error('RS7 MY GAMES RECOVERY FAILURE '+JSON.stringify({n,variant,diagnostic}));
+   await writeFile(out+'/my-games-failure-'+n+'-'+variant+'.json',JSON.stringify({n,variant,diagnostic},null,2));
+   throw error;
+  }
+ }finally{await recovered.context.close();}
  const history=await host.request.get(api+'/classic-sessions/history-rollin-stoned');assert.equal(history.status(),200);const hist=(await history.json()).history;assert.equal(hist.matches.find(m=>m.id===id).variantId,variant);assert.equal(Object.keys(hist.variants).length,4);
  const other=await outsider.page.request.get(api+'/classic-sessions/history-rollin-stoned');assert.equal(other.status(),200);assert.ok(!(await other.json()).history.matches.some(m=>m.id===id));
  const msg='RS7 '+n+' '+variant+' <script>literal</script>';await host.locator('.classic-room-chat textarea').fill(msg);await host.getByRole('button',{name:'Send',exact:true}).click();
@@ -103,6 +124,13 @@ for(const n of [2,3,4])for(const variant of ['classic','double','triple','deluxe
  const distinct=await host.request.post(rematchPath,{data:{requestId:crypto.randomUUID()}});assert.equal(distinct.status(),409);
  assert.equal((await read(host,id)).status,'resigned');
  console.log('RS7 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);
+ }catch(error){
+  // Capture only bounded, non-secret diagnostic state. Never log cookies,
+  // request IDs, private projections, or authenticated response bodies.
+  const diagnostic=await peers[0].page.evaluate(()=>({path:location.pathname,board:document.querySelector('.rs-live-board')?.dataset.revision??null,phase:document.querySelector('.rs-live-board')?.dataset.phase??null,holdEnabled:!!document.querySelector('[data-rs-action="hold"]:enabled'),rollEnabled:!!document.querySelector('[data-rs-action="roll"]:enabled'),status:document.querySelector('.rs-live-status')?.textContent?.slice(0,160)??null})).catch(()=>null);
+  await writeFile(out+'/scenario-failure-'+n+'-'+variant+'.json',JSON.stringify({n,variant,diagnostic},null,2));
+  console.error('Scenario failure '+JSON.stringify({n,variant,diagnostic}));
+  throw error;
  }finally{await Promise.all([...peers,outsider].map(x=>x.context.close()));}
 }
 }finally{await browser.close();}

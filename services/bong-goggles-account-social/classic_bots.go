@@ -119,7 +119,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=s.verifyRulesTx(ctx,tx,rec,adapter);e!=nil{return false,fmt.Errorf("%w: bot journal verification: %v",ErrUnavailable,e)}
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
- if game==RollinStonedGameID&&now.Sub(rec.UpdatedAt)<RollinStonedBotDelay(){return false,nil}
+ if game==RollinStonedGameID&&now.Sub(rec.UpdatedAt)<1250*time.Millisecond{return false,nil}
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
@@ -137,6 +137,23 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  move,e:=adapter.chooseMoveBoundedContext(ctx,rec.State,seat,difficulty.String,policy,limit,time.Now().Add(duration))
  if e!=nil{return false,e}
  if e=ctx.Err();e!=nil{return false,e}
+ if game==RollinStonedGameID{
+  f,err:=adapter.decode(rec.State);if err!=nil{return false,err};st,err:=rsDecode(f);if err!=nil{return false,err}
+  var m rsMove;if !strictRuleJSON(move,&m){return false,ErrUnavailable}
+  delay:=rsBotPresentationDelay(f,st,m)
+  if now.Sub(rec.UpdatedAt)<delay{return false,nil}
+  if st.Rolls==0&&rec.Sequence>1{
+   // Replay only the last verified action's before-state to determine the
+   // celebration interval from the actual committed score. No browser clock.
+   var prior json.RawMessage
+   err=s.verifyRulesTraceTx(ctx,tx,rec,adapter,func(initial json.RawMessage,trace []RuleTrace)error{
+    if len(trace)==0{return nil}
+    var e error;prior,e=adapter.replayFromVerified(initial,1,trace[:len(trace)-1]);return e
+   });if err!=nil{return false,err}
+   if len(prior)>0{p,err:=adapter.decode(prior);if err!=nil{return false,err};delay+=rsBotCelebrationDelay(p,f)}
+  }
+  if now.Sub(rec.UpdatedAt)<delay{return false,nil}
+ }
  if game=="checkers"{
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};if rec.Status!="active"{return false,tx.Commit()}
   // Never commit a move after the authoritative turn deadline, even if

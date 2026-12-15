@@ -316,7 +316,10 @@ let classicRoomDeferredRender=null;
 // interaction. A guest/disabled/loading transition still renders immediately.
 function deferClassicRoomRender(){
  const form=root.querySelector('[data-classic-room-create]');
- if(!form||form.dataset.draftRoute!==window.location.pathname||classicRoomsController?.state?.status!=='ready')return false;
+ if(classicRoomsController?.state?.status!=='ready')return false;
+ const room=classicRoomsController.state.selected;
+ const detail=room?.gameId==='rollin-stoned'&&roomRoute().roomId===room.id&&root.querySelector('[data-classic-room-action]');
+ if(!detail&&(!form||form.dataset.draftRoute!==window.location.pathname))return false;
  if(performance.now()>=classicRoomInteractionUntil)return false;
  clearTimeout(classicRoomDeferredRender);classicRoomDeferredRender=setTimeout(()=>{classicRoomDeferredRender=null;renderCurrent();},Math.max(1,classicRoomInteractionUntil-performance.now()+10));
  return true;
@@ -362,6 +365,16 @@ if(nextRoomForm){
  nextRoomForm.addEventListener('pointerdown',captureClassicRoomDraft,true);
  nextRoomForm.addEventListener('input',captureClassicRoomDraft,true);
  nextRoomForm.addEventListener('change',captureClassicRoomDraft,true);
+}
+// Keep the room action target stable through pointer/keyboard submission.
+if(classicRoomsController?.state?.selected?.gameId==='rollin-stoned'){
+ for(const action of root.querySelectorAll('[data-classic-room-action]')){
+  const protect=()=>{classicRoomInteractionUntil=performance.now()+1500;};
+  action.addEventListener('pointerdown',protect,true);
+  action.addEventListener('keydown',protect,true);
+  action.addEventListener('input',protect,true);
+  action.addEventListener('change',protect,true);
+ }
 }
 updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;

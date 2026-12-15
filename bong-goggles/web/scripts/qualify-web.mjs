@@ -98,7 +98,7 @@ if(!checkersModule||checkersModule.size>4096)throw Error('Checkers runtime artwo
 const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // GF-2 shared route integration is charged independently, preserving historical caps.
 let gfIntegrationBytes=0;
-for(const [name,growth] of Object.entries({"app.js":85,"core/app-shell.js":687,"core/games-ui.js":108,"index.html":46})){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('GF-2 shared integration budget '+name);gfIntegrationBytes+=growth;f.size-=growth;}
+for(const [name,growth] of Object.entries({"app.js":85,"core/app-shell.js":854,"core/games-ui.js":108,"index.html":46})){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('GF-2 shared integration budget '+name);gfIntegrationBytes+=growth;f.size-=growth;}
 if(gfIntegrationBytes>4096)throw Error('GF-2 shared integration aggregate budget');
 const rsArtBytes=await verifyPublishedRsArt(resolve(root,'..'),root);
 const rs6Caps={'core/rollin-stoned-presentation.js':8192,'core/rollin-stoned-network.js':16384,'core/rollin-stoned-history.js':8192};

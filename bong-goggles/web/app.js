@@ -1,3 +1,4 @@
+import {bindGoFishPreview} from './core/go-fish-preview.js';
 import {bindRollinStoned,preserveRollinStoned} from './core/rollin-stoned-local.js';
 import {bindEuchre,preserveEuchre} from './core/euchre-runtime.js';
 import {bindCrazyEights,preserveCrazyEights} from './core/crazy-eights-runtime.js';
@@ -376,7 +377,7 @@ if(classicRoomsController?.state?.selected?.gameId==='rollin-stoned'){
   action.addEventListener('change',protect,true);
  }
 }
-updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
+bindGoFishPreview(root);updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

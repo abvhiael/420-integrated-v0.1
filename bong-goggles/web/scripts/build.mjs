@@ -1,3 +1,4 @@
+import {publishGoFishArt} from './go-fish-art-publish.mjs';
 import {publishRsArt} from './rollin-stoned-art-publish.mjs';
 import {publishEuchreArt} from './euchre-art-publish.mjs';
 import {publishCrazyEightsArt} from './crazy-eights-art-publish.mjs';
@@ -123,6 +124,8 @@ await publishDominoesArt(root,out);
 await publishCrazyEightsArt(root,out);
 await publishEuchreArt(root,out);
 await publishRsArt(root,out);
+await publishGoFishArt(root,out);
+await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));
 // Word Salad: publish only explicit, validated approved PNG artwork.
 for(const asset of SALAD_ART){
  const relative='assets/games/word-salad/'+asset;

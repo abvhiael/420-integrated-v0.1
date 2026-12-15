@@ -19,11 +19,25 @@ export function bindRollinStoned(root,win=window,{enabled=false}={}){
 }
 export function mountRollinStoned(node,win=window,{view=null,seats:onlineSeats=[],seat:viewer=-1,submit:send=null,enabled=false}={}){
  let state=view,seats=onlineSeats,timer=null,busy=false,dead=false,fallback=false,notice='',epoch=0;
+ // Local chat is isolated to this match; no account, wallet, or network requests.
+ const doc=node.ownerDocument;
+ let localChat=null;
+ function createLocalChat(){
+  const aside=doc.createElement('aside');aside.className='rs-room-chat';aside.dataset.rsChat='local';
+  const section=doc.createElement('section');section.className='classic-room-chat';section.setAttribute('aria-label','Room chat');
+  const h=doc.createElement('h3');h.textContent='Room chat';
+  const status=doc.createElement('p');status.textContent='Local match · messages stay on this device';
+  const list=doc.createElement('ol');list.setAttribute('aria-label','Room messages');list.setAttribute('aria-live','polite');
+  const form=doc.createElement('form'),label=doc.createElement('label'),input=doc.createElement('textarea'),button=doc.createElement('button');
+  label.textContent='Message';input.setAttribute('aria-label','Local message');input.required=true;input.maxLength=500;input.rows=2;label.append(input);button.type='submit';button.textContent='Send';form.append(label,button);
+  form.addEventListener('submit',e=>{e.preventDefault();const body=input.value.trim();if(!body||[...body].length>500)return;const li=doc.createElement('li');li.textContent='Local: '+body;list.append(li);while(list.children.length>200)list.firstElementChild.remove();input.value='';list.scrollTop=list.scrollHeight;});
+  section.append(h,status,list,form);aside.append(section);return aside;
+ }
  const fx=presentation(node,win);
  const alive=()=>!dead&&node.isConnected&&pathOK(win);
  const cancel=()=>{epoch++;win.clearTimeout(timer);timer=null;busy=false;};
  const header=()=>'<header class="rs-live-header"><nav aria-label="Game screens"><a href="/games" data-route="games">All Games</a> · <a href="/games/rollin-stoned" data-route="classic-game">Lobby</a></nav>'+img(rsArtUrl('logos/rollin-stoned-logo.png'),'Rollin’ Stoned')+'<span aria-label="Local match — no wallet">'+(send?'Online · 420ID':'Local play')+'</span><div class="rs-audio-controls">'+fx.controls()+'</div></header>';
- function setup(){cancel();fx.reset();state=null;node.innerHTML=header()+'<form class="rs-live-setup" data-rs-setup><h1>Start a local match</h1><label>Format <select name="variant">'+Object.keys(FORMATS).map(v=>'<option value="'+v+'">'+label(v)+'</option>').join('')+'</select></label><label>Seats <select name="players">'+[1,2,3,4].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Opponents <select name="level"><option value="human">Pass and play</option>'+DIFFICULTIES.map(d=>'<option value="'+d+'"'+(d==='medium'?' selected':'')+'>'+label(d)+'</option>').join('')+'</select></label><button type="submit">Start local match</button></form>'+(enabled?'<a href="/games/rooms/rollin-stoned">Online rooms (420ID)</a>':'');}
+ function setup(){cancel();fx.reset();state=null;localChat=null;node.innerHTML=header()+'<form class="rs-live-setup" data-rs-setup><h1>Start a local match</h1><label>Format <select name="variant">'+Object.keys(FORMATS).map(v=>'<option value="'+v+'">'+label(v)+'</option>').join('')+'</select></label><label>Seats <select name="players">'+[1,2,3,4].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Opponents <select name="level"><option value="human">Pass and play</option>'+DIFFICULTIES.map(d=>'<option value="'+d+'"'+(d==='medium'?' selected':'')+'>'+label(d)+'</option>').join('')+'</select></label><button type="submit">Start local match</button></form>'+(enabled?'<a href="/games/rooms/rollin-stoned">Online rooms (420ID)</a>':'');}
  const canHuman=()=>state?.phase==='active'&&(send?state.turn===viewer:seats[state.turn]==='human')&&!busy;
  function render(){
   const s=state,active=s.phase==='active',seat=send?viewer:active?s.turn:0,cols=s.cards[seat],opts=scoringOptions(s,seat),human=canHuman();
@@ -33,7 +47,10 @@ export function mountRollinStoned(node,win=window,{view=null,seats:onlineSeats=[
   const rows=CATEGORIES.map((c,i)=>'<tr><th scope="row">'+RS_CATEGORIES[i]+'</th>'+cols.map((col,j)=>{const o=opts.find(x=>x.column===j&&x.category===c);return '<td>'+(col.cells[i]!==null?col.cells[i]:o&&human?'<button type="button" data-rs-action="score" data-column="'+j+'" data-category="'+c+'" data-rs-focus="score'+j+c+'" aria-label="'+RS_CATEGORIES[i]+', column '+(j+1)+', '+o.score+' points'+(o.repeatBonus?', repeat bonus '+o.repeatBonus:'')+'">'+o.score+(o.repeatBonus?' +100':'')+'</button>':'—')+'</td>';}).join('')+'</tr>').join('');
   const totals=cols.map((c,j)=>columnTotal(c,j+1)),totalRow=(name,key)=>'<tr><th scope="row">'+name+'</th>'+totals.map(t=>'<td>'+t[key]+'</td>').join('')+'</tr>';
   const rank=standings(s),players=seats.map((d,i)=>'<div class="rs-seat" aria-current="'+(active&&i===s.turn?'true':'false')+'">'+img('/assets/games/crazy-eights/avatars/'+avatars[i]+'.png','')+'<span>Player '+(i+1)+' · '+label(d)+'<br>'+rank.find(x=>x.seat===i).total+' pts</span></div>').join('');
+  const chatFocus=localChat?.contains(doc.activeElement)?doc.activeElement:null,chatSelection=chatFocus?.tagName==='TEXTAREA'?[chatFocus.selectionStart,chatFocus.selectionEnd]:null;
+  const chatScroll=localChat?.querySelector('ol')?.scrollTop??0;
   node.innerHTML=header()+'<div class="rs-live-board" data-revision="'+s.revision+'" data-turn="'+seat+'" data-phase="'+s.phase+'"><div class="rs-live-seats">'+players+'</div><div class="rs-live-grid"><section class="rs-live-play">'+img(rsArtUrl(RS_VARIANTS[s.variant].logo),label(s.variant),'rs-live-variant')+'<p role="status" aria-live="polite" class="rs-live-status">'+(active?'Player '+(s.turn+1)+' · '+s.rolls+'/3 rolls'+(notice?' · '+notice:''):'Match complete · '+(s.outcome.winners.length?s.outcome.winners.map(i=>'Player '+(i+1)).join(', ')+' wins':'Match ended'))+'</p><div class="rs-live-tray">'+dice+'</div><div class="rs-live-controls">'+controls+'</div><p>Choose dice to hold, then reroll or select a legal score.</p>'+(active?'':'<button type="button" data-rs-action="new">'+(send?'Rematch':'New match')+'</button>')+'</section><section class="rs-live-score"><table class="rs-scorecard"><caption>Player '+(seat+1)+' · '+label(s.variant)+' scorecard</caption><thead><tr><th scope="col">Category</th>'+cols.map((_,i)=>'<th scope="col">×'+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+rows+totalRow('Upper bonus','upperBonus')+totalRow('Repeat bonus','repeatBonus')+totalRow('Weighted total','weighted')+'</tbody></table></section></div></div>';
+  if(!send){localChat??=createLocalChat();node.append(localChat);localChat.querySelector('ol').scrollTop=chatScroll;if(chatFocus){chatFocus.focus({preventScroll:true});if(chatSelection)chatFocus.setSelectionRange(...chatSelection);}}
   fx.draw();
   if(focus)[...node.querySelectorAll('[data-rs-focus]')].find(x=>x.dataset.rsFocus===focus&&!x.disabled)?.focus({preventScroll:true});
  }

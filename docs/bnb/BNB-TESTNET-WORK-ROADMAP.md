@@ -216,3 +216,19 @@ Repository implementation separates immediate Pay distribution (SettlementRouter
 
 ### BNB-R14 — Discovery provenance
 Repository candidate: manifest-bound nonce-signed Travel discovery, revisioned authenticated property pull for Search/Location/Travel, current authority checks and redacted withdrawals. Retain existing durable discovery journal and consumer fences. Independent official Registry/checkpoint and service deployment acceptance remains open; no on-chain verification claim or new transaction authority. Qualification pending.
+
+### BNB-R15 — Encrypted communication and recovery
+
+Deployment remains open. Repository acceptance is tracked in the [R15.9 communication register](BNB-R15-COMMUNICATION-BOUNDARY.md#r159--integrated-acceptance-register).
+
+
+#### Mandatory BNB-R15 official-testnet release gates (owner direction, 2026-12-14)
+
+The official testnet is not released. The following exclusively deployment-dependent acceptance is deferred, not waived:
+
+- **T-BNB-R15-NETWORK:** independently approved official release manifest and trust root, RPC/genesis, finalized canonical checkpoint, deployed ProtocolRegistry and service/runtime bindings, Wallet factory and capability authority verification.
+- **T-BNB-R15-WALLET:** actual deployed Wallet extension identity, guest and host consent/signing/execution, finalized transaction receipts, controller recovery and revoked authority rejection on the official network.
+- **T-BNB-R15-DELIVERY:** provision approved deployed service identities and secret mounts; witness actual configured Notifications provider delivery, canonical Mail delivery and external SMTP only where separately configured and authorized; verify consent, retry, failure and authenticated outcomes.
+- **T-BNB-R15-OPERATIONS:** witness deployed TLS, persistent stores, backup/restore, privacy-safe monitoring and restart recovery against the released infrastructure; retain independently verified release/source identity and evidence.
+
+These gates remain OPEN and mandatory before live activation. Repository-controlled identity resolution, Wallet and Messenger implementation, local chain execution, actual local cross-service/browser acceptance, security qualification and durable evidence remain BNB-R15 implementation obligations. No local fixture establishes live acceptance. No deployment credential or unavailable official manifest is a prerequisite for implementing those repository obligations.

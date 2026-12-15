@@ -44,6 +44,10 @@ func allow420IDMailbox(r *http.Request) bool {
 		r.Method == http.MethodPost && r.URL.Path == "/v1/messages"
 }
 func (h HTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path == "/v1/bnb/communication" {
+		h.bnb(w, r)
+		return
+	}
 	if strings.HasPrefix(r.URL.Path, "/v1/onboarding/") {
 		if h.Onboarding == nil {
 			writeError(w, http.StatusServiceUnavailable, "SERVICE_UNAVAILABLE", "mail onboarding unavailable")

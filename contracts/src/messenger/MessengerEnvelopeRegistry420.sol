@@ -15,6 +15,8 @@ contract MessengerEnvelopeRegistry420 is I420System {
     mapping(bytes32 => Envelope) private _envelopes;
     mapping(bytes32 => mapping(address => uint64)) public lastSequence;
 
+    mapping(bytes32 => mapping(address => mapping(uint64 => bytes32))) public committedId;
+
     error ZeroAddress();
     error UnauthorizedMessage();
     error InvalidEnvelope();
@@ -47,6 +49,7 @@ contract MessengerEnvelopeRegistry420 is I420System {
         messageId = canonicalId(conversationId, sender, sequence, envelopeHash);
         if (_envelopes[messageId].exists) revert EnvelopeExists();
         lastSequence[conversationId][sender] = sequence;
+        committedId[conversationId][sender][sequence] = messageId;
         _envelopes[messageId] = Envelope(conversationId, sender, sequence, envelopeHash, storageRefHash, uint64(block.timestamp), true);
         emit EnvelopeCommitted(messageId, conversationId, sender, sequence, envelopeHash, storageRefHash);
     }

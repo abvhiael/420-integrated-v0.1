@@ -15,6 +15,9 @@ def no_read(*args):
 
 @pytest.mark.parametrize("path,group", [
     ("services/420bnb/communication_transport.py", "transport"),
+    ("services/420bnb/messenger_directory.py", "transport"),
+    ("services/420bnb/tests/test_bnb_r15_directory.py", "transport"),
+    ("services/420bnb/tests/r15_evm.py", "transport"),
     ("services/420bnb/communication_binding.py", "transport"),
     ("services/420bnb/notification_delivery.py", "delivery"),
     ("services/420bnb/tests/test_bnb_r15_browser_crypto.py", "client"),

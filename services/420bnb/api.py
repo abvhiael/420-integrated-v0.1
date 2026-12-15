@@ -963,9 +963,8 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
 
 
 def require_legacy_message_transport():
-    # Never expose application-local plaintext in production. A separately
-    # qualified canonical Messenger client is required for production messaging.
-    if os.getenv("BNB_ENV")=="production":
+    # Historical regression fixtures opt in explicitly. Unset and unknown environments fail closed.
+    if os.getenv("BNB_ENV")!="test":
         raise HTTPException(503,"CANONICAL_MESSENGER_REQUIRED")
 
 def message_thread_scope(c,request_id,actor):
@@ -1007,7 +1006,7 @@ def canonical_messenger_authorization(request_id:UUID,authorization:str|None=Hea
     import communication_binding
     transport=communication_binding.binding("messenger")
     return {"schema":"bnb-messenger-context/v1","client_origin":transport["origin"],"context_id":str(request_id),
-            "actor_subject":actor,"peer_subject":peer,"transport_authority":"420Messenger",
+            "device_proof_key":transport.get("device_proof_key"),"manifest_sha256":transport["manifest_sha256"],"chain_id":transport["chain_id"],"actor_subject":actor,"peer_subject":peer,"transport_authority":"420Messenger",
             "wallet_authorization_required":True,"delivery_confirmed":False}
 
 

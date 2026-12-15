@@ -47,7 +47,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: python services/420bnb/qualification_scope.py --base "$BASE_SHA" --head "$HEAD_SHA" --event "$EVENT_NAME" --receipt artifacts/bnb-scope/scope.json
       - name: Install runtime dependencies
-        run: python -m pip install -r services/420bnb/requirements.txt
+        run: python -m pip install -r services/420bnb/requirements-messenger.txt
       - name: Qualification classifier regression
         run: pytest -q services/420bnb/tests/test_qualification_scope.py
       - name: Transactional PostgreSQL schema qualification
@@ -70,7 +70,7 @@ jobs:
         if: steps.scope.outputs.mode == 'full'
         run: pytest -q services/420bnb/tests
       - name: Focused communication and shared security qualification
-        if: steps.scope.outputs.mode == 'focused'
+        if: steps.scope.outputs.mode == 'focused' || steps.scope.outputs.transport == 'true'
         env:
           CLIENT: ${{ steps.scope.outputs.client }}
           TRANSPORT: ${{ steps.scope.outputs.transport }}
@@ -87,7 +87,12 @@ jobs:
           if [[ "$DELIVERY" == true ]]; then
             tests+=(tests/test_bnb42_outbox.py tests/test_bnb53_consumers.py)
           fi
-          pytest -q "${tests[@]}"
+          if [[ "${{ steps.scope.outputs.mode }}" == full ]]; then
+            # The full suite already ran these tests; do not repeat it.
+            echo "Communication and security covered by preceding full runtime suite"
+          else
+            pytest -q "${tests[@]}"
+          fi
       - name: Isolated logical backup and restore integrity smoke
         if: steps.scope.outputs.mode == 'full'
         run: |

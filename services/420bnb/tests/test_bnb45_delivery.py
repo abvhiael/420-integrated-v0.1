@@ -12,6 +12,7 @@ api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api)
 
 def test_control_character_rejected_before_database(monkeypatch):
     from r4_test_sessions import authenticated_fixture
+    monkeypatch.setenv("BNB_ENV","test")
     authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=False)
     with pytest.raises(HTTPException) as exc:
         api.send_guest_message(uuid4(),api.GuestMessageInput(body="malicious\u0000text",nonce="87654321"),"Bearer synthetic")
@@ -19,6 +20,7 @@ def test_control_character_rejected_before_database(monkeypatch):
 
 def test_delivery_limits_rejected_before_database(monkeypatch):
     from r4_test_sessions import authenticated_fixture
+    monkeypatch.setenv("BNB_ENV","test")
     authenticated_fixture(monkeypatch,api,(lambda *_:"fixture-guest")(None),database=False)
     with pytest.raises(HTTPException) as exc:
         api.message_delivery(uuid4(),"short",50,"Bearer synthetic")

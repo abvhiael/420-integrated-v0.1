@@ -54,7 +54,7 @@ def guarded_dispatch(journal, send=exchange):
             raise Conflict("unknown channel")
         with journal.tx() as db:
             row=db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(scope["recipient"],)).fetchone()
-        if not row or not row[channel=="mail"]:
+        if not row or not row[1 if channel=="mail" else 0]:
             raise Conflict("consent absent")
         if not eligible_notice(journal,payload["event_id"],scope["recipient"]):
             raise Conflict("participant no longer eligible")
@@ -166,10 +166,6 @@ def main():
         if time.monotonic()>=sync_at:
             sync_at=time.monotonic()+60
             journal.purge(int(time.time())-90*86400)
-            with journal.tx() as db:
-                db.execute("""UPDATE notice SET state='consent_absent' WHERE state='pending' AND lease_until<=?
-                    AND NOT EXISTS (SELECT 1 FROM preference p WHERE p.subject=notice.recipient
-                    AND CASE notice.channel WHEN 'mail' THEN p.mail ELSE p.notifications END=1)""",(int(time.time()),))
             try:
                 cfg=json.loads(Path("/run/secrets/messenger.json").read_bytes(),object_pairs_hook=unique)
                 verify_chain_binding(cfg,binding("messenger"))

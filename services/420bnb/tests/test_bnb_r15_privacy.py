@@ -33,3 +33,15 @@ def test_canonical_context_requires_authenticated_session(monkeypatch):
         "/v1/bnb/booking-requests/00000000-0000-4000-8000-000000000001/messenger/authorization")
     assert response.status_code==401
     assert response.json()["detail"]=="SESSION_REQUIRED"
+
+
+@pytest.mark.parametrize("environment",[None,"development","staging","testnet","unknown"])
+def test_plaintext_closed_without_explicit_test_fixture(monkeypatch,environment):
+    from fastapi import HTTPException
+    if environment is None:
+        monkeypatch.delenv("BNB_ENV",raising=False)
+    else:
+        monkeypatch.setenv("BNB_ENV",environment)
+    with pytest.raises(HTTPException) as rejected:
+        api.require_legacy_message_transport()
+    assert rejected.value.status_code==503

@@ -132,6 +132,15 @@ class Chain:
             need(self.read("authorization","isAuthorized(address,address,bytes32)",
                            principal, account, action_id, at=at) == [1])
 
+    def displaced(self, conversation, sender, row):
+        """Only a different finalized commitment can displace pending ciphertext."""
+        sequence=row["sequence"]
+        actual,=self.read("envelopes","committedId(bytes32,address,uint64)",conversation,sender,sequence)
+        expected,=self.read("envelopes","canonicalId(bytes32,address,uint64,bytes32)",
+                            conversation,sender,sequence,"0x"+row["digest"])
+        need(actual and expected)
+        return actual!=expected
+
     def commitment(self, conversation, sender, row):
         sequence = row["sequence"]
         fingerprint = "0x"+row["digest"]

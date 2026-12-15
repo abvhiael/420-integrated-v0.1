@@ -110,6 +110,17 @@ class Journal:
         return {"status":"accepted" if row["canonical_id"] else "pending","sequence":row["sequence"],
                 "digest":row["digest"],"canonical_id":row["canonical_id"]}
 
+    def rebase(self,context,actor,client_id,sequence,last):
+        if last<sequence:
+            raise Conflict("sequence not finalized")
+        with self.tx() as db:
+            changed=db.execute("""UPDATE envelope SET sequence=?
+                WHERE context=? AND actor=? AND client_id=? AND sequence=?
+                AND canonical_id IS NULL AND deleted IS NULL""",
+                (last+1,context,actor,client_id,sequence))
+            if changed.rowcount!=1:
+                raise Conflict("pending envelope changed")
+
     def finalize(self, context, actor, client_id, verify):
         """verify must read the approved canonical registry at finalized state.
 

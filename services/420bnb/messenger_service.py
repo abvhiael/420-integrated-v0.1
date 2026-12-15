@@ -75,8 +75,8 @@ def update_package(journal, chain, account, op, p, devices, revision):
     content = dict(account=account,revision=revision+1,devices=devices)
     with journal.tx() as db:
         db.execute("INSERT OR IGNORE INTO package VALUES(?,?,?)",(account,digest(content),encode(content)))
-    return chain.transaction("endpoints","setEndpoint(address,bytes32,bytes32)",account,
-                             "0x"+digest(content),chain.config["transport_hash"])
+    return chain.transaction("endpoints","setEndpointAtRevision(address,bytes32,bytes32,uint64)",account,
+                             "0x"+digest(content),chain.config["transport_hash"],revision)
 
 
 def device_mac(private, public, message):
@@ -204,6 +204,9 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
              and len(own[device]["keys"])==p["sender_revision"])
         last, = chain.read("envelopes","lastSequence(bytes32,address)",cid,a)
         staged = journal.stage(context,actor,peer,p,last)
+        if staged["status"]=="pending" and staged["sequence"]<=last and chain.displaced(cid,a,staged):
+            journal.rebase(context,actor,p["message_id"],staged["sequence"],last)
+            staged["sequence"]=last+1
         if staged["sequence"] > last:
             need(staged["sequence"]==last+1)
             ref = "0x"+digest(["bnb-storage/v1",context,actor,p["message_id"]])

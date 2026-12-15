@@ -65,3 +65,23 @@ def test_retention_and_plaintext_rejection(tmp_path):
         j.stage("booking","guest","host",{**envelope(),"body":"private"},0)
     with pytest.raises(Conflict):
         j.purge(100,now=101)
+
+
+def test_displaced_sequence_preserves_ciphertext_and_rejects_stale_recovery(tmp_path):
+    path=tmp_path/"journal.db"
+    item=envelope()
+    key=("booking","guest",item["message_id"])
+    j=Journal(path)
+    old=j.stage("booking","guest","host",item,0)
+    with pytest.raises(Conflict):
+        j.rebase(*key,1,0)
+    j.rebase(*key,1,2)
+    j=Journal(path)
+    retry=j.stage("booking","guest","host",item,2)
+    assert retry["sequence"]==3 and retry["digest"]==old["digest"]
+    with pytest.raises(Conflict):
+        j.rebase(*key,1,3)
+    j.finalize(*key,commitment)
+    with pytest.raises(Conflict):
+        j.rebase(*key,3,4)
+    assert j.inbox("booking","host",item["recipient_device"],lambda *args:True)[0]["ciphertext"]==item["ciphertext"]

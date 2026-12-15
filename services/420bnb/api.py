@@ -963,9 +963,8 @@ def guest_reservation_dashboard(authorization:str|None=Header(None)):
 
 
 def require_legacy_message_transport():
-    # Never expose application-local plaintext in production. A separately
-    # qualified canonical Messenger client is required for production messaging.
-    if os.getenv("BNB_ENV")=="production":
+    # Historical regression fixtures opt in explicitly. Unset and unknown environments fail closed.
+    if os.getenv("BNB_ENV")!="test":
         raise HTTPException(503,"CANONICAL_MESSENGER_REQUIRED")
 
 def message_thread_scope(c,request_id,actor):

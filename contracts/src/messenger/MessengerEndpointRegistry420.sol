@@ -25,6 +25,16 @@ contract MessengerEndpointRegistry420 is I420System {
     function protocolVersion() external pure returns (uint32) { return 1; }
 
     function setEndpoint(address account, bytes32 keyPackageHash, bytes32 transportHash) external {
+        _setEndpoint(account, keyPackageHash, transportHash);
+    }
+
+    /// Reject stale device-directory writes even if two wallets signed concurrently.
+    function setEndpointAtRevision(address account, bytes32 keyPackageHash, bytes32 transportHash, uint64 expected) external {
+        if (_endpoints[account].revision != expected) revert InvalidEndpoint();
+        _setEndpoint(account, keyPackageHash, transportHash);
+    }
+
+    function _setEndpoint(address account, bytes32 keyPackageHash, bytes32 transportHash) private {
         if (!_can(account, MessengerIds420.ACTION_MANAGE_ENDPOINT)) revert UnauthorizedEndpoint();
         if (account == address(0) || keyPackageHash == bytes32(0) || transportHash == bytes32(0)) revert InvalidEndpoint();
         Endpoint storage e = _endpoints[account];

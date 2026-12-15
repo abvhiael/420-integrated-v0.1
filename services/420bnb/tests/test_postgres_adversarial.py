@@ -1386,7 +1386,8 @@ def test_bnb28_public_search_private_saved_stays_and_review_moderation(fixture_p
             c.execute("DELETE FROM bnb_guest_saved_stay WHERE property_id=%s",(pid,))
 
 
-def test_bnb28_guest_message_nonce_privacy_and_closed_thread(fixture_property):
+def test_bnb28_guest_message_nonce_privacy_and_closed_thread(fixture_property,monkeypatch):
+    monkeypatch.setenv("BNB_ENV","test")
     pid,headers=fixture_property
     held=make_bnb25_hold(pid,headers,"bnb28-msg-quote","bnb28-msg-hold")
     assert held.status_code==201,held.text

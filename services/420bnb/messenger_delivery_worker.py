@@ -103,7 +103,7 @@ def reconcile(journal,config):
     from messenger_chain import Chain
     from messenger_journal import digest
     with journal.tx() as db:
-        rows=db.execute("""SELECT context,actor,peer,client_id,sequence FROM envelope
+        rows=db.execute("""SELECT context,actor,peer,client_id,sequence,digest FROM envelope
             WHERE canonical_id IS NULL AND deleted IS NULL ORDER BY created LIMIT 100""").fetchall()
     if not rows:
         return
@@ -118,7 +118,11 @@ def reconcile(journal,config):
             chain.verify_account(b)
             cid,=chain.read("conversations","canonicalId(address,address,bytes32)",a,b,
                              "0x"+digest(["420BnB/v1",row["context"]]))
-            if chain.read("envelopes","lastSequence(bytes32,address)",cid,a)[0]>=row["sequence"]:
+            last,=chain.read("envelopes","lastSequence(bytes32,address)",cid,a)
+            if last>=row["sequence"]:
+                if chain.displaced(cid,a,row):
+                    journal.rebase(row["context"],row["actor"],row["client_id"],row["sequence"],last)
+                    continue
                 journal.finalize(row["context"],row["actor"],row["client_id"],
                                  lambda record:chain.commitment(cid,a,record))
         except (ValueError,KeyError,OSError,psycopg.Error,Conflict):

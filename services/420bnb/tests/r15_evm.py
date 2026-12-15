@@ -144,6 +144,14 @@ def fresh(d,rev):
 
 g,h={"device":"guest-001"},{"device":"host-0001"}
 run("guest","register",fresh(g,1))
+stale=Local(config).transaction("endpoints","setEndpointAtRevision(address,bytes32,bytes32,uint64)",
+                                guest,1,1,0)
+try:
+    Local(config).rpc("eth_call",dict(stale,**{"from":guest}),"latest")
+except KeyError:
+    pass
+else:
+    raise AssertionError("stale endpoint revision accepted")
 run("host","register",fresh(h,1))
 run("guest","request",g)
 run("host","accept",h)
@@ -342,6 +350,11 @@ if "--browser" in sys.argv:
         assert download.value.path().read_bytes()==attachment
         print("Recovered 24 KiB attachment after reload, byte comparison passed")
         hb.set_viewport_size({"width":768,"height":1024})
+        interruptions.append("rotate")
+        hb.get_by_role("button",name="Rotate encryption key / retry").click()
+        hb.wait_for_function("()=>document.querySelector('[role=status]').textContent.startsWith('Operation not confirmed')")
+        assert not interruptions
+        open_panel(hb,"host")
         click(hb,"Rotate encryption key / retry")
         click(hb,"Refresh encrypted inbox")
         assert "private browser message" in hb.locator("main").inner_text()

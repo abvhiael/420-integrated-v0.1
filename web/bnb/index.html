@@ -394,7 +394,7 @@ function messengerHandoff(requestId){
    if(!wallet?.request||!Number.isSafeInteger(ctx.chain_id)||!/[a-f0-9]{64}/.test(ctx.manifest_sha256))throw Error("Connect Wallet.");
    const check=()=>{if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");};
    const hex=v=>"0x"+Array.from(new TextEncoder().encode(v),x=>x.toString(16).padStart(2,"0")).join("");
-   const methods={register:["95083065",3],rotate:["95083065",3],revoke:["95083065",3],request:["a29b1b3d",3],accept:["33146b7d",2],close:["8a345eee",2],send:["fa6b357d",5],ack:["2f2b120a",3],block:["e3027216",3]};
+   const methods={register:["a5988566",4],rotate:["a5988566",4],revoke:["a5988566",4],request:["a29b1b3d",3],accept:["33146b7d",2],close:["8a345eee",2],send:["fa6b357d",5],ack:["2f2b120a",3],block:["e3027216",3]};
    async function identity(){
      check();
      const [from]=await wallet.request({method:"eth_requestAccounts"});

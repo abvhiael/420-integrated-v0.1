@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[2] / "420id" / "migrations"
 def test_authoritative_directory():
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
         # Transactional fixture: canonical schema, no persistent test records.
-        for name in ("001_accounts.sql", "002_authentication.sql", "006_optional_wallet_links.sql"):
-            db.execute((ROOT / name).read_text())
+        for migration in sorted(ROOT.glob("[0-9][0-9][0-9]_*.sql")):
+            if migration.name[:3] <= "006":
+                db.execute(migration.read_text())
         a, b, sa, sb = [str(uuid4()) for _ in range(4)]
         wa, wb = "0x" + "1"*40, "0x" + "2"*40
         for account, subject, wallet in ((a, sa, wa), (b, sb, wb)):

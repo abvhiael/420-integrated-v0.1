@@ -63,7 +63,7 @@ function finish(s,reason){
  s.phase=ended?'complete':'between-games';s.turn=null;
  if(ended){
   const active=seats(s).filter(i=>!s.withdrawn[i]),max=Math.max(...active.map(i=>s.wins[i]));
-  const matchWinners=reason==='forfeit'?active:active.filter(i=>s.wins[i]===max);
+  const matchWinners=reason==='forfeit'?active:s.bestOf===1?winners:active.filter(i=>s.wins[i]===max);
   s.matchOutcome={winners:matchWinners,tied:matchWinners.length>1,wins:[...s.wins],reason};
  }
 }

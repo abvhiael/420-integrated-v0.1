@@ -20,8 +20,13 @@ func TestRS9PostgreSQLConcurrency(t *testing.T){
  ctx,cancel:=context.WithTimeout(context.Background(),8*time.Minute);defer cancel()
  ids:=make([]string,5);for i:=range ids{ids[i],e=newID();if e!=nil{t.Fatal(e)};if e=store.EnsureMember(ctx,ids[i]);e!=nil{t.Fatal(e)}}
  for n:=2;n<=4;n++{for _,variant:=range []string{"classic","double","triple","deluxe"}{
-  room,err:=s.Rooms.CreateWithFormat(ctx,ids[0],RollinStonedGameID,"private",n,variant);if err!=nil{t.Fatal(err)}
-  for i:=1;i<n;i++{room,err=s.Rooms.Change(ctx,ids[i],room.ID,RoomChange{Action:"join",Seat:i,ExpectedRevision:room.Revision});if err!=nil{t.Fatal(err)}}
+  // Private rooms require invitations; verify uninvited joining remains
+  // forbidden, then use the public admission path for the concurrent match.
+  private,err:=s.Rooms.CreateWithFormat(ctx,ids[0],RollinStonedGameID,"private",n,variant);if err!=nil{t.Fatal(err)}
+  if _,err=s.Rooms.Change(ctx,ids[4],private.ID,RoomChange{Action:"join",Seat:1,ExpectedRevision:private.Revision});err==nil{t.Fatal("uninvited private room join")}
+  if _,err=s.Rooms.Change(ctx,ids[0],private.ID,RoomChange{Action:"cancel-room",Seat:0,ExpectedRevision:private.Revision});err!=nil{t.Fatal("private room cleanup",err)}
+  room,err:=s.Rooms.CreateWithFormat(ctx,ids[0],RollinStonedGameID,"public",n,variant);if err!=nil{t.Fatal(err)}
+  for i:=1;i<n;i++{room,err=s.Rooms.Change(ctx,ids[i],room.ID,RoomChange{Action:"join",Seat:i,ExpectedRevision:room.Revision});if err!=nil{t.Fatal("public join",err)}}
   first,err:=s.Start(ctx,ids[0],room.ID);if err!=nil{t.Fatal(err)}
   if _,err=s.Get(ctx,ids[4],first.ID);err==nil{t.Fatal("outsider read")}
   action:=func(seq int64,raw string)ClassicSessionAction{return ClassicSessionAction{RequestID:bc06ActionID(t),Action:"move",ExpectedSequence:seq+1,Move:json.RawMessage(raw)}}

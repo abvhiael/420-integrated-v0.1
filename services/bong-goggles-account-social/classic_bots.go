@@ -154,6 +154,12 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   }
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
+ if game==RollinStonedGameID{
+  // The policy may have been descheduled under the fractional CPU quota.
+  // Recheck the database clock before committing the computed action.
+  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
+  if rec.Deadline!=nil&&!now.Before(*rec.Deadline){if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};return false,tx.Commit()}
+ }
  if game=="checkers"{
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e};if rec.Status!="active"{return false,tx.Commit()}
   // Never commit a move after the authoritative turn deadline, even if

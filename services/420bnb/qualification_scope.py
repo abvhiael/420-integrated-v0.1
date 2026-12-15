@@ -15,10 +15,13 @@ API = "services/420bnb/api.py"
 UI = "web/bnb/index.html"
 PREFIX = "services/420bnb/"
 TRANSPORT = {PREFIX + "communication_binding.py", PREFIX + "communication_transport.py",
-             PREFIX + "messenger_chain.py", PREFIX + "messenger_service.py"}
+             PREFIX + "messenger_chain.py", PREFIX + "messenger_service.py",
+             PREFIX + "messenger_directory.py"}
 DELIVERY = {PREFIX + "notification_delivery.py", PREFIX + "messenger_delivery_worker.py",
             PREFIX + "messenger_journal.py"}
 TESTS = {
+    PREFIX + "tests/test_bnb_r15_directory.py": "transport",
+    PREFIX + "tests/r15_evm.py": "transport",
     PREFIX + "tests/test_bnb_r15_service.py": "transport",
     PREFIX + "messenger_backup.py": "delivery",
     PREFIX + "tests/test_bnb_r15_messenger_journal.py": "delivery",
@@ -141,7 +144,7 @@ def main():
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
         f.write("mode=" + mode + "\n")
         for group in ("client", "transport", "delivery"):
-            f.write(group + "=" + str(group in groups).lower() + "\n")
+            f.write(group + "=" + str(mode == "full" or group in groups).lower() + "\n")
 
 
 if __name__ == "__main__":

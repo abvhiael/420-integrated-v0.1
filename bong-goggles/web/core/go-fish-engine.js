@@ -74,7 +74,14 @@ function selectTurn(s,start){
   const i=(start+offset)%s.players;if(s.withdrawn[i])continue;
   replenish(s,i);
   if(s.books.flat().length===13){finish(s,'books');return}
-  if(s.hands[i].length){s.turn=i;return}
+  if(s.hands[i].length){
+   // An empty opponent may replenish before an ask; otherwise a lone hand
+   // with an available Pond could leave the engine without a legal target.
+   if(!seats(s).some(j=>j!==i&&!s.withdrawn[j]&&s.hands[j].length)){
+    const other=seats(s).find(j=>j!==i&&!s.withdrawn[j]);replenish(s,other);
+   }
+   s.turn=i;return
+  }
  }
  throw Error('No eligible turn despite incomplete books');
 }

@@ -693,6 +693,37 @@ if "--browser" in sys.argv:
                     entry.get_by_role("button",name="Save attachment").click()
                 assert downloaded.value.path().read_bytes()==boundary
             print("R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients")
+
+            # Two distinct profiles start competing mutations of the same
+            # account package. Reconcile stale authorizations via fresh consent.
+            lifecycle_a=browser_page(browser,"guest",768)
+            lifecycle_b=browser_page(browser,"guest",768)
+            def reconcile_pair(label):
+                actions=[(lifecycle_a,label),(lifecycle_b,label)]
+                results=concurrent_actions(actions)
+                for (page,operation),accepted in zip(actions,results):
+                    if not accepted:click(page,operation)
+            def local_device(page):
+                return page.evaluate("""async ()=>{const db=await new Promise((ok,no)=>{
+                    const r=indexedDB.open('420bnb-encrypted-device-v1');r.onsuccess=()=>ok(r.result);r.onerror=no;});
+                    try{return await new Promise((ok,no)=>{const r=db.transaction('devices').objectStore('devices').getAll();
+                    r.onsuccess=()=>{const d=r.result.find(x=>x&&x.registered);ok(d?{id:d.id,revision:d.revision}:null);};r.onerror=no;});}finally{db.close();}}""")
+            def verify_devices(expected):
+                click(ga,"List registered devices")
+                rendered=ga.locator("main").inner_text()
+                for identifier,revision,revoked in expected:
+                    assert f"{identifier} · revision {revision} · {'revoked' if revoked else 'registered'}" in rendered
+            original_device=local_device(ga)
+            reconcile_pair("Register / retry device")
+            da,db=local_device(lifecycle_a),local_device(lifecycle_b)
+            assert da and db and da["id"]!=db["id"]
+            verify_devices([(da["id"],1,False),(db["id"],1,False),(original_device["id"],original_device["revision"],False)])
+            reconcile_pair("Rotate encryption key / retry")
+            verify_devices([(da["id"],2,False),(db["id"],2,False),(original_device["id"],original_device["revision"],False)])
+            reconcile_pair("Revoke device")
+            verify_devices([(da["id"],2,True),(db["id"],2,True),(original_device["id"],original_device["revision"],False)])
+            print("R15.2 PASS: simultaneous registration rotation revocation preserved independent endpoint packages")
+
         click(extra,"Revoke device")
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")

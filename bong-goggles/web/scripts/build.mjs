@@ -21,7 +21,7 @@ import sharp from 'sharp';
 import {chessArt,chessArtPrefix,chessArtBudget} from './chess-art.mjs';
 import {LABYRINTH_HOLE_CENTERS} from '../core/labyrinth-hole-survey.js';
 import {verifyChaosCardCatalog} from './verify-chaos-card-catalog.mjs';
-import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG,CLASSIC_COMMUNICATIONS_BUILD_FLAG,withAccountSocialBuildFlags,resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -100,11 +100,17 @@ if(euOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG
 if(euOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Euchre restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.euchreRestricted=euOn;
 const rsMode=process.env.BG_ROLLIN_STONED_ACTIVATION??'disabled';
-if(!['disabled','restricted-acceptance'].includes(rsMode))throw Error('Invalid Rollin Stoned activation');
+if(!['disabled','restricted-acceptance','production'].includes(rsMode))throw Error('Invalid Rollin Stoned activation');
+const rsProduction=rsMode==='production';
+if(rsProduction){
+ if(!runtimeConfig.features.classicCommunications||!process.env.BG_SOCIAL_API_URL||process.env.BG_ROLLIN_STONED_RELEASE_AUTHORIZATION!==ROLLIN_STONED_RELEASE_EVIDENCE||bgOn||dmOn||ceOn||euOn||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main'))throw Error('Unauthorized Rollin Stoned production');
+ runtimeConfig.environment='production';runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;runtimeConfig.rollinStonedReleaseAuthorization=ROLLIN_STONED_RELEASE_EVIDENCE;
+}
 const rsOn=rsMode==='restricted-acceptance';
 if(rsOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(rsOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Rollin Stoned restricted acceptance requires non-production authenticated dependencies');
 runtimeConfig.features.rollinStonedRestricted=rsOn;
+runtimeConfig.features.rollinStonedProduction=rsProduction;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

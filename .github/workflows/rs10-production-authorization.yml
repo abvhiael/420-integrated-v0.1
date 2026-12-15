@@ -1,0 +1,30 @@
+name: RS-10.1 production activation qualification
+on:
+  pull_request:
+    paths:
+      - 'cmd/bong-goggles-social/rollin_stoned_activation*.go'
+      - 'bong-goggles/web/core/runtime-config.js'
+      - 'bong-goggles/web/scripts/build.mjs'
+      - 'bong-goggles/web/scripts/verify-account-social-output.mjs'
+      - 'bong-goggles/web/test/rollin-stoned-production.test.js'
+      - '.github/workflows/rs10-production-authorization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  activation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: go test ./cmd/bong-goggles-social -run '^TestRS10ReleaseAuthorization$' -count=1
+      - run: go build ./cmd/bong-goggles-social
+      - run: node --test bong-goggles/web/test/rollin-stoned-production.test.js

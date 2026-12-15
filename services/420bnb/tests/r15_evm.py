@@ -425,6 +425,41 @@ if "--browser" in sys.argv:
         print("Signed hosts isolated across two bookings for context and operations")
         for page in (ga,hb):
             click(page,"Register / retry device")
+        def assert_identity_revocation():
+            # Prove the same device and real Wallet can complete an operation
+            # immediately before the server-side session revocation.
+            if packaged:
+                # The disposable extension lease may expire after long transfers.
+                # Restart the same durable profile without changing its vault.
+                driver=page_wallets.pop(ga)
+                driver.restart()
+                page=driver.page(1280)
+                page_wallets[page]=driver
+                open_panel(page,"guest")
+            else:page=ga
+            click(page,"List registered devices")
+            before=len(broadcasts)
+            import psycopg
+            with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+                changed=db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture' AND revoked_at IS NULL")
+                assert changed.rowcount>0
+            observed=[]
+            page.on("response",lambda response: observed.append(response.status) if response.url.endswith("/operation") else None)
+            click(page,"List registered devices",success=False)
+            assert observed==[401],observed
+            assert len(broadcasts)==before
+            print("R15.2 PASS: revoked identity session rejected by authenticated browser operation without broadcast")
+        if "--revocation-only" in sys.argv:
+            assert_identity_revocation()
+            if packaged:
+                for driver in packaged_profiles.values():driver.close()
+            else:browser.close()
+            stop()
+            for process in wallet_processes.values():
+                process.stdin.close()
+                assert process.wait(timeout=10)==0
+            tmp.cleanup()
+            sys.exit(0)
         click(ga,"Request conversation")
         click(hb,"Accept conversation")
         if packaged:
@@ -758,14 +793,7 @@ if "--browser" in sys.argv:
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in extra.locator("main").inner_text()
-        import psycopg
-        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-            db.execute("UPDATE bnb_identity_session SET revoked_at=now() WHERE subject='guest-fixture'")
-        with ga.expect_response(lambda response: response.url.endswith("/operation")) as denied:
-            button=ga.get_by_role("button",name="Refresh encrypted inbox")
-            button.click()
-            if packaged:finish_action(ga,button)
-        assert denied.value.status==401
+        assert_identity_revocation()
         if packaged:
             for driver in packaged_profiles.values():driver.close()
         else:browser.close()

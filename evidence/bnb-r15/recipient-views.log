@@ -1,0 +1,4 @@
+=== RUN   TestVerifiedRecipientViews
+--- PASS: TestVerifiedRecipientViews (0.05s)
+PASS
+ok  	github.com/420integrated/420-integrated/internal/bnbnotice	0.052s

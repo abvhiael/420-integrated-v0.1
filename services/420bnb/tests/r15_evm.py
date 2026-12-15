@@ -724,6 +724,36 @@ if "--browser" in sys.argv:
             verify_devices([(da["id"],2,True),(db["id"],2,True),(original_device["id"],original_device["revision"],False)])
             print("R15.2 PASS: simultaneous registration rotation revocation preserved independent endpoint packages")
 
+            # Send adversarial but genuinely encrypted, Wallet-authorized
+            # attachment chunks through the same production browser action.
+            # Set the DOM value directly to model a modified sender, not a
+            # forged server response or bypassed recipient validation.
+            def malicious_parts(name, conflict):
+                return guest_extra.evaluate("""async ({name,conflict})=>{
+                    const raw=new Uint8Array(24577);raw.fill(7);
+                    const parts=await bnbCrypto.attachmentParts(name,raw);
+                    const prefix='420bnb:attachment:v2:';
+                    const chunk=JSON.parse(parts[1].slice(prefix.length));
+                    if(conflict)chunk.sha256='0'.repeat(64);
+                    else chunk.data=btoa(String.fromCharCode(8));
+                    parts[1]=prefix+JSON.stringify(chunk);
+                    return parts;
+                }""",dict(name=name,conflict=conflict))
+            for name,conflict in (("r15-corrupt.bin",False),("r15-conflicting.bin",True)):
+                for plain in malicious_parts(name,conflict):
+                    guest_extra.locator("textarea").evaluate("(el,value)=>{el.value=value;}",plain)
+                    click(guest_extra,"Send encrypted message / retry",maximum=300)
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox",maximum=300)
+                for name in ("r15-corrupt.bin","r15-conflicting.bin"):
+                    rejected=receiver.locator("p").filter(has_text="Encrypted attachment rejected: "+name)
+                    assert rejected.count()==1
+                    assert rejected.get_by_role("button",name="Save attachment").count()==0
+                    assert receiver.locator("p").filter(has_text="Encrypted attachment: "+name).count()==0
+                assert receiver.locator("p").filter(has_text="r15-boundary.bin").get_by_role("button",name="Save attachment").count()==1
+            print("R15.2 PASS: corrupt and conflicting encrypted attachments rejected without suppressing valid transfers")
+
+
         click(extra,"Revoke device")
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")

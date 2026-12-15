@@ -13,7 +13,7 @@ func TestRS9AdversarialRules(t *testing.T) {
   for seats:=2;seats<=4;seats++ {
    t.Run(fmt.Sprintf("%s/%d",variant,seats),func(t *testing.T){
     a,err:=NewRollinStonedRulesAdapter();if err!=nil{t.Fatal(err)}
-    raw,err:=a.initialConfigured([32]byte{19,byte(seats),byte(rsColumns(variant))},seats);if err!=nil{t.Fatal(err)}
+    raw,err:=a.initialConfigured([32]byte{19,byte(seats),byte(rsColumns(variant))},seats,variant);if err!=nil{t.Fatal(err)}
     rng:=rand.New(rand.NewSource(int64(seats*100+rsColumns(variant))))
     scores:=0
     for step:=0;;step++ {

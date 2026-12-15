@@ -15,7 +15,10 @@ func (h HTTPHandler) bnb(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h HTTPHandler) deliverBnB(w http.ResponseWriter, r *http.Request, c *bnbnotice.Call) {
-	if err := c.Refresh(); err != nil { w.WriteHeader(503); return }
+	if err := c.Refresh(); err != nil {
+		w.WriteHeader(503)
+		return
+	}
 	if !c.Route.Consent {
 		c.Reply(w, "suppressed")
 		return
@@ -33,9 +36,15 @@ func (h HTTPHandler) deliverBnB(w http.ResponseWriter, r *http.Request, c *bnbno
 		return
 	}
 	if d.Status == DeliveryQueued || d.Status == DeliveryRetrying || d.Status == DeliverySending {
-		if err := c.Refresh(); err != nil { w.WriteHeader(503); return }
-        if !c.Route.Consent { c.Reply(w, "suppressed"); return }
-        d, err = h.Service.ProcessDelivery(r.Context(), sender, d.ID)
+		if err := c.Refresh(); err != nil {
+			w.WriteHeader(503)
+			return
+		}
+		if !c.Route.Consent {
+			c.Reply(w, "suppressed")
+			return
+		}
+		d, err = h.Service.ProcessDelivery(r.Context(), sender, d.ID)
 		if err != nil {
 			w.WriteHeader(503)
 			return

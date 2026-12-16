@@ -18,7 +18,7 @@ def test_moderation_scope_replay_and_redaction(tmp_path):
     keys = {"operator":base64.b64encode(signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode()}
     def request(operation):
         claims=dict(schema="420Messenger/moderation/v1",moderator="operator",expires=int(time.time())+30,
-                    nonce="n",operation=operation,case_id="case")
+                    nonce="nonce-fixture-"+operation,operation=operation,case_id="case")
         return dict(claims=claims,signature=base64.b64encode(signing.sign(encode(claims))).decode())
     listing = request("list")
     with pytest.raises(KeyError):

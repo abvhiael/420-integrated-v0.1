@@ -25,6 +25,22 @@ class Conflict(ValueError):
     pass
 
 
+RETENTION_SECONDS = 90 * 86400
+
+
+def cancel_private_notices(db, canonical_id):
+    if canonical_id:
+        db.execute("""UPDATE notice SET state='cancelled',lease_until=0,lease_token=NULL
+            WHERE event_id=? AND state='pending'""", (canonical_id,))
+
+
+def erase_envelope(db, canonical_id, now):
+    changed = db.execute("""UPDATE envelope SET payload=NULL,deleted=?
+        WHERE canonical_id=? AND deleted IS NULL""", (now, canonical_id)).rowcount
+    cancel_private_notices(db, canonical_id)
+    return changed
+
+
 class Journal:
     def __init__(self, path):
         if not isinstance(path, (str, Path)) or str(path) == ":memory:":
@@ -92,10 +108,12 @@ class Journal:
         with self.tx() as db:
             row = db.execute("SELECT * FROM envelope WHERE context=? AND actor=? AND client_id=?",(context,actor,envelope["message_id"])).fetchone()
             if row:
+                if row["deleted"] is not None or row["created"] <= int(time.time())-RETENTION_SECONDS:
+                    raise Conflict("expired envelope")
                 if row["digest"] != fingerprint:
                     raise Conflict("replay conflict")
                 return self._receipt(row)
-            if db.execute("SELECT 1 FROM envelope WHERE context=? AND actor=? AND canonical_id IS NULL",(context,actor)).fetchone():
+            if db.execute("SELECT 1 FROM envelope WHERE context=? AND actor=? AND canonical_id IS NULL AND deleted IS NULL AND created>?",(context,actor,int(time.time())-RETENTION_SECONDS)).fetchone():
                 raise Conflict("reconcile pending commitment first")
             sequence = finalized_sequence + 1
             try:
@@ -116,8 +134,8 @@ class Journal:
         with self.tx() as db:
             changed=db.execute("""UPDATE envelope SET sequence=?
                 WHERE context=? AND actor=? AND client_id=? AND sequence=?
-                AND canonical_id IS NULL AND deleted IS NULL""",
-                (last+1,context,actor,client_id,sequence))
+                AND canonical_id IS NULL AND deleted IS NULL AND created>?""",
+                (last+1,context,actor,client_id,sequence,int(time.time())-RETENTION_SECONDS))
             if changed.rowcount!=1:
                 raise Conflict("pending envelope changed")
 
@@ -132,6 +150,8 @@ class Journal:
             row = db.execute("SELECT * FROM envelope WHERE context=? AND actor=? AND client_id=?",(context,actor,client_id)).fetchone()
             if not row:
                 raise Conflict("unknown envelope")
+            if row["deleted"] is not None or row["created"] <= int(time.time())-RETENTION_SECONDS:
+                raise Conflict("expired envelope")
             if row["canonical_id"]:
                 return self._receipt(row)
             commitment = verify(dict(row))
@@ -151,7 +171,7 @@ class Journal:
         if not 1<=limit<=100 or not authorize(context,recipient,device):
             raise Conflict("access denied")
         with self.tx() as db:
-            rows=db.execute("SELECT * FROM envelope WHERE context=? AND peer=? AND canonical_id IS NOT NULL AND deleted IS NULL ORDER BY created,sequence",(context,recipient))
+            rows=db.execute("SELECT * FROM envelope WHERE context=? AND peer=? AND canonical_id IS NOT NULL AND deleted IS NULL AND created>? ORDER BY created,sequence",(context,recipient,int(time.time())-RETENTION_SECONDS))
             out=[]
             for row in rows:
                 envelope=json.loads(row["payload"])
@@ -169,6 +189,9 @@ class Journal:
         if type(cutoff) is not int or cutoff>now-90*86400:
             raise Conflict("retention floor")
         with self.tx() as db:
+            db.execute("""UPDATE notice SET state='cancelled',lease_until=0,lease_token=NULL
+                WHERE state='pending' AND event_id IN
+                (SELECT canonical_id FROM envelope WHERE created<=? OR deleted IS NOT NULL)""",(cutoff,))
             return db.execute("UPDATE envelope SET payload=NULL,deleted=? WHERE created<=? AND deleted IS NULL",(now,cutoff)).rowcount
 
     def claim_notice(self, now, lease=60):
@@ -176,6 +199,10 @@ class Journal:
         if not 1<=lease<=300:
             raise ValueError("lease")
         with self.tx() as db:
+            db.execute("""UPDATE notice SET state='cancelled',lease_until=0,lease_token=NULL
+                WHERE state='pending' AND event_id IN
+                (SELECT canonical_id FROM envelope WHERE deleted IS NOT NULL OR created<=?)""",
+                (now-RETENTION_SECONDS,))
             row=db.execute("SELECT * FROM notice WHERE state='pending' AND next_attempt<=? AND lease_until<=? ORDER BY next_attempt,event_id,channel LIMIT 1",(now,now)).fetchone()
             if not row:
                 return None

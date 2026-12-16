@@ -59,7 +59,12 @@ def test_recheck_scope_after_restart_delete_and_replacement(tmp_path,monkeypatch
     pair=["guest","host"]
     monkeypatch.setattr(worker,"current_pair",lambda context,a,b,ordered=False:
                         context=="booking" and [a,b]==pair)
+    blocked=[False]
+    monkeypatch.setattr(worker,"canonical_unblocked",lambda a,b: not blocked[0])
     assert worker.eligible_notice(Journal(path),event,"host")
+    blocked[0]=True
+    assert not worker.eligible_notice(Journal(path),event,"host")
+    blocked[0]=False
     assert not worker.eligible_notice(journal,event,"guest")
     pair[1]="replacement"
     assert not worker.eligible_notice(journal,event,"host")
@@ -67,6 +72,7 @@ def test_recheck_scope_after_restart_delete_and_replacement(tmp_path,monkeypatch
     with journal.tx() as db:
         db.execute("UPDATE envelope SET deleted=1,payload=NULL")
         db.execute("INSERT INTO notice_scope VALUES('booking-event','booking','guest','host')")
+        db.execute("INSERT INTO notice_kind VALUES('booking-event','booking_updated')")
     assert not worker.eligible_notice(journal,event,"host")
     assert worker.eligible_notice(journal,"booking-event","guest")
     assert not worker.eligible_notice(journal,"booking-event","unknown")

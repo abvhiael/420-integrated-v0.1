@@ -39,4 +39,4 @@ COPY services/420bnb/discovery_consumer_service.py /app/discovery_consumer_servi
 COPY services/420bnb/discovery_transport.py /app/discovery_transport.py
 USER bnb
 EXPOSE 8080
-CMD ["uvicorn","api:app","--host","0.0.0.0","--port","8080","--no-proxy-headers"]
+CMD ["uvicorn","api:app","--host","0.0.0.0","--port","8080","--no-proxy-headers","--no-access-log"]

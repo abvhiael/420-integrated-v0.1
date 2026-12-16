@@ -13,9 +13,28 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from communication_binding import binding, unique
 from communication_transport import encode, need, validate, binary
 from messenger_chain import Chain, addr
-from messenger_journal import Journal, digest
+from messenger_journal import Journal, digest, erase_envelope, RETENTION_SECONDS
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+from fastapi.exceptions import RequestValidationError
+
+@app.exception_handler(RequestValidationError)
+async def private_validation_error(request, exc):
+    # FastAPI's default error serialization includes the rejected input.
+    return JSONResponse({"detail":"INVALID_PRIVATE_REQUEST"},status_code=422,
+                        headers={"Cache-Control":"no-store"})
+
+@app.middleware("http")
+async def private_response_boundary(request, call_next):
+    try:
+        response = await call_next(request)
+    except Exception:
+        # Never let an exception containing a private request reach ASGI logs.
+        response = JSONResponse({"detail":"PRIVATE_SERVICE_UNAVAILABLE"},status_code=503)
+    response.headers["Cache-Control"]="no-store"
+    return response
+
 ACTIONS = dict(register="MANAGE_ENDPOINT",rotate="MANAGE_ENDPOINT",revoke="MANAGE_ENDPOINT",
                devices="MANAGE_ENDPOINT",block="SET_BLOCK",send="SEND_MESSAGE",ack="ACK_MESSAGE",
                keys="SEND_MESSAGE",inbox="ACK_MESSAGE",history="SEND_MESSAGE",
@@ -139,7 +158,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
             db.execute("INSERT OR REPLACE INTO preference VALUES(?,?,?)",(actor,p["notifications"],p["mail"]))
         return done()
     if op == "block":
-        if chain.read("blocks","blocked(address,address)",a,b)==[int(p["blocked"])]:
+        if all(chain.read("blocks","blocked(address,address)",a,b,at=at)==[int(p["blocked"])] for at in (chain.pin,"latest")):
             return done()
         return pending(chain.transaction("blocks","setBlocked(address,address,bool)",a,b,int(p["blocked"])))
     context_hash = "0x"+digest(["420BnB/v1",context])
@@ -154,8 +173,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
                 db.execute("INSERT OR IGNORE INTO abuse(id,reporter,canonical_id,reason,created) VALUES(?,?,?,?,?)",
                            (case,actor,row[0],p["reason"],int(time.time())))
                 return done(case_id=case)
-            db.execute("UPDATE envelope SET deleted=?,payload=NULL WHERE canonical_id=? AND deleted IS NULL",
-                       (int(time.time()),row[0]))
+            erase_envelope(db,row[0],int(time.time()))
         return done()
     if op in ("request","accept","close"):
         def confirmed_transition(state):
@@ -323,9 +341,12 @@ def receive(request:Request, body:dict):
 def moderate(journal, keys, body):
     """A moderator may inspect report metadata and resolve a case, never fetch ciphertext."""
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    need(type(body) is dict and set(body)=={"claims","signature"})
     claims = body["claims"]
     need(set(claims)=={"schema","moderator","expires","nonce","operation","case_id"})
     need(claims["schema"]=="420Messenger/moderation/v1")
+    from communication_transport import token
+    need(token(claims["nonce"]))
     now=int(time.time())
     need(type(claims["expires"]) is int and now<claims["expires"]<=now+60)
     key=Ed25519PublicKey.from_public_bytes(binary(keys[claims["moderator"]],32,32))
@@ -341,7 +362,11 @@ def moderate(journal, keys, body):
             return {"cases":[dict(x) for x in db.execute(
                 "SELECT id,canonical_id,reason,created,state FROM abuse WHERE state='open' ORDER BY created LIMIT 100")]}
         need(op in ("dismissed","upheld"))
+        case=db.execute("SELECT canonical_id FROM abuse WHERE id=? AND state='open'",(claims["case_id"],)).fetchone()
+        need(case)
         need(db.execute("UPDATE abuse SET state=? WHERE id=? AND state='open'",(op,claims["case_id"])).rowcount==1)
+        if op=="upheld":
+            erase_envelope(db,case[0],now)
         return {"state":op}
 
 

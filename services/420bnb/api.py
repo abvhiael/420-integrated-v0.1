@@ -23,8 +23,13 @@ from pricing import quote_breakdown
 from travel_location import resolve_public_place, TravelLocationUnavailable
 from fastapi import FastAPI, Header, HTTPException, Response
 from pydantic import BaseModel, Field
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 app = FastAPI(title="420BnB", version="0.1.0")
+@app.exception_handler(RequestValidationError)
+async def redact_invalid_request(request, exc):
+    return JSONResponse({"detail":"INVALID_REQUEST"},status_code=422)
 @app.middleware("http")
 async def bounded_api_security_headers(request,call_next):
     """Prevent API data caching, MIME sniffing and browser framing.
@@ -40,7 +45,7 @@ async def bounded_api_security_headers(request,call_next):
         logging.getLogger("bnb.operations").error("api_request_failed",extra={
             "route_template":"unhandled","http_method":request.method,
             "request_id":trace_id})
-        raise
+        response=JSONResponse({"detail":"SERVICE_UNAVAILABLE"},status_code=503)
     route=request.scope.get("route")
     template=getattr(route,"path", "unmatched")
     # No raw URL, token, guest identity, private address or request body is logged.

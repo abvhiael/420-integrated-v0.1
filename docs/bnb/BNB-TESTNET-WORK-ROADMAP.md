@@ -221,6 +221,8 @@ Repository candidate: manifest-bound nonce-signed Travel discovery, revisioned a
 
 Deployment remains open. Repository acceptance is tracked in the [R15.9 communication register](BNB-R15-COMMUNICATION-BOUNDARY.md#r159--integrated-acceptance-register).
 
+**R15.3 repository delivery qualification:** PR #1694, source `ea4b3cf`, authenticated communication run 49678820389 and Mail Audit run 49678820537 passed. Actual journal-to-canonical-handler message delivery is qualified locally, including TLS, signed terminal receipts, durable inboxes, interrupted acknowledgments, preference retry and duplicate suppression. Booking eligibility and finalized commitments are fixture-controlled; unmocked booking authority and actual conversation lifecycle terminal delivery remain explicitly open in R15.9. The official provider and deployed service acceptance remain under T-BNB-R15-DELIVERY. Evidence is retained on `evidence/bnb-r15-3-ea4b3cf` and in the owner's verified ZIP archive. R15.3 delivery implementation is closed on merge without waiving these outstanding integration and testnet gates.
+
 
 #### Mandatory BNB-R15 official-testnet release gates (owner direction, 2026-12-14)
 

@@ -75,6 +75,7 @@ func (s *ClassicSessions) HistoryForGame(ctx context.Context,viewer,game string)
   for _,score:=range scores{if score<0||score>10000{return ClassicHistory{},ErrUnavailable}}
   if game==EuchreGameID{if v.SeatCount!=4||len(scores)!=2{return ClassicHistory{},ErrUnavailable};scores=[]int64{scores[0],scores[1],scores[0],scores[1]}}
   variantID:=""
+  if game==GoFishGameID{if gfFormat(visible.Variant)==0||len(scores)!=v.SeatCount{return ClassicHistory{},ErrUnavailable};variantID=visible.Variant}
   if game==DominoesGameID{var err error;variantID,err=visible.Config.Format();if err!=nil||visible.Config.SeatCount!=v.SeatCount||len(scores)!=dmTeamCount(visible.Config){return ClassicHistory{},ErrUnavailable};expanded:=make([]int64,v.SeatCount);for i:=range expanded{expanded[i]=scores[dmTeam(visible.Config,i)]};scores=expanded}
   if game=="labyrinth-cribbage"{
    switch visible.Variant{

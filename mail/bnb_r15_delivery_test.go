@@ -34,7 +34,9 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	}
 	dir := t.TempDir()
 	active := filepath.Join(dir, "active")
-	if err := os.Mkdir(active, 0700); err != nil { t.Fatal(err) }
+	if err := os.Mkdir(active, 0700); err != nil {
+		t.Fatal(err)
+	}
 	var stateMu sync.Mutex
 	guest, host := os.Getenv("R15_GUEST_420Mail"), os.Getenv("R15_HOST_420Mail")
 	ids := testIDs{"notices.420": true, guest: true, host: true}
@@ -51,7 +53,8 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		t.Fatal(err)
 	}
 	provider := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		stateMu.Lock(); defer stateMu.Unlock()
+		stateMu.Lock()
+		defer stateMu.Unlock()
 		data, err := io.ReadAll(io.LimitReader(r.Body, 4096))
 		var req map[string]string
 		if err != nil || json.Unmarshal(data, &req) != nil || req["id"] != r.Header.Get("Idempotency-Key") || len(req["id"]) != 64 || r.Header.Get("Authorization") != "Bearer "+strings.Repeat("p", 32) {
@@ -118,7 +121,8 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		f.Close()
 	}
 	mailServer := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		stateMu.Lock(); defer stateMu.Unlock()
+		stateMu.Lock()
+		defer stateMu.Unlock()
 		HTTPHandler{Service: restart()}.ServeHTTP(w, r)
 	}))
 	defer mailServer.Close()
@@ -132,20 +136,45 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	// Test-only control endpoint: quiesce actual service handlers and switch
 	// to the restored durable state before retrying pending deliveries.
 	control := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != "POST" || r.Header.Get("Authorization") != "Bearer "+hex.EncodeToString(digest[:]) { w.WriteHeader(403); return }
-		stateMu.Lock(); defer stateMu.Unlock()
-		if active != filepath.Join(dir,"active") { w.WriteHeader(409); return }
-		restored := filepath.Join(dir,"restored")
-		if err := os.Mkdir(restored,0700); err != nil { w.WriteHeader(500); return }
+		if r.Method != "POST" || r.Header.Get("Authorization") != "Bearer "+hex.EncodeToString(digest[:]) {
+			w.WriteHeader(403)
+			return
+		}
+		stateMu.Lock()
+		defer stateMu.Unlock()
+		if active != filepath.Join(dir, "active") {
+			w.WriteHeader(409)
+			return
+		}
+		restored := filepath.Join(dir, "restored")
+		if err := os.Mkdir(restored, 0700); err != nil {
+			w.WriteHeader(500)
+			return
+		}
 		entries, err := os.ReadDir(active)
-		if err != nil { w.WriteHeader(500); return }
+		if err != nil {
+			w.WriteHeader(500)
+			return
+		}
 		for _, entry := range entries {
-			if entry.IsDir() { w.WriteHeader(500); return }
-			data, err := os.ReadFile(filepath.Join(active,entry.Name()))
-			if err != nil { w.WriteHeader(500); return }
-			if err := os.WriteFile(filepath.Join(restored,entry.Name()),data,0600); err != nil { w.WriteHeader(500); return }
-			check, err := os.ReadFile(filepath.Join(restored,entry.Name()))
-			if err != nil || sha256.Sum256(data) != sha256.Sum256(check) { w.WriteHeader(500); return }
+			if entry.IsDir() {
+				w.WriteHeader(500)
+				return
+			}
+			data, err := os.ReadFile(filepath.Join(active, entry.Name()))
+			if err != nil {
+				w.WriteHeader(500)
+				return
+			}
+			if err := os.WriteFile(filepath.Join(restored, entry.Name()), data, 0600); err != nil {
+				w.WriteHeader(500)
+				return
+			}
+			check, err := os.ReadFile(filepath.Join(restored, entry.Name()))
+			if err != nil || sha256.Sum256(data) != sha256.Sum256(check) {
+				w.WriteHeader(500)
+				return
+			}
 		}
 		active = restored
 		w.WriteHeader(204)
@@ -175,7 +204,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 	}
 	files, err := filepath.Glob(filepath.Join(active, "provider-*"))
-	if active != filepath.Join(dir,"restored") || err != nil || len(files) != 2 || notify.Count() != 2 {
+	if active != filepath.Join(dir, "restored") || err != nil || len(files) != 2 || notify.Count() != 2 {
 		t.Fatal("duplicate or missing canonical delivery")
 	}
 }

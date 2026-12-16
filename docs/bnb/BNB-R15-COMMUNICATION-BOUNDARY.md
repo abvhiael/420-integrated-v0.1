@@ -2,7 +2,7 @@
 
 BnB owns booking context and current participant eligibility, not Messenger endpoint keys, consent, blocks, encrypted envelope sequencing or delivery receipts. The participant-scoped messenger authorization endpoint returns context and peer subject only; it is not a capability grant. Canonical Wallet authorization and Messenger conversation acceptance are separately required. No delegated property manager receives peer context. Current controller and active account checks apply. Production legacy plaintext endpoints fail closed.
 
-420Notifications owns consent and private delivery; the current native API is scoped to 420Bet and must not be impersonated by BnB. 420Mail owns verified recipient routing and delivery. Neither service may receive message plaintext, private addresses, financial details, credentials or identity documents. Indexer and analytics must not receive private communication context.
+420Notifications owns consent and private delivery; its dedicated signed BnB communication handler is distinct from the native 420Bet API. 420Mail owns verified recipient routing and delivery through its dedicated signed BnB communication handler. Neither service may receive message plaintext, private addresses, financial details, credentials or identity documents. Indexer and analytics must not receive private communication context.
 
 ## Repository acceptance
 
@@ -27,10 +27,10 @@ This is a reconstruction from the requested work and earlier acceptance summary.
 | 11 | Replacement history isolation | Pass. Re-enrollment after revocation excluded earlier messages. |
 | 12 | Delivery acknowledgment | Pass in local EVM. Signed delivery preceded read acknowledgment. |
 | 13 | Read acknowledgment | Pass in Chromium. Each participant saw the counterparty's read receipt. |
-| 14 | Notifications | Partial. TLS directory resolution, provider outage, altered signature and retry passed separately. End-to-end journal dispatch remains open. |
-| 15 | Mail | Partial. Both durable test inboxes contained one item after retry and signed acknowledgment. Directory and inbox tests ran separately. |
-| 16 | Consent and preferences | Partial. SQL consent, revision mismatch and revocation passed. Live preference changes during a provider retry remain open. |
-| 17 | Conversation lifecycle | Partial. Local request, acceptance and closure passed. Both-channel terminal receipts remain open. |
+| 14 | Notifications | Pass for local canonical message delivery: actual journal, signed manifest, TLS service handler, PostgreSQL recipient directory and signed fixture-provider receipt, including interrupted acknowledgment and duplicate suppression. Official provider delivery remains a testnet gate. |
+| 15 | Mail | Pass for local canonical message delivery: actual journal, TLS handler, signed receipts, PostgreSQL directory and durable guest/host test inboxes, one message per recipient after retry. Production mailbox access and deployed service delivery remain subject to release acceptance. |
+| 16 | Consent and preferences | Pass for local worker preference changes and retry against both actual handlers, plus component directory and provider checks. Current booking eligibility is fixture-controlled in the integrated delivery harness; complete unmocked cross-service booking authority acceptance remains open. |
+| 17 | Conversation lifecycle | Partial. Local request, acceptance and closure passed. Both-channel terminal receipts for actual lifecycle transitions have not been demonstrated by the R15.3 message-delivery harness. |
 | 18 | Blocking and moderation | Partial. EVM blocking, reports, deletion and signed review passed separately. Combined moderation and retention remain open. |
 | 19 | Duplicate and replay rejection | Pass. Conflicting ciphertext was rejected and retry did not duplicate received messages. |
 | 20 | Browser interruption | Pass for document reload with retained IndexedDB. Cold browser restart remains open. |
@@ -39,6 +39,12 @@ This is a reconstruction from the requested work and earlier acceptance summary.
 | 23 | Plaintext leakage | Partial. Default plaintext rejection and encrypted payload tests passed. Complete log and projection audit remains open. |
 | 24 | Responsive authenticated Chromium | Pass for the Messenger component at 1280, 768 and 375 pixels. Actual BnB HTTP requests used separate signed sessions. Full-page acceptance remains open. |
 | 25 | Cross-service security | Partial. Shared security, authority, TLS and recovery tests ran. A single integrated service run and final CI qualification remain open. |
+
+### R15.3 — Canonical delivery qualification and scope
+
+PR #1694, qualified source `ea4b3cff115e83dc7ee74693f54d4bad7c991dd5`, passed the delivery-scoped authenticated communication run [49678820389](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49678820389) and Mail Audit run [49678820537](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49678820537). The repository integration uses the actual Python Messenger journal, worker and signed exchange client; actual TLS Mail and Notifications HTTP handlers; disposable PostgreSQL Identity views; durable Mail mailbox state; and a signed, idempotent fixture Notifications provider. Both directions, lost authenticated acknowledgments, journal reopen, preference changes, terminal receipt reconciliation and exactly-once delivery were exercised. Worker-level eligibility retry is separately exercised with controlled policy decisions. The integrated harness uses fixture-controlled booking eligibility and finalized commitment verification, local identity/storage adapters, a fixture indexer probe and a TLS routing adapter. It does not demonstrate actual on-chain lifecycle transitions reaching both delivery channels, live booking-authority revocation during delivery, deployed Wallet or external provider acceptance, or coordinated production service restoration. Those limitations are not waived by the successful local tests.
+
+Permanent evidence: [repository evidence branch](https://github.com/abvhiael/420-integrated-v0.1/tree/evidence/bnb-r15-3-ea4b3cf); original [artifact 16943339699](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49678820389/artifacts/16943339699), independently verified ZIP SHA-256 `4b0f293af5b97b69b2e7b1bc45718ed92e486ec56af4e3ddd7853dd20a020078`, all nine internal checksums verified. Original ZIP retained in the owner file Library as `BNB-R15.3-ea4b3cf-qualification.zip`. R15.1/R15.2 evidence is unchanged. The R15.3 delivery implementation is locally qualified for the exercised scenarios; outstanding integrated acceptance remains explicitly recorded in R15.9 and official-testnet release gates remain open.
 
 ## Runtime bindings
 

@@ -48,6 +48,26 @@ def copy_state(source, destination):
         p.chmod(0o700 if p.is_dir() else 0o600)
 
 
+def postgres_env(dsn):
+    """Use parsed libpq connection parameters; never expose a DSN in argv."""
+    from psycopg.conninfo import conninfo_to_dict
+    params = conninfo_to_dict(dsn)
+    allowed = {"host":"PGHOST","hostaddr":"PGHOSTADDR","port":"PGPORT",
+               "dbname":"PGDATABASE","user":"PGUSER","password":"PGPASSWORD",
+               "sslmode":"PGSSLMODE","sslrootcert":"PGSSLROOTCERT",
+               "sslcert":"PGSSLCERT","sslkey":"PGSSLKEY",
+               "channel_binding":"PGCHANNELBINDING","connect_timeout":"PGCONNECT_TIMEOUT",
+               "passfile":"PGPASSFILE","sslcrl":"PGSSLCRL"}
+    if set(params) - set(allowed) or not params.get("dbname") or not params.get("host"):
+        raise ValueError("unsupported recovery connection")
+    if params.get("sslmode",os.environ.get("PGSSLMODE")) != "verify-full":
+        raise ValueError("verified TLS required")
+    env = {k:v for k,v in os.environ.items() if not k.startswith("PG") or k in allowed.values()}
+    env.update({allowed[k]:v for k,v in params.items()})
+    env["PGSSLMODE"]="verify-full"
+    return env
+
+
 def capture(root, dsn, journal, notifications, mail):
     root = Path(root)
     root.mkdir(mode=0o700)
@@ -55,7 +75,7 @@ def capture(root, dsn, journal, notifications, mail):
         # PGDATABASE is passed through the environment, not process arguments.
         subprocess.run(["pg_dump", "--format=custom", "--no-owner", "--no-acl",
                         "--file="+str(root/"bnb.dump")], check=True,
-                       env=dict(os.environ, PGDATABASE=dsn))
+                       env=postgres_env(dsn), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         (root/"bnb.dump").chmod(0o600)
         snapshot(journal, root/"messenger.db")
         copy_state(notifications, root/"notifications")
@@ -102,8 +122,8 @@ def restore(root, expected, target, dsn):
                 raise ValueError("invalid restored journal")
         # libpq consumes a connection string in PGDATABASE when dbname is omitted.
         subprocess.run(["pg_restore","--exit-on-error","--single-transaction",
-                        "--no-owner","--no-acl","--dbname="+dsn,str(root/"bnb.dump")],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        "--no-owner","--no-acl",str(root/"bnb.dump")],
+                       env=postgres_env(dsn), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return target
     except BaseException:
         shutil.rmtree(target)

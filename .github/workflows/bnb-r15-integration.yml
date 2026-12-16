@@ -122,8 +122,8 @@ jobs:
             sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
             printf '%s\n' 'Inherited browser and attachment qualification: run 49694933490 artifact 16953232655 source a193664513f533d49208d965bbbca7542722c0fa' > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" | tee evidence-r15/registry.log
-            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             export R15_CANONICAL_DELIVERY=yes
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log
             go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
             python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log

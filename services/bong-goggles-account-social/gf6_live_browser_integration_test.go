@@ -67,8 +67,10 @@ func TestGF6AuthenticatedBrowser(t *testing.T){
  output,e:=cmd.CombinedOutput()
  if e!=nil{t.Fatalf("Chromium: %v\n%s",e,output)}
  t.Logf("%s",output)
+ expected:=3
+ if os.Getenv("GF6_BROWSER_SEATS")=="4"{expected=1}
  var count int
- if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_sessions WHERE game_id='go-fish'").Scan(&count);e!=nil||count!=3{t.Fatal("expected three persisted matches",count,e)}
+ if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_sessions WHERE game_id='go-fish'").Scan(&count);e!=nil||count!=expected{t.Fatal("unexpected persisted match count",count,expected,e)}
  rows,e:=store.DB.Query("SELECT id FROM bg_account_social.classic_sessions WHERE game_id='go-fish'");if e!=nil{t.Fatal(e)}
  var ids []string
  for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();t.Fatal(e)};ids=append(ids,id)}

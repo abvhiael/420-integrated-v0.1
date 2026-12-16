@@ -12,7 +12,8 @@ async function open(i,width,height){const context=await browser.newContext({view
 async function read(p,id){const r=await p.request.get(api+'/classic-sessions/'+id);assert.equal(r.status(),200);return (await r.json()).session;}
 async function poll(fn,timeout=30000){const end=Date.now()+timeout;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,250));}throw Error('condition timed out');}
 try{
-for(const n of [2,3,4]){const variant='best-of-1';
+const selected=process.env.GF6_BROWSER_SEATS==='4'?[4]:[2,3,4];
+for(const n of selected){const variant='best-of-1';
  scenario=[2,3,4].indexOf(n);
  const human=n===2?1:2;
  const width=n===2?1366:n===3?768:390,height=n===2?768:n===3?1024:844;
@@ -41,21 +42,27 @@ for(const n of [2,3,4]){const variant='best-of-1';
  const msg='GF6 '+n+' <script>literal</script>';await host.locator('.gf-network-chat textarea').fill(msg);await host.locator('.gf-network-chat').getByRole('button',{name:'Send',exact:true}).click();
  for(const peer of peers){await peer.page.locator('.classic-room-chat li').filter({hasText:msg}).waitFor();assert.equal(await peer.page.locator('.classic-room-chat li script').count(),0);}
  assert.equal((await outsider.page.request.get(roomPath+'/chat')).status(),404);
- let last=null,actions=0;const end=Date.now()+7*60*1000;
+ let last=null,actions=0,observed=null;const attempted=new Map();const end=Date.now()+7*60*1000;
  while(Date.now()<end){
-  const s=await read(host,id);if(s.status!=='active'){assert.equal(s.status,'finished');assert.equal(s.privateView.books.flat().length,13);last=s;break;}
+  const s=await read(host,id);observed={sequence:s.sequence,turn:s.turnSeat,pond:s.privateView.pondCount,books:s.privateView.books.map(b=>b.length),sizes:s.privateView.sizes,actions};if(s.status!=='active'){assert.equal(s.status,'finished');assert.equal(s.privateView.books.flat().length,13);last=s;break;}
   if(s.turnSeat>=human){await host.waitForTimeout(500);continue;}
   const p=peers[s.turnSeat].page, own=await read(p,id),v=own.privateView;if(own.sequence!==s.sequence)continue;
   await poll(async()=>Number(await p.locator('.gf-local-frame').getAttribute('data-revision',{timeout:2500}))===v.revision);
   if(v.betweenGames){await p.getByRole('button',{name:'Next game',exact:true}).click();continue;}
-  const card=v.hand[0];assert.ok(card);const [rank,suit]=card.split(':');const target=v.sizes.findIndex((x,i)=>i!==s.turnSeat&&x>0);assert.ok(target>=0);
+  // Choose using only the acting player's hand and public counts. Rotate
+  // through every legal rank/target pair rather than repeatedly asking
+  // the first opponent for a rank known to have missed.
+  const options=[];for(const rank of new Set(v.hand.map(c=>c.split(':')[0])))for(let target=0;target<v.players;target++)if(target!==s.turnSeat&&v.sizes[target]>0)options.push({rank,target,count:v.hand.filter(c=>c.startsWith(rank+':')).length});
+  assert.ok(options.length);const key=o=>s.turnSeat+':'+o.rank+':'+o.target;
+  options.sort((a,b)=>(attempted.get(key(a))??-1)-(attempted.get(key(b))??-1)||b.count-a.count||a.target-b.target||a.rank.localeCompare(b.rank));
+  const {rank,target}=options[0],card=v.hand.find(c=>c.startsWith(rank+':')),suit=card.split(':')[1];attempted.set(key(options[0]),v.revision);
   await p.getByRole('button',{name:'Select '+rank+' of '+suit,exact:true}).click();
   await p.getByRole('button',{name:new RegExp('Ask Player '+(target+1)+' ·')}).click();
   const response=p.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/classic-sessions/'+id+'/action'));
   await p.getByRole('button',{name:'Ask for rank',exact:true}).click();const r=await response;assert.equal(r.status(),200);const body=r.request().postDataJSON(),data=await r.json();assert.equal(data.acknowledgement.requestId,body.requestId);actions++;
   if(actions===1){const repeat=await p.request.post(api+'/classic-sessions/'+id+'/action',{data:body});assert.equal(repeat.status(),200);assert.equal((await repeat.json()).acknowledgement.sequence,data.acknowledgement.sequence);await p.reload();await ready(p);}
  }
- assert.ok(last&&actions>0,'complete mixed match required');
+ assert.ok(last&&actions>0,'complete mixed match required: '+JSON.stringify(observed));
  for(let i=0;i<human;i++){await poll(async()=>await peers[i].page.locator('.gf-local-frame').getAttribute('data-phase')==='finished');await peers[i].page.screenshot({path:out+'/'+n+'-'+i+'.png',fullPage:true});}
  await host.goto(base+'/account/games');await host.locator('[data-gf-my-games] a[href="/games/go-fish/play?session='+id+'"]').waitFor();
  console.log('GF6 BROWSER PASS seats='+n+' variant='+variant+' humans='+human);

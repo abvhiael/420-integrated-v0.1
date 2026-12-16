@@ -43,6 +43,7 @@ export function validateRuntimeConfig(input){
     dominoesRestricted:dmProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.dominoesRestricted===true&&input.socialApiUrl!=null,
     crazyEightsRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.crazyEightsRestricted===true&&input.socialApiUrl!=null,
     euchreRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.euchreRestricted===true&&input.socialApiUrl!=null,
+    goFishRestricted:environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.goFishRestricted===true&&input.socialApiUrl!=null,
     rollinStonedProduction:rsProduction,
     rollinStonedRestricted:rsProduction||environment!=='production'&&roomsOn&&input.features?.classicCommunications===true&&input.features?.rollinStonedRestricted===true&&input.socialApiUrl!=null,
     checkersProduction:false,

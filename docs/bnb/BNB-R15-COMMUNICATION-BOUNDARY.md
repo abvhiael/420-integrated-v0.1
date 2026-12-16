@@ -16,13 +16,13 @@ This is a reconstruction from the requested work and earlier acceptance summary.
 | --- | --- | --- |
 | 01 | Guest sends to host | Pass. Chromium decrypted the message in an independent host context. |
 | 02 | Host replies to guest | Pass. The reverse flow uses separate signed sessions and device keys. |
-| 03 | Encrypted binary transfer | Pass up to 24 KiB. Chromium compared downloaded bytes after response loss and restoration. Chunked large-file transfer remains open. |
-| 04 | Wallet provenance and signing | Partial. Local factory creation, ownership and SmartAccount execution passed. The canonical encrypted-vault Wallet signer and approval modules passed on 3e8d87f5. Packaged extension acceptance remains open. |
+| 03 | Encrypted binary transfer | Pass. Full-page Chromium recovered 192 KiB and 1 MiB chunked transfers with byte comparison in run 49900758333. |
+| 04 | Wallet provenance and signing | Pass locally. Full-page packaged Wallet signing, SmartAccount execution, rejection, account/network changes and exactly-once recovery passed in run 49900758333. |
 | 05 | Delegation and revocation | Pass. Canonical delegated SmartAccount browser execution, missing/wrong capability, expiry and revocation passed in run 49462081365. |
 | 06 | Unauthorized access | Pass. Revoked session returned 401. An authenticated nonparticipant was denied both context and operations. |
 | 07 | Cross-booking isolation | Pass. Two simultaneous bookings with separate hosts rejected cross-booking access in both directions. |
-| 08 | Independent device synchronization | Partial. Two host devices each received one copy after retry. Full sent-history synchronization remains open. |
-| 09 | Concurrent device revisions | Partial. A stale write reverted. Two simultaneous independent Wallet writers remain to be exercised. |
+| 08 | Independent device synchronization | Pass. Full-page independent bidirectional sent history and exactly-once recovery passed in run 49900758333. |
+| 09 | Concurrent device revisions | Pass. Full-page simultaneous writers and concurrent endpoint registration, rotation and revocation passed in run 49900758333. |
 | 10 | Interrupted rotation | Pass. Chromium retried after response loss and reload and decrypted pre-rotation history. |
 | 11 | Replacement history isolation | Pass. Re-enrollment after revocation excluded earlier messages. |
 | 12 | Delivery acknowledgment | Pass in local EVM. Signed delivery preceded read acknowledgment. |
@@ -37,7 +37,7 @@ This is a reconstruction from the requested work and earlier acceptance summary.
 | 21 | Backend restore | Partial. Restored Messenger journal passed integrity and attachment checks. Isolated four-store restoration and actual TLS handler state restoration passed in separate local exercises; post-snapshot tombstone reconciliation and deployed provider recovery remain open. |
 | 22 | PostgreSQL persistence | Pass for 32 BnB migrations, TLS service reader checks and account revocation. |
 | 23 | Plaintext leakage | Partial. Default plaintext rejection and encrypted payload tests passed. Complete log and projection audit remains open. |
-| 24 | Responsive authenticated Chromium | Pass for the Messenger component at 1280, 768 and 375 pixels. Actual BnB HTTP requests used separate signed sessions. Full-page acceptance remains open. |
+| 24 | Responsive authenticated Chromium | Full application at 1280, 768 and 375 pixels with actual signed Identity session establishment passed the exercised responsive and participant checks in run 49900758333. Final closure/sign-out qualification pending. |
 | 25 | Cross-service security | Partial. Shared security, authority, TLS and recovery tests ran. A single integrated service run and final CI qualification remain open. |
 
 ### R15.3 — Canonical delivery qualification and scope
@@ -75,3 +75,9 @@ Messenger clients submit setEndpointAtRevision for registration, rotation and re
 ### R15.4 — Recovery and privacy qualification (open)
 
 The recovery CLI `communication_recovery.py` captures a quiesced PostgreSQL dump, Messenger SQLite journal, Notifications provider state and Mail state into a restricted directory. Retain the manifest SHA-256 independently; restore only into a new directory and an empty TLS-verified database. The operator must stop all writers, retain independent provider and storage keys, and reconcile current authority, retention tombstones and receipts before resuming traffic. Never upload private recovery archives as CI artifacts. Local run 49715021456 passed archive integrity, isolated PostgreSQL restoration, tamper rejection and deleted-message/stale-lease preservation. Provider and Mail state in that exercise were representative files. The additional TLS service-state restoration exercise passed in run 49716250753, source 5b5bd15bc19fb2531098107a66daa490ae075256, artifact 16962751233. Run 49720924647, source 482e932e930667ddb1bba7de92afeace282f59ca, passed browser/device recovery and private ingress, Search and Analytics admission tests. API exception redaction and raw access-log suppression are added for focused qualification. Indexer runtime exclusion and deployed telemetry collection remain explicitly unverified. External provider and encrypted offsite recovery remain release gates. R15.4 is not closed by this record.
+
+### R15.5 — Full application-page qualification (open)
+
+The guest area now exposes its own authenticated booking requests and encrypted conversation entry point; the hosting area loads host requests only. Session changes fence stale booking and reservation responses. The Chromium harness serves the unchanged application document from `web/bnb/index.html`, verifies signed Identity sessions using the actual form, discovers the packaged Wallet, and enters the conversation from the actual authorized booking list. Acceptance requires both roles, preference persistence, encrypted messages and receipts, device lifecycle, attachment integrity and recovery, and conversation closure/sign-out. Existing R15.4 backend evidence is retained. This entry is not a qualification result.
+
+Full-page run 49900758333 (source `fbeb19a2a64c5c9865da324a16340aa6efbc497c`, artifact 17048876781) passed all exercised scenarios preceding final closure, including Identity revocation; the run itself failed at closure. The focused continuation reopens the same host Wallet profile to renew its disposable lease without modifying keys or production authorization. Closure and sign-out remain pending until the focused run passes. Runtime accessibility passed in run 49888560564. No external testnet or unmocked lifecycle delivery acceptance is inferred.

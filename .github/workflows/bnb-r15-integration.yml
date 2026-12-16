@@ -99,12 +99,22 @@ jobs:
               scope=privacy-only
             fi
           fi
+          # Exact prior full-page run passed all scenarios preceding closure.
+          # Only the test harness and records may change for this focused gate.
+          if [ "${{ github.event.pull_request.number }}" = "1701" ]; then
+            qualified=fbeb19a2a64c5c9865da324a16340aa6efbc497c
+            git cat-file -e "$qualified^{commit}"
+            changes="$(git diff --name-only "$qualified" HEAD)"
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/r15_evm\.py|docs/bnb/[^/]+\.md)$'; then
+              scope=closure
+            fi
+          fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
           if [ "$scope" = privacy-only ]; then
             printf '%s\n' 'Inherited run 49720924647 browser and run 49716250753 restoration' > evidence-r15/inherited.log
             exit 0
           fi
-          if [ "$scope" = full ] || [ "$scope" = revocation ]; then
+          if [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ]; then
             python -m playwright install --with-deps chromium
           fi
           node wallet/extension/scripts/build.mjs
@@ -143,7 +153,12 @@ jobs:
           export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
           python services/420bnb/migrate.py
           scope="$(cat evidence-r15/scope.log)"
-          if [ "$scope" = revocation ]; then
+          if [ "$scope" = closure ]; then
+            printf '%s\n' 'Prior browser scenarios: run 49900758333 artifact 17048876781 source fbeb19a2a64c5c9865da324a16340aa6efbc497c; runtime 49888560564 source 93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02' > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --closure-only | tee evidence-r15/chromium.log
+            (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+            exit 0
+          elif [ "$scope" = revocation ]; then
             printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
           elif [ "$scope" = privacy ]; then

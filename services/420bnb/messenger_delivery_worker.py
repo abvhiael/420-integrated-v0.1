@@ -104,19 +104,42 @@ def current_pair(context, first, second, *, ordered=False):
     return row==(first,second) or (not ordered and row==(second,first))
 
 
+def canonical_unblocked(first, second):
+    """Fail closed against both finalized and latest canonical block state."""
+    import json
+    from pathlib import Path
+    from communication_binding import binding, unique
+    from messenger_service import verify_chain_binding
+    from messenger_chain import Chain
+    config=json.loads(Path("/run/secrets/messenger.json").read_bytes(),object_pairs_hook=unique)
+    verify_chain_binding(config,binding("messenger"))
+    chain=Chain(config)
+    accounts=chain.resolve_participants((first,second))
+    a,b=accounts[first],accounts[second]
+    if a==b:
+        return False
+    for account in (a,b):
+        chain.verify_account(account)
+    return all(chain.read("blocks","blocked(address,address)",x,y,at=at)==[0]
+               for at in (chain.pin,"latest") for x,y in ((a,b),(b,a)))
+
+
 def eligible_notice(journal, event, recipient):
     with journal.tx() as db:
-        message=db.execute("""SELECT context,actor,peer FROM envelope
-            WHERE canonical_id=? AND peer=? AND deleted IS NULL AND created>?""",
-            (event,recipient,int(time.time())-90*86400)).fetchone()
+        message=db.execute("""SELECT context,actor,peer,deleted,created FROM envelope
+            WHERE canonical_id=? AND peer=?""",(event,recipient)).fetchone()
         kind=db.execute("SELECT kind FROM notice_kind WHERE event_id=?",(event,)).fetchone()
         booking=db.execute("SELECT context,guest,host FROM notice_scope WHERE event_id=?",
                            (event,)).fetchone()
     if message:
-        return current_pair(*message)
+        context,actor,peer,deleted,created=message
+        return (deleted is None and created>int(time.time())-90*86400
+                and current_pair(context,actor,peer) and canonical_unblocked(actor,peer))
     if kind and kind[0].startswith("conversation_"):
-        return bool(booking and recipient==booking[2] and current_pair(*booking))
-    return bool(booking and recipient in booking[1:] and current_pair(*booking,ordered=True))
+        return bool(booking and recipient==booking[2] and current_pair(*booking)
+                    and canonical_unblocked(booking[1],booking[2]))
+    return bool(kind and kind[0] in ("booking_updated","recovery_updated") and booking
+                and recipient in booking[1:] and current_pair(*booking,ordered=True))
 
 
 def reconcile(journal,config):
@@ -124,13 +147,13 @@ def reconcile(journal,config):
     from messenger_journal import digest
     with journal.tx() as db:
         rows=db.execute("""SELECT context,actor,peer,client_id,sequence,digest FROM envelope
-            WHERE canonical_id IS NULL AND deleted IS NULL ORDER BY created LIMIT 100""").fetchall()
+            WHERE canonical_id IS NULL AND deleted IS NULL AND created>? ORDER BY created LIMIT 100""",(int(time.time())-90*86400,)).fetchall()
     if not rows:
         return
     chain=Chain(config)
     for row in rows:
         try:
-            if not current_pair(row["context"],row["actor"],row["peer"]):
+            if not current_pair(row["context"],row["actor"],row["peer"]) or not canonical_unblocked(row["actor"],row["peer"]):
                 continue
             accounts = chain.resolve_participants((row["actor"], row["peer"]))
             a,b=(accounts[row[k]] for k in ("actor","peer"))

@@ -259,8 +259,7 @@ if "--browser" in sys.argv:
             return BytesIO(response.content)
     transport.build_opener=lambda *args:ASGI()
     provider=(Path(__file__).resolve().parents[3]/"wallet/web/core/extension-provider.js").read_text()
-    source=(Path(__file__).resolve().parents[3]/"web/bnb/index.html").read_text()
-    script=source[source.index("const bnbCrypto ="):source.index("function hostHeaders()")]
+    # Exercise the real application document and signed session form, not an injected component.
     interruptions=[]
     import subprocess
     wallet_processes={}
@@ -356,7 +355,9 @@ if "--browser" in sys.argv:
         page.on("response",lambda r: print("BnB HTTP",r.status,r.url.split("/")[-1]))
         return open_panel(page,actor)
     def open_panel(page,actor):
-        page.goto(origin+"/r15-test")
+        page.goto(origin+"/")
+        assert page.title().startswith("420BnB")
+        assert page.locator(".site-header").is_visible()
         if packaged:
             page.wait_for_function("""()=>{let wallet;const listener=e=>{if(e.detail?.info?.name==="420 Wallet")wallet=e.detail.provider;};window.addEventListener("eip6963:announceProvider",listener);window.dispatchEvent(new Event("eip6963:requestProvider"));window.removeEventListener("eip6963:announceProvider",listener);return wallet?.is420Wallet===true;}""")
         else:page.add_script_tag(content=provider.replace("export ","")+"""
@@ -368,10 +369,20 @@ if "--browser" in sys.argv:
               window.postMessage({source:"420-wallet-extension",channel:m.channel,kind:"response",id:m.id,...outcome},location.origin);
             });
         """)
-        page.evaluate("token=>window.hostProof=token",tokens[actor])
-        page.add_script_tag(content=script+source[source.index("function hostHeaders()"):source.index("function restoreFocus(")]+
-                            'document.querySelector("main").append(messengerHandoff('+json.dumps(rid)+'))')
-        page.get_by_text("Open encrypted Messenger conversation").click()
+        page.locator("#host-token").fill(tokens[actor])
+        with page.expect_response(lambda r:r.url.endswith("/account/session") and r.request.method=="POST") as session:
+            page.get_by_role("button",name="Verify session",exact=True).click()
+        assert session.value.status==201
+        page.wait_for_function("document.querySelector('#host-status').textContent.startsWith('Authenticated.')")
+        assert page.locator("#host-token").input_value()==""
+        page.locator("#guest-requests-refresh" if actor=="guest" else "#refresh-bookings").click()
+        panel=page.locator(".encrypted-conversation").filter(has=page.locator("button",has_text="Open encrypted Messenger conversation"))
+        panel=page.locator(f'.encrypted-conversation[data-request-id="{rid}"]')
+        assert panel.count()<=1 or actor=="guest"
+        panel.wait_for(state="visible")
+        panel.get_by_role("button",name="Open encrypted Messenger conversation").click()
+        panel.get_by_label("Encrypted message",exact=True).wait_for(state="visible")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         return page
     def finish_action(page,button,maximum=150):
         if packaged:
@@ -388,14 +399,14 @@ if "--browser" in sys.argv:
                     idle=time.monotonic()+45
                     if count%25==0:print("Wallet transfer progress: handled",count,"prompts",flush=True)
                 page.wait_for_timeout(50)
-            raise AssertionError(f"Packaged Wallet action timed out after {count} prompts; status={page.get_by_role('status').inner_text()}")
+            raise AssertionError(f"Packaged Wallet action timed out after {count} prompts; status={page.locator('[data-messenger-status]').inner_text()}")
         else:
             page.wait_for_function("()=>![...document.querySelectorAll('button')].some(x=>x.disabled&&x.textContent!=='Open encrypted Messenger conversation'&&!x.textContent.startsWith('Acknowledge'))")
     def click(page,label,success=True,maximum=150):
         button=page.get_by_role("button",name=label,exact=True)
         button.click()
         finish_action(page,button,maximum)
-        assert page.get_by_role("status").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
+        assert page.locator("[data-messenger-status]").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
     def acknowledge(page,label):
         button=page.get_by_role("button",name=label,exact=True)
         button.click()
@@ -462,6 +473,14 @@ if "--browser" in sys.argv:
             sys.exit(0)
         click(ga,"Request conversation")
         click(hb,"Accept conversation")
+        for page in (ga,hb):
+            page.get_by_label("Enable private notifications").check()
+            page.get_by_label("Enable private mail notices").check()
+            click(page,"Save notification preferences")
+        with Journal(path).tx() as db:
+            for subject in ("guest-fixture","verified-host"):
+                assert tuple(db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(subject,)).fetchone())==(1,1)
+        print("R15.5 PASS: full-page guest and host Wallet-authorized preferences persisted")
         if packaged:
             wallet=page_wallets[hb]
             label="Refresh encrypted inbox"
@@ -478,7 +497,7 @@ if "--browser" in sys.argv:
                 wallet.processed.add(prompt)
                 change(prompt)
                 finish_action(hb,button)
-                assert hb.get_by_role("status").inner_text().startswith("Operation not confirmed")
+                assert hb.locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
                 assert (len(posts),len(broadcasts))==before
             def account_switch(prompt):
                 wallet.command("set-account",account=controllers["delegate"])
@@ -523,7 +542,7 @@ if "--browser" in sys.argv:
             wallet.approve(tx)
             finish_action(hb,button)
             assert len(broadcasts)==before
-            assert hb.get_by_role("status").inner_text().startswith("Operation not confirmed")
+            assert hb.locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
             wallet.command("set-account",account=controllers["host"])
             # Loss after the real local EVM accepts the signed raw transaction.
             wallet.interrupt_broadcast=True
@@ -534,7 +553,7 @@ if "--browser" in sys.argv:
             assert len(broadcasts)==before+1,"Recovery rebroadcast a committed rotation"
             print("R15.1 PASS: pending transaction authorization change, response loss and exactly-once recovery")
         for a,b in ((ga,hb),(hb,ga)):
-            a.locator("textarea").fill("private browser message")
+            a.get_by_label("Encrypted message",exact=True).fill("private browser message")
             click(a,"Send encrypted message / retry")
             click(b,"Refresh encrypted inbox")
             assert "private browser message" in b.locator("main").inner_text()
@@ -557,7 +576,7 @@ if "--browser" in sys.argv:
                     assert response.value.status in (403,503), (operation,response.value.status)
                     from playwright.sync_api import expect
                     expect(button).to_be_enabled()
-                    expect(hb.get_by_role("status")).to_have_text(
+                    expect(hb.locator("[data-messenger-status]")).to_have_text(
                         "Operation not confirmed. Verify authorization, service availability and device state before retrying.")
                     assert len(broadcasts)==before
                 denied("Refresh encrypted inbox","inbox")
@@ -605,7 +624,7 @@ if "--browser" in sys.argv:
             click(a,"Sent messages and receipts")
             assert "private browser message · Read" in a.locator("main").inner_text()
         attachment=os.urandom(196608)
-        ga.locator('input[type=file]').set_input_files(dict(name="integrity.bin",
+        ga.get_by_label("Encrypted attachment (up to 1 MiB)",exact=True).set_input_files(dict(name="integrity.bin",
             mimeType="application/octet-stream",buffer=attachment))
         interruptions.append("send")
         click(ga,"Send encrypted message / retry",success=False)
@@ -638,7 +657,7 @@ if "--browser" in sys.argv:
         assert "private browser message" in hb.locator("main").inner_text()
         extra=browser_page(browser,"host",768)
         click(extra,"Register / retry device")
-        ga.locator("textarea").fill("private browser message after outage")
+        ga.get_by_label("Encrypted message",exact=True).fill("private browser message after outage")
         interruptions.append("send")
         click(ga,"Send encrypted message / retry",success=False)
         assert not interruptions
@@ -652,12 +671,12 @@ if "--browser" in sys.argv:
         if packaged:
             guest_extra=browser_page(browser,"guest",768)
             click(guest_extra,"Register / retry device")
-            ga.locator("textarea").fill("independent sender history after enrollment")
+            ga.get_by_label("Encrypted message",exact=True).fill("independent sender history after enrollment")
             click(ga,"Send encrypted message / retry")
             click(guest_extra,"Sent messages and receipts")
             assert guest_extra.locator("main").inner_text().count("independent sender history after enrollment")==1
             assert "private browser message after outage" not in guest_extra.locator("main").inner_text()
-            guest_extra.locator("textarea").fill("independent second writer history")
+            guest_extra.get_by_label("Encrypted message",exact=True).fill("independent second writer history")
             click(guest_extra,"Send encrypted message / retry")
             click(ga,"Sent messages and receipts")
             assert ga.locator("main").inner_text().count("independent second writer history")==1
@@ -675,10 +694,10 @@ if "--browser" in sys.argv:
                         if not button.is_enabled():page_wallets[page].pump()
                     buttons[0][0].wait_for_timeout(50)
                 else:raise AssertionError("Concurrent device actions timed out")
-                return [page.get_by_role("status").inner_text().startswith("Operation confirmed") for page,_ in buttons]
+                return [page.locator("[data-messenger-status]").inner_text().startswith("Operation confirmed") for page,_ in buttons]
 
-            ga.locator("textarea").fill("simultaneous writer alpha")
-            guest_extra.locator("textarea").fill("simultaneous writer beta")
+            ga.get_by_label("Encrypted message",exact=True).fill("simultaneous writer alpha")
+            guest_extra.get_by_label("Encrypted message",exact=True).fill("simultaneous writer beta")
             writers=[(ga,"Send encrypted message / retry"),(guest_extra,"Send encrypted message / retry")]
             results=concurrent_actions(writers)
             for (page,label),accepted in zip(writers,results):
@@ -697,7 +716,7 @@ if "--browser" in sys.argv:
                 page_wallets[reopened]=driver
                 return open_panel(reopened,actor)
 
-            guest_extra.locator("textarea").fill("cold restart pending ciphertext")
+            guest_extra.get_by_label("Encrypted message",exact=True).fill("cold restart pending ciphertext")
             interruptions.append("send")
             click(guest_extra,"Send encrypted message / retry",success=False)
             assert not interruptions
@@ -711,7 +730,7 @@ if "--browser" in sys.argv:
             # Boundary-sized transfer, interrupted after a committed chunk and
             # resumed from the actual persistent encrypted device queue.
             boundary=os.urandom(1024*1024)
-            guest_extra.locator('input[type=file]').set_input_files(dict(
+            guest_extra.get_by_label("Encrypted attachment (up to 1 MiB)",exact=True).set_input_files(dict(
                 name="r15-boundary.bin",mimeType="application/octet-stream",buffer=boundary))
             interruptions.append("send")
             click(guest_extra,"Send encrypted message / retry",success=False)
@@ -776,7 +795,7 @@ if "--browser" in sys.argv:
                 }""",dict(name=name,conflict=conflict))
             for name,conflict in (("r15-corrupt.bin",False),("r15-conflicting.bin",True)):
                 for plain in malicious_parts(name,conflict):
-                    guest_extra.locator("textarea").evaluate("(el,value)=>{el.value=value;}",plain)
+                    guest_extra.get_by_label("Encrypted message",exact=True).evaluate("(el,value)=>{el.value=value;}",plain)
                     click(guest_extra,"Send encrypted message / retry",maximum=300)
             for receiver in (hb,extra):
                 click(receiver,"Refresh encrypted inbox",maximum=300)
@@ -793,7 +812,12 @@ if "--browser" in sys.argv:
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in extra.locator("main").inner_text()
+        click(hb,"Close conversation")
+        hb.locator("#sign-out").click()
+        assert hb.locator(".encrypted-conversation").count()==0
+        assert hb.locator("#host-status").inner_text()=="Not signed in."
         assert_identity_revocation()
+        print("R15.5 PASS: full application guest/host authentication, lifecycle, Wallet, receipts, attachment recovery and device management")
         if packaged:
             for driver in packaged_profiles.values():driver.close()
         else:browser.close()

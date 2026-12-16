@@ -11,7 +11,9 @@ import pytest
 import uvicorn
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 
 def start():
@@ -62,9 +64,12 @@ def start():
                 VALUES (%s,%s,%s,%s,now()+interval '35 minutes')""",(uuid4(),subject,issuer,sid))
     from fastapi import FastAPI
     app=FastAPI()
-    @app.get("/r15-test",response_class=HTMLResponse)
-    def shell():
-        return '<meta name="viewport" content="width=device-width"><main></main>'
+    web=Path(__file__).resolve().parents[3]/"web/bnb"
+    @app.get("/")
+    def full_page():
+        return FileResponse(web/"index.html",headers={"Cache-Control":"no-store"})
+    if (web/"assets").is_dir():
+        app.mount("/assets",StaticFiles(directory=web/"assets"),name="bnb-assets")
     app.mount("/",fixtures.api.app)
     sock=socket.socket()
     sock.bind(("127.0.0.1",0))

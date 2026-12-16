@@ -59,7 +59,7 @@ img,video,canvas{max-width:100%}:focus-visible{outline:3px solid #dca93c;outline
 <div class="feature-categories" aria-label="Explore destinations"><a class="category" href="#explore"><strong>Cabins →</strong></a><a class="category" href="#travel-discovery"><strong>Lake escapes →</strong></a><a class="category" href="#explore"><strong>Retreats →</strong></a><a class="category" href="#hosting"><strong>Unique stays →</strong></a></div>
 <div class="grid" id="listings" aria-live="polite"></div>
 <section class="content-section" id="travel-discovery" aria-labelledby="travel-discovery-title"><h2 id="travel-discovery-title">Explore destinations with 420Travel</h2><p class="muted">Coarse public regions only. No verified map positions or booking authorization.</p><form id="travel-discovery-form"><label>Destination or region<input id="travel-destination" maxlength="100" autocomplete="off"></label><label>Minimum guest capacity<input id="travel-guests" type="number" min="1" max="1000" value="1"></label><button id="travel-discovery-submit" type="submit">Find public stays</button></form><p id="travel-discovery-status" role="status" aria-live="polite">Search public stays by destination.</p><div id="travel-discovery-results" class="grid"></div></section>
-<section class="content-section" id="guest" aria-labelledby="guest-title"><h2 id="guest-title">Your stays</h2><p class="muted">Private saved stays, booking requests, messages and receipts require a verified 420Identity session.</p><button type="button" id="guest-refresh">Refresh saved stays & reservations</button><div id="saved-stays" aria-live="polite"></div><div id="guest-reservations" aria-live="polite"></div></section>
+<section class="content-section" id="guest" aria-labelledby="guest-title"><h2 id="guest-title">Your stays</h2><p class="muted">Private saved stays, booking requests, messages and receipts require a verified 420Identity session. <a href="#host-auth">Verify your Identity session</a>.</p><button type="button" id="guest-refresh">Refresh saved stays & reservations</button><div id="saved-stays" aria-live="polite"></div><h3>Your booking requests and conversations</h3><button type="button" id="guest-requests-refresh">Refresh your booking requests</button><div id="guest-booking-inbox" aria-live="polite"></div><div id="guest-reservations" aria-live="polite"></div></section>
 <section class="content-section" id="hosting" aria-labelledby="host-title"><h2 id="host-title">Host a property</h2><p class="muted">Authenticated users can prepare private drafts. Independent ownership approval is required for publication; booking and payments remain disabled.</p>
 <form id="host-auth"><label>420Identity signed session token (held only in memory; never saved)<input id="host-token" type="password" autocomplete="off" spellcheck="false" required></label><button type="submit">Verify session</button> <button id="sign-out" type="button">Clear session</button></form><p id="host-status" aria-live="polite" role="status">Not signed in.</p><form id="host-form"><label>Property title<input required minlength="3" maxlength="160" name="title"></label>
 <label>Public region (not street address)<input required name="public_region"></label>
@@ -305,7 +305,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  }catch{status.textContent="Public listings are unavailable. No reservation has been made.";}
 });
 
-let hostProof=null;
+let hostProof=null,sessionEpoch=0;
 const hostStatus=document.querySelector("#host-status");
 function economicTermsText(terms,expiry){if(!terms)return "Nonbinding estimate only; independent economic authorization required.";return "Settlement: "+terms.asset_amount+" smallest units of "+terms.asset+" · Maximum payment: "+terms.maximum_payment+" · Tax: "+terms.tax_minor+" "+terms.currency+" minor units · Platform: "+terms.allocations.platform.amount+" · Developer: "+terms.allocations.developer.amount+" · Expires "+expiry+". Changed terms require a new quote and fresh Wallet approval.";}
 
@@ -407,7 +407,9 @@ const bnbCrypto = (() => {
 })();
 function messengerHandoff(requestId){
  const panel=document.createElement("section"), status=document.createElement("p");
- status.setAttribute("role","status");
+ panel.className="encrypted-conversation";panel.dataset.requestId=requestId;
+ panel.setAttribute("aria-label","Encrypted conversation");
+ status.setAttribute("role","status");status.dataset.messengerStatus="true";
  const open=document.createElement("button");open.type="button";open.textContent="Open encrypted Messenger conversation";
  panel.append(open,status);
  open.addEventListener("click",async()=>{
@@ -417,6 +419,7 @@ function messengerHandoff(requestId){
    const response=await fetch(route+"authorization",{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
    if(!response.ok)throw Error("Encrypted Messenger is unavailable or not authorized.");
    const ctx=await response.json();
+   if(hostProof!==session||!panel.isConnected)throw Error("Session ended.");
    if(ctx.schema!=="bnb-messenger-context/v1"||ctx.context_id!==requestId||ctx.transport_authority!=="420Messenger"||ctx.wallet_authorization_required!==true||typeof ctx.actor_subject!=="string"||typeof ctx.peer_subject!=="string")throw Error("Invalid Messenger context.");
    const scope=JSON.stringify([ctx.actor_subject,ctx.chain_id]);
    panel.style.overflowWrap="anywhere";
@@ -681,19 +684,19 @@ function messengerHandoff(requestId){
 }
 function hostHeaders(){return {"authorization":"Bearer "+hostProof,"content-type":"application/json"};}
 function restoreFocus(previous,fallback){const target=previous&&previous.isConnected&&!previous.disabled?previous:fallback;if(target&&target.isConnected&&typeof target.focus==="function")target.focus({preventScroll:true});}
-function resetHost(){hostProof=null;document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
+function resetHost(){sessionEpoch++;hostProof=null;document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#guest-booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
 document.querySelector("#sign-out").addEventListener("click",()=>{resetHost();restoreFocus(null,document.querySelector("#host-token"));});
 document.querySelector("#host-auth").addEventListener("submit",async event=>{
  event.preventDefault();
- const token=document.querySelector("#host-token").value.trim();resetHost();
+ const token=document.querySelector("#host-token").value.trim();resetHost();const epoch=sessionEpoch;
  if(!token){hostStatus.textContent="A signed Identity token is required.";return;}
  try{const res=await fetch("/v1/bnb/account/session",{method:"POST",headers:{"authorization":"Bearer "+token},cache:"no-store",credentials:"omit"});
  if(!res.ok)throw Error("Session verification failed ("+res.status+").");
- const data=await res.json();if(!data.session_id)throw Error("Session was not issued.");
+ const data=await res.json();if(epoch!==sessionEpoch)return;if(!data.session_id)throw Error("Session was not issued.");
  hostProof=token;document.querySelector("#save-draft").disabled=false;document.querySelector("#load-drafts").disabled=false;
  hostStatus.textContent="Authenticated. Property authority not yet verified; drafts remain private.";
- }catch(e){hostStatus.textContent=e.message;}
- finally{document.querySelector("#host-token").value="";}
+ }catch(e){if(epoch===sessionEpoch)hostStatus.textContent=e.message;}
+ finally{if(epoch===sessionEpoch)document.querySelector("#host-token").value="";}
 });
 document.querySelector("#host-form").addEventListener("submit",async event=>{
  event.preventDefault();if(!hostProof)return;
@@ -863,21 +866,22 @@ async function loadDrafts(){
  }
  }catch(e){out.textContent=e.message;}
 }
-async function loadBookingInbox(){
- const view=document.querySelector("#booking-inbox");
+async function loadBookingInbox(role="host"){
+ const view=document.querySelector(role==="guest"?"#guest-booking-inbox":"#booking-inbox");
+ const epoch=sessionEpoch,session=hostProof;
  view.textContent="Loading booking requests…";
- if(!hostProof){view.textContent="Sign in to view private booking requests.";return;}
+ if(!session){view.textContent="Sign in to view private booking requests.";return;}
  try{
- const calls=await Promise.all(["guest","host"].map(role=>
- fetch("/v1/bnb/account/booking-requests?role="+role,{
- headers:hostHeaders(),credentials:"omit",cache:"no-store"})));
- if(calls.some(r=>!r.ok))throw Error("Booking requests unavailable.");
- const all=await Promise.all(calls.map(r=>r.json()));
+ const response=await fetch("/v1/bnb/account/booking-requests?role="+role,{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
+ if(!response.ok)throw Error("Booking requests unavailable.");
+ const entries=await response.json();
+ if(epoch!==sessionEpoch||session!==hostProof)return;
+ if(!Array.isArray(entries))throw Error("Invalid booking requests.");
  view.replaceChildren();
- for(let k=0;k<2;k++){
- const heading=document.createElement("h4");heading.textContent=k===0?"Requests you submitted":"Requests awaiting your host action";
+ const heading=document.createElement("h4");heading.textContent=role==="guest"?"Requests you submitted":"Requests awaiting your host action";
  view.append(heading);
- for(const entry of all[k]){
+ if(!entries.length){const empty=document.createElement("p");empty.textContent="No booking requests.";view.append(empty);}
+ for(const entry of entries){
  const article=document.createElement("article");article.className="card";
  const caption=document.createElement("p");
  caption.textContent="Request "+entry.id+" · "+entry.state+" · "+entry.type+
@@ -885,7 +889,7 @@ async function loadBookingInbox(){
  article.append(caption);
  article.append(messengerHandoff(entry.id));
  if(entry.state==="requested"){
- const actions=k===0?[["withdraw","Withdraw request"]]:[
+ const actions=role==="guest"?[["withdraw","Withdraw request"]]:[
  ["accept","Accept request (payment pending)"],["decline","Decline request"]];
  const reply=document.createElement("p");reply.setAttribute("role","status");
  for(const [decision,title] of actions){
@@ -898,7 +902,7 @@ async function loadBookingInbox(){
  method:"POST",headers:hostHeaders(),credentials:"omit"});
  if(!response.ok)throw Error("Decision rejected ("+response.status+").");
  reply.textContent="Request updated. No booking/payment confirmation.";
- await loadBookingInbox();
+ if(epoch===sessionEpoch&&session===hostProof)await loadBookingInbox(role);
  }catch(error){reply.textContent=error.message;button.disabled=false;}
  });
  article.append(button);
@@ -907,10 +911,10 @@ async function loadBookingInbox(){
  }
  view.append(article);
  }
- }
- }catch(error){view.textContent=error.message;}
+ }catch(error){if(epoch===sessionEpoch&&session===hostProof)view.textContent=error.message;}
 }
-document.querySelector("#refresh-bookings").addEventListener("click",loadBookingInbox);
+document.querySelector("#refresh-bookings").addEventListener("click",()=>loadBookingInbox("host"));
+document.querySelector("#guest-requests-refresh").addEventListener("click",()=>loadBookingInbox("guest"));
 document.querySelector("#stay-search").addEventListener("submit",event=>{
  event.preventDefault();document.querySelector("#refresh").click();
 });
@@ -937,6 +941,7 @@ function appendRecoveryDetails(parent,reservationId){
 }
 async function loadGuestDashboard(){
  const saved=document.querySelector("#saved-stays"),bookings=document.querySelector("#guest-reservations");
+ const epoch=sessionEpoch,session=hostProof;
  saved.textContent="Loading saved stays…";bookings.replaceChildren();
  if(!hostProof){saved.textContent="Sign in with 420Identity to view your stays.";return;}
  try{
@@ -944,6 +949,7 @@ async function loadGuestDashboard(){
  fetch(url,{headers:hostHeaders(),credentials:"omit",cache:"no-store"})));
  if(!a.ok||!b.ok)throw Error("Private stays unavailable.");
  const favorite=await a.json(),reservations=await b.json();
+ if(epoch!==sessionEpoch||session!==hostProof)return;
  saved.replaceChildren();
  const label=document.createElement("h3");label.textContent="Saved stays";saved.append(label);
  for(const stay of favorite){
@@ -1049,7 +1055,7 @@ async function loadGuestDashboard(){
  "Review unavailable until your confirmed stay is completed ("+r.status+").";
  });card.append(rating,review,post,reviewStatus);bookings.append(card);
  }
- }catch(e){saved.textContent=e.message;}
+ }catch(e){if(epoch===sessionEpoch&&session===hostProof)saved.textContent=e.message;}
 }
 document.querySelector("#guest-refresh").addEventListener("click",loadGuestDashboard);
 async function loadHostWorkspace(){

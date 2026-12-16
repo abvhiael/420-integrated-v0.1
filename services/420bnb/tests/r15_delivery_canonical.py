@@ -7,7 +7,7 @@ import tempfile
 import time
 from pathlib import Path
 from unittest.mock import patch
-from urllib.request import Request, build_opener, HTTPSHandler, ProxyHandler
+from urllib.request import Request, build_opener, HTTPSHandler, ProxyHandler, urlopen
 
 from communication_transport import NoRedirect, exchange, encode
 from fastapi import HTTPException
@@ -72,7 +72,16 @@ def run():
             with j.tx() as db:
                 assert db.execute("SELECT count(*) FROM notice WHERE state='pending' AND receipt IS NULL").fetchone()[0] == 4
                 db.execute("UPDATE preference SET notifications=0,mail=0 WHERE subject=?", (guest,))
-            drain(Journal(path), now+5)
+            from messenger_backup import snapshot
+            restored = Path(temp)/"restored.sqlite"
+            snapshot(path,restored)
+            if "R15_RESTORE_CONTROL" in os.environ:
+                request = Request(os.environ["R15_RESTORE_CONTROL"], method="POST", headers={"Authorization":"Bearer "+os.environ["R15_RESTORE_TOKEN"]})
+                with urlopen(request,timeout=5) as response:
+                    assert response.status == 204
+            path = restored
+            j = Journal(path)
+            drain(j, now+5)
             with j.tx() as db:
                 assert db.execute("SELECT count(*) FROM notice WHERE state='delivered'").fetchone()[0] == 2
                 db.execute("UPDATE preference SET notifications=1,mail=1 WHERE subject=?", (guest,))
@@ -83,7 +92,7 @@ def run():
                 for row in rows:
                     assert row["state"] == "delivered"
                     assert row["receipt"] == hashlib.sha256(encode(receipts[(row["event_id"],row["channel"])] )).hexdigest()
-        print("R15.3 canonical PASS: actual TLS handlers, signed receipts, bidirectional durable journal, interrupted acknowledgments, preference retry and restart")
+        print("R15.4 restored canonical PASS: actual TLS handlers, signed receipts, bidirectional durable journal, interrupted acknowledgments, preference retry and restart")
 
 
 if __name__ == "__main__":

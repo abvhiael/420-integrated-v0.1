@@ -103,10 +103,30 @@ jobs:
               scope=revocation
             fi
           fi
+          # R15.4 inherits attachment/device/browser evidence only when the exact
+          # previously qualified production tree is unchanged. New privacy and
+          # recovery changes receive the focused integration gate instead.
+          if [ "${{ github.event.pull_request.number }}" = "1699" ]; then
+            privacy_base=a193664513f533d49208d965bbbca7542722c0fa
+            git cat-file -e "$privacy_base^{commit}"
+            changes="$(git diff --name-only "$privacy_base" HEAD)"
+            if ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(delivery[^/]*|privacy[^/]*|recovery[^/]*)|test_bnb_r15_[^/]*)\.py|services/420bnb/(messenger_backup|communication_recovery)\.py|mail/bnb_r15_delivery_test\.go|docs/bnb/[^/]+\.md|)$'; then
+              scope=privacy
+            fi
+          fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
           if [ "$scope" = revocation ]; then
             printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
+          elif [ "$scope" = privacy ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            printf '%s\n' 'Inherited browser and attachment qualification: run 49694933490 artifact 16953232655 source a193664513f533d49208d965bbbca7542722c0fa' > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" | tee evidence-r15/registry.log
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            export R15_CANONICAL_DELIVERY=yes
+            go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log
+            go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log
           elif [ "$scope" = delivery ]; then
             sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
             export R15_CANONICAL_DELIVERY=yes

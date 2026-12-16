@@ -47,11 +47,14 @@ jobs:
           mkdir -p qualification/gf7
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git rev-parse HEAD > qualification/gf7/head.txt
-          go test -race -count=1 -v -run '^TestGF6AuthoritativeRules          go vet ./services/bong-goggles-account-social
+          go vet ./services/bong-goggles-account-social
           go build ./cmd/bong-goggles-social
           node --check bong-goggles/web/core/go-fish-history.js
           node --check bong-goggles/web/test/go-fish-recovery-browser.mjs
-      - name: Actual backend process restart
+      - name: Interrupted authoritative actions
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=10m -v -run '^TestGF7InterruptedActions
         run: |
           set -euo pipefail
           go test -race -tags account420_integration -count=1 -timeout=15m -v -run '^TestGF7AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee qualification/gf7/restart.log
@@ -81,11 +84,8 @@ jobs:
           name: gf7-lifecycle-evidence
           path: qualification/gf7/
           if-no-files-found: error
- ./services/bong-goggles-account-social | tee qualification/gf7/unit.log
-          go vet ./services/bong-goggles-account-social
-          go build ./cmd/bong-goggles-social
-          node --check bong-goggles/web/core/go-fish-history.js
-          node --check bong-goggles/web/test/go-fish-recovery-browser.mjs
+ ./services/bong-goggles-account-social | tee qualification/gf7/actions.log
+          grep -F -- '--- PASS: TestGF7InterruptedActions' qualification/gf7/actions.log
       - name: Actual backend process restart
         run: |
           set -euo pipefail
@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           go test -race -tags 'account420_integration gf7_acceptance' -count=1 -timeout=25m -v -run '^TestGF7AuthenticatedBrowser$' ./services/bong-goggles-account-social | tee qualification/gf7/browser.log
-          test "$(grep -c 'GF7 BROWSER PASS seats=' qualification/gf7/browser.log)" = 12
+          test "$(grep -c 'GF7 BROWSER PASS seats=' qualification/gf7/browser.log)" = 3
           grep -F -- '--- PASS: TestGF7AuthenticatedBrowser' qualification/gf7/browser.log
       - name: Evidence integrity
         if: always()

@@ -58,32 +58,6 @@ jobs:
           git rev-parse HEAD > evidence-r15/source.txt
           test "$(cat evidence-r15/source.txt)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           python -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1' 'playwright==1.62.0'
-          python -m playwright install --with-deps chromium
-          node wallet/extension/scripts/build.mjs
-          test -f wallet/extension/dist/manifest.json
-          sha256sum wallet/extension/dist/{manifest.json,service-worker.js,inpage.js,content-script.js,authority.js,popup.js} > evidence-r15/wallet-package.sha256
-          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
-          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
-          sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
-      - name: Exercise verified directory, private delivery and authenticated browser recovery
-        run: |
-          set -euo pipefail
-          export PATH="$(pg_config --bindir):$PATH"
-          db="$(mktemp -d)"
-          openssl rand -hex 24 > "$RUNNER_TEMP/pg-pass"
-          chmod 600 "$RUNNER_TEMP/pg-pass"
-          initdb -D "$db" -A scram-sha-256 --pwfile="$RUNNER_TEMP/pg-pass"
-          openssl req -new -x509 -nodes -days 1 -newkey rsa:2048 -keyout "$db/server.key" -out "$db/server.crt" -subj /CN=localhost -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost'
-          chmod 600 "$db/server.key"
-          pg_ctl -D "$db" -l "$RUNNER_TEMP/pg.log" -o "-h 127.0.0.1 -k $db -p 55434 -c ssl=on" -w start
-          trap 'pg_ctl -D "$db" -m fast -w stop' EXIT
-          export PGSSLROOTCERT="$db/server.crt"
-          export PGPASSWORD="$(cat "$RUNNER_TEMP/pg-pass")"
-          echo "::add-mask::$PGPASSWORD"
-          export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/postgres?sslmode=verify-full"
-          createdb -h 127.0.0.1 -p 55434 bnb
-          export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
-          python services/420bnb/migrate.py
           # Reuse the verified R15.2 feature results only for this exact PR and
           # unchanged implementation/fixture tree. All other revisions run full acceptance.
           prior=6e097f9c8ea316389aa042279cb62ec6c4ad2f2e
@@ -115,6 +89,35 @@ jobs:
             fi
           fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
+          if [ "$scope" = full ] || [ "$scope" = revocation ]; then
+            python -m playwright install --with-deps chromium
+          fi
+          node wallet/extension/scripts/build.mjs
+          test -f wallet/extension/dist/manifest.json
+          sha256sum wallet/extension/dist/{manifest.json,service-worker.js,inpage.js,content-script.js,authority.js,popup.js} > evidence-r15/wallet-package.sha256
+          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
+          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
+          sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
+      - name: Exercise verified directory, private delivery and authenticated browser recovery
+        run: |
+          set -euo pipefail
+          export PATH="$(pg_config --bindir):$PATH"
+          db="$(mktemp -d)"
+          openssl rand -hex 24 > "$RUNNER_TEMP/pg-pass"
+          chmod 600 "$RUNNER_TEMP/pg-pass"
+          initdb -D "$db" -A scram-sha-256 --pwfile="$RUNNER_TEMP/pg-pass"
+          openssl req -new -x509 -nodes -days 1 -newkey rsa:2048 -keyout "$db/server.key" -out "$db/server.crt" -subj /CN=localhost -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost'
+          chmod 600 "$db/server.key"
+          pg_ctl -D "$db" -l "$RUNNER_TEMP/pg.log" -o "-h 127.0.0.1 -k $db -p 55434 -c ssl=on" -w start
+          trap 'pg_ctl -D "$db" -m fast -w stop' EXIT
+          export PGSSLROOTCERT="$db/server.crt"
+          export PGPASSWORD="$(cat "$RUNNER_TEMP/pg-pass")"
+          echo "::add-mask::$PGPASSWORD"
+          export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/postgres?sslmode=verify-full"
+          createdb -h 127.0.0.1 -p 55434 bnb
+          export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
+          python services/420bnb/migrate.py
+          scope="$(cat evidence-r15/scope.log)"
           if [ "$scope" = revocation ]; then
             printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
@@ -127,6 +130,9 @@ jobs:
             go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log
             go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
             python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log
+            createdb -h 127.0.0.1 -p 55434 bnb_recovery
+            export BNB_RESTORE_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb_recovery?sslmode=verify-full"
+            python -u services/420bnb/tests/r15_recovery.py | tee evidence-r15/recovery.log
           elif [ "$scope" = delivery ]; then
             sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
             export R15_CANONICAL_DELIVERY=yes

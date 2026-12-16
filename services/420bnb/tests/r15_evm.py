@@ -524,6 +524,19 @@ if "--browser" in sys.argv:
             for subject in ("guest-fixture","verified-host"):
                 assert tuple(db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(subject,)).fetchone())==(1,1)
         print("R15.5 PASS: full-page guest and host Wallet-authorized preferences persisted")
+        if "--infrastructure-only" in sys.argv:
+            # Independent service restart: stop the actual HTTP listener while
+            # retaining PostgreSQL, the local chain and both Wallet profiles.
+            from r15_infrastructure import exercise
+            exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop)
+            if packaged:
+                for driver in packaged_profiles.values():driver.close()
+            else:browser.close()
+            for process in wallet_processes.values():
+                process.stdin.close()
+                assert process.wait(timeout=10)==0
+            tmp.cleanup()
+            sys.exit(0)
         if packaged:
             wallet=page_wallets[hb]
             label="Refresh encrypted inbox"

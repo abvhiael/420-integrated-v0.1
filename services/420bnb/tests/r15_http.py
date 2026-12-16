@@ -71,21 +71,33 @@ def start():
     if (web/"assets").is_dir():
         app.mount("/assets",StaticFiles(directory=web/"assets"),name="bnb-assets")
     app.mount("/",fixtures.api.app)
-    sock=socket.socket()
-    sock.bind(("127.0.0.1",0))
-    origin="http://127.0.0.1:"+str(sock.getsockname()[1])
-    server=uvicorn.Server(uvicorn.Config(app,access_log=False,log_level="warning"))
-    thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True)
-    thread.start()
-    for _ in range(200):
-        if server.started:
-            break
-        time.sleep(.025)
-    assert server.started
+    class Listener:
+        def __init__(self):
+            self.port=0
+            self.start()
+        def start(self):
+            sock=socket.socket()
+            sock.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+            sock.bind(("127.0.0.1",self.port))
+            self.port=sock.getsockname()[1]
+            self.server=uvicorn.Server(uvicorn.Config(app,access_log=False,log_level="warning"))
+            self.thread=threading.Thread(target=self.server.run,kwargs={"sockets":[sock]},daemon=True)
+            self.thread.start()
+            for _ in range(200):
+                if self.server.started:
+                    break
+                time.sleep(.025)
+            assert self.server.started
+        def halt(self):
+            self.server.should_exit=True
+            self.thread.join(10)
+            assert not self.thread.is_alive()
+    listener=Listener()
+    origin="http://127.0.0.1:"+str(listener.port)
     def stop():
-        server.should_exit=True
-        thread.join(5)
+        listener.halt()
         other_fixture.close()
         fixture.close()
         patch.undo()
+    stop.listener=listener
     return origin,rid,other_id,tokens,stop

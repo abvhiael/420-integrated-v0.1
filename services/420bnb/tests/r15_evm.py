@@ -483,6 +483,39 @@ if "--browser" in sys.argv:
             sys.exit(0)
         click(ga,"Request conversation")
         click(hb,"Accept conversation")
+        def closure_and_signout():
+            # The long attachment scenario can outlive the disposable 25-minute
+            # Wallet vault lease. Restart the same host profile, retaining keys,
+            # and authenticate through the actual application again.
+            page=hb
+            if packaged:
+                driver=page_wallets.pop(hb)
+                driver.restart()
+                page=driver.page(375)
+                page_wallets[page]=driver
+                open_panel(page,"host")
+            click(page,"Close conversation")
+            conversation(page).get_by_label("Encrypted message",exact=True).fill("closed conversation must reject")
+            click(page,"Send encrypted message / retry",success=False)
+            page.locator("#sign-out").click()
+            assert page.locator(".encrypted-conversation").count()==0
+            assert page.locator("#host-status").inner_text()=="Not signed in."
+            assert page.locator("#guest-booking-inbox").inner_text()==""
+            assert page.locator("#booking-inbox").inner_text()==""
+            page.locator("#refresh-bookings").click()
+            assert "Sign in" in page.locator("#booking-inbox").inner_text()
+            print("R15.5 PASS: packaged Wallet closure, closed conversation rejection and full-page sign-out")
+        if "--closure-only" in sys.argv:
+            closure_and_signout()
+            if packaged:
+                for driver in packaged_profiles.values():driver.close()
+            else:browser.close()
+            stop()
+            for process in wallet_processes.values():
+                process.stdin.close()
+                assert process.wait(timeout=10)==0
+            tmp.cleanup()
+            sys.exit(0)
         for page in (ga,hb):
             conversation(page).get_by_label("Enable private notifications").check()
             conversation(page).get_by_label("Enable private mail notices").check()
@@ -823,10 +856,7 @@ if "--browser" in sys.argv:
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in conversation(extra).inner_text()
         assert_identity_revocation()
-        click(hb,"Close conversation")
-        hb.locator("#sign-out").click()
-        assert hb.locator(".encrypted-conversation").count()==0
-        assert hb.locator("#host-status").inner_text()=="Not signed in."
+        closure_and_signout()
         print("R15.5 PASS: full application guest/host authentication, lifecycle, Wallet, receipts, attachment recovery and device management")
         if packaged:
             for driver in packaged_profiles.values():driver.close()

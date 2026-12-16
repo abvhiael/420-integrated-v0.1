@@ -54,37 +54,7 @@ jobs:
       - name: Interrupted authoritative actions
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=10m -v -run '^TestGF7InterruptedActions
-        run: |
-          set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=15m -v -run '^TestGF7AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee qualification/gf7/restart.log
-          grep -F -- '--- PASS: TestGF7AuthenticatedBackendProcessRestart' qualification/gf7/restart.log
-      - name: Install pinned Chromium
-        working-directory: bong-goggles/web
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
-          npx playwright install --with-deps chromium
-      - name: Authenticated recovery matrix
-        run: |
-          set -euo pipefail
-          go test -race -tags 'account420_integration gf7_acceptance' -count=1 -timeout=25m -v -run '^TestGF7AuthenticatedBrowser$' ./services/bong-goggles-account-social | tee qualification/gf7/browser.log
-          test "$(grep -c 'GF7 BROWSER PASS seats=' qualification/gf7/browser.log)" = 3
-          grep -F -- '--- PASS: TestGF7AuthenticatedBrowser' qualification/gf7/browser.log
-      - name: Evidence integrity
-        if: always()
-        run: |
-          set -euo pipefail
-          mkdir -p qualification/gf7
-          git rev-parse HEAD > qualification/gf7/head.txt
-          find qualification/gf7 -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/gf7/SHA256SUMS
-          sha256sum -c qualification/gf7/SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gf7-lifecycle-evidence
-          path: qualification/gf7/
-          if-no-files-found: error
- ./services/bong-goggles-account-social | tee qualification/gf7/actions.log
+          go test -race -tags account420_integration -count=1 -timeout=10m -v -run '^TestGF7InterruptedActions$' ./services/bong-goggles-account-social | tee qualification/gf7/actions.log
           grep -F -- '--- PASS: TestGF7InterruptedActions' qualification/gf7/actions.log
       - name: Actual backend process restart
         run: |

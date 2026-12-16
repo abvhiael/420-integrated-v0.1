@@ -14,6 +14,7 @@ import (
 func TestGF8ServerSessionInvalidation(t *testing.T) {
  ctx:=context.Background()
  store,h,host,peer,broker:=bc06FixtureWithBroker(t,"198.51.100.233")
+ if e:=h.EnableClassicCommunications();e!=nil{t.Fatal("enable actual room chat",e)}
  adapter,e:=NewGoFishRulesAdapter();if e!=nil{t.Fatal(e)}
  h.Sessions.Rules=func(game string)ClassicRule{if game==GoFishGameID{return adapter};return nil}
  room:=bc05Create(t,h,host,GoFishGameID,"public",2)
@@ -27,6 +28,11 @@ func TestGF8ServerSessionInvalidation(t *testing.T) {
   var result struct{Session ClassicSessionView};if e:=json.Unmarshal(w.Body.Bytes(),&result);e!=nil{t.Fatal(e)};return result.Session
  }
  initial:=read(host)
+ baselineChat:=request(h,"GET",roomPath+"/chat","",host)
+ var baseline struct{Chat ClassicRoomChat}
+ if baselineChat.Code!=200||json.Unmarshal(baselineChat.Body.Bytes(),&baseline)!=nil||baseline.Chat.RoomID!=room.ID||len(baseline.Chat.Messages)!=0{t.Fatal("chat fixture not enabled or not empty",baselineChat.Code,baselineChat.Body.String())}
+ var baselineCount int
+ if e=store.DB.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_room_messages WHERE room_id=$1",room.ID).Scan(&baselineCount);e!=nil||baselineCount!=0{t.Fatal("chat database baseline",baselineCount,e)}
  var raw json.RawMessage
  if e=store.DB.QueryRowContext(ctx,"SELECT engine_state FROM bg_account_social.classic_sessions WHERE id=$1",match.ID).Scan(&raw);e!=nil{t.Fatal(e)}
  frame,e:=adapter.decode(raw);if e!=nil{t.Fatal(e)}
@@ -73,7 +79,11 @@ func TestGF8ServerSessionInvalidation(t *testing.T) {
  if current.Sequence!=initial.Sequence||current.Status!=initial.Status||!bytes.Equal(current.PrivateView,initial.PrivateView){t.Fatal("denied operations altered match")}
  w:=request(h,"GET",roomPath+"/chat","",host)
  var chatState struct{Chat ClassicRoomChat}
- if w.Code!=200||json.Unmarshal(w.Body.Bytes(),&chatState)!=nil||len(chatState.Chat.Messages)!=0{t.Fatal("denied chat persisted")}
+ if w.Code!=200||json.Unmarshal(w.Body.Bytes(),&chatState)!=nil||chatState.Chat.RoomID!=room.ID||len(chatState.Chat.Messages)!=0{t.Fatal("chat integrity",w.Code,w.Body.String())}
+ var finalCount int
+ if e=store.DB.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_room_messages WHERE room_id=$1",room.ID).Scan(&finalCount);e!=nil||finalCount!=baselineCount{t.Fatal("denied chat persisted in database",finalCount,e)}
+ w=request(h,"POST",roomPath+"/chat",body(map[string]any{"requestId":bc06ActionID(t),"body":"GF8 authorized positive control"}),host)
+ if w.Code!=200{t.Fatal("valid chat control",w.Code,w.Body.String())}
  if e=h.Sessions.VerifyRules(ctx,match.ID);e!=nil{t.Fatal(e)}
  w=request(h,"POST",endpoint+"/action",command,actor)
  if w.Code!=200||read(host).Sequence!=initial.Sequence+1{t.Fatal("valid independent credential no longer works",w.Code)}

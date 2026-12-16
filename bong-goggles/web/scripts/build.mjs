@@ -110,6 +110,11 @@ if(rsProduction){
 const rsOn=rsMode==='restricted-acceptance';
 if(rsOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(rsOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Rollin Stoned restricted acceptance requires non-production authenticated dependencies');
+const gfMode=process.env.BG_GO_FISH_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance'].includes(gfMode))throw Error('Invalid Go Fish activation');
+const gfOn=gfMode==='restricted-acceptance';
+if(gfOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Go Fish requires non-production authenticated dependencies');
+runtimeConfig.features.goFishRestricted=gfOn;
 runtimeConfig.features.rollinStonedRestricted=rsOn;
 runtimeConfig.features.rollinStonedProduction=rsProduction;
 validateRuntimeConfig(runtimeConfig);

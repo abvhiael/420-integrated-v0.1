@@ -331,7 +331,7 @@ function captureClassicRoomDraft(event){
  const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
  if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
  const values={};
- for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat']){
+ for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat','gfFormat']){
   const control=form.elements.namedItem(name);
   if(control?.tagName==='SELECT')values[name]=control.value;
  }
@@ -352,7 +352,7 @@ accountMessagesState:accountExtras?.messages.state,accountGamesState:accountExtr
 accountMessagingEnabled:runtimeConfig.features.accountMessaging===true,accountGamesEnabled:runtimeConfig.features.accountGames===true,
 accountXPState:xpController?.state,accountXPEnabled:runtimeConfig.features.accountXP===true,
 accountMonetizationState:monetizationController?.state,
-accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true,rollinStonedEnabled:runtimeConfig.features.rollinStonedRestricted===true});
+accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true,rollinStonedEnabled:runtimeConfig.features.rollinStonedRestricted===true,goFishEnabled:runtimeConfig.features.goFishRestricted===true});
 const nextInput=root.querySelector('[data-chaos-online-chat] textarea');
 if(nextInput&&draft!==undefined){nextInput.value=draft;if(focused){nextInput.focus({preventScroll:true});if(selection)nextInput.setSelectionRange(...selection);}}
 const nextLog=root.querySelector('[data-chaos-chat-log]');
@@ -378,7 +378,7 @@ if(classicRoomsController?.state?.selected?.gameId==='rollin-stoned'){
   action.addEventListener('change',protect,true);
  }
 }
-bindGoFishPreview(root);bindGoFishLocal(root,window);updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
+bindGoFishPreview(root);bindGoFishLocal(root,window,{enabled:runtimeConfig.features.goFishRestricted===true});updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

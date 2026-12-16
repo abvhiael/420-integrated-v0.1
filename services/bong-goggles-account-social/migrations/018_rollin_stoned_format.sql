@@ -1,3 +1,7 @@
+-- Preserve a validated successor constraint on startup replay.
+DO $gf_replay$
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='bg_account_social.classic_rooms'::regclass AND conname='classic_rooms_word_salad_format_check' AND convalidated AND position('best-of-5' in pg_get_constraintdef(oid))>0) THEN
 -- RS-6: preserve all prior formats and admit the four frozen scorecard variants.
 ALTER TABLE bg_account_social.classic_rooms
  DROP CONSTRAINT IF EXISTS classic_rooms_word_salad_format_check;
@@ -21,3 +25,7 @@ ALTER TABLE bg_account_social.classic_rooms
    )
    OR (game_id = 'rollin-stoned' AND seat_count BETWEEN 2 AND 4 AND format IN ('classic','double','triple','deluxe'))
  );
+
+ END IF;
+END;
+$gf_replay$;

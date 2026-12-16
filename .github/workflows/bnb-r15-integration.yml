@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/bnb-r15-integration.yml'
       - 'services/420bnb/tests/r15_*'
+      - 'services/420bnb/tests/test_bnb_r15_privacy.py'
       - 'services/420bnb/tests/test_postgres_adversarial.py'
       - 'services/420bnb/messenger_*.py'
       - 'services/420bnb/communication_*.py'
@@ -146,6 +147,9 @@ jobs:
             go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
           fi
+          python -m pip install pytest httpx
+          python -m pytest -q services/420bnb/tests/test_bnb_r15_privacy.py | tee evidence-r15/privacy-ingress.log
+          go test -count=1 ./analytics/privacy ./search/privacy | tee evidence-r15/privacy-admission.log
           (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()

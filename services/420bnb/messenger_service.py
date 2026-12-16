@@ -16,6 +16,25 @@ from messenger_chain import Chain, addr
 from messenger_journal import Journal, digest, erase_envelope, RETENTION_SECONDS
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+from fastapi.exceptions import RequestValidationError
+
+@app.exception_handler(RequestValidationError)
+async def private_validation_error(request, exc):
+    # FastAPI's default error serialization includes the rejected input.
+    return JSONResponse({"detail":"INVALID_PRIVATE_REQUEST"},status_code=422,
+                        headers={"Cache-Control":"no-store"})
+
+@app.middleware("http")
+async def private_response_boundary(request, call_next):
+    try:
+        response = await call_next(request)
+    except Exception:
+        # Never let an exception containing a private request reach ASGI logs.
+        response = JSONResponse({"detail":"PRIVATE_SERVICE_UNAVAILABLE"},status_code=503)
+    response.headers["Cache-Control"]="no-store"
+    return response
+
 ACTIONS = dict(register="MANAGE_ENDPOINT",rotate="MANAGE_ENDPOINT",revoke="MANAGE_ENDPOINT",
                devices="MANAGE_ENDPOINT",block="SET_BLOCK",send="SEND_MESSAGE",ack="ACK_MESSAGE",
                keys="SEND_MESSAGE",inbox="ACK_MESSAGE",history="SEND_MESSAGE",

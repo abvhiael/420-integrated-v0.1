@@ -42,7 +42,8 @@ def run():
         def drain(j, clock):
             while deliver_one(j, lambda _: "fixture-credential", now=clock, send=guarded_dispatch(j, send)):
                 pass
-        with patch("messenger_delivery_worker.current_pair", return_value=True):
+        with patch("messenger_delivery_worker.current_pair", return_value=True), \
+             patch("messenger_delivery_worker.canonical_unblocked", return_value=True):
             drain(journal, now+1)
             assert len(delivered) == 4
             with journal.tx() as db:

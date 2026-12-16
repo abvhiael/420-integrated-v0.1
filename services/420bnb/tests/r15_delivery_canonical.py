@@ -65,7 +65,8 @@ def run():
                 pass
         # Booking authority is a fixture here; the recipient directory,
         # service requests, signatures, mailbox and provider are real handlers.
-        with patch("messenger_delivery_worker.current_pair", return_value=True):
+        with patch("messenger_delivery_worker.current_pair", return_value=True), \
+             patch("messenger_delivery_worker.canonical_unblocked", return_value=True):
             drain(j, now+1)
             assert len(receipts) == 4
             with j.tx() as db:

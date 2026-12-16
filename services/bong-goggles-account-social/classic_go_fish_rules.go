@@ -43,7 +43,7 @@ func gfDeal(f *RuleFrame,s *gfState)error{
  raw,e:=hex.DecodeString(f.Seed);if e!=nil||len(raw)!=32{return ErrInvalid};var seed [32]byte;copy(seed[:],raw)
  rng:=RuleRandom{Seed:seed,Domain:"go-fish-v1-game-"+strconv.Itoa(s.Game)}
  s.Pond=[]string{};for _,suit:=range gfSuits{for _,r:=range gfRanks{s.Pond=append(s.Pond,r+":"+suit)}}
- for i:=51;i>0;i--{j,e:=rng.Intn(i+1);if e!=nil{return e};s.Pond[i],s.Pond[j]=s.Pond[j],s.Pond[i]}
+ for i:=51;i>0;i--{j,e:=rng.Intn(uint64(i+1));if e!=nil{return e};s.Pond[i],s.Pond[j]=s.Pond[j],s.Pond[i]}
  s.Hands=make([][]string,f.SeatCount);s.Books=make([][]string,f.SeatCount);s.Between=false
  for i:=range s.Hands{s.Hands[i]=[]string{};s.Books[i]=[]string{}}
  count:=5;if f.SeatCount==2{count=7}

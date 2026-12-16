@@ -33,6 +33,10 @@ def run():
                 db.execute("UPDATE account420.accounts SET status='closed' WHERE id=%s",(account,))
     subprocess.run(["go","test","-count=1","-v","./internal/bnbnotice","-run","TestVerifiedRecipientViews"],
                    env=env,cwd=root,check=True)
+    if os.environ.get("R15_CANONICAL_DELIVERY") == "yes":
+        subprocess.run(["go","test","-count=1","-v","./mail","-run","^TestR15CanonicalJournalDelivery$"],
+                       env=env,cwd=root,check=True)
+
 
 
 if __name__=="__main__":

@@ -27,6 +27,10 @@ func (s *Service) bnb(w http.ResponseWriter, r *http.Request) {
 }
 
 func deliverBnB(w http.ResponseWriter, r *http.Request, c *bnbnotice.Call, transport http.RoundTripper) {
+	if err := c.Refresh(); err != nil {
+		w.WriteHeader(503)
+		return
+	}
 	if !c.Route.Consent {
 		c.Reply(w, "suppressed")
 		return

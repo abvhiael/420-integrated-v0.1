@@ -120,11 +120,17 @@ def restore(root, expected, target, dsn):
         with sqlite3.connect(target/"messenger.db") as db:
             if db.execute("PRAGMA integrity_check").fetchall()!=[("ok",)]:
                 raise ValueError("invalid restored journal")
-        # libpq consumes a connection string in PGDATABASE when dbname is omitted.
+        # Explicit database name selects direct restore mode; TLS and secrets remain in env.
         subprocess.run(["pg_restore","--exit-on-error","--single-transaction",
-                        "--no-owner","--no-acl",str(root/"bnb.dump")],
-                       env=postgres_env(dsn), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        "--no-owner","--no-acl","--dbname="+postgres_env(dsn)["PGDATABASE"],str(root/"bnb.dump")],
+                       env=postgres_env(dsn), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         return target
+    except subprocess.CalledProcessError as exc:
+        shutil.rmtree(target)
+        # Never print SQL, identifiers, connection strings or raw stderr.
+        detail = (exc.stderr or b"").lower()
+        category = next((label for needle,label in ((b"permission denied","permission"),(b"already exists","object-conflict"),(b"connection","connection"),(b"certificate","tls"),(b"unsupported version","archive-version"),(b"does not exist","missing-dependency")) if needle in detail),"unclassified")
+        raise RuntimeError(f"POSTGRES_RESTORE_FAILED:{category}:exit={exc.returncode}") from None
     except BaseException:
         shutil.rmtree(target)
         raise

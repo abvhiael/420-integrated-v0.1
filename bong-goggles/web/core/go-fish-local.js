@@ -1,6 +1,9 @@
 import {createMatch,applyAction,legalRequests} from './go-fish-engine.js';
 import {observe,publicRequest,remember,planBot,DIFFICULTIES} from './go-fish-bot.js';
 import {renderGoFishTabletop} from './go-fish-tabletop.js';
+import {mountGoFishNetwork} from './go-fish-network.js';
+import {mountGoFishMyGames} from './go-fish-history.js';
+import {createAccountSocialClient,isSubjectID} from './account-social.js';
 export const BOT_DELAY=1500;
 const KEY='bonggoggles.go-fish.local.v1',MAX_JOURNAL=20000;
 const seed=win=>win.crypto.getRandomValues(new Uint32Array(1))[0];
@@ -17,12 +20,13 @@ export function restoreLocal(record){
  }
  return {state,history};
 }
-let mounted=null,cleanup=null;
-export function preserveGoFishLocal(root,win=window){return win.location.pathname.replace(/\/+$/,'')==='/games/go-fish/play'&&!!mounted?.isConnected&&root.contains(mounted)}
-export function bindGoFishLocal(root,win=window){
- const host=root.querySelector('[data-gf-local]');
- if(host===mounted&&host?.isConnected)return;
- cleanup?.();mounted=host;cleanup=host?mountGoFishLocal(host,win):null;
+let mounted=null,cleanup=null,sessionKey=null;
+export function preserveGoFishLocal(root,win=window){return win.location.pathname.replace(/\/+$/,'')==='/games/go-fish/play'&&sessionKey===new URLSearchParams(win.location.search).get('session')&&!!mounted?.isConnected&&root.contains(mounted)}
+export function bindGoFishLocal(root,win=window,{enabled=false}={}){
+ const host=root.querySelector('[data-gf-local]'),key=new URLSearchParams(win.location.search).get('session');
+ if(host!==mounted||key!==sessionKey){cleanup?.();mounted=host;sessionKey=key;cleanup=null;if(host){if(key!==null){if(!enabled||!isSubjectID(key))host.textContent='Online Go Fish match unavailable.';else{const net=mountGoFishNetwork(host,key,{win});cleanup=()=>net.dispose();}}else cleanup=mountGoFishLocal(host,win);}}
+ const listing=root.querySelector('[data-gf-my-games]');if(enabled&&listing&&!listing.dataset.bound){listing.dataset.bound='true';void mountGoFishMyGames(listing,win);}
+ const form=root.querySelector('[data-gf-room-start]');if(enabled&&form&&!form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',async e=>{e.preventDefault();const roomId=win.location.pathname.split('/').at(-1);if(!isSubjectID(roomId))return;const button=form.querySelector('button');button.disabled=true;try{const r=await createAccountSocialClient({enabled:true}).request('/v1/classic-sessions',{method:'POST',body:{roomId}}),s=r.data?.session;if(r.status!==201||r.data.onChain!==false||r.data.wager!==false||r.data.rewards!==false||s?.gameId!=='go-fish'||s.roomId!==roomId||!isSubjectID(s.id))throw Error();win.location.assign('/games/go-fish/play?session='+s.id);}catch{form.querySelector('[role=status]').textContent='Start not confirmed. Refresh room before retrying.';}finally{button.disabled=false;}});}
 }
 export function mountGoFishLocal(host,win=window){
  const doc=host.ownerDocument;

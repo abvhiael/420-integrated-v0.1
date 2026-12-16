@@ -358,6 +358,7 @@ if "--browser" in sys.argv:
         return page.locator(f'.encrypted-conversation[data-request-id="{rid}"]')
     def open_panel(page,actor):
         page.goto(origin+"/")
+        page.emulate_media(reduced_motion="reduce")
         assert page.title().startswith("420BnB")
         assert page.locator(".site-header").is_visible()
         if packaged:
@@ -406,9 +407,16 @@ if "--browser" in sys.argv:
             expect(button).to_be_enabled(timeout=maximum*1000)
     def click(page,label,success=True,maximum=150):
         button=conversation(page).get_by_role("button",name=label,exact=True)
-        button.click()
+        status=conversation(page).locator("[data-messenger-status]")
+        # Full-page smooth scrolling may move the button between Playwright's
+        # actionability check and pointer dispatch. Wait for actual handler
+        # entry, never mistake an initially enabled button for completion.
+        button.scroll_into_view_if_needed()
+        button.focus()
+        button.press("Enter")
         finish_action(page,button,maximum)
-        assert conversation(page).locator("[data-messenger-status]").inner_text().startswith("Operation confirmed" if success else "Operation not confirmed"),label
+        actual=status.inner_text()
+        assert actual.startswith("Operation confirmed" if success else "Operation not confirmed"),(label,actual)
     def acknowledge(page,label):
         button=conversation(page).get_by_role("button",name=label,exact=True)
         button.click()
@@ -531,7 +539,7 @@ if "--browser" in sys.argv:
             # Rotate a real endpoint: reject the transaction after the signed service
             # request, then retry. The pending local rotation must survive.
             rotate="Rotate encryption key / retry"
-            button=hb.get_by_role("button",name=rotate,exact=True)
+            button=conversation(hb).get_by_role("button",name=rotate,exact=True)
             before=len(broadcasts)
             button.click()
             wallet.approve(wallet.pending(hb,"personal_sign"))
@@ -814,11 +822,11 @@ if "--browser" in sys.argv:
         click(extra,"Register / retry device")
         click(extra,"Refresh encrypted inbox")
         assert "private browser message" not in conversation(extra).inner_text()
+        assert_identity_revocation()
         click(hb,"Close conversation")
         hb.locator("#sign-out").click()
         assert hb.locator(".encrypted-conversation").count()==0
         assert hb.locator("#host-status").inner_text()=="Not signed in."
-        assert_identity_revocation()
         print("R15.5 PASS: full application guest/host authentication, lifecycle, Wallet, receipts, attachment recovery and device management")
         if packaged:
             for driver in packaged_profiles.values():driver.close()

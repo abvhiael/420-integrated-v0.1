@@ -142,60 +142,62 @@ def fresh(d,rev):
     return dict(**d,revision=rev,public_key=base64.b64encode(key).decode())
 
 
-g,h={"device":"guest-001"},{"device":"host-0001"}
-run("guest","register",fresh(g,1))
-stale=Local(config).transaction("endpoints","setEndpointAtRevision(address,bytes32,bytes32,uint64)",
-                                guest,1,1,0)
-try:
-    Local(config).rpc("eth_call",dict(stale,**{"from":guest}),"latest")
-except KeyError:
-    pass
-else:
-    raise AssertionError("stale endpoint revision accepted")
-run("host","register",fresh(h,1))
-run("guest","request",g)
-run("host","accept",h)
-reject("host","inbox",h,delegate)
-component=hexhash(b"420/COMPONENT/MESSENGER/V1")
-admin_call("capabilities","registerProtocolComponent(bytes32,address)",component,admin)
-scope,=Local(config).read("authorization","scopeForAccount(address)",host)
-def grant(i,until):
-    admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
-               i,delegate,component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),scope,0,0,0,0,until)
-grant(1,0)
-run("host","inbox",h,delegate)
-reject("guest","inbox",g,delegate)
-admin_call("capabilities","revokeGrant(bytes32)",1)
-reject("host","inbox",h,delegate)
-grant(2,evm.get_block_by_number("latest")["timestamp"]+3)
-evm.mine_blocks(4)
-reject("host","inbox",h,delegate)
-for sender,recipient,x,y in [("guest","host",g,h),("host","guest",h,g)]:
-    envelope=dict(**x,recipient_device=y["device"],sender_revision=1,recipient_revision=1,
-                  message_id="message-"+sender,iv="A"*16,ciphertext="A"*32)
-    sent=run(sender,"send",envelope)
-    assert run(sender,"send",envelope)==sent
-    reject(sender,"send",dict(envelope,ciphertext="B"*32))
-    assert run(recipient,"inbox",y)["messages"][0]["canonical_id"]==sent["canonical_id"]
-    for read in (False,True):
-        run(recipient,"ack",dict(**y,message_id=envelope["message_id"],read=read))
-        row=run(sender,"history",x)["messages"][0]
-        assert row["delivered_at"] and bool(row["read_at"])==read
-run("host","rotate",fresh(h,2))
-reject("host","send",envelope)
-run("guest","block",dict(**g,blocked=True))
-reject("host","keys",h)
-run("guest","block",dict(**g,blocked=False))
-run("guest","report",dict(**g,message_id="message-host",reason="spam"))
-run("guest","delete",dict(**g,message_id="message-host"))
-assert not run("guest","inbox",g)["messages"]
-second={"device":"guest-002"}
-run("guest","register",fresh(second,1))
-run("guest","revoke",g)
-reject("guest","inbox",g)
-run("guest","close",second)
-reject("host","keys",h)
-print("Local registry and Messenger EVM assertions passed")
+unified = "--unified" in sys.argv
+if not unified:
+    g,h={"device":"guest-001"},{"device":"host-0001"}
+    run("guest","register",fresh(g,1))
+    stale=Local(config).transaction("endpoints","setEndpointAtRevision(address,bytes32,bytes32,uint64)",
+                                    guest,1,1,0)
+    try:
+        Local(config).rpc("eth_call",dict(stale,**{"from":guest}),"latest")
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("stale endpoint revision accepted")
+    run("host","register",fresh(h,1))
+    run("guest","request",g)
+    run("host","accept",h)
+    reject("host","inbox",h,delegate)
+    component=hexhash(b"420/COMPONENT/MESSENGER/V1")
+    admin_call("capabilities","registerProtocolComponent(bytes32,address)",component,admin)
+    scope,=Local(config).read("authorization","scopeForAccount(address)",host)
+    def grant(i,until):
+        admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
+                   i,delegate,component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),scope,0,0,0,0,until)
+    grant(1,0)
+    run("host","inbox",h,delegate)
+    reject("guest","inbox",g,delegate)
+    admin_call("capabilities","revokeGrant(bytes32)",1)
+    reject("host","inbox",h,delegate)
+    grant(2,evm.get_block_by_number("latest")["timestamp"]+3)
+    evm.mine_blocks(4)
+    reject("host","inbox",h,delegate)
+    for sender,recipient,x,y in [("guest","host",g,h),("host","guest",h,g)]:
+        envelope=dict(**x,recipient_device=y["device"],sender_revision=1,recipient_revision=1,
+                      message_id="message-"+sender,iv="A"*16,ciphertext="A"*32)
+        sent=run(sender,"send",envelope)
+        assert run(sender,"send",envelope)==sent
+        reject(sender,"send",dict(envelope,ciphertext="B"*32))
+        assert run(recipient,"inbox",y)["messages"][0]["canonical_id"]==sent["canonical_id"]
+        for read in (False,True):
+            run(recipient,"ack",dict(**y,message_id=envelope["message_id"],read=read))
+            row=run(sender,"history",x)["messages"][0]
+            assert row["delivered_at"] and bool(row["read_at"])==read
+    run("host","rotate",fresh(h,2))
+    reject("host","send",envelope)
+    run("guest","block",dict(**g,blocked=True))
+    reject("host","keys",h)
+    run("guest","block",dict(**g,blocked=False))
+    run("guest","report",dict(**g,message_id="message-host",reason="spam"))
+    run("guest","delete",dict(**g,message_id="message-host"))
+    assert not run("guest","inbox",g)["messages"]
+    second={"device":"guest-002"}
+    run("guest","register",fresh(second,1))
+    run("guest","revoke",g)
+    reject("guest","inbox",g)
+    run("guest","close",second)
+    reject("host","keys",h)
+    print("Local registry and Messenger EVM assertions passed")
 
 if "--browser" in sys.argv:
     import json
@@ -224,7 +226,8 @@ if "--browser" in sys.argv:
     import communication_transport as transport
     import messenger_service as service
     from io import BytesIO
-    service.Chain=Local
+    if not unified:
+        service.Chain=Local
     client=TestClient(service.app)
     os.environ["MESSENGER_DB"]=str(path)
     signing=Ed25519PrivateKey.generate()
@@ -236,18 +239,33 @@ if "--browser" in sys.argv:
                  origin="https://messenger.invalid",device_proof_key=public_server,
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
-    service.binding=transport.binding=communication_binding.binding=lambda _:trusted
+    if not unified:
+        service.binding=transport.binding=communication_binding.binding=lambda _:trusted
     infrastructure='--infrastructure-only' in sys.argv
     subjects=dict(guest='guest-fixture',host='verified-host',other='second-host')
     process=None
-    if infrastructure:
+    suite = None
+    if unified:
+        import atexit
+        from r15_processes import MessengerProcess
+        from r15_unified import Integrated
+        assert infrastructure and "--packaged-wallet" in sys.argv
+        process = MessengerProcess(config, trusted, path, Local.rpc)
+        atexit.register(process.close)
+        os.environ["SSL_CERT_FILE"] = str(process.cert)
+        keys = {role:evm.backend.account_keys[[admin,guest,host,delegate].index(owner)].to_bytes()
+                for role,owner in controllers.items()}
+        suite = Integrated(process, accounts, keys)
+        subjects = suite.subjects
+        process.start()
+    elif infrastructure:
         from r15_processes import MessengerProcess, provision_directory
         subjects=provision_directory(config['chain_id'],accounts)
         process=MessengerProcess(config,trusted,path,Local.rpc)
         trusted['origin']=process.origin
         process.start()
         os.environ['SSL_CERT_FILE']=str(process.cert)
-    origin,rid,other_id,tokens,stop=r15_http.start(subjects if infrastructure else None)
+    origin,rid,other_id,tokens,stop=r15_http.start(subjects if infrastructure else None, suite)
     accounts.update({subjects['guest']:accounts['guest'],subjects['host']:accounts['host'],
                      'delegate-fixture':accounts['delegate']})
     original_read=Path.read_bytes
@@ -540,9 +558,12 @@ if "--browser" in sys.argv:
         if "--infrastructure-only" in sys.argv:
             # Independent service restart: stop the actual HTTP listener while
             # retaining PostgreSQL, the local chain and both Wallet profiles.
-            from r15_infrastructure import exercise
+            if unified:
+                from r15_unified import exercise
+            else:
+                from r15_infrastructure import exercise
             try:
-                exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop,process,subjects)
+                exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop,process,subjects, *([suite] if unified else []))
             finally:
                 # Preserve the original assertion while releasing every process.
                 import contextlib

@@ -162,6 +162,8 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	if os.Getenv("R15_DISPOSABLE_DATABASE") != "yes" || os.Getenv("R15_GUEST") == "" {
 		t.Skip("requires provisioned isolated directory")
 	}
+	bridge := os.Getenv("R15_BRIDGE")
+	unified := bridge != ""
 	dir := t.TempDir()
 	active := filepath.Join(dir, "active")
 	if err := os.Mkdir(active, 0700); err != nil {
@@ -170,6 +172,9 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	var stateMu sync.Mutex
 	guest, host := os.Getenv("R15_GUEST_420Mail"), os.Getenv("R15_HOST_420Mail")
 	ids := testIDs{"notices.420": true, guest: true, host: true}
+	if unified {
+		ids[os.Getenv("R15_OTHER_420Mail")] = true
+	}
 	blobs, notify := &secureBlobStore{}, &testNotify{}
 	restart := func() *Service {
 		s, err := NewDurableService(ids, testPolicy{}, blobs, notify, filepath.Join(active, "mail.json"))
@@ -223,7 +228,22 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		configs[service] = bnbnotice.Config{Service: service, KeyID: "fixture", Credential: strings.Repeat("c", 32), Sender: "notices.420", ProviderURL: provider.URL, ProviderCredential: strings.Repeat("p", 32), SigningSeed: key.Seed(), ProviderReceiptKey: providerPub, DirectoryDSN: os.Getenv("R15_TEST_DIRECTORY_DSN"), Expires: time.Now().Unix() + 600}
 	}
 	checkpoint := map[string]any{"height": 1, "hash": strings.Repeat("b", 64), "finality": "finalized"}
-	manifest, _ := json.Marshal(map[string]any{"schema": "bnb-communication/v1", "environment": "test", "chain_id": 1, "genesis_hash": strings.Repeat("a", 64), "checkpoint": checkpoint, "expires_at": time.Now().Unix() + 600, "registry_revision": 1, "services": services})
+	var chain int64 = 1
+	genesis := strings.Repeat("a", 64)
+	if unified {
+		var pins struct {
+			Chain      int64
+			Genesis    string
+			Checkpoint map[string]any
+			Messenger  map[string]any
+		}
+		if json.Unmarshal([]byte(os.Getenv("R15_PINS")), &pins) != nil || pins.Chain <= 0 {
+			t.Fatal("invalid local EVM pins")
+		}
+		chain, genesis, checkpoint = pins.Chain, pins.Genesis, pins.Checkpoint
+		services["messenger"] = pins.Messenger
+	}
+	manifest, _ := json.Marshal(map[string]any{"schema": "bnb-communication/v1", "environment": "test", "chain_id": chain, "genesis_hash": genesis, "checkpoint": checkpoint, "expires_at": time.Now().Unix() + 600, "registry_revision": 1, "services": services})
 	digest := sha256.Sum256(manifest)
 	for _, name := range []string{"420Mail", "420Notifications"} {
 		cfg := configs[name]
@@ -286,6 +306,25 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		stateMu.Lock()
 		defer stateMu.Unlock()
+		if unified && r.URL.Path == "/resume" {
+			if active != filepath.Join(dir, "restored") || mailChild.start(active) != nil || noticeChild.start(active) != nil {
+				w.WriteHeader(500)
+				return
+			}
+			fmt.Println("R15.6 Mail and Notifications resumed on verified copies")
+			w.WriteHeader(204)
+			return
+		}
+		if unified && r.URL.Path == "/restart" {
+			for _, c := range []*r15Child{mailChild, noticeChild} {
+				if c.stop() != nil || c.start(active) != nil {
+					w.WriteHeader(500)
+					return
+				}
+			}
+			w.WriteHeader(204)
+			return
+		}
 		if active != filepath.Join(dir, "active") {
 			w.WriteHeader(409)
 			return
@@ -303,7 +342,11 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		count, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		if readErr != nil || resp.StatusCode != 200 || string(count) != "2" {
+		expected := "2"
+		if unified {
+			expected = "4"
+		}
+		if readErr != nil || resp.StatusCode != 200 || string(count) != expected {
 			w.WriteHeader(500)
 			return
 		}
@@ -341,6 +384,10 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 			}
 		}
 		active = restored
+		if unified {
+			w.WriteHeader(204)
+			return
+		}
 		if err := mailChild.start(active); err != nil {
 			w.WriteHeader(500)
 			return
@@ -365,6 +412,58 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		"R15_MAIL_URL="+mailChild.url(), "R15_NOTIFICATIONS_URL="+noticeChild.url(),
 		"R15_TLS_CERT="+base64.StdEncoding.EncodeToString(provider.Certificate().Raw),
 	)
+	if unified {
+		// Exchange only the signed configuration over a private temporary file.
+		settings := map[string]string{}
+		for _, item := range cmd.Env {
+			k, v, _ := strings.Cut(item, "=")
+			if strings.HasPrefix(k, "BNB_COMMUNICATION_") || strings.HasPrefix(k, "R15_RESTORE_") || k == "R15_MAIL_URL" || k == "R15_NOTIFICATIONS_URL" || k == "R15_TLS_CERT" {
+				settings[k] = v
+			}
+		}
+		settings["BNB_COMMUNICATION_CHAIN_ID"] = fmt.Sprint(chain)
+		settings["BNB_COMMUNICATION_GENESIS_HASH"] = genesis
+		raw, err := json.Marshal(settings)
+		if err != nil || os.WriteFile(bridge+".tmp", raw, 0600) != nil || os.Rename(bridge+".tmp", bridge) != nil {
+			t.Fatal("configuration handoff failed")
+		}
+		var action string
+		if _, err := fmt.Fscanln(os.Stdin, &action); err != nil || action != "verify" {
+			t.Fatal("browser interrupted")
+		}
+		stateMu.Lock()
+		defer stateMu.Unlock()
+		if active != filepath.Join(dir, "restored") {
+			t.Fatal("missing restoration")
+		}
+		counts := map[string]int{}
+		files, err := filepath.Glob(filepath.Join(active, "provider-*"))
+		if err != nil || len(files) != 6 {
+			t.Fatal("unexpected provider count", len(files))
+		}
+		for _, file := range files {
+			data, err := os.ReadFile(file)
+			var payload map[string]string
+			if err != nil || json.Unmarshal(data, &payload) != nil || len(payload) != 3 || payload["template"] != "private_update" {
+				t.Fatal("provider disclosure")
+			}
+			counts[payload["destination"]]++
+		}
+		for role, want := range map[string]int{"GUEST": 3, "HOST": 3, "OTHER": 0} {
+			recipient := os.Getenv("R15_" + role + "_420Mail")
+			page, err := restart().Inbox(context.Background(), recipient, "", 10)
+			if err != nil || len(page.Items) != want || counts[os.Getenv("R15_"+role+"_420Notifications")] != want {
+				t.Fatal("delivery mismatch", role, len(page.Items), err)
+			}
+			for _, item := range page.Items {
+				if item.Subject != "Private 420BnB update" || item.Recipient != recipient || item.Sender != "notices.420" {
+					t.Fatal("mail disclosure")
+				}
+			}
+			fmt.Printf("R15.6 durable %s mailbox=%d provider=%d\n", role, want, want)
+		}
+		return
+	}
 	out, err := cmd.CombinedOutput()
 	t.Log(string(out))
 	if err != nil {

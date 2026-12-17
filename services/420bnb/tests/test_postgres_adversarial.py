@@ -19,18 +19,21 @@ api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api)
 client=TestClient(api.app)
 
 @pytest.fixture()
-def fixture_property(monkeypatch,guest_subject='guest-fixture',host_subject='verified-host'):
+def fixture_property(monkeypatch,guest_subject='guest-fixture',host_subject='verified-host',session_headers=None):
     if not os.environ.get("BNB_DATABASE_URL"):pytest.skip("Postgres integration requires BNB_DATABASE_URL")
-    key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
-    monkeypatch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
-    monkeypatch.setenv("BNB_IDENTITY_ISSUER","https://identity.test.invalid")
-    monkeypatch.setenv("BNB_IDENTITY_AUDIENCE","420bnb")
-    now=int(time.time())
-    token=jwt.encode(dict(sub=guest_subject,iss="https://identity.test.invalid",aud="420bnb",iat=now,nbf=now,exp=now+300,jti="bnb-fixture-session"),key,algorithm="RS256")
-    headers={"authorization":"Bearer "+token}
-    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
-        c.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(guest_subject,))
-        c.execute("INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at) VALUES (%s,%s,'https://identity.test.invalid','bnb-fixture-session',now()+interval '5 minutes') ON CONFLICT(issuer,issuer_session_id) DO UPDATE SET expires_at=excluded.expires_at,revoked_at=NULL",(uuid4(),guest_subject))
+    if session_headers is not None:
+        headers=session_headers
+    else:
+        key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+        monkeypatch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+        monkeypatch.setenv("BNB_IDENTITY_ISSUER","https://identity.test.invalid")
+        monkeypatch.setenv("BNB_IDENTITY_AUDIENCE","420bnb")
+        now=int(time.time())
+        token=jwt.encode(dict(sub=guest_subject,iss="https://identity.test.invalid",aud="420bnb",iat=now,nbf=now,exp=now+300,jti="bnb-fixture-session"),key,algorithm="RS256")
+        headers={"authorization":"Bearer "+token}
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+            c.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(guest_subject,))
+            c.execute("INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at) VALUES (%s,%s,'https://identity.test.invalid','bnb-fixture-session',now()+interval '5 minutes') ON CONFLICT(issuer,issuer_session_id) DO UPDATE SET expires_at=excluded.expires_at,revoked_at=NULL",(uuid4(),guest_subject))
     pid=uuid4()
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
         c.execute("""INSERT INTO bnb_property(id,host_subject,title,public_region,status,capacity,nightly_minor,currency)
@@ -69,8 +72,9 @@ def fixture_property(monkeypatch,guest_subject='guest-fixture',host_subject='ver
         c.execute("DELETE FROM bnb_compliance_eligibility WHERE property_id=%s",(pid,))
         c.execute("DELETE FROM bnb_travel_place_binding WHERE property_id=%s",(pid,))
         c.execute("DELETE FROM bnb_property WHERE id=%s",(pid,))
-        c.execute("DELETE FROM bnb_identity_session WHERE subject=%s",(guest_subject,))
-        c.execute("DELETE FROM bnb_account WHERE subject=%s",(guest_subject,))
+        if session_headers is None:
+            c.execute("DELETE FROM bnb_identity_session WHERE subject=%s",(guest_subject,))
+            c.execute("DELETE FROM bnb_account WHERE subject=%s",(guest_subject,))
 
 def auth(headers,subject="guest-fixture",role="guest"):
     return dict(headers)

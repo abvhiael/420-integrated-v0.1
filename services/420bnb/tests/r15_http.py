@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
 
-def start(subjects=None):
+def start(subjects=None, suite=None):
     if os.getenv("R15_DISPOSABLE_DATABASE") != "yes" or os.getenv("BNB_ENV")=="production":
         raise RuntimeError("R15 browser qualification requires an isolated test database")
     import test_postgres_adversarial as fixtures
@@ -50,7 +50,11 @@ def start(subjects=None):
         assert result.status_code==200,result.text
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
             assert db.execute("SELECT bnb_current_legal_authority(%s)",(pid,)).fetchone()==(True,)
-    fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=host)
+    session_headers = None
+    if suite:
+        tokens = suite.exchange(fixtures.client, patch)
+        session_headers = {"authorization":"Bearer "+tokens["guest"]}
+    fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=host,session_headers=session_headers)
     pid,headers=next(fixture)
     approve_controller(pid,host)
     held=fixtures.make_bnb25_hold(pid,headers,"r15-browser-quote","r15-browser-hold")
@@ -60,7 +64,7 @@ def start(subjects=None):
         "hold_id":held.json()["id"],"request_type":"request"})
     assert created.status_code==201,created.text
     rid=created.json()["id"]
-    other_fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=other_subject)
+    other_fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=other_subject,session_headers=session_headers)
     other_pid,other_headers=next(other_fixture)
     approve_controller(other_pid,other_subject)
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
@@ -72,25 +76,36 @@ def start(subjects=None):
         "hold_id":other_hold.json()["id"],"request_type":"request"})
     assert other.status_code==201,other.text
     other_id=other.json()["id"]
-    key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
-    patch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(
-        Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
-    issuer=os.environ["BNB_IDENTITY_ISSUER"]
-    # Disposable qualification spans hundreds of real Wallet approvals. Match
-    # the isolated session lifetime to the bounded 35-minute CI job; production
-    # authentication, revocation and expiry checks are unchanged.
-    tokens={}
-    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-        for actor,subject in (("guest",guest),("host",host),("other",other_subject)):
-            sid=str(uuid4())
-            now=int(time.time())
-            tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,
-                nbf=now,exp=now+2100,jti=sid),key,algorithm="RS256")
-            db.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(subject,))
-            db.execute("""INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at)
-                VALUES (%s,%s,%s,%s,now()+interval '35 minutes')""",(uuid4(),subject,issuer,sid))
+    if not suite:
+        key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+        patch.setenv("BNB_IDENTITY_PUBLIC_KEY_PEM",key.public_key().public_bytes(
+            Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
+        issuer=os.environ["BNB_IDENTITY_ISSUER"]
+        # Disposable qualification spans hundreds of real Wallet approvals. Match
+        # the isolated session lifetime to the bounded 35-minute CI job; production
+        # authentication, revocation and expiry checks are unchanged.
+        tokens={}
+        with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+            for actor,subject in (("guest",guest),("host",host),("other",other_subject)):
+                sid=str(uuid4())
+                now=int(time.time())
+                tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,
+                    nbf=now,exp=now+2100,jti=sid),key,algorithm="RS256")
+                db.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(subject,))
+                db.execute("""INSERT INTO bnb_identity_session(id,subject,issuer,issuer_session_id,expires_at)
+                    VALUES (%s,%s,%s,%s,now()+interval '35 minutes')""",(uuid4(),subject,issuer,sid))
     from fastapi import FastAPI
     app=FastAPI()
+    if suite:
+        from fastapi.responses import Response
+        @app.middleware("http")
+        async def enforce_sso(request, call_next):
+            bearer = request.headers.get("authorization")
+            if bearer:
+                role = next((k for k,v in tokens.items() if bearer == "Bearer "+v), None)
+                if role is None or not suite.active(role):
+                    return Response(status_code=401)
+            return await call_next(request)
     web=Path(__file__).resolve().parents[3]/"web/bnb"
     @app.get("/")
     def full_page():

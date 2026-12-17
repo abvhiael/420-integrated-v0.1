@@ -79,6 +79,7 @@ class MessengerProcess:
                     body=dict(jsonrpc="2.0",id=request.get("id",1),error={"code":-32000,"message":"RPC rejected"})
                 raw=json.dumps(body).encode()
                 self.send_response(200)
+                self.send_header("Content-Type","application/json")
                 self.send_header("Content-Length",str(len(raw)))
                 self.end_headers()
                 self.wfile.write(raw)
@@ -92,7 +93,15 @@ class MessengerProcess:
             self.port=sock.getsockname()[1]
         self.origin="https://127.0.0.1:"+str(self.port)
     def opener(self,*handlers):
-        return build_opener(*handlers,HTTPSHandler(context=ssl.create_default_context(cafile=str(self.cert))))
+        from urllib.request import BaseHandler
+        origin = self.origin
+        class Route(BaseHandler):
+            handler_order = 100
+            def https_request(self, req):
+                if req.full_url == "https://messenger.invalid/v1/bnb/communication":
+                    req.full_url = origin + "/v1/bnb/communication"
+                return req
+        return build_opener(*handlers,Route(),HTTPSHandler(context=ssl.create_default_context(cafile=str(self.cert))))
     def start(self,path=None):
         assert self.process is None
         if path is not None: self.path=path
@@ -161,7 +170,8 @@ def serve():
         if str(path)=="/run/secrets/messenger.json": return json.dumps(config).encode()
         return read(path)
     Path.read_bytes=mounted
-    service.binding=lambda _:trusted
+    if not os.getenv("BNB_COMMUNICATION_MANIFEST"):
+        service.binding=lambda _:trusted
     # Use the production Chain, including its authoritative PostgreSQL directory.
     # Trust only the ephemeral local TLS CA for the disposable EVM.
     uvicorn.run(service.app,host="127.0.0.1",port=int(sys.argv[2]),ssl_certfile=sys.argv[3],ssl_keyfile=sys.argv[4],access_log=False,log_level="warning")

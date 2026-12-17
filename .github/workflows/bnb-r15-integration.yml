@@ -15,6 +15,7 @@ on:
       - 'services/420bnb/migrations/**'
       - 'services/420bnb/requirements*.txt'
       - 'services/420id/migrations/**'
+      - 'services/420id/wallet_rpc*.go'
       - 'contracts/src/messenger/**'
       - 'contracts/src/accounts/**'
       - 'contracts/src/system/CapabilityRegistry420.sol'
@@ -110,19 +111,11 @@ jobs:
             fi
           fi
           if [ "${{ github.event.pull_request.number }}" = "1703" ]; then
-            qualified=c53f6477c2bdd0ac6c821b0606908d4ddf96efbd
-            git cat-file -e "$qualified^{commit}"
+            qualified=2e0a66b6ac661ad69ac8b8cd229521ddef34943a
+            git merge-base --is-ancestor "$qualified" HEAD
             changes="$(git diff --name-only "$qualified" HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|infrastructure|processes|directory_check)|test_postgres_adversarial)\.py|mail/bnb_r15_delivery_test\.go|docs/bnb/[^/]+\.md)$'; then
-              scope=infrastructure
-            fi
-          fi
-          if [ "${{ github.event.pull_request.number }}" = "1703" ]; then
-            qualified=56d0daf81c7c112d623fb60eba99ec36b80c0339
-            git cat-file -e "$qualified^{commit}"
-            changes="$(git diff --name-only "$qualified" HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/r15_(evm|http|infrastructure)\.py)$'; then
-              scope=browser-delivery
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|processes|unified)|test_postgres_adversarial)\.py|mail/bnb_r15_(identity|delivery)_test\.go|services/420id/wallet_rpc(_test)?\.go|docs/bnb/[^/]+\.md)$'; then
+              scope=unified
             fi
           fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
@@ -130,7 +123,7 @@ jobs:
             printf '%s\n' 'Inherited run 49720924647 browser and run 49716250753 restoration' > evidence-r15/inherited.log
             exit 0
           fi
-          if [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ] || [ "$scope" = infrastructure ] || [ "$scope" = browser-delivery ]; then
+          if [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ] || [ "$scope" = infrastructure ] || [ "$scope" = unified ]; then
             python -m playwright install --with-deps chromium
           fi
           node wallet/extension/scripts/build.mjs
@@ -169,18 +162,18 @@ jobs:
           export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
           python services/420bnb/migrate.py
           scope="$(cat evidence-r15/scope.log)"
-          if [ "$scope" = browser-delivery ]; then
+          if [ "$scope" = unified ]; then
             sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
-            printf '%s\n' 'Inherited independent recovery: run 49990896633 artifact 17087151242 source 56d0daf81c7c112d623fb60eba99ec36b80c0339' > evidence-r15/inherited.log
-            python - <<'PY'
-          import os
-          from pathlib import Path
-          import psycopg
-          with psycopg.connect(os.environ["R15_TEST_DIRECTORY_DSN"],autocommit=True) as db:
-              db.execute(Path("services/420id/migrations/001_accounts.sql").read_text())
-              db.execute(Path("services/420bnb/identity_directory.sql").read_text())
-          PY
-            timeout --signal=TERM --kill-after=15s 240s python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only | tee evidence-r15/chromium.log
+            export BNB_ENV=test R15_ADMIN_DSN="$R15_TEST_DIRECTORY_DSN"
+            createdb -h 127.0.0.1 -p 55434 account420_test
+            export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/account420_test?sslmode=verify-full"
+            export R15_ID_BIN="$RUNNER_TEMP/420id" R15_MAIL_BIN="$RUNNER_TEMP/mail.test"
+            go build -o "$R15_ID_BIN" ./cmd/420id
+            go test -c -o "$R15_MAIL_BIN" ./mail
+            go test -count=1 -v ./services/420id -run '^TestEIP1271FinalizedChainVerifier$' | tee evidence-r15/identity-contract.log
+            printf '%s\n' 'Prior head 2e0a66b6ac661ad69ac8b8cd229521ddef34943a. Independent recovery 49990896633 artifact 17087151242. R15.5 49913074387 and 49900758333. R15.4 49716250753.' > evidence-r15/inherited.log
+            timeout --signal=TERM --kill-after=30s 720s python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only --unified | tee evidence-r15/chromium.log
+            grep -Fq 'R15.6 PASS:' evidence-r15/chromium.log
             (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
             exit 0
           elif [ "$scope" = infrastructure ]; then

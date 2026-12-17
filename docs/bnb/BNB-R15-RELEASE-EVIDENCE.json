@@ -1,0 +1,915 @@
+{
+  "repository": "abvhiael/420-integrated-v0.1",
+  "baseline": "9abb302785d83bb3a217a2c615c0d2cba32b8420",
+  "prior_archive": "d0764cf9d4626073f4f1b075af8d0de132fc6744",
+  "stages": [
+    {
+      "pr": 1686,
+      "head": "cf0b9fc7c6d776a6b769e2a51fa28d04f1e92d5a",
+      "merge": "aaf1140d54c591619b8e3589044919f77fe4637d",
+      "branch": "fix/bnb-r15-device-recovery",
+      "merged_at": "2026-12-15T16:51:34Z",
+      "stage": "R15.1",
+      "runs": [
+        {
+          "id": 49451330557,
+          "head_sha": "0e73f0356fe2212df18ea2230ddda139463bea15",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49451330557",
+          "artifacts": [
+            {
+              "id": 16838367734,
+              "name": "bnb-r15-0e73f0356fe2212df18ea2230ddda139463bea15",
+              "size_in_bytes": 2558,
+              "digest": "sha256:47bc8622ab75d0577fee011fdbed59589a7bd48a4ea17c5bbd0d87c6db925d9a",
+              "scope": "original",
+              "internal_checksums": 5
+            }
+          ],
+          "file": "run-49451330557.zip",
+          "sha256": "a865f901f55a2f0396f57673e773633f4a28ad09324ecd0174bbd3ae25e51d46",
+          "logs": [
+            152225279043
+          ]
+        },
+        {
+          "id": 49462081365,
+          "head_sha": "3e8d87f5e402b974de37527a944a2374e2fef8ff",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49462081365",
+          "artifacts": [
+            {
+              "id": 16842817117,
+              "name": "bnb-r15-3e8d87f5e402b974de37527a944a2374e2fef8ff",
+              "size_in_bytes": 2640,
+              "digest": "sha256:6ebbf9387da8d27bbef740a20384b5c35c6c39c3048519a43a6e0b7f57dec073",
+              "scope": "original",
+              "internal_checksums": 5
+            }
+          ],
+          "file": "run-49462081365.zip",
+          "sha256": "714bd576ea81a631a46b25355e1318dbeeff8ff3ff8239d9e3f1c33e0b12f542",
+          "logs": [
+            152261363107
+          ]
+        },
+        {
+          "id": 49593524846,
+          "head_sha": "cf0b9fc7c6d776a6b769e2a51fa28d04f1e92d5a",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49593524846",
+          "artifacts": [
+            {
+              "id": 16905663331,
+              "name": "bnb-r15-cf0b9fc7c6d776a6b769e2a51fa28d04f1e92d5a",
+              "size_in_bytes": 3307,
+              "digest": "sha256:b5bc1bfafa23683cb334a32f97f03adc424ebad36f6a7a3ba242ebcada0a4c8c",
+              "scope": "original",
+              "internal_checksums": 6
+            }
+          ],
+          "file": "run-49593524846.zip",
+          "sha256": "7c1ba34a4483246bc96b23f932f57053dda827f59ed625a7046cf7b5fd13415c",
+          "logs": [
+            152717153911
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 1689,
+      "head": "f72a3595fd067f29fe78b772df4114ed41ab39e2",
+      "merge": "f94a82712e88f8be4231a0e58441ba3e4eec10dd",
+      "branch": "fix/bnb-r15-2-device-lifecycle",
+      "merged_at": "2026-12-15T20:13:19Z",
+      "stage": "R15.2",
+      "runs": [
+        {
+          "id": 49609885107,
+          "head_sha": "6e097f9c8ea316389aa042279cb62ec6c4ad2f2e",
+          "conclusion": "failure",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49609885107",
+          "artifacts": [
+            {
+              "id": 16915069545,
+              "name": "bnb-r15-6e097f9c8ea316389aa042279cb62ec6c4ad2f2e",
+              "size_in_bytes": 3211,
+              "digest": "sha256:352877301bb45f655be8ba36915d9ce8afa81b536d38d9ddae46d57acfc0e301",
+              "scope": "original",
+              "partial_members": {
+                "bytecode.sha256": "4f3d3aeec4220e4317aae8db7efc21edbb07c39407865d7e65788b8b85df2f62",
+                "delivery.log": "ce916171e450269b76cdbe97c8acbc70c2fc652393b5da461e48bd1f863225a7",
+                "chromium.log": "da48af41e50dc42705e5c03514b3fc1f7cc6ba5b4b18208f930d10373b722eeb",
+                "directory.log": "2b451ea7928a7fefe3929f06cce2e366b45b5adadb732da243de6c705d463b9e",
+                "source.txt": "dd3b3fdeb804d031e104ccc21cc73f86395041a041d3c8bcbb652880fa6d0402",
+                "wallet-package.sha256": "a6215386814177d565f62843194f807523170cf5d9fa278382e116bc8ba976e7"
+              }
+            }
+          ],
+          "failure": "Timeout awaiting revoked session response",
+          "resolved_by": 49630634666,
+          "file": "run-49609885107.zip",
+          "sha256": "0e0f1043b6cbca794cf0270f076cef1295e0791f5be5072fc96521521a446fc7",
+          "logs": [
+            152775953724
+          ]
+        },
+        {
+          "id": 49630634666,
+          "head_sha": "f72a3595fd067f29fe78b772df4114ed41ab39e2",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49630634666",
+          "artifacts": [
+            {
+              "id": 16922941686,
+              "name": "bnb-r15-f72a3595fd067f29fe78b772df4114ed41ab39e2",
+              "size_in_bytes": 2799,
+              "digest": "sha256:2daba0dd418f6aa9b496c81839bca962ad1970e0c6c024921593db206aa984b2",
+              "scope": "revocation",
+              "internal_checksums": 6
+            }
+          ],
+          "file": "run-49630634666.zip",
+          "sha256": "376a8d0d44c2cf0e765162de6b34aaaff0f4539c4da5cc18583a44a485ef4b94",
+          "logs": [
+            152850441266
+          ]
+        },
+        {
+          "id": 49630634611,
+          "head_sha": "f72a3595fd067f29fe78b772df4114ed41ab39e2",
+          "conclusion": "success",
+          "name": "420BnB Runtime Slice",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49630634611",
+          "artifacts": [
+            {
+              "id": 16922349574,
+              "name": "bnb32-infrastructure-f72a3595fd067f29fe78b772df4114ed41ab39e2",
+              "size_in_bytes": 549,
+              "digest": "sha256:709fc689f7b32bcb5a3ed02109055fc5b9b8531a1f46bbed67ecee207c389397"
+            },
+            {
+              "id": 16921344506,
+              "name": "bnb-runtime-scope-f72a3595fd067f29fe78b772df4114ed41ab39e2",
+              "size_in_bytes": 389,
+              "digest": "sha256:58f351b6dcd0532735580b49d97dfe9168f8dc270adbcc45076c4e1b4f573581"
+            }
+          ],
+          "file": "run-49630634611.zip",
+          "sha256": "e4101c1a70f0b428771dfbf832b3cbca49d8803bbd5f001cf3937440a35ce3c3",
+          "logs": [
+            152850442115
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 1694,
+      "head": "ff9a4645b58648a7b286c9232f0e5c4d55ce1a50",
+      "merge": "bc3b4b01fc1b20da20b8dac682121342dd45ce4e",
+      "branch": "fix/bnb-r15-3-canonical-delivery",
+      "merged_at": "2026-12-16T01:32:38Z",
+      "stage": "R15.3",
+      "runs": [
+        {
+          "id": 49678820389,
+          "head_sha": "ea4b3cff115e83dc7ee74693f54d4bad7c991dd5",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49678820389",
+          "artifacts": [
+            {
+              "id": 16943339699,
+              "name": "bnb-r15-ea4b3cff115e83dc7ee74693f54d4bad7c991dd5",
+              "size_in_bytes": 9600,
+              "digest": "sha256:4b0f293af5b97b69b2e7b1bc45718ed92e486ec56af4e3ddd7853dd20a020078",
+              "scope": "delivery",
+              "internal_checksums": 9
+            }
+          ],
+          "file": "run-49678820389.zip",
+          "sha256": "4a2fb57388bd0eefab9149bf1082467b14a8a37f0f96e889334fb8274ff8e477",
+          "logs": [
+            153022302575
+          ]
+        },
+        {
+          "id": 49678820537,
+          "head_sha": "ea4b3cff115e83dc7ee74693f54d4bad7c991dd5",
+          "conclusion": "success",
+          "name": "420Mail Audit Qualification",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49678820537",
+          "artifacts": [],
+          "file": "run-49678820537.zip",
+          "sha256": "15e451dabe8ff10c061c5470d40ce263f9a1f31883c5d2b8a552da45d578ea45",
+          "logs": [
+            153022303658
+          ]
+        },
+        {
+          "id": 49693651067,
+          "head_sha": "ff9a4645b58648a7b286c9232f0e5c4d55ce1a50",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49693651067",
+          "artifacts": [
+            {
+              "id": 16952164034,
+              "name": "bnb-r15-ff9a4645b58648a7b286c9232f0e5c4d55ce1a50",
+              "size_in_bytes": 3858,
+              "digest": "sha256:45af2d6397499a08b99ab9617d08ddf83af64623f6cfcb25d2c83ef95d57df45",
+              "scope": "full",
+              "internal_checksums": 7
+            }
+          ],
+          "file": "run-49693651067.zip",
+          "sha256": "8846ed190bc5ff8daefef54563785362ffc6621bec635d1dc7514e6f073c8728",
+          "logs": [
+            153073376138
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 1699,
+      "head": "e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+      "merge": "280ef68a2dc5ca0a035d97c7204f00931dc57663",
+      "branch": "fix/bnb-r15-4-privacy-recovery",
+      "merged_at": "2026-12-16T19:01:14Z",
+      "stage": "R15.4",
+      "runs": [
+        {
+          "id": 49715021456,
+          "head_sha": "8aeca8ce7695d4e5fa5cbc2535422c30e9279794",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49715021456",
+          "artifacts": [
+            {
+              "id": 16960914836,
+              "name": "bnb-r15-8aeca8ce7695d4e5fa5cbc2535422c30e9279794",
+              "size_in_bytes": 10080,
+              "digest": "sha256:7b88c17710e5d6c76d7327de67cadf0a3bc68c4baf09cd8f6fe34f64562f37c7",
+              "scope": "privacy",
+              "internal_checksums": 11
+            }
+          ],
+          "file": "run-49715021456.zip",
+          "sha256": "12d294ec12314cc97e4f7bfd40fd606841bb20bb34ac327a1ef13b228ce76473",
+          "logs": [
+            153144527672
+          ]
+        },
+        {
+          "id": 49716250753,
+          "head_sha": "5b5bd15bc19fb2531098107a66daa490ae075256",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49716250753",
+          "artifacts": [
+            {
+              "id": 16962751233,
+              "name": "bnb-r15-5b5bd15bc19fb2531098107a66daa490ae075256",
+              "size_in_bytes": 10084,
+              "digest": "sha256:aafdad020ac0c2784aab764a454541089984832b29e9cb8498ef812a331970cd",
+              "scope": "privacy",
+              "internal_checksums": 11
+            }
+          ],
+          "file": "run-49716250753.zip",
+          "sha256": "b6c0e22d3909ff3c55ab181b38f9f25d5ac8b1c453f3ad80122ccded8aadcc14",
+          "logs": [
+            153148577671
+          ]
+        },
+        {
+          "id": 49720924647,
+          "head_sha": "482e932e930667ddb1bba7de92afeace282f59ca",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49720924647",
+          "artifacts": [
+            {
+              "id": 16965587644,
+              "name": "bnb-r15-482e932e930667ddb1bba7de92afeace282f59ca",
+              "size_in_bytes": 4583,
+              "digest": "sha256:11e2027ecfc96c3821c4ab1d55280b0172404fdff0358e4364766126ad68a312",
+              "scope": "full",
+              "internal_checksums": 9
+            }
+          ],
+          "file": "run-49720924647.zip",
+          "sha256": "d34397ed6423e3fc0a85297186c3cfe0a7654741d369f202ac489039eb87f522",
+          "logs": [
+            153164019632
+          ]
+        },
+        {
+          "id": 49868644038,
+          "head_sha": "ef869a89a16709f9fb7b2f68e7319fba1a8409ae",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49868644038",
+          "artifacts": [
+            {
+              "id": 17033686687,
+              "name": "bnb-r15-ef869a89a16709f9fb7b2f68e7319fba1a8409ae",
+              "size_in_bytes": 1832,
+              "digest": "sha256:bd9a0ba30e9e4685ce85a501264153a3396daa9730c24d6c8dc239f974e72f2b",
+              "scope": "privacy-only",
+              "internal_checksums": 6
+            }
+          ],
+          "file": "run-49868644038.zip",
+          "sha256": "d8fb9faa6ecd950371b59eb67e643c00a81f0391c45003c93e7fd33d701baefb",
+          "logs": [
+            153672578092
+          ]
+        },
+        {
+          "id": 49870611090,
+          "head_sha": "e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49870611090",
+          "artifacts": [
+            {
+              "id": 17034809855,
+              "name": "bnb-r15-e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+              "size_in_bytes": 4580,
+              "digest": "sha256:fc8d69b22f345874aabe2ad6cfc07620908932a862a2b778ce3734ae87a0ce87",
+              "scope": "full",
+              "internal_checksums": 9
+            }
+          ],
+          "file": "run-49870611090.zip",
+          "sha256": "dc0ccbacda54ad422058df7ffcce0a51d6a4a4e945487394c21a2238d5bda9c6",
+          "logs": [
+            153679495206
+          ]
+        },
+        {
+          "id": 49870610925,
+          "head_sha": "e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+          "conclusion": "success",
+          "name": "420Mail Audit Qualification",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49870610925",
+          "artifacts": [],
+          "file": "run-49870610925.zip",
+          "sha256": "9fafc3cad001ee489fc7102739a06afcc6cbc873d0de1886b52b56e513c7e5d6",
+          "logs": [
+            153679494706
+          ]
+        },
+        {
+          "id": 49870610985,
+          "head_sha": "e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+          "conclusion": "success",
+          "name": "420Indexer",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49870610985",
+          "artifacts": [
+            {
+              "id": 17037015180,
+              "name": "exp-1-8-runtime-negative-divergence",
+              "size_in_bytes": 915,
+              "digest": "sha256:cc93e4cbfc020b72514692923ad3861426591ce0f90a4c37a67a95bc288f4877"
+            },
+            {
+              "id": 17036975674,
+              "name": "exp-0-4-8-evidence-retention-reproducibility",
+              "size_in_bytes": 2440,
+              "digest": "sha256:edc2e57556164378e2d8c76a5855c98229716e573f0ca46547a5e6f4a4037fc9"
+            },
+            {
+              "id": 17036720740,
+              "name": "exp-0-3-2-mandatory-capability-paths",
+              "size_in_bytes": 973,
+              "digest": "sha256:bcaa80cf9cdeb89286bc4f4355e94a99300395d0a2d5ca7185512dcb82580660"
+            },
+            {
+              "id": 17036716490,
+              "name": "exp-2-1-transaction-fee-api",
+              "size_in_bytes": 465,
+              "digest": "sha256:b5f8c4650f4f8681a4d6ede5a9acfed83c3f0e9af46db29b02d22202b7cb3b2e"
+            },
+            {
+              "id": 17036690937,
+              "name": "exp-1-2-rpc-binding",
+              "size_in_bytes": 484,
+              "digest": "sha256:ca7a9d5092f099700fdd88f0cf3a7dfc8c3db296e2b3b3f60a960a55ea16e929"
+            },
+            {
+              "id": 17036606794,
+              "name": "exp-1-6-historical-producer",
+              "size_in_bytes": 572,
+              "digest": "sha256:abc4db16eb6fb7d7d5242609363588b1d020d4a43a2d8ae011736643e0b370c8"
+            },
+            {
+              "id": 17036591706,
+              "name": "exp-0-4-4-requirement-ci-coverage",
+              "size_in_bytes": 1631,
+              "digest": "sha256:7b4a1a9a0b2dfbfdf792e454579b39aac6319505390866d4a0705ccdb6e335f3"
+            },
+            {
+              "id": 17036541843,
+              "name": "stake-audit-9-3-recovery-e66777875c4b5b2cde7e6d4c5cd55adbdf5992ce",
+              "size_in_bytes": 18667,
+              "digest": "sha256:4404d95b79ff82c69211529d0c26eb5a9e5918a73690f61c361a125af7bd0aa1"
+            },
+            {
+              "id": 17036521879,
+              "name": "exp-1-10-phase-closeout",
+              "size_in_bytes": 619,
+              "digest": "sha256:b15b3dc660294546d7472166deeb5b23699b09b876ad921cb36bb6f275298791"
+            },
+            {
+              "id": 17036491863,
+              "name": "exp-0-3-8-governance-scope-resolution",
+              "size_in_bytes": 749,
+              "digest": "sha256:181a7d3dd8afecfa597bd8e2e49d2048974919e3c84954ee278cdbd44875c271"
+            },
+            {
+              "id": 17036466819,
+              "name": "exp-1-1-runtime-authority",
+              "size_in_bytes": 547,
+              "digest": "sha256:840c9959fca1807710e71118683d870d8fc16849ae4fdd79e4663189a42faed7"
+            },
+            {
+              "id": 17036421863,
+              "name": "exp-0-4-2-historical-closeout-inventory",
+              "size_in_bytes": 1546,
+              "digest": "sha256:9e9dfced89f757caf0975e415544cd052b3f99024c7b63a18d052e0e4fc7a6b8"
+            },
+            {
+              "id": 17036357090,
+              "name": "exp-1-3-canonical-indexing",
+              "size_in_bytes": 408,
+              "digest": "sha256:17626540eb99bdbfdac1c5c38fde352c52b6856978be739fa65a5d7b1c2493ef"
+            },
+            {
+              "id": 17036173007,
+              "name": "exp-0-2-3-canonical-authority",
+              "size_in_bytes": 1518,
+              "digest": "sha256:d0dbdbc595836c5314be84dbd15dcb0bc3e93895d12eaf3a2cfc52083064c75c"
+            },
+            {
+              "id": 17036048063,
+              "name": "exp-0-4-3-qualification-evidence-ledger",
+              "size_in_bytes": 1583,
+              "digest": "sha256:d394b1294c2c385a940279659e9c5ce7bfbaa7833a3c9fba86c23b2d7f621de9"
+            },
+            {
+              "id": 17035998460,
+              "name": "exp-0-2-1-genesis-capability-matrix",
+              "size_in_bytes": 1044,
+              "digest": "sha256:53ff64b9e5ad30dd4ab881b0eeb8dfaa31d2946b75da068d3ef644c20d09ee14"
+            },
+            {
+              "id": 17035903634,
+              "name": "exp-0-1-1-pinned-tree-inventory",
+              "size_in_bytes": 184940,
+              "digest": "sha256:5a5a2c956d72e88c8c499281fd37c8eed7180bbe0604f3a3a86fd0c6bb381e07"
+            },
+            {
+              "id": 17035709061,
+              "name": "exp-0-3-1-authoritative-genesis-requirements",
+              "size_in_bytes": 2142,
+              "digest": "sha256:593af42c5b749227c7153cf6a0f5ae7f8d01a1414d16846ca99bec22ca47ce0a"
+            },
+            {
+              "id": 17035696952,
+              "name": "exp-0-3-7-bidirectional-traceability",
+              "size_in_bytes": 2906,
+              "digest": "sha256:39a2f78423957e980044f4b6527f8f9e426662ae54e56b286a02132b9c8ff401"
+            },
+            {
+              "id": 17035629333,
+              "name": "exp-0-3-4-qualification-status-freeze",
+              "size_in_bytes": 1921,
+              "digest": "sha256:c3c32a7dc11d03ae4e0d7e313bd9d12b8d91fa571b07600ee42bc2ffef22f639"
+            },
+            {
+              "id": 17035187831,
+              "name": "exp-0-3-6-scope-conflict-resolution-register",
+              "size_in_bytes": 578,
+              "digest": "sha256:6f5e52b1c03558fe5d8d3e3d5364c608c38d638d45ecc0fdbb5a422ba15f3650"
+            },
+            {
+              "id": 17035013813,
+              "name": "exp-1-5-consensus-provider",
+              "size_in_bytes": 487,
+              "digest": "sha256:a618a26584d571366b64d58a37dce92de4e7f042314e76e59da73fd372b27a7c"
+            },
+            {
+              "id": 17034993995,
+              "name": "exp-1-4-indexer-runtime",
+              "size_in_bytes": 369,
+              "digest": "sha256:d69aea75f136f7251e58711f3cd78461167de4a601b2a8ae8972ed582d268786"
+            },
+            {
+              "id": 17034859162,
+              "name": "exp-1-7-cross-layer-traceability",
+              "size_in_bytes": 530,
+              "digest": "sha256:9c700205ae7085066e168ee108a5fe71650dc9487eed08449e60bba877f1aff7"
+            },
+            {
+              "id": 17034779065,
+              "name": "exp-0-4-9-current-main-requalification",
+              "size_in_bytes": 216257,
+              "digest": "sha256:9df0360be5a4e3e47802f0e486dd280e15aa151b9cf308318c54294c6189160f"
+            },
+            {
+              "id": 17034749146,
+              "name": "exp-0-4-10-final-exp-0-closeout",
+              "size_in_bytes": 352,
+              "digest": "sha256:37605b7f0152bfd307cd60ca0af0b6dcd9117fe6488d043f727ddc161990a33f"
+            },
+            {
+              "id": 17034714133,
+              "name": "exp-0-4-6-historical-contradictions",
+              "size_in_bytes": 1828,
+              "digest": "sha256:cb8a2b662b0fc3f2509b77d5b17a1237300d6049cc78ed93705e09588ad3fe95"
+            },
+            {
+              "id": 17034689297,
+              "name": "exp-1-9-ci-qualification-automation",
+              "size_in_bytes": 412,
+              "digest": "sha256:3ab8ddd1cb8a31bbcee15478bce0a110252e1bfb94158e968d3322b4e6ed1c83"
+            },
+            {
+              "id": 17034689233,
+              "name": "exp-0-4-5-acceptance-criterion-evidence",
+              "size_in_bytes": 2405,
+              "digest": "sha256:ffd076289ece476a3ca5a74084cdc7abe277a3735f150745447387794d6e29cd"
+            },
+            {
+              "id": 17034494453,
+              "name": "exp-0-2-4-dependency-readiness",
+              "size_in_bytes": 891,
+              "digest": "sha256:8377a233354d1dfff8071dd64b9bead17d8a42b91cdd595a065ce43ac5bcc4be"
+            },
+            {
+              "id": 17034489442,
+              "name": "exp-0-4-1-ci-qualification-inventory",
+              "size_in_bytes": 912,
+              "digest": "sha256:ebd4a7644665651bfc54ba4f7c20e94a69aa868c0a055e7dc81ec9e4610a9192"
+            },
+            {
+              "id": 17034439592,
+              "name": "exp-0-3-3-mandatory-acceptance-tests",
+              "size_in_bytes": 1094,
+              "digest": "sha256:c3d16a3354e9a8008389ed3a5d9a3671bba4f65b64e36f51682dbdaae15e8174"
+            },
+            {
+              "id": 17034354595,
+              "name": "exp-0-4-7-canonical-qualification-ledger",
+              "size_in_bytes": 971,
+              "digest": "sha256:49584c48294e1ec5ac59bf7dcb7a98e4517b1c6eed8c22b17d177383ac4f041a"
+            },
+            {
+              "id": 17034294719,
+              "name": "exp-0-2-2-user-workflow-matrix",
+              "size_in_bytes": 921,
+              "digest": "sha256:26c968c6a75c6244bd06718ee12d4cb7627eda717a6b7a641f1c17d40c079b10"
+            },
+            {
+              "id": 17034289710,
+              "name": "exp-0-1-3-pinned-contract-dependencies",
+              "size_in_bytes": 2868,
+              "digest": "sha256:93e5fe8ce0e9d2d8f79656c37d1841df16aa4fb33a3412b4d4930792ef230714"
+            },
+            {
+              "id": 17034169684,
+              "name": "exp-0-2-6-genesis-acceptance",
+              "size_in_bytes": 1078,
+              "digest": "sha256:8459589648b104cc2a4c3024463d417ca598e353d4f412d4e37169643d76394a"
+            },
+            {
+              "id": 17034129885,
+              "name": "exp-0-2-5-genesis-gap-register",
+              "size_in_bytes": 1150,
+              "digest": "sha256:7e9673f76c2b50c8038cf8189b18b32fa3553ad0453455d31e0d43c61c919c6b"
+            },
+            {
+              "id": 17034007237,
+              "name": "qualification-content-decision-353734404",
+              "size_in_bytes": 254,
+              "digest": "sha256:2cfd2d8306aaa19e25bd995ef534096a37400dae273fbb3a56b156caed7e7aec"
+            },
+            {
+              "id": 17033614579,
+              "name": "exp-0-3-5-nonblocking-scope-exclusions",
+              "size_in_bytes": 716,
+              "digest": "sha256:a63a9d060a0ad9c4006c73a04ae243b966f795b09d9fcc89a7760c38c9508de0"
+            }
+          ],
+          "file": "run-49870610985.zip",
+          "sha256": "faffdac3765b594c4ab18af62f377ade1a6e7be52aa5b71897386ab9650ae9c5",
+          "logs": [
+            153679509466,
+            153682582595,
+            153692185571
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 1701,
+      "head": "12cd3393abdd07aa892fda2dd1095ee8022bc2dd",
+      "merge": "c53f6477c2bdd0ac6c821b0606908d4ddf96efbd",
+      "branch": "fix/bnb-r15-5-full-page",
+      "merged_at": "2026-12-16T21:51:45Z",
+      "stage": "R15.5",
+      "runs": [
+        {
+          "id": 49888560564,
+          "head_sha": "93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02",
+          "conclusion": "success",
+          "name": "420BnB Runtime Slice",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49888560564",
+          "artifacts": [
+            {
+              "id": 17043575658,
+              "name": "bnb-runtime-scope-93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02",
+              "size_in_bytes": 475,
+              "digest": "sha256:347cc10e5c32fe1198886dae43a1e2bb13d3b7e4f2bd2a8866d78d467462de50"
+            },
+            {
+              "id": 17041209794,
+              "name": "bnb32-infrastructure-93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02",
+              "size_in_bytes": 548,
+              "digest": "sha256:60cdc82af79fcc8f41311628b6caf595f27e026e34c24152e439a0c681ea3ff8"
+            }
+          ],
+          "file": "run-49888560564.zip",
+          "sha256": "96e545369333d7e5523e24a72c001cbe4fbdbb9c2f059ff4618b3cf5ae5177f8",
+          "logs": [
+            153743010128
+          ]
+        },
+        {
+          "id": 49900758333,
+          "head_sha": "fbeb19a2a64c5c9865da324a16340aa6efbc497c",
+          "conclusion": "failure",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49900758333",
+          "artifacts": [
+            {
+              "id": 17048876781,
+              "name": "bnb-r15-fbeb19a2a64c5c9865da324a16340aa6efbc497c",
+              "size_in_bytes": 3765,
+              "digest": "sha256:f0e9336eec60ca55127693a16b789aa9e9a802b946e785d1050f426604be34c6",
+              "scope": "full",
+              "partial_members": {
+                "chromium.log": "1fc41b65f581d3cff2d830469e3ace204832326c9307d75501716e24458a73d7",
+                "bytecode.sha256": "4f3d3aeec4220e4317aae8db7efc21edbb07c39407865d7e65788b8b85df2f62",
+                "delivery.log": "d3507b1632a3481dea0f4e9c9926877713710ffe81c7536f226609a86431879f",
+                "directory.log": "2b451ea7928a7fefe3929f06cce2e366b45b5adadb732da243de6c705d463b9e",
+                "scope.log": "0e716a5fef4e6dc1bcfff22ad52f73ca4eee3f4ea8292f4a1918daa32592889f",
+                "source.txt": "73f526b065287e6e45f98901faebcc7960fe98cb63bd935dd486b73ae1a6c0bf",
+                "wallet-package.sha256": "a6215386814177d565f62843194f807523170cf5d9fa278382e116bc8ba976e7"
+              }
+            }
+          ],
+          "failure": "Conversation closure assertion failed",
+          "resolved_by": 49913074387,
+          "file": "run-49900758333.zip",
+          "sha256": "29bb1660dc2bd6e6b03457aea76742d2f5f71871be7b3c6af7a621bbdd5fdf40",
+          "logs": [
+            153786752448
+          ]
+        },
+        {
+          "id": 49913074387,
+          "head_sha": "12cd3393abdd07aa892fda2dd1095ee8022bc2dd",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49913074387",
+          "artifacts": [
+            {
+              "id": 17051707840,
+              "name": "bnb-r15-12cd3393abdd07aa892fda2dd1095ee8022bc2dd",
+              "size_in_bytes": 2936,
+              "digest": "sha256:9667b2f6e3b06a4f02d129f4093f9a51c29a5194d7ab6f3101e677681b9fe3de",
+              "scope": "closure",
+              "internal_checksums": 6
+            }
+          ],
+          "file": "run-49913074387.zip",
+          "sha256": "4d06eed252a61426c517d5f35ce3cbe818e55191d2399f502f495ee28fd7e766",
+          "logs": [
+            153831305833
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 1703,
+      "head": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "merge": "94fe0ead12f3065b20b285db71e653ec3cb165c6",
+      "branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "merged_at": "2026-12-17T21:24:40Z",
+      "stage": "R15.6",
+      "runs": [
+        {
+          "id": 49927096424,
+          "head_sha": "ef823118e55094fb9ecc6a6dab730b0eff787240",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49927096424",
+          "artifacts": [
+            {
+              "id": 17057374399,
+              "name": "bnb-r15-ef823118e55094fb9ecc6a6dab730b0eff787240",
+              "size_in_bytes": 3653,
+              "digest": "sha256:ea77c81abccbb815b99db7c48700591ecead72558c6de965a0d17ffa4e5de145",
+              "scope": "infrastructure",
+              "internal_checksums": 8
+            }
+          ],
+          "file": "run-49927096424.zip",
+          "sha256": "a4a6bcc312ecf9fa0aca10c60598d528da60933c8f59b3245db67cef4ceba371",
+          "logs": [
+            153880680659
+          ]
+        },
+        {
+          "id": 49963797435,
+          "head_sha": "7500e65a46cf65761500bfae2572b63ae0f8d989",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49963797435",
+          "artifacts": [
+            {
+              "id": 17075546551,
+              "name": "bnb-r15-7500e65a46cf65761500bfae2572b63ae0f8d989",
+              "size_in_bytes": 3707,
+              "digest": "sha256:d16c149fa834d05374b82cee4dc8993078f621cfd36e748c459332fd7955c360",
+              "scope": "infrastructure",
+              "internal_checksums": 8
+            }
+          ],
+          "file": "run-49963797435.zip",
+          "sha256": "56d40bbb1c4178bdf673d92b8f2f5d931e496478ed7e50a772f92eb676967665",
+          "logs": [
+            154005192762
+          ]
+        },
+        {
+          "id": 49978111383,
+          "head_sha": "909f3b3beafbf808b4fcd232db57b9c6b044bedc",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49978111383",
+          "artifacts": [
+            {
+              "id": 17082495062,
+              "name": "bnb-r15-909f3b3beafbf808b4fcd232db57b9c6b044bedc",
+              "size_in_bytes": 3825,
+              "digest": "sha256:2a122823eace8ef88b6d84473dfabca8e639c71f05702ff14080a52b946ab164",
+              "scope": "infrastructure",
+              "internal_checksums": 8
+            }
+          ],
+          "file": "run-49978111383.zip",
+          "sha256": "6ed612d9acba52f30976f113a56c6592a8141b693e3ddcc87318d6327f187d98",
+          "logs": [
+            154052392397
+          ]
+        },
+        {
+          "id": 49979436094,
+          "head_sha": "ca86bfa00b6a4fd76ba66fc50d9afec83f76dc19",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49979436094",
+          "artifacts": [
+            {
+              "id": 17083015081,
+              "name": "bnb-r15-ca86bfa00b6a4fd76ba66fc50d9afec83f76dc19",
+              "size_in_bytes": 3819,
+              "digest": "sha256:adbb865a0af2912596649bbc26210039ca91017dd4f9155d1d58aaf42d59a7e8",
+              "scope": "infrastructure",
+              "internal_checksums": 8
+            }
+          ],
+          "file": "run-49979436094.zip",
+          "sha256": "340960bd5d057b53e4c4e2f6e4473383adf383d8b22c964e544647a2a3a3de03",
+          "logs": [
+            154056702661
+          ]
+        },
+        {
+          "id": 49990896633,
+          "head_sha": "56d0daf81c7c112d623fb60eba99ec36b80c0339",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49990896633",
+          "artifacts": [
+            {
+              "id": 17087151242,
+              "name": "bnb-r15-56d0daf81c7c112d623fb60eba99ec36b80c0339",
+              "size_in_bytes": 3883,
+              "digest": "sha256:c635ce1abd675e051370c4a4adba4d459a8ef844091365424274f09f25e5690e",
+              "scope": "infrastructure",
+              "internal_checksums": 8
+            }
+          ],
+          "file": "run-49990896633.zip",
+          "sha256": "f9ee51b83d8702fd11c45fa2f2234a21a0bc555d143fd51a33c0da6e5fbba9a6",
+          "logs": [
+            154094036615
+          ]
+        },
+        {
+          "id": 50133539393,
+          "head_sha": "2e0a66b6ac661ad69ac8b8cd229521ddef34943a",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50133539393",
+          "artifacts": [
+            {
+              "id": 17152149242,
+              "name": "bnb-r15-2e0a66b6ac661ad69ac8b8cd229521ddef34943a",
+              "size_in_bytes": 3104,
+              "digest": "sha256:5f5e15ca7a07a5e614cfc90caa870ce58a8a02fca67bf73f90812f6ed48e1595",
+              "scope": "browser-delivery",
+              "internal_checksums": 6
+            }
+          ],
+          "file": "run-50133539393.zip",
+          "sha256": "b5ec6a1d38e4c2edd23bc602414c79bd1f5e3425d2ff698ffc64d68e00dad03e",
+          "logs": [
+            154586933989
+          ]
+        },
+        {
+          "id": 50160292278,
+          "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+          "conclusion": "success",
+          "name": "420BnB R15 authenticated communication",
+          "run_attempt": 1,
+          "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292278",
+          "artifacts": [
+            {
+              "id": 17165517253,
+              "name": "bnb-r15-35590b902684800ed0f38e7e66a1c2d51a2350e6",
+              "size_in_bytes": 3940,
+              "digest": "sha256:ac0add4ebabedccb974ab056fd13eacab2f56370c331607f8750820a29becd07",
+              "scope": "unified",
+              "internal_checksums": 7
+            }
+          ],
+          "file": "run-50160292278.zip",
+          "sha256": "6c5547f0d14b258a397108256743dd483f8a85f5f8bf499c328ac749e64def88",
+          "logs": [
+            154681090163
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "runs": 26,
+    "successful": 24,
+    "partial_failures": 2,
+    "artifacts": 64,
+    "logs": 28,
+    "internal_checksums": 143
+  },
+  "archive": {
+    "commit": "bfb61d0da384199847d6dd39caaa5eff66656122",
+    "path": "qualification/bnb-r15.7/9abb302785d83bb3a217a2c615c0d2cba32b8420",
+    "checksums_sha256": "0b1c4ea9bbc8d9b14d9a3ec72d2a26d798a8ee4e9fb58ff1bc51191eeea4eb19"
+  }
+}

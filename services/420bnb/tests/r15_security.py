@@ -2,7 +2,6 @@
 import base64
 import json
 import os
-import re
 import secrets
 import subprocess
 import time
@@ -18,7 +17,6 @@ from communication_recovery import reconcile_journal
 from messenger_backup import snapshot
 from messenger_journal import Journal, Conflict, RETENTION_SECONDS
 from messenger_delivery_worker import guarded_dispatch
-from r15_delivery_canonical import LocalTLS
 
 
 def exercise(guest, host, conversation, click, path, origin, rid, tokens, stop, process, subjects, suite):
@@ -155,8 +153,9 @@ def exercise(guest, host, conversation, click, path, origin, rid, tokens, stop, 
         assert not any(v.encode() in raw for v in canaries)
     # Public unauthenticated projection and private unauthorized response must
     # never disclose the known plaintext or private conversation identifier.
-    for route in ("/v1/bnb/properties", "/v1/bnb/booking-requests/"+rid+"/messenger/authorization"):
+    for route in ("/v1/bnb/listings", "/v1/bnb/search", "/v1/bnb/booking-requests/"+rid+"/messenger/authorization"):
         response = guest.request.get(origin+route)
+        assert response.status in ((401,403,404) if route.endswith("/authorization") else (200,))
         assert not any(v in response.text() for v in canaries)
         assert rid not in response.text()
     print("R15.8 PASS: retention, post-snapshot current Identity revocation, private delivery denial and storage/public response canaries")

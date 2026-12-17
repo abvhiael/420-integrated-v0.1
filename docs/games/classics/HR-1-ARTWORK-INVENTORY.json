@@ -337,5 +337,14 @@
   "placeholders": [
     "a",
     "ui/a"
-  ]
+  ],
+  "cardFaceVisualApproval": {
+    "status": "APPROVED",
+    "date": "2026-12-17",
+    "scope": "All 52 pinned card faces; partial opacity accepted by owner; no image changes."
+  },
+  "budgets": {
+    "archiveBytes": 16777216,
+    "decodedRgbaBytes": 268435456
+  }
 }

@@ -58,7 +58,8 @@ for e in entries:
     w,h=rgba.size
     hist=rgba.getchannel("A").histogram()
     require(w>0 and h>0 and max(w,h)<=4096,name+": dimensions")
-    if hist[255]==0: alpha_defects.append(name+": no opaque pixels")
+    if hist[255]==0 and not (name in cards and manifest["cardFaceVisualApproval"]["status"]=="APPROVED"): alpha_defects.append(name+": no opaque pixels")
+    require(hist[0]<w*h,name+": entirely invisible")
     if name=="hearts-wallpaper.png":
         if not (w>=1280 and h>=720 and w>h and hist[255]==w*h): alpha_defects.append(name+": wallpaper dimensions/opacity")
     else:
@@ -69,7 +70,9 @@ for e in entries:
 require(len({e["sha256"] for e in report})==len(report),"duplicate binaries")
 total=sum(e["bytes"] for e in report)
 require(total==manifest["totalBytes"],"source byte total")
-result=dict(binaryStatus="PASS",alphaStatus="FAIL" if alpha_defects else "PASS",alphaDefects=alpha_defects,visualStatus="REVIEW_REQUIRED",closureStatus="BLOCKED_MISSING_ARTWORK",missingRoles=manifest["missingRoles"],count=len(report),totalBytes=total,decodedRgbaBytes=sum(e["decodedRgbaBytes"] for e in report),assets=report)
+require(total<=manifest["budgets"]["archiveBytes"],"compressed budget")
+require(sum(e["decodedRgbaBytes"] for e in report)<=manifest["budgets"]["decodedRgbaBytes"],"decoded budget")
+result=dict(binaryStatus="PASS",alphaStatus="FAIL" if alpha_defects else "PASS",alphaDefects=alpha_defects,visualStatus="CARD_FACES_OWNER_APPROVED",closureStatus="BLOCKED_MISSING_ARTWORK",missingRoles=manifest["missingRoles"],count=len(report),totalBytes=total,decodedRgbaBytes=sum(e["decodedRgbaBytes"] for e in report),assets=report)
 (out/"manifest.json").write_text(json.dumps(result,indent=2)+"\n")
 (out/"SHA256SUMS").write_text("".join(e["sha256"]+"  "+manifest["root"]+"/"+e["path"]+"\n" for e in report))
 for label,color in [("light",(235,235,235)),("dark",(24,45,30))]:

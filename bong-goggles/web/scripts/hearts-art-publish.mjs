@@ -4,9 +4,8 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {HR_ART,HR_NAMES,HR_PREFIX} from '../core/hearts-art.js';
-// Keep incomplete/unqualified art out of production. Explicit opt-in is for isolated HR-1 qualification only.
-export async function publishHeartsArt(root,out,{qualification=false}={}){
- if(!qualification)return {published:false,reason:'HR-1 incomplete'};
+// Publish only integrity-pinned existing assets; game activation remains separate.
+export async function publishHeartsArt(root,out){
  const source=resolve(root,HR_PREFIX.slice(1)),target=resolve(out,HR_PREFIX.slice(1));
  const files=(await readdir(source,{recursive:true})).filter(x=>x.endsWith('.png')).sort();
  assert.deepEqual(files,[...HR_NAMES].sort(),'Hearts PNG inventory');
@@ -20,8 +19,8 @@ export async function publishHeartsArt(root,out,{qualification=false}={}){
   const raw=await im.ensureAlpha().raw().toBuffer();decoded+=raw.length;total+=data.length;
   verified.push([name,data]);
  }
- assert.ok(total<=16*1024*1024,'Hearts provisional source budget');
- assert.ok(decoded<=256*1024*1024,'Hearts provisional decoded budget');
+ assert.ok(total<=16*1024*1024,'Hearts source budget');
+ assert.ok(decoded<=256*1024*1024,'Hearts decoded budget');
  await mkdir(target,{recursive:true});
  for(const [name,data] of verified){await writeFile(resolve(target,name),data);assert.deepEqual(await readFile(resolve(target,name)),data);}
  assert.deepEqual((await readdir(target)).sort(),[...HR_NAMES].sort());

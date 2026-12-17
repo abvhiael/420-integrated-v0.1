@@ -317,6 +317,11 @@
       "gitBlob": "8636a0c3b4006d2088ee8a1c42f08c185ef32df9"
     },
     {
+      "path": "go-fish-logo.png",
+      "bytes": 1931018,
+      "gitBlob": "77afd62af31fd8f1eb745080ed1b6fb22fea8458"
+    },
+    {
       "path": "go-fish-wallpaper.png",
       "bytes": 3212383,
       "gitBlob": "8264599dd01f596969a3940adf419a27a0c58ee1"
@@ -452,10 +457,10 @@
       "gitBlob": "368362de3cb06caf1aa7f15b2cf09720c1d5b1b9"
     }
   ],
-  "totalBytes": 5347478,
+  "totalBytes": 7278496,
   "budgets": {
-    "archiveBytes": 6000000,
-    "decodedRgbaBytes": 16777216
+    "archiveBytes": 7931018,
+    "decodedRgbaBytes": 23071368
   },
   "budgetStatus": "proposed GF-1 source artwork ceilings; runtime publication budget separate"
 }

@@ -113,7 +113,7 @@ jobs:
             qualified=c53f6477c2bdd0ac6c821b0606908d4ddf96efbd
             git cat-file -e "$qualified^{commit}"
             changes="$(git diff --name-only "$qualified" HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|infrastructure|processes)|test_postgres_adversarial)\.py|mail/bnb_r15_delivery_test\.go|docs/bnb/[^/]+\.md)$'; then
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|infrastructure|processes|directory_check)|test_postgres_adversarial)\.py|mail/bnb_r15_delivery_test\.go|docs/bnb/[^/]+\.md)$'; then
               scope=infrastructure
             fi
           fi
@@ -164,7 +164,7 @@ jobs:
           if [ "$scope" = infrastructure ]; then
             sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
             printf '%s\n' 'Inherited R15.5: 49913074387, 49900758333; runtime 49918374604; R15.4: 17034809855' > evidence-r15/inherited.log
-            export R15_CANONICAL_DELIVERY=yes
+            export R15_CANONICAL_DELIVERY=yes R15_IDENTITY_RECOVERY=yes
             python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only | tee evidence-r15/chromium.log
             createdb -h 127.0.0.1 -p 55434 bnb_recovery

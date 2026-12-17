@@ -113,7 +113,7 @@ jobs:
             qualified=c53f6477c2bdd0ac6c821b0606908d4ddf96efbd
             git cat-file -e "$qualified^{commit}"
             changes="$(git diff --name-only "$qualified" HEAD)"
-            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|infrastructure|processes)|test_postgres_adversarial)\.py|docs/bnb/[^/]+\.md)$'; then
+            if [ -n "$changes" ] && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/tests/(r15_(evm|http|infrastructure|processes)|test_postgres_adversarial)\.py|mail/bnb_r15_delivery_test\.go|docs/bnb/[^/]+\.md)$'; then
               scope=infrastructure
             fi
           fi

@@ -136,18 +136,73 @@ def restore(root, expected, target, dsn):
         raise
 
 
+
+def reconcile_journal(restored, authoritative, expected, now=None):
+    """Apply irreversible state from an independently pinned, newer journal.
+
+    Both stores must remain offline. The authoritative copy must be retained
+    outside the rollback set. This does not replace current chain and Identity
+    authorization or provider receipt reconciliation before activation.
+    """
+    import sqlite3
+    from messenger_journal import Journal, Conflict, RETENTION_SECONDS, cancel_private_notices
+    restored, authoritative = Path(restored), Path(authoritative)
+    if restored.resolve() == authoritative.resolve() or authoritative.is_symlink():
+        raise ValueError("independent recovery authority required")
+    if digest(authoritative) != expected:
+        raise ValueError("authoritative journal digest mismatch")
+    now = int(time.time()) if now is None else now
+    with sqlite3.connect(authoritative.resolve().as_uri()+"?mode=ro&immutable=1", uri=True) as src:
+        src.row_factory = sqlite3.Row
+        if src.execute("PRAGMA integrity_check").fetchall()[0][0] != "ok":
+            raise ValueError("invalid authoritative journal")
+        with Journal(restored).tx() as db:
+            # A missing or divergent row is not evidence of permission to
+            # resurrect it. Fail the entire reconciliation transaction.
+            for row in db.execute("SELECT * FROM envelope").fetchall():
+                key = (row["context"], row["actor"], row["client_id"])
+                current = src.execute("SELECT * FROM envelope WHERE context=? AND actor=? AND client_id=?", key).fetchone()
+                if current is None or any(current[k] != row[k] for k in ("peer","digest","created")):
+                    raise Conflict("unreconciled recovery envelope")
+                if row["canonical_id"] is not None and current["canonical_id"] != row["canonical_id"]:
+                    raise Conflict("divergent canonical commitment")
+                if current["deleted"] is not None or row["created"] <= now-RETENTION_SECONDS:
+                    deleted = current["deleted"] if current["deleted"] is not None else now
+                    db.execute("UPDATE envelope SET payload=NULL,deleted=COALESCE(deleted,?) WHERE context=? AND actor=? AND client_id=?", (deleted,*key))
+                    cancel_private_notices(db,row["canonical_id"])
+            for row in db.execute("SELECT * FROM notice WHERE state='pending'").fetchall():
+                current = src.execute("SELECT * FROM notice WHERE event_id=? AND channel=?", (row["event_id"],row["channel"])).fetchone()
+                if current is None or current["recipient"] != row["recipient"]:
+                    raise Conflict("unreconciled recovery notice")
+                if current["state"] != "pending":
+                    db.execute("UPDATE notice SET state=?,receipt=?,lease_until=0,lease_token=NULL WHERE event_id=? AND channel=? AND state='pending'", (current["state"],current["receipt"],row["event_id"],row["channel"]))
+                else:
+                    db.execute("UPDATE notice SET lease_until=0,lease_token=NULL WHERE event_id=? AND channel=?", (row["event_id"],row["channel"]))
+            # Preserve withdrawn consent; restoration cannot re-enable it.
+            tables = {row[0] for row in src.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "preference" in tables:
+                for row in src.execute("SELECT subject,notifications,mail FROM preference"):
+                    db.execute("INSERT INTO preference VALUES(?,?,?) ON CONFLICT(subject) DO UPDATE SET notifications=min(preference.notifications,excluded.notifications),mail=min(preference.mail,excluded.mail)", tuple(row))
+    return restored
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation",choices=["capture","restore"])
+    parser.add_argument("operation",choices=["capture","restore","reconcile"])
     parser.add_argument("archive")
     parser.add_argument("--quiesced",action="store_true",required=True)
     parser.add_argument("--expected")
     parser.add_argument("--target")
+    parser.add_argument("--authoritative")
+    parser.add_argument("--authoritative-sha256")
     args=parser.parse_args()
     try:
         if args.operation=="capture":
             print(capture(args.archive,os.environ["BNB_DATABASE_URL"],os.environ["MESSENGER_DB"],
                           os.environ["BNB_NOTIFICATIONS_STATE"],os.environ["BNB_MAIL_STATE"]))
+        elif args.operation=="reconcile":
+            reconcile_journal(args.target,args.authoritative,args.authoritative_sha256)
+            print("JOURNAL_RECONCILED_CURRENT_AUTHORITY_AND_PROVIDER_CHECKS_REQUIRED")
         else:
             restore(args.archive,args.expected,args.target,os.environ["BNB_RESTORE_DATABASE_URL"])
             print("RESTORED_ISOLATED_RECONCILIATION_REQUIRED")

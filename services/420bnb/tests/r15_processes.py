@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.request import build_opener, HTTPSHandler
+from urllib.error import HTTPError
 from uuid import uuid4
 import psycopg
 
@@ -96,35 +97,57 @@ class MessengerProcess:
         assert self.process is None
         if path is not None: self.path=path
         env=dict(os.environ,MESSENGER_DB=str(self.path),SSL_CERT_FILE=str(self.cert))
-        self.process=subprocess.Popen([sys.executable,__file__,"serve",str(self.port),str(self.cert),str(self.key)],env=env,stdin=subprocess.PIPE)
+        self.process=subprocess.Popen([sys.executable,__file__,"serve",str(self.port),str(self.cert),str(self.key)],env=env,stdin=subprocess.PIPE, start_new_session=True)
         self.process.stdin.write(json.dumps([self.config,self.trusted]).encode())
         self.process.stdin.close()
-        for _ in range(200):
-            assert self.process.poll() is None
-            try:
-                with self.opener().open(self.origin+"/openapi.json",timeout=1) as response:
-                    assert response.status==200
-                    return
-            except OSError:
-                time.sleep(.05)
-        raise AssertionError("Messenger failed to start")
+        try:
+            deadline=time.monotonic()+20
+            while time.monotonic()<deadline:
+                if self.process.poll() is not None:
+                    raise AssertionError(f"Messenger exited during startup: {self.process.returncode}")
+                try:
+                    with self.opener().open(self.origin+"/openapi.json",timeout=1):
+                        raise AssertionError("Messenger unexpectedly exposes OpenAPI")
+                except HTTPError as exc:
+                    if exc.code==404:
+                        exc.close()
+                        print("Messenger TLS listener ready",self.process.pid,flush=True)
+                        return
+                    raise
+                except OSError:
+                    time.sleep(.05)
+            raise AssertionError("Messenger TLS listener failed to start")
+        except BaseException:
+            self.close()
+            raise
     def halt(self):
         assert self.process is not None
-        pid=self.process.pid
-        self.process.terminate()
-        self.process.wait(timeout=15)
+        child=self.process
+        pid=child.pid
+        if child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait(timeout=5)
         self.process=None
         try:
             self.opener().open(self.origin+"/openapi.json",timeout=2)
+        except HTTPError as exc:
+            exc.close()
+            raise AssertionError("Messenger still reachable") from exc
         except OSError:
             print("Messenger process stopped",pid,flush=True)
         else:
             raise AssertionError("Messenger still reachable")
     def close(self):
-        if self.process is not None: self.halt()
-        self.rpc_server.shutdown()
-        self.rpc_server.server_close()
-        self.thread.join(5)
+        try:
+            if self.process is not None: self.halt()
+        finally:
+            self.rpc_server.shutdown()
+            self.rpc_server.server_close()
+            self.thread.join(5)
 
 def serve():
     import uvicorn

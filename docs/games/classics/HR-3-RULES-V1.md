@@ -1,0 +1,3 @@
+# HR-3 rules v1
+
+Four seats, 52 cards, thirteen per seat. Three-card simultaneous left/right/across/hold cycle. Two of clubs opens; follow suit; first trick no penalties unless no safe discard. Hearts may be led after a heart is played or when holding only hearts. Queen of spades does not break hearts. Hearts score one, queen of spades thirteen; moon adds 26 to each opponent, zero to shooter. Default target 100; lowest cumulative score wins, ties retained. Explicit target 1–1000 supports test fixtures. Seeded Mulberry32 Fisher–Yates for replay only; trusted future transport must supply entropy and conceal complete state. Three-player variants, UI, bots and transport are not implemented in HR-3.

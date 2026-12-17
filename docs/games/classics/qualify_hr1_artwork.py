@@ -27,6 +27,7 @@ cards = {f"card-{s}-{r}.png" for s in ("clubs","diamonds","hearts","spades") for
 require(cards == {n for n in names if n.startswith("card-")}, "card mapping mismatch")
 report = []
 thumbs = []
+alpha_defects = []
 for e in entries:
     name = e["path"]
     data = (root / name).read_bytes()
@@ -57,18 +58,18 @@ for e in entries:
     w,h=rgba.size
     hist=rgba.getchannel("A").histogram()
     require(w>0 and h>0 and max(w,h)<=4096,name+": dimensions")
-    require(hist[255]>0,name+": no opaque pixels")
+    if hist[255]==0: alpha_defects.append(name+": no opaque pixels")
     if name=="hearts-wallpaper.png":
-        require(w>=1280 and h>=720 and w>h and hist[255]==w*h,name+": wallpaper dimensions/opacity")
+        if not (w>=1280 and h>=720 and w>h and hist[255]==w*h): alpha_defects.append(name+": wallpaper dimensions/opacity")
     else:
-        require(hist[0]>0,name+": no transparent pixels")
-    report.append(dict(path=name,bytes=len(data),gitBlob=blob,sha256=hashlib.sha256(data).hexdigest(),width=w,height=h,mode=mode,transparentPixels=hist[0],opaquePixels=hist[255],decodedRgbaBytes=w*h*4))
+        if hist[0]==0: alpha_defects.append(name+": no transparent pixels")
+    report.append(dict(path=name,bytes=len(data),gitBlob=blob,sha256=hashlib.sha256(data).hexdigest(),width=w,height=h,mode=mode,transparentPixels=hist[0],opaquePixels=hist[255],maxAlpha=max(i for i,v in enumerate(hist) if v),decodedRgbaBytes=w*h*4))
     rgba.thumbnail((140,125))
     thumbs.append((name,rgba))
 require(len({e["sha256"] for e in report})==len(report),"duplicate binaries")
 total=sum(e["bytes"] for e in report)
 require(total==manifest["totalBytes"],"source byte total")
-result=dict(binaryStatus="PASS",visualStatus="REVIEW_REQUIRED",closureStatus="BLOCKED_MISSING_ARTWORK",missingRoles=manifest["missingRoles"],count=len(report),totalBytes=total,decodedRgbaBytes=sum(e["decodedRgbaBytes"] for e in report),assets=report)
+result=dict(binaryStatus="PASS",alphaStatus="FAIL" if alpha_defects else "PASS",alphaDefects=alpha_defects,visualStatus="REVIEW_REQUIRED",closureStatus="BLOCKED_MISSING_ARTWORK",missingRoles=manifest["missingRoles"],count=len(report),totalBytes=total,decodedRgbaBytes=sum(e["decodedRgbaBytes"] for e in report),assets=report)
 (out/"manifest.json").write_text(json.dumps(result,indent=2)+"\n")
 (out/"SHA256SUMS").write_text("".join(e["sha256"]+"  "+manifest["root"]+"/"+e["path"]+"\n" for e in report))
 for label,color in [("light",(235,235,235)),("dark",(24,45,30))]:
@@ -80,3 +81,5 @@ for label,color in [("light",(235,235,235)),("dark",(24,45,30))]:
         draw.text((x+2,y+130),name,fill="black" if label=="light" else "white")
     sheet.save(out/f"contact-sheet-{label}.png")
 print(json.dumps({k:v for k,v in result.items() if k!="assets"},indent=2))
+
+require(not alpha_defects, "Opacity defects: "+ "; ".join(alpha_defects))

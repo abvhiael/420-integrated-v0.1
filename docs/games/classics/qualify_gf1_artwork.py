@@ -23,10 +23,10 @@ names = [e["path"] for e in entries]
 ranks = ["ace", *map(str, range(2, 11)), "jack", "queen", "king"]
 suits = ["clubs", "diamonds", "hearts", "spades"]
 cards = {f"card-{s}-{r}.png" for s in suits for r in ranks}
-require(len(names) == len(set(names)) == 90, "expected 90 distinct assets")
+require(len(names) == len(set(names)) == 91, "expected 91 distinct assets")
 require(set(names) == {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}, "inventory mismatch")
 require(cards == {n for n in names if any(n.startswith("card-"+s+"-") for s in suits)}, "52-card mapping mismatch")
-require(len({e["gitBlob"] for e in entries}) == 90, "duplicate blobs")
+require(len({e["gitBlob"] for e in entries}) == 91, "duplicate blobs")
 report = []
 thumbs = []
 for e in entries:
@@ -92,7 +92,7 @@ for game in ("crazy-eights","euchre"):
     paths=list((root.parent/game).rglob("*.png"))
     hashes={hashlib.sha256(p.read_bytes()).hexdigest():p.relative_to(root.parent).as_posix() for p in paths}
     shared[game]={"pngCount":len(paths),"identicalAssets":{e["path"]:hashes[e["sha256"]] for e in report if e["sha256"] in hashes}}
-result={"binaryStatus":"PASS","visualStatus":"REVIEW_REQUIRED","count":len(report),"totalBytes":total,"decodedRgbaBytes":decoded,"budgets":manifest["budgets"],"sharedComparison":shared,"missingStandaloneArtwork":["Go Fish logo","Go Fish announcement","book-completion announcement","victory announcement"],"assets":report}
+result={"binaryStatus":"PASS","visualStatus":"REVIEW_REQUIRED","count":len(report),"totalBytes":total,"decodedRgbaBytes":decoded,"budgets":manifest["budgets"],"sharedComparison":shared,"missingStandaloneArtwork":["Go Fish announcement","book-completion announcement","victory announcement"],"assets":report}
 (output/"manifest.json").write_text(json.dumps(result,indent=2)+"\n")
 (output/"SHA256SUMS").write_text("".join(e["sha256"]+"  "+manifest["root"]+"/"+e["path"]+"\n" for e in report))
 print(json.dumps({k:v for k,v in result.items() if k!="assets"},indent=2))

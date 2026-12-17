@@ -101,8 +101,8 @@ func TestR15DeliveryChild(t *testing.T) {
 
 type r15Child struct {
 	role, addr, cert, key string
-	cmd *exec.Cmd
-	client *http.Client
+	cmd                   *exec.Cmd
+	client                *http.Client
 }
 
 func (c *r15Child) url() string { return "https://" + c.addr }
@@ -124,7 +124,7 @@ func (c *r15Child) start(state string) error {
 	c.cmd = cmd
 	deadline := time.Now().Add(10 * time.Second)
 	for time.Now().Before(deadline) {
-		resp, err := c.client.Get(c.url()+"/r15-process-ready")
+		resp, err := c.client.Get(c.url() + "/r15-process-ready")
 		if err == nil {
 			body, readErr := io.ReadAll(resp.Body)
 			resp.Body.Close()
@@ -150,7 +150,7 @@ func (c *r15Child) stop() error {
 	}
 	_ = cmd.Wait()
 	c.client.CloseIdleConnections()
-	if resp, err := c.client.Get(c.url()+"/r15-process-ready"); err == nil {
+	if resp, err := c.client.Get(c.url() + "/r15-process-ready"); err == nil {
 		resp.Body.Close()
 		return fmt.Errorf("%s remained reachable after shutdown", c.role)
 	}
@@ -243,17 +243,31 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	certPath, keyPath := filepath.Join(dir, "tls.crt"), filepath.Join(dir, "tls.key")
 	cert := provider.TLS.Certificates[0]
 	keyBytes, err := x509.MarshalPKCS8PrivateKey(cert.PrivateKey)
-	if err != nil { t.Fatal(err) }
-	if err = os.WriteFile(certPath, pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE", Bytes:cert.Certificate[0]}), 0600); err != nil { t.Fatal(err) }
-	if err = os.WriteFile(keyPath, pem.EncodeToMemory(&pem.Block{Type:"PRIVATE KEY", Bytes:keyBytes}), 0600); err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(certPath, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: cert.Certificate[0]}), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(keyPath, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyBytes}), 0600); err != nil {
+		t.Fatal(err)
+	}
 	makeChild := func(role string) *r15Child {
 		l, err := net.Listen("tcp", "127.0.0.1:0")
-		if err != nil { t.Fatal(err) }
+		if err != nil {
+			t.Fatal(err)
+		}
 		addr := l.Addr().String()
 		l.Close()
-		child := &r15Child{role:role, addr:addr, cert:certPath, key:keyPath, client:&http.Client{Transport:provider.Client().Transport.(*http.Transport).Clone(), Timeout:time.Second}}
-		t.Cleanup(func(){ if err := child.stop(); err != nil { t.Error(err) } })
-		if err := child.start(active); err != nil { t.Fatal(err) }
+		child := &r15Child{role: role, addr: addr, cert: certPath, key: keyPath, client: &http.Client{Transport: provider.Client().Transport.(*http.Transport).Clone(), Timeout: time.Second}}
+		t.Cleanup(func() {
+			if err := child.stop(); err != nil {
+				t.Error(err)
+			}
+		})
+		if err := child.start(active); err != nil {
+			t.Fatal(err)
+		}
 		return child
 	}
 	mailChild := makeChild("mail")
@@ -282,13 +296,25 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 			return
 		}
 		// No service may be writing while its durable state is copied.
-		resp, err := mailChild.client.Get(mailChild.url()+"/r15-process-count")
-		if err != nil { w.WriteHeader(500); return }
+		resp, err := mailChild.client.Get(mailChild.url() + "/r15-process-count")
+		if err != nil {
+			w.WriteHeader(500)
+			return
+		}
 		count, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		if readErr != nil || resp.StatusCode != 200 || string(count) != "2" { w.WriteHeader(500); return }
-		if err := mailChild.stop(); err != nil { w.WriteHeader(500); return }
-		if err := noticeChild.stop(); err != nil { w.WriteHeader(500); return }
+		if readErr != nil || resp.StatusCode != 200 || string(count) != "2" {
+			w.WriteHeader(500)
+			return
+		}
+		if err := mailChild.stop(); err != nil {
+			w.WriteHeader(500)
+			return
+		}
+		if err := noticeChild.stop(); err != nil {
+			w.WriteHeader(500)
+			return
+		}
 		entries, err := os.ReadDir(active)
 		if err != nil {
 			w.WriteHeader(500)
@@ -315,8 +341,14 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 			}
 		}
 		active = restored
-		if err := mailChild.start(active); err != nil { w.WriteHeader(500); return }
-		if err := noticeChild.start(active); err != nil { w.WriteHeader(500); return }
+		if err := mailChild.start(active); err != nil {
+			w.WriteHeader(500)
+			return
+		}
+		if err := noticeChild.start(active); err != nil {
+			w.WriteHeader(500)
+			return
+		}
 		fmt.Println("R15.6 independent Mail and Notifications processes restarted against restored durable state")
 		w.WriteHeader(204)
 	}))

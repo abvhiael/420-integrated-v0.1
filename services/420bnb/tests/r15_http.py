@@ -16,15 +16,17 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
 
-def start():
+def start(subjects=None):
     if os.getenv("R15_DISPOSABLE_DATABASE") != "yes" or os.getenv("BNB_ENV")=="production":
         raise RuntimeError("R15 browser qualification requires an isolated test database")
     import test_postgres_adversarial as fixtures
+    subjects=subjects or dict(guest='guest-fixture',host='verified-host',other='second-host')
+    guest,host,other_subject=(subjects[k] for k in ('guest','host','other'))
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
         if db.execute("SELECT EXISTS(SELECT 1 FROM bnb_account)").fetchone()[0]:
             raise RuntimeError("Expected empty BnB account table")
     patch=pytest.MonkeyPatch()
-    fixture=fixtures.fixture_property.__wrapped__(patch)
+    fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=host)
     pid,headers=next(fixture)
     held=fixtures.make_bnb25_hold(pid,headers,"r15-browser-quote","r15-browser-hold")
     assert held.status_code==201,held.text
@@ -33,11 +35,10 @@ def start():
         "hold_id":held.json()["id"],"request_type":"request"})
     assert created.status_code==201,created.text
     rid=created.json()["id"]
-    other_fixture=fixtures.fixture_property.__wrapped__(patch)
+    other_fixture=fixtures.fixture_property.__wrapped__(patch,guest_subject=guest,host_subject=other_subject)
     other_pid,other_headers=next(other_fixture)
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-        db.execute("INSERT INTO bnb_account(subject) VALUES ('second-host')")
-        db.execute("UPDATE bnb_property SET host_subject='second-host' WHERE id=%s",(other_pid,))
+        db.execute("INSERT INTO bnb_account(subject) VALUES (%s) ON CONFLICT DO NOTHING",(other_subject,))
     other_hold=fixtures.make_bnb25_hold(other_pid,other_headers,"r15-other-quote","r15-other-hold")
     assert other_hold.status_code==201,other_hold.text
     other=fixtures.client.post("/v1/bnb/booking-requests",headers={
@@ -54,7 +55,7 @@ def start():
     # authentication, revocation and expiry checks are unchanged.
     tokens={}
     with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
-        for actor,subject in (("guest","guest-fixture"),("host","verified-host"),("other","second-host")):
+        for actor,subject in (("guest",guest),("host",host),("other",other_subject)):
             sid=str(uuid4())
             now=int(time.time())
             tokens[actor]=jwt.encode(dict(sub=subject,iss=issuer,aud="420bnb",iat=now,

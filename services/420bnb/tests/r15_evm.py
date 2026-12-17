@@ -237,9 +237,18 @@ if "--browser" in sys.argv:
                  manifest_sha256="a"*64,key_id="local",receipt_key=base64.b64encode(
                      signing.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     service.binding=transport.binding=communication_binding.binding=lambda _:trusted
-    origin,rid,other_id,tokens,stop=r15_http.start()
-    accounts.update({"guest-fixture":accounts["guest"],"verified-host":accounts["host"],
-                     "delegate-fixture":accounts["delegate"]})
+    infrastructure='--infrastructure-only' in sys.argv
+    subjects=dict(guest='guest-fixture',host='verified-host',other='second-host')
+    process=None
+    if infrastructure:
+        from r15_processes import MessengerProcess, provision_directory
+        subjects=provision_directory(config['chain_id'],accounts)
+        process=MessengerProcess(config,trusted,path,Local.rpc)
+        trusted['origin']=process.origin
+        process.start()
+    origin,rid,other_id,tokens,stop=r15_http.start(subjects)
+    accounts.update({subjects['guest']:accounts['guest'],subjects['host']:accounts['host'],
+                     'delegate-fixture':accounts['delegate']})
     original_read=Path.read_bytes
     def read_fixture(self):
         if str(self)=="/run/secrets/messenger.json":
@@ -257,7 +266,10 @@ if "--browser" in sys.argv:
                 interruptions.pop(0)
                 raise ConnectionError("Simulated Messenger response loss")
             return BytesIO(response.content)
-    transport.build_opener=lambda *args:ASGI()
+    if infrastructure:
+        transport.build_opener=process.opener
+    else:
+        transport.build_opener=lambda *args:ASGI()
     provider=(Path(__file__).resolve().parents[3]/"wallet/web/core/extension-provider.js").read_text()
     # Exercise the real application document and signed session form, not an injected component.
     interruptions=[]
@@ -437,7 +449,7 @@ if "--browser" in sys.argv:
             auth={"authorization":"Bearer "+tokens[actor]}
             res=hb.request.get(url+"authorization",headers=auth)
             if allowed:
-                assert res.status==200 and res.json()["actor_subject"]=="second-host"
+                assert res.status==200 and res.json()["actor_subject"]==subjects["other"]
             else:
                 assert res.status in (403,404),res.status
                 denied=hb.request.post(url+"operation",headers=auth,data={
@@ -521,14 +533,15 @@ if "--browser" in sys.argv:
             conversation(page).get_by_label("Enable private mail notices").check()
             click(page,"Save notification preferences")
         with Journal(path).tx() as db:
-            for subject in ("guest-fixture","verified-host"):
+            for subject in (subjects["guest"],subjects["host"]):
                 assert tuple(db.execute("SELECT notifications,mail FROM preference WHERE subject=?",(subject,)).fetchone())==(1,1)
         print("R15.5 PASS: full-page guest and host Wallet-authorized preferences persisted")
         if "--infrastructure-only" in sys.argv:
             # Independent service restart: stop the actual HTTP listener while
             # retaining PostgreSQL, the local chain and both Wallet profiles.
             from r15_infrastructure import exercise
-            exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop)
+            exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop,process,subjects)
+            process.close()
             if packaged:
                 for driver in packaged_profiles.values():driver.close()
             else:browser.close()

@@ -12,7 +12,7 @@ from messenger_journal import Journal
 from messenger_backup import snapshot
 from messenger_service import initialize
 
-def exercise(guest,host,conversation,click,path,origin,rid,tokens,stop):
+def exercise(guest,host,conversation,click,path,origin,rid,tokens,stop,process,subjects):
     assert os.environ["R15_DISPOSABLE_DATABASE"]=="yes"
     assert os.environ.get("BNB_ENV")!="production"
     message="r15 infrastructure durable restart probe"
@@ -30,6 +30,7 @@ def exercise(guest,host,conversation,click,path,origin,rid,tokens,stop):
         assert db.execute("SELECT count(*) FROM envelope WHERE context=? AND canonical_id IS NOT NULL",(rid,)).fetchone()[0]>=1
     listener=stop.listener
     listener.halt()
+    process.halt()
     try:
         try:
             urlopen(origin+"/",timeout=2)
@@ -37,7 +38,7 @@ def exercise(guest,host,conversation,click,path,origin,rid,tokens,stop):
             pass
         else:
             raise AssertionError("stopped BnB listener still reachable")
-        os.environ["MESSENGER_DB"]=str(restored)
+        process.start(restored)
         listener.start()
         with urlopen(origin+"/",timeout=5) as response:
             assert response.status==200
@@ -49,7 +50,11 @@ def exercise(guest,host,conversation,click,path,origin,rid,tokens,stop):
         assert "r15 restored reply" in conversation(guest).inner_text()
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
             assert db.execute("SELECT count(*) FROM bnb_booking_request WHERE id=%s",(rid,)).fetchone()==(1,)
-        print("R15.6 PASS: actual BnB listener outage/restart, browser-generated journal restoration, Wallet-authorized bidirectional recovery and persistent booking")
+        from r15_processes import assert_directory_revocation
+        with assert_directory_revocation(subjects["guest"]):
+            click(host,"Refresh encrypted inbox",success=False)
+        click(host,"Refresh encrypted inbox")
+        print("R15.6 PASS: independent Messenger process outage/restart, TLS transport, authoritative directory revocation, restored Wallet-authorized messages and persistent booking")
     finally:
         if not listener.thread.is_alive():
             listener.start()

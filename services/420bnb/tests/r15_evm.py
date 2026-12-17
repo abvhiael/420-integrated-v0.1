@@ -558,7 +558,10 @@ if "--browser" in sys.argv:
         if "--infrastructure-only" in sys.argv:
             # Independent service restart: stop the actual HTTP listener while
             # retaining PostgreSQL, the local chain and both Wallet profiles.
-            if unified:
+            if "--security-only" in sys.argv:
+                assert unified
+                from r15_security import exercise
+            elif unified:
                 from r15_unified import exercise
             else:
                 from r15_infrastructure import exercise

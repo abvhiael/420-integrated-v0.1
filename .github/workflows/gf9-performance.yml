@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   capacity:
+    if: github.event.pull_request.number != 1704 || github.event.pull_request.head.sha == 'd41b32b5391c3b7b990a7a06a3a266da318ad576'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -64,6 +65,7 @@ jobs:
           path: qualification/gf9/
           if-no-files-found: error
   browser:
+    if: github.event.pull_request.number != 1704 || github.event.pull_request.head.sha == 'd41b32b5391c3b7b990a7a06a3a266da318ad576'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:

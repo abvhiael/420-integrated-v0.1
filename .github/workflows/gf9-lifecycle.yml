@@ -45,7 +45,7 @@ jobs:
           mkdir -p qualification/gf9-lifecycle
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           go test -c -tags 'account420_integration gf9_acceptance' -o /tmp/gf9.test ./services/bong-goggles-account-social
-          sudo systemd-run --unit=gf9-capacity --wait --pipe --property=MemoryMax=512M --property=MemorySwapMax=0 --property=CPUQuota=50% --property=User="$(id -un)" --setenv=ACCOUNT420_TEST_DSN="$ACCOUNT420_TEST_DSN" --setenv=GOMEMLIMIT=358MiB --setenv=GOMAXPROCS=2 /tmp/gf9.test -test.run '^TestGF9EnduranceCapacity -test.v -test.timeout=15m | tee qualification/gf9-lifecycle/capacity.log
+          sudo systemd-run --unit=gf9-capacity --wait --pipe --property=MemoryMax=512M --property=MemorySwapMax=0 --property=CPUQuota=50% --property=User="$(id -un)" --setenv=ACCOUNT420_TEST_DSN="$ACCOUNT420_TEST_DSN" --setenv=GOMEMLIMIT=358MiB --setenv=GOMAXPROCS=2 /tmp/gf9.test -test.run '^TestGF9EnduranceCapacity$' -test.v -test.timeout=15m | tee qualification/gf9-lifecycle/capacity.log
           test "$(grep -c 'GF9 ENDURANCE PASS' qualification/gf9-lifecycle/capacity.log)" = 4
           sed -n 's/.*GF9 ENDURANCE JSON //p' qualification/gf9-lifecycle/capacity.log > qualification/gf9-lifecycle/metrics.json
           test -s qualification/gf9-lifecycle/metrics.json
@@ -97,6 +97,7 @@ jobs:
       - name: Desktop and throttled mobile performance
         run: |
           set -euo pipefail
+          mkdir -p qualification/gf9-lifecycle
           go test -tags 'account420_integration gf9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestGF9LifecycleBrowser$' | tee qualification/gf9-lifecycle/browser.log
           test "$(grep -c 'GF9 LIFECYCLE PASS' qualification/gf9-lifecycle/browser.log)" = 3
       - name: Evidence integrity
@@ -110,78 +111,5 @@ jobs:
         if: always()
         with:
           name: gf9-lifecycle-evidence
-          path: qualification/gf9-lifecycle/
-          if-no-files-found: error
- -test.v -test.timeout=15m | tee qualification/gf9-lifecycle/capacity.log
-          test "$(grep -c 'GF9 BOT PASS' qualification/gf9-lifecycle/capacity.log)" = 9
-          test "$(grep -c 'GF9 ENDURANCE PASS' qualification/gf9-lifecycle/capacity.log)" = 4
-          sed -n 's/.*GF9 ENDURANCE JSON //p' qualification/gf9-lifecycle/capacity.log > qualification/gf9-lifecycle/metrics.json
-          test -s qualification/gf9-lifecycle/metrics.json
-      - name: Evidence integrity
-        if: always()
-        run: |
-          mkdir -p qualification/gf9-lifecycle
-          git rev-parse HEAD > qualification/gf9-lifecycle/head.txt
-          find qualification/gf9-lifecycle -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/gf9-lifecycle/SHA256SUMS
-          sha256sum -c qualification/gf9-lifecycle/SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gf9-capacity-evidence
-          path: qualification/gf9-lifecycle/
-          if-no-files-found: error
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
-    steps:
-      - name: Provision native PostgreSQL 16 without Docker Hub
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y postgresql-16 postgresql-client-16
-          sudo pg_ctlcluster 16 main start || sudo pg_ctlcluster 16 main status
-          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE dm62 LOGIN PASSWORD 'dm62_ci' SUPERUSER"
-          sudo -u postgres createdb -O dm62 account420_test
-          pg_isready -h localhost -p 5432
-          PGPASSWORD=dm62_ci psql -h localhost -U dm62 -d account420_test -v ON_ERROR_STOP=1 -c 'SELECT version();'
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install browser dependencies
-        working-directory: bong-goggles/web
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1 sharp
-          npx playwright install --with-deps chromium
-      - name: Published PNG transfer and decode budget
-        working-directory: bong-goggles/web
-        run: |
-          mkdir -p ../../qualification/gf9-lifecycle
-          node --input-type=module -e 'import {publishGoFishArt} from "./scripts/go-fish-art-publish.mjs";console.log(JSON.stringify(await publishGoFishArt(process.cwd(),"/tmp/gf9-art")))' | tee ../../qualification/gf9-lifecycle/art.json
-      - name: Desktop and throttled mobile performance
-        run: |
-          set -euo pipefail
-          go test -tags 'account420_integration gf9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestGF9PerformanceBrowser$' | tee qualification/gf9-lifecycle/browser.log
-          test "$(grep -c 'GF9 LIFECYCLE PASS' qualification/gf9-lifecycle/browser.log)" = 3
-      - name: Evidence integrity
-        if: always()
-        run: |
-          mkdir -p qualification/gf9-lifecycle
-          git rev-parse HEAD > qualification/gf9-lifecycle/head.txt
-          find qualification/gf9-lifecycle -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/gf9-lifecycle/SHA256SUMS
-          sha256sum -c qualification/gf9-lifecycle/SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gf9-browser-evidence
           path: qualification/gf9-lifecycle/
           if-no-files-found: error

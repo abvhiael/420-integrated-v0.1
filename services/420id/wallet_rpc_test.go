@@ -44,6 +44,10 @@ func TestEIP1271FinalizedChainVerifier(t *testing.T){
  ctx,cancel:=context.WithTimeout(context.Background(),5*time.Second);defer cancel()
  ok,e:=v.VerifyContractSignature(ctx,420,address,message,sig)
  if e!=nil||!ok||strings.Join(calls,",")!="eth_chainId,eth_getCode,eth_call"{t.Fatal("valid 1271 finalized proof denied",ok,e,calls)}
+ code="0x"+strings.Repeat("60",24576)
+ if ok,e=v.VerifyContractSignature(ctx,420,address,message,sig);e!=nil||!ok{t.Fatal("valid EIP-170 maximum runtime denied",e)}
+ code+="60"
+ if ok,e=v.VerifyContractSignature(ctx,420,address,message,sig);ok||!errors.Is(e,ErrUnavailable){t.Fatal("oversize runtime accepted",e)}
  if ok,e=v.VerifyContractSignature(ctx,421,address,message,sig);ok||!errors.Is(e,ErrUnavailable){t.Fatal("wrong configured chain accepted",ok,e)}
  chain="0x1a5";if ok,_=v.VerifyContractSignature(ctx,420,address,message,sig);ok{t.Fatal("wrong RPC chain accepted")}
  chain="0x1a4";code="0x";if ok,_=v.VerifyContractSignature(ctx,420,address,message,sig);ok{t.Fatal("no deployed contract accepted")}

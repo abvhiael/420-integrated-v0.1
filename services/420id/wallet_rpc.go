@@ -37,7 +37,11 @@ func (r *Wallet1271RPC) call(ctx context.Context,method string,params any)(strin
  response,e:=r.client.Do(req);if e!=nil{return "",ErrUnavailable}
  defer response.Body.Close()
  if response.StatusCode!=200||!strings.HasPrefix(response.Header.Get("Content-Type"),"application/json"){return "",ErrUnavailable}
- raw,e:=io.ReadAll(io.LimitReader(response.Body,16385));if e!=nil||len(raw)>16384{return "",ErrUnavailable}
+ // EIP-170 permits 24 KiB of runtime code, represented by two hex
+ // characters per byte. Keep the smaller bound for all other methods.
+ limit:=16384
+ if method=="eth_getCode"{limit=2*24576+1024}
+ raw,e:=io.ReadAll(io.LimitReader(response.Body,int64(limit+1)));if e!=nil||len(raw)>limit{return "",ErrUnavailable}
  var result struct{
   JSONRPC string `json:"jsonrpc"`
   ID int `json:"id"`
@@ -77,7 +81,7 @@ func (r *Wallet1271RPC) VerifyContractSignature(ctx context.Context,chainID int6
  expected:="0x"+strconv.FormatInt(chainID,16)
  if !strings.EqualFold(chain,expected){return false,ErrUnavailable}
  code,e:=r.call(ctx,"eth_getCode",[]any{address,"finalized"});if e!=nil{return false,e}
- decoded,e:=walletHexBytes(code);if e!=nil||len(decoded)==0{return false,ErrUnavailable}
+ decoded,e:=walletHexBytes(code);if e!=nil||len(decoded)==0||len(decoded)>24576{return false,ErrUnavailable}
  data,e:=wallet1271CallData(message,signature);if e!=nil{return false,e}
  response,e:=r.call(ctx,"eth_call",[]any{map[string]string{"to":address,"data":data},"finalized"})
  if e!=nil{return false,e}

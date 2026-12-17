@@ -1,5 +1,9 @@
 """Focused R15.8 post-snapshot recovery acceptance."""
 import time
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest
 

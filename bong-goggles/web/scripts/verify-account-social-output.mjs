@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE,GO_FISH_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 // Independently derive expected output from operator inputs, never from dist.
@@ -61,12 +61,14 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  if(rsRestricted&&(!communications||!(env.BG_SOCIAL_API_URL||source.socialApiUrl)||source.environment==='production'||bgProduction||dmProduction||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main')))throw Error('Unauthorized Rollin Stoned restricted acceptance');
  assert.equal(source.features.crazyEightsRestricted??false,false,'Canonical Crazy Eights default must remain disabled');
  const gfMode=env.BG_GO_FISH_ACTIVATION??'disabled';
- if(!['disabled','restricted-acceptance'].includes(gfMode))throw Error('Invalid Go Fish activation');
+ if(!['disabled','restricted-acceptance','production'].includes(gfMode))throw Error('Invalid Go Fish activation');
+ const gfProduction=gfMode==='production';
+ if(gfProduction&&(!rooms||!communications||!env.BG_SOCIAL_API_URL||env.BG_GO_FISH_RELEASE_AUTHORIZATION!==GO_FISH_RELEASE_EVIDENCE||bgRestricted||dmRestricted||ceRestricted||euRestricted||rsRestricted||checkers||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH!=='main')))throw Error('Unauthorized Go Fish production');
  const gfRestricted=gfMode==='restricted-acceptance';
  if(gfRestricted&&(!rooms||!communications||!(env.BG_SOCIAL_API_URL||source.socialApiUrl)||source.environment==='production'||bgProduction||dmProduction||rsProduction||(env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main')))throw Error('Unauthorized Go Fish acceptance');
- const expected={...source,...(bgProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,backgammonReleaseAuthorization:BACKGAMMON_RELEASE_EVIDENCE}:{}),...(dmRestricted?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),...(dmProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,dominoesReleaseAuthorization:DOMINOES_RELEASE_EVIDENCE}:{}),...(ceRestricted&&env.BG_SOCIAL_API_URL?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),...(rsProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,rollinStonedReleaseAuthorization:ROLLIN_STONED_RELEASE_EVIDENCE}:{}),...(rsRestricted&&env.BG_SOCIAL_API_URL?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),features:{...source.features,
+ const expected={...source,...(gfProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,goFishReleaseAuthorization:GO_FISH_RELEASE_EVIDENCE}:{}),...(gfRestricted&&env.BG_SOCIAL_API_URL?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),...(bgProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,backgammonReleaseAuthorization:BACKGAMMON_RELEASE_EVIDENCE}:{}),...(dmRestricted?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),...(dmProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,dominoesReleaseAuthorization:DOMINOES_RELEASE_EVIDENCE}:{}),...(ceRestricted&&env.BG_SOCIAL_API_URL?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),...(rsProduction?{environment:'production',socialApiUrl:env.BG_SOCIAL_API_URL,rollinStonedReleaseAuthorization:ROLLIN_STONED_RELEASE_EVIDENCE}:{}),...(rsRestricted&&env.BG_SOCIAL_API_URL?{socialApiUrl:env.BG_SOCIAL_API_URL}:{}),features:{...source.features,
   accountSocial:enabled,accountMessaging:enabled,accountGames:enabled,accountXP:enabled,
-  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,wordSaladProduction:salad,accountMonetization:false,backgammonProduction:bgProduction,backgammonRestricted:bgRestricted,dominoesProduction:dmProduction,dominoesRestricted:dmRestricted,crazyEightsRestricted:ceRestricted,euchreRestricted:euRestricted,goFishRestricted:gfRestricted,rollinStonedRestricted:rsRestricted,rollinStonedProduction:rsProduction}};
+  classicRooms:rooms,classicCommunications:communications,chessRestricted:chess,checkersRestricted:checkers,wordSaladProduction:salad,accountMonetization:false,backgammonProduction:bgProduction,backgammonRestricted:bgRestricted,dominoesProduction:dmProduction,dominoesRestricted:dmRestricted,crazyEightsRestricted:ceRestricted,euchreRestricted:euRestricted,goFishRestricted:gfRestricted,goFishProduction:gfProduction,rollinStonedRestricted:rsRestricted,rollinStonedProduction:rsProduction}};
  assert.deepEqual(generated,expected,'Built runtime config modified another feature or source field');
  const validated=validateRuntimeConfig(generated).features;
  assert.equal(validated.accountSocial,enabled);
@@ -82,7 +84,8 @@ export function verifyAccountSocialOutput(source,generated,mode,env={}){
  assert.equal(validated.dominoesRestricted,dmProduction||dmRestricted);
  assert.equal(validated.crazyEightsRestricted,ceRestricted);
  assert.equal(validated.euchreRestricted,euRestricted);
- assert.equal(validated.goFishRestricted,gfRestricted);
+ assert.equal(validated.goFishProduction,gfProduction);
+ assert.equal(validated.goFishRestricted,gfProduction||gfRestricted);
  assert.equal(validated.rollinStonedProduction,rsProduction);
  assert.equal(validated.rollinStonedRestricted,rsProduction||rsRestricted);
  return chess;

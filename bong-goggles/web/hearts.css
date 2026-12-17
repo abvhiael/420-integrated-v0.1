@@ -1,0 +1,24 @@
+.hr-fullscreen{min-height:100vh;background:#172c22;color:#fff;font:inherit;padding:clamp(8px,1.5vw,20px);box-sizing:border-box}
+.hr-preview,.hr-preview *{box-sizing:border-box}
+.hr-preview{max-width:1800px;margin:auto}
+.hr-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hr-nav a{color:#fff;text-decoration:underline}
+.hr-heading h1{margin:8px 0 0;font-size:clamp(24px,3vw,38px)}
+.hr-heading p{margin:4px 0 12px}
+.hr-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,250px);gap:12px}
+.hr-table{min-width:0;background:#314f36 url('/assets/games/hearts/hearts-wallpaper.png') center/cover no-repeat;border:1px solid #afc3a3;border-radius:16px;display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,3fr) minmax(80px,1fr);grid-template-areas:". north ." "west trick east" "south south south";gap:10px;padding:12px;align-items:center}
+.hr-seat,.hr-trick,.hr-side section,.hr-south{background:rgba(13,28,20,.94);border:1px solid #80977b;border-radius:12px;padding:8px;min-width:0}
+.hr-seat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;text-align:center}
+.hr-avatar{width:44px;height:44px;object-fit:contain}
+.hr-seat span{font-size:12px}.hr-hidden{border:1px solid #b2c7a7;border-radius:5px;padding:4px}
+.hr-north{grid-area:north}.hr-west{grid-area:west}.hr-east{grid-area:east}.hr-trick{grid-area:trick;text-align:center}.hr-south{grid-area:south}
+.hr-trick h2,.hr-side h2{font-size:18px;margin:4px 0 8px}.hr-trick p{font-size:12px;margin:6px 0}
+.hr-trick-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.hr-card{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.hr-card img{display:block;width:100%;max-width:90px;height:clamp(48px,8vw,112px);object-fit:contain}
+.hr-card figcaption{font-size:10px;line-height:1.15;overflow-wrap:anywhere;text-align:center}
+.hr-hand{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}
+.hr-local{border:0;background:none;justify-content:flex-start;padding:0}
+.hr-side{display:flex;flex-direction:column;gap:12px;min-width:0}.hr-side table{width:100%;border-collapse:collapse;text-align:left}.hr-side th,.hr-side td{padding:6px 2px;border-bottom:1px solid #6c8270}.hr-side td{text-align:right}
+@media(max-width:900px){.hr-layout{grid-template-columns:minmax(0,1fr)}.hr-side{display:grid;grid-template-columns:1fr 1fr}.hr-hand{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.hr-table{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"north north" "west east" "trick trick" "south south";gap:6px;padding:6px}.hr-hand{grid-template-columns:repeat(4,minmax(0,1fr))}.hr-side{grid-template-columns:1fr}.hr-avatar{width:40px;height:40px}}

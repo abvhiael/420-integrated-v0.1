@@ -1,0 +1,31 @@
+name: HR-1 Hearts source artwork qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/assets/games/hearts/**'
+      - 'docs/games/classics/HR-1-ARTWORK-INVENTORY.json'
+      - 'docs/games/classics/qualify_hr1_artwork.py'
+      - '.github/workflows/hr1-artwork.yml'
+permissions:
+  contents: read
+jobs:
+  source-artwork:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python docs/games/classics/qualify_hr1_artwork.py
+      - run: sha256sum -c qualification/hr1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr1-source-artwork-evidence
+          path: qualification/hr1/
+          if-no-files-found: error
+          retention-days: 90

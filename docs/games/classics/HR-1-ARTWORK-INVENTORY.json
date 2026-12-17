@@ -1,0 +1,341 @@
+{
+  "root": "bong-goggles/web/assets/games/hearts",
+  "status": "partial-source-inventory",
+  "assets": [
+    {
+      "path": "avatar-benny-beaver.png",
+      "bytes": 136979,
+      "gitBlob": "a23bad3bf5f31801fc330f3d6a425e3342c008c6"
+    },
+    {
+      "path": "avatar-buddy-badger.png",
+      "bytes": 137643,
+      "gitBlob": "cd7d1f0aff1cd4c5ffee6f99e7535e16b7627cbf"
+    },
+    {
+      "path": "avatar-catastrophe-jack.png",
+      "bytes": 141158,
+      "gitBlob": "4cbe5e4b2934fc0a5206236b0ec928665864ddef"
+    },
+    {
+      "path": "avatar-fox-mulderp.png",
+      "bytes": 130499,
+      "gitBlob": "fa1b1cb1c9117208fe2e120e93a76ae36902335a"
+    },
+    {
+      "path": "avatar-marigold-marten.png",
+      "bytes": 137601,
+      "gitBlob": "f8db209c29a3755c99c9ccab5b107f38ce70068e"
+    },
+    {
+      "path": "avatar-molasses-mortimer.png",
+      "bytes": 138667,
+      "gitBlob": "718982daf03da2e6653bba83c18b5c6396a13047"
+    },
+    {
+      "path": "avatar-ophelia-opossum.png",
+      "bytes": 138058,
+      "gitBlob": "6c78a3f3617c4095bea724a3cea9f1ca0f7a9719"
+    },
+    {
+      "path": "avatar-possum-malone.png",
+      "bytes": 137289,
+      "gitBlob": "f8ff08270f0a5cc9b3e4b01408de6bd2f1820a34"
+    },
+    {
+      "path": "avatar-prairie-dawn.png",
+      "bytes": 135948,
+      "gitBlob": "ad3797f95816c01cc685187b643d7ba5a30ef68b"
+    },
+    {
+      "path": "avatar-prickly-pete.png",
+      "bytes": 142726,
+      "gitBlob": "e690156f981d731fc335eed15f977a49b6394e7b"
+    },
+    {
+      "path": "avatar-racket-raccoon.png",
+      "bytes": 139023,
+      "gitBlob": "d08ec55f2a46fc542aa0b09978265e00955ee5a7"
+    },
+    {
+      "path": "avatar-skunky-brewster.png",
+      "bytes": 133983,
+      "gitBlob": "3f9a2c0b00862f399eb959777f9839f3e7ef74fc"
+    },
+    {
+      "path": "card-clubs-10.png",
+      "bytes": 172268,
+      "gitBlob": "07505342a12a7b634e1f2c5b3bfed40ee9158486"
+    },
+    {
+      "path": "card-clubs-2.png",
+      "bytes": 142728,
+      "gitBlob": "75f2a419d67de3d872e31ea58b4dca8716f2f158"
+    },
+    {
+      "path": "card-clubs-3.png",
+      "bytes": 135786,
+      "gitBlob": "a511eed963b8f3fbbc988a56da385bcd23059b1c"
+    },
+    {
+      "path": "card-clubs-4.png",
+      "bytes": 138117,
+      "gitBlob": "3f5f78ebbc396b6bf8ec944fea811e0b495b0e94"
+    },
+    {
+      "path": "card-clubs-5.png",
+      "bytes": 138678,
+      "gitBlob": "5d1cbccad9fb3a9c0700f5b50de3e92c719e65b4"
+    },
+    {
+      "path": "card-clubs-6.png",
+      "bytes": 141523,
+      "gitBlob": "f3a8aa4b4957ea948e72298470cf0921cdf2339f"
+    },
+    {
+      "path": "card-clubs-7.png",
+      "bytes": 138364,
+      "gitBlob": "be3715ce245e091e4511b0731444d620d5fa34cc"
+    },
+    {
+      "path": "card-clubs-8.png",
+      "bytes": 158947,
+      "gitBlob": "0e983551512dd6fb60329f29aa236d32205660d1"
+    },
+    {
+      "path": "card-clubs-9.png",
+      "bytes": 159385,
+      "gitBlob": "4dd6960c77419b53e084f935327a0a7f464a0df7"
+    },
+    {
+      "path": "card-clubs-a.png",
+      "bytes": 216432,
+      "gitBlob": "ccda61a07b6089e78e5c67ce46e155a349e83b0c"
+    },
+    {
+      "path": "card-clubs-j.png",
+      "bytes": 229808,
+      "gitBlob": "7ea52cd398ad5b9eff2f0234b7cb58d928401cc7"
+    },
+    {
+      "path": "card-clubs-k.png",
+      "bytes": 240613,
+      "gitBlob": "626ff4b1708469d4ffe3b8ab3e42c40a2fed32ab"
+    },
+    {
+      "path": "card-clubs-q.png",
+      "bytes": 224987,
+      "gitBlob": "2755318217045c384e03407835cda86bfb5d1aad"
+    },
+    {
+      "path": "card-diamonds-10.png",
+      "bytes": 164056,
+      "gitBlob": "a3f5ae5a3682fb333d9089da85b7398486cd05a5"
+    },
+    {
+      "path": "card-diamonds-2.png",
+      "bytes": 163727,
+      "gitBlob": "53c3c191ef64d8745525e64ed03de1b5186e1b44"
+    },
+    {
+      "path": "card-diamonds-3.png",
+      "bytes": 164072,
+      "gitBlob": "345e283ab8030fcac64bc3448c9708b795c4e956"
+    },
+    {
+      "path": "card-diamonds-4.png",
+      "bytes": 162658,
+      "gitBlob": "6c2fbd4e123cefeaf24dc2f29b05576ac38cf370"
+    },
+    {
+      "path": "card-diamonds-5.png",
+      "bytes": 161053,
+      "gitBlob": "f489e36a8b717ce77fd6dd2d175883bfdc40f74a"
+    },
+    {
+      "path": "card-diamonds-6.png",
+      "bytes": 160000,
+      "gitBlob": "699792d7144c9781d811be9050fe063f20346094"
+    },
+    {
+      "path": "card-diamonds-7.png",
+      "bytes": 164212,
+      "gitBlob": "363d7a1b6bc82cc2930d9b681247668a6fce5abb"
+    },
+    {
+      "path": "card-diamonds-8.png",
+      "bytes": 162115,
+      "gitBlob": "f3e43ec200ed7a08f49be229ead60157458bee09"
+    },
+    {
+      "path": "card-diamonds-9.png",
+      "bytes": 163685,
+      "gitBlob": "65ffd0324eaa85ebe6c48e7c2edba8c0822eeefb"
+    },
+    {
+      "path": "card-diamonds-a.png",
+      "bytes": 186616,
+      "gitBlob": "785e6c30b07ebbc395a1d7262bb5710042ac1b9a"
+    },
+    {
+      "path": "card-diamonds-j.png",
+      "bytes": 188033,
+      "gitBlob": "6c2da1eb5671edc86d5f327c24c0ca845251a988"
+    },
+    {
+      "path": "card-diamonds-k.png",
+      "bytes": 218606,
+      "gitBlob": "51f213ad55e4e2c068667fb7200a7bd79c62f014"
+    },
+    {
+      "path": "card-diamonds-q.png",
+      "bytes": 207019,
+      "gitBlob": "b17ae333662c67e61ceee860a57d013aa5b44e40"
+    },
+    {
+      "path": "card-hearts-10.png",
+      "bytes": 231754,
+      "gitBlob": "2483a2054ce62701af4087ce36af7eed76009386"
+    },
+    {
+      "path": "card-hearts-2.png",
+      "bytes": 204417,
+      "gitBlob": "2801c34e9c72a4b8bc1e4178ff344353b5fadcb1"
+    },
+    {
+      "path": "card-hearts-3.png",
+      "bytes": 218828,
+      "gitBlob": "53009df9b069d6dca027d6500135568f0410002b"
+    },
+    {
+      "path": "card-hearts-4.png",
+      "bytes": 228331,
+      "gitBlob": "6764d82ae145fcae5f54352f02fd77f82f4180eb"
+    },
+    {
+      "path": "card-hearts-5.png",
+      "bytes": 226313,
+      "gitBlob": "ef3cc722843e831ea42530402cd9fc67c9a735c2"
+    },
+    {
+      "path": "card-hearts-6.png",
+      "bytes": 203097,
+      "gitBlob": "9d6de30b63564058eebbbf9a4a9bbaf07c144d8c"
+    },
+    {
+      "path": "card-hearts-7.png",
+      "bytes": 173318,
+      "gitBlob": "22b3cb8676dd54e8621703fffcd543d83a32b3a8"
+    },
+    {
+      "path": "card-hearts-8.png",
+      "bytes": 213028,
+      "gitBlob": "ea0ec76b780d0d34044cd89d72ba3325d4d294c8"
+    },
+    {
+      "path": "card-hearts-9.png",
+      "bytes": 198915,
+      "gitBlob": "6de0743053cbeacef7b7ac67076447bc862964bb"
+    },
+    {
+      "path": "card-hearts-a.png",
+      "bytes": 218623,
+      "gitBlob": "b156bf63beac487459ad58e54fc6061a05a4802e"
+    },
+    {
+      "path": "card-hearts-j.png",
+      "bytes": 222773,
+      "gitBlob": "5cbbf681bcde0082f5400a6848fa84c0d45d0454"
+    },
+    {
+      "path": "card-hearts-k.png",
+      "bytes": 240146,
+      "gitBlob": "ff909855141c9811f593a0de8ab7b3232f08c4e8"
+    },
+    {
+      "path": "card-hearts-q.png",
+      "bytes": 259252,
+      "gitBlob": "9c0ee9df4715283aaa304fc4506de61286165f5d"
+    },
+    {
+      "path": "card-spades-10.png",
+      "bytes": 173593,
+      "gitBlob": "d813c09a286571271f71a8f523e948b7664d2c40"
+    },
+    {
+      "path": "card-spades-2.png",
+      "bytes": 162071,
+      "gitBlob": "c838520e8866ab904c97de81c2c27578ae35f69a"
+    },
+    {
+      "path": "card-spades-3.png",
+      "bytes": 159050,
+      "gitBlob": "1d461e1e163ad8f8040575a1661e733c13060ef3"
+    },
+    {
+      "path": "card-spades-4.png",
+      "bytes": 152779,
+      "gitBlob": "8c3751441e92a6ab2e77c0fe61e31008ee7dab0f"
+    },
+    {
+      "path": "card-spades-5.png",
+      "bytes": 156588,
+      "gitBlob": "ecc1add43688df09e1093486817377911bc8bd37"
+    },
+    {
+      "path": "card-spades-6.png",
+      "bytes": 159144,
+      "gitBlob": "4baa18662a71de51241f3bd3b219ae09ca74bbbf"
+    },
+    {
+      "path": "card-spades-7.png",
+      "bytes": 166180,
+      "gitBlob": "6ea50f7db22d60c5afd0f7c388c1eb075fcb4165"
+    },
+    {
+      "path": "card-spades-8.png",
+      "bytes": 165609,
+      "gitBlob": "422b332f39c472b1bcca723adedf9815395c1a4a"
+    },
+    {
+      "path": "card-spades-9.png",
+      "bytes": 172967,
+      "gitBlob": "82e36b8ab679613691a8c4b1243c3c3be75b74f0"
+    },
+    {
+      "path": "card-spades-a.png",
+      "bytes": 203438,
+      "gitBlob": "d756b3c4241503a846ec895154be199e47429b26"
+    },
+    {
+      "path": "card-spades-j.png",
+      "bytes": 235074,
+      "gitBlob": "a63a9329df7d7675ef95edf85eebafdb6003d628"
+    },
+    {
+      "path": "card-spades-k.png",
+      "bytes": 246080,
+      "gitBlob": "a16fa9facdcaa963947452b25be0145b5e31155e"
+    },
+    {
+      "path": "card-spades-q.png",
+      "bytes": 237068,
+      "gitBlob": "7d69c0ba927d1fb5025159dc9d366c9d0f77df4a"
+    },
+    {
+      "path": "hearts-wallpaper.png",
+      "bytes": 3928769,
+      "gitBlob": "6a1290fe8bb5fe091b7a54fe01453b0e44d71002"
+    }
+  ],
+  "totalBytes": 15310267,
+  "missingRoles": [
+    "card-back",
+    "logo",
+    "ui sprites"
+  ],
+  "placeholders": [
+    "a",
+    "ui/a"
+  ]
+}

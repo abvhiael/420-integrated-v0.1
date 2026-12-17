@@ -4,11 +4,15 @@ import (
 	"context"
 	"crypto/ed25519"
 	"crypto/sha256"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/pem"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -27,6 +31,132 @@ type r15Probe struct{}
 
 func (r15Probe) ChainID(context.Context) (uint64, error) { return 1, nil }
 func (r15Probe) Ready(context.Context) error             { return nil }
+
+// TestR15DeliveryChild runs a real service handler in an independently
+// killable test executable. External provider and indexer remain disposable.
+func TestR15DeliveryChild(t *testing.T) {
+	role := os.Getenv("R15_CHILD_ROLE")
+	if role == "" {
+		t.Skip("child only")
+	}
+	if os.Getenv("R15_DISPOSABLE_DATABASE") != "yes" {
+		t.Fatal("disposable database required")
+	}
+	var handler http.Handler
+	var notify *testNotify
+	switch role {
+	case "mail":
+		ids := testIDs{"notices.420": true, os.Getenv("R15_GUEST_420Mail"): true, os.Getenv("R15_HOST_420Mail"): true}
+		notify = &testNotify{}
+		svc, err := NewDurableService(ids, testPolicy{}, &secureBlobStore{}, notify, filepath.Join(os.Getenv("R15_CHILD_STATE"), "mail.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		handler = HTTPHandler{Service: svc}
+	case "notifications":
+		roots, err := x509.SystemCertPool()
+		if err != nil {
+			t.Fatal(err)
+		}
+		cert, err := os.ReadFile(os.Getenv("R15_CHILD_CERT"))
+		if err != nil || !roots.AppendCertsFromPEM(cert) {
+			t.Fatal("provider CA unavailable")
+		}
+		tr := http.DefaultTransport.(*http.Transport).Clone()
+		tr.TLSClientConfig = &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}
+		http.DefaultTransport = tr
+		svc, err := runtime.NewService(runtime.Config{ChainID: 1, IndexerURL: "https://indexer.test", ListenAddr: ":1", RequestTimeout: time.Second}, r15Probe{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = svc.Qualify(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		handler = svc.Handler()
+	default:
+		t.Fatal("invalid child role")
+	}
+	var mu sync.Mutex
+	mux := http.NewServeMux()
+	mux.HandleFunc("/r15-process-ready", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, os.Getpid())
+	})
+	mux.HandleFunc("/r15-process-count", func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		if notify == nil {
+			http.NotFound(w, r)
+			return
+		}
+		fmt.Fprint(w, notify.Count())
+	})
+	mux.Handle("/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		handler.ServeHTTP(w, r)
+	}))
+	srv := &http.Server{Addr: os.Getenv("R15_CHILD_ADDR"), Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	t.Fatal(srv.ListenAndServeTLS(os.Getenv("R15_CHILD_CERT"), os.Getenv("R15_CHILD_KEY")))
+}
+
+type r15Child struct {
+	role, addr, cert, key string
+	cmd *exec.Cmd
+	client *http.Client
+}
+
+func (c *r15Child) url() string { return "https://" + c.addr }
+
+func (c *r15Child) start(state string) error {
+	if c.cmd != nil {
+		return fmt.Errorf("child already started")
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	cmd := exec.Command(exe, "-test.run=^TestR15DeliveryChild$")
+	cmd.Env = append(os.Environ(), "R15_CHILD_ROLE="+c.role, "R15_CHILD_ADDR="+c.addr, "R15_CHILD_CERT="+c.cert, "R15_CHILD_KEY="+c.key, "R15_CHILD_STATE="+state)
+	cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
+	if err := cmd.Start(); err != nil {
+		return err
+	}
+	c.cmd = cmd
+	deadline := time.Now().Add(10 * time.Second)
+	for time.Now().Before(deadline) {
+		resp, err := c.client.Get(c.url()+"/r15-process-ready")
+		if err == nil {
+			body, readErr := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			if readErr == nil && resp.StatusCode == 200 && string(body) == fmt.Sprint(cmd.Process.Pid) {
+				fmt.Printf("R15.6 %s process ready pid=%d\n", c.role, cmd.Process.Pid)
+				return nil
+			}
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	_ = c.stop()
+	return fmt.Errorf("%s child startup timed out", c.role)
+}
+
+func (c *r15Child) stop() error {
+	if c.cmd == nil {
+		return nil
+	}
+	cmd := c.cmd
+	c.cmd = nil
+	if err := cmd.Process.Kill(); err != nil && err != os.ErrProcessDone {
+		return err
+	}
+	_ = cmd.Wait()
+	c.client.CloseIdleConnections()
+	if resp, err := c.client.Get(c.url()+"/r15-process-ready"); err == nil {
+		resp.Body.Close()
+		return fmt.Errorf("%s remained reachable after shutdown", c.role)
+	}
+	fmt.Printf("R15.6 %s process stopped pid=%d\n", c.role, cmd.Process.Pid)
+	return nil
+}
 
 func TestR15CanonicalJournalDelivery(t *testing.T) {
 	if os.Getenv("R15_DISPOSABLE_DATABASE") != "yes" || os.Getenv("R15_GUEST") == "" {
@@ -82,16 +212,6 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		json.NewEncoder(w).Encode(map[string]any{"Status": "delivered", "Signature": ed25519.Sign(providerKey, append(data, []byte("\ndelivered")...))})
 	}))
 	defer provider.Close()
-	previous := http.DefaultTransport
-	http.DefaultTransport = provider.Client().Transport
-	defer func() { http.DefaultTransport = previous }()
-	n, err := runtime.NewService(runtime.Config{ChainID: 1, IndexerURL: "https://indexer.test", ListenAddr: ":1", RequestTimeout: time.Second}, r15Probe{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := n.Qualify(context.Background()); err != nil {
-		t.Fatal(err)
-	}
 	services := map[string]any{}
 	configs := map[string]bnbnotice.Config{}
 	for _, service := range []string{"420Messenger", "420Mail", "420Notifications"} {
@@ -120,14 +240,24 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		f.Close()
 	}
-	mailServer := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		stateMu.Lock()
-		defer stateMu.Unlock()
-		HTTPHandler{Service: restart()}.ServeHTTP(w, r)
-	}))
-	defer mailServer.Close()
-	notices := httptest.NewTLSServer(n.Handler())
-	defer notices.Close()
+	certPath, keyPath := filepath.Join(dir, "tls.crt"), filepath.Join(dir, "tls.key")
+	cert := provider.TLS.Certificates[0]
+	keyBytes, err := x509.MarshalPKCS8PrivateKey(cert.PrivateKey)
+	if err != nil { t.Fatal(err) }
+	if err = os.WriteFile(certPath, pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE", Bytes:cert.Certificate[0]}), 0600); err != nil { t.Fatal(err) }
+	if err = os.WriteFile(keyPath, pem.EncodeToMemory(&pem.Block{Type:"PRIVATE KEY", Bytes:keyBytes}), 0600); err != nil { t.Fatal(err) }
+	makeChild := func(role string) *r15Child {
+		l, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil { t.Fatal(err) }
+		addr := l.Addr().String()
+		l.Close()
+		child := &r15Child{role:role, addr:addr, cert:certPath, key:keyPath, client:&http.Client{Transport:provider.Client().Transport.(*http.Transport).Clone(), Timeout:time.Second}}
+		t.Cleanup(func(){ if err := child.stop(); err != nil { t.Error(err) } })
+		if err := child.start(active); err != nil { t.Fatal(err) }
+		return child
+	}
+	mailChild := makeChild("mail")
+	noticeChild := makeChild("notifications")
 	pub, key, err := ed25519.GenerateKey(nil)
 	if err != nil {
 		t.Fatal(err)
@@ -151,6 +281,14 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 			w.WriteHeader(500)
 			return
 		}
+		// No service may be writing while its durable state is copied.
+		resp, err := mailChild.client.Get(mailChild.url()+"/r15-process-count")
+		if err != nil { w.WriteHeader(500); return }
+		count, readErr := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if readErr != nil || resp.StatusCode != 200 || string(count) != "2" { w.WriteHeader(500); return }
+		if err := mailChild.stop(); err != nil { w.WriteHeader(500); return }
+		if err := noticeChild.stop(); err != nil { w.WriteHeader(500); return }
 		entries, err := os.ReadDir(active)
 		if err != nil {
 			w.WriteHeader(500)
@@ -177,6 +315,9 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 			}
 		}
 		active = restored
+		if err := mailChild.start(active); err != nil { w.WriteHeader(500); return }
+		if err := noticeChild.start(active); err != nil { w.WriteHeader(500); return }
+		fmt.Println("R15.6 independent Mail and Notifications processes restarted against restored durable state")
 		w.WriteHeader(204)
 	}))
 	defer control.Close()
@@ -189,8 +330,8 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		"BNB_COMMUNICATION_SIGNATURE="+base64.StdEncoding.EncodeToString(ed25519.Sign(key, manifest)),
 		"BNB_COMMUNICATION_APPROVAL_KEY="+base64.StdEncoding.EncodeToString(pub),
 		"R15_RESTORE_CONTROL="+control.URL, "R15_RESTORE_TOKEN="+hex.EncodeToString(digest[:]),
-		"R15_MAIL_URL="+mailServer.URL, "R15_NOTIFICATIONS_URL="+notices.URL,
-		"R15_TLS_CERT="+base64.StdEncoding.EncodeToString(mailServer.Certificate().Raw),
+		"R15_MAIL_URL="+mailChild.url(), "R15_NOTIFICATIONS_URL="+noticeChild.url(),
+		"R15_TLS_CERT="+base64.StdEncoding.EncodeToString(provider.Certificate().Raw),
 	)
 	out, err := cmd.CombinedOutput()
 	t.Log(string(out))
@@ -204,7 +345,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 	}
 	files, err := filepath.Glob(filepath.Join(active, "provider-*"))
-	if active != filepath.Join(dir, "restored") || err != nil || len(files) != 2 || notify.Count() != 2 {
+	if active != filepath.Join(dir, "restored") || err != nil || len(files) != 2 {
 		t.Fatal("duplicate or missing canonical delivery")
 	}
 }

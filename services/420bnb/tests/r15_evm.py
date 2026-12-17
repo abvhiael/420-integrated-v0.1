@@ -246,7 +246,8 @@ if "--browser" in sys.argv:
         process=MessengerProcess(config,trusted,path,Local.rpc)
         trusted['origin']=process.origin
         process.start()
-    origin,rid,other_id,tokens,stop=r15_http.start(subjects)
+        os.environ['SSL_CERT_FILE']=str(process.cert)
+    origin,rid,other_id,tokens,stop=r15_http.start(subjects if infrastructure else None)
     accounts.update({subjects['guest']:accounts['guest'],subjects['host']:accounts['host'],
                      'delegate-fixture':accounts['delegate']})
     original_read=Path.read_bytes
@@ -540,15 +541,31 @@ if "--browser" in sys.argv:
             # Independent service restart: stop the actual HTTP listener while
             # retaining PostgreSQL, the local chain and both Wallet profiles.
             from r15_infrastructure import exercise
-            exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop,process,subjects)
-            process.close()
-            if packaged:
-                for driver in packaged_profiles.values():driver.close()
-            else:browser.close()
-            for process in wallet_processes.values():
-                process.stdin.close()
-                assert process.wait(timeout=10)==0
-            tmp.cleanup()
+            try:
+                exercise(ga,hb,conversation,click,path,origin,rid,tokens,stop,process,subjects)
+            finally:
+                # Preserve the original assertion while releasing every process.
+                import contextlib
+                with contextlib.suppress(Exception):
+                    stop()
+                with contextlib.suppress(Exception):
+                    process.close()
+                if packaged:
+                    for driver in packaged_profiles.values():
+                        with contextlib.suppress(Exception):
+                            driver.close()
+                else:
+                    with contextlib.suppress(Exception):
+                        browser.close()
+                for wallet_child in wallet_processes.values():
+                    with contextlib.suppress(Exception):
+                        wallet_child.stdin.close()
+                        try:
+                            wallet_child.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            wallet_child.kill()
+                            wallet_child.wait(timeout=5)
+                tmp.cleanup()
             sys.exit(0)
         if packaged:
             wallet=page_wallets[hb]

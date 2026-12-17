@@ -23,7 +23,7 @@ def assert_authoritative_delivery(journal, rid, subjects):
     from messenger_journal import Conflict
     os.environ["BNB_NOTICE_READONLY_DSN"] = os.environ["BNB_DATABASE_URL"]
     guest, host = subjects["guest"], subjects["host"]
-    assert current_pair(rid, guest, host)
+    assert current_pair(rid, guest, host), 'booking is not currently eligible under signed property authority'
     assert not current_pair(rid, guest, subjects["other"])
     assert canonical_unblocked(guest, host)
     with journal.tx() as db:

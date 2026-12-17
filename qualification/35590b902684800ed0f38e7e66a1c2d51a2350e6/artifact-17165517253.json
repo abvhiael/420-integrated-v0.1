@@ -1,0 +1,19 @@
+{
+  "id": 17165517253,
+  "name": "bnb-r15-35590b902684800ed0f38e7e66a1c2d51a2350e6",
+  "size_in_bytes": 3940,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17165517253",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17165517253/zip",
+  "expired": false,
+  "created_at": "2026-12-17T21:23:04Z",
+  "expires_at": "2026-12-24T21:20:04Z",
+  "updated_at": "2026-12-17T21:23:04Z",
+  "digest": "sha256:ac0add4ebabedccb974ab056fd13eacab2f56370c331607f8750820a29becd07",
+  "workflow_run": {
+    "id": 50160292278,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+    "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6"
+  }
+}

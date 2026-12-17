@@ -1,0 +1,1209 @@
+{
+  "repository": "abvhiael/420-integrated-v0.1",
+  "qualified_head": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+  "base_sha": "c53f6477c2bdd0ac6c821b0606908d4ddf96efbd",
+  "pr": 1703,
+  "required_workflow_ids": [
+    355414356,
+    380022650,
+    424537298,
+    380062813,
+    380162207,
+    380133894,
+    380061384,
+    454523641,
+    380024597,
+    375220615,
+    380129461,
+    380121038,
+    380034618
+  ],
+  "run_ids": [
+    50160293005,
+    50160292167,
+    50160293845,
+    50160292357,
+    50160292638,
+    50160292074,
+    50160292058,
+    50160292018,
+    50160292307,
+    50160292210,
+    50160292023,
+    50160292000,
+    50160292278
+  ],
+  "receipts": [
+    {
+      "id": 50160292000,
+      "name": "420Docs Qualification",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 355414356,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:22:41Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292000",
+      "path": ".github/workflows/docs-qualify.yml",
+      "jobs": [
+        {
+          "id": 154681091188,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292000,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Verify exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Setup Python",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install documentation dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run documentation qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Verify CMP-1.3 invariant evidence matrix",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify CMP-1.3 historical deployment package readiness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Verify CMP-1.3.15 release-candidate readiness",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Verify CMP-1.3 deferred closeout migration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify CMP-1.3.16 phase closeout reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Verify CMP-1.4.0 verifier architecture reconciliation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Verify CMP-1.4.4 signed verdict provenance",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Verify CMP-1.4.12 verifier phase closeout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Verify CMP-1.5.13 ComputeStake phase closeout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Setup Python",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            },
+            {
+              "name": "Post Checkout exact qualification head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292018,
+      "name": "420BnB BNB-1.1 Source Reconciliation",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380022650,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:44Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292018",
+      "path": ".github/workflows/bnb-1-1.yml",
+      "jobs": [
+        {
+          "id": 154681088714,
+          "name": "source-boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292018,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Exact checked-out SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "BNB-1.1 source inventory and fail-closed boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292023,
+      "name": "420ID Shared Account and Authentication",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 424537298,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:21:39Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292023",
+      "path": ".github/workflows/auth-1-shared-account.yml",
+      "jobs": [
+        {
+          "id": 154681088981,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292023,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact implementation head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Shared account and authentication unit and PostgreSQL qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Bounded WebAuthn CBOR fuzz qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Browser WebAuthn adapter",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Mail transport configuration tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Build restricted HTTPS acceptance service",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Verify startup fails closed without configuration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Static analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            }
+          ]
+        },
+        {
+          "id": 154681092239,
+          "name": "live-ingress",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 50160292023,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 50160292058,
+      "name": "420BnB BNB-1.5 Financial Architecture M2",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380062813,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:42Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292058",
+      "path": ".github/workflows/bnb-1-5.yml",
+      "jobs": [
+        {
+          "id": 154681088743,
+          "name": "financial-m2",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292058,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Bind exact PR head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify BNB-1.1 through BNB-1.5 and M2 financial authority boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292074,
+      "name": "420BnB BNB-1.9 Deployment Operations",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380162207,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:42Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292074",
+      "path": ".github/workflows/bnb-1-9.yml",
+      "jobs": [
+        {
+          "id": 154681089439,
+          "name": "operations-architecture",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292074,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify exact PR implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Targeted BNB-1.9 Level 1 verification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292167,
+      "name": "420BnB BNB-1.8 Security Privacy Abuse",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380133894,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:51Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292167",
+      "path": ".github/workflows/bnb-1-8.yml",
+      "jobs": [
+        {
+          "id": 154681090008,
+          "name": "security-architecture",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292167,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Bind exact PR head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "BNB-1.8 targeted Level 1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292210,
+      "name": "420BnB BNB-1.4 Authority Boundaries",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380061384,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:21:13Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292210",
+      "path": ".github/workflows/bnb-1-4.yml",
+      "jobs": [
+        {
+          "id": 154681089922,
+          "name": "authority",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292210,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Bind implementation SHA to PR head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "BNB-1.4 scoped Level 1 verifier",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292278,
+      "name": "420BnB R15 authenticated communication",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 454523641,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:23:07Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292278",
+      "path": ".github/workflows/bnb-r15-integration.yml",
+      "jobs": [
+        {
+          "id": 154681090163,
+          "name": "integration",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292278,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Prepare isolated tools and build the local EVM contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Exercise verified directory, private delivery and authenticated browser recovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292307,
+      "name": "420BnB BNB-1.2 Product Contract",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380024597,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:42Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292307",
+      "path": ".github/workflows/bnb-1-2.yml",
+      "jobs": [
+        {
+          "id": 154681091112,
+          "name": "product-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292307,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Assert checked-out implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Validate BNB-1.2 contract and deferred Genesis boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292357,
+      "name": "420Mail Audit Qualification",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 375220615,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:21:22Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292357",
+      "path": ".github/workflows/420mail-audit.yml",
+      "jobs": [
+        {
+          "id": 154681091067,
+          "name": "mail-audit",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292357,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Exact head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Go format",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Go test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Go race test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Go vet",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Static audit verifier",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160292638,
+      "name": "420BnB BNB-1.7 Guest Host Experience",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380129461,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:21:21Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160292638",
+      "path": ".github/workflows/bnb-1-7.yml",
+      "jobs": [
+        {
+          "id": 154681092397,
+          "name": "guest-host-design",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160292638,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Bind exact implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "BNB-1.7 scoped Level 1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160293005,
+      "name": "420BnB BNB-1.6 Backend Architecture",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380121038,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:20:53Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160293005",
+      "path": ".github/workflows/bnb-1-6.yml",
+      "jobs": [
+        {
+          "id": 154681094804,
+          "name": "backend-architecture",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160293005,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Exact implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Targeted BNB-1.6 Level 1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50160293845,
+      "name": "420BnB BNB-1.3 Domain and M1",
+      "head_sha": "35590b902684800ed0f38e7e66a1c2d51a2350e6",
+      "head_branch": "feat/bnb-r15-6-integrated-infrastructure",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 380034618,
+      "event": "pull_request",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T21:20:04Z",
+      "updated_at": "2026-12-17T21:21:01Z",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50160293845",
+      "path": ".github/workflows/bnb-1-3.yml",
+      "jobs": [
+        {
+          "id": 154681097638,
+          "name": "bnb-m1",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50160293845,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Assert exact PR implementation SHA",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "BNB-1.1 source boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "BNB-1.2 product contract",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "BNB-1.3 domain state machines and M1 consistency",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Unified six-service qualification, affected service contracts, architecture, security and documentation. Original job logs repacked by run. Unrelated automatic workflows excluded. Prior successful runs indexed separately."
+}

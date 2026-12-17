@@ -16,7 +16,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('labyrinth-cribbage','Labyrinth Cribbage','2–4','playable','325 points; six-card hands; partnerships default; developer-authorized release.'),
   item('crazy-eights','Crazy Eights','2–4'),
   item('euchre','Euchre','4'),
-  item('go-fish','Go Fish','2–4','playable','Wallet-free local play against Easy, Medium or Hard computer opponents; best-of-1, 3 or 5 matches. Online rooms when enabled.'),
+  item('go-fish','Go Fish','2–4','playable','Wallet-free play.'),
   item('hearts','Hearts','3–4'),
   item('spades','Spades','4'),
   item('500','500','3–4'),
@@ -51,7 +51,6 @@ export const CLASSIC_ROADMAP=Object.freeze(ROADMAP_IDS.map((id,index)=>
  collection:index<17?'main':'canadian',href:'/games/'+id})));
 export function classicGameById(id){return typeof id==='string'?BY_ID.get(({'russian-cribbage':'labyrinth-cribbage',yahtzee:'rollin-stoned'})[id]??id)??null:null;}
 
-// Editorial registry status remains locked by default; only validated runtime availability promotes it.
 export function effectiveClassicGame(game,backgammonEnabled=false){
  return game.id==='backgammon'&&backgammonEnabled===true?Object.freeze({...game,status:'playable',description:'Two-player Backgammon; authenticated human and computer opponents, single games and point matches.'}):game;
 }

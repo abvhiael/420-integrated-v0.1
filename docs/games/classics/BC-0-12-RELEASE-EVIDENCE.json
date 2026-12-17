@@ -36,6 +36,15 @@
       "approval": "repository-owner",
       "result": "developer-authorized-release",
       "evidenceVersion": 2
+    },
+    "go-fish": {
+      "gameId": "go-fish",
+      "sourceSha": "1d326b0e05992d5bb4e5017a3c288593257584d4",
+      "rulesHash": "9e1ea92752e82cd7474ec596fbe2375a45260f0cf1e55fbe082212d270dce845",
+      "deployedOrigin": "https://bonggoggles.420integrated.org",
+      "approval": "repository-owner",
+      "result": "developer-authorized-release",
+      "evidenceVersion": 2
     }
   }
 }

@@ -7,7 +7,7 @@ function button(label,action,disabled=false){const b=el('button','gf-button',lab
 export function renderGoFishTabletop(root,state,actions={}){
  if(!Array.isArray(state.players)||state.players.length<2||state.players.length>4)throw new RangeError('Go Fish requires two to four players');
  const table=el('section','gf-shell');table.setAttribute('aria-label','Go Fish tabletop');
- const play=el('div','gf-play'),header=el('header','gf-header');header.append(el('h1','','Go Fish'),el('p','gf-banner',state.banner||'The Pond'));play.append(header);
+ const play=el('div','gf-play'),header=el('header','gf-header');const title=el('h1','gf-brand-title');title.append(art('go-fish-logo.png','Go Fish','gf-table-logo'));header.append(title,el('p','gf-banner',state.banner||'The Pond'));play.append(header);
  const board=el('div','gf-board gf-count-'+state.players.length);
  const local=state.players.findIndex(p=>p.id===state.localPlayerId);if(local<0)throw new Error('Local seat missing');
  const players=[...state.players.slice(local),...state.players.slice(0,local)];

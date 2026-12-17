@@ -10,3 +10,10 @@ test('GF-10 public Go Fish catalogue exposes wallet-free local play and conditio
  assert.doesNotMatch(renderClassicGamePage('go-fish'),/href="\/games\/rooms\/go-fish"/);
  assert.match(renderClassicGamePage('go-fish',{goFishEnabled:true}),/href="\/games\/rooms\/go-fish"/);
 });
+
+test('Percy logo is registered on Go Fish catalogue and introduction only',()=>{
+ const logo=/class="gf-catalogue-logo" src="\/assets\/games\/go-fish\/go-fish-logo\.png"/;
+ assert.equal((renderGameCatalogue().match(new RegExp(logo.source,'g'))||[]).length,1);
+ assert.match(renderClassicGamePage('go-fish'),logo);
+ assert.doesNotMatch(renderClassicGamePage('hearts'),logo);
+});

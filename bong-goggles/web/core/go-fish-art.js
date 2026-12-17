@@ -253,6 +253,10 @@ export const GF_ART=Object.freeze({
     "bytes": 26781,
     "blob": "8636a0c3b4006d2088ee8a1c42f08c185ef32df9"
   },
+  "go-fish-logo.png": {
+    "bytes": 1931018,
+    "blob": "77afd62af31fd8f1eb745080ed1b6fb22fea8458"
+  },
   "go-fish-wallpaper.png": {
     "bytes": 3212383,
     "blob": "8264599dd01f596969a3940adf419a27a0c58ee1"

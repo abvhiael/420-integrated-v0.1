@@ -16,7 +16,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('labyrinth-cribbage','Labyrinth Cribbage','2–4','playable','325 points; six-card hands; partnerships default; developer-authorized release.'),
   item('crazy-eights','Crazy Eights','2–4'),
   item('euchre','Euchre','4'),
-  item('go-fish','Go Fish','2–4'),
+  item('go-fish','Go Fish','2–4','playable','Wallet-free local play against Easy, Medium or Hard computer opponents; best-of-1, 3 or 5 matches. Online rooms when enabled.'),
   item('hearts','Hearts','3–4'),
   item('spades','Spades','4'),
   item('500','500','3–4'),

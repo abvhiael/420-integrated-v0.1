@@ -1,3 +1,4 @@
+import {goFishAsset} from './go-fish-art.js';
 import {createMatch,applyAction,legalRequests} from './go-fish-engine.js';
 import {observe,publicRequest,remember,planBot,DIFFICULTIES} from './go-fish-bot.js';
 import {renderGoFishTabletop} from './go-fish-tabletop.js';
@@ -42,7 +43,7 @@ export function mountGoFishLocal(host,win=window){
  const select=(name,values,initial)=>{const x=el('select');x.name=name;x.setAttribute('aria-label',name);for(const v of values){const o=el('option',String(v));o.value=String(v);o.selected=v===initial;x.append(o)}return x};
  function setup(){
   cancel();record=null;state=null;history=[];messages=[];locked=true;rank=null;target=null;
-  const panel=el('section',null,'gf-local-panel');panel.append(el('h1','Start Go Fish'),el('p','Local play · no wallet or account required'));
+  const panel=el('section',null,'gf-local-panel');const logo=el('img',null,'gf-catalogue-logo');logo.src=goFishAsset('go-fish-logo.png');logo.alt='';logo.width=1774;logo.height=887;panel.append(logo,el('h1','Start Go Fish'),el('p','Local play · no wallet or account required'));
   const form=el('form'),count=select('Players',[2,3,4],2),format=select('Best of',[1,3,5],1),seats=el('div');
   const field=(text,input)=>{const l=el('label',text+' ');l.append(input);return l};
   function seatFields(){seats.replaceChildren();for(let i=1;i<Number(count.value);i++)seats.append(field('Player '+(i+1),select('Seat '+(i+1),['human',...DIFFICULTIES],'medium')))}

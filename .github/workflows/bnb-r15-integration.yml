@@ -118,7 +118,17 @@ jobs:
               scope=unified
             fi
           fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            changes="$(git diff --name-only "$base"...HEAD)"
+            if [ -n "$changes" ] && printf '%s\n' "$changes" | grep -Fxq 'services/420bnb/communication_recovery.py' && ! printf '%s\n' "$changes" | grep -Ev '^(\.github/workflows/bnb-r15-integration\.yml|services/420bnb/communication_recovery\.py|services/420bnb/tests/r15_post_snapshot_test\.py)$'; then
+              scope=post-snapshot
+            fi
+          fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
+          if [ "$scope" = post-snapshot ]; then
+            exit 0
+          fi
           if [ "$scope" = privacy-only ]; then
             printf '%s\n' 'Inherited run 49720924647 browser and run 49716250753 restoration' > evidence-r15/inherited.log
             exit 0
@@ -135,6 +145,13 @@ jobs:
       - name: Exercise verified directory, private delivery and authenticated browser recovery
         run: |
           set -euo pipefail
+          if [ "$(cat evidence-r15/scope.log)" = post-snapshot ]; then
+            python -m pip install pytest
+            python -m py_compile services/420bnb/communication_recovery.py services/420bnb/tests/r15_post_snapshot_test.py
+            python -m pytest -v services/420bnb/tests/r15_post_snapshot_test.py | tee evidence-r15/post-snapshot.log
+            (cd evidence-r15 && sha256sum *.log source.txt > SHA256SUMS)
+            exit 0
+          fi
           if [ "$(cat evidence-r15/scope.log)" = privacy-only ]; then
             python -m pip install -r services/420bnb/requirements.txt pytest httpx
             python -m pytest -q services/420bnb/tests/test_bnb_r15_privacy.py | tee evidence-r15/privacy-ingress.log

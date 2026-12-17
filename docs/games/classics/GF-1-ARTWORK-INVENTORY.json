@@ -318,8 +318,8 @@
     },
     {
       "path": "go-fish-wallpaper.png",
-      "bytes": 2732220,
-      "gitBlob": "66f55980dd391b9d5129522b98d909b5900b2eb9"
+      "bytes": 3212383,
+      "gitBlob": "8264599dd01f596969a3940adf419a27a0c58ee1"
     },
     {
       "path": "icon-cancel.png",
@@ -452,7 +452,7 @@
       "gitBlob": "368362de3cb06caf1aa7f15b2cf09720c1d5b1b9"
     }
   ],
-  "totalBytes": 4867315,
+  "totalBytes": 5347478,
   "budgets": {
     "archiveBytes": 6000000,
     "decodedRgbaBytes": 16777216

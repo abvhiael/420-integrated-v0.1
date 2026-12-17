@@ -427,6 +427,7 @@ def exercise(guest, host, conversation, click, path, origin, rid, tokens, stop, 
     with journal.tx() as db:
         assert db.execute("""SELECT count(*) FROM notice JOIN notice_kind USING(event_id)
             WHERE kind='conversation_closed' AND recipient=? AND state='delivered'""",(g,)).fetchone()[0]==2
+    suite.control("/review")
     consent(True,host)
     print("R15.6 conversation closure accepted on both channels")
     check(12,2)

@@ -2,7 +2,10 @@ package mail
 
 import (
 	"context"
+	"crypto/aes"
+	"crypto/cipher"
 	"crypto/ed25519"
+	"crypto/rand"
 	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
@@ -27,6 +30,101 @@ import (
 	runtime "github.com/420integrated/420-integrated/notifications/runtime"
 )
 
+// Keep the encryption key outside the restored directory. Each body is
+// authenticated against both its mailbox owner and its random object ID.
+type r15Bodies struct {
+	dir  string
+	aead cipher.AEAD
+}
+
+func r15Store(dir, keyPath string) (PrivateBlobStore, error) {
+	if keyPath == "" {
+		return &secureBlobStore{}, nil
+	}
+	key, err := os.ReadFile(keyPath)
+	if err != nil {
+		return nil, err
+	}
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, err
+	}
+	aead, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, err
+	}
+	return &r15Bodies{dir, aead}, nil
+}
+func (b *r15Bodies) PrivateBlobSecurity() PrivateBlobSecurityProfile {
+	return PrivateBlobSecurityProfile{EncryptedAtRest: true, ExternalKeyCustody: true, OwnerScopedAccess: true}
+}
+func (b *r15Bodies) path(owner, ref string) string {
+	digest := sha256.Sum256([]byte(owner + "\x00" + ref))
+	return filepath.Join(b.dir, "body-"+hex.EncodeToString(digest[:]))
+}
+func (b *r15Bodies) PutPrivate(_ context.Context, owner string, data []byte) (string, string, error) {
+	random := make([]byte, 32+b.aead.NonceSize())
+	if _, err := rand.Read(random); err != nil {
+		return "", "", err
+	}
+	ref := hex.EncodeToString(random[:32])
+	nonce := random[32:]
+	sealed := b.aead.Seal(nil, nonce, data, []byte(owner+":"+ref))
+	err := os.WriteFile(b.path(owner, ref), append(nonce, sealed...), 0600)
+	return ref, privateBodyDigest(data), err
+}
+func (b *r15Bodies) GetPrivate(_ context.Context, owner, ref string) ([]byte, error) {
+	raw, err := os.ReadFile(b.path(owner, ref))
+	n := b.aead.NonceSize()
+	if err != nil || len(raw) < n+b.aead.Overhead() {
+		return nil, ErrPrivateBlobIntegrity
+	}
+	return b.aead.Open(nil, raw[:n], raw[n:], []byte(owner+":"+ref))
+}
+func (b *r15Bodies) DeletePrivate(_ context.Context, owner, ref string) error {
+	return os.Remove(b.path(owner, ref))
+}
+
+// Account for quarantine without changing sender trust or spam thresholds.
+// Only the owning mailbox may release an inspected generic notification.
+func r15Review(s *Service, owners []string, want int, release bool) error {
+	ctx := context.Background()
+	held := 0
+	for _, owner := range owners {
+		page, err := s.Inbox(ctx, owner, "", 10)
+		if err != nil {
+			return err
+		}
+		quarantine, err := s.ListQuarantine(ctx, owner)
+		if err != nil {
+			return err
+		}
+		if len(page.Items)+len(quarantine) != want {
+			return fmt.Errorf("incorrect durable mailbox count %d + %d", len(page.Items), len(quarantine))
+		}
+		held += len(quarantine)
+		for _, record := range quarantine {
+			if record.Sender != "notices.420" || record.Owner != owner || !strings.Contains(strings.Join(record.Reasons, ","), "DUPLICATE_CONTENT") {
+				return fmt.Errorf("unexpected quarantine")
+			}
+			body, msg, err := s.ReadBody(ctx, owner, record.MessageID)
+			if err != nil || msg.Subject != "Private 420BnB update" || string(body) != "Open 420BnB to review your private update." {
+				return fmt.Errorf("invalid quarantined message")
+			}
+			if release {
+				if _, err = s.ReleaseQuarantine(ctx, owner, record.MessageID); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if held != 2*want-(DuplicateSpamThreshold-1) {
+		return fmt.Errorf("unexpected quarantine count %d", held)
+	}
+	fmt.Printf("R15.6 durable messages=%d quarantined=%d recipient review=%t\n", 2*want, held, release)
+	return nil
+}
+
 type r15Probe struct{}
 
 func (r15Probe) ChainID(context.Context) (uint64, error) { return 1, nil }
@@ -48,7 +146,11 @@ func TestR15DeliveryChild(t *testing.T) {
 	case "mail":
 		ids := testIDs{"notices.420": true, os.Getenv("R15_GUEST_420Mail"): true, os.Getenv("R15_HOST_420Mail"): true}
 		notify = &testNotify{}
-		svc, err := NewDurableService(ids, testPolicy{}, &secureBlobStore{}, notify, filepath.Join(os.Getenv("R15_CHILD_STATE"), "mail.json"))
+		blobs, err := r15Store(os.Getenv("R15_CHILD_STATE"), os.Getenv("R15_BODY_KEY_PATH"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		svc, err := NewDurableService(ids, testPolicy{}, blobs, notify, filepath.Join(os.Getenv("R15_CHILD_STATE"), "mail.json"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -175,8 +277,24 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	if unified {
 		ids[os.Getenv("R15_OTHER_420Mail")] = true
 	}
-	blobs, notify := &secureBlobStore{}, &testNotify{}
+	keyPath := ""
+	if unified {
+		keyPath = filepath.Join(dir, "mail.key")
+		secret := make([]byte, 32)
+		if _, err := rand.Read(secret); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(keyPath, secret, 0600); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("R15_BODY_KEY_PATH", keyPath)
+	}
+	notify := &testNotify{}
 	restart := func() *Service {
+		blobs, err := r15Store(active, keyPath)
+		if err != nil {
+			t.Fatal(err)
+		}
 		s, err := NewDurableService(ids, testPolicy{}, blobs, notify, filepath.Join(active, "mail.json"))
 		if err != nil {
 			t.Fatal(err)
@@ -260,7 +378,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		f.Close()
 	}
-	certPath, keyPath := filepath.Join(dir, "tls.crt"), filepath.Join(dir, "tls.key")
+	certPath, tlsKeyPath := filepath.Join(dir, "tls.crt"), filepath.Join(dir, "tls.key")
 	cert := provider.TLS.Certificates[0]
 	keyBytes, err := x509.MarshalPKCS8PrivateKey(cert.PrivateKey)
 	if err != nil {
@@ -269,7 +387,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 	if err = os.WriteFile(certPath, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: cert.Certificate[0]}), 0600); err != nil {
 		t.Fatal(err)
 	}
-	if err = os.WriteFile(keyPath, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyBytes}), 0600); err != nil {
+	if err = os.WriteFile(tlsKeyPath, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyBytes}), 0600); err != nil {
 		t.Fatal(err)
 	}
 	makeChild := func(role string) *r15Child {
@@ -279,7 +397,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		addr := l.Addr().String()
 		l.Close()
-		child := &r15Child{role: role, addr: addr, cert: certPath, key: keyPath, client: &http.Client{Transport: provider.Client().Transport.(*http.Transport).Clone(), Timeout: time.Second}}
+		child := &r15Child{role: role, addr: addr, cert: certPath, key: tlsKeyPath, client: &http.Client{Transport: provider.Client().Transport.(*http.Transport).Clone(), Timeout: time.Second}}
 		t.Cleanup(func() {
 			if err := child.stop(); err != nil {
 				t.Error(err)
@@ -306,6 +424,27 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		}
 		stateMu.Lock()
 		defer stateMu.Unlock()
+		if unified && r.URL.Path == "/review" {
+			if err := mailChild.stop(); err != nil {
+				w.WriteHeader(500)
+				return
+			}
+			blobs, err := r15Store(active, keyPath)
+			if err == nil {
+				var svc *Service
+				svc, err = NewDurableService(ids, testPolicy{}, blobs, notify, filepath.Join(active, "mail.json"))
+				if err == nil {
+					err = r15Review(svc, []string{guest, host}, 3, true)
+				}
+			}
+			if err != nil || mailChild.start(active) != nil {
+				fmt.Println("recipient review failed", err)
+				w.WriteHeader(500)
+				return
+			}
+			w.WriteHeader(204)
+			return
+		}
 		if unified && r.URL.Path == "/resume" {
 			if active != filepath.Join(dir, "restored") || mailChild.start(active) != nil || noticeChild.start(active) != nil {
 				w.WriteHeader(500)
@@ -344,7 +483,7 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		resp.Body.Close()
 		expected := "2"
 		if unified {
-			expected = "4"
+			expected = fmt.Sprint(DuplicateSpamThreshold - 1)
 		}
 		if readErr != nil || resp.StatusCode != 200 || string(count) != expected {
 			w.WriteHeader(500)
@@ -357,6 +496,22 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 		if err := noticeChild.stop(); err != nil {
 			w.WriteHeader(500)
 			return
+		}
+		if unified {
+			blobs, err := r15Store(active, keyPath)
+			if err != nil {
+				w.WriteHeader(500)
+				return
+			}
+			svc, err := NewDurableService(ids, testPolicy{}, blobs, notify, filepath.Join(active, "mail.json"))
+			if err == nil {
+				err = r15Review(svc, []string{guest, host}, 2, false)
+			}
+			if err != nil {
+				fmt.Println("pre-restore mailbox check failed", err)
+				w.WriteHeader(500)
+				return
+			}
 		}
 		entries, err := os.ReadDir(active)
 		if err != nil {
@@ -456,6 +611,10 @@ func TestR15CanonicalJournalDelivery(t *testing.T) {
 				t.Fatal("delivery mismatch", role, len(page.Items), err)
 			}
 			for _, item := range page.Items {
+				body, _, err := restart().ReadBody(context.Background(), recipient, item.ID)
+				if err != nil || string(body) != "Open 420BnB to review your private update." {
+					t.Fatal("private body unavailable or unexpected")
+				}
 				if item.Subject != "Private 420BnB update" || item.Recipient != recipient || item.Sender != "notices.420" {
 					t.Fatal("mail disclosure")
 				}

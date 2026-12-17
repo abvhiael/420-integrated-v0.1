@@ -203,3 +203,5 @@ Use explicit status vocabulary `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED`, `QUA
 ## Final acceptance
 
 **All 25 games** are individually linked from the primary Games catalogue, have rule-correct and fully interactive frontends, durable authoritative computing backends, three legal/non-cheating computer difficulties, complete human/mixed multiplayer, responsive and accessible game tables, verified game history and resume/rematch, and successful real production or named-release-environment qualification. The eight Canadian Classics are a clearly separated collection. No requirement of a wallet, wager or unqualified blockchain action is introduced for ordinary 420ID game play.
+
+| BC-11 / GF-9 | Performance and capacity qualification in progress | [GF-9 architecture and acceptance](games/classics/GF-9-QUALIFICATION.md) | Dedicated resource and browser metrics pending |

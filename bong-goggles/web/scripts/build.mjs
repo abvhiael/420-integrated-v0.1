@@ -22,7 +22,7 @@ import sharp from 'sharp';
 import {chessArt,chessArtPrefix,chessArtBudget} from './chess-art.mjs';
 import {LABYRINTH_HOLE_CENTERS} from '../core/labyrinth-hole-survey.js';
 import {verifyChaosCardCatalog} from './verify-chaos-card-catalog.mjs';
-import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE,GO_FISH_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG,CLASSIC_COMMUNICATIONS_BUILD_FLAG,withAccountSocialBuildFlags,resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -111,8 +111,15 @@ const rsOn=rsMode==='restricted-acceptance';
 if(rsOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
 if(rsOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Rollin Stoned restricted acceptance requires non-production authenticated dependencies');
 const gfMode=process.env.BG_GO_FISH_ACTIVATION??'disabled';
-if(!['disabled','restricted-acceptance'].includes(gfMode))throw Error('Invalid Go Fish activation');
+if(!['disabled','restricted-acceptance','production'].includes(gfMode))throw Error('Invalid Go Fish activation');
+const gfProduction=gfMode==='production';
+if(gfProduction){
+ if(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!process.env.BG_SOCIAL_API_URL||process.env.BG_GO_FISH_RELEASE_AUTHORIZATION!==GO_FISH_RELEASE_EVIDENCE||bgOn||dmOn||ceOn||euOn||rsOn||ckOn||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main'))throw Error('Unauthorized Go Fish production');
+ runtimeConfig.environment='production';runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;runtimeConfig.goFishReleaseAuthorization=GO_FISH_RELEASE_EVIDENCE;
+}
 const gfOn=gfMode==='restricted-acceptance';
+if(gfOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+runtimeConfig.features.goFishProduction=gfProduction;
 if(gfOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Go Fish requires non-production authenticated dependencies');
 runtimeConfig.features.goFishRestricted=gfOn;
 runtimeConfig.features.rollinStonedRestricted=rsOn;

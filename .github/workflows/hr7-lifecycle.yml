@@ -1,0 +1,85 @@
+name: GF-7 Hearts lifecycle qualification
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/*hearts*'
+      - 'services/bong-goggles-account-social/hr7_*'
+      - 'bong-goggles/web/core/hearts-*'
+      - 'bong-goggles/web/test/hearts-recovery-browser.mjs'
+      - '.github/workflows/hr7-lifecycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hr7
+          POSTGRES_PASSWORD: hr7_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U hr7 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://hr7:hr7_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit and build qualification
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/hr7
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD > qualification/hr7/head.txt
+          go vet ./services/bong-goggles-account-social
+          go build ./cmd/bong-goggles-social
+          node --check bong-goggles/web/core/hearts-history.js
+          node --check bong-goggles/web/test/hearts-recovery-browser.mjs
+      - name: Interrupted authoritative actions
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=10m -v -run '^TestHR7InterruptedActions$' ./services/bong-goggles-account-social | tee qualification/hr7/actions.log
+          grep -F -- '--- PASS: TestHR7InterruptedActions' qualification/hr7/actions.log
+      - name: Actual backend process restart
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=15m -v -run '^TestHR7AuthenticatedBackendProcessRestart$' ./services/bong-goggles-account-social | tee qualification/hr7/restart.log
+          grep -F -- '--- PASS: TestHR7AuthenticatedBackendProcessRestart' qualification/hr7/restart.log
+      - name: Install pinned Chromium
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated recovery matrix
+        run: |
+          set -euo pipefail
+          go test -race -tags 'account420_integration hr7_acceptance' -count=1 -timeout=25m -v -run '^TestHR7AuthenticatedBrowser$' ./services/bong-goggles-account-social | tee qualification/hr7/browser.log
+          test "$(grep -c 'HR7 BROWSER PASS seats=' qualification/hr7/browser.log)" = 1
+          grep -F -- '--- PASS: TestHR7AuthenticatedBrowser' qualification/hr7/browser.log
+      - name: Evidence integrity
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/hr7
+          git rev-parse HEAD > qualification/hr7/head.txt
+          find qualification/hr7 -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr7/SHA256SUMS
+          sha256sum -c qualification/hr7/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr7-lifecycle-evidence
+          path: qualification/hr7/
+          if-no-files-found: error

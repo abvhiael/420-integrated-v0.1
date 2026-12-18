@@ -22,7 +22,7 @@ export function normalizeHeartsSession(r,id){
  return {id,roomId:s.roomId,seat:s.viewerSeat,sequence:s.sequence,status:s.status,view:{...v,hand,legalCards:legal,turn:s.status==='active'?v.turn:null,phase:s.status==='active'?v.phase:'finished',winner:s.winnerSeat??null}};
 }
 function mountTable(board,{view,seats,seat,submit}){
- let state=view,selected=new Set(),busy=false,notice='',dead=false;const doc=board.ownerDocument;
+ let state=view,selected=new Set(),busy=false,notice='',dead=false,confirmResign=false;const doc=board.ownerDocument;
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
  const avatars=['benny-beaver','marigold-marten','racket-raccoon','prairie-dawn'];
  function render(){if(dead)return;const v=state,can=!busy&&v.phase!=='finished'&&v.turn===seat;
@@ -40,6 +40,8 @@ function mountTable(board,{view,seats,seat,submit}){
  if(can&&v.phase==='pass')south.append(btn('Pass selected cards',()=>act({type:'pass',revision:v.revision,cards:[...selected].sort()}),selected.size!==3));
  if(can&&v.phase==='between-rounds')south.append(btn('Next round',()=>act({type:'next-round',revision:v.revision})));
  if(v.phase==='finished')south.append(btn('Rematch',()=>act({type:'rematch'})));
+ else if(confirmResign)south.append(btn('Confirm resignation',()=>{confirmResign=false;void act({type:'resign',revision:v.revision})}),btn('Keep playing',()=>{confirmResign=false;render()}));
+ else south.append(btn('Resign match',()=>{confirmResign=true;render()}));
  table.append(south);const sidebar=el('aside',null,'hr-sidebar');sidebar.append(el('h2','Scorecard'));for(let i=0;i<4;i++)sidebar.append(el('p','Player '+(i+1)+' · '+v.scores[i]+' points'));for(const h of v.history)sidebar.append(el('p','Round: '+h.points.join(' / ')));layout.append(table,sidebar);frame.append(layout);board.replaceChildren(frame);
  }
  render();return {update(v){if(v.revision!==state.revision)selected.clear();state=v;render()},dispose(){dead=true;board.replaceChildren()}};
@@ -60,7 +62,7 @@ export function mountHeartsNetwork(root,id,{win=window,fetchImpl=fetch}={}){
  const clear=message=>{chat?.destroy();chat=null;table?.dispose();table=null;session=null;root.textContent=message;};
  const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
  const validMove=m=>integer(m?.revision,0,8192)&&(m.type==='next-round'?exact(m,['type','revision']):m.type==='play'?exact(m,['type','revision','card'])&&card(m.card):m.type==='pass'&&exact(m,['type','revision','cards'])&&Array.isArray(m.cards)&&m.cards.length===3&&new Set(m.cards).size===3&&m.cards.every(card)&&m.cards.join(',')===[...m.cards].sort().join(','));
- const load=(who,seat)=>{try{const raw=storage.getItem(key(who));if(!raw)return null;if(raw.length>1024){storage.removeItem(key(who));return null;}const p=JSON.parse(raw);if(exact(p,['actor','id','seat','body'])&&p.actor===who&&p.id===id&&p.seat===seat&&exact(p.body,['requestId','expectedSequence','action','move'])&&isSubjectID(p.body.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&p.body.action==='move'&&validMove(p.body.move))return p.body;storage.removeItem(key(who));return null;}catch{return null;}};
+ const load=(who,seat)=>{try{const raw=storage.getItem(key(who));if(!raw)return null;if(raw.length>1024){storage.removeItem(key(who));return null;}const p=JSON.parse(raw);if(exact(p,['actor','id','seat','body'])&&p.actor===who&&p.id===id&&p.seat===seat&&(p.body.action==='resign'?exact(p.body,['requestId','expectedSequence','action']):exact(p.body,['requestId','expectedSequence','action','move']))&&isSubjectID(p.body.requestId)&&integer(p.body.expectedSequence,2,Number.MAX_SAFE_INTEGER)&&(p.body.action==='resign'||p.body.action==='move'&&validMove(p.body.move)))return p.body;storage.removeItem(key(who));return null;}catch{return null;}};
  const forget=(who,body)=>{try{const saved=JSON.parse(storage.getItem(key(who)));if(saved?.body?.requestId===body.requestId)storage.removeItem(key(who));}catch{}};
  async function send(body,who,seat){
   if(await principal()!==who||!current())throw Error('Identity changed');
@@ -72,6 +74,7 @@ export function mountHeartsNetwork(root,id,{win=window,fetchImpl=fetch}={}){
   throw Error('Action awaiting recovery');
  }
  async function read(){
+  if(win.navigator.onLine===false)throw Error('Offline');
   const who=await principal();if(!current())return;
   if(actor&&who!==actor)clear('Account changed. Reconnecting.');
   actor=who;
@@ -88,7 +91,7 @@ export function mountHeartsNetwork(root,id,{win=window,fetchImpl=fetch}={}){
    if(accepted&&accepted.sequence>=next.sequence)next=accepted;
    else if(!accepted)next=normalizeHeartsSession(await request('/v1/classic-sessions/'+id),id);
   }
-  if(!next||next.roomId!==room.id||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
+  if(win.navigator.onLine===false||!next||next.roomId!==room.id||next.seat!==room.seats.find(s=>s.controller==='human'&&s.subject===who)?.index||await principal()!==who||!current())throw Error('Session unavailable');
   const seats=room.seats.map(s=>s.controller==='bot'?s.difficulty:s.subject===who?'you':'human');
   if(session&&(next.sequence<session.sequence||next.view.revision<session.view.revision))return session;
   const previousSequence=session?.sequence;session=next;
@@ -114,10 +117,10 @@ export function mountHeartsNetwork(root,id,{win=window,fetchImpl=fetch}={}){
     if(!room||room.gameId!=='hearts'||room.host!==who||await principal()!==who||!current())throw Error('Rematch not confirmed');
     win.location.assign('/games/rooms/'+room.id);return;
    }
-   if(move.revision!==before.view.revision||before.status!=='active'||before.view.turn!==before.seat||!validMove(move))throw Error('Action unavailable');
+   if(move.revision!==before.view.revision||before.status!=='active'||(move.type!=='resign'&&(before.view.turn!==before.seat||!validMove(move))))throw Error('Action unavailable');
    const outstanding=load(who,before.seat);
    if(outstanding){await send(outstanding,who,before.seat);await read();throw Error('Previous action reconciled; select from the current state');}
-   pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,action:'move',move};
+   pending={requestId:win.crypto.randomUUID(),expectedSequence:before.sequence+1,...(move.type==='resign'?{action:'resign'}:{action:'move',move})};
    storage.setItem(key(who),JSON.stringify({actor:who,id,seat:before.seat,body:pending}));
    const accepted=await send(pending,who,before.seat);if(!accepted)throw Error('Action rejected');
    // send() has revalidated the principal and acknowledgement. The previous
@@ -131,13 +134,14 @@ export function mountHeartsNetwork(root,id,{win=window,fetchImpl=fetch}={}){
    if(current()){
     try{
      const recovered=await read();
-     if(recovered&&actor===intendedActor&&!load(actor,recovered.seat)&&move.type!=='rematch'&&recovered.view.revision>move.revision)return recovered.view;
+     // Reconciliation may have rejected a stale command. Never infer success from another player's revision advance.
     }catch{clear('Checking authoritative match state…');}
    }
    throw e;
   }
   finally{pending=null;busy=false;schedule();}
  }
- win.addEventListener('online',refresh);win.addEventListener('offline',refresh);void refresh();
- return {dispose(){disposed=true;win.clearTimeout(timer);win.removeEventListener('online',refresh);win.removeEventListener('offline',refresh);clear('');actor=null;pending=null;}};
+ const offline=()=>{if(current())clear('Offline · reconnect to recover Hearts');};
+ win.addEventListener('online',refresh);win.addEventListener('offline',offline);void refresh();
+ return {dispose(){disposed=true;win.clearTimeout(timer);win.removeEventListener('online',refresh);win.removeEventListener('offline',offline);clear('');actor=null;pending=null;}};
 }

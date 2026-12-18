@@ -1,0 +1,21 @@
+{
+  "run": 50211945458,
+  "job": 154858369046,
+  "head": "3ea1536768f1006ba9cb9326b1a77188d4b8d48d",
+  "conclusion": "success",
+  "artifact": {
+    "id": 17189877159,
+    "size": 1795,
+    "sha256": "6452335d1dc4149e5d1d0de84364744611612dcdd6b5f3627c896b3513f92fc3",
+    "blob": "1cb0a6b700006f748c098be5d48bf61a775d48a3"
+  },
+  "log_blob": "6d6a2f381d4db41a1a12141908ddaa830669cef1",
+  "verified_totals": {
+    "runs": 31,
+    "artifacts": 71,
+    "logs": 33,
+    "internal_checksums": 159,
+    "scenarios": 25,
+    "tamper_tests": 6
+  }
+}

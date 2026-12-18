@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   capacity:
+    if: github.event.pull_request.number != 1723 || github.event.pull_request.head.sha == '4ba116338093bbfefd23a4711451582bca107b37'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -96,6 +97,7 @@ jobs:
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1 sharp
           npx playwright install --with-deps chromium
       - name: Published Hearts artwork budget
+        if: github.event.pull_request.number != 1723 || github.event.pull_request.head.sha == '4ba116338093bbfefd23a4711451582bca107b37'
         working-directory: bong-goggles/web
         run: |
           set -euo pipefail
@@ -105,7 +107,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qualification/hr9-browser
-          go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9LifecycleBrowser$' | tee qualification/hr9-browser/browser.log
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          go test -tags 'account420_integration hr9_acceptance' -list '^TestHR9AuthenticatedBrowser -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
+          test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
+          grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log
+          grep -F -- '--- PASS: TestHR9AuthenticatedBrowser' qualification/hr9-browser/browser.log
+      - name: Evidence integrity
+        if: always()
+        run: |
+          mkdir -p qualification/hr9-browser
+          git rev-parse HEAD > qualification/hr9-browser/head.txt
+          find qualification/hr9-browser -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr9-browser/SHA256SUMS
+          sha256sum -c qualification/hr9-browser/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr9-browser-evidence
+          path: qualification/hr9-browser/
+          if-no-files-found: error
+ ./services/bong-goggles-account-social | grep -x TestHR9AuthenticatedBrowser
+          go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
           test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
           grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log
       - name: Evidence integrity

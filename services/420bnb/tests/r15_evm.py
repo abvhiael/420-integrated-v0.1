@@ -845,8 +845,17 @@ if "--browser" in sys.argv:
             interruptions.append("send")
             click(guest_extra,"Send encrypted message / retry",success=False)
             assert not interruptions
-            click(hb,"Refresh encrypted inbox")
-            assert "Encrypted attachment incomplete" in conversation(hb).inner_text()
+            # Directory ordering is not a delivery contract: the first committed
+            # chunk may target either independent host device. Verify both
+            # recipients, requiring exactly one incomplete transfer and no
+            # prematurely downloadable boundary attachment.
+            incomplete=0
+            for receiver in (hb,extra):
+                click(receiver,"Refresh encrypted inbox")
+                panel=conversation(receiver)
+                incomplete+=panel.get_by_text("Encrypted attachment incomplete; refresh to resume.",exact=True).count()
+                assert panel.locator("p").filter(has_text="r15-boundary.bin").count()==0
+            assert incomplete==1,("Expected one committed partial attachment across host devices",incomplete)
             guest_extra=cold_restart(guest_extra,"guest")
             click(guest_extra,"Send encrypted message / retry",maximum=1200)
             for receiver in (hb,extra):

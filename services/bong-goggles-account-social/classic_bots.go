@@ -154,7 +154,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   }
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==RollinStonedGameID{
+ if game==RollinStonedGameID||game==HeartsGameID{
   // The policy may have been descheduled under the fractional CPU quota.
   // Recheck the database clock before committing the computed action.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}

@@ -1,0 +1,109 @@
+{
+  "qualifiedHead": "458308eda25ad594697473c37ff296677d7b1511",
+  "mergeCommit": "9e70053a9bbd76f14bdc114987f9732e4b630668",
+  "archive": "https://chatgpt.com/library/d/6b256a221d0881918c010e178ed23784",
+  "independentReadback": {
+    "byteComparison": "5/5 pass",
+    "sha256": "5/5 pass",
+    "zipIntegrity": "5/5 pass",
+    "head": "5/5 pass",
+    "innerSHA256EntriesVerified": 21
+  },
+  "artifacts": [
+    {
+      "id": 17246127459,
+      "name": "hr8-security-evidence",
+      "size_in_bytes": 380483,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246127459",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246127459/zip",
+      "expired": false,
+      "created_at": "2026-12-18T16:34:32Z",
+      "expires_at": "2026-12-25T16:27:09Z",
+      "updated_at": "2026-12-18T16:34:32Z",
+      "digest": "sha256:0ef039ef7329d879cbebf1b1dd140db385ba7377065eb0635cef51000e609ada",
+      "workflow_run": {
+        "id": 50338078867,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-8-hearts-security",
+        "head_sha": "458308eda25ad594697473c37ff296677d7b1511"
+      }
+    },
+    {
+      "id": 17246912411,
+      "name": "hr8-bot-correction-evidence",
+      "size_in_bytes": 631574,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246912411",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246912411/zip",
+      "expired": false,
+      "created_at": "2026-12-18T16:50:37Z",
+      "expires_at": "2026-12-25T16:27:09Z",
+      "updated_at": "2026-12-18T16:50:37Z",
+      "digest": "sha256:1a8b6f135cfe18baca078dc6ec9c5cef3c6f7ee26170c4314177ebe3ed53458f",
+      "workflow_run": {
+        "id": 50338079389,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-8-hearts-security",
+        "head_sha": "458308eda25ad594697473c37ff296677d7b1511"
+      }
+    },
+    {
+      "id": 17245931532,
+      "name": "hr7-lifecycle-evidence",
+      "size_in_bytes": 391944,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17245931532",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17245931532/zip",
+      "expired": false,
+      "created_at": "2026-12-18T16:35:57Z",
+      "expires_at": "2026-12-25T16:27:09Z",
+      "updated_at": "2026-12-18T16:35:57Z",
+      "digest": "sha256:30e43a1a07e5df0b7e61d941b751fb8d49160b5f041f824f46ac96184a0676ce",
+      "workflow_run": {
+        "id": 50338078859,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-8-hearts-security",
+        "head_sha": "458308eda25ad594697473c37ff296677d7b1511"
+      }
+    },
+    {
+      "id": 17246605655,
+      "name": "hr6-backend",
+      "size_in_bytes": 637,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246605655",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246605655/zip",
+      "expired": false,
+      "created_at": "2026-12-18T16:34:25Z",
+      "expires_at": "2026-12-25T16:27:09Z",
+      "updated_at": "2026-12-18T16:34:25Z",
+      "digest": "sha256:246d3d8b42cf1086e97db4916db17e5dc8714592d7e5229e29cea81be44bdc75",
+      "workflow_run": {
+        "id": 50338079173,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-8-hearts-security",
+        "head_sha": "458308eda25ad594697473c37ff296677d7b1511"
+      }
+    },
+    {
+      "id": 17246601742,
+      "name": "hr6-multiplayer-evidence",
+      "size_in_bytes": 621495,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246601742",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17246601742/zip",
+      "expired": false,
+      "created_at": "2026-12-18T16:40:52Z",
+      "expires_at": "2026-12-25T16:27:09Z",
+      "updated_at": "2026-12-18T16:40:52Z",
+      "digest": "sha256:8c83b7038cd0fe773793e0e799db24c68a573319403a1b0df052c82adcd71585",
+      "workflow_run": {
+        "id": 50338078850,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-8-hearts-security",
+        "head_sha": "458308eda25ad594697473c37ff296677d7b1511"
+      }
+    }
+  ]
+}

@@ -28,8 +28,8 @@ def test_all_session_routes_fenced():
                     assert len(fences)==1,fn.name
                     count+=1
                     fenced_routes.add(fn.name)
-    assert count==70
-    assert {'canonical_messenger_authorization','canonical_messenger_operation'} <= fenced_routes
+    assert count==72
+    assert {'canonical_messenger_authorization','canonical_messenger_operation','arbitration_intent','arbitration_cases'} <= fenced_routes
 
 def wait_for_lock(dsn,pid):
     deadline=time.monotonic()+8

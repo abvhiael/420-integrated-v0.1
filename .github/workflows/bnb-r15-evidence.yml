@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/bnb-r15-evidence.yml'
       - 'scripts/verify_bnb_r15_release.py'
+      - 'scripts/verify_bnb_r15_final.py'
+      - 'docs/bnb/BNB-R15-FINAL-EVIDENCE.json'
       - 'docs/bnb/BNB-R15-RELEASE-EVIDENCE.json'
   workflow_dispatch:
 permissions:
@@ -49,6 +51,27 @@ jobs:
                   finally:
                       target.write_bytes(original)
               subprocess.run([sys.executable, str(verifier), str(dest)], check=True)
+          PY
+          python -m py_compile scripts/verify_bnb_r15_final.py
+          python scripts/verify_bnb_r15_final.py "$root" qualification/bnb-r15.9 | tee evidence-r159/final.log
+          python - "$root" <<'PY' | tee evidence-r159/final-tamper.log
+          import pathlib, shutil, subprocess, sys, tempfile
+          inherited = pathlib.Path(sys.argv[1]).resolve()
+          verifier = pathlib.Path("scripts/verify_bnb_r15_final.py").resolve()
+          with tempfile.TemporaryDirectory() as tmp:
+              dest = pathlib.Path(tmp) / "supplement"
+              shutil.copytree("qualification/bnb-r15.9", dest)
+              for name in ("supplement.json", "artifact-17178385307.zip", "job-154771639706.txt"):
+                  target = dest / name
+                  original = target.read_bytes()
+                  try:
+                      target.write_bytes(original + b"tampered")
+                      result = subprocess.run([sys.executable, str(verifier), str(inherited), str(dest)], capture_output=True, text=True)
+                      assert result.returncode != 0 and "Evidence mismatch at" in result.stderr, result.stderr
+                      print("PASS: rejected tampered", name)
+                  finally:
+                      target.write_bytes(original)
+              subprocess.run([sys.executable, str(verifier), str(inherited), str(dest)], check=True)
           PY
           (cd evidence-r159 && sha256sum *.log source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

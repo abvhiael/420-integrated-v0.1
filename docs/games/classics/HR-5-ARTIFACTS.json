@@ -1,0 +1,64 @@
+{
+  "qualifiedHead": "06bb2a1d4080b991a0815d7bbf9ab11e2d9f1e81",
+  "archiveLocation": "ChatGPT Library /BongGoggles qualification/HR-5",
+  "archiveVerification": "Independent readback: byte-for-byte cmp against source download, SHA-256 matching GitHub digest, unzip -t passed for every ZIP",
+  "artifacts": [
+    {
+      "id": 17185544453,
+      "name": "hr5-rematch-evidence",
+      "size_in_bytes": 73930,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17185544453",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17185544453/zip",
+      "expired": false,
+      "created_at": "2026-12-18T02:00:12Z",
+      "expires_at": "2026-12-25T01:54:05Z",
+      "updated_at": "2026-12-18T02:00:12Z",
+      "digest": "sha256:30381100613529275ca8c8f39c51c4224ed9e2df2ba4aa2081f5a98ec7cd3e5d",
+      "workflow_run": {
+        "id": 50204967761,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-5-hearts-local",
+        "head_sha": "06bb2a1d4080b991a0815d7bbf9ab11e2d9f1e81"
+      }
+    },
+    {
+      "id": 17186610731,
+      "name": "hr5-local-evidence",
+      "size_in_bytes": 565552,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17186610731",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17186610731/zip",
+      "expired": false,
+      "created_at": "2026-12-18T01:58:23Z",
+      "expires_at": "2026-12-25T01:54:05Z",
+      "updated_at": "2026-12-18T01:58:23Z",
+      "digest": "sha256:01089f3c7b8a22ed08dca037b1721de4afd651e401ca72081f09132e59f7901e",
+      "workflow_run": {
+        "id": 50204967690,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-5-hearts-local",
+        "head_sha": "06bb2a1d4080b991a0815d7bbf9ab11e2d9f1e81"
+      }
+    },
+    {
+      "id": 17184964375,
+      "name": "hr2-visual-evidence",
+      "size_in_bytes": 3347203,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17184964375",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17184964375/zip",
+      "expired": false,
+      "created_at": "2026-12-18T02:00:52Z",
+      "expires_at": "2026-12-25T01:54:05Z",
+      "updated_at": "2026-12-18T02:00:52Z",
+      "digest": "sha256:c3066d2ffb6f6eff6fe8672442935d0129a2487d5bcd61c207b150d224af342f",
+      "workflow_run": {
+        "id": 50204967390,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "hr-5-hearts-local",
+        "head_sha": "06bb2a1d4080b991a0815d7bbf9ab11e2d9f1e81"
+      }
+    }
+  ]
+}

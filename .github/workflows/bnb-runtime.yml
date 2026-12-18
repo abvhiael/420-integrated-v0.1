@@ -57,7 +57,7 @@ jobs:
           python - <<'PY'
           import os, psycopg
           with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
-              assert c.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 32
+              assert c.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 33
           PY
       - name: BNB-3.2 isolated verified-TLS PostgreSQL fixture
         env:
@@ -119,7 +119,7 @@ jobs:
           with psycopg.connect(original) as source, psycopg.connect(restored) as target:
               a=source.execute("SELECT version,filename,sha256 FROM bnb_schema_migration ORDER BY version").fetchall()
               b=target.execute("SELECT version,filename,sha256 FROM bnb_schema_migration ORDER BY version").fetchall()
-              assert len(a)==32 and a==b, "BACKUP_RESTORE_MIGRATION_MISMATCH"
+              assert len(a)==33 and a==b, "BACKUP_RESTORE_MIGRATION_MISMATCH"
               for table in ("bnb_property","bnb_hold","bnb_reservation","bnb_request_dedupe","bnb_outbox","bnb_consumer_subscription","bnb_consumer_subscription_history","bnb_consumer_delivery","bnb_projection_work","bnb_discovery_clock","bnb_discovery_change","bnb_discovery_resync"):
                   src=source.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
                   dst=target.execute(f"SELECT count(*) FROM {table}").fetchone()[0]

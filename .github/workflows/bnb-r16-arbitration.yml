@@ -48,6 +48,10 @@ jobs:
         run: |
           set -euo pipefail
           pytest -q services/420bnb/tests/test_bnb_r16_arbitration.py services/420bnb/tests/test_bnb64_lifecycle.py services/420bnb/tests/test_bnb214_operations.py services/420bnb/tests/test_bnb41_phase4_baseline.py | tee evidence-r16/qualification.log
+      - name: Focused runtime regression reconciliation
+        run: |
+          set -euo pipefail
+          pytest -q services/420bnb/tests/test_bnb410_recovery.py::test_recovery_blocks_schema_drift_and_automatic_rollback services/420bnb/tests/test_bnb410_recovery.py::test_restore_replay_restart_are_conservative_and_minimized services/420bnb/tests/test_bnb610_rehearsal.py::test_faults_make_rehearsal_fail services/420bnb/tests/test_bnb_r4_session_fencing.py::test_all_session_routes_fenced | tee evidence-r16/runtime-regressions.log
       - name: Hash and verify evidence
         if: always()
         run: |

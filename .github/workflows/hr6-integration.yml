@@ -47,21 +47,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           mkdir -p qualification/hr6
-          go test -race -tags 'account420_integration hr6_acceptance' -count=1 -timeout=40m -v ./services/bong-goggles-account-social -run '^TestHR6(PostgreSQLMultiplayer|AuthenticatedBrowser) | tee qualification/hr6/browser.log
+          go test -race -tags 'account420_integration hr6_acceptance' -count=1 -timeout=40m -v ./services/bong-goggles-account-social -run '^TestHR6(PostgreSQLMultiplayer|AuthenticatedBrowser)$' | tee qualification/hr6/browser.log
           test "$(grep -c 'HR6 BROWSER PASS seats=4' qualification/hr6/browser.log)" = 1
           grep -F -- '--- PASS: TestHR6AuthenticatedBrowser' qualification/hr6/browser.log
-          git rev-parse HEAD > qualification/hr6/head.txt
-          sha256sum qualification/hr6/*.log qualification/hr6/*.png qualification/hr6/head.txt > qualification/hr6/SHA256SUMS
-          sha256sum -c qualification/hr6/SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: hr6-multiplayer-evidence
-          path: qualification/hr6/
-          if-no-files-found: error
- | tee qualification/hr6/browser.log
-          test "$(grep -c 'HR6 BROWSER PASS seats=4' qualification/hr6/browser.log)" = 1
-          grep -F -- '--- PASS: TestHR6AuthenticatedBrowser' qualification/hr6/browser.log
+          grep -F -- '--- PASS: TestHR6PostgreSQLMultiplayer' qualification/hr6/browser.log
           git rev-parse HEAD > qualification/hr6/head.txt
           sha256sum qualification/hr6/*.log qualification/hr6/*.png qualification/hr6/head.txt > qualification/hr6/SHA256SUMS
           sha256sum -c qualification/hr6/SHA256SUMS

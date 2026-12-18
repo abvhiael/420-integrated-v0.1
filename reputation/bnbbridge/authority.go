@@ -68,3 +68,24 @@ func(a RemoteProofs) proof(ctx context.Context,purpose string,claims any)(string
 func(a RemoteProofs) StayProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"stay-evidence",map[string]string{"reservation_id":id})}
 func(a RemoteProofs) SnapshotProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"review-snapshot",map[string]string{"review_id":id})}
 func(a RemoteProofs) ReceiptProof(ctx context.Context,r Receipt)(string,error){return a.proof(ctx,"export-receipt",map[string]any{"review_id":r.ReviewID,"revision":r.Revision,"external_reference":r.ExternalReference,"canonical_receipt_recovery":true})}
+
+
+// Independent policy checks use the same authenticated Identity authority;
+// an unavailable or ambiguous response never grants moderation or delegation.
+type PolicyAdapter struct{Authority *AuthorityClient}
+func(a PolicyAdapter) decision(ctx context.Context,path string,input any)(bool,error){
+ if a.Authority==nil{return false,errors.New("identity policy unavailable")}
+ var out struct{Allowed *bool}
+ if e:=a.Authority.call(ctx,path,input,&out);e!=nil{return false,e}
+ if out.Allowed==nil{return false,errors.New("missing policy decision")}
+ return *out.Allowed,nil
+}
+func(a PolicyAdapter) CanActFor(ctx context.Context,actor,subject model.SubjectRef)(bool,error){
+ return a.decision(ctx,"/v1/internal/reputation/delegation",map[string]any{"actor":actor,"subject":subject})
+}
+func(a PolicyAdapter) CanModerate(ctx context.Context,actor model.SubjectRef,domain model.Domain)(bool,error){
+ return a.decision(ctx,"/v1/internal/reputation/moderator",map[string]any{"actor":actor,"domain":domain})
+}
+func(a PolicyAdapter) HasConflict(ctx context.Context,actor,subject model.SubjectRef,domain model.Domain)(bool,error){
+ return a.decision(ctx,"/v1/internal/reputation/conflict",map[string]any{"actor":actor,"subject":subject,"domain":domain})
+}

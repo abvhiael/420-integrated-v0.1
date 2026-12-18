@@ -84,7 +84,25 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
   if errors.Is(e,sql.ErrNoRows){return empty,ErrConflict};if e!=nil{return empty,e}
   if !expiry.After(time.Now()){return empty,ErrConflict}
   if x.Action=="accept"{
-   if e=checkPeers(viewer,true);e!=nil{return empty,e}
+   // Hearts rematches are explicit invitations to verified former participants,
+   // including public-room opponents who were never mutual friends. Ordinary
+   // invitations still require mutual friendship. Bind the exception to the
+   // server-created request, terminal source session, original human roster,
+   // game, host and pending invitation; never trust a client-provided flag.
+   var priorHearts bool
+   if r.GameID==HeartsGameID{
+    e=tx.QueryRowContext(ctx,`SELECT EXISTS(
+      SELECT 1 FROM bg_account_social.classic_match_requests m
+      JOIN bg_account_social.classic_sessions s ON s.id=m.source_session_id
+      JOIN bg_account_social.classic_rooms old ON old.id=s.room_id
+      JOIN bg_account_social.classic_room_seats hostSeat ON hostSeat.room_id=old.id AND hostSeat.subject=$2 AND hostSeat.controller='human'
+      JOIN bg_account_social.classic_room_seats targetSeat ON targetSeat.room_id=old.id AND targetSeat.subject=$3 AND targetSeat.controller='human'
+      JOIN bg_account_social.classic_room_invites inv ON inv.room_id=m.room_id AND inv.inviter=m.actor AND inv.target=$3 AND inv.seat_index=$4 AND inv.status='pending'
+      WHERE m.room_id=$1 AND m.actor=$2 AND s.game_id='hearts' AND old.game_id='hearts'
+      AND old.status='completed' AND s.status IN ('finished','resigned','timed_out'))`,id,r.Host,viewer,x.Seat).Scan(&priorHearts)
+    if e!=nil{return empty,e}
+   }
+   if e=checkPeers(viewer,!priorHearts);e!=nil{return empty,e}
    if e=set("human",viewer,nil);e!=nil{return empty,e}
    state="accepted"
   }else{

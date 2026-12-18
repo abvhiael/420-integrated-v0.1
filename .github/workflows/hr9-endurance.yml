@@ -110,6 +110,8 @@ jobs:
           set -euo pipefail
           mkdir -p qualification/hr9-browser
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=3m -v ./services/bong-goggles-account-social -run '^TestHR9RematchAuthorization$' | tee qualification/hr9-browser/rematch-auth.log
+          grep -F -- '--- PASS: TestHR9RematchAuthorization' qualification/hr9-browser/rematch-auth.log
           go test -tags 'account420_integration hr9_acceptance' -list '^TestHR9AuthenticatedBrowser$' ./services/bong-goggles-account-social | grep -x TestHR9AuthenticatedBrowser
           go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
           if [ "$HR9_SCOPE" = remaining ]; then

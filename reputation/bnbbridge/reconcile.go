@@ -7,6 +7,7 @@ import (
  "errors"
  "io"
  "net/http"
+ "strconv"
  "time"
 
  "github.com/420integrated/420-integrated/reputation/interactions"
@@ -62,16 +63,18 @@ func (s *Source) Reconcile(ctx context.Context,svc *service.Service,proofs SyncP
  if e!=nil {
   if snap.State!="approved" {return empty,e}
   current,e=svc.CreateReview(ctx,service.CreateReviewInput{ID:canonicalID,Domain:model.DomainTravel,Subject:subject,Author:author,Rating:snap.Rating,Verification:model.VerificationVerified,InteractionKind:interactions.KindStay,EvidenceRef:snap.Reservation},time.Now())
-  if e!=nil{return empty,e}
+  if e!=nil {
+   current,e=svc.GetReview(ctx,canonicalID);if e!=nil{return empty,e}
+  }
  }
  if current.ID!=canonicalID||current.Domain!=model.DomainTravel||current.Author!=author||current.Subject!=subject||current.VerifiedInteractionRef!=snap.Reservation||current.VerificationIssuerID!="420BnB"{return empty,errors.New("canonical review binding mismatch")}
  switch snap.State {
  case "approved":
-  if current.Rating!=snap.Rating{return empty,errors.New("rating mismatch")}
+  if current.Rating!=snap.Rating||current.Status!=model.ReviewActive{return empty,errors.New("approved snapshot does not match canonical active review")}
  case "withdrawn","rejected","pending_moderation":
   if current.Status==model.ReviewActive {
    if moderator==author||moderator==subject{return empty,errors.New("independent moderator required")}
-   _,e=svc.ModerateReview(ctx,service.ModerateReviewInput{ID:canonicalID+":withdraw",ReviewID:canonicalID,Actor:moderator,Action:model.ModerationHide,Reason:model.ReasonConflictOfInterest},time.Now())
+   _,e=svc.ModerateReview(ctx,service.ModerateReviewInput{ID:canonicalID+":withdraw:"+strconv.FormatUint(uint64(current.Version),10),ReviewID:canonicalID,Actor:moderator,Action:model.ModerationHide,Reason:model.ReasonConflictOfInterest},time.Now())
    if e!=nil{return empty,e}
    current,e=svc.GetReview(ctx,canonicalID);if e!=nil{return empty,e}
   }

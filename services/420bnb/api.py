@@ -1200,6 +1200,55 @@ def reputation_verified_review_feed(property_id:UUID,
             "reviews":[{"id":str(r[0]),"rating":r[1] if r[2]=="approved" else None,
                         "state":r[2],"created_at":r[3].isoformat()} for r in rows]}
 
+@app.get("/v1/bnb/internal/reputation/stays/{reservation_id}")
+def canonical_stay_evidence(reservation_id:UUID,x_reputation_proof:str|None=Header(None)):
+    """Private, independently authorized evidence for canonical STAY verification."""
+    if not x_reputation_proof:raise HTTPException(401,"REPUTATION_PROOF_REQUIRED")
+    proof=verify_authority(x_reputation_proof,"BNB_REPUTATION","stay-evidence-read")
+    if proof.get("reservation_id")!=str(reservation_id):
+        raise HTTPException(403,"REPUTATION_STAY_SCOPE_MISMATCH")
+    with db() as c:
+        row=c.execute("""SELECT r.property_id,r.guest_subject,upper(h.period),
+            r.status,i.state,i.pay_payment_id,i.receipt_hash,p.host_subject
+            FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
+            JOIN bnb_property p ON p.id=r.property_id
+            JOIN bnb_pay_intent i ON i.reservation_id=r.id
+            WHERE r.id=%s""",(reservation_id,)).fetchone()
+    if not row:raise HTTPException(404,"NOT_FOUND")
+    if proof.get("property_id")!=str(row[0]) or proof.get("reviewer_id")!=row[1]:
+        raise HTTPException(403,"REPUTATION_STAY_SCOPE_MISMATCH")
+    if (row[3]!="confirmed" or row[4]!="finalized" or not row[5] or not row[6]
+        or row[2]>datetime.now(timezone.utc) or row[1]==row[7]):
+        raise HTTPException(409,"STAY_NOT_COMPLETED")
+    return {"Kind":"STAY","EvidenceRef":str(reservation_id),"IssuerID":"420BnB",
+            "Reviewer":row[1],"ReviewerType":"PROFILE","Subject":str(row[0]),
+            "SubjectType":"PROPERTY","OccurredAtUnix":int(row[2].timestamp()),"Final":True}
+
+
+@app.get("/v1/bnb/internal/reputation/reviews/{review_id}")
+def canonical_review_snapshot(review_id:UUID,x_reputation_proof:str|None=Header(None)):
+    if not x_reputation_proof:raise HTTPException(401,"REPUTATION_PROOF_REQUIRED")
+    proof=verify_authority(x_reputation_proof,"BNB_REPUTATION","review-snapshot-read")
+    if proof.get("review_id")!=str(review_id):
+        raise HTTPException(403,"REPUTATION_REVIEW_SCOPE_MISMATCH")
+    with db() as c:
+        row=c.execute("""SELECT g.property_id,g.reservation_id,g.guest_subject,
+            g.rating,g.status,v.status,i.state,i.pay_payment_id,i.receipt_hash,
+            upper(h.period),p.host_subject
+            FROM bnb_guest_review g JOIN bnb_reservation v ON v.id=g.reservation_id
+            JOIN bnb_property p ON p.id=g.property_id JOIN bnb_hold h ON h.id=v.hold_id
+            LEFT JOIN bnb_pay_intent i ON i.reservation_id=v.id WHERE g.id=%s""",
+            (review_id,)).fetchone()
+    if not row:raise HTTPException(404,"NOT_FOUND")
+    if proof.get("property_id")!=str(row[0]):
+        raise HTTPException(403,"REPUTATION_PROPERTY_SCOPE_MISMATCH")
+    eligible=(row[5]=="confirmed" and row[6]=="finalized" and bool(row[7])
+              and bool(row[8]) and row[9]<=datetime.now(timezone.utc) and row[2]!=row[10])
+    state=row[4] if eligible else "withdrawn"
+    return {"id":str(review_id),"property_id":str(row[0]),"reservation_id":str(row[1]),
+            "reviewer_id":row[2],"state":state,"rating":row[3] if state=="approved" else None}
+
+
 class ReputationExportReceipt(BaseModel):
     review_id:UUID
     revision:int=Field(ge=1,strict=True)
@@ -1218,8 +1267,12 @@ def acknowledge_reputation_export(payload:ReputationExportReceipt,
                              (payload.review_id,)).fetchone()
             if not review:raise HTTPException(404,"NOT_FOUND")
             c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(review[0],))
-            prior=c.execute("SELECT last_revision FROM bnb_reputation_export WHERE review_id=%s FOR UPDATE",
+            prior=c.execute("SELECT last_revision,external_reference FROM bnb_reputation_export WHERE review_id=%s FOR UPDATE",
                             (payload.review_id,)).fetchone()
+            if (prior and prior[0]==payload.revision and prior[1]==payload.external_reference
+                and payload.external_reference=="bnb:"+str(payload.review_id)
+                and proof.get("canonical_receipt_recovery") is True):
+                return {"accepted":True,"revision":payload.revision,"final_score_authority":"420Reputation"}
             if prior and prior[0]>=payload.revision:raise HTTPException(409,"REPUTATION_RECEIPT_STALE")
             c.execute("""INSERT INTO bnb_reputation_export(review_id,last_revision,exported_at,external_reference)
                 VALUES (%s,%s,now(),%s) ON CONFLICT(review_id) DO UPDATE

@@ -183,7 +183,8 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-11 / GF-6 | QUALIFIED — restricted authoritative multiplayer; merged and closed | [PR #1698](https://github.com/abvhiael/420-integrated-v0.1/pull/1698) | [GF-6 architecture and acceptance](games/classics/GF-6-QUALIFICATION.md) | Nine PostgreSQL and three Chromium scenarios passed; production activation separately gated |
 | BC-11 / GF-7 | QUALIFIED — restricted recovery; merged and closed | [PR #1700](https://github.com/abvhiael/420-integrated-v0.1/pull/1700) | [GF-7 recovery architecture](games/classics/GF-7-QUALIFICATION.md) | Persistent interrupted actions, actual process restart and three authenticated Chromium configurations passed |
 | BC-11 / GF-8 | Security qualification — final session acceptance pending | [PR #1702](https://github.com/abvhiael/420-integrated-v0.1/pull/1702) | [GF-8 architecture](games/classics/GF-8-QUALIFICATION.md) | Adversarial rules, nine concurrency scenarios and three Chromium configurations passed; focused server session correction pending |
-| BC-12 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
+| BC-12 | IN PROGRESS — standard four-player rules qualified | [HR-3 PR #1712](https://github.com/abvhiael/420-integrated-v0.1/pull/1712) | [HR-3 closure](games/classics/HR-3-QUALIFICATION.md) | Gameplay and release remain gated |
+| BC-12 / HR-3 | CLOSED — core rules engine, merged | `6890d3c2b43e4930c515914828f3abd552c812a0` | [HR-3 qualification](games/classics/HR-3-QUALIFICATION.md) | 7/7 tests, exact-head workflow passed |
 | BC-13 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-14 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-15 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |

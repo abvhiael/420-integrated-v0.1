@@ -1269,7 +1269,9 @@ def acknowledge_reputation_export(payload:ReputationExportReceipt,
             c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(review[0],))
             prior=c.execute("SELECT last_revision,external_reference FROM bnb_reputation_export WHERE review_id=%s FOR UPDATE",
                             (payload.review_id,)).fetchone()
-            if prior and prior[0]==payload.revision and prior[1]==payload.external_reference:
+            if (prior and prior[0]==payload.revision and prior[1]==payload.external_reference
+                and payload.external_reference=="bnb:"+str(payload.review_id)
+                and proof.get("canonical_receipt_recovery") is True):
                 return {"accepted":True,"revision":payload.revision,"final_score_authority":"420Reputation"}
             if prior and prior[0]>=payload.revision:raise HTTPException(409,"REPUTATION_RECEIPT_STALE")
             c.execute("""INSERT INTO bnb_reputation_export(review_id,last_revision,exported_at,external_reference)

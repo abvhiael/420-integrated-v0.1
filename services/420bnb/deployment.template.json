@@ -109,6 +109,13 @@
       "public_key_file": "/run/secrets/bnb_reputation.pem",
       "public_key_sha256": "REPLACE_WITH_APPROVED_PUBLIC_KEY_SHA256",
       "approval_reference": "REPLACE_WITH_INDEPENDENT_APPROVAL_REFERENCE"
+    },
+    "BNB_ARBITRATION": {
+      "issuer": "REPLACE_WITH_APPROVED_HTTPS_ISSUER",
+      "audience": "REPLACE_WITH_SERVICE_AND_NETWORK_SCOPED_AUDIENCE",
+      "public_key_file": "/run/secrets/bnb_arbitration.pem",
+      "public_key_sha256": "REPLACE_WITH_APPROVED_PUBLIC_KEY_SHA256",
+      "approval_reference": "REPLACE_WITH_INDEPENDENT_APPROVAL_REFERENCE"
     }
   },
   "activation": null,

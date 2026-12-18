@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "inherited": {
+    "commit": "bfb61d0da384199847d6dd39caaa5eff66656122",
+    "path": "qualification/bnb-r15.7/9abb302785d83bb3a217a2c615c0d2cba32b8420",
+    "totals": {
+      "runs": 26,
+      "successful": 24,
+      "partial_failures": 2,
+      "artifacts": 64,
+      "logs": 28,
+      "internal_checksums": 143
+    }
+  },
+  "runs": [
+    {
+      "id": 50180954693,
+      "head_sha": "4281b9fd8a510278dce82ca8a5f2fda687815a1f",
+      "name": "420BnB R15 authenticated communication",
+      "conclusion": "success",
+      "job": {
+        "id": 154753388035,
+        "blob": "5bce6f117432d805df3e362d50ca7c2ceaa89d86"
+      },
+      "artifacts": [
+        {
+          "id": 17174772092,
+          "name": "bnb-r15-4281b9fd8a510278dce82ca8a5f2fda687815a1f",
+          "size_in_bytes": 1054,
+          "digest": "sha256:5ecd65b3493610fd6ec09525f8ecee7fd828481921037afcce22eda723e1426c",
+          "blob": "c2423fe1dfd97c3f3ad33b877294266586196e08",
+          "internal_checksums": 3
+        }
+      ]
+    },
+    {
+      "id": 50180954700,
+      "head_sha": "4281b9fd8a510278dce82ca8a5f2fda687815a1f",
+      "name": "420BnB Runtime Slice",
+      "conclusion": "success",
+      "job": {
+        "id": 154753404492,
+        "blob": "9619c6fbb48fc45a1b5c9330edb44797d6fc0ad0"
+      },
+      "artifacts": [
+        {
+          "id": 17174138893,
+          "name": "bnb-runtime-scope-4281b9fd8a510278dce82ca8a5f2fda687815a1f",
+          "size_in_bytes": 388,
+          "digest": "sha256:2854647130f2206c16c335dec0c29d28cf1dbaa31275b5d04be2818235c69e49",
+          "blob": "d4cba942a4ee14d457c2ad12e0830ae7d17e23c5",
+          "internal_checksums": 0
+        },
+        {
+          "id": 17174014083,
+          "name": "bnb32-infrastructure-4281b9fd8a510278dce82ca8a5f2fda687815a1f",
+          "size_in_bytes": 551,
+          "digest": "sha256:f0d459705e31ad6bb6c1224a6aed6bb1985a0efba25b85691b2b11d0b27bdbcb",
+          "blob": "49a719554c0a2ec4f84f42df57e960bd3b337f90",
+          "internal_checksums": 0
+        }
+      ]
+    },
+    {
+      "id": 50186255219,
+      "head_sha": "b6d7572f8f7cc044b9534fdc8549f75a702c2313",
+      "name": "420BnB R15 authenticated communication",
+      "conclusion": "success",
+      "job": {
+        "id": 154771639706,
+        "blob": "acb62b7e2c94d3d47dc5e55504581b1758c02638"
+      },
+      "artifacts": [
+        {
+          "id": 17178385307,
+          "name": "bnb-r15-b6d7572f8f7cc044b9534fdc8549f75a702c2313",
+          "size_in_bytes": 4804,
+          "digest": "sha256:7b6bae62e0bf1d5f7439b2eac87c377239f375123146f9ec283814bd7c0a560a",
+          "blob": "20ee39ca4295e368a1b45a4e7b9adf21e2274308",
+          "internal_checksums": 10
+        }
+      ]
+    },
+    {
+      "id": 50186255272,
+      "head_sha": "b6d7572f8f7cc044b9534fdc8549f75a702c2313",
+      "name": "420BnB Runtime Slice",
+      "conclusion": "success",
+      "job": {
+        "id": 154771640057,
+        "blob": "1164ea93f2b1b80de803be32c55487d9aeda75db"
+      },
+      "artifacts": [
+        {
+          "id": 17178130919,
+          "name": "bnb-runtime-scope-b6d7572f8f7cc044b9534fdc8549f75a702c2313",
+          "size_in_bytes": 428,
+          "digest": "sha256:2d81cd8f5f45573ec3a2784714c483bdf5ed771fc2e4c8b72771da9ff7750559",
+          "blob": "f30c04010060a2b81453feb912c90623bfba3f40",
+          "internal_checksums": 0
+        },
+        {
+          "id": 17177698173,
+          "name": "bnb32-infrastructure-b6d7572f8f7cc044b9534fdc8549f75a702c2313",
+          "size_in_bytes": 548,
+          "digest": "sha256:ecd9f5169a79c500f0867559188b0bc7b32b718cf824711ca6b91d6ce693f44b",
+          "blob": "169f5d7c6ae2217a8caf79f49f1d003a6bc63bf2",
+          "internal_checksums": 0
+        }
+      ]
+    },
+    {
+      "id": 50196240174,
+      "head_sha": "7b20a7caadf6e497c83ef77c85622391cfd4a981",
+      "name": "420BnB R15 evidence integrity",
+      "conclusion": "success",
+      "job": {
+        "id": 154805873404,
+        "blob": "ae1264e40cadfaa392670dadc9aafad0cddff650"
+      },
+      "artifacts": [
+        {
+          "id": 17182411293,
+          "name": "bnb-r15-evidence-7b20a7caadf6e497c83ef77c85622391cfd4a981",
+          "size_in_bytes": 999,
+          "digest": "sha256:57943e4ca44586c8283a244aab22f8d94c90b03a5c5e4e1aa067c05938aa098e",
+          "blob": "8a8c4248bc0979fb482bdfc208f9a1822790ede7",
+          "internal_checksums": 3
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "runs": 31,
+    "successful": 29,
+    "partial_failures": 2,
+    "artifacts": 71,
+    "logs": 33,
+    "internal_checksums": 159
+  }
+}

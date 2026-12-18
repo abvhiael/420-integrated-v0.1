@@ -57,7 +57,16 @@ func(hrRules)Initial(seed [32]byte,n int,b *RuleBudget)(RuleFrame,error){
 func hrWinner(c []hrCard)int{w:=c[0];for _,x:=range c[1:]{if hrSuit(x.Card)==hrSuit(w.Card)&&hrRank(x.Card)>hrRank(w.Card){w=x}};return w.Seat}
 func hrPoints(raw []int64)[]int64{p:=append([]int64(nil),raw...);for i,n:=range raw{if n==26{for j:=range p{p[j]=26};p[i]=0}};return p}
 func hrDecode(f RuleFrame)(hrState,error){
- var s hrState;if f.SeatCount!=4||f.Round<1||f.Round>32||!strictRuleJSON(f.Data,&s)||len(s.Hands)!=4||len(s.Passes)!=4||s.Dealer<0||s.Dealer>3||s.Revision<0||s.Revision>8192||len(s.Completed)>13||len(s.Trick)>3||len(f.Scores)!=4{return s,ErrInvalid}
+ var s hrState;if f.Variant!=""||f.SeatCount!=4||f.Round<1||f.Round>32||!strictRuleJSON(f.Data,&s)||len(s.Hands)!=4||len(s.Passes)!=4||s.Dealer<0||s.Dealer>3||s.Revision<0||s.Revision>8192||len(s.Completed)>13||len(s.Trick)>3||len(f.Scores)!=4{return s,ErrInvalid}
+ // Revision is the number of authoritative moves since genesis. Each
+ // completed round contains 52 plays, zero or four private passes and
+ // exactly one transition to the next round (except the current round).
+ if s.Dealer!=(f.Round+2)%4{return s,ErrInvalid}
+ expected:=0
+ for round:=1;round<f.Round;round++{expected+=53;if hrOffsets[(round-1)%4]!=0{expected+=4}}
+ expected+=4*len(s.Completed)+len(s.Trick)
+ if hrOffsets[(f.Round-1)%4]!=0{if f.Phase=="pass"{for _,p:=range s.Passes{if p!=nil{expected++}}}else{expected+=4}}
+ if s.Revision!=expected{return s,ErrInvalid}
  seen:=map[string]bool{};deck:=map[string]bool{};for _,c:=range hrDeck(){deck[c]=true}
  add:=func(c string)bool{if !deck[c]||seen[c]{return false};seen[c]=true;return true}
  for _,h:=range s.Hands{for _,c:=range h{if !add(c){return s,ErrInvalid}}}

@@ -54,9 +54,12 @@ export async function finalizedArbitrationBinding(config,{send,tag,deadline,now}
  for(const [owner,getter,target] of [['router','policies','policies'],['router','cases','cases'],['router','rulings','rulings'],['cases','policies','policies'],['cases','rulingRegistry','rulings'],['rulings','cases','cases']]){
   requireThat(wallet((await query(addr[owner],linkABIs[owner],getter))[0])===wallet(addr[target]),'arbitration_graph_mismatch',503);
  }
+ const domainId=config.arbitrationDomainId??MARKET_ARBITRATION_DOMAIN;
+ const componentId=config.arbitrationOriginComponentId??MARKET_ORIGIN_COMPONENT;
+ bytes32(domainId);bytes32(componentId);
  return {
-  router:addr.router,casesAddress:addr.cases,domainId:MARKET_ARBITRATION_DOMAIN,componentId:MARKET_ORIGIN_COMPONENT,
-  policy:async()=>normalize((await query(addr.router,linkABIs.router,'getPolicy',[MARKET_ARBITRATION_DOMAIN]))[0]),
+  router:addr.router,casesAddress:addr.cases,domainId,componentId,
+  policy:async()=>normalize((await query(addr.router,linkABIs.router,'getPolicy',[domainId]))[0]),
   getCase:async caseId=>normalize((await query(addr.cases,linkABIs.cases,'getCase',[bytes32(caseId)]))[0]),
   getRuling:async (caseId,round)=>normalize((await query(addr.rulings,linkABIs.rulings,'getRuling',[bytes32(caseId),Number(round)]))[0]),
   intent:(method,args)=>{

@@ -1457,8 +1457,25 @@ def test_bnb28_confirmed_poststay_review_requires_independent_moderator(fixture_
             period=tstzrange(now()-interval '4 days',now()-interval '2 days','[)')
             WHERE id=%s""",(hold.json()["id"],))
     body={"rating":5,"body":"Excellent quiet stay and clear directions"}
-    submitted=client.post(f"/v1/bnb/reservations/{reservation}/guest-review",
-                          headers=headers,json=body)
+    review_path=f"/v1/bnb/reservations/{reservation}/guest-review"
+    # A completed calendar window without finalized Pay evidence is insufficient.
+    unpaid=client.post(review_path,headers=headers,json=body)
+    assert unpaid.status_code==409 and unpaid.json()["detail"]=="STAY_NOT_COMPLETED"
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        quote=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",
+                        (reservation,)).fetchone()[0]
+        c.execute("""INSERT INTO bnb_pay_intent(id,reservation_id,quote_id,requester,
+            merchant_id,payout_controller,chain_id,asset,asset_amount,settlement_currency,
+            quoted_minor,pay_invoice_id,pay_invoice_expires,state,pay_payment_id,receipt_hash)
+            VALUES (%s,%s,%s,'guest-fixture','merchant','controller',420,'native:$420',
+            '1000','CAD',100,'invoice-bnb28-review',now()+interval '10 minutes',
+            'finalized','payment-bnb28-review',%s)""",(uuid4(),reservation,quote,"0x"+"e"*64))
+        c.execute("UPDATE bnb_reservation SET pay_proof_id='payment-bnb28-review' WHERE id=%s",
+                  (reservation,))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        attempts=list(pool.map(lambda _:client.post(review_path,headers=headers,json=body),range(2)))
+    assert sorted(x.status_code for x in attempts)==[201,409], [x.text for x in attempts]
+    submitted=next(x for x in attempts if x.status_code==201)
     assert submitted.status_code==201,submitted.text
     review_id=submitted.json()["id"]
     assert submitted.json()["published"] is False
@@ -1469,15 +1486,19 @@ def test_bnb28_confirmed_poststay_review_requires_independent_moderator(fixture_
         mod_key.public_key().public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo).decode())
     monkeypatch.setenv("BNB_GUEST_REVIEW_ISSUER",issuer)
     monkeypatch.setenv("BNB_GUEST_REVIEW_AUDIENCE","bnb-guest-review")
-    def moderator(decision,nonce):
+    def moderator(decision,nonce,subject='independent-reviewer'):
         now=int(time.time())
-        token=jwt.encode({"sub":"independent-reviewer","iss":issuer,
+        token=jwt.encode({"sub":subject,"iss":issuer,
             "aud":"bnb-guest-review","iat":now,"nbf":now,"exp":now+120,"jti":nonce,
             "purpose":"guest-review","review_id":review_id,"decision":decision},
             mod_key,algorithm="RS256")
         return {"x-guest-review-proof":token}
     path=f"/v1/bnb/internal/guest-reviews/{review_id}/decision"
     try:
+        for participant in ("guest-fixture","verified-host"):
+            rejected=client.post(path,json={"decision":"approved"},
+                                 headers=moderator("approved",str(uuid4()),participant))
+            assert rejected.status_code==403,rejected.text
         approve=client.post(path,json={"decision":"approved"},headers=moderator("approved","mod-bnb28-1"))
         assert approve.status_code==200,approve.text
         assert len(client.get(f"/v1/bnb/listings/{pid}").json()["reviews"])==1
@@ -1491,6 +1512,7 @@ def test_bnb28_confirmed_poststay_review_requires_independent_moderator(fixture_
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
             c.execute("DELETE FROM bnb_guest_review_decision WHERE review_id=%s",(review_id,))
             c.execute("DELETE FROM bnb_guest_review WHERE id=%s",(review_id,))
+            c.execute("DELETE FROM bnb_pay_intent WHERE reservation_id=%s",(reservation,))
 
 
 def test_bnb29_host_workspace_privacy_and_financial_scope(fixture_property):

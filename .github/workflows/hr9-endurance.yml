@@ -116,8 +116,8 @@ jobs:
           go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
           if [ "$HR9_SCOPE" = remaining ]; then
             test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 2
-            grep -Fx 'HR9 LIFECYCLE PASS humans=2' <(sed -E 's/^[[:space:]]+//' qualification/hr9-browser/browser.log)
-            grep -Fx 'HR9 LIFECYCLE PASS humans=3' <(sed -E 's/^[[:space:]]+//' qualification/hr9-browser/browser.log)
+            grep -Fx 'HR9 LIFECYCLE PASS humans=2' <(sed -E 's/^[[:space:]]+//; s/^hr9_lifecycle_browser_integration_test\.go:[0-9]+: //' qualification/hr9-browser/browser.log)
+            grep -Fx 'HR9 LIFECYCLE PASS humans=3' <(sed -E 's/^[[:space:]]+//; s/^hr9_lifecycle_browser_integration_test\.go:[0-9]+: //' qualification/hr9-browser/browser.log)
           else
             test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
             grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log

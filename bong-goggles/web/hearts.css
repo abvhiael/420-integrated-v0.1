@@ -35,3 +35,62 @@
 .hr-local-game .hr-trick-cards span{font-size:10px}
 @media(max-width:900px){.hr-local-game .hr-hand{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:520px){.hr-local-game .hr-hand{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Active Hearts uses the viewport, not the intrinsic height of its cards.
+   Preview/lobby and narrow screens retain natural document scrolling. */
+.hr-fullscreen{width:100%;max-width:none;margin:0;padding:10px 12px;font-size:16px}
+.hr-fullscreen>[data-game-screen="play"]{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hr-fullscreen [data-hr-local]{min-width:0;min-height:0}
+.hr-local-game{max-width:none;margin:0;width:100%;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hr-local-game>p{margin:0;font-size:14px}
+.hr-local-game .hr-layout{flex:1;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr) minmax(210px,19%);gap:12px}
+.hr-local-game .hr-table{grid-template-columns:minmax(110px,1fr) minmax(0,3.5fr) minmax(110px,1fr);grid-template-rows:auto minmax(180px,1fr) auto;align-items:stretch;gap:12px;padding:12px;background-position:center;background-size:cover}
+.hr-local-game .hr-north,.hr-local-game .hr-west,.hr-local-game .hr-east{align-self:center;justify-self:center;width:100%;max-width:250px;background:rgba(13,28,20,.82)}
+.hr-local-game .hr-north{max-width:300px}
+.hr-local-game .hr-trick{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;background:rgba(13,28,20,.46);border-color:rgba(175,195,163,.55);padding:10px}
+.hr-local-game .hr-trick-cards{width:100%;max-width:560px;align-items:center}
+.hr-local-game .hr-south{background:rgba(13,28,20,.82);padding:10px}
+.hr-local-game .hr-hand{gap:5px;align-items:end;margin-top:6px}
+.hr-local-game .hr-card img{max-width:120px;height:auto;aspect-ratio:2/3;max-height:clamp(76px,17dvh,150px);margin:auto}
+.hr-local-game .hr-card figcaption{font-size:11px}
+.hr-local-game .hr-avatar{width:48px;height:48px}
+.hr-local-game .hr-south>p{margin:6px 0}
+.hr-local-game .hr-south>.hr-button{margin:4px 4px 0 0}
+.hr-local-game .hr-side{min-height:0}
+.hr-local-game .hr-side>section:first-child,.hr-sidebar{background:rgba(13,28,20,.9);border:1px solid #80977b;border-radius:12px;padding:12px}
+.hr-local-game .hr-side>section:last-child{flex:1}
+.hr-local-game .hr-side p,.hr-sidebar p{margin:8px 0}
+.hr-network-chat{min-width:0;min-height:0;background:rgba(13,28,20,.9);border:1px solid #80977b;border-radius:12px;padding:10px;overflow:auto}
+@media(min-width:1000px) and (min-height:650px){
+ .hr-fullscreen{height:100dvh;display:flex;flex-direction:column;overflow:auto}
+ .hr-fullscreen>[data-game-screen="play"]{flex:1;min-height:0}
+ .hr-fullscreen [data-hr-local]{flex:1;display:flex;flex-direction:column}
+ .hr-fullscreen .hr-local-game{flex:1;min-height:0}
+ .hr-local-game .hr-layout{min-height:0}
+ .hr-local-game .hr-table{grid-template-rows:auto minmax(125px,1fr) auto;min-height:0}
+ .hr-local-game .hr-trick-cards .hr-card img{max-height:clamp(65px,15dvh,135px)}
+ .hr-network-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,19%);grid-template-rows:auto auto auto minmax(0,1fr);gap:8px 12px;min-height:0;flex:1}
+ .hr-network-layout>div,.hr-network-layout .hr-network-frame,.hr-network-layout .hr-layout{display:contents}
+ .hr-network-layout .hr-network-frame>.hr-nav{grid-column:1/-1;grid-row:1}
+ .hr-network-layout .hr-network-frame>p{grid-column:1/-1;grid-row:2}
+ .hr-network-layout .hr-table{grid-column:1;grid-row:3/5}
+ .hr-network-layout .hr-sidebar{grid-column:2;grid-row:3;max-height:32dvh;overflow:auto}
+ .hr-network-layout .hr-network-chat{grid-column:2;grid-row:4}
+}
+@media(max-width:999px),(max-height:649px){
+ .hr-fullscreen{min-height:100dvh;overflow:auto}
+ .hr-local-game .hr-layout{grid-template-columns:minmax(0,1fr)}
+ .hr-local-game .hr-table{grid-template-columns:minmax(80px,1fr) minmax(0,3fr) minmax(80px,1fr);grid-template-rows:auto minmax(220px,1fr) auto}
+ .hr-local-game .hr-hand{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .hr-local-game .hr-side{display:grid;grid-template-columns:1fr 1fr}
+ .hr-network-chat{margin-top:12px}
+}
+@media(max-width:520px){
+ .hr-fullscreen{padding:6px;font-size:14px}
+ .hr-local-game .hr-table{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"north north" "west east" "trick trick" "south south";grid-template-rows:auto auto minmax(160px,1fr) auto;padding:6px;gap:6px}
+ .hr-local-game .hr-hand{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hr-local-game .hr-side{grid-template-columns:1fr}
+ .hr-local-game .hr-avatar{width:38px;height:38px}
+ .hr-local-game .hr-south{padding:6px}
+ .hr-local-game .hr-card figcaption{font-size:10px}
+}

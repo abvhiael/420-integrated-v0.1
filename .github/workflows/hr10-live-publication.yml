@@ -1,0 +1,75 @@
+name: HR-10 Hearts live Cloudflare publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hr10-live-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify production source
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p qualification/hr10-live
+          git rev-parse HEAD > qualification/hr10-live/head.txt
+      - name: Read existing Pages settings without changing them
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/hr10-pages-production.mjs prepare
+      - name: Build matching production package and preserve other games
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          node scripts/build.mjs | tee ../../qualification/hr10-live/build.log
+          node scripts/verify-account-social-output.mjs enabled | tee ../../qualification/hr10-live/verify.log
+      - name: Persist Hearts flags only
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/hr10-pages-production.mjs activate
+      - name: Publish exact production package
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$GITHUB_SHA" --commit-message="HR-10 Hearts production publication" | tee ../../qualification/hr10-live/deploy.log
+      - name: Verify live public assets and wallet-free gameplay
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node test/hearts-production-public.mjs | tee ../../qualification/hr10-live/public.log
+      - name: Evidence integrity
+        if: always()
+        run: |
+          mkdir -p qualification/hr10-live
+          git rev-parse HEAD > qualification/hr10-live/head.txt
+          find qualification/hr10-live -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr10-live/SHA256SUMS
+          sha256sum -c qualification/hr10-live/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr10-live-publication-evidence
+          path: qualification/hr10-live/

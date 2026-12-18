@@ -170,6 +170,7 @@ func (a *RulesAdapter)initialConfigured(seed [32]byte,count int,variant string)(
  return x,nil
 }
 func (a *RulesAdapter) legalCapacity() int {
+ if a.definition.GameID==HeartsGameID {if _,ok:=a.module.(hrRules);ok{return 286}}
  if a.definition.GameID=="chess" {if c,ok:=a.module.(RuleChessCapacity);ok {if n:=c.ChessLegalCapacity();n>=maxRulesLegal&&n<=1024{return n}}}
  return maxRulesLegal
 }

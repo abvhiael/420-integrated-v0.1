@@ -102,7 +102,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID)&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID)&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  var controller string
  var difficulty,subject sql.NullString
@@ -123,7 +123,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==CrazyEightsGameID||game==GoFishGameID{
+ if game==CrazyEightsGameID||game==GoFishGameID||game==HeartsGameID{
   delay:=1500*time.Millisecond
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }

@@ -32,6 +32,7 @@ export function resolveRoute(pathname='/'){
   if(fixed)return fixed;
   if(normalized==='/games/rooms/crazy-eights')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'crazy-eights'});
   if(normalized==='/games/rooms/rollin-stoned')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'rollin-stoned'});
+  if(normalized==='/games/rooms/hearts')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'hearts'});
   if(normalized==='/games/rooms/go-fish')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'go-fish'});
   if(normalized==='/games/rooms/euchre')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'euchre'});
   if(normalized==='/games/rooms/dominoes')return Object.freeze({...BY_PATH.get('/games/rooms'),path:normalized,roomGameId:'dominoes'});

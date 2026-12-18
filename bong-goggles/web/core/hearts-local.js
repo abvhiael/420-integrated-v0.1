@@ -1,3 +1,6 @@
+import {mountHeartsNetwork} from './hearts-network.js';
+import {mountHeartsMyGames} from './hearts-history.js';
+import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {createMatch,applyAction,projectForSeat,replay,DECK} from './hearts-engine.js';
 import {computerDecision,DIFFICULTIES} from './hearts-computer.js';
 import {heartsArt} from './hearts-art.js';
@@ -16,11 +19,13 @@ export function pendingSeat(state,levels){
  if(state.phase==='pass')return state.passes.findIndex((p,i)=>p===null&&levels[i]===HUMAN)>=0?state.passes.findIndex((p,i)=>p===null&&levels[i]===HUMAN):state.passes.findIndex(p=>p===null);
  return state.phase==='play'?state.turn:null;
 }
-let mounted=null,dispose=null;
-export function preserveHeartsLocal(root,win=window){return win.location.pathname.replace(/\/+$/,'')==='/games/hearts/play'&&!new URLSearchParams(win.location.search).has('session')&&!!mounted?.isConnected&&root.contains(mounted)}
-export function bindHeartsLocal(root,win=window){
- const host=root.querySelector('[data-hr-local]');
- if(host!==mounted){dispose?.();mounted=host;dispose=null;if(host){if(new URLSearchParams(win.location.search).has('session'))host.textContent='Online Hearts is not available.';else dispose=mountHeartsLocal(host,win)}}
+let mounted=null,cleanup=null,sessionKey=null;
+export function preserveHeartsLocal(root,win=window){return win.location.pathname.replace(/\/+$/,'')==='/games/hearts/play'&&sessionKey===new URLSearchParams(win.location.search).get('session')&&!!mounted?.isConnected&&root.contains(mounted)}
+export function bindHeartsLocal(root,win=window,{enabled=false}={}){
+ const host=root.querySelector('[data-hr-local]'),key=new URLSearchParams(win.location.search).get('session');
+ if(host!==mounted||key!==sessionKey){cleanup?.();mounted=host;sessionKey=key;cleanup=null;if(host){if(key!==null){if(!enabled||!isSubjectID(key))host.textContent='Online Hearts is not available.';else{const net=mountHeartsNetwork(host,key,{win});cleanup=()=>net.dispose();}}else cleanup=mountHeartsLocal(host,win);}}
+ const listing=root.querySelector('[data-hr-my-games]');if(enabled&&listing&&!listing.dataset.bound){listing.dataset.bound='true';void mountHeartsMyGames(listing,win);}
+ const form=root.querySelector('[data-hr-room-start]');if(enabled&&form&&!form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',async e=>{e.preventDefault();const roomId=win.location.pathname.split('/').at(-1);if(!isSubjectID(roomId))return;const button=form.querySelector('button');button.disabled=true;try{const r=await createAccountSocialClient({enabled:true}).request('/v1/classic-sessions',{method:'POST',body:{roomId}}),s=r.data?.session;if(r.status!==201||r.data.onChain!==false||r.data.wager!==false||r.data.rewards!==false||s?.gameId!=='hearts'||s.roomId!==roomId||!isSubjectID(s.id))throw Error();win.location.assign('/games/hearts/play?session='+s.id);}catch{form.querySelector('[role=status]').textContent='Start not confirmed. Refresh room before retrying.';}finally{button.disabled=false;}});}
 }
 export function mountHeartsLocal(host,win=window){
  const doc=host.ownerDocument;

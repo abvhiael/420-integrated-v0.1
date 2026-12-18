@@ -18,8 +18,8 @@ def expected():
     return lifecycle.inventory()
 
 def test_inventory_tracks_all_canonical_migrations(expected):
-    assert len(expected)==32
-    assert [v for v,_,_ in expected]==list(range(1,33))
+    assert len(expected)==33
+    assert [v for v,_,_ in expected]==list(range(1,34))
 
 def test_reject_tampering_and_incomplete_inventory(tmp_path,expected):
     original=lifecycle.MIGRATIONS
@@ -38,8 +38,8 @@ def test_rolling_compatibility_rejects_unproven_older_binaries(expected):
     with pytest.raises(lifecycle.LifecycleBlocked,match="ROLLING_COMPATIBILITY_NOT_PROVEN"):
         lifecycle.deployment_gate(c,serving_version=30,operator_approved=True)
     with pytest.raises(lifecycle.LifecycleBlocked,match="OPERATOR_APPROVAL_REQUIRED"):
-        lifecycle.deployment_gate(c,serving_version=32)
-    assert lifecycle.deployment_gate(c,serving_version=32,operator_approved=True)["schema_version"]==32
+        lifecycle.deployment_gate(c,serving_version=33)
+    assert lifecycle.deployment_gate(c,serving_version=33,operator_approved=True)["schema_version"]==33
 
 @pytest.mark.parametrize("kw,code",[
     ({"live_booking":True},"ACTIVE_FINANCIAL_DEPLOYMENT_FORBIDDEN"),
@@ -47,7 +47,7 @@ def test_rolling_compatibility_rejects_unproven_older_binaries(expected):
 ])
 def test_forbidden_promotion_flags(expected,kw,code):
     with pytest.raises(lifecycle.LifecycleBlocked,match=code):
-        lifecycle.deployment_gate(Conn(expected),serving_version=32,operator_approved=True,**kw)
+        lifecycle.deployment_gate(Conn(expected),serving_version=33,operator_approved=True,**kw)
 
 def test_retention_never_grants_destructive_permission():
     with pytest.raises(lifecycle.LifecycleBlocked,match="OPERATOR_APPROVAL_REQUIRED"):
@@ -76,4 +76,4 @@ def test_live_postgres_checks_existing_exact_ledger(expected):
     if not url:pytest.skip("isolated Postgres CI only")
     with psycopg.connect(url) as c:
         assert lifecycle.validate_ledger(c)==expected
-        assert lifecycle.interrupted_upgrade_gate(c,operator_approved=True)["schema_version"]==32
+        assert lifecycle.interrupted_upgrade_gate(c,operator_approved=True)["schema_version"]==33

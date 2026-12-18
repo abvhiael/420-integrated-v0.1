@@ -1,0 +1,52 @@
+name: HR-10 Hearts live public acceptance only
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hr10-live-public-acceptance.yml'
+      - 'bong-goggles/web/test/hearts-production-public.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hr10-live-public-acceptance
+  cancel-in-progress: false
+jobs:
+  public-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify test source and retain successful deployment provenance
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p qualification/hr10-live
+          git rev-parse HEAD > qualification/hr10-live/head.txt
+          printf '%s\n' 'publication run=50397595532' 'publication job=155495268778' 'publication source=d7fe23805b25e1c014e3793d419efde23f185157' 'deployment=https://ae28276f.bonggoggles.pages.dev' 'publication artifact=17272730795' 'publication artifact SHA256=26c25baca50c7421004dd46e1aea4e789541d5b3aea3fdf0da4c386c54e3f023' > qualification/hr10-live/publication-provenance.txt
+          node --check bong-goggles/web/test/hearts-production-public.mjs
+      - name: Verify live assets and wallet-free gameplay without deployment
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node test/hearts-production-public.mjs | tee ../../qualification/hr10-live/public.log
+      - name: Evidence integrity
+        if: always()
+        run: |
+          mkdir -p qualification/hr10-live
+          git rev-parse HEAD > qualification/hr10-live/head.txt
+          find qualification/hr10-live -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr10-live/SHA256SUMS
+          sha256sum -c qualification/hr10-live/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr10-live-public-acceptance-evidence
+          path: qualification/hr10-live/

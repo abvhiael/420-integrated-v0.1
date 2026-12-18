@@ -1,0 +1,32 @@
+name: HR-4 Hearts computer opponents qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/hearts-computer.js'
+      - 'bong-goggles/web/test/hearts-computer.test.js'
+      - '.github/workflows/hr4-computer.yml'
+permissions:
+  contents: read
+jobs:
+  computer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p qualification/hr4
+          git rev-parse HEAD > qualification/hr4/head.txt
+          set -o pipefail
+          node --test bong-goggles/web/test/hearts-computer.test.js | tee qualification/hr4/results.tap
+          (cd qualification/hr4 && sha256sum head.txt results.tap > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr4-computer-evidence
+          path: qualification/hr4/

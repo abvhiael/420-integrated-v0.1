@@ -1159,11 +1159,14 @@ def submit_guest_review(reservation_id:UUID,payload:GuestReviewInput,
     with db() as c:
         fence_session(c,_session_proof)
         with c.transaction():
-            ref=c.execute("""SELECT r.property_id,r.guest_subject,r.status,upper(h.period)
+            ref=c.execute("""SELECT r.property_id,r.guest_subject,r.status,upper(h.period),
+                    i.state,i.pay_payment_id,i.receipt_hash
                 FROM bnb_reservation r JOIN bnb_hold h ON h.id=r.hold_id
-                WHERE r.id=%s""",(reservation_id,)).fetchone()
+                LEFT JOIN bnb_pay_intent i ON i.reservation_id=r.id
+                WHERE r.id=%s FOR UPDATE OF r""",(reservation_id,)).fetchone()
             if not ref or ref[1]!=actor:raise HTTPException(404,"NOT_FOUND")
-            if ref[2]!="confirmed" or ref[3]>datetime.now(timezone.utc):
+            if (ref[2]!="confirmed" or ref[3]>datetime.now(timezone.utc)
+                or ref[4]!="finalized" or not ref[5] or not ref[6]):
                 raise HTTPException(409,"STAY_NOT_COMPLETED")
             if c.execute("SELECT 1 FROM bnb_guest_review WHERE reservation_id=%s",
                          (reservation_id,)).fetchone():
@@ -1473,9 +1476,11 @@ def moderate_host_review_response(review_id:UUID,payload:ReviewModerationDecisio
         raise HTTPException(403,"REVIEW_SCOPE_MISMATCH")
     with db() as c:
         with c.transaction():
-            row=c.execute("SELECT property_id,status FROM bnb_review_host_response WHERE review_id=%s",(review_id,)).fetchone()
+            row=c.execute("SELECT h.property_id,h.status,r.guest_subject,p.host_subject FROM bnb_review_host_response h JOIN bnb_guest_review r ON r.id=h.review_id JOIN bnb_property p ON p.id=h.property_id WHERE h.review_id=%s",(review_id,)).fetchone()
             if not row:raise HTTPException(404,"NOT_FOUND")
             c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(row[0],))
+            if proof.get("sub") in (row[2],row[3]):
+                raise HTTPException(403,"INDEPENDENT_REVIEWER_REQUIRED")
             status=c.execute("SELECT status FROM bnb_review_host_response WHERE review_id=%s FOR UPDATE",
                              (review_id,)).fetchone()[0]
             allowed={"pending_moderation":("approved","rejected"),"approved":("withdrawn",)}
@@ -1505,10 +1510,12 @@ def authorized_guest_review_decision(review_id:UUID,payload:GuestReviewDecision,
         raise HTTPException(403,"REVIEW_SCOPE_MISMATCH")
     with db() as c:
         with c.transaction():
-            row=c.execute("""SELECT property_id,status FROM bnb_guest_review
-                WHERE id=%s""",(review_id,)).fetchone()
+            row=c.execute("""SELECT r.property_id,r.status,r.guest_subject,p.host_subject FROM bnb_guest_review r
+                JOIN bnb_property p ON p.id=r.property_id WHERE r.id=%s""",(review_id,)).fetchone()
             if not row:raise HTTPException(404,"NOT_FOUND")
             c.execute("SELECT id FROM bnb_property WHERE id=%s FOR UPDATE",(row[0],))
+            if proof.get("sub") in (row[2],row[3]):
+                raise HTTPException(403,"INDEPENDENT_REVIEWER_REQUIRED")
             current=c.execute("SELECT status FROM bnb_guest_review WHERE id=%s FOR UPDATE",
                               (review_id,)).fetchone()[0]
             permitted={"pending_moderation":{"approved","rejected"},
@@ -3407,6 +3414,12 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
         if not row or actor not in (row[0],row[1]):raise HTTPException(404,"NOT_FOUND")
         ops=c.execute("""SELECT kind,amount,state FROM bnb_pay_disbursement
             WHERE reservation_id=%s ORDER BY created_at""",(reservation_id,)).fetchall()
+        active_case=c.execute("""SELECT 1 FROM (
+            SELECT DISTINCT ON (case_id) case_id,event_state,payout_release_authorized
+            FROM bnb_pay_case_event WHERE reservation_id=%s
+            ORDER BY case_id,revision DESC
+            ) latest WHERE NOT (event_state='resolved' AND payout_release_authorized)
+            LIMIT 1""",(reservation_id,)).fetchone()
     pending=sum(int(x[1]) for x in ops if x[2]=="reserved")
     paid=sum(int(x[1]) for x in ops if x[2]=="finalized")
     captured=int(row[2]) if row[2] is not None else 0
@@ -3417,7 +3430,7 @@ def read_settlement_projection(reservation_id:UUID,authorization:str|None=Header
             "reservation_status":row[8],
             "recovery_required":row[8]=="recovery_required",
             "capture_requires_reconciliation":row[8]=="recovery_required",
-            "payout_suspended":row[8]!="confirmed",
+            "payout_suspended":row[8]!="confirmed" or bool(active_case),
             "refunded_amount":str(sum(int(x[1]) for x in ops if x[0]=="refund" and x[2]=="finalized")),
             "disbursements":[{"kind":k,"amount":str(a),"state":state} for k,a,state in ops],
             "canonical_pay_source":True,"bnb_custody":False,

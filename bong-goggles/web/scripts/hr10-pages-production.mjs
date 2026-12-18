@@ -5,11 +5,11 @@ import assert from 'node:assert/strict';
 import {appendFile,writeFile} from 'node:fs/promises';
 import {HEARTS_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 const mode=process.argv[2];
-const token=process.env.CLOUDFLARE_API_TOKEN,account=process.env.CLOUDFLARE_ACCOUNT_ID;
-if(!token||!account||!/^[a-f0-9]{32}$/.test(account))throw Error('Cloudflare deployment secrets unavailable');
+import {cloudflareCredentials} from './hr10-cloudflare-credentials.mjs';
+const {token,account}=cloudflareCredentials();
 const url='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles';
 async function api(method,body){
- const r=await fetch(url,{method,headers:{Authorization:'Bearer '+token,Accept:'application/json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});
+ let r;try{r=await fetch(url,{method,headers:{Authorization:'Bearer '+token,Accept:'application/json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});}catch{throw Error('Cloudflare Pages '+method+' transport failed');}
  const j=await r.json().catch(()=>null);if(!r.ok||!j?.success||!j.result)throw Error('Cloudflare Pages '+method+' failed HTTP '+r.status);return j.result;
 }
 const before=await api('GET');assert.equal(before.name,'bonggoggles');assert.equal(before.production_branch,'main');

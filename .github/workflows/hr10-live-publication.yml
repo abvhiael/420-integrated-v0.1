@@ -27,6 +27,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p qualification/hr10-live
           git rev-parse HEAD > qualification/hr10-live/head.txt
+      - name: Qualify credential normalization
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          node --test test/hr10-cloudflare-credentials.test.mjs | tee ../../qualification/hr10-live/credentials.log
       - name: Read existing Pages settings without changing them
         working-directory: bong-goggles/web
         env:
@@ -53,6 +58,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
+          # Normalize the same secrets for Wrangler; never print them.
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
           npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$GITHUB_SHA" --commit-message="HR-10 Hearts production publication" | tee ../../qualification/hr10-live/deploy.log
       - name: Verify live public assets and wallet-free gameplay
         working-directory: bong-goggles/web

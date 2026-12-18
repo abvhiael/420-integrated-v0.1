@@ -23,7 +23,7 @@ def test_each_rehearsal_class_is_measured_but_never_authorizes_production(scenar
  ({"unresolved_deliveries":1},"DELIVERY_RECONCILIATION_REQUIRED"),
  ({"restored_schema":30},"SCHEMA_RESTORE_UNVERIFIED"),
  ({"restored_schema":31},"SCHEMA_RESTORE_UNVERIFIED"),
- ({"restored_schema":33},"SCHEMA_RESTORE_UNVERIFIED"),
+ ({"restored_schema":32},"SCHEMA_RESTORE_UNVERIFIED"),
  ({"healthy_instances":1},"INSTANCE_DEGRADED"),
  ({"manually_authorized":False},"OPERATOR_APPROVAL_REQUIRED")])
 def test_faults_make_rehearsal_fail(change,code):

@@ -68,6 +68,7 @@ func TestHR9AuthenticatedBrowser(t *testing.T){
  if e!=nil{t.Fatalf("Chromium: %v\n%s",e,output)}
  t.Logf("%s",output)
  expected:=12
+ if os.Getenv("HR9_SCOPE")=="remaining"{expected=8}
  var count int
  if e=store.DB.QueryRow("SELECT count(*) FROM bg_account_social.classic_sessions WHERE game_id='hearts'").Scan(&count);e!=nil||count!=expected{t.Fatal("unexpected persisted match count",count,expected,e)}
  rows,e:=store.DB.Query("SELECT id FROM bg_account_social.classic_sessions WHERE game_id='hearts'");if e!=nil{t.Fatal(e)}

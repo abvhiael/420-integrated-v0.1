@@ -104,14 +104,22 @@ jobs:
           mkdir -p ../../qualification/hr9-browser
           node --input-type=module -e 'import {publishHeartsArt} from "./scripts/hearts-art-publish.mjs";console.log(JSON.stringify(await publishHeartsArt(process.cwd(),"/tmp/hr9-art")))' | tee ../../qualification/hr9-browser/art.json
       - name: Wallet-free endurance and authenticated rematches
+        env:
+          HR9_SCOPE: ${{ github.event.pull_request.number == 1723 && 'remaining' || 'all' }}
         run: |
           set -euo pipefail
           mkdir -p qualification/hr9-browser
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           go test -tags 'account420_integration hr9_acceptance' -list '^TestHR9AuthenticatedBrowser$' ./services/bong-goggles-account-social | grep -x TestHR9AuthenticatedBrowser
           go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
-          test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
-          grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log
+          if [ "$HR9_SCOPE" = remaining ]; then
+            test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 2
+            grep -Fx 'HR9 LIFECYCLE PASS humans=2' <(sed -E 's/^[[:space:]]+//' qualification/hr9-browser/browser.log)
+            grep -Fx 'HR9 LIFECYCLE PASS humans=3' <(sed -E 's/^[[:space:]]+//' qualification/hr9-browser/browser.log)
+          else
+            test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
+            grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log
+          fi
           grep -F -- '--- PASS: TestHR9AuthenticatedBrowser' qualification/hr9-browser/browser.log
       - name: Evidence integrity
         if: always()

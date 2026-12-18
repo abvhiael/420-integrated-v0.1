@@ -18,7 +18,7 @@ PREFIXES = (
     "BNB_IDENTITY", "BNB_RECOVERY", "BNB_PROPERTY", "BNB_MEDIA_REVIEW",
     "BNB_CALENDAR_SYNC", "BNB_PAY", "BNB_LOCATION_AUTHORITY",
     "BNB_JURISDICTION_AUTHORITY", "BNB_COMPLIANCE_AUTHORITY",
-    "BNB_GUEST_ELIGIBILITY", "BNB_GUEST_REVIEW", "BNB_REPUTATION",
+    "BNB_GUEST_ELIGIBILITY", "BNB_GUEST_REVIEW", "BNB_REPUTATION", "BNB_ARBITRATION",
 )
 IMAGE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9./_-]*@sha256:[0-9a-f]{64}\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
@@ -279,7 +279,7 @@ def verify_database(connection, purpose="runtime"):
         require(not connection.execute("""SELECT EXISTS(SELECT 1 FROM pg_tables
             WHERE schemaname='public' AND tablename ~ '^bnb_'
             AND tableowner <> 'bnb_owner')""").fetchone()[0], "DATABASE_TABLE_OWNER_INVALID")
-        require(connection.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 32,
+        require(connection.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 33,
                 "DATABASE_SCHEMA_VERSION_INVALID")
         for journal_table in ("bnb_discovery_clock","bnb_discovery_change"):
             journal=connection.execute("""SELECT has_table_privilege(current_user,%s,'SELECT'),

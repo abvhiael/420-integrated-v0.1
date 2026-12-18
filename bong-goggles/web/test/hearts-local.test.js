@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createMatch,applyAction} from '../core/hearts-engine.js';
+import {restoreHeartsLocal,pendingSeat} from '../core/hearts-local.js';
+test('recovery validates journal, levels and target; human passes precede bots',()=>{const config={seed:42,players:4,target:50,dealer:3},levels=['human','easy','human','hard'];let s=createMatch(config);const a={type:'pass',revision:0,cards:s.hands[0].slice(0,3)};s=applyAction(s,0,a);const r={version:1,config,levels,journal:[{seat:0,action:a}]};assert.deepEqual(restoreHeartsLocal(r),s);assert.equal(pendingSeat(s,levels),2);assert.throws(()=>restoreHeartsLocal({...r,levels:['easy','easy','easy','easy']}));assert.throws(()=>restoreHeartsLocal({...r,journal:[...r.journal,...r.journal]}));assert.throws(()=>restoreHeartsLocal({...r,config:{...config,target:1}}))});

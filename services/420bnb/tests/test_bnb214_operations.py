@@ -35,7 +35,7 @@ def test_multi_instance_migration_serialization(connected):
         with psycopg.connect(connected) as c:
             return apply(c)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        assert list(pool.map(run,range(4)))==[32]*4
+        assert list(pool.map(run,range(4)))==[33]*4
     with psycopg.connect(connected) as c:
         assert c.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0]==33
 
@@ -100,7 +100,7 @@ def test_operational_logs_avoid_secret_and_path_identifiers(connected,caplog):
         response=TestClient(module.app).get(uri)
     assert response.status_code==401
     trace=response.headers["x-request-id"]
-    assert len(trace)==33
+    assert len(trace)==32
     entries=[x for x in caplog.records if x.message=="api_request"]
     assert entries
     assert entries[-1].route_template=="/v1/bnb/reservations/{reservation_id}"

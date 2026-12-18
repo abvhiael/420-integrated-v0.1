@@ -37,6 +37,8 @@
     "goFishProduction": false,
     "goFishRestricted": false,
     "rollinStonedProduction": false,
-    "rollinStonedRestricted": false
+    "rollinStonedRestricted": false,
+    "heartsProduction": false,
+    "heartsRestricted": false
   }
 }

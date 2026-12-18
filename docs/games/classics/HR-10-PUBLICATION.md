@@ -1,0 +1,9 @@
+# HR-10 — Production deployment and publication
+
+Status: pending production qualification and deployment. Release authorization binds HR-9 retained capacity, local/desktop, and final rematch/tablet/mobile evidence. Token: `hr10:9d70ae7146a63e8209acbcc5fc41704f0505b9da:5984b20457b4393251045a075d5e37ec85c8da2da5ef2271928fb0c832a34264:50d7bf6e50ec7d6bc0d12a880b8ac9ba3756dd1e9c7066521442198147bf78c2:35bc71b1b79e495acd3a41681c3e8b0993b6de0ee41511a936f04e7c51ff27b4`.
+
+Backend: set SOCIAL420_HEARTS_MODE=production and SOCIAL420_HEARTS_RELEASE_AUTHORIZATION to exact token only on the qualified main deployment. Existing authenticated rooms/rules/communications, database preflight and independent account service remain mandatory. Render service bonggoggles-social (manual deployment, 0.5 CPU / 512 MiB). Preserve all existing environment variables and previously released games.
+
+Frontend: main Pages build with BG_HEARTS_ACTIVATION=production, BG_HEARTS_RELEASE_AUTHORIZATION equal to token, BG_SOCIAL_API_URL=https://bonggoggles-social.onrender.com and authenticated account/room/communication flags. Preview production is rejected. Explicit disabled rolls back online Hearts without affecting local play. Preserve other game flags. No wallet, wagers or rewards required.
+
+Acceptance: qualify packaged backend/frontend; merge only with explicit approval; deploy exact main revision, verify migrations/runtime grants and healthy service; publish matching Pages build; verify public catalogue, artwork and wallet-free local match, real authenticated multiplayer and room chat/history/rematch with production credentials, monitoring and rollback. Retain deployment IDs, commit provenance and live evidence before roadmap closure. No production deployment is asserted by repository qualification alone.

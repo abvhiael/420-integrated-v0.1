@@ -317,10 +317,12 @@ def controlled_migration(connection):
             AND tablename ~ '^bnb_'""").fetchall()
         for (name,) in tables:
             actions = (sql.SQL("SELECT") if name in ("bnb_schema_migration","bnb_discovery_clock","bnb_discovery_change")
-                       else sql.SQL("SELECT, INSERT") if name in ("bnb_property_controller_revision","bnb_economic_authority_revision","bnb_refund_allocation")
+                       else sql.SQL("SELECT, INSERT") if name in ("bnb_property_controller_revision","bnb_economic_authority_revision","bnb_refund_allocation","bnb_arbitration_receipt")
                        else sql.SQL("SELECT, INSERT, UPDATE, DELETE"))
             if name=="bnb_property_controller_revision":
                 connection.execute(sql.SQL("REVOKE UPDATE, DELETE ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))
+            if name=="bnb_arbitration_case":
+                actions=sql.SQL("SELECT, INSERT, UPDATE")
             if name=="bnb_discovery_resync":
                 actions=sql.SQL("SELECT, INSERT")
             connection.execute(sql.SQL("REVOKE ALL ON TABLE public.{} FROM bnb_runtime").format(sql.Identifier(name)))

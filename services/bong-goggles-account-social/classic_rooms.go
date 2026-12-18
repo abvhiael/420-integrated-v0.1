@@ -55,7 +55,7 @@ type RoomChange struct {
 var classicSeatLimits=map[string][2]int{
  "cribbage":{2,4},"labyrinth-cribbage":{2,4},"chess":{2,2},"scrabble":{2,4},
  "checkers":{2,2},"backgammon":{2,2},"dominoes":{2,4},"crazy-eights":{2,4},
- "euchre":{4,4},"rollin-stoned":{2,4},"go-fish":{2,4},"hearts":{3,4},
+ "euchre":{4,4},"rollin-stoned":{2,4},"go-fish":{2,4},"hearts":{4,4},
  "go":{2,2},"mahjong":{4,4},"spades":{4,4},"500":{3,4},
  "canasta":{2,4},"tarabish":{4,4},"45s":{2,4},"120s":{4,4},
  "deux-cents":{4,4},"hola":{2,4},"rook":{4,4},"nines":{3,4},"kaiser":{4,4},

@@ -54,6 +54,11 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   history,e:=h.Sessions.HistoryForGame(ctx,viewer,GoFishGameID);if e!=nil{classicRoomError(w,e);return}
     writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
+ if path=="/v1/classic-sessions/history-hearts"&&r.Method=="GET"{
+  if _,e:=h.Sessions.rule(HeartsGameID,"","");e!=nil{deny(w,404);return}
+  history,e:=h.Sessions.HistoryForGame(ctx,viewer,HeartsGameID);if e!=nil{classicRoomError(w,e);return}
+    writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
+ }
  if path=="/v1/classic-sessions/history-rollin-stoned"&&r.Method=="GET"{
   if _,e:=h.Sessions.rule(RollinStonedGameID,"","");e!=nil{deny(w,404);return}
   history,e:=h.Sessions.RollinStonedHistory(ctx,viewer);if e!=nil{classicRoomError(w,e);return}
@@ -119,8 +124,8 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   if source.GameID=="cribbage"&&!h.classicMatchSocialEnabled||
      source.GameID=="labyrinth-cribbage"&&!h.classicLabyrinthMatchEnabled||
-     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"&&source.GameID!=BackgammonGameID&&source.GameID!=DominoesGameID&&source.GameID!=CrazyEightsGameID&&source.GameID!=EuchreGameID&&source.GameID!=RollinStonedGameID&&source.GameID!=GoFishGameID{deny(w,404);return}
-  if source.GameID==BackgammonGameID||source.GameID==DominoesGameID||source.GameID==CrazyEightsGameID||source.GameID==EuchreGameID||source.GameID==RollinStonedGameID||source.GameID==GoFishGameID{if _,e=h.Sessions.rule(source.GameID,"","");e!=nil{deny(w,404);return}}
+     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"&&source.GameID!=BackgammonGameID&&source.GameID!=DominoesGameID&&source.GameID!=CrazyEightsGameID&&source.GameID!=EuchreGameID&&source.GameID!=RollinStonedGameID&&source.GameID!=GoFishGameID&&source.GameID!=HeartsGameID{deny(w,404);return}
+  if source.GameID==BackgammonGameID||source.GameID==DominoesGameID||source.GameID==CrazyEightsGameID||source.GameID==EuchreGameID||source.GameID==RollinStonedGameID||source.GameID==GoFishGameID||source.GameID==HeartsGameID{if _,e=h.Sessions.rule(source.GameID,"","");e!=nil{deny(w,404);return}}
   var req struct{RequestID string `json:"requestId"`}
   if strictJSON(r,&req)!=nil{deny(w,400);return}
   room,e:=h.Sessions.Rematch(ctx,viewer,id,req.RequestID)
@@ -200,7 +205,7 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   // Act only succeeds after an atomic command commit or a verified exact retry.
   // The acknowledged sequence is the command sequence, not the potentially newer snapshot.
   response:=map[string]any{"session":state,"onChain":false,"wager":false,"rewards":false}
-  if state.GameID=="checkers"||state.GameID==BackgammonGameID||state.GameID==DominoesGameID||state.GameID==CrazyEightsGameID||state.GameID==EuchreGameID||state.GameID==RollinStonedGameID||state.GameID==GoFishGameID{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
+  if state.GameID=="checkers"||state.GameID==BackgammonGameID||state.GameID==DominoesGameID||state.GameID==CrazyEightsGameID||state.GameID==EuchreGameID||state.GameID==RollinStonedGameID||state.GameID==GoFishGameID||state.GameID==HeartsGameID{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
   writeJSON(w,200,response);return
  }
  if len(parts)==2&&parts[1]=="events"&&r.Method=="GET"{

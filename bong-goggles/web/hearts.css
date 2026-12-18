@@ -22,3 +22,16 @@
 .hr-side{display:flex;flex-direction:column;gap:12px;min-width:0}.hr-side table{width:100%;border-collapse:collapse;text-align:left}.hr-side th,.hr-side td{padding:6px 2px;border-bottom:1px solid #6c8270}.hr-side td{text-align:right}
 @media(max-width:900px){.hr-layout{grid-template-columns:minmax(0,1fr)}.hr-side{display:grid;grid-template-columns:1fr 1fr}.hr-hand{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:520px){.hr-table{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"north north" "west east" "trick trick" "south south";gap:6px;padding:6px}.hr-hand{grid-template-columns:repeat(4,minmax(0,1fr))}.hr-side{grid-template-columns:1fr}.hr-avatar{width:40px;height:40px}}
+
+.hr-panel{max-width:680px;margin:20px auto;padding:20px;background:#152b20;border:1px solid #80977b;border-radius:12px;color:white}
+.hr-panel form{display:grid;gap:12px}.hr-panel label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.hr-panel select,.hr-button{background:#234d35;color:white;border:1px solid #a9c9a7;border-radius:6px;padding:8px 12px;font:inherit;min-height:44px}
+.hr-button:disabled,.hr-card-button:disabled{opacity:.6;cursor:not-allowed}
+.hr-card-button{display:block;min-width:0;width:100%;padding:2px;background:transparent;border:2px solid transparent;border-radius:5px;cursor:pointer}
+.hr-card-button[aria-pressed="true"]{border-color:#f9df79;background:#655b32}
+.hr-card-button:focus-visible,.hr-button:focus-visible{outline:3px solid #f9df79;outline-offset:2px}
+.hr-local-game .hr-hand{grid-template-columns:repeat(13,minmax(0,1fr))}
+.hr-seat[data-active="true"]{border-color:#f9df79}
+.hr-local-game .hr-trick-cards span{font-size:10px}
+@media(max-width:900px){.hr-local-game .hr-hand{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:520px){.hr-local-game .hr-hand{grid-template-columns:repeat(4,minmax(0,1fr))}}

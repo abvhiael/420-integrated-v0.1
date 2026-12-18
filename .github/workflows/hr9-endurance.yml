@@ -1,0 +1,138 @@
+name: HR-9 Hearts endurance, capacity and integrated acceptance
+on:
+  pull_request:
+    paths:
+      - 'services/bong-goggles-account-social/hr9_*'
+      - 'services/bong-goggles-account-social/classic_hearts*'
+      - 'bong-goggles/web/core/hearts-*'
+      - 'bong-goggles/web/test/hearts-endurance-browser.mjs'
+      - '.github/workflows/hr9-endurance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capacity:
+    if: github.event.pull_request.number != 1723 || github.event.pull_request.head.sha == '4ba116338093bbfefd23a4711451582bca107b37'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Provision native PostgreSQL 16 without Docker Hub
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-client-16
+          sudo pg_ctlcluster 16 main start || sudo pg_ctlcluster 16 main status
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE dm62 LOGIN PASSWORD 'dm62_ci' SUPERUSER"
+          sudo -u postgres createdb -O dm62 account420_test
+          pg_isready -h localhost -p 5432
+          PGPASSWORD=dm62_ci psql -h localhost -U dm62 -d account420_test -v ON_ERROR_STOP=1 -c 'SELECT version();'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Constrained backend and decision qualification
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/hr9-capacity
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          go test -c -tags 'account420_integration hr9_acceptance' -o /tmp/hr9.test ./services/bong-goggles-account-social
+          sudo systemd-run --unit=hr9-capacity --wait --pipe --property=MemoryMax=512M --property=MemorySwapMax=0 --property=CPUQuota=50% --property=User="$(id -un)" --setenv=ACCOUNT420_TEST_DSN="$ACCOUNT420_TEST_DSN" --setenv=GOMEMLIMIT=358MiB --setenv=GOMAXPROCS=2 /tmp/hr9.test -test.run '^TestHR9(EnduranceCapacity|BotDecisionLatency)$' -test.v -test.timeout=15m | tee qualification/hr9-capacity/capacity.log
+          test "$(grep -c 'HR9 ENDURANCE PASS' qualification/hr9-capacity/capacity.log)" = 4
+          test "$(grep -c 'HR9 BOT PASS' qualification/hr9-capacity/capacity.log)" = 3
+          sed -n 's/.*HR9 ENDURANCE JSON //p' qualification/hr9-capacity/capacity.log > qualification/hr9-capacity/metrics.json
+          test -s qualification/hr9-capacity/metrics.json
+      - name: Evidence integrity
+        if: always()
+        run: |
+          mkdir -p qualification/hr9-capacity
+          git rev-parse HEAD > qualification/hr9-capacity/head.txt
+          find qualification/hr9-capacity -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr9-capacity/SHA256SUMS
+          sha256sum -c qualification/hr9-capacity/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr9-endurance-evidence
+          path: qualification/hr9-capacity/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ACCOUNT420_TEST_DSN: postgres://dm62:dm62_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - name: Provision native PostgreSQL 16 without Docker Hub
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-client-16
+          sudo pg_ctlcluster 16 main start || sudo pg_ctlcluster 16 main status
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE dm62 LOGIN PASSWORD 'dm62_ci' SUPERUSER"
+          sudo -u postgres createdb -O dm62 account420_test
+          pg_isready -h localhost -p 5432
+          PGPASSWORD=dm62_ci psql -h localhost -U dm62 -d account420_test -v ON_ERROR_STOP=1 -c 'SELECT version();'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser dependencies
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1 sharp
+          npx playwright install --with-deps chromium
+      - name: Published Hearts artwork budget
+        if: github.event.pull_request.number != 1723 || github.event.pull_request.head.sha == '4ba116338093bbfefd23a4711451582bca107b37'
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/hr9-browser
+          node --input-type=module -e 'import {publishHeartsArt} from "./scripts/hearts-art-publish.mjs";console.log(JSON.stringify(await publishHeartsArt(process.cwd(),"/tmp/hr9-art")))' | tee ../../qualification/hr9-browser/art.json
+      - name: Wallet-free endurance and authenticated rematches
+        env:
+          HR9_SCOPE: ${{ github.event.pull_request.number == 1723 && 'remaining' || 'all' }}
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/hr9-browser
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=3m -v ./services/bong-goggles-account-social -run '^TestHR9RematchAuthorization$' | tee qualification/hr9-browser/rematch-auth.log
+          grep -F -- '--- PASS: TestHR9RematchAuthorization' qualification/hr9-browser/rematch-auth.log
+          go test -tags 'account420_integration hr9_acceptance' -list '^TestHR9AuthenticatedBrowser$' ./services/bong-goggles-account-social | grep -x TestHR9AuthenticatedBrowser
+          go test -tags 'account420_integration hr9_acceptance' -count=1 -timeout=18m -v ./services/bong-goggles-account-social -run '^TestHR9AuthenticatedBrowser$' | tee qualification/hr9-browser/browser.log
+          if [ "$HR9_SCOPE" = remaining ]; then
+            test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 2
+            grep -Fx 'HR9 LIFECYCLE PASS humans=2' <(sed -E 's/^[[:space:]]+//; s/^hr9_lifecycle_browser_integration_test\.go:[0-9]+: //' qualification/hr9-browser/browser.log)
+            grep -Fx 'HR9 LIFECYCLE PASS humans=3' <(sed -E 's/^[[:space:]]+//; s/^hr9_lifecycle_browser_integration_test\.go:[0-9]+: //' qualification/hr9-browser/browser.log)
+          else
+            test "$(grep -c 'HR9 LIFECYCLE PASS' qualification/hr9-browser/browser.log)" = 3
+            grep -F 'HR9 LOCAL PASS' qualification/hr9-browser/browser.log
+          fi
+          grep -F -- '--- PASS: TestHR9AuthenticatedBrowser' qualification/hr9-browser/browser.log
+      - name: Evidence integrity
+        if: always()
+        run: |
+          mkdir -p qualification/hr9-browser
+          git rev-parse HEAD > qualification/hr9-browser/head.txt
+          find qualification/hr9-browser -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > qualification/hr9-browser/SHA256SUMS
+          sha256sum -c qualification/hr9-browser/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hr9-browser-evidence
+          path: qualification/hr9-browser/
+          if-no-files-found: error

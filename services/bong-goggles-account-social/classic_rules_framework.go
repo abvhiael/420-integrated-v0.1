@@ -348,6 +348,8 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
  if e:=ctx.Err();e!=nil{return nil,e}
  if !map[string]bool{"easy":true,"medium":true,"hard":true}[difficulty]||policy==nil||
   limit<1||limit>100000{return nil,ErrUnavailable}
+ hrDeadlineRemaining:=time.Until(deadline)
+ hrDeadlineLive:=hrDeadlineRemaining>0
  frame,e:=a.decode(raw);if e!=nil{return nil,e}
  if frame.Turn!=seat{return nil,ErrForbidden}
  options,e:=a.legal(frame,seat);if e!=nil{return nil,e}
@@ -392,6 +394,18 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
   if _,ok:=a.module.(rsRules);!ok{return nil,ErrInvalid}
   _,duration,err:=botLimits(difficulty);if err!=nil{return nil,err}
   deadline=time.Now().Add(duration+100*time.Millisecond)
+  if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+ }
+ // Hearts has a finite canonical list (at most 286), not a search.
+ // The production decision timer starts before verified legal enumeration.
+ // Rebase only a live intrinsic deadline after authority preparation, never
+ // revive a deadline already expired on entry or exceed the caller deadline.
+ if p,ok:=policy.(hrBot);ok&&a.definition.GameID==HeartsGameID&&p.level==difficulty&&!deadline.IsZero(){
+  if _,ok:=a.module.(hrRules);!ok{return nil,ErrInvalid}
+  if !hrDeadlineLive{return nil,fmt.Errorf("%w: %w",ErrUnavailable,errBotDecisionDeadline)}
+  _,duration,err:=botLimits(difficulty);if err!=nil{return nil,err}
+  deadline=time.Now().Add(hrDeadlineRemaining)
+  if cap:=time.Now().Add(duration);cap.Before(deadline){deadline=cap}
   if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
  }
  // Run twice on isolated copies to reject nondeterministic decisions and

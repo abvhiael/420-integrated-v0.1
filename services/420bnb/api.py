@@ -4631,7 +4631,8 @@ def arbitration_intent(reservation_id:UUID,payload:ArbitrationIntentInput,
     if not x_arbitration_proof:raise HTTPException(401,"ARBITRATION_PROOF_REQUIRED")
     claims=verify_authority(x_arbitration_proof,"BNB_ARBITRATION","case-intent",subject=session["subject"])
     with db() as c:
-        actor=fence_session(c,session)
+        fence_session(c,session)
+        actor=session["subject"]
         return arbitration_runtime.prepare(c,reservation_id,actor,claims,payload.claim_hash,payload.remedy_hash)
 
 @app.post("/v1/bnb/internal/arbitration/reservations/{reservation_id}/observation")
@@ -4647,7 +4648,8 @@ def arbitration_cases(reservation_id:UUID,authorization:str|None=Header(None)):
     import arbitration_runtime
     session=session_proof(authorization)
     with db() as c:
-        actor=fence_session(c,session)
+        fence_session(c,session)
+        actor=session["subject"]
         _,guest,host,_=arbitration_runtime.reservation(c,reservation_id)
         if actor not in (guest,host):raise HTTPException(404,"NOT_FOUND")
         rows=c.execute("SELECT observation FROM bnb_arbitration_case WHERE reservation_id=%s ORDER BY chain_id,case_id",(reservation_id,)).fetchall()

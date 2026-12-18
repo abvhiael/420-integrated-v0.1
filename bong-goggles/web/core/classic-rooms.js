@@ -10,7 +10,7 @@ import {findCribbageRoomMatch,cribbageRoomEntry} from './cribbage-room-resume.js
 export const ROOM_LIMITS=Object.freeze({
 cribbage:[2,4],'labyrinth-cribbage':[2,4],chess:[2,2],scrabble:[2,4],
 checkers:[2,2],backgammon:[2,2],dominoes:[2,4],'crazy-eights':[2,4],
-euchre:[4,4],'rollin-stoned':[2,4],'go-fish':[2,4],hearts:[3,4],
+euchre:[4,4],'rollin-stoned':[2,4],'go-fish':[2,4],hearts:[4,4],
 go:[2,2],mahjong:[4,4],spades:[4,4],'500':[3,4],
 canasta:[2,4],tarabish:[4,4],'45s':[2,4],'120s':[4,4],
 'deux-cents':[4,4],hola:[2,4],rook:[4,4],nines:[3,4],kaiser:[4,4]
@@ -225,7 +225,7 @@ function makeAction(action,seat,label,extra=''){
 return '<form data-classic-room-action="'+action+'" data-room-seat="'+seat+'">'+extra+
 '<button type="submit">'+esc(label)+'</button></form>';
 }
-function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false){
+function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false){
 const isHost=r.host===state.viewer;
 const hasSeat=r.seats.some(s=>s.subject===state.viewer);
 const friendOptions=state.friends.map(f=>'<option value="'+f.subject+'">'+esc(f.displayName)+'</option>').join('');
@@ -264,7 +264,9 @@ const chessLink=chessEnabled&&r.gameId==='chess'&&r.seats.some(s=>s.controller==
 const chessStart=chessEnabled&&r.gameId==='chess'&&isHost&&r.status==='ready'?'<form data-chess-room-start><label>Clock <select name="clockProfile">'+['untimed','1+0','2+1','3+0','3+2','5+0','5+3','10+0','15+10','30+0','30+30','60+0'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button type="submit">Start Chess</button></form>':'';
 const ceStart=crazyEightsEnabled&&r.gameId==='crazy-eights'&&isHost&&r.status==='ready'?'<form data-ce-room-start><button type="submit">Start Crazy Eights</button><p role="status"></p></form>':'';
 const ceLink=crazyEightsEnabled&&r.gameId==='crazy-eights'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='crazy-eights'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/crazy-eights/play?session='+esc(live.session.id)+'">Resume Crazy Eights</a>':'';
+const hrStart=heartsEnabled&&r.gameId==='hearts'&&isHost&&r.status==='ready'?'<form data-hr-room-start><button type="submit">Start Hearts</button><p role="status"></p></form>':'';
 const gfStart=goFishEnabled&&r.gameId==='go-fish'&&isHost&&r.status==='ready'?'<form data-gf-room-start><button type="submit">Start Go Fish</button><p role="status"></p></form>':'';
+const hrLink=heartsEnabled&&r.gameId==='hearts'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='hearts'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/hearts/play?session='+esc(live.session.id)+'">Resume Hearts</a>':'';
 const gfLink=goFishEnabled&&r.gameId==='go-fish'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='go-fish'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/go-fish/play?session='+esc(live.session.id)+'">Resume Go Fish</a>':'';
 const rsStart=rollinStonedEnabled&&r.gameId==='rollin-stoned'&&isHost&&r.status==='ready'?'<form data-rs-room-start><button type="submit">Start Rollin’ Stoned</button><p role="status"></p></form>':'';
 const rsLink=rollinStonedEnabled&&r.gameId==='rollin-stoned'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='rollin-stoned'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/rollin-stoned/play?session='+esc(live.session.id)+'">Resume Rollin’ Stoned</a>':'';
@@ -289,10 +291,11 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
  ['cribbage','labyrinth-cribbage'].includes(r.gameId)?
  '<form '+(r.gameId==='cribbage'?'data-cribbage-room-start':'data-labyrinth-room-start')+
  '><button type="submit">Start '+esc(title(r.gameId))+'</button></form>':'')+
- cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+roomLive+invites+
+ cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+hrStart+hrLink+roomLive+invites+
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
-export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false}={}){
+export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false}={}){
+const hr=roomGameId==='hearts';
 const gf=roomGameId==='go-fish';
 const rs=roomGameId==='rollin-stoned';
 const eu=roomGameId==='euchre';
@@ -317,15 +320,16 @@ const publicVisitor=state.selected.visibility==='public'&&['open','ready'].inclu
 if(live&&['reconnecting','guest','revoked'].includes(live.status)&&!(publicVisitor&&live.status==='reconnecting'))
 return heading+note('Connection lost or room access changed. Checking 420ID and the latest authoritative state; cached private room data is hidden.')+
 '<button type="button" data-classic-room-refresh>Reconnect to room</button></section>';
-return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled,dominoesEnabled,crazyEightsEnabled,euchreEnabled,rollinStonedEnabled,goFishEnabled)+'</section>';
+return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled,dominoesEnabled,crazyEightsEnabled,euchreEnabled,rollinStonedEnabled,goFishEnabled,heartsEnabled)+'</section>';
 }
+if(hr&&!heartsEnabled)return heading+note('Hearts multiplayer is not activated for this deployment.')+'</section>';
 if(gf&&!goFishEnabled)return heading+note('Go Fish multiplayer is not activated for this deployment.')+'</section>';
 if(rs&&!rollinStonedEnabled)return heading+note('Rollin’ Stoned multiplayer is not activated for this deployment.')+'</section>';
 if(eu&&!euchreEnabled)return heading+note('Euchre multiplayer is not activated for this deployment.')+'</section>';
 if(ce&&!crazyEightsEnabled)return heading+note('Crazy Eights multiplayer is not activated for this deployment.')+'</section>';
 if(dm&&!dominoesEnabled)return heading+note('Dominoes multiplayer is not activated for this deployment.')+'</section>';
 const creation='<section class="classic-room__create"><h3>Create a private or public room</h3>'+
-'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(gf?'<option value="go-fish" selected>Go Fish</option>':rs?'<option value="rollin-stoned" selected>Rollin’ Stoned</option>':eu?'<option value="euchre" selected>Euchre</option>':ce?'<option value="crazy-eights" selected>Crazy Eights</option>':dm?'<option value="dominoes" selected>Dominoes</option>':bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':(dominoesEnabled?games:games.replace('<option value="dominoes">Dominoes</option>','')).replace(crazyEightsEnabled?'\u0000':'<option value="crazy-eights">Crazy Eights</option>',''))+'</select></label>'+
+'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(hr?'<option value="hearts" selected>Hearts</option>':gf?'<option value="go-fish" selected>Go Fish</option>':rs?'<option value="rollin-stoned" selected>Rollin’ Stoned</option>':eu?'<option value="euchre" selected>Euchre</option>':ce?'<option value="crazy-eights" selected>Crazy Eights</option>':dm?'<option value="dominoes" selected>Dominoes</option>':bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':(dominoesEnabled?games:games.replace('<option value="dominoes">Dominoes</option>','')).replace(crazyEightsEnabled?'\u0000':'<option value="crazy-eights">Crazy Eights</option>',''))+'</select></label>'+
 '<label>Visibility<select name="visibility"><option value="private">Private — invited friends only</option><option value="public">Public — visible to other members</option></select></label>'+
 '<label>Number of players<select name="seatCount"><option value="2">2</option>'+(bg?'':'<option value="3">3</option><option value="4">4</option>')+'</select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
@@ -335,7 +339,7 @@ const creation='<section class="classic-room__create"><h3>Create a private or pu
 (dominoesEnabled?'<fieldset data-dm-room-format hidden><legend>Dominoes match</legend><label>Variant<select name="dmVariant"><option value="block">Block</option><option value="draw" selected>Draw</option><option value="all-fives">All Fives</option></select></label><label>Scoring<select name="dmScoring"><option value="individual">Individual</option><option value="partnerships">Partnerships</option></select></label><label>Target<select name="dmTarget">'+[50,100,150,200,250].map(n=>'<option value="'+n+'"'+(n===100?' selected':'')+'>'+n+'</option>').join('')+'</select></label></fieldset>':'')+
 '<button type="submit">Create room</button></form></section>';
 return heading+(bg&&backgammonEnabled?'<form data-bg-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
-((gf?state.rooms.filter(r=>r.gameId==='go-fish'):rs?state.rooms.filter(r=>r.gameId==='rollin-stoned'):eu?state.rooms.filter(r=>r.gameId==='euchre'):ce?state.rooms.filter(r=>r.gameId==='crazy-eights'):dm?state.rooms.filter(r=>r.gameId==='dominoes'):bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>gf?r.gameId==='go-fish':rs?r.gameId==='rollin-stoned':eu?r.gameId==='euchre':ce?r.gameId==='crazy-eights':dm?r.gameId==='dominoes':bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
+((hr?state.rooms.filter(r=>r.gameId==='hearts'):gf?state.rooms.filter(r=>r.gameId==='go-fish'):rs?state.rooms.filter(r=>r.gameId==='rollin-stoned'):eu?state.rooms.filter(r=>r.gameId==='euchre'):ce?state.rooms.filter(r=>r.gameId==='crazy-eights'):dm?state.rooms.filter(r=>r.gameId==='dominoes'):bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>hr?r.gameId==='hearts':gf?r.gameId==='go-fish':rs?r.gameId==='rollin-stoned':eu?r.gameId==='euchre':ce?r.gameId==='crazy-eights':dm?r.gameId==='dominoes':bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
 note('No visible rooms yet. Create a room to invite mutual friends or let others join publicly.'))+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section></section>';
 }

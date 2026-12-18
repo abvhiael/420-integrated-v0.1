@@ -68,7 +68,7 @@ func (s *ClassicSessions) HistoryForGame(ctx context.Context,viewer,game string)
    Reason string `json:"reason"`
    Config DominoesConfig `json:"config"`
   }
-  if json.Unmarshal(v.PrivateView,&visible)!=nil||(game!=DominoesGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&game!=HeartsGameID&&len(visible.Scores)!=v.SeatCount){
+  if json.Unmarshal(v.PrivateView,&visible)!=nil||(game!=DominoesGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&len(visible.Scores)!=v.SeatCount){
    return ClassicHistory{},ErrUnavailable
   }
   scores:=append([]int64(nil),visible.Scores...)
@@ -326,6 +326,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  }}
  var matchFormat []string
  if rec.GameID==CrazyEightsGameID||rec.GameID==EuchreGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}
+ if rec.GameID==HeartsGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}
  if rec.GameID==GoFishGameID||rec.GameID==RollinStonedGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e};matchFormat=[]string{format}}
  if rec.GameID==DominoesGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e};matchFormat=[]string{format}}
  if rec.GameID==BackgammonGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e};if _,e:=bgMatchTarget(oldRoom.Format);e!=nil{return empty,ErrUnavailable};matchFormat=[]string{oldRoom.Format}}

@@ -320,3 +320,25 @@ The post-snapshot recovery implementation [PR #1710](https://github.com/abvhiael
 | `4390f0bee1615868e9f16eca679481ef751e09ee` | [50528969581](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50528969581) | 420BnB Runtime Slice | success |
 
 No redundant qualification is requested by this administrative closure. Maintain existing fail-closed activation controls and the mandatory deferred acceptance criteria above.
+
+## BNB-R17 — qualification and operational release reconciliation (2026-12-19)
+
+**Status: repository qualification evidence retained; official testnet release, operational acceptance and formal closure OPEN.** [Implementation PR #1729](https://github.com/abvhiael/420-integrated-v0.1/pull/1729) remains separate from this documentation reconciliation. Its source HEAD is `bb5e83478866968e1829b83c60a5cdfbd7debffd`.
+
+The 76 passing checks comprise **75 focused tests at inherited source `45b0a174b09a6aba4ab56b0cc9bb203cf4306e93`** ([run 50533763229](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50533763229)) and **one isolated Compose rehearsal at `bb5e834`** ([run 50536484653](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50536484653)). The earlier run failed during rehearsal collection after the focused tests passed; the later source fixes only the rehearsal import path. [Full Runtime Slice run 50533762531](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50533762531) succeeded at `45b0a174`, with 1,199 runtime tests passed and one skipped, plus 19 classifier and eight migration/deployment tests passed. These are inherited receipts, not a newly executed single-head 76-test certificate.
+
+The [commit-addressed original evidence archive](https://github.com/abvhiael/420-integrated-v0.1/tree/66a57be087d698f2dabfc5e6f2318083fcdffff7/qualification/bb5e83478866968e1829b83c60a5cdfbd7debffd) retains four original artifact ZIPs, three job logs, original run receipts, metadata, independent integrity results and SHA256SUMS. All four ZIP digests match GitHub's artifact digests; all nine embedded checksum entries verify. All 15 archived files were downloaded from commit `66a57be087d698f2dabfc5e6f2318083fcdffff7` and their hashes and archive manifest independently verified. The evidence branch reported `protected=false`; branch deletion/force-push restrictions and authorized-writer controls must be confirmed before claiming administrative immutability.
+
+The rehearsal qualifies isolated TLS, both API replica failovers/restarts, PostgreSQL restart with committed-state persistence, all 33 migration entries and tampered-ledger rejection/recovery. Its receipt explicitly records `official_testnet_accepted=false` and `cross_release_rollback_accepted=false`. Temporary `localhost:5000` API/web images, `.invalid` origins, fixture issuer keys and synthetic network/checkpoint hashes cannot become official release inputs by relabeling them.
+
+Remaining R17 gates, without reopening retained tests merely for archival:
+
+- Supply independently approved official network/protocol and issuer-keyset bindings, release/deployment approval root and references. The roadmap's required `developer-hub/manifests/testnet.json` was unavailable (404) at inspection.
+- Publish API/web/ingress images to the approved durable registry and verify approved immutable digests against exact release source.
+- Supply approved API/web/Travel HTTPS origins, issuer identities/audiences, key fingerprints, secret-manager references and an identified operational infrastructure target.
+- Provision the approved operational PostgreSQL database; reconcile all 33 exact migration checksums, ownership and least-privilege roles against that database.
+- Deploy the approved infrastructure; witness live HTTPS, readiness and replica health, operational restart/failover and persistent-state recovery.
+- Qualify rollback between **two independently approved immutable releases** with database compatibility/recovery evidence; the same-release tampered-ledger recovery rehearsal is insufficient.
+- Archive and independently verify operational acceptance evidence, reconcile applicable exact-source and target-branch qualification/review requirements, merge PR #1729 with its expected HEAD, and obtain formal R17 closeout.
+
+Keep `booking_enabled=false`, `travel.bnb_booking=false` and `financial_execution=false`. Existing T-BNB gates and independent authority remain mandatory.

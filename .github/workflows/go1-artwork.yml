@@ -1,0 +1,37 @@
+name: GO-1 artwork qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/assets/games/go/**'
+      - 'bong-goggles/web/core/go-art.json'
+      - 'bong-goggles/web/scripts/go-art-publish.mjs'
+      - 'bong-goggles/web/scripts/qualify-go-art.mjs'
+      - '.github/workflows/go1-artwork.yml'
+permissions:
+  contents: read
+jobs:
+  go-artwork:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/qualify-go-art.mjs
+      - run: |
+          cd ../..
+          sha256sum -c qualification/go1/ASSET-SHA256SUMS
+          (cd qualification/go1 && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go1-artwork-evidence
+          path: qualification/go1/
+          if-no-files-found: error

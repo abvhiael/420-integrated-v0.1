@@ -1,3 +1,4 @@
+import {publishGoArt} from './go-art-publish.mjs';
 import {publishHeartsArt} from './hearts-art-publish.mjs';
 import {publishGoFishArt} from './go-fish-art-publish.mjs';
 import {publishRsArt} from './rollin-stoned-art-publish.mjs';
@@ -150,6 +151,7 @@ await publishEuchreArt(root,out);
 await publishRsArt(root,out);
 await publishGoFishArt(root,out);
 await publishHeartsArt(root,out);
+await publishGoArt(root,out);
 await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));
 await cp(resolve(root,'hearts.css'),resolve(out,'hearts.css'));
 // Word Salad: publish only explicit, validated approved PNG artwork.

@@ -1,0 +1,402 @@
+{
+  "root": "assets/games/go",
+  "requiredLogo": "go-logo.png",
+  "ignoredNonArtwork": [
+    "a"
+  ],
+  "assets": {
+    "avatar-frame-green.png": {
+      "bytes": 56956,
+      "blob": "050743069e9a08155c98dc9b251c2343314677c7",
+      "sha256": "308f9aaf6be2a069fff6482a816979dbcd24d34acb1e857379fc2360c31a85dc"
+    },
+    "avatar-frame-leaf.png": {
+      "bytes": 66258,
+      "blob": "4ff8b462f5740a6ce9a69b83d20fbd1d50431a1b",
+      "sha256": "1771ae5731823a5fad2d5f1e2bdbd61083ee4b2ef9f6ebd7cf362fa14c5fb33d"
+    },
+    "avatar-frame-sakura.png": {
+      "bytes": 74977,
+      "blob": "b095859739dd27ca64a71685931722c58d1f4344",
+      "sha256": "bc0693f024c52ed92ce6548a2cb7d9fbeaf7a0ef0de1eaefedf25e5ea4cbb074"
+    },
+    "avatar-frame-wave.png": {
+      "bytes": 79528,
+      "blob": "e3ee192c9615d505953ec31ce35cb08ee6061422",
+      "sha256": "9006f2d6244da3ab5f2d0bc0c68cc68ed9df8f3216d121dd585b492c4a738d56"
+    },
+    "badge-crown.png": {
+      "bytes": 74198,
+      "blob": "4897086f8e6bc3cd97e4ebc3f24e8692f95e9463",
+      "sha256": "9a6a89d44b533333764b9592af21e2c1185dc859d415621e68d290cee3f57cca"
+    },
+    "badge-enso.png": {
+      "bytes": 70294,
+      "blob": "24e68442d49a94cc27f00ccf6ee8be8bfedecc81",
+      "sha256": "3c0fe63f896d8e3ed6befbeeb1abbc8143aaed69c36cf3b5b8adec37d5947477"
+    },
+    "badge-leaf.png": {
+      "bytes": 73599,
+      "blob": "8e120eb115c759cefae7e2a95451dd8804b91cb2",
+      "sha256": "3424096d0079506536af068cafc09cc24623365ff27ba86ce457becc4a9a7631"
+    },
+    "badge-lotus.png": {
+      "bytes": 72380,
+      "blob": "a03c8252d5a0116098e6a1f9336d3e7ea6a0ce93",
+      "sha256": "bdf4d5d6a72887d44a9897fb6d797d6569ba5927dd687f877b1028ec19bfd8f4"
+    },
+    "badge-stones.png": {
+      "bytes": 69807,
+      "blob": "80ed86abc863503a48574cebee78a8b8a1faeca2",
+      "sha256": "c9cd16ad17c3a343cae1d39edf8b44532e4a15207bbb87e4f3afdf98511c69dc"
+    },
+    "badge-torii.png": {
+      "bytes": 63432,
+      "blob": "12e822b6fd77a4ce726063885ec0f61410dbeb8f",
+      "sha256": "a680c4074fb39e0d7550e6404cfc3d24065694561bb483091ff095afb64cbc4d"
+    },
+    "bamboo.png": {
+      "bytes": 245579,
+      "blob": "8b3ee1960ec5b5c8fe2b73e73fb30d0c636186d4",
+      "sha256": "12294663d752e4fa3a8109a101d734b24800438a5eaa7c2fbcc4422565be0583"
+    },
+    "board-19x19.png": {
+      "bytes": 1338493,
+      "blob": "fa4d1032837365444aeb0fd91b4bde8914c2c42d",
+      "sha256": "d4289834ebacf34da1585ec1457cce7c8a47b2f378187fdf3e266ab1229b76bc"
+    },
+    "bonsai.png": {
+      "bytes": 290003,
+      "blob": "c45454012920f0ab6e85cadcd5436deb98d9b24e",
+      "sha256": "3fec5b10e4b3110a3b78dc2033b9fdf6192d7bfae150ba716b3351af053bc01e"
+    },
+    "bowl-black.png": {
+      "bytes": 84741,
+      "blob": "326f8781b8044e65d0b671b0b5943e246eaa2639",
+      "sha256": "08f22073393323dfa024cfeafa9bb037256f5e6efc7c25c0862aac31deb99208"
+    },
+    "bowl-lid-dark.png": {
+      "bytes": 59894,
+      "blob": "eca79255315799cc60bee585cdabd6f8553d4a99",
+      "sha256": "48ced1a98528e34b171ee52d664d0ea31df8f551370794ab2beb679947d51f32"
+    },
+    "bowl-lid-light.png": {
+      "bytes": 54853,
+      "blob": "8f7c1380e007bab62d9a5692e2a2b25c317d32cc",
+      "sha256": "4d7ec21e7335a0219085784f450dfcef3811569edaf1850a10e4192aba095f3a"
+    },
+    "bowl-white.png": {
+      "bytes": 85734,
+      "blob": "a2cc8211b3d80e7b596607e463b4b337b921edda",
+      "sha256": "e4b53ea821b469ff8d29766cce20889cd4372cbea88556f2d5cb7320da7814a1"
+    },
+    "brushstroke-lower.png": {
+      "bytes": 82188,
+      "blob": "29544e405f60497f03d21ba121d737938cc3304c",
+      "sha256": "1d5cb9fb1f39005585f9387396981369288f52cfe143af081007c4e1b97ee553"
+    },
+    "brushstroke-upper.png": {
+      "bytes": 101913,
+      "blob": "69957d71518e4067dda50cc031605dde8eb911c6",
+      "sha256": "74aa3c638253c357f3e21f2b0d3e45ac0b730672b210708698ddb962e888fae9"
+    },
+    "button-gold-bright.png": {
+      "bytes": 27192,
+      "blob": "5636488d178fa29eef0f395a4aea102d5cbb1068",
+      "sha256": "f98f0eea90b3c0856a19b3fe26848f65bf6b004075d6524688644d91eef323c4"
+    },
+    "button-gold-muted.png": {
+      "bytes": 27044,
+      "blob": "c0b90a967338c9c21acf7a9e20a8caa357af0c75",
+      "sha256": "a391f507ef3e7c792f7c647c0fb45d7dc5cacc4f45846e4d655aa221fdd51774"
+    },
+    "button-gold-normal.png": {
+      "bytes": 29180,
+      "blob": "96e2db00978a90618d31b6bf23b837a1000841ca",
+      "sha256": "c057db5d489bc7f5a97f8fc8bcc82cd9478c3b9bdcf357fa977db3a9e87f3dd8"
+    },
+    "button-primary-bright.png": {
+      "bytes": 30239,
+      "blob": "3d641c24a74bb4448f38e99b7bb598a49b7a007f",
+      "sha256": "cde689766f36ec6c1ab11d2c8a30c6ae5cc3f8e5dc00ad0ca5b9de6fbf28ef73"
+    },
+    "button-primary-muted.png": {
+      "bytes": 25536,
+      "blob": "5d29ee71350c2dff7df48d0a4fe53dadafe818f8",
+      "sha256": "b3240a941ada5ce96619223efdbb7288decd170f07149e41ae032c7acc0e6081"
+    },
+    "button-primary-normal.png": {
+      "bytes": 29548,
+      "blob": "5538832a5bb357de2dabc424ec596e6ce1bce827",
+      "sha256": "d45e950fa6ee96c9c2fb5010385692023dc36f3a74d1c187995b922bdf2faa02"
+    },
+    "button-secondary-bright.png": {
+      "bytes": 25347,
+      "blob": "0b59b3377e921b0175723f04c619d3e32686be99",
+      "sha256": "9ffef2b511e40078353bc165a8ca291b51cebc50ede7657498ed5e59404dd8ab"
+    },
+    "button-secondary-muted.png": {
+      "bytes": 23366,
+      "blob": "f977e3423ec549d18e749c6a008f18b2e71eaa11",
+      "sha256": "9cb114d3cc6c20c1f1cc2b9533334e502d263fa2df51856d6bcbde4b62242442"
+    },
+    "button-secondary-normal.png": {
+      "blob": "a287bd51896b77e803eee1b38476b56b334e0b2d",
+      "bytes": 132936,
+      "sha256": "6cf9abd0ef4912be5fba225cbe5a3a536e0e13f5e5051b46459c633396f92df5"
+    },
+    "cannabis-leaf.png": {
+      "bytes": 48049,
+      "blob": "9e8f9e83be063f6c7c6803af5870dcf0c22629bf",
+      "sha256": "5f4c0ebc2076f44183fc8a7ae10b10fbac568e7fef41f5942fb91e1373b0d184"
+    },
+    "cloud-cream-small.png": {
+      "bytes": 31017,
+      "blob": "0b08cabd09a723ce43f28668f0f88b067d02e617",
+      "sha256": "081f21269c6b90360084e690e059a64c0e17bcb02e01231b387e07433c63f41f"
+    },
+    "cloud-cream.png": {
+      "bytes": 39124,
+      "blob": "61c9298b6fabd352f381f4ffb693cbf70aaa5d69",
+      "sha256": "2e8a0b40472accc6038108d081d7daadee24250cef7b317b20b00804f4494a8a"
+    },
+    "cloud-gold.png": {
+      "blob": "92c99f05da69aaf1d0d84e0236abb86bc14bdfd8",
+      "bytes": 116596,
+      "sha256": "94901276e9522fa853fbd7d12368845909280770f1ff1c62802d9b45587980bc"
+    },
+    "cloud-green.png": {
+      "blob": "8c77a3d8d544d01c7c381966de6b5845e3f70e59",
+      "bytes": 111151,
+      "sha256": "97a28b02ad144366b75fb72bd99727034e510c3798b5a9f618e7e0e47292c371"
+    },
+    "cushion-blue.png": {
+      "bytes": 306570,
+      "blob": "2058fbf734d4a5c361bc5922c30b7fe7252dc6fa",
+      "sha256": "9b6ec7f53301ba830dc725467a4c64a3498233f2ff45b927489b15fd900fb05e"
+    },
+    "cushion-green.png": {
+      "bytes": 292470,
+      "blob": "63e63536809200ae300b0a1dda8625e166306f93",
+      "sha256": "896d0926cd5bf999f28aca27f46c229b97f87078561a7d3d34b854a0e9a80471"
+    },
+    "divider-ornate.png": {
+      "blob": "3c08fd2396db9c379a6519d0540c1bfecc06ca4d",
+      "bytes": 183909,
+      "sha256": "3d0a0b597796d5ec869c479351faec4f040f33e2df2956c6ceb54dc72ee1f1c4"
+    },
+    "go-wallpaper.png": {
+      "bytes": 2570517,
+      "blob": "1e238c0a244746a73ab38d2cabd00f026c1de935",
+      "sha256": "d6e651683bd28632f4c9aa39fac16c01da4cbb3ca8961c11df0c9dd572e12153"
+    },
+    "icon-add-player.png": {
+      "bytes": 45250,
+      "blob": "e0ab77e24a1e3f8ccb4bae9817fc421d3a209eb3",
+      "sha256": "b3fea497d0fe989662be5870dbdb5648f64ec138ce9529d59751c1614212bb28"
+    },
+    "icon-cancel.png": {
+      "bytes": 42927,
+      "blob": "12bfe9adcd07dc40be96af6a4ca8466b50c4c84c",
+      "sha256": "36c8b450810153b9d4630966c6d86f7e4832d2ff0197c1651990486f9f118192"
+    },
+    "icon-chat.png": {
+      "bytes": 47285,
+      "blob": "88d4efabd2fb1845fe06d6f28d8eee76fa130d7d",
+      "sha256": "84da919d4dc7760782cc435ed3e03cd06e18aa61bcce90c20edf40e755143e53"
+    },
+    "icon-confirm.png": {
+      "bytes": 37039,
+      "blob": "0fca126b5754c3f900f98540ccc9b3888b83c003",
+      "sha256": "7ae4da2abd7eea2c46722a4053116683aab776632faa0c820bd50c1543d634e4"
+    },
+    "icon-handshake.png": {
+      "bytes": 52737,
+      "blob": "f52a1ffc68a9920a719fdefd4ab6fac19f6bb966",
+      "sha256": "348c29eb2a3b5f42ef4f11ff0cc6b3f1089bd2251afca7317a3b3d46884a9033"
+    },
+    "icon-notification.png": {
+      "bytes": 46903,
+      "blob": "3ffc8995dde79298b41640e80b1bfa3b872e417e",
+      "sha256": "1706796122a6e45f576fdb079526bce09ec044f42c14b0d5a7c21816eeb541d4"
+    },
+    "icon-options.png": {
+      "bytes": 43395,
+      "blob": "38d8669925e544a10cff07d8057f563a7a969135",
+      "sha256": "b1a7d207f8a0437f7a08858823a72e088c43cb0a02fecd747d11c3c06a0c7d9e"
+    },
+    "icon-play.png": {
+      "bytes": 37683,
+      "blob": "71f1237d713c875b235728625a4840aa47a9e949",
+      "sha256": "dbaebd66d44942d84232597179ba11eff527a6266502907ab383d17d47a54e6a"
+    },
+    "icon-players.png": {
+      "bytes": 46839,
+      "blob": "bfc75a2916b59a48cd049f46d98e4c32a77b3887",
+      "sha256": "99b4cc30f88f39bc75aa50c27a088efe78f4c899802e551cd087d42ba1f4aafd"
+    },
+    "icon-resign.png": {
+      "bytes": 38982,
+      "blob": "a2302690aaae142221e006d128c6c8cda3502bad",
+      "sha256": "92723b5878221167851709be2dcafbbcba447543a8c256d1fda2a9e648dd0fb9"
+    },
+    "icon-score.png": {
+      "bytes": 40172,
+      "blob": "ccc30838cee3ae5365bf4362cddf57f625cc5494",
+      "sha256": "1392aeedb153447e7de94ff087e2c2995d7e3a126f7b09306bcdc4c5e8ba9b64"
+    },
+    "icon-settings.png": {
+      "bytes": 45513,
+      "blob": "c3ca38ae43dc9caabc94b9101bfa06b8b9a5f9ab",
+      "sha256": "9d2b7cba0aaea866668bb22bd1cf19eb444120a8b82f5e3438d456e69b73bf6e"
+    },
+    "icon-star.png": {
+      "bytes": 44989,
+      "blob": "17a92d57deda23515ed1ad5ec9c6f1e158084326",
+      "sha256": "836a4ef7f098e2028bf5cbcd451227f12897f670f4db6754fb6b909369505926"
+    },
+    "icon-trophy.png": {
+      "bytes": 45601,
+      "blob": "d5a73876b18261b404b4cdfc6213072c9b1b27ed",
+      "sha256": "b22db95f951cf1441bf330f33e19ce38dff05ef0c5c2ab28115c90da858fbddb"
+    },
+    "icon-undo.png": {
+      "bytes": 43058,
+      "blob": "fcd5ff42d50cdfdb5a378425163f494423d53e94",
+      "sha256": "3518498a70bc882dd8a8ed17ce8795c9a03775c7c8ad7b6135a104312c5fb739"
+    },
+    "incense-burner.png": {
+      "bytes": 157594,
+      "blob": "26dfb5cb28e878391de3531de368e377343e01f1",
+      "sha256": "75e3dd479f712e70340ac96d4a90255882b82f278c4008a9343d3ed37628185f"
+    },
+    "lantern-round.png": {
+      "bytes": 140277,
+      "blob": "abb580066264d9c36f95cd9ded3f8ddbd2a53db6",
+      "sha256": "8a4f60429010535b742fa4a753f02121566212c6e6447d9bf1fc6bfb3c00236f"
+    },
+    "lantern-tall.png": {
+      "bytes": 118222,
+      "blob": "e361255ff627ad0df8f993a1f9b5a2513da3ce7c",
+      "sha256": "77d084160004f16ee8e823901d85b52e585549c109db35e10180f20db3dc71aa"
+    },
+    "mount-fuji.png": {
+      "bytes": 200178,
+      "blob": "a5565523b1e51f23b5a2e7398666ee7c20368ed0",
+      "sha256": "af6ad24e98e15223f784edca25e5cbaec14dce52626b00d6f7e01119d1cecaca"
+    },
+    "pagoda-garden.png": {
+      "bytes": 262090,
+      "blob": "935143c1e69623f2dd0186443bd0f15c2112a4ca",
+      "sha256": "98274122041b3ad5307fdc276bf597654af78249f49c088332804752f777ae56"
+    },
+    "panel-chat.png": {
+      "bytes": 168725,
+      "blob": "591b6305e67566b0aa3ae243bf09562b6309e1ba",
+      "sha256": "2ca2f277cfe026f654b52415ccdf71d8b8957c5f9605a9280e03c5adea2f1e6c"
+    },
+    "panel-players.png": {
+      "bytes": 207042,
+      "blob": "4bdf38452a89dbdad8d06c26b679b3eef2f39031",
+      "sha256": "185779d029ed990f773d5034041adca7686ff2104a32363b44d87f2f111c8ee1"
+    },
+    "sakura-branch.png": {
+      "bytes": 196971,
+      "blob": "6701fd773f739f7bc9a4717e956ee48a9c3b2a1a",
+      "sha256": "f6113c31554db2b9b6f3e18584503439029063ed1ddf096a2a109a1d81c1b0f9"
+    },
+    "shoji-fuji.png": {
+      "bytes": 190090,
+      "blob": "35275e7c4e76b83ccde48193c3dc371eeda70dd6",
+      "sha256": "1f6c447da859a38c5e96e4a16bce5d68340c7e68fb9f66fe84de8fb4286a6e03"
+    },
+    "shoji-plain.png": {
+      "bytes": 163726,
+      "blob": "e48b3c1788b668b1c5d164c4b631be5eb0e83e41",
+      "sha256": "2737ef1c5cc7c5ec1368dce2e38c37af02c1edc95aafde05f375a984ff549d17"
+    },
+    "stone-black.png": {
+      "bytes": 50959,
+      "blob": "7c294ddca4e35f71ce6cacd9d091658de0d8db9c",
+      "sha256": "14e8816a7db31fa5e48b6ee53dee23d792c3a9925e348dd50d7f9d53f0066347"
+    },
+    "stone-white.png": {
+      "bytes": 45519,
+      "blob": "68ef140ba607c8076c815c3adbb48b472c26837b",
+      "sha256": "91d0cf92a0d901e4ecea309b94f2d337db9c697236c7855f99fd253ada1a36ba"
+    },
+    "tatami-bordered.png": {
+      "bytes": 235232,
+      "blob": "0787e10a63c3644ecfa46882e13d67d7a821998e",
+      "sha256": "49ac314a1b5174bc776e1e2246f653a1547269a253a37c491d2e385f26341ea5"
+    },
+    "tatami-plain.png": {
+      "bytes": 97209,
+      "blob": "66f6628f4c79c1437df528d491829b34954b19a9",
+      "sha256": "3a566cddbd89b2e130628cf1aa78ca0b30743739fe189bd3ffb65009e08aa3d2"
+    },
+    "tea-cup-dark.png": {
+      "bytes": 50781,
+      "blob": "faa7c2c7af33f53d64470fb31d454a26f9dc4dbe",
+      "sha256": "7a3e75c41ab2d5a29826f94cee5efcae24a8c39af1fa66b2c3c05550dd68d8c3"
+    },
+    "tea-cup-white.png": {
+      "bytes": 56264,
+      "blob": "d9b401de47ca8a03a63a57d53fb7d240b934c38a",
+      "sha256": "7c6f9ed03feeeb89a22cf15ec4b882f049d9d56f1ac3655fb80a442125b6c662"
+    },
+    "teapot.png": {
+      "bytes": 100530,
+      "blob": "cf2805027fd3f3a0a480c2cba718006ae27b6132",
+      "sha256": "29c41196a77562ef88335dde17da0d79d2766635427a2392ffaafb06a6273949"
+    },
+    "torii-garden.png": {
+      "bytes": 258191,
+      "blob": "dde5434051994c960f840f0542fc857a241edf55",
+      "sha256": "cebd178612f60cdcfbb2f7848ea48fcdeec0c9b5809c79bbe3a176d2964c61b6"
+    },
+    "wave-green.png": {
+      "bytes": 46335,
+      "blob": "aa98ce6480ce5a8e3de64b34da9633cd8e923ecd",
+      "sha256": "25e19d66c35d63bdce8d445bd7020897f4c5137fc79cf7aaea5e9933421aa6f6"
+    },
+    "wood-lattice-horizontal.png": {
+      "bytes": 33095,
+      "blob": "29bc5c23054ee4c98c967b198e3579417e244eb7",
+      "sha256": "15b8eae7659818b655d9db312738415f3b96291546ccd24a85feffe5ee866be6"
+    },
+    "wood-lattice-vertical.png": {
+      "bytes": 94385,
+      "blob": "ef34dc99dc16c45f39941dfa076282d6a994e86b",
+      "sha256": "9a80ab02e369c5823c321b0e9c17916f062a7ce782a9dc473f8578a3f7fc2fa6"
+    },
+    "go-logo.png": {
+      "blob": "5d32172656720df2bcfddb1e23469c63b4db3992",
+      "bytes": 1747512,
+      "sha256": "3e41ff028e1bea574a1dcde2889df9e142a2bbd269515fb68ab1962d55e2c3a4"
+    }
+  },
+  "budgets": {
+    "compressed": 16777216,
+    "decoded": 268435456
+  },
+  "board": {
+    "size": 19,
+    "coordinates": "ABCDEFGHJKLMNOPQRST",
+    "starIndices": [
+      3,
+      9,
+      15
+    ],
+    "width": 1024,
+    "height": 1024,
+    "firstIntersection": 71,
+    "spacing": 49
+  },
+  "visualReview": {
+    "board": "19 labeled columns A–T excluding I; 19 labeled rows 1–19 on both edges; 9 star points",
+    "wallpaper": "Japanese lounge with no board, stones, logo or interface",
+    "stones": "Black/white distinct and legible on board at intersection spacing",
+    "basis": "Original pinned board, wallpaper, contact sheet and stone composite visually reviewed; selected logo 15 supplied by owner; minor decorative crop refinement remains a GO-2 visual integration item."
+  }
+}

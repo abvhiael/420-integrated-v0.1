@@ -67,11 +67,11 @@ def test_m6a_real_database_ledger_and_restart_reconciliation():
     if not dsn: pytest.skip("PostgreSQL integration fixture required")
     with psycopg.connect(dsn) as conn:
         observed=migration.validate_ledger(conn)
-        assert len(observed)==32
+        assert len(observed)==33
         assert migration.interrupted_upgrade_gate(conn,operator_approved=True)["rollback_allowed"] is False
     # Separate connection proves committed migration state is visible across restart/reconnect.
     with psycopg.connect(dsn) as conn:
         assert migration.validate_ledger(conn)==observed
-        assert migration.deployment_gate(conn,serving_version=32,operator_approved=True)["can_promote"]
+        assert migration.deployment_gate(conn,serving_version=33,operator_approved=True)["can_promote"]
         with pytest.raises(migration.LifecycleBlocked,match="ROLLING_COMPATIBILITY_NOT_PROVEN"):
             migration.deployment_gate(conn,serving_version=29,operator_approved=True)

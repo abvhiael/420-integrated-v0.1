@@ -438,13 +438,13 @@ def ready():
             if current is None:
                 raise HTTPException(503,"SCHEMA_NOT_MIGRATED")
             records=c.execute("SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()
-            if [row[0] for row in records]!=list(range(1,33)):
+            if [row[0] for row in records]!=list(range(1,34)):
                 raise HTTPException(503,"SCHEMA_VERSION_MISMATCH")
     except psycopg.Error:
         # A database outage or connection exhaustion is not a ready API.
         # Never leak DSNs, SQL statements, hostnames or credentials to probes.
         raise HTTPException(503,"DATABASE_UNAVAILABLE") from None
-    return {"status":"ready","transactions_enabled":False,"schema_version":32}
+    return {"status":"ready","transactions_enabled":False,"schema_version":33}
 
 
 class GuestMessageInput(BaseModel):
@@ -4616,3 +4616,42 @@ def operator_synchronization_readiness(authorization:str|None=Header(None)):
                 from fastapi.responses import JSONResponse
                 return JSONResponse(status_code=503,content={"ready":False,"alerts":result["alerts"]})
             return {"ready":True}
+
+
+# R16: private canonical Arbitration consumer; Pay remains a separate authority.
+class ArbitrationIntentInput(BaseModel):
+    claim_hash:str=Field(pattern="^0x[0-9a-f]{64}$")
+    remedy_hash:str=Field(pattern="^0x[0-9a-f]{64}$")
+
+@app.post("/v1/bnb/reservations/{reservation_id}/arbitration/intent")
+def arbitration_intent(reservation_id:UUID,payload:ArbitrationIntentInput,
+    authorization:str|None=Header(None),x_arbitration_proof:str|None=Header(None)):
+    import arbitration_runtime
+    session=session_proof(authorization)
+    if not x_arbitration_proof:raise HTTPException(401,"ARBITRATION_PROOF_REQUIRED")
+    claims=verify_authority(x_arbitration_proof,"BNB_ARBITRATION","case-intent",subject=session["subject"])
+    with db() as c:
+        fence_session(c,session)
+        actor=session["subject"]
+        return arbitration_runtime.prepare(c,reservation_id,actor,claims,payload.claim_hash,payload.remedy_hash)
+
+@app.post("/v1/bnb/internal/arbitration/reservations/{reservation_id}/observation")
+def arbitration_observation(reservation_id:UUID,x_arbitration_proof:str|None=Header(None)):
+    import arbitration_runtime
+    if not x_arbitration_proof:raise HTTPException(401,"ARBITRATION_PROOF_REQUIRED")
+    claims=verify_authority(x_arbitration_proof,"BNB_ARBITRATION","case-observation")
+    with db() as c:
+        return arbitration_runtime.ingest(c,reservation_id,claims)
+
+@app.get("/v1/bnb/reservations/{reservation_id}/arbitration")
+def arbitration_cases(reservation_id:UUID,authorization:str|None=Header(None)):
+    import arbitration_runtime
+    session=session_proof(authorization)
+    with db() as c:
+        fence_session(c,session)
+        actor=session["subject"]
+        _,guest,host,_=arbitration_runtime.reservation(c,reservation_id)
+        if actor not in (guest,host):raise HTTPException(404,"NOT_FOUND")
+        rows=c.execute("SELECT observation FROM bnb_arbitration_case WHERE reservation_id=%s ORDER BY chain_id,case_id",(reservation_id,)).fetchall()
+    return {"cases":[{k:r[0][k] for k in ("case_id","chain_id","state","round","revision","ruling_hash","outcome_code")} for r in rows],
+            "financial_authority":False}

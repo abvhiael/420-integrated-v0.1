@@ -191,6 +191,8 @@ def test_append_only_upgrade_seeds_existing_revision_without_fabricating_history
         c.execute('SET LOCAL ROLE bnb_owner')
         c.execute('DROP FUNCTION bnb_current_legal_authority(uuid)')
         c.execute('DROP VIEW bnb_current_property_controller')
+        c.execute('DROP TABLE bnb_arbitration_receipt,bnb_arbitration_case')
+        c.execute('DELETE FROM bnb_schema_migration WHERE version=33')
         c.execute('DROP TABLE bnb_property_controller_revision')
         c.execute('DROP TABLE bnb_refund_allocation,bnb_economic_authority_revision')
         c.execute('DELETE FROM bnb_schema_migration WHERE version=32')
@@ -203,7 +205,7 @@ def test_append_only_upgrade_seeds_existing_revision_without_fabricating_history
         pid=property_row(c)
         c.execute("""INSERT INTO bnb_discovery_projection(property_id,revision,source_digest,payload)
             VALUES(%s,7,'historical',%s::jsonb)""",(pid,json.dumps({'property_id':str(pid),'visible':False,'property_version':1})))
-    with psycopg.connect(**migrator) as c:assert production.controlled_migration(c)==32
+    with psycopg.connect(**migrator) as c:assert production.controlled_migration(c)==33
     with connect() as c:
         assert [(r['cursor'],r['revision']) for r in feed.page(c,'search')['items']]==[(1,7)]
         assert c.execute('SELECT count(*) FROM bnb_discovery_consumer').fetchone()==(0,)

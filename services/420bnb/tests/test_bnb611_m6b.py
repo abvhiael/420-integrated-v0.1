@@ -20,7 +20,7 @@ def contracts():
     compose=(ROOT/"compose.production.yml").read_text()
     release_config={"schema":"420.bnb.release.v1","release_sha":"a"*40,
         "images":{name:"registry.example/"+name+"@sha256:"+"b"*64 for name in ("api","web","ingress","worker")},
-        "migration_version":32,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
+        "migration_version":33,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
         "rollback_policy":{"automatic_database_down_migration":False,
             "restore_requires_verified_backup":True,"previous_binary_requires_compatibility_proof":True},
         "approval":{"independent_operator_verified":False,"live_accepted":False}}
@@ -70,7 +70,7 @@ def test_faults_cannot_cross_integrated_gate(contracts,fault):
         assert not monitor["ready"] and "DATABASE_UNAVAILABLE" in monitor["alerts"]
 
 def test_recovery_objectives_and_privacy_do_not_override_authority():
-    result=rehearsal.evaluate(rehearsal.Observation("consumer_recovery",10,0,0,2,2,32,True))
+    result=rehearsal.evaluate(rehearsal.Observation("consumer_recovery",10,0,0,2,2,33,True))
     assert result["rehearsal_pass"] and not result["live_accepted"]
     assert not result["production_recovery_authorized"]
     incident=signals.sanitized_event(category="incident",request_id="a"*32,

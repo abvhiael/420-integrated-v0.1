@@ -154,6 +154,7 @@ await publishHeartsArt(root,out);
 await publishGoArt(root,out);
 await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));
 await cp(resolve(root,'hearts.css'),resolve(out,'hearts.css'));
+await cp(resolve(root,'go.css'),resolve(out,'go.css'));
 // Word Salad: publish only explicit, validated approved PNG artwork.
 for(const asset of SALAD_ART){
  const relative='assets/games/word-salad/'+asset;

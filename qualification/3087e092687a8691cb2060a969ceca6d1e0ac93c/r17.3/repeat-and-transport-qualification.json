@@ -1,0 +1,66 @@
+{
+  "schema": "420.bnb.r17.3.followup.v1",
+  "observed_date": "2026-12-19",
+  "source_release_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+  "main_observed": "52fa5d30f13640630abc6249eb268ebf4821dcf3",
+  "prior_receipt_commit": "49cbd26c8d21212f1af4826d0a7e8384aee2e323",
+  "provider": "Neon",
+  "project_id": "hidden-base-65618826",
+  "branch_id": "br-royal-hat-bnunoggq",
+  "database": "bnb",
+  "compute_id": "ep-curly-poetry-bnygsbt7",
+  "canonical_fixture_zip_sha256": "cd569e67ca7cdf7e9f029a56c7df753417cba5e21999533af8960f9499b9db23",
+  "canonical_inventory_sha256": "48871c5b5679d3db3d57f9e13560f9bbd539ccdfdcc2358373b58e4bf69c2e40",
+  "repeat_migration": {
+    "scope": "Actual operational SQL, equivalent fully-applied ledger reconciliation path; not packaged Python invocation",
+    "role": "bnb_migrator",
+    "effective_role": "bnb_owner",
+    "advisory_lock": 420214,
+    "attempts": 2,
+    "each_exact_33_row_inventory_match": true,
+    "new_migrations_each": 0,
+    "applied_at_unchanged_each": true,
+    "final_runtime_snapshot_unchanged": true,
+    "first_applied_at": "2026-12-19 23:19:48.140779+00",
+    "last_applied_at": "2026-12-19 23:20:47.885271+00"
+  },
+  "transport": {
+    "provider_compute_active": true,
+    "connector_session_current_user": "bnb_migrator",
+    "server_version": 160016,
+    "connector_pg_stat_ssl": false,
+    "local_direct_dns_error": "gaierror [Errno -3] Temporary failure in name resolution",
+    "local_psycopg_available": false,
+    "local_psql_available": false,
+    "local_docker_available": false,
+    "verify_full_witness": false,
+    "scram_channel_binding_witness": false,
+    "production_tls_guard_preserved": true
+  },
+  "deployment": {
+    "render_services_found": 5,
+    "bnb_service_found": false,
+    "approved_blueprints_found": 0,
+    "bnb_workflows_found": 0,
+    "approved_operational_host_established": false,
+    "approved_secret_manager_mounts_established": false,
+    "separate_read_only_live_mounts_verified": false,
+    "packaged_production_database_validation_executed": false
+  },
+  "release": {
+    "official_testnet_manifest": "404 at developer-hub/manifests/testnet.json on main",
+    "candidate_schema_compatible": true,
+    "independently_approved_immutable_release_compatible": null
+  },
+  "status": "OPEN; SQL ledger repeat reconciliation passed; direct production transport, secret mounts and independent approved release acceptance blocked",
+  "ci": {
+    "manual_dispatches": 0,
+    "implementation_changes": 0,
+    "archive_only": true
+  },
+  "activation": {
+    "booking_enabled": false,
+    "travel_bnb_booking": false,
+    "financial_execution": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "cross_release_rollback_accepted": false,
+  "official_testnet_accepted": false,
+  "run_attempt": 1,
+  "run_id": 50540860814,
+  "schema": "420.bnb.r17.qualification.v1",
+  "scope": "isolated_ci_only",
+  "source_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+  "suites": {
+    "rehearsal": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "780151a4e64750b649b3f9cce1ae19e47ebda982d17393655f8f386fdae706c3",
+      "skipped": 0,
+      "tests": 1
+    },
+    "release": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "51dbcb6bb2a6a1878dd6a9f002c6385c0bd383e6478bdcd57cf5320bab578917",
+      "skipped": 0,
+      "tests": 75
+    }
+  },
+  "tests_passed": 76,
+  "workflow_ref": "abvhiael/420-integrated-v0.1/.github/workflows/bnb-r17-deployment.yml@refs/pull/1729/merge",
+  "workflow_sha": "2295fe70c224494cbaf186e5a9c8be1ef761f8f3"
+}

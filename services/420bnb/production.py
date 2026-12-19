@@ -20,7 +20,7 @@ PREFIXES = (
     "BNB_JURISDICTION_AUTHORITY", "BNB_COMPLIANCE_AUTHORITY",
     "BNB_GUEST_ELIGIBILITY", "BNB_GUEST_REVIEW", "BNB_REPUTATION", "BNB_ARBITRATION",
 )
-IMAGE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9./_-]*@sha256:[0-9a-f]{64}\Z")
+IMAGE = re.compile(r"(?:[a-zA-Z0-9][a-zA-Z0-9.-]*:[0-9]{1,5}/)?[a-zA-Z0-9][a-zA-Z0-9./_-]*@sha256:[0-9a-f]{64}\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 

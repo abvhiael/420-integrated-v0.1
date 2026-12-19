@@ -13,10 +13,28 @@ MIGRATIONS = Path(__file__).resolve().parent / "migrations"
 LOCK_KEY = 420214
 
 
-def apply(connection, *, directory=MIGRATIONS):
+def migration_inventory(directory=MIGRATIONS):
     files = sorted(directory.glob("[0-9][0-9][0-9]_*.sql"))
     if not files or [int(p.name[:3]) for p in files] != list(range(1, len(files)+1)):
         raise RuntimeError("MIGRATION_SEQUENCE_INVALID")
+    return [(i, p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+            for i, p in enumerate(files, 1)]
+
+
+def verify_inventory(connection, *, directory=MIGRATIONS):
+    """Read-only exact release reconciliation; count equality is insufficient."""
+    expected = migration_inventory(directory)
+    actual = connection.execute(
+        "SELECT version,filename,sha256 FROM public.bnb_schema_migration ORDER BY version"
+    ).fetchall()
+    if actual != expected:
+        raise RuntimeError("MIGRATION_DRIFT")
+    return len(expected)
+
+
+def apply(connection, *, directory=MIGRATIONS):
+    inventory = migration_inventory(directory)
+    files = [directory / name for _, name, _ in inventory]
     with connection.transaction():
         connection.execute("SELECT pg_advisory_xact_lock(%s)", (LOCK_KEY,))
         connection.execute("""CREATE TABLE IF NOT EXISTS bnb_schema_migration (

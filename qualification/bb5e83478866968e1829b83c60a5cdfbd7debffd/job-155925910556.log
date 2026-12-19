@@ -1,0 +1,1278 @@
+﻿2026-12-19T20:08:50.3618441Z Current runner version: '2.338.2'
+2026-12-19T20:08:50.3649300Z ##[group]Runner Image Provisioner
+2026-12-19T20:08:50.3650456Z Hosted Compute Agent
+2026-12-19T20:08:50.3651261Z Version: 20261111.635
+2026-12-19T20:08:50.3652127Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T20:08:50.3653202Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T20:08:50.3654058Z Worker ID: {b1f014a3-8c46-4466-9afe-10fd05b1216c}
+2026-12-19T20:08:50.3655072Z Region: eastus
+2026-12-19T20:08:50.3655984Z Cloud: Azure
+2026-12-19T20:08:50.3656677Z ##[endgroup]
+2026-12-19T20:08:50.3658569Z ##[group]Operating System
+2026-12-19T20:08:50.3659361Z Ubuntu
+2026-12-19T20:08:50.3660143Z 24.04.5
+2026-12-19T20:08:50.3660847Z LTS
+2026-12-19T20:08:50.3661542Z ##[endgroup]
+2026-12-19T20:08:50.3662335Z ##[group]Runner Image
+2026-12-19T20:08:50.3663152Z Image: ubuntu-24.04
+2026-12-19T20:08:50.3663900Z Version: 20261129.29.1
+2026-12-19T20:08:50.3665636Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-19T20:08:50.3667959Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-19T20:08:50.3669335Z ##[endgroup]
+2026-12-19T20:08:50.3670744Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T20:08:50.3673122Z Contents: read
+2026-12-19T20:08:50.3673880Z Metadata: read
+2026-12-19T20:08:50.3674683Z ##[endgroup]
+2026-12-19T20:08:50.3677511Z Secret source: Actions
+2026-12-19T20:08:50.3678903Z Cache mode: write
+2026-12-19T20:08:50.3679825Z Prepare workflow directory
+2026-12-19T20:08:50.4389236Z Prepare all required actions
+2026-12-19T20:08:50.4476103Z Getting action download info
+2026-12-19T20:08:50.6833766Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T20:08:50.8306469Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-19T20:08:51.0500795Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T20:08:51.3616150Z Complete job name: deployment
+2026-12-19T20:08:51.4196434Z ##[group]Checking docker version
+2026-12-19T20:08:51.4208881Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-19T20:08:51.5063650Z '1.48'
+2026-12-19T20:08:51.5083158Z Docker daemon API version: '1.48'
+2026-12-19T20:08:51.5084451Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-19T20:08:51.5274682Z '1.48'
+2026-12-19T20:08:51.5288981Z Docker client API version: '1.48'
+2026-12-19T20:08:51.5294968Z ##[endgroup]
+2026-12-19T20:08:51.5297986Z ##[group]Clean up resources from previous jobs
+2026-12-19T20:08:51.5303661Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=f9ad50"
+2026-12-19T20:08:51.5468071Z ##[command]/usr/bin/docker network prune --force --filter "label=f9ad50"
+2026-12-19T20:08:51.5622336Z ##[endgroup]
+2026-12-19T20:08:51.5623190Z ##[group]Create local container network
+2026-12-19T20:08:51.5633497Z ##[command]/usr/bin/docker network create --label f9ad50 github_network_79b3116e1d4a4fbaa32eb9990f11e893
+2026-12-19T20:08:51.6167071Z 699a42900a7ebd233a87b97e9e8a4d3981ae1f97fbb26f5897a16a1b5aedfb14
+2026-12-19T20:08:51.6187436Z ##[endgroup]
+2026-12-19T20:08:51.6210233Z ##[group]Starting postgres service container
+2026-12-19T20:08:51.6228890Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-19T20:08:51.9706736Z 16: Pulling from library/postgres
+2026-12-19T20:08:52.0419098Z 95e67d9a68c4: Pulling fs layer
+2026-12-19T20:08:52.0419662Z 0347c1bf629e: Pulling fs layer
+2026-12-19T20:08:52.0419965Z 1ad96e3d26bb: Pulling fs layer
+2026-12-19T20:08:52.0420257Z dac87e3a267d: Pulling fs layer
+2026-12-19T20:08:52.0420533Z 3bf7f1cb790c: Pulling fs layer
+2026-12-19T20:08:52.0420815Z d80ce70e3038: Pulling fs layer
+2026-12-19T20:08:52.0421090Z fb4ee8d51eaf: Pulling fs layer
+2026-12-19T20:08:52.0421362Z 46f3d694b4cd: Pulling fs layer
+2026-12-19T20:08:52.0421632Z 457ef333867d: Pulling fs layer
+2026-12-19T20:08:52.0421952Z 7180a4f6598d: Pulling fs layer
+2026-12-19T20:08:52.0422612Z c00221385dfd: Pulling fs layer
+2026-12-19T20:08:52.0422902Z bae90a3284fe: Pulling fs layer
+2026-12-19T20:08:52.0423168Z 2189c7097eed: Pulling fs layer
+2026-12-19T20:08:52.0423431Z d80ce70e3038: Waiting
+2026-12-19T20:08:52.0423715Z fb4ee8d51eaf: Waiting
+2026-12-19T20:08:52.0423973Z 46f3d694b4cd: Waiting
+2026-12-19T20:08:52.0424217Z dac87e3a267d: Waiting
+2026-12-19T20:08:52.0424496Z 3bf7f1cb790c: Waiting
+2026-12-19T20:08:52.0424871Z bae90a3284fe: Waiting
+2026-12-19T20:08:52.0425256Z 2189c7097eed: Waiting
+2026-12-19T20:08:52.0425624Z c00221385dfd: Waiting
+2026-12-19T20:08:52.0426200Z 7180a4f6598d: Waiting
+2026-12-19T20:08:52.0702368Z 0347c1bf629e: Verifying Checksum
+2026-12-19T20:08:52.0703642Z 0347c1bf629e: Download complete
+2026-12-19T20:08:52.0905484Z 1ad96e3d26bb: Verifying Checksum
+2026-12-19T20:08:52.0906375Z 1ad96e3d26bb: Download complete
+2026-12-19T20:08:52.1110976Z dac87e3a267d: Verifying Checksum
+2026-12-19T20:08:52.1112058Z dac87e3a267d: Download complete
+2026-12-19T20:08:52.1510424Z 3bf7f1cb790c: Verifying Checksum
+2026-12-19T20:08:52.1511340Z 3bf7f1cb790c: Download complete
+2026-12-19T20:08:52.1523396Z 95e67d9a68c4: Verifying Checksum
+2026-12-19T20:08:52.1525261Z 95e67d9a68c4: Download complete
+2026-12-19T20:08:52.1531103Z d80ce70e3038: Download complete
+2026-12-19T20:08:52.1754997Z fb4ee8d51eaf: Download complete
+2026-12-19T20:08:52.1768103Z 46f3d694b4cd: Verifying Checksum
+2026-12-19T20:08:52.1769214Z 46f3d694b4cd: Download complete
+2026-12-19T20:08:52.2020527Z c00221385dfd: Verifying Checksum
+2026-12-19T20:08:52.2021855Z c00221385dfd: Download complete
+2026-12-19T20:08:52.2022517Z 7180a4f6598d: Download complete
+2026-12-19T20:08:52.2290698Z bae90a3284fe: Verifying Checksum
+2026-12-19T20:08:52.2316842Z bae90a3284fe: Download complete
+2026-12-19T20:08:52.2327235Z 2189c7097eed: Download complete
+2026-12-19T20:08:52.5577492Z 457ef333867d: Verifying Checksum
+2026-12-19T20:08:52.5578896Z 457ef333867d: Download complete
+2026-12-19T20:08:53.1031381Z 95e67d9a68c4: Pull complete
+2026-12-19T20:08:54.3748354Z 0347c1bf629e: Pull complete
+2026-12-19T20:08:54.6102753Z 1ad96e3d26bb: Pull complete
+2026-12-19T20:08:54.6844399Z dac87e3a267d: Pull complete
+2026-12-19T20:08:55.0768939Z 3bf7f1cb790c: Pull complete
+2026-12-19T20:08:55.1487397Z d80ce70e3038: Pull complete
+2026-12-19T20:08:55.1562147Z fb4ee8d51eaf: Pull complete
+2026-12-19T20:08:55.1634345Z 46f3d694b4cd: Pull complete
+2026-12-19T20:08:59.2833113Z 457ef333867d: Pull complete
+2026-12-19T20:08:59.3184389Z 7180a4f6598d: Pull complete
+2026-12-19T20:08:59.5002882Z c00221385dfd: Pull complete
+2026-12-19T20:08:59.5097920Z bae90a3284fe: Pull complete
+2026-12-19T20:08:59.5189823Z 2189c7097eed: Pull complete
+2026-12-19T20:08:59.5227614Z Digest: sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+2026-12-19T20:08:59.5240191Z Status: Downloaded newer image for postgres:16
+2026-12-19T20:08:59.5250747Z docker.io/library/postgres:16
+2026-12-19T20:08:59.5325629Z ##[command]/usr/bin/docker create --name 405c47a8c90243cea05437c348b8c93c_postgres16_b4dced --label f9ad50 --network github_network_79b3116e1d4a4fbaa32eb9990f11e893 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U bnb -d bnb" --health-interval 5s --health-timeout 5s --health-retries 12 -e "POSTGRES_USER=bnb" -e "POSTGRES_PASSWORD=test-only" -e "POSTGRES_DB=bnb" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-19T20:08:59.6929104Z 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:08:59.6956154Z ##[command]/usr/bin/docker start 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:08:59.9169678Z 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:08:59.9192861Z ##[command]/usr/bin/docker ps --all --filter id=3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-19T20:08:59.9351020Z 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5 Up Less than a second (health: starting)
+2026-12-19T20:08:59.9376380Z ##[command]/usr/bin/docker port 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:08:59.9523145Z 5432/tcp -> 0.0.0.0:5432
+2026-12-19T20:08:59.9526705Z 5432/tcp -> [::]:5432
+2026-12-19T20:08:59.9572190Z ##[endgroup]
+2026-12-19T20:08:59.9582794Z ##[group]Waiting for all services to be ready
+2026-12-19T20:08:59.9597010Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:08:59.9756832Z starting
+2026-12-19T20:08:59.9783556Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-19T20:09:01.9777378Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:09:01.9915089Z starting
+2026-12-19T20:09:01.9933389Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-19T20:09:06.2280651Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:09:06.2418904Z healthy
+2026-12-19T20:09:06.2451073Z postgres service is healthy.
+2026-12-19T20:09:06.2451744Z ##[endgroup]
+2026-12-19T20:09:06.2773615Z ##[group]Run actions/checkout@v4
+2026-12-19T20:09:06.2774117Z with:
+2026-12-19T20:09:06.2774333Z   ref: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:06.2774600Z   persist-credentials: false
+2026-12-19T20:09:06.2774838Z   repository: abvhiael/420-integrated-v0.1
+2026-12-19T20:09:06.2776972Z   token: ***
+2026-12-19T20:09:06.2777162Z   ssh-strict: true
+2026-12-19T20:09:06.2777341Z   ssh-user: git
+2026-12-19T20:09:06.2777528Z   clean: true
+2026-12-19T20:09:06.2777714Z   sparse-checkout-cone-mode: true
+2026-12-19T20:09:06.2777942Z   fetch-depth: 1
+2026-12-19T20:09:06.2778121Z   fetch-tags: false
+2026-12-19T20:09:06.2778301Z   show-progress: true
+2026-12-19T20:09:06.2778509Z   lfs: false
+2026-12-19T20:09:06.2778676Z   submodules: false
+2026-12-19T20:09:06.2778866Z   set-safe-directory: true
+2026-12-19T20:09:06.2779076Z   allow-unsafe-pr-checkout: false
+2026-12-19T20:09:06.2779454Z env:
+2026-12-19T20:09:06.2779807Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:09:06.2780145Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:06.2780557Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:09:06.2780917Z ##[endgroup]
+2026-12-19T20:09:06.7091271Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-19T20:09:06.7092636Z ##[group]Getting Git version info
+2026-12-19T20:09:06.7093193Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-19T20:09:06.7093881Z [command]/usr/bin/git version
+2026-12-19T20:09:06.7164893Z git version 2.56.1
+2026-12-19T20:09:06.7183405Z ##[endgroup]
+2026-12-19T20:09:06.7197127Z Temporarily overriding HOME='/home/runner/work/_temp/e112dae3-5ece-4a62-b325-5d0e626a1859' before making global git config changes
+2026-12-19T20:09:06.7198464Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T20:09:06.7202255Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-19T20:09:06.7252379Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-19T20:09:06.7256640Z ##[group]Initializing the repository
+2026-12-19T20:09:06.7261034Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-19T20:09:06.7346833Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T20:09:06.7347850Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T20:09:06.7348706Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T20:09:06.7349089Z hint: call:
+2026-12-19T20:09:06.7349536Z hint:
+2026-12-19T20:09:06.7349791Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T20:09:06.7350095Z hint:
+2026-12-19T20:09:06.7350351Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T20:09:06.7350782Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T20:09:06.7351104Z hint:
+2026-12-19T20:09:06.7351279Z hint: 	git branch -m <name>
+2026-12-19T20:09:06.7351475Z hint:
+2026-12-19T20:09:06.7351761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T20:09:06.7357379Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-19T20:09:06.7367717Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-19T20:09:06.7423280Z ##[endgroup]
+2026-12-19T20:09:06.7423805Z ##[group]Disabling automatic garbage collection
+2026-12-19T20:09:06.7428955Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T20:09:06.7480629Z ##[endgroup]
+2026-12-19T20:09:06.7481163Z ##[group]Setting up auth
+2026-12-19T20:09:06.7481731Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T20:09:06.7518326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T20:09:06.7933323Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T20:09:06.7981853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T20:09:06.8239378Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T20:09:06.8288056Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T20:09:06.8529358Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T20:09:06.8579929Z ##[endgroup]
+2026-12-19T20:09:06.8580390Z ##[group]Fetching the repository
+2026-12-19T20:09:06.8591438Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:36.4212400Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-19T20:09:36.4213343Z  * branch              45b0a174b09a6aba4ab56b0cc9bb203cf4306e93 -> FETCH_HEAD
+2026-12-19T20:09:36.4217878Z ##[endgroup]
+2026-12-19T20:09:36.4218200Z ##[group]Determining the checkout info
+2026-12-19T20:09:36.4220750Z ##[endgroup]
+2026-12-19T20:09:36.4227325Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T20:09:36.4293771Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T20:09:36.4335039Z ##[group]Checking out the ref
+2026-12-19T20:09:36.4339773Z [command]/usr/bin/git checkout --progress --force 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:37.4952777Z Updating files:  15% (2825/18568)
+2026-12-19T20:09:37.5171638Z Updating files:  16% (2971/18568)
+2026-12-19T20:09:37.5265728Z Updating files:  17% (3157/18568)
+2026-12-19T20:09:37.5353365Z Updating files:  18% (3343/18568)
+2026-12-19T20:09:37.6310354Z Updating files:  19% (3528/18568)
+2026-12-19T20:09:38.0920030Z Updating files:  20% (3714/18568)
+2026-12-19T20:09:38.1337497Z Updating files:  21% (3900/18568)
+2026-12-19T20:09:38.4541462Z Updating files:  22% (4085/18568)
+2026-12-19T20:09:38.4570481Z Updating files:  22% (4259/18568)
+2026-12-19T20:09:38.5275430Z Updating files:  23% (4271/18568)
+2026-12-19T20:09:38.5888996Z Updating files:  24% (4457/18568)
+2026-12-19T20:09:38.5943416Z Updating files:  25% (4642/18568)
+2026-12-19T20:09:38.6011146Z Updating files:  26% (4828/18568)
+2026-12-19T20:09:38.6249870Z Updating files:  27% (5014/18568)
+2026-12-19T20:09:38.6337018Z Updating files:  28% (5200/18568)
+2026-12-19T20:09:38.6427323Z Updating files:  29% (5385/18568)
+2026-12-19T20:09:38.6516370Z Updating files:  30% (5571/18568)
+2026-12-19T20:09:38.6604510Z Updating files:  31% (5757/18568)
+2026-12-19T20:09:38.6690376Z Updating files:  32% (5942/18568)
+2026-12-19T20:09:38.6772179Z Updating files:  33% (6128/18568)
+2026-12-19T20:09:38.6839342Z Updating files:  34% (6314/18568)
+2026-12-19T20:09:38.6929212Z Updating files:  35% (6499/18568)
+2026-12-19T20:09:38.7031155Z Updating files:  36% (6685/18568)
+2026-12-19T20:09:38.7129473Z Updating files:  37% (6871/18568)
+2026-12-19T20:09:38.7534674Z Updating files:  38% (7056/18568)
+2026-12-19T20:09:38.7643323Z Updating files:  39% (7242/18568)
+2026-12-19T20:09:38.7734806Z Updating files:  40% (7428/18568)
+2026-12-19T20:09:38.8078084Z Updating files:  41% (7613/18568)
+2026-12-19T20:09:38.8262261Z Updating files:  42% (7799/18568)
+2026-12-19T20:09:38.8366672Z Updating files:  43% (7985/18568)
+2026-12-19T20:09:38.8467492Z Updating files:  44% (8170/18568)
+2026-12-19T20:09:38.8564088Z Updating files:  45% (8356/18568)
+2026-12-19T20:09:38.8626560Z Updating files:  46% (8542/18568)
+2026-12-19T20:09:38.8691334Z Updating files:  47% (8727/18568)
+2026-12-19T20:09:38.8796532Z Updating files:  48% (8913/18568)
+2026-12-19T20:09:38.8929455Z Updating files:  49% (9099/18568)
+2026-12-19T20:09:39.3151715Z Updating files:  50% (9284/18568)
+2026-12-19T20:09:39.4698681Z Updating files:  51% (9470/18568)
+2026-12-19T20:09:39.7206106Z Updating files:  51% (9626/18568)
+2026-12-19T20:09:39.7425644Z Updating files:  52% (9656/18568)
+2026-12-19T20:09:39.7537335Z Updating files:  53% (9842/18568)
+2026-12-19T20:09:39.7628020Z Updating files:  54% (10027/18568)
+2026-12-19T20:09:39.7774461Z Updating files:  55% (10213/18568)
+2026-12-19T20:09:39.7867932Z Updating files:  56% (10399/18568)
+2026-12-19T20:09:39.7934936Z Updating files:  57% (10584/18568)
+2026-12-19T20:09:39.8035013Z Updating files:  58% (10770/18568)
+2026-12-19T20:09:39.8134379Z Updating files:  59% (10956/18568)
+2026-12-19T20:09:39.8254239Z Updating files:  60% (11141/18568)
+2026-12-19T20:09:39.8382114Z Updating files:  61% (11327/18568)
+2026-12-19T20:09:39.8468114Z Updating files:  62% (11513/18568)
+2026-12-19T20:09:39.8606660Z Updating files:  63% (11698/18568)
+2026-12-19T20:09:39.8698680Z Updating files:  64% (11884/18568)
+2026-12-19T20:09:39.8823655Z Updating files:  65% (12070/18568)
+2026-12-19T20:09:39.8930690Z Updating files:  66% (12255/18568)
+2026-12-19T20:09:39.9018231Z Updating files:  67% (12441/18568)
+2026-12-19T20:09:39.9437976Z Updating files:  68% (12627/18568)
+2026-12-19T20:09:39.9523227Z Updating files:  69% (12812/18568)
+2026-12-19T20:09:39.9614416Z Updating files:  70% (12998/18568)
+2026-12-19T20:09:39.9934764Z Updating files:  71% (13184/18568)
+2026-12-19T20:09:40.0106397Z Updating files:  72% (13369/18568)
+2026-12-19T20:09:40.0184368Z Updating files:  73% (13555/18568)
+2026-12-19T20:09:40.0261424Z Updating files:  74% (13741/18568)
+2026-12-19T20:09:40.0349230Z Updating files:  75% (13926/18568)
+2026-12-19T20:09:40.0475995Z Updating files:  76% (14112/18568)
+2026-12-19T20:09:40.0581748Z Updating files:  77% (14298/18568)
+2026-12-19T20:09:40.0668974Z Updating files:  78% (14484/18568)
+2026-12-19T20:09:40.0951890Z Updating files:  79% (14669/18568)
+2026-12-19T20:09:40.1164466Z Updating files:  80% (14855/18568)
+2026-12-19T20:09:40.1242504Z Updating files:  81% (15041/18568)
+2026-12-19T20:09:40.3385350Z Updating files:  82% (15226/18568)
+2026-12-19T20:09:40.3469880Z Updating files:  83% (15412/18568)
+2026-12-19T20:09:40.3556185Z Updating files:  84% (15598/18568)
+2026-12-19T20:09:40.3640497Z Updating files:  85% (15783/18568)
+2026-12-19T20:09:40.3748685Z Updating files:  86% (15969/18568)
+2026-12-19T20:09:40.3850042Z Updating files:  87% (16155/18568)
+2026-12-19T20:09:40.3942241Z Updating files:  88% (16340/18568)
+2026-12-19T20:09:40.4032038Z Updating files:  89% (16526/18568)
+2026-12-19T20:09:40.4146464Z Updating files:  90% (16712/18568)
+2026-12-19T20:09:40.4270756Z Updating files:  91% (16897/18568)
+2026-12-19T20:09:40.4366285Z Updating files:  92% (17083/18568)
+2026-12-19T20:09:40.4513171Z Updating files:  93% (17269/18568)
+2026-12-19T20:09:40.4537413Z Updating files:  94% (17454/18568)
+2026-12-19T20:09:40.4592012Z Updating files:  94% (17509/18568)
+2026-12-19T20:09:40.4670294Z Updating files:  95% (17640/18568)
+2026-12-19T20:09:40.4768649Z Updating files:  96% (17826/18568)
+2026-12-19T20:09:40.4872773Z Updating files:  97% (18011/18568)
+2026-12-19T20:09:40.4962138Z Updating files:  98% (18197/18568)
+2026-12-19T20:09:40.5527281Z Updating files:  99% (18383/18568)
+2026-12-19T20:09:40.5527834Z Updating files: 100% (18568/18568)
+2026-12-19T20:09:40.5528557Z Updating files: 100% (18568/18568), done.
+2026-12-19T20:09:40.6108453Z Note: switching to '45b0a174b09a6aba4ab56b0cc9bb203cf4306e93'.
+2026-12-19T20:09:40.6108978Z 
+2026-12-19T20:09:40.6109482Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-19T20:09:40.6110103Z changes and commit them, and you can discard any commits you make in this
+2026-12-19T20:09:40.6110739Z state without impacting any branches by switching back to a branch.
+2026-12-19T20:09:40.6111097Z 
+2026-12-19T20:09:40.6111322Z If you want to create a new branch to retain commits you create, you may
+2026-12-19T20:09:40.6112225Z do so (now or later) by using -c with the switch command. Example:
+2026-12-19T20:09:40.6112541Z 
+2026-12-19T20:09:40.6112680Z   git switch -c <new-branch-name>
+2026-12-19T20:09:40.6112840Z 
+2026-12-19T20:09:40.6112929Z Or undo this operation with:
+2026-12-19T20:09:40.6113056Z 
+2026-12-19T20:09:40.6113135Z   git switch -
+2026-12-19T20:09:40.6113236Z 
+2026-12-19T20:09:40.6113414Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-19T20:09:40.6113658Z 
+2026-12-19T20:09:40.6113838Z HEAD is now at 45b0a174 CI: resolve R17 service-container context at step execution
+2026-12-19T20:09:40.6308039Z ##[endgroup]
+2026-12-19T20:09:40.6375392Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T20:09:40.6418819Z 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:40.6425502Z ##[group]Removing auth
+2026-12-19T20:09:40.6429659Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T20:09:40.6476360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T20:09:40.6731520Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T20:09:40.6765977Z http.https://github.com/.extraheader
+2026-12-19T20:09:40.6772749Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T20:09:40.7240248Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T20:09:40.7495560Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T20:09:40.7541095Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T20:09:40.7794488Z ##[endgroup]
+2026-12-19T20:09:40.8377738Z ##[group]Run actions/setup-python@v5
+2026-12-19T20:09:40.8377986Z with:
+2026-12-19T20:09:40.8378154Z   python-version: 3.12
+2026-12-19T20:09:40.8378346Z   check-latest: false
+2026-12-19T20:09:40.8380129Z   token: ***
+2026-12-19T20:09:40.8380307Z   update-environment: true
+2026-12-19T20:09:40.8380507Z   allow-prereleases: false
+2026-12-19T20:09:40.8380716Z   freethreaded: false
+2026-12-19T20:09:40.8380895Z env:
+2026-12-19T20:09:40.8381209Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:09:40.8381474Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:40.8381862Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:09:40.8382421Z ##[endgroup]
+2026-12-19T20:09:41.0783212Z ##[group]Installed versions
+2026-12-19T20:09:41.0854273Z (node:2807) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T20:09:41.0855225Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T20:09:41.0855677Z Successfully set up CPython (3.12.16)
+2026-12-19T20:09:41.0856366Z ##[endgroup]
+2026-12-19T20:09:41.1207819Z ##[group]Run test "$(git rev-parse HEAD)" = "$BNB_R17_HEAD"
+2026-12-19T20:09:41.1208650Z [36;1mtest "$(git rev-parse HEAD)" = "$BNB_R17_HEAD"[0m
+2026-12-19T20:09:41.1209270Z [36;1mpython -m pip install -r services/420bnb/requirements.txt[0m
+2026-12-19T20:09:41.1209734Z [36;1mmkdir -p "$BNB_R17_EVIDENCE"[0m
+2026-12-19T20:09:41.1399476Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:09:41.1399745Z env:
+2026-12-19T20:09:41.1400339Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:09:41.1400646Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:41.1401100Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:09:41.1401534Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:41.1401919Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:09:41.1402286Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:41.1402696Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:41.1403018Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:41.1403339Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:09:41.1403614Z ##[endgroup]
+2026-12-19T20:09:42.7293089Z Collecting fastapi<1,>=0.115 (from -r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:42.7748370Z   Downloading fastapi-0.168.3-py3-none-any.whl.metadata (27 kB)
+2026-12-19T20:09:42.8789634Z Collecting uvicorn<1,>=0.30 (from -r services/420bnb/requirements.txt (line 2))
+2026-12-19T20:09:42.8822750Z   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T20:09:43.0906178Z Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r services/420bnb/requirements.txt (line 3))
+2026-12-19T20:09:43.0940728Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T20:09:43.1894781Z Collecting pydantic<3,>=2 (from -r services/420bnb/requirements.txt (line 4))
+2026-12-19T20:09:43.1933788Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T20:09:43.3152184Z Collecting pytest<9,>=8 (from -r services/420bnb/requirements.txt (line 5))
+2026-12-19T20:09:43.3186461Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-19T20:09:43.3639838Z Collecting httpx<1,>=0.27 (from -r services/420bnb/requirements.txt (line 6))
+2026-12-19T20:09:43.3707839Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T20:09:43.5840099Z Collecting PyJWT<3,>=2.9 (from PyJWT[crypto]<3,>=2.9->-r services/420bnb/requirements.txt (line 7))
+2026-12-19T20:09:43.5873256Z   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T20:09:43.6056513Z Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.6088031Z   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T20:09:43.6245040Z Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.6281021Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-19T20:09:43.6433363Z Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.6468940Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T20:09:43.6579136Z Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.6618601Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T20:09:43.6768397Z Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.6834250Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-19T20:09:43.7156511Z Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r services/420bnb/requirements.txt (line 1))
+2026-12-19T20:09:43.7197321Z   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T20:09:43.7376447Z Collecting click>=7.0 (from uvicorn<1,>=0.30->-r services/420bnb/requirements.txt (line 2))
+2026-12-19T20:09:43.7415588Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T20:09:43.7690970Z Collecting h11>=0.8 (from uvicorn<1,>=0.30->-r services/420bnb/requirements.txt (line 2))
+2026-12-19T20:09:43.7723702Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-19T20:09:43.7863888Z Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->-r services/420bnb/requirements.txt (line 4))
+2026-12-19T20:09:43.7922212Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T20:09:44.3291648Z Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->-r services/420bnb/requirements.txt (line 4))
+2026-12-19T20:09:44.3338211Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-19T20:09:44.3455746Z Collecting iniconfig>=1 (from pytest<9,>=8->-r services/420bnb/requirements.txt (line 5))
+2026-12-19T20:09:44.3492277Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T20:09:44.3620596Z Collecting packaging>=20 (from pytest<9,>=8->-r services/420bnb/requirements.txt (line 5))
+2026-12-19T20:09:44.3671449Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T20:09:44.3782851Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r services/420bnb/requirements.txt (line 5))
+2026-12-19T20:09:44.3819404Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T20:09:44.3976635Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r services/420bnb/requirements.txt (line 5))
+2026-12-19T20:09:44.4008489Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T20:09:44.4167664Z Collecting certifi (from httpx<1,>=0.27->-r services/420bnb/requirements.txt (line 6))
+2026-12-19T20:09:44.4209054Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T20:09:44.4411778Z Collecting httpcore==1.* (from httpx<1,>=0.27->-r services/420bnb/requirements.txt (line 6))
+2026-12-19T20:09:44.4459100Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-19T20:09:44.4667742Z Collecting idna (from httpx<1,>=0.27->-r services/420bnb/requirements.txt (line 6))
+2026-12-19T20:09:44.4711483Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-19T20:09:44.5934410Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]<4,>=3.2->-r services/420bnb/requirements.txt (line 3))
+2026-12-19T20:09:44.5993113Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-12-19T20:09:44.7398990Z Collecting cryptography>=3.4.0 (from PyJWT[crypto]<3,>=2.9->-r services/420bnb/requirements.txt (line 7))
+2026-12-19T20:09:44.7441001Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-19T20:09:44.8686099Z Collecting cffi>=2.0.0 (from cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r services/420bnb/requirements.txt (line 7))
+2026-12-19T20:09:44.8722574Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-19T20:09:44.8830709Z Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r services/420bnb/requirements.txt (line 7))
+2026-12-19T20:09:44.8876572Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T20:09:44.9023428Z Downloading fastapi-0.168.3-py3-none-any.whl (165 kB)
+2026-12-19T20:09:44.9104901Z Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-19T20:09:44.9190752Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2026-12-19T20:09:44.9263208Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T20:09:44.9417080Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T20:09:44.9762449Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 84.0 MB/s  0:00:00
+2026-12-19T20:09:44.9807966Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-19T20:09:44.9899685Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-19T20:09:44.9956226Z Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-12-19T20:09:45.0004706Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-19T20:09:45.0066082Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T20:09:45.0134556Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-12-19T20:09:45.0500748Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 106.3 MB/s  0:00:00
+2026-12-19T20:09:45.0540458Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-19T20:09:45.0619062Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T20:09:45.0670847Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-19T20:09:45.0720704Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-19T20:09:45.0801557Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-19T20:09:45.1221729Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 119.8 MB/s  0:00:00
+2026-12-19T20:09:45.1312041Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-19T20:09:45.1374817Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-19T20:09:45.1421048Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-19T20:09:45.1468825Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T20:09:45.1514155Z Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-19T20:09:45.1562459Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T20:09:45.1612850Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T20:09:45.1719296Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 118.4 MB/s  0:00:00
+2026-12-19T20:09:45.1756620Z Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+2026-12-19T20:09:45.1816138Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T20:09:45.1875281Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T20:09:45.1945367Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-19T20:09:45.2048645Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T20:09:45.3456649Z Installing collected packages: typing-extensions, PyJWT, pygments, pycparser, psycopg-binary, pluggy, packaging, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, psycopg, opentelemetry-api, httpcore, cffi, anyio, starlette, pydantic, httpx, cryptography, fastapi
+2026-12-19T20:09:48.4288751Z 
+2026-12-19T20:09:48.4312925Z Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 fastapi-0.168.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.2 packaging-26.4 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-8.4.2 starlette-1.11.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0
+2026-12-19T20:09:48.4320709Z 
+2026-12-19T20:09:48.4320945Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-19T20:09:48.4321346Z [notice] To update, run: pip install --upgrade pip
+2026-12-19T20:09:48.5686658Z ##[group]Run python services/420bnb/tests/prepare_tls_fixture.py
+2026-12-19T20:09:48.5687093Z [36;1mpython services/420bnb/tests/prepare_tls_fixture.py[0m
+2026-12-19T20:09:48.5728697Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:09:48.5728924Z env:
+2026-12-19T20:09:48.5729417Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:09:48.5729706Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:48.5730162Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:09:48.5730604Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:48.5730953Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:09:48.5731302Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:48.5731613Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:48.5731921Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:48.5732307Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:09:48.5732774Z   BNB32_POSTGRES_CONTAINER: 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:09:48.5733180Z ##[endgroup]
+2026-12-19T20:09:49.6545009Z BNB32_CI_VERIFIED_TLS=PASS; CI fixtures only, no live authority acceptance
+2026-12-19T20:09:49.7048806Z ##[group]Run set -euo pipefail
+2026-12-19T20:09:49.7049239Z [36;1mset -euo pipefail[0m
+2026-12-19T20:09:49.7050517Z [36;1mpytest -q services/420bnb/tests/test_bnb_r17_release.py services/420bnb/tests/test_bnb32_infrastructure.py services/420bnb/tests/test_bnb63_deployment.py --junitxml="$BNB_R17_EVIDENCE/release-tests.xml" | tee "$BNB_R17_EVIDENCE/release-tests.log"[0m
+2026-12-19T20:09:49.7097248Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:09:49.7097493Z env:
+2026-12-19T20:09:49.7098157Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:09:49.7098454Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:09:49.7098889Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:09:49.7099311Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:49.7099676Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:09:49.7100073Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:49.7100388Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:49.7100693Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:09:49.7101000Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:09:49.7101689Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:09:49.7102264Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:09:49.7102512Z ##[endgroup]
+2026-12-19T20:10:12.2796220Z ........................................................................ [ 96%]
+2026-12-19T20:10:12.3611161Z ...                                                                      [100%]
+2026-12-19T20:10:12.3612006Z - generated xml file: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17/release-tests.xml -
+2026-12-19T20:10:12.3612761Z 75 passed in 20.96s
+2026-12-19T20:10:12.4406724Z ##[group]Run set -euo pipefail
+2026-12-19T20:10:12.4407025Z [36;1mset -euo pipefail[0m
+2026-12-19T20:10:12.4407242Z [36;1mdocker pull python:3.12-slim[0m
+2026-12-19T20:10:12.4407602Z [36;1mbase=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')[0m
+2026-12-19T20:10:12.4408075Z [36;1mdocker run -d --name bnb-r17-registry -p 127.0.0.1:5000:5000 registry:2[0m
+2026-12-19T20:10:12.4408406Z [36;1mfor i in $(seq 1 30); do[0m
+2026-12-19T20:10:12.4408724Z [36;1m  if curl -fsS http://localhost:5000/v2/ >/dev/null; then break; fi[0m
+2026-12-19T20:10:12.4409022Z [36;1m  sleep 1[0m
+2026-12-19T20:10:12.4409193Z [36;1mdone[0m
+2026-12-19T20:10:12.4409409Z [36;1mcurl -fsS http://localhost:5000/v2/ >/dev/null[0m
+2026-12-19T20:10:12.4409677Z [36;1mfor component in api web; do[0m
+2026-12-19T20:10:12.4409920Z [36;1m  dockerfile=services/420bnb/Dockerfile[0m
+2026-12-19T20:10:12.4410504Z [36;1m  if [ "$component" = web ]; then dockerfile=services/420bnb/Dockerfile.web; fi[0m
+2026-12-19T20:10:12.4410870Z [36;1m  tag="localhost:5000/bnb-$component:$BNB_R17_HEAD"[0m
+2026-12-19T20:10:12.4411339Z [36;1m  docker build --build-arg "PYTHON_IMAGE=$base" --build-arg "BNB_BUILD_SHA=$BNB_R17_HEAD" -f "$dockerfile" -t "$tag" .[0m
+2026-12-19T20:10:12.4411772Z [36;1m  docker push "$tag"[0m
+2026-12-19T20:10:12.4412086Z [36;1m  reference=$(docker image inspect "$tag" --format '{{index .RepoDigests 0}}')[0m
+2026-12-19T20:10:12.4412418Z [36;1m  test -n "$reference"[0m
+2026-12-19T20:10:12.4412692Z [36;1m  echo "BNB_${component^^}_IMAGE=$reference" >> "$GITHUB_ENV"[0m
+2026-12-19T20:10:12.4412962Z [36;1mdone[0m
+2026-12-19T20:10:12.4413138Z [36;1mdocker pull caddy:2[0m
+2026-12-19T20:10:12.4413521Z [36;1mecho "BNB_INGRESS_IMAGE=$(docker image inspect caddy:2 --format '{{index .RepoDigests 0}}')" >> "$GITHUB_ENV"[0m
+2026-12-19T20:10:12.4453721Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:10:12.4453935Z env:
+2026-12-19T20:10:12.4454450Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:10:12.4454755Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:12.4455179Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:10:12.4455596Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:12.4456144Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:10:12.4456511Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:12.4456820Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:12.4457121Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:12.4457427Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:10:12.4458087Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:10:12.4458662Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:10:12.4458916Z ##[endgroup]
+2026-12-19T20:10:12.8191468Z 3.12-slim: Pulling from library/python
+2026-12-19T20:10:12.8908446Z 95e67d9a68c4: Already exists
+2026-12-19T20:10:12.8920383Z a60f705b6f2b: Pulling fs layer
+2026-12-19T20:10:12.8921075Z 00bfd61f23e6: Pulling fs layer
+2026-12-19T20:10:12.8921786Z 7e491ac8ab84: Pulling fs layer
+2026-12-19T20:10:12.9329666Z 7e491ac8ab84: Verifying Checksum
+2026-12-19T20:10:12.9330083Z 7e491ac8ab84: Download complete
+2026-12-19T20:10:12.9418169Z a60f705b6f2b: Verifying Checksum
+2026-12-19T20:10:12.9418584Z a60f705b6f2b: Download complete
+2026-12-19T20:10:12.9719794Z 00bfd61f23e6: Verifying Checksum
+2026-12-19T20:10:15.1142074Z a60f705b6f2b: Pull complete
+2026-12-19T20:10:15.9679914Z 00bfd61f23e6: Pull complete
+2026-12-19T20:10:15.9800555Z 7e491ac8ab84: Pull complete
+2026-12-19T20:10:15.9831536Z Digest: sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+2026-12-19T20:10:15.9842529Z Status: Downloaded newer image for python:3.12-slim
+2026-12-19T20:10:15.9849405Z docker.io/library/python:3.12-slim
+2026-12-19T20:10:16.0139381Z Unable to find image 'registry:2' locally
+2026-12-19T20:10:16.2239367Z 2: Pulling from library/registry
+2026-12-19T20:10:16.2919026Z 44cf07d57ee4: Pulling fs layer
+2026-12-19T20:10:16.2919703Z bbbdd6c6894b: Pulling fs layer
+2026-12-19T20:10:16.2920211Z 8e82f80af0de: Pulling fs layer
+2026-12-19T20:10:16.2920565Z 3493bf46cdec: Pulling fs layer
+2026-12-19T20:10:16.2920862Z 6d464ea18732: Pulling fs layer
+2026-12-19T20:10:16.2921128Z 3493bf46cdec: Waiting
+2026-12-19T20:10:16.2921379Z 6d464ea18732: Waiting
+2026-12-19T20:10:16.3481893Z bbbdd6c6894b: Verifying Checksum
+2026-12-19T20:10:16.3482286Z bbbdd6c6894b: Download complete
+2026-12-19T20:10:16.3572667Z 44cf07d57ee4: Verifying Checksum
+2026-12-19T20:10:16.3675047Z 44cf07d57ee4: Download complete
+2026-12-19T20:10:16.3675361Z 8e82f80af0de: Verifying Checksum
+2026-12-19T20:10:16.3676609Z 8e82f80af0de: Download complete
+2026-12-19T20:10:16.3747820Z 3493bf46cdec: Verifying Checksum
+2026-12-19T20:10:16.3748499Z 3493bf46cdec: Download complete
+2026-12-19T20:10:16.3837131Z 6d464ea18732: Verifying Checksum
+2026-12-19T20:10:16.3837561Z 6d464ea18732: Download complete
+2026-12-19T20:10:16.5297885Z 44cf07d57ee4: Pull complete
+2026-12-19T20:10:16.9458021Z bbbdd6c6894b: Pull complete
+2026-12-19T20:10:17.0992972Z 8e82f80af0de: Pull complete
+2026-12-19T20:10:17.1233046Z 3493bf46cdec: Pull complete
+2026-12-19T20:10:17.1296284Z 6d464ea18732: Pull complete
+2026-12-19T20:10:17.1325324Z Digest: sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+2026-12-19T20:10:17.1334726Z Status: Downloaded newer image for registry:2
+2026-12-19T20:10:17.1436222Z 00e4afeb67f33d96d27fed614bcde9db25f198dc13224f79a5985c5dd50b0d19
+2026-12-19T20:10:17.8556605Z #0 building with "default" instance using docker driver
+2026-12-19T20:10:17.8556982Z 
+2026-12-19T20:10:17.8557191Z #1 [internal] load build definition from Dockerfile
+2026-12-19T20:10:17.8557552Z #1 transferring dockerfile: 2.54kB done
+2026-12-19T20:10:17.8557795Z #1 DONE 0.0s
+2026-12-19T20:10:17.8557891Z 
+2026-12-19T20:10:17.8558243Z #2 [internal] load metadata for docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+2026-12-19T20:10:17.8558797Z #2 DONE 0.0s
+2026-12-19T20:10:17.8558893Z 
+2026-12-19T20:10:17.8558983Z #3 [internal] load .dockerignore
+2026-12-19T20:10:17.8559197Z #3 transferring context: 2B done
+2026-12-19T20:10:17.8559433Z #3 DONE 0.0s
+2026-12-19T20:10:17.8559574Z 
+2026-12-19T20:10:17.8559848Z #4 [ 1/36] FROM docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+2026-12-19T20:10:17.8560311Z #4 DONE 0.0s
+2026-12-19T20:10:17.8560478Z 
+2026-12-19T20:10:17.8560588Z #5 [ 2/36] WORKDIR /app
+2026-12-19T20:10:17.8560849Z #5 DONE 0.0s
+2026-12-19T20:10:17.8560944Z 
+2026-12-19T20:10:17.8561035Z #6 [internal] load build context
+2026-12-19T20:10:17.8561435Z #6 transferring context: 503.43kB 0.0s done
+2026-12-19T20:10:18.0243472Z #6 DONE 0.1s
+2026-12-19T20:10:18.0243745Z 
+2026-12-19T20:10:18.0244035Z #7 [ 3/36] COPY services/420bnb/requirements.txt /app/requirements.txt
+2026-12-19T20:10:18.0244506Z #7 DONE 0.0s
+2026-12-19T20:10:18.0244653Z 
+2026-12-19T20:10:18.0245012Z #8 [ 4/36] RUN pip install --no-cache-dir -r /app/requirements.txt && useradd -r -u 10001 bnb
+2026-12-19T20:10:19.0722416Z #8 1.198 Collecting fastapi<1,>=0.115 (from -r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.2632369Z #8 1.234   Downloading fastapi-0.168.3-py3-none-any.whl.metadata (27 kB)
+2026-12-19T20:10:19.2633248Z #8 1.263 Collecting uvicorn<1,>=0.30 (from -r /app/requirements.txt (line 2))
+2026-12-19T20:10:19.2634087Z #8 1.267   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T20:10:19.2634784Z #8 1.282 Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r /app/requirements.txt (line 3))
+2026-12-19T20:10:19.2635281Z #8 1.285   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T20:10:19.2636185Z #8 1.390 Collecting pydantic<3,>=2 (from -r /app/requirements.txt (line 4))
+2026-12-19T20:10:19.3638079Z #8 1.395   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T20:10:19.3638790Z #8 1.429 Collecting pytest<9,>=8 (from -r /app/requirements.txt (line 5))
+2026-12-19T20:10:19.3639277Z #8 1.432   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-19T20:10:19.3639669Z #8 1.445 Collecting httpx<1,>=0.27 (from -r /app/requirements.txt (line 6))
+2026-12-19T20:10:19.3640040Z #8 1.449   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T20:10:19.3640452Z #8 1.463 Collecting PyJWT<3,>=2.9 (from PyJWT[crypto]<3,>=2.9->-r /app/requirements.txt (line 7))
+2026-12-19T20:10:19.3640859Z #8 1.467   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T20:10:19.3641270Z #8 1.490 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4724710Z #8 1.495   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T20:10:19.4725505Z #8 1.509 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4726378Z #8 1.514   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-19T20:10:19.4727094Z #8 1.541 Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4727845Z #8 1.553   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T20:10:19.4728553Z #8 1.560 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4729271Z #8 1.564   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T20:10:19.4730008Z #8 1.570 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4730775Z #8 1.574   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-19T20:10:19.4731540Z #8 1.589 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r /app/requirements.txt (line 1))
+2026-12-19T20:10:19.4732298Z #8 1.599   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T20:10:19.6852350Z #8 1.614 Collecting click>=7.0 (from uvicorn<1,>=0.30->-r /app/requirements.txt (line 2))
+2026-12-19T20:10:19.6853132Z #8 1.617   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T20:10:19.6853821Z #8 1.625 Collecting h11>=0.8 (from uvicorn<1,>=0.30->-r /app/requirements.txt (line 2))
+2026-12-19T20:10:19.6854496Z #8 1.634   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-19T20:10:19.6855217Z #8 1.645 Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->-r /app/requirements.txt (line 4))
+2026-12-19T20:10:19.6856150Z #8 1.661   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T20:10:20.0551769Z #8 2.181 Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->-r /app/requirements.txt (line 4))
+2026-12-19T20:10:20.1581714Z #8 2.187   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-19T20:10:20.1582572Z #8 2.198 Collecting iniconfig>=1 (from pytest<9,>=8->-r /app/requirements.txt (line 5))
+2026-12-19T20:10:20.1583005Z #8 2.202   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T20:10:20.1583417Z #8 2.213 Collecting packaging>=20 (from pytest<9,>=8->-r /app/requirements.txt (line 5))
+2026-12-19T20:10:20.1583813Z #8 2.216   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T20:10:20.1584196Z #8 2.223 Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r /app/requirements.txt (line 5))
+2026-12-19T20:10:20.1584596Z #8 2.226   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T20:10:20.1584990Z #8 2.238 Collecting pygments>=2.7.2 (from pytest<9,>=8->-r /app/requirements.txt (line 5))
+2026-12-19T20:10:20.1585394Z #8 2.242   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T20:10:20.1586255Z #8 2.254 Collecting certifi (from httpx<1,>=0.27->-r /app/requirements.txt (line 6))
+2026-12-19T20:10:20.1586701Z #8 2.258   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T20:10:20.1587115Z #8 2.269 Collecting httpcore==1.* (from httpx<1,>=0.27->-r /app/requirements.txt (line 6))
+2026-12-19T20:10:20.1587505Z #8 2.272   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-19T20:10:20.1587875Z #8 2.281 Collecting idna (from httpx<1,>=0.27->-r /app/requirements.txt (line 6))
+2026-12-19T20:10:20.1588239Z #8 2.285   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-19T20:10:20.2638483Z #8 2.390 Collecting psycopg-binary==3.3.10 (from psycopg[binary]<4,>=3.2->-r /app/requirements.txt (line 3))
+2026-12-19T20:10:20.3974816Z #8 2.394   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-12-19T20:10:20.3976379Z #8 2.524 Collecting cryptography>=3.4.0 (from PyJWT[crypto]<3,>=2.9->-r /app/requirements.txt (line 7))
+2026-12-19T20:10:20.4989657Z #8 2.528   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-19T20:10:20.4990582Z #8 2.625 Collecting cffi>=2.0.0 (from cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /app/requirements.txt (line 7))
+2026-12-19T20:10:20.5991091Z #8 2.630   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-19T20:10:20.5991808Z #8 2.669 Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /app/requirements.txt (line 7))
+2026-12-19T20:10:20.5992342Z #8 2.675   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T20:10:20.5992701Z #8 2.685 Downloading fastapi-0.168.3-py3-none-any.whl (165 kB)
+2026-12-19T20:10:20.5993021Z #8 2.690 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-19T20:10:20.5993316Z #8 2.694 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2026-12-19T20:10:20.5993659Z #8 2.699 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T20:10:20.5994086Z #8 2.703 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T20:10:20.5994839Z #8 2.714    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 271.0 MB/s eta 0:00:00
+2026-12-19T20:10:20.5995186Z #8 2.719 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-19T20:10:20.5995486Z #8 2.726 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-19T20:10:20.7043942Z #8 2.729 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-19T20:10:20.7044502Z #8 2.733 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-12-19T20:10:20.7045203Z #8 2.736 Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-12-19T20:10:20.7046418Z #8 2.759    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 179.2 MB/s eta 0:00:00
+2026-12-19T20:10:20.7047022Z #8 2.763 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-19T20:10:20.7047572Z #8 2.766 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T20:10:20.7048068Z #8 2.769 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-19T20:10:20.7048522Z #8 2.772 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-19T20:10:20.7049077Z #8 2.775 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-19T20:10:20.7049564Z #8 2.788    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 435.1 MB/s eta 0:00:00
+2026-12-19T20:10:20.7049879Z #8 2.791 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-19T20:10:20.7050156Z #8 2.795 Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-19T20:10:20.7050442Z #8 2.799 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T20:10:20.7050770Z #8 2.802 Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-19T20:10:20.7051104Z #8 2.805 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T20:10:20.7051417Z #8 2.809 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T20:10:20.7052008Z #8 2.813 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T20:10:20.7052403Z #8 2.817    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 603.9 MB/s eta 0:00:00
+2026-12-19T20:10:20.7052720Z #8 2.821 Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+2026-12-19T20:10:20.7053044Z #8 2.825 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T20:10:20.7053387Z #8 2.831 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T20:10:20.9384052Z #8 2.836 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-19T20:10:20.9384825Z #8 2.846 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-19T20:10:20.9385508Z #8 2.851 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T20:10:20.9387334Z #8 2.914 Installing collected packages: typing-extensions, PyJWT, pygments, pycparser, psycopg-binary, pluggy, packaging, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, psycopg, opentelemetry-api, httpcore, cffi, anyio, starlette, pydantic, httpx, cryptography, fastapi
+2026-12-19T20:10:23.0350357Z #8 5.161 Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 fastapi-0.168.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.2 packaging-26.4 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-8.4.2 starlette-1.11.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0
+2026-12-19T20:10:23.2452043Z #8 5.161 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-19T20:10:23.2453218Z #8 5.221 
+2026-12-19T20:10:23.2453485Z #8 5.221 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-19T20:10:23.2453841Z #8 5.221 [notice] To update, run: pip install --upgrade pip
+2026-12-19T20:10:23.2568580Z #8 5.383 useradd warning: bnb's uid 10001 is greater than SYS_UID_MAX 999
+2026-12-19T20:10:23.8961080Z #8 DONE 6.0s
+2026-12-19T20:10:23.9983048Z 
+2026-12-19T20:10:23.9983755Z #9 [ 5/36] COPY services/420bnb/production.py /app/production.py
+2026-12-19T20:10:23.9984239Z #9 DONE 0.0s
+2026-12-19T20:10:23.9984395Z 
+2026-12-19T20:10:23.9984603Z #10 [ 6/36] COPY services/420bnb/activation.py /app/activation.py
+2026-12-19T20:10:23.9985053Z #10 DONE 0.0s
+2026-12-19T20:10:23.9985197Z 
+2026-12-19T20:10:23.9985366Z #11 [ 7/36] COPY services/420bnb/migrate.py /app/migrate.py
+2026-12-19T20:10:23.9985673Z #11 DONE 0.0s
+2026-12-19T20:10:23.9985763Z 
+2026-12-19T20:10:23.9986066Z #12 [ 8/36] COPY services/420bnb/migrations/ /app/migrations/
+2026-12-19T20:10:23.9986325Z #12 DONE 0.0s
+2026-12-19T20:10:23.9986417Z 
+2026-12-19T20:10:23.9986525Z #13 [ 9/36] COPY services/420bnb/api.py /app/api.py
+2026-12-19T20:10:23.9986761Z #13 DONE 0.0s
+2026-12-19T20:10:23.9986855Z 
+2026-12-19T20:10:23.9987031Z #14 [10/36] COPY services/420bnb/arbitration_binding.py /app/arbitration_binding.py
+2026-12-19T20:10:23.9987385Z #14 DONE 0.0s
+2026-12-19T20:10:23.9987527Z 
+2026-12-19T20:10:23.9987781Z #15 [11/36] COPY services/420bnb/arbitration_runtime.py /app/arbitration_runtime.py
+2026-12-19T20:10:23.9988271Z #15 DONE 0.0s
+2026-12-19T20:10:23.9988391Z 
+2026-12-19T20:10:23.9988667Z #16 [12/36] COPY services/420bnb/communication_binding.py /app/communication_binding.py
+2026-12-19T20:10:23.9989167Z #16 DONE 0.0s
+2026-12-19T20:10:23.9989299Z 
+2026-12-19T20:10:23.9989621Z #17 [13/36] COPY services/420bnb/communication_transport.py /app/communication_transport.py
+2026-12-19T20:10:23.9990151Z #17 DONE 0.0s
+2026-12-19T20:10:23.9990293Z 
+2026-12-19T20:10:23.9990799Z #18 [14/36] COPY services/420bnb/booking_saga.py /app/booking_saga.py
+2026-12-19T20:10:23.9991247Z #18 DONE 0.0s
+2026-12-19T20:10:23.9991403Z 
+2026-12-19T20:10:23.9991640Z #19 [15/36] COPY services/420bnb/casework_policy.py /app/casework_policy.py
+2026-12-19T20:10:23.9992085Z #19 DONE 0.0s
+2026-12-19T20:10:23.9992216Z 
+2026-12-19T20:10:23.9992406Z #20 [16/36] COPY services/420bnb/identity.py /app/identity.py
+2026-12-19T20:10:23.9992780Z #20 DONE 0.0s
+2026-12-19T20:10:23.9992869Z 
+2026-12-19T20:10:23.9993092Z #21 [17/36] COPY services/420bnb/authority.py /app/authority.py
+2026-12-19T20:10:23.9993445Z #21 DONE 0.0s
+2026-12-19T20:10:23.9993537Z 
+2026-12-19T20:10:23.9993703Z #22 [18/36] COPY services/420bnb/property_authority.py /app/property_authority.py
+2026-12-19T20:10:23.9994091Z #22 DONE 0.0s
+2026-12-19T20:10:24.1058655Z 
+2026-12-19T20:10:24.1060096Z #23 [19/36] COPY services/420bnb/token_timestamps.py /app/token_timestamps.py
+2026-12-19T20:10:24.1061571Z #23 DONE 0.0s
+2026-12-19T20:10:24.1061946Z 
+2026-12-19T20:10:24.1062786Z #24 [20/36] COPY services/420bnb/protocol_binding.py /app/protocol_binding.py
+2026-12-19T20:10:24.1063261Z #24 DONE 0.0s
+2026-12-19T20:10:24.1063453Z 
+2026-12-19T20:10:24.1063639Z #25 [21/36] COPY services/420bnb/issuer_keyset.py /app/issuer_keyset.py
+2026-12-19T20:10:24.1064153Z #25 DONE 0.0s
+2026-12-19T20:10:24.1064330Z 
+2026-12-19T20:10:24.1064615Z #26 [22/36] COPY services/420bnb/calendar_engine.py /app/calendar_engine.py
+2026-12-19T20:10:24.1065272Z #26 DONE 0.0s
+2026-12-19T20:10:24.1065479Z 
+2026-12-19T20:10:24.1066132Z #27 [23/36] COPY services/420bnb/availability_projection.py /app/availability_projection.py
+2026-12-19T20:10:24.1066776Z #27 DONE 0.0s
+2026-12-19T20:10:24.1067110Z 
+2026-12-19T20:10:24.1067355Z #28 [24/36] COPY services/420bnb/discovery_feed.py /app/discovery_feed.py
+2026-12-19T20:10:24.1067950Z #28 DONE 0.0s
+2026-12-19T20:10:24.1068144Z 
+2026-12-19T20:10:24.1068397Z #29 [25/36] COPY services/420bnb/discovery_sync.py /app/discovery_sync.py
+2026-12-19T20:10:24.1068870Z #29 DONE 0.0s
+2026-12-19T20:10:24.1068998Z 
+2026-12-19T20:10:24.1069173Z #30 [26/36] COPY services/420bnb/outbox.py /app/outbox.py
+2026-12-19T20:10:24.1069708Z #30 DONE 0.0s
+2026-12-19T20:10:24.1084091Z 
+2026-12-19T20:10:24.1084381Z #31 [27/36] COPY services/420bnb/consumer_delivery.py /app/consumer_delivery.py
+2026-12-19T20:10:24.1084893Z #31 DONE 0.0s
+2026-12-19T20:10:24.1085052Z 
+2026-12-19T20:10:24.1085294Z #32 [28/36] COPY services/420bnb/projection_refresh.py /app/projection_refresh.py
+2026-12-19T20:10:24.1085709Z #32 DONE 0.0s
+2026-12-19T20:10:24.1085958Z 
+2026-12-19T20:10:24.1086119Z #33 [29/36] COPY services/420bnb/worker.py /app/worker.py
+2026-12-19T20:10:24.1086482Z #33 DONE 0.0s
+2026-12-19T20:10:24.3130341Z 
+2026-12-19T20:10:24.3131234Z #34 [30/36] COPY services/420bnb/pricing.py /app/pricing.py
+2026-12-19T20:10:24.3132102Z #34 DONE 0.0s
+2026-12-19T20:10:24.3132474Z 
+2026-12-19T20:10:24.3132931Z #35 [31/36] COPY services/420bnb/economic_quote.py /app/economic_quote.py
+2026-12-19T20:10:24.3133583Z #35 DONE 0.0s
+2026-12-19T20:10:24.3133880Z 
+2026-12-19T20:10:24.3134284Z #36 [32/36] COPY services/420bnb/travel_location.py /app/travel_location.py
+2026-12-19T20:10:24.3134891Z #36 DONE 0.0s
+2026-12-19T20:10:24.3135193Z 
+2026-12-19T20:10:24.3135634Z #37 [33/36] COPY services/420bnb/discovery_provenance.py /app/discovery_provenance.py
+2026-12-19T20:10:24.3136445Z #37 DONE 0.0s
+2026-12-19T20:10:24.3136749Z 
+2026-12-19T20:10:24.3137229Z #38 [34/36] COPY services/420bnb/discovery_read_consumer.py /app/discovery_read_consumer.py
+2026-12-19T20:10:24.3137908Z #38 DONE 0.0s
+2026-12-19T20:10:24.3138195Z 
+2026-12-19T20:10:24.3138689Z #39 [35/36] COPY services/420bnb/discovery_consumer_service.py /app/discovery_consumer_service.py
+2026-12-19T20:10:24.3139401Z #39 DONE 0.0s
+2026-12-19T20:10:24.3139699Z 
+2026-12-19T20:10:24.3140126Z #40 [36/36] COPY services/420bnb/discovery_transport.py /app/discovery_transport.py
+2026-12-19T20:10:24.3140793Z #40 DONE 0.0s
+2026-12-19T20:10:24.3141088Z 
+2026-12-19T20:10:24.3141836Z #41 exporting to image
+2026-12-19T20:10:24.3142340Z #41 exporting layers
+2026-12-19T20:10:27.6289170Z #41 exporting layers 3.5s done
+2026-12-19T20:10:27.6487796Z #41 writing image sha256:91f90d3c8e48ce7210122b8f185f9ec0d5642dd0afeea49b52c22faaee51b522 done
+2026-12-19T20:10:27.6488593Z #41 naming to localhost:5000/bnb-api:45b0a174b09a6aba4ab56b0cc9bb203cf4306e93 done
+2026-12-19T20:10:27.6488933Z #41 DONE 3.5s
+2026-12-19T20:10:27.6673747Z The push refers to repository [localhost:5000/bnb-api]
+2026-12-19T20:10:27.6707908Z 11755415de4f: Preparing
+2026-12-19T20:10:27.6708572Z cc52e65c7c9b: Preparing
+2026-12-19T20:10:27.6709222Z 23d020169f71: Preparing
+2026-12-19T20:10:27.6709514Z 2e0ed24e6770: Preparing
+2026-12-19T20:10:27.6709981Z 518eb0062958: Preparing
+2026-12-19T20:10:27.6710427Z 390594c47901: Preparing
+2026-12-19T20:10:27.6710686Z df5c42e15661: Preparing
+2026-12-19T20:10:27.6710968Z 3dff9e328973: Preparing
+2026-12-19T20:10:27.6711766Z 602bf04bcf99: Preparing
+2026-12-19T20:10:27.6712043Z 38f5092ef830: Preparing
+2026-12-19T20:10:27.6712272Z ca2f41eb2547: Preparing
+2026-12-19T20:10:27.6712548Z 2164562876b2: Preparing
+2026-12-19T20:10:27.6712761Z 069ce9113933: Preparing
+2026-12-19T20:10:27.6713065Z e32d67aa4b82: Preparing
+2026-12-19T20:10:27.6713339Z 824609a3edec: Preparing
+2026-12-19T20:10:27.6713611Z 5e81ebb9cb54: Preparing
+2026-12-19T20:10:27.6713893Z 8af97b005aad: Preparing
+2026-12-19T20:10:27.6714164Z 58b8e64b6d96: Preparing
+2026-12-19T20:10:27.6714429Z ece07dc25572: Preparing
+2026-12-19T20:10:27.6714703Z 975304387909: Preparing
+2026-12-19T20:10:27.6714978Z 51f6f4da329d: Preparing
+2026-12-19T20:10:27.6715244Z 964268857446: Preparing
+2026-12-19T20:10:27.6715529Z 4facaaacab16: Preparing
+2026-12-19T20:10:27.6715803Z e5628ae8933f: Preparing
+2026-12-19T20:10:27.6716189Z ca7043a42f22: Preparing
+2026-12-19T20:10:27.6716454Z ae30c2064886: Preparing
+2026-12-19T20:10:27.6716726Z ae09681d6d3f: Preparing
+2026-12-19T20:10:27.6717006Z c9e2878c0aa7: Preparing
+2026-12-19T20:10:27.6717280Z bc5cd85c5b54: Preparing
+2026-12-19T20:10:27.6717558Z f8f64500b815: Preparing
+2026-12-19T20:10:27.6717823Z 6720c49e781a: Preparing
+2026-12-19T20:10:27.6718092Z 50b1cc716986: Preparing
+2026-12-19T20:10:27.6718369Z d5df909bdd57: Preparing
+2026-12-19T20:10:27.6718635Z 4941410301bb: Preparing
+2026-12-19T20:10:27.6718898Z 16c64cd2b472: Preparing
+2026-12-19T20:10:27.6719163Z 457314a949a5: Preparing
+2026-12-19T20:10:27.6719456Z 73d1522365e9: Preparing
+2026-12-19T20:10:27.6719722Z b6acbce72696: Preparing
+2026-12-19T20:10:27.6719988Z 5b1103265679: Preparing
+2026-12-19T20:10:27.6720255Z 51f6f4da329d: Waiting
+2026-12-19T20:10:27.6720523Z 964268857446: Waiting
+2026-12-19T20:10:27.6720800Z 4facaaacab16: Waiting
+2026-12-19T20:10:27.6721061Z e5628ae8933f: Waiting
+2026-12-19T20:10:27.6721311Z ca7043a42f22: Waiting
+2026-12-19T20:10:27.6721614Z ae30c2064886: Waiting
+2026-12-19T20:10:27.6721864Z ae09681d6d3f: Waiting
+2026-12-19T20:10:27.6722088Z c9e2878c0aa7: Waiting
+2026-12-19T20:10:27.6722305Z bc5cd85c5b54: Waiting
+2026-12-19T20:10:27.6722558Z f8f64500b815: Waiting
+2026-12-19T20:10:27.6722820Z 6720c49e781a: Waiting
+2026-12-19T20:10:27.6723075Z 50b1cc716986: Waiting
+2026-12-19T20:10:27.6726514Z d5df909bdd57: Waiting
+2026-12-19T20:10:27.6726770Z 4941410301bb: Waiting
+2026-12-19T20:10:27.6727005Z 390594c47901: Waiting
+2026-12-19T20:10:27.6727229Z df5c42e15661: Waiting
+2026-12-19T20:10:27.6727444Z 3dff9e328973: Waiting
+2026-12-19T20:10:27.6727676Z 602bf04bcf99: Waiting
+2026-12-19T20:10:27.6727906Z 38f5092ef830: Waiting
+2026-12-19T20:10:27.6728169Z ca2f41eb2547: Waiting
+2026-12-19T20:10:27.6728431Z 16c64cd2b472: Waiting
+2026-12-19T20:10:27.6728690Z 2164562876b2: Waiting
+2026-12-19T20:10:27.6728966Z 457314a949a5: Waiting
+2026-12-19T20:10:27.6729221Z 069ce9113933: Waiting
+2026-12-19T20:10:27.6729479Z e32d67aa4b82: Waiting
+2026-12-19T20:10:27.6729739Z 824609a3edec: Waiting
+2026-12-19T20:10:27.6729994Z 5e81ebb9cb54: Waiting
+2026-12-19T20:10:27.6730247Z 73d1522365e9: Waiting
+2026-12-19T20:10:27.6730459Z b6acbce72696: Waiting
+2026-12-19T20:10:27.6730689Z 8af97b005aad: Waiting
+2026-12-19T20:10:27.6731268Z ece07dc25572: Waiting
+2026-12-19T20:10:27.6731573Z 58b8e64b6d96: Waiting
+2026-12-19T20:10:27.6731754Z 5b1103265679: Waiting
+2026-12-19T20:10:27.6731937Z 975304387909: Waiting
+2026-12-19T20:10:27.7103469Z 11755415de4f: Pushed
+2026-12-19T20:10:27.7103846Z 23d020169f71: Pushed
+2026-12-19T20:10:27.7119526Z 518eb0062958: Pushed
+2026-12-19T20:10:27.7744225Z cc52e65c7c9b: Pushed
+2026-12-19T20:10:27.7750741Z 2e0ed24e6770: Pushed
+2026-12-19T20:10:27.7963898Z df5c42e15661: Pushed
+2026-12-19T20:10:27.7966624Z 3dff9e328973: Pushed
+2026-12-19T20:10:27.7966998Z 390594c47901: Pushed
+2026-12-19T20:10:27.8023288Z 602bf04bcf99: Pushed
+2026-12-19T20:10:27.8030898Z 38f5092ef830: Pushed
+2026-12-19T20:10:27.8728772Z 069ce9113933: Pushed
+2026-12-19T20:10:27.8729359Z 2164562876b2: Pushed
+2026-12-19T20:10:27.8740994Z ca2f41eb2547: Pushed
+2026-12-19T20:10:27.8744730Z e32d67aa4b82: Pushed
+2026-12-19T20:10:27.8868389Z 824609a3edec: Pushed
+2026-12-19T20:10:27.9008875Z 5e81ebb9cb54: Pushed
+2026-12-19T20:10:27.9067810Z ece07dc25572: Pushed
+2026-12-19T20:10:27.9069872Z 8af97b005aad: Pushed
+2026-12-19T20:10:27.9072497Z 58b8e64b6d96: Pushed
+2026-12-19T20:10:27.9173627Z 975304387909: Pushed
+2026-12-19T20:10:27.9330964Z 964268857446: Pushed
+2026-12-19T20:10:27.9342049Z 51f6f4da329d: Pushed
+2026-12-19T20:10:27.9397928Z 4facaaacab16: Pushed
+2026-12-19T20:10:27.9437086Z e5628ae8933f: Pushed
+2026-12-19T20:10:27.9503820Z ca7043a42f22: Pushed
+2026-12-19T20:10:27.9614123Z ae30c2064886: Pushed
+2026-12-19T20:10:27.9675118Z ae09681d6d3f: Pushed
+2026-12-19T20:10:27.9705530Z c9e2878c0aa7: Pushed
+2026-12-19T20:10:27.9788310Z bc5cd85c5b54: Pushed
+2026-12-19T20:10:27.9838650Z f8f64500b815: Pushed
+2026-12-19T20:10:27.9894310Z 6720c49e781a: Pushed
+2026-12-19T20:10:27.9994897Z 50b1cc716986: Pushed
+2026-12-19T20:10:28.0646979Z 4941410301bb: Pushed
+2026-12-19T20:10:28.1444094Z 457314a949a5: Pushed
+2026-12-19T20:10:28.1506964Z 16c64cd2b472: Pushed
+2026-12-19T20:10:28.3849979Z b6acbce72696: Pushed
+2026-12-19T20:10:29.7231850Z 73d1522365e9: Pushed
+2026-12-19T20:10:30.5460330Z d5df909bdd57: Pushed
+2026-12-19T20:10:31.3459735Z 5b1103265679: Pushed
+2026-12-19T20:10:31.3622294Z 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93: digest: sha256:069eb62447e4a72709306adf9e1281a4b1a4d7e2e1fd720b2bf45cc9cbebe166 size: 8440
+2026-12-19T20:10:31.6119381Z #0 building with "default" instance using docker driver
+2026-12-19T20:10:31.6120201Z 
+2026-12-19T20:10:31.6120669Z #1 [internal] load build definition from Dockerfile.web
+2026-12-19T20:10:31.6121318Z #1 transferring dockerfile: 383B done
+2026-12-19T20:10:31.6122267Z #1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${PYTHON_IMAGE} results in empty or invalid base image name (line 2)
+2026-12-19T20:10:31.6123298Z #1 DONE 0.0s
+2026-12-19T20:10:31.6123633Z 
+2026-12-19T20:10:31.6124363Z #2 [internal] load metadata for docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+2026-12-19T20:10:31.6125359Z #2 DONE 0.0s
+2026-12-19T20:10:31.6125697Z 
+2026-12-19T20:10:31.6126213Z #3 [internal] load .dockerignore
+2026-12-19T20:10:31.6127314Z #3 transferring context: 2B done
+2026-12-19T20:10:31.6127820Z #3 DONE 0.0s
+2026-12-19T20:10:31.6128141Z 
+2026-12-19T20:10:31.6128753Z #4 [1/6] FROM docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+2026-12-19T20:10:31.6129588Z #4 DONE 0.0s
+2026-12-19T20:10:31.6129895Z 
+2026-12-19T20:10:31.6130186Z #5 [2/6] WORKDIR /app
+2026-12-19T20:10:31.6130633Z #5 CACHED
+2026-12-19T20:10:31.6130947Z 
+2026-12-19T20:10:31.6132737Z #6 [internal] load build context
+2026-12-19T20:10:31.7318438Z #6 transferring context: 10.55MB 0.1s done
+2026-12-19T20:10:31.7318927Z #6 DONE 0.1s
+2026-12-19T20:10:31.7319081Z 
+2026-12-19T20:10:31.7319229Z #7 [3/6] RUN useradd -r -u 10001 bnb
+2026-12-19T20:10:31.7319713Z #7 0.135 useradd warning: bnb's uid 10001 is greater than SYS_UID_MAX 999
+2026-12-19T20:10:31.7320181Z #7 DONE 0.2s
+2026-12-19T20:10:31.8339276Z 
+2026-12-19T20:10:31.8339943Z #8 [4/6] COPY web/bnb/index.html /app/index.html
+2026-12-19T20:10:31.8340745Z #8 DONE 0.0s
+2026-12-19T20:10:31.8340901Z 
+2026-12-19T20:10:31.8341038Z #9 [5/6] COPY web/bnb/assets/ /app/assets/
+2026-12-19T20:10:31.8341372Z #9 DONE 0.1s
+2026-12-19T20:10:31.8341523Z 
+2026-12-19T20:10:31.8341734Z #10 [6/6] COPY services/420bnb/web_server.py /app/web_server.py
+2026-12-19T20:10:31.8342153Z #10 DONE 0.0s
+2026-12-19T20:10:31.9877139Z 
+2026-12-19T20:10:31.9877965Z #11 exporting to image
+2026-12-19T20:10:31.9878564Z #11 exporting layers
+2026-12-19T20:10:32.1137726Z #11 exporting layers 0.3s done
+2026-12-19T20:10:32.1272652Z #11 writing image sha256:1c4ea2bf1856379fe3ae1a5af69eb964d5d52574215a2859f0cba6e93d7e9b52 done
+2026-12-19T20:10:32.1273455Z #11 naming to localhost:5000/bnb-web:45b0a174b09a6aba4ab56b0cc9bb203cf4306e93 done
+2026-12-19T20:10:32.1273947Z #11 DONE 0.3s
+2026-12-19T20:10:32.1274107Z 
+2026-12-19T20:10:32.1274578Z  [33m1 warning found (use docker --debug to expand):
+2026-12-19T20:10:32.1278310Z [0m - InvalidDefaultArgInFrom: Default value for ARG ${PYTHON_IMAGE} results in empty or invalid base image name (line 2)
+2026-12-19T20:10:32.1455580Z The push refers to repository [localhost:5000/bnb-web]
+2026-12-19T20:10:32.1497764Z da0e88cbf9bb: Preparing
+2026-12-19T20:10:32.1500504Z 9b1943aee379: Preparing
+2026-12-19T20:10:32.1500980Z 6d774ca23f5c: Preparing
+2026-12-19T20:10:32.1501256Z f86db25eb6c7: Preparing
+2026-12-19T20:10:32.1501543Z 16c64cd2b472: Preparing
+2026-12-19T20:10:32.1501811Z 457314a949a5: Preparing
+2026-12-19T20:10:32.1502345Z 73d1522365e9: Preparing
+2026-12-19T20:10:32.1502615Z b6acbce72696: Preparing
+2026-12-19T20:10:32.1502874Z 5b1103265679: Preparing
+2026-12-19T20:10:32.1503121Z 457314a949a5: Waiting
+2026-12-19T20:10:32.1503370Z 73d1522365e9: Waiting
+2026-12-19T20:10:32.1503620Z b6acbce72696: Waiting
+2026-12-19T20:10:32.1503859Z 5b1103265679: Waiting
+2026-12-19T20:10:32.1633340Z 16c64cd2b472: Mounted from bnb-api
+2026-12-19T20:10:32.1749011Z 457314a949a5: Mounted from bnb-api
+2026-12-19T20:10:32.1819883Z f86db25eb6c7: Pushed
+2026-12-19T20:10:32.1821137Z 6d774ca23f5c: Pushed
+2026-12-19T20:10:32.1873715Z 73d1522365e9: Mounted from bnb-api
+2026-12-19T20:10:32.1874588Z da0e88cbf9bb: Pushed
+2026-12-19T20:10:32.1926966Z b6acbce72696: Mounted from bnb-api
+2026-12-19T20:10:32.1973481Z 5b1103265679: Mounted from bnb-api
+2026-12-19T20:10:32.4738286Z 9b1943aee379: Pushed
+2026-12-19T20:10:32.4925286Z 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93: digest: sha256:fff51a8682fa59763b8128c1140de713e37727245f98e8f161c3e2c38abccaac size: 2201
+2026-12-19T20:10:32.7416232Z 2: Pulling from library/caddy
+2026-12-19T20:10:32.8201558Z 881fc932939e: Pulling fs layer
+2026-12-19T20:10:32.8202235Z c4d6974dbf71: Pulling fs layer
+2026-12-19T20:10:32.8203676Z e3a802d3a0a9: Pulling fs layer
+2026-12-19T20:10:32.8204450Z 5000c332a1cc: Pulling fs layer
+2026-12-19T20:10:32.8204809Z 4f4fb700ef54: Pulling fs layer
+2026-12-19T20:10:32.8205113Z 5000c332a1cc: Waiting
+2026-12-19T20:10:32.8205418Z 4f4fb700ef54: Waiting
+2026-12-19T20:10:32.8783871Z e3a802d3a0a9: Download complete
+2026-12-19T20:10:32.8904858Z c4d6974dbf71: Verifying Checksum
+2026-12-19T20:10:32.8905255Z c4d6974dbf71: Download complete
+2026-12-19T20:10:32.8969518Z 881fc932939e: Verifying Checksum
+2026-12-19T20:10:32.8969861Z 881fc932939e: Download complete
+2026-12-19T20:10:32.9254646Z 4f4fb700ef54: Verifying Checksum
+2026-12-19T20:10:32.9255041Z 4f4fb700ef54: Download complete
+2026-12-19T20:10:32.9687245Z 5000c332a1cc: Verifying Checksum
+2026-12-19T20:10:32.9687665Z 5000c332a1cc: Download complete
+2026-12-19T20:10:33.0013561Z 881fc932939e: Pull complete
+2026-12-19T20:10:33.2995661Z c4d6974dbf71: Pull complete
+2026-12-19T20:10:33.3084423Z e3a802d3a0a9: Pull complete
+2026-12-19T20:10:33.7576608Z 5000c332a1cc: Pull complete
+2026-12-19T20:10:33.7673405Z 4f4fb700ef54: Pull complete
+2026-12-19T20:10:33.7709723Z Digest: sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-19T20:10:33.7720274Z Status: Downloaded newer image for caddy:2
+2026-12-19T20:10:33.7727107Z docker.io/library/caddy:2
+2026-12-19T20:10:33.7912095Z ##[group]Run set -euo pipefail
+2026-12-19T20:10:33.7912364Z [36;1mset -euo pipefail[0m
+2026-12-19T20:10:33.7912895Z [36;1mpytest -q -s services/420bnb/tests/test_bnb_r17_rehearsal.py --junitxml="$BNB_R17_EVIDENCE/rehearsal-tests.xml" | tee "$BNB_R17_EVIDENCE/rehearsal-tests.log"[0m
+2026-12-19T20:10:33.7954073Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:10:33.7954288Z env:
+2026-12-19T20:10:33.7954686Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:10:33.7954977Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:33.7955390Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:10:33.7955792Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:33.7956478Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:10:33.7956826Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:33.7957405Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:33.7957714Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:33.7958024Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:10:33.7958668Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:10:33.7959214Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:10:33.7959650Z   BNB_API_IMAGE: localhost:5000/bnb-api@sha256:069eb62447e4a72709306adf9e1281a4b1a4d7e2e1fd720b2bf45cc9cbebe166
+2026-12-19T20:10:33.7960204Z   BNB_WEB_IMAGE: localhost:5000/bnb-web@sha256:fff51a8682fa59763b8128c1140de713e37727245f98e8f161c3e2c38abccaac
+2026-12-19T20:10:33.7960727Z   BNB_INGRESS_IMAGE: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-19T20:10:33.7961089Z   BNB_R17_REHEARSAL: 1
+2026-12-19T20:10:33.7961425Z   BNB32_POSTGRES_CONTAINER: 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:10:33.7961783Z ##[endgroup]
+2026-12-19T20:10:34.2470713Z 
+2026-12-19T20:10:34.2471326Z ==================================== ERRORS ====================================
+2026-12-19T20:10:34.2471989Z _______ ERROR collecting services/420bnb/tests/test_bnb_r17_rehearsal.py _______
+2026-12-19T20:10:34.2473025Z ImportError while importing test module '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/tests/test_bnb_r17_rehearsal.py'.
+2026-12-19T20:10:34.2473975Z Hint: make sure your test modules/packages have valid Python names.
+2026-12-19T20:10:34.2474410Z Traceback:
+2026-12-19T20:10:34.2474767Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py:90: in import_module
+2026-12-19T20:10:34.2475222Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-12-19T20:10:34.2475531Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T20:10:34.2476120Z services/420bnb/tests/test_bnb_r17_rehearsal.py:25: in <module>
+2026-12-19T20:10:34.2476428Z     import release_r17 as r
+2026-12-19T20:10:34.2476679Z E   ModuleNotFoundError: No module named 'release_r17'
+2026-12-19T20:10:34.2477191Z - generated xml file: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17/rehearsal-tests.xml -
+2026-12-19T20:10:34.2477693Z =========================== short test summary info ============================
+2026-12-19T20:10:34.2478029Z ERROR services/420bnb/tests/test_bnb_r17_rehearsal.py
+2026-12-19T20:10:34.2478360Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-12-19T20:10:34.2478655Z 1 error in 0.22s
+2026-12-19T20:10:34.2892404Z ##[error]Process completed with exit code 2.
+2026-12-19T20:10:34.2936503Z ##[group]Run mkdir -p "$BNB_R17_EVIDENCE"
+2026-12-19T20:10:34.2936832Z [36;1mmkdir -p "$BNB_R17_EVIDENCE"[0m
+2026-12-19T20:10:34.2937068Z [36;1mcd "$BNB_R17_EVIDENCE"[0m
+2026-12-19T20:10:34.2937484Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-19T20:10:34.2937930Z [36;1mtest ! -s SHA256SUMS || sha256sum -c SHA256SUMS[0m
+2026-12-19T20:10:34.2979592Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:10:34.2979798Z env:
+2026-12-19T20:10:34.2980192Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:10:34.2980486Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:34.2980905Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:10:34.2981343Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.2981695Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:10:34.2982080Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.2982391Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.2982704Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.2983207Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:10:34.2983898Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:10:34.2984450Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:10:34.2984894Z   BNB_API_IMAGE: localhost:5000/bnb-api@sha256:069eb62447e4a72709306adf9e1281a4b1a4d7e2e1fd720b2bf45cc9cbebe166
+2026-12-19T20:10:34.2985461Z   BNB_WEB_IMAGE: localhost:5000/bnb-web@sha256:fff51a8682fa59763b8128c1140de713e37727245f98e8f161c3e2c38abccaac
+2026-12-19T20:10:34.2986289Z   BNB_INGRESS_IMAGE: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-19T20:10:34.2986667Z ##[endgroup]
+2026-12-19T20:10:34.3106654Z ./rehearsal-tests.log: OK
+2026-12-19T20:10:34.3107023Z ./rehearsal-tests.xml: OK
+2026-12-19T20:10:34.3107356Z ./release-tests.log: OK
+2026-12-19T20:10:34.3107662Z ./release-tests.xml: OK
+2026-12-19T20:10:34.3153014Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T20:10:34.3153257Z with:
+2026-12-19T20:10:34.3153478Z   name: bnb-r17-45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:34.3153751Z   path: artifacts/bnb-r17
+2026-12-19T20:10:34.3153957Z   if-no-files-found: error
+2026-12-19T20:10:34.3154160Z   compression-level: 6
+2026-12-19T20:10:34.3154346Z   overwrite: false
+2026-12-19T20:10:34.3154537Z   include-hidden-files: false
+2026-12-19T20:10:34.3154735Z env:
+2026-12-19T20:10:34.3155114Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:10:34.3155408Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:34.3156023Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:10:34.3156501Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.3156860Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:10:34.3157256Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.3157573Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.3157877Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:34.3158185Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:10:34.3158856Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:10:34.3159431Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:10:34.3159875Z   BNB_API_IMAGE: localhost:5000/bnb-api@sha256:069eb62447e4a72709306adf9e1281a4b1a4d7e2e1fd720b2bf45cc9cbebe166
+2026-12-19T20:10:34.3160442Z   BNB_WEB_IMAGE: localhost:5000/bnb-web@sha256:fff51a8682fa59763b8128c1140de713e37727245f98e8f161c3e2c38abccaac
+2026-12-19T20:10:34.3161001Z   BNB_INGRESS_IMAGE: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-19T20:10:34.3161376Z ##[endgroup]
+2026-12-19T20:10:34.4582627Z (node:3791) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T20:10:34.4583351Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T20:10:34.4645206Z With the provided path, there will be 5 files uploaded
+2026-12-19T20:10:34.4650082Z Artifact name is valid!
+2026-12-19T20:10:34.4650667Z Root directory input is valid!
+2026-12-19T20:10:34.7373328Z Beginning upload of artifact content to blob storage
+2026-12-19T20:10:34.7602514Z (node:3791) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T20:10:34.8050619Z Uploaded bytes 3971
+2026-12-19T20:10:34.8234381Z Finished uploading artifact content to blob storage!
+2026-12-19T20:10:34.8235210Z SHA256 digest of uploaded artifact zip is edbc1136b2fc2810f929b6ff68188cac1f5c68157f4d24b501fec94cb4d86e45
+2026-12-19T20:10:34.8237155Z Finalizing artifact upload
+2026-12-19T20:10:35.1527920Z Artifact bnb-r17-45b0a174b09a6aba4ab56b0cc9bb203cf4306e93.zip successfully finalized. Artifact ID 17327534400
+2026-12-19T20:10:35.1529159Z Artifact bnb-r17-45b0a174b09a6aba4ab56b0cc9bb203cf4306e93 has been successfully uploaded! Final size is 3971 bytes. Artifact ID is 17327534400
+2026-12-19T20:10:35.1534108Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50533763229/artifacts/17327534400
+2026-12-19T20:10:35.1698328Z ##[group]Run docker rm -f bnb-r17-registry || true
+2026-12-19T20:10:35.1698649Z [36;1mdocker rm -f bnb-r17-registry || true[0m
+2026-12-19T20:10:35.1738374Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:10:35.1738583Z env:
+2026-12-19T20:10:35.1739007Z   BNB_DATABASE_URL: ***localhost:5432/bnb
+2026-12-19T20:10:35.1739290Z   BNB_R17_HEAD: 45b0a174b09a6aba4ab56b0cc9bb203cf4306e93
+2026-12-19T20:10:35.1739697Z   BNB_R17_EVIDENCE: /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/artifacts/bnb-r17
+2026-12-19T20:10:35.1740101Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:35.1740430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T20:10:35.1740765Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:35.1741079Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:35.1741377Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T20:10:35.1741716Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T20:10:35.1742352Z   BNB32_TLS_ADMIN_DSN: user=bnb *** dbname=bnb host=localhost port=5432 sslmode=verify-full sslrootcert=/tmp/bnb32-ci-tls-znncl1a7/ca.pem channel_binding=require
+2026-12-19T20:10:35.1742913Z   BNB32_TLS_FIXTURE_DIR: /tmp/bnb32-ci-tls-znncl1a7
+2026-12-19T20:10:35.1743338Z   BNB_API_IMAGE: localhost:5000/bnb-api@sha256:069eb62447e4a72709306adf9e1281a4b1a4d7e2e1fd720b2bf45cc9cbebe166
+2026-12-19T20:10:35.1743885Z   BNB_WEB_IMAGE: localhost:5000/bnb-web@sha256:fff51a8682fa59763b8128c1140de713e37727245f98e8f161c3e2c38abccaac
+2026-12-19T20:10:35.1744414Z   BNB_INGRESS_IMAGE: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+2026-12-19T20:10:35.1744763Z ##[endgroup]
+2026-12-19T20:10:35.3329806Z bnb-r17-registry
+2026-12-19T20:10:35.3431267Z Post job cleanup.
+2026-12-19T20:10:35.4160295Z [command]/usr/bin/git version
+2026-12-19T20:10:35.4203455Z git version 2.56.1
+2026-12-19T20:10:35.4270709Z Temporarily overriding HOME='/home/runner/work/_temp/4a35b321-429e-4cbd-a8f9-e9a10990529b' before making global git config changes
+2026-12-19T20:10:35.4271806Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T20:10:35.4273464Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-19T20:10:35.4311548Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T20:10:35.4346999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T20:10:35.4639733Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T20:10:35.4681859Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T20:10:35.4999186Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T20:10:35.5062470Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T20:10:35.6397758Z Print service container logs: 405c47a8c90243cea05437c348b8c93c_postgres16_b4dced
+2026-12-19T20:10:35.6401493Z ##[command]/usr/bin/docker logs --details 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:10:35.6567692Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-19T20:10:35.6568638Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-19T20:10:35.6569829Z  2026-12-19 20:09:01.310 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19T20:10:35.6571023Z  2026-12-19 20:09:01.310 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19T20:10:35.6571850Z  2026-12-19 20:09:01.310 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19T20:10:35.6572840Z  2026-12-19 20:09:01.311 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19T20:10:35.6573822Z  2026-12-19 20:09:01.314 UTC [65] LOG:  database system was shut down at 2026-12-19 20:09:01 UTC
+2026-12-19T20:10:35.6574764Z  2026-12-19 20:09:01.319 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19T20:10:35.6575641Z  2026-12-19 20:09:49.640 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-19T20:10:35.6576493Z  2026-12-19 20:09:49.641 UTC [1] LOG:  parameter "ssl" changed to "on"
+2026-12-19T20:10:35.6577086Z  2026-12-19 20:09:49.641 UTC [1] LOG:  parameter "ssl_cert_file" changed to "/var/lib/postgresql/server.crt"
+2026-12-19T20:10:35.6577856Z  2026-12-19 20:09:49.641 UTC [1] LOG:  parameter "ssl_key_file" changed to "/var/lib/postgresql/server.key"
+2026-12-19T20:10:35.6578613Z  2026-12-19 20:09:54.510 UTC [165] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6579360Z  2026-12-19 20:09:59.491 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6580797Z  2026-12-19 20:09:59.495 UTC [63] LOG:  checkpoint complete: wrote 22 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.005 s; sync files=19, longest=0.001 s, average=0.001 s; distance=7088 kB, estimate=7088 kB; lsn=0/202F108, redo lsn=0/202F0D0
+2026-12-19T20:10:35.6582322Z  2026-12-19 20:09:59.756 UTC [181] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6583097Z  2026-12-19 20:10:00.088 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6584387Z  2026-12-19 20:10:00.091 UTC [63] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7094 kB, estimate=7094 kB; lsn=0/271C940, redo lsn=0/271C908
+2026-12-19T20:10:35.6586002Z  2026-12-19 20:10:00.173 UTC [188] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6586779Z  2026-12-19 20:10:00.628 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6588123Z  2026-12-19 20:10:00.631 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7103 kB, estimate=7103 kB; lsn=0/2E0C5E0, redo lsn=0/2E0C5A8
+2026-12-19T20:10:35.6589662Z  2026-12-19 20:10:00.715 UTC [203] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6590435Z  2026-12-19 20:10:01.504 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6592100Z  2026-12-19 20:10:01.507 UTC [63] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7097 kB, estimate=7102 kB; lsn=0/34FAC90, redo lsn=0/34FAC58
+2026-12-19T20:10:35.6593823Z  2026-12-19 20:10:01.588 UTC [210] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6594580Z  2026-12-19 20:10:04.038 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6595984Z  2026-12-19 20:10:04.214 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.177 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7106 kB, estimate=7106 kB; lsn=0/3BEB780, redo lsn=0/3BEB748
+2026-12-19T20:10:35.6597482Z  2026-12-19 20:10:04.297 UTC [217] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6598442Z  2026-12-19 20:10:04.797 UTC [220] ERROR:  permission denied for schema public at character 14
+2026-12-19T20:10:35.6599082Z  2026-12-19 20:10:04.797 UTC [220] STATEMENT:  CREATE TABLE forbidden(id integer)
+2026-12-19T20:10:35.6599703Z  2026-12-19 20:10:04.807 UTC [221] ERROR:  permission denied for table bnb_schema_migration
+2026-12-19T20:10:35.6600306Z  2026-12-19 20:10:04.807 UTC [221] STATEMENT:  UPDATE bnb_schema_migration SET filename='tampered'
+2026-12-19T20:10:35.6600729Z  2026-12-19 20:10:04.816 UTC [222] ERROR:  permission denied for table bnb_property
+2026-12-19T20:10:35.6601081Z  2026-12-19 20:10:04.816 UTC [222] STATEMENT:  TRUNCATE bnb_property
+2026-12-19T20:10:35.6601427Z  2026-12-19 20:10:04.825 UTC [223] ERROR:  permission denied to set role "bnb_owner"
+2026-12-19T20:10:35.6601805Z  2026-12-19 20:10:04.825 UTC [223] STATEMENT:  SET ROLE bnb_owner
+2026-12-19T20:10:35.6602170Z  2026-12-19 20:10:04.846 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6603026Z  2026-12-19 20:10:04.849 UTC [63] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7103 kB, estimate=7106 kB; lsn=0/42DB760, redo lsn=0/42DB728
+2026-12-19T20:10:35.6603951Z  2026-12-19 20:10:04.929 UTC [226] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6604434Z  2026-12-19 20:10:05.289 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6605222Z  2026-12-19 20:10:05.291 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7171 kB, estimate=7171 kB; lsn=0/49DC4B0, redo lsn=0/49DC478
+2026-12-19T20:10:35.6606433Z  2026-12-19 20:10:05.563 UTC [232] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6606965Z  2026-12-19 20:10:06.093 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6607817Z  2026-12-19 20:10:06.095 UTC [63] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7113 kB, estimate=7165 kB; lsn=0/50CE950, redo lsn=0/50CE918
+2026-12-19T20:10:35.6608775Z  2026-12-19 20:10:06.214 UTC [247] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6609262Z  2026-12-19 20:10:06.472 UTC [249] LOG:  could not accept SSL connection: EOF detected
+2026-12-19T20:10:35.6609641Z  2026-12-19 20:10:06.474 UTC [250] LOG:  could not accept SSL connection: EOF detected
+2026-12-19T20:10:35.6610015Z  2026-12-19 20:10:06.492 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6610976Z  2026-12-19 20:10:06.495 UTC [63] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7111 kB, estimate=7160 kB; lsn=0/57C05D8, redo lsn=0/57C05A0
+2026-12-19T20:10:35.6611894Z  2026-12-19 20:10:06.577 UTC [253] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6612489Z  2026-12-19 20:10:07.054 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6613283Z  2026-12-19 20:10:07.056 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7113 kB, estimate=7155 kB; lsn=0/5EB2B68, redo lsn=0/5EB2B30
+2026-12-19T20:10:35.6614189Z  2026-12-19 20:10:07.137 UTC [258] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6614654Z  2026-12-19 20:10:07.458 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6615447Z  2026-12-19 20:10:07.460 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=9, longest=0.001 s, average=0.001 s; distance=7111 kB, estimate=7151 kB; lsn=0/65A4B60, redo lsn=0/65A4B28
+2026-12-19T20:10:35.6616582Z  2026-12-19 20:10:07.600 UTC [265] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6617046Z  2026-12-19 20:10:07.982 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6617831Z  2026-12-19 20:10:07.985 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7219 kB, estimate=7219 kB; lsn=0/6CB1978, redo lsn=0/6CB1940
+2026-12-19T20:10:35.6618714Z  2026-12-19 20:10:08.137 UTC [271] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6619184Z  2026-12-19 20:10:08.474 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6619962Z  2026-12-19 20:10:08.477 UTC [63] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7115 kB, estimate=7209 kB; lsn=0/73A4628, redo lsn=0/73A45F0
+2026-12-19T20:10:35.6620847Z  2026-12-19 20:10:08.555 UTC [278] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6621313Z  2026-12-19 20:10:09.019 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6622089Z  2026-12-19 20:10:09.029 UTC [63] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.002 s, total=0.011 s; sync files=8, longest=0.002 s, average=0.001 s; distance=7119 kB, estimate=7200 kB; lsn=0/7A984F8, redo lsn=0/7A984C0
+2026-12-19T20:10:35.6623051Z  2026-12-19 20:10:09.109 UTC [285] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6623715Z  2026-12-19 20:10:09.626 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6624509Z  2026-12-19 20:10:09.628 UTC [63] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7119 kB, estimate=7192 kB; lsn=0/818C4D8, redo lsn=0/818C4A0
+2026-12-19T20:10:35.6625446Z  2026-12-19 20:10:09.709 UTC [292] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6626078Z  2026-12-19 20:10:10.231 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6627026Z  2026-12-19 20:10:10.234 UTC [63] LOG:  checkpoint complete: wrote 74 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.003 s; sync files=19, longest=0.001 s, average=0.001 s; distance=7432 kB, estimate=7432 kB; lsn=0/88CE8B8, redo lsn=0/88CE880
+2026-12-19T20:10:35.6628116Z  2026-12-19 20:10:10.313 UTC [300] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6628600Z  2026-12-19 20:10:10.692 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6629408Z  2026-12-19 20:10:10.695 UTC [63] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=9, longest=0.001 s, average=0.001 s; distance=7177 kB, estimate=7407 kB; lsn=0/8FD1068, redo lsn=0/8FD1030
+2026-12-19T20:10:35.6630340Z  2026-12-19 20:10:10.779 UTC [314] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6630809Z  2026-12-19 20:10:11.644 UTC [63] LOG:  checkpoint starting: immediate force wait
+2026-12-19T20:10:35.6631596Z  2026-12-19 20:10:11.724 UTC [63] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.081 s; sync files=9, longest=0.001 s, average=0.001 s; distance=7186 kB, estimate=7385 kB; lsn=0/96D5A58, redo lsn=0/96D5A20
+2026-12-19T20:10:35.6632498Z  2026-12-19 20:10:11.803 UTC [322] WARNING:  role "bnb_runtime" has not been granted membership in role "bnb_owner" by role "bnb"
+2026-12-19T20:10:35.6633015Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-19T20:10:35.6633349Z  This user must also own the server process.
+2026-12-19T20:10:35.6633578Z  
+2026-12-19T20:10:35.6633812Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-19T20:10:35.6634166Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-19T20:10:35.6634515Z  The default text search configuration will be set to "english".
+2026-12-19T20:10:35.6634781Z  
+2026-12-19T20:10:35.6634949Z  Data page checksums are disabled.
+2026-12-19T20:10:35.6635155Z  
+2026-12-19T20:10:35.6635407Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-19T20:10:35.6635727Z  creating subdirectories ... ok
+2026-12-19T20:10:35.6636212Z  selecting dynamic shared memory implementation ... posix
+2026-12-19T20:10:35.6636507Z  selecting default max_connections ... 100
+2026-12-19T20:10:35.6636751Z  selecting default shared_buffers ... 128MB
+2026-12-19T20:10:35.6636990Z  selecting default time zone ... Etc/UTC
+2026-12-19T20:10:35.6637228Z  creating configuration files ... ok
+2026-12-19T20:10:35.6637450Z  running bootstrap script ... ok
+2026-12-19T20:10:35.6637694Z  performing post-bootstrap initialization ... ok
+2026-12-19T20:10:35.6637942Z  syncing data to disk ... ok
+2026-12-19T20:10:35.6638140Z  
+2026-12-19T20:10:35.6638290Z  
+2026-12-19T20:10:35.6638487Z  Success. You can now start the database server using:
+2026-12-19T20:10:35.6638742Z  
+2026-12-19T20:10:35.6638941Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-19T20:10:35.6639194Z  
+2026-12-19T20:10:35.6639698Z  waiting for server to start....2026-12-19 20:09:00.893 UTC [49] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19T20:10:35.6640381Z  2026-12-19 20:09:00.893 UTC [49] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19T20:10:35.6640821Z  2026-12-19 20:09:00.896 UTC [52] LOG:  database system was shut down at 2026-12-19 20:09:00 UTC
+2026-12-19T20:10:35.6641240Z  2026-12-19 20:09:00.900 UTC [49] LOG:  database system is ready to accept connections
+2026-12-19T20:10:35.6641551Z   done
+2026-12-19T20:10:35.6641714Z  server started
+2026-12-19T20:10:35.6641884Z  CREATE DATABASE
+2026-12-19T20:10:35.6642061Z  
+2026-12-19T20:10:35.6642212Z  
+2026-12-19T20:10:35.6642471Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-19T20:10:35.6642789Z  
+2026-12-19T20:10:35.6643223Z  waiting for server to shut down...2026-12-19 20:09:01.089 UTC [49] LOG:  received fast shutdown request
+2026-12-19T20:10:35.6643644Z  .2026-12-19 20:09:01.089 UTC [49] LOG:  aborting any active transactions
+2026-12-19T20:10:35.6644215Z  2026-12-19 20:09:01.091 UTC [49] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+2026-12-19T20:10:35.6644637Z  2026-12-19 20:09:01.092 UTC [50] LOG:  shutting down
+2026-12-19T20:10:35.6644949Z  2026-12-19 20:09:01.092 UTC [50] LOG:  checkpoint starting: shutdown immediate
+2026-12-19T20:10:35.6645773Z  2026-12-19 20:09:01.181 UTC [50] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.078 s, sync=0.011 s, total=0.090 s; sync files=301, longest=0.007 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943080, redo lsn=0/1943080
+2026-12-19T20:10:35.6646819Z  2026-12-19 20:09:01.189 UTC [49] LOG:  database system is shut down
+2026-12-19T20:10:35.6647084Z   done
+2026-12-19T20:10:35.6647269Z  server stopped
+2026-12-19T20:10:35.6647454Z  
+2026-12-19T20:10:35.6647671Z  PostgreSQL init process complete; ready for start up.
+2026-12-19T20:10:35.6647929Z  
+2026-12-19T20:10:35.6652808Z Stop and remove container: 405c47a8c90243cea05437c348b8c93c_postgres16_b4dced
+2026-12-19T20:10:35.6657547Z ##[command]/usr/bin/docker rm --force 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:10:35.8031907Z 3f74fccf97d727eb053203b18c061ea802fc162915b69c4a3ab798f527d2c0d5
+2026-12-19T20:10:35.8067012Z Remove container network: github_network_79b3116e1d4a4fbaa32eb9990f11e893
+2026-12-19T20:10:35.8070475Z ##[command]/usr/bin/docker network rm github_network_79b3116e1d4a4fbaa32eb9990f11e893
+2026-12-19T20:10:35.8894759Z github_network_79b3116e1d4a4fbaa32eb9990f11e893
+2026-12-19T20:10:35.8960865Z Cleaning up orphan processes
+2026-12-19T20:10:35.9286749Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

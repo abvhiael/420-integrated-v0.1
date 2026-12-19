@@ -1,0 +1,43 @@
+{
+  "verification": "original ZIP SHA-256 matched GitHub artifact digest; ZIP CRC and every embedded SHA256SUMS entry verified independently",
+  "artifacts": [
+    {
+      "artifact_id": 17327534400,
+      "sha256": "edbc1136b2fc2810f929b6ff68188cac1f5c68157f4d24b501fec94cb4d86e45",
+      "zip_crc_verified": true,
+      "embedded_checksums_verified": [
+        "rehearsal-tests.log",
+        "rehearsal-tests.xml",
+        "release-tests.log",
+        "release-tests.xml"
+      ]
+    },
+    {
+      "artifact_id": 17329396065,
+      "sha256": "038c9e48930b9dcaaf466fdc1aa872a428239cf106409e7f3d57eaf3fc5df632",
+      "zip_crc_verified": true,
+      "embedded_checksums_verified": [
+        "fixture-release.json",
+        "inherited-qualification.json",
+        "rehearsal-tests.log",
+        "rehearsal-tests.xml",
+        "rehearsal.json"
+      ]
+    },
+    {
+      "artifact_id": 17327654002,
+      "sha256": "73522a9d3e5a9bfce9fe5c323876ae11ab1e381c7edf49a8a22d7f8d6436914e",
+      "zip_crc_verified": true,
+      "embedded_checksums_verified": []
+    },
+    {
+      "artifact_id": 17327614215,
+      "sha256": "102be1a8f745d76002ca9db264a1a3b8ee2d132d24b3f6833e44c6f1e0e88caa",
+      "zip_crc_verified": true,
+      "embedded_checksums_verified": []
+    }
+  ],
+  "official_testnet_accepted": false,
+  "cross_release_rollback_accepted": false,
+  "qualification_scope": "75 focused tests and Runtime Slice at 45b0a174; one rehearsal at bb5e834; not a single exact-head 76-test certificate"
+}

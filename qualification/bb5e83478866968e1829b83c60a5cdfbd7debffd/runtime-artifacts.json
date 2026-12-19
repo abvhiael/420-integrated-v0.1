@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "id": 17327654002,
+      "name": "bnb-runtime-scope-45b0a174b09a6aba4ab56b0cc9bb203cf4306e93",
+      "size_in_bytes": 510,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17327654002",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17327654002/zip",
+      "expired": false,
+      "created_at": "2026-12-19T20:12:21Z",
+      "expires_at": "2026-12-26T20:07:04Z",
+      "updated_at": "2026-12-19T20:12:21Z",
+      "digest": "sha256:73522a9d3e5a9bfce9fe5c323876ae11ab1e381c7edf49a8a22d7f8d6436914e",
+      "workflow_run": {
+        "id": 50533762531,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/bnb-r17-deployment",
+        "head_sha": "45b0a174b09a6aba4ab56b0cc9bb203cf4306e93"
+      }
+    },
+    {
+      "id": 17327614215,
+      "name": "bnb32-infrastructure-45b0a174b09a6aba4ab56b0cc9bb203cf4306e93",
+      "size_in_bytes": 548,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17327614215",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17327614215/zip",
+      "expired": false,
+      "created_at": "2026-12-19T20:12:20Z",
+      "expires_at": "2026-12-26T20:07:04Z",
+      "updated_at": "2026-12-19T20:12:20Z",
+      "digest": "sha256:102be1a8f745d76002ca9db264a1a3b8ee2d132d24b3f6833e44c6f1e0e88caa",
+      "workflow_run": {
+        "id": 50533762531,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feat/bnb-r17-deployment",
+        "head_sha": "45b0a174b09a6aba4ab56b0cc9bb203cf4306e93"
+      }
+    }
+  ]
+}

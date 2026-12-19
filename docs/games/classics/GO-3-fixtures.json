@@ -265,27 +265,27 @@
         {
           "type": "place",
           "actor": 1,
-          "point": 0
-        },
-        {
-          "type": "place",
-          "actor": 2,
-          "point": 1
-        },
-        {
-          "type": "place",
-          "actor": 1,
-          "point": 2
-        },
-        {
-          "type": "place",
-          "actor": 2,
           "point": 19
         },
         {
           "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
           "actor": 1,
-          "point": 38
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
         },
         {
           "type": "place",
@@ -295,7 +295,7 @@
         {
           "type": "place",
           "actor": 1,
-          "point": 20
+          "point": 1
         }
       ],
       "captures": [
@@ -303,6 +303,147 @@
         0
       ],
       "phase": "active"
+    },
+    {
+      "name": "ko threat and legal recapture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 350
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 351
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        }
+      ],
+      "captures": [
+        1,
+        1
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "Article 7 ko-specific pass and recapture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-pass",
+          "actor": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-end",
+          "actor": 1
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
     }
   ]
 }

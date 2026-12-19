@@ -13,4 +13,4 @@ await writeFile(resolve(evidence,'SHA256SUMS'),createHash('sha256').update(data)
 await writeFile(resolve(evidence,'ASSET-SHA256SUMS'),report.records.map(r=>r.sha256+'  bong-goggles/web/assets/games/go/'+r.name).join('\n')+'\n');
 await rm(out,{recursive:true,force:true});
 console.log(JSON.stringify(report));
-if(report.missingRoles.length)console.log('GO-1 remains open: missing logo');
+if(report.missingRoles.length)throw Error('Missing required Go artwork: '+report.missingRoles.join(', '));

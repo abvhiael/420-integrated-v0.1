@@ -369,6 +369,11 @@
       "bytes": 94385,
       "blob": "ef34dc99dc16c45f39941dfa076282d6a994e86b",
       "sha256": "9a80ab02e369c5823c321b0e9c17916f062a7ce782a9dc473f8578a3f7fc2fa6"
+    },
+    "go-logo.png": {
+      "blob": "5d32172656720df2bcfddb1e23469c63b4db3992",
+      "bytes": 1747512,
+      "sha256": "3e41ff028e1bea574a1dcde2889df9e142a2bbd269515fb68ab1962d55e2c3a4"
     }
   },
   "budgets": {
@@ -392,6 +397,6 @@
     "board": "19 labeled columns A–T excluding I; 19 labeled rows 1–19 on both edges; 9 star points",
     "wallpaper": "Japanese lounge with no board, stones, logo or interface",
     "stones": "Black/white distinct and legible on board at intersection spacing",
-    "basis": "Visually inspected original pinned board, wallpaper, complete contact sheet and stone composite; minor isolated decorative crop fragments remain for visual integration refinement; no logo supplied."
+    "basis": "Original pinned board, wallpaper, contact sheet and stone composite visually reviewed; selected logo 15 supplied by owner; minor decorative crop refinement remains a GO-2 visual integration item."
   }
 }

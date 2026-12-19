@@ -1,0 +1,38 @@
+name: Hearts publishing gate and live verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hearts-publishing-maintenance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publishing-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/qualify-web.mjs
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-hearts-maintenance-live.mjs

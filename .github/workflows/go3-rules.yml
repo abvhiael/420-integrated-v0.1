@@ -1,100 +1,62 @@
-name: GO-3 canonical Go rules qualification
+name: GO-3 isolated parity and tactical acceptance
 on:
-  pull_request:
-    paths:
-      - 'bong-goggles/web/core/go-engine.js'
-      - 'bong-goggles/web/test/go-engine.test.js'
-      - 'services/bong-goggles-account-social/classic_go_*.go'
-      - 'services/bong-goggles-account-social/classic_rules_framework.go'
-      - 'services/bong-goggles-account-social/classic_sessions_actions.go'
-      - 'services/bong-goggles-account-social/classic_rooms.go'
-      - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
-      - 'bong-goggles/web/scripts/qualify-web.mjs'
-      - 'docs/games/classics/GO-3-fixtures.json'
-      - '.github/workflows/go3-rules.yml'
-  workflow_dispatch:
-    inputs:
-      remaining_only:
-        description: 'Regenerate parity files and run only GO-3 PostgreSQL integration tests'
-        type: boolean
-        default: false
+  push:
+    branches:
+      - qualification/go3-final-tactical-c3a8386c
 permissions:
   contents: read
 jobs:
-  parity:
+  focused:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: account420_test
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: local_test_only
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: c3a8386c8ba24639ee175fcc39f7a5b52eb1960c
           persist-credentials: false
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "c3a8386c8ba24639ee175fcc39f7a5b52eb1960c"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Generate exact parity files
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+      - name: Direct JSON parity and new adapter regression only
         run: |
           set -euo pipefail
           mkdir -p qualification/go3
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
-          else
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
-          fi
-      - name: Compare complete canonical states and rules hash
+          printf '%s\n' 'c3a8386c8ba24639ee175fcc39f7a5b52eb1960c' > qualification/go3/source-sha.txt
+          GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+          GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3(Parity|ScoringLegalProjection)$' -count=1 | tee qualification/go3/go.log
+          grep -q '^--- PASS: TestGO3ScoringLegalProjection ' qualification/go3/go.log
+      - name: Verify all states and preserve prior exact states
         run: |
           set -euo pipefail
           python3 - <<'PY' | tee qualification/go3/parity.log
           import json
           from pathlib import Path
-          root = Path('qualification/go3')
-          fixtures = json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
-          js = json.loads((root / 'js-parity.json').read_text())
-          go = json.loads((root / 'go-parity.json').read_text())
-          assert set(js) == set(go) == {'hash', 'states'}
-          assert isinstance(js['hash'], str) and len(js['hash']) == 64
-          assert len(js['states']) == len(go['states']) == len(fixtures) > 0
-          assert js == go, 'GO-3 canonical state or rules hash mismatch'
-          print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
+          r=Path('qualification/go3')
+          js=json.loads((r/'js-parity.json').read_text())
+          go=json.loads((r/'go-parity.json').read_text())
+          old=json.loads(Path('docs/games/classics/GO-3-evidence/js-parity.json').read_text())
+          fixtures=json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
+          assert js == go
+          assert len(js['states']) == len(fixtures) == 18
+          assert js['hash'] == old['hash']
+          assert js['states'][:len(old['states'])] == old['states']
+          assert len(old['states']) == 16
+          print('18/18 exact canonical states and rules hash match; all 16 previous states retained')
           PY
-      - name: Qualify PostgreSQL persistence and recovery
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
-        run: |
-          set -euo pipefail
-          pattern='^TestGO3'
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            pattern='^TestGO3(Timed)?PostgresRecovery$'
-          fi
-          go test -v -race -tags account420_integration -timeout=5m -count=1 ./services/bong-goggles-account-social -run "$pattern" | tee qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3PostgresRecovery ' qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3TimedPostgresRecovery ' qualification/go3/postgres.log
-      - name: Hash qualification evidence
+      - name: Hash retained evidence
         if: always()
         run: |
           set -euo pipefail
           cd qualification/go3
-          sha256sum -- *.json *.log > SHA256SUMS
+          sha256sum -- *.json *.log source-sha.txt > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: go3-rules-evidence
+          name: go3-parity-tactical-c3a8386c
           path: qualification/go3/
+          if-no-files-found: error

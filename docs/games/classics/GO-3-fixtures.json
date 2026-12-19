@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "name": "single capture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        }
+      ],
+      "captures": [
+        1,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "two passes and bilateral score",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2
+    },
+    {
+      "name": "handicap resignation",
+      "handicap": 9,
+      "komi": 1,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "resign",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 1
+    },
+    {
+      "name": "trusted timeout",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 1000,
+      "actions": [
+        {
+          "type": "timeout",
+          "actor": 1,
+          "elapsed": 1000
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2
+    },
+    {
+      "name": "scoring resume",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "resume",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "active"
+    }
+  ]
+}

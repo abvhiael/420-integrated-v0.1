@@ -1,0 +1,42 @@
+name: GO-3 canonical Go rules qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/go-engine.js'
+      - 'bong-goggles/web/test/go-engine.test.js'
+      - 'services/bong-goggles-account-social/classic_go_engine*.go'
+      - 'docs/games/classics/GO-3-fixtures.json'
+      - '.github/workflows/go3-rules.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          set -o pipefail
+          mkdir -p qualification/go3
+          node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+          go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
+          python3 - <<'PY'
+          import json
+          def read(p):
+              return json.loads(next(l.split('GO3-PARITY ',1)[1] for l in open(p) if 'GO3-PARITY ' in l))
+          assert read('qualification/go3/js.log') == read('qualification/go3/go.log')
+          print('GO-3 exact state and rules hash parity PASS')
+          PY
+          cd qualification/go3
+          sha256sum *.log > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go3-rules-evidence
+          path: qualification/go3/

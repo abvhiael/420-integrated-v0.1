@@ -1,0 +1,5 @@
+# GO-3 Japanese rules foundation v1
+
+1989 Japanese rules foundation; 19x19; integer half points; fixed handicap 2-9; simple ko; repeated whole-board positions require bilateral no-result agreement; two passes stop play; bilateral dead and seki agreement, disputed life/death requires adjudication or resumed play; clocks supplied by trusted authority; disconnected sessions retain state.
+
+Reference: Nihon Ki-in 1989 Japanese Rules of Go. This implementation does not claim automated Article 7 life-and-death adjudication. Players explicitly agree on whole-group dead and seki marks; disputes resume play. Exceptional repetition suspends play for bilateral no-result agreement, rather than enforcing positional superko. Clock elapsed values must be supplied by a trusted service; network authorization and reconnect policy remain later integration gates. Handicap komi defaults to 0.5, even komi 6.5. Scores are integer half-points. The initial parity fixtures are not exhaustive Japanese life-and-death qualification. Adapter registration, bounded persistence and full reference-position fixtures remain open. No production activation.

@@ -30,7 +30,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('checkers','Checkers','2','registry','Standard North American Checkers; custom artwork and authenticated room foundation; gameplay not released.'),
   item('backgammon','Backgammon','2','registry','Standard two-player Backgammon; dedicated foundation, gameplay not released.'),
   item('dominoes','Dominoes','2–4','registry','Canonical two-player session registry only.'),
-  item('go','Go','2','planned','9×9, 13×13 and 19×19 board sizes proposed.'),
+  item('go','Go','2','planned','Traditional 19×19 Go board; two players.'),
   item('mahjong','Four-Player Mahjong','4','planned','Traditional multiplayer Mahjong, not solitaire matching.')
  ])}),
  Object.freeze({id:'dice',title:'Dice Games',games:Object.freeze([

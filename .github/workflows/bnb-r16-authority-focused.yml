@@ -1,0 +1,37 @@
+name: BnB R16 independent Arbitration authority
+on:
+  pull_request:
+    paths:
+      - commerce/src/bnb-arbitration.mjs
+      - commerce/src/arbitration.mjs
+      - commerce/test/bnb-arbitration.test.mjs
+      - commerce/package.json
+      - commerce/package-lock.json
+      - .github/workflows/bnb-r16-authority-focused.yml
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix commerce --ignore-scripts
+      - name: Direct authority qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          node --check commerce/src/bnb-arbitration.mjs
+          node --test commerce/test/bnb-arbitration.test.mjs 2>&1 | tee evidence/authority.log
+          git rev-parse HEAD > evidence/commit.txt
+          (cd evidence && sha256sum authority.log commit.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bnb-r16-independent-authority
+          path: evidence/
+          if-no-files-found: error

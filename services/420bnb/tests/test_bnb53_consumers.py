@@ -345,6 +345,8 @@ def test_append_only_migration_preserves_old_events_and_runtime_consumer_dml(tls
         c.execute('SET LOCAL ROLE bnb_owner')
         c.execute('DROP FUNCTION bnb_current_legal_authority(uuid)')
         c.execute('DROP VIEW bnb_current_property_controller')
+        c.execute('DROP TABLE bnb_arbitration_receipt,bnb_arbitration_case')
+        c.execute('DELETE FROM bnb_schema_migration WHERE version=33')
         c.execute('DROP TABLE bnb_property_controller_revision')
         c.execute('DROP TABLE bnb_refund_allocation,bnb_economic_authority_revision')
         c.execute('DELETE FROM bnb_schema_migration WHERE version=32')
@@ -365,7 +367,7 @@ def test_append_only_migration_preserves_old_events_and_runtime_consumer_dml(tls
         c.execute('DELETE FROM bnb_schema_migration WHERE version=27')
         c.execute("INSERT INTO bnb_outbox(id,event_type,payload,delivered_at) VALUES(%s,%s,'{}',now())", (old, KIND))
     with psycopg.connect(**migrator) as c:
-        assert production.controlled_migration(c) == 32
+        assert production.controlled_migration(c) == 33
     with psycopg.connect(**runtime) as c:
         production.verify_database(c)
         assert c.execute('SELECT delivered_at IS NOT NULL,consumer_managed FROM bnb_outbox WHERE id=%s', (old,)).fetchone() == (True,False)

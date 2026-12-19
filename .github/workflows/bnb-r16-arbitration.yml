@@ -1,0 +1,66 @@
+name: 420BnB R16 Arbitration and schema qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/bnb-r16-arbitration.yml'
+      - 'services/420bnb/arbitration_*.py'
+      - 'services/420bnb/tests/test_bnb_r16_arbitration.py'
+      - 'services/420bnb/migrations/033_arbitration.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arbitration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bnb
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: bnb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bnb -d bnb"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      BNB_DATABASE_URL: postgresql://bnb:test-only@localhost:5432/bnb
+      PYTHONPATH: services/420bnb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r services/420bnb/requirements-messenger.txt pytest httpx
+      - name: Validate syntax and apply schema
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-r16
+          git rev-parse HEAD > evidence-r16/source.txt
+          python -m compileall -q services/420bnb
+          python services/420bnb/migrate.py | tee evidence-r16/migration.log
+      - name: Qualify Arbitration and affected schema lifecycle
+        run: |
+          set -euo pipefail
+          pytest -q services/420bnb/tests/test_bnb_r16_arbitration.py services/420bnb/tests/test_bnb64_lifecycle.py services/420bnb/tests/test_bnb214_operations.py services/420bnb/tests/test_bnb41_phase4_baseline.py | tee evidence-r16/qualification.log
+      - name: Focused runtime regression reconciliation
+        run: |
+          set -euo pipefail
+          pytest -q services/420bnb/tests/test_bnb410_recovery.py::test_recovery_blocks_schema_drift_and_automatic_rollback services/420bnb/tests/test_bnb410_recovery.py::test_restore_replay_restart_are_conservative_and_minimized services/420bnb/tests/test_bnb610_rehearsal.py::test_faults_make_rehearsal_fail services/420bnb/tests/test_bnb_r4_session_fencing.py::test_all_session_routes_fenced | tee evidence-r16/runtime-regressions.log
+      - name: Hash and verify evidence
+        if: always()
+        run: |
+          cd evidence-r16
+          sha256sum source.txt *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bnb-r16-arbitration-${{ github.event.pull_request.head.sha || github.sha }}
+          path: evidence-r16/
+          if-no-files-found: error

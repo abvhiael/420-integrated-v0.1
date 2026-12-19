@@ -1,5 +1,7 @@
 ARG PYTHON_IMAGE
 FROM ${PYTHON_IMAGE}
+ARG BNB_BUILD_SHA
+LABEL org.opencontainers.image.revision=$BNB_BUILD_SHA
 WORKDIR /app
 RUN useradd -r -u 10001 bnb
 COPY web/bnb/index.html /app/index.html

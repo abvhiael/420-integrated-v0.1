@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SHA_IMAGE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9./_-]*@sha256:[0-9a-f]{64}$")
+SHA_IMAGE = re.compile(r"^(?:[a-zA-Z0-9][a-zA-Z0-9.-]*:[0-9]{1,5}/)?[a-zA-Z0-9][a-zA-Z0-9./_-]*@sha256:[0-9a-f]{64}$")
 
 class TopologyError(ValueError):
     pass

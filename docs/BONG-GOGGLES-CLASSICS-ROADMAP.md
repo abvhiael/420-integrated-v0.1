@@ -191,7 +191,8 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-12 / HR-7 | CLOSED — persistence, recovery and social integration, merged | `40184ac8250ed25f698ddfae0efb41ce4634ee49` | [HR-7 qualification](games/classics/HR-7-QUALIFICATION.md) | Three exact-head workflows passed; 3 archives independently verified |
 | BC-12 / HR-8 | CLOSED — security and adversarial qualification, merged | `9e70053a9bbd76f14bdc114987f9732e4b630668` | [HR-8 qualification](games/classics/HR-8-QUALIFICATION.md) | Five exact-head workflows passed; five archives and 21 internal checksums independently verified |
 | BC-12 / HR-9 | CLOSED — endurance, capacity and integrated acceptance, merged | `13fac6924df1ce7c8bbf6bb9c1b69de9c24ea32b` | [HR-9 qualification](games/classics/HR-9-QUALIFICATION.md) | Retained passing tests and corrected evidence gate verified; 5 archives, 22 checksums |
-| BC-13 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
+| BC-13 | IN PROGRESS — GO-2 visual preview qualified | 32840827a3ad9b5ed6af7c0b55f3fb8d250f68ab | [GO-2 qualification](games/classics/GO-2-QUALIFICATION.json) | Rules engine, AI, multiplayer and production activation remain future gates |
+| BC-13 / GO-2 | CLOSED — visual and responsive implementation qualified; PR #1727 | 32840827a3ad9b5ed6af7c0b55f3fb8d250f68ab | [GO-2 qualification](games/classics/GO-2-QUALIFICATION.json) | Six viewports, 361 intersections each, 13 focused tests, shared publishing PASS; permanent report/log/checksum register, independently verified binary archive provided separately |
 | BC-14 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-15 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-16 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |

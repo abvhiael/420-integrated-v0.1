@@ -16,6 +16,7 @@ func TestGO3PostgresRecovery(t *testing.T){
  // Black is not the nominal next turn, but either player can confirm scoring.
  for i,actor:=range []int{0,1}{cookie:=host;if actor==1{cookie=peer};w:=bc06Act(t,h,cookie,match.ID,"move",int64(i+7),map[string]string{"type":"accept"},bc06ActionID(t));if w.Code!=200{t.Fatal(w.Code,w.Body.String())}}
  if e=recovered.VerifyRules(ctx,match.ID);e!=nil{t.Fatal(e)}
+ if _,_,e=recovered.Events(ctx,memberA,match.ID,0);e!=nil{t.Fatal("untimed event replay",e)}
  var digest string;if e=store.DB.QueryRow("SELECT after_hash FROM bg_account_social.classic_rule_moves WHERE session_id=$1 AND sequence=2",match.ID).Scan(&digest);e!=nil{t.Fatal(e)}
  if _,e=store.DB.Exec("UPDATE bg_account_social.classic_rule_moves SET after_hash=$2 WHERE session_id=$1 AND sequence=2",match.ID,strings.Repeat("0",64));e!=nil{t.Fatal(e)}
  if e=recovered.VerifyRules(ctx,match.ID);e==nil{t.Fatal("tampered history accepted")}

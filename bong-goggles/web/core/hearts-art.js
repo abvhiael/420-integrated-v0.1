@@ -257,6 +257,10 @@ export const HR_ART=Object.freeze(Object.fromEntries(Object.entries({
     "bytes": 237068,
     "blob": "7d69c0ba927d1fb5025159dc9d366c9d0f77df4a"
   },
+  "hearts-logo.png": {
+    "bytes": 2287435,
+    "blob": "e1d3c7a426573dcfcf97578cab3bd6900154b1fe"
+  },
   "hearts-wallpaper.png": {
     "bytes": 3928769,
     "blob": "6a1290fe8bb5fe091b7a54fe01453b0e44d71002"

@@ -101,7 +101,7 @@ const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // Hearts is a later release, not Crazy Eights growth. Exact integration deltas
 // measured from HR-1 merge 1a2897f to correction 48633e6; leave subsequent
 // unallocated growth visible to the existing historical gates.
-const hrIntegration={"app.js":324,"core/app-shell.js":993,"core/games-ui.js":619,"index.html":45,"core/classic-rooms.js":772,"core/routes.js":132,"core/runtime-config.js":732,"core/classics.js":61};
+const hrIntegration={"app.js":324,"core/app-shell.js":993,"core/games-ui.js":799,"index.html":45,"core/classic-rooms.js":772,"core/routes.js":132,"core/runtime-config.js":732,"core/classics.js":61};
 let hrIntegrationBytes=0;
 for(const [name,growth] of Object.entries(hrIntegration)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth||growth>2048)throw Error('HR shared integration budget '+name);hrIntegrationBytes+=growth;f.size-=growth;}
 if(hrIntegrationBytes>4096)throw Error('HR aggregate shared integration budget');

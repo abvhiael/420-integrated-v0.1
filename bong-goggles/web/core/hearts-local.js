@@ -43,7 +43,8 @@ export function mountHeartsLocal(host,win=window){
  function start(config,levels){cancel();record={version:1,config,levels:[...levels],journal:[]};state=createMatch(config);viewer=0;locked=multi();selected.clear();lastTrick=null;notice='Match started';save();render();schedule()}
  function setup(){
   cancel();state=null;record=null;selected.clear();lastTrick=null;
-  const panel=el('section',null,'hr-panel');panel.append(el('h1','Start Hearts'),el('p','Four players · wallet-free local play · no account required'));
+  const logo=el('img',null,'hr-lobby-logo');logo.src=heartsArt('hearts-logo.png');logo.alt='Hearts';logo.width=1448;logo.height=1086;
+  const panel=el('section',null,'hr-panel');panel.append(logo,el('h1','Start Hearts'),el('p','Four players · wallet-free local play · no account required'));
   const form=el('form'),target=select('Target score',[50,100,150],100);
   const seats=[1,2,3].map(i=>select('Seat '+(i+1),[HUMAN,...DIFFICULTIES],'medium'));
   form.append(field('Target score',target),...seats.map((s,i)=>field('Player '+(i+2),s)));
@@ -88,7 +89,7 @@ export function mountHeartsLocal(host,win=window){
   if(!alive()||!state)return;
   const v=projectForSeat(state,viewer),i=pendingSeat(state,record.levels),humanTurn=i!==null&&i>=0&&human(record,i),active=['pass','play'].includes(v.phase);
   const frame=el('div',null,'hr-preview hr-local-game');frame.dataset.phase=v.phase;frame.dataset.revision=String(v.revision);frame.dataset.turn=String(i);
-  const bar=el('div',null,'hr-nav');bar.append(el('strong','Round '+v.round+' · target '+v.target),button('Return to lobby',()=>{cancel();save();setup()}));bar.append(heartsRulesButton(doc));frame.append(bar);
+  const bar=el('div',null,'hr-nav');bar.append(el('strong','Round '+v.round+' · target '+v.target),button('Return to lobby',()=>{cancel();save();setup()}));const logo=el('img',null,'hr-game-logo');logo.src=heartsArt('hearts-logo.png');logo.alt='Hearts';logo.width=1448;logo.height=1086;bar.prepend(logo);bar.append(heartsRulesButton(doc));frame.append(bar);
   const status=el('p',notice+(active&&!humanTurn?' · Computer thinking…':''));status.setAttribute('role','status');frame.append(status);
   if(storageError)frame.append(el('p','Storage unavailable — match may not survive reload'));
   if(!active){

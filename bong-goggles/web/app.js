@@ -1,5 +1,6 @@
 import {bindHeartsLocal,preserveHeartsLocal} from './core/hearts-local.js';
 import {bindGoFishLocal,preserveGoFishLocal} from './core/go-fish-local.js';
+import {bindGoTabletop} from './core/go-tabletop.js';
 import {bindGoFishPreview} from './core/go-fish-preview.js';
 import {bindRollinStoned,preserveRollinStoned} from './core/rollin-stoned-local.js';
 import {bindEuchre,preserveEuchre} from './core/euchre-runtime.js';
@@ -379,7 +380,7 @@ if(['rollin-stoned','hearts'].includes(classicRoomsController?.state?.selected?.
   action.addEventListener('change',protect,true);
  }
 }
-bindHeartsLocal(root,window,{enabled:runtimeConfig.features.heartsRestricted===true});bindGoFishPreview(root);bindGoFishLocal(root,window,{enabled:runtimeConfig.features.goFishRestricted===true});updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
+bindHeartsLocal(root,window,{enabled:runtimeConfig.features.heartsRestricted===true});bindGoFishPreview(root);bindGoTabletop(root);bindGoFishLocal(root,window,{enabled:runtimeConfig.features.goFishRestricted===true});updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

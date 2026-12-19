@@ -12,7 +12,7 @@ const HEADINGS=Object.freeze({intro:'Overview',rules:'Rules',play:'Play',setup:'
  results:'Results',history:'History',rematch:'Rematch'});
 const VARIANTS=Object.freeze({
  'rollin-stoned':Object.freeze(['1 full scoring row','2 full scoring rows','3 full scoring rows','6 full scoring rows']),
- go:Object.freeze(['9×9 board','13×13 board','19×19 board']),
+ go:Object.freeze(['19×19 board']),
  'labyrinth-cribbage':Object.freeze(['Two-player individual (9 dealt, discard 3)','Three-player individual (8 dealt, discard 2)','Four-player partnerships (default)','Four-player individual free-for-all']),
  mahjong:Object.freeze(['Traditional four-player Mahjong; regional ruleset pending'])
 });

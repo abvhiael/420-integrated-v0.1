@@ -1,0 +1,376 @@
+{
+  "phase": "GO-2",
+  "qualifiedHead": "32840827a3ad9b5ed6af7c0b55f3fb8d250f68ab",
+  "pr": 1727,
+  "run": 50522769060,
+  "job": 155891605350,
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "count": 361,
+      "maxError": 0.015625,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 1920,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "count": 361,
+      "maxError": 0.0234375,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 1440,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "count": 361,
+      "maxError": 0.0166015625,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 1280,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "count": 361,
+      "maxError": 0.01434326171875,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 768,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "count": 361,
+      "maxError": 0.015625,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 390,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "count": 361,
+      "maxError": 0.01171875,
+      "overlap": false,
+      "square": 0,
+      "scrollWidth": 320,
+      "broken": 0,
+      "wallpaper": "url(\"http://127.0.0.1:44917/assets/games/go/go-wallpaper.png\")",
+      "interactions": "PASS"
+    }
+  ],
+  "focusedTests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "artwork": {
+    "count": 74,
+    "bytes": 12373918,
+    "decoded": 42361392
+  },
+  "archive": {
+    "id": 17323788020,
+    "bytes": 19589619,
+    "digest": "sha256:7596aec69e59892aa867c3d17f6bde5ab010fe72abe829d9977db0da2d09eef1",
+    "independentVerification": "Downloaded archive locally; SHA-256 matched; all 25 internal files verified via sha256sum -c",
+    "binaryRetention": "Original CI archive expires; verified ZIP delivered separately. Repository retains complete logs, report, and checksum register, not screenshot binaries."
+  },
+  "workflows": [
+    {
+      "id": 50522768661,
+      "name": "RS-3 Rollin Stoned rules qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768581,
+      "name": "EU-8 Euchre adversarial security qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768665,
+      "name": "BC-2.4 Labyrinth 325-Point Interface and Source Art Gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768618,
+      "name": "RS-5 Rollin Stoned browser-local qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768831,
+      "name": "RS-2 Rollin Stoned artwork integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768693,
+      "name": "CK-4.2 Checkers Authenticated Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768597,
+      "name": "GF-2 Go Fish visual and responsive qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50522768615,
+      "name": "CE-6 Crazy Eights packaged release qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768664,
+      "name": "BC-2.5 Labyrinth Authenticated Human Multiplayer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769035,
+      "name": "BC-2.1 Labyrinth Cribbage Rules Specification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769166,
+      "name": "BC-0.9 Shared Classic Game Components Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769158,
+      "name": "GF-8 Go Fish adversarial security qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768669,
+      "name": "GF-7 Go Fish lifecycle qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768633,
+      "name": "CK-5.1/5.2/6.1/6.2 Checkers Practice and Multiplayer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768658,
+      "name": "HR-10 Hearts production publication qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768594,
+      "name": "CE-5 Crazy Eights authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768662,
+      "name": "DM-2 Dominoes artwork qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768671,
+      "name": "DM-5 Dominoes interface qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768713,
+      "name": "RS-7 Rollin Stoned lifecycle qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768700,
+      "name": "RS-10.1 production activation qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768853,
+      "name": "AUTH-8/9/10/11 Wallet-Independent BongGoggles Social",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 50522768722,
+      "name": "EU-6 Euchre authenticated multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768692,
+      "name": "BC-4.4.2-B Word Salad Browser Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768735,
+      "name": "EU-9 Euchre performance and gameplay qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768748,
+      "name": "RS-4 Rollin Stoned computer opponents",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768582,
+      "name": "CK-4.1 Checkers Board Rendering",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768599,
+      "name": "BC-1.5 Cribbage Authenticated Multiplayer and Recovery",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769060,
+      "name": "GO-2 visual and responsive qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768684,
+      "name": "BC-1.4 Cribbage Player Frontend",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769046,
+      "name": "BC-0.12 Classics Test and Release Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768719,
+      "name": "EU-5 Euchre local gameplay qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768770,
+      "name": "BC-1.8 Real BongGoggles Public Target Preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768749,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768701,
+      "name": "BC-2.6 Labyrinth History and Social Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768641,
+      "name": "DM-6 Dominoes multiplayer qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769055,
+      "name": "Bong Goggles Web Verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769090,
+      "name": "BC-2.7 Labyrinth Final Repository Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769162,
+      "name": "BongGoggles 512 MiB Memory Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769147,
+      "name": "BC-4.2 Word Salad Backend Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769149,
+      "name": "CK-4.3 Checkers Responsive Gameplay and Accessibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768612,
+      "name": "BC-3.5 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768873,
+      "name": "BC-3.7 Chess Automated and Adversarial Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768975,
+      "name": "BC-3.4 Chess Player Interface",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522769168,
+      "name": "BG Backgammon dependency qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768577,
+      "name": "420ResourceProtocol Audit Qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522768740,
+      "name": "BC-3.6 Chess History and Social Integration",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Visual preview only; GO-3 rule authority and later production gates remain open."
+}

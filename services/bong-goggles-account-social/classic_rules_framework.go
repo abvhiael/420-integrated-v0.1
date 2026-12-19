@@ -489,7 +489,9 @@ func (a *RulesAdapter) replayFromVerified(state json.RawMessage,prev int64,trace
   action,e:=a.chessReplayTiming(state,item.Action)
   if e!=nil{return nil,ErrConflict}
   var updated json.RawMessage
-  if action!=nil{
+  if isClassicGo(a){
+   frame,err:=a.decode(state);if err!=nil{return nil,ErrConflict};timing,err:=goTimingFromFrame(frame);if err!=nil{return nil,ErrConflict};if timing!=nil{var event goTimedEvent;if !strictRuleJSON(item.Action,&event){return nil,ErrConflict};updated,_,_,_,e=a.applyGoTime(state,item.Seat,event)}else{updated,_,_,_,e=a.Apply(state,item.Seat,item.Action)}
+  }else if action!=nil{
    updated,_,_,_,e=a.applyChessTime(state,item.Seat,*action)
   }else{updated,_,_,_,e=a.Apply(state,item.Seat,item.Action)}
   if e!=nil{return nil,ErrConflict}

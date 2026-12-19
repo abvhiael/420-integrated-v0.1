@@ -126,6 +126,9 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
    original,e=chessFrameWithTime(adapter,original,d.Timing);if e!=nil{return ErrUnavailable}
   }
  }
+ if isClassicGo(adapter){
+  timing,err:=goTimingFromFrame(initialFrame);if err!=nil{return ErrUnavailable};if timing!=nil{balance,err:=goClockForProfile(timing.Profile);if err!=nil||timing.Remaining!=[2]int64{balance,balance}{return ErrUnavailable};original,e=goFrameWithTiming(adapter,original,timing);if e!=nil{return ErrUnavailable}}
+ }
  if !bytes.Equal(original,canonicalInitial){return ErrUnavailable}
  }
  rows,e:=tx.QueryContext(ctx,`SELECT m.sequence,m.actor_seat,m.action,m.before_hash,m.after_hash,e.kind,e.actor_seat
@@ -188,6 +191,7 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
   if (expected==nil)!=(rec.Deadline==nil)||expected!=nil&&!expected.Equal(*rec.Deadline)||
    (rec.Status!="active"&&rec.Status!="finished"){return ErrUnavailable}
  }
+ if isClassicGo(adapter){timing,err:=goTimingFromFrame(stored);if err!=nil{return ErrUnavailable};expected:=timing.deadline(stored.Phase,stored.Turn);if (expected==nil)!=(rec.Deadline==nil)||expected!=nil&&!expected.Equal(*rec.Deadline)||(rec.Status!="active"&&rec.Status!="finished"){return ErrUnavailable}}
  if rec.Status=="active"{
   if stored.Terminal||rec.TurnSeat==nil||stored.Turn!=*rec.TurnSeat{return ErrUnavailable}
  }else if rec.Status=="finished"{

@@ -6,5 +6,5 @@ const out=await mkdtemp(resolve(tmpdir(),'go-art-'));
 const report=await publishGoArt(process.cwd(),out);
 await mkdir('../../qualification/go1',{recursive:true});
 await writeFile('../../qualification/go1/manifest.json',JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({count:report.count,total:report.total,decoded:report.decoded,missingRoles:report.missingRoles}));
+console.log(JSON.stringify(report));
 if(report.missingRoles.length)console.log('GO-1 remains open: missing logo');

@@ -80,7 +80,7 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 | BC-10 / RS-9 | QUALIFIED — dedicated security, concurrency, browser and capacity; RS-9 CLOSED for restricted repository acceptance | [Merged PR #1687](https://github.com/abvhiael/420-integrated-v0.1/pull/1687), main `0ce14586cf82ebde93a2e18957e77db4a8532a53` | [RS-9 closure record](games/classics/RS-9-QUALIFICATION.md); 37 current passes, BG-9 prior evidence reconciled | RS-10 and production activation remain separately gated; BG-9 CPU variability retained |
 | BC-11 | **Go Fish** | 2-4 | Legal rank requests, handing over cards, draw stock, books, empty hands, game completion and scores. |
 | BC-12 | **Hearts** | 4 default | Pass directions, follow-suit, lead restrictions, broken hearts, Queen of Spades, moon shooting and target scoring; variants version-pinned. |
-| BC-13 | **Go** | 2 | 9x9, 13x13, 19x19, liberties, capture, ko/superko, passes, territory/area scoring rules, komi, dead-stone review and AI. |
+| BC-13 | **Go** | 2 | 19x19 exclusively, liberties, capture, ko/superko, passes, territory/area scoring rules, komi, dead-stone review and AI. |
 | BC-14 | **Mahjong** | 4 | Actual four-player draw/discard/meld game, NOT solitaire matching. Select/version a traditional ruleset, including tiles/wall, chi/pon/kan or equivalents, claim priority, winning hands and scoring. |
 | BC-15 | **Spades** | 4 | Partnerships, bids and nil, tricks, spade breaking, bags/penalties, scoring and team AI. |
 | BC-16 | **500** | 3-4 | Three- and four-player rulesets, bidding, no-trump/trump, joker/kitty as applicable, contracts, tricks and scoring. |

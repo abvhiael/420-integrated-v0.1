@@ -1,0 +1,41 @@
+name: Commerce R16 dependency repair
+on:
+  pull_request:
+    paths:
+      - .github/workflows/commerce-r16-dependency-repair.yml
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Resolve patched packages without weakening audit
+        working-directory: commerce
+        run: |
+          set -euo pipefail
+          npm pkg set 'overrides.ws=^8.23.0' 'overrides.cross-spawn=^7.1.1' 'overrides.semver=^7.8.6' 'overrides.minimatch=^11.0.10'
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+          npm audit --audit-level=moderate
+          npm run check
+          npm run lint
+          node --test test/bnb-arbitration.test.mjs test/com7-persistence-load.test.mjs
+      - name: Preserve candidate files and provenance
+        if: always()
+        run: |
+          mkdir -p repair
+          cp commerce/package.json commerce/package-lock.json repair/
+          git rev-parse HEAD > repair/base-commit.txt
+          (cd repair && sha256sum package.json package-lock.json base-commit.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commerce-r16-repaired-dependencies
+          path: repair/
+          if-no-files-found: error

@@ -31,8 +31,10 @@ export function bindGoTabletop(root,{onAction=null,initialView=null}={}){
  buttons.forEach((b,i)=>{b.addEventListener('animationend',()=>b.classList.remove('go-capture','go-placement'));b.addEventListener('click',()=>place(i));b.addEventListener('focus',()=>select(i,false));b.addEventListener('keydown',e=>{const x=i%19,y=Math.floor(i/19);const next={ArrowLeft:x?i-1:i,ArrowRight:x<18?i+1:i,ArrowUp:y?i-19:i,ArrowDown:y<18?i+19:i,Home:y*19,End:y*19+18}[e.key];if(next!==undefined){e.preventDefault();select(next);}});});
  const open=(title,body)=>{host.querySelector('[data-go-dialog-title]').textContent=title;host.querySelector('[data-go-dialog-body]').replaceChildren(body);dialog.showModal();};
  const para=text=>{const p=document.createElement('p');p.textContent=text;return p;};
- host.querySelector('[data-go-close]').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{if(review!==null){update(review);review=null;}});
+ const restoreReview=()=>{if(review!==null){const live=review;review=null;update(live);}};
+ host.querySelector('[data-go-close]').addEventListener('click',()=>{restoreReview();dialog.close();});
+ dialog.addEventListener('cancel',restoreReview);
+ dialog.addEventListener('close',restoreReview);
  host.querySelectorAll('[data-go-action]').forEach(b=>b.addEventListener('click',()=>{const type=b.dataset.goAction;
  if(emit({type}))return;
  if(type==='pass'&&!ended){record({...state,turn:state.turn==='Black'?'White':'Black',move:state.move+1,last:null});feedback('Preview pass.');}

@@ -211,6 +211,98 @@
         0
       ],
       "phase": "scoring"
+    },
+    {
+      "name": "Article 7 hypothetical capture preserves real board",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "confirm-end",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
+    },
+    {
+      "name": "simultaneous independent groups",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
     }
   ]
 }

@@ -89,6 +89,37 @@ jobs:
         run: |
           set -euo pipefail
           pytest -q -s services/420bnb/tests/test_bnb_r17_rehearsal.py --junitxml="$BNB_R17_EVIDENCE/rehearsal-tests.xml" | tee "$BNB_R17_EVIDENCE/rehearsal-tests.log"
+      - name: Record exact-source qualification receipt
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path(os.environ["BNB_R17_EVIDENCE"])
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert source == os.environ["BNB_R17_HEAD"], "QUALIFICATION_SOURCE_MISMATCH"
+          suites = {}
+          for name, minimum in (("release", 75), ("rehearsal", 1)):
+              path = root / (name + "-tests.xml")
+              rows = list(ET.parse(path).iter("testsuite"))
+              counts = {key: sum(int(row.get(key, "0")) for row in rows)
+                        for key in ("tests", "failures", "errors", "skipped")}
+              assert counts["tests"] >= minimum, (name, "QUALIFICATION_TESTS_MISSING")
+              assert not any(counts[key] for key in ("failures", "errors", "skipped")), (
+                  name, "QUALIFICATION_SUITE_NOT_PASSING")
+              suites[name] = {**counts, "junit_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+          receipt = {"schema": "420.bnb.r17.qualification.v1", "source_sha": source,
+                     "workflow_sha": os.environ["GITHUB_SHA"],
+                     "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+                     "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                     "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                     "scope": "isolated_ci_only", "suites": suites,
+                     "tests_passed": sum(item["tests"] for item in suites.values()),
+                     "official_testnet_accepted": False,
+                     "cross_release_rollback_accepted": False}
+          (root / "qualification.json").write_text(
+              json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          PY
       - name: Evidence integrity inventory
         if: always()
         run: |

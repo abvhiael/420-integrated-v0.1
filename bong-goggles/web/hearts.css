@@ -94,3 +94,8 @@
  .hr-local-game .hr-south{padding:6px}
  .hr-local-game .hr-card figcaption{font-size:10px}
 }
+
+/* Hearts branding stays within the existing lobby and match header. */
+.hr-lobby-logo{display:block;width:min(100%,280px);height:auto;margin:0 auto 8px;object-fit:contain}
+.hr-game-logo{display:block;width:64px;height:48px;object-fit:contain;flex:none}
+@media(max-width:520px){.hr-game-logo{width:48px;height:36px}}

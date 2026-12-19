@@ -65,9 +65,9 @@ func(a RemoteProofs) proof(ctx context.Context,purpose string,claims any)(string
  if out.Purpose!=purpose||out.Token==""{return "",errors.New("proof binding denied")}
  return out.Token,nil
 }
-func(a RemoteProofs) StayProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"stay-evidence",map[string]string{"reservation_id":id})}
-func(a RemoteProofs) SnapshotProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"review-snapshot",map[string]string{"review_id":id})}
-func(a RemoteProofs) ReceiptProof(ctx context.Context,r Receipt)(string,error){return a.proof(ctx,"export-receipt",map[string]any{"review_id":r.ReviewID,"revision":r.Revision,"external_reference":r.ExternalReference,"canonical_receipt_recovery":true})}
+func(a RemoteProofs) StayProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"stay-evidence-read",map[string]string{"reservation_id":id})}
+func(a RemoteProofs) SnapshotProof(ctx context.Context,id string)(string,error){return a.proof(ctx,"review-snapshot-read",map[string]string{"review_id":id})}
+func(a RemoteProofs) ReceiptProof(ctx context.Context,r Receipt)(string,error){return a.proof(ctx,"review-export-receipt",map[string]any{"review_id":r.ReviewID,"revision":r.Revision,"external_reference":r.ExternalReference,"canonical_receipt_recovery":true})}
 
 
 // Independent policy checks use the same authenticated Identity authority;

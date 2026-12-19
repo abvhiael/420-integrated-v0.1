@@ -242,6 +242,7 @@ def load_contract(environment=None, *, root=Path("/run/secrets"), purpose="runti
 
 
 def verify_database(connection, purpose="runtime"):
+    require(int(connection.execute("SHOW server_version_num").fetchone()[0]) >= 160000, "DATABASE_VERSION_UNSUPPORTED")
     row = connection.execute("""SELECT current_user, rolsuper, rolcreatedb, rolcreaterole,
         rolreplication, rolbypassrls FROM pg_roles WHERE rolname=current_user""").fetchone()
     expected = "bnb_runtime" if purpose == "runtime" else "bnb_migrator"
@@ -279,8 +280,27 @@ def verify_database(connection, purpose="runtime"):
         require(not connection.execute("""SELECT EXISTS(SELECT 1 FROM pg_tables
             WHERE schemaname='public' AND tablename ~ '^bnb_'
             AND tableowner <> 'bnb_owner')""").fetchone()[0], "DATABASE_TABLE_OWNER_INVALID")
-        require(connection.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 33,
-                "DATABASE_SCHEMA_VERSION_INVALID")
+        from migrate import verify_inventory
+        try:
+            verify_inventory(connection)
+        except RuntimeError:
+            raise ConfigurationError("DATABASE_SCHEMA_VERSION_INVALID") from None
+        # The same grants used by the migration operator define the immutable journals.
+        for table in ("bnb_property_controller_revision", "bnb_economic_authority_revision",
+                      "bnb_refund_allocation", "bnb_arbitration_receipt", "bnb_discovery_resync"):
+            privileges = connection.execute("""SELECT
+                has_table_privilege(current_user,%s,'SELECT'),
+                has_table_privilege(current_user,%s,'INSERT'),
+                has_table_privilege(current_user,%s,'UPDATE'),
+                has_table_privilege(current_user,%s,'DELETE'),
+                has_table_privilege(current_user,%s,'INSERT WITH GRANT OPTION')""",
+                (table,)*5).fetchone()
+            require(privileges[:2] == (True, True) and not any(privileges[2:]),
+                    "DATABASE_IMMUTABLE_JOURNAL_PRIVILEGE_INVALID")
+        case_privileges = connection.execute("""SELECT
+            has_table_privilege(current_user,'public.bnb_arbitration_case','DELETE'),
+            has_table_privilege(current_user,'public.bnb_arbitration_case','UPDATE WITH GRANT OPTION')""").fetchone()
+        require(not any(case_privileges), "DATABASE_ARBITRATION_PRIVILEGE_INVALID")
         for journal_table in ("bnb_discovery_clock","bnb_discovery_change"):
             journal=connection.execute("""SELECT has_table_privilege(current_user,%s,'SELECT'),
                 has_table_privilege(current_user,%s,'INSERT'),has_table_privilege(current_user,%s,'UPDATE'),

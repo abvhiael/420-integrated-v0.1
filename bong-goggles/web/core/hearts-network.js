@@ -3,6 +3,7 @@ import {normalizeAccountIdentity} from './account-identity.js';
 import {normalizeClassicRoom} from './classic-rooms.js';
 import {DECK} from './hearts-engine.js';
 import {heartsArt} from './hearts-art.js';
+import {heartsRulesButton} from './hearts-rules.js';
 import {mountRoomChat} from './classic-room-chat.js';
 const safe=r=>r?.data?.onChain===false&&r.data.wager===false&&r.data.rewards===false;
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -32,7 +33,7 @@ function mountTable(board,{view,seats,seat,submit}){
  const avatars=['benny-beaver','marigold-marten','racket-raccoon','prairie-dawn'];
  function render(){if(dead)return;const v=state,can=!busy&&v.phase!=='finished'&&v.turn===seat;
  const frame=el('div',null,'hr-preview hr-local-game hr-network-frame');frame.dataset.revision=String(v.revision);frame.dataset.phase=v.phase;frame.dataset.turn=String(v.turn);
- const bar=el('div',null,'hr-nav');bar.append(el('strong','Online Hearts · Round '+v.round+' · target '+v.target));const a=el('a','My Games');a.href='/account/games';bar.append(a,el('span',notice));frame.append(bar);
+ const bar=el('div',null,'hr-nav');bar.append(el('strong','Online Hearts · Round '+v.round+' · target '+v.target));const a=el('a','My Games');a.href='/account/games';bar.append(a,el('span',notice));bar.append(heartsRulesButton(doc));frame.append(bar);
  const btn=(label,fn,disabled=false)=>{const n=el('button',label,'hr-button');n.type='button';n.disabled=busy||disabled;n.addEventListener('click',fn);return n;};
  const act=async move=>{if(busy)return;busy=true;render();try{await submit(move);notice='Action confirmed';}catch{notice='Action not confirmed; checking match state';}finally{busy=false;render();}};
  const picture=(c,interactive=false)=>{const [rank,suit]=c.split(':');const label=({a:'Ace',j:'Jack',q:'Queen',k:'King'}[rank]??rank)+' of '+suit;const fig=el('figure',null,'hr-card'),img=el('img');img.src=heartsArt('card-'+suit+'-'+rank+'.png');img.alt=label;if(interactive){const b=btn('',()=>{if(v.phase==='pass'){if(selected.has(c))selected.delete(c);else if(selected.size<3)selected.add(c);render()}else void act({type:'play',revision:v.revision,card:c})},!can||v.phase==='play'&&!v.legalCards.includes(c)||v.phase!=='play'&&v.phase!=='pass');b.className='hr-card-button';b.dataset.card=c;b.setAttribute('aria-label',(v.phase==='pass'?'Select ':'Play ')+label);if(v.phase==='pass')b.setAttribute('aria-pressed',String(selected.has(c)));b.append(img);fig.append(b)}else fig.append(img);fig.append(el('figcaption',label));return fig};

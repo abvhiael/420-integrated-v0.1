@@ -154,44 +154,44 @@ export const HR_ART=Object.freeze(Object.fromEntries(Object.entries({
     "blob": "b17ae333662c67e61ceee860a57d013aa5b44e40"
   },
   "card-hearts-10.png": {
-    "bytes": 231754,
-    "blob": "2483a2054ce62701af4087ce36af7eed76009386"
+    "bytes": 199255,
+    "blob": "8c33b2621f16f6731b8852ef4cefb4d4f30b0455"
   },
   "card-hearts-2.png": {
-    "bytes": 204417,
-    "blob": "2801c34e9c72a4b8bc1e4178ff344353b5fadcb1"
+    "bytes": 174239,
+    "blob": "62e5408f80f7dc9ed977084ce89c2c715d3f9eb6"
   },
   "card-hearts-3.png": {
-    "bytes": 218828,
-    "blob": "53009df9b069d6dca027d6500135568f0410002b"
+    "bytes": 174704,
+    "blob": "0e78b24610e2b4797065520fef7ae2c61bd2aa37"
   },
   "card-hearts-4.png": {
-    "bytes": 228331,
-    "blob": "6764d82ae145fcae5f54352f02fd77f82f4180eb"
+    "bytes": 185269,
+    "blob": "2ff38b8602ab286d07fefd79fc05aebc3ec72032"
   },
   "card-hearts-5.png": {
-    "bytes": 226313,
-    "blob": "ef3cc722843e831ea42530402cd9fc67c9a735c2"
+    "bytes": 187693,
+    "blob": "cc446ed2644910941fedb3088a3e2d41db03e13d"
   },
   "card-hearts-6.png": {
-    "bytes": 203097,
-    "blob": "9d6de30b63564058eebbbf9a4a9bbaf07c144d8c"
+    "bytes": 182860,
+    "blob": "e9d7f509abcfac965af1048905871f413479fa24"
   },
   "card-hearts-7.png": {
     "bytes": 173318,
     "blob": "22b3cb8676dd54e8621703fffcd543d83a32b3a8"
   },
   "card-hearts-8.png": {
-    "bytes": 213028,
-    "blob": "ea0ec76b780d0d34044cd89d72ba3325d4d294c8"
+    "bytes": 200349,
+    "blob": "fa34a633c34bb499c21ab3def4ea2fe3069ea3c2"
   },
   "card-hearts-9.png": {
     "bytes": 198915,
     "blob": "6de0743053cbeacef7b7ac67076447bc862964bb"
   },
   "card-hearts-a.png": {
-    "bytes": 218623,
-    "blob": "b156bf63beac487459ad58e54fc6061a05a4802e"
+    "bytes": 195352,
+    "blob": "4e63422d495fae385507e6f8ffeca1ffbb60f3b2"
   },
   "card-hearts-j.png": {
     "bytes": 222773,
@@ -202,8 +202,8 @@ export const HR_ART=Object.freeze(Object.fromEntries(Object.entries({
     "blob": "ff909855141c9811f593a0de8ab7b3232f08c4e8"
   },
   "card-hearts-q.png": {
-    "bytes": 259252,
-    "blob": "9c0ee9df4715283aaa304fc4506de61286165f5d"
+    "bytes": 243490,
+    "blob": "f0983009f9936ee98acf9542a33ee1e05f804953"
   },
   "card-spades-10.png": {
     "bytes": 173593,

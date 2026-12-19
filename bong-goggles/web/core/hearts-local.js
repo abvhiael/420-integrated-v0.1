@@ -4,6 +4,7 @@ import {createAccountSocialClient,isSubjectID} from './account-social.js';
 import {createMatch,applyAction,projectForSeat,replay,DECK} from './hearts-engine.js';
 import {computerDecision,DIFFICULTIES} from './hearts-computer.js';
 import {heartsArt} from './hearts-art.js';
+import {heartsRulesButton} from './hearts-rules.js';
 export const LOCAL_KEY='bonggoggles.hearts.local.v1';
 const MAX=100000, HUMAN='human', AVATARS=['benny-beaver','marigold-marten','racket-raccoon','prairie-dawn'];
 const validLevels=a=>Array.isArray(a)&&a.length===4&&a[0]===HUMAN&&a.every(x=>x===HUMAN||DIFFICULTIES.includes(x));
@@ -48,7 +49,7 @@ export function mountHeartsLocal(host,win=window){
   form.append(field('Target score',target),...seats.map((s,i)=>field('Player '+(i+2),s)));
   const submit=el('button','Start local match','hr-button');submit.type='submit';form.append(submit);
   form.addEventListener('submit',e=>{e.preventDefault();if(!alive()||state)return;const levels=[HUMAN,...seats.map(s=>s.value)];if(!validLevels(levels))return;start({players:4,target:Number(target.value),seed:seed(win),dealer:3},levels)});
-  panel.append(form);try{if(win.localStorage.getItem(LOCAL_KEY))panel.append(button('Resume saved match',resume))}catch{}
+  panel.append(form,heartsRulesButton(doc));try{if(win.localStorage.getItem(LOCAL_KEY))panel.append(button('Resume saved match',resume))}catch{}
   if(notice)panel.append(el('p',notice));host.replaceChildren(panel);
  }
  function resume(){
@@ -87,7 +88,7 @@ export function mountHeartsLocal(host,win=window){
   if(!alive()||!state)return;
   const v=projectForSeat(state,viewer),i=pendingSeat(state,record.levels),humanTurn=i!==null&&i>=0&&human(record,i),active=['pass','play'].includes(v.phase);
   const frame=el('div',null,'hr-preview hr-local-game');frame.dataset.phase=v.phase;frame.dataset.revision=String(v.revision);frame.dataset.turn=String(i);
-  const bar=el('div',null,'hr-nav');bar.append(el('strong','Round '+v.round+' · target '+v.target),button('Return to lobby',()=>{cancel();save();setup()}));frame.append(bar);
+  const bar=el('div',null,'hr-nav');bar.append(el('strong','Round '+v.round+' · target '+v.target),button('Return to lobby',()=>{cancel();save();setup()}));bar.append(heartsRulesButton(doc));frame.append(bar);
   const status=el('p',notice+(active&&!humanTurn?' · Computer thinking…':''));status.setAttribute('role','status');frame.append(status);
   if(storageError)frame.append(el('p','Storage unavailable — match may not survive reload'));
   if(!active){

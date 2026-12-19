@@ -1,0 +1,266 @@
+{
+  "schema": "420.bnb.r17.3.database-evidence.v1",
+  "observed_date": "2026-12-19",
+  "source_release_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+  "main_at_start": "52fa5d30f13640630abc6249eb268ebf4821dcf3",
+  "official_release_approved": false,
+  "provider": "Neon",
+  "project": "420bnb-r17",
+  "project_id": "hidden-base-65618826",
+  "branch": "main",
+  "branch_id": "br-royal-hat-bnunoggq",
+  "database": "bnb",
+  "compute_id": "ep-curly-poetry-bnygsbt7",
+  "region": "aws-us-east-2",
+  "postgres_server_version_num": 160016,
+  "provisioned": true,
+  "isolated_new_database": true,
+  "compute_limits_cu": {
+    "min": 0.25,
+    "max": 0.25
+  },
+  "migration_method": "Actual exact-source SQL executed in three separately committed advisory-locked transactions of 11 migrations each through Neon SQL connector. Each source SHA256 checked against the retained qualified fixture release inventory before executing the corresponding DDL and inserting its ledger entry. Runtime grants applied only after all 33 entries existed. This is not a witness of packaged production.py startup or an all-33 single-transaction migration invocation.",
+  "source_artifact": {
+    "run_id": 50540860814,
+    "artifact_id": 17330858093,
+    "zip_sha256": "cd569e67ca7cdf7e9f029a56c7df753417cba5e21999533af8960f9499b9db23",
+    "source_inventory_digest": "48871c5b5679d3db3d57f9e13560f9bbd539ccdfdcc2358373b58e4bf69c2e40",
+    "digest_serialization": "version:filename:sha256, joined with LF without final LF"
+  },
+  "live_inventory_digest": "48871c5b5679d3db3d57f9e13560f9bbd539ccdfdcc2358373b58e4bf69c2e40",
+  "ledger": [
+    {
+      "version": 1,
+      "filename": "001_initial.sql",
+      "sha256": "3fb1dceb7612d43b8b3c4c91ebe6feca55ba9eb56651f9b277e671040dd2bbab"
+    },
+    {
+      "version": 2,
+      "filename": "002_identity_access.sql",
+      "sha256": "af9b094a82b5fac57255194ef8e1faa288ddb4002e8ffeb93253396516015e0b"
+    },
+    {
+      "version": 3,
+      "filename": "003_recovery_claims.sql",
+      "sha256": "dd1043ed49eed503c7c47182ece214323dc885126ae41c5c9bf1a144b8b55d51"
+    },
+    {
+      "version": 4,
+      "filename": "004_authority_replay.sql",
+      "sha256": "23a277a835c31021e0f859037a9b3c3eba30de65de26d8b605bda4661c4adae1"
+    },
+    {
+      "version": 5,
+      "filename": "005_host_management.sql",
+      "sha256": "e8a256a4d38d231a90f276ea4be6ebd160426e64a32a08bfc362c0a04e6712f8"
+    },
+    {
+      "version": 6,
+      "filename": "006_host_policy_media.sql",
+      "sha256": "90594c81812cf5c82eaeaa8890d9dff56ec2a7111d707ff74fffbb7dfa167c3f"
+    },
+    {
+      "version": 7,
+      "filename": "007_media_review_nonce.sql",
+      "sha256": "f6f526729697c0d6ccc39e0d6a894a5c2f5fb5d6207e2759cfe71f44fda09f2c"
+    },
+    {
+      "version": 8,
+      "filename": "008_unit_hold_allocation.sql",
+      "sha256": "6f4481afaf36d5e23b8f85f7d5041d5987dfa6e869ee2959a05f87dbb237bde0"
+    },
+    {
+      "version": 9,
+      "filename": "009_availability_sync.sql",
+      "sha256": "d40a7b944fe9917f03c1498d321f4807696b44fcd8d5ca84d3b4c108b0cec9d0"
+    },
+    {
+      "version": 10,
+      "filename": "010_minimum_stay_policy.sql",
+      "sha256": "2a4f5fe5a0c79b74892d6dc30e6ee46f5936c133350a593d73d7dc18f225b403"
+    },
+    {
+      "version": 11,
+      "filename": "011_quote_pricing.sql",
+      "sha256": "02cb9985cd1edb17480cc1a677df96555e26b91158a282bbc48d0c4e66955cce"
+    },
+    {
+      "version": 12,
+      "filename": "012_hold_quote_binding.sql",
+      "sha256": "3c1c095e99cfe97ed0f2d519e653cf96ee8205f1a77b9aeeddd547c2510d6f0b"
+    },
+    {
+      "version": 13,
+      "filename": "013_booking_requests.sql",
+      "sha256": "4416cde4a9ce883562ab934ef47930b1c0b5b105278e0d21316b637504746713"
+    },
+    {
+      "version": 14,
+      "filename": "014_pending_reservation_expiry.sql",
+      "sha256": "8582dcca5de80ea4cac6beab5a6966b1d6adeb4a1a3439a3e7e24ad02b9ff10f"
+    },
+    {
+      "version": 15,
+      "filename": "015_pay_swap_intents.sql",
+      "sha256": "8919a8d2a6aaf0a009dd484a807499241f3ddad256f3a56328642d1837cce234"
+    },
+    {
+      "version": 16,
+      "filename": "016_settlement_refund_payout.sql",
+      "sha256": "388300941e854891268e821b9884adb40f87cdb89f2bfcd208b7077d8843d7e3"
+    },
+    {
+      "version": 17,
+      "filename": "017_guest_experience.sql",
+      "sha256": "34af42f4c040ae121c0e5ab76132603a931d4d132873b7993e4f457e10e8abfe"
+    },
+    {
+      "version": 18,
+      "filename": "018_travel_authority.sql",
+      "sha256": "911502ca4bbd3b00fceca01b317b5da81e23d72e637580e941f23db181a33a59"
+    },
+    {
+      "version": 19,
+      "filename": "019_reviews_reputation_messaging.sql",
+      "sha256": "af350de43835f8791ddd3c603603099bb2c8ffca761cbb42f3583436b242a2fd"
+    },
+    {
+      "version": 20,
+      "filename": "020_compliance_eligibility.sql",
+      "sha256": "b313945737aa629a6654b839c5c17012d4fdba7987eac674f86d601978980e4d"
+    },
+    {
+      "version": 21,
+      "filename": "021_appeals_retention.sql",
+      "sha256": "dbf37cecff31188289b154dea80aa722c8bca40a3cc7516bdf0b4d84a28acd08"
+    },
+    {
+      "version": 22,
+      "filename": "022_durable_outbox.sql",
+      "sha256": "021bc9f174cc1965698f48e585bc5f6348e604e5685315f9234bfac796cbe105"
+    },
+    {
+      "version": 23,
+      "filename": "023_availability_projection.sql",
+      "sha256": "cc340c77943c4c4b45cb1218b8f4f06486e8237b270fa41cf0c8f86d0b0cb8ee"
+    },
+    {
+      "version": 24,
+      "filename": "024_discovery_sync.sql",
+      "sha256": "e3eca0f0f8c56e2885c3753fac0d19186b732b47aec2d101268fce2aa67c687d"
+    },
+    {
+      "version": 25,
+      "filename": "025_message_delivery.sql",
+      "sha256": "49bdc6299e5be58c987dcb63c3f26e7317cfd78f89851c10a6ebc4ea4f31efc9"
+    },
+    {
+      "version": 26,
+      "filename": "026_pay_case_reconciliation.sql",
+      "sha256": "07c98b3667c7a9846eaf6eee41b95979e16a8b57b1b0fbf9ece655803ed69348"
+    },
+    {
+      "version": 27,
+      "filename": "027_independent_consumers.sql",
+      "sha256": "c5512204effd83458ef2606f346943fb6835192d7c1652db423845f6491b2ae4"
+    },
+    {
+      "version": 28,
+      "filename": "028_projection_refresh.sql",
+      "sha256": "0f0b3ca55d0947ea59a9878af4d86c5d0a62f70aaa791c84cf4dbdfa53ab14ae"
+    },
+    {
+      "version": 29,
+      "filename": "029_incremental_discovery.sql",
+      "sha256": "65a752f68b28b5679a27528c6f91c2132e8ca14a83230fc046a867463a855f4c"
+    },
+    {
+      "version": 30,
+      "filename": "030_message_device_lifecycle.sql",
+      "sha256": "ed2752e5f7616c5ad1f5236b65c7c6c29e10365cc8a7d3ed9686aa409a73a519"
+    },
+    {
+      "version": 31,
+      "filename": "031_property_controller_authority.sql",
+      "sha256": "b542f43e2e13a938f959aca06840dbed71cd79ed47797262f76b7fb7fe430212"
+    },
+    {
+      "version": 32,
+      "filename": "032_economic_authority.sql",
+      "sha256": "b8d1079bd5d315514958637e7cd54839ad77dddb2cd179df8f090256b1f0e6a8"
+    },
+    {
+      "version": 33,
+      "filename": "033_arbitration.sql",
+      "sha256": "64190a775b8b0e40d6d6a5b246ebdeef54188b1bb1010b2ee80dc2cb25dd4b58"
+    }
+  ],
+  "ownership": {
+    "schema": "bnb_owner",
+    "bnb_tables": 63,
+    "wrong_table_owners": 0,
+    "controller_view": "bnb_owner",
+    "owner_non_login_and_non_elevated": true
+  },
+  "roles": {
+    "runtime": {
+      "authenticated_via_connector": true,
+      "memberships": 0,
+      "non_elevated": true,
+      "ddl_denied": true,
+      "credential_provider_generated": true
+    },
+    "migrator": {
+      "authenticated_via_connector": true,
+      "owner_membership": true,
+      "non_elevated": true,
+      "credential_provider_generated": true
+    }
+  },
+  "privileges": {
+    "read_only": {
+      "relations": 3,
+      "correct": 3
+    },
+    "append_only": {
+      "relations": 5,
+      "correct": 5
+    },
+    "no_delete": {
+      "relations": 1,
+      "correct": 1
+    },
+    "read_write": {
+      "relations": 54,
+      "correct": 54
+    },
+    "controller_read": true,
+    "controller_write_denied": true,
+    "public_sequences": 0,
+    "negative_probes": {
+      "ledger_update": "42501",
+      "append_only_update": "42501",
+      "arbitration_delete": "42501",
+      "owner_role_assumption": "42501"
+    },
+    "ledger_read": "success"
+  },
+  "direct_tls": {
+    "verified": false,
+    "connector_runtime_session_pg_stat_ssl": false,
+    "connector_migrator_session_pg_stat_ssl": false,
+    "provider_connection_string_options": "channel_binding=require&sslmode=require",
+    "local_direct_dns_probe": "gaierror: [Errno -3] Temporary failure in name resolution",
+    "approved_secret_mounts_present": false
+  },
+  "approved_release_compatibility": false,
+  "qualified_candidate_schema_compatibility": true,
+  "live_api_deployed": false,
+  "activation": {
+    "booking_enabled": false,
+    "travel_bnb_booking": false,
+    "financial_execution": false
+  },
+  "qualification_scope": "Live database SQL only; no additional GitHub qualification requested. Retain exact-source R17 qualification and merged R17.2 evidence. No shared database modified.",
+  "remaining": "Direct release-host connection with sslmode=verify-full, approved CA mount and SCRAM channel binding, secret-manager delivery to separated mounts, production.py verification from independently approved exact release, approved operational target and formal acceptance."
+}

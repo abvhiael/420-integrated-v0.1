@@ -11,7 +11,34 @@ const stars=[60,300,72,288,180,174,186,66,294];
 export function handicapPoints(n){need(n===0||int(n,2,9),'handicap');if(!n)return [];const p=stars.slice(0,Math.min(n,4));if(n===5||n===7||n===9)p.push(180);if(n>=6)p.push(174,186);if(n>=8)p.push(66,294);return p.sort((a,b)=>a-b)}
 export function create({handicap=0,komi=handicap?1:13,clock=0}={}){need(int(komi,-100,100)&&int(clock,0,86400000),'config');const board=Array(361).fill(0);for(const p of handicapPoints(handicap))board[p]=1;return {confirmation:[],confirmationTurn:0,confirmationBans:[[],[]],version:VERSION,handicap,komi,clock,board,turn:handicap?2:1,phase:'active',captures:[0,0],remaining:[clock,clock],ko:-1,passes:0,positions:[key(board)],dead:[],seki:[],accepted:[false,false],cycle:false,winner:0,reason:'',scores:[0,0],history:[]}}
 export function placement(s,p){need(point(p)&&!s.board[p],'occupied or invalid');need(p!==s.ko,'ko');const b=s.board.slice(),c=s.turn;b[p]=c;const removed=[];for(const n of adj(p))if(b[n]===other(c)){const g=group(b,n);if(!g.liberties.length){for(const x of g.stones)b[x]=0;removed.push(...g.stones)}}const g=group(b,p);need(g.liberties.length,'suicide');return {board:b,removed,ko:removed.length===1&&g.stones.length===1&&g.liberties.length===1?removed[0]:-1}}
-export function score(s){const b=s.board.slice(),scores=s.captures.map(x=>x*2),seki=new Set(s.seki);scores[1]+=s.komi;for(const p of s.dead){scores[other(b[p])-1]+=2;b[p]=0}const seen=new Set();for(let p=0;p<361;p++){if(b[p]||seen.has(p))continue;const q=[p],border=new Set();let neutral=false;seen.add(p);for(const x of q)for(const n of adj(x)){if(b[n]){border.add(b[n]);if(seki.has(n))neutral=true}else if(!seen.has(n)){seen.add(n);q.push(n)}}if(!neutral&&border.size===1)scores[[...border][0]-1]+=2*q.length}return scores}
+// Article 8 and Article 10, conditional on agreed Article 7 status marks.
+// Cell codes match the Go implementation.
+export function classifyTerritory(s){
+ const dead=new Set(s.dead),removed=new Set(s.dead);
+ for(;;){
+  const b=s.board.slice();for(const p of removed)b[p]=0;
+  const groups=Array(361);for(let p=0;p<361;p++)if(b[p]&&!groups[p]){const g=group(b,p).stones;for(const x of g)groups[x]=g}
+  const seki=new Set(),mark=p=>{if(b[p]&&!dead.has(p))for(const x of groups[p])if(!dead.has(x))seki.add(x)};
+  for(const p of s.seki)mark(p);
+  const seen=new Set(),regions=[];
+  for(let p=0;p<361;p++){if(b[p]||seen.has(p))continue;const points=[p],border=new Set(),colors=new Set();let invalid=false;seen.add(p);
+   for(const x of points)for(const n of adj(x)){if(!b[n]){if(!seen.has(n)){seen.add(n);points.push(n)}}else if(!border.has(n)){border.add(n);if(dead.has(n))invalid=true;else colors.add(b[n])}}
+   const owner=!invalid&&colors.size===1?[...colors][0]:0;
+   if(!owner)for(const n of border)mark(n);
+   regions.push({points,border,owner});
+  }
+  let changed=false;
+  for(const reg of regions){const territorial=reg.owner!==0&&![...reg.border].some(n=>seki.has(n));
+   for(const p of reg.points)if(removed.has(p)&&(!territorial||reg.owner!==other(s.board[p]))){for(const x of group(s.board,p).stones)if(removed.delete(x))changed=true}
+  }
+  if(changed)continue;
+  const cells=Array(361).fill(0),scores=[s.captures[0]*2,s.captures[1]*2+s.komi];
+  for(let p=0;p<361;p++){if(removed.has(p))scores[other(s.board[p])-1]+=2;if(b[p])cells[p]=dead.has(p)?9+b[p]:seki.has(p)?2+b[p]:b[p]}
+  for(const reg of regions){let kind=7;if(reg.owner){kind=[...reg.border].some(n=>seki.has(n))?7+reg.owner:4+reg.owner;if(kind===4+reg.owner)scores[reg.owner-1]+=2*reg.points.length}for(const p of reg.points)cells[p]=kind}
+  return {cells,removed:[...removed].sort((a,b)=>a-b),scores};
+ }
+}
+export function score(s){return classifyTerritory(s).scores}
 const reset=s=>{s.confirmation=[];s.confirmationTurn=0;s.confirmationBans=[[],[]];s.dead=[];s.seki=[];s.accepted=[false,false]};
 const end=(s,w,r)=>{s.phase='finished';s.winner=w;s.reason=r;s.turn=0};
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o)}return o};

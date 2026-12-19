@@ -1,6 +1,6 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
-test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}console.log('GO3-PARITY '+JSON.stringify({hash:await rulesHash(),states:results}))});
+test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}console.log('GO3-PARITY '+JSON.stringify({hash:await rulesHash(),states:results}))});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
 
 test('Article 7 ordinary pass does not waive specific ko prohibition',()=>{const f=cases.find(x=>x.name==='Article 7 ko-specific pass and recapture');const start=replay(f,f.actions.slice(0,10));assert.deepEqual(start.confirmationBans[1],[0]);assert.throws(()=>apply(start,{type:'confirm-place',actor:2,point:0}));const p=apply(start,{type:'confirm-pass',actor:2});const q=apply(p,{type:'confirm-pass',actor:1});assert.throws(()=>apply(q,{type:'confirm-place',actor:2,point:0}));assert.deepEqual(q.board,start.board);assert.deepEqual(q.captures,[0,0])});
@@ -16,4 +16,11 @@ test('triple ko requires bilateral no-result; snapback is not simple ko',()=>{
  const one=apply(cycle,{type:'noresult',actor:1});assert.equal(one.phase,'cycle');assert.equal(apply(one,{type:'noresult',actor:2}).reason,'no-result');
  const snap=cases.find(x=>x.name==='snapback captures two stones');
  const before=replay(snap,snap.actions.slice(0,-1));assert.equal(before.ko,-1);assert.deepEqual(replay(snap,snap.actions).captures,[1,2]);
+});
+
+test('Article 8 dame, seki eyes and Article 10 nonremovable dead stones',()=>{
+ const s=structuredClone(create());s.board[1]=s.board[19]=s.board[20]=1;s.board[359]=s.board[360]=2;
+ let c=classifyTerritory(s);assert.equal(c.cells[0],8);assert.equal(c.cells[1],3);assert.equal(c.cells[180],7);assert.deepEqual(c.scores,[0,13]);
+ s.board[0]=2;s.dead=[0];c=classifyTerritory(s);assert.deepEqual(c.removed,[]);assert.equal(c.cells[0],11);assert.deepEqual(c.scores,[0,13]);
+ s.board[359]=s.board[360]=0;c=classifyTerritory(s);assert.deepEqual(c.removed,[0]);assert.equal(c.cells[0],5);assert.deepEqual(c.scores,[718,13]);
 });

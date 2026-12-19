@@ -619,6 +619,348 @@
       ],
       "phase": "finished",
       "winner": 0
+    },
+    {
+      "name": "Article 8 corner eye excluded by dame",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        0,
+        13
+      ]
+    },
+    {
+      "name": "Article 8 independently bounded territories",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 8
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 9
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 27
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 28
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 46
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 47
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 65
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 66
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 84
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 85
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 103
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 104
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 122
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 123
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 141
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 142
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 160
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 161
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 179
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 198
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 199
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 217
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 218
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 236
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 237
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 255
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 256
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 274
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 275
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 293
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 294
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 312
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 313
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 331
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 332
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 350
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 351
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        304,
+        355
+      ]
+    },
+    {
+      "name": "Article 10 dead stone in neutral region not removed",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        0,
+        13
+      ]
     }
   ]
 }

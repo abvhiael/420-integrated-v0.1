@@ -1,6 +1,6 @@
 package social
 import("testing";"encoding/json";"os";"fmt";"reflect")
-func TestGO3Parity(t *testing.T){var f struct{Cases []struct{Name string;Handicap,Komi,Clock int;Actions []GoAction;Captures []int;Phase string;Winner *int}};b,e:=os.ReadFile("../../docs/games/classics/GO-3-fixtures.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(b,&f);e!=nil{t.Fatal(e)};states:=[]json.RawMessage{};for _,c:=range f.Cases{s,e:=ReplayGo(c.Handicap,c.Komi,c.Clock,c.Actions);if e!=nil||!reflect.DeepEqual(s.Captures,c.Captures)||s.Phase!=c.Phase||(c.Winner!=nil&&s.Winner!=*c.Winner){t.Fatalf("%s: %v %+v",c.Name,e,s)};raw,e:=CanonicalGo(s);if e!=nil{t.Fatal(e)};states=append(states,raw)};out,_:=json.Marshal(map[string]any{"hash":GoRulesHash(),"states":states});fmt.Println("GO3-PARITY "+string(out))}
+func TestGO3Parity(t *testing.T){var f struct{Cases []struct{Name string;Handicap,Komi,Clock int;Actions []GoAction;Captures []int;Scores []int;Phase string;Winner *int}};b,e:=os.ReadFile("../../docs/games/classics/GO-3-fixtures.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(b,&f);e!=nil{t.Fatal(e)};states:=[]json.RawMessage{};for _,c:=range f.Cases{s,e:=ReplayGo(c.Handicap,c.Komi,c.Clock,c.Actions);if e!=nil||!reflect.DeepEqual(s.Captures,c.Captures)||s.Phase!=c.Phase||(c.Scores!=nil&&!reflect.DeepEqual(s.Scores,c.Scores))||(c.Winner!=nil&&s.Winner!=*c.Winner){t.Fatalf("%s: %v %+v",c.Name,e,s)};raw,e:=CanonicalGo(s);if e!=nil{t.Fatal(e)};states=append(states,raw)};out,_:=json.Marshal(map[string]any{"hash":GoRulesHash(),"states":states});fmt.Println("GO3-PARITY "+string(out))}
 
 func TestGO3ConfirmationKoPass(t *testing.T){p:=func(x int)*int{return &x};a:=[]GoAction{{Type:"place",Actor:1,Point:p(19)},{Type:"place",Actor:2,Point:p(0)},{Type:"place",Actor:1,Point:p(100)},{Type:"place",Actor:2,Point:p(2)},{Type:"place",Actor:1,Point:p(101)},{Type:"place",Actor:2,Point:p(20)},{Type:"pass",Actor:1},{Type:"pass",Actor:2},{Type:"confirm-start",Actor:2},{Type:"confirm-place",Actor:1,Point:p(1)}};s,e:=ReplayGo(0,13,0,a);if e!=nil{t.Fatal(e)};if _,e=ApplyGo(s,GoAction{Type:"confirm-place",Actor:2,Point:p(0)});e==nil{t.Fatal("immediate recapture")};s,e=ApplyGo(s,GoAction{Type:"confirm-pass",Actor:2});if e!=nil{t.Fatal(e)};s,e=ApplyGo(s,GoAction{Type:"confirm-pass",Actor:1});if e!=nil{t.Fatal(e)};if _,e=ApplyGo(s,GoAction{Type:"confirm-place",Actor:2,Point:p(0)});e==nil{t.Fatal("ordinary pass cleared ko")};s,e=ApplyGo(s,GoAction{Type:"confirm-ko-pass",Actor:2,Point:p(0)});if e!=nil{t.Fatal(e)};s,e=ApplyGo(s,GoAction{Type:"confirm-pass",Actor:1});if e!=nil{t.Fatal(e)};s,e=ApplyGo(s,GoAction{Type:"confirm-place",Actor:2,Point:p(0)});if e!=nil||s.Board[0]!=2||s.Board[1]!=0||s.Captures[0]!=0||s.Captures[1]!=0{t.Fatal("confirmation changed actual board",e)}}
 
@@ -13,4 +13,12 @@ func TestGO3MaximumLegalHistory(t *testing.T){
  frame,e=goAdapterFrame(frame,s);if e!=nil{t.Fatal(e)};raw,e=a.encode(frame);if e!=nil{t.Fatal(e)}
  decoded,e:=goAdapterDecode(frame);if e!=nil||!reflect.DeepEqual(s,decoded){t.Fatal("packed legal replay",e)}
  if _,e=ApplyGo(s,GoAction{Type:"confirm-end",Actor:1});e==nil{t.Fatal("history overflow accepted")}
+}
+
+func TestGO3Article8Classification(t *testing.T){
+ s,e:=NewGoState(0,13,0);if e!=nil{t.Fatal(e)}
+ s.Board[1]=1;s.Board[19]=1;s.Board[20]=1;s.Board[359]=2;s.Board[360]=2
+ c:=classifyGoTerritory(s);if c.Cells[0]!=8||c.Cells[1]!=3||c.Cells[180]!=7||!reflect.DeepEqual(c.Scores,[]int{0,13}){t.Fatal("dame and seki eye",c)}
+ s.Board[0]=2;s.Dead=[]int{0};c=classifyGoTerritory(s);if len(c.Removed)!=0||c.Cells[0]!=11||!reflect.DeepEqual(c.Scores,[]int{0,13}){t.Fatal("nonremovable dead stone",c)}
+ s.Board[359]=0;s.Board[360]=0;c=classifyGoTerritory(s);if !reflect.DeepEqual(c.Removed,[]int{0})||c.Cells[0]!=5||!reflect.DeepEqual(c.Scores,[]int{718,13}){t.Fatal("territorial dead prisoner",c)}
 }

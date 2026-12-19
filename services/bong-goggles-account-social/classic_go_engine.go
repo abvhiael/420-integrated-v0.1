@@ -15,7 +15,46 @@ func NewGoState(h,k,clock int)(GoState,error){s:=GoState{};if (h!=0&&(h<2||h>9))
 func goPlace(s *GoState,p int)error{if !goPointValid(p)||s.Board[p]!=0||p==s.Ko{return errGo};b:=append([]int{},s.Board...);c:=s.Turn;b[p]=c;removed:=[]int{};for _,n:=range goAdj(p){if b[n]==3-c{g,l:=goGroup(b,n);if len(l)==0{for _,x:=range g{b[x]=0};removed=append(removed,g...)}}};g,l:=goGroup(b,p);if len(l)==0{return errGo};s.Board=b;s.Captures[c-1]+=len(removed);s.Ko=-1;if len(removed)==1&&len(g)==1&&len(l)==1{s.Ko=removed[0]};return nil}
 func goReset(s *GoState){s.Confirmation=[]int{};s.ConfirmationTurn=0;s.ConfirmationBans=[][]int{[]int{},[]int{}};s.Dead=[]int{};s.Seki=[]int{};s.Accepted=[]bool{false,false}}
 func goEnd(s *GoState,w int,r string){s.Phase="finished";s.Winner=w;s.Reason=r;s.Turn=0}
-func goScore(s GoState)[]int{b:=append([]int{},s.Board...);scores:=[]int{s.Captures[0]*2,s.Captures[1]*2+s.Komi};for _,p:=range s.Dead{scores[2-b[p]]+=2;b[p]=0};seen:=map[int]bool{};for p:=0;p<361;p++{if b[p]!=0||seen[p]{continue};q:=[]int{p};seen[p]=true;border:=map[int]bool{};neutral:=false;for i:=0;i<len(q);i++{for _,n:=range goAdj(q[i]){if b[n]!=0{border[b[n]]=true;if goHas(s.Seki,n){neutral=true}}else if !seen[n]{seen[n]=true;q=append(q,n)}}};if !neutral&&len(border)==1{for c:=range border{scores[c-1]+=2*len(q)}}};return scores}
+// Article 8 classification is conditional on the players' agreed life/death
+// marks. It is not an Article 7 perfect-play life/death solver.
+// Cells: 1/2 living stones; 3/4 living in seki; 5/6 territory;
+// 7 dame; 8/9 non-territorial seki eyes; 10/11 dead, not removable.
+type GoTerritory struct{Cells []int;Removed []int;Scores []int}
+type goRegion struct{points,border []int;owner int}
+func classifyGoTerritory(s GoState)GoTerritory{
+ dead:=make([]bool,361);removed:=make([]bool,361)
+ for _,p:=range s.Dead{dead[p]=true;removed[p]=true}
+ for{
+  b:=append([]int{},s.Board...);for p,yes:=range removed{if yes{b[p]=0}}
+  groups:=make([][]int,361);for p,c:=range b{if c!=0&&groups[p]==nil{g,_:=goGroup(b,p);for _,x:=range g{groups[x]=g}}}
+  seki:=make([]bool,361)
+  mark:=func(p int){if b[p]!=0&&!dead[p]{for _,x:=range groups[p]{if !dead[x]{seki[x]=true}}}}
+  for _,p:=range s.Seki{mark(p)}
+  seen:=make([]bool,361);regions:=[]goRegion{}
+  for p,c:=range b{if c!=0||seen[p]{continue}
+   q:=[]int{p};seen[p]=true;border:=[]int{};boundary:=make([]bool,361);colors:=[3]bool{};invalid:=false
+   for i:=0;i<len(q);i++{for _,n:=range goAdj(q[i]){if b[n]==0{if !seen[n]{seen[n]=true;q=append(q,n)}}else if !boundary[n]{boundary[n]=true;border=append(border,n);if dead[n]{invalid=true}else{colors[b[n]]=true}}}}
+   owner:=0;if !invalid&&colors[1]!=colors[2]{if colors[1]{owner=1}else{owner=2}}
+   if owner==0{for _,n:=range border{mark(n)}}
+   regions=append(regions,goRegion{q,border,owner})
+  }
+  // Article 10: dead stones can be taken as prisoners only in territory.
+  // Restore an ineligible group and recompute until no further restoration.
+  changed:=false
+  for _,reg:=range regions{
+   territorial:=reg.owner!=0;for _,n:=range reg.border{if seki[n]{territorial=false}}
+   for _,p:=range reg.points{if removed[p]&&(!territorial||reg.owner!=3-s.Board[p]){
+    g,_:=goGroup(s.Board,p);for _,x:=range g{if removed[x]{removed[x]=false;changed=true}}
+   }}
+  }
+  if changed{continue}
+  out:=GoTerritory{Cells:make([]int,361),Removed:[]int{},Scores:[]int{s.Captures[0]*2,s.Captures[1]*2+s.Komi}}
+  for p,c:=range b{if removed[p]{out.Removed=append(out.Removed,p);out.Scores[2-s.Board[p]]+=2};if c!=0{if dead[p]{out.Cells[p]=9+c}else if seki[p]{out.Cells[p]=2+c}else{out.Cells[p]=c}}}
+  for _,reg:=range regions{kind:=7;if reg.owner!=0{kind=4+reg.owner;for _,n:=range reg.border{if seki[n]{kind=7+reg.owner;break}};if kind==4+reg.owner{out.Scores[reg.owner-1]+=2*len(reg.points)}};for _,p:=range reg.points{out.Cells[p]=kind}}
+  return out
+ }
+}
+func goScore(s GoState)[]int{return classifyGoTerritory(s).Scores}
 func goTransition(s *GoState,a GoAction)error{c,t:=a.Actor,a.Type;if s.Phase=="finished"||c<1||c>2||len(s.History)>=4096{return errGo};if a.Point!=nil&&t!="place"&&t!="dead"&&t!="seki"&&t!="confirm-place"&&t!="confirm-ko-pass"{return errGo};if a.Elapsed!=nil&&t!="place"&&t!="pass"&&t!="timeout"{return errGo};elapsed:=0;if a.Elapsed!=nil{elapsed=*a.Elapsed}
 switch{case t=="resign":goEnd(s,3-c,"resign")
 case t=="timeout":if s.Phase!="active"||c!=s.Turn||s.Clock==0||a.Elapsed==nil||elapsed<s.Remaining[c-1]||elapsed>86400000{return errGo};s.Remaining[c-1]=0;goEnd(s,3-c,"timeout")

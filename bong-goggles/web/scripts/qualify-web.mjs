@@ -112,9 +112,11 @@ if(hrCodeBytes>80*1024)throw Error('HR aggregate frontend budget');
 const hrArtPaths=new Set(HR_NAMES.map(name=>HR_PREFIX.slice(1)+name));
 const hrArtFiles=files.filter(f=>normalize(f.path).startsWith(HR_PREFIX.slice(1)));
 if(hrArtFiles.length!==hrArtPaths.size)throw Error('HR published artwork inventory');
-let hrArtBytes=0,hrDecodedBytes=0;
-for(const f of hrArtFiles){const path=normalize(f.path),pin=HR_ART[path.slice(HR_PREFIX.length-1)];if(!hrArtPaths.has(path)||!pin||f.size!==pin.bytes)throw Error('HR artwork metadata '+path);const data=await readFile(f.path);if(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex')!==pin.blob)throw Error('HR artwork integrity '+path);const image=sharp(data,{failOn:'warning',limitInputPixels:4096*4096});if((await image.metadata()).format!=='png')throw Error('HR artwork format '+path);hrDecodedBytes+=(await image.ensureAlpha().raw().toBuffer()).length;hrArtBytes+=data.length;}
+let hrArtBytes=0,hrDecodedBytes=0,hrLogoBytes=0,hrLogoDecoded=0;
+for(const f of hrArtFiles){const path=normalize(f.path),pin=HR_ART[path.slice(HR_PREFIX.length-1)];if(!hrArtPaths.has(path)||!pin||f.size!==pin.bytes)throw Error('HR artwork metadata '+path);const data=await readFile(f.path);if(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex')!==pin.blob)throw Error('HR artwork integrity '+path);const image=sharp(data,{failOn:'warning',limitInputPixels:4096*4096});const meta=await image.metadata();if(meta.format!=='png')throw Error('HR artwork format '+path);const decoded=(await image.ensureAlpha().raw().toBuffer()).length;if(path===HR_PREFIX.slice(1)+'hearts-logo.png'){if(!meta.hasAlpha||meta.width!==1448||meta.height!==1086)throw Error('HR logo dimensions or alpha');hrLogoBytes=data.length;hrLogoDecoded=decoded;}else{hrDecodedBytes+=decoded;hrArtBytes+=data.length;}}
 if(hrArtBytes>16*1024*1024||hrDecodedBytes>256*1024*1024)throw Error('HR artwork budget');
+if(hrLogoBytes!==2287435||hrLogoDecoded!==1448*1086*4)throw Error('HR separately pinned logo budget');
+hrArtBytes+=hrLogoBytes;
 console.log('HR bounded publication:',hrArtBytes,hrCodeBytes,hrIntegrationBytes);
 const gf6Caps={'core/go-fish-network.js':16384,'core/go-fish-history.js':4096};
 let gf6Bytes=0;

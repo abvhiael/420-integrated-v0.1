@@ -1,0 +1,108 @@
+# Candidate publication only. Never promotes or activates a release.
+name: BnB R17 immutable candidate publication
+on:
+  push:
+    branches: [release/bnb-r17-candidate-publication]
+    paths: ['.github/workflows/bnb-r17-candidate-publication.yml']
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: bnb-r17-candidate-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE: '3087e092687a8691cb2060a969ceca6d1e0ac93c'
+      PYTHON_BASE: 'docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14'
+      CADDY_BASE: 'docker.io/library/caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7'
+      REGISTRY_PREFIX: 'ghcr.io/abvhiael/420bnb-r17-candidate'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3087e092687a8691cb2060a969ceca6d1e0ac93c'
+          persist-credentials: false
+      - name: Build candidate workloads and publish immutable references
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          stage="$(mktemp -d)"
+          trap 'rm -rf "$stage"; docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          git archive "$SOURCE" services/420bnb web/bnb | tar -x -C "$stage"
+          mkdir -p "$RUNNER_TEMP/bnb-r17-publication"
+          evidence="$RUNNER_TEMP/bnb-r17-publication"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          unset GHCR_TOKEN
+          docker pull --platform linux/amd64 "$PYTHON_BASE"
+          docker pull --platform linux/amd64 "$CADDY_BASE"
+          for component in api web ingress; do
+            tag="$REGISTRY_PREFIX-$component:$SOURCE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if [[ "$component" == ingress ]]; then
+              docker tag "$CADDY_BASE" "$tag"
+            else
+              dockerfile=services/420bnb/Dockerfile
+              if [[ "$component" == web ]]; then dockerfile=services/420bnb/Dockerfile.web; fi
+              docker build --platform linux/amd64 --build-arg "PYTHON_IMAGE=$PYTHON_BASE" --build-arg "BNB_BUILD_SHA=$SOURCE" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -f "$stage/$dockerfile" -t "$tag" "$stage"
+            fi
+            expected_id="$(docker image inspect "$tag" --format '{{.Id}}')"
+            docker push "$tag" | tee "$evidence/$component-push.log"
+            digest="$(sed -nE 's/.*digest: (sha256:[0-9a-f]{64}) size:.*/\1/p' "$evidence/$component-push.log" | tail -1)"
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            reference="$REGISTRY_PREFIX-$component@$digest"
+            docker manifest inspect "$reference" > "$evidence/$component-manifest.json"
+            docker pull --platform linux/amd64 "$reference"
+            test "$(docker image inspect "$reference" --format '{{.Id}}')" = "$expected_id"
+            docker image inspect "$reference" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -Fx "$reference"
+            if [[ "$component" != ingress ]]; then
+              test "$(docker image inspect "$reference" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$SOURCE"
+            fi
+            printf '%s\n' "$reference" > "$evidence/$component.ref"
+            printf '%s\n' "$expected_id" > "$evidence/$component.id"
+          done
+          docker run --rm --network none --entrypoint python "$(cat "$evidence/api.ref")" -m pip freeze > "$evidence/api-dependencies.txt"
+      - name: Record registry publication receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "bnb-r17-publication"
+          source = os.environ["SOURCE"]
+          data = {
+              "schema": "420.bnb.r17.candidate-publication.v1",
+              "source_sha": source,
+              "workflow_sha": os.environ["GITHUB_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "platform": "linux/amd64",
+              "python_base": os.environ["PYTHON_BASE"],
+              "caddy_base": os.environ["CADDY_BASE"],
+              "images": {n: (root / (n+".ref")).read_text().strip() for n in ("api","web","ingress")},
+              "image_ids": {n: (root / (n+".id")).read_text().strip() for n in ("api","web","ingress")},
+              "migrations": [{"version": int(p.name[:3]), "filename": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(Path("services/420bnb/migrations").glob("[0-9][0-9][0-9]_*.sql"))],
+              "registry_candidate_published": True,
+              "registry_approved": False,
+              "independent_release_approved": False,
+              "rebuilt_images_qualified": False,
+              "official_testnet_accepted": False,
+              "deployed": False,
+              "activation": {"booking_enabled": False, "travel_bnb_booking": False, "financial_execution": False}
+          }
+          assert len(data["migrations"]) == 33
+          (root/"publication.json").write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
+          PY
+          cd "$RUNNER_TEMP/bnb-r17-publication"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bnb-r17-candidate-publication
+          path: ${{ runner.temp }}/bnb-r17-publication
+          if-no-files-found: warn

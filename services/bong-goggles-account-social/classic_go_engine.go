@@ -55,13 +55,41 @@ func classifyGoTerritory(s GoState)GoTerritory{
  }
 }
 func goScore(s GoState)[]int{return classifyGoTerritory(s).Scores}
+// Conservative unconditional-life proof: a surviving string has two
+// distinct empty regions vital to it, whose entire stone boundaries also
+// survive the elimination. Unknown positions are not declared dead.
+// This proves a subset of Article 7(1), not capturable-but-alive cases.
+func goUnconditionalAlive(board []int)[]bool{
+ alive:=make([]bool,361)
+ for color:=1;color<=2;color++{
+  block:=make([]int,361);for p:=range block{block[p]=-1}
+  groups:=[][]int{}
+  for p,c:=range board{if c==color&&block[p]<0{g,_:=goGroup(board,p);id:=len(groups);groups=append(groups,g);for _,x:=range g{block[x]=id}}}
+  type region struct{points []int;boundary map[int]bool;vital map[int]bool}
+  regions:=[]region{};seen:=make([]bool,361)
+  for p,c:=range board{if c!=0||seen[p]{continue}
+   q:=[]int{p};seen[p]=true;boundary:=map[int]bool{};valid:=true
+   for i:=0;i<len(q);i++{for _,n:=range goAdj(q[i]){if board[n]==0{if !seen[n]{seen[n]=true;q=append(q,n)}}else if board[n]!=color{valid=false}else{boundary[block[n]]=true}}}
+   if !valid||len(boundary)==0{continue}
+   vital:=map[int]bool{};for id:=range boundary{all:=true;for _,x:=range q{adjacent:=false;for _,n:=range goAdj(x){if block[n]==id{adjacent=true;break}};if !adjacent{all=false;break}};if all{vital[id]=true}}
+   regions=append(regions,region{q,boundary,vital})
+  }
+  active:=make([]bool,len(groups));for i:=range active{active[i]=true}
+  for{count:=make([]int,len(groups));for _,reg:=range regions{valid:=true;for id:=range reg.boundary{if !active[id]{valid=false;break}};if valid{for id:=range reg.vital{count[id]++}}}
+   changed:=false;for id,yes:=range active{if yes&&count[id]<2{active[id]=false;changed=true}};if !changed{break}
+  }
+  for id,yes:=range active{if yes{for _,p:=range groups[id]{alive[p]=true}}}
+ }
+ return alive
+}
+
 func goTransition(s *GoState,a GoAction)error{c,t:=a.Actor,a.Type;if s.Phase=="finished"||c<1||c>2||len(s.History)>=4096{return errGo};if a.Point!=nil&&t!="place"&&t!="dead"&&t!="seki"&&t!="confirm-place"&&t!="confirm-ko-pass"{return errGo};if a.Elapsed!=nil&&t!="place"&&t!="pass"&&t!="timeout"{return errGo};elapsed:=0;if a.Elapsed!=nil{elapsed=*a.Elapsed}
 switch{case t=="resign":goEnd(s,3-c,"resign")
 case t=="timeout":if s.Phase!="active"||c!=s.Turn||s.Clock==0||a.Elapsed==nil||elapsed<s.Remaining[c-1]||elapsed>86400000{return errGo};s.Remaining[c-1]=0;goEnd(s,3-c,"timeout")
 case s.Phase=="active":if c!=s.Turn||(t!="place"&&t!="pass")||elapsed<0||elapsed>86400000||(s.Clock==0&&elapsed!=0)||(s.Clock>0&&elapsed>=s.Remaining[c-1]){return errGo};if s.Clock>0{s.Remaining[c-1]-=elapsed};if t=="pass"{s.Ko=-1;s.Passes++;s.Turn=3-c;if s.Passes==2{s.Phase="scoring";goReset(s)}}else{if a.Point==nil{return errGo};if e:=goPlace(s,*a.Point);e!=nil{return e};s.Passes=0;s.Turn=3-c;k:=goKey(s.Board);for _,old:=range s.Positions{if old==k{s.Phase="cycle";s.Cycle=true;goReset(s);break}};s.Positions=append(s.Positions,k)}
 case s.Phase=="cycle":if t=="resume"{s.Phase="active";s.Cycle=false;goReset(s)}else if t=="noresult"{s.Accepted[c-1]=true;if s.Accepted[0]&&s.Accepted[1]{goEnd(s,0,"no-result")}}else{return errGo}
 case s.Phase=="confirmation":switch t{case "confirm-end":s.Phase="scoring";goReset(s);case "confirm-place","confirm-pass","confirm-ko-pass":if e:=goConfirm(s,a);e!=nil{return e};default:return errGo}
-case s.Phase=="scoring":switch t{case "confirm-start":s.Phase="confirmation";s.Confirmation=append([]int{},s.Board...);s.ConfirmationTurn=3-c;s.ConfirmationBans=[][]int{[]int{},[]int{}};s.Accepted=[]bool{false,false};case "resume":s.Phase="active";s.Turn=3-c;s.Passes=0;s.Ko=-1;goReset(s);case "accept":s.Accepted[c-1]=true;if s.Accepted[0]&&s.Accepted[1]{s.Scores=goScore(*s);w:=0;if s.Scores[0]>s.Scores[1]{w=1}else if s.Scores[1]>s.Scores[0]{w=2};goEnd(s,w,"score")};case "dead","seki":if a.Point==nil||!goPointValid(*a.Point)||s.Board[*a.Point]==0{return errGo};g,_:=goGroup(s.Board,*a.Point);f,o:=&s.Dead,&s.Seki;if t=="seki"{f,o=o,f};on:=true;for _,p:=range g{on=on&&goHas(*f,p)};filter:=func(a []int)[]int{r:=[]int{};for _,p:=range a{if !goHas(g,p){r=append(r,p)}};return r};*f=filter(*f);*o=filter(*o);if !on{*f=append(*f,g...);sort.Ints(*f)};s.Accepted=[]bool{false,false};default:return errGo}
+case s.Phase=="scoring":switch t{case "confirm-start":s.Phase="confirmation";s.Confirmation=append([]int{},s.Board...);s.ConfirmationTurn=3-c;s.ConfirmationBans=[][]int{[]int{},[]int{}};s.Accepted=[]bool{false,false};case "resume":s.Phase="active";s.Turn=3-c;s.Passes=0;s.Ko=-1;goReset(s);case "accept":s.Accepted[c-1]=true;if s.Accepted[0]&&s.Accepted[1]{s.Scores=goScore(*s);w:=0;if s.Scores[0]>s.Scores[1]{w=1}else if s.Scores[1]>s.Scores[0]{w=2};goEnd(s,w,"score")};case "dead","seki":if a.Point==nil||!goPointValid(*a.Point)||s.Board[*a.Point]==0{return errGo};g,_:=goGroup(s.Board,*a.Point);if t=="dead"&&goUnconditionalAlive(s.Board)[*a.Point]{return errGo};f,o:=&s.Dead,&s.Seki;if t=="seki"{f,o=o,f};on:=true;for _,p:=range g{on=on&&goHas(*f,p)};filter:=func(a []int)[]int{r:=[]int{};for _,p:=range a{if !goHas(g,p){r=append(r,p)}};return r};*f=filter(*f);*o=filter(*o);if !on{*f=append(*f,g...);sort.Ints(*f)};s.Accepted=[]bool{false,false};default:return errGo}
 default:return errGo};s.History=append(s.History,a);return nil}
 func ReplayGo(h,k,clock int,actions []GoAction)(GoState,error){s,e:=NewGoState(h,k,clock);if e!=nil||len(actions)>4096{return s,errGo};for _,a:=range actions{if e=goTransition(&s,a);e!=nil{return GoState{},e}};return s,nil}
 func ValidateGoState(s GoState)error{r,e:=ReplayGo(s.Handicap,s.Komi,s.Clock,s.History);if e!=nil||!reflect.DeepEqual(r,s){return errGo};return nil}

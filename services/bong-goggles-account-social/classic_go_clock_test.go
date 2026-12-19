@@ -22,6 +22,8 @@ func TestGO3AuthoritativeClock(t *testing.T){
  if _,_,_,_,e=a.applyGoTime(raw,0,goTimedEvent{At:start-1,Move:json.RawMessage(`{"type":"pass"}`)});e==nil{t.Fatal("backwards clock")}
  if _,_,_,_,e=a.Apply(raw,0,json.RawMessage(`{"type":"pass","elapsed":0}`));e==nil{t.Fatal("client elapsed")}
  if _,_,_,_,e=a.Apply(raw,0,json.RawMessage(`{"type":"timeout"}`));e==nil{t.Fatal("client timeout")}
+ if _,_,_,_,e=a.Apply(raw,0,json.RawMessage(`{"type":"pass"}`));e==nil{t.Fatal("timed adapter bypass")}
+ bad,e:=a.decode(raw);if e!=nil{t.Fatal(e)};bad.Data=bytes.Replace(bad.Data,[]byte(`[600000,600000]`),[]byte(`[600000,600000,1]`),1);forged,_:=json.Marshal(bad);if a.ValidateSaved(forged)==nil{t.Fatal("extra clock balance accepted")}
  step(0,start+1000,`{"type":"pass"}`)
  step(1,start+3000,`{"type":"pass"}`)
  check("scoring",[2]int64{599000,598000})

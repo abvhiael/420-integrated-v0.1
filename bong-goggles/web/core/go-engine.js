@@ -42,6 +42,28 @@ export function score(s){return classifyTerritory(s).scores}
 const reset=s=>{s.confirmation=[];s.confirmationTurn=0;s.confirmationBans=[[],[]];s.dead=[];s.seki=[];s.accepted=[false,false]};
 const end=(s,w,r)=>{s.phase='finished';s.winner=w;s.reason=r;s.turn=0};
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o)}return o};
+// Conservative two-vital-region proof, matching the Go fixed point.
+export function unconditionalAlive(board){
+ const alive=Array(361).fill(false);
+ for(const color of [1,2]){
+  const block=Array(361).fill(-1),groups=[];
+  for(let p=0;p<361;p++)if(board[p]===color&&block[p]<0){const g=group(board,p).stones,id=groups.length;groups.push(g);for(const x of g)block[x]=id}
+  const regions=[],seen=new Set();
+  for(let p=0;p<361;p++){if(board[p]||seen.has(p))continue;const points=[p],boundary=new Set();let valid=true;seen.add(p);
+   for(const x of points)for(const n of adj(x)){if(!board[n]){if(!seen.has(n)){seen.add(n);points.push(n)}}else if(board[n]!==color)valid=false;else boundary.add(block[n])}
+   if(!valid||!boundary.size)continue;
+   const vital=[...boundary].filter(id=>points.every(x=>adj(x).some(n=>block[n]===id)));
+   regions.push({boundary,vital});
+  }
+  const active=groups.map(()=>true);
+  for(;;){const counts=groups.map(()=>0);for(const reg of regions)if([...reg.boundary].every(id=>active[id]))for(const id of reg.vital)counts[id]++;
+   let changed=false;for(let id=0;id<groups.length;id++)if(active[id]&&counts[id]<2){active[id]=false;changed=true}if(!changed)break;
+  }
+  for(let id=0;id<groups.length;id++)if(active[id])for(const p of groups[id])alive[p]=true;
+ }
+ return alive;
+}
+
 function transition(state,a){const s=structuredClone(state);need(s.phase!=='finished','finished');need(a&&int(a.actor,1,2)&&typeof a.type==='string','action');const c=a.actor,t=a.type;const allowed={place:['type','actor','point','elapsed'],pass:['type','actor','elapsed'],resign:['type','actor'],timeout:['type','actor','elapsed'],dead:['type','actor','point'],seki:['type','actor','point'],accept:['type','actor'],resume:['type','actor'],noresult:['type','actor'],'confirm-start':['type','actor'],'confirm-end':['type','actor'],'confirm-place':['type','actor','point'],'confirm-pass':['type','actor'],'confirm-ko-pass':['type','actor','point']}[t];need(allowed&&Object.keys(a).every(k=>allowed.includes(k))&&(!Object.hasOwn(a,'point')||point(a.point))&&(!Object.hasOwn(a,'elapsed')||int(a.elapsed,0,86400000)),'action fields');
  if(t==='resign')end(s,other(c),'resign');
  else if(t==='timeout'){need(s.phase==='active'&&c===s.turn&&s.clock>0&&int(a.elapsed,s.remaining[c-1],86400000),'timeout');s.remaining[c-1]=0;end(s,other(c),'timeout')}
@@ -51,7 +73,7 @@ function transition(state,a){const s=structuredClone(state);need(s.phase!=='fini
  else if(s.phase==='confirmation'){if(t==='confirm-end'){s.phase='scoring';reset(s)}else confirm(s,a)}
  else{need(s.phase==='scoring','phase');if(t==='confirm-start'){s.phase='confirmation';s.confirmation=s.board.slice();s.confirmationTurn=other(c);s.confirmationBans=[[],[]];s.accepted=[false,false]}else if(t==='resume'){s.phase='active';s.turn=other(c);s.passes=0;s.ko=-1;reset(s)}
  else if(t==='accept'){s.accepted[c-1]=true;if(s.accepted.every(Boolean)){s.scores=score(s);end(s,s.scores[0]===s.scores[1]?0:s.scores[0]>s.scores[1]?1:2,'score')}}
- else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');const g=group(s.board,a.point).stones;const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
+ else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');need(t!=='dead'||!unconditionalAlive(s.board)[a.point],'unconditionally alive');const g=group(s.board,a.point).stones;const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
  s.history.push({...a});need(s.history.length<=4096,'history limit');return s}
 export function replay(config,actions){need(Array.isArray(actions)&&actions.length<=4096,'history');let s=create(config);for(const a of actions)s=transition(s,a);return freeze(s)}
 export const canonical=s=>JSON.stringify(s,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);

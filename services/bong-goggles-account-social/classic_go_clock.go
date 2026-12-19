@@ -71,7 +71,10 @@ func(a *RulesAdapter)applyGoTime(raw json.RawMessage,seat int,event goTimedEvent
   if elapsed>=t.Remaining[f.Turn]{return nil,0,false,nil,ErrConflict}
   t.Remaining[f.Turn]-=elapsed
  }
- next,turn,terminal,winner,e:=a.Apply(raw,seat,event.Move)
+ // The ordinary adapter rejects timed frames; only this private, trusted
+ // service path can advance the clock.
+ untimed,e:=goFrameWithTiming(a,raw,nil);if e!=nil{return nil,0,false,nil,e}
+ next,turn,terminal,winner,e:=a.Apply(untimed,seat,event.Move)
  if e!=nil{return nil,0,false,nil,e}
  // Every committed action establishes a new anchor. Non-active phases
  // consume no main time, including confirmation and repetition disputes.

@@ -19,6 +19,19 @@ func TestGO3Article8Classification(t *testing.T){
  s,e:=NewGoState(0,13,0);if e!=nil{t.Fatal(e)}
  s.Board[1]=1;s.Board[19]=1;s.Board[20]=1;s.Board[359]=2;s.Board[360]=2
  c:=classifyGoTerritory(s);if c.Cells[0]!=8||c.Cells[1]!=3||c.Cells[180]!=7||!reflect.DeepEqual(c.Scores,[]int{0,13}){t.Fatal("dame and seki eye",c)}
- s.Board[0]=2;s.Dead=[]int{0};c=classifyGoTerritory(s);if len(c.Removed)!=0||c.Cells[0]!=11||!reflect.DeepEqual(c.Scores,[]int{0,13}){t.Fatal("nonremovable dead stone",c)}
- s.Board[359]=0;s.Board[360]=0;c=classifyGoTerritory(s);if !reflect.DeepEqual(c.Removed,[]int{0})||c.Cells[0]!=5||!reflect.DeepEqual(c.Scores,[]int{718,13}){t.Fatal("territorial dead prisoner",c)}
+ s.Board[2]=2;s.Dead=[]int{2};c=classifyGoTerritory(s);if len(c.Removed)!=0||c.Cells[2]!=11||!reflect.DeepEqual(c.Scores,[]int{0,13}){t.Fatal("nonremovable dead stone",c)}
+ s.Board[359]=0;s.Board[360]=0;c=classifyGoTerritory(s);if !reflect.DeepEqual(c.Removed,[]int{2})||c.Cells[2]!=5||!reflect.DeepEqual(c.Scores,[]int{718,13}){t.Fatal("territorial dead prisoner",c)}
+}
+
+func TestGO3UnconditionalLife(t *testing.T){
+ p:=func(x int)*int{return &x}
+ points:=[]int{1,360,3,359,19,358,20,357,21,356,22}
+ actions:=[]GoAction{};for i,n:=range points{actions=append(actions,GoAction{Type:"place",Actor:i%2+1,Point:p(n)})}
+ actions=append(actions,GoAction{Type:"pass",Actor:2},GoAction{Type:"pass",Actor:1})
+ s,e:=ReplayGo(0,13,0,actions);if e!=nil{t.Fatal(e)}
+ live:=goUnconditionalAlive(s.Board);for _,n:=range []int{1,3,19,20,21,22}{if !live[n]{t.Fatal("two vital eyes",n)}}
+ if live[360]{t.Fatal("unproven white group")}
+ if _,e=ApplyGo(s,GoAction{Type:"dead",Actor:2,Point:p(1)});e==nil{t.Fatal("proved living group marked dead")}
+ falseEye:=append([]int{},s.Board...);falseEye[21]=0
+ if goUnconditionalAlive(falseEye)[1]{t.Fatal("one broken eye incorrectly proves life")}
 }

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}console.log('GO3-PARITY '+JSON.stringify({hash:await rulesHash(),states:results}))});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -21,6 +21,16 @@ test('triple ko requires bilateral no-result; snapback is not simple ko',()=>{
 test('Article 8 dame, seki eyes and Article 10 nonremovable dead stones',()=>{
  const s=structuredClone(create());s.board[1]=s.board[19]=s.board[20]=1;s.board[359]=s.board[360]=2;
  let c=classifyTerritory(s);assert.equal(c.cells[0],8);assert.equal(c.cells[1],3);assert.equal(c.cells[180],7);assert.deepEqual(c.scores,[0,13]);
- s.board[0]=2;s.dead=[0];c=classifyTerritory(s);assert.deepEqual(c.removed,[]);assert.equal(c.cells[0],11);assert.deepEqual(c.scores,[0,13]);
- s.board[359]=s.board[360]=0;c=classifyTerritory(s);assert.deepEqual(c.removed,[0]);assert.equal(c.cells[0],5);assert.deepEqual(c.scores,[718,13]);
+ s.board[2]=2;s.dead=[2];c=classifyTerritory(s);assert.deepEqual(c.removed,[]);assert.equal(c.cells[2],11);assert.deepEqual(c.scores,[0,13]);
+ s.board[359]=s.board[360]=0;c=classifyTerritory(s);assert.deepEqual(c.removed,[2]);assert.equal(c.cells[2],5);assert.deepEqual(c.scores,[718,13]);
+});
+
+test('conservative unconditional life requires two distinct vital regions',()=>{
+ const points=[1,360,3,359,19,358,20,357,21,356,22];
+ const actions=points.map((point,i)=>({type:'place',actor:i%2+1,point}));
+ actions.push({type:'pass',actor:2},{type:'pass',actor:1});
+ const s=replay({},actions),live=unconditionalAlive(s.board);
+ for(const p of [1,3,19,20,21,22])assert.equal(live[p],true);
+ assert.equal(live[360],false);assert.throws(()=>apply(s,{type:'dead',actor:2,point:1}));
+ const broken=s.board.slice();broken[21]=0;assert.equal(unconditionalAlive(broken)[1],false);
 });

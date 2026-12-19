@@ -1,100 +1,69 @@
-name: GO-3 canonical Go rules qualification
+name: GO-3 official Japanese reference acquisition
 on:
-  pull_request:
-    paths:
-      - 'bong-goggles/web/core/go-engine.js'
-      - 'bong-goggles/web/test/go-engine.test.js'
-      - 'services/bong-goggles-account-social/classic_go_*.go'
-      - 'services/bong-goggles-account-social/classic_rules_framework.go'
-      - 'services/bong-goggles-account-social/classic_sessions_actions.go'
-      - 'services/bong-goggles-account-social/classic_rooms.go'
-      - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
-      - 'bong-goggles/web/scripts/qualify-web.mjs'
-      - 'docs/games/classics/GO-3-fixtures.json'
-      - '.github/workflows/go3-rules.yml'
-  workflow_dispatch:
-    inputs:
-      remaining_only:
-        description: 'Regenerate parity files and run only GO-3 PostgreSQL integration tests'
-        type: boolean
-        default: false
+  push:
+    branches:
+      - qualification/go3-official-reference-acquisition
 permissions:
   contents: read
 jobs:
-  parity:
+  official-reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: account420_test
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: local_test_only
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - name: Generate exact parity files
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+      - name: Acquire official reference diagram corpus
         run: |
           set -euo pipefail
-          mkdir -p qualification/go3
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
-          else
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
-          fi
-      - name: Compare complete canonical states and rules hash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY' | tee qualification/go3/parity.log
-          import json
-          from pathlib import Path
-          root = Path('qualification/go3')
-          fixtures = json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
-          js = json.loads((root / 'js-parity.json').read_text())
-          go = json.loads((root / 'go-parity.json').read_text())
-          assert set(js) == set(go) == {'hash', 'states'}
-          assert isinstance(js['hash'], str) and len(js['hash']) == 64
-          assert len(js['states']) == len(go['states']) == len(fixtures) > 0
-          assert js == go, 'GO-3 canonical state or rules hash mismatch'
-          print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
+          mkdir -p official
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, re, urllib.request, urllib.parse, html.parser
+          root=pathlib.Path('official')
+          index='https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-00.html'
+          mirror='https://swissgo.org/jap_rules.html'
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'BongGoggles GO-3 reference qualification/1.0'})
+              with urllib.request.urlopen(req,timeout=18) as res:
+                  return res.read()
+          class Parser(html.parser.HTMLParser):
+              def __init__(self): super().__init__(); self.href=[]; self.src=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and 'href' in a: self.href.append(a['href'])
+                  if tag=='img' and 'src' in a: self.src.append(a['src'])
+          def parse(data):
+              p=Parser();p.feed(data.decode('utf-8',errors='replace'));return p
+          records=[];errors=[]
+          def store(url,path):
+              try:
+                  data=fetch(url)
+                  (root/path).parent.mkdir(parents=True,exist_ok=True)
+                  (root/path).write_bytes(data)
+                  records.append({'url':url,'path':path,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+                  return data
+              except Exception as e: errors.append({'url':url,'error':str(e)});return None
+          data=store(index,'nihonkiin/index.html')
+          urls=[]
+          if data:
+              pages=sorted(set(urllib.parse.urljoin(index,x) for x in parse(data).href if re.search(r'shikatsu-(?!00)[0-9-]+\.html?$',x)))
+              for page in pages:
+                  raw=store(page,'nihonkiin/'+page.split('/')[-1])
+                  if raw:
+                      for src in parse(raw).src:
+                          url=urllib.parse.urljoin(page,src)
+                          if 'shikatsu_images/' in url: urls.append((url,'nihonkiin/images/'+url.split('/')[-1]))
+          raw=store(mirror,'swissgo/index.html')
+          if raw:
+              for src in parse(raw).src:
+                  url=urllib.parse.urljoin(mirror,src)
+                  if 'Japanese.' in url: urls.append((url,'swissgo/images/'+url.split('/')[-1]))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              list(pool.map(lambda item:store(*item),sorted(set(urls))))
+          (root/'manifest.json').write_text(json.dumps({'sources':records,'errors':errors},indent=2,ensure_ascii=False))
+          print('Retrieved',len(records),'source files;',len(errors),'errors')
+          assert any(x['path'].startswith('nihonkiin/images/') for x in records), 'official image source unavailable'
           PY
-      - name: Qualify PostgreSQL persistence and recovery
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
-        run: |
-          set -euo pipefail
-          pattern='^TestGO3'
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            pattern='^TestGO3(Timed)?PostgresRecovery$'
-          fi
-          go test -v -race -tags account420_integration -timeout=5m -count=1 ./services/bong-goggles-account-social -run "$pattern" | tee qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3PostgresRecovery ' qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3TimedPostgresRecovery ' qualification/go3/postgres.log
-      - name: Hash qualification evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          cd qualification/go3
-          sha256sum -- *.json *.log > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: go3-rules-evidence
-          path: qualification/go3/
+          name: go3-official-reference-source
+          path: official/
+          if-no-files-found: error

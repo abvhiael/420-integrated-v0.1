@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
@@ -22,12 +23,14 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, ed25519
 from cryptography.x509.oid import NameOID
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 import release_r17 as r
 from test_bnb_r2_protocol_binding import release
 from test_bnb_r17_release import approved_inputs
 from test_bnb32_infrastructure import database
 
-ROOT = Path(__file__).resolve().parents[1]
 pytestmark = pytest.mark.skipif(os.getenv("BNB_R17_REHEARSAL") != "1",
                                 reason="requires isolated R17 Docker rehearsal")
 

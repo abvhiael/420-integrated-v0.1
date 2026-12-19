@@ -323,7 +323,7 @@ No redundant qualification is requested by this administrative closure. Maintain
 
 ## BNB-R17 — qualification and operational release reconciliation (2026-12-19)
 
-**Status: repository qualification evidence retained; official testnet release, operational acceptance and formal closure OPEN.** [Implementation PR #1729](https://github.com/abvhiael/420-integrated-v0.1/pull/1729) was merged, followed by documentation PR #1730. The qualified pre-network release candidate is pinned to `3087e092687a8691cb2060a969ceca6d1e0ac93c` ([source](https://github.com/abvhiael/420-integrated-v0.1/commit/3087e092687a8691cb2060a969ceca6d1e0ac93c)); this is not an approved official release.
+**Status: repository qualification retained; pre-testnet candidate publication/evidence pending; independent release approval and operational deployment acceptance deferred to testnet by explicit owner authorization (2026-12-19).** [Implementation PR #1729](https://github.com/abvhiael/420-integrated-v0.1/pull/1729) was merged, followed by documentation PR #1730. The qualified pre-network release candidate is pinned to `3087e092687a8691cb2060a969ceca6d1e0ac93c` ([source](https://github.com/abvhiael/420-integrated-v0.1/commit/3087e092687a8691cb2060a969ceca6d1e0ac93c)); this is not an approved official release.
 
 The 76 passing checks comprise **75 focused tests at inherited source `45b0a174b09a6aba4ab56b0cc9bb203cf4306e93`** ([run 50533763229](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50533763229)) and **one isolated Compose rehearsal at `bb5e834`** ([run 50536484653](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50536484653)). The earlier run failed during rehearsal collection after the focused tests passed; the later source fixes only the rehearsal import path. [Full Runtime Slice run 50533762531](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50533762531) succeeded at `45b0a174`, with 1,199 runtime tests passed and one skipped, plus 19 classifier and eight migration/deployment tests passed. These historical receipts are retained with their original identities.
 
@@ -333,21 +333,20 @@ The [commit-addressed original evidence archive](https://github.com/abvhiael/420
 
 The rehearsal qualifies isolated TLS, both API replica failovers/restarts, PostgreSQL restart with committed-state persistence, all 33 migration entries and tampered-ledger rejection/recovery. Its receipt explicitly records `official_testnet_accepted=false` and `cross_release_rollback_accepted=false`. Temporary `localhost:5000` API/web images, `.invalid` origins, fixture issuer keys and synthetic network/checkpoint hashes cannot become official release inputs by relabeling them.
 
-Remaining R17 gates, without reopening retained tests merely for archival:
+Pre-testnet R17 acceptance: retain existing qualification and complete the [candidate publication run 50555073477](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50555073477) from isolated workflow commit `6ad3084309718d3d3813b7f208ab498ad692cf52`. Candidate publication and evidence verification remain in current scope; publication does not constitute release approval. Rebuilt image acceptance must use the resulting exact digests, not infer binary equivalence from the prior source rehearsal. No repeated qualification of unchanged implementation or database-side controls.
 
-- Supply independently approved official network/protocol and issuer-keyset bindings, release/deployment approval root and references. The required `developer-hub/manifests/testnet.json` returned 404 on main and the implementation branch; `testnet/public/metadata/chain.json` marks chain ID 420 as candidate, `testnet/services/endpoints.json` contains placeholder endpoints, and `config/protocol.json` leaves chain ID null. Do not substitute these for an official release.
-- Publish API/web/ingress images to the approved durable registry and verify approved immutable digests against the pinned exact release source. CI used an ephemeral registry, removed after rehearsal; no approved durable registry or independent release/deployment approval was established.
-- Supply approved API/web/Travel HTTPS origins, issuer identities/audiences, key fingerprints, secret-manager references and an identified operational infrastructure target.
-- R17.3: dedicated Neon PostgreSQL 16 database provisioned; all 33 migration checksums, 63 table owners and permission policies reconciled against the qualified candidate. Direct deployment-host TLS, secret-manager mounts and independently approved release acceptance remain open; see R17.3 acceptance register below.
-- Deploy the approved infrastructure; witness live HTTPS, readiness and replica health, operational restart/failover and persistent-state recovery.
-- Qualify rollback between **two independently approved immutable releases** with database compatibility/recovery evidence; the same-release tampered-ledger recovery rehearsal is insufficient.
-- Archive and independently verify operational acceptance evidence, reconcile applicable exact-source and target-branch qualification/review requirements, retain the verified merges of PRs #1729, #1730 and #1731, and obtain formal R17 closeout.
+**Owner-authorized testnet work — outstanding, not waived or passed (2026-12-19):**
+
+- **R17.1 — independent release approval:** obtain official testnet network/protocol and issuer-keyset bindings, independent approval root and signed approval references; approve the durable registry and exact immutable image digests. The required official manifest was absent and candidate network metadata is not authority.
+- **R17.2 — operational deployment:** establish the approved API/web/Travel HTTPS origins, issuer identities/audiences, key fingerprints, secret-manager references, read-only credential mounts and operational deployment target.
+- **R17.3 — final database acceptance:** verify the existing Neon database against the independently approved immutable release, and witness actual deployment-host PostgreSQL connectivity using approved credentials, `sslmode=verify-full` and required SCRAM channel binding. Include the packaged production database validation and migration idempotency witness in these two checks, not as new standalone pre-testnet requirements. Retain the 33/33 migration, 63/63 permission and 2/2 repeat SQL reconciliation results.
+- **R17.4–R17.6 — live operational acceptance:** witness HTTPS/readiness, replica restart/failover, persistent-state recovery, rollback between two independently approved immutable releases, operational evidence archival and final live acceptance. Existing same-release isolated rehearsal is retained but is not live cross-release rollback proof.
 
 Keep `booking_enabled=false`, `travel.bnb_booking=false` and `financial_execution=false`. Existing T-BNB gates and independent authority remain mandatory.
 
 ### BNB-R17.3 — operational PostgreSQL acceptance register (2026-12-19)
 
-**OPEN — dedicated database provisioned and SQL-level qualification passed; production transport and approved-release acceptance outstanding.** The database is not a live BnB application deployment.
+**Pre-testnet database scope COMPLETE — dedicated database provisioned and SQL-level qualification passed. Final approved-release and deployment-host secure-connection acceptance deferred to testnet by owner authorization.** The database is not a live BnB application deployment.
 
 | Criterion | Status / evidence |
 | --- | --- |
@@ -355,11 +354,11 @@ Keep `booking_enabled=false`, `travel.bnb_booking=false` and `financial_executio
 | Exact candidate migration ledger | PASS — 33/33 applied and reconciled against qualified source `3087e092687a8691cb2060a969ceca6d1e0ac93c`; inventory SHA-256 `48871c5b5679d3db3d57f9e13560f9bbd539ccdfdcc2358373b58e4bf69c2e40`. |
 | Schema ownership and least privilege | PASS — 63/63 table owners and policy checks; non-login owner, restricted migrator/runtime, independent credentials and negative permission probes. |
 | Repeat migration reconciliation | PASS (SQL scope) — two advisory-locked checks as migrator assuming owner; exact 33-row ledger and original applied timestamps unchanged; zero pending migrations. Not a packaged Python migration invocation. |
-| Direct operational deployment-host connectivity, verify-full TLS and SCRAM channel binding | OPEN — connector session reports `pg_stat_ssl.ssl=false`; local direct DNS resolution fails. Approved deployment host not established. |
-| Approved secret manager and separate read-only live mounts | OPEN — provider credentials exist, but approved deployment secret delivery and live mount isolation are not witnessed. |
-| Packaged production database validation and repeat packaged migration | OPEN — no approved deployment host with secure mounts and verified direct transport. Preserve production TLS fail-closed guard. |
-| Independently approved immutable release compatibility | OPEN — candidate schema compatibility proven; official testnet manifest still absent. |
+| Direct operational deployment-host connectivity, verify-full TLS and SCRAM channel binding | DEFERRED TO TESTNET — connector session reports `pg_stat_ssl.ssl=false`; local direct DNS resolution fails. Approved deployment host not established. |
+| Approved secret manager and separate read-only live mounts | DEFERRED TO TESTNET — provider credentials exist, but approved deployment secret delivery and live mount isolation are not witnessed. |
+| Packaged production database validation and repeat packaged migration | DEFERRED TO TESTNET — no approved deployment host with secure mounts and verified direct transport. Preserve production TLS fail-closed guard. |
+| Independently approved immutable release compatibility | DEFERRED TO TESTNET — candidate schema compatibility proven; official testnet manifest still absent. |
 | Evidence | PASS — [commit-addressed live SQL qualification and follow-up receipts, SHA256SUMS](https://github.com/abvhiael/420-integrated-v0.1/tree/2f733739d2714ea708f700b1ab693b5d2af58057/qualification/3087e092687a8691cb2060a969ceca6d1e0ac93c/r17.3); both receipts and manifest retrieved and verified byte-for-byte. Administrative archive immutability not yet established. |
-| Formal closure | OPEN — remaining live/independent release gates above are mandatory. |
+| Pre-testnet closure | COMPLETE for R17.3 database-side scope; the two final checks remain mandatory testnet acceptance, not passed. |
 
 PRs [#1729](https://github.com/abvhiael/420-integrated-v0.1/pull/1729), [#1730](https://github.com/abvhiael/420-integrated-v0.1/pull/1730) and [#1731](https://github.com/abvhiael/420-integrated-v0.1/pull/1731) are merged. Retain the 76 exact-candidate R17 checks and R17.2 focused qualification. No requalification solely for this administrative reconciliation. Keep booking and financial activation disabled.

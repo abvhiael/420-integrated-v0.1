@@ -6,6 +6,9 @@ on:
       - 'bong-goggles/web/test/go-engine.test.js'
       - 'services/bong-goggles-account-social/classic_go_*.go'
       - 'services/bong-goggles-account-social/classic_rules_framework.go'
+      - 'services/bong-goggles-account-social/classic_sessions_actions.go'
+      - 'services/bong-goggles-account-social/classic_rooms.go'
+      - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
       - 'bong-goggles/web/scripts/qualify-web.mjs'
       - 'docs/games/classics/GO-3-fixtures.json'
       - '.github/workflows/go3-rules.yml'
@@ -14,7 +17,18 @@ permissions:
 jobs:
   parity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +49,7 @@ jobs:
           assert read('qualification/go3/js.log') == read('qualification/go3/go.log')
           print('GO-3 exact state and rules hash parity PASS')
           PY
+          go test -v -race -tags account420_integration -timeout=5m -count=1 ./services/bong-goggles-account-social -run '^TestGO3' | tee qualification/go3/postgres.log
           cd qualification/go3
           sha256sum *.log > SHA256SUMS
       - uses: actions/upload-artifact@v4

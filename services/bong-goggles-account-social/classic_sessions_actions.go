@@ -90,9 +90,10 @@ func (s *ClassicSessions) startWithSeedSource(ctx context.Context,viewer,roomID,
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return empty,e}
  var deadline *time.Time
- if room.GameID=="checkers"{if profile!=""&&profile!="untimed"&&profile!="timed"{return empty,ErrInvalid}}else if profile!=""&&!isClassicChess(rule){return empty,ErrInvalid}
+ if room.GameID=="checkers"{if profile!=""&&profile!="untimed"&&profile!="timed"{return empty,ErrInvalid}}else if isClassicGo(rule){if profile!=""&&profile!="untimed"{return empty,ErrInvalid}}else if profile!=""&&!isClassicChess(rule){return empty,ErrInvalid}
  if room.GameID=="scrabble"{deadline=wordSaladDeadline(room.Format,now)
  }else if room.GameID=="checkers"{if profile=="timed"{d:=now.Add(classicTurnSeconds*time.Second);deadline=&d}
+ }else if isClassicGo(rule){ // Untimed Go retains state across disconnects.
  }else if !isClassicChess(rule){d:=now.Add(classicTurnSeconds*time.Second);deadline=&d
  }else if profile!=""&&profile!="untimed"{
   clock,err:=chessClockForProfile(profile);if err!=nil{return empty,err}
@@ -231,19 +232,20 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  var next any;var deadline any;var winner any;var reason any
  beforeState:=append(json.RawMessage(nil),rec.State...)
  chess:=isClassicChess(rule)
+ goGame:=isClassicGo(rule)
  salad:=rec.GameID=="scrabble"
  checkers:=false
  if versioned&&rec.GameID=="checkers"{_,checkers=replayAdapter.module.(checkersRules)}
  if salad&&kind=="cancel"&&rec.Sequence!=1{return empty,ErrConflict}
- if (chess||checkers)&&kind=="cancel"{return empty,ErrConflict}
+ if (chess||checkers||goGame)&&kind=="cancel"{return empty,ErrConflict}
  ruleAction:=action.Move
  if chess&&kind=="resign"{ruleAction=chessAction("resign","")}
- if (salad||checkers)&&kind=="resign"{ruleAction=json.RawMessage(`{"type":"resign"}`)}
+ if (salad||checkers||goGame)&&kind=="resign"{ruleAction=json.RawMessage(`{"type":"resign"}`)}
  if salad&&kind=="move"{var m saladMove;if !strictRuleJSON(ruleAction,&m)||m.Type=="timeout"||m.Type=="resign"{return empty,ErrInvalid}}
  if checkers&&kind=="move"{var m checkersMove;if !strictRuleJSON(ruleAction,&m)||m.Type=="resign"{return empty,ErrInvalid}}
- if kind=="move"||(chess||salad||checkers)&&kind=="resign"{
+ if kind=="move"||(chess||salad||checkers||goGame)&&kind=="resign"{
   if rec.TurnSeat==nil{return empty,ErrUnavailable}
-  if *rec.TurnSeat!=seat&&!(chess&&chessNonTurnAction(ruleAction))&&!((salad||checkers)&&kind=="resign"){return empty,ErrForbidden}
+  if *rec.TurnSeat!=seat&&!goGame&&!(chess&&chessNonTurnAction(ruleAction))&&!((salad||checkers)&&kind=="resign"){return empty,ErrForbidden}
   var state json.RawMessage
   var turn int
   var finished bool
@@ -273,6 +275,7 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
    oldTurn:=*rec.TurnSeat;rec.TurnSeat=&turn;next=turn
    if salad{if kind!="resign"||turn!=oldTurn{rec.Deadline=wordSaladDeadline(room.Format,now)};deadline=rec.Deadline;kind="move"
    }else if rec.GameID==BackgammonGameID{d:=now.Add(24*time.Hour);rec.Deadline=&d;deadline=d
+   }else if goGame{rec.Deadline=nil;deadline=nil
    }else if !chess&&(!checkers||rec.Deadline!=nil){d:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&d;deadline=d
    }else if chess&&rec.Deadline!=nil{
     frame,err:=replayAdapter.decode(state);if err!=nil{return empty,err}

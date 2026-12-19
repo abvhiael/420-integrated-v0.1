@@ -4,7 +4,9 @@ on:
     paths:
       - 'bong-goggles/web/core/go-engine.js'
       - 'bong-goggles/web/test/go-engine.test.js'
-      - 'services/bong-goggles-account-social/classic_go_engine*.go'
+      - 'services/bong-goggles-account-social/classic_go_*.go'
+      - 'services/bong-goggles-account-social/classic_rules_framework.go'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
       - 'docs/games/classics/GO-3-fixtures.json'
       - '.github/workflows/go3-rules.yml'
 permissions:
@@ -25,7 +27,7 @@ jobs:
           set -o pipefail
           mkdir -p qualification/go3
           node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-          go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
+          go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
           python3 - <<'PY'
           import json
           def read(p):

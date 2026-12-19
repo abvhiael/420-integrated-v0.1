@@ -193,6 +193,7 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-12 / HR-9 | CLOSED — endurance, capacity and integrated acceptance, merged | `13fac6924df1ce7c8bbf6bb9c1b69de9c24ea32b` | [HR-9 qualification](games/classics/HR-9-QUALIFICATION.md) | Retained passing tests and corrected evidence gate verified; 5 archives, 22 checksums |
 | BC-13 | IN PROGRESS — GO-2 visual preview qualified | 32840827a3ad9b5ed6af7c0b55f3fb8d250f68ab | [GO-2 qualification](games/classics/GO-2-QUALIFICATION.json) | Rules engine, AI, multiplayer and production activation remain future gates |
 | BC-13 / GO-2 | CLOSED — visual and responsive implementation qualified; PR #1727 | 32840827a3ad9b5ed6af7c0b55f3fb8d250f68ab | [GO-2 qualification](games/classics/GO-2-QUALIFICATION.json) | Six viewports, 361 intersections each, 13 focused tests, shared publishing PASS; permanent report/log/checksum register, independently verified binary archive provided separately |
+| BC-13 / GO-3 | IN PROGRESS — deterministic engines and canonical adapter | PR #1728 | [Rules specification](games/classics/GO-3-RULESET.md) | Expanded parity, replay/persistence, Article 7 and reference-position qualification remain open |
 | BC-14 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-15 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-16 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |

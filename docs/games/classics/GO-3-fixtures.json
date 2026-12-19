@@ -124,6 +124,93 @@
         0
       ],
       "phase": "active"
+    },
+    {
+      "name": "multi-stone capture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "dead mark restore and reset approvals",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 360
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "dead",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
     }
   ]
 }

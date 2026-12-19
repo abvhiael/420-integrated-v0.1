@@ -444,6 +444,181 @@
         0
       ],
       "phase": "scoring"
+    },
+    {
+      "name": "snapback captures two stones",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        }
+      ],
+      "captures": [
+        1,
+        2
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "three independent kos repeat the whole board",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 18
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 16
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 36
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 37
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 323
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 342
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 344
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 181
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 324
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 17
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 343
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 18
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 342
+        },
+        {
+          "type": "noresult",
+          "actor": 1
+        },
+        {
+          "type": "noresult",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        3,
+        3
+      ],
+      "phase": "finished",
+      "winner": 0
     }
   ]
 }

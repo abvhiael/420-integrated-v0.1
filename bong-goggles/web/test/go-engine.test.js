@@ -4,3 +4,16 @@ test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const 
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
 
 test('Article 7 ordinary pass does not waive specific ko prohibition',()=>{const f=cases.find(x=>x.name==='Article 7 ko-specific pass and recapture');const start=replay(f,f.actions.slice(0,10));assert.deepEqual(start.confirmationBans[1],[0]);assert.throws(()=>apply(start,{type:'confirm-place',actor:2,point:0}));const p=apply(start,{type:'confirm-pass',actor:2});const q=apply(p,{type:'confirm-pass',actor:1});assert.throws(()=>apply(q,{type:'confirm-place',actor:2,point:0}));assert.deepEqual(q.board,start.board);assert.deepEqual(q.captures,[0,0])});
+
+test('GO-3 maximum legal history, not merely packed bytes',()=>{
+ const h=[{type:'pass',actor:1},{type:'pass',actor:2},{type:'confirm-start',actor:1}];
+ while(h.length<4096)h.push({type:'confirm-pass',actor:(h.length-3)%2?1:2});
+ const s=replay({},h);assert.equal(s.history.length,4096);assert.equal(s.phase,'confirmation');assert.ok(validate(s));assert.throws(()=>apply(s,{type:'confirm-end',actor:1}));
+});
+test('triple ko requires bilateral no-result; snapback is not simple ko',()=>{
+ const triple=cases.find(x=>x.name==='three independent kos repeat the whole board');
+ const cycle=replay(triple,triple.actions.slice(0,-2));assert.equal(cycle.phase,'cycle');assert.equal(cycle.cycle,true);
+ const one=apply(cycle,{type:'noresult',actor:1});assert.equal(one.phase,'cycle');assert.equal(apply(one,{type:'noresult',actor:2}).reason,'no-result');
+ const snap=cases.find(x=>x.name==='snapback captures two stones');
+ const before=replay(snap,snap.actions.slice(0,-1));assert.equal(before.ko,-1);assert.deepEqual(replay(snap,snap.actions).captures,[1,2]);
+});

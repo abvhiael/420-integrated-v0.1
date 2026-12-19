@@ -25,6 +25,10 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: node scripts/qualify-go-art.mjs
+      - run: |
+          cd ../..
+          sha256sum -c qualification/go1/ASSET-SHA256SUMS
+          (cd qualification/go1 && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

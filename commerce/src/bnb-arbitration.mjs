@@ -30,6 +30,17 @@ export class BnbArbitrationAuthority {
   const binding=await finalizedArbitrationBinding(this.config,{send,tag,deadline,now:this.now});
   return {binding,block,deadline,tag};
  }
+ async prepare({reservation_id,property_id,claimant_subject,respondent_subject,claim_hash,requested_remedy_hash}){
+  requireThat(uuid.test(reservation_id)&&uuid.test(property_id)&&typeof claimant_subject==='string'&&typeof respondent_subject==='string'&&claimant_subject!==respondent_subject,'invalid_booking_binding');
+  bytes32(claim_hash);bytes32(requested_remedy_hash);
+  const {binding,block,deadline}=await this.snapshot();
+  const policy=await binding.policy();
+  requireThat(policy.exists&&policy.active,'arbitration_policy_inactive',403);
+  const [claimant,respondent]=await Promise.all([this.identity.walletFor(claimant_subject,block.hash),this.identity.walletFor(respondent_subject,block.hash)]);
+  requireThat(claimant?.active===true&&respondent?.active===true&&claimant.subject===claimant_subject&&respondent.subject===respondent_subject&&claimant.blockHash===block.hash&&respondent.blockHash===block.hash&&wallet(claimant.wallet)!==wallet(respondent.wallet),'identity_binding_mismatch',403);
+  requireThat(this.now()<deadline,'authority_deadline',503);
+  return this.signer.issue('case-intent',{reservation_id,property_id,claimant_subject,respondent_subject,claim_hash,requested_remedy_hash,claimant_wallet:wallet(claimant.wallet),respondent_wallet:wallet(respondent.wallet),domain_id:binding.domainId,origin_component_id:binding.componentId,case_registry:wallet(binding.casesAddress),chain_id:Number(this.config.chainId),registry_verified:true,identity_binding_verified:true,canonical_checkpoint_verified:true,authority_revoked:false,policy_active:true});
+ }
  async observe({reservation_id,property_id,case_id,claimant_subject,respondent_subject}){
   requireThat(uuid.test(reservation_id)&&uuid.test(property_id)&&claimant_subject!==respondent_subject,'invalid_booking_binding');
   bytes32(case_id);

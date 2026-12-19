@@ -1,0 +1,57 @@
+{
+  "phase": "GO-3",
+  "status": "PARTIALLY QUALIFIED — NOT CLOSED",
+  "pr": 1728,
+  "implementationHead": "6e354b902576b7a710917ff60ccb876eba387cd2",
+  "unitQualifiedHead": "4d89c523a7c7296e1314b6acd3f298e344422f2b",
+  "evidence": {
+    "unit": {
+      "run": 50547328091,
+      "job": 155968347467,
+      "conclusion": "failure",
+      "failure": "line-split JSON extraction after all tests passed",
+      "jsPassed": 7,
+      "goPassed": 9,
+      "archiveId": 17334859029,
+      "reportedArchiveSHA256": "ee61e0fdc82212d3c7dd492790b0b3ea2aeff165c445ce9dbe02f0766d2d944b"
+    },
+    "parity": {
+      "states": 16,
+      "canonicalPayloadBytes": 68746,
+      "byteIdentical": true,
+      "rulesHash": "86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee",
+      "method": "reassembled exact retained TAP continuation and compared to Go output; JSON parsed"
+    },
+    "postgres": {
+      "run": 50553148603,
+      "job": 155986516663,
+      "qualificationBranchHead": "70725e28bd8f4f229ad263bb6daed2ae0d5c999d",
+      "checkedOutHead": "6e354b902576b7a710917ff60ccb876eba387cd2",
+      "conclusion": "success",
+      "tests": [
+        "TestGO3PostgresRecovery",
+        "TestGO3TimedPostgresRecovery"
+      ],
+      "archiveId": 17336161497,
+      "reportedArchiveSHA256": "73aad49b363173c4d9e34e47b7ac65b5507a185eb4972e59522ad07ee9c91855"
+    }
+  },
+  "scope": {
+    "passed": [
+      "canonical engines and adapter",
+      "synthetic snapback, triple-ko, scoring and confirmation fixtures",
+      "conservative unconditional life",
+      "4096-action legal history",
+      "authoritative fixed main-time clock",
+      "untimed and timed PostgreSQL recovery"
+    ],
+    "open": [
+      "complete Article 7(1) capturable-but-alive adjudication and disputed positions",
+      "official Japanese reference positions and life/death corpus",
+      "advanced ladders, capturing races and exceptional cycles beyond retained fixtures",
+      "corrected file-based parity producer execution not yet observed"
+    ],
+    "productionActivation": false
+  },
+  "archiveVerification": "Permanent decoded job logs and reconstructed JSON; SHA-256 checksums of these files. Original ZIP digests are GitHub-reported, not independently downloaded or verified."
+}

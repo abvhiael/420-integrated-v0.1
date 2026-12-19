@@ -34,3 +34,5 @@ test('conservative unconditional life requires two distinct vital regions',()=>{
  assert.equal(live[360],false);assert.throws(()=>apply(s,{type:'dead',actor:2,point:1}));
  const broken=s.board.slice();broken[21]=0;assert.equal(unconditionalAlive(broken)[1],false);
 });
+
+test('official Article 12 triple-ko round-robin and long-life cycles',()=>{for(const f of cases.filter(x=>x.name.startsWith('official Article 12'))){const before=replay(f,f.actions.slice(0,f.source.setupActions));const cycle=replay(f,f.actions.slice(0,-2));assert.equal(cycle.phase,'cycle',f.name);assert.deepEqual(cycle.board,before.board,f.name);assert.equal(cycle.cycle,true);const one=apply(cycle,{type:'noresult',actor:1});assert.equal(one.phase,'cycle');assert.equal(apply(one,{type:'noresult',actor:2}).reason,'no-result');const resumed=apply(one,{type:'resume',actor:2});assert.equal(resumed.phase,'active');assert.equal(resumed.cycle,false);assert.deepEqual(resumed.accepted,[false,false]);assert.deepEqual(resumed.board,cycle.board);assert.throws(()=>apply(cycle,{type:'place',actor:cycle.turn,point:360}));}});

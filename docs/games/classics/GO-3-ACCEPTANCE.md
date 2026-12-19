@@ -16,7 +16,7 @@ Exact implementation candidate: `6e354b902576b7a710917ff60ccb876eba387cd2`. Unit
 | Trusted main-time clock and timeout | PASS for tested cases | Authoritative clock unit test and timed PostgreSQL recovery. No production activation or byo-yomi claim. |
 | PostgreSQL migration, untimed/handicap and timed recovery | PASS for tested scenarios | Run 50553148603, two passing integration tests, exact candidate checkout. |
 | Direct-file parity workflow | IMPLEMENTED, not yet run | Corrected producers and JSON comparison at candidate; original output independently recovered and verified. |
-| Permanent decoded evidence | ARCHIVED | [Manifest](GO-3-evidence/qualification.json) and [SHA256SUMS](GO-3-evidence/SHA256SUMS); original ZIP digests reported only. |
+| Permanent original archives and decoded evidence | ARCHIVED | [Manifest](GO-3-evidence/qualification.json) and [SHA256SUMS](GO-3-evidence/SHA256SUMS); both original ZIPs independently verified and retained; PostgreSQL internal manifest verified. |
 | Full acceptance / merge / formal close | OPEN | All unresolved rules criteria require implementation and qualification; do not mark GO-3 closed. |
 
 See [rules specification](GO-3-RULESET.md) for constraints and [retained evidence](GO-3-evidence/qualification.json) for exact run identifiers. No unrelated CI is authorized by this evidence-only change.

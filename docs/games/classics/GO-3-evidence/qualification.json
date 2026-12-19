@@ -13,7 +13,13 @@
       "jsPassed": 7,
       "goPassed": 9,
       "archiveId": 17334859029,
-      "reportedArchiveSHA256": "ee61e0fdc82212d3c7dd492790b0b3ea2aeff165c445ce9dbe02f0766d2d944b"
+      "reportedArchiveSHA256": "ee61e0fdc82212d3c7dd492790b0b3ea2aeff165c445ce9dbe02f0766d2d944b",
+      "archiveFile": "run-50547328091-artifact-17334859029.zip",
+      "archiveGitBlob": "7bc519a0e50530b7aab002f98d47279f1d63bf96",
+      "internalFiles": {
+        "go.log": "5dc40a9dfabeb3267a668d35774d1ff2158d4bc3852ab3fb06d01e1b8df86623",
+        "js.log": "8b760188e914c17404fc4a151354928fff9d62792fd287592c4d9d46ac9b2efe"
+      }
     },
     "parity": {
       "states": 16,
@@ -33,7 +39,14 @@
         "TestGO3TimedPostgresRecovery"
       ],
       "archiveId": 17336161497,
-      "reportedArchiveSHA256": "73aad49b363173c4d9e34e47b7ac65b5507a185eb4972e59522ad07ee9c91855"
+      "reportedArchiveSHA256": "73aad49b363173c4d9e34e47b7ac65b5507a185eb4972e59522ad07ee9c91855",
+      "archiveFile": "run-50553148603-artifact-17336161497.zip",
+      "archiveGitBlob": "3a3a8962073ea3bf655e93fcae3a2c60a934b8a4",
+      "internalFiles": {
+        "postgres.log": "30a163d9c67338fc3da6a6bac6233ab90f47f60a325ee2a8dee168e86487fdf3",
+        "source-sha.txt": "48d7cf9f4385add31505b8e7d7a5d1776b3e3116817ee8029c4498385a2e4bc3",
+        "SHA256SUMS": "38a21354b30ec5400f1b6a766d28bf663dda5d3b2956f493f4af7536769cf009"
+      }
     }
   },
   "scope": {
@@ -53,5 +66,5 @@
     ],
     "productionActivation": false
   },
-  "archiveVerification": "Permanent decoded job logs and reconstructed JSON; SHA-256 checksums of these files. Original ZIP digests are GitHub-reported, not independently downloaded or verified."
+  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload."
 }

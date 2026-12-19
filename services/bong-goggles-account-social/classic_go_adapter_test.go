@@ -4,3 +4,18 @@ func TestGO3Adapter(t *testing.T){a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
 func TestGO3PackedCapacity(t *testing.T){h:=make([]GoAction,4096);for i:=range h{p:=i%361;h[i]=GoAction{Type:"place",Actor:1+i%2,Point:&p}};j,e:=goPack(h);if e!=nil||len(j)>10924{t.Fatal("packed capacity",e)};r,e:=goUnpack(j);if e!=nil||len(r)!=len(h){t.Fatal("unpack",e)};if _,e=goPack(append(h,h[0]));e==nil{t.Fatal("unbounded history")}}
 
 func TestGO3HandicapAdapter(t *testing.T){a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)};for n:=2;n<=9;n++{v:="handicap-"+string(rune('0'+n));raw,e:=a.initialConfigured([32]byte{},2,v);if e!=nil{t.Fatal(n,e)};f,e:=a.decode(raw);if e!=nil||f.Turn!=1{t.Fatal(n,e)};s,e:=goAdapterDecode(f);if e!=nil{t.Fatal(e)};count:=0;for _,c:=range s.Board{if c==1{count++}};if count!=n||s.Komi!=1{t.Fatal(n,count,s.Komi)};if _,_,_,_,e=a.Apply(raw,0,json.RawMessage(`{"type":"place","point":0}`));e==nil{t.Fatal("black starts handicap")}}}
+
+func TestGO3ScoringLegalProjection(t *testing.T){
+ a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
+ raw,e:=a.initial([32]byte{},2);if e!=nil{t.Fatal(e)}
+ points:=[]int{1,360,3,359,19,358,20,357,21,356,22}
+ for i,p:=range points{m,_:=json.Marshal(goSubmitted{Type:"place",Point:&p});raw,_,_,_,e=a.Apply(raw,i%2,m);if e!=nil{t.Fatal(i,e)}}
+ for _,seat:=range []int{1,0}{raw,_,_,_,e=a.Apply(raw,seat,json.RawMessage(`{"type":"pass"}`));if e!=nil{t.Fatal(e)}}
+ for seat:=0;seat<2;seat++{
+  legal,e:=a.LegalActions(raw,seat);if e!=nil{t.Fatal(e)}
+  if len(legal)==0{t.Fatal("empty scoring projection")}
+  sawUnproved:=false
+  for _,move:=range legal{var m goSubmitted;if e=json.Unmarshal(move,&m);e!=nil{t.Fatal(e)};if m.Type=="dead"&&m.Point!=nil{if *m.Point==1{t.Fatal("proved living group exposed as dead-mark action")};sawUnproved=true};if _,_,_,_,e=a.Apply(raw,seat,move);e!=nil{t.Fatal("advertised action rejected",string(move),e)}}
+  if !sawUnproved{t.Fatal("unproved group cannot be marked")}
+ }
+}

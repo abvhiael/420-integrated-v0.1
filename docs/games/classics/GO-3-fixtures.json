@@ -961,6 +961,432 @@
         0,
         13
       ]
+    },
+    {
+      "name": "forcing ladder to far board edge",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 81
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 119
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 138
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 120
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 121
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 139
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 158
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 140
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 141
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 159
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 178
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 160
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 161
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 179
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 198
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 181
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 199
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 218
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 200
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 201
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 219
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 238
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 220
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 221
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 239
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 258
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 240
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 241
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 259
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 278
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 260
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 261
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 279
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 298
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 280
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 281
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 299
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 318
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 300
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 301
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 319
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 338
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 320
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 321
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 339
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 340
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 358
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 341
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 357
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 356
+        }
+      ],
+      "captures": [
+        34,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "mutual atari capturing race black wins",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
     }
   ]
 }

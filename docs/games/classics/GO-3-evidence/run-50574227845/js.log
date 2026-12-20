@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: GO-3 shared fixture replay and hash
+ok 1 - GO-3 shared fixture replay and hash
+  ---
+  duration_ms: 118.443325
+  type: 'test'
+  ...
+# Subtest: conservative unconditional life requires two distinct vital regions
+ok 2 - conservative unconditional life requires two distinct vital regions
+  ---
+  duration_ms: 5.23023
+  type: 'test'
+  ...
+# Article 7 reference coverage 112 proven 40 unknown 72 conflicts 0
+# Subtest: official Article 7 source positions: execute both colors and record proof coverage
+not ok 3 - official Article 7 source positions: execute both colors and record proof coverage
+  ---
+  duration_ms: 90482.109325
+  type: 'test'
+  location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/candidate/bong-goggles/web/test/go-engine.test.js:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mandatory official reference assertions remain unresolved
+    
+    72 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 72
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/candidate/bong-goggles/web/test/go-engine.test.js:55:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Article 7 permanent capture proof and open-region refusal
+ok 4 - Article 7 permanent capture proof and open-region refusal
+  ---
+  duration_ms: 2.024317
+  type: 'test'
+  ...
+# Subtest: official Article 7 example 1 recursive replacement for both colors
+ok 5 - official Article 7 example 1 recursive replacement for both colors
+  ---
+  duration_ms: 115.403179
+  type: 'test'
+  ...
+# Subtest: Article 7 noncapture safety strategy and boundary validation
+ok 6 - Article 7 noncapture safety strategy and boundary validation
+  ---
+  duration_ms: 876.70218
+  type: 'test'
+  ...
+# Subtest: Article 7 compact recursive proof certifies replacement and forced death
+ok 7 - Article 7 compact recursive proof certifies replacement and forced death
+  ---
+  duration_ms: 352.277755
+  type: 'test'
+  ...
+# Compact transition comparisons 12984 legal 2463 illegal 10521 ko 173
+# Subtest: Article 7 compact transitions match canonical capture suicide and ko
+ok 8 - Article 7 compact transitions match canonical capture suicide and ko
+  ---
+  duration_ms: 157.548045
+  type: 'test'
+  ...
+# Subtest: Article 7 best-first proof resolves long-life and disputed corner cases
+ok 9 - Article 7 best-first proof resolves long-life and disputed corner cases
+  ---
+  duration_ms: 2087.30482
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94274.07334

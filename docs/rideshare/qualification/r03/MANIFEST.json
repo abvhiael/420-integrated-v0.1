@@ -5,7 +5,7 @@
   "baseline": "fc5eebd3d229d056bf929a9b37ab5f49bcbd738a",
   "qualifiedSha": "aabda81d433e9f8ab94a5a528e353a3bd9f502f2",
   "workflowRun": 50678986505,
-  "disposition": "LOCAL_TECHNICAL_QUALIFICATION_PASS; owner-side execution and external acceptance not asserted; merge pending",
+  "disposition": "CLOSED — LOCAL_TECHNICAL_QUALIFICATION_PASS; owner authorized merge to main and formal closure; external acceptance not asserted",
   "tests": {
     "total": 50,
     "pass": 50,
@@ -90,5 +90,16 @@
     "status": "success",
     "archiveCommit": "08a3002c582f8f95f4383a390434bee9b7df7c60",
     "independentReadback": "Original binary archive Git identities and exact byte lengths matched independent downloaded hashes; readable copies of compiler ABI and source closure retained."
+  },
+  "closure": {
+    "date": "2026-12-20",
+    "status": "CLOSED",
+    "authority": "Owner explicitly authorized merge to main and formal closure",
+    "method": "non-force fast-forward to main; documentation-only closure commit",
+    "qualifiedEvidenceCommit": "2475d9bdc4b86d4eb5c59f40f56252005a71508e",
+    "qualifiedSha": "aabda81d433e9f8ab94a5a528e353a3bd9f502f2",
+    "sourceAndTestInputsUnchanged": true,
+    "rerunRequired": false,
+    "externalAcceptance": "NOT ACCEPTED"
   }
 }

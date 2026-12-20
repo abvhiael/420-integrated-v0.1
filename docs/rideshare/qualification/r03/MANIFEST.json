@@ -74,10 +74,15 @@
       "controlRunId": 50679544913,
       "controlJobId": 156381751116,
       "controlConclusion": "success",
-      "outcome": "Cancellation request accepted by control job; final run state requires readback."
+      "outcome": "Verified completed/cancelled; duplicate consumer job completed before cancellation, duplicate canonical-owner compile cancelled. No duplicate results used."
     },
     "triggerCorrection": "Replace broad rideshare/scripts/r03-* filter with exact qualification-only script paths; archival script excluded.",
-    "qualificationEvidenceRetained": "Original 50/50 successful results at exact qualified candidate; no duplicate results used."
+    "qualificationEvidenceRetained": "Original 50/50 successful results at exact qualified candidate; no duplicate results used.",
+    "resourceProtocolAudit": 0,
+    "resource8A8": 0,
+    "runtimeSlice": 0,
+    "otherUnrelatedQualificationRuns": 0,
+    "triggerCorrectionVerified": "Correction commit 9aebe1f6efbb2cd1b0553a2e2db66015820e0922 produced zero workflow runs."
   },
   "archiveRetention": {
     "runId": 50679463140,

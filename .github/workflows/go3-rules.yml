@@ -40,7 +40,7 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
-          GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/go-reference.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3(Parity|OfficialArticle7|BestFirstProof|StrictReplacementProof|ScoringLegalProjection|AuthoritativeScoreAcceptance|OccupationContinuation|PermanentOccupationProof|PartitionedOccupationProof) -count=1 | tee qualification/go3/go.log
+          GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/go-reference.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3(Parity|OfficialArticle7|BestFirstProof|StrictReplacementProof|ScoringLegalProjection|AuthoritativeScoreAcceptance|OccupationContinuation|PermanentOccupationProof|PartitionedOccupationProof)$' -count=1 | tee qualification/go3/go.log
       - name: Verify retained parity and strict reference gate
         if: always()
         run: |
@@ -56,46 +56,6 @@ jobs:
           a=json.loads((p/'js-reference.json').read_text());b=json.loads((p/'go-reference.json').read_text())
           assert a==b and len(a)==112
           old=json.loads((prior/'run-50660223390/js-reference.json').read_text())
-          assert {(x['id'],x['p'],x['actual']) for x in old if x['actual']==x['expected']} <= {(x['id'],x['p'],x['actual']) for x in a if x['actual']==x['expected']}
-          resolved=sum(x['actual']==x['expected'] for x in a)
-          unknown=sum(x['actual']=='unknown' for x in a)
-          print('Reference results:',resolved,'proved;',unknown,'unresolved;',112-resolved-unknown,'contradictions')
-          assert resolved==112,'mandatory reference acceptance incomplete'
-          PY
-      - name: Retain exact evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          (cd candidate/qualification/go3 && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
-          dest="retention/docs/games/classics/GO-3-evidence/run-$GITHUB_RUN_ID"
-          mkdir -p "$dest"
-          cp -a candidate/qualification/go3/. "$dest/"
-          git -C retention config user.name 'github-actions[bot]'
-          git -C retention config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C retention add docs/games/classics/GO-3-evidence
-          git -C retention commit -m 'GO-3 retain recursive replacement closure qualification [skip ci]'
-          git -C retention push origin HEAD:qualification/go3-occupation-continuation-71ae655
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: go3-occupation-continuation-71ae655
-          path: candidate/qualification/go3/
- -count=1 | tee qualification/go3/go.log
-      - name: Verify retained parity and strict reference gate
-        if: always()
-        run: |
-          set -euo pipefail
-          python3 - <<'PY' | tee candidate/qualification/go3/parity.log
-          import json,pathlib
-          p=pathlib.Path('candidate/qualification/go3')
-          prior=pathlib.Path('candidate/docs/games/classics/GO-3-evidence')
-          js=json.loads((p/'js-parity.json').read_text());go=json.loads((p/'go-parity.json').read_text())
-          old=json.loads((prior/'run-50654540328/js-parity.json').read_text())
-          assert js==go==old and len(js['states'])==27
-          print('27/27 canonical states match; all prior states preserved')
-          a=json.loads((p/'js-reference.json').read_text());b=json.loads((p/'go-reference.json').read_text())
-          assert a==b and len(a)==112
-          old=json.loads((prior/'run-50598970855/js-reference.json').read_text())
           assert {(x['id'],x['p'],x['actual']) for x in old if x['actual']==x['expected']} <= {(x['id'],x['p'],x['actual']) for x in a if x['actual']==x['expected']}
           resolved=sum(x['actual']==x['expected'] for x in a)
           unknown=sum(x['actual']=='unknown' for x in a)

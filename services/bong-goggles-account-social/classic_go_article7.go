@@ -102,7 +102,8 @@ func goArticle7Proof(board []int,p int,fixed []bool)string{
  if result!="unknown"{return result}
  if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
  result=goArticle7RecursiveLocalProof(board,p,fixed)
- if result!="unknown"{return result};return goArticle7BestFirstProof(board,p,fixed)
+ if result!="unknown"{return result};result=goArticle7BestFirstProof(board,p,fixed)
+ if result!="unknown"{return result};if goArticle7PermanentOccupationProof(board,p,fixed){return "dead"};return "unknown"
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -398,4 +399,64 @@ func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
   if n.children!=nil||n.terminal{break};expand(n);for a:=n.parent;a!=nil;a=a.parent{update(a)}
  }
  if rootNode.pn==0{return "alive"};if rootNode.dn==0{return "dead"};return "unknown"
+}
+
+// Forced permanent occupation is a sufficient death certificate. Every
+// opponent response must admit finite progress; exhaustion proves nothing.
+func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil||len(m.bits)>30{return false}
+ color,bits,start,spread,chain,move,bound:=m.color,m.bits,m.start,m.spread,m.chain,m.move,m.bound
+ attacker:=1-color;all:=(uint64(1)<<len(bits))-1
+ if bound[attacker]==0{return false};target:=start[color]&-start[color]
+ type state struct{b,k [2]uint64;t int}
+ type depthKey struct{s state;depth int}
+ type edge struct{b,k [2]uint64;rank int}
+ prove:=func(style,limit int)bool{
+  work:=0;good,stack:=map[state]bool{},map[state]bool{};bad:=map[depthKey]bool{};cache:=map[state][]edge{}
+  var read func([2]uint64,int,[2]uint64,int)bool
+  read=func(b [2]uint64,t int,k [2]uint64,depth int)bool{
+   work++;if work>limit{return false}
+   solid:=chain(b[attacker],b[attacker]&bound[attacker])
+   if solid==all{return true};if b[color]&bound[color]!=0{return false}
+   remaining:=all&^solid
+   // Monotone fill: each remaining point touches the fixed attacker
+   // network and no remaining point touches a fixed defender string.
+   if remaining&^(spread(solid)|bound[attacker])==0&&remaining&bound[color]==0{return true}
+   if depth==0{return false}
+   key:=state{b,k,t};dk:=depthKey{key,depth}
+   if good[key]{return true};if bad[dk]||stack[key]{return false};stack[key]=true
+   attack:=t==attacker;out,ok:=cache[key]
+   if !ok{
+    out=[]edge{}
+    for i,bit:=range bits{
+     if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0})}
+     a:=move(b,t,i);if a==nil||(k[t]&bit!=0&&a.ko!=0){continue}
+     bans:=k;bans[t]&=^bit;bans[1-t]|=a.ko
+     nextSolid:=chain(a.b[attacker],a.b[attacker]&bound[attacker])
+     rank:=0
+     if attack{rank=mathbits.OnesCount64(nextSolid)*100+mathbits.OnesCount64(a.removed)*15-mathbits.OnesCount64(a.b[color])*2}else{
+      rank=mathbits.OnesCount64(a.removed)*100+mathbits.OnesCount64(a.b[color])*2;if a.b[color]&bound[color]!=0{rank+=10000}
+     }
+     if style!=0{
+      occupied:=a.b[0]|a.b[1];libs:=0
+      for stones:=a.b[color];stones!=0;{g:=chain(stones,stones&-stones);stones&=^g;libs+=mathbits.OnesCount64(spread(g)&^occupied)}
+      targetLib:=0;if a.b[color]&target!=0{targetLib=mathbits.OnesCount64(spread(chain(a.b[color],target))&^occupied)}
+      if attack{rank-=libs*30+targetLib*100}else{rank+=libs*30+targetLib*100}
+     }
+     out=append(out,edge{a.b,bans,rank})
+    }
+    out=append(out,edge{b,k,-1});sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
+    if len(cache)<10000{cache[key]=out}
+   }
+   success:=!attack
+   for _,e:=range out{
+    v:=read(e.b,1-t,e.k,depth-1)
+    if attack&&v{success=true;break};if !attack&&!v{success=false;break};if work>limit{success=false;break}
+   }
+   delete(stack,key);if success{good[key]=true}else{bad[dk]=true};return success
+  }
+  for d:=8;d<=100&&work<limit;d+=8{if read(start,attacker,[2]uint64{},d){return true}}
+  return false
+ }
+ return prove(0,75000)||prove(1,100000)
 }

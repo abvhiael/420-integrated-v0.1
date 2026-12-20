@@ -164,7 +164,10 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  if(tactical!=='unknown')return tactical;
  if(article7NoncaptureProof(board,p,established))return 'alive';
  const recursive=article7RecursiveLocalProof(board,p,established);
- return recursive==='unknown'?article7BestFirstProof(board,p,established):recursive;
+ if(recursive!=='unknown')return recursive;
+ const best=article7BestFirstProof(board,p,established);
+ if(best!=='unknown')return best;
+ return article7PermanentOccupationProof(board,p,established)?'dead':'unknown';
 }
 function article7TacticalProof(board,p,fixed){
  if(!point(p)||!board[p])return 'unknown';
@@ -460,3 +463,58 @@ export function article7BestFirstProof(board,p,fixed){
 
 // A prior ko ban forbids a ko recapture, not a later non-ko capture at the intersection.
 export function confirmationPlacement(board,actor,p,bans){const a=placement({board,turn:actor,ko:-1},p);need(!bans.includes(p)||a.ko<0,'confirmation ko');return a}
+
+// Sufficient death proof: force irreversible occupation of a closed region.
+// No replacement stone there can survive. Search exhaustion is not a verdict.
+export function article7PermanentOccupationProof(board,p,fixed){
+ const m=article7LocalModel(board,p,fixed);if(!m||m.bits.length>30)return false;
+ const {color,bits,start,spread,chain,count,move,bound}=m,attacker=1-color,all=(1n<<BigInt(bits.length))-1n;
+ if(!bound[attacker])return false;
+ const target=start[color]&-start[color];
+ function prove(style,limit){
+  let work=0;const good=new Set(),bad=new Set(),stack=new Set(),cache=new Map();
+  function read(b,t,k,depth){
+   if(++work>limit)return false;
+   const solid=chain(b[attacker],b[attacker]&bound[attacker]);
+   if(solid===all)return true;
+   if(b[color]&bound[color])return false;
+   // If every remaining point touches the permanent attacker network
+   // and none touches the defender boundary, each attacker placement
+   // permanently fills a liberty until all defender stones are captured.
+   const remaining=all&~solid;
+   if(!(remaining&~(spread(solid)|bound[attacker]))&&!(remaining&bound[color]))return true;
+   if(depth===0)return false;
+   const key=b[0]+','+b[1]+','+t+','+k.join(','),dk=key+','+depth;
+   if(good.has(key))return true;if(bad.has(dk)||stack.has(key))return false;stack.add(key);
+   const attack=t===attacker;let out=cache.get(key);
+   if(!out){
+    out=[];
+    for(let i=0;i<bits.length;i++){
+     const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0})}
+     const a=move(b,t,i);if(!a||((k[t]&bit)&&a.ko))continue;
+     const bans=k.slice();bans[t]&=~bit;bans[1-t]|=a.ko;
+     const nextSolid=chain(a.b[attacker],a.b[attacker]&bound[attacker]);
+     let rank=attack?count(nextSolid)*100+count(a.removed)*15-count(a.b[color])*2:count(a.removed)*100+(a.b[color]&bound[color]?10000:0)+count(a.b[color])*2;
+     if(style){
+      const occupied=a.b[0]|a.b[1];let libs=0;
+      for(let stones=a.b[color];stones;){const g=chain(stones,stones&-stones);stones&=~g;libs+=count(spread(g)&~occupied)}
+      const targetLib=a.b[color]&target?count(spread(chain(a.b[color],target))&~occupied):0;
+      rank+=attack?-libs*30-targetLib*100:libs*30+targetLib*100;
+     }
+     out.push({b:a.b,k:bans,rank});
+    }
+    out.push({b,k,rank:-1});out.sort((a,b)=>b.rank-a.rank);
+    if(cache.size<10000)cache.set(key,out);
+   }
+   let ok=!attack;
+   for(const e of out){
+    const v=read(e.b,1-t,e.k,depth-1);
+    if(attack&&v){ok=true;break}if(!attack&&!v){ok=false;break}if(work>limit){ok=false;break}
+   }
+   stack.delete(key);if(ok)good.add(key);else bad.add(dk);return ok;
+  }
+  for(let d=8;d<=100&&work<limit;d+=8)if(read(start,attacker,[0n,0n],d))return true;
+  return false;
+ }
+ return prove(0,75000)||prove(1,100000);
+}

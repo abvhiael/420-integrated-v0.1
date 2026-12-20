@@ -188,3 +188,18 @@ func TestGO3ExtendedClosedRegionProofs(t *testing.T){
   for p,want:=range pts{if got:=goArticle7Proof(b,p,fixed);got!=want{t.Fatal(f.ID,p,want,got)}}
  }
 }
+
+func TestGO3PermanentOccupationProof(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int;Targets []struct{P int}}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ targets:=map[string][]int{"7-1":{4},"7-2A":{4},"8":{38},"14":{228,248},"22":{0,4,6}}
+ for _,f:=range corpus.Positions{pts,ok:=targets[f.ID];if !ok&&f.ID!="1"{continue};b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  if f.ID=="1"{for _,p:=range f.Targets{if goArticle7PermanentOccupationProof(b,p.P,fixed){t.Fatal("living seki",p.P)}};continue}
+  for _,p:=range pts{
+   if !goArticle7PermanentOccupationProof(b,p,fixed)||goArticle7Proof(b,p,fixed)!="dead"{t.Fatal(f.ID,p)}
+   if goArticle7PermanentOccupationProof(b,p,make([]bool,361)){t.Fatal("open boundary",f.ID,p)}
+  }
+ }
+}

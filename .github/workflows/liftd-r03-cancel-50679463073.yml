@@ -1,0 +1,26 @@
+name: LIFTd R03 Cancel Exact Redundant Qualification
+on:
+  push:
+    branches: ['maintenance/liftd-r03-cancel-50679463073']
+    paths:
+      - '.github/workflows/liftd-r03-cancel-50679463073.yml'
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-exact-duplicate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Cancel only exact redundant run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=50679463073
+          run="$(gh api /repos/$GITHUB_REPOSITORY/actions/runs/$id)"
+          test "$(jq -r .head_sha <<< "$run")" = 'f13dd5b6496e772b435bddbedca54a0e8a07e2e9'
+          test "$(jq -r .name <<< "$run")" = 'LIFTd R03 Canonical Contract and SDK Compatibility'
+          if [ "$(jq -r .status <<< "$run")" != completed ]; then
+            gh api --method POST /repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel
+          fi

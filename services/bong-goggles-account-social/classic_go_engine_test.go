@@ -248,3 +248,18 @@ func TestGO3OccupationContinuation(t *testing.T){
   return
  };t.Fatal("missing official example 6")
 }
+
+func TestGO3SekiCollapseProof(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int;Targets []struct{P int;Status string}}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  before,_:=json.Marshal([]interface{}{b,fixed})
+  for _,a:=range f.Targets{expected:=f.ID=="18"&&(a.P==5||a.P==81||a.P==99)
+   if actual:=goArticle7SekiCollapseProof(b,a.P,fixed);actual!=expected{t.Fatal(f.ID,a.P,actual,expected)}
+   if expected{if a.Status!="dead"||goArticle7Proof(b,a.P,fixed)!="dead"||goArticle7SekiCollapseProof(b,a.P,make([]bool,361)){t.Fatal("dependent seki",f.ID,a.P)}}
+   after,_:=json.Marshal([]interface{}{b,fixed});if string(after)!=string(before){t.Fatal("board or boundary mutation",f.ID,a.P)}
+  }
+ }
+}

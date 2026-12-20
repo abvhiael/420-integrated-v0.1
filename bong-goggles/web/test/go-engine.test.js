@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,article7OccupationFrom,article7ScoringReview,placement,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,article7OccupationFrom,article7SekiCollapseProof,article7ScoringReview,placement,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -288,5 +288,19 @@ test('Article 8 seki annotations cannot override derived classification',async()
  const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-scoring.json',import.meta.url)));
  for(const f of corpus.positions){const s=structuredClone(create());f.rows.forEach((r,y)=>[...r].forEach((v,x)=>s.board[y*19+x]=v==='B'?1:v==='W'?2:0));s.dead=f.dead.slice();const base=classifyTerritory(s);
   for(const p of [0,1,2,3,4,5,19,20,21,22,23,38,39,40,41,42,57,58]){if(!s.board[p]||s.dead.includes(p))continue;s.seki=group(s.board,p).stones;assert.deepEqual(classifyTerritory(s),base,f.id+' '+p);}
+ }
+});
+
+test('Article 7 independent exterior support resolves dependent seki without board mutation',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const f of corpus.positions){const b=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+  for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  const before=JSON.stringify([b,fixed]);
+  for(const t of f.targets){const expected=f.id==='18'&&[5,81,99].includes(t.p);
+   assert.equal(article7SekiCollapseProof(b,t.p,fixed),expected,f.id+' '+t.p);
+   if(expected){assert.equal(t.status,'dead');assert.equal(article7Proof(b,t.p,fixed),'dead');assert.equal(article7SekiCollapseProof(b,t.p,Array(361).fill(false)),false)}
+   assert.equal(JSON.stringify([b,fixed]),before);
+  }
  }
 });

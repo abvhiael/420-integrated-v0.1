@@ -103,7 +103,7 @@ func goArticle7Proof(board []int,p int,fixed []bool)string{
  if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
  result=goArticle7RecursiveLocalProof(board,p,fixed)
  if result!="unknown"{return result};result=goArticle7BestFirstProof(board,p,fixed)
- if result!="unknown"{return result};if goArticle7PermanentOccupationProof(board,p,fixed){return "dead"};return goArticle7BestFirstProofMode(board,p,fixed,true)
+ if result!="unknown"{return result};if goArticle7PermanentOccupationProof(board,p,fixed){return "dead"};if goArticle7SekiCollapseProof(board,p,fixed){return "dead"};return goArticle7BestFirstProofMode(board,p,fixed,true)
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -192,7 +192,8 @@ type goLocalModel struct{
  stable func([2]uint64,uint64)bool
 }
 func goArticle7LocalModel(board []int,p int,fixed []bool)*goLocalModel{return goArticle7LocalModelMode(board,p,fixed,false)}
-func goArticle7LocalModelMode(board []int,p int,fixed []bool,allowExactBoundary bool)*goLocalModel{
+func goArticle7LocalModelMode(board []int,p int,fixed []bool,allowExactBoundary bool)*goLocalModel{return goArticle7LocalModelSupported(board,p,fixed,allowExactBoundary,nil)}
+func goArticle7LocalModelSupported(board []int,p int,fixed []bool,allowExactBoundary bool,supported []bool)*goLocalModel{
  if !goPointValid(p)||board[p]==0||fixed[p]{return nil}
  color:=board[p]-1;reg:=[]int{p};seen:=map[int]bool{p:true}
  for i:=0;i<len(reg);i++{for _,y:=range goAdj(reg[i]){if !fixed[y]&&!seen[y]{seen[y]=true;reg=append(reg,y);if len(reg)>60{return nil}}}}
@@ -201,7 +202,7 @@ func goArticle7LocalModelMode(board []int,p int,fixed []bool,allowExactBoundary 
   if !fixed[q]||checked[q]{continue};if board[q]==0{return nil}
   stones,lib:=goGroup(board,q)
   for _,n:=range stones{if !fixed[n]{return nil};checked[n]=true}
-  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{if !allowExactBoundary{return nil};exactBoundary=true}
+  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside&&(supported==nil||!supported[q]){if !allowExactBoundary{return nil};exactBoundary=true}
  }}
  ix:=map[int]int{};bits:=make([]uint64,len(reg));adjm:=make([]uint64,len(reg));bound,start:=[2]uint64{},[2]uint64{}
  for i,p:=range reg{ix[p]=i;bits[i]=uint64(1)<<i}
@@ -448,6 +449,56 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
   pending=append(pending,result.deps...)
  }
  return "dead"
+}
+
+// Certify independent exterior support before applying the official
+// seki-collapse dependency rule. Only a region enclosed by this exact
+// established string is admissible: another boundary could introduce a
+// circular liberty dependency. The attacker must force two distinct
+// true eyes on that boundary, considering every local defender reply.
+func goArticle7ExteriorSupport(m *goLocalModel, board []int,boundary []int)bool{
+ if m==nil||m.exactBoundary||len(m.reg)>18{return false}
+ attacker:=1-m.color;walls:=make([]bool,361);for _,p:=range boundary{walls[p]=true}
+ ix:=map[int]int{};for i,p:=range m.reg{ix[p]=i};var touch uint64;adjm:=make([]uint64,len(m.bits))
+ for i,p:=range m.reg{for _,q:=range goAdj(p){if walls[q]{touch|=m.bits[i]}else if j,ok:=ix[q];ok{adjm[i]|=m.bits[j]}else{return false}}};if touch==0{return false}
+ type state struct{b,k [2]uint64;t int};type edge struct{s state;rank int};type depthKey struct{s state;d int}
+ good,stack:=map[state]bool{},map[state]bool{};bad:=map[depthKey]bool{};work:=0;const limit=800000
+ secure:=func(b [2]uint64)(int,uint64){solid:=m.chain(b[attacker],b[attacker]&touch);eyes:=0;for i,bit:=range m.bits{if (b[0]|b[1])&bit==0&&adjm[i]&^solid==0&&(adjm[i]&solid!=0||touch&bit!=0){eyes++}};return eyes,solid}
+ var read func(state,int)bool
+ read=func(s state,d int)bool{
+  work++;if work>limit{return false};eyes,solid:=secure(s.b);if eyes>=2{return true};if d==0||stack[s]||bad[depthKey{s,d}]{return false};if good[s]{return true};stack[s]=true;attack:=s.t==attacker;out:=[]edge{}
+  for i,bit:=range m.bits{
+   if s.k[s.t]&bit!=0{k:=s.k;k[s.t]&=^bit;out=append(out,edge{state{s.b,k,1-s.t},0})};a:=m.move(s.b,s.t,i);if a==nil||(s.k[s.t]&bit!=0&&a.ko!=0){continue};e,n:=secure(a.b)
+   // Once an internal liberty exists, do not rely on the disputed
+   // exterior component to legalize filling the last internal liberty.
+   if attack{before:=(m.spread(solid)|touch)&^(s.b[0]|s.b[1]);after:=(m.spread(n)|touch)&^(a.b[0]|a.b[1]);if before!=0&&after==0{continue}}
+   k:=s.k;k[s.t]&=^bit;k[1-s.t]|=a.ko;r:=e*500+mathbits.OnesCount64(a.removed)*50+mathbits.OnesCount64(n)*10-mathbits.OnesCount64(a.b[m.color]);if !attack{r=-r};out=append(out,edge{state{a.b,k,1-s.t},r})
+  }
+  out=append(out,edge{state{s.b,s.k,1-s.t},-1});sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank});ok:=!attack
+  for _,e:=range out{v:=read(e.s,d-1);if attack&&v{ok=true;break};if !attack&&!v{ok=false;break};if work>limit{ok=false;break}}
+  delete(stack,s);if ok{good[s]=true}else{bad[depthKey{s,d}]=true};return ok
+ }
+ for d:=4;d<=80&&work<limit;d+=4{if read(state{m.start,[2]uint64{},attacker},d){return true}};return false
+}
+
+// Adjudicate a dependent seki component only after an independent finite
+// death certificate AND an exterior two-eye support certificate. Apply the
+// collapse rule as a dependency between separate Article 7 confirmations,
+// not as a move or removal on the real board. No unknown group is promoted
+// to an established boundary, and no cyclic support assumption is allowed.
+func goArticle7SekiCollapseProof(board []int,p int,fixed []bool)bool{
+ m:=goArticle7LocalModelMode(board,p,fixed,true);if m==nil||!m.exactBoundary||len(m.reg)>30{return false}
+ inside:=make([]bool,361);for _,q:=range m.reg{inside[q]=true};checked:=make([]bool,361);supported:=make([]bool,361);attempts,blocked:=0,0
+ for _,x:=range m.reg{for _,q:=range goAdj(x){if !fixed[q]||checked[q]{continue};g,l:=goGroup(board,q);for _,n:=range g{checked[n]=true};outside:=false;for _,n:=range l{if !inside[n]{outside=true;break}};if outside{continue};if board[q]!=3-board[p]{return false};blocked++
+  candidates:=make([]bool,361);for _,n:=range g{for _,y:=range goAdj(n){if !inside[y]&&!fixed[y]&&board[y]==board[p]{candidates[y]=true}}};seen:=make([]bool,361);proved:=false
+  for y,v:=range candidates{if !v||seen[y]{continue};other:=goArticle7LocalModel(board,y,fixed);if other==nil{continue};for _,n:=range other.reg{seen[n]=true;if inside[n]{return false}};attempts++;if attempts>8{return false}
+   // Supporting death must be independently proved on the original
+   // board. A local two-eye strategy also rules out phantom liberties.
+   if !goArticle7OccupationFrom(other,other.start,1-other.color,[2]uint64{},nil){continue};if !goArticle7ExteriorSupport(other,board,g){continue};proved=true;break
+  };if !proved{return false};for _,n:=range g{supported[n]=true}
+ }}
+ if blocked==0{return false};dependent:=goArticle7LocalModelSupported(board,p,fixed,false,supported);if dependent==nil||len(dependent.reg)!=len(m.reg){return false};for i,q:=range m.reg{if dependent.reg[i]!=q{return false}}
+ return goArticle7OccupationFrom(dependent,dependent.start,1-dependent.color,[2]uint64{},nil)
 }
 
 // Forced permanent occupation is a sufficient death certificate. Every

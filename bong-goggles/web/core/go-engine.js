@@ -169,6 +169,7 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  const best=article7BestFirstProof(board,p,established);
  if(best!=='unknown')return best;
  if(article7PermanentOccupationProof(board,p,established))return 'dead';
+ if(article7SekiCollapseProof(board,p,established))return 'dead';
  return article7BestFirstProof(board,p,established,true);
 }
 function article7TacticalProof(board,p,fixed){
@@ -244,7 +245,8 @@ function article7TacticalProof(board,p,fixed){
 // A back edge discharges a safety obligation only within the current
 // proof tree. Every attack response must succeed; failed capture-only
 // searches do not prove death, because replacement may establish life.
-export function article7LocalModel(board,p,fixed,allowExactBoundary=false){
+export function article7LocalModel(board,p,fixed,allowExactBoundary=false){return article7LocalModelSupported(board,p,fixed,allowExactBoundary,null)}
+function article7LocalModelSupported(board,p,fixed,allowExactBoundary,supported){
  if(!point(p)||!board[p]||fixed[p])return null;
  const color=board[p]-1,reg=[p],seen=new Set(reg);
  for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return null}
@@ -254,7 +256,7 @@ export function article7LocalModel(board,p,fixed,allowExactBoundary=false){
   if(!board[q])return null;
   const g=group(board,q);
   for(const n of g.stones){if(!fixed[n])return null;checked.add(n)}
-  if(!g.liberties.some(n=>!seen.has(n))){if(!allowExactBoundary)return null;exactBoundary=true;}
+  if(!g.liberties.some(n=>!seen.has(n))&&!supported?.[q]){if(!allowExactBoundary)return null;exactBoundary=true;}
  }
  const ix=new Map(reg.map((p,i)=>[p,i])),bits=reg.map((_,i)=>1n<<BigInt(i));
  const bitIndex=new Map(bits.map((b,i)=>[b,i]));
@@ -524,6 +526,53 @@ export function confirmationPlacement(board,actor,p,bans){const a=placement({boa
 
 // Sufficient death proof: force irreversible occupation of a closed region.
 // No replacement stone there can survive. Search exhaustion is not a verdict.
+// Certify independent exterior support in a region enclosed by this
+// exact established string, with no cyclic boundary dependency.
+function article7ExteriorSupport(m,boundary){
+ if(!m||m.exactBoundary||m.reg.length>18)return false;
+ const attacker=1-m.color,walls=new Set(boundary),ix=new Map(m.reg.map((p,i)=>[p,i])),adjm=m.bits.map(()=>0n);let touch=0n;
+ for(let i=0;i<m.reg.length;i++)for(const q of adj(m.reg[i])){if(walls.has(q))touch|=m.bits[i];else if(ix.has(q))adjm[i]|=m.bits[ix.get(q)];else return false}
+ if(!touch)return false;
+ const good=new Set(),stack=new Set(),bad=new Set();let work=0;const limit=800000;
+ function secure(b){const solid=m.chain(b[attacker],b[attacker]&touch);let eyes=0;for(let i=0;i<m.bits.length;i++){const bit=m.bits[i];if(!((b[0]|b[1])&bit)&&!(adjm[i]&~solid)&&((adjm[i]&solid)||(touch&bit)))eyes++}return [eyes,solid]}
+ function read(b,k,t,d){
+  if(++work>limit)return false;const [eyes,solid]=secure(b);if(eyes>=2)return true;
+  const key=b[0]+','+b[1]+','+k[0]+','+k[1]+','+t,dk=key+','+d;
+  if(!d||stack.has(key)||bad.has(dk))return false;if(good.has(key))return true;stack.add(key);
+  const attack=t===attacker,out=[];
+  for(let i=0;i<m.bits.length;i++){const bit=m.bits[i];if(k[t]&bit){const next=k.slice();next[t]&=~bit;out.push({b,k:next,t:1-t,rank:0})}
+   const a=m.move(b,t,i);if(!a||((k[t]&bit)&&a.ko))continue;const [e,n]=secure(a.b);
+   // Do not spend the final internal liberty using disputed exterior support.
+   if(attack){const before=(m.spread(solid)|touch)&~(b[0]|b[1]),after=(m.spread(n)|touch)&~(a.b[0]|a.b[1]);if(before&&!after)continue}
+   const next=k.slice();next[t]&=~bit;next[1-t]|=a.ko;let rank=e*500+m.count(a.removed)*50+m.count(n)*10-m.count(a.b[m.color]);if(!attack)rank=-rank;
+   out.push({b:a.b,k:next,t:1-t,rank});
+  }
+  out.push({b,k,t:1-t,rank:-1});out.sort((a,b)=>b.rank-a.rank);let ok=!attack;
+  for(const e of out){const v=read(e.b,e.k,e.t,d-1);if(attack&&v){ok=true;break}if(!attack&&!v){ok=false;break}if(work>limit){ok=false;break}}
+  stack.delete(key);if(ok)good.add(key);else bad.add(dk);return ok;
+ }
+ for(let d=4;d<=80&&work<limit;d+=4)if(read(m.start,[0n,0n],attacker,d))return true;return false;
+}
+
+// Separate Article 7 confirmations: first independently prove death and
+// exterior two-eye support, then adjudicate the dependent seki component.
+// Never remove stones from the actual board or promote an unknown group.
+export function article7SekiCollapseProof(board,p,fixed){
+ const m=article7LocalModel(board,p,fixed,true);if(!m||!m.exactBoundary||m.reg.length>30)return false;
+ const inside=new Set(m.reg),checked=new Set(),supported=Array(361).fill(false);let attempts=0,blocked=0;
+ for(const x of m.reg)for(const q of adj(x)){if(!fixed[q]||checked.has(q))continue;const g=group(board,q);for(const n of g.stones)checked.add(n);if(g.liberties.some(n=>!inside.has(n)))continue;if(board[q]!==3-board[p])return false;blocked++;
+  const candidates=Array(361).fill(false);for(const n of g.stones)for(const y of adj(n))if(!inside.has(y)&&!fixed[y]&&board[y]===board[p])candidates[y]=true;
+  const seen=new Set();let proved=false;
+  for(let y=0;y<361;y++){if(!candidates[y]||seen.has(y))continue;const other=article7LocalModel(board,y,fixed);if(!other)continue;for(const n of other.reg){seen.add(n);if(inside.has(n))return false}if(++attempts>8)return false;
+   if(!article7OccupationFrom(other,other.start,1-other.color,[0n,0n]))continue;if(!article7ExteriorSupport(other,g.stones))continue;proved=true;break;
+  }
+  if(!proved)return false;for(const n of g.stones)supported[n]=true;
+ }
+ if(!blocked)return false;const dependent=article7LocalModelSupported(board,p,fixed,false,supported);
+ if(!dependent||dependent.reg.length!==m.reg.length||dependent.reg.some((q,i)=>q!==m.reg[i]))return false;
+ return article7OccupationFrom(dependent,dependent.start,1-dependent.color,[0n,0n]);
+}
+
 export function article7PermanentOccupationProof(board,p,fixed){
  const m=article7LocalModel(board,p,fixed);
  return m?article7OccupationFrom(m,m.start,1-m.color,[0n,0n]):false;

@@ -1,6 +1,6 @@
 # GO-3 acceptance register
 
-Status: **ACCEPTED WITH AUTHORIZED ARTICLE 7(1) EXCEPTION — awaiting merge of PR #1728.** Exhaustive automated adjudication is no longer mandatory; its historical failure remains recorded. Latest full CI-tested implementation: `761d9bd6706e296fda230d486c84b399c6f86d48`. Latest isolated local JS/Go-tested implementation: `82fdccf63cd0554fe13bc1f11969b0a714b67678`.
+Status: **CLOSED — accepted with authorized Article 7(1) exception; merged PR #1728.** Exhaustive automated adjudication is no longer mandatory; its historical failure remains recorded. Latest full CI-tested implementation: `761d9bd6706e296fda230d486c84b399c6f86d48`. Latest isolated local JS/Go-tested implementation: `82fdccf63cd0554fe13bc1f11969b0a714b67678`.
 
 | Acceptance area | Result | Evidence and boundary |
 |---|---|---|
@@ -14,7 +14,11 @@ Status: **ACCEPTED WITH AUTHORIZED ARTICLE 7(1) EXCEPTION — awaiting merge of 
 | Trusted main-time clock and timeout | PASS for tested cases | Previously qualified clock and PostgreSQL recovery; final-slot trusted timeout passed prior focused Go run; retained. |
 | PostgreSQL untimed/handicap and timed recovery | PASS retained | Exact previous candidate, run 50553148603; not restarted for unrelated changes. |
 | Evidence/source integrity | PASS for retained files | Four original earlier qualification ZIPs retained; latest scoring ZIP independently verified, all 6 internal checks and 7 extracted Git blob identities verified; retained reference ZIP has 8 internal checks and 9 blob identities; all 193 acquired source files verified. Latest exact extracted files retained. |
-| Full acceptance / merge / formal close | ACCEPTED — MERGE PENDING | Owner explicitly authorizes 52 unresolved references (22 alive, 30 dead) as a nonblocking exception. Bilateral scoring, hypothetical confirmation and resume retained. Merge subject to existing repository protections. |
+| Full acceptance / merge / formal close | CLOSED — MERGED | Owner explicitly authorizes 52 unresolved references (22 alive, 30 dead) as a nonblocking exception. Bilateral scoring, hypothetical confirmation and resume retained. Merged via normal GitHub PR merge; no protection changes. Main merge commit `f65e7586c5bd1d157f01d84e08652b6cf6bab7d9`. |
+
+## Formal closure — 2026-12-20
+
+PR #1728 merged successfully through GitHub's normal merge operation; main merge commit `f65e7586c5bd1d157f01d84e08652b6cf6bab7d9`. Revised reference gate validated locally against the SHA-256-pinned baseline: 60 proved, 52 expressly excepted unknowns, zero contradictions; original exhaustive gate remains FAIL. Policy checks rejected missing references, lost proofs, contradictions and strict-mode unknowns; cross-engine mismatch rejected by workflow comparison logic. Engine and original corpus/evidence blob identities unchanged. No fresh full CI or deployment qualification claimed. No production activation. GO-3 formally closed; future gameplay milestones remain separately gated.
 
 ## Authorized scope revision — 2026-12-20
 

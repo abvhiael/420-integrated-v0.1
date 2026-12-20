@@ -1,6 +1,6 @@
 # GO-3 acceptance register
 
-Status: **IN PROGRESS — mandatory Article 7 reference gate FAILS.** PR #1728 remains open. Latest exact tested implementation: `761d9bd6706e296fda230d486c84b399c6f86d48`.
+Status: **IN PROGRESS — mandatory Article 7 reference gate FAILS.** PR #1728 remains open. Latest full CI-tested implementation: `761d9bd6706e296fda230d486c84b399c6f86d48`. Latest isolated local Go-tested implementation: `9bd00caef1e09bcca01bb6b61ae0fdae7a4ea8fd`.
 
 | Acceptance area | Result | Evidence and boundary |
 |---|---|---|
@@ -17,6 +17,7 @@ Status: **IN PROGRESS — mandatory Article 7 reference gate FAILS.** PR #1728 r
 | Full acceptance / merge / formal close | OPEN | 55 mandatory reference assertions unresolved. Do not merge or close. |
 
 ## Qualification
+- [Local exact-source qualification at 9bd00ca](GO-3-evidence/local-9bd00ca/qualification.json): four focused Go checks pass, 27/27 canonical state digests match current JS, 13,250/13,250 transitions (266 exact-boundary), seven scoring examples, 90 seki annotations, and actual rule-module Legal/Step scoring correction for both seats. All 112 current Go reference verdicts match retained JS output exactly: 57 correct, 55 unknown, zero contradictions. Strict gate remains FAIL. Isolated harness does not establish full service integration. [Go log](GO-3-evidence/local-9bd00ca/go-focused.log), [reference verdicts](GO-3-evidence/local-9bd00ca/go-reference.json).
 - [Latest recursive closure run 50660223390](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50660223390): JS 4/5, Go 5/6; 27/27 canonical states preserved, all 112 reference verdicts identical. The newly resolved double-ko assertion passes recursive closure. The strict gate fails on 55 unknowns; 57 correct, zero contradictions. [Exact extracted evidence](GO-3-evidence/run-50660223390/SHA256SUMS).
 - [Retained affected scoring run 50654540328](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50654540328): JS 3/3, Go 6/6; 27/27 canonical states, all prior 26 retained. Authoritative acceptance, legal projection and proof-informed scoring pass. Reference adjudicator unchanged; retained strict gate still fails on 56 unknowns. [Exact extracted evidence](GO-3-evidence/run-50654540328/SHA256SUMS).
 - [Retained reference run 50598970855](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50598970855): JS 3/4, Go 4/5; 26/26 canonical states preserved, 112 identical reference verdicts. Partitioned permanent occupation proves the corner group in example 18. Strict gate fails on 56 unknowns; 56 correct, no contradictions. [Exact extracted evidence](GO-3-evidence/run-50598970855/SHA256SUMS).

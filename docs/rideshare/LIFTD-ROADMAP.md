@@ -35,7 +35,7 @@ Level 1 per implementation step; Level 2 only at the named milestones; one Level
 | L01.8 | Scoped Pay/Wallet intents, receipts/finality, cancellation/refund and payout projections | COMPLETE — Level 1 PASS; see L01.8 evidence; LC-01 policy conflict resolved at 10%; development execution awaits canonical settlement acceptance |
 | L01.9 | Safety incident workflow, active-trip resolution, pause/recovery, bounded operator permissions and privacy | COMPLETE — Level 1 PASS; see L01.9 certificate |
 | M-L01-B | Level 2: dispatch + economics + safety integration/adversarial checks | COMPLETE — Level 2 PASS; see M-L01-B certificate |
-| L01.10 | Single Phase L01 Level 3 qualification, current-main reconciliation and retained deferrals | Pending |
+| L01.10 | Single Phase L01 Level 3 qualification, current-main reconciliation and retained deferrals | COMPLETE — historical repository Level 3 PASS; #661 merged; exact-SHA evidence retained, current candidate applicability tracked in [R01 reconciliation](LIFTD-R01-QUALIFICATION-RECONCILIATION.md); LT-01–LT-08 NOT ACCEPTED |
 
 ## Phase L02 — rider, driver and operator applications
 
@@ -89,8 +89,8 @@ The following sequence was previously specified to the repository owner but was 
 | **M-L03-A — Level 2 milestone** | Qualify support, disputes, reputation, fraud controls, economic reconciliation and privacy together. | **COMPLETE — Level 2** (qualified implementation `8558ca0be7ce760080e74026bdcaaa44b405efc2`; [certificate](M-L03-A-LEVEL2-EVIDENCE.md); deployed acceptance remains NOT ACCEPTED) |
 | **L03.6 — Deployment and managed security** | Production packaging, TLS, managed keys, least-privilege database access, migrations, health/readiness checks and rollback procedures. | **COMPLETE — Level 1** (qualified implementation `5022b8bea8abf9e6c13d984502c9f472c0efb151`; [certificate](L03.6-LEVEL1-EVIDENCE.md); deployed/testnet acceptance remains NOT ACCEPTED) |
 | **L03.7 — Reliability and capacity** | Multi-instance dispatch, load tests, worker failure, stale availability, provider outages, queue recovery and database backup/restore. | **COMPLETE — Level 1** (qualified implementation `bf166dbbc7c418c304a8e0c1866626e5be37cf9c`; [certificate](L03.7-LEVEL1-EVIDENCE.md); [operations](L03.7-RELIABILITY-CAPACITY.md); deployed/testnet acceptance NOT ACCEPTED) |
-| **L03.8 — Operational safety acceptance** | Independently verify incident procedures, support responsibilities, escalation, operator access and emergency/recovery drills. | **PLANNED — Level 1; independent acceptance gate retained** |
-| **L03.9 — Launch-jurisdiction acceptance** | Obtain independently authorized passenger-transport, driver, vehicle, insurance and service-area acceptance for the chosen market. | **PLANNED — Level 1 tracking; external approval required** |
+| **L03.8 — Operational safety acceptance** | Independently verify incident procedures, support responsibilities, escalation, operator access and emergency/recovery drills. | **Repository safeguards and five SAFE execution adapters — historical Level 1 PASS; independent L03.8 operational acceptance NOT ACCEPTED** |
+| **L03.9 — Launch-jurisdiction acceptance** | Obtain independently authorized passenger-transport, driver, vehicle, insurance and service-area acceptance for the chosen market. | **Repository technical safeguards — historical Level 1 PASS; independent L03.9 jurisdiction approval NOT ACCEPTED** |
 | **L03.10 — Official-testnet integration** | Demonstrate real Identity/Wallet/Pay/Registry integration, consent, finality, reorg recovery, refunds, payouts, revocation and consuming-service behavior. | **PLANNED — Level 1 tracking; deployed testnet evidence required** |
 | **M-L03-B — Level 2 milestone** | Qualify deployment, reliability, official-testnet integration and accepted operational controls together. | **PLANNED — Level 2; cannot PASS without external acceptance** |
 | **L03.11 — Controlled pilot** | Run an explicitly authorized, limited pilot with accepted drivers/vehicles, service boundaries, monitoring, support and stop/recovery criteria. | **PLANNED — Level 1 tracking; real-world authorization required** |
@@ -107,3 +107,8 @@ The following sequence was previously specified to the repository owner but was 
 `REQUESTED -> ASSIGNED -> ARRIVED -> IN_PROGRESS -> COMPLETED`. Rider or assigned driver can cancel before start. Terminal trips cannot reopen. Starting an active trip requires fresh admission bound to trip, driver, vehicle and route. Suspension blocks assignment/arrival/start while preserving pre-trip cancellation and recording an in-progress completion. Active-trip interruption must enter a future safety-resolution workflow, never masquerade as an ordinary cancellation/refund.
 
 The L01.1 kernel is an in-memory pure domain function. Caller principals and admission decisions are **trusted internal inputs**, not verified credentials. Optimistic revision checking rejects stale snapshots but does not serialize multiple processes. L01.2 supplies protected HTTP/service adapters and independent Identity/session verification; L01.4 supplies durable PostgreSQL trip/event/command storage; no deployed HTTP listener, real booking, location lookup, payment, regulatory approval or driver dispatch is enabled. Those are explicit later steps.
+
+
+## Supplemental pre-testnet remediation
+
+See [LIFTD-R01–R15 remediation and acceptance register](LIFTD-REMEDIATION-REGISTER.md). The existing phase and independent acceptance criteria remain unchanged.

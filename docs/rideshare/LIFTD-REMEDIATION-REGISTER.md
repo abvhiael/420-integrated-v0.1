@@ -1,0 +1,35 @@
+# LIFTd readiness remediation and acceptance register (R01–R15)
+
+Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplemental register preserves canonical L01–L03, PT, MBL, LT and TN identifiers and all security/financial authority. No release, production or official-testnet PASS is implied.
+
+| ID | Work package | Priority | Dependencies | Status | Exit condition |
+|---|---|---|---|---|---|
+| LIFTD-R01 | Canonical baseline and qualification reconciliation | P0 | — | PARTIAL — archive verification blocked; no current-head PASS inferred | Inventory, historical source reconciliation, PR dispositions, immutable artifact verification |
+| LIFTD-R02 | Operational backend composition | P0 | R01 | OPEN | Runnable protected HTTP composition; real PostgreSQL and owner adapter boundaries |
+| LIFTD-R03 | Contract and SDK compatibility | P0 | R01 | OPEN | ABI, canonical addresses/capability semantics, Wallet/Pay/vault compatibility |
+| LIFTD-R04 | Identity, Wallet and Registry | P0 | R02,R03 | OPEN | Actual owner consumer contracts, revocation and binding |
+| LIFTD-R05 | Location and eligibility | P0 | R02,R04 | OPEN | Private routing, signed transport proofs and outage behavior |
+| LIFTD-R06 | Dispatch and trip lifecycle | P0 | R04,R05 | OPEN | Lease/expiry, authoritative pickup safety decision, concurrent transitions |
+| LIFTD-R07 | Pay, Treasury and settlement | P0 | R03,R04,R06 | OPEN | Authorized payment/refund/payout/compensation interfaces and conservation |
+| LIFTD-R08 | Driver onboarding and vault | P0 | R02,R04 | OPEN | Private receipt/upload and reviewer separation |
+| LIFTD-R09 | Communications and Travel | P1 | R04,R06 | OPEN | Messenger, Notifications and Travel owner integration |
+| LIFTD-R10 | Reputation and Arbitration | P1 | R04,R06,R07 | OPEN | Canonical review ingestion/correction, disputes/rulings and Pay boundaries |
+| LIFTD-R11 | Safety and fraud controls | P0 | R06,R07,R08 | OPEN | SAFE gate assembly, holds and recovery |
+| LIFTD-R12 | Privacy and security | P0 | R02,R08–R11 | OPEN | PT-06 risks, retention scheduling, redaction, adversarial changes |
+| LIFTD-R13 | Android and iOS completion | P0 mobile | R04–R09 | OPEN — preserve MBL-6 recorded L1 and iOS L2; Android L2 failed | Operational native assembly, affected hardening, same-candidate qualification and retained device gates |
+| LIFTD-R14 | Deployment readiness | P0 | R02–R13 | OPEN | Immutable deployable package, managed credentials, migration and recovery rehearsal |
+| LIFTD-R15 | Consolidated pre-testnet acceptance | P0 | R01–R14 | OPEN | Affected integrated acceptance, verified evidence archive and frozen candidate |
+
+## Acceptance rules
+
+Record per package: exact executable SHA, input/diff manifest, applicable owner and test scope, observed run/job status, original qualified SHA for retained evidence, artifact path and SHA-256, independently verified digest/result, reviewer and date, blockers and external acceptance mapping. Evidence unavailable is NOT VERIFIED, never PASS. A package cannot close with an unresolved applicable defect or unverified required evidence. Documentation-only changes do not invalidate unchanged executable evidence.
+
+## External gates
+
+LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, SAFE-INCIDENT/SUPPORT/ESCALATION/OPERATOR/DRILL and TN-MBL-1–4 remain NOT ACCEPTED. Actual official testnet authority credentials, live finality, deployed providers, independently witnessed operations, physical devices and signed acceptance remain on [the testnet roadmap](LIFTD-TESTNET-ROADMAP.md) and [external register](LIFTD-TESTNET-WORK-ROADMAP.md). Commercial transport licensing and insurance are separate; no public rides or real payments.
+
+## R01 record
+
+- [Baseline inventory](LIFTD-R01-BASELINE-INVENTORY.json) records the complete 253-file application tree, 16 migrations, 12 artwork assets, all 710 workflow identities, LIFTd documents and identified direct shared dependencies.
+- [Qualification reconciliation](LIFTD-R01-QUALIFICATION-RECONCILIATION.md) records historical evidence, PR status, current-main differences and artifact access blockers.
+- R01 remains PARTIAL until required historical archive bytes/checksums and complete affected-interface equivalence are independently reconciled; no historical workflow is relaunched solely because its evidence is unavailable.

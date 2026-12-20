@@ -1,6 +1,6 @@
 # LIFTd Mobile — Android + iOS implementation-to-testnet roadmap
 
-**Status:** PLANNED (no installable mobile application or device qualification claimed).
+**Status:** MBL-1–5 historical Level 1 PASS; MBL-6 merged via [PR #766](https://github.com/abvhiael/420-integrated-v0.1/pull/766) with recorded Level 1 PASS and iOS interactive Level 2 PASS, Android interactive Level 2 FAIL (emulator boot/ADB). M-MBL-A remains NOT QUALIFIED; no physical-device, distribution or operational testnet acceptance. See [R01 reconciliation](LIFTD-R01-QUALIFICATION-RECONCILIATION.md) and [MBL-6 gaps](MBL-6-IMPLEMENTATION-GAPS.md).
 **Authority:** Extension of [LIFTd canonical roadmap](LIFTD-ROADMAP.md); preserves all locked L01–L03 identifiers, requirements and qualified exact-SHA evidence. Existing [LIFTd testnet work roadmap](LIFTD-TESTNET-WORK-ROADMAP.md) remains the source of external acceptance gates. First pilot market remains Vancouver, BC; no authorization to carry passengers is implied.
 
 ## Technical starting point

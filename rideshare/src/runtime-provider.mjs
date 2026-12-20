@@ -5,6 +5,7 @@ import {canonical} from './canonical.mjs';
 
 const requestContext=new AsyncLocalStorage();
 export const runInRequest=(signal,work)=>requestContext.run(signal,work);
+export function providerSignal(timeoutMs){const timer=AbortSignal.timeout(timeoutMs),parent=requestContext.getStore();return parent?AbortSignal.any([parent,timer]):timer;}
 const fail=()=>{throw new AuthError('PROVIDER_UNAVAILABLE',503)};
 const sha=value=>createHash('sha256').update(value).digest('hex');
 export function authorityDigest(root){

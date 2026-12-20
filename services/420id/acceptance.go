@@ -147,7 +147,7 @@ func (h *AcceptanceHandler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   h.serveAsset(w,r,"sso.html","text/html; charset=utf-8");return
  }
  if h.sso!=nil&&r.Method=="POST"&&
- (r.URL.Path=="/v1/sso/token"||r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/revoke"){
+ (r.URL.Path=="/v1/sso/token"||r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/liftd-status"||r.URL.Path=="/v1/sso/revoke"){
   h.ssoBackendRoute(w,r);return
  }
  if r.Method=="GET"{

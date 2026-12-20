@@ -69,7 +69,11 @@ export function validateSessionGrants(grants) {
   }
   return grants;
 }
-export function createAuthenticator({identity, sessionAuthority, resolveSession, clock = () => Math.floor(Date.now() / 1000)}) {
+export function samePrincipal(a,b){
+ return !!a&&!!b&&['subject','accountId','sessionId','deviceId','recoveryEpoch','role','action','resource','tokenDigest'].every(k=>a[k]===b[k]);
+}
+export const bearerPattern=/^Bearer (?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/;
+export function createAuthenticator({identity, sessionAuthority, resolveSession, ownerIdentity, requireAdmission, clock = () => Math.floor(Date.now() / 1000)}) {
   const identityRoot = root(identity), sessionRoot = root(sessionAuthority);
   if (identityRoot.issuer === sessionRoot.issuer || [...identityRoot.keys.values()].some(a =>
     [...sessionRoot.keys.values()].some(b => a.export({type: 'spki', format: 'der'}).equals(b.export({type: 'spki', format: 'der'}))))) deny('SEPARATE_AUTHORITY_REQUIRED', 503);
@@ -79,19 +83,29 @@ export function createAuthenticator({identity, sessionAuthority, resolveSession,
       if (typeof action !== 'string' || typeof resource !== 'string' || !/^(account|trip):[A-Za-z0-9_-]{1,128}$/.test(resource)) deny('INVALID_PERMISSION', 403);
       const now = clock();
       if (!integer(now)) deny('AUTHORITY_UNAVAILABLE', 503);
-      const access = proof(token, identityRoot, 'liftd_access', now, 3600);
+      let access,ownerContext;
+      if(ownerIdentity){
+        if(typeof token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(token))deny('INVALID_PROOF');
+        const raw=Buffer.from(token,'base64url');if(raw.toString('base64url')!==token||raw.length!==32)deny('INVALID_PROOF');
+        const digest=createHash('sha256').update(raw).digest('hex');
+        ownerContext=await ownerIdentity.lookup(digest);
+        if(!ownerContext)deny('SESSION_REVOKED');
+        access={sub:ownerContext.subject,accountId:ownerContext.accountId,sessionId:ownerContext.sessionId,deviceId:ownerContext.deviceId,recoveryEpoch:ownerContext.recoveryEpoch,exp:ownerContext.expiresAt};
+      }else access = proof(token, identityRoot, 'liftd_access', now, 3600);
       // Roles in access tokens are rejected. Only fresh independent session grants authorize actions.
       if ('grants' in access || 'nonce' in access || 'active' in access) deny('INVALID_PROOF');
       const nonce = randomBytes(24).toString('base64url');
-      const tokenDigest = createHash('sha256').update(token).digest('hex');
+      const tokenDigest = ownerContext?.tokenDigest??createHash('sha256').update(token).digest('hex');
       let signedStatus;
       try { signedStatus = await resolveSession(Object.freeze({nonce, tokenDigest, subject: access.sub,
         sessionId: access.sessionId, deviceId: access.deviceId, accountId: access.accountId})); }
       catch { deny('SESSION_AUTHORITY_UNAVAILABLE', 503); }
+      if(requireAdmission)await requireAdmission();
+      if(ownerContext){const latest=await ownerIdentity.verify(ownerContext);access.exp=Math.min(access.exp,latest.expiresAt);}
       const checkedAt = clock();
       if (!integer(checkedAt) || checkedAt < now) deny('AUTHORITY_UNAVAILABLE', 503);
       // Revalidate access after I/O; slow status lookups cannot extend credential life.
-      proof(token, identityRoot, 'liftd_access', checkedAt, 3600);
+      if(ownerContext){if(access.exp<=checkedAt)deny('SESSION_REVOKED');}else proof(token, identityRoot, 'liftd_access', checkedAt, 3600);
       const status = proof(signedStatus, sessionRoot, 'liftd_session_status', checkedAt, 30);
       if (status.nonce !== nonce || status.tokenDigest !== tokenDigest || status.sub !== access.sub ||
         status.sessionId !== access.sessionId || status.deviceId !== access.deviceId || status.accountId !== access.accountId ||
@@ -104,9 +118,10 @@ export function createAuthenticator({identity, sessionAuthority, resolveSession,
       }
       if (matches.length !== 1) deny('PERMISSION_DENIED', 403);
       if (['trip.create','route.prepare','availability.set','quote.create','quote.accept','quote.read','pay.statement'].includes(action) && resource !== `account:${access.sub}`) deny('PERMISSION_DENIED', 403);
+      if(action==='onboarding.manage'&&resource!==`account:${access.sub}`)deny('PERMISSION_DENIED',403);
       if (action === 'account.preferences' && resource !== `account:${access.accountId}`) deny('PERMISSION_DENIED', 403);
       return Object.freeze({subject: access.sub, accountId: access.accountId, sessionId: access.sessionId,
-        deviceId: access.deviceId, recoveryEpoch: access.recoveryEpoch, role: matches[0].role,
+        deviceId: access.deviceId, recoveryEpoch: access.recoveryEpoch, ...(ownerContext?{tokenDigest}:{}), role: matches[0].role,
         action, resource, expiresAt: Math.min(access.exp, status.exp, matches[0].expiresAt)});
     },
   });

@@ -829,24 +829,37 @@ document.querySelector("#host-auth").addEventListener("submit",async event=>{
 });
 document.querySelector("#host-form").addEventListener("submit",async event=>{
  event.preventDefault();if(!hostProof)return;
+ const epoch=sessionEpoch,session=hostProof;
+ const active=()=>epoch===sessionEpoch&&session===hostProof;
  const form=new FormData(event.currentTarget);
  const input={title:form.get("title"),public_region:form.get("public_region"),capacity:Number(form.get("capacity")),
  nightly_minor:Number(form.get("nightly_minor")),currency:form.get("currency")};
  hostStatus.textContent="Saving unpublished draft…";
  try{const r=await fetch("/v1/bnb/properties",{method:"POST",headers:hostHeaders(),body:JSON.stringify(input),cache:"no-store",credentials:"omit"});
+ if(!active())return;
  if(!r.ok)throw Error("Draft save failed ("+r.status+").");
  hostStatus.textContent="Private draft saved. Publication is not available.";await loadDrafts();
- }catch(e){hostStatus.textContent=e.message;}
+ }catch(e){if(active())hostStatus.textContent=e.message;}
 });
+let draftRefreshGeneration=0;
 async function loadDrafts(){
  if(!hostProof)return;
- const out=document.querySelector("#host-drafts");out.replaceChildren();
+ const epoch=sessionEpoch,session=hostProof,generation=++draftRefreshGeneration;
+ const sameSession=()=>epoch===sessionEpoch&&session===hostProof;
+ const current=()=>sameSession()&&generation===draftRefreshGeneration;
+ const out=document.querySelector("#host-drafts");
+ out.textContent="Loading private drafts…";
  try{const r=await fetch("/v1/bnb/account/properties",{headers:hostHeaders(),cache:"no-store",credentials:"omit"});
+ if(!current())return;
  if(!r.ok)throw Error("Cannot load private drafts ("+r.status+").");
  const items=await r.json();
+ if(!current())return;
+ if(!Array.isArray(items))throw Error("Invalid private draft response.");
  if(!items.length){out.textContent="No properties yet.";return;}
+ const fragment=document.createDocumentFragment();
  for(const item of items){
  const article=document.createElement("article");article.className="card";
+ const activeArticle=()=>sameSession()&&article.isConnected;
  const h=document.createElement("h4");h.textContent=item.title;
  const meta=document.createElement("p");meta.textContent=item.public_region+" · "+item.status+" · version "+item.version;
  const units=document.createElement("div");units.setAttribute("aria-live","polite");
@@ -860,23 +873,26 @@ async function loadDrafts(){
  const add=document.createElement("button");add.type="submit";add.textContent="Add draft unit";
  unitForm.append(label,quantityLabel,add);
  unitForm.addEventListener("submit",async event=>{
- event.preventDefault();units.textContent="Saving unit…";
+ event.preventDefault();if(!activeArticle())return;units.textContent="Saving unit…";
  try{const r=await fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/units",{
  method:"POST",headers:hostHeaders(),body:JSON.stringify({label:nameInput.value,
  quantity:Number(quantityInput.value),expected_version:item.version}),credentials:"omit"});
+ if(!sameSession())return;
  if(!r.ok)throw Error("Unit update rejected ("+r.status+"). Refresh the draft version.");
  units.textContent="Draft unit saved.";await loadDrafts();
- }catch(e){units.textContent=e.message;}
+ }catch(e){if(activeArticle())units.textContent=e.message;}
  });
  const reviewButton=document.createElement("button");reviewButton.type="button";reviewButton.textContent="Request independent publication review";
  reviewButton.addEventListener("click",async()=>{
+ if(!activeArticle())return;
  units.textContent="Submitting review request…";
  try{const r=await fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/review",{
  method:"POST",headers:hostHeaders(),credentials:"omit",
  body:JSON.stringify({expected_version:item.version})});
+ if(!sameSession())return;
  if(!r.ok)throw Error("Review request rejected ("+r.status+").");
  units.textContent="Review pending. This does not publish the listing.";
- }catch(e){units.textContent=e.message;}
+ }catch(e){if(activeArticle())units.textContent=e.message;}
  });
  const policyForm=document.createElement("form");
  const makeField=(caption,kind="input")=>{const label=document.createElement("label");label.textContent=caption;const field=document.createElement(kind);field.required=true;label.append(field);return {label,field};};
@@ -887,13 +903,14 @@ async function loadDrafts(){
  const policyStatus=document.createElement("p");policyStatus.setAttribute("aria-live","polite");
  policyForm.append(rules.label,cancel.label,zone.label,minStay.label,savePolicy,policyStatus);
  policyForm.addEventListener("submit",async event=>{
- event.preventDefault();policyStatus.textContent="Saving policies…";
+ event.preventDefault();if(!activeArticle())return;policyStatus.textContent="Saving policies…";
  try{const r=await fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/policy",{
  method:"PUT",headers:hostHeaders(),credentials:"omit",body:JSON.stringify({
  house_rules:rules.field.value,cancellation_policy:cancel.field.value,timezone_id:zone.field.value,min_nights:Number(minStay.field.value),expected_version:item.version})});
+ if(!sameSession())return;
  if(!r.ok)throw Error("Policy rejected ("+r.status+"). Refresh for latest version.");
  policyStatus.textContent="Draft policy saved.";await loadDrafts();
- }catch(e){policyStatus.textContent=e.message;}
+ }catch(e){if(activeArticle())policyStatus.textContent=e.message;}
  });
  const mediaForm=document.createElement("form");
  const mediaUrl=makeField("HTTPS media URL"),alt=makeField("Photo description for accessibility"),
@@ -902,14 +919,15 @@ async function loadDrafts(){
  const mediaStatus=document.createElement("p");mediaStatus.setAttribute("aria-live","polite");
  mediaForm.append(mediaUrl.label,alt.label,rights.label,saveMedia,mediaStatus);
  mediaForm.addEventListener("submit",async event=>{
- event.preventDefault();mediaStatus.textContent="Submitting media…";
+ event.preventDefault();if(!activeArticle())return;mediaStatus.textContent="Submitting media…";
  try{const r=await fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/media",{
  method:"POST",headers:hostHeaders(),credentials:"omit",body:JSON.stringify({
  asset_url:mediaUrl.field.value,alt_text:alt.field.value,
  rights_statement:rights.field.value,expected_version:item.version})});
+ if(!sameSession())return;
  if(!r.ok)throw Error("Media rejected ("+r.status+"). Refresh for latest version.");
  mediaStatus.textContent="Media pending independent rights review.";await loadDrafts();
- }catch(e){mediaStatus.textContent=e.message;}
+ }catch(e){if(activeArticle())mediaStatus.textContent=e.message;}
  });
  const pricingForm=document.createElement("form");
  const priceField=(title,type="number",initial="0")=>{
@@ -930,7 +948,7 @@ async function loadDrafts(){
  pricingForm.append(cleaning.label,serviceFee.label,taxRate.label,discountRate.label,
  seasonStart.label,seasonEnd.label,seasonRate.label,saveRates,rateStatus);
  pricingForm.addEventListener("submit",async event=>{
- event.preventDefault();rateStatus.textContent="Saving draft rate plan…";
+ event.preventDefault();if(!activeArticle())return;rateStatus.textContent="Saving draft rate plan…";
  const seasonal_rates=[];
  if(seasonStart.field.value||seasonEnd.field.value){
  if(!seasonStart.field.value||!seasonEnd.field.value){
@@ -943,21 +961,25 @@ async function loadDrafts(){
  expected_property_version:item.version,seasonal_rates,cleaning_minor:Number(cleaning.field.value),
  service_minor:Number(serviceFee.field.value),tax_bps:Number(taxRate.field.value),
  discount_bps:Number(discountRate.field.value)})});
+ if(!sameSession())return;
  if(!response.ok)throw Error("Rate plan rejected ("+response.status+"). Refresh for latest version.");
  rateStatus.textContent="Draft rate plan saved.";await loadDrafts();
- }catch(error){rateStatus.textContent=error.message;}
+ }catch(error){if(activeArticle())rateStatus.textContent=error.message;}
  });
  editor.append(unitForm,policyForm,mediaForm,pricingForm,reviewButton);
  }
 
  const load=document.createElement("button");load.type="button";load.textContent="View units and review status";
  load.addEventListener("click",async()=>{
+ if(!activeArticle())return;
  units.textContent="Loading…";
  try{const [a,b]=await Promise.all([
  fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/units",{headers:hostHeaders(),credentials:"omit",cache:"no-store"}),
  fetch("/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/reviews",{headers:hostHeaders(),credentials:"omit",cache:"no-store"})]);
+ if(!activeArticle())return;
  if(!a.ok||!b.ok)throw Error("Host details unavailable");
  const unitData=await a.json(),reviewData=await b.json();
+ if(!activeArticle())return;
  units.replaceChildren();
  const details=document.createElement("p");details.textContent=unitData.length+" configured unit(s) · "+(reviewData.at(-1)?.state||"no publication review")+
  " · publication is controlled by an independent authority.";units.append(details);
@@ -977,23 +999,25 @@ async function loadDrafts(){
  const result=document.createElement("p");result.setAttribute("aria-live","polite");
  form.append(selectLabel,beginLabel,finishLabel,whyLabel,submit,result);
  form.addEventListener("submit",async event=>{
- event.preventDefault();
+ event.preventDefault();if(!activeArticle())return;
  const start=new Date(begin.value),end=new Date(finish.value);
  if(!Number.isFinite(start.valueOf())||!Number.isFinite(end.valueOf())||start>=end){result.textContent="Enter a valid future date interval.";return;}
  result.textContent="Applying calendar block…";
  try{const route="/v1/bnb/account/properties/"+encodeURIComponent(item.id)+"/calendar/blocks?unit_id="+encodeURIComponent(select.value);
  const r=await fetch(route,{method:"POST",headers:hostHeaders(),credentials:"omit",
  body:JSON.stringify({start:start.toISOString(),end:end.toISOString(),reason:why.value,expected_version:item.version})});
+ if(!sameSession())return;
  if(!r.ok)throw Error("Calendar block rejected ("+r.status+"). Refresh to resolve conflicts.");
  result.textContent="Calendar block recorded.";await loadDrafts();
- }catch(e){result.textContent=e.message;}
+ }catch(e){if(activeArticle())result.textContent=e.message;}
  });
  units.append(form);
  }
- }catch{units.textContent="Host details unavailable.";}
- });article.append(h,meta,editor,load,units);out.append(article);
+ }catch{if(activeArticle())units.textContent="Host details unavailable.";}
+ });article.append(h,meta,editor,load,units);fragment.append(article);
  }
- }catch(e){out.textContent=e.message;}
+ if(current())out.replaceChildren(fragment);
+ }catch(e){if(current())out.textContent=e.message;}
 }
 async function loadBookingInbox(role="host"){
  const view=document.querySelector(role==="guest"?"#guest-booking-inbox":"#booking-inbox");

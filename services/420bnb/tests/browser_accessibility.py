@@ -266,9 +266,63 @@ with sync_playwright() as p:
     expect(guest).not_to_contain_text("Payouts suspended.")
     session.locator('[data-nav="host"]').click()
     session.get_by_role("button",name="Refresh drafts").click()
-    expect(session.get_by_role("heading",name="Draft cabin")).to_have_count(1)
-    expect(session.get_by_label("Minimum stay in nights")).to_have_count(1)
-    expect(session.get_by_label("Cleaning fee in currency minor units")).to_have_count(1)
+    drafts=session.locator("#host-drafts")
+    expect(drafts.get_by_role("heading",name="Draft cabin",exact=True)).to_have_count(1)
+    expect(drafts.get_by_label("Minimum stay in nights")).to_have_count(1)
+    expect(drafts.get_by_label("Cleaning fee in currency minor units")).to_have_count(1)
+    # Deliberately resolve overlapping GETs in reverse order and then resolve
+    # a pending private response after signing out and authenticating again.
+    held=[]
+    endpoint="http://bnb.test/v1/bnb/account/properties"
+    def hold_drafts(route):
+        assert route.request.method=="GET"
+        held.append(route)
+    def wait_held(n):
+        for _ in range(100):
+            if len(held)>=n:return
+            session.wait_for_timeout(25)
+        raise AssertionError("Expected held draft request")
+    def answer(index,title,status=200):
+        held[index].fulfill(status=status,json=[{"id":listing_id,"title":title,
+            "public_region":"Prairies","status":"draft","version":1}])
+    session.route(endpoint,hold_drafts)
+    refresh=session.locator("#load-drafts")
+    refresh.click()
+    wait_held(1)
+    refresh.click()
+    wait_held(2)
+    answer(1,"Newest private draft")
+    expect(drafts.get_by_role("heading",name="Newest private draft",exact=True)).to_have_count(1)
+    answer(0,"Stale private draft")
+    # Await actual promise completion and paint before asserting absence.
+    session.wait_for_load_state("networkidle")
+    expect(drafts.get_by_role("heading")).to_have_count(1)
+    expect(drafts).not_to_contain_text("Stale private draft")
+    expect(drafts.get_by_label("Minimum stay in nights")).to_have_count(1)
+    refresh.click()
+    wait_held(3)
+    session.locator("#sign-out").click()
+    answer(2,"Signed out private draft")
+    session.wait_for_load_state("networkidle")
+    expect(drafts).to_be_empty()
+    session.get_by_label("420Identity signed session token (held only in memory; never saved)").fill("test-fixture-only")
+    session.get_by_role("button",name="Verify session").click()
+    expect(refresh).to_be_enabled()
+    refresh.click()
+    wait_held(4)
+    session.locator("#sign-out").click()
+    session.get_by_label("420Identity signed session token (held only in memory; never saved)").fill("test-fixture-only")
+    session.get_by_role("button",name="Verify session").click()
+    expect(refresh).to_be_enabled()
+    refresh.click()
+    wait_held(5)
+    answer(4,"Current session draft")
+    expect(drafts.get_by_role("heading",name="Current session draft",exact=True)).to_have_count(1)
+    answer(3,"Previous session draft",403)
+    session.wait_for_load_state("networkidle")
+    expect(drafts.get_by_role("heading",name="Current session draft",exact=True)).to_have_count(1)
+    expect(drafts).not_to_contain_text("Cannot load private drafts")
+    session.unroute(endpoint,hold_drafts)
     session.get_by_role("button",name="Clear session").click()
     expect(session.get_by_role("button",name="Save unpublished draft")).to_be_disabled()
     expect(session.locator("#host-workspace")).to_be_empty()

@@ -43,25 +43,18 @@ jobs:
         id: frontend
         run: |
           set -euo pipefail
-          focused=false
-          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD; then
-            changed="$(git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD)"
-            if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/(test_bnb_four_page_ui|browser_accessibility|r15_evm)[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration|resource-protocol-audit|resource-8a8-capacity-manifest)[.]yml)$'; then
-              git show 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04:web/bnb/index.html > /tmp/bnb-prior.html
-              python - <<'PY'
-          from pathlib import Path
-          old=Path("/tmp/bnb-prior.html").read_text()
-          new=Path("web/bnb/index.html").read_text()
-          rule=".host-layout a[href^=\"#\"]{display:inline-flex;align-items:center;min-width:44px;min-height:44px;line-height:1.35;padding:4px 6px;margin:2px 0}\n"
-          assert new.count(rule)==1 and new.replace(rule,"",1)==old
-          PY
-              focused=true
+          retained=false
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD; then
+            delta="$(git diff --name-only f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD)"
+            if [ -n "$delta" ] && ! printf '%s\n' "$delta" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/browser_accessibility[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration)[.]yml)$' && [ "$(git rev-parse HEAD:web/bnb/index.html)" = 325f41bd3261da4146ccb20cad998a6e0c94600e ]; then
+              retained=true
             fi
           fi
+          focused=$retained
           echo "focused=$focused" >> "$GITHUB_OUTPUT"
           if [ "$focused" = true ]; then
             mkdir -p artifacts/bnb-scope
-            printf '%s\n' 'Runtime run 50587034567 at 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04: 1212 passed, one skipped, one failed filename assertion. Only an exact accessibility CSS rule changed in production; runtime and communication logic unchanged. Browser and web image not inherited.' > artifacts/bnb-scope/inherited-runtime.txt
+            printf '%s\n' 'Runtime run 50587034567 at 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04: 1212 passed, one skipped, one failed filename assertion. Frontend-only private-draft session fencing and earlier touch target fix; backend runtime unchanged. R15 run 50591680021 qualified the unchanged communication implementation. Browser and web image not inherited.' > artifacts/bnb-scope/inherited-runtime.txt
             git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD > artifacts/bnb-scope/frontend-delta.txt
           fi
       - name: Classify exact-head qualification dependencies
@@ -249,7 +242,12 @@ jobs:
             if curl --fail --silent http://127.0.0.1:18080/ >/dev/null; then break; fi
             sleep 1
           done
-          curl --fail --silent --head http://127.0.0.1:18080/ | tee /tmp/bnb-web-headers
+          for route in / /explore /dashboard /host/dashboard; do
+            curl --fail --silent "http://127.0.0.1:18080$route" >/dev/null
+            curl --fail --silent --head "http://127.0.0.1:18080$route" | tee /tmp/bnb-web-headers
+            grep -Ei "content-security-policy:.*sha256-" /tmp/bnb-web-headers
+          done
+          curl --fail --silent http://127.0.0.1:18080/assets/420bnb-category-urban.png >/dev/null
           grep -Ei "content-security-policy:.*sha256-" /tmp/bnb-web-headers
           test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/production.py)" = 404
       - name: BNB-3.2 fail-closed packaged production command

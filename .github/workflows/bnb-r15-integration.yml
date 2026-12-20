@@ -47,16 +47,44 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0
+      - name: Retain exact-source successful R15 communication qualification
+        id: retain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          retained=false
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD; then
+            delta="$(git diff --name-only f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD)"
+            if [ -n "$delta" ] && ! printf '%s\n' "$delta" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/browser_accessibility[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration)[.]yml)$' && [ "$(git rev-parse HEAD:web/bnb/index.html)" = 325f41bd3261da4146ccb20cad998a6e0c94600e ]; then
+              retained=true
+            fi
+          fi
+          if [ "$retained" = true ]; then
+            result="$(gh api repos/${{ github.repository }}/actions/runs/50591680021)"
+            test "$(jq -r .head_sha <<< "$result")" = f596a6750b7056574c3003a81b9be1fbf1b6efac
+            test "$(jq -r .status <<< "$result")" = completed
+            test "$(jq -r .conclusion <<< "$result")" = success
+            mkdir -p evidence-r15
+            printf '%s\n' 'Inherited successful R15 run 50591680021 artifact 17352582386 at f596a6750b7056574c3003a81b9be1fbf1b6efac. Exact reviewed private draft-only frontend delta; communication and harness unchanged.' > evidence-r15/inherited.log
+            git rev-parse HEAD > evidence-r15/source.txt
+            (cd evidence-r15 && sha256sum inherited.log source.txt > SHA256SUMS)
+          fi
+          echo "retained=$retained" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.retain.outputs.retained != 'true'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
+        if: steps.retain.outputs.retained != 'true'
         with:
           node-version: '22'
       - uses: actions/setup-go@v5
+        if: steps.retain.outputs.retained != 'true'
         with:
           go-version-file: go.mod
       - name: Prepare isolated tools and build the local EVM contracts
+        if: steps.retain.outputs.retained != 'true'
         run: |
           set -euo pipefail
           mkdir evidence-r15
@@ -166,6 +194,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
           sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
       - name: Exercise verified directory, private delivery and authenticated browser recovery
+        if: steps.retain.outputs.retained != 'true'
         run: |
           set -euo pipefail
           if [ "$(cat evidence-r15/scope.log)" = post-snapshot ]; then

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,article7ScoringReview,placement,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,article7OccupationFrom,article7ScoringReview,placement,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -253,4 +253,20 @@ test('Article 7 strict replacement proof closes recursive double-ko obligations'
   assert.equal(article7Proof(b,p,fixed),want,id+' '+p+' integrated');
   assert.equal(article7BestFirstProof(b,p,Array(361).fill(false),true),'unknown','open boundary');
  }
+});
+
+test('Article 7 occupation continuation uses exact board and bounded work',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ const f=corpus.positions.find(x=>x.id==='6'),b=Array(361).fill(0),fixed=Array(361).fill(false);
+ f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+ for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+ const m=article7LocalModel(b,6,fixed);
+ // Exact compact boards reached in the long-life recursive search:
+ // no black stones remain; white must prevent any surviving invasion.
+ const shared={work:0,limit:300000,good:new Set()};
+ assert.equal(article7OccupationFrom(m,[0n,0x1c87n],0,[0n,0n],shared),true);
+ assert.equal(article7OccupationFrom(m,[0n,0x4e0n],0,[0n,0n],shared),true);
+ assert.ok(shared.work<=shared.limit);
+ assert.equal(article7OccupationFrom(m,[0n,0x1c87n],0,[0n,0n],{work:0,limit:0,good:new Set()}),false);
+ assert.equal(article7OccupationFrom(null,[0n,0n],0,[0n,0n]),false);
 });

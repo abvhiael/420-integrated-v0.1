@@ -232,3 +232,18 @@ func TestGO3StrictReplacementProof(t *testing.T){
   }
  }
 }
+
+func TestGO3OccupationContinuation(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{if f.ID!="6"{continue};b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  m:=goArticle7LocalModel(b,6,fixed);shared:=&goOccupationBudget{limit:300000,good:map[goOccupationState]bool{}}
+  for _,white:=range []uint64{0x1c87,0x4e0}{if !goArticle7OccupationFrom(m,[2]uint64{0,white},0,[2]uint64{},shared){t.Fatal("occupation continuation",white)}}
+  if shared.work>shared.limit{t.Fatal("budget exceeded")}
+  if goArticle7OccupationFrom(m,[2]uint64{0,0x1c87},0,[2]uint64{},&goOccupationBudget{limit:0,good:map[goOccupationState]bool{}}){t.Fatal("exhausted budget")}
+  if goArticle7OccupationFrom(nil,[2]uint64{},0,[2]uint64{},nil){t.Fatal("missing closed region")}
+  return
+ };t.Fatal("missing official example 6")
+}

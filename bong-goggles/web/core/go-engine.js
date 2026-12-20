@@ -490,13 +490,20 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obl
  // cannot certify an uncapturable replacement. A larger goal offers
  // more defender choices, so its closed disproof covers a subset.
  const pending=first.deps.slice(),seen=new Map();let work=first.nodes,checked=0;
+ const occupation={work:0,limit:300000,good:new Set()};
  for(const a of pending){
   const k=a.b.join(',')+','+a.t+','+a.k.join(','),old=seen.get(k)||[];
   if(old.some(g=>(g&a.g)===a.g))continue;
   if(++checked>obligationLimit||work>600000)return 'unknown';
   seen.set(k,[...old.filter(g=>(g&a.g)!==g),a.g]);
   const result=solve(a);work+=result.nodes;
-  if(result.status!=='dead'||work>600000)return 'unknown';
+  if(work>600000)return 'unknown';
+  if(result.status!=='dead'){
+   // No defender stones remain. Prove that every invasion/replacement
+   // can be eliminated by finite occupation. Failure is still unknown.
+   if(!a.b[color]&&result.status==='unknown'&&article7OccupationFrom(m,a.b,a.t,a.k,occupation))continue;
+   return 'unknown';
+  }
   pending.push(...result.deps);
  }
  return 'dead';
@@ -508,7 +515,14 @@ export function confirmationPlacement(board,actor,p,bans){const a=placement({boa
 // Sufficient death proof: force irreversible occupation of a closed region.
 // No replacement stone there can survive. Search exhaustion is not a verdict.
 export function article7PermanentOccupationProof(board,p,fixed){
- const m=article7LocalModel(board,p,fixed);if(!m||m.bits.length>30)return false;
+ const m=article7LocalModel(board,p,fixed);
+ return m?article7OccupationFrom(m,m.start,1-m.color,[0n,0n]):false;
+}
+// A finite permanent-occupation certificate can discharge a replacement
+// continuation independently of the recursive proof-number search.
+// The optional shared budget belongs to one compact model/query only.
+export function article7OccupationFrom(m,initial,actor,bans,shared=null){
+ if(!m||m.bits.length>30)return false;
  const {color,bits,start,spread,chain,count,move,bound}=m,attacker=1-color,all=(1n<<BigInt(bits.length))-1n;
  if(!bound[attacker])return false;
  const target=start[color]&-start[color];
@@ -522,9 +536,9 @@ export function article7PermanentOccupationProof(board,p,fixed){
   return active;
  }
  function prove(style,limit){
-  let work=0;const good=new Set(),bad=new Set(),stack=new Set(),cache=new Map();
+  let work=0;const good=shared?.good??new Set(),bad=new Set(),stack=new Set(),cache=new Map();
   function read(b,t,k,depth){
-   if(++work>limit)return false;
+   if(++work>limit||(shared&&++shared.work>shared.limit))return false;
    const solid=chain(b[attacker],b[attacker]&bound[attacker]);
    if(solid===all)return true;
    if(b[color]&bound[color])return false;
@@ -569,10 +583,10 @@ export function article7PermanentOccupationProof(board,p,fixed){
    }
    stack.delete(key);if(ok)good.add(key);else bad.add(dk);return ok;
   }
-  for(let d=8;d<=100&&work<limit;d+=8)if(read(start,attacker,[0n,0n],d))return true;
+  for(let d=8;d<=100&&work<limit&&(!shared||shared.work<shared.limit);d+=8)if(read(initial,actor,bans,d))return true;
   return false;
  }
- return prove(0,75000)||prove(1,100000)||prove(2,100000);
+ return shared?prove(2,300000):prove(0,75000)||prove(1,100000)||prove(2,100000);
 }
 
 // A known Article 7 verdict must agree with the proposal before either

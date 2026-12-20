@@ -424,23 +424,34 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
  // Goal subsumption is valid only at an identical board, turn and ko
  // state. Exhaustion or an open dependency fails closed as unknown.
  pending:=append([]continuation{},first.deps...);seen:=map[position][]uint64{};work,checked:=first.nodes,0
+ occupation:=&goOccupationBudget{limit:300000,good:map[goOccupationState]bool{}}
  for i:=0;i<len(pending);i++{a:=pending[i];old:=seen[a.pos];covered:=false
   for _,g:=range old{if g&a.goal==a.goal{covered=true;break}};if covered{continue}
   checked++;if checked>obligationLimit||work>600000{return "unknown"}
   next:=[]uint64{};for _,g:=range old{if g&a.goal!=g{next=append(next,g)}};seen[a.pos]=append(next,a.goal)
-  result:=solve(&a);work+=result.nodes;if result.status!="dead"||work>600000{return "unknown"};pending=append(pending,result.deps...)
+  result:=solve(&a);work+=result.nodes;if work>600000{return "unknown"}
+  if result.status!="dead"{if a.pos.b[color]==0&&result.status=="unknown"&&goArticle7OccupationFrom(m,a.pos.b,a.pos.t,a.pos.k,occupation){continue};return "unknown"}
+  pending=append(pending,result.deps...)
  }
  return "dead"
 }
 
 // Forced permanent occupation is a sufficient death certificate. Every
 // opponent response must admit finite progress; exhaustion proves nothing.
+type goOccupationState struct{b,k [2]uint64;t int}
+type goOccupationBudget struct{work,limit int;good map[goOccupationState]bool}
 func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
- m:=goArticle7LocalModel(board,p,fixed);if m==nil||len(m.bits)>30{return false}
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil{return false}
+ return goArticle7OccupationFrom(m,m.start,1-m.color,[2]uint64{},nil)
+}
+// Discharge a continuation using the actual board, actor and ko state.
+// Only a finite permanent-occupation proof establishes death.
+func goArticle7OccupationFrom(m *goLocalModel,initial [2]uint64,actor int,bans [2]uint64,shared *goOccupationBudget)bool{
+ if m==nil||len(m.bits)>30{return false}
  color,bits,start,spread,chain,move,bound:=m.color,m.bits,m.start,m.spread,m.chain,m.move,m.bound
  attacker:=1-color;all:=(uint64(1)<<len(bits))-1
  if bound[attacker]==0{return false};target:=start[color]&-start[color]
- type state struct{b,k [2]uint64;t int}
+ type state=goOccupationState
  type depthKey struct{s state;depth int}
  type edge struct{b,k [2]uint64;rank int}
  // Permanently separated components with monotone completion need no
@@ -451,10 +462,10 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
   return active
  }
  prove:=func(style,limit int)bool{
-  work:=0;good,stack:=map[state]bool{},map[state]bool{};bad:=map[depthKey]bool{};cache:=map[state][]edge{}
+  work:=0;good,stack:=map[state]bool{},map[state]bool{};if shared!=nil{good=shared.good};bad:=map[depthKey]bool{};cache:=map[state][]edge{}
   var read func([2]uint64,int,[2]uint64,int)bool
   read=func(b [2]uint64,t int,k [2]uint64,depth int)bool{
-   work++;if work>limit{return false}
+   work++;if work>limit{return false};if shared!=nil{shared.work++;if shared.work>shared.limit{return false}}
    solid:=chain(b[attacker],b[attacker]&bound[attacker])
    if solid==all{return true};if b[color]&bound[color]!=0{return false}
    remaining:=all&^solid
@@ -499,8 +510,8 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
    }
    delete(stack,key);if success{good[key]=true}else{bad[dk]=true};return success
   }
-  for d:=8;d<=100&&work<limit;d+=8{if read(start,attacker,[2]uint64{},d){return true}}
+  for d:=8;d<=100&&work<limit&&(shared==nil||shared.work<shared.limit);d+=8{if read(initial,actor,bans,d){return true}}
   return false
  }
- return prove(0,75000)||prove(1,100000)||prove(2,100000)
+ if shared!=nil{return prove(2,300000)};return prove(0,75000)||prove(1,100000)||prove(2,100000)
 }

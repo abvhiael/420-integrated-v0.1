@@ -125,14 +125,14 @@ func TestGO3CompactRecursiveProof(t *testing.T){
 func TestGO3CompactTransitionParity(t *testing.T){
  var corpus struct{Positions []struct{ID string;Rows []string;Context []int;Targets []struct{P int}}}
  raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
- checked,legal,illegal,kos:=0,0,0,0
+ checked,legal,illegal,kos,exact:=0,0,0,0,0
  for _,f:=range corpus.Positions{
   board:=make([]int,361);fixed:=make([]bool,361)
   for y,row:=range f.Rows{for x,v:=range row{if v=='B'{board[y*19+x]=1}else if v=='W'{board[y*19+x]=2}}}
   for _,p:=range f.Context{g,_:=goGroup(board,p);for _,q:=range g{fixed[q]=true}}
   regions:=map[int]bool{}
   for _,target:=range f.Targets{
-   m:=goArticle7LocalModel(board,target.P,fixed);if m==nil||regions[m.reg[0]]{continue};regions[m.reg[0]]=true
+   m:=goArticle7LocalModelMode(board,target.P,fixed,true);if m==nil{continue};if f.ID=="18"&&(target.P==5||target.P==81||target.P==99){if !m.exactBoundary||goArticle7LocalModel(board,target.P,fixed)!=nil{t.Fatal("expected exact boundary fallback",target.P)};exact++};if regions[m.reg[0]]{continue};regions[m.reg[0]]=true
    compare:=func(actual []int,bits [2]uint64){
     for turn:=1;turn<=2;turn++{for i,p:=range m.reg{
      s:=GoState{Board:actual,Turn:turn,Ko:-1,Captures:[]int{0,0}}
@@ -151,6 +151,7 @@ func TestGO3CompactTransitionParity(t *testing.T){
    for turn:=1;turn<=2;turn++{for i,p:=range m.reg{a:=m.move(m.start,turn-1,i);if a==nil{continue};s:=GoState{Board:board,Turn:turn,Ko:-1,Captures:[]int{0,0}};if err:=goPlace(&s,p);err!=nil{t.Fatal(err)};compare(s.Board,a.b)}}
   }
  }
+ if exact!=3{t.Fatal("missing exact boundary targets",exact)}
  if checked<=5000||legal==0||illegal==0||kos==0{t.Fatal("insufficient transition coverage",checked,legal,illegal,kos)}
  t.Logf("Compact transition comparisons %d legal %d illegal %d ko %d",checked,legal,illegal,kos)
 }

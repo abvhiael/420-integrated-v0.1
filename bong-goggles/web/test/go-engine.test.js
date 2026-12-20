@@ -124,14 +124,15 @@ test('Article 7 compact recursive proof certifies replacement and forced death',
 
 test('Article 7 compact transitions match canonical capture suicide and ko',async()=>{
  const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
- let checked=0,legal=0,illegal=0,kos=0;
+ let checked=0,legal=0,illegal=0,kos=0,exact=0;
  for(const f of corpus.positions){
   const board=Array(361).fill(0),fixed=Array(361).fill(false);
   f.rows.forEach((row,y)=>[...row].forEach((v,x)=>board[y*19+x]=v==='B'?1:v==='W'?2:0));
   for(const p of f.context)for(const q of group(board,p).stones)fixed[q]=true;
   const regions=new Set();
   for(const target of f.targets){
-   const m=article7LocalModel(board,target.p,fixed);if(!m)continue;
+   const m=article7LocalModel(board,target.p,fixed,true);if(!m)continue;
+   if(f.id==='18'&&[5,81,99].includes(target.p)){assert.equal(m.exactBoundary,true);assert.equal(article7LocalModel(board,target.p,fixed),null);exact++;}
    const key=m.reg.join(',');if(regions.has(key))continue;regions.add(key);
    const compare=(actual,bits)=>{
     for(const turn of [1,2])for(let i=0;i<m.reg.length;i++){
@@ -156,7 +157,7 @@ test('Article 7 compact transitions match canonical capture suicide and ko',asyn
    }
   }
  }
- assert.ok(checked>5000&&legal>0&&illegal>0&&kos>0);
+ assert.ok(checked>5000&&legal>0&&illegal>0&&kos>0);assert.equal(exact,3,'all previously excluded example 18 targets');
  console.log('Compact transition comparisons',checked,'legal',legal,'illegal',illegal,'ko',kos);
 });
 

@@ -243,17 +243,17 @@ function article7TacticalProof(board,p,fixed){
 // A back edge discharges a safety obligation only within the current
 // proof tree. Every attack response must succeed; failed capture-only
 // searches do not prove death, because replacement may establish life.
-export function article7LocalModel(board,p,fixed){
+export function article7LocalModel(board,p,fixed,allowExactBoundary=false){
  if(!point(p)||!board[p]||fixed[p])return null;
  const color=board[p]-1,reg=[p],seen=new Set(reg);
  for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return null}
  reg.sort((a,b)=>a-b);
- const checked=new Set();
+ const checked=new Set();let exactBoundary=false;
  for(const x of reg)for(const q of adj(x))if(fixed[q]&&!checked.has(q)){
   if(!board[q])return null;
   const g=group(board,q);
   for(const n of g.stones){if(!fixed[n])return null;checked.add(n)}
-  if(!g.liberties.some(n=>!seen.has(n)))return null;
+  if(!g.liberties.some(n=>!seen.has(n))){if(!allowExactBoundary)return null;exactBoundary=true;}
  }
  const ix=new Map(reg.map((p,i)=>[p,i])),bits=reg.map((_,i)=>1n<<BigInt(i));
  const bitIndex=new Map(bits.map((b,i)=>[b,i]));
@@ -263,11 +263,20 @@ export function article7LocalModel(board,p,fixed){
   if(board[reg[i]])start[board[reg[i]]-1]|=bits[i];
   for(const q of adj(reg[i]))if(fixed[q])bound[board[q]-1]|=bits[i];
  }
- const target=bits[ix.get(p)];
+ const target=bits[ix.get(p)],base=exactBoundary?board.slice():null;
  function spread(m){let n=0n;while(m){const bit=m&-m;n|=adjm[bitIndex.get(bit)];m-=bit}return n}
  function chain(s,p){let g=p;for(;;){const n=g|(spread(g)&s);if(n===g)return g;g=n}}
  function count(m){let n=0;while(m){m&=m-1n;n++}return n}
  function move(s,t,i){
+  // No imaginary liberties for an established boundary whose liberties
+  // all lie in the region. Use exact canonical physical placement.
+  if(exactBoundary){
+   const b=base.slice();for(let j=0;j<reg.length;j++)b[reg[j]]=s[0]&bits[j]?1:s[1]&bits[j]?2:0;
+   let a;try{a=placement({board:b,turn:t+1,ko:-1},reg[i])}catch{return null}
+   if(a.removed.some(q=>!ix.has(q))||(a.ko>=0&&!ix.has(a.ko)))return null;
+   const out=[0n,0n];for(let j=0;j<reg.length;j++)if(a.board[reg[j]])out[a.board[reg[j]]-1]|=bits[j];
+   return {b:out,removed:a.removed.reduce((mask,q)=>mask|bits[ix.get(q)],0n),ko:a.ko<0?0n:bits[ix.get(a.ko)]};
+  }
   const bit=bits[i];if((s[0]|s[1])&bit)return null;
   let a=s[t]|bit,b=s[1-t],removed=0n;
   for(let m=adjm[i]&b;m;m&=m-1n){const bit=m&-m;if(!(b&bit))continue;
@@ -286,7 +295,7 @@ export function article7LocalModel(board,p,fixed){
   for(let i=0;i<bits.length;i++)if(!((b[0]|b[1])&bits[i])&&!(adjm[i]&~g)&&!(bits[i]&bound[1-color])&&(adjm[i]&g)&&++eyes>=2)return true;
   return false;
  }
- return {color,reg,bits,start,target,spread,chain,count,move,stable,bound};
+ return {color,reg,bits,start,target,spread,chain,count,move,stable,bound,exactBoundary};
 }
 export function article7NoncaptureProof(board,p,fixed){
  const model=article7LocalModel(board,p,fixed);if(!model)return false;
@@ -334,7 +343,7 @@ export function article7NoncaptureProof(board,p,fixed){
 // that cross the two obligations remain unresolved, never guessed.
 // A cached certificate must have discharged every ancestor dependency.
 export function article7RecursiveLocalProof(board,p,fixed){
- const model=article7LocalModel(board,p,fixed);if(!model)return 'unknown';
+ const model=article7LocalModel(board,p,fixed,true);if(!model)return 'unknown';
  const {color,bits,start,target:root,spread,chain,count,move,stable}=model;
  const moveCache=new Map();
  function moves(b,t,k){
@@ -399,7 +408,7 @@ export function article7RecursiveLocalProof(board,p,fixed){
 // The tree retains ancestor identity rather than merging histories;
 // therefore a discharged cycle refers to a concrete ancestor obligation.
 export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obligationLimit=1024){
- const m=article7LocalModel(board,p,fixed);if(!m||(strictReplacement&&m.bits.length>30))return 'unknown';
+ const m=article7LocalModel(board,p,fixed,true);if(!m||(strictReplacement&&m.bits.length>30))return 'unknown';
  const {color,bits,start,target:root,spread,chain,count,move,stable,bound}=m;
  // Separate each committed replacement into a finite capture proof.
  // Capturing it creates a recursive continuation obligation, which
@@ -522,7 +531,7 @@ export function article7PermanentOccupationProof(board,p,fixed){
 // continuation independently of the recursive proof-number search.
 // The optional shared budget belongs to one compact model/query only.
 export function article7OccupationFrom(m,initial,actor,bans,shared=null){
- if(!m||m.bits.length>30)return false;
+ if(!m||m.exactBoundary||m.bits.length>30)return false;
  const {color,bits,start,spread,chain,count,move,bound}=m,attacker=1-color,all=(1n<<BigInt(bits.length))-1n;
  if(!bound[attacker])return false;
  const target=start[color]&-start[color];

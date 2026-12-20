@@ -179,6 +179,7 @@ func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
 // loss is not an Article 7 death verdict.
 type goLocalPlacement struct{b [2]uint64;removed,ko uint64}
 type goLocalModel struct{
+ exactBoundary bool
  color int
  reg []int
  bits []uint64
@@ -190,24 +191,37 @@ type goLocalModel struct{
  move func([2]uint64,int,int)*goLocalPlacement
  stable func([2]uint64,uint64)bool
 }
-func goArticle7LocalModel(board []int,p int,fixed []bool)*goLocalModel{
+func goArticle7LocalModel(board []int,p int,fixed []bool)*goLocalModel{return goArticle7LocalModelMode(board,p,fixed,false)}
+func goArticle7LocalModelMode(board []int,p int,fixed []bool,allowExactBoundary bool)*goLocalModel{
  if !goPointValid(p)||board[p]==0||fixed[p]{return nil}
  color:=board[p]-1;reg:=[]int{p};seen:=map[int]bool{p:true}
  for i:=0;i<len(reg);i++{for _,y:=range goAdj(reg[i]){if !fixed[y]&&!seen[y]{seen[y]=true;reg=append(reg,y);if len(reg)>60{return nil}}}}
- sort.Ints(reg);checked:=map[int]bool{}
+ sort.Ints(reg);checked:=map[int]bool{};exactBoundary:=false
  for _,x:=range reg{for _,q:=range goAdj(x){
   if !fixed[q]||checked[q]{continue};if board[q]==0{return nil}
   stones,lib:=goGroup(board,q)
   for _,n:=range stones{if !fixed[n]{return nil};checked[n]=true}
-  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{return nil}
+  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{if !allowExactBoundary{return nil};exactBoundary=true}
  }}
  ix:=map[int]int{};bits:=make([]uint64,len(reg));adjm:=make([]uint64,len(reg));bound,start:=[2]uint64{},[2]uint64{}
  for i,p:=range reg{ix[p]=i;bits[i]=uint64(1)<<i}
  for i,p:=range reg{if board[p]!=0{start[board[p]-1]|=bits[i]};for _,q:=range goAdj(p){if j,ok:=ix[q];ok{adjm[i]|=bits[j]}else if fixed[q]{bound[board[q]-1]|=bits[i]}}}
- target:=bits[ix[p]]
+ target:=bits[ix[p]];var base []int;if exactBoundary{base=append([]int{},board...)}
  spread:=func(m uint64)uint64{var n uint64;for m!=0{j:=mathbits.TrailingZeros64(m);n|=adjm[j];m&=m-1};return n}
  chain:=func(s,p uint64)uint64{g:=p;for{n:=g|(spread(g)&s);if n==g{return g};g=n}}
  move:=func(s [2]uint64,t,i int)*goLocalPlacement{
+  // Use canonical legality rather than assuming external liberties.
+  if exactBoundary{
+   b:=append([]int{},base...)
+   for j,q:=range reg{b[q]=0;if s[0]&bits[j]!=0{b[q]=1}else if s[1]&bits[j]!=0{b[q]=2}}
+   st:=GoState{Board:b,Turn:t+1,Ko:-1,Captures:[]int{0,0}}
+   if goPlace(&st,reg[i])!=nil{return nil}
+   for q,v:=range b{if _,ok:=ix[q];!ok&&st.Board[q]!=v{return nil}}
+   out:=&goLocalPlacement{}
+   for j,q:=range reg{v:=st.Board[q];if v!=0{out.b[v-1]|=bits[j]};if b[q]==2-t&&v==0{out.removed|=bits[j]}}
+   if st.Ko>=0{j,ok:=ix[st.Ko];if !ok{return nil};out.ko=bits[j]}
+   return out
+  }
   bit:=bits[i];if (s[0]|s[1])&bit!=0{return nil}
   a,b,removed:=s[t]|bit,s[1-t],uint64(0)
   for m:=adjm[i];m!=0;m&=m-1{j:=mathbits.TrailingZeros64(m);if b&bits[j]==0{continue};g:=chain(b,bits[j]);if g&bound[1-t]==0&&spread(g)&^(a|b)==0{b&=^g;removed|=g}}
@@ -222,7 +236,7 @@ func goArticle7LocalModel(board []int,p int,fixed []bool)*goLocalModel{
   g:=chain(b[color],target);if g&bound[color]!=0{return true}
   eyes:=0;for i,bit:=range bits{if (b[0]|b[1])&bit==0&&adjm[i]&^g==0&&bit&bound[1-color]==0&&adjm[i]&g!=0{eyes++;if eyes>=2{return true}}};return false
  }
- return &goLocalModel{color:color,reg:reg,bits:bits,bound:bound,start:start,target:target,spread:spread,chain:chain,move:move,stable:stable}
+ return &goLocalModel{exactBoundary:exactBoundary,color:color,reg:reg,bits:bits,bound:bound,start:start,target:target,spread:spread,chain:chain,move:move,stable:stable}
 }
 func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
  m:=goArticle7LocalModel(board,p,fixed);if m==nil{return false}
@@ -266,7 +280,7 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
 }
 
 func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
- m:=goArticle7LocalModel(board,p,fixed);if m==nil{return "unknown"}
+ m:=goArticle7LocalModelMode(board,p,fixed,true);if m==nil{return "unknown"}
  color,bits,start,root,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
  type position struct{b,k [2]uint64;t int}
  type obligation struct{pos position;target,goal uint64}
@@ -338,7 +352,7 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
 func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{return goArticle7BestFirstProofMode(board,p,fixed,false)}
 func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplacement bool)string{return goArticle7BestFirstProofWithLimit(board,p,fixed,strictReplacement,1024)}
 func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictReplacement bool,obligationLimit int)string{
- m:=goArticle7LocalModel(board,p,fixed);if m==nil||(strictReplacement&&len(m.bits)>30){return "unknown"}
+ m:=goArticle7LocalModelMode(board,p,fixed,true);if m==nil||(strictReplacement&&len(m.bits)>30){return "unknown"}
  color,bits,start,root,spread,chain,move,stable,bound:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable,m.bound
  // A committed replacement capture introduces a recursive continuation.
  // The outer solver must close all such obligations before proving death.
@@ -447,7 +461,7 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
 // Discharge a continuation using the actual board, actor and ko state.
 // Only a finite permanent-occupation proof establishes death.
 func goArticle7OccupationFrom(m *goLocalModel,initial [2]uint64,actor int,bans [2]uint64,shared *goOccupationBudget)bool{
- if m==nil||len(m.bits)>30{return false}
+ if m==nil||m.exactBoundary||len(m.bits)>30{return false}
  color,bits,start,spread,chain,move,bound:=m.color,m.bits,m.start,m.spread,m.chain,m.move,m.bound
  attacker:=1-color;all:=(uint64(1)<<len(bits))-1
  if bound[attacker]==0{return false};target:=start[color]&-start[color]

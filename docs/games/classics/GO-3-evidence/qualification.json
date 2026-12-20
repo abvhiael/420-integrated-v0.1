@@ -2,7 +2,7 @@
   "phase": "GO-3",
   "status": "PARTIALLY QUALIFIED — NOT CLOSED",
   "pr": 1728,
-  "implementationHead": "6e354b902576b7a710917ff60ccb876eba387cd2",
+  "implementationHead": "249ef7cce1251500a5c6b853856b10da5a031515",
   "unitQualifiedHead": "4d89c523a7c7296e1314b6acd3f298e344422f2b",
   "evidence": {
     "unit": {
@@ -47,6 +47,60 @@
         "source-sha.txt": "48d7cf9f4385add31505b8e7d7a5d1776b3e3116817ee8029c4498385a2e4bc3",
         "SHA256SUMS": "38a21354b30ec5400f1b6a766d28bf663dda5d3b2956f493f4af7536769cf009"
       }
+    },
+    "followup": {
+      "run": 50554658631,
+      "checkedOutHead": "c3a8386c8ba24639ee175fcc39f7a5b52eb1960c",
+      "archiveId": 17336745619,
+      "archiveGitBlob": "9fc9590a319d90a07761ed99dcea0d3d794e1b36",
+      "sha256": "51cdf4f9dda0e5534a8656f253cdc61b2471cc6f1198f66aaf54611287f92476",
+      "states": 18
+    },
+    "official": {
+      "run": 50557690292,
+      "checkedOutHead": "d60d57ca2cf4404617d762a11f693edadfea033d",
+      "archiveId": 17337304961,
+      "archiveGitBlob": "80825f1c8847e74433d2378efb7dc26e9894caf7",
+      "sha256": "2c91e14f39da11e66518372ed2a35e446c9c6d1024b8166b076c5a0e7f67fc56",
+      "states": 21,
+      "referenceProven": 1,
+      "unknown": 111,
+      "strictGate": false
+    },
+    "intermediate": {
+      "run": 50567829843,
+      "checkedOutHead": "dc999826e3abdc2120b5b8413fd9e2cbb8580129",
+      "conclusion": "failure",
+      "jsPassed": 7,
+      "jsFailed": 1,
+      "referenceProven": 2,
+      "unknown": 110,
+      "goExecuted": false,
+      "reason": "source checksum transcription error and shell errexit; corrected"
+    },
+    "latest": {
+      "run": 50568448656,
+      "job": 156034547918,
+      "checkedOutHead": "249ef7cce1251500a5c6b853856b10da5a031515",
+      "conclusion": "failure",
+      "states": 25,
+      "previousStatesPreserved": 21,
+      "jsPassed": 4,
+      "jsFailed": 1,
+      "goPassed": 10,
+      "goFailed": 1,
+      "referenceAssertions": 112,
+      "proven": 6,
+      "unknown": 106,
+      "contradictions": 0,
+      "strictGate": "FAIL",
+      "archiveId": 17341834623,
+      "archiveSHA256": "db9625afeb54a6d2bb31e06fed4d8d1b6a019d9ff9c68b74b1b77b3edc6833fd",
+      "archiveBytes": 14913,
+      "internalChecksVerified": 8,
+      "retainedExactExtractedTree": "8834f66eaf2a545c2d1c7a2d4bc2c75ffd991af1",
+      "sourceProvenance": "latest-retained-provenance.json",
+      "sourceFilesVerified": 193
     }
   },
   "scope": {
@@ -56,15 +110,17 @@
       "conservative unconditional life",
       "4096-action legal history",
       "authoritative fixed main-time clock",
-      "untimed and timed PostgreSQL recovery"
+      "untimed and timed PostgreSQL recovery",
+      "25 canonical cross-engine states including official cyclic and replacement witnesses",
+      "seven official Article 8/10 classification fixtures conditional on agreed marks",
+      "terminal journal-capacity and trusted timeout priority"
     ],
     "open": [
-      "complete Article 7(1) capturable-but-alive adjudication and disputed positions",
-      "official Japanese reference positions and life/death corpus",
-      "advanced ladders, capturing races and exceptional cycles beyond retained fixtures",
-      "corrected file-based parity producer execution not yet observed"
+      "106 unresolved mandatory Article 7(1) official reference assertions, including broader recursive and interdependent life/death",
+      "strict reference gate must pass",
+      "merge PR #1728 and formal close only after complete acceptance"
     ],
     "productionActivation": false
   },
-  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload."
+  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP."
 }

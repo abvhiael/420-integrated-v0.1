@@ -1,0 +1,1258 @@
+{
+  "verified": [
+    {
+      "run": 50554658631,
+      "artifact": 17336745619,
+      "archive": "run-50554658631-artifact-17336745619.zip",
+      "sha256": "51cdf4f9dda0e5534a8656f253cdc61b2471cc6f1198f66aaf54611287f92476",
+      "internalChecks": [
+        {
+          "path": "go-parity.json",
+          "sha256": "5c84d443e28088af128cf8d78e14dcebf85b9f6a893458bb7235c85e96021a68"
+        },
+        {
+          "path": "js-parity.json",
+          "sha256": "5c84d443e28088af128cf8d78e14dcebf85b9f6a893458bb7235c85e96021a68"
+        },
+        {
+          "path": "go.log",
+          "sha256": "051270ca73b7c943c712466502106d36bb662ef054de3848a1b6acedb5c19723"
+        },
+        {
+          "path": "js.log",
+          "sha256": "2c959b2e8618633fe3efd82846071dcbd03c60a8a2269ef7dcfd3857f97d6f52"
+        },
+        {
+          "path": "parity.log",
+          "sha256": "ccb95fa5f99438164d04a0cb933931d9262b0c70adfa1c9014fd0cf38e46bfc9"
+        },
+        {
+          "path": "source-sha.txt",
+          "sha256": "91ba62c088e16a97de2483dfae9fb1fb13c59350ee5f14e6ac5c37faad20200c"
+        }
+      ]
+    },
+    {
+      "run": 50557690292,
+      "artifact": 17337304961,
+      "archive": "run-50557690292-artifact-17337304961.zip",
+      "sha256": "2c91e14f39da11e66518372ed2a35e446c9c6d1024b8166b076c5a0e7f67fc56",
+      "internalChecks": [
+        {
+          "path": "go-parity.json",
+          "sha256": "f6caa8fa7622f0deb2ea6114376ce871ae8b7955ec7fb96655158a9af64f909a"
+        },
+        {
+          "path": "go-reference.json",
+          "sha256": "24ee23a6c967f10c2b9531677b25c826e27c1491f48641a8ce3bcf636e352572"
+        },
+        {
+          "path": "go.log",
+          "sha256": "a9b72d7947b6d9e7be675b10e47da861e57f41c7b31dce02f1bd876d1673f2e3"
+        },
+        {
+          "path": "js-parity.json",
+          "sha256": "f6caa8fa7622f0deb2ea6114376ce871ae8b7955ec7fb96655158a9af64f909a"
+        },
+        {
+          "path": "js-reference.json",
+          "sha256": "24ee23a6c967f10c2b9531677b25c826e27c1491f48641a8ce3bcf636e352572"
+        },
+        {
+          "path": "js.log",
+          "sha256": "e55c30ade8ff31ada096702efdb63340fa34744839518a959554a97bd4e48212"
+        },
+        {
+          "path": "parity.log",
+          "sha256": "567b921e3725d38f89dba799adcf69bc9fdcbaa31a9a4cf661ffb45773138568"
+        },
+        {
+          "path": "source-sha.txt",
+          "sha256": "b1df7fc9b5c80b41ea45c2a031a50146ed5667fa03171bbc07045d8eaf4c477f"
+        }
+      ]
+    },
+    {
+      "run": 50555745790,
+      "artifact": 17337136811,
+      "kind": "source-acquisition",
+      "archiveSHA256": "eabdc746d115fad7e02051060cf97ad133611c1c8fbe3233f12c45f175183e03",
+      "sourceCount": 156,
+      "manifest": {
+        "sources": [
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-00.html",
+            "path": "nihonkiin/index.html",
+            "bytes": 36792,
+            "sha256": "3111738baf6ec87ca33af61b01121fee60019d602076e38b42c4597a822167aa"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-01.html",
+            "path": "nihonkiin/shikatsu-01.html",
+            "bytes": 36345,
+            "sha256": "ea5c1873c65b6fe9b79e35ee6f478645af1f0fe82d132525a72d47dc088c6858"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-02.html",
+            "path": "nihonkiin/shikatsu-02.html",
+            "bytes": 35457,
+            "sha256": "7e92b733c2fccf74312b93c012273e1fd303396cc6e0749e0cd4d22a77a93009"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-03.html",
+            "path": "nihonkiin/shikatsu-03.html",
+            "bytes": 36046,
+            "sha256": "f91f776d14519d39bca399057e1182508626416a6f231f91bae7ccc9153cdfa9"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-04.html",
+            "path": "nihonkiin/shikatsu-04.html",
+            "bytes": 35631,
+            "sha256": "9b6eb3d5f9f7ef4f694e6c36ecc63ee3f3acaf999e277e46dc045a451f60774c"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-05.html",
+            "path": "nihonkiin/shikatsu-05.html",
+            "bytes": 35060,
+            "sha256": "adf64015cbd2b1995387790a62392fe2b618d4f8d02dce491a620945c6edd5ee"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-06.html",
+            "path": "nihonkiin/shikatsu-06.html",
+            "bytes": 35621,
+            "sha256": "934d079541181200de6248502dd5fe17aee6b8316baf315587428a0517a32835"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-07-1.html",
+            "path": "nihonkiin/shikatsu-07-1.html",
+            "bytes": 35535,
+            "sha256": "d3398bc61f78c6f2ee303be6fde49d46db6c31ea1f2ba841b775181d2e7c5c20"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-07-2.html",
+            "path": "nihonkiin/shikatsu-07-2.html",
+            "bytes": 35810,
+            "sha256": "d09574b6847c905e6890610724c3211cedbe52eacc735befefa4c13882973c6c"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-08.html",
+            "path": "nihonkiin/shikatsu-08.html",
+            "bytes": 35421,
+            "sha256": "3bba6a89eddef5c5570559121b61bdcfb7139964dcc4d96673fd8ab3431ebe78"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-09.html",
+            "path": "nihonkiin/shikatsu-09.html",
+            "bytes": 35532,
+            "sha256": "197e48d088e7dfeac3e16c6739b310069c4119123013e1c09ae6bef734c2fd4d"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-10.html",
+            "path": "nihonkiin/shikatsu-10.html",
+            "bytes": 35451,
+            "sha256": "938fe6b6eafc7089511daf700440b942f5ad5c49f1d44e7d9bd69a81edf9ebb0"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-11.html",
+            "path": "nihonkiin/shikatsu-11.html",
+            "bytes": 35517,
+            "sha256": "e99d726c42de99a3354d443653ce51c0020b1bbc2888035bf0f06c17294a8701"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-12.html",
+            "path": "nihonkiin/shikatsu-12.html",
+            "bytes": 35772,
+            "sha256": "f3915da6b533445a041f6694699b8a3c124d25225d2f58483fabe2b770727ccf"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-13.html",
+            "path": "nihonkiin/shikatsu-13.html",
+            "bytes": 35651,
+            "sha256": "60ceeb47d7330fe89a467732985626e8e82d088da4dd9da3b72dd4ef8a332524"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-14.html",
+            "path": "nihonkiin/shikatsu-14.html",
+            "bytes": 35120,
+            "sha256": "f0e7e40add6c223c036039e846bf81b97853a449e1ec45f97096f5884d80941b"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-15.html",
+            "path": "nihonkiin/shikatsu-15.html",
+            "bytes": 35270,
+            "sha256": "8801da5bd32e28cc912f0ac71c21d4db52ad5ff04c1c50a350763b14688dfcc9"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-16.html",
+            "path": "nihonkiin/shikatsu-16.html",
+            "bytes": 35071,
+            "sha256": "909fecfbca9f0cd91cd642649a5f7a4405881a8944c97c2f2b43257d1b97ded6"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-17.html",
+            "path": "nihonkiin/shikatsu-17.html",
+            "bytes": 35107,
+            "sha256": "d009ff776783bb3898b7475e888407e098a5abd8e6a3cafd175cff3038d60167"
+          },
+          {
+            "url": "https://swissgo.org/jap_rules.html",
+            "path": "swissgo/index.html",
+            "bytes": 66198,
+            "sha256": "e2174cdd8ec5e092ffefa398e02328e35ed4b5c7555b88bdaf530c9019a3079f"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.15.gif",
+            "path": "swissgo/images/Japanese.15.gif",
+            "bytes": 1487,
+            "sha256": "23da889a522d070fca7b6fe3a75eec3f3588eb5ffb64455bc6a73f1655104f08"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.12.gif",
+            "path": "swissgo/images/Japanese.12.gif",
+            "bytes": 2973,
+            "sha256": "cf8e8a1e8e7cf7d39c816a95d9677aec2ff630a2ca47c889fd7a0e8a538e71d2"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.16.gif",
+            "path": "swissgo/images/Japanese.16.gif",
+            "bytes": 1851,
+            "sha256": "1a505bec6a402553031194d7e60d96eb3abc15d0245cabb0f72795621dd888a7"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.14.gif",
+            "path": "swissgo/images/Japanese.14.gif",
+            "bytes": 3028,
+            "sha256": "1750ed31e3831ba05b482755ae7502a795211c12850d37216f3cb5d495bcf48e"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.1.gif",
+            "path": "swissgo/images/Japanese.1.gif",
+            "bytes": 4152,
+            "sha256": "65ef55c48a0702e1d6647929df6d3b8c5db6b8c641fe7358b4a4839f880b1ff6"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.11.gif",
+            "path": "swissgo/images/Japanese.11.gif",
+            "bytes": 1621,
+            "sha256": "7c8d8d0b1390aa2ef3b9c655a70d08c04fa856caa08cffe2fa81d9065fafae2d"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.10.gif",
+            "path": "swissgo/images/Japanese.10.gif",
+            "bytes": 1548,
+            "sha256": "b0258d7af3170aaad71c208c928cd77b62476c4a2331c48c16bd1783f6b105a1"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.13.gif",
+            "path": "swissgo/images/Japanese.13.gif",
+            "bytes": 3036,
+            "sha256": "d3f4141ab0c2f13c8b42ae4458f957da03ef7b4c0b272557f01428936bd41606"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.17.gif",
+            "path": "swissgo/images/Japanese.17.gif",
+            "bytes": 1928,
+            "sha256": "ff54cd3cb4482fb4e3ee610e04c87c2cb16b1a0381c35eff5e2f51b9ae49094a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.21.gif",
+            "path": "swissgo/images/Japanese.21.gif",
+            "bytes": 5500,
+            "sha256": "c1d6bb66b921bec6a29073faf925fdffd9289bd3e07a6be5b5df0a0e6efc08ea"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.22.gif",
+            "path": "swissgo/images/Japanese.22.gif",
+            "bytes": 2233,
+            "sha256": "a5e95e7bd69369c904ee9b96e2ba7aa05d1ff9dddc6e8e31db142f3f208a74be"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.18.gif",
+            "path": "swissgo/images/Japanese.18.gif",
+            "bytes": 2112,
+            "sha256": "612f5326bf372fe04061db6fff1be9655163e2d9c4792f8e9c5988479471d6a4"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.23.gif",
+            "path": "swissgo/images/Japanese.23.gif",
+            "bytes": 2495,
+            "sha256": "648e83bdb894d12d7693865f9b76509ee5bb0606bcb72d65f9ae7b4b70d016bc"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.19.gif",
+            "path": "swissgo/images/Japanese.19.gif",
+            "bytes": 1503,
+            "sha256": "39a537550b382737aab8cf04cea83406c5d92b2603f644200c1902b69ffd7514"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.2.gif",
+            "path": "swissgo/images/Japanese.2.gif",
+            "bytes": 4964,
+            "sha256": "ea4a5e91494a1b259560f2abd84932862cf6c01d420339d265ae341b1d694ab8"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.20.gif",
+            "path": "swissgo/images/Japanese.20.gif",
+            "bytes": 1996,
+            "sha256": "8698ff7bf2a42895058e4e8992da3b0c18d7714186970c23051545ee555c9bf3"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.26.gif",
+            "path": "swissgo/images/Japanese.26.gif",
+            "bytes": 1768,
+            "sha256": "376d4a09895b1fcd3392ed4496b2f7d9b8780959d6565cc4f9e031afe917d7ca"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.25.gif",
+            "path": "swissgo/images/Japanese.25.gif",
+            "bytes": 1633,
+            "sha256": "35d1a02bb45ff5d7e34916f1252d6de57a618c54dd4e7596b5378ebab61849f8"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.24.gif",
+            "path": "swissgo/images/Japanese.24.gif",
+            "bytes": 1808,
+            "sha256": "8142e5cc8d900e119ab392a5d00942fd7ee98b0f06c662b9c53883543fb8cb80"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.27.gif",
+            "path": "swissgo/images/Japanese.27.gif",
+            "bytes": 1438,
+            "sha256": "48ca0672216a2d1a47f10660575e76f5b52e3f61f359e2fac443d0d01b3aa210"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.29.gif",
+            "path": "swissgo/images/Japanese.29.gif",
+            "bytes": 1442,
+            "sha256": "9bbb2a7f8547b5386e959ff0846bd82c1bb4dc0c44977651bca1eb5365af06b3"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.28.gif",
+            "path": "swissgo/images/Japanese.28.gif",
+            "bytes": 1457,
+            "sha256": "6895c5a686630ddd7b871cb5d7856c027d32499b85455570ce2e81232176745f"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.30.gif",
+            "path": "swissgo/images/Japanese.30.gif",
+            "bytes": 1447,
+            "sha256": "b0d78d58c1bda49ac4af00e6c478904c69494133c32d0f97fa6849411e09c5d8"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.3.gif",
+            "path": "swissgo/images/Japanese.3.gif",
+            "bytes": 4645,
+            "sha256": "d3d161e062a6eb032ce6f76e0a0b66faf23071e6861e0ce24832677695b4504c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.31.gif",
+            "path": "swissgo/images/Japanese.31.gif",
+            "bytes": 1450,
+            "sha256": "8bab459415dc595c088857ba54ef9ff6a831ebb18bc26eb9ae1f0d84558d8e7a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.35.gif",
+            "path": "swissgo/images/Japanese.35.gif",
+            "bytes": 1447,
+            "sha256": "9124e8ac0c270aec6a3b52779e4f8c795dcaad7cf1a62350dcd5e8b8a2e87687"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.33.gif",
+            "path": "swissgo/images/Japanese.33.gif",
+            "bytes": 1492,
+            "sha256": "dd7fbf0aa734ba2e3957518cc36c93c1c6d4f441cfecd294c6aeb0f57c9ef76c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.36.gif",
+            "path": "swissgo/images/Japanese.36.gif",
+            "bytes": 1472,
+            "sha256": "3d89d38cb544d6de041e8e7cba43e03b405633810ff1466685c944aeb4c62c54"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.37.gif",
+            "path": "swissgo/images/Japanese.37.gif",
+            "bytes": 1477,
+            "sha256": "ac2cb2af6400cb65c6033237700dbfaef04e907b0aac61a40064899e0699c86c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.34.gif",
+            "path": "swissgo/images/Japanese.34.gif",
+            "bytes": 1472,
+            "sha256": "9b3f53bd8bfb8c4623b788905b6533d18aec74d7f679178de48a83f90e94e014"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.32.gif",
+            "path": "swissgo/images/Japanese.32.gif",
+            "bytes": 1502,
+            "sha256": "3d26fbb9e75b4e40eec2a7e5205f33db45bdf99a59c223c14874bc575e0e8c12"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.38.gif",
+            "path": "swissgo/images/Japanese.38.gif",
+            "bytes": 1614,
+            "sha256": "8e4128829695319e0f3d21c05dc8348228abd14a2066af418e8939c91c8fcece"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.44.gif",
+            "path": "swissgo/images/Japanese.44.gif",
+            "bytes": 2228,
+            "sha256": "0007f6ab8524df40e713cf2a80d7770d743b4cec9657f594b777a6275bb03c39"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.39.gif",
+            "path": "swissgo/images/Japanese.39.gif",
+            "bytes": 1685,
+            "sha256": "2237e0bcb9d324dc7fde076887f1611378a3fbd2bc6199de0b5dce99a9441d9a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.40.gif",
+            "path": "swissgo/images/Japanese.40.gif",
+            "bytes": 2217,
+            "sha256": "3f87476789c60306fed30259c915a7f2b70ed3fca4226b00db516441261348b9"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.4.gif",
+            "path": "swissgo/images/Japanese.4.gif",
+            "bytes": 5124,
+            "sha256": "1366ae239a3cb9d71e232e4634c10bcadb1b9449e7f6b53a3a9592b97f0f5dd5"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.42.gif",
+            "path": "swissgo/images/Japanese.42.gif",
+            "bytes": 2222,
+            "sha256": "fd95839d16cb1c85dc014d096a261ff559f472c4fb019f1e4cb8f2f87be03719"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.41.gif",
+            "path": "swissgo/images/Japanese.41.gif",
+            "bytes": 2226,
+            "sha256": "44835169ba205403d762bd19cec288affbeecc184384cbb7b62eb933ae97c228"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.43.gif",
+            "path": "swissgo/images/Japanese.43.gif",
+            "bytes": 2208,
+            "sha256": "a4a1526759f6d59bae92134b9e512a992fa11a1ecbe75a405384307078db5d49"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.45.gif",
+            "path": "swissgo/images/Japanese.45.gif",
+            "bytes": 2214,
+            "sha256": "64cc24f3b360cf60bc338012eef622d4c138fcb2883c4f6d6de5a7a29c4505df"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.49.gif",
+            "path": "swissgo/images/Japanese.49.gif",
+            "bytes": 2656,
+            "sha256": "4019023bf7f35eb6861dbb6d122670013b3654d82dd2bf7797b526e6393fefde"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.46.gif",
+            "path": "swissgo/images/Japanese.46.gif",
+            "bytes": 2254,
+            "sha256": "b5b91ba3630228c275181c8d3f4d6d9b169996aea5bf236bdfd3bb106013e56c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.47.gif",
+            "path": "swissgo/images/Japanese.47.gif",
+            "bytes": 2593,
+            "sha256": "66f8bffc09b15976d2c11fffcf44884f4f11bddf4a52de857b48272629b2ffce"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.5.gif",
+            "path": "swissgo/images/Japanese.5.gif",
+            "bytes": 2817,
+            "sha256": "44c3c4785ee16481fc1fb4f695fab8141e9ac6aacb47b93d05047e40d584a047"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.51.gif",
+            "path": "swissgo/images/Japanese.51.gif",
+            "bytes": 1739,
+            "sha256": "2ba3da079a6f20f7b0dce143fe63120fc23ebc3759007eaf7d53b78c976e65dc"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.48.gif",
+            "path": "swissgo/images/Japanese.48.gif",
+            "bytes": 2637,
+            "sha256": "25276eb97b5cff9966727c818ed0ea4af2a9220d97035c9ad618c8c4f63d6bd8"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.50.gif",
+            "path": "swissgo/images/Japanese.50.gif",
+            "bytes": 2643,
+            "sha256": "20927003b59b1a5e4a0406437ec3ac51f877d64beba5bf6c5fc7a67f83248488"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.52.gif",
+            "path": "swissgo/images/Japanese.52.gif",
+            "bytes": 1980,
+            "sha256": "014bec534912867024811e177e9169688c995253db0c2d7c225064ad3e3ad952"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.54.gif",
+            "path": "swissgo/images/Japanese.54.gif",
+            "bytes": 1653,
+            "sha256": "8945386529581a7acdbf39616afa79ce3960c3bbc4db793658f1cf09f93c33ea"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.53.gif",
+            "path": "swissgo/images/Japanese.53.gif",
+            "bytes": 1619,
+            "sha256": "b6528c5eac0d48fc87238f92f7f3ff693a7c507381a27743155516b5726de06b"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.57.gif",
+            "path": "swissgo/images/Japanese.57.gif",
+            "bytes": 2501,
+            "sha256": "7ec9a26aeccf3b5694c2ddaa3a9b40ae1f548686799850df5b4f0b1a8231f933"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.55.gif",
+            "path": "swissgo/images/Japanese.55.gif",
+            "bytes": 1674,
+            "sha256": "ad439d92a39ccccd11355edae14539b10be556379cb8bab834efdea7a8fd946b"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.56.gif",
+            "path": "swissgo/images/Japanese.56.gif",
+            "bytes": 2453,
+            "sha256": "1a7bf8b9167d6b061a08f44516e97eaa5096b2b9eb25eb5fce6bd356a6b4e6c0"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.58.gif",
+            "path": "swissgo/images/Japanese.58.gif",
+            "bytes": 2537,
+            "sha256": "6b760b8aca9b13a11c6404dcd2af1eea37b717bf6e70d3b223e01809eb898ca4"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.6.gif",
+            "path": "swissgo/images/Japanese.6.gif",
+            "bytes": 2775,
+            "sha256": "776ffb7206200045c686f6fab293832b413f562f6ed2565604470910abb3f2c4"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.59.gif",
+            "path": "swissgo/images/Japanese.59.gif",
+            "bytes": 2499,
+            "sha256": "86540798d5fd58b50adf5da6f095437727d04d6696bc1e24a09f958e0f359ade"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.60.gif",
+            "path": "swissgo/images/Japanese.60.gif",
+            "bytes": 2438,
+            "sha256": "428559fc18362e0ef06dbcd96632cbd5e162e3d2e2c07553448ffafe05d0814d"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.62.gif",
+            "path": "swissgo/images/Japanese.62.gif",
+            "bytes": 1544,
+            "sha256": "5d45ccd99f698791d53378f8c6985825b6fa1fa5b1da3d63c519ae98fa278427"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.61.gif",
+            "path": "swissgo/images/Japanese.61.gif",
+            "bytes": 2373,
+            "sha256": "04db5beb59122d808c44c4b795c7f8ab09c89308dbd9e55af9ceb10bad31ff77"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.63.gif",
+            "path": "swissgo/images/Japanese.63.gif",
+            "bytes": 1548,
+            "sha256": "8064e3ab36aa05c429f321930a0135ee8213d7dd7e0f13a4a7b1f9f058eddcab"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.65.gif",
+            "path": "swissgo/images/Japanese.65.gif",
+            "bytes": 1621,
+            "sha256": "318f08447866f0fc7f4fe6ce9b4f90cab6dfdab318a5383a335920f601ab3d56"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.66.gif",
+            "path": "swissgo/images/Japanese.66.gif",
+            "bytes": 1636,
+            "sha256": "bb6562b139cc4d8975d3f71ad599769e2e5bc5a5b328c1b4da023f864d0cc617"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.64.gif",
+            "path": "swissgo/images/Japanese.64.gif",
+            "bytes": 1568,
+            "sha256": "891cfe458036d32661c76a5a8fddf7930800a074500635a021a9358603b4f829"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.67.gif",
+            "path": "swissgo/images/Japanese.67.gif",
+            "bytes": 1654,
+            "sha256": "358b40c1d49bd253cab67484f0744b6a7be50f939970e5b94398bbe8428912a5"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.70.gif",
+            "path": "swissgo/images/Japanese.70.gif",
+            "bytes": 2914,
+            "sha256": "1f782037b007ec807a3c5c733154d7c8d0f26154eb157b735f7d254ce979ea0a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.68.gif",
+            "path": "swissgo/images/Japanese.68.gif",
+            "bytes": 1633,
+            "sha256": "7af54d28235941336a14c8ab61d4764e15341be6977d6825ec438f85ba19e3bc"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.7.gif",
+            "path": "swissgo/images/Japanese.7.gif",
+            "bytes": 5355,
+            "sha256": "72a99c222f1673534213ff2792b293b88d68970ab4b134d5878dba596a638d0a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.69.gif",
+            "path": "swissgo/images/Japanese.69.gif",
+            "bytes": 2828,
+            "sha256": "2803f6d57302d4cb0f97d274b7932f2c08b1a98978741b5d0dc830709479f08b"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.71.gif",
+            "path": "swissgo/images/Japanese.71.gif",
+            "bytes": 1653,
+            "sha256": "5b5950ad24ff19d36aa280eaa5c8bd50c6b034fdb515ded45bb607eec28eab86"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.72.gif",
+            "path": "swissgo/images/Japanese.72.gif",
+            "bytes": 1676,
+            "sha256": "90e8d6ad566b7dade4b2ca87cd7bece2a873d79e189010a799c2da2656f3c633"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.73.gif",
+            "path": "swissgo/images/Japanese.73.gif",
+            "bytes": 1686,
+            "sha256": "3db27c9e3d7afba4429f8060faa917c6955cefb54273bfc2da8b17b7b673372e"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.74.gif",
+            "path": "swissgo/images/Japanese.74.gif",
+            "bytes": 1696,
+            "sha256": "fd274e0c147edefb3450924f7c743dd7a5cba80534e6e084f90839f337671acb"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.75.gif",
+            "path": "swissgo/images/Japanese.75.gif",
+            "bytes": 1633,
+            "sha256": "e816dae2cc72c0ca542714e0ed5f3553386818d0e1a734b8448983e02e4c0e55"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.76.gif",
+            "path": "swissgo/images/Japanese.76.gif",
+            "bytes": 1679,
+            "sha256": "56ad44440bafed05d6087688bda59c6d86ae1e9bd402dd30164006ed0b080f1d"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.77.gif",
+            "path": "swissgo/images/Japanese.77.gif",
+            "bytes": 1648,
+            "sha256": "5d9996f975c95b2b4a445e10e54d708761ea57216e304105674698cee9babdad"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.78.gif",
+            "path": "swissgo/images/Japanese.78.gif",
+            "bytes": 1713,
+            "sha256": "2600ad07326a58d3a93fbfa748a1857e5ab9c76f27ef8dfdaa65e0eb88f256f3"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.8.gif",
+            "path": "swissgo/images/Japanese.8.gif",
+            "bytes": 2630,
+            "sha256": "5114a3f32cf2cc6cfc566800d154cb8f636e247118f59800c27be909013a55a6"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.79.gif",
+            "path": "swissgo/images/Japanese.79.gif",
+            "bytes": 1980,
+            "sha256": "db4f283854391a11d1f16077013dde1a986b387ebac341bcd8ab7d94dff4a8e6"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.80.gif",
+            "path": "swissgo/images/Japanese.80.gif",
+            "bytes": 2494,
+            "sha256": "8f788d2d00d2beca14a2e84e34ede1cf45a713db9a8e7bcdeec804a5c14d19f1"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.81.gif",
+            "path": "swissgo/images/Japanese.81.gif",
+            "bytes": 2957,
+            "sha256": "d497ae0c08ec7331dd9bf0de24ee2b276ba272f03adeedd7af91aabc2918370c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.82.gif",
+            "path": "swissgo/images/Japanese.82.gif",
+            "bytes": 2873,
+            "sha256": "3c538bb94026e16bf28c7f8836f9e08d1c9c025b0531cc5ca4363d598497f60a"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.83.gif",
+            "path": "swissgo/images/Japanese.83.gif",
+            "bytes": 2424,
+            "sha256": "42a09834e8a07c8a8d144b81a6b1399617efbb3e3c492af6ef1a528195be047c"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.84.gif",
+            "path": "swissgo/images/Japanese.84.gif",
+            "bytes": 2356,
+            "sha256": "de691f1b1ff3ad274d40c2d174434dc4f859abfabece6e69abc4b16ce21ac4a1"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.86.gif",
+            "path": "swissgo/images/Japanese.86.gif",
+            "bytes": 2494,
+            "sha256": "4fc5aae3efb07cb71f37454e154fad64c1b63389b3692b3f5bcca35c78ca91e7"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.87.gif",
+            "path": "swissgo/images/Japanese.87.gif",
+            "bytes": 1964,
+            "sha256": "11e993fd0ea5c2e164a0ac6926483b29367bf8ed56a48fe4c9f54368c27fe6c7"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.85.gif",
+            "path": "swissgo/images/Japanese.85.gif",
+            "bytes": 2374,
+            "sha256": "1774cb2f15c00f9bdfacd586f0974982db8bc3fdd3828abd78699a6c1907babf"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.89.gif",
+            "path": "swissgo/images/Japanese.89.gif",
+            "bytes": 2609,
+            "sha256": "887bf542717b8e51e390b0865c959ecdb52ac30ac055a7102c8491905df15c11"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.88.gif",
+            "path": "swissgo/images/Japanese.88.gif",
+            "bytes": 2722,
+            "sha256": "c7c5f788abee4a2ef1c4170744af48f9b904a05fcd90d80e9585429fb3fb79c1"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.9.gif",
+            "path": "swissgo/images/Japanese.9.gif",
+            "bytes": 3917,
+            "sha256": "e76be91b6db076e1cf90f004fa618475a5e9e32c882e3ad235e9e666834aeeed"
+          },
+          {
+            "url": "https://swissgo.org/rules_pics/Japanese.90.gif",
+            "path": "swissgo/images/Japanese.90.gif",
+            "bytes": 2001,
+            "sha256": "9a66f9dcf664ddcac296b5eac68e8e2797d4965f63e41f9eca55700cd749ad4e"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01-2.gif",
+            "path": "nihonkiin/images/shikatsu01-2.gif",
+            "bytes": 5481,
+            "sha256": "d00f4ef7bbcd5d84f01a1d336edc1dca5b9133904733567969a2990242706996"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01-1.gif",
+            "path": "nihonkiin/images/shikatsu01-1.gif",
+            "bytes": 5691,
+            "sha256": "8bec52d342cd1af8809b5430e2e731bb7e9130ba7de6fa91dddca42747e5ca87"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01-5.gif",
+            "path": "nihonkiin/images/shikatsu01-5.gif",
+            "bytes": 5656,
+            "sha256": "5cf09d03aceb5fde4d007c2f47241314c05c2f6375bacdcf694d59a155fd2108"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01-3.gif",
+            "path": "nihonkiin/images/shikatsu01-3.gif",
+            "bytes": 5655,
+            "sha256": "f803a3d65eb9214492a6ad8b8de9e2324720de718543cead17f4c3c4c55f5a9a"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01-4.gif",
+            "path": "nihonkiin/images/shikatsu01-4.gif",
+            "bytes": 5634,
+            "sha256": "aa4ffb5393abb804ff3a2d8f7618e55fe382954dde7e7488965430e316287400"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01.gif",
+            "path": "nihonkiin/images/shikatsu01.gif",
+            "bytes": 5584,
+            "sha256": "7a4785708eac041f0892fea057454937267f820f3b1c79d04e226654a0f2628d"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu02.gif",
+            "path": "nihonkiin/images/shikatsu02.gif",
+            "bytes": 8964,
+            "sha256": "bb9e3122c22a3ea9b152dbe5f7e7ffc98f31f6e68fe12dc6250f5835802b0325"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03-2.gif",
+            "path": "nihonkiin/images/shikatsu03-2.gif",
+            "bytes": 10593,
+            "sha256": "0bcaf2ff46ea8cd6040d336eaeb187b0c435ee67f7e9b97ffd8226370cd55ce8"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03-1.gif",
+            "path": "nihonkiin/images/shikatsu03-1.gif",
+            "bytes": 10593,
+            "sha256": "e7e9067f4dce40eba5196a96863277211cff481e4f1f538a5045b48e68a4bb23"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu02-1.gif",
+            "path": "nihonkiin/images/shikatsu02-1.gif",
+            "bytes": 9107,
+            "sha256": "fda10eff883e14a0e5f971d748c5b613e83bbceaf613c0b8d97056a0ec9f81da"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03-4.gif",
+            "path": "nihonkiin/images/shikatsu03-4.gif",
+            "bytes": 10610,
+            "sha256": "2b2a36f11b53cc5c823a2d20d2033618501e917168983784e35705c92f81f7be"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03-5.gif",
+            "path": "nihonkiin/images/shikatsu03-5.gif",
+            "bytes": 10611,
+            "sha256": "9894721c577cbd5c24a820d57549dd2a2f04de37a4b89e4ff531398701603d69"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03-3.gif",
+            "path": "nihonkiin/images/shikatsu03-3.gif",
+            "bytes": 10610,
+            "sha256": "87e28d11eaf25dcb35519eda1d55fdff90732e2e9c42e391c01476c2d2a26a24"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03.gif",
+            "path": "nihonkiin/images/shikatsu03.gif",
+            "bytes": 10554,
+            "sha256": "5b9df3422dcf4190798fc49894dac38f184c25c9e1f3e46102d490a3d70ab410"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu04.gif",
+            "path": "nihonkiin/images/shikatsu04.gif",
+            "bytes": 10686,
+            "sha256": "b9daf973ec51eae46b921e45c189c9fa4dd77e9c646e51405c6d129eb19be6bf"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-1-1.gif",
+            "path": "nihonkiin/images/shikatsu07-1-1.gif",
+            "bytes": 9045,
+            "sha256": "ee4b2248437f734c6f890f096ac8459c8d314e832c3a114ba04dec1deeab4499"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu06.gif",
+            "path": "nihonkiin/images/shikatsu06.gif",
+            "bytes": 9135,
+            "sha256": "a59f96c0916193ce66671c9ece0edec949d71ee63cfb2a9f77fc52d45c89ed64"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu04-3.gif",
+            "path": "nihonkiin/images/shikatsu04-3.gif",
+            "bytes": 10708,
+            "sha256": "0a1041570430da06dba40aa5946ea12a1912e631b5e3e3aeb379b819a2d5b944"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu04-2.gif",
+            "path": "nihonkiin/images/shikatsu04-2.gif",
+            "bytes": 10804,
+            "sha256": "e79e90e08ee1d58b4a6728c511c7cff6425b66fe9d5337836fe1be85fe2d6841"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu04-1.gif",
+            "path": "nihonkiin/images/shikatsu04-1.gif",
+            "bytes": 10755,
+            "sha256": "b9114076b0f33b02e26d362dd1aa0d9c1ca6d5a1dc8cf3fe8df7f67038725f91"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu05.gif",
+            "path": "nihonkiin/images/shikatsu05.gif",
+            "bytes": 9093,
+            "sha256": "b8a87ab6eaddbbd7afb1a0025a8ce346a6161c404be474c8f67cc50b025929b2"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-1-2.gif",
+            "path": "nihonkiin/images/shikatsu07-1-2.gif",
+            "bytes": 9068,
+            "sha256": "f94085725e6583cac8e6f989ad79dae594a024521b66d1034e71f7a108ee4d43"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-1.gif",
+            "path": "nihonkiin/images/shikatsu07-1.gif",
+            "bytes": 8958,
+            "sha256": "3f6103de1c6a8b4bf6bf3389920e17d6292af0086f568b4ad459d4e1829fa888"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2-1.gif",
+            "path": "nihonkiin/images/shikatsu07-2-1.gif",
+            "bytes": 18566,
+            "sha256": "bbf0e9492ff1b7ffabcc19a1f0e39c3b7eccb801457b5b6dcb321b916fc48c44"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2-3.gif",
+            "path": "nihonkiin/images/shikatsu07-2-3.gif",
+            "bytes": 18732,
+            "sha256": "92fc0e37f6cec07f64e68e24034f29fa16c39c91a40b481a8705525c2ccd8550"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2.gif",
+            "path": "nihonkiin/images/shikatsu07-2.gif",
+            "bytes": 18473,
+            "sha256": "3b7c77562cbe054869405ea72385f77d9c12e012490c8e6b858560c9ecd5c21b"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu08.gif",
+            "path": "nihonkiin/images/shikatsu08.gif",
+            "bytes": 18303,
+            "sha256": "8a67803b57ebe4827be0701a0e1ccc3356ce0f84c59a9efc9e275af25e22293c"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2-2.gif",
+            "path": "nihonkiin/images/shikatsu07-2-2.gif",
+            "bytes": 18758,
+            "sha256": "f9dd39951c07f620021863e0aaa8b05f0e14533b0e50cf539bf7229b7256f72f"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu08-1.gif",
+            "path": "nihonkiin/images/shikatsu08-1.gif",
+            "bytes": 18705,
+            "sha256": "6db31d33d4e80b1d279f74d0fe5a33d0fd2d2680211191ffb2c48bcca3920ecc"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu09-1.gif",
+            "path": "nihonkiin/images/shikatsu09-1.gif",
+            "bytes": 8951,
+            "sha256": "262d285c5d957655c9feb4d0218e8465a7d7deaa3c58b39fc320893aaf001ff8"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu09.gif",
+            "path": "nihonkiin/images/shikatsu09.gif",
+            "bytes": 8876,
+            "sha256": "acffe41e8320b790e7ec0df1acc13db7e2baf665252667ab33b703a6ba8eef2b"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu10.gif",
+            "path": "nihonkiin/images/shikatsu10.gif",
+            "bytes": 8970,
+            "sha256": "27f934cbbff16ad35cc7edab80803d5aa40bceb1bff5ee71f52d03a6b50a3a95"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu10-1.gif",
+            "path": "nihonkiin/images/shikatsu10-1.gif",
+            "bytes": 9083,
+            "sha256": "5d538bb14685edb3f1784d5fdadb808bf09b3a895ab99ea158954ca5d706bce4"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu12-1.gif",
+            "path": "nihonkiin/images/shikatsu12-1.gif",
+            "bytes": 9132,
+            "sha256": "e8e4fc78e8bca570f462b4c6ab34fff31e5b0b145d983f131fe808fe9e92da50"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu12-2.gif",
+            "path": "nihonkiin/images/shikatsu12-2.gif",
+            "bytes": 9119,
+            "sha256": "b0ef5292f678418f098a166054ea441378f6f2ac032830913a57999c9aa36013"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu12.gif",
+            "path": "nihonkiin/images/shikatsu12.gif",
+            "bytes": 9005,
+            "sha256": "a507955602a8242fbdc5eebadc9e2da2de3c959c07b5b8a512f87a197e57288b"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu11.gif",
+            "path": "nihonkiin/images/shikatsu11.gif",
+            "bytes": 19988,
+            "sha256": "b91ad8b7fa10a336056dc2d0ebb867dccf762da7396f44cab1b7725874f7eb02"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu11-1.gif",
+            "path": "nihonkiin/images/shikatsu11-1.gif",
+            "bytes": 20343,
+            "sha256": "8395ca44ee433e53adf9f9c7f2fd8f40c67a6b27ca17d564cb5e1b2de8346a9a"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu13-1.gif",
+            "path": "nihonkiin/images/shikatsu13-1.gif",
+            "bytes": 9096,
+            "sha256": "f2d2b09521290e76c99b79cf2156eaf2d0f69de4626ecacf3e7593f66b667252"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu13-2.gif",
+            "path": "nihonkiin/images/shikatsu13-2.gif",
+            "bytes": 9068,
+            "sha256": "36b6d27f723baaddec373ae69809cb6bd0b324bcd42ef31964d449ac6b7f1bd9"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu13-3.gif",
+            "path": "nihonkiin/images/shikatsu13-3.gif",
+            "bytes": 9147,
+            "sha256": "b0a5e1776cb920bd7bb9afff687a5b706e9c68e924183d8e44187bc3901e4d01"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu13.gif",
+            "path": "nihonkiin/images/shikatsu13.gif",
+            "bytes": 9026,
+            "sha256": "63e625b2d8d632eedc34e8e0d68ade07e943720714cbd5049660c8c8bbb234e1"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu14.gif",
+            "path": "nihonkiin/images/shikatsu14.gif",
+            "bytes": 18200,
+            "sha256": "e79336e2ccedfd5797506dde06d8ba69ba206dacf83bd8a6a4a02262f4b35d57"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu15.gif",
+            "path": "nihonkiin/images/shikatsu15.gif",
+            "bytes": 18635,
+            "sha256": "269b4e8fd1c427f208dc4d2f72a03eaa28a1b5d4f50398504855b46f6b0ab676"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu17.gif",
+            "path": "nihonkiin/images/shikatsu17.gif",
+            "bytes": 21512,
+            "sha256": "50a0349511232168d7caa6c4204a0402bceb81160da142604ddeec9f25904f53"
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu16.gif",
+            "path": "nihonkiin/images/shikatsu16.gif",
+            "bytes": 20651,
+            "sha256": "0ef1a23a7f852d1b714f3b23b0f50b498b1964e8ba8b3732e088aaac62ba27a2"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "run": 50556377070,
+      "artifact": 17336907272,
+      "kind": "source-acquisition",
+      "archiveSHA256": "319fbd1ee0c1aeadc7a756f22f308d8b33a90369eaed9833d5a2b962cda2094c",
+      "sourceCount": 37,
+      "manifest": {
+        "sources": [
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-18_21.html",
+            "path": "shikatsu-18_21.html",
+            "sha256": "7131d7a5b2e2854983b05201809b5215dbb577b07150a03a34dcf6c7d8396bf2",
+            "bytes": 36155
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-22_25.html",
+            "path": "shikatsu-22_25.html",
+            "sha256": "d18faf480ce663a5b8564b928a6074a57dd025fe12e6f314657f987009432014",
+            "bytes": 38062
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/kiyaku07-1.html",
+            "path": "kiyaku07-1.html",
+            "sha256": "330f8b61293135ea3e091adbdad93746a6899d58084d7d20ad608825cd0f6ef1",
+            "bytes": 38236
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/kiyaku07-2.html",
+            "path": "kiyaku07-2.html",
+            "sha256": "f9070f18c49392fc97af8e8a0a4fb7026facf49ece6bda5ff975c8461367093a",
+            "bytes": 40381
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/kiyaku11-12.html",
+            "path": "kiyaku11-12.html",
+            "sha256": "6185b53d7e2b9d235837f3338626de03a568261369078348319fdcdfe5963fdf",
+            "bytes": 36389
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku07-2.gif",
+            "path": "images/kiyaku07-2.gif",
+            "sha256": "676c9b48b2fa6fb5c7299fc8a1addc2af2972b1f20f61e3eeb1f679578cb34a9",
+            "bytes": 6250
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku07-1.gif",
+            "path": "images/kiyaku07-1.gif",
+            "sha256": "0b18ca1cba3828f2af4ab0986a5f10e5b48c601c425638f3e536aa9c8b24d776",
+            "bytes": 5385
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku07-3.gif",
+            "path": "images/kiyaku07-3.gif",
+            "sha256": "26a5c4136f19cf484485812238ea298638d9bd35a1dbe72500ebef481ab1fef6",
+            "bytes": 7325
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku06-4.gif",
+            "path": "images/kiyaku06-4.gif",
+            "sha256": "faf9c8a628634b3fd35f69cdf83161e15bda6ebc08084e554ba656e671eee33c",
+            "bytes": 8958
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku06-1.gif",
+            "path": "images/kiyaku06-1.gif",
+            "sha256": "611f37fd600cfbb0dff310b385ec6864fe4896fffd179cc99101f2c921c93632",
+            "bytes": 8958
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku06-3.gif",
+            "path": "images/kiyaku06-3.gif",
+            "sha256": "e33589f8ddefe2fe3bc741ebad5d31773bcf7fd3b7932e042d9531eeb872771d",
+            "bytes": 11415
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku06-2.gif",
+            "path": "images/kiyaku06-2.gif",
+            "sha256": "cb5663d6b7bdaddf22df413ee0e491c0e767cf34673364869308406828cdc567",
+            "bytes": 8726
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku08-1.gif",
+            "path": "images/kiyaku08-1.gif",
+            "sha256": "c8f16c30c82f7cd3bea060bdcaa27b7c404fadb656cfa920a0faf90797108490",
+            "bytes": 9008
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku09-2.gif",
+            "path": "images/kiyaku09-2.gif",
+            "sha256": "9f33287ddc55391fc8cb15bdcbd6a2e237c3eb1f8084bfc2c0323a33f6b218bb",
+            "bytes": 8967
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku10-3.gif",
+            "path": "images/kiyaku10-3.gif",
+            "sha256": "b90c0dcaed811fa7e9f18fd732920b8a7f930c519b6796f7ab4a8411fd29ad09",
+            "bytes": 9045
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku10-1.gif",
+            "path": "images/kiyaku10-1.gif",
+            "sha256": "ae8e2212f16f29629de1ad0051969c7fed7a97397a4dd9a3903033a038836080",
+            "bytes": 8996
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku09-3.gif",
+            "path": "images/kiyaku09-3.gif",
+            "sha256": "18633c8b5ac530182c7491f4d8b42e4f3a4f7a7daadca6f2f00d286a64f492d7",
+            "bytes": 8903
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku10-2.gif",
+            "path": "images/kiyaku10-2.gif",
+            "sha256": "b5183659499e642c5191049cd6273550dd361a015fad752154ac2d534f47beb6",
+            "bytes": 8975
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku09-1.gif",
+            "path": "images/kiyaku09-1.gif",
+            "sha256": "b9f539a954d184ff7b4cc8b16cc6ed6255ffb971888b467267d39891e9528725",
+            "bytes": 8885
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku08-2.gif",
+            "path": "images/kiyaku08-2.gif",
+            "sha256": "031b2ceea6b1f1426fa9d2bf588680717bbe4f8aa4c539d521878163e9b2e3f3",
+            "bytes": 8847
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku08-3.gif",
+            "path": "images/kiyaku08-3.gif",
+            "sha256": "797de52c1a07ea17265cac4f65c4bdee3c13ac1934e27f64c795e95b8849445b",
+            "bytes": 16410
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku18-1.gif",
+            "path": "images/kiyaku18-1.gif",
+            "sha256": "2b40ba499973aaf7471384e40ce2e9d9377d7bfca0d595f12fe3bec244a8c92b",
+            "bytes": 10866
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku10-4.gif",
+            "path": "images/kiyaku10-4.gif",
+            "sha256": "971336593b128bdb0acb1fb62030689cfcf734ddfa32ba648bb628a6188adece",
+            "bytes": 9012
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku18-2.gif",
+            "path": "images/kiyaku18-2.gif",
+            "sha256": "97b43df9e08ccbde1f282a1d24b1512d08ae31388a7510b7adb7361f496aee07",
+            "bytes": 11218
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku18-3.gif",
+            "path": "images/kiyaku18-3.gif",
+            "sha256": "9b255a5017ab90f5af06bb88a72fd2d4785666b24c55e28a4bb32ba7fad5616a",
+            "bytes": 9129
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku11-4.gif",
+            "path": "images/kiyaku11-4.gif",
+            "sha256": "1e52f2c984da007af2293e1f0407144f1f4b0cbc79d286e4987091fbb9dd1c4a",
+            "bytes": 18863
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku11-3.gif",
+            "path": "images/kiyaku11-3.gif",
+            "sha256": "6c3655434edc5a50ab463a8f19b9af4b25efb9b6c2fbdd92bccf1dd2f5c768ab",
+            "bytes": 18883
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku11-1.gif",
+            "path": "images/kiyaku11-1.gif",
+            "sha256": "258ba4d952a6f30c01cf515c1f508b29a0fab18884d444ea684180dbabd69aa0",
+            "bytes": 18709
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/images/kiyaku11-2.gif",
+            "path": "images/kiyaku11-2.gif",
+            "sha256": "612facff06fd135b54305e5f83435c73f681fef1d2ee142c2233e5e0b77caf2a",
+            "bytes": 18673
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu18.gif",
+            "path": "images/shikatsu18.gif",
+            "sha256": "8f1af63e73d471b2aca8c912969d17050bbea246e05dab495a826e1ae3fdaafb",
+            "bytes": 11466
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu20.gif",
+            "path": "images/shikatsu20.gif",
+            "sha256": "ac9799fe813c48fee3fff3ed56da14df1afaaa7f9d4cb49e1f7b3cf405c65ab9",
+            "bytes": 10972
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu19.gif",
+            "path": "images/shikatsu19.gif",
+            "sha256": "36719c9c4f8a484876f148af78c8314e2d5251ad1c47c76c86f19bb2a0d85434",
+            "bytes": 10905
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu22.gif",
+            "path": "images/shikatsu22.gif",
+            "sha256": "1d624d4222f40834874acf170ca0961d8c0072990d21622001a9e9843be6b18e",
+            "bytes": 9756
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu23.gif",
+            "path": "images/shikatsu23.gif",
+            "sha256": "1f43bfe1111686042bf6b147ac1dd5d7ad34d484a9f7146831b19d64d8b12619",
+            "bytes": 11839
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu21.gif",
+            "path": "images/shikatsu21.gif",
+            "sha256": "a3a8cc7e5672875f3102039062d860d5234f7a6886d5d2014364ec7bf1b320f3",
+            "bytes": 11048
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu25.gif",
+            "path": "images/shikatsu25.gif",
+            "sha256": "67a9033aba53b29c1a1b9538b9f9493bca14295d1acd705d77227c2e035bc4c3",
+            "bytes": 10092
+          },
+          {
+            "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu24.gif",
+            "path": "images/shikatsu24.gif",
+            "sha256": "27d9131da52df818882c4b24a64e5a5d0adba9e3ebbbb06b0058692fecacbd7e",
+            "bytes": 12175
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}

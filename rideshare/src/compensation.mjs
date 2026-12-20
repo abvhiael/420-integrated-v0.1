@@ -1,4 +1,5 @@
 import {money} from './fare.mjs';
+import {developmentShare} from './development-contribution.mjs';
 const ceil=(n,d)=>(n+d-1n)/d;
 // CAD obligation projection only. Asset conversion/finality belongs to canonical Pay.
 export function compensation({fareCents,taxesCents,passThroughCents,tipCents,refunds={fare:0,taxes:0,passThrough:0,tips:0},meter,completed,captured}) {
@@ -8,7 +9,7 @@ export function compensation({fareCents,taxesCents,passThroughCents,tipCents,ref
   const guarantee=ceil(BigInt(Math.max(2500,meter.minimumDriverCentsPerHour))*BigInt(meter.engagedSeconds),3600n),topUp=guarantee>earnings?guarantee-earnings:0n;
   const tips=BigInt(captured?(completed?tipCents:Math.max(0,tipCents-refunds.tips)):0);
   const adjusted=captured?commission-topUp-(A>F?A-F:0n)-BigInt(completed?refunds.fare:0):0n;
-  const development=adjusted>0n?10n*adjusted/100n:0n,operating=adjusted>0n?adjusted-development:0n;
+  const development=adjusted>0n?developmentShare(adjusted):0n,operating=adjusted>0n?adjusted-development:0n;
   const pass=BigInt(captured?Math.max(0,taxesCents-refunds.taxes)+Math.max(0,passThroughCents-refunds.passThrough):0);
   const driver=A+earnings+topUp+tips;
   const available=BigInt(captured?fareCents+taxesCents+passThroughCents+tipCents-refunds.fare-refunds.taxes-refunds.passThrough-refunds.tips:0);

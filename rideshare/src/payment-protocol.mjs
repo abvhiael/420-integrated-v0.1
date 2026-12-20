@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {AuthError} from './auth.mjs';
 import {canonical} from './canonical.mjs';
+import {verifyPayDiscovery} from './contract-discovery.mjs';
 import {keccak256Hex} from '../../wallet/web/core/keccak.js';
 const fail=()=>{throw new AuthError('INVALID_PAY_BINDING',403);};
 export function address(v){if(typeof v!=='string'||!/^0x[0-9a-f]{40}$/.test(v)||/^0x0+$/.test(v))fail();return v;}
@@ -34,29 +35,36 @@ export function validateIntent(p,config) {
 export async function prepareWalletPayment({wallet,intent,sessionKey,consent,expectedIntentHash,clock=()=>Math.floor(Date.now()/1000)}) {
  const t=clock();
  if(!Number.isSafeInteger(t)||t<0||!intent||digest(intent)!==expectedIntentHash||
-    !Number.isSafeInteger(intent.expiresAt)||intent.expiresAt<=t)fail();
- if(derivePaymentId(intent)!==intent.paymentId||directSettlementCall(intent)!==intent.calldata)fail();
+    !Number.isSafeInteger(intent.expiresAt)||intent.expiresAt<=t||!Number.isSafeInteger(intent.chainId)||intent.chainId<=0)fail();
+ // Snapshot the immutable signed intent across asynchronous Wallet and RPC calls.
+ const bound=Object.freeze({...intent});
+ validateIntent(bound,{chainId:bound.chainId,merchant:bound.merchant,asset:bound.asset,payRouter:bound.target});
+ address(sessionKey);
  if(consent!==true)throw new AuthError('WALLET_CONSENT_REQUIRED',403);
  if(!wallet||typeof wallet.connect!=='function'||typeof wallet.discoverSmartAccount!=='function'||
     typeof wallet.prepareSession!=='function'||typeof wallet.sdk?.contract!=='function')fail();
- // Reconnect before committing the locally prepared (not broadcast) operation.
- const connected=await wallet.connect();
- const pay=wallet.sdk.contract('PaymentRouter420');
- if(!pay||pay.verified!==true||connected.chainId!==BigInt(intent.chainId)||
-    connected.controller!==intent.controller||pay.address?.toLowerCase()!==intent.target)fail();
- const account=await wallet.discoverSmartAccount();
- if(account?.controller?.toLowerCase()!==intent.controller||account?.smartAccount?.toLowerCase()!==intent.payer)fail();
- const prepared=await wallet.prepareSession(account,sessionKey,{target:intent.target,value:'0',data:intent.calldata});
- const after=clock();
- if(!Number.isSafeInteger(after)||after<t||after>=intent.expiresAt||
-    digest(intent)!==expectedIntentHash)fail();
- // Account/chain changes during async wallet preparation are not authorized.
- const fresh=await wallet.connect();
- const freshAccount=await wallet.discoverSmartAccount();
- if(fresh.chainId!==connected.chainId||fresh.controller!==connected.controller||
-    freshAccount?.controller?.toLowerCase()!==intent.controller||
-    freshAccount?.smartAccount?.toLowerCase()!==intent.payer||
-    wallet.sdk.contract('PaymentRouter420')?.address?.toLowerCase()!==intent.target||
-    clock()>=intent.expiresAt)fail();
+ const checkTime=()=>{const now=clock();if(!Number.isSafeInteger(now)||now<t||now>=bound.expiresAt||digest(intent)!==expectedIntentHash||digest(bound)!==expectedIntentHash)fail()};
+ const checkConnection=connected=>{if(connected?.chainId!==BigInt(bound.chainId)||connected.controller!==bound.controller)fail()};
+ const checkAccount=account=>{
+  const factory=wallet.sdk.contract('SmartAccountFactory420'),registry=wallet.sdk.contract('CapabilityRegistry420');
+  if(account?.deployed!==true||account.controller?.toLowerCase()!==bound.controller||account.smartAccount?.toLowerCase()!==bound.payer||
+   factory?.verified!==true||registry?.verified!==true||!account.factoryAddress||!account.capabilityRegistry||
+   account.factoryAddress.toLowerCase()!==factory.address?.toLowerCase()||account.capabilityRegistry.toLowerCase()!==registry.address?.toLowerCase())fail();
+ };
+ const connected=await wallet.connect();checkConnection(connected);
+ await verifyPayDiscovery(wallet.sdk,bound);
+ const account=await wallet.discoverSmartAccount();checkAccount(account);checkTime();
+ const prepared=await wallet.prepareSession(account,sessionKey,{target:bound.target,value:'0',data:bound.calldata});
+ checkTime();
+ await verifyPayDiscovery(wallet.sdk,bound);
+ const fresh=await wallet.connect();checkConnection(fresh);
+ const freshAccount=await wallet.discoverSmartAccount();checkAccount(freshAccount);
+ if(freshAccount.authorizationEpoch!==account.authorizationEpoch||
+    freshAccount.factoryAddress.toLowerCase()!==account.factoryAddress.toLowerCase()||
+    freshAccount.capabilityRegistry.toLowerCase()!==account.capabilityRegistry.toLowerCase()||
+    wallet.sdk.contract('PaymentRouter420')?.verified!==true||
+    wallet.sdk.contract('PaymentRouter420')?.address?.toLowerCase()!==bound.target)fail();
+ checkTime();
+ // Preparation only: Wallet must independently reauthorize any later submission.
  return prepared;
 }

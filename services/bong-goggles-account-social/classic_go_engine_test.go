@@ -121,3 +121,36 @@ func TestGO3CompactRecursiveProof(t *testing.T){
  for p,want:=range pts{if got:=goArticle7RecursiveLocalProof(b,p,fixed);got!=want{t.Fatal(f.ID,p,want,got)}}
  }
 }
+
+func TestGO3CompactTransitionParity(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int;Targets []struct{P int}}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ checked,legal,illegal,kos:=0,0,0,0
+ for _,f:=range corpus.Positions{
+  board:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{board[y*19+x]=1}else if v=='W'{board[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(board,p);for _,q:=range g{fixed[q]=true}}
+  regions:=map[int]bool{}
+  for _,target:=range f.Targets{
+   m:=goArticle7LocalModel(board,target.P,fixed);if m==nil||regions[m.reg[0]]{continue};regions[m.reg[0]]=true
+   compare:=func(actual []int,bits [2]uint64){
+    for turn:=1;turn<=2;turn++{for i,p:=range m.reg{
+     s:=GoState{Board:actual,Turn:turn,Ko:-1,Captures:[]int{0,0}}
+     err:=goPlace(&s,p);valid:=err==nil;if valid{for q,v:=range fixed{if v&&s.Board[q]!=actual[q]{valid=false;break}}}
+     a:=m.move(bits,turn-1,i);checked++
+     if (a!=nil)!=valid{t.Fatal(f.ID,"legality",p,turn)}
+     if a==nil{illegal++;continue};legal++;if s.Ko>=0{kos++}
+     projected:=append([]int{},actual...);ko:=-1
+     for j,q:=range m.reg{bit:=m.bits[j];projected[q]=0;if a.b[0]&bit!=0{projected[q]=1}else if a.b[1]&bit!=0{projected[q]=2};if a.ko==bit{ko=q}
+      removed:=actual[q]==3-turn&&s.Board[q]==0;if (a.removed&bit!=0)!=removed{t.Fatal(f.ID,"capture",p,q)}
+     }
+     if !reflect.DeepEqual(projected,s.Board)||ko!=s.Ko{t.Fatal(f.ID,"board or ko",p,turn,ko,s.Ko)}
+    }}
+   }
+   compare(board,m.start)
+   for turn:=1;turn<=2;turn++{for i,p:=range m.reg{a:=m.move(m.start,turn-1,i);if a==nil{continue};s:=GoState{Board:board,Turn:turn,Ko:-1,Captures:[]int{0,0}};if err:=goPlace(&s,p);err!=nil{t.Fatal(err)};compare(s.Board,a.b)}}
+  }
+ }
+ if checked<=5000||legal==0||illegal==0||kos==0{t.Fatal("insufficient transition coverage",checked,legal,illegal,kos)}
+ t.Logf("Compact transition comparisons %d legal %d illegal %d ko %d",checked,legal,illegal,kos)
+}

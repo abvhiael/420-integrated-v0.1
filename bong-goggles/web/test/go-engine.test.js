@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,placement,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -120,4 +120,42 @@ test('Article 7 compact recursive proof certifies replacement and forced death',
   for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
   for(const [p,want] of points)assert.equal(article7RecursiveLocalProof(b,p,fixed),want,id+' '+p);
  }
+});
+
+test('Article 7 compact transitions match canonical capture suicide and ko',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ let checked=0,legal=0,illegal=0,kos=0;
+ for(const f of corpus.positions){
+  const board=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>board[y*19+x]=v==='B'?1:v==='W'?2:0));
+  for(const p of f.context)for(const q of group(board,p).stones)fixed[q]=true;
+  const regions=new Set();
+  for(const target of f.targets){
+   const m=article7LocalModel(board,target.p,fixed);if(!m)continue;
+   const key=m.reg.join(',');if(regions.has(key))continue;regions.add(key);
+   const compare=(actual,bits)=>{
+    for(const turn of [1,2])for(let i=0;i<m.reg.length;i++){
+     const p=m.reg[i];let canonical;
+     try{canonical=placement({board:actual,turn,ko:-1},p);if(canonical.removed.some(q=>fixed[q]))canonical=null}catch{canonical=null}
+     const compact=m.move(bits,turn-1,i);checked++;
+     assert.equal(!!compact,!!canonical,f.id+' legality '+p);
+     if(!compact){illegal++;continue}
+     legal++;if(canonical.ko>=0)kos++;
+     const projected=actual.slice();for(let j=0;j<m.reg.length;j++)projected[m.reg[j]]=compact.b[0]&m.bits[j]?1:compact.b[1]&m.bits[j]?2:0;
+     assert.deepEqual(projected,canonical.board,f.id+' board '+p);
+     const removed=m.reg.filter((q,j)=>compact.removed&m.bits[j]);
+     assert.deepEqual(removed,canonical.removed.slice().sort((a,b)=>a-b),f.id+' captures '+p);
+     assert.equal(compact.ko?m.reg[m.bits.indexOf(compact.ko)]:-1,canonical.ko,f.id+' ko '+p);
+    }
+   };
+   compare(board,m.start);
+   // Every legal root placement is an independently checked successor.
+   for(const turn of [1,2])for(let i=0;i<m.reg.length;i++){
+    const a=m.move(m.start,turn-1,i);if(!a)continue;
+    const b=placement({board,turn,ko:-1},m.reg[i]).board;compare(b,a.b);
+   }
+  }
+ }
+ assert.ok(checked>5000&&legal>0&&illegal>0&&kos>0);
+ console.log('Compact transition comparisons',checked,'legal',legal,'illegal',illegal,'ko',kos);
 });

@@ -238,7 +238,7 @@ function article7TacticalProof(board,p,fixed){
 // A back edge discharges a safety obligation only within the current
 // proof tree. Every attack response must succeed; failed capture-only
 // searches do not prove death, because replacement may establish life.
-function article7LocalModel(board,p,fixed){
+export function article7LocalModel(board,p,fixed){
  if(!point(p)||!board[p]||fixed[p])return null;
  const color=board[p]-1,reg=[p],seen=new Set(reg);
  for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return null}
@@ -281,34 +281,49 @@ function article7LocalModel(board,p,fixed){
   for(let i=0;i<bits.length;i++)if(!((b[0]|b[1])&bits[i])&&!(adjm[i]&~g)&&!(bits[i]&bound[1-color])&&(adjm[i]&g)&&++eyes>=2)return true;
   return false;
  }
- return {color,bits,start,target,spread,chain,count,move,stable};
+ return {color,reg,bits,start,target,spread,chain,count,move,stable,bound};
 }
 export function article7NoncaptureProof(board,p,fixed){
  const model=article7LocalModel(board,p,fixed);if(!model)return false;
- const {color,bits,start,target,spread,chain,count,move,stable}=model;
- let work=0;const limit=20000,stack=new Set(),losses=new Set();
+ const {color,bits,start,target,spread,chain,count,move,stable,bound}=model;
+ const all=(1n<<BigInt(bits.length))-1n,stack=new Set(),memo=new Set(),failed=new Set();
+ let work=0;const budget=25000;
  function read(b,t,k,depth){
-  if(++work>limit)return 0;if(!(b[color]&target))return -1;if(stable(b,target))return 1;
-  if(depth===0)return 0;
-  const key=b[0]+','+b[1]+','+t+','+k.join(',');
-  if(stack.has(key))return 1;if(losses.has(key))return -1;
-  stack.add(key);
-  const defender=t===color,out=[],lib=spread(chain(b[color],target))&~(b[0]|b[1]);
+  if(++work>budget)return null;
+  if(!(b[color]&target))return null;if(stable(b,target))return [];
+  if(!depth)return null;
+  // Only strings attached to externally immutable boundaries are
+  // permanent separators. Two-eye strings are not used as separators
+  // because their owner could voluntarily fill an eye.
+  const solid=chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]);
+  const area=chain(all&~solid,target);
+  // Outside actions cannot affect the component through a permanent
+  // wall. They are equivalent to an ordinary pass; they do not clear
+  // an Article 7 ko-specific ban inside the component.
+  const key=(b[0]&area)+','+(b[1]&area)+','+(solid&b[0])+','+(solid&b[1])+','+t+','+(k[0]&area)+','+(k[1]&area),mk=key+','+depth;
+  if(memo.has(key))return [];if(stack.has(key))return [key];if(failed.has(mk))return null;
+  stack.add(key);const defender=t===color,lib=spread(chain(b[color],target))&~(b[0]|b[1]),out=[];
   for(let i=0;i<bits.length;i++){
-   const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});continue}
-   const m=move(b,t,i);if(!m)continue;
-   const bans=k.slice();bans[1-t]|=m.ko;
-   out.push({b:m.b,k:bans,rank:(m.removed&target?1000:0)+count(m.removed)*10+(lib&bit?5:0)+(defender&&stable(m.b,target)?200:0)});
+   const bit=bits[i];if(!(area&bit))continue;
+   if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});continue}
+   const a=move(b,t,i);if(!a)continue;const bans=k.slice();bans[1-t]|=a.ko;
+   const rank=(a.removed&target?1000:0)+count(a.removed)*10+(lib&bit?5:0)+(defender&&stable(a.b,target)?200:0);
+   out.push({b:a.b,k:bans,rank});
   }
   out.push({b,k,rank:defender?1:-1});out.sort((a,b)=>b.rank-a.rank);
-  let result=defender?-1:1;
-  for(const e of out){const v=read(e.b,1-t,e.k,depth-1);if((defender&&v===1)||(!defender&&v===-1)){result=v;break}if(v===0)result=0;if(work>limit){result=0;break}}
-  stack.delete(key);if(result===-1)losses.add(key);return result;
+  let ok=!defender,deps=new Set();
+  for(const e of out){
+   const res=read(e.b,1-t,e.k,depth-1);
+   if(defender&&res!==null){ok=true;deps=new Set(res);break}
+   if(!defender&&res===null){ok=false;break}
+   if(res!==null)for(const d of res)deps.add(d);
+   if(work>budget){ok=false;break}
+  }
+  stack.delete(key);if(!ok){failed.add(mk);return null}deps.delete(key);if(!deps.size)memo.add(key);return [...deps];
  }
- for(let d=4;d<=28&&work<limit;d+=4){const v=read(start,1-color,[0n,0n],d);if(v!==0)return v===1}
+ for(let d=4;d<=36&&work<budget;d+=4){const x=read(start,1-color,[0n,0n],d);if(x!==null&&!x.length)return true}
  return false;
 }
-
 // Prove either side independently. Survival is a safety obligation;
 // replacement is a constructive reachability obligation. Back edges
 // that cross the two obligations remain unresolved, never guessed.

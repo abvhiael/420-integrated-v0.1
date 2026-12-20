@@ -67,3 +67,33 @@ test('official Article 7 example 1 recursive replacement for both colors',async(
  assert.equal(article7Proof(board,1,fixed),'alive','four black stones survive through replacement');
  assert.equal(article7Proof(board,19,fixed),'alive','white survives through a sequence of replacement stones');
 });
+
+test('official Article 7 source witness sequences preserve the actual board and distinguish kos',()=>{
+ const witness=cases.filter(x=>x.source?.witnessStart!==undefined);
+ assert.equal(witness.length,4);
+ for(const f of witness){
+  const start=replay(f,f.actions.slice(0,f.source.witnessStart));let s=start;
+  for(const [i,a] of f.actions.slice(f.source.witnessStart).entries()){
+   const before=s;
+   if(a.type==='confirm-ko-pass'){
+    assert.ok(before.confirmationBans[a.actor-1].includes(a.point));
+    assert.throws(()=>apply(before,{type:'confirm-place',actor:a.actor,point:a.point}));
+   }
+   s=apply(before,a);
+   const removed=before.confirmation.flatMap((v,p)=>v&&v!==a.actor&&s.confirmation[p]===0?[p]:[]);
+   assert.deepEqual(removed,f.source.expectedCaptures[i],f.name+' step '+i);
+   assert.deepEqual(s.board,start.board);
+   assert.deepEqual(s.captures,start.captures);
+   if(a.type==='confirm-ko-pass')assert.deepEqual(s.confirmationBans[a.actor-1],before.confirmationBans[a.actor-1].filter(p=>p!==a.point));
+  }
+ }
+});
+test('official Articles 8 and 10 commentary diagrams',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-scoring.json',import.meta.url)));
+ assert.equal(corpus.positions.length,7);
+ for(const f of corpus.positions){
+  const s=structuredClone(create());f.rows.forEach((row,y)=>[...row].forEach((v,x)=>s.board[y*19+x]=v==='B'?1:v==='W'?2:0));s.dead=f.dead;
+  const c=classifyTerritory(s);for(const [p,want] of Object.entries(f.cells))assert.equal(c.cells[p],want,'diagram '+f.id+' point '+p);
+  assert.deepEqual(c.removed,f.removed,'diagram '+f.id+' prisoners');
+ }
+});

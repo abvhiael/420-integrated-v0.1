@@ -69,3 +69,30 @@ func TestGO3Article7RecursiveReplacement(t *testing.T){
  for _,p:=range []int{1,19}{if result:=goArticle7Proof(board,p,fixed);result!="alive"{t.Fatalf("recursive replacement %d: %s",p,result)}};return
  };t.Fatal("missing official example 1")
 }
+
+func TestGO3OfficialArticle7Witnesses(t *testing.T){
+ var corpus struct{Cases []struct{Name string;Handicap,Komi,Clock int;Actions []GoAction;Source *struct{WitnessStart int;ExpectedCaptures [][]int}}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-fixtures.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ count:=0
+ for _,f:=range corpus.Cases{
+  if f.Source==nil||f.Source.WitnessStart==0{continue};count++
+  start,e:=ReplayGo(f.Handicap,f.Komi,f.Clock,f.Actions[:f.Source.WitnessStart]);if e!=nil{t.Fatal(f.Name,e)};s:=start
+  for i,a:=range f.Actions[f.Source.WitnessStart:]{
+   before:=s
+   if a.Type=="confirm-ko-pass"{
+    if !goHas(before.ConfirmationBans[a.Actor-1],*a.Point){t.Fatal(f.Name,"missing ko")}
+    if _,e=ApplyGo(before,GoAction{Type:"confirm-place",Actor:a.Actor,Point:a.Point});e==nil{t.Fatal(f.Name,"banned recapture")}
+   }
+   s,e=ApplyGo(before,a);if e!=nil{t.Fatal(f.Name,i,e)}
+   removed:=[]int{};for p,v:=range before.Confirmation{if v!=0&&v!=a.Actor&&s.Confirmation[p]==0{removed=append(removed,p)}}
+   if !reflect.DeepEqual(removed,f.Source.ExpectedCaptures[i])||!reflect.DeepEqual(s.Board,start.Board)||!reflect.DeepEqual(s.Captures,start.Captures){t.Fatal(f.Name,i,removed)}
+   if a.Type=="confirm-ko-pass"{expected:=[]int{};for _,p:=range before.ConfirmationBans[a.Actor-1]{if p!=*a.Point{expected=append(expected,p)}};if !reflect.DeepEqual(s.ConfirmationBans[a.Actor-1],expected){t.Fatal("pass affected another ko")}}
+  }
+ }
+ if count!=4{t.Fatal("missing witnesses",count)}
+}
+func TestGO3OfficialArticle8And10(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Dead []int;Cells map[int]int;Removed []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-scoring.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)};if len(corpus.Positions)!=7{t.Fatal("missing commentary diagrams")}
+ for _,f:=range corpus.Positions{s,e:=NewGoState(0,13,0);if e!=nil{t.Fatal(e)};for y,row:=range f.Rows{for x,v:=range row{if v=='B'{s.Board[y*19+x]=1}else if v=='W'{s.Board[y*19+x]=2}}};s.Dead=f.Dead;c:=classifyGoTerritory(s);for p,want:=range f.Cells{if c.Cells[p]!=want{t.Fatal("diagram",f.ID,p,c.Cells[p],want)}};if !reflect.DeepEqual(c.Removed,f.Removed){t.Fatal("diagram",f.ID,"prisoners",c.Removed)}}
+}

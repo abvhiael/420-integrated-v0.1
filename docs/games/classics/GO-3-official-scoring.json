@@ -1,0 +1,173 @@
+{
+  "source": "https://swissgo.org/jap_rules.html",
+  "note": "Diagrams 12–17 of the official 1989 commentary, translated by James Davies. Cropped positions embedded at a board edge; evaluate only depicted local intersections, not whole-board scores. Death marks are the commentary's normative agreed status inputs, not claims that Article 7 adjudication is complete.",
+  "positions": [
+    {
+      "id": "12",
+      "image": 15,
+      "sha256": "23da889a522d070fca7b6fe3a75eec3f3588eb5ffb64455bc6a73f1655104f08",
+      "rows": [
+        "....BW.",
+        "BBBBBW.",
+        "WWWWWW."
+      ],
+      "dead": [],
+      "cells": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 1
+      },
+      "removed": [],
+      "source": "https://swissgo.org/rules_pics/Japanese.15.gif"
+    },
+    {
+      "id": "13",
+      "image": 16,
+      "sha256": "1a505bec6a402553031194d7e60d96eb3abc15d0245cabb0f72795621dd888a7",
+      "rows": [
+        ".W.B.BW.",
+        "WWWBBBW.",
+        "BBBBWWW.",
+        "WWWWW..."
+      ],
+      "dead": [],
+      "cells": {
+        "0": 9,
+        "1": 4,
+        "2": 7,
+        "3": 3,
+        "4": 8
+      },
+      "removed": [],
+      "source": "https://swissgo.org/rules_pics/Japanese.16.gif"
+    },
+    {
+      "id": "14",
+      "image": 17,
+      "sha256": "ff54cd3cb4482fb4e3ee610e04c87c2b16b1a0381c35eff5e2f51b9ae49094a",
+      "rows": [
+        ".B.BWB.",
+        "BBBWWB.",
+        "WBW.WB.",
+        ".WWWWB.",
+        "BWBBBB.",
+        "BBB...."
+      ],
+      "dead": [
+        3,
+        38
+      ],
+      "cells": {
+        "0": 8,
+        "1": 3,
+        "2": 7,
+        "3": 10,
+        "22": 4,
+        "38": 11,
+        "41": 9,
+        "57": 7
+      },
+      "removed": [],
+      "source": "https://swissgo.org/rules_pics/Japanese.17.gif"
+    },
+    {
+      "id": "15",
+      "image": 18,
+      "sha256": "612f5326bf372fe04061db6fff1be9655163e2d9c4792f8e9c5988479471d6a4",
+      "rows": [
+        ".BBB..BW.",
+        "WWB.BBBW.",
+        ".WBBWWWW.",
+        "W.WWB....",
+        "WWWBB....",
+        "BBBB....."
+      ],
+      "dead": [],
+      "cells": {
+        "0": 7,
+        "4": 8,
+        "5": 8,
+        "22": 8,
+        "38": 9,
+        "58": 9
+      },
+      "removed": [],
+      "source": "https://swissgo.org/rules_pics/Japanese.18.gif"
+    },
+    {
+      "id": "15-filled",
+      "image": 18,
+      "sha256": "612f5326bf372fe04061db6fff1be9655163e2d9c4792f8e9c5988479471d6a4",
+      "rows": [
+        "BBBB..BW.",
+        "WWB.BBBW.",
+        ".WBBWWWW.",
+        "W.WWB....",
+        "WWWBB....",
+        "BBBB....."
+      ],
+      "dead": [],
+      "cells": {
+        "0": 1,
+        "4": 5,
+        "5": 5,
+        "22": 5,
+        "38": 6,
+        "58": 6
+      },
+      "removed": [],
+      "derived": "Black fills the labelled dame A",
+      "source": "https://swissgo.org/rules_pics/Japanese.18.gif"
+    },
+    {
+      "id": "16",
+      "image": 19,
+      "sha256": "39a537550b382737aab8cf04cea83406c5d92b2603f644200c1902b69ffd7514",
+      "rows": [
+        "W.B.BW.",
+        "BBBBBW.",
+        "WWWWWW."
+      ],
+      "dead": [
+        0
+      ],
+      "cells": {
+        "0": 5,
+        "1": 5,
+        "2": 1,
+        "3": 5
+      },
+      "removed": [
+        0
+      ],
+      "orientation": "Bottom edge reflected to top",
+      "source": "https://swissgo.org/rules_pics/Japanese.19.gif"
+    },
+    {
+      "id": "17",
+      "image": 20,
+      "sha256": "8698ff7bf2a42895058e4e8992da3b0c18d7714186970c23051545ee555c9bf3",
+      "rows": [
+        ".WW.BBWB.",
+        "BBWWWWWB.",
+        ".BWBBBBB.",
+        "BBBW.....",
+        "WWWW....."
+      ],
+      "dead": [
+        4,
+        5
+      ],
+      "cells": {
+        "1": 4,
+        "3": 7,
+        "4": 10,
+        "5": 10
+      },
+      "removed": [],
+      "source": "https://swissgo.org/rules_pics/Japanese.20.gif"
+    }
+  ]
+}

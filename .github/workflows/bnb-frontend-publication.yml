@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Publish the reviewed frontend to the existing Cloudflare site
+      - name: Publish reviewed static assets to existing 420bnb Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -35,6 +35,7 @@ jobs:
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError, URLError
 
+          worker = "420bnb"
           domain = "420bnb.420integrated.org"
           root = Path.cwd()
           source = root / "web/bnb/index.html"
@@ -48,65 +49,56 @@ jobs:
           evidence = root / "bnb-publication-evidence"
           evidence.mkdir(exist_ok=True)
 
-          def api(path, form=None):
-              headers = {"Authorization":"Bearer "+token,"Accept":"application/json"}
-              data = None
-              if form is not None:
-                  boundary = "bnb-frontend-publication-7bfa"
-                  data = "".join("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+k+"\"\r\n\r\n"+v+"\r\n" for k,v in form.items())
-                  data = (data+"--"+boundary+"--\r\n").encode()
-                  headers["Content-Type"] = "multipart/form-data; boundary="+boundary
+          def api(path):
               try:
-                  with urlopen(Request(base+path,data=data,headers=headers),timeout=35) as response:
+                  with urlopen(Request(base+path,headers={"Authorization":"Bearer "+token,"Accept":"application/json"}),timeout=30) as response:
                       result=json.load(response)
               except HTTPError as exc:
-                  raise RuntimeError("Cloudflare API request rejected: HTTP "+str(exc.code)) from None
-              assert result.get("success") is True, "Cloudflare API returned unsuccessful result"
-              return result
+                  try:
+                      codes=[str(x.get("code","unknown")) for x in json.load(exc).get("errors",[])]
+                  except Exception:
+                      codes=[]
+                  raise RuntimeError("Cloudflare API "+path+" rejected: HTTP "+str(exc.code)+" codes "+",".join(codes)) from None
+              assert result.get("success") is True, "Cloudflare API unsuccessful: "+path
+              return result["result"]
 
           def public(path):
               try:
                   with urlopen(Request("https://"+domain+path,headers={"Cache-Control":"no-cache","Accept-Encoding":"identity","User-Agent":"420BnB-frontend-verification"}),timeout=12) as response:
-                      return response.status, response.headers, response.read(), urlsplit(response.url).path
+                      return response.status,response.headers,response.read(),urlsplit(response.url).path
               except HTTPError as exc:
                   return exc.code,exc.headers,b"",path
               except (URLError,TimeoutError):
                   return 0,{},b"",path
 
-          # Resolve the actual existing custom-domain owner, never guess a
-          # project name or overwrite an unrelated Worker.
-          projects=[]
-          for page in range(1,51):
-              result=api("/pages/projects?per_page=100&page="+str(page))
-              rows=result["result"]
-              projects.extend(rows)
-              info=result.get("result_info") or {}
-              if not rows or len(rows)<100 or (info.get("total_pages") and page>=info["total_pages"]):
-                  break
-          matches={p["name"]:p for p in projects if domain in [str(d).lower().rstrip(".") for d in p.get("domains",[])]}
-          if len(matches)!=1:
-              try:
-                  bindings=api("/workers/domains")["result"]
-                  for binding in bindings:
-                      if binding.get("hostname","").lower()==domain:
-                          print("Existing Worker domain owner:",binding.get("service","unknown"))
-              except Exception:
-                  pass
-              raise RuntimeError("No unique existing Cloudflare Pages project owns "+domain+"; no project or DNS changes made")
-          name,project=next(iter(matches.items()))
-          assert re.fullmatch("[a-z0-9][a-z0-9-]*",name)
-          assert project.get("production_branch")=="main", "Existing production branch is not main"
-          endpoint="/pages/projects/"+name
-          project=api(endpoint)["result"]
-          previous=project.get("canonical_deployment") or {}
-          assert previous.get("id"), "Existing project has no canonical production deployment"
-          previous=api(endpoint+"/deployments/"+previous["id"])["result"]
-          assert previous.get("environment")=="production", "Previous deployment is not production"
-          receipt={"project":name,"domain":domain,"qualified_source":"c39405b7959af053737f45b3c95562b1ff955739","source_sha":os.environ["GITHUB_SHA"],"previous_deployment":previous["id"],"previous_uses_functions":previous.get("uses_functions")}
+          # The existing Git-connected deployment is Workers Static Assets
+          # (420bnb), not Pages. Never create a new Worker or replace a handler.
+          scripts=api("/workers/scripts")
+          found=[item for item in scripts if item.get("id")==worker]
+          assert len(found)==1, "Existing 420bnb Worker not found; no deployment attempted"
+          existing=found[0]
+          assert existing.get("has_assets") is True and not existing.get("handlers") and not existing.get("named_handlers") and not existing.get("has_modules"), "Existing Worker has executable code or is not asset-only; refusing to replace it"
+          settings=api("/workers/scripts/"+worker+"/settings")
+          bindings=settings.get("bindings") or []
+          assert all(b.get("type") in ("plain_text","secret_text","assets") for b in bindings), "Existing Worker has non-static bindings; no replacement attempted"
+          try:
+              domains=api("/workers/domains")
+              owner=[d for d in domains if d.get("hostname","").lower().rstrip(".")==domain]
+              assert not owner or all(d.get("service")==worker for d in owner), "Custom domain belongs to a different Worker"
+              domain_attached=bool(owner)
+          except RuntimeError:
+              domain_attached=None
+          try:
+              subdomain=api("/workers/scripts/"+worker+"/subdomain")
+          except RuntimeError:
+              subdomain={}
+          deployments=api("/workers/scripts/"+worker+"/deployments").get("deployments",[])
+          previous=deployments[0].get("id") if deployments else None
+          receipt={"worker":worker,"domain":domain,"source_sha":os.environ["GITHUB_SHA"],"qualified_source":"c39405b7959af053737f45b3c95562b1ff955739","previous_deployment":previous,"custom_domain_attached":domain_attached}
           def record():
               (evidence/"publication.json").write_text(json.dumps(receipt,indent=2)+"\n")
           record()
-          print("Verified existing Pages project:",name,"previous production deployment:",previous["id"])
+          print("Existing asset-only Worker confirmed:",worker,"custom domain attached:",domain_attached)
           routes=("/","/explore","/dashboard","/host/dashboard")
           release="?bnb_release="+os.environ["GITHUB_SHA"]
           def live_matches():
@@ -117,24 +109,9 @@ jobs:
               return True
           before_api=public("/v1/bnb/activation")
           before_json=before_api[0]==200 and "application/json" in before_api[1].get("Content-Type","")
-          scm=project.get("source") or {}
-          cfg=scm.get("config") or {}
-          build=project.get("build_config") or {}
-          build_root=str(build.get("root_dir") or "").strip("/")
-          destination=str(build.get("destination_dir") or "").strip("/")
-          git_repo=(str(cfg.get("owner",""))+"/"+str(cfg.get("repo_name",""))).lower()
-          output=(Path(build_root)/destination).as_posix()
-          deployment=previous["id"]
           if live_matches():
-              print("Qualified HTML already live; no redundant deployment")
-          elif previous.get("uses_functions") is not False:
-              # Existing Functions must be preserved by the existing Git build.
-              assert scm.get("type")=="github" and git_repo==os.environ["GITHUB_REPOSITORY"].lower(), "Existing Functions cannot safely be replaced"
-              assert build_root=="web/bnb" or output=="web/bnb", "Existing Functions build output is not the reviewed BnB site"
-              deployment=api(endpoint+"/deployments",{"branch":"main"})["result"]["id"]
+              print("Qualified frontend already live; no redundant deployment")
           else:
-              if scm:
-                  assert scm.get("type")=="github" and git_repo==os.environ["GITHUB_REPOSITORY"].lower(), "Project is connected to a different repository"
               server_path=root/"services/420bnb/web_server.py"
               tree=ast.parse(server_path.read_text())
               names=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="APPROVED_ASSETS" for t in n.targets))
@@ -156,30 +133,28 @@ jobs:
                       shutil.copyfile(asset,dist/"assets"/filename)
                   (dist/"_headers").write_text("/*\n  Content-Security-Policy: "+mod.policy(expected)+"\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=3600\n")
                   (dist/"404.html").write_text("<!doctype html><title>Not found</title><h1>Not found</h1>")
-                  subprocess.run(["npx","--yes","wrangler@4","pages","deploy",str(dist),"--project-name="+name,"--branch=main","--commit-hash="+os.environ["GITHUB_SHA"],"--commit-message=Qualified 420BnB frontend redesign"],cwd=tmp,check=True)
-              latest=api(endpoint)["result"].get("canonical_deployment") or {}
-              deployment=latest.get("id")
-              assert deployment and deployment!=previous["id"], "Cloudflare did not report a new production deployment"
-          receipt["deployment"]=deployment
-          record()
-          print("Cloudflare production deployment:",deployment)
-          for _ in range(45):
-              state=api(endpoint+"/deployments/"+deployment)["result"]
-              stage=state.get("latest_stage") or {}
-              if stage.get("status") in ("failure","canceled"):
-                  raise RuntimeError("Cloudflare deployment failed: "+str(stage.get("name")))
-              if stage.get("name")=="deploy" and stage.get("status")=="success":
-                  assert state.get("environment")=="production"
-                  break
-              time.sleep(5)
-          else:
-              raise RuntimeError("Cloudflare production deployment did not reach success")
+                  config={"name":worker,"compatibility_date":settings.get("compatibility_date") or "2026-10-12","keep_vars":True,"assets":{"directory":"./public","html_handling":"drop-trailing-slash","not_found_handling":"404-page"}}
+                  if isinstance(settings.get("compatibility_flags"),list):
+                      config["compatibility_flags"]=settings["compatibility_flags"]
+                  if isinstance(subdomain.get("enabled"),bool):
+                      config["workers_dev"]=subdomain["enabled"]
+                  if isinstance(subdomain.get("previews_enabled"),bool):
+                      config["preview_urls"]=subdomain["previews_enabled"]
+                  # No route, custom-domain or DNS fields: retain dashboard settings.
+                  (Path(tmp)/"wrangler.json").write_text(json.dumps(config))
+                  subprocess.run(["npx","--yes","wrangler@4","deploy","--config","wrangler.json"],cwd=tmp,check=True)
+              current=api("/workers/scripts/"+worker+"/deployments").get("deployments",[])
+              assert current and current[0].get("id")!=previous, "Cloudflare did not report a new Worker deployment"
+              receipt["deployment"]=current[0]["id"]
+              receipt["versions"]=[v.get("version_id") for v in current[0].get("versions",[])]
+              record()
+              print("Worker deployment:",receipt["deployment"])
           for _ in range(18):
               if live_matches():
                   break
               time.sleep(5)
           else:
-              raise RuntimeError("Published deployment has not verified on all four live routes")
+              raise RuntimeError("Worker publication has not verified on all four custom-domain routes")
           if before_json:
               after=public("/v1/bnb/activation")
               assert after[0]==200 and "application/json" in after[1].get("Content-Type",""), "Existing public API route did not survive publication"

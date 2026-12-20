@@ -15,9 +15,10 @@ export function createDriverTripApi(sessionProvider,{origin=globalThis.location?
  return Object.freeze({
   read:tripId=>{if(!id(tripId))throw Error('INVALID_TRIP_ID');return send('/v1/rideshare/trips/'+tripId);},
   navigation:tripId=>{if(!id(tripId))throw Error('INVALID_TRIP_ID');return send('/v1/rideshare/trips/'+tripId+'/navigation');},
-  transition:(tripId,{action,expectedRevision,commandId})=>{
+  transition:(tripId,{action,expectedRevision,commandId,pickupConfirmed})=>{
    if(!id(tripId)||!id(commandId)||!['arrive','start','complete'].includes(action)||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw Error('INVALID_COMMAND');
-   return send('/v1/rideshare/trips/'+tripId+'/transitions','POST',{action,expectedRevision,commandId});
+   if(action==='start'&&pickupConfirmed!==true)throw Error('PICKUP_CONFIRMATION_REQUIRED');
+   return send('/v1/rideshare/trips/'+tripId+'/transitions','POST',{action,expectedRevision,commandId,...(action==='start'?{pickupConfirmed:true}:{})});
   },
   report:(tripId,{category,commandId})=>{
    if(!id(tripId)||!id(commandId)||!['medical','collision','threat','vehicle','other'].includes(category))throw Error('INVALID_INCIDENT');

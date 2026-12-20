@@ -1,3 +1,4 @@
+import {createDispatchExpiryWorker} from './dispatch-expiry-worker.mjs';
 import {createRequestAuthority} from './request-authority.mjs';
 import {bearerPattern} from './auth.mjs';
 import {createIdentityOwner} from './identity-owner.mjs';
@@ -90,6 +91,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const authority=createPayAuthority({config:a.pay,authorities:Object.fromEntries(payMethods.map(x=>[x,trust['pay_'+x]])),resolvers:Object.fromEntries(payMethods.map(x=>[x,call('pay_'+x)])),verifyWalletBinding:registry?.wallet,clock});
  const payment=createPaymentService({pool,authenticator,authority,clock,isPaused});
  const trip=createTripService({authenticator,store:tripStore,eligibilityAdapter,privateLocationStore:privateStore,dispatchAdapter:dispatch,quoteService:quote,paymentService:payment,clock,isPaused});
+ const expiryWorker=createDispatchExpiryWorker({pool,store:tripStore,dispatch,quote,payment,clock});
  const safety=createSafetyService({pool,store:tripStore,authenticator,paymentService:payment,clock});
  const preferenceStore=createPostgresRiderPreferenceStore(pool);
  const preferences=createRiderPreferenceService({authorize:authenticator.authorize,store:preferenceStore});
@@ -145,5 +147,5 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }
- return Object.freeze({handle,ready,dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
+ return Object.freeze({handle,ready,runDispatchExpiry:expiryWorker.runOnce,dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
 }

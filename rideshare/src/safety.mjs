@@ -36,9 +36,10 @@ export function createSafetyService({pool,store,authenticator,clock=()=>Math.flo
         if(!['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state))fail('SAFETY_TRIP_NOT_ACTIVE');
         const incidentId=randomBytes(24).toString('base64url'),now=time();
         await client.query('INSERT INTO liftd.safety_incidents(incident_id,trip_id,reporter_id,reporter_role,category,created_at,trip_revision) VALUES($1,$2,$3,$4,$5,$6,$7)',[incidentId,tripId,p.subject,p.role,input.category,now,trip.revision]);
-        await permit(token,'safety.report',tripId);
+        if(!samePrincipal(p,await permit(token,'safety.report',tripId)))fail('SAFETY_SCOPE_DENIED',403);
         const result={incidentId,tripId,status:'REPORTED',category:input.category,createdAt:now};
         await client.query('INSERT INTO liftd.safety_commands(actor_id,command_id,action,trip_id,request_hash,result) VALUES($1,$2,$3,$4,$5,$6)',[p.subject,input.commandId,'report',tripId,digest,result]);
+        if(!samePrincipal(p,await permit(token,'safety.report',tripId)))fail('SAFETY_SCOPE_DENIED',403);
         await client.query('COMMIT');return result;
       } catch(e){if(client)try{await client.query('ROLLBACK');}catch{}if(e instanceof AuthError)throw e;fail('SAFETY_UNAVAILABLE',503);}
       finally{client?.release();}

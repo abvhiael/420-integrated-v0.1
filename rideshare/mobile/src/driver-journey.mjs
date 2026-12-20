@@ -49,11 +49,12 @@ export function createDriverJourney({session,api,clock=()=>Math.floor(Date.now()
    });
   },
   async readTrip(id){if(!validId(id))fail('INVALID_TRIP_ID');return fresh(async s=>{trip=verifiedDriverTrip(await api.readTrip(s,id),s,trip);return trip;});},
-  async transition(action){
+  async transition(action,pickupConfirmed=false){
    if(!trip||!['arrive','start','complete'].includes(action))fail('TRIP_UNAVAILABLE');
+   if(action==='start'&&pickupConfirmed!==true)fail('PICKUP_CONFIRMATION_REQUIRED');
    const flags=driverTripPresentation(trip);
    if(!(action==='arrive'&&flags.canArrive||action==='start'&&flags.canStart||action==='complete'&&flags.canComplete))fail('TRANSITION_DENIED');
-   return fresh(async s=>{trip=verifiedDriverTrip(await api.transition(s,trip.id,{action,expectedRevision:trip.revision,commandId:command()}),s,trip);return trip;});
+   return fresh(async s=>{trip=verifiedDriverTrip(await api.transition(s,trip.id,{action,expectedRevision:trip.revision,commandId:command(),...(action==='start'?{pickupConfirmed:true}:{})}),s,trip);return trip;});
   },
   async navigation(){if(!trip)fail('TRIP_UNAVAILABLE');return fresh(async s=>validateNavigationHandoff(await api.navigation(s,trip.id),trip));},
   async reportSafety(category){if(!trip||!driverTripPresentation(trip).canReport||!['medical','collision','threat','vehicle','other'].includes(category))fail('INCIDENT_DENIED');

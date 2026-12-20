@@ -14,15 +14,16 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
   return p;
  };
  const format=(lease,trip)=>Object.freeze({offerId:trip.id,tripId:trip.id,driverId:lease.driver_id,vehicleId:lease.vehicle_id,
-  revision:trip.revision,expiresAt:Number(lease.expires_at),status:lease.state==='PENDING'?'PENDING':lease.state==='ACCEPTED'?'ACCEPTED':'EXPIRED'});
+  revision:trip.revision,expiresAt:Number(lease.expires_at),status:Number(lease.expires_at)<=now()?'EXPIRED':lease.state==='PENDING'?'PENDING':lease.state==='ACCEPTED'?'ACCEPTED':'EXPIRED'});
  const availability=async(token,driverId)=>{
   const principal=await actor(token,driverId,'availability.set');
   const result=await pool.query('SELECT * FROM liftd.driver_availability WHERE driver_id=$1',[driverId]);
-  const row=result.rows[0];if(!row)return {driverId,vehicleId:null,revision:0,online:false,expiresAt:0};
+  const row=result.rows[0];if(!row){if(!samePrincipal(principal,await actor(token,driverId,'availability.set')))fail('OFFER_SCOPE_DENIED',403);return {driverId,vehicleId:null,revision:0,online:false,expiresAt:0};}
   if(row.account_id!==principal.accountId)fail('OFFER_SCOPE_DENIED',403);
   const active=!!row.online&&Number(row.expires_at)>now();
   if(active&&await verifyAvailability(row)<=now())fail('DRIVER_SESSION_REVOKED',403);
-  return Object.freeze({driverId,vehicleId:row.vehicle_id,revision:Number(row.revision),online:active,expiresAt:Number(row.expires_at)});
+  if(!samePrincipal(principal,await actor(token,driverId,'availability.set')))fail('OFFER_SCOPE_DENIED',403);
+  return Object.freeze({driverId,vehicleId:row.vehicle_id,revision:Number(row.revision),online:active&&Number(row.expires_at)>now(),expiresAt:Number(row.expires_at)});
  };
  const offers=async(token,driverId)=>{
   const principal=await actor(token,driverId);
@@ -32,6 +33,7 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
       AND t.snapshot->>'state'='ASSIGNED' ORDER BY l.expires_at,l.trip_id LIMIT 21`,[driverId]);
   if(rows.rows.length>20)fail('OFFER_LIMIT_REACHED',503);
   const a=await availability(token,driverId);
+  if(!samePrincipal(principal,await actor(token,driverId)))fail('OFFER_SCOPE_DENIED',403);
   if(!a.vehicleId)return [];
   return Object.freeze(rows.rows.filter(r=>r.vehicle_id===a.vehicleId&&r.snapshot.driverId===driverId&&
       (r.account_id===undefined||r.account_id===principal.accountId)).map(r=>format(r,r.snapshot)));
@@ -76,7 +78,10 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
     const result={offerId,tripId:offerId,status:'ACCEPTED',tripState:'ASSIGNED',revision:trip.revision};
     await client.query('INSERT INTO liftd.offer_commands(driver_id,command_id,offer_id,request,result) VALUES($1,$2,$3,$4,$5)',
       [driverId,body.commandId,offerId,body,result]);
-    await guard();await client.query('COMMIT');return Object.freeze(result);
+    await guard();const final=await eligibilityAdapter.project(trip,{action:'assign',expectedRevision:trip.revision,driverId,vehicleId:trip.vehicleId});
+    if(final.driver.accountId!==principal.accountId||final.admission.expiresAt<=now()||await verifyAvailability(available)<=now())fail('DRIVER_INELIGIBLE',403);
+    await guard();if(isPaused()||Number(lease.expires_at)<=now()||Number(available.expires_at)<=now()||final.admission.expiresAt<=now())fail('OFFER_EXPIRED');
+    await client.query('COMMIT');return Object.freeze(result);
   }catch(e){try{await client?.query('ROLLBACK');}catch{}if(e instanceof AuthError)throw e;fail('OFFERS_UNAVAILABLE',503);}
   finally{client?.release();}
  };

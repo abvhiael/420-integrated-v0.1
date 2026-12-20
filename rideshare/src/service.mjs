@@ -51,15 +51,18 @@ export function createTripService({authenticator, store, clock = () => Math.floo
     },
     async transition(token, tripId, command) {
       if (!id(tripId)) throw new AuthError('INVALID_REQUEST', 400);
-      record(command, ['action', 'expectedRevision', 'driverId', 'vehicleId', 'commandId']);
+      record(command, ['action', 'expectedRevision', 'driverId', 'vehicleId', 'commandId', 'pickupConfirmed']);
       if (!['assign', 'match', 'arrive', 'start', 'complete', 'cancel', 'expire', 'offer_reject'].includes(command.action)) throw new AuthError('INVALID_REQUEST', 400);
       const action = command.action === 'match' ? 'assign' : command.action;
+      if(action==='start'&&command.pickupConfirmed!==true)throw new AuthError('PICKUP_CONFIRMATION_REQUIRED',403);
+      if(action!=='start'&&Object.hasOwn(command,'pickupConfirmed'))throw new AuthError('INVALID_REQUEST',400);
       if(action==='offer_reject'&&(!dispatchAdapter||!store.execute))throw new AuthError('DISPATCH_UNAVAILABLE',503);
       if ((command.action === 'match' || action === 'expire') && (!dispatchAdapter || !store.execute)) throw new AuthError('DISPATCH_UNAVAILABLE',503);
       if (dispatchAdapter && action === 'assign' && (command.action !== 'match' || 'driverId' in command || 'vehicleId' in command)) throw new AuthError('SERVER_MATCH_REQUIRED',400);
       const principal = await authenticator.authorize(token, {action: action==='offer_reject'?'offer.respond':`trip.${action}`, resource: `trip:${tripId}`});
       const {commandId, ...originalCommand} = command;
-      let domainCommand = {...originalCommand,action};
+      const {pickupConfirmed,...transitionFields}=originalCommand;
+      let domainCommand = {...transitionFields,action};
       let lastAdmission, lockedTrip, selection, lease, transactionClient, viability;
       const produce = async (trip, client) => {
         if (!trip) throw new AuthError('TRIP_UNAVAILABLE', 404);
@@ -86,7 +89,12 @@ export function createTripService({authenticator, store, clock = () => Math.floo
           if (lastAdmission && lastAdmission.expiresAt <= now) throw new AuthError('ADMISSION_REQUIRED', 403);
           if (['assign', 'arrive', 'start'].includes(action) && isPaused()) throw new AuthError('SERVICE_PAUSED', 409);
         };
-        next = await store.execute({actorId: principal.subject, commandId, tripId, action, request: originalCommand, guard, commitGuard:async()=>{const fresh=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);}, beforeLock:paymentService?.lock,
+        next = await store.execute({actorId: principal.subject, commandId, tripId, action, request: originalCommand, guard, commitGuard:async()=>{const fresh=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
+          if(lastAdmission){lastAdmission=await resolveAdmission(lockedTrip,domainCommand,fresh);if(isPaused()||lastAdmission.expiresAt<=current(fresh))throw new AuthError('ADMISSION_REQUIRED',403);}
+          if(selection&&selection.expiresAt<=current(fresh)||lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=current(fresh))throw new AuthError('ASSIGNMENT_EXPIRED');
+          const final=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(final,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(final);
+          if(lastAdmission&&lastAdmission.expiresAt<=clock()||selection&&selection.expiresAt<=clock()||lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=clock())throw new AuthError('ADMISSION_REQUIRED',403);
+        }, beforeLock:paymentService?.lock,
           afterWrite: async(client,result)=>{
             if(dispatchAdapter) await dispatchAdapter.apply(client,result,action,selection);
             if(quoteService) await quoteService.apply(client,result,action==='offer_reject'?'cancel':action,viability);

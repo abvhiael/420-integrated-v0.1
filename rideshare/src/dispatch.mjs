@@ -69,7 +69,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
           ON CONFLICT(driver_id) DO UPDATE SET vehicle_id=EXCLUDED.vehicle_id,online=EXCLUDED.online,revision=EXCLUDED.revision,expires_at=EXCLUDED.expires_at,session_context=EXCLUDED.session_context`,
           [input.driverId,principal.accountId,input.vehicleId,input.online,result.revision,result.expiresAt,{subject:principal.subject,accountId:principal.accountId,sessionId:principal.sessionId,deviceId:principal.deviceId,recoveryEpoch:principal.recoveryEpoch,tokenDigest:principal.tokenDigest??createHash('sha256').update(token).digest('hex')}]);
         await client.query('INSERT INTO liftd.availability_commands(driver_id,command_id,request,result) VALUES($1,$2,$3,$4)',[input.driverId,input.commandId,{...input,accountId:principal.accountId},result]);
-        await fresh(token,input.driverId,principal);await client.query('COMMIT');return Object.freeze(result);
+        await fresh(token,input.driverId,principal);if(input.online&&(isPaused()||result.expiresAt<=time()))fail('AVAILABILITY_EXPIRED');await client.query('COMMIT');return Object.freeze(result);
       }catch(error){if(client){try{await client.query('ROLLBACK');}catch{}}if(error instanceof AuthError)throw error;fail('DISPATCH_UNAVAILABLE',503);}
       finally{client?.release();}
     },

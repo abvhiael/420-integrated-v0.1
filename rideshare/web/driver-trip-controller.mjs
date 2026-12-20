@@ -6,8 +6,8 @@ export function createDriverTripController({api,session,nonce=()=>globalThis.cry
  async function read(id){
   const next=verifiedDriverTrip(await api.read(id),session,trip);
   if(next.id!==id)throw new DriverTripError('CROSS_TRIP_RESPONSE');
-  trip=next;
-  if(next.state!=='ARRIVED')pickupConfirmed=false;
+  if(!trip||next.revision!==trip.revision||next.state!=='ARRIVED')pickupConfirmed=false;
+  if(disconnected)throw new DriverTripError('OFFLINE');trip=next;
   return snapshot();
  }
  return Object.freeze({
@@ -24,7 +24,7 @@ export function createDriverTripController({api,session,nonce=()=>globalThis.cry
    if(!driverTripPresentation(trip)[{arrive:'canArrive',start:'canStart',complete:'canComplete'}[action]])throw new DriverTripError('TRANSITION_DENIED');
    if(action==='start'&&!pickupConfirmed)throw new DriverTripError('PICKUP_CONFIRMATION_REQUIRED');
    if(pending&&pending.action!==action)throw new DriverTripError('RECONCILE_REQUIRED');
-   if(!pending){const key=nonce();if(!validId(key))throw new DriverTripError('SECURE_ID_REQUIRED');pending={action,commandId:key,expectedRevision:trip.revision,tripId:trip.id};}
+   if(!pending){const key=nonce();if(!validId(key))throw new DriverTripError('SECURE_ID_REQUIRED');pending={action,commandId:key,expectedRevision:trip.revision,tripId:trip.id,...(action==='start'?{pickupConfirmed:true}:{})};}
    busy=true;try{
     await api.transition(trip.id,pending);
     const state=await read(trip.id);

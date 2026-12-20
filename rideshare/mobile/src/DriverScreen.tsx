@@ -35,7 +35,7 @@ export default function DriverScreen({journey,integrations}:{journey?:Driver;int
   <Button label="Refresh assigned trip" enabled={available&&tripId.length>0} onPress={()=>run(()=>journey!.readTrip(tripId))}/>
   <Text>Verified trip state: {snapshot?.trip?.state??'No verified trip'}</Text>
   <Button label="Request arrival transition" enabled={available&&snapshot?.trip?.state==='ASSIGNED'} onPress={()=>run(()=>journey!.transition('arrive'))}/>
-  <Button label="Request trip start" enabled={available&&snapshot?.trip?.state==='ARRIVED'} onPress={()=>run(()=>journey!.transition('start'))}/>
+  <Button label="Confirm rider pickup in person and request trip start" enabled={available&&snapshot?.trip?.state==='ARRIVED'} onPress={()=>run(()=>journey!.transition('start',true))}/>
   <Button label="Request trip completion" enabled={available&&snapshot?.trip?.state==='IN_PROGRESS'} onPress={()=>run(()=>journey!.transition('complete'))}/>
   <Button label="Request approved navigation handoff" enabled={available&&!!snapshot?.trip} onPress={()=>run(async()=>{const url=await journey!.navigation();if(typeof url!=='string'||!url.startsWith('https://'))throw Error('NAVIGATION_DENIED');await Linking.openURL(url);})}/>
   <TextInput style={styles.field} accessibilityLabel="Incident category" placeholder="medical, collision, threat, vehicle, other" value={category} onChangeText={setCategory}/>

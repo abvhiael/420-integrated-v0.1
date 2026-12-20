@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "package": "LIFTD-R02",
+  "date": "2026-12-20",
+  "baseline": "a9ce04154574aa8cfbd334dfe1883bb7d36dbbc2",
+  "finalImplementationSha": "dd1a5dff44f55e3abadb4006fd01b1e0b74d7959",
+  "disposition": "LOCAL_TECHNICAL_QUALIFICATION_PASS; merge not yet requested; no deployment or live external provider acceptance",
+  "archives": [
+    {
+      "file": "backend-50816077.zip",
+      "gitBlob": "f37ca96b1865b0f897495dba58ec4823b5f943ec",
+      "archiveSha256": "843d6b2d3eea569d3be165fa3b92f76c39a6d2855a826de41bc82835d9dad989",
+      "bytes": 1847,
+      "runId": 50672502146,
+      "jobId": 156359544553,
+      "artifactId": 17384612239,
+      "qualifiedSha": "50816077f26dce8573737e82d576cf49d93ccbd4",
+      "conclusion": "success",
+      "tests": {
+        "total": 21,
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "files": {
+        "commit.txt": "2d062e5b51fbcf12ee4176f176fa6cde8a810e686e74a1c61cda77ae9799c7a3",
+        "tests.tap": "2d97ff0de9030dc72a2c71c1222e3db9704cb1121ae68d6b55dcd3c1adadbc3a"
+      },
+      "path": "docs/rideshare/qualification/r02/backend-50816077.zip",
+      "verified": "Downloaded actual Actions ZIP bytes; independently computed SHA-256 using Python hashlib, compared with GitHub artifact metadata; opened ZIP and independently checked every named SHA256SUMS entry and exact commit; canonical Git blob SHA-1 independently calculated and matched created binary blob."
+    },
+    {
+      "file": "image-dd1a5dff.zip",
+      "gitBlob": "8a8876fd512d4374cdfcf580ba1c4e95c929cc15",
+      "archiveSha256": "d8efb201fbcd5f6654f27de8d110c2304a08490de3a9ed4c619a1fa1c1489d4d",
+      "bytes": 1240,
+      "runId": 50672793987,
+      "jobId": 156360480262,
+      "artifactId": 17384547791,
+      "qualifiedSha": "dd1a5dff44f55e3abadb4006fd01b1e0b74d7959",
+      "conclusion": "success",
+      "imageId": "sha256:5063d24f7235df4a8b074b1617f6b15099663a2f79805ff1a5b30dd92c40753c",
+      "files": {
+        "commit.txt": "d580a2b1f32a9a38bd97da686c313acf78da2f318eb4fdcdd1731b394f203c64",
+        "package.txt": "7868508c8a9ad03ba5eb4c7357ad9c5792ecc3c3950cb1474cd1f8b5d5b85aef",
+        "unadmitted.txt": "9a74d61110fe00d7af84aa52e24e8552189e1f66a6467126afb834dadc70580b",
+        "image-id.txt": "0ebdfc2f0ccacf0d73e443cd48e56958839713a66ac0efb9d015eae2e2c8bf5f"
+      },
+      "path": "docs/rideshare/qualification/r02/image-dd1a5dff.zip",
+      "verified": "Downloaded actual Actions ZIP bytes; independently computed SHA-256 using Python hashlib, compared with GitHub artifact metadata; opened ZIP and independently checked every named SHA256SUMS entry and exact commit; canonical Git blob SHA-1 independently calculated and matched created binary blob."
+    }
+  ],
+  "sourceInheritance": {
+    "backendQualifiedSha": "50816077f26dce8573737e82d576cf49d93ccbd4",
+    "packagingQualifiedSha": "dd1a5dff44f55e3abadb4006fd01b1e0b74d7959",
+    "unchangedBackendInputs": true,
+    "changedFiles": [
+      ".github/workflows/liftd-l03-6-level1.yml",
+      ".github/workflows/liftd-r02-application-image.yml",
+      "docs/rideshare/L03.6-DEPLOYMENT-OPERATIONS.md",
+      "docs/rideshare/LIFTD-R02-OPERATIONAL-COMPOSITION.md",
+      "rideshare/Dockerfile",
+      "rideshare/Dockerfile.dockerignore"
+    ]
+  },
+  "scope": {
+    "handlerDependencies": 18,
+    "realPostgreSQL": "PASS isolated qualification DB with signed authority fixtures; actual external SSL and provider acceptance not represented as passed",
+    "ingress": "PASS request body cap, fixed origin, bearer, bounded time/concurrency/rate, provider endpoint/response controls",
+    "image": "PASS real Docker non-root imports and default-deny startup",
+    "externalAdmission": "DISABLED"
+  },
+  "ci": {
+    "manualDispatches": 0,
+    "automaticRuns": 2,
+    "unexpectedRuns": 0,
+    "unrelatedResourceAudit": 0,
+    "unrelatedResource8A8": 0,
+    "unrelatedRuntimeSlice": 0,
+    "backendReruns": 0
+  }
+}

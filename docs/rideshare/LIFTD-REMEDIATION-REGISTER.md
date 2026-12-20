@@ -5,7 +5,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 | ID | Work package | Priority | Dependencies | Status | Exit condition |
 |---|---|---|---|---|---|
 | LIFTD-R01 | Canonical baseline and qualification reconciliation | P0 | — | CLOSED — owner-approved historical evidence exception LIFTD-R01-E01 | Baseline inventory, historical reconciliation, PR dispositions, retained certificate integrity and affected owner classification complete; original archives NOT VERIFIED under E01 |
-| LIFTD-R02 | Operational backend composition | P0 | R01 | OPEN | Runnable protected HTTP composition; real PostgreSQL and owner adapter boundaries |
+| LIFTD-R02 | Operational backend composition | P0 | R01 | QUALIFIED — repository implementation, 21/21 focused tests and image packaging PASS; merge pending | Runnable protected HTTP composition; real PostgreSQL and owner adapter boundaries |
 | LIFTD-R03 | Contract and SDK compatibility | P0 | R01 | OPEN | ABI, canonical addresses/capability semantics, Wallet/Pay/vault compatibility |
 | LIFTD-R04 | Identity, Wallet and Registry | P0 | R02,R03 | OPEN | Actual owner consumer contracts, revocation and binding |
 | LIFTD-R05 | Location and eligibility | P0 | R02,R04 | OPEN | Private routing, signed transport proofs and outage behavior |
@@ -33,3 +33,7 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 - [Baseline inventory](LIFTD-R01-BASELINE-INVENTORY.json) records the complete 253-file application tree, 16 migrations, 12 artwork assets, all 710 workflow identities, LIFTd documents and identified direct shared dependencies.
 - [Qualification reconciliation](LIFTD-R01-QUALIFICATION-RECONCILIATION.md) records historical evidence, PR status, current-main differences and artifact access blockers.
 - **R01 CLOSED (2026-12-20):** baseline inventory, historical qualification and roadmap reconciliation, superseded PR dispositions, retained certificate integrity and affected owner classification accepted. Original archive bytes and checksums remain NOT VERIFIED under the owner-approved [R01-E01 exception](LIFTD-R01-ORIGINAL-ARTIFACT-RECOVERY.json). See [certificate integrity](LIFTD-R01-CERTIFICATE-INTEGRITY.json), [shared dependency comparison](LIFTD-R01-SHARED-DEPENDENCY-EQUIVALENCE.json), and [interface-level reconciliation](LIFTD-R01-INTERFACE-RECONCILIATION.json). Actual compatibility and integration requirements remain exclusively with the already assigned R02–R15 packages; no new R01 qualification or historical rerun is required.
+
+## R02 record
+
+- [Operational composition](LIFTD-R02-OPERATIONAL-COMPOSITION.md) and [qualification manifest](qualification/r02/MANIFEST.json): actual 18-service composition, canonical signed authority wiring, one restricted PostgreSQL pool and protected loopback ingress; 21/21 focused tests PASS at the exact backend SHA; separate image-only qualification PASS at the final implementation SHA. Original ZIPs and all contained checksum entries independently verified and preserved as binary Git blobs. No backend rerun after packaging-only changes. R02 local repository acceptance satisfied; branch pending merge. Official testnet authorities, actual external TLS deployment and independent provider acceptance remain NOT ACCEPTED and within existing subsequent packages.

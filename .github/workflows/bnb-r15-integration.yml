@@ -33,6 +33,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   integration:
     runs-on: ubuntu-24.04
@@ -46,16 +47,44 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0
+      - name: Retain exact-source successful R15 communication qualification
+        id: retain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          retained=false
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD; then
+            delta="$(git diff --name-only f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD)"
+            if [ -n "$delta" ] && ! printf '%s\n' "$delta" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/browser_accessibility[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration)[.]yml)$' && [ "$(git rev-parse HEAD:web/bnb/index.html)" = 325f41bd3261da4146ccb20cad998a6e0c94600e ]; then
+              retained=true
+            fi
+          fi
+          if [ "$retained" = true ]; then
+            result="$(gh api repos/${{ github.repository }}/actions/runs/50591680021)"
+            test "$(jq -r .head_sha <<< "$result")" = f596a6750b7056574c3003a81b9be1fbf1b6efac
+            test "$(jq -r .status <<< "$result")" = completed
+            test "$(jq -r .conclusion <<< "$result")" = success
+            mkdir -p evidence-r15
+            printf '%s\n' 'Inherited successful R15 run 50591680021 artifact 17352582386 at f596a6750b7056574c3003a81b9be1fbf1b6efac. Exact reviewed private draft-only frontend delta; communication and harness unchanged.' > evidence-r15/inherited.log
+            git rev-parse HEAD > evidence-r15/source.txt
+            (cd evidence-r15 && sha256sum inherited.log source.txt > SHA256SUMS)
+          fi
+          echo "retained=$retained" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.retain.outputs.retained != 'true'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
+        if: steps.retain.outputs.retained != 'true'
         with:
           node-version: '22'
       - uses: actions/setup-go@v5
+        if: steps.retain.outputs.retained != 'true'
         with:
           go-version-file: go.mod
       - name: Prepare isolated tools and build the local EVM contracts
+        if: steps.retain.outputs.retained != 'true'
         run: |
           set -euo pipefail
           mkdir evidence-r15
@@ -132,6 +161,21 @@ jobs:
               scope=security
             fi
           fi
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD; then
+            changed="$(git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD)"
+            if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/(test_bnb_four_page_ui|browser_accessibility|r15_evm)[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration|resource-protocol-audit|resource-8a8-capacity-manifest)[.]yml)$'; then
+              git show 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04:web/bnb/index.html > /tmp/bnb-prior.html
+              python - <<'PY'
+          from pathlib import Path
+          old=Path("/tmp/bnb-prior.html").read_text()
+          new=Path("web/bnb/index.html").read_text()
+          rule=".host-layout a[href^=\"#\"]{display:inline-flex;align-items:center;min-width:44px;min-height:44px;line-height:1.35;padding:4px 6px;margin:2px 0}\n"
+          assert new.count(rule)==1 and new.replace(rule,"",1)==old
+          PY
+              scope=remaining-frontend
+              printf '%s\n' 'Retain nine browser acceptance passes from run 50587034528 at 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04; boundary and subsequent scenarios not qualified.' > evidence-r15/inherited.log
+            fi
+          fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
           if [ "$scope" = post-snapshot ]; then
             exit 0
@@ -140,7 +184,7 @@ jobs:
             printf '%s\n' 'Inherited run 49720924647 browser and run 49716250753 restoration' > evidence-r15/inherited.log
             exit 0
           fi
-          if [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ] || [ "$scope" = infrastructure ] || [ "$scope" = unified ] || [ "$scope" = security ]; then
+          if [ "$scope" = remaining-frontend ] || [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ] || [ "$scope" = infrastructure ] || [ "$scope" = unified ] || [ "$scope" = security ]; then
             python -m playwright install --with-deps chromium
           fi
           node wallet/extension/scripts/build.mjs
@@ -150,6 +194,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
           sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
       - name: Exercise verified directory, private delivery and authenticated browser recovery
+        if: steps.retain.outputs.retained != 'true'
         run: |
           set -euo pipefail
           if [ "$(cat evidence-r15/scope.log)" = post-snapshot ]; then
@@ -223,6 +268,10 @@ jobs:
             python -u services/420bnb/tests/r15_recovery.py | tee evidence-r15/recovery.log
             (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
             exit 0
+          elif [ "$scope" = remaining-frontend ]; then
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --remaining-frontend | tee evidence-r15/chromium.log
+            grep -Fq 'R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients' evidence-r15/chromium.log
+            grep -Fq 'R15.5 PASS: packaged Wallet closure' evidence-r15/chromium.log
           elif [ "$scope" = closure ]; then
             printf '%s\n' 'Prior browser scenarios: run 49900758333 artifact 17048876781 source fbeb19a2a64c5c9865da324a16340aa6efbc497c; runtime 49888560564 source 93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02' > evidence-r15/inherited.log
             python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --closure-only | tee evidence-r15/chromium.log

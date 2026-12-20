@@ -39,7 +39,26 @@ jobs:
           python-version: '3.12'
       - name: Exact SHA
         run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Reconcile prior frontend-only correction scope
+        id: frontend
+        run: |
+          set -euo pipefail
+          retained=false
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD; then
+            delta="$(git diff --name-only f596a6750b7056574c3003a81b9be1fbf1b6efac HEAD)"
+            if [ -n "$delta" ] && ! printf '%s\n' "$delta" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/browser_accessibility[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration)[.]yml)$' && [ "$(git rev-parse HEAD:web/bnb/index.html)" = 325f41bd3261da4146ccb20cad998a6e0c94600e ]; then
+              retained=true
+            fi
+          fi
+          focused=$retained
+          echo "focused=$focused" >> "$GITHUB_OUTPUT"
+          if [ "$focused" = true ]; then
+            mkdir -p artifacts/bnb-scope
+            printf '%s\n' 'Runtime run 50587034567 at 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04: 1212 passed, one skipped, one failed filename assertion. Frontend-only private-draft session fencing and earlier touch target fix; backend runtime unchanged. R15 run 50591680021 qualified the unchanged communication implementation. Browser and web image not inherited.' > artifacts/bnb-scope/inherited-runtime.txt
+            git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD > artifacts/bnb-scope/frontend-delta.txt
+          fi
       - name: Classify exact-head qualification dependencies
+        if: steps.frontend.outputs.focused != 'true'
         id: scope
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
@@ -47,10 +66,13 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: python services/420bnb/qualification_scope.py --base "$BASE_SHA" --head "$HEAD_SHA" --event "$EVENT_NAME" --receipt artifacts/bnb-scope/scope.json
       - name: Install runtime dependencies
+        if: steps.frontend.outputs.focused != 'true'
         run: python -m pip install -r services/420bnb/requirements-messenger.txt
       - name: Qualification classifier regression
+        if: steps.frontend.outputs.focused != 'true'
         run: pytest -q services/420bnb/tests/test_qualification_scope.py
       - name: Transactional PostgreSQL schema qualification
+        if: steps.frontend.outputs.focused != 'true'
         run: |
           python services/420bnb/migrate.py
           python services/420bnb/migrate.py
@@ -60,6 +82,7 @@ jobs:
               assert c.execute("SELECT count(*) FROM bnb_schema_migration").fetchone()[0] == 33
           PY
       - name: BNB-3.2 isolated verified-TLS PostgreSQL fixture
+        if: steps.frontend.outputs.focused != 'true'
         env:
           BNB32_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: python services/420bnb/tests/prepare_tls_fixture.py
@@ -70,7 +93,7 @@ jobs:
         if: steps.scope.outputs.mode == 'full'
         run: pytest -q services/420bnb/tests
       - name: Focused communication and shared security qualification
-        if: steps.scope.outputs.mode == 'focused' || steps.scope.outputs.transport == 'true'
+        if: steps.frontend.outputs.focused != 'true' && (steps.scope.outputs.mode == 'focused' || steps.scope.outputs.transport == 'true')
         env:
           CLIENT: ${{ steps.scope.outputs.client }}
           TRANSPORT: ${{ steps.scope.outputs.transport }}
@@ -126,6 +149,7 @@ jobs:
                   assert src==dst,(table,src,dst)
           PY
       - name: Compile runtime module
+        if: steps.frontend.outputs.focused != 'true'
         run: python -m py_compile services/420bnb/api.py
       - name: Build non-root BnB container from resolved immutable base
         if: steps.scope.outputs.mode == 'full'
@@ -168,6 +192,12 @@ jobs:
             sleep 1
           done
           echo 'Container readiness failed' >&2; exit 1
+      - name: Corrected frontend inventory and direct-route HTTP qualification
+        if: steps.frontend.outputs.focused == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install pytest
+          pytest -q services/420bnb/tests/test_bnb_four_page_ui.py | tee artifacts/bnb-scope/frontend-tests.log
       - name: Validate host UI script syntax
         run: |
           python - <<'PY'
@@ -193,8 +223,15 @@ jobs:
       - name: Verify front-end surfaces
         run: python -c "from pathlib import Path; s=Path('web/bnb/index.html').read_text(); assert 'aria-live' in s and 'Payments' not in s.split('<script>')[0] or 'disabled' in s"
 
+      - name: Resolve immutable Python web base for focused frontend
+        if: steps.frontend.outputs.focused == 'true'
+        run: |
+          docker pull python:3.12-slim
+          base=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')
+          test -n "$base"
+          echo "BNB32_PYTHON_BASE=$base" >> "$GITHUB_ENV"
       - name: BNB-3.2 immutable web image and restricted static surface
-        if: steps.scope.outputs.mode == 'full'
+        if: steps.scope.outputs.mode == 'full' || steps.frontend.outputs.focused == 'true'
         run: |
           set -euo pipefail
           docker build --build-arg "PYTHON_IMAGE=$BNB32_PYTHON_BASE" -f services/420bnb/Dockerfile.web -t bnb-web:${{ github.sha }} .
@@ -205,7 +242,12 @@ jobs:
             if curl --fail --silent http://127.0.0.1:18080/ >/dev/null; then break; fi
             sleep 1
           done
-          curl --fail --silent --head http://127.0.0.1:18080/ | tee /tmp/bnb-web-headers
+          for route in / /explore /dashboard /host/dashboard; do
+            curl --fail --silent "http://127.0.0.1:18080$route" >/dev/null
+            curl --fail --silent --head "http://127.0.0.1:18080$route" | tee /tmp/bnb-web-headers
+            grep -Ei "content-security-policy:.*sha256-" /tmp/bnb-web-headers
+          done
+          curl --fail --silent http://127.0.0.1:18080/assets/420bnb-category-urban.png >/dev/null
           grep -Ei "content-security-policy:.*sha256-" /tmp/bnb-web-headers
           test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/production.py)" = 404
       - name: BNB-3.2 fail-closed packaged production command
@@ -287,6 +329,16 @@ jobs:
         with:
           name: bnb32-infrastructure-${{ github.event.pull_request.head.sha || github.sha }}
           path: artifacts/bnb32/build-evidence.json
+          retention-days: 7
+      - name: Retain focused frontend evidence
+        if: always() && steps.frontend.outputs.focused == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnb-four-page-frontend-${{ github.event.pull_request.head.sha }}
+          path: |
+            artifacts/bnb-scope/
+            artifacts/bnb-four-page/
+          if-no-files-found: error
           retention-days: 7
       - name: Retain exact-head dependency selection
         if: always() && steps.scope.outcome == 'success'

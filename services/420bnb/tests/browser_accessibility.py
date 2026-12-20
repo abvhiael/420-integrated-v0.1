@@ -42,6 +42,10 @@ with sync_playwright() as p:
                 visual.screenshot(path=str(output / f"{name}-{suffix}.png"), full_page=True, animations="disabled")
                 assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name, width)
                 assert visual.evaluate("Array.from(document.images).filter(i=>i.getClientRects().length).every(i=>i.complete && i.naturalWidth>0)"), name
+        visual.goto(f"http://127.0.0.1:{server.server_port}/host/dashboard")
+        for link in visual.locator('.host-layout a[href^="#"]').all():
+            box=link.bounding_box()
+            assert box and box["width"]>=44 and box["height"]>=44, link.inner_text()
         assert not visual_errors, visual_errors
     finally:
         visual.close()

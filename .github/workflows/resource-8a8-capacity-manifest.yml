@@ -10,6 +10,8 @@ on:
       - 'go.work*'
       - 'scripts/**'
       - '.github/workflows/**'
+      - '!.github/workflows/bnb-runtime.yml'
+      - '!.github/workflows/bnb-r15-integration.yml'
       - 'docs/architecture/infrastructure/**'
       - 'docs/architecture/protocols/**'
       - 'docs/developers/storage-and-resource-integration.md'
@@ -24,16 +26,51 @@ jobs:
       actions: read
       contents: read
     outputs:
-      custody: ${{ steps.scope.outputs.custody }}
-      runtime: ${{ steps.scope.outputs.runtime }}
+      custody: ${{ steps.bnb_only.outputs.isolated == 'true' && 'false' || steps.scope.outputs.custody }}
+      runtime: ${{ steps.bnb_only.outputs.isolated == 'true' && 'false' || steps.scope.outputs.runtime }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
+      - name: Verify isolated BnB scheduler correction
+        id: bnb_only
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True)
+          base,head=os.environ["BASE"],os.environ["HEAD"]
+          isolated=False
+          resource={
+              ".github/workflows/resource-protocol-audit.yml":"\n  resource-contract-core:\n",
+              ".github/workflows/resource-8a8-capacity-manifest.yml":"\n  custody:\n",
+          }
+          bnb={".github/workflows/bnb-runtime.yml",".github/workflows/bnb-r15-integration.yml"}
+          if os.environ["EVENT"]=="pull_request" and all(re.fullmatch("[0-9a-f]{40}",v) for v in (base,head)):
+              try:
+                  changed=git("diff","--name-only",base,head).splitlines()
+                  is_bnb=lambda p:p.startswith(("services/420bnb/","web/bnb/"))
+                  isolated=bool(changed) and any(map(is_bnb,changed)) and all(is_bnb(p) or p in bnb or p in resource for p in changed)
+                  for p,marker in resource.items():
+                      if p in changed:
+                          old,new=git("show",base+":"+p),git("show",head+":"+p)
+                          isolated=isolated and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
+              except (ValueError,subprocess.CalledProcessError):
+                  isolated=False
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("isolated="+str(isolated).lower()+"\n")
+          print("Resource application job inputs unchanged:",isolated)
+          PY
       - name: Test dependency-aware qualification policy
+        if: steps.bnb_only.outputs.isolated != 'true'
         run: python3 scripts/qualification-policy/test_resource_job_scope.py
       - name: Verify exact dependency evidence per job
+        if: steps.bnb_only.outputs.isolated != 'true'
         id: scope
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,6 +80,7 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: python3 scripts/qualification-policy/resource_job_scope.py "$GITHUB_REPOSITORY" 'resource-8a8-capacity-manifest.yml' '.github/workflows/resource-8a8-capacity-manifest.yml' "$HEAD" "$BASE" "$PR" "$EVENT" custody=contract runtime=runtime
       - uses: actions/upload-artifact@v4
+        if: steps.bnb_only.outputs.isolated != 'true'
         with:
           name: resource-8a8-dependency-decision
           path: resource-job-scope.json

@@ -417,7 +417,7 @@ if "--browser" in sys.argv:
         panel.get_by_label("Encrypted message",exact=True).wait_for(state="visible")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         return page
-    def finish_action(page,button,maximum=150):
+    def finish_action(page,button,maximum=150,checkpoint=None):
         if packaged:
             # The boundary transfer has 43 chunks per device and three
             # destinations. Each requires genuine Wallet prompts. Bound both
@@ -425,8 +425,15 @@ if "--browser" in sys.argv:
             deadline=time.monotonic()+maximum
             idle=time.monotonic()+45
             count=0
+            driver=page_wallets[page]
+            start_broadcasts=len(broadcasts)
+            armed=False
             while time.monotonic()<min(deadline,idle):
                 if button.is_enabled():return
+                if checkpoint is not None and not armed and len(broadcasts)-start_broadcasts>=checkpoint-1:
+                    driver.broadcast_interrupted=False
+                    driver.interrupt_broadcast=True
+                    armed=True
                 if page_wallets[page].pump():
                     count+=1
                     idle=time.monotonic()+45
@@ -437,7 +444,7 @@ if "--browser" in sys.argv:
             button.wait_for(state="visible")
             from playwright.sync_api import expect
             expect(button).to_be_enabled(timeout=maximum*1000)
-    def click(page,label,success=True,maximum=150):
+    def click(page,label,success=True,maximum=150,checkpoint=None):
         button=conversation(page).get_by_role("button",name=label,exact=True)
         status=conversation(page).locator("[data-messenger-status]")
         # Full-page smooth scrolling may move the button between Playwright's
@@ -446,9 +453,11 @@ if "--browser" in sys.argv:
         button.scroll_into_view_if_needed()
         button.focus()
         button.press("Enter")
-        finish_action(page,button,maximum)
+        finish_action(page,button,maximum,checkpoint)
         actual=status.inner_text()
         assert actual.startswith("Operation confirmed" if success else "Operation not confirmed"),(label,actual)
+        if checkpoint is not None:
+            assert packaged and page_wallets[page].broadcast_interrupted, "No real committed Wallet transaction was interrupted"
     def acknowledge(page,label):
         button=conversation(page).get_by_role("button",name=label,exact=True)
         button.click()
@@ -592,252 +601,270 @@ if "--browser" in sys.argv:
                             wallet_child.wait(timeout=5)
                 tmp.cleanup()
             sys.exit(0)
-        if packaged:
-            wallet=page_wallets[hb]
-            label="Refresh encrypted inbox"
-            posts=[]
-            hb.on("request",lambda req:posts.append(req.url) if req.method=="POST" and req.url.endswith("/operation") else None)
-            def interrupted_signature(change,stage="approval"):
-                before=len(posts),len(broadcasts)
-                button=conversation(hb).get_by_role("button",name=label,exact=True)
-                button.click()
-                prompt=wallet.pending(hb,"personal_sign")
-                if stage=="authority":
-                    wallet.approve(prompt)
-                    prompt=wallet.pending(hb,"personal_sign",authority=True)
-                wallet.processed.add(prompt)
-                change(prompt)
-                finish_action(hb,button)
-                assert conversation(hb).locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
-                assert (len(posts),len(broadcasts))==before
-            def account_switch(prompt):
-                wallet.command("set-account",account=controllers["delegate"])
-                wallet.approve(prompt)
-                wallet.command("set-account",account=controllers["host"])
-            interrupted_signature(account_switch)
-            click(hb,label)
-            print("R15.1 PASS: interrupted account selection and explicit reconnection")
-            def network_switch(prompt):
-                wallet.command("switch-network",chainId="0x1")
-                wallet.approve(prompt)
-                wallet.command("switch-network",chainId=hex(config["chain_id"]))
-            interrupted_signature(network_switch)
-            click(hb,label)
-            print("R15.1 PASS: interrupted network switch and original-chain recovery")
-            def revoke(prompt):
-                hb.evaluate("""()=>window.ethereum.request({method:'wallet_revokePermissions',params:[{eth_accounts:{}}]})""")
-                prompt.close()
-            interrupted_signature(revoke,stage="authority")
-            click(hb,label)
-            print("R15.1 PASS: pending signing authority revoked and recovered")
-            interrupted_signature(wallet.reject)
-            click(hb,label)
-            interrupted_signature(wallet.dismiss)
-            click(hb,label)
-            interrupted_signature(wallet.dismiss,stage="authority")
-            click(hb,label)
-            print("R15.1 PASS: rejection and interrupted approval/authority windows")
-            # Rotate a real endpoint: reject the transaction after the signed service
-            # request, then retry. The pending local rotation must survive.
-            rotate="Rotate encryption key / retry"
-            button=conversation(hb).get_by_role("button",name=rotate,exact=True)
-            before=len(broadcasts)
-            button.click()
-            wallet.approve(wallet.pending(hb,"personal_sign"))
-            authority=wallet.pending(hb,"personal_sign",authority=True)
-            authority.locator("#eoa-password").fill(wallet.password)
-            authority.locator("#eoa-authorize").click()
-            wallet.processed.add(authority)
-            tx=wallet.pending(hb,"eth_sendTransaction")
-            wallet.command("set-account",account=controllers["delegate"])
-            wallet.approve(tx)
-            finish_action(hb,button)
-            assert len(broadcasts)==before
-            assert conversation(hb).locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
-            wallet.command("set-account",account=controllers["host"])
-            # Loss after the real local EVM accepts the signed raw transaction.
-            wallet.interrupt_broadcast=True
-            click(hb,rotate,success=False)
-            assert wallet.broadcast_interrupted and len(broadcasts)==before+1
-            open_panel(hb,"host")
-            click(hb,rotate)
-            assert len(broadcasts)==before+1,"Recovery rebroadcast a committed rotation"
-            print("R15.1 PASS: pending transaction authorization change, response loss and exactly-once recovery")
-        for a,b in ((ga,hb),(hb,ga)):
-            conversation(a).get_by_label("Encrypted message",exact=True).fill("private browser message")
-            click(a,"Send encrypted message / retry")
-            click(b,"Refresh encrypted inbox")
-            assert "private browser message" in conversation(b).inner_text()
-            if b==hb:
-                # Authenticated booking participant and device, separate delegated Wallet.
-                delegated=conversation(hb).get_by_label("Delegated Wallet subject (optional)")
-                delegated.fill("delegate-fixture")
-                selected["host"]="delegate"
-                if packaged:page_wallets[hb].select("delegate")
-                def denied(label,operation):
-                    before=len(broadcasts)
-                    button=conversation(hb).get_by_role("button",name=label,exact=True)
-                    # A previous denial leaves the same status text visible. Wait for
-                    # this exact POST and its handler to finish, not that stale text.
-                    with hb.expect_response(lambda r: r.url.endswith("/operation")
-                            and r.request.method=="POST"
-                            and r.request.post_data_json.get("operation")==operation) as response:
-                        button.click()
-                        if packaged:finish_action(hb,button)
-                    assert response.value.status in (403,503), (operation,response.value.status)
-                    from playwright.sync_api import expect
-                    expect(button).to_be_enabled()
-                    expect(conversation(hb).locator("[data-messenger-status]")).to_have_text(
-                        "Operation not confirmed. Verify authorization, service availability and device state before retrying.")
-                    assert len(broadcasts)==before
-                denied("Refresh encrypted inbox","inbox")
-                browser_scope,=Local(config).read("authorization","scopeForAccount(address)",accounts["host"])
-                def browser_grant(i,until):
-                    admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
-                       i,accounts["delegate"],component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),browser_scope,0,0,0,0,until)
-                def assert_capability(active):
-                    chain=Local(config)
-                    action=hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1")
-                    chain.controller(delegate,accounts["host"],accounts["delegate"])
-                    for at in (chain.pin,"latest"):
-                        assert chain.read("authorization","isAuthorized(address,address,bytes32)",
-                            accounts["delegate"],accounts["host"],action,at=at)==[int(active)]
-                assert_capability(False)
-                browser_grant(101,0)
-                assert_capability(True)
-                denied("Save notification preferences","preferences")
-                denied("List registered devices","devices")
-                click(hb,"Refresh encrypted inbox")
-                before=len(broadcasts)
-                acknowledge(hb,"Acknowledge delivery")
-                assert len(broadcasts)==before+1 and broadcasts[-1][0]=="delegate"
-                # Confirm the delegate, not the host controller, produced the
-                # successful transaction and the authoritative receipt changed.
-                click(ga,"Sent messages and receipts")
-                assert "private browser message" in conversation(ga).inner_text()
-                assert "Delivered" in conversation(ga).inner_text()
-                admin_call("capabilities","revokeGrant(bytes32)",101)
-                assert_capability(False)
-                denied("Refresh encrypted inbox","inbox")
-                browser_grant(102,evm.get_block_by_number("latest")["timestamp"]+60)
-                assert_capability(True)
-                click(hb,"Refresh encrypted inbox")
-                evm.time_travel(evm.get_block_by_number("latest")["timestamp"]+61)
-                evm.mine_blocks(1)
-                assert_capability(False)
-                denied("Refresh encrypted inbox","inbox")
-                selected["host"]="host"
-                if packaged:page_wallets[hb].select("host")
-                delegated.fill("")
-                click(hb,"Refresh encrypted inbox")
-                print("Delegated SmartAccount browser execution, missing/wrong capability, revocation and expiry passed")
-            acknowledge(b,"Acknowledge read")
-            click(a,"Sent messages and receipts")
-            assert "private browser message · Read" in conversation(a).inner_text()
-        attachment=os.urandom(196608)
-        conversation(ga).get_by_label("Encrypted attachment (up to 1 MiB)",exact=True).set_input_files(dict(name="integrity.bin",
-            mimeType="application/octet-stream",buffer=attachment))
-        interruptions.append("send")
-        click(ga,"Send encrypted message / retry",success=False)
-        assert not interruptions
-        from messenger_backup import snapshot
-        backup=Path(tmp.name)/"backup.db"
-        restored=Path(tmp.name)/"restored.db"
-        checksum=snapshot(path,backup)
-        assert hashlib.sha256(backup.read_bytes()).hexdigest()==checksum
-        snapshot(backup,restored)
-        with Journal(restored).tx() as db:
-            assert db.execute("PRAGMA integrity_check").fetchall()[0][0]=="ok"
-            assert db.execute("SELECT count(*) FROM envelope WHERE context=? AND canonical_id IS NOT NULL",(rid,)).fetchone()[0]==3
-        os.environ["MESSENGER_DB"]=str(restored)
-        print("Switched Messenger to independently checked restored journal")
-        open_panel(ga,"guest")
-        click(ga,"Send encrypted message / retry")
-        click(hb,"Refresh encrypted inbox")
-        with hb.expect_download() as download:
-            conversation(hb).get_by_role("button",name="Save attachment").click()
-        assert download.value.path().read_bytes()==attachment
-        print("Recovered 192 KiB chunked attachment after reload, byte comparison passed")
-        hb.set_viewport_size({"width":768,"height":1024})
-        interruptions.append("rotate")
-        click(hb,"Rotate encryption key / retry",success=False)
-        assert not interruptions
-        open_panel(hb,"host")
-        click(hb,"Rotate encryption key / retry")
-        click(hb,"Refresh encrypted inbox")
-        assert "private browser message" in conversation(hb).inner_text()
-        extra=browser_page(browser,"host",768)
-        click(extra,"Register / retry device")
-        conversation(ga).get_by_label("Encrypted message",exact=True).fill("private browser message after outage")
-        interruptions.append("send")
-        click(ga,"Send encrypted message / retry",success=False)
-        assert not interruptions
-        click(ga,"Send encrypted message / retry")
-        for receiver in (hb,extra):
-            click(receiver,"Refresh encrypted inbox")
-            assert conversation(receiver).inner_text().count("private browser message after outage")==1
-            assert receiver.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        # Independent sender profiles must decrypt one another's sent history
-        # without sharing private keys or exposing pre-enrollment ciphertext.
-        if packaged:
+        def concurrent_actions(actions, maximum=300):
+            buttons=[(page,conversation(page).get_by_role("button",name=label,exact=True)) for page,label in actions]
+            for page,button in buttons:button.click()
+            deadline=time.monotonic()+maximum
+            while time.monotonic()<deadline:
+                if all(button.is_enabled() for _,button in buttons):break
+                for page,button in buttons:
+                    if not button.is_enabled():page_wallets[page].pump()
+                buttons[0][0].wait_for_timeout(50)
+            else:raise AssertionError("Concurrent device actions timed out")
+            return [conversation(page).locator("[data-messenger-status]").inner_text().startswith("Operation confirmed") for page,_ in buttons]
+
+        def cold_restart(page,actor):
+            driver=page_wallets.pop(page)
+            driver.restart()
+            reopened=driver.page(768)
+            page_wallets[reopened]=driver
+            return open_panel(reopened,actor)
+
+        if "--remaining-frontend" in sys.argv:
+            assert packaged and not infrastructure
+            # Real independent-device preconditions for the outstanding scenarios.
+            conversation(ga).get_by_label("Encrypted message",exact=True).fill("private browser message")
+            click(ga,"Send encrypted message / retry")
+            click(hb,"Refresh encrypted inbox")
+            assert "private browser message" in conversation(hb).inner_text()
+            extra=browser_page(browser,"host",768)
+            click(extra,"Register / retry device")
             guest_extra=browser_page(browser,"guest",768)
             click(guest_extra,"Register / retry device")
-            conversation(ga).get_by_label("Encrypted message",exact=True).fill("independent sender history after enrollment")
+            conversation(ga).get_by_label("Encrypted message",exact=True).fill("private browser message after outage")
             click(ga,"Send encrypted message / retry")
-            click(guest_extra,"Sent messages and receipts")
-            assert conversation(guest_extra).inner_text().count("independent sender history after enrollment")==1
-            assert "private browser message after outage" not in conversation(guest_extra).inner_text()
-            conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("independent second writer history")
-            click(guest_extra,"Send encrypted message / retry")
-            click(ga,"Sent messages and receipts")
-            assert conversation(ga).inner_text().count("independent second writer history")==1
-            print("R15.2 PASS: independently encrypted bidirectional sent history")
-
-            # Start both independent Wallet-authorized actions before servicing
-            # either approval queue. Alternate real approvals across profiles.
-            def concurrent_actions(actions, maximum=300):
-                buttons=[(page,conversation(page).get_by_role("button",name=label,exact=True)) for page,label in actions]
-                for page,button in buttons:button.click()
-                deadline=time.monotonic()+maximum
-                while time.monotonic()<deadline:
-                    if all(button.is_enabled() for _,button in buttons):break
-                    for page,button in buttons:
-                        if not button.is_enabled():page_wallets[page].pump()
-                    buttons[0][0].wait_for_timeout(50)
-                else:raise AssertionError("Concurrent device actions timed out")
-                return [conversation(page).locator("[data-messenger-status]").inner_text().startswith("Operation confirmed") for page,_ in buttons]
-
-            conversation(ga).get_by_label("Encrypted message",exact=True).fill("simultaneous writer alpha")
-            conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("simultaneous writer beta")
-            writers=[(ga,"Send encrypted message / retry"),(guest_extra,"Send encrypted message / retry")]
-            results=concurrent_actions(writers)
-            for (page,label),accepted in zip(writers,results):
-                if not accepted:click(page,label)
             for receiver in (hb,extra):
                 click(receiver,"Refresh encrypted inbox")
-                for message in ("simultaneous writer alpha","simultaneous writer beta"):
-                    assert conversation(receiver).inner_text().count(message)==1
-            print("R15.2 PASS: concurrent independent writers with exactly-once recovery")
-
-
-            def cold_restart(page,actor):
-                driver=page_wallets.pop(page)
-                driver.restart()
-                reopened=driver.page(768)
-                page_wallets[reopened]=driver
-                return open_panel(reopened,actor)
-
-            conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("cold restart pending ciphertext")
+                assert conversation(receiver).inner_text().count("private browser message after outage")==1
+            print("R15 focused: independent device preconditions established")
+        else:
+            if packaged:
+                wallet=page_wallets[hb]
+                label="Refresh encrypted inbox"
+                posts=[]
+                hb.on("request",lambda req:posts.append(req.url) if req.method=="POST" and req.url.endswith("/operation") else None)
+                def interrupted_signature(change,stage="approval"):
+                    before=len(posts),len(broadcasts)
+                    button=conversation(hb).get_by_role("button",name=label,exact=True)
+                    button.click()
+                    prompt=wallet.pending(hb,"personal_sign")
+                    if stage=="authority":
+                        wallet.approve(prompt)
+                        prompt=wallet.pending(hb,"personal_sign",authority=True)
+                    wallet.processed.add(prompt)
+                    change(prompt)
+                    finish_action(hb,button)
+                    assert conversation(hb).locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
+                    assert (len(posts),len(broadcasts))==before
+                def account_switch(prompt):
+                    wallet.command("set-account",account=controllers["delegate"])
+                    wallet.approve(prompt)
+                    wallet.command("set-account",account=controllers["host"])
+                interrupted_signature(account_switch)
+                click(hb,label)
+                print("R15.1 PASS: interrupted account selection and explicit reconnection")
+                def network_switch(prompt):
+                    wallet.command("switch-network",chainId="0x1")
+                    wallet.approve(prompt)
+                    wallet.command("switch-network",chainId=hex(config["chain_id"]))
+                interrupted_signature(network_switch)
+                click(hb,label)
+                print("R15.1 PASS: interrupted network switch and original-chain recovery")
+                def revoke(prompt):
+                    hb.evaluate("""()=>window.ethereum.request({method:'wallet_revokePermissions',params:[{eth_accounts:{}}]})""")
+                    prompt.close()
+                interrupted_signature(revoke,stage="authority")
+                click(hb,label)
+                print("R15.1 PASS: pending signing authority revoked and recovered")
+                interrupted_signature(wallet.reject)
+                click(hb,label)
+                interrupted_signature(wallet.dismiss)
+                click(hb,label)
+                interrupted_signature(wallet.dismiss,stage="authority")
+                click(hb,label)
+                print("R15.1 PASS: rejection and interrupted approval/authority windows")
+                # Rotate a real endpoint: reject the transaction after the signed service
+                # request, then retry. The pending local rotation must survive.
+                rotate="Rotate encryption key / retry"
+                button=conversation(hb).get_by_role("button",name=rotate,exact=True)
+                before=len(broadcasts)
+                button.click()
+                wallet.approve(wallet.pending(hb,"personal_sign"))
+                authority=wallet.pending(hb,"personal_sign",authority=True)
+                authority.locator("#eoa-password").fill(wallet.password)
+                authority.locator("#eoa-authorize").click()
+                wallet.processed.add(authority)
+                tx=wallet.pending(hb,"eth_sendTransaction")
+                wallet.command("set-account",account=controllers["delegate"])
+                wallet.approve(tx)
+                finish_action(hb,button)
+                assert len(broadcasts)==before
+                assert conversation(hb).locator("[data-messenger-status]").inner_text().startswith("Operation not confirmed")
+                wallet.command("set-account",account=controllers["host"])
+                # Loss after the real local EVM accepts the signed raw transaction.
+                wallet.interrupt_broadcast=True
+                click(hb,rotate,success=False)
+                assert wallet.broadcast_interrupted and len(broadcasts)==before+1
+                open_panel(hb,"host")
+                click(hb,rotate)
+                assert len(broadcasts)==before+1,"Recovery rebroadcast a committed rotation"
+                print("R15.1 PASS: pending transaction authorization change, response loss and exactly-once recovery")
+            for a,b in ((ga,hb),(hb,ga)):
+                conversation(a).get_by_label("Encrypted message",exact=True).fill("private browser message")
+                click(a,"Send encrypted message / retry")
+                click(b,"Refresh encrypted inbox")
+                assert "private browser message" in conversation(b).inner_text()
+                if b==hb:
+                    # Authenticated booking participant and device, separate delegated Wallet.
+                    delegated=conversation(hb).get_by_label("Delegated Wallet subject (optional)")
+                    delegated.fill("delegate-fixture")
+                    selected["host"]="delegate"
+                    if packaged:page_wallets[hb].select("delegate")
+                    def denied(label,operation):
+                        before=len(broadcasts)
+                        button=conversation(hb).get_by_role("button",name=label,exact=True)
+                        # A previous denial leaves the same status text visible. Wait for
+                        # this exact POST and its handler to finish, not that stale text.
+                        with hb.expect_response(lambda r: r.url.endswith("/operation")
+                                and r.request.method=="POST"
+                                and r.request.post_data_json.get("operation")==operation) as response:
+                            button.click()
+                            if packaged:finish_action(hb,button)
+                        assert response.value.status in (403,503), (operation,response.value.status)
+                        from playwright.sync_api import expect
+                        expect(button).to_be_enabled()
+                        expect(conversation(hb).locator("[data-messenger-status]")).to_have_text(
+                            "Operation not confirmed. Verify authorization, service availability and device state before retrying.")
+                        assert len(broadcasts)==before
+                    denied("Refresh encrypted inbox","inbox")
+                    browser_scope,=Local(config).read("authorization","scopeForAccount(address)",accounts["host"])
+                    def browser_grant(i,until):
+                        admin_call("capabilities","createGrant(bytes32,address,bytes32,bytes32,bytes32,uint256,uint256,uint64,uint64,uint64)",
+                           i,accounts["delegate"],component,hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1"),browser_scope,0,0,0,0,until)
+                    def assert_capability(active):
+                        chain=Local(config)
+                        action=hexhash(b"420/MESSENGER/ACTION/ACK_MESSAGE/V1")
+                        chain.controller(delegate,accounts["host"],accounts["delegate"])
+                        for at in (chain.pin,"latest"):
+                            assert chain.read("authorization","isAuthorized(address,address,bytes32)",
+                                accounts["delegate"],accounts["host"],action,at=at)==[int(active)]
+                    assert_capability(False)
+                    browser_grant(101,0)
+                    assert_capability(True)
+                    denied("Save notification preferences","preferences")
+                    denied("List registered devices","devices")
+                    click(hb,"Refresh encrypted inbox")
+                    before=len(broadcasts)
+                    acknowledge(hb,"Acknowledge delivery")
+                    assert len(broadcasts)==before+1 and broadcasts[-1][0]=="delegate"
+                    # Confirm the delegate, not the host controller, produced the
+                    # successful transaction and the authoritative receipt changed.
+                    click(ga,"Sent messages and receipts")
+                    assert "private browser message" in conversation(ga).inner_text()
+                    assert "Delivered" in conversation(ga).inner_text()
+                    admin_call("capabilities","revokeGrant(bytes32)",101)
+                    assert_capability(False)
+                    denied("Refresh encrypted inbox","inbox")
+                    browser_grant(102,evm.get_block_by_number("latest")["timestamp"]+60)
+                    assert_capability(True)
+                    click(hb,"Refresh encrypted inbox")
+                    evm.time_travel(evm.get_block_by_number("latest")["timestamp"]+61)
+                    evm.mine_blocks(1)
+                    assert_capability(False)
+                    denied("Refresh encrypted inbox","inbox")
+                    selected["host"]="host"
+                    if packaged:page_wallets[hb].select("host")
+                    delegated.fill("")
+                    click(hb,"Refresh encrypted inbox")
+                    print("Delegated SmartAccount browser execution, missing/wrong capability, revocation and expiry passed")
+                acknowledge(b,"Acknowledge read")
+                click(a,"Sent messages and receipts")
+                assert "private browser message · Read" in conversation(a).inner_text()
+            attachment=os.urandom(196608)
+            conversation(ga).get_by_label("Encrypted attachment (up to 1 MiB)",exact=True).set_input_files(dict(name="integrity.bin",
+                mimeType="application/octet-stream",buffer=attachment))
             interruptions.append("send")
-            click(guest_extra,"Send encrypted message / retry",success=False)
+            click(ga,"Send encrypted message / retry",success=False)
             assert not interruptions
-            guest_extra=cold_restart(guest_extra,"guest")
-            click(guest_extra,"Send encrypted message / retry")
+            from messenger_backup import snapshot
+            backup=Path(tmp.name)/"backup.db"
+            restored=Path(tmp.name)/"restored.db"
+            checksum=snapshot(path,backup)
+            assert hashlib.sha256(backup.read_bytes()).hexdigest()==checksum
+            snapshot(backup,restored)
+            with Journal(restored).tx() as db:
+                assert db.execute("PRAGMA integrity_check").fetchall()[0][0]=="ok"
+                assert db.execute("SELECT count(*) FROM envelope WHERE context=? AND canonical_id IS NOT NULL",(rid,)).fetchone()[0]==3
+            os.environ["MESSENGER_DB"]=str(restored)
+            print("Switched Messenger to independently checked restored journal")
+            open_panel(ga,"guest")
+            click(ga,"Send encrypted message / retry")
+            click(hb,"Refresh encrypted inbox")
+            with hb.expect_download() as download:
+                conversation(hb).get_by_role("button",name="Save attachment").click()
+            assert download.value.path().read_bytes()==attachment
+            print("Recovered 192 KiB chunked attachment after reload, byte comparison passed")
+            hb.set_viewport_size({"width":768,"height":1024})
+            interruptions.append("rotate")
+            click(hb,"Rotate encryption key / retry",success=False)
+            assert not interruptions
+            open_panel(hb,"host")
+            click(hb,"Rotate encryption key / retry")
+            click(hb,"Refresh encrypted inbox")
+            assert "private browser message" in conversation(hb).inner_text()
+            extra=browser_page(browser,"host",768)
+            click(extra,"Register / retry device")
+            conversation(ga).get_by_label("Encrypted message",exact=True).fill("private browser message after outage")
+            interruptions.append("send")
+            click(ga,"Send encrypted message / retry",success=False)
+            assert not interruptions
+            click(ga,"Send encrypted message / retry")
             for receiver in (hb,extra):
                 click(receiver,"Refresh encrypted inbox")
-                assert conversation(receiver).inner_text().count("cold restart pending ciphertext")==1
-            print("R15.2 PASS: pending ciphertext recovered after complete Chromium shutdown")
+                assert conversation(receiver).inner_text().count("private browser message after outage")==1
+                assert receiver.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            # Independent sender profiles must decrypt one another's sent history
+            # without sharing private keys or exposing pre-enrollment ciphertext.
+            if packaged:
+                guest_extra=browser_page(browser,"guest",768)
+                click(guest_extra,"Register / retry device")
+                conversation(ga).get_by_label("Encrypted message",exact=True).fill("independent sender history after enrollment")
+                click(ga,"Send encrypted message / retry")
+                click(guest_extra,"Sent messages and receipts")
+                assert conversation(guest_extra).inner_text().count("independent sender history after enrollment")==1
+                assert "private browser message after outage" not in conversation(guest_extra).inner_text()
+                conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("independent second writer history")
+                click(guest_extra,"Send encrypted message / retry")
+                click(ga,"Sent messages and receipts")
+                assert conversation(ga).inner_text().count("independent second writer history")==1
+                print("R15.2 PASS: independently encrypted bidirectional sent history")
 
+                # Start both independent Wallet-authorized actions before servicing
+                # either approval queue. Alternate real approvals across profiles.
+                conversation(ga).get_by_label("Encrypted message",exact=True).fill("simultaneous writer alpha")
+                conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("simultaneous writer beta")
+                writers=[(ga,"Send encrypted message / retry"),(guest_extra,"Send encrypted message / retry")]
+                results=concurrent_actions(writers)
+                for (page,label),accepted in zip(writers,results):
+                    if not accepted:click(page,label)
+                for receiver in (hb,extra):
+                    click(receiver,"Refresh encrypted inbox")
+                    for message in ("simultaneous writer alpha","simultaneous writer beta"):
+                        assert conversation(receiver).inner_text().count(message)==1
+                print("R15.2 PASS: concurrent independent writers with exactly-once recovery")
+
+
+                conversation(guest_extra).get_by_label("Encrypted message",exact=True).fill("cold restart pending ciphertext")
+                interruptions.append("send")
+                click(guest_extra,"Send encrypted message / retry",success=False)
+                assert not interruptions
+                guest_extra=cold_restart(guest_extra,"guest")
+                click(guest_extra,"Send encrypted message / retry")
+                for receiver in (hb,extra):
+                    click(receiver,"Refresh encrypted inbox")
+                    assert conversation(receiver).inner_text().count("cold restart pending ciphertext")==1
+                print("R15.2 PASS: pending ciphertext recovered after complete Chromium shutdown")
+        if packaged:
             # Boundary-sized transfer, interrupted after a committed chunk and
             # resumed from the actual persistent encrypted device queue.
             boundary=os.urandom(1024*1024)
@@ -858,7 +885,15 @@ if "--browser" in sys.argv:
                 assert panel.locator("p").filter(has_text="r15-boundary.bin").count()==0
             assert incomplete==1,("Expected one committed partial attachment across host devices",incomplete)
             guest_extra=cold_restart(guest_extra,"guest")
-            click(guest_extra,"Send encrypted message / retry",maximum=1200)
+            # Interrupt real committed transaction responses at bounded checkpoints.
+            # Reopen the durable profile without replacing its queue or keys.
+            for _ in range(2):
+                click(guest_extra,"Send encrypted message / retry",success=False,maximum=720,checkpoint=40)
+                guest_extra=cold_restart(guest_extra,"guest")
+            click(guest_extra,"Send encrypted message / retry",maximum=900)
+            hb=cold_restart(hb,"host")
+            extra=cold_restart(extra,"host")
+            ga=cold_restart(ga,"guest")
             for receiver in (hb,extra):
                 click(receiver,"Refresh encrypted inbox",maximum=300)
                 entry=receiver.locator("p").filter(has_text="r15-boundary.bin")

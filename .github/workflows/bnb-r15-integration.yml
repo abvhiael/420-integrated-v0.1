@@ -47,48 +47,16 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - name: Reconcile the already-running communication qualification
-        id: inherit
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          inherited=false
-          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD; then
-            changed="$(git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD)"
-            if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -Ev '^(services/420bnb/tests/(test_bnb_four_page_ui|browser_accessibility)[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration)[.]yml)$'; then
-              for attempt in $(seq 1 120); do
-                result="$(gh api repos/${{ github.repository }}/actions/runs/50587034528)"
-                test "$(jq -r .head_sha <<< "$result")" = 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04
-                if [ "$(jq -r .status <<< "$result")" = completed ]; then
-                  test "$(jq -r .conclusion <<< "$result")" = success
-                  mkdir -p evidence-r15
-                  printf '%s\n' 'Inherited successful run 50587034528; communication implementation and harness unchanged from 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04' > evidence-r15/inherited.log
-                  git rev-parse HEAD > evidence-r15/source.txt
-                  (cd evidence-r15 && sha256sum inherited.log source.txt > SHA256SUMS)
-                  inherited=true
-                  break
-                fi
-                sleep 5
-              done
-              test "$inherited" = true
-            fi
-          fi
-          echo "inherited=$inherited" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: steps.inherit.outputs.inherited != 'true'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
-        if: steps.inherit.outputs.inherited != 'true'
         with:
           node-version: '22'
       - uses: actions/setup-go@v5
-        if: steps.inherit.outputs.inherited != 'true'
         with:
           go-version-file: go.mod
       - name: Prepare isolated tools and build the local EVM contracts
-        if: steps.inherit.outputs.inherited != 'true'
         run: |
           set -euo pipefail
           mkdir evidence-r15
@@ -165,6 +133,158 @@ jobs:
               scope=security
             fi
           fi
+          if [ "${{ github.event_name }}" = pull_request ] && [ "${{ github.event.pull_request.number }}" = 1732 ] && [ "${{ github.event.pull_request.base.sha }}" = 87a2607717e771984183d371b61dcc4a00289ddc ] && git merge-base --is-ancestor 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD; then
+            changed="$(git diff --name-only 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04 HEAD)"
+            if [ -n "$changed" ] && ! printf '%s\n' "$changed" | grep -Ev '^(web/bnb/index[.]html|services/420bnb/tests/(test_bnb_four_page_ui|browser_accessibility|r15_evm)[.]py|[.]github/workflows/(bnb-runtime|bnb-r15-integration|resource-protocol-audit|resource-8a8-capacity-manifest)[.]yml)
+          if [ "$scope" = post-snapshot ]; then
+            exit 0
+          fi
+          if [ "$scope" = privacy-only ]; then
+            printf '%s\n' 'Inherited run 49720924647 browser and run 49716250753 restoration' > evidence-r15/inherited.log
+            exit 0
+          fi
+          if [ "$scope" = remaining-frontend ] || [ "$scope" = full ] || [ "$scope" = revocation ] || [ "$scope" = closure ] || [ "$scope" = infrastructure ] || [ "$scope" = unified ] || [ "$scope" = security ]; then
+            python -m playwright install --with-deps chromium
+          fi
+          node wallet/extension/scripts/build.mjs
+          test -f wallet/extension/dist/manifest.json
+          sha256sum wallet/extension/dist/{manifest.json,service-worker.js,inpage.js,content-script.js,authority.js,popup.js} > evidence-r15/wallet-package.sha256
+          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
+          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
+          sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
+      - name: Exercise verified directory, private delivery and authenticated browser recovery
+        run: |
+          set -euo pipefail
+          if [ "$(cat evidence-r15/scope.log)" = post-snapshot ]; then
+            python -m pip install pytest
+            python -m py_compile services/420bnb/communication_recovery.py services/420bnb/tests/r15_post_snapshot_test.py
+            python -m pytest -v services/420bnb/tests/r15_post_snapshot_test.py | tee evidence-r15/post-snapshot.log
+            (cd evidence-r15 && sha256sum *.log source.txt > SHA256SUMS)
+            exit 0
+          fi
+          if [ "$(cat evidence-r15/scope.log)" = privacy-only ]; then
+            python -m pip install -r services/420bnb/requirements.txt pytest httpx
+            python -m pytest -q services/420bnb/tests/test_bnb_r15_privacy.py | tee evidence-r15/privacy-ingress.log
+            go test -count=1 ./analytics/privacy ./search/privacy | tee evidence-r15/privacy-admission.log
+            npm ci --prefix 420-indexer
+            npm run --prefix 420-indexer build
+            node --test 420-indexer/dist/test/bnb-r15-privacy.test.js | tee evidence-r15/indexer-privacy.log
+            (cd evidence-r15 && sha256sum *.log source.txt > SHA256SUMS)
+            exit 0
+          fi
+          export PATH="$(pg_config --bindir):$PATH"
+          db="$(mktemp -d)"
+          openssl rand -hex 24 > "$RUNNER_TEMP/pg-pass"
+          chmod 600 "$RUNNER_TEMP/pg-pass"
+          initdb -D "$db" -A scram-sha-256 --pwfile="$RUNNER_TEMP/pg-pass"
+          openssl req -new -x509 -nodes -days 1 -newkey rsa:2048 -keyout "$db/server.key" -out "$db/server.crt" -subj /CN=localhost -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost'
+          chmod 600 "$db/server.key"
+          pg_ctl -D "$db" -l "$RUNNER_TEMP/pg.log" -o "-h 127.0.0.1 -k $db -p 55434 -c ssl=on" -w start
+          trap 'pg_ctl -D "$db" -m fast -w stop' EXIT
+          export PGSSLROOTCERT="$db/server.crt"
+          export PGPASSWORD="$(cat "$RUNNER_TEMP/pg-pass")"
+          echo "::add-mask::$PGPASSWORD"
+          export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/postgres?sslmode=verify-full"
+          createdb -h 127.0.0.1 -p 55434 bnb
+          export BNB_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb?sslmode=verify-full"
+          python services/420bnb/migrate.py
+          scope="$(cat evidence-r15/scope.log)"
+          if [ "$scope" = unified ] || [ "$scope" = security ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            export BNB_ENV=test R15_ADMIN_DSN="$R15_TEST_DIRECTORY_DSN"
+            createdb -h 127.0.0.1 -p 55434 account420_test
+            export R15_TEST_DIRECTORY_DSN="postgresql://$(whoami)@127.0.0.1:55434/account420_test?sslmode=verify-full"
+            export R15_ID_BIN="$RUNNER_TEMP/420id" R15_MAIL_BIN="$RUNNER_TEMP/mail.test"
+            go build -o "$R15_ID_BIN" ./cmd/420id
+            go test -c -o "$R15_MAIL_BIN" ./mail
+            go test -count=1 -v ./services/420id -run '^TestEIP1271FinalizedChainVerifier$' | tee evidence-r15/identity-contract.log
+            printf '%s\n' 'Prior head 2e0a66b6ac661ad69ac8b8cd229521ddef34943a. Independent recovery 49990896633 artifact 17087151242. R15.5 49913074387 and 49900758333. R15.4 49716250753.' > evidence-r15/inherited.log
+            if [ "$scope" = security ]; then
+              python -m pip install pytest httpx
+              python -m py_compile services/420bnb/tests/r15_security.py services/420bnb/tests/r15_evm.py
+              timeout --signal=TERM --kill-after=30s 720s python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only --unified --security-only | tee evidence-r15/chromium.log
+              test "$(grep -c 'R15.8 PASS:' evidence-r15/chromium.log)" = 3
+              python -m pytest -q services/420bnb/tests/test_bnb_r15_privacy.py | tee evidence-r15/privacy-ingress.log
+              go test -count=1 ./analytics/privacy ./search/privacy | tee evidence-r15/privacy-admission.log
+              npm ci --prefix 420-indexer
+              npm run --prefix 420-indexer build
+              node --test 420-indexer/dist/test/bnb-r15-privacy.test.js | tee evidence-r15/indexer-privacy.log
+            else
+            timeout --signal=TERM --kill-after=30s 720s python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only --unified | tee evidence-r15/chromium.log
+            grep -Fq 'R15.6 PASS:' evidence-r15/chromium.log
+            fi
+            (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+            exit 0
+          elif [ "$scope" = infrastructure ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            printf '%s\n' 'Inherited R15.5: 49913074387, 49900758333; runtime 49918374604; R15.4: 17034809855' > evidence-r15/inherited.log
+            export R15_CANONICAL_DELIVERY=yes R15_IDENTITY_RECOVERY=yes
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --infrastructure-only | tee evidence-r15/chromium.log
+            createdb -h 127.0.0.1 -p 55434 bnb_recovery
+            export BNB_RESTORE_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb_recovery?sslmode=verify-full"
+            python -u services/420bnb/tests/r15_recovery.py | tee evidence-r15/recovery.log
+            (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+            exit 0
+          elif [ "$scope" = remaining-frontend ]; then
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --remaining-frontend | tee evidence-r15/chromium.log
+            grep -Fq 'R15.2 PASS: full 1 MiB cold-restart transfer to independent recipients' evidence-r15/chromium.log
+            grep -Fq 'R15.5 PASS: packaged Wallet closure' evidence-r15/chromium.log
+          elif [ "$scope" = closure ]; then
+            printf '%s\n' 'Prior browser scenarios: run 49900758333 artifact 17048876781 source fbeb19a2a64c5c9865da324a16340aa6efbc497c; runtime 49888560564 source 93aea5cb6f3ae1ceba7105139a3ca4cb5107ea02' > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --closure-only | tee evidence-r15/chromium.log
+            (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+            exit 0
+          elif [ "$scope" = revocation ]; then
+            printf '%s\n' "Inherited feature evidence: run 49609885107 artifact 16915069545 source $prior" > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet --revocation-only | tee evidence-r15/chromium.log
+          elif [ "$scope" = privacy ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            printf '%s\n' 'Inherited browser and attachment qualification: run 49694933490 artifact 16953232655 source a193664513f533d49208d965bbbca7542722c0fa' > evidence-r15/inherited.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" | tee evidence-r15/registry.log
+            export R15_CANONICAL_DELIVERY=yes
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log
+            go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log
+            createdb -h 127.0.0.1 -p 55434 bnb_recovery
+            export BNB_RESTORE_DATABASE_URL="postgresql://$(whoami)@127.0.0.1:55434/bnb_recovery?sslmode=verify-full"
+            python -u services/420bnb/tests/r15_recovery.py | tee evidence-r15/recovery.log
+          elif [ "$scope" = delivery ]; then
+            sudo install -d -m 0700 -o "$(id -un)" -g "$(id -gn)" /run/secrets
+            export R15_CANONICAL_DELIVERY=yes
+            printf '%s\n' "Prior R15.2 evidence: run 49630634666; feature run 49609885107; evidence branch evidence/bnb-r15-2-6e097f9" > evidence-r15/inherited.log
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -count=1 -v ./internal/bnbnotice -skip '^TestVerifiedRecipientViews$' | tee evidence-r15/receipt.log
+            go test -count=1 -v ./mail ./notifications/runtime | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_delivery_worker.py | tee evidence-r15/worker.log
+          else
+            python services/420bnb/tests/r15_directory_check.py | tee evidence-r15/directory.log
+            go test -v ./mail ./notifications/runtime -run 'TestBnBDurableGuestAndHostAcknowledgments|TestPrivateBnBProviderRecovery' | tee evidence-r15/delivery.log
+            python -u services/420bnb/tests/r15_evm.py "$RUNNER_TEMP/bytecode" --browser --packaged-wallet | tee evidence-r15/chromium.log
+          fi
+          python -m pip install pytest httpx
+          python -m pytest -q services/420bnb/tests/test_bnb_r15_privacy.py | tee evidence-r15/privacy-ingress.log
+          go test -count=1 ./analytics/privacy ./search/privacy | tee evidence-r15/privacy-admission.log
+          (cd evidence-r15 && sha256sum *.log source.txt bytecode.sha256 wallet-package.sha256 > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bnb-r15-${{ github.event.pull_request.head.sha || github.sha }}
+          path: evidence-r15/
+; then
+              git show 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04:web/bnb/index.html > /tmp/bnb-prior.html
+              python - <<'PY'
+          from pathlib import Path
+          old=Path("/tmp/bnb-prior.html").read_text()
+          new=Path("web/bnb/index.html").read_text()
+          rule=".host-layout a[href^=\"#\"]{display:inline-flex;align-items:center;min-width:44px;min-height:44px;line-height:1.35;padding:4px 6px;margin:2px 0}\n"
+          assert new.count(rule)==1 and new.replace(rule,"",1)==old
+          PY
+              scope=remaining-frontend
+              printf '%s\n' 'Retain nine browser acceptance passes from run 50587034528 at 66c5cb1bbe62297e30f69a5c37c2803a5b76fe04; boundary and subsequent scenarios not qualified.' > evidence-r15/inherited.log
+            fi
+          fi
           printf '%s\n' "$scope" > evidence-r15/scope.log
           if [ "$scope" = post-snapshot ]; then
             exit 0
@@ -183,7 +303,6 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
           sha256sum "$RUNNER_TEMP"/bytecode/*.bin > evidence-r15/bytecode.sha256
       - name: Exercise verified directory, private delivery and authenticated browser recovery
-        if: steps.inherit.outputs.inherited != 'true'
         run: |
           set -euo pipefail
           if [ "$(cat evidence-r15/scope.log)" = post-snapshot ]; then

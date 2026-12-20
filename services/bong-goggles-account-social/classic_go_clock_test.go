@@ -57,3 +57,18 @@ func TestGO3TimedJournalCapacity(t *testing.T){
  timing,e:=goTimingFromFrame(f);if e!=nil||timing.Remaining!=[2]int64{599000,598000}||timing.deadline(f.Phase,f.Turn)!=nil{t.Fatal("terminal timing",timing,e)}
  if _,_,_,_,e=a.applyGoTime(next,actor,goTimedEvent{At:start+900001,Move:json.RawMessage(`{"type":"resign"}`)});e==nil{t.Fatal("post-terminal move")}
 }
+
+func TestGO3CapacityTimeoutPriority(t *testing.T){
+ a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
+ raw,e:=a.initial([32]byte{},2);if e!=nil{t.Fatal(e)}
+ h:=[]GoAction{{Type:"pass",Actor:1},{Type:"pass",Actor:2},{Type:"confirm-start",Actor:1}}
+ for len(h)<goAdapterLimit-3{actor:=2;if (len(h)-3)%2==1{actor=1};h=append(h,GoAction{Type:"confirm-pass",Actor:actor})}
+ h=append(h,GoAction{Type:"confirm-end",Actor:1},GoAction{Type:"resume",Actor:2})
+ s,e:=ReplayGo(0,13,0,h);if e!=nil||len(s.History)!=goAdapterLimit-1||s.Phase!="active"||s.Turn!=1{t.Fatal("active final slot",e)}
+ f,e:=a.decode(raw);if e!=nil{t.Fatal(e)};f,e=goAdapterFrame(f,s);if e!=nil{t.Fatal(e)};raw,e=a.encode(f);if e!=nil{t.Fatal(e)}
+ at:=int64(1000000);raw,e=goFrameWithTiming(a,raw,&goTimedState{Profile:"timed",Remaining:[2]int64{1000,2000},At:at});if e!=nil{t.Fatal(e)}
+ next,turn,terminal,winner,e:=a.applyGoTime(raw,0,goTimedEvent{At:at+1000})
+ if e!=nil||!terminal||turn!=-1||winner==nil||*winner!=1{t.Fatal("timeout priority",turn,terminal,winner,e)}
+ f,e=a.decode(next);if e!=nil{t.Fatal(e)};s,e=goAdapterDecode(f);if e!=nil||s.Reason!="timeout"||len(s.History)!=goAdapterLimit{t.Fatal("timeout replay",e)}
+ timing,e:=goTimingFromFrame(f);if e!=nil||timing.Remaining!=[2]int64{0,2000}||timing.deadline(f.Phase,f.Turn)!=nil{t.Fatal("timeout balances",e)}
+}

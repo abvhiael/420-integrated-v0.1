@@ -1,0 +1,124 @@
+{
+  "implementationHead": "82fdccf63cd0554fe13bc1f11969b0a714b67678",
+  "sourceBlobs": {
+    "goArticle7": "be3bb7ccdd4ff94c8e90049f693efba4c06e436f",
+    "javascript": "c14bacd7244b5718b74efb30b55123a4ec5b4722"
+  },
+  "baselineImplementation": "0ac63817f429bb7fdb81ccac852b73176a902459",
+  "scope": "Exact-state transposition certificates, canonical group keys, homogeneous cycle dependency closure and recursive replacement continuation; existing search budgets unchanged.",
+  "localGo": {
+    "environment": "isolated local Go 1.23.2 linux/amd64",
+    "tests": [
+      "TestGraphFullReference",
+      "TestProofGraphStats",
+      "TestExactCanonicalParity",
+      "TestExactTransitions"
+    ],
+    "result": "PASS for regression checks; strict gate FAIL",
+    "canonicalStates": 27,
+    "transitions": 13250,
+    "exactBoundaryTransitions": 266,
+    "elapsedSeconds": 15.996
+  },
+  "localJavaScript": {
+    "environment": "exact-source JavaScript execution, JSON-only structuredClone substitute",
+    "canonicalStates": 27,
+    "referenceBatches": [
+      51,
+      9,
+      22,
+      30
+    ],
+    "matchedGoStats": true
+  },
+  "reference": {
+    "assertions": 112,
+    "correct": 60,
+    "unknown": 52,
+    "unknownAlive": 22,
+    "unknownDead": 30,
+    "contradictions": 0,
+    "identicalVerdicts": true,
+    "newlyResolved": 0,
+    "strictGate": "FAIL",
+    "file": "reference-verdicts.json",
+    "sha256": "d6d3a42b54142ff97511dbd0b1920529e319ef455d2c435677b6a41b39ffd076"
+  },
+  "focusedMetrics": [
+    {
+      "id": "3",
+      "p": 5,
+      "status": "unknown",
+      "prior": {
+        "nodes": 140014,
+        "expanded": 23848
+      },
+      "current": {
+        "nodes": 140000,
+        "expanded": 23348,
+        "reused": 936,
+        "closedCycles": 12,
+        "deferred": 200
+      }
+    },
+    {
+      "id": "6",
+      "p": 1,
+      "status": "alive",
+      "prior": {
+        "nodes": 20160,
+        "expanded": 5744
+      },
+      "current": {
+        "nodes": 14856,
+        "expanded": 4074,
+        "reused": 217,
+        "closedCycles": 93,
+        "deferred": 299
+      }
+    },
+    {
+      "id": "11B",
+      "p": 7,
+      "status": "alive",
+      "prior": {
+        "nodes": 18796,
+        "expanded": 2907
+      },
+      "current": {
+        "nodes": 10741,
+        "expanded": 1622,
+        "reused": 8,
+        "closedCycles": 20,
+        "deferred": 86
+      }
+    },
+    {
+      "id": "25",
+      "p": 3,
+      "status": "dead",
+      "prior": {
+        "nodes": 80832,
+        "expanded": 19884
+      },
+      "current": {
+        "nodes": 54731,
+        "expanded": 13423,
+        "reused": 1176,
+        "closedCycles": 110,
+        "deferred": 1731
+      }
+    }
+  ],
+  "openReplacementLimitZero": "unknown in both engines",
+  "limitations": [
+    "Complete local reference comparison is not full service integration.",
+    "Conditional group-separation strategies did not independently establish their supporting strings, and were discarded; no new reference verdicts are claimed.",
+    "A completely unified interdependent-group solver is not yet established."
+  ],
+  "ci": {
+    "dispatched": 0,
+    "automaticRunsObserved": 0,
+    "policy": "[skip ci] to avoid unrelated path-triggered workflows"
+  }
+}

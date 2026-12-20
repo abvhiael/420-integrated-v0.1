@@ -415,6 +415,130 @@
         "automaticRunsObserved": 0,
         "scope": "GO-3 only; [skip ci]"
       }
+    },
+    "localCertifiedProofGraph": {
+      "implementationHead": "82fdccf63cd0554fe13bc1f11969b0a714b67678",
+      "sourceBlobs": {
+        "goArticle7": "be3bb7ccdd4ff94c8e90049f693efba4c06e436f",
+        "javascript": "c14bacd7244b5718b74efb30b55123a4ec5b4722"
+      },
+      "baselineImplementation": "0ac63817f429bb7fdb81ccac852b73176a902459",
+      "scope": "Exact-state transposition certificates, canonical group keys, homogeneous cycle dependency closure and recursive replacement continuation; existing search budgets unchanged.",
+      "localGo": {
+        "environment": "isolated local Go 1.23.2 linux/amd64",
+        "tests": [
+          "TestGraphFullReference",
+          "TestProofGraphStats",
+          "TestExactCanonicalParity",
+          "TestExactTransitions"
+        ],
+        "result": "PASS for regression checks; strict gate FAIL",
+        "canonicalStates": 27,
+        "transitions": 13250,
+        "exactBoundaryTransitions": 266,
+        "elapsedSeconds": 15.996
+      },
+      "localJavaScript": {
+        "environment": "exact-source JavaScript execution, JSON-only structuredClone substitute",
+        "canonicalStates": 27,
+        "referenceBatches": [
+          51,
+          9,
+          22,
+          30
+        ],
+        "matchedGoStats": true
+      },
+      "reference": {
+        "assertions": 112,
+        "correct": 60,
+        "unknown": 52,
+        "unknownAlive": 22,
+        "unknownDead": 30,
+        "contradictions": 0,
+        "identicalVerdicts": true,
+        "newlyResolved": 0,
+        "strictGate": "FAIL",
+        "file": "reference-verdicts.json",
+        "sha256": "d6d3a42b54142ff97511dbd0b1920529e319ef455d2c435677b6a41b39ffd076"
+      },
+      "focusedMetrics": [
+        {
+          "id": "3",
+          "p": 5,
+          "status": "unknown",
+          "prior": {
+            "nodes": 140014,
+            "expanded": 23848
+          },
+          "current": {
+            "nodes": 140000,
+            "expanded": 23348,
+            "reused": 936,
+            "closedCycles": 12,
+            "deferred": 200
+          }
+        },
+        {
+          "id": "6",
+          "p": 1,
+          "status": "alive",
+          "prior": {
+            "nodes": 20160,
+            "expanded": 5744
+          },
+          "current": {
+            "nodes": 14856,
+            "expanded": 4074,
+            "reused": 217,
+            "closedCycles": 93,
+            "deferred": 299
+          }
+        },
+        {
+          "id": "11B",
+          "p": 7,
+          "status": "alive",
+          "prior": {
+            "nodes": 18796,
+            "expanded": 2907
+          },
+          "current": {
+            "nodes": 10741,
+            "expanded": 1622,
+            "reused": 8,
+            "closedCycles": 20,
+            "deferred": 86
+          }
+        },
+        {
+          "id": "25",
+          "p": 3,
+          "status": "dead",
+          "prior": {
+            "nodes": 80832,
+            "expanded": 19884
+          },
+          "current": {
+            "nodes": 54731,
+            "expanded": 13423,
+            "reused": 1176,
+            "closedCycles": 110,
+            "deferred": 1731
+          }
+        }
+      ],
+      "openReplacementLimitZero": "unknown in both engines",
+      "limitations": [
+        "Complete local reference comparison is not full service integration.",
+        "Conditional group-separation strategies did not independently establish their supporting strings, and were discarded; no new reference verdicts are claimed.",
+        "A completely unified interdependent-group solver is not yet established."
+      ],
+      "ci": {
+        "dispatched": 0,
+        "automaticRunsObserved": 0,
+        "policy": "[skip ci] to avoid unrelated path-triggered workflows"
+      }
     }
   },
   "scope": {
@@ -433,7 +557,8 @@
       "partitioned permanent occupation certificate for official example 18 corner group, with living groups and open boundaries rejected",
       "27 canonical states with all prior 26 preserved, proof-informed score acceptance rejects known Article 7 contradictions for both seats, legal projection agrees, Article 8/10 removal and score verified through actual legal journal",
       "57 correct Article 7 reference assertions including all prior 56; recursive double-ko proof closes replacement capture obligations",
-      "Three additional example 18 dependent seki deaths (points 5,81,99) with independent supporting death and exterior two-eye certificates; focused JS/Go verification"
+      "Three additional example 18 dependent seki deaths (points 5,81,99) with independent supporting death and exterior two-eye certificates; focused JS/Go verification",
+      "Memoized exact proof certificates and fixed-point cycle dependency closure preserve 60 established verdicts; full local JS/Go reference comparison 112/112 identical, 52 unknown."
     ],
     "open": [
       "52 unresolved mandatory Article 7(1) reference assertions (22 alive, 30 dead); retained baseline plus newly focused verified verdicts",
@@ -444,5 +569,5 @@
     "productionActivation": false
   },
   "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied. Latest permanent occupation artifact independently downloaded, ZIP SHA-256, all eight internal checksums and nine exact Git blob identities verified; extracted files retained. Partitioned occupation ZIP independently verified using local SHA-256, eight internal SHA-256 checks and all nine Git blob identities; exact extracted files retained. Scoring consistency ZIP independently verified using local SHA-256, six internal checksums and seven extracted Git blob identities; reference baseline retained and exact adjudicator source unchanged. Recursive closure run 50660223390 ZIP SHA-256 independently verified, all eight internal checksums and nine Git blob identities matched; exact extracted evidence retained.",
-  "localQualifiedHead": "0ac63817f429bb7fdb81ccac852b73176a902459"
+  "localQualifiedHead": "82fdccf63cd0554fe13bc1f11969b0a714b67678"
 }

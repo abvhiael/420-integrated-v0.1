@@ -241,3 +241,15 @@ test('Article 7 proved death must be marked before Article 8/10 score acceptance
  s=apply(s,f.actions.at(-1));assert.equal(s.phase,'finished');
  assert.deepEqual(s.scores,[682,13]);assert.equal(s.board[58],2);assert.deepEqual(s.captures,[0,0]);
 });
+
+test('Article 7 strict replacement proof resolves long life and double-ko dead stones',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const [id,p,want] of [['6',6,'dead'],['25',3,'dead'],['6',1,'alive'],['25',1,'alive'],['25',4,'alive']]){
+  const f=corpus.positions.find(x=>x.id===id),b=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+  for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  assert.equal(article7BestFirstProof(b,p,fixed,true),want,id+' '+p);
+  assert.equal(article7Proof(b,p,fixed),want,id+' '+p+' integrated');
+  assert.equal(article7BestFirstProof(b,p,Array(361).fill(false),true),'unknown','open boundary');
+ }
+});

@@ -167,7 +167,8 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  if(recursive!=='unknown')return recursive;
  const best=article7BestFirstProof(board,p,established);
  if(best!=='unknown')return best;
- return article7PermanentOccupationProof(board,p,established)?'dead':'unknown';
+ if(article7PermanentOccupationProof(board,p,established))return 'dead';
+ return article7BestFirstProof(board,p,established,true);
 }
 function article7TacticalProof(board,p,fixed){
  if(!point(p)||!board[p])return 'unknown';
@@ -397,14 +398,19 @@ export function article7RecursiveLocalProof(board,p,fixed){
 // proof/disproof numbers, and a mixed cycle is blocked, not adjudicated.
 // The tree retains ancestor identity rather than merging histories;
 // therefore a discharged cycle refers to a concrete ancestor obligation.
-export function article7BestFirstProof(board,p,fixed){
- const m=article7LocalModel(board,p,fixed);if(!m)return 'unknown';
- const {color,bits,start,target:root,spread,chain,count,move,stable}=m;
- const INF=1000000000,maxNodes=bits.length<=30?100000:50000,maxDepth=bits.length<=30?120:100,maxExpanded=bits.length<=30?20000:10000;
+export function article7BestFirstProof(board,p,fixed,strictReplacement=false){
+ const m=article7LocalModel(board,p,fixed);if(!m||(strictReplacement&&m.bits.length>30))return 'unknown';
+ const {color,bits,start,target:root,spread,chain,count,move,stable,bound}=m;
+ // Article 7(1) requires a replacement that cannot be captured. In
+ // strict mode the sentinel marks a committed replacement, not an
+ // invitation to recursively substitute another capturable stone.
+ const committedReplacement=-1n;
+ const INF=1000000000,maxNodes=strictReplacement?140000:bits.length<=30?100000:50000,maxDepth=bits.length<=30?120:100,maxExpanded=strictReplacement?28000:bits.length<=30?20000:10000;
  let nodes=0,expanded=0;const cache=new Map();
  function key(b,t,k,target,goal){return b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal}
  function node(b,t,k,target,goal,parent,choice=false){
   nodes++;
+  if(strictReplacement&&!choice&&!target)goal&=~(chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]));
   const n={b,t,k,target,goal,parent,choice,pn:1,dn:1,children:null,depth:parent?parent.depth+1:0,terminal:false,or:choice||t===color};
   const survival=target!==0n;const finish=v=>{n.pn=v===1?0:INF;n.dn=v===-1?0:INF;n.terminal=true;return n};
   if(n.depth>=maxDepth)return finish(0);
@@ -432,14 +438,15 @@ export function article7BestFirstProof(board,p,fixed){
  function expand(n){
   expanded++;
   const {b,t,k,target,goal}=n,survival=target!==0n,defender=t===color;
-  if(n.choice){n.children=[node(b,t,k,target,0n,n),node(b,t,k,0n,goal,n)];update(n);return}
+  if(n.choice){n.children=[node(b,t,k,target,strictReplacement?committedReplacement:0n,n),node(b,t,k,0n,goal,n)];update(n);return}
   const lib=survival?spread(chain(b[color],target))&~(b[0]|b[1]):0n;
   const out=moves(b,t,k).map(e=>({...e,rank:(e.removed&target?1000:0)+count(e.removed)*10+(lib&e.bit?5:0)+(defender&&survival&&stable(e.b,target)?200:0)+(!survival&&defender&&(goal&e.bit)?200:0)+(!e.bit?(defender?1:-1):0)})).sort((a,b)=>b.rank-a.rank);
   let mask=null;n.children=[];
   for(const e of out){
    let child;
    if(survival){
-    if(e.b[color]&target)child=node(e.b,1-t,e.k,target,0n,n);
+    if(e.b[color]&target)child=node(e.b,1-t,e.k,target,goal,n);
+    else if(strictReplacement&&goal===committedReplacement)child=node(e.b,1-t,e.k,0n,0n,n);
     else{if(mask===null){mask=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(mask&bits[i])&&!move(b,color,i))mask|=bits[i]}child=node(e.b,1-t,e.k,0n,mask,n)}
    }else if(defender&&e.bit&&(e.bit&goal))child=node(e.b,1-t,e.k,e.bit,goal,n,true);
    else child=node(e.b,1-t,e.k,0n,goal,n);

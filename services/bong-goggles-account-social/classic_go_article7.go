@@ -103,7 +103,7 @@ func goArticle7Proof(board []int,p int,fixed []bool)string{
  if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
  result=goArticle7RecursiveLocalProof(board,p,fixed)
  if result!="unknown"{return result};result=goArticle7BestFirstProof(board,p,fixed)
- if result!="unknown"{return result};if goArticle7PermanentOccupationProof(board,p,fixed){return "dead"};return "unknown"
+ if result!="unknown"{return result};if goArticle7PermanentOccupationProof(board,p,fixed){return "dead"};return goArticle7BestFirstProofMode(board,p,fixed,true)
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -335,10 +335,13 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
 // Best-first proof tree. Positive estimates only prioritize expansion.
 // A verdict requires proof/disproof number zero, including the exact
 // ancestor obligations of any homogeneous cycle.
-func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
- m:=goArticle7LocalModel(board,p,fixed);if m==nil{return "unknown"}
- color,bits,start,root,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
- const inf=1000000000;maxNodes,maxDepth,maxExpanded:=50000,100,10000;if len(bits)<=30{maxNodes,maxDepth,maxExpanded=100000,120,20000}
+func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{return goArticle7BestFirstProofMode(board,p,fixed,false)}
+func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplacement bool)string{
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil||(strictReplacement&&len(m.bits)>30){return "unknown"}
+ color,bits,start,root,spread,chain,move,stable,bound:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable,m.bound
+ // A committed replacement must itself survive, without another substitution.
+ const committedReplacement=^uint64(0)
+ const inf=1000000000;maxNodes,maxDepth,maxExpanded:=50000,100,10000;if len(bits)<=30{maxNodes,maxDepth,maxExpanded=100000,120,20000};if strictReplacement{maxNodes,maxExpanded=140000,28000}
  type position struct{b,k [2]uint64;t int}
  type obligation struct{pos position;target,goal uint64}
  type edge struct{b,k [2]uint64;bit,removed uint64}
@@ -350,7 +353,7 @@ func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
  nodes,expanded:=0,0;cache:=map[position][]edge{}
  min:=func(a,b int)int{if a<b{return a};return b};max:=func(a,b int)int{if a>b{return a};return b}
  newNode:=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,parent *node,choice bool)*node{
-  nodes++;n:=&node{b:b,k:k,t:t,target:target,goal:goal,parent:parent,choice:choice,pn:1,dn:1,or:choice||t==color}
+  nodes++;if strictReplacement&&!choice&&target==0{goal&=^(chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]))};n:=&node{b:b,k:k,t:t,target:target,goal:goal,parent:parent,choice:choice,pn:1,dn:1,or:choice||t==color}
   if parent!=nil{n.depth=parent.depth+1}
   survival:=target!=0
   finish:=func(v int)*node{n.pn=inf;n.dn=inf;if v==1{n.pn=0}else if v == -1{n.dn=0};n.terminal=true;return n}
@@ -377,14 +380,14 @@ func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
  }
  expand:=func(n *node){
   expanded++;b,t,k,target,goal:=n.b,n.t,n.k,n.target,n.goal;survival:=target!=0;defender:=t==color
-  if n.choice{n.children=[]*node{newNode(b,t,k,target,0,n,false),newNode(b,t,k,0,goal,n,false)};update(n);return}
+  if n.choice{nextGoal:=uint64(0);if strictReplacement{nextGoal=committedReplacement};n.children=[]*node{newNode(b,t,k,target,nextGoal,n,false),newNode(b,t,k,0,goal,n,false)};update(n);return}
   lib:=uint64(0);if survival{lib=spread(chain(b[color],target))&^(b[0]|b[1])};out:=[]ranked{}
   for _,e:=range moves(b,t,k){rank:=mathbits.OnesCount64(e.removed)*10;if e.removed&target!=0{rank+=1000};if lib&e.bit!=0{rank+=5};if defender&&survival&&stable(e.b,target){rank+=200};if !survival&&defender&&goal&e.bit!=0{rank+=200};if e.bit==0{if defender{rank++}else{rank--}};out=append(out,ranked{e,rank})}
   sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
   mask:=uint64(0);maskReady:=false;n.children=[]*node{}
   for _,e:=range out{
    var child *node
-   if survival{if e.b[color]&target!=0{child=newNode(e.b,1-t,e.k,target,0,n,false)}else{
+   if survival{if e.b[color]&target!=0{child=newNode(e.b,1-t,e.k,target,goal,n,false)}else if strictReplacement&&goal==committedReplacement{child=newNode(e.b,1-t,e.k,0,0,n,false)}else{
     if !maskReady{mask=b[0]|b[1];for i,bit:=range bits{if mask&bit==0&&move(b,color,i)==nil{mask|=bit}};maskReady=true};child=newNode(e.b,1-t,e.k,0,mask,n,false)
    }}else if defender&&e.bit!=0&&goal&e.bit!=0{child=newNode(e.b,1-t,e.k,e.bit,goal,n,true)}else{child=newNode(e.b,1-t,e.k,0,goal,n,false)}
    n.children=append(n.children,child);if (n.or&&child.pn==0)||(!n.or&&child.dn==0){break}

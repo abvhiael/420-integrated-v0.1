@@ -1,0 +1,78 @@
+{
+  "schema": "420.bnb.r17.pretestnet-closeout-evidence.v1",
+  "date": "2026-12-19",
+  "source_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+  "publication_workflow_sha": "6ad3084309718d3d3813b7f208ab498ad692cf52",
+  "artifacts": [
+    {
+      "file": "r17-publication.zip",
+      "artifact_id": 17336731543,
+      "run_id": 50555073477,
+      "source_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+      "workflow_sha": "6ad3084309718d3d3813b7f208ab498ad692cf52",
+      "size": 10202,
+      "sha256": "c4177267662cb3cf031262e5bf4038e6dc056a99de7b7bcae948062b06d04643",
+      "git_blob": "00be86a83b6efe01653c915ea782a174bce3ae34",
+      "embedded_checksum_entries": 14
+    },
+    {
+      "file": "r17-qualified-candidate.zip",
+      "artifact_id": 17330858093,
+      "run_id": 50540860814,
+      "source_sha": "3087e092687a8691cb2060a969ceca6d1e0ac93c",
+      "size": 8239,
+      "sha256": "cd569e67ca7cdf7e9f029a56c7df753417cba5e21999533af8960f9499b9db23",
+      "git_blob": "051a553920186cfcbd25da85cb5dd4bdda170ef8",
+      "embedded_checksum_entries": 7,
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "r17-provision-qualified.zip",
+      "artifact_id": 17335567318,
+      "run_id": 50548070435,
+      "source_sha": "1222f2adac53c029eb15c36d8074849f12fc0522",
+      "size": 1174,
+      "sha256": "b3e6725465d51fab7bc7f4912d899c740921f29753ee3cfcd89c38496453f9a4",
+      "git_blob": "0e9a3ce4cdd319b22be077fc42b3674f28c69478",
+      "embedded_checksum_entries": 3,
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publication_receipt_sha256": "b3be8b27f43caac435bdbd88750335037d4342ec137cbeebcfb60041280ef6dd",
+  "publication_embedded_manifest_sha256": "590bac59d8e29fabf5e2554ad4c1320fdb33defed1218726fdb1d3bffbc28025",
+  "images": {
+    "api": "ghcr.io/abvhiael/420bnb-r17-candidate-api@sha256:dbc4f4c9a7ac2bff6d3273eafa47c38209d5889ae76cf15a581e30ff75ba466f",
+    "web": "ghcr.io/abvhiael/420bnb-r17-candidate-web@sha256:21817cd792356196dbb4e02fde3b1f0045b72befa0f6a858a216aa29f9d3f256",
+    "ingress": "ghcr.io/abvhiael/420bnb-r17-candidate-ingress@sha256:c28da56a0e0be0e2bb1e8559153edb1a7e2e10108a7dfe297f7491e0fbe89e76"
+  },
+  "published_image_config_ids_match_receipt": true,
+  "source_migration_count": 33,
+  "source_migration_inventory_sha256": "48871c5b5679d3db3d57f9e13560f9bbd539ccdfdcc2358373b58e4bf69c2e40",
+  "matches_previously_archived_neon_ledger_digest": true,
+  "prior_database_evidence_commit": "2f733739d2714ea708f700b1ab693b5d2af58057",
+  "verification": {
+    "downloaded_zip_sha256_matches_github_metadata": true,
+    "all_embedded_checksum_entries_verified": 24,
+    "git_blob_sha1_matches_local_bytes": true,
+    "publication_and_rehearsal_binaries_distinct_evidence_scopes": true
+  },
+  "scope": "pretestnet source qualification and candidate publication only",
+  "independent_release_approved": false,
+  "registry_approved": false,
+  "rebuilt_images_qualified": false,
+  "official_testnet_accepted": false,
+  "operational_deployed": false,
+  "cross_release_rollback_accepted": false,
+  "live_database_tls_accepted": false,
+  "booking_enabled": false,
+  "travel_bnb_booking": false,
+  "financial_execution": false,
+  "owner_authorized_deferral_commit": "860e769ea11cb3b5fdfe00ebd82f4777f458729c",
+  "archive_administrative_immutability_verified": false
+}

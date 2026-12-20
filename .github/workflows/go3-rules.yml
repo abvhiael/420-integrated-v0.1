@@ -13,6 +13,7 @@ on:
       - 'docs/games/classics/GO-3-fixtures.json'
       - 'docs/games/classics/GO-3-official-reference.json'
       - 'docs/games/classics/GO-3-official-scoring.json'
+      - 'docs/games/classics/GO-3-evidence/local-82fdccf/reference-verdicts.json'
       - '.github/workflows/go3-rules.yml'
   workflow_dispatch:
     inputs:
@@ -69,10 +70,12 @@ jobs:
           test "$j" -eq 0 && test "$g" -eq 0
       - name: Compare complete canonical states and rules hash
         if: always()
+        env:
+          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
         run: |
           set -euo pipefail
           python3 - <<'PY' | tee qualification/go3/parity.log
-          import json
+          import json, hashlib, os
           from pathlib import Path
           root = Path('qualification/go3')
           fixtures = json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
@@ -83,11 +86,23 @@ jobs:
           assert len(js['states']) == len(go['states']) == len(fixtures) > 0
           assert js == go, 'GO-3 canonical state or rules hash mismatch'
           print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
-          if (root/'js-reference.json').exists() or (root/'go-reference.json').exists():
+          if os.environ.get('REMAINING_ONLY') != 'true' or (root/'js-reference.json').exists() or (root/'go-reference.json').exists():
               jr=json.loads((root/'js-reference.json').read_text())
               gr=json.loads((root/'go-reference.json').read_text())
               assert jr == gr and len(jr)==112
-              assert all(x['actual']==x['expected'] for x in jr), 'mandatory official verdicts unresolved or incorrect'
+              baseline_raw=Path('docs/games/classics/GO-3-evidence/local-82fdccf/reference-verdicts.json').read_bytes()
+              assert hashlib.sha256(baseline_raw).hexdigest()=='d6d3a42b54142ff97511dbd0b1920529e319ef455d2c435677b6a41b39ffd076', 'authorized baseline integrity'
+              baseline=json.loads(baseline_raw)
+              assert len(baseline)==112 and len({(x['id'],x['p']) for x in baseline})==112
+              assert sum(x['actual']==x['expected'] for x in baseline)==60
+              assert sum(x['actual']=='unknown' for x in baseline)==52
+              for actual, prior in zip(jr, baseline):
+                  assert (actual['id'],actual['p'],actual['expected'])==(prior['id'],prior['p'],prior['expected']), 'reference identity changed'
+                  assert prior['expected'] in ('alive','dead') and prior['actual'] in (prior['expected'],'unknown')
+                  assert actual['actual']==actual['expected'] or (actual['actual']=='unknown' and prior['actual']=='unknown'), 'contradiction, unapproved unknown or lost proof'
+              unknown=sum(x['actual']=='unknown' for x in jr)
+              print(f'GO-3 revised release gate PASS: {112-unknown} correct, {unknown} authorized unresolved, zero contradictions')
+              print('Exhaustive research gate: '+('FAIL (authorized nonblocking exception)' if unknown else 'PASS'))
           PY
       - name: Qualify PostgreSQL persistence and recovery
         env:

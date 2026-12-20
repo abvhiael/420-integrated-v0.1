@@ -1,6 +1,6 @@
 {
   "phase": "GO-3",
-  "status": "PARTIALLY QUALIFIED — NOT CLOSED",
+  "status": "ACCEPTED WITH AUTHORIZED ARTICLE 7(1) EXCEPTION — MERGE PENDING",
   "pr": 1728,
   "implementationHead": "761d9bd6706e296fda230d486c84b399c6f86d48",
   "unitQualifiedHead": "4d89c523a7c7296e1314b6acd3f298e344422f2b",
@@ -558,15 +558,28 @@
       "27 canonical states with all prior 26 preserved, proof-informed score acceptance rejects known Article 7 contradictions for both seats, legal projection agrees, Article 8/10 removal and score verified through actual legal journal",
       "57 correct Article 7 reference assertions including all prior 56; recursive double-ko proof closes replacement capture obligations",
       "Three additional example 18 dependent seki deaths (points 5,81,99) with independent supporting death and exterior two-eye certificates; focused JS/Go verification",
-      "Memoized exact proof certificates and fixed-point cycle dependency closure preserve 60 established verdicts; full local JS/Go reference comparison 112/112 identical, 52 unknown."
+      "Memoized exact proof certificates and fixed-point cycle dependency closure preserve 60 established verdicts; full local JS/Go reference comparison 112/112 identical, 52 unknown.",
+      "Owner-authorized revised GO-3 release acceptance based on retained qualified evidence; no production activation or exhaustive proof claim."
     ],
     "open": [
-      "52 unresolved mandatory Article 7(1) reference assertions (22 alive, 30 dead); retained baseline plus newly focused verified verdicts",
-      "verify underlying adjudication statuses for authoritative Article 8/10 scoring",
-      "strict reference gate must pass with 112 correct, zero unknown, zero contradictions",
-      "merge PR #1728 and formal close only after complete acceptance"
+      "merge PR #1728 subject to existing repository protections; verify main and record formal closure"
     ],
-    "productionActivation": false
+    "productionActivation": false,
+    "authorizedExceptions": {
+      "date": "2026-12-20",
+      "authorizedBy": "repository owner via explicit GO-3 closure instruction",
+      "scope": "exhaustive automated Article 7(1) adjudication only",
+      "baseline": "local-82fdccf/reference-verdicts.json",
+      "baselineSHA256": "d6d3a42b54142ff97511dbd0b1920529e319ef455d2c435677b6a41b39ffd076",
+      "correct": 60,
+      "unknown": 52,
+      "unknownAlive": 22,
+      "unknownDead": 30,
+      "contradictions": 0,
+      "strictResearchGate": "FAIL — nonblocking",
+      "releaseGate": "60 retained proofs, only exact authorized unknowns, zero contradictions and full parity",
+      "productionActivation": false
+    }
   },
   "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied. Latest permanent occupation artifact independently downloaded, ZIP SHA-256, all eight internal checksums and nine exact Git blob identities verified; extracted files retained. Partitioned occupation ZIP independently verified using local SHA-256, eight internal SHA-256 checks and all nine Git blob identities; exact extracted files retained. Scoring consistency ZIP independently verified using local SHA-256, six internal checksums and seven extracted Git blob identities; reference baseline retained and exact adjudicator source unchanged. Recursive closure run 50660223390 ZIP SHA-256 independently verified, all eight internal checksums and nine Git blob identities matched; exact extracted evidence retained.",
   "localQualifiedHead": "82fdccf63cd0554fe13bc1f11969b0a714b67678"

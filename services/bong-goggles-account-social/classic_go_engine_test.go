@@ -7,12 +7,15 @@ func TestGO3ConfirmationKoPass(t *testing.T){p:=func(x int)*int{return &x};a:=[]
 func TestGO3MaximumLegalHistory(t *testing.T){
  h:=[]GoAction{{Type:"pass",Actor:1},{Type:"pass",Actor:2},{Type:"confirm-start",Actor:1}}
  for len(h)<goAdapterLimit{actor:=2;if (len(h)-3)%2==1{actor=1};h=append(h,GoAction{Type:"confirm-pass",Actor:actor})}
- s,e:=ReplayGo(0,13,0,h);if e!=nil||len(s.History)!=goAdapterLimit||s.Phase!="confirmation"{t.Fatal("legal history",e)}
+ s,e:=ReplayGo(0,13,0,h);if e!=nil||len(s.History)!=goAdapterLimit||s.Phase!="finished"||s.Reason!="journal-capacity"||s.Winner!=0{t.Fatal("legal history",e)}
  a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
  raw,e:=a.initial([32]byte{},2);if e!=nil{t.Fatal(e)};frame,e:=a.decode(raw);if e!=nil{t.Fatal(e)}
  frame,e=goAdapterFrame(frame,s);if e!=nil{t.Fatal(e)};raw,e=a.encode(frame);if e!=nil{t.Fatal(e)}
  decoded,e:=goAdapterDecode(frame);if e!=nil||!reflect.DeepEqual(s,decoded){t.Fatal("packed legal replay",e)}
  if _,e=ApplyGo(s,GoAction{Type:"confirm-end",Actor:1});e==nil{t.Fatal("history overflow accepted")}
+ prior,e:=ReplayGo(0,13,0,h[:len(h)-1]);if e!=nil||prior.Phase!="confirmation"{t.Fatal("prior",e)}
+ resigned,e:=ApplyGo(prior,GoAction{Type:"resign",Actor:1});if e!=nil||resigned.Reason!="resign"||resigned.Winner!=2{t.Fatal("terminal priority",e)}
+ if !frame.Terminal||frame.Winner!=nil||frame.Turn!=-1{t.Fatal("capacity must terminate without a winner")}
 }
 
 func TestGO3Article8Classification(t *testing.T){
@@ -50,7 +53,7 @@ func TestGO3OfficialArticle7(t *testing.T){
  }
  if path:=os.Getenv("GO3_REFERENCE_OUT");path!=""{b,e:=json.Marshal(results);if e!=nil{t.Fatal(e)};if e=os.WriteFile(path,append(b,'\n'),0600);e!=nil{t.Fatal(e)}}
  t.Logf("Article 7 reference coverage %d proven %d unknown %d conflicts %d",len(results),proven,unknown,conflicts)
- if conflicts!=0{t.Fatal("a proof contradicts the official reference")}
+ if conflicts!=0{t.Fatal("a proof contradicts the official reference")};if unknown!=0{t.Fatalf("%d mandatory official reference assertions remain unresolved",unknown)}
 }
 func TestGO3Article7Proof(t *testing.T){
  b:=make([]int,361);b[0]=1;b[19]=2;b[20]=2;b[2]=2;fixed:=make([]bool,361);for _,p:=range []int{19,20,2}{fixed[p]=true}

@@ -1,0 +1,3 @@
+# GO-3 journal capacity boundary
+
+The compact replay journal has a hard limit of 4,096 committed actions. The final legal action is applied normally; if it does not already produce a terminal result, the game ends without a winner with the distinct technical reason `journal-capacity`. This is an infrastructure termination, not an Article 12 bilateral no-result agreement. Natural scoring, resignation and trusted timeout retain their own outcomes. No extra move or forged clock event is inserted. The canonical snapshot and replay agree, and the authoritative timed adapter clears the deadline and does not charge suspended confirmation time. This behavior is a technical limit policy rather than a claim about an official Japanese Go rule.

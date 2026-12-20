@@ -41,3 +41,19 @@ func TestGO3AuthoritativeClock(t *testing.T){
  trace[0].Action=json.RawMessage(`{"at":1000001,"move":{"type":"pass"}}`)
  if _,e=a.replayFromVerified(genesis,1,trace);e==nil{t.Fatal("tampered clock journal")}
 }
+
+func TestGO3TimedJournalCapacity(t *testing.T){
+ a,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
+ raw,e:=a.initial([32]byte{},2);if e!=nil{t.Fatal(e)}
+ h:=[]GoAction{{Type:"pass",Actor:1},{Type:"pass",Actor:2},{Type:"confirm-start",Actor:1}}
+ for len(h)<goAdapterLimit-1{actor:=2;if (len(h)-3)%2==1{actor=1};h=append(h,GoAction{Type:"confirm-pass",Actor:actor})}
+ s,e:=ReplayGo(0,13,0,h);if e!=nil||s.Phase!="confirmation"{t.Fatal(e)}
+ f,e:=a.decode(raw);if e!=nil{t.Fatal(e)};f,e=goAdapterFrame(f,s);if e!=nil{t.Fatal(e)};raw,e=a.encode(f);if e!=nil{t.Fatal(e)}
+ start:=int64(1000000);raw,e=goFrameWithTiming(a,raw,&goTimedState{Profile:"timed",Remaining:[2]int64{599000,598000},At:start});if e!=nil{t.Fatal(e)}
+ actor:=s.ConfirmationTurn-1
+ next,turn,terminal,winner,e:=a.applyGoTime(raw,actor,goTimedEvent{At:start+900000,Move:json.RawMessage(`{"type":"confirm-pass"}`)})
+ if e!=nil||!terminal||turn!=-1||winner!=nil{t.Fatal("timed capacity",turn,terminal,winner,e)}
+ f,e=a.decode(next);if e!=nil{t.Fatal(e)};s,e=goAdapterDecode(f);if e!=nil||s.Reason!="journal-capacity"||len(s.History)!=goAdapterLimit{t.Fatal("terminal replay",e)}
+ timing,e:=goTimingFromFrame(f);if e!=nil||timing.Remaining!=[2]int64{599000,598000}||timing.deadline(f.Phase,f.Turn)!=nil{t.Fatal("terminal timing",timing,e)}
+ if _,_,_,_,e=a.applyGoTime(next,actor,goTimedEvent{At:start+900001,Move:json.RawMessage(`{"type":"resign"}`)});e==nil{t.Fatal("post-terminal move")}
+}

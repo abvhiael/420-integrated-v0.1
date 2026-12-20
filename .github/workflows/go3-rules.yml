@@ -11,6 +11,7 @@ on:
       - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
       - 'bong-goggles/web/scripts/qualify-web.mjs'
       - 'docs/games/classics/GO-3-fixtures.json'
+      - 'docs/games/classics/GO-3-official-reference.json'
       - '.github/workflows/go3-rules.yml'
   workflow_dispatch:
     inputs:

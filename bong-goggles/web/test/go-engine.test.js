@@ -8,7 +8,8 @@ test('Article 7 ordinary pass does not waive specific ko prohibition',()=>{const
 test('GO-3 maximum legal history, not merely packed bytes',()=>{
  const h=[{type:'pass',actor:1},{type:'pass',actor:2},{type:'confirm-start',actor:1}];
  while(h.length<4096)h.push({type:'confirm-pass',actor:(h.length-3)%2?1:2});
- const s=replay({},h);assert.equal(s.history.length,4096);assert.equal(s.phase,'confirmation');assert.ok(validate(s));assert.throws(()=>apply(s,{type:'confirm-end',actor:1}));
+ const s=replay({},h);assert.equal(s.history.length,4096);assert.equal(s.phase,'finished');assert.equal(s.reason,'journal-capacity');assert.equal(s.winner,0);assert.ok(validate(s));assert.throws(()=>apply(s,{type:'confirm-end',actor:1}));
+ const prior=replay({},h.slice(0,-1));assert.equal(prior.phase,'confirmation');const resigned=apply(prior,{type:'resign',actor:1});assert.equal(resigned.reason,'resign');assert.equal(resigned.winner,2);
 });
 test('triple ko requires bilateral no-result; snapback is not simple ko',()=>{
  const triple=cases.find(x=>x.name==='three independent kos repeat the whole board');
@@ -51,6 +52,7 @@ test('official Article 7 source positions: execute both colors and record proof 
  if(process.env.GO3_REFERENCE_OUT)await writeFile(process.env.GO3_REFERENCE_OUT,JSON.stringify(result)+'\n','utf8');
  console.log('Article 7 reference coverage',result.length,'proven',result.filter(x=>x.actual===x.expected).length,'unknown',result.filter(x=>x.actual==='unknown').length,'conflicts',conflicts);
  assert.equal(conflicts,0,'a proof must not contradict the official reference');
+ assert.equal(result.filter(x=>x.actual==='unknown').length,0,'mandatory official reference assertions remain unresolved');
 });
 test('Article 7 permanent capture proof and open-region refusal',()=>{
  const b=Array(361).fill(0);b[0]=1;b[19]=2;b[20]=2;b[2]=2;const fixed=Array(361).fill(false);for(const p of [19,20,2])fixed[p]=true;

@@ -81,7 +81,7 @@ export function validate(s){const rebuilt=replay({handicap:s.handicap,komi:s.kom
 export function apply(s,a){validate(s);return freeze(transition(s,a))}
 export async function rulesHash(){const bytes=new TextEncoder().encode('go\nv1\n'+SPEC);return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
-function confirm(s,a){const c=a.actor,t=a.type;need(c===s.confirmationTurn,'confirmation turn');if(t==='confirm-ko-pass'){need(s.confirmationBans[c-1].includes(a.point),'specific ko pass');s.confirmationBans[c-1]=s.confirmationBans[c-1].filter(p=>p!==a.point)}else if(t==='confirm-place'){need(!s.confirmationBans[c-1].includes(a.point),'confirmation ko');const p=placement({board:s.confirmation,turn:c,ko:-1},a.point);s.confirmation=p.board;if(p.ko>=0&&!s.confirmationBans[other(c)-1].includes(p.ko)){s.confirmationBans[other(c)-1].push(p.ko);s.confirmationBans[other(c)-1].sort((a,b)=>a-b)}}else need(t==='confirm-pass','confirmation action');s.confirmationTurn=other(c)}
+function confirm(s,a){const c=a.actor,t=a.type;need(c===s.confirmationTurn,'confirmation turn');if(t==='confirm-ko-pass'){need(s.confirmationBans[c-1].includes(a.point),'specific ko pass');s.confirmationBans[c-1]=s.confirmationBans[c-1].filter(p=>p!==a.point)}else if(t==='confirm-place'){const p=confirmationPlacement(s.confirmation,c,a.point,s.confirmationBans[c-1]);s.confirmationBans[c-1]=s.confirmationBans[c-1].filter(q=>q!==a.point);s.confirmation=p.board;if(p.ko>=0&&!s.confirmationBans[other(c)-1].includes(p.ko)){s.confirmationBans[other(c)-1].push(p.ko);s.confirmationBans[other(c)-1].sort((a,b)=>a-b)}}else need(t==='confirm-pass','confirmation action');s.confirmationTurn=other(c)}
 
 // Article 7 proof in a region enclosed by independently living stones.
 // Ordinary passes never clear a ko ban. A capture is not a death proof:
@@ -101,9 +101,9 @@ function article7GraphProof(board,p,established=unconditionalAlive(board)){
   n.edges.push({to:add(n.b,3-n.turn,n.bans.slice()),p:-1});
   for(let i=0;i<region.length;i++){
    const bit=1<<i,p=region[i];
-   if(n.bans[n.turn-1]&bit){const bans=n.bans.slice();bans[n.turn-1]&=~bit;n.edges.push({to:add(n.b,3-n.turn,bans),p:-1});continue}
-   const a=move(p);if(!a)continue;
-   const bans=n.bans.slice();if(a.ko>=0)bans[2-n.turn]|=1<<index.get(a.ko);
+   if(n.bans[n.turn-1]&bit){const bans=n.bans.slice();bans[n.turn-1]&=~bit;n.edges.push({to:add(n.b,3-n.turn,bans),p:-1})}
+   const a=move(p);if(!a||((n.bans[n.turn-1]&bit)&&a.ko>=0))continue;
+   const bans=n.bans.slice();bans[n.turn-1]&=~bit;if(a.ko>=0)bans[2-n.turn]|=1<<index.get(a.ko);
    n.edges.push({to:add(a.board,3-n.turn,bans),p:i});
   }
  }
@@ -187,10 +187,10 @@ function article7TacticalProof(board,p,fixed){
   for(const p of region){
    if(s.bans[s.turn-1].includes(p)){
     const bans=s.bans.map(x=>x.slice());bans[s.turn-1]=bans[s.turn-1].filter(x=>x!==p);
-    out.push({s:{b:s.b,turn:3-s.turn,bans},p:-1,priority:lib.has(p)?4:0});continue;
+    out.push({s:{b:s.b,turn:3-s.turn,bans},p:-1,priority:lib.has(p)?4:0});
    }
-   const a=tryPlace(s.b,s.turn,p);if(!a||a.removed.some(x=>fixed[x]))continue;
-   const bans=s.bans.map(x=>x.slice());
+   const a=tryPlace(s.b,s.turn,p);if(!a||a.removed.some(x=>fixed[x])||(s.bans[s.turn-1].includes(p)&&a.ko>=0))continue;
+   const bans=s.bans.map(x=>x.slice());bans[s.turn-1]=bans[s.turn-1].filter(x=>x!==p);
    if(a.ko>=0&&!bans[2-s.turn].includes(a.ko)){bans[2-s.turn].push(a.ko);bans[2-s.turn].sort((x,y)=>x-y)}
    const priority=(a.removed.includes(target)?100:0)+a.removed.length*10+(lib.has(p)?8:0)+(goal?.has(p)?5:0)+(s.turn===color&&stable(a.board,p)?50:0);
    out.push({s:{b:a.board,turn:3-s.turn,bans},p,priority});
@@ -306,8 +306,8 @@ export function article7NoncaptureProof(board,p,fixed){
   stack.add(key);const defender=t===color,lib=spread(chain(b[color],target))&~(b[0]|b[1]),out=[];
   for(let i=0;i<bits.length;i++){
    const bit=bits[i];if(!(area&bit))continue;
-   if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});continue}
-   const a=move(b,t,i);if(!a)continue;const bans=k.slice();bans[1-t]|=a.ko;
+   if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});}
+   const a=move(b,t,i);if(!a||((k[t]&bit)&&a.ko))continue;const bans=k.slice();bans[t]&=~bit;bans[1-t]|=a.ko;
    const rank=(a.removed&target?1000:0)+count(a.removed)*10+(lib&bit?5:0)+(defender&&stable(a.b,target)?200:0);
    out.push({b:a.b,k:bans,rank});
   }
@@ -338,8 +338,8 @@ export function article7RecursiveLocalProof(board,p,fixed){
   if(moveCache.has(key))return moveCache.get(key);
   const out=[];
   for(let i=0;i<bits.length;i++){
-   const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});continue}
-   const m=move(b,t,i);if(!m)continue;const bans=k.slice();bans[1-t]|=m.ko;out.push({b:m.b,k:bans,bit,removed:m.removed});
+   const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});}
+   const m=move(b,t,i);if(!m||((k[t]&bit)&&m.ko))continue;const bans=k.slice();bans[t]&=~bit;bans[1-t]|=m.ko;out.push({b:m.b,k:bans,bit,removed:m.removed});
   }
   out.push({b,k,bit:0n,removed:0n});
   if(moveCache.size<5000)moveCache.set(key,out);return out;
@@ -422,8 +422,8 @@ export function article7BestFirstProof(board,p,fixed){
  }
  function moves(b,t,k){
   const s=key(b,t,k,0n,0n);if(cache.has(s))return cache.get(s);const out=[];
-  for(let i=0;i<bits.length;i++){const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});continue}
-   const a=move(b,t,i);if(!a)continue;const bans=k.slice();bans[1-t]|=a.ko;out.push({b:a.b,k:bans,bit,removed:a.removed})}
+  for(let i=0;i<bits.length;i++){const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});}
+   const a=move(b,t,i);if(!a||((k[t]&bit)&&a.ko))continue;const bans=k.slice();bans[t]&=~bit;bans[1-t]|=a.ko;out.push({b:a.b,k:bans,bit,removed:a.removed})}
   out.push({b,k,bit:0n,removed:0n});if(cache.size<5000)cache.set(s,out);return out;
  }
  function expand(n){
@@ -457,3 +457,6 @@ export function article7BestFirstProof(board,p,fixed){
  }
  return rootNode.pn===0?'alive':rootNode.dn===0?'dead':'unknown';
 }
+
+// A prior ko ban forbids a ko recapture, not a later non-ko capture at the intersection.
+export function confirmationPlacement(board,actor,p,bans){const a=placement({board,turn:actor,ko:-1},p);need(!bans.includes(p)||a.ko<0,'confirmation ko');return a}

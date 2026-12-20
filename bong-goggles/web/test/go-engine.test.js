@@ -70,7 +70,7 @@ test('official Article 7 example 1 recursive replacement for both colors',async(
 
 test('official Article 7 source witness sequences preserve the actual board and distinguish kos',()=>{
  const witness=cases.filter(x=>x.source?.witnessStart!==undefined);
- assert.equal(witness.length,4);
+ assert.equal(witness.length,5);
  for(const f of witness){
   const start=replay(f,f.actions.slice(0,f.source.witnessStart));let s=start;
   for(const [i,a] of f.actions.slice(f.source.witnessStart).entries()){
@@ -168,4 +168,16 @@ test('Article 7 best-first proof resolves long-life and disputed corner cases',a
   for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
   assert.equal(article7BestFirstProof(b,p,fixed),want,id);assert.equal(article7Proof(b,p,fixed),want,id);
  }
+});
+
+test('Article 7 triple-ko ban does not prohibit a later non-ko capture',()=>{
+ const f=cases.find(x=>x.name.startsWith('official Article 7 example 8 triple-ko'));
+ const before=replay(f,f.actions.slice(0,-1));
+ assert.ok(before.confirmationBans[1].includes(95));
+ const last=f.actions.at(-1),after=apply(before,last);
+ assert.equal(after.confirmationBans[1].includes(95),false);
+ assert.equal(after.confirmation[95],2);
+ assert.deepEqual(after.board,before.board);
+ assert.deepEqual(after.captures,before.captures);
+ assert.equal(before.confirmation.filter((v,p)=>v===1&&after.confirmation[p]===0).length,8);
 });

@@ -99,5 +99,7 @@ func CanonicalGo(s GoState)([]byte,error){if e:=ValidateGoState(s);e!=nil{return
 // Article 7(2): hypothetical recapture requires a pass for that particular ko.
 // Confirmation moves never change the actual position or prisoners.
 func goConfirm(s *GoState,a GoAction)error{c:=a.Actor;if c!=s.ConfirmationTurn{return errGo};switch a.Type{case "confirm-pass":case "confirm-ko-pass":if a.Point==nil||!goHas(s.ConfirmationBans[c-1],*a.Point){return errGo};out:=[]int{};for _,p:=range s.ConfirmationBans[c-1]{if p!=*a.Point{out=append(out,p)}};s.ConfirmationBans[c-1]=out
-case "confirm-place":if a.Point==nil||goHas(s.ConfirmationBans[c-1],*a.Point){return errGo};trial:=GoState{Board:s.Confirmation,Turn:c,Ko:-1,Captures:[]int{0,0}};if e:=goPlace(&trial,*a.Point);e!=nil{return e};s.Confirmation=trial.Board;if trial.Ko>=0&&!goHas(s.ConfirmationBans[2-c],trial.Ko){s.ConfirmationBans[2-c]=append(s.ConfirmationBans[2-c],trial.Ko);sort.Ints(s.ConfirmationBans[2-c])}
+case "confirm-place":if a.Point==nil{return errGo};trial,e:=goConfirmationPlacement(s.Confirmation,c,*a.Point,s.ConfirmationBans[c-1]);if e!=nil{return e};out:=[]int{};for _,p:=range s.ConfirmationBans[c-1]{if p!=*a.Point{out=append(out,p)}};s.ConfirmationBans[c-1]=out;s.Confirmation=trial.Board;if trial.Ko>=0&&!goHas(s.ConfirmationBans[2-c],trial.Ko){s.ConfirmationBans[2-c]=append(s.ConfirmationBans[2-c],trial.Ko);sort.Ints(s.ConfirmationBans[2-c])}
 default:return errGo};s.ConfirmationTurn=3-c;return nil}
+
+func goConfirmationPlacement(board []int,actor,p int,bans []int)(GoState,error){trial:=GoState{Board:board,Turn:actor,Ko:-1,Captures:[]int{0,0}};if e:=goPlace(&trial,p);e!=nil{return trial,e};if goHas(bans,p)&&trial.Ko>=0{return trial,errGo};return trial,nil}

@@ -24,10 +24,10 @@ func goArticle7GraphProof(board []int, p int, established []bool) string {
   n:=nodes[id];edges:=[]edge{{add(n.b,3-n.turn,n.bans),-1}}
   for i,p:=range region{
    bit:=uint16(1)<<i
-   if n.bans[n.turn-1]&bit!=0{bans:=n.bans;bans[n.turn-1]&=^bit;edges=append(edges,edge{add(n.b,3-n.turn,bans),-1});continue}
-   s:=GoState{Board:n.b,Turn:n.turn,Ko:-1,Captures:[]int{0,0}};if goPlace(&s,p)!=nil{continue}
+   if n.bans[n.turn-1]&bit!=0{bans:=n.bans;bans[n.turn-1]&=^bit;edges=append(edges,edge{add(n.b,3-n.turn,bans),-1})}
+   s:=GoState{Board:n.b,Turn:n.turn,Ko:-1,Captures:[]int{0,0}};if goPlace(&s,p)!=nil||(n.bans[n.turn-1]&bit!=0&&s.Ko>=0){continue}
    valid:=true;for x,fixed:=range established{if fixed&&s.Board[x]!=n.b[x]{valid=false;break}};if !valid{continue}
-   bans:=n.bans;if s.Ko>=0{i,ok:=index[s.Ko];if !ok{continue};bans[2-n.turn]|=uint16(1)<<i}
+   bans:=n.bans;bans[n.turn-1]&=^bit;if s.Ko>=0{i,ok:=index[s.Ko];if !ok{continue};bans[2-n.turn]|=uint16(1)<<i}
    edges=append(edges,edge{add(s.Board,3-n.turn,bans),i})
   }
   nodes[id].edges=edges
@@ -135,9 +135,9 @@ func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  moves:=func(s state,target int,goal []int)[]move{
   out:=[]move{};lib:=[]int{};if target>=0&&s.b[target]==color{_,lib=goGroup(s.b,target)}
   for _,p:=range region{
-   if goHas(s.bans[s.turn-1],p){bans:=copyBans(s.bans);bans[s.turn-1]=[]int{};for _,x:=range s.bans[s.turn-1]{if x!=p{bans[s.turn-1]=append(bans[s.turn-1],x)}};priority:=0;if goHas(lib,p){priority=4};out=append(out,move{state{s.b,3-s.turn,bans},-1,priority});continue}
-   a:=tryPlace(s.b,s.turn,p);if a==nil{continue}
-   bans:=copyBans(s.bans);if a.ko>=0&&!goHas(bans[2-s.turn],a.ko){bans[2-s.turn]=append(bans[2-s.turn],a.ko);sort.Ints(bans[2-s.turn])}
+   if goHas(s.bans[s.turn-1],p){bans:=copyBans(s.bans);bans[s.turn-1]=[]int{};for _,x:=range s.bans[s.turn-1]{if x!=p{bans[s.turn-1]=append(bans[s.turn-1],x)}};priority:=0;if goHas(lib,p){priority=4};out=append(out,move{state{s.b,3-s.turn,bans},-1,priority})}
+   a:=tryPlace(s.b,s.turn,p);if a==nil||(goHas(s.bans[s.turn-1],p)&&a.ko>=0){continue}
+   bans:=copyBans(s.bans);bans[s.turn-1]=[]int{};for _,x:=range s.bans[s.turn-1]{if x!=p{bans[s.turn-1]=append(bans[s.turn-1],x)}};if a.ko>=0&&!goHas(bans[2-s.turn],a.ko){bans[2-s.turn]=append(bans[2-s.turn],a.ko);sort.Ints(bans[2-s.turn])}
    priority:=len(a.removed)*10;if goHas(a.removed,target){priority+=100};if goHas(lib,p){priority+=8};if goHas(goal,p){priority+=5};if s.turn==color&&stable(a.board,p){priority+=50}
    out=append(out,move{state{a.board,3-s.turn,bans},p,priority})
   }
@@ -246,8 +246,8 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
   stack[key]=true;defender:=t==color;lib:=spread(chain(b[color],target))&^(b[0]|b[1]);out:=[]edge{}
   for i,bit:=range bits{
    if area&bit==0{continue}
-   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0});continue}
-   a:=move(b,t,i);if a==nil{continue};bans:=k;bans[1-t]|=a.ko
+   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0});}
+   a:=move(b,t,i);if a==nil||(k[t]&bit!=0&&a.ko!=0){continue};bans:=k;bans[t]&=^bit;bans[1-t]|=a.ko
    rank:=mathbits.OnesCount64(a.removed)*10;if a.removed&target!=0{rank+=1000};if lib&bit!=0{rank+=5};if defender&&stable(a.b,target){rank+=200};out=append(out,edge{a.b,bans,rank})
   }
   rank:=-1;if defender{rank=1};out=append(out,edge{b,k,rank});sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
@@ -277,8 +277,8 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
   key:=position{b,k,t};if x,ok:=cache[key];ok{return x}
   out:=[]edge{}
   for i,bit:=range bits{
-   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});continue}
-   a:=move(b,t,i);if a==nil{continue};bans:=k;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})
+   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});}
+   a:=move(b,t,i);if a==nil||(k[t]&bit!=0&&a.ko!=0){continue};bans:=k;bans[t]&=^bit;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})
   }
   out=append(out,edge{b,k,0,0});if len(cache)<5000{cache[key]=out};return out
  }
@@ -371,7 +371,7 @@ func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
  }
  moves:=func(b [2]uint64,t int,k [2]uint64)[]edge{
   s:=position{b,k,t};if x,ok:=cache[s];ok{return x};out:=[]edge{}
-  for i,bit:=range bits{if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});continue};a:=move(b,t,i);if a==nil{continue};bans:=k;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})}
+  for i,bit:=range bits{if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});};a:=move(b,t,i);if a==nil||(k[t]&bit!=0&&a.ko!=0){continue};bans:=k;bans[t]&=^bit;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})}
   out=append(out,edge{b,k,0,0});if len(cache)<5000{cache[s]=out};return out
  }
  expand:=func(n *node){

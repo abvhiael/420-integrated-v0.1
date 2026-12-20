@@ -89,7 +89,7 @@ func TestGO3OfficialArticle7Witnesses(t *testing.T){
    if a.Type=="confirm-ko-pass"{expected:=[]int{};for _,p:=range before.ConfirmationBans[a.Actor-1]{if p!=*a.Point{expected=append(expected,p)}};if !reflect.DeepEqual(s.ConfirmationBans[a.Actor-1],expected){t.Fatal("pass affected another ko")}}
   }
  }
- if count!=4{t.Fatal("missing witnesses",count)}
+ if count!=5{t.Fatal("missing witnesses",count)}
 }
 func TestGO3OfficialArticle8And10(t *testing.T){
  var corpus struct{Positions []struct{ID string;Rows []string;Dead []int;Cells map[int]int;Removed []int}}
@@ -164,4 +164,16 @@ func TestGO3BestFirstProof(t *testing.T){
   if got:=goArticle7BestFirstProof(b,1,fixed);got!=want{t.Fatal(f.ID,want,got)}
   if got:=goArticle7Proof(b,1,fixed);got!=want{t.Fatal(f.ID,want,got)}
  }
+}
+
+func TestGO3NonKoCaptureAtBannedPoint(t *testing.T){
+ var corpus struct{Cases []struct{Name string;Handicap,Komi,Clock int;Actions []GoAction}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-fixtures.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Cases{if len(f.Name)<38||f.Name[:38]!="official Article 7 example 8 triple-ko"{continue}
+  before,e:=ReplayGo(f.Handicap,f.Komi,f.Clock,f.Actions[:len(f.Actions)-1]);if e!=nil{t.Fatal(e)}
+  if !goHas(before.ConfirmationBans[1],95){t.Fatal("missing prior ko ban")}
+  after,e:=ApplyGo(before,f.Actions[len(f.Actions)-1]);if e!=nil{t.Fatal(e)}
+  if goHas(after.ConfirmationBans[1],95)||after.Confirmation[95]!=2||!reflect.DeepEqual(before.Board,after.Board)||!reflect.DeepEqual(before.Captures,after.Captures){t.Fatal("non-ko capture")}
+  removed:=0;for p,v:=range before.Confirmation{if v==1&&after.Confirmation[p]==0{removed++}};if removed!=8{t.Fatal("capture count",removed)};return
+ };t.Fatal("missing official triple-ko witness")
 }

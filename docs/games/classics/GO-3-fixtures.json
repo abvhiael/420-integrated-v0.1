@@ -3210,6 +3210,270 @@
           }
         ]
       }
+    },
+    {
+      "name": "official Article 7 example 8 triple-ko non-ko capture at previously banned point",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 76
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 96
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 95
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 116
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 115
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 137
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 117
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 154
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 133
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 155
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 134
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 156
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 135
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 173
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 136
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 190
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 153
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 191
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 171
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 192
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 172
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 57
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 114
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 97
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 95
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu08.gif",
+        "sha256": "8a67803b57ebe4827be0701a0e1ccc3356ce0f84c59a9efc9e275af25e22293c",
+        "witnessStart": 39,
+        "expectedCaptures": [
+          [
+            38
+          ],
+          [
+            95
+          ],
+          [
+            116
+          ],
+          [],
+          [
+            58,
+            76,
+            77,
+            78,
+            79,
+            96,
+            98,
+            114
+          ]
+        ],
+        "passChecks": [
+          {
+            "step": 3,
+            "point": 38,
+            "actor": 1
+          }
+        ]
+      }
     }
   ]
 }

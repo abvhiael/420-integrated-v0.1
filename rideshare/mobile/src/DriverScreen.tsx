@@ -2,7 +2,7 @@ import TripIntegrations from './TripIntegrations';
 import React,{useState,useEffect} from 'react';
 import {View,Text,TextInput,Pressable,StyleSheet,Linking,AppState} from 'react-native';
 import {theme} from './theme';
-type Driver={state:()=>any;readOnboarding:()=>Promise<any>;submitDocuments:(v:any)=>Promise<any>;readAvailability:()=>Promise<any>;setAvailability:(v:any)=>Promise<any>;readOffers:()=>Promise<any>;respondOffer:(id:string,yes:boolean)=>Promise<any>;readTrip:(id:string)=>Promise<any>;transition:(a:string)=>Promise<any>;navigation:()=>Promise<any>;reportSafety:(category:string)=>Promise<any>;suspend:()=>void};
+type Driver={state:()=>any;readOnboarding:()=>Promise<any>;submitDocuments:(v:any)=>Promise<any>;readAvailability:()=>Promise<any>;setAvailability:(v:any)=>Promise<any>;readOffers:()=>Promise<any>;respondOffer:(id:string,yes:boolean)=>Promise<any>;readTrip:(id:string)=>Promise<any>;transition:(a:string,pickupConfirmed?:boolean)=>Promise<any>;navigation:()=>Promise<any>;reportSafety:(category:string)=>Promise<any>;suspend:()=>void};
 export default function DriverScreen({journey,integrations}:{journey?:Driver;integrations?:any}){
  const [vehicle,setVehicle]=useState(''),[receipt,setReceipt]=useState(''),[expiry,setExpiry]=useState(''),[kind,setKind]=useState('licence'),[seats,setSeats]=useState('4'),[tripId,setTripId]=useState(''),[category,setCategory]=useState('other');
  const [notice,setNotice]=useState('Driver services are not configured.'),[busy,setBusy]=useState(false),[,update]=useState(0);

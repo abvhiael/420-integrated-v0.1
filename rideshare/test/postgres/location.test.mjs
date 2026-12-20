@@ -76,8 +76,8 @@ test('signed Location, Identity, registry and eligibility integrate with atomic 
   transportRevoked=true;await assert.rejects(()=>locationService.navigation(access(),'integrated_trip'),{code:'TRANSPORT_INELIGIBLE'});transportRevoked=false;
   await service.transition(access(),'integrated_trip',{action:'arrive',expectedRevision:1,commandId:cid()});
   transportRevoked=true;
-  await assert.rejects(()=>service.transition(access(),'integrated_trip',{action:'start',expectedRevision:2,commandId:cid()}),e=>e.code==='TRANSPORT_INELIGIBLE');
-  transportRevoked=false;await service.transition(access(),'integrated_trip',{action:'start',expectedRevision:2,commandId:cid()});
+  await assert.rejects(()=>service.transition(access(),'integrated_trip',{action:'start',expectedRevision:2,commandId:cid(),pickupConfirmed:true}),e=>e.code==='TRANSPORT_INELIGIBLE');
+  transportRevoked=false;await service.transition(access(),'integrated_trip',{action:'start',expectedRevision:2,commandId:cid(),pickupConfirmed:true});
   await service.transition(access(),'integrated_trip',{action:'complete',expectedRevision:3,commandId:cid()});
   await assert.rejects(()=>locationService.coordinates(access(),'integrated_trip'),e=>e.code==='LOCATION_SCOPE_DENIED');
   role='rider';subject='rider_1';assert.equal((await locationService.coordinates(access(),'integrated_trip')).pickup.latitude,49.282731);

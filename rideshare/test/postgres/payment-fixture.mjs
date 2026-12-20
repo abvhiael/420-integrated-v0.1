@@ -32,7 +32,7 @@ export function paymentFixture(pool,pairs,controls) {
   const service=createTripService({authenticator:base.authenticator,store:base.tripStore,privateLocationStore:base.privateStore,eligibilityAdapter:base.eligibilityAdapter,dispatchAdapter:base.dispatchAdapter,quoteService:base.quoteService,paymentService,clock:base.clock,isPaused:()=>controls.paused??false});
   const handler=createHttpHandler(service,base.locationService,base.dispatchAdapter,base.quoteService,paymentService);
   const create=async(trip)=>{const result=await base.prepare(trip);await base.consent(result.token,result.quote);await service.create(result.token,{id:trip,riderId:'rider_fare',routeRef:result.route.routeRef,quoteId:result.quote.quoteId,commandId:base.cid()});return result;};
-  const transition=(role,subject,trip,action,revision,key=base.cid())=>service.transition(base.token(role,subject,trip),trip,{action,expectedRevision:revision,commandId:key});
+  const transition=(role,subject,trip,action,revision,key=base.cid())=>service.transition(base.token(role,subject,trip),trip,{action,expectedRevision:revision,commandId:key,...(action==='start'?{pickupConfirmed:true}:{})});
   const rider=trip=>base.token('rider','rider_fare',trip),operator=trip=>base.token('operator','operator_pay',trip);
   const prepareIntent=(trip,tipCents=0,key=base.cid())=>paymentService.prepare(rider(trip),trip,{commandId:key,tipCents});
   const authorize=async(trip,intent)=>paymentService.consent(rider(trip),trip,{commandId:base.cid(),intentId:intent.intentId,intentHash:intent.intentHash});

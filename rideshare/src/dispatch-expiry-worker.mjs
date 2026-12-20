@@ -24,16 +24,16 @@ export function createDispatchExpiryWorker({pool,store,dispatch,quote,payment,cl
  }
  async function expire(row){
   const tripId=row.trip_id,revision=Number(row.revision),commandId=key(tripId,revision);
-  let lease;
+  let lease,applied=false;
   const guard=async()=>{if(lease&&Number(lease.expires_at)>now())fail('ASSIGNMENT_NOT_EXPIRED')};
   try{
    await store.execute({actorId,commandId,tripId,action:'expire',request:{action:'expire',expectedRevision:revision},guard,commitGuard:guard,beforeLock:payment?.lock,
     afterWrite:async(client,next)=>{await dispatch.apply(client,next,'expire');if(quote)await quote.apply(client,next,'expire');if(payment)await payment.recordLifecycle(client,next,'expire',now())}},async(trip,client)=>{
      if(trip.state!=='ASSIGNED'||trip.revision!==revision)throw new AuthError('STALE_REVISION',409);
-     lease=await dispatch.leaseFor(client,trip,'expire');
+     lease=await dispatch.leaseFor(client,trip,'expire');applied=true;
      return transitionTrip(trip,{action:'expire',expectedRevision:revision},{subject:actorId,role:'dispatcher'},{now:now(),paused:true,assignmentExpiresAt:Number(lease.expires_at)});
     });
-   return true;
+   return applied;
   }catch(e){if(['STALE_REVISION','ASSIGNMENT_NOT_EXPIRED','TERMINAL_TRIP'].includes(e.code))return false;throw e}
  }
  return Object.freeze({async runOnce(){

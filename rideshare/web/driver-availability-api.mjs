@@ -4,7 +4,7 @@ export function createDriverAvailabilityApi(sessionProvider,{origin=globalThis.l
  const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
  async function call(path,method='GET',body){
   const token=await sessionProvider.getAccessToken();
-  if(typeof token!=='string'||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('UNVERIFIED_SESSION');
+  if(typeof token!=='string'||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(token))throw Error('UNVERIFIED_SESSION');
   const url=new URL(path,origin);if(url.origin!==origin)throw Error('CROSS_ORIGIN');
   const response=await fetchImpl(url,{method,credentials:'omit',cache:'no-store',redirect:'error',headers:{authorization:'Bearer '+token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
   if(!response.ok)throw Error('AUTHORITY_UNAVAILABLE');

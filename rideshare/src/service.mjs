@@ -90,10 +90,11 @@ export function createTripService({authenticator, store, clock = () => Math.floo
           if (['assign', 'arrive', 'start'].includes(action) && isPaused()) throw new AuthError('SERVICE_PAUSED', 409);
         };
         next = await store.execute({actorId: principal.subject, commandId, tripId, action, request: originalCommand, guard, commitGuard:async()=>{const fresh=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
+          if(selection&&dispatchAdapter)await dispatchAdapter.check(transactionClient,lockedTrip,action,selection,lease);
           if(lastAdmission){lastAdmission=await resolveAdmission(lockedTrip,domainCommand,fresh);if(isPaused()||lastAdmission.expiresAt<=current(fresh))throw new AuthError('ADMISSION_REQUIRED',403);}
           if(selection&&selection.expiresAt<=current(fresh)||lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=current(fresh))throw new AuthError('ASSIGNMENT_EXPIRED');
           const final=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(final,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(final);
-          if(lastAdmission&&lastAdmission.expiresAt<=clock()||selection&&selection.expiresAt<=clock()||lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=clock())throw new AuthError('ADMISSION_REQUIRED',403);
+          if(lastAdmission&&(lastAdmission.expiresAt<=clock()||isPaused())||selection&&selection.expiresAt<=clock()||lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=clock())throw new AuthError('ADMISSION_REQUIRED',403);
         }, beforeLock:paymentService?.lock,
           afterWrite: async(client,result)=>{
             if(dispatchAdapter) await dispatchAdapter.apply(client,result,action,selection);

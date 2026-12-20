@@ -33,7 +33,7 @@ export function createDriverJourney({session,api,clock=()=>Math.floor(Date.now()
    if(!available||typeof online!=='boolean'||!validId(vehicleId)||online&&seats===undefined)fail('AVAILABILITY_STATUS_REQUIRED');
    if(online)capacity(seats);
    return fresh(async s=>{
-    const request={driverId:s.subject,vehicleId,online,capacity:online?seats:0,expectedRevision:available.revision,commandId:command()};
+    const request={driverId:s.subject,vehicleId,online,expectedRevision:available.revision,commandId:command()};
     available=availability(await api.setAvailability(s,request),s,clock());return available;
    });
   },
@@ -44,8 +44,12 @@ export function createDriverJourney({session,api,clock=()=>Math.floor(Date.now()
   async respondOffer(offerId,accepted){
    if(!validId(offerId)||typeof accepted!=='boolean')fail('INVALID_OFFER_RESPONSE');
    const chosen=offers.find(x=>x.offerId===offerId);if(!chosen||!chosen.canRespond||chosen.expiresAt<=clock())fail('OFFER_EXPIRED_OR_UNAVAILABLE');
-   return fresh(async s=>{const result=offer(await api.respondOffer(s,{offerId,action:accepted?'accept':'reject',expectedRevision:chosen.revision,commandId:command()}),s,clock());
-    offers=offers.map(x=>x.offerId===offerId?result:x);return result;
+   return fresh(async s=>{const receipt=await api.respondOffer(s,{offerId,tripId:chosen.tripId,decision:accepted?'accept':'reject',expectedRevision:chosen.revision,commandId:command()});
+    if(receipt?.offerId!==offerId||receipt.tripId!==chosen.tripId||receipt.status!==(accepted?'ACCEPTED':'REJECTED')||receipt.tripState!==(accepted?'ASSIGNED':'CANCELLED')||receipt.revision!==chosen.revision+(accepted?0:1))fail('INVALID_OFFER_RESPONSE');
+    const rows=await api.readOffers(s);if(!Array.isArray(rows)||rows.length>20)fail('INVALID_OFFERS');
+    offers=rows.map(x=>offer(x,s,clock()));
+    if(accepted&&!offers.some(x=>x.offerId===offerId&&x.status==='ACCEPTED')||!accepted&&offers.some(x=>x.offerId===offerId&&x.canRespond))fail('OFFER_NOT_CONFIRMED');
+    return Object.freeze({...receipt});
    });
   },
   async readTrip(id){if(!validId(id))fail('INVALID_TRIP_ID');return fresh(async s=>{trip=verifiedDriverTrip(await api.readTrip(s,id),s,trip);return trip;});},

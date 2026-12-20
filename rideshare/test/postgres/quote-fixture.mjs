@@ -25,6 +25,6 @@ export function quoteFixture(pool,pairs,controls) {
   };
   const consent=(token,quote,extra={})=>quoteService.accept(token,quote.quoteId,{riderId:'rider_fare',commandId:base.cid(),quoteHash:quote.quoteHash,currency:'CAD',totalCents:quote.amounts.totalCents,accepted:true,...extra});
   const create=async(trip)=>{const result=await prepare(trip);await consent(result.token,result.quote);await service.create(result.token,{id:trip,riderId:'rider_fare',routeRef:result.route.routeRef,quoteId:result.quote.quoteId,commandId:base.cid()});return result;};
-  const transition=(role,subject,trip,action,revision,commandId=base.cid())=>service.transition(base.token(role,subject,trip),trip,{action,expectedRevision:revision,commandId});
+  const transition=(role,subject,trip,action,revision,commandId=base.cid())=>service.transition(base.token(role,subject,trip),trip,{action,expectedRevision:revision,commandId,...(action==='start'?{pickupConfirmed:true}:{})});
   return {...base,quoteService,service,handler,prepare,consent,create,transition};
 }

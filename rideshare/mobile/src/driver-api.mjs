@@ -5,7 +5,7 @@ export function createDriverApi({origin,accessToken,fetchImpl=fetch}){
  if(base.protocol!=='https:'||base.username||base.password||base.search||base.hash||base.pathname!=='/'||typeof accessToken!=='function'||typeof fetchImpl!=='function')throw Error('UNAPPROVED_ORIGIN');
  const check=x=>{if(!id(x))throw Error('INVALID_ID');return x;};
  const request=async(path,method='GET',body)=>{
-  const token=await accessToken();if(typeof token!=='string'||token.length>32768||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('UNVERIFIED_SESSION');
+  const token=await accessToken();if(typeof token!=='string'||token.length>32768||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(token))throw Error('UNVERIFIED_SESSION');
   const url=new URL(path,base);if(url.origin!==base.origin||!url.pathname.startsWith('/v1/rideshare/'))throw Error('CROSS_ORIGIN');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
   try{const response=await fetchImpl(url.href,{method,signal:controller.signal,cache:'no-store',credentials:'omit',redirect:'error',

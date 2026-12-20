@@ -111,7 +111,7 @@ export async function startApplicationRuntime(config,{host='127.0.0.1',port=8080
   if((await application.ready()).ready!==true)fail('APPLICATION_DEPENDENCIES_UNAVAILABLE');
   await application.runDispatchExpiry();
   let stopping=false,inflight=null,timer=null;
-  const tick=()=>{if(stopping)return;inflight=application.runDispatchExpiry().catch(()=>{}).finally(()=>{inflight=null;if(!stopping)timer=setTimeout(tick,5000)});};
+  const tick=()=>{if(stopping)return;inflight=application.runDispatchExpiry().catch(()=>{process.stderr.write('LIFTD_DISPATCH_EXPIRY_INCOMPLETE\n')}).finally(()=>{inflight=null;if(!stopping)timer=setTimeout(tick,5000)});};
   await runtime.start();timer=setTimeout(tick,5000);
   return Object.freeze({runtime,async stop(){stopping=true;clearTimeout(timer);await runtime.stop();await inflight;await pool.end()}});
  }catch(e){await pool.end();throw e}

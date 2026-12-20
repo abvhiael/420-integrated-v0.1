@@ -60,6 +60,6 @@ export function fixture(pool,pairs,controls={now:100}) {
     const row=(await pool.query('SELECT revision FROM liftd.driver_availability WHERE driver_id=$1',[driver])).rows[0];
     return dispatchAdapter.setAvailability(token('driver',driver),{driverId:driver,vehicleId:vehicle,online,expectedRevision:row?Number(row.revision):0,commandId:cid()});
   };
-  const transition=(role,subject,trip,action,revision,commandId=cid(),extra={})=>service.transition(token(role,subject,trip),trip,{action,expectedRevision:revision,commandId,...extra});
+  const transition=(role,subject,trip,action,revision,commandId=cid(),extra={})=>service.transition(token(role,subject,trip),trip,{action,expectedRevision:revision,commandId,...(action==='start'?{pickupConfirmed:true}:{}),...extra});
   return {authenticator,eligibilityAdapter,roots,jwt,transport,clock,cid,token,tripStore,privateStore,locationService,dispatchAdapter,driverOfferService,service,handler,create,online,transition};
 }

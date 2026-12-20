@@ -26,16 +26,16 @@ test('offer expiry rejects before any acceptance call',async()=>{
  await assert.rejects(j.respondOffer('offer1',true),/OFFER_EXPIRED_OR_UNAVAILABLE/);assert.equal(responds,0);
 });
 test('offer response uses revision and requires server confirmation',async()=>{
- const j=make({readOffers:async()=>[off],respondOffer:async(_s,body)=>{assert.equal(body.expectedRevision,0);return {...off,status:'ACCEPTED',revision:1};}});
+ let accepted=false;const j=make({readOffers:async()=>[accepted?{...off,status:'ACCEPTED'}:off],respondOffer:async(_s,body)=>{assert.deepEqual(body,{offerId:'offer1',tripId:'trip1',decision:'accept',expectedRevision:0,commandId:'command1'});accepted=true;return {offerId:'offer1',tripId:'trip1',status:'ACCEPTED',tripState:'ASSIGNED',revision:0};}});
  await j.readOffers();assert.equal((await j.respondOffer('offer1',true)).status,'ACCEPTED');
  await assert.rejects(j.respondOffer('offer1',true),/OFFER_EXPIRED_OR_UNAVAILABLE/);
 });
 test('trip stages require server transitions, duplicate and stale revision denied',async()=>{
  let state=trip('ASSIGNED',1);
- const j=make({readTrip:async()=>state,transition:async(_s,_id,body)=>{state=trip(({arrive:'ARRIVED',start:'IN_PROGRESS',complete:'COMPLETED'})[body.action],state.revision+1);return state;}});
+ const j=make({readTrip:async()=>state,transition:async(_s,_id,body)=>{if(body.action==='start')assert.equal(body.pickupConfirmed,true);state=trip(({arrive:'ARRIVED',start:'IN_PROGRESS',complete:'COMPLETED'})[body.action],state.revision+1);return state;}});
  await j.readTrip('trip1');await assert.rejects(j.transition('complete'),/TRANSITION_DENIED/);
  await j.transition('arrive');await assert.rejects(j.transition('arrive'),/TRANSITION_DENIED/);
- await j.transition('start');assert.equal((await j.transition('complete')).state,'COMPLETED');
+ await assert.rejects(j.transition('start'),/PICKUP_CONFIRMATION_REQUIRED/);await j.transition('start',true);assert.equal((await j.transition('complete')).state,'COMPLETED');
  await assert.rejects(j.transition('complete'),/TRANSITION_DENIED/);
 });
 test('revoked driver credentials clear in-memory offers, trip and eligibility',async()=>{

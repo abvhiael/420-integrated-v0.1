@@ -59,7 +59,7 @@ func TestLIFTDActualScopedOwnerStatus(t *testing.T){
  if e=h.sso.Revoke(ctx,client,renewed.Token);e!=nil{t.Fatal(e)}
  if active(renewed.Token).Active{t.Fatal("revoked token accepted")}
  next:=issue(client)
- if _,e=db.ExecContext("UPDATE account420.sessions SET idle_until=clock_timestamp()-interval '1 second' WHERE id=$1",parent.Session.ID);e!=nil{t.Fatal(e)}
+ if _,e=db.ExecContext("UPDATE account420.sessions SET issued_at=clock_timestamp()-interval '2 days',idle_until=clock_timestamp()-interval '1 second' WHERE id=$1",parent.Session.ID);e!=nil{t.Fatal(e)}
  if active(next.AccessToken).Active{t.Fatal("expired parent accepted")}
  parent=mustIssueSession(t,source,freshEmail(t,a,mail,email).Proof)
  again:=issue(client)

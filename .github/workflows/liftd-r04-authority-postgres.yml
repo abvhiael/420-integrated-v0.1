@@ -1,0 +1,98 @@
+name: LIFTd R04 Durable Authority
+on:
+  push:
+    branches: ['build/liftd-r04-authority-20261220']
+    paths:
+      - 'rideshare/authority/schema.sql'
+      - 'rideshare/src/application-composition.mjs'
+      - 'rideshare/src/application-runtime.mjs'
+      - 'rideshare/src/auth.mjs'
+      - 'rideshare/src/dispatch.mjs'
+      - 'rideshare/src/driver-offers.mjs'
+      - 'rideshare/src/driver-onboarding-review.mjs'
+      - 'rideshare/src/driver-onboarding.mjs'
+      - 'rideshare/src/http.mjs'
+      - 'rideshare/src/identity-owner.mjs'
+      - 'rideshare/src/location.mjs'
+      - 'rideshare/src/pay-authority.mjs'
+      - 'rideshare/src/payments.mjs'
+      - 'rideshare/src/postgres-driver-onboarding.mjs'
+      - 'rideshare/src/postgres-rider-preferences.mjs'
+      - 'rideshare/src/postgres-store.mjs'
+      - 'rideshare/src/quotes.mjs'
+      - 'rideshare/src/registry-authority.mjs'
+      - 'rideshare/src/request-authority.mjs'
+      - 'rideshare/src/rider-preferences.mjs'
+      - 'rideshare/src/runtime-provider.mjs'
+      - 'rideshare/src/safety.mjs'
+      - 'rideshare/src/service.mjs'
+      - 'rideshare/src/session-authority-entrypoint.mjs'
+      - 'rideshare/src/session-grant-authority.mjs'
+      - 'rideshare/test/postgres/r04-authority.test.mjs'
+      - 'rideshare/test/postgres/application-composition.test.mjs'
+      - 'rideshare/test/postgres/rider-preferences.test.mjs'
+      - 'rideshare/test/postgres/driver-onboarding.test.mjs'
+      - 'rideshare/test/postgres/dispatch.test.mjs'
+      - 'rideshare/test/postgres/driver-offers.test.mjs'
+      - 'rideshare/test/postgres/location.test.mjs'
+      - 'rideshare/test/postgres/quotes.test.mjs'
+      - 'rideshare/test/postgres/payments.test.mjs'
+      - 'rideshare/test/postgres/safety.test.mjs'
+      - '.github/workflows/liftd-r04-authority-postgres.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: LIFTd-R04-Durable-Authority-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  durable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: liftd_qualification
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d liftd_qualification"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/liftd_qualification
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p liftd-r04-durable
+          printf '%s\n' "$GITHUB_SHA" > liftd-r04-durable/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          for suite in r04-authority application-composition rider-preferences driver-onboarding dispatch driver-offers location quotes payments safety; do
+            dropdb -h 127.0.0.1 -U postgres --if-exists liftd_qualification
+            psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -Atc "SELECT format('DROP ROLE %I;',rolname) FROM pg_roles WHERE left(rolname,6)='liftd_'" | psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres
+            createdb -h 127.0.0.1 -U postgres liftd_qualification
+            node --test "rideshare/test/postgres/$suite.test.mjs" | tee "liftd-r04-durable/$suite.log"
+          done
+      - name: Checksum qualification evidence
+        if: always()
+        run: |
+          cd liftd-r04-durable
+          sha256sum commit.txt *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r04-durable-${{ github.sha }}
+          path: liftd-r04-durable/
+          if-no-files-found: error

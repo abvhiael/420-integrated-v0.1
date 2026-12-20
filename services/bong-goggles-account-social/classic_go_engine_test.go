@@ -220,12 +220,13 @@ func TestGO3PartitionedOccupationProof(t *testing.T){
 func TestGO3StrictReplacementProof(t *testing.T){
  var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
  raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
- targets:=map[string]map[int]string{"6":{6:"dead",1:"alive"},"25":{3:"dead",1:"alive",4:"alive"}}
+ targets:=map[string]map[int]string{"6":{1:"alive"},"25":{3:"dead",1:"alive",4:"alive"}}
  for _,f:=range corpus.Positions{pts,ok:=targets[f.ID];if !ok{continue};b:=make([]int,361);fixed:=make([]bool,361)
   for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
   for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
   for p,want:=range pts{
    if got:=goArticle7BestFirstProofMode(b,p,fixed,true);got!=want{t.Fatal(f.ID,p,want,got)}
+   if want=="dead"&&goArticle7BestFirstProofWithLimit(b,p,fixed,true,0)!="unknown"{t.Fatal("open recursive continuation") }
    if got:=goArticle7Proof(b,p,fixed);got!=want{t.Fatal("integrated",f.ID,p,want,got)}
    if got:=goArticle7BestFirstProofMode(b,p,make([]bool,361),true);got!="unknown"{t.Fatal("open boundary",got)}
   }

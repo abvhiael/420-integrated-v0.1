@@ -398,14 +398,15 @@ export function article7RecursiveLocalProof(board,p,fixed){
 // proof/disproof numbers, and a mixed cycle is blocked, not adjudicated.
 // The tree retains ancestor identity rather than merging histories;
 // therefore a discharged cycle refers to a concrete ancestor obligation.
-export function article7BestFirstProof(board,p,fixed,strictReplacement=false){
+export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obligationLimit=1024){
  const m=article7LocalModel(board,p,fixed);if(!m||(strictReplacement&&m.bits.length>30))return 'unknown';
  const {color,bits,start,target:root,spread,chain,count,move,stable,bound}=m;
- // Article 7(1) requires a replacement that cannot be captured. In
- // strict mode the sentinel marks a committed replacement, not an
- // invitation to recursively substitute another capturable stone.
+ // Separate each committed replacement into a finite capture proof.
+ // Capturing it creates a recursive continuation obligation, which
+ // must be discharged before the outer solver can certify death.
  const committedReplacement=-1n;
  const INF=1000000000,maxNodes=strictReplacement?140000:bits.length<=30?100000:50000,maxDepth=bits.length<=30?120:100,maxExpanded=strictReplacement?28000:bits.length<=30?20000:10000;
+ function solve(initial){
  let nodes=0,expanded=0;const cache=new Map();
  function key(b,t,k,target,goal){return b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal}
  function node(b,t,k,target,goal,parent,choice=false){
@@ -423,7 +424,7 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false){
   else{n.pn=2;n.dn=1}
   return n;
  }
- const rootNode=node(start,1-color,[0n,0n],root,0n,null);
+ const rootNode=initial?node(initial.b,initial.t,initial.k,0n,initial.g,null):node(start,1-color,[0n,0n],root,0n,null);
  function update(n){
   if(!n.children)return;let pn=n.or?INF:0,dn=n.or?0:INF;
   for(const c of n.children){if(n.or){pn=Math.min(pn,c.pn);dn=Math.min(INF,dn+c.dn)}else{pn=Math.min(INF,pn+c.pn);dn=Math.min(dn,c.dn)}}
@@ -446,7 +447,11 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false){
    let child;
    if(survival){
     if(e.b[color]&target)child=node(e.b,1-t,e.k,target,goal,n);
-    else if(strictReplacement&&goal===committedReplacement)child=node(e.b,1-t,e.k,0n,0n,n);
+    else if(strictReplacement&&goal===committedReplacement){
+     child=node(e.b,1-t,e.k,0n,0n,n);
+     let next=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(next&bits[i])&&!move(b,color,i))next|=bits[i];
+     child.dep={b:e.b,t:1-t,k:e.k,g:next&~(chain(e.b[0],e.b[0]&bound[0])|chain(e.b[1],e.b[1]&bound[1]))};
+    }
     else{if(mask===null){mask=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(mask&bits[i])&&!move(b,color,i))mask|=bits[i]}child=node(e.b,1-t,e.k,0n,mask,n)}
    }else if(defender&&e.bit&&(e.bit&goal))child=node(e.b,1-t,e.k,e.bit,goal,n,true);
    else child=node(e.b,1-t,e.k,0n,goal,n);
@@ -465,7 +470,36 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false){
   if(n.children||n.terminal)break;
   expand(n);for(let a=n.parent;a;a=a.parent)update(a);
  }
- return rootNode.pn===0?'alive':rootNode.dn===0?'dead':'unknown';
+ const status=rootNode.pn===0?'alive':rootNode.dn===0?'dead':'unknown';
+ if(!strictReplacement||status!=='dead')return {status,deps:[],nodes};
+ const deps=[],walk=[rootNode];
+ // A disproof must cover every defender choice and at least one
+ // attacker choice. Retain continuation obligations only from that
+ // actual disproof strategy, not from abandoned search branches.
+ for(const n of walk){
+  if(n.dep){if(n.dep.g)deps.push(n.dep);continue}
+  if(!n.children)continue;
+  if(n.or)walk.push(...n.children);else walk.push(n.children.find(c=>c.dn===0));
+ }
+ return {status,deps,nodes};
+ }
+ const first=solve(null);
+ if(!strictReplacement||first.status!=='dead')return first.status;
+ // Close the recursive dependency graph. Each edge follows a real
+ // capture of a committed replacement. Repeated obligations therefore
+ // cannot certify an uncapturable replacement. A larger goal offers
+ // more defender choices, so its closed disproof covers a subset.
+ const pending=first.deps.slice(),seen=new Map();let work=first.nodes,checked=0;
+ for(const a of pending){
+  const k=a.b.join(',')+','+a.t+','+a.k.join(','),old=seen.get(k)||[];
+  if(old.some(g=>(g&a.g)===a.g))continue;
+  if(++checked>obligationLimit||work>600000)return 'unknown';
+  seen.set(k,[...old.filter(g=>(g&a.g)!==g),a.g]);
+  const result=solve(a);work+=result.nodes;
+  if(result.status!=='dead'||work>600000)return 'unknown';
+  pending.push(...result.deps);
+ }
+ return 'dead';
 }
 
 // A prior ko ban forbids a ko recapture, not a later non-ko capture at the intersection.

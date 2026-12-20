@@ -336,20 +336,25 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
 // A verdict requires proof/disproof number zero, including the exact
 // ancestor obligations of any homogeneous cycle.
 func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{return goArticle7BestFirstProofMode(board,p,fixed,false)}
-func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplacement bool)string{
+func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplacement bool)string{return goArticle7BestFirstProofWithLimit(board,p,fixed,strictReplacement,1024)}
+func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictReplacement bool,obligationLimit int)string{
  m:=goArticle7LocalModel(board,p,fixed);if m==nil||(strictReplacement&&len(m.bits)>30){return "unknown"}
  color,bits,start,root,spread,chain,move,stable,bound:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable,m.bound
- // A committed replacement must itself survive, without another substitution.
+ // A committed replacement capture introduces a recursive continuation.
+ // The outer solver must close all such obligations before proving death.
  const committedReplacement=^uint64(0)
  const inf=1000000000;maxNodes,maxDepth,maxExpanded:=50000,100,10000;if len(bits)<=30{maxNodes,maxDepth,maxExpanded=100000,120,20000};if strictReplacement{maxNodes,maxExpanded=140000,28000}
  type position struct{b,k [2]uint64;t int}
  type obligation struct{pos position;target,goal uint64}
+ type continuation struct{pos position;goal uint64}
+ type proofResult struct{status string;deps []continuation;nodes int}
  type edge struct{b,k [2]uint64;bit,removed uint64}
  type ranked struct{edge;rank int}
  type node struct{
   b,k [2]uint64;t int;target,goal uint64
-  parent *node;choice,or,terminal bool;pn,dn,depth int;key obligation;children []*node
+  parent *node;choice,or,terminal bool;pn,dn,depth int;key obligation;children []*node;dep *continuation
  }
+ solve:=func(initial *continuation)proofResult{
  nodes,expanded:=0,0;cache:=map[position][]edge{}
  min:=func(a,b int)int{if a<b{return a};return b};max:=func(a,b int)int{if a>b{return a};return b}
  newNode:=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,parent *node,choice bool)*node{
@@ -367,7 +372,7 @@ func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplaceme
   if survival{libs:=mathbits.OnesCount64(spread(chain(b[color],target))&^(b[0]|b[1]));n.pn=max(1,4-libs);n.dn=max(1,libs)}else{n.pn=2;n.dn=1}
   return n
  }
- rootNode:=newNode(start,1-color,[2]uint64{},root,0,nil,false)
+ var rootNode *node;if initial==nil{rootNode=newNode(start,1-color,[2]uint64{},root,0,nil,false)}else{rootNode=newNode(initial.pos.b,initial.pos.t,initial.pos.k,0,initial.goal,nil,false)}
  update:=func(n *node){
   if n.children==nil{return};pn,dn:=0,inf;if n.or{pn,dn=inf,0}
   for _,c:=range n.children{if n.or{pn=min(pn,c.pn);dn=min(inf,dn+c.dn)}else{pn=min(inf,pn+c.pn);dn=min(dn,c.dn)}}
@@ -387,7 +392,12 @@ func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplaceme
   mask:=uint64(0);maskReady:=false;n.children=[]*node{}
   for _,e:=range out{
    var child *node
-   if survival{if e.b[color]&target!=0{child=newNode(e.b,1-t,e.k,target,goal,n,false)}else if strictReplacement&&goal==committedReplacement{child=newNode(e.b,1-t,e.k,0,0,n,false)}else{
+   if survival{if e.b[color]&target!=0{child=newNode(e.b,1-t,e.k,target,goal,n,false)}else if strictReplacement&&goal==committedReplacement{
+    child=newNode(e.b,1-t,e.k,0,0,n,false)
+    next:=b[0]|b[1];for i,bit:=range bits{if next&bit==0&&move(b,color,i)==nil{next|=bit}}
+    next&=^(chain(e.b[0],e.b[0]&bound[0])|chain(e.b[1],e.b[1]&bound[1]))
+    child.dep=&continuation{position{e.b,e.k,1-t},next}
+   }else{
     if !maskReady{mask=b[0]|b[1];for i,bit:=range bits{if mask&bit==0&&move(b,color,i)==nil{mask|=bit}};maskReady=true};child=newNode(e.b,1-t,e.k,0,mask,n,false)
    }}else if defender&&e.bit!=0&&goal&e.bit!=0{child=newNode(e.b,1-t,e.k,e.bit,goal,n,true)}else{child=newNode(e.b,1-t,e.k,0,goal,n,false)}
    n.children=append(n.children,child);if (n.or&&child.pn==0)||(!n.or&&child.dn==0){break}
@@ -401,7 +411,26 @@ func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplaceme
   }
   if n.children!=nil||n.terminal{break};expand(n);for a:=n.parent;a!=nil;a=a.parent{update(a)}
  }
- if rootNode.pn==0{return "alive"};if rootNode.dn==0{return "dead"};return "unknown"
+ status:="unknown";if rootNode.pn==0{status="alive"}else if rootNode.dn==0{status="dead"}
+ if !strictReplacement||status!="dead"{return proofResult{status,nil,nodes}}
+ deps:=[]continuation{};walk:=[]*node{rootNode}
+ for i:=0;i<len(walk);i++{n:=walk[i];if n.dep!=nil{if n.dep.goal!=0{deps=append(deps,*n.dep)};continue};if n.children==nil{continue}
+  if n.or{walk=append(walk,n.children...)}else{for _,c:=range n.children{if c.dn==0{walk=append(walk,c);break}}}
+ }
+ return proofResult{status,deps,nodes}
+ }
+ first:=solve(nil);if !strictReplacement||first.status!="dead"{return first.status}
+ // Every continuation edge represents an actual replacement capture.
+ // Goal subsumption is valid only at an identical board, turn and ko
+ // state. Exhaustion or an open dependency fails closed as unknown.
+ pending:=append([]continuation{},first.deps...);seen:=map[position][]uint64{};work,checked:=first.nodes,0
+ for i:=0;i<len(pending);i++{a:=pending[i];old:=seen[a.pos];covered:=false
+  for _,g:=range old{if g&a.goal==a.goal{covered=true;break}};if covered{continue}
+  checked++;if checked>obligationLimit||work>600000{return "unknown"}
+  next:=[]uint64{};for _,g:=range old{if g&a.goal!=g{next=append(next,g)}};seen[a.pos]=append(next,a.goal)
+  result:=solve(&a);work+=result.nodes;if result.status!="dead"||work>600000{return "unknown"};pending=append(pending,result.deps...)
+ }
+ return "dead"
 }
 
 // Forced permanent occupation is a sufficient death certificate. Every

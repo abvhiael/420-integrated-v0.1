@@ -9,3 +9,13 @@ Signed Location proof binds nonce, rider, route ref, normalized point digest, pr
 Browser pickup search and unambiguous address resolution now use the protected no-store same-origin lookup endpoint. Device geolocation remains opt-in, approximate and rounded before routing/storage; passenger count is bounded. Driver navigation handoff uses a protected trip endpoint, verifies current driver account/vehicle/eligibility, route identity, trip and session binding and expiry, then renders an ephemeral private route schematic and endpoints without external URL or storage. This is not turn-by-turn navigation. Terminal, changed or revoked trips deny handoff; disconnect, state change, expiry and teardown clear the view. Native mobile assembly remains within R13.
 
 Actual approved Vancouver geography, managed provider endpoints and operational driver/vehicle/transport issuers remain required for live service admission; the existing signed contracts and independent key separation are tested without creating a new Registry or transport authority. Dispatch, public passenger traffic and payments remain disabled.
+
+## Qualification — 2026-12-20
+
+Exact qualified implementation: `36c0e3988625e312347ec28fe2b4328b55ff9578`.
+
+- [Canonical Location owner run 50690463142](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50690463142): 5/5 Go tests, including actual canonical OSM HTTP adapter and signed gateway, synthetic service-area and exclusion crossings, stable geometry provenance, malformed digest and provider outage rejection; executable compiled.
+- [Consumer run 50690463163](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50690463163): 34/34 tests, including independent signed proofs, private navigation, pickup/lookup permissions, capacity and stale request/route rejection.
+- [Durable run 50690463138](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50690463138): 45/45 tests across actual PostgreSQL location, dispatch, driver offers, quote and application-composition suites. Includes private coordinate encryption, replay/concurrent idempotency, stale route binding rollback, fixed accepted fare, authorized navigation and revoked transport denial.
+
+[Permanent evidence](qualification/r05/MANIFEST.json): all three original ZIP archives, ten enclosed checksums and Git blob identities independently verified. No qualification failure, skip, duplicate execution, unrelated CI or evidence transfer workflow observed. Local repository technical acceptance satisfied. External operational admission remains unverified; no live authority or official boundary approval is claimed. Merge and formal closure pending.

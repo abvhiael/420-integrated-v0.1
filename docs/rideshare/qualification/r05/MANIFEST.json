@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "package": "LIFTD-R05",
+  "date": "2026-12-20",
+  "baseline": "d9118668bc175ecfd85b1342eccc5ba9e0c3b9bc",
+  "qualifiedCandidate": "36c0e3988625e312347ec28fe2b4328b55ff9578",
+  "disposition": "LOCAL_REPOSITORY_TECHNICAL_PASS; merge pending; external admission not granted",
+  "tests": {
+    "total": 84,
+    "pass": 84,
+    "fail": 0,
+    "skip": 0,
+    "consumer": 34,
+    "canonicalLocationOwner": 5,
+    "postgres": {
+      "total": 45,
+      "location": 7,
+      "dispatch": 13,
+      "driverOffers": 9,
+      "quotes": 15,
+      "applicationComposition": 1
+    }
+  },
+  "evidence": [
+    {
+      "file": "r05-consumer.zip",
+      "run": 50690463163,
+      "artifact": 17391194850,
+      "job": 156416311445,
+      "bytes": 2559,
+      "sha256": "6a21d90f972309d173dd47d7c5fb257f84f186528b414b43cb4d475b837552f0",
+      "gitBlob": "2f2932389f114edcddc6a148347f232162d0efb8",
+      "tests": 34,
+      "checksums": {
+        "commit.txt": "1b0a09df71760e8e4e675f07e26f045761385b128de0723dfa0f219f2a815c7c",
+        "tests.log": "278c73afa093443be6665bbed0cc13e9acfd0b1bf2461806b62b6e214eff8c27"
+      },
+      "path": "docs/rideshare/qualification/r05/r05-consumer.zip",
+      "qualifiedSha": "36c0e3988625e312347ec28fe2b4328b55ff9578"
+    },
+    {
+      "file": "r05-location-owner.zip",
+      "run": 50690463142,
+      "artifact": 17391892954,
+      "job": 156416311053,
+      "bytes": 775,
+      "sha256": "d0ac805a7e6f775a2798ad382bd6ed8056621a29e22ebdd5247b58528a5c62dc",
+      "gitBlob": "055a9183e303ebcfaf8ad1c4552c01df4cf3e265",
+      "tests": 5,
+      "checksums": {
+        "commit.txt": "1b0a09df71760e8e4e675f07e26f045761385b128de0723dfa0f219f2a815c7c",
+        "tests.log": "89039f38d9f39bc24495f2d4a7265588f40d5f81dde9ff2fd41a89c32f863206"
+      },
+      "path": "docs/rideshare/qualification/r05/r05-location-owner.zip",
+      "qualifiedSha": "36c0e3988625e312347ec28fe2b4328b55ff9578"
+    },
+    {
+      "file": "r05-durable.zip",
+      "run": 50690463138,
+      "artifact": 17391728791,
+      "job": 156416311103,
+      "bytes": 4832,
+      "sha256": "c7753a3205a76a184aabe69cc3fb8ddeb4e1389a99c705f4350c7a689ba7524c",
+      "gitBlob": "fa4b0416031025af97a0ec5aaf114c6dda81a329",
+      "tests": 45,
+      "checksums": {
+        "commit.txt": "1b0a09df71760e8e4e675f07e26f045761385b128de0723dfa0f219f2a815c7c",
+        "application-composition.log": "bf8566cc0ee782dce11c05a9dfdca43afd7074f5b0c7ecb56eef06407ce32f1f",
+        "dispatch.log": "511a0a507926fb0dc7dd74023dd8970b8d072590b24dcd96a39236906ad1a4f6",
+        "driver-offers.log": "23df2836f355eb24684582ab09eea9414cba070f6ca60e8021660031af6cb362",
+        "location.log": "0a514f8c252cd7aab4ed9745483d84eb85194692d31d15c32500db711e44b7e8",
+        "quotes.log": "d2555843382dc4dd3227e9db0ae0a2936f27903893d8677cdfde9e5f809dd4d7"
+      },
+      "path": "docs/rideshare/qualification/r05/r05-durable.zip",
+      "qualifiedSha": "36c0e3988625e312347ec28fe2b4328b55ff9578"
+    }
+  ],
+  "verification": {
+    "archives": 3,
+    "internalChecksums": 10,
+    "method": "Downloaded original Actions ZIPs; independently verified SHA-256 against artifact metadata, byte count, exact commit.txt, all enclosed SHA256SUMS entries using Python hashlib; created binary Git blobs and compared their SHA-1 object IDs to independent computation. No archival workflow."
+  },
+  "acceptance": {
+    "location": "Actual canonical Go provider adapter and OSM HTTP parser in local fixture; signed lookup and route/navigation proof paths",
+    "routing": "Nonce, payload, provenance, revision, expiry and private coordinates",
+    "vancouver": "Conservative pinned municipal ring and exclusion segment checks qualified on synthetic Vancouver-region geography; official independently approved boundary remains required before live admission",
+    "navigation": "Protected ephemeral in-app route schematic, not turn-by-turn",
+    "eligibility": "Independent signed driver/vehicle/transport proof contracts tested; live independent issuer endpoints and credentials not asserted",
+    "fare": "Accepted fare remains unchanged by traffic estimate changes",
+    "externalAdmission": "NOT ACCEPTED"
+  },
+  "ci": {
+    "automaticQualificationRuns": 3,
+    "manualDispatches": 0,
+    "redundantRuns": 0,
+    "unrelatedRunsObserved": 0,
+    "archiveTransferWorkflows": 0,
+    "resourceProtocolAudit": 0,
+    "resource8A8": 0,
+    "runtimeSlice": 0
+  }
+}

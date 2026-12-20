@@ -1,0 +1,202 @@
+name: 420BnB frontend publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bnb-frontend-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: 420bnb-frontend-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish the reviewed frontend to the existing Cloudflare site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import ast, hashlib, importlib.util, json, os, re, shutil, subprocess, tempfile, time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+
+          domain = "420bnb.420integrated.org"
+          root = Path.cwd()
+          source = root / "web/bnb/index.html"
+          expected = source.read_bytes()
+          assert subprocess.check_output(["git","hash-object",str(source)],text=True).strip() == "325f41bd3261da4146ccb20cad998a6e0c94600e", "Unqualified frontend source"
+          account = os.environ.get("CLOUDFLARE_ACCOUNT_ID","").strip().lower()
+          token = os.environ.get("CLOUDFLARE_API_TOKEN","").strip()
+          assert re.fullmatch("[a-f0-9]{32}",account) and re.fullmatch("[A-Za-z0-9_-]+",token), "Cloudflare deployment credentials missing or invalid"
+          os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"] = account, token
+          base = "https://api.cloudflare.com/client/v4/accounts/" + account
+          evidence = root / "bnb-publication-evidence"
+          evidence.mkdir(exist_ok=True)
+
+          def api(path, form=None):
+              headers = {"Authorization":"Bearer "+token,"Accept":"application/json"}
+              data = None
+              if form is not None:
+                  boundary = "bnb-frontend-publication-7bfa"
+                  data = "".join("--"+boundary+"\r\nContent-Disposition: form-data; name=\""+k+"\"\r\n\r\n"+v+"\r\n" for k,v in form.items())
+                  data = (data+"--"+boundary+"--\r\n").encode()
+                  headers["Content-Type"] = "multipart/form-data; boundary="+boundary
+              try:
+                  with urlopen(Request(base+path,data=data,headers=headers),timeout=35) as response:
+                      result=json.load(response)
+              except HTTPError as exc:
+                  raise RuntimeError("Cloudflare API request rejected: HTTP "+str(exc.code)) from None
+              assert result.get("success") is True, "Cloudflare API returned unsuccessful result"
+              return result
+
+          def public(path):
+              try:
+                  with urlopen(Request("https://"+domain+path,headers={"Cache-Control":"no-cache","Accept-Encoding":"identity","User-Agent":"420BnB-frontend-verification"}),timeout=12) as response:
+                      return response.status, response.headers, response.read(), urlsplit(response.url).path
+              except HTTPError as exc:
+                  return exc.code,exc.headers,b"",path
+              except (URLError,TimeoutError):
+                  return 0,{},b"",path
+
+          # Resolve the actual existing custom-domain owner, never guess a
+          # project name or overwrite an unrelated Worker.
+          projects=[]
+          for page in range(1,51):
+              result=api("/pages/projects?per_page=100&page="+str(page))
+              rows=result["result"]
+              projects.extend(rows)
+              info=result.get("result_info") or {}
+              if not rows or len(rows)<100 or (info.get("total_pages") and page>=info["total_pages"]):
+                  break
+          matches={p["name"]:p for p in projects if domain in [str(d).lower().rstrip(".") for d in p.get("domains",[])]}
+          if len(matches)!=1:
+              try:
+                  bindings=api("/workers/domains")["result"]
+                  for binding in bindings:
+                      if binding.get("hostname","").lower()==domain:
+                          print("Existing Worker domain owner:",binding.get("service","unknown"))
+              except Exception:
+                  pass
+              raise RuntimeError("No unique existing Cloudflare Pages project owns "+domain+"; no project or DNS changes made")
+          name,project=next(iter(matches.items()))
+          assert re.fullmatch("[a-z0-9][a-z0-9-]*",name)
+          assert project.get("production_branch")=="main", "Existing production branch is not main"
+          endpoint="/pages/projects/"+name
+          project=api(endpoint)["result"]
+          previous=project.get("canonical_deployment") or {}
+          assert previous.get("id"), "Existing project has no canonical production deployment"
+          previous=api(endpoint+"/deployments/"+previous["id"])["result"]
+          assert previous.get("environment")=="production", "Previous deployment is not production"
+          receipt={"project":name,"domain":domain,"qualified_source":"c39405b7959af053737f45b3c95562b1ff955739","source_sha":os.environ["GITHUB_SHA"],"previous_deployment":previous["id"],"previous_uses_functions":previous.get("uses_functions")}
+          def record():
+              (evidence/"publication.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          record()
+          print("Verified existing Pages project:",name,"previous production deployment:",previous["id"])
+          routes=("/","/explore","/dashboard","/host/dashboard")
+          release="?bnb_release="+os.environ["GITHUB_SHA"]
+          def live_matches():
+              for route in routes:
+                  status,headers,body,final=public(route+release)
+                  if status!=200 or body!=expected or final.rstrip("/")!=route.rstrip("/") or "sha256-" not in headers.get("Content-Security-Policy",""):
+                      return False
+              return True
+          before_api=public("/v1/bnb/activation")
+          before_json=before_api[0]==200 and "application/json" in before_api[1].get("Content-Type","")
+          scm=project.get("source") or {}
+          cfg=scm.get("config") or {}
+          build=project.get("build_config") or {}
+          build_root=str(build.get("root_dir") or "").strip("/")
+          destination=str(build.get("destination_dir") or "").strip("/")
+          git_repo=(str(cfg.get("owner",""))+"/"+str(cfg.get("repo_name",""))).lower()
+          output=(Path(build_root)/destination).as_posix()
+          deployment=previous["id"]
+          if live_matches():
+              print("Qualified HTML already live; no redundant deployment")
+          elif previous.get("uses_functions") is not False:
+              # Existing Functions must be preserved by the existing Git build.
+              assert scm.get("type")=="github" and git_repo==os.environ["GITHUB_REPOSITORY"].lower(), "Existing Functions cannot safely be replaced"
+              assert build_root=="web/bnb" or output=="web/bnb", "Existing Functions build output is not the reviewed BnB site"
+              deployment=api(endpoint+"/deployments",{"branch":"main"})["result"]["id"]
+          else:
+              if scm:
+                  assert scm.get("type")=="github" and git_repo==os.environ["GITHUB_REPOSITORY"].lower(), "Project is connected to a different repository"
+              server_path=root/"services/420bnb/web_server.py"
+              tree=ast.parse(server_path.read_text())
+              names=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="APPROVED_ASSETS" for t in n.targets))
+              assert len(names)==len(set(names))==363
+              spec=importlib.util.spec_from_file_location("bnb_web",server_path)
+              mod=importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(mod)
+              with tempfile.TemporaryDirectory() as tmp:
+                  dist=Path(tmp)/"public"
+                  dist.mkdir()
+                  (dist/"assets").mkdir()
+                  (dist/"host").mkdir()
+                  for filename in ("index.html","explore.html","dashboard.html","host/dashboard.html"):
+                      (dist/filename).write_bytes(expected)
+                  for filename in names:
+                      assert re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.(png|webp)",filename)
+                      asset=root/"web/bnb/assets"/filename
+                      assert asset.is_file() and not asset.is_symlink() and asset.stat().st_size>0
+                      shutil.copyfile(asset,dist/"assets"/filename)
+                  (dist/"_headers").write_text("/*\n  Content-Security-Policy: "+mod.policy(expected)+"\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=3600\n")
+                  (dist/"404.html").write_text("<!doctype html><title>Not found</title><h1>Not found</h1>")
+                  subprocess.run(["npx","--yes","wrangler@4","pages","deploy",str(dist),"--project-name="+name,"--branch=main","--commit-hash="+os.environ["GITHUB_SHA"],"--commit-message=Qualified 420BnB frontend redesign"],cwd=tmp,check=True)
+              latest=api(endpoint)["result"].get("canonical_deployment") or {}
+              deployment=latest.get("id")
+              assert deployment and deployment!=previous["id"], "Cloudflare did not report a new production deployment"
+          receipt["deployment"]=deployment
+          record()
+          print("Cloudflare production deployment:",deployment)
+          for _ in range(45):
+              state=api(endpoint+"/deployments/"+deployment)["result"]
+              stage=state.get("latest_stage") or {}
+              if stage.get("status") in ("failure","canceled"):
+                  raise RuntimeError("Cloudflare deployment failed: "+str(stage.get("name")))
+              if stage.get("name")=="deploy" and stage.get("status")=="success":
+                  assert state.get("environment")=="production"
+                  break
+              time.sleep(5)
+          else:
+              raise RuntimeError("Cloudflare production deployment did not reach success")
+          for _ in range(18):
+              if live_matches():
+                  break
+              time.sleep(5)
+          else:
+              raise RuntimeError("Published deployment has not verified on all four live routes")
+          if before_json:
+              after=public("/v1/bnb/activation")
+              assert after[0]==200 and "application/json" in after[1].get("Content-Type",""), "Existing public API route did not survive publication"
+          for filename in ("420bnb-category-urban.png","420bnb-property-pine-smoke-cabin.png","420bnb-header.webp"):
+              status,headers,body,_=public("/assets/"+filename+release)
+              assert status==200 and body==(root/"web/bnb/assets"/filename).read_bytes(), "Live asset mismatch: "+filename
+          for path in ("/production.py","/assets/not-approved.png"):
+              assert public(path)[0]==404, "Unexpected public path: "+path
+          receipt.update({"result":"live_verified","html_sha256":hashlib.sha256(expected).hexdigest(),"routes":routes})
+          record()
+          print("PASS: all four production routes, CSP, representative artwork and restricted static paths")
+          PY
+      - name: Retain publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnb-frontend-publication-${{ github.sha }}
+          path: bnb-publication-evidence/
+          if-no-files-found: ignore
+          retention-days: 30

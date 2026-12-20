@@ -60,3 +60,12 @@ func TestGO3Article7Proof(t *testing.T){
  if s:=goArticle7Proof(b,0,fixed);s!="dead"{t.Fatal("permanent capture",s)}
  if s:=goArticle7Status(b,0);s!="unknown"{t.Fatal("unbounded region",s)}
 }
+
+func TestGO3Article7RecursiveReplacement(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{if f.ID!="1"{continue};board:=make([]int,361);for y,row:=range f.Rows{for x,v:=range row{if v=='B'{board[y*19+x]=1}else if v=='W'{board[y*19+x]=2}}}
+ fixed:=make([]bool,361);for _,p:=range f.Context{g,_:=goGroup(board,p);for _,q:=range g{fixed[q]=true}}
+ for _,p:=range []int{1,19}{if result:=goArticle7Proof(board,p,fixed);result!="alive"{t.Fatalf("recursive replacement %d: %s",p,result)}};return
+ };t.Fatal("missing official example 1")
+}

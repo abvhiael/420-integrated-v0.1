@@ -58,3 +58,12 @@ test('Article 7 permanent capture proof and open-region refusal',()=>{
  const b=Array(361).fill(0);b[0]=1;b[19]=2;b[20]=2;b[2]=2;const fixed=Array(361).fill(false);for(const p of [19,20,2])fixed[p]=true;
  assert.equal(article7Proof(b,0,fixed),'dead');assert.equal(article7Proof(b,0),'unknown');
 });
+
+test('official Article 7 example 1 recursive replacement for both colors',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ const f=corpus.positions.find(x=>x.id==='1');const board=Array(361).fill(0);
+ f.rows.forEach((row,y)=>[...row].forEach((v,x)=>board[y*19+x]=v==='B'?1:v==='W'?2:0));
+ const fixed=Array(361).fill(false);for(const p of f.context)for(const q of group(board,p).stones)fixed[q]=true;
+ assert.equal(article7Proof(board,1,fixed),'alive','four black stones survive through replacement');
+ assert.equal(article7Proof(board,19,fixed),'alive','white survives through a sequence of replacement stones');
+});

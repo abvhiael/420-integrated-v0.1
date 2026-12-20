@@ -90,10 +90,10 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  if(!point(p)||!board[p])return 'unknown';
  if(established[p])return 'alive';
  const color=board[p],region=[p],seen=new Set(region);
- for(const x of region){for(const n of adj(x))if(!established[n]&&!seen.has(n)){seen.add(n);region.push(n);if(region.length>8)return 'unknown'}}
+ for(const x of region){for(const n of adj(x))if(!established[n]&&!seen.has(n)){seen.add(n);region.push(n);if(region.length>10)return 'unknown'}}
  region.sort((a,b)=>a-b);
  const index=new Map(region.map((x,i)=>[x,i])),nodes=[],ids=new Map();
- const add=(b,turn,bans)=>{const k=region.map(x=>b[x]).join('')+':'+turn+':'+bans.join(':');if(ids.has(k))return ids.get(k);if(nodes.length>=2048)throw Error('article7 state bound');const id=nodes.length;ids.set(k,id);nodes.push({b,turn,bans,edges:[]});return id};
+ const add=(b,turn,bans)=>{const k=region.map(x=>b[x]).join('')+':'+turn+':'+bans.join(':');if(ids.has(k))return ids.get(k);if(nodes.length>=8192)throw Error('article7 state bound');const id=nodes.length;ids.set(k,id);nodes.push({b,turn,bans,edges:[]});return id};
  try{
  add(board.slice(),3-color,[0,0]);
  for(const n of nodes){
@@ -108,28 +108,48 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
   }
  }
  }catch{return 'unknown'}
- // Incoming edges propagate the attacker's least fixed point. Its
- // complement is the defender's non-capture safety strategy.
- const N=nodes.length,L=region.length,alive=Array.from({length:L},()=>new Uint8Array(N));
+ // The target is not dead merely because a first replacement can be
+ // captured. After the capture, the defender can force a sequence
+ // ending in a newly enabled, recursively living placement.
+ const N=nodes.length,L=region.length;
+ let alive=Array.from({length:L},()=>new Uint8Array(N));
  const incoming=Array.from({length:N},()=>[]);
- for(let i=0;i<N;i++)for(const e of nodes[i].edges)incoming[e.to].push(i);
- const enabled=(before,i)=>{const q=region[i];if(before.b[q])return before.b[q]===color;try{placement({board:before.b,turn:color,ko:-1},q);return false}catch{return true}};
- const replacement=(before,after,prior)=>after.turn===color&&after.edges.some(e=>e.p>=0&&enabled(before,e.p)&&prior[e.p][e.to]);
- function attack(i,prior,permanent){
-  const p=region[i],bad=new Uint8Array(N),unsafe=new Uint16Array(N),queue=[];
-  const capture=(before,after)=>permanent?after.edges.every(e=>e.p<0)&&region.every(q=>{try{placement({board:after.b,turn:color,ko:-1},q);return false}catch{return true}}):!replacement(before,after,prior);
-  const mark=id=>{if(!bad[id]){bad[id]=1;queue.push(id)}};
-  const check=id=>{const n=nodes[id];if(n.b[p]===color&&(n.turn!==color?unsafe[id]>0:unsafe[id]===n.edges.length))mark(id)};
-  for(let id=0;id<N;id++){const n=nodes[id];if(n.b[p]!==color)continue;for(const e of n.edges)if(nodes[e.to].b[p]!==color&&capture(n,nodes[e.to]))unsafe[id]++;check(id)}
-  for(let q=0;q<queue.length;q++)for(const id of incoming[queue[q]]){if(nodes[id].b[p]===color){unsafe[id]++;check(id)}}
+ let work=0;
+ const charge=n=>{work+=n;if(work>3000000)throw Error('article7 proof work bound')};
+ for(let i=0;i<N;i++){
+  const n=nodes[i];for(const e of n.edges)incoming[e.to].push(i);
+  n.mask=region.reduce((m,q,i)=>{let unavailable=!!n.b[q];if(!unavailable)try{placement({board:n.b,turn:color,ko:-1},q)}catch{unavailable=true}return m|(unavailable?1<<i:0)},0);
+ }
+ function replacementWin(mask,prior){
+  const win=new Uint8Array(N),counts=new Uint16Array(N),q=[];
+  const mark=id=>{if(!win[id]){win[id]=1;q.push(id)}};
+  for(let id=0;id<N;id++){const n=nodes[id];charge(n.edges.length);if(n.turn===color&&n.edges.some(e=>e.p>=0&&(mask&(1<<e.p))&&prior[e.p][e.to]))mark(id)}
+  for(let k=0;k<q.length;k++){charge(incoming[q[k]].length);for(const id of incoming[q[k]]){const n=nodes[id];if(n.turn===color||++counts[id]===n.edges.length)mark(id)}}
+  return win;
+ }
+ function attack(i,prior,cache){
+  const p=region[i],bad=new Uint8Array(N),unsafe=new Uint16Array(N),q=[];
+  const check=id=>{const n=nodes[id];if(!bad[id]&&n.b[p]===color&&(n.turn!==color?unsafe[id]>0:unsafe[id]===n.edges.length)){bad[id]=1;q.push(id)}};
+  const replacement=(before,id)=>{if(!cache.has(before.mask))cache.set(before.mask,replacementWin(before.mask,prior));return cache.get(before.mask)[id]};
+  for(let id=0;id<N;id++){const n=nodes[id];if(n.b[p]!==color)continue;charge(n.edges.length);for(const e of n.edges)if(nodes[e.to].b[p]!==color&&!replacement(n,e.to))unsafe[id]++;check(id)}
+  for(let k=0;k<q.length;k++){charge(incoming[q[k]].length);for(const id of incoming[q[k]])if(nodes[id].b[p]===color){unsafe[id]++;check(id)}}
   return bad;
  }
- for(let round=0;round<8;round++){
-  const next=alive.map(a=>a.slice());let changed=false;
-  for(let i=0;i<L;i++){const bad=attack(i,alive,false);for(let id=0;id<N;id++)if(nodes[id].b[region[i]]===color&&!bad[id]&&!next[i][id]){next[i][id]=1;changed=true}}
-  for(let i=0;i<L;i++)alive[i]=next[i];
-  if(alive[index.get(p)][0])return 'alive';
-  if(!changed)break;
- }
- return attack(index.get(p),alive,true)[0]?'dead':'unknown';
+ // The least fixed point is a constructive proof of life. An upper
+ // fixed-point approximation is deliberately conservative about death:
+ // recursive loops without a constructive proof remain unresolved.
+ try{
+  for(let round=0;round<12;round++){
+   const next=alive.map(a=>a.slice()),cache=new Map();let changed=false;
+   for(let i=0;i<L;i++){const bad=attack(i,alive,cache);for(let id=0;id<N;id++)if(nodes[id].b[region[i]]===color&&!bad[id]&&!next[i][id]){next[i][id]=1;changed=true}}
+   alive=next;if(alive[index.get(p)][0])return 'alive';if(!changed)break;
+  }
+  let upper=region.map(p=>Uint8Array.from(nodes,n=>n.b[p]===color?1:0));
+  for(let round=0;round<12;round++){
+   const next=upper.map(a=>a.slice()),cache=new Map();let changed=false;
+   for(let i=0;i<L;i++){const bad=attack(i,upper,cache);for(let id=0;id<N;id++)if(bad[id]&&next[i][id]){next[i][id]=0;changed=true}}
+   upper=next;if(!upper[index.get(p)][0])return 'dead';if(!changed)break;
+  }
+ }catch{return 'unknown'}
+ return 'unknown';
 }

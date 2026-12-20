@@ -9,3 +9,5 @@
 @media(min-width:951px){.go-board{max-width:min(100%,calc(100dvh - 185px))}.go-layout{grid-template-columns:minmax(142px,1fr) minmax(0,4fr) minmax(180px,1.25fr)}}
 
 .go-practice-setup{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#101d13ed;border:1px solid #789b56;border-radius:8px;padding:8px;margin-top:8px}.go-practice-setup p{flex-basis:100%;margin:0;font-size:.85rem}.go-practice-setup select,.go-practice-setup button,.go-actions select{color:#fff;background:#17291a;border:1px solid #91b46c;padding:6px;border-radius:5px}.go-practice-setup [hidden],.go-actions[hidden],.go-actions [hidden]{display:none!important}
+
+.go-point[data-mark=dead]::before{opacity:.4;outline:2px solid #be6656}.go-point[data-mark=seki]::before{outline:2px dashed #dfca94}

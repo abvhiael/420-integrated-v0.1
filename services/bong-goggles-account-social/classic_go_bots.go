@@ -7,9 +7,9 @@ import("encoding/json";"math";"sort";"time";"hash/fnv")
 // database lock independently bound execution. No model or remote API.
 type goBot struct{level string}
 func NewGoBotPolicies()ClassicBotPolicies{return ClassicBotPolicies{Easy:goBot{"easy"},Medium:goBot{"medium"},Hard:goBot{"hard"}}}
-type goBotConfig struct{beam,reply,depth,work int;duration time.Duration}
+type goBotConfig struct{beam,reply,depth,work,ladder int;duration time.Duration}
 func goBotLevel(level string)(goBotConfig,bool){
- switch level{case "easy":return goBotConfig{0,0,1,361,250*time.Millisecond},true;case "medium":return goBotConfig{4,12,2,409,600*time.Millisecond},true;case "hard":return goBotConfig{6,16,3,505,1200*time.Millisecond},true};return goBotConfig{},false
+ switch level{case "easy":return goBotConfig{0,0,1,361,0,250*time.Millisecond},true;case "medium":return goBotConfig{4,12,2,457,48,600*time.Millisecond},true;case "hard":return goBotConfig{6,16,3,633,128,1200*time.Millisecond},true};return goBotConfig{},false
 }
 type goBotView struct{Board []int;Turn,Ko,Revision,ConfirmationTurn int;Phase string;Dead,Seki []int;Accepted []bool}
 type goBotGroup struct{color int;stones,lib []int}
@@ -50,19 +50,33 @@ func goBotReplies(b []int,c,ko,focus,limit,revision int,level string,seed uint32
  order:=[]int{};for p,v:=range points{if v&&b[p]==0&&p!=ko{order=append(order,p)}};sort.Slice(order,func(i,j int)bool{a,b:=order[i],order[j];if urgent[a]!=urgent[b]{return urgent[a]};return a<b});if len(order)>limit{order=order[:limit]}
  out:=[]goBotCandidate{};for _,p:=range order{v,e:=goBotPosition(b,c,p,ko,&info,level,revision,seed,budget);if e!=nil{return nil,e};if v!=nil{out=append(out,*v)}};goBotSort(out);return out,nil
 }
+// Bounded local forcing ladder, not an Article 7 status proof.
+func goBotLadder(b []int,target,color,turn,ko,depth int,used *int,limit int,budget *RuleBudget)(bool,error){
+ if b[target]!=color{return true,nil};stones,libs:=goGroup(b,target);if len(libs)>2||depth<=0||*used>=limit{return false,nil}
+ var points [361]bool;for _,q:=range libs{points[q]=true};if turn==color{for _,p:=range stones{for _,n:=range goAdj(p){if b[n]==3-color{_,l:=goGroup(b,n);if len(l)==1{points[l[0]]=true}}}}}
+ legal:=false;for p,yes:=range points{if !yes{continue};if *used>=limit{return false,nil};*used++;if e:=budget.Charge(1);e!=nil{return false,e}
+  trial:=GoState{Board:b,Turn:turn,Ko:ko,Captures:[]int{0,0}};if goPlace(&trial,p)!=nil{continue};legal=true;if trial.Ko>=0{return false,nil}
+  capture,e:=goBotLadder(trial.Board,target,color,3-turn,trial.Ko,depth-1,used,limit,budget);if e!=nil{return false,e};if turn!=color&&capture{return true,nil};if turn==color&&!capture{return false,nil}
+ }
+ if turn!=color{return false,nil};if !legal{return goBotLadder(b,target,color,3-turn,-1,depth-1,used,limit,budget)};return true,nil
+}
+func goBotLadderValue(x goBotCandidate,c int,level string,used *int,limit int,budget *RuleBudget)(float64,error){
+ depth:=6;if level=="hard"{depth=10};value:=0.0;g,l:=goGroup(x.board,x.p);if len(l)<=2{capture,e:=goBotLadder(x.board,x.p,c,3-c,x.ko,depth,used,limit,budget);if e!=nil{return 0,e};if capture{value-=float64(20+len(g)*20)}}
+ var seen [361]bool;for _,n:=range goAdj(x.p){if x.board[n]!=3-c||seen[n]{continue};enemy,lib:=goGroup(x.board,n);for _,q:=range enemy{seen[q]=true};if len(lib)==1{capture,e:=goBotLadder(x.board,n,3-c,3-c,x.ko,depth,used,limit,budget);if e!=nil{return 0,e};if capture{value+=float64(10+len(enemy)*15)}}};return value,nil
+}
 func goBotChoose(v goBotView,level string,seed uint32,budget *RuleBudget)(goSubmitted,error){
  cfg,ok:=goBotLevel(level);if !ok||v.Phase!="active"||len(v.Board)!=361||v.Turn<1||v.Turn>2||v.Ko< -1||v.Ko>=361||v.Revision<0||v.Revision>4096{return goSubmitted{},ErrInvalid};for _,c:=range v.Board{if c<0||c>2{return goSubmitted{},ErrInvalid}}
  start:=budget.spent;b,c,ko,r:=v.Board,v.Turn,v.Ko,v.Revision;seed^=uint32(r)^uint32(c*7919);info:=goBotAnalyze(b);root:=[]goBotCandidate{}
  for p,color:=range b{if color!=0||p==ko{continue};x,e:=goBotPosition(b,c,p,ko,&info,level,r,seed,budget);if e!=nil{return goSubmitted{},e};if x!=nil{root=append(root,*x)}};goBotSort(root)
  if len(root)==0{if budget.spent==start{if e:=budget.Charge(1);e!=nil{return goSubmitted{},e}};return goSubmitted{Type:"pass"},nil}
- best:=root[0];bestValue:=math.Inf(-1)
- for i:=0;i<cfg.beam&&i<len(root);i++{x:=root[i];opp,e:=goBotReplies(x.board,3-c,x.ko,x.p,cfg.reply,r+1,level,seed,budget);if e!=nil{return goSubmitted{},e};value:=x.value;worst:=0.0;count:=1;if cfg.depth==3{count=2}
+ best:=root[0];bestValue:=math.Inf(-1);ladderUsed:=0
+ for i:=0;i<cfg.beam&&i<len(root);i++{x:=root[i];opp,e:=goBotReplies(x.board,3-c,x.ko,x.p,cfg.reply,r+1,level,seed,budget);if e!=nil{return goSubmitted{},e};ladder,e:=goBotLadderValue(x,c,level,&ladderUsed,cfg.ladder,budget);if e!=nil{return goSubmitted{},e};value:=x.value+ladder;worst:=0.0;count:=1;if cfg.depth==3{count=2}
   for j:=0;j<count&&j<len(opp);j++{y:=opp[j];reply:=math.Max(0,y.value);if cfg.depth==3{counter,e:=goBotReplies(y.board,c,y.ko,y.p,4,r+2,level,seed,budget);if e!=nil{return goSubmitted{},e};if len(counter)>0{reply-=math.Max(0,counter[0].value)*.55}};worst=math.Max(worst,reply)}
   weight:=.55;if level=="hard"{weight=.78};value-=worst*weight;if value>bestValue{best=x;bestValue=value}
  }
  if budget.spent-start>cfg.work{return goSubmitted{},ErrUnavailable}
  threshold:=22.0;if r<70{threshold=-10}else if r<170{threshold=0}else if r<300{threshold=6}else if r<500{threshold=13}
- if best.tactical==0&&best.value<=threshold||r>=700{return goSubmitted{Type:"pass"},nil};p:=best.p;return goSubmitted{Type:"place",Point:&p},nil
+ if best.tactical==0&&(best.value<=threshold||r>=700){return goSubmitted{Type:"pass"},nil};p:=best.p;return goSubmitted{Type:"place",Point:&p},nil
 }
 func goBotSeats(s GoState)[]int{
  switch s.Phase{case "active":return []int{s.Turn-1};case "confirmation":return []int{s.ConfirmationTurn-1};case "scoring","cycle":out:=[]int{};for _,seat:=range []int{s.Turn-1,2-s.Turn}{if seat>=0&&seat<2&&!s.Accepted[seat]{out=append(out,seat)}};return out};return nil

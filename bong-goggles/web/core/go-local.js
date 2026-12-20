@@ -34,7 +34,7 @@ export function mountGoPractice(root,host,win=window){
  function update(v){view=v;committedHistory=v.history;table.update(v);controls.hidden=!['scoring','confirmation','cycle'].includes(v.phase);
   for(const b of controls.querySelectorAll('[data-go-phase]')){const a=b.dataset.goPhase;b.hidden=v.phase==='scoring'?!['accept','confirm-start','resume'].includes(a):v.phase==='confirmation'?!['confirm-end','confirm-ko-pass'].includes(a):!['noresult','resume'].includes(a);b.disabled=!v.humanCanAct&&a!=='resume'&&a!=='confirm-end'}
   controls.querySelector('[data-go-mark]').disabled=v.phase!=='scoring';
-  report(v.phase==='finished'?v.status+' · Black '+v.scores[0]/2+' / White '+v.scores[1]/2:v.botDue?'Computer '+config.level+' is thinking…':v.status);
+  report(v.phase==='finished'?v.status+' · Black '+v.scores[0]/2+' / White '+v.scores[1]/2:v.botDue?'Computer '+config.level+' is thinking…':v.phase==='scoring'?v.status+' · Black '+v.scores[0]/2+' / White '+v.scores[1]/2:v.status);
   if(v.botDue){const epoch=generation;timer=win.setTimeout(()=>{timer=null;if(epoch===generation&&host.isConnected)send('computer')},GO_BOT_PACE)}
  }
  function start(history=null){stop();committedHistory=history;retry.hidden=true;view=null;table.update(empty);try{worker=new win.Worker(new URL('./go-bot-worker.js',import.meta.url),{type:'module'})}catch{fail('Computer worker unavailable');return}

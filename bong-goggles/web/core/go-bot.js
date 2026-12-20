@@ -32,21 +32,46 @@ function replies(b,c,ko,focus,info,limit,revision,level,seed){
  const order=[...points].filter(p=>!b[p]&&p!==ko).sort((a,b)=>Number(urgent.has(b))-Number(urgent.has(a))||a-b).slice(0,limit);
  return order.map(p=>position(b,c,p,ko,info,level,revision,seed)).filter(Boolean).sort((a,b)=>b.value-a.value||a.p-b.p);
 }
+// Local forcing ladder reader. A result is only a tactical heuristic,
+// never an Article 7 verdict. Escape to three liberties, ko uncertainty,
+// repetition or exhaustion ends the reading conservatively.
+export function readGoLadder(b,target,color,turn,ko,depth,budget){
+ if(b[target]!==color)return true;const g=group(b,target);if(g.liberties.length>2||depth<=0||budget.used>=budget.limit)return false;
+ const points=new Set(g.liberties);
+ if(turn===color)for(const s of g.stones)for(const n of adj[s])if(b[n]===other(color)){const enemy=group(b,n);if(enemy.liberties.length===1)points.add(enemy.liberties[0])}
+ let legal=false;
+ for(const p of [...points].sort((a,b)=>a-b)){
+  if(budget.used>=budget.limit)return false;budget.used++;
+  let a;try{a=placement({board:b,turn,ko},p)}catch{continue}legal=true;
+  if(a.ko>=0)return false;
+  const capture=readGoLadder(a.board,target,color,other(turn),a.ko,depth-1,budget);
+  if(turn!==color&&capture)return true;if(turn===color&&!capture)return false;
+ }
+ if(turn!==color)return false;
+ if(!legal)return readGoLadder(b,target,color,other(turn),-1,depth-1,budget);
+ return true;
+}
+function ladderValue(x,c,level,budget){
+ let value=0,depth=level==='hard'?10:6;const b=x.a.board,g=group(b,x.p),seen=new Set();
+ if(g.liberties.length<=2&&readGoLadder(b,x.p,c,other(c),x.a.ko,depth,budget))value-=20+g.stones.length*20;
+ for(const n of adj[x.p])if(b[n]===other(c)&&!seen.has(n)){const enemy=group(b,n);for(const q of enemy.stones)seen.add(q);if(enemy.liberties.length===1&&readGoLadder(b,n,other(c),other(c),x.a.ko,depth,budget))value+=10+enemy.stones.length*15}
+ return value;
+}
 export function chooseGoMove(view,level,seed=0){
  const cfg=GO_BOT_LEVELS[level];if(!cfg||!Array.isArray(view.board)||view.board.length!==N||!view.board.every(v=>v===0||v===1||v===2)||!Number.isInteger(view.turn)||view.turn<1||view.turn>2||view.phase!=='active')throw Error('Invalid Go AI position');
  const {board:b,turn:c,ko}=view,revision=view.revision??view.history?.length??0,rng=(seed^revision^c*7919)>>>0,info=analyze(b);let work=0;
  const root=[];for(let p=0;p<N;p++)if(!b[p]&&p!==ko){work++;const v=position(b,c,p,ko,info,level,revision,rng);if(v)root.push(v)}
- root.sort((a,b)=>b.value-a.value||a.p-b.p);let best=root[0],bestValue=-Infinity;
+ root.sort((a,b)=>b.value-a.value||a.p-b.p);let best=root[0],bestValue=-Infinity;const ladderBudget={used:0,limit:cfg.ladder};
  if(cfg.beam){for(const x of root.slice(0,cfg.beam)){
-  const opp=replies(x.a.board,other(c),x.a.ko,x.p,analyze(x.a.board),cfg.reply,revision+1,level,rng);work+=cfg.reply;let value=x.value;
+  const opp=replies(x.a.board,other(c),x.a.ko,x.p,analyze(x.a.board),cfg.reply,revision+1,level,rng);work+=cfg.reply;let value=x.value+ladderValue(x,c,level,ladderBudget);
   if(opp.length){let worst=0;for(const y of opp.slice(0,cfg.depth===3?2:1)){
    let reply=Math.max(0,y.value);if(cfg.depth===3){const counter=replies(y.a.board,c,y.a.ko,y.p,analyze(y.a.board),4,revision+2,level,rng);work+=4;if(counter.length)reply-=Math.max(0,counter[0].value)*0.55}worst=Math.max(worst,reply)
   }value-=worst*(level==='hard'?0.78:0.55)}
   if(value>bestValue){best=x;bestValue=value}
  }}else bestValue=best?.value??-Infinity;
  const threshold=revision<70?-10:revision<170?0:revision<300?6:revision<500?13:22;
- const pass=!best||(!best.tactical&&best.value<=threshold)||revision>=700;
- return {action:pass?{type:'pass',actor:c}:{type:'place',actor:c,point:best.p},work};
+ const pass=!best||(!best.tactical&&(best.value<=threshold||revision>=700));
+ return {action:pass?{type:'pass',actor:c}:{type:'place',actor:c,point:best.p},work:work+ladderBudget.used};
 }
 export function chooseGoPhase(state,actor,level,seed=0){
  if(state.phase==='active')return chooseGoMove(state,level,seed).action;

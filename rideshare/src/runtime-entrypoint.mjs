@@ -1,9 +1,12 @@
-import {readFileSync} from 'node:fs';
-import {startAdmittedRuntime} from './admitted-runtime.mjs';
+import {readFileSync,lstatSync} from 'node:fs';
+import {startApplicationRuntime} from './application-runtime.mjs';
 const path=process.env.LIFTD_DEPLOY_CONFIG_FILE;
-if(!path || !path.startsWith('/run/secrets/'))throw Error('DEPLOY_MANAGED_CONFIG_REQUIRED');
+if(!path||!/^\/run\/secrets\/[A-Za-z0-9_-]+$/.test(path))throw Error('DEPLOY_MANAGED_CONFIG_REQUIRED');
+const stat=lstatSync(path);
+if(!stat.isFile()||(stat.mode&0o077)!==0||stat.size>262144)throw Error('DEPLOY_MANAGED_CONFIG_PERMISSIONS');
 const config=JSON.parse(readFileSync(path,'utf8'));
-const app=await startAdmittedRuntime(config,{host:'127.0.0.1',port:8080});
-const shutdown=()=>{app.stop().finally(()=>process.exit(0))};
+const app=await startApplicationRuntime(config,{host:'127.0.0.1',port:8080});
+let closing=false;
+const shutdown=()=>{if(closing)return;closing=true;void app.stop().then(()=>process.exit(0),()=>process.exit(1))};
 process.once('SIGTERM',shutdown);
 process.once('SIGINT',shutdown);

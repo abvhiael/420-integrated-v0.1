@@ -96,14 +96,14 @@ export function createTripCommunicationService({authenticator,store,messenger,no
     // A driver actor cannot impersonate a rider to read their consent.
     if(recipient===trip.riderId){
      if(p.role!=='rider'||p.subject!==recipient)continue;
-     const candidate=await preferencesFor(recipient);
+     const candidate=await preferencesFor(recipient,p.accountId);
      if(!allowedNotification(candidate?.preferences??candidate))continue;
      const verified=await consentGuard.require({token:actorToken,accountId:p.accountId,purpose:'trip_notifications'});
      if(verified?.subject!==recipient||verified?.accountId!==p.accountId)fail('EVENT_CONSENT_DENIED');
     }
     // Driver notification consent has no independent account-scoped guard yet.
     if(recipient!==trip.riderId)continue;
-    const pref=await preferencesFor(recipient);
+    const pref=await preferencesFor(recipient,p.accountId);
     const channel=allowedNotification(pref?.preferences??pref);
     if(!channel)continue;
     // No names, addresses, coordinates, private messages, device tokens, or payment state in payload.

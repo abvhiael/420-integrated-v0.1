@@ -344,6 +344,77 @@
         }
       },
       "ci": "No GitHub Actions dispatched; evidence-only commit [skip ci]."
+    },
+    "localSekiCollapse": {
+      "implementation": "0ac63817f429bb7fdb81ccac852b73176a902459",
+      "goArticle7Blob": "92a970b26499c6d5140ad449be5dfc81c70a5ecd",
+      "jsEngineBlob": "b2b32875a8f2fd97a20517d304f0c69c638aba89",
+      "qualification": "Focused isolated exact-source Go harness and JavaScript execution",
+      "priorBaseline": {
+        "resolved": 57,
+        "unknown": 55,
+        "contradictions": 0,
+        "fullCI": "50660223390",
+        "local": "9bd00caef1e09bcca01bb6b61ae0fdae7a4ea8fd"
+      },
+      "newVerdicts": [
+        {
+          "id": "18",
+          "p": 5,
+          "expected": "dead",
+          "js": "dead",
+          "go": "dead",
+          "prior": "unknown"
+        },
+        {
+          "id": "18",
+          "p": 81,
+          "expected": "dead",
+          "js": "dead",
+          "go": "dead",
+          "prior": "unknown"
+        },
+        {
+          "id": "18",
+          "p": 99,
+          "expected": "dead",
+          "js": "dead",
+          "go": "dead",
+          "prior": "unknown"
+        }
+      ],
+      "newProofPath": {
+        "jsReferenceChecks": 112,
+        "goReferenceChecks": 112,
+        "newCertificates": 3,
+        "contradictions": 0
+      },
+      "regressions": {
+        "canonicalStates": 27,
+        "goTransitions": 13250,
+        "goExactBoundary": 266,
+        "goFocusedTests": [
+          "TestExactCanonicalParity",
+          "TestExactTransitions",
+          "TestSekiCollapseCandidate",
+          "TestCollapseIntegrated"
+        ],
+        "result": "PASS"
+      },
+      "derivedCoverage": {
+        "resolved": 60,
+        "unknown": 52,
+        "unknownAlive": 22,
+        "unknownDead": 30,
+        "strictGate": "FAIL",
+        "basis": "Retained 57 correct verdicts plus three independently verified new verdicts; new fallback checked on every reference assertion. Full integrated reference suite not rerun to completion at this commit."
+      },
+      "limitation": "Separate local confirmations implement the official seki-collapse dependency; not a complete whole-board joint hypothetical game solver. No full service integration claim.",
+      "ci": {
+        "dispatched": 0,
+        "automaticRunsObserved": 0,
+        "scope": "GO-3 only; [skip ci]"
+      }
     }
   },
   "scope": {
@@ -361,10 +432,11 @@
       "eight newly qualified permanent-occupation death certificates for official examples 7-1, 7-2A, 8, 14 and 22",
       "partitioned permanent occupation certificate for official example 18 corner group, with living groups and open boundaries rejected",
       "27 canonical states with all prior 26 preserved, proof-informed score acceptance rejects known Article 7 contradictions for both seats, legal projection agrees, Article 8/10 removal and score verified through actual legal journal",
-      "57 correct Article 7 reference assertions including all prior 56; recursive double-ko proof closes replacement capture obligations"
+      "57 correct Article 7 reference assertions including all prior 56; recursive double-ko proof closes replacement capture obligations",
+      "Three additional example 18 dependent seki deaths (points 5,81,99) with independent supporting death and exterior two-eye certificates; focused JS/Go verification"
     ],
     "open": [
-      "55 unresolved mandatory Article 7(1) official reference assertions including complex recursive and interdependent life/death, exceptional ko and collapse of seki",
+      "52 unresolved mandatory Article 7(1) reference assertions (22 alive, 30 dead); retained baseline plus newly focused verified verdicts",
       "verify underlying adjudication statuses for authoritative Article 8/10 scoring",
       "strict reference gate must pass with 112 correct, zero unknown, zero contradictions",
       "merge PR #1728 and formal close only after complete acceptance"
@@ -372,5 +444,5 @@
     "productionActivation": false
   },
   "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied. Latest permanent occupation artifact independently downloaded, ZIP SHA-256, all eight internal checksums and nine exact Git blob identities verified; extracted files retained. Partitioned occupation ZIP independently verified using local SHA-256, eight internal SHA-256 checks and all nine Git blob identities; exact extracted files retained. Scoring consistency ZIP independently verified using local SHA-256, six internal checksums and seven extracted Git blob identities; reference baseline retained and exact adjudicator source unchanged. Recursive closure run 50660223390 ZIP SHA-256 independently verified, all eight internal checksums and nine Git blob identities matched; exact extracted evidence retained.",
-  "localQualifiedHead": "9bd00caef1e09bcca01bb6b61ae0fdae7a4ea8fd"
+  "localQualifiedHead": "0ac63817f429bb7fdb81ccac852b73176a902459"
 }

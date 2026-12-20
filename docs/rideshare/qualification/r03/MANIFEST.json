@@ -66,7 +66,24 @@
     "qualificationWorkflows": 1,
     "qualificationJobs": 2,
     "manualDispatches": 0,
-    "qualificationReruns": 0,
-    "archiveTransfer": "Dedicated one-job exact-archive retention only; no SDK build or Solidity execution."
+    "qualificationReruns": 1,
+    "archiveTransfer": "Dedicated one-job exact-archive retention only; no SDK build or Solidity execution.",
+    "redundantQualificationRuns": 1,
+    "redundantRunId": 50679463073,
+    "redundantRunCancellation": {
+      "controlRunId": 50679544913,
+      "controlJobId": 156381751116,
+      "controlConclusion": "success",
+      "outcome": "Cancellation request accepted by control job; final run state requires readback."
+    },
+    "triggerCorrection": "Replace broad rideshare/scripts/r03-* filter with exact qualification-only script paths; archival script excluded.",
+    "qualificationEvidenceRetained": "Original 50/50 successful results at exact qualified candidate; no duplicate results used."
+  },
+  "archiveRetention": {
+    "runId": 50679463140,
+    "jobId": 156381497614,
+    "status": "success",
+    "archiveCommit": "08a3002c582f8f95f4383a390434bee9b7df7c60",
+    "independentReadback": "Original binary archive Git identities and exact byte lengths matched independent downloaded hashes; readable copies of compiler ABI and source closure retained."
   }
 }

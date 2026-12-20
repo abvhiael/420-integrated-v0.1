@@ -1,8 +1,8 @@
 // GO-4 deterministic bounded beam search over canonical GO-3 legal placements.
 // Heuristics are not Article 7 adjudication.
 import {placement,group,article7ScoringReview} from './go-engine.js';
-export const GO_BOT_LEVELS=Object.freeze({easy:{beam:0,reply:0,depth:1,work:361,ms:250},medium:{beam:4,reply:12,depth:2,work:409,ms:600},hard:{beam:6,reply:16,depth:3,work:505,ms:1200}});
-export const GO_BOT_PACE=1500;
+import {GO_BOT_LEVELS} from './go-bot-config.js';
+export {GO_BOT_LEVELS,GO_BOT_PACE} from './go-bot-config.js';
 const N=361,other=c=>3-c,xy=p=>[p%19,Math.floor(p/19)];
 const adj=Array.from({length:N},(_,p)=>[p%19?p-1:-1,p%19<18?p+1:-1,p>=19?p-19:-1,p<342?p+19:-1].filter(q=>q>=0));
 const around=Array.from({length:N},(_,p)=>{const [x,y]=xy(p),a=[];for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.abs(dx)+Math.abs(dy);if(d&&d<=4&&x+dx>=0&&x+dx<19&&y+dy>=0&&y+dy<19)a.push([p+dy*19+dx,d])}return a});

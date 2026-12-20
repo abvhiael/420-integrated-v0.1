@@ -77,15 +77,16 @@ func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
 // worker cannot accidentally consume the next jump or the next bot turn.
 func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int64)(bool,error){
  if s==nil||s.Store==nil||s.Bots==nil||!uuid.MatchString(id){return false,ErrInvalid}
- ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel()
- var roomID,game string
+ parentCtx:=ctx;ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel()
+ var roomID,game,phase string
  var observed int64
  e:=s.Store.DB.QueryRowContext(ctx,
-  "SELECT room_id,game_id,sequence FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID,&game,&observed)
+  "SELECT room_id,game_id,sequence,COALESCE(engine_state->>'phase','') FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID,&game,&observed,&phase)
  if errors.Is(e,sql.ErrNoRows){return false,ErrNotFound}
  if e!=nil{return false,e}
  if expected!=0&&observed!=expected{return false,nil}
  if expected==0{expected=observed}
+ if game=="go"&&phase!="active"{cancel();ctx,cancel=context.WithTimeout(parentCtx,120*time.Second);defer cancel()}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()
  // One Checkers turn across all replicas sharing this database. No
  // durable lease to expire: rollback or connection loss releases the lock.
@@ -93,6 +94,16 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   var acquired bool;key:=420032;if game=="go"{key=420034}
   if e=tx.QueryRowContext(ctx,"SELECT pg_try_advisory_xact_lock($1,1)",key).Scan(&acquired);e!=nil{return false,e}
   if !acquired{return false,nil}
+ }
+ // Prewarm the exact scoring proof before acquiring room/session row
+ // locks. The sequence is rechecked under those locks below. The Go
+ // advisory xact lock already serializes Go computation across replicas.
+ if game=="go"&&phase=="scoring"{
+  var snapshot json.RawMessage;var sequence int64
+  if e=tx.QueryRowContext(ctx,"SELECT engine_state,sequence FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&snapshot,&sequence);e!=nil{return false,e};if sequence!=expected{return false,nil}
+  rule,err:=s.rule(game,"","");if err!=nil{return false,err};a,ok:=rule.(*RulesAdapter);if !ok||!isClassicGo(a){return false,ErrUnavailable}
+  frame,err:=a.decode(snapshot);if err!=nil{return false,err};st,err:=goAdapterDecode(frame);if err!=nil{return false,err}
+  if st.Phase=="scoring"{goScoringStatuses(st.Board)};if e=ctx.Err();e!=nil{return false,e}
  }
  var roomStatus string
  e=tx.QueryRowContext(ctx,
@@ -243,7 +254,7 @@ func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
   "AND seat.seat_index=sess.turn_seat JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id "+
   "WHERE sess.status='active' AND room.status='in_game' AND seat.controller='bot' "+
   "AND (sess.game_id<>'checkers' OR sess.turn_deadline IS NULL OR sess.turn_deadline>clock_timestamp()) "+
-  "AND (sess.game_id<>'go' OR sess.engine_state->>'phase'='active') "+
+  "AND sess.game_id<>'go' "+
   "ORDER BY sess.updated_at,sess.id LIMIT 8")
  if e!=nil{return 0,e}
  type scheduled struct{id string; sequence int64}
@@ -258,12 +269,18 @@ func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
   if err!=nil{if first==nil{first=err};continue}
   if moved{processed++}
  }
- if _,ok:=s.Bots["go"];ok&&ctx.Err()==nil{
-  // Round-robin scan prevents rooms awaiting a human acceptance from starving others.
-  rows,err:=s.Store.DB.QueryContext(ctx,"SELECT sess.id,sess.sequence FROM bg_account_social.classic_sessions sess JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id WHERE sess.game_id='go' AND sess.status='active' AND room.status='in_game' AND sess.engine_state->>'phase' IN ('scoring','confirmation','cycle') AND EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats seat WHERE seat.room_id=sess.room_id AND seat.controller='bot') ORDER BY CASE WHEN sess.id::text>$1 THEN 0 ELSE 1 END,sess.id LIMIT 2",s.goBotCursor)
-  if err!=nil{if first==nil{first=err}}else{phaseIDs:=[]scheduled{};for rows.Next(){var item scheduled;if err=rows.Scan(&item.id,&item.sequence);err!=nil{break};phaseIDs=append(phaseIDs,item)};if err==nil{err=rows.Err()};rows.Close();if err!=nil&&first==nil{first=err};for _,item:=range phaseIDs{if ctx.Err()!=nil{break};s.goBotCursor=item.id;moved,err:=s.runBotTurn(ctx,item.id,item.sequence);if err!=nil&&first==nil{first=err};if moved{processed++}}}
- }
+
  return processed,first
+}
+
+// Go has a separate paced worker so a bounded GO-3 scoring review cannot
+// stall Chess, Hearts or other game workers. Round-robin visits at most
+// four candidate sessions, including bilateral and confirmation phases.
+func(s *ClassicSessions)SweepGoBots(ctx context.Context)(int,error){
+ if s==nil||s.Store==nil{return 0,ErrInvalid};if _,ok:=s.Bots["go"];!ok{return 0,nil};if !s.goBotMu.TryLock(){return 0,nil};defer s.goBotMu.Unlock()
+ rows,e:=s.Store.DB.QueryContext(ctx,"SELECT sess.id,sess.sequence FROM bg_account_social.classic_sessions sess JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id WHERE sess.game_id='go' AND sess.status='active' AND room.status='in_game' AND sess.updated_at<=clock_timestamp()-interval '1500 milliseconds' AND EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats seat WHERE seat.room_id=sess.room_id AND seat.controller='bot' AND (sess.engine_state->>'phase'<>'active' OR seat.seat_index=sess.turn_seat)) ORDER BY CASE WHEN sess.id::text>$1 THEN 0 ELSE 1 END,sess.id LIMIT 4",s.goBotCursor)
+ if e!=nil{return 0,e};type candidate struct{id string;seq int64};items:=[]candidate{};for rows.Next(){var x candidate;if e=rows.Scan(&x.id,&x.seq);e!=nil{rows.Close();return 0,e};items=append(items,x)};e=rows.Err();rows.Close();if e!=nil{return 0,e}
+ count:=0;var first error;for _,x:=range items{if ctx.Err()!=nil{return count,ctx.Err()};s.goBotCursor=x.id;moved,err:=s.runBotTurn(ctx,x.id,x.seq);if err!=nil&&first==nil{first=err};if moved{count++}};return count,first
 }
 
 // BotMatchResult is an offline qualification artifact, not a user match,

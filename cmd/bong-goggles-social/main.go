@@ -256,6 +256,14 @@ func main(){
     done()
    }}
   }()
+  // GO-4 scoring has its own bounded worker, independent of other games.
+  go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop()
+   for{select{case <-ctxServer.Done():return;case <-ticker.C:
+    ctx,done:=context.WithTimeout(ctxServer,120*time.Second)
+    if _,e:=classicSessionWorker.SweepGoBots(ctx);e!=nil{log.Print("GO-4 bot worker unavailable: ",e)}
+    done()
+   }}
+  }()
   go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop()
    for{select{case <-ctxServer.Done():return;case <-ticker.C:
     ctx,done:=context.WithTimeout(ctxServer,20*time.Second)

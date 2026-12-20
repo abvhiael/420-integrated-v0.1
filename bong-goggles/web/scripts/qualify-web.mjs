@@ -123,7 +123,7 @@ for(const f of goArtFiles){
  goArtBytes+=data.length;goDecodedBytes+=raw.length;
 }
 if(goArtBytes>goManifest.budgets.compressed||goDecodedBytes>goManifest.budgets.decoded)throw Error('GO artwork budget');
-const goCaps={'core/go-engine.js':48*1024,'core/go-art.json':16*1024,'core/go-tabletop.js':12*1024,'go.css':8*1024,'core/go-bot.js':10*1024,'core/go-bot-worker.js':5*1024,'core/go-local.js':10*1024};
+const goCaps={'core/go-engine.js':48*1024,'core/go-art.json':16*1024,'core/go-tabletop.js':12*1024,'go.css':8*1024,'core/go-bot.js':10*1024,'core/go-bot-worker.js':5*1024,'core/go-local.js':10*1024,'core/go-bot-config.js':2*1024};
 let goCodeBytes=0,goIntegrationBytes=0;
 for(const [name,cap] of Object.entries(goCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('GO module budget '+name);goCodeBytes+=f.size;}
 for(const [name,growth] of Object.entries({'app.js':246,'core/app-shell.js':192,'core/games-ui.js':404,'index.html':41})){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('GO shared integration '+name);f.size-=growth;goIntegrationBytes+=growth;}

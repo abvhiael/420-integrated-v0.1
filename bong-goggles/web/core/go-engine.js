@@ -661,13 +661,20 @@ export function article7OccupationFrom(m,initial,actor,bans,shared=null){
 // A known Article 7 verdict must agree with the proposal before either
 // player can accept it. Unknown groups remain subject to bilateral
 // agreement and hypothetical confirmation under Article 9.
+// GO-4: exact board-keyed memoization only, with four bounded entries.
+const scoringProofCache=new Map();
+function scoringStatuses(board){
+ const k=board.join('');if(scoringProofCache.has(k))return scoringProofCache.get(k);
+ const fixed=unconditionalAlive(board),statuses=Array(361).fill(null);for(let p=0;p<361;p++)if(board[p]&&group(board,p).stones[0]===p)statuses[p]=article7Proof(board,p,fixed);
+ if(scoringProofCache.size>=4)scoringProofCache.delete(scoringProofCache.keys().next().value);scoringProofCache.set(k,statuses);return statuses;
+}
 export function article7ScoringReview(s){
- const established=unconditionalAlive(s.board),dead=new Set(s.dead),seki=new Set(s.seki),out=[];
+ const statuses=scoringStatuses(s.board),dead=new Set(s.dead),seki=new Set(s.seki),out=[];
  const cells=seki.size?classifyTerritory(s).cells:null;
  for(let p=0;p<361;p++){
   if(!s.board[p])continue;
   const g=group(s.board,p).stones;if(g[0]!==p)continue;
-  const status=article7Proof(s.board,p,established);
+  const status=statuses[p];
   const statusConflict=status==='dead'?g.some(x=>!dead.has(x)||seki.has(x)):status==='alive'&&g.some(x=>dead.has(x));
   const sekiConflict=cells!==null&&g.some(x=>seki.has(x)&&cells[x]!==2+s.board[x]);
   const conflict=statusConflict||sekiConflict;

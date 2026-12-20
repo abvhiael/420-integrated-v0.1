@@ -1,6 +1,6 @@
 // GO-3 v1 deterministic authoritative engine; no external state or clock reads.
 package social
-import("encoding/json";"errors";"sort";"strings";"crypto/sha256";"encoding/hex";"reflect")
+import("encoding/json";"errors";"sort";"strings";"crypto/sha256";"encoding/hex";"reflect";"sync")
 const GoRulesSpecification="1989 Japanese rules foundation; 19x19; integer half points; fixed handicap 2-9; simple ko; repeated whole-board positions require bilateral no-result agreement; two passes stop play; separate hypothetical confirmation board with ko-specific passes; bilateral dead and seki agreement; clocks supplied by trusted authority; disconnected sessions retain state."
 type GoAction struct{Type string `json:"type"`;Actor int `json:"actor"`;Point *int `json:"point,omitempty"`;Elapsed *int `json:"elapsed,omitempty"`}
 type GoState struct{Confirmation []int `json:"confirmation"`; ConfirmationTurn int `json:"confirmationTurn"`; ConfirmationBans [][]int `json:"confirmationBans"`;Version string `json:"version"`;Handicap int `json:"handicap"`;Komi int `json:"komi"`;Clock int `json:"clock"`;Board []int `json:"board"`;Turn int `json:"turn"`;Phase string `json:"phase"`;Captures []int `json:"captures"`;Remaining []int `json:"remaining"`;Ko int `json:"ko"`;Passes int `json:"passes"`;Positions []string `json:"positions"`;Dead []int `json:"dead"`;Seki []int `json:"seki"`;Accepted []bool `json:"accepted"`;Cycle bool `json:"cycle"`;Winner int `json:"winner"`;Reason string `json:"reason"`;Scores []int `json:"scores"`;History []GoAction `json:"history"`}
@@ -108,12 +108,22 @@ func goConfirmationPlacement(board []int,actor,p int,bans []int)(GoState,error){
 // Known contradictions cannot be accepted; an unproved status is not
 // promoted to a proof and remains eligible for bilateral agreement.
 type goArticle7Review struct{Point int;Status string;Conflict bool}
+// GO-4: the proof depends only on the exact board and unconditional
+// boundaries, not on score proposals. Reuse the identical bounded verdicts
+// during bilateral acceptance, journal replay and legal projection.
+// Four immutable board entries; no lock is held during the proof search.
+var goScoringCache=struct{sync.Mutex;keys []string;values map[string][361]string}{values:map[string][361]string{}}
+func goScoringStatuses(board []int)[361]string{
+ key:=goKey(board);goScoringCache.Lock();cached,ok:=goScoringCache.values[key];goScoringCache.Unlock();if ok{return cached}
+ fixed:=goUnconditionalAlive(board);var out [361]string;for p,c:=range board{if c==0{continue};g,_:=goGroup(board,p);if g[0]==p{out[p]=goArticle7Proof(board,p,fixed)}}
+ goScoringCache.Lock();defer goScoringCache.Unlock();if _,ok:=goScoringCache.values[key];!ok{if len(goScoringCache.keys)>=4{delete(goScoringCache.values,goScoringCache.keys[0]);goScoringCache.keys=goScoringCache.keys[1:]};goScoringCache.keys=append(goScoringCache.keys,key);goScoringCache.values[key]=out};return out
+}
 func goArticle7ScoringReview(s GoState)[]goArticle7Review{
- fixed:=goUnconditionalAlive(s.Board);out:=[]goArticle7Review{};var cells []int
+ statuses:=goScoringStatuses(s.Board);out:=[]goArticle7Review{};var cells []int
  if len(s.Seki)>0{cells=classifyGoTerritory(s).Cells}
  for p,c:=range s.Board{
   if c==0{continue};g,_:=goGroup(s.Board,p);if g[0]!=p{continue}
-  status:=goArticle7Proof(s.Board,p,fixed);conflict:=false
+  status:=statuses[p];conflict:=false
   for _,q:=range g{if status=="dead"&&(!goHas(s.Dead,q)||goHas(s.Seki,q))||status=="alive"&&goHas(s.Dead,q)||cells!=nil&&goHas(s.Seki,q)&&cells[q]!=2+s.Board[q]{conflict=true;break}}
   out=append(out,goArticle7Review{p,status,conflict})
  }

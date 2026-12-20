@@ -1,3 +1,6 @@
+import {bearerPattern} from './auth.mjs';
+import {createIdentityOwner} from './identity-owner.mjs';
+import {createRegistryAuthority} from './registry-authority.mjs';
 import {AuthError,createAuthenticator} from './auth.mjs';
 import {createHttpHandler} from './http.mjs';
 import {validateDeploymentConfig,assessReadiness} from './deployment-security.mjs';
@@ -60,22 +63,27 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const clients=Object.fromEntries([...SIGNED_PROVIDERS,...JSON_PROVIDERS].map(name=>[name,createProviderClient(a.providers[name],{
   media:SIGNED_PROVIDERS.includes(name)?'application/jwt':'application/json',transport,timeoutMs:a.providerTimeoutMs})]));
  const call=name=>clients[name].call;
+ const ownerIdentity=a.identityOwner?createIdentityOwner(a.identityOwner,{transport,timeoutMs:a.providerTimeoutMs,clock}):undefined;
+ const registry=a.registryAuthority?createRegistryAuthority(a.registryAuthority,{transport,timeoutMs:a.providerTimeoutMs}):undefined;
+ if(Boolean(ownerIdentity)!==Boolean(registry))fail();
+ if(registry&&a.registryAuthority.chainId!==a.pay.chainId)fail();
+ const requireAdmission=registry?.require;
  const resolveSession=call('session');
- const authenticator=createAuthenticator({identity:trust.identity,sessionAuthority:trust.session,resolveSession,clock});
+ const authenticator=createAuthenticator({identity:trust.identity,sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});
  const tripStore=createPostgresTripStore(pool);
  const privateStore=createPrivateLocationStore(pool,{keys:Object.fromEntries(Object.entries(a.locationKeys).map(([k,v])=>[k,Buffer.from(v,'base64')])),activeKey:a.activeLocationKey,retentionSeconds:a.locationRetentionSeconds,clock});
  const routingAdapter=createLocationRoutingAdapter({authority:trust.location,resolveRoute:call('location'),clock});
  const location=createLocationService({authenticator,tripStore,privateStore,routingAdapter,clock});
  const eligibilityAdapter=createEligibilityAdapter({driverRegistry:trust.driverRegistry,vehicleRegistry:trust.vehicleRegistry,transportAuthority:trust.transport,
   resolveDriver:call('driverRegistry'),resolveVehicle:call('vehicleRegistry'),resolveTransport:call('transport'),routeScopeFor:location.routeScopeFor,clock});
- const verifyAvailability=createAvailabilityVerifier({sessionAuthority:trust.session,resolveSession,clock});
+ const verifyAvailability=createAvailabilityVerifier({sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});
  // Independent admission is not established in R02; no mutable environment or client flag can enable it.
  const isPaused=()=>true;
  const dispatch=createDispatchAdapter({pool,authenticator,eligibilityAdapter,verifyAvailability,availabilitySeconds:a.availabilitySeconds,assignmentSeconds:a.assignmentSeconds,clock,isPaused});
  const rulesAdapter=createFareRulesAdapter({authority:trust.fareRules,resolveRules:call('fareRules'),clock});
  const viabilityAdapter=createPickupViabilityAdapter({pickupAuthority:trust.pickup,subsidyAuthority:trust.subsidy,resolvePickup:call('pickup'),resolveSubsidy:call('subsidy'),clock});
  const quote=createQuoteService({pool,authenticator,locationService:location,privateStore,rulesAdapter,viabilityAdapter,quoteSeconds:a.quoteSeconds,clock,isPaused});
- const authority=createPayAuthority({config:a.pay,authorities:Object.fromEntries(payMethods.map(x=>[x,trust['pay_'+x]])),resolvers:Object.fromEntries(payMethods.map(x=>[x,call('pay_'+x)])),clock});
+ const authority=createPayAuthority({config:a.pay,authorities:Object.fromEntries(payMethods.map(x=>[x,trust['pay_'+x]])),resolvers:Object.fromEntries(payMethods.map(x=>[x,call('pay_'+x)])),verifyWalletBinding:registry?.wallet,clock});
  const payment=createPaymentService({pool,authenticator,authority,clock,isPaused});
  const trip=createTripService({authenticator,store:tripStore,eligibilityAdapter,privateLocationStore:privateStore,dispatchAdapter:dispatch,quoteService:quote,paymentService:payment,clock,isPaused});
  const safety=createSafetyService({pool,store:tripStore,authenticator,paymentService:payment,clock});
@@ -111,7 +119,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   // No trip creation or financial write path may be enabled through the isolated composition.
   // Read-only payment projections and safe existing trip recovery remain subject to canonical auth.
   if(request.method!=='GET'&&(path==='/v1/rideshare/trips'||/^\/v1\/rideshare\/trips\/[^/]+\/payments(?:\/|$)/.test(path))){
-   if(!/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(request.headers.get('authorization')??''))return reply(401,'BEARER_REQUIRED');
+   if(!bearerPattern.test(request.headers.get('authorization')??''))return reply(401,'BEARER_REQUIRED');
    return reply(403,'EXTERNAL_ADMISSION_REQUIRED');
   }
   return actual(request);
@@ -121,7 +129,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
    const db=await assessReadiness(pool,{minimumMigrations:16});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
-   const result=await Promise.all(Object.values(clients).map(c=>c.ready()));
+   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[])]);
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }

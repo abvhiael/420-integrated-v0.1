@@ -98,7 +98,7 @@ export function createAuthenticator({identity, sessionAuthority, resolveSession,
       const tokenDigest = ownerContext?.tokenDigest??createHash('sha256').update(token).digest('hex');
       let signedStatus;
       try { signedStatus = await resolveSession(Object.freeze({nonce, tokenDigest, subject: access.sub,
-        sessionId: access.sessionId, deviceId: access.deviceId, accountId: access.accountId})); }
+        sessionId: access.sessionId, deviceId: access.deviceId, accountId: access.accountId,...(ownerContext?{recoveryEpoch:access.recoveryEpoch}:{})})); }
       catch { deny('SESSION_AUTHORITY_UNAVAILABLE', 503); }
       if(requireAdmission)await requireAdmission();
       if(ownerContext){const latest=await ownerIdentity.verify(ownerContext);access.exp=Math.min(access.exp,latest.expiresAt);}

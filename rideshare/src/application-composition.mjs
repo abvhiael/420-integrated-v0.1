@@ -77,7 +77,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const tripStore=createPostgresTripStore(pool);
  const privateStore=createPrivateLocationStore(pool,{keys:Object.fromEntries(Object.entries(a.locationKeys).map(([k,v])=>[k,Buffer.from(v,'base64')])),activeKey:a.activeLocationKey,retentionSeconds:a.locationRetentionSeconds,clock});
  const routingAdapter=createLocationRoutingAdapter({authority:trust.location,resolveRoute:call('location'),clock});
- const location=createLocationService({authenticator,tripStore,privateStore,routingAdapter,clock});
+ const location=createLocationService({authenticator,tripStore,privateStore,routingAdapter,clock,verifyDriver:(trip,principal)=>eligibilityAdapter.admissionFor(trip,{action:'start',expectedRevision:trip.revision},principal)});
  const eligibilityAdapter=createEligibilityAdapter({driverRegistry:trust.driverRegistry,vehicleRegistry:trust.vehicleRegistry,transportAuthority:trust.transport,
   resolveDriver:call('driverRegistry'),resolveVehicle:call('vehicleRegistry'),resolveTransport:call('transport'),routeScopeFor:location.routeScopeFor,clock});
  const verifyAvailability=createAvailabilityVerifier({sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});

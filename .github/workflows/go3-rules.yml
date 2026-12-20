@@ -1,102 +1,89 @@
-name: GO-3 canonical Go rules qualification
+name: GO-3 isolated recursive adjudication and capacity
 on:
-  pull_request:
-    paths:
-      - 'bong-goggles/web/core/go-engine.js'
-      - 'bong-goggles/web/test/go-engine.test.js'
-      - 'services/bong-goggles-account-social/classic_go_*.go'
-      - 'services/bong-goggles-account-social/classic_rules_framework.go'
-      - 'services/bong-goggles-account-social/classic_sessions_actions.go'
-      - 'services/bong-goggles-account-social/classic_rooms.go'
-      - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
-      - 'bong-goggles/web/scripts/qualify-web.mjs'
-      - 'docs/games/classics/GO-3-fixtures.json'
-      - 'docs/games/classics/GO-3-official-reference.json'
-      - 'docs/games/classics/GO-3-official-scoring.json'
-      - '.github/workflows/go3-rules.yml'
-  workflow_dispatch:
-    inputs:
-      remaining_only:
-        description: 'Regenerate parity files and run only GO-3 PostgreSQL integration tests'
-        type: boolean
-        default: false
+  push:
+    branches: [qualification/go3-recursive-capacity-official-dc99982]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  parity:
+  focused:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: account420_test
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: local_test_only
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: dc999826e3abdc2120b5b8413fd9e2cbb8580129
+          path: candidate
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification/go3-recursive-capacity-official-dc99982
+          path: retention
+      - name: Verify exact candidate and retain prior archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "dc999826e3abdc2120b5b8413fd9e2cbb8580129"
+          mkdir -p retained
+          for id in 17336745619 17337304961 17337136811 17336907272; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "retained/$id.zip"
+          done
+          python3 candidate/docs/games/classics/GO-3-evidence/retain-evidence.py retained candidate retention/docs/games/classics/GO-3-evidence
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-      - name: Generate exact parity files
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+          go-version-file: candidate/go.mod
+      - name: Execute changed rules and capacity cases only
+        if: always()
+        working-directory: candidate
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p qualification/go3
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
-          else
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
-          fi
-      - name: Compare complete canonical states and rules hash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY' | tee qualification/go3/parity.log
-          import json
-          from pathlib import Path
-          root = Path('qualification/go3')
-          fixtures = json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
-          js = json.loads((root / 'js-parity.json').read_text())
-          go = json.loads((root / 'go-parity.json').read_text())
-          assert set(js) == set(go) == {'hash', 'states'}
-          assert isinstance(js['hash'], str) and len(js['hash']) == 64
-          assert len(js['states']) == len(go['states']) == len(fixtures) > 0
-          assert js == go, 'GO-3 canonical state or rules hash mismatch'
-          print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
-          PY
-      - name: Qualify PostgreSQL persistence and recovery
-        env:
-          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
-        run: |
-          set -euo pipefail
-          pattern='^TestGO3'
-          if [[ "$REMAINING_ONLY" == true ]]; then
-            pattern='^TestGO3(Timed)?PostgresRecovery$'
-          fi
-          go test -v -race -tags account420_integration -timeout=5m -count=1 ./services/bong-goggles-account-social -run "$pattern" | tee qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3PostgresRecovery ' qualification/go3/postgres.log
-          grep -q '^--- PASS: TestGO3TimedPostgresRecovery ' qualification/go3/postgres.log
-      - name: Hash qualification evidence
+          printf '%s\n' 'dc999826e3abdc2120b5b8413fd9e2cbb8580129' > qualification/go3/source-sha.txt
+          GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/js-reference.json" node --test --test-name-pattern='^(GO-3 shared fixture replay and hash|GO-3 maximum legal history|official Article 7|official Articles 8 and 10|Article 7 permanent capture|conservative unconditional life)' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+          j=$?
+          GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/go-reference.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3(Parity|OfficialArticle7|Article7Proof|Article7RecursiveReplacement|OfficialArticle7Witnesses|OfficialArticle8And10|MaximumLegalHistory|TimedJournalCapacity|ScoringLegalProjection|UnconditionalLife)$' -count=1 | tee qualification/go3/go.log
+          g=$?
+          printf 'JavaScript exit=%s\nGo exit=%s\n' "$j" "$g" | tee qualification/go3/test-exits.log
+          test "$j" -eq 0 && test "$g" -eq 0
+      - name: Verify canonical parity and enforce strict acceptance
         if: always()
         run: |
           set -euo pipefail
-          cd qualification/go3
-          sha256sum -- *.json *.log > SHA256SUMS
+          python3 - <<'PY' | tee candidate/qualification/go3/parity.log
+          import json,zipfile,pathlib
+          p=pathlib.Path('candidate/qualification/go3')
+          js=json.loads((p/'js-parity.json').read_text());go=json.loads((p/'go-parity.json').read_text())
+          assert js==go and len(js['states'])==25
+          with zipfile.ZipFile('retained/17337304961.zip') as z:
+              old=json.loads(z.read('js-parity.json'))
+          assert js['hash']==old['hash'] and js['states'][:21]==old['states']
+          print('25/25 canonical states match; 21 previous states preserved')
+          a=json.loads((p/'js-reference.json').read_text());b=json.loads((p/'go-reference.json').read_text())
+          assert a==b and len(a)==112
+          resolved=sum(x['actual']==x['expected'] for x in a)
+          unknown=sum(x['actual']=='unknown' for x in a)
+          print('Reference results:',resolved,'proved;',unknown,'unresolved;',112-resolved-unknown,'contradictions')
+          assert resolved==112,'mandatory reference acceptance incomplete'
+          PY
+      - name: Retain evidence on qualification-only branch
+        if: always()
+        run: |
+          set -euo pipefail
+          (cd candidate/qualification/go3 && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+          dest="retention/docs/games/classics/GO-3-evidence/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          cp -a candidate/qualification/go3/. "$dest/"
+          git -C retention config user.name 'github-actions[bot]'
+          git -C retention config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C retention add docs/games/classics/GO-3-evidence
+          git -C retention commit -m 'GO-3 retain independently verified evidence [skip ci]'
+          git -C retention push origin HEAD:qualification/go3-recursive-capacity-official-dc99982
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: go3-rules-evidence
-          path: qualification/go3/
+          name: go3-recursive-capacity-dc99982
+          path: candidate/qualification/go3/

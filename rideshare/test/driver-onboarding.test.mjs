@@ -28,9 +28,11 @@ test('expired, unknown, accessor-backed or duplicated documents rejected',()=>{
  assert.throws(()=>validateOnboarding({...input,documents:[Object.defineProperty({},'kind',{get(){throw Error('getter')},enumerable:true})]}));
 });
 test('approval remains external: driver submissions cannot self-approve or revoke',async()=>{
- const f=fixture();f.data.set('driver_a',{status:'APPROVED',revision:1,documents:[],vehicleId:'vehicle_a'});
+ const f=fixture();f.data.set('driver_a',{status:'APPROVED',revision:1,documents:[],vehicleId:'vehicle_a',accountId:'account_a'});
  await assert.rejects(f.service.submit('good',{...input,expectedRevision:1}),e=>e.code==='EXTERNAL_REVIEW_REQUIRED');
  await assert.rejects(f.service.submit('good',{...input,status:'APPROVED'}));
 });
 
 test('expired document cannot be submitted for review',async()=>{const f=fixture();await assert.rejects(f.service.submit('good',{...input,documents:[{kind:'licence',privateRef:'p',expiresAt:1}]}),e=>e.code==='DOCUMENT_EXPIRED');});
+
+test('persisted foreign account cannot read or update another driver onboarding',async()=>{const f=fixture();f.data.set('driver_a',{status:'PENDING',revision:1,documents:[],vehicleId:'vehicle_a',accountId:'foreign'});await assert.rejects(f.service.read('good','driver_a'),e=>e.code==='ONBOARDING_SCOPE_DENIED');await assert.rejects(f.service.submit('good',{...input,expectedRevision:1}),e=>e.code==='ONBOARDING_SCOPE_DENIED');assert.equal(f.mutations,0)});

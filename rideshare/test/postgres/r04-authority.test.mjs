@@ -35,7 +35,7 @@ test('real independent restricted grant store and durable transaction rollback o
  const identity={issuer:'https://identity.example/',audience:'liftd-api',keys:{v1:identityKeys.publicKey.export({type:'spki',format:'pem'})}};
  const signer=createSessionGrantAuthority({config:{issuer:trust.issuer,kid:'v1',privateKey:keys.privateKey.export({type:'pkcs8',format:'pem'}),publicKeyDigest:authorityDigest(trust)},pool,identityOwner,registry});
  assert.equal(await signer.ready(),true);
- const raw=createAuthenticator({identity,sessionAuthority:trust,ownerIdentity,requireAdmission:registry.require,resolveSession:signer.status});
+ const raw=createAuthenticator({identity,sessionAuthority:trust,ownerIdentity:identityOwner,requireAdmission:registry.require,resolveSession:signer.status});
  const scope={action:'account.preferences',resource:'account:'+subject};
  await assert.rejects(()=>raw.authorize(token,scope),e=>e.code==='PERMISSION_DENIED');
  const grants=[{role:'rider',actions:['account.preferences'],resource:scope.resource,expiresAt:now()+200,revoked:false},

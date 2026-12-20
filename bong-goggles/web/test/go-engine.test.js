@@ -236,6 +236,16 @@ test('Article 7 proved death must be marked before Article 8/10 score acceptance
  assert.deepEqual(classifyTerritory(s).removed,[58]);
  assert.deepEqual(classifyTerritory(s).scores,[682,13]);
  s=apply(s,f.actions.at(-2));assert.deepEqual(s.accepted,[true,false]);
+ // A spurious seki proposal may be toggled, but never finalized or
+ // allowed to erase territory or make a proved dead stone nonremovable.
+ const falseSeki=apply(s,{type:'seki',actor:2,point:0});
+ assert.deepEqual(falseSeki.accepted,[false,false]);
+ assert.deepEqual(classifyTerritory(falseSeki),classifyTerritory(s));
+ assert.equal(article7ScoringReview(falseSeki).find(x=>x.point===0).conflict,true);
+ for(const actor of [1,2])assert.throws(()=>apply(falseSeki,{type:'accept',actor}),/article 7 scoring contradiction/);
+ const restored=apply(falseSeki,{type:'seki',actor:1,point:0});
+ assert.deepEqual(article7ScoringReview(restored).map(x=>x.conflict),[false,false]);
+ assert.deepEqual(restored.accepted,[false,false]);
  const unmarked=apply(s,{type:'dead',actor:2,point:58});
  assert.deepEqual(unmarked.accepted,[false,false]);
  assert.throws(()=>apply(unmarked,{type:'accept',actor:2}));
@@ -270,4 +280,13 @@ test('Article 7 occupation continuation uses exact board and bounded work',async
  assert.ok(shared.work<=shared.limit);
  assert.equal(article7OccupationFrom(m,[0n,0x1c87n],0,[0n,0n],{work:0,limit:0,good:new Set()}),false);
  assert.equal(article7OccupationFrom(null,[0n,0n],0,[0n,0n]),false);
+});
+
+// Conditional Article 8/10 examples: real seki annotations do not alter
+// territory, and false seki annotations cannot suppress valid territory.
+test('Article 8 seki annotations cannot override derived classification',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-scoring.json',import.meta.url)));
+ for(const f of corpus.positions){const s=structuredClone(create());f.rows.forEach((r,y)=>[...r].forEach((v,x)=>s.board[y*19+x]=v==='B'?1:v==='W'?2:0));s.dead=f.dead.slice();const base=classifyTerritory(s);
+  for(const p of [0,1,2,3,4,5,19,20,21,22,23,38,39,40,41,42,57,58]){if(!s.board[p]||s.dead.includes(p))continue;s.seki=group(s.board,p).stones;assert.deepEqual(classifyTerritory(s),base,f.id+' '+p);}
+ }
 });

@@ -41,10 +41,33 @@ func TestGO3AuthoritativeScoreAcceptance(t *testing.T){
   frame,e=a.decode(raw);if e!=nil{t.Fatal(e)};s,e=goAdapterDecode(frame);if e!=nil{t.Fatal(e)}
   if got:=classifyGoTerritory(s);!reflect.DeepEqual(got.Removed,[]int{58})||!reflect.DeepEqual(got.Scores,[]int{682,13}){t.Fatal("Article 8/10",got)}
   first,_,_,_,e:=a.Apply(raw,0,json.RawMessage("{\"type\":\"accept\"}"));if e!=nil{t.Fatal(e)}
+  falseMark:=json.RawMessage("{\"type\":\"seki\",\"point\":0}")
+  falseSeki,_,_,_,e:=a.Apply(first,1,falseMark);if e!=nil{t.Fatal("seki proposal",e)}
+  ff,e:=a.decode(falseSeki);if e!=nil{t.Fatal(e)};fs,e:=goAdapterDecode(ff);if e!=nil{t.Fatal(e)}
+  if !reflect.DeepEqual(fs.Accepted,[]bool{false,false}){t.Fatal("seki proposal retained approval")}
+  if !reflect.DeepEqual(classifyGoTerritory(fs),classifyGoTerritory(s)){t.Fatal("false seki altered derived score")}
+  if reviews:=goArticle7ScoringReview(fs);len(reviews)==0||reviews[0].Point!=0||!reviews[0].Conflict{t.Fatal("unsupported seki not flagged",reviews)}
+  for seat:=0;seat<2;seat++{
+   legal,e:=a.LegalActions(falseSeki,seat);if e!=nil{t.Fatal(e)};toggle:=false
+   for _,m:=range legal{var move goSubmitted;if e=json.Unmarshal(m,&move);e!=nil{t.Fatal(e)};if move.Type=="accept"{t.Fatal("false seki projected as acceptable")};if move.Type=="seki"&&move.Point!=nil&&*move.Point==0{toggle=true}}
+   if !toggle{t.Fatal("seki correction unavailable")}
+   if _,_,_,_,e=a.Apply(falseSeki,seat,json.RawMessage("{\"type\":\"accept\"}"));e==nil{t.Fatal("unsupported seki accepted")}
+  }
+  restored,_,_,_,e:=a.Apply(falseSeki,0,falseMark);if e!=nil{t.Fatal(e)}
+  rf,e:=a.decode(restored);if e!=nil{t.Fatal(e)};rs,e:=goAdapterDecode(rf);if e!=nil{t.Fatal(e)}
+  if !reflect.DeepEqual(rs.Accepted,[]bool{false,false}){t.Fatal("correction retained approval")};for _,r:=range goArticle7ScoringReview(rs){if r.Conflict{t.Fatal("correction not accepted",r)}}
   unmarked,_,_,_,e:=a.Apply(first,1,m);if e!=nil{t.Fatal(e)};frame,e=a.decode(unmarked);if e!=nil{t.Fatal(e)};s,e=goAdapterDecode(frame);if e!=nil||!reflect.DeepEqual(s.Accepted,[]bool{false,false}){t.Fatal("approval invalidation",e)}
   if _,_,_,_,e=a.Apply(unmarked,1,json.RawMessage("{\"type\":\"accept\"}"));e==nil{t.Fatal("unmarked death accepted")}
   raw,_,_,_,e=a.Apply(first,1,json.RawMessage("{\"type\":\"accept\"}"));if e!=nil{t.Fatal(e)}
   frame,e=a.decode(raw);if e!=nil{t.Fatal(e)};s,e=goAdapterDecode(frame);if e!=nil||s.Phase!="finished"||!reflect.DeepEqual(s.Scores,[]int{682,13})||s.Board[58]!=2||!reflect.DeepEqual(s.Captures,[]int{0,0}){t.Fatal("final score",e,s.Scores)}
   return
  };t.Fatal("missing authoritative scoring fixture")
+}
+
+func TestGO3DerivedSekiClassification(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Dead []int}}
+ data,e:=os.ReadFile("../../docs/games/classics/GO-3-official-scoring.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(data,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{s,e:=NewGoState(0,13,0);if e!=nil{t.Fatal(e)};for y,row:=range f.Rows{for x,v:=range row{if v=='B'{s.Board[y*19+x]=1}else if v=='W'{s.Board[y*19+x]=2}}};s.Dead=append([]int{},f.Dead...);base:=classifyGoTerritory(s)
+  for _,p:=range []int{0,1,2,3,4,5,19,20,21,22,23,38,39,40,41,42,57,58}{if s.Board[p]==0||goHas(s.Dead,p){continue};s.Seki,_=goGroup(s.Board,p);if got:=classifyGoTerritory(s);!reflect.DeepEqual(got,base){t.Fatal("seki annotation changed derived score",f.ID,p)}}
+ }
 }

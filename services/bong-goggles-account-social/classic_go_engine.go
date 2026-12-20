@@ -29,7 +29,7 @@ func classifyGoTerritory(s GoState)GoTerritory{
   groups:=make([][]int,361);for p,c:=range b{if c!=0&&groups[p]==nil{g,_:=goGroup(b,p);for _,x:=range g{groups[x]=g}}}
   seki:=make([]bool,361)
   mark:=func(p int){if b[p]!=0&&!dead[p]{for _,x:=range groups[p]{if !dead[x]{seki[x]=true}}}}
-  for _,p:=range s.Seki{mark(p)}
+  // Article 8 derives seki from dame; a proposed mark cannot alter territory.
   seen:=make([]bool,361);regions:=[]goRegion{}
   for p,c:=range b{if c!=0||seen[p]{continue}
    q:=[]int{p};seen[p]=true;border:=[]int{};boundary:=make([]bool,361);colors:=[3]bool{};invalid:=false
@@ -109,11 +109,12 @@ func goConfirmationPlacement(board []int,actor,p int,bans []int)(GoState,error){
 // promoted to a proof and remains eligible for bilateral agreement.
 type goArticle7Review struct{Point int;Status string;Conflict bool}
 func goArticle7ScoringReview(s GoState)[]goArticle7Review{
- fixed:=goUnconditionalAlive(s.Board);out:=[]goArticle7Review{}
+ fixed:=goUnconditionalAlive(s.Board);out:=[]goArticle7Review{};var cells []int
+ if len(s.Seki)>0{cells=classifyGoTerritory(s).Cells}
  for p,c:=range s.Board{
   if c==0{continue};g,_:=goGroup(s.Board,p);if g[0]!=p{continue}
   status:=goArticle7Proof(s.Board,p,fixed);conflict:=false
-  for _,q:=range g{if status=="dead"&&(!goHas(s.Dead,q)||goHas(s.Seki,q))||status=="alive"&&goHas(s.Dead,q){conflict=true;break}}
+  for _,q:=range g{if status=="dead"&&(!goHas(s.Dead,q)||goHas(s.Seki,q))||status=="alive"&&goHas(s.Dead,q)||cells!=nil&&goHas(s.Seki,q)&&cells[q]!=2+s.Board[q]{conflict=true;break}}
   out=append(out,goArticle7Review{p,status,conflict})
  }
  return out

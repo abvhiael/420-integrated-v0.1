@@ -19,7 +19,8 @@ export function classifyTerritory(s){
   const b=s.board.slice();for(const p of removed)b[p]=0;
   const groups=Array(361);for(let p=0;p<361;p++)if(b[p]&&!groups[p]){const g=group(b,p).stones;for(const x of g)groups[x]=g}
   const seki=new Set(),mark=p=>{if(b[p]&&!dead.has(p))for(const x of groups[p])if(!dead.has(x))seki.add(x)};
-  for(const p of s.seki)mark(p);
+  // Article 8: seki is derived from dame adjoining living groups.
+  // A proposed seki mark cannot manufacture dame or remove territory.
   const seen=new Set(),regions=[];
   for(let p=0;p<361;p++){if(b[p]||seen.has(p))continue;const points=[p],border=new Set(),colors=new Set();let invalid=false;seen.add(p);
    for(const x of points)for(const n of adj(x)){if(!b[n]){if(!seen.has(n)){seen.add(n);points.push(n)}}else if(!border.has(n)){border.add(n);if(dead.has(n))invalid=true;else colors.add(b[n])}}
@@ -603,11 +604,14 @@ export function article7OccupationFrom(m,initial,actor,bans,shared=null){
 // agreement and hypothetical confirmation under Article 9.
 export function article7ScoringReview(s){
  const established=unconditionalAlive(s.board),dead=new Set(s.dead),seki=new Set(s.seki),out=[];
+ const cells=seki.size?classifyTerritory(s).cells:null;
  for(let p=0;p<361;p++){
   if(!s.board[p])continue;
   const g=group(s.board,p).stones;if(g[0]!==p)continue;
   const status=article7Proof(s.board,p,established);
-  const conflict=status==='dead'?g.some(x=>!dead.has(x)||seki.has(x)):status==='alive'&&g.some(x=>dead.has(x));
+  const statusConflict=status==='dead'?g.some(x=>!dead.has(x)||seki.has(x)):status==='alive'&&g.some(x=>dead.has(x));
+  const sekiConflict=cells!==null&&g.some(x=>seki.has(x)&&cells[x]!==2+s.board[x]);
+  const conflict=statusConflict||sekiConflict;
   out.push({point:p,status,conflict});
  }
  return out;

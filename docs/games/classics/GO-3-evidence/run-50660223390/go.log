@@ -1,0 +1,17 @@
+=== RUN   TestGO3ScoringLegalProjection
+--- PASS: TestGO3ScoringLegalProjection (0.03s)
+=== RUN   TestGO3AuthoritativeScoreAcceptance
+--- PASS: TestGO3AuthoritativeScoreAcceptance (0.08s)
+=== RUN   TestGO3Parity
+--- PASS: TestGO3Parity (0.02s)
+=== RUN   TestGO3OfficialArticle7
+    classic_go_engine_test.go:55: Article 7 reference coverage 112 proven 57 unknown 55 conflicts 0
+    classic_go_engine_test.go:56: 55 mandatory official reference assertions remain unresolved
+--- FAIL: TestGO3OfficialArticle7 (24.09s)
+=== RUN   TestGO3BestFirstProof
+--- PASS: TestGO3BestFirstProof (0.23s)
+=== RUN   TestGO3StrictReplacementProof
+--- PASS: TestGO3StrictReplacementProof (0.59s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	25.051s
+FAIL

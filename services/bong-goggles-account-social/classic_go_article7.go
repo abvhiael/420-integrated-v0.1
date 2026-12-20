@@ -1,8 +1,10 @@
 package social
 
+import ("sort";"strconv";"strings")
+
 // Article 7 local proof. Established stones are independently living
 // boundaries, never client assertions. Unknown is not a death verdict.
-func goArticle7Proof(board []int, p int, established []bool) string {
+func goArticle7GraphProof(board []int, p int, established []bool) string {
  if !goPointValid(p)||board[p]==0{return "unknown"}
  if established[p]{return "alive"}
  color:=board[p];region:=[]int{p};seen:=map[int]bool{p:true}
@@ -90,3 +92,79 @@ func goArticle7Proof(board []int, p int, established []bool) string {
 }
 
 func goArticle7Status(board []int,p int)string{return goArticle7Proof(board,p,goUnconditionalAlive(board))}
+
+// Bounded finite tactical proof; all opponent responses are considered.
+// Exhaustion and unresolved cycles remain unknown.
+func goArticle7Proof(board []int,p int,fixed []bool)string{
+ result:=goArticle7GraphProof(board,p,fixed)
+ if result!="unknown"{return result}
+ return goArticle7TacticalProof(board,p,fixed)
+}
+func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
+ if !goPointValid(p)||board[p]==0{return "unknown"}
+ color:=board[p];region:=[]int{p};seen:=map[int]bool{p:true}
+ for i:=0;i<len(region);i++{for _,n:=range goAdj(region[i]){if !fixed[n]&&!seen[n]{seen[n]=true;region=append(region,n);if len(region)>60{return "unknown"}}}}
+ sort.Ints(region)
+ stable:=func(b []int,p int)bool{
+  if b[p]!=color{return false}
+  stones,lib:=goGroup(b,p);set:=map[int]bool{}
+  for _,x:=range stones{if fixed[x]{return true};set[x]=true}
+  eyes:=0;for _,x:=range lib{all:=true;for _,n:=range goAdj(x){if !set[n]{all=false;break}};if all{eyes++;if eyes>=2{return true}}};return false
+ }
+ type moveResult struct{board []int;removed []int;ko int}
+ tryPlace:=func(b []int,c,p int)*moveResult{
+  s:=GoState{Board:b,Turn:c,Ko:-1,Captures:[]int{0,0}}
+  if goPlace(&s,p)!=nil{return nil};removed:=[]int{}
+  for _,x:=range region{if b[x]==3-c&&s.Board[x]==0{removed=append(removed,x)}}
+  // Fixed groups cannot be captured under the closed-region assumptions.
+  for x,v:=range fixed{if v&&s.Board[x]!=b[x]{return nil}}
+  return &moveResult{s.Board,removed,s.Ko}
+ }
+ // The unavailable-point mask deliberately tests ordinary physical legality,
+ // not the hypothetical ban or the fixed-boundary assumption.
+ legal:=func(b []int,c,p int)bool{s:=GoState{Board:b,Turn:c,Ko:-1,Captures:[]int{0,0}};return goPlace(&s,p)==nil}
+ type state struct{b []int;turn int;bans [2][]int}
+ type move struct{s state;p,priority int}
+ copyBans:=func(b [2][]int)[2][]int{return [2][]int{append([]int{},b[0]...),append([]int{},b[1]...)}}
+ asList:=func(a []int)string{var b strings.Builder;for i,n:=range a{if i>0{b.WriteByte(',')};b.WriteString(strconv.Itoa(n))};return b.String()}
+ stateKey:=func(s state)string{var b strings.Builder;for _,x:=range region{b.WriteByte(byte('0'+s.b[x]))};return b.String()+":"+strconv.Itoa(s.turn)+":"+asList(s.bans[0])+";"+asList(s.bans[1])}
+ moves:=func(s state,target int,goal []int)[]move{
+  out:=[]move{};lib:=[]int{};if target>=0&&s.b[target]==color{_,lib=goGroup(s.b,target)}
+  for _,p:=range region{
+   if goHas(s.bans[s.turn-1],p){bans:=copyBans(s.bans);bans[s.turn-1]=[]int{};for _,x:=range s.bans[s.turn-1]{if x!=p{bans[s.turn-1]=append(bans[s.turn-1],x)}};priority:=0;if goHas(lib,p){priority=4};out=append(out,move{state{s.b,3-s.turn,bans},-1,priority});continue}
+   a:=tryPlace(s.b,s.turn,p);if a==nil{continue}
+   bans:=copyBans(s.bans);if a.ko>=0&&!goHas(bans[2-s.turn],a.ko){bans[2-s.turn]=append(bans[2-s.turn],a.ko);sort.Ints(bans[2-s.turn])}
+   priority:=len(a.removed)*10;if goHas(a.removed,target){priority+=100};if goHas(lib,p){priority+=8};if goHas(goal,p){priority+=5};if s.turn==color&&stable(a.board,p){priority+=50}
+   out=append(out,move{state{a.board,3-s.turn,bans},p,priority})
+  }
+  out=append(out,move{state{s.b,3-s.turn,s.bans},-1,-1})
+  sort.SliceStable(out,func(i,j int)bool{if out[i].priority!=out[j].priority{return out[i].priority>out[j].priority};return out[i].p<out[j].p})
+  return out
+ }
+ work:=0;const limit=2048;memo:=map[string]int{};stack:=map[string]bool{}
+ var read func(state,int,[]int,int)int
+ read=func(s state,target int,goal []int,depth int)int{
+  work++;if work>limit{return 0}
+  if target>=0&&stable(s.b,target){return 1};if depth==0{return 0}
+  k:=stateKey(s)+":"+strconv.Itoa(target)+":"+asList(goal);mk:=k+":"+strconv.Itoa(depth)
+  if v,ok:=memo[mk];ok{return v};if stack[k]{return 0};stack[k]=true
+  defer delete(stack,k)
+  defender:=s.turn==color;result:=1;if defender{result=-1}
+  next:=moves(s,target,goal)
+  if target<0{possible:=false;for _,p:=range region{if tryPlace(s.b,color,p)!=nil{possible=true;break}};if !possible{memo[mk]=-1;return -1}}
+  for _,e:=range next{
+   v:=0
+   if target>=0{
+    if e.s.b[target]==color{v=read(e.s,target,nil,depth-1)}else{mask:=[]int{};for _,x:=range region{if s.b[x]!=0||!legal(s.b,color,x){mask=append(mask,x)}};v=read(e.s,-1,mask,depth-1)}
+   }else if defender&&e.p>=0&&goHas(goal,e.p){
+    if stable(e.s.b,e.p){v=1}else{v=read(e.s,e.p,nil,depth-1)}
+    if v!=1{w:=read(e.s,-1,goal,depth-1);if w>v{v=w}}
+   }else{v=read(e.s,-1,goal,depth-1)}
+   if (defender&&v==1)||(!defender&&v == -1){result=v;break}
+   if v==0{result=0};if work>limit{result=0;break}
+  }
+  memo[mk]=result;return result
+ }
+ for depth:=1;depth<=8&&work<limit;depth++{v:=read(state{b:board,turn:3-color},p,nil,depth);if v==1{return "alive"};if v == -1{return "dead"}}
+ return "unknown"
+}

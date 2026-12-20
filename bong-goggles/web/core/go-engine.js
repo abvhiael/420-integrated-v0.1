@@ -86,7 +86,7 @@ function confirm(s,a){const c=a.actor,t=a.type;need(c===s.confirmationTurn,'conf
 // Article 7 proof in a region enclosed by independently living stones.
 // Ordinary passes never clear a ko ban. A capture is not a death proof:
 // a newly legal replacement is evaluated by the same life predicate.
-export function article7Proof(board,p,established=unconditionalAlive(board)){
+function article7GraphProof(board,p,established=unconditionalAlive(board)){
  if(!point(p)||!board[p])return 'unknown';
  if(established[p])return 'alive';
  const color=board[p],region=[p],seen=new Set(region);
@@ -151,5 +151,79 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
    upper=next;if(!upper[index.get(p)][0])return 'dead';if(!changed)break;
   }
  }catch{return 'unknown'}
+ return 'unknown';
+}
+
+// A second, bounded AND/OR reading path finds finite tactical proofs in
+// regions too large for complete graph enumeration. Unproved branches,
+// repeated states and exhausted work are unknown, never decisive verdicts.
+export function article7Proof(board,p,established=unconditionalAlive(board)){
+ const graph=article7GraphProof(board,p,established);
+ return graph==='unknown'?article7TacticalProof(board,p,established):graph;
+}
+function article7TacticalProof(board,p,fixed){
+ if(!point(p)||!board[p])return 'unknown';
+ const color=board[p],region=[p],seen=new Set(region);
+ for(const x of region)for(const n of adj(x))if(!fixed[n]&&!seen.has(n)){seen.add(n);region.push(n);if(region.length>60)return 'unknown'}
+ region.sort((a,b)=>a-b);
+ const stable=(b,p)=>{
+  if(b[p]!==color)return false;
+  const g=group(b,p);
+  if(g.stones.some(x=>fixed[x]))return true;
+  const stones=new Set(g.stones);let eyes=0;
+  for(const x of g.liberties)if(adj(x).every(n=>stones.has(n))&&++eyes>=2)return true;
+  return false;
+ };
+ const tryPlace=(b,c,p)=>{try{return placement({board:b,turn:c,ko:-1},p)}catch{return null}};
+ let work=0;const limit=2048,memo=new Map(),stack=new Set();
+ const stateKey=s=>region.map(x=>s.b[x]).join('')+':'+s.turn+':'+s.bans.map(x=>x.join(',')).join(';');
+ function moves(s,target,goal){
+  const out=[],lib=new Set(target>=0&&s.b[target]===color?group(s.b,target).liberties:[]);
+  for(const p of region){
+   if(s.bans[s.turn-1].includes(p)){
+    const bans=s.bans.map(x=>x.slice());bans[s.turn-1]=bans[s.turn-1].filter(x=>x!==p);
+    out.push({s:{b:s.b,turn:3-s.turn,bans},p:-1,priority:lib.has(p)?4:0});continue;
+   }
+   const a=tryPlace(s.b,s.turn,p);if(!a||a.removed.some(x=>fixed[x]))continue;
+   const bans=s.bans.map(x=>x.slice());
+   if(a.ko>=0&&!bans[2-s.turn].includes(a.ko)){bans[2-s.turn].push(a.ko);bans[2-s.turn].sort((x,y)=>x-y)}
+   const priority=(a.removed.includes(target)?100:0)+a.removed.length*10+(lib.has(p)?8:0)+(goal?.has(p)?5:0)+(s.turn===color&&stable(a.board,p)?50:0);
+   out.push({s:{b:a.board,turn:3-s.turn,bans},p,priority});
+  }
+  out.push({s:{b:s.b,turn:3-s.turn,bans:s.bans},p:-1,priority:-1});
+  return out.sort((a,b)=>b.priority-a.priority||a.p-b.p);
+ }
+ function read(s,target,goal,depth){
+  if(++work>limit)return 0;
+  if(target>=0&&stable(s.b,target))return 1;
+  if(depth===0)return 0;
+  const k=stateKey(s)+':'+target+':'+(goal?[...goal].join(','):'');
+  const mk=k+':'+depth;
+  if(memo.has(mk))return memo.get(mk);if(stack.has(k))return 0;
+  stack.add(k);
+  const defender=s.turn===color;let result=defender?-1:1;
+  const next=moves(s,target,goal);
+  if(target<0&&!region.some(p=>{const a=tryPlace(s.b,color,p);return a&&!a.removed.some(x=>fixed[x])})){
+   stack.delete(k);memo.set(mk,-1);return -1;
+  }
+  for(const e of next){
+   let v;
+   if(target>=0){
+    if(e.s.b[target]===color)v=read(e.s,target,null,depth-1);
+    else{const mask=new Set(region.filter(x=>s.b[x]||!tryPlace(s.b,color,x)));v=read(e.s,-1,mask,depth-1)}
+   }else if(defender&&e.p>=0&&goal.has(e.p)){
+    v=stable(e.s.b,e.p)?1:read(e.s,e.p,null,depth-1);
+    if(v!==1)v=Math.max(v,read(e.s,-1,goal,depth-1));
+   }else v=read(e.s,-1,goal,depth-1);
+   if((defender&&v===1)||(!defender&&v===-1)){result=v;break}
+   if(v===0)result=0;
+   if(work>limit){result=0;break}
+  }
+  stack.delete(k);memo.set(mk,result);return result;
+ }
+ for(let depth=1;depth<=8&&work<limit;depth++){
+  const v=read({b:board,turn:3-color,bans:[[],[]]},p,null,depth);
+  if(v===1)return 'alive';if(v===-1)return 'dead';
+ }
  return 'unknown';
 }

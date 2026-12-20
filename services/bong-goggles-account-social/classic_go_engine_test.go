@@ -263,3 +263,13 @@ func TestGO3SekiCollapseProof(t *testing.T){
   }
  }
 }
+
+func TestGO3ExactProofGraph(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{p,limit,want:=-1,0,"alive";switch f.ID{case "6":p,limit=1,20160;case "11B":p,limit=7,18796;case "25":p,limit,want=3,80832,"dead"};if p<0{continue}
+  b:=make([]int,361);fixed:=make([]bool,361);for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}};for _,q:=range f.Context{g,_:=goGroup(b,q);for _,n:=range g{fixed[n]=true}}
+  stats:=goArticle7ProofStats{};if got:=goArticle7BestFirstProofGraph(b,p,fixed,true,1024,&stats);got!=want||stats.Reused==0||stats.ClosedCycles==0||stats.Nodes>=limit{t.Fatal(f.ID,got,stats)}
+  if f.ID=="25"&&(stats.Deferred==0||goArticle7BestFirstProofGraph(b,p,fixed,true,0,nil)!="unknown"){t.Fatal("open replacement accepted")}
+ }
+}

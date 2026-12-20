@@ -352,7 +352,9 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
 // ancestor obligations of any homogeneous cycle.
 func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{return goArticle7BestFirstProofMode(board,p,fixed,false)}
 func goArticle7BestFirstProofMode(board []int,p int,fixed []bool,strictReplacement bool)string{return goArticle7BestFirstProofWithLimit(board,p,fixed,strictReplacement,1024)}
-func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictReplacement bool,obligationLimit int)string{
+type goArticle7ProofStats struct{Nodes,Expanded,Reused,ClosedCycles,Deferred int}
+func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictReplacement bool,obligationLimit int)string{return goArticle7BestFirstProofGraph(board,p,fixed,strictReplacement,obligationLimit,nil)}
+func goArticle7BestFirstProofGraph(board []int,p int,fixed []bool,strictReplacement bool,obligationLimit int,stats *goArticle7ProofStats)string{
  m:=goArticle7LocalModelMode(board,p,fixed,true);if m==nil||(strictReplacement&&len(m.bits)>30){return "unknown"}
  color,bits,start,root,spread,chain,move,stable,bound:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable,m.bound
  // A committed replacement capture introduces a recursive continuation.
@@ -362,28 +364,31 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
  type position struct{b,k [2]uint64;t int}
  type obligation struct{pos position;target,goal uint64}
  type continuation struct{pos position;goal uint64}
+ type proofKey struct{o obligation;choice bool}
+ type certificate struct{cycles map[proofKey]bool;external bool}
+ certified:=map[proofKey]int{}
  type proofResult struct{status string;deps []continuation;nodes int}
  type edge struct{b,k [2]uint64;bit,removed uint64}
  type ranked struct{edge;rank int}
  type node struct{
   b,k [2]uint64;t int;target,goal uint64
-  parent *node;choice,or,terminal bool;pn,dn,depth int;key obligation;children []*node;dep *continuation
+  parent *node;choice,or,terminal bool;pn,dn,depth int;key obligation;proof proofKey;cert certificate;children []*node;dep *continuation
  }
  solve:=func(initial *continuation)proofResult{
  nodes,expanded:=0,0;cache:=map[position][]edge{}
  min:=func(a,b int)int{if a<b{return a};return b};max:=func(a,b int)int{if a>b{return a};return b}
  newNode:=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,parent *node,choice bool)*node{
-  nodes++;if strictReplacement&&!choice&&target==0{goal&=^(chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]))};n:=&node{b:b,k:k,t:t,target:target,goal:goal,parent:parent,choice:choice,pn:1,dn:1,or:choice||t==color}
+  nodes++;if stats!=nil{stats.Nodes++};if target!=0&&!choice{g:=chain(b[color],target);if g!=0{target=g&-g}};if strictReplacement&&!choice&&target==0{goal&=^(chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]))};n:=&node{b:b,k:k,t:t,target:target,goal:goal,parent:parent,choice:choice,pn:1,dn:1,or:choice||t==color}
   if parent!=nil{n.depth=parent.depth+1}
-  survival:=target!=0
+  n.key=obligation{position{b,k,t},target,goal};n.proof=proofKey{n.key,choice};survival:=target!=0
   finish:=func(v int)*node{n.pn=inf;n.dn=inf;if v==1{n.pn=0}else if v == -1{n.dn=0};n.terminal=true;return n}
-  if n.depth>=maxDepth{return finish(0)};if choice{return n}
-  if survival&&stable(b,target){return finish(1)}
+  if v,ok:=certified[n.proof];ok{if stats!=nil{stats.Reused++};return finish(v)};if n.depth>=maxDepth{return finish(0)};if choice{return n}
+  if survival&&stable(b,target){certified[n.proof]=1;return finish(1)}
   if !survival{
-   possible:=false;if goal!=0{for i,bit:=range bits{if (b[0]|b[1])&bit==0&&move(b,color,i)!=nil{possible=true;break}}};if !possible{return finish(-1)}
+   possible:=false;if goal!=0{for i,bit:=range bits{if (b[0]|b[1])&bit==0&&move(b,color,i)!=nil{possible=true;break}}};if !possible{if !strictReplacement||goal!=0{certified[n.proof]=-1};return finish(-1)}
   }
-  n.key=obligation{position{b,k,t},target,goal};same:=true
-  for a:=parent;a!=nil;a=a.parent{if a.choice{continue};if (a.target!=0)!=survival{same=false};if a.key==n.key{v:=0;if same{v=-1;if survival{v=1}};return finish(v)}}
+  same:=true
+  for a:=parent;a!=nil;a=a.parent{if a.choice{continue};if (a.target!=0)!=survival{same=false};if a.key==n.key{v:=0;if same{v=-1;if survival{v=1};n.cert.cycles=map[proofKey]bool{a.proof:true}};return finish(v)}}
   if survival{libs:=mathbits.OnesCount64(spread(chain(b[color],target))&^(b[0]|b[1]));n.pn=max(1,4-libs);n.dn=max(1,libs)}else{n.pn=2;n.dn=1}
   return n
  }
@@ -392,6 +397,13 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
   if n.children==nil{return};pn,dn:=0,inf;if n.or{pn,dn=inf,0}
   for _,c:=range n.children{if n.or{pn=min(pn,c.pn);dn=min(inf,dn+c.dn)}else{pn=min(inf,pn+c.pn);dn=min(dn,c.dn)}}
   n.pn,n.dn=pn,dn
+  if pn!=0&&dn!=0{return}
+  // A solved tree node is a reusable graph certificate only after all
+  // ancestor-cycle dependencies in its winning strategy close. Strict
+  // replacement continuations remain external proof obligations.
+  want:=1;if dn==0{want=-1};cert:=certificate{cycles:map[proofKey]bool{}};existential:=n.or==(want==1)
+  for _,c:=range n.children{if (want==1&&c.pn!=0)||(want == -1&&c.dn!=0){continue};for d:=range c.cert.cycles{cert.cycles[d]=true};if c.cert.external||c.dep!=nil&&c.dep.goal!=0{cert.external=true};if existential{break}}
+  if cert.cycles[n.proof]&&stats!=nil{stats.ClosedCycles++};delete(cert.cycles,n.proof);n.cert=cert;if !cert.external&&len(cert.cycles)==0{certified[n.proof]=want}
  }
  moves:=func(b [2]uint64,t int,k [2]uint64)[]edge{
   s:=position{b,k,t};if x,ok:=cache[s];ok{return x};out:=[]edge{}
@@ -399,7 +411,7 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
   out=append(out,edge{b,k,0,0});if len(cache)<5000{cache[s]=out};return out
  }
  expand:=func(n *node){
-  expanded++;b,t,k,target,goal:=n.b,n.t,n.k,n.target,n.goal;survival:=target!=0;defender:=t==color
+  expanded++;if stats!=nil{stats.Expanded++};b,t,k,target,goal:=n.b,n.t,n.k,n.target,n.goal;survival:=target!=0;defender:=t==color
   if n.choice{nextGoal:=uint64(0);if strictReplacement{nextGoal=committedReplacement};n.children=[]*node{newNode(b,t,k,target,nextGoal,n,false),newNode(b,t,k,0,goal,n,false)};update(n);return}
   lib:=uint64(0);if survival{lib=spread(chain(b[color],target))&^(b[0]|b[1])};out:=[]ranked{}
   for _,e:=range moves(b,t,k){rank:=mathbits.OnesCount64(e.removed)*10;if e.removed&target!=0{rank+=1000};if lib&e.bit!=0{rank+=5};if defender&&survival&&stable(e.b,target){rank+=200};if !survival&&defender&&goal&e.bit!=0{rank+=200};if e.bit==0{if defender{rank++}else{rank--}};out=append(out,ranked{e,rank})}
@@ -411,7 +423,7 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
     child=newNode(e.b,1-t,e.k,0,0,n,false)
     next:=b[0]|b[1];for i,bit:=range bits{if next&bit==0&&move(b,color,i)==nil{next|=bit}}
     next&=^(chain(e.b[0],e.b[0]&bound[0])|chain(e.b[1],e.b[1]&bound[1]))
-    child.dep=&continuation{position{e.b,e.k,1-t},next}
+    child.dep=&continuation{position{e.b,e.k,1-t},next};child.cert.external=next!=0;if child.cert.external&&stats!=nil{stats.Deferred++}
    }else{
     if !maskReady{mask=b[0]|b[1];for i,bit:=range bits{if mask&bit==0&&move(b,color,i)==nil{mask|=bit}};maskReady=true};child=newNode(e.b,1-t,e.k,0,mask,n,false)
    }}else if defender&&e.bit!=0&&goal&e.bit!=0{child=newNode(e.b,1-t,e.k,e.bit,goal,n,true)}else{child=newNode(e.b,1-t,e.k,0,goal,n,false)}
@@ -420,11 +432,14 @@ func goArticle7BestFirstProofWithLimit(board []int,p int,fixed []bool,strictRepl
   update(n)
  }
  for rootNode.pn!=0&&rootNode.dn!=0&&nodes<maxNodes&&expanded<maxExpanded{
-  n:=rootNode
+  n:=rootNode;refreshed:=false
   for n.children!=nil{
+   // Refresh exact transpositions that were independently discharged
+   // after this tree edge was originally expanded.
+   for _,c:=range n.children{if c.terminal||c.pn==0||c.dn==0{continue};if v,ok:=certified[c.proof];ok{if stats!=nil{stats.Reused++};c.pn,c.dn=inf,inf;if v==1{c.pn=0}else{c.dn=0};c.terminal=true;c.children=nil;c.cert=certificate{}}};update(n);if n.pn==0||n.dn==0{for a:=n.parent;a!=nil;a=a.parent{update(a)};refreshed=true;break}
    var best *node;for _,c:=range n.children{if c.pn==inf&&c.dn==inf{continue};if best==nil||(n.or&&c.pn<best.pn)||(!n.or&&c.dn<best.dn){best=c}};if best==nil{break};n=best
   }
-  if n.children!=nil||n.terminal{break};expand(n);for a:=n.parent;a!=nil;a=a.parent{update(a)}
+  if refreshed{continue};if n.children!=nil||n.terminal{break};expand(n);for a:=n.parent;a!=nil;a=a.parent{update(a)}
  }
  status:="unknown";if rootNode.pn==0{status="alive"}else if rootNode.dn==0{status="dead"}
  if !strictReplacement||status!="dead"{return proofResult{status,nil,nodes}}

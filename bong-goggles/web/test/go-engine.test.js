@@ -304,3 +304,14 @@ test('Article 7 independent exterior support resolves dependent seki without boa
   }
  }
 });
+
+// The strict graph must reuse only independently closed certificates.
+test('Article 7 exact proof graph reuses closed cycles and retains open replacement obligations',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const [id,p,want,limit] of [['6',1,'alive',20160],['11B',7,'alive',18796],['25',3,'dead',80832]]){
+  const f=corpus.positions.find(x=>x.id===id),b=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  const stats={};assert.equal(article7BestFirstProof(b,p,fixed,true,1024,stats),want);assert.ok(stats.reused>0&&stats.closedCycles>0&&stats.nodes<limit);
+  if(id==='25'){assert.ok(stats.deferred>0);assert.equal(article7BestFirstProof(b,p,fixed,true,0),'unknown')}
+ }
+});

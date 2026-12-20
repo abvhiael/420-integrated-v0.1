@@ -410,28 +410,31 @@ export function article7RecursiveLocalProof(board,p,fixed){
 // proof/disproof numbers, and a mixed cycle is blocked, not adjudicated.
 // The tree retains ancestor identity rather than merging histories;
 // therefore a discharged cycle refers to a concrete ancestor obligation.
-export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obligationLimit=1024){
+export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obligationLimit=1024,stats=null){
  const m=article7LocalModel(board,p,fixed,true);if(!m||(strictReplacement&&m.bits.length>30))return 'unknown';
  const {color,bits,start,target:root,spread,chain,count,move,stable,bound}=m;
  // Separate each committed replacement into a finite capture proof.
  // Capturing it creates a recursive continuation obligation, which
  // must be discharged before the outer solver can certify death.
  const committedReplacement=-1n;
+ const certified=new Map();if(stats)Object.assign(stats,{nodes:0,expanded:0,reused:0,closedCycles:0,deferred:0});
  const INF=1000000000,maxNodes=strictReplacement?140000:bits.length<=30?100000:50000,maxDepth=bits.length<=30?120:100,maxExpanded=strictReplacement?28000:bits.length<=30?20000:10000;
  function solve(initial){
  let nodes=0,expanded=0;const cache=new Map();
  function key(b,t,k,target,goal){return b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal}
  function node(b,t,k,target,goal,parent,choice=false){
-  nodes++;
+  nodes++;if(stats)stats.nodes++;
+  if(target&&!choice){const g=chain(b[color],target);if(g)target=g&-g;}
   if(strictReplacement&&!choice&&!target)goal&=~(chain(b[0],b[0]&bound[0])|chain(b[1],b[1]&bound[1]));
   const n={b,t,k,target,goal,parent,choice,pn:1,dn:1,children:null,depth:parent?parent.depth+1:0,terminal:false,or:choice||t===color};
+  n.key=key(b,t,k,target,goal);n.proof=n.key+','+(choice?1:0);n.cycles=new Set();n.external=false;
   const survival=target!==0n;const finish=v=>{n.pn=v===1?0:INF;n.dn=v===-1?0:INF;n.terminal=true;return n};
+  if(certified.has(n.proof)){if(stats)stats.reused++;return finish(certified.get(n.proof))}
   if(n.depth>=maxDepth)return finish(0);
   if(choice)return n;
-  if(survival&&stable(b,target))return finish(1);
-  if(!survival&&(!goal||!bits.some((bit,i)=>!((b[0]|b[1])&bit)&&move(b,color,i))))return finish(-1);
-  n.key=key(b,t,k,target,goal);
-  let same=true;for(let a=parent;a;a=a.parent){if(!a.choice){if((a.target!==0n)!==survival)same=false;if(a.key===n.key)return finish(same?(survival?1:-1):0)}}
+  if(survival&&stable(b,target)){certified.set(n.proof,1);return finish(1)}
+  if(!survival&&(!goal||!bits.some((bit,i)=>!((b[0]|b[1])&bit)&&move(b,color,i)))){if(!strictReplacement||goal)certified.set(n.proof,-1);return finish(-1)}
+  let same=true;for(let a=parent;a;a=a.parent){if(!a.choice){if((a.target!==0n)!==survival)same=false;if(a.key===n.key){if(same)n.cycles.add(a.proof);return finish(same?(survival?1:-1):0)}}}
   if(survival){const g=chain(b[color],target),libs=count(spread(g)&~(b[0]|b[1]));n.pn=Math.max(1,4-libs);n.dn=Math.max(1,libs)}
   else{n.pn=2;n.dn=1}
   return n;
@@ -440,7 +443,12 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obl
  function update(n){
   if(!n.children)return;let pn=n.or?INF:0,dn=n.or?0:INF;
   for(const c of n.children){if(n.or){pn=Math.min(pn,c.pn);dn=Math.min(INF,dn+c.dn)}else{pn=Math.min(INF,pn+c.pn);dn=Math.min(dn,c.dn)}}
-  n.pn=pn;n.dn=dn;
+  n.pn=pn;n.dn=dn;if(pn&&dn)return;
+  // Only independently closed proof certificates can be shared across
+  // transpositions or recursive replacement obligations.
+  const want=dn===0?-1:1,cycles=new Set(),existential=n.or===(want===1);let external=false;
+  for(const c of n.children){if((want===1&&c.pn)||(want===-1&&c.dn))continue;for(const d of c.cycles)cycles.add(d);if(c.external||c.dep?.g)external=true;if(existential)break}
+  if(cycles.has(n.proof)&&stats)stats.closedCycles++;cycles.delete(n.proof);n.cycles=cycles;n.external=external;if(!external&&!cycles.size)certified.set(n.proof,want);
  }
  function moves(b,t,k){
   const s=key(b,t,k,0n,0n);if(cache.has(s))return cache.get(s);const out=[];
@@ -449,7 +457,7 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obl
   out.push({b,k,bit:0n,removed:0n});if(cache.size<5000)cache.set(s,out);return out;
  }
  function expand(n){
-  expanded++;
+  expanded++;if(stats)stats.expanded++;
   const {b,t,k,target,goal}=n,survival=target!==0n,defender=t===color;
   if(n.choice){n.children=[node(b,t,k,target,strictReplacement?committedReplacement:0n,n),node(b,t,k,0n,goal,n)];update(n);return}
   const lib=survival?spread(chain(b[color],target))&~(b[0]|b[1]):0n;
@@ -462,7 +470,7 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obl
     else if(strictReplacement&&goal===committedReplacement){
      child=node(e.b,1-t,e.k,0n,0n,n);
      let next=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(next&bits[i])&&!move(b,color,i))next|=bits[i];
-     child.dep={b:e.b,t:1-t,k:e.k,g:next&~(chain(e.b[0],e.b[0]&bound[0])|chain(e.b[1],e.b[1]&bound[1]))};
+     child.dep={b:e.b,t:1-t,k:e.k,g:next&~(chain(e.b[0],e.b[0]&bound[0])|chain(e.b[1],e.b[1]&bound[1]))};child.external=!!child.dep.g;if(child.external&&stats)stats.deferred++;
     }
     else{if(mask===null){mask=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(mask&bits[i])&&!move(b,color,i))mask|=bits[i]}child=node(e.b,1-t,e.k,0n,mask,n)}
    }else if(defender&&e.bit&&(e.bit&goal))child=node(e.b,1-t,e.k,e.bit,goal,n,true);
@@ -474,12 +482,14 @@ export function article7BestFirstProof(board,p,fixed,strictReplacement=false,obl
   update(n);
  }
  while(rootNode.pn&&rootNode.dn&&nodes<maxNodes&&expanded<maxExpanded){
-  let n=rootNode;
+  let n=rootNode,refreshed=false;
   while(n.children){
+   for(const c of n.children){if(c.terminal||!c.pn||!c.dn)continue;if(certified.has(c.proof)){if(stats)stats.reused++;const v=certified.get(c.proof);c.pn=v===1?0:INF;c.dn=v===-1?0:INF;c.terminal=true;c.children=null;c.cycles=new Set();c.external=false}}
+   update(n);if(!n.pn||!n.dn){for(let a=n.parent;a;a=a.parent)update(a);refreshed=true;break}
    let best=null;for(const c of n.children){if(c.pn===INF&&c.dn===INF)continue;if(!best||(n.or?c.pn<best.pn:c.dn<best.dn))best=c}
    if(!best)break;n=best;
   }
-  if(n.children||n.terminal)break;
+  if(refreshed)continue;if(n.children||n.terminal)break;
   expand(n);for(let a=n.parent;a;a=a.parent)update(a);
  }
  const status=rootNode.pn===0?'alive':rootNode.dn===0?'dead':'unknown';

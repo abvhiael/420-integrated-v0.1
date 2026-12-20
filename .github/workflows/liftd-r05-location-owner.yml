@@ -1,0 +1,45 @@
+name: LIFTd R05 Canonical Location Owner
+on:
+  push:
+    branches: ['build/liftd-r05-location-20261220']
+    paths:
+      - 'rideshare/locationbridge/gateway.go'
+      - 'rideshare/locationbridge/gateway_test.go'
+      - 'cmd/liftd-location/main.go'
+      - '.github/workflows/liftd-r05-location-owner.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: LIFTd-R05-Canonical-Location-Owner-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Qualify exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p liftd-r05-owner
+          printf '%s\n' "$GITHUB_SHA" > liftd-r05-owner/commit.txt
+          go test -count=1 -v ./rideshare/locationbridge ./cmd/liftd-location | tee liftd-r05-owner/tests.log
+      - name: Checksum qualification evidence
+        if: always()
+        run: |
+          cd liftd-r05-owner
+          sha256sum commit.txt *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r05-owner-${{ github.sha }}
+          path: liftd-r05-owner/
+          if-no-files-found: error

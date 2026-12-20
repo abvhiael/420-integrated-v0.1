@@ -44,7 +44,7 @@ export function createEligibilityAdapter({driverRegistry, vehicleRegistry, trans
         'passengerCount', 'expiresAt', 'airport', 'crossBoundary']);
       if (scope.routeRef !== trip.routeRef || !id(scope.scopeRef) || !integer(scope.revision) ||
         Object.entries(VANCOUVER_SCOPE).some(([field, value]) => scope[field] !== value) ||
-        !integer(scope.passengerCount) || scope.passengerCount < 1 || scope.airport !== false ||
+        !integer(scope.passengerCount) || scope.passengerCount < 1 || scope.passengerCount > 32 || scope.airport !== false ||
         scope.crossBoundary !== false || !integer(scope.expiresAt) || scope.expiresAt <= before) fail('OUTSIDE_LAUNCH_SCOPE');
       const request = Object.freeze({nonce: randomBytes(24).toString('base64url'), tripId: trip.id, driverId,
         vehicleId, routeRef: trip.routeRef});
@@ -74,7 +74,14 @@ export function createEligibilityAdapter({driverRegistry, vehicleRegistry, trans
       for (const [field, value] of Object.entries(transportRequest)) if (eligibility[field] !== value) fail('ELIGIBILITY_BINDING_MISMATCH');
       if (eligibility.approved !== true || eligibility.revoked !== false || !id(eligibility.operatorRef) ||
         !integer(eligibility.validUntil) || eligibility.validUntil <= now || scope.expiresAt <= now) fail('TRANSPORT_INELIGIBLE');
-      const expiresAt = Math.min(driver.exp, vehicle.exp, eligibility.exp, eligibility.validUntil, scope.expiresAt);
+      let expiresAt = Math.min(driver.exp, vehicle.exp, eligibility.exp, eligibility.validUntil, scope.expiresAt);
+      // Recheck authoritative route after the independent transport lookup; an
+      // updated route cannot inherit the earlier vehicle/transport approval.
+      let latest;try{latest=await routeScopeFor(trip.routeRef)}catch{throw new AuthError('ROUTE_SCOPE_UNAVAILABLE',503)}
+      const finalNow=clock();if(!integer(finalNow)||finalNow<now||expiresAt<=finalNow||!latest||latest.routeRef!==scope.routeRef||
+        latest.scopeRef!==scope.scopeRef||latest.revision!==scope.revision||latest.passengerCount!==scope.passengerCount||
+        latest.airport!==false||latest.crossBoundary!==false||Object.entries(VANCOUVER_SCOPE).some(([k,v])=>latest[k]!==v)||!integer(latest.expiresAt)||latest.expiresAt<=finalNow)fail('STALE_ROUTE');
+      expiresAt=Math.min(expiresAt,latest.expiresAt);
       return Object.freeze({
         driver: Object.freeze({id: driverId, accountId: driver.accountId, recordRef: driver.recordRef,
           revision: driver.revision, issuer: driver.iss, expiresAt: driver.exp}),

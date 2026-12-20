@@ -21,3 +21,8 @@ test('geolocation only runs when the explicitly exposed method is invoked; failu
  const p=createLocationProviders(source,{origin:'https://liftd.test',geolocation:{getCurrentPosition(ok){count++;ok({coords:{latitude:49.27,longitude:-123.11}});}}});
  assert.equal(count,0);assert.equal((await p.geolocate()).source,undefined);assert.equal(count,1);
 });
+
+test('default protected lookup resolves only one unambiguous address with opaque R04 bearer',async()=>{
+ let count=1;const calls=[];const p=createLocationProviders({...source,getAccessToken:async()=> 'a'.repeat(43)},{origin:'https://liftd.test',fetchImpl:async(url,opts)=>{calls.push([String(url),opts]);return {ok:true,json:async()=>Array.from({length:count},()=>({label:'Fixture',source:'place',latitude:49.28,longitude:-123.12,precision:'exact'}))}}});
+ assert.equal((await p.search('Fixture')).length,1);assert.equal((await p.resolveAddress({label:'Fixture'})).latitude,49.28);count=2;await assert.rejects(()=>p.resolveAddress({label:'Fixture'}));assert.ok(calls.every(([url,o])=>url==='https://liftd.test/v1/rideshare/location/lookup'&&o.headers.authorization==='Bearer '+'a'.repeat(43)&&o.cache==='no-store'));
+});

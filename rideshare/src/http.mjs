@@ -31,10 +31,12 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       const quoteConsent=/^\/v1\/rideshare\/quotes\/([A-Za-z0-9_-]{1,128})\/consent$/.exec(url.pathname);
       const availability = url.pathname === '/v1/rideshare/availability';
       const locationPrepare = url.pathname === '/v1/rideshare/routes';
+      const locationLookup = url.pathname === '/v1/rideshare/location/lookup';
+      const navigationRead = /^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/navigation$/.exec(url.pathname);
       const locationRead = /^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/coordinates$/.exec(url.pathname);
       const match = /^\/v1\/rideshare\/trips(?:\/([A-Za-z0-9_-]{1,128})(\/transitions)?)?$/.exec(url.pathname);
-      if (!match && !locationPrepare && !locationRead && !availability && !quoteIssue && !quoteConsent && !quoteRead && !payment && !statement && !safety && !preferences && !onboarding && !onboardingReview && !offerRead && !offerRespond && !availabilityRead && !messages && !operator && !travelHandoff && !support && !review && !reputation && !fraud && !economic && !privacy) return reply(404, {error: 'NOT_FOUND'});
-      if ((locationPrepare || locationRead) && !locationService) return reply(503, {error: 'LOCATION_UNAVAILABLE'});
+      if (!match && !locationPrepare && !locationRead && !locationLookup && !navigationRead && !availability && !quoteIssue && !quoteConsent && !quoteRead && !payment && !statement && !safety && !preferences && !onboarding && !onboardingReview && !offerRead && !offerRespond && !availabilityRead && !messages && !operator && !travelHandoff && !support && !review && !reputation && !fraud && !economic && !privacy) return reply(404, {error: 'NOT_FOUND'});
+      if ((locationPrepare || locationRead || locationLookup || navigationRead) && !locationService) return reply(503, {error: 'LOCATION_UNAVAILABLE'});
       if (availability && !dispatchAdapter) return reply(503,{error:'DISPATCH_UNAVAILABLE'});
       if((quoteIssue||quoteConsent||quoteRead)&&!quoteService) return reply(503,{error:'QUOTE_UNAVAILABLE'});
       if(travelHandoff&&!travelHandoffService)return reply(503,{error:'HANDOFF_UNAVAILABLE'});
@@ -90,6 +92,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(statement||(payment&&!payment[2]))return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(quoteRead && request.method==='GET') return reply(200,await quoteService.get(token,quoteRead[1]));
       if(quoteRead) return reply(405,{error:'METHOD_NOT_ALLOWED'});
+      if(navigationRead)return request.method==='GET'?reply(200,await locationService.navigation(token,navigationRead[1])):reply(405,{error:'METHOD_NOT_ALLOWED'});
       if (locationRead && request.method === 'GET') return reply(200, await locationService.coordinates(token,locationRead[1]));
       if (locationRead) return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if (request.method === 'GET' && match?.[1] && !match[2]) return reply(200, await service.read(token, match[1]));
@@ -129,6 +132,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(quoteIssue) return reply(201,await quoteService.issue(token,body));
       if(quoteConsent) return reply(200,await quoteService.accept(token,quoteConsent[1],body));
       if (availability) return reply(200,await dispatchAdapter.setAvailability(token,body));
+      if(locationLookup)return reply(200,await locationService.lookup(token,body));
       if (locationPrepare) return reply(201,await locationService.prepare(token,body));
       return match[2] ? reply(200, await service.transition(token, match[1], body)) : reply(201, await service.create(token, body));
     } catch (error) {

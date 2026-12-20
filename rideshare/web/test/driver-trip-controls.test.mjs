@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createDriverTripController} from '../driver-trip-controller.mjs';
 import {createDriverTripApi} from '../driver-trip-api.mjs';
-import {verifiedDriverTrip,validateNavigationHandoff} from '../driver-trip-policy.mjs';
+import {verifiedDriverTrip,validateNavigationHandoff,validatePrivateNavigation} from '../driver-trip-policy.mjs';
 const session={status:'authenticated',subject:'driver_1',roles:['driver']};
 const base=Object.freeze({id:'trip_1',riderId:'rider_1',driverId:'driver_1',vehicleId:'vehicle_1',routeRef:'route_1',state:'ASSIGNED',revision:1});
 function fixture(){
@@ -69,4 +69,11 @@ test('driver API requires verified session, request identity and same-origin no-
  assert.throws(()=>api.transition('trip_1',{action:'assign',expectedRevision:1,commandId:'key_2'}),/INVALID_COMMAND/);
  const invalid=createDriverTripApi({getAccessToken:async()=> 'unverified'},{origin:'https://liftd.example',fetchImpl:async()=>{throw Error('should not send')}});
  await assert.rejects(()=>invalid.read('trip_1'),/UNVERIFIED_SESSION/);
+});
+
+test('private navigation is bound to the verified trip revision, expires, and is discarded on disconnect',async()=>{
+ const p={latitude:49.28,longitude:-123.12},z={latitude:49.29,longitude:-123.13},target={tripId:'trip_1',routeRef:'route_1',tripRevision:1,routeRevision:7,provenanceRef:'scope_1',expiresAt:125,distanceMeters:1000,durationSeconds:120,points:[p,z],pickup:{...p,precision:'exact'},dropoff:{...z,precision:'exact'}};
+ assert.equal(validatePrivateNavigation(target,base,100).points.length,2);
+ for(const patch of [{tripRevision:0},{routeRef:'other'},{expiresAt:100},{url:'https://external.example'},{points:[z,p]}])assert.throws(()=>validatePrivateNavigation({...target,...patch},base,100));
+ let finish;const ctl=createDriverTripController({session,api:{read:async()=>base,navigation:()=>new Promise(r=>{finish=r})}});await ctl.load('trip_1');const pending=ctl.navigation();ctl.disconnect();finish({...target,expiresAt:Math.floor(Date.now()/1000)+20});await assert.rejects(pending,{code:'NAVIGATION_UNAVAILABLE'});
 });

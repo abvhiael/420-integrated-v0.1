@@ -10,7 +10,7 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(PAGE.as_uri())
-    assert page.get_by_role("heading", name="Unique stays for elevated getaways.", level=1, exact=True).count() == 1
+    assert page.get_by_role("heading", name="A Cannabis-Friendly Getaway Awaits", level=1, exact=True).count() == 1
     expect(page.locator("#activation-status")).to_contain_text("Test-asset payments: disabled")
     assert page.get_by_role("navigation", name="Main").count() == 1
     assert page.locator("form").count() >= 2
@@ -24,6 +24,7 @@ with sync_playwright() as p:
     assert page.evaluate("document.activeElement.classList.contains('skip-link')")
     page.keyboard.press("Enter")
     assert page.evaluate("location.hash === '#main-content'")
+    page.locator('[data-nav="host"]').click()
     page.get_by_role("button", name="Clear session").click()
     assert page.evaluate("document.activeElement.id === 'host-token'")
     for width in (320, 390, 768, 1366):
@@ -140,6 +141,7 @@ with sync_playwright() as p:
     expect(section).to_contain_text("0 approved review(s)")
     section.get_by_role("button",name="Save stay").click()
     expect(section).to_contain_text("Verify your 420Identity session first.")
+    section.get_by_text("Availability and booking",exact=True).click()
     section.get_by_label("Check-in date").fill("2027-02-10")
     section.get_by_label("Check-out date").fill("2027-02-12")
     section.get_by_role("button",name="Check availability").click()
@@ -148,9 +150,10 @@ with sync_playwright() as p:
     expect(section).to_contain_text("Sign in with a valid 420Identity session first.")
     session.get_by_label("420Identity signed session token (held only in memory; never saved)").fill("test-fixture-only")
     session.get_by_role("button",name="Verify session").click()
-    expect(session.get_by_role("button",name="Save unpublished draft")).to_be_enabled()
+    expect(session.locator("#save-draft")).to_be_enabled()
     section.get_by_role("button",name="Save stay").click()
     expect(section).to_contain_text("Stay saved privately.")
+    session.locator('[data-nav="guest"]').click()
     session.get_by_role("button",name="Refresh saved stays & reservations").click()
     expect(session.locator("#saved-stays")).to_contain_text("Accessible cabin")
     expect(session.locator("#guest-reservations")).to_contain_text("payment_pending")
@@ -159,12 +162,15 @@ with sync_playwright() as p:
     expect(session.locator("#guest-reservations").get_by_role("button",name="Cancel unpaid reservation")).to_be_visible()
     session.locator("#guest-reservations").get_by_role("button",name="View receipt").click()
     expect(session.locator("#guest-reservations")).to_contain_text("No independently authorized finalized Pay receipt available.")
+    session.locator('[data-nav="home"]').click()
     section.get_by_role("button",name="Request nonbinding itemized quote").click()
     expect(section).to_contain_text("Total 2255 CAD minor units")
     expect(section).to_contain_text("No payment or booking.")
     section.get_by_role("button",name="Submit nonbinding booking request").click()
     expect(section).to_contain_text("Payment and booking confirmation remain unavailable.")
+    session.locator('[data-nav="guest"]').click()
     session.get_by_role("button",name="Refresh your booking requests",exact=True).click()
+    session.locator('[data-nav="host"]').click()
     session.get_by_role("button",name="Refresh booking requests",exact=True).click()
     guest_inbox=session.locator("#guest-booking-inbox")
     host_inbox=session.locator("#booking-inbox")
@@ -174,6 +180,7 @@ with sync_playwright() as p:
     expect(host_inbox).not_to_contain_text("Requests you submitted")
     expect(guest_inbox.get_by_role("button",name="Accept request (payment pending)",exact=True)).to_have_count(0)
     expect(host_inbox.get_by_role("button",name="Withdraw request",exact=True)).to_have_count(0)
+    session.locator('[data-nav="host"]').click()
     session.get_by_role("button",name="Refresh host workspace").click()
     expect(session.locator("#host-workspace")).to_contain_text("Draft cabin")
     session.get_by_role("button",name="Manage property operations").click()
@@ -183,6 +190,7 @@ with sync_playwright() as p:
     expect(session.locator("#host-workspace")).to_contain_text("Pay-reported earnings")
     # Dedicated R11 recovery transitions using the actual browser UI.
     recovery["state"]="revoked"
+    session.locator('[data-nav="guest"]').click()
     session.get_by_role("button",name="Refresh saved stays & reservations").click()
     guest=session.locator("#guest-reservations")
     expect(guest).to_contain_text("Confirmation withdrawn. Payment capture requires reconciliation.")
@@ -193,15 +201,18 @@ with sync_playwright() as p:
     expect(guest.get_by_role("button",name="Review authorized invoice in 420Pay")).to_have_count(0)
     guest.get_by_role("button",name="View receipt").click()
     expect(guest).to_contain_text("Historical Pay receipt; reservation is not currently confirmed:")
+    session.locator('[data-nav="host"]').click()
     session.get_by_role("button",name="Refresh host workspace").click()
     session.get_by_role("button",name="Manage property operations").click()
     expect(session.locator("#host-workspace")).to_contain_text("Payment finality withdrawn; reconciliation required")
     recovery["state"]="restored"
+    session.locator('[data-nav="guest"]').click()
     session.get_by_role("button",name="Refresh saved stays & reservations").click()
     expect(guest).to_contain_text("Pay-reported confirmed.")
     guest.get_by_role("button",name="View receipt").click()
     expect(guest).to_contain_text("Pay receipt reference: 0x"+"b"*64)
     expect(guest).not_to_contain_text("Payouts suspended.")
+    session.locator('[data-nav="host"]').click()
     session.get_by_role("button",name="Refresh drafts").click()
     expect(session.get_by_role("heading",name="Draft cabin")).to_have_count(1)
     expect(session.get_by_label("Minimum stay in nights")).to_have_count(1)

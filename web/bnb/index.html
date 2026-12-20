@@ -48,27 +48,153 @@ img,video,canvas{max-width:100%}:focus-visible{outline:3px solid #dca93c;outline
 @media(max-width:850px){.header-inner{flex-direction:column;align-items:start}.search-panel form{grid-template-columns:repeat(2,1fr)}.feature-categories,.value-strip{grid-template-columns:repeat(2,1fr)}.hero{min-height:400px}.hero:before{background-size:auto 80%;opacity:.3}.hero-inner{padding-bottom:75px}}
 @media(max-width:550px){.header-inner{padding:12px 16px}.site-header nav{gap:13px}.header-logo img{width:155px}.main-content{padding:0 14px 30px}.hero-inner{padding:35px 20px 70px}.search-panel form,.feature-categories,.value-strip{grid-template-columns:1fr}.value{border-right:0;border-bottom:1px solid #d6ddcf}.search-panel{margin-top:-28px}.content-section{padding:17px}.category{min-height:135px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body>
+
+/* 420BnB four-page design system: the artwork is decorative; controls and values remain live DOM. */
+[hidden]{display:none!important}
+:root{color:#102c20;background:#faf9f4;--ink:#102c20;--green:#174b29;--cream:#faf9f4;--line:#deded2;--shadow:0 3px 12px #263b1c0d}
+body{background:var(--cream);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,serif;color:var(--ink)}
+h2{font-size:clamp(1.35rem,2vw,1.9rem)}h3{line-height:1.25}
+.site-header{background:#fffdf9;box-shadow:0 1px 0 #deded2}
+.header-inner{max-width:1600px;padding:16px clamp(16px,3vw,44px);gap:24px}
+.header-logo img{width:clamp(190px,24vw,340px);max-height:90px}
+.site-header nav{gap:clamp(12px,2.6vw,36px);align-items:center}
+.site-header nav a{padding:9px 2px;color:#122b20;font-weight:650;white-space:normal}
+.site-header nav a[aria-current=page]{border-bottom:2px solid #2d5f26}
+.site-header nav .nav-cta,.primary,button{background:linear-gradient(110deg,#285b1f,#123c23);color:#fff;border-radius:8px}
+.site-header nav .nav-cta{padding:11px 20px}
+button:hover,.primary:hover{filter:brightness(.94)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a66a10;outline-offset:3px}
+.main-content{max-width:1600px;padding:0 clamp(16px,3vw,44px) 42px}
+.redesign-hero{min-height:320px;background:#f8f5ed;isolation:isolate}
+.redesign-hero:before{background:linear-gradient(90deg,#faf8f0 0%,#faf8f0f5 29%,#faf8f0bc 47%,transparent 72%),url('/assets/420bnb-property-pine-smoke-cabin.png') right center/auto 115% no-repeat;opacity:1}
+.redesign-hero .hero-inner{width:100%;max-width:1600px;padding:42px clamp(16px,3vw,44px) 68px}
+.hero-copy{max-width:680px}
+.hero h1{font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.04;letter-spacing:-.025em;color:#103323;margin:12px 0}
+.hero p{font-size:clamp(1rem,1.5vw,1.2rem);max-width:570px;line-height:1.45;margin:10px 0}
+.eyebrow{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:750;line-height:1.6}
+.leaf{width:22px;height:22px;object-fit:contain;vertical-align:middle;display:inline-block}
+body:not([data-page=home]) .redesign-hero{min-height:185px}
+body:not([data-page=home]) .redesign-hero:before{background:linear-gradient(90deg,#faf8f0 0%,#faf8f0ee 28%,#faf8f098 50%,transparent 85%),url('/assets/420bnb-banner-mountain-sunrise.png') right center/cover no-repeat}
+body:not([data-page=home]) .redesign-hero .hero-inner{padding-top:26px;padding-bottom:36px}
+body:not([data-page=home]) .hero h1{font-size:clamp(1.9rem,3.7vw,3rem)}
+.search-panel{margin:-32px 0 18px;max-width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #233b2418;background:#fffefa}
+.search-panel form{grid-template-columns:1.7fr 1fr 1fr .75fr auto;gap:12px;align-items:center}
+.search-panel .search-field{display:flex;align-items:center;gap:8px;border-right:1px solid var(--line);padding-right:10px;min-width:0;color:#102c20}
+.search-field img{width:25px;height:25px;object-fit:contain;flex:none}
+.search-field span{display:block;min-width:0;width:100%;font-weight:700;font-size:.83rem}
+.search-field input{border:0;background:transparent;padding:4px 1px;width:100%;font-size:.9rem;min-width:0}
+.search-panel .search-name{grid-column:1/-1;border:0;padding:0}
+.search-panel .search-name input{border:1px solid var(--line);padding:8px;margin-top:4px}
+.search-panel p{margin:8px 0 0;font-size:.82rem}
+.warning{margin:12px 0;font-size:.83rem;background:#f4f2e4;color:#3f4a37;border-color:#829768}
+.feature-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:18px 0 28px}
+.category-tile{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f4f1e6;box-shadow:var(--shadow)}
+.category-tile img{width:100%;aspect-ratio:2.8;object-fit:cover;display:block}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 12px}
+.section-heading h2{margin:0;display:flex;align-items:center;gap:10px}
+.section-heading h2:after{content:"";width:clamp(25px,8vw,130px);height:1px;background:linear-gradient(90deg,#376443,transparent)}
+.explore-link{font-weight:700;text-decoration:none}
+.inspiration-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.inspiration-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fffdf9;box-shadow:var(--shadow)}
+.stay-photo{display:block;object-fit:cover;width:100%;aspect-ratio:1.65}
+.stay-caption{padding:10px 12px}
+.stay-caption h3{font-size:1.12rem;margin:0 0 5px}.stay-caption p{margin:0;font-size:.83rem;color:#47594e}
+.inspiration{margin-bottom:24px}
+.explore-inspiration{grid-template-columns:repeat(3,minmax(0,1fr))}
+.discovery-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+body[data-page=explore] .discovery-columns{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+body[data-page=explore] .explore-link{display:none}
+.listing-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.listing-controls label{display:flex;align-items:center;gap:8px;margin:0}
+.listing-controls select{padding:8px}
+#listings{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+body[data-page=explore] #listings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.content-section,.metric-card,.region-panel{background:#fffdf9;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0}
+.card{padding:14px;overflow-wrap:anywhere}
+.listing-card{display:flex;flex-direction:column;gap:8px}
+.listing-card h3{font-size:1.2rem;margin:0}.listing-card p{margin:0}
+.listing-card .stay-photo{background:#e4e7dc;border-radius:8px}
+.listing-card details{margin:4px 0;padding:8px 0;border-top:1px solid var(--line)}
+.listing-card summary{cursor:pointer;font-weight:700;color:#18482b}
+.listing-card form{margin:0}.listing-card button{margin:3px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.filters button{background:#fffdf8;color:#163e29;border:1px solid #9cab97;border-radius:25px;padding:9px 15px}
+.filters button[aria-pressed=true]{background:#174a28;color:white}
+.filters p{flex-basis:100%;margin:0;font-size:.82rem}
+.region-panel{padding:15px;align-self:start}
+.region-panel h3{margin-top:0;font-size:1.3rem}
+.map-surface{display:grid;justify-items:center;align-content:center;text-align:center;min-height:270px;padding:24px;border-radius:9px;background:linear-gradient(135deg,#e6ead9,#dbe8d8);color:#264731}
+.map-surface img{width:52px;height:70px;object-fit:contain}.map-surface p{max-width:300px;margin:5px 0}
+#region-results{display:grid;gap:8px;margin-top:14px}
+.region-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.region-row img{width:22px;height:28px;object-fit:contain}
+.region-row span:first-of-type{flex:1}
+.guest-layout{display:grid;grid-template-columns:minmax(175px,.8fr) minmax(0,2.5fr) minmax(220px,1.45fr);gap:17px;align-items:start}
+.guest-sidebar{display:grid;gap:4px;padding:13px 9px;border-right:1px solid var(--line)}
+.guest-sidebar a{display:flex;align-items:center;gap:9px;padding:11px;text-decoration:none;border-radius:8px;font-weight:650;color:#173e2a}
+.guest-sidebar a:hover,.guest-sidebar a[aria-current=page]{background:#e4edcf}
+.guest-sidebar img,.metric-card img,.calendar-panel h2 img{width:27px;height:27px;object-fit:contain;flex:none}
+.sidebar-promo{margin-top:20px;background:#eaf0dc;padding:16px;border-radius:10px}
+.sidebar-promo .primary{color:white}
+.guest-main,.guest-aside{min-width:0}
+.guest-main .content-section,.guest-aside .content-section{margin:0 0 14px;padding:17px}
+.guest-aside .inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guest-aside h2{font-size:1.25rem}
+.rewards-panel{background:#eff3df}
+.rewards-panel h2 img{display:none}
+.saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.saved-grid>h3{grid-column:1/-1}
+.saved-grid>article{padding:12px;border:1px solid var(--line);border-radius:9px}
+.reservation-group{display:grid;gap:12px}.reservation-group>h3{margin-bottom:0}
+.host-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.metric-card{display:flex;gap:12px;align-items:center;padding:15px}
+.metric-card h3{font:650 .87rem system-ui;margin:0 0 5px}
+.metric-value{font:700 clamp(1.4rem,2vw,2rem) Georgia,serif;margin:0}
+.host-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.host-layout .content-section{margin:0;padding:18px}
+.host-listings{grid-row:span 2}
+.host-layout h2{margin-top:0}
+.calendar-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.calendar-nav h3{margin:0}
+.calendar-nav button{min-width:42px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:12px 0}
+.calendar-grid span{padding:8px 2px;font-size:.83rem;min-width:0;border-radius:6px}
+.calendar-grid .day{background:#f1f1e9}
+.calendar-grid .today{outline:2px solid #37633d;outline-offset:-2px;font-weight:700}
+.calendar-grid .weekday{font-weight:700}
+.account-panel{margin-top:24px}
+#host-auth{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#host-auth label{flex:1 1 290px;margin:0}
+#host-auth button{min-height:44px}
+#host-status{margin-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.guest-layout{grid-template-columns:170px minmax(0,1fr)}.guest-aside{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.host-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.search-panel form{grid-template-columns:repeat(2,minmax(0,1fr))}.search-panel .search-field{border-right:0}.search-panel .search-name{grid-column:auto}.inspiration-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.header-inner{padding:13px 16px;align-items:flex-start;gap:8px}.site-header nav{gap:8px 14px}.site-header nav a{font-size:.85rem}.redesign-hero{min-height:270px}.redesign-hero:before{background-size:auto 100%;opacity:.7}.redesign-hero .hero-inner{padding-bottom:50px}.search-panel{margin-top:-23px}.feature-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inspiration-grid,.explore-inspiration{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page=explore] .discovery-columns{grid-template-columns:minmax(0,1fr)}.guest-layout,.host-layout{grid-template-columns:minmax(0,1fr)}.guest-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:0}.guest-sidebar a{padding:8px;font-size:.85rem}.sidebar-promo{display:none}.guest-aside{grid-column:auto;grid-template-columns:minmax(0,1fr)}.host-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.host-listings{grid-row:auto}.metric-card{padding:10px}.metric-card img{width:22px;height:22px}.listing-controls label{flex-wrap:wrap}.content-section{padding:15px}.saved-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){body[data-page=explore] #listings{grid-template-columns:minmax(0,1fr)}.search-panel form{grid-template-columns:minmax(0,1fr)}.search-field{padding-right:0}.host-metrics{grid-template-columns:minmax(0,1fr)}.inspiration-grid{grid-template-columns:minmax(0,1fr)}}
+
+</style></head><body data-page="home">
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<header class="site-header"><div class="header-inner"><a href="#main-content" class="header-logo" aria-label="420BnB home"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"></a><nav aria-label="Main"><a href="#main-content">Home</a><a href="#explore">Stays</a><a href="#travel-discovery">Destinations</a><a href="#guest">Your stays</a><a href="#hosting">Hosting</a><a href="#hosting" class="nav-cta">List your property</a></nav></div></header>
-<section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><div class="hero-copy"><img class="hero-brand" src="/assets/420bnb-hero-lockup.webp" alt="420BnB — Get away. Light up. Relax." width="1200" height="450"><h1 id="hero-title">Unique stays for elevated getaways.</h1><p>Explore welcoming cabins, retreats and unique places to stay through the 420 Integrated ecosystem.</p><a class="hero-cta" href="#explore">Explore stays →</a></div></div></section>
+<header class="site-header"><div class="header-inner"><a href="/" data-route class="header-logo" aria-label="420BnB home"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"></a><nav aria-label="Main"><a href="/" data-route data-nav="home">Home</a><a href="/explore" data-route data-nav="explore">Explore</a><a href="/host/dashboard" data-route data-nav="host">Become a Host</a><a href="/dashboard" data-route data-nav="guest">Trips</a><a href="/dashboard#guest-booking-inbox" data-route>Messages</a><a href="#host-auth" class="nav-cta">Sign In</a></nav></div></header>
+<section class="hero redesign-hero" data-pages="home explore guest host" aria-labelledby="hero-title"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow"><img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"><span id="page-eyebrow">Cannabis-friendly vacation rentals</span><img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"></div><h1 id="hero-title">A Cannabis-Friendly Getaway Awaits</h1><p id="page-subtitle">Discover unique stays where you can unwind, explore, and enjoy cannabis where legally permitted and allowed by the host.</p></div></div></section>
 <main id="main-content" class="main-content" tabindex="-1">
-<section id="explore" class="search-panel" aria-labelledby="explore-title"><h2 id="explore-title">Find your next stay</h2><form id="stay-search"><label>Region<input name="region" maxlength="100" placeholder="Public region"></label><label>Stay name<input name="q" maxlength="100" placeholder="Optional stay name"></label><label>Guests<input name="min_capacity" type="number" min="1" max="1000" value="1"></label><button type="submit">Search stays</button></form><p id="results-status" role="status" aria-live="polite">Search public stays by region and guest capacity.</p><button id="refresh" type="button">Refresh public listings</button></section>
+<section id="explore" class="search-panel" data-pages="home explore" aria-labelledby="explore-title"><h2 id="explore-title" class="sr-only">Find your next stay</h2><form id="stay-search"><label class="search-field"><img class="" src="/assets/420bnb-icon-location-pin.png" alt="" decoding="async"><span>Where to?<input name="region" maxlength="100" placeholder="Destination or public region"></span></label><label class="search-field"><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"><span>Check-in<input id="search-checkin" type="date"></span></label><label class="search-field"><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"><span>Check-out<input id="search-checkout" type="date"></span></label><label class="search-field"><img class="" src="/assets/420bnb-icon-guests.png" alt="" decoding="async"><span>Guests<input name="min_capacity" type="number" min="1" max="1000" value="1"></span></label><button type="submit" class="primary">Search stays</button><label class="search-field search-name"><span>Stay name<input name="q" maxlength="100" placeholder="Optional stay name"></span></label></form><p id="search-date-note" class="muted">Dates are carried into individual availability checks; search results alone do not confirm availability.</p></section>
 <p id="activation-status" class="warning" role="status">Checking authorized service capabilities.</p>
-<div class="value-strip" aria-label="420BnB features"><div class="value"><span class="value-icon" aria-hidden="true">✦</span><span><strong>Welcoming stays</strong><small>Explore accommodation options</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">△</span><span><strong>Inspiring locations</strong><small>Discover public regions</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">⌂</span><span><strong>Relax &amp; recharge</strong><small>Stay planning without payment</small></span></div><div class="value"><span class="value-icon" aria-hidden="true">◎</span><span><strong>420 Integrated</strong><small>Part of the connected ecosystem</small></span></div></div>
-<div class="feature-categories" aria-label="Explore destinations"><a class="category" href="#explore"><strong>Cabins →</strong></a><a class="category" href="#travel-discovery"><strong>Lake escapes →</strong></a><a class="category" href="#explore"><strong>Retreats →</strong></a><a class="category" href="#hosting"><strong>Unique stays →</strong></a></div>
-<div class="grid" id="listings" aria-live="polite"></div>
-<section class="content-section" id="travel-discovery" aria-labelledby="travel-discovery-title"><h2 id="travel-discovery-title">Explore destinations with 420Travel</h2><p class="muted">Coarse public regions only. No verified map positions or booking authorization.</p><form id="travel-discovery-form"><label>Destination or region<input id="travel-destination" maxlength="100" autocomplete="off"></label><label>Minimum guest capacity<input id="travel-guests" type="number" min="1" max="1000" value="1"></label><button id="travel-discovery-submit" type="submit">Find public stays</button></form><p id="travel-discovery-status" role="status" aria-live="polite">Search public stays by destination.</p><div id="travel-discovery-results" class="grid"></div></section>
-<section class="content-section" id="guest" aria-labelledby="guest-title"><h2 id="guest-title">Your stays</h2><p class="muted">Private saved stays, booking requests, messages and receipts require a verified 420Identity session. <a href="#host-auth">Verify your Identity session</a>.</p><button type="button" id="guest-refresh">Refresh saved stays & reservations</button><div id="saved-stays" aria-live="polite"></div><h3>Your booking requests and conversations</h3><button type="button" id="guest-requests-refresh">Refresh your booking requests</button><div id="guest-booking-inbox" aria-live="polite"></div><div id="guest-reservations" aria-live="polite"></div></section>
-<section class="content-section" id="hosting" aria-labelledby="host-title"><h2 id="host-title">Host a property</h2><p class="muted">Authenticated users can prepare private drafts. Independent ownership approval is required for publication; booking and payments remain disabled.</p>
-<form id="host-auth"><label>420Identity signed session token (held only in memory; never saved)<input id="host-token" type="password" autocomplete="off" spellcheck="false" required></label><button type="submit">Verify session</button> <button id="sign-out" type="button">Clear session</button></form><p id="host-status" aria-live="polite" role="status">Not signed in.</p><form id="host-form"><label>Property title<input required minlength="3" maxlength="160" name="title"></label>
+<section class="feature-categories" data-pages="home" aria-label="Explore stay types"><a class="category-tile" data-route href="/explore?q=cabin" aria-label="Search stay names for Cabins"><img class="" src="/assets/420bnb-category-cabins.png" alt="Cabins" decoding="async"><span class="sr-only">Search stay names for Cabins</span></a><a class="category-tile" data-route href="/explore?q=lake" aria-label="Search stay names for Lake Escapes"><img class="" src="/assets/420bnb-category-lake-escapes.png" alt="Lake Escapes" decoding="async"><span class="sr-only">Search stay names for Lake Escapes</span></a><a class="category-tile" data-route href="/explore?q=retreat" aria-label="Search stay names for Retreats"><img class="" src="/assets/420bnb-category-retreats.png" alt="Retreats" decoding="async"><span class="sr-only">Search stay names for Retreats</span></a><a class="category-tile" data-route href="/explore?q=unique" aria-label="Search stay names for Unique Stays"><img class="" src="/assets/420bnb-category-unique-stays.png" alt="Unique Stays" decoding="async"><span class="sr-only">Search stay names for Unique Stays</span></a><a class="category-tile" data-route href="/explore?q=urban" aria-label="Search stay names for Urban"><img class="" src="/assets/420bnb-category-urban.png" alt="Urban" decoding="async"><span class="sr-only">Search stay names for Urban</span></a></section>
+<div class="filters" data-pages="explore" aria-label="Stay name filters"><button type="button" data-name-filter="cabin" aria-pressed="false">Cabins</button><button type="button" data-name-filter="lake" aria-pressed="false">Lake Escapes</button><button type="button" data-name-filter="retreat" aria-pressed="false">Retreats</button><button type="button" data-name-filter="unique" aria-pressed="false">Unique Stays</button><button type="button" data-name-filter="urban" aria-pressed="false">Urban</button><button type="button" data-name-filter="">Clear name filter</button><p class="muted">Search by public stay name; amenities and cannabis policies must be verified on each property.</p></div>
+<section data-pages="home explore" class="discovery-area" aria-labelledby="listing-title"><div class="section-heading"><h2 id="listing-title">Featured Stays <img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"></h2><a href="/explore" data-route class="explore-link">Explore all stays →</a></div><p id="results-status" role="status" aria-live="polite">Search public stays by region and guest capacity.</p><div class="discovery-columns"><div><div class="listing-controls"><button id="refresh" type="button">Refresh public listings</button><label>Sort results<select id="listing-sort"><option value="recommended">Recommended</option><option value="low">Nightly amount: low to high</option><option value="high">Nightly amount: high to low</option><option value="name">Stay name</option></select></label></div><div class="grid" id="listings" aria-live="polite"></div></div><aside id="region-panel" data-pages="explore" class="region-panel" aria-labelledby="region-title"><h3 id="region-title">Explore by location <img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"></h3><div class="map-surface"><img class="" src="/assets/420bnb-explore-map-pin-default.png" alt="" decoding="async"><p>Public regions only</p><p>Verified map positions are not available from the current discovery service.</p></div><div id="region-results" aria-live="polite"></div><p class="muted">No precise property addresses or invented map markers.</p></aside></div></section>
+<section data-pages="home explore" class="inspiration" aria-labelledby="inspiration-title"><div class="section-heading"><h2 id="inspiration-title">Stay inspiration <img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"></h2></div><p class="muted">Illustrative design examples, not published listings. These images are not evidence of actual amenities, pricing, availability or cannabis permission.</p><div data-pages="home" class="inspiration-grid"><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-pine-smoke-cabin.png" alt="Illustrative cabin accommodation" decoding="async"><div class="stay-caption"><h3>Pine Smoke Cabin</h3><p>Cabin · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-emerald-lake-escape.png" alt="Illustrative lake escape accommodation" decoding="async"><div class="stay-caption"><h3>Emerald Lake Escape</h3><p>Lake escape · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-cedar-retreat.png" alt="Illustrative retreat accommodation" decoding="async"><div class="stay-caption"><h3>Cedar Retreat</h3><p>Retreat · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-glasshouse-loft.png" alt="Illustrative unique stay accommodation" decoding="async"><div class="stay-caption"><h3>Glasshouse Loft</h3><p>Unique stay · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-skyline-urban-stay.png" alt="Illustrative urban accommodation" decoding="async"><div class="stay-caption"><h3>Skyline Urban Stay</h3><p>Urban · Design example</p></div></article></div><div data-pages="explore" class="inspiration-grid explore-inspiration"><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-cedar-grove-cabin.png" alt="Illustrative cabin accommodation" decoding="async"><div class="stay-caption"><h3>Cedar Grove Cabin</h3><p>Cabin · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-burrard-inlet-retreat.png" alt="Illustrative waterfront accommodation" decoding="async"><div class="stay-caption"><h3>Burrard Inlet Retreat</h3><p>Waterfront · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-tranquil-dome-escape.png" alt="Illustrative unique stay accommodation" decoding="async"><div class="stay-caption"><h3>Tranquil Dome Escape</h3><p>Unique stay · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-cannabis-loft.png" alt="Illustrative urban accommodation" decoding="async"><div class="stay-caption"><h3>The Cannabis Loft</h3><p>Urban · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-eagle-view-cabin.png" alt="Illustrative cabin accommodation" decoding="async"><div class="stay-caption"><h3>Eagle View Cabin</h3><p>Cabin · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-explore-property-forest-haven-retreat.png" alt="Illustrative retreat accommodation" decoding="async"><div class="stay-caption"><h3>Forest Haven Retreat</h3><p>Retreat · Design example</p></div></article></div></section>
+<section class="content-section" data-pages="explore" id="travel-discovery" aria-labelledby="travel-discovery-title"><h2 id="travel-discovery-title">Explore destinations with 420Travel</h2><p class="muted">Coarse public regions only. No verified map positions or booking authorization.</p><form id="travel-discovery-form"><label>Destination or region<input id="travel-destination" maxlength="100" autocomplete="off"></label><label>Minimum guest capacity<input id="travel-guests" type="number" min="1" max="1000" value="1"></label><button id="travel-discovery-submit" type="submit">Find public stays</button></form><p id="travel-discovery-status" role="status" aria-live="polite">Search public stays by destination.</p><div id="travel-discovery-results" class="grid"></div></section>
+<section class="guest-layout" id="guest" data-pages="guest" aria-labelledby="guest-title"><aside class="guest-sidebar" aria-label="Customer dashboard"><a href="/dashboard" data-route><img class="" src="/assets/420bnb-icon-home.png" alt="" decoding="async"> My Dashboard</a><a href="#guest-reservations"><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"> My Trips</a><a href="#saved-stays"><img class="" src="/assets/420bnb-icon-heart-outline.png" alt="" decoding="async"> Saved Stays</a><a href="#guest-booking-inbox"><img class="" src="/assets/420bnb-icon-mail.png" alt="" decoding="async"> Messages</a><a href="#guest-rewards"><img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"> Rewards &amp; Perks</a><a href="#host-auth"><img class="" src="/assets/420bnb-icon-person.png" alt="" decoding="async"> Account Settings</a><a href="#guest-reservations"><img class="" src="/assets/420bnb-icon-coins.png" alt="" decoding="async"> Payment &amp; Receipts</a><a href="#guest-trust"><img class="" src="/assets/420bnb-icon-shield.png" alt="" decoding="async"> Safety &amp; Trust</a><div class="sidebar-promo"><h3>Need a getaway?</h3><p>Discover unique stays for your next trip.</p><a href="/explore" data-route class="primary">Explore Stays →</a></div></aside><div class="guest-main"><div class="content-section"><h2 id="guest-title">Your stays</h2><p class="muted">Private saved stays, booking requests, messages and receipts require a verified 420Identity session. <a href="#host-auth">Verify your Identity session</a>.</p><button type="button" id="guest-refresh">Refresh saved stays & reservations</button><div id="saved-stays" class="saved-grid" aria-live="polite"></div><div id="guest-reservations" aria-live="polite"></div></div><section class="content-section"><h3>Your booking requests and conversations</h3><button type="button" id="guest-requests-refresh">Refresh your booking requests</button><div id="guest-booking-inbox" aria-live="polite"></div></section></div><aside class="guest-aside"><section class="content-section rewards-panel" id="guest-rewards"><h2><img class="" src="/assets/420bnb-host-metric-rewards.png" alt="" decoding="async"> 420BnB Rewards</h2><p>Rewards balance</p><p class="metric-value">—</p><p class="muted">No authorized rewards balance is available.</p></section><section class="content-section" id="guest-trust"><h2>Safety &amp; Trust</h2><p>Use verified Identity sessions and independent 420Pay receipts. Check property rules and local law before your stay.</p></section><section class="content-section"><h2>Find your next getaway</h2><div class="inspiration-grid"><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-cedar-retreat.png" alt="Illustrative retreat accommodation" decoding="async"><div class="stay-caption"><h3>Cedar Retreat</h3><p>Retreat · Design example</p></div></article><article class="inspiration-card"><img class="stay-photo" src="/assets/420bnb-property-glasshouse-loft.png" alt="Illustrative unique stay accommodation" decoding="async"><div class="stay-caption"><h3>Glasshouse Loft</h3><p>Unique stay · Design example</p></div></article></div><a href="/explore" data-route>Explore stays →</a></section></aside></section>
+<section id="hosting" data-pages="host" aria-labelledby="host-title"><div class="host-metrics"><article class="metric-card"><img class="" src="/assets/420bnb-icon-home.png" alt="" decoding="async"><div><h3>Active listings</h3><p id="host-active-count" class="metric-value">—</p></div></article><article class="metric-card"><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"><div><h3>Requested bookings</h3><p id="host-request-count" class="metric-value">—</p></div></article><article class="metric-card"><img class="" src="/assets/420bnb-icon-analytics.png" alt="" decoding="async"><div><h3>Occupancy rate</h3><p id="host-occupancy" class="metric-value">—</p></div></article><article class="metric-card"><img class="" src="/assets/420bnb-icon-coins.png" alt="" decoding="async"><div><h3>Pay-reported earnings</h3><p id="host-earnings" class="metric-value">—</p></div></article><article class="metric-card"><img class="" src="/assets/420bnb-icon-star-outline.png" alt="" decoding="async"><div><h3>Guest rating</h3><p id="host-rating" class="metric-value">—</p></div></article></div><div class="host-layout"><section class="content-section host-listings"><h2 id="host-title">My listings <img class="leaf" src="/assets/420bnb-icon-cannabis-leaf.png" alt="" decoding="async"></h2><p class="muted">Authenticated users can prepare private drafts. Independent ownership approval is required for publication; booking and payments remain disabled.</p>
+<form id="host-form"><label>Property title<input required minlength="3" maxlength="160" name="title"></label>
 <label>Public region (not street address)<input required name="public_region"></label>
 <label>Unit capacity<input required name="capacity" type="number" min="1" max="1000" value="1"></label>
 <label>Nightly amount in minor units<input required name="nightly_minor" type="number" min="0" value="5000"></label>
 <label>Currency<select name="currency"><option>CAD</option><option>USD</option></select></label>
 <button type="submit" disabled aria-describedby="host-note" id="save-draft">Save unpublished draft</button>
-<p id="host-note" class="muted">Drafts never grant verified hosting, publication or financial permissions.</p></form><section aria-labelledby="my-drafts"><h3 id="my-drafts">Your private drafts</h3><button type="button" id="load-drafts" disabled>Refresh drafts</button><div id="host-drafts"></div></section><section aria-labelledby="booking-inbox-title"><h3 id="booking-inbox-title">Your booking requests</h3><p class="muted">Approval is not a confirmed or paid reservation.</p><button type="button" id="refresh-bookings">Refresh booking requests</button><div id="booking-inbox" aria-live="polite"></div></section><section aria-labelledby="workspace-title"><h3 id="workspace-title">Host operations</h3><p class="muted">Reservation management, calendar, audit notices and Pay-reported earnings. Delegated managers have no financial permission.</p><button type="button" id="host-workspace-refresh">Refresh host workspace</button><div id="host-workspace" aria-live="polite"></div></section></section></main>
-<footer class="site-footer"><div class="footer-inner"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"><div><strong>Explore</strong><p><a href="#explore">Stays</a> · <a href="#travel-discovery">Destinations</a> · <a href="#hosting">Hosting</a></p></div><p class="muted">Part of the 420 Integrated ecosystem.<br>No public precise property addresses • no wallet custody • governed testnet checkout</p></div></footer>
+<p id="host-note" class="muted">Drafts never grant verified hosting, publication or financial permissions.</p></form><section aria-labelledby="my-drafts"><h3 id="my-drafts">Your private drafts</h3><button type="button" id="load-drafts" disabled>Refresh drafts</button><div id="host-drafts"></div></section><section aria-labelledby="workspace-title"><h3 id="workspace-title">Manage listings &amp; operations</h3><p class="muted">Reservation management, audit notices and Pay-reported earnings. Delegated managers have no financial permission.</p><button type="button" id="host-workspace-refresh">Refresh host workspace</button><div id="host-workspace" aria-live="polite"></div></section></section><section class="content-section calendar-panel"><h2><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"> Booking Calendar</h2><div class="calendar-nav"><button id="month-prev" type="button" aria-label="Previous month">‹</button><h3 id="calendar-month"></h3><button id="month-next" type="button" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendar-grid" aria-label="Calendar dates"></div><p class="muted">Calendar preview only. Select an authorized property in My listings to manage actual reservations and blocks.</p><a href="#host-workspace">Manage property availability →</a></section><section class="content-section"><h2 id="booking-inbox-title">Recent reservations &amp; requests</h2><p class="muted">Approval is not a confirmed or paid reservation.</p><button type="button" id="refresh-bookings">Refresh booking requests</button><div id="booking-inbox" aria-live="polite"></div></section><section class="content-section"><h2>Performance insights</h2><p>Independent 420Pay earnings and reservation data appear within authorized property operations. No aggregate monthly revenue or occupancy series is currently supplied.</p></section><section class="content-section"><h2>Host tasks</h2><p>Review your private drafts, respond to booking requests and manage property availability.</p><a href="#host-form">Create or update a draft</a><br><a href="#booking-inbox">Review requests</a><br><a href="#host-workspace">Manage availability</a></section></div></section><section class="content-section account-panel" aria-labelledby="account-access-title"><h2 id="account-access-title">Account access</h2><form id="host-auth"><label>420Identity signed session token (held only in memory; never saved)<input id="host-token" type="password" autocomplete="off" spellcheck="false" required></label><button type="submit">Verify session</button> <button id="sign-out" type="button">Clear session</button></form><p id="host-status" aria-live="polite" role="status">Not signed in.</p></section></main>
+<footer class="site-footer"><div class="footer-inner"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"><div><strong>Explore</strong><p><a href="/explore" data-route>Stays</a> · <a href="/explore#travel-discovery" data-route>Destinations</a> · <a href="/host/dashboard" data-route>Hosting</a></p></div><p class="muted">Part of the 420 Integrated ecosystem.<br>No public precise property addresses • no wallet custody • governed testnet checkout</p></div></footer>
 <script>
 let capabilities={discovery:false,reservation_requests:false,booking_confirmation:false,test_asset_payments:false};
 async function refreshActivation(){
@@ -133,13 +259,13 @@ document.querySelector("#travel-discovery-form").addEventListener("submit",async
 });
 
 document.querySelector("#refresh").addEventListener("click",async()=>{
- status.textContent="Loading public listings…";list.replaceChildren();
+ status.textContent="Loading public listings…";list.replaceChildren();renderRegions([]);
  try {const params=new URLSearchParams(new FormData(document.querySelector("#stay-search")));
  const r=await fetch("/v1/bnb/search?"+params,{credentials:"omit",cache:"no-store"});
  if(!r.ok)throw Error("Service unavailable");
  const data=await r.json();if(!Array.isArray(data))throw Error("Invalid response");
  status.textContent=data.length?data.length+" public listing(s)":"No published stays available.";
- for(const item of data){const el=document.createElement("article");el.className="card";
+ for(const item of sortListings(data)){const el=document.createElement("article");el.className="card listing-card";el.dataset.region=String(item.public_region||"");
  const heading=document.createElement("h3");heading.textContent=item.title||"Untitled stay";
  const detail=document.createElement("button");detail.type="button";detail.textContent="View listing details";
  const detailOutput=document.createElement("div");detailOutput.setAttribute("aria-live","polite");
@@ -205,12 +331,12 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  savedStatus.textContent=response.ok?"Stay saved privately.":"Unable to save stay.";
  });
  el.append(detail,detailOutput,save,savedStatus);
- const details=document.createElement("p");details.textContent=[item.public_region,"Capacity: "+item.capacity,"Nightly: "+item.nightly_minor+" "+item.currency+" minor units"].join(" · ");
+ const details=document.createElement("p");details.textContent=[item.public_region,"Capacity: "+item.capacity,"Nightly: "+moneyLabel(item.nightly_minor,item.currency)].join(" · ");
  const dateForm=document.createElement("form");
  const startLabel=document.createElement("label");startLabel.textContent="Check-in date";
- const startInput=document.createElement("input");startInput.type="date";startInput.required=true;startLabel.append(startInput);
+ const startInput=document.createElement("input");startInput.type="date";startInput.required=true;startInput.value=document.querySelector("#search-checkin").value;startLabel.append(startInput);
  const endLabel=document.createElement("label");endLabel.textContent="Check-out date";
- const endInput=document.createElement("input");endInput.type="date";endInput.required=true;endLabel.append(endInput);
+ const endInput=document.createElement("input");endInput.type="date";endInput.required=true;endInput.value=document.querySelector("#search-checkout").value;endLabel.append(endInput);
  const check=document.createElement("button");check.type="submit";check.textContent="Check availability";
  const out=document.createElement("p");out.setAttribute("role","status");out.setAttribute("aria-live","polite");
  const choose=document.createElement("label");choose.textContent="Rental unit";
@@ -301,7 +427,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  " · Preview only; no reservation has been made.";
  }catch(err){out.textContent=err.message;}
  });
- el.append(heading,details,dateForm);list.append(el);}
+ const photo=document.createElement("img");photo.src="/assets/420bnb-explore-photo-placeholder.png";photo.alt="No verified property photograph provided";photo.className="stay-photo";photo.loading="lazy";el.prepend(photo,heading,details);const availability=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Availability and booking";availability.append(summary,dateForm);el.append(availability);list.append(el);} renderRegions(data);
  }catch{status.textContent="Public listings are unavailable. No reservation has been made.";}
 });
 
@@ -684,7 +810,7 @@ function messengerHandoff(requestId){
 }
 function hostHeaders(){return {"authorization":"Bearer "+hostProof,"content-type":"application/json"};}
 function restoreFocus(previous,fallback){const target=previous&&previous.isConnected&&!previous.disabled?previous:fallback;if(target&&target.isConnected&&typeof target.focus==="function")target.focus({preventScroll:true});}
-function resetHost(){sessionEpoch++;hostProof=null;document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#guest-booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
+function resetHost(){sessionEpoch++;hostProof=null;for(const id of ["host-active-count","host-request-count","host-occupancy","host-earnings","host-rating"])document.getElementById(id).textContent="—";document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#guest-booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
 document.querySelector("#sign-out").addEventListener("click",()=>{resetHost();restoreFocus(null,document.querySelector("#host-token"));});
 document.querySelector("#host-auth").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -869,7 +995,7 @@ async function loadDrafts(){
 async function loadBookingInbox(role="host"){
  const view=document.querySelector(role==="guest"?"#guest-booking-inbox":"#booking-inbox");
  const epoch=sessionEpoch,session=hostProof;
- view.textContent="Loading booking requests…";
+ view.textContent="Loading booking requests…";if(role==="host")document.querySelector("#host-request-count").textContent="—";
  if(!session){view.textContent="Sign in to view private booking requests.";return;}
  try{
  const response=await fetch("/v1/bnb/account/booking-requests?role="+role,{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
@@ -877,6 +1003,7 @@ async function loadBookingInbox(role="host"){
  const entries=await response.json();
  if(epoch!==sessionEpoch||session!==hostProof)return;
  if(!Array.isArray(entries))throw Error("Invalid booking requests.");
+ if(role==="host")document.querySelector("#host-request-count").textContent=String(entries.filter(entry=>entry.state==="requested").length);
  view.replaceChildren();
  const heading=document.createElement("h4");heading.textContent=role==="guest"?"Requests you submitted":"Requests awaiting your host action";
  view.append(heading);
@@ -953,7 +1080,7 @@ async function loadGuestDashboard(){
  saved.replaceChildren();
  const label=document.createElement("h3");label.textContent="Saved stays";saved.append(label);
  for(const stay of favorite){
- const item=document.createElement("p");item.textContent=stay.title+" · "+stay.public_region+" ";
+ const item=document.createElement("article");const name=document.createElement("h4");name.textContent=stay.title;const region=document.createElement("p");region.textContent=stay.public_region;item.append(name,region);
  const unsave=document.createElement("button");unsave.textContent="Remove";
  unsave.addEventListener("click",async()=>{
  const r=await fetch("/v1/bnb/account/saved-stays/"+encodeURIComponent(stay.id),{
@@ -961,7 +1088,7 @@ async function loadGuestDashboard(){
  if(r.ok)await loadGuestDashboard();
  });item.append(unsave);saved.append(item);
  }
- const title=document.createElement("h3");title.textContent="Your reservation dashboard";bookings.append(title);
+ const title=document.createElement("h3");title.textContent="Your reservation dashboard";bookings.append(title);const upcoming=document.createElement("section"),past=document.createElement("section");upcoming.className=past.className="reservation-group";for(const [group,label] of [[upcoming,"Upcoming trips and current requests"],[past,"Past bookings"]]){const heading=document.createElement("h3");heading.textContent=label;group.append(heading);bookings.append(group);}if(!reservations.length){const empty=document.createElement("p");empty.textContent="No reservations.";upcoming.append(empty);}
  for(const stay of reservations){
  const card=document.createElement("article");card.className="card";
  const summary=document.createElement("p");summary.textContent=stay.title+" · "+stay.state+
@@ -1053,18 +1180,18 @@ async function loadGuestDashboard(){
  body:JSON.stringify({rating:Number(rating.value),body:review.value})});
  reviewStatus.textContent=r.ok?"Review submitted for independent moderation.":
  "Review unavailable until your confirmed stay is completed ("+r.status+").";
- });card.append(rating,review,post,reviewStatus);bookings.append(card);
+ });card.append(rating,review,post,reviewStatus);const end=Date.parse(stay.checkout);(Number.isFinite(end)&&end<Date.now()?past:upcoming).append(card);
  }
  }catch(e){if(epoch===sessionEpoch&&session===hostProof)saved.textContent=e.message;}
 }
 document.querySelector("#guest-refresh").addEventListener("click",loadGuestDashboard);
 async function loadHostWorkspace(){
- const view=document.querySelector("#host-workspace");view.textContent="Loading host properties…";
+ const view=document.querySelector("#host-workspace");const epoch=sessionEpoch,session=hostProof;document.querySelector("#host-active-count").textContent="—";view.textContent="Loading host properties…";
  if(!hostProof){view.textContent="Sign in with 420Identity first.";return;}
  try{
  const res=await fetch("/v1/bnb/account/hosting",{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
  if(!res.ok)throw Error("Host workspace unavailable.");
- const properties=await res.json();view.replaceChildren();
+ const properties=await res.json();if(epoch!==sessionEpoch||session!==hostProof)return;if(!Array.isArray(properties))throw Error("Invalid host workspace response.");view.replaceChildren();document.querySelector("#host-active-count").textContent=String(properties.filter(p=>p.status==="published"&&p.owner===true).length);
  for(const property of properties){
  const article=document.createElement("article");article.className="card";
  const title=document.createElement("h4");title.textContent=property.title+" · "+property.status;
@@ -1093,6 +1220,7 @@ async function loadHostWorkspace(){
   if(result.status!=="fulfilled"||!result.value.ok)return null;
   try{return await result.value.json();}catch{return null;}
  }));
+ if(epoch!==sessionEpoch||session!==hostProof||!article.isConnected)return;
  const focusedBefore=document.activeElement;
  details.replaceChildren();
  restoreFocus(focusedBefore,open);
@@ -1254,4 +1382,104 @@ async function loadHostWorkspace(){
 }
 document.querySelector("#host-workspace-refresh").addEventListener("click",loadHostWorkspace);
 document.querySelector("#load-drafts").addEventListener("click",loadDrafts);
+
+/* Shared document routing preserves only the existing in-memory Identity session.
+   Each route also works on direct HTTP GET/HEAD; no private data is persisted. */
+const pageRoutes={home:"/",explore:"/explore",guest:"/dashboard",host:"/host/dashboard"};
+const pageCopy={
+ home:["Cannabis-friendly vacation rentals","A Cannabis-Friendly Getaway Awaits","Discover unique stays where you can unwind, explore, and enjoy cannabis where legally permitted and allowed by the host."],
+ explore:["Explore cannabis-friendly stays","Explore Stays Near You","Discover accommodations by public destination, stay name and guest capacity."],
+ guest:["Your 420BnB dashboard","Welcome to your dashboard","Plan and manage your stays, private booking requests, messages and receipts."],
+ host:["Host control panel","Host Dashboard","Manage your listings, bookings, calendar and independently authorized earnings."]
+};
+function moneyLabel(minor,currency){
+ if(!Number.isSafeInteger(minor)||minor<0||!["CAD","USD"].includes(currency))return "Amount unavailable";
+ return new Intl.NumberFormat(undefined,{style:"currency",currency,currencyDisplay:"code"}).format(minor/100)+" / night";
+}
+function sortListings(items){
+ const mode=document.getElementById("listing-sort").value;
+ const arr=items.slice();
+ if(mode==="name")arr.sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+ if(mode==="low"||mode==="high")arr.sort((a,b)=>String(a.currency).localeCompare(String(b.currency))||(mode==="low"?a.nightly_minor-b.nightly_minor:b.nightly_minor-a.nightly_minor));
+ return arr;
+}
+function renderRegions(items){
+ const panel=document.getElementById("region-results");panel.replaceChildren();
+ const groups=new Map();
+ for(const item of items){if(typeof item.public_region!=="string"||!item.public_region)continue;groups.set(item.public_region,(groups.get(item.public_region)||0)+1);}
+ for(const [region,count] of groups){
+  const line=document.createElement("div");line.className="region-row";
+  const pin=document.createElement("img");pin.src="/assets/420bnb-explore-map-pin-default.png";pin.alt="";
+  const label=document.createElement("span");label.textContent=region;
+  const number=document.createElement("span");number.textContent=count+" result"+(count===1?"":"s");
+  line.append(pin,label,number);panel.append(line);
+ }
+ if(!groups.size){const empty=document.createElement("p");empty.textContent="No public regions in these search results.";panel.append(empty);}
+}
+function pageFromLocation(){
+ const hash=location.hash.slice(1);
+ if(hash==="hosting"||hash==="host-workspace"||hash==="host-form")return "host";
+ if(hash==="guest"||hash==="guest-booking-inbox"||hash==="guest-reservations"||hash==="saved-stays")return "guest";
+ if(hash==="explore"||hash==="travel-discovery")return "explore";
+ return Object.keys(pageRoutes).find(key=>pageRoutes[key]===location.pathname.replace(/\/$/,"")||key==="home"&&["/","/index.html"].includes(location.pathname))||"home";
+}
+function showPage({load=false}={}){
+ const page=pageFromLocation();document.body.dataset.page=page;
+ for(const element of document.querySelectorAll("[data-pages]"))element.hidden=!element.dataset.pages.split(" ").includes(page);
+ for(const element of document.querySelectorAll("[data-nav]")){
+  if(element.dataset.nav===page)element.setAttribute("aria-current","page");else element.removeAttribute("aria-current");
+ }
+ const [eyebrow,title,subtitle]=pageCopy[page];
+ document.getElementById("page-eyebrow").textContent=eyebrow;
+ document.getElementById("hero-title").textContent=title;
+ document.getElementById("page-subtitle").textContent=subtitle;
+ document.getElementById("listing-title").firstChild.textContent=page==="explore"?"Search results ":"Featured Stays ";
+ document.title="420BnB | "+(page==="home"?"Cannabis-friendly stays":page==="explore"?"Explore":page==="guest"?"My Dashboard":"Host Dashboard");
+ if(page==="home"||page==="explore"){
+  const params=new URLSearchParams(location.search),form=document.getElementById("stay-search");
+  if(params.has("q"))form.elements.namedItem("q").value=params.get("q").slice(0,100);
+  if(params.has("region"))form.elements.namedItem("region").value=params.get("region").slice(0,100);
+  updateFilter();
+  if(load&&(!document.getElementById("listings").children.length||params.has("q")||params.has("region")))document.getElementById("refresh").click();
+ }
+ // Private panels use explicit refresh controls; navigation does not create concurrent authenticated requests.
+}
+function updateFilter(){const q=document.querySelector("#stay-search").elements.namedItem("q").value;for(const b of document.querySelectorAll("[data-name-filter]"))b.setAttribute("aria-pressed",String(b.dataset.nameFilter===q&&q!==""));}
+function routeTo(url,load=true){
+ if(location.protocol==="file:"){const key=Object.keys(pageRoutes).find(k=>pageRoutes[k]===url.pathname)||"home";location.hash=({home:"main-content",explore:"explore",guest:"guest",host:"hosting"})[key];showPage({load:false});return;}
+ history.pushState(null,"",url.pathname+url.search+url.hash);showPage({load});
+ if(url.hash){const target=document.getElementById(url.hash.slice(1));if(target)target.scrollIntoView();}
+ else window.scrollTo(0,0);
+}
+document.addEventListener("click",event=>{
+ const anchor=event.target.closest("a[data-route]");if(!anchor||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const url=new URL(anchor.getAttribute("href"),location.origin==="null"?"https://420bnb.invalid":location.origin);
+ if(location.protocol!=="file:"&&url.origin!==location.origin)return;
+ event.preventDefault();routeTo(url);
+});
+window.addEventListener("popstate",()=>showPage({load:true}));
+window.addEventListener("hashchange",()=>showPage());
+for(const button of document.querySelectorAll("[data-name-filter]"))button.addEventListener("click",()=>{
+ const form=document.querySelector("#stay-search");form.elements.namedItem("q").value=button.dataset.nameFilter;updateFilter();form.requestSubmit();
+});
+document.getElementById("listing-sort").addEventListener("change",()=>document.getElementById("refresh").click());
+document.getElementById("stay-search").addEventListener("submit",()=>updateFilter());
+let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+function drawCalendar(){
+ document.getElementById("calendar-month").textContent=new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"}).format(calendarMonth);
+ const grid=document.getElementById("calendar-grid");grid.replaceChildren();
+ for(const name of ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]){const item=document.createElement("span");item.className="weekday";item.textContent=name;grid.append(item);}
+ const today=new Date();
+ for(let i=0;i<calendarMonth.getDay();i++)grid.append(document.createElement("span"));
+ const last=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,0).getDate();
+ for(let day=1;day<=last;day++){
+  const cell=document.createElement("span");cell.className="day";cell.textContent=String(day);
+  if(calendarMonth.getFullYear()===today.getFullYear()&&calendarMonth.getMonth()===today.getMonth()&&day===today.getDate())cell.classList.add("today");
+  grid.append(cell);
+ }
+}
+for(const [id,step] of [["month-prev",-1],["month-next",1]])document.getElementById(id).addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+step,1);drawCalendar();});
+drawCalendar();showPage({load:false});
+if(location.protocol!=="file:"&&["home","explore"].includes(pageFromLocation()))document.getElementById("refresh").click();
+
 </script></body></html>

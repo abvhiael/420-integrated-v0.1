@@ -409,6 +409,7 @@ if "--browser" in sys.argv:
         assert session.value.status==201
         page.wait_for_function("document.querySelector('#host-status').textContent.startsWith('Authenticated.')")
         assert page.locator("#host-token").input_value()==""
+        page.locator('[data-nav="guest"]' if actor=="guest" else '[data-nav="host"]').click()
         page.locator("#guest-requests-refresh" if actor=="guest" else "#refresh-bookings").click()
         panel=conversation(page)
         panel.wait_for(state="visible")

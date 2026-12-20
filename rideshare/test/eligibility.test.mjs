@@ -138,3 +138,8 @@ test('PT-04 driver and vehicle Registry signing keys must be independent', async
   // Previously qualified distinct issuer projections remain admissible.
   assert.equal((await setup().adapter.admissionFor(trip, command)).allowed, true);
 });
+
+test('route revision, provenance, capacity and expiry are rechecked after independent transport response',async()=>{
+ for(const patch of [{revision:2},{scopeRef:'other'},{passengerCount:3},{expiresAt:100},{airport:true}]){let n=0;await reject(()=>setup({routeScopeFor:async()=>scope(++n===1?{}:patch)}).adapter.admissionFor(trip,command),'STALE_ROUTE');}
+ await reject(()=>setup({scope:{passengerCount:33}}).adapter.admissionFor(trip,command),'OUTSIDE_LAUNCH_SCOPE');
+});

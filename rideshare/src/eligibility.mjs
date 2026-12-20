@@ -58,7 +58,7 @@ export function createEligibilityAdapter({driverRegistry, vehicleRegistry, trans
       if (!id(driver.accountId) || !id(driver.recordRef) || !integer(driver.revision) ||
         driver.active !== true || driver.suspended !== false) fail('DRIVER_INELIGIBLE');
       if (!id(vehicle.recordRef) || !integer(vehicle.revision) || vehicle.active !== true || vehicle.suspended !== false ||
-        vehicle.authorizedDriverId !== driverId || !integer(vehicle.capacity) || vehicle.capacity > 32 || vehicle.capacity < scope.passengerCount) fail('VEHICLE_INELIGIBLE');
+        vehicle.authorizedDriverId !== driverId || !integer(vehicle.capacity) || vehicle.capacity < scope.passengerCount) fail('VEHICLE_INELIGIBLE');
       const transportRequest = Object.freeze({...request, ...VANCOUVER_SCOPE, routeScopeRef: scope.scopeRef,
         routeScopeRevision: scope.revision, driverRecordRef: driver.recordRef, driverRevision: driver.revision,
         vehicleRecordRef: vehicle.recordRef, vehicleRevision: vehicle.revision, driverAccountId: driver.accountId});
@@ -74,13 +74,14 @@ export function createEligibilityAdapter({driverRegistry, vehicleRegistry, trans
       for (const [field, value] of Object.entries(transportRequest)) if (eligibility[field] !== value) fail('ELIGIBILITY_BINDING_MISMATCH');
       if (eligibility.approved !== true || eligibility.revoked !== false || !id(eligibility.operatorRef) ||
         !integer(eligibility.validUntil) || eligibility.validUntil <= now || scope.expiresAt <= now) fail('TRANSPORT_INELIGIBLE');
-      const expiresAt = Math.min(driver.exp, vehicle.exp, eligibility.exp, eligibility.validUntil, scope.expiresAt);
+      let expiresAt = Math.min(driver.exp, vehicle.exp, eligibility.exp, eligibility.validUntil, scope.expiresAt);
       // Recheck authoritative route after the independent transport lookup; an
       // updated route cannot inherit the earlier vehicle/transport approval.
       let latest;try{latest=await routeScopeFor(trip.routeRef)}catch{throw new AuthError('ROUTE_SCOPE_UNAVAILABLE',503)}
       const finalNow=clock();if(!integer(finalNow)||finalNow<now||expiresAt<=finalNow||!latest||latest.routeRef!==scope.routeRef||
         latest.scopeRef!==scope.scopeRef||latest.revision!==scope.revision||latest.passengerCount!==scope.passengerCount||
         latest.airport!==false||latest.crossBoundary!==false||Object.entries(VANCOUVER_SCOPE).some(([k,v])=>latest[k]!==v)||!integer(latest.expiresAt)||latest.expiresAt<=finalNow)fail('STALE_ROUTE');
+      expiresAt=Math.min(expiresAt,latest.expiresAt);
       return Object.freeze({
         driver: Object.freeze({id: driverId, accountId: driver.accountId, recordRef: driver.recordRef,
           revision: driver.revision, issuer: driver.iss, expiresAt: driver.exp}),

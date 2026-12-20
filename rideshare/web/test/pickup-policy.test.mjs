@@ -35,3 +35,10 @@ test('manual entries resolve through adapter and preview via canonical route aut
  assert.equal(captured.passengerCount,1);assert.equal(captured.pickup.latitude,49.28);
  await assert.rejects(createPickupController().preview(),e=>e.code==='INVALID_ENTRY');
 });
+
+test('passenger capacity input is bounded and changing the selection invalidates pending route results',async()=>{
+ let finish,called;const ctl=createPickupController({prepareRoute:async p=>{called=p;return new Promise(r=>{finish=r})}});
+ ctl.set('pickup',point('Pickup',49.28,-123.12));ctl.set('destination',point('Dropoff',49.29,-123.13));
+ await assert.rejects(()=>ctl.preview(33),{code:'INVALID_PASSENGER_COUNT'});const pending=ctl.preview(4);assert.equal(called.passengerCount,4);
+ ctl.set('destination',point('Changed',49.29,-123.14));finish({routeRef:'route',distanceMeters:100,durationSeconds:90});await assert.rejects(pending,{code:'STALE_RESULTS'});
+});

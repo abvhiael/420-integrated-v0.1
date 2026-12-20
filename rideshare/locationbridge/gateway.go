@@ -104,7 +104,7 @@ func (g *Gateway) route(ctx context.Context,r Request,navigation bool)(string,er
  // Include original endpoints and their snap segments in scope checks.
  scoped:=route;scoped.Points=append([]geo.RoutePoint{{Latitude:r.Origin.Latitude,Longitude:r.Origin.Longitude}},route.Points...);scoped.Points=append(scoped.Points,geo.RoutePoint{Latitude:r.Destination.Latitude,Longitude:r.Destination.Longitude})
  scope,e:=g.boundary.Resolve(ctx,scoped);if e!=nil{return "",denied}
- stable,_:=json.Marshal([]any{r.RouteRef,r.PointsDigest,scope.Ref,scope.Revision,p.Provider,route.Points,route.DistanceMeters,route.DurationSeconds})
+ stable,_:=json.Marshal([]any{r.RouteRef,r.PointsDigest,scope.Ref,scope.Revision,p.Provider,route.Points})
  mac:=hmac.New(sha256.New,g.provenanceKey);mac.Write(stable);ref:=hex.EncodeToString(mac.Sum(nil))
  projection:=Projection{Nonce:r.Nonce,RouteRef:r.RouteRef,PointsDigest:r.PointsDigest,Provider:p.Provider,ProvenanceRef:ref,Revision:scope.Revision,DistanceMeters:uint64(math.Ceil(route.DistanceMeters)),DurationSeconds:route.DurationSeconds,Country:"CA",Region:"BC",Municipality:"Vancouver",Service:"liftd-passenger",Available:true}
  if !navigation{return g.jwt(r.RiderID,"liftd_location_route",projection)}

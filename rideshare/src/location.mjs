@@ -24,7 +24,7 @@ function validatePoints(points,payload){
  for(const [a,b] of [[result[0],payload.pickup],[result.at(-1),payload.dropoff]])if(a.latitude!==b.latitude||a.longitude!==b.longitude)fail('LOCATION_BINDING_MISMATCH');
  return Object.freeze(result);
 }
-const routeIdentity=d=>canonical(Object.fromEntries(['routeRef','country','region','municipality','service','precision','distanceMeters','durationSeconds','provider','provenanceRef','revision'].map(k=>[k,d[k]])));
+const routeIdentity=d=>canonical(Object.fromEntries(['routeRef','country','region','municipality','service','precision','provider','provenanceRef','revision'].map(k=>[k,d[k]])));
 function requireSameRoute(stored,result){if(!stored?.descriptor||routeIdentity(stored.descriptor)!==routeIdentity(result.descriptor))fail('STALE_ROUTE',409)}
 export function createLocationRoutingAdapter({authority,resolveRoute,clock=()=>Math.floor(Date.now()/1000)}) {
   const fields=['nonce','routeRef','pointsDigest','provider','provenanceRef','revision','distanceMeters','durationSeconds','country','region','municipality','service','airport','crossBoundary','available','ambiguous'];
@@ -60,7 +60,7 @@ export function createLocationRoutingAdapter({authority,resolveRoute,clock=()=>M
     return Object.freeze(proof.results.map(p=>{record(p,['label','latitude','longitude','precision','source']);if(typeof p.label!=='string'||p.label.length<3||p.label.length>200||/[\u0000-\u001f]/.test(p.label)||p.source!=='place'||p.precision!=='exact')fail('INVALID_LOCATION');return Object.freeze({label:p.label,...normalizePoint({latitude:p.latitude,longitude:p.longitude,precision:p.precision}),source:'place'})}));
   }});
 }
-export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,verifyRoute,clock=()=>Math.floor(Date.now()/1000)}) {
   if(!keys||!id(activeKey)||!integer(retentionSeconds)||retentionSeconds<1||retentionSeconds>2592000) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
   const pinned=new Map(Object.entries(keys).map(([key,value])=>[key,Buffer.from(value)]));
   if(!pinned.has(activeKey)||[...pinned].some(([key,value])=>!id(key)||value.length!==32)) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
@@ -113,6 +113,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
     async bind(client,trip,principal) {
       const row=await rowFor(trip.routeRef,client,true);alive(row);
       if(row.rider_id!==principal.subject||row.account_id!==principal.accountId||(row.trip_id&&row.trip_id!==trip.id)) fail('LOCATION_SCOPE_DENIED');
+      if(verifyRoute){const result=await verifyRoute(row.route_ref,row.rider_id,decrypt(row));requireSameRoute(row,result);if(clock()>=result.scope.expiresAt)fail('LOCATION_EXPIRED');alive(row);}
       await client.query('UPDATE liftd.private_locations SET trip_id=$1 WHERE route_ref=$2',[trip.id,trip.routeRef]);
     },
     async owned(routeRef,principal,trip) {
@@ -153,14 +154,14 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
     const trip=await tripStore.get(tripId);if(!trip)fail('LOCATION_SCOPE_DENIED');
     if(navigation&&principal.role!=='driver'||principal.role==='rider'&&trip.riderId!==principal.subject)fail('LOCATION_SCOPE_DENIED');
     const result=await privateStore.owned(trip.routeRef,principal,trip);
-    if(principal.role==='driver'&&verifyDriver)await verifyDriver(trip,principal);
     const route=navigation?await refreshed(result,true):null;
+    const admission=principal.role==='driver'&&verifyDriver?await verifyDriver(trip,principal):null;
     const latest=await tripStore.get(tripId),fresh=await authenticator.authorize(token,permission);current(fresh);
     if(!latest||canonical(latest)!==canonical(trip)||!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');
-    if(clock()>=result.expiresAt||route&&clock()>=route.scope.expiresAt)fail('LOCATION_EXPIRED');
+    if(clock()>=result.expiresAt||route&&clock()>=route.scope.expiresAt||admission&&clock()>=admission.expiresAt)fail('LOCATION_EXPIRED');
     if(!navigation)return Object.freeze({...result.payload,expiresAt:result.expiresAt});
     return Object.freeze({tripId:trip.id,routeRef:trip.routeRef,tripRevision:trip.revision,routeRevision:route.scope.revision,provenanceRef:route.scope.scopeRef,
-      expiresAt:Math.min(result.expiresAt,route.scope.expiresAt,fresh.expiresAt),distanceMeters:route.descriptor.distanceMeters,durationSeconds:route.descriptor.durationSeconds,
+      expiresAt:Math.min(result.expiresAt,route.scope.expiresAt,fresh.expiresAt,admission?.expiresAt??Infinity),distanceMeters:route.descriptor.distanceMeters,durationSeconds:route.descriptor.durationSeconds,
       points:route.points,pickup:result.payload.pickup,dropoff:result.payload.dropoff});
   };
   return Object.freeze({
@@ -179,7 +180,7 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
       const routeRef=await privateStore.existingRouteRef(principal,input.commandId,payload)??randomBytes(24).toString('base64url');
       const result=await routingAdapter.resolve(routeRef,principal.subject,payload);
       const guard=async()=>{const fresh=await authenticator.authorize(token,permission);current(fresh);
-        if(!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');};
+        if(!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');if(clock()>=result.scope.expiresAt)fail('LOCATION_EXPIRED');};
       return privateStore.save(principal,input.commandId,payload,result.descriptor,guard);
     },
     coordinates:(token,tripId)=>readPrivate(token,tripId),

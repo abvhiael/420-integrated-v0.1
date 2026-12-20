@@ -9,7 +9,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 | LIFTD-R03 | Contract and SDK compatibility | P0 | R01 | CLOSED — 50/50 focused tests; accepted 2026-12-20 | ABI, canonical addresses/capability semantics, Wallet/Pay/vault compatibility |
 | LIFTD-R04 | Identity, Wallet and Registry | P0 | R02,R03 | CLOSED — 173/173 distinct focused tests; accepted 2026-12-20 | Actual owner consumer contracts, revocation and binding |
 | LIFTD-R05 | Location and eligibility | P0 | R02,R04 | CLOSED — 84/84 focused tests; accepted 2026-12-20 | Private routing, signed transport proofs and outage behavior |
-| LIFTD-R06 | Dispatch and trip lifecycle | P0 | R04,R05 | OPEN | Lease/expiry, authoritative pickup safety decision, concurrent transitions |
+| LIFTD-R06 | Dispatch and trip lifecycle | P0 | R04,R05 | QUALIFIED — 147/147 distinct focused tests; merge pending | Lease/expiry, authoritative pickup safety decision, concurrent transitions |
 | LIFTD-R07 | Pay, Treasury and settlement | P0 | R03,R04,R06 | OPEN | Authorized payment/refund/payout/compensation interfaces and conservation |
 | LIFTD-R08 | Driver onboarding and vault | P0 | R02,R04 | OPEN | Private receipt/upload and reviewer separation |
 | LIFTD-R09 | Communications and Travel | P1 | R04,R06 | OPEN | Messenger, Notifications and Travel owner integration |
@@ -49,3 +49,7 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 ## R05 record
 
 - [Location and eligibility implementation](LIFTD-R05-LOCATION-ELIGIBILITY.md) and [qualification manifest](qualification/r05/MANIFEST.json): actual canonical Location gateway, signed private lookup, route provenance/revision, bounded passenger count, independent transport proof verification, in-app driver handoff, pinned municipal and exclusion enforcement. All 84 targeted tests passed; three original CI archives and ten internal checksums independently verified and retained. **R05 CLOSED (2026-12-20):** owner authorized merge and formal closure. Repository technical qualification accepted; all three original archived ZIP blob identifiers and sizes match the independently verified manifest. No qualified implementation or test inputs changed. Official independently approved geography, live private provider endpoints and independent transport issuer admission remain unverified under existing operational gates; no dispatch, passenger or payment admission is enabled.
+
+## R06 record
+
+- [Dispatch and trip lifecycle implementation](LIFTD-R06-DISPATCH-LIFECYCLE.md) and [qualification manifest](qualification/r06/MANIFEST.json): operational dispatch expiry worker, durable availability and lease recovery, server-enforced pickup confirmation under retained L02.8 policy, authorization rechecks, concurrent assignment/cancellation, emergency recovery and original-trip rejection without rematching. 147/147 distinct focused tests PASS (78 consumer/control, 69 actual PostgreSQL). Six directly affected passing tests superseded by final controls qualification; remaining applicable evidence preserved. Three original CI archives and all 12 internal checksums independently verified; exact binary Git blobs retained. **Repository technical qualification PASS; merge and formal closure pending.** Existing external admission and full native platform gates unchanged.

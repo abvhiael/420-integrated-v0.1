@@ -15,3 +15,10 @@ The operational application still enforces its existing external admission restr
 ## Qualification
 
 The dedicated R06 workflow runs the directly affected lifecycle, authorization, driver client and runtime tests and actual isolated PostgreSQL dispatch, driver-offers, Location, quotes, payment, safety and application composition regressions. Added tests exercise protected pickup assertion, concurrent assignment/cancellation, duplicate expiry, expired availability, worker restart and transactional rollback, preserved arrived/active trips, canonical cancellation accounting without Pay execution, and runtime scheduling. No ResourceProtocol Audit, Resource 8A8, Runtime Slice or unrelated application workflows are authorized. 
+
+### Recorded qualification — 2026-12-20
+
+- [Lifecycle qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50695342353), `73e07fba6a8b4715c7ab6fb9aa0cbcee44b955c8`: 70/70 consumer tests and 69/69 actual PostgreSQL tests.
+- [Offer expiry controls qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50695661411), `5875e1e4f14e0efad1f9b9ffd1feb4c47aa487b2`: 14/14 passed. Final affected browser controls display expiration accurately, permit rejection while unavailable, and distinguish expired unarrived leases from arrived/active assignments in operator monitoring.
+- 147 distinct passing tests (153 executions, including six directly affected requalifications). Zero failed, cancelled or skipped. Original evidence retained; no unrelated qualifications restarted.
+- All three original ZIPs and 12 internal checksums independently verified and archived under [qualification/r06](qualification/r06/MANIFEST.json). Exact qualified candidate and source delta recorded. No live admission is claimed. Merge and formal closure await owner authorization.

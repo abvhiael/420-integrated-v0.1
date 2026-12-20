@@ -154,3 +154,14 @@ func TestGO3CompactTransitionParity(t *testing.T){
  if checked<=5000||legal==0||illegal==0||kos==0{t.Fatal("insufficient transition coverage",checked,legal,illegal,kos)}
  t.Logf("Compact transition comparisons %d legal %d illegal %d ko %d",checked,legal,illegal,kos)
 }
+
+func TestGO3BestFirstProof(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{want:="";if f.ID=="6"{want="alive"}else if f.ID=="24"{want="dead"}else{continue};b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  if got:=goArticle7BestFirstProof(b,1,fixed);got!=want{t.Fatal(f.ID,want,got)}
+  if got:=goArticle7Proof(b,1,fixed);got!=want{t.Fatal(f.ID,want,got)}
+ }
+}

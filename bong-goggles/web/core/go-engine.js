@@ -163,7 +163,8 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  const tactical=article7TacticalProof(board,p,established);
  if(tactical!=='unknown')return tactical;
  if(article7NoncaptureProof(board,p,established))return 'alive';
- return article7RecursiveLocalProof(board,p,established);
+ const recursive=article7RecursiveLocalProof(board,p,established);
+ return recursive==='unknown'?article7BestFirstProof(board,p,established):recursive;
 }
 function article7TacticalProof(board,p,fixed){
  if(!point(p)||!board[p])return 'unknown';
@@ -387,4 +388,72 @@ export function article7RecursiveLocalProof(board,p,fixed){
   return false;
  }
  return prove(1)?'alive':prove(-1)?'dead':'unknown';
+}
+
+// Bounded best-first proof-number search. Unknown leaves carry positive
+// proof/disproof numbers, and a mixed cycle is blocked, not adjudicated.
+// The tree retains ancestor identity rather than merging histories;
+// therefore a discharged cycle refers to a concrete ancestor obligation.
+export function article7BestFirstProof(board,p,fixed){
+ const m=article7LocalModel(board,p,fixed);if(!m)return 'unknown';
+ const {color,bits,start,target:root,spread,chain,count,move,stable}=m;
+ const INF=1000000000,maxNodes=50000,maxDepth=100,maxExpanded=10000;
+ let nodes=0,expanded=0;const cache=new Map();
+ function key(b,t,k,target,goal){return b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal}
+ function node(b,t,k,target,goal,parent,choice=false){
+  nodes++;
+  const n={b,t,k,target,goal,parent,choice,pn:1,dn:1,children:null,depth:parent?parent.depth+1:0,terminal:false,or:choice||t===color};
+  const survival=target!==0n;const finish=v=>{n.pn=v===1?0:INF;n.dn=v===-1?0:INF;n.terminal=true;return n};
+  if(n.depth>=maxDepth)return finish(0);
+  if(choice)return n;
+  if(survival&&stable(b,target))return finish(1);
+  if(!survival&&(!goal||!bits.some((bit,i)=>!((b[0]|b[1])&bit)&&move(b,color,i))))return finish(-1);
+  n.key=key(b,t,k,target,goal);
+  let same=true;for(let a=parent;a;a=a.parent){if(!a.choice){if((a.target!==0n)!==survival)same=false;if(a.key===n.key)return finish(same?(survival?1:-1):0)}}
+  if(survival){const g=chain(b[color],target),libs=count(spread(g)&~(b[0]|b[1]));n.pn=Math.max(1,4-libs);n.dn=Math.max(1,libs)}
+  else{n.pn=2;n.dn=1}
+  return n;
+ }
+ const rootNode=node(start,1-color,[0n,0n],root,0n,null);
+ function update(n){
+  if(!n.children)return;let pn=n.or?INF:0,dn=n.or?0:INF;
+  for(const c of n.children){if(n.or){pn=Math.min(pn,c.pn);dn=Math.min(INF,dn+c.dn)}else{pn=Math.min(INF,pn+c.pn);dn=Math.min(dn,c.dn)}}
+  n.pn=pn;n.dn=dn;
+ }
+ function moves(b,t,k){
+  const s=key(b,t,k,0n,0n);if(cache.has(s))return cache.get(s);const out=[];
+  for(let i=0;i<bits.length;i++){const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});continue}
+   const a=move(b,t,i);if(!a)continue;const bans=k.slice();bans[1-t]|=a.ko;out.push({b:a.b,k:bans,bit,removed:a.removed})}
+  out.push({b,k,bit:0n,removed:0n});if(cache.size<5000)cache.set(s,out);return out;
+ }
+ function expand(n){
+  expanded++;
+  const {b,t,k,target,goal}=n,survival=target!==0n,defender=t===color;
+  if(n.choice){n.children=[node(b,t,k,target,0n,n),node(b,t,k,0n,goal,n)];update(n);return}
+  const lib=survival?spread(chain(b[color],target))&~(b[0]|b[1]):0n;
+  const out=moves(b,t,k).map(e=>({...e,rank:(e.removed&target?1000:0)+count(e.removed)*10+(lib&e.bit?5:0)+(defender&&survival&&stable(e.b,target)?200:0)+(!survival&&defender&&(goal&e.bit)?200:0)+(!e.bit?(defender?1:-1):0)})).sort((a,b)=>b.rank-a.rank);
+  let mask=null;n.children=[];
+  for(const e of out){
+   let child;
+   if(survival){
+    if(e.b[color]&target)child=node(e.b,1-t,e.k,target,0n,n);
+    else{if(mask===null){mask=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(mask&bits[i])&&!move(b,color,i))mask|=bits[i]}child=node(e.b,1-t,e.k,0n,mask,n)}
+   }else if(defender&&e.bit&&(e.bit&goal))child=node(e.b,1-t,e.k,e.bit,goal,n,true);
+   else child=node(e.b,1-t,e.k,0n,goal,n);
+   n.children.push(child);
+   // Only short-circuit on a logically decisive existential child.
+   if((n.or&&child.pn===0)||(!n.or&&child.dn===0))break;
+  }
+  update(n);
+ }
+ while(rootNode.pn&&rootNode.dn&&nodes<maxNodes&&expanded<maxExpanded){
+  let n=rootNode;
+  while(n.children){
+   let best=null;for(const c of n.children){if(c.pn===INF&&c.dn===INF)continue;if(!best||(n.or?c.pn<best.pn:c.dn<best.dn))best=c}
+   if(!best)break;n=best;
+  }
+  if(n.children||n.terminal)break;
+  expand(n);for(let a=n.parent;a;a=a.parent)update(a);
+ }
+ return rootNode.pn===0?'alive':rootNode.dn===0?'dead':'unknown';
 }

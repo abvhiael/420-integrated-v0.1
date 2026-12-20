@@ -101,7 +101,8 @@ func goArticle7Proof(board []int,p int,fixed []bool)string{
  result=goArticle7TacticalProof(board,p,fixed)
  if result!="unknown"{return result}
  if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
- return goArticle7RecursiveLocalProof(board,p,fixed)
+ result=goArticle7RecursiveLocalProof(board,p,fixed)
+ if result!="unknown"{return result};return goArticle7BestFirstProof(board,p,fixed)
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -328,4 +329,73 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
   return false
  }
  if prove(1){return "alive"};if prove(-1){return "dead"};return "unknown"
+}
+
+// Best-first proof tree. Positive estimates only prioritize expansion.
+// A verdict requires proof/disproof number zero, including the exact
+// ancestor obligations of any homogeneous cycle.
+func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil{return "unknown"}
+ color,bits,start,root,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
+ const inf=1000000000;const maxNodes=50000;const maxDepth=100;const maxExpanded=10000
+ type position struct{b,k [2]uint64;t int}
+ type obligation struct{pos position;target,goal uint64}
+ type edge struct{b,k [2]uint64;bit,removed uint64}
+ type ranked struct{edge;rank int}
+ type node struct{
+  b,k [2]uint64;t int;target,goal uint64
+  parent *node;choice,or,terminal bool;pn,dn,depth int;key obligation;children []*node
+ }
+ nodes,expanded:=0,0;cache:=map[position][]edge{}
+ min:=func(a,b int)int{if a<b{return a};return b};max:=func(a,b int)int{if a>b{return a};return b}
+ newNode:=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,parent *node,choice bool)*node{
+  nodes++;n:=&node{b:b,k:k,t:t,target:target,goal:goal,parent:parent,choice:choice,pn:1,dn:1,or:choice||t==color}
+  if parent!=nil{n.depth=parent.depth+1}
+  survival:=target!=0
+  finish:=func(v int)*node{n.pn=inf;n.dn=inf;if v==1{n.pn=0}else if v == -1{n.dn=0};n.terminal=true;return n}
+  if n.depth>=maxDepth{return finish(0)};if choice{return n}
+  if survival&&stable(b,target){return finish(1)}
+  if !survival{
+   possible:=false;if goal!=0{for i,bit:=range bits{if (b[0]|b[1])&bit==0&&move(b,color,i)!=nil{possible=true;break}}};if !possible{return finish(-1)}
+  }
+  n.key=obligation{position{b,k,t},target,goal};same:=true
+  for a:=parent;a!=nil;a=a.parent{if a.choice{continue};if (a.target!=0)!=survival{same=false};if a.key==n.key{v:=0;if same{v=-1;if survival{v=1}};return finish(v)}}
+  if survival{libs:=mathbits.OnesCount64(spread(chain(b[color],target))&^(b[0]|b[1]));n.pn=max(1,4-libs);n.dn=max(1,libs)}else{n.pn=2;n.dn=1}
+  return n
+ }
+ rootNode:=newNode(start,1-color,[2]uint64{},root,0,nil,false)
+ update:=func(n *node){
+  if n.children==nil{return};pn,dn:=0,inf;if n.or{pn,dn=inf,0}
+  for _,c:=range n.children{if n.or{pn=min(pn,c.pn);dn=min(inf,dn+c.dn)}else{pn=min(inf,pn+c.pn);dn=min(dn,c.dn)}}
+  n.pn,n.dn=pn,dn
+ }
+ moves:=func(b [2]uint64,t int,k [2]uint64)[]edge{
+  s:=position{b,k,t};if x,ok:=cache[s];ok{return x};out:=[]edge{}
+  for i,bit:=range bits{if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});continue};a:=move(b,t,i);if a==nil{continue};bans:=k;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})}
+  out=append(out,edge{b,k,0,0});if len(cache)<5000{cache[s]=out};return out
+ }
+ expand:=func(n *node){
+  expanded++;b,t,k,target,goal:=n.b,n.t,n.k,n.target,n.goal;survival:=target!=0;defender:=t==color
+  if n.choice{n.children=[]*node{newNode(b,t,k,target,0,n,false),newNode(b,t,k,0,goal,n,false)};update(n);return}
+  lib:=uint64(0);if survival{lib=spread(chain(b[color],target))&^(b[0]|b[1])};out:=[]ranked{}
+  for _,e:=range moves(b,t,k){rank:=mathbits.OnesCount64(e.removed)*10;if e.removed&target!=0{rank+=1000};if lib&e.bit!=0{rank+=5};if defender&&survival&&stable(e.b,target){rank+=200};if !survival&&defender&&goal&e.bit!=0{rank+=200};if e.bit==0{if defender{rank++}else{rank--}};out=append(out,ranked{e,rank})}
+  sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
+  mask:=uint64(0);maskReady:=false;n.children=[]*node{}
+  for _,e:=range out{
+   var child *node
+   if survival{if e.b[color]&target!=0{child=newNode(e.b,1-t,e.k,target,0,n,false)}else{
+    if !maskReady{mask=b[0]|b[1];for i,bit:=range bits{if mask&bit==0&&move(b,color,i)==nil{mask|=bit}};maskReady=true};child=newNode(e.b,1-t,e.k,0,mask,n,false)
+   }}else if defender&&e.bit!=0&&goal&e.bit!=0{child=newNode(e.b,1-t,e.k,e.bit,goal,n,true)}else{child=newNode(e.b,1-t,e.k,0,goal,n,false)}
+   n.children=append(n.children,child);if (n.or&&child.pn==0)||(!n.or&&child.dn==0){break}
+  }
+  update(n)
+ }
+ for rootNode.pn!=0&&rootNode.dn!=0&&nodes<maxNodes&&expanded<maxExpanded{
+  n:=rootNode
+  for n.children!=nil{
+   var best *node;for _,c:=range n.children{if c.pn==inf&&c.dn==inf{continue};if best==nil||(n.or&&c.pn<best.pn)||(!n.or&&c.dn<best.dn){best=c}};if best==nil{break};n=best
+  }
+  if n.children!=nil||n.terminal{break};expand(n);for a:=n.parent;a!=nil;a=a.parent{update(a)}
+ }
+ if rootNode.pn==0{return "alive"};if rootNode.dn==0{return "dead"};return "unknown"
 }

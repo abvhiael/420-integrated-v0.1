@@ -5,13 +5,13 @@ import {money} from './fare.mjs';
 const fail=(code,status=403)=>{throw new AuthError(code,status);};
 const methods={prepare:['intent'],wallet:['approved','payer','controller','authorizationEpoch'],event:['event'],operation:['operation'],meter:['meter'],rules:['rules'],funding:['funding'],beneficiary:['controller','active']};
 const purposes={prepare:'liftd_pay_intent',wallet:'liftd_wallet_consent',event:'liftd_pay_event',operation:'liftd_pay_operation',meter:'liftd_trip_meter',rules:'liftd_compensation_rules',funding:'liftd_settlement_funding',beneficiary:'liftd_payout_binding'};
-export function createPayAuthority({config,authorities,resolvers,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createPayAuthority({config,authorities,resolvers,verifyWalletBinding,clock=()=>Math.floor(Date.now()/1000)}) {
   if(!config||!Number.isSafeInteger(config.chainId)||config.chainId<1)fail('PAY_CONFIGURATION_REQUIRED',503);
   for(const k of ['merchant','asset','payRouter','paymentRegistry','refundManager','settlementRouter','developmentVault','platformController','passThroughController','disbursementRegistry'])address(config[k]);
   const pinned=Object.freeze({...config});const verifiers={};
   for(const [method,fields]of Object.entries(methods)){
     if(typeof resolvers?.[method]!=='function')fail('PAY_CONFIGURATION_REQUIRED',503);
-    verifiers[method]=createAuthorityVerifier(authorities?.[method],{purpose:purposes[method],fields:['nonce','binding',...fields]});
+    verifiers[method]=createAuthorityVerifier(authorities?.[method],{purpose:purposes[method],fields:['nonce','binding',...fields,...(method==='wallet'&&verifyWalletBinding?['factoryOwner','recoveryAuthority','salt']:[])]});
   }
   const keys=a=>Object.values(a.keys).map(k=>createPublicKey(k).export({type:'spki',format:'der'}));
   // The wallet consent signer may also own beneficiary-account binding, but must never
@@ -33,7 +33,7 @@ export function createPayAuthority({config,authorities,resolvers,clock=()=>Math.
       record(i,['invoiceId','paymentId','payQuoteId','payerNonce','payer','controller','merchant','asset','amountUnits','tipUnits','target','calldata','value','chainId','currency','totalCents','expiresAt']);
       validateIntent(i,pinned);if(i.currency!=='CAD'||i.totalCents!==binding.totalCents||!Number.isSafeInteger(i.expiresAt)||i.expiresAt<=clock()||i.expiresAt>p.exp)fail('INVALID_PAY_INTENT');
       if((binding.tipCents===0&&uint(i.tipUnits)!==0n)||(binding.tipCents>0&&uint(i.tipUnits)===0n))fail('INVALID_TIP_BINDING');return i;},
-    async wallet(subject,binding){const p=await invoke('wallet',subject,binding);if(p.approved!==true||p.payer!==binding.intent.payer||p.controller!==binding.intent.controller||!Number.isSafeInteger(p.authorizationEpoch)||p.authorizationEpoch<0)fail('WALLET_CONSENT_REQUIRED');return {expiresAt:p.exp,payer:p.payer,authorizationEpoch:p.authorizationEpoch};},
+    async wallet(subject,binding){const p=await invoke('wallet',subject,binding);if(p.approved!==true||p.payer!==binding.intent.payer||p.controller!==binding.intent.controller||!Number.isSafeInteger(p.authorizationEpoch)||p.authorizationEpoch<0)fail('WALLET_CONSENT_REQUIRED');if(verifyWalletBinding){await verifyWalletBinding(p);if(p.exp<=clock())fail('WALLET_CONSENT_EXPIRED');}return {expiresAt:p.exp,payer:p.payer,authorizationEpoch:p.authorizationEpoch};},
     async event(subject,binding){const p=await invoke('event',subject,binding);return p.event;},
     async operation(subject,binding){const p=await invoke('operation',subject,binding);return p.operation;},
     async meter(subject,binding){const p=await invoke('meter',subject,binding);return p.meter;},

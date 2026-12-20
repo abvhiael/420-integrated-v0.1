@@ -1,3 +1,4 @@
+import {bearerPattern} from './auth.mjs';
 import {AuthError} from './auth.mjs';
 // Fetch-compatible protected handler; deployment/listeners are not enabled here.
 export function createHttpHandler(service, locationService, dispatchAdapter, quoteService, paymentService, safetyService, riderPreferencesService, onboardingService, onboardingReviewService, driverOfferService, communicationService, operatorConsoleService, travelHandoffService, supportCaseService, reviewService, fraudService, economicService, privacyService) {
@@ -52,7 +53,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if((payment||statement)&&!paymentService)return reply(503,{error:'PAY_UNAVAILABLE'});
       const authorization = request.headers.get('authorization');
       if (typeof authorization !== 'string' || authorization.length > 32775 ||
-        !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(authorization)) throw new AuthError('BEARER_REQUIRED');
+        !bearerPattern.test(authorization)) throw new AuthError('BEARER_REQUIRED');
       const token = authorization.slice(7);
       if(privacy&&request.method==='GET'&&!privacy[2])return reply(200,await privacyService.read(token,privacy[1]));
       if(privacy&&request.method==='GET'&&privacy[2]==='export')return reply(200,await privacyService.export(token,privacy[1]));

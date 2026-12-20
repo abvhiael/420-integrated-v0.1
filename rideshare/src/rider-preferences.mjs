@@ -1,3 +1,4 @@
+import {samePrincipal} from './auth.mjs';
 // L02.2: authoritative, scoped rider preference service. Storage adapter must be durable.
 const FIELDS = Object.freeze(['largeText','reducedMotion','screenReaderHints','contactMethod','tripNotifications','marketingConsent','locationHistoryConsent']);
 const DEFAULTS = Object.freeze({largeText:false,reducedMotion:false,screenReaderHints:false,contactMethod:'none',tripNotifications:false,marketingConsent:false,locationHistoryConsent:false});
@@ -28,26 +29,30 @@ export function createRiderPreferenceService({authorize,store}){
     try { allowed=await authorize(token,{action:'account.preferences',resource:'account:'+accountId}); }
     catch{ fail('FORBIDDEN',403); }
     if(!allowed || allowed.role!=='rider' || allowed.action!=='account.preferences' || allowed.resource!=='account:'+accountId || allowed.accountId!==accountId)fail('FORBIDDEN',403);
+    return allowed;
   }
   return Object.freeze({
     async read(token,accountId){
-      await check(token,accountId);
+      const principal=await check(token,accountId);
       const row=await store.read(accountId);
+      if(!samePrincipal(principal,await check(token,accountId)))fail('FORBIDDEN',403);
       return Object.freeze({preferences:validatePreferences(row?.preferences??{}),revision:row?.revision??0});
     },
     async update(token,accountId,request){
-      await check(token,accountId);
+      const principal=await check(token,accountId);
       if(!isRecord(request)||Reflect.ownKeys(request).some(k=>typeof k!=='string'||!['preferences','expectedRevision'].includes(k)||!Object.hasOwn(Object.getOwnPropertyDescriptor(request,k),'value')))fail('INVALID_REQUEST');
       const {preferences,expectedRevision}=request;
       if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)fail('INVALID_REVISION');
       const valid=validatePreferences(preferences);
-      const wrote=await store.compareAndSwap(accountId,expectedRevision,valid);
+      const guard=async()=>{if(!samePrincipal(principal,await check(token,accountId)))fail('FORBIDDEN',403);};
+      await guard();const wrote=await store.compareAndSwap(accountId,expectedRevision,valid,guard);
       if(!wrote)fail('STALE_REVISION',409);
       return Object.freeze({preferences:valid,revision:expectedRevision+1});
     },
     async erase(token,accountId){
-      await check(token,accountId);
-      await store.delete(accountId);
+      const principal=await check(token,accountId);
+      const guard=async()=>{if(!samePrincipal(principal,await check(token,accountId)))fail('FORBIDDEN',403);};
+      await guard();await store.delete(accountId,guard);
       return Object.freeze({deleted:true});
     }
   });

@@ -1,3 +1,4 @@
+import {bearerPattern} from './auth.mjs';
 import {createServer} from 'node:http';
 import {createDatabasePool} from './postgres-store.mjs';
 import {createApplication} from './application-composition.mjs';
@@ -59,7 +60,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
        (req.headers['content-encoding']!==undefined&&req.headers['content-encoding']!=='identity'))return send(413,{error:'REQUEST_TOO_LARGE'},cors);
     if(['GET','DELETE'].includes(req.method)&&(req.headers['transfer-encoding']||Number(length)>0))return send(400,{error:'INVALID_REQUEST'},cors);
     const authorization=req.headers.authorization;
-    if(typeof authorization!=='string'||authorization.length>32775||!/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(authorization))return send(401,{error:'BEARER_REQUIRED'},cors);
+    if(typeof authorization!=='string'||authorization.length>32775||!bearerPattern.test(authorization))return send(401,{error:'BEARER_REQUIRED'},cors);
     const chunks=[];let total=0;
     if(['POST','PUT'].includes(req.method)){
      // Read at most the configured budget even for chunked bodies; timeout aborts the iterator.
@@ -96,6 +97,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
 }
 export async function startApplicationRuntime(config,{host='127.0.0.1',port=8080}={}){
  validateDeploymentConfig(config);
+ if(!config.application?.identityOwner||!config.application?.registryAuthority)fail('CANONICAL_OWNER_CONFIGURATION_REQUIRED');
  if(config.tlsMode!=='trusted-terminator')fail('ISOLATED_TERMINATOR_REQUIRED');
  const url=new URL(config.databaseUrl);
  // pg's URL ssl options can override the explicit TLS policy. Strip only the validated sslmode.

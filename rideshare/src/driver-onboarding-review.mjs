@@ -1,4 +1,4 @@
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
 const fail=(code,status=403)=>{throw new AuthError(code,status);};
 const outcomes=new Set(['REMEDIATION_REQUIRED','REJECTED','APPROVED','REVOKED']);
@@ -12,6 +12,7 @@ export function createDriverOnboardingReviewService({authenticator,store,verifyI
   const actor=await authenticator.authorize(token,scope);
   if(actor?.role!=='operator'||!id(actor.subject)||actor.subject===input.driverId||actor.expiresAt<=clock())fail('REVIEW_SCOPE_DENIED');
   const current=await store.read(input.driverId);
+  if(current&&current.accountId===actor.accountId)fail('REVIEW_SCOPE_DENIED');
   if(!current||current.revision!==input.expectedRevision)fail('STALE_REVISION',409);
   let proof;try{proof=await verifyIndependentDecision(input.attestation,{driverId:input.driverId,vehicleId:current.vehicleId,revision:current.revision,accountId:current.accountId});}
   catch{fail('REVIEW_PROOF_UNAVAILABLE',503);}
@@ -20,9 +21,8 @@ export function createDriverOnboardingReviewService({authenticator,store,verifyI
      fail('INVALID_REVIEW_PROOF');
   if(proof.status==='APPROVED'&&proof.remediation.length)fail('INVALID_REVIEW_PROOF');
   const next={...current,revision:current.revision+1,status:proof.status,remediation:[...proof.remediation]};
-  const fresh=await authenticator.authorize(token,scope);
-  if(fresh.role!=='operator'||fresh.subject!==actor.subject||fresh.accountId!==actor.accountId||fresh.expiresAt<=clock())fail('REVIEW_SCOPE_DENIED');
-  const ok=await store.writeCAS(input.driverId,input.expectedRevision,input.commandId,next);
+  const guard=async()=>{const fresh=await authenticator.authorize(token,scope);if(!samePrincipal(fresh,actor)||fresh.expiresAt<=clock()||proof.expiresAt<=clock())fail('REVIEW_SCOPE_DENIED');};
+  await guard();const ok=await store.writeCAS(input.driverId,input.expectedRevision,input.commandId,next,guard);
   if(!ok)fail('STALE_OR_DUPLICATE',409);
   return Object.freeze({driverId:input.driverId,revision:next.revision,status:next.status,remediation:next.remediation});
  }});

@@ -1,5 +1,5 @@
 import {createHash,randomBytes} from 'node:crypto';
-import {AuthError,record,createAuthorityVerifier,validateSessionGrants} from './auth.mjs';
+import {samePrincipal,AuthError,record,createAuthorityVerifier,validateSessionGrants} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {enforceFraudHold} from './fraud.mjs';
 import {checkSchema} from './schema.mjs';
@@ -16,13 +16,14 @@ export function rankCandidates(rows) {
   return [...rows].sort((a,b)=>a.driver_id<b.driver_id?-1:a.driver_id>b.driver_id?1:a.vehicle_id<b.vehicle_id?-1:a.vehicle_id>b.vehicle_id?1:0);
 }
 // Independently signed fresh Session authority lookup; persisted digests are never credentials.
-export function createAvailabilityVerifier({sessionAuthority,resolveSession,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createAvailabilityVerifier({sessionAuthority,resolveSession,ownerIdentity,requireAdmission,clock=()=>Math.floor(Date.now()/1000)}) {
   const verify=createAuthorityVerifier(sessionAuthority,{purpose:'liftd_session_status',fields:['nonce','tokenDigest','accountId','sessionId','deviceId','recoveryEpoch','active','deviceActive','tokenActive','grants']});
   if(typeof resolveSession!=='function')fail('DISPATCH_CONFIGURATION_REQUIRED',503);
   return async row=>{
     const context=row.session_context,nonce=randomBytes(24).toString('base64url'),before=clock();
     if(!integer(before))fail('CLOCK_UNAVAILABLE',503);
     let signed;try{signed=await resolveSession({nonce,...context});}catch{fail('SESSION_AUTHORITY_UNAVAILABLE',503);}
+    if(requireAdmission)await requireAdmission();if(ownerIdentity)await ownerIdentity.verify(context);
     const now=clock();if(!integer(now)||now<before)fail('CLOCK_UNAVAILABLE',503);
     const proof=verify(signed,now);
     if(proof.sub!==row.driver_id||proof.accountId!==row.account_id||proof.nonce!==nonce||proof.tokenDigest!==context.tokenDigest||
@@ -43,7 +44,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
   const lock=client=>client.query("SELECT pg_advisory_xact_lock(hashtextextended('liftd:dispatch:CA:BC:Vancouver',0))");
   const fresh=async(token,driverId,previous)=>{
     const p=await authenticator.authorize(token,{action:'availability.set',resource:`account:${driverId}`});
-    if(p.role!=='driver'||p.subject!==driverId||(previous&&p.accountId!==previous.accountId)||time()>=p.expiresAt)fail('AVAILABILITY_SCOPE_DENIED',403);
+    if(p.role!=='driver'||p.subject!==driverId||(previous&&!samePrincipal(p,previous))||time()>=p.expiresAt)fail('AVAILABILITY_SCOPE_DENIED',403);
     return p;
   };
   return Object.freeze({
@@ -54,7 +55,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
         await client.query("SET LOCAL lock_timeout='3s'");await client.query("SET LOCAL statement_timeout='10s'");
         await lock(client);await fresh(token,input.driverId,principal);
         const prior=(await client.query('SELECT request,result FROM liftd.availability_commands WHERE driver_id=$1 AND command_id=$2',[input.driverId,input.commandId])).rows[0];
-        if(prior){if(canonical(prior.request)!==canonical({...input,accountId:principal.accountId}))fail('IDEMPOTENCY_CONFLICT');await client.query('COMMIT');return Object.freeze(prior.result);}
+        if(prior){if(canonical(prior.request)!==canonical({...input,accountId:principal.accountId}))fail('IDEMPOTENCY_CONFLICT');await fresh(token,input.driverId,principal);await client.query('COMMIT');return Object.freeze(prior.result);}
         const old=(await client.query('SELECT * FROM liftd.driver_availability WHERE driver_id=$1 FOR UPDATE',[input.driverId])).rows[0];
         if((old?Number(old.revision):0)!==input.expectedRevision)fail('STALE_REVISION');
         if(old&&old.account_id!==principal.accountId)fail('AVAILABILITY_SCOPE_DENIED',403);
@@ -66,9 +67,9 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
         const now=time(),result={driverId:input.driverId,vehicleId:input.vehicleId,online:input.online,revision:input.expectedRevision+1,expiresAt:now+availabilitySeconds};
         await client.query(`INSERT INTO liftd.driver_availability(driver_id,account_id,vehicle_id,online,revision,expires_at,session_context) VALUES($1,$2,$3,$4,$5,$6,$7)
           ON CONFLICT(driver_id) DO UPDATE SET vehicle_id=EXCLUDED.vehicle_id,online=EXCLUDED.online,revision=EXCLUDED.revision,expires_at=EXCLUDED.expires_at,session_context=EXCLUDED.session_context`,
-          [input.driverId,principal.accountId,input.vehicleId,input.online,result.revision,result.expiresAt,{subject:principal.subject,accountId:principal.accountId,sessionId:principal.sessionId,deviceId:principal.deviceId,recoveryEpoch:principal.recoveryEpoch,tokenDigest:createHash('sha256').update(token).digest('hex')}]);
+          [input.driverId,principal.accountId,input.vehicleId,input.online,result.revision,result.expiresAt,{subject:principal.subject,accountId:principal.accountId,sessionId:principal.sessionId,deviceId:principal.deviceId,recoveryEpoch:principal.recoveryEpoch,tokenDigest:principal.tokenDigest??createHash('sha256').update(token).digest('hex')}]);
         await client.query('INSERT INTO liftd.availability_commands(driver_id,command_id,request,result) VALUES($1,$2,$3,$4)',[input.driverId,input.commandId,{...input,accountId:principal.accountId},result]);
-        await client.query('COMMIT');return Object.freeze(result);
+        await fresh(token,input.driverId,principal);await client.query('COMMIT');return Object.freeze(result);
       }catch(error){if(client){try{await client.query('ROLLBACK');}catch{}}if(error instanceof AuthError)throw error;fail('DISPATCH_UNAVAILABLE',503);}
       finally{client?.release();}
     },

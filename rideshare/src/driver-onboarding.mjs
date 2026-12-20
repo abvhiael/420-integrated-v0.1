@@ -1,4 +1,4 @@
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
 const deny=(code,status=400)=>{throw new AuthError(code,status);};
 const statuses=new Set(['PENDING','REVIEW_REQUIRED','REMEDIATION_REQUIRED','APPROVED','REJECTED','REVOKED']);
@@ -25,8 +25,9 @@ export function createDriverOnboardingService({authenticator,store,verifyPrivate
  };
  return Object.freeze({
   async read(token,driverId){
-   await authorize(token,driverId);
+   const actor=await authorize(token,driverId);
    const item=await store.read(driverId);
+   if(!samePrincipal(actor,await authorize(token,driverId))||item&&item.accountId!==actor.accountId)deny('ONBOARDING_SCOPE_DENIED',403);
    if(!item)return Object.freeze({driverId,revision:0,status:'PENDING',documents:[],remediation:[]});
    if(!statuses.has(item.status))deny('CORRUPT_ONBOARDING',503);
    // Never expose storage keys, privateRef values or document contents to the browser.
@@ -42,10 +43,11 @@ export function createDriverOnboardingService({authenticator,store,verifyPrivate
     if(verified!==true)deny('INVALID_PRIVATE_RECEIPT',403);
    }
    const prior=await store.read(data.driverId);
+   if(prior&&prior.accountId!==p.accountId)deny('ONBOARDING_SCOPE_DENIED',403);
    if(prior&&['APPROVED','REVOKED'].includes(prior.status))deny('EXTERNAL_REVIEW_REQUIRED',403);
    const row={driverId:data.driverId,accountId:p.accountId,vehicleId:data.vehicleId,documents:data.documents,status:'REVIEW_REQUIRED',remediation:[],revision:data.expectedRevision+1};
-   await authorize(token,data.driverId); // fail closed if session revoked while verifying vault receipts
-   const ok=await store.writeCAS(data.driverId,data.expectedRevision,data.commandId,row);
+   const guard=async()=>{if(!samePrincipal(p,await authorize(token,data.driverId)))deny('ONBOARDING_SCOPE_DENIED',403);if(data.documents.some(d=>d.expiresAt<=clock()))deny('DOCUMENT_EXPIRED');};
+   await guard();const ok=await store.writeCAS(data.driverId,data.expectedRevision,data.commandId,row,guard);
    if(!ok)deny('STALE_OR_DUPLICATE',409);
    return Object.freeze({driverId:data.driverId,revision:row.revision,status:row.status});
   }

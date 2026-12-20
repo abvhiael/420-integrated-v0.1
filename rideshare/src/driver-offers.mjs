@@ -1,4 +1,4 @@
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
@@ -41,6 +41,7 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
   if(![driverId,offerId,body.tripId,body.offerId,body.commandId].every(id)||offerId!==body.offerId||offerId!==body.tripId||
     !Number.isSafeInteger(body.expectedRevision)||body.expectedRevision<0||!['accept','reject'].includes(body.decision))fail('INVALID_REQUEST',400);
   const principal=await actor(token,driverId,'offer.respond');
+  const guard=async()=>{if(!samePrincipal(principal,await actor(token,driverId,'offer.respond')))fail('OFFER_SCOPE_DENIED',403);};
   if(body.decision==='reject'){
     const existing=(await pool.query('SELECT request FROM liftd.offer_commands WHERE driver_id=$1 AND command_id=$2',[driverId,body.commandId])).rows[0];
     if(existing)fail('IDEMPOTENCY_CONFLICT');
@@ -53,11 +54,11 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
     await client.query("SET LOCAL lock_timeout='3s'");
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:trip:'+offerId]);
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended('liftd:dispatch:CA:BC:Vancouver',0))");
-    await actor(token,driverId,'offer.respond');
+    await guard();
     const prior=(await client.query('SELECT request,result FROM liftd.offer_commands WHERE driver_id=$1 AND command_id=$2',[driverId,body.commandId])).rows[0];
     if(prior){
       if(canonical(prior.request)!==canonical(body))fail('IDEMPOTENCY_CONFLICT');
-      await client.query('COMMIT');return Object.freeze(prior.result);
+      await guard();await client.query('COMMIT');return Object.freeze(prior.result);
     }
     const trip=(await client.query('SELECT snapshot FROM liftd.trips WHERE trip_id=$1 FOR UPDATE',[offerId])).rows[0]?.snapshot;
     const lease=(await client.query('SELECT * FROM liftd.assignment_leases WHERE trip_id=$1 FOR UPDATE',[offerId])).rows[0];
@@ -69,13 +70,13 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
       Number(available.expires_at)<=now()||await verifyAvailability(available)<=now())fail('AVAILABILITY_EXPIRED',403);
     const projected=await eligibilityAdapter.project(trip,{action:'assign',expectedRevision:trip.revision,driverId,vehicleId:trip.vehicleId});
     if(projected.driver.accountId!==principal.accountId||projected.admission.expiresAt<=now())fail('DRIVER_INELIGIBLE',403);
-    await actor(token,driverId,'offer.respond');
+    await guard();
     if(isPaused()||Number(lease.expires_at)<=now())fail('OFFER_EXPIRED');
     await client.query("UPDATE liftd.assignment_leases SET state='ACCEPTED' WHERE trip_id=$1 AND state='PENDING'",[offerId]);
     const result={offerId,tripId:offerId,status:'ACCEPTED',tripState:'ASSIGNED',revision:trip.revision};
     await client.query('INSERT INTO liftd.offer_commands(driver_id,command_id,offer_id,request,result) VALUES($1,$2,$3,$4,$5)',
       [driverId,body.commandId,offerId,body,result]);
-    await client.query('COMMIT');return Object.freeze(result);
+    await guard();await client.query('COMMIT');return Object.freeze(result);
   }catch(e){try{await client?.query('ROLLBACK');}catch{}if(e instanceof AuthError)throw e;fail('OFFERS_UNAVAILABLE',503);}
   finally{client?.release();}
  };

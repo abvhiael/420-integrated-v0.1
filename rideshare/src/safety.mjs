@@ -1,5 +1,5 @@
 import {randomBytes,createHash} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 import {transitionTrip} from './trip.mjs';
@@ -29,7 +29,7 @@ export function createSafetyService({pool,store,authenticator,clock=()=>Math.flo
         await client.query("SET LOCAL lock_timeout='3s'");
         await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`liftd:safety:${tripId}`]);
         const trip=await tripRow(client,tripId);const fresh=await permit(token,'safety.report',tripId);
-        if(!scoped(p,trip)||!scoped(fresh,trip)||p.subject!==fresh.subject||p.accountId!==fresh.accountId||p.role!==fresh.role)fail('SAFETY_SCOPE_DENIED',403);
+        if(!scoped(p,trip)||!scoped(fresh,trip)||!samePrincipal(p,fresh))fail('SAFETY_SCOPE_DENIED',403);
         const digest=hash({tripId,category:input.category,accountId:p.accountId});
         const previous=(await client.query('SELECT request_hash,result FROM liftd.safety_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
         if(previous){if(previous.request_hash!==digest)fail('IDEMPOTENCY_CONFLICT');await client.query('COMMIT');return previous.result;}
@@ -47,8 +47,8 @@ export function createSafetyService({pool,store,authenticator,clock=()=>Math.flo
       record(input,['commandId','incidentId','expectedRevision','resolution']);if(!id(tripId)||!id(input.commandId)||!id(input.incidentId)||!Number.isSafeInteger(input.expectedRevision)||!['safe_exit','interrupted'].includes(input.resolution))fail('INVALID_REQUEST',400);
       const p=await permit(token,'safety.resolve',tripId);
       if(p.role!=='operator')fail('SAFETY_SCOPE_DENIED',403);
-      const guard=async()=>{const fresh=await permit(token,'safety.resolve',tripId);if(fresh.role!=='operator'||fresh.subject!==p.subject||fresh.accountId!==p.accountId||fresh.recoveryEpoch!==p.recoveryEpoch)fail('SAFETY_SCOPE_DENIED',403);};
-      const result=await store.execute({actorId:p.subject,commandId:input.commandId,tripId,action:'safety_resolve',request:input,guard,beforeLock:paymentService?.lock,
+      const guard=async()=>{const fresh=await permit(token,'safety.resolve',tripId);if(!samePrincipal(fresh,p))fail('SAFETY_SCOPE_DENIED',403);};
+      const result=await store.execute({actorId:p.subject,commandId:input.commandId,tripId,action:'safety_resolve',request:input,guard,commitGuard:guard,beforeLock:paymentService?.lock,
         afterWrite:async(client,trip)=>{await client.query("UPDATE liftd.assignment_leases SET state='CLOSED' WHERE trip_id=$1 AND state IN ('PENDING','ACCEPTED')",[trip.id]);if(paymentService)await paymentService.recordLifecycle(client,trip,'safety_resolve',time());}},async(trip,client)=>{
           if(trip.state!=='IN_PROGRESS')fail('ACTIVE_TRIP_REQUIRED');
           const incident=(await client.query('SELECT * FROM liftd.safety_incidents WHERE incident_id=$1 AND trip_id=$2',[input.incidentId,tripId])).rows[0];

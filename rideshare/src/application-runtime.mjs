@@ -18,16 +18,23 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  if(!integer(port,0,65535)||!integer(config.application?.ratePerMinute,1,600)||!integer(config.application?.maxConcurrent,1,32)||
   typeof application?.handle!=='function'||typeof application?.ready!=='function')fail('APPLICATION_CONFIGURATION_REQUIRED');
  const maxBytes=Math.min(limits.requestBytes,8192),rate=config.application.ratePerMinute,maxActive=config.application.maxConcurrent;
- let active=0,windowStart=Date.now(),used=0,listening=false;
+ let active=0,windowStart=performance.now(),used=0,listening=false;
  const sockets=new Set();
- const server=createServer({maxHeaderSize:40960},async(req,res)=>{
+ const server=createServer({maxHeaderSize:40960,connectionsCheckingInterval:1000},async(req,res)=>{
   const send=(status,body,headers)=>json(res,status,body,headers);
   if(!req.url?.startsWith('/')||req.url.startsWith('//')||req.url.length>2048||req.url.includes('\\')||req.url.includes('#'))return send(400,{error:'INVALID_REQUEST'});
+  const singleton=new Set(['authorization','origin','content-type','content-length','idempotency-key','transfer-encoding']);
+  const seen=new Set();
+  for(let i=0;i<req.rawHeaders.length;i+=2){
+   const key=req.rawHeaders[i].toLowerCase();
+   if(singleton.has(key)&&seen.has(key))return send(400,{error:'INVALID_REQUEST'});
+   seen.add(key);
+  }
   const origin=req.headers.origin;
   if(origin!==undefined&&origin!==attestation.origin)return send(403,{error:'ORIGIN_DENIED'});
   const cors=origin?{'access-control-allow-origin':attestation.origin,'vary':'Origin'}:{};
   if(req.url==='/internal/live'&&req.method==='GET')return send(200,{live:true});
-  const now=Date.now();if(now-windowStart>=60000){windowStart=now;used=0}
+  const now=performance.now();if(now-windowStart>=60000){windowStart=now;used=0}
   if(active>=maxActive||used>=rate)return send(429,{error:'RATE_LIMITED'},{'retry-after':'60',...cors});
   used++;active++;
   const controller=new AbortController();
@@ -81,7 +88,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  });
  server.on('connection',socket=>{sockets.add(socket);socket.once('close',()=>sockets.delete(socket))});
  server.requestTimeout=limits.timeoutMs;server.headersTimeout=Math.min(limits.timeoutMs,15000);
- server.timeout=limits.timeoutMs;server.maxRequestsPerSocket=1;server.maxConnections=maxActive*4;
+ server.timeout=limits.timeoutMs+1000;server.maxRequestsPerSocket=1;server.maxConnections=maxActive*4;
  return Object.freeze({
   async start(){if(listening)fail('DEPLOY_ALREADY_STARTED');await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve()})});listening=true;return server.address()},
   async stop(){if(!listening)return;await new Promise((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeIdleConnections();for(const s of sockets)s.destroy()});listening=false}

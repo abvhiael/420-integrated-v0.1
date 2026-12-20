@@ -9,7 +9,7 @@ const fail=()=>{throw new AuthError('PROVIDER_UNAVAILABLE',503)};
 const sha=value=>createHash('sha256').update(value).digest('hex');
 export function authorityDigest(root){
  if(root?.audience!=='liftd-api'||typeof root.issuer!=='string'||!root.issuer||!root.keys||!Object.keys(root.keys).length)fail();
- const keys={};
+ const keys=Object.create(null);
  for(const [kid,pem] of Object.entries(root.keys)){
   if(!/^[A-Za-z0-9_-]{1,128}$/.test(kid)||typeof pem!=='string')fail();
   const key=createPublicKey(pem);
@@ -20,7 +20,7 @@ export function authorityDigest(root){
 }
 export function locationKeyDigest(keys){
  if(!keys||!Object.keys(keys).length)fail();
- const digests={};
+ const digests=Object.create(null);
  for(const [id,encoded] of Object.entries(keys)){
   if(!/^[A-Za-z0-9_-]{1,128}$/.test(id)||typeof encoded!=='string')fail();
   const raw=Buffer.from(encoded,'base64');

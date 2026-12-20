@@ -1,0 +1,64 @@
+name: LIFTd R02 Operational Backend Composition
+on:
+  push:
+    branches: ['build/liftd-r02-operational-runtime-20261220']
+    paths:
+      - 'rideshare/src/application-composition.mjs'
+      - 'rideshare/src/application-runtime.mjs'
+      - 'rideshare/src/runtime-provider.mjs'
+      - 'rideshare/src/runtime-entrypoint.mjs'
+      - 'rideshare/src/trip-communications.mjs'
+      - 'rideshare/test/application-runtime.test.mjs'
+      - 'rideshare/test/postgres/application-composition.test.mjs'
+      - '.github/workflows/liftd-r02-operational-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: liftd-r02-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d liftd_qualification"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked backend dependency
+        run: npm ci --prefix rideshare --ignore-scripts
+      - name: Exact SHA and affected runtime qualification
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p liftd-r02-evidence
+          printf '%s\n' "$EXPECTED_SHA" > liftd-r02-evidence/commit.txt
+          for file in rideshare/src/{application-composition,application-runtime,runtime-provider,runtime-entrypoint,trip-communications}.mjs; do node --check "$file"; done
+          node --test rideshare/test/application-runtime.test.mjs rideshare/test/admitted-runtime.test.mjs rideshare/test/trip-communications.test.mjs rideshare/test/deployment-security.test.mjs rideshare/test/postgres/application-composition.test.mjs | tee liftd-r02-evidence/tests.tap
+          (cd liftd-r02-evidence && sha256sum commit.txt tests.tap > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r02-${{ github.sha }}
+          path: liftd-r02-evidence/
+          if-no-files-found: error

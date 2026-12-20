@@ -23,7 +23,7 @@ export function createAvailabilityVerifier({sessionAuthority,resolveSession,owne
     const context=row.session_context,nonce=randomBytes(24).toString('base64url'),before=clock();
     if(!integer(before))fail('CLOCK_UNAVAILABLE',503);
     let signed;try{signed=await resolveSession({nonce,...context});}catch{fail('SESSION_AUTHORITY_UNAVAILABLE',503);}
-    if(requireAdmission)await requireAdmission();if(ownerIdentity)await ownerIdentity.verify(context);
+    if(requireAdmission)await requireAdmission();const owner=ownerIdentity?await ownerIdentity.verify(context):null;
     const now=clock();if(!integer(now)||now<before)fail('CLOCK_UNAVAILABLE',503);
     const proof=verify(signed,now);
     if(proof.sub!==row.driver_id||proof.accountId!==row.account_id||proof.nonce!==nonce||proof.tokenDigest!==context.tokenDigest||
@@ -32,7 +32,7 @@ export function createAvailabilityVerifier({sessionAuthority,resolveSession,owne
     validateSessionGrants(proof.grants);
     const matching=proof.grants.filter(g=>g.role==='driver'&&g.resource===`account:${row.driver_id}`&&g.revoked===false&&integer(g.expiresAt)&&g.expiresAt>now&&Array.isArray(g.actions)&&g.actions.includes('availability.set'));
     if(matching.length!==1)fail('DRIVER_AVAILABILITY_REVOKED',403);
-    return Math.min(proof.exp,matching[0].expiresAt);
+    return Math.min(proof.exp,matching[0].expiresAt,owner?.expiresAt??Infinity);
   };
 }
 export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,availabilitySeconds,assignmentSeconds,verifyAvailability,
@@ -110,7 +110,8 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
         if(await verifyAvailability(row)<=time())fail('DRIVER_AVAILABILITY_REVOKED',403);
         const projection=await eligibilityAdapter.project(trip,selection.command);
         if(projection.driver.accountId!==row.account_id||projection.admission.expiresAt<=time())fail('DRIVER_ACCOUNT_MISMATCH',403);
-        if(Number(row.expires_at)<=time()||selection.expiresAt<=time())fail('AVAILABILITY_EXPIRED');
+        if(await verifyAvailability(row)<=time())fail('DRIVER_AVAILABILITY_REVOKED',403);
+        if(Number(row.expires_at)<=time()||selection.expiresAt<=time()||projection.admission.expiresAt<=time())fail('AVAILABILITY_EXPIRED');
       }else if(lease&&['arrive','offer_reject'].includes(action)&&Number(lease.expires_at)<=time())fail('ASSIGNMENT_EXPIRED');
       else if(lease&&action==='expire'&&Number(lease.expires_at)>time())fail('ASSIGNMENT_NOT_EXPIRED');
     },

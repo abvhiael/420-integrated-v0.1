@@ -5,10 +5,12 @@ import {theme} from './theme';
 type Driver={state:()=>any;readOnboarding:()=>Promise<any>;submitDocuments:(v:any)=>Promise<any>;readAvailability:()=>Promise<any>;setAvailability:(v:any)=>Promise<any>;readOffers:()=>Promise<any>;respondOffer:(id:string,yes:boolean)=>Promise<any>;readTrip:(id:string)=>Promise<any>;transition:(a:string,pickupConfirmed?:boolean)=>Promise<any>;navigation:()=>Promise<any>;reportSafety:(category:string)=>Promise<any>;suspend:()=>void};
 export default function DriverScreen({journey,integrations}:{journey?:Driver;integrations?:any}){
  const [vehicle,setVehicle]=useState(''),[receipt,setReceipt]=useState(''),[expiry,setExpiry]=useState(''),[kind,setKind]=useState('licence'),[seats,setSeats]=useState('4'),[tripId,setTripId]=useState(''),[category,setCategory]=useState('other');
- const [notice,setNotice]=useState('Driver services are not configured.'),[busy,setBusy]=useState(false),[,update]=useState(0);
- useEffect(()=>{const sub=AppState.addEventListener('change',state=>{if(state!=='active'){journey?.suspend();update(x=>x+1);}});return ()=>{sub.remove();journey?.suspend();};},[journey]);
+ const [notice,setNotice]=useState('Driver services are not configured.'),[busy,setBusy]=useState(false),[pickupRef,setPickupRef]=useState(''),[,update]=useState(0);
+ useEffect(()=>{const sub=AppState.addEventListener('change',state=>{if(state!=='active'){journey?.suspend();setPickupRef('');update(x=>x+1);}});return ()=>{sub.remove();journey?.suspend();};},[journey]);
  const snapshot=journey?.state(),available=!!journey&&!busy;
- const run=async(fn:()=>Promise<unknown>)=>{if(!available)return;setBusy(true);try{await fn();setNotice('Authoritative response received; review current status.');update(x=>x+1);}catch{setNotice('Request denied or offline. No availability, offer or trip change is confirmed.');}finally{setBusy(false);}};
+ const arrivalRef=snapshot?.trip?.state==='ARRIVED'?snapshot.trip.id+':'+snapshot.trip.revision:'';
+ useEffect(()=>{setPickupRef('')},[journey,arrivalRef]);
+ const run=async(fn:()=>Promise<unknown>)=>{if(!available)return;setBusy(true);try{await fn();setNotice('Authoritative response received; review current status.');update(x=>x+1);}catch{setPickupRef('');setNotice('Request denied or offline. No availability, offer or trip change is confirmed.');}finally{setBusy(false);}};
  return <View style={styles.root}>
   <Text accessibilityRole="header" style={styles.title}>Driver workspace</Text>
   <Text style={styles.warning}>NONPRODUCTION PREVIEW — No driver approval, dispatch or public rides enabled.</Text>
@@ -35,7 +37,8 @@ export default function DriverScreen({journey,integrations}:{journey?:Driver;int
   <Button label="Refresh assigned trip" enabled={available&&tripId.length>0} onPress={()=>run(()=>journey!.readTrip(tripId))}/>
   <Text>Verified trip state: {snapshot?.trip?.state??'No verified trip'}</Text>
   <Button label="Request arrival transition" enabled={available&&snapshot?.trip?.state==='ASSIGNED'} onPress={()=>run(()=>journey!.transition('arrive'))}/>
-  <Button label="Confirm rider pickup in person and request trip start" enabled={available&&snapshot?.trip?.state==='ARRIVED'} onPress={()=>run(()=>journey!.transition('start',true))}/>
+  <Button label={pickupRef&&pickupRef===arrivalRef?"Pickup confirmed in person":"Confirm rider pickup in person"} enabled={available&&!!arrivalRef} onPress={()=>setPickupRef(arrivalRef)}/>
+  <Button label="Request trip start" enabled={available&&!!arrivalRef&&pickupRef===arrivalRef} onPress={()=>run(()=>journey!.transition('start',pickupRef===arrivalRef))}/>
   <Button label="Request trip completion" enabled={available&&snapshot?.trip?.state==='IN_PROGRESS'} onPress={()=>run(()=>journey!.transition('complete'))}/>
   <Button label="Request approved navigation handoff" enabled={available&&!!snapshot?.trip} onPress={()=>run(async()=>{const url=await journey!.navigation();if(typeof url!=='string'||!url.startsWith('https://'))throw Error('NAVIGATION_DENIED');await Linking.openURL(url);})}/>
   <TextInput style={styles.field} accessibilityLabel="Incident category" placeholder="medical, collision, threat, vehicle, other" value={category} onChangeText={setCategory}/>

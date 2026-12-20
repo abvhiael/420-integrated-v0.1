@@ -22,7 +22,7 @@ test('driver trip controls require real confirmation and monotonic server revisi
  await x.ctl.action('start');assert.equal(x.ctl.snapshot().presentation.state,'IN_PROGRESS');
  await x.ctl.action('complete');assert.equal(x.ctl.snapshot().presentation.terminal,true);
  assert.deepEqual(x.calls.map(x=>x.action),['arrive','start','complete']);
- assert.deepEqual(x.calls.map(x=>x.expectedRevision),[1,2,3]);
+ assert.deepEqual(x.calls.map(x=>x.expectedRevision),[1,2,3]);assert.equal(x.calls[1].pickupConfirmed,true);assert.equal('pickupConfirmed' in x.calls[0],false);
  await assert.rejects(()=>x.ctl.action('complete'),{code:'TRANSITION_DENIED'});
 });
 test('cross-trip, cross-driver, same-revision mutation, rollback and forged states fail closed',async()=>{
@@ -76,4 +76,11 @@ test('private navigation is bound to the verified trip revision, expires, and is
  assert.equal(validatePrivateNavigation(target,base,100).points.length,2);
  for(const patch of [{tripRevision:0},{routeRef:'other'},{expiresAt:100},{url:'https://external.example'},{points:[z,p]}])assert.throws(()=>validatePrivateNavigation({...target,...patch},base,100));
  let finish;const ctl=createDriverTripController({session,api:{read:async()=>base,navigation:()=>new Promise(r=>{finish=r})}});await ctl.load('trip_1');const pending=ctl.navigation();ctl.disconnect();finish({...target,expiresAt:Math.floor(Date.now()/1000)+20});await assert.rejects(pending,{code:'NAVIGATION_UNAVAILABLE'});
+});
+
+test('web start payload requires explicit pickup confirmation and rejects missing confirmation locally',async()=>{
+ const calls=[];const api=createDriverTripApi({getAccessToken:async()=> 'a'.repeat(43)},{origin:'https://liftd.example',fetchImpl:async(_u,o)=>{calls.push(JSON.parse(o.body));return {ok:true,json:async()=>base}}});
+ assert.throws(()=>api.transition('trip_1',{action:'start',expectedRevision:2,commandId:'key_1'}),/PICKUP_CONFIRMATION_REQUIRED/);
+ await api.transition('trip_1',{action:'start',expectedRevision:2,commandId:'key_1',pickupConfirmed:true});
+ assert.deepEqual(calls,[{action:'start',expectedRevision:2,commandId:'key_1',pickupConfirmed:true}]);
 });

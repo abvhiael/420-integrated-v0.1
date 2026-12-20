@@ -48,7 +48,7 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
     const existing=(await pool.query('SELECT request FROM liftd.offer_commands WHERE driver_id=$1 AND command_id=$2',[driverId,body.commandId])).rows[0];
     if(existing)fail('IDEMPOTENCY_CONFLICT');
     // Canonical audited trip/Pay cancellation, never a hidden rematch or arrival.
-    const result=await tripService.transition(token,offerId,{action:'offer_reject',expectedRevision:body.expectedRevision,commandId:body.commandId});
+    await guard();const result=await tripService.transition(token,offerId,{action:'offer_reject',expectedRevision:body.expectedRevision,commandId:body.commandId});
     return Object.freeze({offerId,tripId:offerId,status:'REJECTED',tripState:result.state,revision:result.revision});
   }
   let client;try{

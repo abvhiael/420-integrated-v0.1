@@ -48,3 +48,9 @@ test('new driver availability starts offline and can be initialized with explici
  const online=await controller.setOnline(true,'vehicle_first',4);
  assert.equal(online.active,true);assert.equal(called,1);
 });
+
+test('offline driver can reject a still pending offer without requesting availability or rematch',async()=>{
+ let offers=[item],rejected=0;
+ const ctrl=createDriverAvailabilityController({session,clock:()=>1000,nonce:()=> 'reject_key',api:{readAvailability:async()=>({driverId:session.subject,vehicleId:'vehicle_a',online:false,revision:2,expiresAt:1100}),readOffers:async()=>offers,respondOffer:async(_id,request)=>{assert.equal(request.decision,'reject');rejected++;offers=[]}}});
+ await ctrl.refresh();await ctrl.respond(item,'reject');assert.equal(rejected,1);assert.equal(ctrl.snapshot().offers.length,0);
+});

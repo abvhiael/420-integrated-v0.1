@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createDatabasePool,migrate} from '../../src/postgres-store.mjs';
 import {fixture,generateRoots} from './dispatch-fixture.mjs';
+import {createDispatchExpiryWorker} from '../../src/dispatch-expiry-worker.mjs';
 assert.ok(process.env.LIFTD_DATABASE_URL,'Real PostgreSQL mandatory');
 const owner=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL}),pairs=generateRoots(),controls={now:100,encryptionKey:Buffer.alloc(32,7).toString('base64')};
 let pool,app,url;const temporary=mkdtempSync(join(tmpdir(),'liftd-dispatch-'));
@@ -156,3 +157,56 @@ test('availability races have one CAS winner; busy vehicle changes and direct le
   finally{for(const row of ledger)await owner.query('UPDATE liftd.migrations SET checksum=$1 WHERE version=$2',[row.checksum,row.version]);}
   assert.equal((await pool.query("SELECT count(*)::int n FROM liftd.driver_availability WHERE driver_id='driver_schema'")).rows[0].n,0);
  });
+
+test('start requires explicit true pickup attestation on the actual protected transition; revision and command bind the confirmation',async()=>{
+  await app.online('driver_pickup','vehicle_pickup');await app.create('dispatch_pickup');await match('dispatch_pickup');
+  await app.transition('driver','driver_pickup','dispatch_pickup','arrive',1);
+  const token=app.token('driver','driver_pickup','dispatch_pickup'),key=app.cid();
+  const call=body=>app.handler(new Request('https://liftd.example/v1/rideshare/trips/dispatch_pickup/transitions',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)}));
+  for(const patch of [{},{pickupConfirmed:false},{pickupConfirmed:'true'}]){
+    const response=await call({action:'start',expectedRevision:2,commandId:key,...patch});assert.equal(response.status,403);assert.equal((await response.json()).error,'PICKUP_CONFIRMATION_REQUIRED');
+  }
+  assert.equal((await app.tripStore.get('dispatch_pickup')).state,'ARRIVED');
+  const body={action:'start',expectedRevision:2,commandId:key,pickupConfirmed:true};
+  assert.equal((await call(body)).status,200);assert.equal((await call(body)).status,200);
+  const history=await app.tripStore.history('dispatch_pickup');assert.equal(history.length,4);assert.equal(history.at(-1).action,'start');assert.equal(history.at(-1).actor_id,'driver_pickup');
+  assert.equal((await call({...body,commandId:app.cid(),expectedRevision:1})).status,409);
+  await assert.rejects(()=>cancel('dispatch_pickup'),e=>e.code==='ACTIVE_TRIP_REQUIRES_SAFETY_RESOLUTION');
+});
+test('expiry worker restarts from durable leases, closes unarrived assignments once and leaves arrived or active trips intact',async()=>{
+  await app.online('driver_worker_a','vehicle_worker_a');await app.create('dispatch_worker_pending');await match('dispatch_worker_pending');
+  await app.online('driver_worker_b','vehicle_worker_b');await app.create('dispatch_worker_arrived');await match('dispatch_worker_arrived');
+  await app.transition('driver','driver_worker_b','dispatch_worker_arrived','arrive',1);
+  await app.online('driver_worker_c','vehicle_worker_c');await app.create('dispatch_worker_active');await match('dispatch_worker_active');
+  await app.transition('driver','driver_worker_c','dispatch_worker_active','arrive',1);await app.transition('driver','driver_worker_c','dispatch_worker_active','start',2);
+  const worker=()=>createDispatchExpiryWorker({pool,store:app.tripStore,dispatch:app.dispatchAdapter,clock:app.clock});
+  controls.now=130;controls.paused=true;
+  const parallel=await Promise.all([worker().runOnce(),worker().runOnce()]);
+  assert.equal(parallel.reduce((a,b)=>a+b.expired,0),1);
+  assert.equal((await app.tripStore.get('dispatch_worker_pending')).state,'CANCELLED');
+  assert.equal((await app.tripStore.get('dispatch_worker_arrived')).state,'ARRIVED');
+  assert.equal((await app.tripStore.get('dispatch_worker_active')).state,'IN_PROGRESS');
+  assert.equal((await app.tripStore.history('dispatch_worker_pending')).at(-1).action,'expire');
+  assert.equal((await app.tripStore.history('dispatch_worker_pending')).length,3);
+  const lease=(await pool.query("SELECT state FROM liftd.assignment_leases WHERE trip_id='dispatch_worker_pending'")).rows[0];assert.equal(lease.state,'CLOSED');
+  controls.now=220;const swept=await worker().runOnce();assert.equal(swept.offline,3);
+  assert.deepEqual(await worker().runOnce(),{busy:false,offline:0,expired:0});
+  assert.equal((await pool.query("SELECT count(*)::int n FROM liftd.driver_availability WHERE online")).rows[0].n,0);
+});
+test('concurrent assignment and rider cancellation serialize to a single revision, without abandoned lease or implicit rematch',async()=>{
+ await app.online('driver_cancel_race','vehicle_cancel_race');await app.create('dispatch_cancel_race');
+ const outcomes=await Promise.allSettled([match('dispatch_cancel_race'),app.transition('rider','rider_dispatch','dispatch_cancel_race','cancel',0)]);
+ assert.equal(outcomes.filter(x=>x.status==='fulfilled').length,1);
+ const snapshot=await app.tripStore.get('dispatch_cancel_race'),rows=(await pool.query("SELECT state FROM liftd.assignment_leases WHERE trip_id='dispatch_cancel_race'")).rows;
+ assert.equal(snapshot.revision,1);assert.equal((await app.tripStore.history(snapshot.id)).length,2);
+ if(snapshot.state==='ASSIGNED'){assert.equal(rows[0].state,'PENDING');await cancel(snapshot.id)}else{assert.equal(snapshot.state,'CANCELLED');assert.equal(rows.length,0)}
+});
+test('expiry after a transient write failure preserves lease and event history and retry closes exactly once',async()=>{
+ await app.online('driver_worker_retry','vehicle_worker_retry');await app.create('dispatch_worker_retry');await match('dispatch_worker_retry');controls.now=130;
+ await owner.query("ALTER TABLE liftd.events ADD CONSTRAINT r06_expiry_failure CHECK(trip_id<>'dispatch_worker_retry' OR action<>'expire')");
+ const run=()=>createDispatchExpiryWorker({pool,store:app.tripStore,dispatch:app.dispatchAdapter,clock:app.clock}).runOnce();
+ try{await assert.rejects(run,e=>e.code==='DISPATCH_EXPIRY_INCOMPLETE')}finally{await owner.query('ALTER TABLE liftd.events DROP CONSTRAINT r06_expiry_failure')}
+ assert.equal((await app.tripStore.get('dispatch_worker_retry')).state,'ASSIGNED');assert.equal((await app.tripStore.history('dispatch_worker_retry')).length,2);
+ assert.equal((await pool.query("SELECT state FROM liftd.assignment_leases WHERE trip_id='dispatch_worker_retry'")).rows[0].state,'PENDING');
+ assert.equal((await run()).expired,1);assert.equal((await run()).expired,0);
+});

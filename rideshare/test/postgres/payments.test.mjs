@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createDatabasePool,migrate} from '../../src/postgres-store.mjs';
 import {generateRoots} from './dispatch-fixture.mjs';
 import {paymentFixture,addr,hex} from './payment-fixture.mjs';
+import {createDispatchExpiryWorker} from '../../src/dispatch-expiry-worker.mjs';
 assert.ok(process.env.LIFTD_DATABASE_URL,'Real PostgreSQL mandatory');
 const owner=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL}),pairs=[...generateRoots(),...generateRoots()],controls={now:100,quotes:true,pay:true,encryptionKey:Buffer.alloc(32,12).toString('base64')};let pool,app;
 before(async()=>{
@@ -135,4 +136,15 @@ test('refund after collected platform payout requires finalized replacement fund
 test('accepted actual meter cannot be silently revised by a fresh signed projection',async()=>{
   await app.create('payment_meter_immutable');const i=await app.prepareIntent('payment_meter_immutable');await app.authorize('payment_meter_immutable',i);await app.complete('payment_meter_immutable');await app.capture('payment_meter_immutable');await app.plan('payment_meter_immutable');
   controls.meterPatch={engagedMeters:1};await assert.rejects(()=>app.plan('payment_meter_immutable'),e=>e.code==='METER_EQUIVOCATION');
+});
+
+test('internal lease expiry preserves canonical cancellation assessment and financial timing without executing Pay',async()=>{
+ await app.create('payment_worker_expiry');await app.online('driver_worker_pay','vehicle_worker_pay');
+ await app.transition('operator','operator_pay','payment_worker_expiry','match',0);controls.now=130;controls.paused=true;
+ const worker=createDispatchExpiryWorker({pool,store:app.tripStore,dispatch:app.dispatchAdapter,quote:app.quoteService,payment:app.paymentService,clock:app.clock});
+ assert.equal((await worker.runOnce()).expired,1);assert.equal((await worker.runOnce()).expired,0);
+ const trip=await app.tripStore.get('payment_worker_expiry');assert.equal(trip.state,'CANCELLED');
+ const assessment=(await pool.query("SELECT payload FROM liftd.cancellation_assessments WHERE trip_id='payment_worker_expiry'")).rows;assert.equal(assessment.length,1);assert.equal(assessment[0].payload.action,'expire');
+ const timing=(await pool.query("SELECT assigned_at,ended_at FROM liftd.trip_financial_timing WHERE trip_id='payment_worker_expiry'")).rows[0];assert.equal(Number(timing.assigned_at),100);assert.equal(Number(timing.ended_at),130);
+ assert.equal((await pool.query("SELECT count(*)::int n FROM liftd.payment_intents WHERE trip_id='payment_worker_expiry'")).rows[0].n,0);
 });

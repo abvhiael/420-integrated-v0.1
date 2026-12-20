@@ -16,7 +16,8 @@ test('actual 18-service application composition, signed session, restricted Post
   await migrate(owner);
   await owner.query("CREATE ROLE liftd_runtime LOGIN PASSWORD 'r02_fixture' NOSUPERUSER NOCREATEDB NOCREATEROLE");
   await owner.query('GRANT USAGE ON SCHEMA liftd TO liftd_runtime');
-  await owner.query('GRANT SELECT ON liftd.migrations,liftd.trips TO liftd_runtime');
+  await owner.query('GRANT SELECT ON liftd.migrations,liftd.trips,liftd.assignment_leases,liftd.driver_availability TO liftd_runtime');
+  await owner.query('GRANT UPDATE ON liftd.driver_availability TO liftd_runtime');
   await owner.query('GRANT SELECT,INSERT,UPDATE ON liftd.rider_preferences TO liftd_runtime');
   const uri=new URL(process.env.LIFTD_DATABASE_URL);uri.username='liftd_runtime';uri.password='r02_fixture';
   pool=createDatabasePool({connectionString:uri.href});
@@ -59,6 +60,7 @@ test('actual 18-service application composition, signed session, restricted Post
   const app=createApplication({config,pool,transport});
   assert.deepEqual(app.dependencyNames,HANDLER_DEPENDENCIES);assert.equal(app.dependencyNames.length,18);
   assert.equal((await app.ready()).ready,true);
+  assert.deepEqual(await app.runDispatchExpiry(),{busy:false,offline:0,expired:0});
   runtime=createApplicationRuntime({config,application:app,port:0});const addr=await runtime.start(),root='http://127.0.0.1:'+addr.port;
   const auth={authorization:'Bearer '+token};
   const prefs='/v1/rideshare/riders/r02_account/preferences';

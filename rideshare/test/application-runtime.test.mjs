@@ -82,3 +82,17 @@ test('request deadline is propagated to configured authority transport',async()=
  const pending=runInRequest(c.signal,()=>client.call({}));c.abort();
  await assert.rejects(()=>pending,/PROVIDER_UNAVAILABLE/);
 });
+
+test('dispatch expiry scheduling runs before readiness, never overlaps and drains on stop',async()=>{
+ let calls=0,inflight=0,max=0,release;
+ const runtime=createApplicationRuntime({config:config(),port:0,dispatchIntervalMs:20,application:{ready:async()=>({ready:true}),handle:async()=>json({}),runDispatchExpiry:async()=>{
+  calls++;inflight++;max=Math.max(max,inflight);
+  if(calls===2)await new Promise(r=>{release=r});
+  inflight--;return {busy:false,offline:0,expired:0};
+ }}});
+ const address=await runtime.start();assert.equal(calls,1);
+ try{for(let i=0;i<100&&!release;i++)await new Promise(r=>setTimeout(r,5));assert.ok(release);assert.equal(max,1);
+  assert.equal((await fetch('http://127.0.0.1:'+address.port+'/internal/ready')).status,200);
+  const stopping=runtime.stop();release();await stopping;assert.equal(max,1);assert.equal(inflight,0);
+ }finally{release?.();await runtime.stop()}
+});

@@ -288,7 +288,7 @@ export function article7NoncaptureProof(board,p,fixed){
  const model=article7LocalModel(board,p,fixed);if(!model)return false;
  const {color,bits,start,target,spread,chain,count,move,stable,bound}=model;
  const all=(1n<<BigInt(bits.length))-1n,stack=new Set(),memo=new Set(),failed=new Set();
- let work=0;const budget=25000;
+ let work=0;const budget=bits.length<=30?60000:25000;
  function read(b,t,k,depth){
   if(++work>budget)return null;
   if(!(b[color]&target))return null;if(stable(b,target))return [];
@@ -322,7 +322,7 @@ export function article7NoncaptureProof(board,p,fixed){
   }
   stack.delete(key);if(!ok){failed.add(mk);return null}deps.delete(key);if(!deps.size)memo.add(key);return [...deps];
  }
- for(let d=4;d<=36&&work<budget;d+=4){const x=read(start,1-color,[0n,0n],d);if(x!==null&&!x.length)return true}
+ for(let d=4;d<=(bits.length<=30?52:36)&&work<budget;d+=4){const x=read(start,1-color,[0n,0n],d);if(x!==null&&!x.length)return true}
  return false;
 }
 // Prove either side independently. Survival is a safety obligation;
@@ -345,7 +345,7 @@ export function article7RecursiveLocalProof(board,p,fixed){
   if(moveCache.size<5000)moveCache.set(key,out);return out;
  }
  function prove(want){
-  const stack=new Map(),phases=[],memo=new Set(),failed=new Set();let work=0;const budget=15000;
+  const stack=new Map(),phases=[],memo=new Set(),failed=new Set();let work=0;const budget=bits.length<=30?40000:15000;
   function read(b,t,k,target,goal,depth){
    if(++work>budget)return null;
    const survival=target!==0n;
@@ -384,7 +384,7 @@ export function article7RecursiveLocalProof(board,p,fixed){
    if(!success){failed.add(mk);return null}
    dependencies.delete(key);const ret=[...dependencies];if(!ret.length)memo.add(key);return ret;
   }
-  for(let depth=6;depth<=42&&work<budget;depth+=6){const result=read(start,1-color,[0n,0n],root,0n,depth);if(result!==null&&!result.length)return true}
+  for(let depth=6;depth<=(bits.length<=30?60:42)&&work<budget;depth+=6){const result=read(start,1-color,[0n,0n],root,0n,depth);if(result!==null&&!result.length)return true}
   return false;
  }
  return prove(1)?'alive':prove(-1)?'dead':'unknown';
@@ -397,7 +397,7 @@ export function article7RecursiveLocalProof(board,p,fixed){
 export function article7BestFirstProof(board,p,fixed){
  const m=article7LocalModel(board,p,fixed);if(!m)return 'unknown';
  const {color,bits,start,target:root,spread,chain,count,move,stable}=m;
- const INF=1000000000,maxNodes=50000,maxDepth=100,maxExpanded=10000;
+ const INF=1000000000,maxNodes=bits.length<=30?100000:50000,maxDepth=bits.length<=30?120:100,maxExpanded=bits.length<=30?20000:10000;
  let nodes=0,expanded=0;const cache=new Map();
  function key(b,t,k,target,goal){return b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal}
  function node(b,t,k,target,goal,parent,choice=false){

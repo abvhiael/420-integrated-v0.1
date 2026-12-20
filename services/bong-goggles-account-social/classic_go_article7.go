@@ -232,7 +232,7 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
  type edge struct{b,k [2]uint64;rank int}
  type certificate struct{deps map[state]bool}
  stack,memo,failed:=map[state]bool{},map[state]bool{},map[depthKey]bool{}
- work:=0;const budget=25000
+ work:=0;budget,maxDepth:=25000,36;if len(bits)<=30{budget,maxDepth=60000,52}
  var read func([2]uint64,int,[2]uint64,int)*certificate
  read=func(b [2]uint64,t int,k [2]uint64,depth int)*certificate{
   work++;if work>budget||b[color]&target==0{return nil}
@@ -260,7 +260,7 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
   }
   delete(stack,key);if !ok{failed[mk]=true;return nil};delete(deps,key);if len(deps)==0{memo[key]=true};return &certificate{deps}
  }
- for d:=4;d<=36&&work<budget;d+=4{res:=read(start,1-color,[2]uint64{},d);if res!=nil&&len(res.deps)==0{return true}}
+ for d:=4;d<=maxDepth&&work<budget;d+=4{res:=read(start,1-color,[2]uint64{},d);if res!=nil&&len(res.deps)==0{return true}}
  return false
 }
 
@@ -286,7 +286,7 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
  empty:=func()*certificate{return &certificate{map[obligation]bool{}}}
  prove:=func(want int)bool{
   stack:=map[obligation]int{};phases:=[]bool{};memo:=map[obligation]bool{};failed:=map[depthKey]bool{}
-  work:=0;const budget=15000
+  work:=0;budget,maxDepth:=15000,42;if len(bits)<=30{budget,maxDepth=40000,60}
   var read func([2]uint64,int,[2]uint64,uint64,uint64,int)*certificate
   read=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,depth int)*certificate{
    work++;if work>budget{return nil};survival:=target!=0
@@ -325,7 +325,7 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
    phases=phases[:len(phases)-1];delete(stack,key)
    if !success{failed[mk]=true;return nil};delete(deps,key);if len(deps)==0{memo[key]=true};return &certificate{deps}
   }
-  for depth:=6;depth<=42&&work<budget;depth+=6{result:=read(start,1-color,[2]uint64{},root,0,depth);if result!=nil&&len(result.deps)==0{return true}}
+  for depth:=6;depth<=maxDepth&&work<budget;depth+=6{result:=read(start,1-color,[2]uint64{},root,0,depth);if result!=nil&&len(result.deps)==0{return true}}
   return false
  }
  if prove(1){return "alive"};if prove(-1){return "dead"};return "unknown"
@@ -337,7 +337,7 @@ func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
 func goArticle7BestFirstProof(board []int,p int,fixed []bool)string{
  m:=goArticle7LocalModel(board,p,fixed);if m==nil{return "unknown"}
  color,bits,start,root,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
- const inf=1000000000;const maxNodes=50000;const maxDepth=100;const maxExpanded=10000
+ const inf=1000000000;maxNodes,maxDepth,maxExpanded:=50000,100,10000;if len(bits)<=30{maxNodes,maxDepth,maxExpanded=100000,120,20000}
  type position struct{b,k [2]uint64;t int}
  type obligation struct{pos position;target,goal uint64}
  type edge struct{b,k [2]uint64;bit,removed uint64}

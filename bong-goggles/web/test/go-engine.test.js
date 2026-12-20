@@ -181,3 +181,13 @@ test('Article 7 triple-ko ban does not prohibit a later non-ko capture',()=>{
  assert.deepEqual(after.captures,before.captures);
  assert.equal(before.confirmation.filter((v,p)=>v===1&&after.confirmation[p]===0).length,8);
 });
+
+test('Article 7 extended closed-region proofs retain published ko and replacement verdicts',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const [id,p,want] of [['3',57,'alive'],['4',1,'alive'],['5',19,'alive'],['7-2B',0,'alive'],['8',58,'dead'],['8',116,'dead'],['12',0,'alive']]){
+  const f=corpus.positions.find(x=>x.id===id),b=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+  for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  assert.equal(article7Proof(b,p,fixed),want,id+' '+p);
+ }
+});

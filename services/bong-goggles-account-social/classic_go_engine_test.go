@@ -177,3 +177,14 @@ func TestGO3NonKoCaptureAtBannedPoint(t *testing.T){
   removed:=0;for p,v:=range before.Confirmation{if v==1&&after.Confirmation[p]==0{removed++}};if removed!=8{t.Fatal("capture count",removed)};return
  };t.Fatal("missing official triple-ko witness")
 }
+
+func TestGO3ExtendedClosedRegionProofs(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ targets:=map[string]map[int]string{"3":{57:"alive"},"4":{1:"alive"},"5":{19:"alive"},"7-2B":{0:"alive"},"8":{58:"dead",116:"dead"},"12":{0:"alive"}}
+ for _,f:=range corpus.Positions{pts,ok:=targets[f.ID];if !ok{continue};b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  for p,want:=range pts{if got:=goArticle7Proof(b,p,fixed);got!=want{t.Fatal(f.ID,p,want,got)}}
+ }
+}

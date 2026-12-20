@@ -73,7 +73,7 @@ function transition(state,a){const s=structuredClone(state);need(s.phase!=='fini
  else if(s.phase==='confirmation'){if(t==='confirm-end'){s.phase='scoring';reset(s)}else confirm(s,a)}
  else{need(s.phase==='scoring','phase');if(t==='confirm-start'){s.phase='confirmation';s.confirmation=s.board.slice();s.confirmationTurn=other(c);s.confirmationBans=[[],[]];s.accepted=[false,false]}else if(t==='resume'){s.phase='active';s.turn=other(c);s.passes=0;s.ko=-1;reset(s)}
  else if(t==='accept'){s.accepted[c-1]=true;if(s.accepted.every(Boolean)){s.scores=score(s);end(s,s.scores[0]===s.scores[1]?0:s.scores[0]>s.scores[1]?1:2,'score')}}
- else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');need(t!=='dead'||!unconditionalAlive(s.board)[a.point],'unconditionally alive');const g=group(s.board,a.point).stones;const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
+ else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');need(t!=='dead'||article7Proof(s.board,a.point)!=='alive','article 7 living group');need(t!=='seki'||article7Proof(s.board,a.point)!=='dead','article 7 dead group');const g=group(s.board,a.point).stones;const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
  s.history.push({...a});need(s.history.length<=4096,'history limit');return s}
 export function replay(config,actions){need(Array.isArray(actions)&&actions.length<=4096,'history');let s=create(config);for(const a of actions)s=transition(s,a);return freeze(s)}
 export const canonical=s=>JSON.stringify(s,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
@@ -82,3 +82,54 @@ export function apply(s,a){validate(s);return freeze(transition(s,a))}
 export async function rulesHash(){const bytes=new TextEncoder().encode('go\nv1\n'+SPEC);return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 function confirm(s,a){const c=a.actor,t=a.type;need(c===s.confirmationTurn,'confirmation turn');if(t==='confirm-ko-pass'){need(s.confirmationBans[c-1].includes(a.point),'specific ko pass');s.confirmationBans[c-1]=s.confirmationBans[c-1].filter(p=>p!==a.point)}else if(t==='confirm-place'){need(!s.confirmationBans[c-1].includes(a.point),'confirmation ko');const p=placement({board:s.confirmation,turn:c,ko:-1},a.point);s.confirmation=p.board;if(p.ko>=0&&!s.confirmationBans[other(c)-1].includes(p.ko)){s.confirmationBans[other(c)-1].push(p.ko);s.confirmationBans[other(c)-1].sort((a,b)=>a-b)}}else need(t==='confirm-pass','confirmation action');s.confirmationTurn=other(c)}
+
+// Article 7 proof in a region enclosed by independently living stones.
+// Ordinary passes never clear a ko ban. A capture is not a death proof:
+// a newly legal replacement is evaluated by the same life predicate.
+export function article7Proof(board,p,established=unconditionalAlive(board)){
+ if(!point(p)||!board[p])return 'unknown';
+ if(established[p])return 'alive';
+ const color=board[p],region=[p],seen=new Set(region);
+ for(const x of region){for(const n of adj(x))if(!established[n]&&!seen.has(n)){seen.add(n);region.push(n);if(region.length>8)return 'unknown'}}
+ region.sort((a,b)=>a-b);
+ const index=new Map(region.map((x,i)=>[x,i])),nodes=[],ids=new Map();
+ const add=(b,turn,bans)=>{const k=region.map(x=>b[x]).join('')+':'+turn+':'+bans.join(':');if(ids.has(k))return ids.get(k);if(nodes.length>=2048)throw Error('article7 state bound');const id=nodes.length;ids.set(k,id);nodes.push({b,turn,bans,edges:[]});return id};
+ try{
+ add(board.slice(),3-color,[0,0]);
+ for(const n of nodes){
+  const move=(p)=>{try{const a=placement({board:n.b,turn:n.turn,ko:-1},p);if(a.removed.some(x=>established[x])||a.ko>=0&&!index.has(a.ko))return null;return a}catch{return null}};
+  n.edges.push({to:add(n.b,3-n.turn,n.bans.slice()),p:-1});
+  for(let i=0;i<region.length;i++){
+   const bit=1<<i,p=region[i];
+   if(n.bans[n.turn-1]&bit){const bans=n.bans.slice();bans[n.turn-1]&=~bit;n.edges.push({to:add(n.b,3-n.turn,bans),p:-1});continue}
+   const a=move(p);if(!a)continue;
+   const bans=n.bans.slice();if(a.ko>=0)bans[2-n.turn]|=1<<index.get(a.ko);
+   n.edges.push({to:add(a.board,3-n.turn,bans),p:i});
+  }
+ }
+ }catch{return 'unknown'}
+ // Incoming edges propagate the attacker's least fixed point. Its
+ // complement is the defender's non-capture safety strategy.
+ const N=nodes.length,L=region.length,alive=Array.from({length:L},()=>new Uint8Array(N));
+ const incoming=Array.from({length:N},()=>[]);
+ for(let i=0;i<N;i++)for(const e of nodes[i].edges)incoming[e.to].push(i);
+ const enabled=(before,i)=>{const q=region[i];if(before.b[q])return before.b[q]===color;try{placement({board:before.b,turn:color,ko:-1},q);return false}catch{return true}};
+ const replacement=(before,after,prior)=>after.turn===color&&after.edges.some(e=>e.p>=0&&enabled(before,e.p)&&prior[e.p][e.to]);
+ function attack(i,prior,permanent){
+  const p=region[i],bad=new Uint8Array(N),unsafe=new Uint16Array(N),queue=[];
+  const capture=(before,after)=>permanent?after.edges.every(e=>e.p<0)&&region.every(q=>{try{placement({board:after.b,turn:color,ko:-1},q);return false}catch{return true}}):!replacement(before,after,prior);
+  const mark=id=>{if(!bad[id]){bad[id]=1;queue.push(id)}};
+  const check=id=>{const n=nodes[id];if(n.b[p]===color&&(n.turn!==color?unsafe[id]>0:unsafe[id]===n.edges.length))mark(id)};
+  for(let id=0;id<N;id++){const n=nodes[id];if(n.b[p]!==color)continue;for(const e of n.edges)if(nodes[e.to].b[p]!==color&&capture(n,nodes[e.to]))unsafe[id]++;check(id)}
+  for(let q=0;q<queue.length;q++)for(const id of incoming[queue[q]]){if(nodes[id].b[p]===color){unsafe[id]++;check(id)}}
+  return bad;
+ }
+ for(let round=0;round<8;round++){
+  const next=alive.map(a=>a.slice());let changed=false;
+  for(let i=0;i<L;i++){const bad=attack(i,alive,false);for(let id=0;id<N;id++)if(nodes[id].b[region[i]]===color&&!bad[id]&&!next[i][id]){next[i][id]=1;changed=true}}
+  for(let i=0;i<L;i++)alive[i]=next[i];
+  if(alive[index.get(p)][0])return 'alive';
+  if(!changed)break;
+ }
+ return attack(index.get(p),alive,true)[0]?'dead':'unknown';
+}

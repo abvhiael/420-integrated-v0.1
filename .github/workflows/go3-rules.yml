@@ -52,16 +52,23 @@ jobs:
         env:
           REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          set +e
           mkdir -p qualification/go3
           if [[ "$REMAINING_ONLY" == true ]]; then
             GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+            j=$?
             GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
+            g=$?
           else
-            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
-            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
+            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/js-reference.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+            j=$?
+            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/go-reference.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
+            g=$?
           fi
+          test "$j" -eq 0 && test "$g" -eq 0
       - name: Compare complete canonical states and rules hash
+        if: always()
         run: |
           set -euo pipefail
           python3 - <<'PY' | tee qualification/go3/parity.log
@@ -76,6 +83,11 @@ jobs:
           assert len(js['states']) == len(go['states']) == len(fixtures) > 0
           assert js == go, 'GO-3 canonical state or rules hash mismatch'
           print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
+          if (root/'js-reference.json').exists() or (root/'go-reference.json').exists():
+              jr=json.loads((root/'js-reference.json').read_text())
+              gr=json.loads((root/'go-reference.json').read_text())
+              assert jr == gr and len(jr)==112
+              assert all(x['actual']==x['expected'] for x in jr), 'mandatory official verdicts unresolved or incorrect'
           PY
       - name: Qualify PostgreSQL persistence and recovery
         env:

@@ -23,9 +23,11 @@ export function createPickupController({search,geolocate,resolveAddress,prepareR
   cancelPending(){++version;},
   set(which,value){
     if(!['pickup','destination'].includes(which))throw new PickupError('INVALID_FIELD');
-    selection={...selection,[which]:entry(value)};return selection[which];
+    ++version;selection={...selection,[which]:entry(value)};return selection[which];
   },
-  async preview(){
+  async preview(passengerCount=1){
+    const ticket=++version;
+    if(!Number.isSafeInteger(passengerCount)||passengerCount<1||passengerCount>32)throw new PickupError('INVALID_PASSENGER_COUNT');
     const p=previewInput(selection.pickup,selection.destination);
     let a=p.pickup,z=p.destination;
     try{
@@ -33,7 +35,9 @@ export function createPickupController({search,geolocate,resolveAddress,prepareR
       if(z.latitude===undefined)z=entry({...await required(resolveAddress)(z),source:'place',clarification:z.clarification});
       const valid=previewInput(a,z);
       if(valid.kind!=='ready')throw new PickupError('RESOLUTION_REQUIRED');
-      return routeDescriptor(await required(prepareRoute)(valid.routePayload));
+      if(ticket!==version)throw new PickupError('STALE_RESULTS');
+      const result=await required(prepareRoute)({...valid.routePayload,passengerCount});
+      if(ticket!==version)throw new PickupError('STALE_RESULTS');return routeDescriptor(result);
     }catch(e){if(e instanceof PickupError)throw e;throw new PickupError('ROUTE_UNAVAILABLE');}
   }
  });

@@ -1,4 +1,4 @@
-import {DriverTripError,verifiedDriverTrip,driverTripPresentation,validId,validateNavigationHandoff} from './driver-trip-policy.mjs';
+import {DriverTripError,verifiedDriverTrip,driverTripPresentation,validId,validateNavigationHandoff,validatePrivateNavigation} from './driver-trip-policy.mjs';
 export function createDriverTripController({api,session,nonce=()=>globalThis.crypto?.randomUUID?.(),navigationCapability}){
  let trip=null,pending=null,busy=false,disconnected=false,pickupConfirmed=false,lastTripId=null;
  const guard=()=>{if(disconnected)throw new DriverTripError('OFFLINE');if(busy)throw new DriverTripError('IN_PROGRESS');if(!api?.read)throw new DriverTripError('AUTHORITY_UNAVAILABLE');};
@@ -51,10 +51,19 @@ export function createDriverTripController({api,session,nonce=()=>globalThis.cry
    }finally{busy=false}
   },
   async navigation(){
-   guard();if(!trip||!['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state)||typeof navigationCapability!=='function')
+   guard();if(!trip||!['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state)||typeof api.navigation!=='function'&&typeof navigationCapability!=='function')
     throw new DriverTripError('NAVIGATION_UNAVAILABLE');
-   const result=await navigationCapability(Object.freeze({tripId:trip.id,routeRef:trip.routeRef}),session);
-   return validateNavigationHandoff(result,trip);
+   const snapshot=trip;busy=true;
+   try{
+    if(typeof api.navigation==='function'){
+      const result=await api.navigation(snapshot.id);
+      if(disconnected||trip!==snapshot)throw new DriverTripError('NAVIGATION_UNAVAILABLE');
+      return validatePrivateNavigation(result,snapshot);
+    }
+    const result=await navigationCapability(Object.freeze({tripId:snapshot.id,routeRef:snapshot.routeRef}),session);
+    if(disconnected||trip!==snapshot)throw new DriverTripError('NAVIGATION_UNAVAILABLE');
+    return validateNavigationHandoff(result,snapshot);
+   }finally{busy=false}
   },
   disconnect(){disconnected=true;trip=null;pickupConfirmed=false;/* retain pending command until explicit reconciliation */},
   reconnect(){disconnected=false;trip=null;pickupConfirmed=false;/* never replay queued offline actions */},

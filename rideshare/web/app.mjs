@@ -113,15 +113,13 @@ function renderDecision(decision) {
     const quoteApi = createQuoteApi(globalThis.LIFTdSessionAdapter);
     tripPanel = mountTripExperience(root, session, createTripExperienceApi(globalThis.LIFTdSessionAdapter),globalThis.LIFTdSessionAdapter);
     quotePanel = mountQuoteView(root, session, quoteApi, tripId => tripPanel?.load(tripId));
-    clearPickupView = mountPickupView(root, session, createLocationProviders(globalThis.LIFTdSessionAdapter, {search:globalThis.LIFTdPlaceSearchProvider,resolveAddress:globalThis.LIFTdAddressResolver}), route => quotePanel?.showRoute(route));
+    clearPickupView = mountPickupView(root, session, createLocationProviders(globalThis.LIFTdSessionAdapter), route => quotePanel?.showRoute(route));
   }
   if (decision.kind === "protected" && decision.role === "driver") {
     clearDriverOnboarding = mountDriverOnboarding(root, session, createDriverOnboardingApi(globalThis.LIFTdSessionAdapter));
     clearDriverAvailability = mountDriverAvailability(root, session, createDriverAvailabilityApi(globalThis.LIFTdSessionAdapter));
     const panel = mountDriverTrip(root, session, createDriverTripApi(globalThis.LIFTdSessionAdapter), {
-      navigationCapability:globalThis.LIFTdNavigationCapability,
-      sessionProvider:globalThis.LIFTdSessionAdapter,
-      openNavigation: url => window.open(url, "_blank", "noopener,noreferrer")
+      sessionProvider:globalThis.LIFTdSessionAdapter
     });
     clearDriverTrip = () => panel.destroy();
   }

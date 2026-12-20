@@ -37,6 +37,8 @@ export function mountPickupView(container, session, providers={}, onRoutePreview
   }catch{if(active)status.textContent='Location unavailable or denied. Enter pickup manually instead.';}
  });
  form.append(geo);
+ const passengerLabel=document.createElement('label');passengerLabel.textContent='Passengers';const passenger=document.createElement('input');passenger.type='number';passenger.min='1';passenger.max='32';passenger.step='1';passenger.value='1';passenger.required=true;passengerLabel.append(passenger);form.append(passengerLabel);
+ passenger.addEventListener('input',()=>controller.cancelPending());
  const preview=document.createElement('button');preview.type='submit';preview.textContent='Preview route';
  form.append(preview);
  form.addEventListener('submit',async event=>{
@@ -47,7 +49,7 @@ export function mountPickupView(container, session, providers={}, onRoutePreview
     const data=selected&&selected.label===field.value?{...selected,clarification:extra.value}:{label:field.value,source:'manual',clarification:extra.value};
     controller.set(name,data);
    }
-   const result=await controller.preview();if(!active)return;
+   const result=await controller.preview(Number(passenger.value));if(!active)return;
    status.textContent='Route reference '+result.routeRef+': '+Math.round(result.distanceMeters/100)/10+' km, about '+Math.ceil(result.durationSeconds/60)+' minutes. This is not a booking or fare quote.';
    if(typeof onRoutePreview==='function')await onRoutePreview(result);
   }catch{if(active)status.textContent='Route unavailable or pickup needs clarification. Check addresses, try another location or use manual entry.';}

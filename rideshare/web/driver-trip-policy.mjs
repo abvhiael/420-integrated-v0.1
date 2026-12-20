@@ -30,3 +30,22 @@ export function validateNavigationHandoff(result,trip){
  if(uri.protocol!=='https:'||uri.username||uri.password||uri.hash||uri.origin==='null')fail('NAVIGATION_UNAVAILABLE');
  return uri.href;
 }
+
+export function validatePrivateNavigation(result,trip,now=Math.floor(Date.now()/1000)){
+ const allowed=['tripId','routeRef','tripRevision','routeRevision','provenanceRef','expiresAt','distanceMeters','durationSeconds','points','pickup','dropoff'];
+ if(!result||typeof result!=='object'||Array.isArray(result)||Object.keys(result).some(k=>!allowed.includes(k))||
+   result.tripId!==trip.id||result.routeRef!==trip.routeRef||result.tripRevision!==trip.revision||
+   !['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state)||!validId(result.provenanceRef)||
+   !Number.isSafeInteger(result.routeRevision)||result.routeRevision<0||!Number.isSafeInteger(result.expiresAt)||result.expiresAt<=now||result.expiresAt>now+30||
+   !Number.isSafeInteger(result.distanceMeters)||result.distanceMeters<0||!Number.isSafeInteger(result.durationSeconds)||result.durationSeconds<0||
+   !Array.isArray(result.points)||result.points.length<2||result.points.length>500)fail('NAVIGATION_UNAVAILABLE');
+ const point=(p,endpoint=false)=>{
+   if(!p||typeof p!=='object'||Object.keys(p).some(k=>!(endpoint?['latitude','longitude','precision']:['latitude','longitude']).includes(k))||
+     !Number.isFinite(p.latitude)||Math.abs(p.latitude)>90||!Number.isFinite(p.longitude)||Math.abs(p.longitude)>180||
+     (endpoint&&!['exact','approximate'].includes(p.precision)))fail('NAVIGATION_UNAVAILABLE');
+   return Object.freeze({latitude:p.latitude,longitude:p.longitude,...(endpoint?{precision:p.precision}:{})});
+ };
+ const points=Object.freeze(result.points.map(p=>point(p))),pickup=point(result.pickup,true),dropoff=point(result.dropoff,true);
+ if(points[0].latitude!==pickup.latitude||points[0].longitude!==pickup.longitude||points.at(-1).latitude!==dropoff.latitude||points.at(-1).longitude!==dropoff.longitude)fail('NAVIGATION_UNAVAILABLE');
+ return Object.freeze({...result,points,pickup,dropoff});
+}

@@ -21,8 +21,12 @@ export function createOperatorMonitors({pool,tripStore,eligibilityAdapter,clock=
    if(!Number.isSafeInteger(Number(lease.expires_at)))fail('INVALID_DISPATCH_PROJECTION');
    if(lease.state==='CLOSED')return Object.freeze({status:'CLOSED'});
    const now=clock();if(!Number.isSafeInteger(now)||now<0)fail('CLOCK_UNAVAILABLE');
+   if(['ARRIVED','IN_PROGRESS'].includes(trip.state)){
+    if(lease.state!=='ACCEPTED')fail('INVALID_DISPATCH_PROJECTION');
+    return Object.freeze({status:trip.state==='ARRIVED'?'ARRIVED':'ACCEPTED'});
+   }
    if(Number(lease.expires_at)<=now)return Object.freeze({status:'CLOSED'});
-   return Object.freeze({status:trip.state==='ARRIVED'?'ARRIVED':lease.state});
+   return Object.freeze({status:lease.state});
   }}),
   eligibility:Object.freeze({async read(tripId){
    const trip=await snapshot(tripId);

@@ -1,4 +1,11 @@
 import {createDriverAvailabilityController} from './driver-availability-controller.mjs';
+// Expiry is evaluated at render time; accepting requires current availability,
+ // rejecting an unexpired pending offer does not.
+export function offerControls(item,view,now){
+ const pending=item.status==='PENDING'&&item.expiresAt>now&&!view.busy&&!view.disconnected;
+ const online=!!view.current?.online&&view.current.expiresAt>now;
+ return Object.freeze({accept:pending&&online,reject:pending});
+}
 export function mountDriverAvailability(container,session,api){
  const root=document.createElement('section');root.className='panel';root.setAttribute('aria-label','Driver availability and offers');
  const heading=document.createElement('h2');heading.textContent='Availability & offers';
@@ -22,11 +29,10 @@ export function mountDriverAvailability(container,session,api){
   if(!active)return;
   const v=controller.snapshot();offers.replaceChildren();
   if(v.current?.vehicleId)vehicleInput.value=v.current.vehicleId;
-  online.disabled=v.busy||v.disconnected||!v.current||v.current.active;
-  offline.disabled=v.busy||v.disconnected||!v.current||!v.current.active;
+  const now=Math.floor(Date.now()/1000),valid=!!v.current?.online&&v.current.expiresAt>now;
+  online.disabled=v.busy||v.disconnected||!v.current||valid;
+  offline.disabled=v.busy||v.disconnected||!v.current||!valid;
   if(!v.current){status.textContent='Authoritative availability unavailable. Remain offline until the server is reachable.';return;}
-  const now=Math.floor(Date.now()/1000);
-  const valid=v.current.online&&v.current.expiresAt>now;
   status.textContent=valid?'Availability confirmed online until '+new Date(v.current.expiresAt*1000).toLocaleTimeString():'Offline or stale. Refresh authoritative status before accepting offers.';
   for(const item of v.offers){
    const p=document.createElement('section');p.className='panel';
@@ -35,8 +41,8 @@ export function mountDriverAvailability(container,session,api){
    info.textContent='Offer '+item.offerId+' — '+item.status+' — '+(seconds>0?seconds+' seconds remaining':'expired')+'. Capacity and admission remain server-authoritative.';
    const accept=document.createElement('button');accept.type='button';accept.textContent='Accept offer';
    const reject=document.createElement('button');reject.type='button';reject.textContent='Reject offer';
-   const permitted=item.status==='PENDING'&&seconds>0&&valid&&!v.busy&&!v.disconnected;
-   accept.disabled=!permitted;reject.disabled=!permitted;
+   const permitted=offerControls(item,v,now);
+   accept.disabled=!permitted.accept;reject.disabled=!permitted.reject;
    const respond=async decision=>{accept.disabled=true;reject.disabled=true;
     try{await controller.respond(item,decision);render();}
     catch{status.textContent='Offer response unconfirmed. Refresh after connection recovery; do not assume acceptance.';}

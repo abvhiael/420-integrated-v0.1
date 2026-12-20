@@ -32,7 +32,7 @@ export function createDriverAvailabilityController({api,session,clock=()=>Math.f
   async respond(entry,decision){
    check();if(!['accept','reject'].includes(decision))throw new DriverOfferError('INVALID_DECISION');
    const latest=offers.find(x=>x.offerId===entry?.offerId);if(!latest||!latest.canRespond||clock()>=latest.expiresAt)throw new DriverOfferError('OFFER_EXPIRED');
-   if(decision==='accept'&&!current?.active)throw new DriverOfferError('AVAILABILITY_EXPIRED');
+   if(decision==='accept'&&(!current?.online||current.expiresAt<=clock()))throw new DriverOfferError('AVAILABILITY_EXPIRED');
    if(!mutating){const id=nonce();if(!id)throw new DriverOfferError('SECURE_ID_REQUIRED');mutating={type:'offer',commandId:id,offerId:latest.offerId,decision,revision:latest.revision};}
    if(mutating.type!=='offer'||mutating.offerId!==latest.offerId||mutating.decision!==decision||mutating.revision!==latest.revision)throw new DriverOfferError('RECONCILE_REQUIRED');
    busy=true;const g=generation;

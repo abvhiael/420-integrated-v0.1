@@ -2,7 +2,7 @@
   "phase": "GO-3",
   "status": "PARTIALLY QUALIFIED — NOT CLOSED",
   "pr": 1728,
-  "implementationHead": "f3758d93dd06f965c9190cf5d2badf36d6b09470",
+  "implementationHead": "3818acd645983e9759e9c7437199e07a52648996",
   "unitQualifiedHead": "4d89c523a7c7296e1314b6acd3f298e344422f2b",
   "evidence": {
     "unit": {
@@ -79,34 +79,35 @@
       "reason": "source checksum transcription error and shell errexit; corrected"
     },
     "latest": {
-      "run": 50598970855,
-      "job": 156129333780,
-      "checkedOutHead": "f3758d93dd06f965c9190cf5d2badf36d6b09470",
-      "conclusion": "failure",
-      "states": 26,
+      "run": 50654540328,
+      "job": 156303350188,
+      "checkedOutHead": "3818acd645983e9759e9c7437199e07a52648996",
+      "conclusion": "success",
+      "scope": "affected scoring acceptance, Article 8/10 classification, authoritative adapter projection and canonical replay only",
+      "states": 27,
       "previousStatesPreserved": 26,
       "jsPassed": 3,
-      "jsFailed": 1,
-      "goPassed": 4,
-      "goFailed": 1,
+      "jsFailed": 0,
+      "goPassed": 6,
+      "goFailed": 0,
       "referenceAssertions": 112,
       "proven": 56,
-      "previousProven": 55,
-      "newlyProven": 1,
+      "previousProven": 56,
+      "newlyProven": 0,
       "unknown": 56,
       "contradictions": 0,
       "identicalReferenceVerdicts": true,
+      "referenceResultsRetainedFrom": 50598970855,
+      "referenceSolverUnchanged": true,
       "strictGate": "FAIL",
-      "qualifiedPartitionedOccupationProof": true,
+      "qualifiedAuthoritativeScoreAcceptance": true,
       "qualifiedLegalProjection": true,
-      "archiveId": 17355187385,
-      "archiveSHA256": "ad7a87374005305d7af28b8dd1300a4d33a8571bd4edcfc86a5d941fdfb6666d",
-      "archiveBytes": 15808,
-      "internalChecksVerified": 8,
-      "retainedExactExtractedTree": "ddbe26738e186366354ab4ceb9016611baa45d3a",
-      "archiveRetainedAs": "exact extracted files",
-      "sourceProvenance": "latest-retained-provenance.json",
-      "sourceFilesVerified": 193
+      "archiveId": 17377122691,
+      "archiveSHA256": "e13e9d05bca144bf937572bdad5ddd6950b4aaaf8c80b087bf09653056306c05",
+      "archiveBytes": 14707,
+      "internalChecksVerified": 6,
+      "retainedExactExtractedTree": "1821f4d2d6e61b68380eda07a583e8aff0a3a772",
+      "archiveRetainedAs": "exact extracted files"
     },
     "finiteReading": {
       "run": 50568448656,
@@ -224,6 +225,36 @@
       "archiveRetainedAs": "exact extracted files",
       "sourceProvenance": "latest-retained-provenance.json",
       "sourceFilesVerified": 193
+    },
+    "referenceBaseline": {
+      "run": 50598970855,
+      "job": 156129333780,
+      "checkedOutHead": "f3758d93dd06f965c9190cf5d2badf36d6b09470",
+      "conclusion": "failure",
+      "states": 26,
+      "previousStatesPreserved": 26,
+      "jsPassed": 3,
+      "jsFailed": 1,
+      "goPassed": 4,
+      "goFailed": 1,
+      "referenceAssertions": 112,
+      "proven": 56,
+      "previousProven": 55,
+      "newlyProven": 1,
+      "unknown": 56,
+      "contradictions": 0,
+      "identicalReferenceVerdicts": true,
+      "strictGate": "FAIL",
+      "qualifiedPartitionedOccupationProof": true,
+      "qualifiedLegalProjection": true,
+      "archiveId": 17355187385,
+      "archiveSHA256": "ad7a87374005305d7af28b8dd1300a4d33a8571bd4edcfc86a5d941fdfb6666d",
+      "archiveBytes": 15808,
+      "internalChecksVerified": 8,
+      "retainedExactExtractedTree": "ddbe26738e186366354ab4ceb9016611baa45d3a",
+      "archiveRetainedAs": "exact extracted files",
+      "sourceProvenance": "latest-retained-provenance.json",
+      "sourceFilesVerified": 193
     }
   },
   "scope": {
@@ -240,7 +271,8 @@
       "hypothetical non-ko capture at a previously ko-banned point and legal-action projection",
       "eight newly qualified permanent-occupation death certificates for official examples 7-1, 7-2A, 8, 14 and 22",
       "56 correct Article 7 reference assertions including all prior 55",
-      "partitioned permanent occupation certificate for official example 18 corner group, with living groups and open boundaries rejected"
+      "partitioned permanent occupation certificate for official example 18 corner group, with living groups and open boundaries rejected",
+      "27 canonical states with all prior 26 preserved, proof-informed score acceptance rejects known Article 7 contradictions for both seats, legal projection agrees, Article 8/10 removal and score verified through actual legal journal"
     ],
     "open": [
       "56 unresolved mandatory Article 7(1) official reference assertions including complex recursive and interdependent life/death, exceptional ko and collapse of seki",
@@ -250,5 +282,5 @@
     ],
     "productionActivation": false
   },
-  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied. Latest permanent occupation artifact independently downloaded, ZIP SHA-256, all eight internal checksums and nine exact Git blob identities verified; extracted files retained. Partitioned occupation ZIP independently verified using local SHA-256, eight internal SHA-256 checks and all nine Git blob identities; exact extracted files retained."
+  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied. Latest permanent occupation artifact independently downloaded, ZIP SHA-256, all eight internal checksums and nine exact Git blob identities verified; extracted files retained. Partitioned occupation ZIP independently verified using local SHA-256, eight internal SHA-256 checks and all nine Git blob identities; exact extracted files retained. Scoring consistency ZIP independently verified using local SHA-256, six internal checksums and seven extracted Git blob identities; reference baseline retained and exact adjudicator source unchanged."
 }

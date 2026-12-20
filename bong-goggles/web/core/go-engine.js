@@ -162,7 +162,8 @@ export function article7Proof(board,p,established=unconditionalAlive(board)){
  if(graph!=='unknown')return graph;
  const tactical=article7TacticalProof(board,p,established);
  if(tactical!=='unknown')return tactical;
- return article7NoncaptureProof(board,p,established)?'alive':'unknown';
+ if(article7NoncaptureProof(board,p,established))return 'alive';
+ return article7RecursiveLocalProof(board,p,established);
 }
 function article7TacticalProof(board,p,fixed){
  if(!point(p)||!board[p])return 'unknown';
@@ -237,19 +238,20 @@ function article7TacticalProof(board,p,fixed){
 // A back edge discharges a safety obligation only within the current
 // proof tree. Every attack response must succeed; failed capture-only
 // searches do not prove death, because replacement may establish life.
-export function article7NoncaptureProof(board,p,fixed){
- if(!point(p)||!board[p]||fixed[p])return false;
+function article7LocalModel(board,p,fixed){
+ if(!point(p)||!board[p]||fixed[p])return null;
  const color=board[p]-1,reg=[p],seen=new Set(reg);
- for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return false}
+ for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return null}
  reg.sort((a,b)=>a-b);
  const checked=new Set();
  for(const x of reg)for(const q of adj(x))if(fixed[q]&&!checked.has(q)){
-  if(!board[q])return false;
+  if(!board[q])return null;
   const g=group(board,q);
-  for(const n of g.stones){if(!fixed[n])return false;checked.add(n)}
-  if(!g.liberties.some(n=>!seen.has(n)))return false;
+  for(const n of g.stones){if(!fixed[n])return null;checked.add(n)}
+  if(!g.liberties.some(n=>!seen.has(n)))return null;
  }
  const ix=new Map(reg.map((p,i)=>[p,i])),bits=reg.map((_,i)=>1n<<BigInt(i));
+ const bitIndex=new Map(bits.map((b,i)=>[b,i]));
  const adjm=reg.map(p=>adj(p).reduce((a,q)=>a|(ix.has(q)?bits[ix.get(q)]:0n),0n));
  const bound=[0n,0n],start=[0n,0n];
  for(let i=0;i<reg.length;i++){
@@ -257,14 +259,14 @@ export function article7NoncaptureProof(board,p,fixed){
   for(const q of adj(reg[i]))if(fixed[q])bound[board[q]-1]|=bits[i];
  }
  const target=bits[ix.get(p)];
- function spread(m){let n=0n;for(let i=0;i<bits.length;i++)if(m&bits[i])n|=adjm[i];return n}
+ function spread(m){let n=0n;while(m){const bit=m&-m;n|=adjm[bitIndex.get(bit)];m-=bit}return n}
  function chain(s,p){let g=p;for(;;){const n=g|(spread(g)&s);if(n===g)return g;g=n}}
  function count(m){let n=0;while(m){m&=m-1n;n++}return n}
  function move(s,t,i){
   const bit=bits[i];if((s[0]|s[1])&bit)return null;
   let a=s[t]|bit,b=s[1-t],removed=0n;
-  for(let j=0;j<bits.length;j++)if((adjm[i]&bits[j])&&(b&bits[j])){
-   const g=chain(b,bits[j]);if(!(g&bound[1-t])&&!(spread(g)&~(a|b))){b&=~g;removed|=g}
+  for(let m=adjm[i]&b;m;m&=m-1n){const bit=m&-m;if(!(b&bit))continue;
+   const g=chain(b,bit);if(!(g&bound[1-t])&&!(spread(g)&~(a|b))){b&=~g;removed|=g}
   }
   const g=chain(a,bit),lib=spread(g)&~(a|b);
   if(!(g&bound[t])&&!lib)return null;
@@ -272,16 +274,21 @@ export function article7NoncaptureProof(board,p,fixed){
   const ko=!(g&bound[t])&&count(removed)===1&&count(g)===1&&count(lib)===1?removed:0n;
   return {b:out,removed,ko};
  }
- function stable(b){
+ function stable(b,target){
   if(!(b[color]&target))return false;
   const g=chain(b[color],target);if(g&bound[color])return true;
   let eyes=0;
   for(let i=0;i<bits.length;i++)if(!((b[0]|b[1])&bits[i])&&!(adjm[i]&~g)&&!(bits[i]&bound[1-color])&&(adjm[i]&g)&&++eyes>=2)return true;
   return false;
  }
+ return {color,bits,start,target,spread,chain,count,move,stable};
+}
+export function article7NoncaptureProof(board,p,fixed){
+ const model=article7LocalModel(board,p,fixed);if(!model)return false;
+ const {color,bits,start,target,spread,chain,count,move,stable}=model;
  let work=0;const limit=20000,stack=new Set(),losses=new Set();
  function read(b,t,k,depth){
-  if(++work>limit)return 0;if(!(b[color]&target))return -1;if(stable(b))return 1;
+  if(++work>limit)return 0;if(!(b[color]&target))return -1;if(stable(b,target))return 1;
   if(depth===0)return 0;
   const key=b[0]+','+b[1]+','+t+','+k.join(',');
   if(stack.has(key))return 1;if(losses.has(key))return -1;
@@ -291,7 +298,7 @@ export function article7NoncaptureProof(board,p,fixed){
    const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});continue}
    const m=move(b,t,i);if(!m)continue;
    const bans=k.slice();bans[1-t]|=m.ko;
-   out.push({b:m.b,k:bans,rank:(m.removed&target?1000:0)+count(m.removed)*10+(lib&bit?5:0)+(defender&&stable(m.b)?200:0)});
+   out.push({b:m.b,k:bans,rank:(m.removed&target?1000:0)+count(m.removed)*10+(lib&bit?5:0)+(defender&&stable(m.b,target)?200:0)});
   }
   out.push({b,k,rank:defender?1:-1});out.sort((a,b)=>b.rank-a.rank);
   let result=defender?-1:1;
@@ -300,4 +307,69 @@ export function article7NoncaptureProof(board,p,fixed){
  }
  for(let d=4;d<=28&&work<limit;d+=4){const v=read(start,1-color,[0n,0n],d);if(v!==0)return v===1}
  return false;
+}
+
+// Prove either side independently. Survival is a safety obligation;
+// replacement is a constructive reachability obligation. Back edges
+// that cross the two obligations remain unresolved, never guessed.
+// A cached certificate must have discharged every ancestor dependency.
+export function article7RecursiveLocalProof(board,p,fixed){
+ const model=article7LocalModel(board,p,fixed);if(!model)return 'unknown';
+ const {color,bits,start,target:root,spread,chain,count,move,stable}=model;
+ const moveCache=new Map();
+ function moves(b,t,k){
+  const key=b[0]+','+b[1]+','+t+','+k.join(',');
+  if(moveCache.has(key))return moveCache.get(key);
+  const out=[];
+  for(let i=0;i<bits.length;i++){
+   const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,bit:0n,removed:0n});continue}
+   const m=move(b,t,i);if(!m)continue;const bans=k.slice();bans[1-t]|=m.ko;out.push({b:m.b,k:bans,bit,removed:m.removed});
+  }
+  out.push({b,k,bit:0n,removed:0n});
+  if(moveCache.size<5000)moveCache.set(key,out);return out;
+ }
+ function prove(want){
+  const stack=new Map(),phases=[],memo=new Set(),failed=new Set();let work=0;const budget=15000;
+  function read(b,t,k,target,goal,depth){
+   if(++work>budget)return null;
+   const survival=target!==0n;
+   if(survival&&stable(b,target))return want===1?[]:null;
+   if(!survival&&(!goal||!bits.some((bit,i)=>!((b[0]|b[1])&bit)&&move(b,color,i))))return want===-1?[]:null;
+   if(depth===0)return null;
+   const key=b[0]+','+b[1]+','+t+','+k.join(',')+','+target+','+goal,mk=key+','+depth;
+   if(memo.has(key))return [];
+   if(stack.has(key)){
+    const j=stack.get(key);
+    // Never discharge a mixed cycle without a constructive certificate.
+    return phases.slice(j).every(x=>x===survival)&&(survival?1:-1)===want?[key]:null;
+   }
+   if(failed.has(mk))return null;
+   stack.set(key,phases.length);phases.push(survival);
+   const defender=t===color,existential=(defender?1:-1)===want,lib=survival?spread(chain(b[color],target))&~(b[0]|b[1]):0n;
+   const out=moves(b,t,k).map(e=>({...e,rank:(e.removed&target?1000:0)+count(e.removed)*10+(lib&e.bit?5:0)+(defender&&survival&&stable(e.b,target)?200:0)+(!survival&&defender&&(goal&e.bit)?200:0)+(!e.bit?(defender?1:-1):0)})).sort((a,b)=>b.rank-a.rank);
+   let success=!existential,dependencies=new Set();
+   for(const e of out){
+    let res;
+    if(survival){
+     if(e.b[color]&target)res=read(e.b,1-t,e.k,target,0n,depth-1);
+     else{let mask=b[0]|b[1];for(let i=0;i<bits.length;i++)if(!(mask&bits[i])&&!move(b,color,i))mask|=bits[i];res=read(e.b,1-t,e.k,0n,mask,depth-1)}
+    }else if(defender&&e.bit&&(e.bit&goal)){
+     const a=read(e.b,1-t,e.k,e.bit,0n,depth-1);
+     if(want===1)res=a??read(e.b,1-t,e.k,0n,goal,depth-1);
+     else if(a===null)res=null;
+     else{const z=read(e.b,1-t,e.k,0n,goal,depth-1);res=z===null?null:[...a,...z]}
+    }else res=read(e.b,1-t,e.k,0n,goal,depth-1);
+    if(existential&&res!==null){success=true;dependencies=new Set(res);break}
+    if(!existential&&res===null){success=false;break}
+    if(res!==null)for(const d of res)dependencies.add(d);
+    if(work>budget){success=false;break}
+   }
+   phases.pop();stack.delete(key);
+   if(!success){failed.add(mk);return null}
+   dependencies.delete(key);const ret=[...dependencies];if(!ret.length)memo.add(key);return ret;
+  }
+  for(let depth=6;depth<=42&&work<budget;depth+=6){const result=read(start,1-color,[0n,0n],root,0n,depth);if(result!==null&&!result.length)return true}
+  return false;
+ }
+ return prove(1)?'alive':prove(-1)?'dead':'unknown';
 }

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -109,5 +109,15 @@ test('Article 7 noncapture safety strategy and boundary validation',async()=>{
   const mirrored=Array(361).fill(0),mf=Array(361).fill(false);for(let p=0;p<361;p++){mirrored[360-p]=b[p]?3-b[p]:0;mf[360-p]=fixed[p]}
   for(const p of targets)assert.equal(article7NoncaptureProof(mirrored,360-p,mf),true,'color inversion and rotation '+id);
   if(id==='2'){const bad=fixed.slice();bad[f.context[0]]=false;assert.equal(article7NoncaptureProof(b,2,bad),false,'partial boundary string');}
+ }
+});
+
+test('Article 7 compact recursive proof certifies replacement and forced death',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const [id,points] of [['2',[[1,'alive'],[19,'alive']]],['5',[[1,'alive'],[5,'alive']]],['8',[[95,'alive']]],['9',[[0,'dead'],[3,'dead']]],['10',[[0,'alive']]],['11A',[[4,'dead']]],['22',[[2,'alive']]]]){
+  const f=corpus.positions.find(x=>x.id===id),b=Array(361).fill(0),fixed=Array(361).fill(false);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+  for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  for(const [p,want] of points)assert.equal(article7RecursiveLocalProof(b,p,fixed),want,id+' '+p);
  }
 });

@@ -101,7 +101,7 @@ func goArticle7Proof(board []int,p int,fixed []bool)string{
  result=goArticle7TacticalProof(board,p,fixed)
  if result!="unknown"{return result}
  if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
- return "unknown"
+ return goArticle7RecursiveLocalProof(board,p,fixed)
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -175,16 +175,27 @@ func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
 // The compact closed-region proof certifies noncapture only. A cyclic
 // safety strategy must discharge every opponent response; capture-only
 // loss is not an Article 7 death verdict.
-func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
- if !goPointValid(p)||board[p]==0||fixed[p]{return false}
+type goLocalPlacement struct{b [2]uint64;removed,ko uint64}
+type goLocalModel struct{
+ color int
+ bits []uint64
+ start [2]uint64
+ target uint64
+ spread func(uint64)uint64
+ chain func(uint64,uint64)uint64
+ move func([2]uint64,int,int)*goLocalPlacement
+ stable func([2]uint64,uint64)bool
+}
+func goArticle7LocalModel(board []int,p int,fixed []bool)*goLocalModel{
+ if !goPointValid(p)||board[p]==0||fixed[p]{return nil}
  color:=board[p]-1;reg:=[]int{p};seen:=map[int]bool{p:true}
- for i:=0;i<len(reg);i++{for _,y:=range goAdj(reg[i]){if !fixed[y]&&!seen[y]{seen[y]=true;reg=append(reg,y);if len(reg)>60{return false}}}}
+ for i:=0;i<len(reg);i++{for _,y:=range goAdj(reg[i]){if !fixed[y]&&!seen[y]{seen[y]=true;reg=append(reg,y);if len(reg)>60{return nil}}}}
  sort.Ints(reg);checked:=map[int]bool{}
  for _,x:=range reg{for _,q:=range goAdj(x){
-  if !fixed[q]||checked[q]{continue};if board[q]==0{return false}
+  if !fixed[q]||checked[q]{continue};if board[q]==0{return nil}
   stones,lib:=goGroup(board,q)
-  for _,n:=range stones{if !fixed[n]{return false};checked[n]=true}
-  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{return false}
+  for _,n:=range stones{if !fixed[n]{return nil};checked[n]=true}
+  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{return nil}
  }}
  ix:=map[int]int{};bits:=make([]uint64,len(reg));adjm:=make([]uint64,len(reg));bound,start:=[2]uint64{},[2]uint64{}
  for i,p:=range reg{ix[p]=i;bits[i]=uint64(1)<<i}
@@ -192,35 +203,39 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
  target:=bits[ix[p]]
  spread:=func(m uint64)uint64{var n uint64;for m!=0{j:=mathbits.TrailingZeros64(m);n|=adjm[j];m&=m-1};return n}
  chain:=func(s,p uint64)uint64{g:=p;for{n:=g|(spread(g)&s);if n==g{return g};g=n}}
- type placementResult struct{b [2]uint64;removed,ko uint64}
- move:=func(s [2]uint64,t,i int)*placementResult{
+ move:=func(s [2]uint64,t,i int)*goLocalPlacement{
   bit:=bits[i];if (s[0]|s[1])&bit!=0{return nil}
   a,b,removed:=s[t]|bit,s[1-t],uint64(0)
   for m:=adjm[i];m!=0;m&=m-1{j:=mathbits.TrailingZeros64(m);if b&bits[j]==0{continue};g:=chain(b,bits[j]);if g&bound[1-t]==0&&spread(g)&^(a|b)==0{b&=^g;removed|=g}}
   g:=chain(a,bit);lib:=spread(g)&^(a|b)
   if g&bound[t]==0&&lib==0{return nil}
-  out:=&placementResult{removed:removed};out.b[t]=a;out.b[1-t]=b
+  out:=&goLocalPlacement{removed:removed};out.b[t]=a;out.b[1-t]=b
   if g&bound[t]==0&&mathbits.OnesCount64(removed)==1&&mathbits.OnesCount64(g)==1&&mathbits.OnesCount64(lib)==1{out.ko=removed}
   return out
  }
- stable:=func(b [2]uint64)bool{
+ stable:=func(b [2]uint64,target uint64)bool{
   if b[color]&target==0{return false}
   g:=chain(b[color],target);if g&bound[color]!=0{return true}
   eyes:=0;for i,bit:=range bits{if (b[0]|b[1])&bit==0&&adjm[i]&^g==0&&bit&bound[1-color]==0&&adjm[i]&g!=0{eyes++;if eyes>=2{return true}}};return false
  }
+ return &goLocalModel{color:color,bits:bits,start:start,target:target,spread:spread,chain:chain,move:move,stable:stable}
+}
+func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil{return false}
+ color,bits,start,target,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
  type state struct{b,k [2]uint64;t int}
  type edge struct{b,k [2]uint64;rank int}
  work:=0;const limit=20000;stack,losses:=map[state]bool{},map[state]bool{}
  var read func([2]uint64,int,[2]uint64,int)int
  read=func(b [2]uint64,t int,k [2]uint64,depth int)int{
-  work++;if work>limit{return 0};if b[color]&target==0{return -1};if stable(b){return 1};if depth==0{return 0}
+  work++;if work>limit{return 0};if b[color]&target==0{return -1};if stable(b,target){return 1};if depth==0{return 0}
   key:=state{b,k,t};if stack[key]{return 1};if losses[key]{return -1};stack[key]=true
   defer delete(stack,key)
   defender:=t==color;out:=[]edge{};lib:=spread(chain(b[color],target))&^(b[0]|b[1])
   for i,bit:=range bits{
    if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0});continue}
    m:=move(b,t,i);if m==nil{continue};bans:=k;bans[1-t]|=m.ko
-   rank:=mathbits.OnesCount64(m.removed)*10;if m.removed&target!=0{rank+=1000};if lib&bit!=0{rank+=5};if defender&&stable(m.b){rank+=200};out=append(out,edge{m.b,bans,rank})
+   rank:=mathbits.OnesCount64(m.removed)*10;if m.removed&target!=0{rank+=1000};if lib&bit!=0{rank+=5};if defender&&stable(m.b,target){rank+=200};out=append(out,edge{m.b,bans,rank})
   }
   rank:=-1;result:=1;if defender{rank=1;result=-1}
   out=append(out,edge{b,k,rank});sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
@@ -229,4 +244,71 @@ func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
  }
  for d:=4;d<=28&&work<limit;d+=4{v:=read(start,1-color,[2]uint64{},d);if v!=0{return v==1}}
  return false
+}
+
+func goArticle7RecursiveLocalProof(board []int,p int,fixed []bool)string{
+ m:=goArticle7LocalModel(board,p,fixed);if m==nil{return "unknown"}
+ color,bits,start,root,spread,chain,move,stable:=m.color,m.bits,m.start,m.target,m.spread,m.chain,m.move,m.stable
+ type position struct{b,k [2]uint64;t int}
+ type obligation struct{pos position;target,goal uint64}
+ type depthKey struct{o obligation;depth int}
+ type edge struct{b,k [2]uint64;bit,removed uint64}
+ type ranked struct{edge;rank int}
+ cache:=map[position][]edge{}
+ moves:=func(b [2]uint64,t int,k [2]uint64)[]edge{
+  key:=position{b,k,t};if x,ok:=cache[key];ok{return x}
+  out:=[]edge{}
+  for i,bit:=range bits{
+   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0,0});continue}
+   a:=move(b,t,i);if a==nil{continue};bans:=k;bans[1-t]|=a.ko;out=append(out,edge{a.b,bans,bit,a.removed})
+  }
+  out=append(out,edge{b,k,0,0});if len(cache)<5000{cache[key]=out};return out
+ }
+ type certificate struct{deps map[obligation]bool}
+ empty:=func()*certificate{return &certificate{map[obligation]bool{}}}
+ prove:=func(want int)bool{
+  stack:=map[obligation]int{};phases:=[]bool{};memo:=map[obligation]bool{};failed:=map[depthKey]bool{}
+  work:=0;const budget=15000
+  var read func([2]uint64,int,[2]uint64,uint64,uint64,int)*certificate
+  read=func(b [2]uint64,t int,k [2]uint64,target,goal uint64,depth int)*certificate{
+   work++;if work>budget{return nil};survival:=target!=0
+   if survival&&stable(b,target){if want==1{return empty()};return nil}
+   if !survival{possible:=false;if goal!=0{for i,bit:=range bits{if (b[0]|b[1])&bit==0&&move(b,color,i)!=nil{possible=true;break}}};if !possible{if want == -1{return empty()};return nil}}
+   if depth==0{return nil}
+   key:=obligation{position{b,k,t},target,goal};mk:=depthKey{key,depth};if memo[key]{return empty()}
+   if j,ok:=stack[key];ok{
+    same:=true;for _,phase:=range phases[j:]{if phase!=survival{same=false;break}}
+    if same&&((survival&&want==1)||(!survival&&want == -1)){return &certificate{map[obligation]bool{key:true}}};return nil
+   }
+   if failed[mk]{return nil};stack[key]=len(phases);phases=append(phases,survival)
+   defender:=t==color;existential:=(defender&&want==1)||(!defender&&want == -1);lib:=uint64(0);if survival{lib=spread(chain(b[color],target))&^(b[0]|b[1])}
+   out:=[]ranked{}
+   for _,e:=range moves(b,t,k){rank:=mathbits.OnesCount64(e.removed)*10;if e.removed&target!=0{rank+=1000};if lib&e.bit!=0{rank+=5};if defender&&survival&&stable(e.b,target){rank+=200};if !survival&&defender&&goal&e.bit!=0{rank+=200};if e.bit==0{if defender{rank++}else{rank--}};out=append(out,ranked{e,rank})}
+   sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
+   success:=!existential;deps:=map[obligation]bool{}
+   for _,e:=range out{
+    var res *certificate
+    if survival{
+     if e.b[color]&target!=0{res=read(e.b,1-t,e.k,target,0,depth-1)}else{
+      mask:=b[0]|b[1];for i,bit:=range bits{if mask&bit==0&&move(b,color,i)==nil{mask|=bit}}
+      res=read(e.b,1-t,e.k,0,mask,depth-1)
+     }
+    }else if defender&&e.bit!=0&&e.bit&goal!=0{
+     a:=read(e.b,1-t,e.k,e.bit,0,depth-1)
+     if want==1{res=a;if res==nil{res=read(e.b,1-t,e.k,0,goal,depth-1)}}else if a!=nil{
+      z:=read(e.b,1-t,e.k,0,goal,depth-1);if z!=nil{res=empty();for d:=range a.deps{res.deps[d]=true};for d:=range z.deps{res.deps[d]=true}}
+     }
+    }else{res=read(e.b,1-t,e.k,0,goal,depth-1)}
+    if existential&&res!=nil{success=true;deps=map[obligation]bool{};for d:=range res.deps{deps[d]=true};break}
+    if !existential&&res==nil{success=false;break}
+    if res!=nil{for d:=range res.deps{deps[d]=true}}
+    if work>budget{success=false;break}
+   }
+   phases=phases[:len(phases)-1];delete(stack,key)
+   if !success{failed[mk]=true;return nil};delete(deps,key);if len(deps)==0{memo[key]=true};return &certificate{deps}
+  }
+  for depth:=6;depth<=42&&work<budget;depth+=6{result:=read(start,1-color,[2]uint64{},root,0,depth);if result!=nil&&len(result.deps)==0{return true}}
+  return false
+ }
+ if prove(1){return "alive"};if prove(-1){return "dead"};return "unknown"
 }

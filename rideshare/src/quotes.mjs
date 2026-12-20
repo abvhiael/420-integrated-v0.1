@@ -22,10 +22,10 @@ export function createQuoteService({pool,authenticator,locationService,privateSt
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`liftd:quote-command:${principal.subject}:${commandId}`]);await guard();
       const prior=(await client.query('SELECT action,request,result FROM liftd.quote_commands WHERE rider_id=$1 AND command_id=$2',[principal.subject,commandId])).rows[0];
       const binding={...request,accountId:principal.accountId};
-      if(prior){if(prior.action!==action||canonical(prior.request)!==canonical(binding))fail('IDEMPOTENCY_CONFLICT');await client.query('COMMIT');return prior.result;}
+      if(prior){if(prior.action!==action||canonical(prior.request)!==canonical(binding))fail('IDEMPOTENCY_CONFLICT');await guard();await client.query('COMMIT');return prior.result;}
       const result=await produce(client);await guard();if(action==='issue'&&time()>=result.expiresAt)fail('QUOTE_EXPIRED');
       await client.query('INSERT INTO liftd.quote_commands(rider_id,command_id,action,request,quote_id,result) VALUES($1,$2,$3,$4,$5,$6)',[principal.subject,commandId,action,binding,result.quoteId,result]);
-      await client.query('COMMIT');return Object.freeze(result);
+      await guard();await client.query('COMMIT');return Object.freeze(result);
     }catch(error){if(client){try{await client.query('ROLLBACK');}catch{}}if(error instanceof AuthError)throw error;fail('QUOTE_UNAVAILABLE',503);}
     finally{client?.release();}
   }

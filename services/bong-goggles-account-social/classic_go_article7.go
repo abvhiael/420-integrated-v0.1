@@ -1,6 +1,6 @@
 package social
 
-import ("sort";"strconv";"strings")
+import ("sort";"strconv";"strings";mathbits "math/bits")
 
 // Article 7 local proof. Established stones are independently living
 // boundaries, never client assertions. Unknown is not a death verdict.
@@ -98,7 +98,10 @@ func goArticle7Status(board []int,p int)string{return goArticle7Proof(board,p,go
 func goArticle7Proof(board []int,p int,fixed []bool)string{
  result:=goArticle7GraphProof(board,p,fixed)
  if result!="unknown"{return result}
- return goArticle7TacticalProof(board,p,fixed)
+ result=goArticle7TacticalProof(board,p,fixed)
+ if result!="unknown"{return result}
+ if goArticle7NoncaptureProof(board,p,fixed){return "alive"}
+ return "unknown"
 }
 func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  if !goPointValid(p)||board[p]==0{return "unknown"}
@@ -167,4 +170,63 @@ func goArticle7TacticalProof(board []int,p int,fixed []bool)string{
  }
  for depth:=1;depth<=8&&work<limit;depth++{v:=read(state{b:board,turn:3-color},p,nil,depth);if v==1{return "alive"};if v == -1{return "dead"}}
  return "unknown"
+}
+
+// The compact closed-region proof certifies noncapture only. A cyclic
+// safety strategy must discharge every opponent response; capture-only
+// loss is not an Article 7 death verdict.
+func goArticle7NoncaptureProof(board []int,p int,fixed []bool)bool{
+ if !goPointValid(p)||board[p]==0||fixed[p]{return false}
+ color:=board[p]-1;reg:=[]int{p};seen:=map[int]bool{p:true}
+ for i:=0;i<len(reg);i++{for _,y:=range goAdj(reg[i]){if !fixed[y]&&!seen[y]{seen[y]=true;reg=append(reg,y);if len(reg)>60{return false}}}}
+ sort.Ints(reg);checked:=map[int]bool{}
+ for _,x:=range reg{for _,q:=range goAdj(x){
+  if !fixed[q]||checked[q]{continue};if board[q]==0{return false}
+  stones,lib:=goGroup(board,q)
+  for _,n:=range stones{if !fixed[n]{return false};checked[n]=true}
+  outside:=false;for _,n:=range lib{if !seen[n]{outside=true;break}};if !outside{return false}
+ }}
+ ix:=map[int]int{};bits:=make([]uint64,len(reg));adjm:=make([]uint64,len(reg));bound,start:=[2]uint64{},[2]uint64{}
+ for i,p:=range reg{ix[p]=i;bits[i]=uint64(1)<<i}
+ for i,p:=range reg{if board[p]!=0{start[board[p]-1]|=bits[i]};for _,q:=range goAdj(p){if j,ok:=ix[q];ok{adjm[i]|=bits[j]}else if fixed[q]{bound[board[q]-1]|=bits[i]}}}
+ target:=bits[ix[p]]
+ spread:=func(m uint64)uint64{var n uint64;for m!=0{j:=mathbits.TrailingZeros64(m);n|=adjm[j];m&=m-1};return n}
+ chain:=func(s,p uint64)uint64{g:=p;for{n:=g|(spread(g)&s);if n==g{return g};g=n}}
+ type placementResult struct{b [2]uint64;removed,ko uint64}
+ move:=func(s [2]uint64,t,i int)*placementResult{
+  bit:=bits[i];if (s[0]|s[1])&bit!=0{return nil}
+  a,b,removed:=s[t]|bit,s[1-t],uint64(0)
+  for m:=adjm[i];m!=0;m&=m-1{j:=mathbits.TrailingZeros64(m);if b&bits[j]==0{continue};g:=chain(b,bits[j]);if g&bound[1-t]==0&&spread(g)&^(a|b)==0{b&=^g;removed|=g}}
+  g:=chain(a,bit);lib:=spread(g)&^(a|b)
+  if g&bound[t]==0&&lib==0{return nil}
+  out:=&placementResult{removed:removed};out.b[t]=a;out.b[1-t]=b
+  if g&bound[t]==0&&mathbits.OnesCount64(removed)==1&&mathbits.OnesCount64(g)==1&&mathbits.OnesCount64(lib)==1{out.ko=removed}
+  return out
+ }
+ stable:=func(b [2]uint64)bool{
+  if b[color]&target==0{return false}
+  g:=chain(b[color],target);if g&bound[color]!=0{return true}
+  eyes:=0;for i,bit:=range bits{if (b[0]|b[1])&bit==0&&adjm[i]&^g==0&&bit&bound[1-color]==0&&adjm[i]&g!=0{eyes++;if eyes>=2{return true}}};return false
+ }
+ type state struct{b,k [2]uint64;t int}
+ type edge struct{b,k [2]uint64;rank int}
+ work:=0;const limit=20000;stack,losses:=map[state]bool{},map[state]bool{}
+ var read func([2]uint64,int,[2]uint64,int)int
+ read=func(b [2]uint64,t int,k [2]uint64,depth int)int{
+  work++;if work>limit{return 0};if b[color]&target==0{return -1};if stable(b){return 1};if depth==0{return 0}
+  key:=state{b,k,t};if stack[key]{return 1};if losses[key]{return -1};stack[key]=true
+  defer delete(stack,key)
+  defender:=t==color;out:=[]edge{};lib:=spread(chain(b[color],target))&^(b[0]|b[1])
+  for i,bit:=range bits{
+   if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0});continue}
+   m:=move(b,t,i);if m==nil{continue};bans:=k;bans[1-t]|=m.ko
+   rank:=mathbits.OnesCount64(m.removed)*10;if m.removed&target!=0{rank+=1000};if lib&bit!=0{rank+=5};if defender&&stable(m.b){rank+=200};out=append(out,edge{m.b,bans,rank})
+  }
+  rank:=-1;result:=1;if defender{rank=1;result=-1}
+  out=append(out,edge{b,k,rank});sort.SliceStable(out,func(i,j int)bool{return out[i].rank>out[j].rank})
+  for _,e:=range out{v:=read(e.b,1-t,e.k,depth-1);if (defender&&v==1)||(!defender&&v == -1){result=v;break};if v==0{result=0};if work>limit{result=0;break}}
+  if result == -1{losses[key]=true};return result
+ }
+ for d:=4;d<=28&&work<limit;d+=4{v:=read(start,1-color,[2]uint64{},d);if v!=0{return v==1}}
+ return false
 }

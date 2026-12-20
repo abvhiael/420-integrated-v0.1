@@ -159,7 +159,10 @@ function article7GraphProof(board,p,established=unconditionalAlive(board)){
 // repeated states and exhausted work are unknown, never decisive verdicts.
 export function article7Proof(board,p,established=unconditionalAlive(board)){
  const graph=article7GraphProof(board,p,established);
- return graph==='unknown'?article7TacticalProof(board,p,established):graph;
+ if(graph!=='unknown')return graph;
+ const tactical=article7TacticalProof(board,p,established);
+ if(tactical!=='unknown')return tactical;
+ return article7NoncaptureProof(board,p,established)?'alive':'unknown';
 }
 function article7TacticalProof(board,p,fixed){
  if(!point(p)||!board[p])return 'unknown';
@@ -226,4 +229,75 @@ function article7TacticalProof(board,p,fixed){
   if(v===1)return 'alive';if(v===-1)return 'dead';
  }
  return 'unknown';
+}
+
+// Prove the stronger, noncapture branch of Article 7 by a finite
+// coinductive safety strategy. Local stones occupy at most 60 bits;
+// fixed boundary strings must have a liberty outside the closed region.
+// A back edge discharges a safety obligation only within the current
+// proof tree. Every attack response must succeed; failed capture-only
+// searches do not prove death, because replacement may establish life.
+export function article7NoncaptureProof(board,p,fixed){
+ if(!point(p)||!board[p]||fixed[p])return false;
+ const color=board[p]-1,reg=[p],seen=new Set(reg);
+ for(const x of reg)for(const y of adj(x))if(!fixed[y]&&!seen.has(y)){seen.add(y);reg.push(y);if(reg.length>60)return false}
+ reg.sort((a,b)=>a-b);
+ const checked=new Set();
+ for(const x of reg)for(const q of adj(x))if(fixed[q]&&!checked.has(q)){
+  if(!board[q])return false;
+  const g=group(board,q);
+  for(const n of g.stones){if(!fixed[n])return false;checked.add(n)}
+  if(!g.liberties.some(n=>!seen.has(n)))return false;
+ }
+ const ix=new Map(reg.map((p,i)=>[p,i])),bits=reg.map((_,i)=>1n<<BigInt(i));
+ const adjm=reg.map(p=>adj(p).reduce((a,q)=>a|(ix.has(q)?bits[ix.get(q)]:0n),0n));
+ const bound=[0n,0n],start=[0n,0n];
+ for(let i=0;i<reg.length;i++){
+  if(board[reg[i]])start[board[reg[i]]-1]|=bits[i];
+  for(const q of adj(reg[i]))if(fixed[q])bound[board[q]-1]|=bits[i];
+ }
+ const target=bits[ix.get(p)];
+ function spread(m){let n=0n;for(let i=0;i<bits.length;i++)if(m&bits[i])n|=adjm[i];return n}
+ function chain(s,p){let g=p;for(;;){const n=g|(spread(g)&s);if(n===g)return g;g=n}}
+ function count(m){let n=0;while(m){m&=m-1n;n++}return n}
+ function move(s,t,i){
+  const bit=bits[i];if((s[0]|s[1])&bit)return null;
+  let a=s[t]|bit,b=s[1-t],removed=0n;
+  for(let j=0;j<bits.length;j++)if((adjm[i]&bits[j])&&(b&bits[j])){
+   const g=chain(b,bits[j]);if(!(g&bound[1-t])&&!(spread(g)&~(a|b))){b&=~g;removed|=g}
+  }
+  const g=chain(a,bit),lib=spread(g)&~(a|b);
+  if(!(g&bound[t])&&!lib)return null;
+  const out=[];out[t]=a;out[1-t]=b;
+  const ko=!(g&bound[t])&&count(removed)===1&&count(g)===1&&count(lib)===1?removed:0n;
+  return {b:out,removed,ko};
+ }
+ function stable(b){
+  if(!(b[color]&target))return false;
+  const g=chain(b[color],target);if(g&bound[color])return true;
+  let eyes=0;
+  for(let i=0;i<bits.length;i++)if(!((b[0]|b[1])&bits[i])&&!(adjm[i]&~g)&&!(bits[i]&bound[1-color])&&(adjm[i]&g)&&++eyes>=2)return true;
+  return false;
+ }
+ let work=0;const limit=20000,stack=new Set(),losses=new Set();
+ function read(b,t,k,depth){
+  if(++work>limit)return 0;if(!(b[color]&target))return -1;if(stable(b))return 1;
+  if(depth===0)return 0;
+  const key=b[0]+','+b[1]+','+t+','+k.join(',');
+  if(stack.has(key))return 1;if(losses.has(key))return -1;
+  stack.add(key);
+  const defender=t===color,out=[],lib=spread(chain(b[color],target))&~(b[0]|b[1]);
+  for(let i=0;i<bits.length;i++){
+   const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0});continue}
+   const m=move(b,t,i);if(!m)continue;
+   const bans=k.slice();bans[1-t]|=m.ko;
+   out.push({b:m.b,k:bans,rank:(m.removed&target?1000:0)+count(m.removed)*10+(lib&bit?5:0)+(defender&&stable(m.b)?200:0)});
+  }
+  out.push({b,k,rank:defender?1:-1});out.sort((a,b)=>b.rank-a.rank);
+  let result=defender?-1:1;
+  for(const e of out){const v=read(e.b,1-t,e.k,depth-1);if((defender&&v===1)||(!defender&&v===-1)){result=v;break}if(v===0)result=0;if(work>limit){result=0;break}}
+  stack.delete(key);if(result===-1)losses.add(key);return result;
+ }
+ for(let d=4;d<=28&&work<limit;d+=4){const v=read(start,1-color,[0n,0n],d);if(v!==0)return v===1}
+ return false;
 }

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -95,5 +95,19 @@ test('official Articles 8 and 10 commentary diagrams',async()=>{
   const s=structuredClone(create());f.rows.forEach((row,y)=>[...row].forEach((v,x)=>s.board[y*19+x]=v==='B'?1:v==='W'?2:0));s.dead=f.dead;
   const c=classifyTerritory(s);for(const [p,want] of Object.entries(f.cells))assert.equal(c.cells[p],want,'diagram '+f.id+' point '+p);
   assert.deepEqual(c.removed,f.removed,'diagram '+f.id+' prisoners');
+ }
+});
+
+test('Article 7 noncapture safety strategy and boundary validation',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ for(const id of ['2','7-1','11B','13','18']){
+  const f=corpus.positions.find(x=>x.id===id);
+  const b=Array(361).fill(0);f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+  const fixed=Array(361).fill(false);for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+  const targets={'2':[2,4],'7-1':[0],'11B':[2,7],'13':[0,3,21],'18':[1,19]}[id];
+  for(const p of targets){assert.equal(article7NoncaptureProof(b,p,fixed),true,id+' '+p);assert.equal(article7Proof(b,p,fixed),'alive');}
+  const mirrored=Array(361).fill(0),mf=Array(361).fill(false);for(let p=0;p<361;p++){mirrored[360-p]=b[p]?3-b[p]:0;mf[360-p]=fixed[p]}
+  for(const p of targets)assert.equal(article7NoncaptureProof(mirrored,360-p,mf),true,'color inversion and rotation '+id);
+  if(id==='2'){const bad=fixed.slice();bad[f.context[0]]=false;assert.equal(article7NoncaptureProof(b,2,bad),false,'partial boundary string');}
  }
 });

@@ -96,3 +96,17 @@ func TestGO3OfficialArticle8And10(t *testing.T){
  raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-scoring.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)};if len(corpus.Positions)!=7{t.Fatal("missing commentary diagrams")}
  for _,f:=range corpus.Positions{s,e:=NewGoState(0,13,0);if e!=nil{t.Fatal(e)};for y,row:=range f.Rows{for x,v:=range row{if v=='B'{s.Board[y*19+x]=1}else if v=='W'{s.Board[y*19+x]=2}}};s.Dead=f.Dead;c:=classifyGoTerritory(s);for p,want:=range f.Cells{if c.Cells[p]!=want{t.Fatal("diagram",f.ID,p,c.Cells[p],want)}};if !reflect.DeepEqual(c.Removed,f.Removed){t.Fatal("diagram",f.ID,"prisoners",c.Removed)}}
 }
+
+func TestGO3NoncaptureSafety(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ targets:=map[string][]int{"2":{2,4},"7-1":{0},"11B":{2,7},"13":{0,3,21},"18":{1,19}}
+ for _,f:=range corpus.Positions{pts,ok:=targets[f.ID];if !ok{continue}
+ b:=make([]int,361);for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+ fixed:=make([]bool,361);for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+ for _,p:=range pts{if !goArticle7NoncaptureProof(b,p,fixed)||goArticle7Proof(b,p,fixed)!="alive"{t.Fatal(f.ID,p)}}
+ rotated:=make([]int,361);rf:=make([]bool,361);for p,v:=range b{if v!=0{rotated[360-p]=3-v};rf[360-p]=fixed[p]}
+ for _,p:=range pts{if !goArticle7NoncaptureProof(rotated,360-p,rf){t.Fatal("rotation/color inversion",f.ID,p)}}
+ if f.ID=="2"{bad:=append([]bool{},fixed...);bad[f.Context[0]]=false;if goArticle7NoncaptureProof(b,2,bad){t.Fatal("partial fixed boundary")}}
+ }
+}

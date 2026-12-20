@@ -208,3 +208,14 @@ test('Article 7 permanent occupation proves forced death without treating unreso
   }
  }
 });
+
+test('Article 7 partitioned permanent occupation proves example 18 corner death',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ const f=corpus.positions.find(x=>x.id==='18'),b=Array(361).fill(0),fixed=Array(361).fill(false);
+ f.rows.forEach((row,y)=>[...row].forEach((v,x)=>b[y*19+x]=v==='B'?1:v==='W'?2:0));
+ for(const p of f.context)for(const q of group(b,p).stones)fixed[q]=true;
+ assert.equal(article7PermanentOccupationProof(b,3,fixed),true);
+ assert.equal(article7Proof(b,3,fixed),'dead');
+ for(const p of [1,19])assert.equal(article7PermanentOccupationProof(b,p,fixed),false);
+ assert.equal(article7PermanentOccupationProof(b,3,Array(361).fill(false)),false);
+});

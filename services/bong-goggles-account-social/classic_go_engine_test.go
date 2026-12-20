@@ -203,3 +203,16 @@ func TestGO3PermanentOccupationProof(t *testing.T){
   }
  }
 }
+
+func TestGO3PartitionedOccupationProof(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)}
+ for _,f:=range corpus.Positions{if f.ID!="18"{continue};b:=make([]int,361);fixed:=make([]bool,361)
+  for y,row:=range f.Rows{for x,v:=range row{if v=='B'{b[y*19+x]=1}else if v=='W'{b[y*19+x]=2}}}
+  for _,p:=range f.Context{g,_:=goGroup(b,p);for _,q:=range g{fixed[q]=true}}
+  if !goArticle7PermanentOccupationProof(b,3,fixed)||goArticle7Proof(b,3,fixed)!="dead"{t.Fatal("corner death")}
+  for _,p:=range []int{1,19}{if goArticle7PermanentOccupationProof(b,p,fixed){t.Fatal("living group",p)}}
+  if goArticle7PermanentOccupationProof(b,3,make([]bool,361)){t.Fatal("open boundary")}
+  return
+ };t.Fatal("missing official example 18")
+}

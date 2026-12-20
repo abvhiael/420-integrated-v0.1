@@ -411,6 +411,13 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
  type state struct{b,k [2]uint64;t int}
  type depthKey struct{s state;depth int}
  type edge struct{b,k [2]uint64;rank int}
+ // Permanently separated components with monotone completion need no
+ // tactical reading. All remaining states still use full-board keys.
+ activeArea:=func(b [2]uint64)uint64{
+  solid:=chain(b[attacker],b[attacker]&bound[attacker]);remaining,active:=all&^solid,uint64(0);adjacent:=spread(solid)|bound[attacker]
+  for remaining!=0{component:=chain(remaining,remaining&-remaining);remaining&=^component;if component&^adjacent!=0||component&bound[color]!=0{active|=component}}
+  return active
+ }
  prove:=func(style,limit int)bool{
   work:=0;good,stack:=map[state]bool{},map[state]bool{};bad:=map[depthKey]bool{};cache:=map[state][]edge{}
   var read func([2]uint64,int,[2]uint64,int)bool
@@ -422,6 +429,7 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
    // Monotone fill: each remaining point touches the fixed attacker
    // network and no remaining point touches a fixed defender string.
    if remaining&^(spread(solid)|bound[attacker])==0&&remaining&bound[color]==0{return true}
+   active:=all;if style==2{active=activeArea(b)};if active==0{return true}
    if depth==0{return false}
    key:=state{b,k,t};dk:=depthKey{key,depth}
    if good[key]{return true};if bad[dk]||stack[key]{return false};stack[key]=true
@@ -429,6 +437,7 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
    if !ok{
     out=[]edge{}
     for i,bit:=range bits{
+     if active&bit==0{continue}
      if k[t]&bit!=0{bans:=k;bans[t]&=^bit;out=append(out,edge{b,bans,0})}
      a:=move(b,t,i);if a==nil||(k[t]&bit!=0&&a.ko!=0){continue}
      bans:=k;bans[t]&=^bit;bans[1-t]|=a.ko
@@ -437,7 +446,10 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
      if attack{rank=mathbits.OnesCount64(nextSolid)*100+mathbits.OnesCount64(a.removed)*15-mathbits.OnesCount64(a.b[color])*2}else{
       rank=mathbits.OnesCount64(a.removed)*100+mathbits.OnesCount64(a.b[color])*2;if a.b[color]&bound[color]!=0{rank+=10000}
      }
-     if style!=0{
+     if style==2{
+      next:=activeArea(a.b)
+      if attack{rank=mathbits.OnesCount64(active&^next)*100+mathbits.OnesCount64(a.removed)*15-mathbits.OnesCount64(a.b[color]&next)*2}else{rank=mathbits.OnesCount64(a.removed)*100+mathbits.OnesCount64(a.b[color]&next)*2;if a.b[color]&bound[color]!=0{rank+=10000}}
+     }else if style==1{
       occupied:=a.b[0]|a.b[1];libs:=0
       for stones:=a.b[color];stones!=0;{g:=chain(stones,stones&-stones);stones&=^g;libs+=mathbits.OnesCount64(spread(g)&^occupied)}
       targetLib:=0;if a.b[color]&target!=0{targetLib=mathbits.OnesCount64(spread(chain(a.b[color],target))&^occupied)}
@@ -458,5 +470,5 @@ func goArticle7PermanentOccupationProof(board []int,p int,fixed []bool)bool{
   for d:=8;d<=100&&work<limit;d+=8{if read(start,attacker,[2]uint64{},d){return true}}
   return false
  }
- return prove(0,75000)||prove(1,100000)
+ return prove(0,75000)||prove(1,100000)||prove(2,100000)
 }

@@ -471,6 +471,15 @@ export function article7PermanentOccupationProof(board,p,fixed){
  const {color,bits,start,spread,chain,count,move,bound}=m,attacker=1-color,all=(1n<<BigInt(bits.length))-1n;
  if(!bound[attacker])return false;
  const target=start[color]&-start[color];
+ // Partition only through strings permanently attached to the fixed attacker boundary.
+ function activeArea(b){
+  const solid=chain(b[attacker],b[attacker]&bound[attacker]);
+  let remaining=all&~solid,active=0n;const adjacent=spread(solid)|bound[attacker];
+  while(remaining){const component=chain(remaining,remaining&-remaining);remaining&=~component;
+   if((component&~adjacent)||(component&bound[color]))active|=component;
+  }
+  return active;
+ }
  function prove(style,limit){
   let work=0;const good=new Set(),bad=new Set(),stack=new Set(),cache=new Map();
   function read(b,t,k,depth){
@@ -483,6 +492,8 @@ export function article7PermanentOccupationProof(board,p,fixed){
    // permanently fills a liberty until all defender stones are captured.
    const remaining=all&~solid;
    if(!(remaining&~(spread(solid)|bound[attacker]))&&!(remaining&bound[color]))return true;
+   const active=style===2?activeArea(b):all;
+   if(!active)return true;
    if(depth===0)return false;
    const key=b[0]+','+b[1]+','+t+','+k.join(','),dk=key+','+depth;
    if(good.has(key))return true;if(bad.has(dk)||stack.has(key))return false;stack.add(key);
@@ -490,12 +501,16 @@ export function article7PermanentOccupationProof(board,p,fixed){
    if(!out){
     out=[];
     for(let i=0;i<bits.length;i++){
-     const bit=bits[i];if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0})}
+     const bit=bits[i];if(!(active&bit))continue;
+     if(k[t]&bit){const bans=k.slice();bans[t]&=~bit;out.push({b,k:bans,rank:0})}
      const a=move(b,t,i);if(!a||((k[t]&bit)&&a.ko))continue;
      const bans=k.slice();bans[t]&=~bit;bans[1-t]|=a.ko;
      const nextSolid=chain(a.b[attacker],a.b[attacker]&bound[attacker]);
      let rank=attack?count(nextSolid)*100+count(a.removed)*15-count(a.b[color])*2:count(a.removed)*100+(a.b[color]&bound[color]?10000:0)+count(a.b[color])*2;
-     if(style){
+     if(style===2){
+      const next=activeArea(a.b);
+      rank=attack?count(active&~next)*100+count(a.removed)*15-count(a.b[color]&next)*2:count(a.removed)*100+(a.b[color]&bound[color]?10000:0)+count(a.b[color]&next)*2;
+     }else if(style===1){
       const occupied=a.b[0]|a.b[1];let libs=0;
       for(let stones=a.b[color];stones;){const g=chain(stones,stones&-stones);stones&=~g;libs+=count(spread(g)&~occupied)}
       const targetLib=a.b[color]&target?count(spread(chain(a.b[color],target))&~occupied):0;
@@ -516,5 +531,5 @@ export function article7PermanentOccupationProof(board,p,fixed){
   for(let d=8;d<=100&&work<limit;d+=8)if(read(start,attacker,[0n,0n],d))return true;
   return false;
  }
- return prove(0,75000)||prove(1,100000);
+ return prove(0,75000)||prove(1,100000)||prove(2,100000);
 }

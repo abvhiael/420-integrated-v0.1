@@ -2,7 +2,7 @@
   "phase": "GO-3",
   "status": "PARTIALLY QUALIFIED — NOT CLOSED",
   "pr": 1728,
-  "implementationHead": "249ef7cce1251500a5c6b853856b10da5a031515",
+  "implementationHead": "0d5af5a54fb6e8d2566aef351139bae480ce79da",
   "unitQualifiedHead": "4d89c523a7c7296e1314b6acd3f298e344422f2b",
   "evidence": {
     "unit": {
@@ -79,6 +79,61 @@
       "reason": "source checksum transcription error and shell errexit; corrected"
     },
     "latest": {
+      "run": 50586925855,
+      "job": 156092134815,
+      "checkedOutHead": "0d5af5a54fb6e8d2566aef351139bae480ce79da",
+      "conclusion": "failure",
+      "states": 26,
+      "previousStatesPreserved": 25,
+      "jsPassed": 10,
+      "jsFailed": 1,
+      "goPassed": 11,
+      "goFailed": 1,
+      "referenceAssertions": 112,
+      "proven": 47,
+      "previousProven": 40,
+      "newlyProven": 7,
+      "unknown": 65,
+      "contradictions": 0,
+      "identicalReferenceVerdicts": true,
+      "strictGate": "FAIL",
+      "officialWitnesses": 5,
+      "qualifiedTripleKoNonKoCapture": true,
+      "qualifiedLegalProjection": true,
+      "archiveId": 17350560056,
+      "archiveSHA256": "b1fab85e95419e4ee2ab8f5be98850e394febfd76d504ad8559b608684162640",
+      "archiveBytes": 16241,
+      "internalChecksVerified": 8,
+      "retainedExactExtractedTree": "9ca160cb8c913c8d7f02d548f047536c592ca6de",
+      "archiveRetainedAs": "exact extracted files",
+      "sourceProvenance": "latest-retained-provenance.json",
+      "sourceFilesVerified": 193
+    },
+    "finiteReading": {
+      "run": 50568448656,
+      "job": 156034547918,
+      "checkedOutHead": "249ef7cce1251500a5c6b853856b10da5a031515",
+      "conclusion": "failure",
+      "states": 25,
+      "previousStatesPreserved": 21,
+      "jsPassed": 4,
+      "jsFailed": 1,
+      "goPassed": 10,
+      "goFailed": 1,
+      "referenceAssertions": 112,
+      "proven": 6,
+      "unknown": 106,
+      "contradictions": 0,
+      "strictGate": "FAIL",
+      "archiveId": 17341834623,
+      "archiveSHA256": "db9625afeb54a6d2bb31e06fed4d8d1b6a019d9ff9c68b74b1b77b3edc6833fd",
+      "archiveBytes": 14913,
+      "internalChecksVerified": 8,
+      "retainedExactExtractedTree": "8834f66eaf2a545c2d1c7a2d4bc2c75ffd991af1",
+      "sourceProvenance": "latest-retained-provenance.json",
+      "sourceFilesVerified": 193
+    },
+    "compactReading": {
       "run": 50574227845,
       "job": 156052859083,
       "checkedOutHead": "2bc2a7019804e3a1c818937e613b377233892c2c",
@@ -109,30 +164,6 @@
       "archiveRetainedAs": "exact extracted files",
       "sourceProvenance": "latest-retained-provenance.json",
       "sourceFilesVerified": 193
-    },
-    "finiteReading": {
-      "run": 50568448656,
-      "job": 156034547918,
-      "checkedOutHead": "249ef7cce1251500a5c6b853856b10da5a031515",
-      "conclusion": "failure",
-      "states": 25,
-      "previousStatesPreserved": 21,
-      "jsPassed": 4,
-      "jsFailed": 1,
-      "goPassed": 10,
-      "goFailed": 1,
-      "referenceAssertions": 112,
-      "proven": 6,
-      "unknown": 106,
-      "contradictions": 0,
-      "strictGate": "FAIL",
-      "archiveId": 17341834623,
-      "archiveSHA256": "db9625afeb54a6d2bb31e06fed4d8d1b6a019d9ff9c68b74b1b77b3edc6833fd",
-      "archiveBytes": 14913,
-      "internalChecksVerified": 8,
-      "retainedExactExtractedTree": "8834f66eaf2a545c2d1c7a2d4bc2c75ffd991af1",
-      "sourceProvenance": "latest-retained-provenance.json",
-      "sourceFilesVerified": 193
     }
   },
   "scope": {
@@ -143,16 +174,19 @@
       "4096-action legal history",
       "authoritative fixed main-time clock",
       "untimed and timed PostgreSQL recovery",
-      "25 canonical cross-engine states including official cyclic and replacement witnesses",
       "seven official Article 8/10 classification fixtures conditional on agreed marks",
-      "terminal journal-capacity and trusted timeout priority"
+      "terminal journal-capacity and trusted timeout priority",
+      "26 canonical cross-engine states including official example 8 triple-ko stale-ban capture; all prior 25 preserved",
+      "47 correct Article 7 reference assertions, including all prior 40",
+      "hypothetical non-ko capture at a previously ko-banned point and legal-action projection"
     ],
     "open": [
-      "106 unresolved mandatory Article 7(1) official reference assertions, including broader recursive and interdependent life/death",
-      "strict reference gate must pass",
+      "65 unresolved mandatory Article 7(1) official reference assertions including complex recursive and interdependent life/death, exceptional ko and collapse of seki",
+      "verify underlying adjudication statuses for authoritative Article 8/10 scoring",
+      "strict reference gate must pass with 112 correct, zero unknown, zero contradictions",
       "merge PR #1728 and formal close only after complete acceptance"
     ],
     "productionActivation": false
   },
-  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP."
+  "archiveVerification": "Both original CI ZIPs independently downloaded and SHA-256 verified against GitHub; original unit archive predates checksum generation due to output parser failure, its two internal logs were independently hashed and complete parity compared. PostgreSQL archive internal SHA256SUMS verified. Git blob identities computed locally from original bytes and matched on upload. Two subsequent original qualification ZIPs also verified and retained. Latest ZIP independently downloaded, SHA-256 verified, all eight internal checks passed, and every extracted file retained with exact matching Git blob identity. Original latest ZIP provided separately; not committed as a ZIP. Latest ko-correction artifact independently downloaded and SHA-256 verified, all eight internal checks and nine extracted Git blob identities verified; exact extracted files retained. Original ZIP separately supplied."
 }

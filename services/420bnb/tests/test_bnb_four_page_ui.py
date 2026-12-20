@@ -23,9 +23,11 @@ def test_explicit_asset_inventory_matches_uploaded_images():
               if p.is_file() and p.suffix in (".png", ".webp")}
     assert len(mod.APPROVED_ASSETS) == len(set(mod.APPROVED_ASSETS))
     assert set(mod.APPROVED_ASSETS) == images
-    assert all(re.fullmatch(r"[a-z0-9][a-z0-9.-]*\\.(png|webp)", n) for n in mod.APPROVED_ASSETS)
+    assert all(re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.(png|webp)", n) for n in mod.APPROVED_ASSETS)
     source = (WEB / "index.html").read_text()
-    assert set(re.findall(r"/assets/([a-z0-9.-]+\\.(?:png|webp))", source)) <= images
+    referenced = set(re.findall(r"/assets/([a-z0-9.-]+\.(?:png|webp))", source))
+    assert referenced, "Frontend asset reference extraction must not be vacuous"
+    assert referenced <= images
     assert not any(s in source for s in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write(", "eval("))
 
 def test_four_routes_asset_access_and_no_private_path(monkeypatch):

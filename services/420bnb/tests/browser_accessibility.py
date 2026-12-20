@@ -6,6 +6,49 @@ from playwright.sync_api import sync_playwright, expect
 PAGE = Path(__file__).resolve().parents[3] / "web" / "bnb" / "index.html"
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
+
+    # Capture the actual registered assets on the four direct HTTP routes.
+    import importlib.util
+    import os
+    from http.server import ThreadingHTTPServer
+    from threading import Thread
+    spec = importlib.util.spec_from_file_location("bnb_visual_server", PAGE.parents[2] / "services" / "420bnb" / "web_server.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    original_cwd = Path.cwd()
+    output = original_cwd / "artifacts" / "bnb-four-page"
+    output.mkdir(parents=True, exist_ok=True)
+    mod.UI.html = PAGE.read_bytes()
+    mod.UI.csp = mod.policy(mod.UI.html)
+    os.chdir(PAGE.parent)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), mod.UI)
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    visual = browser.new_page(viewport={"width": 1408, "height": 976}, device_scale_factor=1)
+    visual_errors = []
+    visual.on("pageerror", lambda error: visual_errors.append(str(error)))
+    try:
+        for name, route, heading in (
+            ("home", "/", "A Cannabis-Friendly Getaway Awaits"),
+            ("explore", "/explore", "Explore Stays Near You"),
+            ("customer", "/dashboard", "Welcome to your dashboard"),
+            ("host", "/host/dashboard", "Host Dashboard"),
+        ):
+            visual.goto(f"http://127.0.0.1:{server.server_port}{route}")
+            expect(visual.get_by_role("heading", name=heading, level=1)).to_be_visible()
+            for width, height, suffix in ((1408, 976, "desktop"), (390, 844, "mobile")):
+                visual.set_viewport_size({"width": width, "height": height})
+                visual.evaluate("Promise.all(Array.from(document.images).filter(i=>i.getClientRects().length).map(i=>i.decode()))")
+                visual.screenshot(path=str(output / f"{name}-{suffix}.png"), full_page=True, animations="disabled")
+                assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name, width)
+                assert visual.evaluate("Array.from(document.images).filter(i=>i.getClientRects().length).every(i=>i.complete && i.naturalWidth>0)"), name
+        assert not visual_errors, visual_errors
+    finally:
+        visual.close()
+        server.shutdown()
+        server.server_close()
+        worker.join(timeout=3)
+        os.chdir(original_cwd)
     page = browser.new_page(viewport={"width": 390, "height": 844})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))

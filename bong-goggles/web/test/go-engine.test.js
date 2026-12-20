@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -36,3 +36,23 @@ test('conservative unconditional life requires two distinct vital regions',()=>{
 });
 
 test('official Article 12 triple-ko round-robin and long-life cycles',()=>{for(const f of cases.filter(x=>x.name.startsWith('official Article 12'))){const before=replay(f,f.actions.slice(0,f.source.setupActions));const cycle=replay(f,f.actions.slice(0,-2));assert.equal(cycle.phase,'cycle',f.name);assert.deepEqual(cycle.board,before.board,f.name);assert.equal(cycle.cycle,true);const one=apply(cycle,{type:'noresult',actor:1});assert.equal(one.phase,'cycle');assert.equal(apply(one,{type:'noresult',actor:2}).reason,'no-result');const resumed=apply(one,{type:'resume',actor:2});assert.equal(resumed.phase,'active');assert.equal(resumed.cycle,false);assert.deepEqual(resumed.accepted,[false,false]);assert.deepEqual(resumed.board,cycle.board);assert.throws(()=>apply(cycle,{type:'place',actor:cycle.turn,point:360}));}});
+
+test('official Article 7 source positions: execute both colors and record proof coverage',async()=>{
+ const corpus=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-official-reference.json',import.meta.url)));
+ assert.equal(corpus.positions.length,28);assert.equal(new Set(corpus.positions.map(x=>x.id.replace(/[AB]$/,''))).size,26);
+ const result=[];let conflicts=0;
+ for(const f of corpus.positions){
+  const board=Array(361).fill(0);
+  f.rows.forEach((row,y)=>[...row].forEach((v,x)=>{assert.ok('BW.'.includes(v));board[y*19+x]=v==='B'?1:v==='W'?2:0}));
+  const fixed=Array(361).fill(false);
+  for(const p of f.context){assert.ok(board[p],f.id+' context');for(const q of group(board,p).stones)fixed[q]=true}
+  for(const {p,status} of f.targets){assert.ok(board[p]&&!fixed[p],f.id+' target '+p);const actual=article7Proof(board,p,fixed);result.push({id:f.id,p,expected:status,actual});if(actual!=='unknown'&&actual!==status)conflicts++}
+ }
+ if(process.env.GO3_REFERENCE_OUT)await writeFile(process.env.GO3_REFERENCE_OUT,JSON.stringify(result)+'\n','utf8');
+ console.log('Article 7 reference coverage',result.length,'proven',result.filter(x=>x.actual===x.expected).length,'unknown',result.filter(x=>x.actual==='unknown').length,'conflicts',conflicts);
+ assert.equal(conflicts,0,'a proof must not contradict the official reference');
+});
+test('Article 7 permanent capture proof and open-region refusal',()=>{
+ const b=Array(361).fill(0);b[0]=1;b[19]=2;b[20]=2;b[2]=2;const fixed=Array(361).fill(false);for(const p of [19,20,2])fixed[p]=true;
+ assert.equal(article7Proof(b,0,fixed),'dead');assert.equal(article7Proof(b,0),'unknown');
+});

@@ -37,3 +37,23 @@ func TestGO3UnconditionalLife(t *testing.T){
 }
 
 func TestGO3OfficialArticle12(t *testing.T){var fixture struct{Cases []struct{Name string;Handicap,Komi,Clock int;Actions []GoAction;Source *struct{SetupActions int}}};raw,e:=os.ReadFile("../../docs/games/classics/GO-3-fixtures.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&fixture);e!=nil{t.Fatal(e)};n:=0;for _,f:=range fixture.Cases{if len(f.Name)<19||f.Name[:19]!="official Article 12"{continue};n++;if f.Source==nil{t.Fatal(f.Name)};start,e:=ReplayGo(f.Handicap,f.Komi,f.Clock,f.Actions[:f.Source.SetupActions]);if e!=nil{t.Fatal(e)};cycle,e:=ReplayGo(f.Handicap,f.Komi,f.Clock,f.Actions[:len(f.Actions)-2]);if e!=nil||cycle.Phase!="cycle"||!cycle.Cycle||!reflect.DeepEqual(start.Board,cycle.Board){t.Fatal(f.Name,e)};one,e:=ApplyGo(cycle,GoAction{Type:"noresult",Actor:1});if e!=nil||one.Phase!="cycle"{t.Fatal(f.Name,e)};end,e:=ApplyGo(one,GoAction{Type:"noresult",Actor:2});if e!=nil||end.Reason!="no-result"{t.Fatal(f.Name,e)};resume,e:=ApplyGo(one,GoAction{Type:"resume",Actor:2});if e!=nil||resume.Phase!="active"||resume.Cycle||!reflect.DeepEqual(resume.Accepted,[]bool{false,false})||!reflect.DeepEqual(resume.Board,cycle.Board){t.Fatal(f.Name,e)};p:=360;if _,e=ApplyGo(cycle,GoAction{Type:"place",Actor:cycle.Turn,Point:&p});e==nil{t.Fatal("cycle accepted ordinary placement")}};if n!=3{t.Fatal("missing official cases",n)}}
+
+func TestGO3OfficialArticle7(t *testing.T){
+ var corpus struct{Positions []struct{ID string;Rows []string;Context []int;Targets []struct{P int;Status string}}}
+ raw,e:=os.ReadFile("../../docs/games/classics/GO-3-official-reference.json");if e!=nil{t.Fatal(e)};if e=json.Unmarshal(raw,&corpus);e!=nil{t.Fatal(e)};if len(corpus.Positions)!=28{t.Fatal("missing reference panels")}
+ type result struct{ID string `json:"id"`;P int `json:"p"`;Expected string `json:"expected"`;Actual string `json:"actual"`}
+ results:=[]result{};conflicts,proven,unknown:=0,0,0
+ for _,f:=range corpus.Positions{
+  board:=make([]int,361);for y,row:=range f.Rows{for x,v:=range row{if v=='B'{board[y*19+x]=1}else if v=='W'{board[y*19+x]=2}else if v!='.'{t.Fatal(f.ID,"invalid diagram")}}}
+  fixed:=make([]bool,361);for _,p:=range f.Context{if board[p]==0{t.Fatal(f.ID,"missing context",p)};g,_:=goGroup(board,p);for _,q:=range g{fixed[q]=true}}
+  for _,target:=range f.Targets{if board[target.P]==0||fixed[target.P]{t.Fatal(f.ID,"invalid target",target.P)};actual:=goArticle7Proof(board,target.P,fixed);results=append(results,result{f.ID,target.P,target.Status,actual});if actual==target.Status{proven++}else if actual=="unknown"{unknown++}else{conflicts++}}
+ }
+ if path:=os.Getenv("GO3_REFERENCE_OUT");path!=""{b,e:=json.Marshal(results);if e!=nil{t.Fatal(e)};if e=os.WriteFile(path,append(b,'\n'),0600);e!=nil{t.Fatal(e)}}
+ t.Logf("Article 7 reference coverage %d proven %d unknown %d conflicts %d",len(results),proven,unknown,conflicts)
+ if conflicts!=0{t.Fatal("a proof contradicts the official reference")}
+}
+func TestGO3Article7Proof(t *testing.T){
+ b:=make([]int,361);b[0]=1;b[19]=2;b[20]=2;b[2]=2;fixed:=make([]bool,361);for _,p:=range []int{19,20,2}{fixed[p]=true}
+ if s:=goArticle7Proof(b,0,fixed);s!="dead"{t.Fatal("permanent capture",s)}
+ if s:=goArticle7Status(b,0);s!="unknown"{t.Fatal("unbounded region",s)}
+}

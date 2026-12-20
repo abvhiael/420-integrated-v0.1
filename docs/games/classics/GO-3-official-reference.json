@@ -1,0 +1,1115 @@
+{
+  "rules": "Japanese Rules of Go (1989), Nihon Kiin official life-and-death examples",
+  "index": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu-00.html",
+  "notes": "Rows are transcribed source-diagram intersections in a 19x19 coordinate frame. Two multi-diagram references are separated into panels; their coexistence must additionally be tested. Context groups are explicit local-analysis boundary assumptions, not client-authorized claims or production life proofs. Targets are independently transcribed normative verdicts. Unknown is an unresolved proof, never a match. Source images were checked against original source SHA-256.",
+  "positions": [
+    {
+      "id": "1",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01.gif",
+      "sha256": "7a4785708eac041f0892fea057454937267f820f3b1c79d04e226654a0f2628d",
+      "rows": [
+        ".BBW...",
+        "WBBW...",
+        "BWWW...",
+        "BBB....",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "context": [
+        3,
+        38
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 19,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu02.gif",
+      "sha256": "bb9e3122c22a3ea9b152dbe5f7e7ffc98f31f6e68fe12dc6250f5835802b0325",
+      "rows": [
+        ".BW.WB....",
+        "B.W.WB....",
+        "WWWWBB....",
+        "BBBB......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5,
+        57
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 19,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu03.gif",
+      "sha256": "5b9df3422dcf4190798fc49894dac38f184c25c9e1f3e46102d490a3d70ab410",
+      "rows": [
+        "BBB.WBW...",
+        "WWWWWBW...",
+        "BBBB.BW...",
+        "WWWBBBW...",
+        ".BBBWWW...",
+        "BWWWW.....",
+        "WW........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        6
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 5,
+          "status": "alive"
+        },
+        {
+          "p": 57,
+          "status": "alive"
+        },
+        {
+          "p": 95,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu04.gif",
+      "sha256": "b9daf973ec51eae46b921e45c189c9fa4dd77e9c646e51405c6d129eb19be6bf",
+      "rows": [
+        ".B..BBBWB.",
+        "BBWWWWWWB.",
+        ".WBBBBBBB.",
+        ".WB.......",
+        "BWB.......",
+        "BWB.......",
+        "BWB.......",
+        "WWB.......",
+        "BBB......."
+      ],
+      "context": [
+        8
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 7,
+          "status": "alive"
+        },
+        {
+          "p": 39,
+          "status": "alive"
+        },
+        {
+          "p": 76,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu05.gif",
+      "sha256": "b8a87ab6eaddbbd7afb1a0025a8ce346a6161c404be474c8f67cc50b025929b2",
+      "rows": [
+        ".WBB.WB...",
+        "BBWB.WB...",
+        "BBWBBWB...",
+        "WWWWWBB...",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        6,
+        21
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 5,
+          "status": "alive"
+        },
+        {
+          "p": 19,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu06.gif",
+      "sha256": "a59f96c0916193ce66671c9ece0edec949d71ee63cfb2a9f77fc52d45c89ed64",
+      "rows": [
+        ".W.B.WB..W",
+        "BWWWBBWWWW",
+        "BBBBBW....",
+        "WWWWWWWWW.",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        9,
+        43
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 3,
+          "status": "dead"
+        },
+        {
+          "p": 6,
+          "status": "dead"
+        },
+        {
+          "p": 19,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "7-1",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-1.gif",
+      "sha256": "3f6103de1c6a8b4bf6bf3389920e17d6292af0086f568b4ad459d4e1829fa888",
+      "rows": [
+        "BBB.WB....",
+        ".WWWWB....",
+        "WWBBBB....",
+        "BBB.......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "7-2A",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2.gif",
+      "sha256": "3b7c77562cbe054869405ea72385f77d9c12e012490c8e6b858560c9ecd5c21b",
+      "rows": [
+        "BBB.WB....",
+        ".WWWWB....",
+        "WWBBBB....",
+        "BBB.......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 4,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "7-2B",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2.gif",
+      "sha256": "3b7c77562cbe054869405ea72385f77d9c12e012490c8e6b858560c9ecd5c21b",
+      "rows": [
+        "W.W.BW....",
+        "BWW.BW....",
+        "BBBBBW....",
+        "WWWWWW....",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu08.gif",
+      "sha256": "8a67803b57ebe4827be0701a0e1ccc3356ce0f84c59a9efc9e275af25e22293c",
+      "rows": [
+        "..........",
+        "WW........",
+        "BW........",
+        ".BWWW.....",
+        "BBBBW.....",
+        "WB.BW.....",
+        ".WBWB.....",
+        "WWWWB.....",
+        ".WBBB.....",
+        "WWB.......",
+        "BBB.......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        19,
+        59,
+        118
+      ],
+      "targets": [
+        {
+          "p": 38,
+          "status": "dead"
+        },
+        {
+          "p": 58,
+          "status": "dead"
+        },
+        {
+          "p": 116,
+          "status": "dead"
+        },
+        {
+          "p": 95,
+          "status": "alive"
+        },
+        {
+          "p": 115,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu09.gif",
+      "sha256": "acffe41e8320b790e7ec0df1acc13db7e2baf665252667ab33b703a6ba8eef2b",
+      "rows": [
+        "BW.BW.....",
+        ".BBBW.....",
+        "BBWWW.....",
+        "WWW.......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        4
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "dead"
+        },
+        {
+          "p": 1,
+          "status": "dead"
+        },
+        {
+          "p": 3,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu10.gif",
+      "sha256": "27f934cbbff16ad35cc7edab80803d5aa40bceb1bff5ee71f52d03a6b50a3a95",
+      "rows": [
+        "BW..BW....",
+        ".BBBBW....",
+        "BBWWWW....",
+        "WWW.......",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 1,
+          "status": "dead"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "11A",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu11.gif",
+      "sha256": "b91ad8b7fa10a336056dc2d0ebb867dccf762da7396f44cab1b7725874f7eb02",
+      "rows": [
+        ".BW.W.WB..",
+        ".BBWWWWB..",
+        "..BBBBBB..",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        1
+      ],
+      "targets": [
+        {
+          "p": 2,
+          "status": "dead"
+        },
+        {
+          "p": 4,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "11B",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu11.gif",
+      "sha256": "b91ad8b7fa10a336056dc2d0ebb867dccf762da7396f44cab1b7725874f7eb02",
+      "rows": [
+        ".WB.B.BW.WB",
+        ".WBBBBWWWWB",
+        ".WWWBW.WBBB",
+        "...WBBWWB..",
+        "...WWWBBB..",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ],
+      "context": [
+        1,
+        10
+      ],
+      "targets": [
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 7,
+          "status": "alive"
+        },
+        {
+          "p": 6,
+          "status": "dead"
+        },
+        {
+          "p": 43,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu12.gif",
+      "sha256": "a507955602a8242fbdc5eebadc9e2da2de3c959c07b5b8a512f87a197e57288b",
+      "rows": [
+        "W.W.BW....",
+        "BWW.BW....",
+        "BBBBBW....",
+        "WWWWWW....",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu13.gif",
+      "sha256": "63e625b2d8d632eedc34e8e0d68ade07e943720714cbd5049660c8c8bbb234e1",
+      "rows": [
+        "BB.BWB....",
+        ".WB.WB....",
+        "WWWWWB....",
+        "BBBBBB....",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 3,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 21,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu14.gif",
+      "sha256": "e79336e2ccedfd5797506dde06d8ba69ba206dacf83bd8a6a4a02262f4b35d57",
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "WWW.......",
+        "BBW.......",
+        ".BW.......",
+        ".BW.......",
+        "BBW.......",
+        ".BW.......",
+        "WBW.......",
+        ".WB.......",
+        "WWB.......",
+        ".WB.......",
+        "WWB.......",
+        "BBB.......",
+        ".........."
+      ],
+      "context": [
+        114,
+        249
+      ],
+      "targets": [
+        {
+          "p": 133,
+          "status": "alive"
+        },
+        {
+          "p": 228,
+          "status": "dead"
+        },
+        {
+          "p": 248,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu15.gif",
+      "sha256": "269b4e8fd1c427f208dc4d2f72a03eaa28a1b5d4f50398504855b46f6b0ab676",
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "WWWW......",
+        "WBBBBB....",
+        "B....B....",
+        ".B...B....",
+        "WB...B....",
+        ".WB..B....",
+        "WBB..B....",
+        ".WBBBB....",
+        "WWWWB.....",
+        "BW.WB.....",
+        "BBBWB....."
+      ],
+      "context": [
+        152,
+        172
+      ],
+      "targets": [
+        {
+          "p": 323,
+          "status": "alive"
+        },
+        {
+          "p": 228,
+          "status": "dead"
+        },
+        {
+          "p": 248,
+          "status": "dead"
+        },
+        {
+          "p": 266,
+          "status": "dead"
+        },
+        {
+          "p": 286,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu16.gif",
+      "sha256": "0ef1a23a7f852d1b714f3b23b0f50b498b1964e8ba8b3732e088aaac62ba27a2",
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "BBB.......",
+        "WWB.......",
+        ".WBBB.....",
+        "WWWWBBBW..",
+        "BW.WWWBW..",
+        ".BWBBBWW..",
+        "BBBB.BW...",
+        "WWWBBBW...",
+        ".WBWWWW...",
+        "WWBBBBB...",
+        ".WB.......",
+        "WB........",
+        "WBB.......",
+        ".WB......."
+      ],
+      "context": [
+        95,
+        159,
+        249,
+        305
+      ],
+      "targets": [
+        {
+          "p": 228,
+          "status": "dead"
+        },
+        {
+          "p": 304,
+          "status": "dead"
+        },
+        {
+          "p": 343,
+          "status": "dead"
+        },
+        {
+          "p": 114,
+          "status": "dead"
+        },
+        {
+          "p": 192,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu17.gif",
+      "sha256": "50a0349511232168d7caa6c4204a0402bceb81160da142604ddeec9f25904f53",
+      "rows": [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "BBB........",
+        "WWB........",
+        ".WBBB......",
+        "WWWWB......",
+        "BW.WBWWWW..",
+        ".BWBWWBBW..",
+        "BBBBBB.BW..",
+        "WWWBWBBBW..",
+        ".WBWWWWWWB.",
+        "BWBBBBBBBB.",
+        "BWWWBB.....",
+        "B.W.WB....."
+      ],
+      "context": [
+        133,
+        214,
+        287
+      ],
+      "targets": [
+        {
+          "p": 304,
+          "status": "alive"
+        },
+        {
+          "p": 266,
+          "status": "dead"
+        },
+        {
+          "p": 346,
+          "status": "dead"
+        },
+        {
+          "p": 152,
+          "status": "dead"
+        },
+        {
+          "p": 230,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu18.gif",
+      "sha256": "8f1af63e73d471b2aca8c912969d17050bbea246e05dab495a826e1ae3fdaafb",
+      "rows": [
+        ".W.BWBW...",
+        "WBBBWBWW..",
+        ".BWWWBBWW.",
+        "BBWW.WBBW.",
+        "WWW.WB.BW.",
+        "BBWWB.BBW.",
+        ".BBWWBBW..",
+        "..BBBWWW..",
+        ".........."
+      ],
+      "context": [
+        4,
+        6,
+        95,
+        121
+      ],
+      "targets": [
+        {
+          "p": 3,
+          "status": "dead"
+        },
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 19,
+          "status": "alive"
+        },
+        {
+          "p": 5,
+          "status": "dead"
+        },
+        {
+          "p": 81,
+          "status": "dead"
+        },
+        {
+          "p": 99,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu19.gif",
+      "sha256": "36719c9c4f8a484876f148af78c8314e2d5251ad1c47c76c86f19bb2a0d85434",
+      "rows": [
+        "B.W.W.BW..",
+        "BWWWBBBW..",
+        "BWBBW.BW..",
+        ".WBWWBBW..",
+        "WWBBBBWW..",
+        "BBWWWWW...",
+        ".BBB......",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        7,
+        95
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "dead"
+        },
+        {
+          "p": 6,
+          "status": "dead"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 42,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu20.gif",
+      "sha256": "ac9799fe813c48fee3fff3ed56da14df1afaaa7f9d4cb49e1f7b3cf405c65ab9",
+      "rows": [
+        "B.W.W.BW..",
+        "BWWWBBBW..",
+        "BWBBWWBW..",
+        ".WB.WWBW..",
+        "WWBBBBBW..",
+        "BBWWWWWW..",
+        ".BBB......",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        7,
+        95
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 6,
+          "status": "alive"
+        },
+        {
+          "p": 42,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu21.gif",
+      "sha256": "a3a8cc7e5672875f3102039062d860d5234f7a6886d5d2014364ec7bf1b320f3",
+      "rows": [
+        "B.W.W.BW..",
+        "BWWWBBBWW.",
+        "BWBBWWBBW.",
+        ".WB.WWWBW.",
+        "WWBBBBBBW.",
+        "BBWWWWWWW.",
+        ".BBB......",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        7,
+        95
+      ],
+      "targets": [
+        {
+          "p": 0,
+          "status": "alive"
+        },
+        {
+          "p": 6,
+          "status": "alive"
+        },
+        {
+          "p": 2,
+          "status": "dead"
+        },
+        {
+          "p": 4,
+          "status": "dead"
+        },
+        {
+          "p": 42,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu22.gif",
+      "sha256": "1d624d4222f40834874acf170ca0961d8c0072990d21622001a9e9843be6b18e",
+      "rows": [
+        "W.B.W.W.WB.",
+        "WWBBBWWWWB.",
+        "BBBWWBBBBB.",
+        "WWWW.......",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ],
+      "context": [
+        9,
+        41
+      ],
+      "targets": [
+        {
+          "p": 2,
+          "status": "alive"
+        },
+        {
+          "p": 0,
+          "status": "dead"
+        },
+        {
+          "p": 4,
+          "status": "dead"
+        },
+        {
+          "p": 6,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu23.gif",
+      "sha256": "1f43bfe1111686042bf6b147ac1dd5d7ad34d484a9f7146831b19d64d8b12619",
+      "rows": [
+        ".W.WWB.WB..",
+        "WBW.WB.WBB.",
+        ".BBWWBBBWB.",
+        "B.BBBWWWWB.",
+        "WWBWW......",
+        "WBBW.......",
+        "BBWW.......",
+        "WWW........",
+        "..........."
+      ],
+      "context": [
+        8,
+        46,
+        79
+      ],
+      "targets": [
+        {
+          "p": 5,
+          "status": "alive"
+        },
+        {
+          "p": 20,
+          "status": "alive"
+        },
+        {
+          "p": 57,
+          "status": "alive"
+        },
+        {
+          "p": 1,
+          "status": "dead"
+        },
+        {
+          "p": 3,
+          "status": "dead"
+        },
+        {
+          "p": 7,
+          "status": "dead"
+        },
+        {
+          "p": 19,
+          "status": "dead"
+        },
+        {
+          "p": 21,
+          "status": "dead"
+        },
+        {
+          "p": 76,
+          "status": "dead"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu24.gif",
+      "sha256": "27d9131da52df818882c4b24a64e5a5d0adba9e3ebbbb06b0058692fecacbd7e",
+      "rows": [
+        ".WBB..BW..",
+        "WBB.BBBW..",
+        ".WBBWWWW..",
+        "WW.BW.....",
+        ".WBBW.....",
+        "WWWWB.....",
+        ".WBBB.....",
+        "WWB.......",
+        "BBB.......",
+        ".........."
+      ],
+      "context": [
+        7,
+        99
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "dead"
+        },
+        {
+          "p": 19,
+          "status": "alive"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "source": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu25.gif",
+      "sha256": "67a9033aba53b29c1a1b9538b9f9493bca14295d1acd705d77227c2e035bc4c3",
+      "rows": [
+        ".B.BWB....",
+        "BBBWWB....",
+        "WBW.WB....",
+        ".WWWWB....",
+        "WWBBBB....",
+        "BBB.......",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      "context": [
+        5
+      ],
+      "targets": [
+        {
+          "p": 1,
+          "status": "alive"
+        },
+        {
+          "p": 3,
+          "status": "dead"
+        },
+        {
+          "p": 4,
+          "status": "alive"
+        },
+        {
+          "p": 38,
+          "status": "dead"
+        }
+      ]
+    }
+  ]
+}

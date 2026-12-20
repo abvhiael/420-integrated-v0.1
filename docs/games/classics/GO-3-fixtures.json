@@ -3474,6 +3474,231 @@
           }
         ]
       }
+    },
+    {
+      "name": "Article 7 proved death and authoritative score acceptance",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 4
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 23
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 39
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 40
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 42
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 60
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 76
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 79
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 80
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "scores": [
+        682,
+        13
+      ],
+      "phase": "finished",
+      "winner": 1
     }
   ]
 }

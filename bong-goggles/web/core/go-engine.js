@@ -72,8 +72,8 @@ function transition(state,a){const s=structuredClone(state);need(s.phase!=='fini
  else if(s.phase==='cycle'){need(t==='noresult'||t==='resume','cycle decision');if(t==='resume'){s.phase='active';s.cycle=false;reset(s)}else{s.accepted[c-1]=true;if(s.accepted.every(Boolean))end(s,0,'no-result')}}
  else if(s.phase==='confirmation'){if(t==='confirm-end'){s.phase='scoring';reset(s)}else confirm(s,a)}
  else{need(s.phase==='scoring','phase');if(t==='confirm-start'){s.phase='confirmation';s.confirmation=s.board.slice();s.confirmationTurn=other(c);s.confirmationBans=[[],[]];s.accepted=[false,false]}else if(t==='resume'){s.phase='active';s.turn=other(c);s.passes=0;s.ko=-1;reset(s)}
- else if(t==='accept'){s.accepted[c-1]=true;if(s.accepted.every(Boolean)){s.scores=score(s);end(s,s.scores[0]===s.scores[1]?0:s.scores[0]>s.scores[1]?1:2,'score')}}
- else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');need(t!=='dead'||article7Proof(s.board,a.point)!=='alive','article 7 living group');need(t!=='seki'||article7Proof(s.board,a.point)!=='dead','article 7 dead group');const g=group(s.board,a.point).stones;const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
+ else if(t==='accept'){need(!article7ScoringReview(s).some(g=>g.conflict),'article 7 scoring contradiction');s.accepted[c-1]=true;if(s.accepted.every(Boolean)){s.scores=score(s);end(s,s.scores[0]===s.scores[1]?0:s.scores[0]>s.scores[1]?1:2,'score')}}
+ else{need(['dead','seki'].includes(t)&&point(a.point)&&s.board[a.point],'mark group');const g=group(s.board,a.point).stones,status=article7Proof(s.board,g[0]);need(t!=='dead'||status!=='alive','article 7 living group');need(t!=='seki'||status!=='dead','article 7 dead group');const field=t==='dead'?'dead':'seki',opposite=t==='dead'?'seki':'dead';const on=g.every(p=>s[field].includes(p));s[field]=[...s[field].filter(p=>!g.includes(p)),...on?[]:g].sort((a,b)=>a-b);s[opposite]=s[opposite].filter(p=>!g.includes(p));s.accepted=[false,false]}}
  s.history.push({...a});need(s.history.length<=4096,'history limit');if(s.history.length===4096&&s.phase!=='finished')end(s,0,'journal-capacity');return s}
 export function replay(config,actions){need(Array.isArray(actions)&&actions.length<=4096,'history');let s=create(config);for(const a of actions)s=transition(s,a);return freeze(s)}
 export const canonical=s=>JSON.stringify(s,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
@@ -532,4 +532,19 @@ export function article7PermanentOccupationProof(board,p,fixed){
   return false;
  }
  return prove(0,75000)||prove(1,100000)||prove(2,100000);
+}
+
+// A known Article 7 verdict must agree with the proposal before either
+// player can accept it. Unknown groups remain subject to bilateral
+// agreement and hypothetical confirmation under Article 9.
+export function article7ScoringReview(s){
+ const established=unconditionalAlive(s.board),dead=new Set(s.dead),seki=new Set(s.seki),out=[];
+ for(let p=0;p<361;p++){
+  if(!s.board[p])continue;
+  const g=group(s.board,p).stones;if(g[0]!==p)continue;
+  const status=article7Proof(s.board,p,established);
+  const conflict=status==='dead'?g.some(x=>!dead.has(x)||seki.has(x)):status==='alive'&&g.some(x=>dead.has(x));
+  out.push({point:p,status,conflict});
+ }
+ return out;
 }

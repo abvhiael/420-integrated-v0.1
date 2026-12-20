@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,placement,group} from '../core/go-engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {replay,validate,canonical,rulesHash,apply,create,classifyTerritory,unconditionalAlive,article7Proof,article7NoncaptureProof,article7RecursiveLocalProof,article7LocalModel,article7BestFirstProof,article7PermanentOccupationProof,article7ScoringReview,placement,group} from '../core/go-engine.js';
 const {cases}=JSON.parse(await readFile(new URL('../../../docs/games/classics/GO-3-fixtures.json',import.meta.url)));
 test('GO-3 shared fixture replay and hash',async()=>{const results=[];for(const f of cases){const s=replay(f,f.actions);assert.deepEqual(s.captures,f.captures,f.name);assert.equal(s.phase,f.phase);if(f.scores!==undefined)assert.deepEqual(s.scores,f.scores,f.name);if(f.winner!==undefined)assert.equal(s.winner,f.winner);assert.ok(validate(s));results.push(JSON.parse(canonical(s)))}const payload=JSON.stringify({hash:await rulesHash(),states:results});if(process.env.GO3_PARITY_OUT)await writeFile(process.env.GO3_PARITY_OUT,payload+'\n','utf8')});
 test('occupied and out of turn actions rejected without mutation',()=>{const s=apply(create(),{type:'place',actor:1,point:0});assert.throws(()=>apply(s,{type:'place',actor:2,point:0}));assert.throws(()=>apply(s,{type:'pass',actor:1}));assert.equal(s.history.length,1)});
@@ -218,4 +218,26 @@ test('Article 7 partitioned permanent occupation proves example 18 corner death'
  assert.equal(article7Proof(b,3,fixed),'dead');
  for(const p of [1,19])assert.equal(article7PermanentOccupationProof(b,p,fixed),false);
  assert.equal(article7PermanentOccupationProof(b,3,Array(361).fill(false)),false);
+});
+
+test('Article 7 proved death must be marked before Article 8/10 score acceptance',()=>{
+ const f=cases.find(x=>x.name==='Article 7 proved death and authoritative score acceptance');
+ let s=replay(f,f.actions.slice(0,-3));
+ assert.equal(s.phase,'scoring');
+ assert.deepEqual(article7ScoringReview(s),[{point:0,status:'alive',conflict:false},{point:58,status:'dead',conflict:true}]);
+ const before=canonical(s);
+ for(const actor of [1,2])assert.throws(()=>apply(s,{type:'accept',actor}),/article 7 scoring contradiction/);
+ assert.throws(()=>apply(s,{type:'seki',actor:1,point:58}));
+ assert.throws(()=>apply(s,{type:'dead',actor:1,point:0}));
+ assert.equal(canonical(s),before);
+ s=apply(s,f.actions.at(-3));
+ assert.deepEqual(article7ScoringReview(s).map(x=>x.conflict),[false,false]);
+ assert.deepEqual(classifyTerritory(s).removed,[58]);
+ assert.deepEqual(classifyTerritory(s).scores,[682,13]);
+ s=apply(s,f.actions.at(-2));assert.deepEqual(s.accepted,[true,false]);
+ const unmarked=apply(s,{type:'dead',actor:2,point:58});
+ assert.deepEqual(unmarked.accepted,[false,false]);
+ assert.throws(()=>apply(unmarked,{type:'accept',actor:2}));
+ s=apply(s,f.actions.at(-1));assert.equal(s.phase,'finished');
+ assert.deepEqual(s.scores,[682,13]);assert.equal(s.board[58],2);assert.deepEqual(s.captures,[0,0]);
 });

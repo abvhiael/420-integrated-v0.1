@@ -111,4 +111,4 @@ The L01.1 kernel is an in-memory pure domain function. Caller principals and adm
 
 ## Supplemental pre-testnet remediation
 
-See [LIFTD-R01–R15 remediation and acceptance register](LIFTD-REMEDIATION-REGISTER.md). R01 closed on 2026-12-20 with the owner-approved historical archive evidence exception LIFTD-R01-E01; original archive integrity remains NOT VERIFIED. R02–R15 retain their existing implementation and qualification scope. The existing phase and independent acceptance criteria remain unchanged.
+See [LIFTD-R01–R15 remediation and acceptance register](LIFTD-REMEDIATION-REGISTER.md). R01 closed on 2026-12-20 with the owner-approved historical archive evidence exception LIFTD-R01-E01; original archive integrity remains NOT VERIFIED. R02 closed on 2026-12-20 following 21/21 focused tests, successful image packaging qualification and permanent evidence verification. R03–R15 retain their existing implementation and qualification scope. The existing phase and independent acceptance criteria remain unchanged.

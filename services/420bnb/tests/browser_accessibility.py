@@ -14,8 +14,8 @@ with sync_playwright() as p:
     expect(page.locator("#activation-status")).to_contain_text("Test-asset payments: disabled")
     assert page.get_by_role("navigation", name="Main").count() == 1
     assert page.locator("form").count() >= 2
-    assert page.get_by_role("button", name="Save unpublished draft").is_disabled()
-    assert page.get_by_role("button", name="Refresh drafts").is_disabled()
+    assert page.locator("#save-draft").is_disabled()
+    assert page.locator("#load-drafts").is_disabled()
     assert page.get_by_label("Property title").count() == 1
     assert page.get_by_label("Public region (not street address)").count() == 1
     assert page.get_by_label("420Identity signed session token (held only in memory; never saved)").count() == 1
@@ -24,7 +24,12 @@ with sync_playwright() as p:
     assert page.evaluate("document.activeElement.classList.contains('skip-link')")
     page.keyboard.press("Enter")
     assert page.evaluate("location.hash === '#main-content'")
-    page.locator('[data-nav="host"]').click()
+    for route, title, visible in (("explore", "Explore Stays Near You", "#region-panel"),
+                                   ("guest", "Welcome to your dashboard", "#guest"),
+                                   ("host", "Host Dashboard", "#hosting")):
+        page.locator(f'[data-nav="{route}"]').click()
+        expect(page.get_by_role("heading", name=title, level=1)).to_be_visible()
+        expect(page.locator(visible)).to_be_visible()
     page.get_by_role("button", name="Clear session").click()
     assert page.evaluate("document.activeElement.id === 'host-token'")
     for width in (320, 390, 768, 1366):

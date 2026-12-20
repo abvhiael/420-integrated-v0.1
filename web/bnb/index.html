@@ -162,7 +162,7 @@ body[data-page=explore] #listings{grid-template-columns:repeat(2,minmax(0,1fr))}
 .calendar-grid span{padding:8px 2px;font-size:.83rem;min-width:0;border-radius:6px}
 .calendar-grid .day{background:#f1f1e9}
 .calendar-grid .today{outline:2px solid #37633d;outline-offset:-2px;font-weight:700}
-.calendar-grid .weekday{font-weight:700}
+.calendar-grid .weekday{font-weight:700}.calendar-grid .booked,.legend.booked{background:#245927;color:#fff}.calendar-grid .blocked,.legend.blocked{background:#c8e6a9;color:#163d20}.calendar-grid .booked.blocked{outline:2px dashed #245927;outline-offset:-2px}.legend{display:inline-block;border-radius:4px;padding:2px 5px;margin-right:6px}
 .account-panel{margin-top:24px}
 #host-auth{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
 #host-auth label{flex:1 1 290px;margin:0}
@@ -193,7 +193,7 @@ body[data-page=explore] #listings{grid-template-columns:repeat(2,minmax(0,1fr))}
 <label>Nightly amount in minor units<input required name="nightly_minor" type="number" min="0" value="5000"></label>
 <label>Currency<select name="currency"><option>CAD</option><option>USD</option></select></label>
 <button type="submit" disabled aria-describedby="host-note" id="save-draft">Save unpublished draft</button>
-<p id="host-note" class="muted">Drafts never grant verified hosting, publication or financial permissions.</p></form><section aria-labelledby="my-drafts"><h3 id="my-drafts">Your private drafts</h3><button type="button" id="load-drafts" disabled>Refresh drafts</button><div id="host-drafts"></div></section><section aria-labelledby="workspace-title"><h3 id="workspace-title">Manage listings &amp; operations</h3><p class="muted">Reservation management, audit notices and Pay-reported earnings. Delegated managers have no financial permission.</p><button type="button" id="host-workspace-refresh">Refresh host workspace</button><div id="host-workspace" aria-live="polite"></div></section></section><section class="content-section calendar-panel"><h2><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"> Booking Calendar</h2><div class="calendar-nav"><button id="month-prev" type="button" aria-label="Previous month">‹</button><h3 id="calendar-month"></h3><button id="month-next" type="button" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendar-grid" aria-label="Calendar dates"></div><p class="muted">Calendar preview only. Select an authorized property in My listings to manage actual reservations and blocks.</p><a href="#host-workspace">Manage property availability →</a></section><section class="content-section"><h2 id="booking-inbox-title">Recent reservations &amp; requests</h2><p class="muted">Approval is not a confirmed or paid reservation.</p><button type="button" id="refresh-bookings">Refresh booking requests</button><div id="booking-inbox" aria-live="polite"></div></section><section class="content-section"><h2>Performance insights</h2><p>Independent 420Pay earnings and reservation data appear within authorized property operations. No aggregate monthly revenue or occupancy series is currently supplied.</p></section><section class="content-section"><h2>Host tasks</h2><p>Review your private drafts, respond to booking requests and manage property availability.</p><a href="#host-form">Create or update a draft</a><br><a href="#booking-inbox">Review requests</a><br><a href="#host-workspace">Manage availability</a></section></div></section><section class="content-section account-panel" aria-labelledby="account-access-title"><h2 id="account-access-title">Account access</h2><form id="host-auth"><label>420Identity signed session token (held only in memory; never saved)<input id="host-token" type="password" autocomplete="off" spellcheck="false" required></label><button type="submit">Verify session</button> <button id="sign-out" type="button">Clear session</button></form><p id="host-status" aria-live="polite" role="status">Not signed in.</p></section></main>
+<p id="host-note" class="muted">Drafts never grant verified hosting, publication or financial permissions.</p></form><section aria-labelledby="my-drafts"><h3 id="my-drafts">Your private drafts</h3><button type="button" id="load-drafts" disabled>Refresh drafts</button><div id="host-drafts"></div></section><section aria-labelledby="workspace-title"><h3 id="workspace-title">Manage listings &amp; operations</h3><p class="muted">Reservation management, audit notices and Pay-reported earnings. Delegated managers have no financial permission.</p><button type="button" id="host-workspace-refresh">Refresh host workspace</button><div id="host-workspace" aria-live="polite"></div></section></section><section class="content-section calendar-panel"><h2><img class="" src="/assets/420bnb-icon-calendar.png" alt="" decoding="async"> Booking Calendar</h2><div class="calendar-nav"><button id="month-prev" type="button" aria-label="Previous month">‹</button><h3 id="calendar-month"></h3><button id="month-next" type="button" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendar-grid" aria-label="Calendar dates"></div><p id="calendar-context" role="status" class="muted">Select an authorized property in My listings to load reservation dates and calendar restrictions.</p><p class="muted"><span class="legend booked">Confirmed</span> <span class="legend blocked">Restricted</span> Unmarked dates do not imply availability.</p><a href="#host-workspace">Manage property availability →</a></section><section class="content-section"><h2 id="booking-inbox-title">Recent reservations &amp; requests</h2><p class="muted">Approval is not a confirmed or paid reservation.</p><button type="button" id="refresh-bookings">Refresh booking requests</button><div id="booking-inbox" aria-live="polite"></div><div id="host-recent-reservations" aria-live="polite"></div></section><section class="content-section"><h2>Performance insights</h2><div id="host-performance-summary" aria-live="polite"><p>Select a property to review independent 420Pay earnings. No aggregate monthly revenue or occupancy series is currently supplied.</p></div></section><section class="content-section"><h2>Host tasks</h2><p>Review your private drafts, respond to booking requests and manage property availability.</p><a href="#host-form">Create or update a draft</a><br><a href="#booking-inbox">Review requests</a><br><a href="#host-workspace">Manage availability</a></section></div></section><section class="content-section account-panel" aria-labelledby="account-access-title"><h2 id="account-access-title">Account access</h2><form id="host-auth"><label>420Identity signed session token (held only in memory; never saved)<input id="host-token" type="password" autocomplete="off" spellcheck="false" required></label><button type="submit">Verify session</button> <button id="sign-out" type="button">Clear session</button></form><p id="host-status" aria-live="polite" role="status">Not signed in.</p></section></main>
 <footer class="site-footer"><div class="footer-inner"><img src="/assets/420bnb-header.webp" alt="420BnB — Get away. Light up. Relax." width="290" height="90"><div><strong>Explore</strong><p><a href="/explore" data-route>Stays</a> · <a href="/explore#travel-discovery" data-route>Destinations</a> · <a href="/host/dashboard" data-route>Hosting</a></p></div><p class="muted">Part of the 420 Integrated ecosystem.<br>No public precise property addresses • no wallet custody • governed testnet checkout</p></div></footer>
 <script>
 let capabilities={discovery:false,reservation_requests:false,booking_confirmation:false,test_asset_payments:false};
@@ -258,12 +258,14 @@ document.querySelector("#travel-discovery-form").addEventListener("submit",async
  }catch(error){message.textContent=error.message;}
 });
 
+let listingSearchEpoch=0;
 document.querySelector("#refresh").addEventListener("click",async()=>{
+ const epoch=++listingSearchEpoch;
  status.textContent="Loading public listings…";list.replaceChildren();renderRegions([]);
  try {const params=new URLSearchParams(new FormData(document.querySelector("#stay-search")));
  const r=await fetch("/v1/bnb/search?"+params,{credentials:"omit",cache:"no-store"});
  if(!r.ok)throw Error("Service unavailable");
- const data=await r.json();if(!Array.isArray(data))throw Error("Invalid response");
+ const data=await r.json();if(epoch!==listingSearchEpoch)return;if(!Array.isArray(data))throw Error("Invalid response");
  status.textContent=data.length?data.length+" public listing(s)":"No published stays available.";
  for(const item of sortListings(data)){const el=document.createElement("article");el.className="card listing-card";el.dataset.region=String(item.public_region||"");
  const heading=document.createElement("h3");heading.textContent=item.title||"Untitled stay";
@@ -428,7 +430,7 @@ document.querySelector("#refresh").addEventListener("click",async()=>{
  }catch(err){out.textContent=err.message;}
  });
  const photo=document.createElement("img");photo.src="/assets/420bnb-explore-photo-placeholder.png";photo.alt="No verified property photograph provided";photo.className="stay-photo";photo.loading="lazy";el.prepend(photo,heading,details);const availability=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Availability and booking";availability.append(summary,dateForm);el.append(availability);list.append(el);} renderRegions(data);
- }catch{status.textContent="Public listings are unavailable. No reservation has been made.";}
+ }catch{if(epoch===listingSearchEpoch)status.textContent="Public listings are unavailable. No reservation has been made.";}
 });
 
 let hostProof=null,sessionEpoch=0;
@@ -810,7 +812,7 @@ function messengerHandoff(requestId){
 }
 function hostHeaders(){return {"authorization":"Bearer "+hostProof,"content-type":"application/json"};}
 function restoreFocus(previous,fallback){const target=previous&&previous.isConnected&&!previous.disabled?previous:fallback;if(target&&target.isConnected&&typeof target.focus==="function")target.focus({preventScroll:true});}
-function resetHost(){sessionEpoch++;hostProof=null;for(const id of ["host-active-count","host-request-count","host-occupancy","host-earnings","host-rating"])document.getElementById(id).textContent="—";document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#guest-booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
+function resetHost(){sessionEpoch++;hostProof=null;clearHostOverview();for(const id of ["host-active-count","host-request-count","host-occupancy","host-earnings","host-rating"])document.getElementById(id).textContent="—";document.querySelector("#host-token").value="";document.querySelector("#save-draft").disabled=true;document.querySelector("#load-drafts").disabled=true;document.querySelector("#host-drafts").replaceChildren();document.querySelector("#saved-stays").replaceChildren();document.querySelector("#guest-reservations").replaceChildren();document.querySelector("#booking-inbox").replaceChildren();document.querySelector("#guest-booking-inbox").replaceChildren();document.querySelector("#host-workspace").replaceChildren();hostStatus.textContent="Not signed in.";}
 document.querySelector("#sign-out").addEventListener("click",()=>{resetHost();restoreFocus(null,document.querySelector("#host-token"));});
 document.querySelector("#host-auth").addEventListener("submit",async event=>{
  event.preventDefault();
@@ -1186,7 +1188,7 @@ async function loadGuestDashboard(){
 }
 document.querySelector("#guest-refresh").addEventListener("click",loadGuestDashboard);
 async function loadHostWorkspace(){
- const view=document.querySelector("#host-workspace");const epoch=sessionEpoch,session=hostProof;document.querySelector("#host-active-count").textContent="—";view.textContent="Loading host properties…";
+ const view=document.querySelector("#host-workspace");clearHostOverview();const epoch=sessionEpoch,session=hostProof;document.querySelector("#host-active-count").textContent="—";view.textContent="Loading host properties…";
  if(!hostProof){view.textContent="Sign in with 420Identity first.";return;}
  try{
  const res=await fetch("/v1/bnb/account/hosting",{headers:hostHeaders(),credentials:"omit",cache:"no-store"});
@@ -1200,6 +1202,7 @@ async function loadHostWorkspace(){
  const permitted=permission=>property.owner||grants.includes(permission);
  const open=document.createElement("button");open.type="button";open.textContent="Manage property operations";
  open.addEventListener("click",async()=>{
+ const selection=++hostOverviewGeneration;
  details.textContent="Loading property operations…";
  try{
  const base="/v1/bnb/account/properties/"+encodeURIComponent(property.id);
@@ -1225,6 +1228,7 @@ async function loadHostWorkspace(){
  details.replaceChildren();
  restoreFocus(focusedBefore,open);
  const labels=visible.map(item=>item[1]);
+ if(selection===hostOverviewGeneration)updateHostOverview(property,paths,values);
  for(let i=0;i<paths.length;i++){
  const heading=document.createElement("h5");heading.textContent=labels[i];details.append(heading);
  const data=values[i];
@@ -1418,6 +1422,7 @@ function renderRegions(items){
 }
 function pageFromLocation(){
  const hash=location.hash.slice(1);
+ if(!hash&&new URLSearchParams(location.search).has("property_id")&&["/","/index.html"].includes(location.pathname))return "explore";
  if(hash==="hosting"||hash==="host-workspace"||hash==="host-form")return "host";
  if(hash==="guest"||hash==="guest-booking-inbox"||hash==="guest-reservations"||hash==="saved-stays")return "guest";
  if(hash==="explore"||hash==="travel-discovery")return "explore";
@@ -1465,6 +1470,33 @@ for(const button of document.querySelectorAll("[data-name-filter]"))button.addEv
 document.getElementById("listing-sort").addEventListener("change",()=>document.getElementById("refresh").click());
 document.getElementById("stay-search").addEventListener("submit",()=>updateFilter());
 let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+let calendarData={reservations:[],blocks:[]},hostOverviewGeneration=0;
+function clearHostOverview(){
+ hostOverviewGeneration++;
+ calendarData={reservations:[],blocks:[]};
+ document.getElementById("calendar-context").textContent="Select an authorized property in My listings to load reservation dates and calendar restrictions.";
+ document.getElementById("host-recent-reservations").replaceChildren();
+ document.getElementById("host-performance-summary").textContent="Select an authorized property to review independent 420Pay earnings.";
+ drawCalendar();
+}
+function updateHostOverview(property,paths,values){
+ const rows=path=>{const i=paths.indexOf(path);if(i<0||values[i]===null)return null;return Array.isArray(values[i])?values[i]:Array.isArray(values[i]?.rows)?values[i].rows:null;};
+ const reservations=rows("/host-reservations"),blocks=rows("/calendar"),earnings=rows("/earnings");
+ calendarData={reservations:reservations||[],blocks:blocks||[]};
+ document.getElementById("calendar-context").textContent=String(property.title)+" · "+(reservations===null?"Reservations not authorized or unavailable":"Reservation dates loaded")+" · "+(blocks===null?"Restrictions not authorized or unavailable":"Restrictions loaded")+". Dates are shown using UTC for timestamped restrictions.";
+ const recent=document.getElementById("host-recent-reservations");recent.replaceChildren();
+ const heading=document.createElement("h3");heading.textContent="Selected property reservations";recent.append(heading);
+ if(reservations===null||!reservations.length){const p=document.createElement("p");p.textContent=reservations===null?"Not authorized or unavailable.":"No reservations.";recent.append(p);}
+ else for(const row of reservations.slice().sort((a,b)=>String(b.checkin).localeCompare(String(a.checkin))).slice(0,8)){const p=document.createElement("p");p.textContent=String(row.state)+" · "+String(row.checkin)+" to "+String(row.checkout);recent.append(p);}
+ const performance=document.getElementById("host-performance-summary");performance.replaceChildren();
+ const title=document.createElement("h3");title.textContent=String(property.title);performance.append(title);
+ if(earnings===null||!earnings.length){const p=document.createElement("p");p.textContent=earnings===null?"Not authorized or unavailable.":"No Pay-reported earnings.";performance.append(p);}
+ else for(const row of earnings){const p=document.createElement("p");p.textContent=String(row.asset)+" · Allocated "+String(row.host_allocated)+" · Finalized payout "+String(row.payout_finalized);performance.append(p);}
+ const note=document.createElement("p");note.className="muted";note.textContent="Pay authority only; available funds and monthly revenue series are not verified.";performance.append(note);
+ drawCalendar();
+}
+function calendarDayKey(year,month,day){return String(year).padStart(4,"0")+"-"+String(month+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");}
+function dateKey(value){if(typeof value!=="string")return "";if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;const time=Date.parse(value);return Number.isFinite(time)?new Date(time).toISOString().slice(0,10):"";}
 function drawCalendar(){
  document.getElementById("calendar-month").textContent=new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"}).format(calendarMonth);
  const grid=document.getElementById("calendar-grid");grid.replaceChildren();
@@ -1475,6 +1507,12 @@ function drawCalendar(){
  for(let day=1;day<=last;day++){
   const cell=document.createElement("span");cell.className="day";cell.textContent=String(day);
   if(calendarMonth.getFullYear()===today.getFullYear()&&calendarMonth.getMonth()===today.getMonth()&&day===today.getDate())cell.classList.add("today");
+  const key=calendarDayKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),day);
+  const booked=calendarData.reservations.some(row=>row.confirmed===true&&dateKey(row.checkin)!==""&&dateKey(row.checkout)!==""&&key>=dateKey(row.checkin)&&key<dateKey(row.checkout));
+  const start=Date.parse(key+"T00:00:00Z"),end=start+86400000;
+  const blocked=calendarData.blocks.some(row=>Number.isFinite(Date.parse(row.start))&&Number.isFinite(Date.parse(row.end))&&Date.parse(row.start)<end&&Date.parse(row.end)>start);
+  if(booked)cell.classList.add("booked");if(blocked)cell.classList.add("blocked");
+  cell.setAttribute("aria-label",key+(booked?", confirmed reservation":"")+(blocked?", restricted":""));
   grid.append(cell);
  }
 }

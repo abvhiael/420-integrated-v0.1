@@ -1,0 +1,59 @@
+{
+  "implementationHead": "9bd00caef1e09bcca01bb6b61ae0fdae7a4ea8fd",
+  "environment": "isolated local Go 1.23.2 linux/amd64",
+  "sourceGitBlobs": {
+    "classic_go_engine.go": "ecb026790344f0754bc1ff9c90cd478bb40546ad",
+    "classic_go_article7.go": "80a3693adb82f31e0b6228c14192b91cc53096f2",
+    "classic_go_adapter.go": "0c950b5c8368a7893fe98a3694442f880ab03bef"
+  },
+  "focused": {
+    "status": "PASS",
+    "tests": 4,
+    "canonicalStateDigestMatches": 27,
+    "transitionComparisons": 13250,
+    "legalTransitions": 2494,
+    "illegalTransitions": 10756,
+    "koCases": 183,
+    "exactBoundaryTargets": 3,
+    "exactBoundaryComparisons": 266,
+    "officialScoringFixtures": 7,
+    "sekiAnnotations": 90,
+    "ruleModuleLegalAndStep": "PASS both seats; corrected score 682/13"
+  },
+  "strict": {
+    "status": "FAIL",
+    "assertions": 112,
+    "correct": 57,
+    "unknown": 55,
+    "contradictions": 0,
+    "unknownAlive": 22,
+    "unknownDead": 33,
+    "retainedJSVerdictMatch": true,
+    "execution": "first local command interrupted after 77 completed assertions; remaining 35 executed separately and concatenated in corpus order; normalized verdict file byte-identical to retained JS file"
+  },
+  "limitations": [
+    "Current Go source verified against Git blob identities. Exact normalized compact fixtures verified against repository inputs.",
+    "Current JavaScript replay digests computed separately from exact current engine; full current JS reference run not repeated, comparison uses retained JS reference verdicts.",
+    "Rule module Legal and Step exercised with isolated extracted framework and unrelated service/room scaffolding; full RulesAdapter/service integration not established by this harness.",
+    "No new solver certificate was produced; no experimental implementation promoted.",
+    "The complete successful strict qualification archive does not yet exist."
+  ],
+  "localArchive": {
+    "file": "GO-3-9bd00ca-local-qualification.zip",
+    "sha256": "3f9e450642539071e62c76138bca942dbf7f8ec2cb730dab2c81bc5759fb9c39",
+    "bytes": 29772,
+    "internalChecksumsVerified": 15,
+    "location": "separately supplied local archive; not stored as ZIP in Git"
+  },
+  "retainedFiles": {
+    "go-focused.log": {
+      "sha256": "660933e8c80fe6c5afbefc4f3660c6a73391c245b036c9f2eec0682c56727689",
+      "gitBlob": "9bb4cccb1b80c6fba15f126fb0da26fb677a5786"
+    },
+    "go-reference.json": {
+      "sha256": "5f0a179aaaedf1ac5267379954822fc322057138a0afa220c30bd7dd552bf7a4",
+      "gitBlob": "2c1f2ff623b3c9cb7687c50f02ddf709027641a5"
+    }
+  },
+  "ci": "No GitHub Actions dispatched; evidence-only commit [skip ci]."
+}

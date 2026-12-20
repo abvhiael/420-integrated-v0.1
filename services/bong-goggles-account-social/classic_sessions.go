@@ -215,7 +215,7 @@ func (s *ClassicSessions) Events(ctx context.Context,viewer,id string,after int6
    rows.Close();return nil,0,e
   }
   if actor.Valid{n:=int(actor.Int64);item.ActorSeat=&n}
-  if item.Sequence!=next+1||!validClassicPublicEventForSession(item,rec.SeatCount,chess||rec.GameID=="scrabble"||rec.GameID=="checkers"){
+  if item.Sequence!=next+1||!validClassicPublicEventForSession(item,rec.SeatCount,chess||rec.GameID=="scrabble"||rec.GameID=="checkers"||rec.GameID=="go"){
    rows.Close();return nil,0,ErrUnavailable
   }
   next=item.Sequence

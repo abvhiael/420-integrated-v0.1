@@ -1,0 +1,3704 @@
+{
+  "cases": [
+    {
+      "name": "single capture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        }
+      ],
+      "captures": [
+        1,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "two passes and bilateral score",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2
+    },
+    {
+      "name": "handicap resignation",
+      "handicap": 9,
+      "komi": 1,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "resign",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 1
+    },
+    {
+      "name": "trusted timeout",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 1000,
+      "actions": [
+        {
+          "type": "timeout",
+          "actor": 1,
+          "elapsed": 1000
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2
+    },
+    {
+      "name": "scoring resume",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "resume",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "multi-stone capture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "dead mark restore and reset approvals",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 360
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "dead",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
+    },
+    {
+      "name": "Article 7 hypothetical capture preserves real board",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "confirm-end",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
+    },
+    {
+      "name": "simultaneous independent groups",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "ko threat and legal recapture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 350
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 351
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        }
+      ],
+      "captures": [
+        1,
+        1
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "Article 7 ko-specific pass and recapture",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-pass",
+          "actor": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-end",
+          "actor": 1
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "scoring"
+    },
+    {
+      "name": "snapback captures two stones",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        }
+      ],
+      "captures": [
+        1,
+        2
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "three independent kos repeat the whole board",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 18
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 16
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 36
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 37
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 323
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 342
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 344
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 181
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 324
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 17
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 343
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 18
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 342
+        },
+        {
+          "type": "noresult",
+          "actor": 1
+        },
+        {
+          "type": "noresult",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        3,
+        3
+      ],
+      "phase": "finished",
+      "winner": 0
+    },
+    {
+      "name": "Article 8 corner eye excluded by dame",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        0,
+        13
+      ]
+    },
+    {
+      "name": "Article 8 independently bounded territories",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 8
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 9
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 27
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 28
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 46
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 47
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 65
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 66
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 84
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 85
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 103
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 104
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 122
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 123
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 141
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 142
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 160
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 161
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 179
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 198
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 199
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 217
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 218
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 236
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 237
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 255
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 256
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 274
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 275
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 293
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 294
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 312
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 313
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 331
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 332
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 350
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 351
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        304,
+        355
+      ]
+    },
+    {
+      "name": "Article 10 dead stone in neutral region not removed",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "finished",
+      "winner": 2,
+      "scores": [
+        0,
+        13
+      ]
+    },
+    {
+      "name": "forcing ladder to far board edge",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 81
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 119
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 138
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 120
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 121
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 139
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 158
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 140
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 141
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 159
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 178
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 160
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 161
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 179
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 198
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 180
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 181
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 199
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 218
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 200
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 201
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 219
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 238
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 220
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 221
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 239
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 258
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 240
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 241
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 259
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 278
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 260
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 261
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 279
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 298
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 280
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 281
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 299
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 318
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 300
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 301
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 319
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 338
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 320
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 321
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 339
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 340
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 358
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 341
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 357
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 356
+        }
+      ],
+      "captures": [
+        34,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "mutual atari capturing race black wins",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        }
+      ],
+      "captures": [
+        2,
+        0
+      ],
+      "phase": "active"
+    },
+    {
+      "name": "official Article 12 triple-ko",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 23
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 42
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 24
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 43
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 25
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 44
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 62
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 63
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 76
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 82
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 81
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 95
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 114
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 96
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 115
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 97
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 116
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 117
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 119
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 120
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 76
+        },
+        {
+          "type": "noresult",
+          "actor": 1
+        },
+        {
+          "type": "noresult",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        3,
+        3
+      ],
+      "phase": "finished",
+      "winner": 0,
+      "source": {
+        "url": "https://swissgo.org/rules_pics/Japanese.22.gif",
+        "rows": [
+          "........",
+          "BBBBBBB.",
+          "WWWWWWB.",
+          ".W.WBWB.",
+          "WBWB.BW.",
+          "BBBBBBW.",
+          "WWWWWWW.",
+          "........"
+        ],
+        "setupActions": 40,
+        "cycle": [
+          59,
+          80,
+          57,
+          78,
+          61,
+          76
+        ]
+      }
+    },
+    {
+      "name": "official Article 12 round-robin ko",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 23
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 42
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 24
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 43
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 25
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 44
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 26
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 45
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 27
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 46
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 62
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 64
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 63
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 76
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 65
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 84
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 83
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 103
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 95
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 114
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 96
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 115
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 97
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 116
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 117
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 100
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 119
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 101
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 120
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 102
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 121
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 122
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 81
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 82
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 62
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 63
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 79
+        },
+        {
+          "type": "noresult",
+          "actor": 1
+        },
+        {
+          "type": "noresult",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        4,
+        4
+      ],
+      "phase": "finished",
+      "winner": 0,
+      "source": {
+        "url": "https://swissgo.org/rules_pics/Japanese.23.gif",
+        "rows": [
+          "..........",
+          "BBBBBBBBB.",
+          "WWWWWWWWB.",
+          ".W..WBBWB.",
+          "WBWWB..BW.",
+          "BBBBBBBBW.",
+          "WWWWWWWWW.",
+          ".........."
+        ],
+        "setupActions": 50,
+        "cycle": [
+          59,
+          81,
+          60,
+          82,
+          62,
+          78,
+          63,
+          79
+        ]
+      }
+    },
+    {
+      "name": "official Article 12 long life",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 6
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 5
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 23
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 24
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 25
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 26
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 43
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 57
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 42
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 58
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 59
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 61
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 62
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 4
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 5
+        },
+        {
+          "type": "noresult",
+          "actor": 1
+        },
+        {
+          "type": "noresult",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        2,
+        2
+      ],
+      "phase": "finished",
+      "winner": 0,
+      "source": {
+        "url": "https://swissgo.org/rules_pics/Japanese.24.gif",
+        "rows": [
+          ".W.B.WB..",
+          "BWWWBBWW.",
+          "BBBBBW...",
+          "WWWWWW...",
+          "........."
+        ],
+        "setupActions": 28,
+        "cycle": [
+          2,
+          4,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "name": "official Article 7 example 1 black replacement",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "confirm-start",
+          "actor": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 20
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01.gif",
+        "sha256": "7a4785708eac041f0892fea057454937267f820f3b1c79d04e226654a0f2628d",
+        "panels": [
+          "1"
+        ],
+        "witnessStart": 18,
+        "expectedCaptures": [
+          [
+            1,
+            2,
+            20,
+            21
+          ],
+          []
+        ],
+        "passChecks": []
+      }
+    },
+    {
+      "name": "official Article 7 example 1 white replacement",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 3
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu01.gif",
+        "sha256": "7a4785708eac041f0892fea057454937267f820f3b1c79d04e226654a0f2628d",
+        "panels": [
+          "1"
+        ],
+        "witnessStart": 18,
+        "expectedCaptures": [
+          [
+            19
+          ],
+          [
+            0,
+            1,
+            2,
+            20,
+            21
+          ],
+          [],
+          [],
+          [
+            19
+          ],
+          []
+        ],
+        "passChecks": []
+      }
+    },
+    {
+      "name": "official Article 7 example 7-2 simultaneous bent-four and thousand-year ko",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 4
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 5
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 24
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 23
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 42
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 298
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 43
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 299
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 300
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 301
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 302
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 318
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 303
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 319
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 317
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 320
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 336
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 321
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 339
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 322
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 340
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 337
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 355
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 341
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 358
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 356
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 3
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 338
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 359
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 0
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 360
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 357
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu07-2.gif",
+        "sha256": "3b7c77562cbe054869405ea72385f77d9c12e012490c8e6b858560c9ecd5c21b",
+        "panels": [
+          "7-2A",
+          "7-2B"
+        ],
+        "witnessStart": 43,
+        "expectedCaptures": [
+          [],
+          [
+            0,
+            1,
+            2,
+            19
+          ],
+          [],
+          [],
+          [
+            0
+          ],
+          [],
+          [
+            360
+          ],
+          [],
+          [
+            3,
+            4,
+            20,
+            21,
+            22,
+            23,
+            38,
+            39
+          ],
+          [],
+          [
+            338,
+            339,
+            340,
+            358
+          ]
+        ],
+        "passChecks": [
+          {
+            "step": 7,
+            "point": 0,
+            "actor": 2
+          },
+          {
+            "step": 9,
+            "point": 360,
+            "actor": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "official Article 7 example 11 simultaneous false-eye and double ko",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 7
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 4
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 6
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 22
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 26
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 23
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 40
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 24
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 25
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 42
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 279
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 43
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 280
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 44
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 281
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 45
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 296
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 276
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 297
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 277
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 300
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 278
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 315
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 295
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 317
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 298
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 319
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 299
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 320
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 312
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 321
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 313
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 332
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 314
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 333
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 318
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 334
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 331
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 335
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 336
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 340
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 337
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 351
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 338
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 353
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 339
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 359
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 350
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 354
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 356
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 358
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "confirm-start",
+          "actor": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 355
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 316
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 2
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 5
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 2,
+          "point": 317
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 1,
+          "point": 354
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu11.gif",
+        "sha256": "b91ad8b7fa10a336056dc2d0ebb867dccf762da7396f44cab1b7725874f7eb02",
+        "panels": [
+          "11A",
+          "11B"
+        ],
+        "witnessStart": 62,
+        "expectedCaptures": [
+          [
+            2
+          ],
+          [
+            354
+          ],
+          [
+            317
+          ],
+          [],
+          [
+            4,
+            6,
+            22,
+            23,
+            24,
+            25
+          ],
+          [],
+          []
+        ],
+        "passChecks": [
+          {
+            "step": 3,
+            "point": 2,
+            "actor": 2
+          },
+          {
+            "step": 5,
+            "point": 317,
+            "actor": 2
+          },
+          {
+            "step": 6,
+            "point": 354,
+            "actor": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "official Article 7 example 8 triple-ko non-ko capture at previously banned point",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 19
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 20
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 76
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 39
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 59
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 60
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 79
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 61
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 96
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 80
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 98
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 95
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 116
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 99
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 118
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 115
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 137
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 117
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 154
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 133
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 155
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 134
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 156
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 135
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 173
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 136
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 190
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 153
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 191
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 171
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 192
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 172
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "confirm-start",
+          "actor": 1
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 57
+        },
+        {
+          "type": "confirm-place",
+          "actor": 1,
+          "point": 114
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 97
+        },
+        {
+          "type": "confirm-ko-pass",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "confirm-place",
+          "actor": 2,
+          "point": 95
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "phase": "confirmation",
+      "source": {
+        "url": "https://www.nihonkiin.or.jp/match/kiyaku/shikatsu_images/shikatsu08.gif",
+        "sha256": "8a67803b57ebe4827be0701a0e1ccc3356ce0f84c59a9efc9e275af25e22293c",
+        "witnessStart": 39,
+        "expectedCaptures": [
+          [
+            38
+          ],
+          [
+            95
+          ],
+          [
+            116
+          ],
+          [],
+          [
+            58,
+            76,
+            77,
+            78,
+            79,
+            96,
+            98,
+            114
+          ]
+        ],
+        "passChecks": [
+          {
+            "step": 3,
+            "point": 38,
+            "actor": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Article 7 proved death and authoritative score acceptance",
+      "handicap": 0,
+      "komi": 13,
+      "clock": 0,
+      "actions": [
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 0
+        },
+        {
+          "type": "place",
+          "actor": 2,
+          "point": 58
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 1
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 2
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 3
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 4
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 19
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 21
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 23
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 38
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 39
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 40
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 41
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 42
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 57
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 60
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 61
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 76
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 77
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 78
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 79
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "place",
+          "actor": 1,
+          "point": 80
+        },
+        {
+          "type": "pass",
+          "actor": 2
+        },
+        {
+          "type": "pass",
+          "actor": 1
+        },
+        {
+          "type": "dead",
+          "actor": 1,
+          "point": 58
+        },
+        {
+          "type": "accept",
+          "actor": 1
+        },
+        {
+          "type": "accept",
+          "actor": 2
+        }
+      ],
+      "captures": [
+        0,
+        0
+      ],
+      "scores": [
+        682,
+        13
+      ],
+      "phase": "finished",
+      "winner": 1
+    }
+  ]
+}

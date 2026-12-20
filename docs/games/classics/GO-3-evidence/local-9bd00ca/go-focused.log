@@ -1,0 +1,14 @@
+=== RUN   TestExactGoModuleScoringProjection
+    adapter_local_test.go:3: actual Go rule-module Legal and Step: both-seat rejection, correction, fresh bilateral acceptance, final score [682 13]
+--- PASS: TestExactGoModuleScoringProjection (0.04s)
+=== RUN   TestExactCanonicalParity
+    local_test.go:6: 27 canonical state SHA-256 digests match exact JavaScript outputs; rules hash 86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee
+--- PASS: TestExactCanonicalParity (0.02s)
+=== RUN   TestExactTransitions
+    local_test.go:11: 13250 2494 10756 183 3 266
+--- PASS: TestExactTransitions (0.04s)
+=== RUN   TestScoringCorrection
+    local_test.go:12: 7 scoring examples, 90 annotations, both seats rejected, repair score [682 13]
+--- PASS: TestScoringCorrection (0.02s)
+PASS
+ok  	_/tmp/go3-local/services/bong-goggles-account-social	0.124s

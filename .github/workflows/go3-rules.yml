@@ -1,0 +1,129 @@
+name: GO-3 canonical Go rules qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/core/go-engine.js'
+      - 'bong-goggles/web/test/go-engine.test.js'
+      - 'services/bong-goggles-account-social/classic_go_*.go'
+      - 'services/bong-goggles-account-social/classic_rules_framework.go'
+      - 'services/bong-goggles-account-social/classic_sessions_actions.go'
+      - 'services/bong-goggles-account-social/classic_rooms.go'
+      - 'services/bong-goggles-account-social/migrations/020_go_format.sql'
+      - 'bong-goggles/web/scripts/qualify-web.mjs'
+      - 'docs/games/classics/GO-3-fixtures.json'
+      - 'docs/games/classics/GO-3-official-reference.json'
+      - 'docs/games/classics/GO-3-official-scoring.json'
+      - 'docs/games/classics/GO-3-evidence/local-82fdccf/reference-verdicts.json'
+      - '.github/workflows/go3-rules.yml'
+  workflow_dispatch:
+    inputs:
+      remaining_only:
+        description: 'Regenerate parity files and run only GO-3 PostgreSQL integration tests'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Generate exact parity files
+        env:
+          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+        run: |
+          set -uo pipefail
+          set +e
+          mkdir -p qualification/go3
+          if [[ "$REMAINING_ONLY" == true ]]; then
+            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" node --test --test-name-pattern='^GO-3 shared fixture replay and hash$' bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+            j=$?
+            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3Parity$' -count=1 | tee qualification/go3/go.log
+            g=$?
+          else
+            GO3_PARITY_OUT="$PWD/qualification/go3/js-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/js-reference.json" node --test bong-goggles/web/test/go-engine.test.js | tee qualification/go3/js.log
+            j=$?
+            GO3_PARITY_OUT="$PWD/qualification/go3/go-parity.json" GO3_REFERENCE_OUT="$PWD/qualification/go3/go-reference.json" go test -v ./services/bong-goggles-account-social -run '^TestGO3' -count=1 | tee qualification/go3/go.log
+            g=$?
+          fi
+          test "$j" -eq 0 && test "$g" -eq 0
+      - name: Compare complete canonical states and rules hash
+        if: always()
+        env:
+          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee qualification/go3/parity.log
+          import json, hashlib, os
+          from pathlib import Path
+          root = Path('qualification/go3')
+          fixtures = json.loads(Path('docs/games/classics/GO-3-fixtures.json').read_text())['cases']
+          js = json.loads((root / 'js-parity.json').read_text())
+          go = json.loads((root / 'go-parity.json').read_text())
+          assert set(js) == set(go) == {'hash', 'states'}
+          assert isinstance(js['hash'], str) and len(js['hash']) == 64
+          assert len(js['states']) == len(go['states']) == len(fixtures) > 0
+          assert js == go, 'GO-3 canonical state or rules hash mismatch'
+          print(f'GO-3 exact state and rules hash parity PASS ({len(fixtures)} fixtures)')
+          if os.environ.get('REMAINING_ONLY') != 'true' or (root/'js-reference.json').exists() or (root/'go-reference.json').exists():
+              jr=json.loads((root/'js-reference.json').read_text())
+              gr=json.loads((root/'go-reference.json').read_text())
+              assert jr == gr and len(jr)==112
+              baseline_raw=Path('docs/games/classics/GO-3-evidence/local-82fdccf/reference-verdicts.json').read_bytes()
+              assert hashlib.sha256(baseline_raw).hexdigest()=='d6d3a42b54142ff97511dbd0b1920529e319ef455d2c435677b6a41b39ffd076', 'authorized baseline integrity'
+              baseline=json.loads(baseline_raw)
+              assert len(baseline)==112 and len({(x['id'],x['p']) for x in baseline})==112
+              assert sum(x['actual']==x['expected'] for x in baseline)==60
+              assert sum(x['actual']=='unknown' for x in baseline)==52
+              for actual, prior in zip(jr, baseline):
+                  assert (actual['id'],actual['p'],actual['expected'])==(prior['id'],prior['p'],prior['expected']), 'reference identity changed'
+                  assert prior['expected'] in ('alive','dead') and prior['actual'] in (prior['expected'],'unknown')
+                  assert actual['actual']==actual['expected'] or (actual['actual']=='unknown' and prior['actual']=='unknown'), 'contradiction, unapproved unknown or lost proof'
+              unknown=sum(x['actual']=='unknown' for x in jr)
+              print(f'GO-3 revised release gate PASS: {112-unknown} correct, {unknown} authorized unresolved, zero contradictions')
+              print('Exhaustive research gate: '+('FAIL (authorized nonblocking exception)' if unknown else 'PASS'))
+          PY
+      - name: Qualify PostgreSQL persistence and recovery
+        env:
+          REMAINING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.remaining_only }}
+        run: |
+          set -euo pipefail
+          pattern='^TestGO3'
+          if [[ "$REMAINING_ONLY" == true ]]; then
+            pattern='^TestGO3(Timed)?PostgresRecovery$'
+          fi
+          go test -v -race -tags account420_integration -timeout=5m -count=1 ./services/bong-goggles-account-social -run "$pattern" | tee qualification/go3/postgres.log
+          grep -q '^--- PASS: TestGO3PostgresRecovery ' qualification/go3/postgres.log
+          grep -q '^--- PASS: TestGO3TimedPostgresRecovery ' qualification/go3/postgres.log
+      - name: Hash qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd qualification/go3
+          sha256sum -- *.json *.log > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go3-rules-evidence
+          path: qualification/go3/

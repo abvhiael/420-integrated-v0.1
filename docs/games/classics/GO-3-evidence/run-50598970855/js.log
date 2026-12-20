@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: GO-3 shared fixture replay and hash
+ok 1 - GO-3 shared fixture replay and hash
+  ---
+  duration_ms: 156.246286
+  type: 'test'
+  ...
+# Article 7 reference coverage 112 proven 56 unknown 56 conflicts 0
+# Subtest: official Article 7 source positions: execute both colors and record proof coverage
+not ok 2 - official Article 7 source positions: execute both colors and record proof coverage
+  ---
+  duration_ms: 206540.126083
+  type: 'test'
+  location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/candidate/bong-goggles/web/test/go-engine.test.js:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mandatory official reference assertions remain unresolved
+    
+    56 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 56
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/candidate/bong-goggles/web/test/go-engine.test.js:55:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Article 7 permanent occupation proves forced death without treating unresolved searches as verdicts
+ok 3 - Article 7 permanent occupation proves forced death without treating unresolved searches as verdicts
+  ---
+  duration_ms: 25505.803226
+  type: 'test'
+  ...
+# Subtest: Article 7 partitioned permanent occupation proves example 18 corner death
+ok 4 - Article 7 partitioned permanent occupation proves example 18 corner death
+  ---
+  duration_ms: 5300.806325
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237599.440723

@@ -170,11 +170,13 @@ func (a *RulesAdapter)initialConfigured(seed [32]byte,count int,variant string)(
  return x,nil
 }
 func (a *RulesAdapter) legalCapacity() int {
+ if _,ok:=a.module.(goRules);ok&&a.definition.GameID=="go"{return 725}
  if a.definition.GameID==HeartsGameID {if _,ok:=a.module.(hrRules);ok{return 286}}
  if a.definition.GameID=="chess" {if c,ok:=a.module.(RuleChessCapacity);ok {if n:=c.ChessLegalCapacity();n>=maxRulesLegal&&n<=1024{return n}}}
  return maxRulesLegal
 }
 func (a *RulesAdapter) dataCapacity() int {
+ if _,ok:=a.module.(goRules);ok&&a.definition.GameID=="go"{return 12*1024}
  if a.definition.GameID=="chess" {if c,ok:=a.module.(RuleChessCapacity);ok {if n:=c.ChessDataCapacity();n>=8192&&n<=classicMaxStateBytes-1024{return n}}}
  return 8192
 }
@@ -253,17 +255,18 @@ func (a *RulesAdapter)legal(frame RuleFrame,seat int)([]json.RawMessage,error){
  policy,ok:=a.module.(RuleChessNonTurn)
  checkersNonTurn:=false
  if a.definition.GameID=="checkers"{_,checkersNonTurn=a.module.(checkersRules)}
- if nonTurn&&(!ok||(a.definition.GameID!="chess"&&!checkersNonTurn)){return nil,ErrForbidden}
+ _,goModule:=a.module.(goRules)
+ if nonTurn&&!goModule&&(!ok||(a.definition.GameID!="chess"&&!checkersNonTurn)){return nil,ErrForbidden}
  run:=func()([]json.RawMessage,error){
   budget:=NewRuleBudget(100000)
   var legal []json.RawMessage;var e error
-  if nonTurn{legal,e=policy.NonTurnLegal(cloneRuleFrame(frame),seat,budget)}else{legal,e=a.module.Legal(cloneRuleFrame(frame),seat,budget)}
+  if nonTurn&&!goModule{legal,e=policy.NonTurnLegal(cloneRuleFrame(frame),seat,budget)}else{legal,e=a.module.Legal(cloneRuleFrame(frame),seat,budget)}
   if e!=nil||budget.spent<1||len(legal)>a.legalCapacity(){return nil,ErrUnavailable}
   if len(legal)==0{if nonTurn{return nil,ErrForbidden};return nil,ErrUnavailable}
   out:=make([]json.RawMessage,0,len(legal));seen:=map[string]bool{}
   for _,item:=range legal{
    b,e:=canonicalRuleAction(item);if e!=nil||seen[string(b)]{return nil,ErrUnavailable}
-   if nonTurn{
+   if nonTurn&&!goModule{
     if checkersNonTurn{if string(b)!=`{"type":"resign"}`{return nil,ErrUnavailable}}else if !chessNonTurnAction(b){return nil,ErrUnavailable}
    }
    seen[string(b)]=true;out=append(out,b)
@@ -305,7 +308,7 @@ func (a *RulesAdapter)View(raw json.RawMessage,seat int)(json.RawMessage,error){
 func (a *RulesAdapter)Apply(raw json.RawMessage,seat int,move json.RawMessage)(json.RawMessage,int,bool,*int,error){
  frame,e:=a.decode(raw);if e!=nil{return nil,0,false,nil,e}
  chosen,e:=canonicalRuleAction(move);if e!=nil{return nil,0,false,nil,e}
- if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&a.definition.GameID=="scrabble" {
+ if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&(a.definition.GameID=="scrabble"||a.definition.GameID=="go"&&isCanonicalGoModule(a.module)) {
   if frame.Terminal||seat<0||seat>=frame.SeatCount{return nil,0,false,nil,ErrForbidden}
   for i:=0;i<2;i++{
    budget:=NewRuleBudget(100000)
@@ -486,7 +489,9 @@ func (a *RulesAdapter) replayFromVerified(state json.RawMessage,prev int64,trace
   action,e:=a.chessReplayTiming(state,item.Action)
   if e!=nil{return nil,ErrConflict}
   var updated json.RawMessage
-  if action!=nil{
+  if isClassicGo(a){
+   frame,err:=a.decode(state);if err!=nil{return nil,ErrConflict};timing,err:=goTimingFromFrame(frame);if err!=nil{return nil,ErrConflict};if timing!=nil{var event goTimedEvent;if !strictRuleJSON(item.Action,&event){return nil,ErrConflict};updated,_,_,_,e=a.applyGoTime(state,item.Seat,event)}else{updated,_,_,_,e=a.Apply(state,item.Seat,item.Action)}
+  }else if action!=nil{
    updated,_,_,_,e=a.applyChessTime(state,item.Seat,*action)
   }else{updated,_,_,_,e=a.Apply(state,item.Seat,item.Action)}
   if e!=nil{return nil,ErrConflict}
@@ -521,3 +526,5 @@ func RuleHash(raw json.RawMessage)string{
 func (a *RulesAdapter)Manifest()RuleDefinition{return a.definition}
 func (a *RulesAdapter)String()string{return fmt.Sprintf("%s/%s@%s",a.definition.GameID,a.definition.Version,a.hash)}
 var _ ClassicRule=(*RulesAdapter)(nil)
+
+func isCanonicalGoModule(m RuleModule)bool{_,ok:=m.(goRules);return ok}

@@ -1,0 +1,81 @@
+name: LIFTd R03 Canonical Contract and SDK Compatibility
+on:
+  push:
+    branches: ['build/liftd-r03-contract-sdk-20261220']
+    paths:
+      - 'rideshare/src/payment-protocol.mjs'
+      - 'rideshare/src/contract-discovery.mjs'
+      - 'rideshare/src/development-contribution.mjs'
+      - 'rideshare/src/compensation.mjs'
+      - 'rideshare/test/sdk/payment-wallet.test.mjs'
+      - 'rideshare/test/contracts/**'
+      - 'rideshare/scripts/r03-*'
+      - 'contracts/test/liftd/R03CanonicalCompatibility.t.sol'
+      - 'docs/rideshare/LIFTD-R03-CONTRACT-INVENTORY.json'
+      - '.github/workflows/liftd-r03-contract-sdk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: liftd-r03-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Build canonical SDK and qualify affected consumer and ABI parity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p liftd-r03-consumer
+          printf '%s\n' "$GITHUB_SHA" > liftd-r03-consumer/commit.txt
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          node --test rideshare/test/payment.test.mjs rideshare/test/pay-authority-isolation.test.mjs rideshare/test/sdk/payment-wallet.test.mjs rideshare/test/contracts/canonical-compatibility.test.mjs | tee liftd-r03-consumer/tests.tap
+          (cd liftd-r03-consumer && sha256sum commit.txt tests.tap > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r03-consumer-${{ github.sha }}
+          path: liftd-r03-consumer/
+          if-no-files-found: error
+  canonical-owners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Compile exact import closure, qualify owner authorization, replay, vault and ABI
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p liftd-r03-owners
+          printf '%s\n' "$GITHUB_SHA" > liftd-r03-owners/commit.txt
+          work="$(mktemp -d)"
+          python rideshare/scripts/r03-stage.py "$work" liftd-r03-owners/source-closure.json
+          forge test --root "$work/contracts" --match-contract '^(R03CanonicalCompatibilityTest|PayAudit3Lifecycle420Test|PayAudit4SettlementAndAccounting420Test|PaymentGenesisIntegration420Test|PaymentAtomicSettlement420Test|ReplayProtectionConsumer420Test|PayAudit6DeploymentPackage420Test|WalletAuthorizationBoundaries420Test|DevelopmentCompensationVault420Test|DevelopmentCompensationAdversarial420Test|DevelopmentCompensationGenesis420Test)$' --match-test '^(testR03.*|testLifecycle.*|testOfflineInvoiceRoot.*|testDirectTokenSplit.*|testRefundEvidence.*|testRegistryCodeHashMismatch.*|testSharedReplayProtection.*|testPausedPayment.*|testDomainBoundReplay.*|testPayAudit6DeploymentPublication.*|testFactoryBinds.*|testNonOwner.*|testRegistryGrantAndSession.*|testRevokedSession.*|testAccountSignature.*|testRecoveryAuthority.*|testNamesIdentity.*|testDefaultTenPercent.*|testRejects.*|testTokenContribution.*|testNativeContribution.*|testDirectNativeDeposit.*|testRealRegistryGrant.*|testBeneficiaryFailures.*|testCrossApplication.*|testDevelopmentCompensationIsCanonical.*)$' -vv | tee liftd-r03-owners/tests.txt
+          node rideshare/scripts/r03-abi-inventory.mjs "$work/contracts/out" liftd-r03-owners/ABI-INVENTORY.json
+          (cd liftd-r03-owners && sha256sum commit.txt tests.txt source-closure.json ABI-INVENTORY.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r03-owners-${{ github.sha }}
+          path: liftd-r03-owners/
+          if-no-files-found: error

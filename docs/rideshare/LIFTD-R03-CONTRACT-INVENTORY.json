@@ -1,0 +1,758 @@
+{
+  "schema": 1,
+  "package": "LIFTD-R03",
+  "ownerBaseline": "fc5eebd3d229d056bf929a9b37ab5f49bcbd738a",
+  "scope": "Actual direct consumer and indirect owner-side contract interfaces; no owner-side financial execution admission.",
+  "owners": [
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "name": "PaymentRegistry420",
+      "boundary": "Pay-owned invoice/payment lifecycle and signed finality/refund observations",
+      "functions": [
+        "derivePaymentId",
+        "getPayment",
+        "refundAccounting",
+        "createPayment",
+        "recordIncluded",
+        "recordCertified",
+        "recordFinalized",
+        "recordSettled",
+        "recordFailed",
+        "applyRefund",
+        "applyMerchantRefund"
+      ],
+      "events": [
+        "PaymentSet"
+      ],
+      "gitBlob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "name": "PaymentRouter420",
+      "boundary": "Direct ERC20 settlement target and authorization replay",
+      "functions": [
+        "executeDirectTokenSplitSettlement",
+        "consumedPaymentAuthorization",
+        "requireSettlementHealth",
+        "componentId",
+        "registry"
+      ],
+      "events": [
+        "PaymentAuthorized"
+      ],
+      "gitBlob": "567f3b915e880ced1dd866825f8027fee2178a48"
+    },
+    {
+      "path": "contracts/src/pay/SettlementRouter420.sol",
+      "name": "SettlementRouter420",
+      "boundary": "Owner split execution, exact amount and conservation",
+      "functions": [
+        "executeDirectTokenSplit",
+        "validateSplit",
+        "splitAmounts"
+      ],
+      "events": [
+        "SplitPaid"
+      ],
+      "gitBlob": "97f22ac57508fc508be1b3c780a89e972a094c8e"
+    },
+    {
+      "path": "contracts/src/pay/RefundManager420.sol",
+      "name": "RefundManager420",
+      "boundary": "Original payer refund authority and actual delivered amounts",
+      "functions": [
+        "recordRefund",
+        "fundAuthorizedRefund",
+        "executeFundedRefund",
+        "payMerchantRefund"
+      ],
+      "events": [
+        "RefundRecorded",
+        "FundedRefundPaid"
+      ],
+      "gitBlob": "c511d1bf7ee3a647a81181268799cb0ecedb59fc"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "name": "InvoiceRegistry420",
+      "boundary": "Indirect canonical invoice issuance and read",
+      "functions": [
+        "getInvoice",
+        "createInvoice",
+        "createMerchantInvoice",
+        "merchantOf",
+        "amountOf",
+        "expiresAtOf"
+      ],
+      "events": [
+        "InvoiceCreated",
+        "InvoiceClosed"
+      ],
+      "gitBlob": "62b8254e3b93b8455f6ee45da709029d7da2c590"
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "name": "MerchantRegistry420",
+      "boundary": "Indirect approved merchant and payout identity",
+      "functions": [
+        "currentPayout",
+        "effectiveRole"
+      ],
+      "events": [
+        "MerchantSet",
+        "PayoutProfileScheduled"
+      ],
+      "gitBlob": "2a060d3f164de076470a1765a3a81a511b92626d"
+    },
+    {
+      "path": "contracts/src/accounts/SmartAccountFactory420.sol",
+      "name": "SmartAccountFactory420",
+      "boundary": "Wallet SDK discovery and canonical factory binding",
+      "functions": [
+        "getAddress",
+        "createAccount",
+        "entryPoint",
+        "capabilityRegistry"
+      ],
+      "events": [
+        "AccountCreated"
+      ],
+      "gitBlob": "da4c4eadda5b8d62b61e6a1de0ed469829dfba0c"
+    },
+    {
+      "path": "contracts/src/accounts/SmartAccount420.sol",
+      "name": "SmartAccount420",
+      "boundary": "Wallet owner/session-scoped execution, epoch and replay",
+      "functions": [
+        "owner",
+        "entryPoint",
+        "capabilityRegistry",
+        "authorizationEpoch",
+        "sessionEpoch",
+        "sessionScope",
+        "createSessionGrant",
+        "revokeKey",
+        "executeSession",
+        "nonce",
+        "validateUserOp"
+      ],
+      "events": [
+        "SessionKeyRevoked",
+        "SessionGrantCreated",
+        "AuthorizationEpochAdvanced",
+        "Executed"
+      ],
+      "gitBlob": "ebc6bb1135af5ddc17253c0c48a721a030afb169"
+    },
+    {
+      "path": "contracts/src/accounts/EntryPoint420.sol",
+      "name": "EntryPoint420",
+      "boundary": "Wallet user operation authority, nonce lanes",
+      "functions": [
+        "getNonce",
+        "getUserOpHash",
+        "handleOp"
+      ],
+      "events": [
+        "UserOperationHandled"
+      ],
+      "gitBlob": "66fb8ca860d515013ccdcdae1ba18fd3a867fd08"
+    },
+    {
+      "path": "contracts/src/system/CapabilityRegistry420.sol",
+      "name": "CapabilityRegistry420",
+      "boundary": "Independent scoped authorization and revocation",
+      "functions": [
+        "grant",
+        "isAuthorized",
+        "activeGrantId",
+        "consume",
+        "revokeGrant"
+      ],
+      "events": [
+        "CapabilityGranted",
+        "CapabilityRevoked",
+        "CapabilityConsumed"
+      ],
+      "gitBlob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "name": "ProtocolRegistry",
+      "boundary": "Fixed Genesis anchor; active component, runtime code hash, version and owner publication",
+      "functions": [
+        "resolve",
+        "isActive",
+        "runtimeCodeHash",
+        "component",
+        "supportsVersion",
+        "resolveActive"
+      ],
+      "events": [
+        "ComponentRegistered",
+        "ComponentLifecycleChanged"
+      ],
+      "gitBlob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    },
+    {
+      "path": "contracts/src/system/ReplayProtectionConsumer420.sol",
+      "name": "ReplayProtectionConsumer420",
+      "boundary": "Pay domain-bound replay and read state",
+      "functions": [
+        "isConsumed",
+        "consume",
+        "domainConsumer",
+        "nonce",
+        "objectDomain"
+      ],
+      "events": [
+        "ReplayConsumed",
+        "ReplayDomainConsumerSet"
+      ],
+      "gitBlob": "e27e04bc78721e78480c8d0ec83aea723eca36b4"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "name": "DevelopmentCompensationVault420",
+      "boundary": "Exact asset-unit contribution math; capability scoped immutable beneficiary and replay",
+      "functions": [
+        "BPS_DENOMINATOR",
+        "MAX_COMPENSATION_BPS",
+        "expectedCompensation",
+        "contributionId",
+        "contributeToken",
+        "contributeNative",
+        "beneficiary",
+        "consumedRevenueContribution",
+        "capabilityRegistry",
+        "policyId"
+      ],
+      "events": [
+        "DevelopmentCompensationForwarded"
+      ],
+      "gitBlob": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13"
+    },
+    {
+      "path": "contracts/src/revenue/FoundingDeveloperCompensationSplitter420.sol",
+      "name": "FoundingDeveloperCompensationSplitter420",
+      "boundary": "Indirect opt-in atomic receipt callback",
+      "functions": [
+        "isFoundingCompensationSplitter420",
+        "recordVaultTokenCompensation"
+      ],
+      "events": [
+        "FounderTokenCompensationCredited"
+      ],
+      "gitBlob": "391f1f77d38a1d1aa3f8e52eeb904281a18814d1"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryDisbursementRegistry420.sol",
+      "name": "TreasuryDisbursementRegistry420",
+      "boundary": "Indirect disbursement state owner; no LIFTd spending authority",
+      "functions": [
+        "canonicalId",
+        "disbursement",
+        "schedule",
+        "markExecuted",
+        "cancel"
+      ],
+      "events": [
+        "DisbursementScheduled",
+        "DisbursementExecuted",
+        "DisbursementCancelled"
+      ],
+      "gitBlob": "d54e53b3bd6409d241030208c5045c60d537762e"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryAuthorization420.sol",
+      "name": "TreasuryAuthorization420",
+      "boundary": "Indirect scoped payout capability",
+      "functions": [
+        "scopeForDisbursement",
+        "isDisbursementAuthorized"
+      ],
+      "events": [],
+      "gitBlob": "68e6112f6134b39c55c929ade49afcf2fc30e65e"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryReleaseExecutor420.sol",
+      "name": "TreasuryReleaseExecutor420",
+      "boundary": "Indirect canonical release/operation receipt, not LIFTd executor",
+      "functions": [
+        "operationId",
+        "preview",
+        "execute"
+      ],
+      "events": [
+        "VaultReleaseCommitted"
+      ],
+      "gitBlob": "62d4461836d1bea3349790fcca83bc157ed52848"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+      "name": "IProtocolRegistry420",
+      "boundary": "Frozen discovery interface",
+      "functions": [
+        "resolve",
+        "isActive",
+        "runtimeCodeHash",
+        "component",
+        "supportsVersion"
+      ],
+      "events": [
+        "ComponentRegistered",
+        "ComponentLifecycleChanged"
+      ],
+      "gitBlob": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IGenesisResident420.sol",
+      "name": "IGenesisResident420",
+      "boundary": "Frozen resident identity interface",
+      "functions": [
+        "componentId",
+        "protocolVersion",
+        "registry"
+      ],
+      "events": [],
+      "gitBlob": "4b16d2915d2f183e39a1de56dfb39600c752e212"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol",
+      "name": "ICapabilityRegistry420",
+      "boundary": "Frozen capability view interface",
+      "functions": [
+        "grant",
+        "isAuthorized"
+      ],
+      "events": [
+        "CapabilityGranted",
+        "CapabilityRevoked"
+      ],
+      "gitBlob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICapabilityRegistryExtended420.sol",
+      "name": "ICapabilityRegistryExtended420",
+      "boundary": "Operational grant/revocation/consumption extension",
+      "functions": [
+        "activeGrantId",
+        "consume",
+        "revokeGrant"
+      ],
+      "events": [
+        "CapabilityConsumed"
+      ],
+      "gitBlob": "5b00a3c274d043d17c1af23d7be2016c23f8fb2c"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IReplayProtection420.sol",
+      "name": "IReplayProtection420",
+      "boundary": "Frozen read-only replay interface",
+      "functions": [
+        "nonce",
+        "isConsumed",
+        "objectDomain"
+      ],
+      "events": [],
+      "gitBlob": "a6337df8b89117e4ee629d4b72bfcc349e51d395"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IReplayConsumer420.sol",
+      "name": "IReplayConsumer420",
+      "boundary": "Mutable companion, distinct from frozen view",
+      "functions": [
+        "consume"
+      ],
+      "events": [],
+      "gitBlob": "1dee1850bb0d9fffd65b9f02efc48602691e1b7f"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ISystemSafety420.sol",
+      "name": "ISystemSafety420",
+      "boundary": "Indirect safety authority enforced by Pay resident",
+      "functions": [],
+      "events": [],
+      "gitBlob": "6e05c25a8c702b94484c3e66cc2ee0dc19d7763a"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IChainContext420.sol",
+      "name": "IChainContext420",
+      "boundary": "Indirect chain identity",
+      "functions": [],
+      "events": [],
+      "gitBlob": "6957b819f3044b210ebfb1d2996a1a3cbaadd62d"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICanonicalAssetRegistry420.sol",
+      "name": "ICanonicalAssetRegistry420",
+      "boundary": "Indirect canonical settlement asset",
+      "functions": [],
+      "events": [],
+      "gitBlob": "eb479b0a34f8e3123b5534efbf92558e805a941f"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IAssetCapabilities420.sol",
+      "name": "IAssetCapabilities420",
+      "boundary": "Indirect settlement asset capabilities",
+      "functions": [],
+      "events": [],
+      "gitBlob": "672c4ed914a97615f7ef2eea1e3204a033cb78f2"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ISettlementHealth420.sol",
+      "name": "ISettlementHealth420",
+      "boundary": "Indirect settlement health",
+      "functions": [],
+      "events": [],
+      "gitBlob": "a0d561a85663918b05389f0fb8eafab2985592e5"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IGovernanceAuthority420.sol",
+      "name": "IGovernanceAuthority420",
+      "boundary": "Indirect governance authorization",
+      "functions": [],
+      "events": [],
+      "gitBlob": "baa8cf11b2a670281e99699c12bf483a9b24f727"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IPauseRegistry420.sol",
+      "name": "IPauseRegistry420",
+      "boundary": "Indirect pause state",
+      "functions": [],
+      "events": [],
+      "gitBlob": "7c04463e4a524b54bf2f835804afc88b030eb828"
+    }
+  ],
+  "identifierLibraries": [
+    {
+      "path": "contracts/src/pay/PayIds420.sol",
+      "gitBlob": "e2f57982cbfddf9cf39ad2be38e5e5262791ddf9",
+      "constants": [
+        {
+          "name": "INVOICE_REGISTRY",
+          "preimage": "420/APP/420PAY/INVOICE_REGISTRY"
+        },
+        {
+          "name": "PAYMENT_REGISTRY",
+          "preimage": "420/APP/420PAY/PAYMENT_REGISTRY"
+        },
+        {
+          "name": "MERCHANT_REGISTRY",
+          "preimage": "420/APP/420PAY/MERCHANT_REGISTRY"
+        },
+        {
+          "name": "PAYMENT_ROUTER",
+          "preimage": "420/APP/420PAY/PAYMENT_ROUTER"
+        },
+        {
+          "name": "SETTLEMENT_ROUTER",
+          "preimage": "420/APP/420PAY/SETTLEMENT_ROUTER"
+        },
+        {
+          "name": "REFUND_MANAGER",
+          "preimage": "420/APP/420PAY/REFUND_MANAGER"
+        },
+        {
+          "name": "GAS_SPONSOR",
+          "preimage": "420/APP/420PAY/GAS_SPONSOR"
+        },
+        {
+          "name": "SETTLEMENT_ADAPTER",
+          "preimage": "420/APP/420PAY/SETTLEMENT_ADAPTER"
+        },
+        {
+          "name": "SWAP_HEALTH_ADAPTER",
+          "preimage": "420/APP/420PAY/SWAP_HEALTH_ADAPTER"
+        },
+        {
+          "name": "NATIVE_QUOTE_SOURCE",
+          "preimage": "420/APP/420PAY/NATIVE_QUOTE_SOURCE"
+        },
+        {
+          "name": "ACTION_CONFIGURE",
+          "preimage": "420/PAY/ACTION/CONFIGURE"
+        },
+        {
+          "name": "ACTION_CREATE_INVOICE",
+          "preimage": "420/PAY/ACTION/CREATE_INVOICE"
+        },
+        {
+          "name": "ACTION_MARK_PAID",
+          "preimage": "420/PAY/ACTION/MARK_PAID"
+        },
+        {
+          "name": "ACTION_SETTLE",
+          "preimage": "420/PAY/ACTION/SETTLE"
+        },
+        {
+          "name": "ACTION_REFUND",
+          "preimage": "420/PAY/ACTION/REFUND"
+        },
+        {
+          "name": "ACTION_SPONSOR",
+          "preimage": "420/PAY/ACTION/SPONSOR"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/pay/ReplayDomainIds420.sol",
+      "gitBlob": "0f65b4bf07f1f405d4c72e5e2af2c90f4abca3bb",
+      "constants": [
+        {
+          "name": "PAY_SETTLEMENT",
+          "preimage": "420/PAY/REPLAY/SETTLEMENT/V1"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationIds420.sol",
+      "gitBlob": "90266268f64464dbe826ad4a2d7f067224992693",
+      "constants": [
+        {
+          "name": "COMPONENT_DEVELOPMENT_COMPENSATION",
+          "preimage": "420/REVENUE/DEVELOPMENT_COMPENSATION/COMPONENT/V1"
+        },
+        {
+          "name": "ACTION_CONTRIBUTE_REVENUE",
+          "preimage": "420/REVENUE/DEVELOPMENT_COMPENSATION/ACTION/CONTRIBUTE/V1"
+        },
+        {
+          "name": "BENEFICIARY_420_INTEGRATED_LABS",
+          "preimage": "420/REVENUE/BENEFICIARY/420_INTEGRATED_LABS/V1"
+        },
+        {
+          "name": "POLICY_APPLICATION_REVENUE_V1",
+          "preimage": "420/REVENUE/POLICY/APPLICATION_REVENUE/V1"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryIds420.sol",
+      "gitBlob": "c5da6aef38bb6f9d5b78905c27896b1de0a79543",
+      "constants": [
+        {
+          "name": "COMPONENT_TREASURY",
+          "preimage": "420/TREASURY/COMPONENT/V1"
+        },
+        {
+          "name": "ACTION_EXECUTE_DISBURSEMENT",
+          "preimage": "420/TREASURY/ACTION/EXECUTE_DISBURSEMENT/V1"
+        },
+        {
+          "name": "ACTION_CANCEL_DISBURSEMENT",
+          "preimage": "420/TREASURY/ACTION/CANCEL_DISBURSEMENT/V1"
+        },
+        {
+          "name": "BUDGET_PROTOCOL",
+          "preimage": "420/TREASURY/BUDGET/PROTOCOL/V1"
+        },
+        {
+          "name": "BUDGET_DEVELOPMENT",
+          "preimage": "420/TREASURY/BUDGET/DEVELOPMENT/V1"
+        },
+        {
+          "name": "BUDGET_SECURITY",
+          "preimage": "420/TREASURY/BUDGET/SECURITY/V1"
+        },
+        {
+          "name": "BUDGET_COMMUNITY",
+          "preimage": "420/TREASURY/BUDGET/COMMUNITY/V1"
+        },
+        {
+          "name": "BUDGET_ECOSYSTEM",
+          "preimage": "420/TREASURY/BUDGET/ECOSYSTEM/V1"
+        },
+        {
+          "name": "BUDGET_EMERGENCY",
+          "preimage": "420/TREASURY/BUDGET/EMERGENCY/V1"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/libraries/GenesisInterfaceIds420.sol",
+      "gitBlob": "4ce94439faaf6a66aa72772b5caa415f85150e4e",
+      "constants": [
+        {
+          "name": "PROTOCOL_REGISTRY",
+          "preimage": "420/APP/PROTOCOL_REGISTRY"
+        },
+        {
+          "name": "CANONICAL_ASSET_REGISTRY",
+          "preimage": "420/APP/CANONICAL_ASSET_REGISTRY"
+        },
+        {
+          "name": "GOVERNANCE_AUTHORITY",
+          "preimage": "420/APP/GOVERNANCE_AUTHORITY"
+        },
+        {
+          "name": "PAUSE_REGISTRY",
+          "preimage": "420/APP/PAUSE_REGISTRY"
+        },
+        {
+          "name": "HEALTH_REGISTRY",
+          "preimage": "420/APP/HEALTH_REGISTRY"
+        },
+        {
+          "name": "ORACLE",
+          "preimage": "420/APP/ORACLE"
+        },
+        {
+          "name": "IDENTITY_CREDENTIALS",
+          "preimage": "420/APP/IDENTITY_CREDENTIALS"
+        },
+        {
+          "name": "NAMES",
+          "preimage": "420/APP/NAMES"
+        },
+        {
+          "name": "SETTLEMENT_HEALTH",
+          "preimage": "420/APP/SETTLEMENT_HEALTH"
+        },
+        {
+          "name": "CAPABILITY_REGISTRY",
+          "preimage": "420/APP/CAPABILITY_REGISTRY"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/libraries/AppDependencyIds420.sol",
+      "gitBlob": "5e3b665ce25427b23ef5d9cf6dfc2d24a35bed0e",
+      "constants": [
+        {
+          "name": "FEE_QUOTE",
+          "preimage": "420/APP/FEE_QUOTE"
+        },
+        {
+          "name": "SYSTEM_SAFETY",
+          "preimage": "420/APP/SYSTEM_SAFETY"
+        },
+        {
+          "name": "REPLAY_PROTECTION",
+          "preimage": "420/APP/REPLAY_PROTECTION"
+        },
+        {
+          "name": "RISK_LIMITS",
+          "preimage": "420/APP/RISK_LIMITS"
+        },
+        {
+          "name": "ASSET_CAPABILITIES",
+          "preimage": "420/APP/ASSET_CAPABILITIES"
+        },
+        {
+          "name": "METADATA_COMMITMENT",
+          "preimage": "420/APP/METADATA_COMMITMENT"
+        },
+        {
+          "name": "CHAIN_CONTEXT",
+          "preimage": "420/APP/CHAIN_CONTEXT"
+        }
+      ]
+    },
+    {
+      "path": "contracts/src/libraries/CapabilityIds420.sol",
+      "gitBlob": "b5ddac414ba768f6e694aa4f7c29971867a58677",
+      "constants": [
+        {
+          "name": "PAY_SETTLE",
+          "preimage": "420/APP/CAP/PAY_SETTLE"
+        },
+        {
+          "name": "PAY_REFUND",
+          "preimage": "420/APP/CAP/PAY_REFUND"
+        },
+        {
+          "name": "BRIDGE_VERIFY",
+          "preimage": "420/APP/CAP/BRIDGE_VERIFY"
+        },
+        {
+          "name": "BRIDGE_COMPLETE",
+          "preimage": "420/APP/CAP/BRIDGE_COMPLETE"
+        },
+        {
+          "name": "ORACLE_PUBLISH",
+          "preimage": "420/APP/CAP/ORACLE_PUBLISH"
+        },
+        {
+          "name": "TREASURY_SPEND",
+          "preimage": "420/APP/CAP/TREASURY_SPEND"
+        },
+        {
+          "name": "AI_JOB_SETTLE",
+          "preimage": "420/APP/CAP/AI_JOB_SETTLE"
+        },
+        {
+          "name": "REGISTRY_UPDATE",
+          "preimage": "420/APP/CAP/REGISTRY_UPDATE"
+        },
+        {
+          "name": "SESSION_EXECUTE",
+          "preimage": "420/APP/CAP/SESSION_EXECUTE"
+        },
+        {
+          "name": "GAS_SPONSOR",
+          "preimage": "420/APP/CAP/GAS_SPONSOR"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    "contracts/test/PayAudit3Lifecycle420.t.sol",
+    "contracts/test/PayAudit4SettlementAndAccounting420.t.sol",
+    "contracts/test/PaymentGenesisIntegration420.t.sol",
+    "contracts/test/PaymentAtomicSettlement420.t.sol",
+    "contracts/test/ReplayProtectionConsumer420.t.sol",
+    "contracts/test/PayAudit6DeploymentPackage420.t.sol",
+    "contracts/test/WalletAuthorizationBoundaries420.t.sol",
+    "contracts/test/DevelopmentCompensationVault420.t.sol",
+    "contracts/test/DevelopmentCompensationAdversarial420.t.sol",
+    "contracts/test/DevelopmentCompensationGenesis420.t.sol",
+    "contracts/test/liftd/R03CanonicalCompatibility.t.sol"
+  ],
+  "genesis": {
+    "canonicalAddresses": "contracts/config/genesis-canonical-addresses.json",
+    "applicationManifest": "config/genesis-applications.json",
+    "registryAnchor": "0x0000000000000000000000000000000000000434",
+    "registryResolved": [
+      "PaymentRouter420",
+      "SmartAccountFactory420",
+      "CapabilityRegistry420"
+    ],
+    "paymentEnum": [
+      "NONE",
+      "SUBMITTED",
+      "INCLUDED",
+      "CERTIFIED",
+      "FINALIZED",
+      "SETTLED",
+      "REFUNDED",
+      "PARTIALLY_REFUNDED",
+      "FAILED"
+    ]
+  },
+  "wallet": {
+    "sdk": "packages/420-sdk/src/wallet.ts",
+    "sdkEntry": "packages/420-sdk/src/index.ts",
+    "keccak": "wallet/web/core/keccak.js",
+    "calls": [
+      "connect",
+      "discoverSmartAccount",
+      "prepareSession",
+      "sdk.contract",
+      "sdk.rpc"
+    ],
+    "excluded": [
+      "sendPreparedSession",
+      "confirmSession"
+    ]
+  },
+  "vault": {
+    "basis": "positive adjusted collected platform commission; canonical asset-unit valuation is supplied by authorized Pay/Treasury owner, never inferred from CAD cents",
+    "bps": 1000,
+    "denominator": 10000,
+    "rounding": "floor; zero transfer rejected; uint256 checked multiplication",
+    "policy": "420/REVENUE/POLICY/APPLICATION_REVENUE/V1",
+    "replay": "source + sourceApplicationId + revenueRef; ABI dynamic string domain",
+    "status": "UNAUTHORIZED_PROJECTION_ONLY"
+  }
+}

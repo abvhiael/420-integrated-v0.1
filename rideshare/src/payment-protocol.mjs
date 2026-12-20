@@ -39,7 +39,7 @@ export async function prepareWalletPayment({wallet,intent,sessionKey,consent,exp
  // Snapshot the immutable signed intent across asynchronous Wallet and RPC calls.
  const bound=Object.freeze({...intent});
  validateIntent(bound,{chainId:bound.chainId,merchant:bound.merchant,asset:bound.asset,payRouter:bound.target});
- address(sessionKey);
+ address(typeof sessionKey==='string'?sessionKey.toLowerCase():sessionKey);
  if(consent!==true)throw new AuthError('WALLET_CONSENT_REQUIRED',403);
  if(!wallet||typeof wallet.connect!=='function'||typeof wallet.discoverSmartAccount!=='function'||
     typeof wallet.prepareSession!=='function'||typeof wallet.sdk?.contract!=='function')fail();

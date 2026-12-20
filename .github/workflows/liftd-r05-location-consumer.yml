@@ -1,0 +1,61 @@
+name: LIFTd R05 Location and Eligibility Consumer
+on:
+  push:
+    branches: ['build/liftd-r05-location-20261220']
+    paths:
+      - 'rideshare/src/location.mjs'
+      - 'rideshare/src/http.mjs'
+      - 'rideshare/src/application-composition.mjs'
+      - 'rideshare/src/eligibility.mjs'
+      - 'rideshare/web/location-providers.mjs'
+      - 'rideshare/web/app.mjs'
+      - 'rideshare/web/driver-trip-api.mjs'
+      - 'rideshare/web/driver-trip-policy.mjs'
+      - 'rideshare/web/driver-trip-controller.mjs'
+      - 'rideshare/web/driver-trip-view.mjs'
+      - 'rideshare/web/pickup-controller.mjs'
+      - 'rideshare/web/pickup-view.mjs'
+      - 'rideshare/test/location.test.mjs'
+      - 'rideshare/test/eligibility.test.mjs'
+      - 'rideshare/web/test/location-providers.test.mjs'
+      - 'rideshare/web/test/pickup-policy.test.mjs'
+      - 'rideshare/web/test/pickup-view-static.test.mjs'
+      - 'rideshare/web/test/driver-trip-controls.test.mjs'
+      - '.github/workflows/liftd-r05-location-consumer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: LIFTd-R05-Location-and-Eligibility-Consumer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p liftd-r05-consumer
+          printf '%s\n' "$GITHUB_SHA" > liftd-r05-consumer/commit.txt
+          for file in rideshare/src/location.mjs rideshare/src/http.mjs rideshare/src/application-composition.mjs rideshare/src/eligibility.mjs rideshare/web/location-providers.mjs rideshare/web/app.mjs rideshare/web/driver-trip-api.mjs rideshare/web/driver-trip-policy.mjs rideshare/web/driver-trip-controller.mjs rideshare/web/driver-trip-view.mjs rideshare/web/pickup-controller.mjs rideshare/web/pickup-view.mjs; do node --check "$file"; done
+          node --test rideshare/test/location.test.mjs rideshare/test/eligibility.test.mjs rideshare/web/test/location-providers.test.mjs rideshare/web/test/pickup-policy.test.mjs rideshare/web/test/pickup-view-static.test.mjs rideshare/web/test/driver-trip-controls.test.mjs | tee liftd-r05-consumer/tests.log
+      - name: Checksum qualification evidence
+        if: always()
+        run: |
+          cd liftd-r05-consumer
+          sha256sum commit.txt *.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r05-consumer-${{ github.sha }}
+          path: liftd-r05-consumer/
+          if-no-files-found: error

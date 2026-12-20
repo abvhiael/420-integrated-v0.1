@@ -10,7 +10,7 @@ import {createTripService} from '../../src/service.mjs';
 import {createHttpHandler} from '../../src/http.mjs';
 assert.ok(process.env.LIFTD_DATABASE_URL,'Real PostgreSQL mandatory');
 const owner=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL});
-let pool,tripStore,privateStore,locationService,service,handler,now=100,revoked=false,transportRevoked=false,role='rider',subject='rider_1';
+let pool,tripStore,privateStore,locationService,service,handler,now=100,revoked=false,transportRevoked=false,role='rider',subject='rider_1',routeRevision=1,providerDown=false;
 const encryptionKey=randomBytes(32);let sequence=0;
 const cid=()=>`location_${process.pid}_${++sequence}`;
 const pairs=Array.from({length:6},()=>generateKeyPairSync('rsa',{modulusLength:2048}));
@@ -32,16 +32,23 @@ before(async()=>{
   await owner.query('GRANT INSERT ON liftd.events,liftd.commands TO liftd_location_runtime');
   const url=new URL(process.env.LIFTD_DATABASE_URL);url.username='liftd_location_runtime';url.password='location_fixture';
   pool=createDatabasePool({connectionString:url.href});tripStore=createPostgresTripStore(pool);
-  privateStore=createPrivateLocationStore(pool,{keys:{v1:encryptionKey},activeKey:'v1',retentionSeconds:100,clock:()=>now});
+
   const auth=createAuthenticator({identity:roots[0],sessionAuthority:roots[1],clock:()=>now,resolveSession:transport(1,'liftd_session_status',r=>({
     sub:r.subject,nonce:r.nonce,tokenDigest:r.tokenDigest,accountId:r.accountId,sessionId:r.sessionId,deviceId:r.deviceId,recoveryEpoch:0,
     active:!revoked,deviceActive:true,tokenActive:true,grants:[{role,resource:role==='rider'?`account:${r.subject}`:'trip:integrated_trip',
       actions:role==='rider'?['route.prepare','trip.create']:role==='operator'?['trip.assign']:['trip.read','trip.arrive','trip.start','trip.complete'],expiresAt:now+30,revoked:false},
       ...(role==='rider'?[{role:'rider',resource:'trip:integrated_trip',actions:['trip.read','trip.cancel'],expiresAt:now+30,revoked:false}]:[])]}))});
-  const routingAdapter=createLocationRoutingAdapter({authority:roots[2],clock:()=>now,resolveRoute:transport(2,'liftd_location_route',r=>({sub:r.riderId,nonce:r.nonce,
-    routeRef:r.routeRef,pointsDigest:r.pointsDigest,provider:'fixture_provider',provenanceRef:'scope_1',revision:1,distanceMeters:1800,durationSeconds:500,
-    country:'CA',region:'BC',municipality:'Vancouver',service:'liftd-passenger',airport:false,crossBoundary:false,available:true,ambiguous:false}))});
-  locationService=createLocationService({authenticator:auth,tripStore,privateStore,routingAdapter,clock:()=>now});
+  const routingAdapter=createLocationRoutingAdapter({authority:roots[2],clock:()=>now,resolveRoute:async input=>{
+    if(providerDown)throw Error('provider unavailable');
+    const r=input.request??input;
+    if(input.operation==='lookup')return jwt(2,{purpose:'liftd_location_lookup',sub:r.riderId,nonce:r.nonce,queryDigest:r.queryDigest,results:[{label:'Fixture pickup',latitude:49.282731,longitude:-123.120739,precision:'exact',source:'place'}]});
+    const fields={purpose:input.operation==='navigation'?'liftd_location_navigation':'liftd_location_route',sub:r.riderId,nonce:r.nonce,
+      routeRef:r.routeRef,pointsDigest:r.pointsDigest,provider:'fixture_provider',provenanceRef:'scope_1',revision:routeRevision,distanceMeters:1800,durationSeconds:500,
+      country:'CA',region:'BC',municipality:'Vancouver',service:'liftd-passenger',airport:false,crossBoundary:false,available:true,ambiguous:false};
+    return jwt(2,{...fields,...(input.operation==='navigation'?{points:[{latitude:r.origin.latitude,longitude:r.origin.longitude},{latitude:r.destination.latitude,longitude:r.destination.longitude}]}:{})});
+  }});
+  privateStore=createPrivateLocationStore(pool,{keys:{v1:encryptionKey},activeKey:'v1',retentionSeconds:100,verifyRoute:routingAdapter.resolve,clock:()=>now});
+  locationService=createLocationService({authenticator:auth,tripStore,privateStore,routingAdapter,clock:()=>now,verifyDriver:(trip,principal)=>eligibilityAdapter.admissionFor(trip,{action:'start',expectedRevision:trip.revision},principal)});
   const eligibilityAdapter=createEligibilityAdapter({driverRegistry:roots[3],vehicleRegistry:roots[4],transportAuthority:roots[5],clock:()=>now,
     routeScopeFor:locationService.routeScopeFor,
     resolveDriver:transport(3,'liftd_driver_registry',r=>({...r,sub:r.driverId,accountId:'driver_account',recordRef:'driver_record',revision:1,active:true,suspended:false})),
@@ -52,6 +59,8 @@ before(async()=>{
 });
 after(async()=>{await pool?.end();await owner.end();});
 test('signed Location, Identity, registry and eligibility integrate with atomic PostgreSQL trip binding',async()=>{
+  const lookup=await handler(new Request('https://liftd.example/v1/rideshare/location/lookup',{method:'POST',headers:{authorization:'Bearer '+access(),'content-type':'application/json'},body:JSON.stringify({riderId:'rider_1',query:'Fixture pickup'})}));
+  assert.equal(lookup.status,200);assert.equal(lookup.headers.get('cache-control'),'no-store');assert.equal((await lookup.json())[0].label,'Fixture pickup');
   const descriptor=await locationService.prepare(access(),input(cid()));
   assert.equal('pickup' in descriptor,false);assert.equal(descriptor.precision,'municipality');
   await service.create(access(),{id:'integrated_trip',routeRef:descriptor.routeRef,riderId:'rider_1',commandId:cid()});
@@ -60,6 +69,11 @@ test('signed Location, Identity, registry and eligibility integrate with atomic 
   await service.transition(access(),'integrated_trip',{action:'assign',expectedRevision:0,driverId:'driver_1',vehicleId:'vehicle_1',commandId:cid()});
   await assert.rejects(()=>locationService.coordinates(access(),'integrated_trip'),e=>e.code==='PERMISSION_DENIED');
   role='driver';subject='driver_1';assert.equal((await locationService.coordinates(access(),'integrated_trip')).passengerCount,2);
+  const nav=await handler(new Request('https://liftd.example/v1/rideshare/trips/integrated_trip/navigation',{headers:{authorization:'Bearer '+access()}}));
+  assert.equal(nav.status,200);assert.equal(nav.headers.get('cache-control'),'no-store');const handoff=await nav.json();assert.equal(handoff.tripRevision,1);assert.equal(handoff.routeRevision,1);assert.equal(handoff.points[0].latitude,49.282731);assert.equal('url' in handoff,false);
+  providerDown=true;await assert.rejects(()=>locationService.navigation(access(),'integrated_trip'));providerDown=false;
+  routeRevision=2;await assert.rejects(()=>locationService.navigation(access(),'integrated_trip'),{code:'STALE_ROUTE'});routeRevision=1;
+  transportRevoked=true;await assert.rejects(()=>locationService.navigation(access(),'integrated_trip'),{code:'TRANSPORT_INELIGIBLE'});transportRevoked=false;
   await service.transition(access(),'integrated_trip',{action:'arrive',expectedRevision:1,commandId:cid()});
   transportRevoked=true;
   await assert.rejects(()=>service.transition(access(),'integrated_trip',{action:'start',expectedRevision:2,commandId:cid()}),e=>e.code==='TRANSPORT_INELIGIBLE');
@@ -112,4 +126,10 @@ test('HTTP private coordinates are no-store; unauthenticated and terminal-driver
   assert.equal(unauthenticated.status,401);assert.equal(unauthenticated.headers.get('cache-control'),'no-store');
   const expired=await handler(new Request('https://liftd.example/v1/rideshare/trips/integrated_trip/coordinates',{headers:{authorization:`Bearer ${access()}`}}));
   assert.equal(expired.status,403);
+});
+
+test('concurrent identical route commands reuse the same opaque route reference; stale revision cannot bind',async()=>{
+ role='rider';subject='rider_1';now=100;const key=cid();
+ const [a,b]=await Promise.all([locationService.prepare(access(),input(key)),locationService.prepare(access(),input(key))]);assert.deepEqual(a,b);
+ routeRevision=2;const tripId=cid();try{await assert.rejects(()=>service.create(access(),{id:tripId,routeRef:a.routeRef,riderId:'rider_1',commandId:cid()}),{code:'STALE_ROUTE'});assert.equal(await tripStore.get(tripId),undefined)}finally{routeRevision=1}
 });

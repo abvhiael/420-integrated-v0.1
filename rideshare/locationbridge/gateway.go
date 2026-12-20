@@ -75,10 +75,11 @@ func strict(raw []byte,out any)error{
  d:=json.NewDecoder(strings.NewReader(string(raw)));d.DisallowUnknownFields()
  if e:=d.Decode(out);e!=nil{return e};if d.Decode(new(any))!=io.EOF{return denied};return nil
 }
-type Gateway struct{adapter *providers.Adapter; boundary *Boundary; key *rsa.PrivateKey; issuer,kid,credential string; provenanceKey []byte; now func()time.Time}
-func NewGateway(adapter *providers.Adapter,b *Boundary,key *rsa.PrivateKey,issuer,kid,credential string,provenanceKey []byte)(*Gateway,error){
+type Gateway struct{adapter *providers.Adapter; boundary *Boundary; key *rsa.PrivateKey; issuer,kid,credential string; provenanceKey []byte; now func()time.Time; health func(context.Context)error}
+func NewGateway(adapter *providers.Adapter,b *Boundary,key *rsa.PrivateKey,issuer,kid,credential string,provenanceKey []byte,health ...func(context.Context)error)(*Gateway,error){
  if adapter==nil||b==nil||key==nil||key.N.BitLen()<2048||key.Validate()!=nil||issuer==""||!opaque.MatchString(kid)||len(credential)<32||len(provenanceKey)!=32{return nil,denied}
- return &Gateway{adapter:adapter,boundary:b,key:key,issuer:issuer,kid:kid,credential:credential,provenanceKey:append([]byte(nil),provenanceKey...),now:time.Now},nil
+ var probe func(context.Context)error;if len(health)>1{return nil,denied};if len(health)==1{probe=health[0]}
+ return &Gateway{adapter:adapter,boundary:b,key:key,issuer:issuer,kid:kid,credential:credential,provenanceKey:append([]byte(nil),provenanceKey...),now:time.Now,health:probe},nil
 }
 func (g *Gateway) jwt(subject,purpose string,payload any)(string,error){
  data,e:=json.Marshal(payload);if e!=nil{return "",denied};var claims map[string]any;if json.Unmarshal(data,&claims)!=nil{return "",denied}
@@ -130,7 +131,7 @@ func (g *Gateway) lookup(ctx context.Context,r LookupRequest)(string,error){
 func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff")
  if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")),[]byte("Bearer "+g.credential))!=1||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""{w.WriteHeader(403);return}
- if r.Method=="GET"&&r.URL.Path=="/internal/ready"{if g.adapter.Ready(r.Context())!=nil{w.WriteHeader(503);return};w.Header().Set("Content-Type","application/json");io.WriteString(w,"{\"ready\":true}");return}
+ if r.Method=="GET"&&r.URL.Path=="/internal/ready"{if g.adapter.Ready(r.Context())!=nil||g.health==nil||g.health(r.Context())!=nil{w.WriteHeader(503);return};w.Header().Set("Content-Type","application/json");io.WriteString(w,"{\"ready\":true}");return}
  if r.Method!="POST"||r.URL.Path!="/v1/liftd/location"||r.URL.RawQuery!=""||r.Header.Get("Content-Type")!="application/json"{w.WriteHeader(404);return}
  raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,8192));if e!=nil{w.WriteHeader(413);return}
  var envelope struct{Operation string `json:"operation"`; Request json.RawMessage `json:"request"`}

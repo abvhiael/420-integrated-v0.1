@@ -1,4 +1,4 @@
-import {randomBytes, createHash,createCipheriv,createDecipheriv} from 'node:crypto';
+import {randomBytes, createHash,createHmac,createCipheriv,createDecipheriv} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {VANCOUVER_SCOPE} from './eligibility.mjs';
@@ -82,7 +82,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
   return Object.freeze({
     async existingRouteRef(principal,commandId,payload){
       const prior=(await pool.query('SELECT * FROM liftd.private_locations WHERE rider_id=$1 AND command_id=$2',[principal.subject,commandId])).rows[0];
-      if(!prior)return null;
+      if(!prior)return createHmac('sha256',pinned.get(activeKey)).update(canonical(['liftd-location-route-ref-v1',principal.subject,principal.accountId,commandId])).digest('base64url');
       if(prior.account_id!==principal.accountId||canonical(decrypt(prior))!==canonical(payload))fail('IDEMPOTENCY_CONFLICT',409);
       return prior.route_ref;
     },

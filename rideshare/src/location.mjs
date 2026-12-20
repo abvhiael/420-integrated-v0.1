@@ -1,5 +1,5 @@
 import {randomBytes, createHash,createCipheriv,createDecipheriv} from 'node:crypto';
-import {AuthError,record,createAuthorityVerifier} from './auth.mjs';
+import {samePrincipal,AuthError,record,createAuthorityVerifier} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {VANCOUVER_SCOPE} from './eligibility.mjs';
 const id=v=>typeof v==='string' && /^[A-Za-z0-9_-]{1,128}$/.test(v);
@@ -81,7 +81,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
         await guard();
         await client.query('INSERT INTO liftd.private_locations(route_ref,rider_id,account_id,command_id,expires_at,sealed,descriptor) VALUES($1,$2,$3,$4,$5,$6,$7)',
           [row.route_ref,row.rider_id,row.account_id,commandId,row.expires_at,sealed,descriptor]);
-        await client.query('COMMIT');return Object.freeze({...descriptor,expiresAt:row.expires_at});
+        await guard();await client.query('COMMIT');return Object.freeze({...descriptor,expiresAt:row.expires_at});
       } catch(error) {if(client){try{await client.query('ROLLBACK');}catch{}}if(error instanceof AuthError)throw error;fail('PRIVATE_LOCATION_UNAVAILABLE',503);}
       finally{client?.release();}
     },
@@ -126,7 +126,7 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
       const routeRef=randomBytes(24).toString('base64url');
       const result=await routingAdapter.resolve(routeRef,principal.subject,payload);
       const guard=async()=>{const fresh=await authenticator.authorize(token,permission);current(fresh);
-        if(fresh.subject!==principal.subject||fresh.accountId!==principal.accountId||fresh.role!=='rider')fail('LOCATION_SCOPE_DENIED');};
+        if(!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');};
       return privateStore.save(principal,input.commandId,payload,result.descriptor,guard);
     },
     async coordinates(token,tripId) {

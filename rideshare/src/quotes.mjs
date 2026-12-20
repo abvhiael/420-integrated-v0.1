@@ -1,5 +1,5 @@
 import {randomBytes} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 import {quoteAmounts,quoteHash,CANCELLATION_POLICY} from './fare.mjs';
@@ -10,7 +10,7 @@ export function createQuoteService({pool,authenticator,locationService,privateSt
   const time=()=>{const now=clock();if(!Number.isSafeInteger(now)||now<0||now>Number.MAX_SAFE_INTEGER-300)fail('CLOCK_UNAVAILABLE',503);return now;};
   const auth=async(token,action,rider,prior)=>{
     const p=await authenticator.authorize(token,{action,resource:`account:${rider}`});
-    if(p.role!=='rider'||p.subject!==rider||(prior&&p.accountId!==prior.accountId)||time()>=p.expiresAt)fail('QUOTE_SCOPE_DENIED',403);return p;
+    if(p.role!=='rider'||p.subject!==rider||(prior&&!samePrincipal(p,prior))||time()>=p.expiresAt)fail('QUOTE_SCOPE_DENIED',403);return p;
   };
   const read=async(client,quoteId)=>{if(!id(quoteId))fail('INVALID_REQUEST',400);const row=(await client.query('SELECT * FROM liftd.fare_quotes WHERE quote_id=$1',[quoteId])).rows[0];
     if(!row)fail('QUOTE_UNAVAILABLE',404);if(quoteHash(row.payload)!==row.quote_hash)fail('QUOTE_CORRUPT',503);return {...row.payload,quoteHash:row.quote_hash};};

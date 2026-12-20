@@ -50,7 +50,7 @@ export function createPostgresTripStore(pool) {
       const snapshot = result.rows[0].snapshot; publicView(snapshot); return Object.freeze(snapshot);
     } catch (error) {if (error instanceof AuthError) throw error; fail('DATABASE_UNAVAILABLE', 503);}
   }
-  async function execute({actorId, commandId, tripId, action, request, guard, afterWrite, beforeLock}, produce) {
+  async function execute({actorId, commandId, tripId, action, request, guard, commitGuard=async()=>{}, afterWrite, beforeLock}, produce) {
     if (![actorId, commandId, tripId].every(id) || !['create','assign','arrive','start','complete','cancel','expire','safety_resolve','offer_reject'].includes(action) ||
       typeof produce !== 'function' || typeof guard !== 'function') fail('INVALID_REQUEST', 400);
     const requestHash = hash({tripId, action, request});
@@ -66,7 +66,7 @@ export function createPostgresTripStore(pool) {
       const prior = await client.query('SELECT request_hash,result FROM liftd.commands WHERE actor_id=$1 AND command_id=$2', [actorId, commandId]);
       if (prior.rows.length) {
         if (prior.rows[0].request_hash !== requestHash) fail('IDEMPOTENCY_CONFLICT');
-        await client.query('COMMIT'); committed = true;
+        await guard();await client.query('COMMIT'); committed = true;
         return Object.freeze(prior.rows[0].result);
       }
       if(beforeLock) await beforeLock(client,tripId);
@@ -91,7 +91,7 @@ export function createPostgresTripStore(pool) {
         [tripId, next.revision, actorId, commandId, action, next, event.previous_hash, eventHash(event)]);
       await client.query('INSERT INTO liftd.commands(actor_id,command_id,request_hash,trip_id,revision,result) VALUES($1,$2,$3,$4,$5,$6)',
         [actorId, commandId, requestHash, tripId, next.revision, next]);
-      await client.query('COMMIT'); committed = true; return Object.freeze(next);
+      await commitGuard();await client.query('COMMIT'); committed = true; return Object.freeze(next);
     } catch (error) {
       if (client && !committed) {try {await client.query('ROLLBACK');} catch {}}
       if (error instanceof AuthError || error?.name === 'TripError') throw error;

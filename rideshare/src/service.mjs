@@ -1,4 +1,4 @@
-import {AuthError, record} from './auth.mjs';
+import {samePrincipal,AuthError, record} from './auth.mjs';
 import {createTrip, transitionTrip, participantView} from './trip.mjs';
 const id = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value);
 // Protected application boundary. Store must be server-owned; durable CAS is L01.4.
@@ -26,17 +26,18 @@ export function createTripService({authenticator, store, clock = () => Math.floo
       if (store.execute) {
         const guard = async () => {
           const fresh = await authenticator.authorize(token, {action: 'trip.create', resource: `account:${input.riderId}`});
-          if (fresh.subject !== principal.subject || fresh.accountId !== principal.accountId || fresh.role !== principal.role) throw new AuthError('SESSION_BINDING_MISMATCH');
+          if (!samePrincipal(fresh,principal)) throw new AuthError('SESSION_BINDING_MISMATCH');
           current(fresh);
         };
         return store.execute({actorId: principal.subject, commandId: input.commandId, tripId: trip.id, action: 'create',
-          request: {id: input.id, routeRef: input.routeRef, riderId: input.riderId, ...(input.quoteId !== undefined ? {quoteId:input.quoteId} : {})}, guard, beforeLock:paymentService?.lock,
+          request: {id: input.id, routeRef: input.routeRef, riderId: input.riderId, ...(input.quoteId !== undefined ? {quoteId:input.quoteId} : {})}, guard, commitGuard:guard, beforeLock:paymentService?.lock,
           afterWrite: async (client,next) => {
             if(privateLocationStore) await privateLocationStore.bind(client,next,principal);
             if(quoteService) await quoteService.bind(client,next,principal,input.quoteId);
             if(paymentService) await paymentService.recordLifecycle(client,next,'create',current(principal));
           }}, async () => trip);
       }
+      const fresh=await authenticator.authorize(token,{action:'trip.create',resource:`account:${input.riderId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
       await store.create(trip); return trip;
     },
     async read(token, tripId) {
@@ -44,7 +45,8 @@ export function createTripService({authenticator, store, clock = () => Math.floo
       const principal = await authenticator.authorize(token, {action: 'trip.read', resource: `trip:${tripId}`});
       const trip = await store.get(tripId);
       if (!trip) throw new AuthError('TRIP_UNAVAILABLE', 404);
-      current(principal);
+      const fresh=await authenticator.authorize(token,{action:'trip.read',resource:`trip:${tripId}`});
+      if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
       return participantView(trip, actor(principal));
     },
     async transition(token, tripId, command) {
@@ -74,15 +76,17 @@ export function createTripService({authenticator, store, clock = () => Math.floo
       if (store.execute) {
         const guard = async () => {
           const fresh = await authenticator.authorize(token, {action: action==='offer_reject'?'offer.respond':`trip.${action}`, resource: `trip:${tripId}`});
-          if (fresh.subject !== principal.subject || fresh.accountId !== principal.accountId || fresh.role !== principal.role) throw new AuthError('SESSION_BINDING_MISMATCH');
+          if (!samePrincipal(fresh,principal)) throw new AuthError('SESSION_BINDING_MISMATCH');
           if (lastAdmission) lastAdmission = await resolveAdmission(lockedTrip, domainCommand, fresh);
           if (transactionClient && dispatchAdapter) await dispatchAdapter.check(transactionClient,lockedTrip,action,selection,lease);
           if(transactionClient && quoteService && ['assign','arrive','start'].includes(action)) viability=await quoteService.assignment(transactionClient,lockedTrip,domainCommand);
-          const now = current(fresh);
+          const final=await authenticator.authorize(token,{action: action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});
+          if(!samePrincipal(final,principal))throw new AuthError('SESSION_BINDING_MISMATCH');
+          const now = current(final);
           if (lastAdmission && lastAdmission.expiresAt <= now) throw new AuthError('ADMISSION_REQUIRED', 403);
           if (['assign', 'arrive', 'start'].includes(action) && isPaused()) throw new AuthError('SERVICE_PAUSED', 409);
         };
-        next = await store.execute({actorId: principal.subject, commandId, tripId, action, request: originalCommand, guard, beforeLock:paymentService?.lock,
+        next = await store.execute({actorId: principal.subject, commandId, tripId, action, request: originalCommand, guard, commitGuard:async()=>{const fresh=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);}, beforeLock:paymentService?.lock,
           afterWrite: async(client,result)=>{
             if(dispatchAdapter) await dispatchAdapter.apply(client,result,action,selection);
             if(quoteService) await quoteService.apply(client,result,action==='offer_reject'?'cancel':action,viability);
@@ -90,6 +94,7 @@ export function createTripService({authenticator, store, clock = () => Math.floo
           }}, produce);
       } else {
         const trip = await store.get(tripId); next = await produce(trip);
+        const fresh=await authenticator.authorize(token,{action:action==='offer_reject'?'offer.respond':`trip.${action}`,resource:`trip:${tripId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
         await store.compareAndSwap(trip.id, trip.revision, next);
       }
       return principal.role === 'operator' ? Object.freeze({id: next.id, state: next.state, revision: next.revision}) : participantView(next, actor(principal));

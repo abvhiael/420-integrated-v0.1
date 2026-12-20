@@ -1,5 +1,5 @@
 import {randomBytes} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {samePrincipal,AuthError,record} from './auth.mjs';
 import {checkSchema} from './schema.mjs';
 import {enforceFraudHold} from './fraud.mjs';
 import {money} from './fare.mjs';
@@ -32,13 +32,13 @@ export function createPaymentService({pool,authenticator,authority,clock=()=>Mat
       client=await pool.connect();await client.query('BEGIN');await checkSchema(client);await client.query("SET LOCAL lock_timeout='3s'");await client.query("SET LOCAL idle_in_transaction_session_timeout='15s'");
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`liftd:financial:${tripId}`]);
       const ctx=await context(client,tripId),p=await permit(token,action,ctx.trip,ctx.quote.accountId);
-      const guard=async()=>{const fresh=await permit(token,action,ctx.trip,ctx.quote.accountId);if(fresh.subject!==p.subject||fresh.accountId!==p.accountId||fresh.role!==p.role)fail('SESSION_BINDING_MISMATCH',403);if(newRisk&&isPaused())fail('SERVICE_PAUSED');if(newRisk)await enforceFraudHold(client,tripId,time());};
+      const guard=async()=>{const fresh=await permit(token,action,ctx.trip,ctx.quote.accountId);if(!samePrincipal(fresh,p))fail('SESSION_BINDING_MISMATCH',403);if(newRisk&&isPaused())fail('SERVICE_PAUSED');if(newRisk)await enforceFraudHold(client,tripId,time());};
       await guard();const old=(await client.query('SELECT action,request,result FROM liftd.financial_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,commandId])).rows[0];
       const binding={tripId,...request,accountId:p.accountId};
-      if(old){if(old.action!==action||digest(old.request)!==digest(binding))fail('IDEMPOTENCY_CONFLICT');await client.query('COMMIT');return old.result;}
+      if(old){if(old.action!==action||digest(old.request)!==digest(binding))fail('IDEMPOTENCY_CONFLICT');await guard();await client.query('COMMIT');return old.result;}
       const result=await produce(client,ctx,p,guard);await guard();
       await client.query('INSERT INTO liftd.financial_commands(actor_id,command_id,action,request,trip_id,result) VALUES($1,$2,$3,$4,$5,$6)',[p.subject,commandId,action,binding,tripId,result]);
-      await client.query('COMMIT');return Object.freeze(result);
+      await guard();await client.query('COMMIT');return Object.freeze(result);
     }catch(e){if(client){try{await client.query('ROLLBACK');}catch{}}if(e instanceof AuthError)throw e;if(e.code==='23505')fail('FINANCIAL_REPLAY');fail('PAY_UNAVAILABLE',503);}
     finally{client?.release();}
   }
@@ -136,7 +136,7 @@ export function createPaymentService({pool,authenticator,authority,clock=()=>Mat
       return tx(token,tripId,input.commandId,'pay.consent',{intentId:input.intentId,intentHash:input.intentHash},async(client,ctx,p,guard)=>{
         if(p.role!=='rider'||ctx.trip.state==='CANCELLED')fail('PAY_SCOPE_DENIED',403);const row=await getIntent(client,tripId);
         if(row.intent_id!==input.intentId||row.intent_hash!==input.intentHash||row.status!=='PREPARED'||row.payload.expiresAt<=time())fail('PAY_INTENT_EXPIRED');
-        const consent=await authority.wallet(p.subject,eventBinding(row));await guard();if(consent.expiresAt<=time()||row.payload.expiresAt<=time())fail('WALLET_CONSENT_EXPIRED');
+        const consent=await authority.wallet(p.subject,{...eventBinding(row),...(p.tokenDigest?{session:{subject:p.subject,accountId:p.accountId,sessionId:p.sessionId,deviceId:p.deviceId,recoveryEpoch:p.recoveryEpoch,tokenDigest:p.tokenDigest}}:{})});await guard();if(consent.expiresAt<=time()||row.payload.expiresAt<=time())fail('WALLET_CONSENT_EXPIRED');
         await client.query('INSERT INTO liftd.wallet_consents(intent_id,payload) VALUES($1,$2)',[row.intent_id,{...consent,acceptedAt:time()}]);
         await client.query("UPDATE liftd.payment_intents SET status='AUTHORIZED',revision=revision+1 WHERE intent_id=$1",[row.intent_id]);return {intentId:row.intent_id,status:'AUTHORIZED'};
       },true);

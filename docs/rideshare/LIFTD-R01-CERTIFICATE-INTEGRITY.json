@@ -138,5 +138,11 @@
     "originalArchiveByteVerification": false,
     "originalArchiveSha256": null,
     "required": "Recover authentic original archive and original expected digest from authorized custody; no fabricated replacement evidence."
+  },
+  "ownerApprovedEvidenceException": {
+    "id": "LIFTD-R01-E01",
+    "status": "ACCEPTED_EVIDENCE_EXCEPTION",
+    "originalArchiveIntegrity": "NOT VERIFIED",
+    "record": "LIFTD-R01-ORIGINAL-ARTIFACT-RECOVERY.json"
   }
 }

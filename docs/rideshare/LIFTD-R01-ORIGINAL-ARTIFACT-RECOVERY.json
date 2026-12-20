@@ -90,5 +90,17 @@
   },
   "limits": "Historical exact qualified trees searched, not all branch tips or all possible private storage. No evidence-specific LIFTd archive branch surfaced in inspected evidence branch page. Direct git clone attempt failed DNS resolution in local sandbox; authorized GitHub connector read operations succeeded. Original archive custody/expected digests not accessible; cannot infer deletion or expiration. Preserve 9 verified certificates; no new run can reproduce original archive bytes.",
   "recoveredOriginalArchives": 0,
-  "originalChecksumVerification": "NOT VERIFIED"
+  "originalChecksumVerification": "NOT VERIFIED",
+  "ownerApprovedEvidenceException": {
+    "id": "LIFTD-R01-E01",
+    "approvedDate": "2026-12-20",
+    "authority": "Repository owner explicitly directed recording the inaccessible historical archives as an evidence exception and formal closure of R01.",
+    "scope": "Historical original CI ZIP/log/APK bytes and their original expected checksums only.",
+    "status": "ACCEPTED_EVIDENCE_EXCEPTION",
+    "historicalArchiveIntegrity": "NOT VERIFIED",
+    "historicalCertificates": "9/9 Git blob identities independently matched; SHA-256 recorded",
+    "reason": "Original run and APK requests returned HTTP 404; eleven exact artifact-name queries returned zero; searched repository archive roots, historical documentation trees and accessible Library did not yield original bytes or expected digests.",
+    "effect": "Does not block R01 baseline closure or R02 commencement. Does not convert missing evidence into PASS, establish current-candidate or operational compatibility, waive security controls, or waive qualification/evidence required by R02–R15 or official testnet acceptance.",
+    "recovery": "Retain the exception permanently; if authentic historical archive bytes and trusted original digests are recovered, verify and supplement the record. Do not rerun historical suites merely to replace missing archives."
+  }
 }

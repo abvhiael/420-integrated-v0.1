@@ -4,7 +4,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 
 | ID | Work package | Priority | Dependencies | Status | Exit condition |
 |---|---|---|---|---|---|
-| LIFTD-R01 | Canonical baseline and qualification reconciliation | P0 | — | PARTIAL — original archives unavailable; interface-level source dispositions recorded; actual compatibility not fully qualified | Inventory, historical source reconciliation, PR dispositions, immutable artifact verification |
+| LIFTD-R01 | Canonical baseline and qualification reconciliation | P0 | — | CLOSED — owner-approved historical evidence exception LIFTD-R01-E01 | Baseline inventory, historical reconciliation, PR dispositions, retained certificate integrity and affected owner classification complete; original archives NOT VERIFIED under E01 |
 | LIFTD-R02 | Operational backend composition | P0 | R01 | OPEN | Runnable protected HTTP composition; real PostgreSQL and owner adapter boundaries |
 | LIFTD-R03 | Contract and SDK compatibility | P0 | R01 | OPEN | ABI, canonical addresses/capability semantics, Wallet/Pay/vault compatibility |
 | LIFTD-R04 | Identity, Wallet and Registry | P0 | R02,R03 | OPEN | Actual owner consumer contracts, revocation and binding |
@@ -22,7 +22,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 
 ## Acceptance rules
 
-Record per package: exact executable SHA, input/diff manifest, applicable owner and test scope, observed run/job status, original qualified SHA for retained evidence, artifact path and SHA-256, independently verified digest/result, reviewer and date, blockers and external acceptance mapping. Evidence unavailable is NOT VERIFIED, never PASS. A package cannot close with an unresolved applicable defect or unverified required evidence. Documentation-only changes do not invalidate unchanged executable evidence.
+Record per package: exact executable SHA, input/diff manifest, applicable owner and test scope, observed run/job status, original qualified SHA for retained evidence, artifact path and SHA-256, independently verified digest/result, reviewer and date, blockers and external acceptance mapping. Evidence unavailable is NOT VERIFIED, never PASS. A package cannot close with an unresolved applicable defect or unverified required evidence, except for the specifically owner-approved historical archive custody exception LIFTD-R01-E01 for R01 alone. It is not a general waiver. Documentation-only changes do not invalidate unchanged executable evidence.
 
 ## External gates
 
@@ -32,4 +32,4 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 
 - [Baseline inventory](LIFTD-R01-BASELINE-INVENTORY.json) records the complete 253-file application tree, 16 migrations, 12 artwork assets, all 710 workflow identities, LIFTd documents and identified direct shared dependencies.
 - [Qualification reconciliation](LIFTD-R01-QUALIFICATION-RECONCILIATION.md) records historical evidence, PR status, current-main differences and artifact access blockers.
-- R01 remains PARTIAL: selected historical certificates verified, original archive bytes unavailable, shared-input non-equivalence established. See [certificate integrity](LIFTD-R01-CERTIFICATE-INTEGRITY.json) and [shared dependency comparison](LIFTD-R01-SHARED-DEPENDENCY-EQUIVALENCE.json). See [interface-level reconciliation](LIFTD-R01-INTERFACE-RECONCILIATION.json) and [original artifact recovery](LIFTD-R01-ORIGINAL-ARTIFACT-RECOVERY.json). Actual affected owner interface compatibility must be qualified within the existing implementation packages; original archive custody remains unresolved. No historical workflow is relaunched solely because its evidence is unavailable.
+- **R01 CLOSED (2026-12-20):** baseline inventory, historical qualification and roadmap reconciliation, superseded PR dispositions, retained certificate integrity and affected owner classification accepted. Original archive bytes and checksums remain NOT VERIFIED under the owner-approved [R01-E01 exception](LIFTD-R01-ORIGINAL-ARTIFACT-RECOVERY.json). See [certificate integrity](LIFTD-R01-CERTIFICATE-INTEGRITY.json), [shared dependency comparison](LIFTD-R01-SHARED-DEPENDENCY-EQUIVALENCE.json), and [interface-level reconciliation](LIFTD-R01-INTERFACE-RECONCILIATION.json). Actual compatibility and integration requirements remain exclusively with the already assigned R02–R15 packages; no new R01 qualification or historical rerun is required.

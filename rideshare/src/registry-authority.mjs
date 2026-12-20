@@ -42,12 +42,14 @@ export function createRegistryAuthority(config,{transport=fetch,timeoutMs=3000}=
  }
  async function admission(call,code){
   await Promise.all([code(PROTOCOL_REGISTRY,c.registryCodeHash),code(c.service,c.serviceCodeHash),code(c.capabilityRegistry,c.capabilityRegistryCodeHash)]);
-  const [service,active,authorized]=await Promise.all([
+  const capabilityComponent=hash('420/APP/CAPABILITY_REGISTRY');
+  const [service,active,authorized,capAddress,capActive,capHash]=await Promise.all([
    call(PROTOCOL_REGISTRY,'getService(bytes32)',word(c.serviceId)),
    call(PROTOCOL_REGISTRY,'resolveActive(bytes32)',word(c.serviceId)),
-   call(c.capabilityRegistry,'isAuthorized(address,bytes32,bytes32,bytes32,uint256)',word(c.principal),word(c.componentId),word(c.capabilityId),word(c.scopeHash),num(0))]);
+   call(c.capabilityRegistry,'isAuthorized(address,bytes32,bytes32,bytes32,uint256)',word(c.principal),word(c.componentId),word(c.capabilityId),word(c.scopeHash),num(0)),
+   call(PROTOCOL_REGISTRY,'resolve(bytes32)',word(capabilityComponent)),call(PROTOCOL_REGISTRY,'isActive(bytes32)',word(capabilityComponent)),call(PROTOCOL_REGISTRY,'runtimeCodeHash(bytes32)',word(capabilityComponent))]);
   const w=decodeWords(service,6),a=decodeWords(active,2);
-  if(getAddress(w[0])!==c.service||'0x'+w[1]!==c.serviceCodeHash||BigInt('0x'+w[3])!==BigInt(c.serviceVersion)||BigInt('0x'+w[5])!==1n||
+  if(getAddress(decodeWords(capAddress,1)[0])!==c.capabilityRegistry||capActive!==trueWord||capHash!==c.capabilityRegistryCodeHash||getAddress(w[0])!==c.service||'0x'+w[1]!==c.serviceCodeHash||BigInt('0x'+w[3])!==BigInt(c.serviceVersion)||BigInt('0x'+w[5])!==1n||
     getAddress(a[0])!==c.service||BigInt('0x'+a[1])!==BigInt(c.serviceVersion)||authorized!==trueWord)fail();
  }
  return Object.freeze({require:()=>snapshot(admission),async ready(){try{await snapshot(admission);return true}catch{return false}},

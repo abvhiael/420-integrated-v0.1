@@ -30,10 +30,12 @@ export function createSessionGrantAuthority({config,pool,identityOwner,registry,
   try{
    await db.query('BEGIN READ ONLY');
    await db.query("SET LOCAL statement_timeout='3s'");
-   const rows=(await db.query('SELECT grants FROM liftd_authority.session_grants WHERE subject=$1 AND account_id=$2 AND session_id=$3 AND source_binding=$4 AND recovery_epoch=$5 AND token_digest=$6 AND revoked_at IS NULL AND expires_at>clock_timestamp()',keys.map(k=>q[k]))).rows;
+   const rows=(await db.query('SELECT grants,floor(extract(epoch from expires_at))::bigint AS expires_at FROM liftd_authority.session_grants WHERE subject=$1 AND account_id=$2 AND session_id=$3 AND source_binding=$4 AND recovery_epoch=$5 AND token_digest=$6 AND revoked_at IS NULL AND expires_at>clock_timestamp()',keys.map(k=>q[k]))).rows;
    if(rows.length>1)fail();
    const grants=rows[0]?.grants??[];validateSessionGrants(grants);
-   await db.query('COMMIT');return grants;
+   const expiresAt=rows.length?Number(rows[0].expires_at):null;
+   if(expiresAt!==null&&!int(expiresAt))fail();
+   await db.query('COMMIT');return {grants,expiresAt};
   }catch(e){try{await db.query('ROLLBACK')}catch{}throw e}finally{db.release()}
  }
  async function status(input){
@@ -45,9 +47,10 @@ export function createSessionGrantAuthority({config,pool,identityOwner,registry,
   await identityOwner.verify(q);await registry.require();
   await activeGrants(q);
   const owner=await identityOwner.verify(q);
-  const grants=await activeGrants(q);
+  const active=await activeGrants(q);
   const now=clock();if(!int(now)||now<before||owner.expiresAt<=now)fail('SESSION_REVOKED',401);
   const expiry=Math.min(now+30,owner.expiresAt);
+  const grants=active.expiresAt!==null&&active.expiresAt>now?active.grants.map(g=>({...g,expiresAt:Math.min(g.expiresAt,active.expiresAt)})):[];
   const body={iss:trust.issuer,aud:trust.audience,sub:q.subject,iat:now,nbf:now,exp:expiry,
    jti:randomBytes(24).toString('base64url'),purpose:'liftd_session_status',
    accountId:q.accountId,sessionId:q.sessionId,deviceId:q.deviceId,recoveryEpoch:q.recoveryEpoch,

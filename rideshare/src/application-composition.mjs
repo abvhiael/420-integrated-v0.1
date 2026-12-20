@@ -1,3 +1,4 @@
+import {createRequestAuthority} from './request-authority.mjs';
 import {bearerPattern} from './auth.mjs';
 import {createIdentityOwner} from './identity-owner.mjs';
 import {createRegistryAuthority} from './registry-authority.mjs';
@@ -69,7 +70,10 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  if(registry&&a.registryAuthority.chainId!==a.pay.chainId)fail();
  const requireAdmission=registry?.require;
  const resolveSession=call('session');
- const authenticator=createAuthenticator({identity:trust.identity,sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});
+ const rawAuthenticator=createAuthenticator({identity:trust.identity,sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});
+ const requestAuthority=ownerIdentity?createRequestAuthority(rawAuthenticator,pool):undefined;
+ const authenticator=requestAuthority?.authenticator??rawAuthenticator;
+ if(requestAuthority)pool=requestAuthority.pool;
  const tripStore=createPostgresTripStore(pool);
  const privateStore=createPrivateLocationStore(pool,{keys:Object.fromEntries(Object.entries(a.locationKeys).map(([k,v])=>[k,Buffer.from(v,'base64')])),activeKey:a.activeLocationKey,retentionSeconds:a.locationRetentionSeconds,clock});
  const routingAdapter=createLocationRoutingAdapter({authority:trust.location,resolveRoute:call('location'),clock});
@@ -114,7 +118,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const privacy=createPrivacyService({pool,authenticator,clock});
  const services=Object.freeze({trip,location,dispatch,quote,payment,safety,preferences,onboarding,onboardingReview,offers,communication,operator,travel,support,review,fraud,economic,privacy});
  const actual=createHttpHandler(...HANDLER_DEPENDENCIES.map(n=>services[n]));
- async function handle(request){
+ async function handleProtected(request){
   const path=new URL(request.url).pathname;
   // No trip creation or financial write path may be enabled through the isolated composition.
   // Read-only payment projections and safe existing trip recovery remain subject to canonical auth.
@@ -123,6 +127,14 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
    return reply(403,'EXTERNAL_ADMISSION_REQUIRED');
   }
   return actual(request);
+ }
+ async function handle(request){
+  if(!requestAuthority)return handleProtected(request);
+  try{return await requestAuthority.run(async()=>{
+   const response=await handleProtected(request);
+   if(response.ok)await requestAuthority.verify(true);
+   return response;
+  })}catch(e){return reply(e instanceof AuthError?e.status:503,e instanceof AuthError?e.code:'AUTHORITY_UNAVAILABLE')}
  }
  async function ready(){
   try{

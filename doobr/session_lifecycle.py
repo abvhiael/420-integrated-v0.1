@@ -59,7 +59,7 @@ def device_claims(c):
     key=bytes.fromhex(c["device_key_sha256"])
     require(len(key)==32 and any(key) and key.hex()==c["device_key_sha256"])
     expiry=utc(c["device_expires_at"])
-    require(expiry>=utc(c["exp"]))
+    require(expiry>=utc(c["exp"]) and c["device_expires_at"]-c["iat"]<=30*86400)
     return device,key,expiry
 
 class SessionLifecycle:
@@ -76,8 +76,8 @@ class SessionLifecycle:
                 require(uid(replace_device)!=device)
             with self.connect() as db,db.transaction(),db.cursor() as q:
                 scope(q,tenant)
-                q.execute("SELECT actor_id FROM doobr_private.actors WHERE tenant_id=%s AND identity_ref=%s AND state='ACTIVE'",
-                          (tenant,c["iss"]+":"+c["sub"]))
+                q.execute("SELECT actor_id FROM doobr_private.actors WHERE tenant_id=%s AND actor_id=%s AND identity_ref=%s AND state='ACTIVE'",
+                          (tenant,c["actor_id"],c["iss"]+":"+c["sub"]))
                 actors=q.fetchall()
                 require(len(actors)==1,"independently provisioned actor binding required")
                 actor=actors[0][0]
@@ -117,7 +117,7 @@ class SessionLifecycle:
                     JOIN doobr_private.identity_session_bindings b USING(tenant_id,session_id,actor_id)
                     JOIN doobr_private.actors a USING(tenant_id,actor_id)
                     WHERE s.tenant_id=%s AND s.token_jti_digest=%s AND a.identity_ref=%s
-                    AND s.issuer_ref=%s AND s.revoked_at IS NULL""",(tenant,digest(c["jti"]),c["iss"]+":"+c["sub"],c["iss"]))
+                    AND s.issuer_ref=%s AND s.actor_id=%s AND s.revoked_at IS NULL""",(tenant,digest(c["jti"]),c["iss"]+":"+c["sub"],c["iss"],c["actor_id"]))
                 row=q.fetchone()
                 require(row is not None)
                 q.execute("UPDATE doobr_private.identity_sessions SET revoked_at=%s WHERE tenant_id=%s AND session_id=%s AND revoked_at IS NULL",
@@ -160,7 +160,7 @@ class MobileIdentity:
             require(c["tenant_id"]==tenant_id and device==device_id and c.get("scope")=="doobr:mobile:replay")
             require(self.identity.is_revoked(c["iss"],c["jti"]) is False)
             s=self.store.resolve(c["sub"],c["jti"],tenant_id)
-            require(s and not s.revoked and s.expires_at>at and s.issuer==c["iss"])
+            require(s and not s.revoked and s.expires_at>at and s.issuer==c["iss"] and s.actor_id==c["actor_id"])
             return self.store.device_matches(tenant_id,c["jti"],device,key) is True
         except Exception:return False
 

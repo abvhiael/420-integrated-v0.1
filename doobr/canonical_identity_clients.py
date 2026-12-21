@@ -185,3 +185,21 @@ class ChainCredentials:
                     "policy_authorized":False}
         except Denied:raise
         except Exception as exc:raise Denied("canonical credential state unavailable") from exc
+
+
+class CanonicalCredentialVerifier:
+    """Bind an independently signed credential assertion to exact approved
+    tenant/actor/profile/type/issuer/claim identifiers, current chain state,
+    and separately verified deployment code. This returns evidence only."""
+    def __init__(self,claims,status,chain):
+        self.claims,self.status,self.chain=claims,status,chain
+    def verify(self,token,*,tenant_id,actor_id,subject_ref,subject_profile,
+               credential_id,issuer_id,credential_type,claim_hash,at):
+        c=self.claims.verify(token,"credential",at)
+        expected={"tenant_id":uid(tenant_id),"actor_id":uid(actor_id),"sub":opaque(subject_ref),
+                  "subject_profile":subject_profile,"credential_id":credential_id,
+                  "issuer_id":issuer_id,"credential_type":credential_type,"claim_hash":claim_hash}
+        require(all(c.get(k)==v for k,v in expected.items()) and c.get("revoked") is False)
+        require(self.status.current(issuer=c["iss"],kind="credential",reference=c["jti"],at=at) is True)
+        return self.chain.verify_credential(credential_id=credential_id,subject_profile=subject_profile,
+                      issuer_id=issuer_id,credential_type=credential_type,claim_hash=claim_hash,at=at)

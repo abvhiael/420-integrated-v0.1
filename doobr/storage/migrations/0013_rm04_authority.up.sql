@@ -7,10 +7,11 @@ CREATE TABLE doobr_private.identity_devices (
  FOREIGN KEY(tenant_id,actor_id) REFERENCES doobr_private.actors(tenant_id,actor_id),
  CHECK(expires_at>enrolled_at), CHECK(revoked_at IS NULL OR revoked_at>=enrolled_at)
 );
+ALTER TABLE doobr_private.identity_sessions ADD CONSTRAINT identity_session_actor_unique UNIQUE(tenant_id,session_id,actor_id);
 CREATE TABLE doobr_private.identity_session_bindings (
  tenant_id uuid NOT NULL, session_id uuid NOT NULL, device_id uuid NOT NULL, actor_id uuid NOT NULL,
  PRIMARY KEY(tenant_id,session_id),
- FOREIGN KEY(tenant_id,session_id) REFERENCES doobr_private.identity_sessions(tenant_id,session_id),
+ FOREIGN KEY(tenant_id,session_id,actor_id) REFERENCES doobr_private.identity_sessions(tenant_id,session_id,actor_id),
  FOREIGN KEY(tenant_id,device_id,actor_id) REFERENCES doobr_private.identity_devices(tenant_id,device_id,actor_id)
 );
 CREATE TABLE doobr_private.wallet_consent_nonces (

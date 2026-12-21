@@ -76,6 +76,9 @@ class KeyInventory:
         self.root_sha256=root_sha256
         self.issuers=dict(issuers)
         require(self.issuers and all(opaque(k) and opaque(v) for k,v in self.issuers.items()))
+        if "identity" in self.issuers and "wallet-consent" in self.issuers:
+            require(self.issuers["identity"]!=self.issuers["wallet-consent"],
+                    "identity and wallet authority must remain separate")
         require(re.fullmatch(r"[0-9a-f]{64}",root_sha256) is not None)
 
     def select(self, *, kid, purpose, issuer, at, issued_at, expires_at):
@@ -100,6 +103,7 @@ class KeyInventory:
             keys=m["keys"]
             require(isinstance(keys,list) and 1<=len(keys)<=32)
             seen=set()
+            key_owners={}
             selected=None
             for k in keys:
                 require(isinstance(k,dict) and set(k)=={"kid","issuer","purpose","pem","not_before","sign_until","retire_at","revoked"})
@@ -112,6 +116,9 @@ class KeyInventory:
                 require(a<b<=c and c-b<=3600 and type(k["revoked"]) is bool)
                 key=serialization.load_pem_public_key(k["pem"].encode("ascii"))
                 require(isinstance(key,rsa.RSAPublicKey) and 2048<=key.key_size<=4096)
+                numbers=key.public_numbers()
+                fingerprint=(numbers.n,numbers.e)
+                require(key_owners.setdefault(fingerprint,k["issuer"])==k["issuer"],"key reused by distinct authorities")
                 if ident==(issuer,purpose,kid):
                     require(k["revoked"] is False and a<=issued_at<b and a<=n<c and expires_at<=c)
                     selected=key
@@ -171,10 +178,14 @@ class CanonicalIdentity:
     def verified_claims(self, token, at):
         c=self.claims.verify(token,"identity",at)
         require(c.get("tenant_id")==self.tenant_id,"cross-tenant identity")
+        uid(c.get("actor_id"))
         return c
     def verify(self, signed_token, now):
         c=self.verified_claims(signed_token,now)
-        return VerifiedPrincipal(c["iss"],c["sub"],"doobr-api",c["jti"],utc(c["exp"]))
+        from .session_lifecycle import device_claims
+        device,key,_=device_claims(c)
+        return VerifiedPrincipal(c["iss"],c["sub"],"doobr-api",c["jti"],utc(c["exp"]),
+                                 self.tenant_id,c["actor_id"],device,key)
     def is_revoked(self, issuer, token_id):
         # Unknown or unavailable status raises Denied; authorize never falls back.
         require(issuer==self.claims.keys.issuers.get("identity"))

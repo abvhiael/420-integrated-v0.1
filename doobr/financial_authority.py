@@ -191,9 +191,9 @@ def append_observation(c,authority,context,observation):
             require(all(s[k]==old[k] for k in ("dev_minor","contribution_id","revenue_ref","vault_tx","source","application_id")),"prior forwarded compensation requires external reconciliation")
     else:require(s["revision"]==1 and s["status"]=="SETTLED")
     from psycopg.types.json import Jsonb
-    c.execute("""INSERT INTO doobr_private.financial_observations(tenant_id,order_id,chain_id,payment_ref,invoice_id,revision,snapshot_digest,previous_digest,status,gross_minor,refunded_minor,dev_minor,revenue_ref,contribution_id,block_hash,snapshot)
-      VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-      (tenant,order,authority.chain.chain_id,s["payment_ref"],s["invoice_id"],s["revision"],h,s["previous_digest"],s["status"],s["gross_minor"],s["refunded_minor"],s["dev_minor"],s["revenue_ref"],s["contribution_id"],block,Jsonb(s)))
+    c.execute("""INSERT INTO doobr_private.financial_observations(tenant_id,order_id,chain_id,payment_ref,invoice_id,revision,snapshot_digest,previous_digest,status,gross_minor,refunded_minor,dev_minor,revenue_ref,contribution_id,block_hash,snapshot,signed_observation)
+      VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+      (tenant,order,authority.chain.chain_id,s["payment_ref"],s["invoice_id"],s["revision"],h,s["previous_digest"],s["status"],s["gross_minor"],s["refunded_minor"],s["dev_minor"],s["revenue_ref"],s["contribution_id"],block,Jsonb(s),token))
     return True
 
 def reconcile(*,connect,tenant,order):
@@ -220,6 +220,17 @@ def projection(c,connect,tenant,order):
         r=c.fetchone()
         return s["status"] if r and r[0]==h else "NOT_VERIFIED"
     except Exception:return "NOT_VERIFIED"
+
+def require_current_settlement(c,connect,tenant,order):
+    authority=getattr(connect,"financial_authority",None)
+    require(type(authority) is FinancialAuthority,"canonical financial authority unavailable")
+    ctx=bound_context(c,tenant,order)
+    s,h,_,_=authority.observe(**ctx)
+    c.execute("""SELECT snapshot_digest,status FROM doobr_private.financial_observations
+      WHERE tenant_id=%s AND order_id=%s ORDER BY revision DESC LIMIT 1""",(tenant,order))
+    prior=c.fetchone()
+    require(prior==(h,"SETTLED") and s["status"]=="SETTLED","current unrefunded settlement not reconciled")
+    return h
 
 def require_admission(c,connect,ctx):
     authority=getattr(connect,"financial_authority",None)

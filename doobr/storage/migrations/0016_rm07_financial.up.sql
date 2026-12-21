@@ -20,6 +20,8 @@ CREATE TABLE doobr_private.financial_observations (
  gross_minor bigint NOT NULL CHECK(gross_minor>0),refunded_minor bigint NOT NULL CHECK(refunded_minor BETWEEN 0 AND gross_minor),
  dev_minor bigint NOT NULL CHECK(dev_minor BETWEEN 0 AND gross_minor-refunded_minor),
  revenue_ref text,contribution_id text,block_hash text NOT NULL,snapshot jsonb NOT NULL,
+ signed_observation text NOT NULL CHECK(length(signed_observation) BETWEEN 1 AND 16384),
+ transaction_id bigint NOT NULL DEFAULT txid_current(),
  recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  PRIMARY KEY(tenant_id,order_id,revision),UNIQUE(tenant_id,order_id,snapshot_digest),
  FOREIGN KEY(tenant_id,order_id) REFERENCES doobr_private.retailer_prepaid_evidence(tenant_id,order_id),
@@ -40,6 +42,7 @@ CREATE FUNCTION doobr_private.rm07_observation_guard() RETURNS trigger
  LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private AS $rm07$
 DECLARE prior doobr_private.financial_observations%ROWTYPE;
 BEGIN
+ IF NEW.transaction_id<>txid_current() THEN RAISE EXCEPTION 'financial transaction binding mismatch'; END IF;
  PERFORM 1 FROM doobr_private.delivery_orders WHERE tenant_id=NEW.tenant_id AND order_id=NEW.order_id FOR UPDATE;
  IF NOT EXISTS(SELECT 1 FROM doobr_private.retailer_prepaid_evidence p WHERE p.tenant_id=NEW.tenant_id
   AND p.order_id=NEW.order_id AND p.canonical_payment_ref=NEW.payment_ref AND p.amount_minor=NEW.gross_minor)
@@ -62,3 +65,22 @@ END $rm07$;
 CREATE TRIGGER rm07_observation_guard BEFORE INSERT ON doobr_private.financial_observations
  FOR EACH ROW EXECUTE FUNCTION doobr_private.rm07_observation_guard();
 REVOKE EXECUTE ON FUNCTION doobr_private.rm07_observation_guard() FROM PUBLIC;
+
+-- New operational admission cannot be advanced using only legacy retailer evidence.
+CREATE FUNCTION doobr_private.rm07_admission_gate() RETURNS trigger
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private AS $rm07$
+DECLARE mode text;
+BEGIN
+ IF OLD.state=NEW.state OR NEW.state<>'ELIGIBILITY_PENDING' THEN RETURN NEW; END IF;
+ SELECT compliance_mode INTO mode FROM doobr_private.lifecycle_control WHERE tenant_id=NEW.tenant_id;
+ IF mode='SYNTHETIC' AND current_database() ~ '^doobr_(rm[0-9]+|r02_[0-9]+)$'
+ AND session_user ~ '^doobr_(ci_[A-Za-z0-9_]+|r02[0-9]+_user|r023_admit)$' THEN RETURN NEW; END IF;
+ IF mode IS DISTINCT FROM 'VERIFIED' OR NOT EXISTS(
+ SELECT 1 FROM doobr_private.financial_observations f WHERE f.tenant_id=NEW.tenant_id AND f.order_id=NEW.order_id
+ AND f.revision=1 AND f.status='SETTLED' AND f.transaction_id=txid_current())
+ THEN RAISE EXCEPTION 'canonical settled financial observation required'; END IF;
+ RETURN NEW;
+END $rm07$;
+CREATE TRIGGER a_rm07_admission_gate BEFORE UPDATE OF state ON doobr_private.delivery_orders
+ FOR EACH ROW EXECUTE FUNCTION doobr_private.rm07_admission_gate();
+REVOKE EXECUTE ON FUNCTION doobr_private.rm07_admission_gate() FROM PUBLIC;

@@ -14,6 +14,8 @@ def fixture(**kw):
  retailer_minor=650,delivery_minor=200,dev_vault_minor=15,platform_minor=135,
  vault_ref="canonical-vault",cancelled=False,refunded_minor=0,callback_id="callback",recorded_at=NOW)
  fields.update(kw)
+ if fields['refunded_minor']==1000 and fields['cancelled'] is True:
+  p.verify_receipt.return_value=PayReceipt('420Pay','seller','order','pay',1000,'CAD','REFUNDED',False,NOW,1000)
  a.verify_accounting.return_value=SettlementAccounting(**fields)
  a.verify_vault_route.return_value=True;a.verify_refund.return_value=True
  callbacks.record_once.return_value=True

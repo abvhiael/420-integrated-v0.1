@@ -80,3 +80,33 @@ class Database(rm06.RM06):
         with self.assertRaises(Denied):self.admit(b)
         self.assertEqual(self.state(b),("DRAFT",1))
         self.assertEqual(self.count("financial_observations",b),0)
+
+    def test_16_cross_tenant_global_payment_claim_and_compensation(self):
+        self.verified();o=self.order();p=self.finance.payment(o)
+        self.finance.snapshots[p]=self.finance.initial(p)
+        first=self.finance.with_vault(p).copy()
+        self.admit(o)
+        self.assertEqual(self.count("financial_vault_claims",o),1)
+        # An independently signed assertion cannot reuse a contribution on another order.
+        other=self.order();q=self.finance.payment(other)
+        self.finance.snapshots[q]=self.finance.initial(q)
+        second=self.finance.with_vault(q)
+        for k in ("revenue_ref","contribution_id","vault_tx"):second[k]=first[k]
+        with self.assertRaises(Denied):self.admit(other)
+        self.assertEqual(self.state(other),("DRAFT",1))
+        # Explicit second tenant; retain the first tenant and its global claim.
+        self.connect=self.raw_connect
+        self.setUp();self.verified()
+        other=self.order();self.finance.payment=lambda _:p
+        self.finance.snapshots[p]=self.finance.initial(p)
+        with self.assertRaises(Denied):self.admit(other)
+        self.assertEqual(self.state(other),("DRAFT",1))
+    def test_17_refund_and_outage_veto_progression(self):
+        self.verified();o=self.order();self.admit(o);p=self.finance.payment(o)
+        self.finance.mode="outage"
+        with self.assertRaises(Denied):self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2)
+        self.finance.mode="ok";self.finance.correction(p,25)
+        with self.assertRaises(Denied):self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2)
+        self.assertTrue(reconcile(connect=self.connect,tenant=self.t,order=o))
+        with self.assertRaises(Denied):self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2)
+        self.assertEqual(self.state(o),("ELIGIBILITY_PENDING",2))

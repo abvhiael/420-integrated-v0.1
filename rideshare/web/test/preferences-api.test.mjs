@@ -26,3 +26,9 @@ test('rejects unsupported sessions and account injections before network access'
  assert.equal(called,false);
  assert.equal(createRiderPreferencesApi({}, {origin:'https://rides.example'}),null);
 });
+
+test('canonical 420ID opaque bearer is forwarded unchanged and backend rejection is not success',async()=>{
+ const proof=Buffer.alloc(32,7).toString('base64url');let calls=0;
+ const api=createRiderPreferencesApi({getAccessToken:async()=>proof},{origin:'https://rides.example',fetchImpl:async(url,opts)=>{calls++;assert.equal(opts.headers.authorization,'Bearer '+proof);assert.equal(opts.credentials,'omit');return {ok:false,status:403}}});
+ await assert.rejects(()=>api.getPreferences({accountId:'owner'}),/403/);assert.equal(calls,1);
+});

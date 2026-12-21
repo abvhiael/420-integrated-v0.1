@@ -4,7 +4,7 @@ export function createRiderPreferencesApi(sessionProvider, {fetchImpl=fetch, ori
   async function send({accountId},method,body) {
     if(typeof accountId!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(accountId))throw Error('Invalid account');
     const proof=await sessionProvider.getAccessToken();
-    if(typeof proof!=='string'||proof.length>32768||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(proof))throw Error('Session unavailable');
+    if(typeof proof!=='string'||proof.length>32768||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(proof))throw Error('Session unavailable');
     const url=new URL('/v1/rideshare/riders/'+encodeURIComponent(accountId)+'/preferences',origin);
     if(url.origin!==origin)throw Error('Origin mismatch');
     const response=await fetchImpl(url,{method,credentials:'omit',cache:'no-store',redirect:'error',headers:{

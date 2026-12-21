@@ -1,0 +1,117 @@
+name: LIFTd R15 consolidated pre-testnet acceptance
+on:
+  push:
+    branches: [build/liftd-r15-consolidated-20261221]
+    paths:
+      - '.github/workflows/liftd-r15-consolidated.yml'
+      - 'rideshare/test/postgres/r15-*.test.mjs'
+      - 'rideshare/scripts/r15-reconcile.py'
+      - 'rideshare/web/operator-console.mjs'
+      - 'rideshare/web/preferences-api.mjs'
+      - 'rideshare/web/test/r15-*.test.mjs'
+      - 'rideshare/web/test/preferences-api.test.mjs'
+permissions:
+  contents: read
+jobs:
+  clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Affected web and native interface compatibility
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/commit.txt
+          node --test rideshare/web/test/preferences-api.test.mjs rideshare/web/test/r15-operator-transport.test.mjs rideshare/mobile/test/r13-operational-session.test.mjs rideshare/mobile/test/driver-api.test.mjs | tee evidence/clients.txt
+      - name: Evidence hashes
+        if: always()
+        run: cd evidence && sha256sum commit.txt clients.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r15-clients
+          path: evidence/
+  integrated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: journeys
+            files: rideshare/test/postgres/r15-journeys.test.mjs
+          - scope: authority
+            files: rideshare/test/postgres/r04-authority.test.mjs rideshare/test/postgres/r13-mobile-sso.test.mjs
+          - scope: finance
+            files: rideshare/test/postgres/r07-financial.test.mjs
+          - scope: recovery
+            files: rideshare/test/postgres/r15-recovery.test.mjs
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification-only
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d liftd_qualification"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification-only@127.0.0.1:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --prefix rideshare --ignore-scripts
+      - name: Consolidated acceptance scope
+        env:
+          FILES: ${{ matrix.files }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/commit.txt
+          node --test --test-concurrency=1 $FILES | tee evidence/tests.txt
+      - name: Evidence hashes
+        if: always()
+        run: cd evidence && sha256sum commit.txt tests.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r15-${{ matrix.scope }}
+          path: evidence/
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile prior evidence and qualify candidate package
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/commit.txt
+          python3 rideshare/scripts/r15-reconcile.py evidence
+          python3 rideshare/scripts/r14-package.py package "$GITHUB_SHA" packages
+          python3 - <<'PY'
+          import json,pathlib
+          old=json.loads(pathlib.Path("docs/rideshare/qualification/r14/MANIFEST.json").read_text())
+          new=json.loads(pathlib.Path("packages/release.json").read_text())
+          assert new["packages"]["backend"]["sha256"]==old["release"]["backendSourceArchiveSha256"]
+          assert new["mobile"]["sourceTree"]==old["mobile_tree"]
+          assert not new["commercialOperation"]
+          new["retainedBackendImage"]=old["release"]
+          pathlib.Path("evidence/release.json").write_text(json.dumps(new,indent=2)+"\n")
+          PY
+          mv packages/web.tar.gz evidence/
+          cd evidence && sha256sum commit.txt retained-evidence.json release.json web.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liftd-r15-release
+          path: evidence/

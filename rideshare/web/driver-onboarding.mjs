@@ -1,4 +1,4 @@
-// L02.6: private status and remediation interface. Never uploads document bytes or stores secrets in browser.
+// L02.6: private status and remediation interface. Document bytes go directly to the independent encrypted vault; never stored in browser.
 export function mountDriverOnboarding(container,session,adapter){
  let active=true;
  const panel=document.createElement('section');panel.className='panel';panel.setAttribute('aria-label','Driver onboarding');
@@ -18,6 +18,8 @@ export function mountDriverOnboarding(container,session,adapter){
  const o=document.createElement('option');o.value=kind;o.textContent=kind;documentKind.append(o);}
  panel.append(documentKind);
  const privateRef=field('privateRef','Private upload receipt reference (never document content)');
+ privateRef.required=false;
+ const file=document.createElement('input');file.type='file';file.accept='application/pdf,image/jpeg,image/png';file.setAttribute('aria-label','Document to upload directly to private vault');panel.append(file);
  const expiry=field('expiry','Document expiry (Unix seconds)');expiry.type='number';expiry.min='1';expiry.step='1';expiry.setAttribute('inputmode','numeric');
  for(const input of [vehicle,privateRef]){input.pattern='[A-Za-z0-9_-]{1,128}';input.addEventListener('input',()=>input.removeAttribute('aria-invalid'));}
  expiry.addEventListener('input',()=>expiry.removeAttribute('aria-invalid'));
@@ -27,7 +29,7 @@ export function mountDriverOnboarding(container,session,adapter){
  async function refresh(){if(busy)return;busy=true;submit.disabled=true;status.textContent='Retrieving private review status…';
  try{const x=await adapter.read(session.subject);if(!active)return;
  if(!Number.isSafeInteger(x.revision)||x.revision<0)throw Error('Invalid response');
- revision=x.revision;status.textContent='Eligibility status: '+x.status+'. Remediation: '+(Array.isArray(x.remediation)?x.remediation.join(', '):'not supplied')+'. Submissions do not grant driving authorization.';
+ revision=x.revision;if(x.vehicleId)vehicle.value=x.vehicleId;status.textContent='Eligibility status: '+x.status+'. Remediation: '+(Array.isArray(x.remediation)?x.remediation.join(', '):'not supplied')+'. Submissions do not grant driving authorization.';
  }catch{if(active){revision=null;status.textContent='Review status unavailable. No eligibility is assumed.';}}
  finally{busy=false;if(active)submit.disabled=revision===null;}
  }
@@ -37,11 +39,15 @@ export function mountDriverOnboarding(container,session,adapter){
  const validId=x=>/^[A-Za-z0-9_-]{1,128}$/.test(x);
  const exp=Number(expiry.value);
  for(const field of [vehicle,privateRef,expiry])field.removeAttribute('aria-invalid');
- if(!validId(vehicle.value)||!validId(privateRef.value)||!Number.isSafeInteger(exp)||exp<=0){
-  const invalid=!validId(vehicle.value)?vehicle:!validId(privateRef.value)?privateRef:expiry;
+ if(!validId(vehicle.value)||(!file.files?.length&&!validId(privateRef.value))||!Number.isSafeInteger(exp)||exp<=0){
+  const invalid=!validId(vehicle.value)?vehicle:(!file.files?.length&&!validId(privateRef.value))?privateRef:expiry;
   invalid.setAttribute('aria-invalid','true');invalid.focus();throw Error('INVALID_DOCUMENT_INPUT');
  }
- await adapter.submit(session.subject,{driverId:session.subject,vehicleId:vehicle.value,documents:[{kind:documentKind.value,privateRef:privateRef.value,expiresAt:exp}],expectedRevision:revision,commandId:globalThis.crypto.randomUUID()});
+ const metadata={driverId:session.subject,vehicleId:vehicle.value,kind:documentKind.value,expiresAt:exp,expectedRevision:revision,commandId:globalThis.crypto.randomUUID()};
+ const receipt=file.files?.length?await adapter.upload(session.subject,metadata,file.files[0]):privateRef.value;
+ if(!active)return;
+ await adapter.submit(session.subject,{driverId:session.subject,vehicleId:metadata.vehicleId,documents:[{kind:metadata.kind,privateRef:receipt,expiresAt:exp}],expectedRevision:revision,commandId:globalThis.crypto.randomUUID()});
+ file.value='';privateRef.value='';
  status.textContent='Submission received; independent review required.';revision=null;
  }catch{if(active)status.textContent='Submission not confirmed. Refresh status before retrying; do not assume approval.';}
  finally{busy=false;if(active)submit.disabled=revision===null;}

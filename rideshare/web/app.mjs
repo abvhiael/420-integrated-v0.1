@@ -1,3 +1,4 @@
+import {mountOnboardingReview} from './onboarding-review.mjs';
 import {renderRiderLanding} from './rider-landing.mjs';
 import {renderDriverLanding} from './driver-landing.mjs';
 import {mountOperatorConsole} from './operator-console.mjs';
@@ -30,6 +31,7 @@ let clearDriverOnboarding = null;
 let clearDriverAvailability = null;
 let clearDriverTrip = null;
 let clearOperatorConsole = null;
+let clearOnboardingReview = null;
 let focusAfterNavigation = false;
 let connectivityAvailable = globalThis.navigator?.onLine !== false;
 
@@ -60,6 +62,7 @@ function renderDecision(decision) {
   if (clearDriverAvailability) { clearDriverAvailability(); clearDriverAvailability = null; }
   if (clearDriverTrip) { clearDriverTrip(); clearDriverTrip = null; }
   if(clearOperatorConsole){clearOperatorConsole();clearOperatorConsole=null;}
+  if(clearOnboardingReview){clearOnboardingReview();clearOnboardingReview=null;}
   root.replaceChildren();
   root.setAttribute("aria-busy", "false");
   if (decision.kind === "public" && decision.path === "/") {
@@ -125,6 +128,7 @@ function renderDecision(decision) {
   }
   if(decision.kind==="protected"&&decision.role==="operator"){
     clearOperatorConsole=mountOperatorConsole(root,session,globalThis.LIFTdSessionAdapter);
+    clearOnboardingReview=mountOnboardingReview(root,session,globalThis.LIFTdSessionAdapter);
   }
   document.title = decision.title + " — LIFTd";
 }

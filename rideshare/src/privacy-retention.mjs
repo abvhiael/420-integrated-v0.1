@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {lockPrivacy,eraseLocation,eraseExpiredLocations} from './privacy-erasure.mjs';
+import {AuthError,record,samePrincipal} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
@@ -13,7 +14,7 @@ export function redactedPrivacyTelemetry(event){
  return Object.freeze({...event});
 }
 export const privacyRetentionPolicy=Object.freeze({locationSeconds:2592000,privacyRequestSeconds:30*86400,supportMinimumSeconds:90*86400,incidentEvidence:'PRESERVE_PENDING_AUTHORIZED_RETENTION_REVIEW',financialLedger:'IMMUTABLE_NO_DIRECT_ERASURE',locationErasure:'TOMBSTONE_ONLY',telemetry:'AGGREGATED_ALLOWLIST_ONLY'});
-export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Date.now()/1000)}){
+export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.floor(Date.now()/1000)}){
  if(typeof pool?.connect!=='function'||typeof authenticator?.authorize!=='function')fail('PRIVACY_UNAVAILABLE',503);
  const now=()=>{const t=clock();if(!Number.isSafeInteger(t)||t<0)fail('CLOCK_UNAVAILABLE',503);return t};
  async function permit(token,tripId,action,prior){
@@ -23,7 +24,7 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
      !Number.isSafeInteger(p.expiresAt)||p.expiresAt<=now()||
      p.action!==action||p.resource!=='trip:'+tripId||
      !['rider','driver','operator'].includes(p.role))fail('PRIVACY_SCOPE_DENIED',403);
-  if(prior&&['subject','accountId','role','sessionId','deviceId','recoveryEpoch'].some(k=>p[k]!==prior[k]))fail('PRIVACY_SESSION_CHANGED',403);
+  if(prior&&!samePrincipal(p,prior))fail('PRIVACY_SESSION_CHANGED',403);
   return p;
  }
  async function run(fn){
@@ -49,6 +50,7 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
    const digest=hash({requestId,action,input});
    const prior=(await c.query('SELECT request_hash,request_id,response FROM liftd.privacy_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
    if(prior){if(prior.request_hash!==digest||prior.request_id!==requestId)fail('PRIVACY_REPLAY_CONFLICT');await permit(token,tripId,'privacy.'+action,p);return prior.response}
+   await lockPrivacy(c);
    let row=(await c.query('SELECT * FROM liftd.privacy_requests WHERE request_id=$1 FOR UPDATE',[requestId])).rows[0];const time=now();
    if(action==='request'){
     if(row)fail('PRIVACY_REQUEST_EXISTS');
@@ -57,9 +59,11 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
     await c.query('INSERT INTO liftd.privacy_requests(request_id,trip_id,subject_id,subject_role,request_type,status,requested_at,due_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[requestId,tripId,p.subject,p.role,input.type,'OPEN',time,due]);
    }else{
     if(!row||row.revision!==input.expectedRevision||!['OPEN','BLOCKED_HOLD'].includes(row.status))fail('PRIVACY_STALE_OR_TERMINAL');
+    if(owner)await owner.authorize(p,{tripId,requestId,action,subjectRef:row.subject_id,revision:row.revision,commandId:input.commandId,requestType:row.request_type});
+    const legal=(await c.query('SELECT 1 FROM liftd.privacy_legal_holds WHERE trip_id=$1 AND released_at IS NULL LIMIT 1',[tripId])).rowCount>0;
     const evidence=(await c.query("SELECT 1 FROM liftd.safety_incidents WHERE trip_id=$1 UNION SELECT 1 FROM liftd.support_cases WHERE trip_id=$1 AND (category='incident' OR status<>'CLOSED') UNION SELECT 1 FROM liftd.fraud_cases WHERE trip_id=$1 LIMIT 1",[tripId])).rowCount>0;
     const financial=(await c.query('SELECT 1 FROM liftd.payment_intents WHERE trip_id=$1 LIMIT 1',[tripId])).rowCount>0;
-    if(action==='fulfill'&&row.request_type==='deletion'&&(evidence||financial))fail('PRIVACY_PROTECTED_RECORD',403);
+    if(action==='fulfill'&&row.request_type==='deletion'&&(evidence||financial||legal))fail('PRIVACY_PROTECTED_RECORD',403);
     if(action==='fulfill'&&row.request_type==='deletion'&&row.subject_role!=='rider')fail('PRIVACY_LOCATION_NOT_OWNED',403);
     if(action==='fulfill'&&row.request_type==='deletion'){
      const locations=(await c.query('SELECT rider_id FROM liftd.private_locations WHERE trip_id=$1 AND NOT tombstoned FOR UPDATE',[tripId])).rows;
@@ -70,7 +74,9 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
     if(action==='fulfill'&&row.request_type==='deletion'){
      // The original location store enforces one-way tombstones without discarding immutable accounting or evidence.
      if(p.role!=='operator')fail('PRIVACY_OPERATOR_REQUIRED',403);
-     await c.query('UPDATE liftd.private_locations SET sealed=NULL,tombstoned=true WHERE trip_id=$1 AND tombstoned=false',[tripId]);
+     const locations=(await c.query('SELECT * FROM liftd.private_locations WHERE trip_id=$1 ORDER BY route_ref FOR UPDATE',[tripId])).rows;
+     for(const location of locations)await eraseLocation(c,location,{owner,now:time,requestRef:requestId});
+     if(owner)await owner.authorize(p,{tripId,requestId,action,subjectRef:row.subject_id,revision:row.revision,commandId:input.commandId,requestType:row.request_type});
     }
     const digest=hash({requestId,action,state,reason,tripId,subject:row.subject_id});
     await c.query('UPDATE liftd.privacy_requests SET status=$1,revision=revision+1,resolved_at=$2,reason=$3,outcome_digest=$4 WHERE request_id=$5',[state,['FULFILLED','DENIED'].includes(state)?time:null,reason,digest,requestId]);
@@ -92,7 +98,8 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
    if(!id(requestId))fail('INVALID_PRIVACY_REQUEST',400);
    return run(async c=>{const row=(await c.query('SELECT * FROM liftd.privacy_requests WHERE request_id=$1',[requestId])).rows[0];if(!row)fail('PRIVACY_REQUEST_UNAVAILABLE',404);
     const p=await permit(token,row.trip_id,'privacy.read');await trip(c,row.trip_id,p);
-    if(p.role!=='operator'&&p.subject!==row.subject_id)fail('PRIVACY_SCOPE_DENIED',403);
+    if(owner&&p.role==='operator')await owner.authorize(p,{tripId:row.trip_id,requestId,action:'read',subjectRef:row.subject_id,revision:row.revision});
+    if(p.role!=='operator'&&(p.subject!==row.subject_id||p.role!==row.subject_role))fail('PRIVACY_SCOPE_DENIED',403);
     await permit(token,row.trip_id,'privacy.read',p);return view(row)
    })
   },
@@ -100,7 +107,7 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
    if(!id(requestId))fail('INVALID_PRIVACY_REQUEST',400);
    return run(async c=>{const row=(await c.query('SELECT * FROM liftd.privacy_requests WHERE request_id=$1',[requestId])).rows[0];if(!row||!['access','export'].includes(row.request_type)||row.status!=='FULFILLED')fail('PRIVACY_EXPORT_NOT_READY',403);
     const p=await permit(token,row.trip_id,'privacy.export');await trip(c,row.trip_id,p);
-    if(p.role==='operator'||p.subject!==row.subject_id)fail('PRIVACY_EXPORT_DENIED',403);
+    if(p.role==='operator'||p.subject!==row.subject_id||p.role!==row.subject_role)fail('PRIVACY_EXPORT_DENIED',403);
     const incidents=(await c.query('SELECT count(*)::int AS count FROM liftd.safety_incidents WHERE trip_id=$1',[row.trip_id])).rows[0].count;
     const snapshot=(await c.query('SELECT snapshot FROM liftd.trips WHERE trip_id=$1',[row.trip_id])).rows[0]?.snapshot;
     if(!snapshot)fail('TRIP_UNAVAILABLE',404);
@@ -118,7 +125,7 @@ export function createPrivacyService({pool,authenticator,clock=()=>Math.floor(Da
  * A failed hold check fails closed; financial, incident, fraud and open support evidence
  * prevent automatic location erasure. Every mutation is atomic with its hold checks.
  */
-export async function runPrivacyRetentionSweep({pool,clock=()=>Math.floor(Date.now()/1000)}) {
+export async function runPrivacyRetentionSweep({pool,owner,clock=()=>Math.floor(Date.now()/1000)}) {
  if(typeof pool?.connect!=='function')fail('PRIVACY_UNAVAILABLE',503);
  const now=clock();
  if(!Number.isSafeInteger(now)||now<0)fail('CLOCK_UNAVAILABLE',503);
@@ -129,17 +136,7 @@ export async function runPrivacyRetentionSweep({pool,clock=()=>Math.floor(Date.n
   await c.query("SET LOCAL statement_timeout='10s'");
   await checkSchema(c);
   const overdue=(await c.query("SELECT count(*)::int AS count FROM liftd.privacy_requests WHERE status IN ('OPEN','BLOCKED_HOLD') AND due_at<=$1",[now])).rows[0].count;
-  const expired=(await c.query(`
-   UPDATE liftd.private_locations AS l SET sealed=NULL,tombstoned=true
-   WHERE NOT l.tombstoned AND l.expires_at<=$1
-   AND (l.trip_id IS NULL OR (
-     NOT EXISTS (SELECT 1 FROM liftd.safety_incidents i WHERE i.trip_id=l.trip_id)
-     AND NOT EXISTS (SELECT 1 FROM liftd.fraud_cases f WHERE f.trip_id=l.trip_id)
-     AND NOT EXISTS (SELECT 1 FROM liftd.support_cases s WHERE s.trip_id=l.trip_id AND (s.category='incident' OR s.status<>'CLOSED'))
-     AND NOT EXISTS (SELECT 1 FROM liftd.payment_intents p WHERE p.trip_id=l.trip_id)
-   ))
-   RETURNING l.route_ref
-  `,[now])).rowCount;
+  const expired=await eraseExpiredLocations(c,{now,owner});
   await c.query('COMMIT');
   return Object.freeze({expiredLocations:expired,overdueRequests:overdue});
  } catch(e){

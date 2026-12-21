@@ -1,3 +1,4 @@
+import {eraseExpiredLocations} from './privacy-erasure.mjs';
 import {randomBytes, createHash,createHmac,createCipheriv,createDecipheriv} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier} from './auth.mjs';
 import {canonical} from './canonical.mjs';
@@ -60,7 +61,7 @@ export function createLocationRoutingAdapter({authority,resolveRoute,clock=()=>M
     return Object.freeze(proof.results.map(p=>{record(p,['label','latitude','longitude','precision','source']);if(typeof p.label!=='string'||p.label.length<3||p.label.length>200||/[\u0000-\u001f]/.test(p.label)||p.source!=='place'||p.precision!=='exact')fail('INVALID_LOCATION');return Object.freeze({label:p.label,...normalizePoint({latitude:p.latitude,longitude:p.longitude,precision:p.precision}),source:'place'})}));
   }});
 }
-export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,verifyRoute,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,verifyRoute,privacyOwner,clock=()=>Math.floor(Date.now()/1000)}) {
   if(!keys||!id(activeKey)||!integer(retentionSeconds)||retentionSeconds<1||retentionSeconds>2592000) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
   const pinned=new Map(Object.entries(keys).map(([key,value])=>[key,Buffer.from(value)]));
   if(!pinned.has(activeKey)||[...pinned].some(([key,value])=>!id(key)||value.length!==32)) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
@@ -124,20 +125,14 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
       if(!rider&&!driver) fail('LOCATION_SCOPE_DENIED');
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
+    async assertLive(routeRef){alive(await rowFor(routeRef))},
     async forRouting(routeRef) {
       const row=await rowFor(routeRef);alive(row);
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
     async purgeExpired() {
       const now=clock();if(!integer(now))fail('PRIVACY_CONFIGURATION_REQUIRED',503);
-      return (await pool.query(`UPDATE liftd.private_locations AS l SET sealed=NULL,tombstoned=true
-       WHERE NOT l.tombstoned AND l.expires_at<=$1
-       AND (l.trip_id IS NULL OR (
-        NOT EXISTS (SELECT 1 FROM liftd.safety_incidents i WHERE i.trip_id=l.trip_id)
-        AND NOT EXISTS (SELECT 1 FROM liftd.fraud_cases f WHERE f.trip_id=l.trip_id)
-        AND NOT EXISTS (SELECT 1 FROM liftd.support_cases s WHERE s.trip_id=l.trip_id AND (s.category='incident' OR s.status<>'CLOSED'))
-        AND NOT EXISTS (SELECT 1 FROM liftd.payment_intents p WHERE p.trip_id=l.trip_id)
-       ))`,[now])).rowCount;
+      const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL lock_timeout='3s'");const n=await eraseExpiredLocations(c,{now,owner:privacyOwner});await c.query('COMMIT');return n}catch{await c.query('ROLLBACK').catch(()=>{});fail('PRIVATE_LOCATION_UNAVAILABLE',503)}finally{c.release()}
     },
   });
 }
@@ -158,6 +153,7 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
     const admission=principal.role==='driver'&&verifyDriver?await verifyDriver(trip,principal):null;
     const latest=await tripStore.get(tripId),fresh=await authenticator.authorize(token,permission);current(fresh);
     if(!latest||canonical(latest)!==canonical(trip)||!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');
+    if(privateStore.assertLive)await privateStore.assertLive(trip.routeRef);
     if(clock()>=result.expiresAt||route&&clock()>=route.scope.expiresAt||admission&&clock()>=admission.expiresAt)fail('LOCATION_EXPIRED');
     if(!navigation)return Object.freeze({...result.payload,expiresAt:result.expiresAt});
     return Object.freeze({tripId:trip.id,routeRef:trip.routeRef,tripRevision:trip.revision,routeRevision:route.scope.revision,provenanceRef:route.scope.scopeRef,
@@ -185,8 +181,8 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
     },
     coordinates:(token,tripId)=>readPrivate(token,tripId),
     navigation:(token,tripId)=>readPrivate(token,tripId,true),
-    async quoteRouteFor(routeRef){return refreshed(await privateStore.forRouting(routeRef))},
-    async routeScopeFor(routeRef){return (await refreshed(await privateStore.forRouting(routeRef))).scope},
+    async quoteRouteFor(routeRef){const result=await refreshed(await privateStore.forRouting(routeRef));if(privateStore.assertLive)await privateStore.assertLive(routeRef);return result},
+    async routeScopeFor(routeRef){const result=await refreshed(await privateStore.forRouting(routeRef));if(privateStore.assertLive)await privateStore.assertLive(routeRef);return result.scope},
 
   });
 }

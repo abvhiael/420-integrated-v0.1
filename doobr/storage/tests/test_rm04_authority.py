@@ -277,7 +277,7 @@ class DatabaseAuthority(unittest.TestCase):
         with connect_checked(migrator,cls.name) as db,db.transaction(),db.cursor() as c:
             c.execute("SET LOCAL ROLE doobr_owner")
             c.execute("CREATE SCHEMA doobr_private AUTHORIZATION doobr_owner")
-            for name,digest,body in plan[:-1]:
+            for name,digest,body in plan[:14]:
                 c.execute(body,prepare=False)
                 c.execute("INSERT INTO doobr_private.schema_migrations(version,checksum) VALUES(%s,%s)",(name,digest))
         with connect_checked(cls.admin_dsn,cls.name) as db,db.cursor() as c:
@@ -316,7 +316,7 @@ class DatabaseAuthority(unittest.TestCase):
         with connect_checked(self.admin_dsn,self.name) as db,db.cursor() as c:
             verify_ledger(c,migration_plan());validate_catalog(c)
             c.execute("SELECT count(*) FROM doobr_private.schema_migrations")
-            self.assertEqual(c.fetchone(),(15,))
+            self.assertEqual(c.fetchone(),(len(migration_plan()),))
         self.assertIsNone(self.store.resolve(SUBJECT,"legacy-jti",TENANT))
         with self.connect() as db,db.cursor() as c:
             c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(TENANT,))

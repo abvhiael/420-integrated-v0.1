@@ -183,3 +183,34 @@ CREATE TRIGGER rm05_tracking_permission BEFORE INSERT OR UPDATE ON doobr_private
 CREATE TRIGGER rm05_tracking_sample BEFORE INSERT ON doobr_private.location_samples
  FOR EACH ROW EXECUTE FUNCTION doobr_private.guard_tracking_write();
 REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC;
+
+-- Verify exact child records at commit, including child-only modifications.
+CREATE FUNCTION doobr_private.guard_dispatch_consistency() RETURNS trigger
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private AS $dispatch$
+DECLARE current_state text; active_offers integer; active_assignments integer;
+BEGIN
+ SELECT state INTO current_state FROM doobr_private.delivery_orders
+  WHERE tenant_id=NEW.tenant_id AND order_id=NEW.order_id;
+ SELECT count(*) INTO active_offers FROM doobr_private.dispatch_offers
+  WHERE tenant_id=NEW.tenant_id AND order_id=NEW.order_id AND state IN ('OFFERED','ACCEPTED');
+ SELECT count(*) INTO active_assignments FROM doobr_private.dispatch_assignments
+  WHERE tenant_id=NEW.tenant_id AND order_id=NEW.order_id AND state='ACTIVE';
+ IF current_state='OFFERED' THEN
+  IF active_offers<>1 OR active_assignments<>0 OR NOT EXISTS(
+    SELECT 1 FROM doobr_private.dispatch_offers WHERE tenant_id=NEW.tenant_id AND order_id=NEW.order_id AND state='OFFERED')
+    THEN RAISE EXCEPTION 'offer state inconsistent'; END IF;
+ ELSIF current_state IN ('ASSIGNED','PICKED_UP','IN_TRANSIT','HANDOFF_PENDING','DELIVERY_FAILED','RETURN_REQUIRED','RETURNED') THEN
+  IF active_offers<>1 OR active_assignments<>1 OR NOT EXISTS(
+    SELECT 1 FROM doobr_private.dispatch_assignments a JOIN doobr_private.dispatch_offers o USING(tenant_id,offer_id)
+    WHERE a.tenant_id=NEW.tenant_id AND a.order_id=NEW.order_id AND a.state='ACTIVE' AND o.state='ACCEPTED')
+    THEN RAISE EXCEPTION 'assignment state inconsistent'; END IF;
+ ELSE
+  IF active_offers<>0 OR active_assignments<>0 THEN RAISE EXCEPTION 'unexpected active dispatch record'; END IF;
+ END IF;
+ RETURN NEW;
+END $dispatch$;
+CREATE CONSTRAINT TRIGGER rm05_offer_consistency AFTER INSERT OR UPDATE ON doobr_private.dispatch_offers
+ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION doobr_private.guard_dispatch_consistency();
+CREATE CONSTRAINT TRIGGER rm05_assignment_consistency AFTER INSERT OR UPDATE ON doobr_private.dispatch_assignments
+ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION doobr_private.guard_dispatch_consistency();
+REVOKE EXECUTE ON FUNCTION doobr_private.guard_dispatch_consistency() FROM PUBLIC;

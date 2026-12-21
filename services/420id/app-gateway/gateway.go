@@ -256,6 +256,7 @@ type introspection struct{
  ExpiresAt time.Time `json:"expiresAt,omitempty"`
  IdleUntil time.Time `json:"idleUntil,omitempty"`
  Method string `json:"method,omitempty"`
+ WalletLinked *bool `json:"walletLinked,omitempty"`
 }
 func (g *Gateway) validSession(v scopedSession)bool{
  return v.Subject.App==g.App.ID&&subjectPattern.MatchString(v.Subject.Sub)&&v.Method=="sso"&&
@@ -263,35 +264,37 @@ func (g *Gateway) validSession(v scopedSession)bool{
 }
 // Current returns only this application's private subject, never 420ID's
 // global account ID, provider bearer, email, wallet or any entitlement.
-func (g *Gateway) Current(ctx context.Context,r *http.Request)(string,error){
+func (g *Gateway) Current(ctx context.Context,r *http.Request)(string,error){subject,_,e:=g.current(ctx,r);return subject,e}
+func (g *Gateway) current(ctx context.Context,r *http.Request)(string,*bool,error){
  // An existing first-party app HTTP handler may reuse this verifier for
  // account-only activity. Never accept a cookie over an untrusted host,
  // scheme or a cross-site unsafe method (CSRF).
- if !g.secure(r){return "",ErrNotAuthenticated}
- if r.Method!="GET"&&r.Method!="HEAD"&&!g.sameOrigin(r){return "",ErrNotAuthenticated}
- raw,e:=decode(cookie(r,CookieSession));if e!=nil{return "",ErrNotAuthenticated}
+ if !g.secure(r){return "",nil,ErrNotAuthenticated}
+ if r.Method!="GET"&&r.Method!="HEAD"&&!g.sameOrigin(r){return "",nil,ErrNotAuthenticated}
+ raw,e:=decode(cookie(r,CookieSession));if e!=nil{return "",nil,ErrNotAuthenticated}
  d:=digest(raw)
  tx,e:=g.db.BeginTx(ctx,nil)
- if e!=nil{return "",ErrUnavailable}
+ if e!=nil{return "",nil,ErrUnavailable}
  defer tx.Rollback()
- if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock_shared($1)",sessionLockKey(d));e!=nil{return "",ErrUnavailable}
+ if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock_shared($1)",sessionLockKey(d));e!=nil{return "",nil,ErrUnavailable}
  var sealed []byte;var subject string
  e=tx.QueryRowContext(ctx,`SELECT token_cipher,subject_id FROM app420_sso.sessions
  WHERE cookie_digest=$1 AND expires_at>clock_timestamp()`,d[:]).Scan(&sealed,&subject)
- if errors.Is(e,sql.ErrNoRows){return "",ErrNotAuthenticated}
- if e!=nil{return "",ErrUnavailable}
- token,e:=g.open(sealed);if e!=nil{return "",ErrUnavailable}
+ if errors.Is(e,sql.ErrNoRows){return "",nil,ErrNotAuthenticated}
+ if e!=nil{return "",nil,ErrUnavailable}
+ token,e:=g.open(sealed);if e!=nil{return "",nil,ErrUnavailable}
  var response introspection
- if e=g.upstream(ctx,"/v1/sso/introspect",map[string]string{"token":string(token)},&response);e!=nil{return "",ErrUnavailable}
+ if e=g.upstream(ctx,"/v1/sso/introspect",map[string]string{"token":string(token)},&response);e!=nil{return "",nil,ErrUnavailable}
  if !response.Active||response.Subject==nil||response.Subject.App!=g.App.ID||
   response.Subject.Sub!=subject||!subjectPattern.MatchString(subject)||
   response.Method!="sso"||!response.ExpiresAt.After(time.Now())||!response.IdleUntil.After(time.Now()){
   _=tx.Rollback()
   _,_=g.db.ExecContext(ctx,"DELETE FROM app420_sso.sessions WHERE cookie_digest=$1",d[:])
-  return "",ErrNotAuthenticated
+  return "",nil,ErrNotAuthenticated
  }
- if e=tx.Commit();e!=nil{return "",ErrUnavailable}
- return subject,nil
+ if response.WalletLinked!=nil&&g.App.ID!="smoke-signals"{return "",nil,ErrUnavailable}
+ if e=tx.Commit();e!=nil{return "",nil,ErrUnavailable}
+ return subject,response.WalletLinked,nil
 }
 
 func (g *Gateway) start(ctx context.Context,w http.ResponseWriter,r *http.Request){
@@ -352,13 +355,12 @@ func (g *Gateway) callback(ctx context.Context,w http.ResponseWriter,r *http.Req
 }
 func (g *Gateway) session(ctx context.Context,w http.ResponseWriter,r *http.Request){
  if !g.allow(ctx,"status",r.RemoteAddr,120){deny(w,429);return}
- subject,e:=g.Current(ctx,r)
+ subject,linked,e:=g.current(ctx,r)
  if errors.Is(e,ErrNotAuthenticated){jsonReply(w,200,map[string]any{"authenticated":false});return}
  if e!=nil{deny(w,503);return}
- jsonReply(w,200,map[string]any{
-  "authenticated":true,"app":g.App.ID,"subject":subject,
-  "financialAuthority":false,"permissions":[]string{},
- })
+ result:=map[string]any{"authenticated":true,"app":g.App.ID,"subject":subject,"financialAuthority":false,"permissions":[]string{}}
+ if linked!=nil{result["walletLinked"]=*linked}
+ jsonReply(w,200,result)
 }
 func (g *Gateway) logout(ctx context.Context,w http.ResponseWriter,r *http.Request){
  if !g.sameOrigin(r){deny(w,403);return}

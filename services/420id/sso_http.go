@@ -40,17 +40,18 @@ func (h *AcceptanceHandler) ssoBrowserRoute(ctx context.Context,w http.ResponseW
  var request struct {
   SSORequest
   ConsentAccepted bool `json:"consentAccepted"`
+  WalletStatusConsent bool `json:"walletStatusConsent"`
  }
  if !decodeRequest(raw,&request){deny(w,400);return}
  info,e:=h.sso.ValidateRequest(request.SSORequest)
  if e!=nil{deny(w,400);return}
  if r.URL.Path=="/v1/sso/prepare"{
-  if request.ConsentAccepted{deny(w,400);return}
+  if request.ConsentAccepted||request.WalletStatusConsent{deny(w,400);return}
   reply(w,200,map[string]any{"client":info});return
  }
  if r.URL.Path!="/v1/sso/authorize"{deny(w,404);return}
  if !request.ConsentAccepted{deny(w,400);return}
- result,e:=h.sso.Authorize(ctx,token,request.SSORequest,true,binding)
+ result,e:=h.sso.AuthorizeWithWalletStatus(ctx,token,request.SSORequest,true,request.WalletStatusConsent,binding)
  if errors.Is(e,ErrAuthentication){deny(w,401);return}
  if errors.Is(e,ErrInvalid){deny(w,400);return}
  if e!=nil{deny(w,503);return}

@@ -19,7 +19,7 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  ctx:=context.Background();db:=sessionDB(t);if e:=gateway.Migrate(ctx,db);e!=nil{t.Fatal(e)};if e:=ss.Migrate(ctx,db);e!=nil{t.Fatal(e)}
  store,e:=NewStore(db,[]string{"bong-goggles",ss.AppID});if e!=nil{t.Fatal(e)};mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  id,_:=newID();email:=id+"@example.org";secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:[]string{email},RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:ss.AppID,Name:"SmokeSignals",RedirectURI:ss.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:[]string{email},RateKey:mustRandom(t),SessionApp:"bong-goggles",ProfileMode:true,WalletMode:true,WalletChainID:420,SSOClients:[]SSOClient{{App:ss.AppID,Name:"SmokeSignals",RedirectURI:ss.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
  source:=mustIssueSession(t,central.sessions,freshEmail(t,auth,mail,email).Proof)
  // Exercise real central confidential HTTP handlers via an in-process transport,
  // not a fabricated SSO response. Deployment TLS is a separate gate.
@@ -29,10 +29,15 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  call:=func(method,path string,cookie *http.Cookie,body string)*httptest.ResponseRecorder{r:=httptest.NewRequest(method,ss.Origin+path,strings.NewReader(body));r.RemoteAddr="198.51.100.91:12345";if cookie!=nil{r.AddCookie(cookie)};if method!="GET"{r.Header.Set("Origin",ss.Origin);if body!=""{r.Header.Set("Content-Type","application/json")}};w:=httptest.NewRecorder();h.ServeHTTP(w,r);return w}
  start:=call("GET",gateway.APIPath+"auth/start",nil,"");if start.Code!=303{t.Fatal("start",start.Code,start.Body.String())}
  u,e:=url.Parse(start.Header().Get("Location"));if e!=nil{t.Fatal(e)};q:=u.Query();request:=SSORequest{App:q.Get("app"),RedirectURI:q.Get("redirect_uri"),State:q.Get("state"),CodeChallenge:q.Get("code_challenge")}
- transfer,e:=central.sso.Authorize(ctx,source.Token,request,true,mustRandom(t));if e!=nil{t.Fatal(e)};callback,e:=url.Parse(transfer.RedirectURI);if e!=nil{t.Fatal(e)}
+ transfer,e:=central.sso.AuthorizeWithWalletStatus(ctx,source.Token,request,true,true,mustRandom(t));if e!=nil{t.Fatal(e)};callback,e:=url.Parse(transfer.RedirectURI);if e!=nil{t.Fatal(e)}
  finish:=call("GET",callback.RequestURI(),start.Result().Cookies()[0],"");if finish.Code!=303{t.Fatal("callback",finish.Code,finish.Body.String())};var cookie *http.Cookie;for _,c:=range finish.Result().Cookies(){if c.Name==gateway.CookieSession{cookie=c}};if cookie==nil||!cookie.HttpOnly||!cookie.Secure{t.Fatal("unsafe cookie")}
  if r:=call("GET",callback.RequestURI(),start.Result().Cookies()[0],"");r.Code!=401{t.Fatal("replayed callback",r.Code)}
  if r:=call("GET","/api/v1/me",cookie,"");r.Code!=200||!strings.Contains(r.Body.String(),`"profile":null`){t.Fatal("new account",r.Code,r.Body.String())}
+ status:=func(want string){r:=call("GET",gateway.APIPath+"auth/session",cookie,"");if r.Code!=200||!strings.Contains(r.Body.String(),want)||strings.Contains(r.Body.String(),"0x")||strings.Contains(r.Body.String(),`"financialAuthority":true`){t.Fatal("wallet status",r.Code,r.Body.String())}}
+ status(`"walletLinked":false`)
+ key:=walletTestKey(t);binding:=mustRandom(t);ch,e:=central.wallet.Begin(ctx,source.Token,key.Address(),"eoa",true,binding);if e!=nil{t.Fatal(e)}
+ if _,e=central.wallet.Complete(ctx,source.Token,ch.ChallengeID,walletTestSign(t,key,ch.Message),binding);e!=nil{t.Fatal(e)};status(`"walletLinked":true`)
+ if e=central.wallet.Unlink(ctx,source.Token);e!=nil{t.Fatal(e)};status(`"walletLinked":false`)
  handle:="ss_"+strings.ReplaceAll(id,"-","")[:20]
  profile:=func(public bool)string{b,_:=json.Marshal(ss.Input{Handle:handle,DisplayName:"Test account",Bio:"Private bio",Public:public});return string(b)}
  if r:=call("PUT","/api/v1/me",nil,profile(true));r.Code!=401{t.Fatal("guest mutation",r.Code)}
@@ -47,5 +52,9 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  if r:=call("PUT","/api/v1/me",cookie,profile(true));r.Code!=403{t.Fatal("deleted profile restored",r.Code)}
  if r:=call("POST",gateway.APIPath+"auth/logout",cookie,"");r.Code!=200{t.Fatal("logout",r.Code,r.Body.String())}
  if r:=call("GET","/api/v1/me",cookie,"");r.Code!=401{t.Fatal("revoked cookie accepted",r.Code)}
+ // A subsequent sign-on without optional consent must not disclose even false.
+ start=call("GET",gateway.APIPath+"auth/start",nil,"");u,e=url.Parse(start.Header().Get("Location"));if e!=nil{t.Fatal(e)};q=u.Query();request=SSORequest{App:q.Get("app"),RedirectURI:q.Get("redirect_uri"),State:q.Get("state"),CodeChallenge:q.Get("code_challenge")};transfer,e=central.sso.Authorize(ctx,source.Token,request,true,mustRandom(t));if e!=nil{t.Fatal(e)};callback,e=url.Parse(transfer.RedirectURI);if e!=nil{t.Fatal(e)};finish=call("GET",callback.RequestURI(),start.Result().Cookies()[0],"");if finish.Code!=303{t.Fatal("renew",finish.Code)};for _,c:=range finish.Result().Cookies(){if c.Name==gateway.CookieSession{cookie=c}}
+ if r:=call("GET",gateway.APIPath+"auth/session",cookie,"");r.Code!=200||strings.Contains(r.Body.String(),"walletLinked"){t.Fatal("wallet consent bypass",r.Code,r.Body.String())}
+ if e=central.sessions.Logout(ctx,source.Token);e!=nil{t.Fatal(e)};if r:=call("GET",gateway.APIPath+"auth/session",cookie,"");r.Code!=200||!strings.Contains(r.Body.String(),`"authenticated":false`){t.Fatal("parent revocation",r.Code,r.Body.String())}
  _=io.EOF
 }

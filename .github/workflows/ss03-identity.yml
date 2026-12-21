@@ -6,6 +6,14 @@ on:
       - 'services/smoke-signals/**'
       - 'cmd/smoke-signals/**'
       - 'services/420id/ss03_smokesignals_integration_test.go'
+      - 'services/420id/sso.go'
+      - 'services/420id/sso_http.go'
+      - 'services/420id/acceptance.go'
+      - 'services/420id/account.go'
+      - 'services/420id/migrations/010_smokesignals_wallet_consent.sql'
+      - 'services/420id/sso.html'
+      - 'services/420id/sso-ui.mjs'
+      - 'services/420id/app-gateway/gateway.go'
       - 'services/420id/app-gateway/catalogue.json'
       - 'smoke-signals/web/**'
       - 'smoke-signals/qualification/qualify_artwork.py'
@@ -53,6 +61,7 @@ jobs:
           go test -count=1 -v ./services/smoke-signals ./services/420id/app-gateway -run 'TestSS03|TestAUTH13PinnedCatalogueAndAppSeparation' | tee "$RUNNER_TEMP/ss03-evidence/unit.txt"
           go test -race -tags account420_integration -count=1 -v ./services/420id -run '^TestSS03Actual420IDProfileLifecycle$' | tee "$RUNNER_TEMP/ss03-evidence/integration.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          node --check services/420id/sso-ui.mjs
           node --check smoke-signals/web/core/account.mjs
           node --check smoke-signals/web/core/shell.mjs
           python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss03-dist" | tee "$RUNNER_TEMP/ss03-evidence/publication.json"

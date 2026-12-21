@@ -44,7 +44,7 @@ Historical Governance deployment audit 38348251961 and 420Hz GCA 38348252647 fai
 ## Bounded dependency-aware acceptance register
 | Stage | Scope and required focused qualification | Canonical carry-forward |
 |---|---|---|
-| RM01 | pinned inventory, ancestry, source continuity, exceptions and register; documentation integrity only | R01, R05.10 |
+| RM01 — CLOSED on integration of this record into main | pinned inventory, ancestry, source continuity, exceptions and register; documentation integrity only | R01, R05.10 |
 | RM02 | unified authenticated API, schemas, runtime/config; route and contract tests | R01.7, R02, R03.7/9 |
 | RM03 | migrations, PostGIS, restricted roles, RLS, isolated restore; real PostgreSQL | R02.1/12, R05.6 |
 | RM04 | Identity/Verify/Registry/Wallet session and device authority; auth and revocation tests | R02.2, R04.2/5/6 |
@@ -86,3 +86,15 @@ Exact historical/current source blobs and declaration screening for eight canoni
 The broader name-filtered contract tree screen found 201 historical and 239 current candidates (150 unchanged, 51 changed, 38 added, zero removed). This intentionally overinclusive screening contains unrelated game, bridge, resource and registry contracts; it does not establish DOOBr dependencies or authorize their tests. No application execution, contract deployment or financial activity is authorized by these observations.
 
 The first RM01 commit was verified on audit/doobr-rm01-reconciliation with zero associated Actions runs. No PR opened, to preserve existing protections and avoid redundant implementation qualification.
+
+## Formal RM01 closeout — 2026-12-21
+
+**Disposition: CLOSED — repository baseline reconciliation, with documented evidence exception RM01-E01; effective when this closeout record is integrated into main.** Product owner explicitly authorized merge and formal closure. Scope is administrative and source reconciliation only, not final testnet, R05.10 or operational certification.
+
+- Reconciliation commits: 7ce61cfb69cd0cb5f754ad6a0cc797cb110a0719 and c3965a83658d996761e519399fadd7d375a2a813.
+- Verified inventory: 300 unique paths, eight canonical contract source comparisons, baseline a2c7afe2128f1ae48535ca9546f66a54a56409c5; historical PRs #598, #601, #630 and #632 reconciled. Source screening is not an exhaustive compiled ABI audit.
+- Historical artifacts inaccessible (RM01-E01); recorded without inventing payloads or invalidating unaffected historical results. Applicable replacement evidence and outstanding dependency-specific qualification remain assigned to the existing RM stages, not new RM01 blockers.
+- Before integration, GitHub confirmed main at a2c7afe2128f1ae48535ca9546f66a54a56409c5, reconciliation branch ahead by two commits and behind by zero; only the two RM01 documentation files changed. Branch metadata reported unprotected main and repository qualification ruleset 26166695 disabled. No protection or ruleset was modified. Ordinary non-forced fast-forward is the selected integration path.
+- CI: existing two commits showed zero associated Actions runs; documentation-only closeout uses [skip ci] to avoid redundant qualification and Pages publication. No application, contract, configuration, workflow or website edits. No fresh application qualification claimed. Verify the resulting main ref and associated workflow count after integration.
+
+RM02 is the next authorized roadmap stage when assigned. RM02–RM16, R05.10 and all R06/AUDIT-9/10 acceptance remain open. All established authority and fail-closed boundaries remain intact.

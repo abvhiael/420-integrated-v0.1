@@ -127,6 +127,10 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
     const old=await ctx.rpc('eth_getBlockByNumber',['0x'+prior.blockNumber.toString(16),false]);if(old?.hash===prior.blockHash)deny();return true;
    }
    const p=words(await call(target('paymentRegistry'),'getPayment(bytes32)',bw(i.paymentId)),13);
+   if(e.type==='INVOICE_CLOSED_UNPAID'){
+    const {receipt:r}=await receipt(ctx,e.receiptHash);
+    if(p.some(x=>x!==zero)||r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||await call(target('paymentRegistry'),'checkoutPaymentForInvoice(bytes32)',bw(i.invoiceId))!=='0x'+zero||words(await call(target('invoiceRegistry'),'paidAmount(bytes32)',bw(i.invoiceId)),1)[0]!==zero||words(await call(target('invoiceRegistry'),'isClosed(bytes32)',bw(i.invoiceId)),1)[0]!==trueWord||!event(r,target('invoiceRegistry'),hash('InvoiceClosed(bytes32)'),[i.invoiceId],'0x'))deny();return true;
+   }
    if(p[0]!==bw(i.invoiceId)||a(p[1])!==i.payer||a(p[2])!==i.merchant||a(p[3])!==i.conversion.inputAsset||n(p[4])!==uint(i.conversion.maxInput)||a(p[5])!==i.asset||n(p[6])!==uint(i.amountUnits)||p[7]!==bw(i.payQuoteId)||n(p[8])!==uint(i.payerNonce)||n(p[11])!==uint(e.refundedUnits)||n(p[12])!==BigInt(e.paymentStatus))deny();
    if(e.type==='FAILED'){if(n(p[12])!==8n)deny();return true}
    const {receipt:r,block}=await receipt(ctx,e.receiptHash);
@@ -164,7 +168,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
  }
  const purpose=b=>raw(bw(hash('420/LIFTD/TREASURY/V1'))+bw('0x'+digest(b)));
  async function verifyFunding(f,b){
-  bytes32(f.disbursementId);if(f.fundingRef!==f.disbursementId.slice(2)||f.amountUnits!==units(f.amountCents).toString())deny();
+  if(!b||f.asset!==b.asset||f.chainId!==b.chainId||f.recipient!==pay.merchant||f.amountCents<b.requiredCents||uint(f.amountUnits)<uint(b.requiredUnits))deny();bytes32(f.disbursementId);if(f.fundingRef!==f.disbursementId.slice(2)||f.amountUnits!==units(f.amountCents).toString())deny();
   return snapshot(['treasuryRouter','disbursementRegistry','budgetRegistry','releaseExecutor'],async ctx=>{
    const t=await treasury(ctx,f.disbursementId,pay.merchant,f.amountUnits,purpose(b),2),{receipt:r}=await receipt(ctx,f.receiptHash);
    if(!event(r,target('disbursementRegistry'),hash('DisbursementExecuted(bytes32,bytes32,address)'),[f.disbursementId,'0x'+aw(target('releaseExecutor'))],'0x'+t[8])||!received(r,pay.asset,pay.merchant,f.amountUnits))deny();return true;

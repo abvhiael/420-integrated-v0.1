@@ -232,7 +232,7 @@ def require_admission(c,connect,ctx):
     c.execute("SELECT compliance_mode,current_database(),session_user FROM doobr_private.lifecycle_control WHERE tenant_id=%s",(ctx["tenant"],))
     row=c.fetchone()
     import re
-    require(row and row[0]=="SYNTHETIC" and re.fullmatch(r"doobr_(?:rm[0-9]+|r02_[0-9]+)",row[1]) and re.fullmatch(r"doobr_(?:ci_[A-Za-z0-9_]+|r02[0-9]+_user|r023_admit)",row[2]))
+    require(not getattr(connect,"operational_connector",False) and row and row[0]=="SYNTHETIC" and re.fullmatch(r"doobr_(?:rm[0-9]+|r02_[0-9]+)",row[1]) and re.fullmatch(r"doobr_(?:ci_[A-Za-z0-9_]+|r02[0-9]+_user|r023_admit)",row[2]))
     return None
 
 def main():

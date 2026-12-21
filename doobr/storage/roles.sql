@@ -4,7 +4,7 @@ BEGIN;
 DO $roles$
 DECLARE r text;
 BEGIN
- FOREACH r IN ARRAY ARRAY['doobr_owner','doobr_migrator','doobr_runtime','doobr_readonly'] LOOP
+ FOREACH r IN ARRAY ARRAY['doobr_owner','doobr_migrator','doobr_runtime','doobr_readonly','doobr_identity_writer'] LOOP
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname=r) THEN
    EXECUTE format('CREATE ROLE %I NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',r);
   END IF;

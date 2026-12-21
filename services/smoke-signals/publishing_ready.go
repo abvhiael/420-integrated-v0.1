@@ -3,10 +3,10 @@ import("context";"database/sql")
 func PublishingReady(ctx context.Context,db *sql.DB)error{
  // Require least-privileged grants and fail closed if journal/follow authority
  // or immutable publication identity can be altered by the runtime role.
- for _,table:=range []string{"publications","publication_versions","publication_commands","publication_events","accepted_followers"}{
+ for _,table:=range []string{"publications","publication_versions","publication_commands","publication_events","publication_outbox","accepted_followers"}{
   full:="smoke_signals."+table
   var read,insert,update,del,trunc bool
-  e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_table_privilege(current_user,$1,'INSERT'),has_any_column_privilege(current_user,$1,'UPDATE'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')",full).Scan(&read,&insert,&update,&del,&trunc)
+  e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_any_column_privilege(current_user,$1,'INSERT'),has_any_column_privilege(current_user,$1,'UPDATE'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')",full).Scan(&read,&insert,&update,&del,&trunc)
   if e!=nil{return e}
   if !read||del||trunc||insert!=(table!="accepted_followers")||update!=(table=="publications"||table=="publication_versions"){return ErrSignalForbidden}
  }

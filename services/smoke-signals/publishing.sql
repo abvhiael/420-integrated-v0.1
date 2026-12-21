@@ -52,10 +52,15 @@ CREATE TABLE IF NOT EXISTS smoke_signals.publication_events (
  sequence bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  publication_id uuid NOT NULL REFERENCES smoke_signals.publications(id),
  revision bigint NOT NULL CHECK(revision>0),
- kind text NOT NULL CHECK(kind IN ('draft_created','edited','scheduled','unscheduled','published','deleted','schedule_blocked')),
+ kind text NOT NULL CHECK(kind IN ('draft_created','edited','scheduled','unscheduled','published','deleted','schedule_blocked','visibility_changed')),
  occurred_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  UNIQUE(publication_id,revision)
 );
+CREATE TABLE IF NOT EXISTS smoke_signals.publication_outbox (
+ sequence bigint PRIMARY KEY REFERENCES smoke_signals.publication_events(sequence)
+);
+-- Only metadata for already-published content enters the downstream outbox.
+-- It is internal, never an authorization or public-index projection.
 -- Every ancestor is checked at read time: replies cannot widen their parent's
 -- audience, even after edits, deletion, follower revocation or deactivation.
 CREATE OR REPLACE FUNCTION smoke_signals.can_view_published(target uuid, viewer text)
@@ -83,27 +88,45 @@ CREATE OR REPLACE FUNCTION smoke_signals.scrub_deleted_profile_signals()
 RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
 BEGIN
  IF NEW.status='deleted' AND OLD.status<>'deleted' THEN
+  PERFORM pg_advisory_xact_lock(420004004);
   WITH erased AS (
    UPDATE smoke_signals.publications SET state='deleted',parts=ARRAY['']::text[],scheduled_at=NULL,revision=revision+1,updated_at=clock_timestamp()
-   WHERE author=NEW.subject AND state<>'deleted' RETURNING id,revision,audience
+   WHERE author=NEW.subject AND state<>'deleted' RETURNING id,revision,audience,published_at
   ), recorded AS (
    INSERT INTO smoke_signals.publication_versions(publication_id,revision,parts,audience,state)
    SELECT id,revision,NULL,audience,'deleted' FROM erased
   )
-  INSERT INTO smoke_signals.publication_events(publication_id,revision,kind)
-  SELECT id,revision,'deleted' FROM erased;
+  , events AS (
+   INSERT INTO smoke_signals.publication_events(publication_id,revision,kind)
+   SELECT id,revision,'deleted' FROM erased RETURNING sequence,publication_id
+  )
+  INSERT INTO smoke_signals.publication_outbox(sequence)
+  SELECT e.sequence FROM events e JOIN erased p ON p.id=e.publication_id WHERE p.published_at IS NOT NULL;
   UPDATE smoke_signals.publication_versions v SET parts=NULL FROM smoke_signals.publications p WHERE p.id=v.publication_id AND p.author=NEW.subject AND v.parts IS NOT NULL;
+ ELSIF NEW.status IS DISTINCT FROM OLD.status OR NEW.public IS DISTINCT FROM OLD.public THEN
+  PERFORM pg_advisory_xact_lock(420004004);
+  WITH changed AS (
+   UPDATE smoke_signals.publications SET revision=revision+1,updated_at=clock_timestamp()
+   WHERE author=NEW.subject AND state='published' RETURNING id,revision,parts,audience,state
+  ), recorded AS (
+   INSERT INTO smoke_signals.publication_versions(publication_id,revision,parts,audience,state)
+   SELECT id,revision,parts,audience,state FROM changed
+  ), events AS (
+   INSERT INTO smoke_signals.publication_events(publication_id,revision,kind)
+   SELECT id,revision,'visibility_changed' FROM changed RETURNING sequence
+  )
+  INSERT INTO smoke_signals.publication_outbox(sequence) SELECT sequence FROM events;
  END IF;
  RETURN NEW;
 END
 $$;
 DROP TRIGGER IF EXISTS ss_scrub_deleted_profile_signals ON smoke_signals.profiles;
-CREATE TRIGGER ss_scrub_deleted_profile_signals AFTER UPDATE OF status ON smoke_signals.profiles
+CREATE TRIGGER ss_scrub_deleted_profile_signals AFTER UPDATE OF status,public ON smoke_signals.profiles
  FOR EACH ROW EXECUTE FUNCTION smoke_signals.scrub_deleted_profile_signals();
 -- Operator (not runtime) applies migration. Runtime grants:
 -- SELECT on accepted_followers; SELECT,INSERT on publications, UPDATE
 -- (parts,audience,state,revision,updated_at,scheduled_at,published_at).
 -- SELECT,INSERT on publication_versions, UPDATE(parts) for erasure only.
--- SELECT,INSERT on publication_commands and publication_events; USAGE on
+-- SELECT,INSERT on publication_commands, publication_events and publication_outbox; USAGE on
 -- publication_events_sequence_seq. No DELETE, TRUNCATE, DDL, author/id changes,
 -- accepted_followers mutations or journal UPDATE/DELETE.

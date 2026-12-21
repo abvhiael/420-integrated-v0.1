@@ -7,6 +7,7 @@ import (
  "errors"
  "io"
  "net/http"
+ "net/url"
  "strconv"
  "strings"
  "unicode/utf8"
@@ -23,7 +24,7 @@ func signalError(w http.ResponseWriter,e error){
 }
 func strictSignal(r *http.Request,out *SignalCommand)bool{
  if r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""{return false}
- const max=160*1024
+ const max=320*1024
  b,e:=io.ReadAll(io.LimitReader(r.Body,max+1));if e!=nil||len(b)>max||!utf8.Valid(b){return false}
  d:=json.NewDecoder(bytes.NewReader(b));first,e:=d.Token();if e!=nil||first!=json.Delim('{'){return false}
  seen:=map[string]bool{}
@@ -32,7 +33,7 @@ func strictSignal(r *http.Request,out *SignalCommand)bool{
  d=json.NewDecoder(bytes.NewReader(b));d.DisallowUnknownFields();return d.Decode(out)==nil&&d.Decode(new(any))==io.EOF
 }
 func signalPage(r *http.Request)(int,int,error){
- q,e:=r.URL.Query(),error(nil)
+ q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{return 0,0,ErrSignalInput}
  for k,v:=range q{if (k!="limit"&&k!="offset")||len(v)!=1{return 0,0,ErrSignalInput}}
  limit,offset:=30,0
  if q.Has("limit"){limit,e=strconv.Atoi(q.Get("limit"));if e!=nil{return 0,0,ErrSignalInput}}

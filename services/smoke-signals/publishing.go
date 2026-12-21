@@ -8,6 +8,7 @@ import (
  "encoding/hex"
  "errors"
  "fmt"
+ "net/url"
  "regexp"
  "strings"
  "time"
@@ -44,6 +45,9 @@ type SignalPart struct {
  Number int `json:"number"`
  Text string `json:"text"`
  URL string `json:"url"`
+ Hashtags []string `json:"hashtags"`
+ Mentions []string `json:"mentions"`
+ URLs []string `json:"urls"`
 }
 type Signal struct {
  ID string `json:"id"`
@@ -84,7 +88,7 @@ func readSignal(row scanner, viewer string)(signalRow,error){
  s.Mine=s.author==viewer
  s.URL="signals.html#/signal/"+s.ID
  s.Parts=make([]SignalPart,0,len(s.raw))
- if s.State!="deleted"{for i,v:=range s.raw{n:=i+1;s.Parts=append(s.Parts,SignalPart{ID:fmt.Sprintf("%s-p%d",s.ID,n),Number:n,Text:v,URL:fmt.Sprintf("%s/%d",s.URL,n)})}}
+ if s.State!="deleted"{for i,v:=range s.raw{n:=i+1;tags,mentions,urls:=signalTokens(v);s.Parts=append(s.Parts,SignalPart{ID:fmt.Sprintf("%s-p%d",s.ID,n),Number:n,Text:v,URL:fmt.Sprintf("%s/%d",s.URL,n),Hashtags:tags,Mentions:mentions,URLs:urls})}}
  return s,nil
 }
 func newSignalID()(string,error){
@@ -92,6 +96,24 @@ func newSignalID()(string,error){
  if _,e:=rand.Read(b[:]);e!=nil{return "",e}
  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128
  v:=hex.EncodeToString(b[:]);return v[:8]+"-"+v[8:12]+"-"+v[12:16]+"-"+v[16:20]+"-"+v[20:],nil
+}
+var tokenRE=regexp.MustCompile(`https?://[^\s<>"']+|#[\p{L}\p{M}\p{N}_]+|@[A-Za-z0-9_]+`)
+func signalTokens(body string)(tags,mentions,urls []string){
+ tags=[]string{};mentions=[]string{};urls=[]string{}
+ seen:=map[string]bool{}
+ for _,v:=range tokenRE.FindAllStringIndex(body,-1){
+  token:=body[v[0]:v[1]]
+  if strings.HasPrefix(token,"http"){
+   token=strings.TrimRight(token,".,;:!?)]}")
+   u,e:=url.Parse(token);if e!=nil||u.Hostname()==""||u.User!=nil||u.Opaque!=""||(u.Scheme!="https"&&u.Scheme!="http")||strings.Contains(token,"\\"){continue}
+   if !seen["u:"+token]{urls=append(urls,token);seen["u:"+token]=true};continue
+  }
+  if v[0]>0{previous,_:=utf8.DecodeLastRuneInString(body[:v[0]]);if unicode.IsLetter(previous)||unicode.IsNumber(previous)||previous=='_'||previous=='@'||previous=='#'{continue}}
+  token=strings.ToLower(token[1:])
+  if strings.HasPrefix(body[v[0]:],"#"){if utf8.RuneCountInString(token)<=100&&!seen["t:"+token]{tags=append(tags,token);seen["t:"+token]=true}}
+  if strings.HasPrefix(body[v[0]:],"@")&&handleRE.MatchString(token)&&!seen["m:"+token]{mentions=append(mentions,token);seen["m:"+token]=true}
+ }
+ return
 }
 func audienceOK(s string)bool{return s=="public"||s=="followers"||s=="private"}
 func validParts(parts []string,empty bool)bool{
@@ -143,10 +165,17 @@ func parentVisible(ctx context.Context,tx *sql.Tx,id string,part int,author stri
  return depth+1,nil
 }
 func snapshot(ctx context.Context,tx *sql.Tx,id,kind string)error{
+ // Serialize event allocation through commit. A downstream sequence cursor
+ // cannot advance past an uncommitted lower event from another transaction.
+ if _,e:=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420004004)");e!=nil{return e}
  if _,e:=tx.ExecContext(ctx,`INSERT INTO smoke_signals.publication_versions(publication_id,revision,parts,audience,state)
  SELECT id,revision,CASE WHEN state='deleted' THEN NULL ELSE parts END,audience,state FROM smoke_signals.publications WHERE id=$1`,id);e!=nil{return e}
- _,e:=tx.ExecContext(ctx,`INSERT INTO smoke_signals.publication_events(publication_id,revision,kind)
- SELECT id,revision,$2 FROM smoke_signals.publications WHERE id=$1`,id,kind)
+ _,e:=tx.ExecContext(ctx,`WITH event AS (
+ INSERT INTO smoke_signals.publication_events(publication_id,revision,kind)
+ SELECT id,revision,$2 FROM smoke_signals.publications WHERE id=$1 RETURNING sequence,publication_id
+ )
+ INSERT INTO smoke_signals.publication_outbox(sequence)
+ SELECT e.sequence FROM event e JOIN smoke_signals.publications p ON p.id=e.publication_id WHERE p.published_at IS NOT NULL`,id,kind)
  return e
 }
 func (h *Handler) ApplySignal(ctx context.Context,author string,c SignalCommand)(Signal,error){
@@ -264,4 +293,21 @@ func publishDue(ctx context.Context,db *sql.DB,id,author string)(bool,error){
  if _,e=tx.ExecContext(ctx,q,id);e!=nil{return false,e}
  if e=snapshot(ctx,tx,id,kind);e!=nil{return false,e}
  if e=tx.Commit();e!=nil{return false,e};return true,nil
+}
+
+// DownstreamEvent is an internal, metadata-only journal record. Callers must
+// resolve current visibility with the authoritative read path before projecting.
+type DownstreamEvent struct{
+ Sequence int64 `json:"sequence"`
+ PublicationID string `json:"publicationId"`
+ Revision int64 `json:"revision"`
+ Kind string `json:"kind"`
+ OccurredAt time.Time `json:"occurredAt"`
+}
+func ReadDownstreamEvents(ctx context.Context,db *sql.DB,after int64,limit int)([]DownstreamEvent,error){
+ if after<0||limit<1||limit>100{return nil,ErrSignalInput}
+ rows,e:=db.QueryContext(ctx,`SELECT e.sequence,e.publication_id::text,e.revision,e.kind,e.occurred_at FROM smoke_signals.publication_outbox o JOIN smoke_signals.publication_events e ON e.sequence=o.sequence WHERE o.sequence>$1 ORDER BY o.sequence LIMIT $2`,after,limit)
+ if e!=nil{return nil,e};defer rows.Close()
+ result:=[]DownstreamEvent{};for rows.Next(){var v DownstreamEvent;if e=rows.Scan(&v.Sequence,&v.PublicationID,&v.Revision,&v.Kind,&v.OccurredAt);e!=nil{return nil,e};result=append(result,v)}
+ return result,rows.Err()
 }

@@ -63,8 +63,8 @@ test('R07 Treasury funded reservation, finalized release, purpose and recipient 
  const opBinding={kind:'driver',amountCents:300,recipient:address(24)},p=f.schedule(opBinding,opBinding.recipient,'30000'),op={payOperationId:p.id,amountUnits:'30000'};
  assert.equal(await f.owner.verifyReservation(op,opBinding,plan),true);
  const release=f.release(p,opBinding.recipient,h(52)),old={kind:'driver',payload:{...op,recipient:opBinding.recipient,treasuryPurpose:f.owner.purpose(opBinding)}};
- assert.equal(await f.owner.verifyOperation({status:'FINALIZED',receiptHash:release,blockHash:f.state.blockHash,blockNumber:100},old,{}),true);
- f.state.receipts.get(release).logs.pop();await assert.rejects(()=>f.owner.verifyOperation({status:'FINALIZED',receiptHash:release,blockHash:f.state.blockHash,blockNumber:100},old,{}));
+ assert.equal(await f.owner.verifyOperation({status:'FINALIZED',receiptHash:release,blockHash:f.state.blockHash,blockNumber:100},old,{asset:f.pay.asset}),true);
+ f.state.receipts.get(release).logs.pop();await assert.rejects(()=>f.owner.verifyOperation({status:'FINALIZED',receiptHash:release,blockHash:f.state.blockHash,blockNumber:100},old,{asset:f.pay.asset}));
 });
 test('R07 exact funded refund and canonical 10 percent development contribution receipts',async()=>{
  const f=canonicalFixture(),i=await f.prepare(),binding={kind:'refund',amountCents:10,intent:i,recipient:i.payer},op={payOperationId:raw(bw(hash('420/LIFTD/REFUND/V1'))+digest(binding)),amountUnits:'1000'};

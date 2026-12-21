@@ -9,7 +9,7 @@ import {digest} from '../../src/payment-protocol.mjs';
 import {createEconomicReconciliationService} from '../../src/economic-reconciliation.mjs';
 assert.ok(process.env.LIFTD_DATABASE_URL,'Actual PostgreSQL required');
 test('R07 PostgreSQL canonical checkout, independent consent, capture, Treasury reservations, development, funded refund and duplicate prevention',async()=>{
- const pool=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL});const controls={now:100,quotes:true,pay:true,encryptionKey:Buffer.alloc(32,13).toString('base64')};
+ const pool=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL});const controls={now:100,quotes:true,pay:true,economics:true,encryptionKey:Buffer.alloc(32,13).toString('base64')};
  try{
   await migrate(pool);
   const f=canonicalFixture({pay:paymentConfig,clock:()=>controls.now}),reserved=new Map();let event,seq=200;

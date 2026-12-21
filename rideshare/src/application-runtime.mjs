@@ -97,7 +97,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  server.requestTimeout=limits.timeoutMs;server.headersTimeout=Math.min(limits.timeoutMs,15000);
  server.timeout=limits.timeoutMs+1000;server.maxRequestsPerSocket=1;server.maxConnections=maxActive*4;
  return Object.freeze({
-  async start(){if(listening)fail('DEPLOY_ALREADY_STARTED');stopping=false;if(hasWorker){await sweep();if(!dispatchHealthy||!privacyHealthy)fail('APPLICATION_WORKER_UNAVAILABLE');}await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve()})});listening=true;schedule();return server.address()},
+  async start(){if(listening)fail('DEPLOY_ALREADY_STARTED');stopping=false;if(hasWorker){await sweep();if(!dispatchHealthy)fail('DISPATCH_EXPIRY_UNAVAILABLE');if(!privacyHealthy)fail('PRIVACY_RETENTION_UNAVAILABLE');}await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve()})});listening=true;schedule();return server.address()},
   async stop(){stopping=true;clearTimeout(timer);if(!listening)return;await new Promise((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeIdleConnections();for(const s of sockets)s.destroy()});await inflight;listening=false}
  });
 }

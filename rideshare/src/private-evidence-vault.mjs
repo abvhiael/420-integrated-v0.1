@@ -1,4 +1,4 @@
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createPublicKey,verify} from 'node:crypto';
 import {AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 export const evidenceKinds=Object.freeze(['licence','insurance','registration','inspection','background_check']);
@@ -16,12 +16,13 @@ export function validateUpload(input){
 }
 export function documentBinding(row,d){return {driverId:row.driverId,accountId:row.accountId,vehicleId:row.vehicleId,kind:d.kind,expiresAt:d.expiresAt}}
 /** Independent managed vault: no applicant bytes, keys or object paths enter LIFTd. TLS/service authentication is supplied by the configured provider client. */
-export function createPrivateEvidenceVault({call,endpoint,clock=()=>Math.floor(Date.now()/1000)}){
- const base=new URL(endpoint);
+export function createPrivateEvidenceVault({call,endpoint,publicKey,clock=()=>Math.floor(Date.now()/1000)}){
+ const base=new URL(endpoint),signer=publicKey?createPublicKey(publicKey):null;if(signer&&signer.asymmetricKeyType!=='ed25519')fail('VAULT_UNAVAILABLE',503);
  if(base.protocol!=='https:'||typeof call!=='function')fail('VAULT_UNAVAILABLE',503);
  async function request(operation,binding,extra={}){
   const nonce=randomBytes(24).toString('base64url');
   let p;try{p=await call({operation,nonce,binding,...extra})}catch{fail('PRIVATE_RECEIPT_UNAVAILABLE',503)}
+  if(signer){if(!p?.payload||typeof p.signature!=='string'||!verify(null,Buffer.from(canonical(p.payload)),signer,Buffer.from(p.signature,'base64')))fail('INVALID_VAULT_PROOF');p=p.payload}
   if(!p||p.operation!==operation||p.nonce!==nonce||canonical(p.binding)!==canonical(binding))fail('INVALID_VAULT_PROOF');
   return p;
  }

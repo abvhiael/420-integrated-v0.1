@@ -1,8 +1,9 @@
-import {createHash,createHmac,createCipheriv,createDecipheriv,randomBytes,timingSafeEqual} from 'node:crypto';
+import {createHash,createHmac,createCipheriv,createDecipheriv,randomBytes,timingSafeEqual,createPrivateKey,sign} from 'node:crypto';
 import {createServer} from 'node:http';
 import {AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {validateUpload,evidenceKinds,MAX_EVIDENCE_BYTES} from './private-evidence-vault.mjs';
+import {createVaultMalwareScanner} from './vault-malware-scanner.mjs';
 import {createDatabasePool} from './postgres-store.mjs';
 
 const fail=(code='VAULT_UNAVAILABLE',status=503)=>{throw new AuthError(code,status)};
@@ -37,12 +38,13 @@ function documentFormat(bytes,type){
  return false;
 }
 /** Independently managed owner; LIFTd never holds encryption/capability keys or SQL credentials. */
-export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor(Date.now()/1000)}){
+export function createPrivateEvidenceAuthority({config,pool,scanner,clock=()=>Math.floor(Date.now()/1000)}){
  if(!pool?.connect||!pool?.query||!config||!id(config.activeKey)||!config.keys||typeof clock!=='function')fail();
  const publicOrigin=origin(config.publicOrigin),applicationOrigin=origin(config.applicationOrigin);
  if(publicOrigin===applicationOrigin)fail('INDEPENDENT_VAULT_ORIGIN_REQUIRED');
  const keys=new Map(Object.entries(config.keys).map(([name,k])=>{if(!id(name))fail();return [name,key(k)]}));
  if(!keys.has(config.activeKey))fail();
+ const signer=config.proofSigningKey?createPrivateKey(config.proofSigningKey):null;if(signer&&signer.asymmetricKeyType!=='ed25519')fail();
  const capabilityKey=key(config.capabilityKey);
  if([...keys.values()].some(k=>k.equals(capabilityKey)))fail('SEPARATE_VAULT_KEYS_REQUIRED');
  const capability=id=>createHmac('sha256',capabilityKey).update('liftd-evidence:'+id).digest('base64url');
@@ -65,6 +67,8 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
   if(plain.length!==Number(row.size)||hash(plain)!==row.sha256||!documentFormat(plain,row.media_type)){plain.fill(0);fail('VAULT_INTEGRITY_FAILURE')}
   return plain;
  }
+ async function scan(bytes,type,digest){if(scanner&&await scanner(bytes,type,digest)!==true)fail('VAULT_DOCUMENT_QUARANTINED',403)}
+ async function scanExisting(doc){const plain=open(doc);try{await scan(plain,doc.media_type,doc.sha256)}finally{plain.fill(0)}}
  const active=(row,b,t)=>row&&same(row.binding,b)&&row.revoked_at===null&&b.expiresAt>t;
  const audit=(db,operation,ref,b,t)=>db.query('INSERT INTO liftd_evidence.audit(operation,private_ref,binding,occurred_at) VALUES($1,$2,$3,$4)',[operation,ref,JSON.stringify(b),t]);
  const getDoc=async(db,ref,lock=false)=>(await db.query('SELECT * FROM liftd_evidence.documents WHERE private_ref=$1'+(lock?' FOR UPDATE':''),[ref])).rows[0];
@@ -96,7 +100,7 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
     if(g.consumed_at!==null){
      const doc=await getDoc(db,g.private_ref,true);
      if(!active(doc,documentBinding(b),now()))fail('INVALID_PRIVATE_RECEIPT',403);
-     const plain=open(doc);plain.fill(0);
+     await scanExisting(doc);if(!active(doc,doc.binding,now()))fail('INVALID_PRIVATE_RECEIPT',403);
      return {completed:true,encrypted:true,privateRef:doc.private_ref,sha256:doc.sha256,size:Number(doc.size),mediaType:doc.media_type};
     }
     if(Number(g.valid_until)>t&&Number(g.valid_until)<=expires(b,t))return grantResponse(g);
@@ -110,7 +114,7 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
  async function verifyReceipt(ref,b){
   const binding=exactDocumentBinding(b),doc=await getDoc(pool,ref);
   if(!active(doc,binding,now()))return {privateRef:ref,verified:false,encrypted:false,state:'INVALID'};
-  const plain=open(doc);plain.fill(0);
+  await scanExisting(doc);if(!active(doc,doc.binding,now()))fail('INVALID_PRIVATE_RECEIPT',403);
   return {privateRef:ref,verified:true,encrypted:true,state:'ACTIVE',sha256:doc.sha256,size:Number(doc.size),mediaType:doc.media_type};
  }
  async function prepareReview(ref,b){
@@ -120,7 +124,7 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
   return transaction(async db=>{
    const doc=await getDoc(db,ref,true);
    if(!active(doc,binding,now()))fail('INVALID_PRIVATE_RECEIPT',403);
-   const plain=open(doc);plain.fill(0);
+   await scanExisting(doc);if(!active(doc,doc.binding,now()))fail('INVALID_PRIVATE_RECEIPT',403);
    return grantResponse(await insertGrant(db,'review',b,ref,null,now()));
   });
  }
@@ -130,7 +134,8 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
   if(input.operation!=='prepare_upload'&&!id(input.privateRef))fail('INVALID_VAULT_REQUEST',400);
   if(input.operation==='prepare_upload'&&input.privateRef!==undefined)fail('INVALID_VAULT_REQUEST',400);
   const result=input.operation==='prepare_upload'?await prepareUpload(input.binding):input.operation==='verify_receipt'?await verifyReceipt(input.privateRef,input.binding):await prepareReview(input.privateRef,input.binding);
-  return {operation:input.operation,nonce:input.nonce,binding:input.binding,...result};
+  const payload={operation:input.operation,nonce:input.nonce,binding:input.binding,...result};
+  return signer?{payload,signature:sign(null,Buffer.from(canonical(payload)),signer).toString('base64')}:payload;
  }
  async function inspectUpload(cap,type){
   const g=await getGrant(pool,cap);
@@ -141,6 +146,7 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
   return transaction(async db=>{
    const g=await getGrant(db,cap,true),b=g.binding;
    if(g.operation!=='upload'||!Buffer.isBuffer(bytes)||type!==b.mediaType||bytes.length!==b.size||hash(bytes)!==b.sha256||!documentFormat(bytes,type))fail('DOCUMENT_INTEGRITY_MISMATCH',400);
+   await scan(bytes,type,b.sha256);
    const t=now();if(Number(g.valid_until)<=t||b.expiresAt<=t)fail('CAPABILITY_DENIED',403);
    const ref=fresh(),binding=documentBinding(b),row=seal(ref,binding,bytes,type,b.sha256);
    await db.query('INSERT INTO liftd_evidence.documents(private_ref,binding,sha256,size,media_type,key_id,iv,tag,ciphertext,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[ref,JSON.stringify(binding),row.sha256,row.size,row.media_type,row.key_id,row.iv,row.tag,row.ciphertext,t]);
@@ -155,7 +161,7 @@ export function createPrivateEvidenceAuthority({config,pool,clock=()=>Math.floor
    if(g.operation!=='review')fail('CAPABILITY_DENIED',403);
    const doc=await getDoc(db,g.private_ref,true),t=now();
    if(Number(g.valid_until)<=t||!active(doc,documentBinding(g.binding),t))fail('CAPABILITY_DENIED',403);
-   const bytes=open(doc);
+   const bytes=open(doc);try{await scan(bytes,doc.media_type,doc.sha256);if(Number(g.valid_until)<=now()||!active(doc,documentBinding(g.binding),now()))fail('CAPABILITY_DENIED',403)}catch(e){bytes.fill(0);throw e}
    await db.query('UPDATE liftd_evidence.grants SET consumed_at=$2 WHERE grant_id=$1',[g.grant_id,t]);
    await audit(db,'REVIEW',doc.private_ref,g.binding,t);
    return {bytes,mediaType:doc.media_type};
@@ -226,7 +232,7 @@ export async function servePrivateEvidenceAuthority({authority,config,port=8082,
      return;
     }
     if(route.endsWith('/review')&&method==='GET'){
-     const result=await authority.review(cap);send(200,result.bytes,result.mediaType,{'content-disposition':'attachment'});return;
+     const result=await authority.review(cap);res.once('finish',()=>result.bytes.fill(0));res.once('close',()=>result.bytes.fill(0));send(200,result.bytes,result.mediaType,{'content-disposition':'attachment'});return;
     }
     fail('NOT_FOUND',404);
    }
@@ -250,13 +256,13 @@ export async function servePrivateEvidenceAuthority({authority,config,port=8082,
  return Object.freeze({port:server.address().port,async stop(){await new Promise(resolve=>server.close(resolve))}});
 }
 export async function startPrivateEvidenceAuthority(config){
- if(typeof config?.databaseUrl!=='string')fail();
+ if(typeof config?.databaseUrl!=='string'||!config.proofSigningKey||!config.scanner||config.scanner.credential===config.credential||config.scanner.credential===config.adminCredential||new URL(config.scanner.endpoint).origin===new URL(config.publicOrigin).origin)fail();
  const url=new URL(config.databaseUrl);
  if(!['postgres:','postgresql:'].includes(url.protocol)||!/^liftd_evidence_[a-z0-9_]+$/.test(url.username)||!url.password||url.searchParams.get('sslmode')!=='verify-full'||[...url.searchParams.keys()].some(x=>x!=='sslmode'))fail();
  url.searchParams.delete('sslmode');
  const pool=createDatabasePool({connectionString:url.href,ssl:{rejectUnauthorized:true,...(config.databaseCa?{ca:config.databaseCa}:{})},enableChannelBinding:true,statement_timeout:5000});
  try{
-  const service=await servePrivateEvidenceAuthority({authority:createPrivateEvidenceAuthority({config,pool}),config});
+  const service=await servePrivateEvidenceAuthority({authority:createPrivateEvidenceAuthority({config,pool,scanner:createVaultMalwareScanner(config.scanner)}),config});
   return {async stop(){await service.stop();await pool.end()}};
  }catch(e){await pool.end();throw e}
 }

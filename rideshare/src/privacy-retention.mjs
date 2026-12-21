@@ -77,7 +77,8 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
      const locations=(await c.query('SELECT * FROM liftd.private_locations WHERE trip_id=$1 ORDER BY route_ref FOR UPDATE',[tripId])).rows;
      if(locations.some(location=>location.rider_id!==row.subject_id))fail('PRIVACY_LOCATION_NOT_OWNED',403);
      for(const location of locations){await eraseLocation(c,location,{owner,now:time,requestRef:requestId});if(owner)await c.query('INSERT INTO liftd.privacy_request_routes(request_id,route_ref) VALUES($1,$2) ON CONFLICT DO NOTHING',[requestId,location.route_ref]);}
-     if(owner&&locations.length)state='PENDING_ERASURE';
+     if(owner&&!locations.length)fail('PRIVACY_ERASURE_INVENTORY_MISSING',403);
+     if(owner)state='PENDING_ERASURE';
      if(owner)await owner.authorize(p,{tripId,requestId,action,subjectRef:row.subject_id,revision:row.revision,commandId:input.commandId,requestType:row.request_type});
     }
     if(state==='PENDING_ERASURE')reason=null;
@@ -95,7 +96,7 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
  }
  return Object.freeze({
   async legalHold(token,tripId,input){
-   record(input,['holdId','action','reviewDue']);if(!owner||!id(tripId)||!id(input.holdId)||!['place','release'].includes(input.action)||!Number.isSafeInteger(input.reviewDue)||input.reviewDue<=now())fail('PRIVACY_HOLD_DENIED',403);
+   record(input,['holdId','action','reviewDue']);if(!owner||!id(tripId)||!id(input.holdId)||!['place','release'].includes(input.action)||!Number.isSafeInteger(input.reviewDue)||input.action==='place'&&input.reviewDue<=now())fail('PRIVACY_HOLD_DENIED',403);
    return run(async c=>{await lockPrivacy(c);const p=await permit(token,tripId,'privacy.hold');const t=await trip(c,tripId,p);if(p.role!=='operator'||[t.riderId,t.driverId].includes(p.subject))fail('PRIVACY_HOLD_DENIED',403);
     const binding={tripId,...input,principal:{subject:p.subject,accountId:p.accountId,sessionId:p.sessionId,deviceId:p.deviceId,recoveryEpoch:p.recoveryEpoch,tokenDigest:p.tokenDigest}};
     const proof=await owner.hold(binding);if([p.subject,p.accountId,t.riderId,t.driverId].includes(proof.legalApprover)||[p.subject,p.accountId,t.riderId,t.driverId].includes(proof.privacyApprover))fail('PRIVACY_HOLD_DENIED',403);

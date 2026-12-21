@@ -79,7 +79,7 @@ export async function servePrivacyAuthority({owner,credential,port=8086,ready=ow
   const send=(status,value)=>{if(res.destroyed||res.headersSent)return;res.writeHead(status,{'content-type':'application/json','cache-control':'no-store','connection':'close','x-content-type-options':'nosniff'});res.end(JSON.stringify(value))};
   try{await runInRequest(controller.signal,async()=>{
    if(req.headers.origin||req.headers.cookie||!timingSafeEqual(hash(req.headers.authorization??''),hash('Bearer '+credential)))return send(403,{error:'DENIED'});
-   if(req.method==='GET'&&req.url==='/internal/ready')return send(await ready()?200:503,{ready:await ready()});
+   if(req.method==='GET'&&req.url==='/internal/ready'){const ok=await ready();return send(ok?200:503,{ready:ok})}
    if(req.method!=='POST'||req.url!=='/v1/liftd/privacy/execute'||req.headers['content-type']!=='application/json')return send(404,{error:'NOT_FOUND'});
    let n=0;const chunks=[];for await(const part of req){n+=part.length;if(n>65536)return send(413,{error:'TOO_LARGE'});chunks.push(part);controller.signal.throwIfAborted()}
    const result=await owner.handle(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks))));controller.signal.throwIfAborted();return send(200,result)

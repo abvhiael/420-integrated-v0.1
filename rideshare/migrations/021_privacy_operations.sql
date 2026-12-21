@@ -38,6 +38,7 @@ BEGIN
   IF NOT pg_try_advisory_xact_lock(hashtextextended('liftd:privacy-retention',0)) THEN
    RAISE EXCEPTION 'retention lock unavailable' USING ERRCODE='55P03';
   END IF;
+  IF NOT EXISTS(SELECT 1 FROM liftd.privacy_tombstones WHERE route_ref=OLD.route_ref) THEN RAISE EXCEPTION 'privacy tombstone journal required' USING ERRCODE='23514'; END IF;
   IF liftd.privacy_is_protected(OLD.trip_id) THEN RAISE EXCEPTION 'protected retention record' USING ERRCODE='23514'; END IF;
  END IF; RETURN NEW;
 END $$;

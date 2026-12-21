@@ -11,7 +11,7 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
  const alert=async(c,code,count)=>{if(count>0)await c.query('INSERT INTO liftd.privacy_alerts(alert_id,code,count,next_attempt) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[digest({code,window:Math.floor(now()/intervalSeconds)}),code,Math.min(1000000,count),now()])};
  async function processJobs(c){
   await lockPrivacy(c);
-  const rows=(await c.query('SELECT j.*,t.binding_hash FROM liftd.privacy_erasure_jobs j JOIN liftd.privacy_tombstones t USING(route_ref) JOIN liftd.private_locations l USING(route_ref) WHERE NOT liftd.privacy_is_protected(l.trip_id) AND j.receipt IS NULL AND j.next_attempt<=$1 ORDER BY j.next_attempt,j.route_ref LIMIT 10 FOR UPDATE OF j SKIP LOCKED',[now()])).rows;
+  const rows=(await c.query('SELECT j.*,t.binding_hash FROM liftd.privacy_erasure_jobs j JOIN liftd.privacy_tombstones t USING(route_ref) JOIN liftd.private_locations l USING(route_ref) WHERE NOT liftd.privacy_is_protected(l.trip_id) AND j.receipt IS NULL AND j.next_attempt<=$1 ORDER BY j.next_attempt,j.route_ref LIMIT 2 FOR UPDATE OF j SKIP LOCKED',[now()])).rows;
   let pending=0;
   for(const r of rows){try{const v=await owner.erasure({routeRef:r.route_ref,bindingHash:r.binding_hash,subjectRef:r.subject_ref,requestRef:r.request_ref});if(!v.allErased)throw Error('HELD');await c.query('UPDATE liftd.privacy_erasure_jobs SET receipt=$2,attempts=attempts+1 WHERE route_ref=$1',[r.route_ref,v])}catch{pending++;await c.query('UPDATE liftd.privacy_erasure_jobs SET attempts=attempts+1,next_attempt=$2 WHERE route_ref=$1',[r.route_ref,now()+Math.min(3600,2**Math.min(12,Number(r.attempts)+1))])}}
   if(pending)await alert(c,'PRIVACY_ERASURE_PENDING',pending);
@@ -25,16 +25,16 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
   let result;const start=now();
   try{result=await tx(async c=>{
     if(!(await c.query("SELECT pg_try_advisory_xact_lock(hashtextextended('liftd:privacy-worker',0)) AS acquired")).rows[0].acquired)return {busy:true};
-    await checkSchema(c);const state=(await c.query('SELECT * FROM liftd.privacy_worker WHERE singleton FOR UPDATE')).rows[0];if(Number(state.next_run)>start)return {idle:true};
+    await checkSchema(c);const state=(await c.query('SELECT * FROM liftd.privacy_worker WHERE singleton FOR UPDATE')).rows[0];if(Number(state.next_run)>start){if(state.failures>0)return {idle:true,failed:true};return {idle:true}}
     if(!await owner.ready())fail('PRIVACY_GOVERNANCE_UNAVAILABLE');
-    const expiredLocations=await eraseExpiredLocations(c,{now:start,owner,limit:10});
+    const expiredLocations=await eraseExpiredLocations(c,{now:start,owner,limit:2});
     const overdueRequests=(await c.query("SELECT count(*)::int AS n FROM liftd.privacy_requests WHERE status IN ('OPEN','BLOCKED_HOLD','PENDING_ERASURE') AND due_at<=$1",[start])).rows[0].n;
     await alert(c,'PRIVACY_REQUEST_OVERDUE',overdueRequests);const pending=await processJobs(c);
     await c.query('UPDATE liftd.privacy_worker SET next_run=$1,last_success=$2,failures=0 WHERE singleton',[start+intervalSeconds,start]);
     return {expiredLocations,overdueRequests,pending};
   })}catch{await tx(async c=>{await c.query('UPDATE liftd.privacy_worker SET failures=failures+1,next_run=$1 WHERE singleton',[start+intervalSeconds]);await alert(c,'PRIVACY_SWEEP_FAILURE',1)}).catch(()=>{});await flushAlerts().catch(()=>{});emit(privacyOperationalEvent({kind:'sweep',status:'failed',count:1,durationMs:0}));fail('PRIVACY_SWEEP_FAILED')}
   const failed=await flushAlerts();if(!result.busy&&!result.idle)emit(privacyOperationalEvent({kind:'sweep',status:result.pending||result.overdueRequests?'blocked':'passed',count:result.expiredLocations,durationMs:Math.min(3600000,Math.max(0,(now()-start)*1000))}));
-  if(failed)fail('PRIVACY_ALERT_UNAVAILABLE');return result;
+  if(failed||result.failed)fail('PRIVACY_ALERT_UNAVAILABLE');return result;
  }
  // Run before serving on an isolated restored database; never trust the restored worker checkpoint.
  async function reconcileRestore(){

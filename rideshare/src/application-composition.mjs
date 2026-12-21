@@ -91,7 +91,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  if(requestAuthority)pool=requestAuthority.pool;
  let safetyOps,safetyClient,privacyOwner,privacyWorker,privacyClient;
  if(a.privacyOperations){
-  const p=a.privacyOperations,release={environment:deployment.environment,releaseSha:deployment.releaseSha,configDigest:deployment.configDigest};
+  const p=a.privacyOperations;if(!p.vaultPublicKey||p.vaultPublicKey===p.publicKey)fail();const release={environment:deployment.environment,releaseSha:deployment.releaseSha,configDigest:deployment.configDigest};
   if(!ownerIdentity||!registry||[...Object.values(a.providers),a.safetyOperations?.provider].filter(Boolean).some(v=>v.credential===p.provider.credential||new URL(v.endpoint).origin===new URL(p.provider.endpoint).origin)||[a.safetyOperations?.publicKey,a.disputes?.reputation?.publicKey].includes(p.publicKey))fail();
   privacyClient=createProviderClient(p.provider,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});
   privacyOwner=createPrivacyOwner({call:privacyClient.call,publicKey:p.publicKey,release,requiredProviders:p.requiredProviders,providerKeys:p.providerKeys,clock});
@@ -140,7 +140,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const preferenceStore=createPostgresRiderPreferenceStore(pool);
  const preferences=createRiderPreferenceService({authorize:authenticator.authorize,store:preferenceStore});
  const onboardingStore=createPostgresDriverOnboardingStore(pool);
- const vault=createPrivateEvidenceVault({call:call('vault'),endpoint:a.providers.vault.endpoint,clock});
+ const vault=createPrivateEvidenceVault({call:call('vault'),endpoint:a.providers.vault.endpoint,publicKey:a.privacyOperations?.vaultPublicKey,clock});
  const onboarding=createDriverOnboardingService({authenticator,store:onboardingStore,clock,verifyPrivateReceipt:vault.verifyReceipt,preparePrivateUpload:vault.prepareUpload});
  const onboardingReview=createDriverOnboardingReviewService({authenticator,store:onboardingStore,clock,verifyPrivateReceipt:vault.verifyReceipt,preparePrivateReview:vault.prepareReview,verifyIndependentDecision:async(attestation,binding)=>{
   const proof=await call('review')({attestation,binding});

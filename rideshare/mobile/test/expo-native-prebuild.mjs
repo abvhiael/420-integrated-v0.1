@@ -43,3 +43,18 @@ if(!previous.includes('LIFTD_TAR8_COMPATIBILITY')){
 const platform=process.argv[2];if(!['android','ios'].includes(platform))throw Error('NATIVE_PLATFORM_REQUIRED');
 const result=spawnSync(process.execPath,[join(cliRoot,'build/bin/cli'),'prebuild','--platform',platform,'--no-install'],{cwd:new URL('../',import.meta.url),stdio:'inherit',env:{...process.env,CI:'1'}});
 if(result.status!==0)process.exit(result.status??1);
+
+// Expo SDK 54 does not copy android.usesCleartextTraffic into the generated
+// application manifest. Make the prohibition explicit before Gradle merging.
+// The release APK audit independently verifies the actual merged result.
+if(platform==='android'){
+ const manifest=new URL('../android/app/src/main/AndroidManifest.xml',import.meta.url);
+ let xml=readFileSync(manifest,'utf8');
+ const applications=[...xml.matchAll(/<application\b[^>]*>/g)];
+ if(applications.length!==1)throw Error('ANDROID_APPLICATION_MANIFEST_INVALID');
+ const tag=applications[0][0],attrs=[...tag.matchAll(/\bandroid:usesCleartextTraffic\s*=\s*["'][^"']*["']/g)];
+ if(attrs.length>1)throw Error('ANDROID_CLEARTEXT_ATTRIBUTE_DUPLICATE');
+ const secure=attrs.length?tag.replace(attrs[0][0],'android:usesCleartextTraffic="false"'):tag.replace('<application','<application android:usesCleartextTraffic="false"');
+ xml=xml.replace(tag,secure);
+ writeFileSync(manifest,xml);
+}

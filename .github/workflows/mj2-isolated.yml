@@ -1,4 +1,4 @@
-name: MJ-2 isolated exact-candidate build and Chromium
+name: MJ-2 isolated Chromium acceptance and evidence
 on:
   push:
     branches:
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 jobs:
-  mahjong-visual:
+  chromium-only:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -18,27 +18,87 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0a6f4571c0136ed82e64f2658ca86802266e4820
+          ref: 4a3d168aaef2e94a645fe3ff89a87cb2a9579b39
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
-      - name: Verify exact candidate and retain prior unit qualification
+      - name: Verify production-build qualification inheritance
         run: |
-          test "$(git rev-parse HEAD)" = '0a6f4571c0136ed82e64f2658ca86802266e4820'
-          node -e "const p=require('./package.json');if(p.dependencies.sharp!=='0.35.6')process.exit(1);const installed=require('sharp').versions.sharp;console.log('Installed Sharp:',installed);if(installed!=='0.35.6')process.exit(1)"
-      - name: Verify only changed publication transformation
-        run: node --test test/go-publication-code.test.js
-      - run: npm run build
-      - run: node --check dist/core/go-engine.js
-      - run: node scripts/qualify-web.mjs
+          test "$(git rev-parse HEAD)" = '4a3d168aaef2e94a645fe3ff89a87cb2a9579b39'
+          test "$(git diff --name-only '0a6f4571c0136ed82e64f2658ca86802266e4820' HEAD -- .)" = 'bong-goggles/web/scripts/qualify-mj2-browser.mjs'
+          echo 'Reusing successful Sharp, unit, build and publication qualification from run 50901484458.'
+      - run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+      - uses: actions/cache/restore@v4
+        id: dist
+        with:
+          path: |
+            bong-goggles/web/dist
+            bong-goggles/web/mj2-dist.sha256
+          key: mj2-published-dist-0a6f4571c0136ed82e64f2658ca86802266e4820-v1
+      - name: Materialize previously qualified build only when no retained output exists
+        if: steps.dist.outputs.cache-hit != 'true'
+        run: |
+          node -e "if(require('sharp').versions.sharp!=='0.35.6')process.exit(1)"
+          npm run build
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > mj2-dist.sha256
+      - name: Verify retained distribution integrity
+        run: sha256sum --quiet -c mj2-dist.sha256
+      - uses: actions/cache/save@v4
+        if: steps.dist.outputs.cache-hit != 'true'
+        with:
+          path: |
+            bong-goggles/web/dist
+            bong-goggles/web/mj2-dist.sha256
+          key: mj2-published-dist-0a6f4571c0136ed82e64f2658ca86802266e4820-v1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/qualify-mj2-browser.mjs
-      - run: cd qualification/mj2 && sha256sum *.png *.json > SHA256SUMS && sha256sum -c SHA256SUMS
+      - name: Record browser evidence identity and checksums
+        if: always()
+        run: |
+          mkdir -p qualification/mj2
+          cd qualification/mj2
+          printf '%s\n' '{"candidate":"4a3d168aaef2e94a645fe3ff89a87cb2a9579b39","qualifiedBuildSource":"0a6f4571c0136ed82e64f2658ca86802266e4820","inheritedPublicationRun":50901484458,"browserRun":"${{ github.run_id }}","runnerCommit":"${{ github.sha }}"}' > CANDIDATE.json
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
-          name: mj2-visual-evidence
+          name: mj2-browser-evidence
           path: bong-goggles/web/qualification/mj2/
           if-no-files-found: error
+  archive-browser-evidence:
+    needs: chromium-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj2-browser-evidence
+          path: qualification/mj2/browser
+      - name: Independently validate complete evidence
+        working-directory: qualification/mj2/browser
+        run: |
+          sha256sum -c SHA256SUMS
+          test "$(find . -maxdepth 1 -name '*-table.png' | wc -l)" -eq 7
+          test ! -f partial-report.json
+          node -e "const a=require('./report.json'),b=require('./CANDIDATE.json');if(b.candidate!=='4a3d168aaef2e94a645fe3ff89a87cb2a9579b39'||a.results.length!==15||a.results.some(x=>x.status!=='PASS')||a.results.filter(x=>x.route==='published table').length!==7||a.results.filter(x=>x.adapter).length!==8)process.exit(1);console.log('Independent browser evidence: 7 viewports, 8 adapter scenarios')"
+      - name: Permanently retain exact evidence without qualification triggers
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj2/browser
+          git commit -m 'Archive independently verified MJ-2 browser evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj2-isolated-20261221
+          git fetch origin refs/heads/qualification/mj2-isolated-20261221
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj2/browser && sha256sum -c SHA256SUMS)
+          echo "MJ-2 permanent archive commit: $archive_sha"

@@ -1,6 +1,6 @@
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {randomBytes,createHash} from 'node:crypto';
+import {randomBytes,createHash,generateKeyPairSync} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createDatabasePool,migrate} from '../../src/postgres-store.mjs';
 import {createPostgresDriverOnboardingStore} from '../../src/postgres-driver-onboarding.mjs';
@@ -15,7 +15,8 @@ const password='r08_qualification_only';
 let appPool,admin,vaultPool,server,authority,client,vault,handler,clock=1000,offline=false;
 const driver='r08_driver',account='r08_account',vehicle='r08_vehicle',operator='r08_operator',operatorAccount='r08_operator_account';
 const access='a'.repeat(43),reviewAccess='b'.repeat(43),self='c'.repeat(43);
-const cfg={publicOrigin:'https://vault.example',applicationOrigin:'https://liftd.example',credential:randomBytes(32).toString('base64url'),adminCredential:randomBytes(32).toString('base64url'),capabilityKey:randomBytes(32).toString('base64'),activeKey:'v1',keys:{v1:randomBytes(32).toString('base64')}};
+const proofKey=generateKeyPairSync('ed25519');
+const cfg={proofSigningKey:proofKey.privateKey.export({type:'pkcs8',format:'pem'}),publicOrigin:'https://vault.example',applicationOrigin:'https://liftd.example',credential:randomBytes(32).toString('base64url'),adminCredential:randomBytes(32).toString('base64url'),capabilityKey:randomBytes(32).toString('base64'),activeKey:'v1',keys:{v1:randomBytes(32).toString('base64')}};
 const bytes=Buffer.from('%PDF-1.4\nR08 private synthetic document\n%%EOF\n');
 const sha256=createHash('sha256').update(bytes).digest('hex');
 const bind=(kind='licence',v=vehicle,expiry=3000)=>({driverId:driver,accountId:account,vehicleId:v,kind,expiresAt:expiry});
@@ -23,11 +24,11 @@ const payload=(rev,kind='licence',v=vehicle,expiry=3000)=>({driverId:driver,vehi
 const callVault=async(url,options)=>{if(offline)throw Error('vault outage');const u=new URL(url);return fetch('http://127.0.0.1:'+server.port+u.pathname,options)};
 async function start(){
  vaultPool=createDatabasePool({connectionString:process.env.LIFTD_VAULT_DATABASE_URL.replace(/postgres:postgres@/,'liftd_evidence_runtime:'+password+'@')});
- authority=createPrivateEvidenceAuthority({config:cfg,pool:vaultPool,clock:()=>clock});
+ authority=createPrivateEvidenceAuthority({config:cfg,pool:vaultPool,clock:()=>clock,scanner:async(content,type,digest)=>createHash('sha256').update(content).digest('hex')===digest&&type==='application/pdf'});
  assert.equal(await authority.ready(),true);
  server=await servePrivateEvidenceAuthority({authority,config:cfg,port:0});
  client=createProviderClient({endpoint:cfg.publicOrigin+'/v1/evidence/proof',healthEndpoint:cfg.publicOrigin+'/internal/ready',credential:cfg.credential},{media:'application/json',transport:callVault,timeoutMs:3000});
- vault=createPrivateEvidenceVault({call:client.call,endpoint:cfg.publicOrigin+'/v1/evidence/proof',clock:()=>clock});
+ vault=createPrivateEvidenceVault({call:client.call,endpoint:cfg.publicOrigin+'/v1/evidence/proof',publicKey:proofKey.publicKey.export({type:'spki',format:'pem'}),clock:()=>clock});
  const store=createPostgresDriverOnboardingStore(appPool);
  const authenticator={authorize:async(token,scope)=>{
   if(scope.resource!=='account:'+driver)throw Error('foreign driver');

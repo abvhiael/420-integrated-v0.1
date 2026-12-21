@@ -1,0 +1,173 @@
+name: LIFTd R12 Privacy and Security Qualification
+on:
+  push:
+    branches: [build/liftd-r12-privacy-security-20261221]
+    paths: ['.github/workflows/liftd-r12-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  privacy-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+      PGPASSWORD: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          createdb -h localhost -U postgres liftd_privacy_qualification
+          createdb -h localhost -U postgres liftd_restore_qualification
+          npm ci --prefix rideshare --ignore-scripts
+          R12_PRIVACY_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_privacy_qualification R12_RESTORE_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_restore_qualification node --test rideshare/test/postgres/r12-privacy-owner.test.mjs 2>&1 | tee /tmp/r12-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-privacy-owner
+          path: /tmp/r12-evidence/
+  affected-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          node --test rideshare/test/r12-privacy-adversarial.test.mjs rideshare/test/privacy-operations-controls.test.mjs rideshare/test/location.test.mjs rideshare/test/application-runtime.test.mjs rideshare/test/r08-private-evidence.test.mjs 2>&1 | tee /tmp/r12-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-affected-unit
+          path: /tmp/r12-evidence/
+  affected-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+      PGPASSWORD: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          status=0
+          for name in privacy-retention location application-composition; do
+            dropdb --if-exists -h localhost -U postgres liftd_qualification
+            createdb -h localhost -U postgres liftd_qualification
+            node --test "rideshare/test/postgres/${name}.test.mjs" 2>&1 | tee "/tmp/r12-evidence/${name}.log" || status=1
+          done
+          exit "$status"
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-affected-postgres
+          path: /tmp/r12-evidence/
+  vault-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+      PGPASSWORD: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          createdb -h localhost -U postgres liftd_vault_qualification
+          npm ci --prefix rideshare --ignore-scripts
+          LIFTD_VAULT_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_vault_qualification node --test rideshare/test/postgres/r08-vault-owner.test.mjs 2>&1 | tee /tmp/r12-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-vault-boundary
+          path: /tmp/r12-evidence/
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          status=0
+          for scope in rideshare rideshare/mobile; do
+            name="${scope//\//-}"
+            npm audit --prefix "$scope" --package-lock-only --omit=dev --json > "/tmp/r12-evidence/$name.json" || status=1
+            node -e 'const r=require(process.argv[1]);if(!r.metadata?.vulnerabilities)process.exit(1);console.log(JSON.stringify(r.metadata.vulnerabilities))' "/tmp/r12-evidence/$name.json"
+          done
+          exit "$status"
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.json > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-dependency-audit
+          path: /tmp/r12-evidence/

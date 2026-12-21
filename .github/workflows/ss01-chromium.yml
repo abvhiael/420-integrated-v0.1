@@ -1,0 +1,43 @@
+name: SS-01 Chromium-only correction qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss01']
+    paths:
+      - '.github/workflows/ss01-chromium.yml'
+      - 'smoke-signals/qualification/qualify_chromium.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify unchanged non-browser qualification inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          git diff --exit-code fad7605e6352ffc09747e0ab6d2df9b9c870b33e HEAD -- smoke-signals/web smoke-signals/qualification/qualify_artwork.py smoke-signals/qualification/test_artwork.py smoke-signals/qualification/master-artwork.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Build verified publication and qualify Chromium only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ss01-chromium"
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss01-dist" | tee "$RUNNER_TEMP/ss01-chromium/artwork.json"
+          python smoke-signals/qualification/qualify_chromium.py "$RUNNER_TEMP/ss01-dist" "$RUNNER_TEMP/ss01-chromium"
+          git rev-parse HEAD > "$RUNNER_TEMP/ss01-chromium/source.txt"
+          (cd "$RUNNER_TEMP/ss01-chromium" && sha256sum artwork.json source.txt chromium.json chromium-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss01-chromium-evidence
+          path: ${{ runner.temp }}/ss01-chromium/
+          if-no-files-found: error

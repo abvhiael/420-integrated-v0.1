@@ -33,7 +33,7 @@ def qualify(dist, evidence):
                         nav.get_by_role("button",name=name).click()
                         expect(nav.get_by_role("button",name=name)).to_have_attribute("aria-current","page")
                         expect(nav.locator('[aria-current="page"]')).to_have_count(1)
-                        expect(page.get_by_role("status")).to_contain_text(name+" — interface preview only")
+                        expect(page.locator("p[role=status]")).to_have_text(name+" — interface preview only")
                     expect(page.get_by_text("#420Integrated",exact=True)).to_be_visible()
                     assert page.locator("output").inner_text()=="0"
                     # Playwright locators + browser-native DOM measurements, no application mutation.

@@ -3,8 +3,9 @@ on:
   push:
     branches: ['feature/smoke-signals-ss01']
     paths:
-      - '.github/workflows/ss01-foundation.yml'
-      - 'smoke-signals/qualification/**'
+      - 'smoke-signals/qualification/qualify_artwork.py'
+      - 'smoke-signals/qualification/test_artwork.py'
+      - 'smoke-signals/qualification/master-artwork.json'
       - 'smoke-signals/web/assets/**'
       - 'smoke-signals/web/asset-manifest.json'
       - 'smoke-signals/web/ASSET-SHA256SUMS'

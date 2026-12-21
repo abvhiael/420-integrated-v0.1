@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {navigationAsset,button,navButton,panel,hashtag,count,textNode} from "../core/design-system.mjs";
+import {identity,capabilities} from "../core/identity.mjs";
+const doc={createElement(tag){return {tag,children:[],attributes:{},setAttribute(k,v){this.attributes[k]=v},prepend(v){this.children.unshift(v)},addEventListener(k,v){this.listener=v}}}};
+test("post-Genesis identity is unregistered and no capabilities are activated",()=>{assert.equal(identity.registryId,null);assert.equal(identity.classification,"post-genesis");assert.equal(identity.launchEnabled,false);assert.ok(Object.values(capabilities).every(x=>x===false));});
+test("all navigation states use bounded paths",()=>{for(const tab of ["home","explore","signals","alerts","profile"]){assert.equal(navigationAsset(tab), "assets/navigation/"+tab+".png");assert.equal(navigationAsset(tab,true),"assets/navigation/"+tab+"-active.png");}assert.throws(()=>navigationAsset("../private"));assert.throws(()=>navigationAsset("home",1));});
+test("accessible buttons use text not markup and disabled state",()=>{let called=0;const el=button(doc,"<img>",{onClick:()=>called++});assert.equal(el.textContent,"<img>");assert.equal(el.type,"button");el.listener();assert.equal(called,1);assert.equal(button(doc,"Post",{disabled:true}).disabled,true);const nav=navButton(doc,"home",{active:true});assert.equal(nav.attributes["aria-current"],"page");assert.equal(nav.children[0].alt,"");});
+test("dynamic text and counters remain data",()=>{assert.equal(textNode(doc,"p","<script>").textContent,"<script>");assert.equal(hashtag(doc,"#New").textContent,"#New");assert.equal(count(doc,7).textContent,"7");assert.throws(()=>count(doc,-1));assert.throws(()=>count(doc,1.1));assert.throws(()=>textNode(doc,"script","x"));assert.equal(panel(doc).className,"ss-panel");});

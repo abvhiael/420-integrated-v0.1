@@ -1,0 +1,123 @@
+# SmokeSignals implementation roadmap
+
+Standalone post-Genesis microblogging application; no Genesis changes. Proposed domain smokesignals.420integrated.org, unapproved. Wallet-free ordinary participation; native 420 rewards via shared Rewards and Cannaseur. SS-01 through SS-18 repository readiness; SS-19/20 external deployment gates only. Each phase requires substantive implementation, focused qualification, exact-head evidence, independent permanent archival and authorized merge/formal closure. No scope expansion or redundant CI. Preserve existing protections. See architecture and economics.
+
+## SS-01 — Foundation and artwork
+
+Artwork manifest, allowlist, design components, namespace, CI and authority boundaries.
+
+Exit: implemented and qualified; acceptance reconciled and original evidence permanently retained and verified. **Status: CLOSED upon authorized merge (SS-01 repository scope, 2026-12-21).** Qualified implementation `1fb523dc1a97a241cb639c29fa799492c4f50c13`; [verified evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/10ae84fc196aa27c95ceaf2056db2e8f33de5920/qualification/1fb523dc1a97a241cb639c29fa799492c4f50c13). SS-02 remains the full responsive application interface phase.
+
+## SS-02 — Responsive application interface
+
+Responsive desktop, tablet, mobile, routes, accessibility, states and Chromium qualification.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-03 — 420ID authentication and profiles
+
+Actual 420ID, email/passkey, session revocation, guest visibility, unique handles, avatars, optional wallet binding and lifecycle.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-04 — Signal publishing and content management
+
+Text (proposed 2,000 characters), threads, replies, drafts, edit/delete, scheduling, audience, stable URLs, server timestamps, PostgreSQL, replay and journals.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-05 — Social graph and engagement
+
+Follows, requests, likes, reposts, quotes, bookmarks, pins, blocks, mute, counters and concurrency.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-06 — Feed engine, discovery and trending
+
+Latest, Following, Discover, profile/topic feeds, search, trending, recommendations, pagination, real-time, visibility and abuse controls.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-07 — Media, polls and long-form publishing
+
+420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-08 — Messaging and notifications
+
+420Messenger encrypted transport/device lifecycle/receipts; 420Notifications preferences, delivery, dedup, deep links and privacy.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-09 — Attention Economy and reward architecture
+
+Audit BG-18 and Attention contracts; approve app/type registration, eligibility, scorers, caps, funding, fees, consent, uniqueness and economic invariants.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-10 — Creator rewards implementation
+
+App-specific verifier/adapter, canonical beneficiaries, approved scoring, funded campaigns, accrual/claims/notifications, replay, caps and isolation.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-11 — Cannaseur advertising and sponsored signals
+
+Opt-in sponsored signals, disclosures, consent, eligible audience, static creative integrity, bound verifier, proof, funded claim, privacy, frequency and refunds.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-12 — Creator Studio and commercial monetization
+
+Creator dashboards, privacy-safe analytics, scheduling, 420Pay tips/subscriptions/premium content, cancellations, refunds and access controls.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-13 — Communities and ecosystem social integration
+
+Public/restricted communities, membership, scoped moderation, events and authorized ecosystem shares without duplicate rewards.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-14 — Moderation, trust, safety and privacy
+
+Reports, cases, appeals, emergency hides, spam, harassment, age/advertising policies, retention, audit, privacy and separation of duties.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-15 — Ecosystem integrations and 420AppStore
+
+Actual scoped service adapters, verified registry/addresses, authenticated integrations, AppStore, service failure and recovery.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-16 — Android and iOS applications
+
+Native packaging, secure sessions, media permissions, sharing, deep links, push, recovery, Android emulator and iOS simulator.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-17 — Security, economic integrity and adversarial qualification
+
+Auth, injections, concurrency, replay, economic invariants, anti-farming, consent, isolation, vulnerabilities and fail-closed behavior.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-18 — Performance, persistence and pre-testnet closeout
+
+Bounded performance, persistence, migrations, backup/restore, restart, browser acceptance, packaging/rollback, archive, reconcile and freeze.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-19 — Testnet deployment and operational qualification
+
+Actual deployed testnet DB/backend/frontend, registry/contract/service identity, authenticated flows, funded testnet rewards, Pay, reorg and evidence.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+
+## SS-20 — Post-Genesis production launch
+
+Post-Genesis approved production deployment, registration, legal/privacy/advertising gates, funded activation, native releases, monitoring/rollback and evidence.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.

@@ -1,0 +1,2 @@
+# SmokeSignals testnet work
+SS-19: provision approved Neon PostgreSQL, verified TLS and release identity; deploy backend/frontend; resolve canonical registry and service origins; authenticate real users; qualify actual service, reward and payment interactions, recovery and reorgs. SS-20: post-Genesis production release, funded campaigns, legal/privacy/ad approval, operator credentials, distribution and final live verification. Only genuinely external dependencies defer; all available implementation belongs to SS-01–18. No runtime endpoint or contract is assumed.

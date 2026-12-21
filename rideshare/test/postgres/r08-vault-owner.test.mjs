@@ -23,7 +23,7 @@ const bind=(kind='licence',v=vehicle,expiry=3000)=>({driverId:driver,accountId:a
 const payload=(rev,kind='licence',v=vehicle,expiry=3000)=>({driverId:driver,vehicleId:v,kind,expiresAt:expiry,expectedRevision:rev,commandId:'upload_'+rev+'_'+kind,sha256,size:bytes.length,mediaType:'application/pdf'});
 const callVault=async(url,options)=>{if(offline)throw Error('vault outage');const u=new URL(url);return fetch('http://127.0.0.1:'+server.port+u.pathname,options)};
 async function start(){
- vaultPool=createDatabasePool({connectionString:process.env.LIFTD_VAULT_DATABASE_URL.replace(/postgres:postgres@/,'liftd_evidence_runtime:'+password+'@')});
+ const url=new URL(process.env.LIFTD_VAULT_DATABASE_URL);url.username='liftd_evidence_runtime';url.password=password;vaultPool=createDatabasePool({connectionString:url.href});
  authority=createPrivateEvidenceAuthority({config:cfg,pool:vaultPool,clock:()=>clock,scanner:async(content,type,digest)=>createHash('sha256').update(content).digest('hex')===digest&&type==='application/pdf'});
  assert.equal(await authority.ready(),true);
  server=await servePrivateEvidenceAuthority({authority,config:cfg,port:0});

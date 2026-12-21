@@ -32,7 +32,7 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
     await alert(c,'PRIVACY_REQUEST_OVERDUE',overdueRequests);const pending=await processJobs(c);
     await c.query('UPDATE liftd.privacy_worker SET next_run=$1,last_success=$2,failures=0 WHERE singleton',[start+intervalSeconds,start]);
     return {expiredLocations,overdueRequests,pending};
-  })}catch{await tx(async c=>{await c.query('UPDATE liftd.privacy_worker SET failures=failures+1,next_run=$1 WHERE singleton',[start+intervalSeconds]);await alert(c,'PRIVACY_SWEEP_FAILURE',1)}).catch(()=>{});await flushAlerts().catch(()=>{});emit(privacyOperationalEvent({kind:'sweep',status:'failed',count:1,durationMs:0}));fail('PRIVACY_SWEEP_FAILED')}
+  })}catch{let persisted=false;try{await tx(async c=>{await c.query('UPDATE liftd.privacy_worker SET failures=failures+1,next_run=$1 WHERE singleton',[start+intervalSeconds]);await alert(c,'PRIVACY_SWEEP_FAILURE',1)});persisted=true}catch{}if(persisted)await flushAlerts().catch(()=>{});else await owner.alert({alertId:digest({code:'PRIVACY_SWEEP_FAILURE',window:Math.floor(start/intervalSeconds)}),code:'PRIVACY_SWEEP_FAILURE',count:1}).catch(()=>{});emit(privacyOperationalEvent({kind:'sweep',status:'failed',count:1,durationMs:0}));fail('PRIVACY_SWEEP_FAILED')}
   const failed=await flushAlerts();if(!result.busy&&!result.idle)emit(privacyOperationalEvent({kind:'sweep',status:result.pending||result.overdueRequests?'blocked':'passed',count:result.expiredLocations,durationMs:Math.min(3600000,Math.max(0,(now()-start)*1000))}));
   if(failed||result.failed)fail('PRIVACY_ALERT_UNAVAILABLE');return result;
  }
@@ -43,7 +43,7 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
   for(;;){const rows=(await pool.query('SELECT route_ref FROM liftd.private_locations WHERE route_ref>$1 ORDER BY route_ref LIMIT 100',[cursor])).rows;if(!rows.length)break;
    for(const x of rows){await tx(async c=>{await lockPrivacy(c);const row=(await c.query('SELECT * FROM liftd.private_locations WHERE route_ref=$1 FOR UPDATE',[x.route_ref])).rows[0];const b={routeRef:row.route_ref,bindingHash:digest(routeBinding(row))};const v=await owner.status(b);
     if(v.erased&&!row.tombstoned){await eraseLocation(c,row,{owner,now:now(),requestRef:'restore_'+b.bindingHash,restoring:true});count++}
-    else if(row.tombstoned){await eraseLocation(c,row,{owner,now:now(),requestRef:'historical_'+b.bindingHash,restoring:true})}
+    else if(row.tombstoned){const recorded=(await c.query('SELECT owner_receipt FROM liftd.privacy_tombstones WHERE route_ref=$1',[row.route_ref])).rows[0];if(recorded?.owner_receipt&&!v.erased)fail('PRIVACY_INDEPENDENT_JOURNAL_LOST');await eraseLocation(c,row,{owner,now:now(),requestRef:'historical_'+b.bindingHash,restoring:true})}
    });cursor=x.route_ref}
   }return {reconciled:true,tombstonesRestored:count};
  }

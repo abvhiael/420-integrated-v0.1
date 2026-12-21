@@ -1,0 +1,137 @@
+name: LIFTd R12 Corrected Privacy Owner and Dependency Repair
+on:
+  push:
+    branches: [build/liftd-r12-privacy-security-20261221]
+    paths: ['.github/workflows/liftd-r12-corrected.yml']
+permissions:
+  contents: read
+jobs:
+  privacy-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+      PGPASSWORD: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          createdb -h localhost -U postgres liftd_privacy_qualification
+          createdb -h localhost -U postgres liftd_restore_qualification
+          npm ci --prefix rideshare --ignore-scripts
+          R12_PG_CONTAINER_ID=${{ job.services.postgres.id }} R12_PRIVACY_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_privacy_qualification R12_RESTORE_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_restore_qualification node --test rideshare/test/postgres/r12-privacy-owner.test.mjs 2>&1 | tee /tmp/r12-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-corrected-privacy-owner
+          path: /tmp/r12-evidence/
+  vault-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+      PGPASSWORD: qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          createdb -h localhost -U postgres liftd_vault_qualification
+          npm ci --prefix rideshare --ignore-scripts
+          LIFTD_VAULT_DATABASE_URL=postgres://postgres:qualification@localhost:5432/liftd_vault_qualification node --test rideshare/test/postgres/r08-vault-owner.test.mjs 2>&1 | tee /tmp/r12-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r12-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-corrected-vault-boundary
+          path: /tmp/r12-evidence/
+  mobile-dependency-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          node rideshare/scripts/r12-mobile-dependency-candidate.mjs
+          npm install --prefix rideshare/mobile --package-lock-only --ignore-scripts --no-audit 2>&1 | tee /tmp/r12-evidence/resolution.log
+          node rideshare/scripts/r12-mobile-lock-delta.mjs
+          cp rideshare/mobile/package.json rideshare/mobile/package-lock.json /tmp/r12-evidence/
+          status=0
+          npm audit --prefix rideshare/mobile --package-lock-only --omit=dev --audit-level=high --json > /tmp/r12-evidence/mobile-audit.json || status=1
+          node -e 'const r=require("/tmp/r12-evidence/mobile-audit.json");if(!r.metadata?.vulnerabilities)process.exit(1);console.log(JSON.stringify(r.metadata.vulnerabilities))'
+          npm ci --prefix rideshare/mobile --ignore-scripts --no-audit
+          npm run check --prefix rideshare/mobile 2>&1 | tee /tmp/r12-evidence/mobile-check.log
+          (cd rideshare/mobile && npx --no-install expo export --platform android --platform ios --max-workers 2 --output-dir /tmp/r12-export) 2>&1 | tee /tmp/r12-evidence/mobile-export.log
+          exit "$status"
+      - if: always()
+        run: cd /tmp/r12-evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-mobile-dependency-candidate
+          path: /tmp/r12-evidence/
+  location-go-dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          go version | tee /tmp/r12-evidence/go-version.log
+          go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 -json ./cmd/liftd-location ./rideshare/locationbridge > /tmp/r12-evidence/govulncheck.json
+          node -e 'const fs=require("node:fs");const raw=fs.readFileSync("/tmp/r12-evidence/govulncheck.json","utf8");if(!raw.trim())process.exit(1);console.log("Location dependency audit output collected")'
+      - if: always()
+        run: cd /tmp/r12-evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r12-location-go-dependency-audit
+          path: /tmp/r12-evidence/

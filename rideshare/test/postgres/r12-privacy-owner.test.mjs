@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,createHash,randomBytes} from 'node:crypto';
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -12,6 +12,9 @@ import {createPrivacyWorker} from '../../src/privacy-worker.mjs';
 import {createPrivacyService,runPrivacyRetentionSweep} from '../../src/privacy-retention.mjs';
 import {digest,lockPrivacy,routeBinding} from '../../src/privacy-erasure.mjs';
 import {canonical} from '../../src/canonical.mjs';
+import {paymentFixture} from './payment-fixture.mjs';
+import {generateRoots} from './dispatch-fixture.mjs';
+import {setTimeout as sleep} from 'node:timers/promises';
 import {AuthError} from '../../src/auth.mjs';
 assert.ok(process.env.LIFTD_DATABASE_URL&&process.env.R12_PRIVACY_DATABASE_URL&&process.env.R12_RESTORE_DATABASE_URL);
 const pair=()=>generateKeyPairSync('ed25519');
@@ -23,6 +26,7 @@ const requiredProviders=['backup','replica','provider'].map(kind=>({kind,provide
 test('R12 actual independent privacy HTTP owner, isolated PostgreSQL, signed erasure, hold concurrency, scheduler recovery and pre-erasure pg_dump restore',async()=>{
  const db=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL}),journal=createDatabasePool({connectionString:process.env.R12_PRIVACY_DATABASE_URL}),restored=createDatabasePool({connectionString:process.env.R12_RESTORE_DATABASE_URL});
  const temp=mkdtempSync(join(tmpdir(),'r12-'));let server;
+ const container=process.env.R12_PG_CONTAINER_ID;assert.match(container??'',/^[a-f0-9]{12,64}$/);
  try{
   await migrate(db);await journal.query(readFileSync(new URL('../../privacy-authority/schema.sql',import.meta.url),'utf8'));
   const keys=Object.fromEntries(requiredProviders.map(p=>[p.providerId,pair()])),providerKeys=Object.fromEntries(Object.entries(keys).map(([k,v])=>[k,pem(v.publicKey)])),ownerKey=pair(),legal=pair(),privacy=pair();
@@ -50,7 +54,9 @@ test('R12 actual independent privacy HTTP owner, isolated PostgreSQL, signed era
   await service.request('rider','req_delete',{tripId:'trip_clean',type:'deletion',commandId:'delete1'});
   await service.request('rider','req_held',{tripId:'trip_hold',type:'deletion',commandId:'delete2'});
   await assert.rejects(()=>service.fulfill('operator','req_held',{commandId:'deny_hold',expectedRevision:0}),{code:'PRIVACY_PROTECTED_RECORD'});
-  const backup=join(temp,'before.dump');execFileSync('pg_dump',['-Fc','--no-owner','--no-acl','-d',process.env.LIFTD_DATABASE_URL,'-f',backup],{stdio:'ignore'});
+  const backup=join(temp,'before.dump');
+  assert.equal((await db.query('SELECT current_database() AS db')).rows[0].db,'liftd_qualification');assert.equal((await restored.query('SELECT current_database() AS db')).rows[0].db,'liftd_restore_qualification');
+  writeFileSync(backup,execFileSync('docker',['exec',container,'pg_dump','-U','postgres','-Fc','--no-owner','--no-acl','-d','liftd_qualification'],{maxBuffer:32*1024*1024}));
   deny=true;await assert.rejects(()=>service.fulfill('operator','req_delete',{commandId:'erase1',expectedRevision:0}));deny=false;
   assert.equal((await service.fulfill('operator','req_delete',{commandId:'erase1',expectedRevision:0})).status,'PENDING_ERASURE');
   const local=(await db.query("SELECT * FROM liftd.private_locations WHERE route_ref='route_clean'")).rows[0];assert.equal(local.sealed,null);assert.equal(local.tombstoned,true);assert.equal((await journal.query('SELECT count(*)::int AS n FROM liftd_privacy_owner.tombstones')).rows[0].n,1);
@@ -66,15 +72,22 @@ test('R12 actual independent privacy HTTP owner, isolated PostgreSQL, signed era
   offline=true;now+=11;await assert.rejects(()=>worker().runOnce());offline=false;now+=11;await worker().runOnce();assert.ok(alerts.some(a=>a.code==='PRIVACY_SWEEP_FAILURE'));
   // Restore an actual snapshot taken BEFORE deletion. The independent journal
   // was not included in the dump, and therefore retains the newer tombstone.
-  execFileSync('pg_restore',['--no-owner','--no-acl','--exit-on-error','-d',process.env.R12_RESTORE_DATABASE_URL,backup],{stdio:'ignore'});
+  execFileSync('docker',['exec','-i',container,'pg_restore','-U','postgres','--no-owner','--no-acl','--exit-on-error','-d','liftd_restore_qualification'],{input:readFileSync(backup),maxBuffer:32*1024*1024});
   assert.equal((await restored.query("SELECT tombstoned FROM liftd.private_locations WHERE route_ref='route_clean'")).rows[0].tombstoned,false);
   assert.equal((await worker(restored).reconcileRestore()).tombstonesRestored,1);
   assert.equal((await restored.query("SELECT sealed FROM liftd.private_locations WHERE route_ref='route_clean'")).rows[0].sealed,null);
   assert.equal((await restored.query("SELECT count(*)::int AS n FROM liftd.private_locations WHERE route_ref IN ('route_hold','route_incident') AND NOT tombstoned")).rows[0].n,2);
+  await trip('trip_race','route_race',9000);await service.request('rider','req_race',{tripId:'trip_race',type:'deletion',commandId:'race1'});
+  const writer=await db.connect();try{await writer.query('BEGIN');await writer.query("INSERT INTO liftd.safety_incidents(incident_id,trip_id,reporter_id,reporter_role,category,created_at,trip_revision) VALUES('race_incident','trip_race','rider','rider','threat',$1,0)",[now]);const rejected=assert.rejects(()=>service.fulfill('operator','req_race',{commandId:'race2',expectedRevision:0}),{code:'PRIVACY_PROTECTED_RECORD'});await sleep(30);await writer.query('COMMIT');await rejected}finally{await writer.query('ROLLBACK').catch(()=>{});writer.release()}
+  assert.equal((await db.query("SELECT tombstoned FROM liftd.private_locations WHERE route_ref='route_race'")).rows[0].tombstoned,false);
   assert.ok(!JSON.stringify(metrics).includes('private-canary'));assert.ok(!JSON.stringify(alerts).includes('rider'));
   await assert.rejects(()=>journal.query('DELETE FROM liftd_privacy_owner.tombstones'),e=>e.code==='23514');
   await service.legalHold('operator','trip_hold',{holdId:'hold1',action:'release',reviewDue:1200});now=1300;await worker().runOnce();
   assert.equal((await db.query("SELECT tombstoned FROM liftd.private_locations WHERE route_ref='route_hold'")).rows[0].tombstoned,true);
   assert.equal((await db.query("SELECT tombstoned FROM liftd.private_locations WHERE route_ref='route_incident'")).rows[0].tombstoned,false);
  }finally{if(server)await server.stop();await Promise.all([db.end(),journal.end(),restored.end()]);rmSync(temp,{recursive:true,force:true})}
+});
+
+test('R12 actual financial intent prevents location erasure and immutable payment data remains unchanged',async()=>{
+ const pool=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL});try{const controls={now:2000,quotes:true,pay:true,encryptionKey:Buffer.alloc(32,12).toString('base64')},app=paymentFixture(pool,[...generateRoots(),...generateRoots()],controls),tripId='r12_financial_trip';await app.create(tripId);await app.prepareIntent(tripId);const before=(await pool.query('SELECT * FROM liftd.payment_intents WHERE trip_id=$1',[tripId])).rows;assert.equal(before.length,1);await runPrivacyRetentionSweep({pool,clock:()=>10000000});assert.equal((await pool.query('SELECT tombstoned FROM liftd.private_locations WHERE trip_id=$1',[tripId])).rows[0].tombstoned,false);assert.deepEqual((await pool.query('SELECT * FROM liftd.payment_intents WHERE trip_id=$1',[tripId])).rows,before)}finally{await pool.end()}
 });

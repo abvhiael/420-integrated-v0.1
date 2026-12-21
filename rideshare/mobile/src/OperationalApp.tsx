@@ -15,10 +15,11 @@ export default function OperationalApp({origin}:{origin:string}){
  useEffect(()=>{
   // Cold launch requires explicit user action. Stored credentials are never authority.
   void app.session.recoverRole().then((v:any)=>setResumeRole(v)).catch(()=>setResumeRole(null));
+  const invalidated=app.session.subscribeInvalidation(()=>{setRole(null);app.rider.reset();app.driver.suspend();app.integrations.clear();setStatus('Session unavailable. Revalidate before accessing trip services.')});
   const state=AppState.addEventListener('change',next=>{foreground.current=next==='active';if(next!=='active'&&!authenticating.current)suspend()});
   const link=Linking.addEventListener('url',e=>{if(!authenticating.current||!parseExternalLink(e.url))return;/* only the pending OS browser session can consume the callback */});
   const notifications=subscribeNativeNotificationHints(()=>{if(foreground.current)setStatus('Trip update received. Refresh through your verified session.');});
-  return()=>{state.remove();link.remove();notifications();app.suspend();epoch.current++};
+  return()=>{state.remove();link.remove();notifications();invalidated();app.suspend();epoch.current++};
  },[app]);
  async function login(next:Role,resume=false){
   if(busy||!foreground.current)return;setBusy(true);authenticating.current=!resume;const e=++epoch.current;setRole(null);

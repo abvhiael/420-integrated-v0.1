@@ -2,7 +2,7 @@ import TripIntegrations from './TripIntegrations';
 import React,{useState} from 'react';
 import {View,Text,TextInput,Pressable,StyleSheet} from 'react-native';
 import {theme} from './theme';
-type Journey={lookup?:(query:string)=>Promise<any>;recoverTrip?:(id:string)=>Promise<any>;setPickup:(v:unknown)=>unknown;setDestination:(v:unknown)=>unknown;prepareRoute:()=>Promise<unknown>;requestQuote:()=>Promise<unknown>;consentAndRequest:()=>Promise<unknown>;refreshTrip:()=>Promise<unknown>;cancelTrip:()=>Promise<unknown>;reportSafety:(v:string)=>Promise<unknown>;preferences:(v:unknown)=>Promise<unknown>;state:()=>{route:any;quote:any;trip:any}};
+type Journey={savedTrip?:()=>Promise<any>;lookup?:(query:string)=>Promise<any>;recoverTrip?:(id:string)=>Promise<any>;setPickup:(v:unknown)=>unknown;setDestination:(v:unknown)=>unknown;prepareRoute:()=>Promise<unknown>;requestQuote:()=>Promise<unknown>;consentAndRequest:()=>Promise<unknown>;refreshTrip:()=>Promise<unknown>;cancelTrip:()=>Promise<unknown>;reportSafety:(v:string)=>Promise<unknown>;preferences:(v:unknown)=>Promise<unknown>;state:()=>{route:any;quote:any;trip:any}};
 export default function RiderScreen({journey,integrations,currentPickup}:{journey?:Journey;integrations?:any;currentPickup?:()=>Promise<any>}){
  const [recoverId,setRecoverId]=useState(''),[suggestions,setSuggestions]=useState<any[]>([]),[target,setTarget]=useState<'pickup'|'destination'>('pickup');
  const [pickup,setPickup]=useState(''),[destination,setDestination]=useState('');
@@ -42,7 +42,7 @@ export default function RiderScreen({journey,integrations,currentPickup}:{journe
   <Action label="Accept fare terms and request ride" enabled={available&&!!snapshot?.quote} onPress={()=>run(()=>journey!.consentAndRequest())}/>
   <Text accessibilityRole="header" style={styles.section}>Trip and safety</Text>
   <Text>{snapshot?.trip?'Server trip state: '+snapshot.trip.state:'No confirmed trip'}</Text>
-  {journey?.recoverTrip?<><TextInput accessibilityLabel="Existing trip reference" placeholder="Existing trip reference" value={recoverId} onChangeText={setRecoverId} style={styles.field}/><Action label="Recover existing trip from server" enabled={available&&recoverId.length>0} onPress={()=>run(()=>journey.recoverTrip!(recoverId))}/></>:null}
+  {journey?.recoverTrip?<>{journey.savedTrip?<Action label="Find saved trip reference" enabled={available} onPress={()=>run(async()=>{const id=await journey.savedTrip!();if(id)setRecoverId(id);else throw Error('NO_SAVED_TRIP')})}/>:null}<TextInput accessibilityLabel="Existing trip reference" placeholder="Existing trip reference" value={recoverId} onChangeText={setRecoverId} style={styles.field}/><Action label="Recover existing trip from server" enabled={available&&recoverId.length>0} onPress={()=>run(()=>journey.recoverTrip!(recoverId))}/></>:null}
   <Action label="Refresh trip" enabled={available&&!!snapshot?.trip} onPress={()=>run(()=>journey!.refreshTrip())}/>
   <Action label="Cancel eligible trip" enabled={available&&!!snapshot?.trip&&['REQUESTED','ASSIGNED','ARRIVED'].includes(snapshot.trip.state)} onPress={()=>run(()=>journey!.cancelTrip())}/>
   <TextInput accessibilityLabel="Safety report details" placeholder="medical, collision, threat, vehicle, other" placeholderTextColor="#58645d" value={details} onChangeText={setDetails} style={styles.field} multiline/>

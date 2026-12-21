@@ -5,9 +5,9 @@ const roles=['rider','driver'];
 const fields=['subject','accountId','sessionId','deviceId','recoveryEpoch','role'];
 export function createOperationalSession({store,request,signIn,revoke,nonce,clock=()=>Math.floor(Date.now()/1000)}){
  if(!store?.read||!store?.write||!store?.clear||typeof request!=='function'||typeof signIn!=='function'||typeof revoke!=='function'||typeof nonce!=='function')throw Error('SESSION_CONFIGURATION');
- let generation=0,current=null,credential=null,active=false,inFlight=false;
+ let generation=0,current=null,credential=null,active=false,inFlight=false;const listeners=new Set();
  const same=(a,b)=>!!a&&!!b&&fields.every(k=>a[k]===b[k]);
- const suspend=()=>{generation++;current=null;credential=null;active=false};
+ const suspend=()=>{generation++;current=null;credential=null;active=false;for(const fn of listeners)fn()};
  const clear=async()=>{suspend();await store.clear()};
  async function verify(role,token,expected,epoch){
   const n=nonce();if(!opaque(token)||!roles.includes(role)||typeof n!=='string'||!n)throw Error('SESSION_UNAVAILABLE');
@@ -31,14 +31,14 @@ export function createOperationalSession({store,request,signIn,revoke,nonce,cloc
   }catch(e){if(epoch===generation)await clear();throw e}finally{inFlight=false}
  }
  return Object.freeze({
-  signIn:role=>open(role,true),resume:role=>open(role,false),suspend,
+  signIn:role=>open(role,true),resume:role=>open(role,false),suspend,subscribeInvalidation(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
   getStatus:()=>active&&current&&current.expiresAt>clock()?current:null,
   async accessToken(){if(!active||!credential)throw Error('SESSION_UNAVAILABLE');return credential},
   async withFreshRole(role,fn){
    if(inFlight||!active||current?.role!==role||typeof fn!=='function')throw Error('SESSION_UNAVAILABLE');
    inFlight=true;const epoch=generation,prior=current,token=credential;
    try{current=await verify(role,token,prior,epoch);const result=await fn(current);const after=await verify(role,token,prior,epoch);current=after;return result}
-   catch(e){if(epoch===generation){current=null;credential=null;active=false;generation++;}throw e}finally{inFlight=false}
+   catch(e){if(epoch===generation)suspend();throw e}finally{inFlight=false}
   },
   async logout(){const saved=await store.read().catch(()=>null);await clear();if(saved&&opaque(saved.token)){try{await revoke(saved.token)}catch{return {localErased:true,remoteRevoked:false}}}return {localErased:true,remoteRevoked:!!saved}},
   async recoverRole(){const saved=await store.read();return roles.includes(saved?.role)?saved.role:null}

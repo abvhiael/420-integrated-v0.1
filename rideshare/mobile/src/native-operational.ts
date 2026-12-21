@@ -33,7 +33,8 @@ export function createNativeOperational(approvedOrigin:string,permission:{reques
   return (await call('exchange',{code:cb.searchParams.get('code'),state:started.state,verifier})).accessToken
  }});
  const accessToken=()=>session.accessToken();
- const rider=createNativeRider({session,approvedOrigin,accessToken}),driver=createNativeDriver({session,approvedOrigin,accessToken}),integrations=createNativeIntegrations({session,approvedOrigin,accessToken,permission});
+ const recoveryKey='liftd.mobile.recovery.v1';const recovery={async read(){const v=await SecureStore.getItemAsync(recoveryKey,{keychainService:recoveryKey});if(!v)return null;try{return JSON.parse(v)}catch{await SecureStore.deleteItemAsync(recoveryKey,{keychainService:recoveryKey});throw Error('RECOVERY_STORE_CORRUPT')}},async write(v:unknown){await SecureStore.setItemAsync(recoveryKey,JSON.stringify(v),{keychainService:recoveryKey,keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY})}};
+ const rider=createNativeRider({session,approvedOrigin,accessToken,recovery}),driver=createNativeDriver({session,approvedOrigin,accessToken}),integrations=createNativeIntegrations({session,approvedOrigin,accessToken,permission});
  function suspend(){session.suspend();rider.reset();driver.suspend();integrations.clear()}
  return Object.freeze({session,rider,driver,integrations,suspend,async logout(){suspend();try{return await session.logout()}finally{await eraseNativePrivateState()}}})
 }

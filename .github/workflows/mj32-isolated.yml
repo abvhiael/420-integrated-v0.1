@@ -1,0 +1,94 @@
+name: MJ-3.2 isolated tile inventory, wall and exact JS-Go parity
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wall-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a290020000ee3c79c6229a9c72dba9c3fa73efad
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Pin exact frozen rules and candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 'a290020000ee3c79c6229a9c72dba9c3fa73efad'
+          test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
+          mkdir -p qualification/mj3-2
+          printf '%s\n' '{"candidate":"a290020000ee3c79c6229a9c72dba9c3fa73efad","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-2/CANDIDATE.json
+          node --version > qualification/mj3-2/TOOLCHAIN.txt
+          go version >> qualification/mj3-2/TOOLCHAIN.txt
+      - name: Qualify only MJ-3.2 JavaScript
+        run: |
+          set -o pipefail
+          node --test bong-goggles/web/test/mahjong-wall.test.js | tee qualification/mj3-2/javascript.tap
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          test "$(wc -c < bong-goggles/web/core/mahjong-wall.js)" -le 12288
+      - name: Qualify only MJ-3.2 Go package and generate parity traces
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ32_GO_PARITY="$PWD/qualification/mj3-2/go-traces.json" go test -count=1 -v ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-2/go-tests.txt
+      - name: Compare every replay state across JavaScript and Go
+        run: |
+          node bong-goggles/web/scripts/qualify-mj32-parity.mjs qualification/mj3-2/go-traces.json qualification/mj3-2/PARITY.json
+          gzip -n qualification/mj3-2/go-traces.json
+      - name: Produce evidence checksums
+        if: always()
+        run: |
+          mkdir -p qualification/mj3-2
+          cd qualification/mj3-2
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj32-wall-evidence
+          path: qualification/mj3-2/
+          if-no-files-found: error
+  archive:
+    needs: wall-engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj32-wall-evidence
+          path: qualification/mj3-2
+      - name: Independently verify exact evidence
+        working-directory: qualification/mj3-2
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.seeds.length!==5||p.identicalStates<5||c.candidate!=='a290020000ee3c79c6229a9c72dba9c3fa73efad')process.exit(1)"
+          grep -q '# fail 0' javascript.tap
+          grep -q '^PASS$' go-tests.txt
+          gzip -t go-traces.json.gz
+      - name: Archive verified evidence permanently
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-2
+          git commit -m 'Archive independently verified MJ-3.2 wall evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj32-isolated-20261221
+          git fetch origin refs/heads/qualification/mj32-isolated-20261221
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-2 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.2 archive commit: $archive_sha"

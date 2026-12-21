@@ -1,3 +1,0 @@
-# RS-2 artwork integration — corrective candidate
-
-All 201 original PNGs and blob pins preserved. 187 runtime assets; 14 reference-only. Complete source decode and alpha census precedes any runtime correction, reporting all required foreground sprites lacking actual transparency. Deterministic border-connected background extraction or weak-alpha cleanup applies only to affected dice and logos; ambiguous extraction fails closed. Runtime bytes independently reproduced, fully decoded and checked with an isolated 14,500,000-byte ceiling; exact actual total and per-file SHA-256 recorded in runtime report. Prior frontend allowances unchanged. Qualification and archival pending.

@@ -67,8 +67,6 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
-      SS03_BROWSER_DIST: ${{ runner.temp }}/ss03-browser-dist
-      SS03_BROWSER_EVIDENCE: ${{ runner.temp }}/ss03-browser
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,6 +84,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          export SS03_BROWSER_DIST="$RUNNER_TEMP/ss03-browser-dist"
+          export SS03_BROWSER_EVIDENCE="$RUNNER_TEMP/ss03-browser"
           mkdir -p "$SS03_BROWSER_EVIDENCE"
           python smoke-signals/qualification/qualify_artwork.py --build "$SS03_BROWSER_DIST" > "$SS03_BROWSER_EVIDENCE/publication.json"
           go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS03ChromiumProfile$' | tee "$SS03_BROWSER_EVIDENCE/browser-test.txt"

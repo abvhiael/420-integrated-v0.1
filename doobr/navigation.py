@@ -5,6 +5,7 @@ read from the tenant-scoped vault. No raw recipient coordinates are logged.
 """
 from datetime import datetime, timezone
 from .auth import Denied, Permission, authorize
+from .compliance_policy import require_policy
 from .tracking import uid, ACTIVE
 
 def navigate(*,connect,issuer,store,token,tenant_id,order_id,
@@ -21,7 +22,7 @@ def navigate(*,connect,issuer,store,token,tenant_id,order_id,
                 with db.cursor() as c:
                     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
                     c.execute("""SELECT state FROM doobr_private.delivery_orders
-                        WHERE tenant_id=%s AND order_id=%s""",(tenant_id,order_id))
+                        WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     order=c.fetchone()
                     if not order or order[0] not in ACTIVE:raise Denied("navigation lifecycle closed")
                     c.execute("""SELECT 1 FROM doobr_private.dispatch_assignments
@@ -40,6 +41,9 @@ def navigate(*,connect,issuer,store,token,tenant_id,order_id,
                     if not destination:raise Denied("private destination unavailable")
                     # Route adapter itself must restrict disclosures to authenticated
                     # courier ephemeral sessions; it owns map-provider credentials.
+                    from uuid import uuid4
+                    require_policy(c,connect,tenant_id,order_id,courier,"NAVIGATE",str(uuid4()),
+                        {"permission_id":location_permission_id},mutates_order=False)
                     result=route_authority.plan(tenant_id=tenant_id,order_id=order_id,
                         courier_id=courier,encrypted_destination=destination[0],
                         key_version=destination[1],at=at)

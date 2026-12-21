@@ -16,6 +16,7 @@ from .session_lifecycle import BoundSessionStore, SessionLifecycle, MobileIdenti
 from .storage.persistence import runtime_connector
 from .wallet_consent import authorize_wallet_action
 from .runtime import Config, Dependencies
+from .compliance_policy import configured_gate, bind_connector
 
 PURPOSES={"identity","status:identity","wallet-consent","status:wallet-consent","credential","status:credential"}
 class Composition:
@@ -53,6 +54,12 @@ def load_composition(config):
 def runtime_dependencies(config):
     # The ordinary runtime never receives DOOBR_IDENTITY_WRITER_DATABASE_URL.
     connect=runtime_connector(os.environ["DOOBR_DATABASE_URL"],os.environ["DOOBR_DATABASE_NAME"])
+    # No default or local compliance authority. Even without configuration the
+    # bound connector cannot use a synthetic-only tenant.
+    policy_path=os.environ.get("DOOBR_COMPLIANCE_CONFIGURATION")
+    entry={"api":"API","private":"OPERATOR","worker":"ALTERNATE_ENDPOINT"}[config.component]
+    gate=configured_gate(policy_path,entry) if policy_path else None
+    connect=bind_connector(connect,gate)
     if config.component=="worker":
         return Dependencies(connect=connect,issuer=None,readiness=lambda **_:True)
     comp=load_composition(config)

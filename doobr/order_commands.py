@@ -10,6 +10,7 @@ import json
 from typing import Protocol
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .compliance_policy import require_policy
 from .lifecycle_integrity import SPECIALIZED, require_current, require_assignment
 
 # Only narrowly defined edges. Explicitly no rewind from a terminal state.
@@ -127,6 +128,7 @@ def run_command(*, connect, identity_issuer, session_store, signed_token: str,
                         raise Denied("canonical transition evidence rejected")
                     require_current(issuer=identity_issuer,store=session_store,token=signed_token,
                         tenant=tenant_id,permission=Permission(role,"TRANSITION_ORDER","order:"+order_id),actor=actor_id,at=at)
+                    require_policy(c,connect,tenant_id,order_id,actor_id,action,command_id,{"command_digest":digest.hex()})
                     c.execute("""UPDATE doobr_private.delivery_orders
                                    SET state=%s,revision=revision+1,updated_at=now()
                                  WHERE tenant_id=%s AND order_id=%s AND revision=%s AND state=%s

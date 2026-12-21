@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import UUID
 from .auth import Session, Denied
+from .compliance_policy import require_policy
 from .retailer import RetailerClaim, AuthoritativeRetailLicensing, CanonicalRetailerOrder, authorize_retail_order
 
 @dataclass(frozen=True)
@@ -75,6 +76,9 @@ def admit_prepaid_order(*, connect, session: Session, tenant_id: str,
                         expected_municipality=municipality_ref,order_ref=retailer_order_ref,
                         claimed_amount_minor=amount_minor,claimed_currency=currency,
                         licensing=licensing,order_authority=order_authority,now=now)
+                    require_policy(c,connect,ids[0],ids[1],ids[2],"ADMIT",ids[1],
+                        {"proof_digest":proof_digest.hex(),"licence_digest":licence_digest.hex(),
+                         "retailer_order_ref":retailer_order_ref,"amount_minor":amount_minor,"currency":currency})
                     # One transaction: no admission if either evidence row/update conflicts.
                     c.execute("""INSERT INTO doobr_private.retailer_prepaid_evidence
                         (tenant_id,order_id,authorization_id,retailer_order_ref,

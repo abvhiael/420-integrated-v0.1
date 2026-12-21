@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from uuid import UUID
 from .auth import Denied,Permission,authorize
+from .compliance_policy import require_policy
 from .order_commands import command_digest
 from .lifecycle_integrity import require_current
 EDGES={
@@ -77,6 +78,7 @@ def transition_return(*,connect,issuer,store,token,tenant_id,order_id,command_id
       raise Denied("encrypted return proof unavailable")
      require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
         permission=Permission(role,"TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
+     require_policy(c,connect,tenant_id,order_id,actor,action,command_id,{"command_digest":digest.hex()})
      if action=="FAIL_DELIVERY":
       c.execute("""INSERT INTO doobr_private.return_cases(tenant_id,order_id,case_id,
           reason,carrier_policy_ref,deadline_at,opened_at,state)

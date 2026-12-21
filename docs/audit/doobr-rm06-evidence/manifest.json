@@ -1,0 +1,103 @@
+{
+  "schema": "doobr-rm06-qualification/v1",
+  "status": "CLOSED_PRE_TESTNET_ON_MAIN_INTEGRATION",
+  "candidate": "80776ffb9cc3ae45d942f9921c998cbe7450da8f",
+  "baseline": "418c6008505a074016edebc39357f33108919c88",
+  "total_distinct_top_level_passes": 53,
+  "nested_go_passes": 34,
+  "runs": [
+    {
+      "run": {
+        "id": 50913655034,
+        "head": "aac056de1cab68314c50db3a99d8fed7dbc19b33",
+        "status": "completed",
+        "conclusion": "failure",
+        "name": "DOOBR RM06 canonical Compliance authority"
+      },
+      "job": 157164471898,
+      "passing_top_level": 14,
+      "go_subtests": 34,
+      "setup_error": "Corrupted SQL literal in 0015; repaired in 5593ce54cf19a8158def42b103a93573609b48ff.",
+      "path": "initial-go-crypto-and-migration-failure.txt",
+      "blob": "a2eb24ce20e862761a7bda1baa744e9f00e0631b"
+    },
+    {
+      "run": {
+        "id": 50914782254,
+        "head": "5593ce54cf19a8158def42b103a93573609b48ff",
+        "status": "completed",
+        "conclusion": "success",
+        "name": "DOOBR RM06 remaining database and entry-point qualification"
+      },
+      "job": 157168348965,
+      "passing_top_level": 32,
+      "suites": {
+        "RM06 database": 11,
+        "RM02 runtime": 12,
+        "mobile replay": 5,
+        "transition authority": 4
+      },
+      "path": "corrected-database-and-entrypoints.txt",
+      "blob": "1c96dedc2a1c0ef46abd8b6a6924d14c6f20ec75"
+    },
+    {
+      "run": {
+        "id": 50915283335,
+        "head": "80776ffb9cc3ae45d942f9921c998cbe7450da8f",
+        "status": "completed",
+        "conclusion": "success",
+        "name": "DOOBR RM06 affected historical fixture compatibility"
+      },
+      "job": 157170039384,
+      "passing_top_level": 7,
+      "suites": {
+        "RM03 concurrency/atomicity": 1,
+        "dispatch": 4,
+        "tracking": 1,
+        "custody": 1
+      },
+      "path": "affected-historical-fixtures.txt",
+      "blob": "fb0012d8012eba328381666ca788f3004b38c2da"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "doobr/compliance_policy.py",
+      "git_blob": "d07b04aa2271de7352a97f2df1d41c3fc795dd35"
+    },
+    {
+      "path": "services/complianceauth/rm06_doobr_decision.go",
+      "git_blob": "436242b7ba67f53bc3137d4d963ecace8739eab3"
+    },
+    {
+      "path": "services/complianceauth/c05_1_api.go",
+      "git_blob": "624848cb9f1bdc119ec660159dc4c65771d62023"
+    },
+    {
+      "path": "doobr/storage/migrations/0015_rm06_compliance.up.sql",
+      "git_blob": "182d48ab0918603bb7825ddc583c840aa9f831ba"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm06_compliance.py",
+      "git_blob": "e9a09893c15c3202ba97b8a8f7615406d5dd9f4d"
+    },
+    {
+      "path": "services/complianceauth/rm06_doobr_decision_test.go",
+      "git_blob": "9123540b504cedad6ce7267ded0894f206c43122"
+    }
+  ],
+  "evidence_type": "Selected original GitHub Actions job-log lines (not fabricated full logs); source and archive blob IDs pinned.",
+  "scope_limit": "Synthetic PostgreSQL/PostGIS and signed authority fixtures; live provider credentials, independently approved resolver/operational gate/signer, live legal approvals and deployment remain unverified. Regulated routes remain disabled.",
+  "ci": "Three focused runs; first retained 14 successes, retry only 32 previously uncompleted cases, compatibility only 7 directly changed fixture cases. No manual restart of passing Go or crypto suites.",
+  "closeout": {
+    "date": "2026-12-21",
+    "original_archive": "8bc57f73ed4b847030b938fbe7c26630fc28348c",
+    "pre_merge_main": "f40cacc6ee067b7d528dbcf44cb8fd19274d0714",
+    "intervening_main_commits": 2,
+    "intervening_scope": "Mahjong documentation and qualification evidence only",
+    "source_pins_verified": 6,
+    "archive_blobs_verified": 3,
+    "operational_acceptance": "NOT_CERTIFIED",
+    "next": "RM07"
+  }
+}

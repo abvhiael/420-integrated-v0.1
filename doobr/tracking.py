@@ -2,6 +2,7 @@
 from datetime import datetime,timedelta,timezone
 from uuid import UUID
 from .auth import Denied,Permission,authorize
+from .compliance_policy import require_policy
 from .lifecycle_integrity import require_current
 
 ACTIVE=frozenset({"ASSIGNED","PICKED_UP","IN_TRANSIT","HANDOFF_PENDING","DELIVERY_FAILED","RETURN_REQUIRED"})
@@ -41,6 +42,8 @@ def permission_change(*,connect,issuer,store,token,tenant_id,order_id,
                                  WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     prior=c.fetchone()
                     if grant:
+                        require_policy(c,connect,tenant_id,order_id,courier,"GRANT_LOCATION",permission_id,
+                            {"expires":expires_at.isoformat()},mutates_order=False)
                         if prior:raise Denied("location permission must not silently reactivate")
                         c.execute("""INSERT INTO doobr_private.location_permissions
                             (tenant_id,order_id,courier_id,permission_id,state,granted_at,expires_at)
@@ -101,6 +104,8 @@ def record_location(*,connect,issuer,store,token,tenant_id,order_id,permission_i
                         raise Denied("authenticated location encryption required")
                     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
                         permission=Permission("COURIER","WRITE_LOCATION","order:"+order_id),actor=courier,at=at)
+                    require_policy(c,connect,tenant_id,order_id,courier,"WRITE_LOCATION",permission_id+"-"+str(sequence),
+                        {"sequence":sequence,"observed_at":observed_at.isoformat(),"location_digest":__import__("hashlib").sha256(encrypted).hexdigest()},mutates_order=False)
                     c.execute("""INSERT INTO doobr_private.location_samples
                         (tenant_id,order_id,sequence,courier_id,permission_id,ciphertext,
                          key_version,observed_at,retention_until)

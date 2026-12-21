@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from uuid import UUID
 from .auth import Denied,Permission,authorize
+from .compliance_policy import require_policy
 from .order_commands import command_digest
 from .lifecycle_integrity import require_current
 
@@ -74,6 +75,7 @@ def apply_custody(*,connect,issuer,store,token,tenant_id,order_id,command_id,
                         raise Denied("authenticated custody encryption unavailable")
                     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
                         permission=Permission("COURIER","TRANSITION_ORDER","order:"+order_id),actor=courier,at=at)
+                    require_policy(c,connect,tenant_id,order_id,courier,action,command_id,{"command_digest":digest.hex()})
                     c.execute("""INSERT INTO doobr_private.custody_evidence(tenant_id,evidence_id,order_id,
                         evidence_type,evidence_ciphertext,key_version,recorded_at,retention_until,command_ref)
                         VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)""",

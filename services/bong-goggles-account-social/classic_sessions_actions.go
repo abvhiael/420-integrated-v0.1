@@ -240,6 +240,9 @@ func (s *ClassicSessions) Act(ctx context.Context,viewer,id string,action Classi
  if versioned&&rec.GameID=="checkers"{_,checkers=replayAdapter.module.(checkersRules)}
  if salad&&kind=="cancel"&&rec.Sequence!=1{return empty,ErrConflict}
  if (chess||checkers||goGame)&&kind=="cancel"{return empty,ErrConflict}
+ // GO-9: apply strict ingress validation to new Go commands only. Exact
+ // historical retries and journal replay retain the original v1 semantics.
+ if goGame&&kind=="move"{if e=goValidateNewCommand(rec.State,replayAdapter,seat,action.Move);e!=nil{return empty,e}}
  ruleAction:=action.Move
  if chess&&kind=="resign"{ruleAction=chessAction("resign","")}
  if (salad||checkers||goGame)&&kind=="resign"{ruleAction=json.RawMessage(`{"type":"resign"}`)}

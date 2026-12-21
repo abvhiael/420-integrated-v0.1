@@ -1,0 +1,84 @@
+{
+  "phase": "GO-5",
+  "status": "worker and original build qualified; two browser scenarios pending",
+  "qualifiedCandidate": "85373f1a60e5bb141a0196871b72cbce2904afe0",
+  "testOnlyCorrection": "f418e1d34098d28e454b91872908f3352a36b1c4",
+  "worker": {
+    "run": 50718295014,
+    "job": 156504425980,
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "handicapColourScenarios": 18,
+    "matches": [
+      {
+        "level": "easy",
+        "human": 1,
+        "handicap": 0,
+        "actions": 306,
+        "winner": 2,
+        "scores": [
+          42,
+          53
+        ]
+      },
+      {
+        "level": "medium",
+        "human": 2,
+        "handicap": 2,
+        "actions": 304,
+        "winner": 2,
+        "scores": [
+          42,
+          53
+        ]
+      },
+      {
+        "level": "hard",
+        "human": 1,
+        "handicap": 0,
+        "actions": 312,
+        "winner": 2,
+        "scores": [
+          32,
+          51
+        ]
+      }
+    ],
+    "archive": "docs/games/classics/GO-5-evidence/run-50718295014/worker.zip",
+    "artifact": 17402802705,
+    "sha256": "5c048499e1aa859e6bfc3600224ef9b0b9985784880bbc0b206e2c3bf368e029",
+    "gitBlob": "57bc84e68b2abcfbdf18062930d62ce8e8ca5a60",
+    "verifiedInternalFiles": 2
+  },
+  "initialBrowser": {
+    "run": 50718295014,
+    "job": 156504426328,
+    "build": "PASS",
+    "conclusion": "FAIL (refresh polling null DOM element)",
+    "retainedCompletedScenarios": 8,
+    "retainedBasis": "Execution reached line 43 after eight sequential scenarios completed all assertions; individual result rows were buffered until end and not printed on failure. Original stack trace and exact source retained.",
+    "archive": "docs/games/classics/GO-5-evidence/run-50718295014/initial-browser.zip",
+    "artifact": 17403448321,
+    "sha256": "2f836f5935e2b5189b4d0242deaae71beed4f748ee7fe6ddee7eb9afb4e17766",
+    "gitBlob": "7045f5c3fb9c12ae66ef6b4278d5864770d7bc61",
+    "verifiedInternalFiles": 3
+  },
+  "retry": {
+    "run": 50723019582,
+    "job": 156519413944,
+    "status": "in progress",
+    "worker": "skipped",
+    "scope": [
+      "refresh-during-worker-request",
+      "random-colour-handicap"
+    ],
+    "applicationSourceUnchanged": true,
+    "buildRecreatedForBrowserFixture": true
+  },
+  "pending": [
+    "two browser cases",
+    "merge and closure"
+  ],
+  "productionDeployment": false
+}

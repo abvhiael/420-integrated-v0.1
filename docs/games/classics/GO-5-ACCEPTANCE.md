@@ -1,7 +1,9 @@
 # GO-5 — Browser-local gameplay
 
-Status: **IMPLEMENTED — focused qualification pending.** No production activation.
+Status: **Worker 5/5 and original build PASS; focused browser retry pending.** No production activation.
 
 Dedicated Go landing and play routes; Black/White/random, Easy/Medium/Hard, standard or fixed handicap 2–9, untimed or absolute per-colour clock, best-of 1/3/5, local journal persistence, restore/replay, capture totals, bilateral scoring, resignation, timeout, rematch and browser-local history. Room chat remains visible and explicitly offline. Clocks continue across absence and are suspended outside active play; a series ends on majority or game limit, draws consume a game. Only confirmed worker journals are persisted; previous results are replay-verified on round restore. No wallet, 420ID, token or blockchain dependency. GO-3 exception and GO-4 AI remain unchanged.
 
-Qualification: targeted worker/session tests and actual Chromium published-build scenarios only. No broader suites requested. Pending evidence and formal closure.
+Qualification: original [run #50718295014](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50718295014) passed all five worker tests and the frontend build. Three full scored matches (306, 304, 312 actions). Original browser execution reached the interrupted-worker refresh assertion after eight sequential scenarios completed; the null-element polling error prevented completion of that scenario and the final random-handicap case. Individual first-run scenario logs were buffered, so the eight retained scenarios are inferred from the exact sequential source and failure location, not separately printed passes. Original worker and browser archives and all five internal checksums independently verified. [Qualification evidence](GO-5-QUALIFICATION.json).
+
+Test-only correction `f418e1d34098d28e454b91872908f3352a36b1c4` waits for actual document navigation and exact locator text; no application runtime changes. [Browser-only retry #50723019582](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50723019582) covers only the two remaining scenarios; worker skipped. The frontend fixture is rebuilt for this browser job because the original dist was not retained, not a deployment or a new application change. Pending final browser evidence, merge and closure.

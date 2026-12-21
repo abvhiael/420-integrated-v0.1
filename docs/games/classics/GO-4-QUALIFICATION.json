@@ -1,6 +1,6 @@
 {
   "phase": "GO-4",
-  "status": "ALL GO-4 TECHNICAL QUALIFICATION PASSED — merge pending",
+  "status": "CLOSED — MERGED; ALL GO-4 TECHNICAL QUALIFICATION PASSED",
   "implementation": "bb6bbcfe55b0ad8a0f85bb6fd6df66ace4d78bb2",
   "seed": 321,
   "go_source_blobs": {
@@ -246,8 +246,22 @@
     }
   },
   "closure": {
-    "status": "qualified; merge pending",
+    "status": "CLOSED",
+    "date": "2026-12-20",
+    "pr": 1733,
+    "merged": true,
+    "mergeCommit": "bdb78e842243c4d85c21fedcc8bafd22180afe6f",
+    "qualifiedCandidate": "7e01da8d6fa210c326c8ef7792d9f841013edb2d",
+    "evidenceHead": "aead7871e71521159dc4becbc9ee29df7b7f8ef1",
+    "verifiedMergeParents": [
+      "413a84bc145aefed09a67ea8f3c3450641539fe1",
+      "aead7871e71521159dc4becbc9ee29df7b7f8ef1"
+    ],
+    "qualifiedApplicationTreesUnchanged": true,
+    "unrelatedMainChangesPreserved": true,
+    "technicalRequirementsOutstanding": 0,
     "productionDeployment": "not requested or verified",
-    "retainedGO3Exception": true
+    "retainedGO3Exception": true,
+    "ci": "No qualification reruns requested or launched through archive and merge inspection."
   }
 }

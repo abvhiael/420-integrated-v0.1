@@ -1,6 +1,6 @@
 # GO-4 — Computer opponents
 
-Status: **All GO-4 technical qualification PASS — merge pending.** Production inactive.
+Status: **CLOSED — merged to main; all GO-4 technical qualification PASS.** Production inactive.
 
 The canonical GO-3 rules remain authoritative. Easy/Medium/Hard use 1/2/3-ply bounded beam search, with bounded ladder reading for Medium/Hard. Browser practice supports either human color through a dedicated Worker, with 1500 ms minimum visible pacing and cancellation/retry. Restricted backend registration uses a separate Go worker with advisory locking, round-robin sweeps and stale-sequence protection. No GPU or external API. The GO-3 Article 7 exception remains frozen; scoring memoization reuses exact board verdicts rather than changing adjudication.
 
@@ -10,4 +10,4 @@ Backend integration: actual serving service build and test package compile passe
 
 Chromium integration: actual candidate frontend build passed; all six difficulty/colour scenarios passed with dedicated worker execution, visible pacing and responsiveness. Reply times 1,563–1,583 ms; worst main-thread timer gap 35.9 ms. Peak sampled Chromium process RSS 570,284 KiB (aggregate, shared mappings may be counted more than once); entire test tree 760,732 KiB; highest recorded renderer JS heap 5,023,228 bytes. [Verified Chromium evidence ZIP](GO-4-evidence/run-50699297539/chromium.zip), SHA-256 `faaec52f09a580636b83489bb3d03c56978a7ecdb51bc63d7c256556dfbab0e4`. All five internal checksums independently verified, including immutable candidate `7e01da8d6fa210c326c8ef7792d9f841013edb2d`. Browser retry [#50699297539](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50699297539) passed; backend was skipped to retain the successful earlier qualification.
 
-All assigned technical qualification is complete. GO-3's authorized Article 7 exception remains unchanged. No fresh qualification or production deployment is requested. Merge and formal closure remain administrative actions.
+All assigned technical qualification is complete. GO-3's authorized Article 7 exception remains unchanged. No fresh qualification or production deployment is requested. PR #1733 merged through GitHub's normal merge operation. Verified merge commit `bdb78e842243c4d85c21fedcc8bafd22180afe6f` preserves the qualified application trees and unrelated LIFTd changes. GO-4 formally closed on 2026-12-20. Production deployment remains a separate milestone.

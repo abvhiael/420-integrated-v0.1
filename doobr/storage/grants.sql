@@ -1,0 +1,29 @@
+-- Executed as doobr_owner after complete migration or isolated restore.
+REVOKE ALL ON SCHEMA doobr_private FROM PUBLIC;
+REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
+GRANT USAGE ON SCHEMA doobr_private TO doobr_runtime,doobr_readonly;
+ALTER DEFAULT PRIVILEGES IN SCHEMA doobr_private REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON ALL TABLES IN SCHEMA doobr_private TO doobr_runtime;
+GRANT SELECT ON doobr_private.schema_migrations,doobr_private.instance_heartbeats,
+ doobr_private.operation_audit,doobr_private.order_commands,doobr_private.event_outbox,
+ doobr_private.event_receipts,doobr_private.mobile_replay_receipts TO doobr_readonly;
+GRANT INSERT ON doobr_private.retailer_prepaid_evidence,doobr_private.order_commands,
+ doobr_private.dispatch_offers,doobr_private.dispatch_assignments,doobr_private.custody_evidence,
+ doobr_private.location_permissions,doobr_private.location_samples,doobr_private.return_cases,
+ doobr_private.return_events,doobr_private.console_cases,doobr_private.console_case_events,
+ doobr_private.courier_region_presence,doobr_private.event_receipts,
+ doobr_private.mobile_replay_receipts,doobr_private.instance_heartbeats TO doobr_runtime;
+GRANT UPDATE (state,revision,updated_at,retailer_order_ref) ON doobr_private.delivery_orders TO doobr_runtime;
+GRANT UPDATE (state,decided_at) ON doobr_private.dispatch_offers TO doobr_runtime;
+GRANT UPDATE (state,released_at) ON doobr_private.dispatch_assignments TO doobr_runtime;
+GRANT UPDATE (state,revoked_at,last_sequence,last_observed_at) ON doobr_private.location_permissions TO doobr_runtime;
+GRANT UPDATE (state,closed_at) ON doobr_private.return_cases TO doobr_runtime;
+GRANT UPDATE (state,revision,approver_id,approver_subject,reviewed_at,executed_at) ON doobr_private.console_cases TO doobr_runtime;
+GRANT UPDATE (region_id,capacity,eligibility_verified_at,updated_at,expires_at) ON doobr_private.courier_region_presence TO doobr_runtime;
+GRANT UPDATE (status,attempt_count,next_attempt_at,lease_owner,lease_until,last_error_code,delivered_at) ON doobr_private.event_outbox TO doobr_runtime;
+GRANT UPDATE (last_seen_at) ON doobr_private.instance_heartbeats TO doobr_runtime;
+GRANT UPDATE (actor_id) ON doobr_private.actors TO doobr_runtime;
+-- The immutable actor trigger permits the privilege required for SELECT FOR UPDATE
+-- but rejects identity changes. No direct authorization/session or audit mutation grants.

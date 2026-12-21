@@ -1,6 +1,7 @@
 import {createHash,randomBytes} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier,validateSessionGrants} from './auth.mjs';
 import {canonical} from './canonical.mjs';
+import {assertSafetyRiskAllowed} from './safety-control.mjs';
 import {enforceFraudHold} from './fraud.mjs';
 import {checkSchema} from './schema.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v);
@@ -76,7 +77,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
     async select(client,trip,command,candidateCheck) {
       if(trip.state!=='REQUESTED')fail('INVALID_TRANSITION');
       if(command.expectedRevision!==trip.revision)fail('STALE_REVISION');
-      if(isPaused())fail('SERVICE_PAUSED');await enforceFraudHold(client,trip.id,time());await lock(client);
+      if(isPaused())fail('SERVICE_PAUSED');await assertSafetyRiskAllowed(client);await enforceFraudHold(client,trip.id,time());await lock(client);
       const rows=(await client.query(`SELECT a.* FROM liftd.driver_availability a WHERE online AND expires_at>$1
         AND NOT EXISTS(SELECT 1 FROM liftd.trips t WHERE t.state IN ('ASSIGNED','ARRIVED','IN_PROGRESS') AND (t.driver_id=a.driver_id OR t.vehicle_id=a.vehicle_id))`,[time()])).rows;
       for(const row of rankCandidates(rows)) {
@@ -105,7 +106,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       return lease;
     },
     async check(client,trip,action,selection,lease) {
-      if(['assign','arrive','start'].includes(action))await enforceFraudHold(client,trip.id,time());
+      if(['assign','arrive','start'].includes(action)){await assertSafetyRiskAllowed(client);await enforceFraudHold(client,trip.id,time());}
       if(selection) {
         const row=(await client.query('SELECT * FROM liftd.driver_availability WHERE driver_id=$1 FOR UPDATE',[selection.command.driverId])).rows[0];
         if(!row||!row.online||Number(row.expires_at)<=time()||Number(row.revision)!==selection.availabilityRevision||row.account_id!==selection.accountId||row.vehicle_id!==selection.command.vehicleId||selection.expiresAt<=time())fail('AVAILABILITY_EXPIRED');

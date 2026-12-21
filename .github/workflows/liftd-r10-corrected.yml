@@ -1,0 +1,152 @@
+name: LIFTd R10 Corrected Owner Qualification
+on:
+  push:
+    branches: [build/liftd-r10-reputation-arbitration-20261220]
+    paths: ['.github/workflows/liftd-r10-corrected.yml']
+permissions:
+  contents: read
+jobs:
+  reputation-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/liftd-r10-evidence
+          git rev-parse HEAD > /tmp/liftd-r10-evidence/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          go build -o /tmp/r10-reputation ./cmd/bnb-reputation
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost,IP:127.0.0.1 -keyout /tmp/r10.key -out /tmp/r10.crt
+          R10_REPUTATION_BIN=/tmp/r10-reputation R10_CERT=/tmp/r10.crt R10_KEY=/tmp/r10.key NODE_EXTRA_CA_CERTS=/tmp/r10.crt node --test rideshare/test/postgres/r10-reputation-owner.test.mjs 2>&1 | tee /tmp/liftd-r10-evidence/tests.log
+      - if: always()
+        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r10-corrected-reputation-owner
+          path: /tmp/liftd-r10-evidence/
+          if-no-files-found: error
+  arbitration-owner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/liftd-r10-evidence
+          git rev-parse HEAD > /tmp/liftd-r10-evidence/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          work="$(mktemp -d)"
+          python3 rideshare/scripts/r10-stage.py "$work" /tmp/liftd-r10-evidence/source-closure.json
+          forge build --root "$work/contracts" 2>&1 | tee /tmp/liftd-r10-evidence/build.log
+          anvil --port 8545 --chain-id 420 >/tmp/anvil.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 0.2; done
+          R10_EVM_ARTIFACTS="$work/contracts/out" node --test rideshare/test/postgres/r10-arbitration-owner.test.mjs 2>&1 | tee /tmp/liftd-r10-evidence/tests.log
+      - if: always()
+        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log source-closure.json > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r10-arbitration-owner
+          path: /tmp/liftd-r10-evidence/
+          if-no-files-found: error
+  affected-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/liftd-r10-evidence
+          git rev-parse HEAD > /tmp/liftd-r10-evidence/commit.txt
+          npm ci --prefix rideshare --ignore-scripts
+          node --test --test-concurrency=1 rideshare/test/postgres/application-composition.test.mjs rideshare/test/application-runtime.test.mjs 2>&1 | tee /tmp/liftd-r10-evidence/node.log
+          go test -v ./reputation/bnbbridge 2>&1 | tee /tmp/liftd-r10-evidence/reputation.log
+          go test -run '^
+      - if: always()
+        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r10-affected-regressions
+          path: /tmp/liftd-r10-evidence/
+          if-no-files-found: error
+ ./cmd/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-build.log
+          PGPASSWORD=qualification createdb -h localhost -U postgres account420_test
+          ACCOUNT420_TEST_DSN='postgres://postgres:qualification@localhost:5432/account420_test?sslmode=disable' go test -tags account420_integration -run '^TestLiftdDisputeDirectory
+      - if: always()
+        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r10-affected-regressions
+          path: /tmp/liftd-r10-evidence/
+          if-no-files-found: error
+ -v ./services/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-directory.log
+      - if: always()
+        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r10-affected-regressions
+          path: /tmp/liftd-r10-evidence/
+          if-no-files-found: error

@@ -14,7 +14,7 @@ assert.ok(process.env.LIFTD_DATABASE_URL&&process.env.R10_EVM_ARTIFACTS);
 const rpcURL='http://127.0.0.1:8545';let seq=0;
 const rpc=async(method,params=[])=>{const res=await fetch(rpcURL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++seq,method,params})});const p=await res.json();if(p.error)throw Error(JSON.stringify(p.error));return p.result};
 const hash=s=>keccak256Hex(new TextEncoder().encode(s)),w=x=>x.slice(2).padStart(64,'0'),n=x=>BigInt(x).toString(16).padStart(64,'0'),call=(s,...args)=>hash(s).slice(0,10)+args.join('');
-const receipt=async tx=>{const r=await rpc('eth_getTransactionReceipt',[tx]);assert.ok(r);assert.equal(r.status,'0x1');return r};
+const receipt=async tx=>{for(let i=0;i<100;i++){const r=await rpc('eth_getTransactionReceipt',[tx]);if(r){assert.equal(r.status,'0x1');return r}await new Promise(r=>setTimeout(r,50))}throw Error('local transaction receipt unavailable')};
 const send=(from,to,data)=>rpc('eth_sendTransaction',[{from,...(to?{to}:{}),data,gas:'0x989680'}]).then(receipt);
 const deploy=async(from,name,args)=>{const a=JSON.parse(await readFile(join(process.env.R10_EVM_ARTIFACTS,name+'.sol',name+'.json'),'utf8'));return (await send(from,null,a.bytecode.object+args.join(''))).contractAddress};
 const mine=()=>rpc('anvil_mine',['0x40']);
@@ -72,7 +72,7 @@ test('actual canonical Registry, Arbitration contracts and PostgreSQL: case/evid
   v=await arbitration.sync('operator',supportId,{caseId});assert.equal(v.state,'FINALIZED');assert.equal(v.financialAuthority,false);
   assert.equal((await arbitration.sync('operator',supportId,{caseId})).revision,v.revision);
   assert.equal((await support.close('operator',supportId,{commandId:'close_final',expectedRevision:v.revision})).status,'CLOSED');
-  controls.now=100;await app.create(other);await app.prepareIntent(other);await app.complete(other,'driver_r10_other');
+  await app.online('driver_r10','vehicle_driver_r10',false);controls.now=100;await app.create(other);const otherPay=await app.prepareIntent(other);await app.authorize(other,otherPay);await app.complete(other,'driver_r10');
   await support.open('rider','r10_case_other',{tripId:other,category:'fare',commandId:'case_other_open'});await arbitration.prepare('rider','r10_case_other',{expectedRevision:0,claimDigest,remedyHash});
   await assert.rejects(()=>arbitration.sync('rider','r10_case_other',{caseId}),{code:'ARBITRATION_CASE_REUSED'});
   assert.deepEqual((await pool.query('SELECT * FROM liftd.payment_intents WHERE trip_id=$1',[tripId])).rows,before);

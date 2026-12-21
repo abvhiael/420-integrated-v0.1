@@ -205,6 +205,15 @@ def pg_env(dsn,expected,*,recovery=False):
     env["PGOPTIONS"]="-c statement_timeout=0"
     return env
 
+def check_client_versions(db):
+    """Reject newer-client restore SQL and incompatible major versions."""
+    major=db.info.server_version//10000
+    for tool in ("pg_dump","pg_restore"):
+        output=subprocess.check_output([tool,"--version"],text=True).strip()
+        match=re.search(r"PostgreSQL\) (\d+)(?:\.|\s|$)",output)
+        if not match or int(match[1])!=major:
+            raise ValueError("PostgreSQL backup/restore client must match server major")
+
 def command(args, env=None):
     subprocess.run(args,env=env,check=True,stdout=subprocess.DEVNULL)
 
@@ -218,6 +227,7 @@ def backup(dsn, expected, recipient, destination):
     if not dest.is_dir() or dest.is_symlink() or not Path(recipient).is_file():
         raise ValueError("approved private destination and recipient required")
     with connect_checked(dsn,expected) as db, db.cursor() as c:
+        check_client_versions(db)
         verify_ledger(c,migration_plan())
         validate_catalog(c)
     env=pg_env(dsn,expected)
@@ -249,6 +259,7 @@ def restore(dsn,expected,backup_file,identity,checksum_file):
         raise ValueError("backup checksum mismatch")
     env=pg_env(dsn,expected,recovery=True)
     with connect_checked(dsn,expected,recovery=True) as db, db.cursor() as c:
+        check_client_versions(db)
         c.execute("SELECT pg_advisory_xact_lock(4202304)")
         c.execute("SELECT EXISTS(SELECT FROM pg_namespace WHERE nspname IN ('doobr_private','doobr_staging'))")
         if c.fetchone()!=(False,):

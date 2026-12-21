@@ -1,0 +1,90 @@
+{
+  "schema": "doobr-rm02-evidence/v1",
+  "qualified_implementation": "189a739c368f44f25cf4c9dcff19e34992c0e8dd",
+  "runs": [
+    {
+      "sha": "27576a95d442170871694bb72aee8a35fd4b9cdb",
+      "run": 50889920403,
+      "job": 157083217218,
+      "tests": 30,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact SHA and focused runtime qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "path": "docs/audit/doobr-rm02-evidence/job-157083217218.txt",
+      "blob_sha": "4a4e2e1e07db5a23f1cac1d054b26da5d324925a",
+      "scope": "Original qualification command and test-result lines extracted from job log; setup/environment output excluded."
+    },
+    {
+      "sha": "189a739c368f44f25cf4c9dcff19e34992c0e8dd",
+      "run": 50890312427,
+      "job": 157084581804,
+      "tests": 31,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact SHA and focused runtime qualification",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "path": "docs/audit/doobr-rm02-evidence/job-157084581804.txt",
+      "blob_sha": "0522edf2d942d38bfa48855ba1a4c43cc5c77985",
+      "scope": "Original qualification command and test-result lines extracted from job log; setup/environment output excluded."
+    }
+  ]
+}

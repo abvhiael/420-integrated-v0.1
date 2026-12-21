@@ -1,0 +1,1449 @@
+{
+  "schema": "doobr-rm01-inventory/v1",
+  "baseline": "a2c7afe2128f1ae48535ca9546f66a54a56409c5",
+  "historical": "621f9ba8f1fc97e3c3e79b39f21e806df89b9146",
+  "method": "Git trees recursive for selected subtrees; explicit cross-service files; no recursive full-monorepo assertion",
+  "subtrees": {
+    "doobr": "26353795205d6aa37bc2292688be42064f9466ae",
+    "docs/doobr": "24d9121355af4e451fe68c7284042c73f7513aca",
+    "mobile/doobr": "0cbfd4d74046a7aa6882f86c7cff667d8952de54",
+    "web/doobr": "9222c6ea4f38d99cf646f2b93cf7070ebcfc89b9",
+    "web/doobr-private": "e6ba88ba9d878019dc2d332686cd5c50f0f31ba2",
+    ".github": "3b93b9c99b419853994ee9f359c8e71425510913",
+    "scripts": "f2a6a994445ef12bc811d01b5ee4b429f0f3b3ae",
+    "tests": "225e567a34f7ffc2e884239bdc041100d69fe2b5",
+    "contracts": "62bd4b61ec70f8f7bc4f21a49129220589a82204"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/doobr-audit-1-level1.yml",
+      "blob": "4e0684535fbb07f0fb14aea71acccb3ddf82b133",
+      "size": 2784
+    },
+    {
+      "path": ".github/workflows/doobr-r01-level1.yml",
+      "blob": "eec145a433b1a7c21e91d0f424e9838b3232ce05",
+      "size": 1786
+    },
+    {
+      "path": ".github/workflows/doobr-r01-level2.yml",
+      "blob": "b06b089e93d8eff0afceb263575df87755abc337",
+      "size": 2552
+    },
+    {
+      "path": ".github/workflows/doobr-r02-1-level1.yml",
+      "blob": "c27c2f3cd86ee524b071d6f89b351be1bca94e38",
+      "size": 2444
+    },
+    {
+      "path": ".github/workflows/doobr-r02-10-level1.yml",
+      "blob": "67f5effa01cfa15cd8c9bbe2ff62e3a2d94130e9",
+      "size": 3069
+    },
+    {
+      "path": ".github/workflows/doobr-r02-11-level1.yml",
+      "blob": "7051c225fb69c6c6a863fe8ddd876e88051d52d0",
+      "size": 2977
+    },
+    {
+      "path": ".github/workflows/doobr-r02-12-level1.yml",
+      "blob": "2735faf2c7d2aeaaa6f6b4a489dc28383c948a3b",
+      "size": 3329
+    },
+    {
+      "path": ".github/workflows/doobr-r02-13-level2.yml",
+      "blob": "7540b8cc0a893bc1e42dbd4d43b18ef4d0570086",
+      "size": 3941
+    },
+    {
+      "path": ".github/workflows/doobr-r02-2-level1.yml",
+      "blob": "e75e91f6e967d839be4e606aa38de9d2912c36e1",
+      "size": 2877
+    },
+    {
+      "path": ".github/workflows/doobr-r02-3-level1.yml",
+      "blob": "c2da223a74291122e0c883643844fab45f876cdb",
+      "size": 3629
+    },
+    {
+      "path": ".github/workflows/doobr-r02-4-level1.yml",
+      "blob": "c594b0270ac70e2a0778fabedb372d378db48825",
+      "size": 2565
+    },
+    {
+      "path": ".github/workflows/doobr-r02-5-level1.yml",
+      "blob": "9a845360263f905f1768f8caec63fc5b7aa427e5",
+      "size": 3577
+    },
+    {
+      "path": ".github/workflows/doobr-r02-6-level1.yml",
+      "blob": "44684f6170f9cdff141055e1671d4f43d79ca625",
+      "size": 2922
+    },
+    {
+      "path": ".github/workflows/doobr-r02-7-level1.yml",
+      "blob": "fee4a3141aae3f26daf5aad499f2772c32927219",
+      "size": 3014
+    },
+    {
+      "path": ".github/workflows/doobr-r02-8-level1.yml",
+      "blob": "23b08a0e7f43fd596db58710cf799e7704d3913c",
+      "size": 3118
+    },
+    {
+      "path": ".github/workflows/doobr-r02-9-level1.yml",
+      "blob": "3f8c2d47485ff8a2d0f4993b9132c8afcd71bbba",
+      "size": 2842
+    },
+    {
+      "path": ".github/workflows/doobr-r03-1-level1.yml",
+      "blob": "c9efb25a6752a234624dbf623d037bde19e50cc6",
+      "size": 1305
+    },
+    {
+      "path": ".github/workflows/doobr-r03-10-level1.yml",
+      "blob": "cf7ca0da9ec230b86560b2e8817b3074508b7884",
+      "size": 1725
+    },
+    {
+      "path": ".github/workflows/doobr-r03-11-level1.yml",
+      "blob": "9ae60f17b5a3c0cd06146a11fe6c68657381ed44",
+      "size": 1725
+    },
+    {
+      "path": ".github/workflows/doobr-r03-12-level2.yml",
+      "blob": "3d1d3df8c67b8caf68cb021463289b1b439b3ff1",
+      "size": 4469
+    },
+    {
+      "path": ".github/workflows/doobr-r03-2-level1.yml",
+      "blob": "9672a0d3ab9f0c435c1d676dc71ce7bdec1a4bd6",
+      "size": 1303
+    },
+    {
+      "path": ".github/workflows/doobr-r03-3-level1.yml",
+      "blob": "aaa21d8c4ac165868beac664dad8d0ae179b60e6",
+      "size": 1715
+    },
+    {
+      "path": ".github/workflows/doobr-r03-4-level1.yml",
+      "blob": "6ab92b61dd36df3ae985849220c3786c7e515469",
+      "size": 1898
+    },
+    {
+      "path": ".github/workflows/doobr-r03-5-level1.yml",
+      "blob": "73313611eecc7a83a8174f34ae2f9337cc29977d",
+      "size": 1881
+    },
+    {
+      "path": ".github/workflows/doobr-r03-6-level1.yml",
+      "blob": "893d014d84da0ae93bf806498d6d9c42a5649ff1",
+      "size": 1920
+    },
+    {
+      "path": ".github/workflows/doobr-r03-7-level1.yml",
+      "blob": "f8eb52e607cec2ba0508365426cddb1fe515f8bc",
+      "size": 3438
+    },
+    {
+      "path": ".github/workflows/doobr-r03-8-level1.yml",
+      "blob": "d5f81c93406c23d191079ab0533acfbc170712e7",
+      "size": 3960
+    },
+    {
+      "path": ".github/workflows/doobr-r03-9-level1.yml",
+      "blob": "371c852e7c40d14e793e890ba44792e1e92f9108",
+      "size": 2345
+    },
+    {
+      "path": ".github/workflows/doobr-r04-1-level1.yml",
+      "blob": "7967405cc7d0e8c7238272872f32dc5f98c8aa5b",
+      "size": 1278
+    },
+    {
+      "path": ".github/workflows/doobr-r04-10-level1.yml",
+      "blob": "d818320a7eec61389df6b044f5a8af55e4396500",
+      "size": 1739
+    },
+    {
+      "path": ".github/workflows/doobr-r04-11-level2.yml",
+      "blob": "5337a648bf602bdb44eefae44aa2386a32a36062",
+      "size": 2821
+    },
+    {
+      "path": ".github/workflows/doobr-r04-2-level1.yml",
+      "blob": "74fd75e6b9670f562fcbd5ff640459eeb32e630b",
+      "size": 1457
+    },
+    {
+      "path": ".github/workflows/doobr-r04-3-level1.yml",
+      "blob": "b9e4a1af824179169f4f9286757dc5a8f4958aa6",
+      "size": 1542
+    },
+    {
+      "path": ".github/workflows/doobr-r04-4-level1.yml",
+      "blob": "c03c06d9af40ba82be46f504530e01ef6e99e87b",
+      "size": 1483
+    },
+    {
+      "path": ".github/workflows/doobr-r04-5-level1.yml",
+      "blob": "62338df47860ba65bd3f8bf1aea76ef95abf6c17",
+      "size": 1575
+    },
+    {
+      "path": ".github/workflows/doobr-r04-6-level1.yml",
+      "blob": "322de891ab2bb9605186859d5e2f528a44e2ab15",
+      "size": 1610
+    },
+    {
+      "path": ".github/workflows/doobr-r04-7-level1.yml",
+      "blob": "4e40d5df9907cca3a9cf7556933a7b5b370a4ce0",
+      "size": 1575
+    },
+    {
+      "path": ".github/workflows/doobr-r04-8-level1.yml",
+      "blob": "d253acba2e00f50ba52b2108a1df13b76863dc4a",
+      "size": 1490
+    },
+    {
+      "path": ".github/workflows/doobr-r04-9-level1.yml",
+      "blob": "907f52c347b33f56628ec7eeac40d776d0cff906",
+      "size": 1606
+    },
+    {
+      "path": ".github/workflows/doobr-r05-1-level1.yml",
+      "blob": "ac39e1915dabe53562b6d44b622cbc65d6b1eb2d",
+      "size": 1677
+    },
+    {
+      "path": ".github/workflows/doobr-r05-2-level1.yml",
+      "blob": "20c8b06929fafe0a77e66b01747b56085813f4ad",
+      "size": 1621
+    },
+    {
+      "path": ".github/workflows/doobr-r05-3-level1.yml",
+      "blob": "090d3f3fa9c05fc45a306941a75e83103cc97641",
+      "size": 1534
+    },
+    {
+      "path": ".github/workflows/doobr-r05-4-level1.yml",
+      "blob": "569ced58ace8330b03c305595a5394cd62bdf02b",
+      "size": 1614
+    },
+    {
+      "path": ".github/workflows/doobr-r05-5-level1.yml",
+      "blob": "67d2c4b8dfaf4212786a61c9a1ddc399f9b929c7",
+      "size": 1711
+    },
+    {
+      "path": ".github/workflows/doobr-r05-6-level1.yml",
+      "blob": "f5bebc85b54d98b65fe84ac103f32f87aca14dc8",
+      "size": 3903
+    },
+    {
+      "path": ".github/workflows/doobr-r05-7-level1.yml",
+      "blob": "9bf534c05642ef3e5cf4e4239d0cfa60a97c9d7e",
+      "size": 2035
+    },
+    {
+      "path": ".github/workflows/doobr-r05-8-level1.yml",
+      "blob": "d86b7305ab52407da021da3650253f0dc443774b",
+      "size": 2112
+    },
+    {
+      "path": ".github/workflows/doobr-r05-9-level1.yml",
+      "blob": "478b323b1335ec7d0dece6bd5ecf4022460ccb1c",
+      "size": 2420
+    },
+    {
+      "path": "config/420travel-genesis.json",
+      "blob": "54725a1d32c5d0fc3b898f4864a0c30665fd598f",
+      "size": null
+    },
+    {
+      "path": "config/genesis-applications.json",
+      "blob": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "size": null
+    },
+    {
+      "path": "config/genesis-consumer-services.json",
+      "blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "size": null
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol",
+      "blob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb",
+      "size": 947
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "blob": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13",
+      "size": 13175
+    },
+    {
+      "path": "contracts/src/system/CapabilityRegistry420.sol",
+      "blob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1",
+      "size": 9957
+    },
+    {
+      "path": "contracts/test/CapabilityRegistry420.t.sol",
+      "blob": "32084782ebeab9909aadb8948f41c25431c71e90",
+      "size": 6975
+    },
+    {
+      "path": "contracts/test/DevelopmentCompensationVault420.t.sol",
+      "blob": "ab2167474bc12cd4e0fc08bd638c8793f0f1d3c2",
+      "size": 8935
+    },
+    {
+      "path": "docs/audit/DOOBR-PHASE-CLOSEOUT.md",
+      "blob": "b4a83829454ff423a9634ee1525e3314d198013a",
+      "size": null
+    },
+    {
+      "path": "docs/audit/DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md",
+      "blob": "c432c78e836bdd74f300ab45c7d54ad1bfc3dd79",
+      "size": null
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-1-INVENTORY-AND-GAPS.md",
+      "blob": "e93731cb67ba1c2fdd11981faca07d685e0711a7",
+      "size": 10361
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-2-PRODUCT-AUTHORIZATION.md",
+      "blob": "e7df153d29a91b2f142179f93ce53e8d4592c9d1",
+      "size": 7983
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-3-ROLES-JOURNEYS-THREATS.md",
+      "blob": "062de8e3814c68c9fa6d75fd0c27beeb7e1a7449",
+      "size": 12295
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-4-BC-VANCOUVER-COMPLIANCE-CONTRACT.md",
+      "blob": "60ba8875cab46ba1142562630275db8b139ee7b9",
+      "size": 14912
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-5-PROTOCOL-AND-PRESENCE-BOUNDARIES.md",
+      "blob": "dbb0e23ffe700a85a98804ac317b84d6feda0145",
+      "size": 9859
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-6-SECURITY-PRIVACY-THREAT-MODEL.md",
+      "blob": "884bd2006509416f81d57f15eebfc110520330d9",
+      "size": 11439
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-7-API-UX-MOBILE-ARCHITECTURE.md",
+      "blob": "af5379bd92592ded9bf4aa7067d7c4983c2c7de8",
+      "size": 10080
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-8-ARCHITECTURE-LOCK-LEVEL2.md",
+      "blob": "1d13adc0be9ab758e980ee042f54ab348621409f",
+      "size": 8898
+    },
+    {
+      "path": "docs/doobr/DOOBR-R01-R06-ROADMAP.md",
+      "blob": "eedab193c9cc666e8ef0237fb13562d2f124c0da",
+      "size": 19899
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-1-PERSISTENCE-QUALIFICATION.md",
+      "blob": "494b1607bf36f2d73dc170cb5655e050133bc7ed",
+      "size": 6336
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-10-RETURNS.md",
+      "blob": "8baf668ea4e17b0328ec3db7ba84f88c065cdda8",
+      "size": 2365
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-11-OUTBOX.md",
+      "blob": "a21741f1dfc4c5a61f35ed5340fa47eb5020250e",
+      "size": 2254
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-12-OPERATIONS.md",
+      "blob": "5b7ff030f27bc079f235ce060fae1ea23885bfa0",
+      "size": 3593
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-13-BACKEND-LEVEL2.md",
+      "blob": "134036f9fbd836fb9632ff62a75bc1d23ae04813",
+      "size": 2649
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-2-IDENTITY-AUTHORIZATION.md",
+      "blob": "bf77ce32bd4bef46296e2297d4926562a1a5c161",
+      "size": 6528
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-3-RETAILER-PREPAID.md",
+      "blob": "4e323845256da03f561c389c04e1ea44a2444d68",
+      "size": 6799
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-4-COURIER-QUALIFICATION.md",
+      "blob": "ea22829e71800fb6805fca10b875f3134d939b71",
+      "size": 1942
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-5-REGIONAL-PROJECTION.md",
+      "blob": "583404a7d00ecd018f7d3773a291e855d4bdf98f",
+      "size": 3830
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-6-ORDER-COMMANDS.md",
+      "blob": "272794148ce09683cd7ece14f2247a47073df228",
+      "size": 3262
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-7-DISPATCH-QUALIFICATION.md",
+      "blob": "5061558844b2ecc2c6d73475889e60ec72f5aa53",
+      "size": 3971
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-8-TRACKING.md",
+      "blob": "03ddd0884c8e48d964a7e679e1acb26832e78d63",
+      "size": 2564
+    },
+    {
+      "path": "docs/doobr/DOOBR-R02-9-CUSTODY.md",
+      "blob": "561c22f6244dc5da27a0335237c3b97bdce3201c",
+      "size": 2457
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-1-SITE-QUALIFICATION.md",
+      "blob": "3f21f107b4e5dce0fe368c4655908d3d8a0b1f6f",
+      "size": 2977
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-10-TRAVEL-CARD.md",
+      "blob": "a1e8c02c9fe339e214fdc6e23b32787cf6b33e46",
+      "size": 2197
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-11-CLIENT-JOURNEYS.md",
+      "blob": "ab7fc5fb8d9785f37d62513f25196a6acab4b0e6",
+      "size": 2354
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-12-CLIENTS-TRAVEL-LEVEL2.md",
+      "blob": "6c97be801948b843f5e8017586499649b4cdc384",
+      "size": 1868
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-2-COVERAGE.md",
+      "blob": "1e8d73a27e0b04b095bd1f08c738400fff069dc8",
+      "size": 2212
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-3-CONSUMER.md",
+      "blob": "6289a1c28fd6f8cd1bad351bbee6491e1bab861d",
+      "size": 2152
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-4-COURIER.md",
+      "blob": "11ba108fba949eab2d1462847b117fe3de0c9263",
+      "size": 2338
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-5-COURIER-JOURNEY.md",
+      "blob": "5aa3540a00bf5b142e63bd7d1aa8f7ef4cadcd8f",
+      "size": 2727
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-6-RETAILER.md",
+      "blob": "8cf8cdb93698edba751da37ed7cf33d09e893c36",
+      "size": 2974
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-7-PRIVATE-CONSOLES.md",
+      "blob": "5867b485b2a7ce72364be9afc78171db650920af",
+      "size": 9317
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-8-MOBILE.md",
+      "blob": "55b307922ed06e6e341da08e0425cef50baa0c6d",
+      "size": 6669
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-9-OFFLINE-REVOCATION.md",
+      "blob": "ec060f9c9a742e66fe9f8eb8f010e1772396fedd",
+      "size": 6566
+    },
+    {
+      "path": "docs/doobr/DOOBR-R03-9-SHARED-POSTGRES-STAGING.md",
+      "blob": "6bd46c1d5d98e6fafa2e99ad8ef898d68550a891",
+      "size": 4879
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-1-AUTHORITY-INVENTORY.md",
+      "blob": "346a4b9bd9b9eaeb3ccf913e0c56ad835b5d0e97",
+      "size": 4537
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-10-PROTOCOL-SECURITY.md",
+      "blob": "b8be527e046065a893838ab2b2567973cc0096ec",
+      "size": 2908
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-11-LEVEL2.md",
+      "blob": "3df097a41b282ed692d7b763215d6ea93d187588",
+      "size": 2376
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-2-PROVIDER-REGISTRY.md",
+      "blob": "1a45f9682051236163f41b7c953ef39040c82930",
+      "size": 2137
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-3-DELIVERY-COMMITMENT.md",
+      "blob": "7e6fd7dc743f69f166f36c4140b3129c581885e2",
+      "size": 2730
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-4-PAY-RECEIPT.md",
+      "blob": "19ccb4428a98602c3b1fcbc0d02e311f6f80ef56",
+      "size": 2222
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-5-WALLET-CONSENT.md",
+      "blob": "33b3e54f1bbfbbafe5299fafaaec9b4a981528f5",
+      "size": 2497
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-6-PROVENANCE.md",
+      "blob": "4e122fb5eabd9136ed476beb752c845687617406",
+      "size": 2396
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-7-COMPLIANCE-DISCOVERY.md",
+      "blob": "acc55337c8581be7a36d65ba343d919d75f32360",
+      "size": 2667
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-8-CANONICAL-ROUTING.md",
+      "blob": "7813628b3cc3cd2e72459712b5f28d799d62ba5c",
+      "size": 2689
+    },
+    {
+      "path": "docs/doobr/DOOBR-R04-9-CONSERVATION.md",
+      "blob": "f74b575e0431ccada74388e2ab5905d6706fa410",
+      "size": 2554
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-1-AUTHORIZATION-THREATS.md",
+      "blob": "b66d57b879d7e4a59edfcb4327bafab56c9f7106",
+      "size": 2517
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-10-EXACT-621F9BA-GATE-EVIDENCE.md",
+      "blob": "16a2eafc096934c02f49b136993cd2fc69d7bc22",
+      "size": 20422
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-10-LEVEL3-PREFLIGHT.md",
+      "blob": "44ea3ebfa29dbb3c06493069aed234a3d942406d",
+      "size": 3653
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-2-PRIVACY-RETENTION.md",
+      "blob": "7ffb572fffb7c35c23b295172b25a30af57fa88b",
+      "size": 2131
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-3-CONCURRENCY-CHAOS.md",
+      "blob": "e3017ca84ed865dd9292a62b2c20401cf4cbb735",
+      "size": 1998
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-4-FINANCIAL-FINALITY.md",
+      "blob": "708bd9f044172b4a3c8d5d3e02883f130638c4cc",
+      "size": 2492
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-5-LICENCE-POLICY-EMERGENCY.md",
+      "blob": "af7c8ef90416994fa0a9718438e52d2fcd926c38",
+      "size": 2435
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-6-DEPLOY-MIGRATION-RECOVERY.md",
+      "blob": "5ef72f0d8d9a548e8fac70766f9cdf643667ab57",
+      "size": 2751
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-7-DEVICE-ACCESSIBILITY.md",
+      "blob": "8b68cc1afb916c572f01895e4ded9595f93cad41",
+      "size": 2239
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-8-SECURITY-INTAKE-RUNBOOKS.md",
+      "blob": "d9869d3bdb95382ca029eb0246bab0cc4eba625d",
+      "size": 8536
+    },
+    {
+      "path": "docs/doobr/DOOBR-R05-9-RELEASE-HANDOFF.md",
+      "blob": "6446bba820c1afe9bbf373e1e40c837fb0d3bd94",
+      "size": 8006
+    },
+    {
+      "path": "docs/doobr/events-v1.json",
+      "blob": "6c07f0dc8f28d0f5d53bb1f2a29c016dd90e00ce",
+      "size": 1453
+    },
+    {
+      "path": "docs/doobr/openapi-v1.yaml",
+      "blob": "3bf24023604af29e5e41f8c099e6fa57b95ecded",
+      "size": 4384
+    },
+    {
+      "path": "doobr/admission.py",
+      "blob": "0a8824c4f14b3d1ff06e0da26a6896a20861c50f",
+      "size": 6060
+    },
+    {
+      "path": "doobr/audit_verify.py",
+      "blob": "590793a90939497053f0546bf73e3e22f6d3b7c6",
+      "size": 2161
+    },
+    {
+      "path": "doobr/auth.py",
+      "blob": "62977814fd64fbeea1a218c895c128fabd61d7e4",
+      "size": 4052
+    },
+    {
+      "path": "doobr/authority_clients.py",
+      "blob": "3c154edd832325b8fd5f7ecf4fbea4ad9ccffa52",
+      "size": 4492
+    },
+    {
+      "path": "doobr/canonical_routing.py",
+      "blob": "bf6c04e006b99273b24a8b7d8cd262f6b994c250",
+      "size": 1776
+    },
+    {
+      "path": "doobr/compliance_discovery_adapter.py",
+      "blob": "1ed059972c3468c18c9fd1e1b23c5c6bc3bbac8e",
+      "size": 3371
+    },
+    {
+      "path": "doobr/console_cases.py",
+      "blob": "445608ac3539094e0fc1a11a9216ca08efe6be16",
+      "size": 11111
+    },
+    {
+      "path": "doobr/consumer_view.py",
+      "blob": "0ccb7fe51e7b4ff45556a1debc2b001ecadbb6b8",
+      "size": 2116
+    },
+    {
+      "path": "doobr/courier_journey.py",
+      "blob": "878d685ef7ccb5bd5442d0d39e8113497829fe73",
+      "size": 3177
+    },
+    {
+      "path": "doobr/courier_view.py",
+      "blob": "b9f79efffe09645f212918dc67f7dac2d8eff281",
+      "size": 1501
+    },
+    {
+      "path": "doobr/courier.py",
+      "blob": "b5e56adce1d9b146404a7ccd22da63de75aced50",
+      "size": 3833
+    },
+    {
+      "path": "doobr/custody.py",
+      "blob": "22c5fd5d1511281fc8c5736c4e13d82d3123c8dd",
+      "size": 6354
+    },
+    {
+      "path": "doobr/delivery_commitment.py",
+      "blob": "07d8d28cf9f0b56f3c498a90b75b4eaeecdcdc58",
+      "size": 1737
+    },
+    {
+      "path": "doobr/dispatch.py",
+      "blob": "da86af38daa11cb810ed4d37b3096f0723203122",
+      "size": 13994
+    },
+    {
+      "path": "doobr/mobile_offline.py",
+      "blob": "29b96ddd5b0e10d0cd2e491f81b5ffc54d62d5c5",
+      "size": 3013
+    },
+    {
+      "path": "doobr/mobile_push.py",
+      "blob": "f47fd6b6656d3317ebe0e60ee74738354b316d01",
+      "size": 2016
+    },
+    {
+      "path": "doobr/mobile_replay_api.py",
+      "blob": "f08887ab627d8ff3fef2f432b3135bb9db0b5b81",
+      "size": 2866
+    },
+    {
+      "path": "doobr/mobile_replay_http.py",
+      "blob": "869dc35fe743aa281c2036e1edfc46127217e398",
+      "size": 3075
+    },
+    {
+      "path": "doobr/mobile_replay_storage.py",
+      "blob": "37816d3e120847c74207d0009d93390e74a73d08",
+      "size": 1179
+    },
+    {
+      "path": "doobr/mobile_security.py",
+      "blob": "2a39c215c54c663dd600d6d36d89159f1f4b7dd8",
+      "size": 2642
+    },
+    {
+      "path": "doobr/mobile_staging_identity.py",
+      "blob": "7014b514359d7d65e4465552cf4887a02748b8aa",
+      "size": 1805
+    },
+    {
+      "path": "doobr/mobile_staging_ingress.py",
+      "blob": "34a595712bce20219a663c0baf709c2217478a85",
+      "size": 1598
+    },
+    {
+      "path": "doobr/navigation.py",
+      "blob": "dff25b14c4f62ae0f66d861b7432d83c0a381289",
+      "size": 3345
+    },
+    {
+      "path": "doobr/operations.py",
+      "blob": "645a0b107d615d08a4e79add430737e1ffa3675d",
+      "size": 2954
+    },
+    {
+      "path": "doobr/ops/backup_encrypted.sh",
+      "blob": "0adca06cb7cbe198c4193cbaae16624fd16c8a23",
+      "size": 1290
+    },
+    {
+      "path": "doobr/ops/restore_isolated.sh",
+      "blob": "42f366e737a22c931e044735540419a5828342e6",
+      "size": 1781
+    },
+    {
+      "path": "doobr/order_commands.py",
+      "blob": "5815024d9bb20c66ec84793f6de5bd6d8bb6583e",
+      "size": 7503
+    },
+    {
+      "path": "doobr/outbox.py",
+      "blob": "d837964305143fa6b8ab7de0113861c50957bef7",
+      "size": 6651
+    },
+    {
+      "path": "doobr/pay_receipt_adapter.py",
+      "blob": "1e9c0d10417e71e328000f6d2a309f5e9057527f",
+      "size": 1849
+    },
+    {
+      "path": "doobr/payment_conservation.py",
+      "blob": "72bb841386006014e3efa32e34b78ce3146c5cfe",
+      "size": 3473
+    },
+    {
+      "path": "doobr/presence_service.py",
+      "blob": "45e48a3c70333b1b59f67a6b6873166dabd94bbb",
+      "size": 5538
+    },
+    {
+      "path": "doobr/privacy_retention.py",
+      "blob": "5dd1148387ba6d251d76b0ffe679333ef4367dab",
+      "size": 2756
+    },
+    {
+      "path": "doobr/private_api.py",
+      "blob": "1949a16afe9877a97023ee32b54b0dce54ad05a4",
+      "size": 2249
+    },
+    {
+      "path": "doobr/private_authority.py",
+      "blob": "041d7ef2feaf5f20b0075093fee92fd19de57b06",
+      "size": 1840
+    },
+    {
+      "path": "doobr/private_console.py",
+      "blob": "a46a1000f3f8c6ee21ec80f82850790412c63fee",
+      "size": 2258
+    },
+    {
+      "path": "doobr/provenance_adapter.py",
+      "blob": "f35d8bda4b367522f96b0eb84b119bf37ee40aab",
+      "size": 3378
+    },
+    {
+      "path": "doobr/provider_registry_adapter.py",
+      "blob": "cdf6462d7a26f4de550bf5cbe7756a9bb07dfe8a",
+      "size": 2881
+    },
+    {
+      "path": "doobr/region_presence.py",
+      "blob": "626f25fe50c20b46746a25d08253c4854f4625be",
+      "size": 3443
+    },
+    {
+      "path": "doobr/retailer_queue.py",
+      "blob": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e",
+      "size": 2901
+    },
+    {
+      "path": "doobr/retailer.py",
+      "blob": "19eff03767b2599ea571a0541e8204823962e323",
+      "size": 3953
+    },
+    {
+      "path": "doobr/returns.py",
+      "blob": "dbc7e427cab5dc30c6182218a8a5490ddf3ab043",
+      "size": 6510
+    },
+    {
+      "path": "doobr/session_store.py",
+      "blob": "585ad8d35cde16717045d2d01259a2baabe0f277",
+      "size": 2411
+    },
+    {
+      "path": "doobr/storage/crypto.py",
+      "blob": "b09fee111d192d263e54e1ada10f046b7a1c9612",
+      "size": 1620
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.down.sql",
+      "blob": "13deb86035643c8ecb8942edc322f1835b3b64cd",
+      "size": 179
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.up.sql",
+      "blob": "574cae85529696768dd16f4e3b34e7bf6119b8a8",
+      "size": 5943
+    },
+    {
+      "path": "doobr/storage/migrations/0002_identity.up.sql",
+      "blob": "74b5aefd08b9ccd8a438a8ae9e8bc0a3b0794ed3",
+      "size": 2509
+    },
+    {
+      "path": "doobr/storage/migrations/0003_retailer.up.sql",
+      "blob": "c33a28e1537b4d60eda701a129db963157c85a2b",
+      "size": 2480
+    },
+    {
+      "path": "doobr/storage/migrations/0004_courier.up.sql",
+      "blob": "f47bf4d9e018b697d2046ccb5f50eb76488e44cd",
+      "size": 1680
+    },
+    {
+      "path": "doobr/storage/migrations/0005_presence.up.sql",
+      "blob": "d8c3621ab774e50a09d194401c358acfd0139083",
+      "size": 1265
+    },
+    {
+      "path": "doobr/storage/migrations/0006_order_commands.up.sql",
+      "blob": "84a052cab09097ee0fcf1bcf48f5731c2273f3b1",
+      "size": 1880
+    },
+    {
+      "path": "doobr/storage/migrations/0007_dispatch.up.sql",
+      "blob": "f17d7a601a15d4a5ea50a62af48985d8b069646a",
+      "size": 2872
+    },
+    {
+      "path": "doobr/storage/migrations/0007_private_console_cases.sql",
+      "blob": "d5c8938098e51dfffd9b60c28dbb3ec1fda115dc",
+      "size": 2479
+    },
+    {
+      "path": "doobr/storage/migrations/0008_mobile_replay.sql",
+      "blob": "56d30817e6b72210210c9e4f8f229b71441e9304",
+      "size": 898
+    },
+    {
+      "path": "doobr/storage/migrations/0008_tracking.up.sql",
+      "blob": "fcb96c9fbcc884faa536d33dcb2caf28ebd9f693",
+      "size": 2169
+    },
+    {
+      "path": "doobr/storage/migrations/0009_return_cases.up.sql",
+      "blob": "a424315b1b46080412d7d7474875349cac037796",
+      "size": 2348
+    },
+    {
+      "path": "doobr/storage/migrations/0010_outbox.up.sql",
+      "blob": "469ffe4445d6d754f6729bf27b63d2687570eac7",
+      "size": 3147
+    },
+    {
+      "path": "doobr/storage/migrations/0011_operations.up.sql",
+      "blob": "566d82a89808a13e02818a66d7781557df61611a",
+      "size": 3498
+    },
+    {
+      "path": "doobr/storage/staging/001_isolated_schema_roles.sql",
+      "blob": "395b0da3b1eeabf0db683f2bcd80d43cb4036bca",
+      "size": 1838
+    },
+    {
+      "path": "doobr/storage/staging/002_replay_receipts.sql",
+      "blob": "2de2b7a0dd074ac7e5aee9661b06749098397237",
+      "size": 1280
+    },
+    {
+      "path": "doobr/storage/tests/console_cases_rls.sql",
+      "blob": "1b6f75178d53f50a94c17a68035adfb54ad1cced",
+      "size": 1526
+    },
+    {
+      "path": "doobr/storage/tests/r02_1_rls.sql",
+      "blob": "4e6ae36dbd3b13bc712a62f7a55b657bc692456f",
+      "size": 2450
+    },
+    {
+      "path": "doobr/storage/tests/r02_2_rls.sql",
+      "blob": "4a7df10c717f7a4585ec4224dd0e75e64e24616c",
+      "size": 3481
+    },
+    {
+      "path": "doobr/storage/tests/r02_3_rls.sql",
+      "blob": "dab29ff7df7a970c9da3f6fbb34a2a253c24fe94",
+      "size": 2451
+    },
+    {
+      "path": "doobr/storage/tests/r02_4_rls.sql",
+      "blob": "bfe5b5c80f7f4f85a78a78168cb2e3ae45def171",
+      "size": 2140
+    },
+    {
+      "path": "doobr/storage/tests/r02_5_geofence_rls.sql",
+      "blob": "97c6f6432e371b4f7eab6b1c2ec955fe60d4c0c5",
+      "size": 2140
+    },
+    {
+      "path": "doobr/storage/tests/test_admission.py",
+      "blob": "e11a5594fbcba9fc28613fbf97a800502578ef0d",
+      "size": 4041
+    },
+    {
+      "path": "doobr/storage/tests/test_auth.py",
+      "blob": "ab55fb6d05af6e81dc96adb91e92c1a2c48db8e0",
+      "size": 3090
+    },
+    {
+      "path": "doobr/storage/tests/test_authority_clients.py",
+      "blob": "c6813b4aab5383f70f3d7c05ef5daf3e1622e694",
+      "size": 3331
+    },
+    {
+      "path": "doobr/storage/tests/test_canonical_routing.py",
+      "blob": "9a3140c93ca99fb175b52910aab3adbc4bf01c82",
+      "size": 2212
+    },
+    {
+      "path": "doobr/storage/tests/test_compliance_discovery_adapter.py",
+      "blob": "7f5cafbdb3dc11a1f5e0abfb5de46da4a007ca2a",
+      "size": 3545
+    },
+    {
+      "path": "doobr/storage/tests/test_console_cases.py",
+      "blob": "e1b3f3bd79e3eb7bc62d75dd29eb4128c39db9dd",
+      "size": 5516
+    },
+    {
+      "path": "doobr/storage/tests/test_consumer_view.py",
+      "blob": "9a06ee119504d4405bdcaf6aa3173b960f59b6ca",
+      "size": 2744
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_journey.py",
+      "blob": "d6c3473e14528f34cd513a82119c958f51288759",
+      "size": 2724
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_view.py",
+      "blob": "20a435017b026a3a07010a5fd63fab9e2325bac9",
+      "size": 2054
+    },
+    {
+      "path": "doobr/storage/tests/test_courier.py",
+      "blob": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a",
+      "size": 2765
+    },
+    {
+      "path": "doobr/storage/tests/test_crypto.py",
+      "blob": "ba3f851379ee602bf3cd4b85c1a7b01e92f2408b",
+      "size": 1693
+    },
+    {
+      "path": "doobr/storage/tests/test_custody.py",
+      "blob": "c4631d689218b23f661d82ef1f267a9e1795d2a0",
+      "size": 1221
+    },
+    {
+      "path": "doobr/storage/tests/test_delivery_commitment.py",
+      "blob": "9a02d878dd7f7878383d5dc4f83ee94b435d5c09",
+      "size": 1614
+    },
+    {
+      "path": "doobr/storage/tests/test_dispatch.py",
+      "blob": "c24e963626c8f0f772a9c224db745246b037c146",
+      "size": 1474
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_offline.py",
+      "blob": "cffb59beedfb12fd9167faa5175a42b152c226a2",
+      "size": 2219
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_push.py",
+      "blob": "002e935b9423608a00a364724d7c75410429cb07",
+      "size": 2186
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_replay_api.py",
+      "blob": "cd86bce51370fccbeeb64ef996dcb2fd45867c7b",
+      "size": 2531
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_security.py",
+      "blob": "4ffd7f8a00342be3e2ba8c6a0bfcba5528e9b472",
+      "size": 2272
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_staging.py",
+      "blob": "d898c80d6dbddcf9b0cc3898a2c9c7754e18d5dc",
+      "size": 2600
+    },
+    {
+      "path": "doobr/storage/tests/test_order_commands.py",
+      "blob": "d89e0044b6a960ed5b602ae0b538485b6f24c942",
+      "size": 1858
+    },
+    {
+      "path": "doobr/storage/tests/test_outbox.py",
+      "blob": "1527b8243d035bc29d0b100c5fc106e7771dae32",
+      "size": 833
+    },
+    {
+      "path": "doobr/storage/tests/test_pay_receipt_adapter.py",
+      "blob": "344354dcca4955241385a432e0835841f9b40a9a",
+      "size": 1895
+    },
+    {
+      "path": "doobr/storage/tests/test_payment_conservation.py",
+      "blob": "8bc0227f3459c3f51eec4fef478522cd027648bb",
+      "size": 2970
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_admission.py",
+      "blob": "634a30d0acb5d1ee88e8b2f2f47bd22f357f6fce",
+      "size": 5993
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_auth.py",
+      "blob": "66ab79afab586d9e7e856fda16c9be155413f50d",
+      "size": 5201
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_custody.py",
+      "blob": "80df26800e2238527518bcea0f5442337f20f7ca",
+      "size": 5257
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_dispatch.py",
+      "blob": "2ca41fdce68860cc66019fd976463cc89adb2bae",
+      "size": 7376
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_operations.py",
+      "blob": "cecaf4fa2fa141fd3dad1414bdb7a45cf2fa981e",
+      "size": 5498
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_order_commands.py",
+      "blob": "2822277de383b3a9eafefd09c062bdf711e9ab96",
+      "size": 5476
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_outbox.py",
+      "blob": "6e282a6a82394a0899efe9219a3a501d38d07ae5",
+      "size": 4777
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_returns.py",
+      "blob": "685a33a9a78f4372b5be380de3ff4766a9d28f26",
+      "size": 5443
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_tracking.py",
+      "blob": "14b85c3119bae2587c7a6731198c7953bf01205d",
+      "size": 5475
+    },
+    {
+      "path": "doobr/storage/tests/test_presence_service.py",
+      "blob": "8130594ba8786d5299b9a556257276cd2f4dde09",
+      "size": 3541
+    },
+    {
+      "path": "doobr/storage/tests/test_private_api.py",
+      "blob": "1fa8ebf42b7ef5821f8f16289606a7d91d22393e",
+      "size": 2353
+    },
+    {
+      "path": "doobr/storage/tests/test_private_console.py",
+      "blob": "98eb01803809eed6e42e3fe718ac06be8b5b3e9a",
+      "size": 2654
+    },
+    {
+      "path": "doobr/storage/tests/test_provenance_adapter.py",
+      "blob": "03529ae17a8b9a370cec1cb88e11af5697d106d4",
+      "size": 2824
+    },
+    {
+      "path": "doobr/storage/tests/test_provider_registry_adapter.py",
+      "blob": "876e00c15dca00eb93f42d074b90a0bd84e60e6f",
+      "size": 2657
+    },
+    {
+      "path": "doobr/storage/tests/test_r04_10_protocol_security.py",
+      "blob": "ff5bc824970675fc80806aeb1fd33be942e35bc5",
+      "size": 3363
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_1_authorization_threats.py",
+      "blob": "60384c533fb91ac636cd8dbd4bdf501c6eed6540",
+      "size": 4098
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_2_privacy_retention.py",
+      "blob": "514598de510e4e6dca7e5fe6ec5794f681010934",
+      "size": 2768
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_3_chaos.py",
+      "blob": "97ecef3f07ed30ee5fafbb22230db9ab20ad3f3a",
+      "size": 2913
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_4_financial_finality.py",
+      "blob": "b8f90fe7a6c9467cdf9be5243d7c6c37d5b45403",
+      "size": 2948
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_5_transition_authority.py",
+      "blob": "02d5d38bda5f28bb023f166e584cbc7de7fb1252",
+      "size": 3344
+    },
+    {
+      "path": "doobr/storage/tests/test_region_presence.py",
+      "blob": "1d4189b85b425f59ff87be3d67cc41dcfa86f067",
+      "size": 2600
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer_queue.py",
+      "blob": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd",
+      "size": 2875
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer.py",
+      "blob": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780",
+      "size": 3677
+    },
+    {
+      "path": "doobr/storage/tests/test_returns.py",
+      "blob": "e85aae35602cda6cfa4901a0864afb5c88e560c7",
+      "size": 989
+    },
+    {
+      "path": "doobr/storage/tests/test_staging_schema.py",
+      "blob": "ef04ae12765ea0580c3002eb696898a43afa030d",
+      "size": 648
+    },
+    {
+      "path": "doobr/storage/tests/test_tracking.py",
+      "blob": "2a07fbef1aad354968d91c79f8a7a621faa66afa",
+      "size": 1228
+    },
+    {
+      "path": "doobr/storage/tests/test_travel_card.py",
+      "blob": "4653778f3269bb4fccff46dfa071d710b0684ed7",
+      "size": 1804
+    },
+    {
+      "path": "doobr/storage/tests/test_wallet_consent.py",
+      "blob": "0dd7537361de3fae734ef739ca058db46d27fdee",
+      "size": 2658
+    },
+    {
+      "path": "doobr/tracking.py",
+      "blob": "303a73dcc980f7b9b05c5a6c71943885f89997c7",
+      "size": 7663
+    },
+    {
+      "path": "doobr/transition_authority.py",
+      "blob": "5a1143613d77d761d8a1cb6e573b38a6ff39502d",
+      "size": 2472
+    },
+    {
+      "path": "doobr/travel_card.py",
+      "blob": "7995be043d5bdee1e565bc9228a43816d9ee20fe",
+      "size": 2250
+    },
+    {
+      "path": "doobr/travel_maps_adapter.py",
+      "blob": "5a05ed9f4e41a9e042aef49b1d38cf27d9ee10c4",
+      "size": 2134
+    },
+    {
+      "path": "doobr/wallet_consent.py",
+      "blob": "ec6d177b0131b2f1bef727308531a6341d2eb958",
+      "size": 2849
+    },
+    {
+      "path": "genesis/svc3/travelapp/compatibility.go",
+      "blob": "73781e1c035b1ccc475959f8305229ca796cf55a",
+      "size": null
+    },
+    {
+      "path": "genesis/svc3/travelapp/doobr_audit3_test.go",
+      "blob": "7388d6b8a45be4db554da6ed9301a5cc9271ab8b",
+      "size": null
+    },
+    {
+      "path": "genesis/svc3/travelapp/doobr_audit7_security_test.go",
+      "blob": "7282f7f2b8b033ef917e109781e2bd671d95a102",
+      "size": null
+    },
+    {
+      "path": "mobile/doobr/android/app/build.gradle.kts",
+      "blob": "ae060224b1b9698c49f767a01836eca067c552c4",
+      "size": 615
+    },
+    {
+      "path": "mobile/doobr/android/app/proguard-rules.pro",
+      "blob": "b52ee87bf7cc25d58e1719c9f46500b0b1e09f4f",
+      "size": 109
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/AndroidManifest.xml",
+      "blob": "73d324375b731a8b8a77e434f0a58c8b3be6df96",
+      "size": 689
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/MainActivity.kt",
+      "blob": "d6d3321099aad41af27e89ecc11353451190b403",
+      "size": 3103
+    },
+    {
+      "path": "mobile/doobr/android/build.gradle.kts",
+      "blob": "d2e99b8f9c7d9024f43833194d57b2c44950d80b",
+      "size": 136
+    },
+    {
+      "path": "mobile/doobr/android/settings.gradle.kts",
+      "blob": "2cc3c95a90d6239fb6d43ac0c4f69ff009fe54eb",
+      "size": 267
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBr.xcodeproj/project.pbxproj",
+      "blob": "eccd48f6a573f03851c873cfcb9eb4d1371c6ba0",
+      "size": 3522
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBrApp.swift",
+      "blob": "6257cb76bef89fdc75886f1991788e00b1e33f0c",
+      "size": 3802
+    },
+    {
+      "path": "mobile/doobr/ios/Info.plist",
+      "blob": "041483d1a8093cca7fb9eca682769cdaef7cee1c",
+      "size": 464
+    },
+    {
+      "path": "playwright.doobr.config.mjs",
+      "blob": "4852269fb1ba6d53b1ad497f8752fb171b108107",
+      "size": 505
+    },
+    {
+      "path": "scripts/verify-doobr-audit-2.py",
+      "blob": "8d8864b48fd57f7b12674bc8277dfbb65e835903",
+      "size": 2064
+    },
+    {
+      "path": "scripts/verify-doobr-audit-5.py",
+      "blob": "e3374592146ac291cd47dafd1d86b8f7572a3e54",
+      "size": 1617
+    },
+    {
+      "path": "scripts/verify-doobr-audit-6.py",
+      "blob": "feb2d7b290d5747f440de6ec1d08ba653c4613d6",
+      "size": 1520
+    },
+    {
+      "path": "scripts/verify-doobr-audit-8.py",
+      "blob": "b2e8b1b42e9bba2da32f809cf23cb4e1765ae694",
+      "size": 1679
+    },
+    {
+      "path": "scripts/verify-doobr-r01-1.py",
+      "blob": "98c2f2b50badcae9b064272aceaaeb6dd3a40606",
+      "size": 9560
+    },
+    {
+      "path": "scripts/verify-doobr-r01-8.py",
+      "blob": "6df299ed5c3d18ffbc8851a89f7d5f2ed2bbc722",
+      "size": 3308
+    },
+    {
+      "path": "scripts/verify-doobr-r04-1.py",
+      "blob": "87507fd07caaba6f1c1a95f1f5f8b84841312efc",
+      "size": 1625
+    },
+    {
+      "path": "services/complianceauth/c05_4_doobr_stage_gate.go",
+      "blob": "2f77b3037c79c3f74860cbc1d538931fc7533fad",
+      "size": null
+    },
+    {
+      "path": "services/complianceauth/c05_5_doobr_recovery.go",
+      "blob": "b3b45e12070197c17440020f3e20d95e3ee14562",
+      "size": null
+    },
+    {
+      "path": "tests/browser/doobr_static_server.py",
+      "blob": "f5cb3654839f5f3de3415f89061db89ae47a59ec",
+      "size": 1213
+    },
+    {
+      "path": "tests/browser/doobr-r03-11.spec.mjs",
+      "blob": "289554c51cc3daee23809c588d693af8ed612f13",
+      "size": 2982
+    },
+    {
+      "path": "tests/browser/doobr-r05-7.spec.mjs",
+      "blob": "a9180daca3e0c7128506cfc3c79019621ac93472",
+      "size": 1940
+    },
+    {
+      "path": "web/doobr-private/client.mjs",
+      "blob": "16e5e02e49184924397a91b52d6060f4399db27a",
+      "size": 2390
+    },
+    {
+      "path": "web/doobr-private/index.html",
+      "blob": "db9d5fd969c6590514c8133f630d67861e499a68",
+      "size": 3367
+    },
+    {
+      "path": "web/doobr-private/test-client.mjs",
+      "blob": "d74ad7ce4e0788df8f2d20b46412ddcc56d534ff",
+      "size": 1417
+    },
+    {
+      "path": "web/doobr/assets/doobr-icon-64.png",
+      "blob": "c0e91b3c667b4c092e5d20002fff9aabc6bec287",
+      "size": 6049
+    },
+    {
+      "path": "web/doobr/assets/doobr-logo-480.png",
+      "blob": "97afb0d6b6bcac3119b27864743e8eafd69b7577",
+      "size": 163581
+    },
+    {
+      "path": "web/doobr/assets/doobr-official-logo.png",
+      "blob": "ce9f17024186a0576a1bd4e2d1c35456879a86af",
+      "size": 1340105
+    },
+    {
+      "path": "web/doobr/assets/readme.md",
+      "blob": "3e92ac8385b8d74f1ffa0c8886d2a4c2f6be14d4",
+      "size": 19
+    },
+    {
+      "path": "web/doobr/consumer.mjs",
+      "blob": "581124ce25e1a6d483eff3b17e9749f8f7f9cbb7",
+      "size": 921
+    },
+    {
+      "path": "web/doobr/courier.mjs",
+      "blob": "ea0f3c581e0253a6e8b898e2a5edefead97b313b",
+      "size": 427
+    },
+    {
+      "path": "web/doobr/coverage-ui.mjs",
+      "blob": "c1eb349c599bd2700ee4339e38c8a70bf87a4ffb",
+      "size": 412
+    },
+    {
+      "path": "web/doobr/coverage.mjs",
+      "blob": "9690147d0d83d62efe47c7100f47f2bb3d7f791c",
+      "size": 1214
+    },
+    {
+      "path": "web/doobr/index.html",
+      "blob": "740277a3a8590bae899c5b8d96f6a23f21dbf2e8",
+      "size": 6396
+    },
+    {
+      "path": "web/doobr/journey.mjs",
+      "blob": "d40bf0f0b7d07d9b98ac52a100b50d69e06b5df5",
+      "size": 388
+    },
+    {
+      "path": "web/doobr/package.json",
+      "blob": "c7c21d1f408cc845bef1e152b07b2faf4020568e",
+      "size": 240
+    },
+    {
+      "path": "web/doobr/retailer.mjs",
+      "blob": "573821feb119a87bcd8d8cf3860d7c39002d9d11",
+      "size": 395
+    },
+    {
+      "path": "web/doobr/scripts/build.mjs",
+      "blob": "6560551f9be17141fd87072ae661503c3b2eb9bc",
+      "size": 701
+    },
+    {
+      "path": "web/doobr/scripts/qualify.mjs",
+      "blob": "0135fef50668342fe6d53ca56e5340b1fd17552e",
+      "size": 1857
+    },
+    {
+      "path": "web/doobr/scripts/test-consumer.mjs",
+      "blob": "d85f45fb2ce2baeb40331cde46831c1d82c99a8a",
+      "size": 558
+    },
+    {
+      "path": "web/doobr/scripts/test-courier.mjs",
+      "blob": "a5639ae97a580ec14fd849b4f5c2251c0ba02665",
+      "size": 856
+    },
+    {
+      "path": "web/doobr/scripts/test-coverage.mjs",
+      "blob": "c0308a7bb855f7bcf71596bf17cd2744ba040a3f",
+      "size": 1432
+    },
+    {
+      "path": "web/doobr/scripts/test-journey.mjs",
+      "blob": "5cbe54e3037a76972038a25e16acca249742f454",
+      "size": 593
+    },
+    {
+      "path": "web/doobr/scripts/test-retailer.mjs",
+      "blob": "6be56b677b92c8324f38e197f5533de18467a058",
+      "size": 604
+    },
+    {
+      "path": "web/doobr/styles.css",
+      "blob": "6e9eaba092b359339afcaaa5322b81c0ece35733",
+      "size": 1758
+    }
+  ]
+}

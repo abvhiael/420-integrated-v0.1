@@ -1,0 +1,69 @@
+# DOOBR-RM01 — baseline reconciliation and acceptance register
+
+Date: 2026-12-21. Inspected main: `a2c7afe2128f1ae48535ca9546f66a54a56409c5`. Historical executable baseline: `621f9ba8f1fc97e3c3e79b39f21e806df89b9146`. This record supersedes stale merge-status statements only; original R01–R06 obligations remain authoritative. No regulated operation, settlement or public checkout authorization.
+
+## Source inventory
+The companion DOOBR-RM01-INVENTORY.json enumerates 286 tracked blobs from complete selected Git subtrees and named cross-service boundaries, pinned to main. Application subtree doobr (including source, adapters, migration SQL, staging SQL, tests and backup/restore), public and private website, mobile iOS/Android, documentation, DOOBr workflows, scripts/browser tests and selected canonical authority contracts are included. No DOOBr-named Solidity source or deployment manifest was found in recursive contracts/deployments trees. No new contract or app catalogue entry is authorized. Full canonical service inventories are owned by those services; this manifest is not a claim of exhaustive content-level cross-monorepo review. Original audit documents remain in docs/audits/doobr. No deployed DOOBr service was visible in the connected Render inventory.
+
+## Merge reconciliation
+| PR | Base | Merge SHA | Date UTC | Ancestry to main |
+|---|---|---|---|---|
+| #598 | main | c5a4f220d1fbda01f707d359aa9bb32921a138b1 | 2026-10-10 01:56:45 | 12543 ahead, 0 behind |
+| #601 | main | 621f9ba8f1fc97e3c3e79b39f21e806df89b9146 | 2026-10-13 17:37:58 | 11029 ahead, 0 behind |
+| #630 | main | 959288c8bd33b6da0325b6a5d060e00e7bcf0e48 | 2026-10-13 17:37:56 | 10946 ahead, 0 behind |
+| #632 | qualification/doobr-r05-10-main-bc0faa5d | ea2b6aac01498f3ddf3da054e76de9fc6aaaa083 | 2026-10-13 17:30:10 | 10947 ahead, 0 behind |
+All four confirmed merged by PR metadata and compare ancestry. Compare returned only 300 changed files; do not infer absence of other changes. No reopening/remerging historical PRs. R05.10 remains uncertified, not unmerged.
+
+## Exact source continuity and interface deltas
+- Entire doobr tree identical to October: 26353795205d6aa37bc2292688be42064f9466ae. Entire mobile tree identical: 8bbfd9fb0bb426c673b5e8ee0262ef94a90d0965. Public and private DOOBr web subtrees identical: 9222c6ea4f38d99cf646f2b93cf7070ebcfc89b9 and e6ba88ba9d878019dc2d332686cd5c50f0f31ba2. Retain historical source-specific evidence, not a current integrated PASS.
+- API design spec unchanged (blob 3bf24023604af29e5e41f8c099e6fa57b95ecded); still design-only. Auth, Pay receipt and routing adapters unchanged within identical backend tree.
+- Genesis consumer services config, 420Travel config and compatibility.go unchanged by blob comparison. Genesis application catalogue changed c8d3697a02dbc7b4fbd6e3713f5ac4a0e6611806 -> 73a24bfe46787f3c2af043adc1de12eea1f456ab; remains FROZEN, 22 apps, no DOOBr entry. Preserve seven disabled transaction methods.
+- services/complianceauth/c05_4_doobr_stage_gate.go absent at historical SHA, present now (2f77b3037c79c3f74860cbc1d538931fc7533fad); C05.5 recovery interface also present now. RM06 must reconcile shared stage gate and recovery against actual application entry points.
+- Canonical contracts root changed 9a0792c6cf50d895cecbd2bb4d99f6401c20c3d0 -> 62bd4b61ec70f8f7bc4f21a49129220589a82204; wallet, notifications, search, services, genesis and configuration subtrees changed. Location and Verify root subtrees unchanged. Changed tree is an impact-screening signal, not proof of an incompatible ABI. Each relevant owner must perform focused version/ABI/endpoint comparison before requalification; don't repeat unrelated contract inventories. Preserve canonical 420Identity/Verify/Registry, Wallet, Compliance, Pay, DevelopmentCompensationVault420, Location/Search, Notifications and Arbitration boundaries.
+
+## Historical acceptance and evidence exceptions
+Historical PASS as recorded in docs/doobr/DOOBR-R05-10-EXACT-621F9BA-GATE-EVIDENCE.md and docs/audit/DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md (not freshly reproduced):
+| Scope | Run | Disposition |
+|---|---|---|
+| R01 architecture | 38348284760 | retained historical PASS |
+| R02 backend/PostgreSQL | 38348284761 | retained historical PASS |
+| R03 clients/Travel | 38348284741 | retained historical PASS |
+| R04 protocol | 38348284859 | retained historical PASS |
+| R05 recovery | 38348284538 | retained historical PASS |
+| Solidity | 38349910984 | retained historical PASS, six artifacts historically recorded |
+| Genesis address authority | 38349768536 | retained historical PASS |
+| Integrated | 38349628761 | retained historical PASS |
+| Docs | 38348284748 | retained historical PASS |
+| R05.10 | — | not certified |
+Historical 50 PR workflow successes retained as recorded; count not comprehensive qualification. Original AUDIT-1–8 complete only for compatibility scope. R06/AUDIT-9/10 open.
+
+Artifact list API returned HTTP 404 for all eight explicitly queried runs (all rows above except Docs). Backend job-list API also returned 404 for 38348284761. These are inaccessible historical payloads, not evidence of failed tests or proof of expiry/deletion. No payload recovered; keep existing committed run records and historical Genesis digest sha256:6d34197f734227d7a9910ea35ba246df4417e58b1ac3be48979325e5d1bd8af9. No claim of independently verified original artifact bytes. No DOOBr-named root entry in evidence/ or qualification/ listing. Record exception RM01-E01 for missing payloads; RM15 reconciles applicable replacement evidence only if required. No automatic reruns.
+
+Historical Governance deployment audit 38348251961 and 420Hz GCA 38348252647 failed pre-job YAML validation. Current workflow triggers cover their own governance/GCA sources, not DOOBr application or this record. Disposition: unrelated to RM01; preserve historical failures, not PASS, reopen applicability only if actual shared dependency or mandatory gate established. Current lines 155/257 are not the historical malformed lines; no fresh YAML validation asserted. Cloudflare preview failures not attributable from retained records; unresolved applicability, RM14/RM16 verify only actual DOOBr target. No unrelated preview reruns.
+
+## Bounded dependency-aware acceptance register
+| Stage | Scope and required focused qualification | Canonical carry-forward |
+|---|---|---|
+| RM01 | pinned inventory, ancestry, source continuity, exceptions and register; documentation integrity only | R01, R05.10 |
+| RM02 | unified authenticated API, schemas, runtime/config; route and contract tests | R01.7, R02, R03.7/9 |
+| RM03 | migrations, PostGIS, restricted roles, RLS, isolated restore; real PostgreSQL | R02.1/12, R05.6 |
+| RM04 | Identity/Verify/Registry/Wallet session and device authority; auth and revocation tests | R02.2, R04.2/5/6 |
+| RM05 | synthetic lifecycle state integrity, concurrency, fail-closed transitions | R02.3–10, R05.1/3/5 |
+| RM06 | canonical Compliance stage enforcement and recovery; fail-closed interface tests | R01.4, R04.7, R05.5 |
+| RM07 | canonical receipt/financial integrity, vault authority and conservation; synthetic tests | R04.4/9, R05.4 |
+| RM08 | Location/Search/Travel/Maps privacy-safe read-only interfaces and expiry | R02.5, R03.10, R04.7 |
+| RM09 | canonical Notifications durable outbox/ack/recovery | R02.11, R04.8 |
+| RM10 | Arbitration case references and private dual control; authorization/recovery | R03.7, R04.8 |
+| RM11 | private data crypto, retention, audit, backup and leakage negative tests | R01.6, R05.2 |
+| RM12 | functional clients and authenticated UI states; targeted browsers | R03.3–7/11/12 |
+| RM13 | Android/iOS reproducible builds, simulator/emulator, device lifecycle interfaces | R03.8/9, R05.7 |
+| RM14 | focused security, concurrency, recovery, deployment packaging | R05.1–8 |
+| RM15 | unified local acceptance, applicable R05.10 reconciliation, immutable evidence | R05.9/10 |
+| RM16 | final website redesign, approved logo, informational publication only, acceptance freeze and closure | R03.1, R05.10 |
+RM02–16 not certified by RM01. No scope expansion without dependency evidence. R06 and AUDIT-9/10 retain live/deployed acceptance, external approval, provider/hardware/signing, real settlement, recovery and independent security/legal obligations; no waiver of local implementation. All regulated operations stay disabled.
+
+## CI preflight and disposition
+RM01 changes only documentation and inventory under docs/audit. ResourceProtocol Audit and Resource 8A8 currently filter out docs/audit; Integrated is dispatch-only; DOOBr R01 PR filter docs/doobr/** does not include these paths; R05.9 targets its own doc. Docs qualification PR filter includes docs/**. Do not create a PR or merge just to trigger broad CI. Main protection endpoint returned 403; no protection bypass. Evidence commit uses [skip ci] on isolated audit branch, no application code/config/workflow changes and no manually dispatched tests. Branch/PR protection and external deployment hooks cannot be fully assessed through this connection; no claim that all external automation is excluded. Historical tests reused only where source/dependency applicability can be established. Before every subsequent mutation inspect relevant trigger, required protection, reusable jobs and downstream hooks; exclude unrelated ResourceProtocol/8A8/Runtime Slice and duplicate inventories. Do not weaken mandatory security.
+
+## Frozen decisions
+Standalone replaceable non-Genesis app; BC/Vancouver baseline and three distinct carrier classifications retained; independent Compliance and retailer seller-of-record; Pay, Wallet and canonical developer vault retain financial and signature authority; no local escrow or new contract; no precise location or personal evidence in public projection; seven Travel methods remain disabled; all regulated activity disabled; website redesign last. RM01 is baseline documentation, not operational acceptance. Outstanding RM01 limitations: historical artifacts inaccessible and exhaustive canonical interface diff limited by scope and compare cap; explicitly assigned owner-specific impact reconciliation in RM04/06–10 and RM15. No testnet authorization or final R05.10 certification.

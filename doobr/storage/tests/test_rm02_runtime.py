@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Event
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, MagicMock, patch
 from doobr.auth import Denied
 from doobr.runtime import Config, Dependencies, make_app, worker_once, run, ready
 from doobr.runtime_contract import EVENT_TYPES, validate_event
@@ -50,11 +50,13 @@ class Tests(unittest.TestCase):
         status, body = self.call("/v1/public/regions/vancouver/presence", auth=False)
         self.assertEqual(status, 200)
         self.assertEqual(body["status"], "UNKNOWN")
-        self.assertFalse(body["checkout_enabled"])
+        self.assertEqual(body["jurisdiction_policy_ref"],"UNVERIFIED")
+        self.assertEqual(set(body), {"schema_version","region_id","status","observed_at","expires_at","jurisdiction_policy_ref","handoff_url"})
         self.deps.connect.assert_not_called()
 
     def test_disabled_and_private_isolation(self):
-        self.assertEqual(self.call("/v1/orders", "POST", auth=False)[1]["error"], "OPERATION_DISABLED")
+        self.assertEqual(self.call("/v1/orders", "POST", auth=False)[0], 401)
+        self.assertEqual(self.call("/v1/orders", "POST")[1]["error"], "OPERATION_DISABLED")
         self.assertEqual(self.call("/private/v1/operations")[0], 404)
         for action in ("approve","execute"):
             self.assertEqual(self.call("/private/v1/cases/"+action,"POST", app=self.priv)[0], 403)
@@ -69,10 +71,28 @@ class Tests(unittest.TestCase):
     def test_consumer_handler_denial_and_tenant_pinning(self):
         from doobr.consumer_view import ConsumerView
         with patch("doobr.runtime.read_own_order", return_value=ConsumerView(ORDER,"DRAFT",1,"NOT_VERIFIED",False)) as handler:
-            self.assertEqual(self.call("/v1/orders/"+ORDER, HTTP_X_TENANT_ID=DEVICE)[0], 200)
+            self.assertEqual(self.call("/v1/orders/"+ORDER, HTTP_X_TENANT_ID=DEVICE),
+                             (200, {"order_id":ORDER,"state":"DRAFT","version":1}))
+            self.assertEqual(self.call("/v1/orders/"+ORDER+"/view")[1]["receipt_status"],"NOT_VERIFIED")
             self.assertEqual(handler.call_args.kwargs["tenant_id"], TENANT)
         with patch("doobr.runtime.read_own_order", side_effect=Denied("sensitive reference")):
             self.assertEqual(self.call("/v1/orders/"+ORDER), (403, {"schema_version":"doobr-error/v1","error":"DENIED"}))
+
+    def test_actual_consumer_auth_session_and_database_projection(self):
+        from doobr.auth import VerifiedPrincipal
+        from datetime import timedelta
+        expiry = AT + timedelta(minutes=10)
+        self.deps.issuer.verify.return_value = VerifiedPrincipal("issuer", "subject", "doobr-api", "jti", expiry)
+        self.deps.issuer.is_revoked.return_value = False
+        connection = MagicMock()
+        cursor = connection.__enter__.return_value.cursor.return_value.__enter__.return_value
+        self.deps.connect.return_value = connection
+        cursor.fetchall.side_effect = [[(DEVICE,"issuer",expiry,None,False,None,"issuer:subject")],
+                                        [("CONSUMER","order:"+ORDER,expiry,None)]]
+        cursor.fetchone.return_value = (DEVICE,"DRAFT",1)
+        self.assertEqual(self.call("/v1/orders/"+ORDER), (200,{"order_id":ORDER,"state":"DRAFT","version":1}))
+        self.deps.issuer.is_revoked.return_value = True
+        self.assertEqual(self.call("/v1/orders/"+ORDER)[0],403)
 
     def test_private_transport_denial_and_json_validation(self):
         p = "/private/v1/mobile/replay"
@@ -119,6 +139,9 @@ class Tests(unittest.TestCase):
         e = json.loads((ROOT/"docs/doobr/events-v1.json").read_text())
         self.assertEqual(set(e["outbox_schema"]["properties"]["event_type"]["enum"]),EVENT_TYPES)
         self.assertFalse(e["public_projection"]["emission_enabled"])
+        self.assertEqual(e["transport"],"at_least_once_outbox_with_idempotent_consumers")
+        self.assertGreaterEqual(len(e["events"]),14)
+        self.assertEqual(e["public_projection"]["allow_event"],"region.presence_updated.v1")
 
     def test_openapi_routes(self):
         from doobr.runtime import route
@@ -129,6 +152,11 @@ class Tests(unittest.TestCase):
                 mode = "private" if op.get("x-private-listener") else "api"
                 self.assertEqual(route(method.upper(),actual,mode)[2],method.upper())
         self.assertTrue(spec["paths"]["/v1/orders"]["post"]["x-operation-disabled"])
+        self.assertTrue(spec["paths"]["/v1/orders"]["post"]["security"])
+        p = spec["components"]["schemas"]["PublicRegionPresence"]
+        self.assertEqual(set(p["properties"]), {"schema_version","region_id","status","observed_at","expires_at","jurisdiction_policy_ref","handoff_url"})
+        self.assertEqual(set(p["properties"]["status"]["enum"]), {"AVAILABLE","LIMITED","UNAVAILABLE","UNKNOWN"})
+        self.assertEqual(set(spec["components"]["schemas"]["DeliveryStatus"]["properties"]), {"order_id","state","version"})
 
 if __name__ == "__main__":
     unittest.main()

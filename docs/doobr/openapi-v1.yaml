@@ -250,7 +250,11 @@
     "/v1/orders": {
       "post": {
         "operationId": "createDeliveryRequest",
-        "security": [],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
         "x-operation-disabled": true,
         "responses": {
           "400": {
@@ -333,7 +337,30 @@
               }
             }
           }
-        }
+        },
+        "description": "Always denied in RM02. Legacy request schema retained for compatibility, never processed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeliveryRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128
+            }
+          }
+        ]
       }
     },
     "/v1/orders/{order_id}": {
@@ -1313,6 +1340,119 @@
           }
         }
       }
+    },
+    "/v1/orders/{order_id}/view": {
+      "get": {
+        "operationId": "readOwnOrderView",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumerOrderView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1373,11 +1513,14 @@
           "schema_version",
           "region_id",
           "status",
-          "checkout_enabled",
-          "booking_enabled"
+          "observed_at",
+          "expires_at",
+          "jurisdiction_policy_ref",
+          "handoff_url"
         ],
         "properties": {
           "schema_version": {
+            "type": "string",
             "const": "doobr-presence/v1"
           },
           "region_id": {
@@ -1385,13 +1528,31 @@
             "pattern": "^[a-z0-9-]{2,64}$"
           },
           "status": {
-            "const": "UNKNOWN"
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "LIMITED",
+              "UNAVAILABLE",
+              "UNKNOWN"
+            ],
+            "description": "RM02 always returns UNKNOWN; no approved live availability projection."
           },
-          "checkout_enabled": {
-            "const": false
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
           },
-          "booking_enabled": {
-            "const": false
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "jurisdiction_policy_ref": {
+            "type": "string",
+            "description": "UNVERIFIED means no approved policy; never an authorization reference."
+          },
+          "handoff_url": {
+            "type": "string",
+            "format": "uri",
+            "const": "https://doobr.420integrated.org/coverage"
           }
         }
       },
@@ -1401,9 +1562,7 @@
         "required": [
           "order_id",
           "state",
-          "revision",
-          "receipt_status",
-          "wallet_consent_active"
+          "version"
         ],
         "properties": {
           "order_id": {
@@ -1411,6 +1570,7 @@
             "format": "uuid"
           },
           "state": {
+            "type": "string",
             "enum": [
               "DRAFT",
               "ELIGIBILITY_PENDING",
@@ -1432,15 +1592,9 @@
               "DISPUTED"
             ]
           },
-          "revision": {
+          "version": {
             "type": "integer",
             "minimum": 0
-          },
-          "receipt_status": {
-            "const": "NOT_VERIFIED"
-          },
-          "wallet_consent_active": {
-            "type": "boolean"
           }
         }
       },
@@ -1659,6 +1813,75 @@
                 }
               }
             }
+          }
+        }
+      },
+      "ConsumerOrderView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_id",
+          "state",
+          "revision",
+          "receipt_status",
+          "wallet_consent_active"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "enum": [
+              "DRAFT",
+              "ELIGIBILITY_PENDING",
+              "ELIGIBLE",
+              "RETAILER_READY",
+              "OFFERED",
+              "ASSIGNED",
+              "PICKED_UP",
+              "IN_TRANSIT",
+              "HANDOFF_PENDING",
+              "DELIVERED",
+              "CLOSED",
+              "DELIVERY_FAILED",
+              "RETURN_REQUIRED",
+              "RETURNED",
+              "RECONCILED",
+              "CANCELLED",
+              "EXPIRED",
+              "DISPUTED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipt_status": {
+            "const": "NOT_VERIFIED"
+          },
+          "wallet_consent_active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateDeliveryRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "retailer_id",
+          "prepaid_retailer_order_ref",
+          "compliance_decision_ref"
+        ],
+        "properties": {
+          "retailer_id": {
+            "type": "string"
+          },
+          "prepaid_retailer_order_ref": {
+            "type": "string"
+          },
+          "compliance_decision_ref": {
+            "type": "string"
           }
         }
       }

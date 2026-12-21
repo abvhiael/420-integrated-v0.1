@@ -4,10 +4,9 @@ The process operator supplies canonical verifier/transport implementations, neve
 request JSON or proxy trust flags. No regulated transaction route is enabled.
 """
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from http import HTTPStatus
 from importlib import import_module
-from io import BytesIO
 import json
 import os
 import re
@@ -26,7 +25,7 @@ from .mobile_replay_api import ReplayRequest, handle_replay
 from .mobile_replay_storage import PostgresReplayLedger
 from .session_store import PostgresSessionStore
 from .mobile_offline import MAX_ITEMS
-from .runtime_contract import ORDER_STATES, CASE_FIELDS, EVENT_TYPES, validate_event
+from .runtime_contract import ORDER_STATES, CASE_FIELDS
 
 MAX_BODY = 8192
 UUID_PATTERN = r"[0-9a-fA-F-]{36}"
@@ -178,6 +177,7 @@ def route(method, path, component):
         for pattern, name in [
             (rf"/v1/public/regions/({REGION_PATTERN})/presence", "presence"),
             (rf"/v1/orders/({UUID_PATTERN})", "consumer"),
+            (rf"/v1/orders/({UUID_PATTERN})/view", "consumer_view"),
             (rf"/v1/retailers/({UUID_PATTERN})/orders/({UUID_PATTERN})", "retailer"),
         ]:
             match = re.fullmatch(pattern, path)
@@ -231,21 +231,29 @@ def make_app(config, deps, *, clock=now, draining=None):
             if draining.is_set():
                 raise RequestError(503, "UNAVAILABLE")
             if name == "disabled" or name == "case" and args["action"] in {"approve", "execute"}:
+                bearer(env)
                 raise RequestError(403, "OPERATION_DISABLED")
             if name == "presence":
                 # No commercial availability claim before separately approved projection wiring.
+                observed = clock()
                 return response(start, 200, {"schema_version": "doobr-presence/v1",
                     "region_id": args["ids"][0], "status": "UNKNOWN",
-                    "checkout_enabled": False, "booking_enabled": False})
+                    "observed_at": observed.isoformat(),
+                    "expires_at": (observed + timedelta(seconds=30)).isoformat(),
+                    "jurisdiction_policy_ref": "UNVERIFIED",
+                    "handoff_url": "https://doobr.420integrated.org/coverage"})
             token = bearer(env)
             at = clock()
             tenant = config.tenant_id  # server-owned; never trust tenant headers or JSON
-            if name == "consumer":
+            if name in {"consumer", "consumer_view"}:
                 result = asdict(read_own_order(connect=deps.connect, identity_issuer=deps.issuer,
                     session_store=store, signed_token=token, tenant_id=tenant,
                     order_id=uid(args["ids"][0]), at=at))
                 if result["state"] not in ORDER_STATES or type(result["revision"]) is not int or result["revision"] < 0:
                     raise Denied("invalid projection")
+                if name == "consumer":
+                    result = {"order_id": result["order_id"], "state": result["state"],
+                              "version": result["revision"]}
             elif name == "retailer":
                 result = asdict(read_retailer_order(connect=deps.connect, issuer=deps.issuer,
                     store=store, token=token, tenant_id=tenant, retailer_id=uid(args["ids"][0]),
@@ -323,10 +331,17 @@ def run(config, deps, stop=None):
             stop.wait(config.poll_seconds)
         return
     app = make_app(config, deps, draining=stop)
+    instance, started = str(uuid4()), now()
+    next_heartbeat = started
     with make_server(config.bind, config.port, app, server_class=BoundedServer,
                      handler_class=QuietHandler) as server:
         server.timeout = 0.5
         while not stop.is_set():
+            at = now()
+            if at >= next_heartbeat:
+                heartbeat(connect=deps.connect, tenant_id=config.tenant_id, instance_id=instance,
+                          role="API", started_at=started, at=at)
+                next_heartbeat = at + timedelta(seconds=config.poll_seconds)
             server.handle_request()
 
 def main():

@@ -46,7 +46,7 @@ Historical Governance deployment audit 38348251961 and 420Hz GCA 38348252647 fai
 |---|---|---|
 | RM01 — CLOSED on integration of this record into main | pinned inventory, ancestry, source continuity, exceptions and register; documentation integrity only | R01, R05.10 |
 | RM02 — CLOSED (31/31 focused tests; see DOOBR-RM02-RUNTIME.md) | unified authenticated API, schemas, runtime/config; route and contract tests | R01.7, R02, R03.7/9 |
-| RM03 | migrations, PostGIS, restricted roles, RLS, isolated restore; real PostgreSQL | R02.1/12, R05.6 |
+| RM03 — CLOSED (10 distinct focused tests passed; see DOOBR-RM03-PERSISTENCE.md) | migrations, PostGIS, restricted roles, RLS, isolated restore; real PostgreSQL | R02.1/12, R05.6 |
 | RM04 | Identity/Verify/Registry/Wallet session and device authority; auth and revocation tests | R02.2, R04.2/5/6 |
 | RM05 | synthetic lifecycle state integrity, concurrency, fail-closed transitions | R02.3–10, R05.1/3/5 |
 | RM06 | canonical Compliance stage enforcement and recovery; fail-closed interface tests | R01.4, R04.7, R05.5 |
@@ -102,3 +102,7 @@ RM02 is the next authorized roadmap stage when assigned. RM02–RM16, R05.10 and
 ## RM02 acceptance register update — 2026-12-21
 
 RM02 formally closed on integration of its qualified runtime and API contracts into main. Exact executable candidate 189a739c368f44f25cf4c9dcff19e34992c0e8dd passed 31/31 focused tests; archived evidence verified. Three intervening main commits reconciled without dependency changes. See DOOBR-RM02-RUNTIME.md and doobr-rm02-evidence/manifest.json. RM03 is next; remaining operational boundaries and historical RM01-E01 exception unchanged.
+
+## RM03 acceptance register and roadmap update — 2026-12-21
+
+RM03 is CLOSED on integration of this record into main. Final executable candidate d5b28868f54cb370d9f9774aeb359957748061ff; six successful real PostgreSQL tests from run 50894708764 retained, recovery client incompatibility corrected, run 50895170987 passed five focused tests (one repeated transaction fixture, four additional distinct successes), ten distinct passing tests total. Evidence archive independently verified by original job extract and Git blob comparison. See DOOBR-RM03-PERSISTENCE.md and doobr-rm03-evidence/manifest.json. No new live deployment or provider certification. Hosted database provisioning, provider recovery/PITR, operational credentials and independently approved environment remain open under the existing operational acceptance roadmap (R06 and RM14/RM15 where applicable); this is not a waiver of those obligations. RM01-E01 unchanged. RM04 is next; RM05–RM16 remain open. All regulated operations remain disabled.

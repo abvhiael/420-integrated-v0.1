@@ -1,0 +1,128 @@
+name: GO-4 isolated integration qualification
+on:
+  push:
+    branches: ['qualification/go4-integration']
+    paths: ['request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: go4-isolated-integration
+  cancel-in-progress: false
+env:
+  CANDIDATE: '7e01da8d6fa210c326c8ef7792d9f841013edb2d'
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Verify immutable candidate and compile serving service
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go4
+          git rev-parse HEAD | tee qualification/go4/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          go build -o /tmp/go4-social ./cmd/bong-goggles-social 2>&1 | tee qualification/go4/build.log
+          go test -c -tags account420_integration -o /tmp/go4-integration ./services/bong-goggles-account-social 2>&1 | tee qualification/go4/compile-test.log
+      - name: Real PostgreSQL worker concurrency and timed recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd services/bong-goggles-account-social
+          /usr/bin/time -v -o ../../qualification/go4/backend-postgres-memory.txt /tmp/go4-integration -test.v -test.run '^TestGO4PostgresHumanBotConcurrency$' -test.timeout=5m 2>&1 | tee ../../qualification/go4/postgres.log
+          grep -q '^--- PASS: TestGO4PostgresHumanBotConcurrency ' ../../qualification/go4/postgres.log
+          for level in easy medium hard; do grep -q "dedicated sweep completed level=$level" ../../qualification/go4/postgres.log; done
+      - name: Measure non-race native engine memory through one complete hard match
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd services/bong-goggles-account-social
+          /usr/bin/time -v -o ../../qualification/go4/backend-match-memory.txt /tmp/go4-integration -test.v -test.run '^TestGO4NativeMatches$/^\[hard_medium\]$' -test.timeout=3m 2>&1 | tee ../../qualification/go4/memory-match.log
+          grep -q 'finished score levels=\[hard medium\]' ../../qualification/go4/memory-match.log
+      - name: Hash backend qualification evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go4
+          cd qualification/go4
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go4-backend-integration-evidence
+          path: qualification/go4/
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify immutable candidate
+        run: |
+          mkdir -p qualification/go4
+          git rev-parse HEAD | tee qualification/go4/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+      - name: Build actual frontend candidate and install browser fixture
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build 2>&1 | tee ../../qualification/go4/web-build.log
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Actual Chromium worker, pacing, responsiveness and peak process memory
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 test/go4-measure-rss.py ../../qualification/go4/browser-memory.json -- node test/go-bot-browser.mjs 2>&1 | tee ../../qualification/go4/browser.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('../../qualification/go4')
+          rows=[]
+          for line in (p/'browser.log').read_text().splitlines():
+              try: row=json.loads(line)
+              except ValueError: continue
+              if 'level' in row: rows.append(row)
+          assert len(rows)==6
+          assert {(r['level'],r['human']) for r in rows}=={(l,c) for l in ['easy','medium','hard'] for c in ['1','2']}
+          assert all(r['replyMs']>=1400 and r['maxGap']<200 for r in rows)
+          memory=json.loads((p/'browser-memory.json').read_text())
+          assert memory['exit_code']==0 and memory['peak_chromium_rss_kib']>0 and memory['samples']>0
+          (p/'browser-scenarios.json').write_text(json.dumps(rows,indent=2)+'\n')
+          PY
+      - name: Hash browser qualification evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go4
+          cd qualification/go4
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go4-chromium-integration-evidence
+          path: qualification/go4/

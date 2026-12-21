@@ -1,0 +1,15 @@
+2026-12-21T22:00:10.2402339Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T22:00:10.2402976Z [36;1m  python -m unittest discover -s doobr/storage/tests -p "test_pg_${suite}.py" -v[0m
+2026-12-21T22:00:10.2403497Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T22:00:10.8259055Z test_atomic_pickup_replay_and_handoff_rejection (test_pg_custody.PG.test_atomic_pickup_replay_and_handoff_rejection) ... ok
+2026-12-21T22:00:10.8270745Z Ran 1 test in 0.390s
+2026-12-21T22:00:10.8271396Z OK
+2026-12-21T22:00:11.6489283Z test_0_private_capacity_matching (test_pg_dispatch.Tests.test_0_private_capacity_matching) ... ok
+2026-12-21T22:00:11.8572797Z test_actual_capacity_conflict_reassignment_and_replay (test_pg_dispatch.Tests.test_actual_capacity_conflict_reassignment_and_replay) ... ok
+2026-12-21T22:00:11.8573697Z test_authority_cross_tenant_denial (test_pg_dispatch.Tests.test_authority_cross_tenant_denial) ... ok
+2026-12-21T22:00:11.9572625Z test_parallel_courier_capacity_acceptance (test_pg_dispatch.Tests.test_parallel_courier_capacity_acceptance) ... ok
+2026-12-21T22:00:11.9589517Z Ran 4 tests in 0.967s
+2026-12-21T22:00:11.9590555Z OK
+2026-12-21T22:00:12.9182734Z test_grant_sample_revoke_replay_and_no_resurrection (test_pg_tracking.TestTrackingPostgres.test_grant_sample_revoke_replay_and_no_resurrection) ... ok
+2026-12-21T22:00:12.9210034Z Ran 1 test in 0.789s
+2026-12-21T22:00:12.9210649Z OK

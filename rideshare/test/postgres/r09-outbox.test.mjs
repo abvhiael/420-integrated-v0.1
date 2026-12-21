@@ -7,7 +7,7 @@ import {createNotificationConsentAuthority} from '../../src/communication-member
 import {createTrip} from '../../src/trip.mjs';
 test('transactional outbox persists, retries same key, suppresses withdrawn consent and duplicate enqueue',async()=>{const pool=createDatabasePool({connectionString:process.env.LIFTD_DATABASE_URL});let now=100,received=[],fault=true;
  try{await migrate(pool);const account='r09_rider_'+process.pid,tripId='r09_trip_'+process.pid;
- const prefs=createPostgresRiderPreferenceStore(pool);await prefs.write(account,0,{tripNotifications:true,contactMethod:'email'});
+ const prefs=createPostgresRiderPreferenceStore(pool);await prefs.compareAndSwap(account,0,{tripNotifications:true,contactMethod:'email'});
  const provider={publish:async p=>{received.push(p);if(fault)throw Error('offline');return {status:'delivered',deliveryId:'receipt1'}}};
  const box=createNotificationOutbox({pool,provider,clock:()=>now});
  const store=createPostgresTripStore(pool,{onTransition:box.enqueue});
@@ -19,5 +19,5 @@ test('transactional outbox persists, retries same key, suppresses withdrawn cons
  now+=10;fault=false;await box.runOnce();assert.equal(received.length,2);assert.equal(received[0].commandId,received[1].commandId);
  assert.equal((await pool.query('SELECT status FROM liftd.communication_outbox WHERE trip_id=$1',[tripId])).rows[0].status,'delivered');
  const second={...trip,id:tripId+'_2'};await store.execute({actorId:account,commandId:'create2',tripId:second.id,action:'create',request:{},guard:async()=>{}},async()=>second);
- await prefs.write(account,1,{tripNotifications:false,contactMethod:'email'});await box.runOnce();assert.equal(received.length,2);assert.equal((await pool.query('SELECT status FROM liftd.communication_outbox WHERE trip_id=$1',[second.id])).rows[0].status,'suppressed');
+ await prefs.compareAndSwap(account,1,{tripNotifications:false,contactMethod:'email'});await box.runOnce();assert.equal(received.length,2);assert.equal((await pool.query('SELECT status FROM liftd.communication_outbox WHERE trip_id=$1',[second.id])).rows[0].status,'suppressed');
  }finally{await pool.end()}});

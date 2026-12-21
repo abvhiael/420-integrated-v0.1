@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime,timedelta,timezone
 from doobr.storage.tests.lifecycle_fixture import fixture_database, remove_fixture_role
+from doobr.storage.crypto import encrypt_field
 from doobr.custody import apply_custody
 from doobr.order_commands import run_command
 from uuid import uuid4
@@ -50,7 +51,7 @@ class PG(unittest.TestCase):
    action=action,expected_revision=revision,package_seal_ref='sealed',
    issuer_evidence_ref='verified-retailer-custody',recipient_id_ref='verified-id',
    recipient_name_ref='verified-name',signature_ref='verified-signature',
-   authority=authority or Approve(),encrypt=lambda **kw:(b'e'*48,'key-v1'))
+   authority=authority or Approve(),encrypt=lambda **kw:(encrypt_field(key=bytes(range(32)),tenant_id=kw["tenant_id"],order_id=kw["order_id"],purpose="custody",plaintext=b"synthetic fixture"),'key-v1'))
   return apply_custody(**(args|override))
  def test_atomic_pickup_replay_and_handoff_rejection(self):
   cmd='00000000-0000-4000-8000-000000004011'

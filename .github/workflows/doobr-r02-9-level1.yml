@@ -45,7 +45,7 @@ jobs:
           python3 -m py_compile doobr/custody.py doobr/storage/tests/test_custody.py
           python3 -m unittest discover -s doobr/storage/tests -p test_custody.py -v
       - name: Install scoped PostgreSQL dependencies
-        run: python -m pip install 'psycopg[binary]==3.2.4'
+        run: python -m pip install 'psycopg[binary]==3.2.4' 'cryptography==44.0.3'
       - name: Certificate-verified PostgreSQL and SCRAM channel binding
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}

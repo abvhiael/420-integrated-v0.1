@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime,timedelta,timezone
 from doobr.storage.tests.lifecycle_fixture import fixture_database, remove_fixture_role
+from doobr.storage.crypto import encrypt_field
 from doobr.auth import Denied,Session,Grant,VerifiedPrincipal
 from doobr.tracking import permission_change,record_location
 T="00000000-0000-4000-8000-000000003001"
@@ -48,7 +49,7 @@ class TestTrackingPostgres(unittest.TestCase):
    tenant_id=T,order_id=O,permission_id=P)
  def sample(self,seq,observed,**override):
   args=self.shared()|dict(sequence=seq,observed_at=observed,latitude=49.3,longitude=-122.7,
-   encrypt=lambda **kw:(b'x'*48,'key-v1'),geofence=Authority(),at=datetime.now(timezone.utc))
+   encrypt=lambda **kw:(encrypt_field(key=bytes(range(32)),tenant_id=kw["tenant_id"],order_id=kw["order_id"],purpose="location",plaintext=b"synthetic fixture"),'key-v1'),geofence=Authority(),at=datetime.now(timezone.utc))
   return record_location(**(args|override))
  def test_grant_sample_revoke_replay_and_no_resurrection(self):
   now=datetime.now(timezone.utc)

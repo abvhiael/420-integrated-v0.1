@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .lifecycle_integrity import require_current
 
 def _uuid(value):
     try: return str(UUID(value))
@@ -48,6 +49,8 @@ def offer(*, connect, issuer, store, token, tenant_id, order_id, courier_id, off
                     if eligibility.approve(tenant_id=tenant_id,order_id=order_id,courier_id=courier_id,
                                            actor_id=actor,region_id=region,at=at) is not True:
                         raise Denied("dispatch eligibility not verified")
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("OPERATOR","TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
                     c.execute("""INSERT INTO doobr_private.dispatch_offers
                       (tenant_id,offer_id,order_id,courier_id,region_id,requested_units,offered_at,expires_at,state)
                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,'OFFERED')""",
@@ -86,11 +89,16 @@ def decide(*, connect, issuer, store, token, tenant_id, order_id, offer_id,
                     item=c.fetchone()
                     if not item or str(item[0])!=courier_id or item[4]!="OFFERED":
                         raise Denied("offer not owned or already decided")
+                    if str(item[1])!=str(order[1]):raise Denied("offer region mismatch")
                     valid=accept and item[3]>at
                     if valid:
+                        c.execute("""SELECT state FROM doobr_private.actors WHERE tenant_id=%s
+                            AND actor_id=%s AND kind='COURIER'""",(tenant_id,courier_id))
+                        if c.fetchone()!=("ACTIVE",):raise Denied("courier inactive")
                         c.execute("""SELECT capacity FROM doobr_private.courier_region_presence
                            WHERE tenant_id=%s AND courier_id=%s AND region_id=%s
-                           AND expires_at>%s""",(tenant_id,courier_id,str(item[1]),at))
+                           AND expires_at>%s AND updated_at<=%s AND eligibility_verified_at<=%s
+                           FOR UPDATE""",(tenant_id,courier_id,str(item[1]),at,at,at))
                         row=c.fetchone()
                         if not row:raise Denied("courier presence expired")
                         c.execute("""SELECT COALESCE(sum(reserved_units),0) FROM doobr_private.dispatch_assignments
@@ -103,6 +111,8 @@ def decide(*, connect, issuer, store, token, tenant_id, order_id, offer_id,
                           (tenant_id,order_id,courier_id,offer_id,reserved_units,state)
                           VALUES(%s,%s,%s,%s,%s,'ACTIVE')""",
                           (tenant_id,order_id,courier_id,offer_id,item[2]))
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("COURIER","ACCEPT_OFFER","order:"+order_id),actor=courier_id,at=at)
                     c.execute("""UPDATE doobr_private.dispatch_offers SET state=%s,decided_at=%s
                          WHERE tenant_id=%s AND offer_id=%s""",
                          ("ACCEPTED" if valid else "DECLINED" if not accept else "EXPIRED",at,tenant_id,offer_id))
@@ -144,6 +154,8 @@ def release_assignment(*, connect, issuer, store, token, tenant_id, order_id,
                     if eligibility.approve(tenant_id=tenant_id,order_id=order_id,
                         courier_id=str(assigned[0]),actor_id=actor,reason=reason,at=at) is not True:
                         raise Denied("independent release authority denied")
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("OPERATOR","TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
                     c.execute("""UPDATE doobr_private.dispatch_assignments
                         SET state='RELEASED',released_at=%s
                         WHERE tenant_id=%s AND order_id=%s AND state='ACTIVE'""",

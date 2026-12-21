@@ -64,6 +64,7 @@ class RM03(unittest.TestCase):
         cls.readonly=staticmethod(runtime_connector(dsn(user="doobr_ci_readonly"),NAME,readonly=True))
         with connect_checked(dsn(),NAME) as db, db.cursor() as c:
             c.execute("INSERT INTO doobr_private.tenants(tenant_id,label) VALUES(%s,'synthetic'),(%s,'other')",(T,OTHER))
+            c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended) VALUES(%s,false)",(T,))
             for actor,identity,kind in ((ACTOR,"synthetic:consumer","CONSUMER"),(RETAILER,"synthetic:retailer","RETAILER")):
                 c.execute("INSERT INTO doobr_private.actors(tenant_id,actor_id,identity_ref,kind,state) VALUES(%s,%s,%s,%s,'ACTIVE')",(T,actor,identity,kind))
             c.execute("""INSERT INTO doobr_private.service_regions(tenant_id,region_id,region_code,country_code,province_code,municipality_ref,boundary,policy_ref)

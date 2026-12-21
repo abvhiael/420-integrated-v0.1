@@ -41,3 +41,6 @@ GRANT INSERT ON doobr_private.wallet_consent_nonces TO doobr_runtime;
 
 GRANT INSERT ON doobr_private.wallet_consent_refs TO doobr_identity_writer;
 GRANT UPDATE (issuer_ref,consent_ref,expires_at) ON doobr_private.wallet_consent_refs TO doobr_identity_writer;
+
+-- RM05: lifecycle_control and lifecycle_history are owner-managed/trigger-written only.
+GRANT SELECT ON doobr_private.lifecycle_history,doobr_private.lifecycle_control TO doobr_readonly;

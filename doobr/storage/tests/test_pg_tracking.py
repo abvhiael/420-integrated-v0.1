@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime,timedelta,timezone
-import psycopg
+from doobr.storage.tests.lifecycle_fixture import fixture_database, remove_fixture_role
+from doobr.storage.crypto import encrypt_field
 from doobr.auth import Denied,Session,Grant,VerifiedPrincipal
 from doobr.tracking import permission_change,record_location
 T="00000000-0000-4000-8000-000000003001"
@@ -11,8 +12,6 @@ REG="00000000-0000-4000-8000-000000003005"
 O="00000000-0000-4000-8000-000000003006"
 F="00000000-0000-4000-8000-000000003007"
 P="00000000-0000-4000-8000-000000003008"
-DSN="host=localhost dbname=doobr_r02_8 user=postgres password=ci-only-password"
-USER_DSN="host=localhost dbname=doobr_r02_8 user=doobr_r028_user password=ci-only-password"
 class Issuer:
  def verify(self,token,now):return VerifiedPrincipal("issuer","subject","doobr-api","signed",now+timedelta(minutes=5))
  def is_revoked(self,*a):return False
@@ -26,14 +25,11 @@ class Reject:
 class TestTrackingPostgres(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.admin=psycopg.connect(DSN,autocommit=True)
-  with cls.admin.cursor() as c:
-   c.execute("CREATE ROLE doobr_r028_user LOGIN PASSWORD 'ci-only-password' NOSUPERUSER NOBYPASSRLS")
-   c.execute("GRANT USAGE ON SCHEMA doobr_private TO doobr_r028_user")
-   c.execute("GRANT SELECT ON doobr_private.delivery_orders,doobr_private.dispatch_assignments,doobr_private.location_permissions,doobr_private.location_samples TO doobr_r028_user")
-   c.execute("GRANT INSERT, UPDATE ON doobr_private.location_permissions TO doobr_r028_user")
-   c.execute("GRANT INSERT ON doobr_private.location_samples TO doobr_r028_user")
+  cls.admin,cls.connect=fixture_database("doobr_r02_8","doobr_r028_user")
+  with cls.admin.transaction(),cls.admin.cursor() as c:
+   c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(T,))
    c.execute("INSERT INTO doobr_private.tenants(tenant_id,label) VALUES(%s,'test')",(T,))
+   c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended) VALUES(%s,false)",(T,))
    for ident,kind in ((C,"COURIER"),(B,"CONSUMER"),(RETAIL,"RETAILER")):
     c.execute("INSERT INTO doobr_private.actors(tenant_id,actor_id,identity_ref,kind,state) VALUES(%s,%s,%s,%s,'ACTIVE')",(T,ident,kind+ident,kind))
    c.execute("""INSERT INTO doobr_private.service_regions(tenant_id,region_id,region_code,country_code,province_code,municipality_ref,boundary,policy_ref)
@@ -47,17 +43,13 @@ class TestTrackingPostgres(unittest.TestCase):
        VALUES(%s,%s,%s,%s,1,'ACTIVE')""",(T,O,C,F))
  @classmethod
  def tearDownClass(cls):
-  with cls.admin.cursor() as c:
-   c.execute("REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM doobr_r028_user")
-   c.execute("REVOKE USAGE ON SCHEMA doobr_private FROM doobr_r028_user")
-   c.execute("DROP ROLE doobr_r028_user")
-  cls.admin.close()
+  remove_fixture_role(cls.admin,"doobr_r028_user")
  def shared(self):
-  return dict(connect=lambda:psycopg.connect(USER_DSN),issuer=Issuer(),store=Store(),token="token",
+  return dict(connect=self.connect,issuer=Issuer(),store=Store(),token="token",
    tenant_id=T,order_id=O,permission_id=P)
  def sample(self,seq,observed,**override):
   args=self.shared()|dict(sequence=seq,observed_at=observed,latitude=49.3,longitude=-122.7,
-   encrypt=lambda **kw:(b'x'*48,'key-v1'),geofence=Authority(),at=datetime.now(timezone.utc))
+   encrypt=lambda **kw:(encrypt_field(key=bytes(range(32)),tenant_id=kw["tenant_id"],order_id=kw["order_id"],purpose="location",plaintext=b"synthetic fixture"),'key-v1'),geofence=Authority(),at=datetime.now(timezone.utc))
   return record_location(**(args|override))
  def test_grant_sample_revoke_replay_and_no_resurrection(self):
   now=datetime.now(timezone.utc)

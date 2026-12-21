@@ -10,6 +10,7 @@ import json
 from typing import Protocol
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .lifecycle_integrity import SPECIALIZED, require_current, require_assignment
 
 # Only narrowly defined edges. Explicitly no rewind from a terminal state.
 EDGES={
@@ -63,6 +64,8 @@ def run_command(*, connect, identity_issuer, session_store, signed_token: str,
         or expected_revision<1 or not isinstance(evidence_ref,str)
         or len(evidence_ref)>256 or not evidence_ref or action not in {*EDGES,"CANCEL","EXPIRE"}):
         raise Denied("invalid order command")
+    if action in SPECIALIZED:
+        raise Denied("specialized lifecycle evidence handler required")
     tenant_id,order_id,command_id=map(_id,(tenant_id,order_id,command_id))
     role=EDGES[action][2] if action in EDGES else ("CONSUMER" if action=="CANCEL" else "OPERATOR")
     # R02.2 independent signed issuer, nonrevoked session and order-specific grant.
@@ -85,6 +88,10 @@ def run_command(*, connect, identity_issuer, session_store, signed_token: str,
                     if row is None:
                         raise Denied("order not found")
                     consumer,retailer,state,revision=row
+                    if role=="CONSUMER" and str(consumer)!=actor_id:
+                        raise Denied("consumer does not own order")
+                    if role=="RETAILER" and str(retailer)!=actor_id:
+                        raise Denied("retailer does not own order")
                     c.execute("""SELECT order_id,actor_id,action,target_state,request_digest,expected_revision,applied_revision
                                    FROM doobr_private.order_commands
                                   WHERE tenant_id=%s AND command_id=%s""",(tenant_id,command_id))
@@ -110,12 +117,16 @@ def run_command(*, connect, identity_issuer, session_store, signed_token: str,
                     else:
                         source,target,_=EDGES[action]
                         if state!=source:raise Denied("illegal order transition")
+                    if role=="COURIER":
+                        require_assignment(c,tenant_id,order_id,actor_id)
                     # The evidence source must be independently authorized, fresh,
                     # specific to this actor/order/action/previous state.
                     if evidence_authority.approve(tenant_id=tenant_id,order_id=order_id,
                            actor_id=actor_id,action=action,state=state,
                            evidence_ref=evidence_ref,at=at) is not True:
                         raise Denied("canonical transition evidence rejected")
+                    require_current(issuer=identity_issuer,store=session_store,token=signed_token,
+                        tenant=tenant_id,permission=Permission(role,"TRANSITION_ORDER","order:"+order_id),actor=actor_id,at=at)
                     c.execute("""UPDATE doobr_private.delivery_orders
                                    SET state=%s,revision=revision+1,updated_at=now()
                                  WHERE tenant_id=%s AND order_id=%s AND revision=%s AND state=%s

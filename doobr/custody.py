@@ -1,9 +1,11 @@
 """R02.9 atomic regulated custody handoff linked to R02.6 order command receipts."""
 from datetime import datetime,timedelta,timezone
 from hashlib import sha256
+import json
 from uuid import UUID
 from .auth import Denied,Permission,authorize
 from .order_commands import command_digest
+from .lifecycle_integrity import require_current
 
 EDGES={"PICKUP":("ASSIGNED","PICKED_UP","PICKUP"),
        "DELIVER":("HANDOFF_PENDING","DELIVERED","HANDOFF")}
@@ -31,8 +33,8 @@ def apply_custody(*,connect,issuer,store,token,tenant_id,order_id,command_id,
         permission=Permission("COURIER","TRANSITION_ORDER","order:"+order_id),now=at)
     courier=uid(session.actor_id)
     # Digest includes the entire sensitive-proof reference set without leaking proof.
-    proof="|".join((package_seal_ref,issuer_evidence_ref,recipient_id_ref or "",
-        recipient_name_ref or "",signature_ref or "",evidence_id))
+    proof=json.dumps([package_seal_ref,issuer_evidence_ref,recipient_id_ref,
+        recipient_name_ref,signature_ref,evidence_id,retention_seconds],separators=(",",":"),ensure_ascii=True)
     digest=command_digest(tenant_id,order_id,courier,action,expected_revision,
                           sha256(proof.encode()).hexdigest())
     try:
@@ -70,11 +72,13 @@ def apply_custody(*,connect,issuer,store,token,tenant_id,order_id,command_id,
                         action=action,proof_ref=proof,evidence_id=evidence_id)
                     if not isinstance(encrypted,bytes) or len(encrypted)<=28 or not isinstance(key,str) or not key:
                         raise Denied("authenticated custody encryption unavailable")
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("COURIER","TRANSITION_ORDER","order:"+order_id),actor=courier,at=at)
                     c.execute("""INSERT INTO doobr_private.custody_evidence(tenant_id,evidence_id,order_id,
-                        evidence_type,evidence_ciphertext,key_version,recorded_at,retention_until)
-                        VALUES(%s,%s,%s,%s,%s,%s,%s,%s)""",
+                        evidence_type,evidence_ciphertext,key_version,recorded_at,retention_until,command_ref)
+                        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                         (tenant_id,evidence_id,order_id,kind,encrypted,key,at,
-                        at+timedelta(seconds=retention_seconds)))
+                        at+timedelta(seconds=retention_seconds),command_id))
                     c.execute("""UPDATE doobr_private.delivery_orders SET state=%s,revision=revision+1,
                         updated_at=now() WHERE tenant_id=%s AND order_id=%s AND state=%s AND revision=%s
                         RETURNING revision""",(destination,tenant_id,order_id,origin,expected_revision))

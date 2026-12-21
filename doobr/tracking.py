@@ -2,6 +2,7 @@
 from datetime import datetime,timedelta,timezone
 from uuid import UUID
 from .auth import Denied,Permission,authorize
+from .lifecycle_integrity import require_current
 
 ACTIVE=frozenset({"ASSIGNED","PICKED_UP","IN_TRANSIT","HANDOFF_PENDING","DELIVERY_FAILED","RETURN_REQUIRED"})
 def uid(value):
@@ -25,7 +26,7 @@ def permission_change(*,connect,issuer,store,token,tenant_id,order_id,
                     c.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
                     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
                     c.execute("""SELECT state FROM doobr_private.delivery_orders WHERE tenant_id=%s
-                                 AND order_id=%s""",(tenant_id,order_id))
+                                 AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     row=c.fetchone()
                     if not row or row[0] not in ACTIVE:raise Denied("tracking not allowed in order state")
                     c.execute("""SELECT 1 FROM doobr_private.dispatch_assignments WHERE tenant_id=%s
@@ -34,6 +35,8 @@ def permission_change(*,connect,issuer,store,token,tenant_id,order_id,
                     if authority.approve(tenant_id=tenant_id,order_id=order_id,courier_id=courier,
                         permission_id=permission_id,grant=grant,at=at) is not True:
                         raise Denied("independent location permission denied")
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("COURIER","MANAGE_LOCATION","order:"+order_id),actor=courier,at=at)
                     c.execute("""SELECT permission_id,state FROM doobr_private.location_permissions
                                  WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     prior=c.fetchone()
@@ -74,7 +77,7 @@ def record_location(*,connect,issuer,store,token,tenant_id,order_id,permission_i
                     c.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
                     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
                     c.execute("""SELECT state,region_id FROM doobr_private.delivery_orders
-                        WHERE tenant_id=%s AND order_id=%s""",(tenant_id,order_id))
+                        WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     order=c.fetchone()
                     if not order or order[0] not in ACTIVE:raise Denied("tracking state not active")
                     c.execute("""SELECT 1 FROM doobr_private.dispatch_assignments
@@ -96,6 +99,8 @@ def record_location(*,connect,issuer,store,token,tenant_id,order_id,permission_i
                                           tenant_id=tenant_id,order_id=order_id,sequence=sequence)
                     if not isinstance(encrypted,bytes) or len(encrypted)<=28 or not key:
                         raise Denied("authenticated location encryption required")
+                    require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+                        permission=Permission("COURIER","WRITE_LOCATION","order:"+order_id),actor=courier,at=at)
                     c.execute("""INSERT INTO doobr_private.location_samples
                         (tenant_id,order_id,sequence,courier_id,permission_id,ciphertext,
                          key_version,observed_at,retention_until)

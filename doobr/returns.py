@@ -1,9 +1,11 @@
 """R02.10 fail-closed failure/return transitions, deadline and replay controls."""
 from datetime import datetime,timedelta,timezone
 from hashlib import sha256
+import json
 from uuid import UUID
 from .auth import Denied,Permission,authorize
 from .order_commands import command_digest
+from .lifecycle_integrity import require_current
 EDGES={
  "FAIL_DELIVERY":("HANDOFF_PENDING","DELIVERY_FAILED","COURIER","FAILED"),
  "REQUIRE_RETURN":("DELIVERY_FAILED","RETURN_REQUIRED","OPERATOR","RETURN_REQUIRED"),
@@ -27,7 +29,7 @@ def transition_return(*,connect,issuer,store,token,tenant_id,order_id,command_id
  source,target,role,case_state=EDGES[action]
  actor=uuid(authorize(issuer=issuer,store=store,signed_token=token,tenant_id=tenant_id,
     permission=Permission(role,"TRANSITION_ORDER","order:"+order_id),now=at).actor_id)
- fingerprint=sha256("|".join((reason,policy_ref,str(deadline_at),proof_ref,event_id)).encode()).hexdigest()
+ fingerprint=sha256(json.dumps([reason,policy_ref,deadline_at.astimezone(timezone.utc).isoformat(),proof_ref,event_id,retention_seconds],separators=(",",":")).encode()).hexdigest()
  digest=command_digest(tenant_id,order_id,actor,action,expected_revision,fingerprint)
  try:
   with connect() as db:
@@ -73,6 +75,8 @@ def transition_return(*,connect,issuer,store,token,tenant_id,order_id,command_id
                             reason=reason,proof_ref=proof_ref,event_id=event_id)
      if not isinstance(ciphertext,bytes) or len(ciphertext)<=28 or not isinstance(key,str) or not key:
       raise Denied("encrypted return proof unavailable")
+     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
+        permission=Permission(role,"TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
      if action=="FAIL_DELIVERY":
       c.execute("""INSERT INTO doobr_private.return_cases(tenant_id,order_id,case_id,
           reason,carrier_policy_ref,deadline_at,opened_at,state)

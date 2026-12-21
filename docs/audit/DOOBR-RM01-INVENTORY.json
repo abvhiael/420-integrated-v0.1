@@ -12,7 +12,8 @@
     ".github": "3b93b9c99b419853994ee9f359c8e71425510913",
     "scripts": "f2a6a994445ef12bc811d01b5ee4b429f0f3b3ae",
     "tests": "225e567a34f7ffc2e884239bdc041100d69fe2b5",
-    "contracts": "62bd4b61ec70f8f7bc4f21a49129220589a82204"
+    "contracts": "62bd4b61ec70f8f7bc4f21a49129220589a82204",
+    "docs/audits/doobr": "f7049bfca2abab8d159aedb82918d9a8915b91db"
   },
   "files": [
     {
@@ -271,9 +272,39 @@
       "size": null
     },
     {
+      "path": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "blob": "d585159f3ad3238c06e7d0f80cc7407194c4aa31",
+      "size": null
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRouter420.sol",
+      "blob": "f4b8cef877207941e694cc1a81c622de7a3c44ba",
+      "size": null
+    },
+    {
       "path": "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol",
       "blob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb",
       "size": 947
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "blob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "size": null
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "blob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "size": null
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "size": null
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "blob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "size": null
     },
     {
       "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
@@ -304,6 +335,46 @@
       "path": "docs/audit/DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md",
       "blob": "c432c78e836bdd74f300ab45c7d54ad1bfc3dd79",
       "size": null
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-1-INVENTORY.md",
+      "blob": "b719281bc2b5de890e05c6cbb219a8667d2d3f0e",
+      "size": 9519
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-2-ARCHITECTURE.md",
+      "blob": "25955d0f2981491d7ddf68c775c194e7cdb3cba3",
+      "size": 5482
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-3-COMPATIBILITY.md",
+      "blob": "6e4ef8e61b7d5b225ecd835524c3e841de73bcf2",
+      "size": 4583
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-4-QUALIFICATION.md",
+      "blob": "632e61440f34875d8163f75a72adc1c2e706a9c6",
+      "size": 5714
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-5-INTEGRATION-BOUNDARIES.md",
+      "blob": "ae2b43a5f4237fac8c642982e2b25ecc3cb89fa6",
+      "size": 9055
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-6-CODE-DISPOSITION.md",
+      "blob": "a995d9b7d43b2173af4548dc678183578dccc86d",
+      "size": 5351
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-7-SECURITY.md",
+      "blob": "878693983357a4cb6029dbf3dec4de60275dfee0",
+      "size": 6130
+    },
+    {
+      "path": "docs/audits/doobr/DOOBR-AUDIT-8-OPERATIONS-USER-GUIDE.md",
+      "blob": "cdc7265819afeb476d0d909fbac42503bacedc2b",
+      "size": 8588
     },
     {
       "path": "docs/doobr/DOOBR-R01-1-INVENTORY-AND-GAPS.md",
@@ -1444,6 +1515,64 @@
       "path": "web/doobr/styles.css",
       "blob": "6e9eaba092b359339afcaaa5322b81c0ece35733",
       "size": 1758
+    }
+  ],
+  "canonicalSourceDelta": [
+    {
+      "path": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "historicalBlob": "918ed088a282a6be32d73fa2179c0d2b1cb3e674",
+      "currentBlob": "d585159f3ad3238c06e7d0f80cc7407194c4aa31",
+      "owner": "RM10",
+      "observation": "New error; behavioral source changed"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRouter420.sol",
+      "historicalBlob": "2caaccab1732a28dc4a8b0a1ba6880ad9c0810b9",
+      "currentBlob": "f4b8cef877207941e694cc1a81c622de7a3c44ba",
+      "owner": "RM10",
+      "observation": "Behavioral source changed; no declaration change detected"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "historicalBlob": "98061a3fed76b4caae040dec1f26ae3de698ecee",
+      "currentBlob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "owner": "RM07",
+      "observation": "New invoice and checkout declarations"
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "historicalBlob": "292333164b2958b6fb60291b9c4c9a20b515b34b",
+      "currentBlob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "owner": "RM07",
+      "observation": "New merchant location/role authority declarations"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "historicalBlob": "2c57d344e36995d17154a1553fc7aac24dc0d7d3",
+      "currentBlob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "owner": "RM07",
+      "observation": "New checkout/refund declarations"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "historicalBlob": "3341fa734911cc128791f24766718601829196db",
+      "currentBlob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "owner": "RM07",
+      "observation": "New invoice payment declarations"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "historicalBlob": "46d156e901db13eca1ee6bebcb78ae4cecd67595",
+      "currentBlob": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13",
+      "owner": "RM07",
+      "observation": "New compensation-related declarations; preserve DOOBr policy isolation"
+    },
+    {
+      "path": "contracts/src/system/CapabilityRegistry420.sol",
+      "historicalBlob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1",
+      "currentBlob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1",
+      "owner": "RM04/RM07",
+      "observation": "Identical blob"
     }
   ]
 }

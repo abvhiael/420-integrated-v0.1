@@ -3,7 +3,7 @@
 Date: 2026-12-21. Inspected main: `a2c7afe2128f1ae48535ca9546f66a54a56409c5`. Historical executable baseline: `621f9ba8f1fc97e3c3e79b39f21e806df89b9146`. This record supersedes stale merge-status statements only; original R01–R06 obligations remain authoritative. No regulated operation, settlement or public checkout authorization.
 
 ## Source inventory
-The companion DOOBR-RM01-INVENTORY.json enumerates 286 tracked blobs from complete selected Git subtrees and named cross-service boundaries, pinned to main. Application subtree doobr (including source, adapters, migration SQL, staging SQL, tests and backup/restore), public and private website, mobile iOS/Android, documentation, DOOBr workflows, scripts/browser tests and selected canonical authority contracts are included. No DOOBr-named Solidity source or deployment manifest was found in recursive contracts/deployments trees. No new contract or app catalogue entry is authorized. Full canonical service inventories are owned by those services; this manifest is not a claim of exhaustive content-level cross-monorepo review. Original audit documents remain in docs/audits/doobr. No deployed DOOBr service was visible in the connected Render inventory.
+The companion DOOBR-RM01-INVENTORY.json enumerates 300 tracked blobs from complete selected Git subtrees and named cross-service boundaries, pinned to main. Application subtree doobr (including source, adapters, migration SQL, staging SQL, tests and backup/restore), public and private website, mobile iOS/Android, documentation, DOOBr workflows, scripts/browser tests and selected canonical authority contracts are included. No DOOBr-named Solidity source or deployment manifest was found in recursive contracts/deployments trees. No new contract or app catalogue entry is authorized. Full canonical service inventories are owned by those services; this manifest is not a claim of exhaustive content-level cross-monorepo review. All eight original audit documents in docs/audits/doobr are included. No deployed DOOBr service was visible in the connected Render inventory.
 
 ## Merge reconciliation
 | PR | Base | Merge SHA | Date UTC | Ancestry to main |
@@ -67,3 +67,22 @@ RM01 changes only documentation and inventory under docs/audit. ResourceProtocol
 
 ## Frozen decisions
 Standalone replaceable non-Genesis app; BC/Vancouver baseline and three distinct carrier classifications retained; independent Compliance and retailer seller-of-record; Pay, Wallet and canonical developer vault retain financial and signature authority; no local escrow or new contract; no precise location or personal evidence in public projection; seven Travel methods remain disabled; all regulated activity disabled; website redesign last. RM01 is baseline documentation, not operational acceptance. Outstanding RM01 limitations: historical artifacts inaccessible and exhaustive canonical interface diff limited by scope and compare cap; explicitly assigned owner-specific impact reconciliation in RM04/06–10 and RM15. No testnet authorization or final R05.10 certification.
+
+## RM01 supplemental canonical contract comparison
+
+Exact historical/current source blobs and declaration screening for eight canonical contracts are recorded in the manifest. Seven changed; CapabilityRegistry420 is byte-identical. Source declaration screening is not compiled ABI or behavioral verification. Payment and Arbitration changes are assigned exclusively to their existing remediation owners, not new workstreams.
+
+| Contract | Owner | Observed change |
+|---|---|---|
+| ArbitrationCaseRegistry420.sol | RM10 | New error; behavioral source changed |
+| ArbitrationRouter420.sol | RM10 | Behavioral source changed; no declaration change detected |
+| InvoiceRegistry420.sol | RM07 | New invoice and checkout declarations |
+| MerchantRegistry420.sol | RM07 | New merchant location/role authority declarations |
+| PaymentRegistry420.sol | RM07 | New checkout/refund declarations |
+| PaymentRouter420.sol | RM07 | New invoice payment declarations |
+| DevelopmentCompensationVault420.sol | RM07 | New compensation-related declarations; preserve DOOBr policy isolation |
+| CapabilityRegistry420.sol | RM04/RM07 | Identical blob |
+
+The broader name-filtered contract tree screen found 201 historical and 239 current candidates (150 unchanged, 51 changed, 38 added, zero removed). This intentionally overinclusive screening contains unrelated game, bridge, resource and registry contracts; it does not establish DOOBr dependencies or authorize their tests. No application execution, contract deployment or financial activity is authorized by these observations.
+
+The first RM01 commit was verified on audit/doobr-rm01-reconciliation with zero associated Actions runs. No PR opened, to preserve existing protections and avoid redundant implementation qualification.

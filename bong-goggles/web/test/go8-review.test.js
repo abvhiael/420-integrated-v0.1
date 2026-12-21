@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {goReviewFrame,goReviewSGF} from '../core/go-review.js';
+import {goReviewFrame,goReviewSGF,decodeGoReviewJournal} from '../core/go-review.js';
 import {replay} from '../core/go-engine.js';
 const a=(type,actor,point)=>({type,actor,...(point===undefined?{}:{point})});
 test('GO8 replay captures, initial handicap, SGF pass and immutable record',()=>{
@@ -25,3 +25,5 @@ test('GO8 scoring freezes board, agreement is bilateral, resumed original positi
  const resumed=replay(config,[...history,a('confirm-start',1),a('confirm-place',2,180),a('confirm-end',1),a('resume',2)]);assert.deepEqual(resumed.board,f.board);assert.equal(resumed.phase,'active');
  assert.throws(()=>replay(config,[...final.history,a('place',1,0)]));
 });
+
+test('GO8 compact journal rejects invalid points, kinds, count and padding',()=>{const pack=words=>btoa(String.fromCharCode(...words.flatMap(n=>[n>>8,n&255])));assert.deepEqual(decodeGoReviewJournal(pack([2,(1<<13)|(1<<9),(2<<9)]),3),[a('place',1,1),a('pass',2),a('resign',1)]);for(const n of [0,362,1<<14,14<<9,(1<<9)|1])assert.throws(()=>decodeGoReviewJournal(pack([n]),1));assert.throws(()=>decodeGoReviewJournal(pack([2]),2))});

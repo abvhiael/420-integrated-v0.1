@@ -9,7 +9,7 @@ concurrency:
   group: go5-isolated-local
   cancel-in-progress: false
 env:
-  CANDIDATE: '85373f1a60e5bb141a0196871b72cbce2904afe0'
+  CANDIDATE: 'f418e1d34098d28e454b91872908f3352a36b1c4'
 jobs:
   worker:
     if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
@@ -70,8 +70,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node test/go5-browser.mjs 2>&1 | tee ../../qualification/go5/browser.log
+          GO5_REMAINING_ONLY=1 node test/go5-browser.mjs 2>&1 | tee ../../qualification/go5/browser.log
           grep -q '"scenario":"refresh-during-worker-request"' ../../qualification/go5/browser.log
+          grep -q '"scenario":"random-colour-handicap"' ../../qualification/go5/browser.log
       - name: Hash browser evidence
         if: always()
         run: |

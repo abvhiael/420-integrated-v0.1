@@ -41,6 +41,10 @@
     {
       "id": 50829784613,
       "result": "Android assembly and APK security audit PASS; emulator reaches driver screen, then fails locating off-screen Not confirmed online. iOS build PASS, entitlement verification PASS, simulator launch denied (FBSOpenApplicationServiceErrorDomain / FBProcessExit 64); UI not accepted."
+    },
+    {
+      "id": 50834709327,
+      "result": "Android emulator only, exact APK SHA-256 0ea258d1008b1668ee52fb7a9a422dca77cf5734125034c3a69a19c5534f079b; pending result. No rebuild."
     }
   ],
   "qualified_blob_ids": {

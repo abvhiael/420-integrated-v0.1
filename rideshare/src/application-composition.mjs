@@ -1,3 +1,6 @@
+import {createCanonicalMessengerProvider,createMessengerCipher} from './canonical-messenger-provider.mjs';
+import {createCanonicalMessengerWitness} from './canonical-messenger-witness.mjs';
+import {createCanonicalNotificationProvider,createNotificationOutbox} from './notification-outbox.mjs';
 import {createPrivateEvidenceVault} from './private-evidence-vault.mjs';
 import {createCanonicalFinancialOwner} from './canonical-financial-owner.mjs';
 import {createDispatchExpiryWorker} from './dispatch-expiry-worker.mjs';
@@ -77,7 +80,21 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const requestAuthority=ownerIdentity?createRequestAuthority(rawAuthenticator,pool):undefined;
  const authenticator=requestAuthority?.authenticator??rawAuthenticator;
  if(requestAuthority)pool=requestAuthority.pool;
- const tripStore=createPostgresTripStore(pool);
+ // Existing isolated rehearsals may omit the managed communications config;
+ // never fall back to unsigned/unencrypted legacy owner calls.
+ const unavailable=async()=>{throw new AuthError('COMMUNICATION_OWNER_NOT_ADMITTED',503)};
+ let messenger={authorizeTrip:unavailable,read:unavailable,send:unavailable},outbox=null,messengerWitness=null;
+ if(a.communications){
+  if(!ownerIdentity||!registry||a.communications.messenger.chain.chainId!==a.pay.chainId)fail();
+  const m=a.communications.messenger,n=a.communications.notifications;
+  const endpoints=['messengerGrant','messengerRead','messengerSend'].map(k=>new URL(a.providers[k].endpoint).origin);
+  if(new Set(endpoints).size!==1||endpoints[0]===new URL(a.providers.notifications.endpoint).origin||m.publicKey===n.publicKey)fail();
+  messengerWitness=createCanonicalMessengerWitness(m.chain,{transport,timeoutMs:a.providerTimeoutMs});
+  messenger=createCanonicalMessengerProvider({grantCall:call('messengerGrant'),readCall:call('messengerRead'),sendCall:call('messengerSend'),publicKey:m.publicKey,
+   cipher:createMessengerCipher(m.encryption),witness:messengerWitness,clock});
+  outbox=createNotificationOutbox({pool,provider:createCanonicalNotificationProvider({call:call('notifications'),publicKey:n.publicKey,clock}),clock});
+ }
+ const tripStore=createPostgresTripStore(pool,{onTransition:outbox?.enqueue});
  const routingAdapter=createLocationRoutingAdapter({authority:trust.location,resolveRoute:call('location'),clock});
  const privateStore=createPrivateLocationStore(pool,{keys:Object.fromEntries(Object.entries(a.locationKeys).map(([k,v])=>[k,Buffer.from(v,'base64')])),activeKey:a.activeLocationKey,retentionSeconds:a.locationRetentionSeconds,verifyRoute:routingAdapter.resolve,clock});
  const location=createLocationService({authenticator,tripStore,privateStore,routingAdapter,clock,verifyDriver:(trip,principal)=>eligibilityAdapter.admissionFor(trip,{action:'start',expectedRevision:trip.revision},principal)});
@@ -108,8 +125,8 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }});
  const offers=createDriverOfferService({pool,authenticator,tripService:trip,eligibilityAdapter,verifyAvailability,clock,isPaused});
  const consentGuard=createIdentityConsentGuard({authenticator,preferences,clock});
- const communication=createTripCommunicationService({authenticator,store:tripStore,messenger:{authorizeTrip:call('messengerGrant'),read:call('messengerRead'),send:call('messengerSend')},
-  notifications:{publish:async request=>{const receipt=await call('notifications')(request);if(receipt?.commandId!==request.commandId||receipt?.accepted!==true)throw new AuthError('NOTIFICATION_UNAVAILABLE',503);return receipt}},
+ const communication=createTripCommunicationService({authenticator,store:tripStore,messenger,
+  notifications:{publish:async request=>{if(!outbox)await unavailable();const current=await tripStore.get(request.event.tripId);if(!current||current.revision!==request.event.revision||current.riderId!==request.recipient)throw new AuthError('EVENT_AUTHORITY_CHANGED',403);return outbox.enqueue(pool,current)}},
   preferencesFor:(_subject,accountId)=>preferenceStore.read(accountId),consentGuard,clock});
  const monitors=createOperatorMonitors({pool,tripStore,eligibilityAdapter,clock});
  const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),clock});
@@ -141,12 +158,12 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }
  async function ready(){
   try{
-   const db=await assessReadiness(pool,{minimumMigrations:17});
+   const db=await assessReadiness(pool,{minimumMigrations:18});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
-   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[])]);
+   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[])]);
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }
- return Object.freeze({handle,ready,runDispatchExpiry:expiryWorker.runOnce,dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
+ return Object.freeze({handle,ready,runDispatchExpiry:async()=>{const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();return result},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
 }

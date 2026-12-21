@@ -33,16 +33,18 @@ export function validatePaymentProjection(raw,trip,previous=null){
 export function createMobileIntegratedConsumers({session,api,travelSdk,permission,clock=()=>Math.floor(Date.now()/1000),commandId}){
  if(typeof session?.withFreshRole!=='function'||!api||typeof commandId!=='function'||typeof clock!=='function'||typeof permission?.request!=='function')fail('CONSUMER_CONFIG_REQUIRED');
  let epoch=0,payment=null,pendingMessage=null;
+ const scope=t=>[t?.id,t?.revision,t?.state,t?.riderId,t?.driverId].join(':');
  const nonce=()=>{const n=commandId();if(!id(n))fail('SECURE_COMMAND_REQUIRED');return n;};
  const fresh=async(trip,action)=>{
-  const started=epoch;
+  const started=epoch,snapshot=scope(trip);
   const role=session.getStatus()?.role;
   if(!['rider','driver'].includes(role))fail('TRIP_SCOPE_DENIED');
   const result=await session.withFreshRole(role,async verified=>{
    const s={role:verified.role,subject:verified.subject,accountId:verified.accountId,sessionId:verified.sessionId};
    if(!authorized(s,trip))fail('TRIP_SCOPE_DENIED');
    const value=await action(s);
-   if(started!==epoch||!authorized({role:session.getStatus()?.role,subject:session.getStatus()?.subject,accountId:session.getStatus()?.accountId,sessionId:session.getStatus()?.sessionId},trip))fail('SESSION_CHANGED');
+   const current=session.getStatus();
+   if(started!==epoch||scope(trip)!==snapshot||['role','subject','accountId','sessionId'].some(k=>current?.[k]!==s[k])||!authorized(current,trip))fail('SESSION_CHANGED');
    return value;
   });
   return result;
@@ -83,13 +85,14 @@ export function createMobileIntegratedConsumers({session,api,travelSdk,permissio
    return fresh(trip,async s=>{if(typeof api.readMessages!=='function')fail('MESSAGING_UNAVAILABLE');
     const v=await api.readMessages(s,trip.id);
     if(!v||!Array.isArray(v.messages)||v.messages.length>25||v.messages.some(m=>!id(m.id)||!id(m.sender)||![trip.riderId,trip.driverId].includes(m.sender)||typeof m.text!=='string'||m.text.length<1||m.text.length>1000||/[\u0000-\u001f\u007f]/.test(m.text)))fail('UNSAFE_MESSAGE_RESPONSE');
-    return Object.freeze({messages:v.messages.map(m=>Object.freeze({id:m.id,sender:m.sender,text:m.text})),nextCursor:typeof v.nextCursor==='string'?v.nextCursor:null});
+    return Object.freeze({messages:v.messages.map(m=>Object.freeze({id:m.id,sender:m.sender,text:m.text})),nextCursor:typeof v.nextCursor==='string'&&/^[A-Za-z0-9_-]{1,256}$/.test(v.nextCursor)?v.nextCursor:null});
    });
   },
   async sendMessage(trip,text){
    if(!active.has(trip?.state)||typeof text!=='string'||text.length<1||text.length>1000||/[\u0000-\u001f\u007f]/.test(text))fail('MESSAGE_DENIED');
+   if(pendingMessage&&pendingMessage.scope!==scope(trip))pendingMessage=null;
    if(pendingMessage&&pendingMessage.text!==text)fail('MESSAGE_RECONCILIATION_REQUIRED');
-   if(!pendingMessage)pendingMessage={tripId:trip.id,text,commandId:nonce()};
+   if(!pendingMessage)pendingMessage={tripId:trip.id,scope:scope(trip),text,commandId:nonce()};
    if(pendingMessage.tripId!==trip.id)fail('MESSAGE_RECONCILIATION_REQUIRED');
    return fresh(trip,async s=>{if(typeof api.sendMessage!=='function')fail('MESSAGING_UNAVAILABLE');
     const result=await api.sendMessage(s,trip.id,{text,commandId:pendingMessage.commandId});

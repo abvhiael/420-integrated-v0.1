@@ -39,7 +39,7 @@ export async function migrate(pool) {
   } catch (error) {await client.query('ROLLBACK'); throw error;}
   finally {client.release();}
 }
-export function createPostgresTripStore(pool) {
+export function createPostgresTripStore(pool,{onTransition}={}) {
   if (!pool || typeof pool.connect !== 'function') fail('DATABASE_UNAVAILABLE', 503);
   async function get(tripId) {
     if (!id(tripId)) fail('INVALID_REQUEST', 400);
@@ -84,6 +84,7 @@ export function createPostgresTripStore(pool) {
         if (updated.rowCount !== 1) fail('STALE_REVISION');
       } else await client.query('INSERT INTO liftd.trips(trip_id,revision,snapshot) VALUES($1,$2,$3)', [tripId, 0, next]);
       if (afterWrite) await afterWrite(client, next);
+      if(onTransition)await onTransition(client,next,old);
       const previous = await client.query('SELECT event_hash FROM liftd.events WHERE trip_id=$1 ORDER BY revision DESC LIMIT 1', [tripId]);
       const event = {trip_id: tripId, revision: next.revision, actor_id: actorId, command_id: commandId,
         action, snapshot: next, previous_hash: previous.rows[0]?.event_hash ?? emptyHash};

@@ -16,11 +16,13 @@ export function createLiftdTravelSdk({origin,fetchImpl,tokenProvider}){
  const base=new URL(origin);if(base.protocol!=='https:'||base.pathname!=='/'||base.search||base.hash||base.username||base.password)throw Error('SDK_ORIGIN_REQUIRED');
  async function send(path,body){
   const token=await tokenProvider();
-  if(typeof token!=='string'||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('SESSION_UNAVAILABLE');
+  if(typeof token!=='string'||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(token))throw Error('SESSION_UNAVAILABLE');
   const response=await fetchImpl(new URL(path,base),{method:body?'POST':'GET',redirect:'error',credentials:'omit',cache:'no-store',
    headers:{authorization:'Bearer '+token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
   if(!response.ok)throw Error('HANDOFF_UNAVAILABLE');
-  return validateTravelHandoffV1(await response.json());
+  const result=validateTravelHandoffV1(await response.json());
+  const parts=path.split('/');if(result.tripId!==parts[4]||(parts.length===7&&result.handoffId!==parts[6]))throw Error('HANDOFF_SCOPE_MISMATCH');
+  return result;
  }
  return Object.freeze({
   prepare:(tripId,{commandId,consent})=>{

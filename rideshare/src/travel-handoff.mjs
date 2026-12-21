@@ -47,7 +47,8 @@ export function createTravelHandoffService({authenticator,tripStore,consentStore
       receipt.accountId!==first.p.accountId||receipt.sessionId!==first.p.sessionId||
       receipt.tripRevision!==first.trip.revision||receipt.purpose!==input.purpose||
       !id(receipt.handoffId)||receipt.expiresAt>expiresAt||receipt.expiresAt<=now())fail('CONSENT_UNVERIFIED',503);
-   await permitted(token,tripId,first.p);
+   const final=await permitted(token,tripId,first.p);
+   if(final.trip.revision!==first.trip.revision||final.trip.state!==first.trip.state||receipt.expiresAt>final.p.expiresAt)fail('TRIP_CHANGED',409);
    return Object.freeze({version:TRAVEL_HANDOFF_VERSION,handoffId:receipt.handoffId,
       tripId,tripRevision:first.trip.revision,expiresAt:receipt.expiresAt,context:boundedTravelContext(first.trip)});
   },
@@ -58,7 +59,7 @@ export function createTravelHandoffService({authenticator,tripStore,consentStore
    if(!receipt||receipt.handoffId!==handoffId||receipt.tripId!==tripId||receipt.actorId!==first.p.subject||
       receipt.accountId!==first.p.accountId||receipt.sessionId!==first.p.sessionId||
       receipt.tripRevision!==first.trip.revision||receipt.purpose!=='travel_ground_connection'||
-      !Number.isSafeInteger(receipt.expiresAt)||receipt.expiresAt<=now())fail('CONSENT_EXPIRED');
+      !Number.isSafeInteger(receipt.expiresAt)||receipt.expiresAt<=now()||receipt.expiresAt>first.p.expiresAt)fail('CONSENT_EXPIRED');
    const fresh=await permitted(token,tripId,first.p);
    if(fresh.trip.revision!==first.trip.revision||fresh.trip.state!==first.trip.state)fail('TRIP_CHANGED',409);
    return Object.freeze({version:TRAVEL_HANDOFF_VERSION,handoffId,tripId,tripRevision:fresh.trip.revision,

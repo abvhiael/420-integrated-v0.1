@@ -1,0 +1,10 @@
+# LIFTd R09 — Communications and consuming applications
+
+Implementation candidate. Canonical owner admission and live external deployment are not claimed.
+
+- Messenger: signed request-bound receipts, independently pinned Registry-resolved Messenger graph and finalized canonical envelope witnesses, current scoped participant/Identity grant, bounded encrypted off-chain envelopes, exact sender/recipient/conversation/command binding, stable retries. The encrypted transport owner never receives message plaintext; LIFTd's protected service encrypts/decrypts for authorized browser/native clients over TLS. This is service-side encryption, not device-to-device E2E key custody. Device-owned E2E requires approved Wallet/Messenger endpoint packages; no key custody or Wallet signing is invented.
+- Notifications: new private transactional PostgreSQL outbox for actual canonical trip state changes, rider's exact independently consented account/channel/revision, one command per trip revision/recipient, lease recovery, bounded retries and signed independent owner receipts. Only owner-verified delivered acknowledgment is final. Stale event/consent changes suppress pending notices; driver opt-in is not inferred from a rider's consent.
+- Travel: bound authenticated v1 handoff, stable durable command identity, post-write trip/session recheck, canonical opaque Identity access token support, actual Travel static distribution of the SDK and protected preview module. No booking, ride creation, payment or Wallet authority and no URL credentials. Public discovery remains disconnected without the approved Identity adapter.
+- Browser and native clients clear messages on scope changes, denial and inactivity; do not persist text, credentials, provider grants or destinations. Independent device qualification remains R13.
+
+Dedicated owner implementations, exact qualification, evidence and formal acceptance to be recorded separately. No unrelated ResourceProtocol/8A8, runtime slice or global workflow requested.

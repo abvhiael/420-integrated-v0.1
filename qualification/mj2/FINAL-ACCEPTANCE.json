@@ -1,0 +1,78 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-21",
+  "candidate": "4a3d168aaef2e94a645fe3ff89a87cb2a9579b39",
+  "qualifiedBuild": "0a6f4571c0136ed82e64f2658ca86802266e4820",
+  "archive": "1f20d5300114992ea1f75653e8ad1fd4bf3cb2d1",
+  "mainBaseline": "8ffcaa2cb2cadf8dc37599bf4f00e03acbe81224",
+  "interveningCommits": 43,
+  "overlap": [],
+  "results": {
+    "mahjongUnit": "8/8 PASS",
+    "publicationTransform": "2/2 PASS",
+    "sharp": "0.35.6 PASS",
+    "build": "PASS",
+    "publication": "PASS",
+    "goBudget": {
+      "actual": 149616,
+      "cap": 151552
+    },
+    "browserViewports": "7/7 PASS",
+    "browserAdapter": "8/8 PASS",
+    "archive": "PASS",
+    "independentIntegrity": "PASS"
+  },
+  "runs": {
+    "build": 50901484458,
+    "browser": 50909541556
+  },
+  "jobs": {
+    "build": 157122822679,
+    "browser": 157150354847,
+    "archive": 157154412520
+  },
+  "archiveBlobs": [
+    {
+      "path": "qualification/mj2/browser/1024x768-table.png",
+      "sha": "e28f074f233bbf25132c6a972d93fa9ee0214889"
+    },
+    {
+      "path": "qualification/mj2/browser/1280x720-table.png",
+      "sha": "11574884bdfcf6393046cd9e2b7cad311d12aea9"
+    },
+    {
+      "path": "qualification/mj2/browser/1440x900-table.png",
+      "sha": "2ce8f053f5edad3926dfee70dcf9387446970550"
+    },
+    {
+      "path": "qualification/mj2/browser/1920x1080-table.png",
+      "sha": "87b4f5aafdae45dbc24aa04b861d248e549784d5"
+    },
+    {
+      "path": "qualification/mj2/browser/320x640-table.png",
+      "sha": "797c920301ac94667753702ec67dfca7346aa702"
+    },
+    {
+      "path": "qualification/mj2/browser/390x844-table.png",
+      "sha": "f2b952387529703fdb68e54d0a28d6fb234a48b7"
+    },
+    {
+      "path": "qualification/mj2/browser/768x1024-table.png",
+      "sha": "a50aa01e20de0cd43d3f23fd3f64d027280bb3b3"
+    },
+    {
+      "path": "qualification/mj2/browser/CANDIDATE.json",
+      "sha": "a2f6eb974c412eb10ebe9d07c42b8cac5cee4184"
+    },
+    {
+      "path": "qualification/mj2/browser/SHA256SUMS",
+      "sha": "29d99a133f48159327e3adbead07ecfd8cfbe6f1"
+    },
+    {
+      "path": "qualification/mj2/browser/report.json",
+      "sha": "8b13becc7016603bfd0c6ae99edecf40272428f0"
+    }
+  ],
+  "scope": "tabletop preview and adapter controls only; no authoritative gameplay or production deployment",
+  "ci": "administrative merge with skip ci"
+}

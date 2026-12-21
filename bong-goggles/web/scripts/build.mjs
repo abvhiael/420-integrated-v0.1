@@ -1,3 +1,4 @@
+import {compactGoEngine} from './go-publication-code.mjs';
 import {publishMahjongArt} from './mahjong-art-publish.mjs';
 import {publishGoArt} from './go-art-publish.mjs';
 import {publishHeartsArt} from './hearts-art-publish.mjs';
@@ -164,6 +165,8 @@ await publishRsArt(root,out);
 await publishGoFishArt(root,out);
 await publishHeartsArt(root,out);
 await publishGoArt(root,out);
+// GO aggregate publication cap is unchanged; retain full annotated source in Git.
+await writeFile(resolve(out,'core/go-engine.js'),compactGoEngine(await readFile(resolve(root,'core/go-engine.js'),'utf8')));
 await publishMahjongArt(root,out);
 await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));
 await cp(resolve(root,'hearts.css'),resolve(out,'hearts.css'));

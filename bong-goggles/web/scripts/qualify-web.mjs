@@ -1,3 +1,4 @@
+import {compactGoEngine} from './go-publication-code.mjs';
 import {verifyPublishedMahjongArt,mahjongArtPaths} from './mahjong-art-publish.mjs';
 import {HR_ART,HR_NAMES,HR_PREFIX} from '../core/hearts-art.js';
 import {verifyPublishedGoFishArt,gfArtPaths} from './go-fish-art-publish.mjs';
@@ -106,13 +107,19 @@ const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 const mjArt=await verifyPublishedMahjongArt(root);
 const mjArtBytes=mjArt.total;
-const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024};
+const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':24*1024,'core/mahjong.css':18*1024};
 let mjCodeBytes=0;
 for(const [name,cap] of Object.entries(mjCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('MJ-1 module budget '+name);mjCodeBytes+=f.size;}
 const mjShared=files.find(x=>normalize(x.path)==='core/games-ui.js');
-const mjIntegrationBytes=175;
-if(!mjShared||mjShared.size<=mjIntegrationBytes||mjIntegrationBytes>512)throw Error('MJ-1 integration budget');
-mjShared.size-=mjIntegrationBytes;
+const mj1IntegrationBytes=175;
+if(!mjShared||mjShared.size<=mj1IntegrationBytes||mj1IntegrationBytes>512)throw Error('MJ-1 integration budget');
+mjShared.size-=mj1IntegrationBytes;
+// MJ-2 exact shared-file growth is charged to this milestone alone.
+const mj2Integration={"core/games-ui.js":1147,"core/app-shell.js":219,"app.js":206,"index.html":51};
+let mj2IntegrationBytes=0;
+for(const [name,growth] of Object.entries(mj2Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('MJ-2 shared integration '+name);f.size-=growth;mj2IntegrationBytes+=growth;}
+if(mj2IntegrationBytes>4096)throw Error('MJ-2 integration budget');
+const mjIntegrationBytes=mj1IntegrationBytes+mj2IntegrationBytes;
 console.log('MJ-1 bounded publication:',JSON.stringify({artworkBytes:mjArtBytes,decodedBytes:mjArt.decoded,codeBytes:mjCodeBytes,integrationBytes:mjIntegrationBytes}));
 const goManifest=JSON.parse(await readFile(resolve(root,'core/go-art.json'),'utf8'));
 const goSourceManifest=await readFile(resolve(root,'../core/go-art.json'));
@@ -139,7 +146,10 @@ const goCaps={'core/go-engine.js':48*1024,'core/go-art.json':16*1024,'core/go-ta
 let goCodeBytes=0,goIntegrationBytes=0;
 for(const [name,cap] of Object.entries(goCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('GO module budget '+name);goCodeBytes+=f.size;}
 for(const [name,growth] of Object.entries({'app.js':643,'core/app-shell.js':480,'core/games-ui.js':1240,'index.html':41,'core/classic-rooms.js':2506,'core/classic-room-bindings.js':122,'core/routes.js':124,'core/runtime-config.js':163})){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('GO shared integration '+name);f.size-=growth;goIntegrationBytes+=growth;}
-if(goCodeBytes+goIntegrationBytes>148*1024)throw Error('GO aggregate frontend budget');
+const goPublishedEngine=await readFile(resolve(root,'core/go-engine.js'),'utf8');
+const goCanonicalEngine=await readFile(resolve(root,'../core/go-engine.js'),'utf8');
+if(goPublishedEngine!==compactGoEngine(goCanonicalEngine))throw Error('GO published engine differs from deterministic comment-only transformation');
+if(goCodeBytes+goIntegrationBytes>148*1024)throw Error('GO aggregate frontend budget: '+(goCodeBytes+goIntegrationBytes)+' > '+148*1024);
 console.log('GO bounded publication:',JSON.stringify({artworkBytes:goArtBytes,decodedBytes:goDecodedBytes,codeBytes:goCodeBytes,integrationBytes:goIntegrationBytes}));
 
 const hrIntegration={"app.js":324,"core/app-shell.js":993,"core/games-ui.js":799,"index.html":45,"core/classic-rooms.js":772,"core/routes.js":132,"core/runtime-config.js":732,"core/classics.js":61};

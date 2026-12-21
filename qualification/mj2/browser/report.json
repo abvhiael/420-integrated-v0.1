@@ -1,0 +1,170 @@
+{
+  "chromium": "141.0.7390.37",
+  "results": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "published table",
+      "status": "PASS",
+      "controls": "PASS",
+      "diagnostics": [
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        },
+        {
+          "method": "GET",
+          "url": "https://api.bonggoggles.testnet.420integrated.org/v1/status?chainId=420420",
+          "response": "non-authoritative unavailable diagnostic fixture"
+        }
+      ]
+    },
+    {
+      "adapter": "draw",
+      "status": "PASS"
+    },
+    {
+      "adapter": "discard",
+      "status": "PASS"
+    },
+    {
+      "adapter": "chow",
+      "status": "PASS"
+    },
+    {
+      "adapter": "pung",
+      "status": "PASS"
+    },
+    {
+      "adapter": "kong",
+      "status": "PASS"
+    },
+    {
+      "adapter": "mahjong",
+      "status": "PASS"
+    },
+    {
+      "adapter": "pass",
+      "status": "PASS"
+    },
+    {
+      "adapter": "chat",
+      "status": "PASS"
+    }
+  ]
+}

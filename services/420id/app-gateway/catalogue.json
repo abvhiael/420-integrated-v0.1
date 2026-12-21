@@ -50,6 +50,12 @@
       "name": "420Wallet",
       "origin": "https://wallet.420integrated.org",
       "capability": "account-only-no-signing-authority"
+    },
+    {
+      "id": "smoke-signals",
+      "name": "SmokeSignals",
+      "origin": "https://smokesignals.420integrated.org",
+      "capability": "account-only"
     }
   ]
 }

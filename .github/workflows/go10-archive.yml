@@ -1,0 +1,81 @@
+name: GO-10 archive original live evidence only
+on:
+  push:
+    branches: ['qualification/go10-archive']
+    paths: ['request.txt']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Transfer and verify exact original ZIPs; reconcile register
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "56c8f7e2f6311600138fc8f5a4653eff3674e7cc"
+          d=docs/games/classics/GO-10-evidence/run-50838530080
+          mkdir -p "$d"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17453079405/zip" -o "$d/publication.zip"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17454867211/zip" -o "$d/screenshot.zip"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          root=pathlib.Path("docs/games/classics")
+          target=root/"GO-10-evidence/run-50838530080"
+          data=[(17453079405,"publication.zip",3788,"d0e6e4ee2cad693cd4fce31bd0242d63ac2da22cb0699c824c10c6e5c5625290","b2491048803058629471e389b57f6804fe30e832"),(17454867211,"screenshot.zip",1177979,"e5259e3e6b922e529afd746b462364e1a6c0abf14bfa76386cc34abba867b44c","85361d729630c9aff4c761918c285d6be071107a")]
+          entries=[]
+          for id,name,size,sha,blob in data:
+           p=target/name
+           b=p.read_bytes()
+           assert len(b)==size and hashlib.sha256(b).hexdigest()==sha and hashlib.sha1((f"blob {size}".encode()+bytes([0]))+b).hexdigest()==blob
+           with zipfile.ZipFile(p) as z: assert z.testzip() is None
+           entries.append({"artifact":id,"archive":str(p),"bytes":size,"sha256":sha,"gitBlob":blob})
+          with zipfile.ZipFile(target/"publication.zip") as z:
+           sums=z.read("SHA256SUMS").decode().splitlines()
+           assert len(sums)==8
+           for line in sums:
+            sha,p=line.split(maxsplit=1)
+            assert hashlib.sha256(z.read(p.removeprefix("./"))).hexdigest()==sha
+           assert z.read("candidate.txt").decode().strip()=="98eefe325a352be4094ae2b9cf8f1ef5390e9f85"
+           public=json.loads(z.read("public.json"))
+           assert public["assets"]==74 and public["guestActions"]==2 and public["localRecovery"] is True and public["online"] is False and public["authenticatedProductionMatch"] is False
+           screenshot_sha=z.read("screenshot.sha256").decode().split()[0]
+          with zipfile.ZipFile(target/"screenshot.zip") as z:
+           assert z.namelist()==["guest-go.png"]
+           assert hashlib.sha256(z.read("guest-go.png")).hexdigest()==screenshot_sha=="46b59c5b71473c597de1aa1917cefe7ea0a1279329bcb9e4d9900699de3c3b41"
+          manifest=root/"GO-10-QUALIFICATION.json"
+          m=json.loads(manifest.read_text())
+          assert m["localPublication"]["run"]==50838530080
+          m["status"]="OPEN — live wallet-free publication verified and archived; production database quota blocker"
+          m["localPublication"].update(status="PASS — live and archived",deploymentUrl="https://ea72e916.bonggoggles.pages.dev",artifacts=entries,verifiedInternalChecksums=8,screenshotSha256=screenshot_sha,independentArchiveVerification=True,assets=74,guestActions=2,localRecovery=True,authenticatedProductionMatch=False)
+          m["productionDatabase"]["latestConnectivityCheck"]={"date":"2026-12-21","httpStatus":402,"result":"quota exceeded; existing endpoint idle"}
+          manifest.write_text(json.dumps(m,indent=2)+"\n")
+          register=root/"GO-10-PUBLICATION.md"
+          s=register.read_text()
+          assert "local publication running; production database preflight blocked." in s
+          s=s.replace("OPEN — release implementation merged; local publication running; production database preflight blocked.","OPEN — wallet-free production publication verified and archived; authenticated production remains blocked by Neon quota.")
+          s=s.replace("no live acceptance claimed yet.","live wallet-free acceptance subsequently passed; see below.")
+          s+="\n## Live publication acceptance — 2026-12-21\n\nRun [50838530080](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50838530080) completed successfully. Exact merged candidate 98eefe325a352be4094ae2b9cf8f1ef5390e9f85 published at https://ea72e916.bonggoggles.pages.dev and verified at the production domain. All 74 assets, catalogue Play link, two guest actions and browser-local recovery passed. Both original ZIPs are permanently retained in GO-10-evidence/run-50838530080; byte sizes, outer SHA-256, Git blob identities, eight internal checksums and cross-archive screenshot SHA-256 independently verified. No qualification rerun.\n\nFresh production SQL connectivity probe again returned HTTP 402 quota exceeded; compute remains idle. Quota reset is reported as 2027-01-01T00:00:00Z. No paid plan change, destructive restore, backend deployment or online activation attempted. GO-10 remains OPEN for production database availability, migration/grants readiness, authenticated activation, live multiplayer and recovery verification, and formal closure.\n"
+          register.write_text(s)
+          road=pathlib.Path("docs/BONG-GOGGLES-CLASSICS-ROADMAP.md")
+          s=road.read_text()
+          old=next(l for l in s.splitlines() if l.startswith("| BC-13 / GO-10 |"))
+          new=old.replace("release implementation merged; local publication running; online database quota blocked","wallet-free production publication PASS and archived; online database quota blocked").replace("production closure not claimed","74 live artwork assets, two guest actions, refresh recovery PASS; both exact publication ZIPs verified; production closure not claimed")
+          road.write_text(s.replace(old,new))
+          print("GO10 ARCHIVE PASS: two exact ZIPs, eight internal checksums, matching screenshot and source; register/roadmap reconciled; authenticated activation blocked")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$d" docs/games/classics/GO-10-QUALIFICATION.json docs/games/classics/GO-10-PUBLICATION.md docs/BONG-GOGGLES-CLASSICS-ROADMAP.md
+          git commit -m "docs(go10): permanently archive verified live publication evidence and reconcile open gate [skip ci]"
+          git push origin HEAD:main
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git ls-tree HEAD "$d/publication.zip" "$d/screenshot.zip"

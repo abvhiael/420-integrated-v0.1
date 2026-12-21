@@ -1,1 +1,1 @@
-GO-10 merged candidate 98eefe325a352be4094ae2b9cf8f1ef5390e9f85 — publish independently playable local title, preserve online disable until database available.
+GO-10 archive prepared; no tests or deployment.

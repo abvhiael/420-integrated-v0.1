@@ -1,6 +1,6 @@
 {
   "phase": "GO-6",
-  "status": "ALL GO-6 TECHNICAL QUALIFICATION COMPLETE — merge pending",
+  "status": "CLOSED — MERGED; ALL GO-6 TECHNICAL QUALIFICATION COMPLETE",
   "initialCandidate": "d9f57c5937a0e6b5f51cb2ec6118dd040537c3ce",
   "clockCorrection": "121033591c0eda26fafd698a7fac35c3de2406e4",
   "backend": {
@@ -118,7 +118,21 @@
     "independentVerification": "Original ZIP SHA-256 matches GitHub published digest, ZIP CRC and complete inventory verified, all three internal SHA256SUMS independently verified, candidate.txt matches immutable candidate, stored Git blob matches downloaded archive."
   },
   "closure": {
-    "status": "qualified; merge pending",
-    "productionDeployment": false
+    "status": "CLOSED",
+    "date": "2026-12-20",
+    "pr": 1735,
+    "merged": true,
+    "mergeCommit": "ecbfc1e910f01920e27ff0b786ee9b060b0ab115",
+    "qualifiedCandidate": "30e0123a5c30d56cdcc381c3a220ca895837711f",
+    "evidenceHead": "31c1a7d5ad435aae82095fa86cf7a66927623ccf",
+    "verifiedMergeParents": [
+      "56419643a3f4c98627f4369a21abadbfbf8ce88f",
+      "31c1a7d5ad435aae82095fa86cf7a66927623ccf"
+    ],
+    "qualifiedFrontendAndBackendTreesUnchanged": true,
+    "unrelatedMainTreesPreserved": true,
+    "technicalRequirementsOutstanding": 0,
+    "productionDeployment": false,
+    "ci": "No additional qualification runs launched during final archival and merge."
   }
 }

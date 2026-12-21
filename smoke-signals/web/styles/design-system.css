@@ -11,3 +11,8 @@ body{margin:0;background:var(--ss-charcoal);color:var(--ss-cream);font-family:va
 .ss-tag{display:inline-block;color:var(--ss-charcoal);background:var(--ss-sage) url("../assets/discovery/hashtag-chip-active.png") center/100% 100% no-repeat;padding:.25rem .65rem;overflow-wrap:anywhere}
 .ss-divider{height:12px;background:url("../assets/textures/divider-distressed.png") center/100% 100% no-repeat;border:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{box-sizing:border-box;max-width:960px;margin-inline:auto;padding:clamp(.75rem,3vw,2rem)}
+.ss-preview-nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch}
+.ss-panel{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+.ss-preview-nav .ss-nav{flex:1 1 72px;box-sizing:border-box}
+@media(max-width:420px){.ss-preview-nav .ss-nav{flex:1 1 74px;padding:.35rem .4rem}.ss-panel{padding:.65rem}}

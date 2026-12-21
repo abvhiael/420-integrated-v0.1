@@ -3,6 +3,18 @@ require 'rexml/document'
 project_path=Dir.glob('ios/*.xcodeproj').first or abort 'Missing generated iOS project'
 project=Xcodeproj::Project.open(project_path)
 app=project.targets.find{|t| t.product_type=='com.apple.product-type.application'} or abort 'Missing app target'
+# Xcode owns simulator signing and embeds its normal simulator entitlements.
+# Never apply qualification signing settings to a device or distribution build.
+app.build_configurations.each do |config|
+  settings=config.build_settings
+  settings['CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]']='YES'
+  settings['CODE_SIGNING_REQUIRED[sdk=iphonesimulator*]']='YES'
+  settings['CODE_SIGN_IDENTITY[sdk=iphonesimulator*]']='-'
+  settings['CODE_SIGN_STYLE[sdk=iphonesimulator*]']='Manual'
+  settings['DEVELOPMENT_TEAM[sdk=iphonesimulator*]']=''
+  settings['PROVISIONING_PROFILE_SPECIFIER[sdk=iphonesimulator*]']=''
+  settings['CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]']='../test/simulator-keychain-entitlements.plist'
+end
 test_name='LIFTdPreviewUITests'
 abort 'Duplicate UI-test target' if project.targets.any?{|t| t.name==test_name}
 target=project.new_target(:ui_test_bundle,test_name,:ios,app.build_configurations.first.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] || '15.1')
@@ -22,7 +34,9 @@ target.build_configurations.each do |config|
   config.build_settings['GENERATE_INFOPLIST_FILE']='YES'
   config.build_settings['PRODUCT_BUNDLE_IDENTIFIER']='org.integrated420.liftd.preview.uitests'
   config.build_settings['TEST_TARGET_NAME']=app.name
-  config.build_settings['CODE_SIGNING_ALLOWED']='NO'
+  config.build_settings['CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]']='YES'
+  config.build_settings['CODE_SIGN_IDENTITY[sdk=iphonesimulator*]']='-'
+  config.build_settings['CODE_SIGN_STYLE[sdk=iphonesimulator*]']='Manual'
 end
 abort 'Unexpected UI test product type' unless target.product_type=='com.apple.product-type.bundle.ui-testing'
 abort 'Unexpected UI test product reference' unless target.product_reference.path==test_name+'.xctest'

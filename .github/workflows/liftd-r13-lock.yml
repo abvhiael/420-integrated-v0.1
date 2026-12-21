@@ -1,0 +1,35 @@
+name: LIFTd R13 exact mobile dependency resolution
+on:
+  push:
+    branches: [build/liftd-r13-native-20261221]
+    paths: ['.github/workflows/liftd-r13-lock.yml']
+permissions:
+  contents: read
+jobs:
+  locked-native-dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-evidence
+          git rev-parse HEAD > /tmp/r12-evidence/commit.txt
+          npm install --prefix rideshare/mobile --package-lock-only --ignore-scripts --no-audit
+          node rideshare/scripts/r12-mobile-lock-delta.mjs
+          cp rideshare/mobile/package.json rideshare/mobile/package-lock.json /tmp/r12-evidence/
+          npm ci --prefix rideshare/mobile --ignore-scripts --no-audit
+          npm audit --prefix rideshare/mobile --package-lock-only --omit=dev --audit-level=high --json > /tmp/r12-evidence/audit.json
+          npm run check --prefix rideshare/mobile 2>&1 | tee /tmp/r12-evidence/check.log
+      - if: always()
+        run: cd /tmp/r12-evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r13-native-lock
+          path: /tmp/r12-evidence/

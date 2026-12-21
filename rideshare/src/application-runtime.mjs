@@ -66,7 +66,8 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
        (req.headers['content-encoding']!==undefined&&req.headers['content-encoding']!=='identity'))return send(413,{error:'REQUEST_TOO_LARGE'},cors);
     if(['GET','DELETE'].includes(req.method)&&(req.headers['transfer-encoding']||Number(length)>0))return send(400,{error:'INVALID_REQUEST'},cors);
     const authorization=req.headers.authorization;
-    if(typeof authorization!=='string'||authorization.length>32775||!bearerPattern.test(authorization))return send(401,{error:'BEARER_REQUIRED'},cors);
+    const mobileSignIn=attestation.environment==='testnet'&&!!config.application?.mobileSso&&(/^\/v1\/rideshare\/mobile\/(start|exchange)$/.test(req.url)&&req.method==='POST'||/^\/v1\/rideshare\/mobile\/callback\?/.test(req.url)&&req.method==='GET');
+    if(!mobileSignIn&&(typeof authorization!=='string'||authorization.length>32775||!bearerPattern.test(authorization)))return send(401,{error:'BEARER_REQUIRED'},cors);
     const chunks=[];let total=0;
     if(['POST','PUT'].includes(req.method)){
      // Read at most the configured budget even for chunked bodies; timeout aborts the iterator.
@@ -81,12 +82,14 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
      chunks.length=0;chunks.push(body);
     }
     controller.signal.throwIfAborted();
-    const headers=new Headers({authorization});
+    const headers=new Headers(typeof authorization==='string'?{authorization}:{});
     for(const h of ['content-type','idempotency-key','origin','cookie'])if(typeof req.headers[h]==='string')headers.set(h,req.headers[h]);
     const request=new Request(attestation.origin+req.url,{method:req.method,headers,signal:controller.signal,...(['POST','PUT'].includes(req.method)?{body:chunks[0]}:{})});
     const response=await application.handle(request);
     const body=await response.text();
     if(controller.signal.aborted||res.destroyed||res.headersSent)return;
+    const location=response.headers.get('location');
+    if(response.status===303&&mobileSignIn&&location?.match(/^liftd-preview:\/\/callback\?code=[A-Za-z0-9_-]{43}&state=[A-Za-z0-9_-]{43}$/)){res.writeHead(303,{location,'cache-control':'no-store','referrer-policy':'no-referrer','connection':'close'});res.end();return}
     res.writeHead(response.status,{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff','connection':'close',...cors});
     res.end(body);
    });

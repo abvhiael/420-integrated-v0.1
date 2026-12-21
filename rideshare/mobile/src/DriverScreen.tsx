@@ -13,7 +13,7 @@ export default function DriverScreen({journey,integrations}:{journey?:Driver;int
  const run=async(fn:()=>Promise<unknown>)=>{if(!available)return;setBusy(true);try{await fn();setNotice('Authoritative response received; review current status.');update(x=>x+1);}catch{setPickupRef('');setNotice('Request denied or offline. No availability, offer or trip change is confirmed.');}finally{setBusy(false);}};
  return <View style={styles.root}>
   <Text accessibilityRole="header" style={styles.title}>Driver workspace</Text>
-  <Text style={styles.warning}>NONPRODUCTION PREVIEW — No driver approval, dispatch or public rides enabled.</Text>
+  <Text style={styles.warning}>{journey?'CONTROLLED TESTNET — eligibility and dispatch remain server-owned':'NONPRODUCTION PREVIEW — No driver approval, dispatch or public rides enabled.'}</Text>
   <Text accessibilityRole="header" style={styles.heading}>Independent onboarding review</Text>
   <Button label="Refresh onboarding status" enabled={available} onPress={()=>run(()=>journey!.readOnboarding())}/>
   <Text>Review status: {snapshot?.review?.status??'Unverified — cannot drive'}</Text>

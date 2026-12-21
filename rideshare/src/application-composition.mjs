@@ -1,3 +1,5 @@
+import {createMobileSso} from './mobile-sso.mjs';
+import {createMobileSessionHandler} from './mobile-session.mjs';
 import {createOperationalSafetyService} from './operational-safety-service.mjs';
 import {createSafetyOwner} from './safety-owner.mjs';
 import {createReputationOwner,createReputationCallback,createReputationOutbox} from './reputation-owner.mjs';
@@ -88,6 +90,8 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const rawAuthenticator=createAuthenticator({identity:trust.identity,sessionAuthority:trust.session,resolveSession,ownerIdentity,requireAdmission,clock});
  const requestAuthority=ownerIdentity?createRequestAuthority(rawAuthenticator,pool):undefined;
  const authenticator=requestAuthority?.authenticator??rawAuthenticator;
+ const mobileSso=a.mobileSso&&ownerIdentity&&deployment.environment==='testnet'?createMobileSso({secret:a.identityOwner.secret,origin:deployment.origin,redirectUri:a.mobileSso.redirectUri,pool,transport,clock}):null;
+ const mobileSession=ownerIdentity?createMobileSessionHandler({ownerIdentity,authenticator,clock}):null;
  if(requestAuthority)pool=requestAuthority.pool;
  let safetyOps,safetyClient,privacyOwner,privacyWorker,privacyClient;
  if(a.privacyOperations){
@@ -177,6 +181,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const actual=createHttpHandler(...HANDLER_DEPENDENCIES.map(n=>services[n]));
  async function handleProtected(request){
   const path=new URL(request.url).pathname;
+  if(path==='/v1/rideshare/mobile/session')return mobileSession?mobileSession(request):reply(503,'MOBILE_AUTHORITY_UNAVAILABLE');
   if(/^\/v1\/rideshare\/privacy\/legal-holds\/[A-Za-z0-9_-]{1,128}$/.test(path)){try{const auth=request.headers.get('authorization')??'';if(!privacyOwner||request.method!=='POST'||!bearerPattern.test(auth)||request.headers.get('content-type')!=='application/json')return reply(403,'PRIVACY_HOLD_DENIED');const body=await request.json();return Response.json(await privacy.legalHold(auth.slice(7),path.split('/').at(-1),body),{headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}})}catch(e){return reply(e instanceof AuthError?e.status:503,'PRIVACY_HOLD_DENIED')}}
   if(path.startsWith('/v1/rideshare/operations/'))return safetyOps?safetyOps.handle(request):reply(503,'SAFETY_OWNER_NOT_ADMITTED');
   // No trip creation or financial write path may be enabled through the isolated composition.
@@ -188,6 +193,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   return actual(request);
  }
  async function handle(request){
+  if(/^\/v1\/rideshare\/mobile\/(start|callback|exchange|revoke)$/.test(new URL(request.url).pathname)){try{return mobileSso?await mobileSso(request):reply(503,'MOBILE_AUTHORITY_UNAVAILABLE')}catch(e){return reply(e instanceof AuthError?e.status:503,'MOBILE_SIGN_IN_DENIED')}}
   if(new URL(request.url).pathname.startsWith('/v1/rideshare/internal/reputation/'))return repCallback?repCallback(request):reply(503,'REPUTATION_OWNER_NOT_ADMITTED');
   if(new URL(request.url).pathname.startsWith('/v1/rideshare/internal/communications/'))return callback?callback(request):reply(503,'COMMUNICATION_OWNER_NOT_ADMITTED');
   if(!requestAuthority)return handleProtected(request);
@@ -199,7 +205,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }
  async function ready(){
   try{
-   const db=await assessReadiness(pool,{minimumMigrations:21});
+   const db=await assessReadiness(pool,{minimumMigrations:22});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
    const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[]),...disputeClients.map(c=>c.ready()),...(arbWitness?[arbWitness.ready()]:[]),...(safetyOps?[safetyClient.ready(),safetyOps.ready()]:[]),...(privacyOwner?[privacyClient.ready(),privacyOwner.ready()]:[])]);

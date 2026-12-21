@@ -1,5 +1,8 @@
 import React,{useEffect,useState} from 'react';
 import {AppState,SafeAreaView,ScrollView,View,Text,Pressable,StyleSheet,useColorScheme} from 'react-native';
+import Constants from 'expo-constants';
+import NativeQualification from './src/NativeQualification';
+import OperationalApp from './src/OperationalApp';
 import {StatusBar} from 'expo-status-bar';
 import {previewState} from './src/route-policy.mjs';
 import {theme} from './src/theme';
@@ -7,7 +10,8 @@ import RiderScreen from './src/RiderScreen';
 import DriverScreen from './src/DriverScreen';
 
 type Role='rider'|'driver'|null;
-export default function App() {
+export default function App(){const extra=Constants.expoConfig?.extra;if(extra?.liftdMode==='controlled-testnet'&&extra.apiEnabled===true&&typeof extra.apiOrigin==='string'&&/^[a-f0-9]{40}$/.test(extra.releaseSha))return <OperationalApp origin={extra.apiOrigin}/>;return <PreviewApp qualification={extra?.nativeQualification===true}/>}
+function PreviewApp({qualification=false}:{qualification?:boolean}) {
  const [role,setRole]=useState<Role>(null);
  const [route,setRoute]=useState('welcome');
  const state=previewState(role,route);
@@ -27,6 +31,7 @@ export default function App() {
    <Text accessibilityRole="header" style={[styles.heading,{color:dark?theme.white:theme.ink}]}>{state.title}</Text>
    {state.route==='welcome'? <>
      <Text style={[styles.copy,{color:dark?theme.white:theme.ink}]}>Choose an interface to preview. No sign-in, live service or real ride is available.</Text>
+     {qualification?<NativeQualification/>:null}
      <Pressable accessibilityRole="button" accessibilityLabel="Open rider preview" onPress={()=>choose('rider')} style={styles.button}><Text style={styles.buttonLabel}>Rider preview</Text></Pressable>
      <Pressable accessibilityRole="button" accessibilityLabel="Open driver preview" onPress={()=>choose('driver')} style={styles.button}><Text style={styles.buttonLabel}>Driver preview</Text></Pressable>
    </>:<>

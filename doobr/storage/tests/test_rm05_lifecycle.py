@@ -55,7 +55,7 @@ class RM05(unittest.TestCase):
         self.issuer=Issuer();self.store=Store(self.t,self.actors);self.good=Authority()
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
             c.execute("INSERT INTO doobr_private.tenants(tenant_id,label) VALUES(%s,'synthetic')",(self.t,))
-            c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended) VALUES(%s,false)",(self.t,))
+            c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended,compliance_mode) VALUES(%s,false,'SYNTHETIC')",(self.t,))
             for role,actor in self.actors.items():
                 c.execute("INSERT INTO doobr_private.actors(tenant_id,actor_id,identity_ref,kind,state) VALUES(%s,%s,%s,%s,'ACTIVE')",
                     (self.t,actor,role,"COURIER" if role=="OTHER_COURIER" else role))
@@ -99,7 +99,7 @@ class RM05(unittest.TestCase):
     def test_01_catalogue_and_fabricated_transitions(self):
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
             validate_catalog(c);verify_ledger(c,migration_plan())
-            self.assertEqual(len(migration_plan()),16)
+            self.assertEqual(len(migration_plan()),17)
         o=self.order()
         for target in ("ASSIGNED","CLOSED","ELIGIBILITY_PENDING","CANCELLED"):
             with self.assertRaises(errors.RaiseException):

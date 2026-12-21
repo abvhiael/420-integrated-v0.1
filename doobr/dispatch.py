@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .compliance_policy import require_policy
 from .lifecycle_integrity import require_current
 
 def _uuid(value):
@@ -51,6 +52,8 @@ def offer(*, connect, issuer, store, token, tenant_id, order_id, courier_id, off
                         raise Denied("dispatch eligibility not verified")
                     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
                         permission=Permission("OPERATOR","TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
+                    require_policy(c,connect,tenant_id,order_id,actor,"OFFER",offer_id,
+                        {"courier_id":courier_id,"region":region,"units":requested_units,"expires":expires_at.isoformat()})
                     c.execute("""INSERT INTO doobr_private.dispatch_offers
                       (tenant_id,offer_id,order_id,courier_id,region_id,requested_units,offered_at,expires_at,state)
                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,'OFFERED')""",
@@ -113,6 +116,8 @@ def decide(*, connect, issuer, store, token, tenant_id, order_id, offer_id,
                           (tenant_id,order_id,courier_id,offer_id,item[2]))
                     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
                         permission=Permission("COURIER","ACCEPT_OFFER","order:"+order_id),actor=courier_id,at=at)
+                    require_policy(c,connect,tenant_id,order_id,courier_id,"ASSIGN" if valid else "DECLINE",offer_id,
+                        {"offer_id":offer_id,"courier_id":courier_id,"accept":accept,"valid":valid})
                     c.execute("""UPDATE doobr_private.dispatch_offers SET state=%s,decided_at=%s
                          WHERE tenant_id=%s AND offer_id=%s""",
                          ("ACCEPTED" if valid else "DECLINED" if not accept else "EXPIRED",at,tenant_id,offer_id))
@@ -156,6 +161,8 @@ def release_assignment(*, connect, issuer, store, token, tenant_id, order_id,
                         raise Denied("independent release authority denied")
                     require_current(issuer=issuer,store=store,token=token,tenant=tenant_id,
                         permission=Permission("OPERATOR","TRANSITION_ORDER","order:"+order_id),actor=actor,at=at)
+                    require_policy(c,connect,tenant_id,order_id,actor,"RELEASE",str(assigned[1]),
+                        {"courier_id":str(assigned[0]),"reason":reason})
                     c.execute("""UPDATE doobr_private.dispatch_assignments
                         SET state='RELEASED',released_at=%s
                         WHERE tenant_id=%s AND order_id=%s AND state='ACTIVE'""",
@@ -193,11 +200,13 @@ def match_couriers(*, connect, issuer, store, token, tenant_id, order_id,
                 with db.cursor() as c:
                     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
                     c.execute("""SELECT region_id,state FROM doobr_private.delivery_orders
-                       WHERE tenant_id=%s AND order_id=%s""",(tenant_id,order_id))
+                       WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     order=c.fetchone()
                     if not order or order[1]!="RETAILER_READY":
                         raise Denied("order not ready for scheduling")
                     region=str(order[0])
+                    from uuid import uuid4
+                    require_policy(c,connect,tenant_id,order_id,actor,"MATCH",str(uuid4()),{"limit":limit},mutates_order=False)
                     c.execute("""SELECT p.courier_id,p.capacity-COALESCE(r.units,0) AS free_units,
                             p.updated_at FROM doobr_private.courier_region_presence p
                             JOIN doobr_private.actors a ON a.tenant_id=p.tenant_id

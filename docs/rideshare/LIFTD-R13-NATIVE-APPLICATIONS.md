@@ -1,6 +1,6 @@
 # LIFTD-R13 — Native Android and iOS applications
 
-Status: **OPEN — 82 distinct affected application tests PASS; Android emulator qualification PASS; iOS simulator correction pending.** Baseline R12 closed at 31b56dd00ab17bfecad4695b36868fd56d3ffa60. Candidate e205b22ef0ee4fcf5731d742436030cd72c7548f. No M-MBL-A, MBL closeout L3, physical-device or distribution acceptance asserted yet.
+Status: **CLOSED on merge — 82 distinct affected application tests PASS; Android emulator and iOS simulator qualification PASS.** Baseline R12 closed at 31b56dd00ab17bfecad4695b36868fd56d3ffa60. Candidate e205b22ef0ee4fcf5731d742436030cd72c7548f. No M-MBL-A, MBL closeout L3, physical-device or distribution acceptance asserted yet.
 
 ## Implemented
 
@@ -39,3 +39,7 @@ The only changed test assertion enables bounded scrolling to locate the real dri
 ## iOS simulator executable entitlement reconciliation
 
 [50837249408 attempt 2](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50837249408/attempts/2): assembly and signature verification passed. The archived build log explicitly shows all three required values in the generated LIFTdPreview.app-Simulated.xcent, and both arm64/x86_64 linker commands embedding XML and DER in __TEXT,__entitlements and __TEXT,__ents_der. The regular host-signature .xcent was intentionally empty. Previous audit read the wrong entitlement container. Corrected qualification verifies the Xcode-generated values against the actual signed executable sections on both architectures and the generated DER; host signature still verified, no re-signing, no permission bypass. Direct simulator launch and existing real OS Keychain, permission and UI checks remain mandatory. Failed original independently verified, not accepted. Android remains qualified; no application source or shared policy changed.
+
+## Final repository acceptance — 2026-12-21
+
+[50849304742](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50849304742) PASS: final Xcode XML/DER executable entitlement audit on arm64 and x86_64, direct launch and actual rider/driver UI and OS integration, one XCTest with zero failures. Android run 50834709327 PASS against the original audited APK; no application source changes between native candidates. All 82 distinct affected application tests retained. All 14 original ZIPs and 1902 internal checksums independently verified; final two exact originals permanently archived. Failed attempts remain historical failures. Owner authorized repository R13 closure and merge. No additional tests or deployment. Existing TN-MBL, LT, physical-device, distribution and separate formal MBL acceptance gates remain NOT ACCEPTED.

@@ -44,3 +44,7 @@ GRANT UPDATE (issuer_ref,consent_ref,expires_at) ON doobr_private.wallet_consent
 
 -- RM05: lifecycle_control and lifecycle_history are owner-managed/trigger-written only.
 GRANT SELECT ON doobr_private.lifecycle_history,doobr_private.lifecycle_control TO doobr_readonly;
+
+-- RM06: only trusted runtime may append scoped receipts; immutable, no policy/approval provisioning.
+GRANT INSERT ON doobr_private.compliance_receipts TO doobr_runtime;
+GRANT SELECT ON doobr_private.compliance_receipts TO doobr_readonly;

@@ -100,7 +100,8 @@ def main():
                 expect(page.get_by_role("heading",name="Edit profile")).to_be_visible()
                 expect(page.get_by_alt_text("Profile avatar")).to_be_visible()
                 expect(page.get_by_alt_text("Profile banner")).to_be_visible()
-                assert page.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth")
+                assert page.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"), (width,height,page.locator("html").evaluate("(e)=>({scroll:e.scrollWidth,width:e.clientWidth})"))
+                page.locator("img:visible").evaluate_all("(xs)=>Promise.all(xs.map(x=>x.decode()))")
                 assert page.locator("img:visible").evaluate_all("(xs)=>xs.every(x=>x.complete&&x.naturalWidth>0)")
                 page.keyboard.press("Tab");assert page.locator(":focus").count()==1
                 filename=f"ss03-{width}x{height}.png";page.screenshot(path=str(OUT/filename),full_page=True)

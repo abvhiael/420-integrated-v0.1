@@ -1,0 +1,85 @@
+name: GO-5 isolated browser-local qualification
+on:
+  push:
+    branches: ['qualification/go5-local']
+    paths: ['request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: go5-isolated-local
+  cancel-in-progress: false
+env:
+  CANDIDATE: '85373f1a60e5bb141a0196871b72cbce2904afe0'
+jobs:
+  worker:
+    if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused GO-5 worker and session qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go5
+          git rev-parse HEAD | tee qualification/go5/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          node --test bong-goggles/web/test/go5-local.test.js 2>&1 | tee qualification/go5/worker.log
+      - name: Hash worker evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go5
+          cd qualification/go5
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go5-worker-evidence
+          path: qualification/go5/
+  browser:
+    if: ${{ !contains(github.event.head_commit.message, '[worker-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build immutable candidate
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/go5
+          git rev-parse HEAD | tee ../../qualification/go5/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.1
+          npm run build 2>&1 | tee ../../qualification/go5/build.log
+          npx playwright install --with-deps chromium
+      - name: GO-5 browser-local qualification
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          node test/go5-browser.mjs 2>&1 | tee ../../qualification/go5/browser.log
+          grep -q '"scenario":"refresh-during-worker-request"' ../../qualification/go5/browser.log
+      - name: Hash browser evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go5
+          cd qualification/go5
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go5-chromium-evidence
+          path: qualification/go5/

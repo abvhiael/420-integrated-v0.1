@@ -1,6 +1,6 @@
 # DOOBR-RM04 — Identity, Wallet and credential authority
 
-Baseline b6fa4b108d3579c8299b30bc48ab38f7a6510b42. Repository implementation candidate; qualification and operational acceptance separate.
+Baseline b6fa4b108d3579c8299b30bc48ab38f7a6510b42. Repository implementation qualified; operational acceptance remains separate.
 
 ## Reconciled canonical interfaces
 
@@ -24,3 +24,7 @@ Operator lifecycle entrypoint python -m doobr.canonical_composition enroll|rotat
 Dedicated RM04 branch-only CI, no PR triggers; actual restricted PostgreSQL roles, migration and session/device persistence, real generated test RSA and Ed25519 signatures, issuer/key rotation/revocation and replay/tenant/role denial; current contract ABI and Verify/SSO response fixtures exercise read adapters. No external provider approval, signing credentials, central DOOBr registration, live chain or deployed 420Wallet status/consent API inferred. Those live operations remain separate acceptance dependencies. No website changes or regulated route activation. No unrelated ResourceProtocol, 8A8, Runtime Slice or AUTH suite requested.
 
 The verified key inventory is checked for runtime readiness; provider availability is checked on each actual protected request, not asserted by local readiness. Wallet consent references are persisted separately from one-time nonce digests. The session projection only reports a current consent window after a fresh Wallet status check; failed Wallet status denies wallet-gated action without blocking separately authenticated ordinary reads. No consent token stored; exact current reference must match each action proof.
+
+## Exact-SHA qualification and evidence
+
+Candidate fe2ce5a04dfa7fcdbe2cabeefd15cb89d2e2b46a, run 50899175601/job 157114914192: **PASS, 44/44 tests (11 new RM04 scenarios, 33 directly affected regressions).** The seven unittest suites reported 11, 5, 3, 12, 5, 4 and 4 tests respectively; infrastructure initialization messages are not counted as test results. New scenarios exercised actual generated RSA and Ed25519 signatures, issuer/purpose/audience/time/key rotation and status-replay rejection, 420ID opaque introspection response compatibility, exact Registry/Identity/Verify read-adapter wire and ABI fixtures, actual PostgreSQL 15/PostGIS migration from fourteen historical migrations to fifteen, TLS with SCRAM channel binding, restricted database roles, legacy unbound session rejection, real HTTP runtime ownership and tenant isolation, concurrent device enrollment and rotation, monotonic revocation, persistent mobile replay and atomic Wallet consent nonce consumption. Archive: `docs/audit/doobr-rm04-evidence/manifest.json` and `docs/audit/doobr-rm04-evidence/job-157114914192.txt`. Remote authority and deployed chain responses were controlled fixtures, not live production or testnet verification. The existing central 420ID catalogue has no DOOBr entry; approved registration, independent signer/status profile, release pins, credentials, provider connectivity and trusted transport remain operational acceptance dependencies. No regulated operation has been activated.

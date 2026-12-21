@@ -143,6 +143,10 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   writeJSON(w,201,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return
  }
+ if len(parts)==2&&parts[1]=="go-review"&&r.Method=="GET"{
+  review,e:=h.Sessions.GoReview(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"review":review,"onChain":false,"wager":false,"rewards":false});return
+ }
  if len(parts)==2&&parts[1]=="chess-actions"&&r.Method=="GET"{
   state,e:=h.Sessions.Get(ctx,viewer,id);if e!=nil{classicRoomError(w,e);return}
   if state.GameID!="chess"{deny(w,404);return}

@@ -4,6 +4,12 @@ const coords='ABCDEFGHJKLMNOPQRST', colors=['','Black','White'];
 export const goReviewCoordinate=p=>coords[p%19]+(19-Math.floor(p/19));
 const sgfPoint=p=>String.fromCharCode(97+p%19,97+Math.floor(p/19));
 const resultCode=r=>r.reason==='score'?(r.winner? (r.winner===1?'B+':'W+')+Math.abs(r.scores[0]-r.scores[1])/2:'0'):r.reason==='resign'?(r.winner===1?'B+R':'W+R'):r.reason==='timeout'?(r.winner===1?'B+T':'W+T'):['no-result','journal-capacity'].includes(r.reason)?'Void':null;
+const journalTypes=['place','pass','resign','dead','seki','accept','resume','noresult','confirm-start','confirm-end','confirm-place','confirm-pass','confirm-ko-pass','timeout'];
+export function decodeGoReviewJournal(journal,count){
+ if(typeof journal!=='string'||journal.length>10924||!Number.isSafeInteger(count)||count<0||count>4096)throw Error('Invalid review journal');
+ const raw=atob(journal);if(btoa(raw)!==journal||raw.length!==count*2)throw Error('Invalid journal encoding');
+ const out=[];for(let i=0;i<raw.length;i+=2){const n=raw.charCodeAt(i)*256+raw.charCodeAt(i+1),k=(n>>9)&15,p=n&511;if(n>>14||k>=journalTypes.length||p>361||[0,3,4,10,12].includes(k)!==(p>0))throw Error('Invalid review action');out.push({type:journalTypes[k],actor:1+((n>>13)&1),...(p?{point:p-1}:{})})}return out;
+}
 export function goReviewFrame(record,index){
  const {config,history,terminal,online}=record;
  if(!Array.isArray(history)||history.length>4096||!Number.isInteger(index)||index<0||index>history.length)throw Error('Invalid review cursor');
@@ -34,8 +40,8 @@ export function goReviewSGF(record){
 }
 export function openGoReview(host,record,win=window){
  const dialog=host.querySelector('[data-go-dialog]'),body=host.querySelector('[data-go-dialog-body]'),doc=host.ownerDocument;
- if(dialog.open)dialog.close();
- const snapshot=structuredClone(record);let cursor=snapshot.history.length,seq=0,disposed=false,ready=false;
+ if(dialog.open)return;
+ const snapshot=structuredClone(record);let cursor=snapshot.history.length,seq=0,disposed=false;
  const el=(tag,t)=>{const e=doc.createElement(tag);if(t!==undefined)e.textContent=t;return e};
  const status=el('p','Loading verified journal…');status.setAttribute('role','status');const board=el('div');board.className='go-review-board';board.setAttribute('role','img');board.setAttribute('aria-label','Review board');
  const cells=Array.from({length:361},()=>el('span'));board.append(...cells);
@@ -50,7 +56,7 @@ export function openGoReview(host,record,win=window){
  worker.onmessage=e=>{const m=e.data;if(disposed||m.id!==seq)return;if(m.error){status.textContent=m.error;return}
  if(m.sgf){const url=win.URL.createObjectURL(new win.Blob([m.sgf],{type:'application/x-go-sgf'}));const a=el('a');a.href=url;a.download='bonggoggles-go.sgf';a.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),1000);return}
  if(m.analysis){analysis.textContent=m.analysis;return}
- const f=m.frame;ready=true;cursor=f.index;cells.forEach((cell,i)=>{cell.dataset.stone=colors[f.board[i]]||'';cell.dataset.territory=String(f.territory?.[i]??0)});
+ const f=m.frame;cursor=f.index;cells.forEach((cell,i)=>{cell.dataset.stone=colors[f.board[i]]||'';cell.dataset.territory=String(f.territory?.[i]??0)});
  board.setAttribute('aria-label','Review position '+cursor+'; '+f.board.filter(x=>x===1).length+' Black stones, '+f.board.filter(x=>x===2).length+' White stones');
  status.textContent='Journal action '+cursor+' / '+f.length+' · '+f.phase+(f.action?' · '+colors[f.action.actor]+' '+f.action.type+(f.action.point===undefined?'':' '+goReviewCoordinate(f.action.point)):' · initial position');
  detail.textContent='Prisoners: Black '+f.captures[0]+' / White '+f.captures[1]+(f.captured.length?' · Captured at '+f.captured.map(goReviewCoordinate).join(', '):'')+(f.territory?' · Score Black '+f.scores[0]/2+' / White '+f.scores[1]/2:'');

@@ -2,15 +2,20 @@ name: SS-01 SmokeSignals foundation
 on:
   pull_request:
     paths:
-      - 'smoke-signals/web/**'
-      - 'smoke-signals/qualification/**'
-      - 'smoke-signals/README.md'
-      - 'smoke-signals/integrations/**'
-      - 'smoke-signals/mobile/**'
-      - 'services/smoke-signals/**'
-      - 'docs/smoke-signals/**'
+      - 'smoke-signals/web/assets/**'
+      - 'smoke-signals/web/asset-manifest.json'
+      - 'smoke-signals/web/ASSET-SHA256SUMS'
+      - 'smoke-signals/web/core/identity.mjs'
+      - 'smoke-signals/web/core/design-system.mjs'
+      - 'smoke-signals/web/core/preview.mjs'
+      - 'smoke-signals/web/styles/design-system.css'
+      - 'smoke-signals/web/index.html'
+      - 'smoke-signals/web/_headers'
+      - 'smoke-signals/web/tests/design-system.test.mjs'
+      - 'smoke-signals/qualification/qualify_artwork.py'
+      - 'smoke-signals/qualification/test_artwork.py'
+      - 'smoke-signals/qualification/master-artwork.json'
       - '.github/workflows/ss01-foundation.yml'
-      - '!docs/smoke-signals/evidence/**'
   workflow_dispatch:
 permissions:
   contents: read

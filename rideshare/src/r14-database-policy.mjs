@@ -9,7 +9,7 @@ const singleton='safety_control privacy_worker'.split(' ');
 export const tablePolicy=Object.freeze(Object.fromEntries([
  ['migrations',['SELECT']],...append.map(t=>[t,['SELECT','INSERT']]),...mutable.map(t=>[t,['SELECT','INSERT','UPDATE']]),...singleton.map(t=>[t,['SELECT','UPDATE']]),['mobile_signins',['SELECT','INSERT','UPDATE','DELETE']]
 ].map(([t,p])=>[t,Object.freeze(p)])));
-const seqPolicy=Object.freeze(['payout_projections_id_seq']);
+const seqPolicy=Object.freeze(['payout_projections_id_seq','operator_audit_id_seq']);
 const same=(a,b)=>a.length===b.length&&a.slice().sort().join(',')===b.slice().sort().join(',');
 async function identity(c,role,database){
  const r=(await c.query("SELECT current_user AS role,current_database() AS db,r.rolsuper,r.rolcreatedb,r.rolcreaterole,r.rolreplication,r.rolbypassrls,EXISTS(SELECT 1 FROM pg_auth_members WHERE member=r.oid) AS member,(SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AS tls FROM pg_roles r WHERE r.rolname=current_user")).rows[0];
@@ -38,7 +38,7 @@ export async function applyRuntimePolicy(pool,database){
   await c.query('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA liftd FROM PUBLIC,liftd_runtime');
   await c.query('GRANT USAGE ON SCHEMA liftd TO liftd_runtime');
   for(const [t,p] of Object.entries(tablePolicy))await c.query('GRANT '+p.join(',')+' ON liftd.'+t+' TO liftd_runtime');
-  for(const s of seqPolicy)await c.query('GRANT USAGE ON SEQUENCE liftd.'+s+' TO liftd_runtime');
+  await c.query('GRANT USAGE ON SEQUENCE liftd.payout_projections_id_seq TO liftd_runtime');
   await c.query('GRANT EXECUTE ON FUNCTION liftd.privacy_is_protected(text) TO liftd_runtime');
   await c.query('COMMIT');
  }catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}
@@ -53,6 +53,8 @@ export async function verifyRuntimePolicy(pool,database){
   if(rows.length!==Object.keys(tablePolicy).length*7||rows.some(x=>x.allowed!==tablePolicy[x.name]?.includes(x.priv)||x.grantable||(!x.allowed&&x.column_allowed)))deny();
   const seq=(await c.query("SELECT has_sequence_privilege(current_user,'liftd.payout_projections_id_seq','USAGE') AS use,has_sequence_privilege(current_user,'liftd.payout_projections_id_seq','UPDATE') AS update,has_sequence_privilege(current_user,'liftd.payout_projections_id_seq','SELECT') AS read,has_sequence_privilege(current_user,'liftd.payout_projections_id_seq','USAGE WITH GRANT OPTION') AS grantable")).rows[0];
   if(!seq?.use||seq.update||seq.read||seq.grantable)deny();
+  const identitySeq=(await c.query("SELECT has_sequence_privilege(current_user,'liftd.operator_audit_id_seq','USAGE') AS use,has_sequence_privilege(current_user,'liftd.operator_audit_id_seq','UPDATE') AS update,has_sequence_privilege(current_user,'liftd.operator_audit_id_seq','SELECT') AS read")).rows[0];
+  if(!identitySeq||Object.values(identitySeq).some(Boolean))deny();
   const f=(await c.query("SELECT p.proname AS name,pg_get_function_identity_arguments(p.oid) AS args,has_function_privilege(current_user,p.oid,'EXECUTE') AS allowed,has_function_privilege(current_user,p.oid,'EXECUTE WITH GRANT OPTION') AS grantable FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='liftd'")).rows;
   if(f.filter(x=>x.allowed).length!==1||f.some(x=>x.grantable||x.allowed&&x.name!=='privacy_is_protected'))deny();
  }finally{c.release()}

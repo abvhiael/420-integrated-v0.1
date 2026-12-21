@@ -1,6 +1,6 @@
 {
   "phase": "GO-5",
-  "status": "ALL GO-5 TECHNICAL QUALIFICATION COMPLETE — merge pending",
+  "status": "CLOSED — MERGED; ALL GO-5 TECHNICAL QUALIFICATION COMPLETE",
   "qualifiedCandidate": "85373f1a60e5bb141a0196871b72cbce2904afe0",
   "testOnlyCorrection": "f418e1d34098d28e454b91872908f3352a36b1c4",
   "worker": {
@@ -97,7 +97,22 @@
   "pending": [],
   "productionDeployment": false,
   "closure": {
-    "status": "qualified; merge pending",
-    "productionDeployment": false
+    "status": "CLOSED",
+    "date": "2026-12-20",
+    "pr": 1734,
+    "merged": true,
+    "mergeCommit": "c19adaab5124f37f14889a1a89311edb5a801ee6",
+    "qualifiedCandidate": "85373f1a60e5bb141a0196871b72cbce2904afe0",
+    "testOnlyCorrection": "f418e1d34098d28e454b91872908f3352a36b1c4",
+    "evidenceHead": "3b3a67a5625127e1b13eda36ab10b304b3ad9fbf",
+    "verifiedMergeParents": [
+      "08450669c1db2f9e12d5453826ac2958ed97a2db",
+      "3b3a67a5625127e1b13eda36ab10b304b3ad9fbf"
+    ],
+    "qualifiedFrontendTreeUnchanged": true,
+    "unrelatedMainTreesPreserved": true,
+    "technicalRequirementsOutstanding": 0,
+    "productionDeployment": false,
+    "ci": "No additional qualification runs launched during archival and merge."
   }
 }

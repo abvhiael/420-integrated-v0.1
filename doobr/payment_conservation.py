@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime,timezone
 from .auth import Denied
 from .retailer import AuthorizedRetailOrder
-from .pay_receipt_adapter import verify_prepaid_settlement
+from .pay_receipt_adapter import verify_receipt_observation
 
 @dataclass(frozen=True)
 class SettlementAccounting:
@@ -33,8 +33,8 @@ def verify_payment_accounting(*,retail_order,pay_authority,accounting_authority,
      not approved_accounting_issuers):
   raise Denied("invalid conservation context")
  # 420Pay is independently verified before any event is recorded.
- receipt=verify_prepaid_settlement(retail_order=retail_order,pay_authority=pay_authority,
-     approved_issuers=approved_pay_issuers,now=now)
+ receipt=verify_receipt_observation(retail_order=retail_order,pay_authority=pay_authority,
+     approved_issuers=approved_pay_issuers,now=now,allow_refunds=True)
  try:
   record=accounting_authority.verify_accounting(
      payment_ref=receipt.payment_ref,at=now)
@@ -46,13 +46,14 @@ def verify_payment_accounting(*,retail_order,pay_authority,accounting_authority,
       record.gross_minor!=receipt.amount_minor or
       any(type(n) is not int or n<0 for n in amounts) or
       record.gross_minor!=sum(amounts[1:5])+record.refunded_minor or
-      record.refunded_minor>record.gross_minor or
+      record.refunded_minor!=receipt.refunded_minor or record.refunded_minor>record.gross_minor or
+      record.dev_vault_minor>(record.dev_vault_minor+record.platform_minor)//10 or
       record.vault_ref!=canonical_vault_ref or
       record.cancelled is not False and record.cancelled is not True or
       (record.cancelled and record.refunded_minor!=record.gross_minor) or
       not record.callback_id or len(record.callback_id)>128 or
       not isinstance(record.recorded_at,datetime) or
-      record.recorded_at.tzinfo is None or record.recorded_at>now):
+      record.recorded_at.tzinfo is None or not 0<=(now-record.recorded_at).total_seconds()<=30):
    raise Denied("non-conserving or untrusted canonical accounting")
   if accounting_authority.verify_vault_route(payment_ref=record.payment_ref,
        vault_ref=canonical_vault_ref,amount_minor=record.dev_vault_minor,at=now) is not True:

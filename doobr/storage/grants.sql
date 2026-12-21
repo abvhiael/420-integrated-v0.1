@@ -49,3 +49,7 @@ GRANT SELECT ON doobr_private.lifecycle_history,doobr_private.lifecycle_control 
 GRANT INSERT ON doobr_private.compliance_receipts TO doobr_runtime;
 GRANT SELECT ON doobr_private.compliance_receipts TO doobr_readonly;
 GRANT SELECT ON doobr_private.compliance_publications TO doobr_readonly;
+
+-- RM07 append-only observations; claim tables are trigger-written only.
+GRANT INSERT ON doobr_private.financial_observations TO doobr_runtime;
+GRANT SELECT ON doobr_private.financial_observations,doobr_private.financial_claims,doobr_private.financial_vault_claims TO doobr_readonly;

@@ -1858,7 +1858,7 @@
             "minimum": 0
           },
           "receipt_status": {
-            "const": "NOT_VERIFIED"
+            "enum": ["NOT_VERIFIED", "SETTLED", "PARTIALLY_REFUNDED", "REFUNDED"]
           },
           "wallet_consent_active": {
             "type": "boolean"

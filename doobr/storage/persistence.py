@@ -37,7 +37,8 @@ PINS = {
 PINS["0012_rm03_integrity.up.sql"] = "319cd1de5684fdb858c7be610bdf7578bf2ee6e7"
 PINS["0013_rm04_authority.up.sql"] = "844c55eaa14202a6845bb02385cc16b4693dd16d"
 PINS["0014_rm05_integrity.up.sql"] = "f667deff120c5928c5d2663d7d7977237dd4ad75"
-FILES = tuple(PINS) + ("0015_rm06_compliance.up.sql",)
+PINS["0015_rm06_compliance.up.sql"] = "182d48ab0918603bb7825ddc583c840aa9f831ba"
+FILES = tuple(PINS) + ("0016_rm07_financial.up.sql",)
 TABLES = frozenset("""tenants actors service_regions delivery_orders private_delivery_data
 custody_evidence policy_evidence retention_audit identity_sessions role_grants access_audit
 retailer_authorizations retailer_prepaid_evidence courier_credentials courier_region_presence
@@ -45,7 +46,7 @@ order_commands dispatch_offers dispatch_assignments console_cases console_case_e
 location_permissions location_samples mobile_replay_receipts return_cases return_events
 event_outbox event_receipts operation_audit instance_heartbeats
 identity_devices identity_session_bindings wallet_consent_refs wallet_consent_nonces
-lifecycle_control lifecycle_history compliance_receipts compliance_publications""".split())
+lifecycle_control lifecycle_history compliance_receipts compliance_publications financial_claims financial_vault_claims financial_observations""".split())
 ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer")
 ALLOWED_DSN = frozenset({"host","port","dbname","user","password","sslmode","sslrootcert",
                          "channel_binding","connect_timeout","application_name"})

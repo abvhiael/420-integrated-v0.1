@@ -189,6 +189,11 @@ def require_policy(c,connect,tenant,order,actor,action,operation_id,context,*,mu
         if previous_policy:
             require(previous_policy==(proof["policy_digest"],proof["dependency_digest"],proof["revocation_epoch"]),
                     "conflicting current publication")
+        # Pay remains independently authoritative. A stale/refunded payment
+        # vetoes commercial progression; recovery and cancellation remain separate.
+        if action in {"APPROVE_ELIGIBILITY","READY_PICKUP","OFFER","ASSIGN","MATCH","PICKUP","START_TRANSIT","START_HANDOFF","DELIVER"}:
+            from .financial_authority import require_current_settlement
+            require_current_settlement(c,connect,tenant,order)
         receipt=hashlib.sha256(raw+sig).hexdigest()
         c.execute("""INSERT INTO doobr_private.compliance_receipts
              (tenant_id,order_id,actor_id,receipt_digest,operation_id,expected_revision,prior_state,stage,action,entry,

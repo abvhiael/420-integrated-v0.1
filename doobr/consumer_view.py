@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import datetime,timezone
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .financial_authority import projection
 
 @dataclass(frozen=True)
 class ConsumerView:
@@ -35,7 +36,7 @@ def read_own_order(*,connect,identity_issuer,session_store,signed_token,tenant_i
                         raise Denied("order not found or not owned")
                     # Receipt MUST be authenticated by the canonical retailer/Pay adapter.
                     # Never manufacture a receipt from state, purchase totals or wallet state.
-                    return ConsumerView(order_id,row[1],row[2],"NOT_VERIFIED",
+                    return ConsumerView(order_id,row[1],row[2],projection(cur,connect,tenant_id,order_id),
                         session.wallet_consent_until is not None and session.wallet_consent_until>at)
     except Denied: raise
     except Exception as exc: raise Denied("consumer order read unavailable") from exc

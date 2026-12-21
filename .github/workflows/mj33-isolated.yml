@@ -1,4 +1,4 @@
-name: MJ-3.3 isolated hand and claim engine qualification
+name: MJ-3.3 Go-only correction and inherited JavaScript parity
 on:
   push:
     branches:
@@ -9,37 +9,45 @@ on:
 permissions:
   contents: read
 jobs:
-  hand-engine:
+  go-parity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 65dbb55381e87e4e62143520572f91d092968afc
+          ref: e2a9eecd13a09d4cfeb52ebe96c0d98f70306ac3
+          fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23.x'
           cache: false
-      - name: Pin candidate and frozen specification
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50922683671
+          github-token: ${{ github.token }}
+          name: mj33-hand-evidence
+          path: qualification/mj3-3
+      - name: Verify retained JavaScript qualification and unchanged dependencies
         run: |
-          test "$(git rev-parse HEAD)" = '65dbb55381e87e4e62143520572f91d092968afc'
+          test "$(git rev-parse HEAD)" = 'e2a9eecd13a09d4cfeb52ebe96c0d98f70306ac3'
+          test "$(git diff --name-only '65dbb55381e87e4e62143520572f91d092968afc' HEAD)" = 'services/bong-goggles-account-social/mahjongwall/hand.go'
           test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
-          mkdir -p qualification/mj3-3
-          printf '%s\n' '{"candidate":"65dbb55381e87e4e62143520572f91d092968afc","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-3/CANDIDATE.json
-          node --version > qualification/mj3-3/TOOLCHAIN.txt
-          go version >> qualification/mj3-3/TOOLCHAIN.txt
-      - name: Qualify new JavaScript hand transitions and scoring
-        run: |
-          set -o pipefail
-          MJ33_TRACE="$PWD/qualification/mj3-3/hand-traces.json" node --test bong-goggles/web/test/mahjong-hand.test.js | tee qualification/mj3-3/javascript.tap
-          node --check bong-goggles/web/scripts/qualify-web.mjs
-          test "$(wc -c < bong-goggles/web/core/mahjong-hand.js)" -le 18432
-          test "$(wc -c < bong-goggles/web/core/mahjong-score.js)" -le 10240
-      - name: Qualify Go hand engine and compare exact JS traces
+          cd qualification/mj3-3
+          sha256sum -c SHA256SUMS
+          grep -q '# pass 13' javascript.tap
+          grep -q '# fail 0' javascript.tap
+          test -s hand-traces.json
+          node -e "const c=require('./CANDIDATE.json');if(c.candidate!=='65dbb55381e87e4e62143520572f91d092968afc'||c.run!=='50922683671')process.exit(1)"
+          mv CANDIDATE.json JS-CANDIDATE.json
+          mv SHA256SUMS JS-ORIGINAL-SHA256SUMS
+          if test -f go-tests.txt; then mv go-tests.txt initial-go-compilation.txt; fi
+          printf '%s\n' '{"candidate":"e2a9eecd13a09d4cfeb52ebe96c0d98f70306ac3","javascriptCandidate":"65dbb55381e87e4e62143520572f91d092968afc","javascriptRun":"50922683671","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > CANDIDATE.json
+          go version > GO-TOOLCHAIN.txt
+      - name: Qualify only corrected Go engine and exact inherited replay parity
         env:
           GOTOOLCHAIN: local
           GOPROXY: 'off'
@@ -47,21 +55,20 @@ jobs:
           set -o pipefail
           MJ33_TRACE="$PWD/qualification/mj3-3/hand-traces.json" MJ33_PARITY_REPORT="$PWD/qualification/mj3-3/PARITY.json" go test -count=1 -v -run '^TestHand' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-3/go-tests.txt
           gzip -n qualification/mj3-3/hand-traces.json
-      - name: Produce evidence checksums
+      - name: Produce checksums
         if: always()
         run: |
-          mkdir -p qualification/mj3-3
           cd qualification/mj3-3
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj33-hand-evidence
+          name: mj33-corrected-evidence
           path: qualification/mj3-3/
           if-no-files-found: error
   archive:
-    needs: hand-engine
+    needs: go-parity
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -72,22 +79,26 @@ jobs:
           ref: ${{ github.sha }}
       - uses: actions/download-artifact@v4
         with:
-          name: mj33-hand-evidence
+          name: mj33-corrected-evidence
           path: qualification/mj3-3
-      - name: Independently verify exact evidence
+      - name: Independently verify final evidence and inherited JavaScript traces
         working-directory: qualification/mj3-3
         run: |
           sha256sum -c SHA256SUMS
-          node -e "const p=require('./PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.scenarios<12||p.identicalStates<12||c.candidate!=='65dbb55381e87e4e62143520572f91d092968afc')process.exit(1)"
+          node -e "const p=require('./PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.scenarios<12||p.identicalStates<12||c.candidate!=='e2a9eecd13a09d4cfeb52ebe96c0d98f70306ac3')process.exit(1)"
+          grep -q '# pass 13' javascript.tap
           grep -q '# fail 0' javascript.tap
           grep -q '^PASS$' go-tests.txt
           gzip -t hand-traces.json.gz
-      - name: Archive verified evidence permanently
+          gzip -dc hand-traces.json.gz > hand-traces.json
+          grep -E '  ./((javascript.tap)|(hand-traces.json)|(TOOLCHAIN.txt))$' JS-ORIGINAL-SHA256SUMS | sha256sum -c -
+          rm hand-traces.json
+      - name: Permanently archive verified evidence
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add qualification/mj3-3
-          git commit -m 'Archive independently verified MJ-3.3 hand evidence [skip ci]'
+          git commit -m 'Archive independently verified MJ-3.3 evidence [skip ci]'
           archive_sha="$(git rev-parse HEAD)"
           git push origin HEAD:refs/heads/qualification/mj33-isolated-20261221
           git fetch origin refs/heads/qualification/mj33-isolated-20261221

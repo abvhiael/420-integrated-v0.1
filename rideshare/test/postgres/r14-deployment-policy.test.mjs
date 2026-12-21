@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {strictDatabaseOptions} from '../../src/r14-managed-config.mjs';
 import {verifyRuntimePolicy} from '../../src/r14-database-policy.mjs';
 import {createDatabasePool,createPostgresTripStore} from '../../src/postgres-store.mjs';
@@ -32,7 +33,11 @@ test('real TLS, exact grants, denial of migration mutation, actual dispatch expi
   const row=(await runtime.query("SELECT online,revision FROM liftd.driver_availability WHERE driver_id='r14_driver'")).rows[0];
   assert.equal(row.online,false);assert.equal(Number(row.revision),2);
   await runtime.query("INSERT INTO liftd.recovery_jobs(job_id,kind,subject_id) VALUES('r14_backup','availability_sweep','r14_driver')");
-  await runtime.query("INSERT INTO liftd.mobile_signins(state_hash,challenge,expires_at) VALUES($1,$2,100)",['a'.repeat(64),'b'.repeat(64)]);
+  const digest=value=>createHash('sha256').update(value).digest('base64url');
+  const state=digest('r14-isolated-state'),challenge=digest('r14-isolated-verifier');
+  assert.equal(state.length,43);assert.equal(challenge.length,43);
+  await assert.rejects(()=>runtime.query('INSERT INTO liftd.mobile_signins(state_hash,challenge,expires_at) VALUES($1,$2,100)',[state,'b'.repeat(64)]),e=>e.code==='23514');
+  await runtime.query("INSERT INTO liftd.mobile_signins(state_hash,challenge,expires_at) VALUES($1,$2,100)",[state,challenge]);
   assert.equal((await runtime.query('DELETE FROM liftd.mobile_signins WHERE expires_at=100')).rowCount,1);
   assert.equal((await verifyRuntimePolicy(runtime,db)).ready,true);
  }finally{await runtime.end();await migrator.end()}

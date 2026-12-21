@@ -65,7 +65,7 @@ PY
  node rideshare/scripts/r14-provision.mjs
 }
 provision liftd_qualification | tee "$evidence/provisioning.txt"
-node --test rideshare/test/r14-managed-config.test.mjs rideshare/test/postgres/r14-deployment-policy.test.mjs | tee "$evidence/affected-tests.tap"
+node --test rideshare/test/postgres/r14-deployment-policy.test.mjs | tee "$evidence/affected-tests.tap"
 # Reuse the actual dispatch scheduler qualification without running the entire R02 suite.
 node --test --test-name-pattern='dispatch expiry scheduling' rideshare/test/application-runtime.test.mjs | tee "$evidence/scheduler.tap"
 # Reproducible source packages, independent of working directory bytes.

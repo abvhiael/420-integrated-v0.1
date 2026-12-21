@@ -11,7 +11,7 @@
     "qualify": "npm run check && npm test && npm run build && node scripts/qualify-web.mjs"
   },
   "dependencies": {
-    "sharp": "0.34.3"
+    "sharp": "0.35.6"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,44 @@
+RM06 corrected database run 50914782254, job 157168348965, SHA 5593ce54cf19a8158def42b103a93573609b48ff
+Selected qualification lines; all four suites passed (11+12+5+4=32).
+
+2026-12-21T22:31:03.6060968Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T22:31:03.6064415Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T22:31:04.3982719Z test_02_cancel_concurrency_terminal_audit_and_revocation (doobr.storage.tests.test_rm06_compliance.RM06.test_02_cancel_concurrency_terminal_audit_and_revocation) ... ok
+2026-12-21T22:31:04.5448018Z test_03_scheduling_capacity_decline_and_release (doobr.storage.tests.test_rm06_compliance.RM06.test_03_scheduling_capacity_decline_and_release) ... ok
+2026-12-21T22:31:04.7927540Z test_04_custody_tracking_and_terminal_cleanup (doobr.storage.tests.test_rm06_compliance.RM06.test_04_custody_tracking_and_terminal_cleanup) ... ok
+2026-12-21T22:31:05.0413384Z test_05_exception_return_recovery (doobr.storage.tests.test_rm06_compliance.RM06.test_05_exception_return_recovery) ... ok
+2026-12-21T22:31:05.1435203Z test_06_suspension_missing_control_and_mid_command_revocation (doobr.storage.tests.test_rm06_compliance.RM06.test_06_suspension_missing_control_and_mid_command_revocation) ... ok
+2026-12-21T22:31:05.4592300Z test_07_verified_full_lifecycle_and_exact_receipts (doobr.storage.tests.test_rm06_compliance.RM06.test_07_verified_full_lifecycle_and_exact_receipts) ... ok
+2026-12-21T22:31:05.7757605Z test_08_boolean_authority_cannot_bypass_and_suspension (doobr.storage.tests.test_rm06_compliance.RM06.test_08_boolean_authority_cannot_bypass_and_suspension) ... ok
+2026-12-21T22:31:05.8935280Z test_09_publication_conflict_and_rollback_across_orders (doobr.storage.tests.test_rm06_compliance.RM06.test_09_publication_conflict_and_rollback_across_orders) ... ok
+2026-12-21T22:31:06.1931609Z test_10_recovery_separate_authority_never_resumes_sale (doobr.storage.tests.test_rm06_compliance.RM06.test_10_recovery_separate_authority_never_resumes_sale) ... ok
+2026-12-21T22:31:06.4014835Z test_11_stage_skip_and_dispatch_denial (doobr.storage.tests.test_rm06_compliance.RM06.test_11_stage_skip_and_dispatch_denial) ... ok
+2026-12-21T22:31:06.4017782Z Ran 11 tests in 2.406s
+2026-12-21T22:31:06.4018497Z OK
+2026-12-21T22:31:06.6746672Z test_actual_consumer_auth_session_and_database_projection (test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-21T22:31:06.6760104Z test_configuration_and_draining (test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-21T22:31:06.6766951Z test_consumer_handler_denial_and_tenant_pinning (test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-21T22:31:06.6771710Z test_disabled_and_private_isolation (test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-21T22:31:06.6775290Z test_event_contract (test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-21T22:31:06.6781127Z test_liveness_and_readiness (test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-21T22:31:06.6784147Z test_missing_bearer_and_unknown_route (test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-21T22:31:06.6790274Z test_openapi_routes (test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-21T22:31:06.6795342Z test_private_transport_denial_and_json_validation (test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-21T22:31:06.6798165Z test_public_no_claim_or_identity (test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-21T22:31:06.6802061Z test_replay_uses_real_handler_and_denies_revocation (test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-21T22:31:06.6807338Z test_worker_maintenance_only (test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-21T22:31:06.6808990Z Ran 12 tests in 0.009s
+2026-12-21T22:31:06.6809502Z OK
+2026-12-21T22:31:06.7315756Z test_expiry_and_extra_data_denied (test_mobile_replay_api.ReplayTests.test_expiry_and_extra_data_denied) ... ok
+2026-12-21T22:31:06.7316958Z test_location_and_regulated_commands_rejected (test_mobile_replay_api.ReplayTests.test_location_and_regulated_commands_rejected) ... ok
+2026-12-21T22:31:06.7317628Z test_reconnect_idempotency (test_mobile_replay_api.ReplayTests.test_reconnect_idempotency) ... ok
+2026-12-21T22:31:06.7318149Z test_revocation_denies (test_mobile_replay_api.ReplayTests.test_revocation_denies) ... ok
+2026-12-21T22:31:06.7327011Z test_untrusted_transport_denied (test_mobile_replay_api.ReplayTests.test_untrusted_transport_denied) ... ok
+2026-12-21T22:31:06.7337556Z Ran 5 tests in 0.000s
+2026-12-21T22:31:06.7337855Z OK
+2026-12-21T22:31:06.7960424Z test_expired_revoked_credential_and_registry_denial (test_r05_5_transition_authority.TransitionSecurityTests.test_expired_revoked_credential_and_registry_denial) ... ok
+2026-12-21T22:31:06.7974252Z test_policy_change_mid_order_and_revocation (test_r05_5_transition_authority.TransitionSecurityTests.test_policy_change_mid_order_and_revocation) ... ok
+2026-12-21T22:31:06.7992185Z test_stop_between_checks_and_fail_closed_unknown (test_r05_5_transition_authority.TransitionSecurityTests.test_stop_between_checks_and_fail_closed_unknown) ... ok
+2026-12-21T22:31:06.7994754Z test_valid_fresh_transition (test_r05_5_transition_authority.TransitionSecurityTests.test_valid_fresh_transition) ... ok
+2026-12-21T22:31:06.7995646Z Ran 4 tests in 0.005s
+2026-12-21T22:31:06.7995911Z OK

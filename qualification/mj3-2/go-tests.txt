@@ -1,0 +1,16 @@
+=== RUN   TestInventory
+--- PASS: TestInventory (0.00s)
+=== RUN   TestDealAndLayout
+--- PASS: TestDealAndLayout (0.00s)
+=== RUN   TestBonusChains
+--- PASS: TestBonusChains (0.00s)
+=== RUN   TestReject
+--- PASS: TestReject (0.00s)
+=== RUN   TestConservation
+--- PASS: TestConservation (3.16s)
+=== RUN   TestParityEvidence
+--- PASS: TestParityEvidence (0.21s)
+=== RUN   TestFinalBonusExhaustion
+--- PASS: TestFinalBonusExhaustion (0.03s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall	3.399s

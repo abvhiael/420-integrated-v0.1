@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: exact canonical spec, inventory, art and IDs
+ok 1 - exact canonical spec, inventory, art and IDs
+  ---
+  duration_ms: 3.454082
+  type: 'test'
+  ...
+# Subtest: seeded walls deterministic, exact, seed checked
+ok 2 - seeded walls deterministic, exact, seed checked
+  ---
+  duration_ms: 1.983799
+  type: 'test'
+  ...
+# Subtest: secure constructor owns exact inventory and selects valid dealer
+ok 3 - secure constructor owns exact inventory and selects valid dealer
+  ---
+  duration_ms: 10.180015
+  type: 'test'
+  ...
+# Subtest: deal batches and dealer extra, all four rotations
+ok 4 - deal batches and dealer extra, all four rotations
+  ---
+  duration_ms: 0.49536
+  type: 'test'
+  ...
+# Subtest: odd side layout is stable and remaining counts match cursors
+ok 5 - odd side layout is stable and remaining counts match cursors
+  ---
+  duration_ms: 0.513381
+  type: 'test'
+  ...
+# Subtest: consecutive bonus replacements from tail are exposed in order
+ok 6 - consecutive bonus replacements from tail are exposed in order
+  ---
+  duration_ms: 0.263922
+  type: 'test'
+  ...
+# Subtest: opening Great Flowers stops and conserves still-pending deal tiles
+ok 7 - opening Great Flowers stops and conserves still-pending deal tiles
+  ---
+  duration_ms: 0.392806
+  type: 'test'
+  ...
+# Subtest: live draw bonus and replacement boundary
+ok 8 - live draw bonus and replacement boundary
+  ---
+  duration_ms: 0.602943
+  type: 'test'
+  ...
+# Subtest: invalid inventory, wrong phases, duplicate and fabricated IDs rejected
+ok 9 - invalid inventory, wrong phases, duplicate and fabricated IDs rejected
+  ---
+  duration_ms: 2.139747
+  type: 'test'
+  ...
+# Subtest: complete no-claim traversals conserve all physical IDs to terminal
+ok 10 - complete no-claim traversals conserve all physical IDs to terminal
+  ---
+  duration_ms: 1784.699051
+  type: 'test'
+  ...
+# Subtest: last ordinary draw and final discard leave claim window before exhaustion
+ok 11 - last ordinary draw and final discard leave claim window before exhaustion
+  ---
+  duration_ms: 14.926824
+  type: 'test'
+  ...
+# Subtest: final bonus cannot manufacture a replacement after cursors meet
+ok 12 - final bonus cannot manufacture a replacement after cursors meet
+  ---
+  duration_ms: 18.52317
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1922.574433

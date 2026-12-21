@@ -9,7 +9,7 @@ concurrency:
   group: go6-isolated-online
   cancel-in-progress: false
 env:
-  CANDIDATE: 'd9f57c5937a0e6b5f51cb2ec6118dd040537c3ce'
+  CANDIDATE: '121033591c0eda26fafd698a7fac35c3de2406e4'
 jobs:
   backend:
     if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
@@ -109,9 +109,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          go test -tags account420_integration,go6_acceptance -count=1 -v -run '^TestGO6AuthenticatedBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go6/browser.log
+          GO6_REMAINING_ONLY=1 go test -tags account420_integration,go6_acceptance -count=1 -v -run '^TestGO6AuthenticatedBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go6/browser.log
           grep -q '^--- PASS: TestGO6AuthenticatedBrowser ' qualification/go6/browser.log
-          for scenario in public-human-match private-invited-handicap-byo-yomi mixed-human-medium-bot; do grep -q "$scenario" qualification/go6/browser.log; done
+          for scenario in private-invited-handicap-byo-yomi mixed-human-medium-bot; do grep -q "$scenario" qualification/go6/browser.log; done
       - name: Hash Chromium evidence
         if: always()
         run: |

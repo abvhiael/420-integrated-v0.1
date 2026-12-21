@@ -43,9 +43,10 @@ export function createIndependentSafetyAuthority({pool,privateKey,identity,polic
    await c.query('BEGIN');await c.query("SET LOCAL lock_timeout='3s'");await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:safety-owner:'+operation+':'+key]);
    const row=(await c.query('SELECT binding_hash,result FROM liftd_safety_owner.receipts WHERE operation=$1 AND effect_key=$2',[operation,key])).rows[0];
    if(row){if(row.binding_hash!==bindingHash)fail('SAFETY_EFFECT_CONFLICT',409);await c.query('COMMIT');return row.result}
-   const result=await work();await c.query('INSERT INTO liftd_safety_owner.receipts(operation,effect_key,binding_hash,result,recorded_at) VALUES($1,$2,$3,$4,$5)',[operation,key,bindingHash,result,now()]);await c.query('COMMIT');return result;
+   const result=await work();await c.query('INSERT INTO liftd_safety_owner.receipts(operation,effect_key,binding_hash,binding,result,recorded_at) VALUES($1,$2,$3,$4,$5,$6)',[operation,key,bindingHash,b,result,now()]);await c.query('COMMIT');return result;
   }catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}
  }
+ async function recoveryPermission(operation,b){const p=await policy({operation:'authorize_recovery',binding:{operation,...b}});record(p,['approved','bindingHash','expiresAt','actorSession','approverSession']);if(p.approved!==true||p.bindingHash!==safetyDigest({operation,...b})||!int(p.expiresAt)||p.expiresAt<=now()||p.expiresAt>now()+900||!p.actorSession||!p.approverSession||p.actorSession.subject===p.approverSession.subject||p.actorSession.accountId===p.approverSession.accountId)fail('SAFE_RECOVERY_UNAUTHORIZED');const [actor,approver]=await Promise.all([identity.verify(p.actorSession),identity.verify(p.approverSession)]);if(Math.min(actor.expiresAt,approver.expiresAt,p.expiresAt)<=now())fail('SAFE_RECOVERY_UNAUTHORIZED')}
  async function perform(operation,b){
   checkRelease(b);
   if(operation==='authorize')return authorized(b);
@@ -55,6 +56,7 @@ export function createIndependentSafetyAuthority({pool,privateKey,identity,polic
    return effect(operation,b,b.eventId,async()=>({eventId:b.eventId,receiptId:'audit_'+b.eventId,accepted:true}));}
   if(operation==='deliver'){
    record(b,['release','kind','caseId','target','stage','severity','deliveryKey']);if(!['incident','support'].includes(b.kind)||!id(b.caseId)||!id(b.target)||![0,1,2].includes(b.stage)||!['critical','high','routine'].includes(b.severity)||b.deliveryKey!==safetyDigest({kind:b.kind,caseId:b.caseId,target:b.target,stage:b.stage}))fail();
+   await perform('worker_authorize',{release:b.release,kind:b.kind,caseId:b.caseId});
    const roster=await perform('roster',{release:b.release});if([roster.primary,roster.backup,roster.supervisor][b.stage]!==b.target)fail('SAFETY_DUTY_CHANGED');
    return effect(operation,b,b.deliveryKey,async()=>{const v=await delivery({operation,binding:b,idempotencyKey:b.deliveryKey});record(v,['deliveryKey','receiptId','target','delivered']);if(v.deliveryKey!==b.deliveryKey||v.target!==b.target||!id(v.receiptId)||v.delivered!==true)fail('SAFE_DELIVERY_UNCONFIRMED',503);return v});
   }
@@ -68,9 +70,10 @@ export function createIndependentSafetyAuthority({pool,privateKey,identity,polic
   if(operation==='drill'){
    record(b,['release','incidentId','commandId','approvalId','expectedGeneration','plan']);
    if(b.release.environment!=='testnet'||![b.incidentId,b.commandId,b.approvalId].every(id)||!int(b.expectedGeneration)||b.plan?.environment!=='isolated_testnet'||b.plan.livePassengers!==false||b.plan.emergencyServicesContact!==false||b.plan.releaseId!==b.release.releaseSha)fail('SAFE_DRILL_UNAUTHORIZED');
+   await recoveryPermission(operation,b);
    return effect(operation,b,safetyDigest({release:b.release,incidentId:b.incidentId,commandId:b.commandId}),async()=>{const v=await recovery({operation,binding:b});if(v?.executed!==true||v.isolated!==true||!id(v.drillReceiptId))fail('SAFE_DRILL_UNVERIFIED',503);return v})
   }
-  if(operation==='verify_restore'){if(!id(b.incidentId)||!id(b.approvalId)||!int(b.generation??b.expectedGeneration))fail();const v=await recovery({operation,binding:b});record(v,['dataIntact','holdsIntact','imageVerified','criticalOpenFindings','releaseSha','configDigest','generation','evidenceDigest']);if(v.dataIntact!==true||v.holdsIntact!==true||v.imageVerified!==true||v.criticalOpenFindings!==0||v.releaseSha!==b.release.releaseSha||v.configDigest!==b.release.configDigest||v.generation!==(b.generation??b.expectedGeneration)||!sha(v.evidenceDigest))fail('SAFE_RECOVERY_UNVERIFIED',503);return v}
+  if(operation==='verify_restore'){if(!id(b.incidentId)||!id(b.approvalId)||!int(b.generation??b.expectedGeneration))fail();await recoveryPermission(operation,b);const v=await recovery({operation,binding:b});record(v,['dataIntact','holdsIntact','imageVerified','criticalOpenFindings','releaseSha','configDigest','generation','evidenceDigest']);if(v.dataIntact!==true||v.holdsIntact!==true||v.imageVerified!==true||v.criticalOpenFindings!==0||v.releaseSha!==b.release.releaseSha||v.configDigest!==b.release.configDigest||v.generation!==(b.generation??b.expectedGeneration)||!sha(v.evidenceDigest))fail('SAFE_RECOVERY_UNVERIFIED',503);return v}
   fail();
  }
  return Object.freeze({async handle(q){record(q,['schema','operation','nonce','binding']);if(q.schema!=='liftd-safety/v1'||!ops.has(q.operation)||typeof q.nonce!=='string'||!/^[A-Za-z0-9_-]{32}$/.test(q.nonce))fail();const result=await perform(q.operation,q.binding),t=now(),payload=Buffer.from(JSON.stringify({schema:'liftd-safety-receipt/v1',owner:'LIFTdSafetyAuthority',operation:q.operation,nonce:q.nonce,bindingHash:safetyDigest(q.binding),issuedAt:t,expiresAt:t+30,result}));return {payload:payload.toString('base64url'),signature:sign(null,payload,key).toString('base64url')}}})

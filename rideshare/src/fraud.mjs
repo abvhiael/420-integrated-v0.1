@@ -14,8 +14,8 @@ const activeHold=async(client,tripId,now)=> {
 };
 export async function enforceFraudHold(client,tripId,now) {
  if(!opaque(tripId)||!Number.isSafeInteger(now)||now<0)fail('FRAUD_GUARD_INVALID',503);
- // Serialize the decision with durable hold mutations (trip row is locked by dispatch/payment where applicable).
- await client.query('SELECT trip_id FROM liftd.trips WHERE trip_id=$1 FOR SHARE',[tripId]);
+ // Shared transaction lock serializes every new-risk consumer against hold writes.
+ await client.query('SELECT pg_advisory_xact_lock_shared(hashtextextended($1,0))',['liftd:fraud-trip:'+tripId]);
  if(await activeHold(client,tripId,now))fail('FRAUD_REVIEW_HOLD',403);
 }
 export function createFraudService({pool,authenticator,verifyOperator,clock=()=>Math.floor(Date.now()/1000),maxHoldSeconds=86400}) {
@@ -28,7 +28,7 @@ export function createFraudService({pool,authenticator,verifyOperator,clock=()=>
   return p;
  }
  async function trip(c,tripId,p){
-  const t=(await c.query('SELECT snapshot FROM liftd.trips WHERE trip_id=$1 FOR UPDATE',[tripId])).rows[0]?.snapshot;
+  const t=(await c.query('SELECT snapshot FROM liftd.trips WHERE trip_id=$1',[tripId])).rows[0]?.snapshot;
   if(!t)fail('TRIP_UNAVAILABLE',404);
   if(p.role==='rider'&&t.riderId!==p.subject||p.role==='driver'&&t.driverId!==p.subject)fail('FRAUD_SCOPE_DENIED',403);
   return t;
@@ -46,12 +46,12 @@ export function createFraudService({pool,authenticator,verifyOperator,clock=()=>
   return transaction(async c=>{
    const tripId=action==='report'?input.tripId:(await c.query('SELECT trip_id FROM liftd.fraud_cases WHERE case_id=$1',[caseId])).rows[0]?.trip_id;
    if(!tripId)fail('FRAUD_CASE_UNAVAILABLE',404);
-   const p=await permit(token,tripId,'fraud.'+action);const snapshot=await trip(c,tripId,p);
+   const p=await permit(token,tripId,'fraud.'+action);await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:fraud-trip:'+tripId]);const snapshot=await trip(c,tripId,p);
    if(['hold','clear','release','close'].includes(action)&&p.role!=='operator')fail('FRAUD_OPERATOR_REQUIRED',403);
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:fraud-command:'+p.subject+':'+input.commandId]);
    const requestHash=digest({caseId,action,input});
    const prior=(await c.query('SELECT case_id,request_hash,result FROM liftd.fraud_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
-   if(prior){if(prior.case_id!==caseId||prior.request_hash!==requestHash)fail('FRAUD_REPLAY_CONFLICT');await permit(token,tripId,'fraud.'+action,p);return Object.freeze(prior.result)}
+   if(prior){if(prior.case_id!==caseId||prior.request_hash!==requestHash)fail('FRAUD_REPLAY_CONFLICT');const fresh=await permit(token,tripId,'fraud.'+action,p);if(verifyOperator&&['hold','clear','release','close'].includes(action))await verifyOperator(fresh,'fraud.'+action,tripId,{caseId,...input},[snapshot.riderId,snapshot.driverId].filter(Boolean),['clear','release','close'].includes(action));return Object.freeze(prior.result)}
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:fraud-case:'+caseId]);
    let row=(await c.query('SELECT * FROM liftd.fraud_cases WHERE case_id=$1 FOR UPDATE',[caseId])).rows[0];
    const t=now();let approval=null;

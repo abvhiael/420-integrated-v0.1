@@ -88,7 +88,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  if(requestAuthority)pool=requestAuthority.pool;
  let safetyOps,safetyClient;
  if(a.safetyOperations){
-  if(!ownerIdentity||!registry||Object.values(a.providers).some(p=>p.credential===a.safetyOperations.provider.credential||new URL(p.endpoint).origin===new URL(a.safetyOperations.provider.endpoint).origin))fail();
+  if(!ownerIdentity||!registry||[a.communications?.messenger?.publicKey,a.communications?.notifications?.publicKey,a.disputes?.reputation?.publicKey].includes(a.safetyOperations.publicKey)||Object.values(a.providers).some(p=>p.credential===a.safetyOperations.provider.credential||new URL(p.endpoint).origin===new URL(a.safetyOperations.provider.endpoint).origin))fail();
   safetyClient=createProviderClient(a.safetyOperations.provider,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});
   const owner=createSafetyOwner({call:safetyClient.call,publicKey:a.safetyOperations.publicKey,clock});
   safetyOps=createOperationalSafetyService({pool,authenticator,owner,release:{environment:deployment.environment,releaseSha:deployment.releaseSha,configDigest:deployment.configDigest},evidenceKeys:a.safetyOperations.evidenceKeys,activeEvidenceKey:a.safetyOperations.activeEvidenceKey,clock});
@@ -195,5 +195,5 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }
- return Object.freeze({handle,ready,runDispatchExpiry:async()=>{if(!safetyOps){const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();if(repOutbox)await repOutbox.runOnce();return result}const work=[['dispatch',()=>expiryWorker.runOnce()],['notifications',()=>outbox.runOnce()],['reputation',()=>repOutbox.runOnce()],['safety',async()=>{await safetyOps.routeOnce();await safetyOps.flushAudit();return {busy:false}}]];const results=await Promise.allSettled(work.map(([name,run])=>safetyOps.trackWorker(name,run)));if(results.some(x=>x.status==='rejected'))throw new AuthError('SAFETY_WORKER_INCOMPLETE',503);return results[0].value},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
+ return Object.freeze({handle,ready,runDispatchExpiry:async()=>{if(!safetyOps){const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();if(repOutbox)await repOutbox.runOnce();return result}const work=[['dispatch',()=>expiryWorker.runOnce()],['notifications',()=>outbox.runOnce()],['reputation',()=>repOutbox.runOnce()],['safety',async()=>{const result=await Promise.allSettled([safetyOps.routeOnce(),safetyOps.flushAudit()]);if(result.some(x=>x.status==='rejected'))throw new AuthError('SAFETY_ESCALATION_INCOMPLETE',503);return {busy:false}}]];const results=await Promise.allSettled(work.map(([name,run])=>safetyOps.trackWorker(name,run)));if(results.some(x=>x.status==='rejected'))throw new AuthError('SAFETY_WORKER_INCOMPLETE',503);return results[0].value},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
 }

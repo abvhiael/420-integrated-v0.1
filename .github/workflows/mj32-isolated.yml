@@ -1,5 +1,10 @@
 name: MJ-3.2 isolated tile inventory, wall and exact JS-Go parity
 on:
+  push:
+    branches:
+      - 'qualification/mj32-isolated-20261221'
+    paths:
+      - '.github/workflows/mj32-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

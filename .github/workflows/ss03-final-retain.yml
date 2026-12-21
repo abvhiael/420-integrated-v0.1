@@ -1,0 +1,97 @@
+name: SS-03 final original evidence retention (no tests)
+on:
+  push:
+    branches: ['qualification/ss03-final-retain-20261221']
+    paths: ['.github/workflows/ss03-final-retain.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: cd6c99d37ddaded53cad11ab26a3ae0d032d9649
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve original final regression and browser evidence; verify readback
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/qualification/ss03-browser-correction
+          test "$(git rev-parse FETCH_HEAD)" = "$QUALIFIED"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss03-final-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss03-final-archive/qualification/$QUALIFIED"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile,struct
+          repo=os.environ["GITHUB_REPOSITORY"]; root=pathlib.Path(os.environ["ARCHIVE"])
+          root.mkdir(parents=True,exist_ok=False)
+          def get(endpoint): return subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint])
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def save(name,b):
+              with (root/name).open("xb") as f: f.write(b)
+              return b
+          qualified=os.environ["QUALIFIED"]
+          runs=[(50917982908,157179212737,17488797026,"b203de85b2cbf6d5dc03985a2f0d0a9c945a5eed","d256078441796307c57725a33f7aed283a03beedd810ce8d9c2f7e36bb395cc9",1916,"failure","shared-sso"),
+                (50918547510,157181142068,17487748748,qualified,"89f51519ee9a38b6afa28c14400b89c5dff151f55654cb1af8e5a803d7324815",885827,"success","browser")]
+          verified=[]
+          dims=[[320,740],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]
+          for rid,jid,aid,head,digest,size,overall,kind in runs:
+              receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+              assert receipt["head_sha"]==head and receipt["status"]=="completed" and receipt["conclusion"]==overall and receipt["run_attempt"]==1
+              jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")))
+              assert any(j["id"]==jid and j["conclusion"]=="success" for j in jobs["jobs"])
+              if kind=="shared-sso":
+                  assert any(j["id"]==157179212351 and j["conclusion"]=="failure" for j in jobs["jobs"])
+              with zipfile.ZipFile(io.BytesIO(save(f"logs-{rid}.zip",get(f"actions/runs/{rid}/attempts/1/logs")))) as z: assert z.testzip() is None
+              artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+              a=next(a for a in artifacts["artifacts"] if a["id"]==aid)
+              assert not a["expired"] and a["workflow_run"]["head_sha"]==head and a["digest"]=="sha256:"+digest
+              data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+              assert len(data)==size==a["size_in_bytes"] and sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None
+                  expected={"central.txt","gateway.txt","sso-client.txt","source.txt"} if kind=="shared-sso" else {"browser.json","browser-test.txt","publication.json","source.txt"}|{f"ss03-{w}x{h}.png" for w,h in dims}
+                  assert set(z.namelist())==expected|{"SHA256SUMS"} and len(z.namelist())==len(expected)+1
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      d,n=line.split(maxsplit=1)
+                      assert n in expected and n not in checks and sha(z.read(n))==d
+                      checks[n]=d
+                  assert set(checks)==expected and z.read("source.txt").decode().strip()==head
+                  if kind=="shared-sso":
+                      central=z.read("central.txt").decode();gateway=z.read("gateway.txt").decode();js=z.read("sso-client.txt").decode()
+                      assert central.count("--- PASS:")==8 and gateway.count("--- PASS:")==9 and "--- FAIL:" not in central+gateway
+                      assert "# pass 3" in js and "# fail 0" in js and "# skipped 0" in js
+                  else:
+                      b=json.loads(z.read("browser.json"))
+                      assert [x["viewport"] for x in b["viewports"]]==dims
+                      for v in b["viewports"]:
+                          w,h=v["viewport"]; n=f"ss03-{w}x{h}.png"
+                          assert v["status"]=="PASS" and v["screenshot"]==n
+                          im=z.read(n);assert im[:8]==b"\x89PNG\r\n\x1a\n"
+                          pw,ph=struct.unpack(">II",im[16:24]);assert pw==w and ph>=h
+                      assert all(b[k] is True for k in ["email","virtual_passkey","wallet_consent","media","privacy","discovery","renewal","lifecycle","logout","actual_http"])
+                      assert "--- PASS: TestSS03ChromiumProfile" in z.read("browser-test.txt").decode()
+                  verified.append({"run_id":rid,"job_id":jid,"artifact_id":aid,"head":head,"sha256":digest,"internal_checksums":len(checks),"job_status":"PASS","workflow_conclusion":overall,"scope":kind})
+          initial=json.loads(save("run-50917883638.json",get("actions/runs/50917883638")))
+          assert initial["conclusion"]=="failure" and initial["head_sha"]=="f68d985f18c84ee6f0532ce4d5d5bbc2a3acc44f"
+          initialjobs=json.loads(save("jobs-50917883638.json",get("actions/runs/50917883638/attempts/1/jobs?per_page=100")))
+          assert initialjobs["total_count"]==0
+          save("verification.json",(json.dumps({"qualified_head":qualified,"original_backend_archive":"1b67046ee1ec9d8f74949adee7b5a0f592a7f7b5","runs":verified,"shared_sso_tests":20,"browser_viewports":dims,"status":"PASS","scope":"local disposable PostgreSQL, real HTTP/Chromium and virtual authenticator; no live deployment"},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss03-final-archive"
+          (cd "qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED"
+          git commit -m "Retain final original SS-03 qualification evidence for $QUALIFIED"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss03-final-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss03-final-readback/qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

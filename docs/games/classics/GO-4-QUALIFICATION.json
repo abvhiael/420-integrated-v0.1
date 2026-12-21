@@ -1,6 +1,6 @@
 {
   "phase": "GO-4",
-  "status": "implementation committed; local engine qualification passed; integration pending",
+  "status": "Backend integration and memory PASS; browser qualification in progress",
   "implementation": "bb6bbcfe55b0ad8a0f85bb6fd6df66ace4d78bb2",
   "seed": 321,
   "go_source_blobs": {
@@ -130,10 +130,52 @@
     "browser_scoring_watchdog_ms": 180000
   },
   "pending": [
-    "Complete repository compile and qualification of service integration",
-    "PostgreSQL concurrent worker, pacing and timed recovery test",
-    "Chromium worker responsiveness and visible pacing on candidate build",
-    "Measured peak memory in deployed/browser environment"
+    "Chromium responsiveness, visible pacing and browser peak memory on candidate build"
   ],
-  "ci": "No workflows requested; retain existing GO-3 evidence. Do not activate production or mark closed until integration passes."
+  "ci": "Two isolated workflow invocations on non-release control branch, first backend+browser, second browser only after npm lockfile failure; no application-branch workflows. Existing GO-3 evidence retained.",
+  "integration": {
+    "candidate": "7e01da8d6fa210c326c8ef7792d9f841013edb2d",
+    "backend": {
+      "run": 50699119498,
+      "job": 156443651324,
+      "conclusion": "success",
+      "serviceBuild": "PASS",
+      "testPackageCompile": "PASS",
+      "postgres": "PASS 3/3, real PostgreSQL 16; concurrent worker serialization, pacing, clock profile, journal verification, dedicated sweep",
+      "sweepMs": [
+        30.954994,
+        32.846897,
+        32.862271
+      ],
+      "peakPostgresTestRSSKiB": 19104,
+      "peakFullMatchRSSKiB": 67248,
+      "match": {
+        "levels": [
+          "hard",
+          "medium"
+        ],
+        "moves": 304,
+        "scoreHalfpoints": [
+          60,
+          57
+        ],
+        "winner": 1,
+        "reason": "score"
+      },
+      "archive": "docs/games/classics/GO-4-evidence/run-50699119498/backend.zip",
+      "artifactId": 17395297919,
+      "archiveSHA256": "3191068445ed77b373890b3131e0060f5e0aa7aaa6989cb4dac7768afa3bb257",
+      "archiveBlob": "cbd2c2dc33933260101f3a0a69ffbebb56e44647",
+      "independentVerification": "GitHub digest matches downloaded ZIP; all 7 internal SHA256 entries verified; immutable candidate confirmed"
+    },
+    "browser": {
+      "firstRun": 50699119498,
+      "job": 156443651609,
+      "status": "dependency-install failure before browser execution; no lockfile for npm ci",
+      "retryRun": 50699297539,
+      "jobRetry": 156444359954,
+      "statusRetry": "in progress",
+      "sameCandidate": true
+    }
+  }
 }

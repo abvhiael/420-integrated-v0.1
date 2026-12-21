@@ -25,11 +25,6 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  if e!=nil{return empty,e}
  seat.Subject=occupant.String;seat.Difficulty=difficulty.String
  host:=r.Host==viewer
- // Alternating Go rematches keep the original roster and consent. Ordinary
- // rooms retain the original host-seat policy; a rematch cannot replace a peer.
- goRematch:=false
- if r.GameID=="go"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
- if goRematch&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
  // Uninvited people cannot learn whether a private room exists, even by
  // probing a random UUID at a mutation endpoint.
  if !host&&r.Visibility=="private"{
@@ -38,6 +33,11 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  WHERE room_id=$1 AND subject=$2)`,id,viewer).Scan(&member)
   if e!=nil{return empty,e};if !member{return empty,ErrNotFound}
  }
+ // Alternating Go rematches keep the original roster and consent. Ordinary
+ // rooms retain the original host-seat policy; a rematch cannot replace a peer.
+ goRematch:=false
+ if r.GameID=="go"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
+ if goRematch&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
  set:=func(controller string,subject,diff any)error{
   _,err:=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_room_seats SET controller=$3,subject=$4,difficulty=$5
  WHERE room_id=$1 AND seat_index=$2`,id,x.Seat,controller,subject,diff)

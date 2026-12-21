@@ -7,7 +7,7 @@ import {derivePaymentId,directSettlementCall,digest} from '../../src/payment-pro
 export const addr=n=>'0x'+n.toString(16).padStart(40,'0');
 export const hex=v=>'0x'+digest(v);
 export const paymentConfig={chainId:420,merchant:addr(5),asset:addr(6),payRouter:addr(7),paymentRegistry:addr(8),refundManager:addr(9),settlementRouter:addr(10),developmentVault:addr(11),platformController:addr(12),passThroughController:addr(13),disbursementRegistry:addr(14)};
-export function paymentFixture(pool,pairs,controls) {
+export function paymentFixture(pool,pairs,controls,options={}) {
   const base=quoteFixture(pool,pairs,controls);let seq=0;
   const resolver=(i,purpose,fn)=>base.transport(i,purpose,r=>({sub:r.subject,nonce:r.nonce,binding:digest(r.binding),...fn(r.binding)}));
   const prepare=resolver(10,'liftd_pay_intent',b=>{
@@ -27,7 +27,7 @@ export function paymentFixture(pool,pairs,controls) {
   const beneficiary=resolver(9,'liftd_payout_binding',()=>({controller:addr(24),active:true,...(controls.beneficiaryPatch??{})}));
   const resolvers={prepare,wallet,event,operation,meter,rules,funding,beneficiary};
   const authorities={prepare:base.roots[10],wallet:base.roots[9],event:base.roots[10],operation:base.roots[10],meter:base.roots[11],rules:base.roots[6],funding:base.roots[8],beneficiary:base.roots[9]};
-  const authority=createPayAuthority({config:paymentConfig,authorities,resolvers,clock:base.clock});
+  const authority=createPayAuthority({config:paymentConfig,authorities,resolvers:{...resolvers,...options.resolvers?.(base)},financialOwner:options.financialOwner,clock:base.clock});
   const paymentService=createPaymentService({pool,authenticator:base.authenticator,authority,clock:base.clock,isPaused:()=>controls.paused??false});
   const service=createTripService({authenticator:base.authenticator,store:base.tripStore,privateLocationStore:base.privateStore,eligibilityAdapter:base.eligibilityAdapter,dispatchAdapter:base.dispatchAdapter,quoteService:base.quoteService,paymentService,clock:base.clock,isPaused:()=>controls.paused??false});
   const handler=createHttpHandler(service,base.locationService,base.dispatchAdapter,base.quoteService,paymentService);

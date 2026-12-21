@@ -84,7 +84,7 @@ class RM03(unittest.TestCase):
             verify_ledger(c,migration_plan())
             validate_catalog(c)
             c.execute("SELECT count(*) FROM doobr_private.schema_migrations")
-            self.assertEqual(c.fetchone(),(14,))
+            self.assertEqual(c.fetchone(),(len(migration_plan()),))
             c.execute("SELECT count(*) FROM pg_roles WHERE rolname IN ('doobr_owner','doobr_migrator','doobr_runtime','doobr_readonly') AND NOT rolcanlogin AND NOT rolbypassrls AND NOT rolsuper")
             self.assertEqual(c.fetchone(),(4,))
             c.execute("SET LOCAL ROLE doobr_owner")

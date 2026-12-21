@@ -39,6 +39,10 @@ def authorize_wallet_action(*,identity,session_store,signed_token,tenant_id,
             or consent.expires_at>session.expires_at
             or consent.expires_at>session.wallet_consent_until):
             raise Denied("wallet consent invalid revoked or out of scope")
+        # RM04 bound sessions carry the exact currently verified consent reference.
+        if session.wallet_consent_id is not None and (
+                session.wallet_consent_id!=consent.consent_id or session.wallet_consent_issuer!=consent.issuer):
+            raise Denied("wallet consent differs from current session binding")
         # Revalidate current canonical withdrawal separately from signed envelope.
         if wallet.is_revoked(issuer=consent.issuer,consent_id=consent.consent_id,at=now) is not False:
             raise Denied("wallet consent withdrawn")

@@ -84,6 +84,7 @@ class Dependencies:
     private_transport: object = None
     replay_transport: object = None
     replay_identity: object = None
+    session_store: object = None
 
     def validate(self, component):
         if not callable(self.connect) or not callable(self.readiness):
@@ -210,7 +211,7 @@ def make_app(config, deps, *, clock=now, draining=None):
     if config.component == "worker":
         raise ValueError("worker is not an HTTP application")
     deps.validate(config.component)
-    store = PostgresSessionStore(deps.connect)
+    store = deps.session_store if deps.session_store is not None else PostgresSessionStore(deps.connect)
     ledger = PostgresReplayLedger(deps.connect)
     draining = draining if draining is not None else Event()
 

@@ -12,6 +12,10 @@ class VerifiedPrincipal:
     audience: str
     token_id: str
     expires_at: datetime
+    tenant_id: str | None = None
+    actor_id: str | None = None
+    device_id: str | None = None
+    device_key_digest: bytes | None = None
 
 @dataclass(frozen=True)
 class Session:
@@ -23,6 +27,8 @@ class Session:
     expires_at: datetime
     revoked: bool
     wallet_consent_until: datetime | None
+    wallet_consent_issuer: str | None = None
+    wallet_consent_id: str | None = None
 
 @dataclass(frozen=True)
 class Grant:
@@ -65,11 +71,22 @@ def authorize(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
         principal=issuer.verify(signed_token,now)
         if not principal.issuer or principal.audience!="doobr-api" or principal.expires_at<=now:
             raise Denied("invalid identity audience or expiry")
-        if issuer.is_revoked(principal.issuer,principal.token_id):
+        if issuer.is_revoked(principal.issuer,principal.token_id) is not False:
             raise Denied("identity revoked")
         session=store.resolve(principal.subject,principal.token_id,tenant_id)
         if session is None or session.tenant_id!=tenant_id or session.subject!=principal.subject or session.issuer!=principal.issuer or session.token_id!=principal.token_id or session.revoked or session.expires_at<=now:
             raise Denied("session missing revoked or expired")
+        # A canonical device-scoped principal cannot fall back to a legacy store.
+        if principal.tenant_id is not None and principal.tenant_id!=tenant_id:
+            raise Denied("canonical tenant mismatch")
+        if principal.actor_id is not None and principal.actor_id!=session.actor_id:
+            raise Denied("canonical actor mismatch")
+        if principal.device_id is not None or principal.device_key_digest is not None:
+            if (not principal.device_id or not isinstance(principal.device_key_digest,bytes)
+                or len(principal.device_key_digest)!=32
+                or store.device_matches(tenant_id,principal.token_id,principal.device_id,
+                                        principal.device_key_digest) is not True):
+                raise Denied("canonical device binding absent")
         if permission.wallet_required and (session.wallet_consent_until is None or session.wallet_consent_until<=now):
             raise Denied("wallet consent absent or expired")
         if not permission.resource or permission.action not in ALLOWED_ACTIONS.get(permission.role, ()):

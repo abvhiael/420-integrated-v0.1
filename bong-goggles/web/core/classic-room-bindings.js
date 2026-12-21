@@ -24,6 +24,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
    if(options){options.hidden=!(game==='labyrinth-cribbage'&&Number(select.value)===4);}
    const dm=create.querySelector('[data-dm-room-format]');
    if(dm){dm.hidden=game!=='dominoes';const scoring=create.elements.namedItem('dmScoring');scoring.options[1].disabled=Number(select.value)!==4;if(scoring.options[1].disabled)scoring.value='individual';}
+   const go=create.querySelector('[data-go-room-format]');if(go)go.hidden=game!=='go';
    const gf=create.querySelector('[data-gf-room-format]');if(gf)gf.hidden=game!=='go-fish';
    const rs=create.querySelector('[data-rs-room-format]');if(rs)rs.hidden=game!=='rollin-stoned';
    const bg=create.querySelector('[data-bg-room-format]');if(bg)bg.hidden=game!=='backgammon';
@@ -39,7 +40,7 @@ export function bindClassicRoomsDom(root,classicRoomsController,{isSurface,onRef
     const next=await classicRoomsController.act('create',{
      gameId,visibility:data.get('visibility'),
      seatCount:Number(data.get('seatCount')),
-     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):gameId==='go-fish'?data.get('gfFormat'):gameId==='rollin-stoned'?data.get('rsFormat'):gameId==='backgammon'?data.get('bgFormat'):gameId==='dominoes'?[data.get('dmVariant'),data.get('dmScoring'),data.get('dmTarget')].join(':'):''
+     format:gameId==='labyrinth-cribbage'&&Number(data.get('seatCount'))===4?data.get('format'):gameId==='go'?data.get('goFormat'):gameId==='go-fish'?data.get('gfFormat'):gameId==='rollin-stoned'?data.get('rsFormat'):gameId==='backgammon'?data.get('bgFormat'):gameId==='dominoes'?[data.get('dmVariant'),data.get('dmScoring'),data.get('dmTarget')].join(':'):''
     });
     if(next.status==='ready'&&next.selected?.id&&next.selected.gameId===gameId){
      history.pushState({},'','/games/rooms/'+next.selected.id);

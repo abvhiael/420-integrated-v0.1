@@ -1,0 +1,124 @@
+{
+  "phase": "GO-6",
+  "status": "ALL GO-6 TECHNICAL QUALIFICATION COMPLETE — merge pending",
+  "initialCandidate": "d9f57c5937a0e6b5f51cb2ec6118dd040537c3ce",
+  "clockCorrection": "121033591c0eda26fafd698a7fac35c3de2406e4",
+  "backend": {
+    "run": 50727185511,
+    "job": 156532599971,
+    "conclusion": "success",
+    "serviceBuild": "PASS",
+    "tests": [
+      "TestGO6ByoYomiBoundaries",
+      "TestGO6ByoYomiAdapter",
+      "TestGO6ConcurrentRevisionAndByoYomiPostgres",
+      "TestGO6AuthenticatedBackendProcessRestart",
+      "TestGO3PostgresRecovery",
+      "TestGO3TimedPostgresRecovery",
+      "TestGO4PostgresHumanBotConcurrency"
+    ],
+    "passed": 7,
+    "botSubtests": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "processRestart": {
+      "oldPID": 5923,
+      "newPID": 5931,
+      "sequenceBefore": 2,
+      "sequenceAfter": 3,
+      "journal": 2
+    },
+    "archive": "docs/games/classics/GO-6-evidence/run-50727185511/backend.zip",
+    "artifact": 17406289214,
+    "sha256": "6bc3d70c2097de918ab96e3e5a76137d6272cd7ef6a83de796fa95b5c192135d",
+    "gitBlob": "9ed32ef96646e31ba5d5cab0f1b621d492ba2120",
+    "verifiedInternalFiles": 5
+  },
+  "initialBrowser": {
+    "run": 50727185511,
+    "job": 156532599587,
+    "build": "PASS",
+    "conclusion": "failure",
+    "publicMatch": {
+      "result": "PASS",
+      "actions": 7,
+      "captures": [
+        1,
+        0
+      ],
+      "scores": [
+        720,
+        13
+      ],
+      "duplicate": "idempotent",
+      "spectator": "rejected"
+    },
+    "failure": "private-room timing null; frontend room polling could replace start form and reset clock to untimed; original log does not record submitted request profile",
+    "archive": "docs/games/classics/GO-6-evidence/run-50727185511/chromium-initial.zip",
+    "artifact": 17407580213,
+    "sha256": "8cd9af9d36d59151537201f4a0846d477a3c666a03e61d5192b5f43f7417676d",
+    "gitBlob": "64e8dc43aa57fc8dca51709998d6369cb2eb71a1",
+    "verifiedInternalFiles": 3
+  },
+  "independentVerification": "Original ZIP SHA-256 digests matched GitHub published artifact digests; ZIP integrity and full internal inventory verified; eight internal SHA-256 checks and original candidate identifier independently checked. Git blobs match downloaded bytes.",
+  "retry": {
+    "run": 50730441344,
+    "job": 156542843337,
+    "worker": "skipped",
+    "status": "completed; private scenario passed; mixed test stopped at form replacement assertion before gameplay",
+    "scope": [
+      "private-invited-handicap-byo-yomi",
+      "mixed-human-medium-bot"
+    ],
+    "clockDraft": "room-scoped draft and protected interaction; verify requested clock against authoritative genesis; browser test exercises real room refresh",
+    "privateScenario": {
+      "result": "PASS",
+      "seat": 1,
+      "periods": [
+        5,
+        5
+      ],
+      "refresh": "PASS",
+      "clockDraft": "survived room refresh",
+      "submittedClock": "10+5x30"
+    },
+    "archive": "docs/games/classics/GO-6-evidence/run-50730441344/chromium.zip",
+    "artifactId": 17408192106,
+    "sha256": "25c13cc86f0772e1d096524a5169467bf834394cd6bbf962ff68037ef0eddecb",
+    "gitBlob": "a7d91a29b2dc9b82d7daa7c36b81fbf31a43a3eb",
+    "verifiedInternalFiles": 3,
+    "independentVerification": "Downloaded ZIP digest matches GitHub; ZIP integrity, all three internal file checksums, full inventory and immutable candidate independently verified."
+  },
+  "pending": [],
+  "productionDeployment": false,
+  "finalRetry": {
+    "run": 50731444336,
+    "job": 156546030292,
+    "status": "success",
+    "scope": [
+      "mixed-human-medium-bot"
+    ],
+    "candidate": "30e0123a5c30d56cdcc381c3a220ca895837711f",
+    "backend": "skipped",
+    "testOnly": true,
+    "build": "PASS",
+    "scenario": {
+      "name": "mixed-human-medium-bot",
+      "actions": 3,
+      "clock": "PASS",
+      "submittedClock": "5+0"
+    },
+    "archive": "docs/games/classics/GO-6-evidence/run-50731444336/chromium.zip",
+    "artifactId": 17409151549,
+    "sha256": "7bd47c36f83fda8f2910c33b37745e66a4de6701b64b08f5309924adb49c4d8e",
+    "gitBlob": "50425acc47a3ab23c89c659d9d65aeac9a1211d5",
+    "verifiedInternalFiles": 3,
+    "independentVerification": "Original ZIP SHA-256 matches GitHub published digest, ZIP CRC and complete inventory verified, all three internal SHA256SUMS independently verified, candidate.txt matches immutable candidate, stored Git blob matches downloaded archive."
+  },
+  "closure": {
+    "status": "qualified; merge pending",
+    "productionDeployment": false
+  }
+}

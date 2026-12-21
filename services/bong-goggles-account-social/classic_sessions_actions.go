@@ -94,7 +94,7 @@ func (s *ClassicSessions) startWithSeedSource(ctx context.Context,viewer,roomID,
  if room.GameID=="scrabble"{deadline=wordSaladDeadline(room.Format,now)
  }else if room.GameID=="checkers"{if profile=="timed"{d:=now.Add(classicTurnSeconds*time.Second);deadline=&d}
  }else if isClassicGo(rule){
-  if profile!=""&&profile!="untimed"{balance,err:=goClockForProfile(profile);if err!=nil{return empty,err};timing:=goTimedState{Profile:profile,Remaining:[2]int64{balance,balance},At:now.UnixMilli()};state,err=goFrameWithTiming(adapter,state,&timing);if err!=nil{return empty,err};deadline=timing.deadline("active",first)}
+  if profile!=""&&profile!="untimed"{timing,err:=goInitialTiming(profile,now.UnixMilli());if err!=nil{return empty,err};state,err=goFrameWithTiming(adapter,state,timing);if err!=nil{return empty,err};deadline=timing.deadline("active",first)}
  }else if !isClassicChess(rule){d:=now.Add(classicTurnSeconds*time.Second);deadline=&d
  }else if profile!=""&&profile!="untimed"{
   clock,err:=chessClockForProfile(profile);if err!=nil{return empty,err}

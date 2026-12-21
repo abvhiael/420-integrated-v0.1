@@ -55,8 +55,9 @@ if(!v||!id(v.id)||!id(v.target)||!Number.isSafeInteger(v.seat)||v.seat<1||v.seat
 return Object.freeze({id:v.id,seat:v.seat,target:v.target,status:v.status});
 });
 if(invites.some(x=>!x))return null;
-if(['chess','checkers'].includes(r.gameId)&&(r.seatCount!==2||seats.some((s,i)=>s.team!==i)))return null;
-const variantId=['labyrinth-cribbage','scrabble','backgammon','dominoes','rollin-stoned','go-fish'].includes(r.gameId)?r.variantId:null;
+if(['chess','checkers','go'].includes(r.gameId)&&(r.seatCount!==2||seats.some((s,i)=>s.team!==i)))return null;
+const variantId=r.gameId==='go'?(r.variantId??r.format??''):['labyrinth-cribbage','scrabble','backgammon','dominoes','rollin-stoned','go-fish'].includes(r.gameId)?r.variantId:null;
+if(r.gameId==='go'&&!(variantId===''||/^handicap-[2-9]$/.test(variantId)))return null;
 if(r.gameId==='backgammon'&&(!['single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'].includes(variantId)||seats.some((s,i)=>s.team!==i)))return null;
 if(r.gameId==='go-fish'&&(!['best-of-1','best-of-3','best-of-5'].includes(variantId)||seats.some((s,i)=>s.team!==i)))return null;
 if(r.gameId==='rollin-stoned'&&(!['classic','double','triple','deluxe'].includes(variantId)||seats.some((s,i)=>s.team!==i)))return null;
@@ -165,7 +166,7 @@ if(data.gameId==='labyrinth-cribbage'){
  if(!['individual','partnerships',''].includes(data.format??''))throw Error('Invalid Labyrinth scoring format');
  if(data.seatCount===4)body.format=data.format||'partnerships';
  else if(data.format&&data.format!=='individual')throw Error('Only four seats support partnerships');
-}else if(data.gameId==='scrabble'){const format=data.format||'17:classic-salad:live';if(!saladFormat(format,Number(data.seatCount)))throw Error('Invalid Word Salad board format');body.format=format;}else if(data.gameId==='backgammon'){const format=data.format||'single';if(!['single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'].includes(format))throw Error('Invalid Backgammon match format');body.format=format;}else if(data.gameId==='dominoes'){const format=data.format||'draw:individual:100';if(!validDominoesFormat(format,body.seatCount))throw Error('Invalid Dominoes match format');body.format=format;}else if(data.gameId==='go-fish'){const format=data.format||'best-of-1';if(!['best-of-1','best-of-3','best-of-5'].includes(format))throw Error('Invalid Go Fish format');body.format=format;}else if(data.gameId==='rollin-stoned'){const format=data.format||'classic';if(!['classic','double','triple','deluxe'].includes(format))throw Error('Invalid Rollin Stoned format');body.format=format;}else if(data.format)throw Error('Format is not allowed for this game');
+}else if(data.gameId==='scrabble'){const format=data.format||'17:classic-salad:live';if(!saladFormat(format,Number(data.seatCount)))throw Error('Invalid Word Salad board format');body.format=format;}else if(data.gameId==='backgammon'){const format=data.format||'single';if(!['single','match-1','match-3','match-5','match-7','match-9','match-11','match-15'].includes(format))throw Error('Invalid Backgammon match format');body.format=format;}else if(data.gameId==='dominoes'){const format=data.format||'draw:individual:100';if(!validDominoesFormat(format,body.seatCount))throw Error('Invalid Dominoes match format');body.format=format;}else if(data.gameId==='go'){const format=data.format||'';if(format!==''&&!/^handicap-[2-9]$/.test(format))throw Error('Invalid Go handicap');body.format=format;}else if(data.gameId==='go-fish'){const format=data.format||'best-of-1';if(!['best-of-1','best-of-3','best-of-5'].includes(format))throw Error('Invalid Go Fish format');body.format=format;}else if(data.gameId==='rollin-stoned'){const format=data.format||'classic';if(!['classic','double','triple','deluxe'].includes(format))throw Error('Invalid Rollin Stoned format');body.format=format;}else if(data.format)throw Error('Format is not allowed for this game');
 }else{
 if(!current.selected||!id(current.selected.id)||!Number.isSafeInteger(data.seat)||data.seat<0||
 data.seat>=current.selected.seatCount)throw Error('No qualified room and seat');
@@ -213,7 +214,7 @@ throw error;
 const note=message=>'<p class="classic-room__notice" role="status">'+esc(message)+'</p>';
 const roomHref=r=>'/games/rooms/'+r.id;
 const games=CLASSIC_ROADMAP.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('');
-const teamName=(r,s)=>r.gameId==='checkers'?(s.index===0?'Black':'Red'):r.gameId==='chess'?(s.index===0?'White':'Black'):r.seatCount===4&&new Set(['cribbage','euchre','spades','canasta','tarabish','500','120s','deux-cents','rook','kaiser']).has(r.gameId)?
+const teamName=(r,s)=>r.gameId==='go'?(s.index===0?'Black':'White'):r.gameId==='checkers'?(s.index===0?'Black':'Red'):r.gameId==='chess'?(s.index===0?'White':'Black'):r.seatCount===4&&new Set(['cribbage','euchre','spades','canasta','tarabish','500','120s','deux-cents','rook','kaiser']).has(r.gameId)?
 'Team '+(s.team===0?'A':'B'):r.gameId==='labyrinth-cribbage'&&
  r.variantId==='labyrinth-4p-partners'||r.gameId==='dominoes'&&r.variantId?.split(':')[1]==='partnerships'?'Team '+(s.team===0?'A':'B'):
  'Player '+(s.index+1);
@@ -225,7 +226,7 @@ function makeAction(action,seat,label,extra=''){
 return '<form data-classic-room-action="'+action+'" data-room-seat="'+seat+'">'+extra+
 '<button type="submit">'+esc(label)+'</button></form>';
 }
-function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false){
+function roomDetail(r,state,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false,goEnabled=false){
 const isHost=r.host===state.viewer;
 const hasSeat=r.seats.some(s=>s.subject===state.viewer);
 const friendOptions=state.friends.map(f=>'<option value="'+f.subject+'">'+esc(f.displayName)+'</option>').join('');
@@ -264,6 +265,9 @@ const chessLink=chessEnabled&&r.gameId==='chess'&&r.seats.some(s=>s.controller==
 const chessStart=chessEnabled&&r.gameId==='chess'&&isHost&&r.status==='ready'?'<form data-chess-room-start><label>Clock <select name="clockProfile">'+['untimed','1+0','2+1','3+0','3+2','5+0','5+3','10+0','15+10','30+0','30+30','60+0'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><button type="submit">Start Chess</button></form>':'';
 const ceStart=crazyEightsEnabled&&r.gameId==='crazy-eights'&&isHost&&r.status==='ready'?'<form data-ce-room-start><button type="submit">Start Crazy Eights</button><p role="status"></p></form>':'';
 const ceLink=crazyEightsEnabled&&r.gameId==='crazy-eights'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='crazy-eights'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/crazy-eights/play?session='+esc(live.session.id)+'">Resume Crazy Eights</a>':'';
+const goStart=goEnabled&&r.gameId==='go'&&isHost&&r.status==='ready'?'<form data-go-room-start><label>Clock per colour <select name="clockProfile">'+['untimed','5+0','10+0','30+0','60+0','10+5x30','30+5x30','5+3x60'].map(x=>'<option value="'+x+'">'+({'10+5x30':'10 min + 5 × 30 sec byo-yomi','30+5x30':'30 min + 5 × 30 sec byo-yomi','5+3x60':'5 min + 3 × 60 sec byo-yomi'}[x]??x)+'</option>').join('')+'</select></label><button type="submit">Start Go</button><p role="status"></p></form>':'';
+const goLink=goEnabled&&r.gameId==='go'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='go'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/go/play?session='+esc(live.session.id)+'">Resume Go</a>':'';
+const goConfig=r.gameId==='go'?'<p>Black: host · White: opponent · '+esc(r.variantId||'Standard')+' · Japanese komi '+(r.variantId?'0.5':'6.5')+'</p>':'';
 const hrStart=heartsEnabled&&r.gameId==='hearts'&&isHost&&r.status==='ready'?'<form data-hr-room-start><button type="submit">Start Hearts</button><p role="status"></p></form>':'';
 const gfStart=goFishEnabled&&r.gameId==='go-fish'&&isHost&&r.status==='ready'?'<form data-gf-room-start><button type="submit">Start Go Fish</button><p role="status"></p></form>':'';
 const hrLink=heartsEnabled&&r.gameId==='hearts'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='hearts'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/hearts/play?session='+esc(live.session.id)+'">Resume Hearts</a>':'';
@@ -291,10 +295,11 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
  ['cribbage','labyrinth-cribbage'].includes(r.gameId)?
  '<form '+(r.gameId==='cribbage'?'data-cribbage-room-start':'data-labyrinth-room-start')+
  '><button type="submit">Start '+esc(title(r.gameId))+'</button></form>':'')+
- cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+hrStart+hrLink+roomLive+invites+
+ cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+hrStart+hrLink+goConfig+goStart+goLink+roomLive+invites+
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
-export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false}={}){
+export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false,goEnabled=false}={}){
+const goRoom=roomGameId==='go';
 const hr=roomGameId==='hearts';
 const gf=roomGameId==='go-fish';
 const rs=roomGameId==='rollin-stoned';
@@ -320,8 +325,9 @@ const publicVisitor=state.selected.visibility==='public'&&['open','ready'].inclu
 if(live&&['reconnecting','guest','revoked'].includes(live.status)&&!(publicVisitor&&live.status==='reconnecting'))
 return heading+note('Connection lost or room access changed. Checking 420ID and the latest authoritative state; cached private room data is hidden.')+
 '<button type="button" data-classic-room-refresh>Reconnect to room</button></section>';
-return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled,dominoesEnabled,crazyEightsEnabled,euchreEnabled,rollinStonedEnabled,goFishEnabled,heartsEnabled)+'</section>';
+return heading+roomDetail(state.selected,state,live,chessEnabled,saladEnabled,checkersEnabled,backgammonEnabled,dominoesEnabled,crazyEightsEnabled,euchreEnabled,rollinStonedEnabled,goFishEnabled,heartsEnabled,goEnabled)+'</section>';
 }
+if(goRoom&&!goEnabled)return heading+note('Go multiplayer is not activated for this deployment.')+'</section>';
 if(hr&&!heartsEnabled)return heading+note('Hearts multiplayer is not activated for this deployment.')+'</section>';
 if(gf&&!goFishEnabled)return heading+note('Go Fish multiplayer is not activated for this deployment.')+'</section>';
 if(rs&&!rollinStonedEnabled)return heading+note('Rollin’ Stoned multiplayer is not activated for this deployment.')+'</section>';
@@ -329,17 +335,18 @@ if(eu&&!euchreEnabled)return heading+note('Euchre multiplayer is not activated f
 if(ce&&!crazyEightsEnabled)return heading+note('Crazy Eights multiplayer is not activated for this deployment.')+'</section>';
 if(dm&&!dominoesEnabled)return heading+note('Dominoes multiplayer is not activated for this deployment.')+'</section>';
 const creation='<section class="classic-room__create"><h3>Create a private or public room</h3>'+
-'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(hr?'<option value="hearts" selected>Hearts</option>':gf?'<option value="go-fish" selected>Go Fish</option>':rs?'<option value="rollin-stoned" selected>Rollin’ Stoned</option>':eu?'<option value="euchre" selected>Euchre</option>':ce?'<option value="crazy-eights" selected>Crazy Eights</option>':dm?'<option value="dominoes" selected>Dominoes</option>':bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':(dominoesEnabled?games:games.replace('<option value="dominoes">Dominoes</option>','')).replace(crazyEightsEnabled?'\u0000':'<option value="crazy-eights">Crazy Eights</option>',''))+'</select></label>'+
+'<form data-classic-room-create'+(labyrinth?' data-room-game="labyrinth-cribbage"':'')+'><label>Game<select name="gameId">'+(goRoom?'<option value="go" selected>Go</option>':hr?'<option value="hearts" selected>Hearts</option>':gf?'<option value="go-fish" selected>Go Fish</option>':rs?'<option value="rollin-stoned" selected>Rollin’ Stoned</option>':eu?'<option value="euchre" selected>Euchre</option>':ce?'<option value="crazy-eights" selected>Crazy Eights</option>':dm?'<option value="dominoes" selected>Dominoes</option>':bg?'<option value="backgammon" selected>Backgammon</option>':ck?'<option value="checkers" selected>Checkers</option>':labyrinth?'<option value="labyrinth-cribbage" selected>Labyrinth Cribbage</option>':(dominoesEnabled?games:games.replace('<option value="dominoes">Dominoes</option>','')).replace(crazyEightsEnabled?'\u0000':'<option value="crazy-eights">Crazy Eights</option>',''))+'</select></label>'+
 '<label>Visibility<select name="visibility"><option value="private">Private — invited friends only</option><option value="public">Public — visible to other members</option></select></label>'+
 '<label>Number of players<select name="seatCount"><option value="2">2</option>'+(bg?'':'<option value="3">3</option><option value="4">4</option>')+'</select></label>'+
 '<label data-labyrinth-room-format hidden>Labyrinth four-player scoring<select name="format"><option value="partnerships" selected>Partnerships (default)</option><option value="individual">Individual free-for-all</option></select></label>'+
+'<label data-go-room-format hidden>Go handicap<select name="goFormat"><option value="">Standard</option>'+[2,3,4,5,6,7,8,9].map(n=>'<option value="handicap-'+n+'">'+n+' stones</option>').join('')+'</select></label>'+
 '<label data-gf-room-format hidden>Go Fish match<select name="gfFormat">'+[1,3,5].map(n=>'<option value="best-of-'+n+'">Best of '+n+'</option>').join('')+'</select></label>'+
 '<label data-rs-room-format hidden>Rollin’ Stoned format<select name="rsFormat">'+['classic','double','triple','deluxe'].map(v=>'<option value="'+v+'">'+v+'</option>').join('')+'</select></label>'+
 '<label data-bg-room-format hidden>Backgammon match<select name="bgFormat"><option value="single">Single game</option>'+[1,3,5,7,9,11,15].map(n=>'<option value="match-'+n+'">Match to '+n+' points</option>').join('')+'</select></label>'+
 (dominoesEnabled?'<fieldset data-dm-room-format hidden><legend>Dominoes match</legend><label>Variant<select name="dmVariant"><option value="block">Block</option><option value="draw" selected>Draw</option><option value="all-fives">All Fives</option></select></label><label>Scoring<select name="dmScoring"><option value="individual">Individual</option><option value="partnerships">Partnerships</option></select></label><label>Target<select name="dmTarget">'+[50,100,150,200,250].map(n=>'<option value="'+n+'"'+(n===100?' selected':'')+'>'+n+'</option>').join('')+'</select></label></fieldset>':'')+
 '<button type="submit">Create room</button></form></section>';
 return heading+(bg&&backgammonEnabled?'<form data-bg-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+(ck&&checkersEnabled?'<form data-ck-room-code><label>Room code <input name="code" required maxlength="36"></label><button>Open room</button></form>':'')+creation+'<section><h3>Available rooms and invitations</h3>'+
-((hr?state.rooms.filter(r=>r.gameId==='hearts'):gf?state.rooms.filter(r=>r.gameId==='go-fish'):rs?state.rooms.filter(r=>r.gameId==='rollin-stoned'):eu?state.rooms.filter(r=>r.gameId==='euchre'):ce?state.rooms.filter(r=>r.gameId==='crazy-eights'):dm?state.rooms.filter(r=>r.gameId==='dominoes'):bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>hr?r.gameId==='hearts':gf?r.gameId==='go-fish':rs?r.gameId==='rollin-stoned':eu?r.gameId==='euchre':ce?r.gameId==='crazy-eights':dm?r.gameId==='dominoes':bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
+((goRoom?state.rooms.filter(r=>r.gameId==='go'):hr?state.rooms.filter(r=>r.gameId==='hearts'):gf?state.rooms.filter(r=>r.gameId==='go-fish'):rs?state.rooms.filter(r=>r.gameId==='rollin-stoned'):eu?state.rooms.filter(r=>r.gameId==='euchre'):ce?state.rooms.filter(r=>r.gameId==='crazy-eights'):dm?state.rooms.filter(r=>r.gameId==='dominoes'):bg?state.rooms.filter(r=>r.gameId==='backgammon'):ck?state.rooms.filter(r=>r.gameId==='checkers'):labyrinth?state.rooms.filter(r=>r.gameId==='labyrinth-cribbage'):state.rooms).length?'<ul class="classic-room__list">'+state.rooms.filter(r=>goRoom?r.gameId==='go':hr?r.gameId==='hearts':gf?r.gameId==='go-fish':rs?r.gameId==='rollin-stoned':eu?r.gameId==='euchre':ce?r.gameId==='crazy-eights':dm?r.gameId==='dominoes':bg?r.gameId==='backgammon':ck?r.gameId==='checkers':!labyrinth||r.gameId==='labyrinth-cribbage').map(roomSummary).join('')+'</ul>':
 note('No visible rooms yet. Create a room to invite mutual friends or let others join publicly.'))+
 '<button type="button" data-classic-room-refresh>Refresh rooms</button></section></section>';
 }

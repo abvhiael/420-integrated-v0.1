@@ -2,7 +2,7 @@ import {bindGoTabletop,goPoint} from './go-tabletop.js';
 import {GO_LOCAL_KEY,validateGoSetup,newGoSeries,recordGoView,nextGoRound,seriesScore,clockRemaining,readGoStore,saveGoStore} from './go-session.js';
 import {GO_BOT_LEVELS,GO_BOT_PACE} from './go-bot-config.js';
 let mounted=null,dispose=null;
-const route=win=>{const p=win.location.pathname.replace(/\/+$/,'');return p==='/games/go/play'||p==='/games/go/table'&&new URLSearchParams(win.location.search).get('practice')==='1'};
+const route=win=>{const p=win.location.pathname.replace(/\/+$/,'');return !new URLSearchParams(win.location.search).has('session')&&(p==='/games/go/play'||p==='/games/go/table'&&new URLSearchParams(win.location.search).get('practice')==='1')};
 export function preserveGoPractice(root,win=window){return route(win)&&!!mounted?.isConnected&&root.contains(mounted)}
 export function bindGoPractice(root,win=window){
  const host=route(win)?root.querySelector('[data-go-tabletop]'):null;if(host===mounted)return !!host;

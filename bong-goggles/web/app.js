@@ -2,6 +2,7 @@ import {bindHeartsLocal,preserveHeartsLocal} from './core/hearts-local.js';
 import {bindGoFishLocal,preserveGoFishLocal} from './core/go-fish-local.js';
 import {bindGoTabletop} from './core/go-tabletop.js';
 import {bindGoPractice,preserveGoPractice} from './core/go-local.js';
+import {bindGoOnline,preserveGoOnline} from './core/go-network.js';
 import {bindGoFishPreview} from './core/go-fish-preview.js';
 import {bindRollinStoned,preserveRollinStoned} from './core/rollin-stoned-local.js';
 import {bindEuchre,preserveEuchre} from './core/euchre-runtime.js';
@@ -323,7 +324,7 @@ function deferClassicRoomRender(){
  const form=root.querySelector('[data-classic-room-create]');
  if(classicRoomsController?.state?.status!=='ready')return false;
  const room=classicRoomsController.state.selected;
- const detail=['rollin-stoned','hearts'].includes(room?.gameId)&&roomRoute().roomId===room.id&&root.querySelector('[data-classic-room-action]');
+ const detail=['rollin-stoned','hearts','go'].includes(room?.gameId)&&roomRoute().roomId===room.id&&root.querySelector('[data-classic-room-action],[data-go-room-start]');
  if(!detail&&(!form||form.dataset.draftRoute!==window.location.pathname))return false;
  if(performance.now()>=classicRoomInteractionUntil)return false;
  clearTimeout(classicRoomDeferredRender);classicRoomDeferredRender=setTimeout(()=>{classicRoomDeferredRender=null;renderCurrent();},Math.max(1,classicRoomInteractionUntil-performance.now()+10));
@@ -334,14 +335,14 @@ function captureClassicRoomDraft(event){
  const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
  if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
  const values={};
- for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat','gfFormat']){
+ for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat','gfFormat','goFormat']){
   const control=form.elements.namedItem(name);
   if(control?.tagName==='SELECT')values[name]=control.value;
  }
  classicRoomDraft={route:window.location.pathname,values};
  if(event)classicRoomInteractionUntil=performance.now()+1500;
 }
-function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveHeartsLocal(root))return;if(bootstrap.state==='ready'&&preserveGoFishLocal(root))return;if(bootstrap.state==='ready'&&preserveGoPractice(root,window))return;if(bootstrap.state==='ready'&&preserveRollinStoned(root))return;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;if(deferClassicRoomRender())return;captureClassicRoomDraft();
+function renderCurrent(message=null){const bootstrap=deriveBootstrapState({config:runtimeConfig,connectedChainId:walletView?.chainId??null});if(bootstrap.state==='maintenance'){publicFeedReader?.invalidate();publicFeedProjection=null;render({state:bootstrap.state,detail:'Bong Goggles is temporarily in maintenance mode.'});return;}const walletHref=runtimeConfig?buildWalletHandoffUrl(runtimeConfig.walletUrl,{action:'connect',returnUrl:window.location.href}):null;root.dataset.state=bootstrap.state;if(bootstrap.state==='ready'&&preserveHeartsLocal(root))return;if(bootstrap.state==='ready'&&preserveGoFishLocal(root))return;if(bootstrap.state==='ready'&&preserveGoOnline(root,window,runtimeConfig.features.goRestricted===true))return;if(bootstrap.state==='ready'&&preserveGoPractice(root,window))return;if(bootstrap.state==='ready'&&preserveRollinStoned(root))return;if(bootstrap.state==='ready'&&preserveEuchre(root))return;if(bootstrap.state==='ready'&&preserveCrazyEights(root))return;if(bootstrap.state==='ready'&&preserveDominoes(root))return;if(saladRuntime?.update(root))return;if(bootstrap.state==='ready'&&backgammonRuntime?.preserve(root))return;if(deferClassicRoomRender())return;captureClassicRoomDraft();
 const roomDraft=classicRoomDraft?.route===window.location.pathname?classicRoomDraft.values:null;
 const existingInput=root.querySelector('[data-chaos-online-chat] textarea');const draft=existingInput?.value;
 const focused=existingInput===document.activeElement;const selection=focused?[existingInput.selectionStart,existingInput.selectionEnd]:null;
@@ -355,7 +356,7 @@ accountMessagesState:accountExtras?.messages.state,accountGamesState:accountExtr
 accountMessagingEnabled:runtimeConfig.features.accountMessaging===true,accountGamesEnabled:runtimeConfig.features.accountGames===true,
 accountXPState:xpController?.state,accountXPEnabled:runtimeConfig.features.accountXP===true,
 accountMonetizationState:monetizationController?.state,
-accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true,rollinStonedEnabled:runtimeConfig.features.rollinStonedRestricted===true,goFishEnabled:runtimeConfig.features.goFishRestricted===true,heartsEnabled:runtimeConfig.features.heartsRestricted===true});
+accountMonetizationEnabled:runtimeConfig.features.accountMonetization===true,chaosGame,chaosRevealed,chaosError,chaosRepairCue,chaosEffects,chaosSaveInfo:saveChaosDisplayInfo(),online:chaosOnline?.state,cribbageState:cribbageRuntime?.state,labyrinthState:labyrinthRuntime?.state,chessState:chessRuntime?.state,saladState:saladRuntime?.state,backgammonEnabled:runtimeConfig.features.backgammonRestricted===true,checkersEnabled:runtimeConfig.features.checkersRestricted===true,dominoesEnabled:runtimeConfig.features.dominoesRestricted===true,crazyEightsEnabled:runtimeConfig.features.crazyEightsRestricted===true,euchreEnabled:runtimeConfig.features.euchreRestricted===true,rollinStonedEnabled:runtimeConfig.features.rollinStonedRestricted===true,goFishEnabled:runtimeConfig.features.goFishRestricted===true,heartsEnabled:runtimeConfig.features.heartsRestricted===true,goEnabled:runtimeConfig.features.goRestricted===true});
 const nextInput=root.querySelector('[data-chaos-online-chat] textarea');
 if(nextInput&&draft!==undefined){nextInput.value=draft;if(focused){nextInput.focus({preventScroll:true});if(selection)nextInput.setSelectionRange(...selection);}}
 const nextLog=root.querySelector('[data-chaos-chat-log]');
@@ -372,8 +373,8 @@ if(nextRoomForm){
  nextRoomForm.addEventListener('change',captureClassicRoomDraft,true);
 }
 // Keep the room action target stable through pointer/keyboard submission.
-if(['rollin-stoned','hearts'].includes(classicRoomsController?.state?.selected?.gameId)){
- for(const action of root.querySelectorAll('[data-classic-room-action]')){
+if(['rollin-stoned','hearts','go'].includes(classicRoomsController?.state?.selected?.gameId)){
+ for(const action of root.querySelectorAll('[data-classic-room-action],[data-go-room-start]')){
   const protect=()=>{classicRoomInteractionUntil=performance.now()+1500;};
   action.addEventListener('pointerdown',protect,true);
   action.addEventListener('keydown',protect,true);
@@ -381,7 +382,7 @@ if(['rollin-stoned','hearts'].includes(classicRoomsController?.state?.selected?.
   action.addEventListener('change',protect,true);
  }
 }
-bindHeartsLocal(root,window,{enabled:runtimeConfig.features.heartsRestricted===true});bindGoFishPreview(root);if(!bindGoPractice(root,window))bindGoTabletop(root);bindGoFishLocal(root,window,{enabled:runtimeConfig.features.goFishRestricted===true});updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
+bindHeartsLocal(root,window,{enabled:runtimeConfig.features.heartsRestricted===true});bindGoFishPreview(root);const localGo=bindGoPractice(root,window);if(!bindGoOnline(root,window,{enabled:runtimeConfig.features.goRestricted===true})&&!localGo)bindGoTabletop(root);bindGoFishLocal(root,window,{enabled:runtimeConfig.features.goFishRestricted===true});updateRobots();bindWalletActions();bindSettings();bindAccountSocial();bindAccountActions();bindClassicRooms();bindAccountExtras();bindAccountXP();bindAccountMonetization();bindChaos();bindChaosOnline(root,chaosOnline,window.location.pathname);cribbageRuntime?.bind(root);labyrinthRuntime?.bind(root);chessRuntime?.bind(root);saladRuntime?.bind(root);bindCheckersPreview();backgammonRuntime?.bind(root);bindCrazyEights(root,window,{enabled:runtimeConfig.features.crazyEightsRestricted===true});bindDominoes(root,window,{enabled:runtimeConfig.features.dominoesRestricted===true});bindEuchre(root,window,{enabled:runtimeConfig.features.euchreRestricted===true});bindRollinStoned(root,window,{enabled:runtimeConfig.features.rollinStonedRestricted===true});
 const effect=chaosEffects;
 chaosEffects=null;chaosRepairCue=null;
 if(effect&&window.location.pathname==='/classics/cross-country-chaos/practice'){

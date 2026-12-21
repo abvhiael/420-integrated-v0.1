@@ -39,6 +39,7 @@
     "rollinStonedProduction": false,
     "rollinStonedRestricted": false,
     "heartsProduction": false,
-    "heartsRestricted": false
+    "heartsRestricted": false,
+    "goRestricted": false
   }
 }

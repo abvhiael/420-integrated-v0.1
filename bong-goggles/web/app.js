@@ -335,7 +335,7 @@ function captureClassicRoomDraft(event){
  const form=event?.currentTarget??root.querySelector('[data-classic-room-create]');
  if(!form||form.dataset.draftRoute!==window.location.pathname||!root.contains(form))return;
  const values={};
- for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat','gfFormat']){
+ for(const name of ['gameId','visibility','seatCount','format','bgFormat','dmVariant','dmScoring','dmTarget','rsFormat','gfFormat','goFormat']){
   const control=form.elements.namedItem(name);
   if(control?.tagName==='SELECT')values[name]=control.value;
  }

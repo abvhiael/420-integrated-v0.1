@@ -1,0 +1,77 @@
+name: LIFTd R13 iOS simulator executable entitlement qualification
+on:
+  push:
+    branches: [build/liftd-r13-native-20261221]
+    paths: ['.github/workflows/liftd-r13-ios-entitlements.yml']
+permissions:
+  contents: read
+jobs:
+  ios-simulator:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      LIFTD_NATIVE_QUALIFICATION: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen native dependencies and iOS assembly
+        run: |
+          set -euo pipefail
+          mkdir -p mbl-a-ios-evidence
+          cd rideshare/mobile
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install expo export --platform ios --output-dir /tmp/r13-ios-bundle
+          node test/expo-native-prebuild.mjs ios
+          (cd ios && pod install)
+          cp ios/Podfile.lock ../../mbl-a-ios-evidence/Podfile.lock
+          ruby test/configure-ios-ui-tests.rb
+          workspace=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/r13-derived build-for-testing > ../../mbl-a-ios-evidence/build.log 2>&1 || { tail -n 120 ../../mbl-a-ios-evidence/build.log; exit 1; }
+      - name: Actual iOS simulator UI and OS integration
+        run: |
+          set -euo pipefail
+          app=$(find /tmp/r13-derived/Build/Products/Release-iphonesimulator -maxdepth 1 -name '*.app' -type d -print -quit)
+          test -n "$app"
+          # Verify Xcode's build-time simulator signature. No post-build re-signing,
+          # invented team identifier or physical-device provisioning credential.
+          test "$(basename "$app")" = "LIFTdPreview.app"
+          /usr/bin/codesign --verify --deep --strict "$app"
+          /usr/bin/codesign -d --entitlements :- "$app" > mbl-a-ios-evidence/signature-entitlements.plist
+          # Xcode's simulator-specific XML/DER lives in the executable, not
+          # the host code-signature entitlement dictionary.
+          intermediates=/tmp/r13-derived/Build/Intermediates.noindex/LIFTdPreview.build/Release-iphonesimulator/LIFTdPreview.build
+          python3 rideshare/mobile/test/audit-ios-simulator-entitlements.py "$app" "$intermediates" mbl-a-ios-evidence
+          cp "$intermediates/LIFTdPreview.app-Simulated.xcent" mbl-a-ios-evidence/generated-simulator.xcent
+          cp "$intermediates/LIFTdPreview.app-Simulated.xcent.der" mbl-a-ios-evidence/generated-simulator.xcent.der
+          cp "$app/Info.plist" mbl-a-ios-evidence/Info.plist
+          python3 rideshare/mobile/test/audit-native-config.py ios mbl-a-ios-evidence/Info.plist mbl-a-ios-evidence/manifest-audit.json
+          ditto -c -k --sequesterRsrc --keepParent "$app" mbl-a-ios-evidence/liftd-r13-simulator.zip
+          shasum -a 256 mbl-a-ios-evidence/liftd-r13-simulator.zip > mbl-a-ios-evidence/app-sha256.txt
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(device["udid"] for devices in d.values() for device in devices if device["state"]=="Shutdown" and "iPhone" in device["name"]))')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$app"
+          # Direct launch distinguishes OS signing/launch denial from XCTest.
+          if ! xcrun simctl launch "$id" org.integrated420.liftd.preview > mbl-a-ios-evidence/direct-launch.log 2>&1; then
+            xcrun simctl spawn "$id" log show --last 5m --style compact --predicate 'process == "launchd" OR process == "amfid" OR process == "runningboardd" OR process == "SpringBoard" OR process == "securityd"' > mbl-a-ios-evidence/launch-diagnostics.log 2>&1 || true
+            cat mbl-a-ios-evidence/direct-launch.log
+            exit 1
+          fi
+          xcrun simctl terminate "$id" org.integrated420.liftd.preview
+          workspace=$(find rideshare/mobile/ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          xcodebuild -workspace "$workspace" -scheme "$(basename "$workspace" .xcworkspace)" -configuration Release -destination "platform=iOS Simulator,id=$id" -derivedDataPath /tmp/r13-derived -parallel-testing-enabled NO -only-testing:LIFTdPreviewUITests/LIFTdPreviewUITests -resultBundlePath "$PWD/mbl-a-ios-evidence/ui-tests.xcresult" test-without-building > mbl-a-ios-evidence/interactive.log 2>&1 || { xcrun simctl spawn "$id" log show --last 10m --style compact --predicate 'process == "launchd" OR process == "amfid" OR process == "runningboardd" OR process == "SpringBoard" OR process == "securityd"' > mbl-a-ios-evidence/launch-diagnostics.log 2>&1 || true; tail -n 180 mbl-a-ios-evidence/interactive.log; exit 1; }
+      - if: always()
+        run: |
+          mkdir -p mbl-a-ios-evidence
+          git rev-parse HEAD > mbl-a-ios-evidence/commit.txt
+          (cd mbl-a-ios-evidence && python3 -c 'import hashlib,pathlib; p=pathlib.Path("."); print("\n".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+str(f) for f in sorted(p.rglob("*")) if f.is_file() and f.name!="SHA256SUMS"))' > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r13-ios-entitlements
+          path: mbl-a-ios-evidence/
+          if-no-files-found: error

@@ -1,6 +1,6 @@
 {
   "package": "LIFTD-R12",
-  "status": "QUALIFIED — ORIGINAL EVIDENCE TRANSFER PENDING; OWNER MERGE AUTHORIZATION REQUIRED",
+  "status": "QUALIFIED — REPOSITORY TECHNICAL ACCEPTANCE EVIDENCE VERIFIED; OWNER MERGE AUTHORIZATION REQUIRED",
   "qualified_commit": "ec48b51e57b1172147b82709c12304f345ca25da",
   "base_commit": "7258a6e7127f6eb797b302b5fb16819a15f078aa",
   "branch": "build/liftd-r12-privacy-security-20261221",
@@ -208,7 +208,10 @@
   "verification": {
     "original_zip_count": 8,
     "internal_sha256_count": 29,
-    "permanent_transfer_verified": false
+    "permanent_transfer_verified": true,
+    "byte_for_byte_original_archives": true,
+    "archive_commit": "fffd698e3a4fcbc971e0d5412a2cf5932f0ef263",
+    "all_qualified_inputs_preserved": 27
   },
   "audits": {
     "backend_npm": {
@@ -245,13 +248,34 @@
       50743654070
     ],
     "unrelated_workflows_observed": 0,
-    "archive_only_transfer": "necessary for original large binary ZIPs; no builds or tests",
+    "archive_only_transfer": "completed, exact original ZIPs verified; no builds or tests",
     "historical_failures": [
       "initial pg_restore fixture",
       "initial vault connection role fixture",
       "initial mobile dependency audit"
     ],
-    "retention_basis": "35 initial passing tests unaffected by corrected managed privacy owner/worker, vault fixture, mobile dependencies and separate Go compiler; exact original qualified source and candidate mobile blob identities recorded"
+    "retention_basis": "35 initial passing tests unaffected by corrected managed privacy owner/worker, vault fixture, mobile dependencies and separate Go compiler; exact original qualified source and candidate mobile blob identities recorded",
+    "archive_run": 50744293049
   },
-  "external_acceptance": "NOT ACCEPTED — existing PT-06/TN-PRIVACY-RETENTION/TN-VAULT/TN-5/TN-6 gates; no independent legal, privacy or security approvals fabricated. Location-only erasure; actual processor inventory and deployed log inspection required. Mobile remaining low/moderate advisories require independent risk review; no forced SDK/native major upgrade."
+  "external_acceptance": "NOT ACCEPTED — existing PT-06/TN-PRIVACY-RETENTION/TN-VAULT/TN-5/TN-6 gates; no independent legal, privacy or security approvals fabricated. Location-only erasure; actual processor inventory and deployed log inspection required. Mobile remaining low/moderate advisories require independent risk review; no forced SDK/native major upgrade.",
+  "audit_residual": {
+    "status": "OPEN — existing independent security review; no production risk acceptance",
+    "root_advisories": [
+      {
+        "name": "glob",
+        "severity": "moderate",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "locked_legacy_version": "7.2.3",
+        "reason": "Legacy React Native/codegen and build-tool dependency; npm proposes incompatible framework major upgrade. Preserve tested native baseline."
+      },
+      {
+        "name": "minimatch",
+        "severity": "low",
+        "id": "GHSA-3924-r96c-gp9w",
+        "locked_version": "11.0.8",
+        "reason": "Retained exact tested resolution after eliminating high/critical findings; review remaining advisory before deployment."
+      }
+    ],
+    "note": "17 npm dependency entries, not 17 separate advisories; 16 moderate entries associated with legacy glob and 1 low minimatch."
+  }
 }

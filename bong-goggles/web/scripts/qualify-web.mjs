@@ -107,7 +107,7 @@ const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 const mjArt=await verifyPublishedMahjongArt(root);
 const mjArtBytes=mjArt.total;
-const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':24*1024,'core/mahjong.css':18*1024,'core/mahjong-wall.js':12*1024};
+const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':24*1024,'core/mahjong.css':18*1024,'core/mahjong-wall.js':12*1024,'core/mahjong-hand.js':18*1024,'core/mahjong-score.js':10*1024};
 let mjCodeBytes=0;
 for(const [name,cap] of Object.entries(mjCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('Mahjong module budget '+name);mjCodeBytes+=f.size;}
 const mjShared=files.find(x=>normalize(x.path)==='core/games-ui.js');

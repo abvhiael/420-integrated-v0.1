@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {AuthError,record,samePrincipal} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 
@@ -12,13 +12,13 @@ const classes=new Set(['receipt','statement','property','incident']);
 const moves={OPEN:new Set(['evidence','escalate','decide','close']),ESCALATED:new Set(['evidence','decide']),DECIDED:new Set(['appeal','close']),APPEALED:new Set(['evidence','escalate','decide']),CLOSED:new Set()};
 const scope=(principal,trip)=>principal.role==='operator'||(principal.role==='rider'&&trip.riderId===principal.subject)||(principal.role==='driver'&&trip.driverId===principal.subject);
 const view=row=>Object.freeze({caseId:row.case_id,tripId:row.trip_id,category:row.category,status:row.status,revision:Number(row.revision),createdAt:Number(row.created_at),retentionUntil:Number(row.retention_until),appealUntil:row.appeal_until===null?null:Number(row.appeal_until),decision:row.decision});
-export function createSupportCaseService({pool,authenticator,clock=()=>Math.floor(Date.now()/1000),retentionSeconds=90*86400,appealSeconds=14*86400}) {
+export function createSupportCaseService({pool,authenticator,arbitration,clock=()=>Math.floor(Date.now()/1000),retentionSeconds=90*86400,appealSeconds=14*86400}) {
  if(typeof pool?.connect!=='function'||typeof authenticator?.authorize!=='function'||!Number.isSafeInteger(retentionSeconds)||retentionSeconds<86400||!Number.isSafeInteger(appealSeconds)||appealSeconds<86400)fail('SUPPORT_UNAVAILABLE',503);
  const now=()=>{const t=clock();if(!Number.isSafeInteger(t)||t<0)fail('CLOCK_UNAVAILABLE',503);return t};
  async function authorized(token,tripId,action,prior) {
   const p=await authenticator.authorize(token,{action,resource:'trip:'+tripId});
   if(!ident(p?.subject)||!ident(p?.accountId)||!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=now()||!['rider','driver','operator'].includes(p.role))fail('SUPPORT_DENIED',403);
-  if(prior&&['subject','accountId','role','sessionId','recoveryEpoch','deviceId'].some(k=>p[k]!==prior[k]))fail('SUPPORT_SESSION_CHANGED',403);
+  if(prior&&!samePrincipal(p,prior))fail('SUPPORT_SESSION_CHANGED',403);
   return p;
  }
  async function trip(client,tripId,p) {
@@ -59,6 +59,12 @@ export function createSupportCaseService({pool,authenticator,clock=()=>Math.floo
    }else{
     if(!row)fail('CASE_UNAVAILABLE',404);
     if(row.retention_until<=t)fail('CASE_RETENTION_EXPIRED',410);
+    if(arbitration){
+     const linked=(await client.query('SELECT observation FROM liftd.arbitration_links WHERE support_id=$1',[caseId])).rows[0];
+     if((linked||row.category==='fare')&&['decide','appeal'].includes(action))fail('CANONICAL_ARBITRATION_REQUIRED',403);
+     if(linked&&action==='close'&&linked.observation?.state!=='FINALIZED')fail('ARBITRATION_FINALITY_REQUIRED',403);
+     if(p.role==='operator'&&['decide','escalate','close'].includes(action)&&(p.subject===row.opener_id||p.accountId===row.opener_account))fail('SUPPORT_SCOPE_DENIED',403);
+    }
     if(!moves[row.status]?.has(action))fail('CASE_TRANSITION_DENIED');
     if(row.revision!==input.expectedRevision)fail('CASE_STALE_REVISION');
     if(action==='appeal'){
@@ -81,6 +87,7 @@ export function createSupportCaseService({pool,authenticator,clock=()=>Math.floo
   return Object.freeze(result);
  }
  return Object.freeze({
+  ...(arbitration?{arbitrationPrepare:arbitration.prepare,arbitrationSync:arbitration.sync,arbitrationRead:arbitration.read,arbitrationEvidence:arbitration.evidence,arbitrationAppeal:arbitration.appeal}:{}),
   open:(token,caseId,input)=>execute(token,caseId,input,'open'),
   evidence:(token,caseId,input)=>execute(token,caseId,input,'evidence'),
   escalate:(token,caseId,input)=>execute(token,caseId,input,'escalate'),

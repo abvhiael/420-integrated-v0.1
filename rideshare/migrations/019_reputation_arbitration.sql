@@ -11,6 +11,10 @@ CREATE TABLE liftd.reputation_outbox (
  PRIMARY KEY(review_id,source_revision),
  CHECK ((status='acknowledged')=(receipt IS NOT NULL))
 );
+INSERT INTO liftd.reputation_outbox(review_id,source_revision,next_attempt)
+ SELECT review_id,revision,0 FROM liftd.trip_reviews WHERE revision>0 AND moderation<>'PENDING' ON CONFLICT DO NOTHING;
+ALTER TABLE liftd.support_events DROP CONSTRAINT support_events_action_check;
+ALTER TABLE liftd.support_events ADD CONSTRAINT support_events_action_check CHECK(action IN ('open','evidence','escalate','decide','appeal','close','arbitration_prepare','arbitration_sync'));
 CREATE INDEX reputation_outbox_due ON liftd.reputation_outbox(next_attempt) WHERE status='pending';
 CREATE TABLE liftd.arbitration_links (
  support_id text PRIMARY KEY REFERENCES liftd.support_cases(case_id),

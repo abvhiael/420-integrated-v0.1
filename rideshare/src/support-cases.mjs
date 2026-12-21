@@ -12,7 +12,7 @@ const classes=new Set(['receipt','statement','property','incident']);
 const moves={OPEN:new Set(['evidence','escalate','decide','close']),ESCALATED:new Set(['evidence','decide']),DECIDED:new Set(['appeal','close']),APPEALED:new Set(['evidence','escalate','decide']),CLOSED:new Set()};
 const scope=(principal,trip)=>principal.role==='operator'||(principal.role==='rider'&&trip.riderId===principal.subject)||(principal.role==='driver'&&trip.driverId===principal.subject);
 const view=row=>Object.freeze({caseId:row.case_id,tripId:row.trip_id,category:row.category,status:row.status,revision:Number(row.revision),createdAt:Number(row.created_at),retentionUntil:Number(row.retention_until),appealUntil:row.appeal_until===null?null:Number(row.appeal_until),decision:row.decision});
-export function createSupportCaseService({pool,authenticator,arbitration,clock=()=>Math.floor(Date.now()/1000),retentionSeconds=90*86400,appealSeconds=14*86400}) {
+export function createSupportCaseService({pool,authenticator,arbitration,onCase,verifyOperator,clock=()=>Math.floor(Date.now()/1000),retentionSeconds=90*86400,appealSeconds=14*86400}) {
  if(typeof pool?.connect!=='function'||typeof authenticator?.authorize!=='function'||!Number.isSafeInteger(retentionSeconds)||retentionSeconds<86400||!Number.isSafeInteger(appealSeconds)||appealSeconds<86400)fail('SUPPORT_UNAVAILABLE',503);
  const now=()=>{const t=clock();if(!Number.isSafeInteger(t)||t<0)fail('CLOCK_UNAVAILABLE',503);return t};
  async function authorized(token,tripId,action,prior) {
@@ -43,7 +43,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,clock=(
    const claimedTrip=action==='open'?input.tripId:(await client.query('SELECT trip_id FROM liftd.support_cases WHERE case_id=$1',[caseId])).rows[0]?.trip_id;
    if(!claimedTrip)fail('CASE_UNAVAILABLE',404);
    const p=await authorized(token,claimedTrip,action==='open'?'support.open':'support.'+action);
-   await trip(client,claimedTrip,p);
+   const tripSnapshot=await trip(client,claimedTrip,p);
    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:support-command:'+p.subject+':'+input.commandId]);
    const requestHash=digest({caseId,action,input});
    const previous=(await client.query('SELECT case_id,request_hash,result FROM liftd.support_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
@@ -65,6 +65,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,clock=(
      if((linked||row.category==='fare')&&action==='close'&&linked?.observation?.state!=='FINALIZED')fail('ARBITRATION_FINALITY_REQUIRED',403);
      if(p.role==='operator'&&['decide','escalate','close'].includes(action)&&(p.subject===row.opener_id||p.accountId===row.opener_account))fail('SUPPORT_SCOPE_DENIED',403);
     }
+    if(verifyOperator&&p.role==='operator')await verifyOperator(p,'support.'+action,claimedTrip,{caseId,...input},[tripSnapshot.riderId,tripSnapshot.driverId,row.opener_id,row.opener_account].filter(Boolean),false);
     if(!moves[row.status]?.has(action))fail('CASE_TRANSITION_DENIED');
     if(row.revision!==input.expectedRevision)fail('CASE_STALE_REVISION');
     if(action==='appeal'){
@@ -80,6 +81,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,clock=(
    }
    await authorized(token,claimedTrip,action==='open'?'support.open':'support.'+action,p);
    await client.query('INSERT INTO liftd.support_events(case_id,revision,action,actor_id,evidence_digest,evidence_class,recorded_at) VALUES($1,$2,$3,$4,$5,$6,$7)',[caseId,row.revision,action,p.subject,action==='evidence'?input.evidenceDigest:null,action==='evidence'?input.evidenceClass:null,t]);
+   if(action==='open'&&onCase)await onCase(client,{caseId,tripId:claimedTrip,category:row.category,createdAt:t});
    const result=view(row);
    await client.query('INSERT INTO liftd.support_commands(actor_id,command_id,case_id,request_hash,result) VALUES($1,$2,$3,$4,$5)',[p.subject,input.commandId,caseId,requestHash,result]);
    return result;

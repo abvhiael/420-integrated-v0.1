@@ -74,6 +74,7 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
    await permit(token,tripId,act,p);
    if(moderationRequest&&await verifyModerator(moderationRequest)!==true)fail('REVIEW_MODERATION_DENIED',403);
    await permit(token,tripId,act,p);
+   if(action==='submit'||action==='approve')await enforceFraudHold(c,tripId,now());
    await c.query('INSERT INTO liftd.review_events(review_id,revision,action,actor_id,recorded_at) VALUES($1,$2,$3,$4,$5)',[reviewId,row.revision,action,p.subject,now()]);
    if(action!=='submit'&&reputationOutbox)await reputationOutbox.enqueue(c,row);
    const result=projection(row);
@@ -96,6 +97,7 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
     if(p.role!=='operator'&&p.subject!==row.author_id&&p.subject!==row.subject_id)fail('REVIEW_SCOPE_DENIED',403);
     if(p.role!=='operator'&&p.subject!==row.author_id){
      if(row.moderation!=='APPROVED')fail('REVIEW_NOT_PUBLISHED',403);
+     await enforceFraudHold(c,row.trip_id,now());
      if(reputationOutbox){const ack=(await c.query("SELECT receipt FROM liftd.reputation_outbox WHERE review_id=$1 AND source_revision=$2 AND status='acknowledged'",[reviewId,row.revision])).rows[0]?.receipt;if(ack?.status!=='ACTIVE')fail('REVIEW_NOT_PUBLISHED',403)}
     }
     await permit(token,row.trip_id,'review.read',p);
@@ -109,7 +111,7 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
     const trip=await tripRow(c,tripId,p);
     await enforceFraudHold(c,tripId,now());
     if(trip.state!=='COMPLETED'||subject(trip,role)!==targetId)fail('REVIEW_SCOPE_DENIED',403);
-    const q=await c.query(reputationOutbox?"SELECT count(*)::integer AS count,coalesce(sum(r.rating),0)::integer AS total FROM liftd.trip_reviews r JOIN liftd.reputation_outbox o ON o.review_id=r.review_id AND o.source_revision=r.revision WHERE r.subject_role=$1 AND r.subject_id=$2 AND r.moderation='APPROVED' AND o.status='acknowledged' AND o.receipt->>'status'='ACTIVE'":"SELECT count(*)::integer AS count,coalesce(sum(rating),0)::integer AS total FROM liftd.trip_reviews WHERE subject_role=$1 AND subject_id=$2 AND moderation='APPROVED'",[role,targetId]);
+    const q=await c.query(reputationOutbox?"SELECT count(*)::integer AS count,coalesce(sum(r.rating),0)::integer AS total FROM liftd.trip_reviews r JOIN liftd.reputation_outbox o ON o.review_id=r.review_id AND o.source_revision=r.revision WHERE r.subject_role=$1 AND r.subject_id=$2 AND r.moderation='APPROVED' AND o.status='acknowledged' AND o.receipt->>'status'='ACTIVE' AND NOT EXISTS(SELECT 1 FROM liftd.fraud_cases f WHERE f.trip_id=r.trip_id AND f.status IN ('HELD','APPEALED') AND f.hold_until>$3)":"SELECT count(*)::integer AS count,coalesce(sum(rating),0)::integer AS total FROM liftd.trip_reviews r WHERE subject_role=$1 AND subject_id=$2 AND moderation='APPROVED' AND NOT EXISTS(SELECT 1 FROM liftd.fraud_cases f WHERE f.trip_id=r.trip_id AND f.status IN ('HELD','APPEALED') AND f.hold_until>$3)",[role,targetId,now()]);
     await permit(token,tripId,'review.reputation',p);
     return Object.freeze({subjectRole:role,subjectId:targetId,approvedCount:q.rows[0].count,approvedRatingTotal:q.rows[0].total,transportEligible:null,eligibilityAuthority:'independent'});
    })

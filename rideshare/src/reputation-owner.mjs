@@ -1,4 +1,5 @@
 import {createHash,createPublicKey,randomBytes,verify,timingSafeEqual} from 'node:crypto';
+import {enforceFraudHold} from './fraud.mjs';
 import {AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 const fail=(code='REPUTATION_AUTHORITY_UNAVAILABLE',status=503)=>{throw new AuthError(code,status)};
@@ -37,7 +38,7 @@ export async function reputationSnapshot(db,reviewId){
  const binding={reviewId:row.review_id,tripId:row.trip_id,tripRevision:Number(row.trip_revision),authorId:row.author_id,authorRole:row.author_role,subjectId:row.subject_id,subjectRole:row.subject_role,rating:Number(row.rating),moderation:row.moderation,sourceRevision:Number(row.revision),occurredAt:Number(row.ended_at),evidenceRef:'liftd:'+row.trip_id+':'+row.author_role};
  return {...binding,bindingHash:hash(canonical(binding))};
 }
-export function createReputationCallback({pool,credential}){
+export function createReputationCallback({pool,credential,clock=()=>Math.floor(Date.now()/1000)}){
  if(typeof credential!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(credential))fail();
  return async request=>{const reply=(status,v)=>Response.json(v,{status,headers:{'cache-control':'no-store'}});
  try{
@@ -47,7 +48,7 @@ export function createReputationCallback({pool,credential}){
   if(url.pathname!=='/v1/rideshare/internal/reputation/snapshot'||request.method!=='POST'||request.headers.get('content-type')!=='application/json')fail('REPUTATION_SCOPE_DENIED',403);
   const raw=await request.text();if(Buffer.byteLength(raw)>2048)fail();const p=JSON.parse(raw);record(p,['reviewId','sourceRevision']);
   if(!id(p.reviewId)||!Number.isSafeInteger(p.sourceRevision)||p.sourceRevision<0)fail('REPUTATION_SCOPE_DENIED',403);
-  const value=await reputationSnapshot(pool,p.reviewId);if(value.sourceRevision!==p.sourceRevision)fail('REPUTATION_REVISION_CHANGED',409);
+  const value=await reputationSnapshot(pool,p.reviewId);if(value.moderation==='APPROVED')await enforceFraudHold(pool,value.tripId,clock());if(value.sourceRevision!==p.sourceRevision)fail('REPUTATION_REVISION_CHANGED',409);
   return reply(200,value);
  }catch(e){return reply(e instanceof AuthError?e.status:503,{error:'REPUTATION_SNAPSHOT_DENIED'})}};
 }
@@ -66,7 +67,9 @@ export function createReputationOutbox({pool,owner,clock=()=>Math.floor(Date.now
   for(let i=0;i<limit;i++){const row=await claim();if(!row)break;try{
    const snap=await reputationSnapshot(pool,row.review_id);
    if(snap.sourceRevision!==row.source_revision){await finish(row,'superseded');processed++;continue}
+   if(snap.moderation==='APPROVED')await enforceFraudHold(pool,snap.tripId,clock());
    const a=await owner.sync(row.review_id,row.source_revision),fresh=await reputationSnapshot(pool,row.review_id);
+   if(fresh.moderation==='APPROVED')await enforceFraudHold(pool,fresh.tripId,clock());
    if(fresh.sourceRevision!==row.source_revision){await finish(row,'superseded');processed++;continue}
    if(a.canonicalRevision<row.last_canonical_revision)fail();
    if(a.bindingHash!==snap.bindingHash||a.status==='ACTIVE'&&snap.moderation!=='APPROVED'||a.status==='ABSENT'&&snap.moderation==='APPROVED')fail();

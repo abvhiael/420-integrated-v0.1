@@ -94,6 +94,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       fail('NO_ELIGIBLE_DRIVER');
     },
     async leaseFor(client,trip,action) {
+      if(['arrive','start'].includes(action))await enforceFraudHold(client,trip.id,time());
       await lock(client);
       const lease=(await client.query('SELECT * FROM liftd.assignment_leases WHERE trip_id=$1 FOR UPDATE',[trip.id])).rows[0];
       if(!lease||lease.driver_id!==trip.driverId||lease.vehicle_id!==trip.vehicleId)fail('ASSIGNMENT_REQUIRED');
@@ -104,6 +105,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       return lease;
     },
     async check(client,trip,action,selection,lease) {
+      if(['assign','arrive','start'].includes(action))await enforceFraudHold(client,trip.id,time());
       if(selection) {
         const row=(await client.query('SELECT * FROM liftd.driver_availability WHERE driver_id=$1 FOR UPDATE',[selection.command.driverId])).rows[0];
         if(!row||!row.online||Number(row.expires_at)<=time()||Number(row.revision)!==selection.availabilityRevision||row.account_id!==selection.accountId||row.vehicle_id!==selection.command.vehicleId||selection.expiresAt<=time())fail('AVAILABILITY_EXPIRED');

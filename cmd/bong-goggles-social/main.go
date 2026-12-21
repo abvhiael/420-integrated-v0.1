@@ -182,6 +182,7 @@ func main(){
   if err:=configureRollinStonedMultiplayer(os.Getenv("SOCIAL420_ROLLIN_STONED_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureGoFishMultiplayer(os.Getenv("SOCIAL420_GO_FISH_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureHeartsMultiplayer(os.Getenv("SOCIAL420_HEARTS_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
+  if err:=configureGoMultiplayer(os.Getenv("SOCIAL420_GO_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,
   os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",
   os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",
@@ -252,6 +253,14 @@ func main(){
    for{select{case <-ctxServer.Done():return;case <-ticker.C:
     ctx,done:=context.WithTimeout(ctxServer,5*time.Second)
     if _,e:=classicSessionWorker.Sweep(ctx);e!=nil{log.Print("BC-0.6 deadline sweep unavailable")}
+    done()
+   }}
+  }()
+  // GO-4 scoring has its own bounded worker, independent of other games.
+  go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop()
+   for{select{case <-ctxServer.Done():return;case <-ticker.C:
+    ctx,done:=context.WithTimeout(ctxServer,120*time.Second)
+    if _,e:=classicSessionWorker.SweepGoBots(ctx);e!=nil{log.Print("GO-4 bot worker unavailable: ",e)}
     done()
    }}
   }()

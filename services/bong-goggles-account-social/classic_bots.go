@@ -77,22 +77,33 @@ func (s *ClassicSessions) RunBotTurn(ctx context.Context,id string)(bool,error){
 // worker cannot accidentally consume the next jump or the next bot turn.
 func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int64)(bool,error){
  if s==nil||s.Store==nil||s.Bots==nil||!uuid.MatchString(id){return false,ErrInvalid}
- ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel()
- var roomID,game string
+ parentCtx:=ctx;ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel()
+ var roomID,game,phase string
  var observed int64
  e:=s.Store.DB.QueryRowContext(ctx,
-  "SELECT room_id,game_id,sequence FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID,&game,&observed)
+  "SELECT room_id,game_id,sequence,COALESCE(engine_state->>'phase','') FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&roomID,&game,&observed,&phase)
  if errors.Is(e,sql.ErrNoRows){return false,ErrNotFound}
  if e!=nil{return false,e}
  if expected!=0&&observed!=expected{return false,nil}
  if expected==0{expected=observed}
+ if game=="go"&&phase!="active"{cancel();ctx,cancel=context.WithTimeout(parentCtx,120*time.Second);defer cancel()}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()
  // One Checkers turn across all replicas sharing this database. No
  // durable lease to expire: rollback or connection loss releases the lock.
- if game=="checkers"{
-  var acquired bool
-  if e=tx.QueryRowContext(ctx,"SELECT pg_try_advisory_xact_lock(420032,1)").Scan(&acquired);e!=nil{return false,e}
+ if game=="checkers"||game=="go"{
+  var acquired bool;key:=420032;if game=="go"{key=420034}
+  if e=tx.QueryRowContext(ctx,"SELECT pg_try_advisory_xact_lock($1,1)",key).Scan(&acquired);e!=nil{return false,e}
   if !acquired{return false,nil}
+ }
+ // Prewarm the exact scoring proof before acquiring room/session row
+ // locks. The sequence is rechecked under those locks below. The Go
+ // advisory xact lock already serializes Go computation across replicas.
+ if game=="go"&&phase=="scoring"{
+  var snapshot json.RawMessage;var sequence int64
+  if e=tx.QueryRowContext(ctx,"SELECT engine_state,sequence FROM bg_account_social.classic_sessions WHERE id=$1",id).Scan(&snapshot,&sequence);e!=nil{return false,e};if sequence!=expected{return false,nil}
+  rule,err:=s.rule(game,"","");if err!=nil{return false,err};a,ok:=rule.(*RulesAdapter);if !ok||!isClassicGo(a){return false,ErrUnavailable}
+  frame,err:=a.decode(snapshot);if err!=nil{return false,err};st,err:=goAdapterDecode(frame);if err!=nil{return false,err}
+  if st.Phase=="scoring"{goScoringStatuses(st.Board)};if e=ctx.Err();e!=nil{return false,e}
  }
  var roomStatus string
  e=tx.QueryRowContext(ctx,
@@ -102,8 +113,15 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID)&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID||game=="go")&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
+ // Bilateral acceptance and separate confirmation turns are not active-play turns.
+ if game=="go"{
+  rule,err:=s.rule(rec.GameID,rec.RulesVersion,rec.RulesHash);if err!=nil{return false,err};a,ok:=rule.(*RulesAdapter);if !ok||!isClassicGo(a){return false,ErrUnavailable}
+  frame,err:=a.decode(rec.State);if err!=nil{return false,err};state,err:=goAdapterDecode(frame);if err!=nil{return false,err};seat=-1
+  for _,candidate:=range goBotSeats(state){if candidate<0||candidate>1{return false,ErrUnavailable};var ctl string;if err=tx.QueryRowContext(ctx,"SELECT controller FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND seat_index=$2",roomID,candidate).Scan(&ctl);err!=nil{return false,err};if ctl=="bot"{seat=candidate;break}}
+  if seat<0{return false,nil}
+ }
  var controller string
  var difficulty,subject sql.NullString
  e=tx.QueryRowContext(ctx,"SELECT controller,difficulty,subject FROM bg_account_social.classic_room_seats "+
@@ -123,17 +141,18 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==CrazyEightsGameID||game==GoFishGameID||game==HeartsGameID{
+ if game==CrazyEightsGameID||game==GoFishGameID||game==HeartsGameID||game=="go"{
   delay:=1500*time.Millisecond
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
  chess:=isClassicChess(adapter)
  salad:=rec.GameID=="scrabble"
- if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
+ goGame:=isClassicGo(adapter)
+ if rec.Deadline==nil&&!chess&&!salad&&game!="checkers"&&!goGame||rec.Deadline!=nil&&!now.Before(*rec.Deadline){
   if e=s.expireLocked(ctx,tx,&rec,now);e!=nil{return false,e}
   return false,tx.Commit()
  }
- limit,duration,e:=botLimits(difficulty.String);if e!=nil{return false,e}
+ limit,duration,e:=botLimits(difficulty.String);if e!=nil{return false,e};if goGame{cfg,ok:=goBotLevel(difficulty.String);if !ok{return false,ErrInvalid};duration=cfg.duration}
  move,e:=adapter.chooseMoveBoundedContext(ctx,rec.State,seat,difficulty.String,policy,limit,time.Now().Add(duration))
  if e!=nil{return false,e}
  if e=ctx.Err();e!=nil{return false,e}
@@ -154,7 +173,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   }
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==RollinStonedGameID||game==HeartsGameID{
+ if game==RollinStonedGameID||game==HeartsGameID||goGame{
   // The policy may have been descheduled under the fractional CPU quota.
   // Recheck the database clock before committing the computed action.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
@@ -171,7 +190,10 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  var turn int
  var finished bool
  var won *int
- if chess&&rec.Deadline!=nil{
+ if goGame{
+  frame,err:=adapter.decode(rec.State);if err!=nil{return false,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return false,err}
+  if timing!=nil{event:=goTimedEvent{At:now.UnixMilli(),Move:move};next,turn,finished,won,e=adapter.applyGoTime(rec.State,seat,event);if e==nil{move,e=json.Marshal(event)}}else{next,turn,finished,won,e=adapter.Apply(rec.State,seat,move)}
+ }else if chess&&rec.Deadline!=nil{
   event:=chessTimedEvent{At:now.UnixMilli(),Move:move}
   next,turn,finished,won,e=adapter.applyChessTime(rec.State,seat,event)
   if e==nil{move,e=json.Marshal(event)}
@@ -196,6 +218,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   rec.TurnSeat=&turn;nextSeat=turn
   if salad{frame,err:=adapter.decode(next);if err!=nil{return false,err};rec.Deadline=wordSaladDeadline(frame.Variant,now);deadline=rec.Deadline
   }else if game==BackgammonGameID{due:=now.Add(24*time.Hour);rec.Deadline=&due;deadline=due
+  }else if goGame{frame,err:=adapter.decode(next);if err!=nil{return false,err};timing,err:=goTimingFromFrame(frame);if err!=nil{return false,err};rec.Deadline=timing.deadline(frame.Phase,turn);deadline=rec.Deadline
   }else if !chess&&(game!="checkers"||rec.Deadline!=nil){due:=now.Add(classicTurnSeconds*time.Second);rec.Deadline=&due;deadline=due
   }else if rec.Deadline!=nil{
    frame,err:=adapter.decode(next);if err!=nil{return false,err}
@@ -231,6 +254,7 @@ func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
   "AND seat.seat_index=sess.turn_seat JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id "+
   "WHERE sess.status='active' AND room.status='in_game' AND seat.controller='bot' "+
   "AND (sess.game_id<>'checkers' OR sess.turn_deadline IS NULL OR sess.turn_deadline>clock_timestamp()) "+
+  "AND sess.game_id<>'go' "+
   "ORDER BY sess.updated_at,sess.id LIMIT 8")
  if e!=nil{return 0,e}
  type scheduled struct{id string; sequence int64}
@@ -245,7 +269,18 @@ func (s *ClassicSessions) SweepBots(ctx context.Context)(int,error){
   if err!=nil{if first==nil{first=err};continue}
   if moved{processed++}
  }
+
  return processed,first
+}
+
+// Go has a separate paced worker so a bounded GO-3 scoring review cannot
+// stall Chess, Hearts or other game workers. Round-robin visits at most
+// four candidate sessions, including bilateral and confirmation phases.
+func(s *ClassicSessions)SweepGoBots(ctx context.Context)(int,error){
+ if s==nil||s.Store==nil{return 0,ErrInvalid};if _,ok:=s.Bots["go"];!ok{return 0,nil};if !s.goBotMu.TryLock(){return 0,nil};defer s.goBotMu.Unlock()
+ rows,e:=s.Store.DB.QueryContext(ctx,"SELECT sess.id,sess.sequence FROM bg_account_social.classic_sessions sess JOIN bg_account_social.classic_rooms room ON room.id=sess.room_id WHERE sess.game_id='go' AND sess.status='active' AND room.status='in_game' AND sess.updated_at<=clock_timestamp()-interval '1500 milliseconds' AND EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats seat WHERE seat.room_id=sess.room_id AND seat.controller='bot' AND (sess.engine_state->>'phase'<>'active' OR seat.seat_index=sess.turn_seat)) ORDER BY CASE WHEN sess.id::text>$1 THEN 0 ELSE 1 END,sess.id LIMIT 4",s.goBotCursor)
+ if e!=nil{return 0,e};type candidate struct{id string;seq int64};items:=[]candidate{};for rows.Next(){var x candidate;if e=rows.Scan(&x.id,&x.seq);e!=nil{rows.Close();return 0,e};items=append(items,x)};e=rows.Err();rows.Close();if e!=nil{return 0,e}
+ count:=0;var first error;for _,x:=range items{if ctx.Err()!=nil{return count,ctx.Err()};s.goBotCursor=x.id;moved,err:=s.runBotTurn(ctx,x.id,x.seq);if err!=nil&&first==nil{first=err};if moved{count++}};return count,first
 }
 
 // BotMatchResult is an offline qualification artifact, not a user match,
@@ -282,12 +317,13 @@ func QualifyBotMatch(adapter *RulesAdapter,seed [32]byte,levels []string,p Class
    return result,nil
   }
   if i==adapter.replayLimit(){return result,ErrUnavailable}
-  level:=levels[frame.Turn];policy,e:=p.policy(level);if e!=nil{return result,e}
-  limit,duration,e:=botLimits(level);if e!=nil{return result,e}
-  move,e:=adapter.ChooseMoveBounded(state,frame.Turn,level,policy,limit,time.Now().Add(duration))
+  seat:=frame.Turn;if isClassicGo(adapter){st,err:=goAdapterDecode(frame);if err!=nil{return result,err};eligible:=goBotSeats(st);if len(eligible)==0{return result,ErrUnavailable};seat=eligible[0]}
+  level:=levels[seat];policy,e:=p.policy(level);if e!=nil{return result,e}
+  limit,duration,e:=botLimits(level);if e!=nil{return result,e};if isClassicGo(adapter){cfg,ok:=goBotLevel(level);if !ok{return result,ErrInvalid};duration=cfg.duration}
+  move,e:=adapter.ChooseMoveBounded(state,seat,level,policy,limit,time.Now().Add(duration))
   if e!=nil{return result,e}
-  next,_,_,_,e:=adapter.Apply(state,frame.Turn,move);if e!=nil{return result,e}
-  trace=append(trace,RuleTrace{Sequence:int64(i+2),Seat:frame.Turn,
+  next,_,_,_,e:=adapter.Apply(state,seat,move);if e!=nil{return result,e}
+  trace=append(trace,RuleTrace{Sequence:int64(i+2),Seat:seat,
    Action:append(json.RawMessage(nil),move...),BeforeHash:RuleHash(state),AfterHash:RuleHash(next)})
   state=next
  }

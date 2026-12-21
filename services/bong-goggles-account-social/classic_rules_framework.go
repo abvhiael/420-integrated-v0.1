@@ -354,7 +354,7 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
  hrDeadlineRemaining:=time.Until(deadline)
  hrDeadlineLive:=hrDeadlineRemaining>0
  frame,e:=a.decode(raw);if e!=nil{return nil,e}
- if frame.Turn!=seat{return nil,ErrForbidden}
+ if frame.Turn!=seat&&!(a.definition.GameID=="go"&&isCanonicalGoModule(a.module)&&frame.Phase!="active"){return nil,ErrForbidden}
  options,e:=a.legal(frame,seat);if e!=nil{return nil,e}
  view,e:=a.View(raw,seat);if e!=nil{return nil,e}
  // Hold one slot for the entire paired decision. Contention is resolved
@@ -410,6 +410,11 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
   deadline=time.Now().Add(hrDeadlineRemaining)
   if cap:=time.Now().Add(duration);cap.Before(deadline){deadline=cap}
   if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+ }
+ // Go's active search is bounded separately from verified legal enumeration.
+ if p,ok:=policy.(goBot);ok&&a.definition.GameID=="go"&&p.level==difficulty{
+  if !isCanonicalGoModule(a.module){return nil,ErrInvalid}
+  if !deadline.IsZero(){if !hrDeadlineLive{return nil,fmt.Errorf("%w: %w",ErrUnavailable,errBotDecisionDeadline)};cfg,valid:=goBotLevel(difficulty);if !valid{return nil,ErrInvalid};deadline=time.Now().Add(cfg.duration);if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}}
  }
  // Run twice on isolated copies to reject nondeterministic decisions and
  // mutation of the legal action list or the seat projection. Never pass

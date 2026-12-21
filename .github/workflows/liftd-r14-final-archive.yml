@@ -1,0 +1,103 @@
+name: LIFTd R14 final permanent evidence archival (no tests)
+on:
+  push:
+    branches: [build/liftd-r14-deployment-20261221]
+    paths: ['.github/workflows/liftd-r14-final-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transfer exact independently verified originals and reconcile repository closeout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib,subprocess,json,zipfile,hashlib,tarfile,io
+          root=pathlib.Path('docs/rideshare/qualification/r14')
+          mp=root/'MANIFEST.json'
+          m=json.loads(mp.read_text())
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          git=lambda *args:subprocess.check_output(['git',*args],text=True).strip()
+          assert m['package']=='LIFTD-R14'
+          for path,blob in m['qualified_blob_ids'].items():
+              assert git('hash-object',path)==blob,path
+          assert git('rev-parse','HEAD:rideshare/mobile')==m['mobile_tree']
+          for a in m['artifacts']+m['pending_verified_archives']:
+              p=pathlib.Path(a['path'])
+              assert p.parent==root and p.name.startswith('r14-') and p.suffix=='.zip'
+              if p.exists():
+                  data=p.read_bytes()
+              else:
+                  data=subprocess.check_output(['gh','api','repos/abvhiael/420-integrated-v0.1/actions/artifacts/'+str(a['artifact_id'])+'/zip'])
+              assert len(data)==a['bytes'] and sha(data)==a['sha256'],p
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest()==a['git_blob_sha'],p
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None
+                  if a['artifact_id']==17465892616:
+                      assert z.namelist()==['liftd-r14-image.tar.gz']
+                      assert sha(z.read(z.namelist()[0]))==m['release']['imageArchiveSha256']
+                  else:
+                      assert z.read('commit.txt').decode().strip()==a['source_commit']
+                      if a['artifact_id']==17466557579:
+                          checks=z.read('SHA256SUMS').decode().splitlines()
+                          assert len(checks)==a['internal_checksum_count']==19
+                          for line in checks:
+                              digest,name=line.split(maxsplit=1)
+                              assert sha(z.read(name.lstrip('*').removeprefix('./')))==digest,name
+                          assert z.read('result.txt').decode().strip()=='R14_LOCAL_REHEARSAL_PASS; NO_EXTERNAL_ADMISSION'
+                          for n in ['affected-tests.tap','scheduler.tap']:
+                              assert '# pass 1' in z.read(n).decode() and '# fail 0' in z.read(n).decode()
+                          assert z.read('image-archive-sha256.txt').decode().strip()==m['release']['imageArchiveSha256']
+                          rel=json.loads(z.read('packages/release.json'))
+                          assert rel['releaseSha']==m['candidate'] and rel['mobile']['sourceTree']==m['mobile_tree'] and rel['commercialOperation'] is False
+                          for k,v in rel['packages'].items():
+                              archive=z.read('packages/'+v['archive'])
+                              assert sha(archive)==v['sha256']==m['release'][('backendSource' if k=='backend' else 'web')+'ArchiveSha256']
+                              assert len(v['files'])==m['release'][k+'Files']
+                              with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as tar:
+                                  assert len(tar.getmembers())==len(v['files']) and set(tar.getnames())==set(v['files'])
+                                  for member in tar.getmembers():
+                                      assert member.isfile()
+                                      b=tar.extractfile(member).read()
+                                      assert sha(b)==v['files'][member.name]
+                                      source=member.name if k=='backend' else 'rideshare/web/'+member.name
+                                      if k=='backend' or member.name not in ['_headers','_redirects']:
+                                          assert pathlib.Path(source).read_bytes()==b,source
+                      else:
+                          assert '# pass 2' in z.read('affected-tests.tap').decode() and '# fail 1' in z.read('affected-tests.tap').decode()
+              p.write_bytes(data)
+              assert git('hash-object',str(p))==a['git_blob_sha']
+              a['zip_crc_verified']=True
+              print('ARCHIVE VERIFIED',p,a['git_blob_sha'])
+          m['artifacts']+=m['pending_verified_archives']
+          m['pending_verified_archives']=[]
+          m['status']='CLOSED on merge — R14 repository deployment readiness accepted; actual TN-1 provisioning and external admission NOT ACCEPTED'
+          m['closure']={'date':'2026-12-21','authorized':True,'scope':'isolated repository release packaging and deployment rehearsal; no external service or commercial activation','rollback_scope':'actual previous R13 backend image using its admitted readiness-only entrypoint; no down migrations','configuration_scope':'disposable managed CI fixture pinned; actual operational secret configuration requires TN-1','external_gates':'unchanged'}
+          mp.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n')
+          d=pathlib.Path('docs/rideshare/LIFTD-R14-DEPLOYMENT-READINESS.md')
+          s=d.read_text().replace('Status: OPEN — scoped implementation and qualification; actual TN-1 provisioning is not authorized by this repository closeout.','Status: CLOSED on merge — isolated repository deployment readiness accepted; actual TN-1 provisioning and external admission remain NOT ACCEPTED.',1)
+          s+='\n## Final repository acceptance — 2026-12-21\n\n[50859073163](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50859073163): two credential/TLS tests passed; failed synthetic 64-character sign-in challenge retained as failure evidence. Corrected to canonical 43-character Base64URL digests with explicit invalid-input rejection; schema unchanged. [50866808316](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50866808316): corrected PostgreSQL test and scheduler PASS; all 22 migrations, actual TLS/CA/hostname verification, exact runtime privilege policy, durable worker state, reproducible backend/web archives, saved nonroot image, managed fixture config denial, actual database outage and process restart, backup restore with reestablished privileges and prior R13 backend readiness-only rollback passed. No operational credentials, live owner endpoints, or commercial operation asserted. Four distinct focused tests passed across the two runs; two retained without rerun. Three original ZIPs, 19 final evidence SHA-256 entries, 169 packaged-file digests and saved-image payload independently verified and permanently retained. See [manifest](qualification/r14/MANIFEST.json). External provider binding, actual secret configuration and separate mobile distribution/admission remain TN-1 or existing independent gates. Owner authorized merge and formal repository R14 closure.\n'
+          d.write_text(s)
+          d=pathlib.Path('docs/rideshare/LIFTD-REMEDIATION-REGISTER.md')
+          s=d.read_text()
+          old='| LIFTD-R14 | Deployment readiness | P0 | R02–R13 | OPEN |'
+          assert old in s
+          s=s.replace(old,'| LIFTD-R14 | Deployment readiness | P0 | R02–R13 | CLOSED — isolated repository qualification PASS; TN-1 retained |',1)
+          s+='\n## R14 record\n- **R14 CLOSED on merge (2026-12-21):** [deployment readiness](LIFTD-R14-DEPLOYMENT-READINESS.md) and [qualification manifest](qualification/r14/MANIFEST.json). Four distinct focused tests PASS; two retained, two corrected/remaining executed. Actual isolated TLS PostgreSQL, 22 checksum-locked migrations, exact runtime grants, worker execution, deterministic backend and web source packages, saved nonroot candidate image, outage/restart, backup restore and prior backend readiness-only rollback qualified. Three original archives, 19 final evidence checksums, 169 package-file hashes and image payload digest independently verified. Actual private deployment, managed operational credentials, infrastructure and external acceptance remain TN-1; no commercial operation enabled.\n'
+          d.write_text(s)
+          d=pathlib.Path('docs/rideshare/LIFTD-TESTNET-WORK-ROADMAP.md')
+          s=d.read_text()
+          s+='\n### R14 repository deployment readiness — 2026-12-21\nR14 repository scope CLOSED on merge; [release and evidence](LIFTD-R14-DEPLOYMENT-READINESS.md) retained. Verified existing Render historical readiness service, immutable separate backend/web packages and unchanged mobile source boundary; actual isolated PostgreSQL TLS/grants and outage, restoration and rollback rehearsal passed. No deployed operational workload or commercial admission asserted. TN-1 retains the actual independently approved private backend/static-site target binding, isolated database, managed credentials, external network/provider, monitoring and restoration infrastructure; existing TN and LT acceptance statuses remain NOT ACCEPTED.\n'
+          d.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/rideshare/qualification/r14 docs/rideshare/LIFTD-R14-DEPLOYMENT-READINESS.md docs/rideshare/LIFTD-REMEDIATION-REGISTER.md docs/rideshare/LIFTD-TESTNET-WORK-ROADMAP.md
+          git commit -m 'docs(liftd): permanently archive verified R14 release and reconcile formal closure [skip ci]'
+          git push origin HEAD:refs/heads/build/liftd-r14-deployment-20261221

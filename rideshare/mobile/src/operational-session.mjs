@@ -28,7 +28,7 @@ export function createOperationalSession({store,request,signIn,revoke,nonce,cloc
    await store.write({token,role,binding:Object.fromEntries(fields.map(k=>[k,s[k]]))});
    if(epoch!==generation){await store.clear();throw Error('SESSION_CHANGED')}
    current=s;credential=token;active=true;return s;
-  }catch(e){if(epoch===generation)await clear();throw e}finally{inFlight=false}
+  }catch(e){if(epoch===generation){await clear();if(login&&opaque(token))try{await revoke(token)}catch{}}throw e}finally{inFlight=false}
  }
  return Object.freeze({
   signIn:role=>open(role,true),resume:role=>open(role,false),suspend,subscribeInvalidation(fn){listeners.add(fn);return ()=>listeners.delete(fn)},

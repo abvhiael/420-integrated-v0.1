@@ -16,7 +16,7 @@ test('opaque session role is server granted, fresh on every action, invalidation
  const x=setup();await assert.rejects(x.s.signIn('driver'));assert.equal(x.data(),null);await x.s.signIn('rider');assert.equal(await x.s.accessToken(),token);
  x.s.suspend();assert.equal(x.s.getStatus(),null);await assert.rejects(x.s.accessToken());await x.s.resume('rider');
  x.revoke();await assert.rejects(x.s.withFreshRole('rider',async()=>assert.fail('revoked action')));assert.equal(x.s.getStatus(),null);
- x.offline();assert.deepEqual(await x.s.logout(),{localErased:true,remoteRevoked:false});assert.equal(x.data(),null);assert.equal(x.revokes(),1)
+ x.offline();assert.deepEqual(await x.s.logout(),{localErased:true,remoteRevoked:false});assert.equal(x.data(),null);assert.equal(x.revokes(),2)
 });
 test('role/account binding cannot be replaced on resume; background invalidates pending responses',async()=>{
  const x=setup();await x.s.signIn('rider');x.s.suspend();x.account('foreign');await assert.rejects(x.s.resume('rider'));assert.equal(x.data(),null);

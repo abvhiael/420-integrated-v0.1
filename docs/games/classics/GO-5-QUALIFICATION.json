@@ -1,6 +1,6 @@
 {
   "phase": "GO-5",
-  "status": "worker and original build qualified; two browser scenarios pending",
+  "status": "ALL GO-5 TECHNICAL QUALIFICATION COMPLETE — merge pending",
   "qualifiedCandidate": "85373f1a60e5bb141a0196871b72cbce2904afe0",
   "testOnlyCorrection": "f418e1d34098d28e454b91872908f3352a36b1c4",
   "worker": {
@@ -67,18 +67,37 @@
   "retry": {
     "run": 50723019582,
     "job": 156519413944,
-    "status": "in progress",
+    "status": "success",
     "worker": "skipped",
     "scope": [
       "refresh-during-worker-request",
       "random-colour-handicap"
     ],
     "applicationSourceUnchanged": true,
-    "buildRecreatedForBrowserFixture": true
+    "buildRecreatedForBrowserFixture": true,
+    "scenariosPassed": 2,
+    "scenarios": [
+      {
+        "scenario": "refresh-during-worker-request",
+        "result": "PASS"
+      },
+      {
+        "scenario": "random-colour-handicap",
+        "result": "PASS"
+      }
+    ],
+    "build": "PASS",
+    "archive": "docs/games/classics/GO-5-evidence/run-50723019582/chromium.zip",
+    "artifactId": 17405368587,
+    "sha256": "530b7eed69a891818072ffe9cb56bc6c640b37843499599388dd6302ad1c9cf0",
+    "gitBlob": "18a70c3c6f8cb16e0d7bf71e85ff1f108f813b79",
+    "verifiedInternalFiles": 3,
+    "independentVerification": "Original ZIP SHA-256 matches GitHub digest; ZIP integrity and complete file inventory verified; all three SHA256SUMS entries independently checked; candidate.txt matches test-only correction; repository blob matches downloaded ZIP."
   },
-  "pending": [
-    "two browser cases",
-    "merge and closure"
-  ],
-  "productionDeployment": false
+  "pending": [],
+  "productionDeployment": false,
+  "closure": {
+    "status": "qualified; merge pending",
+    "productionDeployment": false
+  }
 }

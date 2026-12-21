@@ -8,7 +8,7 @@ func TestGO9AuthenticatedSecurity(t *testing.T){
  store,h,a,b,broker:=bg81IsolatedFixture(t,"198.51.100.226");ctx:=context.Background();third:=bc05Login(t,h,broker,extraThird,"198.51.100.227")
  adapter,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)};h.Sessions.Rules=func(game string)ClassicRule{if game=="go"{return adapter};return nil}
  create:=body(map[string]any{"gameId":"go","visibility":"private","seatCount":2})
- probe:=func(method,path,payload string,c *http.Cookie,want int){t.Helper();r:=request(h,method,path,payload,c);if r.Code!=want{t.Fatalf("%s %s got %d want %d: %s",method,path,r.Code,want,r.Body.String())}}
+ probe:=func(method,path,payload string,c *http.Cookie,want int){t.Helper();var cookies []*http.Cookie;if c!=nil{cookies=append(cookies,c)};r:=request(h,method,path,payload,cookies...);if r.Code!=want{t.Fatalf("%s %s got %d want %d: %s",method,path,r.Code,want,r.Body.String())}}
  probe("POST","/v1/classic-rooms",create,nil,401);probe("POST","/v1/classic-rooms",create,&http.Cookie{Name:sessionCookieName,Value:"forged"},401)
  for _,field:=range []string{"host","subject","color","wager","escrow","token","settlement","bet"}{p:=map[string]any{"gameId":"go","visibility":"private","seatCount":2,field:memberB};probe("POST","/v1/classic-rooms",body(p),a,400)}
  room:=bc05Create(t,h,a,"go","private",2);rp:="/v1/classic-rooms/"+room.ID

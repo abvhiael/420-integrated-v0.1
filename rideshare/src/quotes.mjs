@@ -73,7 +73,7 @@ export function createQuoteService({pool,authenticator,locationService,privateSt
       const quote=await read(client,quoteId);
       if(quote.riderId!==principal.subject||quote.accountId!==principal.accountId||quote.routeRef!==trip.routeRef)fail('QUOTE_SCOPE_DENIED',403);
       if(time()>=quote.expiresAt)fail('QUOTE_EXPIRED');
-      const consent=(await client.query('SELECT * FROM liftd.quote_consents WHERE quote_id=$1',[quoteId])).rows[0];if(!consent)fail('EXPLICIT_CONSENT_REQUIRED',403);
+      const consent=(await client.query('SELECT * FROM liftd.quote_consents WHERE quote_id=$1',[quoteId])).rows[0];if(!consent||consent.rider_id!==principal.subject||consent.account_id!==principal.accountId||consent.quote_hash!==quote.quoteHash||Number(consent.accepted_at)>=quote.expiresAt)fail('EXPLICIT_CONSENT_REQUIRED',403);
       await client.query('INSERT INTO liftd.trip_quotes(trip_id,quote_id) VALUES($1,$2)',[trip.id,quoteId]);
     },
     async assignment(client,trip,command) {

@@ -144,7 +144,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
  }
  const purpose=b=>raw(bw(hash('420/LIFTD/TREASURY/V1'))+bw('0x'+digest(b)));
  async function verifyFunding(f,b){
-  if(f.fundingRef!==f.disbursementId.slice(2)||f.amountUnits!==units(f.amountCents).toString())deny();
+  bytes32(f.disbursementId);if(f.fundingRef!==f.disbursementId.slice(2)||f.amountUnits!==units(f.amountCents).toString())deny();
   return snapshot(['treasuryRouter','disbursementRegistry','budgetRegistry','releaseExecutor'],async ctx=>{
    const t=await treasury(ctx,f.disbursementId,pay.merchant,f.amountUnits,purpose(b),2),{receipt:r}=await receipt(ctx,f.receiptHash);
    if(!event(r,target('disbursementRegistry'),hash('DisbursementExecuted(bytes32,bytes32,address)'),[f.disbursementId,'0x'+aw(target('releaseExecutor'))],'0x'+t[8])||!received(r,pay.asset,pay.merchant,f.amountUnits))deny();return true;
@@ -162,10 +162,13 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
   }
   return snapshot(['treasuryRouter','disbursementRegistry','budgetRegistry'],async ctx=>{await treasury(ctx,op.payOperationId,b.recipient,op.amountUnits,purpose(b),1);return true});
  }
- async function verifyOperation(e,old,i){
-  if(e.status!=='FINALIZED')deny(); // no signed-only release of uncertain obligations
+ async function verifyOperation(e,old,i,prior){
+  if(e.status==='RECOVERY_REQUIRED')return snapshot([],async ctx=>{if(!prior||prior.status!=='FINALIZED'||e.receiptHash!==prior.receiptHash||!Number.isSafeInteger(prior.blockNumber)||!hex(prior.blockHash))deny();const b=await ctx.rpc('eth_getBlockByNumber',['0x'+prior.blockNumber.toString(16),false]);if(b?.hash===prior.blockHash)deny();return true},'finalized');
+  if(e.status==='FAILED')deny(); // an uncertain refund or payout must not release its reservation
+  if(e.status!=='FINALIZED')deny();
   return snapshot(old.kind==='refund'?['refundManager','paymentRegistry']:old.kind==='development'?['developmentVault']:['treasuryRouter','disbursementRegistry','budgetRegistry','releaseExecutor'],async ctx=>{
    const {receipt:r}=await receipt(ctx,e.receiptHash),{call}=ctx,op=old.payload;
+   if(r.blockHash!==e.blockHash||!Number.isSafeInteger(e.blockNumber)||qty(r.blockNumber)!==BigInt(e.blockNumber))deny();
    if(old.kind==='refund'){
     const t=words(await call(target('refundManager'),'refunds(bytes32)',bw(op.payOperationId)),6);
     if(t[0]!==bw(i.paymentId)||a(t[1])!==i.asset||a(t[2])!==i.payer||n(t[3])!==uint(op.amountUnits)||words(await call(target('refundManager'),'fundedRefundExecuted(bytes32)',bw(op.payOperationId)),1)[0]!==trueWord||
@@ -180,5 +183,5 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    return true;
   },'finalized');
  }
- return Object.freeze({invoiceRequest,invoiceCreation,verifyInvoice,verifyEvent,verifyFunding,verifyReservation,verifyOperation,operationUnits,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
+ return Object.freeze({invoiceRequest,invoiceCreation,verifyInvoice,verifyIntent:i=>verifyInvoice(i,{intentId:i.intentId,tripId:i.tripId,quoteHash:i.quoteHash,accountId:i.accountId,totalCents:i.totalCents,tipCents:i.tipCents,currency:'CAD'}),verifyEvent,verifyFunding,verifyReservation,verifyOperation,operationUnits,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
 }

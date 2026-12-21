@@ -1,3 +1,4 @@
+import {createCanonicalFinancialOwner} from './canonical-financial-owner.mjs';
 import {createDispatchExpiryWorker} from './dispatch-expiry-worker.mjs';
 import {createRequestAuthority} from './request-authority.mjs';
 import {bearerPattern} from './auth.mjs';
@@ -88,7 +89,8 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const rulesAdapter=createFareRulesAdapter({authority:trust.fareRules,resolveRules:call('fareRules'),clock});
  const viabilityAdapter=createPickupViabilityAdapter({pickupAuthority:trust.pickup,subsidyAuthority:trust.subsidy,resolvePickup:call('pickup'),resolveSubsidy:call('subsidy'),clock});
  const quote=createQuoteService({pool,authenticator,locationService:location,privateStore,rulesAdapter,viabilityAdapter,quoteSeconds:a.quoteSeconds,clock,isPaused});
- const authority=createPayAuthority({config:a.pay,authorities:Object.fromEntries(payMethods.map(x=>[x,trust['pay_'+x]])),resolvers:Object.fromEntries(payMethods.map(x=>[x,call('pay_'+x)])),verifyWalletBinding:registry?.wallet,clock});
+ const financialOwner=a.canonicalFinancialOwner?createCanonicalFinancialOwner(a.canonicalFinancialOwner,a.pay,{transport,timeoutMs:a.providerTimeoutMs,clock}):undefined;
+ const authority=createPayAuthority({config:a.pay,financialOwner,authorities:Object.fromEntries(payMethods.map(x=>[x,trust['pay_'+x]])),resolvers:Object.fromEntries(payMethods.map(x=>[x,call('pay_'+x)])),verifyWalletBinding:registry?.wallet,clock});
  const payment=createPaymentService({pool,authenticator,authority,clock,isPaused});
  const trip=createTripService({authenticator,store:tripStore,eligibilityAdapter,privateLocationStore:privateStore,dispatchAdapter:dispatch,quoteService:quote,paymentService:payment,clock,isPaused});
  const expiryWorker=createDispatchExpiryWorker({pool,store:tripStore,dispatch,quote,payment,clock});
@@ -140,10 +142,10 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }
  async function ready(){
   try{
-   const db=await assessReadiness(pool,{minimumMigrations:16});
+   const db=await assessReadiness(pool,{minimumMigrations:17});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
-   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[])]);
+   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[])]);
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }

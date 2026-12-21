@@ -1,0 +1,51 @@
+{
+  "qualified_head": "1fb523dc1a97a241cb639c29fa799492c4f50c13",
+  "inherited_non_browser_head": "fad7605e6352ffc09747e0ab6d2df9b9c870b33e",
+  "inherited_tests": 6,
+  "browser_viewports": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "screenshot": "chromium-360x800.png"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "screenshot": "chromium-390x844.png"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "screenshot": "chromium-768x1024.png"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "screenshot": "chromium-1440x900.png"
+    }
+  ],
+  "artwork": {
+    "excludedPlaceholders": 8,
+    "published": 64,
+    "publishedAssetBytes": 3121500,
+    "verified": 67
+  },
+  "artifact_id": 17483753270,
+  "artifact_sha256": "27ff224bb111676de32e726d4dad8c7b5305bbe9328f0e241e1113b886c5aeee",
+  "internal_checksums": 7,
+  "earlier_run": "partial pass; failed Chromium locator corrected",
+  "final_run": "PASS",
+  "scope": "SS-01 only, no live service or economic activation"
+}

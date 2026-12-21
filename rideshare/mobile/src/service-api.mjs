@@ -21,7 +21,7 @@ export function createMobileServiceApi({approvedOrigin,tokenProvider,fetchImpl=f
  return Object.freeze({
   preparePayment:(_s,tripId,request)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/payments/prepare','POST',request),
   readPayment:(_s,tripId)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/payments'),
-  readMessages:(_s,tripId)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/messages'),
+  readMessages:(_s,tripId,cursor)=>{if(cursor!==undefined&&!/^[0-9]{1,18}$/.test(cursor))throw Error('INVALID_CURSOR');return send('/v1/rideshare/trips/'+requireId(tripId)+'/messages'+(cursor?'?cursor='+cursor:''));},
   sendMessage:(_s,tripId,request)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/messages','POST',request)
  });
 }

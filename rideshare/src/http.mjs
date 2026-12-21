@@ -7,7 +7,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       headers: {'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff'}});
     try {
       const url = new URL(request.url);
-      if (url.search || url.hash) throw new AuthError('INVALID_REQUEST', 400);
+      if (url.hash) throw new AuthError('INVALID_REQUEST', 400);
       const offerRead=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/offers' + String.fromCharCode(36)).exec(url.pathname);
       const offerRespond=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/offers/([A-Za-z0-9_-]{1,128})/response' + String.fromCharCode(36)).exec(url.pathname);
       const availabilityRead=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/availability' + String.fromCharCode(36)).exec(url.pathname);
@@ -19,6 +19,8 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       const travelHandoff=/^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/travel-handoff(?:\/([A-Za-z0-9_-]{1,128}))?$/.exec(url.pathname);
       const operator=/^\/v1\/rideshare\/operator\/trips\/([A-Za-z0-9_-]{1,128})(?:\/(incidents|resolve))?$/.exec(url.pathname);
       const messages=/^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/messages$/.exec(url.pathname);
+      const cursor=url.searchParams.get('cursor');
+      if(url.search&&(!messages||request.method!=='GET'||[...url.searchParams.keys()].length!==1||!/^[0-9]{1,18}$/.test(cursor??'')))throw new AuthError('INVALID_REQUEST',400);
       const privacy=new RegExp('^/v1/rideshare/privacy/requests/([A-Za-z0-9_-]{1,128})(?:/(fulfill|hold|deny|export))?' + String.fromCharCode(36)).exec(url.pathname);
       const economic=new RegExp('^/v1/rideshare/trips/([A-Za-z0-9_-]{1,128})/economics/reconcile' + String.fromCharCode(36)).exec(url.pathname);
       const fraud=new RegExp('^/v1/rideshare/fraud/cases/([A-Za-z0-9_-]{1,128})(?:/(hold|clear|release|appeal|close))?' + String.fromCharCode(36)).exec(url.pathname);
@@ -76,7 +78,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(travelHandoff&&(request.method!=='POST'||travelHandoff[2]))return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(operator&&request.method==='GET'&&operator[2]!=='resolve')return reply(200,await (operator[2]==='incidents'?operatorConsoleService.incidents(token,operator[1]):operatorConsoleService.snapshot(token,operator[1])));
       if(operator&&(request.method!=='POST'||operator[2]!=='resolve'))return reply(405,{error:'METHOD_NOT_ALLOWED'});
-      if(messages&&request.method==='GET')return reply(200,await communicationService.read(token,messages[1]));
+      if(messages&&request.method==='GET')return reply(200,await communicationService.read(token,messages[1],cursor??undefined));
       if(messages&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(availabilityRead&&request.method==='GET')return reply(200,await driverOfferService.readAvailability(token,availabilityRead[1]));
       if(offerRead&&request.method==='GET')return reply(200,await driverOfferService.readOffers(token,offerRead[1]));

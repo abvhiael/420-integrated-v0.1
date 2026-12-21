@@ -7,6 +7,7 @@ import(
  "encoding/json"
  "net/http"
  "net/http/httptest"
+ "os"
  "strings"
  "testing"
 )
@@ -23,6 +24,7 @@ func TestLiftdDeliveryConsentReceiptRetry(t *testing.T){
   }
  }));defer srv.Close()
  cfg:=LiftdNoticeConfig{Credential:strings.Repeat("a",43),SigningSeed:owner.Seed(),ConsentURL:srv.URL+"/consent",ConsentCredential:strings.Repeat("b",43),DirectoryURL:srv.URL+"/directory",DirectoryCredential:strings.Repeat("c",43),ProviderURL:srv.URL+"/provider",ProviderCredential:strings.Repeat("d",43),ProviderReceiptKey:pub,ReceiptDirectory:t.TempDir()}
+ if e:=os.Chmod(cfg.ReceiptDirectory,0700);e!=nil{t.Fatal(e)}
  h,e:=NewLiftdNoticeHandler(cfg,srv.Client());if e!=nil{t.Fatal(e)}
  p:=liftdPayload{CommandID:strings.Repeat("a",64),Recipient:"rider1",AccountID:"rider1",ConsentRevision:1,Channel:"email",Event:liftdEvent{Type:"liftd.trip.status",TripID:"trip1",State:"ASSIGNED",Revision:1}}
  run:=func(h http.Handler,p liftdPayload,want string){t.Helper();raw,_:=json.Marshal(liftdRequest{Schema:"liftd-communication/v1",Operation:"notify",Nonce:"nonce1",Payload:p});req:=httptest.NewRequest("POST","/v1/liftd/communications",bytes.NewReader(raw));req.Header.Set("Authorization","Bearer "+cfg.Credential);req.Header.Set("Content-Type","application/json");w:=httptest.NewRecorder();h.ServeHTTP(w,req);if w.Code!=200{t.Fatalf("response %d %s",w.Code,w.Body.String())};var proof map[string]string;json.Unmarshal(w.Body.Bytes(),&proof);b,_:=base64.RawURLEncoding.DecodeString(proof["payload"]);sig,_:=base64.RawURLEncoding.DecodeString(proof["signature"]);if !ed25519.Verify(owner.Public().(ed25519.PublicKey),b,sig){t.Fatal("bad owner signature")};var v struct{RequestDigest string `json:"requestDigest"`;Result struct{Status string `json:"status"`} `json:"result"`};json.Unmarshal(b,&v);if v.RequestDigest!=liftdHash(raw)||v.Result.Status!=want{t.Fatalf("wrong receipt %s",b)}}

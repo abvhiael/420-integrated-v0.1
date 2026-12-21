@@ -66,8 +66,8 @@ export function createLiftdMessengerOwner({pool,witness,resolveMembership,resolv
  }
  async function read(p){record(p,['grant','cursor','limit']);const g=await checked(p.grant,'trip.message.read');
   if(!Number.isSafeInteger(p.limit)||p.limit<1||p.limit>5||p.cursor!==null&&(typeof p.cursor!=='string'||!/^\d{1,18}$/.test(p.cursor)))fail();
-  const rows=(await pool.query("SELECT * FROM liftd_messenger.messages WHERE conversation_id=$1 AND status='committed' AND sender_wallet=ANY($2::text[]) AND row_id>$3 ORDER BY row_id LIMIT $4",[g.conversationId,[g.subjectWallet,g.recipientWallet],p.cursor??'0',p.limit+1])).rows;
-  const messages=rows.slice(0,p.limit).map(project);await witness.messages(g,messages);await current(g);return {messages,nextCursor:rows.length>p.limit?String(rows[p.limit-1].row_id):null};
+  const rows=(await pool.query("SELECT * FROM liftd_messenger.messages WHERE conversation_id=$1 AND status='committed' AND sender_wallet=ANY($2::text[]) AND ($3::bigint IS NULL OR row_id<$3) ORDER BY row_id DESC LIMIT $4",[g.conversationId,[g.subjectWallet,g.recipientWallet],p.cursor,p.limit+1])).rows;
+  const messages=rows.slice(0,p.limit).reverse().map(project);await witness.messages(g,messages);await current(g);return {messages,nextCursor:rows.length>p.limit?String(rows[p.limit-1].row_id):null};
  }
  return Object.freeze({async handle(req){record(req,['schema','operation','nonce','payload']);if(req.schema!=='liftd-communication/v1'||!id(req.nonce)||!['grant','read','send'].includes(req.operation))fail();const result=await ({grant,read,send}[req.operation])(req.payload);return sign(req,result)}});
 }

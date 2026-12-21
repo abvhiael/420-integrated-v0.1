@@ -89,7 +89,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
     payerNonce:selection.payerNonce,conversion:{marketId:bytes32(selection.marketId),inputAsset:address(selection.inputAsset),maxInput:selection.maxInput,minOutput:t.amountUnits,quotedAt}};
    const q=words(await call(target('quoteSource'),'quoteConversion((bytes32,address,uint256,uint64,bytes32,address,address,uint256,uint256))',...conversionWords(i)),14);
    const expiry=Math.min(quotedAt+42,Number(n(q[13])),clock()+25);
-   const output={invoiceId:i.invoiceId,payer:i.payer,controller:i.controller,merchant:i.merchant,asset:i.asset,chainId:i.chainId,currency:i.currency,target:i.target,value:i.value,totalCents:i.totalCents,payerNonce:i.payerNonce,conversion:i.conversion,amountUnits:i.amountUnits,tipUnits:i.tipUnits,payQuoteId:'0x'+q[0],expiresAt:expiry};
+   const output={invoiceId:i.invoiceId,payer:i.payer,controller:i.controller,merchant:i.merchant,asset:i.asset,chainId:i.chainId,currency:i.currency,target:i.target,value:i.value,totalCents:i.totalCents,payerNonce:i.payerNonce,conversion:i.conversion,conversionFeeUnits:n(q[7]).toString(),slippageBps:Number(n(q[8])),amountUnits:i.amountUnits,tipUnits:i.tipUnits,payQuoteId:'0x'+q[0],expiresAt:expiry};
    output.paymentId=derivePaymentId(output);output.calldata=convertedInvoiceCall(output);return output;
   });
   await verifyInvoice(intent,b);return Object.freeze(intent);
@@ -106,7 +106,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    const m=words(await call(target('merchantRegistry'),'merchants(bytes32)',bw(c.merchantId)),6),p=words(await call(target('merchantRegistry'),'currentPayout(bytes32)',bw(c.merchantId)),3);
    if(a(m[0])!==pay.merchant||m[4]!==trueWord||a(p[0])!==pay.merchant||n(p[1])===0n||p[2]!==zero)deny();
    const q=words(await call(target('quoteSource'),'quoteConversion((bytes32,address,uint256,uint64,bytes32,address,address,uint256,uint256))',...conversionWords(i)),14);
-   if(q[0]!==bw(i.payQuoteId)||q[1]!==bw(i.conversion.marketId)||a(q[2])!==i.conversion.inputAsset||a(q[3])!==i.asset||n(q[4])!==uint(i.conversion.maxInput)||n(q[5])!==uint(i.amountUnits)||n(q[6])!==uint(i.amountUnits)||n(q[8])>42n||n(q[9])!==BigInt(i.conversion.quotedAt)||a(q[10])!==i.merchant||a(q[11])!==i.merchant||n(q[12])!==uint(i.amountUnits)||n(q[13])<BigInt(i.expiresAt)||qty(block.timestamp)>=BigInt(i.expiresAt)||
+   if(q[0]!==bw(i.payQuoteId)||q[1]!==bw(i.conversion.marketId)||a(q[2])!==i.conversion.inputAsset||a(q[3])!==i.asset||n(q[4])!==uint(i.conversion.maxInput)||n(q[5])!==uint(i.amountUnits)||n(q[6])!==uint(i.amountUnits)||n(q[7])!==uint(i.conversionFeeUnits)||n(q[7])>uint(i.conversion.maxInput)||n(q[8])!==BigInt(i.slippageBps)||n(q[8])>42n||n(q[9])!==BigInt(i.conversion.quotedAt)||a(q[10])!==i.merchant||a(q[11])!==i.merchant||n(q[12])!==uint(i.amountUnits)||n(q[13])<BigInt(i.expiresAt)||qty(block.timestamp)>=BigInt(i.expiresAt)||
     words(await call(target('payRouter'),'usedCheckoutNonces(address,uint256)',aw(i.payer),w(i.payerNonce)),1)[0]!==zero)deny();
    return true;
   });
@@ -134,7 +134,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    if(p[0]!==bw(i.invoiceId)||a(p[1])!==i.payer||a(p[2])!==i.merchant||a(p[3])!==i.conversion.inputAsset||n(p[4])!==uint(i.conversion.maxInput)||a(p[5])!==i.asset||n(p[6])!==uint(i.amountUnits)||p[7]!==bw(i.payQuoteId)||n(p[8])!==uint(i.payerNonce)||(!anchorOnly&&(n(p[11])!==uint(e.refundedUnits)||n(p[12])!==BigInt(e.paymentStatus)))||(anchorOnly&&![5n,6n,7n].includes(n(p[12]))))deny();
    if(e.type==='FAILED'){const {receipt:r}=await receipt(ctx,e.receiptHash);if(n(p[12])!==8n||r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||!event(r,target('paymentRegistry'),hash('PaymentSet(bytes32,bytes32,uint8)'),[i.paymentId,i.invoiceId],'0x'+w(8)))deny();return true}
    const {receipt:r,block}=await receipt(ctx,e.receiptHash);
-   if(r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||!consent||qty(block.timestamp)<BigInt(consent.acceptedAt)||qty(block.timestamp)>=BigInt(Math.min(i.expiresAt,consent.expiresAt)))deny();
+   if(r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||Number(qty(block.timestamp))!==e.submittedAt||!consent||qty(block.timestamp)<BigInt(consent.acceptedAt)||qty(block.timestamp)>=BigInt(Math.min(i.expiresAt,consent.expiresAt)))deny();
    if(n(p[10])!==0n||p[9]!==bw(raw(w(pay.chainId)+aw(target('paymentRegistry'))+bw(i.paymentId)))||
     await call(target('paymentRegistry'),'checkoutPaymentForInvoice(bytes32)',bw(i.invoiceId))!==i.paymentId||words(await call(target('invoiceRegistry'),'paidAmount(bytes32)',bw(i.invoiceId)),1)[0]!==w(i.amountUnits))deny();
    // Converted invoice contains total including separately disclosed LIFTd tip;

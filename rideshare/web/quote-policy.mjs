@@ -10,11 +10,11 @@ export function validateQuote(q,now=Math.floor(Date.now()/1000)){
  !Array.isArray(a.taxes)||!Array.isArray(a.passThrough)||[...a.taxes,...a.passThrough].some(x=>!x||typeof x.code!=='string'||!cents(x.amountCents))||
  !p||typeof p.version!=='string'||!['preTripRiderFeeCents','driverCancellationFeeCents','assignmentExpiryFeeCents','noShowFeeCents','waitingFeeCents'].every(k=>cents(p[k]))||
  typeof p.activeTrip!=='string'||typeof p.driverEarnedObligations!=='string')deny('INCOMPLETE_FARE_TERMS');
- const sum=a.transportationCents+[...a.taxes,...a.passThrough].reduce((s,x)=>s+x.amountCents,0);
- if(sum!==a.totalCents||a.bookingFeeCents!==0||a.surgeCents!==0||a.baseCents+a.distanceCents+a.durationCents+a.minimumAdjustmentCents!==a.transportationCents)deny('FARE_MISMATCH');
- return Object.freeze(q);
+ const sum=BigInt(a.transportationCents)+[...a.taxes,...a.passThrough].reduce((s,x)=>s+BigInt(x.amountCents),0n);
+ if(sum!==BigInt(a.totalCents)||a.bookingFeeCents!==0||a.surgeCents!==0||BigInt(a.baseCents)+BigInt(a.distanceCents)+BigInt(a.durationCents)+BigInt(a.minimumAdjustmentCents)!==BigInt(a.transportationCents))deny('FARE_MISMATCH');
+ const frozen=structuredClone(q);const freeze=v=>{if(v&&typeof v==='object'){for(const x of Object.values(v))freeze(x);Object.freeze(v)}return v};return freeze(frozen);
 }
-export const money=c=>{if(!cents(c))deny('INVALID_MONEY');return 'CAD $'+(c/100).toFixed(2);};
+export const money=c=>{if(!cents(c))deny('INVALID_MONEY');return 'CAD $'+(BigInt(c)/100n).toString()+'.'+(BigInt(c)%100n).toString().padStart(2,'0');};
 export function consentRequest(q,session,commandId,now=Math.floor(Date.now()/1000)){
  validateQuote(q,now);
  if(!session||session.status!=='authenticated'||!session.roles?.includes('rider')||session.subject!==q.riderId||session.accountId!==q.accountId||!id(commandId))deny('CONSENT_SCOPE_DENIED');

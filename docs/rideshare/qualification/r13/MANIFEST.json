@@ -1,7 +1,7 @@
 {
   "package": "LIFTD-R13",
   "branch": "build/liftd-r13-native-20261221",
-  "status": "OPEN — corrected native-only qualification running; 82 affected application tests retained",
+  "status": "OPEN — Android driver-only emulator qualification; iOS simulator launch failed; 82 application passes retained",
   "baseline": "31b56dd00ab17bfecad4695b36868fd56d3ffa60",
   "candidate": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
   "application_test_commit": "38357b8853a8d4cfd87934357c7b34d1bb24a529",
@@ -40,7 +40,7 @@
     },
     {
       "id": 50829784613,
-      "result": "RUNNING — native-only: explicit secure manifest plugin, isolated simulator Keychain entitlement signing, bounded UI traversal and diagnostic stage"
+      "result": "Android assembly and APK security audit PASS; emulator reaches driver screen, then fails locating off-screen Not confirmed online. iOS build PASS, entitlement verification PASS, simulator launch denied (FBSOpenApplicationServiceErrorDomain / FBProcessExit 64); UI not accepted."
     }
   ],
   "qualified_blob_ids": {
@@ -103,7 +103,7 @@
     "rideshare/mobile/src/session-controller.mjs": "2086a6227ccaac5178744f2ebb7dae030afd8ade",
     "rideshare/mobile/src/theme.ts": "fcdaf9075d38a0625034bc6bf56015df62bfe5f5",
     "rideshare/mobile/test/LIFTdPreviewUITests.swift": "d287b16d0353f012038754da8da9c08e4a2f958e",
-    "rideshare/mobile/test/android-interactive-preview.py": "117bf5ae8618dc6e546553bc13b15bdcaa7a43e2",
+    "rideshare/mobile/test/android-interactive-preview.py": "781f164a360a93476d5028a369e43f02c7d6a03b",
     "rideshare/mobile/test/audit-native-config.py": "6b3016b243a01067da1bc03f634a048076964289",
     "rideshare/mobile/test/config.test.mjs": "1deb5ac5296f3cd23378e808c5b512cb6502b1d6",
     "rideshare/mobile/test/configure-ios-ui-tests.rb": "ca5a76682afaba2c9e3a1dd3c1345aa376e91701",
@@ -347,7 +347,7 @@
       "verified": true
     }
   ],
-  "archive_note": "All six original ZIP byte counts, published SHA-256, ZIP CRC, 17 internal entries and Git blob IDs independently verified; literal backslash-n delimiters in the first run's SHA256SUMS are normalized for verification only. Failed runs are retained as failure evidence, not PASS. Three subsequent originals (970 checksums) independently verified against published digests, CRC, original commit and blob ID; transfer pending, to be consolidated with final native evidence. No failed suite is counted as passing.",
+  "archive_note": "All six original ZIP byte counts, published SHA-256, ZIP CRC, 17 internal entries and Git blob IDs independently verified; literal backslash-n delimiters in the first run's SHA256SUMS are normalized for verification only. Failed runs are retained as failure evidence, not PASS. Three subsequent originals (970 checksums) independently verified against published digests, CRC, original commit and blob ID; transfer pending, to be consolidated with final native evidence. No failed suite is counted as passing. Two additional original evidence archives (855 internal checksums) independently verified; exact APK SHA-256 pinned for emulator-only reuse.",
   "previous_native_candidate": {
     "commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
     "blob_ids": {
@@ -620,6 +620,26 @@
       "git_blob_sha": "f229b0279a3b35a194fe814073ba6127a42800e8",
       "source_commit": "50f516992144857438dcd4eb3945dfdaa3539cc2",
       "internal_checksum_count": 10,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-android-final.zip",
+      "artifact_id": 17450831991,
+      "bytes": 12617873,
+      "sha256": "9ee9481a09473367118a7681f69ce773c9973e8adb253ee17e9f32847491d169",
+      "git_blob_sha": "b806d575cd1d3af286a88e7bb08629f6a60137da",
+      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
+      "internal_checksum_count": 11,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-ios-final.zip",
+      "artifact_id": 17451763702,
+      "bytes": 98756347,
+      "sha256": "db3d67e6d75a781720b1453b68bac2c9c6b0faf3dc3820f2adf83f512229c8c2",
+      "git_blob_sha": "5c0d8a26417418c4894e35e28993d2d62678d1a3",
+      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
+      "internal_checksum_count": 844,
       "verified": true
     }
   ]

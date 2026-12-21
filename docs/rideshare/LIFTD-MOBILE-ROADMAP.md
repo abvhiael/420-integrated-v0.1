@@ -28,3 +28,8 @@ Create a **single shared TypeScript React Native application** for Android and i
 ## Execution rules
 
 One scoped PR per MBL step; Level 1 only for ordinary steps, one Level 2 at M-MBL-A, and one Level 3 at MBL closeout. Preserve the successful existing LIFTd web/backend qualification and SHA evidence unless an actual consumed interface changes. Build neither fake live booking nor a placeholder app-store download. Do not require Cloudflare static-site deployment checks to qualify native mobile work. Track device, signing, external authority and operational blocks explicitly rather than substituting mock evidence.
+
+
+### R13 current repository qualification — 2026-12-21
+
+82 distinct application tests passed; both native release assemblies passed; Android manifest audit passed. Android emulator test reached the driver screen and failed on a below-viewport status assertion; driver-only correction reuses the byte-identical audited APK. iOS simulator failed to launch the signed application (FBProcessExit 64); M-MBL-A and Level 3 remain NOT ACCEPTED. Existing external gates remain unchanged. See [R13 evidence](LIFTD-R13-NATIVE-APPLICATIONS.md).

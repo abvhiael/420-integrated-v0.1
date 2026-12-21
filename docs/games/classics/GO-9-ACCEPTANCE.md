@@ -1,6 +1,6 @@
 # GO-9 — Security, concurrency and final qualification
 
-Status: QUALIFIED — permanent evidence independently verified; merge and formal closure pending.
+Status: CLOSED — merged to main; GO-9 repository-level qualification complete.
 
 Candidate 07194495dcae76e6b4edccbc5f3be457d9af29e8; backend qualified at 1c930aeeacde32dedbf52029e6289cedc1147e07, initial JavaScript/Chromium/AI checks at 0bf8e02b97032dcd6ec6d038db49d7ab1ed0c895. The later changes are confined to the nil-cookie fixture, service build toolchain, and patched image-publishing dependency/lockfile; prior application behavior and successful evidence retained. The exact audited lockfile is committed without regenerating it.
 
@@ -43,3 +43,7 @@ Repository-level qualification is complete. Production activation is separately 
 ## CI accountability
 
 Dedicated isolated workflows only; four invocations cover initial qualification, unfinished backend/dependency gates, missing-lock audit, and the patched sharp publishing build. No unrelated game, ResourceProtocol, Resource 8A8, AUTH-8–11 or broad Runtime Slice suites dispatched. Evidence/closure changes are administrative and use [skip ci].
+
+## Formal closure
+
+2026-12-21: [PR #1738](https://github.com/abvhiael/420-integrated-v0.1/pull/1738) merged to main as `78604fe391ca3afa27b23a37c802f25066f31fe3`. The exact audited dependency lockfile and all seven original qualification archives are retained. All required GO-9 repository-level qualification gates are satisfied. GO-3's authorized 52 unresolved Article 7 verdicts remain unchanged. Production activation and verification of the pinned toolchain in the live Render service remain separately gated. GO-9 is formally closed.

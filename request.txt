@@ -1,1 +1,1 @@
-GO-8 qualification prepared; dispatch not yet requested.
+GO-8 candidate f4d77f19b3927c8189a59050e6cda124615c54d9: backend scoring, replay unit tests, actual Chromium and PostgreSQL recovery.

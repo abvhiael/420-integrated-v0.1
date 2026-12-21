@@ -1,5 +1,10 @@
 name: MJ-2 isolated exact-candidate build and Chromium
 on:
+  push:
+    branches:
+      - 'qualification/mj2-isolated-20261221'
+    paths:
+      - '.github/workflows/mj2-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

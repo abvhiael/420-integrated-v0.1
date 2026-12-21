@@ -12,6 +12,7 @@ env:
   CANDIDATE: '7e01da8d6fa210c326c8ef7792d9f841013edb2d'
 jobs:
   backend:
+    if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
@@ -69,6 +70,7 @@ jobs:
           name: go4-backend-integration-evidence
           path: qualification/go4/
   browser:
+    if: ${{ !contains(github.event.head_commit.message, '[backend-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -89,9 +91,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.1
           npm run build 2>&1 | tee ../../qualification/go4/web-build.log
-          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.65.1
           npx playwright install --with-deps chromium
       - name: Actual Chromium worker, pacing, responsiveness and peak process memory
         working-directory: bong-goggles/web

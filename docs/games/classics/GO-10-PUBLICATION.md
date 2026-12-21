@@ -1,6 +1,6 @@
 # GO-10 — Production publication
 
-Status: RELEASE GATES QUALIFIED; local publication pending; production backend preflight blocked.
+Status: OPEN — release implementation merged; local publication running; production database preflight blocked.
 
 Repository-owner release authorization: explicit GO-10 assignment dated 2026-12-21; existing BC-0.12 evidence v2 policy. GO-9 merge 78604fe391ca3afa27b23a37c802f25066f31fe3, closure f67d3e5759e4943586be67906a17b41ccdd61f34. Rules go v1 SHA-256 86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee; activation token go10:78604fe391ca3afa27b23a37c802f25066f31fe3:3111e6fe1be4eb1ae95c725db89549707919eb5bc2d5a35f9f166eb9bb374326:9b6a77ce96302eaf3a5b85844c20336f198e1c68446292547b658c7a30d3ce81.
 
@@ -12,3 +12,5 @@ Monitoring: inspect Render service health and Go readiness endpoint; alert on fa
 
 Release gates run 50837626875: actual Go 1.26.12 service build and TestGO10ProductionAuthorization PASS, two JavaScript release-gate tests PASS. Archive SHA-256 `98fb3a9a1e9073c43e1d2cdc236038d918a3dd09302ece37489c764208ceaa24`, four independent internal checksums verified, candidate `8afc80f7f744e959e80157af77e665a2d89a4e6f`.
 Neon compute start returned HTTP 423 quota exceeded, request 54d69461-09a6-44ab-9ebb-11dfbdb9a6b7. Existing Render app logs repeatedly report BC-0.6 deadline sweep unavailable. No destructive restore, plan upgrade, deployment or grant bypass attempted.
+
+Merged PR [#1739](https://github.com/abvhiael/420-integrated-v0.1/pull/1739) at `98eefe325a352be4094ae2b9cf8f1ef5390e9f85`. Render GOTOOLCHAIN=go1.26.12 saved with deploy=false; the previous running service was not restarted. Neon project metadata reports quota reset at 2027-01-01T00:00:00Z. Local production publication [run #50838530080](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50838530080) uses the merged commit with online Go disabled; no live acceptance claimed yet.

@@ -1,6 +1,6 @@
 {
   "phase": "GO-10",
-  "status": "release gates qualified; production database blocked; local publishing pending",
+  "status": "OPEN — merged release implementation; local publication running; production database quota blocker",
   "candidate": "8afc80f7f744e959e80157af77e665a2d89a4e6f",
   "run": 50837626875,
   "job": 156901022033,
@@ -22,9 +22,30 @@
     "branchState": "archived",
     "sqlStatus": 402,
     "computeStartStatus": 423,
-    "reason": "quota exceeded"
+    "reason": "quota exceeded",
+    "quotaResetAt": "2027-01-01T00:00:00Z",
+    "computeStartRequest": "54d69461-09a6-44ab-9ebb-11dfbdb9a6b7"
   },
   "productionBackendDeployed": false,
   "productionOnlineActivated": false,
-  "productionBrowserAcceptance": false
+  "productionBrowserAcceptance": false,
+  "merge": {
+    "pr": 1739,
+    "commit": "98eefe325a352be4094ae2b9cf8f1ef5390e9f85"
+  },
+  "render": {
+    "serviceId": "srv-dc0iijm1egvs7382fkag",
+    "previousDeployment": "dep-dcip4cmtlv9c738itf3g",
+    "previousCommit": "9db4f0635ddf6402c4eb8d74c554c203220012f9",
+    "toolchainSettingSaved": "go1.26.12",
+    "deployed": false,
+    "goModeConfigured": false
+  },
+  "localPublication": {
+    "run": 50838530080,
+    "job": 156904199248,
+    "candidate": "98eefe325a352be4094ae2b9cf8f1ef5390e9f85",
+    "status": "running",
+    "online": false
+  }
 }

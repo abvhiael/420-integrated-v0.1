@@ -12,7 +12,7 @@ export default function TripIntegrations({trip,consumer}:{trip:any;consumer?:Con
  async function run(fn:()=>Promise<any>,onResult?:(v:any)=>void){if(!enabled)return;const started=epoch.current;setBusy(true);try{const v=await fn();if(started!==epoch.current)return;onResult?.(v);setNotice('Authoritative service response received. No delivery, payment or booking is presumed.');}catch{if(started===epoch.current){setMessages([]);setMessage('');setNotice('Service unavailable or not authorized; no action is confirmed.');}}finally{setBusy(false);}}
  return <View style={styles.root}>
   <Text accessibilityRole="header" style={styles.header}>Trip services</Text>
-  <Text style={styles.alert}>NONPRODUCTION — Wallet signing, payments, push delivery and Travel bookings are not enabled.</Text>
+  <Text style={styles.alert}>{consumer?'CONTROLLED TESTNET — independent Wallet and payment admission; notification permission does not confirm delivery.':'NONPRODUCTION — Wallet signing, payments, push delivery and Travel bookings are not enabled.'}</Text>
   <Text accessibilityRole="header" style={styles.section}>Wallet and Pay</Text>
   <Text>Financial requests require explicit consent, a verified rider session and independent Wallet authorization.</Text>
   <Action label="Request payment intent with explicit consent" enabled={enabled} onPress={()=>run(()=>consumer!.requestWalletIntent(trip,true))}/>

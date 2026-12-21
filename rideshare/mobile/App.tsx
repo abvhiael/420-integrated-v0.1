@@ -1,5 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {AppState,SafeAreaView,ScrollView,View,Text,Pressable,StyleSheet,useColorScheme} from 'react-native';
+import Constants from 'expo-constants';
+import OperationalApp from './src/OperationalApp';
 import {StatusBar} from 'expo-status-bar';
 import {previewState} from './src/route-policy.mjs';
 import {theme} from './src/theme';
@@ -7,7 +9,8 @@ import RiderScreen from './src/RiderScreen';
 import DriverScreen from './src/DriverScreen';
 
 type Role='rider'|'driver'|null;
-export default function App() {
+export default function App(){const extra=Constants.expoConfig?.extra;if(extra?.liftdMode==='controlled-testnet'&&extra.apiEnabled===true&&typeof extra.apiOrigin==='string'&&/^[a-f0-9]{40}$/.test(extra.releaseSha))return <OperationalApp origin={extra.apiOrigin}/>;return <PreviewApp/>}
+function PreviewApp() {
  const [role,setRole]=useState<Role>(null);
  const [route,setRoute]=useState('welcome');
  const state=previewState(role,route);

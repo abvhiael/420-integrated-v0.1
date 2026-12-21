@@ -38,7 +38,7 @@ export function createOperationalSession({store,request,signIn,revoke,nonce,cloc
    if(inFlight||!active||current?.role!==role||typeof fn!=='function')throw Error('SESSION_UNAVAILABLE');
    inFlight=true;const epoch=generation,prior=current,token=credential;
    try{current=await verify(role,token,prior,epoch);const result=await fn(current);const after=await verify(role,token,prior,epoch);current=after;return result}
-   catch(e){if(epoch===generation)suspend();throw e}finally{inFlight=false}
+   catch(e){if(epoch===generation){current=null;credential=null;active=false;generation++;}throw e}finally{inFlight=false}
   },
   async logout(){const saved=await store.read().catch(()=>null);await clear();if(saved&&opaque(saved.token)){try{await revoke(saved.token)}catch{return {localErased:true,remoteRevoked:false}}}return {localErased:true,remoteRevoked:!!saved}},
   async recoverRole(){const saved=await store.read();return roles.includes(saved?.role)?saved.role:null}

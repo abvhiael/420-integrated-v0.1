@@ -1,1 +1,1 @@
-GO-9 isolated qualification prepared.
+GO-9 candidate 0bf8e02b97032dcd6ec6d038db49d7ab1ed0c895 — isolated security, concurrent capacity, accessibility and dependency checks.

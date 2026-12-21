@@ -14,6 +14,14 @@ CREATE TABLE doobr_private.identity_session_bindings (
  FOREIGN KEY(tenant_id,session_id,actor_id) REFERENCES doobr_private.identity_sessions(tenant_id,session_id,actor_id),
  FOREIGN KEY(tenant_id,device_id,actor_id) REFERENCES doobr_private.identity_devices(tenant_id,device_id,actor_id)
 );
+CREATE TABLE doobr_private.wallet_consent_refs (
+ tenant_id uuid NOT NULL, session_id uuid NOT NULL,
+ issuer_ref text NOT NULL CHECK(length(issuer_ref) BETWEEN 1 AND 256),
+ consent_ref text NOT NULL CHECK(length(consent_ref) BETWEEN 1 AND 256),
+ expires_at timestamptz NOT NULL,
+ PRIMARY KEY(tenant_id,session_id),
+ FOREIGN KEY(tenant_id,session_id) REFERENCES doobr_private.identity_sessions(tenant_id,session_id)
+);
 CREATE TABLE doobr_private.wallet_consent_nonces (
  tenant_id uuid NOT NULL, issuer_ref text NOT NULL CHECK(length(issuer_ref) BETWEEN 1 AND 256),
  consent_digest bytea NOT NULL CHECK(octet_length(consent_digest)=32),
@@ -26,7 +34,7 @@ CREATE TABLE doobr_private.wallet_consent_nonces (
 DO $rm04$
 DECLARE t text;
 BEGIN
- FOREACH t IN ARRAY ARRAY['identity_devices','identity_session_bindings','wallet_consent_nonces'] LOOP
+ FOREACH t IN ARRAY ARRAY['identity_devices','identity_session_bindings','wallet_consent_refs','wallet_consent_nonces'] LOOP
   EXECUTE format('ALTER TABLE doobr_private.%I ENABLE ROW LEVEL SECURITY',t);
   EXECUTE format('ALTER TABLE doobr_private.%I FORCE ROW LEVEL SECURITY',t);
   EXECUTE format('CREATE POLICY tenant_isolation ON doobr_private.%I USING (tenant_id=nullif(current_setting(''doobr.tenant_id'',true),'''')::uuid) WITH CHECK (tenant_id=nullif(current_setting(''doobr.tenant_id'',true),'''')::uuid)',t);
@@ -44,5 +52,5 @@ CREATE TRIGGER device_revocation_immutable BEFORE UPDATE OF revoked_at ON doobr_
  FOR EACH ROW EXECUTE FUNCTION doobr_private.reject_identity_unrevoke();
 CREATE TRIGGER session_revocation_immutable BEFORE UPDATE OF revoked_at ON doobr_private.identity_sessions
  FOR EACH ROW EXECUTE FUNCTION doobr_private.reject_identity_unrevoke();
-REVOKE ALL ON doobr_private.identity_devices,doobr_private.identity_session_bindings,doobr_private.wallet_consent_nonces FROM PUBLIC;
+REVOKE ALL ON doobr_private.identity_devices,doobr_private.identity_session_bindings,doobr_private.wallet_consent_refs,doobr_private.wallet_consent_nonces FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION doobr_private.reject_identity_unrevoke() FROM PUBLIC;

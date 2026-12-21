@@ -18,23 +18,35 @@ def scope(c,tenant):
     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(uid(tenant),))
 
 class BoundSessionStore(PostgresSessionStore):
+    def __init__(self,connect,wallet=None):
+        super().__init__(connect)
+        self.wallet=wallet
     def resolve(self,subject,token_id,tenant_id):
         rows=self._run(tenant_id,"""
           SELECT s.actor_id,s.issuer_ref,s.expires_at,s.revoked_at,s.wallet_consent,
-                 s.wallet_consent_expires_at,a.identity_ref,d.expires_at
+                 s.wallet_consent_expires_at,a.identity_ref,d.expires_at,w.issuer_ref,w.consent_ref,w.expires_at
           FROM doobr_private.identity_sessions s
           JOIN doobr_private.actors a USING(tenant_id,actor_id)
           JOIN doobr_private.identity_session_bindings b USING(tenant_id,session_id,actor_id)
           JOIN doobr_private.identity_devices d USING(tenant_id,device_id,actor_id)
+          LEFT JOIN doobr_private.wallet_consent_refs w USING(tenant_id,session_id)
           WHERE s.tenant_id=%s AND s.token_jti_digest=%s AND s.audience='doobr-api'
             AND a.state='ACTIVE' AND d.revoked_at IS NULL
         """,(tenant_id,digest(token_id)))
         if len(rows)!=1:return None
-        actor,issuer,expiry,revoked,consent,consent_until,identity,device_expiry=rows[0]
+        actor,issuer,expiry,revoked,consent,consent_until,identity,device_expiry,wissuer,wref,wexpiry=rows[0]
         if identity!=issuer+":"+subject:return None
         expiry=min(expiry,device_expiry)
+        current=None
+        if self.wallet is not None and consent and consent_until and wissuer and wref and wexpiry:
+            at=datetime.now(timezone.utc)
+            try:
+                bound=min(consent_until,wexpiry,expiry)
+                if at<bound and self.wallet.is_revoked(issuer=wissuer,consent_id=wref,at=at) is False:
+                    current=bound
+            except Exception:pass # wallet outage denies wallet use, not independent identity reading
         return Session(tenant_id,str(actor),subject,issuer,token_id,expiry,
-                       revoked is not None,min(consent_until,expiry) if consent and consent_until else None)
+                       revoked is not None,current,wissuer if current else None,wref if current else None)
     def grants(self,tenant_id,actor_id):
         rows=self._run(tenant_id,"""
           SELECT g.role,g.resource_ref,g.expires_at,g.revoked_at
@@ -144,9 +156,16 @@ class SessionLifecycle:
             with self.connect() as db,db.transaction(),db.cursor() as q:
                 scope(q,session.tenant_id)
                 q.execute("""UPDATE doobr_private.identity_sessions SET wallet_consent=true,wallet_consent_expires_at=%s
-                    WHERE tenant_id=%s AND token_jti_digest=%s AND revoked_at IS NULL""",
+                    WHERE tenant_id=%s AND token_jti_digest=%s AND revoked_at IS NULL
+                    RETURNING session_id""",
                     (proof.expires_at,session.tenant_id,digest(session.token_id)))
-                require(q.rowcount==1)
+                row=q.fetchone()
+                require(row is not None)
+                q.execute("""INSERT INTO doobr_private.wallet_consent_refs
+                    (tenant_id,session_id,issuer_ref,consent_ref,expires_at)
+                    VALUES(%s,%s,%s,%s,%s) ON CONFLICT(tenant_id,session_id) DO UPDATE
+                    SET issuer_ref=EXCLUDED.issuer_ref,consent_ref=EXCLUDED.consent_ref,expires_at=EXCLUDED.expires_at""",
+                    (session.tenant_id,row[0],proof.issuer,proof.consent_id,proof.expires_at))
         except Denied:raise
         except Exception as exc:raise Denied("consent storage unavailable") from exc
 

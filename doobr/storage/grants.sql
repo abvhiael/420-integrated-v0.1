@@ -31,9 +31,13 @@ GRANT UPDATE (actor_id) ON doobr_private.actors TO doobr_runtime;
 -- RM04: session writer isolated from ordinary runtime and role provisioning.
 GRANT USAGE ON SCHEMA doobr_private TO doobr_identity_writer;
 GRANT SELECT ON doobr_private.schema_migrations,doobr_private.actors,doobr_private.role_grants,
- doobr_private.identity_sessions,doobr_private.identity_devices,doobr_private.identity_session_bindings TO doobr_identity_writer;
+ doobr_private.identity_sessions,doobr_private.identity_devices,doobr_private.identity_session_bindings,
+ doobr_private.wallet_consent_refs TO doobr_identity_writer;
 GRANT INSERT ON doobr_private.identity_sessions,doobr_private.identity_devices,
  doobr_private.identity_session_bindings TO doobr_identity_writer;
 GRANT UPDATE (revoked_at,wallet_consent,wallet_consent_expires_at) ON doobr_private.identity_sessions TO doobr_identity_writer;
 GRANT UPDATE (revoked_at) ON doobr_private.identity_devices TO doobr_identity_writer;
 GRANT INSERT ON doobr_private.wallet_consent_nonces TO doobr_runtime;
+
+GRANT INSERT ON doobr_private.wallet_consent_refs TO doobr_identity_writer;
+GRANT UPDATE (issuer_ref,consent_ref,expires_at) ON doobr_private.wallet_consent_refs TO doobr_identity_writer;

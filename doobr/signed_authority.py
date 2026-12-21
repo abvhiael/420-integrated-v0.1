@@ -81,7 +81,7 @@ class KeyInventory:
                     "identity and wallet authority must remain separate")
         require(re.fullmatch(r"[0-9a-f]{64}",root_sha256) is not None)
 
-    def select(self, *, kid, purpose, issuer, at, issued_at, expires_at):
+    def _inventory(self,at):
         try:
             n=instant(at)
             raw=load_small(self.root_public,32)
@@ -99,12 +99,11 @@ class KeyInventory:
             start,end=m["issued_at"],m["expires_at"]
             utc(start);utc(end)
             require(start<=n<end and end-start<=86400)
-            require(issuer==self.issuers.get(purpose))
             keys=m["keys"]
             require(isinstance(keys,list) and 1<=len(keys)<=32)
             seen=set()
             key_owners={}
-            selected=None
+            inventory={}
             for k in keys:
                 require(isinstance(k,dict) and set(k)=={"kid","issuer","purpose","pem","not_before","sign_until","retire_at","revoked"})
                 opaque(k["kid"],96);opaque(k["issuer"]);opaque(k["purpose"])
@@ -119,13 +118,31 @@ class KeyInventory:
                 numbers=key.public_numbers()
                 fingerprint=(numbers.n,numbers.e)
                 require(key_owners.setdefault(fingerprint,k["issuer"])==k["issuer"],"key reused by distinct authorities")
-                if ident==(issuer,purpose,kid):
-                    require(k["revoked"] is False and a<=issued_at<b and a<=n<c and expires_at<=c)
-                    selected=key
-            require(selected is not None,"issuer key unavailable")
-            return selected
+                inventory[ident]=(k,key)
+            for purpose,issuer in self.issuers.items():
+                active=[v[0] for ident,v in inventory.items() if ident[:2]==(issuer,purpose)
+                        and v[0]["revoked"] is False and v[0]["not_before"]<=n<v[0]["sign_until"]]
+                require(len(active)<=2,"too many concurrent signing keys")
+            return inventory
         except Denied:raise
         except Exception as exc:raise Denied("authority key inventory unavailable") from exc
+
+    def select(self,*,kid,purpose,issuer,at,issued_at,expires_at):
+        require(issuer==self.issuers.get(purpose))
+        record=self._inventory(at).get((issuer,purpose,kid))
+        require(record is not None,"issuer key unavailable")
+        k,key=record
+        require(k["revoked"] is False and k["not_before"]<=issued_at<k["sign_until"]
+                and k["not_before"]<=instant(at)<k["retire_at"] and expires_at<=k["retire_at"])
+        return key
+    def ready(self,at):
+        try:
+            inventory=self._inventory(at)
+            n=instant(at)
+            return all(any(i[:2]==(issuer,purpose) and k["revoked"] is False
+                            and k["not_before"]<=n<k["sign_until"] for i,(k,_) in inventory.items())
+                       for purpose,issuer in self.issuers.items())
+        except Exception:return False
 
 class SignedClaims:
     def __init__(self, keys, *, audience="doobr-api", max_lifetime=3600):
@@ -181,11 +198,14 @@ class CanonicalIdentity:
         uid(c.get("actor_id"))
         return c
     def verify(self, signed_token, now):
-        c=self.verified_claims(signed_token,now)
-        from .session_lifecycle import device_claims
-        device,key,_=device_claims(c)
-        return VerifiedPrincipal(c["iss"],c["sub"],"doobr-api",c["jti"],utc(c["exp"]),
-                                 self.tenant_id,c["actor_id"],device,key)
+        try:
+            c=self.verified_claims(signed_token,now)
+            from .session_lifecycle import device_claims
+            device,key,_=device_claims(c)
+            return VerifiedPrincipal(c["iss"],c["sub"],"doobr-api",c["jti"],utc(c["exp"]),
+                                     self.tenant_id,c["actor_id"],device,key)
+        except Denied:raise
+        except Exception as exc:raise Denied("identity binding invalid") from exc
     def is_revoked(self, issuer, token_id):
         # Unknown or unavailable status raises Denied; authorize never falls back.
         require(issuer==self.claims.keys.issuers.get("identity"))

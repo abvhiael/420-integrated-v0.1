@@ -27,6 +27,8 @@ class Session:
     expires_at: datetime
     revoked: bool
     wallet_consent_until: datetime | None
+    wallet_consent_issuer: str | None = None
+    wallet_consent_id: str | None = None
 
 @dataclass(frozen=True)
 class Grant:

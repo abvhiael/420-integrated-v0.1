@@ -42,7 +42,7 @@ class Composition:
                                     verify=VerifyCodeEvidence(HTTPSJSON(verify_endpoint)),**chain)
         self.credentials=CanonicalCredentialVerifier(self.claims,self.status,self.chain)
     def authorize_wallet(self,*,connect,signed_token,tenant_id,action,resource,signed_consent,now=None):
-        return authorize_wallet_action(identity=self.identity,session_store=BoundSessionStore(connect),
+        return authorize_wallet_action(identity=self.identity,session_store=BoundSessionStore(connect,self.wallet),
             signed_token=signed_token,tenant_id=tenant_id,action=action,resource=resource,
             signed_consent=signed_consent,wallet=self.wallet,nonces=WalletNonceLedger(connect),now=now)
 
@@ -56,8 +56,9 @@ def runtime_dependencies(config):
     if config.component=="worker":
         return Dependencies(connect=connect,issuer=None,readiness=lambda **_:True)
     comp=load_composition(config)
-    store=BoundSessionStore(connect)
-    deps=Dependencies(connect=connect,issuer=comp.identity,readiness=lambda **_:True,session_store=store)
+    store=BoundSessionStore(connect,comp.wallet)
+    deps=Dependencies(connect=connect,issuer=comp.identity,
+                      readiness=lambda **_:comp.keys.ready(datetime.now(timezone.utc)),session_store=store)
     if config.component=="private":
         # Preserve existing externally authenticated origin/CSRF/device/MFA
         # transport boundary. Never trust client-supplied verification flags.

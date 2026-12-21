@@ -13,3 +13,5 @@
 .go-point[data-mark=dead]::before{opacity:.4;outline:2px solid #be6656}.go-point[data-mark=seki]::before{outline:2px dashed #dfca94}
 
 .go-landing{background:#101d13;color:#f3f0dc;padding:clamp(24px,5vw,72px);border-radius:16px;text-align:center}.go-landing img{width:min(240px,50vw);height:auto}.go-landing p{max-width:620px;margin:16px auto}.go-launch{display:inline-block;background:#294b28;color:#fff!important;padding:14px 22px;border-radius:8px;border:1px solid #91b46c}.go-landing nav{margin-top:20px}.go-dialog ol{max-height:45vh;overflow:auto}.go-practice-setup [data-go-series]{font-weight:bold}.go-practice-setup label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.go-seat [data-go-presence]{font-size:.8rem;margin:2px 0;color:inherit}[data-go-my-games] section{margin:12px 0;padding:8px;border-top:1px solid currentColor}[data-go-my-games] a{display:inline-block;margin:4px 8px 4px 0}[data-go-online-rematch]{margin:8px}

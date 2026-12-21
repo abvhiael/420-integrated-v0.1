@@ -1,5 +1,10 @@
 name: MJ-3.3 isolated hand and claim engine qualification
 on:
+  push:
+    branches:
+      - 'qualification/mj33-isolated-20261221'
+    paths:
+      - '.github/workflows/mj33-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

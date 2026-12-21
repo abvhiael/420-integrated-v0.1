@@ -1,1 +1,1 @@
-GO-10 archive prepared; no tests or deployment.
+Transfer exact original publication and screenshot ZIPs, verify checksums, reconcile register and roadmap. No tests, builds or deployments.

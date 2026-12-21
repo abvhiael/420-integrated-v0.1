@@ -1,0 +1,40 @@
+{
+  "package": "LIFTD-R14",
+  "status": "OPEN — focused recovery qualification running",
+  "baseline": "f2eb01f893b1a757273cd116707ee0956af43296",
+  "candidate": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
+  "retainedTests": {
+    "passed": 2,
+    "sourceCommit": "06a500a278f5718a769ed7d6071fea0d388179a9",
+    "runId": 50859073163,
+    "scope": [
+      "managed credential tampering and file permissions",
+      "explicit PostgreSQL TLS/CA and URL option policy"
+    ],
+    "unchangedInputs": true
+  },
+  "artifacts": [
+    {
+      "path": "docs/rideshare/qualification/r14/r14-first-attempt.zip",
+      "artifact_id": 17463362481,
+      "source_commit": "06a500a278f5718a769ed7d6071fea0d388179a9",
+      "run_id": 50859073163,
+      "bytes": 1361,
+      "sha256": "c4e14e843c2e4c660352a702965c0e82251dcb39c86c52d8095bd37fdb6a6c4d",
+      "git_blob_sha": "72ebceca67013a7a2498db47b8e3d79849f7c8b6",
+      "zip_crc_verified": true,
+      "internal_checksum_count": 0,
+      "result": "2 passed, 1 failed (invalid synthetic challenge); no SHA256SUMS because rehearsal stopped before final checksum generation"
+    }
+  ],
+  "runs": [
+    {
+      "id": 50859073163,
+      "result": "FAIL — fixture error; two successful tests retained"
+    },
+    {
+      "id": 50866808316,
+      "result": "PENDING — corrected database test and remaining recovery rehearsal"
+    }
+  ]
+}

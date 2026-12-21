@@ -1,5 +1,6 @@
-import {AuthError,record} from './auth.mjs';
+import {AuthError,record,samePrincipal} from './auth.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
+const cursorId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,256}$/.test(x);
 const fail=(code,status=403)=>{throw new AuthError(code,status)};
 const active=new Set(['ASSIGNED','ARRIVED','IN_PROGRESS']);
 const allowedChannels=new Set(['email','sms']);
@@ -37,48 +38,48 @@ export function createTripCommunicationService({authenticator,store,messenger,no
   const prior=await scoped(token,tripId,action);
   const expiry=Math.min(prior.p.expiresAt,prior.time+maxMembershipSeconds);
   const recipient=prior.p.subject===prior.trip.riderId?prior.trip.driverId:prior.trip.riderId;
-  const g=await messenger.authorizeTrip(Object.freeze({tripId,tripRevision:prior.trip.revision,subject:prior.p.subject,recipient,accountId:prior.p.accountId,expiresAt:expiry}));
+  const g=await messenger.authorizeTrip(Object.freeze({tripId,tripRevision:prior.trip.revision,subject:prior.p.subject,recipient,accountId:prior.p.accountId,action,sessionId:prior.p.sessionId,deviceId:prior.p.deviceId,recoveryEpoch:prior.p.recoveryEpoch,tokenDigest:prior.p.tokenDigest??null,expiresAt:expiry}));
   if(!g||typeof g!=='object'||typeof g.capability!=='string'||!g.capability||
     g.tripId!==tripId||g.subject!==prior.p.subject||g.recipient!==recipient||
     g.tripRevision!==prior.trip.revision||!Number.isSafeInteger(g.expiresAt)||g.expiresAt>expiry||g.expiresAt<=now())
    fail('MESSENGER_AUTHORITY_UNAVAILABLE',503);
   const fresh=await scoped(token,tripId,action);
-  if(fresh.p.subject!==prior.p.subject||fresh.p.accountId!==prior.p.accountId||
-     fresh.p.sessionId!==prior.p.sessionId||fresh.p.deviceId!==prior.p.deviceId||
-     fresh.p.recoveryEpoch!==prior.p.recoveryEpoch||
+  if(!samePrincipal(fresh.p,prior.p)||
      fresh.trip.revision!==prior.trip.revision||fresh.trip.driverId!==prior.trip.driverId||
      fresh.trip.riderId!==prior.trip.riderId||fresh.trip.state!==prior.trip.state)
      fail('MEMBERSHIP_CHANGED');
-  return {grant:g,subject:prior.p.subject,recipient,trip:prior.trip};
+  return {grant:g,subject:prior.p.subject,recipient,trip:prior.trip,principal:prior.p};
  }
  return Object.freeze({
   async read(token,tripId,cursor){
    if(cursor!==undefined&&(typeof cursor!=='string'||cursor.length>256||!/^[A-Za-z0-9_-]+$/.test(cursor)))fail('INVALID_CURSOR',400);
-   const {grant:g,trip,subject}=await grant(token,tripId,'trip.message.read');
-   const result=await messenger.read(Object.freeze({capability:g.capability,tripId,cursor,limit:25}));
+   const {grant:g,trip,subject,principal}=await grant(token,tripId,'trip.message.read');
+   const result=await messenger.read(Object.freeze({capability:g.capability,grant:g,tripId,cursor,limit:25}));
    if(!result||!Array.isArray(result.messages)||result.messages.length>25)fail('MESSENGER_INVALID_RESPONSE',503);
    // Messenger receipts are private; no off-chain plain text is copied into notifications.
-   for(const row of result.messages)if(!row||row.tripId!==tripId||!id(row.sender)||![trip.riderId,trip.driverId].includes(row.sender)||!safeText(row.text))
+   for(const row of result.messages)if(!row||!id(row.id)||row.tripId!==tripId||!id(row.sender)||![trip.riderId,trip.driverId].includes(row.sender)||!safeText(row.text))
      fail('MESSENGER_INVALID_RESPONSE',503);
    const fresh=await scoped(token,tripId,'trip.message.read');
-   if(fresh.p.subject!==subject||fresh.trip.revision!==trip.revision||
+   if(!samePrincipal(fresh.p,principal)||fresh.trip.revision!==trip.revision||
       fresh.trip.driverId!==trip.driverId||fresh.trip.riderId!==trip.riderId||fresh.trip.state!==trip.state)fail('MEMBERSHIP_CHANGED');
    return Object.freeze({messages:result.messages.map(row=>Object.freeze({id:row.id,sender:row.sender,text:row.text})),
-     nextCursor:typeof result.nextCursor==='string'?result.nextCursor:null});
+     nextCursor:cursorId(result.nextCursor)?result.nextCursor:null});
   },
   async send(token,tripId,input){
    record(input,['commandId','text']);
    if(!id(input.commandId)||!safeText(input.text))fail('INVALID_MESSAGE',400);
-   const {grant:g,subject,trip}=await grant(token,tripId,'trip.message.send');
+   const {grant:g,subject,trip,principal}=await grant(token,tripId,'trip.message.send');
    // Reauthorize immediately before external side-effect; Messenger must enforce expiry,
    // recipient membership, idempotency and authoritative revocation at delivery.
    const fresh=await scoped(token,tripId,'trip.message.send');
-   if(fresh.p.subject!==subject||fresh.trip.revision!==g.tripRevision||
+   if(!samePrincipal(fresh.p,principal)||fresh.trip.revision!==g.tripRevision||
       fresh.trip.driverId!==trip.driverId||fresh.trip.riderId!==trip.riderId||
       fresh.trip.state!==trip.state)fail('MEMBERSHIP_CHANGED');
-   const response=await messenger.send(Object.freeze({capability:g.capability,tripId,commandId:input.commandId,sender:subject,text:input.text}));
+   const response=await messenger.send(Object.freeze({capability:g.capability,grant:g,tripId,commandId:input.commandId,sender:subject,text:input.text}));
    if(!response||response.tripId!==tripId||!id(response.messageId)||!['ACCEPTED','DELIVERED'].includes(response.status))
      fail('MESSENGER_INVALID_RESPONSE',503);
+   const after=await scoped(token,tripId,'trip.message.send');
+   if(!samePrincipal(after.p,principal)||after.trip.revision!==trip.revision||after.trip.driverId!==trip.driverId||after.trip.riderId!==trip.riderId||after.trip.state!==trip.state)fail('MEMBERSHIP_CHANGED');
    return Object.freeze({messageId:response.messageId,status:response.status});
   },
   async notifyTripEvent({tripId,revision,actorToken}){
@@ -114,7 +115,10 @@ export function createTripCommunicationService({authenticator,store,messenger,no
        fresh.recoveryEpoch!==p.recoveryEpoch||!Number.isSafeInteger(fresh.expiresAt)||fresh.expiresAt<=now()||
        !current||current.revision!==revision||current.state!==trip.state||
        current.riderId!==trip.riderId||current.driverId!==trip.driverId)fail('EVENT_AUTHORITY_CHANGED');
-    await notifications.publish(Object.freeze({recipient,channel,event,commandId:'liftd_'+tripId+'_'+revision+'_'+recipient}));
+    const verified=await consentGuard.require({token:actorToken,accountId:p.accountId,purpose:'trip_notifications'});
+    if(verified?.subject!==recipient||verified?.accountId!==p.accountId)fail('EVENT_CONSENT_DENIED');
+    const latest=await preferencesFor(recipient,p.accountId);if(allowedNotification(latest?.preferences??latest)!==channel)continue;
+    await notifications.publish(Object.freeze({recipient,accountId:p.accountId,consentRevision:verified.consentRevision??latest?.revision??0,channel,event,commandId:'liftd_'+tripId+'_'+revision+'_'+recipient}));
     delivered++;
    }
    return Object.freeze({accepted:delivered});

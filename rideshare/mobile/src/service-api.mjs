@@ -7,7 +7,7 @@ export function createMobileServiceApi({approvedOrigin,tokenProvider,fetchImpl=f
  const requireId=v=>{if(!id(v))throw Error('INVALID_IDENTIFIER');return v;};
  async function send(path,method='GET',body){
   const token=await tokenProvider();
-  if(typeof token!=='string'||token.length>32768||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/).test(token))throw Error('SESSION_UNAVAILABLE');
+  if(typeof token!=='string'||token.length>32768||!(/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/).test(token))throw Error('SESSION_UNAVAILABLE');
   const url=new URL(path,base);
   if(url.origin!==base.origin||!url.pathname.startsWith('/v1/rideshare/'))throw Error('ENDPOINT_DENIED');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
@@ -21,7 +21,7 @@ export function createMobileServiceApi({approvedOrigin,tokenProvider,fetchImpl=f
  return Object.freeze({
   preparePayment:(_s,tripId,request)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/payments/prepare','POST',request),
   readPayment:(_s,tripId)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/payments'),
-  readMessages:(_s,tripId)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/messages'),
+  readMessages:(_s,tripId,cursor)=>{if(cursor!==undefined&&!/^[0-9]{1,18}$/.test(cursor))throw Error('INVALID_CURSOR');return send('/v1/rideshare/trips/'+requireId(tripId)+'/messages'+(cursor?'?cursor='+cursor:''));},
   sendMessage:(_s,tripId,request)=>send('/v1/rideshare/trips/'+requireId(tripId)+'/messages','POST',request)
  });
 }

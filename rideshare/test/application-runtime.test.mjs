@@ -96,3 +96,15 @@ test('dispatch expiry scheduling runs before readiness, never overlaps and drain
   const stopping=runtime.stop();release();await stopping;assert.equal(max,1);assert.equal(inflight,0);
  }finally{release?.();await runtime.stop()}
 });
+
+test('420Travel cross-origin handoff is read-only and internal owner callbacks reject browser access',async()=>{
+ const c=config();c.application.communications={travelOrigin:'https://travel.420integrated.org'};
+ let paths=[];await using(c,{ready:async()=>({ready:true}),handle:async req=>{paths.push(new URL(req.url).pathname);return json({ok:true})}},async root=>{
+ const headers={...auth,origin:'https://travel.420integrated.org'},path='/v1/rideshare/trips/trip1/travel-handoff/receipt1';
+ const p=await fetch(root+path,{method:'OPTIONS',headers:{origin:headers.origin,'access-control-request-method':'GET'}});assert.equal(p.status,204);assert.equal(p.headers.get('access-control-allow-methods'),'GET');
+ assert.equal((await fetch(root+path,{headers})).status,200);
+ for(const [path,method] of [['/v1/rideshare/trips','POST'],['/v1/rideshare/trips/trip1/messages','GET'],['/v1/rideshare/trips/trip1/travel-handoff','POST'],['/v1/rideshare/trips/trip1/payments','GET']])assert.equal((await fetch(root+path,{method,headers})).status,403);
+ assert.equal((await fetch(root+'/v1/rideshare/internal/communications/membership',{method:'POST',headers:{...auth,origin:'https://liftd.example'}})).status,403);
+ assert.equal(paths.length,1);
+ });
+});

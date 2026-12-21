@@ -1,12 +1,15 @@
-import React,{useState,useEffect} from 'react';
+import React,{useState,useEffect,useRef} from 'react';
 import {View,Text,TextInput,Pressable,StyleSheet,AppState} from 'react-native';
 import {theme} from './theme';
 type Consumer={requestWalletIntent:(trip:any,consent:boolean)=>Promise<any>;readPayment:(trip:any)=>Promise<any>;travelPreview:(trip:any,consent:boolean)=>Promise<any>;requestNotifications:(trip:any,consent:boolean)=>Promise<any>;readMessages:(trip:any)=>Promise<any>;sendMessage:(trip:any,text:string)=>Promise<any>;clear:()=>void};
 export default function TripIntegrations({trip,consumer}:{trip:any;consumer?:Consumer}){
  const [notice,setNotice]=useState('Integration services unavailable until approved testnet assembly.'),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[payment,setPayment]=useState<any>(null),[messages,setMessages]=useState<any[]>([]);
- useEffect(()=>{const s=AppState.addEventListener('change',v=>{if(v!=='active'){consumer?.clear();setPayment(null);setMessages([]);}});return()=>{s.remove();consumer?.clear();};},[consumer]);
+ const epoch=useRef(0);const scope=[trip?.id,trip?.revision,trip?.state,trip?.riderId,trip?.driverId].join(':');
+ useEffect(()=>{epoch.current++;consumer?.clear();setMessage('');setMessages([]);setPayment(null);return()=>{epoch.current++}},[scope,consumer]);
+ useEffect(()=>{const s=AppState.addEventListener('change',v=>{if(v!=='active'){epoch.current++;consumer?.clear();setPayment(null);setMessages([]);setMessage('');}});return()=>{s.remove();consumer?.clear();};},[consumer]);
  const enabled=!!trip&&!!consumer&&!busy;
- async function run(fn:()=>Promise<any>,onResult?:(v:any)=>void){if(!enabled)return;setBusy(true);try{const v=await fn();onResult?.(v);setNotice('Authoritative service response received. No delivery, payment or booking is presumed.');}catch{setNotice('Service unavailable or not authorized; no action is confirmed.');}finally{setBusy(false);}}
+ const messagingEnabled=enabled&&['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip?.state);
+ async function run(fn:()=>Promise<any>,onResult?:(v:any)=>void){if(!enabled)return;const started=epoch.current;setBusy(true);try{const v=await fn();if(started!==epoch.current)return;onResult?.(v);setNotice('Authoritative service response received. No delivery, payment or booking is presumed.');}catch{if(started===epoch.current){setMessages([]);setMessage('');setNotice('Service unavailable or not authorized; no action is confirmed.');}}finally{setBusy(false);}}
  return <View style={styles.root}>
   <Text accessibilityRole="header" style={styles.header}>Trip services</Text>
   <Text style={styles.alert}>NONPRODUCTION — Wallet signing, payments, push delivery and Travel bookings are not enabled.</Text>
@@ -21,10 +24,10 @@ export default function TripIntegrations({trip,consumer}:{trip:any;consumer?:Con
   <Text accessibilityRole="header" style={styles.section}>Notifications</Text>
   <Action label="Request notification permission" enabled={enabled} onPress={()=>run(()=>consumer!.requestNotifications(trip,true))}/>
   <Text accessibilityRole="header" style={styles.section}>Verified trip communication</Text>
-  <Action label="Refresh trip messages" enabled={enabled} onPress={()=>run(()=>consumer!.readMessages(trip),v=>setMessages(v.messages))}/>
+  <Action label="Refresh trip messages" enabled={messagingEnabled} onPress={()=>run(()=>consumer!.readMessages(trip),v=>setMessages(v.messages))}/>
   {messages.map((m:any)=><Text key={m.id}>{m.sender===trip?.riderId?'Rider':'Driver'}: {m.text}</Text>)}
   <TextInput accessibilityLabel="Trip participant message" value={message} onChangeText={setMessage} placeholder="Message the verified trip participant" placeholderTextColor="#58645d" multiline maxLength={1000} style={styles.input}/>
-  <Action label="Send verified trip message" enabled={enabled&&message.trim().length>0} onPress={()=>run(async()=>{const value=await consumer!.sendMessage(trip,message);setMessage('');return value;})}/>
+  <Action label="Send verified trip message" enabled={messagingEnabled&&message.trim().length>0} onPress={()=>run(async()=>{const value=await consumer!.sendMessage(trip,message);setMessage('');return value;})}/>
   <Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text>
  </View>;
 }

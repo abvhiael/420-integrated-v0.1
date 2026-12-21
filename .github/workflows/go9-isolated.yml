@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   GOTOOLCHAIN: go1.26.12
-  CANDIDATE: '1c930aeeacde32dedbf52029e6289cedc1147e07'
+  CANDIDATE: '07194495dcae76e6b4edccbc5f3be457d9af29e8'
 jobs:
   frontend-dependencies:
     runs-on: ubuntu-24.04
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate and validate reproducible lockfile for the unchanged frontend
+      - name: Qualify patched sharp dependency and locked asset publishing
         working-directory: bong-goggles/web
         shell: bash
         run: |
@@ -36,6 +36,8 @@ jobs:
           cp package-lock.json ../../qualification/go9/package-lock.json
           npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee ../../qualification/go9/npm-ci.log
           npm audit --omit=dev --audit-level=high --json | tee ../../qualification/go9/npm-audit.json
+          node -e 'const sharp=require("sharp"); if(sharp.versions.sharp!=="0.35.6") process.exit(1); console.log(JSON.stringify(sharp.versions))' | tee ../../qualification/go9/sharp-version.log
+          npm run build 2>&1 | tee ../../qualification/go9/web-build.log
       - name: Hash frontend dependency evidence
         if: always()
         run: |

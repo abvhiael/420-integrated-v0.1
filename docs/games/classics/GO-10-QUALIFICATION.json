@@ -1,6 +1,6 @@
 {
   "phase": "GO-10",
-  "status": "OPEN — merged release implementation; local publication running; production database quota blocker",
+  "status": "OPEN \u2014 live wallet-free publication verified and archived; production database quota blocker",
   "candidate": "8afc80f7f744e959e80157af77e665a2d89a4e6f",
   "run": 50837626875,
   "job": 156901022033,
@@ -24,7 +24,12 @@
     "computeStartStatus": 423,
     "reason": "quota exceeded",
     "quotaResetAt": "2027-01-01T00:00:00Z",
-    "computeStartRequest": "54d69461-09a6-44ab-9ebb-11dfbdb9a6b7"
+    "computeStartRequest": "54d69461-09a6-44ab-9ebb-11dfbdb9a6b7",
+    "latestConnectivityCheck": {
+      "date": "2026-12-21",
+      "httpStatus": 402,
+      "result": "quota exceeded; existing endpoint idle"
+    }
   },
   "productionBackendDeployed": false,
   "productionOnlineActivated": false,
@@ -45,7 +50,31 @@
     "run": 50838530080,
     "job": 156904199248,
     "candidate": "98eefe325a352be4094ae2b9cf8f1ef5390e9f85",
-    "status": "running",
-    "online": false
+    "status": "PASS \u2014 live and archived",
+    "online": false,
+    "deploymentUrl": "https://ea72e916.bonggoggles.pages.dev",
+    "artifacts": [
+      {
+        "artifact": 17453079405,
+        "archive": "docs/games/classics/GO-10-evidence/run-50838530080/publication.zip",
+        "bytes": 3788,
+        "sha256": "d0e6e4ee2cad693cd4fce31bd0242d63ac2da22cb0699c824c10c6e5c5625290",
+        "gitBlob": "b2491048803058629471e389b57f6804fe30e832"
+      },
+      {
+        "artifact": 17454867211,
+        "archive": "docs/games/classics/GO-10-evidence/run-50838530080/screenshot.zip",
+        "bytes": 1177979,
+        "sha256": "e5259e3e6b922e529afd746b462364e1a6c0abf14bfa76386cc34abba867b44c",
+        "gitBlob": "85361d729630c9aff4c761918c285d6be071107a"
+      }
+    ],
+    "verifiedInternalChecksums": 8,
+    "screenshotSha256": "46b59c5b71473c597de1aa1917cefe7ea0a1279329bcb9e4d9900699de3c3b41",
+    "independentArchiveVerification": true,
+    "assets": 74,
+    "guestActions": 2,
+    "localRecovery": true,
+    "authenticatedProductionMatch": false
   }
 }

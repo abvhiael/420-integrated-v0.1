@@ -12,7 +12,7 @@ const zero='0x'+'0'.repeat(64);
 const scope=g=>Object.fromEntries(membershipFields.map(k=>[k,g[k]]));
 const secret=x=>{const b=Buffer.from(x??'','base64');if(b.length!==32||b.toString('base64')!==x)fail('OWNER_CONFIGURATION_REQUIRED',503);return b};
 export function createMessengerWalletDirectory(pool,chainId){return async subjects=>{
- const rows=(await pool.query("SELECT s.subject_id::text AS subject,w.wallet_address AS wallet FROM account420.app_subjects s JOIN account420.accounts a ON a.account_id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.account_id WHERE s.app_id='liftd' AND s.subject_id::text=ANY($1::text[]) AND a.status='active' AND w.chain_id=$2 AND w.status='active' AND w.wallet_type='contract'",[subjects,chainId])).rows;
+ const rows=(await pool.query("SELECT s.subject_id::text AS subject,w.wallet_address AS wallet FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='liftd' AND s.subject_id::text=ANY($1::text[]) AND a.status='active' AND w.chain_id=$2 AND w.unlinked_at IS NULL AND w.kind='contract'",[subjects,chainId])).rows;
  const out={};for(const subject of subjects){const matches=rows.filter(r=>r.subject===subject);if(matches.length!==1||!addr(matches[0].wallet))fail();out[subject]=matches[0].wallet}return out;
 }}
 export function createLiftdMessengerOwner({pool,witness,resolveMembership,resolveWallets,executeWallet,privateKey,capabilityKey,clock=()=>Math.floor(Date.now()/1000)}){

@@ -7,6 +7,7 @@ import (
  "sync"
 
  "github.com/420integrated/420-integrated/reputation/antisybil"
+ "github.com/420integrated/420-integrated/reputation/interactions"
  "github.com/420integrated/420-integrated/reputation/model"
  "github.com/420integrated/420-integrated/reputation/repository"
  "github.com/420integrated/420-integrated/reputation/service"
@@ -17,6 +18,7 @@ import (
 type Runtime struct {
  Service *service.Service
  source *Source
+ liftd *LiftdSource
  proofs RemoteProofs
  moderator model.SubjectRef
  mu sync.Mutex
@@ -24,12 +26,13 @@ type Runtime struct {
 
 type RuntimeConfig struct {
  BnBURL, IdentityURL, TrustURL, ProofURL, StorePath string
+ LiftdURL string
  Moderator model.SubjectRef
  HourlyLimit, DailyLimit uint64
 }
 
 type Credentials struct {
- Identity, Trust, Reputation func(context.Context)(string,error)
+ Identity, Trust, Reputation, Liftd func(context.Context)(string,error)
 }
 
 func OpenRuntime(config RuntimeConfig, client *http.Client, credentials Credentials)(*Runtime,error){
@@ -42,8 +45,11 @@ func OpenRuntime(config RuntimeConfig, client *http.Client, credentials Credenti
  store,err:=repository.OpenFileStore(config.StorePath);if err!=nil{return nil,err}
  policy:=PolicyAdapter{Authority:identity}
  guard,err:=antisybil.New(store,policy,antisybil.Config{HourlyLimit:config.HourlyLimit,DailyLimit:config.DailyLimit});if err!=nil{return nil,err}
- svc,err:=NewReputation(service.Dependencies{Subjects:IdentityAdapter{Authority:identity},Trust:TrustAdapter{Authority:trust},Reviews:store,Delegations:policy,Moderators:policy,AbuseGuard:guard},nil,source);if err!=nil{return nil,err}
- return &Runtime{Service:svc,source:source,proofs:proofs,moderator:config.Moderator},nil
+ var liftd *LiftdSource
+ sources:=map[interactions.Kind]interactions.Source{}
+ if config.LiftdURL!=""{app,e:=NewAuthorityClient(config.LiftdURL,client,credentials.Liftd);if e!=nil{return nil,e};liftd,e=NewLiftdSource(app,identity);if e!=nil{return nil,e};sources[interactions.KindBooking]=liftd}
+ svc,err:=NewReputation(service.Dependencies{Subjects:IdentityAdapter{Authority:identity},Trust:TrustAdapter{Authority:trust},Reviews:store,Delegations:policy,Moderators:policy,AbuseGuard:guard},sources,source);if err!=nil{return nil,err}
+ return &Runtime{Service:svc,source:source,liftd:liftd,proofs:proofs,moderator:config.Moderator},nil
 }
 
 // Sync is serialized across ingestion and correction to protect canonical

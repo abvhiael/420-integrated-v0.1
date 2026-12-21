@@ -1,0 +1,79 @@
+2026-12-21T23:10:08.8130661Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T23:10:08.8131330Z [36;1mpython -m py_compile doobr/{financial_authority,admission,consumer_view,pay_receipt_adapter,payment_conservation,canonical_composition}.py[0m
+2026-12-21T23:10:08.8131930Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm07_financial.Wire[0m
+2026-12-21T23:10:08.8134825Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm07_financial.Database.test_12_financial_admission_projection_reversal_and_replay doobr.storage.tests.test_rm07_financial.Database.test_13_admission_denied_without_financial_authority doobr.storage.tests.test_rm07_financial.Database.test_14_correction_concurrency_and_rollback doobr.storage.tests.test_rm07_financial.Database.test_15_cross_order_payment_and_vault_replay doobr.storage.tests.test_rm07_financial.Database.test_16_cross_tenant_global_payment_claim_and_compensation doobr.storage.tests.test_rm07_financial.Database.test_17_refund_and_outage_veto_progression doobr.storage.tests.test_rm07_financial.Database.test_07_verified_full_lifecycle_and_exact_receipts doobr.storage.tests.test_rm07_financial.Database.test_10_recovery_separate_authority_never_resumes_sale doobr.storage.tests.test_rm07_financial.Database.test_11_stage_skip_and_dispatch_denial doobr.storage.tests.test_rm07_financial.Database.test_01_catalogue_and_fabricated_transitions[0m
+2026-12-21T23:10:08.8138259Z [36;1m  python -m unittest discover -s doobr/storage/tests -p "test_${suite}.py" -v[0m
+2026-12-21T23:10:08.8140381Z [36;1mpython -m unittest -v doobr.storage.tests.test_pg_admission[0m
+2026-12-21T23:10:08.8140699Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T23:10:09.3232679Z test_actual_signature_and_current_abi (doobr.storage.tests.test_rm07_financial.Wire.test_actual_signature_and_current_abi) ... ok
+2026-12-21T23:10:09.3492923Z test_conservation_and_protected_amounts (doobr.storage.tests.test_rm07_financial.Wire.test_conservation_and_protected_amounts) ... ok
+2026-12-21T23:10:09.4810859Z test_forgery_scope_outage_finality_and_revocation (doobr.storage.tests.test_rm07_financial.Wire.test_forgery_scope_outage_finality_and_revocation) ... ok
+2026-12-21T23:10:09.5419124Z test_vault_exact_forwarding_and_policy (doobr.storage.tests.test_rm07_financial.Wire.test_vault_exact_forwarding_and_policy) ... ok
+2026-12-21T23:10:09.5420772Z Ran 4 tests in 0.255s
+2026-12-21T23:10:09.5421347Z OK
+2026-12-21T23:10:10.5299807Z test_12_financial_admission_projection_reversal_and_replay (doobr.storage.tests.test_rm07_financial.Database.test_12_financial_admission_projection_reversal_and_replay) ... ok
+2026-12-21T23:10:10.6546649Z test_13_admission_denied_without_financial_authority (doobr.storage.tests.test_rm07_financial.Database.test_13_admission_denied_without_financial_authority) ... ok
+2026-12-21T23:10:10.8565668Z test_14_correction_concurrency_and_rollback (doobr.storage.tests.test_rm07_financial.Database.test_14_correction_concurrency_and_rollback) ... ok
+2026-12-21T23:10:11.0580421Z test_15_cross_order_payment_and_vault_replay (doobr.storage.tests.test_rm07_financial.Database.test_15_cross_order_payment_and_vault_replay) ... ok
+2026-12-21T23:10:11.5412460Z test_16_cross_tenant_global_payment_claim_and_compensation (doobr.storage.tests.test_rm07_financial.Database.test_16_cross_tenant_global_payment_claim_and_compensation) ... ok
+2026-12-21T23:10:11.7564961Z test_17_refund_and_outage_veto_progression (doobr.storage.tests.test_rm07_financial.Database.test_17_refund_and_outage_veto_progression) ... ok
+2026-12-21T23:10:12.8463051Z test_07_verified_full_lifecycle_and_exact_receipts (doobr.storage.tests.test_rm07_financial.Database.test_07_verified_full_lifecycle_and_exact_receipts) ... ok
+2026-12-21T23:10:14.6328075Z test_10_recovery_separate_authority_never_resumes_sale (doobr.storage.tests.test_rm07_financial.Database.test_10_recovery_separate_authority_never_resumes_sale) ... ok
+2026-12-21T23:10:15.0462071Z test_11_stage_skip_and_dispatch_denial (doobr.storage.tests.test_rm07_financial.Database.test_11_stage_skip_and_dispatch_denial) ... ok
+2026-12-21T23:10:15.1678358Z test_01_catalogue_and_fabricated_transitions (doobr.storage.tests.test_rm07_financial.Database.test_01_catalogue_and_fabricated_transitions) ... /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/_connection_base.py:150: ResourceWarning: connection <psycopg.Connection [IDLE] (host=localhost user=doobr_ci_rm05 database=doobr_rm05) at 0x7f0200c9a030> was deleted while still open. Please use 'with' or '.close()' to close the connection
+2026-12-21T23:10:15.2346602Z Ran 10 tests in 5.474s
+2026-12-21T23:10:15.2347250Z OK
+2026-12-21T23:10:15.3704037Z test_authorized_canonical_receipt (test_pay_receipt_adapter.PayTests.test_authorized_canonical_receipt) ... ok
+2026-12-21T23:10:15.3710745Z test_fail_closed_cases (test_pay_receipt_adapter.PayTests.test_fail_closed_cases) ... ok
+2026-12-21T23:10:15.3711878Z test_unavailable_and_no_trust (test_pay_receipt_adapter.PayTests.test_unavailable_and_no_trust) ... ok
+2026-12-21T23:10:15.3713015Z Ran 3 tests in 0.001s
+2026-12-21T23:10:15.3713711Z OK
+2026-12-21T23:10:15.4506611Z test_cancel_full_refund (test_payment_conservation.ConservationTests.test_cancel_full_refund) ... ok
+2026-12-21T23:10:15.4529552Z test_conservation_adversarial (test_payment_conservation.ConservationTests.test_conservation_adversarial) ... ok
+2026-12-21T23:10:15.4532476Z test_conservation_and_canonical_routes (test_payment_conservation.ConservationTests.test_conservation_and_canonical_routes) ... ok
+2026-12-21T23:10:15.4544298Z test_duplicate_callback_and_outages (test_payment_conservation.ConservationTests.test_duplicate_callback_and_outages) ... ok
+2026-12-21T23:10:15.4545877Z Ran 4 tests in 0.004s
+2026-12-21T23:10:15.4546236Z OK
+2026-12-21T23:10:15.5424834Z test_canonical_pay_finality_rollback_and_currency (test_r05_4_financial_finality.FinancialFinalityTests.test_canonical_pay_finality_rollback_and_currency) ... ok
+2026-12-21T23:10:15.5437507Z test_external_authority_rollback_and_vault_denials (test_r05_4_financial_finality.FinancialFinalityTests.test_external_authority_rollback_and_vault_denials) ... ok
+2026-12-21T23:10:15.5456415Z test_nonconserving_fee_distribution_never_records (test_r05_4_financial_finality.FinancialFinalityTests.test_nonconserving_fee_distribution_never_records) ... ok
+2026-12-21T23:10:15.5460091Z test_refund_full_conservation_and_no_double_custody (test_r05_4_financial_finality.FinancialFinalityTests.test_refund_full_conservation_and_no_double_custody) ... ok
+2026-12-21T23:10:15.5473981Z test_signed_accounting_invalid_or_replayed (test_r05_4_financial_finality.FinancialFinalityTests.test_signed_accounting_invalid_or_replayed) ... ok
+2026-12-21T23:10:15.5475411Z Ran 5 tests in 0.009s
+2026-12-21T23:10:15.5475654Z OK
+2026-12-21T23:10:15.6051034Z test_authorized_simulation (test_retailer.Cases.test_authorized_simulation) ... ok
+2026-12-21T23:10:15.6060880Z test_independent_licence_fail_closed (test_retailer.Cases.test_independent_licence_fail_closed) ... ok
+2026-12-21T23:10:15.6061822Z test_issuer_errors_not_authority (test_retailer.Cases.test_issuer_errors_not_authority) ... ok
+2026-12-21T23:10:15.6063381Z test_prepaid_mismatch_reversal_and_replay_context (test_retailer.Cases.test_prepaid_mismatch_reversal_and_replay_context) ... ok
+2026-12-21T23:10:15.6065373Z test_unavailable_prepaid_authority (test_retailer.Cases.test_unavailable_prepaid_authority) ... ok
+2026-12-21T23:10:15.6095891Z Ran 5 tests in 0.002s
+2026-12-21T23:10:15.6096174Z OK
+2026-12-21T23:10:15.7186996Z test_complete_and_replay_denied (test_admission.Test.test_complete_and_replay_denied) ... ok
+2026-12-21T23:10:15.7187937Z test_cross_tenant_session_or_id_invalid (test_admission.Test.test_cross_tenant_session_or_id_invalid) ... ok
+2026-12-21T23:10:15.7188844Z test_unavailable_authority_rollback_boundary (test_admission.Test.test_unavailable_authority_rollback_boundary) ... ok
+2026-12-21T23:10:15.7189912Z Ran 3 tests in 0.001s
+2026-12-21T23:10:15.7190173Z OK
+2026-12-21T23:10:15.8395411Z test_cross_owner_not_found_and_revoked (test_consumer_view.Tests.test_cross_owner_not_found_and_revoked) ... ok
+2026-12-21T23:10:15.8396325Z test_invalid_identifiers_denied (test_consumer_view.Tests.test_invalid_identifiers_denied) ... ok
+2026-12-21T23:10:15.8397224Z test_no_wallet_consent_is_not_age_authority (test_consumer_view.Tests.test_no_wallet_consent_is_not_age_authority) ... ok
+2026-12-21T23:10:15.8398601Z test_owned_read_and_no_fabricated_receipt (test_consumer_view.Tests.test_owned_read_and_no_fabricated_receipt) ... ok
+2026-12-21T23:10:15.8399922Z Ran 4 tests in 0.001s
+2026-12-21T23:10:15.8400180Z OK
+2026-12-21T23:10:16.2709573Z test_actual_consumer_auth_session_and_database_projection (test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-21T23:10:16.2716429Z test_configuration_and_draining (test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-21T23:10:16.2724104Z test_consumer_handler_denial_and_tenant_pinning (test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-21T23:10:16.2729715Z test_disabled_and_private_isolation (test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-21T23:10:16.2733951Z test_event_contract (test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-21T23:10:16.2739151Z test_liveness_and_readiness (test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-21T23:10:16.2743318Z test_missing_bearer_and_unknown_route (test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-21T23:10:16.2749833Z test_openapi_routes (test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-21T23:10:16.2755588Z test_private_transport_denial_and_json_validation (test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-21T23:10:16.2758337Z test_public_no_claim_or_identity (test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-21T23:10:16.2762731Z test_replay_uses_real_handler_and_denies_revocation (test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-21T23:10:16.2768298Z test_worker_maintenance_only (test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-21T23:10:16.2769347Z Ran 12 tests in 0.009s
+2026-12-21T23:10:16.2769615Z OK
+2026-12-21T23:10:17.4090686Z test_invalid_foreign_tenant_denies (doobr.storage.tests.test_pg_admission.Cases.test_invalid_foreign_tenant_denies) ... ok
+2026-12-21T23:10:17.4785252Z test_parallel_one_winner_and_replay_unique_payment (doobr.storage.tests.test_pg_admission.Cases.test_parallel_one_winner_and_replay_unique_payment) ... ok
+2026-12-21T23:10:17.4796112Z Ran 2 tests in 0.729s
+2026-12-21T23:10:17.4796389Z OK

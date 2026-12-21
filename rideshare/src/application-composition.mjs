@@ -143,7 +143,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   notifications:{publish:async request=>{if(!outbox)await unavailable();const current=await tripStore.get(request.event.tripId);if(!current||current.revision!==request.event.revision||current.riderId!==request.recipient)throw new AuthError('EVENT_AUTHORITY_CHANGED',403);return outbox.enqueue(pool,current)}},
   preferencesFor:(_subject,accountId)=>preferenceStore.read(accountId),consentGuard,clock});
  const monitors=createOperatorMonitors({pool,tripStore,eligibilityAdapter,clock});
- const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),clock});
+ const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),verifyOperator:safetyOps?.verifyOperator,clock});
  const travel=createTravelHandoffService({authenticator,tripStore,consentStore:createPostgresTravelConsentStore(pool,{clock}),clock});
  let repOutbox,repCallback,repOwner,arbitration,arbWitness;const disputeClients=[];
  if(a.disputes){

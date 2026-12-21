@@ -49,13 +49,14 @@ export function createSafetyService({pool,store,authenticator,onIncident,verifyO
       record(input,['commandId','incidentId','expectedRevision','resolution']);if(!id(tripId)||!id(input.commandId)||!id(input.incidentId)||!Number.isSafeInteger(input.expectedRevision)||!['safe_exit','interrupted'].includes(input.resolution))fail('INVALID_REQUEST',400);
       const p=await permit(token,'safety.resolve',tripId);
       if(p.role!=='operator')fail('SAFETY_SCOPE_DENIED',403);
-      const guard=async()=>{const fresh=await permit(token,'safety.resolve',tripId);if(!samePrincipal(fresh,p))fail('SAFETY_SCOPE_DENIED',403);};
+      let approval,excluded=[];
+      const guard=async()=>{const fresh=await permit(token,'safety.resolve',tripId);if(!samePrincipal(fresh,p))fail('SAFETY_SCOPE_DENIED',403);if(verifyOperator&&approval){const v=await verifyOperator(fresh,'safety.resolve',tripId,input,excluded,true);if(v.approvalId!==approval.approvalId||v.approver!==approval.approver)fail('SAFETY_APPROVAL_CHANGED',403)}};
       const result=await store.execute({actorId:p.subject,commandId:input.commandId,tripId,action:'safety_resolve',request:input,guard,commitGuard:guard,beforeLock:paymentService?.lock,
         afterWrite:async(client,trip)=>{await client.query("UPDATE liftd.assignment_leases SET state='CLOSED' WHERE trip_id=$1 AND state IN ('PENDING','ACCEPTED')",[trip.id]);if(paymentService)await paymentService.recordLifecycle(client,trip,'safety_resolve',time());}},async(trip,client)=>{
           if(trip.state!=='IN_PROGRESS')fail('ACTIVE_TRIP_REQUIRED');
           const incident=(await client.query('SELECT * FROM liftd.safety_incidents WHERE incident_id=$1 AND trip_id=$2',[input.incidentId,tripId])).rows[0];
           if(!incident)fail('INCIDENT_REQUIRED',403);
-          if(verifyOperator)await verifyOperator(p,'safety.resolve',tripId,input,[trip.riderId,trip.driverId,incident.reporter_id],true);
+          if(verifyOperator){excluded=[trip.riderId,trip.driverId,incident.reporter_id].filter(Boolean);approval=await verifyOperator(p,'safety.resolve',tripId,input,excluded,true);await client.query('INSERT INTO liftd.safety_operations(command_id,actor_id,binding_hash,approval_id,action,result,recorded_at) VALUES($1,$2,$3,$4,$5,$6,$7)',['resolve_'+hash({actor:p.subject,commandId:input.commandId}),p.subject,hash(input),approval.approvalId,'safety.resolve',{incidentId:input.incidentId},time()]);}
           const next=transitionTrip(trip,{action:'safety_resolve',expectedRevision:input.expectedRevision},{subject:p.subject,role:'dispatcher'},{now:time(),paused:true});
           await guard();
           await client.query('INSERT INTO liftd.safety_resolutions(trip_id,incident_id,resolver_id,resolved_at,resolution,outcome_revision) VALUES($1,$2,$3,$4,$5,$6)',[tripId,input.incidentId,p.subject,time(),input.resolution,next.revision]);
@@ -67,9 +68,11 @@ export function createSafetyService({pool,store,authenticator,onIncident,verifyO
       if(!id(tripId))fail('INVALID_REQUEST',400);
       const p=await permit(token,'safety.read',tripId);if(p.role!=='operator')fail('SAFETY_SCOPE_DENIED',403);
       const trip=await store.get(tripId);if(!trip)fail('TRIP_UNAVAILABLE',404);
+      if(verifyOperator)await verifyOperator(p,'safety.read',tripId,{tripId},[trip.riderId,trip.driverId],false);
       const incidents=await pool.query('SELECT incident_id,category,created_at FROM liftd.safety_incidents WHERE trip_id=$1 ORDER BY created_at,incident_id',[tripId]);
       const resolution=await pool.query('SELECT incident_id,resolution,resolved_at FROM liftd.safety_resolutions WHERE trip_id=$1',[tripId]);
-      await permit(token,'safety.read',tripId);
+      const fresh=await permit(token,'safety.read',tripId);if(!samePrincipal(p,fresh))fail('SAFETY_SCOPE_DENIED',403);
+      if(verifyOperator)await verifyOperator(fresh,'safety.read',tripId,{tripId},[trip.riderId,trip.driverId],false);
       return {tripId,incidents:incidents.rows.map(r=>({incidentId:r.incident_id,category:r.category,createdAt:Number(r.created_at)})),resolution:resolution.rows[0]?{incidentId:resolution.rows[0].incident_id,resolution:resolution.rows[0].resolution,resolvedAt:Number(resolution.rows[0].resolved_at)}:null};
     }
   });

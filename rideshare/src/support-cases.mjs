@@ -65,6 +65,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,onCase,
      if((linked||row.category==='fare')&&action==='close'&&linked?.observation?.state!=='FINALIZED')fail('ARBITRATION_FINALITY_REQUIRED',403);
      if(p.role==='operator'&&['decide','escalate','close'].includes(action)&&(p.subject===row.opener_id||p.accountId===row.opener_account))fail('SUPPORT_SCOPE_DENIED',403);
     }
+    if(verifyOperator&&action==='close'&&!(await client.query('SELECT 1 FROM liftd.safety_duty_queue WHERE kind=\'support\' AND case_id=$1 AND acknowledged_at IS NOT NULL',[caseId])).rowCount)fail('SUPPORT_ACKNOWLEDGMENT_REQUIRED',409);
     if(verifyOperator&&p.role==='operator')await verifyOperator(p,'support.'+action,claimedTrip,{caseId,...input},[tripSnapshot.riderId,tripSnapshot.driverId,row.opener_id,row.opener_account].filter(Boolean),false);
     if(!moves[row.status]?.has(action))fail('CASE_TRANSITION_DENIED');
     if(row.revision!==input.expectedRevision)fail('CASE_STALE_REVISION');
@@ -102,7 +103,8 @@ export function createSupportCaseService({pool,authenticator,arbitration,onCase,
     const row=(await client.query('SELECT * FROM liftd.support_cases WHERE case_id=$1',[caseId])).rows[0];
     if(!row)fail('CASE_UNAVAILABLE',404);
     const p=await authorized(token,row.trip_id,'support.read');
-    await trip(client,row.trip_id,p);
+    const snapshot=await trip(client,row.trip_id,p);
+    if(verifyOperator&&p.role==='operator')await verifyOperator(p,'support.read',row.trip_id,{caseId},[snapshot.riderId,snapshot.driverId,row.opener_id,row.opener_account].filter(Boolean),false);
     if(row.retention_until<=now())fail('CASE_RETENTION_EXPIRED',410);
     if(p.role!=='operator'&&p.subject!==row.opener_id)fail('SUPPORT_SCOPE_DENIED',403);
     const evidence=await client.query("SELECT revision,evidence_class,evidence_digest,recorded_at FROM liftd.support_events WHERE case_id=$1 AND action='evidence' ORDER BY revision LIMIT 101",[caseId]);

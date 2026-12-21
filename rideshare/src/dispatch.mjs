@@ -54,6 +54,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       try {
         client=await pool.connect();await client.query('BEGIN');await checkSchema(client);
         await client.query("SET LOCAL lock_timeout='3s'");await client.query("SET LOCAL statement_timeout='10s'");
+        if(input.online)await assertSafetyRiskAllowed(client);
         await lock(client);await fresh(token,input.driverId,principal);
         const prior=(await client.query('SELECT request,result FROM liftd.availability_commands WHERE driver_id=$1 AND command_id=$2',[input.driverId,input.commandId])).rows[0];
         if(prior){if(canonical(prior.request)!==canonical({...input,accountId:principal.accountId}))fail('IDEMPOTENCY_CONFLICT');await fresh(token,input.driverId,principal);await client.query('COMMIT');return Object.freeze(prior.result);}

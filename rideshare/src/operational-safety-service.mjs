@@ -30,7 +30,7 @@ export function createOperationalSafetyService({pool,authenticator,owner,release
   await c.query('INSERT INTO liftd.safety_duty_queue(kind,case_id,trip_id,created_at,severity,next_attempt) VALUES($1,$2,$3,$4,$5,$4) ON CONFLICT DO NOTHING',[kind,caseId,source.tripId,source.createdAt,severity]);
   await audit(c,{gate:kind==='incident'?'SAFE-INCIDENT':'SAFE-SUPPORT',action:'accepted',kind,caseId,tripId:source.tripId,at:source.createdAt});
  };
- async function roster(){const p=await owner.request('roster',{release});record(p,['primary','backup','supervisor','coverageStart','coverageEnd']);return validateDutyCoverage(p,now())}
+ async function roster(){const p=await owner.request('roster',{release});record(p,['primary','backup','supervisor','coverageStart','coverageEnd']);return {...p,...validateDutyCoverage(p,now())}}
  const projection=row=>({kind:row.kind,caseId:row.case_id,tripId:row.trip_id,severity:row.severity,createdAt:Number(row.created_at),ownerAssigned:!!row.owner_id,acknowledgedAt:row.acknowledged_at===null?null:Number(row.acknowledged_at),state:row.acknowledged_at===null?'PENDING':'ACKNOWLEDGED'});
  const queueRow=async(c,kind,caseId,lock=false)=>{if(!kinds.has(kind)||!id(caseId))fail('INVALID_CASE',400);const row=(await c.query('SELECT * FROM liftd.safety_duty_queue WHERE kind=$1 AND case_id=$2'+(lock?' FOR UPDATE':''),[kind,caseId])).rows[0];if(!row)fail('SAFETY_CASE_UNAVAILABLE',404);return row};
  const freshDecision=async(p,action,tripId,command,t,first,second)=>{const v=await verifyOperator(p,action,tripId,command,excluded(t),second);if(first&&(v.approvalId!==first.approvalId||v.approver!==first.approver||v.approverAccountId!==first.approverAccountId))fail('SAFETY_APPROVAL_CHANGED',403);return v};
@@ -58,15 +58,22 @@ export function createOperationalSafetyService({pool,authenticator,owner,release
   const deliveryKey=safetyDigest({kind:row.kind,caseId:row.case_id,target,stage});
   const binding={release,kind:row.kind,caseId:row.case_id,target,stage,severity:row.severity,deliveryKey};
   let receipt=(await pool.query('SELECT * FROM liftd.safety_delivery_receipts WHERE delivery_key=$1',[deliveryKey])).rows[0];
+  let gateAudit=null;
   if(!receipt){
-   const v=await owner.request('deliver',binding);record(v,['deliveryKey','receiptId','target','delivered']);
-   if(v.deliveryKey!==deliveryKey||v.target!==target||!id(v.receiptId)||v.delivered!==true)fail('SAFE_DELIVERY_UNCONFIRMED');
-   receipt={receipt_id:v.receiptId};
+   const worker=await owner.request('worker_authorize',{release,kind:row.kind,caseId:row.case_id});
+   if(worker.revoked!==false||!id(worker.subject)||worker.action!=='safety.escalate'||worker.subjectId!==row.case_id||!int(worker.expiresAt)||worker.expiresAt<=now()||worker.expiresAt>now()+300)fail('SAFETY_WORKER_DENIED',403);
+   const result=await gate({identity:{verify:async()=>worker,verifySecondApprover:deny},roster:{current:async()=>duty},audit:{append:async entry=>{gateAudit=entry}},escalation:{receipt:deny,deliver:async q=>{
+    if(q.caseId!==row.case_id||q.target!==target)fail('SAFETY_DUTY_CHANGED');
+    const v=await owner.request('deliver',binding);record(v,['deliveryKey','receiptId','target','delivered']);
+    if(v.deliveryKey!==deliveryKey||v.target!==target||!id(v.receiptId)||v.delivered!==true)fail('SAFE_DELIVERY_UNCONFIRMED');return v
+   }}}).routeEscalation({token:'internal_worker',caseId:row.case_id,createdAt:Number(row.created_at),ackLimitSeconds});
+   if(!id(result.receiptId)||!gateAudit)fail('SAFE_DELIVERY_UNCONFIRMED');receipt={receipt_id:result.receiptId};
   }
   return tx(async c=>{
    const current=await queueRow(c,row.kind,row.case_id,true);if(current.acknowledged_at!==null||current.lease_id!==row.lease_id)return;
    await c.query('INSERT INTO liftd.safety_delivery_receipts(kind,case_id,delivery_key,target,receipt_id,delivered_at) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(delivery_key) DO NOTHING',[row.kind,row.case_id,deliveryKey,target,receipt.receipt_id,now()]);
    await c.query('UPDATE liftd.safety_duty_queue SET owner_id=$3,next_attempt=$4,lease_id=NULL,lease_until=NULL,attempts=0 WHERE kind=$1 AND case_id=$2',[row.kind,row.case_id,target,stage<2?Math.max(now()+1,Number(row.created_at)+(stage+1)*ackLimitSeconds):now()+ackLimitSeconds]);
+   if(gateAudit)await audit(c,gateAudit);
    await audit(c,{gate:'SAFE-ESCALATION',action:'delivery',kind:row.kind,caseId:row.case_id,deliveryKey,receiptId:receipt.receipt_id,target,stage});
   });
  }
@@ -83,7 +90,7 @@ export function createOperationalSafetyService({pool,authenticator,owner,release
  }
  async function trackWorker(worker,work){
   if(!riskWorkers.includes(worker))fail();
-  try{const value=await work();if(value?.busy)fail('WORKER_BUSY');await pool.query("INSERT INTO liftd.safety_worker_status(worker,healthy,failures,observed_at,generation) VALUES($1,true,0,$2,0) ON CONFLICT(worker) DO UPDATE SET healthy=true,observed_at=$2,failures=0",[worker,now()]);return value}
+  try{const value=await work();if(value?.busy||value?.failed>0)fail('WORKER_INCOMPLETE');await pool.query("INSERT INTO liftd.safety_worker_status(worker,healthy,failures,observed_at,generation) VALUES($1,true,0,$2,0) ON CONFLICT(worker) DO UPDATE SET healthy=true,observed_at=$2,failures=0",[worker,now()]);return value}
   catch(e){let generation=null;try{const q=await pool.query("INSERT INTO liftd.safety_worker_status(worker,healthy,failures,observed_at,generation) VALUES($1,false,1,$2,1) ON CONFLICT(worker) DO UPDATE SET healthy=false,failures=liftd.safety_worker_status.failures+1,observed_at=$2,generation=liftd.safety_worker_status.generation+CASE WHEN liftd.safety_worker_status.healthy THEN 1 ELSE 0 END RETURNING generation",[worker,now()]);generation=Number(q.rows[0].generation)}catch{}
    // Independent alert path remains usable if application PostgreSQL is down.
    try{const key=safetyDigest({worker,generation,window:Math.floor(now()/60)});await owner.request('worker_alert',{release,worker,event:'worker_failed',key,count:1})}catch{}

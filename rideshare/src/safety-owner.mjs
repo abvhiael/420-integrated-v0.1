@@ -21,7 +21,7 @@ export function createSafetyOwner({call,publicKey,clock=()=>Math.floor(Date.now(
 }
 export function operatorBinding(p,action,scope,command,release){
  if(p?.role!=='operator'||![p.subject,p.accountId,p.sessionId,p.deviceId].every(id)||!Number.isSafeInteger(p.recoveryEpoch)||p.recoveryEpoch<0||!Number.isSafeInteger(p.expiresAt))deny('SAFETY_OPERATOR_DENIED',403);
- return {actor:p.subject,accountId:p.accountId,sessionId:p.sessionId,deviceId:p.deviceId,recoveryEpoch:p.recoveryEpoch,tokenDigest:p.tokenDigest??null,action,scope,commandHash:safetyDigest(command),release};
+ return {actor:p.subject,accountId:p.accountId,sessionId:p.sessionId,deviceId:p.deviceId,recoveryEpoch:p.recoveryEpoch,tokenDigest:p.tokenDigest??null,action,scope,commandHash:safetyDigest(command),approvalRef:command.approvalRef??null,release};
 }
 export async function requireSafetyDecision(owner,binding,{clock,expiresAt,second=false,excluded=[]}){
  const v=await owner.request('authorize',binding),now=clock();

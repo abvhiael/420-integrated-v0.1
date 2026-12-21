@@ -63,7 +63,7 @@ export function createReputationOutbox({pool,owner,clock=()=>Math.floor(Date.now
   const lease=randomBytes(24).toString('base64url');await c.query('UPDATE liftd.reputation_outbox SET lease_id=$3,lease_until=$4 WHERE review_id=$1 AND source_revision=$2',[row.review_id,row.source_revision,lease,clock()+60]);return {...row,lease_id:lease};
  })}
  async function finish(row,status,receipt=null){await pool.query('UPDATE liftd.reputation_outbox SET status=$4,receipt=$5,last_canonical_revision=GREATEST(last_canonical_revision,COALESCE(($5::jsonb->>\'canonicalRevision\')::integer,0)),attempts=attempts+1,next_attempt=$6,lease_id=NULL,lease_until=NULL WHERE review_id=$1 AND source_revision=$2 AND lease_id=$3 AND status IN (\'pending\',\'acknowledged\')',[row.review_id,row.source_revision,row.lease_id,status,receipt,clock()+(status==='acknowledged'?300:Math.min(3600,2**Math.min(12,Number(row.attempts)+1)))])}
- return Object.freeze({enqueue,async runOnce(limit=10){if(!Number.isInteger(limit)||limit<1||limit>25)fail();let processed=0;
+ return Object.freeze({enqueue,async runOnce(limit=10){if(!Number.isInteger(limit)||limit<1||limit>25)fail();let processed=0,failed=0;
   for(let i=0;i<limit;i++){const row=await claim();if(!row)break;try{
    const snap=await reputationSnapshot(pool,row.review_id);
    if(snap.sourceRevision!==row.source_revision){await finish(row,'superseded');processed++;continue}
@@ -74,6 +74,6 @@ export function createReputationOutbox({pool,owner,clock=()=>Math.floor(Date.now
    if(a.canonicalRevision<row.last_canonical_revision)fail();
    if(a.bindingHash!==snap.bindingHash||a.status==='ACTIVE'&&snap.moderation!=='APPROVED'||a.status==='ABSENT'&&snap.moderation==='APPROVED')fail();
    await finish(row,'acknowledged',a);
-  }catch{await finish(row,'pending')}processed++}return {processed}
+  }catch(e){if(e?.code!=='FRAUD_REVIEW_HOLD')failed++;await finish(row,'pending')}processed++}return {processed,failed}
  }});
 }

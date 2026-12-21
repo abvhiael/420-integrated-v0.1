@@ -18,7 +18,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 | LIFTD-R12 | Privacy and security | P0 | R02,R08–R11 | CLOSED — 114/114 focused tests; accepted 2026-12-21 | PT-06 risks, retention scheduling, redaction, adversarial changes |
 | LIFTD-R13 | Android and iOS completion | P0 mobile | R04–R09 | CLOSED — 82 distinct affected tests PASS; Android and iOS native qualification PASS; external gates retained | Operational native assembly, affected hardening, same-candidate qualification and retained device gates |
 | LIFTD-R14 | Deployment readiness | P0 | R02–R13 | CLOSED — isolated repository qualification PASS; TN-1 retained | Immutable deployable package, managed credentials, migration and recovery rehearsal |
-| LIFTD-R15 | Consolidated pre-testnet acceptance | P0 | R01–R14 | OPEN | Affected integrated acceptance, verified evidence archive and frozen candidate |
+| LIFTD-R15 | Consolidated pre-testnet acceptance | P0 | R01–R14 | CLOSED — repository scope PASS; external gates retained | Affected integrated acceptance, verified evidence archive and frozen candidate |
 
 ## Acceptance rules
 
@@ -84,3 +84,9 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 
 ## R14 record
 - **R14 CLOSED on merge (2026-12-21):** [deployment readiness](LIFTD-R14-DEPLOYMENT-READINESS.md) and [qualification manifest](qualification/r14/MANIFEST.json). Four distinct focused tests PASS; two retained, two corrected/remaining executed. Actual isolated TLS PostgreSQL, 22 checksum-locked migrations, exact runtime grants, worker execution, deterministic backend and web source packages, saved nonroot candidate image, outage/restart, backup restore and prior backend readiness-only rollback qualified. Three original archives, 19 final evidence checksums, 169 package-file hashes and image payload digest independently verified. Actual private deployment, managed operational credentials, infrastructure and external acceptance remain TN-1; no commercial operation enabled.
+
+## R15 and programme closure — 2026-12-21
+
+**R01–R15 CLOSED on merge (repository scope).** R15 repository pre-testnet acceptance: 19/19 focused tests and all six jobs PASS at 9967bc37d79d32294f86dfd054c279de52560eb3 (run 50878326888). Six original archives and 14 R15 evidence checksums verified; 60 prior R02–R14 archives reverified, 47 frontend package files verified, unchanged R14 backend source and image identities and R13 mobile tree retained. R01-E01 historical original archives remain NOT VERIFIED. No new qualification run is required for evidence-only reconciliation. Repository release frozen; actual TN-0 independent configuration/owner/network approval and TN-1 provisioning, all TN/LT/SAFE/mobile/distribution and production gates remain NOT ACCEPTED. Controlled external boundary fixtures are not live owner acceptance. Commercial dispatch and payment admission remain disabled. Owner authorized merge and closure.
+
+[R15 manifest](qualification/r15/MANIFEST.json) · [Frozen release](qualification/r15/RELEASE.json) · [Qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50878326888)

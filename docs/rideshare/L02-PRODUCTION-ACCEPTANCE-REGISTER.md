@@ -63,3 +63,9 @@ The five external/deployed acceptance workstreams are now scheduled in the [LIFT
 A testnet is not a licensing authority: the actual Vancouver passenger-transport operator, vehicle, driver and insurance approvals remain a distinct external production/legal gate even after technical LIFTd-TN-ELIG success. Independent accessibility acceptance requires a deployed representative UI and actual assistive technology; it need not depend on a blockchain testnet but is tracked here for coordinated release readiness.
 
 No release or availability status may transition to live based on this documentation transfer.
+
+## R15 repository freeze and external handoff — 2026-12-21
+
+**Pre-testnet remediation programme CLOSED on merge; independent deployed acceptance remains NOT ACCEPTED.** R15 repository pre-testnet acceptance: 19/19 focused tests and all six jobs PASS at 9967bc37d79d32294f86dfd054c279de52560eb3 (run 50878326888). Six original archives and 14 R15 evidence checksums verified; 60 prior R02–R14 archives reverified, 47 frontend package files verified, unchanged R14 backend source and image identities and R13 mobile tree retained. R01-E01 historical original archives remain NOT VERIFIED. No new qualification run is required for evidence-only reconciliation. Repository release frozen; actual TN-0 independent configuration/owner/network approval and TN-1 provisioning, all TN/LT/SAFE/mobile/distribution and production gates remain NOT ACCEPTED. Controlled external boundary fixtures are not live owner acceptance. Commercial dispatch and payment admission remain disabled. Owner authorized merge and closure.
+
+[R15 manifest](qualification/r15/MANIFEST.json) · [Frozen release](qualification/r15/RELEASE.json) · [Qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50878326888)

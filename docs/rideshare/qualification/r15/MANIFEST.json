@@ -1,6 +1,6 @@
 {
   "package": "LIFTD-R15",
-  "status": "OPEN — archival transfer pending",
+  "status": "CLOSED on merge — R01–R15 repository remediation programme complete; external testnet acceptance NOT ACCEPTED",
   "candidate": "9967bc37d79d32294f86dfd054c279de52560eb3",
   "baseline": "e60b1f0eb48ef33c4f9b8dce5d0d38d5971a2416",
   "qualification_run": 50878326888,
@@ -464,8 +464,7 @@
   "mobile_tree": "b1676ecb3c468bcdf88d1b6bd7ca22464aad9255",
   "prior_archives": 60,
   "historical_exception": "R01-E01 original archives NOT VERIFIED; no general waiver",
-  "artifacts": [],
-  "pending_verified_archives": [
+  "artifacts": [
     {
       "name": "journeys",
       "path": "docs/rideshare/qualification/r15/r15-journeys.zip",
@@ -477,7 +476,8 @@
       "git_blob_sha": "c23c27aeabc9c3291b2fdfa213e39f9f173ea870",
       "passing_tests": 1,
       "internal_checksum_count": 2,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     },
     {
       "name": "authority",
@@ -490,7 +490,8 @@
       "git_blob_sha": "1cce98f49a35476f53a202d9c76b08f14e6abc60",
       "passing_tests": 3,
       "internal_checksum_count": 2,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     },
     {
       "name": "release",
@@ -503,7 +504,8 @@
       "git_blob_sha": "c2fbbc202fb9e6b39d290354aa7724118be24f32",
       "passing_tests": 0,
       "internal_checksum_count": 4,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     },
     {
       "name": "recovery",
@@ -516,7 +518,8 @@
       "git_blob_sha": "4466f458fff8a48281eb5fc4da4c0db2077beb8f",
       "passing_tests": 1,
       "internal_checksum_count": 2,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     },
     {
       "name": "clients",
@@ -529,7 +532,8 @@
       "git_blob_sha": "200e3e8738872073c9c7d69d5e23f1146a4304fa",
       "passing_tests": 13,
       "internal_checksum_count": 2,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     },
     {
       "name": "finance",
@@ -542,9 +546,11 @@
       "git_blob_sha": "e459bfd7df222d1f8157eb9efe39cbb42160d41e",
       "passing_tests": 1,
       "internal_checksum_count": 2,
-      "independently_verified_original": true
+      "independently_verified_original": true,
+      "verified_zip_crc": true
     }
   ],
+  "pending_verified_archives": [],
   "release": {
     "candidate": "9967bc37d79d32294f86dfd054c279de52560eb3",
     "backendSourceArchiveSha256": "955fad480d3b7e0ab770089539340ab2bcd42b65f177f8858a59762aca9e7749",
@@ -558,5 +564,13 @@
     "commercialOperation": false,
     "externalAdmission": "NOT ACCEPTED"
   },
-  "scope": "repository acceptance with controlled external boundary fixtures; no operational acceptance; original archives include pre-existing unrelated evidence files, retained unchanged for exact provenance"
+  "scope": "repository acceptance with controlled external boundary fixtures; no operational acceptance; original archives include pre-existing unrelated evidence files, retained unchanged for exact provenance",
+  "closure": {
+    "date": "2026-12-21",
+    "authorized": true,
+    "freeze": "immutable repository candidate and component identities; TN-0 independent owner/config/network approval remains NOT ACCEPTED",
+    "external_gates": "unchanged",
+    "r01_exception": "NOT VERIFIED",
+    "qualification_limit": "controlled external fixtures and isolated PostgreSQL; no live provider acceptance, physical device distribution, staffed operations, commercial dispatch or payment admission"
+  }
 }

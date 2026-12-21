@@ -123,3 +123,9 @@ Repository-owned interface `rideshare/src/launch-gate-service.mjs` now supports 
 - **TN-6:** obtain separate production operating licences, passenger transport authorization, driver/vehicle/insurance approvals and exact service boundary permission before admission is enabled. **NOT ACCEPTED**.
 
 These obligations retain their existing TN-0 through TN-6 identifiers and do not change canonical L03.9 criteria. Technical local tests are repository evidence only.
+
+## R15 repository freeze and external handoff — 2026-12-21
+
+**Pre-testnet remediation programme CLOSED on merge; independent deployed acceptance remains NOT ACCEPTED.** R15 repository pre-testnet acceptance: 19/19 focused tests and all six jobs PASS at 9967bc37d79d32294f86dfd054c279de52560eb3 (run 50878326888). Six original archives and 14 R15 evidence checksums verified; 60 prior R02–R14 archives reverified, 47 frontend package files verified, unchanged R14 backend source and image identities and R13 mobile tree retained. R01-E01 historical original archives remain NOT VERIFIED. No new qualification run is required for evidence-only reconciliation. Repository release frozen; actual TN-0 independent configuration/owner/network approval and TN-1 provisioning, all TN/LT/SAFE/mobile/distribution and production gates remain NOT ACCEPTED. Controlled external boundary fixtures are not live owner acceptance. Commercial dispatch and payment admission remain disabled. Owner authorized merge and closure.
+
+[R15 manifest](qualification/r15/MANIFEST.json) · [Frozen release](qualification/r15/RELEASE.json) · [Qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50878326888)

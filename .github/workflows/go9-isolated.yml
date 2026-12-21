@@ -1,0 +1,179 @@
+name: GO-9 isolated security, capacity and accessibility qualification
+on:
+  push:
+    branches: ['qualification/go9-final']
+    paths: ['request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: go9-isolated-social
+  cancel-in-progress: false
+env:
+  CANDIDATE: '0bf8e02b97032dcd6ec6d038db49d7ab1ed0c895'
+jobs:
+  backend:
+    if: ${{ !contains(github.event.head_commit.message, '[browser-only]') && !contains(github.event.head_commit.message, '[dependencies-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Compile actual service and focused integration package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go9
+          git rev-parse HEAD | tee qualification/go9/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          go build -o /tmp/go9-social ./cmd/bong-goggles-social 2>&1 | tee qualification/go9/build.log
+          go test -c -tags account420_integration -o /tmp/go9-backend ./services/bong-goggles-account-social 2>&1 | tee qualification/go9/compile.log
+      - name: GO-9 strict command boundary, authenticated adversarial API, AI budgets and concurrent capacity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd services/bong-goggles-account-social
+          /tmp/go9-backend -test.v -test.run '^(TestGO9NewCommandBoundary|TestGO9BotResourceBoundary|TestGO9AuthenticatedSecurity|TestGO9ConcurrentCapacity)$' -test.timeout=6m 2>&1 | tee ../../qualification/go9/backend.log
+          for test in TestGO9NewCommandBoundary TestGO9BotResourceBoundary TestGO9AuthenticatedSecurity TestGO9ConcurrentCapacity; do grep -q "^--- PASS: $test " ../../qualification/go9/backend.log; done
+      - name: Hash backend evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go9
+          cd qualification/go9
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go9-backend-evidence
+          path: qualification/go9/
+  browser:
+    if: ${{ !contains(github.event.head_commit.message, '[backend-only]') && !contains(github.event.head_commit.message, '[dependencies-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: GO-9 JavaScript security and resource checks
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/go9
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          node --check core/go-network.js
+          node --check core/go-tabletop.js
+          node --check core/go-review.js
+          node --check core/go-review-worker.js
+          node --test test/go9-security.test.js 2>&1 | tee ../../qualification/go9/security-tests.log
+      - name: Build actual candidate frontend and Chromium fixture
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/go9
+          git rev-parse HEAD | tee ../../qualification/go9/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.1
+          npm run build 2>&1 | tee ../../qualification/go9/web-build.log
+          npx playwright install --with-deps chromium
+      - name: Desktop and mobile accessibility with authenticated PostgreSQL session
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration,go9_acceptance -count=1 -v -run '^TestGO9AccessibleBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go9/browser.log
+          grep -q '^--- PASS: TestGO9AccessibleBrowser ' qualification/go9/browser.log
+          for scenario in desktop-keyboard-review mobile-scoring-review; do grep -q "$scenario" qualification/go9/browser.log; done
+      - name: Hash Chromium evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go9
+          cd qualification/go9
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go9-chromium-evidence
+          path: qualification/go9/
+  dependencies:
+    if: ${{ !contains(github.event.head_commit.message, '[backend-only]') && !contains(github.event.head_commit.message, '[browser-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned Go dependencies and service isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go9
+          git rev-parse HEAD | tee qualification/go9/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          go version | tee qualification/go9/go-version.log
+          go mod verify | tee qualification/go9/go-mod-verify.log
+          go list -deps ./cmd/bong-goggles-social | tee qualification/go9/service-deps.txt
+          if grep -Ei '^github.com/420integrated/420-integrated/.*(420bet|wager|escrow|token.settlement)' qualification/go9/service-deps.txt; then exit 1; fi
+      - name: Reachable Go service vulnerability scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./cmd/bong-goggles-social 2>&1 | tee qualification/go9/go-vuln.log
+      - name: Verify locked production frontend dependencies
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee ../../qualification/go9/npm-ci.log
+          npm audit --omit=dev --audit-level=high --json | tee ../../qualification/go9/npm-audit.json
+      - name: Hash dependency evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go9
+          cd qualification/go9
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go9-dependency-evidence
+          path: qualification/go9/

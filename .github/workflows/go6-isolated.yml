@@ -1,0 +1,125 @@
+name: GO-6 isolated authenticated online qualification
+on:
+  push:
+    branches: ['qualification/go6-online']
+    paths: ['request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: go6-isolated-online
+  cancel-in-progress: false
+env:
+  CANDIDATE: 'd9f57c5937a0e6b5f51cb2ec6118dd040537c3ce'
+jobs:
+  backend:
+    if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Compile actual service and focused integration package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go6
+          git rev-parse HEAD | tee qualification/go6/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          go build -o /tmp/go6-social ./cmd/bong-goggles-social 2>&1 | tee qualification/go6/build.log
+          go test -c -tags account420_integration -o /tmp/go6-backend ./services/bong-goggles-account-social 2>&1 | tee qualification/go6/compile.log
+      - name: GO-6 timing, durable commands and independent process restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd services/bong-goggles-account-social
+          /tmp/go6-backend -test.v -test.run '^(TestGO6ByoYomiBoundaries|TestGO6ByoYomiAdapter|TestGO6ConcurrentRevisionAndByoYomiPostgres|TestGO6AuthenticatedBackendProcessRestart)$' -test.timeout=5m 2>&1 | tee ../../qualification/go6/backend.log
+          for test in TestGO6ByoYomiBoundaries TestGO6ByoYomiAdapter TestGO6ConcurrentRevisionAndByoYomiPostgres TestGO6AuthenticatedBackendProcessRestart; do grep -q "^--- PASS: $test " ../../qualification/go6/backend.log; done
+      - name: Retained directly affected Go timing and projection regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd services/bong-goggles-account-social
+          /tmp/go6-backend -test.v -test.run '^(TestGO3TimedPostgresRecovery|TestGO3PostgresRecovery|TestGO4PostgresHumanBotConcurrency)$' -test.timeout=5m 2>&1 | tee ../../qualification/go6/retained.log
+          for test in TestGO3TimedPostgresRecovery TestGO3PostgresRecovery TestGO4PostgresHumanBotConcurrency; do grep -q "^--- PASS: $test " ../../qualification/go6/retained.log; done
+      - name: Hash backend evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go6
+          cd qualification/go6
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go6-backend-evidence
+          path: qualification/go6/
+  browser:
+    if: ${{ !contains(github.event.head_commit.message, '[backend-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build actual candidate frontend and Chromium fixture
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/go6
+          git rev-parse HEAD | tee ../../qualification/go6/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.1
+          npm run build 2>&1 | tee ../../qualification/go6/web-build.log
+          npx playwright install --with-deps chromium
+      - name: Independent authenticated Chromium contexts on real PostgreSQL service
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration,go6_acceptance -count=1 -v -run '^TestGO6AuthenticatedBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go6/browser.log
+          grep -q '^--- PASS: TestGO6AuthenticatedBrowser ' qualification/go6/browser.log
+          for scenario in public-human-match private-invited-handicap-byo-yomi mixed-human-medium-bot; do grep -q "$scenario" qualification/go6/browser.log; done
+      - name: Hash Chromium evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go6
+          cd qualification/go6
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go6-chromium-evidence
+          path: qualification/go6/

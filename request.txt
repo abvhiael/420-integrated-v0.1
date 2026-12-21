@@ -1,1 +1,1 @@
-GO-10 candidate 8afc80f7f744e959e80157af77e665a2d89a4e6f — focused release gate qualification only.
+GO-10 merged candidate 98eefe325a352be4094ae2b9cf8f1ef5390e9f85 — publish independently playable local title, preserve online disable until database available.

@@ -1,0 +1,26 @@
+{
+  "qualified_head": "95a4fb63ebbc5105fd0587e54caabfa3d50bc7fc",
+  "runs": [
+    {
+      "run_id": 50914593536,
+      "job_id": 157167693986,
+      "artifact_id": 17486462180,
+      "head": "59bb125e9bdc80ec260a3604878a29781976796d",
+      "sha256": "d34ca77dbe2aa029c0189e9de058933bf79ded8c28e48301c20ab522976e0eb1",
+      "internal_checksums": 4,
+      "focused_tests": 4,
+      "status": "PASS"
+    },
+    {
+      "run_id": 50915138344,
+      "job_id": 157169538478,
+      "artifact_id": 17488060826,
+      "head": "95a4fb63ebbc5105fd0587e54caabfa3d50bc7fc",
+      "sha256": "24114423bf44b1b436387ce310840dfe5627fdcdc2b3cd2ea22b741421e81ebd",
+      "internal_checksums": 4,
+      "focused_tests": 4,
+      "status": "PASS"
+    }
+  ],
+  "scope": "SS-03 actual central 420ID HTTP and PostgreSQL integration, profile and consented wallet status, publication; no live deployment"
+}

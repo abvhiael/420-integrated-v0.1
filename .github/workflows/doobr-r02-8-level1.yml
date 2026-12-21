@@ -44,19 +44,42 @@ jobs:
         run: |
           python3 -m py_compile doobr/navigation.py doobr/tracking.py doobr/storage/tests/test_tracking.py doobr/auth.py
           python3 -m unittest discover -s doobr/storage/tests -p test_tracking.py -v
-      - name: Install PostgreSQL client
-        run: python3 -m pip install 'psycopg[binary]==3.2.4'
-      - name: Apply all R02 migrations
+      - name: Install scoped PostgreSQL dependencies
+        run: python -m pip install 'psycopg[binary]==3.2.4'
+      - name: Certificate-verified PostgreSQL and SCRAM channel binding
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          for num in 0001_initial 0002_identity 0003_retailer 0004_courier 0005_presence 0006_order_commands 0007_dispatch 0008_tracking; do
-            psql -v ON_ERROR_STOP=1 -f "doobr/storage/migrations/${num}.up.sql"
-          done
-      - name: Validate location tables forced RLS
-        run: |
-          psql -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='doobr_private' AND c.relname IN ('location_permissions','location_samples') AND c.relrowsecurity AND c.relforcerowsecurity)<>2 THEN RAISE EXCEPTION 'location RLS absent'; END IF; END \$\$;"
-      - name: Verify real tracking grant sample revocation lifecycle
-        run: python3 -m unittest discover -s doobr/storage/tests -p test_pg_tracking.py -v
-      - name: Verify final SHA
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/lifecycle-tls"
+          cd "$RUNNER_TEMP/lifecycle-tls"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout server.key -out server.crt
+          chmod 600 server.key
+          docker cp server.crt "$PG_CONTAINER:/var/lib/postgresql/data/server.crt"
+          docker cp server.key "$PG_CONTAINER:/var/lib/postgresql/data/server.key"
+          docker exec -u root "$PG_CONTAINER" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root "$PG_CONTAINER" chmod 600 /var/lib/postgresql/data/server.key
+          python - <<'PY'
+          import psycopg, os, time
+          dsn="host=localhost port=5432 dbname=doobr_r02_8 user=postgres password=ci-only-password connect_timeout=10"
+          with psycopg.connect(dsn,autocommit=True) as db:
+              db.execute("ALTER SYSTEM SET ssl = 'on'")
+              db.execute("SELECT pg_reload_conf()")
+          secure=dsn+" sslmode=verify-full sslrootcert="+os.environ["RUNNER_TEMP"]+"/lifecycle-tls/server.crt channel_binding=require"
+          for i in range(20):
+              try:
+                  with psycopg.connect(secure) as db:
+                      assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)
+                  break
+              except psycopg.OperationalError:
+                  if i==19: raise
+                  time.sleep(1)
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("DOOBR_LIFECYCLE_TEST_ADMIN_DSN="+secure+"\n")
+          PY
+      - name: Canonical schema and historical tracking regression
+        run: python -m unittest discover -s doobr/storage/tests -p 'test_pg_tracking.py' -v
+      - name: Exact SHA after
         env:
           EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED"

@@ -324,7 +324,7 @@ function deferClassicRoomRender(){
  const form=root.querySelector('[data-classic-room-create]');
  if(classicRoomsController?.state?.status!=='ready')return false;
  const room=classicRoomsController.state.selected;
- const detail=['rollin-stoned','hearts'].includes(room?.gameId)&&roomRoute().roomId===room.id&&root.querySelector('[data-classic-room-action]');
+ const detail=['rollin-stoned','hearts','go'].includes(room?.gameId)&&roomRoute().roomId===room.id&&root.querySelector('[data-classic-room-action],[data-go-room-start]');
  if(!detail&&(!form||form.dataset.draftRoute!==window.location.pathname))return false;
  if(performance.now()>=classicRoomInteractionUntil)return false;
  clearTimeout(classicRoomDeferredRender);classicRoomDeferredRender=setTimeout(()=>{classicRoomDeferredRender=null;renderCurrent();},Math.max(1,classicRoomInteractionUntil-performance.now()+10));
@@ -373,8 +373,8 @@ if(nextRoomForm){
  nextRoomForm.addEventListener('change',captureClassicRoomDraft,true);
 }
 // Keep the room action target stable through pointer/keyboard submission.
-if(['rollin-stoned','hearts'].includes(classicRoomsController?.state?.selected?.gameId)){
- for(const action of root.querySelectorAll('[data-classic-room-action]')){
+if(['rollin-stoned','hearts','go'].includes(classicRoomsController?.state?.selected?.gameId)){
+ for(const action of root.querySelectorAll('[data-classic-room-action],[data-go-room-start]')){
   const protect=()=>{classicRoomInteractionUntil=performance.now()+1500;};
   action.addEventListener('pointerdown',protect,true);
   action.addEventListener('keydown',protect,true);

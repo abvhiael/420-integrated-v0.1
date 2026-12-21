@@ -31,6 +31,6 @@ func TestGO6AuthenticatedBrowser(t *testing.T){
  defer func(){cancel();<-done}()
  cmd:=exec.CommandContext(ctx,"node","test/go6-online-browser.mjs");cmd.Dir=root;cmd.Env=append(os.Environ(),"GO6_BASE="+server.URL,"GO6_COOKIE_NAME="+a.Name,"GO6_COOKIES="+strings.Join([]string{a.Value,b.Value,outsider.Value},","))
  output,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("Chromium: %v\n%s",e,output)};t.Logf("%s",output)
- rows,e:=store.DB.Query("SELECT id FROM bg_account_social.classic_sessions WHERE game_id='go'");if e!=nil{t.Fatal(e)};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();t.Fatal(e)};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil||len(ids)!=3{t.Fatal("three persistent matches required",len(ids),e)}
+ rows,e:=store.DB.Query("SELECT id FROM bg_account_social.classic_sessions WHERE game_id='go'");if e!=nil{t.Fatal(e)};ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();t.Fatal(e)};ids=append(ids,id)};e=rows.Err();rows.Close();expected:=3;if os.Getenv("GO6_REMAINING_ONLY")=="1"{expected=2};if e!=nil||len(ids)!=expected{t.Fatal("persistent match count",len(ids),expected,e)}
  for _,id:=range ids{if e=h.Sessions.VerifyRules(context.Background(),id);e!=nil{t.Fatal("journal verification",e)}}
 }

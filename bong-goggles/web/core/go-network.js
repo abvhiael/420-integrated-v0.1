@@ -55,11 +55,40 @@ export function mountGoNetwork(root,host,id,{win=window,fetchImpl=fetch}={}){
  return ()=>{disposed=true;win.clearTimeout(timer);win.clearInterval(tick);win.removeEventListener('offline',offline);win.removeEventListener('online',refresh);chat?.destroy()};
 }
 let mounted=null,sessionKey=null,dispose=null;
+// Room-scoped draft survives presence/event polling that replaces the form.
+let startDraft=null,startPending=null;
 const onlineKey=win=>win.location.pathname.replace(/\/+$/,'')==='/games/go/play'?new URLSearchParams(win.location.search).get('session'):null;
 export function preserveGoOnline(root,win,enabled){return enabled&&onlineKey(win)!==null&&onlineKey(win)===sessionKey&&mounted?.isConnected&&root.contains(mounted)}
 export function bindGoOnline(root,win=window,{enabled=false}={}){
  const key=onlineKey(win),host=key!==null?root.querySelector('[data-go-tabletop]'):null;
  if(host!==mounted||key!==sessionKey){dispose?.();dispose=null;mounted=host;sessionKey=key;if(host){if(!enabled||!isSubjectID(key))host.textContent='Online Go is not available. Sign in with 420ID on an enabled deployment.';else dispose=mountGoNetwork(root,host,key,{win})}}
- const form=root.querySelector('[data-go-room-start]');if(enabled&&form&&!form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',async e=>{e.preventDefault();const roomId=win.location.pathname.split('/').at(-1);if(!isSubjectID(roomId))return;const button=form.querySelector('button');button.disabled=true;try{const clockProfile=form.elements.namedItem('clockProfile').value,r=await createAccountSocialClient({enabled:true}).request('/v1/classic-sessions',{method:'POST',body:{roomId,clockProfile}}),s=r.data?.session;if(r.status!==201||!safe(r)||s?.gameId!=='go'||s.roomId!==roomId||!isSubjectID(s.id))throw Error();win.location.assign('/games/go/play?session='+s.id)}catch{form.querySelector('[role=status]').textContent='Start not confirmed. Refresh room before retrying.'}finally{button.disabled=false}})}
+ const roomId=win.location.pathname.split('/').at(-1);
+ if(startDraft?.roomId!==roomId||!enabled)startDraft=null;
+ const form=root.querySelector('[data-go-room-start]');
+ if(enabled&&form&&isSubjectID(roomId)&&!form.dataset.bound){
+  form.dataset.bound='true';
+  const select=form.elements.namedItem('clockProfile'),button=form.querySelector('button');
+  const allowed=p=>p==='untimed'||Object.hasOwn(profiles,p);
+  if(startDraft&&allowed(startDraft.profile))select.value=startDraft.profile;
+  const capture=()=>{if(allowed(select.value))startDraft={roomId,profile:select.value}};
+  select.addEventListener('input',capture);select.addEventListener('change',capture);
+  button.disabled=select.disabled=startPending===roomId;
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(startPending!==null||win.location.pathname.split('/').at(-1)!==roomId||!allowed(select.value))return;
+   capture();const clockProfile=startDraft.profile;
+   startPending=roomId;button.disabled=select.disabled=true;
+   try{
+    const r=await createAccountSocialClient({enabled:true}).request('/v1/classic-sessions',{method:'POST',body:{roomId,clockProfile}}),s=r.data?.session;
+    if(r.status!==201||!safe(r)||s?.gameId!=='go'||s.roomId!==roomId||!isSubjectID(s.id)||(s.privateView?.timing?.profile??'untimed')!==clockProfile)throw Error('Start profile not confirmed');
+    if(win.location.pathname.split('/').at(-1)===roomId){startDraft=null;win.location.assign('/games/go/play?session='+s.id)}
+   }catch{
+    const live=root.querySelector('[data-go-room-start] [role=status]');if(win.location.pathname.split('/').at(-1)===roomId&&live)live.textContent='Start or clock profile not confirmed. Refresh room before retrying.';
+   }finally{
+    startPending=null;
+    if(win.location.pathname.split('/').at(-1)===roomId){const live=root.querySelector('[data-go-room-start]');if(live){live.querySelector('button').disabled=false;live.elements.namedItem('clockProfile').disabled=false}}
+   }
+  })
+ }
  return key!==null;
 }

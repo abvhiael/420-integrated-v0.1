@@ -37,14 +37,19 @@ def tree():
     (OUT/"hierarchy-error.txt").write_text(last_error[-1500:])
     raise AssertionError("Android accessibility hierarchy unavailable after 8 bounded attempts: "+last_error[-200:])
 
-def locate(label):
+def locate(label, scroll=False):
     # A missing target is NOT a transport failure. We never manufacture a node.
-    for attempt in range(4):
+    for attempt in range(14 if scroll else 4):
         root=tree()
         for node in root.iter("node"):
             if label in node.attrib.get("text","") or label in node.attrib.get("content-desc",""):
-                return node
-        time.sleep(2)
+                bounds=[int(n) for n in re.findall(r'\d+',node.attrib.get('bounds',''))]
+                if len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]>bounds[1]: return node
+        if scroll:
+            size=re.findall(r'(\d+)x(\d+)',adb('shell','wm','size'))[-1]
+            width,height=map(int,size)
+            adb('shell','input','swipe',str(width//2),str(int(height*.82)),str(width//2),str(int(height*.23)),'360')
+        time.sleep(1)
     print("UI_HIERARCHY_DIAGNOSTIC", (OUT/"screen.xml").read_text(errors="replace")[:12000], flush=True)
     try:
         (OUT/"android-logcat.txt").write_text(adb("logcat","-d","-t","600","ReactNativeJS:V","ReactNative:V","Expo:V","AndroidRuntime:E","*:S"))
@@ -53,15 +58,15 @@ def locate(label):
     capture("missing-"+re.sub(r"[^a-z0-9]+","-",label.lower())[:50])
     raise AssertionError(f"Expected UI node absent after UI readiness window: {label}")
 
-def tap(label):
-    bounds=locate(label).attrib.get("bounds","")
+def tap(label, scroll=False):
+    bounds=locate(label,scroll).attrib.get("bounds","")
     numbers=[int(n) for n in re.findall(r"\d+",bounds)]
     assert len(numbers)==4, (label,bounds)
     adb("shell","input","tap",str((numbers[0]+numbers[2])//2),str((numbers[1]+numbers[3])//2))
     time.sleep(2)
 
-def visible(label):
-    locate(label)
+def visible(label, scroll=False):
+    locate(label,scroll)
 
 def capture(name):
     with open(OUT/f"{name}.png","wb") as f:
@@ -78,27 +83,12 @@ capture("welcome")
 tap("Open rider preview")
 visible("Your ride")
 visible("NONPRODUCTION PREVIEW — booking, payment and dispatch disabled until authorized services are connected.")
-visible("No confirmed trip")
-for _ in range(4):
-    try:
-        payment_node=locate("Request payment intent with explicit consent")
-        assert payment_node.attrib.get("enabled")=="false", "Payment intent unexpectedly enabled without an authorized trip"
-        visible("No verified payment status")
-        break
-    except AssertionError as e:
-        if "unexpectedly enabled" in str(e): raise
-        adb("shell","input","swipe","480","1600","480","420","300")
-else:
-    raise AssertionError("Financial denial UI not found")
+visible("No confirmed trip",scroll=True)
+payment_node=locate("Request payment intent with explicit consent",scroll=True)
+assert payment_node.attrib.get("enabled")=="false", "Payment intent unexpectedly enabled without an authorized trip"
+visible("No verified payment status",scroll=True)
 capture("rider-denied")
-for _ in range(5):
-    try:
-        tap("Return to role selection")
-        break
-    except AssertionError:
-        adb("shell","input","swipe","480","1600","480","400","350")
-else:
-    raise AssertionError("Return to role selection could not be reached")
+tap("Return to role selection",scroll=True)
 tap("Open driver preview")
 visible("Driver workspace")
 visible("Unverified — cannot drive")

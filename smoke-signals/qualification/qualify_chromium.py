@@ -22,7 +22,7 @@ def qualify(dist, evidence):
                     page.on("pageerror",lambda error:errors.append(str(error)))
                     page.on("requestfailed",lambda request:failed.append(request.url))
                     page.on("response",lambda response:bad.append(response.url) if response.status>=400 else None)
-                    page.goto(f"http://127.0.0.1:{server.server_port}/",wait_until="networkidle")
+                    page.goto(f"http://127.0.0.1:{server.server_port}/foundation.html",wait_until="networkidle")
                     expect(page.get_by_role("heading",name="SmokeSignals")).to_be_visible()
                     expect(page.get_by_role("img",name="Smoke Signals by 420Integrated")).to_be_visible()
                     expect(page.get_by_role("button",name="Post")).to_be_disabled()

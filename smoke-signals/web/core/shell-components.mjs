@@ -1,0 +1,26 @@
+import {navigationAsset} from "./design-system.mjs";
+import {href,PAGES,TABS} from "./routes.mjs";
+export function el(doc,tag,cls="",text){const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
+export function image(doc,path,{alt="",width=24,height=24,lazy=false}={}){const n=el(doc,"img");n.src="assets/"+path;n.alt=alt;n.width=width;n.height=height;n.decoding="async";if(lazy)n.loading="lazy";return n;}
+export function link(doc,page,label,options={}){const a=el(doc,"a",options.cls||"",label);a.href=href(page,options);return a;}
+export function navigation(doc,root,page,mobile=false){
+ const active=page==="detail"?"home":page;const items=mobile?TABS:[...TABS,"messages","bookmarks","communities","rewards","settings"];
+ root.replaceChildren(...items.map(key=>{const a=link(doc,key,PAGES[key],{cls:"nav-link"+(active===key?" current":"")});if(active===key)a.setAttribute("aria-current","page");if(TABS.includes(key))a.prepend(image(doc,navigationAsset(key,active===key).replace(/^assets\//,""),{width:26,height:26}));return a;}));
+}
+export function avatar(doc,initial){const a=el(doc,"span","avatar",initial);a.setAttribute("aria-hidden","true");return a;}
+export function mediaContainer(doc,media){const figure=el(doc,"figure","media-frame");const pic=image(doc,media.path,{alt:media.alt,width:media.width,height:media.height,lazy:true});figure.append(pic,el(doc,"figcaption","",media.caption));return figure;}
+export function postCard(doc,post){
+ const article=el(doc,"article","post-card");article.setAttribute("aria-label","Example signal by "+post.author);
+ const head=el(doc,"div","post-head");head.append(avatar(doc,post.initial));const who=el(doc,"div","post-who");who.append(el(doc,"strong","",post.author),el(doc,"span","post-meta",post.handle+" · "+post.time));head.append(who,link(doc,"detail","Open",{id:post.id,cls:"post-open"}));
+ const body=el(doc,"div","post-body");body.append(el(doc,"p","",post.body));const tags=el(doc,"div","post-tags");for(const t of post.tags)tags.append(link(doc,"explore",t,{query:t,cls:"inline-tag"}));body.append(tags);if(post.media)body.append(mediaContainer(doc,post.media));
+ const actions=el(doc,"div","post-actions");for(const [name,asset,key] of [["Replies","reply.png","replies"],["Reposts","repost.png","reposts"],["Likes","like-outline.png","likes"],["Views","analytics.png","views"],["Bookmark","bookmark.png",null]]){const item=el(doc,"span","post-stat");item.setAttribute("aria-label",name+(key?": "+post[key]:" unavailable in preview"));item.append(image(doc,"feed/"+asset,{width:21,height:21}),el(doc,"span","",key?post[key]:"Save"));actions.append(item);}
+ article.append(head,body,actions);return article;
+}
+export function composer(doc,draft,onDraft){
+ const section=el(doc,"section","composer");section.setAttribute("aria-label","Signal composer");const label=el(doc,"label","","What's on your mind?");label.htmlFor="signal-draft";const input=el(doc,"textarea");input.id="signal-draft";input.maxLength=2000;input.rows=3;input.placeholder="Send a signal…";input.value=draft;const info=el(doc,"div","composer-info");const count=el(doc,"span","",draft.length+" / 2000");count.id="draft-count";input.setAttribute("aria-describedby","draft-count composer-note");input.addEventListener("input",()=>{count.textContent=input.value.length+" / 2000";onDraft(input.value);});const actions=el(doc,"div","composer-actions");for(const [label,path] of [["Add image","image-upload.png"],["Add GIF","gif.png"]]){const b=el(doc,"button","icon-button");b.type="button";b.disabled=true;b.setAttribute("aria-label",label+" — unavailable before media integration");b.append(image(doc,"composer/"+path,{width:25,height:25}));actions.append(b);}const post=el(doc,"button","post-button","Post");post.type="button";post.disabled=true;actions.append(post);info.append(count,actions);const note=el(doc,"p","muted","Draft preview only. Posting and uploads activate in later phases.");note.id="composer-note";section.append(label,input,info,note);return section;
+}
+export function statePanel(doc,state,onRetry){
+ const config={loading:["Loading signals","Waiting for the feed…"],empty:["No signals yet","New publications will appear here when available."],error:["Couldn't load signals","The feed could not be loaded."],offline:["You're offline","Reconnect to refresh the feed."],disconnected:["Service disconnected","Live services are not connected to this preview."]};
+ const [title,desc]=config[state]||config.disconnected;const n=el(doc,"section","state-panel");n.setAttribute("role",state==="error"?"alert":"status");if(state==="loading")n.setAttribute("aria-busy","true");n.append(el(doc,"h2","",title),el(doc,"p","",desc));if(["error","offline","disconnected"].includes(state)){const b=el(doc,"button","ss-button","Retry");b.type="button";b.addEventListener("click",onRetry);n.append(b);}return n;
+}
+export function trending(doc,root,tags){const section=el(doc,"section","trending");const h=el(doc,"h2","trend-heading","Trending signals");section.append(h);const list=el(doc,"div","trends");for(const tag of tags){const a=link(doc,"explore",tag,{query:tag,cls:"trend-chip"});list.append(a);}section.append(list,el(doc,"p","muted","Example topics · not live trends"));root.replaceChildren(section);}

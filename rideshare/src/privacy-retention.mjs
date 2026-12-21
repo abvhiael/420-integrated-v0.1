@@ -49,7 +49,7 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:privacy:'+p.subject+':'+input.commandId]);
    const digest=hash({requestId,action,input});
    const prior=(await c.query('SELECT request_hash,request_id,response FROM liftd.privacy_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
-   if(prior){if(prior.request_hash!==digest||prior.request_id!==requestId)fail('PRIVACY_REPLAY_CONFLICT');await permit(token,tripId,'privacy.'+action,p);return prior.response}
+   if(prior){if(prior.request_hash!==digest||prior.request_id!==requestId)fail('PRIVACY_REPLAY_CONFLICT');const fresh=await permit(token,tripId,'privacy.'+action,p);if(owner&&action!=='request'){const row=(await c.query('SELECT * FROM liftd.privacy_requests WHERE request_id=$1',[requestId])).rows[0];await owner.authorize(fresh,{tripId,requestId,action,subjectRef:row.subject_id,revision:input.expectedRevision,commandId:input.commandId,requestType:row.request_type})}return prior.response}
    await lockPrivacy(c);
    let row=(await c.query('SELECT * FROM liftd.privacy_requests WHERE request_id=$1 FOR UPDATE',[requestId])).rows[0];const time=now();
    if(action==='request'){
@@ -85,7 +85,8 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
     await c.query('UPDATE liftd.privacy_requests SET status=$1,revision=revision+1,resolved_at=$2,reason=$3,outcome_digest=$4 WHERE request_id=$5',[state,['FULFILLED','DENIED'].includes(state)?time:null,reason,digest,requestId]);
     row={...row,status:state,revision:Number(row.revision)+1,reason,outcome_digest:digest};
    }
-   await permit(token,tripId,'privacy.'+action,p);
+   const fresh=await permit(token,tripId,'privacy.'+action,p);
+   if(owner&&action!=='request')await owner.authorize(fresh,{tripId,requestId,action,subjectRef:row.subject_id,revision:input.expectedRevision,commandId:input.commandId,requestType:row.request_type});
    await c.query('INSERT INTO liftd.privacy_events(request_id,revision,action,actor_id,event_digest,recorded_at) VALUES($1,$2,$3,$4,$5,$6)',[requestId,row.revision,action,p.subject,hash({action,requestId,input}),time]);
    const result=view(row);
    await c.query('INSERT INTO liftd.privacy_commands(actor_id,command_id,request_id,request_hash,response) VALUES($1,$2,$3,$4,$5)',[p.subject,input.commandId,requestId,digest,result]);
@@ -93,6 +94,17 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
   })
  }
  return Object.freeze({
+  async legalHold(token,tripId,input){
+   record(input,['holdId','action','reviewDue']);if(!owner||!id(tripId)||!id(input.holdId)||!['place','release'].includes(input.action)||!Number.isSafeInteger(input.reviewDue)||input.reviewDue<=now())fail('PRIVACY_HOLD_DENIED',403);
+   return run(async c=>{await lockPrivacy(c);const p=await permit(token,tripId,'privacy.hold');const t=await trip(c,tripId,p);if(p.role!=='operator'||[t.riderId,t.driverId].includes(p.subject))fail('PRIVACY_HOLD_DENIED',403);
+    const binding={tripId,...input,principal:{subject:p.subject,accountId:p.accountId,sessionId:p.sessionId,deviceId:p.deviceId,recoveryEpoch:p.recoveryEpoch,tokenDigest:p.tokenDigest}};
+    const proof=await owner.hold(binding);if([p.subject,p.accountId,t.riderId,t.driverId].includes(proof.legalApprover)||[p.subject,p.accountId,t.riderId,t.driverId].includes(proof.privacyApprover))fail('PRIVACY_HOLD_DENIED',403);
+    const prior=(await c.query('SELECT * FROM liftd.privacy_legal_holds WHERE hold_id=$1 FOR UPDATE',[input.holdId])).rows[0];
+    if(input.action==='place'){if(prior)fail('PRIVACY_HOLD_CONFLICT');await c.query('INSERT INTO liftd.privacy_legal_holds(hold_id,trip_id,policy_digest,approval_digest,review_due) VALUES($1,$2,$3,$4,$5)',[input.holdId,tripId,proof.policyDigest,proof.approvalDigest,input.reviewDue])}
+    else{if(!prior||prior.trip_id!==tripId||prior.released_at!==null||Number(prior.review_due)!==input.reviewDue||prior.policy_digest!==proof.policyDigest||prior.approval_digest===proof.approvalDigest)fail('PRIVACY_HOLD_CONFLICT');await c.query('UPDATE liftd.privacy_legal_holds SET released_at=$2,release_digest=$3 WHERE hold_id=$1',[input.holdId,now(),proof.approvalDigest])}
+    await permit(token,tripId,'privacy.hold',p);const fresh=await owner.hold(binding);if(fresh.approvalDigest!==proof.approvalDigest)fail('PRIVACY_HOLD_DENIED',403);return {holdId:input.holdId,tripId,status:input.action==='place'?'HELD':'RELEASED'}
+   })
+  },
   request:(token,requestId,input)=>mutate(token,requestId,'request',input),
   fulfill:(token,requestId,input)=>mutate(token,requestId,'fulfill',input),
   hold:(token,requestId,input)=>mutate(token,requestId,'hold',input),

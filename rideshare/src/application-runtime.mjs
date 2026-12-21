@@ -1,3 +1,4 @@
+import {writeOperationalCode} from './privacy-telemetry.mjs';
 import {bearerPattern} from './auth.mjs';
 import {createServer} from 'node:http';
 import {createDatabasePool} from './postgres-store.mjs';
@@ -23,7 +24,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  const sockets=new Set();
  let dispatchHealthy=true,privacyHealthy=true,stopping=false,inflight=null,timer=null;
  const hasWorker=typeof application.runDispatchExpiry==='function';
- async function sweep(){const results=await Promise.allSettled([application.runDispatchExpiry(),...(application.runPrivacyRetention?[application.runPrivacyRetention()]:[])]);dispatchHealthy=results[0].status==='fulfilled'&&results[0].value?.busy!==true;privacyHealthy=!results[1]||results[1].status==='fulfilled';if(!dispatchHealthy)process.stderr.write('LIFTD_DISPATCH_EXPIRY_INCOMPLETE\n');if(!privacyHealthy)process.stderr.write('LIFTD_PRIVACY_RETENTION_INCOMPLETE\n')}
+ async function sweep(){const results=await Promise.allSettled([application.runDispatchExpiry(),...(application.runPrivacyRetention?[application.runPrivacyRetention()]:[])]);dispatchHealthy=results[0].status==='fulfilled'&&results[0].value?.busy!==true;privacyHealthy=!results[1]||results[1].status==='fulfilled';if(!dispatchHealthy)writeOperationalCode('LIFTD_DISPATCH_EXPIRY_INCOMPLETE');if(!privacyHealthy)writeOperationalCode('LIFTD_PRIVACY_RETENTION_INCOMPLETE')}
  const schedule=()=>{if(hasWorker&&!stopping)timer=setTimeout(()=>{inflight=sweep().finally(()=>{inflight=null;schedule()})},dispatchIntervalMs)};
  const server=createServer({maxHeaderSize:40960,connectionsCheckingInterval:1000},async(req,res)=>{
   const send=(status,body,headers)=>json(res,status,body,headers);

@@ -45,6 +45,7 @@ import {createSupportCaseService} from './support-cases.mjs';
 import {createReviewService} from './reviews.mjs';
 import {createFraudService} from './fraud.mjs';
 import {createEconomicReconciliationService} from './economic-reconciliation.mjs';
+import {emitPrivacyMetric} from './privacy-telemetry.mjs';
 import {createPrivacyOwner} from './privacy-owner.mjs';
 import {createPrivacyWorker} from './privacy-worker.mjs';
 import {createPrivacyService} from './privacy-retention.mjs';
@@ -94,7 +95,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   if(!ownerIdentity||!registry||[...Object.values(a.providers),a.safetyOperations?.provider].filter(Boolean).some(v=>v.credential===p.provider.credential||new URL(v.endpoint).origin===new URL(p.provider.endpoint).origin)||[a.safetyOperations?.publicKey,a.disputes?.reputation?.publicKey].includes(p.publicKey))fail();
   privacyClient=createProviderClient(p.provider,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});
   privacyOwner=createPrivacyOwner({call:privacyClient.call,publicKey:p.publicKey,release,requiredProviders:p.requiredProviders,providerKeys:p.providerKeys,clock});
-  privacyWorker=createPrivacyWorker({pool,owner:privacyOwner,clock,intervalSeconds:p.intervalSeconds});
+  privacyWorker=createPrivacyWorker({pool,owner:privacyOwner,clock,intervalSeconds:p.intervalSeconds,emit:emitPrivacyMetric});
  }
  if(a.safetyOperations){
   if(!ownerIdentity||!registry||[a.communications?.messenger?.publicKey,a.communications?.notifications?.publicKey,a.disputes?.reputation?.publicKey].includes(a.safetyOperations.publicKey)||Object.values(a.providers).some(p=>p.credential===a.safetyOperations.provider.credential||new URL(p.endpoint).origin===new URL(a.safetyOperations.provider.endpoint).origin))fail();
@@ -176,6 +177,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const actual=createHttpHandler(...HANDLER_DEPENDENCIES.map(n=>services[n]));
  async function handleProtected(request){
   const path=new URL(request.url).pathname;
+  if(/^\/v1\/rideshare\/privacy\/legal-holds\/[A-Za-z0-9_-]{1,128}$/.test(path)){try{const auth=request.headers.get('authorization')??'';if(!privacyOwner||request.method!=='POST'||!bearerPattern.test(auth)||request.headers.get('content-type')!=='application/json')return reply(403,'PRIVACY_HOLD_DENIED');const body=await request.json();return Response.json(await privacy.legalHold(auth.slice(7),path.split('/').at(-1),body),{headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}})}catch(e){return reply(e instanceof AuthError?e.status:503,'PRIVACY_HOLD_DENIED')}}
   if(path.startsWith('/v1/rideshare/operations/'))return safetyOps?safetyOps.handle(request):reply(503,'SAFETY_OWNER_NOT_ADMITTED');
   // No trip creation or financial write path may be enabled through the isolated composition.
   // Read-only payment projections and safe existing trip recovery remain subject to canonical auth.

@@ -10,7 +10,8 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
  const tx=async fn=>{const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL lock_timeout='3s'");await c.query("SET LOCAL statement_timeout='10s'");const v=await fn(c);await c.query('COMMIT');return v}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}};
  const alert=async(c,code,count)=>{if(count>0)await c.query('INSERT INTO liftd.privacy_alerts(alert_id,code,count,next_attempt) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[digest({code,window:Math.floor(now()/intervalSeconds)}),code,Math.min(1000000,count),now()])};
  async function processJobs(c){
-  const rows=(await c.query('SELECT j.*,t.binding_hash FROM liftd.privacy_erasure_jobs j JOIN liftd.privacy_tombstones t USING(route_ref) WHERE j.receipt IS NULL AND j.next_attempt<=$1 ORDER BY j.next_attempt,j.route_ref LIMIT 10 FOR UPDATE OF j SKIP LOCKED',[now()])).rows;
+  await lockPrivacy(c);
+  const rows=(await c.query('SELECT j.*,t.binding_hash FROM liftd.privacy_erasure_jobs j JOIN liftd.privacy_tombstones t USING(route_ref) JOIN liftd.private_locations l USING(route_ref) WHERE NOT liftd.privacy_is_protected(l.trip_id) AND j.receipt IS NULL AND j.next_attempt<=$1 ORDER BY j.next_attempt,j.route_ref LIMIT 10 FOR UPDATE OF j SKIP LOCKED',[now()])).rows;
   let pending=0;
   for(const r of rows){try{const v=await owner.erasure({routeRef:r.route_ref,bindingHash:r.binding_hash,subjectRef:r.subject_ref,requestRef:r.request_ref});if(!v.allErased)throw Error('HELD');await c.query('UPDATE liftd.privacy_erasure_jobs SET receipt=$2,attempts=attempts+1 WHERE route_ref=$1',[r.route_ref,v])}catch{pending++;await c.query('UPDATE liftd.privacy_erasure_jobs SET attempts=attempts+1,next_attempt=$2 WHERE route_ref=$1',[r.route_ref,now()+Math.min(3600,2**Math.min(12,Number(r.attempts)+1))])}}
   if(pending)await alert(c,'PRIVACY_ERASURE_PENDING',pending);
@@ -42,7 +43,7 @@ export function createPrivacyWorker({pool,owner,clock=()=>Math.floor(Date.now()/
   for(;;){const rows=(await pool.query('SELECT route_ref FROM liftd.private_locations WHERE route_ref>$1 ORDER BY route_ref LIMIT 100',[cursor])).rows;if(!rows.length)break;
    for(const x of rows){await tx(async c=>{await lockPrivacy(c);const row=(await c.query('SELECT * FROM liftd.private_locations WHERE route_ref=$1 FOR UPDATE',[x.route_ref])).rows[0];const b={routeRef:row.route_ref,bindingHash:digest(routeBinding(row))};const v=await owner.status(b);
     if(v.erased&&!row.tombstoned){await eraseLocation(c,row,{owner,now:now(),requestRef:'restore_'+b.bindingHash,restoring:true});count++}
-    else if(row.tombstoned&&!v.erased){await eraseLocation(c,row,{owner,now:now(),requestRef:'historical_'+b.bindingHash,restoring:true})}
+    else if(row.tombstoned){await eraseLocation(c,row,{owner,now:now(),requestRef:'historical_'+b.bindingHash,restoring:true})}
    });cursor=x.route_ref}
   }return {reconciled:true,tombstonesRestored:count};
  }

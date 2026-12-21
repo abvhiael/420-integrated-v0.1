@@ -1,4 +1,4 @@
-import {eraseExpiredLocations} from './privacy-erasure.mjs';
+import {eraseExpiredLocations,digest,routeBinding} from './privacy-erasure.mjs';
 import {randomBytes, createHash,createHmac,createCipheriv,createDecipheriv} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier} from './auth.mjs';
 import {canonical} from './canonical.mjs';
@@ -67,6 +67,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
   if(!pinned.has(activeKey)||[...pinned].some(([key,value])=>!id(key)||value.length!==32)) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
   const aad=row=>Buffer.from(canonical({routeRef:row.route_ref,riderId:row.rider_id,accountId:row.account_id,expiresAt:Number(row.expires_at)}));
   const alive=row=>{const now=clock();if(!integer(now)||!row||row.tombstoned||!row.sealed||Number(row.expires_at)<=now) fail('LOCATION_EXPIRED');};
+  async function verifyLive(row){alive(row);if(privacyOwner&&(await privacyOwner.status({routeRef:row.route_ref,bindingHash:digest(routeBinding(row))})).erased)fail('LOCATION_EXPIRED');}
   function decrypt(row) {
     alive(row);
     try {
@@ -84,6 +85,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
     async existingRouteRef(principal,commandId,payload){
       const prior=(await pool.query('SELECT * FROM liftd.private_locations WHERE rider_id=$1 AND command_id=$2',[principal.subject,commandId])).rows[0];
       if(!prior)return createHmac('sha256',pinned.get(activeKey)).update(canonical(['liftd-location-route-ref-v1',principal.subject,principal.accountId,commandId])).digest('base64url');
+      await verifyLive(prior);
       if(prior.account_id!==principal.accountId||canonical(decrypt(prior))!==canonical(payload))fail('IDEMPOTENCY_CONFLICT',409);
       return prior.route_ref;
     },
@@ -96,6 +98,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
         await guard();
         const prior=(await client.query('SELECT * FROM liftd.private_locations WHERE rider_id=$1 AND command_id=$2 FOR UPDATE',[principal.subject,commandId])).rows[0];
         if(prior) {
+          await verifyLive(prior);
           if(prior.account_id!==principal.accountId||canonical(decrypt(prior))!==canonical(payload)) fail('IDEMPOTENCY_CONFLICT',409);
           requireSameRoute(prior,{descriptor});await guard();await client.query('COMMIT');return Object.freeze({...prior.descriptor,expiresAt:Number(prior.expires_at)});
         }
@@ -112,22 +115,22 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
       finally{client?.release();}
     },
     async bind(client,trip,principal) {
-      const row=await rowFor(trip.routeRef,client,true);alive(row);
+      const row=await rowFor(trip.routeRef,client,true);await verifyLive(row);
       if(row.rider_id!==principal.subject||row.account_id!==principal.accountId||(row.trip_id&&row.trip_id!==trip.id)) fail('LOCATION_SCOPE_DENIED');
       if(verifyRoute){const result=await verifyRoute(row.route_ref,row.rider_id,decrypt(row));requireSameRoute(row,result);if(clock()>=result.scope.expiresAt)fail('LOCATION_EXPIRED');alive(row);}
       await client.query('UPDATE liftd.private_locations SET trip_id=$1 WHERE route_ref=$2',[trip.id,trip.routeRef]);
     },
     async owned(routeRef,principal,trip) {
-      const row=await rowFor(routeRef);alive(row);
+      const row=await rowFor(routeRef);await verifyLive(row);
       const rider=principal.role==='rider'&&principal.subject===row.rider_id&&principal.accountId===row.account_id;
       const driver=principal.role==='driver'&&trip&&trip.id===row.trip_id&&trip.routeRef===routeRef&&trip.driverId===principal.subject&&
         ['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state);
       if(!rider&&!driver) fail('LOCATION_SCOPE_DENIED');
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
-    async assertLive(routeRef){alive(await rowFor(routeRef))},
+    async assertLive(routeRef){await verifyLive(await rowFor(routeRef))},
     async forRouting(routeRef) {
-      const row=await rowFor(routeRef);alive(row);
+      const row=await rowFor(routeRef);await verifyLive(row);
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
     async purgeExpired() {

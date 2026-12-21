@@ -28,6 +28,7 @@ if(mode==='prepare'){
  await writeFile('../../qualification/go10-live/pages-before.json',JSON.stringify({project:before.name,branch:before.production_branch,previousDeployment:before.canonical_deployment?.id??null,activation:vars.BG_GO_ACTIVATION?.value??'unset',preservedVariableCount:Object.keys(vars).length},null,2));
 }else if(mode==='activate'){
  if(online){const r=await fetch('https://bonggoggles-social.onrender.com/social-api/go-readiness',{signal:AbortSignal.timeout(15000),redirect:'error'});const j=await r.json();assert.ok(r.ok&&j.ready===true&&j.rulesHash==='86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee'&&j.releaseAuthorization===GO_RELEASE_EVIDENCE,'Go backend not ready');}
+ if(!online&&vars.BG_GO_ACTIVATION?.value==='production')throw Error('Refusing to disable existing live Go activation');
  const set={...vars,...changes};const result=await api('PATCH',{deployment_configs:{production:{env_vars:set}}});assert.equal(result.name,'bonggoggles');
  const after=await api('GET');const actual=after.deployment_configs.production.env_vars;for(const [k,v] of Object.entries(set)){assert.equal(actual[k]?.type,v.type,k);assert.equal(actual[k]?.value,v.value,k);}
  await writeFile('../../qualification/go10-live/pages-activation.json',JSON.stringify({project:after.name,goProduction:online,preservedVariables:Object.keys(vars).length},null,2));

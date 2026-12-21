@@ -96,4 +96,8 @@ test('frozen minimum and virtual settlement bounds',()=>{
  const melds=[{kind:'chow',ids:['wan-4#1','wan-5#1','wan-6#1']}],ctx={hand:ids,melds,bonuses:['flower-orchid#1'],winningId:'wind-east#2',mode:'discard',seatWind:'east',roundWind:'east'};
  assert.equal(scoreHand(ctx),null);const sc=scoreHand({...ctx,bonuses:['flower-orchid#1','special-leaf#1','special-bong#1']});assert.equal(sc.faan,3);assert.deepEqual(settleWin(sc,2,0),[-80,0,80,0]);assert.throws(()=>settleWin(sc,2,2));
 });
+test('Mahjong defeats simultaneous pung and chow',()=>{
+ const g=scenario('mahjong-priority',fixture({0:['wan-5'],1:['wan-4','wan-6'],2:['wan-5','wan-5'],3:[...runs('bamboo'),'wan-4','wan-6','wind-east','wind-east']}));
+ g.discard('wan-5');g.claim(1,'chow');g.claim(2,'pung');g.claim(3,'mahjong');assert.equal(g.s.winner,3);assert.equal(g.s.result.mode,'discard');assert.equal(g.s.discards[0].claimedBy,3);assert.equal(g.s.players[1].melds.length,0);assert.equal(g.s.players[2].melds.length,0);
+});
 test.after(()=>{if(process.env.MJ33_TRACE)writeFileSync(process.env.MJ33_TRACE,JSON.stringify(traces));});

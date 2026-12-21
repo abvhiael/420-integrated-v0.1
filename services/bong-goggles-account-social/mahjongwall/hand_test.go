@@ -10,3 +10,8 @@ func TestHandExactParity(t *testing.T){path:=os.Getenv("MJ33_TRACE");if path==""
  })}
  if t.Failed(){return};if out:=os.Getenv("MJ33_PARITY_REPORT");out!=""{data,_:=json.MarshalIndent(map[string]any{"status":"PASS","scenarios":len(traces),"identicalStates":total,"matchingRejections":rejects},"","  ");if e=os.WriteFile(out,append(data,'\n'),0600);e!=nil{t.Fatal(e)}};t.Logf("identical states=%d matching rejections=%d",total,rejects)
 }
+
+func TestHandMinimumFaan(t *testing.T){
+ ctx:=scoreContext{hand:[]string{"wan-1#1","wan-2#1","wan-3#1","bamboo-1#1","bamboo-2#1","bamboo-3#1","circle-1#1","circle-2#1","circle-3#1","wind-east#1","wind-east#2"},melds:[]Meld{{Kind:"chow",IDs:[]string{"wan-4#1","wan-5#1","wan-6#1"}}},bonuses:[]string{"flower-orchid#1"},winningID:"wind-east#2",mode:"discard",seatWind:"east",roundWind:"east"}
+ if scoreHand(ctx)!=nil{t.Fatal("below minimum")};ctx.bonuses=append(ctx.bonuses,"special-leaf#1","special-bong#1");sc:=scoreHand(ctx);if sc==nil||sc.Faan!=3{t.Fatal(sc)};d,e:=SettleWin(sc,2,ptr(0));if e!=nil||!reflect.DeepEqual(d,[]int{-80,0,80,0}){t.Fatal(d,e)};if _,e=SettleWin(sc,2,ptr(2));e==nil{t.Fatal("self payment")}
+}

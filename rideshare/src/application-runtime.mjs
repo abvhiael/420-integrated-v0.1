@@ -21,9 +21,9 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  const maxBytes=Math.min(limits.requestBytes,8192),rate=config.application.ratePerMinute,maxActive=config.application.maxConcurrent;
  let active=0,windowStart=performance.now(),used=0,listening=false;
  const sockets=new Set();
- let dispatchHealthy=true,stopping=false,inflight=null,timer=null;
+ let dispatchHealthy=true,privacyHealthy=true,stopping=false,inflight=null,timer=null;
  const hasWorker=typeof application.runDispatchExpiry==='function';
- async function sweep(){try{const result=await application.runDispatchExpiry();dispatchHealthy=result?.busy!==true;}catch{dispatchHealthy=false;process.stderr.write('LIFTD_DISPATCH_EXPIRY_INCOMPLETE\n')}}
+ async function sweep(){const results=await Promise.allSettled([application.runDispatchExpiry(),...(application.runPrivacyRetention?[application.runPrivacyRetention()]:[])]);dispatchHealthy=results[0].status==='fulfilled'&&results[0].value?.busy!==true;privacyHealthy=!results[1]||results[1].status==='fulfilled';if(!dispatchHealthy)process.stderr.write('LIFTD_DISPATCH_EXPIRY_INCOMPLETE\n');if(!privacyHealthy)process.stderr.write('LIFTD_PRIVACY_RETENTION_INCOMPLETE\n')}
  const schedule=()=>{if(hasWorker&&!stopping)timer=setTimeout(()=>{inflight=sweep().finally(()=>{inflight=null;schedule()})},dispatchIntervalMs)};
  const server=createServer({maxHeaderSize:40960,connectionsCheckingInterval:1000},async(req,res)=>{
   const send=(status,body,headers)=>json(res,status,body,headers);
@@ -51,7 +51,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
    await runInRequest(controller.signal,async()=>{
     if(req.url==='/internal/ready'&&req.method==='GET'){
      const state=await application.ready();
-     if(!controller.signal.aborted)send(state?.ready===true&&dispatchHealthy?200:503,state?.ready===true&&dispatchHealthy?{ready:true,releaseSha:attestation.releaseSha}:{ready:false});
+     if(!controller.signal.aborted)send(state?.ready===true&&dispatchHealthy&&privacyHealthy?200:503,state?.ready===true&&dispatchHealthy&&privacyHealthy?{ready:true,releaseSha:attestation.releaseSha}:{ready:false});
      return;
     }
     if(!req.url.startsWith('/v1/rideshare/'))return send(404,{error:'NOT_FOUND'},cors);
@@ -96,13 +96,13 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
  server.requestTimeout=limits.timeoutMs;server.headersTimeout=Math.min(limits.timeoutMs,15000);
  server.timeout=limits.timeoutMs+1000;server.maxRequestsPerSocket=1;server.maxConnections=maxActive*4;
  return Object.freeze({
-  async start(){if(listening)fail('DEPLOY_ALREADY_STARTED');stopping=false;if(hasWorker){await sweep();if(!dispatchHealthy)fail('DISPATCH_EXPIRY_UNAVAILABLE');}await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve()})});listening=true;schedule();return server.address()},
+  async start(){if(listening)fail('DEPLOY_ALREADY_STARTED');stopping=false;if(hasWorker){await sweep();if(!dispatchHealthy||!privacyHealthy)fail('APPLICATION_WORKER_UNAVAILABLE');}await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve()})});listening=true;schedule();return server.address()},
   async stop(){stopping=true;clearTimeout(timer);if(!listening)return;await new Promise((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeIdleConnections();for(const s of sockets)s.destroy()});await inflight;listening=false}
  });
 }
 export async function startApplicationRuntime(config,{host='127.0.0.1',port=8080}={}){
  validateDeploymentConfig(config);
- if(!config.application?.identityOwner||!config.application?.registryAuthority||!config.application?.canonicalFinancialOwner||!config.application?.communications||!config.application?.disputes||!config.application?.safetyOperations)fail('CANONICAL_OWNER_CONFIGURATION_REQUIRED');
+ if(!config.application?.identityOwner||!config.application?.registryAuthority||!config.application?.canonicalFinancialOwner||!config.application?.communications||!config.application?.disputes||!config.application?.safetyOperations||!config.application?.privacyOperations)fail('CANONICAL_OWNER_CONFIGURATION_REQUIRED');
  if(config.tlsMode!=='trusted-terminator')fail('ISOLATED_TERMINATOR_REQUIRED');
  const url=new URL(config.databaseUrl);
  // pg's URL ssl options can override the explicit TLS policy. Strip only the validated sslmode.
@@ -114,6 +114,7 @@ export async function startApplicationRuntime(config,{host='127.0.0.1',port=8080
   const application=createApplication({config,pool});
   const runtime=createApplicationRuntime({config,application,host,port});
   if((await application.ready()).ready!==true)fail('APPLICATION_DEPENDENCIES_UNAVAILABLE');
+  await application.reconcilePrivacyRestore();
   await runtime.start();
   return Object.freeze({runtime,async stop(){await runtime.stop();await pool.end()}});
  }catch(e){await pool.end();throw e}

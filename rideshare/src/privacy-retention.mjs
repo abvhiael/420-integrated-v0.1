@@ -10,7 +10,7 @@ const types=new Set(['access','export','deletion']);
 const view=x=>Object.freeze({requestId:x.request_id,tripId:x.trip_id,type:x.request_type,status:x.status,revision:Number(x.revision),requestedAt:Number(x.requested_at),dueAt:Number(x.due_at),reason:x.reason||null,outcomeDigest:x.outcome_digest||null});
 export function redactedPrivacyTelemetry(event){
  record(event,['event','domain','status','count','elapsedMs']);
- if(!/^[a-z_]{1,48}$/.test(event.event)||!['privacy','retention'].includes(event.domain)||!['allowed','blocked','completed','failed'].includes(event.status)||!Number.isSafeInteger(event.count)||event.count<0||event.count>100000||!Number.isSafeInteger(event.elapsedMs)||event.elapsedMs<0||event.elapsedMs>3600000)fail('TELEMETRY_INVALID',400);
+ if(!['request','read','export','deletion','fulfill','hold','deny','sweep','erasure','restore'].includes(event.event)||!['privacy','retention'].includes(event.domain)||!['allowed','blocked','completed','failed'].includes(event.status)||!Number.isSafeInteger(event.count)||event.count<0||event.count>100000||!Number.isSafeInteger(event.elapsedMs)||event.elapsedMs<0||event.elapsedMs>3600000)fail('TELEMETRY_INVALID',400);
  return Object.freeze({...event});
 }
 export const privacyRetentionPolicy=Object.freeze({locationSeconds:2592000,privacyRequestSeconds:30*86400,supportMinimumSeconds:90*86400,incidentEvidence:'PRESERVE_PENDING_AUTHORIZED_RETENTION_REVIEW',financialLedger:'IMMUTABLE_NO_DIRECT_ERASURE',locationErasure:'TOMBSTONE_ONLY',telemetry:'AGGREGATED_ALLOWLIST_ONLY'});
@@ -69,15 +69,18 @@ export function createPrivacyService({pool,authenticator,owner,clock=()=>Math.fl
      const locations=(await c.query('SELECT rider_id FROM liftd.private_locations WHERE trip_id=$1 AND NOT tombstoned FOR UPDATE',[tripId])).rows;
      if(locations.some(location=>location.rider_id!==row.subject_id))fail('PRIVACY_LOCATION_NOT_OWNED',403);
     }
-    const state=action==='hold'?'BLOCKED_HOLD':action==='deny'?'DENIED':'FULFILLED';
-    const reason=action==='hold'?(evidence?'retained_incident':financial?'financial_record':'subject_mismatch'):action==='deny'?'subject_mismatch':'completed';
+    let state=action==='hold'?'BLOCKED_HOLD':action==='deny'?'DENIED':'FULFILLED';
+    let reason=action==='hold'?((evidence||legal)?'retained_incident':financial?'financial_record':'subject_mismatch'):action==='deny'?'subject_mismatch':'completed';
     if(action==='fulfill'&&row.request_type==='deletion'){
      // The original location store enforces one-way tombstones without discarding immutable accounting or evidence.
      if(p.role!=='operator')fail('PRIVACY_OPERATOR_REQUIRED',403);
      const locations=(await c.query('SELECT * FROM liftd.private_locations WHERE trip_id=$1 ORDER BY route_ref FOR UPDATE',[tripId])).rows;
-     for(const location of locations)await eraseLocation(c,location,{owner,now:time,requestRef:requestId});
+     if(locations.some(location=>location.rider_id!==row.subject_id))fail('PRIVACY_LOCATION_NOT_OWNED',403);
+     for(const location of locations){await eraseLocation(c,location,{owner,now:time,requestRef:requestId});if(owner)await c.query('INSERT INTO liftd.privacy_request_routes(request_id,route_ref) VALUES($1,$2) ON CONFLICT DO NOTHING',[requestId,location.route_ref]);}
+     if(owner&&locations.length)state='PENDING_ERASURE';
      if(owner)await owner.authorize(p,{tripId,requestId,action,subjectRef:row.subject_id,revision:row.revision,commandId:input.commandId,requestType:row.request_type});
     }
+    if(state==='PENDING_ERASURE')reason=null;
     const digest=hash({requestId,action,state,reason,tripId,subject:row.subject_id});
     await c.query('UPDATE liftd.privacy_requests SET status=$1,revision=revision+1,resolved_at=$2,reason=$3,outcome_digest=$4 WHERE request_id=$5',[state,['FULFILLED','DENIED'].includes(state)?time:null,reason,digest,requestId]);
     row={...row,status:state,revision:Number(row.revision)+1,reason,outcome_digest:digest};
@@ -135,7 +138,7 @@ export async function runPrivacyRetentionSweep({pool,owner,clock=()=>Math.floor(
   await c.query("SET LOCAL lock_timeout='3s'");
   await c.query("SET LOCAL statement_timeout='10s'");
   await checkSchema(c);
-  const overdue=(await c.query("SELECT count(*)::int AS count FROM liftd.privacy_requests WHERE status IN ('OPEN','BLOCKED_HOLD') AND due_at<=$1",[now])).rows[0].count;
+  const overdue=(await c.query("SELECT count(*)::int AS count FROM liftd.privacy_requests WHERE status IN ('OPEN','BLOCKED_HOLD','PENDING_ERASURE') AND due_at<=$1",[now])).rows[0].count;
   const expired=await eraseExpiredLocations(c,{now,owner});
   await c.query('COMMIT');
   return Object.freeze({expiredLocations:expired,overdueRequests:overdue});

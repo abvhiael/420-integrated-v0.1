@@ -53,6 +53,10 @@ CREATE TABLE liftd.privacy_erasure_jobs(
  next_attempt bigint NOT NULL, attempts integer NOT NULL DEFAULT 0,
  receipt jsonb, CHECK(attempts>=0)
 );
+ALTER TABLE liftd.privacy_requests DROP CONSTRAINT privacy_requests_status_check;
+ALTER TABLE liftd.privacy_requests ADD CONSTRAINT privacy_requests_status_check CHECK(status IN ('OPEN','BLOCKED_HOLD','PENDING_ERASURE','FULFILLED','DENIED'));
+CREATE TABLE liftd.privacy_request_routes(request_id text NOT NULL REFERENCES liftd.privacy_requests(request_id),route_ref text NOT NULL REFERENCES liftd.privacy_erasure_jobs(route_ref),PRIMARY KEY(request_id,route_ref));
+REVOKE ALL ON liftd.privacy_request_routes FROM PUBLIC;
 CREATE TABLE liftd.privacy_worker(
  singleton boolean PRIMARY KEY CHECK(singleton), next_run bigint NOT NULL DEFAULT 0,
  last_success bigint, failures integer NOT NULL DEFAULT 0 CHECK(failures>=0)

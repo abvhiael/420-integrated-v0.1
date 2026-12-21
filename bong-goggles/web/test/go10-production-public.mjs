@@ -16,7 +16,7 @@ const browser=await chromium.launch({headless:true});try{
  await page.goto(origin+'/games');await page.getByRole('link',{name:'Play Go',exact:true}).click();
  await page.locator('[data-go-start]').waitFor();await page.locator('[data-go-level]').selectOption('easy');await page.locator('[data-go-human]').selectOption('1');
  await page.locator('[data-go-start]').click();assert.equal(await page.locator('[data-go-point]').count(),361);
- await page.locator('[data-go-point="180"]').click();
+ await page.locator('[data-go-point="180"][data-legal="true"]').click({timeout:30000});
  await page.locator('[data-go-move]').filter({hasText:/^[2-9][0-9]*$/}).waitFor({timeout:30000});
  const before=Number(await page.locator('[data-go-move]').textContent());await page.reload();await page.locator('[data-go-move]').filter({hasText:new RegExp('^'+before+'$')}).waitFor({timeout:15000});
  assert.equal(errors.length,0);await page.screenshot({path:out+'/guest-go.png'});

@@ -47,7 +47,7 @@ export async function mountGoMyGames(root,win=window,fetchImpl=fetch){
  const principal=async()=>{const r=await client.request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error('Sign in with 420ID');return p.subject};
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  const link=(href,text)=>{const a=el('a',text);a.href=href;return a};
- let busy=false,actor=null,timer=null,closed=false;
+ let busy=false,actor=null,timer=null,closed=false,selection='';
  const status=el('p','Checking Go matches…');status.setAttribute('role','status');root.replaceChildren(el('h2','Go My Games'),status);
  async function sync(){
   if(closed||!current()||busy)return;busy=true;
@@ -56,12 +56,12 @@ export async function mountGoMyGames(root,win=window,fetchImpl=fetch){
    const [r,fr]=await Promise.all([client.request('/v1/classic-sessions/history-go'),client.request('/v1/classic-rooms/friends')]);
    const h=normalizeGoHistory(r),friends=fr.data?.friends;
    if(!h||fr.status!==200||fr.data.onChain!==false||!Array.isArray(friends)||friends.length>100||friends.some(f=>!isSubjectID(f.subject)||typeof f.displayName!=='string'||f.displayName.length>320)||await principal()!==who||!current())throw Error();
-   actor=who;const s=h.stats,nodes=[el('h2','Go My Games'),link('/games/rooms/go','Go rooms'),status];
+   selection=actor===who?(root.querySelector('[data-go-challenge] select')?.value??selection):'';actor=who;const s=h.stats,nodes=[el('h2','Go My Games'),link('/games/rooms/go','Go rooms'),status];
    status.textContent=h.invitations.length+' pending invitations · '+h.matches.filter(m=>m.status==='active'&&m.turnSeat===m.viewerSeat).length+' awaiting your turn';
    const stats=el('p',s.completed+' completed · '+s.wins+' wins · '+s.losses+' losses · '+s.draws+' draws · '+s.noResults+' no-results (recent 20 matches)');stats.dataset.goStats='';nodes.push(stats);
    const list=el('section');list.append(el('h3','Go invitations'));for(const i of h.invitations)list.append(link('/games/rooms/'+i.roomId,'Open invitation · '+(i.seat===0?'Black':'White')),el('p','Expires '+new Date(i.expiresAt).toLocaleString()));if(!h.invitations.length)list.append(el('p','No pending invitations.'));nodes.push(list);
-   const invite=async(kind,value)=>{if(busy||!current())return;busy=true;try{const id=await requestGoInvitation(client,win,actor,kind,value,principal);if(current())win.location.assign('/games/rooms/'+id)}catch{status.textContent='Invitation not confirmed. Check existing rooms before retrying.'}finally{busy=false}};
-   if(friends.length){const form=el('form'),label=el('label','Challenge a mutual friend '),select=el('select');select.name='target';for(const f of friends){const o=el('option',f.displayName);o.value=f.subject;select.append(o)}label.append(select);const b=el('button','Send Go challenge');b.type='submit';form.dataset.goChallenge='';form.append(label,b);form.onsubmit=e=>{e.preventDefault();void invite('challenge',select.value)};nodes.push(form)}
+   const invite=async(kind,value)=>{if(busy||!current())return;busy=true;try{const id=await requestGoInvitation(client,win,actor,kind,value,principal);if(current()&&await principal()===actor)win.location.assign('/games/rooms/'+id)}catch{status.textContent='Invitation not confirmed. Check existing rooms before retrying.'}finally{busy=false;if(current()&&!closed){win.clearTimeout(timer);timer=win.setTimeout(sync,15000)}}};
+   if(friends.length){const form=el('form'),label=el('label','Challenge a mutual friend '),select=el('select');select.name='target';for(const f of friends){const o=el('option',f.displayName);o.value=f.subject;select.append(o)}if(friends.some(f=>f.subject===selection))select.value=selection;label.append(select);const b=el('button','Send Go challenge');b.type='submit';form.dataset.goChallenge='';form.append(label,b);form.onsubmit=e=>{e.preventDefault();void invite('challenge',select.value)};nodes.push(form)}
    const matches=el('section');matches.append(el('h3','Verified Go matches'));for(const m of h.matches){const row=el('section');row.dataset.goMatch=m.id;row.append(link('/games/go/play?session='+m.id,m.status==='active'?'Resume Go':'View result'),el('p',(m.viewerSeat===0?'Black':'White')+' · '+goResultText(m)+' · '+new Date(m.updatedAt).toLocaleString()));if(m.status==='finished'){const b=el('button','Invite rematch');b.type='button';b.dataset.goRematch=m.id;b.onclick=()=>void invite('rematch',m.id);row.append(b)}matches.append(row)}if(!h.matches.length)matches.append(el('p','No matches yet.'));nodes.push(matches);root.replaceChildren(...nodes);
   }catch{if(current())root.replaceChildren(el('h2','Go My Games'),el('p','Sign in again or refresh to recover verified Go matches.'));actor=null}
   finally{busy=false;if(current()&&!closed)timer=win.setTimeout(sync,15000)}

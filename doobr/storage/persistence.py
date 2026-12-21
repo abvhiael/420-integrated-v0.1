@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import shutil
 import tempfile
 from uuid import uuid4
 from datetime import datetime, timezone
@@ -59,6 +60,8 @@ def target(dsn, expected, *, recovery=False):
     if not Path(p["sslrootcert"]).is_file():
         raise ValueError("trusted CA certificate unavailable")
     p.setdefault("connect_timeout","10")
+    if not 1<=int(p["connect_timeout"])<=30:
+        raise ValueError("bounded connect timeout required")
     return p
 
 def connect_checked(dsn, expected, *, recovery=False):
@@ -133,6 +136,7 @@ def validate_role(c, role):
 def provision(db):
     with db.cursor() as c:
         c.execute((ROOT/"roles.sql").read_text())
+        c.execute(sql.SQL("GRANT CREATE ON DATABASE {} TO doobr_owner").format(sql.Identifier(db.info.dbname)))
     db.commit()
 
 def migrate(db):
@@ -197,7 +201,7 @@ def runtime_connector(dsn, expected, *, readonly=False):
 def pg_env(dsn,expected,*,recovery=False):
     p=target(dsn,expected,recovery=recovery)
     env={k:v for k,v in os.environ.items() if not k.startswith("PG")}
-    env.update({"PG"+k.upper():v for k,v in p.items()})
+    env.update({("PGDATABASE" if k=="dbname" else "PG"+k.upper()):v for k,v in p.items()})
     env["PGOPTIONS"]="-c statement_timeout=0"
     return env
 
@@ -226,12 +230,16 @@ def backup(dsn, expected, recipient, destination):
         name="doobr-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid4().hex
         checksum=sha(encrypted)
         # Exclusive files: no overwrite even if two backups start together.
-        for path,data in ((dest/(name+".age"),encrypted.read_bytes()),(dest/(name+".sha256"),(checksum+"\n").encode())):
-            fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
-            with os.fdopen(fd,"wb") as f:
-                f.write(data)
-                f.flush()
-                os.fsync(f.fileno())
+        fd=os.open(dest/(name+".age"),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,"wb") as f, encrypted.open("rb") as source:
+            shutil.copyfileobj(source,f)
+            f.flush()
+            os.fsync(f.fileno())
+        fd=os.open(dest/(name+".sha256"),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,"wb") as f:
+            f.write((checksum+"\n").encode())
+            f.flush()
+            os.fsync(f.fileno())
         return name
 
 def restore(dsn,expected,backup_file,identity,checksum_file):

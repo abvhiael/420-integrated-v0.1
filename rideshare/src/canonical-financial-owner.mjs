@@ -1,6 +1,6 @@
 import {AuthError} from './auth.mjs';
 import {canonical} from './canonical.mjs';
-import {address,bytes32,uint,digest,conversionWords,validateIntent} from './payment-protocol.mjs';
+import {address,bytes32,uint,digest,conversionWords,validateIntent,derivePaymentId,convertedInvoiceCall} from './payment-protocol.mjs';
 import {describeDevelopmentContribution} from './development-contribution.mjs';
 import {PROTOCOL_REGISTRY} from './contract-discovery.mjs';
 import {providerSignal} from './runtime-provider.mjs';
@@ -73,6 +73,26 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
   const i=terms(b),policy=raw(bw(hash('420/PAY/CONVERSION_ASSETS/V1'))+bw(marketId)+aw(inputAsset)+aw(pay.asset));
   const data=sig('createMerchantInvoice(bytes32,(bytes32,address,bytes32,bytes3,uint256,uint64,uint64,uint8,uint8,bool,uint16,bytes32,bytes32,bytes32,bool))',bw(i.invoiceId),bw(c.merchantId),aw(pay.merchant),zero,cad,w(i.amountUnits),w(expiresAt),w(refundUntil),zero,trueWord,zero,w(42),bw(policy),zero,zero,trueWord);
   return Object.freeze({target:target('invoiceRegistry'),value:'0',calldata:data,controller:pay.merchant,invoiceId:i.invoiceId});
+ }
+ async function invoiceExists(b){
+  return snapshot(['invoiceRegistry'],async({call})=>{
+   const v=words(await call(target('invoiceRegistry'),'getInvoice(bytes32)',bw(invoiceId(b))),15);
+   return v[1]!==zero;
+  });
+ }
+ async function prepareQuote(b,selection){
+  const t=terms(b);
+  const intent=await snapshot(['assetRegistry','invoiceRegistry','merchantRegistry','quoteSource','payRouter','paymentRegistry','settlementAdapter'],async ctx=>{
+   const {call,b:block}=ctx;await asset(ctx);
+   const quotedAt=Number(qty(block.timestamp));if(!Number.isSafeInteger(quotedAt)||Math.abs(clock()-quotedAt)>10)deny();
+   const i={...t,payer:address(selection.payer),controller:address(selection.controller),merchant:pay.merchant,asset:pay.asset,chainId:pay.chainId,currency:'CAD',target:pay.payRouter,value:'0',totalCents:b.totalCents,
+    payerNonce:selection.payerNonce,conversion:{marketId:bytes32(selection.marketId),inputAsset:address(selection.inputAsset),maxInput:selection.maxInput,minOutput:t.amountUnits,quotedAt}};
+   const q=words(await call(target('quoteSource'),'quoteConversion((bytes32,address,uint256,uint64,bytes32,address,address,uint256,uint256))',...conversionWords(i)),14);
+   const expiry=Math.min(quotedAt+42,Number(n(q[13])),clock()+25);
+   const output={invoiceId:i.invoiceId,payer:i.payer,controller:i.controller,merchant:i.merchant,asset:i.asset,chainId:i.chainId,currency:i.currency,target:i.target,value:i.value,totalCents:i.totalCents,payerNonce:i.payerNonce,conversion:i.conversion,amountUnits:i.amountUnits,tipUnits:i.tipUnits,payQuoteId:'0x'+q[0],expiresAt:expiry};
+   output.paymentId=derivePaymentId(output);output.calldata=convertedInvoiceCall(output);return output;
+  });
+  await verifyInvoice(intent,b);return Object.freeze(intent);
  }
  async function verifyInvoice(i,b){
   validateIntent(i,{...pay,requireConversion:true});
@@ -183,5 +203,5 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    return true;
   },'finalized');
  }
- return Object.freeze({invoiceRequest,invoiceCreation,verifyInvoice,verifyIntent:i=>verifyInvoice(i,{intentId:i.intentId,tripId:i.tripId,quoteHash:i.quoteHash,accountId:i.accountId,totalCents:i.totalCents,tipCents:i.tipCents,currency:'CAD'}),verifyEvent,verifyFunding,verifyReservation,verifyOperation,operationUnits,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
+ return Object.freeze({invoiceRequest,invoiceCreation,invoiceExists,prepareQuote,verifyInvoice,verifyIntent:i=>verifyInvoice(i,{intentId:i.intentId,tripId:i.tripId,quoteHash:i.quoteHash,accountId:i.accountId,totalCents:i.totalCents,tipCents:i.tipCents,currency:'CAD'}),verifyEvent,verifyFunding,verifyReservation,verifyOperation,operationUnits,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
 }

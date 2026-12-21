@@ -20,7 +20,7 @@ export function createDriverOnboardingReviewService({authenticator,store,verifyI
  async function documentStatus(row,d){
   if(d.expiresAt<=clock())return 'EXPIRED';
   if(typeof verifyPrivateReceipt!=='function')return 'UNVERIFIED';
-  try{return await verifyPrivateReceipt(d.privateRef,documentBinding(row,d))===true?'SUBMITTED':'UNVERIFIED'}catch{fail('PRIVATE_RECEIPT_UNAVAILABLE',503)}
+  try{return await verifyPrivateReceipt(d.privateRef,documentBinding(row,d))===true?'SUBMITTED':'UNVERIFIED'}catch(e){if(e instanceof AuthError&&e.status===403)return 'UNVERIFIED';fail('PRIVATE_RECEIPT_UNAVAILABLE',503)}
  }
  return Object.freeze({
  async read(token,driverId){
@@ -28,7 +28,7 @@ export function createDriverOnboardingReviewService({authenticator,store,verifyI
   const documents=await Promise.all(current.documents.map(async d=>({kind:d.kind,expiresAt:d.expiresAt,status:await documentStatus(current,d)})));
   await recheck(token,driverId,actor);
   const latest=await store.read(driverId);if(latest?.revision!==current.revision)fail('STALE_REVISION',409);
-  return {driverId,vehicleId:current.vehicleId,revision:current.revision,status:current.status==='APPROVED'&&documents.some(d=>d.status!=='SUBMITTED')?'REMEDIATION_REQUIRED':current.status,documents,remediation:current.remediation??[]};
+  return {driverId,vehicleId:current.vehicleId,revision:current.revision,status:current.status==='APPROVED'&&(!documents.length||documents.some(d=>d.status!=='SUBMITTED'))?'REMEDIATION_REQUIRED':current.status,documents,remediation:current.remediation??[]};
  },
  async prepareEvidence(token,input){
   record(input,['driverId','expectedRevision','kind']);
@@ -37,7 +37,7 @@ export function createDriverOnboardingReviewService({authenticator,store,verifyI
   const d=current.documents.find(x=>x.kind===input.kind);
   if(!d||await documentStatus(current,d)!=='SUBMITTED')fail('INVALID_PRIVATE_RECEIPT');
   if(typeof preparePrivateReview!=='function')fail('PRIVATE_REVIEW_UNAVAILABLE',503);
-  const grant=await preparePrivateReview({...documentBinding(current,d),revision:current.revision,reviewerId:actor.subject,reviewerAccountId:actor.accountId,sessionId:actor.sessionId??null},d.privateRef);
+  const grant=await preparePrivateReview({...documentBinding(current,d),revision:current.revision,reviewerId:actor.subject,reviewerAccountId:actor.accountId,sessionId:actor.sessionId??null,sessionExpiresAt:actor.expiresAt},d.privateRef);
   await recheck(token,input.driverId,actor);
   if((await store.read(input.driverId))?.revision!==current.revision)fail('STALE_REVISION',409);
   return grant;

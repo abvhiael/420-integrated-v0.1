@@ -24,7 +24,7 @@ export function createDriverOnboardingService({authenticator,store,verifyPrivate
   if(p?.role!=='driver'||p.subject!==driverId||!id(p.accountId)||!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=clock())deny('ONBOARDING_SCOPE_DENIED',403);
   return p;
  };
- async function checkReceipt(d,row){let verified;try{verified=await verifyPrivateReceipt(d.privateRef,documentBinding(row,d))}catch{deny('PRIVATE_RECEIPT_UNAVAILABLE',503)}return verified===true}
+ async function checkReceipt(d,row){let verified;try{verified=await verifyPrivateReceipt(d.privateRef,documentBinding(row,d))}catch(e){if(e instanceof AuthError&&e.status===403)return false;deny('PRIVATE_RECEIPT_UNAVAILABLE',503)}return verified===true}
  return Object.freeze({
   async prepareUpload(token,input){
    const data=validateUpload(input),p=await authorize(token,data.driverId);
@@ -34,7 +34,7 @@ export function createDriverOnboardingService({authenticator,store,verifyPrivate
    if(prior&&prior.accountId!==p.accountId)deny('ONBOARDING_SCOPE_DENIED',403);
    if((prior?.revision??0)!==data.expectedRevision)deny('STALE_OR_DUPLICATE',409);
    if(prior&&['APPROVED','REVOKED'].includes(prior.status))deny('EXTERNAL_REVIEW_REQUIRED',403);
-   const grant=await preparePrivateUpload({...data,accountId:p.accountId,sessionId:p.sessionId??null});
+   const grant=await preparePrivateUpload({...data,accountId:p.accountId,sessionId:p.sessionId??null,sessionExpiresAt:p.expiresAt});
    if(!samePrincipal(p,await authorize(token,data.driverId))||data.expiresAt<=clock())deny('ONBOARDING_SCOPE_DENIED',403);
    const latest=await store.read(data.driverId);
    if((latest?.revision??0)!==data.expectedRevision||latest&&latest.accountId!==p.accountId)deny('STALE_OR_DUPLICATE',409);
@@ -49,7 +49,8 @@ export function createDriverOnboardingService({authenticator,store,verifyPrivate
    // Never expose storage keys, privateRef values or document contents to the browser.
    const documents=await Promise.all(item.documents.map(async d=>({kind:d.kind,expiresAt:d.expiresAt,status:d.expiresAt<=clock()?'EXPIRED':await checkReceipt(d,item)?'SUBMITTED':'UNVERIFIED'})));
    if(!samePrincipal(actor,await authorize(token,driverId)))deny('ONBOARDING_SCOPE_DENIED',403);
-   const status=item.status==='APPROVED'&&documents.some(d=>d.status!=='SUBMITTED')?'REMEDIATION_REQUIRED':item.status;
+   const latest=await store.read(driverId);if(latest?.revision!==item.revision||latest.accountId!==actor.accountId)deny('STALE_OR_DUPLICATE',409);
+   const status=item.status==='APPROVED'&&(!documents.length||documents.some(d=>d.status!=='SUBMITTED'))?'REMEDIATION_REQUIRED':item.status;
    return Object.freeze({driverId,revision:item.revision,status,vehicleId:item.vehicleId,documents,remediation:item.remediation??[]});
   },
   async submit(token,input){

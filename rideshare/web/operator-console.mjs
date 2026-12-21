@@ -1,4 +1,18 @@
 // Operator-only protected console. Never render raw route, location, contact or payment data.
+export function createOperatorTransport(session,sessionProvider,{origin=globalThis.location?.origin,fetchImpl=globalThis.fetch}={}){
+ const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
+ const operator=()=>session?.status==='authenticated'&&session.roles?.includes('operator')&&id(session.subject);
+ return async function call(tripId,tail='',body){
+  if(!operator()||!id(tripId)||!['','/incidents','/resolve'].includes(tail)||!origin||typeof fetchImpl!=='function'||typeof sessionProvider?.getAccessToken!=='function')throw Error('OPERATOR_UNAVAILABLE');
+  const token=await sessionProvider.getAccessToken();
+  if(typeof token!=='string'||token.length>32768||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(token))throw Error('AUTH_UNAVAILABLE');
+  const url=new URL('/v1/rideshare/operator/trips/'+tripId+tail,origin);
+  if(url.origin!==origin)throw Error('ORIGIN_DENIED');
+  const res=await fetchImpl(url,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'error',
+   headers:{authorization:'Bearer '+token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  if(!res.ok)throw Error('AUTHORITY_UNAVAILABLE');return res.json();
+ }
+}
 export function mountOperatorConsole(container,session,sessionProvider,{origin=globalThis.location?.origin,fetchImpl=globalThis.fetch,nonce=()=>globalThis.crypto?.randomUUID?.()}={}){
  const root=document.createElement('section');root.className='panel';root.setAttribute('aria-label','Operator dispatch and safety console');
  const heading=document.createElement('h2');heading.textContent='Operator dispatch, eligibility and incidents';
@@ -20,16 +34,7 @@ export function mountOperatorConsole(container,session,sessionProvider,{origin=g
  input.addEventListener('input',()=>input.removeAttribute('aria-invalid'));
  caseInput.addEventListener('input',()=>caseInput.removeAttribute('aria-invalid'));
  const reset=()=>{current=null;pending=null;caseIds.clear();summary.textContent='';incidentsList.replaceChildren();controls();};
- async function call(tripId,tail='',body){
-  if(!operator()||!id(tripId)||!origin||typeof fetchImpl!=='function'||typeof sessionProvider?.getAccessToken!=='function')throw Error('OPERATOR_UNAVAILABLE');
-  const token=await sessionProvider.getAccessToken();
-  if(typeof token!=='string'||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('AUTH_UNAVAILABLE');
-  const url=new URL('/v1/rideshare/operator/trips/'+tripId+tail,origin);
-  if(url.origin!==origin)throw Error('ORIGIN_DENIED');
-  const res=await fetchImpl(url,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'error',
-   headers:{authorization:'Bearer '+token,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
-  if(!res.ok)throw Error('AUTHORITY_UNAVAILABLE');return res.json();
- }
+ const call=createOperatorTransport(session,sessionProvider,{origin,fetchImpl});
  async function run(work){
   if(busy||!active)return;busy=true;controls();status.textContent='Verifying independent operator authority…';
   try{await work();status.textContent='Confirmed by authenticated operator service.';}

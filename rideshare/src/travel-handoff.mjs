@@ -61,7 +61,7 @@ export function createTravelHandoffService({authenticator,tripStore,consentStore
       receipt.tripRevision!==first.trip.revision||receipt.purpose!=='travel_ground_connection'||
       !Number.isSafeInteger(receipt.expiresAt)||receipt.expiresAt<=now()||receipt.expiresAt>first.p.expiresAt)fail('CONSENT_EXPIRED');
    const fresh=await permitted(token,tripId,first.p);
-   if(fresh.trip.revision!==first.trip.revision||fresh.trip.state!==first.trip.state)fail('TRIP_CHANGED',409);
+   if(fresh.trip.revision!==first.trip.revision||fresh.trip.state!==first.trip.state||receipt.expiresAt>fresh.p.expiresAt||receipt.expiresAt<=now())fail('TRIP_CHANGED',409);
    return Object.freeze({version:TRAVEL_HANDOFF_VERSION,handoffId,tripId,tripRevision:fresh.trip.revision,
       expiresAt:receipt.expiresAt,context:boundedTravelContext(fresh.trip)});
   }

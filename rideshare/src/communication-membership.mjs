@@ -30,8 +30,10 @@ export function createNotificationConsentAuthority(pool){return async p=>{record
 export function createCommunicationCallback({membership,consent,membershipCredential,consentCredential}){
  const hash=s=>createHash('sha256').update(s).digest();
  if(![membershipCredential,consentCredential].every(s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s))||membershipCredential===consentCredential)throw new AuthError('COMMUNICATION_CONFIGURATION_REQUIRED',503);
- return async request=>{try{const path=new URL(request.url).pathname,entry=path.endsWith('/membership')?[membership,membershipCredential]:path.endsWith('/notification-consent')?[consent,consentCredential]:null;
- if(!entry||request.method!=='POST'||request.headers.has('origin')||request.headers.has('cookie')||request.headers.get('content-type')!=='application/json'||!timingSafeEqual(hash(request.headers.get('authorization')??''),hash('Bearer '+entry[1])))fail();
+ return async request=>{try{const u=new URL(request.url),path=u.pathname,health=path==='/v1/rideshare/internal/communications/membership-ready',entry=path==='/v1/rideshare/internal/communications/membership'||health?[membership,membershipCredential]:path==='/v1/rideshare/internal/communications/notification-consent'?[consent,consentCredential]:null;
+ if(u.search||u.hash)fail();
+ if(!entry||request.method!==(health?'GET':'POST')||request.headers.has('origin')||request.headers.has('cookie')||!health&&request.headers.get('content-type')!=='application/json'||!timingSafeEqual(hash(request.headers.get('authorization')??''),hash('Bearer '+entry[1])))fail();
+ if(health)return Response.json({ready:true},{headers:{'cache-control':'no-store'}});
  const raw=await request.text();if(Buffer.byteLength(raw)>8192)fail();return Response.json(await entry[0](JSON.parse(raw)),{headers:{'cache-control':'no-store'}});
  }catch(e){return Response.json({error:'COMMUNICATION_SCOPE_DENIED'},{status:e instanceof AuthError?e.status:503,headers:{'cache-control':'no-store'}})}};
 }

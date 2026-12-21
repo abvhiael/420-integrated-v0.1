@@ -37,14 +37,14 @@ export function mountTripMessaging(root,session,tripProvider,sessionProvider,{or
     for(const row of data.messages){if(!id(row.id)||!id(row.sender)||![trip.riderId,trip.driverId].includes(row.sender)||typeof row.text!=='string'||row.text.length>1000)throw Error('INVALID_RESPONSE');
       const li=document.createElement('li');li.textContent=(row.sender===session.subject?'You':'Trip participant')+': '+row.text;list.append(li);}
    }else{
-    const text=message.value.trim();if(!text||text.length>1000)throw Error('INVALID_MESSAGE');
-    if(pending&&pending.text!==text)throw Error('RECONCILE_REQUIRED');
+    const text=pending?.text??message.value.trim();if(!text||text.length>1000)throw Error('INVALID_MESSAGE');
+    if(pending&&message.value.trim()&&pending.text!==message.value.trim())throw Error('RECONCILE_REQUIRED');
     if(!pending){const commandId=globalThis.crypto?.randomUUID?.();if(!id(commandId))throw Error('SECURE_KEY_UNAVAILABLE');pending={text,commandId};}
     await call(trip,'POST',pending);if(!active||generation!==epoch)return;pending=null;message.value='';
    }
    const latest=allowed();if(fingerprint(latest)!==scope)throw Error('MEMBERSHIP_CHANGED');
    validated=true;render(kind==='send'?'Message accepted by server; delivery is not assumed.':'Messages returned from verified communication service.');
-  }catch{clear();render('Messaging unavailable or no longer authorized. No message or delivery is assumed.');}
+  }catch{try{if(lastTrip!==fingerprint(allowed()))clear();else{validated=false;list.replaceChildren();message.value='';}}catch{clear()}render('Messaging unavailable or no longer authorized. No message or delivery is assumed.');}
   finally{busy=false;if(active)render(notice.textContent);}
  }
  refresh.addEventListener('click',()=>void execute('read'));

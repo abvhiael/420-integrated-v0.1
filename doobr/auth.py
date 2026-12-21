@@ -65,7 +65,7 @@ def authorize(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
         principal=issuer.verify(signed_token,now)
         if not principal.issuer or principal.audience!="doobr-api" or principal.expires_at<=now:
             raise Denied("invalid identity audience or expiry")
-        if issuer.is_revoked(principal.issuer,principal.token_id):
+        if issuer.is_revoked(principal.issuer,principal.token_id) is not False:
             raise Denied("identity revoked")
         session=store.resolve(principal.subject,principal.token_id,tenant_id)
         if session is None or session.tenant_id!=tenant_id or session.subject!=principal.subject or session.issuer!=principal.issuer or session.token_id!=principal.token_id or session.revoked or session.expires_at<=now:

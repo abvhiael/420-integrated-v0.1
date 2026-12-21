@@ -34,14 +34,16 @@ PINS = {
     "0010_outbox.up.sql": "469ffe4445d6d754f6729bf27b63d2687570eac7",
     "0011_operations.up.sql": "566d82a89808a13e02818a66d7781557df61611a"
 }
-FILES = tuple(PINS) + ("0012_rm03_integrity.up.sql",)
+PINS["0012_rm03_integrity.up.sql"] = "319cd1de5684fdb858c7be610bdf7578bf2ee6e7"
+FILES = tuple(PINS) + ("0013_rm04_authority.up.sql",)
 TABLES = frozenset("""tenants actors service_regions delivery_orders private_delivery_data
 custody_evidence policy_evidence retention_audit identity_sessions role_grants access_audit
 retailer_authorizations retailer_prepaid_evidence courier_credentials courier_region_presence
 order_commands dispatch_offers dispatch_assignments console_cases console_case_events
 location_permissions location_samples mobile_replay_receipts return_cases return_events
-event_outbox event_receipts operation_audit instance_heartbeats""".split())
-ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly")
+event_outbox event_receipts operation_audit instance_heartbeats
+identity_devices identity_session_bindings wallet_consent_nonces""".split())
+ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer")
 ALLOWED_DSN = frozenset({"host","port","dbname","user","password","sslmode","sslrootcert",
                          "channel_binding","connect_timeout","application_name"})
 
@@ -130,7 +132,7 @@ def validate_role(c, role):
         raise ValueError("unsafe group role")
     c.execute("""SELECT pg_has_role(%s,'doobr_owner','MEMBER'),
                  pg_has_role(%s,'doobr_migrator','MEMBER')""",(role,role))
-    if role in ("doobr_runtime","doobr_readonly") and c.fetchone()!=(False,False):
+    if role in ("doobr_runtime","doobr_readonly","doobr_identity_writer") and c.fetchone()!=(False,False):
         raise ValueError("runtime can assume migration authority")
 
 def provision(db):
@@ -174,8 +176,10 @@ def migrate(db):
             verify_ledger(c,plan)
             validate_catalog(c)
 
-def runtime_connector(dsn, expected, *, readonly=False):
-    role="doobr_readonly" if readonly else "doobr_runtime"
+def runtime_connector(dsn, expected, *, readonly=False, identity_writer=False):
+    if readonly and identity_writer:
+        raise ValueError("conflicting database roles")
+    role="doobr_identity_writer" if identity_writer else "doobr_readonly" if readonly else "doobr_runtime"
     target(dsn,expected)
     def connect():
         db=connect_checked(dsn,expected)
@@ -184,9 +188,12 @@ def runtime_connector(dsn, expected, *, readonly=False):
                 c.execute("""SELECT rolsuper,rolcreatedb,rolcreaterole,rolreplication,rolbypassrls,
                              pg_has_role(session_user,'doobr_owner','MEMBER'),
                              pg_has_role(session_user,'doobr_migrator','MEMBER'),
-                             pg_has_role(session_user,%s,'MEMBER')
+                             pg_has_role(session_user,%s,'MEMBER'),
+                             pg_has_role(session_user,'doobr_identity_writer','MEMBER'),
+                             pg_has_role(session_user,'doobr_runtime','MEMBER'),
+                             pg_has_role(session_user,'doobr_readonly','MEMBER')
                              FROM pg_roles WHERE rolname=session_user""",(role,))
-                if c.fetchone()!=(False,False,False,False,False,False,False,True):
+                if c.fetchone()!=(False,False,False,False,False,False,False,True,identity_writer,not readonly and not identity_writer,readonly):
                     raise ValueError("unsafe runtime login")
                 c.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(role)))
                 validate_role(c,role)

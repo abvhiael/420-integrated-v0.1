@@ -1,8 +1,8 @@
 -- Executed as doobr_owner after complete migration or isolated restore.
 REVOKE ALL ON SCHEMA doobr_private FROM PUBLIC;
-REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly;
+REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
 GRANT USAGE ON SCHEMA doobr_private TO doobr_runtime,doobr_readonly;
 ALTER DEFAULT PRIVILEGES IN SCHEMA doobr_private REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 GRANT SELECT ON ALL TABLES IN SCHEMA doobr_private TO doobr_runtime;
@@ -27,3 +27,13 @@ GRANT UPDATE (last_seen_at) ON doobr_private.instance_heartbeats TO doobr_runtim
 GRANT UPDATE (actor_id) ON doobr_private.actors TO doobr_runtime;
 -- The immutable actor trigger permits the privilege required for SELECT FOR UPDATE
 -- but rejects identity changes. No direct authorization/session or audit mutation grants.
+
+-- RM04: session writer isolated from ordinary runtime and role provisioning.
+GRANT USAGE ON SCHEMA doobr_private TO doobr_identity_writer;
+GRANT SELECT ON doobr_private.schema_migrations,doobr_private.actors,doobr_private.role_grants,
+ doobr_private.identity_sessions,doobr_private.identity_devices,doobr_private.identity_session_bindings TO doobr_identity_writer;
+GRANT INSERT ON doobr_private.identity_sessions,doobr_private.identity_devices,
+ doobr_private.identity_session_bindings TO doobr_identity_writer;
+GRANT UPDATE (revoked_at,wallet_consent,wallet_consent_expires_at) ON doobr_private.identity_sessions TO doobr_identity_writer;
+GRANT UPDATE (revoked_at) ON doobr_private.identity_devices TO doobr_identity_writer;
+GRANT INSERT ON doobr_private.wallet_consent_nonces TO doobr_runtime;

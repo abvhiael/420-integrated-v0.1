@@ -1,6 +1,6 @@
 {
   "phase": "GO-10",
-  "status": "OPEN \u2014 live wallet-free publication verified and archived; production database quota blocker",
+  "status": "DEFERRED — wallet-free production publication complete; authenticated production qualification deferred until January 2027",
   "candidate": "8afc80f7f744e959e80157af77e665a2d89a4e6f",
   "run": 50837626875,
   "job": 156901022033,
@@ -50,7 +50,7 @@
     "run": 50838530080,
     "job": 156904199248,
     "candidate": "98eefe325a352be4094ae2b9cf8f1ef5390e9f85",
-    "status": "PASS \u2014 live and archived",
+    "status": "PASS — live and archived",
     "online": false,
     "deploymentUrl": "https://ea72e916.bonggoggles.pages.dev",
     "artifacts": [
@@ -75,6 +75,24 @@
     "assets": 74,
     "guestActions": 2,
     "localRecovery": true,
-    "authenticatedProductionMatch": false
+    "authenticatedProductionMatch": false,
+    "closure": "COMPLETE — live, qualified and permanently archived"
+  },
+  "deferral": {
+    "authorizedBy": "repository-owner",
+    "date": "2026-12-21",
+    "resumeNoEarlierThan": "2027-01-01",
+    "condition": "Verify Neon quota reset and actual database connectivity before proceeding; date is not proof of recovery.",
+    "scope": [
+      "Production Neon availability and migration/grant qualification",
+      "Render Go 1.26.12 production deployment and readiness",
+      "Authenticated Go production activation, multiplayer/rooms/chat/history/rematch and recovery verification",
+      "Permanent authenticated production evidence archival and final GO-10 closure"
+    ],
+    "localPublicationComplete": true,
+    "formalFullClosurePending": true,
+    "noRequalificationOfPassedResults": true,
+    "onlineActivationDisabled": true,
+    "archiveCommit": "ae639cf54922271fac87d90dcf18562c5247b73e"
   }
 }

@@ -1,6 +1,6 @@
 # GO-10 — Production publication
 
-Status: OPEN — wallet-free production publication verified and archived; authenticated production remains blocked by Neon quota.
+Status: DEFERRED — wallet-free production release complete; Neon-dependent authenticated production qualification deferred until January 2027.
 
 Repository-owner release authorization: explicit GO-10 assignment dated 2026-12-21; existing BC-0.12 evidence v2 policy. GO-9 merge 78604fe391ca3afa27b23a37c802f25066f31fe3, closure f67d3e5759e4943586be67906a17b41ccdd61f34. Rules go v1 SHA-256 86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee; activation token go10:78604fe391ca3afa27b23a37c802f25066f31fe3:3111e6fe1be4eb1ae95c725db89549707919eb5bc2d5a35f9f166eb9bb374326:9b6a77ce96302eaf3a5b85844c20336f198e1c68446292547b658c7a30d3ce81.
 
@@ -20,3 +20,9 @@ Merged PR [#1739](https://github.com/abvhiael/420-integrated-v0.1/pull/1739) at 
 Run [50838530080](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50838530080) completed successfully. Exact merged candidate 98eefe325a352be4094ae2b9cf8f1ef5390e9f85 published at https://ea72e916.bonggoggles.pages.dev and verified at the production domain. All 74 assets, catalogue Play link, two guest actions and browser-local recovery passed. Both original ZIPs are permanently retained in GO-10-evidence/run-50838530080; byte sizes, outer SHA-256, Git blob identities, eight internal checksums and cross-archive screenshot SHA-256 independently verified. No qualification rerun.
 
 Fresh production SQL connectivity probe again returned HTTP 402 quota exceeded; compute remains idle. Quota reset is reported as 2027-01-01T00:00:00Z. No paid plan change, destructive restore, backend deployment or online activation attempted. GO-10 remains OPEN for production database availability, migration/grants readiness, authenticated activation, live multiplayer and recovery verification, and formal closure.
+
+## Owner-authorized deferral — 2026-12-21
+
+The owner directed that Neon database qualification be deferred until after the New Year. The wallet-free production release is complete, merged, live, and independently verified; its original evidence is permanently retained at archive commit `ae639cf54922271fac87d90dcf18562c5247b73e` (archive operation #50848777370). Retain all successful GO-1–GO-10 evidence. Do not rerun successful qualification or republish the local game solely because the database is unavailable.
+
+Resume no earlier than January 1, 2027, after confirming actual quota reset and SQL connectivity. Carry forward only the database-dependent requirements: production database migrations and least-privilege grants, patched Render service deployment and readiness, authenticated Go production activation, live multiplayer/rooms/chat/history/rematch and recovery acceptance, authenticated evidence archival, and final full GO-10 closure. No production online release or database recovery is claimed. Keep online Go disabled until those readiness gates pass. No billing changes or retries are authorized by this deferral.

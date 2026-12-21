@@ -3,6 +3,7 @@
 // delivered to JavaScript. No external scripts, identity IDs or CORS.
 export function installSSOUI({get,post,run,status,isAuthenticated}){
  const clientStatus=get('sso-client'),transferStatus=get('sso-status'),approve=get('sso-approve');
+ const walletLabel=get('sso-wallet-label'),walletConsent=get('sso-wallet-consent');
  let request=null,info=null,cancelled=false,preparing=false;
  function params(){
   const raw=new URLSearchParams(window.location.search);
@@ -28,6 +29,9 @@ export function installSSOUI({get,post,run,status,isAuthenticated}){
  }
  function visibility(){
   approve.disabled=!request||cancelled||!isAuthenticated()||!info;
+  const walletAvailable=!!(request?.app==='smoke-signals'&&info?.walletStatusAvailable===true&&!cancelled&&isAuthenticated());
+  if(walletLabel)walletLabel.hidden=!walletAvailable;
+  if(walletConsent){walletConsent.disabled=!walletAvailable;if(!walletAvailable)walletConsent.checked=false;}
   if(!request||cancelled)return;
   clientStatus.textContent=isAuthenticated()?
     info?'Requested application: '+info.name+' ('+info.app+'). You may approve or cancel.':'Verifying the registered application before offering approval.':
@@ -43,7 +47,7 @@ export function installSSOUI({get,post,run,status,isAuthenticated}){
   // The registered app name is already displayed BEFORE explicit consent.
   if(!info||info.app!==request.app||info.redirectUri!==request.redirectUri)
     throw new Error('Registered application has not been verified.');
-  const result=await post('/v1/sso/authorize',{...request,consentAccepted:true});
+  const result=await post('/v1/sso/authorize',{...request,consentAccepted:true,...(request.app==='smoke-signals'&&info.walletStatusAvailable===true&&walletConsent?.checked?{walletStatusConsent:true}:{})});
   const dest=new URL(result.redirectUri),expected=new URL(info.redirectUri);
   if(dest.origin!==expected.origin||dest.pathname!==expected.pathname||dest.hash||dest.searchParams.get('state')!==request.state||
      !/^[A-Za-z0-9_-]{43}$/.test(dest.searchParams.get('code')??'')||

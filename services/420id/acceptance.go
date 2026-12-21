@@ -73,6 +73,7 @@ func NewAcceptanceHandler(auth *Auth,c AcceptanceConfig)(*AcceptanceHandler,erro
   if h.sessions==nil{return nil,ErrInvalid}
   var err error;h.sso,err=NewSSOManager(h.sessions,c.SSOClients)
   if err!=nil{return nil,err}
+  h.sso.walletStatusEnabled=h.wallet!=nil
  }
  if c.MonetizationMode{
   if h.sso==nil||h.wallet==nil||h.sessions==nil||h.sessions.app!="420id"{
@@ -153,7 +154,7 @@ func (h *AcceptanceHandler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if r.Method=="GET"{
   switch r.URL.Path{
   case "/":if h.monetization!=nil{h.serveAsset(w,r,"monetization.html","text/html; charset=utf-8")}else if h.identity!=nil{h.serveAsset(w,r,"identity.html","text/html; charset=utf-8")}else if h.wallet!=nil{h.serveAsset(w,r,"wallet.html","text/html; charset=utf-8")}else if h.profiles{h.serveAsset(w,r,"profile.html","text/html; charset=utf-8")}else if h.sessions!=nil{h.serveAsset(w,r,"session.html","text/html; charset=utf-8")}else{h.serveAsset(w,r,"acceptance.html","text/html; charset=utf-8")}
-  case "/wallet-setup":if h.monetization==nil{deny(w,404);return};h.serveAsset(w,r,"wallet.html","text/html; charset=utf-8")
+  case "/wallet-setup":if h.wallet==nil||h.sso==nil{deny(w,404);return};h.serveAsset(w,r,"wallet.html","text/html; charset=utf-8")
   case "/monetization-ui.mjs":if h.monetization==nil{deny(w,404);return};h.serveAsset(w,r,"monetization-ui.mjs","text/javascript; charset=utf-8")
   case "/session.mjs":if h.sessions==nil{deny(w,404);return};h.serveAsset(w,r,"session.mjs","text/javascript; charset=utf-8")
   case "/profile-session.mjs":if !h.profiles{deny(w,404);return};h.serveAsset(w,r,"profile-session.mjs","text/javascript; charset=utf-8")

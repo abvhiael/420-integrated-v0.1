@@ -28,6 +28,7 @@
 <h2 id="sso-heading">4. Approve an application sign-on</h2>
 <p id="sso-client">Sign in to verify the registered requesting application.</p>
 <p>420ID will share only a new, application-specific pseudonymous subject. It will not reveal your email address, universal account ID, other application identities, wallet address, passkeys, or financial permissions.</p>
+<label id="sso-wallet-label" hidden><input id="sso-wallet-consent" type="checkbox"> Also share whether I have a verified wallet link with SmokeSignals for this sign-in. Optional; no wallet address or financial permission is shared.</label>
 <button type="button" id="sso-approve" disabled>Approve sign-in to this application</button>
 <button type="button" id="sso-cancel">Cancel sign-in</button>
 <p id="sso-status" role="status" aria-live="polite">No authorization granted.</p>

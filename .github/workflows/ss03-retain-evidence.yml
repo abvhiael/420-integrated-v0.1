@@ -1,0 +1,85 @@
+name: SS-03 original qualification evidence retention (no tests)
+on:
+  push:
+    branches: ['qualification/ss03-retain-20261221']
+    paths: ['.github/workflows/ss03-retain-evidence.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 95a4fb63ebbc5105fd0587e54caabfa3d50bc7fc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve original logs, receipts and artifacts; verify remote readback
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/feature/smoke-signals-ss03
+          test "$(git rev-parse FETCH_HEAD)" = "$QUALIFIED"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss03-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss03-archive/qualification/$QUALIFIED"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile
+          repo=os.environ["GITHUB_REPOSITORY"]; root=pathlib.Path(os.environ["ARCHIVE"])
+          root.mkdir(parents=True,exist_ok=False)
+          def get(endpoint): return subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint])
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def save(name,b):
+              with (root/name).open("xb") as f: f.write(b)
+              return b
+          runs=[(50914593536,157167693986,17486462180,"59bb125e9bdc80ec260a3604878a29781976796d","d34ca77dbe2aa029c0189e9de058933bf79ded8c28e48301c20ab522976e0eb1",1248),
+                (50915138344,157169538478,17488060826,os.environ["QUALIFIED"],"24114423bf44b1b436387ce310840dfe5627fdcdc2b3cd2ea22b741421e81ebd",1253)]
+          verified=[]
+          for rid,jid,aid,head,digest,size in runs:
+              receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+              assert receipt["head_sha"]==head and receipt["head_branch"]=="feature/smoke-signals-ss03" and receipt["status"]=="completed" and receipt["conclusion"]=="success" and receipt["run_attempt"]==1
+              jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")))
+              assert jobs["total_count"]==len(jobs["jobs"])==1
+              assert jobs["jobs"][0]["id"]==jid and jobs["jobs"][0]["conclusion"]=="success"
+              with zipfile.ZipFile(io.BytesIO(save(f"logs-{rid}.zip",get(f"actions/runs/{rid}/attempts/1/logs")))) as z:
+                  assert z.testzip() is None
+                  raw="\n".join(z.read(n).decode("utf-8",errors="replace") for n in z.namelist() if n.endswith(".txt"))
+                  assert "TestSS03Actual420IDProfileLifecycle" in raw and "integration.txt: OK" in raw
+              artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+              assert artifacts["total_count"]==len(artifacts["artifacts"])==1
+              a=artifacts["artifacts"][0]
+              assert a["id"]==aid and not a["expired"] and a["workflow_run"]["head_sha"]==head and a["digest"]=="sha256:"+digest
+              data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+              assert len(data)==size==a["size_in_bytes"] and sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  expected={"unit.txt","integration.txt","publication.json","source.txt"}
+                  assert z.testzip() is None and set(z.namelist())==expected|{"SHA256SUMS"} and len(z.namelist())==5
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      d,n=line.split(maxsplit=1)
+                      assert n in expected and n not in checks and sha(z.read(n))==d
+                      checks[n]=d
+                  assert set(checks)==expected
+                  assert z.read("source.txt").decode().strip()==head
+                  units=z.read("unit.txt").decode(); integration=z.read("integration.txt").decode()
+                  for name in ["TestSS03ProfileValidation","TestSS03MediaAndJSON","TestAUTH13PinnedCatalogueAndAppSeparation"]: assert "--- PASS: "+name in units
+                  assert "--- PASS: TestSS03Actual420IDProfileLifecycle" in integration
+                  assert "--- FAIL:" not in units+integration
+                  art=json.loads(z.read("publication.json"));assert art=={"excludedPlaceholders":8,"published":64,"publishedAssetBytes":3121500,"verified":67}
+              verified.append({"run_id":rid,"job_id":jid,"artifact_id":aid,"head":head,"sha256":digest,"internal_checksums":4,"focused_tests":4,"status":"PASS"})
+          save("verification.json",(json.dumps({"qualified_head":os.environ["QUALIFIED"],"runs":verified,"scope":"SS-03 actual central 420ID HTTP and PostgreSQL integration, profile and consented wallet status, publication; no live deployment"},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss03-archive"
+          (cd "qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED"
+          git commit -m "Retain original SS-03 qualification evidence for $QUALIFIED"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss03-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss03-readback/qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

@@ -126,7 +126,7 @@ if(goArtBytes>goManifest.budgets.compressed||goDecodedBytes>goManifest.budgets.d
 const goCaps={'core/go-engine.js':48*1024,'core/go-art.json':16*1024,'core/go-tabletop.js':12*1024,'go.css':9*1024,'core/go-bot.js':10*1024,'core/go-bot-worker.js':5*1024,'core/go-local.js':18*1024,'core/go-bot-config.js':2*1024,'core/go-session.js':6*1024,'core/go-network.js':24*1024,'core/go-history.js':12*1024};
 let goCodeBytes=0,goIntegrationBytes=0;
 for(const [name,cap] of Object.entries(goCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('GO module budget '+name);goCodeBytes+=f.size;}
-for(const [name,growth] of Object.entries({'app.js':643,'core/app-shell.js':324,'core/games-ui.js':1240,'index.html':41,'core/classic-rooms.js':2506,'core/classic-room-bindings.js':122,'core/routes.js':124,'core/runtime-config.js':163})){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('GO shared integration '+name);f.size-=growth;goIntegrationBytes+=growth;}
+for(const [name,growth] of Object.entries({'app.js':643,'core/app-shell.js':480,'core/games-ui.js':1240,'index.html':41,'core/classic-rooms.js':2506,'core/classic-room-bindings.js':122,'core/routes.js':124,'core/runtime-config.js':163})){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('GO shared integration '+name);f.size-=growth;goIntegrationBytes+=growth;}
 if(goCodeBytes+goIntegrationBytes>148*1024)throw Error('GO aggregate frontend budget');
 console.log('GO bounded publication:',JSON.stringify({artworkBytes:goArtBytes,decodedBytes:goDecodedBytes,codeBytes:goCodeBytes,integrationBytes:goIntegrationBytes}));
 

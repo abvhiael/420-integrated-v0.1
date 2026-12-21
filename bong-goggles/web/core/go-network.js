@@ -3,7 +3,7 @@ import {normalizeAccountIdentity} from './account-identity.js';
 import {normalizeClassicRoom} from './classic-rooms.js';
 import {bindGoTabletop} from './go-tabletop.js';
 import {mountRoomChat} from './classic-room-chat.js';
-import {mountGoMyGames,requestGoInvitation} from './go-history.js';
+import {mountGoMyGames,mountGoNotifications,requestGoInvitation} from './go-history.js';
 const safe=r=>r?.data?.onChain===false&&r.data.wager===false&&r.data.rewards===false;
 const int=(x,l,h)=>Number.isSafeInteger(x)&&x>=l&&x<=h;
 const arr=(x,n,f)=>Array.isArray(x)&&x.length===n&&x.every(f);
@@ -65,6 +65,7 @@ let startDraft=null,startPending=null;
 const onlineKey=win=>win.location.pathname.replace(/\/+$/,'')==='/games/go/play'?new URLSearchParams(win.location.search).get('session'):null;
 export function preserveGoOnline(root,win,enabled){return enabled&&onlineKey(win)!==null&&onlineKey(win)===sessionKey&&mounted?.isConnected&&root.contains(mounted)}
 export function bindGoOnline(root,win=window,{enabled=false}={}){
+ const notifications=root.querySelector('[data-go-notifications]');if(enabled&&notifications&&!notifications.dataset.bound){notifications.dataset.bound='true';mountGoNotifications(notifications,win)}
  const listing=root.querySelector('[data-go-my-games]');if(enabled&&listing&&!listing.dataset.bound){listing.dataset.bound='true';void mountGoMyGames(listing,win)}
  const key=onlineKey(win),host=key!==null?root.querySelector('[data-go-tabletop]'):null;
  if(host!==mounted||key!==sessionKey){dispose?.();dispose=null;mounted=host;sessionKey=key;if(host){if(!enabled||!isSubjectID(key))host.textContent='Online Go is not available. Sign in with 420ID on an enabled deployment.';else dispose=mountGoNetwork(root,host,key,{win})}}

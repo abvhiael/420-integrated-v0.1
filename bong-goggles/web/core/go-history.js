@@ -68,3 +68,28 @@ export async function mountGoMyGames(root,win=window,fetchImpl=fetch){
  }
  await sync();return ()=>{closed=true;win.clearTimeout(timer)};
 }
+
+// Extend the existing Notifications surface with account-scoped Go notices.
+// Wallet/on-chain notification authority is unchanged. No private engine
+// projection, peer token, or locally manufactured result enters this inbox.
+export function mountGoNotifications(root,win=window,fetchImpl=fetch){
+ const client=createAccountSocialClient({enabled:true,fetchImpl}),doc=root.ownerDocument;
+ const current=()=>root.isConnected&&win.location.pathname==='/notifications';
+ const principal=async()=>{const r=await client.request('/v1/me'),p=r.status===200?normalizeAccountIdentity(r.data):null;if(!p)throw Error();return p.subject};
+ const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+ const link=(href,text)=>{const a=el('a',text);a.href=href;return a};
+ let busy=false;
+ async function sync(){
+  if(!current()||busy)return;busy=true;
+  try{
+   const who=await principal(),h=normalizeGoHistory(await client.request('/v1/classic-sessions/history-go'));
+   if(!h||await principal()!==who||!current())throw Error();
+   const list=el('ul');for(const i of h.invitations){const row=el('li');row.append(link('/games/rooms/'+i.roomId,'Go invitation · '+(i.seat===0?'Black':'White')));list.append(row)}
+   for(const m of h.matches){if(m.status==='active'&&m.turnSeat!==m.viewerSeat)continue;const row=el('li');row.append(link('/games/go/play?session='+m.id,m.status==='active'?'Go · Your turn':'Go result · '+goResultText(m)));list.append(row)}
+   const p=el('p',h.invitations.length+' pending invitations · '+h.matches.filter(m=>m.status==='active'&&m.turnSeat===m.viewerSeat).length+' awaiting your turn');p.setAttribute('role','status');
+   root.replaceChildren(el('h2','Go notifications'),p,list,link('/account/games','Go My Games'));if(!list.children.length)list.append(el('li','No current Go notices.'));
+  }catch{if(current())root.replaceChildren(el('h2','Go notifications'),el('p','Sign in with 420ID to see account match notices.'))}
+  finally{busy=false;if(current())win.setTimeout(sync,15000)}
+ }
+ void sync();
+}

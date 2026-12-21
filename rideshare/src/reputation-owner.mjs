@@ -7,19 +7,27 @@ const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x
 const secret=x=>createHash('sha256').update(x).digest();
 const b64=(x,max)=>{if(typeof x!=='string'||x.length>max||!/^[A-Za-z0-9_-]+$/.test(x))fail();const b=Buffer.from(x,'base64url');if(b.toString('base64url')!==x)fail();return b};
 const statuses=new Set(['ACTIVE','HIDDEN','REMOVED','ABSENT']);
-export function createReputationOwner({call,publicKey,clock=()=>Math.floor(Date.now()/1000)}){
+export function createReputationOwner({call,moderateCall,publicKey,clock=()=>Math.floor(Date.now()/1000)}){
  const key=createPublicKey(publicKey);if(key.asymmetricKeyType!=='ed25519'||typeof call!=='function')fail();
- return Object.freeze({async sync(reviewId,sourceRevision){
-  const request={schema:'liftd-reputation/v1',operation:'reconcile',nonce:randomBytes(24).toString('base64url'),reviewId,sourceRevision};
-  const wire=await call(request);record(wire,['payload','signature']);
+ async function requestProof(fn,request){
+  const wire=await fn(request);record(wire,['payload','signature']);
   const bytes=b64(wire.payload,16000),signature=b64(wire.signature,86);
   if(signature.length!==64||!verify(null,bytes,key,signature))fail();
   let p;try{p=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{fail()}
   record(p,['schema','owner','nonce','requestDigest','issuedAt','expiresAt','result']);
   const now=clock();if(p.schema!=='liftd-reputation-receipt/v1'||p.owner!=='420Reputation'||p.nonce!==request.nonce||p.requestDigest!==hash(request)||!Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||p.issuedAt>now||p.expiresAt<=now||p.expiresAt-p.issuedAt>30)fail();
-  const a=p.result;record(a,['reviewId','sourceRevision','canonicalId','canonicalRevision','status','bindingHash']);
+  return p.result;
+ }
+ return Object.freeze({async sync(reviewId,sourceRevision){
+  const request={schema:'liftd-reputation/v1',operation:'reconcile',nonce:randomBytes(24).toString('base64url'),reviewId,sourceRevision};
+  const a=await requestProof(call,request);record(a,['reviewId','sourceRevision','canonicalId','canonicalRevision','status','bindingHash']);
   if(a.reviewId!==reviewId||a.sourceRevision!==sourceRevision||a.canonicalId!=='liftd:'+reviewId||!Number.isSafeInteger(a.canonicalRevision)||a.canonicalRevision<0||!statuses.has(a.status)||typeof a.bindingHash!=='string'||!/^[a-f0-9]{64}$/.test(a.bindingHash)||((a.status==='ABSENT')!==(a.canonicalRevision===0)))fail();
   return Object.freeze(a);
+ },async verifyModerator({actor,review,action}){
+  if(typeof moderateCall!=='function')fail();
+  const request={schema:'liftd-reputation/v1',operation:'moderate',nonce:randomBytes(24).toString('base64url'),reviewId:review.review_id,sourceRevision:Number(review.revision),moderatorId:actor.subject,action};
+  const a=await requestProof(moderateCall,request);record(a,['reviewId','sourceRevision','moderatorId','action','allowed']);
+  return a.reviewId===request.reviewId&&a.sourceRevision===request.sourceRevision&&a.moderatorId===request.moderatorId&&a.action===action&&a.allowed===true;
  }});
 }
 export async function reputationSnapshot(db,reviewId){
@@ -38,7 +46,7 @@ export function createReputationCallback({pool,credential}){
   if(url.pathname==='/v1/rideshare/internal/reputation/ready'&&request.method==='GET')return reply(200,{ready:true});
   if(url.pathname!=='/v1/rideshare/internal/reputation/snapshot'||request.method!=='POST'||request.headers.get('content-type')!=='application/json')fail('REPUTATION_SCOPE_DENIED',403);
   const raw=await request.text();if(Buffer.byteLength(raw)>2048)fail();const p=JSON.parse(raw);record(p,['reviewId','sourceRevision']);
-  if(!id(p.reviewId)||!Number.isSafeInteger(p.sourceRevision)||p.sourceRevision<1)fail('REPUTATION_SCOPE_DENIED',403);
+  if(!id(p.reviewId)||!Number.isSafeInteger(p.sourceRevision)||p.sourceRevision<0)fail('REPUTATION_SCOPE_DENIED',403);
   const value=await reputationSnapshot(pool,p.reviewId);if(value.sourceRevision!==p.sourceRevision)fail('REPUTATION_REVISION_CHANGED',409);
   return reply(200,value);
  }catch(e){return reply(e instanceof AuthError?e.status:503,{error:'REPUTATION_SNAPSHOT_DENIED'})}};
@@ -50,16 +58,17 @@ export function createReputationOutbox({pool,owner,clock=()=>Math.floor(Date.now
   await c.query("INSERT INTO liftd.reputation_outbox(review_id,source_revision,next_attempt) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",[row.review_id,row.revision,clock()]);
  }
  async function claim(){return tx(async c=>{
-  const row=(await c.query("SELECT * FROM liftd.reputation_outbox WHERE status='pending' AND next_attempt<=$1 AND (lease_until IS NULL OR lease_until<=$1) ORDER BY next_attempt,review_id,source_revision LIMIT 1 FOR UPDATE SKIP LOCKED",[clock()])).rows[0];if(!row)return null;
+  const row=(await c.query("SELECT * FROM liftd.reputation_outbox WHERE (status='pending' OR status='acknowledged' AND receipt->>'status' IN ('ACTIVE','HIDDEN')) AND next_attempt<=$1 AND (lease_until IS NULL OR lease_until<=$1) ORDER BY next_attempt,review_id,source_revision LIMIT 1 FOR UPDATE SKIP LOCKED",[clock()])).rows[0];if(!row)return null;
   const lease=randomBytes(24).toString('base64url');await c.query('UPDATE liftd.reputation_outbox SET lease_id=$3,lease_until=$4 WHERE review_id=$1 AND source_revision=$2',[row.review_id,row.source_revision,lease,clock()+60]);return {...row,lease_id:lease};
  })}
- async function finish(row,status,receipt=null){await pool.query('UPDATE liftd.reputation_outbox SET status=$4,receipt=$5,attempts=attempts+1,next_attempt=$6,lease_id=NULL,lease_until=NULL WHERE review_id=$1 AND source_revision=$2 AND lease_id=$3 AND status=\'pending\'',[row.review_id,row.source_revision,row.lease_id,status,receipt,clock()+Math.min(3600,2**Math.min(12,Number(row.attempts)+1))])}
+ async function finish(row,status,receipt=null){await pool.query('UPDATE liftd.reputation_outbox SET status=$4,receipt=$5,attempts=attempts+1,next_attempt=$6,lease_id=NULL,lease_until=NULL WHERE review_id=$1 AND source_revision=$2 AND lease_id=$3 AND status IN (\'pending\',\'acknowledged\')',[row.review_id,row.source_revision,row.lease_id,status,receipt,clock()+(status==='acknowledged'?300:Math.min(3600,2**Math.min(12,Number(row.attempts)+1)))])}
  return Object.freeze({enqueue,async runOnce(limit=10){if(!Number.isInteger(limit)||limit<1||limit>25)fail();let processed=0;
   for(let i=0;i<limit;i++){const row=await claim();if(!row)break;try{
    const snap=await reputationSnapshot(pool,row.review_id);
    if(snap.sourceRevision!==row.source_revision){await finish(row,'superseded');processed++;continue}
    const a=await owner.sync(row.review_id,row.source_revision),fresh=await reputationSnapshot(pool,row.review_id);
    if(fresh.sourceRevision!==row.source_revision){await finish(row,'superseded');processed++;continue}
+   if(row.receipt&&a.canonicalRevision<row.receipt.canonicalRevision)fail();
    if(a.bindingHash!==snap.bindingHash||a.status==='ACTIVE'&&snap.moderation!=='APPROVED'||a.status==='ABSENT'&&snap.moderation==='APPROVED')fail();
    await finish(row,'acknowledged',a);
   }catch{await finish(row,'pending')}processed++}return {processed}

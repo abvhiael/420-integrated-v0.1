@@ -19,6 +19,7 @@ type Runtime struct {
  Service *service.Service
  source *Source
  liftd *LiftdSource
+ policy PolicyAdapter
  proofs RemoteProofs
  moderator model.SubjectRef
  mu sync.Mutex
@@ -26,13 +27,13 @@ type Runtime struct {
 
 type RuntimeConfig struct {
  BnBURL, IdentityURL, TrustURL, ProofURL, StorePath string
- LiftdURL string
+ LiftdURL, LiftdIdentityURL string
  Moderator model.SubjectRef
  HourlyLimit, DailyLimit uint64
 }
 
 type Credentials struct {
- Identity, Trust, Reputation, Liftd func(context.Context)(string,error)
+ Identity, Trust, Reputation, Liftd, LiftdIdentity func(context.Context)(string,error)
 }
 
 func OpenRuntime(config RuntimeConfig, client *http.Client, credentials Credentials)(*Runtime,error){
@@ -47,9 +48,9 @@ func OpenRuntime(config RuntimeConfig, client *http.Client, credentials Credenti
  guard,err:=antisybil.New(store,policy,antisybil.Config{HourlyLimit:config.HourlyLimit,DailyLimit:config.DailyLimit});if err!=nil{return nil,err}
  var liftd *LiftdSource
  sources:=map[interactions.Kind]interactions.Source{}
- if config.LiftdURL!=""{app,e:=NewAuthorityClient(config.LiftdURL,client,credentials.Liftd);if e!=nil{return nil,e};liftd,e=NewLiftdSource(app,identity);if e!=nil{return nil,e};sources[interactions.KindBooking]=liftd}
+ if config.LiftdURL!=""{app,e:=NewAuthorityClient(config.LiftdURL,client,credentials.Liftd);if e!=nil{return nil,e};directory,e:=NewAuthorityClient(config.LiftdIdentityURL,client,credentials.LiftdIdentity);if e!=nil{return nil,e};liftd,e=NewLiftdSource(app,directory);if e!=nil{return nil,e};sources[interactions.KindBooking]=liftd}
  svc,err:=NewReputation(service.Dependencies{Subjects:IdentityAdapter{Authority:identity},Trust:TrustAdapter{Authority:trust},Reviews:store,Delegations:policy,Moderators:policy,AbuseGuard:guard},sources,source);if err!=nil{return nil,err}
- return &Runtime{Service:svc,source:source,liftd:liftd,proofs:proofs,moderator:config.Moderator},nil
+ return &Runtime{Service:svc,source:source,liftd:liftd,policy:policy,proofs:proofs,moderator:config.Moderator},nil
 }
 
 // Sync is serialized across ingestion and correction to protect canonical

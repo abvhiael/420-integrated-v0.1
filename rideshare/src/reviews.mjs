@@ -48,6 +48,7 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
    const prev=(await c.query('SELECT review_id,request_hash,result FROM liftd.review_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
    if(prev){if(prev.review_id!==reviewId||prev.request_hash!==requestHash)fail('REVIEW_REPLAY_CONFLICT');await permit(token,tripId,act,p);return Object.freeze(prev.result)}
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:review:'+reviewId]);
+   let moderationRequest=null;
    let row=(await c.query('SELECT * FROM liftd.trip_reviews WHERE review_id=$1 FOR UPDATE',[reviewId])).rows[0];
    if(action==='submit'){
     if(row)fail('REVIEW_ALREADY_EXISTS');
@@ -61,7 +62,7 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
     if(!row)fail('REVIEW_UNAVAILABLE',404);
     if(row.revision!==input.expectedRevision)fail('REVIEW_STALE_REVISION');
     if(p.subject===row.author_id||p.subject===row.subject_id||p.accountId===row.author_account||p.accountId===row.subject_id||row.author_id!==subject(trip,row.author_role)||row.subject_id!==subject(trip,row.subject_role))fail('REVIEW_MODERATION_DENIED',403);
-    if(reputationOutbox&&(!verifyModerator||await verifyModerator({actor:p,review:row,action})!==true))fail('REVIEW_MODERATION_DENIED',403);
+    if(reputationOutbox){moderationRequest={actor:p,review:{...row},action};if(!verifyModerator||await verifyModerator(moderationRequest)!==true)fail('REVIEW_MODERATION_DENIED',403);}
     if(row.moderation===action.toUpperCase()||row.moderation==='REJECTED')fail('REVIEW_MODERATION_FINAL');
     if(!['PENDING','APPROVED','HIDDEN'].includes(row.moderation))fail('REVIEW_MODERATION_FINAL');
     if(action==='approve'&&row.moderation==='APPROVED'||action==='hide'&&row.moderation==='HIDDEN')fail('REVIEW_MODERATION_FINAL');
@@ -70,6 +71,8 @@ export function createReviewService({pool,authenticator,reputationOutbox,verifyM
     await c.query('UPDATE liftd.trip_reviews SET moderation=$1,revision=revision+1 WHERE review_id=$2',[state,reviewId]);
     row={...row,moderation:state,revision:row.revision+1};
    }
+   await permit(token,tripId,act,p);
+   if(moderationRequest&&await verifyModerator(moderationRequest)!==true)fail('REVIEW_MODERATION_DENIED',403);
    await permit(token,tripId,act,p);
    await c.query('INSERT INTO liftd.review_events(review_id,revision,action,actor_id,recorded_at) VALUES($1,$2,$3,$4,$5)',[reviewId,row.revision,action,p.subject,now()]);
    if(action!=='submit'&&reputationOutbox)await reputationOutbox.enqueue(c,row);

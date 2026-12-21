@@ -70,7 +70,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,clock=(
     if(action==='appeal'){
      if(p.role==='operator'||!(p.subject===row.opener_id)||row.appeal_count!==0||row.appeal_until===null||t>Number(row.appeal_until))fail('APPEAL_DENIED',403);
     }else if(['escalate','decide','close'].includes(action)&&p.role!=='operator')fail('SUPPORT_SCOPE_DENIED',403);
-    else if(action==='evidence'&&p.role!=='operator'&&p.subject!==row.opener_id)fail('EVIDENCE_DENIED',403);
+    else if(action==='evidence'&&p.role!=='operator'&&p.subject!==row.opener_id){const linked=arbitration&&(await client.query('SELECT case_id,observation FROM liftd.arbitration_links WHERE support_id=$1',[caseId])).rows[0];if(!linked?.case_id||linked.observation?.state!=='OPEN')fail('EVIDENCE_DENIED',403);}
     const state={evidence:row.status,escalate:'ESCALATED',decide:'DECIDED',appeal:'APPEALED',close:'CLOSED'}[action];
     const count=row.appeal_count+(action==='appeal'?1:0);
     const decision=action==='decide'?input.decision:row.decision;

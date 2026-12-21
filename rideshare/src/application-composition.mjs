@@ -1,3 +1,6 @@
+import {createReputationOwner,createReputationCallback,createReputationOutbox} from './reputation-owner.mjs';
+import {createCanonicalArbitrationWitness} from './canonical-arbitration-witness.mjs';
+import {createArbitrationService,createArbitrationWalletResolver} from './arbitration-service.mjs';
 import {createMembershipAuthority,createNotificationConsentAuthority,createCommunicationCallback} from './communication-membership.mjs';
 import {createCanonicalMessengerProvider,createMessengerCipher} from './canonical-messenger-provider.mjs';
 import {createCanonicalMessengerWitness} from './canonical-messenger-witness.mjs';
@@ -133,8 +136,20 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const monitors=createOperatorMonitors({pool,tripStore,eligibilityAdapter,clock});
  const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),clock});
  const travel=createTravelHandoffService({authenticator,tripStore,consentStore:createPostgresTravelConsentStore(pool,{clock}),clock});
- const support=createSupportCaseService({pool,authenticator,clock});
- const review=createReviewService({pool,authenticator,clock});
+ let repOutbox,repCallback,repOwner,arbitration,arbWitness;const disputeClients=[];
+ if(a.disputes){
+  if(!registry||!ownerIdentity||a.disputes.arbitration.chain.chainId!==a.pay.chainId||a.disputes.arbitration.chain.originComponentId!==a.registryAuthority.componentId)fail();
+  const rep=a.disputes.reputation,arb=a.disputes.arbitration;
+  const origin=x=>new URL(x.endpoint).origin;
+  if(origin(rep.provider)!==origin(rep.moderatorProvider)||origin(rep.provider)===origin(arb.walletProvider)||rep.callbackCredential===rep.provider.credential||rep.callbackCredential===rep.moderatorProvider.credential||rep.callbackCredential===arb.walletProvider.credential)fail();
+  const provider=cfg=>{const c=createProviderClient(cfg,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});disputeClients.push(c);return c};
+  repOwner=createReputationOwner({call:provider(rep.provider).call,moderateCall:provider(rep.moderatorProvider).call,publicKey:rep.publicKey,clock});
+  repOutbox=createReputationOutbox({pool,owner:repOwner,clock});repCallback=createReputationCallback({pool,credential:rep.callbackCredential});
+  arbWitness=createCanonicalArbitrationWitness(arb.chain,{transport,timeoutMs:a.providerTimeoutMs});
+  arbitration=createArbitrationService({pool,authenticator,witness:arbWitness,resolveWallet:createArbitrationWalletResolver({call:provider(arb.walletProvider).call,chainId:arb.chain.chainId}),clock});
+ }
+ const support=createSupportCaseService({pool,authenticator,arbitration,clock});
+ const review=createReviewService({pool,authenticator,reputationOutbox:repOutbox,verifyModerator:repOwner?.verifyModerator,clock});
  const fraud=createFraudService({pool,authenticator,clock});
  const economic=createEconomicReconciliationService({pool,authenticator,clock});
  const privacy=createPrivacyService({pool,authenticator,clock});
@@ -151,6 +166,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   return actual(request);
  }
  async function handle(request){
+  if(new URL(request.url).pathname.startsWith('/v1/rideshare/internal/reputation/'))return repCallback?repCallback(request):reply(503,'REPUTATION_OWNER_NOT_ADMITTED');
   if(new URL(request.url).pathname.startsWith('/v1/rideshare/internal/communications/'))return callback?callback(request):reply(503,'COMMUNICATION_OWNER_NOT_ADMITTED');
   if(!requestAuthority)return handleProtected(request);
   try{return await requestAuthority.run(async()=>{
@@ -161,12 +177,12 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }
  async function ready(){
   try{
-   const db=await assessReadiness(pool,{minimumMigrations:18});
+   const db=await assessReadiness(pool,{minimumMigrations:19});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
-   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[])]);
+   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[]),...disputeClients.map(c=>c.ready()),...(arbWitness?[arbWitness.ready()]:[])]);
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }
- return Object.freeze({handle,ready,runDispatchExpiry:async()=>{const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();return result},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
+ return Object.freeze({handle,ready,runDispatchExpiry:async()=>{const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();if(repOutbox)await repOutbox.runOnce();return result},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
 }

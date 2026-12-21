@@ -40,7 +40,7 @@ func run()error{
  transport:=http.DefaultTransport.(*http.Transport).Clone()
  transport.TLSClientConfig=&tls.Config{MinVersion:tls.VersionTLS12,RootCAs:roots}
  client:=&http.Client{Transport:transport,Timeout:15*time.Second}
- runtime,err:=bnbbridge.OpenRuntime(cfg,client,bnbbridge.Credentials{Identity:credential("REPUTATION_IDENTITY_TOKEN_FILE"),Trust:credential("REPUTATION_TRUST_TOKEN_FILE"),Reputation:credential("REPUTATION_PROOF_TOKEN_FILE"),Liftd:credential("REPUTATION_LIFTD_CALLBACK_TOKEN_FILE")});if err!=nil{return err}
+ runtime,err:=bnbbridge.OpenRuntime(cfg,client,bnbbridge.Credentials{Identity:credential("REPUTATION_IDENTITY_TOKEN_FILE"),Trust:credential("REPUTATION_TRUST_TOKEN_FILE"),Reputation:credential("REPUTATION_PROOF_TOKEN_FILE"),Liftd:credential("REPUTATION_LIFTD_CALLBACK_TOKEN_FILE"),LiftdIdentity:credential("REPUTATION_LIFTD_IDENTITY_TOKEN_FILE")});if err!=nil{return err}
  token,err:=credential("REPUTATION_SERVICE_TOKEN_FILE")(context.Background());if err!=nil{return err}
  handler,err:=bnbbridge.OperationalHandler(runtime,token);if err!=nil{return err}
  if cfg.LiftdURL!=""{

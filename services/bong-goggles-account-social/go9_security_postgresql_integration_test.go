@@ -58,6 +58,19 @@ func TestGO9AuthenticatedSecurity(t *testing.T){
  if e=store.Relationship(ctx,memberB,memberA,"block",false);e!=nil{t.Fatal(e)}
  if e=h.Sessions.VerifyRules(ctx,match.ID);e!=nil{t.Fatal(e)}
  var moves,commands int;if e=store.DB.QueryRowContext(ctx,"SELECT (SELECT count(*) FROM bg_account_social.classic_rule_moves WHERE session_id=$1),(SELECT count(*) FROM bg_account_social.classic_session_commands WHERE session_id=$1)",match.ID).Scan(&moves,&commands);e!=nil||moves!=7||commands!=7{t.Fatal("journal cardinality",moves,commands,e)}
+ // A separate restricted database role cannot alter Go history; the
+ // isolated operator deliberately corrupts a durable trace and must be
+ // detected even after the replay prefix has been cached.
+ var hash string
+ if e=store.DB.QueryRowContext(ctx,"SELECT after_hash FROM bg_account_social.classic_rule_moves WHERE session_id=$1 AND sequence=2",match.ID).Scan(&hash);e!=nil{t.Fatal(e)}
+ tx,e:=store.DB.BeginTx(ctx,nil);if e!=nil{t.Fatal(e)}
+ for _,q:=range []string{"CREATE ROLE go9_history_test NOLOGIN","GRANT USAGE ON SCHEMA bg_account_social TO go9_history_test","GRANT SELECT,INSERT ON bg_account_social.classic_rule_moves,bg_account_social.classic_rule_genesis,bg_account_social.classic_room_messages TO go9_history_test","SET LOCAL ROLE go9_history_test"}{if _,e=tx.ExecContext(ctx,q);e!=nil{tx.Rollback();t.Fatal(e)}}
+ for _,name:=range []string{"classic_rule_moves","classic_rule_genesis","classic_room_messages"}{var forbidden bool;if e=tx.QueryRowContext(ctx,"SELECT has_any_column_privilege(current_user,$1,'UPDATE') OR has_table_privilege(current_user,$1,'DELETE') OR has_table_privilege(current_user,$1,'TRUNCATE')","bg_account_social."+name).Scan(&forbidden);e!=nil||forbidden{tx.Rollback();t.Fatal("history mutation privilege",name,e)}}
+ if e=tx.Rollback();e!=nil{t.Fatal(e)}
+ if _,e=store.DB.ExecContext(ctx,"UPDATE bg_account_social.classic_rule_moves SET after_hash=$3 WHERE session_id=$1 AND sequence=$2",match.ID,2,strings.Repeat("f",64));e!=nil{t.Fatal(e)}
+ if e=h.Sessions.VerifyRules(ctx,match.ID);e==nil{t.Fatal("tampered journal accepted")}
+ if _,e=store.DB.ExecContext(ctx,"UPDATE bg_account_social.classic_rule_moves SET after_hash=$3 WHERE session_id=$1 AND sequence=$2",match.ID,2,hash);e!=nil{t.Fatal(e)}
+ if e=h.Sessions.VerifyRules(ctx,match.ID);e!=nil{t.Fatal("restored journal rejected",e)}
  // Exactly one shared review budget for each authenticated subject; the
  // earlier blocked review consumed one slot, including unauthorized probes.
  for i:=0;i<19;i++{probe("GET",path+"/go-review","",a,200)}

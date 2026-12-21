@@ -1,6 +1,7 @@
 import {createHash,randomBytes} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier,validateSessionGrants} from './auth.mjs';
 import {canonical} from './canonical.mjs';
+import {assertSafetyRiskAllowed} from './safety-control.mjs';
 import {enforceFraudHold} from './fraud.mjs';
 import {checkSchema} from './schema.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v);
@@ -53,6 +54,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       try {
         client=await pool.connect();await client.query('BEGIN');await checkSchema(client);
         await client.query("SET LOCAL lock_timeout='3s'");await client.query("SET LOCAL statement_timeout='10s'");
+        if(input.online)await assertSafetyRiskAllowed(client);
         await lock(client);await fresh(token,input.driverId,principal);
         const prior=(await client.query('SELECT request,result FROM liftd.availability_commands WHERE driver_id=$1 AND command_id=$2',[input.driverId,input.commandId])).rows[0];
         if(prior){if(canonical(prior.request)!==canonical({...input,accountId:principal.accountId}))fail('IDEMPOTENCY_CONFLICT');await fresh(token,input.driverId,principal);await client.query('COMMIT');return Object.freeze(prior.result);}
@@ -76,7 +78,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
     async select(client,trip,command,candidateCheck) {
       if(trip.state!=='REQUESTED')fail('INVALID_TRANSITION');
       if(command.expectedRevision!==trip.revision)fail('STALE_REVISION');
-      if(isPaused())fail('SERVICE_PAUSED');await enforceFraudHold(client,trip.id,time());await lock(client);
+      if(isPaused())fail('SERVICE_PAUSED');await assertSafetyRiskAllowed(client);await enforceFraudHold(client,trip.id,time());await lock(client);
       const rows=(await client.query(`SELECT a.* FROM liftd.driver_availability a WHERE online AND expires_at>$1
         AND NOT EXISTS(SELECT 1 FROM liftd.trips t WHERE t.state IN ('ASSIGNED','ARRIVED','IN_PROGRESS') AND (t.driver_id=a.driver_id OR t.vehicle_id=a.vehicle_id))`,[time()])).rows;
       for(const row of rankCandidates(rows)) {
@@ -94,6 +96,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       fail('NO_ELIGIBLE_DRIVER');
     },
     async leaseFor(client,trip,action) {
+      if(['arrive','start'].includes(action))await enforceFraudHold(client,trip.id,time());
       await lock(client);
       const lease=(await client.query('SELECT * FROM liftd.assignment_leases WHERE trip_id=$1 FOR UPDATE',[trip.id])).rows[0];
       if(!lease||lease.driver_id!==trip.driverId||lease.vehicle_id!==trip.vehicleId)fail('ASSIGNMENT_REQUIRED');
@@ -104,6 +107,7 @@ export function createDispatchAdapter({pool,authenticator,eligibilityAdapter,ava
       return lease;
     },
     async check(client,trip,action,selection,lease) {
+      if(['assign','arrive','start'].includes(action)){await assertSafetyRiskAllowed(client);await enforceFraudHold(client,trip.id,time());}
       if(selection) {
         const row=(await client.query('SELECT * FROM liftd.driver_availability WHERE driver_id=$1 FOR UPDATE',[selection.command.driverId])).rows[0];
         if(!row||!row.online||Number(row.expires_at)<=time()||Number(row.revision)!==selection.availabilityRevision||row.account_id!==selection.accountId||row.vehicle_id!==selection.command.vehicleId||selection.expiresAt<=time())fail('AVAILABILITY_EXPIRED');

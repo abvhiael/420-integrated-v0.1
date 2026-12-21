@@ -1,3 +1,5 @@
+import {assertSafetyRiskAllowed} from './safety-control.mjs';
+import {enforceFraudHold} from './fraud.mjs';
 import {samePrincipal,AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
@@ -56,7 +58,7 @@ export function createDriverOfferService({pool,authenticator,tripService,eligibi
     await client.query("SET LOCAL lock_timeout='3s'");
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:trip:'+offerId]);
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended('liftd:dispatch:CA:BC:Vancouver',0))");
-    await guard();
+    await guard();await assertSafetyRiskAllowed(client);await enforceFraudHold(client,offerId,now());
     const prior=(await client.query('SELECT request,result FROM liftd.offer_commands WHERE driver_id=$1 AND command_id=$2',[driverId,body.commandId])).rows[0];
     if(prior){
       if(canonical(prior.request)!==canonical(body))fail('IDEMPOTENCY_CONFLICT');

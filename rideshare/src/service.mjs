@@ -1,3 +1,4 @@
+import {assertSafetyRiskAllowed} from './safety-control.mjs';
 import {samePrincipal,AuthError, record} from './auth.mjs';
 import {createTrip, transitionTrip, participantView} from './trip.mjs';
 const id = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value);
@@ -35,7 +36,7 @@ export function createTripService({authenticator, store, clock = () => Math.floo
             if(privateLocationStore) await privateLocationStore.bind(client,next,principal);
             if(quoteService) await quoteService.bind(client,next,principal,input.quoteId);
             if(paymentService) await paymentService.recordLifecycle(client,next,'create',current(principal));
-          }}, async () => trip);
+          }}, async (_old,client) => {if(client?.query)await assertSafetyRiskAllowed(client);return trip});
       }
       const fresh=await authenticator.authorize(token,{action:'trip.create',resource:`account:${input.riderId}`});if(!samePrincipal(fresh,principal))throw new AuthError('SESSION_BINDING_MISMATCH');current(fresh);
       await store.create(trip); return trip;

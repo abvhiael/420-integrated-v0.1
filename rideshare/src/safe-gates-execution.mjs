@@ -44,12 +44,12 @@ export function createSafeGateCoordinator({safety,support,identity,escalation,au
    await record('SAFE-SUPPORT','open',p,tripId,{caseId:result.caseId});
    return Object.freeze({caseId:result.caseId,accepted:true});
   },
-  async routeEscalation({token,caseId,createdAt,acknowledgedAt=null,acknowledgedBy=null}){
+  async routeEscalation({token,caseId,createdAt,acknowledgedAt=null,acknowledgedBy=null,ackLimitSeconds=120}){
    if(!id(caseId))fail('SAFE_INPUT_INVALID');
    const p=await actor(token,'safety.escalate',caseId);
    const duty=validateDutyCoverage(await roster.current(),now());
-   const decision=assessEscalation({...duty,createdAt,acknowledgedAt,acknowledgedBy},now());
-   if(decision.state==='ACKNOWLEDGED')return Object.freeze({state:'ACKNOWLEDGED'});
+   const decision=assessEscalation({...duty,createdAt,acknowledgedAt,acknowledgedBy,ackLimitSeconds},now());
+   if(['ACKNOWLEDGED','LATE_ACKNOWLEDGMENT'].includes(decision.state))return Object.freeze({state:decision.state});
    const target=decision.route;
    if(!id(target))fail('SAFE_ESCALATION_UNSTAFFED');
    const dispatch=await escalation.deliver({caseId,target,kind:'safety'});

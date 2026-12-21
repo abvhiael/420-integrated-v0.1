@@ -1,6 +1,7 @@
 import {randomBytes} from 'node:crypto';
 import {samePrincipal,AuthError,record} from './auth.mjs';
 import {canonical} from './canonical.mjs';
+import {assertSafetyRiskAllowed} from './safety-control.mjs';
 import {checkSchema} from './schema.mjs';
 import {quoteAmounts,quoteHash,CANCELLATION_POLICY} from './fare.mjs';
 const id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v);
@@ -17,7 +18,7 @@ export function createQuoteService({pool,authenticator,locationService,privateSt
   async function transaction(principal,commandId,action,request,guard,produce) {
     if(!id(commandId))fail('INVALID_REQUEST',400);let client;
     try {
-      client=await pool.connect();await client.query('BEGIN');await checkSchema(client);
+      client=await pool.connect();await client.query('BEGIN');await checkSchema(client);await assertSafetyRiskAllowed(client);
       await client.query("SET LOCAL lock_timeout='3s'");await client.query("SET LOCAL idle_in_transaction_session_timeout='15s'");
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`liftd:quote-command:${principal.subject}:${commandId}`]);await guard();
       const prior=(await client.query('SELECT action,request,result FROM liftd.quote_commands WHERE rider_id=$1 AND command_id=$2',[principal.subject,commandId])).rows[0];

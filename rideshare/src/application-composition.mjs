@@ -1,3 +1,5 @@
+import {createOperationalSafetyService} from './operational-safety-service.mjs';
+import {createSafetyOwner} from './safety-owner.mjs';
 import {createReputationOwner,createReputationCallback,createReputationOutbox} from './reputation-owner.mjs';
 import {createCanonicalArbitrationWitness} from './canonical-arbitration-witness.mjs';
 import {createArbitrationService,createArbitrationWalletResolver} from './arbitration-service.mjs';
@@ -84,6 +86,13 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const requestAuthority=ownerIdentity?createRequestAuthority(rawAuthenticator,pool):undefined;
  const authenticator=requestAuthority?.authenticator??rawAuthenticator;
  if(requestAuthority)pool=requestAuthority.pool;
+ let safetyOps,safetyClient;
+ if(a.safetyOperations){
+  if(!ownerIdentity||!registry||[a.communications?.messenger?.publicKey,a.communications?.notifications?.publicKey,a.disputes?.reputation?.publicKey].includes(a.safetyOperations.publicKey)||Object.values(a.providers).some(p=>p.credential===a.safetyOperations.provider.credential||new URL(p.endpoint).origin===new URL(a.safetyOperations.provider.endpoint).origin))fail();
+  safetyClient=createProviderClient(a.safetyOperations.provider,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});
+  const owner=createSafetyOwner({call:safetyClient.call,publicKey:a.safetyOperations.publicKey,clock});
+  safetyOps=createOperationalSafetyService({pool,authenticator,owner,release:{environment:deployment.environment,releaseSha:deployment.releaseSha,configDigest:deployment.configDigest},evidenceKeys:a.safetyOperations.evidenceKeys,activeEvidenceKey:a.safetyOperations.activeEvidenceKey,clock});
+ }
  // Existing isolated rehearsals may omit the managed communications config;
  // never fall back to unsigned/unencrypted legacy owner calls.
  const unavailable=async()=>{throw new AuthError('COMMUNICATION_OWNER_NOT_ADMITTED',503)};
@@ -117,7 +126,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const payment=createPaymentService({pool,authenticator,authority,clock,isPaused});
  const trip=createTripService({authenticator,store:tripStore,eligibilityAdapter,privateLocationStore:privateStore,dispatchAdapter:dispatch,quoteService:quote,paymentService:payment,clock,isPaused});
  const expiryWorker=createDispatchExpiryWorker({pool,store:tripStore,dispatch,quote,payment,clock});
- const safety=createSafetyService({pool,store:tripStore,authenticator,paymentService:payment,clock});
+ const safety=createSafetyService({pool,store:tripStore,authenticator,paymentService:payment,onIncident:safetyOps?.onIncident,verifyOperator:safetyOps?.verifyOperator,clock});
  const preferenceStore=createPostgresRiderPreferenceStore(pool);
  const preferences=createRiderPreferenceService({authorize:authenticator.authorize,store:preferenceStore});
  const onboardingStore=createPostgresDriverOnboardingStore(pool);
@@ -134,7 +143,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   notifications:{publish:async request=>{if(!outbox)await unavailable();const current=await tripStore.get(request.event.tripId);if(!current||current.revision!==request.event.revision||current.riderId!==request.recipient)throw new AuthError('EVENT_AUTHORITY_CHANGED',403);return outbox.enqueue(pool,current)}},
   preferencesFor:(_subject,accountId)=>preferenceStore.read(accountId),consentGuard,clock});
  const monitors=createOperatorMonitors({pool,tripStore,eligibilityAdapter,clock});
- const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),clock});
+ const operator=createOperatorConsoleService({authenticator,tripStore,dispatchMonitor:monitors.dispatch,eligibilityMonitor:monitors.eligibility,safetyService:safety,audit:createPostgresOperatorAudit(pool),verifyOperator:safetyOps?.verifyOperator,clock});
  const travel=createTravelHandoffService({authenticator,tripStore,consentStore:createPostgresTravelConsentStore(pool,{clock}),clock});
  let repOutbox,repCallback,repOwner,arbitration,arbWitness;const disputeClients=[];
  if(a.disputes){
@@ -144,19 +153,21 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   if(origin(rep.provider)!==origin(rep.moderatorProvider)||origin(rep.provider)===origin(arb.walletProvider)||rep.callbackCredential===rep.provider.credential||rep.callbackCredential===rep.moderatorProvider.credential||rep.callbackCredential===arb.walletProvider.credential)fail();
   const provider=cfg=>{const c=createProviderClient(cfg,{media:'application/json',transport,timeoutMs:a.providerTimeoutMs});disputeClients.push(c);return c};
   repOwner=createReputationOwner({call:provider(rep.provider).call,moderateCall:provider(rep.moderatorProvider).call,publicKey:rep.publicKey,clock});
-  repOutbox=createReputationOutbox({pool,owner:repOwner,clock});repCallback=createReputationCallback({pool,credential:rep.callbackCredential});
+  repOutbox=createReputationOutbox({pool,owner:repOwner,clock});repCallback=createReputationCallback({pool,credential:rep.callbackCredential,clock});
   arbWitness=createCanonicalArbitrationWitness(arb.chain,{transport,timeoutMs:a.providerTimeoutMs});
   arbitration=createArbitrationService({pool,authenticator,witness:arbWitness,resolveWallet:createArbitrationWalletResolver({call:provider(arb.walletProvider).call,chainId:arb.chain.chainId}),clock});
  }
- const support=createSupportCaseService({pool,authenticator,arbitration,clock});
+ const support=createSupportCaseService({pool,authenticator,arbitration,onCase:safetyOps?.onCase,verifyOperator:safetyOps?.verifyOperator,clock});
  const review=createReviewService({pool,authenticator,reputationOutbox:repOutbox,verifyModerator:repOwner?.verifyModerator,clock});
- const fraud=createFraudService({pool,authenticator,clock});
+ const fraud=createFraudService({pool,authenticator,verifyOperator:safetyOps?.verifyOperator,clock});
  const economic=createEconomicReconciliationService({pool,authenticator,clock});
  const privacy=createPrivacyService({pool,authenticator,clock});
- const services=Object.freeze({trip,location,dispatch,quote,payment,safety,preferences,onboarding,onboardingReview,offers,communication,operator,travel,support,review,fraud,economic,privacy});
+ const wrapped=safetyOps?safetyOps.wrap(safety,support):{safety,support};
+ const services=Object.freeze({trip,location,dispatch,quote,payment,safety:wrapped.safety,preferences,onboarding,onboardingReview,offers,communication,operator,travel,support:wrapped.support,review,fraud,economic,privacy});
  const actual=createHttpHandler(...HANDLER_DEPENDENCIES.map(n=>services[n]));
  async function handleProtected(request){
   const path=new URL(request.url).pathname;
+  if(path.startsWith('/v1/rideshare/operations/'))return safetyOps?safetyOps.handle(request):reply(503,'SAFETY_OWNER_NOT_ADMITTED');
   // No trip creation or financial write path may be enabled through the isolated composition.
   // Read-only payment projections and safe existing trip recovery remain subject to canonical auth.
   if(request.method!=='GET'&&(path==='/v1/rideshare/trips'||/^\/v1\/rideshare\/trips\/[^/]+\/payments(?:\/|$)/.test(path))){
@@ -177,12 +188,12 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  }
  async function ready(){
   try{
-   const db=await assessReadiness(pool,{minimumMigrations:19});
+   const db=await assessReadiness(pool,{minimumMigrations:20});
    if(db.ready!==true||db.role!==deployment.role)return {ready:false};
    // All configured credentials are checked; do not expose endpoint names or credentials in public status.
-   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[]),...disputeClients.map(c=>c.ready()),...(arbWitness?[arbWitness.ready()]:[])]);
+   const result=await Promise.all([...Object.values(clients).map(c=>c.ready()),...(ownerIdentity?[ownerIdentity.ready(),registry.ready()]:[]),...(financialOwner?[financialOwner.ready()]:[]),...(messengerWitness?[messengerWitness.ready()]:[]),...disputeClients.map(c=>c.ready()),...(arbWitness?[arbWitness.ready()]:[]),...(safetyOps?[safetyClient.ready(),safetyOps.ready()]:[])]);
    return Object.freeze({ready:result.every(Boolean)});
   }catch{return {ready:false}}
  }
- return Object.freeze({handle,ready,runDispatchExpiry:async()=>{const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();if(repOutbox)await repOutbox.runOnce();return result},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
+ return Object.freeze({handle,ready,runDispatchExpiry:async()=>{if(!safetyOps){const result=await expiryWorker.runOnce();if(outbox)await outbox.runOnce();if(repOutbox)await repOutbox.runOnce();return result}const work=[['dispatch',()=>expiryWorker.runOnce()],['notifications',()=>outbox.runOnce()],['reputation',()=>repOutbox.runOnce()],['safety',async()=>{const result=await Promise.allSettled([safetyOps.routeOnce(),safetyOps.flushAudit()]);if(result.some(x=>x.status==='rejected'))throw new AuthError('SAFETY_ESCALATION_INCOMPLETE',503);return {busy:false}}]];const results=await Promise.allSettled(work.map(([name,run])=>safetyOps.trackWorker(name,run)));if(results.some(x=>x.status==='rejected'))throw new AuthError('SAFETY_WORKER_INCOMPLETE',503);return results[0].value},dependencyNames:HANDLER_DEPENDENCIES,attestation:deployment});
 }

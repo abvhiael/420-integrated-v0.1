@@ -7,7 +7,7 @@ export function redactedOperatorTrip(trip) {
  if(!trip||!id(trip.id)||!states.has(trip.state)||(!Number.isSafeInteger(trip.revision)||trip.revision<0))fail('INVALID_TRIP',503);
  return Object.freeze({tripId:trip.id,state:trip.state,revision:trip.revision,assigned:!!trip.driverId});
 }
-export function createOperatorConsoleService({authenticator,tripStore,dispatchMonitor,eligibilityMonitor,safetyService,audit,clock=()=>Math.floor(Date.now()/1000)}){
+export function createOperatorConsoleService({authenticator,tripStore,dispatchMonitor,eligibilityMonitor,safetyService,audit,verifyOperator,clock=()=>Math.floor(Date.now()/1000)}){
  if(typeof authenticator?.authorize!=='function'||typeof tripStore?.get!=='function'||
   typeof dispatchMonitor?.read!=='function'||typeof eligibilityMonitor?.read!=='function'||
   typeof safetyService?.read!=='function'||typeof safetyService?.resolve!=='function'||
@@ -36,6 +36,7 @@ export function createOperatorConsoleService({authenticator,tripStore,dispatchMo
  return Object.freeze({
   async snapshot(token,tripId) {
    const {p,trip}=await scopedTrip(token,tripId,'operator.monitor');
+   if(verifyOperator)await verifyOperator(p,'operator.monitor',tripId,{tripId},[trip.riderId,trip.driverId].filter(Boolean));
    const [dispatch,eligibility]=await Promise.all([dispatchMonitor.read(tripId),eligibilityMonitor.read(tripId)]);
    const fresh=await scopedTrip(token,tripId,'operator.monitor',p);
    if(fresh.trip.revision!==trip.revision||fresh.trip.state!==trip.state)fail('STALE_OPERATOR_VIEW',409);

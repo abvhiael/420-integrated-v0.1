@@ -54,7 +54,7 @@ export function createNotificationOutbox({pool,provider,clock=()=>Math.floor(Dat
  }
  return Object.freeze({enqueue,async runOnce(limit=10){
   if(!Number.isSafeInteger(limit)||limit<1||limit>25)fail();
-  let processed=0;for(let i=0;i<limit;i++){
+  let processed=0,failed=0;for(let i=0;i<limit;i++){
    const row=await claim();if(!row)break;
    try{
     if(!await current(row)){await finish(row,'suppressed');processed++;continue}
@@ -62,10 +62,10 @@ export function createNotificationOutbox({pool,provider,clock=()=>Math.floor(Dat
      event:{type:'liftd.trip.status',tripId:row.trip_id,state:row.state,revision:Number(row.trip_revision)}};
     const result=await provider.publish(payload);
     if(!states.has(result?.status)||!id(result.deliveryId))fail();
-    await finish(row,result.status,result.deliveryId);
-   }catch{await finish(row,'pending')}
+    await finish(row,result.status,result.deliveryId);if(result.status==='permanent_failure')failed++;
+   }catch{failed++;await finish(row,'pending')}
    processed++;
   }
-  return {processed};
+  return {processed,failed};
  }});
 }

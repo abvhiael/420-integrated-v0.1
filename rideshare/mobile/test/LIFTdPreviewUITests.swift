@@ -12,6 +12,10 @@ final class LIFTdPreviewUITests: XCTestCase {
         let driver = app.buttons["Open driver preview"]
         XCTAssertTrue(rider.waitForExistence(timeout: 25), "Welcome screen must expose rider preview")
         XCTAssertTrue(driver.exists, "Welcome screen must expose driver preview")
+        let checks = app.buttons["Run native qualification checks"]
+        XCTAssertTrue(checks.waitForExistence(timeout: 10))
+        checks.tap()
+        XCTAssertTrue(app.staticTexts["Native credential and recovery checks passed"].waitForExistence(timeout: 35))
         rider.tap()
         XCTAssertTrue(app.staticTexts["Your ride"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["No confirmed trip"].exists)
@@ -28,6 +32,10 @@ final class LIFTdPreviewUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Driver workspace"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["Request online availability"].isEnabled)
         XCTAssertFalse(app.buttons["Request trip start"].isEnabled)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(rider.waitForExistence(timeout: 15), "Backgrounding must discard preview role")
+        driver.tap()
         app.terminate()
         app.launch()
         XCTAssertTrue(rider.waitForExistence(timeout: 25), "Relaunch must not restore rider or driver authority")

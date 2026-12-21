@@ -25,8 +25,9 @@ test('actual canonical Registry, Arbitration contracts and PostgreSQL: case/evid
   await migrate(pool);const [gov,riderKey,driverKey,resolver,appealResolver,outsider]=await rpc('eth_accounts');
   const riderWallet=await deploy(gov,'LiftdArbitrationPartyFixture420',[w(riderKey)]),driverWallet=await deploy(gov,'LiftdArbitrationPartyFixture420',[w(driverKey)]);
   const reg=await deploy(gov,'ProtocolRegistry',[w(gov)]);await rpc('anvil_setCode',[PROTOCOL_REGISTRY,await rpc('eth_getCode',[reg,'latest'])]);
-  const policies=await deploy(gov,'ArbitrationPolicyRegistry420',[w(gov)]),cases=await deploy(gov,'ArbitrationCaseRegistry420',[w(gov),w(policies)]),rulings=await deploy(gov,'ArbitrationRulingRegistry420',[w(cases)]),router=await deploy(gov,'ArbitrationRouter420',[w(policies),w(cases),w(rulings)]);
+  const policies=await deploy(gov,'ArbitrationPolicyRegistry420',[w(gov)]),cases=await deploy(gov,'ArbitrationCaseRegistry420',[w(gov),w(policies)]),rulings=await deploy(gov,'ArbitrationRulingRegistry420',[w(cases)]);
   await send(gov,cases,call('bindRulingRegistry(address)',w(rulings)));
+  const router=await deploy(gov,'ArbitrationRouter420',[w(policies),w(cases),w(rulings)]);
   const domainId=hash('LIFTd local qualification'),originComponentId=hash('420/component/liftd/v1'),component=hash('420/component/arbitration/v1');
   const register=(id,a)=>send(gov,PROTOCOL_REGISTRY,call('registerComponent(bytes32,address,(uint16,uint16,uint16),uint8)',w(id),w(a),n(1),n(0),n(0),n(2)));
   await register(component,router);await register(originComponentId,riderWallet);

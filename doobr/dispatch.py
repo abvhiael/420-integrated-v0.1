@@ -200,7 +200,7 @@ def match_couriers(*, connect, issuer, store, token, tenant_id, order_id,
                 with db.cursor() as c:
                     c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
                     c.execute("""SELECT region_id,state FROM doobr_private.delivery_orders
-                       WHERE tenant_id=%s AND order_id=%s""",(tenant_id,order_id))
+                       WHERE tenant_id=%s AND order_id=%s FOR UPDATE""",(tenant_id,order_id))
                     order=c.fetchone()
                     if not order or order[1]!="RETAILER_READY":
                         raise Denied("order not ready for scheduling")

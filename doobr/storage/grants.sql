@@ -48,3 +48,4 @@ GRANT SELECT ON doobr_private.lifecycle_history,doobr_private.lifecycle_control 
 -- RM06: only trusted runtime may append scoped receipts; immutable, no policy/approval provisioning.
 GRANT INSERT ON doobr_private.compliance_receipts TO doobr_runtime;
 GRANT SELECT ON doobr_private.compliance_receipts TO doobr_readonly;
+GRANT SELECT ON doobr_private.compliance_publications TO doobr_readonly;

@@ -40,7 +40,7 @@ class Tests(unittest.TestCase):
   with cls.admin.transaction(),cls.admin.cursor() as c:
    c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(T,))
    c.execute("INSERT INTO doobr_private.tenants(tenant_id,label) VALUES (%s,'tenant'),(%s,'foreign')",(T,FOREIGN))
-   c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended) VALUES(%s,false)",(T,))
+   c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended,compliance_mode) VALUES(%s,false,'SYNTHETIC')",(T,))
    for actor,kind in ((C,"COURIER"),(OP,"OPERATOR"),(BUYER,"CONSUMER"),(STORE,"RETAILER")):
     c.execute("INSERT INTO doobr_private.actors(tenant_id,actor_id,identity_ref,kind,state) VALUES(%s,%s,%s,%s,'ACTIVE')",(T,actor,kind+actor,kind))
    c.execute("""INSERT INTO doobr_private.service_regions(tenant_id,region_id,region_code,country_code,province_code,municipality_ref,boundary,policy_ref)

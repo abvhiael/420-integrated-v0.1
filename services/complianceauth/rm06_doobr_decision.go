@@ -2,6 +2,7 @@ package complianceauth
 
 import (
  "context"
+ "bytes"
  "crypto/ed25519"
  "encoding/base64"
  "encoding/json"
@@ -189,7 +190,9 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  pub,err:=a.Signer.PublicKey(ctx,a.KeyID)
  if err!=nil||!a.ReceiptKey.Equal(pub){return zero,ErrUnauthorized}
  sig,err:=a.Signer.Sign(ctx,a.KeyID,payload)
- if err!=nil||!ed25519.Verify(a.ReceiptKey,payload,sig)||check(clock())!=nil||ctx.Err()!=nil{
+ final:=clock()
+ if err!=nil||!ed25519.Verify(a.ReceiptKey,payload,sig)||final.Before(end)||
+  !final.Before(expiry)||check(final)!=nil||ctx.Err()!=nil{
   return zero,ErrUnavailable
  }
  return RM06Envelope{base64.RawURLEncoding.EncodeToString(payload),base64.RawURLEncoding.EncodeToString(sig)},nil
@@ -200,11 +203,23 @@ func(a RM06API) serve(w http.ResponseWriter,r *http.Request,auth C051Authenticat
  if r.Header.Get("Content-Type")!="application/json"{c051Fail(w,415);return}
  token:=r.Header.Get("Authorization")
  if !strings.HasPrefix(token,"Bearer ")||len(token)<=7||len(token)>4096{c051Fail(w,401);return}
- decoder:=json.NewDecoder(http.MaxBytesReader(w,r.Body,maxC051Body));decoder.DisallowUnknownFields()
+ raw,err:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body))
+ if err!=nil{c051Fail(w,400);return}
+ // The request is flat: reject duplicate members, unknown fields and trailing JSON.
+ members:=json.NewDecoder(bytes.NewReader(raw))
+ open,err:=members.Token();if err!=nil||open!=json.Delim('{'){c051Fail(w,400);return}
+ seen:=map[string]bool{}
+ for members.More(){
+  k,e:=members.Token();key,ok:=k.(string)
+  if e!=nil||!ok||seen[key]{c051Fail(w,400);return};seen[key]=true
+  var v json.RawMessage;if members.Decode(&v)!=nil{c051Fail(w,400);return}
+ }
+ if end,e:=members.Token();e!=nil||end!=json.Delim('}')||len(seen)!=14{c051Fail(w,400);return}
+ var extra any
+ if !errors.Is(members.Decode(&extra),io.EOF){c051Fail(w,400);return}
+ decoder:=json.NewDecoder(bytes.NewReader(raw));decoder.DisallowUnknownFields()
  var request RM06Request
  if decoder.Decode(&request)!=nil||!rm06RequestValid(request){c051Fail(w,400);return}
- var extra any
- if !errors.Is(decoder.Decode(&extra),io.EOF){c051Fail(w,400);return}
  ctx,err:=auth.AuthorizeEvaluation(r.Context(),token[7:],request.TenantID)
  if err!=nil||ctx==nil||ctx.Err()!=nil{c051Fail(w,403);return}
  ok,err:=gate.CanServe(ctx,scope,generation)

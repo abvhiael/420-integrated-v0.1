@@ -172,8 +172,7 @@ def require_policy(c,connect,tenant,order,actor,action,operation_id,context,*,mu
         if stage=="IN_TRANSIT":require(previous=="DISPATCH")
         if stage=="RECOVERY":require(last and previous=="DISPATCH","recovery requires prior custody/dispatch")
         if last and last[3]:
-            require(stage=="RECOVERY" or action in {"REVOKE_LOCATION","WRITE_LOCATION","NAVIGATE"},
-                    "halted sale cannot resume")
+            require(stage=="RECOVERY","halted sale cannot resume")
         request=dict(tenant_id=tenant,order_id=order,actor_id=actor,municipality=municipality,
                      region_id=str(region),stage=stage,action=action,entry=gate.entry,state=state,
                      expected_revision=revision,idempotency_key=operation_id,context_digest=digest(context),

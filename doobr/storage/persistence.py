@@ -45,7 +45,7 @@ order_commands dispatch_offers dispatch_assignments console_cases console_case_e
 location_permissions location_samples mobile_replay_receipts return_cases return_events
 event_outbox event_receipts operation_audit instance_heartbeats
 identity_devices identity_session_bindings wallet_consent_refs wallet_consent_nonces
-lifecycle_control lifecycle_history compliance_receipts""".split())
+lifecycle_control lifecycle_history compliance_receipts compliance_publications""".split())
 ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer")
 ALLOWED_DSN = frozenset({"host","port","dbname","user","password","sslmode","sslrootcert",
                          "channel_binding","connect_timeout","application_name"})

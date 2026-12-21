@@ -205,7 +205,7 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   // Act only succeeds after an atomic command commit or a verified exact retry.
   // The acknowledged sequence is the command sequence, not the potentially newer snapshot.
   response:=map[string]any{"session":state,"onChain":false,"wager":false,"rewards":false}
-  if state.GameID=="checkers"||state.GameID==BackgammonGameID||state.GameID==DominoesGameID||state.GameID==CrazyEightsGameID||state.GameID==EuchreGameID||state.GameID==RollinStonedGameID||state.GameID==GoFishGameID||state.GameID==HeartsGameID{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
+  if state.GameID=="go"||state.GameID=="checkers"||state.GameID==BackgammonGameID||state.GameID==DominoesGameID||state.GameID==CrazyEightsGameID||state.GameID==EuchreGameID||state.GameID==RollinStonedGameID||state.GameID==GoFishGameID||state.GameID==HeartsGameID{response["acknowledgement"]=map[string]any{"requestId":req.RequestID,"sequence":req.ExpectedSequence}}
   writeJSON(w,200,response);return
  }
  if len(parts)==2&&parts[1]=="events"&&r.Method=="GET"{

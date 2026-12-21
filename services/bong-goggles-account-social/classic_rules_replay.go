@@ -127,7 +127,7 @@ func (s *ClassicSessions) verifyRulesTraceTx(ctx context.Context,tx *sql.Tx,rec 
   }
  }
  if isClassicGo(adapter){
-  timing,err:=goTimingFromFrame(initialFrame);if err!=nil{return ErrUnavailable};if timing!=nil{balance,err:=goClockForProfile(timing.Profile);if err!=nil||timing.Remaining!=[2]int64{balance,balance}{return ErrUnavailable};original,e=goFrameWithTiming(adapter,original,timing);if e!=nil{return ErrUnavailable}}
+  timing,err:=goTimingFromFrame(initialFrame);if err!=nil{return ErrUnavailable};if timing!=nil{initial,err:=goInitialTiming(timing.Profile,timing.At);if err!=nil||initial.Remaining!=timing.Remaining||(initial.Periods==nil)!=(timing.Periods==nil)||initial.Periods!=nil&&*initial.Periods!=*timing.Periods{return ErrUnavailable};original,e=goFrameWithTiming(adapter,original,timing);if e!=nil{return ErrUnavailable}}
  }
  if !bytes.Equal(original,canonicalInitial){return ErrUnavailable}
  }

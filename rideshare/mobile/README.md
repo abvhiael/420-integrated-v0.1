@@ -1,11 +1,29 @@
-# LIFTd Mobile — MBL-1
+# LIFTd native mobile
 
-Shared TypeScript React Native / Expo scaffold for Android and iOS. This is **not an authenticated production client**, rider-booking app or driver-dispatch app. The rider/driver role screens are locally isolated previews and deliberately have no network, payment, location, account or trip authority.
+The shared React Native/Expo SDK 54 Android and iOS application defaults to **nonproduction preview**. The R13 operational assembly uses canonical 420ID confidential SSO, fresh role-scoped authority, and existing server-owned rider/driver/Wallet/Pay/Travel/Messenger boundaries. No public ride, real payment, production credential or dispatch admission is enabled by the mobile app.
 
-## Local checks
+## Frozen build preparation
 
-With Node 22 or later: `npm install --ignore-scripts` then `npm run check`. Android debug: `npx expo prebuild --platform android --non-interactive` then `cd android && ./gradlew :app:assembleDebug`. iOS simulator: on macOS with Xcode, `npx expo prebuild --platform ios --non-interactive` then build the generated workspace in Debug for an iOS Simulator destination.
+Use Node 22, Java 17 for Android and Xcode/CocoaPods on macOS for iOS. In this directory:
 
-The scoped CI workflow publishes an unsigned/nonproduction Android debug APK if its build succeeds; it does not publish to Google Play or TestFlight. iOS compilation requires macOS/Xcode and cannot be certified from Linux. Signing, device testing, external Identity, Location, Wallet, Pay, eligibility, and operator approval remain in TN-MBL testnet gates.
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check
+# Preview qualification (no live API):
+export LIFTD_NATIVE_QUALIFICATION=1
+npx --no-install expo export --platform android --output-dir /tmp/liftd-android-bundle
+node test/expo-native-prebuild.mjs android
+(cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon)
+# On macOS, use the same locked npm input:
+npx --no-install expo export --platform ios --output-dir /tmp/liftd-ios-bundle
+node test/expo-native-prebuild.mjs ios
+(cd ios && pod install)
+```
 
-No production endpoints or secrets may be introduced in MBL-1. Do not enable any real booking merely by deploying this shell.
+The native prebuild helper adapts the exact SDK 54 CLI to the security-patched tar 8 dependency in disposable node_modules. Metro uses the existing shared policies and SDK directly, without cloning or weakening them. Android x86_64 is emulator qualification only, not a physical-device release. Build iOS against the generated workspace with Release configuration, iphonesimulator SDK, and CODE_SIGNING_ALLOWED=NO for simulator qualification.
+
+## Controlled testnet packaging
+
+Use an independently approved managed JSON file via LIFTD_NATIVE_CONFIG_FILE containing exactly apiOrigin (approved HTTPS .420integrated.org origin), environment (testnet), and releaseSha (40 lowercase hexadecimal characters). Do not store credentials in this file; do not set LIFTD_NATIVE_QUALIFICATION for distribution. A managed configuration never enables public transport or financial admission. Reuse the exact npm lockfile, retained CocoaPods resolution and qualified native toolchain. Audit the generated native manifests and bind release provenance to the actual approved backend SHA. Actual arm64/device assembly, Android release signing, Apple signing/provisioning, TestFlight/internal distribution and physical-device installation require independently approved identities and testnet environment; do not treat emulator APKs or unsigned simulator apps as distribution acceptance.
+
+See [R13 implementation and evidence](../../docs/rideshare/LIFTD-R13-NATIVE-APPLICATIONS.md) and the existing TN-MBL-1–4 gates. Native background operation is intentionally suspend/revalidate, not background location tracking. Native notification permission and privacy-safe hints do not certify actual APNs/FCM delivery.

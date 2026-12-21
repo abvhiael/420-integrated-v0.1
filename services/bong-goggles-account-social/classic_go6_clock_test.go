@@ -16,7 +16,7 @@ func TestGO6ByoYomiBoundaries(t *testing.T){
 func TestGO6ByoYomiAdapter(t *testing.T){
  adapter,e:=NewGoRulesAdapter();if e!=nil{t.Fatal(e)}
  room:=ClassicRoom{GameID:"go",SeatCount:2,Format:"handicap-2"}
- seats:=[]ClassicSeat{{Index:0,Controller:"human"},{Index:1,Controller:"human"}}
+ seats:=[]ClassicSeat{{Index:0,Controller:"human",Subject:"10000000-1111-4111-8111-111111111111"},{Index:1,Controller:"human",Subject:"20000000-2222-4222-8222-222222222222"}}
  raw,turn,e:=adapter.InitialWithSeed([32]byte{1},room,seats);if e!=nil||turn!=1{t.Fatal(turn,e)}
  const at int64=1700000000000;clock,_:=goInitialTiming("10+5x30",at);raw,e=goFrameWithTiming(adapter,raw,clock);if e!=nil{t.Fatal(e)}
  move:=func(seat int,at int64,m string){t.Helper();next,_,_,_,err:=adapter.applyGoTime(raw,seat,goTimedEvent{At:at,Move:json.RawMessage(m)});if err!=nil{t.Fatal(err)};raw=next}

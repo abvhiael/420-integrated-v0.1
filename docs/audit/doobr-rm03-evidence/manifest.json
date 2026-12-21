@@ -58,7 +58,67 @@
       ],
       "path": "docs/audit/doobr-rm03-evidence/initial-job-157099637644.txt",
       "blob_sha": "ab259dcca2e5eef127e3ec269e499e0b792e0681"
+    },
+    {
+      "run": 50895170987,
+      "job": 157101194594,
+      "sha": "d5b28868f54cb370d9f9774aeb359957748061ff",
+      "conclusion": "success",
+      "passed": 5,
+      "failed": 0,
+      "scope": "Matching PostgreSQL 15.20 tools; affected recovery, dependent actual transaction/concurrency fixture and skipped crypto tests. 5 passed, one overlaps initial successful test; 10 distinct tests pass across two runs.",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install scoped persistence dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable certificate-verified TLS and SCRAM on isolated service",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact SHA and affected recovery qualification (retain six successful tests)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "path": "docs/audit/doobr-rm03-evidence/recovery-job-157101194594.txt",
+      "blob_sha": "70cb22e00f87d405e6713c4575b9434bd33ac7e8"
     }
   ],
-  "status": "RECOVERY_REQUALIFICATION_IN_PROGRESS"
+  "status": "REPOSITORY_QUALIFIED",
+  "qualified_candidate": "d5b28868f54cb370d9f9774aeb359957748061ff",
+  "distinct_passing_tests": 10,
+  "historical_failure": "PG18 restore utility transaction_timeout unsupported by PG15; corrected with matching client validation and pinned PG15 tools."
 }

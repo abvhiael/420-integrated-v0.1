@@ -87,7 +87,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: liftd-r10-arbitration-owner
+          name: liftd-r10-corrected-arbitration-owner
           path: /tmp/liftd-r10-evidence/
           if-no-files-found: error
   affected-regressions:
@@ -121,32 +121,14 @@ jobs:
           npm ci --prefix rideshare --ignore-scripts
           node --test --test-concurrency=1 rideshare/test/postgres/application-composition.test.mjs rideshare/test/application-runtime.test.mjs 2>&1 | tee /tmp/liftd-r10-evidence/node.log
           go test -v ./reputation/bnbbridge 2>&1 | tee /tmp/liftd-r10-evidence/reputation.log
-          go test -run '^
-      - if: always()
-        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: liftd-r10-affected-regressions
-          path: /tmp/liftd-r10-evidence/
-          if-no-files-found: error
- ./cmd/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-build.log
+          go test -run '^$' ./cmd/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-build.log
           PGPASSWORD=qualification createdb -h localhost -U postgres account420_test
-          ACCOUNT420_TEST_DSN='postgres://postgres:qualification@localhost:5432/account420_test?sslmode=disable' go test -tags account420_integration -run '^TestLiftdDisputeDirectory
+          ACCOUNT420_TEST_DSN='postgres://postgres:qualification@localhost:5432/account420_test?sslmode=disable' go test -tags account420_integration -run '^TestLiftdDisputeDirectory$' -v ./services/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-directory.log
       - if: always()
         run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: liftd-r10-affected-regressions
-          path: /tmp/liftd-r10-evidence/
-          if-no-files-found: error
- -v ./services/420id 2>&1 | tee /tmp/liftd-r10-evidence/identity-directory.log
-      - if: always()
-        run: cd /tmp/liftd-r10-evidence && sha256sum commit.txt *.log > SHA256SUMS && sha256sum -c SHA256SUMS
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: liftd-r10-affected-regressions
+          name: liftd-r10-corrected-affected-regressions
           path: /tmp/liftd-r10-evidence/
           if-no-files-found: error

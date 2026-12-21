@@ -1,0 +1,92 @@
+name: SS-02 permanent original evidence retention (no tests)
+on:
+  push:
+    branches: ['qualification/ss02-retain-20261221']
+    paths: ['.github/workflows/ss02-retain-evidence.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 51c2c373c8c9b7303fe22ab6e229b699ee6ae5bc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retain and independently read back original evidence
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/feature/smoke-signals-ss02
+          test "$(git rev-parse FETCH_HEAD)" = "$QUALIFIED"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss02-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss02-archive/qualification/$QUALIFIED"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,re,struct,subprocess,zipfile
+          repo=os.environ["GITHUB_REPOSITORY"]; root=pathlib.Path(os.environ["ARCHIVE"])
+          root.mkdir(parents=True,exist_ok=False)
+          head=os.environ["QUALIFIED"]; rid=50911703622; aid=17486510076
+          def get(endpoint): return subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint])
+          def save(name,b):
+              with (root/name).open("xb") as f: f.write(b)
+              return b
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def readzip(b):
+              assert len(b)<95*1024*1024
+              z=zipfile.ZipFile(io.BytesIO(b)); assert z.testzip() is None
+              return z
+          receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+          assert receipt["head_sha"]==head and receipt["event"]=="push" and receipt["head_branch"]=="feature/smoke-signals-ss02"
+          assert receipt["name"]=="SS-02 SmokeSignals responsive application interface" and receipt["status"]=="completed" and receipt["conclusion"]=="success" and receipt["run_attempt"]==1
+          jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")))
+          assert jobs["total_count"]==len(jobs["jobs"])==1
+          job=jobs["jobs"][0]; assert job["id"]==157157772293 and job["name"]=="interface" and job["conclusion"]=="success"
+          assert all(s["conclusion"]=="success" for s in job["steps"])
+          with readzip(save(f"logs-{rid}.zip",get(f"actions/runs/{rid}/attempts/1/logs"))) as z:
+              raw="\n".join(z.read(n).decode("utf-8",errors="replace") for n in z.namelist() if n.endswith(".txt"))
+              assert "Ran 2 tests" in raw and "# pass 5" in raw and "# fail 0" in raw and "browser.json: OK" in raw
+          artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+          assert artifacts["total_count"]==len(artifacts["artifacts"])==1
+          a=artifacts["artifacts"][0]
+          assert a["id"]==aid and a["name"]=="ss02-interface-evidence" and not a["expired"] and a["workflow_run"]["id"]==rid and a["workflow_run"]["head_sha"]==head
+          data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+          expected_digest="f11db60c353852b283538c4936b35b9a96302a4ddf9f6c10b3a08c52485158cb"
+          assert len(data)==a["size_in_bytes"]==2449188 and sha(data)==expected_digest and a["digest"]=="sha256:"+expected_digest
+          dims=[[320,740],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]
+          with readzip(data) as z:
+              expected={"artwork.json","publication-tests.txt","route-tests.txt","browser.json","source.txt"}|{f"ss02-{w}x{h}.png" for w,h in dims}
+              assert set(z.namelist())==expected|{"SHA256SUMS"} and len(z.namelist())==12
+              checks={}
+              for line in z.read("SHA256SUMS").decode().splitlines():
+                  digest,fn=line.split(maxsplit=1)
+                  assert fn in expected and fn not in checks and sha(z.read(fn))==digest
+                  checks[fn]=digest
+              assert set(checks)==expected and len(checks)==11
+              assert z.read("source.txt").decode().strip()==head
+              art=json.loads(z.read("artwork.json")); assert art=={"excludedPlaceholders":8,"published":64,"publishedAssetBytes":3121500,"verified":67}
+              pub=z.read("publication-tests.txt").decode(); assert "Ran 2 tests" in pub and re.search(r"\bOK\s*$",pub)
+              route=z.read("route-tests.txt").decode(); assert "# tests 5" in route and "# pass 5" in route and "# fail 0" in route and "# skipped 0" in route
+              views=json.loads(z.read("browser.json"))["viewports"]; assert [v["viewport"] for v in views]==dims
+              for v in views:
+                  w,h=v["viewport"]; n=f"ss02-{w}x{h}.png"
+                  assert v["status"]=="PASS" and v["routes"] is True and v["states"] is True and v["asset_requests"]<=28 and v["screenshot"]==n
+                  im=z.read(n); assert im[:8]==b"\x89PNG\r\n\x1a\n"
+                  pw,ph=struct.unpack(">II",im[16:24]); assert pw==w and ph>=h
+              save("verification.json",(json.dumps({"qualified_head":head,"run_id":rid,"job_id":job["id"],"artifact_id":aid,"artifact_sha256":sha(data),"focused_tests":{"publication":2,"routes":5,"failed":0},"browser_viewports":views,"artwork":art,"internal_checksums":len(checks),"status":"PASS","scope":"SS-02 responsive interface; illustrative content only; no live services or economic activation"},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss02-archive"
+          (cd "qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED"
+          git commit -m "Retain original SS-02 qualification evidence for $QUALIFIED"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss02-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss02-readback/qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

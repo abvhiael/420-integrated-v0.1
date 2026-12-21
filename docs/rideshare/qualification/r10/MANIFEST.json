@@ -1,0 +1,139 @@
+{
+  "scope": "LIFTD-R10",
+  "status": "QUALIFIED — merge and formal closure pending",
+  "date": "2026-12-20",
+  "baseline": "56419643a3f4c98627f4369a21abadbfbf8ce88f",
+  "qualified_executable_sha": "da59d941b7cebe5d2ec1d6d501b692edaa7392de",
+  "distinct_tests": 16,
+  "successful_executions": 16,
+  "unresolved_failures": 0,
+  "breakdown": {
+    "initial_review_support": 2,
+    "runtime_composition": 9,
+    "canonical_reputation_regressions": 2,
+    "postgres_identity_directory": 1,
+    "actual_reputation_owner": 1,
+    "actual_arbitration_owner": 1
+  },
+  "qualification_runs": [
+    50732938964,
+    50733351850,
+    50733636600
+  ],
+  "jobless_workflow_rejection": 50733285247,
+  "historical_failures": [
+    "Initial module-load failures and missing EVM receipt corrected.",
+    "Corrected run Arbitration fixture deployed router before ruling-registry binding; final fixture-only rerun passed.",
+    "Malformed workflow YAML rejected before jobs started; corrected."
+  ],
+  "changed_inputs": [
+    ".github/workflows/liftd-r10-arbitration-witness.yml",
+    ".github/workflows/liftd-r10-corrected.yml",
+    ".github/workflows/liftd-r10-qualification.yml",
+    "cmd/420id/main.go",
+    "cmd/bnb-reputation/main.go",
+    "contracts/test/LiftdArbitrationPartyFixture420.sol",
+    "reputation/bnbbridge/liftd.go",
+    "reputation/bnbbridge/runtime.go",
+    "rideshare/migrations/019_reputation_arbitration.sql",
+    "rideshare/scripts/r10-stage.py",
+    "rideshare/src/application-composition.mjs",
+    "rideshare/src/application-runtime.mjs",
+    "rideshare/src/arbitration-service.mjs",
+    "rideshare/src/canonical-arbitration-witness.mjs",
+    "rideshare/src/http.mjs",
+    "rideshare/src/reputation-owner.mjs",
+    "rideshare/src/reviews.mjs",
+    "rideshare/src/support-cases.mjs",
+    "rideshare/test/postgres/r10-arbitration-owner.test.mjs",
+    "rideshare/test/postgres/r10-reputation-owner.test.mjs",
+    "services/420id/liftd_dispute_directory_integration_test.go",
+    "services/420id/liftd_reputation_arbitration.go"
+  ],
+  "retained_source_diffs": {
+    "initial_to_corrected": [
+      ".github/workflows/liftd-r10-corrected.yml",
+      "rideshare/src/reputation-owner.mjs",
+      "rideshare/test/postgres/r10-arbitration-owner.test.mjs",
+      "services/420id/liftd_dispute_directory_integration_test.go"
+    ],
+    "corrected_to_final": [
+      ".github/workflows/liftd-r10-arbitration-witness.yml",
+      "rideshare/test/postgres/r10-arbitration-owner.test.mjs"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "initial-regressions.zip",
+      "artifact_id": 17408239267,
+      "run_id": 50732938964,
+      "job_id": 156550801666,
+      "qualified_sha": "d26163e0258620687cbfe75b6c4263ab7991ba55",
+      "bytes": 1581,
+      "sha256": "199909bc83b4ae43e51d9d5bc50975c40973b842b02279d81f9793da024e441f",
+      "git_blob": "09c564586db470242c20f4cac5c05baf977ef16c",
+      "passing_tests": 2,
+      "checksums": {
+        "commit.txt": "e68740293546bbeeb95ab58f6083d255fbcc737a8f68e29a5cb3ea3ceaebfc23",
+        "node.log": "be346f262ef56bf6d2d0ddc7bea4446ff66a10515ef915b53795972f832943f2"
+      }
+    },
+    {
+      "path": "corrected-reputation.zip",
+      "artifact_id": 17409013148,
+      "run_id": 50733351850,
+      "job_id": 156552100368,
+      "qualified_sha": "9db4c6db8682f74297cc43917094281de9c424f5",
+      "bytes": 769,
+      "sha256": "1be6b0144dc75b9561a4c31c1db4db07b8feed7c544cd3ea5ad6c49deb8d1fa6",
+      "git_blob": "54f8215c5e74a1f8a74abc925262498214902bd1",
+      "passing_tests": 1,
+      "checksums": {
+        "commit.txt": "a5fc214ebd566061db24e8a0b4c939230259108a3e650c13d7154ec0b27f15c9",
+        "tests.log": "3dbbdbe97620c030757eab7252fa5676b24d046fc1d8ed8c99690fb0efc31769"
+      }
+    },
+    {
+      "path": "corrected-regressions.zip",
+      "artifact_id": 17409457433,
+      "run_id": 50733351850,
+      "job_id": 156552100763,
+      "qualified_sha": "9db4c6db8682f74297cc43917094281de9c424f5",
+      "bytes": 2122,
+      "sha256": "6c5dcb19dd8c2623fa52a9be67983c4da9df02f4db3ed147ffbe7ef601f845f1",
+      "git_blob": "95d08e67e84b83f9c44078cb774d1ebf0ac6f73a",
+      "passing_tests": 12,
+      "checksums": {
+        "commit.txt": "a5fc214ebd566061db24e8a0b4c939230259108a3e650c13d7154ec0b27f15c9",
+        "identity-build.log": "eb1e2cd271bceead8a58c80e5b8a56a6b37de074e0b03e326b8a2232c9e3e961",
+        "identity-directory.log": "562bc2192c860d6078bacaca0b251a7629d419e2bb14a3cd3a4686520d9b0b91",
+        "node.log": "9d03178503928438c770ba0396530a48edf787b0ee6019f99197548c30a72c73",
+        "reputation.log": "f729c02061dfa6adaf2888a4bcb54f27f526f7fc66fe0d18a77a8af338ff382e"
+      }
+    },
+    {
+      "path": "final-arbitration.zip",
+      "artifact_id": 17409279094,
+      "run_id": 50733636600,
+      "job_id": 156552986355,
+      "qualified_sha": "da59d941b7cebe5d2ec1d6d501b692edaa7392de",
+      "bytes": 3207,
+      "sha256": "dc1c8b6cd8601d8057c5bd048e67f8104728227c3bfaba6cb3c59a4dba95dff5",
+      "git_blob": "4c056e780febd95d904d8a3646c9ca1117b4169c",
+      "passing_tests": 1,
+      "checksums": {
+        "commit.txt": "c049edf23434dbd0391d3057e5f8f422b7d4cbbdc14394d5fc0df4130b81ffb1",
+        "build.log": "3eaca20401a8ad4a32898ca651cc7948d8df9213ee6b007d54adffae00c87a0f",
+        "tests.log": "436caa106e9ddca2139b5a26fa45ebd9fac5d0e786e228ccd694567feea2b424",
+        "source-closure.json": "518f974196be81bd3aa3d9758bbc266aec419e77e863b669b15c1b99a0e3d51c"
+      }
+    }
+  ],
+  "verification": {
+    "original_zip_sha256": 4,
+    "internal_sha256": 13,
+    "original_zip_crc": 4,
+    "git_blobs": 4
+  },
+  "external_acceptance": "NOT ACCEPTED; existing LT-08/LT-03 and operational/device gates retained"
+}

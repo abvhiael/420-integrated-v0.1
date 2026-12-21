@@ -11,7 +11,7 @@ def fixture(**kw):
  p,a,callbacks=Mock(),Mock(),Mock()
  p.verify_receipt.return_value=PayReceipt("420Pay","seller","order","pay",1000,"CAD","SETTLED",False,NOW)
  fields=dict(issuer="420Pay",payment_ref="pay",currency="CAD",gross_minor=1000,
- retailer_minor=650,delivery_minor=200,dev_vault_minor=100,platform_minor=50,
+ retailer_minor=650,delivery_minor=200,dev_vault_minor=15,platform_minor=135,
  vault_ref="canonical-vault",cancelled=False,refunded_minor=0,callback_id="callback",recorded_at=NOW)
  fields.update(kw)
  a.verify_accounting.return_value=SettlementAccounting(**fields)

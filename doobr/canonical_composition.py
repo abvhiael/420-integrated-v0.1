@@ -17,6 +17,7 @@ from .storage.persistence import runtime_connector
 from .wallet_consent import authorize_wallet_action
 from .runtime import Config, Dependencies
 from .compliance_policy import configured_gate, bind_connector
+from .financial_authority import configured_finance
 
 PURPOSES={"identity","status:identity","wallet-consent","status:wallet-consent","credential","status:credential"}
 class Composition:
@@ -60,6 +61,8 @@ def runtime_dependencies(config):
     entry={"api":"API","private":"OPERATOR","worker":"ALTERNATE_ENDPOINT"}[config.component]
     gate=configured_gate(policy_path,entry) if policy_path else None
     connect=bind_connector(connect,gate)
+    financial_path=os.environ.get("DOOBR_FINANCIAL_CONFIGURATION")
+    connect.financial_authority=configured_finance(financial_path) if financial_path else None
     if config.component=="worker":
         return Dependencies(connect=connect,issuer=None,readiness=lambda **_:True)
     comp=load_composition(config)

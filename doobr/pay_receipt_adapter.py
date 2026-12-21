@@ -37,7 +37,7 @@ def verify_prepaid_settlement(*,retail_order,pay_authority,approved_issuers,now=
       or receipt.currency!=retail_order.currency
       or receipt.status!="SETTLED" or receipt.reversed is not False
       or not isinstance(receipt.verified_at,datetime)
-      or receipt.verified_at.tzinfo is None or receipt.verified_at>now):
+      or receipt.verified_at.tzinfo is None or not 0<=(now-receipt.verified_at).total_seconds()<=30):
    raise Denied("canonical prepaid settlement not independently verified")
   return receipt
  except Denied:raise

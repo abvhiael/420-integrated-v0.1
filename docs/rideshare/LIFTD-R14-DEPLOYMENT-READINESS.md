@@ -1,6 +1,6 @@
 # LIFTD-R14 — Deployment and infrastructure readiness
 
-Status: OPEN — scoped implementation and qualification; actual TN-1 provisioning is not authorized by this repository closeout.
+Status: CLOSED on merge — isolated repository deployment readiness accepted; actual TN-1 provisioning and external admission remain NOT ACCEPTED.
 
 The Render workspace inventory identifies the existing historical readiness service `srv-db83b42j9qps73bfv300` (`liftd-isolated-testnet-readiness`, Oregon, historical October branch, Node, auto-deploy off). Its public endpoint and historical configuration are not suitable for the protected operational backend. The selected hosting account is verified; final private workload, approved static-site domain and actual database/credential provisioning remain TN-1. No existing service is modified, started or promoted.
 
@@ -10,3 +10,7 @@ The Render workspace inventory identifies the existing historical readiness serv
 - `rideshare/deployment/r14-targets.json` records the actual provider inventory and disabled deployment boundaries. The existing PT-11 zero-replica, deny-all Kubernetes reference and external acceptance gates remain intact. No real credentials are stored in Git or qualification evidence.
 
 Acceptance requires actual focused package, TLS database, privilege, backup/restart/rollback and readiness evidence. Prior R02–R13 results remain applicable to byte-identical inputs. External providers, independently approved target bindings, managed production credentials, live testnet monitoring and actual deployment remain TN-1 or later existing acceptance gates.
+
+## Final repository acceptance — 2026-12-21
+
+[50859073163](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50859073163): two credential/TLS tests passed; failed synthetic 64-character sign-in challenge retained as failure evidence. Corrected to canonical 43-character Base64URL digests with explicit invalid-input rejection; schema unchanged. [50866808316](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50866808316): corrected PostgreSQL test and scheduler PASS; all 22 migrations, actual TLS/CA/hostname verification, exact runtime privilege policy, durable worker state, reproducible backend/web archives, saved nonroot image, managed fixture config denial, actual database outage and process restart, backup restore with reestablished privileges and prior R13 backend readiness-only rollback passed. No operational credentials, live owner endpoints, or commercial operation asserted. Four distinct focused tests passed across the two runs; two retained without rerun. Three original ZIPs, 19 final evidence SHA-256 entries, 169 packaged-file digests and saved-image payload independently verified and permanently retained. See [manifest](qualification/r14/MANIFEST.json). External provider binding, actual secret configuration and separate mobile distribution/admission remain TN-1 or existing independent gates. Owner authorized merge and formal repository R14 closure.

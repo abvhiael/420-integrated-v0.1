@@ -1,6 +1,6 @@
 {
   "package": "LIFTD-R14",
-  "status": "OPEN — all repository rehearsal criteria passed; final originals independently verified, permanent transfer pending",
+  "status": "CLOSED on merge — R14 repository deployment readiness accepted; actual TN-1 provisioning and external admission NOT ACCEPTED",
   "baseline": "f2eb01f893b1a757273cd116707ee0956af43296",
   "candidate": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
   "retainedTests": {
@@ -25,6 +25,30 @@
       "zip_crc_verified": true,
       "internal_checksum_count": 0,
       "result": "2 passed, 1 failed (invalid synthetic challenge); no SHA256SUMS because rehearsal stopped before final checksum generation"
+    },
+    {
+      "path": "docs/rideshare/qualification/r14/r14-final-evidence.zip",
+      "artifact_id": 17466557579,
+      "source_commit": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
+      "run_id": 50866808316,
+      "bytes": 17881155,
+      "sha256": "51f11745eea9f5ec03145e6967159a69a1bcc1eb270784d5b36c0416cdfcee82",
+      "git_blob_sha": "0954effc5889e1f4f7ef2f216d8420c946eaa7cd",
+      "internal_checksum_count": 19,
+      "result": "PASS — focused PostgreSQL and scheduling, packaging, outage, restart, backup restore and rollback",
+      "zip_crc_verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r14/r14-backend-image.zip",
+      "artifact_id": 17465892616,
+      "source_commit": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
+      "run_id": 50866808316,
+      "bytes": 79804260,
+      "sha256": "a3f9ec26626a0c5318d42557ccd567e35105fa772e4299ac3acaa0e391ca1cb4",
+      "git_blob_sha": "611f7d452e9bcc5adc6780cf505ea38f58367617",
+      "internal_checksum_count": 0,
+      "result": "PASS — saved candidate image, nested payload SHA-256 independently verified",
+      "zip_crc_verified": true
     }
   ],
   "runs": [
@@ -241,30 +265,7 @@
     "wallet/web/package.json": "8bb8f8b4182b98c82078a02841c7b7e56ba9e790"
   },
   "mobile_tree": "b1676ecb3c468bcdf88d1b6bd7ca22464aad9255",
-  "pending_verified_archives": [
-    {
-      "path": "docs/rideshare/qualification/r14/r14-final-evidence.zip",
-      "artifact_id": 17466557579,
-      "source_commit": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
-      "run_id": 50866808316,
-      "bytes": 17881155,
-      "sha256": "51f11745eea9f5ec03145e6967159a69a1bcc1eb270784d5b36c0416cdfcee82",
-      "git_blob_sha": "0954effc5889e1f4f7ef2f216d8420c946eaa7cd",
-      "internal_checksum_count": 19,
-      "result": "PASS — focused PostgreSQL and scheduling, packaging, outage, restart, backup restore and rollback"
-    },
-    {
-      "path": "docs/rideshare/qualification/r14/r14-backend-image.zip",
-      "artifact_id": 17465892616,
-      "source_commit": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
-      "run_id": 50866808316,
-      "bytes": 79804260,
-      "sha256": "a3f9ec26626a0c5318d42557ccd567e35105fa772e4299ac3acaa0e391ca1cb4",
-      "git_blob_sha": "611f7d452e9bcc5adc6780cf505ea38f58367617",
-      "internal_checksum_count": 0,
-      "result": "PASS — saved candidate image, nested payload SHA-256 independently verified"
-    }
-  ],
+  "pending_verified_archives": [],
   "release": {
     "source": "1194c43196d255c2808c6b4c6a2808677ae8dde7",
     "backendSourceArchiveSha256": "955fad480d3b7e0ab770089539340ab2bcd42b65f177f8858a59762aca9e7749",
@@ -282,5 +283,13 @@
     "retained": 2,
     "newPasses": 2,
     "failedFinal": 0
+  },
+  "closure": {
+    "date": "2026-12-21",
+    "authorized": true,
+    "scope": "isolated repository release packaging and deployment rehearsal; no external service or commercial activation",
+    "rollback_scope": "actual previous R13 backend image using its admitted readiness-only entrypoint; no down migrations",
+    "configuration_scope": "disposable managed CI fixture pinned; actual operational secret configuration requires TN-1",
+    "external_gates": "unchanged"
   }
 }

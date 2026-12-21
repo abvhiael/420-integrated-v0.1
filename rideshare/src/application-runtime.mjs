@@ -101,7 +101,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
 }
 export async function startApplicationRuntime(config,{host='127.0.0.1',port=8080}={}){
  validateDeploymentConfig(config);
- if(!config.application?.identityOwner||!config.application?.registryAuthority)fail('CANONICAL_OWNER_CONFIGURATION_REQUIRED');
+ if(!config.application?.identityOwner||!config.application?.registryAuthority||!config.application?.canonicalFinancialOwner)fail('CANONICAL_OWNER_CONFIGURATION_REQUIRED');
  if(config.tlsMode!=='trusted-terminator')fail('ISOLATED_TERMINATOR_REQUIRED');
  const url=new URL(config.databaseUrl);
  // pg's URL ssl options can override the explicit TLS policy. Strip only the validated sslmode.

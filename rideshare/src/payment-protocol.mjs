@@ -16,7 +16,7 @@ export const PAYMENT_STATUSES=Object.freeze({NONE:0,SUBMITTED:1,INCLUDED:2,CERTI
 // Exact PaymentRegistry420.derivePaymentId ABI tuple; no new payment-ID authority.
 export function derivePaymentId(p) {
   const domain=hash(utf8('420/APP/420PAY_PAYMENT_ID')).slice(2);
-  const encoded=domain+bytes32(p.invoiceId).slice(2)+addr(p.payer)+addr(p.merchant)+addr(p.asset)+word(p.amountUnits)+addr(p.asset)+word(p.amountUnits)+bytes32(p.payQuoteId).slice(2)+word(p.payerNonce);
+  const encoded=domain+bytes32(p.invoiceId).slice(2)+addr(p.payer)+addr(p.merchant)+addr(p.conversion?.inputAsset??p.asset)+word(p.conversion?.maxInput??p.amountUnits)+addr(p.asset)+word(p.amountUnits)+bytes32(p.payQuoteId).slice(2)+word(p.payerNonce);
   return hash(Buffer.from(encoded,'hex'));
 }
 // First repository consumer supports direct ERC20 settlement only; no arbitrary approvals/swaps.
@@ -26,10 +26,18 @@ export function directSettlementCall(p) {
   const head=bytes32(p.paymentId).slice(2)+addr(p.payer)+addr(p.asset)+word(p.amountUnits)+word(224)+word(288)+word(0);
   return '0x'+selector+head+word(1)+addr(p.merchant)+word(1)+word(10000);
 }
+export const CONVERSION_SIGNATURE='payConvertedInvoice((bytes32,address,uint256,uint64,bytes32,address,address,uint256,uint256),bytes32)';
+export function conversionWords(p){
+ const c=p.conversion;
+ if(!c||typeof c!=='object'||Object.keys(c).length!==5||!['marketId','inputAsset','maxInput','quotedAt','minOutput'].every(k=>Object.hasOwn(c,k))||
+    !Number.isSafeInteger(c.quotedAt)||c.quotedAt<0||uint(p.payerNonce)===0n||address(c.inputAsset)===p.asset||uint(c.maxInput)===0n||uint(c.minOutput)!==uint(p.amountUnits))fail();
+ return [bytes32(p.invoiceId).slice(2),addr(p.payer),word(p.payerNonce),word(c.quotedAt),bytes32(c.marketId).slice(2),addr(c.inputAsset),addr(p.asset),word(c.maxInput),word(c.minOutput)];
+}
+export function convertedInvoiceCall(p){return hash(utf8(CONVERSION_SIGNATURE)).slice(0,10)+conversionWords(p).join('')+bytes32(p.payQuoteId).slice(2)}
 export function validateIntent(p,config) {
   for(const field of ['payer','controller','merchant','asset','target'])address(p[field]);
   for(const field of ['invoiceId','paymentId','payQuoteId'])bytes32(p[field]);
-  if(p.chainId!==config.chainId||p.merchant!==config.merchant||p.asset!==config.asset||p.target!==config.payRouter||p.value!=='0'||uint(p.amountUnits)<=0n||uint(p.tipUnits)>uint(p.amountUnits)||derivePaymentId(p)!==p.paymentId||directSettlementCall(p)!==p.calldata)fail();
+  if(p.chainId!==config.chainId||p.merchant!==config.merchant||p.asset!==config.asset||p.target!==config.payRouter||p.value!=='0'||uint(p.amountUnits)<=0n||uint(p.tipUnits)>uint(p.amountUnits)||derivePaymentId(p)!==p.paymentId||(p.conversion?convertedInvoiceCall(p):directSettlementCall(p))!==p.calldata||(config.requireConversion&&!p.conversion))fail();
   return p;
 }
 export async function prepareWalletPayment({wallet,intent,sessionKey,consent,expectedIntentHash,clock=()=>Math.floor(Date.now()/1000)}) {

@@ -27,7 +27,7 @@ export function auditEconomicHistory({trip,tripEvents,quote,quoteHash,intents,op
  const amounts=quote.amounts,gross=BigInt(payload.totalCents),tip=BigInt(payload.tipCents);
  const component={fare:BigInt(amounts.transportationCents),tips:tip,taxes:sum(amounts.taxes,'amountCents'),passThrough:sum(amounts.passThrough,'amountCents')};
  if(gross!==Object.values(component).reduce((a,b)=>a+b,0n))fail('ECONOMIC_GROSS_MISMATCH');
- const used={refund:0n,driver:0n,platform:0n,passThrough:0n},refunded={fare:0n,taxes:0n,passThrough:0n,tips:0n};
+ const used={refund:0n,driver:0n,platform:0n,passThrough:0n,development:0n},refunded={fare:0n,taxes:0n,passThrough:0n,tips:0n};
  let assetUsed=0n;
  for(const o of operations){
   if(o.trip_id!==trip.id||o.payload.tripId!==trip.id||o.payload.intentId!==intent.intent_id||o.payload.payOperationId!==o.pay_operation_id||o.payload.recipient!==o.recipient||o.payload.kind!==o.kind||BigInt(o.payload.amountCents)!==BigInt(o.amount_cents)||o.payload.amountUnits!==o.amount_units)fail('ECONOMIC_OPERATION_BINDING');
@@ -61,18 +61,18 @@ export function auditEconomicHistory({trip,tripEvents,quote,quoteHash,intents,op
   for(const [field,expected] of Object.entries(split))if(BigInt(p[field])!==expected)fail('ECONOMIC_COMPENSATION_SPLIT');
   if(BigInt(p.driverCents)!==BigInt(p.allowanceCents)+BigInt(p.earningsCents)+BigInt(p.topUpCents)+BigInt(p.tipCents))fail('ECONOMIC_DRIVER_SPLIT');
   if(BigInt(p.developmentCents)>0n&&BigInt(p.platformCents)<0n)fail('ECONOMIC_COMPENSATION_SPLIT');
-  if(BigInt(p.netCollectedCents)+BigInt(p.platformFundingCents)!==BigInt(p.driverCents)+BigInt(p.passThroughCents)+BigInt(p.developmentCents)+BigInt(p.platformCents))fail('ECONOMIC_NOT_CONSERVED');
+  if(BigInt(p.refundReserveCents??0)!==(net>needed?net-needed:0n)||BigInt(p.netCollectedCents)+BigInt(p.platformFundingCents)!==BigInt(p.driverCents)+BigInt(p.passThroughCents)+BigInt(p.developmentCents)+BigInt(p.platformCents)+BigInt(p.refundReserveCents??0))fail('ECONOMIC_NOT_CONSERVED');
 
  }
- if((used.driver||used.platform||used.passThrough)&&!plans.length)fail('ECONOMIC_PAYOUT_PLAN_MISSING');
- for(const k of ['driver','platform','passThrough'])if(used[k]>(plans.reduce((best,plan)=>{const v=BigInt(plan.payload[k+'Cents']);return v>best?v:best},0n)))fail('ECONOMIC_ENTITLEMENT_OVERFLOW');
+ if((used.driver||used.platform||used.passThrough||used.development)&&!plans.length)fail('ECONOMIC_PAYOUT_PLAN_MISSING');
+ for(const k of ['driver','platform','passThrough','development'])if(used[k]>(plans.reduce((best,plan)=>{const v=BigInt(plan.payload[k+'Cents']);return v>best?v:best},0n)))fail('ECONOMIC_ENTITLEMENT_OVERFLOW');
  const funded=funding.reduce((n,f)=>{if(f.trip_id!==trip.id)fail('ECONOMIC_FUNDING_BINDING');return n+uint(f.payload.amountUnits)},0n);
  if(assetUsed>uint(payload.amountUnits)+funded)fail('ECONOMIC_ASSET_OVERSPEND');
  distinct(receipts,'receipt_hash');
  for(const e of events)if(digest(e.payload)!==e.digest||!intents.some(i=>i.intent_id===e.intent_id)||!receipts.some(r=>r.receipt_hash===e.receipt_hash&&r.owner_kind==='CAPTURE'&&r.owner_id===e.intent_id))fail('ECONOMIC_EVENT_TAMPERED');
  for(const e of operationEvents)if(digest(e.payload)!==e.digest||!operations.some(o=>o.operation_id===e.operation_id)||!receipts.some(r=>r.receipt_hash===e.receipt_hash&&r.owner_kind==='OPERATION'&&r.owner_id===e.operation_id))fail('ECONOMIC_EVENT_TAMPERED');
  for(const f of funding)if(!receipts.some(r=>r.receipt_hash===f.payload.receiptHash&&r.owner_kind==='FUNDING'&&r.owner_id===f.funding_ref))fail('ECONOMIC_FUNDING_UNVERIFIED');
- return Object.freeze({tripId:trip.id,status:'RECONCILED',historyDigest:digest({tripHead:prior,quoteHash,intents:intents.map(x=>x.intent_hash),operations:operations.map(x=>x.pay_operation_id),plans:plans.map(x=>x.plan_hash),events:events.map(x=>x.digest),operationEvents:operationEvents.map(x=>x.digest)}),grossCents:gross.toString(),refundCents:used.refund.toString(),driverCents:used.driver.toString(),platformCents:used.platform.toString(),passThroughCents:used.passThrough.toString(),assetConserved:true,developmentSettlement:'SEPARATE_CANONICAL_APPROVAL'});
+ return Object.freeze({tripId:trip.id,status:'RECONCILED',historyDigest:digest({tripHead:prior,quoteHash,intents:intents.map(x=>x.intent_hash),operations:operations.map(x=>x.pay_operation_id),plans:plans.map(x=>x.plan_hash),events:events.map(x=>x.digest),operationEvents:operationEvents.map(x=>x.digest)}),grossCents:gross.toString(),refundCents:used.refund.toString(),driverCents:used.driver.toString(),platformCents:used.platform.toString(),passThroughCents:used.passThrough.toString(),developmentCents:used.development.toString(),assetConserved:true,developmentSettlement:'SEPARATE_CANONICAL_APPROVAL'});
 }
 export function createEconomicReconciliationService({pool,authenticator,clock=()=>Math.floor(Date.now()/1000)}){
  return {async reconcile(token,tripId){

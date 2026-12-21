@@ -3,7 +3,7 @@ export function createQuoteApi(sessionProvider,{origin=globalThis.location?.orig
  if(!sessionProvider||typeof sessionProvider.getSession!=='function'||typeof sessionProvider.getAccessToken!=='function'||!origin||typeof fetchImpl!=='function')return null;
  async function send(path,body){
   const token=await sessionProvider.getAccessToken();
-  if(typeof token!=='string'||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))throw Error('Session unavailable');
+  if(typeof token!=='string'||!/^(?:[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.test(token))throw Error('Session unavailable');
   const url=new URL(path,origin);if(url.origin!==origin)throw Error('Invalid origin');
   const result=await fetchImpl(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body)});
   if(!result.ok)throw Error('Server rejected request '+result.status);

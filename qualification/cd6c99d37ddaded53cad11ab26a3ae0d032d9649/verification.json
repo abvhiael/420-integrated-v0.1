@@ -1,0 +1,57 @@
+{
+  "qualified_head": "cd6c99d37ddaded53cad11ab26a3ae0d032d9649",
+  "original_backend_archive": "1b67046ee1ec9d8f74949adee7b5a0f592a7f7b5",
+  "runs": [
+    {
+      "run_id": 50917982908,
+      "job_id": 157179212737,
+      "artifact_id": 17488797026,
+      "head": "b203de85b2cbf6d5dc03985a2f0d0a9c945a5eed",
+      "sha256": "d256078441796307c57725a33f7aed283a03beedd810ce8d9c2f7e36bb395cc9",
+      "internal_checksums": 4,
+      "job_status": "PASS",
+      "workflow_conclusion": "failure",
+      "scope": "shared-sso"
+    },
+    {
+      "run_id": 50918547510,
+      "job_id": 157181142068,
+      "artifact_id": 17487748748,
+      "head": "cd6c99d37ddaded53cad11ab26a3ae0d032d9649",
+      "sha256": "89f51519ee9a38b6afa28c14400b89c5dff151f55654cb1af8e5a803d7324815",
+      "internal_checksums": 10,
+      "job_status": "PASS",
+      "workflow_conclusion": "success",
+      "scope": "browser"
+    }
+  ],
+  "shared_sso_tests": 20,
+  "browser_viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "status": "PASS",
+  "scope": "local disposable PostgreSQL, real HTTP/Chromium and virtual authenticator; no live deployment"
+}

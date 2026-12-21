@@ -1,0 +1,13 @@
+:root{color-scheme:dark;--ss-charcoal:#191a16;--ss-cream:#eadcc5;--ss-sage:#b6c77e;--ss-border:#827b68;--ss-display:Georgia,"Times New Roman",serif;--ss-body:"Courier New",ui-monospace,monospace}
+body{margin:0;background:var(--ss-charcoal);color:var(--ss-cream);font-family:var(--ss-body);line-height:1.5}
+.ss-brand{font-family:var(--ss-display);font-weight:bold}
+.ss-logo{width:min(180px,42vw);height:auto}
+.ss-button,.ss-nav{font:inherit;min-height:44px;min-width:44px;border:1px solid var(--ss-border);border-radius:6px;padding:.5rem .9rem;color:var(--ss-cream);background:#25261f;cursor:pointer}
+.ss-button:disabled{opacity:.55;cursor:not-allowed}
+.ss-button:focus-visible,.ss-nav:focus-visible{outline:3px solid var(--ss-sage);outline-offset:3px}
+.ss-nav{display:inline-flex;flex-direction:column;align-items:center;gap:.25rem;text-transform:capitalize}
+.ss-nav.ss-active{background:var(--ss-sage) url("../assets/navigation/active-tab-patch.png") center/100% 100% no-repeat;color:var(--ss-charcoal)}
+.ss-panel{padding:1rem;border:1px solid var(--ss-border);border-radius:8px;background:#20211c url("../assets/textures/card-background.png") center/100% 100% no-repeat}
+.ss-tag{display:inline-block;color:var(--ss-charcoal);background:var(--ss-sage) url("../assets/discovery/hashtag-chip-active.png") center/100% 100% no-repeat;padding:.25rem .65rem;overflow-wrap:anywhere}
+.ss-divider{height:12px;background:url("../assets/textures/divider-distressed.png") center/100% 100% no-repeat;border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

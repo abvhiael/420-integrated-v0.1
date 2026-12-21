@@ -1,0 +1,51 @@
+name: SS-01 SmokeSignals foundation
+on:
+  pull_request:
+    paths:
+      - 'smoke-signals/web/**'
+      - 'smoke-signals/qualification/**'
+      - 'smoke-signals/README.md'
+      - 'smoke-signals/integrations/**'
+      - 'smoke-signals/mobile/**'
+      - 'services/smoke-signals/**'
+      - 'docs/smoke-signals/**'
+      - '.github/workflows/ss01-foundation.yml'
+      - '!docs/smoke-signals/evidence/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Artwork and publication qualification
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ss01-evidence"
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss01-dist" | tee "$RUNNER_TEMP/ss01-evidence/artwork.json"
+          python smoke-signals/qualification/test_artwork.py 2>&1 | tee "$RUNNER_TEMP/ss01-evidence/artwork-tests.txt"
+          node --test smoke-signals/web/tests/*.test.mjs | tee "$RUNNER_TEMP/ss01-evidence/design-tests.txt"
+          cp smoke-signals/web/asset-manifest.json smoke-signals/web/ASSET-SHA256SUMS "$RUNNER_TEMP/ss01-evidence/"
+          git rev-parse HEAD > "$RUNNER_TEMP/ss01-evidence/source.txt"
+          (cd "$RUNNER_TEMP/ss01-evidence" && sha256sum artwork.json artwork-tests.txt design-tests.txt asset-manifest.json ASSET-SHA256SUMS source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss01-foundation-evidence
+          path: ${{ runner.temp }}/ss01-evidence/
+          if-no-files-found: error

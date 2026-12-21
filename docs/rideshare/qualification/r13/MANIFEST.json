@@ -45,6 +45,10 @@
     {
       "id": 50834709327,
       "result": "PASS — actual Android emulator rider/driver, native secure credential/recovery, permission query, background and relaunch denial; reused byte-identical audited APK; no rebuild"
+    },
+    {
+      "id": 50837249408,
+      "result": "RUNNING — iOS-only Xcode-managed simulator signing, direct launch and existing UI/OS assertions"
     }
   ],
   "qualified_blob_ids": {
@@ -401,7 +405,7 @@
       "verified": true
     }
   ],
-  "archive_note": "All six original ZIP byte counts, published SHA-256, ZIP CRC, 17 internal entries and Git blob IDs independently verified; literal backslash-n delimiters in the first run's SHA256SUMS are normalized for verification only. Failed runs are retained as failure evidence, not PASS. Three subsequent originals (970 checksums) independently verified against published digests, CRC, original commit and blob ID; transfer pending, to be consolidated with final native evidence. No failed suite is counted as passing. Two additional original evidence archives (855 internal checksums) independently verified; exact APK SHA-256 pinned for emulator-only reuse.",
+  "archive_note": "All six original ZIP byte counts, published SHA-256, ZIP CRC, 17 internal entries and Git blob IDs independently verified; literal backslash-n delimiters in the first run's SHA256SUMS are normalized for verification only. Failed runs are retained as failure evidence, not PASS. Three subsequent originals (970 checksums) independently verified against published digests, CRC, original commit and blob ID; transfer pending, to be consolidated with final native evidence. No failed suite is counted as passing. Two additional original evidence archives (855 internal checksums) independently verified; exact APK SHA-256 pinned for emulator-only reuse. Eleven originals permanently transferred and verified; successful Android original independently verified (8 more checksums; total 1850) pending permanent transfer.",
   "previous_native_candidate": {
     "commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
     "blob_ids": {

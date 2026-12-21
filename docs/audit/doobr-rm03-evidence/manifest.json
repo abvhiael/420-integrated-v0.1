@@ -1,0 +1,64 @@
+{
+  "schema": "doobr-rm03-evidence/v1",
+  "candidate": "d5b28868f54cb370d9f9774aeb359957748061ff",
+  "runs": [
+    {
+      "run": 50894708764,
+      "job": 157099637644,
+      "sha": "820656b4ef532d00cf6b5abd3d00c614c51b411d",
+      "conclusion": "failure",
+      "passed": 6,
+      "failed": 1,
+      "scope": "First six tests passed; retain unchanged migration, role, retention, concurrency, staging and guard results. Recovery client mismatch not a pass.",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install scoped persistence dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable certificate-verified TLS and SCRAM on isolated service",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact SHA, canonical migrations, tenant RLS, encrypted storage and isolated restore",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "path": "docs/audit/doobr-rm03-evidence/initial-job-157099637644.txt",
+      "blob_sha": "ab259dcca2e5eef127e3ec269e499e0b792e0681"
+    }
+  ],
+  "status": "RECOVERY_REQUALIFICATION_IN_PROGRESS"
+}

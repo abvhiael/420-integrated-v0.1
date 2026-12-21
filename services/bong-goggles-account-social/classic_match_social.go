@@ -18,6 +18,8 @@ type ClassicHistoryMatch struct {
  Scores []int64 `json:"scores"`
  VariantID string `json:"variantId,omitempty"`
  ChessReason string `json:"chessReason,omitempty"`
+ GoReason string `json:"goReason,omitempty"`
+ Interrupted *bool `json:"interrupted,omitempty"`
 }
 type ClassicHistoryStats struct {
  SampleSize int `json:"sampleSize"`
@@ -25,6 +27,7 @@ type ClassicHistoryStats struct {
  Wins int `json:"wins"`
  Losses int `json:"losses"`
  Draws *int `json:"draws,omitempty"`
+ NoResults *int `json:"noResults,omitempty"`
 }
 type ClassicPendingInvitation struct {
  RoomID string `json:"roomId"`
@@ -48,10 +51,10 @@ func (s *ClassicSessions) History(ctx context.Context,viewer string)(ClassicHist
 // separate 325-point account-only history and private invitation inbox.
 func (s *ClassicSessions) HistoryForGame(ctx context.Context,viewer,game string)(ClassicHistory,error){
  out:=ClassicHistory{Matches:[]ClassicHistoryMatch{},Invitations:[]ClassicPendingInvitation{}}
- if !uuid.MatchString(viewer)||(game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!=DominoesGameID&&game!=CrazyEightsGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&game!=HeartsGameID){return out,ErrInvalid}
+ if !uuid.MatchString(viewer)||(game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!=DominoesGameID&&game!=CrazyEightsGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&game!=HeartsGameID&&game!="go"){return out,ErrInvalid}
  var list []ClassicSession
  var e error
- if game==DominoesGameID||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID{list,e=s.listGameHistory(ctx,viewer,game)}else if game=="chess"{
+ if game=="go"{draws,noResults:=0,0;out.Stats.Draws=&draws;out.Stats.NoResults=&noResults;list,e=s.listGameHistory(ctx,viewer,game)}else if game==DominoesGameID||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID{list,e=s.listGameHistory(ctx,viewer,game)}else if game=="chess"{
   draws:=0;out.Stats.Draws=&draws
   list,e=s.listChessHistory(ctx,viewer)
  }else{list,e=s.List(ctx,viewer)}
@@ -72,7 +75,7 @@ func (s *ClassicSessions) HistoryForGame(ctx context.Context,viewer,game string)
    return ClassicHistory{},ErrUnavailable
   }
   scores:=append([]int64(nil),visible.Scores...)
-  for _,score:=range scores{if score<0||score>10000{return ClassicHistory{},ErrUnavailable}}
+  for _,score:=range scores{if game=="go"{if score<0||score>3000000{return ClassicHistory{},ErrUnavailable}}else if score<0||score>10000{return ClassicHistory{},ErrUnavailable}}
   if game==EuchreGameID{if v.SeatCount!=4||len(scores)!=2{return ClassicHistory{},ErrUnavailable};scores=[]int64{scores[0],scores[1],scores[0],scores[1]}}
   variantID:=""
   if game==GoFishGameID{if gfFormat(visible.Variant)==0||len(scores)!=v.SeatCount{return ClassicHistory{},ErrUnavailable};variantID=visible.Variant}
@@ -96,7 +99,18 @@ func (s *ClassicSessions) HistoryForGame(ctx context.Context,viewer,game string)
     if v.WinnerSeat==nil{*out.Stats.Draws++}
    }else if reason!=""||v.WinnerSeat!=nil||scores[0]!=0||scores[1]!=0{return ClassicHistory{},ErrUnavailable}
   }
-  out.Matches=append(out.Matches,ClassicHistoryMatch{ClassicSession:v.ClassicSession,ViewerSeat:v.ViewerSeat,Scores:scores,VariantID:variantID,ChessReason:reason})
+  match:=ClassicHistoryMatch{ClassicSession:v.ClassicSession,ViewerSeat:v.ViewerSeat,Scores:scores,VariantID:variantID,ChessReason:reason}
+  if game=="go"{
+   if v.SeatCount!=2||v.ViewerSeat<0||v.ViewerSeat>1{return ClassicHistory{},ErrUnavailable}
+   result,err:=goHistoryResult(v.ClassicSession,visible.Reason,scores);if err!=nil{return ClassicHistory{},err}
+   match.GoReason=visible.Reason
+   if v.Status=="active"{
+    var interrupted bool
+    if e=s.Store.DB.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats p LEFT JOIN bg_account_social.classic_room_presence lease ON lease.room_id=p.room_id AND lease.subject=p.subject WHERE p.room_id=$1 AND p.controller='human' AND (lease.last_seen IS NULL OR lease.last_seen<=clock_timestamp()-interval '20 seconds'))`,v.RoomID).Scan(&interrupted);e!=nil{return ClassicHistory{},e}
+    match.Interrupted=&interrupted
+   }else if result=="draw"{*out.Stats.Draws++}else if result=="no-result"{*out.Stats.NoResults++}
+  }
+  out.Matches=append(out.Matches,match)
   if v.Status=="active"{continue}
   out.Stats.SampleSize++
   if v.Status=="finished" {out.Stats.Completed++}
@@ -165,13 +179,15 @@ func previousMatchRequest(ctx context.Context,tx *sql.Tx,viewer,requestID string
  return roomID,nil
 }
 func newMatchLobby(ctx context.Context,tx *sql.Tx,viewer,requestID string,digest [32]byte,game string,seats []ClassicSeat,source any, matchFormat ...string)(string,error){
- if (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!="checkers"&&game!=BackgammonGameID&&game!=DominoesGameID&&game!=CrazyEightsGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&game!=HeartsGameID)||len(seats)<2||len(seats)>4||seats[0].Subject!=viewer||seats[0].Controller!="human"{return "",ErrInvalid}
- if (game=="chess"||game=="checkers"||game==BackgammonGameID)&&len(seats)!=2{return "",ErrInvalid}
+ if (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!="checkers"&&game!=BackgammonGameID&&game!=DominoesGameID&&game!=CrazyEightsGameID&&game!=EuchreGameID&&game!=RollinStonedGameID&&game!=GoFishGameID&&game!=HeartsGameID&&game!="go")||len(seats)<2||len(seats)>4{return "",ErrInvalid}
+ hostIndex:=0;if game=="go"&&source!=nil&&len(seats)==2&&seats[1].Subject==viewer&&seats[1].Controller=="human"{hostIndex=1}
+ if seats[hostIndex].Subject!=viewer||seats[hostIndex].Controller!="human"{return "",ErrInvalid}
+ if (game=="go"||game=="chess"||game=="checkers"||game==BackgammonGameID)&&len(seats)!=2{return "",ErrInvalid}
  if game==EuchreGameID&&len(seats)!=4{return "",ErrInvalid}
  format:=""
  if game=="labyrinth-cribbage"&&len(seats)==4&&seats[0].Team!=seats[2].Team{format="individual"}
  if game=="labyrinth-cribbage"&&len(seats)==4&&format==""{format="partnerships"}
- if game==BackgammonGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=bgMatchTarget(format);e!=nil{return "",e}}else if game==DominoesGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=ParseDominoesFormat(format,len(seats));e!=nil{return "",e}}else if game==GoFishGameID{if len(matchFormat)!=1||gfFormat(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if game==RollinStonedGameID{if len(matchFormat)!=1||rsColumns(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if len(matchFormat)!=0{return "",ErrInvalid}
+ if game=="go"{if len(matchFormat)>1{return "",ErrInvalid};if len(matchFormat)==1{format=matchFormat[0]};if _,e:=goVariant(format);e!=nil{return "",e}}else if game==BackgammonGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=bgMatchTarget(format);e!=nil{return "",e}}else if game==DominoesGameID{if len(matchFormat)!=1{return "",ErrInvalid};format=matchFormat[0];if _,e:=ParseDominoesFormat(format,len(seats));e!=nil{return "",e}}else if game==GoFishGameID{if len(matchFormat)!=1||gfFormat(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if game==RollinStonedGameID{if len(matchFormat)!=1||rsColumns(matchFormat[0])==0{return "",ErrInvalid};format=matchFormat[0]}else if len(matchFormat)!=0{return "",ErrInvalid}
  // Match ClassicRooms.Create: serialize the active-room quota across
  // challenge, ordinary create and rematch, even on concurrent workers.
  var host string
@@ -182,14 +198,14 @@ func newMatchLobby(ctx context.Context,tx *sql.Tx,viewer,requestID string,digest
  e=tx.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_rooms WHERE host=$1 AND status IN ('open','ready','in_game')",viewer).Scan(&active)
  if e!=nil{return "",e};if active>=10{return "",ErrConflict}
  id,e:=newID();if e!=nil{return "",e}
- _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'private',$4,$5)",id,viewer,game,len(seats),func()string{if game==BackgammonGameID||game==DominoesGameID||game==RollinStonedGameID||game==GoFishGameID{return format};return ""}())
+ _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,$3,'private',$4,$5)",id,viewer,game,len(seats),func()string{if game=="go"||game==BackgammonGameID||game==DominoesGameID||game==RollinStonedGameID||game==GoFishGameID{return format};return ""}())
  if e!=nil{return "",e}
  for index,seat:=range seats{
   if seat.Index!=index||seat.Team!=classicRoomTeam(game,len(seats),index,format){return "",ErrInvalid}
   var subject,difficulty any
-  if seat.Controller=="human"&&index==0&&seat.Subject==viewer{subject=viewer
-  }else if seat.Controller=="invited"&&index>0&&uuid.MatchString(seat.Subject){subject=seat.Subject
-  }else if seat.Controller=="bot"&&index>0&&map[string]bool{"easy":true,"medium":true,"hard":true}[seat.Difficulty]{
+  if seat.Controller=="human"&&index==hostIndex&&seat.Subject==viewer{subject=viewer
+  }else if seat.Controller=="invited"&&index!=hostIndex&&uuid.MatchString(seat.Subject)&&seat.Subject!=viewer{subject=seat.Subject
+  }else if seat.Controller=="bot"&&index!=hostIndex&&map[string]bool{"easy":true,"medium":true,"hard":true}[seat.Difficulty]{
    difficulty=seat.Difficulty
   }else{return "",ErrInvalid}
   _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_room_seats(room_id,seat_index,controller,subject,difficulty,team) VALUES($1,$2,$3,$4,$5,$6)",
@@ -223,12 +239,13 @@ func (s *ClassicSessions) Challenge(ctx context.Context,viewer,target,requestID 
 func (s *ClassicSessions) ChallengeForGame(ctx context.Context,viewer,target,requestID,game string)(ClassicRoomView,error){
  var empty ClassicRoomView
  if !uuid.MatchString(viewer)||!uuid.MatchString(target)||!uuid.MatchString(requestID)||viewer==target||
-  (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"){return empty,ErrInvalid}
+  (game!="cribbage"&&game!="labyrinth-cribbage"&&game!="chess"&&game!="go"){return empty,ErrInvalid}
  if _,e:=s.rule(game,"","");e!=nil{return empty,e}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()
  kind:="challenge"
  if game=="labyrinth-cribbage"{kind="labyrinth-challenge"}
  if game=="chess"{kind="chess-challenge"}
+ if game=="go"{kind="go-challenge"}
  digest:=matchRequestDigest(kind,target)
  // A reused request ID with changed intent must conflict even when the
  // newly supplied target no longer exists. Recheck after the peer lock to
@@ -260,7 +277,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  if !uuid.MatchString(viewer)||!uuid.MatchString(oldID)||!uuid.MatchString(requestID){return empty,ErrInvalid}
  previous,e:=s.Get(ctx,viewer,oldID)
  if e!=nil{return empty,e}
- if previous.GameID!="cribbage"&&previous.GameID!="labyrinth-cribbage"&&previous.GameID!="chess"&&previous.GameID!="checkers"&&previous.GameID!=BackgammonGameID&&previous.GameID!=DominoesGameID&&previous.GameID!=CrazyEightsGameID&&previous.GameID!=EuchreGameID&&previous.GameID!=RollinStonedGameID&&previous.GameID!=GoFishGameID&&previous.GameID!=HeartsGameID||previous.Status!="finished"&&previous.Status!="resigned"&&previous.Status!="timed_out"{
+ if previous.GameID!="cribbage"&&previous.GameID!="labyrinth-cribbage"&&previous.GameID!="chess"&&previous.GameID!="checkers"&&previous.GameID!=BackgammonGameID&&previous.GameID!=DominoesGameID&&previous.GameID!=CrazyEightsGameID&&previous.GameID!=EuchreGameID&&previous.GameID!=RollinStonedGameID&&previous.GameID!=GoFishGameID&&previous.GameID!=HeartsGameID&&previous.GameID!="go"||previous.Status!="finished"&&previous.Status!="resigned"&&previous.Status!="timed_out"{
   return empty,ErrConflict
  }
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()
@@ -291,6 +308,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  e=rows.Err();rows.Close();if e!=nil{return empty,e}
  if len(old)!=rec.SeatCount{return empty,ErrUnavailable}
  format:=""
+ if rec.GameID=="go"{format=oldRoom.Format;if _,e:=goVariant(format);e!=nil{return empty,ErrUnavailable}}
  if rec.GameID==GoFishGameID{format=oldRoom.Format;if gfFormat(format)==0{return empty,ErrUnavailable}}
  if rec.GameID==RollinStonedGameID{format=oldRoom.Format;if rsColumns(format)==0{return empty,ErrUnavailable}}
  if rec.GameID==DominoesGameID{format=oldRoom.Format;if _,e:=ParseDominoesFormat(format,rec.SeatCount);e!=nil{return empty,ErrUnavailable}}
@@ -307,10 +325,12 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
  human:=[]string{}
  for i:=range seats{
   orig:=old[(i+index)%len(old)]
+  // Go rematches exchange actual colour seats, independently of requester.
+  if rec.GameID=="go"{orig=old[1-i]}
   next:=ClassicSeat{Index:i,Team:classicRoomTeam(rec.GameID,rec.SeatCount,i,format),Difficulty:orig.Difficulty}
   if orig.Controller=="human"&&uuid.MatchString(orig.Subject){
    next.Subject=orig.Subject;next.Controller="invited"
-   if i==0{next.Controller="human"}
+   if (rec.GameID=="go"&&orig.Subject==viewer)||(rec.GameID!="go"&&i==0){next.Controller="human"}
    human=append(human,next.Subject)
   }else if orig.Controller=="bot"&&map[string]bool{"easy":true,"medium":true,"hard":true}[orig.Difficulty]{
    next.Controller="bot"
@@ -325,6 +345,7 @@ func (s *ClassicSessions) Rematch(ctx context.Context,viewer,oldID,requestID str
   if err!=nil{return empty,err};if blocked{return empty,ErrForbidden}
  }}
  var matchFormat []string
+ if rec.GameID=="go"{if _,e:=s.rule("go","","");e!=nil{return empty,e};matchFormat=[]string{format}}
  if rec.GameID==CrazyEightsGameID||rec.GameID==EuchreGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}
  if rec.GameID==HeartsGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e}}
  if rec.GameID==GoFishGameID||rec.GameID==RollinStonedGameID{if _,e:=s.rule(rec.GameID,"","");e!=nil{return empty,e};matchFormat=[]string{format}}

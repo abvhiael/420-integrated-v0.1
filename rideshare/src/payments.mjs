@@ -98,7 +98,7 @@ export function createPaymentService({pool,authenticator,authority,clock=()=>Mat
     const rules=await authority.rules(ctx.trip.riderId,{tripId:ctx.trip.id,quoteHash:ctx.quote.quoteHash,periodId:meter.periodId,assignedAt:assigned,endedAt:ended});
     const rulesDigest=digest(rules);if(first?.rulesDigest&&first.rulesDigest!==rulesDigest)fail('COMPENSATION_RULES_EQUIVOCATION',403);
     const refunds={fare:0,taxes:0,passThrough:0,tips:0};
-    for(const r of (await client.query("SELECT payload FROM liftd.pay_operations WHERE trip_id=$1 AND kind='refund' AND status IN ('FINALIZED','RECOVERY_REQUIRED')",[ctx.trip.id])).rows)for(const k of Object.keys(refunds))refunds[k]=money(BigInt(refunds[k])+BigInt(r.payload.refunds[k]));
+    for(const r of (await client.query("SELECT payload FROM liftd.pay_operations WHERE trip_id=$1 AND kind='refund' AND status IN ('FINALIZED','RECOVERY_REQUIRED'"+(owner?",'RESERVED'":"")+")",[ctx.trip.id])).rows)for(const k of Object.keys(refunds))refunds[k]=money(BigInt(refunds[k])+BigInt(r.payload.refunds[k]));
     if(additionalRefund)for(const k of Object.keys(refunds))refunds[k]=money(BigInt(refunds[k])+BigInt(additionalRefund[k]));
     const q=ctx.quote.amounts;
     const sum=list=>money(list.reduce((n,l)=>n+BigInt(l.amountCents),0n));
@@ -197,18 +197,19 @@ export function createPaymentService({pool,authenticator,authority,clock=()=>Mat
         const usedUnits=existing.reduce((n,o)=>n+uint(o.amount_units),0n);
         let budget=uint(row.payload.amountUnits);
         for(const f of (await client.query('SELECT payload FROM liftd.settlement_funding WHERE trip_id=$1',[tripId])).rows){if(owner)await owner.verifyFunding(f.payload,f.payload.fundingBinding);budget+=uint(f.payload.amountUnits);}
-        if(plan&&budget<usedUnits+uint(op.amountUnits)) {
+        const requiredBudget=owner&&plan?owner.requiredBudget(plan,existing,input.kind,op.amountUnits):usedUnits+uint(op.amountUnits);
+        if(plan&&budget<requiredBudget) {
           const past=kind=>existing.filter(o=>o.kind===kind).reduce((n,o)=>n+BigInt(o.amount_cents),0n);
           const excess=(paid,owed)=>paid>BigInt(owed)?paid-BigInt(owed):0n;
           const requiredCents=money(BigInt(plan.platformFundingCents)+excess(past('platform'),plan.platformCents)+excess(past('passThrough'),plan.passThroughCents)+excess(past('development'),plan.developmentCents));
-          const requiredUnits=(usedUnits+uint(op.amountUnits)-budget).toString();
+          const requiredUnits=(requiredBudget-budget).toString();
           const fundingBinding={tripId,planHash:plan.planHash,requiredCents,requiredUnits,asset:row.payload.asset,chainId:row.payload.chainId,...(owner?{operationId,paymentId:row.payload.paymentId}:{})};
           const fund=await authority.funding(ctx.trip.riderId,fundingBinding);
           if((await client.query('SELECT 1 FROM liftd.financial_receipts WHERE receipt_hash=$1',[fund.receiptHash])).rowCount)fail('RECEIPT_REPLAY',403);
           await client.query('INSERT INTO liftd.financial_receipts(receipt_hash,owner_id,owner_kind) VALUES($1,$2,$3)',[fund.receiptHash,fund.fundingRef,'FUNDING']);
           await client.query('INSERT INTO liftd.settlement_funding(funding_ref,trip_id,payload) VALUES($1,$2,$3)',[fund.fundingRef,tripId,owner?{...fund,fundingBinding}:fund]);budget+=uint(fund.amountUnits);
         }
-        if(usedUnits+uint(op.amountUnits)>budget)fail('INSUFFICIENT_FINALIZED_ASSET_BUDGET');
+        if(requiredBudget>budget)fail('INSUFFICIENT_FINALIZED_ASSET_BUDGET');
         await guard();
         const payload={...op,operationId,tripId,intentId:row.intent_id,planHash:plan?.planHash??null,refunds:refunds??null,...(owner&& !['refund','development'].includes(input.kind)?{treasuryPurpose:owner.purpose(binding)}:{})};
         await client.query('INSERT INTO liftd.pay_operations(operation_id,trip_id,pay_operation_id,kind,recipient,amount_cents,amount_units,payload,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)',[operationId,tripId,op.payOperationId,input.kind,recipient,input.amountCents,op.amountUnits,payload,'RESERVED']);
@@ -219,7 +220,7 @@ export function createPaymentService({pool,authenticator,authority,clock=()=>Mat
       record(input,['commandId','operationId']);if(!id(input.operationId))fail('INVALID_REQUEST',400);
       return tx(token,tripId,input.commandId,'pay.reconcile',{operationId:input.operationId},async(client,ctx,p,guard)=>{
         let row=await getIntent(client,tripId);if(row.status==='RECOVERY_REQUIRED')fail('PAY_RECOVERY_REQUIRED');
-        if(owner){row=await current(client,ctx,row,guard);if(row.status!=='CAPTURED')fail('PAY_RECOVERY_REQUIRED');for(const f of (await client.query('SELECT payload FROM liftd.settlement_funding WHERE trip_id=$1',[tripId])).rows)await owner.verifyFunding(f.payload,f.payload.fundingBinding);}
+        if(owner){if(row.status!=='CAPTURED')fail('PAY_RECOVERY_REQUIRED');const capture=(await client.query("SELECT payload FROM liftd.payment_events WHERE intent_id=$1 AND payload->>'type'='CAPTURE' ORDER BY (payload->>'authorityRevision')::bigint DESC LIMIT 1",[row.intent_id])).rows[0]?.payload;const consent=(await client.query('SELECT payload FROM liftd.wallet_consents WHERE intent_id=$1',[row.intent_id])).rows[0]?.payload;if(!capture)fail('PAY_FINALITY_REQUIRED');await owner.verifyCaptureAnchor(capture,row.payload,consent);for(const f of (await client.query('SELECT payload FROM liftd.settlement_funding WHERE trip_id=$1',[tripId])).rows)await owner.verifyFunding(f.payload,f.payload.fundingBinding);}
         const old=(await client.query('SELECT * FROM liftd.pay_operations WHERE operation_id=$1 AND trip_id=$2 FOR UPDATE',[input.operationId,tripId])).rows[0];if(!old)fail('PAY_OPERATION_REQUIRED');if(old.kind!=='refund'&&p.role!=='operator')fail('PAY_SCOPE_DENIED',403);
         const event=await authority.operation(ctx.trip.riderId,{...eventBinding(row),reconcile:true,operation:old.payload});
         record(event,['eventId','receiptHash','payOperationId','kind','recipient','amountCents','amountUnits','status','canonical','finality','paymentStatus','asset','chainId','executor',...(owner?['blockHash','blockNumber']:[])]);bytes32(event.eventId);bytes32(event.receiptHash);

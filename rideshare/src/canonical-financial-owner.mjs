@@ -119,7 +119,7 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
  }
  const event=(receipt,contract,topic,indexed,data)=>receipt.logs.some(l=>l.address===contract&&l.removed!==true&&l.transactionHash===receipt.transactionHash&&l.blockHash===receipt.blockHash&&canonical(l.topics)===canonical([topic,...indexed])&&l.data===data);
  const received=(receipt,asset,recipient,amount)=>{let sum=0n;for(const l of receipt.logs)if(l.address===asset&&l.removed!==true&&l.transactionHash===receipt.transactionHash&&l.blockHash===receipt.blockHash&&l.topics?.length===3&&l.topics[0]===transferTopic&&l.topics[2]==='0x'+aw(recipient))sum+=n(words(l.data,1)[0]);return sum===uint(amount)};
- async function verifyEvent(e,i,consent,prior){
+ async function verifyEvent(e,i,consent,prior,anchorOnly=false){
   return snapshot(['paymentRegistry','invoiceRegistry','payRouter','settlementAdapter'],async ctx=>{
    const {call}=ctx;
    if(e.type==='REORG'){
@@ -131,8 +131,8 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
     const {receipt:r}=await receipt(ctx,e.receiptHash);
     if(p.some(x=>x!==zero)||r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||await call(target('paymentRegistry'),'checkoutPaymentForInvoice(bytes32)',bw(i.invoiceId))!=='0x'+zero||words(await call(target('invoiceRegistry'),'paidAmount(bytes32)',bw(i.invoiceId)),1)[0]!==zero||words(await call(target('invoiceRegistry'),'isClosed(bytes32)',bw(i.invoiceId)),1)[0]!==trueWord||!event(r,target('invoiceRegistry'),hash('InvoiceClosed(bytes32)'),[i.invoiceId],'0x'))deny();return true;
    }
-   if(p[0]!==bw(i.invoiceId)||a(p[1])!==i.payer||a(p[2])!==i.merchant||a(p[3])!==i.conversion.inputAsset||n(p[4])!==uint(i.conversion.maxInput)||a(p[5])!==i.asset||n(p[6])!==uint(i.amountUnits)||p[7]!==bw(i.payQuoteId)||n(p[8])!==uint(i.payerNonce)||n(p[11])!==uint(e.refundedUnits)||n(p[12])!==BigInt(e.paymentStatus))deny();
-   if(e.type==='FAILED'){if(n(p[12])!==8n)deny();return true}
+   if(p[0]!==bw(i.invoiceId)||a(p[1])!==i.payer||a(p[2])!==i.merchant||a(p[3])!==i.conversion.inputAsset||n(p[4])!==uint(i.conversion.maxInput)||a(p[5])!==i.asset||n(p[6])!==uint(i.amountUnits)||p[7]!==bw(i.payQuoteId)||n(p[8])!==uint(i.payerNonce)||(!anchorOnly&&(n(p[11])!==uint(e.refundedUnits)||n(p[12])!==BigInt(e.paymentStatus)))||(anchorOnly&&![5n,6n,7n].includes(n(p[12]))))deny();
+   if(e.type==='FAILED'){const {receipt:r}=await receipt(ctx,e.receiptHash);if(n(p[12])!==8n||r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||!event(r,target('paymentRegistry'),hash('PaymentSet(bytes32,bytes32,uint8)'),[i.paymentId,i.invoiceId],'0x'+w(8)))deny();return true}
    const {receipt:r,block}=await receipt(ctx,e.receiptHash);
    if(r.blockHash!==e.blockHash||qty(r.blockNumber)!==BigInt(e.blockNumber)||!consent||qty(block.timestamp)<BigInt(consent.acceptedAt)||qty(block.timestamp)>=BigInt(Math.min(i.expiresAt,consent.expiresAt)))deny();
    if(n(p[10])!==0n||p[9]!==bw(raw(w(pay.chainId)+aw(target('paymentRegistry'))+bw(i.paymentId)))||
@@ -150,6 +150,12 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    return (kind==='development'?dev:gross-dev).toString();
   }
   return units(cents).toString();
+ }
+ function requiredBudget(plan,existing,kind,amount){
+  const used=k=>existing.filter(x=>x.kind===k).reduce((s,x)=>s+uint(x.amount_units),0n)+(kind===k?uint(amount):0n);
+  const max=(x,y)=>x>y?x:y;
+  const gross=units(plan.platformCents+plan.developmentCents),dev=gross/10n;
+  return used('refund')+max(used('driver'),units(plan.driverCents))+max(used('passThrough'),units(plan.passThroughCents))+max(used('development'),dev)+max(used('platform'),gross-dev)+units(plan.refundReserveCents??0);
  }
  function development(plan,paymentId){
   const gross=units(plan.developmentCents+plan.platformCents);
@@ -207,5 +213,5 @@ export function createCanonicalFinancialOwner(config,pay,{transport=fetch,timeou
    return true;
   },'finalized');
  }
- return Object.freeze({invoiceRequest,invoiceCreation,invoiceExists,prepareQuote,verifyInvoice,verifyIntent:i=>verifyInvoice(i,{intentId:i.intentId,tripId:i.tripId,quoteHash:i.quoteHash,accountId:i.accountId,totalCents:i.totalCents,tipCents:i.tipCents,currency:'CAD'}),verifyEvent,verifyFunding,verifyReservation,verifyOperation,operationUnits,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
+ return Object.freeze({invoiceRequest,invoiceCreation,invoiceExists,prepareQuote,verifyInvoice,verifyIntent:i=>verifyInvoice(i,{intentId:i.intentId,tripId:i.tripId,quoteHash:i.quoteHash,accountId:i.accountId,totalCents:i.totalCents,tipCents:i.tipCents,currency:'CAD'}),verifyEvent,verifyCaptureAnchor:(e,i,consent)=>verifyEvent(e,i,consent,null,true),verifyFunding,verifyReservation,verifyOperation,operationUnits,requiredBudget,development,purpose,developmentBeneficiary:c.developmentBeneficiary,async ready(){try{await snapshot(required,asset,'finalized');return true}catch{return false}}});
 }

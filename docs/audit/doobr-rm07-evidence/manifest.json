@@ -1,0 +1,115 @@
+{
+  "schema": "doobr-rm07-qualification/v1",
+  "status": "REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE",
+  "candidate": "adb0278648201d735d483b14c9e24d2368061ccd",
+  "primary_candidate": "dfe57ed1997409af6fe75a94f9c5bdc743f6c360",
+  "baseline": "d8ba1e088a0db263f729399ceb86f19bea8984c8",
+  "tests": 58,
+  "additional_sql_rls_check": "PASS",
+  "runs": [
+    {
+      "run": 50921856627,
+      "job": 157192305839,
+      "sha": "dfe57ed1997409af6fe75a94f9c5bdc743f6c360",
+      "tests": 52,
+      "counts": [
+        4,
+        10,
+        3,
+        4,
+        5,
+        5,
+        3,
+        4,
+        12,
+        2
+      ],
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm07-evidence/primary-job-157192305839.txt",
+      "blob": "10e9427fcceaaefbba6770e39fe288630768d6ae"
+    },
+    {
+      "run": 50922656634,
+      "job": 157194973552,
+      "sha": "adb0278648201d735d483b14c9e24d2368061ccd",
+      "tests": 6,
+      "conclusion": "success",
+      "rls": "PASS",
+      "path": "docs/audit/doobr-rm07-evidence/legacy-job-157194973552.txt",
+      "blob": "3bf523007f2f7bedab87a54c801b21a0b5897967"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "doobr/financial_authority.py",
+      "blob_sha": "14345d25ffd1e6c57ffc040c80cc867a7113bb90"
+    },
+    {
+      "path": "doobr/admission.py",
+      "blob_sha": "f4bac956cff66dd04dd4ca3cef66c31ff079915a"
+    },
+    {
+      "path": "doobr/consumer_view.py",
+      "blob_sha": "34b47da9727a85ff24de90811887fe8617cc56d0"
+    },
+    {
+      "path": "doobr/compliance_policy.py",
+      "blob_sha": "5ef82fd20aac7ae08788071516f1180b705a188e"
+    },
+    {
+      "path": "doobr/authority_clients.py",
+      "blob_sha": "34c9e49d25e7f5a9c00f0f92cd61ae5636f73579"
+    },
+    {
+      "path": "doobr/payment_conservation.py",
+      "blob_sha": "9d626a3a9d15a5c6a0b21be5ac02cd03ac48e184"
+    },
+    {
+      "path": "doobr/pay_receipt_adapter.py",
+      "blob_sha": "d0d7a0f751a4dcb58dfb7dbb82528c299e5547d5"
+    },
+    {
+      "path": "doobr/storage/migrations/0016_rm07_financial.up.sql",
+      "blob_sha": "3005c65859cd8b2e956083b49fa1f3017701d9e3"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm07_financial.py",
+      "blob_sha": "9aba9f493647b3e9e4a1d6aac5d923b07a0717d9"
+    },
+    {
+      "path": "doobr/storage/tests/financial_fixture.py",
+      "blob_sha": "5ab41c3b6c2e913b802a83cc57031190ef1283ed"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "blob_sha": "140827e89e6a622ac8995c5e9c1ebacd937de7e8"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "blob_sha": "62b8254e3b93b8455f6ee45da709029d7da2c590"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "blob_sha": "567f3b915e880ced1dd866825f8027fee2178a48"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "blob_sha": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13"
+    }
+  ],
+  "scope": "Actual RSA signatures, root-signed key inventory, exact ABI/RPC controlled synthetic responses, real PostgreSQL 18-migration TLS/SCRAM restricted roles. No live deployed payment, vault, signer or financial transaction verified. Off-chain approved seller/payer binding and accounting signer, independently approved asset units and deployed release pins required; full external correction/clawback of an already-forwarded contribution cannot be represented locally without independent canonical reconciliation.",
+  "ci": {
+    "focused_runs": 2,
+    "unrelated_runs": [
+      {
+        "id": 50921856114,
+        "name": "Bong Goggles Web Verification"
+      },
+      {
+        "id": 50921856020,
+        "name": "Bong Goggles CCC Account Multiplayer"
+      }
+    ],
+    "cause": "New branch created directly at two-parent candidate; inherited Mahjong changes matched push filters. No cancellation tool exposed. Follow-up created at [skip ci] archive then updated only five legacy files; only focused workflow observed. No ResourceProtocol/8A8 runs observed. Primary archive triggered zero workflows."
+  }
+}

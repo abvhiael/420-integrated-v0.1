@@ -1,0 +1,297 @@
+{
+  "package": "LIFTD-R12",
+  "status": "CLOSED — REPOSITORY TECHNICAL ACCEPTANCE",
+  "qualified_commit": "ec48b51e57b1172147b82709c12304f345ca25da",
+  "base_commit": "7258a6e7127f6eb797b302b5fb16819a15f078aa",
+  "branch": "build/liftd-r12-privacy-security-20261221",
+  "qualification_date_local": "2026-12-21",
+  "qualification_date_utc": "2026-12-21",
+  "tests": {
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "retained_initial_passes": 35
+  },
+  "qualified_changed_inputs": [
+    ".github/workflows/liftd-r12-corrected.yml",
+    ".github/workflows/liftd-r12-location-toolchain.yml",
+    ".github/workflows/liftd-r12-qualification.yml",
+    "rideshare/migrations/021_privacy_operations.sql",
+    "rideshare/mobile/package-lock.json",
+    "rideshare/mobile/package.json",
+    "rideshare/privacy-authority/schema.sql",
+    "rideshare/scripts/build-location.sh",
+    "rideshare/scripts/r12-mobile-dependency-candidate.mjs",
+    "rideshare/scripts/r12-mobile-lock-delta.mjs",
+    "rideshare/src/application-composition.mjs",
+    "rideshare/src/application-runtime.mjs",
+    "rideshare/src/location.mjs",
+    "rideshare/src/privacy-authority-entrypoint.mjs",
+    "rideshare/src/privacy-authority-owner.mjs",
+    "rideshare/src/privacy-erasure.mjs",
+    "rideshare/src/privacy-owner.mjs",
+    "rideshare/src/privacy-retention.mjs",
+    "rideshare/src/privacy-telemetry.mjs",
+    "rideshare/src/privacy-worker.mjs",
+    "rideshare/src/private-evidence-authority.mjs",
+    "rideshare/src/private-evidence-vault.mjs",
+    "rideshare/src/vault-malware-scanner.mjs",
+    "rideshare/test/postgres/location.test.mjs",
+    "rideshare/test/postgres/r08-vault-owner.test.mjs",
+    "rideshare/test/postgres/r12-privacy-owner.test.mjs",
+    "rideshare/test/r12-privacy-adversarial.test.mjs"
+  ],
+  "qualified_blob_ids": {
+    ".github/workflows/liftd-r12-corrected.yml": "ae4951453cd0177d6761c6292d60bc0d6f2a3311",
+    ".github/workflows/liftd-r12-location-toolchain.yml": "288eda612a15562ffdd472408e539d004767aeab",
+    ".github/workflows/liftd-r12-qualification.yml": "41a700f63224c573c3a35856e8f559e1b11a7248",
+    "rideshare/migrations/021_privacy_operations.sql": "a8faa2c5180d2ce1c3675b785e530a96ab688520",
+    "rideshare/mobile/package-lock.json": "52de2edc7244c1f820a04e43e6c36071ba061d19",
+    "rideshare/mobile/package.json": "9a99e1cc43d7009a9cb67224838c1dd7f6ef071e",
+    "rideshare/privacy-authority/schema.sql": "11115725375aab01385ba6a27ec1518b664f69a6",
+    "rideshare/scripts/build-location.sh": "0c38222516d0de295c31bf591ccb752c829810ed",
+    "rideshare/scripts/r12-mobile-dependency-candidate.mjs": "cbe1eac6711c39865c7f22072da8145326063916",
+    "rideshare/scripts/r12-mobile-lock-delta.mjs": "1e5593ee0dd6773eb29d3cca8de6f41272d7272d",
+    "rideshare/src/application-composition.mjs": "2e2717644c39a77e4c879235635de240f259f8f0",
+    "rideshare/src/application-runtime.mjs": "37d71474072df1ed26cfc8d66c2ab286fb87b98e",
+    "rideshare/src/location.mjs": "841dff65526d73dba9835f8d0f94cc615c2fa83d",
+    "rideshare/src/privacy-authority-entrypoint.mjs": "d373e523fbad58cf8357f450126cf0e697994068",
+    "rideshare/src/privacy-authority-owner.mjs": "7b75eecc0d8443e63d8e9b6485bec9f492d16c4b",
+    "rideshare/src/privacy-erasure.mjs": "fd129697f8476a6c78ac6cb0b244c3b1b0ad3e6c",
+    "rideshare/src/privacy-owner.mjs": "c7037c87e5244ae244dec2f6bf470150b6c6e7b8",
+    "rideshare/src/privacy-retention.mjs": "e4f9f8fcc49a2aa3fe790ef4c3fccf06e9626a5c",
+    "rideshare/src/privacy-telemetry.mjs": "d16eafa7b4e6f54e9f2b0033b687016a97f029d0",
+    "rideshare/src/privacy-worker.mjs": "b738de188b4d10d03b460276a239f38a3a35fcd9",
+    "rideshare/src/private-evidence-authority.mjs": "1aaab8b858df563ba0eaca29906d7ad53d7bcc20",
+    "rideshare/src/private-evidence-vault.mjs": "b09b062aa8519c94de229911173551166e9c4067",
+    "rideshare/src/vault-malware-scanner.mjs": "39bc37cae566dbd9709c5d6040dbb00b29c1dc45",
+    "rideshare/test/postgres/location.test.mjs": "3ffa9d1d70ce9eee6a210f7b452e29273a0ed26a",
+    "rideshare/test/postgres/r08-vault-owner.test.mjs": "b4591b7b4a16954eefd2a22e686c4d50d0500b5e",
+    "rideshare/test/postgres/r12-privacy-owner.test.mjs": "94aebad0f1f737d1819ff702cef9e1fa4f57007a",
+    "rideshare/test/r12-privacy-adversarial.test.mjs": "8225de9683b134bda8710b6ac412ebcb8e63f123"
+  },
+  "artifacts": [
+    {
+      "path": "docs/rideshare/qualification/r12/r12-unit-qualified.zip",
+      "artifact_id": 17413345039,
+      "run_id": 50742031545,
+      "job_id": 156579262624,
+      "bytes": 2217,
+      "sha256": "951df9393009b444d9be2d7c49581f38fe1524ce44d3ae289646de2950598145",
+      "git_blob_sha": "6af5e91b9547e479a008b5280e949756da133738",
+      "passing_tests": 26,
+      "internal_checksum_count": 2,
+      "source_commit": "a536d392e06934166a2186628a99e964bd1806c9",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-postgres-qualified.zip",
+      "artifact_id": 17412624117,
+      "run_id": 50742031545,
+      "job_id": 156579262574,
+      "bytes": 1961,
+      "sha256": "893852db471cbd8478aac26d3f98902395b74d4e94d25a83f85b3b181ce4ef56",
+      "git_blob_sha": "164c02968b952d78b18b63a54d50e1635c54b99d",
+      "passing_tests": 9,
+      "internal_checksum_count": 4,
+      "source_commit": "a536d392e06934166a2186628a99e964bd1806c9",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-initial-dependency-audit.zip",
+      "artifact_id": 17411624661,
+      "run_id": 50742031545,
+      "job_id": 156579262714,
+      "bytes": 7966,
+      "sha256": "769c722febd4f349b4dcc528797e6113be02efd6e32fe3b14bb587f5ee1bdff6",
+      "git_blob_sha": "e6a22cab2592a29f0c570d848cc24e2087a11057",
+      "passing_tests": 0,
+      "internal_checksum_count": 3,
+      "source_commit": "a536d392e06934166a2186628a99e964bd1806c9",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-privacy-qualified.zip",
+      "artifact_id": 17412414234,
+      "run_id": 50742758146,
+      "job_id": 156581562654,
+      "bytes": 831,
+      "sha256": "64c2aec113882884cdd498bf85e3eb84c7d7061ac709b2b294fcc0ffd3a1f3de",
+      "git_blob_sha": "699ad870c8e2385a1901834a29b14b93173bf97d",
+      "passing_tests": 2,
+      "internal_checksum_count": 2,
+      "source_commit": "cc6617647e28a56f3eed5ecc72805e08749ee269",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-vault-qualified.zip",
+      "artifact_id": 17413561371,
+      "run_id": 50742758146,
+      "job_id": 156581562671,
+      "bytes": 1045,
+      "sha256": "05f795def1fd3eaa8e4173dc97cf9a7cafbd1b3daf1d8221a2a93db2dbca0e53",
+      "git_blob_sha": "c05174923dbb32ff2b1e5b2b8a77b573d6e6e0c7",
+      "passing_tests": 5,
+      "internal_checksum_count": 2,
+      "source_commit": "cc6617647e28a56f3eed5ecc72805e08749ee269",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-mobile-qualified.zip",
+      "artifact_id": 17413840070,
+      "run_id": 50742758146,
+      "job_id": 156581562663,
+      "bytes": 85197,
+      "sha256": "bb0a627054cf31751b286313896672ffe94fb67c9708213f317649cb467fae7e",
+      "git_blob_sha": "e8bb6d4145bce4cbea030eb509f9437d0876de28",
+      "passing_tests": 67,
+      "internal_checksum_count": 8,
+      "source_commit": "cc6617647e28a56f3eed5ecc72805e08749ee269",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-go-audit.zip",
+      "artifact_id": 17413800073,
+      "run_id": 50742758146,
+      "job_id": 156581562377,
+      "bytes": 105832,
+      "sha256": "2ca1166a3840781e6a723032b093265ef9691533625cf059042043242e699f4b",
+      "git_blob_sha": "5b7f40ef5a87f2bdd154b9ffa8fd5ba4ca01d6af",
+      "passing_tests": 0,
+      "internal_checksum_count": 3,
+      "source_commit": "cc6617647e28a56f3eed5ecc72805e08749ee269",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r12/r12-go-patched.zip",
+      "artifact_id": 17412618653,
+      "run_id": 50743654070,
+      "job_id": 156584382962,
+      "bytes": 66186,
+      "sha256": "a151d34726ccab68367f15af83b20dd02aaa5d30eef52407009f44af228d9b9c",
+      "git_blob_sha": "a675f34219a53a9e6bdbd04db73eb311c386443d",
+      "passing_tests": 5,
+      "internal_checksum_count": 5,
+      "source_commit": "ec48b51e57b1172147b82709c12304f345ca25da",
+      "verified_original_ci_digest": true,
+      "verified_zip_crc": true,
+      "verified_commit": true,
+      "verified_internal_sha256": true
+    }
+  ],
+  "mobile_exact_tested_blobs": {
+    "rideshare/mobile/package.json": "9a99e1cc43d7009a9cb67224838c1dd7f6ef071e",
+    "rideshare/mobile/package-lock.json": "52de2edc7244c1f820a04e43e6c36071ba061d19"
+  },
+  "verification": {
+    "original_zip_count": 8,
+    "internal_sha256_count": 29,
+    "permanent_transfer_verified": true,
+    "byte_for_byte_original_archives": true,
+    "archive_commit": "fffd698e3a4fcbc971e0d5412a2cf5932f0ef263",
+    "all_qualified_inputs_preserved": 27
+  },
+  "audits": {
+    "backend_npm": {
+      "total": 0
+    },
+    "mobile_initial": {
+      "total": 30,
+      "critical": 1,
+      "high": 5,
+      "moderate": 24
+    },
+    "mobile_final": {
+      "total": 17,
+      "critical": 0,
+      "high": 0,
+      "moderate": 16,
+      "low": 1
+    },
+    "location_go_initial": {
+      "version": "1.23.12",
+      "reported": 65,
+      "reachable": 39
+    },
+    "location_go_final": {
+      "version": "1.26.12",
+      "reported": 0,
+      "reachable": 0
+    }
+  },
+  "ci": {
+    "qualification_runs": [
+      50742031545,
+      50742758146,
+      50743654070
+    ],
+    "unrelated_workflows_observed": 0,
+    "archive_only_transfer": "completed, exact original ZIPs verified; no builds or tests",
+    "historical_failures": [
+      "initial pg_restore fixture",
+      "initial vault connection role fixture",
+      "initial mobile dependency audit"
+    ],
+    "retention_basis": "35 initial passing tests unaffected by corrected managed privacy owner/worker, vault fixture, mobile dependencies and separate Go compiler; exact original qualified source and candidate mobile blob identities recorded",
+    "archive_run": 50744293049
+  },
+  "external_acceptance": "NOT ACCEPTED — existing PT-06/TN-PRIVACY-RETENTION/TN-VAULT/TN-5/TN-6 gates; no independent legal, privacy or security approvals fabricated. Location-only erasure; actual processor inventory and deployed log inspection required. Mobile remaining low/moderate advisories require independent risk review; no forced SDK/native major upgrade.",
+  "audit_residual": {
+    "status": "OPEN — existing independent security review; no production risk acceptance",
+    "root_advisories": [
+      {
+        "name": "glob",
+        "severity": "moderate",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "locked_legacy_version": "7.2.3",
+        "reason": "Legacy React Native/codegen and build-tool dependency; npm proposes incompatible framework major upgrade. Preserve tested native baseline."
+      },
+      {
+        "name": "minimatch",
+        "severity": "low",
+        "id": "GHSA-3924-r96c-gp9w",
+        "locked_version": "11.0.8",
+        "reason": "Retained exact tested resolution after eliminating high/critical findings; review remaining advisory before deployment."
+      }
+    ],
+    "note": "17 npm dependency entries, not 17 separate advisories; 16 moderate entries associated with legacy glob and 1 low minimatch."
+  },
+  "closure": {
+    "date_local": "2026-12-21",
+    "date_utc": "2026-12-21",
+    "owner_authorized": true,
+    "qualified_commit": "ec48b51e57b1172147b82709c12304f345ca25da",
+    "archival_parent": "dbeaa66485523d9747c0534de00ae0eb6831e2ca",
+    "main_parent": "7258a6e7127f6eb797b302b5fb16819a15f078aa",
+    "qualified_inputs_verified": 27,
+    "original_archives_verified": 8,
+    "internal_checksums_retained": 29,
+    "focused_tests_retained": 114,
+    "concurrent_main_changes": 0,
+    "additional_qualification_required": false,
+    "external_acceptance": "NOT ACCEPTED — unchanged existing testnet gates",
+    "residual_dependency_findings": "16 moderate and 1 low; independent security review remains open"
+  }
+}

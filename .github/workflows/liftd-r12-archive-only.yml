@@ -1,0 +1,51 @@
+name: LIFTd R12 Original Evidence Archival (no qualification)
+on:
+  push:
+    branches: [build/liftd-r12-privacy-security-20261221]
+    paths: ['.github/workflows/liftd-r12-archive-only.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transfer exact original ZIPs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib, subprocess, json, zipfile, hashlib, re
+          root=pathlib.Path('docs/rideshare/qualification/r12')
+          manifest=json.loads((root/'MANIFEST.json').read_text())
+          assert manifest['package']=='LIFTD-R12'
+          assert manifest['branch']=='build/liftd-r12-privacy-security-20261221'
+          for path,sha in manifest['qualified_blob_ids'].items():
+              assert subprocess.check_output(['git','hash-object',path],text=True).strip()==sha,path
+          for a in manifest['artifacts']:
+              p=pathlib.Path(a['path'])
+              assert p.parent==root and p.name.startswith('r12-') and p.suffix=='.zip'
+              data=subprocess.check_output(['gh','api','repos/abvhiael/420-integrated-v0.1/actions/artifacts/'+str(a['artifact_id'])+'/zip'])
+              assert len(data)==a['bytes'] and hashlib.sha256(data).hexdigest()==a['sha256'],p
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest()==a['git_blob_sha'],p
+              p.write_bytes(data)
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  assert z.read('commit.txt').decode().strip()==a['source_commit']
+                  checks=z.read('SHA256SUMS').decode().splitlines()
+                  assert len(checks)==a['internal_checksum_count']
+                  for line in checks:
+                      digest,name=line.split(maxsplit=1)
+                      name=name.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(name)).hexdigest()==digest,(p,name)
+              print('ARCHIVE VERIFIED',p,a['git_blob_sha'])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/rideshare/qualification/r12/*.zip
+          git diff --cached --name-only
+          git commit -m 'docs(liftd): permanently archive original R12 qualification ZIPs [skip ci]'
+          git push origin HEAD:refs/heads/build/liftd-r12-privacy-security-20261221

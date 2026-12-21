@@ -1,3 +1,4 @@
+import {eraseExpiredLocations,digest,routeBinding} from './privacy-erasure.mjs';
 import {randomBytes, createHash,createHmac,createCipheriv,createDecipheriv} from 'node:crypto';
 import {samePrincipal,AuthError,record,createAuthorityVerifier} from './auth.mjs';
 import {canonical} from './canonical.mjs';
@@ -60,12 +61,13 @@ export function createLocationRoutingAdapter({authority,resolveRoute,clock=()=>M
     return Object.freeze(proof.results.map(p=>{record(p,['label','latitude','longitude','precision','source']);if(typeof p.label!=='string'||p.label.length<3||p.label.length>200||/[\u0000-\u001f]/.test(p.label)||p.source!=='place'||p.precision!=='exact')fail('INVALID_LOCATION');return Object.freeze({label:p.label,...normalizePoint({latitude:p.latitude,longitude:p.longitude,precision:p.precision}),source:'place'})}));
   }});
 }
-export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,verifyRoute,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds,verifyRoute,privacyOwner,clock=()=>Math.floor(Date.now()/1000)}) {
   if(!keys||!id(activeKey)||!integer(retentionSeconds)||retentionSeconds<1||retentionSeconds>2592000) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
   const pinned=new Map(Object.entries(keys).map(([key,value])=>[key,Buffer.from(value)]));
   if(!pinned.has(activeKey)||[...pinned].some(([key,value])=>!id(key)||value.length!==32)) fail('PRIVACY_CONFIGURATION_REQUIRED',503);
   const aad=row=>Buffer.from(canonical({routeRef:row.route_ref,riderId:row.rider_id,accountId:row.account_id,expiresAt:Number(row.expires_at)}));
   const alive=row=>{const now=clock();if(!integer(now)||!row||row.tombstoned||!row.sealed||Number(row.expires_at)<=now) fail('LOCATION_EXPIRED');};
+  async function verifyLive(row){alive(row);if(privacyOwner&&(await privacyOwner.status({routeRef:row.route_ref,bindingHash:digest(routeBinding(row))})).erased)fail('LOCATION_EXPIRED');}
   function decrypt(row) {
     alive(row);
     try {
@@ -83,6 +85,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
     async existingRouteRef(principal,commandId,payload){
       const prior=(await pool.query('SELECT * FROM liftd.private_locations WHERE rider_id=$1 AND command_id=$2',[principal.subject,commandId])).rows[0];
       if(!prior)return createHmac('sha256',pinned.get(activeKey)).update(canonical(['liftd-location-route-ref-v1',principal.subject,principal.accountId,commandId])).digest('base64url');
+      await verifyLive(prior);
       if(prior.account_id!==principal.accountId||canonical(decrypt(prior))!==canonical(payload))fail('IDEMPOTENCY_CONFLICT',409);
       return prior.route_ref;
     },
@@ -95,6 +98,7 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
         await guard();
         const prior=(await client.query('SELECT * FROM liftd.private_locations WHERE rider_id=$1 AND command_id=$2 FOR UPDATE',[principal.subject,commandId])).rows[0];
         if(prior) {
+          await verifyLive(prior);
           if(prior.account_id!==principal.accountId||canonical(decrypt(prior))!==canonical(payload)) fail('IDEMPOTENCY_CONFLICT',409);
           requireSameRoute(prior,{descriptor});await guard();await client.query('COMMIT');return Object.freeze({...prior.descriptor,expiresAt:Number(prior.expires_at)});
         }
@@ -111,33 +115,27 @@ export function createPrivateLocationStore(pool,{keys,activeKey,retentionSeconds
       finally{client?.release();}
     },
     async bind(client,trip,principal) {
-      const row=await rowFor(trip.routeRef,client,true);alive(row);
+      const row=await rowFor(trip.routeRef,client,true);await verifyLive(row);
       if(row.rider_id!==principal.subject||row.account_id!==principal.accountId||(row.trip_id&&row.trip_id!==trip.id)) fail('LOCATION_SCOPE_DENIED');
       if(verifyRoute){const result=await verifyRoute(row.route_ref,row.rider_id,decrypt(row));requireSameRoute(row,result);if(clock()>=result.scope.expiresAt)fail('LOCATION_EXPIRED');alive(row);}
       await client.query('UPDATE liftd.private_locations SET trip_id=$1 WHERE route_ref=$2',[trip.id,trip.routeRef]);
     },
     async owned(routeRef,principal,trip) {
-      const row=await rowFor(routeRef);alive(row);
+      const row=await rowFor(routeRef);await verifyLive(row);
       const rider=principal.role==='rider'&&principal.subject===row.rider_id&&principal.accountId===row.account_id;
       const driver=principal.role==='driver'&&trip&&trip.id===row.trip_id&&trip.routeRef===routeRef&&trip.driverId===principal.subject&&
         ['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state);
       if(!rider&&!driver) fail('LOCATION_SCOPE_DENIED');
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
+    async assertLive(routeRef){await verifyLive(await rowFor(routeRef))},
     async forRouting(routeRef) {
-      const row=await rowFor(routeRef);alive(row);
+      const row=await rowFor(routeRef);await verifyLive(row);
       return Object.freeze({payload:decrypt(row),riderId:row.rider_id,descriptor:row.descriptor,expiresAt:Number(row.expires_at)});
     },
     async purgeExpired() {
       const now=clock();if(!integer(now))fail('PRIVACY_CONFIGURATION_REQUIRED',503);
-      return (await pool.query(`UPDATE liftd.private_locations AS l SET sealed=NULL,tombstoned=true
-       WHERE NOT l.tombstoned AND l.expires_at<=$1
-       AND (l.trip_id IS NULL OR (
-        NOT EXISTS (SELECT 1 FROM liftd.safety_incidents i WHERE i.trip_id=l.trip_id)
-        AND NOT EXISTS (SELECT 1 FROM liftd.fraud_cases f WHERE f.trip_id=l.trip_id)
-        AND NOT EXISTS (SELECT 1 FROM liftd.support_cases s WHERE s.trip_id=l.trip_id AND (s.category='incident' OR s.status<>'CLOSED'))
-        AND NOT EXISTS (SELECT 1 FROM liftd.payment_intents p WHERE p.trip_id=l.trip_id)
-       ))`,[now])).rowCount;
+      const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL lock_timeout='3s'");const n=await eraseExpiredLocations(c,{now,owner:privacyOwner});await c.query('COMMIT');return n}catch{await c.query('ROLLBACK').catch(()=>{});fail('PRIVATE_LOCATION_UNAVAILABLE',503)}finally{c.release()}
     },
   });
 }
@@ -158,6 +156,7 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
     const admission=principal.role==='driver'&&verifyDriver?await verifyDriver(trip,principal):null;
     const latest=await tripStore.get(tripId),fresh=await authenticator.authorize(token,permission);current(fresh);
     if(!latest||canonical(latest)!==canonical(trip)||!samePrincipal(fresh,principal))fail('LOCATION_SCOPE_DENIED');
+    if(privateStore.assertLive)await privateStore.assertLive(trip.routeRef);
     if(clock()>=result.expiresAt||route&&clock()>=route.scope.expiresAt||admission&&clock()>=admission.expiresAt)fail('LOCATION_EXPIRED');
     if(!navigation)return Object.freeze({...result.payload,expiresAt:result.expiresAt});
     return Object.freeze({tripId:trip.id,routeRef:trip.routeRef,tripRevision:trip.revision,routeRevision:route.scope.revision,provenanceRef:route.scope.scopeRef,
@@ -185,8 +184,8 @@ export function createLocationService({authenticator,tripStore,privateStore,rout
     },
     coordinates:(token,tripId)=>readPrivate(token,tripId),
     navigation:(token,tripId)=>readPrivate(token,tripId,true),
-    async quoteRouteFor(routeRef){return refreshed(await privateStore.forRouting(routeRef))},
-    async routeScopeFor(routeRef){return (await refreshed(await privateStore.forRouting(routeRef))).scope},
+    async quoteRouteFor(routeRef){const result=await refreshed(await privateStore.forRouting(routeRef));if(privateStore.assertLive)await privateStore.assertLive(routeRef);return result},
+    async routeScopeFor(routeRef){const result=await refreshed(await privateStore.forRouting(routeRef));if(privateStore.assertLive)await privateStore.assertLive(routeRef);return result.scope},
 
   });
 }

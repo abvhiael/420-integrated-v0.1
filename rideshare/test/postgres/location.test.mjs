@@ -29,7 +29,8 @@ before(async()=>{
   await owner.query('GRANT USAGE ON SCHEMA liftd TO liftd_location_runtime');
   await owner.query('GRANT SELECT ON ALL TABLES IN SCHEMA liftd TO liftd_location_runtime');
   await owner.query('GRANT INSERT,UPDATE ON liftd.trips,liftd.private_locations TO liftd_location_runtime');
-  await owner.query('GRANT INSERT ON liftd.events,liftd.commands TO liftd_location_runtime');
+  await owner.query('GRANT INSERT ON liftd.events,liftd.commands,liftd.privacy_tombstones,liftd.privacy_erasure_jobs TO liftd_location_runtime');
+  await owner.query('GRANT EXECUTE ON FUNCTION liftd.privacy_is_protected(text) TO liftd_location_runtime');
   const url=new URL(process.env.LIFTD_DATABASE_URL);url.username='liftd_location_runtime';url.password='location_fixture';
   pool=createDatabasePool({connectionString:url.href});tripStore=createPostgresTripStore(pool);
 

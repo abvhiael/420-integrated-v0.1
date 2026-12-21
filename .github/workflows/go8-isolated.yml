@@ -1,15 +1,15 @@
-name: GO-7 isolated authenticated online qualification
+name: GO-8 isolated scoring agreement and review qualification
 on:
   push:
-    branches: ['qualification/go7-social']
+    branches: ['qualification/go8-scoring-review']
     paths: ['request.txt']
 permissions:
   contents: read
 concurrency:
-  group: go7-isolated-social
+  group: go8-isolated-social
   cancel-in-progress: false
 env:
-  CANDIDATE: 'e7fbeb2e96021f53a928e4ef43a799a5ecca2a92'
+  CANDIDATE: 'f4d77f19b3927c8189a59050e6cda124615c54d9'
 jobs:
   backend:
     if: ${{ !contains(github.event.head_commit.message, '[browser-only]') }}
@@ -38,29 +38,29 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p qualification/go7
-          git rev-parse HEAD | tee qualification/go7/candidate.txt
+          mkdir -p qualification/go8
+          git rev-parse HEAD | tee qualification/go8/candidate.txt
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          go build -o /tmp/go7-social ./cmd/bong-goggles-social 2>&1 | tee qualification/go7/build.log
-          go test -c -tags account420_integration -o /tmp/go7-backend ./services/bong-goggles-account-social 2>&1 | tee qualification/go7/compile.log
-      - name: GO-7 result classification, social persistence, consent and process restart
+          go build -o /tmp/go8-social ./cmd/bong-goggles-social 2>&1 | tee qualification/go8/build.log
+          go test -c -tags account420_integration -o /tmp/go8-backend ./services/bong-goggles-account-social 2>&1 | tee qualification/go8/compile.log
+      - name: GO-8 score projection, PostgreSQL concurrent consent and actual process restart
         shell: bash
         run: |
           set -euo pipefail
           cd services/bong-goggles-account-social
-          /tmp/go7-backend -test.v -test.run '^(TestGO7ResultClassification|TestGO7SocialPostgres|TestGO7BotColourRematch|TestGO7SocialProcessRestart)$' -test.timeout=6m 2>&1 | tee ../../qualification/go7/backend.log
-          for test in TestGO7ResultClassification TestGO7SocialPostgres TestGO7BotColourRematch TestGO7SocialProcessRestart; do grep -q "^--- PASS: $test " ../../qualification/go7/backend.log; done
+          /tmp/go8-backend -test.v -test.run '^(TestGO8ScoreProjection|TestGO8ScoringPostgres|TestGO8ScoringProcessRestart|TestGO3ScoringLegalProjection|TestGO3AuthoritativeScoreAcceptance|TestGO3DerivedSekiClassification|TestGO3ConfirmationKoPass|TestGO3Article8Classification)$' -test.timeout=6m 2>&1 | tee ../../qualification/go8/backend.log
+          for test in TestGO8ScoreProjection TestGO8ScoringPostgres TestGO8ScoringProcessRestart TestGO3ScoringLegalProjection TestGO3AuthoritativeScoreAcceptance TestGO3DerivedSekiClassification TestGO3ConfirmationKoPass TestGO3Article8Classification; do grep -q "^--- PASS: $test " ../../qualification/go8/backend.log; done
       - name: Hash backend evidence
         if: always()
         run: |
-          mkdir -p qualification/go7
-          cd qualification/go7
+          mkdir -p qualification/go8
+          cd qualification/go8
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: go7-backend-evidence
-          path: qualification/go7/
+          name: go8-backend-evidence
+          path: qualification/go8/
   browser:
     if: ${{ !contains(github.event.head_commit.message, '[backend-only]') }}
     runs-on: ubuntu-24.04
@@ -87,32 +87,43 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: GO-8 JavaScript replay and SGF checks
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/go8
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          node --check core/go-network.js
+          node --check core/go-local.js
+          node --check core/go-review-worker.js
+          node --test test/go8-review.test.js 2>&1 | tee ../../qualification/go8/review-tests.log
       - name: Build actual candidate frontend and Chromium fixture
         working-directory: bong-goggles/web
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p ../../qualification/go7
-          git rev-parse HEAD | tee ../../qualification/go7/candidate.txt
+          mkdir -p ../../qualification/go8
+          git rev-parse HEAD | tee ../../qualification/go8/candidate.txt
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.65.1
-          npm run build 2>&1 | tee ../../qualification/go7/web-build.log
+          npm run build 2>&1 | tee ../../qualification/go8/web-build.log
           npx playwright install --with-deps chromium
-      - name: Independent authenticated Chromium contexts on real PostgreSQL service
+      - name: Authenticated Chromium scoring and immutable review on real PostgreSQL service
         shell: bash
         run: |
           set -euo pipefail
-          go test -tags account420_integration,go7_acceptance -count=1 -v -run '^TestGO7SocialBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go7/browser.log
-          grep -q '^--- PASS: TestGO7SocialBrowser ' qualification/go7/browser.log
-          for scenario in chat-presence-my-games-resume challenge-notifications-colour-rematch public-spectator-private-isolation; do grep -q "$scenario" qualification/go7/browser.log; done
+          go test -tags account420_integration,go8_acceptance -count=1 -v -run '^TestGO8ScoringBrowser$' -timeout 9m ./services/bong-goggles-account-social 2>&1 | tee qualification/go8/browser.log
+          grep -q '^--- PASS: TestGO8ScoringBrowser ' qualification/go8/browser.log
+          for scenario in scoring-agreement-restart-review-export captured-coordinate-deterministic-replay; do grep -q "$scenario" qualification/go8/browser.log; done
       - name: Hash Chromium evidence
         if: always()
         run: |
-          mkdir -p qualification/go7
-          cd qualification/go7
+          mkdir -p qualification/go8
+          cd qualification/go8
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: go7-chromium-evidence
-          path: qualification/go7/
+          name: go8-chromium-evidence
+          path: qualification/go8/

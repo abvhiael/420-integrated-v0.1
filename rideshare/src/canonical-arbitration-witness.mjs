@@ -59,7 +59,7 @@ export function createCanonicalArbitrationWitness(config,{transport=fetch,timeou
   for(let i=0;i<=round;i++){
    if(i===round&&state==='OPEN')break;
    const v=words(await ctx.call(pins.rulings.address,'getRuling(bytes32,uint8)',word(caseId),num(i)),7),ruledAt=integer(v[5]),outcomeCode=integer(v[0]);
-   if(outcomeCode<1||outcomeCode>4294967295||!hex(h(v[1]))||!hex(h(v[2]))||a(v[4])!==(i===0?resolver:appealResolver)||v[6]!==num(1)||ruledAt<openedAt||ruledAt>ctx.timestamp||history.length&&ruledAt<=history.at(-1).ruledAt)fail();
+   if(outcomeCode<1||outcomeCode>4294967295||!hex(h(v[1]))||!hex(h(v[2]))||a(v[4])!==(i===0?resolver:appealResolver)||v[6]!==num(1)||ruledAt<openedAt||ruledAt>ctx.timestamp||history.length&&ruledAt<history.at(-1).ruledAt)fail();
    history.push({round:i,outcomeCode,rulingHash:h(v[1]),remedyCommitment:h(v[2]),panelCommitment:h(v[3]),resolver:a(v[4]),ruledAt});
   }
   if(state==='OPEN'&&appealDeadline!==0||state!=='OPEN'&&appealDeadline!==history.at(-1).ruledAt+appealWindow||state==='FINALIZED'&&ctx.timestamp<=appealDeadline)fail();

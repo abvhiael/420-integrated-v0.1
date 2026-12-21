@@ -62,7 +62,7 @@ export function createSupportCaseService({pool,authenticator,arbitration,clock=(
     if(arbitration){
      const linked=(await client.query('SELECT observation FROM liftd.arbitration_links WHERE support_id=$1',[caseId])).rows[0];
      if((linked||row.category==='fare')&&['decide','appeal'].includes(action))fail('CANONICAL_ARBITRATION_REQUIRED',403);
-     if(linked&&action==='close'&&linked.observation?.state!=='FINALIZED')fail('ARBITRATION_FINALITY_REQUIRED',403);
+     if((linked||row.category==='fare')&&action==='close'&&linked?.observation?.state!=='FINALIZED')fail('ARBITRATION_FINALITY_REQUIRED',403);
      if(p.role==='operator'&&['decide','escalate','close'].includes(action)&&(p.subject===row.opener_id||p.accountId===row.opener_account))fail('SUPPORT_SCOPE_DENIED',403);
     }
     if(!moves[row.status]?.has(action))fail('CASE_TRANSITION_DENIED');

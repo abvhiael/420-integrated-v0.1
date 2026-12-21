@@ -8,6 +8,7 @@ CREATE TABLE liftd.reputation_outbox (
  lease_id text,
  lease_until bigint,
  receipt jsonb,
+ last_canonical_revision integer NOT NULL DEFAULT 0 CHECK(last_canonical_revision>=0),
  PRIMARY KEY(review_id,source_revision),
  CHECK ((status='acknowledged')=(receipt IS NOT NULL))
 );

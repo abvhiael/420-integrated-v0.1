@@ -1,0 +1,55 @@
+name: SS-04 Chromium publishing correction only
+on:
+  push:
+    branches: ['qualification/ss04-browser-correction']
+    paths:
+      - '.github/workflows/ss04-browser-correction.yml'
+      - 'smoke-signals/qualification/qualify_ss04.py'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Actual browser publishing and affected allowlisted publication
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          export SS04_BROWSER_DIST="$RUNNER_TEMP/ss04-dist"
+          export SS04_BROWSER_EVIDENCE="$RUNNER_TEMP/ss04-browser"
+          mkdir -p "$SS04_BROWSER_EVIDENCE"
+          python smoke-signals/qualification/qualify_artwork.py --build "$SS04_BROWSER_DIST" > "$SS04_BROWSER_EVIDENCE/publication.json"
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS04ChromiumPublishing$' | tee "$SS04_BROWSER_EVIDENCE/browser-test.txt"
+          git rev-parse HEAD > "$SS04_BROWSER_EVIDENCE/source.txt"
+          (cd "$SS04_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss04-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss04-browser-evidence
+          path: ${{ runner.temp }}/ss04-browser/
+          if-no-files-found: error

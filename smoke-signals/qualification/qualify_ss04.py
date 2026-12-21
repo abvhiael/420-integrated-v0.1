@@ -89,7 +89,10 @@ def main():
                 expect(card(page).locator(".signal-text").first).to_have_text("Edited "+first)
                 assert page.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),(width,height)
                 page.locator("img:visible").evaluate_all("(xs)=>Promise.all(xs.map(x=>x.decode()))")
-                page.keyboard.press("Tab");assert page.locator(":focus").count()==1
+                page.get_by_role("link",name="Published signals",exact=True).focus()
+                expect(page.get_by_role("link",name="Published signals",exact=True)).to_be_focused()
+                page.keyboard.press("Tab")
+                expect(page.get_by_role("link",name="My signals and drafts",exact=True)).to_be_focused()
                 name=f"ss04-{width}x{height}.png";page.screenshot(path=str(OUT/name),full_page=True)
                 results.append({"viewport":[width,height],"status":"PASS","screenshot":name})
             # Guest can read the public share link, not the owner editor/history.

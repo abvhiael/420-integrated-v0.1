@@ -1,0 +1,92 @@
+name: MJ-3.3 isolated hand and claim engine qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hand-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 65dbb55381e87e4e62143520572f91d092968afc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Pin candidate and frozen specification
+        run: |
+          test "$(git rev-parse HEAD)" = '65dbb55381e87e4e62143520572f91d092968afc'
+          test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
+          mkdir -p qualification/mj3-3
+          printf '%s\n' '{"candidate":"65dbb55381e87e4e62143520572f91d092968afc","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-3/CANDIDATE.json
+          node --version > qualification/mj3-3/TOOLCHAIN.txt
+          go version >> qualification/mj3-3/TOOLCHAIN.txt
+      - name: Qualify new JavaScript hand transitions and scoring
+        run: |
+          set -o pipefail
+          MJ33_TRACE="$PWD/qualification/mj3-3/hand-traces.json" node --test bong-goggles/web/test/mahjong-hand.test.js | tee qualification/mj3-3/javascript.tap
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          test "$(wc -c < bong-goggles/web/core/mahjong-hand.js)" -le 18432
+          test "$(wc -c < bong-goggles/web/core/mahjong-score.js)" -le 10240
+      - name: Qualify Go hand engine and compare exact JS traces
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ33_TRACE="$PWD/qualification/mj3-3/hand-traces.json" MJ33_PARITY_REPORT="$PWD/qualification/mj3-3/PARITY.json" go test -count=1 -v -run '^TestHand' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-3/go-tests.txt
+          gzip -n qualification/mj3-3/hand-traces.json
+      - name: Produce evidence checksums
+        if: always()
+        run: |
+          mkdir -p qualification/mj3-3
+          cd qualification/mj3-3
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj33-hand-evidence
+          path: qualification/mj3-3/
+          if-no-files-found: error
+  archive:
+    needs: hand-engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj33-hand-evidence
+          path: qualification/mj3-3
+      - name: Independently verify exact evidence
+        working-directory: qualification/mj3-3
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.scenarios<12||p.identicalStates<12||c.candidate!=='65dbb55381e87e4e62143520572f91d092968afc')process.exit(1)"
+          grep -q '# fail 0' javascript.tap
+          grep -q '^PASS$' go-tests.txt
+          gzip -t hand-traces.json.gz
+      - name: Archive verified evidence permanently
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-3
+          git commit -m 'Archive independently verified MJ-3.3 hand evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj33-isolated-20261221
+          git fetch origin refs/heads/qualification/mj33-isolated-20261221
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-3 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.3 archive commit: $archive_sha"

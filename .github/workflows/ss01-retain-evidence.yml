@@ -1,0 +1,106 @@
+name: SS-01 permanent original evidence retention (no tests)
+on:
+  push:
+    branches: ['qualification/ss01-retain-20261221']
+    paths: ['.github/workflows/ss01-retain-evidence.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRIOR: fad7605e6352ffc09747e0ab6d2df9b9c870b33e
+      QUALIFIED: 1fb523dc1a97a241cb639c29fa799492c4f50c13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retain and independently read back original receipts, logs and Chromium evidence
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=2 origin refs/heads/feature/smoke-signals-ss01
+          test "$(git rev-parse FETCH_HEAD)" = "$QUALIFIED"
+          git diff --exit-code "$PRIOR" "$QUALIFIED" -- smoke-signals/web smoke-signals/qualification/qualify_artwork.py smoke-signals/qualification/test_artwork.py smoke-signals/qualification/master-artwork.json
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss01-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss01-archive/qualification/$QUALIFIED"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,re,struct,subprocess,zipfile
+          repo=os.environ["GITHUB_REPOSITORY"]; root=pathlib.Path(os.environ["ARCHIVE"])
+          root.mkdir(parents=True,exist_ok=False)
+          prior=os.environ["PRIOR"]; head=os.environ["QUALIFIED"]
+          def get(endpoint): return subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint])
+          def save(name,b):
+              p=root/name
+              with p.open("xb") as f: f.write(b)
+              return b
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def readzip(b):
+              assert len(b)<95*1024*1024,"archive exceeds Git limit"
+              z=zipfile.ZipFile(io.BytesIO(b)); assert z.testzip() is None,"ZIP CRC"
+              return z
+          runs=[(50908985513,prior,"failure","SS-01 SmokeSignals foundation","foundation"),(50909490667,head,"success","SS-01 Chromium-only correction qualification","browser")]
+          for rid,commit,conclusion,name,jobname in runs:
+              receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+              assert receipt["head_sha"]==commit and receipt["event"]=="push" and receipt["head_branch"]=="feature/smoke-signals-ss01"
+              assert receipt["name"]==name and receipt["status"]=="completed" and receipt["conclusion"]==conclusion
+              attempt=receipt["run_attempt"]
+              jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/{attempt}/jobs?per_page=100")))
+              assert jobs["total_count"]==len(jobs["jobs"])==1 and jobs["jobs"][0]["name"]==jobname
+              assert jobs["jobs"][0]["conclusion"]==conclusion
+              logs=save(f"logs-{rid}.zip",get(f"actions/runs/{rid}/attempts/{attempt}/logs"))
+              with readzip(logs) as z:
+                  raw="\n".join(z.read(n).decode("utf-8",errors="replace") for n in z.namelist() if n.endswith(".txt"))
+                  if rid==50908985513:
+                      assert "Ran 2 tests" in raw and re.search(r"\bOK\s*(?:\r?\n|$)",raw) and "# pass 4" in raw and "# fail 0" in raw
+                      assert '"verified": 67' in raw and '"published": 64' in raw and "strict mode violation" in raw
+                  else:
+                      assert "Build verified publication and qualify Chromium only" in raw or "chromium.json: OK" in raw
+              artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+              assert artifacts["total_count"]==len(artifacts["artifacts"])
+              if rid==50908985513:
+                  assert len(artifacts["artifacts"])==0
+                  continue
+              assert len(artifacts["artifacts"])==1
+              a=artifacts["artifacts"][0]; aid=a["id"]
+              assert a["name"]=="ss01-chromium-evidence" and not a["expired"] and a["workflow_run"]["id"]==rid
+              data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+              assert len(data)==a["size_in_bytes"] and a["digest"]=="sha256:"+sha(data)
+              with readzip(data) as z:
+                  names=set(z.namelist()); assert len(names)==len(z.namelist())
+                  expected={"artwork.json","source.txt","chromium.json","chromium-360x800.png","chromium-390x844.png","chromium-768x1024.png","chromium-1440x900.png"}
+                  assert names==expected|{"SHA256SUMS"},names
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      digest,fn=line.split(maxsplit=1)
+                      assert fn in expected and fn not in checks and sha(z.read(fn))==digest
+                      checks[fn]=digest
+                  assert set(checks)==expected
+                  assert z.read("source.txt").decode().strip()==head
+                  art=json.loads(z.read("artwork.json"))
+                  assert art=={"excludedPlaceholders":8,"published":64,"publishedAssetBytes":3121500,"verified":67}
+                  view=json.loads(z.read("chromium.json"))["viewports"]
+                  assert [v["viewport"] for v in view]==[[360,800],[390,844],[768,1024],[1440,900]]
+                  for v in view:
+                      w,h=v["viewport"]; name=f"chromium-{w}x{h}.png"
+                      assert v["status"]=="PASS" and v["screenshot"]==name
+                      img=z.read(name); assert img[:8]==b"\x89PNG\r\n\x1a\n"
+                      pw,ph=struct.unpack(">II",img[16:24]); assert pw==w and ph>=h
+                  save("verification.json",(json.dumps({"qualified_head":head,"inherited_non_browser_head":prior,"inherited_tests":6,"browser_viewports":view,"artwork":art,"artifact_id":aid,"artifact_sha256":sha(data),"internal_checksums":len(checks),"earlier_run":"partial pass; failed Chromium locator corrected","final_run":"PASS","scope":"SS-01 only, no live service or economic activation"},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss01-archive"
+          (cd "qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED"
+          git commit -m "Retain original SS-01 qualification evidence for $QUALIFIED"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss01-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss01-readback/qualification/$QUALIFIED" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,46 @@
+name: SS-02 SmokeSignals responsive application interface
+on:
+  push:
+    branches: ['feature/smoke-signals-ss02']
+    paths:
+      - '.github/workflows/ss02-interface.yml'
+      - 'smoke-signals/web/**'
+      - 'smoke-signals/qualification/qualify_artwork.py'
+      - 'smoke-signals/qualification/qualify_ss02.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Qualify affected publication, routing and interface
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ss02-evidence"
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss02-dist" | tee "$RUNNER_TEMP/ss02-evidence/artwork.json"
+          python smoke-signals/qualification/test_artwork.py 2>&1 | tee "$RUNNER_TEMP/ss02-evidence/publication-tests.txt"
+          node --test smoke-signals/web/tests/shell-routes.test.mjs | tee "$RUNNER_TEMP/ss02-evidence/route-tests.txt"
+          python smoke-signals/qualification/qualify_ss02.py "$RUNNER_TEMP/ss02-dist" "$RUNNER_TEMP/ss02-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/ss02-evidence/source.txt"
+          (cd "$RUNNER_TEMP/ss02-evidence" && sha256sum artwork.json publication-tests.txt route-tests.txt browser.json source.txt ss02-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss02-interface-evidence
+          path: ${{ runner.temp }}/ss02-evidence/
+          if-no-files-found: error

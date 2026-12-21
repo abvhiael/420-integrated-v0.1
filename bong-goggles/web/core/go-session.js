@@ -21,7 +21,7 @@ export function validateGoSeries(s){
  return {...s,config:c};
 }
 export function recordGoView(series,v){
- let s={...series,history:v.history,anchor:v.anchor};if(v.phase==='finished'){
+ let s={...series,history:v.history,anchor:v.anchor};if(v.phase!=='finished'&&series.results.length===series.round)throw Error('Saved result does not match current journal');if(v.phase==='finished'){
  const result={round:s.round,winner:v.winner,reason:v.reason,scores:v.scores,history:v.history};
  s.results=[...s.results.slice(0,s.round-1),result];
  }return validateGoSeries(s)

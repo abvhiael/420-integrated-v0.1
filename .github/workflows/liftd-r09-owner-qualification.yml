@@ -1,0 +1,78 @@
+name: LIFTd R09 Owner and Final Boundary Qualification
+on:
+  push:
+    branches: [build/liftd-r09-communications-20261220]
+    paths: ['.github/workflows/liftd-r09-owner-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  affected-consumers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/r09-evidence
+          git rev-parse HEAD > /tmp/r09-evidence/commit.txt
+          npm ci --prefix rideshare
+          set -o pipefail
+          node --test rideshare/test/r09-communications.test.mjs rideshare/test/trip-communications.test.mjs rideshare/test/travel-handoff.test.mjs rideshare/test/application-runtime.test.mjs rideshare/mobile/test/integrated-consumers.test.mjs rideshare/web/test/trip-view-static.test.mjs 2>&1 | tee /tmp/r09-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r09-evidence && sha256sum commit.txt tests.log > SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r09-affected-consumers
+          path: /tmp/r09-evidence/
+  messenger-owner:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: qualification
+          POSTGRES_DB: liftd_qualification
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LIFTD_DATABASE_URL: postgres://postgres:qualification@localhost:5432/liftd_qualification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/r09-evidence
+          git rev-parse HEAD > /tmp/r09-evidence/commit.txt
+          npm ci --prefix rideshare
+          set -o pipefail
+          node --test rideshare/test/postgres/r09-messenger-owner.test.mjs 2>&1 | tee /tmp/r09-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r09-evidence && sha256sum commit.txt tests.log > SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r09-messenger-owner
+          path: /tmp/r09-evidence/
+  notifications-owner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          mkdir -p /tmp/r09-evidence
+          git rev-parse HEAD > /tmp/r09-evidence/commit.txt
+          set -o pipefail
+          go test -count=1 -v ./notifications/runtime -run '^TestLiftdDeliveryConsentReceiptRetry$' 2>&1 | tee /tmp/r09-evidence/tests.log
+      - if: always()
+        run: cd /tmp/r09-evidence && sha256sum commit.txt tests.log > SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftd-r09-notifications-owner
+          path: /tmp/r09-evidence/

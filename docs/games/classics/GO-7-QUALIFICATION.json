@@ -1,7 +1,7 @@
 {
   "candidate": "e7fbeb2e96021f53a928e4ef43a799a5ecca2a92",
   "run": 50737035512,
-  "status": "backend-qualified-browser-pending",
+  "status": "qualified",
   "backend": {
     "job": 156563493845,
     "conclusion": "success",
@@ -17,7 +17,18 @@
   "browser": {
     "job": 156563494250,
     "build": "success",
-    "qualification": "pending"
+    "qualification": "success",
+    "scenarios": [
+      "chat-presence-my-games-resume",
+      "challenge-notifications-colour-rematch",
+      "public-spectator-private-isolation"
+    ],
+    "artifact": 17411340563,
+    "archive": "docs/games/classics/GO-7-evidence/run-50737035512/chromium.zip",
+    "sha256": "bfc97f0966645302f081a0778a88b05db187b923a2b8bb7ca1b23975d489089a",
+    "gitBlob": "f0953ed95f3f9aa5e53a1478d970f660f1fa3e52",
+    "bytes": 3057,
+    "verifiedInternalChecksums": 3
   },
   "productionActivated": false
 }

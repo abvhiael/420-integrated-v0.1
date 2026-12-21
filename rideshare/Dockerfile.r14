@@ -1,0 +1,19 @@
+# R14 requires a digest-pinned Node base supplied by the release procedure.
+ARG NODE_IMAGE
+FROM ${NODE_IMAGE} AS dependencies
+WORKDIR /app/rideshare
+COPY rideshare/package.json rideshare/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+FROM ${NODE_IMAGE}
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=dependencies /app/rideshare/node_modules ./rideshare/node_modules
+COPY --chown=node:node rideshare/package.json rideshare/package-lock.json ./rideshare/
+COPY --chown=node:node rideshare/src ./rideshare/src
+COPY --chown=node:node rideshare/migrations ./rideshare/migrations
+COPY --chown=node:node rideshare/scripts/r14-entrypoint.mjs rideshare/scripts/r14-provision.mjs rideshare/scripts/probe-admitted-runtime.mjs ./rideshare/scripts/
+COPY --chown=node:node wallet/web/package.json ./wallet/web/package.json
+COPY --chown=node:node wallet/web/core/keccak.js ./wallet/web/core/keccak.js
+USER node
+EXPOSE 8080
+CMD ["node","rideshare/scripts/r14-entrypoint.mjs"]

@@ -7,9 +7,9 @@ export function mountTripMessaging(root,session,tripProvider,sessionProvider,{or
  const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Refresh trip messages';
  const send=document.createElement('button');send.type='button';send.textContent='Send trip message';
  section.append(title,notice,list,message,refresh,send);root.append(section);
- let active=true,busy=false,lastTrip=null,pending=null,validated=false;
+ let active=true,busy=false,lastTrip=null,pending=null,validated=false,epoch=0;
  const fingerprint=t=>[t.id,t.revision,t.state,t.riderId,t.driverId].join(':');
- function clear(){pending=null;lastTrip=null;validated=false;message.value='';list.replaceChildren();}
+ function clear(){epoch++;pending=null;lastTrip=null;validated=false;message.value='';list.replaceChildren();}
  const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x);
  const render=txt=>{notice.textContent=txt;send.disabled=!validated||busy;refresh.disabled=busy;message.disabled=!validated||busy;};
  const allowed=()=>{const trip=tripProvider?.();if(!trip||!id(trip.id)||!['ASSIGNED','ARRIVED','IN_PROGRESS'].includes(trip.state)||
@@ -27,11 +27,11 @@ export function mountTripMessaging(root,session,tripProvider,sessionProvider,{or
   if(!active||busy)return;
   busy=true;validated=false;render('Verifying current trip membership…');
   try{
-   const trip=allowed();const scope=fingerprint(trip);if(scope!==lastTrip){clear();lastTrip=scope;}
+   const trip=allowed();const scope=fingerprint(trip);if(scope!==lastTrip){clear();lastTrip=scope;}const generation=epoch;
    if(kind==='read'){
     const data=await call(trip,'GET');
     if(!Array.isArray(data?.messages)||data.messages.length>25)throw Error('INVALID_RESPONSE');
-    if(!active)return;
+    if(!active||generation!==epoch)return;
     if(fingerprint(allowed())!==scope)throw Error('MEMBERSHIP_CHANGED');
     list.replaceChildren();
     for(const row of data.messages){if(!id(row.id)||!id(row.sender)||![trip.riderId,trip.driverId].includes(row.sender)||typeof row.text!=='string'||row.text.length>1000)throw Error('INVALID_RESPONSE');
@@ -40,7 +40,7 @@ export function mountTripMessaging(root,session,tripProvider,sessionProvider,{or
     const text=message.value.trim();if(!text||text.length>1000)throw Error('INVALID_MESSAGE');
     if(pending&&pending.text!==text)throw Error('RECONCILE_REQUIRED');
     if(!pending){const commandId=globalThis.crypto?.randomUUID?.();if(!id(commandId))throw Error('SECURE_KEY_UNAVAILABLE');pending={text,commandId};}
-    await call(trip,'POST',pending);pending=null;message.value='';
+    await call(trip,'POST',pending);if(!active||generation!==epoch)return;pending=null;message.value='';
    }
    const latest=allowed();if(fingerprint(latest)!==scope)throw Error('MEMBERSHIP_CHANGED');
    validated=true;render(kind==='send'?'Message accepted by server; delivery is not assumed.':'Messages returned from verified communication service.');
@@ -52,5 +52,5 @@ export function mountTripMessaging(root,session,tripProvider,sessionProvider,{or
  render('Trip messaging disabled until a valid active trip and independent Messenger service are available.');
  const visibility=()=>{if(document.visibilityState!=='visible'){clear();render('Messaging cleared while this page is inactive.')}};
  document.addEventListener('visibilitychange',visibility);
- return Object.freeze({load:()=>execute('read'),destroy(){active=false;clear();document.removeEventListener('visibilitychange',visibility);section.remove();}});
+ return Object.freeze({load:()=>execute('read'),sync(){try{if(lastTrip!==fingerprint(allowed()))clear()}catch{clear()}render(notice.textContent)},clear(){clear();render('Messaging cleared.')},destroy(){active=false;clear();document.removeEventListener('visibilitychange',visibility);section.remove();}});
 }

@@ -18,7 +18,7 @@ export function mountTripExperience(container,session,api,sessionProvider){
  const payment=mountRiderPayment(panel,session,api,()=>ctl.snapshot());
  let current=null,busy=false;
  function render(){
-  const snapshot=ctl.snapshot();details.replaceChildren();
+  const snapshot=ctl.snapshot();messaging.sync();details.replaceChildren();
   if(!snapshot){status.textContent='No server-confirmed trip available.';cancel.disabled=true;report.disabled=true;return;}
   const add=(label,value)=>{const p=document.createElement('p');p.textContent=label+': '+value;details.append(p);};
   add('Confirmed state',snapshot.state);add('Confirmed revision',String(snapshot.revision));
@@ -32,7 +32,7 @@ export function mountTripExperience(container,session,api,sessionProvider){
  async function load(id){
   if(!active||busy)return;busy=true;refresh.disabled=true;
   try{await ctl.load(id);if(active){if(current!==id)payment.clear();current=id;render();}}
-  catch{if(active){status.textContent='Trip state could not be verified. Retry to refresh; no status is assumed.';cancel.disabled=true;report.disabled=true;}}
+  catch{if(active){messaging.clear();status.textContent='Trip state could not be verified. Retry to refresh; no status is assumed.';cancel.disabled=true;report.disabled=true;}}
   finally{busy=false;refresh.disabled=false;}
  }
  refresh.addEventListener('click',()=>{if(current)void load(current);});

@@ -1,0 +1,30 @@
+{
+  "phase": "GO-10",
+  "status": "release gates qualified; production database blocked; local publishing pending",
+  "candidate": "8afc80f7f744e959e80157af77e665a2d89a4e6f",
+  "run": 50837626875,
+  "job": 156901022033,
+  "artifact": 17453522021,
+  "archive": "docs/games/classics/GO-10-evidence/run-50837626875/release-gates.zip",
+  "sha256": "98fb3a9a1e9073c43e1d2cdc236038d918a3dd09302ece37489c764208ceaa24",
+  "gitBlob": "a3815136c432162997808cf6e2ba5647a4e45a6d",
+  "bytes": 1719,
+  "verifiedInternalChecksums": 4,
+  "backendBuild": "PASS",
+  "backendAuthorization": "PASS",
+  "frontendTests": 2,
+  "rulesVersion": "v1",
+  "rulesHash": "86ccdc6c1867beb68b20e4a2b6744877bef7e30a4b0823e89c52a54f9619f9ee",
+  "ownerAuthorization": "GO-10 assignment 2026-12-21; BC-0.12 evidence v2",
+  "productionDatabase": {
+    "project": "patient-night-81272367",
+    "branch": "br-dark-cloud-becyw66f",
+    "branchState": "archived",
+    "sqlStatus": 402,
+    "computeStartStatus": 423,
+    "reason": "quota exceeded"
+  },
+  "productionBackendDeployed": false,
+  "productionOnlineActivated": false,
+  "productionBrowserAcceptance": false
+}

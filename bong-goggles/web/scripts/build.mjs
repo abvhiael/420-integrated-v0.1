@@ -24,7 +24,7 @@ import sharp from 'sharp';
 import {chessArt,chessArtPrefix,chessArtBudget} from './chess-art.mjs';
 import {LABYRINTH_HOLE_CENTERS} from '../core/labyrinth-hole-survey.js';
 import {verifyChaosCardCatalog} from './verify-chaos-card-catalog.mjs';
-import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE,GO_FISH_RELEASE_EVIDENCE,HEARTS_RELEASE_EVIDENCE} from '../core/runtime-config.js';
+import {validateRuntimeConfig,BACKGAMMON_RELEASE_EVIDENCE,DOMINOES_RELEASE_EVIDENCE,ROLLIN_STONED_RELEASE_EVIDENCE,GO_FISH_RELEASE_EVIDENCE,HEARTS_RELEASE_EVIDENCE,GO_RELEASE_EVIDENCE} from '../core/runtime-config.js';
 import {ACCOUNT_SOCIAL_BUILD_FLAG,CLASSIC_ROOMS_BUILD_FLAG,CLASSIC_COMMUNICATIONS_BUILD_FLAG,withAccountSocialBuildFlags,resolveClassicBuildFlags} from './account-social-build-config.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -137,6 +137,17 @@ if(hrOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG
 if(hrOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Hearts requires non-production authenticated dependencies');
 runtimeConfig.features.heartsProduction=hrProduction;
 runtimeConfig.features.heartsRestricted=hrOn;
+const goMode=process.env.BG_GO_ACTIVATION??'disabled';
+if(!['disabled','restricted-acceptance','production'].includes(goMode))throw Error('Invalid Go activation');
+const goProduction=goMode==='production',goOn=goMode==='restricted-acceptance';
+if(goProduction){
+ if(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!process.env.BG_SOCIAL_API_URL||process.env.BG_GO_RELEASE_AUTHORIZATION!==GO_RELEASE_EVIDENCE||bgOn||dmOn||ceOn||euOn||rsOn||gfOn||hrOn||ckOn||(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH!=='main'))throw Error('Unauthorized Go production');
+ runtimeConfig.environment='production';runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;runtimeConfig.goReleaseAuthorization=GO_RELEASE_EVIDENCE;
+}
+if(goOn&&process.env.BG_SOCIAL_API_URL)runtimeConfig.socialApiUrl=process.env.BG_SOCIAL_API_URL;
+if(goOn&&(!runtimeConfig.features.classicCommunications||!runtimeConfig.features.classicRooms||!runtimeConfig.socialApiUrl||runtimeConfig.environment==='production'||process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'))throw Error('Go requires non-production authenticated dependencies');
+runtimeConfig.features.goProduction=goProduction;
+runtimeConfig.features.goRestricted=goOn;
 validateRuntimeConfig(runtimeConfig);
 
 for(const item of ['index.html','app.js','styles.css','game-kit.css','classic-communications.css','settings.css','branding.css','feed-branding.css','dashboard.css','classics.css','ccc-tabletop.css','ccc-practice.css','cribbage.css','labyrinth.css','chess.css','checkers.css','word-salad.css','backgammon.css','welcome-landscape.svg','core','_headers']){

@@ -15,6 +15,9 @@ import (
  "strconv"
  "syscall"
  "time"
+ "sync/atomic"
+ "encoding/json"
+ "runtime"
 
  social "github.com/420integrated/420-integrated/services/bong-goggles-account-social"
  _ "github.com/lib/pq"
@@ -189,7 +192,7 @@ func main(){
   os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{
   log.Fatal("BC-3.3 Chess activation unavailable: ",err)
  }
- if os.Getenv("SOCIAL420_CHESS_MODE")=="restricted-acceptance"||os.Getenv("SOCIAL420_GO_MODE")=="restricted-acceptance"{
+ if os.Getenv("SOCIAL420_CHESS_MODE")=="restricted-acceptance"||(os.Getenv("SOCIAL420_GO_MODE")=="restricted-acceptance"||os.Getenv("SOCIAL420_GO_MODE")=="production"){
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
   err:=store.ReadyClassicMatchRequests(ctx)
   done()
@@ -234,7 +237,35 @@ func main(){
  }else if os.Getenv("SOCIAL420_MONETIZATION_MODE")!=""&&os.Getenv("SOCIAL420_MONETIZATION_MODE")!="disabled"{
   log.Fatal("Unrecognized AUTH-11 activation mode")
  }
+ // GO-10: the readiness gate is explicit and checks the same runtime DB,
+ // canonical rules registry and bounded Go worker used by production matches.
+ var goWorkerHealthy atomic.Int64
+ goProduction:=os.Getenv("SOCIAL420_GO_MODE")=="production"
+ if goProduction{
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  var migrated bool
+  err:=db.QueryRowContext(ctx,"SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='bg_account_social.classic_rooms'::regclass AND conname='classic_rooms_word_salad_format_check' AND pg_get_constraintdef(oid) LIKE '%handicap-%') AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='bg_account_social.classic_sessions'::regclass AND conname='classic_sessions_active_state_check' AND pg_get_constraintdef(oid) LIKE '%go%')").Scan(&migrated)
+  done()
+  if err!=nil||!migrated{log.Fatal("GO-10 migration 020 format/untimed constraint preflight failed")}
+  if runtime.Version()!="go1.26.12"{log.Fatal("GO-10 requires qualified Go 1.26.12 service binary")}
+  log.Print("GO-10 production rules v1, migration 020 and restricted runtime grants verified")
+ }
  mux:=http.NewServeMux()
+ mux.HandleFunc("/social-api/go-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false;version,hash:="",""
+  if goProduction&&classicSessionWorker!=nil&&classicSessionWorker.Rules!=nil{
+   if rule:=classicSessionWorker.Rules("go");rule!=nil{
+    version,hash=rule.Identity()
+    last:=goWorkerHealthy.Load();ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
+    ready=last>0&&time.Since(time.Unix(0,last))<150*time.Second&&db.PingContext(ctx)==nil
+    done()
+   }
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"goProduction":goProduction,"rulesVersion":version,"rulesHash":hash,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":goReleaseEvidence})
+ })
  mux.Handle("/social-api/",http.StripPrefix("/social-api",handler))
  port:=os.Getenv("PORT");if port==""{port="10000"}
  p,e:=strconv.Atoi(port);if e!=nil||p<1||p>65535{log.Fatal("Invalid PORT")}
@@ -260,7 +291,7 @@ func main(){
   go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop()
    for{select{case <-ctxServer.Done():return;case <-ticker.C:
     ctx,done:=context.WithTimeout(ctxServer,120*time.Second)
-    if _,e:=classicSessionWorker.SweepGoBots(ctx);e!=nil{log.Print("GO-4 bot worker unavailable: ",e)}
+    if _,e:=classicSessionWorker.SweepGoBots(ctx);e!=nil{goWorkerHealthy.Store(0);log.Print("GO-4 bot worker unavailable: ",e)}else{goWorkerHealthy.Store(time.Now().UnixNano())}
     done()
    }}
   }()

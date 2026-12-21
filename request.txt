@@ -1,1 +1,1 @@
-GO-9 patched sharp 0.35.6; frontend-only lock, dependency audit and affected publishing build.
+GO-10 isolated release gate prepared.

@@ -1,0 +1,58 @@
+name: GO-10 isolated production release gates
+on:
+  push:
+    branches: ['qualification/go10-release']
+    paths: ['request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: go10-release
+  cancel-in-progress: false
+env:
+  CANDIDATE: '8afc80f7f744e959e80157af77e665a2d89a4e6f'
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  release-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and qualify only Go production gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/go10
+          git rev-parse HEAD | tee qualification/go10/candidate.txt
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          go test -count=1 -v -run '^TestGO10ProductionAuthorization$' ./cmd/bong-goggles-social | tee qualification/go10/backend.log
+          grep -q '^--- PASS: TestGO10ProductionAuthorization ' qualification/go10/backend.log
+          bash cmd/bong-goggles-social/build.sh /tmp/go10-social
+          go version -m /tmp/go10-social | tee qualification/go10/binary.log
+      - name: Go production runtime and catalogue gates only
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          node --check scripts/build.mjs
+          node --check scripts/go10-pages-production.mjs
+          node --check test/go10-production-public.mjs
+          node --test test/go10-production.test.js | tee ../../qualification/go10/frontend.log
+      - name: Hash evidence
+        if: always()
+        run: |
+          mkdir -p qualification/go10
+          cd qualification/go10
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go10-release-gate-evidence
+          path: qualification/go10/

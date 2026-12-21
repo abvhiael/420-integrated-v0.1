@@ -10,7 +10,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 | LIFTD-R04 | Identity, Wallet and Registry | P0 | R02,R03 | CLOSED — 173/173 distinct focused tests; accepted 2026-12-20 | Actual owner consumer contracts, revocation and binding |
 | LIFTD-R05 | Location and eligibility | P0 | R02,R04 | CLOSED — 84/84 focused tests; accepted 2026-12-20 | Private routing, signed transport proofs and outage behavior |
 | LIFTD-R06 | Dispatch and trip lifecycle | P0 | R04,R05 | CLOSED — 147/147 distinct focused tests; accepted 2026-12-20 | Lease/expiry, authoritative pickup safety decision, concurrent transitions |
-| LIFTD-R07 | Pay, Treasury and settlement | P0 | R03,R04,R06 | OPEN | Authorized payment/refund/payout/compensation interfaces and conservation |
+| LIFTD-R07 | Pay, Treasury and settlement | P0 | R03,R04,R06 | QUALIFIED — 85/85 distinct focused tests; merge pending | Authorized payment/refund/payout/compensation interfaces and conservation |
 | LIFTD-R08 | Driver onboarding and vault | P0 | R02,R04 | OPEN | Private receipt/upload and reviewer separation |
 | LIFTD-R09 | Communications and Travel | P1 | R04,R06 | OPEN | Messenger, Notifications and Travel owner integration |
 | LIFTD-R10 | Reputation and Arbitration | P1 | R04,R06,R07 | OPEN | Canonical review ingestion/correction, disputes/rulings and Pay boundaries |
@@ -53,3 +53,7 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 ## R06 record
 
 - [Dispatch and trip lifecycle implementation](LIFTD-R06-DISPATCH-LIFECYCLE.md) and [qualification manifest](qualification/r06/MANIFEST.json): operational dispatch expiry worker, durable availability and lease recovery, server-enforced pickup confirmation under retained L02.8 policy, authorization rechecks, concurrent assignment/cancellation, emergency recovery and original-trip rejection without rematching. 147/147 distinct focused tests PASS (78 consumer/control, 69 actual PostgreSQL). Six directly affected passing tests superseded by final controls qualification; remaining applicable evidence preserved. Three original CI archives and all 12 internal checksums independently verified; exact binary Git blobs retained. **R06 CLOSED (2026-12-20):** owner authorized merge and formal closure; repository technical acceptance satisfied. Qualified executable and test inputs preserved. Existing external admission and full native platform gates unchanged.
+
+## R07 record
+
+- [Fare, Pay, Treasury and settlement implementation](LIFTD-R07-FARE-PAY-TREASURY-SETTLEMENT.md) and [qualification manifest](qualification/r07/MANIFEST.json): independent fare/prepare authority, canonical invoice/conversion verification, noncustodial Wallet handoff, finalized receipt and funded refund/payout/Treasury evidence, driver compensation and exact development contribution, durable financial conservation. 85/85 distinct focused tests PASS: 36 consumer, 35 PostgreSQL, 14 actual canonical contract tests. Two initial fixture failures corrected and narrowly requalified; 83 passing results retained. Four original ZIPs and 14 enclosed checksums independently verified. Repository technical qualification satisfied; merge pending owner authorization. External provider deployment, live owner execution and operational admission remain NOT ACCEPTED.

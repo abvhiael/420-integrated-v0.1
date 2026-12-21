@@ -45,7 +45,7 @@ Historical Governance deployment audit 38348251961 and 420Hz GCA 38348252647 fai
 | Stage | Scope and required focused qualification | Canonical carry-forward |
 |---|---|---|
 | RM01 — CLOSED on integration of this record into main | pinned inventory, ancestry, source continuity, exceptions and register; documentation integrity only | R01, R05.10 |
-| RM02 | unified authenticated API, schemas, runtime/config; route and contract tests | R01.7, R02, R03.7/9 |
+| RM02 — CLOSED (31/31 focused tests; see DOOBR-RM02-RUNTIME.md) | unified authenticated API, schemas, runtime/config; route and contract tests | R01.7, R02, R03.7/9 |
 | RM03 | migrations, PostGIS, restricted roles, RLS, isolated restore; real PostgreSQL | R02.1/12, R05.6 |
 | RM04 | Identity/Verify/Registry/Wallet session and device authority; auth and revocation tests | R02.2, R04.2/5/6 |
 | RM05 | synthetic lifecycle state integrity, concurrency, fail-closed transitions | R02.3–10, R05.1/3/5 |
@@ -98,3 +98,7 @@ The first RM01 commit was verified on audit/doobr-rm01-reconciliation with zero 
 - CI: existing two commits showed zero associated Actions runs; documentation-only closeout uses [skip ci] to avoid redundant qualification and Pages publication. No application, contract, configuration, workflow or website edits. No fresh application qualification claimed. Verify the resulting main ref and associated workflow count after integration.
 
 RM02 is the next authorized roadmap stage when assigned. RM02–RM16, R05.10 and all R06/AUDIT-9/10 acceptance remain open. All established authority and fail-closed boundaries remain intact.
+
+## RM02 acceptance register update — 2026-12-21
+
+RM02 formally closed on integration of its qualified runtime and API contracts into main. Exact executable candidate 189a739c368f44f25cf4c9dcff19e34992c0e8dd passed 31/31 focused tests; archived evidence verified. Three intervening main commits reconciled without dependency changes. See DOOBR-RM02-RUNTIME.md and doobr-rm02-evidence/manifest.json. RM03 is next; remaining operational boundaries and historical RM01-E01 exception unchanged.

@@ -1,6 +1,6 @@
 {
   "schema_version": "doobr-events/v1",
-  "status": "DESIGN_ONLY",
+  "status": "REPOSITORY_CONTRACT",
   "transport": "at_least_once_outbox_with_idempotent_consumers",
   "envelope": {
     "required": [
@@ -55,6 +55,89 @@
       "long",
       "customer_id",
       "payment_token"
-    ]
-  }
+    ],
+    "emission_enabled": false
+  },
+  "outbox_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "event_type",
+      "payload"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "doobr-outbox/v1"
+      },
+      "event_type": {
+        "enum": [
+          "ORDER_APPROVE_ELIGIBILITY",
+          "ORDER_READY_PICKUP",
+          "ORDER_OFFER",
+          "ORDER_ASSIGN",
+          "ORDER_PICKUP",
+          "ORDER_START_TRANSIT",
+          "ORDER_START_HANDOFF",
+          "ORDER_DELIVER",
+          "ORDER_CLOSE",
+          "ORDER_FAIL_DELIVERY",
+          "ORDER_REQUIRE_RETURN",
+          "ORDER_RETURN",
+          "ORDER_RECONCILE",
+          "ORDER_DISPUTE",
+          "ORDER_CANCEL",
+          "ORDER_EXPIRE"
+        ]
+      },
+      "payload": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_id",
+          "revision",
+          "state",
+          "command_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "enum": [
+              "DRAFT",
+              "ELIGIBILITY_PENDING",
+              "ELIGIBLE",
+              "RETAILER_READY",
+              "OFFERED",
+              "ASSIGNED",
+              "PICKED_UP",
+              "IN_TRANSIT",
+              "HANDOFF_PENDING",
+              "DELIVERED",
+              "CLOSED",
+              "DELIVERY_FAILED",
+              "RETURN_REQUIRED",
+              "RETURNED",
+              "RECONCILED",
+              "CANCELLED",
+              "EXPIRED",
+              "DISPUTED"
+            ]
+          },
+          "command_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "legacy_design": "Top-level domain catalogue retained as historical design; implemented SQL event payload schema is outbox_schema. No public event emission."
 }

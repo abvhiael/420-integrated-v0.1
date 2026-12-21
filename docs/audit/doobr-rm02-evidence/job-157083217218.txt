@@ -1,0 +1,49 @@
+2026-12-21T20:18:55.0550586Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2026-12-21T20:18:55.0551162Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T20:18:55.0551527Z [36;1mpython -m compileall -q doobr[0m
+2026-12-21T20:18:55.0551964Z [36;1mpython -m unittest discover -s doobr/storage/tests -p 'test_rm02_runtime.py' -v[0m
+2026-12-21T20:18:55.0552505Z [36;1mpython -m unittest discover -s doobr/storage/tests -p 'test_mobile_replay_api.py' -v[0m
+2026-12-21T20:18:55.0553033Z [36;1mpython -m unittest discover -s doobr/storage/tests -p 'test_private_api.py' -v[0m
+2026-12-21T20:18:55.0553696Z [36;1mpython -m unittest discover -s doobr/storage/tests -p 'test_consumer_view.py' -v[0m
+2026-12-21T20:18:55.0554202Z [36;1mpython -m unittest discover -s doobr/storage/tests -p 'test_retailer_queue.py' -v[0m
+2026-12-21T20:18:55.0554646Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-21T20:18:58.8697097Z test_configuration_and_draining (test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-21T20:18:58.8704082Z test_consumer_handler_denial_and_tenant_pinning (test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-21T20:18:58.8708946Z test_disabled_and_private_isolation (test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-21T20:18:58.8712483Z test_event_contract (test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-21T20:18:58.8717309Z test_liveness_and_readiness (test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-21T20:18:58.8720247Z test_missing_bearer_and_unknown_route (test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-21T20:18:58.8726692Z test_openapi_routes (test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-21T20:18:58.8732122Z test_private_transport_denial_and_json_validation (test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-21T20:18:58.8734685Z test_public_no_claim_or_identity (test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-21T20:18:58.8738875Z test_replay_uses_real_handler_and_denies_revocation (test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-21T20:18:58.8742959Z test_worker_maintenance_only (test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-21T20:18:58.8744611Z Ran 11 tests in 0.006s
+2026-12-21T20:18:58.8745076Z OK
+2026-12-21T20:18:58.9273995Z test_expiry_and_extra_data_denied (test_mobile_replay_api.ReplayTests.test_expiry_and_extra_data_denied) ... ok
+2026-12-21T20:18:58.9275250Z test_location_and_regulated_commands_rejected (test_mobile_replay_api.ReplayTests.test_location_and_regulated_commands_rejected) ... ok
+2026-12-21T20:18:58.9276963Z test_reconnect_idempotency (test_mobile_replay_api.ReplayTests.test_reconnect_idempotency) ... ok
+2026-12-21T20:18:58.9278086Z test_revocation_denies (test_mobile_replay_api.ReplayTests.test_revocation_denies) ... ok
+2026-12-21T20:18:58.9278906Z test_untrusted_transport_denied (test_mobile_replay_api.ReplayTests.test_untrusted_transport_denied) ... ok
+2026-12-21T20:18:58.9280340Z Ran 5 tests in 0.000s
+2026-12-21T20:18:58.9280636Z OK
+2026-12-21T20:18:58.9885815Z test_authenticated_dispatch (test_private_api.Tests.test_authenticated_dispatch) ... ok
+2026-12-21T20:18:58.9887186Z test_default_authority_denial (test_private_api.Tests.test_default_authority_denial) ... ok
+2026-12-21T20:18:58.9888051Z test_strict_private_ingress (test_private_api.Tests.test_strict_private_ingress) ... ok
+2026-12-21T20:18:58.9888836Z test_verifier_requires_explicit_approval (test_private_api.Tests.test_verifier_requires_explicit_approval) ... ok
+2026-12-21T20:18:58.9890098Z Ran 4 tests in 0.001s
+2026-12-21T20:18:58.9890439Z OK
+2026-12-21T20:18:59.0332472Z test_cross_owner_not_found_and_revoked (test_consumer_view.Tests.test_cross_owner_not_found_and_revoked) ... ok
+2026-12-21T20:18:59.0333714Z test_invalid_identifiers_denied (test_consumer_view.Tests.test_invalid_identifiers_denied) ... ok
+2026-12-21T20:18:59.0335114Z test_no_wallet_consent_is_not_age_authority (test_consumer_view.Tests.test_no_wallet_consent_is_not_age_authority) ... ok
+2026-12-21T20:18:59.0336340Z test_owned_read_and_no_fabricated_receipt (test_consumer_view.Tests.test_owned_read_and_no_fabricated_receipt) ... ok
+2026-12-21T20:18:59.0337680Z Ran 4 tests in 0.000s
+2026-12-21T20:18:59.0338071Z OK
+2026-12-21T20:18:59.0921433Z test_authorized_read_only (test_retailer_queue.TestRetailerQueue.test_authorized_read_only) ... ok
+2026-12-21T20:18:59.0925200Z test_cross_retailer_denied (test_retailer_queue.TestRetailerQueue.test_cross_retailer_denied) ... ok
+2026-12-21T20:18:59.0928658Z test_exception_no_self_approval (test_retailer_queue.TestRetailerQueue.test_exception_no_self_approval) ... ok
+2026-12-21T20:18:59.0929595Z test_invalid_identifier_denied (test_retailer_queue.TestRetailerQueue.test_invalid_identifier_denied) ... ok
+2026-12-21T20:18:59.0930631Z test_revocation_denied (test_retailer_queue.TestRetailerQueue.test_revocation_denied) ... ok
+2026-12-21T20:18:59.0935860Z test_stale_or_invalid_record_denied (test_retailer_queue.TestRetailerQueue.test_stale_or_invalid_record_denied) ... ok
+2026-12-21T20:18:59.0937879Z Ran 6 tests in 0.002s
+2026-12-21T20:18:59.0938196Z OK

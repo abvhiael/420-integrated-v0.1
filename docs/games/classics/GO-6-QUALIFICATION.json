@@ -1,6 +1,6 @@
 {
   "phase": "GO-6",
-  "status": "Backend and public/private Chromium qualified; mixed match only pending",
+  "status": "ALL GO-6 TECHNICAL QUALIFICATION COMPLETE — merge pending",
   "initialCandidate": "d9f57c5937a0e6b5f51cb2ec6118dd040537c3ce",
   "clockCorrection": "121033591c0eda26fafd698a7fac35c3de2406e4",
   "backend": {
@@ -91,20 +91,34 @@
     "verifiedInternalFiles": 3,
     "independentVerification": "Downloaded ZIP digest matches GitHub; ZIP integrity, all three internal file checksums, full inventory and immutable candidate independently verified."
   },
-  "pending": [
-    "mixed match qualification",
-    "final evidence, merge and formal closure"
-  ],
+  "pending": [],
   "productionDeployment": false,
   "finalRetry": {
     "run": 50731444336,
     "job": 156546030292,
-    "status": "in_progress",
+    "status": "success",
     "scope": [
       "mixed-human-medium-bot"
     ],
     "candidate": "30e0123a5c30d56cdcc381c3a220ca895837711f",
-    "backend": "skipped by browser-only workflow",
-    "testOnly": true
+    "backend": "skipped",
+    "testOnly": true,
+    "build": "PASS",
+    "scenario": {
+      "name": "mixed-human-medium-bot",
+      "actions": 3,
+      "clock": "PASS",
+      "submittedClock": "5+0"
+    },
+    "archive": "docs/games/classics/GO-6-evidence/run-50731444336/chromium.zip",
+    "artifactId": 17409151549,
+    "sha256": "7bd47c36f83fda8f2910c33b37745e66a4de6701b64b08f5309924adb49c4d8e",
+    "gitBlob": "50425acc47a3ab23c89c659d9d65aeac9a1211d5",
+    "verifiedInternalFiles": 3,
+    "independentVerification": "Original ZIP SHA-256 matches GitHub published digest, ZIP CRC and complete inventory verified, all three internal SHA256SUMS independently verified, candidate.txt matches immutable candidate, stored Git blob matches downloaded archive."
+  },
+  "closure": {
+    "status": "qualified; merge pending",
+    "productionDeployment": false
   }
 }

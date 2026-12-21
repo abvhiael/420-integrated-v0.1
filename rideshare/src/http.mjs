@@ -11,6 +11,8 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       const offerRead=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/offers' + String.fromCharCode(36)).exec(url.pathname);
       const offerRespond=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/offers/([A-Za-z0-9_-]{1,128})/response' + String.fromCharCode(36)).exec(url.pathname);
       const availabilityRead=new RegExp('^/v1/rideshare/drivers/([A-Za-z0-9_-]{1,128})/availability' + String.fromCharCode(36)).exec(url.pathname);
+      const onboardingUpload = /^\/v1\/rideshare\/drivers\/([A-Za-z0-9_-]{1,128})\/onboarding\/upload$/.exec(url.pathname);
+      const onboardingEvidence = /^\/v1\/rideshare\/drivers\/([A-Za-z0-9_-]{1,128})\/onboarding\/review\/evidence$/.exec(url.pathname);
       const onboardingReview = /^\/v1\/rideshare\/drivers\/([A-Za-z0-9_-]{1,128})\/onboarding\/review$/.exec(url.pathname);
       const onboarding = /^\/v1\/rideshare\/drivers\/([A-Za-z0-9_-]{1,128})\/onboarding$/.exec(url.pathname);
       const preferences = new RegExp('^/v1/rideshare/riders/([A-Za-z0-9_-]{1,128})/preferences' + String.fromCharCode(36)).exec(url.pathname);
@@ -35,7 +37,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       const navigationRead = /^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/navigation$/.exec(url.pathname);
       const locationRead = /^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/coordinates$/.exec(url.pathname);
       const match = /^\/v1\/rideshare\/trips(?:\/([A-Za-z0-9_-]{1,128})(\/transitions)?)?$/.exec(url.pathname);
-      if (!match && !locationPrepare && !locationRead && !locationLookup && !navigationRead && !availability && !quoteIssue && !quoteConsent && !quoteRead && !payment && !statement && !safety && !preferences && !onboarding && !onboardingReview && !offerRead && !offerRespond && !availabilityRead && !messages && !operator && !travelHandoff && !support && !review && !reputation && !fraud && !economic && !privacy) return reply(404, {error: 'NOT_FOUND'});
+      if (!match && !locationPrepare && !locationRead && !locationLookup && !navigationRead && !availability && !quoteIssue && !quoteConsent && !quoteRead && !payment && !statement && !safety && !preferences && !onboarding && !onboardingUpload && !onboardingEvidence && !onboardingReview && !offerRead && !offerRespond && !availabilityRead && !messages && !operator && !travelHandoff && !support && !review && !reputation && !fraud && !economic && !privacy) return reply(404, {error: 'NOT_FOUND'});
       if ((locationPrepare || locationRead || locationLookup || navigationRead) && !locationService) return reply(503, {error: 'LOCATION_UNAVAILABLE'});
       if (availability && !dispatchAdapter) return reply(503,{error:'DISPATCH_UNAVAILABLE'});
       if((quoteIssue||quoteConsent||quoteRead)&&!quoteService) return reply(503,{error:'QUOTE_UNAVAILABLE'});
@@ -49,8 +51,8 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(messages&&!communicationService)return reply(503,{error:'MESSAGING_UNAVAILABLE'});
       if(safety&&!safetyService)return reply(503,{error:'SAFETY_UNAVAILABLE'});
       if((offerRead||offerRespond||availabilityRead)&&!driverOfferService)return reply(503,{error:'OFFERS_UNAVAILABLE'});
-      if(onboardingReview&&!onboardingReviewService)return reply(503,{error:'ONBOARDING_REVIEW_UNAVAILABLE'});
-      if(onboarding&&!onboardingService)return reply(503,{error:'ONBOARDING_UNAVAILABLE'});
+      if((onboardingReview||onboardingEvidence)&&!onboardingReviewService)return reply(503,{error:'ONBOARDING_REVIEW_UNAVAILABLE'});
+      if((onboarding||onboardingUpload)&&!onboardingService)return reply(503,{error:'ONBOARDING_UNAVAILABLE'});
       if(preferences&&!riderPreferencesService)return reply(503,{error:'PREFERENCES_UNAVAILABLE'});
       if((payment||statement)&&!paymentService)return reply(503,{error:'PAY_UNAVAILABLE'});
       const authorization = request.headers.get('authorization');
@@ -80,7 +82,8 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(offerRead&&request.method==='GET')return reply(200,await driverOfferService.readOffers(token,offerRead[1]));
       if((offerRead||availabilityRead)&&request.method!=='GET')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(offerRespond&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
-      if(onboardingReview&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
+      if(onboardingReview&&request.method==='GET')return reply(200,await onboardingReviewService.read(token,onboardingReview[1]));
+      if((onboardingReview||onboardingUpload||onboardingEvidence)&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(onboarding&&request.method==='GET')return reply(200,await onboardingService.read(token,onboarding[1]));
       if(onboarding&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(preferences&&request.method==='GET')return reply(200,await riderPreferencesService.read(token,preferences[1]));
@@ -124,6 +127,8 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(operator)return reply(200,await operatorConsoleService.resolve(token,operator[1],body));
       if(messages)return reply(200,await communicationService.send(token,messages[1],body));
       if(offerRespond)return reply(200,await driverOfferService.respondOffer(token,offerRespond[1],offerRespond[2],body));
+      if(onboardingUpload){if(body.driverId!==onboardingUpload[1])throw new AuthError('ONBOARDING_SCOPE_DENIED',403);return reply(200,await onboardingService.prepareUpload(token,body));}
+      if(onboardingEvidence){if(body.driverId!==onboardingEvidence[1])throw new AuthError('REVIEW_SCOPE_DENIED',403);return reply(200,await onboardingReviewService.prepareEvidence(token,body));}
       if(onboardingReview){if(body.driverId!==onboardingReview[1])throw new AuthError('REVIEW_SCOPE_DENIED',403);return reply(200,await onboardingReviewService.decide(token,body));}
       if(onboarding){if(body.driverId!==onboarding[1])throw new AuthError('ONBOARDING_SCOPE_DENIED',403);return reply(200,await onboardingService.submit(token,body));}
       if(preferences)return reply(200,await riderPreferencesService.update(token,preferences[1],body));

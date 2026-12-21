@@ -18,6 +18,7 @@ export function createDriverApi({origin,accessToken,fetchImpl=fetch}){
  const driver=s=>check(s.subject);
  return Object.freeze({
   readOnboarding:s=>request('/v1/rideshare/drivers/'+driver(s)+'/onboarding'),
+  prepareOnboardingUpload:(s,body)=>request('/v1/rideshare/drivers/'+driver(s)+'/onboarding/upload','POST',body),
   submitOnboarding:(s,body)=>request('/v1/rideshare/drivers/'+driver(s)+'/onboarding','POST',body),
   readAvailability:s=>request('/v1/rideshare/drivers/'+driver(s)+'/availability'),
   setAvailability:(s,body)=>request('/v1/rideshare/availability','POST',body),

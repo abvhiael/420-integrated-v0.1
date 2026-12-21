@@ -1,3 +1,4 @@
+import {createPrivateEvidenceVault} from './private-evidence-vault.mjs';
 import {createCanonicalFinancialOwner} from './canonical-financial-owner.mjs';
 import {createDispatchExpiryWorker} from './dispatch-expiry-worker.mjs';
 import {createRequestAuthority} from './request-authority.mjs';
@@ -98,13 +99,11 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
  const preferenceStore=createPostgresRiderPreferenceStore(pool);
  const preferences=createRiderPreferenceService({authorize:authenticator.authorize,store:preferenceStore});
  const onboardingStore=createPostgresDriverOnboardingStore(pool);
- const onboarding=createDriverOnboardingService({authenticator,store:onboardingStore,clock,verifyPrivateReceipt:async(privateRef,binding)=>{
-  const proof=await call('vault')({privateRef,binding});
-  return proof?.verified===true&&proof.privateRef===privateRef&&canonical(proof.binding)===canonical(binding);
- }});
- const onboardingReview=createDriverOnboardingReviewService({authenticator,store:onboardingStore,clock,verifyIndependentDecision:async(attestation,binding)=>{
+ const vault=createPrivateEvidenceVault({call:call('vault'),endpoint:a.providers.vault.endpoint,clock});
+ const onboarding=createDriverOnboardingService({authenticator,store:onboardingStore,clock,verifyPrivateReceipt:vault.verifyReceipt,preparePrivateUpload:vault.prepareUpload});
+ const onboardingReview=createDriverOnboardingReviewService({authenticator,store:onboardingStore,clock,verifyPrivateReceipt:vault.verifyReceipt,preparePrivateReview:vault.prepareReview,verifyIndependentDecision:async(attestation,binding)=>{
   const proof=await call('review')({attestation,binding});
-  if(proof?.accountId!==binding.accountId||proof?.driverId!==binding.driverId||proof?.vehicleId!==binding.vehicleId||proof?.revision!==binding.revision)fail();
+  if(!proof||Object.entries(binding).some(([k,v])=>proof[k]!==v))fail();
   return proof;
  }});
  const offers=createDriverOfferService({pool,authenticator,tripService:trip,eligibilityAdapter,verifyAvailability,clock,isPaused});

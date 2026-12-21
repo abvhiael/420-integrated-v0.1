@@ -1,6 +1,6 @@
 # LIFTD-R13 — Native Android and iOS applications
 
-Status: **OPEN — 82 distinct affected application tests PASS; Android driver-only requalification; iOS launch failure outstanding.** Baseline R12 closed at 31b56dd00ab17bfecad4695b36868fd56d3ffa60. Candidate e205b22ef0ee4fcf5731d742436030cd72c7548f. No M-MBL-A, MBL closeout L3, physical-device or distribution acceptance asserted yet.
+Status: **OPEN — 82 distinct affected application tests PASS; Android emulator qualification PASS; iOS simulator correction pending.** Baseline R12 closed at 31b56dd00ab17bfecad4695b36868fd56d3ffa60. Candidate e205b22ef0ee4fcf5731d742436030cd72c7548f. No M-MBL-A, MBL closeout L3, physical-device or distribution acceptance asserted yet.
 
 ## Implemented
 
@@ -31,3 +31,7 @@ Existing TN-MBL-1–4 and LT gates remain NOT ACCEPTED. No unauthorized producti
 ## Android driver-only correction
 
 The only changed test assertion enables bounded scrolling to locate the real driver status. No application source or APK changes. The next emulator job downloads the original audited APK from artifact 17450831991 and verifies both original ZIP and APK SHA-256; no native rebuild or unrelated tests. iOS simulator launch denial is recorded, not accepted; no iOS rerun is authorized in this operation. Two additional ZIPs and 855 internal checksums independently verified. Final closure requires both native platform qualifications.
+
+## Android acceptance and iOS launch correction
+
+[50834709327](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50834709327): Android emulator integration PASS, using the same previously security-audited APK. Original result archive independently verified (eight checksums). All eleven earlier originals transferred and repository identities verified. iOS launch failure occurred after manual signing, before XCTest could exercise SecureStore; replace post-build signing and the synthetic team identifier with Xcode-managed ad hoc simulator signing and bundle-scoped entitlement expansion. Direct launch preflight and OS diagnostic collection distinguish launch failure from assertion failure. The iOS-only job also searches UI elements in both directions while retaining every original denial assertion. No Android rerun or general regression suite.

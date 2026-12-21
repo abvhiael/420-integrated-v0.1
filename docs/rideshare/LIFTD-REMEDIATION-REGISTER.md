@@ -16,7 +16,7 @@ Baseline: `0412d86d7a20ff06457bc0535c6244e5e7e45b91` on 2026-12-20. This supplem
 | LIFTD-R10 | Reputation and Arbitration | P1 | R04,R06,R07 | CLOSED — 16/16 distinct focused tests; accepted 2026-12-20 | Canonical review ingestion/correction, disputes/rulings and Pay boundaries |
 | LIFTD-R11 | Safety and fraud controls | P0 | R06,R07,R08 | CLOSED — 93/93 focused tests; accepted 2026-12-20 | SAFE gate assembly, holds and recovery |
 | LIFTD-R12 | Privacy and security | P0 | R02,R08–R11 | CLOSED — 114/114 focused tests; accepted 2026-12-21 | PT-06 risks, retention scheduling, redaction, adversarial changes |
-| LIFTD-R13 | Android and iOS completion | P0 mobile | R04–R09 | OPEN — 82 distinct affected tests PASS; Android driver-only requalification; iOS simulator launch failed | Operational native assembly, affected hardening, same-candidate qualification and retained device gates |
+| LIFTD-R13 | Android and iOS completion | P0 mobile | R04–R09 | OPEN — 82 distinct affected tests PASS; Android native PASS; iOS launch qualification pending | Operational native assembly, affected hardening, same-candidate qualification and retained device gates |
 | LIFTD-R14 | Deployment readiness | P0 | R02–R13 | OPEN | Immutable deployable package, managed credentials, migration and recovery rehearsal |
 | LIFTD-R15 | Consolidated pre-testnet acceptance | P0 | R01–R14 | OPEN | Affected integrated acceptance, verified evidence archive and frozen candidate |
 
@@ -75,3 +75,5 @@ LT-01–LT-08, TN-0–TN-6, LIFTd-TN-ID/ELIG/VAULT/MSG/A11Y, privacy-retention, 
 
 ## R13 record
 - [Native application implementation and qualification](LIFTD-R13-NATIVE-APPLICATIONS.md) and [qualification manifest](qualification/r13/MANIFEST.json): 82 distinct affected tests passed. Native build failures corrected with scoped KVM, Expo extraction and shared-policy Metro configuration; Both native release builds passed; Android actual APK security audit passed. Android UI traversal and isolated iOS simulator Keychain entitlement signing corrected; Android driver-only requalification using exact audited APK; iOS simulator launch failed following isolated signing correction. M-MBL-A and Level 3 not accepted. Existing independent device, provider and release gates retained.
+
+- R13 Android exact APK emulator acceptance PASS ([50834709327](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50834709327)); eleven historical originals permanently verified. iOS-only launch/signing correction pending; no formal closure before successful native evidence.

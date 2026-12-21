@@ -1,7 +1,7 @@
 {
   "package": "LIFTD-R13",
   "branch": "build/liftd-r13-native-20261221",
-  "status": "OPEN — Android driver-only emulator qualification; iOS simulator launch failed; 82 application passes retained",
+  "status": "OPEN — Android native qualification PASS; iOS launch correction pending; 82 application tests retained",
   "baseline": "31b56dd00ab17bfecad4695b36868fd56d3ffa60",
   "candidate": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
   "application_test_commit": "38357b8853a8d4cfd87934357c7b34d1bb24a529",
@@ -44,7 +44,7 @@
     },
     {
       "id": 50834709327,
-      "result": "Android emulator only, exact APK SHA-256 0ea258d1008b1668ee52fb7a9a422dca77cf5734125034c3a69a19c5534f079b; pending result. No rebuild."
+      "result": "PASS — actual Android emulator rider/driver, native secure credential/recovery, permission query, background and relaunch denial; reused byte-identical audited APK; no rebuild"
     }
   ],
   "qualified_blob_ids": {
@@ -106,11 +106,11 @@
     "rideshare/mobile/src/service-api.mjs": "ffde13106580d49b0180c8cf7fb0bd0f1729aee0",
     "rideshare/mobile/src/session-controller.mjs": "2086a6227ccaac5178744f2ebb7dae030afd8ade",
     "rideshare/mobile/src/theme.ts": "fcdaf9075d38a0625034bc6bf56015df62bfe5f5",
-    "rideshare/mobile/test/LIFTdPreviewUITests.swift": "d287b16d0353f012038754da8da9c08e4a2f958e",
+    "rideshare/mobile/test/LIFTdPreviewUITests.swift": "1208ae435a9da41e1f13256a6b220e4b0f0a4402",
     "rideshare/mobile/test/android-interactive-preview.py": "781f164a360a93476d5028a369e43f02c7d6a03b",
     "rideshare/mobile/test/audit-native-config.py": "6b3016b243a01067da1bc03f634a048076964289",
     "rideshare/mobile/test/config.test.mjs": "1deb5ac5296f3cd23378e808c5b512cb6502b1d6",
-    "rideshare/mobile/test/configure-ios-ui-tests.rb": "ca5a76682afaba2c9e3a1dd3c1345aa376e91701",
+    "rideshare/mobile/test/configure-ios-ui-tests.rb": "543301d782326d5a693dde18811a119495d965a5",
     "rideshare/mobile/test/driver-api.test.mjs": "6f8f40a9b7e19f0dc3afa5d0679de3f8b1fde7a4",
     "rideshare/mobile/test/driver-journey.test.mjs": "c3e81b7579a13ded8e278c3be4ec683b8cc3a39b",
     "rideshare/mobile/test/expo-native-prebuild.mjs": "7b93a94d559fab6319472070965ca2548563b28e",
@@ -287,7 +287,7 @@
     "rideshare/web/trip-experience-view.mjs": "69ce87307c41fc82b21d747968b4cb8e6a544f59",
     "rideshare/web/trip-messaging.mjs": "dffce5a178335245d9acc7bdd091ae62c7ca68c9",
     "rideshare/mobile/plugins/with-secure-android-manifest.js": "fa3455d5981076af82c13e562de12957f010b2ef",
-    "rideshare/mobile/test/simulator-keychain-entitlements.plist": "96700587c968c9f05eb4d5401a15c3d019f3ef02"
+    "rideshare/mobile/test/simulator-keychain-entitlements.plist": "f05e4d7714abe807d22c49fdb84a3d2403c1d274"
   },
   "artifacts": [
     {
@@ -348,6 +348,56 @@
       "git_blob_sha": "a054bd64dd822a51e4ac9adf90275020875dce00",
       "source_commit": "b407937624398d4f6ce14c5ffb7ae4895f730cba",
       "internal_checksum_count": 3,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-ios-bundle.zip",
+      "artifact_id": 17417417379,
+      "bytes": 76181520,
+      "sha256": "fd47d656aa91b5801ed6798cce0f78fa1ddc5f0ae7d7ad786de1fc89e2a4a51a",
+      "git_blob_sha": "fd2d9dc9a39a9768fcb782bd0fe1a8c2e6e48fbc",
+      "source_commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
+      "internal_checksum_count": 957,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-android-bundle.zip",
+      "artifact_id": 17416464735,
+      "bytes": 8721,
+      "sha256": "757686cd0508d271d88e835db99ee0de19ceb25bc6048ca32d0fd9951ef53755",
+      "git_blob_sha": "39ae31e365e341878ab8960c3ede72cf33e9050c",
+      "source_commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
+      "internal_checksum_count": 3,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-android-manifest.zip",
+      "artifact_id": 17417402013,
+      "bytes": 12468678,
+      "sha256": "b22684c8844561c03b6a084515bbc555a44224f92fd6304b5b9dc3e27ae59911",
+      "git_blob_sha": "f229b0279a3b35a194fe814073ba6127a42800e8",
+      "source_commit": "50f516992144857438dcd4eb3945dfdaa3539cc2",
+      "internal_checksum_count": 10,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-android-final.zip",
+      "artifact_id": 17450831991,
+      "bytes": 12617873,
+      "sha256": "9ee9481a09473367118a7681f69ce773c9973e8adb253ee17e9f32847491d169",
+      "git_blob_sha": "b806d575cd1d3af286a88e7bb08629f6a60137da",
+      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
+      "internal_checksum_count": 11,
+      "verified": true
+    },
+    {
+      "path": "docs/rideshare/qualification/r13/r13-ios-final.zip",
+      "artifact_id": 17451763702,
+      "bytes": 98756347,
+      "sha256": "db3d67e6d75a781720b1453b68bac2c9c6b0faf3dc3820f2adf83f512229c8c2",
+      "git_blob_sha": "5c0d8a26417418c4894e35e28993d2d62678d1a3",
+      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
+      "internal_checksum_count": 844,
       "verified": true
     }
   ],
@@ -597,54 +647,22 @@
   },
   "pending_verified_archives": [
     {
-      "path": "docs/rideshare/qualification/r13/r13-ios-bundle.zip",
-      "artifact_id": 17417417379,
-      "bytes": 76181520,
-      "sha256": "fd47d656aa91b5801ed6798cce0f78fa1ddc5f0ae7d7ad786de1fc89e2a4a51a",
-      "git_blob_sha": "fd2d9dc9a39a9768fcb782bd0fe1a8c2e6e48fbc",
-      "source_commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
-      "internal_checksum_count": 957,
-      "verified": true
-    },
-    {
-      "path": "docs/rideshare/qualification/r13/r13-android-bundle.zip",
-      "artifact_id": 17416464735,
-      "bytes": 8721,
-      "sha256": "757686cd0508d271d88e835db99ee0de19ceb25bc6048ca32d0fd9951ef53755",
-      "git_blob_sha": "39ae31e365e341878ab8960c3ede72cf33e9050c",
-      "source_commit": "c65f05d9e3ab5e80f6986184c0997d44b7b1f9af",
-      "internal_checksum_count": 3,
-      "verified": true
-    },
-    {
-      "path": "docs/rideshare/qualification/r13/r13-android-manifest.zip",
-      "artifact_id": 17417402013,
-      "bytes": 12468678,
-      "sha256": "b22684c8844561c03b6a084515bbc555a44224f92fd6304b5b9dc3e27ae59911",
-      "git_blob_sha": "f229b0279a3b35a194fe814073ba6127a42800e8",
-      "source_commit": "50f516992144857438dcd4eb3945dfdaa3539cc2",
-      "internal_checksum_count": 10,
-      "verified": true
-    },
-    {
-      "path": "docs/rideshare/qualification/r13/r13-android-final.zip",
-      "artifact_id": 17450831991,
-      "bytes": 12617873,
-      "sha256": "9ee9481a09473367118a7681f69ce773c9973e8adb253ee17e9f32847491d169",
-      "git_blob_sha": "b806d575cd1d3af286a88e7bb08629f6a60137da",
-      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
-      "internal_checksum_count": 11,
-      "verified": true
-    },
-    {
-      "path": "docs/rideshare/qualification/r13/r13-ios-final.zip",
-      "artifact_id": 17451763702,
-      "bytes": 98756347,
-      "sha256": "db3d67e6d75a781720b1453b68bac2c9c6b0faf3dc3820f2adf83f512229c8c2",
-      "git_blob_sha": "5c0d8a26417418c4894e35e28993d2d62678d1a3",
-      "source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
-      "internal_checksum_count": 844,
+      "path": "docs/rideshare/qualification/r13/r13-android-driver-only.zip",
+      "artifact_id": 17450624565,
+      "bytes": 454757,
+      "sha256": "65a3776136ad3a3a322f4fb5e27da8f98ff6d901625ed7b249c8e739eedca788",
+      "git_blob_sha": "f0f70ee3738d9381b667aeba1289fa7f5484c3d0",
+      "source_commit": "146f9c30dc57c2b2b57dd141ea64cfb4b45547d6",
+      "internal_checksum_count": 8,
       "verified": true
     }
-  ]
+  ],
+  "android_qualification": {
+    "run_id": 50834709327,
+    "apk_source_commit": "e205b22ef0ee4fcf5731d742436030cd72c7548f",
+    "test_commit": "146f9c30dc57c2b2b57dd141ea64cfb4b45547d6",
+    "apk_sha256": "0ea258d1008b1668ee52fb7a9a422dca77cf5734125034c3a69a19c5534f079b",
+    "status": "PASS",
+    "native_rebuild": false
+  }
 }

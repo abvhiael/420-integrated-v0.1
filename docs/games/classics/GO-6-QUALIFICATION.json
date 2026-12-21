@@ -1,6 +1,6 @@
 {
   "phase": "GO-6",
-  "status": "backend and public browser qualified; private and mixed retry pending",
+  "status": "Backend and public/private Chromium qualified; mixed match only pending",
   "initialCandidate": "d9f57c5937a0e6b5f51cb2ec6118dd040537c3ce",
   "clockCorrection": "121033591c0eda26fafd698a7fac35c3de2406e4",
   "backend": {
@@ -67,16 +67,44 @@
     "run": 50730441344,
     "job": 156542843337,
     "worker": "skipped",
-    "status": "in progress",
+    "status": "completed; private scenario passed; mixed test stopped at form replacement assertion before gameplay",
     "scope": [
       "private-invited-handicap-byo-yomi",
       "mixed-human-medium-bot"
     ],
-    "clockDraft": "room-scoped draft and protected interaction; verify requested clock against authoritative genesis; browser test exercises real room refresh"
+    "clockDraft": "room-scoped draft and protected interaction; verify requested clock against authoritative genesis; browser test exercises real room refresh",
+    "privateScenario": {
+      "result": "PASS",
+      "seat": 1,
+      "periods": [
+        5,
+        5
+      ],
+      "refresh": "PASS",
+      "clockDraft": "survived room refresh",
+      "submittedClock": "10+5x30"
+    },
+    "archive": "docs/games/classics/GO-6-evidence/run-50730441344/chromium.zip",
+    "artifactId": 17408192106,
+    "sha256": "25c13cc86f0772e1d096524a5169467bf834394cd6bbf962ff68037ef0eddecb",
+    "gitBlob": "a7d91a29b2dc9b82d7daa7c36b81fbf31a43a3eb",
+    "verifiedInternalFiles": 3,
+    "independentVerification": "Downloaded ZIP digest matches GitHub; ZIP integrity, all three internal file checksums, full inventory and immutable candidate independently verified."
   },
   "pending": [
-    "private-room and mixed-match browser results",
+    "mixed match qualification",
     "final evidence, merge and formal closure"
   ],
-  "productionDeployment": false
+  "productionDeployment": false,
+  "finalRetry": {
+    "run": 50731444336,
+    "job": 156546030292,
+    "status": "in_progress",
+    "scope": [
+      "mixed-human-medium-bot"
+    ],
+    "candidate": "30e0123a5c30d56cdcc381c3a220ca895837711f",
+    "backend": "skipped by browser-only workflow",
+    "testOnly": true
+  }
 }

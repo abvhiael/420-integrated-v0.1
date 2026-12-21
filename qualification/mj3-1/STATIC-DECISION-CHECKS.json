@@ -1,0 +1,92 @@
+{
+  "status": "DRAFT_STATIC_CHECKS_PASS_REFERENCE_GATE_OPEN",
+  "candidateId": "hong-kong-mahjong-bonggoggles-v1",
+  "revision": "freeze-candidate-1",
+  "checks": [
+    "148 physical tiles",
+    "34 faces ×4",
+    "18 distinct special-hand identifiers",
+    "14 scaled faan values",
+    "integral eligible settlements",
+    "100,000 initial total",
+    "sample zero-sum settlements",
+    "non-effective freeze gate"
+  ],
+  "samples": [
+    {
+      "faan": 3,
+      "discard": [
+        80,
+        -80,
+        0,
+        0
+      ],
+      "selfDraw": [
+        120,
+        -40,
+        -40,
+        -40
+      ]
+    },
+    {
+      "faan": 5,
+      "discard": [
+        240,
+        -240,
+        0,
+        0
+      ],
+      "selfDraw": [
+        360,
+        -120,
+        -120,
+        -120
+      ]
+    },
+    {
+      "faan": 7,
+      "discard": [
+        480,
+        -480,
+        0,
+        0
+      ],
+      "selfDraw": [
+        720,
+        -240,
+        -240,
+        -240
+      ]
+    },
+    {
+      "faan": 10,
+      "discard": [
+        1280,
+        -1280,
+        0,
+        0
+      ],
+      "selfDraw": [
+        1920,
+        -640,
+        -640,
+        -640
+      ]
+    },
+    {
+      "faan": 13,
+      "discard": [
+        3840,
+        -3840,
+        0,
+        0
+      ],
+      "selfDraw": [
+        5760,
+        -1920,
+        -1920,
+        -1920
+      ]
+    }
+  ]
+}

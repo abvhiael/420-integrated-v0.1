@@ -54,6 +54,17 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   history,e:=h.Sessions.HistoryForGame(ctx,viewer,GoFishGameID);if e!=nil{classicRoomError(w,e);return}
     writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
  }
+ if path=="/v1/classic-sessions/history-go"&&r.Method=="GET"{
+  rule,e:=h.Sessions.rule("go","","");if e!=nil||!isClassicGo(rule){deny(w,404);return}
+  history,e:=h.Sessions.HistoryForGame(ctx,viewer,"go");if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,200,map[string]any{"history":history,"onChain":false,"wager":false,"rewards":false});return
+ }
+ if path=="/v1/classic-sessions/challenge-go"&&r.Method=="POST"{
+  rule,e:=h.Sessions.rule("go","","");if e!=nil||!isClassicGo(rule){deny(w,404);return}
+  var req struct{Target string `json:"target"`;RequestID string `json:"requestId"`};if strictJSON(r,&req)!=nil{deny(w,400);return}
+  room,e:=h.Sessions.ChallengeForGame(ctx,viewer,req.Target,req.RequestID,"go");if e!=nil{classicRoomError(w,e);return}
+  writeJSON(w,201,map[string]any{"room":room,"onChain":false,"wager":false,"rewards":false,"playable":false});return
+ }
  if path=="/v1/classic-sessions/history-hearts"&&r.Method=="GET"{
   if _,e:=h.Sessions.rule(HeartsGameID,"","");e!=nil{deny(w,404);return}
   history,e:=h.Sessions.HistoryForGame(ctx,viewer,HeartsGameID);if e!=nil{classicRoomError(w,e);return}
@@ -124,8 +135,8 @@ func (h *Handler) classicSessionsHTTP(ctx context.Context,w http.ResponseWriter,
   if e!=nil{classicRoomError(w,e);return}
   if source.GameID=="cribbage"&&!h.classicMatchSocialEnabled||
      source.GameID=="labyrinth-cribbage"&&!h.classicLabyrinthMatchEnabled||
-     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"&&source.GameID!=BackgammonGameID&&source.GameID!=DominoesGameID&&source.GameID!=CrazyEightsGameID&&source.GameID!=EuchreGameID&&source.GameID!=RollinStonedGameID&&source.GameID!=GoFishGameID&&source.GameID!=HeartsGameID{deny(w,404);return}
-  if source.GameID==BackgammonGameID||source.GameID==DominoesGameID||source.GameID==CrazyEightsGameID||source.GameID==EuchreGameID||source.GameID==RollinStonedGameID||source.GameID==GoFishGameID||source.GameID==HeartsGameID{if _,e=h.Sessions.rule(source.GameID,"","");e!=nil{deny(w,404);return}}
+     source.GameID!="cribbage"&&source.GameID!="labyrinth-cribbage"&&source.GameID!="chess"&&source.GameID!="checkers"&&source.GameID!=BackgammonGameID&&source.GameID!=DominoesGameID&&source.GameID!=CrazyEightsGameID&&source.GameID!=EuchreGameID&&source.GameID!=RollinStonedGameID&&source.GameID!=GoFishGameID&&source.GameID!=HeartsGameID&&source.GameID!="go"{deny(w,404);return}
+  if source.GameID=="go"||source.GameID==BackgammonGameID||source.GameID==DominoesGameID||source.GameID==CrazyEightsGameID||source.GameID==EuchreGameID||source.GameID==RollinStonedGameID||source.GameID==GoFishGameID||source.GameID==HeartsGameID{if _,e=h.Sessions.rule(source.GameID,"","");e!=nil{deny(w,404);return}}
   var req struct{RequestID string `json:"requestId"`}
   if strictJSON(r,&req)!=nil{deny(w,400);return}
   room,e:=h.Sessions.Rematch(ctx,viewer,id,req.RequestID)

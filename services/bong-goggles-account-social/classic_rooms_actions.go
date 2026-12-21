@@ -33,6 +33,11 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  WHERE room_id=$1 AND subject=$2)`,id,viewer).Scan(&member)
   if e!=nil{return empty,e};if !member{return empty,ErrNotFound}
  }
+ // Alternating Go rematches keep the original roster and consent. Ordinary
+ // rooms retain the original host-seat policy; a rematch cannot replace a peer.
+ goRematch:=false
+ if r.GameID=="go"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
+ if goRematch&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
  set:=func(controller string,subject,diff any)error{
   _,err:=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_room_seats SET controller=$3,subject=$4,difficulty=$5
  WHERE room_id=$1 AND seat_index=$2`,id,x.Seat,controller,subject,diff)
@@ -90,7 +95,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
    // server-created request, terminal source session, original human roster,
    // game, host and pending invitation; never trust a client-provided flag.
    var priorHearts bool
-   if r.GameID==HeartsGameID{
+   if r.GameID==HeartsGameID||r.GameID=="go"{
     e=tx.QueryRowContext(ctx,`SELECT EXISTS(
       SELECT 1 FROM bg_account_social.classic_match_requests m
       JOIN bg_account_social.classic_sessions s ON s.id=m.source_session_id
@@ -98,8 +103,8 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
       JOIN bg_account_social.classic_room_seats hostSeat ON hostSeat.room_id=old.id AND hostSeat.subject=$2 AND hostSeat.controller='human'
       JOIN bg_account_social.classic_room_seats targetSeat ON targetSeat.room_id=old.id AND targetSeat.subject=$3 AND targetSeat.controller='human'
       JOIN bg_account_social.classic_room_invites inv ON inv.room_id=m.room_id AND inv.inviter=m.actor AND inv.target=$3 AND inv.seat_index=$4 AND inv.status='pending'
-      WHERE m.room_id=$1 AND m.actor=$2 AND s.game_id='hearts' AND old.game_id='hearts'
-      AND old.status='completed' AND s.status IN ('finished','resigned','timed_out'))`,id,r.Host,viewer,x.Seat).Scan(&priorHearts)
+      WHERE m.room_id=$1 AND m.actor=$2 AND s.game_id=$5 AND old.game_id=$5
+      AND old.status='completed' AND s.status IN ('finished','resigned','timed_out'))`,id,r.Host,viewer,x.Seat,r.GameID).Scan(&priorHearts)
     if e!=nil{return empty,e}
    }
    if e=checkPeers(viewer,!priorHearts);e!=nil{return empty,e}
@@ -138,14 +143,14 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
   if !host||x.Seat==0||seat.Controller!="bot"{return empty,ErrForbidden}
   if e=set("empty",nil,nil);e!=nil{return empty,e}
  case "cancel-room":
-  if !host||x.Seat!=0{return empty,ErrForbidden}
+  if !host||(!goRematch&&x.Seat!=0){return empty,ErrForbidden}
   _,e=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_room_invites SET
  status='cancelled',updated_at=clock_timestamp() WHERE room_id=$1 AND status='pending'`,id)
   if e!=nil{return empty,e}
  default:return empty,ErrInvalid
  }
  status:="open"
- if x.Action=="cancel-room"{status="cancelled"}else{
+ if x.Action=="cancel-room"||goRematch&&x.Action=="decline"{status="cancelled"}else{
   var ready int
   e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.classic_room_seats
  WHERE room_id=$1 AND controller IN ('human','bot')`,id).Scan(&ready)

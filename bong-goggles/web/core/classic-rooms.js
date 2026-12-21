@@ -50,7 +50,7 @@ return Object.freeze({index,controller:s.controller,team:s.team,subject:s.subjec
 });
 if(seats.some(s=>!s))return null;
 const invites=r.invites.map(v=>{
-if(!v||!id(v.id)||!id(v.target)||!Number.isSafeInteger(v.seat)||v.seat<1||v.seat>=r.seatCount||
+if(!v||!id(v.id)||!id(v.target)||!Number.isSafeInteger(v.seat)||v.seat<(r.gameId==='go'&&r.goRematch===true?0:1)||v.seat>=r.seatCount||
 !['pending','accepted','declined','cancelled','expired'].includes(v.status))return null;
 return Object.freeze({id:v.id,seat:v.seat,target:v.target,status:v.status});
 });
@@ -71,7 +71,8 @@ if(r.gameId==='labyrinth-cribbage'&&variantId!=null){
  Array.from({length:r.seatCount},(_,i)=>i);
  if(seats.some((s,i)=>s.team!==teams[i]))return null;
 }
-return Object.freeze({...normalizedRoom(r),variantId,seats:Object.freeze(seats),invites:Object.freeze(invites)});
+if(r.gameId==='go'&&(!seats.some(s=>s.controller==='human'&&s.subject===r.host)||r.goRematch===true&&r.visibility!=='private'))return null;
+return Object.freeze({...normalizedRoom(r),...(r.gameId==='go'?{goRematch:r.goRematch===true}:{}),variantId,seats:Object.freeze(seats),invites:Object.freeze(invites)});
 }
 export const normalizeClassicRoom=normalizedRoom;
  // Never surface arbitrary upstream error bodies, SQL, tokens or identities.
@@ -242,7 +243,8 @@ s.controller==='human'?(s.subject===state.viewer?'You':state.friends.find(f=>f.s
 s.controller==='invited'?'Invitation pending':'Empty seat';
 let actions='';
 if(r.status==='open'||r.status==='ready'){
-if(s.index!==0&&s.controller==='empty'&&isHost)actions=invite(s.index)+bot(s.index);
+if(r.gameId==='go'&&r.goRematch){if(invited)actions=makeAction('accept',s.index,'Accept invitation')+makeAction('decline',s.index,'Decline invitation');}
+else if(s.index!==0&&s.controller==='empty'&&isHost)actions=invite(s.index)+bot(s.index);
 else if(s.index!==0&&s.controller==='empty'&&r.visibility==='public'&&!hasSeat)
 actions=makeAction('join',s.index,'Join this seat');
 else if(s.index!==0&&s.controller==='bot'&&isHost)
@@ -267,7 +269,8 @@ const ceStart=crazyEightsEnabled&&r.gameId==='crazy-eights'&&isHost&&r.status===
 const ceLink=crazyEightsEnabled&&r.gameId==='crazy-eights'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='crazy-eights'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/crazy-eights/play?session='+esc(live.session.id)+'">Resume Crazy Eights</a>':'';
 const goStart=goEnabled&&r.gameId==='go'&&isHost&&r.status==='ready'?'<form data-go-room-start><label>Clock per colour <select name="clockProfile">'+['untimed','5+0','10+0','30+0','60+0','10+5x30','30+5x30','5+3x60'].map(x=>'<option value="'+x+'">'+({'10+5x30':'10 min + 5 × 30 sec byo-yomi','30+5x30':'30 min + 5 × 30 sec byo-yomi','5+3x60':'5 min + 3 × 60 sec byo-yomi'}[x]??x)+'</option>').join('')+'</select></label><button type="submit">Start Go</button><p role="status"></p></form>':'';
 const goLink=goEnabled&&r.gameId==='go'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='go'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/go/play?session='+esc(live.session.id)+'">Resume Go</a>':'';
-const goConfig=r.gameId==='go'?'<p>Black: host · White: opponent · '+esc(r.variantId||'Standard')+' · Japanese komi '+(r.variantId?'0.5':'6.5')+'</p>':'';
+const goSpectator=goEnabled&&r.gameId==='go'&&r.visibility==='public'&&!hasSeat&&['in_game','completed'].includes(r.status)?'<p role="status" data-go-spectator>Public room spectator · read-only room information. Match state, chat and actions require participant admission.</p>':'';
+const goConfig=r.gameId==='go'?'<p>Black: seat 1 · White: seat 2 · '+(r.goRematch?'Alternating-colour rematch · ':'')+esc(r.variantId||'Standard')+' · Japanese komi '+(r.variantId?'0.5':'6.5')+'</p>':'';
 const hrStart=heartsEnabled&&r.gameId==='hearts'&&isHost&&r.status==='ready'?'<form data-hr-room-start><button type="submit">Start Hearts</button><p role="status"></p></form>':'';
 const gfStart=goFishEnabled&&r.gameId==='go-fish'&&isHost&&r.status==='ready'?'<form data-gf-room-start><button type="submit">Start Go Fish</button><p role="status"></p></form>':'';
 const hrLink=heartsEnabled&&r.gameId==='hearts'&&hasSeat&&live?.status==='connected'&&live.session?.gameId==='hearts'&&live.session.roomId===r.id&&id(live.session.id)?'<a href="/games/hearts/play?session='+esc(live.session.id)+'">Resume Hearts</a>':'';
@@ -295,7 +298,7 @@ r.status==='cancelled'?'This room was cancelled.':r.status==='in_game'?'Room is 
  ['cribbage','labyrinth-cribbage'].includes(r.gameId)?
  '<form '+(r.gameId==='cribbage'?'data-cribbage-room-start':'data-labyrinth-room-start')+
  '><button type="submit">Start '+esc(title(r.gameId))+'</button></form>':'')+
- cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+hrStart+hrLink+goConfig+goStart+goLink+roomLive+invites+
+ cribbageLink+labyrinthLink+chessStart+chessLink+saladStart+saladLink+ckStart+ckLink+ckCode+bgStart+bgLink+dmStart+dmLink+ceStart+ceLink+euStart+euLink+rsStart+rsLink+gfStart+gfLink+hrStart+hrLink+goConfig+goStart+goLink+goSpectator+roomLive+invites+
 (isHost&&(r.status==='open'||r.status==='ready')?makeAction('cancel-room',0,'Cancel room'):'')+'</section>';
 }
 export function renderClassicRooms(state,{enabled=false,roomId=null,roomGameId=null,live=null,chessEnabled=false,saladEnabled=false,checkersEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,rollinStonedEnabled=false,goFishEnabled=false,heartsEnabled=false,goEnabled=false}={}){

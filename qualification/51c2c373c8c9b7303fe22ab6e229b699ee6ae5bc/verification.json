@@ -1,0 +1,89 @@
+{
+  "qualified_head": "51c2c373c8c9b7303fe22ab6e229b699ee6ae5bc",
+  "run_id": 50911703622,
+  "job_id": 157157772293,
+  "artifact_id": 17486510076,
+  "artifact_sha256": "f11db60c353852b283538c4936b35b9a96302a4ddf9f6c10b3a08c52485158cb",
+  "focused_tests": {
+    "publication": 2,
+    "routes": 5,
+    "failed": 0
+  },
+  "browser_viewports": [
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-320x740.png"
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-360x800.png"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-390x844.png"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-768x1024.png"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-1024x768.png"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "status": "PASS",
+      "routes": true,
+      "states": true,
+      "asset_requests": 23,
+      "screenshot": "ss02-1440x900.png"
+    }
+  ],
+  "artwork": {
+    "excludedPlaceholders": 8,
+    "published": 64,
+    "publishedAssetBytes": 3121500,
+    "verified": 67
+  },
+  "internal_checksums": 11,
+  "status": "PASS",
+  "scope": "SS-02 responsive interface; illustrative content only; no live services or economic activation"
+}

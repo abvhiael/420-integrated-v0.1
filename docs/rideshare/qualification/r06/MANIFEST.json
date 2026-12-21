@@ -3,7 +3,7 @@
   "date": "2026-12-20",
   "baseline": "f7e1e21c59911e08ea85a5d7cbe8eaba3a90eef5",
   "candidate": "5875e1e4f14e0efad1f9b9ffd1feb4c47aa487b2",
-  "disposition": "LOCAL_REPOSITORY_TECHNICAL_PASS; merge and formal closure pending owner authorization; external admission NOT ACCEPTED",
+  "disposition": "CLOSED — LOCAL_REPOSITORY_TECHNICAL_PASS; owner-authorized merge and formal closure 2026-12-20; external admission NOT ACCEPTED",
   "reviewer": "ChatGPT independent archive verification",
   "qualification": {
     "distinctTests": 147,
@@ -257,5 +257,15 @@
     "runtimeSliceLaunched": 0,
     "archivalWorkflowRequired": false,
     "scope": "Exact dedicated branch and path filters; no PR; evidence-only commit [skip ci]."
+  },
+  "closure": {
+    "date": "2026-12-20",
+    "ownerAuthorized": true,
+    "method": "Non-force fast-forward to main with qualified source and evidence unchanged; documentation-only closure.",
+    "priorMain": "f7e1e21c59911e08ea85a5d7cbe8eaba3a90eef5",
+    "priorEvidenceCommit": "08e58a7dc0ee8511794cc9d72655ce86d20e70ea",
+    "remainingRepositoryScope": [],
+    "nativePlatform": "R13",
+    "externalGates": "Existing operational admission and testnet acceptance unchanged."
   }
 }

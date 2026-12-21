@@ -79,7 +79,8 @@ func main(){
   }
  }
  var identity account.IdentityNamesReader
- if mode=="identity-acceptance"{
+ if mode=="identity-acceptance"||os.Getenv("AUTH420_LIFTD_DISPUTE_DIRECTORY")=="enabled"{
+  if chain==0{chain,e=strconv.ParseInt(required("AUTH420_WALLET_CHAIN_ID"),10,64);if e!=nil||chain<=0{log.Fatal("Invalid LIFTd dispute chain")}}
   identity,e=account.NewIdentityNamesRPC(required("AUTH420_IDENTITY_NAMES_RPC_URL"),chain,
    required("AUTH420_IDENTITY_ADDRESS"),required("AUTH420_IDENTITY_CODE_HASH"),
    required("AUTH420_NAMES_ADDRESS"),required("AUTH420_NAMES_CODE_HASH"),nil)
@@ -98,7 +99,13 @@ func main(){
   cleanup,done:=context.WithTimeout(ctx,10*time.Second);if h.Purge(cleanup)!=nil{log.Print("Acceptance cleanup failed")};done()
  }}}()
  listen:=os.Getenv("PORT");if listen==""{listen="10000"};n,e:=strconv.Atoi(listen);if e!=nil||n<1||n>65535{log.Fatal("Invalid listen port")}
- srv:=&http.Server{Addr:":"+listen,Handler:h,ReadHeaderTimeout:5*time.Second,ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
+ var handler http.Handler=h
+ if os.Getenv("AUTH420_LIFTD_DISPUTE_DIRECTORY")=="enabled"{
+  if mode!="sso-acceptance"&&mode!="monetization-acceptance"{log.Fatal("LIFTd directory requires confidential SSO owner")}
+  directory,e:=account.NewLiftdDisputeDirectory(db,identity,chain,required("AUTH420_LIFTD_REPUTATION_TOKEN"),required("AUTH420_LIFTD_ARBITRATION_TOKEN"));if e!=nil{log.Fatal("LIFTd directory configuration rejected")}
+  mux:=http.NewServeMux();mux.Handle("/v1/internal/reputation/liftd-profile",directory);mux.Handle("/v1/internal/arbitration/liftd-wallet",directory);mux.Handle("/",h);handler=mux
+ }
+ srv:=&http.Server{Addr:":"+listen,Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  go func(){<-ctx.Done();stopCtx,stop:=context.WithTimeout(context.Background(),10*time.Second);defer stop();_ = srv.Shutdown(stopCtx)}()
  log.Print("420ID restricted acceptance listener started")
  if e=srv.ListenAndServe();e!=nil&&!errors.Is(e,http.ErrServerClosed){log.Fatal("Acceptance listener failed")}

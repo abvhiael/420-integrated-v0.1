@@ -1,3 +1,4 @@
+import {createMembershipAuthority,createNotificationConsentAuthority,createCommunicationCallback} from './communication-membership.mjs';
 import {createCanonicalMessengerProvider,createMessengerCipher} from './canonical-messenger-provider.mjs';
 import {createCanonicalMessengerWitness} from './canonical-messenger-witness.mjs';
 import {createCanonicalNotificationProvider,createNotificationOutbox} from './notification-outbox.mjs';
@@ -95,6 +96,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   outbox=createNotificationOutbox({pool,provider:createCanonicalNotificationProvider({call:call('notifications'),publicKey:n.publicKey,clock}),clock});
  }
  const tripStore=createPostgresTripStore(pool,{onTransition:outbox?.enqueue});
+ const callback=a.communications?createCommunicationCallback({membership:createMembershipAuthority({identityOwner:ownerIdentity,registry,resolveSession,sessionTrust:trust.session,store:tripStore,clock}),consent:createNotificationConsentAuthority(pool),membershipCredential:a.communications.messenger.membershipCredential,consentCredential:a.communications.notifications.consentCredential}):null;
  const routingAdapter=createLocationRoutingAdapter({authority:trust.location,resolveRoute:call('location'),clock});
  const privateStore=createPrivateLocationStore(pool,{keys:Object.fromEntries(Object.entries(a.locationKeys).map(([k,v])=>[k,Buffer.from(v,'base64')])),activeKey:a.activeLocationKey,retentionSeconds:a.locationRetentionSeconds,verifyRoute:routingAdapter.resolve,clock});
  const location=createLocationService({authenticator,tripStore,privateStore,routingAdapter,clock,verifyDriver:(trip,principal)=>eligibilityAdapter.admissionFor(trip,{action:'start',expectedRevision:trip.revision},principal)});
@@ -149,6 +151,7 @@ export function createApplication({config,pool,transport=fetch,clock=()=>Math.fl
   return actual(request);
  }
  async function handle(request){
+  if(new URL(request.url).pathname.startsWith('/v1/rideshare/internal/communications/'))return callback?callback(request):reply(503,'COMMUNICATION_OWNER_NOT_ADMITTED');
   if(!requestAuthority)return handleProtected(request);
   try{return await requestAuthority.run(async()=>{
    const response=await handleProtected(request);

@@ -36,8 +36,9 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
    seen.add(key);
   }
   const origin=req.headers.origin;
-  if(origin!==undefined&&origin!==attestation.origin)return send(403,{error:'ORIGIN_DENIED'});
-  const cors=origin?{'access-control-allow-origin':attestation.origin,'vary':'Origin'}:{};
+  const travel=config.application?.communications?.travelOrigin,travelAllowed=['https://travel.420integrated.org','https://420travel.420integrated.org'].includes(travel)&&origin===travel&&/^\/v1\/rideshare\/trips\/[A-Za-z0-9_-]+\/travel-handoff\/[A-Za-z0-9_-]+$/.test(req.url)&&(req.method==='GET'||req.method==='OPTIONS'&&req.headers['access-control-request-method']==='GET');
+  if(origin!==undefined&&(req.url.startsWith('/v1/rideshare/internal/')||origin!==attestation.origin&&!travelAllowed))return send(403,{error:'ORIGIN_DENIED'});
+  const cors=origin?{'access-control-allow-origin':origin,'vary':'Origin'}:{};
   if(req.url==='/internal/live'&&req.method==='GET')return send(200,{live:true});
   const now=performance.now();if(now-windowStart>=60000){windowStart=now;used=0}
   if(active>=maxActive||used>=rate)return send(429,{error:'RATE_LIMITED'},{'retry-after':'60',...cors});
@@ -56,7 +57,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
     if(!req.url.startsWith('/v1/rideshare/'))return send(404,{error:'NOT_FOUND'},cors);
     if(req.method==='OPTIONS'){
      if(!origin||!['GET','POST','PUT','DELETE'].includes(req.headers['access-control-request-method']))return send(403,{error:'ORIGIN_DENIED'},cors);
-     res.writeHead(204,{...cors,'access-control-allow-methods':'GET,POST,PUT,DELETE','access-control-allow-headers':'authorization,content-type,idempotency-key','cache-control':'no-store','connection':'close'});res.end();return;
+     res.writeHead(204,{...cors,'access-control-allow-methods':travelAllowed?'GET':'GET,POST,PUT,DELETE','access-control-allow-headers':'authorization,content-type,idempotency-key','cache-control':'no-store','connection':'close'});res.end();return;
     }
     if(!['GET','POST','PUT','DELETE'].includes(req.method))return send(405,{error:'METHOD_NOT_ALLOWED'},cors);
     const length=req.headers['content-length'];
@@ -80,7 +81,7 @@ export function createApplicationRuntime({config,application,host='127.0.0.1',po
     }
     controller.signal.throwIfAborted();
     const headers=new Headers({authorization});
-    for(const h of ['content-type','idempotency-key'])if(typeof req.headers[h]==='string')headers.set(h,req.headers[h]);
+    for(const h of ['content-type','idempotency-key','origin','cookie'])if(typeof req.headers[h]==='string')headers.set(h,req.headers[h]);
     const request=new Request(attestation.origin+req.url,{method:req.method,headers,signal:controller.signal,...(['POST','PUT'].includes(req.method)?{body:chunks[0]}:{})});
     const response=await application.handle(request);
     const body=await response.text();

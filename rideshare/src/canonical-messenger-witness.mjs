@@ -74,6 +74,8 @@ export function createCanonicalMessengerWitness(config,{transport=fetch,timeoutM
   if(delivered&&BigInt('0x'+words(await call(pins.receipts.address,'receipt(bytes32)',id),2)[0])===0n)fail();
  }
  return Object.freeze({async ready(){try{await snapshot(async()=>true);return true}catch{return false}},
+  conversationId:g=>snapshot(call=>call(pins.conversations.address,'canonicalId(address,address,bytes32)',word(g.subjectWallet),word(g.recipientWallet),word(g.contextHash))),
+  messageId:(g,sequence,envelopeHash)=>snapshot(call=>call(pins.envelopes.address,'canonicalId(bytes32,address,uint64,bytes32)',word(g.conversationId),word(g.subjectWallet),num(sequence),word(envelopeHash))),
   membership:g=>snapshot(call=>membership(call,g)),
   async messages(g,items){await snapshot(async call=>{await membership(call,g);for(const m of items)await envelope(call,g,m,m.status==='DELIVERED')},'finalized');await snapshot(call=>membership(call,g))},
   async envelopeIntent(g,{sequence,envelopeHash,storageRefHash}){await snapshot(call=>membership(call,g));if(!Number.isSafeInteger(sequence)||sequence<1||!hex(envelopeHash)||!hex(storageRefHash))fail();

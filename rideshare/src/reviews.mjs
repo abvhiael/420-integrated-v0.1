@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {AuthError,record} from './auth.mjs';
+import {AuthError,record,samePrincipal} from './auth.mjs';
 import {canonical} from './canonical.mjs';
 import {checkSchema} from './schema.mjs';
 import {enforceFraudHold} from './fraud.mjs';
@@ -10,13 +10,13 @@ const hash=x=>createHash('sha256').update(canonical(x)).digest('hex');
 const subject=(trip,role)=>role==='rider'?trip.riderId:trip.driverId;
 const projection=row=>Object.freeze({reviewId:row.review_id,tripId:row.trip_id,subjectRole:row.subject_role,subjectId:row.subject_id,rating:row.rating,moderation:row.moderation,revision:Number(row.revision),createdAt:Number(row.created_at)});
 
-export function createReviewService({pool,authenticator,clock=()=>Math.floor(Date.now()/1000)}) {
+export function createReviewService({pool,authenticator,reputationOutbox,verifyModerator,clock=()=>Math.floor(Date.now()/1000)}) {
  if(typeof pool?.connect!=='function'||typeof authenticator?.authorize!=='function')fail('REVIEWS_UNAVAILABLE',503);
  const now=()=>{const n=clock();if(!Number.isSafeInteger(n)||n<0)fail('CLOCK_UNAVAILABLE',503);return n};
  async function permit(token,tripId,action,prior){
   const p=await authenticator.authorize(token,{action,resource:'trip:'+tripId});
   if(!p||!id(p.subject)||!id(p.accountId)||!['rider','driver','operator'].includes(p.role)||!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=now())fail('REVIEW_SCOPE_DENIED',403);
-  if(prior&&['subject','accountId','role','sessionId','deviceId','recoveryEpoch'].some(k=>p[k]!==prior[k]))fail('REVIEW_SESSION_CHANGED',403);
+  if(prior&&!samePrincipal(p,prior))fail('REVIEW_SESSION_CHANGED',403);
   return p;
  }
  async function transaction(fn){
@@ -39,6 +39,7 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
    if(!tripId)fail('REVIEW_UNAVAILABLE',404);
    const act='review.'+action,p=await permit(token,tripId,act);
    const trip=await tripRow(c,tripId,p);
+   if(trip.state!=='COMPLETED'||!id(trip.driverId)||!id(trip.riderId))fail('REVIEW_TRIP_UNQUALIFIED',403);
    if(action==='submit'||action==='approve')await enforceFraudHold(c,tripId,now());
    if(action==='submit'&&(p.role==='operator'||trip.state!=='COMPLETED'||!id(trip.driverId)||!id(trip.riderId)))fail('REVIEW_TRIP_UNQUALIFIED',403);
    if(action!=='submit'&&p.role!=='operator')fail('REVIEW_MODERATION_DENIED',403);
@@ -47,6 +48,7 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
    const prev=(await c.query('SELECT review_id,request_hash,result FROM liftd.review_commands WHERE actor_id=$1 AND command_id=$2',[p.subject,input.commandId])).rows[0];
    if(prev){if(prev.review_id!==reviewId||prev.request_hash!==requestHash)fail('REVIEW_REPLAY_CONFLICT');await permit(token,tripId,act,p);return Object.freeze(prev.result)}
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['liftd:review:'+reviewId]);
+   let moderationRequest=null;
    let row=(await c.query('SELECT * FROM liftd.trip_reviews WHERE review_id=$1 FOR UPDATE',[reviewId])).rows[0];
    if(action==='submit'){
     if(row)fail('REVIEW_ALREADY_EXISTS');
@@ -59,6 +61,8 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
    }else{
     if(!row)fail('REVIEW_UNAVAILABLE',404);
     if(row.revision!==input.expectedRevision)fail('REVIEW_STALE_REVISION');
+    if(p.subject===row.author_id||p.subject===row.subject_id||p.accountId===row.author_account||p.accountId===row.subject_id||row.author_id!==subject(trip,row.author_role)||row.subject_id!==subject(trip,row.subject_role))fail('REVIEW_MODERATION_DENIED',403);
+    if(reputationOutbox){moderationRequest={actor:p,review:{...row},action};if(!verifyModerator||await verifyModerator(moderationRequest)!==true)fail('REVIEW_MODERATION_DENIED',403);}
     if(row.moderation===action.toUpperCase()||row.moderation==='REJECTED')fail('REVIEW_MODERATION_FINAL');
     if(!['PENDING','APPROVED','HIDDEN'].includes(row.moderation))fail('REVIEW_MODERATION_FINAL');
     if(action==='approve'&&row.moderation==='APPROVED'||action==='hide'&&row.moderation==='HIDDEN')fail('REVIEW_MODERATION_FINAL');
@@ -68,7 +72,10 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
     row={...row,moderation:state,revision:row.revision+1};
    }
    await permit(token,tripId,act,p);
+   if(moderationRequest&&await verifyModerator(moderationRequest)!==true)fail('REVIEW_MODERATION_DENIED',403);
+   await permit(token,tripId,act,p);
    await c.query('INSERT INTO liftd.review_events(review_id,revision,action,actor_id,recorded_at) VALUES($1,$2,$3,$4,$5)',[reviewId,row.revision,action,p.subject,now()]);
+   if(action!=='submit'&&reputationOutbox)await reputationOutbox.enqueue(c,row);
    const result=projection(row);
    await c.query('INSERT INTO liftd.review_commands(actor_id,command_id,review_id,request_hash,result) VALUES($1,$2,$3,$4,$5)',[p.subject,input.commandId,reviewId,requestHash,result]);
    return result;
@@ -87,7 +94,10 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
     const p=await permit(token,row.trip_id,'review.read');
     const trip=await tripRow(c,row.trip_id,p);
     if(p.role!=='operator'&&p.subject!==row.author_id&&p.subject!==row.subject_id)fail('REVIEW_SCOPE_DENIED',403);
-    if(p.role!=='operator'&&row.moderation!=='APPROVED'&&p.subject!==row.author_id)fail('REVIEW_NOT_PUBLISHED',403);
+    if(p.role!=='operator'&&p.subject!==row.author_id){
+     if(row.moderation!=='APPROVED')fail('REVIEW_NOT_PUBLISHED',403);
+     if(reputationOutbox){const ack=(await c.query("SELECT receipt FROM liftd.reputation_outbox WHERE review_id=$1 AND source_revision=$2 AND status='acknowledged'",[reviewId,row.revision])).rows[0]?.receipt;if(ack?.status!=='ACTIVE')fail('REVIEW_NOT_PUBLISHED',403)}
+    }
     await permit(token,row.trip_id,'review.read',p);
     return projection(row);
    })
@@ -99,7 +109,7 @@ export function createReviewService({pool,authenticator,clock=()=>Math.floor(Dat
     const trip=await tripRow(c,tripId,p);
     await enforceFraudHold(c,tripId,now());
     if(trip.state!=='COMPLETED'||subject(trip,role)!==targetId)fail('REVIEW_SCOPE_DENIED',403);
-    const q=await c.query("SELECT count(*)::integer AS count,coalesce(sum(rating),0)::integer AS total FROM liftd.trip_reviews WHERE subject_role=$1 AND subject_id=$2 AND moderation='APPROVED'",[role,targetId]);
+    const q=await c.query(reputationOutbox?"SELECT count(*)::integer AS count,coalesce(sum(r.rating),0)::integer AS total FROM liftd.trip_reviews r JOIN liftd.reputation_outbox o ON o.review_id=r.review_id AND o.source_revision=r.revision WHERE r.subject_role=$1 AND r.subject_id=$2 AND r.moderation='APPROVED' AND o.status='acknowledged' AND o.receipt->>'status'='ACTIVE'":"SELECT count(*)::integer AS count,coalesce(sum(rating),0)::integer AS total FROM liftd.trip_reviews WHERE subject_role=$1 AND subject_id=$2 AND moderation='APPROVED'",[role,targetId]);
     await permit(token,tripId,'review.reputation',p);
     return Object.freeze({subjectRole:role,subjectId:targetId,approvedCount:q.rows[0].count,approvedRatingTotal:q.rows[0].total,transportEligible:null,eligibilityAuthority:'independent'});
    })

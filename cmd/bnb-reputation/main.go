@@ -40,9 +40,14 @@ func run()error{
  transport:=http.DefaultTransport.(*http.Transport).Clone()
  transport.TLSClientConfig=&tls.Config{MinVersion:tls.VersionTLS12,RootCAs:roots}
  client:=&http.Client{Transport:transport,Timeout:15*time.Second}
- runtime,err:=bnbbridge.OpenRuntime(cfg,client,bnbbridge.Credentials{Identity:credential("REPUTATION_IDENTITY_TOKEN_FILE"),Trust:credential("REPUTATION_TRUST_TOKEN_FILE"),Reputation:credential("REPUTATION_PROOF_TOKEN_FILE")});if err!=nil{return err}
+ runtime,err:=bnbbridge.OpenRuntime(cfg,client,bnbbridge.Credentials{Identity:credential("REPUTATION_IDENTITY_TOKEN_FILE"),Trust:credential("REPUTATION_TRUST_TOKEN_FILE"),Reputation:credential("REPUTATION_PROOF_TOKEN_FILE"),Liftd:credential("REPUTATION_LIFTD_CALLBACK_TOKEN_FILE"),LiftdIdentity:credential("REPUTATION_LIFTD_IDENTITY_TOKEN_FILE")});if err!=nil{return err}
  token,err:=credential("REPUTATION_SERVICE_TOKEN_FILE")(context.Background());if err!=nil{return err}
  handler,err:=bnbbridge.OperationalHandler(runtime,token);if err!=nil{return err}
+ if cfg.LiftdURL!=""{
+  liftdToken,e:=credential("REPUTATION_LIFTD_SERVICE_TOKEN_FILE")(context.Background());if e!=nil||liftdToken==token{return errors.New("distinct LIFTd owner credential required")}
+  seed,e:=read("REPUTATION_LIFTD_SIGNING_SEED_FILE");if e!=nil{return e}
+  h,e:=bnbbridge.LiftdHandler(runtime,liftdToken,seed);if e!=nil{return e};mux:=http.NewServeMux();mux.Handle("/v1/internal/liftd/",h);mux.Handle("/",handler);handler=mux
+ }
  cert,key:=os.Getenv("REPUTATION_TLS_CERT_FILE"),os.Getenv("REPUTATION_TLS_KEY_FILE")
  if cert==""||key==""{return errors.New("TLS credentials required")}
  address:=os.Getenv("REPUTATION_LISTEN");if address==""{address=":8443"}

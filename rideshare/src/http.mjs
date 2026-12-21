@@ -26,7 +26,7 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       const fraud=new RegExp('^/v1/rideshare/fraud/cases/([A-Za-z0-9_-]{1,128})(?:/(hold|clear|release|appeal|close))?' + String.fromCharCode(36)).exec(url.pathname);
       const review=new RegExp('^/v1/rideshare/reviews/([A-Za-z0-9_-]{1,128})(?:/(approve|hide|reject))?' + String.fromCharCode(36)).exec(url.pathname);
       const reputation=new RegExp('^/v1/rideshare/trips/([A-Za-z0-9_-]{1,128})/reputation/(rider|driver)/([A-Za-z0-9_-]{1,128})' + String.fromCharCode(36)).exec(url.pathname);
-      const support=new RegExp('^/v1/rideshare/support/cases/([A-Za-z0-9_-]{1,128})(?:/(evidence|escalate|decide|appeal|close))?' + String.fromCharCode(36)).exec(url.pathname);
+      const support=new RegExp('^/v1/rideshare/support/cases/([A-Za-z0-9_-]{1,128})(?:/(evidence|escalate|decide|appeal|close|arbitrationPrepare|arbitrationSync|arbitrationRead|arbitrationEvidence|arbitrationAppeal))?' + String.fromCharCode(36)).exec(url.pathname);
       const safety=/^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/safety(?:\/(report|resolve|case))?$/.exec(url.pathname);
       const payment=/^\/v1\/rideshare\/trips\/([A-Za-z0-9_-]{1,128})\/payments(?:\/(prepare|consent|reconcile|plan|reserve|operation))?$/.exec(url.pathname);
       const statement=/^\/v1\/rideshare\/drivers\/([A-Za-z0-9_-]{1,128})\/statements\/([A-Za-z0-9_-]{1,128})$/.exec(url.pathname);
@@ -72,6 +72,9 @@ export function createHttpHandler(service, locationService, dispatchAdapter, quo
       if(reputation)return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(review&&request.method==='GET'&&!review[2])return reply(200,await reviewService.read(token,review[1]));
       if(review&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
+      if(support&&support[2]?.startsWith('arbitration')&&typeof supportCaseService[support[2]]!=='function')return reply(503,{error:'ARBITRATION_UNAVAILABLE'});
+      if(support&&request.method==='GET'&&support[2]==='arbitrationRead')return reply(200,await supportCaseService.arbitrationRead(token,support[1]));
+      if(support&&support[2]==='arbitrationRead')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(support&&request.method==='GET'&&!support[2])return reply(200,await supportCaseService.read(token,support[1]));
       if(support&&request.method!=='POST')return reply(405,{error:'METHOD_NOT_ALLOWED'});
       if(travelHandoff&&request.method==='GET'&&travelHandoff[2])return reply(200,await travelHandoffService.verify(token,travelHandoff[1],travelHandoff[2]));

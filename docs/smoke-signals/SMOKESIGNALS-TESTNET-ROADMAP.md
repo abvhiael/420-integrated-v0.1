@@ -38,3 +38,12 @@ SS-11 repository qualification is closed upon authorized merge on 2026-12-22. Th
 | SS-20-ATTENTION-03 — Legal and live activation approval | Independently approved lawful advertiser, adult audience verification, privacy/disclosure policy, permitted creative, operator review procedure, actual rates and sponsor funds, production verification before enabling advertising. |
 
 Preserve local qualification; execute only operational acceptance and genuinely affected regressions. [Permanent final local evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/9d066e5d254a88bdf2759a169b20215039b64648/qualification/2815dc0a7fb204c665277f503d579aa03d05a5a6/ss11-final-evidence). No automatic campaign activation.
+
+## SS-19/SS-20 — Mandatory SS-12 operational commercial acceptance
+
+SS-12 repository qualification is complete on disposable infrastructure; retain the existing mandatory operational gates, without repeating qualified repository tests.
+
+| Operational dependency | Required acceptance |
+| --- | --- |
+| SS-19 — Real commercial service bindings | Independently approved deployed chain, registry and Pay contract identities, verified TLS service/identity connections, current real Wallet ownership and approved merchant identity. Qualify actual authorized sponsor invitation and creator acceptance, tips, subscriptions, canonical receipts/refunds, expiry, recovery and reorg reconciliation using approved testnet funding. Fixture Wallet links and disposable chain transactions do not constitute operational acceptance. |
+| SS-20 — Commercial activation approval | Independent production, legal/privacy/advertiser and commercial-policy approval, authorized funding and live verification before enabling payment or sponsored commercial activity. No local analytics or balances authorize settlement. |

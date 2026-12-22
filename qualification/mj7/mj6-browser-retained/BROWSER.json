@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "scenarios": [
+    "public discovery, admission, computer seats and readiness"
+  ],
+  "errors": [],
+  "externalRequests": 0
+}

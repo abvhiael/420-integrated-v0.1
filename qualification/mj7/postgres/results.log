@@ -1,0 +1,24 @@
+=== RUN   TestMJ6AuthenticatedMatrix
+=== RUN   TestMJ6AuthenticatedMatrix/4human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=4 bots=0 humanCommands=36 computerCommands=0 claimWindows=21
+=== RUN   TestMJ6AuthenticatedMatrix/3human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=3 bots=1 humanCommands=27 computerCommands=9 claimWindows=21
+=== RUN   TestMJ6AuthenticatedMatrix/2human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=2 bots=2 humanCommands=20 computerCommands=16 claimWindows=22
+=== RUN   TestMJ6AuthenticatedMatrix/1human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=1 bots=3 humanCommands=9 computerCommands=27 claimWindows=23
+--- PASS: TestMJ6AuthenticatedMatrix (4.22s)
+    --- PASS: TestMJ6AuthenticatedMatrix/4human (0.97s)
+    --- PASS: TestMJ6AuthenticatedMatrix/3human (0.97s)
+    --- PASS: TestMJ6AuthenticatedMatrix/2human (0.98s)
+    --- PASS: TestMJ6AuthenticatedMatrix/1human (1.18s)
+=== RUN   TestMJ7RoomChatRematch
+    mj7_integration_test.go:67: MJ7 ROOM CHAT REMATCH PASS
+--- PASS: TestMJ7RoomChatRematch (0.24s)
+=== RUN   TestMJ7CompleteStatistics
+    mj7_integration_test.go:77: MJ7 COMPLETED HISTORY PASS hands=31 handWins=4 draws=5
+--- PASS: TestMJ7CompleteStatistics (389.84s)
+=== RUN   TestMJ7StatisticsClassification
+--- PASS: TestMJ7StatisticsClassification (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	395.309s

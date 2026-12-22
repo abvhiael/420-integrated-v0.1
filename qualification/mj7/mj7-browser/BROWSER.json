@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "public discovery, admission, computer seats and readiness",
+    "avatar selection and persistent room chat",
+    "authenticated match navigation, chat and refresh",
+    "outsider denied private match",
+    "unanimous abandonment and consented fresh rematch"
+  ],
+  "errors": [],
+  "externalRequests": 0
+}

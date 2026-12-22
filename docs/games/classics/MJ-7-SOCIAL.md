@@ -1,0 +1,11 @@
+# MJ-7 — Rooms, chat, history and rematches
+
+**CLOSED — repository-qualified and permanently archived.**
+
+Reuse the existing four-seat public/private room, mutual-friend invite, block, rate-limit and room chat authority. Ready means all four seats are admitted humans or configured bots, as frozen in MJ-6; no client can add or replace active seats. A disconnected human may resume the original seat; only claim deadlines expire. Explicit abandonment requires every original human's consent, preserves the canonical engine and append-only settlement records, ends scheduled work without assigning a winner, and permits a new consent-based rematch. No automated seat takeover. Rematches use one private lobby per terminal source match, preserve the original roster and difficulty, require new human consent, and start a fresh secure match. Declining cancels the rematch lobby rather than allowing substitution. Statistics count terminal completed matches only for wins/losses/draws; tied top scores are draws; abandoned matches are tracked separately. Special-hand counts derive from canonical matched limits and the frozen special-hand award catalogue, deduplicated per winning hand, including Green Goddess. The optional shared achievement award is not activated here; statistics remain independent of economic rewards. No replay of concealed holdings is exposed.
+
+Production activation remains gated. Optional achievement integration not claimed. Final qualification and archival complete. No production deployment or live activation claimed.
+
+## Final acceptance
+
+Compilation preflight, authenticated PostgreSQL lifecycle and statistics (31 hands), 17 retained frontend tests, publication checks, four MJ-6 browser regression scenarios and all five final MJ-7 Chromium scenarios passed. Qualified candidate `fc3ea4ab6105070b5a5e5d5ca1fffdf74148a3df`. Five original artifact member sets and 19 internal SHA-256 checksums verified on independent repository readback in run [51167696207](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51167696207). Original ZIP digests pinned; mixed-result artifacts retained only for passing components. [Permanent evidence](../../../qualification/mj7/). Production activation separately gated.

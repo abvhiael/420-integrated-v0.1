@@ -1,0 +1,68 @@
+name: MJ-7 permanent evidence transfer and readback
+on:
+  push:
+    branches: [feat/mahjong-mj7-social]
+    paths: ['.github/workflows/mj7-evidence-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50996974567
+          artifact-ids: 17521746507
+          path: qualification/mj7/frontend-retained
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51141454739
+          artifact-ids: 17582757700
+          path: qualification/mj7/preflight
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51141454739
+          artifact-ids: 17584035425
+          path: qualification/mj7/postgres
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51141454739
+          artifact-ids: 17586516213
+          path: qualification/mj7/mj6-browser-retained
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51165420787
+          artifact-ids: 17593921025
+          path: qualification/mj7/mj7-browser
+          merge-multiple: true
+      - name: Verify downloaded members against independently pinned digests
+        run: python3 qualification/mj7/verify.py
+      - name: Commit permanent evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/mj7
+          git commit -m 'MJ-7 preserve verified original evidence members [skip ci]'
+          git push origin HEAD:refs/heads/feat/mahjong-mj7-social
+      - name: Independent repository readback
+        run: |
+          git fetch origin refs/heads/feat/mahjong-mj7-social
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/mj7-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/mj7-readback"
+          python3 qualification/mj7/verify.py
+          git diff --exit-code fc3ea4ab6105070b5a5e5d5ca1fffdf74148a3df HEAD -- bong-goggles services/bong-goggles-account-social deployments/bong-goggles-mahjong

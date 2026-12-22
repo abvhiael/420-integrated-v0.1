@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 17504325556,
+      "name": "ss07-engine-evidence",
+      "size_in_bytes": 1149,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17504325556",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17504325556/zip",
+      "expired": false,
+      "created_at": "2026-12-22T02:34:12Z",
+      "expires_at": "2026-12-29T02:31:53Z",
+      "updated_at": "2026-12-22T02:34:12Z",
+      "digest": "sha256:15df040d8c4f812bd27ffaae30fd666a5b94e8a040e30223ae44ee85f9116527",
+      "workflow_run": {
+        "id": 50954808143,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "qualification/ss07-database-correction",
+        "head_sha": "d00ef93385d76b19786cb50a3d281dfc38975627"
+      }
+    }
+  ]
+}

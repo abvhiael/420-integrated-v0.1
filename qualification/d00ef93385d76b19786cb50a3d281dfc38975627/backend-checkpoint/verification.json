@@ -1,0 +1,17 @@
+{
+  "qualified_head": "d00ef93385d76b19786cb50a3d281dfc38975627",
+  "status": "PARTIAL",
+  "backend_tests": 19,
+  "original_engine_artifact": {
+    "id": 17504325556,
+    "sha256": "15df040d8c4f812bd27ffaae30fd666a5b94e8a040e30223ae44ee85f9116527",
+    "git_blob": "0cff5ebd3f0188704527781c554ae3541612ed76",
+    "size": 1149,
+    "internal_checksums": 3
+  },
+  "preserved_pass_job": 157300838037,
+  "corrected_pass_job": 157302771315,
+  "browser": "not included in backend checkpoint",
+  "canonical_storage": "open",
+  "scope": "Original engine ZIP; decoded GitHub job logs and checkpoint receipts. No application qualification executed by archive."
+}

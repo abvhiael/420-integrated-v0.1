@@ -11,6 +11,7 @@ import (
  "time"
 
  "github.com/420integrated/420-integrated/genesis/svc2/sdk"
+ "github.com/420integrated/420-integrated/location/doobrpresence"
 )
 
 // PublicDeploymentConfig deliberately does not authorize private Travel routes.
@@ -18,6 +19,8 @@ import (
 type PublicDeploymentConfig struct {
  PublicServiceURL string
  Strict bool
+ // Server-owned, verified off-chain informational source only.
+ DOOBrRegional *doobrpresence.Reader
 }
 
 func (c PublicDeploymentConfig) Validate() error {
@@ -37,9 +40,9 @@ func (c PublicDeploymentConfig) Validate() error {
 func NewPublicDeploymentHandler(c PublicDeploymentConfig)(http.Handler,error){
  if err:=c.Validate();err!=nil{return nil,err}
  raw:=strings.TrimSpace(c.PublicServiceURL)
- if raw=="" {return withBnBAccommodations(WithPublicReadiness(WithPublicJSON(HandlerWithNearbyMap(nil),nil),nil)),nil}
+ if raw=="" {return WithDOOBrCoverage(withBnBAccommodations(WithPublicReadiness(WithPublicJSON(HandlerWithNearbyMap(nil),nil),nil)),c.DOOBrRegional),nil}
  reader:=sdk.Client{BaseURL:raw,HTTP:&http.Client{Timeout:4*time.Second}}
- return withBnBAccommodations(WithPublicReadiness(WithPublicJSON(HandlerWithNearbyMap(reader),reader),reader)),nil
+ return WithDOOBrCoverage(withBnBAccommodations(WithPublicReadiness(WithPublicJSON(HandlerWithNearbyMap(reader),reader),reader)),c.DOOBrRegional),nil
 }
 
 // WithPublicReadiness probes the actual public projection on every readiness

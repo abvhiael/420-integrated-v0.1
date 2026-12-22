@@ -87,8 +87,10 @@ func(h *Handler) removeUpload(ctx context.Context,actor,id string)error{
 func pngBytes(im image.Image,limit int)([]byte,error){
  var out cappedBuffer;out.limit=limit;if e:=png.Encode(&out,im);e!=nil{return nil,ErrSignalInput};return out.Bytes(),nil
 }
-type cappedBuffer struct{bytes.Buffer;limit int}
-func(b *cappedBuffer)Write(p []byte)(int,error){if len(p)>b.limit-b.Len(){return 0,io.ErrShortWrite};return b.Buffer.Write(p)}
+type cappedBuffer struct{buf bytes.Buffer;limit int}
+func(b *cappedBuffer)Len()int{return b.buf.Len()}
+func(b *cappedBuffer)Bytes()[]byte{return b.buf.Bytes()}
+func(b *cappedBuffer)Write(p []byte)(int,error){if len(p)>b.limit-b.Len(){return 0,io.ErrShortWrite};return b.buf.Write(p)}
 func thumbImage(im image.Image)([]byte,error){
  b:=im.Bounds();w,h:=b.Dx(),b.Dy();if w<1||h<1{return nil,ErrSignalInput}
  nw,nh:=w,h;if w>320||h>320{if w>=h{nw=320;nh=h*320/w}else{nh=320;nw=w*320/h};if nw<1{nw=1};if nh<1{nh=1}}
@@ -139,6 +141,7 @@ func mediaExec(ctx context.Context,raw []byte,limit int,name string,args ...stri
 }
 type videoInfo struct{Streams []struct{CodecType string `json:"codec_type"`;Width,Height int;Duration string};Format struct{Duration string}}
 func sanitizeVideo(ctx context.Context,raw []byte)([]byte,[]byte,error){
+ ctx,cancel:=context.WithTimeout(ctx,25*time.Second);defer cancel()
  if len(raw)<12||string(raw[4:8])!="ftyp"{return nil,nil,ErrSignalInput}
  if e:=(mediasecurity.ContentPolicy{MaxUploadBytes:MaxRichBytes}).Validate("video/mp4",uint64(len(raw)));e!=nil{return nil,nil,ErrSignalInput}
  probe,e:=mediaExec(ctx,raw,65536,"ffprobe","-v","error","-max_alloc","67108864","-protocol_whitelist","pipe","-f","mov","-show_entries","stream=codec_type,width,height,duration:format=duration","-of","json","pipe:0");if e!=nil{return nil,nil,e}
@@ -147,7 +150,7 @@ func sanitizeVideo(ctx context.Context,raw []byte)([]byte,[]byte,error){
  for _,s:=range info.Streams{switch s.CodecType{case "video":video++;if s.Width<1||s.Height<1||s.Width>1920||s.Height>1080{return nil,nil,ErrSignalInput};case "audio":audio++;default:return nil,nil,ErrSignalInput}}
  if video!=1||audio>1{return nil,nil,ErrSignalInput}
  var dur float64;if e=json.Unmarshal([]byte(info.Format.Duration),&dur);e!=nil||dur<=0||dur>30{return nil,nil,ErrSignalInput}
- common:=[]string{"-nostdin","-v","error","-max_alloc","67108864","-protocol_whitelist","pipe","-threads","1","-f","mov","-i","pipe:0"}
+ common:=[]string{"-nostdin","-v","error","-max_alloc","67108864","-protocol_whitelist","pipe","-filter_threads","1","-filter_complex_threads","1","-threads","1","-f","mov","-i","pipe:0"}
  args:=append(append([]string{},common...),"-map","0:v:0","-map","0:a:0?","-map_metadata","-1","-map_chapters","-1","-sn","-dn","-t","30","-vf","scale=720:720:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1","-r","24","-c:v","libx264","-threads","1","-preset","veryfast","-pix_fmt","yuv420p","-b:v","1600k","-maxrate","1800k","-bufsize","3600k","-c:a","aac","-b:a","96k","-movflags","frag_keyframe+empty_moov+default_base_moof","-f","mp4","pipe:1")
  body,e:=mediaExec(ctx,raw,MaxRichBytes,"ffmpeg",args...);if e!=nil||len(body)<12{return nil,nil,ErrSignalInput}
  args=append(append([]string{},common...),"-map","0:v:0","-frames:v","1","-vf","scale=320:320:force_original_aspect_ratio=decrease","-threads","1","-c:v","png","-f","image2pipe","pipe:1")

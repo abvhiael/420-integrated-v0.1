@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS smoke_signals.rich_uploads(
  content bytea, thumbnail bytea, content_sha text, thumbnail_sha text,
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  CHECK(octet_length(received)<=expected_size),
- CHECK(content IS NULL OR (octet_length(content)<=12582912 AND thumbnail IS NOT NULL AND octet_length(thumbnail)<=2097152 AND content_sha ~ '^[0-9a-f]{64}))
+ CHECK(content IS NULL OR (octet_length(content)<=12582912 AND thumbnail IS NOT NULL AND octet_length(thumbnail)<=2097152 AND content_sha IS NOT NULL AND thumbnail_sha IS NOT NULL AND content_sha ~ '^[0-9a-f]{64}))
 );
 CREATE INDEX IF NOT EXISTS ss_rich_upload_publication ON smoke_signals.rich_uploads(publication_id,created_at,id);
 CREATE TABLE IF NOT EXISTS smoke_signals.poll_votes(

@@ -1,2 +1,0 @@
--r requirements.txt
-pycryptodome>=3.21,<4

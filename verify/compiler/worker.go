@@ -35,6 +35,8 @@ type BuildEvidence struct {
 	RuntimeBytecode  string          `json:"runtimeBytecode,omitempty"`
 	CreationBytecode string          `json:"creationBytecode,omitempty"`
 	HasImmutables    bool            `json:"hasImmutables"`
+	// New evidence may opt into bounded, pure constructor replay. Absent on old records.
+	ImmutableConstructorReplay bool `json:"immutableConstructorReplay,omitempty"`
 	CompilerOutput   json.RawMessage `json:"compilerOutput"`
 }
 
@@ -186,6 +188,7 @@ func (w *Worker) Compile(ctx context.Context, s submission.Submission) (BuildEvi
 		RuntimeBytecode:  runtimeCode,
 		CreationBytecode: creationCode,
 		HasImmutables:    hasImmutables,
+		ImmutableConstructorReplay: hasImmutables,
 		CompilerOutput:   append(json.RawMessage(nil), output...),
 	}, nil
 }

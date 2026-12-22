@@ -1,5 +1,10 @@
 name: MJ-3.6 isolated cannabis lifecycle qualification
 on:
+  push:
+    branches:
+      - 'qualification/mj36-isolated-20261222'
+    paths:
+      - '.github/workflows/mj36-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,168 @@
+name: MJ-6 isolated authoritative Mahjong and recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7314397fb463b4445e1e86122d2fbf5f36f109e1
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and frozen dependencies
+        run: |
+          mkdir -p qualification/mj6
+          test "$(git rev-parse HEAD)" = '7314397fb463b4445e1e86122d2fbf5f36f109e1'
+          git diff --exit-code dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b HEAD -- docs/games/classics/mahjong qualification/mj1 qualification/mj2 qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 qualification/mj4 qualification/mj5 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall/{wall,hand,score,match,parity}.go
+          node -e "const p=require('./qualification/mj5/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED')process.exit(1)"
+          (go version; node --version) > qualification/mj6/TOOLCHAIN.txt
+      - name: Verify restored frozen match traces, per-seat privacy and legal server AI
+        run: |
+          set -euo pipefail
+          go test -count=1 -timeout=8m -v ./services/bong-goggles-account-social/mahjongwall -run '^TestMJ6RestoreAndProjection$' | tee qualification/mj6/engine.log
+          grep -F 'MJ6 RESTORE PASS states=310 projections=1240' qualification/mj6/engine.log
+          go test -count=1 ./cmd/bong-goggles-social -run '^$' | tee qualification/mj6/service-compile.log
+          node --test bong-goggles/web/test/mahjong-tabletop.test.js | tee qualification/mj6/tabletop.tap
+          grep -q '# fail 0' qualification/mj6/tabletop.tap
+      - name: Checksum engine evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj6
+          cd qualification/mj6
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj6-engine
+          path: qualification/mj6/
+          if-no-files-found: error
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj6
+          POSTGRES_PASSWORD: mj6_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U mj6 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj6:mj6_ci@localhost:5432/account420_test?sslmode=disable
+      MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7314397fb463b4445e1e86122d2fbf5f36f109e1
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and frozen dependencies
+        run: |
+          mkdir -p qualification/mj6
+          test "$(git rev-parse HEAD)" = '7314397fb463b4445e1e86122d2fbf5f36f109e1'
+          git diff --exit-code dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b HEAD -- docs/games/classics/mahjong qualification/mj1 qualification/mj2 qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 qualification/mj4 qualification/mj5 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall/{wall,hand,score,match,parity}.go
+          node -e "const p=require('./qualification/mj5/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED')process.exit(1)"
+          (go version; node --version) > qualification/mj6/TOOLCHAIN.txt
+      - name: Install pinned publication and browser dependencies
+        working-directory: bong-goggles/web
+        run: npm install --no-audit --no-fund --no-save --package-lock=false sharp@0.35.6 playwright@1.56.1
+      - name: Build and qualify actual publication
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm run build | tee ../../qualification/mj6/build.log
+          node scripts/qualify-web.mjs | tee ../../qualification/mj6/publication.log
+          cmp core/mahjong-network.js dist/core/mahjong-network.js
+          cmp core/mahjong-local-ui.js dist/core/mahjong-local-ui.js
+          cmp core/mahjong-tabletop.js dist/core/mahjong-tabletop.js
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: npx playwright install --with-deps chromium
+      - name: Qualify authenticated four-seat matrix, complete match, restart, grants and browser
+        run: |
+          set -euo pipefail
+          go test -count=1 -tags account420_integration -timeout=32m -v ./services/bong-goggles-account-social -run '^TestMJ6(AuthenticatedMatrix|ColdRecovery|SettlementAndComputerRecovery|RestrictedGrants|AuthenticatedBrowser)$' | tee qualification/mj6/integration.log
+          test "$(grep -c 'MJ6 MATRIX PASS humans=' qualification/mj6/integration.log)" = 4
+          grep -F 'MJ6 COLD RECOVERY PASS' qualification/mj6/integration.log
+          grep -E 'MJ6 SETTLEMENT PASS .*rotations=16' qualification/mj6/integration.log
+          grep -F 'MJ6 GRANTS PASS' qualification/mj6/integration.log
+          grep -F 'MJ6 BROWSER PASS scenarios=4' qualification/mj6/integration.log
+      - name: Checksum integration evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj6
+          cd qualification/mj6
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj6-integration
+          path: qualification/mj6/
+          if-no-files-found: error
+  archive:
+    needs: [engine, integration]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj6-engine
+          path: qualification/mj6/engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj6-integration
+          path: qualification/mj6/integration
+      - name: Independently verify qualification
+        working-directory: qualification/mj6
+        run: |
+          set -euo pipefail
+          (cd engine && sha256sum -c SHA256SUMS)
+          (cd integration && sha256sum -c SHA256SUMS)
+          grep -F 'MJ6 RESTORE PASS states=310 projections=1240' engine/engine.log
+          grep -q '# fail 0' engine/tabletop.tap
+          grep -F 'BG-19.13 static build gates passed' integration/publication.log
+          test "$(grep -c 'MJ6 MATRIX PASS humans=' integration/integration.log)" = 4
+          grep -F 'MJ6 COLD RECOVERY PASS' integration/integration.log
+          grep -E 'MJ6 SETTLEMENT PASS .*rotations=16' integration/integration.log
+          grep -F 'MJ6 GRANTS PASS' integration/integration.log
+          node -e "const fs=require('fs'),b=require('./integration/BROWSER.json');if(b.status!=='PASS'||b.scenarios.length!==4||b.externalRequests||b.errors.length||b.revision!==2)process.exit(1);fs.writeFileSync('FINAL-QUALIFICATION.json',JSON.stringify({status:'PASS',candidate:'7314397fb463b4445e1e86122d2fbf5f36f109e1',baseline:'dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b',rulesetBlob:'d93a159a74e08ced2f2595b3838f1f449df022a3',run:'${{ github.run_id }}',restoredStates:310,privateProjections:1240,seatConfigurations:4,fullMatchRotations:16,browser:b,coldRestart:'PASS',leastPrivilege:'PASS',publication:'PASS'},null,2)+'\n')"
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Permanently archive and independently read back
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj6
+          git commit -m 'Archive independently verified MJ-6 qualification evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj6-isolated-20261222
+          git fetch origin refs/heads/qualification/mj6-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj6 && sha256sum -c SHA256SUMS)
+          echo "MJ-6 archive commit: $archive_sha"

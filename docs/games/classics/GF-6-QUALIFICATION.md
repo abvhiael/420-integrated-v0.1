@@ -1,9 +1,0 @@
-# GF-6 — Restricted authoritative multiplayer
-
-Status: implementation committed; final four-player Chromium acceptance pending. PR #1698 is open.
-
-## Architecture
-The account-social service owns room creation, membership, 2–4 seat configuration, best-of-one/three/five format, private server shuffle, journaled legal requests, transfers, Pond draws, book collection and match completion. Authenticated actions carry an idempotency request ID, expected sequence and rules revision. Only the viewer's hand is projected; public counts and books are shared. Browser-local play remains wallet-free. Online activation is restricted to the approved nonproduction configuration. Dedicated room chat and My Games use the authenticated service. No wagering, rewards or chain settlement is enabled.
-
-## Acceptance ledger
-Baseline 044e722db04463ff5bad7a7251dcf10baf2e09ca, workflow [49845832593](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/49845832593): backend PASS; PostgreSQL 9/9; Chromium 2/3 (two- and three-player complete mixed matches). Four-player case timed out; its original driver always selected the first rank and first nonempty opponent, which can repeatedly miss in an exhausted Pond. The corrected acceptance driver fairly cycles legal requests using only seat-private and public information, and records sanitized progress on timeout. Actual four-player completion must still be demonstrated. Production bot and rules semantics unchanged by this driver correction. All 53 baseline successes and 118 prior successful workflow results retained. Initial evidence artifact 17024013132, SHA-256 41f46533d9228e113527c8bab3dda9e7bf8497994be6ae30f10398e382a915f2, archived in Library as GF-6-PR1698-initial-acceptance.zip. Targeted recovery runs only the four-player browser scenario, retaining previous PostgreSQL and browser evidence. Final evidence and merge status must be reconciled once passing results are obtained.

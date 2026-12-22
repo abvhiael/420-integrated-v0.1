@@ -4,6 +4,12 @@ import "../../../contracts/src/smoke-signals/SmokeSignalsRewardsAdapter420.sol";
 import "../../../contracts/src/system/CapabilityRegistry420.sol";
 import "../../../contracts/src/rewards/RewardIds420.sol";
 contract LocalLegacyPublisher {}
+// Separate deployment factory keeps the disposable fixture below EIP-3860.
+contract SS10GateFactory {
+ function deploy(address governance,address registry,address distributor) external returns(OriginalWorkAdmission420){
+  return new OriginalWorkAdmission420(governance,registry,distributor,[uint256(0.001 ether),0.002 ether,0.005 ether,0.0025 ether],[uint256(0.005 ether),0.05 ether,4.2 ether,0.1 ether]);
+ }
+}
 /// Disposable Anvil-only fixture. No production deployment or authority.
 contract SS10ProjectionFixture {
  CapabilityRegistry420 public caps;
@@ -17,14 +23,14 @@ contract SS10ProjectionFixture {
  bytes32 public constant manifest=keccak256("SS10 isolated fixture history");
  bytes32 public campaign;
  bytes32 public reward;
- constructor() payable {
+ constructor(SS10GateFactory factory) payable {
   require(msg.value==0.05 ether);
   caps=new CapabilityRegistry420();caps.registerProtocolComponent(RewardIds420.COMPONENT_REWARDS,address(this));auth=new RewardAuthorization420(address(caps));
   registry=new ContributionRegistry420(address(auth));campaigns=new RewardCampaignRegistry420();pool=new RewardPool420(address(auth));
   distributor=new RewardDistributor420(address(registry),address(campaigns),address(pool),address(auth));
   grant(address(this),RewardIds420.ACTION_BIND_DISTRIBUTOR,auth.globalScope());pool.bindDistributor(address(distributor));
   grant(address(this),RewardIds420.ACTION_BIND_ORIGINAL_WORK,auth.globalScope());
-  gate=new OriginalWorkAdmission420(address(this),address(registry),address(distributor),[uint256(0.001 ether),0.002 ether,0.005 ether,0.0025 ether],[uint256(0.005 ether),0.05 ether,4.2 ether,0.1 ether]);
+  gate=factory.deploy(address(this),address(registry),address(distributor));
   adapter=new SmokeSignalsRewardsAdapter420(address(new SmokeSignalsContributionVerifier420(address(gate))));
   setup(OriginalWorkIds420.SS,address(adapter));setup(OriginalWorkIds420.BG,address(new LocalLegacyPublisher()));setup(OriginalWorkIds420.TOWN,address(new LocalLegacyPublisher()));
   grant(address(this),RewardIds420.ACTION_REVIEW_ORIGINAL_WORK,auth.scopeForApp(OriginalWorkIds420.SS));

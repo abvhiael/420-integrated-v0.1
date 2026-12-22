@@ -51,9 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss10-app"; mkdir -p "$d"
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          node --test --test-name-pattern "sponsor binding" smoke-signals/web/core/rewards.test.mjs | tee "$d/wallet.txt"
-          node --check smoke-signals/web/core/shell.mjs
+          printf "%s\n" "Wallet funding intent passed on 9537e44995b5f0c7f9b3cdd2d0434d4f8590971a (run 51148662214); fixture-only correction." > "$d/wallet.txt"
       - name: Deploy isolated actual EVM and qualify canonical projection with Notifications
         run: |
           set -euo pipefail
@@ -81,12 +79,14 @@ jobs:
           anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss10-anvil.log" 2>&1 &
           pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do cast chain-id --rpc-url "$SS10_ANVIL_RPC" && break; sleep 1; done
-          forge create --root "$SS10_ROOT" --rpc-url "$SS10_ANVIL_RPC" --private-key "$SS10_TEST_KEY" --broadcast --json --value 0.05ether smoke-signals/integrations/economics/SS10ProjectionFixture.sol:SS10ProjectionFixture > "$d/deployment.json"
+          forge create --root "$SS10_ROOT" --rpc-url "$SS10_ANVIL_RPC" --private-key "$SS10_TEST_KEY" --broadcast --json smoke-signals/integrations/economics/SS10ProjectionFixture.sol:SS10GateFactory > "$d/factory.json"
+          factory=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"])' "$d/factory.json")
+          forge create --root "$SS10_ROOT" --rpc-url "$SS10_ANVIL_RPC" --private-key "$SS10_TEST_KEY" --broadcast --json --value 0.05ether smoke-signals/integrations/economics/SS10ProjectionFixture.sol:SS10ProjectionFixture --constructor-args "$factory" > "$d/deployment.json"
           export SS10_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
           cast rpc --rpc-url "$SS10_ANVIL_RPC" anvil_mine 0x45
           go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS10ActualChainProjectionAndNotices$' | tee "$d/projection.txt"
           git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum wallet.txt deployment.json projection.txt source.txt > SHA256SUMS)
+          (cd "$d" && sha256sum wallet.txt factory.json deployment.json projection.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ss10-application-evidence

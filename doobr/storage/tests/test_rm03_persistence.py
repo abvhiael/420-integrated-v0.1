@@ -149,7 +149,7 @@ class RM03(unittest.TestCase):
     def test_04_concurrent_replay_and_command_atomicity(self):
         ledger=PostgresReplayLedger(self.connect)
         def record(_):
-            return ledger.record_once(tenant_id=T,device_id=DEVICE,command_id=COMMAND,kind="REFRESH_STATUS",opaque_ref="opaque-test",at=STAMP)
+            return ledger.record_once(tenant_id=T,device_id=DEVICE,command_id=COMMAND,kind="REFRESH_STATUS",opaque_ref="18cfda61-4b4b-4f2a-b2bc-a6b10e304e23",at=STAMP)
         with ThreadPoolExecutor(max_workers=5) as pool:
             self.assertEqual(sum(pool.map(record,range(5))),1)
         def order(_):

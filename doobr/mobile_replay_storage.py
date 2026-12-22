@@ -4,6 +4,7 @@ Only canonical DOOBr and explicitly isolated staging schema are selectable.
 Database role must not own tables, inherit privileged roles or bypass RLS.
 """
 from .auth import Denied
+from .opaque_reference import opaque_reference
 SCHEMAS=frozenset(("doobr_private","doobr_staging"))
 class PostgresReplayLedger:
  def __init__(self,connect,*,schema="doobr_private"):
@@ -11,6 +12,7 @@ class PostgresReplayLedger:
   self.connect=connect
   self.table=schema+".mobile_replay_receipts"
  def record_once(self,*,tenant_id,device_id,command_id,kind,opaque_ref,at):
+  opaque_reference(opaque_ref)
   try:
    with self.connect() as db:
     with db.transaction():

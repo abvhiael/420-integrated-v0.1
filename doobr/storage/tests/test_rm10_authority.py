@@ -185,7 +185,7 @@ class Database(rm05.RM05):
     def casecall(self,action,role,**data):
         return self.call("/private/v1/cases/"+action,role,dict(case_id=self.case,event_id=rm05.uid(),**data))
     def propose(self,purpose="SAFETY_HOLD"):
-        self.assertEqual(self.casecall("propose","OPERATOR",purpose=purpose,proposal_ref="opaque-proposal",evidence_ref="opaque-evidence"),(200,{"status":"PENDING"}))
+        self.assertEqual(self.casecall("propose","OPERATOR",purpose=purpose,proposal_ref=rm05.uid(),evidence_ref=rm05.uid()),(200,{"status":"PENDING"}))
     def row(self):
         with self.connect() as db,db.cursor() as c:
             c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(self.t,))

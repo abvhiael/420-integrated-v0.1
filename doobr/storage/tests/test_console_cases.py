@@ -38,8 +38,8 @@ class TestCaseLedger(unittest.TestCase):
   db=DB([])
   with patch("doobr.console_cases.authorize",return_value=sess(A,"one","jti1")) as auth:
    self.assertEqual(propose_case(connect=lambda:db,issuer=None,store=None,token="request",
-    tenant_id=T,case_id=C,event_id=E,purpose="SAFETY_HOLD",proposal_ref="p1",
-    evidence_ref="signed",at=NOW),"PENDING")
+    tenant_id=T,case_id=C,event_id=E,purpose="SAFETY_HOLD",proposal_ref="18cfda61-4b4b-4f2a-b2bc-a6b10e304e23",
+    evidence_ref="de4ed1a2-43f0-4b73-90fe-e75362aac845",at=NOW),"PENDING")
    self.assertEqual(auth.call_args.kwargs["permission"].action,"PROPOSE_CASE")
    self.assertTrue(any("INSERT INTO doobr_private.console_cases" in sql for sql,_ in db.cur.sql))
    self.assertTrue(any("console_case_events" in sql for sql,_ in db.cur.sql))

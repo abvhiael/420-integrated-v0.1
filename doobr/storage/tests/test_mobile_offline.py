@@ -11,7 +11,7 @@ class Authority:
 class OfflineTests(unittest.TestCase):
  def queue(self):return OfflineQueue(tenant_id=T,device_id=D)
  def add(self,q,n=1,at=NOW):
-  return q.enqueue(command_id=f"00000000-0000-4000-8000-{n:012d}",kind="REFRESH_STATUS",opaque_ref="opaque0001",at=at)
+  return q.enqueue(command_id=f"00000000-0000-4000-8000-{n:012d}",kind="REFRESH_STATUS",opaque_ref="18cfda61-4b4b-4f2a-b2bc-a6b10e304e23",at=at)
  def test_reconnect_ignores_stale(self):
   q=self.queue();self.add(q,1);self.add(q,2,at=NOW-timedelta(minutes=6))
   ready=q.reconnect(issuer=Authority(),at=NOW)
@@ -20,7 +20,7 @@ class OfflineTests(unittest.TestCase):
   q=self.queue();self.add(q)
   with self.assertRaises(Denied):self.add(q)
   for kind in ("SEND_GPS","DELIVER","PAY","SIGN_CUSTODY","REDEEM","",None):
-   with self.assertRaises(Denied):q.enqueue(command_id=D,kind=kind,opaque_ref="opaque0001",at=NOW)
+   with self.assertRaises(Denied):q.enqueue(command_id=D,kind=kind,opaque_ref="18cfda61-4b4b-4f2a-b2bc-a6b10e304e23",at=NOW)
   with self.assertRaises(Denied):q.enqueue(command_id=D,kind="REFRESH_STATUS",opaque_ref="private address",at=NOW)
  def test_revocation_and_location_denial_erase(self):
   for operation in ("revoke","location_permission_failed"):

@@ -2075,13 +2075,13 @@
           },
           "proposal_ref": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 128
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
           },
           "evidence_ref": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 256
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
           }
         }
       },
@@ -2140,8 +2140,8 @@
                 },
                 "opaque_ref": {
                   "type": "string",
-                  "minLength": 8,
-                  "maxLength": 128
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
                 },
                 "created_at": {
                   "type": "string",

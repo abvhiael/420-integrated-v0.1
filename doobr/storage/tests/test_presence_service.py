@@ -21,7 +21,7 @@ class CourierPolicy:
  def required_credentials(self,*x):return frozenset({"IDENTITY","COURIER_AUTHORITY","TRAINING","VEHICLE"})
 class RegionPolicy:
  def verify(self,*,tenant_id,region_id,at):
-  return __import__("doobr.region_presence",fromlist=["RegionPolicy"]).RegionPolicy(region_id,True,"approved-version",at+timedelta(minutes=1),3,1)
+  return __import__("doobr.region_presence",fromlist=["RegionPolicy"]).RegionPolicy(region_id,True,"policy-v1",at+timedelta(minutes=1),3,1)
 class Cursor:
  rowcount=1
  def __enter__(self):return self
@@ -54,7 +54,7 @@ class Tests(unittest.TestCase):
   with self.assertRaises(Denied):ingest_presence(**{**args,"identity_issuer":Revoked()})
  def test_travel_maps_strict_schema(self):
   p=[Presence(T,"courier-"+str(i),R,1,N,True) for i in range(3)]
-  result=read_travel_maps_region(load_region=lambda **kw:("coarse-zone",p),
+  result=read_travel_maps_region(load_region=lambda **kw:("coarse-vancouver",p),
      tenant_id=T,region_id=R,policy_authority=RegionPolicy(),at=N)
   self.assertEqual(result["schema"],"doobr-region/v1")
   self.assertEqual(result["availability"],"AVAILABLE")

@@ -43,7 +43,7 @@ func(h *Handler) studioCollaborations(ctx context.Context,subject string)([]Stud
 func(h *Handler) studioHistory(ctx context.Context,subject string,b commerceBlock)([]CommerceState,error){
  rows,e:=h.db.QueryContext(ctx,"SELECT "+orderColumns+" FROM smoke_signals.studio_orders WHERE buyer=$1 OR seller=$1 ORDER BY created_at DESC LIMIT 100",subject);if e!=nil{return nil,e}
  orders:=[]StudioOrder{};for rows.Next(){o,e:=scanOrder(rows);if e!=nil{rows.Close();return nil,e};orders=append(orders,o)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
- out:=[]CommerceState{};for _,o:=range orders{v,e:=h.commerce.state(ctx,b,o);if e!=nil{return nil,e};v.Role="buyer";if o.Seller==subject{v.Role="seller"};out=append(out,v)}
+ out:=[]CommerceState{};for _,o:=range orders{v,e:=h.commerce.state(ctx,b,o);if e!=nil{v=CommerceState{ID:o.ID,Offer:o.Offer,Amount:o.Amount,State:"unverified",Cancelled:o.Cancelled,RefundDelivered:"0"};if o.Days==30{v.Kind="subscription"}else{v.Kind="tip"}};v.Role="buyer";if o.Seller==subject{v.Role="seller"};out=append(out,v)}
  if e=h.commerce.chain.unchanged(ctx,b.rewardBlock);e!=nil{return nil,e};return out,nil
 }
 func(h *Handler) createStudioOrder(ctx context.Context,subject,offer string)(StudioOrder,error){
@@ -76,12 +76,12 @@ func(h *Handler) premiumBody(ctx context.Context,subject,id string)(string,error
  rows,e:=h.db.QueryContext(ctx,"SELECT "+orderColumns+" FROM smoke_signals.studio_orders WHERE buyer=$1 AND offer_id=$2 AND payer=$3 AND term_days=30 AND created_at>clock_timestamp()-interval '32 days' ORDER BY created_at DESC LIMIT 160",subject,offer,wallet);if e!=nil{return "",e}
  orders:=[]StudioOrder{};for rows.Next(){o,e:=scanOrder(rows);if e!=nil{rows.Close();return "",e};orders=append(orders,o)};e=rows.Err();rows.Close();if e!=nil{return "",e}
  for _,o:=range orders{
-  v,e:=c.state(ctx,final,o);if e!=nil{return "",e};if v.State!="paid"||v.AccessUntil<=latest.Time{continue}
-  current,e:=c.state(ctx,latest,o);if e!=nil{return "",e};if current.State!="paid"||current.Payment!=v.Payment||current.AccessUntil!=v.AccessUntil{continue}
+  v,e:=c.state(ctx,final,o);if e!=nil{continue};if v.State!="paid"||v.AccessUntil<=latest.Time{continue}
+  current,e:=c.state(ctx,latest,o);if e!=nil{continue};if current.State!="paid"||current.Payment!=v.Payment||current.AccessUntil!=v.AccessUntil{continue}
   if c.chain.unchanged(ctx,final.rewardBlock)!=nil||c.chain.unchanged(ctx,latest.rewardBlock)!=nil{return "",ErrInvalid}
   // Recheck current app visibility and current linked Wallet after RPC work.
   var nowAllowed bool;e=h.db.QueryRowContext(ctx,`SELECT x.enabled AND p.status='active' AND p.public AND NOT smoke_signals.is_blocked(o.creator,$2) FROM smoke_signals.studio_premium x JOIN smoke_signals.studio_offers o ON o.id=x.offer_id JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&nowAllowed);if e!=nil||!nowAllowed{return "",ErrSignalForbidden}
-  w,e:=c.wallet(ctx,subject);if e!=nil||w!=wallet{return "",ErrSignalForbidden}
+  w,e:=c.wallet(ctx,subject);if e!=nil||w!=wallet||activeNoticeSubject(ctx,h.db,subject)!=nil{return "",ErrSignalForbidden}
   return body,nil
  };return "",ErrSignalForbidden
 }
@@ -102,8 +102,8 @@ func(h *Handler) serveCommerce(w http.ResponseWriter,r *http.Request,path,subjec
   out:=map[string]any{"available":false,"offers":offers,"premium":premium,"collaborations":collab,"business":business}
   if c!=nil{wallet,e:=c.wallet(ctx,subject);if e==nil{b,e:=c.snapshot(ctx,"finalized");if e==nil{
    history,e:=h.studioHistory(ctx,subject,b);if e==nil{out["available"]=true;out["wallet"]=wallet;out["chainId"]=c.ChainID;out["history"]=history;out["historyLimit"]=100
-    gross,refunds:=new(big.Int),new(big.Int);for _,v:=range history{if v.Role=="seller"&&v.Payment!=""{n,_:=commerceAmount(v.Amount);gross.Add(gross,n);n,_=new(big.Int).SetString(v.RefundDelivered,10);refunds.Add(refunds,n)}}
-    out["grossKief"]=gross.String();out["refundDeliveredKief"]=refunds.String();out["netDeliveredKief"]=new(big.Int).Sub(gross,refunds).String()
+    gross,refunds:=new(big.Int),new(big.Int);complete:=true;for _,v:=range history{if v.State=="unverified"{complete=false};if v.Role=="seller"&&v.Payment!=""{n,_:=commerceAmount(v.Amount);gross.Add(gross,n);n,_=new(big.Int).SetString(v.RefundDelivered,10);refunds.Add(refunds,n)}}
+    out["historyComplete"]=complete;out["grossKief"]=gross.String();out["refundDeliveredKief"]=refunds.String();out["netDeliveredKief"]=new(big.Int).Sub(gross,refunds).String()
    }
   }}}
   reply(w,200,out);return

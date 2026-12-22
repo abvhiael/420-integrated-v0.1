@@ -126,11 +126,13 @@ func TestSS12ActualCommerceHTTP(t *testing.T){
  get(base+"/premium/"+premium.ID,buyer,200)
  outage.Store(true);get(base+"/premium/"+premium.ID,buyer,503);get(base,buyer,200);get("/api/v1/feed/latest",buyer,200);get(base+"/export",buyer,200)
  outage.Store(false);get(base+"/premium/"+premium.ID,buyer,200)
- // Disposable chain time advances only after a real paid term. Expired
- // access is denied. Align DB timestamps with the deliberately advanced
- // local clock only within this fixture; never modify production time.
- // Freshness guard rejects far-future chain; therefore expiry is proven
- // separately by the finalized state projection at the future block.
+ // On the disposable chain, move past the actual paid 30-day term.
+ // Finalized history must show expiry; stale/future clock protection also
+ // denies paid access rather than accepting the artificially advanced clock.
+ cast("rpc","--rpc-url",rpcURL,"evm_increaseTime","0x289980");cast("rpc","--rpc-url",rpcURL,"evm_mine");mine()
+ parse(get(base+"/commerce",seller,200),&history);expired:=false;for _,v:=range history.History{if v.ID==renewed.Order&&v.State=="expired"{expired=true}}
+ if !history.Available||!expired{t.Fatal("subscription term did not expire",history)}
+ if r:=call("GET",base+"/premium/"+premium.ID,buyer,"","");r.Code==200||strings.Contains(r.Body.String(),"Private membership body"){t.Fatal("expired access leaked")}
  send("POST",base+"/withdraw-premium",seller,`{"id":"`+premium.ID+`"}`,200);get(base+"/premium/"+premium.ID,buyer,403)
  export:=get(base+"/export",seller,200).Body.String();for _,secret:=range []string{subjectSeller,subjectBuyer,walletSeller,walletBuyer,"Private membership body"}{if strings.Contains(export,secret){t.Fatal("analytics export leak")}}
 }

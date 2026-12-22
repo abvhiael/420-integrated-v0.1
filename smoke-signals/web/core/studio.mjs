@@ -70,7 +70,7 @@ export function mountStudio(root){
    if(x.Enabled||x.Own)card.append(button("Open premium content",async()=>{clearPremium();const generation=epoch,v=await api("/premium/"+x.ID);need(current()&&generation===epoch&&card.isConnected);const body=el(d,"p","",v.body);card.append(body);premiumBodies.add(body);}));
    if(x.Own&&x.Enabled)card.append(button("Withdraw content",()=>mutate("/withdraw-premium","POST",{id:x.ID})));premium.append(card);}
   const history=section(d,content,"Canonical commercial transactions");
-  if(c.available){history.append(el(d,"p","","Recent "+c.historyLimit+" orders only · gross delivered "+show420(c.grossKief)+" · delivered refunds "+show420(c.refundDeliveredKief)+" · net delivered "+show420(c.netDeliveredKief)));
+  if(c.available){history.append(el(d,"p","","Recent "+c.historyLimit+" orders only · verified gross delivered "+show420(c.grossKief)+" · delivered refunds "+show420(c.refundDeliveredKief)+" · net delivered "+show420(c.netDeliveredKief)));if(c.historyComplete===false)history.append(el(d,"p","","Some transactions could not be verified. Totals exclude them; do not treat this as a complete settlement report."));
    for(const x of c.history||[]){const card=el(d,"article","post-card");card.append(el(d,"strong","",x.Role+" · "+x.Kind+" · "+x.State),el(d,"p","",show420(x.Amount)+" · "+x.ID));
     if(x.Transaction)card.append(el(d,"p","","Canonical transaction "+x.Transaction));if(x.AccessUntil)card.append(el(d,"p","","Term ends "+new Date(x.AccessUntil*1000).toLocaleString()));if(x.Cancelled)card.append(el(d,"p","","Cancelled / no renewal"));
     const intent=async action=>send(c,await api("/transaction-intent","POST",{order:x.ID,action}));

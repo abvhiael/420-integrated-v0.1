@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS smoke_signals.studio_offers(
  creator text NOT NULL REFERENCES smoke_signals.profiles(subject),
  kind text NOT NULL CHECK(kind IN ('tip','subscription')),
  title text NOT NULL CHECK(char_length(title) BETWEEN 1 AND 100),
- price numeric(78,0) NOT NULL CHECK(price>0 AND price<2^256),
+ price numeric(78,0) NOT NULL CHECK(price>0 AND price<115792089237316195423570985008687907853269984665640564039457584007913129639936),
  days integer NOT NULL CHECK((kind='tip' AND days=0) OR (kind='subscription' AND days=30)),
  enabled boolean NOT NULL DEFAULT true
 );
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS smoke_signals.studio_orders(
  payer text NOT NULL CHECK(payer ~ '^0x[0-9a-f]{40}$'),
  payee text NOT NULL CHECK(payee ~ '^0x[0-9a-f]{40}$'),
  merchant text NOT NULL CHECK(merchant ~ '^0x[0-9a-f]{64}$'),
- amount numeric(78,0) NOT NULL CHECK(amount>0 AND amount<2^256),
+ amount numeric(78,0) NOT NULL CHECK(amount>0 AND amount<115792089237316195423570985008687907853269984665640564039457584007913129639936),
  term_days integer NOT NULL CHECK(term_days IN (0,30)),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  expires_at bigint NOT NULL,

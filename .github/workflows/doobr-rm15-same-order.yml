@@ -1,0 +1,130 @@
+name: DOOBR RM15 actual same-order contracts and Verify
+on:
+  push:
+    branches: [implementation/doobr-rm15-same-order]
+    paths:
+      - 'doobr/storage/tests/rm15_same_order_chain.py'
+      - 'doobr/storage/tests/test_rm15_same_order.py'
+      - 'notifications/runtime/doobr_test.go'
+      - 'verify/**'
+      - '.github/workflows/doobr-rm15-same-order.yml'
+permissions:
+  contents: write
+jobs:
+  same_order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: doobr_rm05
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped authority dependencies
+        run: python -m pip install -r doobr/ops/requirements.lock
+      - name: Certificate-verified PostgreSQL and SCRAM channel binding
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/rm05-tls"
+          cd "$RUNNER_TEMP/rm05-tls"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout server.key -out server.crt
+          chmod 600 server.key
+          docker cp server.crt "$PG_CONTAINER:/var/lib/postgresql/data/server.crt"
+          docker cp server.key "$PG_CONTAINER:/var/lib/postgresql/data/server.key"
+          docker exec -u root "$PG_CONTAINER" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root "$PG_CONTAINER" chmod 600 /var/lib/postgresql/data/server.key
+          python - <<'PY'
+          import psycopg, os, time
+          dsn="host=localhost port=5432 dbname=doobr_rm05 user=postgres password=ci-only-password connect_timeout=10"
+          with psycopg.connect(dsn,autocommit=True) as db:
+              db.execute("ALTER SYSTEM SET ssl = 'on'")
+              db.execute("SELECT pg_reload_conf()")
+          secure=dsn+" sslmode=verify-full sslrootcert="+os.environ["RUNNER_TEMP"]+"/rm05-tls/server.crt channel_binding=require"
+          for i in range(20):
+              try:
+                  with psycopg.connect(secure) as db:
+                      assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)
+                  break
+              except psycopg.OperationalError:
+                  if i==19: raise
+                  time.sleep(1)
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("RM05_ADMIN_DSN="+secure+"\n")
+          PY
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Format only changed Verify sources and pin exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          gofmt -w verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
+            git commit -m 'RM15 format affected Verify source [skip ci]'
+            git push origin HEAD:refs/heads/implementation/doobr-rm15-same-order
+          fi
+          git rev-parse HEAD | tee "$RUNNER_TEMP/rm15-candidate"
+          mkdir -p /tmp/rm15-same-order
+          cp "$RUNNER_TEMP/rm15-candidate" /tmp/rm15-same-order/commit.txt
+      - name: Directly affected Verify owner security qualification
+        run: |
+          set -euo pipefail
+          go test ./verify/... -count=1 | tee /tmp/rm15-same-order/verify-tests.log
+          go vet ./verify/...
+          go build -o "$RUNNER_TEMP/verify420" ./verify/cmd/verify420
+          test "$(git rev-parse HEAD)" = "$(cat "$RUNNER_TEMP/rm15-candidate")"
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - name: Actual local contracts and unified signed HTTP journey
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          python doobr/ops/rm15_chain_stage.py "$work" /tmp/rm15-same-order/source-closure.json
+          forge build --root "$work/contracts" 2>&1 | tee /tmp/rm15-same-order/build.log
+          export RM15_SOLC="$HOME/.svm/0.8.24/solc-0.8.24"
+          test -x "$RM15_SOLC"
+          export RM15_SOLC_SHA256="$(sha256sum "$RM15_SOLC" | cut -d' ' -f1)"
+          "$RM15_SOLC" --version
+          anvil --host 127.0.0.1 --port 8545 --chain-id 420 --gas-limit 30000000 --slots-in-an-epoch 1 --timestamp "$(($(date +%s)-180))" > "$RUNNER_TEMP/rm15-anvil.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep .2; done
+          export RM15_ANVIL_ACCOUNT="$(cast rpc --rpc-url http://127.0.0.1:8545 eth_accounts | jq -r '.[0]')"
+          export RM15_LOCAL_EVM=1 RM15_EVM_ARTIFACTS="$work/contracts/out"
+          export RM15_AUTH_CERT="$RUNNER_TEMP/rm05-tls/server.crt" RM15_AUTH_KEY="$RUNNER_TEMP/rm05-tls/server.key"
+          export RM15_NOTIFICATIONS_TEST="$RUNNER_TEMP/rm15-notifications.test" RM15_COMPLIANCE_TEST="$RUNNER_TEMP/rm15-compliance.test"
+          go test -c -o "$RM15_NOTIFICATIONS_TEST" ./notifications/runtime
+          go test -c -o "$RM15_COMPLIANCE_TEST" ./services/complianceauth
+          go test -tags doobr_rm15_integration ./verify/api -run '^TestRM15ActualVerifyAndSameOrder$' -count=1 -v -timeout=8m 2>&1 | tee /tmp/rm15-same-order/same-order.log
+          test "$(git rev-parse HEAD)" = "$(cat "$RUNNER_TEMP/rm15-candidate")"
+      - if: always()
+        run: |
+          cd /tmp/rm15-same-order
+          sha256sum commit.txt *.log source-closure.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm15-same-order-evidence
+          path: /tmp/rm15-same-order/
+          if-no-files-found: error

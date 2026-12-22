@@ -63,11 +63,13 @@ func runDOOBrCanonicalPostgresAndProvider(t *testing.T,unified bool){
  dir:=t.TempDir();cert:=filepath.Join(dir,"cert.pem");key:=filepath.Join(dir,"key")
  trust:=pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:server.Certificate().Raw})
  if unified {b,e:=os.ReadFile(os.Getenv("RM15_COMPLIANCE_CERT"));if e!=nil{t.Fatal(e)};trust=append(trust,b...)}
+ if os.Getenv("RM15_SAME_ORDER")=="1" {b,e:=os.ReadFile(os.Getenv("RM15_VERIFY_CERT"));if e!=nil{t.Fatal(e)};trust=append(trust,b...)}
  if e=os.WriteFile(cert,trust,0600);e!=nil{t.Fatal(e)}
  if e=os.WriteFile(key,receiptPub,0600);e!=nil{t.Fatal(e)}
  prefix:="doobr.storage.tests.test_rm09_notifications.Database."
  cmd:=exec.Command("python","-m","unittest","-v",prefix+"test_rm09_signed_ack_retry_and_restart",prefix+"test_rm09_lease_expiry_and_recovery",prefix+"test_rm09_revocation_and_replay",prefix+"test_rm09_real_go_wire")
  if unified {cmd=exec.Command("python","-m","unittest","-v","doobr.storage.tests.test_rm15_unified.Unified.test_same_tenant_lifecycle_and_recovery")}
+ if unified && os.Getenv("RM15_SAME_ORDER")=="1" {cmd=exec.Command("python","-m","unittest","-v","doobr.storage.tests.test_rm15_same_order.SameOrder.test_same_order_actual_contracts_and_http")}
  cmd.Dir="../..";cmd.Env=append(os.Environ(),"SSL_CERT_FILE="+cert,"RM09_ENDPOINT="+server.URL+"/v1/doobr/communications","RM09_RECEIPT_KEY="+key,"RM09_TENANT="+tenant,"RM09_TOKEN="+cred)
  output,e:=cmd.CombinedOutput();t.Log(string(output));if e!=nil{t.Fatal(e)}
  mu.Lock();defer mu.Unlock()

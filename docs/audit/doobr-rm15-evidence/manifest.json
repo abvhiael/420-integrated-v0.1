@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM15",
-  "status": "FINAL_LOCAL_QUALIFICATION_PASS_ARCHIVED_PENDING_INDEPENDENT_READBACK_AND_MERGE",
+  "status": "CLOSED_ON_MERGE_REPOSITORY_LOCAL_PRE_TESTNET",
   "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
   "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
   "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
@@ -54,7 +54,7 @@
         1254,
         1290
       ],
-      "status": "FAIL_REMEDIATED_RECEIPT_POLL_PENDING",
+      "status": "FAIL_REMEDIATED_RETAINED_HISTORICAL",
       "blob": "4e4ef8ac06c7ea07376e1e13bd955a2d2b2d012c"
     },
     {
@@ -181,5 +181,22 @@
     "job": 157963315981,
     "conclusion": "PASS",
     "initialFailure": "audit fixture expected >10 entries, observed 7; corrected assertion; original failure preserved"
+  },
+  "finalIndependentReadback": {
+    "archiveCommit": "47c866c076c74693af9ea0c3602f190a5d802a59",
+    "sourcePins": 487,
+    "originalZipArchives": 5,
+    "internalChecksumsPreviouslyVerified": 20,
+    "jobLogBlobs": 6,
+    "freezeBlob": "7cfc449931fbb815d83efbb9c2aa3332ea4cf396",
+    "freezeSha256": "14f12ed88f6c436cab4ef91f22d6d0f97018b530c71d3c5cea59c15241087ae3",
+    "archiveByteSha256Readback": "ALL_MATCH",
+    "allMatch": true
+  },
+  "closure": {
+    "disposition": "CLOSED upon integration into main",
+    "next": "RM16",
+    "operationalGate": "NO_GO",
+    "historicalLevel3Certified": false
   }
 }

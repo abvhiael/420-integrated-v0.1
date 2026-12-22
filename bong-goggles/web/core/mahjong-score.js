@@ -73,7 +73,9 @@ function evaluateScore({hand,melds=[],bonuses=[],winningId,mode,seatWind,roundWi
  function limit(id){matched.add(id);limits.add(id);add(2,[[id,13]]);}
  function exclusive(id){matched.add(id);add(1,[[id,10],...event]);}
  if(opening&&mode==='self'&&seatWind==='east'&&!melds.length&&!kongChain)limit('heavenly-hand');if(earthly&&mode==='discard'&&seatWind!=='east'&&!melds.length&&!kongChain)limit('earthly-hand');
- if(allOrd.every(i=>suit(i)===1)&&CANNABIS.every(x=>b.includes(x)))limit('green-goddess');
+ // Green Goddess is a fixed limit, not a sum of cannabis and flush awards.
+ // Only the frozen winning methods and shapes qualify; declared tiles count.
+ if((mode==='self'||mode==='discard')&&options.some(sh=>sh.kind==='standard'||sh.kind==='seven-pairs')&&allOrd.every(i=>suit(i)===1)&&CANNABIS.every(x=>b.includes(x)))limit('green-goddess');
  if(allOrd.every(honour))exclusive('all-honours');if(allOrd.every(terminal))exclusive('all-terminals');
  if(melds.length===4&&melds.every(m=>m.ids.length===4))limit('four-kongs');
  if(!melds.length&&suits.size===1&&!hasHon){const pre=counts(hand.filter(id=>id!==winningId)),start=[...suits][0]*9;const target=[3,1,1,1,1,1,1,1,3];if(target.every((n,i)=>pre[start+i]===n))exclusive('nine-gates');}
@@ -102,6 +104,7 @@ function evaluateScore({hand,melds=[],bonuses=[],winningId,mode,seatWind,roundWi
   for(const x of CANNABIS)if(b.includes(x))aw.push(['cannabis-bonus',1]);add(0,aw);
  }
  wins.sort((a,b)=>b.faan-a.faan||b.category-a.category||cmpText(a.awards.join(','),b.awards.join(','))||cmpText(a.decomposition,b.decomposition));
+ // Matched limits are the non-additive identity breakdown, even when a different limit wins the tie.
  if(!wins.length)return null;const {faan,points:pay,awards}=wins[0];return {faan,points:pay,awards,matchedLimits:[...limits].sort()};
 }
 // Preserve the established authoritative settlement result contract.

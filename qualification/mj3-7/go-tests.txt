@@ -1,0 +1,632 @@
+=== RUN   TestGreenGoddessScoringParity
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-0
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-1
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-2
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-3
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-4
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-5
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-6
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-7
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-8
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-9
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-10
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-11
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-12
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-13
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-14
+=== RUN   TestGreenGoddessScoringParity/cannabis-mask-15
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-0
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-1
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-2
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-3
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-4
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-5
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-6
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-7
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-8
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-9
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-10
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-11
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-12
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-13
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-14
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-15
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-16
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-17
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-18
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-19
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-20
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-21
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-22
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-23
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-24
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-25
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-26
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-27
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-28
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-29
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-30
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-31
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-32
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-33
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-34
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-35
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-36
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-37
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-38
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-39
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-40
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-41
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-42
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-43
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-44
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-45
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-46
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-47
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-48
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-49
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-50
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-51
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-52
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-53
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-54
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-55
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-56
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-57
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-58
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-59
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-60
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-61
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-62
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-63
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-64
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-65
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-66
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-67
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-68
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-69
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-70
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-71
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-72
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-73
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-74
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-75
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-76
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-77
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-78
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-79
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-80
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-81
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-82
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-83
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-84
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-85
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-86
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-87
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-88
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-89
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-90
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-91
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-92
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-93
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-94
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-95
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-96
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-97
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-98
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-99
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-100
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-101
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-102
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-103
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-104
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-105
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-106
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-107
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-108
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-109
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-110
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-111
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-112
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-113
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-114
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-115
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-116
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-117
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-118
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-119
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-120
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-121
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-122
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-123
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-124
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-125
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-126
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-127
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-128
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-129
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-130
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-131
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-132
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-133
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-134
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-135
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-136
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-137
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-138
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-139
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-140
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-141
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-142
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-143
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-144
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-145
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-146
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-147
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-148
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-149
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-150
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-151
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-152
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-153
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-154
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-155
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-156
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-157
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-158
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-159
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-160
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-161
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-162
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-163
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-164
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-165
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-166
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-167
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-168
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-169
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-170
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-171
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-172
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-173
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-174
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-175
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-176
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-177
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-178
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-179
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-180
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-181
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-182
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-183
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-184
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-185
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-186
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-187
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-188
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-189
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-190
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-191
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-192
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-193
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-194
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-195
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-196
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-197
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-198
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-199
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-200
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-201
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-202
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-203
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-204
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-205
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-206
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-207
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-208
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-209
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-210
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-211
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-212
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-213
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-214
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-215
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-216
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-217
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-218
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-219
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-220
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-221
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-222
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-223
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-224
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-225
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-226
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-227
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-228
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-229
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-230
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-231
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-232
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-233
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-234
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-235
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-236
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-237
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-238
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-239
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-240
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-241
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-242
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-243
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-244
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-245
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-246
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-247
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-248
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-249
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-250
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-251
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-252
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-253
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-254
+=== RUN   TestGreenGoddessScoringParity/traditional-mask-255
+=== RUN   TestGreenGoddessScoringParity/great-flowers-terminal
+=== RUN   TestGreenGoddessScoringParity/closed-self
+=== RUN   TestGreenGoddessScoringParity/closed-discard
+=== RUN   TestGreenGoddessScoringParity/chow-self
+=== RUN   TestGreenGoddessScoringParity/chow-discard
+=== RUN   TestGreenGoddessScoringParity/pung-self
+=== RUN   TestGreenGoddessScoringParity/pung-discard
+=== RUN   TestGreenGoddessScoringParity/concealed-kong-self
+=== RUN   TestGreenGoddessScoringParity/concealed-kong-discard
+=== RUN   TestGreenGoddessScoringParity/exposed-kong-self
+=== RUN   TestGreenGoddessScoringParity/exposed-kong-discard
+=== RUN   TestGreenGoddessScoringParity/added-kong-self
+=== RUN   TestGreenGoddessScoringParity/added-kong-discard
+=== RUN   TestGreenGoddessScoringParity/seven-pairs-self
+=== RUN   TestGreenGoddessScoringParity/seven-pairs-discard
+=== RUN   TestGreenGoddessScoringParity/all-pungs-self
+=== RUN   TestGreenGoddessScoringParity/all-pungs-discard
+=== RUN   TestGreenGoddessScoringParity/foreign-pair-wan-1
+=== RUN   TestGreenGoddessScoringParity/foreign-meld-wan-1
+=== RUN   TestGreenGoddessScoringParity/foreign-pair-circle-1
+=== RUN   TestGreenGoddessScoringParity/foreign-meld-circle-1
+=== RUN   TestGreenGoddessScoringParity/foreign-pair-wind-east
+=== RUN   TestGreenGoddessScoringParity/foreign-meld-wind-east
+=== RUN   TestGreenGoddessScoringParity/foreign-pair-dragon-green
+=== RUN   TestGreenGoddessScoringParity/foreign-meld-dragon-green
+=== RUN   TestGreenGoddessScoringParity/no-winning-shape
+=== RUN   TestGreenGoddessScoringParity/bonus-only
+=== RUN   TestGreenGoddessScoringParity/rob-is-not-frozen-discard
+=== RUN   TestGreenGoddessScoringParity/missing-winning-tile
+=== RUN   TestGreenGoddessScoringParity/duplicate-bonus
+=== RUN   TestGreenGoddessScoringParity/duplicate-ordinary
+=== RUN   TestGreenGoddessScoringParity/bonus-in-hand
+=== RUN   TestGreenGoddessScoringParity/heavenly-overlap
+=== RUN   TestGreenGoddessScoringParity/earthly-overlap
+=== RUN   TestGreenGoddessScoringParity/four-kongs-overlap
+=== RUN   TestGreenGoddessScoringParity/nine-gates-overlap
+=== RUN   TestGreenGoddessScoringParity/capped-ordinary-overlap
+--- PASS: TestGreenGoddessScoringParity (0.02s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-0 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-2 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-3 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-4 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-5 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-6 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-7 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-8 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-9 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-10 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-11 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-12 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-13 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-14 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/cannabis-mask-15 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-0 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-2 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-3 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-4 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-5 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-6 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-7 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-8 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-9 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-10 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-11 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-12 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-13 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-14 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-15 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-16 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-17 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-18 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-19 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-20 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-21 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-22 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-23 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-24 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-25 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-26 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-27 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-28 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-29 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-30 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-31 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-32 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-33 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-34 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-35 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-36 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-37 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-38 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-39 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-40 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-41 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-42 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-43 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-44 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-45 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-46 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-47 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-48 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-49 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-50 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-51 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-52 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-53 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-54 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-55 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-56 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-57 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-58 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-59 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-60 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-61 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-62 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-63 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-64 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-65 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-66 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-67 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-68 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-69 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-70 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-71 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-72 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-73 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-74 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-75 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-76 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-77 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-78 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-79 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-80 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-81 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-82 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-83 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-84 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-85 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-86 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-87 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-88 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-89 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-90 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-91 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-92 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-93 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-94 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-95 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-96 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-97 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-98 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-99 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-100 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-101 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-102 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-103 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-104 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-105 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-106 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-107 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-108 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-109 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-110 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-111 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-112 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-113 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-114 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-115 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-116 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-117 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-118 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-119 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-120 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-121 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-122 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-123 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-124 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-125 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-126 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-127 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-128 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-129 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-130 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-131 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-132 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-133 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-134 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-135 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-136 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-137 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-138 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-139 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-140 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-141 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-142 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-143 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-144 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-145 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-146 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-147 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-148 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-149 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-150 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-151 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-152 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-153 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-154 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-155 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-156 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-157 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-158 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-159 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-160 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-161 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-162 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-163 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-164 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-165 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-166 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-167 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-168 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-169 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-170 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-171 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-172 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-173 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-174 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-175 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-176 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-177 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-178 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-179 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-180 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-181 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-182 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-183 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-184 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-185 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-186 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-187 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-188 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-189 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-190 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-191 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-192 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-193 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-194 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-195 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-196 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-197 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-198 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-199 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-200 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-201 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-202 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-203 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-204 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-205 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-206 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-207 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-208 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-209 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-210 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-211 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-212 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-213 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-214 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-215 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-216 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-217 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-218 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-219 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-220 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-221 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-222 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-223 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-224 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-225 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-226 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-227 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-228 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-229 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-230 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-231 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-232 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-233 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-234 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-235 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-236 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-237 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-238 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-239 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-240 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-241 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-242 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-243 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-244 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-245 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-246 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-247 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-248 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-249 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-250 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-251 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-252 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-253 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-254 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/traditional-mask-255 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/great-flowers-terminal (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/closed-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/closed-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/chow-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/chow-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/pung-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/pung-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/concealed-kong-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/concealed-kong-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/exposed-kong-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/exposed-kong-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/added-kong-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/added-kong-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/seven-pairs-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/seven-pairs-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/all-pungs-self (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/all-pungs-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-pair-wan-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-meld-wan-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-pair-circle-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-meld-circle-1 (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-pair-wind-east (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-meld-wind-east (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-pair-dragon-green (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/foreign-meld-dragon-green (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/no-winning-shape (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/bonus-only (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/rob-is-not-frozen-discard (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/missing-winning-tile (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/duplicate-bonus (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/duplicate-ordinary (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/bonus-in-hand (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/heavenly-overlap (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/earthly-overlap (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/four-kongs-overlap (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/nine-gates-overlap (0.00s)
+    --- PASS: TestGreenGoddessScoringParity/capped-ordinary-overlap (0.00s)
+=== RUN   TestGreenGoddessTransitionParity
+=== RUN   TestGreenGoddessTransitionParity/heavenly-green
+=== RUN   TestGreenGoddessTransitionParity/live-green
+=== RUN   TestGreenGoddessTransitionParity/earthly-green
+=== RUN   TestGreenGoddessTransitionParity/open-green
+--- PASS: TestGreenGoddessTransitionParity (0.01s)
+    --- PASS: TestGreenGoddessTransitionParity/heavenly-green (0.00s)
+    --- PASS: TestGreenGoddessTransitionParity/live-green (0.00s)
+    --- PASS: TestGreenGoddessTransitionParity/earthly-green (0.00s)
+    --- PASS: TestGreenGoddessTransitionParity/open-green (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall	0.028s

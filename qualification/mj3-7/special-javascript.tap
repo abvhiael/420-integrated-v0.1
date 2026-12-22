@@ -1,0 +1,640 @@
+TAP version 13
+# Subtest: frozen eighteen-hand catalogue with positive and negative coverage
+ok 1 - frozen eighteen-hand catalogue with positive and negative coverage
+  ---
+  duration_ms: 2.196632
+  type: 'test'
+  ...
+# Subtest: seven-distinct-pairs
+ok 2 - seven-distinct-pairs
+  ---
+  duration_ms: 0.966853
+  type: 'test'
+  ...
+# Subtest: seven-pairs-self-draw
+ok 3 - seven-pairs-self-draw
+  ---
+  duration_ms: 0.147923
+  type: 'test'
+  ...
+# Subtest: seven-pairs-four-identical-not-two
+ok 4 - seven-pairs-four-identical-not-two
+  ---
+  duration_ms: 0.131758
+  type: 'test'
+  ...
+# Subtest: seven-pairs-with-declaration
+ok 5 - seven-pairs-with-declaration
+  ---
+  duration_ms: 0.2062
+  type: 'test'
+  ...
+# Subtest: little-three-dragons
+ok 6 - little-three-dragons
+  ---
+  duration_ms: 0.394433
+  type: 'test'
+  ...
+# Subtest: little-three-dragons-wrong-pair
+ok 7 - little-three-dragons-wrong-pair
+  ---
+  duration_ms: 0.187812
+  type: 'test'
+  ...
+# Subtest: three-great-scholars
+ok 8 - three-great-scholars
+  ---
+  duration_ms: 0.154312
+  type: 'test'
+  ...
+# Subtest: three-scholars-declared-dragon-kong
+ok 9 - three-scholars-declared-dragon-kong
+  ---
+  duration_ms: 0.314923
+  type: 'test'
+  ...
+# Subtest: three-scholars-two-dragon-sets
+ok 10 - three-scholars-two-dragon-sets
+  ---
+  duration_ms: 0.361393
+  type: 'test'
+  ...
+# Subtest: little-four-winds
+ok 11 - little-four-winds
+  ---
+  duration_ms: 0.184818
+  type: 'test'
+  ...
+# Subtest: little-four-winds-wrong-pair
+ok 12 - little-four-winds-wrong-pair
+  ---
+  duration_ms: 0.180902
+  type: 'test'
+  ...
+# Subtest: great-four-winds
+ok 13 - great-four-winds
+  ---
+  duration_ms: 0.211528
+  type: 'test'
+  ...
+# Subtest: great-four-winds-three-sets
+ok 14 - great-four-winds-three-sets
+  ---
+  duration_ms: 0.129745
+  type: 'test'
+  ...
+# Subtest: all-honours-open
+ok 15 - all-honours-open
+  ---
+  duration_ms: 0.167853
+  type: 'test'
+  ...
+# Subtest: all-honours-exclusive
+ok 16 - all-honours-exclusive
+  ---
+  duration_ms: 0.163536
+  type: 'test'
+  ...
+# Subtest: all-honours-self-draw-event
+ok 17 - all-honours-self-draw-event
+  ---
+  duration_ms: 0.130306
+  type: 'test'
+  ...
+# Subtest: all-honours-suited-pair
+ok 18 - all-honours-suited-pair
+  ---
+  duration_ms: 0.097957
+  type: 'test'
+  ...
+# Subtest: all-terminals-open
+ok 19 - all-terminals-open
+  ---
+  duration_ms: 0.098468
+  type: 'test'
+  ...
+# Subtest: all-terminals-interior-pair
+ok 20 - all-terminals-interior-pair
+  ---
+  duration_ms: 0.085418
+  type: 'test'
+  ...
+# Subtest: jade-dragon-open
+ok 21 - jade-dragon-open
+  ---
+  duration_ms: 0.108192
+  type: 'test'
+  ...
+# Subtest: jade-dragon-concealed
+ok 22 - jade-dragon-concealed
+  ---
+  duration_ms: 0.101563
+  type: 'test'
+  ...
+# Subtest: jade-dragon-wrong-dragon
+ok 23 - jade-dragon-wrong-dragon
+  ---
+  duration_ms: 0.452601
+  type: 'test'
+  ...
+# Subtest: jade-dragon-chow
+ok 24 - jade-dragon-chow
+  ---
+  duration_ms: 0.076825
+  type: 'test'
+  ...
+# Subtest: ruby-dragon-open
+ok 25 - ruby-dragon-open
+  ---
+  duration_ms: 0.062293
+  type: 'test'
+  ...
+# Subtest: ruby-dragon-concealed
+ok 26 - ruby-dragon-concealed
+  ---
+  duration_ms: 0.071117
+  type: 'test'
+  ...
+# Subtest: ruby-dragon-wrong-dragon
+ok 27 - ruby-dragon-wrong-dragon
+  ---
+  duration_ms: 0.055523
+  type: 'test'
+  ...
+# Subtest: ruby-dragon-chow
+ok 28 - ruby-dragon-chow
+  ---
+  duration_ms: 0.078678
+  type: 'test'
+  ...
+# Subtest: pearl-dragon-open
+ok 29 - pearl-dragon-open
+  ---
+  duration_ms: 0.064086
+  type: 'test'
+  ...
+# Subtest: pearl-dragon-concealed
+ok 30 - pearl-dragon-concealed
+  ---
+  duration_ms: 0.098568
+  type: 'test'
+  ...
+# Subtest: pearl-dragon-wrong-dragon
+ok 31 - pearl-dragon-wrong-dragon
+  ---
+  duration_ms: 0.125599
+  type: 'test'
+  ...
+# Subtest: pearl-dragon-chow
+ok 32 - pearl-dragon-chow
+  ---
+  duration_ms: 0.119369
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-self
+ok 33 - hidden-treasure-self
+  ---
+  duration_ms: 0.134562
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-pair-discard
+ok 34 - hidden-treasure-pair-discard
+  ---
+  duration_ms: 0.143727
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-triplet-discard
+ok 35 - hidden-treasure-triplet-discard
+  ---
+  duration_ms: 0.153531
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-rob-not-discard
+ok 36 - hidden-treasure-rob-not-discard
+  ---
+  duration_ms: 0.163566
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-open-pung
+ok 37 - hidden-treasure-open-pung
+  ---
+  duration_ms: 0.095624
+  type: 'test'
+  ...
+# Subtest: hidden-treasure-concealed-kong
+ok 38 - hidden-treasure-concealed-kong
+  ---
+  duration_ms: 0.098498
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-1
+ok 39 - nine-gates-wan-1
+  ---
+  duration_ms: 0.163176
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-2
+ok 40 - nine-gates-wan-2
+  ---
+  duration_ms: 0.092138
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-3
+ok 41 - nine-gates-wan-3
+  ---
+  duration_ms: 0.087702
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-4
+ok 42 - nine-gates-wan-4
+  ---
+  duration_ms: 0.084827
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-5
+ok 43 - nine-gates-wan-5
+  ---
+  duration_ms: 0.088192
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-6
+ok 44 - nine-gates-wan-6
+  ---
+  duration_ms: 0.103546
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-7
+ok 45 - nine-gates-wan-7
+  ---
+  duration_ms: 0.086089
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-8
+ok 46 - nine-gates-wan-8
+  ---
+  duration_ms: 0.085989
+  type: 'test'
+  ...
+# Subtest: nine-gates-wan-9
+ok 47 - nine-gates-wan-9
+  ---
+  duration_ms: 0.349665
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-1
+ok 48 - nine-gates-bamboo-1
+  ---
+  duration_ms: 0.166461
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-2
+ok 49 - nine-gates-bamboo-2
+  ---
+  duration_ms: 0.069935
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-3
+ok 50 - nine-gates-bamboo-3
+  ---
+  duration_ms: 0.069114
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-4
+ok 51 - nine-gates-bamboo-4
+  ---
+  duration_ms: 0.079819
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-5
+ok 52 - nine-gates-bamboo-5
+  ---
+  duration_ms: 0.154192
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-6
+ok 53 - nine-gates-bamboo-6
+  ---
+  duration_ms: 0.154963
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-7
+ok 54 - nine-gates-bamboo-7
+  ---
+  duration_ms: 0.137096
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-8
+ok 55 - nine-gates-bamboo-8
+  ---
+  duration_ms: 0.070556
+  type: 'test'
+  ...
+# Subtest: nine-gates-bamboo-9
+ok 56 - nine-gates-bamboo-9
+  ---
+  duration_ms: 0.057196
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-1
+ok 57 - nine-gates-circle-1
+  ---
+  duration_ms: 0.059229
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-2
+ok 58 - nine-gates-circle-2
+  ---
+  duration_ms: 0.055543
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-3
+ok 59 - nine-gates-circle-3
+  ---
+  duration_ms: 0.053761
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-4
+ok 60 - nine-gates-circle-4
+  ---
+  duration_ms: 0.055533
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-5
+ok 61 - nine-gates-circle-5
+  ---
+  duration_ms: 0.089494
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-6
+ok 62 - nine-gates-circle-6
+  ---
+  duration_ms: 0.058798
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-7
+ok 63 - nine-gates-circle-7
+  ---
+  duration_ms: 0.056786
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-8
+ok 64 - nine-gates-circle-8
+  ---
+  duration_ms: 0.056334
+  type: 'test'
+  ...
+# Subtest: nine-gates-circle-9
+ok 65 - nine-gates-circle-9
+  ---
+  duration_ms: 0.206981
+  type: 'test'
+  ...
+# Subtest: nine-gates-wrong-winning-tile
+ok 66 - nine-gates-wrong-winning-tile
+  ---
+  duration_ms: 0.138929
+  type: 'test'
+  ...
+# Subtest: nine-gates-declared
+ok 67 - nine-gates-declared
+  ---
+  duration_ms: 0.129024
+  type: 'test'
+  ...
+# Subtest: four-kongs-all-kinds
+ok 68 - four-kongs-all-kinds
+  ---
+  duration_ms: 0.207652
+  type: 'test'
+  ...
+# Subtest: four-kongs-three-and-pung
+ok 69 - four-kongs-three-and-pung
+  ---
+  duration_ms: 0.092439
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wan-1
+ok 70 - thirteen-orphans-pair-wan-1
+  ---
+  duration_ms: 0.0996
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wan-9
+ok 71 - thirteen-orphans-pair-wan-9
+  ---
+  duration_ms: 0.04696
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-bamboo-1
+ok 72 - thirteen-orphans-pair-bamboo-1
+  ---
+  duration_ms: 0.047722
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-bamboo-9
+ok 73 - thirteen-orphans-pair-bamboo-9
+  ---
+  duration_ms: 0.03988
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-circle-1
+ok 74 - thirteen-orphans-pair-circle-1
+  ---
+  duration_ms: 0.077807
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-circle-9
+ok 75 - thirteen-orphans-pair-circle-9
+  ---
+  duration_ms: 0.134772
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wind-east
+ok 76 - thirteen-orphans-pair-wind-east
+  ---
+  duration_ms: 0.114942
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wind-south
+ok 77 - thirteen-orphans-pair-wind-south
+  ---
+  duration_ms: 0.094422
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wind-west
+ok 78 - thirteen-orphans-pair-wind-west
+  ---
+  duration_ms: 0.084937
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-wind-north
+ok 79 - thirteen-orphans-pair-wind-north
+  ---
+  duration_ms: 0.080171
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-dragon-red
+ok 80 - thirteen-orphans-pair-dragon-red
+  ---
+  duration_ms: 0.075955
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-dragon-green
+ok 81 - thirteen-orphans-pair-dragon-green
+  ---
+  duration_ms: 0.076114
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-pair-dragon-white
+ok 82 - thirteen-orphans-pair-dragon-white
+  ---
+  duration_ms: 0.075073
+  type: 'test'
+  ...
+# Subtest: thirteen-orphans-missing-one
+ok 83 - thirteen-orphans-missing-one
+  ---
+  duration_ms: 0.067541
+  type: 'test'
+  ...
+# Subtest: heavenly-dealer
+ok 84 - heavenly-dealer
+  ---
+  duration_ms: 0.119359
+  type: 'test'
+  ...
+# Subtest: heavenly-nondealer
+ok 85 - heavenly-nondealer
+  ---
+  duration_ms: 0.103696
+  type: 'test'
+  ...
+# Subtest: heavenly-declared-kong
+ok 86 - heavenly-declared-kong
+  ---
+  duration_ms: 0.140361
+  type: 'test'
+  ...
+# Subtest: heavenly-not-opening
+ok 87 - heavenly-not-opening
+  ---
+  duration_ms: 0.112089
+  type: 'test'
+  ...
+# Subtest: earthly-opening-discard
+ok 88 - earthly-opening-discard
+  ---
+  duration_ms: 0.111026
+  type: 'test'
+  ...
+# Subtest: earthly-dealer-ineligible
+ok 89 - earthly-dealer-ineligible
+  ---
+  duration_ms: 0.131888
+  type: 'test'
+  ...
+# Subtest: earthly-self-draw-ineligible
+ok 90 - earthly-self-draw-ineligible
+  ---
+  duration_ms: 0.113741
+  type: 'test'
+  ...
+# Subtest: earthly-after-declaration
+ok 91 - earthly-after-declaration
+  ---
+  duration_ms: 0.106921
+  type: 'test'
+  ...
+# Subtest: great-flowers-without-shape
+ok 92 - great-flowers-without-shape
+  ---
+  duration_ms: 0.071898
+  type: 'test'
+  ...
+# Subtest: great-flowers-with-cannabis
+ok 93 - great-flowers-with-cannabis
+  ---
+  duration_ms: 0.19279
+  type: 'test'
+  ...
+# Subtest: great-flowers-seven-insufficient
+ok 94 - great-flowers-seven-insufficient
+  ---
+  duration_ms: 0.035203
+  type: 'test'
+  ...
+# Subtest: great-flowers-no-ordinary-win-after-eighth
+ok 95 - great-flowers-no-ordinary-win-after-eighth
+  ---
+  duration_ms: 0.027662
+  type: 'test'
+  ...
+# Subtest: green-goddess-standard
+ok 96 - green-goddess-standard
+  ---
+  duration_ms: 0.095223
+  type: 'test'
+  ...
+# Subtest: green-goddess-open
+ok 97 - green-goddess-open
+  ---
+  duration_ms: 0.067762
+  type: 'test'
+  ...
+# Subtest: green-goddess-seven-pairs
+ok 98 - green-goddess-seven-pairs
+  ---
+  duration_ms: 0.140371
+  type: 'test'
+  ...
+# Subtest: green-goddess-three-cannabis
+ok 99 - green-goddess-three-cannabis
+  ---
+  duration_ms: 0.064737
+  type: 'test'
+  ...
+# Subtest: green-goddess-honour-pair
+ok 100 - green-goddess-honour-pair
+  ---
+  duration_ms: 0.054882
+  type: 'test'
+  ...
+# Subtest: green-goddess-no-legal-shape
+ok 101 - green-goddess-no-legal-shape
+  ---
+  duration_ms: 0.058377
+  type: 'test'
+  ...
+# Subtest: overlap-fixed-limit-lexical
+ok 102 - overlap-fixed-limit-lexical
+  ---
+  duration_ms: 0.073751
+  type: 'test'
+  ...
+# Subtest: Great Flowers wins immediately during deal with pending tiles conserved
+ok 103 - Great Flowers wins immediately during deal with pending tiles conserved
+  ---
+  duration_ms: 3.058057
+  type: 'test'
+  ...
+# Subtest: eighth traditional bonus wins immediately during live acquisition
+ok 104 - eighth traditional bonus wins immediately during live acquisition
+  ---
+  duration_ms: 5.246647
+  type: 'test'
+  ...
+# Subtest: seven pairs and thirteen orphans accepted by actual claim reducer after opening
+ok 105 - seven pairs and thirteen orphans accepted by actual claim reducer after opening
+  ---
+  duration_ms: 16.894416
+  type: 'test'
+  ...
+1..105
+# tests 105
+# suites 0
+# pass 105
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.742331

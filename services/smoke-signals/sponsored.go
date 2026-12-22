@@ -5,6 +5,8 @@ import (
  "crypto/hmac"
  "crypto/rand"
  "crypto/sha256"
+ "crypto/tls"
+ "crypto/x509"
  "database/sql"
  _ "embed"
  "encoding/hex"
@@ -34,7 +36,7 @@ type SponsoredConfig struct {
  CodeSHA256 map[string]string
  Creative []SponsoredCreative
  SourceCredential string
- EngagementKey []byte
+ EngagementKey,SubjectKey []byte
  Identity *sql.DB `json:"-"`
  chain *RewardConfig
 }
@@ -50,11 +52,12 @@ func validSponsoredCreative(v SponsoredCreative)bool{
  }
  return len([]rune(v.Title))<=100&&len([]rune(v.SponsorLabel))<=100
 }
-func (h *Handler) ConfigureSponsored(c SponsoredConfig)error{
- if h==nil||h.sponsored!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||len(c.EngagementKey)!=32||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>32||len(c.CodeSHA256)!=6{return ErrInvalid}
+func (h *Handler) ConfigureSponsored(c SponsoredConfig)error{return h.ConfigureSponsoredWithRoots(c,nil)}
+func (h *Handler) ConfigureSponsoredWithRoots(c SponsoredConfig,roots *x509.CertPool)error{
+ if h==nil||h.sponsored!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||len(c.EngagementKey)!=32||len(c.SubjectKey)!=32||hmac.Equal(c.SubjectKey,c.EngagementKey)||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>32||len(c.CodeSHA256)!=6{return ErrInvalid}
  seen:=map[string]bool{};for _,a:=range []string{c.Campaigns,c.Treasury,c.Proofs,c.Consent,c.Rewards,c.Verifier}{if !rewardAddress.MatchString(a)||seen[a]||a=="0x"+strings.Repeat("0",40)||!regexp.MustCompile("^[0-9a-f]{64}$").MatchString(c.CodeSHA256[a]){return ErrInvalid};seen[a]=true}
  for _,v:=range c.Creative{if !validSponsoredCreative(v)||seen[v.ID]{return ErrInvalid};seen[v.ID]=true}
- c.chain=&RewardConfig{RPC:c.RPC,ChainID:c.ChainID,GenesisHash:c.GenesisHash,DeploymentBlock:c.DeploymentBlock,client:&http.Client{Timeout:5*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ c.chain=&RewardConfig{RPC:c.RPC,ChainID:c.ChainID,GenesisHash:c.GenesisHash,DeploymentBlock:c.DeploymentBlock,client:&http.Client{Timeout:5*time.Second,Transport:&http.Transport{TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12}},CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
  h.sponsored=&c;return nil
 }
 func (c *SponsoredConfig) snapshot(ctx context.Context,final bool)(rewardBlock,error){
@@ -96,24 +99,37 @@ func(c *SponsoredConfig) view(ctx context.Context,b rewardBlock,id string)(Spons
  used:=new(big.Int).Add(rewardUint(funds[2]),rewardUint(funds[3]));used.Add(used,rewardUint(funds[4]));if used.Cmp(rewardUint(funds[1]))>0||rewardUint(funds[1]).Cmp(rewardUint(w[4]))>0{return v,ErrInvalid}
  approved,e:=r.one(ctx,b,c.Verifier,"7865c3ad",id);if e!=nil{return v,e};v.Approved=sponsoredTrue(approved);return v,nil
 }
-func(c *SponsoredConfig) wallet(ctx context.Context,subject string)(string,error){
- chain,_:=new(big.Int).SetString(c.ChainID[2:],16);if chain==nil||!chain.IsInt64(){return "",ErrInvalid}
- // A separately provisioned read-only 420ID role. No raw identity is returned.
- tx,e:=c.Identity.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return "",e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,`SELECT w.wallet_address FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='smoke-signals' AND s.subject_id=$1 AND a.status='active' AND w.unlinked_at IS NULL AND w.chain_id=$2 LIMIT 2`,subject,chain.Int64());if e!=nil{return "",e};defer rows.Close()
- var wallet string;count:=0;for rows.Next(){if e=rows.Scan(&wallet);e!=nil{return "",e};count++};if rows.Err()!=nil||count!=1||!rewardAddress.MatchString(wallet){return "",ErrInvalid};rows.Close();if tx.Commit()!=nil{return "",ErrInvalid};return wallet,nil
+// A stable, privately derived central-account commitment is shared by all
+// approved placements. Campaign-local admission aliases cannot reset limits.
+func sponsoredSubject(key []byte,account string)string{
+ m:=hmac.New(sha256.New,key);m.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(m.Sum(nil))
 }
+func(c *SponsoredConfig) identity(ctx context.Context,subject string)(string,string,error){
+ chain,_:=new(big.Int).SetString(c.ChainID[2:],16);if chain==nil||!chain.IsInt64(){return "","",ErrInvalid}
+ tx,e:=c.Identity.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return "","",e};defer tx.Rollback()
+ rows,e:=tx.QueryContext(ctx,`SELECT w.wallet_address,a.id::text,w.kind FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='smoke-signals' AND s.subject_id=$1 AND a.status='active' AND w.unlinked_at IS NULL AND w.chain_id=$2 LIMIT 2`,subject,chain.Int64());if e!=nil{return "","",e};defer rows.Close()
+ var wallet,account,kind string;count:=0;for rows.Next(){if e=rows.Scan(&wallet,&account,&kind);e!=nil{return "","",e};count++}
+ if rows.Err()!=nil||count!=1||!uuidRE.MatchString(account)||!rewardAddress.MatchString(wallet)||(kind!="eoa"&&kind!="contract"){return "","",ErrInvalid}
+ rows.Close();if tx.Commit()!=nil{return "","",ErrInvalid};return wallet,sponsoredSubject(c.SubjectKey,account),nil
+}
+func(c *SponsoredConfig) wallet(ctx context.Context,subject string)(string,error){w,_,e:=c.identity(ctx,subject);return w,e}
 type sponsoredRevision struct{Local,Specific int64; App,Global,Key,Audience string}
 func(h *Handler) sponsoredEligibility(ctx context.Context,b rewardBlock,subject,id,wallet string)(sponsoredRevision,error){
  c:=h.sponsored;r:=c.chain;var v sponsoredRevision
  e:=h.db.QueryRowContext(ctx,`SELECT a.audience_key,g.revision,s.revision FROM smoke_signals.sponsored_admissions a JOIN smoke_signals.profiles p ON p.subject=a.subject JOIN smoke_signals.sponsored_opt_in g ON g.subject=a.subject AND g.scope='all' JOIN smoke_signals.sponsored_opt_in s ON s.subject=a.subject AND s.scope=a.campaign WHERE a.subject=$1 AND a.campaign=$2 AND a.wallet=$3 AND a.approved_until>clock_timestamp() AND p.status='active' AND g.enabled AND s.enabled`,subject,id,wallet).Scan(&v.Audience,&v.Local,&v.Specific)
- if e!=nil{return v,e};aw:=sponsoredWord(wallet)
+ if e!=nil{return v,e};current,key,e:=c.identity(ctx,subject);if e!=nil||current!=wallet||key!=v.Audience{return v,ErrInvalid};aw:=sponsoredWord(wallet)
  allowed,e:=r.one(ctx,b,c.Verifier,"cd03e43d",id,aw);if e!=nil||!sponsoredTrue(allowed){return v,ErrInvalid}
  a,e:=r.words(ctx,b,c.Verifier,"c639f7e2",aw);if e!=nil||len(a)!=3||!sponsoredTrue(a[0]){return v,ErrInvalid};v.App=a[1]
  g,e:=r.words(ctx,b,c.Consent,"f61864b5",aw);if e!=nil||len(g)!=3||!sponsoredTrue(g[0]){return v,ErrInvalid};v.Global=g[1]
  s,e:=r.words(ctx,b,c.Consent,"9f9f2769",aw,id);if e!=nil||len(s)!=3||!sponsoredTrue(s[0]){return v,ErrInvalid};v.Key=s[1]
  el,e:=r.words(ctx,b,c.Proofs,"b1c14a98",id,aw);if e!=nil||len(el)!=3||el[0]!=v.Audience||!sponsoredTrue(el[2]){return v,ErrInvalid}
  return v,nil
+}
+func(c *SponsoredConfig) canObserve(ctx context.Context,b rewardBlock,v SponsoredView,wallet string)bool{
+ w,e:=c.chain.one(ctx,b,c.Verifier,"ceccc573",v.Creative.ID,sponsoredWord(wallet));if e!=nil||!sponsoredTrue(w){return false}
+ earned,e:=c.chain.one(ctx,b,c.Rewards,"21e96251",v.Creative.ID,sponsoredWord(wallet));if e!=nil{return false}
+ cap,ok:=new(big.Int).SetString(v.AccountCap,10);rate,ok2:=new(big.Int).SetString(v.Rate,10)
+ return ok&&ok2&&new(big.Int).Add(rewardUint(earned),rate).Cmp(cap)<=0
 }
 func revisionString(v sponsoredRevision)string{b,_:=json.Marshal(v);return string(b)}
 func (h *Handler) setSponsoredOptIn(ctx context.Context,subject,scope string,enabled bool)error{
@@ -145,7 +161,7 @@ func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path strin
    // Creative is withheld until both app scopes and canonical consent are current.
    if !admitted&&v.Sponsor!=wallet{continue};_,e=h.sponsoredEligibility(ctx,b,subject,creative.ID,wallet);v.Eligible=e==nil
    _ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_opt_in WHERE subject=$1 AND scope=$2 AND enabled)",subject,creative.ID).Scan(&v.OptedIn)
-   if v.Eligible {ready,e:=c.chain.one(ctx,b,c.Verifier,"ceccc573",creative.ID,sponsoredWord(wallet));v.CanObserve=e==nil&&sponsoredTrue(ready)}
+   if v.Eligible {v.CanObserve=c.canObserve(ctx,b,v,wallet)}
    if (!v.Eligible||!v.CanObserve)&&v.Sponsor!=wallet{v.Creative.Title="";v.Creative.Body="";v.Creative.SponsorLabel=""}
    list=append(list,v)
   };if c.chain.unchanged(ctx,b)!=nil{reply(w,200,map[string]any{"available":false});return}
@@ -156,7 +172,7 @@ func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path strin
  if r.Method=="POST"&&(path=="sponsored/start"||path=="sponsored/finish"){
   var in struct{Campaign,Engagement string};if !strict(r,&in)||!rewardHash.MatchString(in.Campaign){deny(w,400);return};wallet,e:=c.wallet(ctx,subject);if e!=nil{deny(w,403);return};b,e:=c.snapshot(ctx,false);if e!=nil{deny(w,503);return};v,e:=c.view(ctx,b,in.Campaign);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget{deny(w,403);return}
   rev,e:=h.sponsoredEligibility(ctx,b,subject,in.Campaign,wallet);if e!=nil{deny(w,403);return}
-  if path=="sponsored/start"{ready,e:=c.chain.one(ctx,b,c.Verifier,"ceccc573",in.Campaign,sponsoredWord(wallet));if e!=nil||!sponsoredTrue(ready){deny(w,403);return};if in.Engagement!=""{deny(w,400);return};key,e:=h.startSponsored(ctx,subject,in.Campaign,wallet,rev);if e!=nil{deny(w,403);return};reply(w,200,map[string]any{"engagement":key,"minimumSeconds":15});return}
+  if path=="sponsored/start"{if !c.canObserve(ctx,b,v,wallet){deny(w,403);return};if in.Engagement!=""{deny(w,400);return};key,e:=h.startSponsored(ctx,subject,in.Campaign,wallet,rev);if e!=nil{deny(w,403);return};reply(w,200,map[string]any{"engagement":key,"minimumSeconds":15});return}
   if !rewardHash.MatchString(in.Engagement)||h.finishSponsored(ctx,subject,in.Campaign,wallet,in.Engagement,rev)!=nil{deny(w,403);return};reply(w,200,map[string]string{"state":"independent-review-required","engagement":in.Engagement});return
  };deny(w,405)
 }
@@ -169,7 +185,7 @@ func(h *Handler) serveSponsoredProof(w http.ResponseWriter,r *http.Request){
  ctx:=r.Context();var subject,id,wallet,record string;var observed time.Time
  e:=h.db.QueryRowContext(ctx,`SELECT subject,campaign,wallet,revisions,finished_at FROM smoke_signals.sponsored_observations WHERE engagement=$1 AND finished_at IS NOT NULL AND finished_at>clock_timestamp()-interval '15 minutes'`,in.Engagement).Scan(&subject,&id,&wallet,&record,&observed);if e!=nil{deny(w,403);return}
  current,e:=c.wallet(ctx,subject);if e!=nil||wallet!=current{deny(w,403);return};b,e:=c.snapshot(ctx,false);if e!=nil{deny(w,503);return}
- v,e:=c.view(ctx,b,id);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget{deny(w,403);return};rev,e:=h.sponsoredEligibility(ctx,b,subject,id,wallet);if e!=nil||revisionString(rev)!=record{deny(w,403);return}
+ v,e:=c.view(ctx,b,id);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget||!c.canObserve(ctx,b,v,wallet){deny(w,403);return};rev,e:=h.sponsoredEligibility(ctx,b,subject,id,wallet);if e!=nil||revisionString(rev)!=record{deny(w,403);return}
  // Opaque keyed commitment; no private telemetry on-chain. The operator must
  // independently accept the observation before submitting this Wallet intent.
  mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+in.Engagement+record+sponsoredDigest(v.Creative)+in.ReviewCommitment));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))

@@ -182,6 +182,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=FeedReady(ctx,runtime);e!=nil{t.Fatal("feed grants",e)}
  if e=RichReady(ctx,runtime);e!=nil{t.Fatal("rich grants",e)}
  if e=RewardsReady(ctx,runtime);e!=nil{t.Fatal("reward grants",e)}
+ if e=SponsoredReady(ctx,runtime);e!=nil{t.Fatal("sponsored grants",e)}
  if e=MessengerReady(ctx,runtime);e!=nil{t.Fatal("messenger grants",e)}
  if e=NotificationsReady(ctx,runtime);e!=nil{t.Fatal("notification grants",e)}
  s:=ss04Publish(t,runtime,author,ss04Draft(t,runtime,author,"public","under least privilege"))
@@ -197,6 +198,9 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "UPDATE smoke_signals.publications SET quote_id=quote_id",
   "DELETE FROM smoke_signals.social_commands",
   "UPDATE smoke_signals.engagement SET kind=kind",
+  "UPDATE smoke_signals.sponsored_admissions SET approved_until=clock_timestamp()",
+  "INSERT INTO smoke_signals.sponsored_admissions(subject,campaign,wallet,audience_key,approved_until) SELECT subject,campaign,wallet,audience_key,approved_until FROM smoke_signals.sponsored_admissions",
+  "UPDATE smoke_signals.sponsored_observations SET engagement=engagement",
   "CREATE TABLE smoke_signals.forbidden(id int)",
  }{if _,e=runtime.Exec(q);e==nil{t.Fatal("runtime exceeded grants",q)}}
  if _,e=runtime.Exec("UPDATE smoke_signals.profiles SET status='deleted',display_name='',public=false WHERE subject=$1",author);e!=nil{t.Fatal("runtime lifecycle trigger",e)}
@@ -207,4 +211,6 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=SocialReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("overprivileged social role accepted",e)}
  if _,e=admin.Exec("GRANT INSERT ON smoke_signals.sponsored_publications TO "+quoted);e!=nil{t.Fatal(e)}
  if e=FeedReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("runtime sponsored classification authority accepted",e)}
+ if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.sponsored_admissions TO "+quoted);e!=nil{t.Fatal(e)}
+ if e=SponsoredReady(ctx,runtime);e==nil{t.Fatal("runtime audience approval authority accepted")}
 }

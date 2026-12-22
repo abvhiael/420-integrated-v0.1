@@ -21,7 +21,7 @@ import (
 //go:embed publishing.sql
 var publishingSchema string
 
-const MaxSignalCharacters=2000
+const MaxSignalCharacters=420
 const MaxThreadParts=12
 var uuidRE=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
 var (
@@ -68,6 +68,8 @@ type Signal struct {
  URL string `json:"url"`
  Mine bool `json:"mine"`
  Sponsored bool `json:"sponsored"`
+ HasRich bool `json:"hasRich"`
+ ContentWarning string `json:"contentWarning,omitempty"`
 }
 type SignalVersion struct {
  Revision int64 `json:"revision"`
@@ -82,11 +84,11 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id)"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id), (EXISTS(SELECT 1 FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id) OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads ru WHERE ru.publication_id=p.id AND ru.content IS NOT NULL)),COALESCE((SELECT warning FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id),'')"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
- e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt,&s.Sponsored)
+ e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt,&s.Sponsored,&s.HasRich,&s.ContentWarning)
  if e!=nil{return s,e}
  s.Mine=s.author==viewer
  s.URL="signals.html#/signal/"+s.ID
@@ -211,11 +213,13 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
   if s.Revision!=c.Revision||s.State=="deleted"{return Signal{},ErrSignalConflict}
   switch c.Action{
   case "edit":
-   if (s.State=="published"||s.State=="scheduled")&&!validParts(c.Parts,false)||s.State=="published"&&len(c.Parts)!=len(s.raw){return Signal{},ErrSignalInput}
+   if s.State=="published"&&len(c.Parts)!=len(s.raw){return Signal{},ErrSignalInput}
+   if s.State=="published"||s.State=="scheduled"{ok,e:=richReadyToPublish(ctx,tx,id,c.Parts);if e!=nil{return Signal{},e};if !ok{return Signal{},ErrSignalInput}}
    if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.publications SET parts=$2,audience=$3,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1",id,pq.Array(c.Parts),c.Audience);e!=nil{return Signal{},e}
    kind="edited"
   case "publish","schedule":
-   if s.State!="draft"||!validParts(s.raw,false){return Signal{},ErrSignalConflict}
+   if s.State!="draft"{return Signal{},ErrSignalConflict}
+   ready,e:=richReadyToPublish(ctx,tx,id,s.raw);if e!=nil{return Signal{},e};if !ready{return Signal{},ErrSignalConflict}
    if _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);e!=nil{return Signal{},e};if e=quoteVisible(ctx,tx,s.QuoteID,author);e!=nil{return Signal{},e}
    if c.Action=="schedule"{
     var valid bool
@@ -294,7 +298,8 @@ func publishDue(ctx context.Context,db *sql.DB,id,author string)(bool,error){
  s,e:=readSignal(tx.QueryRowContext(ctx,"SELECT "+signalColumns+signalFrom+" WHERE p.id=$1 AND p.author=$2 AND p.state='scheduled' AND p.scheduled_at<=clock_timestamp() FOR UPDATE OF p",id,author),author)
  if errors.Is(e,sql.ErrNoRows){return false,nil};if e!=nil{return false,e}
  _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);if e==nil{e=quoteVisible(ctx,tx,s.QuoteID,author)}
- blocked:=status!="active"||errors.Is(e,ErrSignalForbidden)||!validParts(s.raw,false)
+ ready,re:=richReadyToPublish(ctx,tx,id,s.raw);if re!=nil{return false,re}
+ blocked:=status!="active"||errors.Is(e,ErrSignalForbidden)||!ready
  if e!=nil&&!errors.Is(e,ErrSignalForbidden){return false,e}
  kind:="published";q:="UPDATE smoke_signals.publications SET state='published',scheduled_at=NULL,published_at=clock_timestamp(),revision=revision+1,updated_at=clock_timestamp() WHERE id=$1"
  if blocked{kind="schedule_blocked";q="UPDATE smoke_signals.publications SET state='draft',scheduled_at=NULL,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1"}

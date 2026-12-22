@@ -1,0 +1,49 @@
+{
+  "qualified_head": "1b11e03a931fd64193c9d6185160039c24594d67",
+  "run_id": 50943057597,
+  "artifacts": [
+    {
+      "artifact_id": 17499705456,
+      "job_id": 157263671607,
+      "sha256": "87a17f081a64d108c697b4f7df3ceabd24fc59db2753ab797857cbdecf5bc712",
+      "internal_checksums": 10,
+      "status": "PASS"
+    },
+    {
+      "artifact_id": 17499635217,
+      "job_id": 157263671088,
+      "sha256": "c182f32218bccb17cdfab4965f089e9642ff34ce05f2bccd1167361abbaec387",
+      "internal_checksums": 3,
+      "status": "PASS"
+    }
+  ],
+  "backend_tests": 11,
+  "browser_viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "status": "PASS",
+  "scope": "SS-05 local real 420ID HTTP, PostgreSQL, two-account Chromium; no live deployment"
+}

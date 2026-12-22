@@ -1,0 +1,64 @@
+name: SS-08 remaining Messenger qualifications only
+on:
+  push:
+    branches: ['feature/smoke-signals-ss08']
+    paths:
+      - '.github/workflows/ss08-communications.yml'
+      - 'services/420id/ss08_messenger_integration_test.go'
+      - 'services/smoke-signals/messenger.go'
+      - 'services/420bnb/messenger_*.py'
+      - 'services/420bnb/tests/ss08_messenger_evm.py'
+      - 'services/420bnb/tests/r15_evm.py'
+permissions:
+  contents: read
+jobs:
+  messenger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify authenticated Messenger HTTPS boundary
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss08"; mkdir -p "$d"
+          go test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS08ActualMessengerHTTP$' | tee "$d/http.txt"
+      - name: Qualify canonical SmokeSignals Messenger owner
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss08"
+          python -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1'
+          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
+          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
+          PYTHONPATH=services/420bnb:services/420bnb/tests python -u services/420bnb/tests/ss08_messenger_evm.py "$RUNNER_TEMP/bytecode" | tee "$d/messenger.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum http.txt messenger.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss08-messenger-evidence
+          path: ${{ runner.temp }}/ss08
+          if-no-files-found: error

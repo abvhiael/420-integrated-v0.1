@@ -3,6 +3,7 @@ import(
  "context"
  "database/sql"
  "encoding/base64"
+ "encoding/json"
  "log"
  "net"
  "net/http"
@@ -30,8 +31,19 @@ func main(){
  if len(os.Args)!=1||require("SS_MODE")!="restricted-acceptance"||require("SS_ORIGIN")!=ss.Origin{log.Fatal("explicit app activation required")}
  d:=db("SS_DATABASE_URL");defer d.Close()
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
- if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
+ if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_MESSENGER_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe Messenger config")}
+  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("Messenger config unavailable")};var cfg ss.MessengerConfig
+  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureMessenger(cfg)!=nil{log.Fatal("Messenger configuration rejected")}
+ }
+ if path:=os.Getenv("SS_NOTICE_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe notification config")}
+  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("notification config unavailable")};var cfg ss.NoticeDeliveryConfig
+  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureNoticeDelivery(cfg)!=nil{log.Fatal("notification configuration rejected")}
+  go func(){for range time.NewTicker(10*time.Second).C{c,done:=context.WithTimeout(context.Background(),20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil{log.Print("notification delivery unavailable")};done()}}()
+ }
  dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
  fs:=http.FileServer(http.Dir(dist))
  handler:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){

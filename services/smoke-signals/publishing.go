@@ -183,7 +183,7 @@ func snapshot(ctx context.Context,tx *sql.Tx,id,kind string)error{
  )
  INSERT INTO smoke_signals.publication_outbox(sequence)
  SELECT e.sequence FROM event e JOIN smoke_signals.publications p ON p.id=e.publication_id WHERE p.published_at IS NOT NULL`,id,kind)
- return e
+ if e!=nil{return e};if kind=="published"{return enqueuePublicationNotices(ctx,tx,id)};return nil
 }
 func (h *Handler) ApplySignal(ctx context.Context,author string,c SignalCommand)(Signal,error){
  return applySignal(ctx,h.db,author,c)

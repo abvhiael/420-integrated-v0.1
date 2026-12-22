@@ -113,12 +113,15 @@ def server_key(config):
     return ec.derive_private_key(int.from_bytes(binary(config["device_secret"],32,32),"big"),ec.SECP256R1())
 
 
-def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=None):
+def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=None, *, package_journal=None, device_only=False, notices=True):
     actor, peer, context = (scope[k] for k in ("actor","peer","context_id"))
-    subjects = (actor, peer) if delegate is None else (actor, peer, delegate)
+    packages = package_journal if package_journal is not None else journal
+    if device_only:
+        need(actor==peer and delegate is None and op in ('register','rotate','revoke','devices'))
+    subjects = (actor,) if device_only else ((actor, peer) if delegate is None else (actor, peer, delegate))
     accounts = chain.resolve_participants(subjects)
     a, b = addr(accounts[actor]), addr(accounts[peer])
-    need(a != b)
+    need(device_only or a != b)
     principal=chain.controller(principal,a,accounts[delegate] if delegate is not None else a)
     if op in OWNER_ONLY:
         need(principal == a)
@@ -128,7 +131,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         return dict(status="accepted",**values)
     def pending(tx):
         return dict(status="wallet_transaction",transaction=tx,executor=principal)
-    own, revision = package(journal,chain,a)
+    own, revision = package(packages,chain,a)
     device = p["device"]
     need(type(proofs) is list)
     if op=="revoke":
@@ -148,7 +151,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
             need(len(proofs)==(2 if op=="rotate" else 1))
             need(hmac.compare_digest(device_mac(private,keys[index],message),proofs[0]))
     if op in ("register","rotate","revoke"):
-        tx = update_package(journal,chain,a,op,p,own,revision)
+        tx = update_package(packages,chain,a,op,p,own,revision)
         return pending(tx) if tx else done()
     need(device in own and not own[device]["revoked"])
     if op == "devices":
@@ -161,7 +164,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         if all(chain.read("blocks","blocked(address,address)",a,b,at=at)==[int(p["blocked"])] for at in (chain.pin,"latest")):
             return done()
         return pending(chain.transaction("blocks","setBlocked(address,address,bool)",a,b,int(p["blocked"])))
-    context_hash = "0x"+digest(["420BnB/v1",context])
+    context_hash = "0x"+digest([getattr(chain,"context_domain","420BnB/v1"),context])
     cid, = chain.read("conversations","canonicalId(address,address,bytes32)",a,b,context_hash)
     if op in ("report","delete"):
         with journal.tx() as db:
@@ -179,6 +182,8 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         def confirmed_transition(state):
             need(state==chain.read("conversations","conversation(bytes32)",cid,at="latest"))
             need(state[5]==1 and state[3]==int(context_hash,16))
+            if not notices:
+                return done()
             kind={"request":"conversation_requested","accept":"conversation_accepted",
                   "close":"conversation_closed"}[op]
             event=digest(["bnb-conversation/v1",context,cid,kind,peer])
@@ -210,7 +215,7 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
         return pending(chain.transaction("conversations",op+"(bytes32,address)",cid,a))
     for at in (chain.pin,"latest"):
         need(chain.read("router","canSend(bytes32,address)",cid,a,at=at)==[1])
-    other, _ = package(journal,chain,b)
+    other, _ = package(packages,chain,b)
     if op=="keys":
         choices = [dict(device=k,revision=len(v["keys"]),public_key=v["keys"][-1])
                    for k,v in other.items() if not v["revoked"]]
@@ -228,10 +233,10 @@ def execute(journal, chain, scope, op, p, principal, proofs, message, delegate=N
             staged["sequence"]=last+1
         if staged["sequence"] > last:
             need(staged["sequence"]==last+1)
-            ref = "0x"+digest(["bnb-storage/v1",context,actor,p["message_id"]])
+            ref = "0x"+digest([getattr(chain,"storage_domain","bnb-storage/v1"),context,actor,p["message_id"]])
             return pending(chain.transaction("envelopes","commit(address,bytes32,uint64,bytes32,bytes32)",
                            a,cid,last+1,"0x"+staged["digest"],ref))
-        return journal.finalize(context,actor,p["message_id"],lambda row:chain.commitment(cid,a,row))
+        return journal.finalize(context,actor,p["message_id"],lambda row:chain.commitment(cid,a,row), notify=notices)
     outgoing = op=="history"
     sender,recipient = (actor,peer) if outgoing else (peer,actor)
     with journal.tx() as db:
@@ -379,3 +384,17 @@ def moderation(body:dict):
         return JSONResponse(moderate(journal,keys,body),headers={"Cache-Control":"no-store"})
     except Exception:
         raise HTTPException(403,"MODERATION_REJECTED") from None
+
+
+@app.post("/v1/smoke-signals/communication")
+async def receive_smoke_signals(request:Request):
+    from starlette.concurrency import run_in_threadpool
+    from messenger_smokesignals import receive
+    try:
+        raw=bytearray()
+        async for chunk in request.stream():
+            raw.extend(chunk)
+            need(len(raw)<=65536)
+        return await run_in_threadpool(receive,request.headers,bytes(raw))
+    except Exception:
+        raise HTTPException(403,"COMMUNICATION_REJECTED") from None

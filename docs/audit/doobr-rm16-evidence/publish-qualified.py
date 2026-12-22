@@ -33,11 +33,12 @@ def api(path,method="GET",data=None):
     return j
 def list_all(path):
     rows=[]
+    size=10 if path==PAGES else 100
     for page in range(1,101):
-        q=path+("&" if "?" in path else "?")+f"per_page=100&page={page}"
+        q=path+("&" if "?" in path else "?")+f"per_page={size}&page={page}"
         j=api(q);batch=j["result"];rows.extend(batch)
         info=j.get("result_info") or {}
-        if len(batch)<100 or page>=info.get("total_pages",101):return rows
+        if len(batch)<size or page>=(info.get("total_pages") or 101):return rows
     fail("project or DNS inventory exceeded bounded pagination")
 def project_domain(p):return DOMAIN in (p.get("domains") or [])
 try:

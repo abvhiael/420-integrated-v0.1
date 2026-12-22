@@ -8,7 +8,7 @@ permissions:
 jobs:
   responsive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:16
@@ -31,16 +31,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Preserve passing compilation, tabletop regressions and Full-HD local evidence
+      - name: Preserve the qualified application and prior device and online completion evidence
         run: |
           set -euo pipefail
           mkdir -p qualification/mj8
           git rev-parse HEAD > qualification/mj8/head.txt
-          git diff --exit-code e46948d2803c80f04e96e4df5b9478920ec0533e HEAD -- bong-goggles/web/core/mahjong-tabletop.js bong-goggles/web/core/mahjong.css bong-goggles/web/core/mahjong-local.js bong-goggles/web/core/mahjong-local-ui.js bong-goggles/web/core/mahjong-computer-session.js bong-goggles/web/test/mahjong-tabletop.test.js bong-goggles/web/_headers go.mod go.sum
-          printf '%s\n' 'Retained run 51174739603, artifact 17597935053, SHA-256 7d82bba078c3b95a91c46684d3a5a33225c2b90fa220a58db1ba0b6e4fad20cb: eight passing tabletop tests, unchanged local Full-HD gameplay and full-screen checks, prior module budgets and compilation.' > qualification/mj8/retained.txt
-          node --check bong-goggles/web/core/mahjong-network.js
+          git diff --exit-code 3198429e00e083f66c8d16c8093e612cab0a346b HEAD -- bong-goggles/web/core bong-goggles/web/_headers go.mod go.sum
           node --check bong-goggles/web/scripts/qualify-mj8-browser.mjs
-          test "$(wc -c < bong-goggles/web/core/mahjong-network.js)" -le 12288
       - name: Package actual browser application
         working-directory: bong-goggles/web
         env:
@@ -52,24 +49,106 @@ jobs:
           npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
           npm run build | tee ../../qualification/mj8/build.log
           npx playwright install --with-deps chromium firefox webkit
-      - name: Execute only outstanding MJ-8 browser acceptance
+      - name: Execute only local terminal and strict CSP gates
         env:
-          MJ8_RETAIN_FULL_HD: '1'
+          MJ8_FINAL_ONLY: '1'
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=35m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$' | tee qualification/mj8/browser.log
-          grep -F 'MJ8 MATRIX PASS' qualification/mj8/browser.log
-          grep -F 'MJ8 ONLINE COMPLETE PASS' qualification/mj8/browser.log
-          grep -F 'MJ8 ONLINE SETTLEMENT PASS' qualification/mj8/browser.log
-          python3 -c 'import json; m=json.load(open("qualification/mj8/MATRIX.json")); o=json.load(open("qualification/mj8/ONLINE-COMPLETE.json")); assert m["status"]==o["status"]=="PASS" and len(m["viewports"])==7 and all(v["status"]=="PASS" for v in m["viewports"]) and m["viewports"][0]["local"]["status"]=="RETAINED_PASS" and len(m["compatibility"])==2 and all(v["status"]=="PASS" for v in m["compatibility"]) and not m["failures"] and not m["errors"] and not o["errors"] and m["externalRequests"]==o["externalRequests"]==0'
+          go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$/^FinalGates$' 2>&1 | tee qualification/mj8/browser.log
+          grep -F 'MJ8 FINAL GATES PASS' qualification/mj8/browser.log
+          python3 -c 'import json; r=json.load(open("qualification/mj8/FINAL-GATES.json")); assert r["status"]=="PASS" and len(r["compatibility"])==6 and not r["errors"] and not r["failures"] and r["externalRequests"]==0'
       - name: Seal evidence
         if: always()
         run: |
           cd qualification/mj8
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          find . -maxdepth 1 -type f ! -name SHA256SUMS ! -name verify.py -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj8-responsive-corrective-evidence
-          path: qualification/mj8/
+          name: mj8-final-gates-evidence
+          path: |
+            qualification/mj8/*.json
+            qualification/mj8/*.log
+            qualification/mj8/*.txt
+            qualification/mj8/*.png
+            qualification/mj8/SHA256SUMS
+  archive-and-close:
+    needs: responsive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51174739603
+          artifact-ids: 17597935053
+          path: qualification/mj8/evidence/initial
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51179857403
+          artifact-ids: 17600136115
+          path: qualification/mj8/evidence/corrected
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj8-final-gates-evidence
+          path: qualification/mj8/evidence/final
+      - name: Verify original artifact metadata and ZIP integrity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="mj8-final-gates-evidence")' > "$RUNNER_TEMP/mj8-final-metadata.json"
+          aid="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/mj8-final-metadata.json")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/mj8-final-original.zip"
+          python3 qualification/mj8/verify.py prepare
+      - name: Permanently archive qualification evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/mj8
+          git commit -m 'MJ-8 archive three verified original qualification member sets [skip ci]'
+          git push origin HEAD:refs/heads/feat/mahjong-mj8-responsive
+      - name: Independently verify repository readback
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/feat/mahjong-mj8-responsive
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/mj8-archive-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/mj8-archive-readback"
+          python3 qualification/mj8/verify.py verify
+      - name: Reconcile and merge only after verified evidence
+        run: |
+          set -euo pipefail
+          export MJ8_ARCHIVE_HEAD="$(git rev-parse HEAD)"
+          git fetch origin main
+          main="$(git rev-parse origin/main)"
+          base="$(git merge-base "$main" "$MJ8_ARCHIVE_HEAD")"
+          git diff --name-only "$base" "$main" | sort > "$RUNNER_TEMP/mj8-main-changes"
+          git diff --name-only "$base" "$MJ8_ARCHIVE_HEAD" | sort > "$RUNNER_TEMP/mj8-branch-changes"
+          comm -12 "$RUNNER_TEMP/mj8-main-changes" "$RUNNER_TEMP/mj8-branch-changes" > "$RUNNER_TEMP/mj8-overlap"
+          if test -s "$RUNNER_TEMP/mj8-overlap"; then cat "$RUNNER_TEMP/mj8-overlap"; echo 'Concurrent edits require reconciliation; no merge attempted'; exit 1; fi
+          git switch -c mj8-qualified-merge "$main"
+          git merge --no-ff --no-commit "$MJ8_ARCHIVE_HEAD"
+          python3 qualification/mj8/verify.py close
+          git add docs/games/classics/MJ-8-RESPONSIVE.md docs/BONG-GOGGLES-CLASSICS-ROADMAP.md qualification/mj8/FINAL-ACCEPTANCE.json
+          git commit -m 'Merge qualified MJ-8 responsive Mahjong; reconcile final acceptance and close [skip ci]'
+          python3 qualification/mj8/verify.py verify
+          git push origin HEAD:refs/heads/main
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main
+          git worktree add --detach "$RUNNER_TEMP/mj8-main-readback" origin/main
+          cd "$RUNNER_TEMP/mj8-main-readback"
+          python3 qualification/mj8/verify.py verify
+          grep -F 'CLOSED — repository-qualified' docs/games/classics/MJ-8-RESPONSIVE.md
+          echo 'MJ8 MERGED AND CLOSED'

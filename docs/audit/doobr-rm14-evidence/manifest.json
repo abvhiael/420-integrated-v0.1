@@ -1,10 +1,10 @@
 {
   "schema": "doobr-rm14-qualification/v1",
-  "status": "SECURITY_AND_DEPENDENCY_AUDITS_PASS_CONTAINER_OS_REMEDIATION",
+  "status": "SECURITY_AND_DEPENDENCY_AUDITS_PASS_PATCHED_ALPINE_QUALIFICATION_PENDING",
   "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
   "security_candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
   "mobile_audit_candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
-  "package_candidate": "2066ad33329863cacf60d25601229465840c6d17",
+  "package_candidate": "e5f87b9a3bae738b818e28d8903eacd58b30a189",
   "source_pins": [
     {
       "path": ".github/workflows/doobr-rm14-mobile-audit.yml",
@@ -12,7 +12,7 @@
     },
     {
       "path": ".github/workflows/doobr-rm14-package.yml",
-      "blob_sha": "631bd6403068254342163eedcc40ffaed5e0dcb9"
+      "blob_sha": "8c87f825f30c71a9512a810c122a1b63ba4a5dc6"
     },
     {
       "path": ".github/workflows/doobr-rm14-security.yml",
@@ -71,16 +71,16 @@
       "blob_sha": "34b47da9727a85ff24de90811887fe8617cc56d0"
     },
     {
-      "path": "doobr/courier.py",
-      "blob_sha": "b5e56adce1d9b146404a7ccd22da63de75aced50"
-    },
-    {
       "path": "doobr/courier_journey.py",
       "blob_sha": "878d685ef7ccb5bd5442d0d39e8113497829fe73"
     },
     {
       "path": "doobr/courier_view.py",
       "blob_sha": "b9f79efffe09645f212918dc67f7dac2d8eff281"
+    },
+    {
+      "path": "doobr/courier.py",
+      "blob_sha": "b5e56adce1d9b146404a7ccd22da63de75aced50"
     },
     {
       "path": "doobr/custody.py",
@@ -159,16 +159,16 @@
       "blob_sha": "645a0b107d615d08a4e79add430737e1ffa3675d"
     },
     {
-      "path": "doobr/ops/Dockerfile",
-      "blob_sha": "196f88b7f49c890718f9746cae5557c43f6addcf"
-    },
-    {
       "path": "doobr/ops/alerts.yml",
       "blob_sha": "3433b81ab034fb1d5420b3ac64a77472245e7ec1"
     },
     {
       "path": "doobr/ops/backup_encrypted.sh",
       "blob_sha": "5461d094ac6ae5adb7febb9e85dcc5863f197c9c"
+    },
+    {
+      "path": "doobr/ops/base-image.lock",
+      "blob_sha": "a8e3fc117ed1875694a63837e272bae570128c86"
     },
     {
       "path": "doobr/ops/collect_metrics.sh",
@@ -179,8 +179,12 @@
       "blob_sha": "2f7b3b3debe4781271d1b5a3ebfb81b0c58feaae"
     },
     {
+      "path": "doobr/ops/Dockerfile",
+      "blob_sha": "cd8acb9744390eb1b2952585469c6aaf21dd1ac3"
+    },
+    {
       "path": "doobr/ops/package_context.py",
-      "blob_sha": "4c49909db2dac7c3926cf0846cb6d8613a3b0b84"
+      "blob_sha": "a9193c34155bcf71308847e60780a2fb2a83113f"
     },
     {
       "path": "doobr/ops/requirements.lock",
@@ -255,12 +259,12 @@
       "blob_sha": "a1fb0d658ebe989c12b1754dadf43e246b3ace17"
     },
     {
-      "path": "doobr/retailer.py",
-      "blob_sha": "a8a8a7843a1413a177da23efd51adad5e7e9b845"
-    },
-    {
       "path": "doobr/retailer_queue.py",
       "blob_sha": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e"
+    },
+    {
+      "path": "doobr/retailer.py",
+      "blob_sha": "a8a8a7843a1413a177da23efd51adad5e7e9b845"
     },
     {
       "path": "doobr/returns.py",
@@ -279,12 +283,12 @@
       "blob_sha": "6c43b8fec992aa99ea193948fdbbd9517db9eeb9"
     },
     {
-      "path": "doobr/runtime.py",
-      "blob_sha": "7f04f362766cbafd11b8b1b9174f029c182aeb6b"
-    },
-    {
       "path": "doobr/runtime_contract.py",
       "blob_sha": "3b967c32856ee08a8042eb433f3b6995bf25138d"
+    },
+    {
+      "path": "doobr/runtime.py",
+      "blob_sha": "7f04f362766cbafd11b8b1b9174f029c182aeb6b"
     },
     {
       "path": "doobr/session_lifecycle.py",
@@ -471,16 +475,16 @@
       "blob_sha": "9a06ee119504d4405bdcaf6aa3173b960f59b6ca"
     },
     {
-      "path": "doobr/storage/tests/test_courier.py",
-      "blob_sha": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a"
-    },
-    {
       "path": "doobr/storage/tests/test_courier_journey.py",
       "blob_sha": "d6c3473e14528f34cd513a82119c958f51288759"
     },
     {
       "path": "doobr/storage/tests/test_courier_view.py",
       "blob_sha": "20a435017b026a3a07010a5fd63fab9e2325bac9"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier.py",
+      "blob_sha": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a"
     },
     {
       "path": "doobr/storage/tests/test_crypto.py",
@@ -619,12 +623,12 @@
       "blob_sha": "1d4189b85b425f59ff87be3d67cc41dcfa86f067"
     },
     {
-      "path": "doobr/storage/tests/test_retailer.py",
-      "blob_sha": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780"
-    },
-    {
       "path": "doobr/storage/tests/test_retailer_queue.py",
       "blob_sha": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer.py",
+      "blob_sha": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780"
     },
     {
       "path": "doobr/storage/tests/test_returns.py",
@@ -838,6 +842,64 @@
           552
         ]
       ]
+    },
+    {
+      "run": 50982404490,
+      "job": 157393368661,
+      "candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm14-evidence/android-maven-audit-success-157393368661.txt",
+      "blob": "a8a261f3127e45fc50b916018e3c3c9d4fbe3b69",
+      "original_log_line_ranges": [
+        [
+          452,
+          457
+        ]
+      ]
+    },
+    {
+      "run": 50982577657,
+      "job": 157393934652,
+      "candidate": "2066ad33329863cacf60d25601229465840c6d17",
+      "conclusion": "failure",
+      "path": "docs/audit/doobr-rm14-evidence/debian12-rejected-package-157393934652.txt",
+      "blob": "bedbeed3962c02a7cde005aec48f087823ef066c",
+      "original_log_line_ranges": [
+        [
+          465,
+          465
+        ],
+        [
+          513,
+          513
+        ],
+        [
+          583,
+          583
+        ],
+        [
+          620,
+          633
+        ]
+      ]
+    },
+    {
+      "run": 50983271852,
+      "job": 157396202768,
+      "candidate": "ccc0fc459b83836aada3ea9f00698654e361843d",
+      "conclusion": "failure",
+      "path": "docs/audit/doobr-rm14-evidence/base-screening-rejected-157396202768.txt",
+      "blob": "fd643fc25f39f3afdd5e404abb9bbbf3b2fa5d7f",
+      "original_log_line_ranges": [
+        [
+          325,
+          333
+        ],
+        [
+          357,
+          366
+        ]
+      ]
     }
   ],
   "retained_evidence": {
@@ -851,14 +913,9 @@
   },
   "pending": [
     {
-      "run": 50982577657,
-      "job": 157393934652,
-      "scope": "Corrected container packaging and startup/monitoring/OS audit"
-    },
-    {
-      "run": 50982404490,
-      "job": 157393368661,
-      "scope": "Android dependency graph only, no assembly"
+      "run": 50984179489,
+      "job": 157399140289,
+      "scope": "Exact fixed Alpine APK inputs, package reproducibility, final-image OS security and actual container/TLS smoke"
     }
   ],
   "rejected_image": {
@@ -872,5 +929,19 @@
     "critical": 2,
     "distinct_advisories": 30,
     "disposition": "Rejected; no fixed versions in reported Debian 12 packages"
+  },
+  "rejected_base_screening": {
+    "run": 50983271852,
+    "artifact_id": 17514773938,
+    "archive_sha256": "d124269fc9721b21810870b80783b09aaca6fe9eacdc655e5c3eedeeeb088808",
+    "archive_git_blob_expected": "64ba87b6a1c1233d22100354426e68000843016f",
+    "debian13_findings": 51,
+    "alpine_findings": 4,
+    "fixes": [
+      "busybox=1.38.0-r12",
+      "busybox-binsh=1.38.0-r12",
+      "ssl_client=1.38.0-r12",
+      "sqlite-libs=3.54.1-r1"
+    ]
   }
 }

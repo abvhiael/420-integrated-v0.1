@@ -1,0 +1,29 @@
+name: DOOBR RM16 archive qualified site only
+on:
+  push:
+    branches: [implementation/doobr-rm16-site]
+    paths: ['.github/workflows/doobr-rm16-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 16
+      - name: Verify and permanently retain original artifacts and exact technical source freeze
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 docs/audit/doobr-rm16-evidence/archive.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/audit/doobr-rm16-evidence/doobr-rm16-site-evidence-original.zip docs/audit/doobr-rm16-evidence/doobr-rm16-qualified-public-dist-original.zip docs/audit/doobr-rm16-evidence/final-freeze.json docs/audit/doobr-rm16-evidence/manifest.json
+          git commit -m 'RM16 preserve qualified site original ZIPs and technical freeze [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobr-rm16-site

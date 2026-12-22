@@ -17,12 +17,14 @@ if not token or len(account)!=32 or any(c not in "0123456789abcdefABCDEF" for c 
     fail("Cloudflare credentials absent or malformed")
 os.environ["CLOUDFLARE_API_TOKEN"]=token
 os.environ["CLOUDFLARE_ACCOUNT_ID"]=account
+DNS_TOKEN=os.environ.get("CLOUDFLARE_DNS_API_TOKEN","").strip() or token
+if any(c.isspace() for c in DNS_TOKEN):fail("malformed DNS credential")
 API="https://api.cloudflare.com/client/v4"
 PAGES=f"/accounts/{account}/pages/projects"
 class CFError(Exception):
     def __init__(self,code,operation):self.code=code;super().__init__(f"{operation} HTTP {code}")
 def api(path,method="GET",data=None):
-    headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"}
+    headers={"Authorization":"Bearer "+(DNS_TOKEN if path.startswith("/zones") else token),"Content-Type":"application/json"}
     body=json.dumps(data).encode() if data is not None else None
     try:
         with urllib.request.urlopen(urllib.request.Request(API+path,data=body,headers=headers,method=method),timeout=30) as r:
@@ -53,14 +55,20 @@ project=(matches or named or [None])[0]
 # DNS inspection precedes any canonical hostname changes. Never replace a record.
 zone=None;records=None;dns_issue=None
 try:
-    zones=list_all("/zones?"+urllib.parse.urlencode({"name":ZONE,"account.id":account,"status":"active"}))
-    zones=[z for z in zones if z.get("name")==ZONE and z.get("status")=="active" and z.get("account",{}).get("id")==account]
+    zones=list_all("/zones?"+urllib.parse.urlencode({"name":ZONE}))
+    exact=[z for z in zones if z.get("name")==ZONE]
+    zones=[z for z in exact if z.get("status")=="active"]
+    out["zoneDiscovery"]={"exactMatches":len(exact),"activeMatches":len(zones),"statuses":sorted({str(z.get("status")) for z in exact}),"separateDnsCredential":DNS_TOKEN!=token}
+    record()
+    print("RM16_ZONE_DISCOVERY",out["zoneDiscovery"])
     if len(zones)==1:
         zone=zones[0]["id"]
         records=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
         records=[r for r in records if r.get("name")==DOMAIN]
-    else:dns_issue="canonical Cloudflare zone not uniquely verified in this account"
-except CFError as e:dns_issue="canonical DNS inspection unavailable: "+str(e)
+    else:dns_issue="canonical DNS zone not uniquely visible as active to authorized DNS credential"
+except CFError as e:
+    dns_issue="canonical DNS inspection unavailable: "+str(e)
+    out["zoneDiscovery"]={"error":str(e),"separateDnsCredential":DNS_TOKEN!=token};record()
 if project is None:
     if records:
         # A pre-existing record must not be repointed or silently claimed.
@@ -130,13 +138,33 @@ try:
 except CFError as e:fail("cannot inspect canonical Pages domain association: "+str(e))
 domain=next((d for d in domains if d.get("name")==DOMAIN),None)
 if not domain or domain.get("status")!="active":
-    if dns_issue or zone is None or records is None:fail(dns_issue or "canonical DNS unavailable")
     if records and not (len(records)==1 and records[0].get("type")=="CNAME" and records[0].get("content","").rstrip(".")==host):
         fail("conflicting canonical DNS record; no record changed")
     if domain is None:
+        if records is None:
+            # Pages REST API attaches only; verify absence or exact target using public DNS before attaching.
+            def dnsquery(kind):
+                q=urllib.parse.urlencode({"name":DOMAIN,"type":kind})
+                with urllib.request.urlopen(urllib.request.Request("https://cloudflare-dns.com/dns-query?"+q,headers={"Accept":"application/dns-json"}),timeout=15) as r:return json.load(r)
+            try:
+                answers={k:dnsquery(k) for k in ("CNAME","A","AAAA","MX","TXT","NS")}
+            except (urllib.error.URLError,ValueError,TimeoutError):fail("public DNS conflict check unavailable; no association changed")
+            cname=answers["CNAME"]
+            exact_cname=[x for x in cname.get("Answer",[]) if x.get("type")==5 and x.get("name","").rstrip(".").lower()==DOMAIN]
+            absent=all(v.get("Status")==3 for v in answers.values())
+            matching=len(exact_cname)==1 and exact_cname[0].get("data","").rstrip(".").lower()==host.lower()
+            if not absent and not matching:fail("DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed")
+            out["publicDnsPreflight"]="NXDOMAIN" if absent else "MATCHING_CNAME";record()
         try:api(PAGES+"/"+name+"/domains","POST",{"name":DOMAIN})
         except CFError as e:fail("canonical domain association rejected: "+str(e))
         out["domainAssociated"]=True;record()
+    # Pages REST association does not itself modify DNS. If DNS credentials cannot see
+    # the zone, preserve the association and check whether the canonical host is already live.
+    if dns_issue or zone is None or records is None:
+        problem=poll(DOMAIN,3)
+        if problem:fail((dns_issue or "canonical DNS unavailable")+"; Pages association retained; canonical HTTPS verification: "+problem)
+        out.update(publicPaths=list(routes),headersVerified=list(expected)+["content-security-policy"],privateRoutesDenied=True,status="PASS_INFORMATIONAL_ONLY")
+        out.pop("blocker",None);record();print("RM16_PUBLICATION_PASS",DOMAIN,CANDIDATE);raise SystemExit(0)
     # Re-read to avoid overwriting a concurrently provisioned DNS record.
     try:current=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
     except CFError as e:fail("canonical DNS recheck failed: "+str(e))

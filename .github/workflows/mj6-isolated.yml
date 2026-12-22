@@ -1,5 +1,10 @@
 name: MJ-6 isolated authoritative Mahjong and recovery
 on:
+  push:
+    branches:
+      - 'qualification/mj6-isolated-20261222'
+    paths:
+      - '.github/workflows/mj6-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

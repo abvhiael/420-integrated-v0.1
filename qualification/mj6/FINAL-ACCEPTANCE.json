@@ -1,0 +1,90 @@
+{
+  "status": "CLOSED_REPOSITORY_QUALIFIED",
+  "candidate": "3536477fe6af1d9ad91ed349dfcf823d5310bb9a",
+  "base": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
+  "run": 50991322019,
+  "jobs": {
+    "browser": 157422328297,
+    "engine": 157422328523,
+    "postgres": 157422328724
+  },
+  "artifacts": [
+    {
+      "name": "engine",
+      "artifact_id": 17518732500,
+      "path": "engine-17518732500.zip",
+      "bytes": 703,
+      "sha256": "32c944b911610b9d7a48922b8c86be5d638b1445299c65f93accd07a6710c661",
+      "internal_checksums": {
+        "head.txt": "aed2484162ae27f6364d4e3c6096dbc51b7f05d29d6e10ea29dacb871a8614e0",
+        "engine.log": "49ae1e3c3bd981d65fa6098b335d273c19e582691f106d00c5757fe8f8ff7399"
+      },
+      "git_blob": "0166263605a4af964b9014cdbbc31434938a939d"
+    },
+    {
+      "name": "postgres",
+      "artifact_id": 17518822914,
+      "path": "postgres-17518822914.zip",
+      "bytes": 1015,
+      "sha256": "1ff926f9da94331004de1823ba06f679e8e9d8929941abfc02ad2315ae593d0f",
+      "internal_checksums": {
+        "head.txt": "aed2484162ae27f6364d4e3c6096dbc51b7f05d29d6e10ea29dacb871a8614e0",
+        "postgres.log": "2ff73b607f5f199653266eff5338c8191794ffb9db40e4474602a709061b2e25"
+      },
+      "git_blob": "821b719c0dc39a2a490f57c246016ab8b6355b68"
+    },
+    {
+      "name": "browser",
+      "artifact_id": 17519272812,
+      "path": "browser-17519272812.zip",
+      "bytes": 1179605,
+      "sha256": "e7698aba7187754f0da1d7ac615a32fa8cb390f65561638d5a9a129f1a44d58c",
+      "internal_checksums": {
+        "BROWSER.json": "5c236799504f6ae779860bc63c3aaa0712e72ead5558b4eb3ad7389b1ef3e850",
+        "browser.log": "5794aaddc9a622d7b5d4587dab217c319abff2a8616d67296db3000ce230c56a",
+        "build.log": "8781727bc705fce11a253f658681a0c081150c2332ca529e1344e97a110c1791",
+        "frontend.log": "ebce981ade123f8a29bca975828e6b8d43cdb4769971f94b7f0d198c9f8e0957",
+        "head.txt": "aed2484162ae27f6364d4e3c6096dbc51b7f05d29d6e10ea29dacb871a8614e0",
+        "online-recovery.png": "f1dc5b33c339bf89bc07e1399101db8e8875db2df3ab7c9d584ea8dbca395881"
+      },
+      "git_blob": "af87c288eebc07d2c7dae253d366d30535d37a2f"
+    }
+  ],
+  "source_pins": {
+    ".github/workflows/mj6-multiplayer.yml": "6f63a08734f5c92c43ed3f98368af2c7cdcca3c1",
+    "bong-goggles/web/core/mahjong-local-ui.js": "22b07e55ac8d249f6849c23270dda4169d59c35e",
+    "bong-goggles/web/core/mahjong-network.js": "8b2e508b8c5564d5b303e832f1faf27c90eab0c4",
+    "bong-goggles/web/core/mahjong-tabletop.js": "bf5bb21218b6ff29b70875b73b1749b17d6fdab4",
+    "bong-goggles/web/scripts/qualify-mj6-browser.mjs": "0ec882b6c53ae2a2fc47ccf3b563d0d10db5d674",
+    "bong-goggles/web/scripts/qualify-web.mjs": "0ed8a6d02712bf87fe2d2641cfb99fdc497aa408",
+    "cmd/bong-goggles-social/main.go": "e92ca078ffd115bf6c916ea53a93644206bf1479",
+    "deployments/bong-goggles-mahjong/runtime-grants.sql": "50bb194e36469cf1480771dad2460fe735dee7bc",
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": "7adb820c4c0be0376641b088faa8389cc3da5abd",
+    "docs/games/classics/MJ-6-MULTIPLAYER.md": "85206d2d341ae74afd6ae91a566d09ececb4f955",
+    "services/bong-goggles-account-social/http.go": "4a929ccad5191f1ba7a06ecffa54d5cd7a2e1141",
+    "services/bong-goggles-account-social/mahjong_http.go": "2ee8789779c64e9354be8f5c5c8d0dc33edca452",
+    "services/bong-goggles-account-social/mahjong_matches.go": "d6799ba470798be6872e1e01b6daf3f1c5c55c33",
+    "services/bong-goggles-account-social/mahjongwall/multiplayer.go": "a063315453b31048272dff93292919c913ff03b9",
+    "services/bong-goggles-account-social/mahjongwall/multiplayer_test.go": "47597b2173a119094ed7202ee35ff4b70d1190d1",
+    "services/bong-goggles-account-social/mahjongwall/restore.go": "e18cb365aec12378948d5aa602262a5146b629aa",
+    "services/bong-goggles-account-social/migrations/021_mahjong_matches.sql": "80c50ad4746daa7831b9d44dcb26aebb762b2b5e",
+    "services/bong-goggles-account-social/mj6_browser_integration_test.go": "75f4e9047ff8f095b23f94b35220f63bd7f05689",
+    "services/bong-goggles-account-social/mj6_integration_test.go": "152ab3d8fdd8d6522f5f8bd2f7af0c3031acc891",
+    "services/bong-goggles-account-social/store.go": "076a130e1c96b500d7c4534091a166942a3b6f9c"
+  },
+  "internal_checksums": 10,
+  "qualification_reruns": 0,
+  "production_activation": false,
+  "closure": {
+    "date": "2026-12-22",
+    "archive_commit": "2d2b7d0b9790c1f8b31175ff0ae4d28cb93db69c",
+    "archive_run": 50993250507,
+    "archive_job": 157428561244,
+    "independent_readback": "PASS",
+    "verified_original_archives": 3,
+    "verified_internal_checksums": 10,
+    "unchanged_qualified_source_blobs": 18,
+    "production_activation": false,
+    "scope": "MJ-6 repository qualification only; MJ-7 and later gates unchanged"
+  }
+}

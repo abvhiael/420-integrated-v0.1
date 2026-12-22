@@ -59,7 +59,7 @@ func normalize(in Input)(Input,error){
 func Migrate(ctx context.Context,db *sql.DB)error{
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420003003)");e!=nil{return e}
- if _,e=tx.ExecContext(ctx,schema);e!=nil{return e};if _,e=tx.ExecContext(ctx,publishingSchema);e!=nil{return e};return tx.Commit()
+ if _,e=tx.ExecContext(ctx,schema);e!=nil{return e};if _,e=tx.ExecContext(ctx,publishingSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,socialSchema);e!=nil{return e};return tx.Commit()
 }
 func Ready(ctx context.Context,db *sql.DB)error{
  var ok bool
@@ -103,16 +103,18 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
  ctx:=r.Context();path:=strings.TrimPrefix(r.URL.Path,"/api/v1/")
  if path==r.URL.Path{deny(w,404);return}
+ if strings.HasPrefix(path,"social/"){h.serveSocial(w,r,path);return}
  if path=="signals"||strings.HasPrefix(path,"signals/")||path=="me/signals"{h.serveSignals(w,r,path);return}
  if r.Method=="GET"&&path=="profiles"{
   q:=strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")));if len(q)>30||q!=""&&!regexp.MustCompile("^[a-z0-9_]+$").MatchString(q)||len(r.URL.Query())>1||len(r.URL.Query()["q"])>1{deny(w,400);return}
-  rows,e:=h.db.QueryContext(ctx,"SELECT "+projection+" FROM smoke_signals.profiles WHERE public AND status='active' AND left(handle,length($1))=$1 ORDER BY handle LIMIT 50",q);if e!=nil{dbError(w,e);return};defer rows.Close()
+  viewer,e:=h.viewer(r);if e!=nil{deny(w,503);return}
+  rows,e:=h.db.QueryContext(ctx,"SELECT "+projection+" FROM smoke_signals.profiles WHERE public AND status='active' AND left(handle,length($1))=$1 AND NOT smoke_signals.is_blocked(subject,$2) AND NOT EXISTS(SELECT 1 FROM smoke_signals.mutes m WHERE m.actor=$2 AND m.target=subject) ORDER BY handle LIMIT 50",q,viewer);if e!=nil{dbError(w,e);return};defer rows.Close()
   result:=[]Profile{};for rows.Next(){p,e:=scan(rows);if e!=nil{dbError(w,e);return};result=append(result,p)};if rows.Err()!=nil{deny(w,503);return};reply(w,200,result);return
  }
  if r.URL.RawQuery!=""{deny(w,400);return}
  if r.Method=="GET"&&strings.HasPrefix(path,"profiles/"){
   parts:=strings.Split(path,"/");if len(parts)<2||len(parts)>3||!handleRE.MatchString(parts[1]){deny(w,404);return}
-  if len(parts)==2{p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM smoke_signals.profiles WHERE handle=$1 AND public AND status='active'",parts[1]));if e!=nil{dbError(w,e);return};reply(w,200,p);return}
+  if len(parts)==2{viewer,e:=h.viewer(r);if e!=nil{deny(w,503);return};p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM smoke_signals.profiles WHERE handle=$1 AND smoke_signals.can_view_profile(subject,$2)",parts[1],viewer));if e!=nil{dbError(w,e);return};reply(w,200,p);return}
   h.media(w,r,parts[1],parts[2],false);return
  }
  if !strings.HasPrefix(path,"me"){deny(w,404);return}
@@ -143,7 +145,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
 }
 func(h *Handler) media(w http.ResponseWriter,r *http.Request,key,kind string,owner bool){
  if kind!="avatar"&&kind!="banner"{deny(w,404);return}
- where:="handle=$1 AND public AND status='active'";if owner{where="subject=$1 AND status='active'"}
- var data []byte;e:=h.db.QueryRowContext(r.Context(),"SELECT "+kind+" FROM smoke_signals.profiles WHERE "+where,key).Scan(&data);if e!=nil||len(data)==0{if e!=nil&&!errors.Is(e,sql.ErrNoRows){dbError(w,e)}else{deny(w,404)};return}
+ where:="handle=$1 AND smoke_signals.can_view_profile(subject,$2)";args:=[]any{key};if owner{where="subject=$1 AND status='active'"}else{viewer,e:=h.viewer(r);if e!=nil{deny(w,503);return};args=append(args,viewer)}
+ var data []byte;e:=h.db.QueryRowContext(r.Context(),"SELECT "+kind+" FROM smoke_signals.profiles WHERE "+where,args...).Scan(&data);if e!=nil||len(data)==0{if e!=nil&&!errors.Is(e,sql.ErrNoRows){dbError(w,e)}else{deny(w,404)};return}
  w.Header().Set("Content-Type","image/png");w.WriteHeader(200);_,_=w.Write(data)
 }

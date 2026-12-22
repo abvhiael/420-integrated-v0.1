@@ -38,6 +38,7 @@ type SignalCommand struct {
  Audience string `json:"audience,omitempty"`
  ParentID string `json:"parentId,omitempty"`
  ParentPart int `json:"parentPart,omitempty"`
+ QuoteID string `json:"quoteId,omitempty"`
  ScheduledAt *time.Time `json:"scheduledAt,omitempty"`
 }
 type SignalPart struct {
@@ -55,6 +56,7 @@ type Signal struct {
  DisplayName string `json:"displayName"`
  ParentID string `json:"parentId,omitempty"`
  ParentPart int `json:"parentPart,omitempty"`
+ QuoteID string `json:"quoteId,omitempty"`
  Audience string `json:"audience"`
  State string `json:"state"`
  Revision int64 `json:"revision"`
@@ -79,11 +81,11 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
- e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt)
+ e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt)
  if e!=nil{return s,e}
  s.Mine=s.author==viewer
  s.URL="signals.html#/signal/"+s.ID
@@ -131,11 +133,12 @@ func validParts(parts []string,empty bool)bool{
 func validateCommand(c SignalCommand)error{
  if !uuidRE.MatchString(c.CommandID){return ErrSignalInput}
  if c.Action=="create"{
+  if c.QuoteID!=""&&(!uuidRE.MatchString(c.QuoteID)||c.ParentID!=""){return ErrSignalInput}
   if c.ID!=""||c.Revision!=0||c.ScheduledAt!=nil||!audienceOK(c.Audience)||!validParts(c.Parts,true){return ErrSignalInput}
   if c.ParentID==""&&c.ParentPart!=0||c.ParentID!=""&&(!uuidRE.MatchString(c.ParentID)||c.ParentPart<1||c.ParentPart>MaxThreadParts){return ErrSignalInput}
   return nil
  }
- if !uuidRE.MatchString(c.ID)||c.Revision<1||c.ParentID!=""||c.ParentPart!=0{return ErrSignalInput}
+ if !uuidRE.MatchString(c.ID)||c.Revision<1||c.ParentID!=""||c.ParentPart!=0||c.QuoteID!=""{return ErrSignalInput}
  switch c.Action{
  case "edit":
   if !audienceOK(c.Audience)||!validParts(c.Parts,true)||c.ScheduledAt!=nil{return ErrSignalInput}
@@ -159,11 +162,12 @@ func lockAuthor(ctx context.Context,tx *sql.Tx,author string)(string,error){
 func parentVisible(ctx context.Context,tx *sql.Tx,id string,part int,author string)(int,error){
  if id==""{return 0,nil}
  var depth,n int;var visible bool
- e:=tx.QueryRowContext(ctx,"SELECT depth,cardinality(parts),smoke_signals.can_view_published(id,$2) FROM smoke_signals.publications WHERE id=$1",id,author).Scan(&depth,&n,&visible)
+ e:=tx.QueryRowContext(ctx,"SELECT (SELECT max(level) FROM smoke_signals.signal_lineage(id)),cardinality(parts),smoke_signals.can_view_published(id,$2) FROM smoke_signals.publications WHERE id=$1",id,author).Scan(&depth,&n,&visible)
  if errors.Is(e,sql.ErrNoRows){return 0,ErrSignalForbidden};if e!=nil{return 0,e}
  if !visible||part<1||part>n||depth>=32{return 0,ErrSignalForbidden}
- return depth+1,nil
+ var replyDepth int;if e=tx.QueryRowContext(ctx,"SELECT depth FROM smoke_signals.publications WHERE id=$1",id).Scan(&replyDepth);e!=nil{return 0,e};return replyDepth+1,nil
 }
+func quoteVisible(ctx context.Context,tx *sql.Tx,id,author string)error{if id==""{return nil};_,e:=parentVisible(ctx,tx,id,1,author);return e}
 func snapshot(ctx context.Context,tx *sql.Tx,id,kind string)error{
  // Serialize event allocation through commit. A downstream sequence cursor
  // cannot advance past an uncommitted lower event from another transaction.
@@ -185,6 +189,7 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
  if !subjectRE.MatchString(author){return Signal{},ErrSignalForbidden}
  if e:=validateCommand(c);e!=nil{return Signal{},e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return Signal{},e};defer tx.Rollback()
+ if e=socialLock(ctx,tx);e!=nil{return Signal{},e}
  status,e:=lockAuthor(ctx,tx,author);if e!=nil{return Signal{},e};if status!="active"{return Signal{},ErrSignalForbidden}
  var seen bool
  if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.publication_commands WHERE author=$1 AND command_id=$2)",author,c.CommandID).Scan(&seen);e!=nil{return Signal{},e}
@@ -192,11 +197,12 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
  id:=c.ID;kind:=""
  if c.Action=="create"{
   depth,e:=parentVisible(ctx,tx,c.ParentID,c.ParentPart,author);if e!=nil{return Signal{},e}
+  if e=quoteVisible(ctx,tx,c.QuoteID,author);e!=nil{return Signal{},e}
   id,e=newSignalID();if e!=nil{return Signal{},e}
-  var parent any;var part any
+  var parent any;var part any;var quote any;if c.QuoteID!=""{quote=c.QuoteID}
   if c.ParentID!=""{parent=c.ParentID;part=c.ParentPart}
-  if _,e=tx.ExecContext(ctx,`INSERT INTO smoke_signals.publications(id,author,parent_id,parent_part,depth,parts,audience,state,revision)
- VALUES($1,$2,$3,$4,$5,$6,$7,'draft',1)`,id,author,parent,part,depth,pq.Array(c.Parts),c.Audience);e!=nil{return Signal{},e}
+  if _,e=tx.ExecContext(ctx,`INSERT INTO smoke_signals.publications(id,author,parent_id,parent_part,depth,parts,audience,state,revision,quote_id)
+ VALUES($1,$2,$3,$4,$5,$6,$7,'draft',1,$8)`,id,author,parent,part,depth,pq.Array(c.Parts),c.Audience,quote);e!=nil{return Signal{},e}
   kind="draft_created"
  }else{
   s,e:=readSignal(tx.QueryRowContext(ctx,"SELECT "+signalColumns+signalFrom+" WHERE p.id=$1 AND p.author=$2 FOR UPDATE OF p",id,author),author)
@@ -209,7 +215,7 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
    kind="edited"
   case "publish","schedule":
    if s.State!="draft"||!validParts(s.raw,false){return Signal{},ErrSignalConflict}
-   if _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);e!=nil{return Signal{},e}
+   if _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);e!=nil{return Signal{},e};if e=quoteVisible(ctx,tx,s.QuoteID,author);e!=nil{return Signal{},e}
    if c.Action=="schedule"{
     var valid bool
     if e=tx.QueryRowContext(ctx,"SELECT $1::timestamptz>clock_timestamp() AND $1::timestamptz<=clock_timestamp()+interval '365 days'",c.ScheduledAt).Scan(&valid);e!=nil{return Signal{},e};if !valid{return Signal{},ErrSignalInput}
@@ -245,10 +251,10 @@ func (h *Handler) listSignals(ctx context.Context,viewer,scope,parent string,lim
   if viewer==""{return nil,ErrSignalForbidden}
   rows,e=h.db.QueryContext(ctx,query+" WHERE p.author=$1 AND a.status='active' AND p.state<>'deleted' ORDER BY p.updated_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "public":
-  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.can_view_published(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
+  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "replies":
   if !uuidRE.MatchString(parent){return nil,sql.ErrNoRows}
-  rows,e=h.db.QueryContext(ctx,query+" WHERE p.parent_id=$2 AND p.state='published' AND smoke_signals.can_view_published(p.id,$1) ORDER BY p.published_at,p.id LIMIT $3 OFFSET $4",viewer,parent,limit,offset)
+  rows,e=h.db.QueryContext(ctx,query+" WHERE p.parent_id=$2 AND p.state='published' AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at,p.id LIMIT $3 OFFSET $4",viewer,parent,limit,offset)
  default:return nil,ErrSignalInput
  }
  if e!=nil{return nil,e};defer rows.Close()
@@ -282,10 +288,11 @@ func RunScheduled(ctx context.Context,db *sql.DB,limit int)(int,error){
 }
 func publishDue(ctx context.Context,db *sql.DB,id,author string)(bool,error){
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()
+ if e=socialLock(ctx,tx);e!=nil{return false,e}
  status,e:=lockAuthor(ctx,tx,author);if e!=nil{return false,e}
  s,e:=readSignal(tx.QueryRowContext(ctx,"SELECT "+signalColumns+signalFrom+" WHERE p.id=$1 AND p.author=$2 AND p.state='scheduled' AND p.scheduled_at<=clock_timestamp() FOR UPDATE OF p",id,author),author)
  if errors.Is(e,sql.ErrNoRows){return false,nil};if e!=nil{return false,e}
- _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author)
+ _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);if e==nil{e=quoteVisible(ctx,tx,s.QuoteID,author)}
  blocked:=status!="active"||errors.Is(e,ErrSignalForbidden)||!validParts(s.raw,false)
  if e!=nil&&!errors.Is(e,ErrSignalForbidden){return false,e}
  kind:="published";q:="UPDATE smoke_signals.publications SET state='published',scheduled_at=NULL,published_at=clock_timestamp(),revision=revision+1,updated_at=clock_timestamp() WHERE id=$1"

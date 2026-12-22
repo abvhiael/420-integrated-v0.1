@@ -42,16 +42,13 @@ def list_all(path):
         info=j.get("result_info") or {}
         if len(batch)<size or page>=(info.get("total_pages") or 101):return rows
     fail("project or DNS inventory exceeded bounded pagination")
-def project_domain(p):return DOMAIN in (p.get("domains") or [])
+# Resolve the one existing, previously provisioned project by its exact API resource.
+# The list response is not the authoritative source for production deployment metadata.
 try:
-    projects=list_all(PAGES)
-except CFError as e:fail("cannot enumerate authorized Pages projects: "+str(e))
-matches=[p for p in projects if project_domain(p)]
-if len(matches)>1:fail("ambiguous existing canonical Pages domain")
-named=[p for p in projects if p.get("name")=="doobr"]
-if len(named)>1:fail("ambiguous existing DOOBr Pages project")
-if matches and named and matches[0]["name"]!=named[0]["name"]:fail("canonical domain and named DOOBr project belong to different projects")
-project=(matches or named or [None])[0]
+    project=api(PAGES+"/doobr")["result"]
+except CFError as e:fail("exact DOOBr Pages project lookup failed: "+str(e))
+if project.get("name")!="doobr":
+    fail("exact project identity mismatch")
 # DNS inspection precedes any canonical hostname changes. Never replace a record.
 zone=None;records=None;dns_issue=None
 try:
@@ -69,20 +66,31 @@ try:
 except CFError as e:
     dns_issue="canonical DNS inspection unavailable: "+str(e)
     out["zoneDiscovery"]={"error":str(e),"separateDnsCredential":DNS_TOKEN!=token};record()
-if project is None:
-    if records:
-        # A pre-existing record must not be repointed or silently claimed.
-        fail("existing canonical DNS record without matching Pages project; no record changed")
-    try:project=api(PAGES,"POST",{"name":"doobr","production_branch":"main"})["result"]
-    except CFError as e:fail("cannot create isolated DOOBr informational Pages project: "+str(e))
-    out["projectCreated"]=True
-else:out["projectCreated"]=False
 name=project.get("name");host=project.get("subdomain")
-if not isinstance(name,str) or not name or not isinstance(host,str) or not host.endswith(".pages.dev") or project.get("production_branch")!="main" or project.get("uses_functions"):
-    fail("project is not a verified static Pages production target")
-out.update(project=name,pagesHost=host)
+canonical=project.get("canonical_deployment") or {}
+source=project.get("source") or {}
+metadata=(canonical.get("deployment_trigger") or {}).get("metadata") or {}
+out.update(project=name,pagesHost=host,projectCreated=False,projectValidation={
+    "productionBranch":project.get("production_branch"),
+    "projectUsesFunctions":project.get("uses_functions"),
+    "canonicalUsesFunctions":canonical.get("uses_functions"),
+    "canonicalEnvironment":canonical.get("environment"),
+    "canonicalCommit":metadata.get("commit_hash"),
+    "gitIntegration":bool(source),
+    "automaticProductionDeployments":(source.get("config") or {}).get("production_deployments_enabled"),
+    "canonicalDomainListed":DOMAIN in (project.get("domains") or [])
+})
 record()
-print("RM16_PAGES_TARGET",name,host,"created",out["projectCreated"])
+print("RM16_PROJECT_METADATA",out["projectValidation"],"host",host)
+if name!="doobr" or host!="doobr.pages.dev":
+    fail("exact DOOBr project/Pages hostname mismatch")
+# A project-level setting can describe earlier deployments; verify the actual production
+# deployment has no functions. Do not modify project configuration or redeploy.
+if canonical.get("uses_functions") is True or (canonical.get("uses_functions") is not False and project.get("uses_functions") is True):
+    fail("canonical Pages deployment is not proven static")
+if canonical.get("environment") not in (None,"production"):
+    fail("canonical deployment is not production")
+print("RM16_PAGES_TARGET",name,host)
 assert (ROOT/"404.html").is_file() and (ROOT/"_headers").is_file() and not (ROOT/"private").exists()
 manifest={}
 for line in pathlib.Path("rm16-evidence/dist-SHA256SUMS").read_text().splitlines():
@@ -119,15 +127,9 @@ def poll(host,attempts=12):
             last=str(e)
             if i+1<attempts:time.sleep(5)
     return last
-try:
-    verify(host);out["reusedExistingDeployment"]=True
-except (ValueError,urllib.error.URLError,TimeoutError):
-    try:
-        subprocess.run(["npx","--yes","wrangler@4","pages","deploy",str(ROOT),"--project-name="+name,"--branch=main","--commit-hash="+CANDIDATE,"--commit-message=DOOBR RM16 informational-only publication"],check=True)
-    except subprocess.CalledProcessError:fail("Pages deployment command failed")
-    out["reusedExistingDeployment"]=False
-    problem=poll(host)
-    if problem:fail("Pages hostname not independently verified: "+problem)
+problem=poll(host,3)
+if problem:fail("previously qualified Pages deployment no longer matches retained bytes/headers: "+problem)
+out["reusedExistingDeployment"]=True
 out["pagesHostVerified"]=True
 out["privateRoutesDenied"]=True
 out["status"]="PAGES_HOST_PASS_CANONICAL_PENDING"
@@ -137,6 +139,9 @@ try:
     domains=api(PAGES+"/"+name+"/domains")["result"]
 except CFError as e:fail("cannot inspect canonical Pages domain association: "+str(e))
 domain=next((d for d in domains if d.get("name")==DOMAIN),None)
+out["domainStatus"]=domain.get("status") if domain else "ABSENT"
+record()
+print("RM16_DOMAIN_STATUS",out["domainStatus"])
 if not domain or domain.get("status")!="active":
     if records and not (len(records)==1 and records[0].get("type")=="CNAME" and records[0].get("content","").rstrip(".")==host):
         fail("conflicting canonical DNS record; no record changed")

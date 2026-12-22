@@ -4,7 +4,7 @@ on:
     branches: [implementation/doobr-rm16-site]
     paths: ['.github/workflows/doobr-rm16-publication.yml','docs/audit/doobr-rm16-evidence/publish-qualified.py']
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   publish:
@@ -15,7 +15,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 12
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,18 +27,25 @@ jobs:
           git diff --exit-code 7d7c37d429f38c81b2cbf626fa9b9d25335e886e HEAD -- web/doobr/ web/doobr-private/ doobr/ mobile/doobr/ contracts/ go.mod go.sum
           gh api repos/abvhiael/420-integrated-v0.1/actions/jobs/158023536607 | jq -e '.conclusion=="success" and .run_id==51166065833' >/dev/null
           python3 -m py_compile docs/audit/doobr-rm16-evidence/publish-qualified.py
-      - uses: actions/download-artifact@v4
-        with:
-          name: doobr-rm16-qualified-public-dist
-          path: web/doobr/dist
-          run-id: 51166065833
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: doobr-rm16-site-evidence
-          path: rm16-evidence
-          run-id: 51166065833
-          github-token: ${{ github.token }}
+      - name: Extract independently pinned permanent qualification archives
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          d=pathlib.Path("docs/audit/doobr-rm16-evidence")
+          m=json.loads((d/"manifest.json").read_text())
+          assert m["candidate"]=="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
+          for a in m["archives"]:
+              if a["id"] not in (17592634810,17592472832):continue
+              p=d/a["path"];b=p.read_bytes()
+              assert len(b)==a["size"] and hashlib.sha256(b).hexdigest()==a["sha256"]
+              dest=pathlib.Path("rm16-evidence" if a["id"]==17592634810 else "web/doobr/dist")
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  for n in z.namelist():
+                      assert not n.startswith("/") and ".." not in pathlib.PurePosixPath(n).parts
+                  z.extractall(dest)
+          PY
       - name: Verify retained distribution and provision only verified informational target
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -55,3 +62,38 @@ jobs:
           name: doobr-rm16-publication-evidence
           path: rm16-publication.json
           if-no-files-found: error
+      - name: Permanently retain publication evidence and verify exact source freeze
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f rm16-publication.json
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,os
+          d=pathlib.Path("docs/audit/doobr-rm16-evidence")
+          f=d/"final-freeze.json"; mpath=d/"manifest.json"; m=json.loads(mpath.read_text())
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          assert sha(f.read_bytes())==m["finalFreeze"]["sha256"] and blob(f.read_bytes())==m["finalFreeze"]["blob"]
+          frozen=json.loads(f.read_text());assert len(frozen["pins"])==604
+          for p in frozen["pins"]:
+              b=pathlib.Path(p["path"]).read_bytes()
+              assert sha(b)==p["sha256"] and blob(b)==p["git_blob"],p["path"]
+          for a in m["archives"]:
+              b=(d/a["path"]).read_bytes()
+              assert sha(b)==a["sha256"] and blob(b)==a["blob"] and len(b)==a["size"]
+          raw=pathlib.Path("rm16-publication.json").read_bytes(); result=json.loads(raw)
+          assert result["candidate"]==m["candidate"]
+          run=int(os.environ["GITHUB_RUN_ID"]);name=f"publication-{run}.json";(d/name).write_bytes(raw)
+          entry={"run":run,"head":os.environ["GITHUB_SHA"],"result":result["status"],"path":name,"sha256":sha(raw),"blob":blob(raw),"size":len(raw)}
+          if "blocker" in result:entry["reason"]=result["blocker"]
+          m["publicationAttempts"]=[a for a in m["publicationAttempts"] if a["run"]!=run]+[entry]
+          m["publicationEvidence"]=entry
+          m["status"]="FINAL_PUBLICATION_PASS_PENDING_READBACK_AND_MERGE" if result["status"]=="PASS_INFORMATIONAL_ONLY" else "LOCAL_QUALIFICATION_PASS_ARCHIVED_PUBLICATION_PENDING"
+          mpath.write_text(json.dumps(m,indent=2)+"\n")
+          print("RM16_PUBLICATION_EVIDENCE_ARCHIVE",run,entry["result"],"604 pins verified",entry["sha256"])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/audit/doobr-rm16-evidence/manifest.json "docs/audit/doobr-rm16-evidence/publication-${GITHUB_RUN_ID}.json"
+          git commit -m 'RM16 retain exact canonical publication result and freeze readback [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobr-rm16-site

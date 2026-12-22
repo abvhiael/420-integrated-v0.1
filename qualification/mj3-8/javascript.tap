@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: all frozen point schedule entries, every seat and payer, exact conservation
+ok 1 - all frozen point schedule entries, every seat and payer, exact conservation
+  ---
+  duration_ms: 2.294291
+  type: 'test'
+  ...
+# Subtest: minimum legal score uses only actual tiles and permitted bonuses
+ok 2 - minimum legal score uses only actual tiles and permitted bonuses
+  ---
+  duration_ms: 1.784965
+  type: 'test'
+  ...
+# Subtest: real capped self-draw, human explanation and score forgery rejection
+ok 3 - real capped self-draw, human explanation and score forgery rejection
+  ---
+  duration_ms: 12.887283
+  type: 'test'
+  ...
+# Subtest: actual opening discard fixed limit with one payer and dealer rotation
+ok 4 - actual opening discard fixed limit with one payer and dealer rotation
+  ---
+  duration_ms: 6.120525
+  type: 'test'
+  ...
+# Subtest: actual robbed added kong uses payer-only settlement and no duplicate points
+ok 5 - actual robbed added kong uses payer-only settlement and no duplicate points
+  ---
+  duration_ms: 25.137338
+  type: 'test'
+  ...
+# Subtest: complete actual match: draw, dealer retention, negative balances, all four rounds and tied placement
+ok 6 - complete actual match: draw, dealer retention, negative balances, all four rounds and tied placement
+  ---
+  duration_ms: 455.162336
+  type: 'test'
+  ...
+# Subtest: secure constructor starts an authoritative four-seat match
+ok 7 - secure constructor starts an authoritative four-seat match
+  ---
+  duration_ms: 3.174464
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 585.54929

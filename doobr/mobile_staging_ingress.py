@@ -5,13 +5,19 @@ from time import monotonic
 from .auth import Denied
 
 class RateLimiter:
- def __init__(self,*,max_requests=20,window_seconds=60,clock=monotonic):
+ def __init__(self,*,max_requests=20,window_seconds=60,clock=monotonic,max_keys=4096):
   self.max_requests=max_requests;self.window_seconds=window_seconds
-  self.clock=clock;self.lock=Lock();self.events=defaultdict(deque)
+  if not 1<=max_requests<=1000 or not 1<=window_seconds<=3600 or not 1<=max_keys<=16384:raise ValueError("invalid limiter bounds")
+  self.clock=clock;self.lock=Lock();self.events=defaultdict(deque);self.max_keys=max_keys
  def check(self,key):
   if not isinstance(key,str) or not key:raise Denied("missing admission key")
   with self.lock:
-   now=self.clock();q=self.events[key]
+   now=self.clock()
+   if key not in self.events and len(self.events)>=self.max_keys:
+    for k,q in list(self.events.items()):
+     if not q or now-q[-1]>=self.window_seconds:del self.events[k]
+    if len(self.events)>=self.max_keys:raise Denied("rate limiter capacity")
+   q=self.events[key]
    while q and now-q[0]>=self.window_seconds:q.popleft()
    if len(q)>=self.max_requests:raise Denied("rate limited")
    q.append(now)

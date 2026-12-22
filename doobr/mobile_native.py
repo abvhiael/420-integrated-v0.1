@@ -92,10 +92,11 @@ def configured_mobile_notifications(path,tenant):
     return MobileNotifications(transport=HTTPSJSON(c["endpoint"],authorization="Bearer "+token,limit=16384),
                                key_file=c["key_file"],key_sha256=c["key_sha256"])
 
-def handle_native(*,data,env,token,tenant,claims,issuer,store,identity,ledger,notifications,at):
+def handle_native(*,data,env,token,tenant,claims,issuer,store,identity,ledger,notifications,at,nonce_ledger):
     device=uid(claims["device_id"])
     session,expiry,nonce=proof(env=env,token=token,tenant=tenant,device=device,issuer=issuer,store=store,at=at)
     require(identity.verify_replay(token=token,tenant_id=tenant,device_id=device,at=at) is True)
+    nonce_ledger.consume(tenant=tenant,device=device,nonce=nonce,stamp=int(env["HTTP_X_DOOBR_TIME"]))
     op=data.get("operation")
     if op=="REPLAY":
         require(set(data)=={"operation","commands"} and isinstance(data["commands"],list) and len(data["commands"])<=MAX_ITEMS)

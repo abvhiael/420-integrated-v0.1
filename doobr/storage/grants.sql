@@ -71,3 +71,7 @@ GRANT INSERT ON doobr_private.privacy_actions TO doobr_privacy_writer;
 GRANT SELECT ON doobr_private.privacy_actions TO doobr_readonly;
 GRANT EXECUTE ON FUNCTION doobr_private.rm11_envelope(bytea,text) TO doobr_runtime,doobr_privacy_writer;
 GRANT EXECUTE ON FUNCTION doobr_private.rm11_payload_digest(jsonb,text) TO doobr_privacy_writer;
+
+-- RM14: append one-time device proof, and reclaim expired proofs only (RLS).
+GRANT INSERT,DELETE ON doobr_private.native_request_nonces TO doobr_runtime;
+GRANT EXECUTE ON FUNCTION doobr_private.rm14_prune_native_nonces(uuid) TO doobr_runtime;

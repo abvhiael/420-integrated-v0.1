@@ -56,8 +56,8 @@ class Native(rm04.DatabaseAuthority):
         if self.mode=="scope":p["binding_digest"]="0"*64
         raw=canonical(p);key=ed25519.Ed25519PrivateKey.generate() if self.mode=="forged" else self.notice_key
         return {"payload":rm04.enc(raw),"signature":rm04.enc(key.sign(raw))}
-    def call(self,body,*,key=None,stamp=None,token=None,**overrides):
-        raw=json.dumps(body,separators=(",",":")).encode();stamp=stamp or str(int(time.time()));nonce=newid();token=token or self.token
+    def call(self,body,*,key=None,stamp=None,token=None,nonce=None,**overrides):
+        raw=json.dumps(body,separators=(",",":")).encode();stamp=stamp or str(int(time.time()));nonce=nonce or newid();token=token or self.token
         key=key or self.key
         signature=key.sign(message(token,self.csrf,sha(raw),stamp,nonce),ec.ECDSA(hashes.SHA256()))
         env=dict(PATH_INFO=PATH,REQUEST_METHOD="POST",QUERY_STRING="",CONTENT_TYPE="application/json",CONTENT_LENGTH=str(len(raw)),
@@ -98,3 +98,15 @@ class Native(rm04.DatabaseAuthority):
         self.assertEqual(self.call(dict(data,provider_token="private address"))[0],403)
         self.lifecycle.revoke(self.token)
         self.assertEqual(self.call(data)[0],403)
+
+    def test_rm14_same_proof_rejected_after_restart(self):
+        from concurrent.futures import ThreadPoolExecutor
+        body={"operation":"REPLAY","commands":[]};nonce=newid();stamp=str(int(time.time()))
+        # ECDSA may produce distinct signatures for the same message; nonce reuse
+        # is prohibited regardless of signature representation or process identity.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results=list(pool.map(lambda _:self.call(body,nonce=nonce,stamp=stamp)[0],range(4)))
+        self.assertEqual(sorted(results),[200,403,403,403])
+        self.app=make_app(Config(TENANT,"private"),self.deps)
+        self.assertEqual(self.call(body,nonce=nonce,stamp=stamp)[0],403)
+        self.assertEqual(self.call(body)[0],200)

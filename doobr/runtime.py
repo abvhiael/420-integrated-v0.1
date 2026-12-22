@@ -190,6 +190,13 @@ def read_json(env):
         raise RequestError(400, "INVALID_REQUEST") from exc
     if not isinstance(data, dict):
         raise RequestError(400, "INVALID_REQUEST")
+    # Bounded JSON complexity independent of Python recursion limits.
+    stack=[(data,0)];nodes=0
+    while stack:
+        value,depth=stack.pop();nodes+=1
+        if depth>12 or nodes>1024:raise RequestError(400,"INVALID_REQUEST")
+        if isinstance(value,dict):stack.extend((v,depth+1) for v in value.values())
+        elif isinstance(value,list):stack.extend((v,depth+1) for v in value)
     return data
 
 def route(method, path, component):
@@ -248,6 +255,8 @@ def make_app(config, deps, *, clock=now, draining=None):
     store = deps.session_store if deps.session_store is not None else PostgresSessionStore(deps.connect)
     ledger = PostgresReplayLedger(deps.connect)
     draining = draining if draining is not None else Event()
+    from .resilience import NativeNonceLedger
+    nonces = NativeNonceLedger(deps.connect)
 
     def app(env, start):
         try:
@@ -359,10 +368,11 @@ def make_app(config, deps, *, clock=now, draining=None):
                 env["doobr.private_body_digest"]=private_body_digest(data)
                 claims=trusted_claims(deps.replay_transport,env,token,tenant,replay=True)
                 result=handle_native(data=data,env=env,token=token,tenant=tenant,claims=claims,issuer=deps.issuer,store=store,
-                    identity=deps.replay_identity,ledger=ledger,notifications=deps.mobile_notifications,at=at)
+                    identity=deps.replay_identity,ledger=ledger,notifications=deps.mobile_notifications,at=at,nonce_ledger=nonces)
             elif name == "replay":
-                claims = trusted_claims(deps.replay_transport, env, token, tenant, replay=True)
                 data = read_json(env)
+                env["doobr.private_body_digest"] = private_body_digest(data)
+                claims = trusted_claims(deps.replay_transport, env, token, tenant, replay=True)
                 if set(data) != {"commands"} or not isinstance(data["commands"], list) or len(data["commands"]) > MAX_ITEMS:
                     raise RequestError(400, "INVALID_REQUEST")
                 commands = []
@@ -399,6 +409,11 @@ class _DiscardErrors:
 class QuietHandler(WSGIRequestHandler):
     def log_message(self, *args):
         pass  # no private URL, identifier or header in access logs
+    def parse_request(self):
+        if not super().parse_request():return False
+        if sum(len(k)+len(v) for k,v in self.headers.items())>16384 or len(self.headers.get_all("Content-Length",[]))>1 or self.headers.get("Transfer-Encoding"):
+            self.send_error(400,"Invalid request");return False
+        return True
     def get_stderr(self):
         return _DiscardErrors()  # WSGI tracebacks can contain request/provider values
 
@@ -427,29 +442,41 @@ def run(config, deps, stop=None):
     config.validate()
     deps.validate(config.component)
     stop = stop if stop is not None else Event()
+    from .resilience import Guard, ConcurrentServer, report_cycle
+    guard=Guard(config.component)
+    instance,started=str(uuid4()),now()
     if config.component == "worker":
-        instance, started = str(uuid4()), now()
         while not stop.is_set():
-            worker_once(config, deps, instance, started)
+            try:
+                worker_once(config,deps,instance,started)
+                report_cycle(guard,ready(config,deps))
+            except Exception:
+                report_cycle(guard,False)
             stop.wait(config.poll_seconds)
         return
-    app = make_app(config, deps, draining=stop)
-    instance, started = str(uuid4()), now()
-    next_heartbeat = started
-    with make_server(config.bind, config.port, app, server_class=BoundedServer,
-                     handler_class=QuietHandler) as server:
-        server.timeout = 0.5
+    app=guard.wrap(make_app(config,deps,draining=stop))
+    next_heartbeat=started
+    with make_server(config.bind,config.port,app,server_class=ConcurrentServer,handler_class=QuietHandler) as server:
+        server.timeout=0.5
+        server.guard=guard
         while not stop.is_set():
-            at = now()
-            if at >= next_heartbeat:
-                heartbeat(connect=deps.connect, tenant_id=config.tenant_id, instance_id=instance,
-                          role="API", started_at=started, at=at)
-                next_heartbeat = at + timedelta(seconds=config.poll_seconds)
+            at=now()
+            if at>=next_heartbeat:
+                try:
+                    heartbeat(connect=deps.connect,tenant_id=config.tenant_id,instance_id=instance,
+                              role="API",started_at=started,at=at)
+                    report_cycle(guard,ready(config,deps))
+                except Exception:
+                    report_cycle(guard,False)
+                next_heartbeat=now()+timedelta(seconds=config.poll_seconds)
             server.handle_request()
 
 def main():
-    config = Config.from_env(os.environ)
-    deps = load_dependencies(config)
+    try:
+        config = Config.from_env(os.environ)
+        deps = load_dependencies(config)
+    except Exception:
+        raise SystemExit("DOOBr configuration unavailable") from None
     stop = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stop.set())

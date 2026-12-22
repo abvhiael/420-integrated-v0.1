@@ -6,8 +6,8 @@ from doobr.auth import Denied
 from doobr.privacy_retention import enforce_public_projection,RetentionDecision,authorize_erasure
 from doobr.travel_card import presence_card
 NOW=datetime(2026,10,12,tzinfo=timezone.utc)
-PROJECTION=dict(region_id="VANCOUVER",state="UNKNOWN",label="public regional presence",
- disclaimer="Information only",checkout_enabled=False,booking_enabled=False,handoff_type="EXTERNAL_DEEP_LINK")
+PROJECTION=dict(region_id="VANCOUVER",state="UNKNOWN",label="DOOBr regional presence (informational only)",
+ disclaimer="Service presence does not establish legal delivery eligibility.",checkout_enabled=False,booking_enabled=False,handoff_type="EXTERNAL_DEEP_LINK")
 def fixture(**kw):
  fields=dict(tenant_id="tenant",subject_ref="subject",record_ref="record",purpose="DATA_SUBJECT_ERASURE",
  legal_hold=False,retention_until=NOW-timedelta(seconds=1),authorized_erase=True,

@@ -102,7 +102,7 @@ CREATE FUNCTION doobr_private.rm11_payload_digest(row_data jsonb, kind text) RET
  END)::text,'UTF8')),'hex')
 $$;
 CREATE FUNCTION doobr_private.rm11_receipt_guard() RETURNS trigger
- LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private AS $$
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private SET bytea_output='hex' AS $
 DECLARE kind text; ref text; before_hash text; after_hash text; op text;
 BEGIN
  kind:=CASE TG_TABLE_NAME WHEN 'private_delivery_data' THEN 'DELIVERY' WHEN 'custody_evidence' THEN 'CUSTODY'

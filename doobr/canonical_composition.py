@@ -61,6 +61,10 @@ def runtime_dependencies(config):
     entry={"api":"API","private":"OPERATOR","worker":"ALTERNATE_ENDPOINT"}[config.component]
     gate=configured_gate(policy_path,entry) if policy_path else None
     connect=bind_connector(connect,gate)
+    key_path=os.environ.get("DOOBR_KMS_CONFIGURATION")
+    if key_path:
+        from .rm11_privacy import configured_kms
+        connect.privacy_keys=configured_kms(key_path)
     financial_path=os.environ.get("DOOBR_FINANCIAL_CONFIGURATION")
     connect.financial_authority=configured_finance(financial_path) if financial_path else None
     if config.component=="worker":

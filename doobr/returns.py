@@ -72,7 +72,12 @@ def transition_return(*,connect,issuer,store,token,tenant_id,order_id,command_id
         action=action,reason=reason,policy_ref=policy_ref,deadline_at=deadline_at,
         proof_ref=proof_ref,at=at) is not True:
       raise Denied("independent return approval denied")
-     ciphertext,key=encrypt(tenant_id=tenant_id,order_id=order_id,action=action,
+     keys=getattr(connect,"privacy_keys",None)
+     if getattr(connect,"operational_connector",False):
+      from .rm11_privacy import KMS
+      if type(keys) is not KMS:raise Denied("approved return KMS required")
+     encryptor=keys.returned if keys is not None else encrypt
+     ciphertext,key=encryptor(tenant_id=tenant_id,order_id=order_id,action=action,
                             reason=reason,proof_ref=proof_ref,event_id=event_id)
      if not isinstance(ciphertext,bytes) or len(ciphertext)<=28 or not isinstance(key,str) or not key:
       raise Denied("encrypted return proof unavailable")

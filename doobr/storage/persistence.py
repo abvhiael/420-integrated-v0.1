@@ -229,7 +229,23 @@ def check_client_versions(db):
             raise ValueError("PostgreSQL backup/restore client must match server major")
 
 def command(args, env=None):
-    subprocess.run(args,env=env,check=True,stdout=subprocess.DEVNULL)
+    subprocess.run(args,env=env,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+
+def pipe_commands(producer,consumer,*,producer_env=None,consumer_env=None):
+    """No unencrypted spool file, and both process exit statuses are mandatory."""
+    with subprocess.Popen(producer,env=producer_env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as src:
+        try:
+            with subprocess.Popen(consumer,env=consumer_env,stdin=src.stdout,
+                                  stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as sink:
+                src.stdout.close()
+                downstream=sink.wait()
+            upstream=src.wait()
+            if upstream or downstream:
+                raise ValueError("private backup pipeline failed")
+        finally:
+            if src.poll() is None:
+                src.kill()
+                src.wait()
 
 def sha(path):
     with open(path,"rb") as f:
@@ -238,7 +254,7 @@ def sha(path):
 def backup(dsn, expected, recipient, destination):
     target(dsn,expected)
     dest=Path(destination)
-    if not dest.is_dir() or dest.is_symlink() or not Path(recipient).is_file():
+    if not dest.is_dir() or dest.is_symlink() or dest.stat().st_mode&0o077 or not Path(recipient).is_file() or Path(recipient).is_symlink():
         raise ValueError("approved private destination and recipient required")
     with connect_checked(dsn,expected) as db, db.cursor() as c:
         check_client_versions(db)
@@ -246,11 +262,11 @@ def backup(dsn, expected, recipient, destination):
         validate_catalog(c)
     env=pg_env(dsn,expected)
     with tempfile.TemporaryDirectory() as tmp:
-        dump=Path(tmp)/"backup.dump"
         encrypted=Path(tmp)/"backup.age"
-        command(["pg_dump","--format=custom","--schema=doobr_private","--no-owner","--no-acl","--file",str(dump)],env)
-        command(["pg_restore","--list",str(dump)],env)
-        command(["age","-R",str(recipient),"-o",str(encrypted),str(dump)])
+        pipe_commands(["pg_dump","--format=custom","--schema=doobr_private","--no-owner","--no-acl"],
+                      ["age","-R",str(recipient),"-o",str(encrypted)],producer_env=env)
+        if not encrypted.is_file() or not encrypted.stat().st_size:
+            raise ValueError("encrypted backup unavailable")
         name="doobr-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid4().hex
         checksum=sha(encrypted)
         # Exclusive files: no overwrite even if two backups start together.
@@ -269,6 +285,9 @@ def backup(dsn, expected, recipient, destination):
 def restore(dsn,expected,backup_file,identity,checksum_file):
     target(dsn,expected,recovery=True)
     expected_hash=Path(checksum_file).read_text().strip()
+    key=Path(identity)
+    if not key.is_file() or key.is_symlink() or key.stat().st_mode&0o077:
+        raise ValueError("private recovery identity required")
     if not re.fullmatch(r"[0-9a-f]{64}",expected_hash) or sha(backup_file)!=expected_hash:
         raise ValueError("backup checksum mismatch")
     env=pg_env(dsn,expected,recovery=True)
@@ -279,11 +298,18 @@ def restore(dsn,expected,backup_file,identity,checksum_file):
         if c.fetchone()!=(False,):
             raise ValueError("recovery schema is not empty")
         with tempfile.TemporaryDirectory() as tmp:
-            dump=Path(tmp)/"recovery.dump"
-            command(["age","--decrypt","-i",str(identity),"-o",str(dump),str(backup_file)])
-            command(["pg_restore","--list",str(dump)],env)
-            command(["pg_restore","--exit-on-error","--single-transaction","--no-owner","--no-acl",
-                     "--role=doobr_owner","--dbname",expected,str(dump)],env)
+            # Stage ciphertext only. Authenticate the entire stream before opening
+            # the restoring transaction; a wrong key or damaged final chunk cannot
+            # leave partial restored data. Private temp directory prevents replacement.
+            staged=Path(tmp)/"recovery.age"
+            with open(staged,"xb") as out,open(backup_file,"rb") as src:
+                shutil.copyfileobj(src,out)
+            if sha(staged)!=expected_hash:
+                raise ValueError("backup changed during staging")
+            decrypt=["age","--decrypt","-i",str(identity),str(staged)]
+            command(decrypt)
+            pipe_commands(decrypt,["pg_restore","--exit-on-error","--single-transaction","--no-owner","--no-acl",
+                     "--role=doobr_owner","--dbname",expected],consumer_env=env)
         c.execute("SET LOCAL ROLE doobr_owner")
         verify_ledger(c,migration_plan())
         validate_catalog(c)

@@ -34,3 +34,10 @@ def commit_delivery(*,event_kind,source_digest,tenant_ref,order_ref,evidence_ref
  digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
  return DeliveryCommitment("doobr.delivery-commitment.v1",digest,source_digest,
    event_kind,occurred_at.isoformat(timespec="seconds"))
+
+def public_commitment(value):
+    """Export only the domain-separated commitment. Never the source hash,
+    precise time, evidence metadata, nonce or private preimage."""
+    if not isinstance(value,DeliveryCommitment) or value.version!="doobr.delivery-commitment.v1" or not _HEX.fullmatch(value.commitment):
+        raise Denied("invalid delivery commitment")
+    return {"version":value.version,"commitment":value.commitment}

@@ -344,11 +344,21 @@ def make_app(config, deps, *, clock=now, draining=None):
             return response(start, 503, {"schema_version": "doobr-error/v1", "error": "UNAVAILABLE"})
     return app
 
+class _DiscardErrors:
+    def write(self, data):
+        return len(data)
+    def flush(self):
+        pass
+
 class QuietHandler(WSGIRequestHandler):
     def log_message(self, *args):
         pass  # no private URL, identifier or header in access logs
+    def get_stderr(self):
+        return _DiscardErrors()  # WSGI tracebacks can contain request/provider values
 
 class BoundedServer(WSGIServer):
+    def handle_error(self, request, client_address):
+        pass  # never emit client address or exception traceback
     def get_request(self):
         sock, address = super().get_request()
         sock.settimeout(5)

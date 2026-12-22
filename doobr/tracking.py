@@ -98,7 +98,12 @@ def record_location(*,connect,issuer,store,token,tenant_id,order_id,permission_i
                     if geofence.approve(tenant_id=tenant_id,order_id=order_id,
                         region_id=str(order[1]),latitude=latitude,longitude=longitude,at=at) is not True:
                         raise Denied("unapproved geospatial boundary")
-                    encrypted,key=encrypt(latitude=latitude,longitude=longitude,
+                    keys=getattr(connect,"privacy_keys",None)
+                    if getattr(connect,"operational_connector",False):
+                        from .rm11_privacy import KMS
+                        if type(keys) is not KMS:raise Denied("approved tracking KMS required")
+                    encryptor=keys.location if keys is not None else encrypt
+                    encrypted,key=encryptor(latitude=latitude,longitude=longitude,
                                           tenant_id=tenant_id,order_id=order_id,sequence=sequence)
                     if not isinstance(encrypted,bytes) or len(encrypted)<=28 or not key:
                         raise Denied("authenticated location encryption required")

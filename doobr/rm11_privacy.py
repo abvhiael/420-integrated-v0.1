@@ -121,6 +121,7 @@ class PrivacyService:
                 c.execute("SELECT current_user")
                 require(c.fetchone()==("doobr_privacy_writer",),"dedicated privacy role required")
                 c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(self.tenant,))
+                c.execute("SET LOCAL bytea_output='hex'")
                 c.execute("SELECT state FROM doobr_private.delivery_orders WHERE tenant_id=%s AND order_id=%s",(self.tenant,order))
                 order_state=c.fetchone();require(order_state is not None)
                 cols=",".join("d."+n for field in fields for n in field[:2])
@@ -203,3 +204,29 @@ def main():
         print("DOOBr privacy operation completed")
     except Exception:raise SystemExit("DOOBr privacy operation denied") from None
 if __name__=="__main__":main()
+
+def verify_privacy_receipts(*,connect,tenant):
+    """Verify per-record ciphertext continuity and current payload against append-only receipts."""
+    try:
+        with connect() as db,db.transaction(),db.cursor() as c:
+            c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(uid(tenant),))
+            c.execute("SET LOCAL bytea_output='hex'")
+            c.execute("""SELECT order_id,object_kind,object_ref,action,before_digest,after_digest
+              FROM doobr_private.privacy_actions WHERE tenant_id=%s ORDER BY recorded_at,operation_id""",(tenant,))
+            rows=c.fetchall();heads={};erased=set()
+            for order,kind,ref,action,before,after in rows:
+                k=(str(order),kind,ref)
+                require(k not in erased and (k not in heads or heads[k]==before))
+                require((before==after)==(action=="READ"))
+                heads[k]=after
+                if action=="ERASE":erased.add(k)
+            for (order,kind,ref),digest in heads.items():
+                table,col,_=KINDS[kind]
+                c.execute("SELECT doobr_private.rm11_payload_digest(to_jsonb(d),%s),d.erased_at FROM doobr_private."+table+
+                          " d WHERE tenant_id=%s AND order_id=%s AND "+col+"=%s",(kind,tenant,order,int(ref) if kind=="LOCATION" else ref))
+                actual=c.fetchone()
+                require(actual and actual[0]==digest and (actual[1] is not None)==((order,kind,ref) in erased))
+            return {"entries":len(rows),"records":len(heads),"erased":len(erased)}
+    except Denied:raise
+    except Exception:raise Denied("private receipt integrity unavailable") from None

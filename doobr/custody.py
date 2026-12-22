@@ -69,7 +69,12 @@ def apply_custody(*,connect,issuer,store,token,tenant_id,order_id,command_id,
                         issuer_evidence_ref=issuer_evidence_ref,recipient_id_ref=recipient_id_ref,
                         recipient_name_ref=recipient_name_ref,signature_ref=signature_ref,at=at)
                     if decision is not True:raise Denied("independent custody or recipient verification denied")
-                    encrypted,key=encrypt(tenant_id=tenant_id,order_id=order_id,
+                    keys=getattr(connect,"privacy_keys",None)
+                    if getattr(connect,"operational_connector",False):
+                        from .rm11_privacy import KMS
+                        if type(keys) is not KMS:raise Denied("approved custody KMS required")
+                    encryptor=keys.custody if keys is not None else encrypt
+                    encrypted,key=encryptor(tenant_id=tenant_id,order_id=order_id,
                         action=action,proof_ref=proof,evidence_id=evidence_id)
                     if not isinstance(encrypted,bytes) or len(encrypted)<=28 or not isinstance(key,str) or not key:
                         raise Denied("authenticated custody encryption unavailable")

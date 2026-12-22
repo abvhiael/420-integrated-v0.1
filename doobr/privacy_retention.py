@@ -13,10 +13,13 @@ def enforce_public_projection(*,projection):
   raise Denied("private field in public projection")
  if projection["checkout_enabled"] is not False or projection["booking_enabled"] is not False:
   raise Denied("public projection cannot authorize commerce")
- for key in ("region_id","state","label","disclaimer","handoff_type"):
-  value=projection[key]
-  if not isinstance(value,str) or len(value)>256 or any(ord(c)<32 for c in value):
-   raise Denied("untrusted public projection value")
+ # All public values, not only their keys, must be approved coarse data.
+ if (projection["region_id"] not in {"CA-BC-VANCOUVER","ca-bc-vancouver","VANCOUVER"}
+     or projection["state"] not in {"AVAILABLE","LIMITED","UNAVAILABLE","UNKNOWN"}
+     or projection["label"]!="DOOBr regional presence (informational only)"
+     or projection["disclaimer"]!="Service presence does not establish legal delivery eligibility."
+     or projection["handoff_type"]!="EXTERNAL_DEEP_LINK"):
+  raise Denied("untrusted public projection value")
  return dict(projection)
 
 @dataclass(frozen=True)

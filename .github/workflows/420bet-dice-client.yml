@@ -6,6 +6,9 @@ on:
     paths:
       - 'clients/420bet-dice-v1/**'
       - 'contracts/src/**'
+      # Original-work admission and creator reward pool are outside the Dice deployment graph.
+      - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
+      - '!contracts/src/rewards/RewardPool420.sol'
       - 'contracts/foundry.toml'
       - 'contracts/remappings.txt'
       - 'contracts/lib/**'
@@ -15,6 +18,9 @@ on:
     paths:
       - 'clients/420bet-dice-v1/**'
       - 'contracts/src/**'
+      # Original-work admission and creator reward pool are outside the Dice deployment graph.
+      - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
+      - '!contracts/src/rewards/RewardPool420.sol'
       - 'contracts/foundry.toml'
       - 'contracts/remappings.txt'
       - 'contracts/lib/**'

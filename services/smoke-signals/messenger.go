@@ -7,6 +7,8 @@ import (
  "crypto/hmac"
  "crypto/rand"
  "crypto/sha256"
+ "crypto/tls"
+ "crypto/x509"
  "encoding/base64"
  "encoding/hex"
  "encoding/json"
@@ -30,10 +32,13 @@ type MessengerConfig struct {
 }
 var hex64=regexp.MustCompile("^[0-9a-f]{64}$")
 var safeCredential=regexp.MustCompile("^[!-~]+$")
-func(h *Handler) ConfigureMessenger(c MessengerConfig)error{
+func(h *Handler) ConfigureMessenger(c MessengerConfig)error{return h.ConfigureMessengerWithRoots(c,nil)}
+// Explicit trusted roots permit private owner PKI without disabling TLS verification.
+func(h *Handler) ConfigureMessengerWithRoots(c MessengerConfig,roots *x509.CertPool)error{
  u,e:=url.Parse(c.Origin);key,k:=base64.StdEncoding.Strict().DecodeString(c.DeviceProofKey)
  if h==nil||h.messenger!=nil||e!=nil||u.Scheme!="https"||u.Hostname()==""||u.User!=nil||u.RawQuery!=""||u.Fragment!=""||u.Path!=""||u.Opaque!=""||c.ChainID==0||c.ChainID>=1<<53||!hex64.MatchString(c.ManifestSHA256)||len(c.KeyID)==0||len(c.KeyID)>128||len(c.ReceiptKey)!=ed25519.PublicKeySize||len(c.IngressKey)!=32||k!=nil||len(key)!=65||key[0]!=4||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!safeCredential.MatchString(c.SourceCredential){return ErrInvalid}
- c.client=&http.Client{Timeout:25*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+ transport:=http.DefaultTransport.(*http.Transport).Clone();transport.Proxy=nil;transport.TLSClientConfig=&tls.Config{MinVersion:tls.VersionTLS12,RootCAs:roots}
+ c.client=&http.Client{Transport:transport,Timeout:25*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
  h.messenger=&c;return nil
 }
 func MessengerReady(ctx context.Context,db *sql.DB)error{
@@ -133,6 +138,7 @@ func(h *Handler) serveMessages(w http.ResponseWriter,r *http.Request,path string
  hour:=time.Now().Unix()/3600
  e=h.db.QueryRowContext(ctx,`INSERT INTO smoke_signals.dm_rate(subject,hour,attempts) VALUES($1,$2,1) ON CONFLICT(subject) DO UPDATE SET hour=EXCLUDED.hour,attempts=CASE WHEN smoke_signals.dm_rate.hour=EXCLUDED.hour THEN smoke_signals.dm_rate.attempts+1 ELSE 1 END WHERE smoke_signals.dm_rate.hour<>EXCLUDED.hour OR smoke_signals.dm_rate.attempts<1200 RETURNING attempts`,actor,hour).Scan(new(int));if e!=nil{deny(w,429);return}
  result,e:=c.exchange(ctx,scope,q.Operation,q.Payload,q.Proof);if e!=nil{deny(w,503);return}
+ current,e:=h.auth.Current(ctx,r);if e!=nil||current!=actor{deny(w,401);return}
  ok,e=messageAllowed(ctx,h.db,messageApproval{scope,q.Operation});if e!=nil||!ok{deny(w,403);return}
  var state struct{Status string;Conversation string `json:"conversation_state"`}
  if json.Unmarshal(result,&state)!=nil{deny(w,503);return}

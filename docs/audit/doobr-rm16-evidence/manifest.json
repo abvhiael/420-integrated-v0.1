@@ -72,6 +72,16 @@
       "blob": "d399f0afbb6f407d5a915009c6884db68a949a09",
       "size": 1048,
       "reason": "Cloudflare does not yet prove isolated canonical deployment has no Functions"
+    },
+    {
+      "run": 51189179513,
+      "head": "cec7d2f5fcd39925359fa06599ee9d112b80d923",
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "path": "publication-51189179513.json",
+      "sha256": "d3902e2228d1ba3bbcea61fc27484608e0139e86d9e09c67f8a682937024664a",
+      "blob": "27588365ebb61c51e3b245c0a9f6e5dab3deaaac",
+      "size": 4248,
+      "reason": "DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed"
     }
   ],
   "finalFreeze": {
@@ -84,13 +94,13 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51187670756,
-    "head": "a3954172114fba0a1dd852e7ed2a0c82e0633a88",
-    "result": "PUBLICATION_PENDING",
-    "path": "publication-51187670756.json",
-    "sha256": "ae4b7a1553fe5d6a151a633b24be038f114a744f153fbc2bc16375b1f4c5bbec",
-    "blob": "d399f0afbb6f407d5a915009c6884db68a949a09",
-    "size": 1048,
-    "reason": "Cloudflare does not yet prove isolated canonical deployment has no Functions"
+    "run": 51189179513,
+    "head": "cec7d2f5fcd39925359fa06599ee9d112b80d923",
+    "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+    "path": "publication-51189179513.json",
+    "sha256": "d3902e2228d1ba3bbcea61fc27484608e0139e86d9e09c67f8a682937024664a",
+    "blob": "27588365ebb61c51e3b245c0a9f6e5dab3deaaac",
+    "size": 4248,
+    "reason": "DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed"
   }
 }

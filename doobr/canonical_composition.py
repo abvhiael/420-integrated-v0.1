@@ -87,6 +87,10 @@ def runtime_dependencies(config):
         deps.private_transport=private
         deps.replay_transport=replay
         deps.replay_identity=MobileIdentity(comp.identity,store)
+        rm10=os.environ.get("DOOBR_RM10_CONFIGURATION")
+        if rm10:
+            from .rm10_authority import configured
+            deps.case_authority,deps.arbitration_evidence,deps.arbitration_chain,deps.private_transport=configured(rm10,config.tenant_id)
     return deps
 
 def lifecycle(config):

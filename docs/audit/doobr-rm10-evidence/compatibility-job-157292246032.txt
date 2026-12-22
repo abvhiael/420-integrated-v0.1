@@ -1,0 +1,50 @@
+2026-12-22T02:13:17.3209127Z [36;1mpython -S -m unittest -v doobr.storage.tests.test_console_cases doobr.storage.tests.test_private_api doobr.storage.tests.test_rm02_runtime[0m
+2026-12-22T02:13:17.3267286Z shell: /usr/bin/bash -e {0}
+2026-12-22T02:13:17.3267556Z env:
+2026-12-22T02:13:17.3267828Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T02:13:17.3268300Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T02:13:17.3268747Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T02:13:17.3269138Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T02:13:17.3269526Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T02:13:17.3269919Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T02:13:17.3270300Z ##[endgroup]
+2026-12-22T02:13:17.9060961Z test_approval_rejects_same_person_and_stale (doobr.storage.tests.test_console_cases.TestCaseLedger.test_approval_rejects_same_person_and_stale) ... ok
+2026-12-22T02:13:17.9063658Z test_approval_role_and_separation (doobr.storage.tests.test_console_cases.TestCaseLedger.test_approval_role_and_separation) ... ok
+2026-12-22T02:13:17.9067059Z test_execution_requires_external_attestation (doobr.storage.tests.test_console_cases.TestCaseLedger.test_execution_requires_external_attestation) ... ok
+2026-12-22T02:13:17.9069329Z test_independent_authority_denied (doobr.storage.tests.test_console_cases.TestCaseLedger.test_independent_authority_denied) ... ok
+2026-12-22T02:13:17.9071636Z test_no_replayed_execution (doobr.storage.tests.test_console_cases.TestCaseLedger.test_no_replayed_execution) ... ok
+2026-12-22T02:13:17.9074452Z test_propose_durable (doobr.storage.tests.test_console_cases.TestCaseLedger.test_propose_durable) ... ok
+2026-12-22T02:13:17.9078241Z test_reject_or_expire_with_audit (doobr.storage.tests.test_console_cases.TestCaseLedger.test_reject_or_expire_with_audit) ... ok
+2026-12-22T02:13:17.9079383Z test_roles_separated (doobr.storage.tests.test_console_cases.TestCaseLedger.test_roles_separated) ... ok
+2026-12-22T02:13:17.9081752Z test_authenticated_dispatch (doobr.storage.tests.test_private_api.Tests.test_authenticated_dispatch) ... ok
+2026-12-22T02:13:17.9083052Z test_default_authority_denial (doobr.storage.tests.test_private_api.Tests.test_default_authority_denial) ... ok
+2026-12-22T02:13:17.9084320Z test_strict_private_ingress (doobr.storage.tests.test_private_api.Tests.test_strict_private_ingress) ... ok
+2026-12-22T02:13:17.9085721Z test_verifier_requires_explicit_approval (doobr.storage.tests.test_private_api.Tests.test_verifier_requires_explicit_approval) ... ok
+2026-12-22T02:13:17.9086928Z test_rm02_runtime (unittest.loader._FailedTest.test_rm02_runtime) ... ERROR
+2026-12-22T02:13:17.9087457Z 
+2026-12-22T02:13:17.9087658Z ======================================================================
+2026-12-22T02:13:17.9088713Z ERROR: test_rm02_runtime (unittest.loader._FailedTest.test_rm02_runtime)
+2026-12-22T02:13:17.9089440Z ----------------------------------------------------------------------
+2026-12-22T02:13:17.9090119Z ImportError: Failed to import test module: test_rm02_runtime
+2026-12-22T02:13:17.9090709Z Traceback (most recent call last):
+2026-12-22T02:13:17.9096518Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+2026-12-22T02:13:17.9097131Z     module = __import__(module_name)
+2026-12-22T02:13:17.9097414Z              ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-22T02:13:17.9098050Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm02_runtime.py", line 10, in <module>
+2026-12-22T02:13:17.9098805Z     from doobr.runtime import Config, Dependencies, make_app, worker_once, run, ready
+2026-12-22T02:13:17.9099797Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/runtime.py", line 20, in <module>
+2026-12-22T02:13:17.9100475Z     from .consumer_view import read_own_order
+2026-12-22T02:13:17.9101028Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/consumer_view.py", line 6, in <module>
+2026-12-22T02:13:17.9101840Z     from .financial_authority import projection
+2026-12-22T02:13:17.9102421Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/financial_authority.py", line 12, in <module>
+2026-12-22T02:13:17.9103175Z     from .signed_authority import KeyInventory,SignedClaims,canonical,require,load_small,parse,opaque,uid
+2026-12-22T02:13:17.9103951Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/signed_authority.py", line 15, in <module>
+2026-12-22T02:13:17.9104604Z     from cryptography.hazmat.primitives import hashes, serialization
+2026-12-22T02:13:17.9105025Z ModuleNotFoundError: No module named 'cryptography'
+2026-12-22T02:13:17.9105257Z 
+2026-12-22T02:13:17.9105262Z 
+2026-12-22T02:13:17.9105419Z ----------------------------------------------------------------------
+2026-12-22T02:13:17.9105762Z Ran 13 tests in 0.004s
+2026-12-22T02:13:17.9105896Z 
+2026-12-22T02:13:17.9105981Z FAILED (errors=1)
+2026-12-22T02:13:17.9285932Z ##[error]Process completed with exit code 1.

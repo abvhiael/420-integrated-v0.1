@@ -1,6 +1,6 @@
 {
   "schema": "doobr-rm13-qualification/v1",
-  "status": "PLATFORM_QUALIFICATION_PENDING",
+  "status": "ALL_QUALIFICATIONS_PASS_BINARY_ARCHIVAL_PENDING",
   "baseline": "20cf9fec11d6478888ec67823bfa0955d9c5687e",
   "backend_candidate": "19fc93fb2761285a1aa88fb3fc3b18d5f9115e72",
   "platform_candidate": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44",
@@ -493,6 +493,62 @@
         226,
         267
       ]
+    },
+    {
+      "run": 50977302574,
+      "job": 157376752615,
+      "candidate": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44",
+      "conclusion": "success",
+      "passes": 3,
+      "kind": "Android instrumentation tests",
+      "path": "docs/audit/doobr-rm13-evidence/android-success-157376752615.txt",
+      "blob": "619764baabd2afaca6c0310a16f69f7beff8d1c4",
+      "original_log_line_ranges": [
+        [
+          565,
+          638
+        ],
+        [
+          1000,
+          1028
+        ],
+        [
+          1054,
+          1067
+        ],
+        [
+          1097,
+          1101
+        ]
+      ]
+    },
+    {
+      "run": 50977313030,
+      "job": 157376786289,
+      "candidate": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44",
+      "conclusion": "success",
+      "passes": 2,
+      "kind": "iOS simulator qualification phases",
+      "path": "docs/audit/doobr-rm13-evidence/ios-success-157376786289.txt",
+      "blob": "f1d9288ff7a61c4bcc0569ea85b318b2381691ed",
+      "original_log_line_ranges": [
+        [
+          275,
+          279
+        ],
+        [
+          380,
+          391
+        ],
+        [
+          395,
+          413
+        ],
+        [
+          430,
+          434
+        ]
+      ]
     }
   ],
   "diagnosis": {
@@ -530,5 +586,35 @@
     "commits": 3,
     "paths": 33,
     "pin_overlap": []
+  },
+  "pending_verified_archives": [
+    {
+      "path": "docs/audit/doobr-rm13-evidence/android-original-17512459477.zip",
+      "artifact_id": 17512459477,
+      "bytes": 2928157,
+      "sha256": "a3d137a11bb28aa0be952b2a9fc8d1ef4cb243bd2ba3cbe20793cf0c304a9209",
+      "git_blob_sha": "5017c2bb4be30bb2225f2bf31019ce0af844def6",
+      "internal_checksum_count": 10,
+      "source_commit": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44"
+    },
+    {
+      "path": "docs/audit/doobr-rm13-evidence/ios-original-17513422319.zip",
+      "artifact_id": 17513422319,
+      "bytes": 392073,
+      "sha256": "71e77b1dc52182134d73cbd3c8da7b5ccb6b7becb21eaf64957d03ca5fe6040e",
+      "git_blob_sha": "e80a1da893f714509cd895785e50894f0a664902",
+      "internal_checksum_count": 16,
+      "source_commit": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44"
+    }
+  ],
+  "qualification": {
+    "backend_tests": 31,
+    "android_instrumentation_tests": 3,
+    "ios_simulator_phases": 2,
+    "android_release_byte_identical": true,
+    "android_release_sha256": "0b4fb649c3241cc0eaf740fb434622d83163fb3a125d9efe19adc340adb59058",
+    "ios_release_payload_identical": true,
+    "ios_executable_sha256": "86e28b5108753213e3ae848487f926f1080e47146053967f5faaf9c60edee9da",
+    "external": "Physical-device attestation, approved external identity ingress, actual APNs/FCM acceptance, production signing and live deployment remain under existing operational gates."
   }
 }

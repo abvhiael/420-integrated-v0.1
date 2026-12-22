@@ -1,0 +1,28 @@
+{
+  "phase": "SS-12",
+  "status": "partial: collaboration qualification pending",
+  "encoding": "base64 of original GitHub Actions zip bytes",
+  "artifacts": [
+    {
+      "artifactId": "17598237722",
+      "runId": "51178303227",
+      "file": "ss12-studio.zip.b64",
+      "source": "c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15",
+      "decodedSHA256": "befc5a121927fb4464868d6977832274f388126a080636c94a68aca4ef4c1b32"
+    },
+    {
+      "artifactId": "17597707438",
+      "runId": "51178303300",
+      "file": "ss12-commerce-http.zip.b64",
+      "source": "c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15",
+      "decodedSHA256": "de6a720586d6ad9934d80ed14ced39d4fbea8980e14d8090d7c81ae04fcfbf23"
+    },
+    {
+      "artifactId": "17598665726",
+      "runId": "51178494115",
+      "file": "ss12-browser.zip.b64",
+      "source": "b12626886eff94a99f1fff0c90feefa532ee8d9b",
+      "decodedSHA256": "a20b2fe84d52cd1de634036d5bbb0e04997d1e17e0bf3567605fef46c6e292c5"
+    }
+  ]
+}

@@ -68,13 +68,22 @@ func (c *SponsoredConfig) snapshot(ctx context.Context,final bool)(rewardBlock,e
   w,e:=r.one(ctx,b,link.to,link.sel);if e!=nil||rewardAddr(w)!=link.want{return b,ErrInvalid}
  };return b,nil
 }
+func SponsoredReady(ctx context.Context,db *sql.DB)error{
+ for _,t:=range []string{"sponsored_admissions","sponsored_opt_in","sponsored_observations"}{
+  var read,ins,del,trunc bool;e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_table_privilege(current_user,$1,'INSERT'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')","smoke_signals."+t).Scan(&read,&ins,&del,&trunc)
+  if e!=nil{return e};if !read||ins!=(t!="sponsored_admissions")||del!=(t=="sponsored_observations")||trunc{return ErrInvalid}
+ }
+ for t,cols:=range map[string][]string{"sponsored_admissions":{"subject","campaign","wallet","audience_key","approved_until"},"sponsored_opt_in":{"subject","scope","enabled","revision"},"sponsored_observations":{"engagement","subject","campaign","wallet","revisions","started_at","finished_at"}}{
+  for _,col:=range cols{var allowed bool;e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+t,col).Scan(&allowed);if e!=nil{return e};if allowed!=(col=="enabled"||col=="revision"||col=="finished_at"){return ErrInvalid}}
+ };return nil
+}
 func sponsoredWord(a string)string{return "0x"+strings.Repeat("0",24)+a[2:]}
 func sponsoredNum(n int64)string{return fmt.Sprintf("0x%064x",n)}
 func sponsoredTrue(s string)bool{return rewardUint(s).Cmp(big.NewInt(1))==0}
 type SponsoredView struct {
  Creative SponsoredCreative `json:"creative"`
  Sponsor,Rate,Budget,AccountCap,Funded,Reserved,Paid,Refunded,StartsAt,EndsAt,State string
- Approved,Closed,Eligible,OptedIn bool
+ Approved,Closed,Eligible,OptedIn,CanObserve bool
 }
 func(c *SponsoredConfig) creative(id string)(SponsoredCreative,bool){for _,v:=range c.Creative{if v.ID==id{return v,true}};return SponsoredCreative{},false}
 func(c *SponsoredConfig) view(ctx context.Context,b rewardBlock,id string)(SponsoredView,error){
@@ -126,23 +135,28 @@ func(h *Handler) finishSponsored(ctx context.Context,subject,id,wallet,engagemen
 func PurgeSponsored(ctx context.Context,db *sql.DB)error{_,e:=db.ExecContext(ctx,"DELETE FROM smoke_signals.sponsored_observations WHERE started_at<clock_timestamp()-interval '24 hours'");return e}
 func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path string){
  if r.URL.RawQuery!=""{deny(w,400);return};ctx:=r.Context();subject,e:=h.auth.Current(ctx,r);if e!=nil{deny(w,401);return};if activeNoticeSubject(ctx,h.db,subject)!=nil{deny(w,403);return}
- c:=h.sponsored;if c==nil{if r.Method=="GET"&&path=="sponsored"{reply(w,200,map[string]any{"available":false});return};deny(w,503);return}
- if path=="sponsored/consent"&&r.Method=="PUT"{var in struct{Scope string;Enabled *bool};if !strict(r,&in)||in.Enabled==nil||(in.Scope!="all"&&!rewardHash.MatchString(in.Scope)){deny(w,400);return};if in.Scope!="all"{if _,ok:=c.creative(in.Scope);!ok{deny(w,404);return}};if h.setSponsoredOptIn(ctx,subject,in.Scope,*in.Enabled)!=nil{deny(w,403);return};reply(w,200,map[string]bool{"updated":true});return}
+ c:=h.sponsored
+ if path=="sponsored/consent"&&r.Method=="PUT"{var in struct{Scope string;Enabled *bool};if !strict(r,&in)||in.Enabled==nil||(in.Scope!="all"&&!rewardHash.MatchString(in.Scope)){deny(w,400);return};if *in.Enabled&&c==nil{deny(w,503);return};if *in.Enabled&&in.Scope!="all"{if _,ok:=c.creative(in.Scope);!ok{deny(w,404);return}};if h.setSponsoredOptIn(ctx,subject,in.Scope,*in.Enabled)!=nil{deny(w,403);return};reply(w,200,map[string]bool{"updated":true});return}
+ if c==nil{if r.Method=="GET"&&path=="sponsored"{reply(w,200,map[string]any{"available":false});return};deny(w,503);return}
  if path=="sponsored"&&r.Method=="GET"{
   wallet,e:=c.wallet(ctx,subject);if e!=nil{reply(w,200,map[string]any{"available":false});return};b,e:=c.snapshot(ctx,true);if e!=nil{reply(w,200,map[string]any{"available":false});return}
   list:=[]SponsoredView{};for _,creative:=range c.Creative{v,e:=c.view(ctx,b,creative.ID);if e!=nil||!v.Approved{continue};var admitted bool;_ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_admissions WHERE subject=$1 AND campaign=$2 AND wallet=$3 AND approved_until>clock_timestamp())",subject,creative.ID,wallet).Scan(&admitted)
    // Only independently admitted viewers or the sponsor can discover metadata.
    // Creative is withheld until both app scopes and canonical consent are current.
    if !admitted&&v.Sponsor!=wallet{continue};_,e=h.sponsoredEligibility(ctx,b,subject,creative.ID,wallet);v.Eligible=e==nil
-   if !v.Eligible&&v.Sponsor!=wallet{v.Creative.Title="";v.Creative.Body="";v.Creative.SponsorLabel=""}
+   _ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_opt_in WHERE subject=$1 AND scope=$2 AND enabled)",subject,creative.ID).Scan(&v.OptedIn)
+   if v.Eligible {ready,e:=c.chain.one(ctx,b,c.Verifier,"ceccc573",creative.ID,sponsoredWord(wallet));v.CanObserve=e==nil&&sponsoredTrue(ready)}
+   if (!v.Eligible||!v.CanObserve)&&v.Sponsor!=wallet{v.Creative.Title="";v.Creative.Body="";v.Creative.SponsorLabel=""}
    list=append(list,v)
   };if c.chain.unchanged(ctx,b)!=nil{reply(w,200,map[string]any{"available":false});return}
-  reply(w,200,map[string]any{"available":true,"wallet":wallet,"chainId":c.ChainID,"verifier":c.Verifier,"consent":c.Consent,"campaigns":c.Campaigns,"treasury":c.Treasury,"rewards":c.Rewards,"items":list});return
+  history,e:=c.history(ctx,b,wallet);if e!=nil{reply(w,200,map[string]any{"available":false});return}
+  var opted bool;_ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_opt_in WHERE subject=$1 AND scope='all' AND enabled)",subject).Scan(&opted)
+  reply(w,200,map[string]any{"available":true,"optedIn":opted,"history":history,"wallet":wallet,"chainId":c.ChainID,"verifier":c.Verifier,"consent":c.Consent,"campaigns":c.Campaigns,"treasury":c.Treasury,"rewards":c.Rewards,"items":list});return
  }
  if r.Method=="POST"&&(path=="sponsored/start"||path=="sponsored/finish"){
   var in struct{Campaign,Engagement string};if !strict(r,&in)||!rewardHash.MatchString(in.Campaign){deny(w,400);return};wallet,e:=c.wallet(ctx,subject);if e!=nil{deny(w,403);return};b,e:=c.snapshot(ctx,false);if e!=nil{deny(w,503);return};v,e:=c.view(ctx,b,in.Campaign);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget{deny(w,403);return}
   rev,e:=h.sponsoredEligibility(ctx,b,subject,in.Campaign,wallet);if e!=nil{deny(w,403);return}
-  if path=="sponsored/start"{if in.Engagement!=""{deny(w,400);return};key,e:=h.startSponsored(ctx,subject,in.Campaign,wallet,rev);if e!=nil{deny(w,403);return};reply(w,200,map[string]any{"engagement":key,"minimumSeconds":15});return}
+  if path=="sponsored/start"{ready,e:=c.chain.one(ctx,b,c.Verifier,"ceccc573",in.Campaign,sponsoredWord(wallet));if e!=nil||!sponsoredTrue(ready){deny(w,403);return};if in.Engagement!=""{deny(w,400);return};key,e:=h.startSponsored(ctx,subject,in.Campaign,wallet,rev);if e!=nil{deny(w,403);return};reply(w,200,map[string]any{"engagement":key,"minimumSeconds":15});return}
   if !rewardHash.MatchString(in.Engagement)||h.finishSponsored(ctx,subject,in.Campaign,wallet,in.Engagement,rev)!=nil{deny(w,403);return};reply(w,200,map[string]string{"state":"independent-review-required","engagement":in.Engagement});return
  };deny(w,405)
 }
@@ -161,4 +175,18 @@ func(h *Handler) serveSponsoredProof(w http.ResponseWriter,r *http.Request){
  mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+in.Engagement+record+sponsoredDigest(v.Creative)));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))
  args:=[]string{id,sponsoredWord(wallet),rev.Audience,sponsoredNum(observed.Unix()),in.Engagement,evidence,rev.Key,rev.App,rev.Global};data:="0xe29cfa87";for _,a:=range args{data+=a[2:]}
  if c.chain.unchanged(ctx,b)!=nil{deny(w,503);return};reply(w,200,map[string]any{"chainId":c.ChainID,"to":c.Verifier,"data":data,"value":"0x0","requiresIndependentReview":true})
+}
+
+type SponsoredReward struct{ID,Campaign,Amount,State,Account,Tx string}
+func(c *SponsoredConfig) history(ctx context.Context,b rewardBlock,wallet string)([]SponsoredReward,error){
+ out:=[]SponsoredReward{};if len(c.Creative)==0{return out,nil};ids:=[]string{};for _,v:=range c.Creative{ids=append(ids,v.ID)}
+ logs,e:=c.chain.logs(ctx,b,c.Rewards,[]any{"0x97ff2bdcd1c624bbfe95fd59fe44435d0c239e76394111b21fb2f5910fbae5b7",nil,ids,sponsoredWord(wallet)});if e!=nil{return nil,e};seen:=map[string]bool{}
+ for _,l:=range logs{
+  if len(l.Topics)!=4||l.Topics[0]!="0x97ff2bdcd1c624bbfe95fd59fe44435d0c239e76394111b21fb2f5910fbae5b7"||l.Topics[3]!=sponsoredWord(wallet)||seen[l.Topics[1]]{return nil,ErrInvalid}
+  if _,ok:=c.creative(l.Topics[2]);!ok{return nil,ErrInvalid};seen[l.Topics[1]]=true
+  w,e:=c.chain.words(ctx,b,c.Rewards,"8d6f4b97",l.Topics[1]);if e!=nil||len(w)!=5||w[0]!=l.Topics[2]||w[2]!=l.Topics[3]||l.Data!=w[3]+w[1][2:]{return nil,ErrInvalid}
+  p,e:=c.chain.words(ctx,b,c.Proofs,"bcfb013f",w[1]);if e!=nil||len(p)!=7||p[0]!=w[0]||p[1]!=w[2]||rewardAddr(p[2])!=c.Verifier||!sponsoredTrue(p[4])||!sponsoredTrue(p[6]){return nil,ErrInvalid}
+  state:="reserved";if rewardUint(w[4]).Cmp(big.NewInt(2))==0{state="paid"}else if !sponsoredTrue(w[4]){return nil,ErrInvalid}
+  out=append(out,SponsoredReward{ID:l.Topics[1],Campaign:w[0],Amount:rewardUint(w[3]).String(),State:state,Account:wallet,Tx:l.TransactionHash})
+ };if c.chain.unchanged(ctx,b)!=nil{return nil,ErrInvalid};return out,nil
 }

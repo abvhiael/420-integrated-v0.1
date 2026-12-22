@@ -38,7 +38,7 @@ func main(){
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("sponsored config unavailable")};var cfg ss.SponsoredConfig
   if json.Unmarshal(raw,&cfg)!=nil{log.Fatal("sponsored config invalid")}
   cfg.Identity=db("SS_SPONSORED_IDENTITY_DATABASE_URL");defer cfg.Identity.Close()
-  if h.ConfigureSponsored(cfg)!=nil{log.Fatal("sponsored configuration rejected")}
+  if ss.SponsoredReady(ctx,d)!=nil||h.ConfigureSponsored(cfg)!=nil{log.Print("sponsored configuration rejected; advertising disabled")}
  }
  if path:=os.Getenv("SS_REWARDS_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe reward config")}
@@ -68,7 +68,7 @@ func main(){
   w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Cache-Control","no-store");fs.ServeHTTP(w,r)
  })
  l,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
- go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);done()}}()
+ go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);_ =ss.PurgeSponsored(c,d);done()}}()
  go func(){for {c,done:=context.WithTimeout(context.Background(),15*time.Second);if _,err:=ss.RunScheduled(c,d,50);err!=nil{log.Print("publication scheduler unavailable")};done();time.Sleep(10*time.Second)}}()
  server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:60*time.Second,MaxHeaderBytes:16384}
  log.Fatal(server.Serve(l))

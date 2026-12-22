@@ -29,7 +29,7 @@ export function planClaim(config,reward,account){
 }
 export function planConsent(config,enabled){need(typeof enabled==="boolean");return tx(config.admission,"19700678",[APP,enabled?1n:0n]);}
 async function api(path,method="GET",body){const response=await fetch("/api/v1/rewards"+path,{method,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body)});if(!response.ok)throw Error("Reward authority unavailable ("+response.status+")");return response.json();}
-async function walletFor(config){
+export async function walletFor(config){
  let wallet=null;const listener=e=>{const p=e.detail?.provider;if(e.detail?.info?.name==="420 Wallet"&&p?.is420Wallet===true)wallet=p;};
  window.addEventListener("eip6963:announceProvider",listener);window.dispatchEvent(new Event("eip6963:requestProvider"));window.removeEventListener("eip6963:announceProvider",listener);wallet=wallet||window.ethereum;
  need(wallet?.is420Wallet===true&&typeof wallet.request==="function"&&quantity.test(config.chainId));

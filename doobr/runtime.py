@@ -435,8 +435,8 @@ def worker_once(config, deps, instance_id, started_at):
         try:
             return dispatch_canonical_once(connect=deps.connect,tenant=config.tenant_id,adapter=deps.notifications)
         except Denied:
-            # A fenced lease or temporary database outage must not fabricate a receipt.
-            return None
+            # Report a failed cycle; the durable lease remains the recovery fence.
+            raise
 
 def run(config, deps, stop=None):
     config.validate()

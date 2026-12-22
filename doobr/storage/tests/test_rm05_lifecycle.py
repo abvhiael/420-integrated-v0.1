@@ -99,7 +99,7 @@ class RM05(unittest.TestCase):
     def test_01_catalogue_and_fabricated_transitions(self):
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
             validate_catalog(c);verify_ledger(c,migration_plan())
-            self.assertEqual(len(migration_plan()),20)
+            self.assertEqual(len(migration_plan()),21)
         o=self.order()
         for target in ("ASSIGNED","CLOSED","ELIGIBILITY_PENDING","CANCELLED"):
             with self.assertRaises(errors.RaiseException):

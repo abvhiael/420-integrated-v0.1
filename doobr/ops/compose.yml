@@ -1,0 +1,54 @@
+# Linux operational host only. Private ingress terminates approved TLS on host.
+# All listeners remain loopback; no published ports and no public DB.
+x-runtime: &runtime
+  image: ${DOOBR_IMAGE:?immutable image digest required}
+  network_mode: host
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  mem_limit: 512m
+  cpus: 1.0
+  restart: unless-stopped
+  stop_grace_period: 45s
+  tmpfs:
+    - /run/doobr:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700,size=1048576
+    - /tmp:rw,noexec,nosuid,nodev,size=16777216
+  volumes:
+    - ${DOOBR_CONFIG_ROOT:?approved configuration mount required}:/run/doobr-config:ro
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  api:
+    <<: *runtime
+    env_file: ["${DOOBR_API_ENV:?private api env file required}"]
+    environment:
+      DOOBR_COMPONENT: api
+      DOOBR_BIND: 127.0.0.1
+      DOOBR_PORT: "8768"
+      DOOBR_FACTORY: doobr.canonical_composition:runtime_dependencies
+      DOOBR_REGULATED_OPERATIONS: "false"
+      DOOBR_HEALTH_FILE: /run/doobr/health.json
+  private:
+    <<: *runtime
+    env_file: ["${DOOBR_PRIVATE_ENV:?private ingress env file required}"]
+    environment:
+      DOOBR_COMPONENT: private
+      DOOBR_BIND: 127.0.0.1
+      DOOBR_PORT: "8769"
+      DOOBR_FACTORY: doobr.canonical_composition:runtime_dependencies
+      DOOBR_REGULATED_OPERATIONS: "false"
+      DOOBR_HEALTH_FILE: /run/doobr/health.json
+  worker:
+    <<: *runtime
+    env_file: ["${DOOBR_WORKER_ENV:?private worker env file required}"]
+    environment:
+      DOOBR_COMPONENT: worker
+      DOOBR_BIND: 127.0.0.1
+      DOOBR_FACTORY: doobr.canonical_composition:runtime_dependencies
+      DOOBR_REGULATED_OPERATIONS: "false"
+      DOOBR_HEALTH_FILE: /run/doobr/health.json

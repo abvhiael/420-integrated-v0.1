@@ -333,4 +333,4 @@ class Database(rm05.RM05):
             c.execute("SELECT address_ciphertext,erased_at FROM doobr_private.private_delivery_data WHERE order_id=%s",(gone,))
             data,erased=c.fetchone();self.assertIsNone(data);self.assertIsNotNone(erased)
         with connect_checked(recovery,RECOVERY,recovery=True) as db,db.cursor() as c:
-            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),20)
+            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),21)

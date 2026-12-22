@@ -35,6 +35,7 @@ def upload(page,file,alt):
     page.locator("#media-alt").fill(alt)
     button(page,"Upload or resume").click()
     expect(page.get_by_text(alt+" · Verified",exact=True)).to_be_visible(timeout=45000)
+    print("PASS uploaded "+alt,flush=True)
 def main():
     results=[];errors=[]
     with tempfile.TemporaryDirectory() as directory,sync_playwright() as pw:
@@ -67,10 +68,21 @@ def main():
             expect(a.locator(".rich-gallery img")).to_have_count(4)
             expect(a.locator(".rich-article h2")).to_have_text("Long-form story")
             expect(a.get_by_role("img",name="Green photograph")).to_be_visible()
-            a.locator(".rich-gallery img").evaluate_all("(xs)=>Promise.all(xs.map(x=>x.decode()))")
+            deadline=time.monotonic()+15
+            while not a.locator(".rich-gallery img").evaluate_all("(xs)=>xs.every(x=>x.complete&&x.naturalWidth>0)"):
+                assert time.monotonic()<deadline,"thumbnail decode timeout"
+                time.sleep(.1)
             button(a,"Play GIF").click();expect(a.get_by_role("img",name="Animated example")).to_have_attribute("src",__import__("re").compile("/content$"))
+            print("Checking video decoding",flush=True)
             button(a,"Load video").click();expect(a.locator("video")).to_be_visible()
-            a.locator("video").evaluate("(v)=>new Promise((ok,fail)=>{if(v.readyState>=1)return ok();v.addEventListener('loadedmetadata',ok,{once:true});v.addEventListener('error',()=>fail(Error('video decode failed')),{once:true});})",timeout=10000)
+            deadline=time.monotonic()+15
+            while True:
+                state=a.locator("video").evaluate("(v)=>({ready:v.readyState,width:v.videoWidth,height:v.videoHeight,error:v.error?.code||0,network:v.networkState})")
+                assert not state["error"],state
+                if state["ready"]>=1 and state["width"]>0 and state["height"]>0:break
+                assert time.monotonic()<deadline,("video metadata timeout",state)
+                time.sleep(.1)
+            print("PASS decoded video",flush=True)
             assert a.locator("video").evaluate("(v)=>v.videoWidth>0 && v.videoHeight>0")
             for w,h in views:
                 a.set_viewport_size({"width":w,"height":h});a.goto(saved)

@@ -11,6 +11,7 @@ import (
  "path/filepath"
  "strings"
  "testing"
+ "time"
 
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  ss "github.com/420integrated/420-integrated/services/smoke-signals"
@@ -50,7 +51,8 @@ func TestSS07ChromiumRich(t *testing.T){
   w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff")
   fs.ServeHTTP(w,r)
  }));defer server.Close()
- cmd:=exec.Command("python",filepath.Join(root,"smoke-signals/qualification/qualify_ss07.py"))
+ childCtx,cancel:=context.WithTimeout(ctx,3*time.Minute);defer cancel()
+ cmd:=exec.CommandContext(childCtx,"python","-u",filepath.Join(root,"smoke-signals/qualification/qualify_ss07.py"))
  cmd.Env=append(os.Environ(),"SS07_BROWSER_ENDPOINT="+strings.TrimPrefix(server.URL,"https://"),"SS07_BROWSER_EMAIL="+email,"SS07_BROWSER_EMAIL2="+email2,"SS07_BROWSER_HANDLE2=ss_"+strings.ReplaceAll(uid2,"-","")[:20],"SS07_BROWSER_MAILBOX="+mailbox,"SS07_BROWSER_HANDLE=ss_"+strings.ReplaceAll(uid,"-","")[:20])
  cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
  if e=cmd.Run();e!=nil{t.Fatal("Chromium rich qualification failed",e)}

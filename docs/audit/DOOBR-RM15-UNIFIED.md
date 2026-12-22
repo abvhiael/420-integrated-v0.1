@@ -1,6 +1,6 @@
 # DOOBR-RM15 — Unified pre-testnet acceptance
 
-Candidate qualification pending. This is not a production release or R05.10 historical Level 3 certification.
+Final local candidate qualification PASS; closure conditional on archival readback and merge. This is not a production release or R05.10 historical Level 3 certification.
 
 ## Unified qualification
 
@@ -31,3 +31,8 @@ Final run 50994609955, job 157432979985: 2/2 actual EVM contract observation tes
 ## Final archive and scope disposition
 
 Archive-only workflow 50995365388 succeeded. Independent repository readback at `3d43b09059980260d587da36934cbaa788eafaa0` matched 260 frozen source pins, 6 log blob identities, 3 exact original ZIPs, and the freeze manifest blob. Original ZIP downloads matched published SHA-256 and 10 internal checksums. All executed local lanes are green. This is repository-local technical freeze evidence, not production approval or complete same-order actual canonical service integration. Remaining local scope limitations and the historical Level 3 exception are explicitly preserved in the acceptance register and roadmap. No operational gate waived and no unqualified local work moved to testnet.
+
+
+## RM15 final same-order qualification and closure disposition (2026-12-22)
+
+RM15 final repository-local qualification passed at 70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c. Run 51148751815/job 157963315981 completed successfully, including actual same-order financial allocation/Vault receipt, Identity credential issuance/revocation and Verify, durable signed sessions, Compliance, Notifications, authenticated Arbitration finality, cross-order rejection, Verify restart and negative cases. Retained Verify tests (13 packages), vet and build from 51147895036/job 157960315166; the original same-order failure was an audit-count assertion (7 entries versus >10), corrected in the test. Both original ZIPs are preserved with exact GitHub digests and ten internal checksums; earlier three originals, six log blobs and 260-pin historical freeze retained. Final freeze: 487 exact source pins in doobr-rm15-evidence/final-freeze.json. Independent readback and integration into main are required before closure. RM01-E01 historical evidence exception and uncertified R05.10 Level 3 remain. Independent external device/role signer, legal facts, provider/KMS, credentials, physical devices, hosted infrastructure, live contract bindings, independent security and legal approval remain operational NO_GO under existing R06/AUDIT-9/10. No regulated activity, live deployment or Genesis transaction activation. RM16 informational website remains open.

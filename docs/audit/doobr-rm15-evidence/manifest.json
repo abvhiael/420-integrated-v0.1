@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM15",
-  "status": "LOCAL_LANES_QUALIFIED_ARCHIVE_VERIFIED_PENDING_SCOPE_REVIEW_AND_MERGE",
+  "status": "FINAL_LOCAL_QUALIFICATION_PASS_ARCHIVED_PENDING_INDEPENDENT_READBACK_AND_MERGE",
   "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
   "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
   "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
@@ -89,12 +89,14 @@
     "account": "PASS",
     "journeys": "PASS",
     "inventory": "PASS",
-    "localChain": "PASS"
+    "localChain": "PASS",
+    "sameOrderActualContractsVerify": "PASS"
   },
   "retainedQualification": {
     "RM14": "unchanged executable DOOBr code; retained previous package, dependency and security evidence",
     "R05010": "historical RM01-E01 unavailable archives exception retained; no independent historical Level 3 certification",
-    "live": "NO_GO"
+    "live": "NO_GO",
+    "Verify": "13 Go packages, vet and build passed in run 51147895036; unchanged Verify sources and module pins confirmed on final candidate"
   },
   "archives": [
     {
@@ -123,6 +125,28 @@
       "checks": 4,
       "commit": "dd87a27a78b7d890680bd7cdc1fabc2e712eb80f",
       "path": "canonical-chain-first-failure-original.zip"
+    },
+    {
+      "id": 17585547017,
+      "size": 10009,
+      "sha256": "cfea5903359a4d24bf46187fb2bf503f1a140e9101763ac13893739573a4941f",
+      "blob": "bc70cc1009d0102df080a608bbaa4e6e923cba3d",
+      "commit": "70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c",
+      "path": "same-order-success-original.zip",
+      "checks": 5,
+      "run": 51148751815,
+      "job": 157963315981
+    },
+    {
+      "id": 17585101606,
+      "size": 10146,
+      "sha256": "4f3f99aa75f9fc31f295398383e16c6f89b9343c72af2560972dbd36cb75f66a",
+      "blob": "7b0e9f5c5b64cf808ab436027e61a9c24554e87f",
+      "commit": "4aee59fb72bc6af790765f6275440ae171921628",
+      "path": "same-order-initial-original.zip",
+      "checks": 5,
+      "run": 51147895036,
+      "job": 157960315166
     }
   ],
   "freezePinCount": 260,
@@ -139,7 +163,23 @@
   "operationalGate": "NO_GO",
   "historicalLevel3Certified": false,
   "localScopeLimits": [
-    "Actual Pay/Registry/Vault/Arbitration chain adapter observations use a separate local EVM lane, not the same order as the unified service journey.",
-    "Independent signed device/role issuer, Verify/credential and other upstream authorization inputs were exercised through retained controlled fixtures; actual local endpoint integration not newly demonstrated for every upstream authority."
-  ]
+    "Same-order actual local Pay/Registry/Vault, Identity credential issue/revocation, Verify, durable signed sessions, Compliance, Notifications and Arbitration finality passed. Independent device/role signing, legal facts, KMS transport, provider and operational credentials remain controlled; actual independently approved external owner endpoints and operational deployment are not certified."
+  ],
+  "finalCandidate": "70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c",
+  "finalFreeze": {
+    "path": "docs/audit/doobr-rm15-evidence/final-freeze.json",
+    "pinCount": 487,
+    "blob": "7cfc449931fbb815d83efbb9c2aa3332ea4cf396",
+    "sha256": "14f12ed88f6c436cab4ef91f22d6d0f97018b530c71d3c5cea59c15241087ae3",
+    "changedPriorPins": [
+      "notifications/runtime/doobr_test.go",
+      "notifications/runtime/service.go"
+    ]
+  },
+  "sameOrderQualification": {
+    "run": 51148751815,
+    "job": 157963315981,
+    "conclusion": "PASS",
+    "initialFailure": "audit fixture expected >10 entries, observed 7; corrected assertion; original failure preserved"
+  }
 }

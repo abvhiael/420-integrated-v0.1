@@ -131,7 +131,7 @@ private struct Pending {
  var active:Bool {foreground && verified && until>clock()}
  func setForeground(_ value:Bool){foreground=value;generation+=1;verified=false;until = .distantPast;status=value ? "Revalidation required":"Suspended"}
  func install(_ c:Credentials)throws{try revoke();try vault.save(c);credentials=c;status="Revalidation required"}
- func restore(){if credentials==nil{do{credentials=try vault.load()}catch{credentials=nil;status="Protected session unavailable"}};verified=false}
+ func restore(){do{credentials=try vault.load();if credentials==nil{queue=[];pendingCount=0;status="Disconnected"}}catch{credentials=nil;queue=[];pendingCount=0;status="Protected session unavailable"};verified=false}
  func revoke()throws {generation+=1;credentials=nil;queue=[];pendingCount=0;verified=false;until = .distantPast;status="Disconnected";try vault.clear()}
  func permissionLost(){generation+=1;queue=[];pendingCount=0;verified=false;until = .distantPast;status="Permission changed; revalidate"}
  func enqueue(_ kind:String,_ ref:String)throws->String{
@@ -229,7 +229,8 @@ private extension Notification.Name {
  @State private var providerToken:String?
  @State private var registrationRequested=false
  @State private var busy=false
- private func reconnect(){guard !busy else{return};busy=true;Task{_ = await session.reconnect();busy=false}}
+ @State private var nextRefresh=Date.distantPast
+ private func reconnect(){guard !busy else{return};busy=true;nextRefresh=Date().addingTimeInterval(30);Task{_ = await session.reconnect();busy=false}}
  private func disconnect(){try? session.revoke();permissions.stopTracking();providerToken=nil;registrationRequested=false;UIApplication.shared.unregisterForRemoteNotifications();token="";csrf="";reference=""}
  var body:some View {
   ScrollView {
@@ -268,7 +269,7 @@ private extension Notification.Name {
   }
   .onReceive(NotificationCenter.default.publisher(for:.providerFailure)){_ in registrationRequested=false;notice="Notification provider unavailable"}
   .onReceive(NotificationCenter.default.publisher(for:.opaqueHint)){n in if let v=n.object as? [String:String],session.hint(v){permissions.stopTracking();if session.active{reconnect()}}}
-  .task{while !Task.isCancelled{try? await Task.sleep(nanoseconds:1_000_000_000);session.expire()}}
+  .task{while !Task.isCancelled{try? await Task.sleep(nanoseconds:1_000_000_000);session.expire();if phase == .active && session.active && Date()>=nextRefresh{reconnect()}}}
  }
 }
 #if DEBUG

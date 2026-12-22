@@ -23,11 +23,13 @@ class MainActivity:Activity(){
  private val executor=Executors.newSingleThreadExecutor()
  private val handler=Handler(Looper.getMainLooper())
  private var active=false
+ private var busy=false
+ private var nextRefresh=0L
  private var providerToken:String?=null
  private var lastLocation=false
  private var lastPush=false
  private var trackingConsent=false // never set true until independently approved route integration
- private val tick=object:Runnable{override fun run(){if(active){update();handler.postDelayed(this,1000)}}}
+ private val tick=object:Runnable{override fun run(){if(active){session.expire();update();if(session.active()&&System.currentTimeMillis()>=nextRefresh)reconnect();handler.postDelayed(this,1000)}}}
  override fun onCreate(savedInstanceState:Bundle?){
   super.onCreate(savedInstanceState)
   window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -77,7 +79,7 @@ class MainActivity:Activity(){
   permissionStatus.text="Location stopped; foreground permission: "+if(loc)"granted" else "denied"
   status.text=session.status+" | queued: "+session.pendingCount()
  }
- private fun reconnect(){if(!active)return;status.text="Checking canonical session";executor.execute{session.reconnect();runOnUiThread{if(active)update()}}}
+ private fun reconnect(){if(!active||busy)return;busy=true;nextRefresh=System.currentTimeMillis()+30000;status.text="Checking canonical session";executor.execute{session.reconnect();runOnUiThread{busy=false;if(active)update()}}}
  private fun disconnect(){stopLocation();session.revoke();providerToken=null;token.text.clear();csrf.text.clear();reference.text.clear();if(runCatching{PushProvider.configured(this)}.getOrDefault(false))FirebaseMessaging.getInstance().deleteToken();update()}
  override fun onStart(){super.onStart();active=true;session.foreground(true);session.restore();PushProvider.receiver={data->runOnUiThread{if(session.hint(data)&&active){stopLocation();update();if(session.active())reconnect()}}};PushProvider.rotated={runOnUiThread{providerToken=null;status.text="Notification token changed; register again"}};handler.post(tick);reconnect()}
  override fun onStop(){active=false;handler.removeCallbacks(tick);stopLocation();session.foreground(false);token.text.clear();csrf.text.clear();reference.text.clear();PushProvider.receiver=null;PushProvider.rotated=null;super.onStop()}

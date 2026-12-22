@@ -123,7 +123,8 @@ internal class MobileSession(private val vault:Vault,private val transport:Trans
  @Synchronized fun pendingCount()=queue.size
  @Synchronized fun foreground(value:Boolean) {foreground=value;epoch++;verified=false;until=Instant.EPOCH;status=if(value)"Revalidation required" else "Suspended"}
  @Synchronized fun install(c:Credentials) { revoke();credentials=c;vault.save(c);status="Revalidation required" }
- @Synchronized fun restore(){if(credentials==null)credentials=vault.load();verified=false}
+ @Synchronized fun restore(){credentials=vault.load();verified=false;if(credentials==null){queue.clear();status="Disconnected"}}
+ @Synchronized fun expire(){if(verified&&clock()>=until)revoke()}
  @Synchronized fun revoke(){epoch++;credentials=null;queue.clear();verified=false;until=Instant.EPOCH;vault.clear();status="Disconnected"}
  @Synchronized fun permissionLost(){queue.clear();epoch++;verified=false;until=Instant.EPOCH;status="Permission changed; revalidate"}
  @Synchronized fun enqueue(kind:String,ref:String):String {

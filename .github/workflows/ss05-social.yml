@@ -10,7 +10,7 @@ on:
       - 'smoke-signals/web/**'
       - 'smoke-signals/qualification/qualify_artwork.py'
       - 'smoke-signals/qualification/qualify_ss05.py'
-      - '.github/workflows/ss05-publishing.yml'
+      - '.github/workflows/ss05-social.yml'
 permissions:
   contents: read
 jobs:
@@ -44,7 +44,7 @@ jobs:
           d="$RUNNER_TEMP/ss05-engine"; mkdir -p "$d"
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
           go test -race -tags ss04_integration -count=1 -v -timeout 5m ./services/smoke-signals -run '^TestSS0[45]' | tee "$d/engine.txt"
-          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^(TestSS05ActualSocialHTTP|TestSS04ActualPublishingHTTP|TestSS03Actual420IDProfileLifecycle) | tee "$d/http.txt"
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run  '^(TestSS05ActualSocialHTTP|TestSS04ActualPublishingHTTP|TestSS03Actual420IDProfileLifecycle)$' | tee "$d/http.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum engine.txt http.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
@@ -90,123 +90,7 @@ jobs:
           export SS05_BROWSER_EVIDENCE="$RUNNER_TEMP/ss05-browser"
           mkdir -p "$SS05_BROWSER_EVIDENCE"
           python smoke-signals/qualification/qualify_artwork.py --build "$SS05_BROWSER_DIST" > "$SS05_BROWSER_EVIDENCE/publication.json"
-          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS05ChromiumSocial | tee "$SS05_BROWSER_EVIDENCE/browser-test.txt"
-          git rev-parse HEAD > "$SS05_BROWSER_EVIDENCE/source.txt"
-          (cd "$SS05_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss05-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss05-browser-evidence
-          path: ${{ runner.temp }}/ss05-browser/
-          if-no-files-found: error
- | tee "$d/http.txt"
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum engine.txt http.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss05-engine-evidence
-          path: ${{ runner.temp }}/ss05-engine/
-          if-no-files-found: error
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: account420_test
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: local_test_only
-        ports: [5432:5432]
-        options: >-
-          --health-cmd "pg_isready -U account420_test -d account420_test"
-          --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - name: Actual browser publishing and affected allowlisted publication
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
-          export SS05_BROWSER_DIST="$RUNNER_TEMP/ss05-dist"
-          export SS05_BROWSER_EVIDENCE="$RUNNER_TEMP/ss05-browser"
-          mkdir -p "$SS05_BROWSER_EVIDENCE"
-          python smoke-signals/qualification/qualify_artwork.py --build "$SS05_BROWSER_DIST" > "$SS05_BROWSER_EVIDENCE/publication.json"
-          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS05ChromiumPublishing$' | tee "$SS05_BROWSER_EVIDENCE/browser-test.txt"
-          git rev-parse HEAD > "$SS05_BROWSER_EVIDENCE/source.txt"
-          (cd "$SS05_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss05-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss05-browser-evidence
-          path: ${{ runner.temp }}/ss05-browser/
-          if-no-files-found: error
- | tee "$SS05_BROWSER_EVIDENCE/browser-test.txt"
-          git rev-parse HEAD > "$SS05_BROWSER_EVIDENCE/source.txt"
-          (cd "$SS05_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss05-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss05-browser-evidence
-          path: ${{ runner.temp }}/ss05-browser/
-          if-no-files-found: error
- | tee "$d/http.txt"
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum engine.txt http.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss05-engine-evidence
-          path: ${{ runner.temp }}/ss05-engine/
-          if-no-files-found: error
-  browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: account420_test
-          POSTGRES_USER: account420_test
-          POSTGRES_PASSWORD: local_test_only
-        ports: [5432:5432]
-        options: >-
-          --health-cmd "pg_isready -U account420_test -d account420_test"
-          --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
-      - name: Actual browser publishing and affected allowlisted publication
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
-          export SS05_BROWSER_DIST="$RUNNER_TEMP/ss05-dist"
-          export SS05_BROWSER_EVIDENCE="$RUNNER_TEMP/ss05-browser"
-          mkdir -p "$SS05_BROWSER_EVIDENCE"
-          python smoke-signals/qualification/qualify_artwork.py --build "$SS05_BROWSER_DIST" > "$SS05_BROWSER_EVIDENCE/publication.json"
-          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS05ChromiumPublishing$' | tee "$SS05_BROWSER_EVIDENCE/browser-test.txt"
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run  '^TestSS05ChromiumSocial$' | tee "$SS05_BROWSER_EVIDENCE/browser-test.txt"
           git rev-parse HEAD > "$SS05_BROWSER_EVIDENCE/source.txt"
           (cd "$SS05_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss05-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4

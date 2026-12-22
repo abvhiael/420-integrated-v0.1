@@ -59,7 +59,7 @@ func(h *Handler) socialMembers(ctx context.Context,viewer,scope,handle string,li
  case "mutes":query="SELECT p.handle,p.display_name,p.public FROM smoke_signals.mutes f JOIN smoke_signals.profiles p ON p.subject=f.target WHERE f.actor=$1"
  default:return nil,ErrSignalInput
  }
- query+=" AND p.status='active'"
+ query+=" AND p.status='active' AND ($1=$2 OR smoke_signals.can_view_profile($1,$2))"
  if scope=="blocks"{query+=" AND $1=$2"}else{query+=" AND NOT smoke_signals.is_blocked(p.subject,$2) AND NOT smoke_signals.is_blocked(p.subject,$1) AND ($1=$2 OR smoke_signals.can_view_profile(p.subject,$2))"}
  query+=" ORDER BY p.handle LIMIT $3 OFFSET $4"
  rows,e:=h.db.QueryContext(ctx,query,target,viewer,limit,offset);if e!=nil{return nil,e};defer rows.Close()

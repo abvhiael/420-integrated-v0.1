@@ -61,9 +61,9 @@ ALLOWED_ACTIONS = {
     "COMPLIANCE": frozenset({"READ_INCIDENT", "REVIEW_COMPLIANCE", "APPROVE_CASE"}),
 }
 
-def authorize(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
-              signed_token: str, tenant_id: str, permission: Permission,
-              now: datetime | None = None) -> Session:
+def authenticate_session(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
+                         signed_token: str, tenant_id: str, now: datetime | None = None):
+    """Resolve canonical Identity, revocation, tenant, actor and device before role selection."""
     if now is None: now = datetime.now(timezone.utc)
     if now.tzinfo is None or not tenant_id or not signed_token:
         raise Denied("invalid authentication context")
@@ -87,6 +87,18 @@ def authorize(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
                 or store.device_matches(tenant_id,principal.token_id,principal.device_id,
                                         principal.device_key_digest) is not True):
                 raise Denied("canonical device binding absent")
+        return session, min(principal.expires_at,session.expires_at)
+    except Denied:
+        raise
+    except Exception as exc:
+        raise Denied("identity or authorization unavailable") from exc
+
+def authorize(*, issuer: TrustedIdentity, store: AuthorizedSessionStore,
+              signed_token: str, tenant_id: str, permission: Permission,
+              now: datetime | None = None) -> Session:
+    if now is None: now = datetime.now(timezone.utc)
+    try:
+        session,_=authenticate_session(issuer=issuer,store=store,signed_token=signed_token,tenant_id=tenant_id,now=now)
         if permission.wallet_required and (session.wallet_consent_until is None or session.wallet_consent_until<=now):
             raise Denied("wallet consent absent or expired")
         if not permission.resource or permission.action not in ALLOWED_ACTIONS.get(permission.role, ()):

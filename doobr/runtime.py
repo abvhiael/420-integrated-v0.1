@@ -12,6 +12,7 @@ import hashlib
 import os
 import re
 import signal
+from pathlib import Path
 from threading import Event
 from uuid import UUID, uuid4
 from wsgiref.simple_server import WSGIServer, WSGIRequestHandler, make_server
@@ -138,6 +139,17 @@ def response(start, status, data):
         ("Referrer-Policy", "no-referrer")])
     return [body]
 
+def client_asset(start,path):
+    # Only these exact source-controlled assets on the loopback private listener.
+    name,mime={"/private/":("index.html","text/html; charset=utf-8"),"/private/client.mjs":("client.mjs","text/javascript; charset=utf-8"),"/private/styles.css":("styles.css","text/css; charset=utf-8")}[path]
+    root=Path(__file__).resolve().parent.parent/"web"/"doobr-private"
+    data=(root/name).read_bytes()
+    start("200 OK",[("Content-Type",mime),("Content-Length",str(len(data))),("Cache-Control","no-store"),
+       ("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"),
+       ("X-Content-Type-Options","nosniff"),("Referrer-Policy","no-referrer"),("X-Robots-Tag","noindex, nofollow"),
+       ("Permissions-Policy","geolocation=(), camera=(), microphone=()")])
+    return [data]
+
 def bearer(env):
     header = env.get("HTTP_AUTHORIZATION", "")
     if not isinstance(header, str) or not re.fullmatch(r"Bearer [!-~]{1,4096}", header):
@@ -195,6 +207,10 @@ def route(method, path, component):
             if match:
                 return (name, {"ids": match.groups()}, "GET")
     if component == "private":
+        if path in {"/private/","/private/client.mjs","/private/styles.css"}:
+            return ("client_asset", {"path":path}, "GET")
+        if path == "/private/v1/client":
+            return ("client_dashboard", {}, "POST")
         if path == "/private/v1/operations":
             return ("operations", {}, "GET")
         if path == "/private/v1/mobile/replay":
@@ -245,6 +261,8 @@ def make_app(config, deps, *, clock=now, draining=None):
                 return response(start, 200 if ok else 503, {"status": "READY" if ok else "NOT_READY"})
             if draining.is_set():
                 raise RequestError(503, "UNAVAILABLE")
+            if name == "client_asset":
+                return client_asset(start,args["path"])
             if name == "disabled" or name == "case" and args["action"] in {"approve", "execute"} and not isinstance(deps.case_authority,DurableCaseAuthority):
                 bearer(env)
                 raise RequestError(403, "OPERATION_DISABLED")
@@ -283,6 +301,21 @@ def make_app(config, deps, *, clock=now, draining=None):
                 result = asdict(read_retailer_order(connect=deps.connect, issuer=deps.issuer,
                     store=store, token=token, tenant_id=tenant, retailer_id=uid(args["ids"][0]),
                     order_id=uid(args["ids"][1]), at=at))
+            elif name == "client_dashboard":
+                from .client_dashboard import dashboard,InvalidSession,ROLES
+                data=read_json(env)
+                if set(data)!={"role","order_id"} or data["role"] is not None and data["role"] not in ROLES:
+                    raise RequestError(400,"INVALID_REQUEST")
+                if data["order_id"] is not None and uid(data["order_id"])!=data["order_id"]:
+                    raise RequestError(400,"INVALID_REQUEST")
+                if not ready(config,deps):raise RequestError(503,"UNAVAILABLE")
+                env["doobr.private_body_digest"]=private_body_digest(data)
+                trusted_claims(deps.private_transport,env,token,tenant)
+                try:
+                    result=dashboard(connect=deps.connect,issuer=deps.issuer,store=store,token=token,tenant=tenant,at=at,
+                                     role=data["role"],order_id=data["order_id"],case_authority=deps.case_authority,
+                                     arbitration_available=deps.arbitration_evidence is not None and deps.arbitration_chain is not None,clock=clock)
+                except InvalidSession:raise RequestError(401,"AUTHENTICATION_REQUIRED")
             elif name == "operations":
                 trusted_claims(deps.private_transport, env, token, tenant)
                 authorize(issuer=deps.issuer, store=store, signed_token=token, tenant_id=tenant,

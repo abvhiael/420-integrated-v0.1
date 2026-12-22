@@ -1,6 +1,6 @@
 {
   "schema": "doobr-rm14-qualification/v1",
-  "status": "SECURITY_AND_PYTHON_AUDIT_PASS_PACKAGE_AND_MAVEN_PENDING",
+  "status": "SECURITY_AND_DEPENDENCY_AUDITS_PASS_CONTAINER_OS_REMEDIATION",
   "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
   "security_candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
   "mobile_audit_candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
@@ -845,7 +845,9 @@
     "python_dependency_audit": "No known vulnerabilities found",
     "original_runtime_blob": "e0bd0450bd4ba076720401127bc15fb9085e921e",
     "original_package_workflow_blob": "51962aaf266828ed1987fe181f25ce67b61375cd",
-    "applicability": "Only canonical __main__ invocation, packaging retry scope and diagnostics, audit scripts and report changed. Imported runtime functions, security test and database sources, Python pins and mobile sources unchanged."
+    "applicability": "Only canonical __main__ invocation, packaging retry scope and diagnostics, audit scripts and report changed. Imported runtime functions, security test and database sources, Python pins and mobile sources unchanged.",
+    "android_maven_modules": 55,
+    "android_maven_vulnerable_modules": 0
   },
   "pending": [
     {
@@ -858,5 +860,17 @@
       "job": 157393368661,
       "scope": "Android dependency graph only, no assembly"
     }
-  ]
+  ],
+  "rejected_image": {
+    "artifact_id": 17514837815,
+    "archive_sha256": "eba4eab1a93b991ff14c83ec3e2a306b4df71912fc8891d584dac29e10c2c565",
+    "bytes": 67841602,
+    "source_commit": "2066ad33329863cacf60d25601229465840c6d17",
+    "report_sha256": "8ec2a952b18c945e5df8c96e9f9fc3456e3fcff92e0a3981ef8fa85abc640755",
+    "findings": 79,
+    "high": 77,
+    "critical": 2,
+    "distinct_advisories": 30,
+    "disposition": "Rejected; no fixed versions in reported Debian 12 packages"
+  }
 }

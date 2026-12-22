@@ -22,12 +22,27 @@ jobs:
           set -euo pipefail
           mkdir -p rm14-package-evidence "$RUNNER_TEMP/doobr-wheels"
           git rev-parse HEAD > rm14-package-evidence/commit.txt
-          docker pull --platform linux/amd64 python:3.12-slim-bookworm
-          base=$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')
-          test -n "$base"
-          echo "$base" | tee rm14-package-evidence/base-image.txt
-          echo "DOOBR_BASE=$base" >> "$GITHUB_ENV"
-          python -m pip download --only-binary=:all: -r doobr/ops/requirements.lock -d "$RUNNER_TEMP/doobr-wheels"
+          # Debian 12 returned 79 HIGH/CRITICAL package findings with no fixed
+          # versions. Screen supported Python 3.12 bases before building.
+          scanner=aquasec/trivy@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08
+          mkdir -p "$RUNNER_TEMP/doobr-trivy"
+          selected=""
+          for tag in python:3.12-slim-trixie python:3.12-alpine; do
+            name="${tag#python:}"
+            docker pull --platform linux/amd64 "$tag"
+            base=$(docker image inspect "$tag" --format '{{index .RepoDigests 0}}')
+            test -n "$base"
+            echo "$base" >"rm14-package-evidence/base-$name.txt"
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP/doobr-trivy:/root/.cache/trivy" -v "$PWD/rm14-package-evidence:/evidence" "$scanner" image --scanners vuln --pkg-types os --format json --output "/evidence/base-$name-audit.json" --exit-code 0 --severity HIGH,CRITICAL "$base"
+            count=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d.get("Results"); print(sum(len(r.get("Vulnerabilities") or []) for r in d["Results"]))' "rm14-package-evidence/base-$name-audit.json")
+            echo "$name HIGH/CRITICAL findings: $count"
+            if [ "$count" = 0 ]; then selected="$base"; break; fi
+          done
+          test -n "$selected"
+          echo "$selected" | tee rm14-package-evidence/base-image.txt
+          echo "DOOBR_BASE=$selected" >> "$GITHUB_ENV"
+          # Download exact platform-specific wheels within the chosen base.
+          docker run --rm --entrypoint python -v "$PWD/doobr/ops/requirements.lock:/requirements.lock:ro" -v "$RUNNER_TEMP/doobr-wheels:/wheels" "$selected" -m pip download --only-binary=:all: -r /requirements.lock -d /wheels
           (cd "$RUNNER_TEMP/doobr-wheels" && sha256sum *.whl) | tee rm14-package-evidence/wheel-SHA256SUMS
           python doobr/ops/package_context.py "$RUNNER_TEMP/doobr-context" "$RUNNER_TEMP/doobr-wheels"
       - name: Independent clean container builds and payload reproducibility
@@ -77,6 +92,52 @@ jobs:
           ! grep -q 'synthetic private marker' rm14-package-evidence/redacted.log
           docker stop -t 15 doobr-rm14-smoke
           echo 'DOOBR actual container liveness and fail-closed readiness PASS'
+      - name: Verify final image binary wheels against real TLS PostgreSQL
+        run: |
+          set -euo pipefail
+          # This targeted handshake and crypto smoke is necessary when the OS
+          # base changes; the 32 successful application tests remain retained.
+          root="$RUNNER_TEMP/doobr-package-tls"
+          mkdir -m 700 "$root"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout "$root/server.key" -out "$root/server.crt"
+          docker run -d --name doobr-rm14-package-db -p 127.0.0.1:15432:5432 -e POSTGRES_PASSWORD=ci-only-password -e POSTGRES_DB=doobr_rm14_package postgis/postgis:15-3.4
+          trap 'docker rm -f doobr-rm14-package-db >/dev/null 2>&1 || true' EXIT
+          for n in $(seq 1 30); do
+            if docker exec doobr-rm14-package-db pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec doobr-rm14-package-db pg_isready -U postgres
+          docker cp "$root/server.crt" doobr-rm14-package-db:/var/lib/postgresql/data/server.crt
+          docker cp "$root/server.key" doobr-rm14-package-db:/var/lib/postgresql/data/server.key
+          docker exec -u root doobr-rm14-package-db chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root doobr-rm14-package-db chmod 600 /var/lib/postgresql/data/server.key
+          docker exec -u postgres doobr-rm14-package-db psql -d postgres -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET ssl='on'"
+          docker exec -u postgres doobr-rm14-package-db psql -d postgres -v ON_ERROR_STOP=1 -c "SELECT pg_reload_conf()"
+          sleep 2
+          chmod 0644 "$root/server.crt"
+          docker run --rm -i --network host --read-only --cap-drop ALL --entrypoint python -v "$root/server.crt:/tmp/doobr-test-ca.crt:ro" doobr-rm14:1 - <<'PY' | tee rm14-package-evidence/packaged-tls-smoke.txt
+          import psycopg
+          from cryptography.hazmat.primitives.asymmetric import ec
+          from cryptography.hazmat.primitives import hashes
+          from Crypto.Hash import keccak
+          from doobr.storage.persistence import connect_checked,provision,migrate,validate_catalog,verify_ledger,migration_plan,runtime_connector
+          from doobr.resilience import NativeNonceLedger
+          import uuid,time
+          from psycopg.conninfo import make_conninfo
+          dsn="host=localhost port=15432 dbname=doobr_rm14_package user=postgres password=ci-only-password sslmode=verify-full sslrootcert=/tmp/doobr-test-ca.crt channel_binding=require connect_timeout=10"
+          with connect_checked(dsn,"doobr_rm14_package") as db:
+              provision(db)
+              with db.cursor() as c:
+                  c.execute("CREATE ROLE doobr_package_runtime LOGIN PASSWORD \'ci-only-password\' NOINHERIT NOSUPERUSER NOBYPASSRLS")
+                  c.execute("GRANT doobr_runtime TO doobr_package_runtime")
+              migrate(db)
+              with db.cursor() as c:validate_catalog(c);verify_ledger(c,migration_plan())
+          connect=runtime_connector(make_conninfo(dsn,user="doobr_package_runtime"),"doobr_rm14_package")
+          with connect() as db:assert db.execute("SELECT 1").fetchone()==(1,)
+          key=ec.generate_private_key(ec.SECP256R1());data=b"fixture";sig=key.sign(data,ec.ECDSA(hashes.SHA256()));key.public_key().verify(sig,data,ec.ECDSA(hashes.SHA256()))
+          assert len(keccak.new(digest_bits=256,data=data).digest())==32
+          print("DOOBr packaged Python/crypto/PostgreSQL verify-full SCRAM and migration smoke PASS")
+          PY
       - name: Validate deployment and monitoring configuration
         run: |
           set -euo pipefail
@@ -90,7 +151,8 @@ jobs:
       - name: Focused container OS vulnerability assessment
         run: |
           set -euo pipefail
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/rm14-package-evidence:/evidence" aquasec/trivy:0.67.2 image --scanners vuln --pkg-types os --format json --output /evidence/container-os-audit.json --exit-code 1 --severity HIGH,CRITICAL doobr-rm14:1
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP/doobr-trivy:/root/.cache/trivy" -v "$PWD/rm14-package-evidence:/evidence" aquasec/trivy@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08 image --scanners vuln --pkg-types os --format json --output /evidence/container-os-audit.json --exit-code 1 --severity HIGH,CRITICAL doobr-rm14:1
+          python -c 'import json; d=json.load(open("rm14-package-evidence/container-os-audit.json")); assert d.get("Results") and all(not r.get("Vulnerabilities") for r in d["Results"]); print("DOOBr final image HIGH/CRITICAL OS vulnerabilities: 0")'
       - if: always()
         run: |
           mkdir -p rm14-package-evidence

@@ -1,0 +1,229 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 158013985008,
+      "run_id": 51163320140,
+      "workflow_name": "SS-11 sponsored attention canonical verifier and application",
+      "head_branch": "feature/smoke-signals-ss11",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51163320140",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAkyl4Q8A",
+      "head_sha": "c154e543501a71fc40f394ef76acfcae743debee",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/158013985008",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51163320140/job/158013985008",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-22T20:34:57Z",
+      "started_at": "2026-12-22T20:34:59Z",
+      "completed_at": "2026-12-22T20:36:27Z",
+      "name": "application",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-22T20:34:59Z",
+          "completed_at": "2026-12-22T20:35:00Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-22T20:35:00Z",
+          "completed_at": "2026-12-22T20:35:14Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-22T20:35:14Z",
+          "completed_at": "2026-12-22T20:35:51Z"
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-22T20:35:51Z",
+          "completed_at": "2026-12-22T20:36:01Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-22T20:36:01Z",
+          "completed_at": "2026-12-22T20:36:01Z"
+        },
+        {
+          "name": "Private observation and static creative tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-22T20:36:01Z",
+          "completed_at": "2026-12-22T20:36:17Z"
+        },
+        {
+          "name": "Wallet intents and affected static modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-22T20:36:17Z",
+          "completed_at": "2026-12-22T20:36:17Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-22T20:36:17Z",
+          "completed_at": "2026-12-22T20:36:18Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-22T20:36:18Z",
+          "completed_at": "2026-12-22T20:36:18Z"
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-22T20:36:18Z",
+          "completed_at": "2026-12-22T20:36:18Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-22T20:36:18Z",
+          "completed_at": "2026-12-22T20:36:18Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-22T20:36:18Z",
+          "completed_at": "2026-12-22T20:36:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-22T20:36:24Z",
+          "completed_at": "2026-12-22T20:36:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/158013985008",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000218083,
+      "runner_name": "GitHub Actions 1000218083",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 158013985883,
+      "run_id": 51163320140,
+      "workflow_name": "SS-11 sponsored attention canonical verifier and application",
+      "head_branch": "feature/smoke-signals-ss11",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51163320140",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAkyl4UWw",
+      "head_sha": "c154e543501a71fc40f394ef76acfcae743debee",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/158013985883",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51163320140/job/158013985883",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-22T20:34:57Z",
+      "started_at": "2026-12-22T20:34:59Z",
+      "completed_at": "2026-12-22T20:35:56Z",
+      "name": "contract",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-22T20:34:59Z",
+          "completed_at": "2026-12-22T20:35:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-22T20:35:00Z",
+          "completed_at": "2026-12-22T20:35:39Z"
+        },
+        {
+          "name": "Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-22T20:35:39Z",
+          "completed_at": "2026-12-22T20:35:42Z"
+        },
+        {
+          "name": "Qualify only campaign-bound verifier tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-22T20:35:42Z",
+          "completed_at": "2026-12-22T20:35:52Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-22T20:35:52Z",
+          "completed_at": "2026-12-22T20:35:53Z"
+        },
+        {
+          "name": "Post Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-22T20:35:53Z",
+          "completed_at": "2026-12-22T20:35:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-22T20:35:54Z",
+          "completed_at": "2026-12-22T20:35:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-22T20:35:54Z",
+          "completed_at": "2026-12-22T20:35:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/158013985883",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000218084,
+      "runner_name": "GitHub Actions 1000218084",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

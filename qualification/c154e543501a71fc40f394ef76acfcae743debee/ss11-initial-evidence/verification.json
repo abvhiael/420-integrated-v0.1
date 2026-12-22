@@ -1,0 +1,21 @@
+{
+  "source": "c154e543501a71fc40f394ef76acfcae743debee",
+  "run": 51163320140,
+  "artifacts": [
+    {
+      "id": 17592076167,
+      "name": "contract",
+      "size": 1014,
+      "sha": "053ea175979b6df62b3a9b750a06701ba6f776ee",
+      "digest": "b42281a6df80aed591e582fd09d99bf9a6d86d7ecd944d293a7e81fd06d631da"
+    },
+    {
+      "id": 17590129761,
+      "name": "application",
+      "size": 1081,
+      "sha": "9cbfa2140666a441ed143426fa775d92068aa85c",
+      "digest": "c9652fbb9ed83422932c23c59d801e1ba6377c363385e8dd520426058f3dc371"
+    }
+  ],
+  "verification": "Original downloaded ZIP SHA-256, CRC, all five member checksums, exact source binding, and Git blob identities verified independently. Initial scope: 3 canonical tests, 2 Go tests and 3 Wallet tests. Not live activation."
+}

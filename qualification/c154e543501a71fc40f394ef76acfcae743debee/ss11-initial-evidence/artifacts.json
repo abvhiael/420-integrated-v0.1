@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 17592076167,
+      "node_id": "MDg6QXJ0aWZhY3QxNzU5MjA3NjE2Nw==",
+      "name": "ss11-contract-evidence",
+      "size_in_bytes": 1014,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17592076167",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17592076167/zip",
+      "expired": false,
+      "digest": "sha256:b42281a6df80aed591e582fd09d99bf9a6d86d7ecd944d293a7e81fd06d631da",
+      "created_at": "2026-12-22T20:35:53Z",
+      "updated_at": "2026-12-22T20:35:53Z",
+      "expires_at": "2026-12-29T20:34:56Z",
+      "workflow_run": {
+        "id": 51163320140,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss11",
+        "head_sha": "c154e543501a71fc40f394ef76acfcae743debee"
+      }
+    },
+    {
+      "id": 17590129761,
+      "node_id": "MDg6QXJ0aWZhY3QxNzU5MDEyOTc2MQ==",
+      "name": "ss11-application-evidence",
+      "size_in_bytes": 1081,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17590129761",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17590129761/zip",
+      "expired": false,
+      "digest": "sha256:c9652fbb9ed83422932c23c59d801e1ba6377c363385e8dd520426058f3dc371",
+      "created_at": "2026-12-22T20:36:18Z",
+      "updated_at": "2026-12-22T20:36:18Z",
+      "expires_at": "2026-12-29T20:34:56Z",
+      "workflow_run": {
+        "id": 51163320140,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss11",
+        "head_sha": "c154e543501a71fc40f394ef76acfcae743debee"
+      }
+    }
+  ]
+}

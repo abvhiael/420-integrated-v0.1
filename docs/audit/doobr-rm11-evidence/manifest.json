@@ -1,0 +1,267 @@
+{
+  "schema": "doobr-rm11-qualification/v1",
+  "status": "REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE",
+  "baseline": "a97131788fc6a1d351faa259571dbcdf32014da7",
+  "candidate": "da39cf8a792fe494a0a1d6a3f9a16800442ccf06",
+  "candidate_tree": "e0e7890869f47c169c34defef9db7a72fdfc4df6",
+  "distinct_tests": 69,
+  "successful_test_executions": 69,
+  "migration_count": 20,
+  "source_pins": [
+    {
+      "path": ".github/workflows/doobr-rm11-privacy.yml",
+      "blob_sha": "e00d4a1ae8cbc7f6887e5c8576235724c7a89f05"
+    },
+    {
+      "path": ".github/workflows/doobr-rm11-recovery.yml",
+      "blob_sha": "e0b156f414c0486308b2509b6c888d23193f8055"
+    },
+    {
+      "path": "docs/doobr/openapi-v1.yaml",
+      "blob_sha": "95bca9790040392ba4535fb2b356f70402843925"
+    },
+    {
+      "path": "doobr/audit_verify.py",
+      "blob_sha": "ad77ccf976ac90b1362935527232a86801c3637b"
+    },
+    {
+      "path": "doobr/auth.py",
+      "blob_sha": "ea988d5204f40892b81f8dbbf139014407331f96"
+    },
+    {
+      "path": "doobr/canonical_composition.py",
+      "blob_sha": "a701926f423a82c6732385349a2173518f656d87"
+    },
+    {
+      "path": "doobr/canonical_identity_clients.py",
+      "blob_sha": "7b982456c8540c1176c12b591e3d08de87faf017"
+    },
+    {
+      "path": "doobr/console_cases.py",
+      "blob_sha": "d4b47a3a8a4ba868f51d8307baa495050c5b2b64"
+    },
+    {
+      "path": "doobr/custody.py",
+      "blob_sha": "97f4e6bf483a1dd150894ccadbd5cb5451c67755"
+    },
+    {
+      "path": "doobr/delivery_commitment.py",
+      "blob_sha": "e24fb7c9b8079312c30d2fb71a960aa253463e5d"
+    },
+    {
+      "path": "doobr/mobile_offline.py",
+      "blob_sha": "20ecffe35822f9c930ee2e12d242362ac89add59"
+    },
+    {
+      "path": "doobr/mobile_replay_storage.py",
+      "blob_sha": "2c216a5f193d14e22367648192e2bbe2d6f9787f"
+    },
+    {
+      "path": "doobr/mobile_security.py",
+      "blob_sha": "5e6db065b10a00076f2a055cbe83356742401e17"
+    },
+    {
+      "path": "doobr/notifications_adapter.py",
+      "blob_sha": "eee16235ab1c5115c7f5f630f272d91956f0b3f0"
+    },
+    {
+      "path": "doobr/opaque_reference.py",
+      "blob_sha": "e5a7801a7cc525fd3e0cec90719bb5be191a73d1"
+    },
+    {
+      "path": "doobr/ops/backup_encrypted.sh",
+      "blob_sha": "5461d094ac6ae5adb7febb9e85dcc5863f197c9c"
+    },
+    {
+      "path": "doobr/ops/restore_isolated.sh",
+      "blob_sha": "5aa5a277af1ef627912cc69d070197e90e7a3624"
+    },
+    {
+      "path": "doobr/order_commands.py",
+      "blob_sha": "a79c62b793304ec2a00ee9f2b4a2c34528992232"
+    },
+    {
+      "path": "doobr/privacy_retention.py",
+      "blob_sha": "b16b64d6e47e4183d7e0701e9bf0442d133276f4"
+    },
+    {
+      "path": "doobr/public_discovery.py",
+      "blob_sha": "3d5d92b6cae30fda49217785ab81c82833e17285"
+    },
+    {
+      "path": "doobr/region_presence.py",
+      "blob_sha": "4f19feb2f7b24ff6b011f33fe4b3e3f9c4c6c904"
+    },
+    {
+      "path": "doobr/returns.py",
+      "blob_sha": "2a699473a803f5b1ef345e119f17c064269e8d29"
+    },
+    {
+      "path": "doobr/rm11_privacy.py",
+      "blob_sha": "6c43b8fec992aa99ea193948fdbbd9517db9eeb9"
+    },
+    {
+      "path": "doobr/runtime.py",
+      "blob_sha": "6e3d5aad76299493a6c3021d03f7d6dd42f68637"
+    },
+    {
+      "path": "doobr/runtime_contract.py",
+      "blob_sha": "3b967c32856ee08a8042eb433f3b6995bf25138d"
+    },
+    {
+      "path": "doobr/session_lifecycle.py",
+      "blob_sha": "94a5b20bf40785bd2e4b7c8c10196651c3c74bd0"
+    },
+    {
+      "path": "doobr/signed_authority.py",
+      "blob_sha": "8c915dad3f7bcf30297516359b890c8dbaf18bb0"
+    },
+    {
+      "path": "doobr/storage/crypto.py",
+      "blob_sha": "b7be7291dcdcdcc87ca798bc0fcd381a4c3828e7"
+    },
+    {
+      "path": "doobr/storage/grants.sql",
+      "blob_sha": "54eea85afd0cea7028c56047c82297b725bac4cf"
+    },
+    {
+      "path": "doobr/storage/migrations/0012_rm03_integrity.up.sql",
+      "blob_sha": "319cd1de5684fdb858c7be610bdf7578bf2ee6e7"
+    },
+    {
+      "path": "doobr/storage/migrations/0013_rm04_authority.up.sql",
+      "blob_sha": "844c55eaa14202a6845bb02385cc16b4693dd16d"
+    },
+    {
+      "path": "doobr/storage/migrations/0014_rm05_integrity.up.sql",
+      "blob_sha": "f667deff120c5928c5d2663d7d7977237dd4ad75"
+    },
+    {
+      "path": "doobr/storage/migrations/0016_rm07_financial.up.sql",
+      "blob_sha": "3005c65859cd8b2e956083b49fa1f3017701d9e3"
+    },
+    {
+      "path": "doobr/storage/migrations/0017_rm10_arbitration.up.sql",
+      "blob_sha": "bb5d934f56d6f9ef9a69d01551a97e9ebadf2e2a"
+    },
+    {
+      "path": "doobr/storage/migrations/0018_rm11_privacy.up.sql",
+      "blob_sha": "00af91e99555334f2b1a41b254fe8c583480c4cb"
+    },
+    {
+      "path": "doobr/storage/persistence.py",
+      "blob_sha": "e1f063fc835690bd611088e51c2d7a692bd767e5"
+    },
+    {
+      "path": "doobr/storage/roles.sql",
+      "blob_sha": "4a88b81ece5b4fbaacecae9abfb2f2bed9102bb5"
+    },
+    {
+      "path": "doobr/storage/tests/test_console_cases.py",
+      "blob_sha": "cc11796eb77d6cb66bd0087be9bef053cf21a789"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_offline.py",
+      "blob_sha": "f5413d672f4213513ea31cb448c6ee7bf50d7e36"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_push.py",
+      "blob_sha": "ca8c16bdbd2192d12bb830b1950c6239a4306297"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_replay_api.py",
+      "blob_sha": "35bba1677d123bc2692eee10a032660ac95c2aa0"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_security.py",
+      "blob_sha": "2f22e986e7b064079fdc016960878210a279d8ed"
+    },
+    {
+      "path": "doobr/storage/tests/test_presence_service.py",
+      "blob_sha": "9f2a1c748fb1325cc5f0a80857f2af4fbf97d1c4"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_2_privacy_retention.py",
+      "blob_sha": "7254fdc46878ebcabcce52ecbb5d73589843e57a"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm03_persistence.py",
+      "blob_sha": "15f5e9c9684f56754d32586d3124a8596f3b3c50"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm04_authority.py",
+      "blob_sha": "7898ab9fd034553059192394fc1f16a41319ec76"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm05_lifecycle.py",
+      "blob_sha": "79e631c8f429ade512c0f11a1087b9b817a4edc2"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm10_authority.py",
+      "blob_sha": "67f1b24f00fd7a4e2a235ced15e9a9bc5d4123b7"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm11_privacy.py",
+      "blob_sha": "8e75e2d77430d583fea305320171775a471ae31d"
+    },
+    {
+      "path": "doobr/tracking.py",
+      "blob_sha": "c0015084b668977869190c8d033f5226d3bf5887"
+    },
+    {
+      "path": "doobr/travel_card.py",
+      "blob_sha": "ad0d8edaa5f1028b22644ff992d2af0451ed34fd"
+    }
+  ],
+  "runs": [
+    {
+      "run": 50957098347,
+      "job": 157310373385,
+      "sha": "2110288273a933cd8602039912b2802b6b93bd12",
+      "conclusion": "success",
+      "passes": 65,
+      "path": "docs/audit/doobr-rm11-evidence/contracts-job-157310373385.txt",
+      "blob": "ec78f587ddfc2c1df13203a9bebdc5149aa84012",
+      "original_log_line_range": [
+        276,
+        359
+      ]
+    },
+    {
+      "run": 50957098347,
+      "job": 157310373760,
+      "sha": "2110288273a933cd8602039912b2802b6b93bd12",
+      "conclusion": "failure",
+      "passes": 0,
+      "failure": "Migration function dollar delimiter syntax error during setup; no tests executed; corrected in new migration only, historical bytes preserved.",
+      "path": "docs/audit/doobr-rm11-evidence/database-setup-failure-157310373760.txt",
+      "blob": "eee8f0a52315b3fc3dc299428f44ad91159b5322",
+      "original_log_line_range": [
+        565,
+        587
+      ]
+    },
+    {
+      "run": 50957416019,
+      "job": 157311408429,
+      "sha": "da39cf8a792fe494a0a1d6a3f9a16800442ccf06",
+      "conclusion": "success",
+      "passes": 4,
+      "path": "docs/audit/doobr-rm11-evidence/recovery-job-157311408429.txt",
+      "blob": "8c6debc125927acfc885a7deffd13200a1502742",
+      "original_log_line_range": [
+        542,
+        576
+      ]
+    }
+  ],
+  "ci": {
+    "focused_workflows": 2,
+    "successful_jobs": 2,
+    "failed_setup_jobs": 1,
+    "unrelated_workflows_observed": 0,
+    "successful_jobs_restarted": 0,
+    "correction": "Only 0018 SQL delimiter and isolated database/recovery workflow changed after contract qualification."
+  },
+  "scope": "Repository scoped private cryptography/retention, signed authority, restricted TLS PostgreSQL, real HTTPS transport, actual application writers and encrypted restore; controlled test key service and authority fixtures. Not production KMS, live approved retention policy or physical destruction of historic WAL/backups. Independent external operational recovery/checkpoint approval retained under existing R06/AUDIT-9/10; no regulated activation."
+}

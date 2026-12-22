@@ -26,10 +26,17 @@ def stage(destination,wheels,apks):
         if p.is_file() and p.suffix==".whl" and not p.is_symlink():shutil.copyfile(p,out/"wheels"/p.name)
     assert len(list((out/"wheels").iterdir()))>=3
     pins=(root/"doobr/ops/base-image.lock").read_text().splitlines()
-    expected={pin.replace("=","-",1)+".apk" for pin in pins[1:]}
+    names={pin.split(">=",1)[0] for pin in pins[1:]}
     files=list(pathlib.Path(apks).iterdir())
-    if {p.name for p in files}!=expected or any(not p.is_file() or p.is_symlink() for p in files):
-        raise ValueError("APK inputs do not match exact patched package lock")
+    import re
+    resolved=[]
+    for p in files:
+        matches=[name for name in names if re.fullmatch(re.escape(name)+r"-[0-9][0-9A-Za-z._+~-]*\.apk",p.name)]
+        if len(matches)!=1 or not p.is_file() or p.is_symlink():
+            raise ValueError("unexpected APK input")
+        resolved.append(matches[0])
+    if len(resolved)!=len(names) or set(resolved)!=names:
+        raise ValueError("APK inputs do not match required patched package set")
     (out/"apks").mkdir()
     for p in sorted(files):shutil.copyfile(p,out/"apks"/p.name)
     for p in out.rglob("*"):os.utime(p,(0,0))

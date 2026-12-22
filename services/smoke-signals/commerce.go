@@ -127,7 +127,7 @@ func(h *Handler) serveCommerce(w http.ResponseWriter,r *http.Request,path,subjec
  }
  if path=="studio/collaboration/respond"&&r.Method=="POST"{
   var in struct{ID,Action string};if !strict(r,&in)||!uuidRE.MatchString(in.ID)||(in.Action!="accepted"&&in.Action!="declined"&&in.Action!="withdrawn"){deny(w,400);return}
-  res,e:=h.db.ExecContext(ctx,`UPDATE smoke_signals.studio_collaborations x SET state=$3 WHERE id=$1 AND ((creator=$2 AND state='invited' AND $3 IN ('accepted','declined')) OR ((sponsor=$2 OR creator=$2) AND state IN ('invited','accepted') AND $3='withdrawn')) AND NOT smoke_signals.is_blocked(sponsor,creator)`,in.ID,subject,in.Action);if e!=nil{deny(w,503);return};n,_:=res.RowsAffected();if n!=1{deny(w,403);return};reply(w,200,map[string]bool{"updated":true});return
+  res,e:=h.db.ExecContext(ctx,`UPDATE smoke_signals.studio_collaborations x SET state=$3 WHERE id=$1 AND ((creator=$2 AND state='invited' AND $3 IN ('accepted','declined')) OR ((sponsor=$2 OR creator=$2) AND state IN ('invited','accepted') AND $3='withdrawn')) AND EXISTS(SELECT 1 FROM smoke_signals.profiles p WHERE p.subject=$2 AND p.status='active') AND ($3<>'accepted' OR (NOT smoke_signals.is_blocked(x.sponsor,x.creator) AND EXISTS(SELECT 1 FROM smoke_signals.profiles p WHERE p.subject=x.sponsor AND p.status='active')))`,in.ID,subject,in.Action);if e!=nil{deny(w,503);return};n,_:=res.RowsAffected();if n!=1{deny(w,403);return};reply(w,200,map[string]bool{"updated":true});return
  }
  if c==nil{deny(w,503);return}
  if r.Method!="POST"&&r.Method!="PUT"{deny(w,405);return}

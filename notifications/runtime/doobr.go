@@ -7,6 +7,8 @@ import (
  "bytes"
  "context"
  "crypto/ed25519"
+ "crypto/rand"
+ "encoding/hex"
  "encoding/base64"
  "encoding/json"
  "errors"
@@ -70,6 +72,7 @@ func doobrDecode(raw []byte,v any)error{
  if e:=walk();e!=nil{return e};if _,e:=d.Token();e!=io.EOF{return errors.New("trailing JSON")}
  return liftdDecode(raw,v)
 }
+func doobrFields(raw []byte,keys ...string)bool{var m map[string]json.RawMessage;if json.Unmarshal(raw,&m)!=nil||len(m)!=len(keys){return false};for _,k:=range keys{if _,ok:=m[k];!ok{return false}};return true}
 func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handler,error){
  if !doobrUUID.MatchString(cfg.Tenant)||len(cfg.SigningSeed)!=32||len(cfg.ProviderReceiptKey)!=32{return nil,errors.New("invalid DOOBr notice keys or tenant")}
  seen:=map[string]bool{}
@@ -95,7 +98,8 @@ func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handl
   if r.Method!="POST"||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""||!liftdSecret(r.Header.Get("Authorization"),"Bearer "+cfg.Credential){writeJSON(w,403,map[string]string{"error":"denied"});return}
   if r.Header.Get("Content-Type")!="application/json"{deny();return}
   raw,e:=io.ReadAll(io.LimitReader(r.Body,8193));var q doobrNoticeRequest;var event doobrNoticeEvent
-  if e!=nil||len(raw)>8192||doobrDecode(raw,&q)!=nil||q.Schema!="doobr-notifications-request/v1"||q.ReconcileOnly==nil||!liftdHex.MatchString(q.Nonce)||doobrDecode(q.Event,&event)!=nil{deny();return}
+  if e!=nil||len(raw)>8192||doobrDecode(raw,&q)!=nil||!doobrFields(raw,"schema","nonce","event","reconcile_only")||q.Schema!="doobr-notifications-request/v1"||q.ReconcileOnly==nil||!liftdHex.MatchString(q.Nonce)||doobrDecode(q.Event,&event)!=nil||!doobrFields(q.Event,"schema_version","tenant_id","event_id","event_type","payload"){deny();return}
+  var ef map[string]json.RawMessage;_ =json.Unmarshal(q.Event,&ef);if !doobrFields(ef["payload"],"order_id","command_id","revision","state"){deny();return}
   p:=event.Payload
   if event.Schema!="doobr-outbox/v1"||event.Tenant!=cfg.Tenant||!doobrUUID.MatchString(event.ID)||!doobrUUID.MatchString(p.OrderID)||!doobrUUID.MatchString(p.CommandID)||p.Revision<1||doobrStates[event.Type]==""||doobrStates[event.Type]!=p.State{deny();return}
   // Normalize raw event to canonical sorted JSON for the cross-language binding.
@@ -106,10 +110,11 @@ func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handl
   type approval struct { EventDigest string `json:"event_digest"`; Nonce string `json:"nonce"`; Approved *bool `json:"approved"`; Destination string `json:"destination"`; ExpiresAt int64 `json:"expires_at"` }
   check:=func()(approval,error){
    var a approval
-   body,_:=json.Marshal(map[string]any{"schema":"doobr-notifications-authority/v1","nonce":q.Nonce,"event_digest":digest,"event":json.RawMessage(canonical)})
+   challenge:=make([]byte,32);if _,e:=rand.Read(challenge);e!=nil{return a,e};nonce:=hex.EncodeToString(challenge)
+   body,_:=json.Marshal(map[string]any{"schema":"doobr-notifications-authority/v1","nonce":nonce,"event_digest":digest,"event":json.RawMessage(canonical)})
    b,_,e:=call(r.Context(),cfg.AuthorityURL,cfg.AuthorityCredential,body,"")
    n:=time.Now().Unix()
-   if e!=nil||doobrDecode(b,&a)!=nil||a.Nonce!=q.Nonce||a.EventDigest!=digest||a.ExpiresAt<=n||a.ExpiresAt>n+30||a.Approved==nil||*a.Approved&&(len(a.Destination)<1||len(a.Destination)>320)||!*a.Approved&&a.Destination!=""{return a,errors.New("authority unavailable")}
+   if e!=nil||doobrDecode(b,&a)!=nil||!doobrFields(b,"event_digest","nonce","approved","destination","expires_at")||a.Nonce!=nonce||a.EventDigest!=digest||a.ExpiresAt<=n||a.ExpiresAt>n+30||a.Approved==nil||*a.Approved&&(len(a.Destination)<1||len(a.Destination)>320)||!*a.Approved&&a.Destination!=""{return a,errors.New("authority unavailable")}
    return a,nil
   }
   // The provider lookup is authenticated, idempotent and privacy-minimized.
@@ -123,7 +128,7 @@ func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handl
    body,_:=json.Marshal(data)
    b,h,e:=call(r.Context(),cfg.ProviderURL,cfg.ProviderCredential,body,key)
    sig,se:=base64.RawURLEncoding.DecodeString(h.Get("X-Delivery-Signature"))
-   if e!=nil||se!=nil||!ed25519.Verify(ed25519.PublicKey(cfg.ProviderReceiptKey),b,sig)||doobrDecode(b,&ack)!=nil||ack.ID!=key||ack.RequestDigest!=liftdHash(body){return ack,errors.New("unverified provider receipt")}
+   if e!=nil||se!=nil||!ed25519.Verify(ed25519.PublicKey(cfg.ProviderReceiptKey),b,sig)||doobrDecode(b,&ack)!=nil||!doobrFields(b,"id","request_digest","status","delivery_id")||ack.ID!=key||ack.RequestDigest!=liftdHash(body){return ack,errors.New("unverified provider receipt")}
    switch ack.Status{
    case "not_found":if operation!="lookup"||ack.DeliveryID!=""{return ack,errors.New("invalid missing receipt")}
    case "delivered","pending","permanent_failure":if !liftdID.MatchString(ack.DeliveryID){return ack,errors.New("invalid delivery reference")}

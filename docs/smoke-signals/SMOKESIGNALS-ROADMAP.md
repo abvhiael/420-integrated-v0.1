@@ -66,7 +66,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Opt-in sponsored signals, disclosures, consent, eligible audience, static creative integrity, bound verifier, proof, funded claim, privacy, frequency and refunds.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: implemented; focused qualification in progress.** Initial canonical 3/3, application 2/2, Wallet 3/3 and affected least-privilege/build passed, archived and verified. Actual HTTP lifecycle and published browser qualification outstanding. See [SS-11 runbook](SS-11-SPONSORED-ATTENTION.md). No financial activation.
 
 ## SS-12 — Creator Studio and commercial monetization
 

@@ -146,7 +146,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT SELECT ON smoke_signals.sponsored_publications TO ",
   "GRANT SELECT,INSERT,DELETE ON smoke_signals.rich_content,smoke_signals.rich_uploads,smoke_signals.poll_votes TO ",
   "GRANT UPDATE(title,article,warning,poll_options,poll_seconds) ON smoke_signals.rich_content TO ",
-  "GRANT UPDATE(received,content,thumbnail,content_sha) ON smoke_signals.rich_uploads TO ",
+  "GRANT UPDATE(received,content,thumbnail,content_sha,thumbnail_sha) ON smoke_signals.rich_uploads TO ",
   "GRANT SELECT,INSERT ON smoke_signals.publications,smoke_signals.publication_versions,smoke_signals.publication_commands,smoke_signals.publication_events,smoke_signals.publication_outbox TO ",
   "GRANT UPDATE(parts,audience,state,revision,updated_at,scheduled_at,published_at) ON smoke_signals.publications TO ",
   "GRANT UPDATE(parts) ON smoke_signals.publication_versions TO ",

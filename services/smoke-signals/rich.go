@@ -66,7 +66,7 @@ func(h *Handler) richView(ctx context.Context,viewer,id string)(RichView,error){
  rows,e:=tx.QueryContext(ctx,"SELECT u.id::text,CASE WHEN content IS NOT NULL AND mime IN ('image/jpeg','image/png') THEN 'image/png' ELSE mime END,alt,expected_size,CASE WHEN content IS NULL THEN octet_length(received) ELSE expected_size END,content IS NOT NULL,CASE WHEN content IS NULL THEN expected_sha ELSE COALESCE(content_sha,'') END FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE p.id=$1 AND (u.content IS NOT NULL OR p.author=$2 AND p.state='draft') ORDER BY u.created_at,u.id",id,viewer);if e!=nil{return out,e}
  for rows.Next(){var a Attachment;if e=rows.Scan(&a.ID,&a.MIME,&a.Alt,&a.Size,&a.Offset,&a.Ready,&a.SHA256);e!=nil{rows.Close();return out,e};out.Attachments=append(out.Attachments,a)};e=rows.Err();rows.Close();if e!=nil{return out,e}
  out.PollCounts=make([]int64,len(out.PollOptions));if published!=nil&&len(out.PollOptions)>0{
- rows,e=tx.QueryContext(ctx,"SELECT choice,count(*) FROM smoke_signals.poll_votes WHERE publication_id=$1 AND smoke_signals.can_view_published(publication_id,voter) GROUP BY choice",id);if e!=nil{return out,e}
+ rows,e=tx.QueryContext(ctx,"SELECT v.choice,count(*) FROM smoke_signals.poll_votes v JOIN smoke_signals.profiles a ON a.subject=v.voter AND a.status='active' WHERE v.publication_id=$1 AND smoke_signals.can_view_published(v.publication_id,v.voter) GROUP BY v.choice",id);if e!=nil{return out,e}
  for rows.Next(){var n int;var count int64;if e=rows.Scan(&n,&count);e!=nil{rows.Close();return out,e};if n>=0&&n<len(out.PollCounts){out.PollCounts[n]=count}};e=rows.Err();rows.Close();if e!=nil{return out,e}
  var choice int;e=tx.QueryRowContext(ctx,"SELECT choice FROM smoke_signals.poll_votes WHERE publication_id=$1 AND voter=$2",id,viewer).Scan(&choice);if e==nil{out.MyVote=&choice}else if !errors.Is(e,sql.ErrNoRows){return out,e}
  }
@@ -102,7 +102,7 @@ func RichReady(ctx context.Context,db *sql.DB)error{
  }
  for _,entry:=range []struct{table string;allowed,denied []string}{
  {"rich_content",[]string{"title","article","warning","poll_options","poll_seconds"},[]string{"publication_id"}},
- {"rich_uploads",[]string{"received","content","thumbnail","content_sha"},[]string{"id","publication_id","mime","expected_size","expected_sha","alt","created_at"}},
+ {"rich_uploads",[]string{"received","content","thumbnail","content_sha","thumbnail_sha"},[]string{"id","publication_id","mime","expected_size","expected_sha","alt","created_at"}},
  }{for _,group:=range []struct{cols []string;want bool}{{entry.allowed,true},{entry.denied,false}}{for _,col:=range group.cols{var ok bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+entry.table,col).Scan(&ok);e!=nil{return e};if ok!=group.want{return ErrSignalForbidden}}}}
  return nil
 }

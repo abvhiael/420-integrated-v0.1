@@ -10,10 +10,11 @@ func(h *Handler) serveRich(w http.ResponseWriter,r *http.Request,path string){
  id,action:=p[2],p[3]
  if action=="content"||action=="thumbnail"{
  if r.Method!="GET"&&r.Method!="HEAD"{deny(w,405);return};if r.URL.RawQuery!=""{deny(w,400);return}
- field:="content";if action=="thumbnail"{field="thumbnail"}
- var body []byte;var mime string
- e=h.db.QueryRowContext(ctx,"SELECT u."+field+",u.mime FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE u.id=$1 AND u.content IS NOT NULL AND "+richVisible,id,viewer).Scan(&body,&mime)
+ field:="content";shaField:="content_sha";if action=="thumbnail"{field="thumbnail";shaField="thumbnail_sha"}
+ var body []byte;var mime,sha string
+ e=h.db.QueryRowContext(ctx,"SELECT u."+field+",u.mime,u."+shaField+" FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE u.id=$1 AND u.content IS NOT NULL AND "+richVisible,id,viewer).Scan(&body,&mime,&sha)
  if e!=nil{signalError(w,e);return}
+ if digestBytes(body)!=sha{deny(w,503);return}
  if action=="thumbnail"||mime=="image/jpeg"{mime="image/png"}
  w.Header().Set("Content-Type",mime);w.Header().Set("Cross-Origin-Resource-Policy","same-origin");w.Header().Set("Content-Disposition","inline");http.ServeContent(w,r,"media",time.Time{},bytes.NewReader(body));return
  }

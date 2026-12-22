@@ -40,7 +40,7 @@ def qualify(dist,evidence):
                     page.screenshot(path=str(evidence/f"ss02-{width}x{height}.png"),full_page=True)
                     draft=page.get_by_label("What's on your mind?")
                     draft.fill("test draft <literal>")
-                    expect(page.locator("#draft-count")).to_have_text(str(len("test draft <literal>"))+" / 2000")
+                    expect(page.locator("#draft-count")).to_have_text(str(len("test draft <literal>"))+" / 420")
                     nav.get_by_role("link",name="Explore",exact=True).click()
                     expect(page.get_by_role("heading",name="Explore",exact=True)).to_be_visible()
                     page.get_by_role("searchbox",name="Search signals").fill("#420")

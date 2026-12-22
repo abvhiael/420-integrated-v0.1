@@ -50,8 +50,8 @@ def main():
             page.get_by_role("link",name="Open signal publishing").click()
             expect(page.get_by_role("heading",name="Compose signal")).to_be_visible()
             first="Hello #日本語 @friend_1 🌿 https://example.org/path <img src=x onerror=alert(1)>"
-            field(page).fill("🌿"*2001)
-            expect(page.locator("output").first).to_have_text("2001 / 2000")
+            field(page).fill("🌿"*421)
+            expect(page.locator("output").first).to_have_text("421 / 420")
             field(page).fill(first)
             button(page,"Add thread part").click()
             field(page,2).fill("Part two — Unicode")

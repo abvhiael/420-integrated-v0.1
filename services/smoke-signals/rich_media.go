@@ -75,7 +75,7 @@ func(h *Handler) finishUpload(ctx context.Context,actor,id string)error{
  if ready{return tx.Commit()}
  if len(raw)!=expected||digestBytes(raw)!=sha{return ErrSignalConflict}
  body,thumb,e:=sanitizeRich(ctx,mime,raw);if e!=nil{return e}
- if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.rich_uploads SET received=''::bytea,content=$2,thumbnail=$3,content_sha=$4 WHERE id=$1",id,body,thumb,digestBytes(body));e!=nil{return e};return tx.Commit()
+ if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.rich_uploads SET received=''::bytea,content=$2,thumbnail=$3,content_sha=$4,thumbnail_sha=$5 WHERE id=$1",id,body,thumb,digestBytes(body),digestBytes(thumb));e!=nil{return e};return tx.Commit()
 }
 func(h *Handler) removeUpload(ctx context.Context,actor,id string)error{
  tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()

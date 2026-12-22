@@ -1,0 +1,109 @@
+name: MJ-3.5 isolated special-hand catalogue qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scoring:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 74587fe6be80243a48ef7cc71beced6a3484e3d7
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Pin candidate and frozen rules
+        run: |
+          test "$(git rev-parse HEAD)" = '74587fe6be80243a48ef7cc71beced6a3484e3d7'
+          test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
+          mkdir -p qualification/mj3-5
+          printf '%s\n' '{"candidate":"74587fe6be80243a48ef7cc71beced6a3484e3d7","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-5/CANDIDATE.json
+          node --version > qualification/mj3-5/TOOLCHAIN.txt
+          go version >> qualification/mj3-5/TOOLCHAIN.txt
+      - name: Qualify special-hand JavaScript recognition and actual transitions
+        run: |
+          set -o pipefail
+          MJ35_SCORE_TRACE="$PWD/qualification/mj3-5/special-traces.json" MJ35_HAND_TRACE="$PWD/qualification/mj3-5/special-hand-traces.json" node --test bong-goggles/web/test/mahjong-special.test.js | tee qualification/mj3-5/javascript.tap
+          test "$(wc -c < bong-goggles/web/core/mahjong-score.js)" -le 10240
+      - name: Qualify Go special-hand catalogue and exact parity
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ35_SCORE_TRACE="$PWD/qualification/mj3-5/special-traces.json" MJ35_HAND_TRACE="$PWD/qualification/mj3-5/special-hand-traces.json" MJ35_SCORE_REPORT="$PWD/qualification/mj3-5/PARITY.json" MJ35_HAND_REPORT="$PWD/qualification/mj3-5/SPECIAL-HAND-PARITY.json" go test -count=1 -v -run '^TestSpecial' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-5/go-tests.txt
+      - name: Qualify directly affected conventional and hand JavaScript regressions
+        run: |
+          set -o pipefail
+          MJ34_SCORE_TRACE="$PWD/qualification/mj3-5/score-traces.json" node --test bong-goggles/web/test/mahjong-conventional.test.js | tee qualification/mj3-5/conventional-javascript.tap
+          MJ33_TRACE="$PWD/qualification/mj3-5/hand-traces.json" node --test bong-goggles/web/test/mahjong-hand.test.js | tee qualification/mj3-5/hand-javascript.tap
+      - name: Qualify directly affected Go conventional and hand regressions
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ34_SCORE_TRACE="$PWD/qualification/mj3-5/score-traces.json" MJ34_SCORE_REPORT="$PWD/qualification/mj3-5/CONVENTIONAL-PARITY.json" go test -count=1 -v -run '^TestConventional' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-5/conventional-go-tests.txt
+          MJ33_TRACE="$PWD/qualification/mj3-5/hand-traces.json" MJ33_PARITY_REPORT="$PWD/qualification/mj3-5/HAND-PARITY.json" go test -count=1 -v -run '^TestHand' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-5/hand-go-tests.txt
+          gzip -n qualification/mj3-5/*traces.json
+      - name: Produce evidence checksums
+        if: always()
+        run: |
+          cd qualification/mj3-5
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj35-special-evidence
+          path: qualification/mj3-5/
+          if-no-files-found: error
+  archive:
+    needs: scoring
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj35-special-evidence
+          path: qualification/mj3-5
+      - name: Independently verify evidence
+        working-directory: qualification/mj3-5
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),s=require('./SPECIAL-HAND-PARITY.json'),q=require('./CONVENTIONAL-PARITY.json'),h=require('./HAND-PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.catalogue!==18||p.identicalRecognitionCases!==101||s.status!=='PASS'||s.scenarios!==4||q.status!=='PASS'||q.identicalScoringCases!==304||h.status!=='PASS'||h.scenarios!==16||c.candidate!=='74587fe6be80243a48ef7cc71beced6a3484e3d7')process.exit(1)"
+          grep -q '# pass 105' javascript.tap
+          grep -q '# fail 0' javascript.tap
+          grep -q '# pass 50' conventional-javascript.tap
+          grep -q '# fail 0' conventional-javascript.tap
+          grep -q '# pass 13' hand-javascript.tap
+          grep -q '# fail 0' hand-javascript.tap
+          grep -q '^PASS$' go-tests.txt
+          grep -q '^PASS$' conventional-go-tests.txt
+          grep -q '^PASS$' hand-go-tests.txt
+          gzip -t *traces.json.gz
+      - name: Permanently archive verified evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-5
+          git commit -m 'Archive independently verified MJ-3.5 special-hand evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj35-isolated-20261222
+          git fetch origin refs/heads/qualification/mj35-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-5 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.5 archive commit: $archive_sha"

@@ -42,7 +42,7 @@ Exit: implemented and qualified; acceptance reconciled and original evidence per
 
 420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion. User-authorized limit: 420 Unicode code points per smoke; retain existing published content.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: OPEN — restricted-acceptance implementation, 19 historical backend passes and full six-viewport Chromium qualification complete; [verified browser evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/20798ea2cbd31576beba0f90ab5c1ccf03ce20ec/qualification/144f5d91f12a638191c9bc755496e2f4a6c86a3d/browser-evidence). Canonical 420Media/420Storage upload, rights-authorized readiness and retirement remain outstanding; no complete-phase merge or formal closure.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: OPEN — restricted-acceptance implementation, 19 historical backend passes and full six-viewport Chromium qualification complete; [verified browser evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/20798ea2cbd31576beba0f90ab5c1ccf03ce20ec/qualification/144f5d91f12a638191c9bc755496e2f4a6c86a3d/browser-evidence). Canonical provider/Media adapters implemented; actual TLS provider and unauthenticated rejection tests passed using RPC fixtures. Full SmokeSignals wallet/Rights integration, operational canonical upload/access and retirement qualification remain outstanding; no complete-phase merge or formal closure.
 
 ## SS-08 — Messaging and notifications
 

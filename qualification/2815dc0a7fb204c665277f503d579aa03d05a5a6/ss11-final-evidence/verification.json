@@ -1,0 +1,24 @@
+{
+  "source": "2815dc0a7fb204c665277f503d579aa03d05a5a6",
+  "artifacts": [
+    {
+      "run": 51167975826,
+      "job": 158030156959,
+      "id": 17593917836,
+      "name": "http",
+      "size": 1271,
+      "sha": "d5c3a1d83ee67ea45370187ecc095a15c00e771e",
+      "digest": "fe9b97d218a06d427ae2f088e9aa6f7ea46f1ba5c9549b805748f67cff04b67f"
+    },
+    {
+      "run": 51167975574,
+      "job": 158030155330,
+      "id": 17592753624,
+      "name": "browser",
+      "size": 1117,
+      "sha": "545a78ddaa42cea57513b40ff77e226736083074",
+      "digest": "90ef4c5d0349806c142c273339f75fa7995bf5b155bf2d0222d5e07d1ec9fbad"
+    }
+  ],
+  "method": "Downloaded original ZIPs; independently verified exact GitHub SHA256 and byte size, ZIP CRC, all eight member SHA256 checksums, exact source.txt, and Git blob hashes. HTTP test PASS 17.10s; Chromium 390x844 and 1440x900 PASS, zero external requests. Grants/build retained from 51165209140. Local qualification only."
+}

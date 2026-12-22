@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL",
+  "qualified_source": "d56a9aa03933292912ab785d8aa1494a77c0cc20",
+  "run": 50980309290,
+  "job": 157386563945,
+  "artifact": 17514745849,
+  "sha256": "b02735128f095b9e81929920cdf5cb0b838dcf7444d2945eec24c9b6b76184d6",
+  "bytes": 1303,
+  "zip_entries": 5,
+  "inner_checksums_verified": 4,
+  "zip_crc_pass": true,
+  "scope": "Actual TLS provider transport and file store with ABI fixtures, independent Media-session binding against verifier fixtures, unauthenticated Media rejection, backend build. No positive composed authenticated application lifecycle or operational chain claim.",
+  "archive_method": "Original ZIP independently downloaded and SHA-256 verified in container; original run/job/artifact receipts and decoded job log retained; no archival test workflow."
+}

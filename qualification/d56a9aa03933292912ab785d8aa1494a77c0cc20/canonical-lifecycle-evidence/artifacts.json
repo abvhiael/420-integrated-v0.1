@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17514745849,
+      "node_id": "MDg6QXJ0aWZhY3QxNzUxNDc0NTg0OQ==",
+      "name": "ss07-canonical-lifecycle-evidence",
+      "size_in_bytes": 1303,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17514745849",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17514745849/zip",
+      "expired": false,
+      "digest": "sha256:b02735128f095b9e81929920cdf5cb0b838dcf7444d2945eec24c9b6b76184d6",
+      "created_at": "2026-12-22T05:23:20Z",
+      "updated_at": "2026-12-22T05:23:20Z",
+      "expires_at": "2026-12-29T05:22:14Z",
+      "workflow_run": {
+        "id": 50980309290,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "qualification/ss07-media-adapter-correction",
+        "head_sha": "d56a9aa03933292912ab785d8aa1494a77c0cc20"
+      }
+    }
+  ]
+}

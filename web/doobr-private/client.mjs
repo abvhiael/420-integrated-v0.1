@@ -46,7 +46,7 @@ export async function sendCaseAction({action,body,token,csrf,signal,send=fetch})
 }
 function detailValid(d,role){
  if(role==='CONSUMER')return exact(d,['order_id','state','revision','receipt_status','wallet_consent_active'])&&id(d.order_id)&&ORDER_STATES.includes(d.state)&&rev(d.revision)&&enumOf(d.receipt_status,['NOT_VERIFIED','SETTLED','REFUNDED','PARTIALLY_REFUNDED'])&&bool(d.wallet_consent_active);
- if(role==='COURIER')return exact(d,['order_id','state','offer_state','offer_expires_at','navigation','custody','proof_of_delivery'])&&id(d.order_id)&&ORDER_STATES.includes(d.state)&&enumOf(d.offer_state,['NONE','OFFERED','ACCEPTED','DECLINED','EXPIRED','SUPERSEDED','RELEASED'])&&(d.offer_expires_at===null||date(d.offer_expires_at))&&d.navigation==='REQUIRES_AUTHORIZED_NAVIGATION'&&d.custody==='REQUIRES_SIGNED_CUSTODY_COMMAND'&&d.proof_of_delivery==='NOT_DISCLOSED';
+ if(role==='COURIER')return exact(d,['order_id','state','offer_state','offer_expires_at','navigation','custody','proof_of_delivery'])&&id(d.order_id)&&ORDER_STATES.includes(d.state)&&enumOf(d.offer_state,['NONE','OFFERED','ACCEPTED','DECLINED','EXPIRED','SUPERSEDED','RELEASED'])&&(d.offer_state==='OFFERED'?date(d.offer_expires_at)&&Date.parse(d.offer_expires_at)>Date.now():d.offer_expires_at===null)&&d.navigation==='REQUIRES_AUTHORIZED_NAVIGATION'&&d.custody==='REQUIRES_SIGNED_CUSTODY_COMMAND'&&d.proof_of_delivery==='NOT_DISCLOSED';
  if(role==='RETAILER')return exact(d,['order_id','state','revision','intake','dispatch','exception'])&&id(d.order_id)&&ORDER_STATES.includes(d.state)&&rev(d.revision)&&d.intake==='VERIFIED_ADMISSION_REQUIRED'&&enumOf(d.dispatch,['OPERATOR_CONTROLLED','NOT_SCHEDULABLE'])&&enumOf(d.exception,['ESCALATION_REQUIRED','NONE']);
  return false;
 }
@@ -86,7 +86,7 @@ if(typeof document!=='undefined'){
   for(const s of ['#proposal','#evidence','#arb-order','#arb-ref'])$(s).value='';
   $('#detail').hidden=true;$('#case-section').hidden=true;$('#arbitration-section').hidden=true;$('#proposal-fields').hidden=true;
  }
- function invalidate(){epoch++;controller?.abort();controller=null;clearTimeout(timer);clearTimeout(refreshTimer);timer=null;refreshTimer=null;busy=false;}
+ function invalidate(){epoch++;controller?.abort();controller=null;clearTimeout(timer);clearInterval(refreshTimer);timer=null;refreshTimer=null;busy=false;}
  function disconnect(message='Disconnected. Server-side session revocation is managed by 420Identity.'){
   invalidate();credentials=null;clearView();sessionForm.reset();sessionForm.hidden=false;$('#disconnect').hidden=true;$('#session-status').textContent=message;
  }
@@ -138,8 +138,9 @@ if(typeof document!=='undefined'){
   actions();empty($('#arb-case'));
   $('#arbitration-section').hidden=!next.arbitration_available||!next.records.length;
   if(next.role==='OPERATOR')for(const row of next.records)option($('#arb-case'),row.id,row.id);
-  armExpiry();clearTimeout(refreshTimer);
-  refreshTimer=setTimeout(()=>{if(!document.hidden&&credentials&&view&&!busy)load(view.role,selected);},30000);
+  armExpiry();clearInterval(refreshTimer);
+  refreshTimer=setInterval(()=>{if(!document.hidden&&credentials&&view&&!busy)load(view.role,selected);},30000);
+  if(changedRole)$('#workspace-title').focus();
  }
  async function run(fn){
   if(!credentials||busy)return;
@@ -164,7 +165,7 @@ if(typeof document!=='undefined'){
   const token=$('#token').value,csrf=$('#csrf').value;sessionForm.reset();credentials={token,csrf};
   $('#session-status').textContent='Checking authenticated session…';load();
  });
- $('#disconnect').addEventListener('click',()=>disconnect());
+ $('#disconnect').addEventListener('click',()=>{disconnect();$('#token').focus();});
  roleSelect.addEventListener('change',()=>{const role=roleSelect.value;clearView();load(role);});
  $('#refresh').addEventListener('click',()=>load(view?.role??null,selected));
  caseSelect.addEventListener('change',actions);caseAction.addEventListener('change',actions);
@@ -180,7 +181,7 @@ if(typeof document!=='undefined'){
    const status=await sendCaseAction({action,body,...auth});
    if(!current())return;
    const next=await getDashboard({role,...auth});if(!current())return;render(next,null);
-   $('#proposal').value='';$('#evidence').value='';$('#case-status').textContent='Server confirmed: '+describe(status);
+   $('#proposal').value='';$('#evidence').value='';$('#case-status').textContent='Server confirmed: '+describe(status);$('#case-title').focus();
   });
  });
  $('#case-read').addEventListener('click',()=>{

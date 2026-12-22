@@ -37,3 +37,9 @@ class VerifiedAuthorityAdapter:
         return self._check("REVIEW",kwargs)
     def verify_executed(self,**kwargs):
         return self._check("EXECUTED",kwargs)
+
+
+class DurableCaseAuthority:
+    """Server-owned durable authority contract; default methods fail closed."""
+    def review(self,*args,**kwargs):raise Denied("durable review authority unavailable")
+    def executed(self,*args,**kwargs):raise Denied("durable execution authority unavailable")

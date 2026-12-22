@@ -10,6 +10,7 @@ ALTER TABLE doobr_private.console_cases ADD CONSTRAINT rm10_reviewer_state
  CHECK ((state IN ('APPROVED','EXECUTED') AND approver_id IS NOT NULL AND approver_subject IS NOT NULL)
  OR (state IN ('PENDING','REJECTED') AND approver_id IS NULL AND approver_subject IS NULL)
  OR (state='EXPIRED' AND ((approver_id IS NULL)=(approver_subject IS NULL))));
+ALTER TABLE doobr_private.console_case_events ADD CONSTRAINT rm10_event_actor_scope UNIQUE(tenant_id,event_id,case_id,actor_id);
 CREATE TABLE doobr_private.case_authority_receipts(
  tenant_id uuid NOT NULL, case_id uuid NOT NULL, event_id uuid NOT NULL,
  operation text NOT NULL CHECK(operation IN ('REVIEW','EXECUTED')),
@@ -18,7 +19,7 @@ CREATE TABLE doobr_private.case_authority_receipts(
  recorded_at timestamptz NOT NULL,
  PRIMARY KEY(tenant_id,case_id,operation), UNIQUE(issuer,proof_id),
  FOREIGN KEY(tenant_id,case_id) REFERENCES doobr_private.console_cases(tenant_id,case_id),
- FOREIGN KEY(tenant_id,event_id) REFERENCES doobr_private.console_case_events(tenant_id,event_id) DEFERRABLE INITIALLY DEFERRED
+ FOREIGN KEY(tenant_id,event_id,case_id,actor_id) REFERENCES doobr_private.console_case_events(tenant_id,event_id,case_id,actor_id) DEFERRABLE INITIALLY DEFERRED
 );
 CREATE TABLE doobr_private.arbitration_links(
  tenant_id uuid NOT NULL, local_case_id uuid NOT NULL, order_id uuid NOT NULL,

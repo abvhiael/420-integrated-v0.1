@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 from hashlib import sha256
 from uuid import UUID
 from .auth import Denied, Permission, authorize
-from .rm10_authority import CaseAuthority
+from .private_authority import DurableCaseAuthority
 
 PURPOSES={
     "SAFETY_HOLD":("SAFETY","REVIEW_SAFETY"),
@@ -81,9 +81,9 @@ def approve_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,
                     if (actor==str(requester) or s.subject==subject
                         or sha256((s.issuer+"|"+s.token_id).encode()).digest()==bytes(token_digest)):
                         raise Denied("independent approver required")
-                    if type(authority) is CaseAuthority:
+                    if isinstance(authority,DurableCaseAuthority):
                         authority.review(c,tenant=tenant_id,case=case_id,event=event_id,actor=actor,purpose=purpose,
-                                         requester=str(requester),evidence=evidence)
+                                         requester=str(requester),evidence=evidence,store=store)
                         fresh=_session(issuer,store,token,tenant_id,case_id,role,action,datetime.now(timezone.utc))
                         if fresh.actor_id!=s.actor_id or fresh.subject!=s.subject:raise Denied("reviewer changed")
                     elif authority.verify_review(tenant_id=tenant_id,case_id=case_id,purpose=purpose,
@@ -128,7 +128,7 @@ def execute_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,
                     purpose,evidence=case[0],case[1]
                     # This may only affirm durable, independently executed work (not perform
                     # external side effects inside a transaction liable to rollback).
-                    if type(authority) is CaseAuthority:
+                    if isinstance(authority,DurableCaseAuthority):
                         authority.executed(c,tenant=tenant_id,case=case_id,event=event_id,actor=actor,
                                            purpose=purpose,evidence=evidence,store=store)
                         fresh=_session(issuer,store,token,tenant_id,case_id,"OPERATOR","ESCALATE_INCIDENT",datetime.now(timezone.utc))
@@ -186,3 +186,28 @@ def close_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,
         return target
     except Denied:raise
     except Exception as exc:raise Denied("durable case closure unavailable") from exc
+
+def case_status(*,connect,issuer,store,token,tenant_id,case_id,at=None):
+    """Authenticated, privacy-minimized recovery/read of the durable local decision."""
+    at=at or datetime.now(timezone.utc)
+    tenant_id,case_id=map(uid,(tenant_id,case_id))
+    # First prove an incident-scoped grant; avoid querying private cases for an
+    # unauthenticated caller. Reviewers may only read their purpose-specific case.
+    session=None;role=None
+    for candidate in ("OPERATOR","SAFETY","COMPLIANCE"):
+        try:
+            session=_session(issuer,store,token,tenant_id,case_id,candidate,"READ_INCIDENT",at)
+            role=candidate;break
+        except Denied:continue
+    if session is None:raise Denied("incident access denied")
+    try:
+        with connect() as db,db.cursor() as q:
+            q.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
+            q.execute("""SELECT purpose,state,revision,expires_at FROM doobr_private.console_cases
+                         WHERE tenant_id=%s AND case_id=%s""",(tenant_id,case_id))
+            row=q.fetchone()
+            if not row or role!="OPERATOR" and PURPOSES[row[0]][0]!=role:
+                raise Denied("incident access denied")
+            return {"status":row[1],"revision":row[2],"expired":row[3]<=at,"financial_authority":False}
+    except Denied:raise
+    except Exception as exc:raise Denied("incident status unavailable") from exc

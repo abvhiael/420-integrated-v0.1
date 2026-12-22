@@ -5,6 +5,7 @@ import secrets
 from datetime import datetime,timezone
 from pathlib import Path
 from .auth import Denied
+from .private_authority import DurableCaseAuthority
 from .signed_authority import KeyInventory,SignedClaims,SignedStatus,canonical,parse,load_small,require,uid
 from .canonical_identity_clients import HTTPSJSON,RPC
 
@@ -54,7 +55,7 @@ class SignedIngress:
                 and all(v is True for v in result.values()))
         return dict(tenant_id=self.tenant,bearer_token=token[7:],**result)
 
-class CaseAuthority:
+class CaseAuthority(DurableCaseAuthority):
     def __init__(self,evidence):self.evidence=evidence
     def record(self,c,*,kind,operation,tenant,case,event,actor,binding):
         result,proof=self.evidence.get(kind,binding)
@@ -64,13 +65,18 @@ class CaseAuthority:
         c.execute("""INSERT INTO doobr_private.case_authority_receipts
             (tenant_id,case_id,event_id,operation,issuer,proof_id,proof_digest,actor_id,binding_digest,recorded_at)
             VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",(tenant,case,event,operation,*proof,actor,digest(binding),now()))
-    def review(self,c,*,tenant,case,event,actor,purpose,requester,evidence):
+    def review(self,c,*,tenant,case,event,actor,purpose,requester,evidence,store):
+        def current_requester():
+            require(any(g.role=="OPERATOR" and g.resource=="incident:"+case and not g.revoked and g.expires_at>now()
+                        for g in store.grants(tenant,requester)),"requester grant revoked")
+        current_requester()
         c.execute("SELECT proposal_ref,expires_at FROM doobr_private.console_cases WHERE tenant_id=%s AND case_id=%s",(tenant,case))
         proposal,expiry=c.fetchone()
         binding=dict(tenant_id=tenant,case_id=case,event_id=event,purpose=purpose,requester_id=requester,reviewer_id=actor,
                      proposal_digest=digest(proposal),evidence_digest=digest(evidence),revision=1,expires_at=int(expiry.timestamp()))
         self.record(c,kind="case-compliance-review" if purpose=="COMPLIANCE_REVIEW" else "case-safety-review",
                     operation="REVIEW",tenant=tenant,case=case,event=event,actor=actor,binding=binding)
+        current_requester()
         require(now()<expiry)
     def executed(self,c,*,tenant,case,event,actor,purpose,evidence,store):
         c.execute("""SELECT requester_id,approver_id,proposal_ref,expires_at FROM doobr_private.console_cases

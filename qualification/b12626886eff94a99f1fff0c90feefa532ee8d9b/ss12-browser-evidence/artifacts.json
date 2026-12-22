@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17598665726,
+      "node_id": "MDg6QXJ0aWZhY3QxNzU5ODY2NTcyNg==",
+      "name": "ss12-browser-evidence",
+      "size_in_bytes": 1139,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17598665726",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17598665726/zip",
+      "expired": false,
+      "digest": "sha256:a20b2fe84d52cd1de634036d5bbb0e04997d1e17e0bf3567605fef46c6e292c5",
+      "created_at": "2026-12-22T21:49:27Z",
+      "updated_at": "2026-12-22T21:49:27Z",
+      "expires_at": "2026-12-29T21:48:15Z",
+      "workflow_run": {
+        "id": 51178494115,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss12",
+        "head_sha": "b12626886eff94a99f1fff0c90feefa532ee8d9b"
+      }
+    }
+  ]
+}

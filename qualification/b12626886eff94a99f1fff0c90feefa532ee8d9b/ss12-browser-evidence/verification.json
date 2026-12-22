@@ -1,0 +1,14 @@
+{
+  "run": 51178494115,
+  "job": 158066499415,
+  "artifact": 17598665726,
+  "source": "b12626886eff94a99f1fff0c90feefa532ee8d9b",
+  "conclusion": "success",
+  "bytes": 1139,
+  "sha256": "a20b2fe84d52cd1de634036d5bbb0e04997d1e17e0bf3567605fef46c6e292c5",
+  "gitBlob": "62dd83522cf029cb2c3d9294c2406c19c6e31736",
+  "verifiedInnerHashes": 4,
+  "crc": "pass",
+  "sourceBinding": "pass",
+  "scope": "published Studio browser controlled HTTP fixtures; mobile and desktop"
+}

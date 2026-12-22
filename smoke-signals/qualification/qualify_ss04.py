@@ -99,7 +99,10 @@ def main():
             guest=browser.new_context(ignore_https_errors=True);gpage=guest.new_page()
             gpage.goto(saved+"/2");expect(card(gpage).locator(".signal-text").first).to_have_text("Edited "+first)
             expect(gpage.get_by_role("heading",name="Edit signal")).to_have_count(0)
-            assert gpage.request.get(ORIGIN+"/api/v1/signals/"+saved.split("/")[-1]+"/history").status==401
+            # Navigate through Chromium, which owns the disposable host mapping.
+            # APIRequestContext uses independent DNS and cannot reach this fixture.
+            history_response=gpage.goto(ORIGIN+"/api/v1/signals/"+saved.split("/")[-1]+"/history")
+            assert history_response is not None and history_response.status==401
             guest.close();page.bring_to_front();page.goto(saved)
             expect(card(page).get_by_role("link",name="Reply to part 2")).to_be_visible()
             card(page).get_by_role("link",name="Reply to part 2").click()

@@ -1,0 +1,105 @@
+name: DOOBR RM15 final archive only
+on:
+  push:
+    branches: [implementation/doobr-rm15-same-order]
+    paths: ['.github/workflows/doobr-rm15-final-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve independently checked original archives and pin final candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, pathlib, subprocess, zipfile
+          root=pathlib.Path("docs/audit/doobr-rm15-evidence")
+          candidate="70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c"
+          previous="4aee59fb72bc6af790765f6275440ae171921628"
+          def git(*a):return subprocess.check_output(["git",*a])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          def pin(p):
+              b=git("show",candidate+":"+p)
+              assert pathlib.Path(p).read_bytes()==b,p
+              return {"path":p,"git_blob":blob(b),"sha256":sha(b)}
+          assert git("diff","--name-only",candidate,"HEAD").decode().splitlines()==[".github/workflows/doobr-rm15-final-archive.yml"]
+          assert not git("diff","--name-only",previous,candidate,"--","verify/","go.mod","go.sum")
+          m=json.loads((root/"manifest.json").read_text())
+          old=json.loads((root/"technical-freeze.json").read_text())
+          archives=[
+              (17585547017,10009,"cfea5903359a4d24bf46187fb2bf503f1a140e9101763ac13893739573a4941f","bc70cc1009d0102df080a608bbaa4e6e923cba3d",candidate,"same-order-success-original.zip",51148751815,157963315981),
+              (17585101606,10146,"4f3f99aa75f9fc31f295398383e16c6f89b9343c72af2560972dbd36cb75f66a","7b0e9f5c5b64cf808ab436027e61a9c24554e87f",previous,"same-order-initial-original.zip",51147895036,157960315166)]
+          new=[]
+          closure=None
+          for id,size,digest,gitblob,commit,name,run,job in archives:
+              raw=subprocess.check_output(["gh","api","repos/abvhiael/420-integrated-v0.1/actions/artifacts/"+str(id)+"/zip"])
+              assert len(raw)==size and sha(raw)==digest and blob(raw)==gitblob
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read("commit.txt").decode().strip()==commit
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.removeprefix("./")
+                      assert n not in checks and sha(z.read(n))==h
+                      checks[n]=h
+                  assert len(checks)==5 and set(z.namelist())==set(checks)|{"SHA256SUMS"}
+                  if commit==candidate:
+                      assert b"RM15_ACTUAL_VERIFY_RESTART_AND_NEGATIVES_PASS" in z.read("same-order.log")
+                      assert b"SAME_ORDER actual financial" in z.read("same-order.log")
+                      closure=json.loads(z.read("source-closure.json"))["files"]
+                      assert len(closure)==43
+                  else:
+                      assert b"AssertionError: 7 not greater than 10" in z.read("same-order.log")
+                      assert sum(l.startswith("ok") for l in z.read("verify-tests.log").decode().splitlines())==13
+              (root/name).write_bytes(raw)
+              new.append(dict(id=id,size=size,sha256=digest,blob=gitblob,commit=commit,path=name,checks=5,run=run,job=job))
+          for a in m["archives"]:
+              b=(root/a["path"]).read_bytes()
+              assert len(b)==a["size"] and sha(b)==a["sha256"] and blob(b)==a["blob"]
+          for r in m["records"]:
+              assert blob(pathlib.Path(r["path"]).read_bytes())==r["blob"]
+          for p,expected in closure.items():
+              q=pin(p)
+              assert q["git_blob"]==expected["gitBlob"] and q["sha256"]==expected["sha256"],p
+          paths=set(p["path"] for p in old["pins"])|set(closure)
+          paths.update(git("ls-tree","-r","--name-only",candidate,"verify/","notifications/runtime/","services/complianceauth/").decode().splitlines())
+          paths.update(["doobr/independent_authority.py","doobr/storage/tests/rm15_same_order_chain.py","doobr/storage/tests/test_rm15_same_order.py",".github/workflows/doobr-rm15-same-order.yml","go.mod","go.sum"])
+          pins=[pin(p) for p in sorted(paths)]
+          now={p["path"]:p for p in pins}
+          changed=[p["path"] for p in old["pins"] if p!=now[p["path"]]]
+          freeze=dict(candidate=candidate,previousTechnicalCandidate=old["candidate"],scope="repository-local pre-testnet candidate; operational NO_GO",pins=pins,changedPriorPins=changed,regulated_operations_enabled=False,genesis_transaction_activation=False)
+          fp=root/"final-freeze.json"
+          fp.write_text(json.dumps(freeze,indent=2)+"\n")
+          m["archives"].extend(new)
+          m["finalCandidate"]=candidate
+          m["lanes"]["sameOrderActualContractsVerify"]="PASS"
+          m["retainedQualification"]["Verify"]="13 Go packages, vet and build passed in run 51147895036; unchanged Verify sources and module pins confirmed on final candidate"
+          m["finalFreeze"]={"path":str(fp),"pinCount":len(pins),"blob":blob(fp.read_bytes()),"sha256":sha(fp.read_bytes()),"changedPriorPins":changed}
+          m["sameOrderQualification"]={"run":51148751815,"job":157963315981,"conclusion":"PASS","initialFailure":"audit fixture expected >10 entries, observed 7; corrected assertion; original failure preserved"}
+          m["localScopeLimits"]=["Same-order actual local Pay/Registry/Vault, Identity credential issue/revocation, Verify, durable signed sessions, Compliance, Notifications and Arbitration finality passed. Independent device/role signing, legal facts, KMS transport, provider and operational credentials remain controlled; actual independently approved external owner endpoints and operational deployment are not certified."]
+          m["status"]="FINAL_LOCAL_QUALIFICATION_PASS_ARCHIVED_PENDING_INDEPENDENT_READBACK_AND_MERGE"
+          (root/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+          note=("RM15 final repository-local qualification passed at "+candidate+". Run 51148751815/job 157963315981 completed successfully, including actual same-order financial allocation/Vault receipt, Identity credential issuance/revocation and Verify, durable signed sessions, Compliance, Notifications, authenticated Arbitration finality, cross-order rejection, Verify restart and negative cases. Retained Verify tests (13 packages), vet and build from 51147895036/job 157960315166; the original same-order failure was an audit-count assertion (7 entries versus >10), corrected in the test. Both original ZIPs are preserved with exact GitHub digests and ten internal checksums; earlier three originals, six log blobs and 260-pin historical freeze retained. Final freeze: "+str(len(pins))+" exact source pins in doobr-rm15-evidence/final-freeze.json. Independent readback and integration into main are required before closure. RM01-E01 historical evidence exception and uncertified R05.10 Level 3 remain. Independent external device/role signer, legal facts, provider/KMS, credentials, physical devices, hosted infrastructure, live contract bindings, independent security and legal approval remain operational NO_GO under existing R06/AUDIT-9/10. No regulated activity, live deployment or Genesis transaction activation. RM16 informational website remains open.")
+          for name in ["DOOBR-RM01-BASELINE.md","DOOBR-RM15-UNIFIED.md","DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md"]:
+              p=root.parent/name
+              s=p.read_text()
+              if name=="DOOBR-RM01-BASELINE.md":
+                  s=s.replace("RM15 — local qualification lanes PASS; archive and 260 pins verified; scope review/merge pending","RM15 — final local qualification PASS; archival/readback and merge")
+              if name=="DOOBR-RM15-UNIFIED.md":
+                  s=s.replace("Candidate qualification pending.","Final local candidate qualification PASS; closure conditional on archival readback and merge.")
+              p.write_text(s+"\n\n## RM15 final same-order qualification and closure disposition (2026-12-22)\n\n"+note+"\n")
+          print("RM15_FINAL_ARCHIVE_VERIFIED",len(pins),changed)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/audit/doobr-rm15-evidence/ docs/audit/DOOBR-RM01-BASELINE.md docs/audit/DOOBR-RM15-UNIFIED.md docs/audit/DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md
+          git commit -m 'RM15 archive exact same-order evidence and freeze final candidate [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobr-rm15-same-order

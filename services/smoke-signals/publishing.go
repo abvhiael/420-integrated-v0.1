@@ -251,7 +251,7 @@ func (h *Handler) listSignals(ctx context.Context,viewer,scope,parent string,lim
   if viewer==""{return nil,ErrSignalForbidden}
   rows,e=h.db.QueryContext(ctx,query+" WHERE p.author=$1 AND a.status='active' AND p.state<>'deleted' ORDER BY p.updated_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "public":
-  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
+  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.feed_visible(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "replies":
   if !uuidRE.MatchString(parent){return nil,sql.ErrNoRows}
   rows,e=h.db.QueryContext(ctx,query+" WHERE p.parent_id=$2 AND p.state='published' AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at,p.id LIMIT $3 OFFSET $4",viewer,parent,limit,offset)

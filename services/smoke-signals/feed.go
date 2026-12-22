@@ -36,9 +36,10 @@ func(h *Handler) preferences(ctx context.Context,viewer string)(FeedPreference,e
 func(h *Handler) setPreferences(ctx context.Context,viewer string,p FeedPreference)error{
  if !subjectRE.MatchString(viewer)||len(p.Interests)>12{return ErrSignalInput}
  terms:=[]string{};seen:=map[string]bool{};for _,v:=range p.Interests{t,ok:=normalizeTerm(v,"hashtag");if !ok||seen[t]{return ErrSignalInput};seen[t]=true;terms=append(terms,t)}
- r,e:=h.db.ExecContext(ctx,`INSERT INTO smoke_signals.feed_preferences(subject,personalized,interests)
+ tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();status,e:=lockAuthor(ctx,tx,viewer);if e!=nil{return e};if status!="active"{return ErrSignalForbidden}
+ r,e:=tx.ExecContext(ctx,`INSERT INTO smoke_signals.feed_preferences(subject,personalized,interests)
  SELECT subject,$2,$3 FROM smoke_signals.profiles WHERE subject=$1 AND status='active'
- ON CONFLICT(subject) DO UPDATE SET personalized=EXCLUDED.personalized,interests=EXCLUDED.interests`,viewer,p.Personalized,pq.Array(terms));if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return ErrSignalForbidden};return nil
+ ON CONFLICT(subject) DO UPDATE SET personalized=EXCLUDED.personalized,interests=EXCLUDED.interests`,viewer,p.Personalized,pq.Array(terms));if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return ErrSignalForbidden};return tx.Commit()
 }
 func validateFeed(r *FeedRequest)error{
  if r.Limit<1||r.Limit>50{return ErrSignalInput}
@@ -121,21 +122,22 @@ func(h *Handler) feedAccounts(ctx context.Context,viewer,query,after string,sugg
  out:=AccountPage{Accounts:[]SocialMember{}};query=strings.ToLower(strings.TrimSpace(query))
  if !cleanText(query,100,false)||after!=""&&!handleRE.MatchString(after)||limit<1||limit>50{return out,ErrSignalInput}
  if !suggest&&query==""{return out,ErrSignalInput}
+ pref:=FeedPreference{Interests:[]string{}};var e error;if suggest{pref,e=h.preferences(ctx,viewer);if e!=nil{return out,e}}
  rows,e:=h.db.QueryContext(ctx,`SELECT p.handle,p.display_name,p.public FROM smoke_signals.profiles p
  WHERE p.public AND p.status='active' AND p.handle>$3 AND smoke_signals.can_view_profile(p.subject,$1)
  AND NOT EXISTS(SELECT 1 FROM smoke_signals.mutes m WHERE m.actor=$1 AND m.target=p.subject)
  AND ($4 OR strpos(p.handle,$2)>0 OR strpos(lower(p.display_name),$2)>0)
  AND (NOT $4 OR (p.subject<>$1 AND NOT EXISTS(SELECT 1 FROM smoke_signals.accepted_followers f WHERE f.follower=$1 AND f.author=p.subject) AND NOT EXISTS(SELECT 1 FROM smoke_signals.follow_requests f WHERE f.follower=$1 AND f.author=p.subject)
- AND EXISTS(SELECT 1 FROM smoke_signals.publications s WHERE s.author=p.subject AND s.published_at>=statement_timestamp()-interval '30 days' AND smoke_signals.feed_visible(s.id,$1))))
- ORDER BY p.handle LIMIT $5`,viewer,query,after,suggest,limit+1)
+ AND EXISTS(SELECT 1 FROM smoke_signals.publications s WHERE s.author=p.subject AND s.published_at>=statement_timestamp()-interval '30 days' AND smoke_signals.feed_visible(s.id,$1) AND (NOT $6 OR cardinality($7::text[])=0 OR smoke_signals.feed_tags(s.parts)&&$7::text[]))))
+ ORDER BY p.handle LIMIT $5`,viewer,query,after,suggest,limit+1,pref.Personalized,pq.Array(pref.Interests))
  if e!=nil{return out,e};defer rows.Close();for rows.Next(){var a SocialMember;if e=rows.Scan(&a.Handle,&a.DisplayName,&a.Public);e!=nil{return out,e};if len(out.Accounts)==limit{out.Next=out.Accounts[len(out.Accounts)-1].Handle;break};out.Accounts=append(out.Accounts,a)};return out,rows.Err()
 }
 func FeedReady(ctx context.Context,db *sql.DB)error{
  var ok bool
- e:=db.QueryRowContext(ctx,`SELECT has_table_privilege(current_user,'smoke_signals.feed_preferences','SELECT,INSERT,DELETE')
+ e:=db.QueryRowContext(ctx,`SELECT has_table_privilege(current_user,'smoke_signals.feed_preferences','SELECT') AND has_table_privilege(current_user,'smoke_signals.feed_preferences','INSERT') AND has_table_privilege(current_user,'smoke_signals.feed_preferences','DELETE')
  AND has_column_privilege(current_user,'smoke_signals.feed_preferences','personalized','UPDATE') AND has_column_privilege(current_user,'smoke_signals.feed_preferences','interests','UPDATE')
  AND NOT has_column_privilege(current_user,'smoke_signals.feed_preferences','subject','UPDATE') AND NOT has_table_privilege(current_user,'smoke_signals.feed_preferences','TRUNCATE')
  AND has_table_privilege(current_user,'smoke_signals.sponsored_publications','SELECT') AND NOT has_any_column_privilege(current_user,'smoke_signals.sponsored_publications','INSERT') AND NOT has_any_column_privilege(current_user,'smoke_signals.sponsored_publications','UPDATE')
- AND NOT has_table_privilege(current_user,'smoke_signals.sponsored_publications','DELETE,TRUNCATE')`).Scan(&ok)
+ AND NOT has_table_privilege(current_user,'smoke_signals.sponsored_publications','DELETE') AND NOT has_table_privilege(current_user,'smoke_signals.sponsored_publications','TRUNCATE')`).Scan(&ok)
  if e!=nil{return e};if !ok{return fmt.Errorf("feed grants: %w",ErrSignalForbidden)};return nil
 }

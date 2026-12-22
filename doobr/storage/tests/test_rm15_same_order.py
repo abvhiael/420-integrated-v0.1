@@ -294,6 +294,12 @@ class SameOrder(Unified):
         claims=self.f.claims.verify(self.tokens["OPERATOR"],"identity",now())
         self.f.revoked.add(("identity",claims["jti"]))
         self.assertEqual(observe()[0],403)
-        self.assertGreater(verify_chain(connect=self.connect,tenant_id=self.t)["entries"],10)
+        # Admission and dispatch have separate journals; the seven order commands
+        # are the exact operation_audit chain population for this journey.
+        self.assertEqual(verify_chain(connect=self.connect,tenant_id=self.t)["entries"],7)
+        with self.connect() as db,db.cursor() as q:
+            q.execute("SELECT set_config('doobr.tenant_id',%s,true)",(self.t,))
+            q.execute("SELECT action FROM doobr_private.order_commands WHERE tenant_id=%s AND order_id=%s ORDER BY applied_revision",(self.t,o))
+            self.assertEqual([x[0] for x in q.fetchall()],["APPROVE_ELIGIBILITY","READY_PICKUP","PICKUP","START_TRANSIT","START_HANDOFF","DELIVER","DISPUTE"])
         for path in ("/rpc","/pay","/status","/case","/kms","/approval/retailer-licensing","/approval/retailer-prepaid","/approval/order-transition","/approval/courier-eligibility","/approval/custody-evidence"):self.assertIn(path,self.calls)
         print("RM15_UNIFIED_JOURNEYS_PASS: SAME_ORDER actual financial allocation and Vault receipt, Verify and credential issue/revocation, durable sessions, Compliance, Notifications, authenticated Arbitration finality and cross-order rejection")

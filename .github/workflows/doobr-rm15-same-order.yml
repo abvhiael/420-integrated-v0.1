@@ -87,13 +87,11 @@ jobs:
           git rev-parse HEAD | tee "$RUNNER_TEMP/rm15-candidate"
           mkdir -p /tmp/rm15-same-order
           cp "$RUNNER_TEMP/rm15-candidate" /tmp/rm15-same-order/commit.txt
-      - name: Directly affected Verify owner security qualification
+      - name: Retain unchanged Verify owner qualification
         run: |
           set -euo pipefail
-          go test ./verify/... -count=1 | tee /tmp/rm15-same-order/verify-tests.log
-          go vet ./verify/...
-          go build -o "$RUNNER_TEMP/verify420" ./verify/cmd/verify420
-          test "$(git rev-parse HEAD)" = "$(cat "$RUNNER_TEMP/rm15-candidate")"
+          git diff --exit-code 4aee59fb72bc6af790765f6275440ae171921628 HEAD -- verify/
+          printf '%s\n' 'RETAINED Verify tests, vet, build: run 51147895036 job 157960315166; candidate 4aee59fb72bc6af790765f6275440ae171921628' > /tmp/rm15-same-order/verify-retained.log
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.8.6

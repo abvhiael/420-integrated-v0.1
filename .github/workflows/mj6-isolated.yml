@@ -67,7 +67,6 @@ jobs:
         options: --health-cmd "pg_isready -U mj6 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://mj6:mj6_ci@localhost:5432/account420_test?sslmode=disable
-      MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,6 +102,8 @@ jobs:
         working-directory: bong-goggles/web
         run: npx playwright install --with-deps chromium
       - name: Qualify authenticated four-seat matrix, complete match, restart, grants and browser
+        env:
+          MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           go test -count=1 -tags account420_integration -timeout=32m -v ./services/bong-goggles-account-social -run '^TestMJ6(AuthenticatedMatrix|ColdRecovery|SettlementAndComputerRecovery|RestrictedGrants|AuthenticatedBrowser)$' | tee qualification/mj6/integration.log

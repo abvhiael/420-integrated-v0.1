@@ -1,3 +1,0 @@
-# HR-4 computer opponents v1
-
-Easy: seeded random legal passing and play. Medium: discard high-risk cards, avoid taking penalty tricks, underplay when possible. Hard: additionally infer void suits from public tricks, track unseen cards and queen risk, estimate trick capture risk and detect public moon threats. All policies consume only HR-3 seat projections and select engine-authorized legal actions. Deterministic decision seed is separate from shuffle seed. The 1500 ms pacing descriptor is a host integration contract; actual timers and UI are outside HR-4. No hidden-hand access, rules engine modification, gameplay activation, transport or public release. Hard is a heuristic, not a proven optimal policy; comparative win-rate superiority is not asserted.

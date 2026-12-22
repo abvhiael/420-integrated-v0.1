@@ -1,5 +1,5 @@
 """RM15 actual local canonical contracts; all transaction drivers are test-only."""
-import json, os, pathlib, unittest, urllib.request
+import json, os, pathlib, time, unittest, urllib.request
 from datetime import datetime, timezone
 from unittest.mock import patch
 from doobr.auth import Denied
@@ -26,7 +26,12 @@ class Local:
     def send(self,from_,to,data,value=0,ok=True):
         tx={"from":from_,"data":data,"gas":hex(25_000_000),"value":hex(value)}
         if to:tx["to"]=to
-        receipt=self.call("eth_getTransactionReceipt",[self.call("eth_sendTransaction",[tx])])
+        txid=self.call("eth_sendTransaction",[tx])
+        for _ in range(100):
+            receipt=self.call("eth_getTransactionReceipt",[txid])
+            if receipt is not None:break
+            time.sleep(.1)
+        else:raise AssertionError("local transaction receipt unavailable: "+txid)
         assert int(receipt["status"],16)==int(ok),receipt
         return receipt
     def deploy(self,name,*args):

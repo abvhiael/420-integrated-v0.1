@@ -72,7 +72,7 @@ func Suspend(ctx context.Context,operator *sql.DB,handle string)error{
  r,e:=operator.ExecContext(ctx,"UPDATE smoke_signals.profiles SET status='suspended',public=false,updated_at=clock_timestamp() WHERE handle=$1 AND status IN ('active','deactivated')",handle)
  if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return sql.ErrNoRows};return nil
 }
-type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig }
+type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig; noticeDelivery *NoticeDeliveryConfig }
 func New(db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  if db==nil||auth==nil||auth.App.ID!=AppID||auth.App.Origin!=Origin{return nil,ErrInvalid};return &Handler{db:db,auth:auth},nil
 }
@@ -103,6 +103,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
  ctx:=r.Context();path:=strings.TrimPrefix(r.URL.Path,"/api/v1/")
  if path==r.URL.Path{deny(w,404);return}
+ if path=="internal/notification-source"{h.serveNotificationSource(w,r);return}
  if path=="notifications"||strings.HasPrefix(path,"notifications/"){h.serveNotifications(w,r,path);return}
  if strings.HasPrefix(path,"canonical-media/"){h.serveCanonicalMedia(w,r,path);return}
  if strings.HasPrefix(path,"rich/"){h.serveRich(w,r,path);return}

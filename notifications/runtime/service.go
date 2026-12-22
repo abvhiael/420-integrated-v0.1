@@ -21,6 +21,7 @@ type Service struct {
  deliveryAPI *DeliveryAPI
  liftdNotice http.Handler
  doobrNotice http.Handler
+ smokeNotice http.Handler
 }
 
 func NewService(cfg Config, probe IndexerProbe) (*Service, error) {
@@ -60,9 +61,11 @@ func (s *Service) ConfigureDeliveryAPI(api *DeliveryAPI) error {
 }
 func (s *Service) ConfigureLiftdNotice(h http.Handler) error {if h==nil||s.liftdNotice!=nil{return errors.New("invalid LIFTd notice configuration")};s.liftdNotice=h;return nil}
 func (s *Service) ConfigureDOOBrNotice(h http.Handler) error {if h==nil||s.doobrNotice!=nil{return errors.New("invalid DOOBr notice configuration")};s.doobrNotice=h;return nil}
+func (s *Service) ConfigureSmokeSignalsNotice(h http.Handler)error{if h==nil||s.smokeNotice!=nil{return errors.New("invalid SmokeSignals notice configuration")};s.smokeNotice=h;return nil}
 func (s *Service) Handler() http.Handler {
 	mux := http.NewServeMux()
  mux.HandleFunc("POST /v1/bnb/communication",s.bnb)
+ if s.smokeNotice!=nil{mux.Handle("POST /v1/smoke-signals/notifications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.smokeNotice.ServeHTTP(w,r)}))}
  if s.doobrNotice!=nil {mux.Handle("POST /v1/doobr/communications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.doobrNotice.ServeHTTP(w,r)}))}
  if s.liftdNotice!=nil {h:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.liftdNotice.ServeHTTP(w,r)});mux.Handle("POST /v1/liftd/communications",h);mux.Handle("GET /internal/liftd-ready",h)}
  if s.deliveryAPI!=nil {

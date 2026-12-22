@@ -1,0 +1,15 @@
+{
+  "source": "c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15",
+  "run": 51178303227,
+  "job": 158065830539,
+  "artifact": 17598237722,
+  "sha256": "befc5a121927fb4464868d6977832274f388126a080636c94a68aca4ef4c1b32",
+  "size": 1414,
+  "blob": "403cb6fa1e3bdbc4e47825d0fe5085bb2ecc2b12",
+  "innerChecksums": 4,
+  "crcVerified": true,
+  "postgres": 4,
+  "node": 3,
+  "backendBuild": "passed",
+  "publication": "passed"
+}

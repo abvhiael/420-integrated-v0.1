@@ -1,0 +1,153 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 158065830539,
+      "run_id": 51178303227,
+      "workflow_name": "SS-12 focused Creator Studio application and publication",
+      "head_branch": "feature/smoke-signals-ss12",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51178303227",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAkzXUqiw",
+      "head_sha": "c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/158065830539",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51178303227/job/158065830539",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-22T21:47:17Z",
+      "started_at": "2026-12-22T21:47:19Z",
+      "completed_at": "2026-12-22T21:48:52Z",
+      "name": "studio",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-22T21:47:20Z",
+          "completed_at": "2026-12-22T21:47:22Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-22T21:47:22Z",
+          "completed_at": "2026-12-22T21:47:37Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-22T21:47:37Z",
+          "completed_at": "2026-12-22T21:48:11Z"
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-22T21:48:11Z",
+          "completed_at": "2026-12-22T21:48:21Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-22T21:48:21Z",
+          "completed_at": "2026-12-22T21:48:22Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-22T21:48:22Z",
+          "completed_at": "2026-12-22T21:48:22Z"
+        },
+        {
+          "name": "Qualify corrected Studio PostgreSQL and changed grants",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-22T21:48:22Z",
+          "completed_at": "2026-12-22T21:48:38Z"
+        },
+        {
+          "name": "Verify only affected Studio module and publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-22T21:48:38Z",
+          "completed_at": "2026-12-22T21:48:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-22T21:48:42Z",
+          "completed_at": "2026-12-22T21:48:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-22T21:48:44Z",
+          "completed_at": "2026-12-22T21:48:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-22T21:48:44Z",
+          "completed_at": "2026-12-22T21:48:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-22T21:48:44Z",
+          "completed_at": "2026-12-22T21:48:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-22T21:48:44Z",
+          "completed_at": "2026-12-22T21:48:44Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-22T21:48:44Z",
+          "completed_at": "2026-12-22T21:48:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-22T21:48:50Z",
+          "completed_at": "2026-12-22T21:48:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/158065830539",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000218102,
+      "runner_name": "GitHub Actions 1000218102",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

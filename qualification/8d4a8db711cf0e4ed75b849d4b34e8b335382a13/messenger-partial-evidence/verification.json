@@ -1,0 +1,28 @@
+{
+  "source": "8d4a8db711cf0e4ed75b849d4b34e8b335382a13",
+  "run": 50992656349,
+  "job": 157426631530,
+  "conclusion": "partial",
+  "successful_steps": [
+    "Set up job",
+    "Initialize containers",
+    "Run actions/checkout@v4",
+    "Run actions/setup-go@v5",
+    "Run actions/setup-python@v5",
+    "Run actions/setup-node@v4",
+    "Qualify Messenger app policy, runtime grants and build",
+    "Post Run actions/checkout@v4",
+    "Stop containers",
+    "Complete job"
+  ],
+  "passing_lines": [
+    "2026-12-22T06:42:47.3197769Z --- PASS: TestSS08MessengerPrivacy (0.10s)",
+    "2026-12-22T06:42:47.3750152Z --- PASS: TestSS04RestrictedRuntimeGrants (0.05s)",
+    "2026-12-22T06:42:47.3766052Z ok  \tgithub.com/420integrated/420-integrated/services/smoke-signals\t0.163s",
+    "2026-12-22T06:42:48.6407428Z # pass 1",
+    "2026-12-22T06:42:48.6408032Z # fail 0",
+    "2026-12-22T06:43:12.6541423Z Local registry and Messenger EVM assertions passed"
+  ],
+  "remaining_failure": "SS-08 fixture deleted temporary database on import; no full run success or original artifact claimed",
+  "archive_method": "Original decoded job log and GitHub receipts independently read back."
+}

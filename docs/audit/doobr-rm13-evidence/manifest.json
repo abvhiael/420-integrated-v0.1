@@ -1,6 +1,6 @@
 {
   "schema": "doobr-rm13-qualification/v1",
-  "status": "ALL_QUALIFICATIONS_PASS_BINARY_ARCHIVAL_PENDING",
+  "status": "REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE",
   "baseline": "20cf9fec11d6478888ec67823bfa0955d9c5687e",
   "backend_candidate": "19fc93fb2761285a1aa88fb3fc3b18d5f9115e72",
   "platform_candidate": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44",
@@ -587,7 +587,18 @@
     "paths": 33,
     "pin_overlap": []
   },
-  "pending_verified_archives": [
+  "pending_verified_archives": [],
+  "qualification": {
+    "backend_tests": 31,
+    "android_instrumentation_tests": 3,
+    "ios_simulator_phases": 2,
+    "android_release_byte_identical": true,
+    "android_release_sha256": "0b4fb649c3241cc0eaf740fb434622d83163fb3a125d9efe19adc340adb59058",
+    "ios_release_payload_identical": true,
+    "ios_executable_sha256": "86e28b5108753213e3ae848487f926f1080e47146053967f5faaf9c60edee9da",
+    "external": "Physical-device attestation, approved external identity ingress, actual APNs/FCM acceptance, production signing and live deployment remain under existing operational gates."
+  },
+  "artifacts": [
     {
       "path": "docs/audit/doobr-rm13-evidence/android-original-17512459477.zip",
       "artifact_id": 17512459477,
@@ -607,14 +618,13 @@
       "source_commit": "969a0ec215bacc1bbdb3b517a4be0fc7e4973f44"
     }
   ],
-  "qualification": {
-    "backend_tests": 31,
-    "android_instrumentation_tests": 3,
-    "ios_simulator_phases": 2,
-    "android_release_byte_identical": true,
-    "android_release_sha256": "0b4fb649c3241cc0eaf740fb434622d83163fb3a125d9efe19adc340adb59058",
-    "ios_release_payload_identical": true,
-    "ios_executable_sha256": "86e28b5108753213e3ae848487f926f1080e47146053967f5faaf9c60edee9da",
-    "external": "Physical-device attestation, approved external identity ingress, actual APNs/FCM acceptance, production signing and live deployment remain under existing operational gates."
+  "archive_verification": {
+    "archives": 2,
+    "internal_sha256_checks": 26,
+    "original_bytes_preserved": true,
+    "independent_pretransfer_download_verified": true,
+    "source_pins_verified": 112,
+    "job_logs_verified": 5,
+    "qualification_reruns": 0
   }
 }

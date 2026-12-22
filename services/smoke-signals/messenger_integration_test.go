@@ -11,5 +11,5 @@ func TestSS08MessengerPrivacy(t *testing.T){
  check:=func(actor,peer,id,op string,want bool){t.Helper();ok,e:=messageAllowed(ctx,db,messageApproval{messageScope{actor,peer,id},op});if e!=nil||ok!=want{t.Fatal(op,ok,e)}}
  check(a,b,id,"request",true);check(a,b,id,"accept",false);check(c,b,id,"keys",false);check(a,a,"device","register",true);check(a,b,"device","register",false)
  if _,e=db.Exec("UPDATE smoke_signals.dm_contexts SET state='requested' WHERE id=$1",id);e!=nil{t.Fatal(e)}
- check(b,a,id,"accept",true);ss05Apply(t,db,b,"block",ss05Handle(a),"");check(a,b,id,"send",false);check(b,a,id,"inbox",false)
+ check(b,a,id,"accept",true);ss05Apply(t,db,b,"block",ss05Handle(a),"","");check(a,b,id,"send",false);check(b,a,id,"inbox",false)
 }

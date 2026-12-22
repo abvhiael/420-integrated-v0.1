@@ -40,12 +40,12 @@ func main(){
   if strings.HasPrefix(r.URL.Path,"/api/")||strings.HasPrefix(r.URL.Path,gateway.APIPath){h.ServeHTTP(w,r);return}
   if r.Method!="GET"&&r.Method!="HEAD"{http.Error(w,"Method Not Allowed",405);return}
   if r.URL.Path!="/"&&(strings.HasSuffix(r.URL.Path,"/")||strings.Contains(r.URL.Path,"..")||r.URL.RawPath!=""){http.NotFound(w,r);return}
-  w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+  w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
   w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Cache-Control","no-store");fs.ServeHTTP(w,r)
  })
  l,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
  go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);done()}}()
  go func(){for {c,done:=context.WithTimeout(context.Background(),15*time.Second);if _,err:=ss.RunScheduled(c,d,50);err!=nil{log.Print("publication scheduler unavailable")};done();time.Sleep(10*time.Second)}}()
- server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:20*time.Second,MaxHeaderBytes:16384}
+ server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:45*time.Second,MaxHeaderBytes:16384}
  log.Fatal(server.Serve(l))
 }

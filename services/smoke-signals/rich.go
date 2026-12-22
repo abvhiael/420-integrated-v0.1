@@ -61,9 +61,9 @@ func(h *Handler) richView(ctx context.Context,viewer,id string)(RichView,error){
  tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead,ReadOnly:true});if e!=nil{return out,e};defer tx.Rollback()
  var published *time.Time
  e=tx.QueryRowContext(ctx,`SELECT COALESCE(c.title,''),COALESCE(c.article,''),COALESCE(c.warning,''),COALESCE(c.poll_options,'{}'),COALESCE(c.poll_seconds,0),p.published_at,
- COALESCE(p.state='published' AND clock_timestamp()<p.published_at+make_interval(secs=>c.poll_seconds),false)
+ COALESCE(cardinality(c.poll_options)>=2 AND p.state='published' AND clock_timestamp()<p.published_at+make_interval(secs=>c.poll_seconds),false)
  FROM smoke_signals.publications p LEFT JOIN smoke_signals.rich_content c ON c.publication_id=p.id WHERE p.id=$1 AND `+richVisible,id,viewer).Scan(&out.Title,&out.Article,&out.Warning,pq.Array(&out.PollOptions),&out.PollSeconds,&published,&out.PollOpen);if e!=nil{return out,e}
- rows,e:=tx.QueryContext(ctx,"SELECT u.id::text,CASE WHEN content IS NOT NULL AND mime IN ('image/jpeg','image/png') THEN 'image/png' ELSE mime END,alt,expected_size,CASE WHEN content IS NULL THEN octet_length(received) ELSE expected_size END,content IS NOT NULL,COALESCE(content_sha,'') FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE p.id=$1 AND (u.content IS NOT NULL OR p.author=$2 AND p.state='draft') ORDER BY u.created_at,u.id",id,viewer);if e!=nil{return out,e}
+ rows,e:=tx.QueryContext(ctx,"SELECT u.id::text,CASE WHEN content IS NOT NULL AND mime IN ('image/jpeg','image/png') THEN 'image/png' ELSE mime END,alt,expected_size,CASE WHEN content IS NULL THEN octet_length(received) ELSE expected_size END,content IS NOT NULL,CASE WHEN content IS NULL THEN expected_sha ELSE COALESCE(content_sha,'') END FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE p.id=$1 AND (u.content IS NOT NULL OR p.author=$2 AND p.state='draft') ORDER BY u.created_at,u.id",id,viewer);if e!=nil{return out,e}
  for rows.Next(){var a Attachment;if e=rows.Scan(&a.ID,&a.MIME,&a.Alt,&a.Size,&a.Offset,&a.Ready,&a.SHA256);e!=nil{rows.Close();return out,e};out.Attachments=append(out.Attachments,a)};e=rows.Err();rows.Close();if e!=nil{return out,e}
  out.PollCounts=make([]int64,len(out.PollOptions));if published!=nil&&len(out.PollOptions)>0{
  rows,e=tx.QueryContext(ctx,"SELECT choice,count(*) FROM smoke_signals.poll_votes WHERE publication_id=$1 AND smoke_signals.can_view_published(publication_id,voter) GROUP BY choice",id);if e!=nil{return out,e}
@@ -82,8 +82,15 @@ func(h *Handler) vote(ctx context.Context,viewer,id string,choice int)error{
  if errors.Is(e,sql.ErrNoRows){return ErrSignalForbidden};if e!=nil{return e};if choice>=n{return ErrSignalInput}
  res,e:=tx.ExecContext(ctx,"INSERT INTO smoke_signals.poll_votes(publication_id,voter,choice) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",id,viewer,choice);if e!=nil{return e};count,e:=res.RowsAffected();if e!=nil{return e};if count!=1{return ErrSignalConflict};return tx.Commit()
 }
-func richReadyToPublish(ctx context.Context,tx *sql.Tx,id string)(bool,error){
- var ok bool;e:=tx.QueryRowContext(ctx,"SELECT NOT EXISTS(SELECT 1 FROM smoke_signals.rich_uploads WHERE publication_id=$1 AND content IS NULL)",id).Scan(&ok);return ok,e
+func richReadyToPublish(ctx context.Context,tx *sql.Tx,id string,parts []string)(bool,error){
+ if !validParts(parts,true){return false,nil}
+ textOK:=validParts(parts,false)
+ if !textOK&&len(parts)!=1{return false,nil}
+ var ok bool
+ e:=tx.QueryRowContext(ctx,`SELECT NOT EXISTS(SELECT 1 FROM smoke_signals.rich_uploads WHERE publication_id=$1 AND content IS NULL)
+ AND ($2 OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads WHERE publication_id=$1 AND content IS NOT NULL)
+ OR EXISTS(SELECT 1 FROM smoke_signals.rich_content WHERE publication_id=$1 AND (length(btrim(article))>0 OR cardinality(poll_options)>=2)))`,id,textOK).Scan(&ok)
+ return ok,e
 }
 func PurgeRichUploads(ctx context.Context,db *sql.DB)error{
  _,e:=db.ExecContext(ctx,"DELETE FROM smoke_signals.rich_uploads WHERE content IS NULL AND created_at<clock_timestamp()-interval '24 hours'");return e

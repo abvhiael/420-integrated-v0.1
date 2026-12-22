@@ -1,3 +1,4 @@
+import {mountRich,richPreview} from "./rich.mjs";
 const ORIGIN="https://smokesignals.420integrated.org",ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const root=document.getElementById("publishing-content"),status=document.getElementById("publishing-status");
 let epoch=0,busy=false,owner=false,offset=0;
@@ -43,6 +44,7 @@ function card(s,detail=false,selected=0){
   if(detail&&owner&&s.state==="published")section.append(link("Reply to part "+part.number,"#/reply/"+s.id+"/"+part.number));
   a.append(section);
  }
+ if(!detail)richPreview(a,s);
  if(!detail)a.append(link(s.mine?"Open signal or draft":"Open conversation",pathFor(s)));
  return a;
 }
@@ -147,6 +149,7 @@ async function render(){
    const s=await api("signals/"+id);if(!currentView(ticket,viewHash))return;if(part&&!s.parts.some(x=>x.number===Number(part)))throw Error("Signal part unavailable");
    root.append(card(s,true,Number(part||0)));
    if(s.mine&&owner){editor(s);actions(s);}
+   await mountRich(root,s,{owner,current:()=>currentView(ticket,viewHash),perform:fn=>void perform(fn,ticket,viewHash),render,message});if(!currentView(ticket,viewHash))return;syncBusy();
    if(s.state==="published")await socialActions(s,ticket,viewHash);if(!currentView(ticket,viewHash))return;
    if(s.state==="published"){
     try{const replies=await api("signals/"+id+"/replies?limit=30");if(!currentView(ticket,viewHash))return;const sec=node("section");sec.append(node("h2","Replies"));for(const r of replies)sec.append(card(r));if(!replies.length)sec.append(node("p","No visible replies yet."));root.append(sec);}

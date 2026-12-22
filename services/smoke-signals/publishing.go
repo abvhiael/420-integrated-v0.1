@@ -213,12 +213,13 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
   if s.Revision!=c.Revision||s.State=="deleted"{return Signal{},ErrSignalConflict}
   switch c.Action{
   case "edit":
-   if (s.State=="published"||s.State=="scheduled")&&!validParts(c.Parts,false)||s.State=="published"&&len(c.Parts)!=len(s.raw){return Signal{},ErrSignalInput}
+   if s.State=="published"&&len(c.Parts)!=len(s.raw){return Signal{},ErrSignalInput}
+   if s.State=="published"||s.State=="scheduled"{ok,e:=richReadyToPublish(ctx,tx,id,c.Parts);if e!=nil{return Signal{},e};if !ok{return Signal{},ErrSignalInput}}
    if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.publications SET parts=$2,audience=$3,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1",id,pq.Array(c.Parts),c.Audience);e!=nil{return Signal{},e}
    kind="edited"
   case "publish","schedule":
-   if s.State!="draft"||!validParts(s.raw,false){return Signal{},ErrSignalConflict}
-   ready,e:=richReadyToPublish(ctx,tx,id);if e!=nil{return Signal{},e};if !ready{return Signal{},ErrSignalConflict}
+   if s.State!="draft"{return Signal{},ErrSignalConflict}
+   ready,e:=richReadyToPublish(ctx,tx,id,s.raw);if e!=nil{return Signal{},e};if !ready{return Signal{},ErrSignalConflict}
    if _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);e!=nil{return Signal{},e};if e=quoteVisible(ctx,tx,s.QuoteID,author);e!=nil{return Signal{},e}
    if c.Action=="schedule"{
     var valid bool
@@ -297,8 +298,8 @@ func publishDue(ctx context.Context,db *sql.DB,id,author string)(bool,error){
  s,e:=readSignal(tx.QueryRowContext(ctx,"SELECT "+signalColumns+signalFrom+" WHERE p.id=$1 AND p.author=$2 AND p.state='scheduled' AND p.scheduled_at<=clock_timestamp() FOR UPDATE OF p",id,author),author)
  if errors.Is(e,sql.ErrNoRows){return false,nil};if e!=nil{return false,e}
  _,e=parentVisible(ctx,tx,s.ParentID,s.ParentPart,author);if e==nil{e=quoteVisible(ctx,tx,s.QuoteID,author)}
- ready,re:=richReadyToPublish(ctx,tx,id);if re!=nil{return false,re}
- blocked:=status!="active"||errors.Is(e,ErrSignalForbidden)||!validParts(s.raw,false)||!ready
+ ready,re:=richReadyToPublish(ctx,tx,id,s.raw);if re!=nil{return false,re}
+ blocked:=status!="active"||errors.Is(e,ErrSignalForbidden)||!ready
  if e!=nil&&!errors.Is(e,ErrSignalForbidden){return false,e}
  kind:="published";q:="UPDATE smoke_signals.publications SET state='published',scheduled_at=NULL,published_at=clock_timestamp(),revision=revision+1,updated_at=clock_timestamp() WHERE id=$1"
  if blocked{kind="schedule_blocked";q="UPDATE smoke_signals.publications SET state='draft',scheduled_at=NULL,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1"}

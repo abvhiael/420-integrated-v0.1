@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: frozen points schedule and zero-sum settlement across all eligible seats and faan
+ok 1 - frozen points schedule and zero-sum settlement across all eligible seats and faan
+  ---
+  duration_ms: 1.886705
+  type: 'test'
+  ...
+# Subtest: mixed-chows-pungs
+ok 2 - mixed-chows-pungs
+  ---
+  duration_ms: 2.301146
+  type: 'test'
+  ...
+# Subtest: all-chow-three-suits
+ok 3 - all-chow-three-suits
+  ---
+  duration_ms: 0.718595
+  type: 'test'
+  ...
+# Subtest: open-all-pungs-dual-wind
+ok 4 - open-all-pungs-dual-wind
+  ---
+  duration_ms: 0.741929
+  type: 'test'
+  ...
+# Subtest: half-flush
+ok 5 - half-flush
+  ---
+  duration_ms: 1.591194
+  type: 'test'
+  ...
+# Subtest: full-flush
+ok 6 - full-flush
+  ---
+  duration_ms: 2.630614
+  type: 'test'
+  ...
+# Subtest: two-dragons
+ok 7 - two-dragons
+  ---
+  duration_ms: 0.766947
+  type: 'test'
+  ...
+# Subtest: separate-seat-round-winds
+ok 8 - separate-seat-round-winds
+  ---
+  duration_ms: 0.626712
+  type: 'test'
+  ...
+# Subtest: irrelevant-wind-set
+ok 9 - irrelevant-wind-set
+  ---
+  duration_ms: 1.030404
+  type: 'test'
+  ...
+# Subtest: mixed-terminals-open
+ok 10 - mixed-terminals-open
+  ---
+  duration_ms: 0.913832
+  type: 'test'
+  ...
+# Subtest: terminal-only-exclusive
+ok 11 - terminal-only-exclusive
+  ---
+  duration_ms: 0.39651
+  type: 'test'
+  ...
+# Subtest: honour-only-exclusive
+ok 12 - honour-only-exclusive
+  ---
+  duration_ms: 0.160855
+  type: 'test'
+  ...
+# Subtest: self-draw
+ok 13 - self-draw
+  ---
+  duration_ms: 0.155201
+  type: 'test'
+  ...
+# Subtest: last-live-draw
+ok 14 - last-live-draw
+  ---
+  duration_ms: 0.142554
+  type: 'test'
+  ...
+# Subtest: last-discard-no-bonus
+ok 15 - last-discard-no-bonus
+  ---
+  duration_ms: 0.173046
+  type: 'test'
+  ...
+# Subtest: concealed-kong-discard
+ok 16 - concealed-kong-discard
+  ---
+  duration_ms: 0.128517
+  type: 'test'
+  ...
+# Subtest: exposed-kong-self
+ok 17 - exposed-kong-self
+  ---
+  duration_ms: 0.39806
+  type: 'test'
+  ...
+# Subtest: concealed-kong-replacement-last
+ok 18 - concealed-kong-replacement-last
+  ---
+  duration_ms: 0.130111
+  type: 'test'
+  ...
+# Subtest: added-kong-concealment
+ok 19 - added-kong-concealment
+  ---
+  duration_ms: 0.109329
+  type: 'test'
+  ...
+# Subtest: double-kong-replaces-single
+ok 20 - double-kong-replaces-single
+  ---
+  duration_ms: 0.338155
+  type: 'test'
+  ...
+# Subtest: rob-added-kong
+ok 21 - rob-added-kong
+  ---
+  duration_ms: 0.228118
+  type: 'test'
+  ...
+# Subtest: own-flower-season
+ok 22 - own-flower-season
+  ---
+  duration_ms: 0.217027
+  type: 'test'
+  ...
+# Subtest: seat-dependent-flower-season
+ok 23 - seat-dependent-flower-season
+  ---
+  duration_ms: 0.139079
+  type: 'test'
+  ...
+# Subtest: foreign-flower-below-minimum
+ok 24 - foreign-flower-below-minimum
+  ---
+  duration_ms: 0.159934
+  type: 'test'
+  ...
+# Subtest: all-flowers-replace-own
+ok 25 - all-flowers-replace-own
+  ---
+  duration_ms: 0.331449
+  type: 'test'
+  ...
+# Subtest: all-seasons-replace-own
+ok 26 - all-seasons-replace-own
+  ---
+  duration_ms: 0.136385
+  type: 'test'
+  ...
+# Subtest: cannabis-1
+ok 27 - cannabis-1
+  ---
+  duration_ms: 0.125052
+  type: 'test'
+  ...
+# Subtest: cannabis-2
+ok 28 - cannabis-2
+  ---
+  duration_ms: 0.123946
+  type: 'test'
+  ...
+# Subtest: cannabis-3
+ok 29 - cannabis-3
+  ---
+  duration_ms: 0.13007
+  type: 'test'
+  ...
+# Subtest: cannabis-4
+ok 30 - cannabis-4
+  ---
+  duration_ms: 0.260294
+  type: 'test'
+  ...
+# Subtest: cannabis-with-traditional
+ok 31 - cannabis-with-traditional
+  ---
+  duration_ms: 0.489748
+  type: 'test'
+  ...
+# Subtest: ambiguous-chows-beat-mixed
+ok 32 - ambiguous-chows-beat-mixed
+  ---
+  duration_ms: 0.310851
+  type: 'test'
+  ...
+# Subtest: ambiguous-pungs-beat-mixed
+ok 33 - ambiguous-pungs-beat-mixed
+  ---
+  duration_ms: 0.445427
+  type: 'test'
+  ...
+# Subtest: ambiguous-seven-pairs-overlap
+ok 34 - ambiguous-seven-pairs-overlap
+  ---
+  duration_ms: 0.7477
+  type: 'test'
+  ...
+# Subtest: fixed-limit-overrides-conventional
+ok 35 - fixed-limit-overrides-conventional
+  ---
+  duration_ms: 0.258094
+  type: 'test'
+  ...
+# Subtest: three-faan-minimum-open-chow
+ok 36 - three-faan-minimum-open-chow
+  ---
+  duration_ms: 0.139577
+  type: 'test'
+  ...
+# Subtest: two-faan-invalid
+ok 37 - two-faan-invalid
+  ---
+  duration_ms: 0.241971
+  type: 'test'
+  ...
+# Subtest: invalid-four-sets-shape
+ok 38 - invalid-four-sets-shape
+  ---
+  duration_ms: 0.115407
+  type: 'test'
+  ...
+# Subtest: ordinary-with-four-kongs-pair
+ok 39 - ordinary-with-four-kongs-pair
+  ---
+  duration_ms: 0.185345
+  type: 'test'
+  ...
+# Subtest: duplicate-physical-id
+ok 40 - duplicate-physical-id
+  ---
+  duration_ms: 0.182528
+  type: 'test'
+  ...
+# Subtest: bonus-as-ordinary
+ok 41 - bonus-as-ordinary
+  ---
+  duration_ms: 0.049032
+  type: 'test'
+  ...
+# Subtest: ordinary-as-bonus
+ok 42 - ordinary-as-bonus
+  ---
+  duration_ms: 0.036585
+  type: 'test'
+  ...
+# Subtest: unknown-physical-id
+ok 43 - unknown-physical-id
+  ---
+  duration_ms: 0.056508
+  type: 'test'
+  ...
+# Subtest: invalid-declared-chow
+ok 44 - invalid-declared-chow
+  ---
+  duration_ms: 0.04403
+  type: 'test'
+  ...
+# Subtest: invalid-declared-pung
+ok 45 - invalid-declared-pung
+  ---
+  duration_ms: 0.038935
+  type: 'test'
+  ...
+# Subtest: unknown-meld-kind
+ok 46 - unknown-meld-kind
+  ---
+  duration_ms: 0.036087
+  type: 'test'
+  ...
+# Subtest: wrong-kong-length
+ok 47 - wrong-kong-length
+  ---
+  duration_ms: 0.054123
+  type: 'test'
+  ...
+# Subtest: duplicate-bonus
+ok 48 - duplicate-bonus
+  ---
+  duration_ms: 0.034739
+  type: 'test'
+  ...
+# Subtest: invalid-event-chain
+ok 49 - invalid-event-chain
+  ---
+  duration_ms: 0.030217
+  type: 'test'
+  ...
+# Subtest: independent decomposition oracle on deterministic generated hands and near-misses
+ok 50 - independent decomposition oracle on deterministic generated hands and near-misses
+  ---
+  duration_ms: 30.926904
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.73642

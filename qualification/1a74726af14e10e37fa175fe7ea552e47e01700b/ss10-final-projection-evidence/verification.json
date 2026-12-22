@@ -1,0 +1,10 @@
+{
+  "run": 51149307719,
+  "artifact": 17586381349,
+  "sha256": "5a5e8328bf3401e02eb75a8773a68088ed9df59d60bf10ae9c1e9bee5bf7ec77",
+  "source": "1a74726af14e10e37fa175fe7ea552e47e01700b",
+  "size": 1575,
+  "checksums": 5,
+  "projectionPassed": true,
+  "retainedWalletRun": 51148662214
+}

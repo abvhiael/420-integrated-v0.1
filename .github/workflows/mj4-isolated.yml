@@ -1,5 +1,10 @@
 name: MJ-4 isolated local gameplay and illustrated rules
 on:
+  push:
+    branches:
+      - 'qualification/mj4-isolated-20261222'
+    paths:
+      - '.github/workflows/mj4-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

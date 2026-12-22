@@ -51,12 +51,14 @@ export function enumerateWinningShapes(hand,melds=[]){
  validateTiles(hand,melds,[]);
  return shapes(hand,melds).map(sh=>({kind:sh.kind,pair:sh.pair<0?null:ordinary[sh.pair],sets:sh.sets.map(m=>({kind:m.kind,face:ordinary[m.i],open:m.open})),key:shapeKey(sh)}));
 }
-export function scoreHand({hand,melds=[],bonuses=[],winningId,mode,seatWind,roundWind,opening=false,earthly=false,last=false,kongChain=0}){
+function evaluateScore({hand,melds=[],bonuses=[],winningId,mode,seatWind,roundWind,opening=false,earthly=false,last=false,kongChain=0},matched){
  if(!['self','discard','rob','flowers'].includes(mode)||!WINDS.includes(seatWind)||!WINDS.includes(roundWind)||![opening,earthly,last].every(x=>typeof x==='boolean')||!Number.isInteger(kongChain)||kongChain<0||kongChain>4)fail();
  validateTiles(hand,melds,bonuses);
  const b=bonuses.map(face),flowers=FLOWERS.every(x=>b.includes(x)),seasons=SEASONS.every(x=>b.includes(x));
  if(b.some(x=>!FLOWERS.includes(x)&&!SEASONS.includes(x)&&!CANNABIS.includes(x)))fail();
- if(mode==='flowers')return flowers&&seasons?{faan:13,points:3840,awards:['great-flowers'],matchedLimits:['great-flowers']}:null;
+ if(mode==='flowers'){if(!flowers||!seasons)return null;matched.add('great-flowers');return {faan:13,points:3840,awards:['great-flowers'],matchedLimits:['great-flowers']};}
+ // The eighth traditional bonus terminates the hand before an ordinary win.
+ if(flowers&&seasons)return null;
  if(!hand.includes(winningId))return null;
  const options=shapes(hand,melds);if(!options.length)return null;
  const allOrd=[...hand,...melds.flatMap(m=>m.ids)].map(id=>idx.get(face(id)));
@@ -68,9 +70,9 @@ export function scoreHand({hand,melds=[],bonuses=[],winningId,mode,seatWind,roun
  if(mode==='rob')event.push(['robbing-added-kong',1]);
  let decomposition=shapeKey(options[0]);
  function add(category,aw){const faan=Math.min(13,aw.reduce((n,x)=>n+x[1],0));if(faan>=3)wins.push({category,faan,points:points[faan],awards:aw.map(x=>x[0]).sort(),decomposition});}
- function limit(id){limits.add(id);add(2,[[id,13]]);}
- function exclusive(id){add(1,[[id,10],...event]);}
- if(opening&&mode==='self')limit('heavenly-hand');if(earthly&&mode==='discard')limit('earthly-hand');
+ function limit(id){matched.add(id);limits.add(id);add(2,[[id,13]]);}
+ function exclusive(id){matched.add(id);add(1,[[id,10],...event]);}
+ if(opening&&mode==='self'&&seatWind==='east'&&!melds.length&&!kongChain)limit('heavenly-hand');if(earthly&&mode==='discard'&&seatWind!=='east'&&!melds.length&&!kongChain)limit('earthly-hand');
  if(allOrd.every(i=>suit(i)===1)&&CANNABIS.every(x=>b.includes(x)))limit('green-goddess');
  if(allOrd.every(honour))exclusive('all-honours');if(allOrd.every(terminal))exclusive('all-terminals');
  if(melds.length===4&&melds.every(m=>m.ids.length===4))limit('four-kongs');
@@ -79,18 +81,18 @@ export function scoreHand({hand,melds=[],bonuses=[],winningId,mode,seatWind,roun
   decomposition=shapeKey(sh);
   if(sh.kind==='thirteen-orphans'){limit('thirteen-orphans');continue;}
   const aw=[...event],a=sh.sets,p=sh.pair,ts=a.filter(trip),drag=ts.filter(m=>m.i>=31),winds=ts.filter(m=>m.i>=27&&m.i<=30);
-  if(sh.kind==='seven-pairs')aw.push(['seven-pairs',4]);
+  if(sh.kind==='seven-pairs'){matched.add('seven-pairs');aw.push(['seven-pairs',4]);}
   if(sh.kind==='standard'){
    if(a.every(m=>m.kind==='chow'))aw.push(['all-chows',1]);
    if(ts.length===4)aw.push(['all-pungs',3]);
    if(allOrd.every(i=>terminal(i)||honour(i))&&hasHon&&allOrd.some(terminal))aw.push(['mixed-terminals',1]);
-   if(drag.length===3)aw.push(['three-great-scholars',8]);
-   else if(drag.length===2&&p>=31)aw.push(['little-three-dragons',5]);
+   if(drag.length===3){matched.add('three-great-scholars');aw.push(['three-great-scholars',8]);}
+   else if(drag.length===2&&p>=31){matched.add('little-three-dragons');aw.push(['little-three-dragons',5]);}
    else for(const m of drag)aw.push(['dragon-set',1]);
    if(winds.length===4)limit('great-four-winds');
-   if(winds.length===3&&p>=27&&p<=30)aw.push(['little-four-winds',6]);
+   if(winds.length===3&&p>=27&&p<=30){matched.add('little-four-winds');aw.push(['little-four-winds',6]);}
    else {if(winds.some(m=>m.i===27+WINDS.indexOf(seatWind)))aw.push(['seat-wind',1]);if(winds.some(m=>m.i===27+WINDS.indexOf(roundWind)))aw.push(['prevailing-wind',1]);}
-   if(ts.length===4&&a.every(m=>!m.open)&&(mode==='self'||p===wi))exclusive('hidden-treasure');
+   if(ts.length===4&&a.every(m=>!m.open)&&(mode==='self'||mode==='discard'&&p===wi))exclusive('hidden-treasure');
    for(const [d,s,n] of [[31,0,'ruby-dragon'],[32,1,'jade-dragon'],[33,2,'pearl-dragon']])if(ts.length===4&&ts.some(m=>m.i===d)&&ts.filter(m=>suit(m.i)===s).length===3&&suit(p)===s)limit(n);
   }
   if(suits.size===1)aw.push(hasHon?['half-flush',3]:['full-flush',7]);if(closed)aw.push(['concealed',1]);
@@ -102,6 +104,11 @@ export function scoreHand({hand,melds=[],bonuses=[],winningId,mode,seatWind,roun
  wins.sort((a,b)=>b.faan-a.faan||b.category-a.category||cmpText(a.awards.join(','),b.awards.join(','))||cmpText(a.decomposition,b.decomposition));
  if(!wins.length)return null;const {faan,points:pay,awards}=wins[0];return {faan,points:pay,awards,matchedLimits:[...limits].sort()};
 }
+// Preserve the established authoritative settlement result contract.
+export function scoreHand(context){return evaluateScore(context,new Set());}
+// Diagnostic recognition keeps every matching catalogue label, even if another
+// interpretation wins the frozen overlap comparison. It cannot settle points.
+export function recognizeSpecialHands(context){const matched=new Set(),score=evaluateScore(context,matched);return {score,matchedSpecialHands:[...matched].sort()};}
 export function settleWin(score,winner,payer=null){
  if(!score||!Number.isInteger(score.faan)||score.faan<3||score.faan>13||points[score.faan]!==score.points||!Number.isInteger(winner)||winner<0||winner>3||payer!==null&&(!Number.isInteger(payer)||payer<0||payer>3||payer===winner))fail();
  const p=score.points;return Array.from({length:4},(_,i)=>i===winner?(payer===null?3*p/2:p):payer===null?-p/2:i===payer?-p:0);

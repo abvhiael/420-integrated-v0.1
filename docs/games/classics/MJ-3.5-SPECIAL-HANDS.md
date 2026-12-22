@@ -1,0 +1,9 @@
+# MJ-3.5 — Traditional special hands
+
+**OPEN — implementation committed; qualification pending.**
+
+Normative authority: hong-kong-mahjong-bonggoggles-v1 revision 1.0.0, immutable blob d93a159a74e08ced2f2595b3838f1f449df022a3. The selected external reference was unavailable and the comparison-based frozen profile was expressly approved in MJ-3.1. No catalogue, faan, overlap or settlement rules are revised.
+
+The existing exhaustive structural evaluator accepts standard hands, seven distinct pairs, and thirteen orphans; Great Flowers is an immediate nonstructural win. Both scoring implementations now retain all matched special-hand labels independently of the winning score interpretation, without changing the authoritative settlement result contract or paying twice. Opening limit eligibility requires East for Heavenly Hand, non-East for Earthly Hand, no declarations or Kong chain, and the corresponding trusted win event. Hidden Treasure requires self-draw or a discard completing the pair, not the separately classified added-Kong robbery event. All eight traditional bonuses end the hand immediately and cannot be scored as a subsequent ordinary win.
+
+Qualification covers all eighteen frozen special hands, positive and negative predicates, exact award values/exclusions, overlapping limit precedence, all 27 Nine Gates suit/rank cases and all 13 Thirteen Orphans duplicate choices, and special-hand scoring parity across 101 fixed cases. Actual hand-engine transitions exercise immediate Great Flowers during initial deal and live draw plus post-opening Seven Pairs and Thirteen Orphans discard claims. The scoring change directly affects the previously qualified conventional scorer and hand reducer; run those dependent suites only. Existing 10 KiB JS scoring budget remains unchanged. MJ-3.2 wall-only evidence remains applicable. No UI, network service, production activation or deployment changes.

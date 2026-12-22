@@ -1,0 +1,96 @@
+name: SS-10 creator source, Wallet, canonical projection and notices only
+on:
+  push:
+    branches: ['feature/smoke-signals-ss10']
+    paths:
+      - 'services/smoke-signals/reward*.go'
+      - 'services/smoke-signals/rewards.sql'
+      - 'services/smoke-signals/profile.go'
+      - 'services/smoke-signals/notification_delivery.go'
+      - 'cmd/smoke-signals/**'
+      - 'smoke-signals/web/core/rewards*.mjs'
+      - 'smoke-signals/web/core/shell.mjs'
+      - 'smoke-signals/integrations/economics/review_original.py'
+      - 'smoke-signals/integrations/economics/test_review_original.py'
+      - 'smoke-signals/integrations/economics/SS10ProjectionFixture.sol'
+      - '.github/workflows/ss10-application-rewards.yml'
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Creator review source and Wallet intent qualification
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss10-app"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS10RewardSource|TestSS04RestrictedRuntimeGrants)$' | tee "$d/source-test.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          node --test smoke-signals/web/core/rewards.test.mjs | tee "$d/wallet.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          (cd smoke-signals/integrations/economics && python3 -m unittest -v test_review_original) 2>&1 | tee "$d/reviewer.txt"
+      - name: Deploy isolated actual EVM and qualify canonical projection with Notifications
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss10-app"
+          export SS10_ROOT="$RUNNER_TEMP/ss10-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SS10_ROOT"]);dst.mkdir()
+          queue=[src/"smoke-signals/integrations/economics/SS10ProjectionFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="smoke-signals/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          export SS10_ANVIL_RPC=http://127.0.0.1:8545
+          # Published Anvil development key, used solely on this disposable chain.
+          export SS10_TEST_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss10-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SS10_ANVIL_RPC" && break; sleep 1; done
+          forge create --root "$SS10_ROOT" --rpc-url "$SS10_ANVIL_RPC" --private-key "$SS10_TEST_KEY" --broadcast --json --value 0.05ether smoke-signals/integrations/economics/SS10ProjectionFixture.sol:SS10ProjectionFixture > "$d/deployment.json"
+          export SS10_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
+          cast rpc --rpc-url "$SS10_ANVIL_RPC" anvil_mine 0x45
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS10ActualChainProjectionAndNotices$' | tee "$d/projection.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum source-test.txt wallet.txt reviewer.txt deployment.json projection.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss10-application-evidence
+          path: ${{ runner.temp }}/ss10-app
+          if-no-files-found: error

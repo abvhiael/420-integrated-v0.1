@@ -72,7 +72,7 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
  cfg:=ss.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),SubjectKey:bytes.Repeat([]byte{8},32),EngagementKey:bytes.Repeat([]byte{7},32),Identity:db}
  id,policy:=read("campaign","bytes32"),read("policy","bytes32")
  cfg.Creative=[]ss.SponsoredCreative{{ID:id,Policy:policy,Title:"Approved fixture creative",Body:"Static reviewed text only",SponsorLabel:"Local sponsor"}}
- var genesis struct{Hash string};if e=json.Unmarshal([]byte(cast("block","0","--rpc-url",rpcURL,"--json")),&genesis);e!=nil||len(genesis.Hash)!=66{t.Fatal("genesis",e)};cfg.GenesisHash=strings.ToLower(genesis.Hash)
+ var genesis struct{Hash string};if e=json.Unmarshal([]byte(cast("rpc","--rpc-url",rpcURL,"eth_getBlockByNumber","0x0","false")),&genesis);e!=nil||len(genesis.Hash)!=66{t.Fatal("genesis",e)};cfg.GenesisHash=strings.ToLower(genesis.Hash)
  for _,address:=range []string{cfg.Campaigns,cfg.Treasury,cfg.Proofs,cfg.Consent,cfg.Rewards,cfg.Verifier}{raw:=cast("code","--rpc-url",rpcURL,address);v,e:=hex.DecodeString(strings.TrimPrefix(raw,"0x"));if e!=nil||len(v)==0{t.Fatal("code",e)};digest:=sha256.Sum256(v);cfg.CodeSHA256[address]=hex.EncodeToString(digest[:])}
  var outage atomic.Bool
  proxy:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){

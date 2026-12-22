@@ -1,0 +1,144 @@
+2026-12-22T01:01:34.6336043Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:01:34.6338646Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm08_discovery.Database.test_12_signed_coarse_projection_and_real_expiry doobr.storage.tests.test_rm08_discovery.Database.test_13_small_cohort_revoked_actor_and_stale_eligibility doobr.storage.tests.test_rm08_discovery.Database.test_14_independent_signed_policy_denials doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector[0m
+2026-12-22T01:01:34.6340693Z [36;1m  python -m unittest discover -s doobr/storage/tests -p "test_${suite}.py" -v[0m
+2026-12-22T01:01:35.4062603Z test_12_signed_coarse_projection_and_real_expiry (doobr.storage.tests.test_rm08_discovery.Database.test_12_signed_coarse_projection_and_real_expiry) ... ok
+2026-12-22T01:01:35.5108747Z test_13_small_cohort_revoked_actor_and_stale_eligibility (doobr.storage.tests.test_rm08_discovery.Database.test_13_small_cohort_revoked_actor_and_stale_eligibility) ... ok
+2026-12-22T01:01:35.6877343Z test_14_independent_signed_policy_denials (doobr.storage.tests.test_rm08_discovery.Database.test_14_independent_signed_policy_denials) ... ok
+2026-12-22T01:01:35.7305705Z test_15_actual_wsgi_boundary_and_cross_language_vector (doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector) ... ok
+2026-12-22T01:01:35.7307249Z Ran 4 tests in 0.526s
+2026-12-22T01:01:35.7307640Z OK
+2026-12-22T01:01:35.8027787Z test_anonymity_floor_never_discloses_low_occupancy (test_region_presence.Cases.test_anonymity_floor_never_discloses_low_occupancy) ... ok
+2026-12-22T01:01:35.8028963Z test_capacity_and_policy_denial (test_region_presence.Cases.test_capacity_and_policy_denial) ... ok
+2026-12-22T01:01:35.8029564Z test_invalid_ttl (test_region_presence.Cases.test_invalid_ttl) ... ok
+2026-12-22T01:01:35.8030487Z test_safe_public_projection (test_region_presence.Cases.test_safe_public_projection) ... ok
+2026-12-22T01:01:35.8031250Z test_stale_replayed_future_and_duplicates (test_region_presence.Cases.test_stale_replayed_future_and_duplicates) ... ok
+2026-12-22T01:01:35.8032487Z Ran 5 tests in 0.001s
+2026-12-22T01:01:35.8032843Z OK
+2026-12-22T01:01:35.8525258Z test_authentic_ingestion (test_presence_service.Tests.test_authentic_ingestion) ... ok
+2026-12-22T01:01:35.8526320Z test_travel_maps_strict_schema (test_presence_service.Tests.test_travel_maps_strict_schema) ... ok
+2026-12-22T01:01:35.8527778Z Ran 2 tests in 0.000s
+2026-12-22T01:01:35.8528125Z OK
+2026-12-22T01:01:35.8967151Z test_denial_branches (test_travel_card.TravelCardTests.test_denial_branches) ... ok
+2026-12-22T01:01:35.8968071Z test_link_denial_and_checkout (test_travel_card.TravelCardTests.test_link_denial_and_checkout) ... ok
+2026-12-22T01:01:35.8968602Z test_minimal_read_only_card (test_travel_card.TravelCardTests.test_minimal_read_only_card) ... ok
+2026-12-22T01:01:35.8969454Z Ran 3 tests in 0.000s
+2026-12-22T01:01:35.8969682Z OK
+2026-12-22T01:01:35.9738712Z test_canonical_positive (test_compliance_discovery_adapter.ComplianceTests.test_canonical_positive) ... ok
+2026-12-22T01:01:35.9749118Z test_denial_cases (test_compliance_discovery_adapter.ComplianceTests.test_denial_cases) ... ok
+2026-12-22T01:01:35.9750181Z test_location_search_fail_closed (test_compliance_discovery_adapter.ComplianceTests.test_location_search_fail_closed) ... ok
+2026-12-22T01:01:35.9753974Z test_private_projection_denied (test_compliance_discovery_adapter.ComplianceTests.test_private_projection_denied) ... ok
+2026-12-22T01:01:35.9756762Z test_revocation_and_outages (test_compliance_discovery_adapter.ComplianceTests.test_revocation_and_outages) ... ok
+2026-12-22T01:01:35.9757995Z Ran 5 tests in 0.002s
+2026-12-22T01:01:35.9758252Z OK
+2026-12-22T01:01:36.0930889Z test_actual_consumer_auth_session_and_database_projection (test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-22T01:01:36.0936253Z test_configuration_and_draining (test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-22T01:01:36.0943647Z test_consumer_handler_denial_and_tenant_pinning (test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-22T01:01:36.0948883Z test_disabled_and_private_isolation (test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-22T01:01:36.0952571Z test_event_contract (test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-22T01:01:36.0957285Z test_liveness_and_readiness (test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-22T01:01:36.0961591Z test_missing_bearer_and_unknown_route (test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-22T01:01:36.0967961Z test_openapi_routes (test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-22T01:01:36.0973263Z test_private_transport_denial_and_json_validation (test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-22T01:01:36.0975616Z test_public_no_claim_or_identity (test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-22T01:01:36.0980093Z test_replay_uses_real_handler_and_denies_revocation (test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-22T01:01:36.0985488Z test_worker_maintenance_only (test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-22T01:01:36.0986844Z Ran 12 tests in 0.008s
+2026-12-22T01:01:36.0987640Z OK
+2026-12-22T01:01:41.6914417Z ##[group]Run go test ./services/complianceauth -run '^(TestRM08|TestC051|TestC056|TestC057|TestRM06SignedDecisionAndWire)' -count=1 -v
+2026-12-22T01:01:41.6915518Z [36;1mgo test ./services/complianceauth -run '^(TestRM08|TestC051|TestC056|TestC057|TestRM06SignedDecisionAndWire)' -count=1 -v[0m
+2026-12-22T01:01:52.3424807Z --- PASS: TestC0510PayWalletBoundary (0.00s)
+2026-12-22T01:01:52.3436882Z --- PASS: TestC0512IntegrationLevel2Adversarial (0.00s)
+2026-12-22T01:01:52.3466127Z --- PASS: TestC051VersionedAPIAndSDKSecurity (0.00s)
+2026-12-22T01:01:52.3468681Z --- PASS: TestC056TravelSourcedPublicGuidance (0.00s)
+2026-12-22T01:01:52.3469584Z --- PASS: TestC057TravelPresencePrivacyExpiryAndSeparation (0.00s)
+2026-12-22T01:01:52.3474133Z --- PASS: TestRM06SignedDecisionAndWire (0.00s)
+2026-12-22T01:01:52.3482635Z --- PASS: TestRM08RegionalApprovalWireAndDenials (0.00s)
+2026-12-22T01:01:52.3483133Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/outage (0.00s)
+2026-12-22T01:01:52.3483587Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/binding (0.00s)
+2026-12-22T01:01:52.3484394Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/small (0.00s)
+2026-12-22T01:01:52.3484906Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/exact (0.00s)
+2026-12-22T01:01:52.3485425Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/revoked (0.00s)
+2026-12-22T01:01:52.3486010Z     --- PASS: TestRM08RegionalApprovalWireAndDenials/changed (0.00s)
+2026-12-22T01:01:52.3486385Z PASS
+2026-12-22T01:01:52.3486777Z ok  	github.com/420integrated/420-integrated/services/complianceauth	0.009s
+2026-12-22T01:01:52.3728522Z ##[group]Run go test ./genesis/svc3/travelapp -run '^(TestRM08|TestGenesisTransactionMethodsAlwaysDisabled|TestDOOBRAudit3|TestDOOBRAudit7)' -count=1 -v
+2026-12-22T01:01:52.3729386Z [36;1mgo test ./genesis/svc3/travelapp -run '^(TestRM08|TestGenesisTransactionMethodsAlwaysDisabled|TestDOOBRAudit3|TestDOOBRAudit7)' -count=1 -v[0m
+2026-12-22T01:01:53.8231073Z --- PASS: TestGenesisTransactionMethodsAlwaysDisabled (0.00s)
+2026-12-22T01:01:53.8231669Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/reserve (0.00s)
+2026-12-22T01:01:53.8232327Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/quote (0.00s)
+2026-12-22T01:01:53.8233193Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/payment (0.00s)
+2026-12-22T01:01:53.8233841Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/escrow (0.00s)
+2026-12-22T01:01:53.8234549Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/cancellation-settlement (0.00s)
+2026-12-22T01:01:53.8235203Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/delivery (0.00s)
+2026-12-22T01:01:53.8235941Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/dynamic-price (0.00s)
+2026-12-22T01:01:53.8244453Z --- PASS: TestDOOBRAudit3BoundaryMatrix (0.00s)
+2026-12-22T01:01:53.8244852Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/valid-provider (0.00s)
+2026-12-22T01:01:53.8245423Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/valid-area (0.00s)
+2026-12-22T01:01:53.8246187Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/valid-window (0.00s)
+2026-12-22T01:01:53.8246664Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/valid-request (0.00s)
+2026-12-22T01:01:53.8247470Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/provider-version (0.00s)
+2026-12-22T01:01:53.8248072Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/provider-empty-identity (0.00s)
+2026-12-22T01:01:53.8248673Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/provider-control-character (0.00s)
+2026-12-22T01:01:53.8249195Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/service-area-privacy-newline (0.00s)
+2026-12-22T01:01:53.8249757Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/service-area-empty-region (0.00s)
+2026-12-22T01:01:53.8250263Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/window-zero-duration (0.00s)
+2026-12-22T01:01:53.8250700Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/window-reversed (0.00s)
+2026-12-22T01:01:53.8251176Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/window-over-366-days (0.00s)
+2026-12-22T01:01:53.8251670Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/request-mismatched-provider (0.00s)
+2026-12-22T01:01:53.8252117Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/request-nested-version (0.00s)
+2026-12-22T01:01:53.8252636Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/request-missing-identity (0.00s)
+2026-12-22T01:01:53.8253087Z     --- PASS: TestDOOBRAudit3BoundaryMatrix/request-invalid-id (0.00s)
+2026-12-22T01:01:53.8253930Z --- PASS: TestDOOBRAudit3GatewayCannotBeEnabledByInput (0.00s)
+2026-12-22T01:01:53.8273264Z --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix (0.00s)
+2026-12-22T01:01:53.8273825Z     --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous (0.00s)
+2026-12-22T01:01:53.8274500Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/delivery-valid (0.00s)
+2026-12-22T01:01:53.8275212Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/delivery-malformed (0.00s)
+2026-12-22T01:01:53.8275951Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/reserve (0.00s)
+2026-12-22T01:01:53.8276676Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/quote (0.00s)
+2026-12-22T01:01:53.8277497Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/pay-replay (0.00s)
+2026-12-22T01:01:53.8278160Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/escrow (0.00s)
+2026-12-22T01:01:53.8278782Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/settle (0.00s)
+2026-12-22T01:01:53.8279534Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/anonymous/dynamic-price (0.00s)
+2026-12-22T01:01:53.8280179Z     --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil (0.00s)
+2026-12-22T01:01:53.8280749Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/delivery-valid (0.00s)
+2026-12-22T01:01:53.8281398Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/delivery-malformed (0.00s)
+2026-12-22T01:01:53.8282148Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/reserve (0.00s)
+2026-12-22T01:01:53.8282710Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/quote (0.00s)
+2026-12-22T01:01:53.8283440Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/pay-replay (0.00s)
+2026-12-22T01:01:53.8284006Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/escrow (0.00s)
+2026-12-22T01:01:53.8284664Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/settle (0.00s)
+2026-12-22T01:01:53.8285306Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/nil/dynamic-price (0.00s)
+2026-12-22T01:01:53.8285902Z     --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled (0.00s)
+2026-12-22T01:01:53.8286706Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/delivery-valid (0.00s)
+2026-12-22T01:01:53.8287904Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/delivery-malformed (0.00s)
+2026-12-22T01:01:53.8288712Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/reserve (0.00s)
+2026-12-22T01:01:53.8289426Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/quote (0.00s)
+2026-12-22T01:01:53.8290125Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/pay-replay (0.00s)
+2026-12-22T01:01:53.8291051Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/escrow (0.00s)
+2026-12-22T01:01:53.8291801Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/settle (0.00s)
+2026-12-22T01:01:53.8292564Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/cancelled/dynamic-price (0.00s)
+2026-12-22T01:01:53.8293394Z     --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded (0.00s)
+2026-12-22T01:01:53.8294235Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/delivery-valid (0.00s)
+2026-12-22T01:01:53.8294972Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/delivery-malformed (0.00s)
+2026-12-22T01:01:53.8295591Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/reserve (0.00s)
+2026-12-22T01:01:53.8296350Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/quote (0.00s)
+2026-12-22T01:01:53.8297263Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/pay-replay (0.00s)
+2026-12-22T01:01:53.8297993Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/escrow (0.00s)
+2026-12-22T01:01:53.8298651Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/settle (0.00s)
+2026-12-22T01:01:53.8299270Z         --- PASS: TestDOOBRAudit7FailClosedSecurityMatrix/deadline-exceeded/dynamic-price (0.00s)
+2026-12-22T01:01:53.8300388Z --- PASS: TestDOOBRAudit7ExternalIdentityAndPrivacyInputs (0.00s)
+2026-12-22T01:01:53.8303577Z --- PASS: TestRM08CrossLanguageCurrentLocationSearchTravelAndMaps (0.01s)
+2026-12-22T01:01:53.8303962Z PASS
+2026-12-22T01:01:53.8308470Z ok  	github.com/420integrated/420-integrated/genesis/svc3/travelapp	0.011s
+2026-12-22T01:01:53.8388898Z ##[group]Run go test ./search/cmd/search420 -run '^(TestRM08|TestHTTPServerRoutesAPIAndEmbeddedWeb|TestReleaseHeadersBindBuildAndIndexer)' -count=1 -v
+2026-12-22T01:01:53.8389710Z [36;1mgo test ./search/cmd/search420 -run '^(TestRM08|TestHTTPServerRoutesAPIAndEmbeddedWeb|TestReleaseHeadersBindBuildAndIndexer)' -count=1 -v[0m
+2026-12-22T01:01:54.2647311Z --- PASS: TestRM08SearchRegionalRouteDefaultDenied (0.00s)
+2026-12-22T01:01:54.3364131Z --- PASS: TestHTTPServerRoutesAPIAndEmbeddedWeb (0.07s)
+2026-12-22T01:01:54.3365327Z --- PASS: TestReleaseHeadersBindBuildAndIndexer (0.00s)
+2026-12-22T01:01:54.3365660Z PASS
+2026-12-22T01:01:54.3371272Z ok  	github.com/420integrated/420-integrated/search/cmd/search420	0.075s
+2026-12-22T01:01:54.3441166Z [36;1mcmp web/doobr/dist/coverage.html web/doobr/dist/index.html[0m
+2026-12-22T01:01:54.3441875Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:01:56.4527613Z R03.1 source integrity, no-checkout and accessible shell PASS
+2026-12-22T01:01:56.4575447Z Static production shell built in web/doobr/dist; backend and checkout remain disabled.
+2026-12-22T01:01:56.4966814Z R03.2 safe coverage/discovery/support negative checks PASS

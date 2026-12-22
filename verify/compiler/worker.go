@@ -25,19 +25,19 @@ type Limits struct {
 }
 
 type BuildEvidence struct {
-	CompilerVersion  string          `json:"compilerVersion"`
-	CompilerSHA256   string          `json:"compilerSha256"`
-	BundleHash       string          `json:"bundleHash"`
-	InputSHA256      string          `json:"inputSha256"`
-	OutputSHA256     string          `json:"outputSha256"`
-	NetworkDisabled  bool            `json:"networkDisabled"`
-	WorkingDirClean  bool            `json:"workingDirClean"`
-	RuntimeBytecode  string          `json:"runtimeBytecode,omitempty"`
-	CreationBytecode string          `json:"creationBytecode,omitempty"`
-	HasImmutables    bool            `json:"hasImmutables"`
+	CompilerVersion  string `json:"compilerVersion"`
+	CompilerSHA256   string `json:"compilerSha256"`
+	BundleHash       string `json:"bundleHash"`
+	InputSHA256      string `json:"inputSha256"`
+	OutputSHA256     string `json:"outputSha256"`
+	NetworkDisabled  bool   `json:"networkDisabled"`
+	WorkingDirClean  bool   `json:"workingDirClean"`
+	RuntimeBytecode  string `json:"runtimeBytecode,omitempty"`
+	CreationBytecode string `json:"creationBytecode,omitempty"`
+	HasImmutables    bool   `json:"hasImmutables"`
 	// New evidence may opt into bounded, pure constructor replay. Absent on old records.
-	ImmutableConstructorReplay bool `json:"immutableConstructorReplay,omitempty"`
-	CompilerOutput   json.RawMessage `json:"compilerOutput"`
+	ImmutableConstructorReplay bool            `json:"immutableConstructorReplay,omitempty"`
+	CompilerOutput             json.RawMessage `json:"compilerOutput"`
 }
 
 type Worker struct {
@@ -178,18 +178,18 @@ func (w *Worker) Compile(ctx context.Context, s submission.Submission) (BuildEvi
 		return BuildEvidence{}, err
 	}
 	return BuildEvidence{
-		CompilerVersion:  release.Version,
-		CompilerSHA256:   release.SHA256,
-		BundleHash:       s.BundleHash,
-		InputSHA256:      "sha256:" + hex.EncodeToString(inHash[:]),
-		OutputSHA256:     outputCommitment,
-		NetworkDisabled:  true,
-		WorkingDirClean:  true,
-		RuntimeBytecode:  runtimeCode,
-		CreationBytecode: creationCode,
-		HasImmutables:    hasImmutables,
+		CompilerVersion:            release.Version,
+		CompilerSHA256:             release.SHA256,
+		BundleHash:                 s.BundleHash,
+		InputSHA256:                "sha256:" + hex.EncodeToString(inHash[:]),
+		OutputSHA256:               outputCommitment,
+		NetworkDisabled:            true,
+		WorkingDirClean:            true,
+		RuntimeBytecode:            runtimeCode,
+		CreationBytecode:           creationCode,
+		HasImmutables:              hasImmutables,
 		ImmutableConstructorReplay: hasImmutables,
-		CompilerOutput:   append(json.RawMessage(nil), output...),
+		CompilerOutput:             append(json.RawMessage(nil), output...),
 	}, nil
 }
 

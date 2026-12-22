@@ -203,7 +203,7 @@ type blockTx struct {
 	Hash  string  `json:"hash"`
 	To    *string `json:"to"`
 	Input string  `json:"input"`
-	Value string `json:"value"`
+	Value string  `json:"value"`
 }
 
 type fullBlock struct {

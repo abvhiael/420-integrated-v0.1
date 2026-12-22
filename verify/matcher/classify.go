@@ -17,7 +17,7 @@ type Reason string
 
 const (
 	ReasonExactRuntimeMatch        Reason = "EXACT_RUNTIME_MATCH"
-	ReasonExactConstructorRuntime Reason = "EXACT_PURE_CONSTRUCTOR_RUNTIME"
+	ReasonExactConstructorRuntime  Reason = "EXACT_PURE_CONSTRUCTOR_RUNTIME"
 	ReasonExactCreationMatch       Reason = "EXACT_CREATION_MATCH"
 	ReasonCreationUnavailable      Reason = "CREATION_CONTEXT_UNAVAILABLE"
 	ReasonRuntimeMismatch          Reason = "RUNTIME_BYTECODE_MISMATCH"

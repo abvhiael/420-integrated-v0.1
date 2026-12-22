@@ -79,8 +79,14 @@ func (e DeploymentEvidence) Validate() error {
 	}
 	if e.Creation.TransactionValue != "" {
 		v := e.Creation.TransactionValue
-		if !strings.HasPrefix(v,"0x") || len(v)<3 || len(v)>66 || (len(v)>3 && v[2]=='0') { return errors.New("invalid creation transaction value") }
-		for _,c:=range v[2:] { if !(c>='0'&&c<='9' || c>='a'&&c<='f') {return errors.New("invalid creation transaction value")} }
+		if !strings.HasPrefix(v, "0x") || len(v) < 3 || len(v) > 66 || (len(v) > 3 && v[2] == '0') {
+			return errors.New("invalid creation transaction value")
+		}
+		for _, c := range v[2:] {
+			if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+				return errors.New("invalid creation transaction value")
+			}
+		}
 	}
 	if !validHexBytes(e.Creation.CreationBytecode) || e.Creation.CreationBytecode == "0x" {
 		return errors.New("valid creation bytecode is required")

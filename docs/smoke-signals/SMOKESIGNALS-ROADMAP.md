@@ -52,9 +52,9 @@ Exit: implemented and locally qualified; original evidence permanently archived 
 
 ## SS-09 — Attention Economy and reward architecture
 
-Audit BG-18 and Attention contracts; approve app/type registration, eligibility, scorers, caps, funding, fees, consent, uniqueness and economic invariants.
+Audit BG-18 and Attention contracts; define app/type registration, eligibility, scorers, caps, funding, fees, consent, uniqueness and economic invariants.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+**Status: CLOSED upon authorized merge (pre-testnet economic specification, 2026-12-22).** All 17 specification requirements defined; 18 economic invariants catalogued; 60/60 reference-policy cases passed, independently re-executed from immutable committed source; 44 audit source pins verified; 11 archive records independently read back. [Economic specification](SMOKESIGNALS-ECONOMICS.md), [permanent evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/6976078d6a0f67b9bc1dbea7dd7e955c360cd783/qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence), implementation `5a0398a0306f37683cea97d3b17b03aeb5d17e4b`. Numerical testnet reference amounts and proposed production ceilings remain inactive and do not authorize registration, funding, reward accrual or settlement. Owner/governance approval of actual economic values and operational funding remains a financial activation prerequisite, not a claim of current approval. SS-10 implements creator authority and global duplicate prevention; SS-11 implements sponsored-attention verification. No contract, Genesis or live financial changes.
 
 ## SS-10 — Creator rewards implementation
 

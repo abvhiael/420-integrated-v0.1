@@ -1,0 +1,224 @@
+{
+  "schema": "smoke-signals-ss09-audit-v1",
+  "sourceCommit": "163b844d0026ca7488c41d3633ae18ebd3a50448",
+  "sourcePins": [
+    {
+      "path": "attention/service/core/config.js",
+      "blob": "25b43593e3c0b7a57c66d6bef45a2943c0c285d6"
+    },
+    {
+      "path": "attention/service/runtime-config.example.json",
+      "blob": "741433d0e4f54c598594a99a267357e6a0fdc134"
+    },
+    {
+      "path": "config/genesis-allocations.json",
+      "blob": "ebbadebc7f0add8c7b42d4924145b2cd464941c7"
+    },
+    {
+      "path": "contracts/config/application-revenue-policy-v1.json",
+      "blob": "6bed6bca3f9ac6760a03ba5cdfbb6b3ffb829b53"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    },
+    {
+      "path": "contracts/src/attention/AttentionAuthorization420.sol",
+      "blob": "445104ad537aa5958e651e9e0b53011220477772"
+    },
+    {
+      "path": "contracts/src/attention/AttentionConsentRegistry420.sol",
+      "blob": "6da3a34da590dfc15ccfd3cd5a3bd2bd7ebaa108"
+    },
+    {
+      "path": "contracts/src/attention/AttentionIds420.sol",
+      "blob": "ec49cf8c6e926ecffae581119a2b08a8be26b890"
+    },
+    {
+      "path": "contracts/src/attention/AttentionProofRegistry420.sol",
+      "blob": "3e2094f5622b96ee8ea3b400d969d35a71a145bd"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRewardRegistry420.sol",
+      "blob": "043c49c3868174fa0dd054970c8a740024fcc6ea"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRouter420.sol",
+      "blob": "2c16d22b5122c6b5a71bd60da2c4cec145541492"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesContributionVerifier420.sol",
+      "blob": "1f7579489867cc081ede67e2f5aa69a7c3a5f97f"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesRewardsAdapter420.sol",
+      "blob": "99bb0e98542b81a21b953642566f77614a25348f"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd"
+    },
+    {
+      "path": "contracts/src/revenue/ApplicationRevenueRegistry420.sol",
+      "blob": "a98df7028809e9fff6a33ccd833ce3d843f9f77d"
+    },
+    {
+      "path": "contracts/src/revenue/FoundingDeveloperCompensationSplitter420.sol",
+      "blob": "391f1f77d38a1d1aa3f8e52eeb904281a18814d1"
+    },
+    {
+      "path": "contracts/src/rewards/ContributionRegistry420.sol",
+      "blob": "c87fb0eb34d350f15541595ce9d80524a0152cbc"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardPolicy420.sol",
+      "blob": "9178ba5e5bb2360755513d857a3186fc0521eeda"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardScorer420.sol",
+      "blob": "fe96fdc0323726efb24f3d09314c4f5e5285d2f1"
+    },
+    {
+      "path": "contracts/src/rewards/RewardAuthorization420.sol",
+      "blob": "d721a4085669cd6e91b2ce0e74d03460738ce6f0"
+    },
+    {
+      "path": "contracts/src/rewards/RewardCampaignRegistry420.sol",
+      "blob": "8ab2720c67437338c60c937a74ae1a8ce75a1995"
+    },
+    {
+      "path": "contracts/src/rewards/RewardDistributor420.sol",
+      "blob": "0b1ea0796cf9ee86a9d205f48785c341f7b50c72"
+    },
+    {
+      "path": "contracts/src/rewards/RewardIds420.sol",
+      "blob": "b12f23085e27718b260bfe5200a5b12d404ee479"
+    },
+    {
+      "path": "contracts/src/rewards/RewardPool420.sol",
+      "blob": "dc2175fce83c8b7145b34e87bedaead7af2aa052"
+    },
+    {
+      "path": "contracts/src/system/AttentionTreasury.sol",
+      "blob": "a344c87e1214fcd4a0c10e16c39a03511bc19c01"
+    },
+    {
+      "path": "contracts/src/system/CannaseurCampaignRegistry.sol",
+      "blob": "fe47323bfe4ce017d0420ae0534dc93e0c7785bd"
+    },
+    {
+      "path": "contracts/src/system/CommunityRewardReserve.sol",
+      "blob": "0565df7b25e5784fa338cacbc6802426a7fe2f9e"
+    },
+    {
+      "path": "contracts/src/system/ProtocolTreasury.sol",
+      "blob": "b4b165cbca9509700289c510a15dfdbeef7f4477"
+    },
+    {
+      "path": "contracts/src/system/SystemAccess.sol",
+      "blob": "7d9224b629d5d7049810966743eed43df675f64d"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryPolicyRegistry420.sol",
+      "blob": "38eb327216765523bf4b5462cc8182138924f22f"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryReleaseExecutor420.sol",
+      "blob": "62d4461836d1bea3349790fcca83bc157ed52848"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18-DEPLOYMENT-CHECKLIST.md",
+      "blob": "9002019a5d5d2e0b0fb67615d049edae556b4dd4"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18-RUNBOOK.md",
+      "blob": "09da07107fd335faa2020230cf0e27fd4ea7de90"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18.md",
+      "blob": "ef308d464e7bd3fda31dc44cc41d44c4ec4de462"
+    },
+    {
+      "path": "docs/GENESIS-ALLOCATION-v0.1.md",
+      "blob": "22cc7c31e0be3a4670149b14c2a7ac68cdda76d8"
+    },
+    {
+      "path": "docs/apps/attention/architecture.md",
+      "blob": "d1839dcfcee4978a798472dc0f5d730128cf2399"
+    },
+    {
+      "path": "docs/apps/attention/fees.md",
+      "blob": "b5358bbff1c05e38422f8d4410d694e4051a2b00"
+    },
+    {
+      "path": "docs/apps/attention/security.md",
+      "blob": "a6ca77595669aa202fc86fd4d3d4ab3f75c27f95"
+    },
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ARCHITECTURE.md",
+      "blob": "e30cdd1fba1029ad7d7f3455724da5a1d2e5ddaa"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardProductionConfig.js",
+      "blob": "cdc6ffe9fe962308b0d2fb92dc281b68187528e1"
+    },
+    {
+      "path": "services/smoke-signals/publishing.sql",
+      "blob": "46be7369328050c6c7b481bf786a17b1ee8237e9"
+    },
+    {
+      "path": "services/smoke-signals/rich.sql",
+      "blob": "72d2548d9bce4d98c014d6e2a2ff9d859b48c214"
+    },
+    {
+      "path": "smoke-signals/integrations/README.md",
+      "blob": "f8682d0a9f969021782487822dd81271dd5c12cb"
+    },
+    {
+      "path": "smoke-signals/web/core/identity.mjs",
+      "blob": "92154d9605cac889aee82ef0e82eac32b2584a47"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SS09-A01",
+      "finding": "BG-18 separate app verifier/adapter and canonical beneficiary; sourceSubmitted keyed only by BG source; registry nullifier chain/app/publisher/nonce; no global original-work duplicate guarantee."
+    },
+    {
+      "id": "SS09-A02",
+      "finding": "Distributor permissionless accrue and per-campaign contributionConsumed; policy optional in contract, mandatory in SS; inclusive contract end, no contribution age check, explicit stricter SS policy; no client scoring."
+    },
+    {
+      "id": "SS09-A03",
+      "finding": "RewardPool funded is remaining balance, decremented on release; reserve checks available; activation not intrinsically funding-gated; fund accepts arbitrary funder; no refund method; explicit canonical full-budget verification, no custody or refund promise."
+    },
+    {
+      "id": "SS09-A04",
+      "finding": "Cannaseur immutable economics and campaign verifier, sponsor-only funding ceiling, active half-open window; ProofRegistry verifies eligibility, effective consent revision, age <= 900s and globally supplied nullifier plus campaign engagement/evidence uniqueness; proof and reward reserve atomic. Campaign-specific consent overrides global, so SS app opt-out is an independent mandatory fence."
+    },
+    {
+      "id": "SS09-A05",
+      "finding": "AttentionRewardRegistry units * rewardPerUnit, account cap, reserve in AttentionTreasury, canonical beneficiary claim, refund after close and reserved=0; liabilities protected from governance transfers."
+    },
+    {
+      "id": "SS09-A06",
+      "finding": "CommunityRewardReserve is 2.1M candidate allocation; treasuryTransfer onlyGovernance; not automatically authorized for SmokeSignals and does not invoke RewardPool.fund. Frozen V3 differs from pending V4. No Genesis modifications or appropriation."
+    },
+    {
+      "id": "SS09-A07",
+      "finding": "Registry service approval and publication onlyGovernance; extension APPLICATION profile, immutable descriptor provenance, active codehash and separate app-scoped capability. Registered service does not grant publish or custody authority."
+    },
+    {
+      "id": "SS09-A08",
+      "finding": "Frozen ApplicationRevenue policy splits net protocol revenue 3000/2500/2000/1500/1000 bps; rewards and escrow excluded, no direct source of compensation. Founder 5000/2500/2500 splitter accepts authenticated developer compensation only."
+    }
+  ],
+  "genesis": {
+    "sourceStatus": "FOUNDING_THREE_AMENDMENT_PENDING_V4_RECOMMIT",
+    "sourceSupplyKief": "42000000000000000000000000",
+    "communityReserveKief": "2100000000000000000000000",
+    "smokeSignalsAllocatedKief": "0"
+  },
+  "revenuePolicy": "420/REVENUE/POLICY/APPLICATION_REVENUE/V1",
+  "sharedContractChanges": false
+}

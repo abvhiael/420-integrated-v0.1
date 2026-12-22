@@ -1,0 +1,41 @@
+{
+  "schema": "smoke-signals-economic-profile-v1",
+  "environment": "production",
+  "status": "PROPOSED_LAUNCH_CEILINGS_UNAPPROVED",
+  "enabled": false,
+  "approved": false,
+  "chainId": null,
+  "genesisHash": null,
+  "registryRelease": null,
+  "approvalReceipt": null,
+  "canonicalContracts": null,
+  "canonicalCampaignIds": [],
+  "currency": "native-420-kief",
+  "creator": {
+    "fixedKief": {
+      "POST": "100000000000000000",
+      "THREAD": "200000000000000000",
+      "ARTICLE": "500000000000000000",
+      "MEDIA": "250000000000000000"
+    },
+    "maxRewardPerContribution": "500000000000000000",
+    "maxRewardPerAccount": "5000000000000000000",
+    "maxCampaignBudget": "420000000000000000000",
+    "maxAccountAcrossCampaignsRolling30d": "10000000000000000000",
+    "durationMinSeconds": 604800,
+    "durationMaxSeconds": 2592000,
+    "startsAt": null,
+    "endsAt": null
+  },
+  "sponsored": {
+    "rewardPerUnit": "10000000000000000",
+    "maxUnitsPerProof": 1,
+    "maxRewardPerAccount": "100000000000000000",
+    "maxCampaignBudget": "420000000000000000000",
+    "durationMinSeconds": 604800,
+    "durationMaxSeconds": 2592000,
+    "startsAt": null,
+    "endsAt": null
+  },
+  "commissionBps": 0
+}

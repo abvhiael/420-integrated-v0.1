@@ -1,0 +1,14 @@
+{
+  "qualified_source": "fcc6ac5029673abf76e9c151e6110a79f59bb638",
+  "run": 50985142066,
+  "job": 157402263852,
+  "artifact": 17516696938,
+  "sha256": "52908f0a6e19f5261bd7ab3671835b1657202e2441ed036fbe02cbe3bdebeb68",
+  "bytes": 1300,
+  "zip_entries": 5,
+  "inner_checksums_verified": 4,
+  "zip_crc_pass": true,
+  "status": "PASS_LOCAL_AUTHENTICATED_LIFECYCLE",
+  "scope": "Actual 420ID gateway, PostgreSQL, HTTP Media lifecycle, TLS Storage transport and FileStore. Explicit local issuer, Rights and canonical RPC fixtures. No operational approval, canonical live provisioning or deployed host attested.",
+  "archive_method": "Original artifact independently downloaded; SHA-256, CRC and all declared inner checksums verified; immutable original ZIP and original run/job/artifact receipts and decoded job log retained. No additional archival workflow."
+}

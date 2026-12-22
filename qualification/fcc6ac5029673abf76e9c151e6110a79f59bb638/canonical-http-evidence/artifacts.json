@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17516696938,
+      "node_id": "MDg6QXJ0aWZhY3QxNzUxNjY5NjkzOA==",
+      "name": "ss07-canonical-http-evidence",
+      "size_in_bytes": 1300,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17516696938",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17516696938/zip",
+      "expired": false,
+      "digest": "sha256:52908f0a6e19f5261bd7ab3671835b1657202e2441ed036fbe02cbe3bdebeb68",
+      "created_at": "2026-12-22T05:56:13Z",
+      "updated_at": "2026-12-22T05:56:13Z",
+      "expires_at": "2026-12-29T05:54:05Z",
+      "workflow_run": {
+        "id": 50985142066,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "qualification/ss07-media-adapter-correction",
+        "head_sha": "fcc6ac5029673abf76e9c151e6110a79f59bb638"
+      }
+    }
+  ]
+}

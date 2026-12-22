@@ -22,14 +22,15 @@ export function sponsorIntent(c,v,action){
  need(action==="refund"&&v.Closed&&amount(v.Reserved)===0n&&amount(v.Funded)>amount(v.Paid)+amount(v.Refunded));return intent(c.treasury,"f4dab2f5",[id]);
 }
 export function claimSponsored(c,v){need(v.State==="reserved"&&v.Account===c.wallet&&hash.test(v.ID)&&amount(v.Amount)>0n);return intent(c.rewards,"96c144f0",[v.ID,c.wallet]);}
-async function api(path="",method="GET",body){const r=await fetch("/api/v1/sponsored"+path,{method,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error("Sponsored service unavailable");return r.json();}
+async function api(path="",method="GET",body,signal){const r=await fetch("/api/v1/sponsored"+path,{method,signal,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error("Sponsored service unavailable");return r.json();}
 export function mountSponsored(root,management=false){
- const d=root.ownerDocument,area=el(d,"section","state-panel"),content=el(d,"div"),status=el(d,"p");area.append(status,content);root.append(area);let active=true,disposeObservation=()=>{};
+ const d=root.ownerDocument,area=el(d,"section","state-panel"),content=el(d,"div"),status=el(d,"p");area.append(status,content);root.append(area);let active=true,observing=false,busy=0,epoch=0,request=null,disposeObservation=()=>{};
+ const current=()=>active&&d.visibilityState==="visible"&&navigator.onLine&&root.contains(area);
  const error=()=>{if(active)status.textContent="Sponsored operation unavailable. Ordinary social participation is unaffected.";};
- const button=(label,run)=>{const b=el(d,"button","ss-button",label);b.type="button";b.onclick=async()=>{b.disabled=true;try{await run();}catch{error();}finally{b.disabled=false;}};return b;};
+ const button=(label,run)=>{const b=el(d,"button","ss-button",label);b.type="button";b.onclick=async()=>{b.disabled=true;busy++;try{need(current());await run();}catch{error();}finally{busy--;b.disabled=false;}};return b;};
  const send=async(c,tx)=>{const wallet=await walletFor(c);need(wallet.account===c.wallet);const hash=await wallet.send(tx);if(active)status.textContent="Wallet submitted; awaiting canonical confirmation: "+hash;};
  const opt=async(scope,enabled)=>{await api("/consent","PUT",{scope,enabled});};
- const load=async()=>{disposeObservation();content.replaceChildren();try{const c=await api();if(!active)return;if(!c.available){area.hidden=!management;status.textContent="Sponsored signals unavailable. No reward or advertising is assumed.";if(management)content.append(button("Withdraw app advertising consent",async()=>{await opt("all",false);status.textContent="App consent withdrawn.";}));return;}area.hidden=false;status.textContent="Voluntary sponsored signals · no purchase required.";
+ const load=async()=>{const generation=++epoch;request?.abort();disposeObservation();content.replaceChildren();if(!current()){area.hidden=true;return;}request=new AbortController();try{const c=await api("","GET",undefined,request.signal);if(!current()||generation!==epoch)return;if(!c.available){area.hidden=!management;status.textContent="Sponsored signals unavailable. No reward or advertising is assumed.";if(management)content.append(button("Withdraw app advertising consent",async()=>{await opt("all",false);status.textContent="App consent withdrawn.";}));return;}area.hidden=false;status.textContent="Voluntary sponsored signals · no purchase required.";
  if(management){content.append(el(d,"h2","","Sponsored attention preferences"),button(c.optedIn?"Withdraw app advertising consent":"Enable app advertising consent",async()=>{await opt("all",!c.optedIn);await load();}),button("Wallet app opt-in",()=>send(c,consentIntent(c,null,"app",true))),button("Revoke Wallet app consent",async()=>{await opt("all",false);await send(c,consentIntent(c,null,"app",false));}));}
  for(const v of c.items||[]){
   const card=el(d,"article","post-card");card.append(el(d,"strong","","Sponsored"),el(d,"p","","Voluntary paid attention · "+show420(v.Rate)+" per verified unit"));
@@ -39,9 +40,9 @@ export function mountSponsored(root,management=false){
    if(v.Sponsor===c.wallet){card.append(el(d,"p","","Funded "+show420(v.Funded)+" · reserved "+show420(v.Reserved)+" · paid "+show420(v.Paid)+" · refunded "+show420(v.Refunded)));for(const action of ["fund","activate","pause","cancel","close","refund"])card.append(button("Sponsor: "+action,()=>send(c,sponsorIntent(c,v,action))));}
   }else if(v.CanObserve&&v.creative.title){
    card.append(button("Start voluntary 15-second viewing",async()=>{
-    disposeObservation();need(d.visibilityState==="visible");const start=await api("/start","POST",{campaign:v.creative.id});need(hash.test(start.engagement)&&start.minimumSeconds===15);
-    const finish=button("Confirm viewed sponsored signal",async()=>{need(d.visibilityState==="visible"&&valid&&performance.now()-began>=15000);const result=await api("/finish","POST",{campaign:v.creative.id,engagement:start.engagement});disposeObservation();if(active)status.textContent="Submitted for independent verification. No reward accrued yet. Reference: "+result.engagement;});finish.disabled=true;card.append(finish);
-    let valid=true;const began=performance.now();let timer;const invalidate=()=>{valid=false;clearTimeout(timer);finish.remove();observer.disconnect();d.removeEventListener("visibilitychange",visibility);};
+    disposeObservation();need(current()&&card.isConnected);const start=await api("/start","POST",{campaign:v.creative.id});need(current()&&card.isConnected&&hash.test(start.engagement)&&start.minimumSeconds===15);observing=true;
+    const finish=button("Confirm viewed sponsored signal",async()=>{need(current()&&valid&&performance.now()-began>=15000);const result=await api("/finish","POST",{campaign:v.creative.id,engagement:start.engagement});disposeObservation();if(active)status.textContent="Submitted for independent verification. No reward accrued yet. Reference: "+result.engagement;});finish.disabled=true;card.append(finish);
+    let valid=true;const began=performance.now();let timer;const invalidate=()=>{valid=false;observing=false;clearTimeout(timer);finish.remove();observer.disconnect();d.removeEventListener("visibilitychange",visibility);};
     const visibility=()=>{if(d.visibilityState!=="visible")invalidate();};const observer=new IntersectionObserver(entries=>{if(entries.some(e=>!e.isIntersecting||e.intersectionRatio<0.5))invalidate();},{threshold:0.5});observer.observe(card);d.addEventListener("visibilitychange",visibility);timer=setTimeout(()=>{if(valid&&active)finish.disabled=false;},15000);disposeObservation=invalidate;
    }));
   }
@@ -49,6 +50,9 @@ export function mountSponsored(root,management=false){
  }
  if(management){content.append(el(d,"h2","","Canonical sponsored reward history"));for(const v of c.history||[]){const p=el(d,"p","",show420(v.Amount)+" · "+v.State+" · "+v.Tx);if(v.State==="reserved")p.append(button("Claim using 420Wallet",()=>send(c,claimSponsored(c,v))));content.append(p);}}
  else if(!content.children.length)area.hidden=true;
- }catch{if(active){area.hidden=!management;error();}}};
- area.prepend(button("Refresh sponsored state",load));load();return()=>{active=false;disposeObservation();area.remove();};
+ }catch{if(active&&generation===epoch){content.replaceChildren();area.hidden=!management;error();}}};
+ const visibility=()=>{if(!current()){epoch++;request?.abort();disposeObservation();content.replaceChildren();area.hidden=true;}else void load();};
+ d.addEventListener("visibilitychange",visibility);window.addEventListener("offline",visibility);window.addEventListener("online",visibility);
+ const timer=setInterval(()=>{if(current()&&!observing&&!busy)void load();},30000);
+ area.prepend(button("Refresh sponsored state",load));load();return()=>{active=false;epoch++;request?.abort();disposeObservation();clearInterval(timer);d.removeEventListener("visibilitychange",visibility);window.removeEventListener("offline",visibility);window.removeEventListener("online",visibility);area.remove();};
 }

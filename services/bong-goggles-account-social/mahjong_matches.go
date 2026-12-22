@@ -23,7 +23,7 @@ const mjClaimDuration=30*time.Second
 
 func (h *Handler) EnableMahjong(ctx context.Context)error{
  if h==nil||h.Store==nil||h.Rooms==nil||h.Rooms.Store!=h.Store||h.Mahjong!=nil{return ErrInvalid}
- if e:=h.Store.ReadyMahjong(ctx);e!=nil{return e};h.Mahjong=&MahjongMatches{h.Store};return nil
+ if e:=h.Store.ReadyMahjong(ctx);e!=nil{return e};if e:=h.Store.ReadyMahjongSocial(ctx);e!=nil{return e};h.Mahjong=&MahjongMatches{h.Store};return nil
 }
 func(s *Store)ReadyMahjong(ctx context.Context)error{
  // Never grant deletion or mutation of seats, commands or settlements.
@@ -125,7 +125,7 @@ func(s *MahjongMatches)Get(ctx context.Context,viewer,id string)(MahjongView,err
 }
 func(s *MahjongMatches)List(ctx context.Context,viewer string)([]map[string]any,error){
  out:=[]map[string]any{};if !uuid.MatchString(viewer){return nil,ErrInvalid}
- rows,e:=s.Store.DB.QueryContext(ctx,`SELECT m.id,m.room_id,m.revision,m.phase FROM bg_account_social.mahjong_matches m JOIN bg_account_social.mahjong_seats s ON s.match_id=m.id WHERE s.subject=$1 ORDER BY m.updated_at DESC,m.id LIMIT 100`,viewer);if e!=nil{return nil,e};defer rows.Close()
+ rows,e:=s.Store.DB.QueryContext(ctx,`SELECT m.id,m.room_id,m.revision,CASE WHEN EXISTS(SELECT 1 FROM bg_account_social.mahjong_abandoned a WHERE a.match_id=m.id) THEN 'abandoned' ELSE m.phase END FROM bg_account_social.mahjong_matches m JOIN bg_account_social.mahjong_seats s ON s.match_id=m.id WHERE s.subject=$1 ORDER BY m.updated_at DESC,m.id LIMIT 100`,viewer);if e!=nil{return nil,e};defer rows.Close()
  for rows.Next(){var id,room,phase string;var rev int64;if e=rows.Scan(&id,&room,&rev,&phase);e!=nil{return nil,e};out=append(out,map[string]any{"id":id,"roomId":room,"revision":rev,"phase":phase})};return out,rows.Err()
 }
 func mjStrictCommand(raw []byte)(mj.HandCommand,error){
@@ -172,6 +172,7 @@ func(s *MahjongMatches)Act(ctx context.Context,viewer,id string,a MahjongAction)
  e=tx.QueryRowContext(ctx,"SELECT request_digest,actor_seat FROM bg_account_social.mahjong_commands WHERE match_id=$1 AND request_id=$2",id,a.RequestID).Scan(&old,&actor)
  if e==nil{if !actor.Valid||int(actor.Int64)!=seat||!bytes.Equal(old,hash[:]){return empty,ErrConflict};return mjView(r,viewer)}
  if !errors.Is(e,sql.ErrNoRows){return empty,e}
+ if stopped,e:=mjAbandoned(ctx,tx,id);e!=nil{return empty,e}else if stopped{return empty,ErrConflict}
  if r.rev!=a.ExpectedRevision||r.state.HandNumber!=a.HandNumber{return empty,ErrConflict}
  var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return empty,e}
  if r.deadline!=nil&&!now.Before(*r.deadline){return empty,ErrConflict}
@@ -188,7 +189,7 @@ func(s *MahjongMatches)Sweep(ctx context.Context)error{
 }
 func(s *MahjongMatches)sweepOne(ctx context.Context,id string)error{
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- r,e:=mjRead(ctx,tx,id);if e!=nil{return e};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil}
+ r,e:=mjRead(ctx,tx,id);if e!=nil{return e};if stopped,e:=mjAbandoned(ctx,tx,id);e!=nil{return e}else if stopped{return nil};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil}
  kind:="expire";var seat *int;raw:=[]byte("{}")
  if r.deadline==nil||now.Before(*r.deadline){i:=mjBotSeat(r);if i<0{return ErrUnavailable};p,e:=mj.ProjectSeat(r.state,i);if e!=nil{return e};c,e:=mj.ChooseComputer(p,r.seats[i].Difficulty);if e!=nil{return e};raw,e=json.Marshal(c);if e!=nil{return e};kind="computer";seat=&i}
  rid,e:=newID();if e!=nil{return e};digest:=sha256.Sum256(append([]byte(kind+":"),raw...))

@@ -37,7 +37,9 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  // rooms retain the original host-seat policy; a rematch cannot replace a peer.
  goRematch:=false
  if r.GameID=="go"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
- if goRematch&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
+ mjRematch:=false
+ if r.GameID=="mahjong"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&mjRematch);e!=nil{return empty,e}}
+ if (goRematch||mjRematch)&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
  set:=func(controller string,subject,diff any)error{
   _,err:=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_room_seats SET controller=$3,subject=$4,difficulty=$5
  WHERE room_id=$1 AND seat_index=$2`,id,x.Seat,controller,subject,diff)
@@ -107,6 +109,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
       AND old.status='completed' AND s.status IN ('finished','resigned','timed_out'))`,id,r.Host,viewer,x.Seat,r.GameID).Scan(&priorHearts)
     if e!=nil{return empty,e}
    }
+   if mjRematch{if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches m JOIN bg_account_social.mahjong_seats h ON h.match_id=m.source_match_id AND h.subject=$2 JOIN bg_account_social.mahjong_seats p ON p.match_id=m.source_match_id AND p.subject=$3 WHERE m.room_id=$1 AND m.actor=$2)`,id,r.Host,viewer).Scan(&priorHearts);e!=nil{return empty,e};if !priorHearts{return empty,ErrForbidden}}
    if e=checkPeers(viewer,!priorHearts);e!=nil{return empty,e}
    if e=set("human",viewer,nil);e!=nil{return empty,e}
    state="accepted"
@@ -150,7 +153,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  default:return empty,ErrInvalid
  }
  status:="open"
- if x.Action=="cancel-room"||goRematch&&x.Action=="decline"{status="cancelled"}else{
+ if x.Action=="cancel-room"||(goRematch||mjRematch)&&x.Action=="decline"{status="cancelled"}else{
   var ready int
   e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.classic_room_seats
  WHERE room_id=$1 AND controller IN ('human','bot')`,id).Scan(&ready)

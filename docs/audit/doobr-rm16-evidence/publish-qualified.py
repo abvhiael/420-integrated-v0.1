@@ -1,5 +1,5 @@
 """Publish only the already-qualified RM16 static distribution; no runtime or DNS replacement."""
-import os,json,urllib.request,urllib.error,urllib.parse,subprocess,pathlib,hashlib,time
+import os,json,urllib.request,urllib.error,urllib.parse,subprocess,pathlib,hashlib,time,tempfile,shutil
 ROOT=pathlib.Path("web/doobr/dist")
 CANDIDATE="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
 DOMAIN="doobr.420integrated.org"
@@ -84,12 +84,14 @@ record()
 print("RM16_PROJECT_METADATA",out["projectValidation"],"host",host)
 if name!="doobr" or host!="doobr.pages.dev":
     fail("exact DOOBr project/Pages hostname mismatch")
-# A project-level setting can describe earlier deployments; verify the actual production
-# deployment has no functions. Do not modify project configuration or redeploy.
-if canonical.get("uses_functions") is True or (canonical.get("uses_functions") is not False and project.get("uses_functions") is True):
-    fail("canonical Pages deployment is not proven static")
-if canonical.get("environment") not in (None,"production"):
-    fail("canonical deployment is not production")
+if project.get("production_branch")!="main" or canonical.get("environment")!="production":
+    fail("canonical deployment is not verified main production")
+if metadata.get("commit_hash")!=CANDIDATE:
+    fail("canonical commit differs from qualified release; no deployment overwritten")
+# Previous log 158029390987 proves Wrangler compiled and uploaded the monorepo's
+# root functions/travel tree. A clean directory outside the checkout is required.
+out["initialFunctionsMetadata"]={"project":project.get("uses_functions"),"canonical":canonical.get("uses_functions")}
+record()
 print("RM16_PAGES_TARGET",name,host)
 assert (ROOT/"404.html").is_file() and (ROOT/"_headers").is_file() and not (ROOT/"private").exists()
 manifest={}
@@ -103,7 +105,7 @@ def request(host,path,method="GET"):
         if urllib.parse.urlparse(r.geturl()).hostname!=host:raise ValueError("unexpected cross-host redirect")
         return r.read(),r.headers
 routes={"/":"index.html","/coverage":"coverage.html","/consumer":"consumer.html","/courier":"courier.html","/retailer":"retailer.html","/operations":"operations.html","/styles.css":"styles.css","/status-ui.mjs":"status-ui.mjs","/assets/doobr-logo-480.png":"assets/doobr-logo-480.png"}
-denials=["/private/","/private/client.mjs","/private/v1/client","/checkout","/orders","/payment"]
+denials=["/private/","/private/client.mjs","/private/v1/client","/checkout","/orders","/payment","/travel/api/v1/events","/travel/api/v1/places","/travel/_travel-public.js"]
 expected={"x-content-type-options":"nosniff","x-frame-options":"DENY","referrer-policy":"no-referrer","permissions-policy":"geolocation=()","strict-transport-security":"max-age=","cache-control":"no-store"}
 csp=["default-src 'none'","script-src 'self'","style-src 'self'","img-src 'self'","connect-src 'none'","form-action 'none'","frame-ancestors 'none'","object-src 'none'","base-uri 'none'","worker-src 'none'"]
 def verify(host):
@@ -127,9 +129,50 @@ def poll(host,attempts=12):
             last=str(e)
             if i+1<attempts:time.sleep(5)
     return last
-problem=poll(host,3)
-if problem:fail("previously qualified Pages deployment no longer matches retained bytes/headers: "+problem)
-out["reusedExistingDeployment"]=True
+def production_is_static(p):
+    d=p.get("canonical_deployment") or {}
+    meta=(d.get("deployment_trigger") or {}).get("metadata") or {}
+    return (p.get("name")=="doobr" and p.get("subdomain")==host and p.get("production_branch")=="main"
+            and d.get("environment")=="production" and d.get("branch")=="main"
+            and meta.get("commit_hash")==CANDIDATE and d.get("uses_functions") is False)
+if not production_is_static(project):
+    # Deliberately run outside the checkout so Wrangler cannot discover repository
+    # root Functions, configs, bindings, or unrelated files. Only pinned dist bytes.
+    forbidden={"_worker.js","_routes.json","functions","wrangler.toml","wrangler.json","wrangler.jsonc"}
+    assert not any(part in forbidden for n in manifest for part in pathlib.PurePosixPath(n).parts)
+    with tempfile.TemporaryDirectory(prefix="doobr-rm16-static-",dir=os.environ.get("RUNNER_TEMP")) as tmp:
+        isolated=pathlib.Path(tmp).resolve()
+        checkout=pathlib.Path.cwd().resolve()
+        assert not isolated.is_relative_to(checkout) and not checkout.is_relative_to(isolated)
+        static=isolated/"dist"
+        shutil.copytree(ROOT,static)
+        assert {str(p.relative_to(static)) for p in static.rglob("*") if p.is_file()}==set(manifest)
+        for n,h in manifest.items():assert hashlib.sha256((static/n).read_bytes()).hexdigest()==h,n
+        assert set(p.name for p in isolated.iterdir())=={"dist"}
+        command=["npx","--yes","wrangler@4.177.0","pages","deploy","dist","--project-name=doobr","--branch=main","--commit-hash="+CANDIDATE,"--commit-message=DOOBR RM16 isolated informational artifact"]
+        try:
+            result=subprocess.run(command,cwd=isolated,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,check=False)
+        except OSError:fail("isolated Wrangler launch failed")
+        # Never print credentials or arbitrary tool output into evidence.
+        upload_lines=[line for line in result.stdout.splitlines() if any(k in line.lower() for k in ("uploading functions bundle","compiled worker successfully","uploading _headers","deployment complete"))]
+        out["isolatedDeploy"]={"exitCode":result.returncode,"qualifiedFiles":len(manifest),"isolatedWorkingDirectory":True,"functionsBundleDetected":any("functions bundle" in l.lower() or "compiled worker" in l.lower() for l in upload_lines)}
+        record()
+        if result.returncode!=0 or out["isolatedDeploy"]["functionsBundleDetected"]:
+            fail("isolated static deployment failed or unexpectedly compiled Functions")
+    for i in range(24):
+        try:project=api(PAGES+"/doobr")["result"]
+        except CFError as e:fail("cannot verify isolated production metadata: "+str(e))
+        if production_is_static(project):break
+        if i<23:time.sleep(5)
+    else:fail("Cloudflare does not yet prove isolated canonical deployment has no Functions")
+    out["reusedExistingDeployment"]=False
+else:out["reusedExistingDeployment"]=True
+d=project["canonical_deployment"]
+out["staticProduction"]={"id":d.get("id"),"branch":d.get("branch"),"environment":d.get("environment"),"usesFunctions":d.get("uses_functions"),"commit":(d.get("deployment_trigger") or {}).get("metadata",{}).get("commit_hash")}
+record()
+print("RM16_STATIC_DEPLOYMENT_PASS",out["staticProduction"])
+problem=poll(host,12)
+if problem:fail("isolated qualified Pages deployment does not match retained bytes/headers: "+problem)
 out["pagesHostVerified"]=True
 out["privateRoutesDenied"]=True
 out["status"]="PAGES_HOST_PASS_CANONICAL_PENDING"

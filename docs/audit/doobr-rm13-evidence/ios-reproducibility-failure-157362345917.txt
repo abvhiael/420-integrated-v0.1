@@ -1,0 +1,42 @@
+2026-12-22T04:38:43.2066300Z ##[group]Run set -euo pipefail
+2026-12-22T04:38:43.2066790Z [36;1mset -euo pipefail[0m
+2026-12-22T04:38:43.2067050Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T04:38:43.2067530Z [36;1msudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer[0m
+2026-12-22T04:38:43.2068060Z [36;1mmkdir -p rm13-ios-evidence[0m
+2026-12-22T04:38:43.2068320Z [36;1mgit rev-parse HEAD > rm13-ios-evidence/commit.txt[0m
+2026-12-22T04:38:43.2068770Z [36;1mxcodebuild -version | tee rm13-ios-evidence/xcode.txt[0m
+2026-12-22T04:38:43.2429630Z shell: /bin/bash -e {0}
+2026-12-22T04:38:43.2430310Z ##[endgroup]
+2026-12-22T04:38:43.8856970Z Xcode 16.4
+2026-12-22T04:38:43.8876340Z Build version 16F6
+2026-12-22T04:38:43.9168390Z ##[group]Run set -euo pipefail
+2026-12-22T04:38:43.9168750Z [36;1mset -euo pipefail[0m
+2026-12-22T04:38:43.9169000Z [36;1mP=mobile/doobr/ios/DOOBr.xcodeproj[0m
+2026-12-22T04:38:43.9170200Z [36;1mxcodebuild -project "$P" -scheme DOOBr -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doobr-sim" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build > rm13-ios-evidence/simulator-build.log 2>&1 || { tail -n 100 rm13-ios-evidence/simulator-build.log; exit 1; }[0m
+2026-12-22T04:38:43.9171370Z [36;1mfor n in 1 2; do[0m
+2026-12-22T04:38:43.9172510Z [36;1m  xcodebuild -project "$P" -scheme DOOBr -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/doobr-release-$n" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf build > "rm13-ios-evidence/release-$n.log" 2>&1 || { tail -n 100 "rm13-ios-evidence/release-$n.log"; exit 1; }[0m
+2026-12-22T04:38:43.9173820Z [36;1mdone[0m
+2026-12-22T04:38:43.9174020Z [36;1mpython3 - <<'PY'[0m
+2026-12-22T04:38:43.9174410Z [36;1mimport os,pathlib,hashlib,plistlib,json[0m
+2026-12-22T04:38:43.9174800Z [36;1mroot=pathlib.Path(os.environ["RUNNER_TEMP"])[0m
+2026-12-22T04:38:43.9175450Z [36;1ma=root/"doobr-release-1/Build/Products/Release-iphoneos/DOOBr.app";b=root/"doobr-release-2/Build/Products/Release-iphoneos/DOOBr.app"[0m
+2026-12-22T04:38:43.9176230Z [36;1mdef files(p):return {str(f.relative_to(p)):hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob("*") if f.is_file()}[0m
+2026-12-22T04:38:43.9176830Z [36;1mfirst,second=files(a),files(b)[0m
+2026-12-22T04:38:43.9177330Z [36;1m# Compare all app payload bytes; no signed provisioning artifact claimed.[0m
+2026-12-22T04:38:43.9177870Z [36;1mreport={"payload_identical":first==second,"first":first,"second":second}[0m
+2026-12-22T04:38:43.9178500Z [36;1mpathlib.Path("rm13-ios-evidence/reproducibility.json").write_text(json.dumps(report,indent=2)+"\n")[0m
+2026-12-22T04:38:43.9179180Z [36;1mprint("Unsigned iOS release payload identical:",first==second);assert first==second[0m
+2026-12-22T04:38:43.9181100Z [36;1mp=plistlib.loads((a/"Info.plist").read_bytes());assert not p.get("UIBackgroundModes") and "NSAppTransportSecurity" not in p and "NSLocationAlwaysAndWhenInUseUsageDescription" not in p[0m
+2026-12-22T04:38:43.9182240Z [36;1mPY[0m
+2026-12-22T04:38:43.9182880Z [36;1mditto -c -k --keepParent "$RUNNER_TEMP/doobr-release-1/Build/Products/Release-iphoneos/DOOBr.app" rm13-ios-evidence/DOOBr-device-unsigned.zip[0m
+2026-12-22T04:38:43.9183770Z [36;1mapp="$RUNNER_TEMP/doobr-sim/Build/Products/Debug-iphonesimulator/DOOBr.app"[0m
+2026-12-22T04:38:43.9184150Z [36;1mcodesign --verify --deep --strict "$app"[0m
+2026-12-22T04:38:43.9184650Z [36;1mcodesign -d --entitlements :- "$app" >rm13-ios-evidence/simulator-entitlements.plist[0m
+2026-12-22T04:38:43.9185160Z [36;1mditto -c -k --keepParent "$app" rm13-ios-evidence/DOOBr-simulator.zip[0m
+2026-12-22T04:38:43.9232600Z shell: /bin/bash -e {0}
+2026-12-22T04:38:43.9232960Z ##[endgroup]
+2026-12-22T04:39:44.7732720Z Unsigned iOS release payload identical: False
+2026-12-22T04:39:44.8172950Z Traceback (most recent call last):
+2026-12-22T04:39:44.8175670Z   File "<stdin>", line 9, in <module>
+2026-12-22T04:39:44.8176210Z AssertionError
+2026-12-22T04:39:44.8270880Z ##[error]Process completed with exit code 1.

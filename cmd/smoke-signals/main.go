@@ -23,6 +23,16 @@ func db(name string)*sql.DB{
  for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe database option")}}
  d,e:=sql.Open("postgres",raw);if e!=nil{log.Fatal("database open failed")};d.SetMaxOpenConns(12);d.SetMaxIdleConns(4);d.SetConnMaxLifetime(10*time.Minute);return d
 }
+// Optional advertising configuration must never take ordinary social access down.
+func sponsoredConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql.DB{
+ st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{return nil}
+ raw,e:=os.ReadFile(path);var cfg ss.SponsoredConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{return nil}
+ dsn:=os.Getenv("SS_SPONSORED_IDENTITY_DATABASE_URL");u,e:=url.Parse(dsn)
+ if e!=nil||u.User==nil||u.Hostname()==""||u.Fragment!=""||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Query().Get("sslmode")!="verify-full"||len(u.Query()["sslmode"])!=1{return nil}
+ for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){return nil}}
+ identity,e:=sql.Open("postgres",dsn);if e!=nil{return nil};identity.SetMaxOpenConns(4);identity.SetMaxIdleConns(2)
+ cfg.Identity=identity;if ss.SponsoredReady(ctx,d)!=nil||h.ConfigureSponsored(cfg)!=nil{identity.Close();return nil};return identity
+}
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
@@ -33,6 +43,9 @@ func main(){
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
  if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_SPONSORED_CONFIG");path!=""{
+  if identity:=sponsoredConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("sponsored configuration rejected; advertising disabled")}
+ }
  if path:=os.Getenv("SS_REWARDS_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe reward config")}
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("reward config unavailable")};var cfg ss.RewardConfig
@@ -61,7 +74,7 @@ func main(){
   w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Cache-Control","no-store");fs.ServeHTTP(w,r)
  })
  l,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
- go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);done()}}()
+ go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);_ =ss.PurgeSponsored(c,d);done()}}()
  go func(){for {c,done:=context.WithTimeout(context.Background(),15*time.Second);if _,err:=ss.RunScheduled(c,d,50);err!=nil{log.Print("publication scheduler unavailable")};done();time.Sleep(10*time.Second)}}()
  server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:60*time.Second,MaxHeaderBytes:16384}
  log.Fatal(server.Serve(l))

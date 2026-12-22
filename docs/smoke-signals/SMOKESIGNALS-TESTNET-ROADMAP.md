@@ -26,3 +26,15 @@ SS-10 pre-testnet repository closure is owner-authorized on 2026-12-22. The foll
 | SS-19-REWARD-03 — Operational delivery and recovery | Configure approved 420Notifications owner and external provider credentials; verify actual consent-controlled delivery and signed receipts, durable idempotency, restart/recovery and private finalized history with real beneficiaries. |
 
 Preserve local qualification; only execute operational acceptance and genuinely affected regressions. Final local evidence: [SS-10 runbook](SS-10-CREATOR-REWARDS.md). No live reward activation until approved.
+
+## SS-19/SS-20 — Mandatory SS-11 operational sponsored-attention acceptance
+
+SS-11 repository qualification is closed upon authorized merge on 2026-12-22. The existing operational prerequisites remain open; no live spending or advertising is authorized.
+
+| Gate | Required evidence |
+| --- | --- |
+| SS-19-ATTENTION-01 — Approved network and service bindings | Independently approved immutable deployment, actual chain and registry identities, canonical verifier/operator credentials, verified TLS read-only 420ID database and RPC, current Wallet association, stable subject and engagement key continuity. |
+| SS-19-ATTENTION-02 — Actual sponsored lifecycle | Approved real funded sponsor campaign and creative commitment, verified consent and independently reviewed eligible audience and human attention, real canonical proof/reservation/claim/refund, finality/reorg and recovery; retain actual transaction evidence. |
+| SS-20-ATTENTION-03 — Legal and live activation approval | Independently approved lawful advertiser, adult audience verification, privacy/disclosure policy, permitted creative, operator review procedure, actual rates and sponsor funds, production verification before enabling advertising. |
+
+Preserve local qualification; execute only operational acceptance and genuinely affected regressions. [Permanent final local evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/9d066e5d254a88bdf2759a169b20215039b64648/qualification/2815dc0a7fb204c665277f503d579aa03d05a5a6/ss11-final-evidence). No automatic campaign activation.

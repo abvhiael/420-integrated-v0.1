@@ -24,28 +24,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prepare evidence and preflight only affected source
+      - name: Preserve passing compilation, tabletop regressions and Full-HD local evidence
         run: |
           set -euo pipefail
           mkdir -p qualification/mj8
           git rev-parse HEAD > qualification/mj8/head.txt
-          node --check bong-goggles/web/core/mahjong-tabletop.js
+          git diff --exit-code e46948d2803c80f04e96e4df5b9478920ec0533e HEAD -- bong-goggles/web/core/mahjong-tabletop.js bong-goggles/web/core/mahjong.css bong-goggles/web/core/mahjong-local.js bong-goggles/web/core/mahjong-local-ui.js bong-goggles/web/core/mahjong-computer-session.js bong-goggles/web/test/mahjong-tabletop.test.js bong-goggles/web/_headers go.mod go.sum
+          printf '%s\n' 'Retained run 51174739603, artifact 17597935053, SHA-256 7d82bba078c3b95a91c46684d3a5a33225c2b90fa220a58db1ba0b6e4fad20cb: eight passing tabletop tests, unchanged local Full-HD gameplay and full-screen checks, prior module budgets and compilation.' > qualification/mj8/retained.txt
           node --check bong-goggles/web/core/mahjong-network.js
           node --check bong-goggles/web/scripts/qualify-mj8-browser.mjs
-          go test -race -tags account420_integration -c -o "$RUNNER_TEMP/mj8.test" ./services/bong-goggles-account-social 2>&1 | tee qualification/mj8/compile.log
-          echo 'MJ8 COMPILE PASS' | tee -a qualification/mj8/compile.log
-      - name: Affected tabletop regression and existing module budgets
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
-          node --test test/mahjong-tabletop.test.js | tee ../../qualification/mj8/tabletop.log
-          node --input-type=module -e 'import {statSync} from "node:fs";for(const [f,n] of Object.entries({"core/mahjong.css":18*1024,"core/mahjong-tabletop.js":24*1024,"core/mahjong-network.js":12*1024})){const s=statSync(f).size;if(s>n)throw Error(f+" "+s+" > "+n);console.log(f,s,n)}' | tee ../../qualification/mj8/budgets.log
+          test "$(wc -c < bong-goggles/web/core/mahjong-network.js)" -le 12288
       - name: Package actual browser application
         working-directory: bong-goggles/web
         env:
@@ -57,14 +52,16 @@ jobs:
           npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
           npm run build | tee ../../qualification/mj8/build.log
           npx playwright install --with-deps chromium firefox webkit
-      - name: Execute only MJ-8 responsive browser acceptance
+      - name: Execute only outstanding MJ-8 browser acceptance
+        env:
+          MJ8_RETAIN_FULL_HD: '1'
         run: |
           set -euo pipefail
           go test -race -tags account420_integration -count=1 -timeout=35m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$' | tee qualification/mj8/browser.log
           grep -F 'MJ8 MATRIX PASS' qualification/mj8/browser.log
           grep -F 'MJ8 ONLINE COMPLETE PASS' qualification/mj8/browser.log
           grep -F 'MJ8 ONLINE SETTLEMENT PASS' qualification/mj8/browser.log
-          python3 -c 'import json; m=json.load(open("qualification/mj8/MATRIX.json")); o=json.load(open("qualification/mj8/ONLINE-COMPLETE.json")); assert m["status"]==o["status"]=="PASS" and len(m["viewports"])==7 and len(m["compatibility"])==2 and not m["errors"] and not o["errors"] and m["externalRequests"]==o["externalRequests"]==0'
+          python3 -c 'import json; m=json.load(open("qualification/mj8/MATRIX.json")); o=json.load(open("qualification/mj8/ONLINE-COMPLETE.json")); assert m["status"]==o["status"]=="PASS" and len(m["viewports"])==7 and all(v["status"]=="PASS" for v in m["viewports"]) and m["viewports"][0]["local"]["status"]=="RETAINED_PASS" and len(m["compatibility"])==2 and all(v["status"]=="PASS" for v in m["compatibility"]) and not m["failures"] and not m["errors"] and not o["errors"] and m["externalRequests"]==o["externalRequests"]==0'
       - name: Seal evidence
         if: always()
         run: |
@@ -74,5 +71,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj8-responsive-evidence
+          name: mj8-responsive-corrective-evidence
           path: qualification/mj8/

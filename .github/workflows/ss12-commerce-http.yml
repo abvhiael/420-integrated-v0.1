@@ -1,0 +1,56 @@
+name: SS-12 actual 420Pay commerce and premium lifecycle
+on:
+  push:
+    branches: ['feature/smoke-signals-ss12']
+    paths:
+      - '.github/workflows/ss12-commerce-http.yml'
+permissions:
+  contents: read
+jobs:
+  commerce-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Deploy real canonical Pay contracts and execute authenticated lifecycle only
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss12-commerce"; mkdir -p "$d"
+          export SS12_ROOT="$RUNNER_TEMP/ss12-pay-contracts"
+          export SS12_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss12-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SS12_ANVIL_RPC" && break; sleep 1; done
+          export SS12_DEPLOYMENT="$d/deployment.json"
+          python3 smoke-signals/integrations/economics/ss12_deploy_pay.py > "$SS12_DEPLOYMENT"
+          go test -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS12ActualCommerceHTTP$' | tee "$d/http.txt"
+          test "$(grep -c -- '--- PASS: TestSS12ActualCommerceHTTP' "$d/http.txt")" -eq 1
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum deployment.json http.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss12-commerce-http-evidence
+          path: ${{ runner.temp }}/ss12-commerce
+          if-no-files-found: error

@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Qualify only Studio PostgreSQL and changed grants
+      - name: Qualify corrected Studio PostgreSQL and changed grants
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss12-studio"; mkdir -p "$d"

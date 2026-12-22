@@ -1,0 +1,97 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 157945133080,
+      "run_id": 51143514021,
+      "workflow_name": "SS-10 original-work and direct reward dependencies",
+      "head_branch": "feature/smoke-signals-ss10",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51143514021",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAkxkN4GA",
+      "head_sha": "2fdd85338299dff1c5690c84c2f8cb5d85288eb3",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/157945133080",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51143514021/job/157945133080",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-22T19:02:05Z",
+      "started_at": "2026-12-22T19:02:07Z",
+      "completed_at": "2026-12-22T19:03:07Z",
+      "name": "canonical",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-22T19:02:07Z",
+          "completed_at": "2026-12-22T19:02:08Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-22T19:02:08Z",
+          "completed_at": "2026-12-22T19:02:45Z"
+        },
+        {
+          "name": "Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-22T19:02:45Z",
+          "completed_at": "2026-12-22T19:02:48Z"
+        },
+        {
+          "name": "Compile only actual reward dependency closure and qualify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-22T19:02:48Z",
+          "completed_at": "2026-12-22T19:03:04Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-22T19:03:04Z",
+          "completed_at": "2026-12-22T19:03:05Z"
+        },
+        {
+          "name": "Post Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-22T19:03:05Z",
+          "completed_at": "2026-12-22T19:03:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-22T19:03:05Z",
+          "completed_at": "2026-12-22T19:03:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-22T19:03:06Z",
+          "completed_at": "2026-12-22T19:03:06Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/157945133080",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000218068,
+      "runner_name": "GitHub Actions 1000218068",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

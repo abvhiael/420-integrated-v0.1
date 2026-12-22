@@ -1,0 +1,15 @@
+{
+  "source": "2fdd85338299dff1c5690c84c2f8cb5d85288eb3",
+  "run": 51143514021,
+  "job": 157945133080,
+  "artifact": 17581973414,
+  "size": 2412,
+  "sha256": "d31366498ad7b1caeddbe735a7d2b2c2171eea7bd9dab34ce137fa278485a7a5",
+  "crc": "verified",
+  "innerChecksums": 2,
+  "sourceMatch": true,
+  "tests": 53,
+  "newTests": 5,
+  "directRegressions": 48,
+  "scope": "Local canonical contracts and direct reward dependencies; not production deployment."
+}

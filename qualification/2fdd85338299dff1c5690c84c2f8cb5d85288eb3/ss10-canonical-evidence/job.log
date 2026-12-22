@@ -1,0 +1,388 @@
+﻿2026-12-22T19:02:07.7645241Z Current runner version: '2.338.2'
+2026-12-22T19:02:07.7661423Z ##[group]Runner Image Provisioner
+2026-12-22T19:02:07.7661948Z Hosted Compute Agent
+2026-12-22T19:02:07.7662330Z Version: 20261111.635
+2026-12-22T19:02:07.7662742Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T19:02:07.7663197Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T19:02:07.7663612Z Worker ID: {10036660-494e-4925-b523-4e52dc4bcf6d}
+2026-12-22T19:02:07.7664032Z Region: eastus2
+2026-12-22T19:02:07.7664392Z Cloud: Azure
+2026-12-22T19:02:07.7664746Z ##[endgroup]
+2026-12-22T19:02:07.7665687Z ##[group]Operating System
+2026-12-22T19:02:07.7666031Z Ubuntu
+2026-12-22T19:02:07.7666402Z 24.04.5
+2026-12-22T19:02:07.7666738Z LTS
+2026-12-22T19:02:07.7667273Z ##[endgroup]
+2026-12-22T19:02:07.7667619Z ##[group]Runner Image
+2026-12-22T19:02:07.7667993Z Image: ubuntu-24.04
+2026-12-22T19:02:07.7668403Z Version: 20261129.29.1
+2026-12-22T19:02:07.7669101Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T19:02:07.7670236Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T19:02:07.7670765Z ##[endgroup]
+2026-12-22T19:02:07.7671488Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T19:02:07.7672750Z Contents: read
+2026-12-22T19:02:07.7673148Z Metadata: read
+2026-12-22T19:02:07.7673483Z ##[endgroup]
+2026-12-22T19:02:07.7674736Z Secret source: Actions
+2026-12-22T19:02:07.7675321Z Cache mode: write
+2026-12-22T19:02:07.7675867Z Prepare workflow directory
+2026-12-22T19:02:07.7878730Z Prepare all required actions
+2026-12-22T19:02:07.7923481Z Getting action download info
+2026-12-22T19:02:08.1169471Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T19:02:08.2595377Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-22T19:02:08.4790344Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-22T19:02:08.7281418Z Complete job name: canonical
+2026-12-22T19:02:08.7882219Z ##[group]Run actions/checkout@v4
+2026-12-22T19:02:08.7882993Z with:
+2026-12-22T19:02:08.7883662Z   persist-credentials: false
+2026-12-22T19:02:08.7884371Z   repository: abvhiael/420-integrated-v0.1
+2026-12-22T19:02:08.7889891Z   token: ***
+2026-12-22T19:02:08.7890412Z   ssh-strict: true
+2026-12-22T19:02:08.7890934Z   ssh-user: git
+2026-12-22T19:02:08.7891456Z   clean: true
+2026-12-22T19:02:08.7892045Z   sparse-checkout-cone-mode: true
+2026-12-22T19:02:08.7892698Z   fetch-depth: 1
+2026-12-22T19:02:08.7893235Z   fetch-tags: false
+2026-12-22T19:02:08.7893781Z   show-progress: true
+2026-12-22T19:02:08.7894326Z   lfs: false
+2026-12-22T19:02:08.7894827Z   submodules: false
+2026-12-22T19:02:08.7895382Z   set-safe-directory: true
+2026-12-22T19:02:08.7896007Z   allow-unsafe-pr-checkout: false
+2026-12-22T19:02:08.7896794Z ##[endgroup]
+2026-12-22T19:02:08.9777748Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-22T19:02:08.9780139Z ##[group]Getting Git version info
+2026-12-22T19:02:08.9781541Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T19:02:08.9783412Z [command]/usr/bin/git version
+2026-12-22T19:02:09.1100728Z git version 2.56.1
+2026-12-22T19:02:09.1117429Z ##[endgroup]
+2026-12-22T19:02:09.1129362Z Temporarily overriding HOME='/home/runner/work/_temp/b1770164-ff4e-44c4-a740-03b68cbc7516' before making global git config changes
+2026-12-22T19:02:09.1131519Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T19:02:09.1133683Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T19:02:09.1380385Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T19:02:09.1383247Z ##[group]Initializing the repository
+2026-12-22T19:02:09.1385922Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T19:02:09.2313413Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T19:02:09.2314892Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T19:02:09.2315997Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T19:02:09.2317050Z hint: call:
+2026-12-22T19:02:09.2317558Z hint:
+2026-12-22T19:02:09.2318182Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T19:02:09.2318902Z hint:
+2026-12-22T19:02:09.2319570Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T19:02:09.2320659Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T19:02:09.2321515Z hint:
+2026-12-22T19:02:09.2322000Z hint: 	git branch -m <name>
+2026-12-22T19:02:09.2322551Z hint:
+2026-12-22T19:02:09.2323279Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T19:02:09.2426162Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-22T19:02:09.2434834Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T19:02:09.2680086Z ##[endgroup]
+2026-12-22T19:02:09.2681423Z ##[group]Disabling automatic garbage collection
+2026-12-22T19:02:09.2683105Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T19:02:09.2719813Z ##[endgroup]
+2026-12-22T19:02:09.2721005Z ##[group]Setting up auth
+2026-12-22T19:02:09.2724483Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T19:02:09.2762963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T19:02:09.4932309Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T19:02:09.4970361Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T19:02:09.5160684Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T19:02:09.5196557Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T19:02:09.5386229Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T19:02:09.5428642Z ##[endgroup]
+2026-12-22T19:02:09.5429563Z ##[group]Fetching the repository
+2026-12-22T19:02:09.5438008Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2fdd85338299dff1c5690c84c2f8cb5d85288eb3:refs/remotes/origin/feature/smoke-signals-ss10
+2026-12-22T19:02:41.2859900Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T19:02:41.2860360Z  * [new ref]           2fdd85338299dff1c5690c84c2f8cb5d85288eb3 -> origin/feature/smoke-signals-ss10
+2026-12-22T19:02:41.2863583Z ##[endgroup]
+2026-12-22T19:02:41.2863955Z ##[group]Determining the checkout info
+2026-12-22T19:02:41.2865920Z ##[endgroup]
+2026-12-22T19:02:41.2871259Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T19:02:41.3009247Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T19:02:41.3041943Z ##[group]Checking out the ref
+2026-12-22T19:02:41.3044394Z [command]/usr/bin/git checkout --progress --force -B feature/smoke-signals-ss10 refs/remotes/origin/feature/smoke-signals-ss10
+2026-12-22T19:02:42.5905515Z Updating files:  20% (4133/20337)
+2026-12-22T19:02:42.6575148Z Updating files:  21% (4271/20337)
+2026-12-22T19:02:42.9438480Z Updating files:  22% (4475/20337)
+2026-12-22T19:02:42.9760309Z Updating files:  23% (4678/20337)
+2026-12-22T19:02:43.0219635Z Updating files:  24% (4881/20337)
+2026-12-22T19:02:43.0275323Z Updating files:  25% (5085/20337)
+2026-12-22T19:02:43.0457593Z Updating files:  26% (5288/20337)
+2026-12-22T19:02:43.0563331Z Updating files:  27% (5491/20337)
+2026-12-22T19:02:43.0656995Z Updating files:  28% (5695/20337)
+2026-12-22T19:02:43.0743830Z Updating files:  29% (5898/20337)
+2026-12-22T19:02:43.0828827Z Updating files:  30% (6102/20337)
+2026-12-22T19:02:43.0914522Z Updating files:  31% (6305/20337)
+2026-12-22T19:02:43.0996193Z Updating files:  32% (6508/20337)
+2026-12-22T19:02:43.1061782Z Updating files:  33% (6712/20337)
+2026-12-22T19:02:43.1152201Z Updating files:  34% (6915/20337)
+2026-12-22T19:02:43.1252244Z Updating files:  35% (7118/20337)
+2026-12-22T19:02:43.1352224Z Updating files:  36% (7322/20337)
+2026-12-22T19:02:43.1704473Z Updating files:  37% (7525/20337)
+2026-12-22T19:02:43.1810199Z Updating files:  38% (7729/20337)
+2026-12-22T19:02:43.1965972Z Updating files:  39% (7932/20337)
+2026-12-22T19:02:43.2280295Z Updating files:  40% (8135/20337)
+2026-12-22T19:02:43.2408320Z Updating files:  41% (8339/20337)
+2026-12-22T19:02:43.2501015Z Updating files:  42% (8542/20337)
+2026-12-22T19:02:43.2592441Z Updating files:  43% (8745/20337)
+2026-12-22T19:02:43.2651773Z Updating files:  44% (8949/20337)
+2026-12-22T19:02:43.2716661Z Updating files:  45% (9152/20337)
+2026-12-22T19:02:43.2844265Z Updating files:  46% (9356/20337)
+2026-12-22T19:02:43.3063527Z Updating files:  47% (9559/20337)
+2026-12-22T19:02:43.6662796Z Updating files:  48% (9762/20337)
+2026-12-22T19:02:43.7050782Z Updating files:  48% (9774/20337)
+2026-12-22T19:02:44.0624992Z Updating files:  49% (9966/20337)
+2026-12-22T19:02:44.0735949Z Updating files:  50% (10169/20337)
+2026-12-22T19:02:44.0813028Z Updating files:  51% (10372/20337)
+2026-12-22T19:02:44.0952256Z Updating files:  52% (10576/20337)
+2026-12-22T19:02:44.1533798Z Updating files:  53% (10779/20337)
+2026-12-22T19:02:44.1619919Z Updating files:  54% (10982/20337)
+2026-12-22T19:02:44.1684737Z Updating files:  55% (11186/20337)
+2026-12-22T19:02:44.1787597Z Updating files:  56% (11389/20337)
+2026-12-22T19:02:44.1890409Z Updating files:  57% (11593/20337)
+2026-12-22T19:02:44.2000891Z Updating files:  58% (11796/20337)
+2026-12-22T19:02:44.2083735Z Updating files:  59% (11999/20337)
+2026-12-22T19:02:44.2181892Z Updating files:  60% (12203/20337)
+2026-12-22T19:02:44.2313602Z Updating files:  61% (12406/20337)
+2026-12-22T19:02:44.2406084Z Updating files:  62% (12609/20337)
+2026-12-22T19:02:44.2528591Z Updating files:  63% (12813/20337)
+2026-12-22T19:02:44.2631589Z Updating files:  64% (13016/20337)
+2026-12-22T19:02:44.4617107Z Updating files:  65% (13220/20337)
+2026-12-22T19:02:44.7276100Z Updating files:  65% (13245/20337)
+2026-12-22T19:02:44.7604177Z Updating files:  66% (13423/20337)
+2026-12-22T19:02:44.7717269Z Updating files:  67% (13626/20337)
+2026-12-22T19:02:44.7895519Z Updating files:  68% (13830/20337)
+2026-12-22T19:02:44.8222130Z Updating files:  69% (14033/20337)
+2026-12-22T19:02:44.8294047Z Updating files:  70% (14236/20337)
+2026-12-22T19:02:44.8371933Z Updating files:  71% (14440/20337)
+2026-12-22T19:02:44.8447550Z Updating files:  72% (14643/20337)
+2026-12-22T19:02:44.8531941Z Updating files:  73% (14847/20337)
+2026-12-22T19:02:44.8663064Z Updating files:  74% (15050/20337)
+2026-12-22T19:02:44.8754063Z Updating files:  75% (15253/20337)
+2026-12-22T19:02:44.8874023Z Updating files:  76% (15457/20337)
+2026-12-22T19:02:44.9297199Z Updating files:  77% (15660/20337)
+2026-12-22T19:02:44.9469352Z Updating files:  78% (15863/20337)
+2026-12-22T19:02:44.9543816Z Updating files:  79% (16067/20337)
+2026-12-22T19:02:44.9620300Z Updating files:  80% (16270/20337)
+2026-12-22T19:02:45.0329754Z Updating files:  81% (16473/20337)
+2026-12-22T19:02:45.0418792Z Updating files:  82% (16677/20337)
+2026-12-22T19:02:45.0500041Z Updating files:  83% (16880/20337)
+2026-12-22T19:02:45.0590569Z Updating files:  84% (17084/20337)
+2026-12-22T19:02:45.0677786Z Updating files:  85% (17287/20337)
+2026-12-22T19:02:45.0764048Z Updating files:  86% (17490/20337)
+2026-12-22T19:02:45.0846230Z Updating files:  87% (17694/20337)
+2026-12-22T19:02:45.0929959Z Updating files:  88% (17897/20337)
+2026-12-22T19:02:45.1012473Z Updating files:  89% (18100/20337)
+2026-12-22T19:02:45.1153921Z Updating files:  90% (18304/20337)
+2026-12-22T19:02:45.1230524Z Updating files:  91% (18507/20337)
+2026-12-22T19:02:45.1310601Z Updating files:  92% (18711/20337)
+2026-12-22T19:02:45.1456717Z Updating files:  93% (18914/20337)
+2026-12-22T19:02:45.1522140Z Updating files:  94% (19117/20337)
+2026-12-22T19:02:45.1649382Z Updating files:  95% (19321/20337)
+2026-12-22T19:02:45.1727402Z Updating files:  96% (19524/20337)
+2026-12-22T19:02:45.1865175Z Updating files:  97% (19727/20337)
+2026-12-22T19:02:45.2126323Z Updating files:  98% (19931/20337)
+2026-12-22T19:02:45.2371423Z Updating files:  99% (20134/20337)
+2026-12-22T19:02:45.2371687Z Updating files: 100% (20337/20337)
+2026-12-22T19:02:45.2371936Z Updating files: 100% (20337/20337), done.
+2026-12-22T19:02:45.3071457Z Switched to a new branch 'feature/smoke-signals-ss10'
+2026-12-22T19:02:45.3073161Z branch 'feature/smoke-signals-ss10' set up to track 'origin/feature/smoke-signals-ss10'.
+2026-12-22T19:02:45.3372126Z ##[endgroup]
+2026-12-22T19:02:45.3435752Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T19:02:45.3475469Z 2fdd85338299dff1c5690c84c2f8cb5d85288eb3
+2026-12-22T19:02:45.4119897Z ##[group]Removing auth
+2026-12-22T19:02:45.4123048Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T19:02:45.4158322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T19:02:45.4371627Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T19:02:45.4399461Z http.https://github.com/.extraheader
+2026-12-22T19:02:45.4404667Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T19:02:45.4440809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T19:02:45.4648544Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T19:02:45.4685098Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T19:02:45.4889676Z ##[endgroup]
+2026-12-22T19:02:45.5385878Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-22T19:02:45.5386058Z with:
+2026-12-22T19:02:45.5386194Z   version: stable
+2026-12-22T19:02:45.5386312Z   network: ethereum
+2026-12-22T19:02:45.5386430Z   cache: true
+2026-12-22T19:02:45.5386599Z   cache-key: canonical-2fdd85338299dff1c5690c84c2f8cb5d85288eb3
+2026-12-22T19:02:45.5386808Z   cache-restore-keys: canonical-
+2026-12-22T19:02:45.5387126Z ##[endgroup]
+2026-12-22T19:02:45.6263831Z Installing Foundry (version: stable)
+2026-12-22T19:02:45.6265167Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-22T19:02:45.6826720Z Running foundryup installer...
+2026-12-22T19:02:46.0898607Z Running: foundryup 
+2026-12-22T19:02:48.1208377Z Added /home/runner/.foundry/bin to PATH
+2026-12-22T19:02:48.1208901Z Primary key: linux-foundry-chain-fork-canonical-2fdd85338299dff1c5690c84c2f8cb5d85288eb3
+2026-12-22T19:02:48.1212843Z Restore keys: linux-foundry-chain-fork-canonical-
+2026-12-22T19:02:48.1957781Z Cache not found
+2026-12-22T19:02:48.1957997Z Running: forge --version
+2026-12-22T19:02:48.2021418Z forge Version: 1.11.0
+2026-12-22T19:02:48.2021671Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T19:02:48.2021882Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T19:02:48.2022062Z Build Profile: build
+2026-12-22T19:02:48.2027953Z Running: cast --version
+2026-12-22T19:02:48.2120592Z cast Version: 1.11.0
+2026-12-22T19:02:48.2120859Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T19:02:48.2121450Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T19:02:48.2121714Z Build Profile: build
+2026-12-22T19:02:48.2130378Z Running: anvil --version
+2026-12-22T19:02:48.2172968Z anvil Version: 1.11.0
+2026-12-22T19:02:48.2173202Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T19:02:48.2173494Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T19:02:48.2173744Z Build Profile: build
+2026-12-22T19:02:48.2176611Z Running: chisel --version
+2026-12-22T19:02:48.2218643Z chisel Version: 1.11.0
+2026-12-22T19:02:48.2218872Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T19:02:48.2219161Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T19:02:48.2219407Z Build Profile: build
+2026-12-22T19:02:48.2575926Z ##[group]Run set -euo pipefail
+2026-12-22T19:02:48.2576192Z [36;1mset -euo pipefail[0m
+2026-12-22T19:02:48.2576349Z [36;1md="$RUNNER_TEMP/ss10"; mkdir -p "$d"[0m
+2026-12-22T19:02:48.2576543Z [36;1mexport SS10_ROOT="$RUNNER_TEMP/ss10-contracts"[0m
+2026-12-22T19:02:48.2576731Z [36;1mpython3 - <<'PY'[0m
+2026-12-22T19:02:48.2577052Z [36;1mimport os,re,pathlib,shutil[0m
+2026-12-22T19:02:48.2577217Z [36;1msrc=pathlib.Path("contracts").resolve()[0m
+2026-12-22T19:02:48.2577414Z [36;1mdst=pathlib.Path(os.environ["SS10_ROOT"]);dst.mkdir()[0m
+2026-12-22T19:02:48.2577950Z [36;1mqueue=[src/"test"/name for name in ("SmokeSignalsCreatorRewards420.t.sol","RewardsCore420.t.sol","RewardsHardening420.t.sol","RewardsCrossDappHardening420.t.sol","BongGogglesRewardsIntegration420.t.sol","TownRewardsIntegration420.t.sol")][0m
+2026-12-22T19:02:48.2578504Z [36;1mseen=set()[0m
+2026-12-22T19:02:48.2578649Z [36;1mwhile queue:[0m
+2026-12-22T19:02:48.2578801Z [36;1m    p=queue.pop().resolve()[0m
+2026-12-22T19:02:48.2578948Z [36;1m    if p in seen: continue[0m
+2026-12-22T19:02:48.2579088Z [36;1m    seen.add(p)[0m
+2026-12-22T19:02:48.2579217Z [36;1m    rel=p.relative_to(src)[0m
+2026-12-22T19:02:48.2579398Z [36;1m    out=dst/rel;out.parent.mkdir(parents=True,exist_ok=True)[0m
+2026-12-22T19:02:48.2579591Z [36;1m    shutil.copyfile(p,out)[0m
+2026-12-22T19:02:48.2579806Z [36;1m    for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):[0m
+2026-12-22T19:02:48.2580040Z [36;1m        queue.append(p.parent/imp)[0m
+2026-12-22T19:02:48.2580407Z [36;1m(dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')[0m
+2026-12-22T19:02:48.2580784Z [36;1mprint("Dependency source files:",len(seen))[0m
+2026-12-22T19:02:48.2580941Z [36;1mPY[0m
+2026-12-22T19:02:48.2581094Z [36;1mforge test --root "$SS10_ROOT" -vv | tee "$d/contracts.txt"[0m
+2026-12-22T19:02:48.2581294Z [36;1mgit rev-parse HEAD > "$d/source.txt"[0m
+2026-12-22T19:02:48.2581491Z [36;1m(cd "$d" && sha256sum contracts.txt source.txt > SHA256SUMS)[0m
+2026-12-22T19:02:48.2620112Z shell: /usr/bin/bash -e {0}
+2026-12-22T19:02:48.2620273Z ##[endgroup]
+2026-12-22T19:02:48.3321123Z Dependency source files: 36
+2026-12-22T19:02:48.7862674Z Compiling 36 files with Solc 0.8.24
+2026-12-22T19:03:04.7342514Z Solc 0.8.24 finished in 15.95s
+2026-12-22T19:03:04.7420457Z Compiler run successful with warnings:
+2026-12-22T19:03:04.7420856Z Warning (2018): Function state mutability can be restricted to pure
+2026-12-22T19:03:04.7421247Z    --> test/TownRewardsIntegration420.t.sol:147:5:
+2026-12-22T19:03:04.7421551Z     |
+2026-12-22T19:03:04.7421874Z 147 |     function testAllFrozenTownContributionClassesAreSupported() public {
+2026-12-22T19:03:04.7422322Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-22T19:03:04.7422582Z 
+2026-12-22T19:03:04.7517400Z 
+2026-12-22T19:03:04.7518120Z Ran 7 tests for test/BongGogglesRewardsIntegration420.t.sol:BongGogglesRewardsIntegration420Test
+2026-12-22T19:03:04.7518964Z [PASS] testAdapterRejectsDuplicateCanonicalSource() (gas: 439100)
+2026-12-22T19:03:04.7519628Z [PASS] testCanonicalPostCanBeRelayedWithoutRedirectingBeneficiary() (gas: 400366)
+2026-12-22T19:03:04.7520561Z [PASS] testCommentsAreNotDefaultRewardable() (gas: 214903)
+2026-12-22T19:03:04.7521124Z [PASS] testCorrectionAndVerificationUseCanonicalAuthors() (gas: 724541)
+2026-12-22T19:03:04.7521686Z [PASS] testHiddenContentFailsClosed() (gas: 207440)
+2026-12-22T19:03:04.7522245Z [PASS] testInvalidDiscoveryCannotProduceRewardContribution() (gas: 194750)
+2026-12-22T19:03:04.7522917Z [PASS] testReviewVersionsShareOneRewardSourcePerAuthorSubject() (gas: 539063)
+2026-12-22T19:03:04.7523921Z Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.16ms (724.74µs CPU time)
+2026-12-22T19:03:04.7524361Z 
+2026-12-22T19:03:04.7524857Z Ran 6 tests for test/RewardsCore420.t.sol:RewardsCore420Test
+2026-12-22T19:03:04.7525338Z [PASS] testAccrueAndClaim() (gas: 950556)
+2026-12-22T19:03:04.7525835Z [PASS] testContributionCannotAccrueTwice() (gas: 908060)
+2026-12-22T19:03:04.7526324Z [PASS] testContributionReplayDenied() (gas: 264961)
+2026-12-22T19:03:04.7526786Z [PASS] testPolicyCanDenyReward() (gas: 698183)
+2026-12-22T19:03:04.7527356Z [PASS] testPublisherDefaultsDeny() (gas: 43831)
+2026-12-22T19:03:04.7527839Z [PASS] testUnauthorizedDelegatedClaimDenied() (gas: 919314)
+2026-12-22T19:03:04.7528500Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 1.39ms (800.09µs CPU time)
+2026-12-22T19:03:04.7530067Z 
+2026-12-22T19:03:04.7530340Z Ran 8 tests for test/TownRewardsIntegration420.t.sol:TownRewardsIntegration420Test
+2026-12-22T19:03:04.7530837Z [PASS] testAllFrozenTownContributionClassesAreSupported() (gas: 332)
+2026-12-22T19:03:04.7531346Z [PASS] testSameSourceCanRepresentDifferentApprovedContributionClasses() (gas: 620673)
+2026-12-22T19:03:04.7531879Z [PASS] testSourceCannotBeRewardRegisteredTwiceForSameType() (gas: 396463)
+2026-12-22T19:03:04.7532306Z [PASS] testTownAdapterIsOptionalAndDefaultDeny() (gas: 104754)
+2026-12-22T19:03:04.7532568Z [PASS] testUnsupportedContributionTypeRejected() (gas: 90301)
+2026-12-22T19:03:04.7532808Z [PASS] testUnverifiedContributionRejected() (gas: 96065)
+2026-12-22T19:03:04.7533053Z [PASS] testVerifiedPostPublishesCanonicalContribution() (gas: 368654)
+2026-12-22T19:03:04.7533313Z [PASS] testVerifierBindsBeneficiaryAndEvidence() (gas: 177204)
+2026-12-22T19:03:04.7533639Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 469.94µs (521.22µs CPU time)
+2026-12-22T19:03:04.7533833Z 
+2026-12-22T19:03:04.7533986Z Ran 10 tests for test/RewardsCrossDappHardening420.t.sol:RewardsCrossDappHardening420Test
+2026-12-22T19:03:04.7534330Z [PASS] testAdaptersRejectForeignContributionTypesBeforePublication() (gas: 265989)
+2026-12-22T19:03:04.7534660Z [PASS] testBeneficiaryAndEvidenceCannotBeSwappedAcrossAdapters() (gas: 432968)
+2026-12-22T19:03:04.7534968Z [PASS] testCampaignAccountingRemainsIsolatedAcrossDapps() (gas: 3267561)
+2026-12-22T19:03:04.7535243Z [PASS] testPublishCapabilityIsStrictlyAppScoped() (gas: 765488)
+2026-12-22T19:03:04.7535501Z [PASS] testReplayWithinOneAppDoesNotBlockOtherApps() (gas: 890254)
+2026-12-22T19:03:04.7535775Z [PASS] testRevertingVerifierLeavesRegistryUntouched() (gas: 1400417)
+2026-12-22T19:03:04.7536091Z [PASS] testSameContributionCanParticipateInIndependentMatchingCampaigns() (gas: 2630002)
+2026-12-22T19:03:04.7536419Z [PASS] testSameSourceAndEvidenceRemainDistinctAcrossApps() (gas: 1304985)
+2026-12-22T19:03:04.7536775Z [PASS] testWrongAppCampaignCannotConsumeContributionAndLegitimateCampaignStillCan() (gas: 2439777)
+2026-12-22T19:03:04.7537451Z [PASS] testWrongTypeCampaignCannotConsumeContribution() (gas: 1806942)
+2026-12-22T19:03:04.7537890Z Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 2.59ms (2.33ms CPU time)
+2026-12-22T19:03:04.7560894Z 
+2026-12-22T19:03:04.7561164Z Ran 5 tests for test/SmokeSignalsCreatorRewards420.t.sol:SmokeSignalsCreatorRewards420Test
+2026-12-22T19:03:04.7561656Z [PASS] testBypassDuplicateCrossCampaignAndExpired() (gas: 3290510)
+2026-12-22T19:03:04.7562039Z [PASS] testCanonicalLifecycleAndClaimAfterPause() (gas: 1617269)
+2026-12-22T19:03:04.7562578Z [PASS] testConsentRevocationAndCooldown() (gas: 5260162)
+2026-12-22T19:03:04.7562889Z [PASS] testCrossAppActualAdapters() (gas: 4553180)
+2026-12-22T19:03:04.7563207Z [PASS] testSponsorFullFundingAndActivation() (gas: 3077736)
+2026-12-22T19:03:04.7563595Z Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.92ms (5.07ms CPU time)
+2026-12-22T19:03:04.7563873Z 
+2026-12-22T19:03:04.7564038Z Ran 17 tests for test/RewardsHardening420.t.sol:RewardsHardening420Test
+2026-12-22T19:03:04.7564455Z [PASS] testCampaignBudgetExactBoundaryThenRejects() (gas: 1668195)
+2026-12-22T19:03:04.7564890Z [PASS] testCampaignTimingFailClosedBeforeAndAfterWindow() (gas: 1240907)
+2026-12-22T19:03:04.7565348Z [PASS] testClaimReentrancyCannotDoublePay() (gas: 1301135)
+2026-12-22T19:03:04.7565989Z [PASS] testCrossAppCampaignCannotRewardContribution() (gas: 660389)
+2026-12-22T19:03:04.7566494Z [PASS] testCrossTypeCampaignCannotRewardContribution() (gas: 660371)
+2026-12-22T19:03:04.7567132Z [PASS] testDeactivationBlocksFreshAccrualButPreservesExistingClaim() (gas: 1261611)
+2026-12-22T19:03:04.7567554Z [PASS] testDelegatedClaimRequiresExplicitAccountScopeAndPaysCanonicalUser() (gas: 1040547)
+2026-12-22T19:03:04.7567969Z [PASS] testDistributorBindingIsDefaultDenyAndOneTime() (gas: 726856)
+2026-12-22T19:03:04.7568364Z [PASS] testFundedReservedAvailableInvariantAcrossAccrualAndClaim() (gas: 1008811)
+2026-12-22T19:03:04.7568771Z [PASS] testPerAccountCapExactBoundaryThenRejects() (gas: 1648982)
+2026-12-22T19:03:04.7569094Z [PASS] testPolicyDenialFailsClosedWithoutConsumingContribution() (gas: 719895)
+2026-12-22T19:03:04.7569445Z [PASS] testPolicyFailureFailsClosedWithoutEconomicMutation() (gas: 801246)
+2026-12-22T19:03:04.7569766Z [PASS] testSameContributionCanAccrueAcrossIndependentCampaigns() (gas: 1516151)
+2026-12-22T19:03:04.7570071Z [PASS] testSameContributionCannotAccrueTwiceInSameCampaign() (gas: 908284)
+2026-12-22T19:03:04.7570371Z [PASS] testScorerCannotExceedPerContributionCap() (gas: 798491)
+2026-12-22T19:03:04.7570648Z [PASS] testScorerFailureFailsClosedWithoutEconomicMutation() (gas: 793241)
+2026-12-22T19:03:04.7570967Z [PASS] testUnderfundedReserveRevertsAtomicallyAndCanRetryAfterTopUp() (gas: 1220848)
+2026-12-22T19:03:04.7571283Z Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 7.16ms (3.31ms CPU time)
+2026-12-22T19:03:04.7571459Z 
+2026-12-22T19:03:04.7571609Z Ran 6 test suites in 10.36ms (18.69ms CPU time): 53 tests passed, 0 failed, 0 skipped (53 total tests)
+2026-12-22T19:03:04.7715216Z ##[group]Run actions/upload-artifact@v4
+2026-12-22T19:03:04.7715386Z with:
+2026-12-22T19:03:04.7715514Z   name: ss10-canonical-evidence
+2026-12-22T19:03:04.7715668Z   path: /home/runner/work/_temp/ss10
+2026-12-22T19:03:04.7715825Z   if-no-files-found: error
+2026-12-22T19:03:04.7715968Z   compression-level: 6
+2026-12-22T19:03:04.7716095Z   overwrite: false
+2026-12-22T19:03:04.7716225Z   include-hidden-files: false
+2026-12-22T19:03:04.7716371Z ##[endgroup]
+2026-12-22T19:03:04.8944354Z (node:2272) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T19:03:04.8944904Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T19:03:04.8990324Z With the provided path, there will be 3 files uploaded
+2026-12-22T19:03:04.8993052Z Artifact name is valid!
+2026-12-22T19:03:04.8993363Z Root directory input is valid!
+2026-12-22T19:03:05.0888163Z Beginning upload of artifact content to blob storage
+2026-12-22T19:03:05.1037999Z (node:2272) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-22T19:03:05.1673280Z Uploaded bytes 2412
+2026-12-22T19:03:05.1849571Z Finished uploading artifact content to blob storage!
+2026-12-22T19:03:05.1850457Z SHA256 digest of uploaded artifact zip is d31366498ad7b1caeddbe735a7d2b2c2171eea7bd9dab34ce137fa278485a7a5
+2026-12-22T19:03:05.1850972Z Finalizing artifact upload
+2026-12-22T19:03:05.5277053Z Artifact ss10-canonical-evidence.zip successfully finalized. Artifact ID 17581973414
+2026-12-22T19:03:05.5277710Z Artifact ss10-canonical-evidence has been successfully uploaded! Final size is 2412 bytes. Artifact ID is 17581973414
+2026-12-22T19:03:05.5281741Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51143514021/artifacts/17581973414
+2026-12-22T19:03:05.5451013Z Post job cleanup.
+2026-12-22T19:03:05.6418405Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-22T19:03:05.7783624Z Sent 274 of 274 (100.0%), 0.0 MBs/sec
+2026-12-22T19:03:05.8928818Z Cache saved with the key: linux-foundry-chain-fork-canonical-2fdd85338299dff1c5690c84c2f8cb5d85288eb3
+2026-12-22T19:03:05.9043782Z Post job cleanup.
+2026-12-22T19:03:05.9609849Z [command]/usr/bin/git version
+2026-12-22T19:03:05.9646000Z git version 2.56.1
+2026-12-22T19:03:05.9672115Z Temporarily overriding HOME='/home/runner/work/_temp/c01f4f61-835b-48ce-9d35-e659fde22203' before making global git config changes
+2026-12-22T19:03:05.9672849Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T19:03:05.9676230Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T19:03:05.9709405Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T19:03:05.9740151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T19:03:05.9986212Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T19:03:06.0038629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T19:03:06.0294790Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T19:03:06.0322106Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T19:03:06.0655997Z Cleaning up orphan processes
+2026-12-22T19:03:06.0913188Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

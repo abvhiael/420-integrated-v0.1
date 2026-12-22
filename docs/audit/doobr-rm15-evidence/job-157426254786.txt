@@ -1,0 +1,32 @@
+2026-12-22T06:41:55.5490331Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T06:41:55.5490972Z ##[endgroup]
+2026-12-22T06:41:56.1776200Z test_15_actual_wsgi_boundary_and_cross_language_vector (doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector) ... ok
+2026-12-22T06:41:56.1776779Z 
+2026-12-22T06:41:56.1777043Z ----------------------------------------------------------------------
+2026-12-22T06:41:56.1777533Z Ran 1 test in 0.255s
+2026-12-22T06:41:56.1777772Z 
+2026-12-22T06:41:56.1777866Z OK
+2026-12-22T06:42:07.8706691Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled
+2026-12-22T06:42:07.8707499Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/reserve
+2026-12-22T06:42:07.8708397Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/quote
+2026-12-22T06:42:07.8708921Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/payment
+2026-12-22T06:42:07.8709591Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/escrow
+2026-12-22T06:42:07.8710334Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/cancellation-settlement
+2026-12-22T06:42:07.8710836Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/delivery
+2026-12-22T06:42:07.8711303Z === RUN   TestGenesisTransactionMethodsAlwaysDisabled/dynamic-price
+2026-12-22T06:42:07.8711832Z --- PASS: TestGenesisTransactionMethodsAlwaysDisabled (0.00s)
+2026-12-22T06:42:07.8712426Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/reserve (0.00s)
+2026-12-22T06:42:07.8713288Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/quote (0.00s)
+2026-12-22T06:42:07.8713820Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/payment (0.00s)
+2026-12-22T06:42:07.8715065Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/escrow (0.00s)
+2026-12-22T06:42:07.8715729Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/cancellation-settlement (0.00s)
+2026-12-22T06:42:07.8716369Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/delivery (0.00s)
+2026-12-22T06:42:07.8717167Z     --- PASS: TestGenesisTransactionMethodsAlwaysDisabled/dynamic-price (0.00s)
+2026-12-22T06:42:07.8717892Z === RUN   TestRM08CrossLanguageCurrentLocationSearchTravelAndMaps
+2026-12-22T06:42:07.8795529Z --- PASS: TestRM08CrossLanguageCurrentLocationSearchTravelAndMaps (0.01s)
+2026-12-22T06:42:07.8797890Z PASS
+2026-12-22T06:42:07.8799103Z ok  	github.com/420integrated/420-integrated/genesis/svc3/travelapp	0.013s
+2026-12-22T06:42:08.4219484Z === RUN   TestRM08SearchRegionalRouteDefaultDenied
+2026-12-22T06:42:08.4221828Z --- PASS: TestRM08SearchRegionalRouteDefaultDenied (0.00s)
+2026-12-22T06:42:08.4222755Z PASS
+2026-12-22T06:42:08.4225648Z ok  	github.com/420integrated/420-integrated/search/cmd/search420	0.003s

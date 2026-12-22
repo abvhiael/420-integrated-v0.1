@@ -1,0 +1,24 @@
+2026-12-22T06:55:03.0143833Z test_arbitration_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_arbitration_observation) ... ok
+2026-12-22T06:55:06.6366579Z test_pay_registry_vault_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_pay_registry_vault_observation) ... ok
+2026-12-22T06:55:06.6367865Z 
+2026-12-22T06:55:06.6368396Z ----------------------------------------------------------------------
+2026-12-22T06:55:06.6369605Z Ran 2 tests in 4.581s
+2026-12-22T06:55:06.6369866Z 
+2026-12-22T06:55:06.6370067Z OK
+2026-12-22T06:55:06.6370545Z RM15_ACTUAL_ARBITRATION_PASS
+2026-12-22T06:55:06.6371112Z RM15_ACTUAL_PAY_REGISTRY_VAULT_PASS
+2026-12-22T06:55:06.6649622Z ##[group]Run cd /tmp/doobr-rm15-chain && sha256sum commit.txt *.log source-closure.json > SHA256SUMS && sha256sum -c SHA256SUMS
+2026-12-22T06:55:06.6650488Z [36;1mcd /tmp/doobr-rm15-chain && sha256sum commit.txt *.log source-closure.json > SHA256SUMS && sha256sum -c SHA256SUMS[0m
+2026-12-22T06:55:06.6680664Z shell: /usr/bin/bash -e {0}
+2026-12-22T06:55:06.6681016Z env:
+2026-12-22T06:55:06.6681304Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:55:06.6681710Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:55:06.6682111Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:55:06.6682480Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:55:06.6682851Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:55:06.6683200Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:55:06.6683498Z ##[endgroup]
+2026-12-22T06:55:06.6756922Z commit.txt: OK
+2026-12-22T06:55:06.6757223Z build.log: OK
+2026-12-22T06:55:06.6757432Z tests.log: OK
+2026-12-22T06:55:06.6757802Z source-closure.json: OK

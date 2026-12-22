@@ -1,0 +1,44 @@
+name: DOOBR RM15 scoped local canonical chain integration
+on:
+  push:
+    branches: [implementation/doobr-rm15-chain]
+    paths: ['.github/workflows/doobr-rm15-chain.yml', 'doobr/ops/rm15_chain_stage.py', 'doobr/storage/tests/test_rm15_chain.py']
+permissions:
+  contents: read
+jobs:
+  canonical-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.6
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/doobr-rm15-chain
+          git rev-parse HEAD > /tmp/doobr-rm15-chain/commit.txt
+          python -m pip install -r doobr/ops/requirements.lock
+          work=$(mktemp -d)
+          python doobr/ops/rm15_chain_stage.py "$work" /tmp/doobr-rm15-chain/source-closure.json
+          forge build --root "$work/contracts" 2>&1 | tee /tmp/doobr-rm15-chain/build.log
+          anvil --host 127.0.0.1 --port 8545 --chain-id 420 --gas-limit 30000000 > /tmp/rm15-anvil.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do if cast chain-id --rpc-url http://127.0.0.1:8545 >/dev/null 2>&1; then break; fi; sleep 0.2; done
+          RM15_LOCAL_EVM=1 RM15_EVM_ARTIFACTS="$work/contracts/out" python -m unittest -v doobr.storage.tests.test_rm15_chain 2>&1 | tee /tmp/doobr-rm15-chain/tests.log
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        run: cd /tmp/doobr-rm15-chain && sha256sum commit.txt *.log source-closure.json > SHA256SUMS && sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm15-canonical-chain-evidence
+          path: /tmp/doobr-rm15-chain/
+          if-no-files-found: error

@@ -17,6 +17,7 @@ type Reason string
 
 const (
 	ReasonExactRuntimeMatch        Reason = "EXACT_RUNTIME_MATCH"
+	ReasonExactConstructorRuntime  Reason = "EXACT_PURE_CONSTRUCTOR_RUNTIME"
 	ReasonExactCreationMatch       Reason = "EXACT_CREATION_MATCH"
 	ReasonCreationUnavailable      Reason = "CREATION_CONTEXT_UNAVAILABLE"
 	ReasonRuntimeMismatch          Reason = "RUNTIME_BYTECODE_MISMATCH"
@@ -75,6 +76,15 @@ func Classify(chain evidence.DeploymentEvidence, build compiler.BuildEvidence, s
 	if err != nil || compiledRuntime == "0x" {
 		result.Diagnostics = append(result.Diagnostics, Diagnostic{Reason: ReasonCompiledRuntimeMissing, Message: "compiler output did not contain valid deployed runtime bytecode"})
 		return result
+	}
+
+	if canonicalRuntime != compiledRuntime && build.ImmutableConstructorReplay && build.HasImmutables && hasImmutables && chain.Creation != nil && submissionModel.Build.ConstructorArgsKnown {
+		if ok, reason := replayImmutableRuntime(chain, build, submissionModel, canonicalRuntime, compiledRuntime); ok {
+			compiledRuntime = canonicalRuntime
+			result.Diagnostics = append(result.Diagnostics, Diagnostic{Reason: ReasonExactConstructorRuntime, Message: "bounded pure constructor replay reproduced the exact deployed runtime including immutable values"})
+		} else {
+			result.Diagnostics = append(result.Diagnostics, Diagnostic{Reason: ReasonImmutablesRelevant, Message: "exact constructor replay declined: " + reason})
+		}
 	}
 
 	if canonicalRuntime != compiledRuntime {

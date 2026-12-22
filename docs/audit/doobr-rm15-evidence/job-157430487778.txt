@@ -1,0 +1,16 @@
+2026-12-22T06:50:08.4220289Z === RUN   TestRM15UnifiedActualComplianceAndNotifications
+2026-12-22T06:50:11.0135473Z     rm15_unified_test.go:64: === RUN   TestRM15UnifiedNotifications
+2026-12-22T06:50:11.0136783Z             doobr_test.go:72: test_same_tenant_lifecycle_and_recovery (doobr.storage.tests.test_rm15_unified.Unified.test_same_tenant_lifecycle_and_recovery) ... ok
+2026-12-22T06:50:11.0137542Z                 
+2026-12-22T06:50:11.0138219Z                 ----------------------------------------------------------------------
+2026-12-22T06:50:11.0138797Z                 Ran 1 test in 1.874s
+2026-12-22T06:50:11.0139169Z                 
+2026-12-22T06:50:11.0139508Z                 OK
+2026-12-22T06:50:11.0149190Z                 RM15_UNIFIED_JOURNEYS_PASS: cancellation, provider response loss/reconciliation, delivery, refusal/return, outage rollback and revoked identity fixture denial
+2026-12-22T06:50:11.0150351Z                 
+2026-12-22T06:50:11.0150850Z         --- PASS: TestRM15UnifiedNotifications (2.59s)
+2026-12-22T06:50:11.0151259Z         PASS
+2026-12-22T06:50:11.0151564Z         
+2026-12-22T06:50:11.0151991Z --- PASS: TestRM15UnifiedActualComplianceAndNotifications (2.59s)
+2026-12-22T06:50:11.0152431Z PASS
+2026-12-22T06:50:11.0154241Z ok  	github.com/420integrated/420-integrated/services/complianceauth	2.596s

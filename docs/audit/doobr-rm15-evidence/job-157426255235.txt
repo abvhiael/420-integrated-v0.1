@@ -1,0 +1,25 @@
+2026-12-22T06:41:50.5902726Z RM15_INTERFACE_INVENTORY 209 pinned blobs
+2026-12-22T06:41:50.6202923Z ##[group]Run actions/upload-artifact@v4
+2026-12-22T06:41:50.6203164Z with:
+2026-12-22T06:41:50.6203346Z   name: doobr-rm15-interface-evidence
+2026-12-22T06:41:50.6203566Z   path: rm15-evidence/
+2026-12-22T06:41:50.6203750Z   if-no-files-found: warn
+2026-12-22T06:41:50.6203938Z   compression-level: 6
+2026-12-22T06:41:50.6204112Z   overwrite: false
+2026-12-22T06:41:50.6204286Z   include-hidden-files: false
+2026-12-22T06:41:50.6204493Z env:
+2026-12-22T06:41:50.6204701Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:41:50.6205051Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:41:50.6205390Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:41:50.6205702Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:41:50.6206011Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:41:50.6206316Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:41:50.6206602Z ##[endgroup]
+2026-12-22T06:41:50.7645844Z (node:2431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:41:50.7655050Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:41:50.7692450Z With the provided path, there will be 3 files uploaded
+2026-12-22T06:41:50.7697674Z Artifact name is valid!
+2026-12-22T06:41:50.7698274Z Root directory input is valid!
+2026-12-22T06:41:51.2183957Z Beginning upload of artifact content to blob storage
+2026-12-22T06:41:51.3449351Z (node:2431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-22T06:41:51.7198498Z Uploaded bytes 16130

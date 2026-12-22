@@ -27,8 +27,17 @@ jobs:
           set -euo pipefail
           P=mobile/doobr/ios/DOOBr.xcodeproj
           xcodebuild -project "$P" -scheme DOOBr -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doobr-sim" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build > rm13-ios-evidence/simulator-build.log 2>&1 || { tail -n 100 rm13-ios-evidence/simulator-build.log; exit 1; }
+          # Use an identical absolute build root for independent clean builds.
+          # Debug metadata and linker AST-path emission are disabled for release
+          # packaging; no executable bytes are normalized or excluded.
+          derived="$RUNNER_TEMP/doobr-release-repro"
           for n in 1 2; do
-            xcodebuild -project "$P" -scheme DOOBr -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/doobr-release-$n" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf build > "rm13-ios-evidence/release-$n.log" 2>&1 || { tail -n 100 "rm13-ios-evidence/release-$n.log"; exit 1; }
+            rm -rf "$derived"
+            test ! -e "$derived"
+            SWIFT_DETERMINISTIC_HASHING=1 xcodebuild -project "$P" -scheme DOOBr -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$derived" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO SWIFT_COMPILATION_MODE=wholemodule SWIFT_SERIALIZE_DEBUGGING_OPTIONS=NO build > "rm13-ios-evidence/release-$n.log" 2>&1 || { tail -n 100 "rm13-ios-evidence/release-$n.log"; exit 1; }
+            mkdir -p "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos"
+            ditto "$derived/Build/Products/Release-iphoneos/DOOBr.app" "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos/DOOBr.app"
+            dwarfdump --uuid "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos/DOOBr.app/DOOBr" | tee "rm13-ios-evidence/uuid-$n.txt"
           done
           python3 - <<'PY'
           import os,pathlib,hashlib,plistlib,json
@@ -39,7 +48,7 @@ jobs:
           # Compare all app payload bytes; no signed provisioning artifact claimed.
           report={"payload_identical":first==second,"first":first,"second":second}
           pathlib.Path("rm13-ios-evidence/reproducibility.json").write_text(json.dumps(report,indent=2)+"\n")
-          print("Unsigned iOS release payload identical:",first==second);assert first==second
+          print(json.dumps(report,sort_keys=True));print("Unsigned iOS release payload identical:",first==second);assert first==second
           p=plistlib.loads((a/"Info.plist").read_bytes());assert not p.get("UIBackgroundModes") and "NSAppTransportSecurity" not in p and "NSLocationAlwaysAndWhenInUseUsageDescription" not in p
           PY
           ditto -c -k --keepParent "$RUNNER_TEMP/doobr-release-1/Build/Products/Release-iphoneos/DOOBr.app" rm13-ios-evidence/DOOBr-device-unsigned.zip

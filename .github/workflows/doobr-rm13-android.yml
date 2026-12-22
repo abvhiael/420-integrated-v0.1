@@ -25,7 +25,19 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK" && test -d "$SDK"
+          manager="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then
+            manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          fi
+          test -n "$manager" && test -x "$manager"
+          echo "Resolved sdkmanager: $manager"
+          "$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$(dirname "$manager")" >> "$GITHUB_PATH"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
           mkdir -p rm13-android-evidence
           git rev-parse HEAD > rm13-android-evidence/commit.txt
           java -version 2>rm13-android-evidence/java.txt
@@ -41,7 +53,9 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           s=Path("rm13-android-evidence/manifest.txt").read_text()
-          assert "usesCleartextTraffic" in s and "allowBackup" in s
+          import re
+          for attr in ("usesCleartextTraffic","allowBackup"):
+              assert re.search(r"android:"+attr+r"[^\n]*\(type 0x12\)0x0(?:\s|$)",s),attr
           assert "ACCESS_BACKGROUND_LOCATION" not in s and "FOREGROUND_SERVICE_LOCATION" not in s
           PY
           gradle -p mobile/doobr/android clean :app:assembleRelease --no-daemon

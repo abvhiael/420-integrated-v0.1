@@ -11,34 +11,36 @@ export function historyText(h){
  return (h.hands||[]).map(x=>({text:'Hand '+x.handNumber+' · '+(x.winner==null?'Draw':name(x.winner))+' · '+x.explanation.summary+' · '+(x.explanation.awards||[]).map(a=>a.label+' '+a.faan+' faan').join(', ')+(x.explanation.matchedLimits?.length?' · Special: '+x.explanation.matchedLimits.map(a=>a.label).join(', '):'')+' · Scores: '+x.points.join(' / ')}));
 }
 export function mountMahjongLobby(root,w,params,notify){
- const doc=root.ownerDocument;let live=true,busy=false,timer=null,roomId=params.get('room'),previous='',principal='',chatCursor=0,chatRows=[],chatRequest=null,chatRoom='';
+ const doc=root.ownerDocument;let live=true,busy=false,queued=null,timer=null,roomId=params.get('room'),previous='',principal='',chatCursor=0,chatRows=[],chatRequest=null,chatRoom='';
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const content=root.querySelector('[data-mj-network-content]');
  const shell=el('div');const status=el('p','');status.setAttribute('role','status');const controls=el('div'),detail=el('div'),messages=el('div');shell.append(status,controls,detail,messages);content.replaceChildren(shell);
  const avatarImage=n=>{const img=el('img');img.src='/assets/games/mahjong/avatars/avatar-player-'+String(n).padStart(2,'0')+'.png';img.alt='Avatar '+n;img.width=32;img.height=32;return img;};
  const link=(label,path)=>{const a=el('a',label);a.href=path;return a;};
- const button=(label,fn)=>{const b=el('button',label);b.type='button';b.addEventListener('click',()=>void act(fn));return b;};
+ const setBusy=value=>{busy=value;for(const b of shell.querySelectorAll('button'))b.disabled=value;shell.setAttribute('aria-busy',String(value));};
+ const button=(label,fn)=>{const b=el('button',label);b.type='button';b.disabled=busy;b.addEventListener('click',()=>void act(fn));return b;};
  const select=(options)=>{const s=el('select');for(const [value,label] of options){const o=el('option',label);o.value=String(value);s.append(o);}return s;};
  const append=(parent,...children)=>{const p=el('p');p.append(...children);parent.append(p);};
- async function act(fn){if(!live||busy)return;busy=true;try{await fn();previous='';doc.activeElement?.blur();status.textContent='Updated.';}catch(e){status.textContent=e.message;}finally{busy=false;if(live)await refresh();}}
+ async function act(fn){if(!live)return;if(busy){if(!queued)queued=fn;return;}setBusy(true);try{await fn();status.textContent='Updated.';}catch(e){status.textContent=e.message;}finally{previous='';doc.activeElement?.blur();setBusy(false);if(live)await refresh();}}
+ function drain(){if(live&&queued&&!busy){const fn=queued;queued=null;void act(fn);}}
  function go(path){w.location.assign(path);}
  function showChat(room,people,viewer){
   if(chatRoom!==room){chatRoom=room;chatCursor=0;chatRows=[];chatRequest=null;messages.replaceChildren();}
   if(!messages.querySelector('form')){
-   const list=el('ol'),form=el('form'),input=el('input'),send=el('button','Send');input.required=true;input.maxLength=500;input.setAttribute('aria-label','Room message');form.append(input,send);messages.append(el('h3','Room chat'),list,form);
+   const list=el('ol'),form=el('form'),input=el('input'),send=el('button','Send');send.disabled=busy;input.required=true;input.maxLength=500;input.setAttribute('aria-label','Room message');form.append(input,send);messages.append(el('h3','Room chat'),list,form);
    form.addEventListener('submit',e=>{e.preventDefault();const body=input.value.trim();if(!body||[...body].length>500)return;void act(async()=>{if(!chatRequest||chatRequest.body!==body)chatRequest={requestId:w.crypto.randomUUID(),body};await mjRequest(w,rooms+'/'+room+'/chat?after='+chatCursor,chatRequest);chatRequest=null;input.value='';});});
   }
   return (async()=>{try{const {chat}=await mjRequest(w,rooms+'/'+room+'/chat?after='+chatCursor);if(!live||chatRoom!==room||chat.roomId!==room)return;for(const m of chat.messages){if(m.sequence>chatCursor){chatRows.push(m);chatCursor=m.sequence;}}chatRows=chatRows.slice(-200);const list=messages.querySelector('ol');list?.replaceChildren(...chatRows.map(m=>{const p=people.find(p=>p.subject===m.sender);const li=el('li');if(p)li.append(avatarImage(p.avatar));li.append(doc.createTextNode(m.displayName+' · '+new Date(m.createdAt).toLocaleTimeString()+' · '+m.body));return li;}));}catch(e){messages.replaceChildren();chatCursor=0;chatRows=[];chatRequest=null;status.textContent=e.message;}})();
  }
  async function refresh(){
-  if(!live||busy)return;busy=true;
+  if(!live||busy)return;setBusy(true);
   try{
    const [{profile},{rooms:available},{matches},{statistics}]=await Promise.all([mjRequest(w,'/v1/me'),mjRequest(w,mj+'/rooms'),mjRequest(w,mj),mjRequest(w,mj+'/statistics')]);if(!live)return;
-   const viewer=profile.subject;if(principal!==viewer){principal=viewer;previous='';controls.replaceChildren();detail.replaceChildren();messages.replaceChildren();chatRoom='';chatRows=[];chatCursor=0;chatRequest=null;}let room=null,people=[],friends=[];
+   const viewer=profile.subject;if(principal!==viewer){principal=viewer;queued=null;previous='';controls.replaceChildren();detail.replaceChildren();messages.replaceChildren();chatRoom='';chatRows=[];chatCursor=0;chatRequest=null;}let room=null,people=[],friends=[];
    if(roomId&&uid.test(roomId)){room=(await mjRequest(w,rooms+'/'+roomId)).room;if(room.gameId!=='mahjong')throw Error('Not a Mahjong room.');if(room.seats.some(s=>s.controller==='human'&&s.subject===viewer)&&room.status!=='cancelled'){people=(await mjRequest(w,mj+'/rooms/'+roomId+'/people')).people;}if(room.host===viewer&&['open','ready'].includes(room.status)&&!room.mahjongRematch)friends=(await mjRequest(w,rooms+'/friends')).friends;}
    if(!live)return;
    const signature=JSON.stringify([viewer,available,matches,statistics,room,people,friends]);
-   if(signature!==previous&&(!previous||!shell.contains(doc.activeElement))){previous=signature;controls.replaceChildren();detail.replaceChildren();
+   if(signature!==previous&&(!previous||!shell.contains(doc.activeElement)||!doc.activeElement?.matches('input,textarea,select'))){previous=signature;controls.replaceChildren();detail.replaceChildren();
     const visibility=select([['public','Public'],['private','Private']]);append(controls,visibility,button('Create four-seat Mahjong room',async()=>{const x=await mjRequest(w,rooms,{gameId:'mahjong',visibility:visibility.value,seatCount:4});go(route+'&room='+x.room.id);}),button('Refresh rooms',async()=>{}));
     controls.append(el('h2','Rooms'));for(const r of available){if(!uid.test(r.id)||r.gameId!=='mahjong')continue;append(controls,link(r.visibility+' · '+r.status+' · 4 seats',route+'&room='+r.id));}
     controls.append(el('h2','My matches'));for(const m of matches){if(!uid.test(m.id))continue;append(controls,link(m.phase+' · '+m.id,route+'&match='+m.id));}
@@ -62,8 +64,8 @@ export function mountMahjongLobby(root,w,params,notify){
    }
    if(room&&people.some(p=>p.subject===viewer)){await showChat(room.id,people,viewer);}else{messages.replaceChildren();chatRoom='';chatRows=[];chatCursor=0;chatRequest=null;}
    notify('Authenticated Mahjong rooms and match history.');
-  }catch(e){if(!live)return;status.textContent=e.message;if([401,403,404].includes(e.status)){controls.replaceChildren();detail.replaceChildren();messages.replaceChildren();previous='';chatRoom='';chatRows=[];chatCursor=0;chatRequest=null;}}finally{busy=false;}
+  }catch(e){if(!live)return;status.textContent=e.message;if([401,403,404].includes(e.status)){queued=null;controls.replaceChildren();detail.replaceChildren();messages.replaceChildren();previous='';chatRoom='';chatRows=[];chatCursor=0;chatRequest=null;}}finally{setBusy(false);drain();}
  }
  const tick=async()=>{await refresh();if(live)timer=w.setTimeout(tick,4000);};void tick();
- return ()=>{live=false;if(timer!==null)w.clearTimeout(timer);};
+ return ()=>{live=false;queued=null;if(timer!==null)w.clearTimeout(timer);};
 }

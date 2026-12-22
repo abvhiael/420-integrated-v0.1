@@ -1,0 +1,139 @@
+{
+  "source": "4ffa2040e073b6462e5a216cb54fdbb2ad60235e",
+  "qualifiedApplicationSource": "e71ee5932c1562abeb5f8f28b4a2711c090a1047",
+  "method": "Immutable repository tree and source readback; verify STATIC inventory and local imports of affected modules; one-file publication correction, not a full publication rebuild or browser qualification.",
+  "previousStaticCount": 21,
+  "staticCount": 23,
+  "added": [
+    "core/messages.mjs",
+    "core/notifications.mjs"
+  ],
+  "excludedTest": "core/messages.test.mjs",
+  "files": [
+    {
+      "path": "index.html",
+      "sha": "3fb9d34ae85933a4c37f12e1f9dc383fcf376235"
+    },
+    {
+      "path": "foundation.html",
+      "sha": "638d76c0dd8e7387b1dc990996ee7a2c5bec33d8"
+    },
+    {
+      "path": "_headers",
+      "sha": "0a75456f07f59ec622e6e7ad4a5d42e3c4aa9a95"
+    },
+    {
+      "path": "core/identity.mjs",
+      "sha": "92154d9605cac889aee82ef0e82eac32b2584a47"
+    },
+    {
+      "path": "core/design-system.mjs",
+      "sha": "55c8fa5af6ed1032bde451f32186f91d21974cc9"
+    },
+    {
+      "path": "core/preview.mjs",
+      "sha": "18862648b7ddf1e0b05f74b71d2c516c96d1a791"
+    },
+    {
+      "path": "styles/design-system.css",
+      "sha": "d10562cc817a4d0a043f858e7dd308bcb3baba95"
+    },
+    {
+      "path": "core/routes.mjs",
+      "sha": "add11e89640829102f38a4a5d02f63c51401e222"
+    },
+    {
+      "path": "core/shell.mjs",
+      "sha": "0473450a449beb5edf2e6ce78024e4463c0ce7f6"
+    },
+    {
+      "path": "core/shell-components.mjs",
+      "sha": "da479531676edd543a810818a7093334d89857d8"
+    },
+    {
+      "path": "styles/shell.css",
+      "sha": "bf3dcb343fdc487d44a4a731530d9ba2ae1d1b4d"
+    },
+    {
+      "path": "account.html",
+      "sha": "83a4911756ba628dbffd26dae53d9fdac0c490b1"
+    },
+    {
+      "path": "core/account.mjs",
+      "sha": "9c2f0f62bab1e87c6525e782287d4993fc294ee5"
+    },
+    {
+      "path": "styles/account.css",
+      "sha": "ece159abea4ee1653b22ff9f917c988a04a6628a"
+    },
+    {
+      "path": "signals.html",
+      "sha": "20c5a84e02fec8f2efc628a98928a6a05eb4aa5b"
+    },
+    {
+      "path": "core/signals.mjs",
+      "sha": "6effed17fccf7b50cd32e8e6f1c997e69ed99a68"
+    },
+    {
+      "path": "styles/signals.css",
+      "sha": "173897f1b6105fdae5d54eb4a06c10c791f38211"
+    },
+    {
+      "path": "social.html",
+      "sha": "c5f245e36f9014fe8cbbafab06da3a69ee94fd8c"
+    },
+    {
+      "path": "core/social.mjs",
+      "sha": "97d9a1dc813dc1a3b0b511ce71c02b2fc33a4161"
+    },
+    {
+      "path": "core/feed.mjs",
+      "sha": "66414d2dbf95a5d38afae4c16d64c10a8852da96"
+    },
+    {
+      "path": "core/rich.mjs",
+      "sha": "10c83f2a61c8a45ee6531341bb71bcf79ffc7561"
+    },
+    {
+      "path": "core/messages.mjs",
+      "sha": "9a988dee9eef4c74f33326d0ed5bcc3f53299974"
+    },
+    {
+      "path": "core/notifications.mjs",
+      "sha": "7f824666c563d9778bc4fdb2facf8600feaabd43"
+    }
+  ],
+  "imports": [
+    {
+      "from": "core/shell.mjs",
+      "to": "core/messages.mjs"
+    },
+    {
+      "from": "core/shell.mjs",
+      "to": "core/notifications.mjs"
+    },
+    {
+      "from": "core/shell.mjs",
+      "to": "core/feed.mjs"
+    },
+    {
+      "from": "core/shell.mjs",
+      "to": "core/routes.mjs"
+    },
+    {
+      "from": "core/shell.mjs",
+      "to": "core/shell-components.mjs"
+    },
+    {
+      "from": "core/shell.mjs",
+      "to": "core/identity.mjs"
+    },
+    {
+      "from": "core/notifications.mjs",
+      "to": "core/shell-components.mjs"
+    }
+  ],
+  "changedPaths": [
+    "smoke-signals/qualification/qualify_artwork.py"
+  ]
+}

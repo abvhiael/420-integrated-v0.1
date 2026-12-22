@@ -66,7 +66,7 @@ func(c *CommerceConfig) snapshot(ctx context.Context,tag string)(commerceBlock,e
   w,e=r.one(ctx,b.rewardBlock,a,"dcaaadcb");if e!=nil||w!=c.GenesisConfigHash{return b,ErrInvalid}
   id,e:=r.one(ctx,b.rewardBlock,a,"d97e60f6");if e!=nil{return b,e}
   component,e:=r.words(ctx,b.rewardBlock,c.Registry,"791c260f",id)
-  if e!=nil||len(component)<1||rewardAddr(component[0])!=a{return b,ErrInvalid}
+  if e!=nil||len(component)!=7||component[0]!=id||rewardAddr(component[1])!=a||component[2]==commerceZero||component[3]!=commerceInt(1)||component[6]!=commerceInt(2){return b,ErrInvalid}
  }
  for _,v:=range []struct{To,Sel,Want string}{{c.Router,"f73c7a46",c.Settlement},{c.Settlement,"ff781bbf",c.Router},{c.Refund,"f13dfb0b",c.Payment}}{
   w,e:=r.one(ctx,b.rewardBlock,v.To,v.Sel);if e!=nil||rewardAddr(w)!=v.Want{return b,ErrInvalid}

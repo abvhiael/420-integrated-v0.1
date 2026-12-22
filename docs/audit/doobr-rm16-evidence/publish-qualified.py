@@ -1,5 +1,5 @@
 """Publish only the already-qualified RM16 static distribution; no runtime or DNS replacement."""
-import os,json,urllib.request,urllib.error,urllib.parse,subprocess,pathlib,hashlib,time,tempfile,shutil
+import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time
 ROOT=pathlib.Path("web/doobr/dist")
 CANDIDATE="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
 DOMAIN="doobr.420integrated.org"
@@ -104,7 +104,10 @@ def request(host,path,method="GET"):
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"DOOBr-RM16-qualification","Cache-Control":"no-cache"},method=method,data=b"{}" if method=="POST" else None),timeout=20) as r:
         if urllib.parse.urlparse(r.geturl()).hostname!=host:raise ValueError("unexpected cross-host redirect")
         return r.read(),r.headers
-routes={"/":"index.html","/coverage":"coverage.html","/consumer":"consumer.html","/courier":"courier.html","/retailer":"retailer.html","/operations":"operations.html","/styles.css":"styles.css","/status-ui.mjs":"status-ui.mjs","/assets/doobr-logo-480.png":"assets/doobr-logo-480.png"}
+routes={"/":"index.html","/coverage":"coverage.html","/consumer":"consumer.html","/courier":"courier.html","/retailer":"retailer.html","/operations":"operations.html"}
+# Verify every publicly served non-HTML file from the immutable distribution.
+for n in sorted(manifest):
+    if n!="_headers" and not n.endswith(".html"):routes["/"+n]=n
 denials=["/private/","/private/client.mjs","/private/v1/client","/checkout","/orders","/payment","/travel/api/v1/events","/travel/api/v1/places","/travel/_travel-public.js"]
 expected={"x-content-type-options":"nosniff","x-frame-options":"DENY","referrer-policy":"no-referrer","permissions-policy":"geolocation=()","strict-transport-security":"max-age=","cache-control":"no-store"}
 csp=["default-src 'none'","script-src 'self'","style-src 'self'","img-src 'self'","connect-src 'none'","form-action 'none'","frame-ancestors 'none'","object-src 'none'","base-uri 'none'","worker-src 'none'"]
@@ -129,50 +132,47 @@ def poll(host,attempts=12):
             last=str(e)
             if i+1<attempts:time.sleep(5)
     return last
-def production_is_static(p):
-    d=p.get("canonical_deployment") or {}
+# Cloudflare's documented deployment branch is deployment_trigger.metadata.branch,
+# not a top-level branch. Read the individual deployment, independently of the project.
+def deployment_summary(d):
     meta=(d.get("deployment_trigger") or {}).get("metadata") or {}
-    return (p.get("name")=="doobr" and p.get("subdomain")==host and p.get("production_branch")=="main"
-            and d.get("environment")=="production" and d.get("branch")=="main"
-            and meta.get("commit_hash")==CANDIDATE and d.get("uses_functions") is False)
-if not production_is_static(project):
-    # Deliberately run outside the checkout so Wrangler cannot discover repository
-    # root Functions, configs, bindings, or unrelated files. Only pinned dist bytes.
-    forbidden={"_worker.js","_routes.json","functions","wrangler.toml","wrangler.json","wrangler.jsonc"}
-    assert not any(part in forbidden for n in manifest for part in pathlib.PurePosixPath(n).parts)
-    with tempfile.TemporaryDirectory(prefix="doobr-rm16-static-",dir=os.environ.get("RUNNER_TEMP")) as tmp:
-        isolated=pathlib.Path(tmp).resolve()
-        checkout=pathlib.Path.cwd().resolve()
-        assert not isolated.is_relative_to(checkout) and not checkout.is_relative_to(isolated)
-        static=isolated/"dist"
-        shutil.copytree(ROOT,static)
-        assert {str(p.relative_to(static)) for p in static.rglob("*") if p.is_file()}==set(manifest)
-        for n,h in manifest.items():assert hashlib.sha256((static/n).read_bytes()).hexdigest()==h,n
-        assert set(p.name for p in isolated.iterdir())=={"dist"}
-        command=["npx","--yes","wrangler@4.177.0","pages","deploy","dist","--project-name=doobr","--branch=main","--commit-hash="+CANDIDATE,"--commit-message=DOOBR RM16 isolated informational artifact"]
-        try:
-            result=subprocess.run(command,cwd=isolated,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,check=False)
-        except OSError:fail("isolated Wrangler launch failed")
-        # Never print credentials or arbitrary tool output into evidence.
-        upload_lines=[line for line in result.stdout.splitlines() if any(k in line.lower() for k in ("uploading functions bundle","compiled worker successfully","uploading _headers","deployment complete"))]
-        out["isolatedDeploy"]={"exitCode":result.returncode,"qualifiedFiles":len(manifest),"isolatedWorkingDirectory":True,"functionsBundleDetected":any("functions bundle" in l.lower() or "compiled worker" in l.lower() for l in upload_lines)}
-        record()
-        if result.returncode!=0 or out["isolatedDeploy"]["functionsBundleDetected"]:
-            fail("isolated static deployment failed or unexpectedly compiled Functions")
-    for i in range(24):
-        try:project=api(PAGES+"/doobr")["result"]
-        except CFError as e:fail("cannot verify isolated production metadata: "+str(e))
-        if production_is_static(project):break
-        if i<23:time.sleep(5)
-    else:fail("Cloudflare does not yet prove isolated canonical deployment has no Functions")
-    out["reusedExistingDeployment"]=False
-else:out["reusedExistingDeployment"]=True
-d=project["canonical_deployment"]
-out["staticProduction"]={"id":d.get("id"),"branch":d.get("branch"),"environment":d.get("environment"),"usesFunctions":d.get("uses_functions"),"commit":(d.get("deployment_trigger") or {}).get("metadata",{}).get("commit_hash")}
+    latest=d.get("latest_stage") or {}
+    return {"id":d.get("id"),"metadataBranch":meta.get("branch"),"topLevelBranch":d.get("branch"),
+            "environment":d.get("environment"),"usesFunctions":d.get("uses_functions"),
+            "commit":meta.get("commit_hash"),"commitMessage":meta.get("commit_message"),
+            "stage":latest.get("name"),"stageStatus":latest.get("status"),"createdOn":d.get("created_on"),
+            "productionAliasPresent":("https://"+host in (d.get("aliases") or []))}
+pinned=deployment_summary(canonical)
+out["canonicalProjectDeployment"]=pinned
 record()
-print("RM16_STATIC_DEPLOYMENT_PASS",out["staticProduction"])
-problem=poll(host,12)
+if not pinned["id"]:fail("canonical production deployment id missing")
+try:detail=api(PAGES+"/doobr/deployments/"+urllib.parse.quote(pinned["id"],safe=""))["result"]
+except CFError as e:fail("individual canonical deployment lookup failed: "+str(e))
+actual=deployment_summary(detail)
+out["individualDeployment"]=actual
+out["postDeploymentAssertions"]={
+    "deploymentIdMatches":actual["id"]==pinned["id"],
+    "projectProductionBranch":project.get("production_branch")=="main",
+    "deploymentBranch":actual["metadataBranch"]=="main",
+    "productionEnvironment":actual["environment"]=="production",
+    "qualifiedCommit":actual["commit"]==CANDIDATE,
+    "noFunctions":actual["usesFunctions"] is False and pinned["usesFunctions"] is False,
+    "successfulDeployment":actual["stage"]=="deploy" and actual["stageStatus"]=="success"
+}
+record()
+print("RM16_DEPLOYMENT_METADATA",actual)
+print("RM16_METADATA_ASSERTIONS",out["postDeploymentAssertions"])
+# Always independently inspect the live host, even if a metadata predicate fails.
+problem=poll(host,3)
+out["pagesLiveVerification"]={"passed":problem is None,"problem":problem,"paths":list(routes),"deniedPaths":denials,"methods":["GET","POST"],"headers":list(expected)+["content-security-policy"]}
+record()
 if problem:fail("isolated qualified Pages deployment does not match retained bytes/headers: "+problem)
+failed=[k for k,v in out["postDeploymentAssertions"].items() if not v]
+if failed:fail("canonical production metadata assertions failed: "+", ".join(failed))
+out["staticProduction"]=actual
+out["reusedExistingDeployment"]=True
+record()
+print("RM16_STATIC_DEPLOYMENT_PASS",actual)
 out["pagesHostVerified"]=True
 out["privateRoutesDenied"]=True
 out["status"]="PAGES_HOST_PASS_CANONICAL_PENDING"
@@ -199,6 +199,8 @@ if not domain or domain.get("status")!="active":
             except (urllib.error.URLError,ValueError,TimeoutError):fail("public DNS conflict check unavailable; no association changed")
             cname=answers["CNAME"]
             exact_cname=[x for x in cname.get("Answer",[]) if x.get("type")==5 and x.get("name","").rstrip(".").lower()==DOMAIN]
+            out["publicDnsResponses"]={k:{"status":v.get("Status"),"answerTypes":sorted({a.get("type") for a in v.get("Answer",[]) if isinstance(a.get("type"),int)})} for k,v in answers.items()}
+            record()
             absent=all(v.get("Status")==3 for v in answers.values())
             matching=len(exact_cname)==1 and exact_cname[0].get("data","").rstrip(".").lower()==host.lower()
             if not absent and not matching:fail("DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed")
@@ -206,6 +208,7 @@ if not domain or domain.get("status")!="active":
         try:api(PAGES+"/"+name+"/domains","POST",{"name":DOMAIN})
         except CFError as e:fail("canonical domain association rejected: "+str(e))
         out["domainAssociated"]=True;record()
+        print("RM16_DOMAIN_ASSOCIATED",DOMAIN)
     # Pages REST association does not itself modify DNS. If DNS credentials cannot see
     # the zone, preserve the association and check whether the canonical host is already live.
     if dns_issue or zone is None or records is None:

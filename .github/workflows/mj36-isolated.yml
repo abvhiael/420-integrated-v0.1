@@ -1,0 +1,113 @@
+name: MJ-3.6 isolated cannabis lifecycle qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cannabis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 540dca35c5c287250fc76a0372778d2743ba6be2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Pin candidate and frozen dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = '540dca35c5c287250fc76a0372778d2743ba6be2'
+          test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
+          test "$(git hash-object bong-goggles/web/core/mahjong-score.js)" = '74ad7d4d27ada24d2e556f24d3b48bd3786eddce'
+          test "$(git hash-object services/bong-goggles-account-social/mahjongwall/score.go)" = 'd44cab415438eb6d9e46997bb70f243a1bcf91c0'
+          test "$(git hash-object bong-goggles/web/core/mahjong-wall.js)" = '1ef023d086fcb4bc07a0ce03a738d4b80cb6bcc2'
+          test "$(git hash-object services/bong-goggles-account-social/mahjongwall/wall.go)" = '98d9e94ed705dc8b05e5ce388ae5ea88855a3042'
+          mkdir -p qualification/mj3-6
+          printf '%s\n' '{"candidate":"540dca35c5c287250fc76a0372778d2743ba6be2","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-6/CANDIDATE.json
+          node --version > qualification/mj3-6/TOOLCHAIN.txt
+          go version >> qualification/mj3-6/TOOLCHAIN.txt
+      - name: Qualify exclusive cannabis lifecycle in JavaScript
+        run: |
+          set -o pipefail
+          MJ36_TRACE="$PWD/qualification/mj3-6/cannabis-traces.json" node --test bong-goggles/web/test/mahjong-cannabis.test.js | tee qualification/mj3-6/javascript.tap
+          test "$(wc -c < bong-goggles/web/core/mahjong-hand.js)" -le 18432
+      - name: Qualify Go cannabis lifecycle and exact parity
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ36_TRACE="$PWD/qualification/mj3-6/cannabis-traces.json" MJ36_REPORT="$PWD/qualification/mj3-6/PARITY.json" go test -count=1 -v -run '^TestCannabis' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-6/go-tests.txt
+      - name: Qualify directly affected hand transition regressions
+        run: |
+          set -o pipefail
+          MJ33_TRACE="$PWD/qualification/mj3-6/hand-traces.json" node --test bong-goggles/web/test/mahjong-hand.test.js | tee qualification/mj3-6/hand-javascript.tap
+          MJ35_HAND_TRACE="$PWD/qualification/mj3-6/special-hand-traces.json" node --test --test-name-pattern='Great Flowers wins immediately|eighth traditional bonus wins immediately|seven pairs and thirteen orphans accepted' bong-goggles/web/test/mahjong-special.test.js | tee qualification/mj3-6/special-hand-javascript.tap
+      - name: Qualify directly affected Go hand transition regressions
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ33_TRACE="$PWD/qualification/mj3-6/hand-traces.json" MJ33_PARITY_REPORT="$PWD/qualification/mj3-6/HAND-PARITY.json" go test -count=1 -v -run '^TestHand' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-6/hand-go-tests.txt
+          MJ35_HAND_TRACE="$PWD/qualification/mj3-6/special-hand-traces.json" MJ35_HAND_REPORT="$PWD/qualification/mj3-6/SPECIAL-HAND-PARITY.json" go test -count=1 -v -run '^TestSpecialHandTransitionParity$' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-6/special-hand-go-tests.txt
+          gzip -n qualification/mj3-6/*traces.json
+      - name: Produce evidence checksums
+        if: always()
+        run: |
+          cd qualification/mj3-6
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj36-cannabis-evidence
+          path: qualification/mj3-6/
+          if-no-files-found: error
+  archive:
+    needs: cannabis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj36-cannabis-evidence
+          path: qualification/mj3-6
+      - name: Independently verify evidence
+        working-directory: qualification/mj3-6
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),h=require('./HAND-PARITY.json'),s=require('./SPECIAL-HAND-PARITY.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.scenarios!==6||p.physicalCannabisTiles!==4||h.status!=='PASS'||h.scenarios!==16||s.status!=='PASS'||s.scenarios!==4||c.candidate!=='540dca35c5c287250fc76a0372778d2743ba6be2')process.exit(1)"
+          grep -q '# pass 7' javascript.tap
+          grep -q '# fail 0' javascript.tap
+          grep -q '# pass 13' hand-javascript.tap
+          grep -q '# fail 0' hand-javascript.tap
+          grep -q '# pass 3' special-hand-javascript.tap
+          grep -q '# fail 0' special-hand-javascript.tap
+          grep -q '^PASS$' go-tests.txt
+          grep -q '^PASS$' hand-go-tests.txt
+          grep -q '^PASS$' special-hand-go-tests.txt
+          gzip -t *traces.json.gz
+      - name: Permanently archive verified evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-6
+          git commit -m 'Archive independently verified MJ-3.6 cannabis evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj36-isolated-20261222
+          git fetch origin refs/heads/qualification/mj36-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-6 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.6 archive commit: $archive_sha"

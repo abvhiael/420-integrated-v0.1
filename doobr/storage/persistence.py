@@ -40,7 +40,8 @@ PINS["0014_rm05_integrity.up.sql"] = "f667deff120c5928c5d2663d7d7977237dd4ad75"
 PINS["0015_rm06_compliance.up.sql"] = "182d48ab0918603bb7825ddc583c840aa9f831ba"
 PINS["0016_rm07_financial.up.sql"] = "3005c65859cd8b2e956083b49fa1f3017701d9e3"
 PINS["0017_rm10_arbitration.up.sql"] = "bb5d934f56d6f9ef9a69d01551a97e9ebadf2e2a"
-FILES = tuple(PINS) + ("0018_rm11_privacy.up.sql",)
+FILES = tuple(PINS) + ("0018_rm11_privacy.up.sql","0019_rm14_native_nonces.up.sql")
+PINS["0019_rm14_native_nonces.up.sql"] = "389b8212bf76d5f08ba875620208ca5bd75ad76d"
 TABLES = frozenset("""tenants actors service_regions delivery_orders private_delivery_data
 custody_evidence policy_evidence retention_audit identity_sessions role_grants access_audit
 retailer_authorizations retailer_prepaid_evidence courier_credentials courier_region_presence
@@ -48,7 +49,7 @@ order_commands dispatch_offers dispatch_assignments console_cases console_case_e
 location_permissions location_samples mobile_replay_receipts return_cases return_events
 event_outbox event_receipts operation_audit instance_heartbeats
 identity_devices identity_session_bindings wallet_consent_refs wallet_consent_nonces
-lifecycle_control lifecycle_history compliance_receipts compliance_publications financial_claims financial_vault_claims financial_observations case_authority_receipts arbitration_links arbitration_observations privacy_actions""".split())
+lifecycle_control lifecycle_history compliance_receipts compliance_publications financial_claims financial_vault_claims financial_observations case_authority_receipts arbitration_links arbitration_observations privacy_actions native_request_nonces""".split())
 ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer", "doobr_privacy_writer")
 ALLOWED_DSN = frozenset({"host","port","dbname","user","password","sslmode","sslrootcert",
                          "channel_binding","connect_timeout","application_name"})
@@ -203,6 +204,9 @@ def runtime_connector(dsn, expected, *, readonly=False, identity_writer=False, p
                 if c.fetchone()!=(False,False,False,False,False,False,False,True,identity_writer,not readonly and not identity_writer and not privacy_writer,readonly,privacy_writer):
                     raise ValueError("unsafe runtime login")
                 c.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(role)))
+                c.execute("SET statement_timeout = '15s'")
+                c.execute("SET lock_timeout = '5s'")
+                c.execute("SET idle_in_transaction_session_timeout = '20s'")
                 validate_role(c,role)
                 verify_ledger(c,migration_plan())
             db.commit()

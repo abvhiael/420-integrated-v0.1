@@ -1,0 +1,55 @@
+2026-12-22T05:35:30.2077819Z ##[endgroup]
+2026-12-22T05:35:30.8936386Z test_admission_capacity_and_redaction (doobr.storage.tests.test_rm14_resilience.Bounds.test_admission_capacity_and_redaction) ... ok
+2026-12-22T05:35:30.8941061Z test_json_bounds_and_limiter_cardinality (doobr.storage.tests.test_rm14_resilience.Bounds.test_json_bounds_and_limiter_cardinality) ... ok
+2026-12-22T05:35:31.4678123Z test_socket_concurrency_and_header_bounds (doobr.storage.tests.test_rm14_resilience.Bounds.test_socket_concurrency_and_header_bounds) ... ok
+2026-12-22T05:35:31.4745106Z test_actual_consumer_auth_session_and_database_projection (doobr.storage.tests.test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-22T05:35:31.4752326Z test_configuration_and_draining (doobr.storage.tests.test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-22T05:35:31.4757783Z test_consumer_handler_denial_and_tenant_pinning (doobr.storage.tests.test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-22T05:35:31.4765532Z test_disabled_and_private_isolation (doobr.storage.tests.test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-22T05:35:31.4768675Z test_event_contract (doobr.storage.tests.test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-22T05:35:31.4772515Z test_liveness_and_readiness (doobr.storage.tests.test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-22T05:35:31.4774906Z test_missing_bearer_and_unknown_route (doobr.storage.tests.test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-22T05:35:31.4782124Z test_openapi_routes (doobr.storage.tests.test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-22T05:35:31.4785857Z test_private_transport_denial_and_json_validation (doobr.storage.tests.test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-22T05:35:31.4787846Z test_public_no_claim_or_identity (doobr.storage.tests.test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-22T05:35:31.4791213Z test_replay_uses_real_handler_and_denies_revocation (doobr.storage.tests.test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-22T05:35:31.4794369Z test_worker_maintenance_only (doobr.storage.tests.test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-22T05:35:31.4796157Z test_bound_positive_and_rotation_contract (doobr.storage.tests.test_mobile_staging.StagingSecurity.test_bound_positive_and_rotation_contract) ... ok
+2026-12-22T05:35:31.4798591Z test_ingress_rate_limit_and_spoofing (doobr.storage.tests.test_mobile_staging.StagingSecurity.test_ingress_rate_limit_and_spoofing) ... ok
+2026-12-22T05:35:31.4803229Z test_scope_and_device_denials (doobr.storage.tests.test_mobile_staging.StagingSecurity.test_scope_and_device_denials) ... ok
+2026-12-22T05:35:31.4803610Z 
+2026-12-22T05:35:31.4803744Z ----------------------------------------------------------------------
+2026-12-22T05:35:31.4804022Z Ran 18 tests in 0.590s
+2026-12-22T05:35:31.4804135Z 
+2026-12-22T05:35:31.4804204Z OK
+2026-12-22T05:35:32.2668035Z test_01_full_upgrade_catalogue_and_role_boundaries (doobr.storage.tests.test_rm13_native.Native.test_01_full_upgrade_catalogue_and_role_boundaries) ... ok
+2026-12-22T05:35:32.5873893Z test_02_authenticated_runtime_exact_owner_and_tenant (doobr.storage.tests.test_rm13_native.Native.test_02_authenticated_runtime_exact_owner_and_tenant) ... ok
+2026-12-22T05:35:32.9042740Z test_03_concurrent_enrollment_rotation_and_monotonic_revocation (doobr.storage.tests.test_rm13_native.Native.test_03_concurrent_enrollment_rotation_and_monotonic_revocation) ... ok
+2026-12-22T05:35:33.7455913Z test_native_device_proof_replay_and_revocation (doobr.storage.tests.test_rm13_native.Native.test_native_device_proof_replay_and_revocation) ... ok
+2026-12-22T05:35:34.2865197Z test_native_provider_receipt_and_denial (doobr.storage.tests.test_rm13_native.Native.test_native_provider_receipt_and_denial) ... ok
+2026-12-22T05:35:34.7546500Z test_rm14_same_proof_rejected_after_restart (doobr.storage.tests.test_rm13_native.Native.test_rm14_same_proof_rejected_after_restart) ... ok
+2026-12-22T05:35:34.7547061Z 
+2026-12-22T05:35:34.7547670Z ----------------------------------------------------------------------
+2026-12-22T05:35:34.7548013Z Ran 6 tests in 3.100s
+2026-12-22T05:35:34.7548138Z 
+2026-12-22T05:35:34.7548221Z OK
+2026-12-22T05:35:35.5235851Z test_01_catalogue_and_fabricated_transitions (doobr.storage.tests.test_rm14_resilience.Database.test_01_catalogue_and_fabricated_transitions) ... /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0x7f0fbc45b620> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+2026-12-22T05:35:35.5237355Z   __warn(
+2026-12-22T05:35:35.5584190Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0x7f0fbc45b5f0> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+2026-12-22T05:35:35.5585389Z   __warn(
+2026-12-22T05:35:35.5738824Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/_connection_base.py:153: ResourceWarning: <psycopg.Connection object at 0x7f0fbc45b800> was deleted while still open. Please use 'with' or '.close()' to close the connection properly
+2026-12-22T05:35:35.5739726Z   __warn(
+2026-12-22T05:35:35.5740618Z ok
+2026-12-22T05:35:35.7699472Z test_02_cancel_concurrency_terminal_audit_and_revocation (doobr.storage.tests.test_rm14_resilience.Database.test_02_cancel_concurrency_terminal_audit_and_revocation) ... ok
+2026-12-22T05:35:36.1801783Z test_03_scheduling_capacity_decline_and_release (doobr.storage.tests.test_rm14_resilience.Database.test_03_scheduling_capacity_decline_and_release) ... ok
+2026-12-22T05:35:36.2894551Z test_06_suspension_missing_control_and_mid_command_revocation (doobr.storage.tests.test_rm14_resilience.Database.test_06_suspension_missing_control_and_mid_command_revocation) ... ok
+2026-12-22T05:35:36.4324012Z test_rm14_interrupted_command_and_retry (doobr.storage.tests.test_rm14_resilience.Database.test_rm14_interrupted_command_and_retry) ... ok
+2026-12-22T05:35:36.6244285Z test_rm14_parallel_worker_fencing_and_tenant_isolation (doobr.storage.tests.test_rm14_resilience.Database.test_rm14_parallel_worker_fencing_and_tenant_isolation) ... ok
+2026-12-22T05:35:36.6788545Z test_rm14_worker_loop_recovers_terminated_connection (doobr.storage.tests.test_rm14_resilience.Database.test_rm14_worker_loop_recovers_terminated_connection) ... ok
+2026-12-22T05:35:38.0741628Z test_rm14_migration_abort_and_isolated_recovery (doobr.storage.tests.test_rm14_resilience.Database.test_rm14_migration_abort_and_isolated_recovery) ... ok
+2026-12-22T05:35:38.0742152Z 
+2026-12-22T05:35:38.0751630Z ----------------------------------------------------------------------
+2026-12-22T05:35:38.0751948Z Ran 8 tests in 3.122s
+2026-12-22T05:35:38.0752065Z 
+2026-12-22T05:35:38.0752151Z OK
+2026-12-22T05:35:38.1119271Z Post job cleanup.

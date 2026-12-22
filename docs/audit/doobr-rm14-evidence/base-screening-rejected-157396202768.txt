@@ -1,0 +1,19 @@
+2026-12-22T05:43:20.9237465Z 2026-12-22T05:43:20Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-22T05:43:20.9301380Z 2026-12-22T05:43:20Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/v0.67/docs/scanner/vulnerability#severity-selection for details.
+2026-12-22T05:43:20.9458655Z 
+2026-12-22T05:43:20.9459493Z 📣 [34mNotices:[0m
+2026-12-22T05:43:20.9459900Z   - Version 0.77.0 of Trivy is now available, current version is 0.67.2
+2026-12-22T05:43:20.9460108Z 
+2026-12-22T05:43:20.9460433Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+2026-12-22T05:43:20.9460692Z 
+2026-12-22T05:43:21.7868775Z 3.12-slim-trixie HIGH/CRITICAL findings: 51
+2026-12-22T05:43:24.0166472Z 2026-12-22T05:43:24Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.25" repository="" pkg_num=38
+2026-12-22T05:43:24.0190303Z 2026-12-22T05:43:24Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/v0.67/docs/scanner/vulnerability#severity-selection for details.
+2026-12-22T05:43:24.0243944Z 
+2026-12-22T05:43:24.0244682Z 📣 [34mNotices:[0m
+2026-12-22T05:43:24.0245142Z   - Version 0.77.0 of Trivy is now available, current version is 0.67.2
+2026-12-22T05:43:24.0245584Z 
+2026-12-22T05:43:24.0245816Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+2026-12-22T05:43:24.0246180Z 
+2026-12-22T05:43:24.0907833Z 3.12-alpine HIGH/CRITICAL findings: 4
+2026-12-22T05:43:24.0921819Z ##[error]Process completed with exit code 1.

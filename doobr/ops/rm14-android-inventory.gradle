@@ -1,0 +1,26 @@
+// RM14 resolve the actual Android release runtime dependency graph only.
+// No app compilation, emulator or unrelated project is invoked.
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+import groovy.json.JsonOutput
+gradle.projectsEvaluated {
+    def app=gradle.rootProject.findProject(':app')
+    if (app==null) throw new GradleException('DOOBr app module missing')
+    app.tasks.register('rm14ReleaseDependencyInventory') {
+        doLast {
+            def graph=app.configurations.getByName('releaseRuntimeClasspath').incoming.resolutionResult
+            if (graph.allDependencies.any { it instanceof UnresolvedDependencyResult })
+                throw new GradleException('Unresolved DOOBr release runtime dependency')
+            def modules=graph.allComponents.collect { it.id }
+                .findAll { it instanceof ModuleComponentIdentifier }
+                .collect { [name:it.group+':'+it.module,version:it.version,ecosystem:'Maven'] }
+                .unique().sort { a,b -> (a.name+':'+a.version) <=> (b.name+':'+b.version) }
+            if (!modules || !modules.any{it.name=='com.google.firebase:firebase-messaging'})
+                throw new GradleException('Firebase runtime dependency missing')
+            def output=System.getenv('DOOBR_MAVEN_INVENTORY')
+            if (!output) throw new GradleException('Audit output path required')
+            new File(output).text=JsonOutput.prettyPrint(JsonOutput.toJson(modules))+'\n'
+            println('Resolved DOOBr release runtime Maven modules: '+modules.size())
+        }
+    }
+}

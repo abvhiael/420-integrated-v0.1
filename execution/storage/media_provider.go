@@ -89,11 +89,20 @@ func (p MediaProvider) read(ctx context.Context,c *http.Client,in MediaPlacement
 // VerifyStored checks current canonical authority before and after retrieval.
 // It returns no media bytes and is not an end-user read API.
 func (p MediaProvider) VerifyStored(ctx context.Context,in MediaPlacement) (MediaPlacementEvidence,error){
+ _,evidence,err:=p.ReadStored(ctx,in)
+ return evidence,err
+}
+
+// ReadStored is a trusted service operation, not a public download endpoint.
+// Return bytes only after validating the exact canonical placement again.
+func (p MediaProvider) ReadStored(ctx context.Context,in MediaPlacement)([]byte,MediaPlacementEvidence,error){
  var zero MediaPlacementEvidence
- if _,e:=p.resolve(ctx,in);e!=nil{return zero,e}
- c,e:=p.client();if e!=nil{return zero,e}
- if _,e=p.read(ctx,c,in);e!=nil{return zero,e}
- return p.resolve(ctx,in)
+ before,e:=p.resolve(ctx,in);if e!=nil{return nil,zero,e}
+ c,e:=p.client();if e!=nil{return nil,zero,e}
+ body,e:=p.read(ctx,c,in);if e!=nil{return nil,zero,e}
+ after,e:=p.resolve(ctx,in);if e!=nil{return nil,zero,e}
+ if before.ProviderID!=after.ProviderID||before.Assignment!=after.Assignment||before.ManifestHash!=after.ManifestHash||before.ObjectRoot!=after.ObjectRoot||before.DataShards!=after.DataShards||before.TotalShards!=after.TotalShards||before.ObjectSize!=after.ObjectSize{return nil,zero,ErrMediaProvider}
+ return body,after,nil
 }
 
 // Ingest validates the exact prepared plan and bytes before contacting the

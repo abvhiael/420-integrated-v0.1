@@ -1,8 +1,8 @@
-name: SS-07 Media adapter correction only
+name: SS-07 canonical lifecycle and actor boundary only
 on:
   push:
     branches: ['qualification/ss07-media-adapter-correction']
-    paths: ['execution/storage/media_*.go','media/storage/canonical_video*.go','.github/workflows/ss07-media-adapter-correction.yml']
+    paths: ['execution/storage/media_*.go','media/storage/canonical_video*.go','media/api/smoke_signals_actor*.go','services/smoke-signals/canonical_media_actor.go','.github/workflows/ss07-media-adapter-correction.yml']
 permissions:
   contents: read
 jobs:
@@ -18,10 +18,32 @@ jobs:
       - name: Qualify corrected Media adapter only
         run: |
           set -euo pipefail
-          mkdir -p evidence
-          go test ./media/storage -run '^TestSS07CanonicalVideoRequiresVerifiedMediaActor$' -count=1 -v | tee evidence/media.txt
-          git rev-parse HEAD > evidence/source.txt
-          (cd evidence && sha256sum media.txt source.txt > SHA256SUMS)
+          e="$RUNNER_TEMP/ss07-lifecycle-evidence"
+          mkdir -p "$e"
+          go test ./execution/storage -run '^TestSS07CanonicalProviderTransport
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss07-canonical-lifecycle-evidence
+          path: ${{ runner.temp }}/ss07-lifecycle-evidence
+          if-no-files-found: error
+ -count=1 -v | tee "$e/provider.txt"
+          go test ./media/api -run '^TestSS07SmokeSignalsActorBinding
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss07-media-adapter-evidence
+          path: evidence
+          if-no-files-found: error
+ -count=1 -v | tee "$e/binding.txt"
+          go test ./media/storage -run '^TestSS07CanonicalVideoRequiresVerifiedMediaActor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss07-media-adapter-evidence
+          path: evidence
+          if-no-files-found: error
+ -count=1 -v | tee "$e/media.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          git rev-parse HEAD > "$e/source.txt"
+          (cd "$e" && sha256sum provider.txt binding.txt media.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ss07-media-adapter-evidence

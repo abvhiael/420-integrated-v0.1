@@ -22,17 +22,23 @@ type CanonicalVideo struct {
  Guard authority.Guard
  Binding authority.Binding
  AssetID string
+ // Configured exclusively in the trusted provider process.
+ RetirementRuntime *provider.Runtime
 }
 
 func (v CanonicalVideo) authorize(ctx context.Context) error {
+ return v.authorizeCapability(ctx,"media.upload",true)
+}
+func (v CanonicalVideo) authorizeCapability(ctx context.Context,capability string,rights bool)error{
  claims,ok:=api.AuthenticatedActor(ctx)
- if !ok||!claims.Capabilities["media.upload"]||!strings.EqualFold(claims.Wallet,v.Placement.Consumer)||v.AssetID==""{
+ if !ok||!claims.Capabilities[capability]||!strings.EqualFold(claims.Wallet,v.Placement.Consumer)||v.AssetID==""{
   return ErrAccessDenied
  }
  // This adapter accepts only a provenance binding to the exact delivered
  // whole-object SHA-256, not a caller-selected unrelated Rights subject.
  if hex.EncodeToString(v.Binding.ProvenanceHash[:])!=v.Placement.Object.ShardRoot{return ErrDependencyMismatch}
- return v.Guard.AuthorizePublication(ctx,authority.Actor{Wallet:claims.Wallet},v.Binding)
+ if rights{return v.Guard.AuthorizePublication(ctx,authority.Actor{Wallet:claims.Wallet},v.Binding)}
+ return v.Guard.AuthorizeActor(ctx,authority.Actor{Wallet:claims.Wallet})
 }
 
 func (v CanonicalVideo) match(asset Asset)bool{
@@ -69,7 +75,7 @@ func (v CanonicalVideo) Manifest(ctx context.Context,id string)(storage420.Manif
  o:=v.Placement.Object
  return storage420.ManifestDescriptor{Version:storage420.APIVersion,ManifestID:id,ObjectID:o.ObjectID,ObjectContentRoot:strings.TrimPrefix(e.ObjectRoot,"0x"),ManifestHash:strings.TrimPrefix(e.ManifestHash,"0x"),ObjectSizeBytes:e.ObjectSize,DataShards:1,TotalShards:1,PlacedShards:1,Sealed:true,SealReady:true,Retrievable:true,Shards:[]storage420.ShardSpec{{ShardIndex:0,ShardRoot:o.ShardRoot,SizeBytes:o.SizeBytes,AgreementID:e.Assignment.AgreementID,CommitmentID:o.CommitmentID,NodeID:e.Assignment.NodeID,Live:true}}},nil
 }
-func (v CanonicalVideo) coordinator()Coordinator{return Coordinator{Storage:storage420.NewClient(v),Ingestor:v,Manifests:v}}
+func (v CanonicalVideo) coordinator()Coordinator{return Coordinator{Storage:storage420.NewClient(v),Ingestor:v,Manifests:v,Deleter:v}}
 func (v CanonicalVideo) Prepare(ctx context.Context,a Asset,idem string)(Asset,storage420.UploadPlan,error){
  if !v.match(a){return a,storage420.UploadPlan{},ErrDependencyMismatch}
  return v.coordinator().Prepare(ctx,a,idem,storage420.UploadPreconditions(v.Placement.Preconditions))
@@ -85,6 +91,31 @@ func (v CanonicalVideo) Confirm(ctx context.Context,a Asset)(Asset,error){
  return ready,nil
 }
 
+// Read is owner-only and requires current publication Rights. App callers
+// must additionally enforce their own audience and visibility constraints.
+func(v CanonicalVideo) Read(ctx context.Context,a Asset)([]byte,error){
+ if !v.match(a)||a.State!=StateReady{return nil,ErrAccessDenied}
+ if err:=v.authorizeCapability(ctx,"media.read",true);err!=nil{return nil,err}
+ body,e,err:=v.Provider.ReadStored(ctx,v.Placement);if err!=nil{return nil,err}
+ if !v.whole(e){return nil,ErrCanonicalNotReady}
+ if err=v.authorizeCapability(ctx,"media.read",true);err!=nil{return nil,err}
+ return body,nil
+}
+
+// Retirement is distinct from immediate app-level content withdrawal.
+// Never cancel a live agreement or delete unreleased capacity.
+func(v CanonicalVideo) DeleteMediaAsset(ctx context.Context,a Asset)error{
+ if !v.match(a)||!validAssetIdentity(a)||(a.State!=StatePrepared&&a.State!=StateUploaded&&a.State!=StateReady){return ErrInvalidAsset}
+ if err:=v.authorizeCapability(ctx,"media.retire",false);err!=nil{return err}
+ if v.RetirementRuntime==nil{return ErrDeleteUnsupported}
+ _,err:=v.RetirementRuntime.RetireMediaPlacement(ctx,v.Provider.Reader,v.Placement)
+ return err
+}
+func(v CanonicalVideo) Retire(ctx context.Context,a Asset)(Asset,error){
+ if !v.match(a){return a,ErrDependencyMismatch}
+ return v.coordinator().Delete(ctx,a)
+}
+var _ CanonicalDeleter = CanonicalVideo{}
 var _ storage420.Transport = CanonicalVideo{}
 var _ Ingestor = CanonicalVideo{}
 var _ ManifestReader = CanonicalVideo{}

@@ -76,11 +76,13 @@ func TestSS07CanonicalProviderTransport(t *testing.T){
  for i:=0;i<2;i++{receipt,e:=adapter.Ingest(ctx,in,plan,bytes.NewReader(payload));if e!=nil||receipt.UploadID!=plan.UploadID||receipt.SizeBytes!=size{t.Fatal("ingest",receipt,e)}}
  if runtime.Capacity().UsedBytes!=size{t.Fatal("duplicate capacity consumption")}
  if _,e=adapter.VerifyStored(ctx,in);e!=nil{t.Fatal("readback",e)}
+ body,readEvidence,e:=adapter.ReadStored(ctx,in);if e!=nil||!bytes.Equal(body,payload)||readEvidence.ObjectSize!=size{t.Fatal("verified retrieval",e)}
  if _,e=runtime.RetireMediaPlacement(ctx,reader,in);e==nil{t.Fatal("early retirement")}
  sealed=false;if _,e=adapter.VerifyStored(ctx,in);e==nil{t.Fatal("unsealed manifest")};sealed=true
  changedBlock=true;blockReads=0;if _,e=reader.VerifyMediaPlacement(ctx,in,false);e==nil{t.Fatal("reorganized block")};changedBlock=false
  retired=true
  if _,e=adapter.VerifyStored(ctx,in);e==nil{t.Fatal("retired read authorization")}
+ if body,_,e:=adapter.ReadStored(ctx,in);e==nil||body!=nil{t.Fatal("retired bytes escaped")}
  for i:=0;i<2;i++{if _,e=runtime.RetireMediaPlacement(ctx,reader,in);e!=nil{t.Fatal("retirement",e)}}
  if runtime.Capacity().UsedBytes!=0{t.Fatal("capacity not reconciled")}
  if _,_,e=runtime.Retrieve(ctx,in.Object.CommitmentID,0,0);e==nil{t.Fatal("retired payload retained")}

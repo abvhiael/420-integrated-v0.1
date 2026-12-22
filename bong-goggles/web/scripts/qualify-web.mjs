@@ -119,7 +119,7 @@ const mj2Integration={"core/games-ui.js":1147,"core/app-shell.js":219,"app.js":2
 let mj2IntegrationBytes=0;
 for(const [name,growth] of Object.entries(mj2Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('MJ-2 shared integration '+name);f.size-=growth;mj2IntegrationBytes+=growth;}
 if(mj2IntegrationBytes>4096)throw Error('MJ-2 integration budget');
-const mj4Integration={"app.js":177,"core/games-ui.js":22,"core/classics.js":7,"core/classics-ui.js":133};
+const mj4Integration={"app.js":177,"core/games-ui.js":16,"core/classics.js":7,"core/classics-ui.js":133};
 let mj4IntegrationBytes=0;for(const [name,growth] of Object.entries(mj4Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('MJ-4 shared integration '+name);f.size-=growth;mj4IntegrationBytes+=growth;}
 if(mj4IntegrationBytes>4096)throw Error('MJ-4 integration budget');
 const mjIntegrationBytes=mj1IntegrationBytes+mj2IntegrationBytes+mj4IntegrationBytes;

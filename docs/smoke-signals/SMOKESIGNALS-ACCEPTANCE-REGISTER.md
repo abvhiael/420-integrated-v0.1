@@ -141,3 +141,18 @@
 **CI and integration:** one dedicated qualification workflow, two successful jobs, one evidence-only archival workflow, no corrective reruns. No ResourceProtocol Audit or Resource 8A8 launched in qualification. Four unrelated external Cloudflare checks failed; available connector lacks authority to prevent or cancel those builds. No shared protections modified. Two intervening main commits through `81574a35d80b8455f482e0e014c056c6bb6ae269` concern Mahjong MJ-3.7, with no changes to qualified SmokeSignals, identity gateway, root module or feed inputs. Final reconciliation changes only documentation and preserves passing evidence.
 
 **Scope and limitations:** live update is five-second authenticated HTTP polling, not WebSocket push; duplicate-content clusters and repeated-author inflation are specific manipulation safeguards, not comprehensive abuse classification. Discover uses a 30-day horizon; trending uses a bounded recent sample. Cursor membership may change after graph or content updates; each read reauthorizes current visibility. Sponsored classification is not campaign approval. Live deployment, capacity qualification, sponsored campaign delivery and economic activation remain assigned to later phases. SS-07–SS-20 pending.
+
+## SS-07 — OPEN (restricted-acceptance checkpoint)
+
+| Acceptance item | Verified result |
+| --- | --- |
+| 420 Unicode code points per smoke | PASS; browser implementation present, backend limit and persisted write qualification |
+| Media, articles, polls and permissions | PASS; actual PostgreSQL and HTTP, real scanner invocation, media sanitization and lifecycle |
+| Affected publishing, social and feed regressions | PASS; 19 total backend tests across preserved and corrected runs |
+| Chromium responsive gallery/playback | Qualification not yet confirmed |
+| Canonical 420Media/approved storage | OPEN; local restricted acceptance is not canonical storage readiness |
+| Durable evidence | Original engine ZIP independently verified; permanent archival not yet confirmed |
+| Closure | OPEN; no merge or deployment |
+
+
+**Qualification checkpoint:** 19 backend tests passed: six independent tests from job 157300838037 on `638246e423e3221972dbd30ab0038bf3e931231d`, preserved because the subsequent correction changes only the rich SQL migration and its dedicated qualification workflow; nine PostgreSQL-dependent tests and four actual HTTP tests from job 157302771315 on `d00ef93385d76b19786cb50a3d281dfc38975627`. Engine artifact 17504325556 has SHA-256 `15df040d8c4f812bd27ffaae30fd666a5b94e8a040e30223ae44ee85f9116527`; original ZIP and three internal file checksums independently verified. First run 50953766890 stopped at missing FFmpeg preflight; run 50954215882 exposed malformed SQL caused by replacement-string expansion; corrected on `d00ef93385d76b19786cb50a3d281dfc38975627` without rerunning six independent passes. Browser job 157302770289 has not yet been confirmed complete. Permanent evidence branch readback remains outstanding. Canonical 420Media storage/readiness/retirement and production scanner/sandbox qualification remain open. No live deployment, economic activation, or formal closure asserted.

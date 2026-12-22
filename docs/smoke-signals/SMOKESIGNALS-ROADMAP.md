@@ -40,9 +40,9 @@ Exit: implemented and qualified; acceptance reconciled and original evidence per
 
 ## SS-07 — Media, polls and long-form publishing
 
-420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion.
+420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion. User-authorized limit: 420 Unicode code points per smoke; retain existing published content.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: OPEN — restricted-acceptance implementation and 19 backend tests passed; browser, durable evidence and canonical 420Media/approved storage integration remain outstanding.
 
 ## SS-08 — Messaging and notifications
 

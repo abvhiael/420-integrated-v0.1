@@ -37,7 +37,7 @@ export function mountMahjongOnline(root,w,params){
  }catch(e){lose(e);}finally{busy=false;}}if(alive)timer=w.setTimeout(poll,1000);}
  function socialPanel(){
   if(!current||!social||!main())return;let panel=main().querySelector('[data-mj-social-panel]');const doc=root.ownerDocument;
-  if(!panel){panel=doc.createElement('section');panel.dataset.mjSocialPanel='';panel.className='mj-panel';main().append(panel);}
+  if(!panel){panel=doc.createElement('section');panel.dataset.mjSocialPanel='';panel.className='mj-panel';const table=main().querySelector('[data-mj-tabletop]');(table||main()).append(panel);}
   panel.replaceChildren();const p=doc.createElement('p');p.textContent='Match status: '+social.status+' · Duration '+Math.floor(social.durationSeconds/60)+' min · '+social.abandonVotes+' abandonment votes';panel.append(p);
   const link=doc.createElement('a');link.href=route+'&room='+current.roomId;link.textContent='Room details and chat';panel.append(link);
   const button=(text,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch(e){p.textContent=e.message;}finally{b.disabled=false;}});panel.append(b);};

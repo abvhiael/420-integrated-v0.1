@@ -1,3 +1,4 @@
+import {mountNotifications} from "./notifications.mjs";
 import {mountFeed,liveFeedOrigin} from "./feed.mjs";
 import {parseRoute,href,PAGES,FEEDS,effectiveState,filterPosts} from "./routes.mjs";
 import {el,link,navigation,postCard,composer,statePanel,trending} from "./shell-components.mjs";
@@ -23,6 +24,7 @@ function render(focus=false){
  doc.title=PAGES[route.page]+" | SmokeSignals";status.textContent=(state==="offline"?"Offline · ":"")+"Pre-launch preview · illustrative content only · live services inactive";
  navigation(doc,doc.getElementById("desktop-nav"),route.page);navigation(doc,doc.getElementById("mobile-nav"),route.page,true);
  const h=el(doc,"h1","route-title",PAGES[route.page]);h.tabIndex=-1;routeRoot.replaceChildren(h);
+ if(liveFeedOrigin()&&route.page==="alerts"){status.textContent="Private account notifications";disposeFeed=mountNotifications(routeRoot);if(focus)h.focus({preventScroll:true});return;}
  if(liveFeedOrigin()&&(route.page==="home"||route.page==="explore")){
   select.closest(".side-panel").hidden=true;doc.querySelector(".footer span:last-child").textContent="Restricted acceptance interface";status.textContent="Connecting to authoritative feeds";if(route.page==="home")feedTabs(routeRoot);disposeFeed=mountFeed(routeRoot,route,doc.getElementById("trending"),status);if(focus)h.focus({preventScroll:true});return;
  }

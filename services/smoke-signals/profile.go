@@ -59,7 +59,7 @@ func normalize(in Input)(Input,error){
 func Migrate(ctx context.Context,db *sql.DB)error{
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420003003)");e!=nil{return e}
- if _,e=tx.ExecContext(ctx,schema);e!=nil{return e};if _,e=tx.ExecContext(ctx,publishingSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,socialSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,feedSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,richSchema);e!=nil{return e};return tx.Commit()
+ if _,e=tx.ExecContext(ctx,schema);e!=nil{return e};if _,e=tx.ExecContext(ctx,publishingSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,socialSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,feedSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,richSchema);e!=nil{return e};if _,e=tx.ExecContext(ctx,notificationSchema);e!=nil{return e};return tx.Commit()
 }
 func Ready(ctx context.Context,db *sql.DB)error{
  var ok bool
@@ -103,6 +103,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
  ctx:=r.Context();path:=strings.TrimPrefix(r.URL.Path,"/api/v1/")
  if path==r.URL.Path{deny(w,404);return}
+ if path=="notifications"||strings.HasPrefix(path,"notifications/"){h.serveNotifications(w,r,path);return}
  if strings.HasPrefix(path,"canonical-media/"){h.serveCanonicalMedia(w,r,path);return}
  if strings.HasPrefix(path,"rich/"){h.serveRich(w,r,path);return}
  if strings.HasPrefix(path,"feed/"){h.serveFeed(w,r,path);return}

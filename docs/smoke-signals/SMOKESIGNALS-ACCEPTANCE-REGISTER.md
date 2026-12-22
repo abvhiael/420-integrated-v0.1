@@ -204,7 +204,7 @@ Final qualification source `e71ee5932c1562abeb5f8f28b4a2711c090a1047`, original 
 
 SS-19 retains the existing mandatory real-service deployment and acceptance gates: approved Messenger Wallet/Identity and registry binding, owner/source credentials and network, deployed persistent journals and configured Notifications provider/receipt keys, actual external email/push delivery and full deployed journey and recovery. Restricted-acceptance interfaces fail closed without authority configuration; no waiver or live acceptance asserted. SS-09 is next.
 
-## SS-09 — DESIGN QUALIFIED (pre-testnet economic specification)
+## SS-09 — CLOSED upon authorized merge (pre-testnet economic specification, 2026-12-22)
 
 | Acceptance requirement | Verified disposition |
 | --- | --- |
@@ -220,4 +220,4 @@ SS-19 retains the existing mandatory real-service deployment and acceptance gate
 | Evidence | [Permanent archive](https://github.com/abvhiael/420-integrated-v0.1/tree/6976078d6a0f67b9bc1dbea7dd7e955c360cd783/qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence); 11 records verified, eight original source blob identities match exact candidate, all 44 audit pins verified. |
 | CI | Zero Actions runs on specification commit; four unrelated Cloudflare checks skipped; no ResourceProtocol Audit, Resource 8A8, Runtime Slice, broad regression or deployment workflow initiated. |
 
-Qualified implementation `5a0398a0306f37683cea97d3b17b03aeb5d17e4b`. Proposed numerical limits are documented design decisions, not an authorization to spend or activate; testnet fixtures are not deployed economics. Live rates, lawful eligibility, Registry bindings, operator approval and funded sponsor receipts remain activation prerequisites. Cross-app enforcement and actual canonical settlement implementation and qualification belong to SS-10 and SS-11 as established by roadmap, not deferred to testnet. No implementation/qualification claims for those milestones. SS-09 awaits authorized integration into main.
+Qualified implementation `5a0398a0306f37683cea97d3b17b03aeb5d17e4b`. Proposed numerical limits are documented design decisions, not an authorization to spend or activate; testnet fixtures are not deployed economics. Live rates, lawful eligibility, Registry bindings, operator approval and funded sponsor receipts remain activation prerequisites. Cross-app enforcement and actual canonical settlement implementation and qualification belong to SS-10 and SS-11 as established by roadmap, not deferred to testnet. No implementation/qualification claims for those milestones. SS-09 is formally closed upon the authorized merge into main. SS-10 — Creator rewards implementation is next. Production and testnet financial activation remain disabled; actual economic amounts and funding require separate approval.

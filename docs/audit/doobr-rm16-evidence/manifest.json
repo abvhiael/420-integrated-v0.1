@@ -1,0 +1,66 @@
+{
+  "milestone": "DOOBR-RM16",
+  "status": "LOCAL_QUALIFICATION_PASS_ARCHIVED_PUBLICATION_PENDING",
+  "candidate": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+  "run": 51166065833,
+  "jobs": [
+    {
+      "id": 158023536607,
+      "name": "site",
+      "conclusion": "success"
+    },
+    {
+      "id": 158025369147,
+      "name": "publish",
+      "conclusion": "failure"
+    }
+  ],
+  "archives": [
+    {
+      "id": 17592634810,
+      "path": "doobr-rm16-site-evidence-original.zip",
+      "size": 4194509,
+      "sha256": "8b3be4386491628ccbcf3b0815200ed0078fe565c0df5d2f5686fbe7efa11714",
+      "blob": "f15f64596fc0932110778de91f7cce9141cfd646",
+      "files": 25
+    },
+    {
+      "id": 17592472832,
+      "path": "doobr-rm16-qualified-public-dist-original.zip",
+      "size": 1348310,
+      "sha256": "b47eba39c98ca020a7e01c75b4f67e6e01cd93088eb36293513e43f2cc133037",
+      "blob": "7a40f86e6d33396168a9f5170d25d9dcc57fdb55",
+      "files": 21
+    }
+  ],
+  "siteInternalChecks": 24,
+  "distInternalChecks": 21,
+  "browserCombinations": 24,
+  "publicationAttempts": [
+    {
+      "run": 51166065833,
+      "job": 158025369147,
+      "result": "FAIL",
+      "reason": "Pages project lookup HTTP 404"
+    },
+    {
+      "run": 51167239155,
+      "job": 158027601203,
+      "result": "FAIL",
+      "reason": "Pages list per_page 100 exceeds maximum 10; corrected in publication-only candidate 29398cb382683d9b35d41f90825291fb017b77e0"
+    },
+    {
+      "run": 51167757890,
+      "result": "PENDING"
+    }
+  ],
+  "finalFreeze": {
+    "path": "docs/audit/doobr-rm16-evidence/final-freeze.json",
+    "pinCount": 604,
+    "blob": "231289006573a1c93d151b150bc6e712f7e4de6a",
+    "sha256": "35d79e476457dfa08ffdb89d95c82db89ef842a4970b18a7d9c69982c88fbac2"
+  },
+  "priorRM15Pins": 487,
+  "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
+  "operationalGate": "NO_GO"
+}

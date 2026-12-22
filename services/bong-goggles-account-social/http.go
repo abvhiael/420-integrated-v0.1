@@ -23,6 +23,7 @@ type Handler struct{
  Games *AccountGames
  Rooms *ClassicRooms
  Sessions *ClassicSessions
+ Mahjong *MahjongMatches
  ClassicCommunicationsEnabled bool
  classicMatchSocialEnabled bool
  classicLabyrinthMatchEnabled bool
@@ -249,6 +250,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  // BC-0.10: polling heartbeats are still rate limited, but must not
  // consume the generic social-write budget used by posts, chats or moves.
  rateKey:=r.URL.Path
+ if strings.HasPrefix(rateKey,"/v1/mahjong-matches/"){rateKey="mahjong-command"}
  if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&
     strings.HasSuffix(r.URL.Path,"/presence"){rateKey="classic-presence"}
  if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat"){rateKey="classic-chat"}
@@ -264,6 +266,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
 }
 func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){
  path:=r.URL.Path
+ if path=="/v1/mahjong-matches"||strings.HasPrefix(path,"/v1/mahjong-matches/"){h.mahjongHTTP(ctx,w,r,viewer);return}
  if path=="/v1/classic-sessions"||strings.HasPrefix(path,"/v1/classic-sessions/"){
   h.classicSessionsHTTP(ctx,w,r,viewer);return
  }

@@ -1,3 +1,4 @@
+import {mountMahjongOnline} from './mahjong-network.js';
 import {createLocalMahjong,MJ_LOCAL_KEY} from './mahjong-local.js';
 import {createComputerMahjong} from './mahjong-computer-session.js';
 import {createComputerWorker} from './mahjong-computer-runtime.js';
@@ -12,6 +13,7 @@ export function renderMahjongLocalRoute(root,w){
  if(!/^\/games\/mahjong(?:\/(?:play|table|rules))?$/.test(path)){delete root.dataset.mjRoute;return false;}
  if(root.dataset.mjRoute===key&&root.querySelector('[data-mj-local-route]'))return true;
  root.dataset.mjRoute=key;root.dataset.state='ready';
+ if(path.endsWith('/play')&&params.get('mode')==='online'){mounted.set(root,{key,dispose:mountMahjongOnline(root,w,params)});return true;}
  if(path.endsWith('/play')||path.endsWith('/table')){
   let storage=null;try{storage=w.localStorage;}catch{}
   let legacy=false;try{legacy=!!storage?.getItem(MJ_LOCAL_KEY);}catch{}const manual=params.get('mode')==='human'||(!requested&&(path.endsWith('/table')||legacy));const difficulty=DIFFICULTIES.includes(requested)?requested:'medium';const session=manual?createLocalMahjong({storage}):createComputerMahjong(difficulty,{storage});
@@ -26,6 +28,6 @@ export function renderMahjongLocalRoute(root,w){
  }else if(path.endsWith('/rules')){
   root.innerHTML='<main id="main-content" class="mj-fullscreen" data-mj-local-route><nav><a href="/games/mahjong">Overview</a> · <a href="/games/mahjong/play">Play local Mahjong</a></nav>'+renderMahjongRules()+'</main>';
   root.querySelector('[data-mj-print]').addEventListener('click',()=>w.print());
- }else root.innerHTML='<main id="main-content" class="mj-fullscreen" data-mj-local-route><section class="mj-rule-content"><img class="mj-logo" src="'+MAHJONG_LOGO+'" alt="Bonggoggles Mahjong"><h1>Four-player Mahjong</h1><p>Hong Kong Mahjong with four exclusive cannabis bonus tiles. Play against three computer opponents or share the device with three other people. No wallet, authentication or backend is required. Your match is saved in this browser.</p><nav><a href="/games/mahjong/play?difficulty=easy">Easy</a> · <a href="/games/mahjong/play?difficulty=medium">Medium</a> · <a href="/games/mahjong/play?difficulty=hard">Hard</a> · <a href="/games/mahjong/play?mode=human">Four human seats</a> · <a href="/games/mahjong/rules">Illustrated rules</a> · <a href="/games">All games</a></nav><p>Easy: straightforward matching. Medium: hand efficiency and scoring. Hard: tile availability, defensive play and advanced hand evaluation. Each mode saves separately.</p></section></main>';
+ }else root.innerHTML='<main id="main-content" class="mj-fullscreen" data-mj-local-route><section class="mj-rule-content"><img class="mj-logo" src="'+MAHJONG_LOGO+'" alt="Bonggoggles Mahjong"><h1>Four-player Mahjong</h1><p>Hong Kong Mahjong with four exclusive cannabis bonus tiles. Play against three computer opponents or share the device with three other people. No wallet, authentication or backend is required. Your match is saved in this browser.</p><nav><a href="/games/mahjong/play?difficulty=easy">Easy</a> · <a href="/games/mahjong/play?difficulty=medium">Medium</a> · <a href="/games/mahjong/play?difficulty=hard">Hard</a> · <a href="/games/mahjong/play?mode=human">Four human seats</a> · <a href="/games/mahjong/play?mode=online">Online matches (sign-in required)</a> · <a href="/games/mahjong/rules">Illustrated rules</a> · <a href="/games">All games</a></nav><p>Easy: straightforward matching. Medium: hand efficiency and scoring. Hard: tile availability, defensive play and advanced hand evaluation. Each mode saves separately.</p></section></main>';
  return true;
 }

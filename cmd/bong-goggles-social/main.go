@@ -118,6 +118,10 @@ func main(){
  }else if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!=""&&os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="disabled"{
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
+ if mode:=os.Getenv("SOCIAL420_MAHJONG_MODE");mode=="restricted-acceptance"{
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  if e=handler.EnableMahjong(ctx);e!=nil{done();log.Fatal("MJ-6 Mahjong schema/grants or room authority unavailable")};done()
+ }else if mode!=""&&mode!="disabled"{log.Fatal("Unrecognized Mahjong activation mode")}
  var classicSessionWorker *social.ClassicSessions
  if os.Getenv("SOCIAL420_CLASSIC_SESSIONS")=="restricted-acceptance"{
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
@@ -272,6 +276,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
+ if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{log.Print("MJ-6 work sweep unavailable")};done()}}}()}
  go func(){ticker:=time.NewTicker(time.Minute);defer ticker.Stop();for{
   select{case <-ctxServer.Done():return;case <-ticker.C:
    ctx,done:=context.WithTimeout(ctxServer,5*time.Second)

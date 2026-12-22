@@ -1,0 +1,13 @@
+{
+  "source": "c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15",
+  "run": 51178303300,
+  "job": 158065830047,
+  "artifact": 17597707438,
+  "sha256": "de6a720586d6ad9934d80ed14ced39d4fbea8980e14d8090d7c81ae04fcfbf23",
+  "size": 1636,
+  "blob": "f3cf0b2b48f47c02ec589819fffa6e41844eb857",
+  "innerChecksums": 3,
+  "crcVerified": true,
+  "sourceBindingVerified": true,
+  "scope": "Actual canonical Pay contracts, disposable local Anvil and actual authenticated HTTP lifecycle; 2.26s pass. No real funds or live operational authority."
+}

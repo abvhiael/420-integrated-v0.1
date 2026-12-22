@@ -129,19 +129,29 @@ func TestRM15ActualVerifyAndSameOrder(t *testing.T) {
 		switch tc {
 		case "runtime":
 			i := strings.Index(bad.RuntimeBytecode[2:], account) + 2
-			if i < 2 { t.Fatal("deployed immutable account not located") }
+			if i < 2 {
+				t.Fatal("deployed immutable account not located")
+			}
 			replacement := "0"
-			if bad.RuntimeBytecode[i] == '0' { replacement = "1" }
+			if bad.RuntimeBytecode[i] == '0' {
+				replacement = "1"
+			}
 			bad.RuntimeBytecode = bad.RuntimeBytecode[:i] + replacement + bad.RuntimeBytecode[i+1:]
 		case "creation":
-			i := len(creation.CreationBytecode)-1
+			i := len(creation.CreationBytecode) - 1
 			replacement := "0"
-			if creation.CreationBytecode[i] == '0' { replacement = "1" }
+			if creation.CreationBytecode[i] == '0' {
+				replacement = "1"
+			}
 			creation.CreationBytecode = creation.CreationBytecode[:i] + replacement
-		case "nonzero-value": creation.TransactionValue = "0x1"
-		case "missing-value": creation.TransactionValue = ""
+		case "nonzero-value":
+			creation.TransactionValue = "0x1"
+		case "missing-value":
+			creation.TransactionValue = ""
 		}
-		if string(matcher.Classify(bad, record.Build, record.Submission, record.Build.HasImmutables).Class) == "FULL_MATCH" { t.Fatalf("invalid constructor evidence accepted: %s", tc) }
+		if string(matcher.Classify(bad, record.Build, record.Submission, record.Build.HasImmutables).Class) == "FULL_MATCH" {
+			t.Fatalf("invalid constructor evidence accepted: %s", tc)
+		}
 	}
 	t.Log("RM15_ACTUAL_VERIFY_RESTART_AND_NEGATIVES_PASS")
 }

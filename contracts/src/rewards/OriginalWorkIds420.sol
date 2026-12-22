@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0
+pragma solidity ^0.8.24;
+library OriginalWorkIds420 {
+    bytes32 internal constant SS = keccak256("420/APP/SMOKE_SIGNALS/V1");
+    bytes32 internal constant BG = keccak256("420/APP/BONG_GOGGLES/V1");
+    bytes32 internal constant POST = keccak256("420/SMOKE_SIGNALS/REWARD/POST/V1");
+    bytes32 internal constant THREAD = keccak256("420/SMOKE_SIGNALS/REWARD/THREAD/V1");
+    bytes32 internal constant ARTICLE = keccak256("420/SMOKE_SIGNALS/REWARD/ARTICLE/V1");
+    bytes32 internal constant MEDIA = keccak256("420/SMOKE_SIGNALS/REWARD/MEDIA/V1");
+    function supported(bytes32 app, bytes32 kind) internal pure returns (bool) {
+        if (app == SS) return kind == POST || kind == THREAD || kind == ARTICLE || kind == MEDIA;
+        return app == BG && (kind == keccak256("420/BONG_GOGGLES/REWARD/POST/V1") ||
+            kind == keccak256("420/BONG_GOGGLES/REWARD/PHOTO/V1") ||
+            kind == keccak256("420/BONG_GOGGLES/REWARD/STORY/V1"));
+    }
+}

@@ -8,6 +8,8 @@ import "./RewardPool420.sol";
 import "./RewardAuthorization420.sol";
 import "./IRewardScorer420.sol";
 import "./IRewardPolicy420.sol";
+import "./OriginalWorkIds420.sol";
+import "./IOriginalWorkAdmission420.sol";
 
 contract RewardDistributor420 is I420System {
     enum RewardState { NONE, RESERVED, PAID }
@@ -68,6 +70,14 @@ contract RewardDistributor420 is I420System {
         if (accruedByCampaign[campaignId] + amount > c.totalBudget) revert BudgetExceeded();
         if (c.policy != address(0) && !IRewardPolicy420(c.policy).isEligible(campaignId, contributionId, contribution_.beneficiary, amount)) revert Ineligible();
 
+        // The global admission owner enforces a single designated campaign
+        // even if a caller creates a permissive scorer/policy or bypasses the app.
+        if (contribution_.appId == OriginalWorkIds420.SS ||
+            (address(contributions.originalWork()) != address(0) && OriginalWorkIds420.supported(contribution_.appId, contribution_.contributionType))) {
+            IOriginalWorkAdmission420 admission = contributions.originalWork();
+            if (address(admission) == address(0) || admission.distributor() != address(this)) revert Ineligible();
+            admission.authorizeAccrual(contributionId, campaignId, amount);
+        }
         rewardId = keccak256(abi.encode("420/REWARDS/REWARD/V1", block.chainid, campaignId, contributionId, contribution_.beneficiary, amount));
         contributionConsumed[campaignId][contributionId] = true;
         earnedByCampaign[campaignId][contribution_.beneficiary] = previous + amount;

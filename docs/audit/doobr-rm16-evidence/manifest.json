@@ -62,6 +62,16 @@
       "blob": "21ecb53ea4de48295a78b34b1bca30fc8065ddcc",
       "size": 792,
       "reason": "canonical Pages deployment is not proven static"
+    },
+    {
+      "run": 51187670756,
+      "head": "a3954172114fba0a1dd852e7ed2a0c82e0633a88",
+      "result": "PUBLICATION_PENDING",
+      "path": "publication-51187670756.json",
+      "sha256": "ae4b7a1553fe5d6a151a633b24be038f114a744f153fbc2bc16375b1f4c5bbec",
+      "blob": "d399f0afbb6f407d5a915009c6884db68a949a09",
+      "size": 1048,
+      "reason": "Cloudflare does not yet prove isolated canonical deployment has no Functions"
     }
   ],
   "finalFreeze": {
@@ -74,13 +84,13 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51179483576,
-    "head": "99af207ddcc8095587baba3cbe23db1cb4f7420d",
+    "run": 51187670756,
+    "head": "a3954172114fba0a1dd852e7ed2a0c82e0633a88",
     "result": "PUBLICATION_PENDING",
-    "path": "publication-51179483576.json",
-    "sha256": "55e3d7a7dc5eda43cc8c01597d01276c7dbedcc851ecb5eb6c6aa6ae83c77692",
-    "blob": "21ecb53ea4de48295a78b34b1bca30fc8065ddcc",
-    "size": 792,
-    "reason": "canonical Pages deployment is not proven static"
+    "path": "publication-51187670756.json",
+    "sha256": "ae4b7a1553fe5d6a151a633b24be038f114a744f153fbc2bc16375b1f4c5bbec",
+    "blob": "d399f0afbb6f407d5a915009c6884db68a949a09",
+    "size": 1048,
+    "reason": "Cloudflare does not yet prove isolated canonical deployment has no Functions"
   }
 }

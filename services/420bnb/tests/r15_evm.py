@@ -143,7 +143,7 @@ def fresh(d,rev):
 
 
 unified = "--unified" in sys.argv
-if not unified:
+if not unified and __name__=="__main__":
     g,h={"device":"guest-001"},{"device":"host-0001"}
     run("guest","register",fresh(g,1))
     stale=Local(config).transaction("endpoints","setEndpointAtRevision(address,bytes32,bytes32,uint64)",
@@ -978,4 +978,5 @@ if "--browser" in sys.argv:
         process.stdin.close()
         assert process.wait(timeout=10)==0
     print("Chromium WebCrypto with local EVM and "+("packaged MV3 extension" if packaged else "local signing harness")+" passed")
-tmp.cleanup()
+if __name__=="__main__":
+    tmp.cleanup()

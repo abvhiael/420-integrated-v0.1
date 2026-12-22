@@ -386,7 +386,7 @@ class DatabaseAuthority(unittest.TestCase):
         self.assertFalse(mobile.verify_replay(token=token,tenant_id=OTHER,device_id=device,at=now()))
         self.assertFalse(mobile.verify_replay(token=token,tenant_id=TENANT,device_id=newid(),at=now()))
         request=ReplayRequest("POST","/private/v1/mobile/replay",token,TENANT,device,
-                [{"command_id":newid(),"kind":"REFRESH_STATUS","opaque_ref":"opaque-test","created_at":now()}],True,True,True)
+                [{"command_id":newid(),"kind":"REFRESH_STATUS","opaque_ref":newid(),"created_at":now()}],True,True,True)
         self.assertEqual(handle_replay(request=request,identity=mobile,ledger=PostgresReplayLedger(self.connect),at=now())["processed"][0]["status"],"ACCEPTED")
         self.assertEqual(handle_replay(request=request,identity=mobile,ledger=PostgresReplayLedger(self.connect),at=now())["processed"][0]["status"],"DUPLICATE")
         self.lifecycle.revoke(token,device=True)

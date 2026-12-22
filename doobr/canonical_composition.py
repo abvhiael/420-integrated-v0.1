@@ -91,6 +91,10 @@ def runtime_dependencies(config):
         deps.private_transport=private
         deps.replay_transport=replay
         deps.replay_identity=MobileIdentity(comp.identity,store)
+        mobile_notifications=os.environ.get("DOOBR_NATIVE_NOTIFICATION_CONFIGURATION")
+        if mobile_notifications:
+            from .mobile_native import configured_mobile_notifications
+            deps.mobile_notifications=configured_mobile_notifications(mobile_notifications,config.tenant_id)
         rm10=os.environ.get("DOOBR_RM10_CONFIGURATION")
         if rm10:
             from .rm10_authority import configured

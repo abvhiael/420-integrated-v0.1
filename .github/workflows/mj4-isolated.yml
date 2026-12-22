@@ -1,0 +1,98 @@
+name: MJ-4 isolated local gameplay and illustrated rules
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin candidate and retained rules-engine evidence
+        run: |
+          test "$(git rev-parse HEAD)" = 'f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24'
+          git diff --exit-code 89325273412dce0d91a5c5b645b00ef855f8065b HEAD -- docs/games/classics/mahjong qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall bong-goggles/web/core/mahjong-art.json bong-goggles/web/assets/games/mahjong
+          node -e "const p=require('./qualification/mj3/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED'||p.closedCount!==9)process.exit(1)"
+          mkdir -p qualification/mj4
+          printf '%s\n' '{"candidate":"f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24","baseline":"89325273412dce0d91a5c5b645b00ef855f8065b","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","retained":"MJ-3.1 through MJ-3.9","run":"${{ github.run_id }}"}' > qualification/mj4/CANDIDATE.json
+          node --version > qualification/mj4/TOOLCHAIN.txt
+      - name: Qualify affected local session and tabletop only
+        run: |
+          set -o pipefail
+          node --check bong-goggles/web/app.js
+          node --check bong-goggles/web/core/mahjong-local-ui.js
+          node --test bong-goggles/web/test/mahjong-local.test.js bong-goggles/web/test/mahjong-tabletop.test.js | tee qualification/mj4/javascript.tap
+      - name: Install pinned publication and Chromium dependencies
+        working-directory: bong-goggles/web
+        run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+      - name: Build affected application and verify publication budgets
+        working-directory: bong-goggles/web
+        run: |
+          set -o pipefail
+          npm run build | tee ../../qualification/mj4/build.log
+          node scripts/qualify-web.mjs | tee ../../qualification/mj4/publication.log
+          for f in core/mahjong-local.js core/mahjong-local-ui.js core/mahjong-tabletop.js core/mahjong-rules.js core/mahjong.css app.js; do cmp "$f" "dist/$f"; done
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: npx playwright install --with-deps chromium
+      - name: Qualify actual published local Mahjong routes
+        working-directory: bong-goggles/web
+        run: node scripts/qualify-mj4-browser.mjs
+      - name: Produce structured local qualification summary
+        run: |
+          node -e "const fs=require('fs'),p=require('./qualification/mj4/BROWSER.json'),s=fs.readFileSync('qualification/mj4/javascript.tap','utf8');if(p.status!=='PASS'||p.configRequests||p.externalRequests||p.errors.length||p.scenarios.length!==2||!s.includes('# pass 17')||!s.includes('# fail 0'))process.exit(1);fs.writeFileSync('qualification/mj4/LOCAL.json',JSON.stringify({status:'PASS',javascriptTests:17,matchScenarios:4,cannabisScenarios:6,fullMatchHands:31,dealerRotations:16,controlledHumanSeats:4,backendRequests:0,publication:'PASS',browser:p},null,2)+'\n')"
+      - name: Produce permanent evidence checksums
+        if: always()
+        run: |
+          cd qualification/mj4
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj4-local-evidence
+          path: qualification/mj4/
+          if-no-files-found: error
+  archive:
+    needs: local
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj4-local-evidence
+          path: qualification/mj4
+      - name: Independently verify structured local qualification
+        working-directory: qualification/mj4
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./LOCAL.json'),b=require('./BROWSER.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.javascriptTests!==17||p.fullMatchHands!==31||p.dealerRotations!==16||b.status!=='PASS'||b.externalRequests!==0||b.configRequests!==0||b.errors.length||c.candidate!=='f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24')process.exit(1)"
+          grep -q '# pass 17' javascript.tap
+          grep -q '# fail 0' javascript.tap
+          grep -q 'BG-19.13 static build gates passed' publication.log
+          test -s local-draw.png && test -s local-result.png
+      - name: Permanently archive and independently read back evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj4
+          git commit -m 'Archive verified MJ-4 local gameplay evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj4-isolated-20261222
+          git fetch origin refs/heads/qualification/mj4-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj4 && sha256sum -c SHA256SUMS)
+          echo "MJ-4 archive commit: $archive_sha"

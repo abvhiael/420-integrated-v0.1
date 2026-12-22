@@ -112,10 +112,29 @@ def main():
             button(page,"Publish saved draft").click();expect(card(page)).to_contain_text("published")
             replyURL=page.url
             card(page).get_by_role("link",name="Parent signal").click()
-            expect(page.locator("article.signal-card").get_by_text("Nested conversation",exact=True)).to_be_visible()
-            # Owner edits audience; prior guest links and nested replies fail closed.
-            page.locator("#audience").select_option("private");button(page,"Save changes").click()
-            expect(card(page)).to_contain_text("private")
+            page.wait_for_url(saved+"/2")
+            # The old reply card also contains "Nested conversation". Wait for
+            # the actual parent editor and its separate loaded reply list.
+            expect(card(page).locator(".signal-text").first).to_have_text("Edited "+first)
+            expect(field(page)).to_have_value("Edited "+first)
+            expect(page.get_by_role("heading",name="Replies",exact=True)).to_be_visible()
+            expect(page.locator("article.signal-card").nth(1).get_by_text("Nested conversation",exact=True)).to_be_visible()
+            # Owner edits audience; assert both command and authoritative response.
+            expect(button(page,"Save changes")).to_be_enabled()
+            page.locator("#audience").select_option("private")
+            expect(page.locator("#audience")).to_have_value("private")
+            with page.expect_response(lambda r:r.url==ORIGIN+"/api/v1/signals/commands" and r.request.method=="POST") as saved_response:
+                button(page,"Save changes").click()
+            response=saved_response.value
+            payload=response.request.post_data_json
+            assert payload["id"]==saved.split("/")[-1] and payload["action"]=="edit" and payload["audience"]=="private",payload
+            assert response.status==200,response.status
+            committed=response.json()
+            assert committed["id"]==payload["id"] and committed["audience"]=="private" and committed["revision"]==payload["revision"]+1,committed
+            expect(card(page).locator(".signal-meta")).to_contain_text("published · private")
+            expect(page.locator("#audience")).to_have_value("private")
+            page.reload()
+            expect(card(page).locator(".signal-meta")).to_contain_text("published · private")
             guest=browser.new_context(ignore_https_errors=True);gpage=guest.new_page()
             for u in [saved,replyURL]:
                 gpage.goto(u);status(gpage,"Request unavailable (404)")
@@ -125,7 +144,8 @@ def main():
             future=datetime.datetime.now()+datetime.timedelta(hours=2)
             page.locator("#scheduled-at").fill(future.strftime("%Y-%m-%dT%H:%M"))
             button(page,"Schedule saved draft").click();expect(card(page)).to_contain_text("scheduled")
-            button(page,"Cancel schedule").click();expect(card(page)).to_contain_text("draft")
+            expect(button(page,"Cancel schedule")).to_be_enabled()
+            button(page,"Cancel schedule").click();expect(card(page).locator(".signal-meta")).to_contain_text("draft · private")
             page.once("dialog",lambda d:d.accept());button(page,"Delete signal").click()
             expect(page.get_by_role("heading",name="Saved signals and drafts")).to_be_visible()
             page.goto(saved);expect(button(page,"Delete signal")).to_be_visible()

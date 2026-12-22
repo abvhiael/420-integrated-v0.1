@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ss04-browser-correction.yml'
       - 'smoke-signals/qualification/qualify_ss04.py'
+      - 'smoke-signals/web/core/signals.mjs'
 permissions:
   contents: read
 jobs:

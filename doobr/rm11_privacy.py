@@ -205,17 +205,20 @@ def main():
     except Exception:raise SystemExit("DOOBr privacy operation denied") from None
 if __name__=="__main__":main()
 
-def verify_privacy_receipts(*,connect,tenant):
+def verify_privacy_receipts(*,connect,tenant,expected_head=None):
     """Verify per-record ciphertext continuity and current payload against append-only receipts."""
     try:
         with connect() as db,db.transaction(),db.cursor() as c:
             c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
             c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(uid(tenant),))
             c.execute("SET LOCAL bytea_output='hex'")
-            c.execute("""SELECT order_id,object_kind,object_ref,action,before_digest,after_digest
+            c.execute("""SELECT order_id,object_kind,object_ref,action,before_digest,after_digest,
+                     operation_id,actor_id,issuer,proof_id,proof_digest,recorded_at
               FROM doobr_private.privacy_actions WHERE tenant_id=%s ORDER BY recorded_at,operation_id""",(tenant,))
-            rows=c.fetchall();heads={};erased=set()
-            for order,kind,ref,action,before,after in rows:
+            rows=c.fetchall();heads={};erased=set();chain=bytes(32)
+            for order,kind,ref,action,before,after,op,actor,issuer,proof_id,proof_digest,recorded in rows:
+                chain=hashlib.sha256(chain+canonical([tenant,str(order),kind,ref,action,before,after,
+                    str(op),str(actor),issuer,proof_id,proof_digest,recorded.astimezone(timezone.utc).isoformat()])).digest()
                 k=(str(order),kind,ref)
                 require(k not in erased and (k not in heads or heads[k]==before))
                 require((before==after)==(action=="READ"))
@@ -227,6 +230,8 @@ def verify_privacy_receipts(*,connect,tenant):
                           " d WHERE tenant_id=%s AND order_id=%s AND "+col+"=%s",(kind,tenant,order,int(ref) if kind=="LOCATION" else ref))
                 actual=c.fetchone()
                 require(actual and actual[0]==digest and (actual[1] is not None)==((order,kind,ref) in erased))
-            return {"entries":len(rows),"records":len(heads),"erased":len(erased)}
+            if expected_head is not None:
+                require(chain.hex()==expected_head,"independently pinned privacy checkpoint mismatch")
+            return {"entries":len(rows),"records":len(heads),"erased":len(erased),"head_digest":chain.hex()}
     except Denied:raise
     except Exception:raise Denied("private receipt integrity unavailable") from None

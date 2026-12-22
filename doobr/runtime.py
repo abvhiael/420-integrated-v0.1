@@ -257,6 +257,8 @@ def make_app(config, deps, *, clock=now, draining=None):
                 except Denied:
                     raise RequestError(503, "UNAVAILABLE")
             if name == "presence":
+                if args["ids"][0] not in {"vancouver","ca-bc-vancouver"}:
+                    raise RequestError(404,"NOT_FOUND")
                 # No commercial availability claim before separately approved projection wiring.
                 observed = clock()
                 return response(start, 200, {"schema_version": "doobr-presence/v1",

@@ -1,0 +1,36 @@
+{
+  "qualified_head": "144f5d91f12a638191c9bc755496e2f4a6c86a3d",
+  "run_id": 50962260061,
+  "job_id": 157327297381,
+  "artifact_id": 17506887068,
+  "sha256": "d32121c17d88fb32950323303a9c5c5d6d90ad0cccfe610e569e561c0c9122a0",
+  "internal_checksums": 10,
+  "viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "status": "PASS",
+  "scope": "restricted-acceptance browser; canonical storage and authorized retirement remain open"
+}

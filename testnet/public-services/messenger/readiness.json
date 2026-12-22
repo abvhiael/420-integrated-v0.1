@@ -2,7 +2,7 @@
   "schema": "420-messenger-readiness-v1",
   "application": "420Messenger",
   "serviceId": "420/service/messenger/v1",
-  "implementation_status": "REPOSITORY_AUDIT_IN_PROGRESS",
+  "implementation_status": "REPOSITORY_QUALIFIED",
   "deployment_status": "PENDING_PUBLIC_TESTNET",
   "liveTestnetEvidence": false,
   "genesisCloseout": false,
@@ -20,9 +20,16 @@
   ],
   "current_audit": {
     "branch": "messenger-remediation-20261004",
-    "status": "REPOSITORY_QUALIFICATION_PENDING",
-    "completed": [],
-    "next_step": "MESSENGER-AUDIT-1",
+    "status": "REPOSITORY_QUALIFIED",
+    "completed": [
+      "MESSENGER-AUDIT-1",
+      "MESSENGER-AUDIT-2",
+      "MESSENGER-AUDIT-3",
+      "MESSENGER-AUDIT-4",
+      "MESSENGER-AUDIT-5",
+      "MESSENGER-AUDIT-6"
+    ],
+    "next_step": "MESSENGER-AUDIT-7",
     "blockers": [
       "public-testnet deployment and live ProtocolRegistry publication do not yet exist",
       "live off-chain encrypted transport/storage provider and end-to-end Wallet client evidence are not yet available",

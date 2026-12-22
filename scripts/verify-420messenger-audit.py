@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from messenger_readiness import readiness_status
+
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 
@@ -96,12 +98,17 @@ if readiness_path.is_file():
     readiness = json.loads(readiness_path.read_text())
     if readiness.get("serviceId") != "420/service/messenger/v1":
         errors.append("readiness service ID drifted")
-    if readiness.get("liveTestnetEvidence") is not False:
-        errors.append("repository audit must not claim live testnet evidence")
-    if readiness.get("genesisCloseout") is not False:
-        errors.append("repository audit must not claim Genesis closeout")
-    if readiness.get("productionReady") is not False:
-        errors.append("repository audit must not claim production readiness")
+    official = ROOT / "developer-hub/manifests/testnet.json"
+    evidence = ROOT / "docs/audit/MESSENGER-AUDIT-7-LIVE-TESTNET-EVIDENCE.json"
+    try:
+        manifest = None
+        if official.is_file():
+            manifest = json.loads(official.read_text())
+            if not isinstance(manifest, dict):
+                raise ValueError("invalid official Messenger testnet manifest")
+        status = readiness_status(readiness, manifest, live_evidence_present=evidence.exists())
+    except (ValueError, TypeError, AttributeError):
+        errors.append("invalid or unsupported Messenger readiness or live evidence")
 
 auth = (ROOT / "contracts/src/messenger/MessengerAuthorization420.sol").read_text()
 for token in ("COMPONENT_MESSENGER", "scopeForAccount(account)", "capabilityRegistry.isAuthorized"):
@@ -137,4 +144,5 @@ if errors:
 print("420Messenger audit qualification PASS")
 print("Canonical contract inventory: 8 files / 7 deployed contracts")
 print("Address policy: REGISTRY_RESOLVED_NO_FIXED_GENESIS_ADDRESS")
+print(f"MESSENGER_AUDIT_7_READINESS={status}")
 print("Live testnet evidence: false")

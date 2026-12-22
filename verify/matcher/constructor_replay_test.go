@@ -17,6 +17,8 @@ func TestRM15PureConstructorReplayBoundaries(t *testing.T) {
 	}{
 		{"6002600c5f3960025ff3aabbccdd", 10, []byte{0xcc, 0xdd}, true},
 		{"600160005260206000f3", 10, append(make([]byte, 31), 1), true},
+		{"5f5f19125f5260205ff3", 10, append(make([]byte, 31), 1), true}, // -1 < 0
+		{"5f195f135f5260205ff3", 10, append(make([]byte, 31), 1), true}, // 0 > -1
 		{"6003565b600156", 7, nil, false},     // invalid jump
 		{"5b5f56", 3, nil, false},             // loop budget
 		{"335f5260205ff3", 7, nil, false},     // CALLER not allowed

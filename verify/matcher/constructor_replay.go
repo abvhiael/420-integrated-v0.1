@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"math/big"
 
 	"github.com/420integrated/420-integrated/verify/compiler"
@@ -19,33 +20,33 @@ import (
 const replayMaxMemory = 1 << 20
 const replayMaxSteps = 20000
 
-func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildEvidence, s submission.Submission, canonical, template string) bool {
+func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildEvidence, s submission.Submission, canonical, template string) (bool, string) {
 	if chain.Creation == nil || chain.Creation.TransactionValue != "0x0" || compiler.ValidateBuildEvidence(b, s) != nil {
-		return false
+		return false, "creation context missing/nonzero or build evidence invalid"
 	}
 	creation, e := normalizeBytecode(b.CreationBytecode)
 	if e != nil {
-		return false
+		return false, "compiled creation malformed"
 	}
 	args, e := normalizeBytecode(s.Build.ConstructorArguments)
 	if e != nil {
-		return false
+		return false, "constructor arguments malformed"
 	}
 	actual, e := normalizeBytecode(chain.Creation.CreationBytecode)
 	if e != nil || actual != creation+args[2:] {
-		return false
+		return false, "creation transaction bytes differ"
 	}
 	raw, e := hex.DecodeString(actual[2:])
 	if e != nil || len(raw) > replayMaxMemory {
-		return false
+		return false, "creation exceeds replay bound"
 	}
 	expected, e := hex.DecodeString(canonical[2:])
 	if e != nil {
-		return false
+		return false, "observed runtime malformed"
 	}
 	base, e := hex.DecodeString(template[2:])
 	if e != nil || len(base) != len(expected) || len(base) == 0 || len(base) > 24576 {
-		return false
+		return false, "runtime length differs or exceeds bound"
 	}
 	type ref struct {
 		Start  int `json:"start"`
@@ -61,24 +62,24 @@ func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildE
 		} `json:"contracts"`
 	}
 	if json.Unmarshal(b.CompilerOutput, &doc) != nil {
-		return false
+		return false, "compiler output malformed"
 	}
 	refs := doc.Contracts[s.TargetSource][s.TargetContract].EVM.Deployed.Refs
 	if len(refs) == 0 {
-		return false
+		return false, "immutable reference map missing"
 	}
 	mask := make([]bool, len(base))
 	for _, rs := range refs {
 		if len(rs) == 0 {
-			return false
+			return false, "empty immutable ranges"
 		}
 		for _, r := range rs {
 			if r.Start < 0 || r.Length <= 0 || r.Start > len(base) || r.Length > len(base)-r.Start {
-				return false
+				return false, "invalid immutable range"
 			}
 			for i := r.Start; i < r.Start+r.Length; i++ {
 				if mask[i] || base[i] != 0 {
-					return false
+					return false, "overlapping/nonzero immutable template"
 				}
 				mask[i] = true
 			}
@@ -86,15 +87,21 @@ func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildE
 	}
 	for i := range base {
 		if !mask[i] && base[i] != expected[i] {
-			return false
+			return false, "non-immutable runtime bytes differ"
 		}
 	}
-	got, ok := pureCreation(raw, (len(creation)-2)/2)
-	return ok && bytes.Equal(got, expected)
+	got, ok, reason := pureCreationDiagnostic(raw, (len(creation)-2)/2)
+	if !ok { return false, reason }
+	if !bytes.Equal(got, expected) { return false, "replayed runtime differs" }
+	return true, ""
 }
 func pureCreation(code []byte, programLen int) ([]byte, bool) {
+	out, ok, _ := pureCreationDiagnostic(code, programLen)
+	return out, ok
+}
+func pureCreationDiagnostic(code []byte, programLen int) ([]byte, bool, string) {
 	if programLen <= 0 || programLen > len(code) || len(code) > replayMaxMemory {
-		return nil, false
+		return nil, false, "invalid or exhausted bounded constructor execution"
 	}
 	// Validate jump destinations only within the compiled initcode, never within
 	// PUSH immediate data or separately appended constructor arguments.
@@ -123,7 +130,7 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 	}
 	pop := func() (*big.Int, bool) {
 		if len(stack) == 0 {
-			return nil, false
+			return nil, false, "invalid or exhausted bounded constructor execution"
 		}
 		v := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
@@ -153,63 +160,63 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 	}
 	for step := 0; step < replayMaxSteps; step++ {
 		if pc >= programLen {
-			return nil, false
+			return nil, false, "invalid or exhausted bounded constructor execution"
 		}
 		op := code[pc]
 		pc++
 		switch {
 		case op == 0x5f:
 			if !push(big.NewInt(0)) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op >= 0x60 && op <= 0x7f:
 			n := int(op - 0x5f)
 			if pc+n > programLen || !push(new(big.Int).SetBytes(code[pc:pc+n])) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			pc += n
 		case op >= 0x80 && op <= 0x8f:
 			n := int(op - 0x7f)
 			if len(stack) < n || !push(stack[len(stack)-n]) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op >= 0x90 && op <= 0x9f:
 			n := int(op - 0x8f)
 			if len(stack) <= n {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			i, j := len(stack)-1, len(stack)-1-n
 			stack[i], stack[j] = stack[j], stack[i]
 		case op == 0x50:
 			if _, ok := pop(); !ok {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op == 0x34: // nonpayable pure replay with zero call value; other external context rejected.
 			if !push(big.NewInt(0)) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op == 0x38:
 			if !push(big.NewInt(int64(len(code)))) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op == 0x58:
 			if !push(big.NewInt(int64(pc - 1))) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op == 0x59:
 			if !push(big.NewInt(int64(len(mem)))) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		case op == 0x5b:
 		case op == 0x56 || op == 0x57:
 			a, ok := pop()
 			if !ok {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			if op == 0x57 {
 				cond, ok := pop()
 				if !ok {
-					return nil, false
+					return nil, false, "invalid or exhausted bounded constructor execution"
 				}
 				if cond.Sign() == 0 {
 					continue
@@ -217,7 +224,7 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 			}
 			dest, ok := index(a)
 			if !ok || !jumps[dest] {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			pc = dest
 		case op == 0x39:
@@ -225,17 +232,17 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 			b, y := pop()
 			c, z := pop()
 			if !x || !y || !z {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			off, x := index(a)
 			src, y := index(b)
 			n, z := index(c)
 			if !x || !y || !z || !reserve(off, n) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			work += n
 			if work > 8*replayMaxMemory {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			for i := 0; i < n; i++ {
 				mem[off+i] = 0
@@ -246,27 +253,27 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 		case op == 0x51 || op == 0x52 || op == 0x53:
 			a, ok := pop()
 			if !ok {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			off, ok := index(a)
 			if !ok {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			n := 32
 			if op == 0x53 {
 				n = 1
 			}
 			if !reserve(off, n) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			if op == 0x51 {
 				if !push(new(big.Int).SetBytes(mem[off : off+32])) {
-					return nil, false
+					return nil, false, "invalid or exhausted bounded constructor execution"
 				}
 			} else {
 				b, ok := pop()
 				if !ok {
-					return nil, false
+					return nil, false, "invalid or exhausted bounded constructor execution"
 				}
 				if op == 0x53 {
 					mem[off] = byte(b.Uint64())
@@ -278,18 +285,18 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 			a, x := pop()
 			b, y := pop()
 			if !x || !y {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			off, x := index(a)
 			n, y := index(b)
 			if !x || !y || n == 0 || n > 24576 || !reserve(off, n) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
-			return append([]byte(nil), mem[off:off+n]...), true
+			return append([]byte(nil), mem[off:off+n]...), true, ""
 		case op == 0x15 || op == 0x19:
 			a, ok := pop()
 			if !ok {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			v := new(big.Int)
 			if op == 0x15 {
@@ -300,13 +307,13 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 				v.Xor(a, new(big.Int).Sub(mod, big.NewInt(1)))
 			}
 			if !push(v) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
-		case op == 0x01 || op == 0x02 || op == 0x03 || op == 0x04 || op == 0x06 || op == 0x10 || op == 0x11 || op == 0x14 || op == 0x16 || op == 0x17 || op == 0x18 || op == 0x1a || op == 0x1b || op == 0x1c:
+		case op == 0x01 || op == 0x02 || op == 0x03 || op == 0x04 || op == 0x06 || op == 0x10 || op == 0x11 || op == 0x12 || op == 0x13 || op == 0x14 || op == 0x16 || op == 0x17 || op == 0x18 || op == 0x1a || op == 0x1b || op == 0x1c:
 			a, x := pop()
 			b, y := pop()
 			if !x || !y {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 			v := new(big.Int)
 			switch op {
@@ -332,6 +339,13 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 				if a.Cmp(b) > 0 {
 					v.SetInt64(1)
 				}
+			case 0x12, 0x13:
+				// EVM signed comparison uses two's-complement 256-bit operands.
+				cmp := a.Cmp(b)
+				if a.Bit(255) != b.Bit(255) {
+					if a.Bit(255) == 1 { cmp = -1 } else { cmp = 1 }
+				}
+				if (op == 0x12 && cmp < 0) || (op == 0x13 && cmp > 0) { v.SetInt64(1) }
 			case 0x14:
 				if a.Cmp(b) == 0 {
 					v.SetInt64(1)
@@ -357,11 +371,11 @@ func pureCreation(code []byte, programLen int) ([]byte, bool) {
 				}
 			}
 			if !push(v) {
-				return nil, false
+				return nil, false, "invalid or exhausted bounded constructor execution"
 			}
 		default:
-			return nil, false
+			return nil, false, fmt.Sprintf("unsupported constructor opcode 0x%02x at offset %d", op, pc-1)
 		}
 	}
-	return nil, false
+	return nil, false, "invalid or exhausted bounded constructor execution"
 }

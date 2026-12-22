@@ -79,9 +79,11 @@ func Classify(chain evidence.DeploymentEvidence, build compiler.BuildEvidence, s
 	}
 
 	if canonicalRuntime != compiledRuntime && build.ImmutableConstructorReplay && build.HasImmutables && hasImmutables && chain.Creation != nil && submissionModel.Build.ConstructorArgsKnown {
-		if replayImmutableRuntime(chain, build, submissionModel, canonicalRuntime, compiledRuntime) {
+		if ok, reason := replayImmutableRuntime(chain, build, submissionModel, canonicalRuntime, compiledRuntime); ok {
 			compiledRuntime = canonicalRuntime
 			result.Diagnostics = append(result.Diagnostics, Diagnostic{Reason: ReasonExactConstructorRuntime, Message: "bounded pure constructor replay reproduced the exact deployed runtime including immutable values"})
+		} else {
+			result.Diagnostics = append(result.Diagnostics, Diagnostic{Reason: ReasonImmutablesRelevant, Message: "exact constructor replay declined: " + reason})
 		}
 	}
 

@@ -1,0 +1,119 @@
+name: DOOBR RM15 unified application acceptance
+on:
+  push:
+    branches: [implementation/doobr-rm15-unified]
+    paths:
+      - 'doobr/**'
+      - 'services/complianceauth/rm15_unified_test.go'
+      - 'notifications/runtime/doobr_test.go'
+      - 'services/420id/rm15_doobr_account_integration_test.go'
+      - '.github/workflows/doobr-rm15-unified.yml'
+permissions:
+  contents: read
+jobs:
+  journeys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: doobr_rm05
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped authority dependencies
+        run: python -m pip install -r doobr/ops/requirements.lock
+      - name: Certificate-verified PostgreSQL and SCRAM channel binding
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/rm05-tls"
+          cd "$RUNNER_TEMP/rm05-tls"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout server.key -out server.crt
+          chmod 600 server.key
+          docker cp server.crt "$PG_CONTAINER:/var/lib/postgresql/data/server.crt"
+          docker cp server.key "$PG_CONTAINER:/var/lib/postgresql/data/server.key"
+          docker exec -u root "$PG_CONTAINER" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root "$PG_CONTAINER" chmod 600 /var/lib/postgresql/data/server.key
+          python - <<'PY'
+          import psycopg, os, time
+          dsn="host=localhost port=5432 dbname=doobr_rm05 user=postgres password=ci-only-password connect_timeout=10"
+          with psycopg.connect(dsn,autocommit=True) as db:
+              db.execute("ALTER SYSTEM SET ssl = 'on'")
+              db.execute("SELECT pg_reload_conf()")
+          secure=dsn+" sslmode=verify-full sslrootcert="+os.environ["RUNNER_TEMP"]+"/rm05-tls/server.crt channel_binding=require"
+          for i in range(20):
+              try:
+                  with psycopg.connect(secure) as db:
+                      assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)
+                  break
+              except psycopg.OperationalError:
+                  if i==19: raise
+                  time.sleep(1)
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("RM05_ADMIN_DSN="+secure+"\n")
+          PY
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Actual service handlers, one tenant and restricted PostgreSQL
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export RM15_NOTIFICATIONS_TEST="$RUNNER_TEMP/rm15-notifications.test"
+          go test -c -o "$RM15_NOTIFICATIONS_TEST" ./notifications/runtime
+          go test ./services/complianceauth -run '^TestRM15UnifiedActualComplianceAndNotifications$' -count=1 -v -timeout=6m
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Actual confidential account integration, separate disposable database
+        run: |
+          set -euo pipefail
+          export ACCOUNT420_TEST_DSN="host=localhost port=5432 dbname=account420_test user=postgres password=ci-only-password sslmode=verify-full sslrootcert=$RUNNER_TEMP/rm05-tls/server.crt channel_binding=require connect_timeout=10"
+          python - <<'PY'
+          import psycopg,os
+          with psycopg.connect(os.environ["RM05_ADMIN_DSN"],autocommit=True) as db:db.execute("CREATE DATABASE account420_test")
+          PY
+          go test -tags account420_integration ./services/420id -run '^TestRM15DOOBrActualAccountIntrospection$' -count=1 -v -timeout=4m
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Fresh signed discovery projection, actual Search and Travel consumers
+        run: |
+          set -euo pipefail
+          # Reset only the named disposable lifecycle database, not the account database.
+          python - <<'PY'
+          import os,psycopg
+          from psycopg.conninfo import make_conninfo
+          with psycopg.connect(make_conninfo(os.environ["RM05_ADMIN_DSN"],dbname="postgres"),autocommit=True) as db:
+              db.execute("DROP DATABASE doobr_rm05 WITH (FORCE)")
+              db.execute("DROP ROLE doobr_ci_rm05")
+              db.execute("CREATE DATABASE doobr_rm05")
+          PY
+          export RM08_VECTOR="$RUNNER_TEMP/rm15-discovery-vector.json"
+          python -m unittest -v doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector
+          test -s "$RM08_VECTOR"
+          go test ./genesis/svc3/travelapp -run '^(TestRM08CrossLanguageCurrentLocationSearchTravelAndMaps|TestGenesisTransactionMethodsAlwaysDisabled)$' -count=1 -v
+          go test ./search/cmd/search420 -run '^TestRM08SearchRegionalRouteDefaultDenied$' -count=1 -v
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Exact candidate interface and historical gate scope
+        run: |
+          set -euo pipefail
+          python doobr/ops/rm15_freeze.py "$GITHUB_SHA" rm15-evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm15-interface-evidence
+          path: rm15-evidence/
+          if-no-files-found: warn

@@ -25,7 +25,7 @@ jobs:
           import hashlib,io,json,os,pathlib,subprocess,zipfile
           root=pathlib.Path(os.environ["ARCHIVE"]);root.mkdir(parents=True,exist_ok=False)
           repo=os.environ["GITHUB_REPOSITORY"];qualified=os.environ["QUALIFIED"]
-          def get(ep):return subprocess.check_output(["gh","api","repos/"+repo+"/"+ep])
+          def get(ep):return subprocess.check_output(["gh","api","--allow-escape-sequences","repos/"+repo+"/"+ep])
           def sha(b):return hashlib.sha256(b).hexdigest()
           def save(name,b):
               with (root/name).open("xb") as f:f.write(b)

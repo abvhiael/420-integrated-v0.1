@@ -144,6 +144,11 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT SELECT,INSERT,DELETE ON smoke_signals.feed_preferences TO ",
   "GRANT UPDATE(personalized,interests) ON smoke_signals.feed_preferences TO ",
   "GRANT SELECT ON smoke_signals.sponsored_publications TO ",
+  "GRANT SELECT,INSERT,DELETE ON smoke_signals.rich_content,smoke_signals.rich_uploads,smoke_signals.poll_votes TO ",
+  "GRANT UPDATE(title,article,warning,poll_options,poll_seconds) ON smoke_signals.rich_content TO ",
+  "GRANT UPDATE(received,content,thumbnail,content_sha,thumbnail_sha) ON smoke_signals.rich_uploads TO ",
+  "GRANT SELECT,INSERT ON smoke_signals.canonical_media TO ",
+  "GRANT UPDATE(asset,stage,withdrawn) ON smoke_signals.canonical_media TO ",
   "GRANT SELECT,INSERT ON smoke_signals.publications,smoke_signals.publication_versions,smoke_signals.publication_commands,smoke_signals.publication_events,smoke_signals.publication_outbox TO ",
   "GRANT UPDATE(parts,audience,state,revision,updated_at,scheduled_at,published_at) ON smoke_signals.publications TO ",
   "GRANT UPDATE(parts) ON smoke_signals.publication_versions TO ",
@@ -156,11 +161,15 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=PublishingReady(ctx,runtime);e!=nil{t.Fatal("publication grants",e)}
  if e=SocialReady(ctx,runtime);e!=nil{t.Fatal("social grants",e)}
  if e=FeedReady(ctx,runtime);e!=nil{t.Fatal("feed grants",e)}
+ if e=RichReady(ctx,runtime);e!=nil{t.Fatal("rich grants",e)}
  s:=ss04Publish(t,runtime,author,ss04Draft(t,runtime,author,"public","under least privilege"))
  for _,q:=range []string{
   "UPDATE smoke_signals.publications SET author=author",
   "UPDATE smoke_signals.publication_events SET kind=kind",
   "DELETE FROM smoke_signals.publication_commands",
+  "DELETE FROM smoke_signals.canonical_media",
+  "UPDATE smoke_signals.canonical_media SET target_hash=target_hash",
+  "UPDATE smoke_signals.canonical_media SET plan=plan",
   "DELETE FROM smoke_signals.publication_outbox",
   "UPDATE smoke_signals.accepted_followers SET author=author",
   "UPDATE smoke_signals.publications SET quote_id=quote_id",

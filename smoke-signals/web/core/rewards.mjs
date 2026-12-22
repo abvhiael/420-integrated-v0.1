@@ -55,7 +55,7 @@ export function mountRewards(root){
   content.append(button(doc,data.consent?"Withdraw app consent":"Enable app review consent",async()=>{await api("/consent","PUT",{enabled:!data.consent});await load();},err));
   for(const enabled of [true,false])content.append(button(doc,enabled?"Opt in using 420Wallet":"Revoke on-chain consent",async()=>{if(!enabled)await api("/consent","PUT",{enabled:false});const w=await walletFor(data);await confirmTx(data,w,planConsent(data,enabled));},err));
   const id=input(doc,content,"Original publication UUID");id.maxLength=36;
-  content.append(button(doc,"Request independent creator review",async()=>{const v=await api("/request","POST",{publication:id.value.trim()});status.textContent="Review requested ("+v.kind+"). Source: "+v.sourceKey+". No reward has accrued.";},err));
+  content.append(button(doc,"Request independent creator review",async()=>{const v=await api("/request","POST",{publication:id.value.trim()});status.textContent="Review requested ("+v.kind+"). Source: "+v.source+". No reward has accrued.";},err));
   content.append(el(doc,"h2","","Reward notification preferences"));
   for(const channel of ["email","push"]){const enabled=data.noticePreferences?.[channel]===true;content.append(button(doc,(enabled?"Disable ":"Enable ")+channel+" reward notices",async()=>{await api("/notice-preferences","PUT",{channel,enabled:!enabled});await load();},err));}
   content.append(el(doc,"h2","","Finalized rewards"));

@@ -1,5 +1,10 @@
 name: MJ-3.9 isolated cross-language engine parity
 on:
+  push:
+    branches:
+      - 'qualification/mj39-isolated-20261222'
+    paths:
+      - '.github/workflows/mj39-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

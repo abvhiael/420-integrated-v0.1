@@ -1,0 +1,2 @@
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall [build failed]
+FAIL

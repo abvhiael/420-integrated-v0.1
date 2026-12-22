@@ -1,0 +1,112 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-21",
+  "candidate": "e2a9eecd13a09d4cfeb52ebe96c0d98f70306ac3",
+  "javascriptCandidate": "65dbb55381e87e4e62143520572f91d092968afc",
+  "archive": "52fc9facf3cb212318fb6ae92989b9d7cb2278a1",
+  "mainBaseline": "b42e0f3ab0b66bf32a426547ce3db6c7b676b317",
+  "interveningCommits": 9,
+  "overlap": [],
+  "ruleset": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "runs": {
+    "javascript": 50922683671,
+    "go": 50923460698
+  },
+  "jobs": {
+    "go": 157197660032,
+    "archive": 157198315213
+  },
+  "results": {
+    "javascript": "13/13 PASS retained",
+    "goTopLevel": 3,
+    "goParitySubtests": 16,
+    "goPassEntries": 19,
+    "parity": {
+      "identicalStates": 842,
+      "matchingRejections": 11,
+      "scenarios": 16,
+      "status": "PASS"
+    },
+    "archive": "PASS",
+    "independentChecksums": "10/10 before and after archival plus 3 inherited JS evidence checks"
+  },
+  "sourceBlobs": [
+    {
+      "path": "bong-goggles/web/core/mahjong-hand.js",
+      "sha": "4443d1a1f84429cfd859c12abe8766113c86259c"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-score.js",
+      "sha": "46c5877d69308065b1e6cb801a37d00542f2bb5d"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "sha": "a5168665e6ec4dc58b7ea9635aa407390d658e01"
+    },
+    {
+      "path": "bong-goggles/web/test/mahjong-hand.test.js",
+      "sha": "ca8c3742ccb3dbdba5aaf2d0209ad9773d667ccc"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/hand.go",
+      "sha": "144164cfc358f2d2cf50100a860ea99c3ea3382d"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/hand_test.go",
+      "sha": "2e7574351752a98488f500355ce3eeb3e6e4c882"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/score.go",
+      "sha": "004e9334201fd659b270db75a81a31d93ac29f23"
+    }
+  ],
+  "archiveBlobs": [
+    {
+      "path": "qualification/mj3-3/CANDIDATE.json",
+      "sha": "9b12d63d732c93bcb3c22b7a37f9d5d147fa3edf"
+    },
+    {
+      "path": "qualification/mj3-3/GO-TOOLCHAIN.txt",
+      "sha": "5cdba291f839365984643ae4378c6a5dd657fa4b"
+    },
+    {
+      "path": "qualification/mj3-3/JS-CANDIDATE.json",
+      "sha": "85b290a8e2dce6332e4d469e23a82cc01637f3ff"
+    },
+    {
+      "path": "qualification/mj3-3/JS-ORIGINAL-SHA256SUMS",
+      "sha": "5fc2d14aa139bc1a02ce6273e63d280f6a3d782d"
+    },
+    {
+      "path": "qualification/mj3-3/PARITY.json",
+      "sha": "16f2e76afbba3a29022ea288bb07ee70659784cb"
+    },
+    {
+      "path": "qualification/mj3-3/SHA256SUMS",
+      "sha": "f3cb176b930d093d8c6579f4ff72f1573143e278"
+    },
+    {
+      "path": "qualification/mj3-3/TOOLCHAIN.txt",
+      "sha": "f9095e4745c5b9d9dc6edcf661d4bfc71e1f54e7"
+    },
+    {
+      "path": "qualification/mj3-3/go-tests.txt",
+      "sha": "dd23e3e3af205dce3538958a59dc6c782ac564c3"
+    },
+    {
+      "path": "qualification/mj3-3/hand-traces.json.gz",
+      "sha": "16a7b8c18877e407846a517d144e494374d1236c"
+    },
+    {
+      "path": "qualification/mj3-3/initial-go-compilation.txt",
+      "sha": "0a367b792240c87497e3a9eda2c5172f3db9638b"
+    },
+    {
+      "path": "qualification/mj3-3/javascript.tap",
+      "sha": "1ebe5e7a08688b2319ee62f0a472f28926fad9d1"
+    }
+  ],
+  "scope": "hand state machine, claims, kongs, win eligibility and exercised settlement; expanded scoring catalogue and later integration gates not claimed",
+  "publication": "source allowance and validator syntax qualified; full integration build at applicable milestone",
+  "ci": "closure merge [skip ci]; no new qualification requested"
+}

@@ -38,13 +38,13 @@ type MediaPlacementEvidence struct {
 func (r RPCStorageReader) VerifyMediaPlacement(ctx context.Context, in MediaPlacement, retired bool) (MediaPlacementEvidence,error) {
  var out MediaPlacementEvidence
  if err:=r.validate();err!=nil{return out,err}
- if !validHexAddress(in.Consumer){return out,ErrInvalidChainState}
+ if strings.TrimSpace(in.Consumer)!=in.Consumer||!validHexAddress(in.Consumer){return out,ErrInvalidChainState}
  ownerBytes,err:=hex.DecodeString(strings.TrimPrefix(strings.ToLower(in.Consumer),"0x"));if err!=nil||len(ownerBytes)!=20{return out,ErrInvalidChainState}
  var owner [32]byte;copy(owner[12:],ownerBytes);if zeroWord(owner){return out,ErrInvalidChainState}
  ids:=[]string{in.Preconditions.AgreementID,in.Preconditions.CapacityReservationID,in.Preconditions.CommitmentID,in.Object.ObjectID,in.Object.ManifestID,in.Object.ShardRoot,in.NodeID,in.Object.CommitmentID}
  words:=make([][32]byte,len(ids));for i,id:=range ids{words[i],err=bytes32Arg(id);if err!=nil||zeroWord(words[i]){return out,ErrInvalidChainState}}
  aid,rid,cid,oid,mid,root,nid:=words[0],words[1],words[2],words[3],words[4],words[5],words[6]
- if cid!=words[7]||in.Object.SizeBytes==0||in.Object.SizeBytes>DefaultDeveloperUploadMaxBytes{return out,ErrInvalidChainState}
+ if in.Preconditions.CommitmentID!=wordHex(cid)||in.Preconditions.AgreementID!=wordHex(aid)||in.Preconditions.CapacityReservationID!=wordHex(rid)||in.Object.ObjectID!=wordHex(oid)||in.Object.ManifestID!=wordHex(mid)||in.Object.CommitmentID!=wordHex(cid)||in.NodeID!=wordHex(nid)||in.Object.ShardRoot!=hex.EncodeToString(root[:])||cid!=words[7]||in.Object.SizeBytes==0||in.Object.SizeBytes>DefaultDeveloperUploadMaxBytes{return out,ErrInvalidChainState}
  block,err:=r.Backend.LatestBlock(ctx);if err!=nil{return out,err}
  tag:=fmt.Sprintf("0x%x",block.Number)
  call:=func(address,sig string,n int,args ...[32]byte)([][32]byte,error){

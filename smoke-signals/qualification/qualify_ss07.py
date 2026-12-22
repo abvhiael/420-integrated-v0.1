@@ -103,10 +103,17 @@ def main():
                 time.sleep(.1)
             print("PASS actual playback clock advanced",playback,flush=True)
             for w,h in views:
-                a.set_viewport_size({"width":w,"height":h});a.goto(saved)
+                a.set_viewport_size({"width":w,"height":h})
+                # A hash-only navigation to the current URL does not reset
+                # the DOM; explicitly reload to qualify initial concealment.
+                a.goto(saved);a.reload()
+                expect(a.locator("#publishing-status")).not_to_contain_text("Request unavailable")
+                print(f"Checking fresh viewport {w}x{h}",flush=True)
+                expect(a.locator(".rich-gallery img")).to_have_count(0)
                 expect(button(a,"Reveal sensitive content")).to_be_visible();button(a,"Reveal sensitive content").click()
                 expect(a.locator(".rich-gallery img")).to_have_count(4)
                 assert a.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),(w,h)
+                print(f"PASS viewport {w}x{h}",flush=True)
                 name=f"ss07-{w}x{h}.png";a.screenshot(path=str(OUT/name),full_page=True);results.append({"viewport":[w,h],"status":"PASS","screenshot":name})
             cb=browser.new_context(ignore_https_errors=True,viewport={"width":1440,"height":900},reduced_motion="reduce",device_scale_factor=1)
             b=cb.new_page();b.on("pageerror",lambda e:errors.append(str(e)));sign_in(b,"2")
@@ -116,7 +123,7 @@ def main():
             expect(b.get_by_text("Yes · 1 votes · Your vote",exact=True)).to_be_visible()
             expect(button(b,"Vote: Yes")).to_have_count(0)
             media_url=b.locator(".rich-gallery img").first.get_attribute("src")
-            a.bring_to_front();a.goto(saved);a.locator("#audience").select_option("private");button(a,"Save changes").click()
+            a.bring_to_front();a.goto(saved);a.reload();a.locator("#audience").select_option("private");button(a,"Save changes").click()
             expect(a.locator("article.signal-card").first.locator(".signal-meta")).to_contain_text("published · private")
             b.bring_to_front();response=b.goto(ORIGIN+media_url);assert response.status==404
             b.goto(saved);expect(b.locator("#publishing-status")).to_contain_text("Request unavailable (404)")

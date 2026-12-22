@@ -1,0 +1,78 @@
+name: SS-12 positive canonical sponsor invitation
+on:
+  push:
+    branches: ['feature/smoke-signals-ss12']
+    paths:
+      - '.github/workflows/ss12-sponsor-invitation.yml'
+permissions:
+  contents: read
+jobs:
+  commerce-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Deploy canonical Pay and sponsored campaign contracts; qualify invitation only
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss12-sponsor-invitation"; mkdir -p "$d"
+          export SS12_ROOT="$RUNNER_TEMP/ss12-pay-contracts"
+          export SS12_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss12-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SS12_ANVIL_RPC" && break; sleep 1; done
+          export SS12_DEPLOYMENT="$d/deployment.json"
+          python3 smoke-signals/integrations/economics/ss12_deploy_pay.py > "$SS12_DEPLOYMENT"
+          export SS12_SPONSOR_ROOT="$RUNNER_TEMP/ss11-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SS12_SPONSOR_ROOT"]);dst.mkdir(parents=True)
+          queue=[src/"smoke-signals/integrations/economics/SS12SponsorFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="smoke-signals/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          operator=$(cast rpc --rpc-url "$SS12_ANVIL_RPC" eth_accounts | python3 -c 'import json,sys;print(json.load(sys.stdin)[0])')
+          policy=$(cast keccak "SS11 independently reviewed adult audience local fixture")
+          metadata=$(POLICY="$policy" python3 -c 'import hashlib,json,os;print("0x"+hashlib.sha256(json.dumps(["420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored","Approved fixture creative","Static reviewed text only","Local sponsor",os.environ["POLICY"]],separators=(",",":")).encode()).hexdigest())')
+          forge create --root "$SS12_SPONSOR_ROOT" --rpc-url "$SS12_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.1ether smoke-signals/integrations/economics/SS12SponsorFixture.sol:SS12SponsorFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/sponsor-deployment.json"
+          export SS12_SPONSOR_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/sponsor-deployment.json")
+          cast rpc --rpc-url "$SS12_ANVIL_RPC" anvil_mine 0x45 0x0
+          go test -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS12CanonicalSponsorInvitation$' | tee "$d/http.txt"
+          test "$(grep -c -- '--- PASS: TestSS12CanonicalSponsorInvitation' "$d/http.txt")" -eq 1
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum deployment.json sponsor-deployment.json http.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss12-sponsor-invitation-evidence
+          path: ${{ runner.temp }}/ss12-sponsor-invitation
+          if-no-files-found: error

@@ -1,0 +1,93 @@
+name: DOOBR RM16 focused informational site and publication
+on:
+  push:
+    branches: [implementation/doobr-rm16-site]
+    paths:
+      - 'web/doobr/**'
+      - '.github/workflows/doobr-rm16-site.yml'
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Official artwork, retained public projections and isolated build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code abace3632d976de471061b15a82147528514422f HEAD -- doobr/ web/doobr-private/ mobile/doobr/ web/travel/ contracts/ go.mod go.sum
+          mkdir -p rm16-evidence
+          git rev-parse HEAD > rm16-evidence/commit.txt
+          cd web/doobr
+          npm run build
+          for x in coverage consumer courier journey retailer; do node scripts/test-$x.mjs; done
+          test -f dist/coverage.html
+          test ! -e dist/private
+          test ! -e dist/client.mjs
+      - name: Pinned Chromium and accessibility auditor
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rm16-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 axe-core@4.10.3
+          "$RUNNER_TEMP/rm16-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Responsive public pages, accessibility, headers and disabled operation boundaries
+        run: |
+          set -euo pipefail
+          export RM16_BROWSER_MODULES="$RUNNER_TEMP/rm16-browser" RM16_EVIDENCE="$PWD/rm16-evidence"
+          node web/doobr/scripts/rm16-browser.mjs | tee rm16-evidence/browser.log
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          (cd web/doobr/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > rm16-evidence/dist-SHA256SUMS
+          (cd rm16-evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doobr-rm16-site-evidence
+          path: rm16-evidence/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm16-qualified-public-dist
+          path: web/doobr/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+  publish:
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: doobr-rm16-qualified-public-dist
+          path: web/doobr/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: doobr-rm16-site-evidence
+          path: rm16-evidence
+      - name: Verify exact qualified distribution and publish informational site only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test "$(cat rm16-evidence/commit.txt)" = "$GITHUB_SHA"
+          (cd web/doobr/dist && sha256sum -c ../../../rm16-evidence/dist-SHA256SUMS)
+          python3 web/doobr/scripts/rm16-publish.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm16-publication-evidence
+          path: rm16-publication.json
+          if-no-files-found: error

@@ -1,0 +1,127 @@
+name: MJ-6 archive and readback only
+on:
+  push:
+    branches: [feat/mahjong-mj6-multiplayer]
+    paths: ['.github/workflows/mj6-evidence-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive and verify original qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,io,json,pathlib,subprocess,zipfile
+          candidate='3536477fe6af1d9ad91ed349dfcf823d5310bb9a'
+          base='7088a3fb2a7272916e9de1f5db0c1ef54373e8e6'
+          repo='abvhiael/420-integrated-v0.1'
+          run=50991322019
+          git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+          api=lambda p:subprocess.check_output(['gh','api','repos/'+repo+'/'+p])
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert git('diff','--name-only',candidate,'HEAD')=='.github/workflows/mj6-evidence-archive.yml'
+          pins={p:git('rev-parse',candidate+':'+p) for p in git('diff','--name-only',base,candidate).splitlines()}
+          assert len(pins)==20
+          assert all(git('rev-parse','HEAD:'+p)==b for p,b in pins.items())
+          info=json.loads(api('actions/runs/'+str(run)))
+          assert info['head_sha']==candidate and info['conclusion']=='success'
+          jobs=json.loads(api('actions/runs/'+str(run)+'/jobs'))['jobs']
+          assert {j['name']:j['id'] for j in jobs}=={'engine':157422328523,'postgres':157422328724,'browser':157422328297}
+          assert all(j['conclusion']=='success' for j in jobs)
+          specs=[
+            ('engine',17518732500,703,'32c944b911610b9d7a48922b8c86be5d638b1445299c65f93accd07a6710c661',{'head.txt','engine.log'}),
+            ('postgres',17518822914,1015,'1ff926f9da94331004de1823ba06f679e8e9d8929941abfc02ad2315ae593d0f',{'head.txt','postgres.log'}),
+            ('browser',17519272812,1179605,'e7698aba7187754f0da1d7ac615a32fa8cb390f65561638d5a9a129f1a44d58c',{'head.txt','BROWSER.json','browser.log','build.log','frontend.log','online-recovery.png'})
+          ]
+          root=pathlib.Path('qualification/mj6')
+          root.mkdir(parents=True,exist_ok=True)
+          entries=[]
+          for name,id,size,digest,names in specs:
+              meta=json.loads(api('actions/artifacts/'+str(id)))
+              assert meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==candidate and not meta['expired']
+              assert meta['digest']=='sha256:'+digest and meta['size_in_bytes']==size
+              raw=api('actions/artifacts/'+str(id)+'/zip')
+              assert len(raw)==size and sha(raw)==digest
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and set(z.namelist())==names|{'SHA256SUMS'} and len(z.namelist())==len(names)+1
+                  assert z.read('head.txt').decode().strip()==candidate
+                  checks={}
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      d,p=line.split(maxsplit=1);p=p.lstrip('*').removeprefix('./')
+                      assert p in names and p not in checks and sha(z.read(p))==d,p
+                      checks[p]=d
+                  assert set(checks)==names
+                  if name=='engine':
+                      assert 'MJ6 RESTORE PASS states=310 projections=1240' in z.read('engine.log').decode()
+                  elif name=='postgres':
+                      log=z.read('postgres.log').decode()
+                      assert log.count('MJ6 MATRIX PASS humans=')==4
+                      for s in ['--- PASS: TestMJ6ColdRecovery','MJ6 SETTLEMENT PASS settled=20 computerMoves=3812 rotations=16 revisions=5112','MJ6 GRANTS PASS']:
+                          assert s in log,s
+                  else:
+                      assert 'MJ6 BROWSER PASS scenarios=4' in z.read('browser.log').decode()
+                      log=z.read('frontend.log').decode()
+                      assert '# pass 17' in log and '# fail 0' in log and '# skipped 0' in log
+                      assert z.read('online-recovery.png').startswith(bytes.fromhex('89504e470d0a1a0a'))
+              p=root/(name+'-'+str(id)+'.zip');p.write_bytes(raw)
+              entries.append({'name':name,'artifact_id':id,'path':p.name,'bytes':size,'sha256':digest,'internal_checksums':checks,'git_blob':git('hash-object',str(p))})
+              print('VERIFIED ORIGINAL',name,id,len(checks),digest)
+          assert sum(len(a['internal_checksums']) for a in entries)==10
+          m={'status':'QUALIFIED_ARCHIVED_PENDING_MERGE','candidate':candidate,'base':base,'run':run,'jobs':{j['name']:j['id'] for j in jobs},'artifacts':entries,'source_pins':pins,'internal_checksums':10,'qualification_reruns':0,'production_activation':False}
+          (root/'FINAL-ACCEPTANCE.json').write_text(json.dumps(m,indent=2)+'\n')
+          files=[root/a['path'] for a in entries]+[root/'FINAL-ACCEPTANCE.json']
+          (root/'SHA256SUMS').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in files))
+          p=pathlib.Path('docs/games/classics/MJ-6-MULTIPLAYER.md')
+          s=p.read_text();old='**OPEN — implementation committed; qualification pending.**'
+          assert s.count(old)==1
+          s=s.replace(old,'**QUALIFIED — permanent evidence archived; formal closure upon merge.**')
+          s+='\n## Final acceptance register\n\n| Requirement | Result |\n| --- | --- |\n| Canonical restoration and seat-private projections | PASS — 310 states, 1,240 projections |\n| Authenticated seating compositions | PASS — 4/4, 144 human/computer transitions exercised |\n| Private state, authorized commands, replay and stale revisions | PASS — authenticated matrix |\n| Interrupted claims, PostgreSQL restart and separate backend process | PASS |\n| Durable settlement and computer recovery | PASS — 20 settlements, 16 rotations, 3,812 computer moves, 5,112 revisions |\n| Least-privilege migration and journal/settlement protection | PASS |\n| Affected frontend regressions and packaged build | PASS — 17/17 tests, zero skips/failures |\n| Authenticated Chromium recovery and outsider denial | PASS — 4 scenarios |\n| Original qualification evidence | 3 exact ZIP archives, 10 internal checksums verified |\n\nQualified candidate `'+candidate+'`; [qualification run](https://github.com/'+repo+'/actions/runs/'+str(run)+'), [permanent archive](../../../qualification/mj6/). Existing MJ-3 rules freeze and previous milestones retained. Isolated PostgreSQL and authenticated test-session fixtures establish repository acceptance, not live production authorization. MJ-7 and later gates remain unchanged. No qualification reruns.\n'
+          p.write_text(s)
+          p=pathlib.Path('docs/BONG-GOGGLES-CLASSICS-ROADMAP.md')
+          s=p.read_text();old='| BC-14 / MJ-6 | OPEN — authoritative four-seat multiplayer and PostgreSQL | [Acceptance register](games/classics/MJ-6-MULTIPLAYER.md) | [Evidence](../qualification/mj6/) | Implementation candidate; qualification pending |'
+          assert s.count(old)==1
+          s=s.replace(old,'| BC-14 / MJ-6 | QUALIFIED — closes on merge | [Acceptance register](games/classics/MJ-6-MULTIPLAYER.md) | [Evidence](../qualification/mj6/) | 310 restored states, 1,240 projections, four seat matrices, durable settlement and cold restart, 17 frontend tests and four Chromium scenarios PASS; three original archives and ten internal checksums verified; production separately gated |')
+          p.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/mj6/ docs/games/classics/MJ-6-MULTIPLAYER.md docs/BONG-GOGGLES-CLASSICS-ROADMAP.md
+          git commit -m 'MJ-6 permanently archive original qualification evidence and reconcile acceptance [skip ci]'
+          git push origin HEAD:refs/heads/feat/mahjong-mj6-multiplayer
+      - name: Independent repository readback
+        run: |
+          set -euo pipefail
+          expected=$(git rev-parse HEAD)
+          git fetch origin refs/heads/feat/mahjong-mj6-multiplayer
+          test "$(git rev-parse FETCH_HEAD)" = "$expected"
+          git worktree add --detach "$RUNNER_TEMP/mj6-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/mj6-readback"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile,subprocess
+          root=pathlib.Path('qualification/mj6')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          git=lambda *a:subprocess.check_output(['git',*a],text=True).strip()
+          m=json.loads((root/'FINAL-ACCEPTANCE.json').read_text())
+          assert len(m['artifacts'])==3
+          for a in m['artifacts']:
+              p=root/a['path'];raw=p.read_bytes()
+              assert len(raw)==a['bytes'] and sha(raw)==a['sha256'] and git('hash-object',str(p))==a['git_blob']
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None and z.read('head.txt').decode().strip()==m['candidate']
+                  for n,d in a['internal_checksums'].items(): assert sha(z.read(n))==d
+          assert sum(len(a['internal_checksums']) for a in m['artifacts'])==10
+          for p,b in m['source_pins'].items():
+              if p not in {'docs/games/classics/MJ-6-MULTIPLAYER.md','docs/BONG-GOGGLES-CLASSICS-ROADMAP.md'}:
+                  assert git('rev-parse','HEAD:'+p)==b,p
+          print('INDEPENDENT REPOSITORY READBACK PASS: 3 original archives, 10 internal checksums, 18 unchanged qualified source blobs')
+          PY
+          (cd qualification/mj6 && sha256sum -c SHA256SUMS)

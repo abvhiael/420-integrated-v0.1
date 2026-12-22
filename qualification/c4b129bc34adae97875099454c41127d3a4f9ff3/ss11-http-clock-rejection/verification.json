@@ -1,0 +1,7 @@
+{
+  "source": "c4b129bc34adae97875099454c41127d3a4f9ff3",
+  "run": 51166214021,
+  "job": 158024051844,
+  "conclusion": "failure",
+  "disposition": "Actual SSO, canonical discovery, consent, observation, review request and intent reached Wallet submission; proof Denied. Not full acceptance. Test correction uses real elapsed observation and local clock synchronization."
+}

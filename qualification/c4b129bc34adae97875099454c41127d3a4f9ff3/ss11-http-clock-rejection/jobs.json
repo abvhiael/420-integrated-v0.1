@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 158024051844,
+      "run_id": 51166214021,
+      "workflow_name": "SS-11 actual authenticated sponsored signal and canonical settlement",
+      "head_branch": "feature/smoke-signals-ss11",
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51166214021",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUDQ1jc8AAAAkyveshA",
+      "head_sha": "c4b129bc34adae97875099454c41127d3a4f9ff3",
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/158024051844",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51166214021/job/158024051844",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-22T20:48:56Z",
+      "started_at": "2026-12-22T20:48:58Z",
+      "completed_at": "2026-12-22T20:51:36Z",
+      "name": "actual",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-22T20:48:59Z",
+          "completed_at": "2026-12-22T20:49:01Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-22T20:49:01Z",
+          "completed_at": "2026-12-22T20:49:16Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-22T20:49:16Z",
+          "completed_at": "2026-12-22T20:50:38Z"
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-22T20:50:38Z",
+          "completed_at": "2026-12-22T20:50:55Z"
+        },
+        {
+          "name": "Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-22T20:50:55Z",
+          "completed_at": "2026-12-22T20:50:59Z"
+        },
+        {
+          "name": "Deploy actual canonical contracts on disposable Anvil",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-22T20:50:59Z",
+          "completed_at": "2026-12-22T20:51:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-22T20:51:31Z",
+          "completed_at": "2026-12-22T20:51:31Z"
+        },
+        {
+          "name": "Post Run foundry-rs/foundry-toolchain@v1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-22T20:51:31Z",
+          "completed_at": "2026-12-22T20:51:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-22T20:51:31Z",
+          "completed_at": "2026-12-22T20:51:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-22T20:51:31Z",
+          "completed_at": "2026-12-22T20:51:32Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-22T20:51:32Z",
+          "completed_at": "2026-12-22T20:51:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-22T20:51:34Z",
+          "completed_at": "2026-12-22T20:51:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/158024051844",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000218088,
+      "runner_name": "GitHub Actions 1000218088",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+﻿2026-12-22T20:48:59.2822302Z Current runner version: '2.338.2'
+2026-12-22T20:48:59.2846780Z ##[group]Runner Image Provisioner
+2026-12-22T20:48:59.2847671Z Hosted Compute Agent
+2026-12-22T20:48:59.2848345Z Version: 20261111.635
+2026-12-22T20:48:59.2848946Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T20:48:59.2849635Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T20:48:59.2850681Z Worker ID: {685351c6-03d3-4ce1-aa2c-60b337201d9b}
+2026-12-22T20:48:59.2851456Z Region: centralus
+2026-12-22T20:48:59.2852353Z Cloud: Azure
+2026-12-22T20:48:59.2852930Z ##[endgroup]
+2026-12-22T20:48:59.2854373Z ##[group]Operating System
+2026-12-22T20:48:59.2855006Z Ubuntu
+2026-12-22T20:48:59.2855506Z 24.04.5
+2026-12-22T20:48:59.2856040Z LTS
+2026-12-22T20:48:59.2856540Z ##[endgroup]
+2026-12-22T20:48:59.2857148Z ##[group]Runner Image
+2026-12-22T20:48:59.2857777Z Image: ubuntu-24.04
+2026-12-22T20:48:59.2858433Z Version: 20261129.29.1
+2026-12-22T20:48:59.2859675Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T20:48:59.2861384Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T20:48:59.2862329Z ##[endgroup]
+2026-12-22T20:48:59.2863396Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T20:48:59.2865804Z Contents: read
+2026-12-22T20:48:59.2866366Z Metadata: read
+2026-12-22T20:48:59.2866888Z ##[endgroup]
+2026-12-22T20:48:59.2868966Z Secret source: Actions
+2026-12-22T20:48:59.2870011Z Cache mode: write
+2026-12-22T20:48:59.2871024Z Prepare workflow directory
+2026-12-22T20:48:59.3326973Z Prepare all required actions
+2026-12-22T20:48:59.3429263Z Getting action download info
+2026-12-22T20:48:59.7292823Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T20:48:59.8947197Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-22T20:49:00.3394053Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-22T20:49:00.7515554Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-22T20:49:01.1215918Z Complete job name: actual
+2026-12-22T20:49:01.1815962Z ##[group]Checking docker version
+2026-12-22T20:49:01.1830463Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-22T20:49:01.2616185Z '1.48'
+2026-12-22T20:49:01.2627800Z Docker daemon API version: '1.48'
+2026-12-22T20:49:01.2629380Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-22T20:49:01.2807749Z '1.48'
+2026-12-22T20:49:01.2819090Z Docker client API version: '1.48'
+2026-12-22T20:49:01.2825259Z ##[endgroup]
+2026-12-22T20:49:01.2827992Z ##[group]Clean up resources from previous jobs
+2026-12-22T20:49:01.2834784Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=72a218"
+2026-12-22T20:49:01.3026479Z ##[command]/usr/bin/docker network prune --force --filter "label=72a218"
+2026-12-22T20:49:01.3194350Z ##[endgroup]
+2026-12-22T20:49:01.3196125Z ##[group]Create local container network
+2026-12-22T20:49:01.3211985Z ##[command]/usr/bin/docker network create --label 72a218 github_network_107c3173556248f5a04cdabb71540e40
+2026-12-22T20:49:01.3825492Z 6b3e1834921603d66a7368b4eda255deceeaba2c9e81eb7b6b6f054d2914de9b
+2026-12-22T20:49:01.3845234Z ##[endgroup]
+2026-12-22T20:49:01.3873842Z ##[group]Starting postgres service container
+2026-12-22T20:49:01.3896348Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-22T20:49:01.9685714Z 16: Pulling from library/postgres
+2026-12-22T20:49:02.1429479Z 95e67d9a68c4: Pulling fs layer
+2026-12-22T20:49:02.1431481Z 0347c1bf629e: Pulling fs layer
+2026-12-22T20:49:02.1433066Z 1ad96e3d26bb: Pulling fs layer
+2026-12-22T20:49:02.1434560Z dac87e3a267d: Pulling fs layer
+2026-12-22T20:49:02.1436092Z 3bf7f1cb790c: Pulling fs layer
+2026-12-22T20:49:02.1437605Z d80ce70e3038: Pulling fs layer
+2026-12-22T20:49:02.1439107Z fb4ee8d51eaf: Pulling fs layer
+2026-12-22T20:49:02.1440773Z 46f3d694b4cd: Pulling fs layer
+2026-12-22T20:49:02.1442893Z 457ef333867d: Pulling fs layer
+2026-12-22T20:49:02.1444443Z 7180a4f6598d: Pulling fs layer
+2026-12-22T20:49:02.1445963Z c00221385dfd: Pulling fs layer
+2026-12-22T20:49:02.1447524Z bae90a3284fe: Pulling fs layer
+2026-12-22T20:49:02.1449133Z 2189c7097eed: Pulling fs layer
+2026-12-22T20:49:02.1450902Z dac87e3a267d: Waiting
+2026-12-22T20:49:02.1452278Z 46f3d694b4cd: Waiting
+2026-12-22T20:49:02.1453599Z 457ef333867d: Waiting
+2026-12-22T20:49:02.1455019Z 3bf7f1cb790c: Waiting
+2026-12-22T20:49:02.1456296Z 7180a4f6598d: Waiting
+2026-12-22T20:49:02.1457612Z c00221385dfd: Waiting
+2026-12-22T20:49:02.1458897Z bae90a3284fe: Waiting
+2026-12-22T20:49:02.1460351Z 2189c7097eed: Waiting
+2026-12-22T20:49:02.1461735Z fb4ee8d51eaf: Waiting
+2026-12-22T20:49:02.3068940Z 0347c1bf629e: Verifying Checksum
+2026-12-22T20:49:02.3070976Z 0347c1bf629e: Download complete
+2026-12-22T20:49:02.4166883Z 1ad96e3d26bb: Verifying Checksum
+2026-12-22T20:49:02.4168838Z 1ad96e3d26bb: Download complete
+2026-12-22T20:49:02.4479332Z 95e67d9a68c4: Download complete
+2026-12-22T20:49:02.4952610Z dac87e3a267d: Verifying Checksum
+2026-12-22T20:49:02.4954376Z dac87e3a267d: Download complete
+2026-12-22T20:49:02.6186711Z 3bf7f1cb790c: Verifying Checksum
+2026-12-22T20:49:02.6189035Z 3bf7f1cb790c: Download complete
+2026-12-22T20:49:02.6367674Z fb4ee8d51eaf: Verifying Checksum
+2026-12-22T20:49:02.6370026Z fb4ee8d51eaf: Download complete
+2026-12-22T20:49:02.6636969Z d80ce70e3038: Verifying Checksum
+2026-12-22T20:49:02.6638970Z d80ce70e3038: Download complete
+2026-12-22T20:49:02.7429925Z 46f3d694b4cd: Download complete
+2026-12-22T20:49:02.8121890Z 7180a4f6598d: Download complete
+2026-12-22T20:49:02.8852161Z c00221385dfd: Verifying Checksum
+2026-12-22T20:49:02.8854253Z c00221385dfd: Download complete
+2026-12-22T20:49:02.9427865Z bae90a3284fe: Verifying Checksum
+2026-12-22T20:49:02.9429273Z bae90a3284fe: Download complete
+2026-12-22T20:49:03.0412306Z 2189c7097eed: Verifying Checksum
+2026-12-22T20:49:03.0413002Z 2189c7097eed: Download complete
+2026-12-22T20:49:03.1633892Z 457ef333867d: Verifying Checksum
+2026-12-22T20:49:03.1635830Z 457ef333867d: Download complete
+2026-12-22T20:49:03.4499475Z 95e67d9a68c4: Pull complete
+2026-12-22T20:49:03.5576411Z 0347c1bf629e: Pull complete
+2026-12-22T20:49:04.9916093Z 1ad96e3d26bb: Pull complete
+2026-12-22T20:49:05.0530384Z dac87e3a267d: Pull complete
+2026-12-22T20:49:05.4919535Z 3bf7f1cb790c: Pull complete
+2026-12-22T20:49:05.5800022Z d80ce70e3038: Pull complete
+2026-12-22T20:49:05.6128546Z fb4ee8d51eaf: Pull complete
+2026-12-22T20:49:05.6223007Z 46f3d694b4cd: Pull complete
+2026-12-22T20:49:10.0671967Z 457ef333867d: Pull complete
+2026-12-22T20:49:10.0867950Z 7180a4f6598d: Pull complete
+2026-12-22T20:49:10.0965461Z c00221385dfd: Pull complete
+2026-12-22T20:49:10.1097700Z bae90a3284fe: Pull complete
+2026-12-22T20:49:10.1189478Z 2189c7097eed: Pull complete
+2026-12-22T20:49:10.1248040Z Digest: sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+2026-12-22T20:49:10.1264377Z Status: Downloaded newer image for postgres:16
+2026-12-22T20:49:10.1296064Z docker.io/library/postgres:16
+2026-12-22T20:49:10.1358790Z ##[command]/usr/bin/docker create --name deef6a062897434fa8a27641dcacf7e7_postgres16_0c4dab --label 72a218 --network github_network_107c3173556248f5a04cdabb71540e40 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U account420_test -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_DB=account420_test" -e "POSTGRES_USER=account420_test" -e "POSTGRES_PASSWORD=local_test_only" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-22T20:49:10.1732602Z 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:10.1751788Z ##[command]/usr/bin/docker start 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:10.3682934Z 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:10.3716728Z ##[command]/usr/bin/docker ps --all --filter id=74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-22T20:49:10.3867340Z 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2 Up Less than a second (health: starting)
+2026-12-22T20:49:10.3885386Z ##[command]/usr/bin/docker port 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:10.4032886Z 5432/tcp -> 0.0.0.0:5432
+2026-12-22T20:49:10.4034562Z 5432/tcp -> [::]:5432
+2026-12-22T20:49:10.4089599Z ##[endgroup]
+2026-12-22T20:49:10.4102278Z ##[group]Waiting for all services to be ready
+2026-12-22T20:49:10.4121208Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:10.4261686Z starting
+2026-12-22T20:49:10.4277192Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-22T20:49:12.4277835Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:12.4422403Z starting
+2026-12-22T20:49:12.4432679Z postgres service is starting, waiting 3 seconds before checking again.
+2026-12-22T20:49:16.2961538Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:49:16.3108926Z healthy
+2026-12-22T20:49:16.3123749Z postgres service is healthy.
+2026-12-22T20:49:16.3124402Z ##[endgroup]
+2026-12-22T20:49:16.3405959Z ##[group]Run actions/checkout@v4
+2026-12-22T20:49:16.3406391Z with:
+2026-12-22T20:49:16.3406626Z   persist-credentials: false
+2026-12-22T20:49:16.3406909Z   repository: abvhiael/420-integrated-v0.1
+2026-12-22T20:49:16.3409446Z   token: ***
+2026-12-22T20:49:16.3409657Z   ssh-strict: true
+2026-12-22T20:49:16.3410081Z   ssh-user: git
+2026-12-22T20:49:16.3410285Z   clean: true
+2026-12-22T20:49:16.3410528Z   sparse-checkout-cone-mode: true
+2026-12-22T20:49:16.3410788Z   fetch-depth: 1
+2026-12-22T20:49:16.3411002Z   fetch-tags: false
+2026-12-22T20:49:16.3411218Z   show-progress: true
+2026-12-22T20:49:16.3411436Z   lfs: false
+2026-12-22T20:49:16.3411644Z   submodules: false
+2026-12-22T20:49:16.3411861Z   set-safe-directory: true
+2026-12-22T20:49:16.3412113Z   allow-unsafe-pr-checkout: false
+2026-12-22T20:49:16.3412510Z env:
+2026-12-22T20:49:16.3413048Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T20:49:16.3413423Z ##[endgroup]
+2026-12-22T20:49:16.5846325Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-22T20:49:16.5847802Z ##[group]Getting Git version info
+2026-12-22T20:49:16.5848281Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T20:49:16.5848941Z [command]/usr/bin/git version
+2026-12-22T20:49:16.5909102Z git version 2.56.1
+2026-12-22T20:49:16.5932957Z ##[endgroup]
+2026-12-22T20:49:16.5947984Z Temporarily overriding HOME='/home/runner/work/_temp/08039d56-1ec5-4e3d-9f53-fc757e05c9b3' before making global git config changes
+2026-12-22T20:49:16.5949147Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T20:49:16.5953762Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T20:49:16.6219985Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T20:49:16.6225397Z ##[group]Initializing the repository
+2026-12-22T20:49:16.6229035Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T20:49:16.6336942Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T20:49:16.6337849Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T20:49:16.6339654Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T20:49:16.6350328Z hint: call:
+2026-12-22T20:49:16.6351169Z hint:
+2026-12-22T20:49:16.6351753Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T20:49:16.6352447Z hint:
+2026-12-22T20:49:16.6353070Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T20:49:16.6353902Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T20:49:16.6355706Z hint:
+2026-12-22T20:49:16.6356202Z hint: 	git branch -m <name>
+2026-12-22T20:49:16.6356631Z hint:
+2026-12-22T20:49:16.6357277Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T20:49:16.6358299Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-22T20:49:16.6360387Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T20:49:16.6407732Z ##[endgroup]
+2026-12-22T20:49:16.6408335Z ##[group]Disabling automatic garbage collection
+2026-12-22T20:49:16.6412085Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T20:49:16.6452422Z ##[endgroup]
+2026-12-22T20:49:16.6459674Z ##[group]Setting up auth
+2026-12-22T20:49:16.6460498Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:49:16.6505441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:49:16.6856836Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:49:16.6893843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:49:16.7093332Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:49:16.7128430Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:49:16.7322669Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T20:49:16.7367725Z ##[endgroup]
+2026-12-22T20:49:16.7368401Z ##[group]Fetching the repository
+2026-12-22T20:49:16.7381206Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c4b129bc34adae97875099454c41127d3a4f9ff3:refs/remotes/origin/feature/smoke-signals-ss11
+2026-12-22T20:50:31.7333769Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T20:50:31.7334400Z  * [new ref]           c4b129bc34adae97875099454c41127d3a4f9ff3 -> origin/feature/smoke-signals-ss11
+2026-12-22T20:50:31.7335603Z ##[endgroup]
+2026-12-22T20:50:31.7335996Z ##[group]Determining the checkout info
+2026-12-22T20:50:31.7336393Z ##[endgroup]
+2026-12-22T20:50:31.7338769Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T20:50:31.7402303Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T20:50:31.7466453Z ##[group]Checking out the ref
+2026-12-22T20:50:31.7471163Z [command]/usr/bin/git checkout --progress --force -B feature/smoke-signals-ss11 refs/remotes/origin/feature/smoke-signals-ss11
+2026-12-22T20:50:32.8234506Z Updating files:  10% (2213/20392)
+2026-12-22T20:50:32.9729391Z Updating files:  11% (2244/20392)
+2026-12-22T20:50:32.9940291Z Updating files:  12% (2448/20392)
+2026-12-22T20:50:33.1641009Z Updating files:  13% (2651/20392)
+2026-12-22T20:50:33.1941323Z Updating files:  14% (2855/20392)
+2026-12-22T20:50:33.2366271Z Updating files:  15% (3059/20392)
+2026-12-22T20:50:33.2884538Z Updating files:  16% (3263/20392)
+2026-12-22T20:50:33.2987426Z Updating files:  17% (3467/20392)
+2026-12-22T20:50:33.3079217Z Updating files:  18% (3671/20392)
+2026-12-22T20:50:33.4434159Z Updating files:  19% (3875/20392)
+2026-12-22T20:50:33.7740867Z Updating files:  20% (4079/20392)
+2026-12-22T20:50:34.1054859Z Updating files:  20% (4178/20392)
+2026-12-22T20:50:34.2381243Z Updating files:  21% (4283/20392)
+2026-12-22T20:50:34.7725576Z Updating files:  22% (4487/20392)
+2026-12-22T20:50:34.8210862Z Updating files:  22% (4684/20392)
+2026-12-22T20:50:34.9159530Z Updating files:  23% (4691/20392)
+2026-12-22T20:50:34.9216541Z Updating files:  24% (4895/20392)
+2026-12-22T20:50:34.9255933Z Updating files:  25% (5098/20392)
+2026-12-22T20:50:34.9531514Z Updating files:  26% (5302/20392)
+2026-12-22T20:50:34.9654237Z Updating files:  27% (5506/20392)
+2026-12-22T20:50:34.9764293Z Updating files:  28% (5710/20392)
+2026-12-22T20:50:34.9858285Z Updating files:  29% (5914/20392)
+2026-12-22T20:50:34.9952108Z Updating files:  30% (6118/20392)
+2026-12-22T20:50:35.0044897Z Updating files:  31% (6322/20392)
+2026-12-22T20:50:35.0122381Z Updating files:  32% (6526/20392)
+2026-12-22T20:50:35.0197711Z Updating files:  33% (6730/20392)
+2026-12-22T20:50:35.0299979Z Updating files:  34% (6934/20392)
+2026-12-22T20:50:35.0411674Z Updating files:  35% (7138/20392)
+2026-12-22T20:50:35.0520872Z Updating files:  36% (7342/20392)
+2026-12-22T20:50:35.1086421Z Updating files:  37% (7546/20392)
+2026-12-22T20:50:35.1217907Z Updating files:  38% (7749/20392)
+2026-12-22T20:50:35.1512726Z Updating files:  39% (7953/20392)
+2026-12-22T20:50:35.1948572Z Updating files:  40% (8157/20392)
+2026-12-22T20:50:35.2061320Z Updating files:  41% (8361/20392)
+2026-12-22T20:50:35.2168320Z Updating files:  42% (8565/20392)
+2026-12-22T20:50:35.2269257Z Updating files:  43% (8769/20392)
+2026-12-22T20:50:35.2330412Z Updating files:  44% (8973/20392)
+2026-12-22T20:50:35.2392460Z Updating files:  45% (9177/20392)
+2026-12-22T20:50:35.2531595Z Updating files:  46% (9381/20392)
+2026-12-22T20:50:35.7950478Z Updating files:  47% (9585/20392)
+2026-12-22T20:50:35.8014119Z Updating files:  47% (9784/20392)
+2026-12-22T20:50:35.8657100Z Updating files:  48% (9789/20392)
+2026-12-22T20:50:36.4270092Z Updating files:  49% (9993/20392)
+2026-12-22T20:50:36.4441344Z Updating files:  50% (10196/20392)
+2026-12-22T20:50:36.4561671Z Updating files:  51% (10400/20392)
+2026-12-22T20:50:36.4760077Z Updating files:  52% (10604/20392)
+2026-12-22T20:50:36.5539590Z Updating files:  53% (10808/20392)
+2026-12-22T20:50:36.5648257Z Updating files:  54% (11012/20392)
+2026-12-22T20:50:36.5712981Z Updating files:  55% (11216/20392)
+2026-12-22T20:50:36.5844598Z Updating files:  56% (11420/20392)
+2026-12-22T20:50:36.5975961Z Updating files:  57% (11624/20392)
+2026-12-22T20:50:36.6113832Z Updating files:  58% (11828/20392)
+2026-12-22T20:50:36.6203600Z Updating files:  59% (12032/20392)
+2026-12-22T20:50:36.6317281Z Updating files:  60% (12236/20392)
+2026-12-22T20:50:36.6487895Z Updating files:  61% (12440/20392)
+2026-12-22T20:50:36.6595593Z Updating files:  62% (12644/20392)
+2026-12-22T20:50:36.6746456Z Updating files:  63% (12847/20392)
+2026-12-22T20:50:36.6871343Z Updating files:  64% (13051/20392)
+2026-12-22T20:50:36.9863412Z Updating files:  65% (13255/20392)
+2026-12-22T20:50:37.3633340Z Updating files:  65% (13270/20392)
+2026-12-22T20:50:37.4209056Z Updating files:  66% (13459/20392)
+2026-12-22T20:50:37.4342601Z Updating files:  67% (13663/20392)
+2026-12-22T20:50:37.4590718Z Updating files:  68% (13867/20392)
+2026-12-22T20:50:37.5102349Z Updating files:  69% (14071/20392)
+2026-12-22T20:50:37.5175694Z Updating files:  70% (14275/20392)
+2026-12-22T20:50:37.5253134Z Updating files:  71% (14479/20392)
+2026-12-22T20:50:37.5327769Z Updating files:  72% (14683/20392)
+2026-12-22T20:50:37.5415614Z Updating files:  73% (14887/20392)
+2026-12-22T20:50:37.5577116Z Updating files:  74% (15091/20392)
+2026-12-22T20:50:37.5668977Z Updating files:  75% (15294/20392)
+2026-12-22T20:50:37.5865221Z Updating files:  76% (15498/20392)
+2026-12-22T20:50:37.6492525Z Updating files:  77% (15702/20392)
+2026-12-22T20:50:37.6741087Z Updating files:  78% (15906/20392)
+2026-12-22T20:50:37.6807545Z Updating files:  79% (16110/20392)
+2026-12-22T20:50:37.6892437Z Updating files:  80% (16314/20392)
+2026-12-22T20:50:37.7777340Z Updating files:  81% (16518/20392)
+2026-12-22T20:50:37.8127291Z Updating files:  81% (16563/20392)
+2026-12-22T20:50:37.8222369Z Updating files:  82% (16722/20392)
+2026-12-22T20:50:37.8312143Z Updating files:  83% (16926/20392)
+2026-12-22T20:50:37.8412183Z Updating files:  84% (17130/20392)
+2026-12-22T20:50:37.8502141Z Updating files:  85% (17334/20392)
+2026-12-22T20:50:37.8591413Z Updating files:  86% (17538/20392)
+2026-12-22T20:50:38.0062648Z Updating files:  87% (17742/20392)
+2026-12-22T20:50:38.0152474Z Updating files:  88% (17945/20392)
+2026-12-22T20:50:38.0249369Z Updating files:  89% (18149/20392)
+2026-12-22T20:50:38.0431193Z Updating files:  90% (18353/20392)
+2026-12-22T20:50:38.0515099Z Updating files:  91% (18557/20392)
+2026-12-22T20:50:38.0595435Z Updating files:  92% (18761/20392)
+2026-12-22T20:50:38.0817704Z Updating files:  93% (18965/20392)
+2026-12-22T20:50:38.0869589Z Updating files:  94% (19169/20392)
+2026-12-22T20:50:38.1027709Z Updating files:  95% (19373/20392)
+2026-12-22T20:50:38.1113125Z Updating files:  96% (19577/20392)
+2026-12-22T20:50:38.1307731Z Updating files:  97% (19781/20392)
+2026-12-22T20:50:38.1729870Z Updating files:  98% (19985/20392)
+2026-12-22T20:50:38.2130899Z Updating files:  99% (20189/20392)
+2026-12-22T20:50:38.2131426Z Updating files: 100% (20392/20392)
+2026-12-22T20:50:38.2131861Z Updating files: 100% (20392/20392), done.
+2026-12-22T20:50:38.4089352Z Switched to a new branch 'feature/smoke-signals-ss11'
+2026-12-22T20:50:38.4090581Z branch 'feature/smoke-signals-ss11' set up to track 'origin/feature/smoke-signals-ss11'.
+2026-12-22T20:50:38.4370938Z ##[endgroup]
+2026-12-22T20:50:38.4420611Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T20:50:38.4448455Z c4b129bc34adae97875099454c41127d3a4f9ff3
+2026-12-22T20:50:38.4462765Z ##[group]Removing auth
+2026-12-22T20:50:38.4463382Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:50:38.4497225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:50:38.4720414Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:50:38.4744211Z http.https://github.com/.extraheader
+2026-12-22T20:50:38.4748600Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T20:50:38.5348428Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:50:38.5577606Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:50:38.5606667Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:50:38.5825631Z ##[endgroup]
+2026-12-22T20:50:38.7017942Z ##[group]Run actions/setup-go@v5
+2026-12-22T20:50:38.7018206Z with:
+2026-12-22T20:50:38.7018420Z   go-version-file: go.mod
+2026-12-22T20:50:38.7018666Z   cache: false
+2026-12-22T20:50:38.7018891Z   check-latest: false
+2026-12-22T20:50:38.7021521Z   token: ***
+2026-12-22T20:50:38.7021728Z env:
+2026-12-22T20:50:38.7022201Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T20:50:38.7022540Z ##[endgroup]
+2026-12-22T20:50:38.8343385Z Setup go version spec 1.23
+2026-12-22T20:50:38.8444284Z Attempting to download 1.23...
+2026-12-22T20:50:38.8614392Z (node:3118) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T20:50:38.8615379Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T20:50:44.3546575Z matching 1.23...
+2026-12-22T20:50:44.3579395Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-22T20:50:44.9452195Z Extracting Go...
+2026-12-22T20:50:44.9574624Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7f070c30-d585-442b-8962-1316789b0786 -f /home/runner/work/_temp/2e50c593-ea8b-4257-8d9b-c7c41fc6b3e3
+2026-12-22T20:50:46.8337687Z Successfully extracted go to /home/runner/work/_temp/7f070c30-d585-442b-8962-1316789b0786
+2026-12-22T20:50:46.8338171Z Adding to the cache ...
+2026-12-22T20:50:54.0717311Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-22T20:50:54.0719209Z Added go to the path
+2026-12-22T20:50:54.0721900Z Successfully set up Go version 1.23
+2026-12-22T20:50:54.0917319Z go version go1.23.12 linux/amd64
+2026-12-22T20:50:54.0917549Z 
+2026-12-22T20:50:54.0917884Z ##[group]go env
+2026-12-22T20:50:55.0168797Z GO111MODULE=''
+2026-12-22T20:50:55.0169600Z GOARCH='amd64'
+2026-12-22T20:50:55.0170255Z GOBIN=''
+2026-12-22T20:50:55.0170711Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-22T20:50:55.0171374Z GOENV='/home/runner/.config/go/env'
+2026-12-22T20:50:55.0171866Z GOEXE=''
+2026-12-22T20:50:55.0172238Z GOEXPERIMENT=''
+2026-12-22T20:50:55.0172748Z GOFLAGS=''
+2026-12-22T20:50:55.0173357Z GOHOSTARCH='amd64'
+2026-12-22T20:50:55.0173790Z GOHOSTOS='linux'
+2026-12-22T20:50:55.0174207Z GOINSECURE=''
+2026-12-22T20:50:55.0174631Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-22T20:50:55.0175145Z GONOPROXY=''
+2026-12-22T20:50:55.0175502Z GONOSUMDB=''
+2026-12-22T20:50:55.0175862Z GOOS='linux'
+2026-12-22T20:50:55.0176308Z GOPATH='/home/runner/go'
+2026-12-22T20:50:55.0176754Z GOPRIVATE=''
+2026-12-22T20:50:55.0177333Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-22T20:50:55.0177977Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-22T20:50:55.0178601Z GOSUMDB='sum.golang.org'
+2026-12-22T20:50:55.0179102Z GOTMPDIR=''
+2026-12-22T20:50:55.0179487Z GOTOOLCHAIN='auto'
+2026-12-22T20:50:55.0180248Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-22T20:50:55.0180860Z GOVCS=''
+2026-12-22T20:50:55.0181235Z GOVERSION='go1.23.12'
+2026-12-22T20:50:55.0181729Z GODEBUG=''
+2026-12-22T20:50:55.0182101Z GOTELEMETRY='local'
+2026-12-22T20:50:55.0182679Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-22T20:50:55.0183206Z GCCGO='gccgo'
+2026-12-22T20:50:55.0183670Z GOAMD64='v1'
+2026-12-22T20:50:55.0184134Z AR='ar'
+2026-12-22T20:50:55.0184485Z CC='gcc'
+2026-12-22T20:50:55.0184837Z CXX='g++'
+2026-12-22T20:50:55.0185212Z CGO_ENABLED='1'
+2026-12-22T20:50:55.0185826Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-22T20:50:55.0186546Z GOWORK=''
+2026-12-22T20:50:55.0186906Z CGO_CFLAGS='-O2 -g'
+2026-12-22T20:50:55.0187340Z CGO_CPPFLAGS=''
+2026-12-22T20:50:55.0187801Z CGO_CXXFLAGS='-O2 -g'
+2026-12-22T20:50:55.0188239Z CGO_FFLAGS='-O2 -g'
+2026-12-22T20:50:55.0188727Z CGO_LDFLAGS='-O2 -g'
+2026-12-22T20:50:55.0189246Z PKG_CONFIG='pkg-config'
+2026-12-22T20:50:55.0190904Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build160271936=/tmp/go-build -gno-record-gcc-switches'
+2026-12-22T20:50:55.0191933Z 
+2026-12-22T20:50:55.0192582Z ##[endgroup]
+2026-12-22T20:50:55.0379151Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-22T20:50:55.0379592Z with:
+2026-12-22T20:50:55.0380232Z   version: stable
+2026-12-22T20:50:55.0380545Z   network: ethereum
+2026-12-22T20:50:55.0380904Z   cache: true
+2026-12-22T20:50:55.0381247Z   cache-key: actual-c4b129bc34adae97875099454c41127d3a4f9ff3
+2026-12-22T20:50:55.0381697Z   cache-restore-keys: actual-
+2026-12-22T20:50:55.0382014Z env:
+2026-12-22T20:50:55.0383003Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T20:50:55.0383434Z ##[endgroup]
+2026-12-22T20:50:55.1615981Z Installing Foundry (version: stable)
+2026-12-22T20:50:55.1619456Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-22T20:50:55.2442007Z Running foundryup installer...
+2026-12-22T20:50:55.9094332Z Running: foundryup 
+2026-12-22T20:50:58.7469464Z Added /home/runner/.foundry/bin to PATH
+2026-12-22T20:50:58.7470893Z Primary key: linux-foundry-chain-fork-actual-c4b129bc34adae97875099454c41127d3a4f9ff3
+2026-12-22T20:50:58.7477514Z Restore keys: linux-foundry-chain-fork-actual-
+2026-12-22T20:50:58.9952448Z Cache not found
+2026-12-22T20:50:58.9953156Z Running: forge --version
+2026-12-22T20:50:59.0028416Z forge Version: 1.11.0
+2026-12-22T20:50:59.0029178Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T20:50:59.0030031Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T20:50:59.0030647Z Build Profile: build
+2026-12-22T20:50:59.0034514Z Running: cast --version
+2026-12-22T20:50:59.0144032Z cast Version: 1.11.0
+2026-12-22T20:50:59.0144772Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T20:50:59.0145451Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T20:50:59.0146011Z Build Profile: build
+2026-12-22T20:50:59.0153624Z Running: anvil --version
+2026-12-22T20:50:59.0195155Z anvil Version: 1.11.0
+2026-12-22T20:50:59.0195893Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T20:50:59.0196612Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T20:50:59.0197283Z Build Profile: build
+2026-12-22T20:50:59.0198346Z Running: chisel --version
+2026-12-22T20:50:59.0239999Z chisel Version: 1.11.0
+2026-12-22T20:50:59.0240787Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-22T20:50:59.0241493Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-22T20:50:59.0242048Z Build Profile: build
+2026-12-22T20:50:59.0396441Z ##[group]Run set -euo pipefail
+2026-12-22T20:50:59.0397050Z [36;1mset -euo pipefail[0m
+2026-12-22T20:50:59.0397476Z [36;1md="$RUNNER_TEMP/ss11-http"; mkdir -p "$d"[0m
+2026-12-22T20:50:59.0398206Z [36;1mprintf "%s\n" "Retained passing least-privilege and build: 51165209140; archive 3f7508d3df2ae4e4e16871128e1c51c85ba0f5f3" > "$d/grants.txt"[0m
+2026-12-22T20:50:59.0398926Z [36;1mexport SS11_ROOT="$RUNNER_TEMP/ss11-projection"[0m
+2026-12-22T20:50:59.0399326Z [36;1mpython3 - <<'PY'[0m
+2026-12-22T20:50:59.0399690Z [36;1mimport os,re,pathlib,shutil[0m
+2026-12-22T20:50:59.0400645Z [36;1msrc=pathlib.Path(".").resolve()[0m
+2026-12-22T20:50:59.0401104Z [36;1mdst=pathlib.Path(os.environ["SS11_ROOT"]);dst.mkdir()[0m
+2026-12-22T20:50:59.0401672Z [36;1mqueue=[src/"smoke-signals/integrations/economics/SS11ProjectionFixture.sol"][0m
+2026-12-22T20:50:59.0402161Z [36;1mseen=set()[0m
+2026-12-22T20:50:59.0402483Z [36;1mwhile queue:[0m
+2026-12-22T20:50:59.0402941Z [36;1m    p=queue.pop().resolve()[0m
+2026-12-22T20:50:59.0403948Z [36;1m    if p in seen: continue[0m
+2026-12-22T20:50:59.0404410Z [36;1m    seen.add(p)[0m
+2026-12-22T20:50:59.0405215Z [36;1m    out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)[0m
+2026-12-22T20:50:59.0405951Z [36;1m    for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):[0m
+2026-12-22T20:50:59.0406494Z [36;1m        queue.append(p.parent/imp)[0m
+2026-12-22T20:50:59.0407368Z [36;1m(dst/"foundry.toml").write_text('[profile.default]\nsrc="smoke-signals/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')[0m
+2026-12-22T20:50:59.0408195Z [36;1mPY[0m
+2026-12-22T20:50:59.0408537Z [36;1mexport SS11_ANVIL_RPC=http://127.0.0.1:8545[0m
+2026-12-22T20:50:59.0409153Z [36;1manvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss11-anvil.log" 2>&1 &[0m
+2026-12-22T20:50:59.0409948Z [36;1mpid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT[0m
+2026-12-22T20:50:59.0410545Z [36;1mfor i in $(seq 1 30); do cast chain-id --rpc-url "$SS11_ANVIL_RPC" && break; sleep 1; done[0m
+2026-12-22T20:50:59.0411267Z [36;1moperator=$(cast rpc --rpc-url "$SS11_ANVIL_RPC" eth_accounts | python3 -c 'import json,sys;print(json.load(sys.stdin)[0])')[0m
+2026-12-22T20:50:59.0411966Z [36;1mpolicy=$(cast keccak "SS11 independently reviewed adult audience local fixture")[0m
+2026-12-22T20:50:59.0413178Z [36;1mmetadata=$(POLICY="$policy" python3 -c 'import hashlib,json,os;print("0x"+hashlib.sha256(json.dumps(["420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored","Approved fixture creative","Static reviewed text only","Local sponsor",os.environ["POLICY"]],separators=(",",":")).encode()).hexdigest())')[0m
+2026-12-22T20:50:59.0415146Z [36;1mforge create --root "$SS11_ROOT" --rpc-url "$SS11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.1ether smoke-signals/integrations/economics/SS11ProjectionFixture.sol:SS11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"[0m
+2026-12-22T20:50:59.0416493Z [36;1mexport SS11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")[0m
+2026-12-22T20:50:59.0417151Z [36;1mcast rpc --rpc-url "$SS11_ANVIL_RPC" anvil_mine 0x45[0m
+2026-12-22T20:50:59.0417877Z [36;1mgo test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSS11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"[0m
+2026-12-22T20:50:59.0418807Z [36;1mtest "$(grep -c -- '--- PASS: TestSS11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1[0m
+2026-12-22T20:50:59.0419389Z [36;1mgit rev-parse HEAD > "$d/source.txt"[0m
+2026-12-22T20:50:59.0420092Z [36;1m(cd "$d" && sha256sum grants.txt deployment.json http.txt source.txt > SHA256SUMS)[0m
+2026-12-22T20:50:59.0455759Z shell: /usr/bin/bash -e {0}
+2026-12-22T20:50:59.0456139Z env:
+2026-12-22T20:50:59.0457054Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T20:50:59.0457549Z ##[endgroup]
+2026-12-22T20:50:59.1088696Z Error: MPP HTTP request to http://127.0.0.1:8545/ failed: HTTP request failed: error sending request: error sending request: client error (Connect): tcp connect error: Connection refused (os error 111)
+2026-12-22T20:51:00.1287539Z 31337
+2026-12-22T20:51:12.1205927Z null
+2026-12-22T20:51:12.1441196Z go: downloading github.com/lib/pq v1.12.0
+2026-12-22T20:51:29.3471274Z === RUN   TestSS11ActualSponsoredHTTPAndSettlement
+2026-12-22T20:51:31.8100224Z     ss11_sponsored_integration_test.go:133: cast fixture failure exit status 1: Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0xe3372e2d, data: "0xe3372e2d": Denied
+2026-12-22T20:51:31.8102585Z --- FAIL: TestSS11ActualSponsoredHTTPAndSettlement (2.46s)
+2026-12-22T20:51:31.8103607Z FAIL
+2026-12-22T20:51:31.8131582Z FAIL	github.com/420integrated/420-integrated/services/420id	2.469s
+2026-12-22T20:51:31.8136307Z FAIL
+2026-12-22T20:51:31.8637449Z ##[error]Process completed with exit code 1.
+2026-12-22T20:51:31.8780043Z Post job cleanup.
+2026-12-22T20:51:31.9630595Z [command]/usr/bin/git version
+2026-12-22T20:51:31.9677119Z git version 2.56.1
+2026-12-22T20:51:31.9719113Z Temporarily overriding HOME='/home/runner/work/_temp/632d1027-31cc-479a-b5bd-15a1e3b0b454' before making global git config changes
+2026-12-22T20:51:31.9720453Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T20:51:31.9725623Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T20:51:31.9768703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T20:51:31.9803331Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T20:51:32.0051178Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T20:51:32.0085531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T20:51:32.0356868Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T20:51:32.0394049Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:51:32.0801713Z Print service container logs: deef6a062897434fa8a27641dcacf7e7_postgres16_0c4dab
+2026-12-22T20:51:32.0808843Z ##[command]/usr/bin/docker logs --details 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:51:32.0966843Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-22T20:51:32.0968921Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-22T20:51:32.0970503Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-22T20:51:32.0971539Z  2026-12-22 20:49:11.646 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-22T20:51:32.0972331Z  2026-12-22 20:49:11.646 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-22T20:51:32.0972971Z  2026-12-22 20:49:11.646 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-22T20:51:32.0973561Z  2026-12-22 20:49:11.647 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22T20:51:32.0974174Z  2026-12-22 20:49:11.650 UTC [64] LOG:  database system was shut down at 2026-12-22 20:49:11 UTC
+2026-12-22T20:51:32.0974725Z  2026-12-22 20:49:11.654 UTC [1] LOG:  database system is ready to accept connections
+2026-12-22T20:51:32.0975278Z  This user must also own the server process.
+2026-12-22T20:51:32.0975610Z  
+2026-12-22T20:51:32.0975998Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-22T20:51:32.0976509Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-22T20:51:32.0976989Z  The default text search configuration will be set to "english".
+2026-12-22T20:51:32.0977422Z  
+2026-12-22T20:51:32.0977696Z  Data page checksums are disabled.
+2026-12-22T20:51:32.0978050Z  
+2026-12-22T20:51:32.0978432Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-22T20:51:32.0978894Z  creating subdirectories ... ok
+2026-12-22T20:51:32.0979293Z  selecting dynamic shared memory implementation ... posix
+2026-12-22T20:51:32.0979982Z  selecting default max_connections ... 100
+2026-12-22T20:51:32.0980472Z  selecting default shared_buffers ... 128MB
+2026-12-22T20:51:32.0980839Z  selecting default time zone ... Etc/UTC
+2026-12-22T20:51:32.0981200Z  creating configuration files ... ok
+2026-12-22T20:51:32.0981563Z  running bootstrap script ... ok
+2026-12-22T20:51:32.0981951Z  performing post-bootstrap initialization ... ok
+2026-12-22T20:51:32.0982395Z  syncing data to disk ... ok
+2026-12-22T20:51:32.0982697Z  
+2026-12-22T20:51:32.0982955Z  
+2026-12-22T20:51:32.0983280Z  Success. You can now start the database server using:
+2026-12-22T20:51:32.0983653Z  
+2026-12-22T20:51:32.0984010Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-22T20:51:32.0984412Z  
+2026-12-22T20:51:32.0985069Z  waiting for server to start....2026-12-22 20:49:11.241 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-22T20:51:32.0986018Z  2026-12-22 20:49:11.242 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22T20:51:32.0986619Z  2026-12-22 20:49:11.244 UTC [51] LOG:  database system was shut down at 2026-12-22 20:49:10 UTC
+2026-12-22T20:51:32.0987262Z  2026-12-22 20:49:11.247 UTC [48] LOG:  database system is ready to accept connections
+2026-12-22T20:51:32.0987745Z   done
+2026-12-22T20:51:32.0988261Z  server started
+2026-12-22T20:51:32.0988617Z  CREATE DATABASE
+2026-12-22T20:51:32.0989225Z  
+2026-12-22T20:51:32.0990081Z  
+2026-12-22T20:51:32.0990644Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-22T20:51:32.0991235Z  
+2026-12-22T20:51:32.0991637Z  waiting for server to shut down...2026-12-22 20:49:11.427 UTC [48] LOG:  received fast shutdown request
+2026-12-22T20:51:32.0992629Z  .2026-12-22 20:49:11.428 UTC [48] LOG:  aborting any active transactions
+2026-12-22T20:51:32.0993241Z  2026-12-22 20:49:11.431 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-22T20:51:32.0993814Z  2026-12-22 20:49:11.432 UTC [49] LOG:  shutting down
+2026-12-22T20:51:32.0994314Z  2026-12-22 20:49:11.433 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-22T20:51:32.0995332Z  2026-12-22 20:49:11.548 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.102 s, sync=0.012 s, total=0.117 s; sync files=301, longest=0.007 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-22T20:51:32.0996394Z  2026-12-22 20:49:11.553 UTC [48] LOG:  database system is shut down
+2026-12-22T20:51:32.0996782Z   done
+2026-12-22T20:51:32.0997116Z  server stopped
+2026-12-22T20:51:32.0997403Z  
+2026-12-22T20:51:32.0997715Z  PostgreSQL init process complete; ready for start up.
+2026-12-22T20:51:32.0998154Z  
+2026-12-22T20:51:32.1003362Z Stop and remove container: deef6a062897434fa8a27641dcacf7e7_postgres16_0c4dab
+2026-12-22T20:51:32.1007815Z ##[command]/usr/bin/docker rm --force 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:51:33.9498165Z 74ffa404cc64ce2b8bc806d45286db9c24260c4e9cb53cfafb22d5a6b44809b2
+2026-12-22T20:51:33.9526759Z Remove container network: github_network_107c3173556248f5a04cdabb71540e40
+2026-12-22T20:51:33.9531056Z ##[command]/usr/bin/docker network rm github_network_107c3173556248f5a04cdabb71540e40
+2026-12-22T20:51:34.0478279Z github_network_107c3173556248f5a04cdabb71540e40
+2026-12-22T20:51:34.0563968Z Cleaning up orphan processes
+2026-12-22T20:51:34.0871958Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

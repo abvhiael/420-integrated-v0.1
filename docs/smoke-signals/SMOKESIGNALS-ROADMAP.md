@@ -66,7 +66,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Opt-in sponsored signals, disclosures, consent, eligible audience, static creative integrity, bound verifier, proof, funded claim, privacy, frequency and refunds.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: implemented; focused qualification in progress.** Initial canonical 3/3, application 2/2, Wallet 3/3 and affected least-privilege/build passed, archived and verified. Actual HTTP lifecycle and published browser qualification outstanding. See [SS-11 runbook](SS-11-SPONSORED-ATTENTION.md). No financial activation.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: CLOSED upon authorized merge (pre-testnet repository scope, 2026-12-22).** Initial canonical 3/3, application 2/2, Wallet 3/3 and affected least-privilege/build passed. Final actual authenticated canonical settlement passed and published Chromium passed 2/2 viewports. [Permanent final evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/9d066e5d254a88bdf2759a169b20215039b64648/qualification/2815dc0a7fb204c665277f503d579aa03d05a5a6/ss11-final-evidence) independently verified (two original ZIPs, eight member checksums, 11 archive files). See [SS-11 runbook](SS-11-SPONSORED-ATTENTION.md). No financial activation.
 
 ## SS-12 — Creator Studio and commercial monetization
 

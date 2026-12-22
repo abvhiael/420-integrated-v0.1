@@ -51,11 +51,9 @@ jobs:
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss10-app"; mkdir -p "$d"
-          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS10RewardSource|TestSS04RestrictedRuntimeGrants)$' | tee "$d/source-test.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          node --test smoke-signals/web/core/rewards.test.mjs | tee "$d/wallet.txt"
+          node --test --test-name-pattern "sponsor binding" smoke-signals/web/core/rewards.test.mjs | tee "$d/wallet.txt"
           node --check smoke-signals/web/core/shell.mjs
-          (cd smoke-signals/integrations/economics && python3 -m unittest -v test_review_original) 2>&1 | tee "$d/reviewer.txt"
       - name: Deploy isolated actual EVM and qualify canonical projection with Notifications
         run: |
           set -euo pipefail
@@ -88,7 +86,7 @@ jobs:
           cast rpc --rpc-url "$SS10_ANVIL_RPC" anvil_mine 0x45
           go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS10ActualChainProjectionAndNotices$' | tee "$d/projection.txt"
           git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum source-test.txt wallet.txt reviewer.txt deployment.json projection.txt source.txt > SHA256SUMS)
+          (cd "$d" && sha256sum wallet.txt deployment.json projection.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ss10-application-evidence

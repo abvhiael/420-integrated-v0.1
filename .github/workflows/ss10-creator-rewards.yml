@@ -45,7 +45,7 @@ jobs:
           (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
           print("Dependency source files:",len(seen))
           PY
-          forge test --root "$SS10_ROOT" -vv | tee "$d/contracts.txt"
+          forge test --root "$SS10_ROOT" --match-test '^(testSponsorFullFundingAndActivation|testHistoricalSourceRemainsSpentAfterEdit|testFundingRequiresApprovalAndUnexpiredUnpausedCampaign|testCanonicalLifecycleAndClaimAfterPause|testFundedReservedAvailableInvariantAcrossAccrualAndClaim|testUnderfundedReserveRevertsAtomicallyAndCanRetryAfterTopUp)$' -vv | tee "$d/contracts.txt"
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum contracts.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

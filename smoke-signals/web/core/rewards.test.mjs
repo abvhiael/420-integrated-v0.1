@@ -4,7 +4,7 @@ import {amount,from420,show420,planCampaign,planFund,planActivation,planClaim,pl
 const addr=n=>"0x"+n.repeat(40),id="0x"+"a".repeat(64),account=addr("4");
 const cfg={available:true,campaignRegistry:addr("1"),pool:addr("2"),distributor:addr("3"),admission:addr("5")};
 const limits={Paused:false,Rates:{POST:"1000000000000000"},MaxContribution:"5000000000000000",MaxAccount:"50000000000000000",MaxBudget:"4200000000000000000"};
-const view={Campaign:id,Sponsor:account,Type:"POST",Approved:true,Active:false,CanActivate:true,Funded:"0",Accrued:"0",Budget:"50000000000000000"};
+const view={Campaign:id,Sponsor:account,Type:"POST",Approved:true,Active:false,CanActivate:true,CanFund:true,Funded:"0",Accrued:"0",Budget:"50000000000000000"};
 test("exact kief and deterministic approved campaign intent",()=>{
  assert.equal(from420("0.001"),1000000000000000n);assert.equal(show420("1000000000000000"),"0.001 $420");
  const intent=planCampaign(cfg,limits,{type:"POST",account:"0.05",budget:"4.2",startsAt:1000000,endsAt:1604800});
@@ -14,7 +14,7 @@ test("exact kief and deterministic approved campaign intent",()=>{
 });
 test("sponsor binding, full funding and canonical activation",()=>{
  assert.equal(planFund(cfg,view,account).value,"0x"+BigInt(view.Budget).toString(16));
- assert.throws(()=>planFund(cfg,view,addr("6")));assert.throws(()=>planFund(cfg,{...view,Funded:"1"},account));
+ assert.throws(()=>planFund(cfg,{...view,CanFund:false},account));assert.throws(()=>planFund(cfg,view,addr("6")));assert.throws(()=>planFund(cfg,{...view,Funded:"1"},account));
  assert.throws(()=>planActivation(cfg,{...view,CanActivate:false},account,true));assert.ok(planActivation(cfg,view,account,true).data.endsWith("1"));
 });
 test("claim fixed beneficiary and wallet consent",()=>{

@@ -32,6 +32,7 @@ contract SmokeSignalsCreatorRewards420Test {
         tv=new BoundTownVerifier420();town=new TownRewardsAdapter420(address(registry),address(tv));
         _setupApp(OriginalWorkIds420.SS,address(adapter));_setupApp(OriginalWorkIds420.BG,address(bg));_setupApp(OriginalWorkIds420.TOWN,address(town));
         bytes32[] memory history=new bytes32[](1);history[0]=keccak256("historic");gate.importHistory(history);
+        history[0]=keccak256("historical-source");gate.importHistoricalSources(OriginalWorkIds420.SS,history);
         gate.sealHistory(keccak256("independently reconciled local fixture history"));registry.bindOriginalWork(address(gate));
         campaign=_campaign(OriginalWorkIds420.SS,OriginalWorkIds420.POST,0.001 ether,0.05 ether);
         bgCampaign=_campaign(OriginalWorkIds420.BG,keccak256("420/BONG_GOGGLES/REWARD/POST/V1"),0.001 ether,0.05 ether);
@@ -96,6 +97,25 @@ contract SmokeSignalsCreatorRewards420Test {
         vm.expectRevert();vm.prank(address(adapter));registry.publish(OriginalWorkIds420.SS,OriginalWorkIds420.POST,USER,fp,id);
         bytes32 late=keccak256("late");vm.warp(NOW+5 days-1);_ss(late,keccak256("late fp"),campaign,USER);vm.warp(NOW+5 days);
         vm.expectRevert();_submit(late);
+    }
+    function testHistoricalSourceRemainsSpentAfterEdit() public {
+        bytes32 source=keccak256("historical-source");
+        require(gate.spentSource(gate.key(OriginalWorkIds420.SS,source)));
+        vm.expectRevert();_ss(source,keccak256("edited historic content"),campaign,USER);
+        bytes32[] memory keys=new bytes32[](1);keys[0]=source;
+        vm.expectRevert();gate.importHistoricalSources(OriginalWorkIds420.SS,keys);
+    }
+    function testFundingRequiresApprovalAndUnexpiredUnpausedCampaign() public {
+        vm.prank(SPONSOR);bytes32 id=campaigns.createOriginalCampaign(OriginalWorkIds420.SS,OriginalWorkIds420.POST,address(gate),0.001 ether,0.001 ether,0.001 ether,NOW-2 days,NOW+5 days);
+        require(!gate.canFund(id,SPONSOR,0.001 ether));
+        vm.expectRevert();vm.prank(SPONSOR);pool.fund{value:0.001 ether}(id);
+        gate.approveCampaign(id,0.001 ether);
+        require(gate.canFund(id,SPONSOR,0.001 ether));
+        gate.setPaused(true);vm.expectRevert();vm.prank(SPONSOR);pool.fund{value:0.001 ether}(id);
+        gate.setPaused(false);vm.warp(NOW+5 days);
+        require(!gate.canFund(id,SPONSOR,0.001 ether));
+        vm.expectRevert();vm.prank(SPONSOR);pool.fund{value:0.001 ether}(id);
+        require(pool.funded(id)==0);
     }
     function testConsentRevocationAndCooldown() public {
         bytes32 id=keccak256("revoked");_ss(id,keccak256("revoked fp"),campaign,USER);

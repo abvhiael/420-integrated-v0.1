@@ -105,7 +105,7 @@ func(h *Handler) rewardHistory(ctx context.Context,subject string)([]RewardHisto
  }
  if e=c.unchanged(ctx,b);e!=nil{return nil,e};return out,nil
 }
-type RewardCampaignView struct{Campaign,Sponsor,Type,Rate,MaxContribution,MaxAccount,Budget,Funded,Reserved,Accrued,Paid,Available,StartsAt,EndsAt string;Active,Approved,CanActivate bool}
+type RewardCampaignView struct{Campaign,Sponsor,Type,Rate,MaxContribution,MaxAccount,Budget,Funded,Reserved,Accrued,Paid,Available,StartsAt,EndsAt string;Active,Approved,CanActivate,CanFund bool}
 func(c *RewardConfig) campaignProjection(ctx context.Context,id string)(RewardCampaignView,error){
  v:=RewardCampaignView{Campaign:id};b,e:=c.snapshot(ctx);if e!=nil{return v,e}
  w,e:=c.words(ctx,b,c.Campaigns,"6a8b4a32",id);if e!=nil||len(w)!=12||w[1]!=rewardApp||rewardAddr(w[3])!=c.Admission||rewardAddr(w[4])!=c.Admission||rewardUint(w[11]).Cmp(big.NewInt(1))!=0{return v,ErrInvalid}
@@ -123,6 +123,7 @@ func(c *RewardConfig) campaignProjection(ctx context.Context,id string)(RewardCa
  paid:=new(big.Int).Sub(a,r);if new(big.Int).Add(f,paid).Cmp(rewardUint(w[7]))>0{return v,ErrInvalid}
  v.Funded=f.String();v.Reserved=r.String();v.Accrued=a.String();v.Paid=paid.String();v.Available=new(big.Int).Sub(f,r).String()
  activate,e:=c.one(ctx,b,c.Admission,"a05fa200",id);if e!=nil{return v,e};v.CanActivate=rewardUint(activate).Cmp(big.NewInt(1))==0
+ fund,e:=c.one(ctx,b,c.Admission,"fc08b7d9",id,w[0],w[7]);if e!=nil{return v,e};v.CanFund=rewardUint(fund).Cmp(big.NewInt(1))==0
  if e=c.unchanged(ctx,b);e!=nil{return v,e};return v,nil
 }
 

@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: seat projection excludes concealed rival identities and wall order, including indistinguishable hidden permutations
+ok 1 - seat projection excludes concealed rival identities and wall order, including indistinguishable hidden permutations
+  ---
+  duration_ms: 520.893882
+  type: 'test'
+  ...
+# Subtest: standard, seven-pairs and thirteen-orphans distances, visible availability, minimum-faan scoring waits
+ok 2 - standard, seven-pairs and thirteen-orphans distances, visible availability, minimum-faan scoring waits
+  ---
+  duration_ms: 2.835492
+  type: 'test'
+  ...
+# Subtest: all three difficulties select actual legal conventional, special and Green Goddess wins
+ok 3 - all three difficulties select actual legal conventional, special and Green Goddess wins
+  ---
+  duration_ms: 202.074109
+  type: 'test'
+  ...
+# Subtest: seeded decisions are legal, repeatable and distinct by difficulty
+ok 4 - seeded decisions are legal, repeatable and distinct by difficulty
+  ---
+  duration_ms: 445.200465
+  type: 'test'
+  ...
+# Subtest: one human seat, computer command validation, stale response rejection and mode-specific recovery
+ok 5 - one human seat, computer command validation, stale response rejection and mode-specific recovery
+  ---
+  duration_ms: 15.567511
+  type: 'test'
+  ...
+# Subtest: worker success, crash, malformed reply, timeout, constructor failure and cancellation
+ok 6 - worker success, crash, malformed reply, timeout, constructor failure and cancellation
+  ---
+  duration_ms: 18.010309
+  type: 'test'
+  ...
+# Subtest: complete seeded one-scripted-human versus three easy computer match
+ok 7 - complete seeded one-scripted-human versus three easy computer match
+  ---
+  duration_ms: 17725.536534
+  type: 'test'
+  ...
+# Subtest: complete seeded one-scripted-human versus three medium computer match
+ok 8 - complete seeded one-scripted-human versus three medium computer match
+  ---
+  duration_ms: 15022.251942
+  type: 'test'
+  ...
+# Subtest: complete seeded one-scripted-human versus three hard computer match
+ok 9 - complete seeded one-scripted-human versus three hard computer match
+  ---
+  duration_ms: 12863.676153
+  type: 'test'
+  ...
+# Subtest: seeded exhaustion: legal fallback commands preserve all tiles and draw settlement
+ok 10 - seeded exhaustion: legal fallback commands preserve all tiles and draw settlement
+  ---
+  duration_ms: 981.552127
+  type: 'test'
+  ...
+# Subtest: secure local deal, all four seats, exact physical conservation and hidden opponent hands
+ok 11 - secure local deal, all four seats, exact physical conservation and hidden opponent hands
+  ---
+  duration_ms: 102.386482
+  type: 'test'
+  ...
+# Subtest: manual claim responses, all four seat control, legal actions and duplicate/stale rejection
+ok 12 - manual claim responses, all four seat control, legal actions and duplicate/stale rejection
+  ---
+  duration_ms: 73.549417
+  type: 'test'
+  ...
+# Subtest: actual local match replay capped-self-draw
+ok 13 - actual local match replay capped-self-draw
+  ---
+  duration_ms: 64.833518
+  type: 'test'
+  ...
+# Subtest: actual local match replay earthly-discard
+ok 14 - actual local match replay earthly-discard
+  ---
+  duration_ms: 41.60373
+  type: 'test'
+  ...
+# Subtest: actual local match replay rob-added-kong
+ok 15 - actual local match replay rob-added-kong
+  ---
+  duration_ms: 223.541783
+  type: 'test'
+  ...
+# Subtest: actual local match replay full-match
+ok 16 - actual local match replay full-match
+  ---
+  duration_ms: 27584.288848
+  type: 'test'
+  ...
+# Subtest: bonus exposure, replacement, kong and exhausted-wall cannabis lifecycle
+ok 17 - bonus exposure, replacement, kong and exhausted-wall cannabis lifecycle
+  ---
+  duration_ms: 1920.211593
+  type: 'test'
+  ...
+# Subtest: corrupt saves are preserved until explicit restart, storage failures remain playable
+ok 18 - corrupt saves are preserved until explicit restart, storage failures remain playable
+  ---
+  duration_ms: 7.879651
+  type: 'test'
+  ...
+# Subtest: rules and local route copy expose scoring, special catalogue, print and wallet-free play
+ok 19 - rules and local route copy expose scoring, special catalogue, print and wallet-free play
+  ---
+  duration_ms: 1.919658
+  type: 'test'
+  ...
+# Subtest: preview has 148 physical tiles in each example without pretending to implement rules
+ok 20 - preview has 148 physical tiles in each example without pretending to implement rules
+  ---
+  duration_ms: 2.554898
+  type: 'test'
+  ...
+# Subtest: table renders all four seats, walls, discards, racks, bonus and kong regions
+ok 21 - table renders all four seats, walls, discards, racks, bonus and kong regions
+  ---
+  duration_ms: 203.499525
+  type: 'test'
+  ...
+# Subtest: illustrated rules describe the frozen exclusive hand and settlement
+ok 22 - illustrated rules describe the frozen exclusive hand and settlement
+  ---
+  duration_ms: 0.601164
+  type: 'test'
+  ...
+# Subtest: legal action projection fails closed until an authority provides eligible commands
+ok 23 - legal action projection fails closed until an authority provides eligible commands
+  ---
+  duration_ms: 0.377466
+  type: 'test'
+  ...
+# Subtest: private opponent tile identities cannot leak through seat rendering; user data is escaped
+ok 24 - private opponent tile identities cannot leak through seat rendering; user data is escaped
+  ---
+  duration_ms: 2.756234
+  type: 'test'
+  ...
+# Subtest: player-relative orientation, distinct bonus collections, kong and claimed-discard states
+ok 25 - player-relative orientation, distinct bonus collections, kong and claimed-discard states
+  ---
+  duration_ms: 1.098725
+  type: 'test'
+  ...
+# Subtest: every rendered and stylesheet artwork URL resolves to the qualified inventory
+ok 26 - every rendered and stylesheet artwork URL resolves to the qualified inventory
+  ---
+  duration_ms: 9.654154
+  type: 'test'
+  ...
+# Subtest: preservation does not intercept route exits or unrelated games
+ok 27 - preservation does not intercept route exits or unrelated games
+  ---
+  duration_ms: 0.351337
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47904.033267

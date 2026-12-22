@@ -107,7 +107,7 @@ const releaseOriginalSizes=new Map(files.map(f=>[normalize(f.path),f.size]));
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 const mjArt=await verifyPublishedMahjongArt(root);
 const mjArtBytes=mjArt.total;
-const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':24*1024,'core/mahjong.css':18*1024,'core/mahjong-wall.js':12*1024,'core/mahjong-hand.js':18*1024,'core/mahjong-score.js':10*1024,'core/mahjong-match.js':12*1024,'core/mahjong-parity.js':8*1024};
+const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':24*1024,'core/mahjong.css':18*1024,'core/mahjong-wall.js':12*1024,'core/mahjong-hand.js':18*1024,'core/mahjong-score.js':10*1024,'core/mahjong-match.js':12*1024,'core/mahjong-parity.js':8*1024,'core/mahjong-local.js':12*1024,'core/mahjong-local-ui.js':6*1024,'core/mahjong-rules.js':10*1024};
 let mjCodeBytes=0;
 for(const [name,cap] of Object.entries(mjCaps)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('Mahjong module budget '+name);mjCodeBytes+=f.size;}
 const mjShared=files.find(x=>normalize(x.path)==='core/games-ui.js');
@@ -119,7 +119,10 @@ const mj2Integration={"core/games-ui.js":1147,"core/app-shell.js":219,"app.js":2
 let mj2IntegrationBytes=0;
 for(const [name,growth] of Object.entries(mj2Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('MJ-2 shared integration '+name);f.size-=growth;mj2IntegrationBytes+=growth;}
 if(mj2IntegrationBytes>4096)throw Error('MJ-2 integration budget');
-const mjIntegrationBytes=mj1IntegrationBytes+mj2IntegrationBytes;
+const mj4Integration={"app.js":177,"core/games-ui.js":22,"core/classics.js":7,"core/classics-ui.js":133};
+let mj4IntegrationBytes=0;for(const [name,growth] of Object.entries(mj4Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>2048||f.size<=growth)throw Error('MJ-4 shared integration '+name);f.size-=growth;mj4IntegrationBytes+=growth;}
+if(mj4IntegrationBytes>4096)throw Error('MJ-4 integration budget');
+const mjIntegrationBytes=mj1IntegrationBytes+mj2IntegrationBytes+mj4IntegrationBytes;
 console.log('MJ-1 bounded publication:',JSON.stringify({artworkBytes:mjArtBytes,decodedBytes:mjArt.decoded,codeBytes:mjCodeBytes,integrationBytes:mjIntegrationBytes}));
 const goManifest=JSON.parse(await readFile(resolve(root,'core/go-art.json'),'utf8'));
 const goSourceManifest=await readFile(resolve(root,'../core/go-art.json'));

@@ -1,0 +1,12 @@
+2026-12-22T05:35:02.1049794Z Installing collected packages: sortedcontainers, boolean.py, urllib3, toml, pyparsing, pygments, platformdirs, pip-api, packaging, packageurl-python, msgpack, mdurl, license-expression, idna, filelock, defusedxml, charset_normalizer, certifi, requests, py-serializable, pip-requirements-parser, markdown-it-py, rich, cyclonedx-python-lib, CacheControl, pip-audit
+2026-12-22T05:35:05.9961089Z Successfully installed CacheControl-0.15.0 boolean.py-5.0 certifi-2026.11.20 charset_normalizer-3.5.3 cyclonedx-python-lib-9.1.0 defusedxml-0.7.1 filelock-4.7.0 idna-3.22 license-expression-30.4.4 markdown-it-py-4.4.0 mdurl-0.1.2 msgpack-1.2.4 packageurl-python-0.17.6 packaging-26.4 pip-api-0.0.35 pip-audit-2.9.0 pip-requirements-parser-32.0.1 platformdirs-4.16.0 py-serializable-2.2.0 pygments-2.21.0 pyparsing-3.3.4 requests-2.34.2 rich-15.0.0 sortedcontainers-2.4.0 toml-0.10.2 urllib3-2.8.1
+2026-12-22T05:35:06.3280656Z 
+2026-12-22T05:35:06.3292186Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-22T05:35:06.3292695Z [notice] To update, run: python -m pip install --upgrade pip
+2026-12-22T05:35:07.0012064Z WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+2026-12-22T05:35:07.0013409Z WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+2026-12-22T05:35:07.2095526Z No known vulnerabilities found
+2026-12-22T05:35:07.2526975Z {"dependencies": [{"name": "psycopg", "version": "3.3.10", "vulns": []}, {"name": "psycopg-binary", "version": "3.3.10", "vulns": []}, {"name": "cryptography", "version": "51.0.1", "vulns": []}, {"name": "pycryptodome", "version": "3.24.1", "vulns": []}, {"name": "cffi", "version": "2.1.1", "vulns": []}, {"name": "pycparser", "version": "3.12", "vulns": []}, {"name": "typing-extensions", "version": "4.16.0", "vulns": []}], "fixes": []}
+2026-12-22T05:35:07.2605956Z ##[group]Run actions/upload-artifact@v4
+2026-12-22T05:35:07.2606348Z with:
+2026-12-22T05:35:07.2606659Z   name: doobr-rm14-dependency-audit

@@ -1,0 +1,862 @@
+{
+  "schema": "doobr-rm14-qualification/v1",
+  "status": "SECURITY_AND_PYTHON_AUDIT_PASS_PACKAGE_AND_MAVEN_PENDING",
+  "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
+  "security_candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
+  "mobile_audit_candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
+  "package_candidate": "2066ad33329863cacf60d25601229465840c6d17",
+  "source_pins": [
+    {
+      "path": ".github/workflows/doobr-rm14-mobile-audit.yml",
+      "blob_sha": "4dc04c4d75aa35fde427338f7fc021a41b660f00"
+    },
+    {
+      "path": ".github/workflows/doobr-rm14-package.yml",
+      "blob_sha": "631bd6403068254342163eedcc40ffaed5e0dcb9"
+    },
+    {
+      "path": ".github/workflows/doobr-rm14-security.yml",
+      "blob_sha": "53c5d505f5e8df99bb2b712a7ee123616a3d39fe"
+    },
+    {
+      "path": "docs/doobr/openapi-v1.yaml",
+      "blob_sha": "15b682224cefc196561e549b8dc0206c92cbf4a6"
+    },
+    {
+      "path": "doobr/admission.py",
+      "blob_sha": "f4bac956cff66dd04dd4ca3cef66c31ff079915a"
+    },
+    {
+      "path": "doobr/audit_verify.py",
+      "blob_sha": "ad77ccf976ac90b1362935527232a86801c3637b"
+    },
+    {
+      "path": "doobr/auth.py",
+      "blob_sha": "6bdc55560d14cdd40bd7d2a8f5d7e476cf7fa562"
+    },
+    {
+      "path": "doobr/authority_clients.py",
+      "blob_sha": "34c9e49d25e7f5a9c00f0f92cd61ae5636f73579"
+    },
+    {
+      "path": "doobr/canonical_composition.py",
+      "blob_sha": "f4983337e534a2f249f097b1cc501fd778d00711"
+    },
+    {
+      "path": "doobr/canonical_identity_clients.py",
+      "blob_sha": "7b982456c8540c1176c12b591e3d08de87faf017"
+    },
+    {
+      "path": "doobr/canonical_routing.py",
+      "blob_sha": "bf6c04e006b99273b24a8b7d8cd262f6b994c250"
+    },
+    {
+      "path": "doobr/client_dashboard.py",
+      "blob_sha": "12d59cc9a4bbd455ad1b406ca89455bbcef00f9e"
+    },
+    {
+      "path": "doobr/compliance_discovery_adapter.py",
+      "blob_sha": "1ed059972c3468c18c9fd1e1b23c5c6bc3bbac8e"
+    },
+    {
+      "path": "doobr/compliance_policy.py",
+      "blob_sha": "5ef82fd20aac7ae08788071516f1180b705a188e"
+    },
+    {
+      "path": "doobr/console_cases.py",
+      "blob_sha": "d4b47a3a8a4ba868f51d8307baa495050c5b2b64"
+    },
+    {
+      "path": "doobr/consumer_view.py",
+      "blob_sha": "34b47da9727a85ff24de90811887fe8617cc56d0"
+    },
+    {
+      "path": "doobr/courier.py",
+      "blob_sha": "b5e56adce1d9b146404a7ccd22da63de75aced50"
+    },
+    {
+      "path": "doobr/courier_journey.py",
+      "blob_sha": "878d685ef7ccb5bd5442d0d39e8113497829fe73"
+    },
+    {
+      "path": "doobr/courier_view.py",
+      "blob_sha": "b9f79efffe09645f212918dc67f7dac2d8eff281"
+    },
+    {
+      "path": "doobr/custody.py",
+      "blob_sha": "97f4e6bf483a1dd150894ccadbd5cb5451c67755"
+    },
+    {
+      "path": "doobr/delivery_commitment.py",
+      "blob_sha": "e24fb7c9b8079312c30d2fb71a960aa253463e5d"
+    },
+    {
+      "path": "doobr/dispatch.py",
+      "blob_sha": "f5b3473edce2fcabe03c847b607ef7bd0786506d"
+    },
+    {
+      "path": "doobr/financial_authority.py",
+      "blob_sha": "14345d25ffd1e6c57ffc040c80cc867a7113bb90"
+    },
+    {
+      "path": "doobr/healthcheck.py",
+      "blob_sha": "5034bdabc1711bd55d7f592560deeecf3808dcdc"
+    },
+    {
+      "path": "doobr/lifecycle_integrity.py",
+      "blob_sha": "6155b364709267008acedc3c8d91d450934f72ed"
+    },
+    {
+      "path": "doobr/mobile_native.py",
+      "blob_sha": "164e843c48f6c1dc33923eb2ddcabe27b29ee8fe"
+    },
+    {
+      "path": "doobr/mobile_offline.py",
+      "blob_sha": "20ecffe35822f9c930ee2e12d242362ac89add59"
+    },
+    {
+      "path": "doobr/mobile_push.py",
+      "blob_sha": "f47fd6b6656d3317ebe0e60ee74738354b316d01"
+    },
+    {
+      "path": "doobr/mobile_replay_api.py",
+      "blob_sha": "f08887ab627d8ff3fef2f432b3135bb9db0b5b81"
+    },
+    {
+      "path": "doobr/mobile_replay_http.py",
+      "blob_sha": "869dc35fe743aa281c2036e1edfc46127217e398"
+    },
+    {
+      "path": "doobr/mobile_replay_storage.py",
+      "blob_sha": "2c216a5f193d14e22367648192e2bbe2d6f9787f"
+    },
+    {
+      "path": "doobr/mobile_security.py",
+      "blob_sha": "5e6db065b10a00076f2a055cbe83356742401e17"
+    },
+    {
+      "path": "doobr/mobile_staging_identity.py",
+      "blob_sha": "7014b514359d7d65e4465552cf4887a02748b8aa"
+    },
+    {
+      "path": "doobr/mobile_staging_ingress.py",
+      "blob_sha": "9d246797daddf89bbb6e88cb2071634fc100dfb0"
+    },
+    {
+      "path": "doobr/navigation.py",
+      "blob_sha": "ee7629d2c491737de7dcbf163e0ae748b34b8aa2"
+    },
+    {
+      "path": "doobr/notifications_adapter.py",
+      "blob_sha": "eee16235ab1c5115c7f5f630f272d91956f0b3f0"
+    },
+    {
+      "path": "doobr/opaque_reference.py",
+      "blob_sha": "e5a7801a7cc525fd3e0cec90719bb5be191a73d1"
+    },
+    {
+      "path": "doobr/operations.py",
+      "blob_sha": "645a0b107d615d08a4e79add430737e1ffa3675d"
+    },
+    {
+      "path": "doobr/ops/Dockerfile",
+      "blob_sha": "196f88b7f49c890718f9746cae5557c43f6addcf"
+    },
+    {
+      "path": "doobr/ops/alerts.yml",
+      "blob_sha": "3433b81ab034fb1d5420b3ac64a77472245e7ec1"
+    },
+    {
+      "path": "doobr/ops/backup_encrypted.sh",
+      "blob_sha": "5461d094ac6ae5adb7febb9e85dcc5863f197c9c"
+    },
+    {
+      "path": "doobr/ops/collect_metrics.sh",
+      "blob_sha": "569e0e49aa75f1f348759789eaf745ee2896b793"
+    },
+    {
+      "path": "doobr/ops/compose.yml",
+      "blob_sha": "2f7b3b3debe4781271d1b5a3ebfb81b0c58feaae"
+    },
+    {
+      "path": "doobr/ops/package_context.py",
+      "blob_sha": "4c49909db2dac7c3926cf0846cb6d8613a3b0b84"
+    },
+    {
+      "path": "doobr/ops/requirements.lock",
+      "blob_sha": "84190757fe69b7ca1268908fa48597b28f8693e9"
+    },
+    {
+      "path": "doobr/ops/restore_isolated.sh",
+      "blob_sha": "5aa5a277af1ef627912cc69d070197e90e7a3624"
+    },
+    {
+      "path": "doobr/ops/rm14-android-inventory.gradle",
+      "blob_sha": "0400a4e0cb3371631553e2b7dce2e36cc5258f54"
+    },
+    {
+      "path": "doobr/ops/rm14-osv-maven.py",
+      "blob_sha": "0ce8f63bb90f12e02bb6083df3eee2e5c8fa2862"
+    },
+    {
+      "path": "doobr/order_commands.py",
+      "blob_sha": "a79c62b793304ec2a00ee9f2b4a2c34528992232"
+    },
+    {
+      "path": "doobr/outbox.py",
+      "blob_sha": "d958a2b3df218ffbb08c006b8908b47d3bd3d65d"
+    },
+    {
+      "path": "doobr/pay_receipt_adapter.py",
+      "blob_sha": "d0d7a0f751a4dcb58dfb7dbb82528c299e5547d5"
+    },
+    {
+      "path": "doobr/payment_conservation.py",
+      "blob_sha": "9d626a3a9d15a5c6a0b21be5ac02cd03ac48e184"
+    },
+    {
+      "path": "doobr/presence_service.py",
+      "blob_sha": "01e7a6086de0216f2046ea89af1908619db77f81"
+    },
+    {
+      "path": "doobr/privacy_retention.py",
+      "blob_sha": "b16b64d6e47e4183d7e0701e9bf0442d133276f4"
+    },
+    {
+      "path": "doobr/private_api.py",
+      "blob_sha": "1949a16afe9877a97023ee32b54b0dce54ad05a4"
+    },
+    {
+      "path": "doobr/private_authority.py",
+      "blob_sha": "102721743c399d03ff55a387f51996e1bb95189f"
+    },
+    {
+      "path": "doobr/private_console.py",
+      "blob_sha": "a46a1000f3f8c6ee21ec80f82850790412c63fee"
+    },
+    {
+      "path": "doobr/provenance_adapter.py",
+      "blob_sha": "f35d8bda4b367522f96b0eb84b119bf37ee40aab"
+    },
+    {
+      "path": "doobr/provider_registry_adapter.py",
+      "blob_sha": "cdf6462d7a26f4de550bf5cbe7756a9bb07dfe8a"
+    },
+    {
+      "path": "doobr/public_discovery.py",
+      "blob_sha": "3d5d92b6cae30fda49217785ab81c82833e17285"
+    },
+    {
+      "path": "doobr/region_presence.py",
+      "blob_sha": "4f19feb2f7b24ff6b011f33fe4b3e3f9c4c6c904"
+    },
+    {
+      "path": "doobr/resilience.py",
+      "blob_sha": "a1fb0d658ebe989c12b1754dadf43e246b3ace17"
+    },
+    {
+      "path": "doobr/retailer.py",
+      "blob_sha": "a8a8a7843a1413a177da23efd51adad5e7e9b845"
+    },
+    {
+      "path": "doobr/retailer_queue.py",
+      "blob_sha": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e"
+    },
+    {
+      "path": "doobr/returns.py",
+      "blob_sha": "2a699473a803f5b1ef345e119f17c064269e8d29"
+    },
+    {
+      "path": "doobr/rm10_arbitration.py",
+      "blob_sha": "76334418492318b9b916452685e5d461b62f4972"
+    },
+    {
+      "path": "doobr/rm10_authority.py",
+      "blob_sha": "aa49cb39ee19974e16a98738fec201cd945a88f3"
+    },
+    {
+      "path": "doobr/rm11_privacy.py",
+      "blob_sha": "6c43b8fec992aa99ea193948fdbbd9517db9eeb9"
+    },
+    {
+      "path": "doobr/runtime.py",
+      "blob_sha": "7f04f362766cbafd11b8b1b9174f029c182aeb6b"
+    },
+    {
+      "path": "doobr/runtime_contract.py",
+      "blob_sha": "3b967c32856ee08a8042eb433f3b6995bf25138d"
+    },
+    {
+      "path": "doobr/session_lifecycle.py",
+      "blob_sha": "94a5b20bf40785bd2e4b7c8c10196651c3c74bd0"
+    },
+    {
+      "path": "doobr/session_store.py",
+      "blob_sha": "585ad8d35cde16717045d2d01259a2baabe0f277"
+    },
+    {
+      "path": "doobr/signed_authority.py",
+      "blob_sha": "8c915dad3f7bcf30297516359b890c8dbaf18bb0"
+    },
+    {
+      "path": "doobr/storage/crypto.py",
+      "blob_sha": "b7be7291dcdcdcc87ca798bc0fcd381a4c3828e7"
+    },
+    {
+      "path": "doobr/storage/grants.sql",
+      "blob_sha": "68ab89f152cb3f973ab08398ee80fe7262d4843e"
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.down.sql",
+      "blob_sha": "13deb86035643c8ecb8942edc322f1835b3b64cd"
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.up.sql",
+      "blob_sha": "574cae85529696768dd16f4e3b34e7bf6119b8a8"
+    },
+    {
+      "path": "doobr/storage/migrations/0002_identity.up.sql",
+      "blob_sha": "74b5aefd08b9ccd8a438a8ae9e8bc0a3b0794ed3"
+    },
+    {
+      "path": "doobr/storage/migrations/0003_retailer.up.sql",
+      "blob_sha": "c33a28e1537b4d60eda701a129db963157c85a2b"
+    },
+    {
+      "path": "doobr/storage/migrations/0004_courier.up.sql",
+      "blob_sha": "f47bf4d9e018b697d2046ccb5f50eb76488e44cd"
+    },
+    {
+      "path": "doobr/storage/migrations/0005_presence.up.sql",
+      "blob_sha": "d8c3621ab774e50a09d194401c358acfd0139083"
+    },
+    {
+      "path": "doobr/storage/migrations/0006_order_commands.up.sql",
+      "blob_sha": "84a052cab09097ee0fcf1bcf48f5731c2273f3b1"
+    },
+    {
+      "path": "doobr/storage/migrations/0007_dispatch.up.sql",
+      "blob_sha": "f17d7a601a15d4a5ea50a62af48985d8b069646a"
+    },
+    {
+      "path": "doobr/storage/migrations/0007_private_console_cases.sql",
+      "blob_sha": "d5c8938098e51dfffd9b60c28dbb3ec1fda115dc"
+    },
+    {
+      "path": "doobr/storage/migrations/0008_mobile_replay.sql",
+      "blob_sha": "56d30817e6b72210210c9e4f8f229b71441e9304"
+    },
+    {
+      "path": "doobr/storage/migrations/0008_tracking.up.sql",
+      "blob_sha": "fcb96c9fbcc884faa536d33dcb2caf28ebd9f693"
+    },
+    {
+      "path": "doobr/storage/migrations/0009_return_cases.up.sql",
+      "blob_sha": "a424315b1b46080412d7d7474875349cac037796"
+    },
+    {
+      "path": "doobr/storage/migrations/0010_outbox.up.sql",
+      "blob_sha": "469ffe4445d6d754f6729bf27b63d2687570eac7"
+    },
+    {
+      "path": "doobr/storage/migrations/0011_operations.up.sql",
+      "blob_sha": "566d82a89808a13e02818a66d7781557df61611a"
+    },
+    {
+      "path": "doobr/storage/migrations/0012_rm03_integrity.up.sql",
+      "blob_sha": "319cd1de5684fdb858c7be610bdf7578bf2ee6e7"
+    },
+    {
+      "path": "doobr/storage/migrations/0013_rm04_authority.up.sql",
+      "blob_sha": "844c55eaa14202a6845bb02385cc16b4693dd16d"
+    },
+    {
+      "path": "doobr/storage/migrations/0014_rm05_integrity.up.sql",
+      "blob_sha": "f667deff120c5928c5d2663d7d7977237dd4ad75"
+    },
+    {
+      "path": "doobr/storage/migrations/0015_rm06_compliance.up.sql",
+      "blob_sha": "182d48ab0918603bb7825ddc583c840aa9f831ba"
+    },
+    {
+      "path": "doobr/storage/migrations/0016_rm07_financial.up.sql",
+      "blob_sha": "3005c65859cd8b2e956083b49fa1f3017701d9e3"
+    },
+    {
+      "path": "doobr/storage/migrations/0017_rm10_arbitration.up.sql",
+      "blob_sha": "bb5d934f56d6f9ef9a69d01551a97e9ebadf2e2a"
+    },
+    {
+      "path": "doobr/storage/migrations/0018_rm11_privacy.up.sql",
+      "blob_sha": "00af91e99555334f2b1a41b254fe8c583480c4cb"
+    },
+    {
+      "path": "doobr/storage/migrations/0019_rm14_native_nonces.up.sql",
+      "blob_sha": "389b8212bf76d5f08ba875620208ca5bd75ad76d"
+    },
+    {
+      "path": "doobr/storage/persistence.py",
+      "blob_sha": "1010da68a7ad99fd3ca0b65d577f2700f99dc202"
+    },
+    {
+      "path": "doobr/storage/roles.sql",
+      "blob_sha": "4a88b81ece5b4fbaacecae9abfb2f2bed9102bb5"
+    },
+    {
+      "path": "doobr/storage/staging/001_isolated_schema_roles.sql",
+      "blob_sha": "395b0da3b1eeabf0db683f2bcd80d43cb4036bca"
+    },
+    {
+      "path": "doobr/storage/staging/002_replay_receipts.sql",
+      "blob_sha": "2de2b7a0dd074ac7e5aee9661b06749098397237"
+    },
+    {
+      "path": "doobr/storage/tests/console_cases_rls.sql",
+      "blob_sha": "1b6f75178d53f50a94c17a68035adfb54ad1cced"
+    },
+    {
+      "path": "doobr/storage/tests/financial_fixture.py",
+      "blob_sha": "5ab41c3b6c2e913b802a83cc57031190ef1283ed"
+    },
+    {
+      "path": "doobr/storage/tests/lifecycle_fixture.py",
+      "blob_sha": "3efcdda883d67b1884593f1f890a27666ca8b4f2"
+    },
+    {
+      "path": "doobr/storage/tests/r02_1_rls.sql",
+      "blob_sha": "4e6ae36dbd3b13bc712a62f7a55b657bc692456f"
+    },
+    {
+      "path": "doobr/storage/tests/r02_2_rls.sql",
+      "blob_sha": "4a7df10c717f7a4585ec4224dd0e75e64e24616c"
+    },
+    {
+      "path": "doobr/storage/tests/r02_3_rls.sql",
+      "blob_sha": "dab29ff7df7a970c9da3f6fbb34a2a253c24fe94"
+    },
+    {
+      "path": "doobr/storage/tests/r02_4_rls.sql",
+      "blob_sha": "bfe5b5c80f7f4f85a78a78168cb2e3ae45def171"
+    },
+    {
+      "path": "doobr/storage/tests/r02_5_geofence_rls.sql",
+      "blob_sha": "97c6f6432e371b4f7eab6b1c2ec955fe60d4c0c5"
+    },
+    {
+      "path": "doobr/storage/tests/test_admission.py",
+      "blob_sha": "a46347000fb2ce67e42be5dc0e6ac8ae47456756"
+    },
+    {
+      "path": "doobr/storage/tests/test_auth.py",
+      "blob_sha": "ab55fb6d05af6e81dc96adb91e92c1a2c48db8e0"
+    },
+    {
+      "path": "doobr/storage/tests/test_authority_clients.py",
+      "blob_sha": "d7ca280563d956adc3fc67d44a645224f3c8e4a0"
+    },
+    {
+      "path": "doobr/storage/tests/test_canonical_routing.py",
+      "blob_sha": "9a3140c93ca99fb175b52910aab3adbc4bf01c82"
+    },
+    {
+      "path": "doobr/storage/tests/test_compliance_discovery_adapter.py",
+      "blob_sha": "7f5cafbdb3dc11a1f5e0abfb5de46da4a007ca2a"
+    },
+    {
+      "path": "doobr/storage/tests/test_console_cases.py",
+      "blob_sha": "cc11796eb77d6cb66bd0087be9bef053cf21a789"
+    },
+    {
+      "path": "doobr/storage/tests/test_consumer_view.py",
+      "blob_sha": "9a06ee119504d4405bdcaf6aa3173b960f59b6ca"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier.py",
+      "blob_sha": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_journey.py",
+      "blob_sha": "d6c3473e14528f34cd513a82119c958f51288759"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_view.py",
+      "blob_sha": "20a435017b026a3a07010a5fd63fab9e2325bac9"
+    },
+    {
+      "path": "doobr/storage/tests/test_crypto.py",
+      "blob_sha": "ba3f851379ee602bf3cd4b85c1a7b01e92f2408b"
+    },
+    {
+      "path": "doobr/storage/tests/test_custody.py",
+      "blob_sha": "c4631d689218b23f661d82ef1f267a9e1795d2a0"
+    },
+    {
+      "path": "doobr/storage/tests/test_delivery_commitment.py",
+      "blob_sha": "9a02d878dd7f7878383d5dc4f83ee94b435d5c09"
+    },
+    {
+      "path": "doobr/storage/tests/test_dispatch.py",
+      "blob_sha": "c24e963626c8f0f772a9c224db745246b037c146"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_offline.py",
+      "blob_sha": "f5413d672f4213513ea31cb448c6ee7bf50d7e36"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_push.py",
+      "blob_sha": "ca8c16bdbd2192d12bb830b1950c6239a4306297"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_replay_api.py",
+      "blob_sha": "35bba1677d123bc2692eee10a032660ac95c2aa0"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_security.py",
+      "blob_sha": "2f22e986e7b064079fdc016960878210a279d8ed"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_staging.py",
+      "blob_sha": "d898c80d6dbddcf9b0cc3898a2c9c7754e18d5dc"
+    },
+    {
+      "path": "doobr/storage/tests/test_order_commands.py",
+      "blob_sha": "d89e0044b6a960ed5b602ae0b538485b6f24c942"
+    },
+    {
+      "path": "doobr/storage/tests/test_outbox.py",
+      "blob_sha": "1527b8243d035bc29d0b100c5fc106e7771dae32"
+    },
+    {
+      "path": "doobr/storage/tests/test_pay_receipt_adapter.py",
+      "blob_sha": "344354dcca4955241385a432e0835841f9b40a9a"
+    },
+    {
+      "path": "doobr/storage/tests/test_payment_conservation.py",
+      "blob_sha": "80104b0a44bc49212ed02848ebb4b38afa64a6f9"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_admission.py",
+      "blob_sha": "73151b18910a7a8aee1151410667f1177880144e"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_auth.py",
+      "blob_sha": "66ab79afab586d9e7e856fda16c9be155413f50d"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_custody.py",
+      "blob_sha": "a084c93328f06f65e03253a49ba1598f9b8421a8"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_dispatch.py",
+      "blob_sha": "69dc935d3da19c41246d0166fc49e41190d8d5d8"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_operations.py",
+      "blob_sha": "cecaf4fa2fa141fd3dad1414bdb7a45cf2fa981e"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_order_commands.py",
+      "blob_sha": "2822277de383b3a9eafefd09c062bdf711e9ab96"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_outbox.py",
+      "blob_sha": "6e282a6a82394a0899efe9219a3a501d38d07ae5"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_returns.py",
+      "blob_sha": "685a33a9a78f4372b5be380de3ff4766a9d28f26"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_tracking.py",
+      "blob_sha": "89023b52292a7aded6a62f888ff524a6457ade6c"
+    },
+    {
+      "path": "doobr/storage/tests/test_presence_service.py",
+      "blob_sha": "9f2a1c748fb1325cc5f0a80857f2af4fbf97d1c4"
+    },
+    {
+      "path": "doobr/storage/tests/test_private_api.py",
+      "blob_sha": "1fa8ebf42b7ef5821f8f16289606a7d91d22393e"
+    },
+    {
+      "path": "doobr/storage/tests/test_private_console.py",
+      "blob_sha": "98eb01803809eed6e42e3fe718ac06be8b5b3e9a"
+    },
+    {
+      "path": "doobr/storage/tests/test_provenance_adapter.py",
+      "blob_sha": "03529ae17a8b9a370cec1cb88e11af5697d106d4"
+    },
+    {
+      "path": "doobr/storage/tests/test_provider_registry_adapter.py",
+      "blob_sha": "876e00c15dca00eb93f42d074b90a0bd84e60e6f"
+    },
+    {
+      "path": "doobr/storage/tests/test_r04_10_protocol_security.py",
+      "blob_sha": "ff5bc824970675fc80806aeb1fd33be942e35bc5"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_1_authorization_threats.py",
+      "blob_sha": "60384c533fb91ac636cd8dbd4bdf501c6eed6540"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_2_privacy_retention.py",
+      "blob_sha": "7254fdc46878ebcabcce52ecbb5d73589843e57a"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_3_chaos.py",
+      "blob_sha": "97ecef3f07ed30ee5fafbb22230db9ab20ad3f3a"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_4_financial_finality.py",
+      "blob_sha": "b8f90fe7a6c9467cdf9be5243d7c6c37d5b45403"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_5_transition_authority.py",
+      "blob_sha": "02d5d38bda5f28bb023f166e584cbc7de7fb1252"
+    },
+    {
+      "path": "doobr/storage/tests/test_region_presence.py",
+      "blob_sha": "1d4189b85b425f59ff87be3d67cc41dcfa86f067"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer.py",
+      "blob_sha": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer_queue.py",
+      "blob_sha": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd"
+    },
+    {
+      "path": "doobr/storage/tests/test_returns.py",
+      "blob_sha": "e85aae35602cda6cfa4901a0864afb5c88e560c7"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm02_runtime.py",
+      "blob_sha": "ab9a2ab4dc16e9de7368c7211083998b6f78016d"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm03_persistence.py",
+      "blob_sha": "15f5e9c9684f56754d32586d3124a8596f3b3c50"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm04_authority.py",
+      "blob_sha": "846192415252d2c3b5a9e02ee14d7b5e354ed350"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm05_lifecycle.py",
+      "blob_sha": "2c3350e51d9834bd75367494601a9c9f903179a1"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm06_compliance.py",
+      "blob_sha": "5d03aab95ecadc6a8477b19c2efe2be6ffd73da6"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm07_financial.py",
+      "blob_sha": "9aba9f493647b3e9e4a1d6aac5d923b07a0717d9"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm08_discovery.py",
+      "blob_sha": "726213c69ed94b2079ffca738e81c50a0e401683"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_notifications.py",
+      "blob_sha": "0b55046d651d188704e7b89a73164c86822328f0"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_stale.py",
+      "blob_sha": "05337086a5e685e989909ec4fabf03bde5ab1efc"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm10_authority.py",
+      "blob_sha": "67f1b24f00fd7a4e2a235ced15e9a9bc5d4123b7"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm11_privacy.py",
+      "blob_sha": "7df3da877811a7f821d91d795bdfbeb1f14a221b"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm13_native.py",
+      "blob_sha": "cdb183918daa37cbb139149d224863253e9436a0"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm14_resilience.py",
+      "blob_sha": "ee5716f09d61979ce82213dcaa67adfdfc9f6485"
+    },
+    {
+      "path": "doobr/storage/tests/test_staging_schema.py",
+      "blob_sha": "ef04ae12765ea0580c3002eb696898a43afa030d"
+    },
+    {
+      "path": "doobr/storage/tests/test_tracking.py",
+      "blob_sha": "2a07fbef1aad354968d91c79f8a7a621faa66afa"
+    },
+    {
+      "path": "doobr/storage/tests/test_travel_card.py",
+      "blob_sha": "4653778f3269bb4fccff46dfa071d710b0684ed7"
+    },
+    {
+      "path": "doobr/storage/tests/test_wallet_consent.py",
+      "blob_sha": "0dd7537361de3fae734ef739ca058db46d27fdee"
+    },
+    {
+      "path": "doobr/tracking.py",
+      "blob_sha": "c0015084b668977869190c8d033f5226d3bf5887"
+    },
+    {
+      "path": "doobr/transition_authority.py",
+      "blob_sha": "5a1143613d77d761d8a1cb6e573b38a6ff39502d"
+    },
+    {
+      "path": "doobr/travel_card.py",
+      "blob_sha": "ad0d8edaa5f1028b22644ff992d2af0451ed34fd"
+    },
+    {
+      "path": "doobr/travel_maps_adapter.py",
+      "blob_sha": "5a05ed9f4e41a9e042aef49b1d38cf27d9ee10c4"
+    },
+    {
+      "path": "doobr/wallet_consent.py",
+      "blob_sha": "dfbdb79c66c53bbfb0eeae783a21cce918b2b83e"
+    },
+    {
+      "path": "mobile/doobr/android/app/build.gradle.kts",
+      "blob_sha": "2fea8170f7a88a21cd5048b5159f6bb0a3e5ba6c"
+    },
+    {
+      "path": "mobile/doobr/android/app/proguard-rules.pro",
+      "blob_sha": "b52ee87bf7cc25d58e1719c9f46500b0b1e09f4f"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/androidTest/java/org/integrated420/doobr/NativeIntegrationTest.kt",
+      "blob_sha": "c6be536892df2922c012ab8856e094965019eec3"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/AndroidManifest.xml",
+      "blob_sha": "0d86c3ce00810cc6405362972b7a0ca497fba0f0"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/MainActivity.kt",
+      "blob_sha": "f3e5b72928936ba6ce08721a9218c677a59e71e0"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/MobileSession.kt",
+      "blob_sha": "aa88c08994e8082bfeeff9e17754d2ae02e2cbed"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/NativePushService.kt",
+      "blob_sha": "a2873aafbe20752db5eb6776748e2d50b181a181"
+    },
+    {
+      "path": "mobile/doobr/android/build.gradle.kts",
+      "blob_sha": "d2e99b8f9c7d9024f43833194d57b2c44950d80b"
+    },
+    {
+      "path": "mobile/doobr/android/gradle.properties",
+      "blob_sha": "ba8d535e7b237f2d4ee19b03c1790aef14086588"
+    },
+    {
+      "path": "mobile/doobr/android/settings.gradle.kts",
+      "blob_sha": "2cc3c95a90d6239fb6d43ac0c4f69ff009fe54eb"
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBr.xcodeproj/project.pbxproj",
+      "blob_sha": "01e92eedc62b0a13c5b79351323c28ea00bf6f9c"
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBrApp.swift",
+      "blob_sha": "73cebb732dd8f423ccde154ef1d32277bdcb53fc"
+    },
+    {
+      "path": "mobile/doobr/ios/Info.plist",
+      "blob_sha": "00d6f3ab8a2d928f72b0fe3d8d21012709f7fac8"
+    },
+    {
+      "path": "mobile/doobr/ios/Simulator.entitlements",
+      "blob_sha": "2e44b15c758518140cfac3dffa5e804cd257146c"
+    },
+    {
+      "path": "web/doobr-private/client.mjs",
+      "blob_sha": "d9489d417dd03d014a0640fbecf71a89fd6c7634"
+    },
+    {
+      "path": "web/doobr-private/index.html",
+      "blob_sha": "2c48c94c7bf58d7dfce5b94b707435835bcbb127"
+    },
+    {
+      "path": "web/doobr-private/styles.css",
+      "blob_sha": "7c6c4acc7d98d5293e7f92517762712f092294a8"
+    },
+    {
+      "path": "web/doobr-private/test-client.mjs",
+      "blob_sha": "a9f16f58342087c88a6810a8a8c10008c71fd1bd"
+    }
+  ],
+  "runs": [
+    {
+      "run": 50982106021,
+      "job": 157392399903,
+      "candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
+      "conclusion": "success",
+      "passes": 32,
+      "path": "docs/audit/doobr-rm14-evidence/security-recovery-success-157392399903.txt",
+      "blob": "76c0dbca570cb15164ff04fe8a7d0ae719482ab4",
+      "original_log_line_ranges": [
+        [
+          604,
+          658
+        ]
+      ]
+    },
+    {
+      "run": 50982120034,
+      "job": 157392442822,
+      "candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm14-evidence/python-audit-success-157392442822.txt",
+      "blob": "ca5d5ae14e3b1c5912700b06d3691670f9bb92c1",
+      "original_log_line_ranges": [
+        [
+          341,
+          352
+        ]
+      ]
+    },
+    {
+      "run": 50982120034,
+      "job": 157392442324,
+      "candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
+      "conclusion": "failure",
+      "path": "docs/audit/doobr-rm14-evidence/initial-package-startup-failure-157392442324.txt",
+      "blob": "0eedf64f6333c5652139fb2fd97e43e950f9b3f6",
+      "original_log_line_ranges": [
+        [
+          478,
+          485
+        ],
+        [
+          519,
+          552
+        ]
+      ]
+    }
+  ],
+  "retained_evidence": {
+    "security_passes": 32,
+    "python_dependency_audit": "No known vulnerabilities found",
+    "original_runtime_blob": "e0bd0450bd4ba076720401127bc15fb9085e921e",
+    "original_package_workflow_blob": "51962aaf266828ed1987fe181f25ce67b61375cd",
+    "applicability": "Only canonical __main__ invocation, packaging retry scope and diagnostics, audit scripts and report changed. Imported runtime functions, security test and database sources, Python pins and mobile sources unchanged."
+  },
+  "pending": [
+    {
+      "run": 50982577657,
+      "job": 157393934652,
+      "scope": "Corrected container packaging and startup/monitoring/OS audit"
+    },
+    {
+      "run": 50982404490,
+      "job": 157393368661,
+      "scope": "Android dependency graph only, no assembly"
+    }
+  ]
+}

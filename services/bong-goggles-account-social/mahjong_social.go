@@ -43,6 +43,7 @@ func(s *Store)ReadyMahjongSocial(ctx context.Context)error{
  FROM unnest(ARRAY['bg_account_social.mahjong_abandon_votes','bg_account_social.mahjong_abandoned','bg_account_social.mahjong_rematches']) AS x(t))`).Scan(&ok)
  if e!=nil{return e};if !ok{return ErrUnavailable};return nil
 }
+func mjSocialMember(ctx context.Context,tx *sql.Tx,viewer,id string)error{var yes bool;if e:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_seats WHERE match_id=$1 AND subject=$2)",id,viewer).Scan(&yes);e!=nil{return e};if !yes{return ErrNotFound};return nil}
 func mjAbandoned(ctx context.Context,tx *sql.Tx,id string)(bool,error){
  var yes bool;e:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_abandoned WHERE match_id=$1)",id).Scan(&yes);return yes,e
 }
@@ -61,7 +62,7 @@ func(s *MahjongMatches) RoomPeople(ctx context.Context,viewer,room string,avatar
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
  var game,status string
  e=tx.QueryRowContext(ctx,"SELECT game_id,status FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",room).Scan(&game,&status)
- if errors.Is(e,sql.ErrNoRows)||game!="mahjong"||status=="cancelled"{return nil,ErrNotFound};if e!=nil{return nil,e}
+ if errors.Is(e,sql.ErrNoRows){return nil,ErrNotFound};if e!=nil{return nil,e};if game!="mahjong"||status=="cancelled"{return nil,ErrNotFound}
  if e=classicChatAuthorize(ctx,tx,viewer,room);e!=nil{return nil,e}
  if avatar>0{if _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.mahjong_room_avatars(room_id,subject,avatar) VALUES($1,$2,$3)
  ON CONFLICT(room_id,subject) DO UPDATE SET avatar=EXCLUDED.avatar`,room,viewer,avatar);e!=nil{return nil,e}}
@@ -81,6 +82,7 @@ func(s *MahjongMatches) SocialHistory(ctx context.Context,viewer,id string)(Mahj
  e=tx.QueryRowContext(ctx,"SELECT room_id FROM bg_account_social.mahjong_rematches WHERE source_match_id=$1",id).Scan(&out.RematchRoom);if e!=nil&&!errors.Is(e,sql.ErrNoRows){return out,e}
  return out,nil
 }
+func mjSpecialID(id string)bool{switch id{case "seven-pairs","little-three-dragons","three-great-scholars","little-four-winds","great-four-winds","all-honours","all-terminals","jade-dragon","ruby-dragon","pearl-dragon","hidden-treasure","nine-gates","four-kongs","thirteen-orphans","heavenly-hand","earthly-hand","great-flowers","green-goddess":return true};return false}
 func mjCountHistory(stats *MahjongStatistics,h MahjongSocialHistory,seat int){
  if h.Status=="abandoned"{stats.Abandoned++;return};if h.Status!="complete"{return}
  stats.Completed++;if len(h.Scores)==4&&seat>=0&&seat<4{
@@ -89,8 +91,8 @@ func mjCountHistory(stats *MahjongStatistics,h MahjongSocialHistory,seat int){
   if h.Scores[seat]<top{stats.Losses++}else if ties>1{stats.Draws++}else{stats.Wins++}
  }
  for _,hand:=range h.Hands{if hand.Winner==nil{stats.HandDraws++;continue};if *hand.Winner!=seat{continue};stats.HandWins++
-  if len(hand.Explanation.MatchedLimits)>0{stats.SpecialHands++}
-  for _,x:=range hand.Explanation.MatchedLimits{stats.SpecialCounts[x.ID]++;if x.ID=="green-goddess"{stats.GreenGoddess++}}
+  special:=map[string]bool{};for _,x:=range hand.Explanation.MatchedLimits{special[x.ID]=true};for _,x:=range hand.Explanation.Awards{if mjSpecialID(x.ID){special[x.ID]=true}}
+  if len(special)>0{stats.SpecialHands++};for id:=range special{stats.SpecialCounts[id]++;if id=="green-goddess"{stats.GreenGoddess++}}
  }
 }
 func(s *MahjongMatches) Statistics(ctx context.Context,viewer string)(MahjongStatistics,error){
@@ -109,7 +111,7 @@ func(s *MahjongMatches) Statistics(ctx context.Context,viewer string)(MahjongSta
 func(s *MahjongMatches) Abandon(ctx context.Context,viewer,id string)(MahjongSocialHistory,error){
  var out MahjongSocialHistory;if !uuid.MatchString(viewer)||!uuid.MatchString(id){return out,ErrInvalid}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return out,e};defer tx.Rollback()
- r,e:=mjRead(ctx,tx,id);if e!=nil{return out,e};if mjSeat(r,viewer)<0{return out,ErrNotFound}
+ if e=mjSocialMember(ctx,tx,viewer,id);e!=nil{return out,e};r,e:=mjRead(ctx,tx,id);if e!=nil{return out,e};if mjSeat(r,viewer)<0{return out,ErrNotFound}
  stopped,e:=mjAbandoned(ctx,tx,id);if e!=nil{return out,e};if stopped{tx.Rollback();return s.SocialHistory(ctx,viewer,id)};if r.phase=="complete"{return out,ErrConflict}
  if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.mahjong_abandon_votes(match_id,subject) VALUES($1,$2) ON CONFLICT DO NOTHING",id,viewer);e!=nil{return out,e}
  var all bool
@@ -124,7 +126,7 @@ func(s *MahjongMatches) Abandon(ctx context.Context,viewer,id string)(MahjongSoc
 func(s *MahjongMatches) Rematch(ctx context.Context,viewer,id,requestID string)(ClassicRoomView,error){
  var out ClassicRoomView;if !uuid.MatchString(viewer)||!uuid.MatchString(id)||!uuid.MatchString(requestID){return out,ErrInvalid}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return out,e};defer tx.Rollback()
- r,e:=mjRead(ctx,tx,id);if e!=nil{return out,e};index:=mjSeat(r,viewer);if index<0{return out,ErrNotFound}
+ if e=mjSocialMember(ctx,tx,viewer,id);e!=nil{return out,e};r,e:=mjRead(ctx,tx,id);if e!=nil{return out,e};index:=mjSeat(r,viewer);if index<0{return out,ErrNotFound}
  stopped,e:=mjAbandoned(ctx,tx,id);if e!=nil{return out,e};if r.phase!="complete"&&!stopped{return out,ErrConflict}
  var prior,source string
  e=tx.QueryRowContext(ctx,"SELECT room_id,source_match_id FROM bg_account_social.mahjong_rematches WHERE actor=$1 AND request_id=$2",viewer,requestID).Scan(&prior,&source)
@@ -147,6 +149,7 @@ func(s *MahjongMatches) Rematch(ctx context.Context,viewer,id,requestID string)(
 }
 func(h *Handler) mahjongSocialHTTP(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string,p []string)bool{
  s:=h.Mahjong
+ if len(p)==1&&p[0]=="rooms"&&r.Method=="GET"{v,e:=(&ClassicRooms{Store:s.Store}).ListMahjong(ctx,viewer);if e!=nil{classicRoomError(w,e)}else{writeJSON(w,200,map[string]any{"rooms":v})};return true}
  if len(p)==1&&p[0]=="statistics"&&r.Method=="GET"{v,e:=s.Statistics(ctx,viewer);if e!=nil{classicRoomError(w,e)}else{writeJSON(w,200,map[string]any{"statistics":v})};return true}
  if len(p)==3&&p[0]=="rooms"&&uuid.MatchString(p[1])&&p[2]=="people"{
   avatar:=0;if r.Method=="POST"{var x struct{Avatar int `json:"avatar"`};if strictJSON(r,&x)!=nil||x.Avatar<1||x.Avatar>16{deny(w,400);return true};avatar=x.Avatar}else if r.Method!="GET"{deny(w,405);return true}

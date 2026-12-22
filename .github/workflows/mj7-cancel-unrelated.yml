@@ -1,0 +1,27 @@
+name: MJ-7 cancel unrelated CCC run only
+on:
+  push:
+    branches: [feat/mahjong-mj7-social]
+    paths: ['.github/workflows/mj7-cancel-unrelated.yml']
+permissions:
+  actions: write
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Cancel only the confirmed unrelated CCC run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/51141454633"
+          gh api "$endpoint" --jq '{id,name,head_sha,status,conclusion}'
+          test "$(gh api "$endpoint" --jq .head_sha)" = "74ef175ee71e10d246d9b602a8ab5000d1fac62b"
+          test "$(gh api "$endpoint" --jq .path)" = ".github/workflows/ccc-account-multiplayer.yml"
+          if [ "$(gh api "$endpoint" --jq .status)" != completed ]; then
+            gh api --method POST "$endpoint/cancel" --silent || {
+              test "$(gh api "$endpoint" --jq .status)" = completed
+            }
+          fi
+          gh api "$endpoint" --jq '{id,name,status,conclusion}'

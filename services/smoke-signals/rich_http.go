@@ -14,7 +14,7 @@ func(h *Handler) serveRich(w http.ResponseWriter,r *http.Request,path string){
  if err!=nil{signalError(w,err);return};if handled{return}
  field:="content";shaField:="content_sha";if action=="thumbnail"{field="thumbnail";shaField="thumbnail_sha"}
  var body []byte;var mime,sha string
- e=h.db.QueryRowContext(ctx,"SELECT u."+field+",u.mime,u."+shaField+" FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE u.id=$1 AND u.content IS NOT NULL AND "+richVisible,id,viewer).Scan(&body,&mime,&sha)
+ e=h.db.QueryRowContext(ctx,"SELECT u."+field+",u.mime,u."+shaField+" FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE u.id=$1 AND u.content IS NOT NULL AND NOT EXISTS(SELECT 1 FROM smoke_signals.canonical_media j WHERE j.upload_id=u.id) AND "+richVisible,id,viewer).Scan(&body,&mime,&sha)
  if e!=nil{signalError(w,e);return}
  if digestBytes(body)!=sha{deny(w,503);return}
  if action=="thumbnail"||mime=="image/jpeg"{mime="image/png"}else if mime=="video/mp4"&&isWebM(body){mime="video/webm"}

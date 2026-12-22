@@ -1,33 +1,64 @@
-name: SS-07 canonical lifecycle and actor boundary only
+name: SS-07 authenticated canonical lifecycle only
 on:
   push:
     branches: ['qualification/ss07-media-adapter-correction']
-    paths: ['execution/storage/media_*.go','media/storage/canonical_video*.go','media/api/smoke_signals_actor*.go','services/smoke-signals/canonical_media_actor.go','.github/workflows/ss07-media-adapter-correction.yml']
+    paths:
+      - 'services/smoke-signals/**'
+      - 'services/420id/ss07_canonical_integration_test.go'
+      - 'media/security/https_media_session.go'
+      - 'media/storage/canonical_video.go'
+      - 'execution/storage/ss07_fixture_transport.go'
+      - '.github/workflows/ss07-media-adapter-correction.yml'
 permissions:
   contents: read
 jobs:
-  canonical:
+  lifecycle:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache: false
-      - name: Qualify changed provider, Media and actor boundaries only
+      - name: Install necessary video and scanner tools
         run: |
           set -euo pipefail
-          e="$RUNNER_TEMP/ss07-lifecycle-evidence"
-          mkdir -p "$e"
-          go test ./execution/storage -run '^TestSS07CanonicalProviderTransport$' -count=1 -v | tee "$e/provider.txt"
-          go test ./media/api -run '^TestSS07SmokeSignalsActorBinding$' -count=1 -v | tee "$e/binding.txt"
-          go test ./media/storage -run '^TestSS07CanonicalVideoRequiresVerifiedMediaActor$' -count=1 -v | tee "$e/media.txt"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss07-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss07-test.ndb" >> "$GITHUB_ENV"
+      - name: Qualify actual local authenticated canonical lifecycle
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/ss07-canonical-http"; mkdir -p "$e"
+          go test -tags 'account420_integration ss07_canonical_fixture' -count=1 -v -timeout 5m ./services/420id -run '^TestSS07ActualCanonicalHTTP$' | tee "$e/canonical-http.txt"
+      - name: Qualify directly affected publishing and rich media regressions
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/ss07-canonical-http"
+          go test -tags ss04_integration -count=1 -v -timeout 5m ./services/smoke-signals -run '^(TestSS04RestrictedRuntimeGrants|TestSS04PostgreSQLPublicationsAndVisibility|TestSS07RichLifecycle|TestSS07IntegrityAndRetention)$' | tee "$e/regressions.txt"
+          go test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSS07ActualRichHTTP$' | tee "$e/rich-http.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
           git rev-parse HEAD > "$e/source.txt"
-          (cd "$e" && sha256sum provider.txt binding.txt media.txt source.txt > SHA256SUMS)
+          (cd "$e" && sha256sum canonical-http.txt regressions.txt rich-http.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: ss07-canonical-lifecycle-evidence
-          path: ${{ runner.temp }}/ss07-lifecycle-evidence
+          name: ss07-canonical-http-evidence
+          path: ${{ runner.temp }}/ss07-canonical-http
           if-no-files-found: error

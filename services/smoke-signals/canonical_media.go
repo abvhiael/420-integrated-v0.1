@@ -110,7 +110,7 @@ func(h *Handler) canonicalOperation(ctx context.Context,actor,id,action string)(
   a:=t.Draft
   if t.Driver==nil||len(t.Identity)!=64||a.ID!=id||!strings.EqualFold(a.OwnerRef,claims.Wallet)||a.Object.ShardRoot!=sha||a.Object.SizeBytes!=uint64(len(body))||a.Object.ShardIndex!=0||a.Visibility!=media.VisibilityPublic||a.MimeType!=mime||a.ProvenanceRef!="0x"+sha||a.State!=media.StateDraft||a.Revision!=1{return empty,nil,ErrSignalConflict}
   prepared,plan,e:=t.Driver.Prepare(ctx,a,"ss07:"+id);if e!=nil{return empty,nil,e}
-  if !sameCanonicalAsset(a,prepared)||prepared.State!=media.StatePrepared||prepared.Revision!=2||plan.Object!=a.Object||plan.IdempotencyKey!="ss07:"+id||plan.UploadID==""||prepared.UploadID!=plan.UploadID||plan.Endpoint!=""{return empty,nil,ErrSignalConflict}
+  if !sameCanonicalAsset(a,prepared)||prepared.State!=media.StatePrepared||prepared.Revision!=2||plan.Version!=sdk.APIVersion||plan.Object!=a.Object||plan.IdempotencyKey!="ss07:"+id||plan.UploadID==""||prepared.UploadID!=plan.UploadID||prepared.ProviderID!=plan.ProviderID||prepared.NodeID!=plan.NodeID||prepared.ServiceID!=plan.ServiceID||plan.ProviderID==""||plan.NodeID==""||plan.ServiceID==""||plan.Preconditions.CommitmentID!=a.Object.CommitmentID||plan.Preconditions.AgreementID==""||plan.Preconditions.CapacityReservationID==""||plan.Endpoint!=""{return empty,nil,ErrSignalConflict}
   aa,e:=json.Marshal(prepared);if e!=nil{return empty,nil,e};pp,e:=json.Marshal(plan);if e!=nil{return empty,nil,e}
   if _,e=tx.ExecContext(ctx,"INSERT INTO smoke_signals.canonical_media(upload_id,publication_id,subject,target_hash,asset,plan,stage) VALUES($1,$2,$3,$4,$5,$6,'PREPARED')",id,pub,actor,t.Identity,string(aa),string(pp));e!=nil{return empty,nil,e}
   return prepared,nil,tx.Commit()
@@ -188,7 +188,7 @@ func(h *Handler) canonicalProjection(w http.ResponseWriter,r *http.Request,viewe
  mime:=j.Asset.MimeType
  if action=="thumbnail"{
   var sha string
-  e=h.db.QueryRowContext(ctx,"SELECT thumbnail,thumbnail_sha FROM smoke_signals.rich_uploads WHERE id=$1",id).Scan(&body,&sha);if e!=nil{return true,e};if digestBytes(body)!=sha{return true,ErrSignalConflict};mime="image/png"
+  e=h.db.QueryRowContext(ctx,"SELECT u.thumbnail,u.thumbnail_sha FROM smoke_signals.rich_uploads u JOIN smoke_signals.canonical_media j ON j.upload_id=u.id JOIN smoke_signals.publications p ON p.id=j.publication_id WHERE j.upload_id=$1 AND j.stage='READY' AND NOT j.withdrawn AND p.state='published' AND p.audience='public' AND "+richVisible,id,viewer).Scan(&body,&sha);if e!=nil{return true,e};if digestBytes(body)!=sha{return true,ErrSignalConflict};mime="image/png"
  }
  w.Header().Set("Content-Type",mime);w.Header().Set("Cross-Origin-Resource-Policy","same-origin");w.Header().Set("Content-Disposition","inline")
  http.ServeContent(w,r,"media",time.Time{},bytes.NewReader(body));return true,nil

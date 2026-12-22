@@ -1,6 +1,6 @@
 {
   "phase": "SS-12",
-  "status": "partial: collaboration qualification pending",
+  "status": "four qualification jobs passed; no operational deployment or live campaign invitation acceptance claimed",
   "encoding": "base64 of original GitHub Actions zip bytes",
   "artifacts": [
     {
@@ -23,6 +23,13 @@
       "file": "ss12-browser.zip.b64",
       "source": "b12626886eff94a99f1fff0c90feefa532ee8d9b",
       "decodedSHA256": "a20b2fe84d52cd1de634036d5bbb0e04997d1e17e0bf3567605fef46c6e292c5"
+    },
+    {
+      "artifactId": "17599965670",
+      "runId": "51180094849",
+      "file": "ss12-collaboration.zip.b64",
+      "source": "568c6698f7abc5d5cee0e3805ff4b6fa5dcb69e2",
+      "decodedSHA256": "2b7be44743f7050fcd155f40519afe4bd6e40976f5bf3d50d79a9a42a8882a90"
     }
   ]
 }

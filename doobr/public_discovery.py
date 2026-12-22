@@ -13,7 +13,8 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 from .auth import Denied
-from .signed_authority import KeyInventory,SignedClaims,canonical,load_small,parse,require,uid,opaque
+from .signed_authority import canonical,load_small,parse,require,uid,opaque,b64
+from .compliance_policy import ComplianceTrust
 from .canonical_identity_clients import HTTPSJSON
 
 REGION="ca-bc-vancouver"
@@ -27,19 +28,28 @@ def ident(x):return isinstance(x,str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}",x
 def digest(x):return isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) is not None
 
 class RegionalApproval:
-    def __init__(self,claims,transport,issuer):
-        self.claims,self.transport,self.issuer=claims,transport,issuer
+    def __init__(self,trust,transport,issuer,clock=now):
+        self.trust,self.transport,self.issuer,self.clock=trust,transport,issuer,clock
     def current(self,*,tenant,region,place,at):
         request={"tenant_id":tenant,"private_region_id":region,"region_id":REGION,
                  "location_place_id":place,"operation":"public-regional-presence-v2","challenge":secrets.token_hex(32)}
         response=self.transport.request(request)
-        require(set(response)=={"signed_decision"})
-        p=self.claims.verify(response["signed_decision"],"regional-discovery",at)
-        require(p["iss"]==self.issuer and p.get("request")==request and p.get("outcome")=="ALLOW" and
-                p.get("revoked") is False and p.get("public_discovery") is True and
-                p.get("location_precision")=="APPROXIMATE_AREA" and digest(p.get("policy_digest")) and
-                type(p.get("anonymity_floor")) is int and MIN_COHORT<=p["anonymity_floor"]<=1000 and
-                p["exp"]-p["iat"]<=30)
+        require(set(response)=={"payload","signature"})
+        raw=b64(response["payload"]);sig=b64(response["signature"])
+        require(len(raw)<=4096 and len(sig)==64)
+        p=parse(raw);end=self.clock()
+        require(set(p)=={"schema","issuer","key_id","request","outcome","revoked","public_discovery",
+                         "location_precision","policy_digest","anonymity_floor","issued_at","expires_at"} and
+                p["schema"]=="420compliance-doobr-regional-approval/v1" and p["issuer"]==self.issuer and ident(p["key_id"]) and
+                p["request"]==request and p["outcome"]=="ALLOW" and p["revoked"] is False and p["public_discovery"] is True and
+                p["location_precision"]=="APPROXIMATE_AREA" and digest(p["policy_digest"]) and
+                type(p["anonymity_floor"]) is int and MIN_COHORT<=p["anonymity_floor"]<=1000 and
+                type(p["issued_at"]) is int and type(p["expires_at"]) is int and
+                p["issued_at"]<=end.timestamp()<p["expires_at"] and 0<p["expires_at"]-p["issued_at"]<=30 and
+                end>=at and end.timestamp()-at.timestamp()<=5)
+        key,retire=self.trust.key(p["issuer"],p["key_id"],end)
+        require(p["expires_at"]<=retire)
+        key.verify(sig,raw)
         return p
 
 class Publisher:
@@ -56,11 +66,11 @@ class Publisher:
             approval=self.approval.current(tenant=self.tenant,region=self.region,place=self.place,at=at)
             with self.connect() as db,db.transaction(),db.cursor() as c:
                 c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(self.tenant,))
-                c.execute("""SELECT r.country_code,r.province_code,r.municipality_ref,l.suspended
+                c.execute("""SELECT r.country_code,r.province_code,r.municipality_ref,l.suspended,l.compliance_mode
                      FROM doobr_private.service_regions r JOIN doobr_private.lifecycle_control l USING(tenant_id)
                      WHERE r.tenant_id=%s AND r.region_id=%s""",(self.tenant,self.region))
                 row=c.fetchone()
-                require(row==("CA","BC","Vancouver",False),"unapproved or suspended region")
+                require(row==("CA","BC","Vancouver",False,"VERIFIED"),"unapproved or suspended region")
                 # No identity, address, geometry, exact location, order or
                 # capacity value leaves the query. Only positive eligible
                 # supply contributes; below the floor we publish UNKNOWN.
@@ -73,10 +83,10 @@ class Publisher:
                      (self.tenant,self.region,at,at,at,at,at))
                 count,expiry=c.fetchone()
             end=self.clock();issued=int(end.timestamp())
-            require(end>=at and end.timestamp()<approval["exp"] and end.timestamp()-at.timestamp()<=5)
+            require(end>=at and end.timestamp()<approval["expires_at"] and end.timestamp()-at.timestamp()<=5)
             # Round down to a common 30-second expiry boundary. Never extend
             # beyond any contributing eligibility or signed approval expiry.
-            expires=min(approval["exp"],(issued//TTL+1)*TTL)
+            expires=min(approval["expires_at"],(issued//TTL+1)*TTL)
             state="UNKNOWN"
             if count>=approval["anonymity_floor"] and expiry and expiry>end:
                 expires=min(expires,int(expiry.timestamp()))
@@ -96,8 +106,9 @@ def configured_publisher(path,connect,tenant):
     require(set(cfg)=={"schema","tenant_id","private_region_id","location_place_id","issuer","keys","policy_endpoint","credential_file","publisher_seed_file"}
             and cfg["schema"]=="doobr-public-discovery-configuration/v2" and cfg["tenant_id"]==tenant)
     secret=load_small(cfg["credential_file"],4096).decode("ascii").strip();opaque(secret,4096)
-    keys=KeyInventory(**cfg["keys"],issuers={"regional-discovery":cfg["issuer"]})
-    approval=RegionalApproval(SignedClaims(keys,max_lifetime=30),
+    keys=ComplianceTrust(**cfg["keys"])
+    require(cfg["policy_endpoint"].endswith("/api/v1/doobr/regional-approval"))
+    approval=RegionalApproval(keys,
         HTTPSJSON(cfg["policy_endpoint"],authorization="Bearer "+secret,limit=32768),cfg["issuer"])
     path=Path(cfg["publisher_seed_file"])
     require(path.is_file() and path.stat().st_mode&0o077==0,"publisher seed must be private")

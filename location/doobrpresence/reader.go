@@ -80,7 +80,7 @@ type Places interface{Places(context.Context)(uikit.View,error)}
 type Reader struct{ endpoint,place,keyFile,keyHash string; http *http.Client; locations Places; clock func()time.Time }
 func endpoint(s string)bool{
  u,e:=url.Parse(s)
- return e==nil&&u!=nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.RawQuery==""&&u.Fragment==""&&u.RawPath==""&&(u.Path==""||u.Path=="/")&&!strings.Contains(s,"\\")
+ return e==nil&&u!=nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.RawQuery==""&&!u.ForceQuery&&u.Fragment==""&&u.RawPath==""&&u.Opaque==""&&(u.Path==""||u.Path=="/")&&!strings.Contains(s,"\\")
 }
 func New(base,place,keyFile,keyHash string,client *http.Client,locations Places,clock func()time.Time)(*Reader,error){
  if !endpoint(base)||!id.MatchString(place)||keyFile==""||!digest.MatchString(keyHash)||locations==nil||clock==nil||client==nil{return nil,ErrUnavailable}

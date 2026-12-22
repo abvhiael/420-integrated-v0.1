@@ -90,12 +90,12 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
   mac:=hmac.New(sha256.New,cfg.SubjectKey);mac.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(mac.Sum(nil))
  }
  key:=link(subjectA,viewer);_ = link(subjectB,other)
- transact:=func(from,to,sig string,args ...string){t.Helper();v:=[]string{"send","--rpc-url",rpcURL,"--unlocked","--from",from,to,sig};cast(append(v,args...)...);cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")}
+ transact:=func(from,to,sig string,args ...string){t.Helper();v:=[]string{"send","--rpc-url",rpcURL,"--unlocked","--from",from,to,sig};cast(append(v,args...)...);cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45","0x0")}
  type campaignView struct{Creative ss.SponsoredCreative;Eligible,CanObserve,OptedIn bool;Funded,Reserved,Paid,Refunded,State string}
  type rewardView struct{ID,Account,Amount,State string}
  type stateView struct{Available bool;Items []campaignView;History []rewardView}
  state:=func(cookie *http.Cookie)stateView{t.Helper();var v stateView;raw:=get(path,cookie,200).Body.String();if strings.Contains(raw,subjectA)||strings.Contains(raw,subjectB)||strings.Contains(raw,key){t.Fatal("private identity leak")};if e=json.Unmarshal([]byte(raw),&v);e!=nil||!v.Available{t.Fatal("canonical discovery",e,raw)};return v}
- cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")
+ cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45","0x0")
  if v:=state(a);len(v.Items)!=0{t.Fatal("unadmitted creative shown")}
  // Independent operator admission binds the shared stable subject commitment,
  // not a campaign-supplied or browser-supplied identity.
@@ -143,7 +143,7 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
  // Actual submitted unsigned-intent calldata is executed by the authorized
  // local Wallet account, never by the app or an in-memory fake reward ledger.
  cast("send","--rpc-url",rpcURL,"--unlocked","--from",operator,plan.To,"--data",plan.Data)
- cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")
+ cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45","0x0")
  v=state(a);if len(v.History)!=1||v.History[0].State!="reserved"||v.History[0].Account!=viewer||v.History[0].Amount!="10000000000000000"||v.Items[0].Reserved!="10000000000000000"||v.Items[0].CanObserve{t.Fatal("atomic canonical reserve",v)}
  if v:=state(b);len(v.History)!=0{t.Fatal("private reward history leak",v)}
  reward:=v.History[0].ID

@@ -89,3 +89,43 @@ BEGIN
  END LOOP;
 END $$;
 REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC;
+
+-- Bind each payload mutation to its durable receipt in the same transaction.
+CREATE FUNCTION doobr_private.rm11_payload_digest(row_data jsonb, kind text) RETURNS text
+ LANGUAGE sql IMMUTABLE SET search_path=pg_catalog AS $$
+ SELECT encode(sha256(convert_to((CASE kind
+ WHEN 'DELIVERY' THEN jsonb_build_array(row_data->'address_ciphertext',row_data->'address_key_version',
+  row_data->'recipient_ciphertext',row_data->'recipient_key_version',row_data->'location_ciphertext',row_data->'location_key_version')
+ WHEN 'CUSTODY' THEN jsonb_build_array(row_data->'evidence_ciphertext',row_data->'key_version')
+ WHEN 'LOCATION' THEN jsonb_build_array(row_data->'ciphertext',row_data->'key_version')
+ WHEN 'RETURN' THEN jsonb_build_array(row_data->'proof_ciphertext',row_data->'key_version')
+ END)::text,'UTF8')),'hex')
+$$;
+CREATE FUNCTION doobr_private.rm11_receipt_guard() RETURNS trigger
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,doobr_private AS $$
+DECLARE kind text; ref text; before_hash text; after_hash text; op text;
+BEGIN
+ kind:=CASE TG_TABLE_NAME WHEN 'private_delivery_data' THEN 'DELIVERY' WHEN 'custody_evidence' THEN 'CUSTODY'
+       WHEN 'location_samples' THEN 'LOCATION' ELSE 'RETURN' END;
+ ref:=CASE kind WHEN 'DELIVERY' THEN OLD.order_id::text
+  WHEN 'CUSTODY' THEN to_jsonb(OLD)->>'evidence_id' WHEN 'LOCATION' THEN to_jsonb(OLD)->>'sequence'
+  ELSE to_jsonb(OLD)->>'event_id' END;
+ before_hash:=doobr_private.rm11_payload_digest(to_jsonb(OLD),kind);
+ after_hash:=doobr_private.rm11_payload_digest(to_jsonb(NEW),kind);
+ IF before_hash=after_hash THEN RETURN NEW; END IF;
+ op:=CASE WHEN NEW.erased_at IS NOT NULL THEN 'ERASE' ELSE 'ROTATE' END;
+ IF NOT EXISTS(SELECT 1 FROM doobr_private.privacy_actions a WHERE a.tenant_id=NEW.tenant_id AND a.order_id=NEW.order_id
+  AND a.object_kind=kind AND a.object_ref=ref AND a.action=op AND a.before_digest=before_hash AND a.after_digest=after_hash
+  AND a.recorded_at>=transaction_timestamp()) THEN
+  RAISE EXCEPTION 'matching private data mutation receipt absent';
+ END IF;
+ RETURN NEW;
+END $$;
+DO $$
+DECLARE t text;
+BEGIN
+ FOREACH t IN ARRAY ARRAY['private_delivery_data','custody_evidence','location_samples','return_events'] LOOP
+  EXECUTE format('CREATE CONSTRAINT TRIGGER rm11_receipt_guard AFTER UPDATE ON doobr_private.%I DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION doobr_private.rm11_receipt_guard()',t);
+ END LOOP;
+END $$;
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC;

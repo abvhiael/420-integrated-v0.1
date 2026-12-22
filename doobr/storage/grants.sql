@@ -70,3 +70,4 @@ GRANT UPDATE (proof_ciphertext,key_version,erased_at) ON doobr_private.return_ev
 GRANT INSERT ON doobr_private.privacy_actions TO doobr_privacy_writer;
 GRANT SELECT ON doobr_private.privacy_actions TO doobr_readonly;
 GRANT EXECUTE ON FUNCTION doobr_private.rm11_envelope(bytea,text) TO doobr_runtime,doobr_privacy_writer;
+GRANT EXECUTE ON FUNCTION doobr_private.rm11_payload_digest(jsonb,text) TO doobr_privacy_writer;

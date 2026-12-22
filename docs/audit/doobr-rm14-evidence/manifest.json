@@ -1147,6 +1147,9 @@
     "image_layers": 13,
     "source_pins": 197,
     "logs": 8,
-    "qualification_reruns": 0
+    "qualification_reruns": 0,
+    "rejected_evidence_files": 14,
+    "repaired_ignored_logs": 2,
+    "repair_method": "Original archive independently rehashed; exact original file bytes and Git blob IDs verified, inserted directly into tree. Archival transfer staging uses git add -f on scoped evidence directory; no workflow rerun."
   }
 }

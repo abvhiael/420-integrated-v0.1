@@ -50,7 +50,7 @@ func (v CanonicalVideo) PrepareUpload(ctx context.Context,req storage420.UploadP
  if req.Version!=storage420.APIVersion||req.Object!=storage420.ObjectRef(v.Placement.Object)||req.Preconditions!=storage420.UploadPreconditions(v.Placement.Preconditions){return storage420.UploadPlan{},ErrDependencyMismatch}
  e,err:=v.Provider.Reader.VerifyMediaPlacement(ctx,v.Placement,false);if err!=nil{return storage420.UploadPlan{},err};if !v.whole(e){return storage420.UploadPlan{},ErrCanonicalNotReady}
  plan,err:=v.Provider.Prepare(ctx,v.Placement,req.IdempotencyKey);if err!=nil{return storage420.UploadPlan{},err}
- return storage420.UploadPlan(plan),nil
+ return storage420.UploadPlan{Version:plan.Version,UploadID:plan.UploadID,Object:storage420.ObjectRef(plan.Object),IdempotencyKey:plan.IdempotencyKey,Preconditions:storage420.UploadPreconditions(plan.Preconditions),ProviderID:plan.ProviderID,NodeID:plan.NodeID,ServiceID:plan.ServiceID,Endpoint:plan.Endpoint},nil
 }
 func (v CanonicalVideo) Retrieve(context.Context,storage420.RetrieveRequest)(storage420.RetrieveResult,error){return storage420.RetrieveResult{},ErrAccessDenied}
 func (v CanonicalVideo) Discover(context.Context,storage420.DiscoveryRequest)(storage420.DiscoveryResult,error){return storage420.DiscoveryResult{},ErrAccessDenied}
@@ -58,7 +58,7 @@ func (v CanonicalVideo) Status(context.Context)(storage420.ResourceStatus,error)
 func (v CanonicalVideo) Ingest(ctx context.Context,plan storage420.UploadPlan,body io.Reader)(UploadReceipt,error){
  if err:=v.authorize(ctx);err!=nil{return UploadReceipt{},err}
  e,err:=v.Provider.Reader.VerifyMediaPlacement(ctx,v.Placement,false);if err!=nil{return UploadReceipt{},err};if !v.whole(e){return UploadReceipt{},ErrCanonicalNotReady}
- r,err:=v.Provider.Ingest(ctx,v.Placement,provider.DeveloperUploadPlan(plan),body);if err!=nil{return UploadReceipt{},err}
+ r,err:=v.Provider.Ingest(ctx,v.Placement,provider.DeveloperUploadPlan{Version:plan.Version,UploadID:plan.UploadID,Object:provider.DeveloperObjectRef(plan.Object),IdempotencyKey:plan.IdempotencyKey,Preconditions:provider.DeveloperUploadPreconditions(plan.Preconditions),ProviderID:plan.ProviderID,NodeID:plan.NodeID,ServiceID:plan.ServiceID,Endpoint:plan.Endpoint},body);if err!=nil{return UploadReceipt{},err}
  return UploadReceipt{Version:r.Version,UploadID:r.UploadID,Object:storage420.ObjectRef(r.Object),ProviderID:r.ProviderID,NodeID:r.NodeID,ServiceID:r.ServiceID,SizeBytes:r.SizeBytes,ShardRoot:r.ShardRoot},nil
 }
 func (v CanonicalVideo) Manifest(ctx context.Context,id string)(storage420.ManifestDescriptor,error){

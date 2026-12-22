@@ -50,7 +50,6 @@ jobs:
         options: --health-cmd "pg_isready -U mj6 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       ACCOUNT420_TEST_DSN: postgres://mj6:mj6_ci@localhost:5432/account420_test?sslmode=disable
-      MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +58,8 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Dedicated authenticated multiplayer, settlement, grants and cold restart
+        env:
+          MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           mkdir -p qualification/mj6-postgres

@@ -1,0 +1,11 @@
+{
+  "run": 51149044532,
+  "artifact": 17585456895,
+  "sha256": "89c96842eb6b777be4774a3adc520e3e669470e4c5fd79e49eb427e5a21e77d6",
+  "source": "be4296b31900affe5c31d0bbbaacbfc08d1f2c03",
+  "size": 1020,
+  "checksums": 2,
+  "executed": 6,
+  "passed": 6,
+  "excludedZeroTestRun": 51148662147
+}

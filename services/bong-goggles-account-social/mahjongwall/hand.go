@@ -51,6 +51,15 @@ func finishHand(s *HandState,seat *int,mode string,id *string,payer *int,sc *Sco
  reason:="mahjong";if seat==nil{reason="wall-exhausted"}else if mode=="flowers"{reason="great-flowers"};s.Reason=&reason;return nil
 }
 func handTake(s *HandState,source string)string{if handRemaining(*s)==0{return ""};if source=="live"{v:=s.Wall[s.Head];s.Head++;return v};s.Tail--;return s.Wall[s.Tail]}
+func isCannabisID(id string)bool{t,ok:=byID[id];return ok&&has(cannabis,t.Face)}
+func cannabisIDs(p HandPlayer)[]string{out:=[]string{};for _,id:=range p.Bonuses{if isCannabisID(id){out=append(out,id)}};return out}
+// CannabisCollection is a derived copy; the bonus zone remains authoritative.
+func CannabisCollection(s HandState,seat int)([]string,error){if !validSeat(seat)||ValidateHand(s)!=nil{return nil,errState};return cannabisIDs(s.Players[seat]),nil}
+// ValidateCannabisTransition prevents transfers, removal and fabricated acquisition.
+func ValidateCannabisTransition(before,after HandState)error{
+ if len(before.Players)!=4||len(after.Players)!=4||!reflect.DeepEqual(before.Wall,after.Wall)||after.Head<before.Head||after.Tail>before.Tail{return errState}
+ for i,p:=range before.Players{old,next:=cannabisIDs(p),cannabisIDs(after.Players[i]);for _,id:=range old{if !has(next,id){return errState}};for _,id:=range next{if has(old,id){continue};j:=-1;for k,x:=range before.Wall{if x==id{j=k;break}};if j<before.Head||j>=before.Tail||!(j<after.Head||j>=after.Tail){return errState}}};return nil
+}
 func flowerCount(p HandPlayer)int{n:=0;for _,id:=range p.Bonuses{if traditional[byID[id].Face]{n++}};return n}
 func handAcquire(s *HandState,seat int,source string)error{p:=&s.Players[seat];p.Passed=[]string{};for id:=handTake(s,source);id!="";id=handTake(s,source){if !byID[id].Bonus{p.Hand=append(p.Hand,id);s.Phase="discard";s.LastDraw=&Draw{seat,id,source,handRemaining(*s)==0};return nil};p.Bonuses=append(p.Bonuses,id);s.KongChain=0;if flowerCount(*p)==8{return finishHand(s,&seat,"flowers",nil,nil,handScore(*s,seat,"flowers","",false))};source="replacement"};return finishHand(s,nil,"draw",nil,nil,nil)}
 func validPoints(p []int)bool{if len(p)!=4{return false};var n int64;for _,x:=range p{if int64(x)>9007199254740991||int64(x) < -9007199254740991{return false};n+=int64(x)};return n==100000}
@@ -118,7 +127,7 @@ func ApplyHandCommand(state HandState,cmd HandCommand)(HandState,error){
   default:return HandState{},errState
   }
  }
- if e!=nil{return HandState{},e};return s,ValidateHand(s)
+ if e!=nil{return HandState{},e};if e=ValidateHand(s);e!=nil{return HandState{},e};if e=ValidateCannabisTransition(state,s);e!=nil{return HandState{},e};return s,nil
 }
 // ExpireClaimWindow is called only by the trusted scheduler after its deadline.
-func ExpireClaimWindow(state HandState,token int)(HandState,error){if ValidateHand(state)!=nil||state.Window==nil||state.Window.Token!=token||int64(state.Rev)>=9007199254740991{return HandState{},errState};s,e:=copyHand(state);if e!=nil{return HandState{},e};s.Rev++;for i:=0;i<4;i++{if i!=s.Window.From&&s.Window.Responses[i]==nil{s.Window.Responses[i]=ptr(0)}};if e=resolveClaims(&s);e!=nil{return HandState{},e};return s,ValidateHand(s)}
+func ExpireClaimWindow(state HandState,token int)(HandState,error){if ValidateHand(state)!=nil||state.Window==nil||state.Window.Token!=token||int64(state.Rev)>=9007199254740991{return HandState{},errState};s,e:=copyHand(state);if e!=nil{return HandState{},e};s.Rev++;for i:=0;i<4;i++{if i!=s.Window.From&&s.Window.Responses[i]==nil{s.Window.Responses[i]=ptr(0)}};if e=resolveClaims(&s);e!=nil{return HandState{},e};if e=ValidateHand(s);e!=nil{return HandState{},e};if e=ValidateCannabisTransition(state,s);e!=nil{return HandState{},e};return s,nil}

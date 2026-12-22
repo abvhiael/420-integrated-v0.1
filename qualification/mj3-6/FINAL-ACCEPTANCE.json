@@ -1,0 +1,134 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-21",
+  "timezone": "America/Regina",
+  "candidate": "540dca35c5c287250fc76a0372778d2743ba6be2",
+  "archive": "0b47802614b95a0fb6294452aef59a15b64570c1",
+  "mainBaseline": "ded80ce714f611c1158653b34e4e5cf1ffaf041a",
+  "interveningCommits": 17,
+  "overlap": [],
+  "ruleset": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "run": 50944092136,
+  "jobs": {
+    "cannabis": 157267146200,
+    "archive": 157267832941
+  },
+  "results": {
+    "javascript": "7/7 PASS",
+    "goTopLevel": 2,
+    "goPassEntries": 8,
+    "parity": {
+      "identicalStates": 266,
+      "matchingRejections": 9,
+      "physicalCannabisTiles": 4,
+      "scenarios": 6,
+      "status": "PASS"
+    },
+    "dependentHand": {
+      "javascript": "13/13 PASS",
+      "goTopLevel": 3,
+      "goPassEntries": 19,
+      "parity": {
+        "identicalStates": 842,
+        "matchingRejections": 11,
+        "scenarios": 16,
+        "status": "PASS"
+      }
+    },
+    "dependentSpecialHand": {
+      "javascript": "3/3 PASS",
+      "goTopLevel": 1,
+      "goPassEntries": 5,
+      "parity": {
+        "identicalStates": 19,
+        "scenarios": 4,
+        "status": "PASS"
+      }
+    },
+    "totalPassEntries": 55,
+    "archive": "PASS",
+    "independentChecksums": "14/14 before and after archival"
+  },
+  "sourceBlobs": [
+    {
+      "path": "bong-goggles/web/core/mahjong-hand.js",
+      "sha": "33b089f0e7e04896e8378802bbe608bb640a003c"
+    },
+    {
+      "path": "bong-goggles/web/test/mahjong-cannabis.test.js",
+      "sha": "7cf762c75e1af52ac4144d90fc5e229456856afc"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/cannabis_test.go",
+      "sha": "762657961404dbc982f5a33cd398666209e608cd"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/hand.go",
+      "sha": "917b5e22f34bfcde68e78a9180224469dbea9de5"
+    }
+  ],
+  "archiveBlobs": [
+    {
+      "path": "qualification/mj3-6/CANDIDATE.json",
+      "sha": "7231762d2ca8df79951ad2600e0f6c4d82f038b6"
+    },
+    {
+      "path": "qualification/mj3-6/HAND-PARITY.json",
+      "sha": "16f2e76afbba3a29022ea288bb07ee70659784cb"
+    },
+    {
+      "path": "qualification/mj3-6/PARITY.json",
+      "sha": "5aeacff3451c79c04a18bdf534e78b354d15b963"
+    },
+    {
+      "path": "qualification/mj3-6/SHA256SUMS",
+      "sha": "1021c410efce0d54ec7d056cc68c56463c07909e"
+    },
+    {
+      "path": "qualification/mj3-6/SPECIAL-HAND-PARITY.json",
+      "sha": "2e5af1ed00db097fc202c63bd15556bd31d9966d"
+    },
+    {
+      "path": "qualification/mj3-6/TOOLCHAIN.txt",
+      "sha": "f9095e4745c5b9d9dc6edcf661d4bfc71e1f54e7"
+    },
+    {
+      "path": "qualification/mj3-6/cannabis-traces.json.gz",
+      "sha": "b283e0c9a3f415b9f40013d2bb3b332ca78ac2aa"
+    },
+    {
+      "path": "qualification/mj3-6/go-tests.txt",
+      "sha": "68d5c82a1b18a5b36af4c283b2020214fdd6efc9"
+    },
+    {
+      "path": "qualification/mj3-6/hand-go-tests.txt",
+      "sha": "e969da3600c792b364a4277aeafa28ded70fad21"
+    },
+    {
+      "path": "qualification/mj3-6/hand-javascript.tap",
+      "sha": "ff7971f8d27309ab771cdbed576a084abc60a92e"
+    },
+    {
+      "path": "qualification/mj3-6/hand-traces.json.gz",
+      "sha": "16a7b8c18877e407846a517d144e494374d1236c"
+    },
+    {
+      "path": "qualification/mj3-6/javascript.tap",
+      "sha": "ae71da7b08c3c1dbb01c73e33ae12b2227e95b59"
+    },
+    {
+      "path": "qualification/mj3-6/special-hand-go-tests.txt",
+      "sha": "1c6ef2f77d50646713c031576d7acf26f1c7c747"
+    },
+    {
+      "path": "qualification/mj3-6/special-hand-javascript.tap",
+      "sha": "3bffbba8f35062d1926c3c2423ee8ec3408d5fd6"
+    },
+    {
+      "path": "qualification/mj3-6/special-hand-traces.json.gz",
+      "sha": "5a15210c702b3a72b57bba5b372c1aaf47aef24d"
+    }
+  ],
+  "scope": "exclusive cannabis bonus lifecycle, derived collections, immutable ownership and affected hand transitions; later rules-engine and live integration not claimed",
+  "ci": "closure merge [skip ci]; no new qualification requested"
+}

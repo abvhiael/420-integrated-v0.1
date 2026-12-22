@@ -1,0 +1,81 @@
+name: SS-11 actual authenticated sponsored signal and canonical settlement
+on:
+  push:
+    branches: ['feature/smoke-signals-ss11']
+    paths:
+      - '.github/workflows/ss11-canonical-http.yml'
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Check affected least privilege grants and build
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-http"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS04RestrictedRuntimeGrants$' | tee "$d/grants.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - name: Deploy actual canonical contracts on disposable Anvil
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-http"
+          export SS11_ROOT="$RUNNER_TEMP/ss11-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SS11_ROOT"]);dst.mkdir()
+          queue=[src/"smoke-signals/integrations/economics/SS11ProjectionFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="smoke-signals/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          export SS11_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss11-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SS11_ANVIL_RPC" && break; sleep 1; done
+          operator=$(cast rpc --rpc-url "$SS11_ANVIL_RPC" eth_accounts | python3 -c 'import json,sys;print(json.load(sys.stdin)[0])')
+          policy=$(cast keccak "SS11 independently reviewed adult audience local fixture")
+          metadata=$(POLICY="$policy" python3 -c 'import hashlib,json,os;print("0x"+hashlib.sha256(json.dumps(["420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored","Approved fixture creative","Static reviewed text only","Local sponsor",os.environ["POLICY"]],separators=(",",":")).encode()).hexdigest())')
+          forge create --root "$SS11_ROOT" --rpc-url "$SS11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.1ether smoke-signals/integrations/economics/SS11ProjectionFixture.sol:SS11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"
+          export SS11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
+          cast rpc --rpc-url "$SS11_ANVIL_RPC" anvil_mine 0x45
+          go test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSS11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"
+          test "$(grep -c -- '--- PASS: TestSS11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum grants.txt deployment.json http.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss11-canonical-http-evidence
+          path: ${{ runner.temp }}/ss11-http
+          if-no-files-found: error

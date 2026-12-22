@@ -1,0 +1,110 @@
+name: MJ-7 Mahjong social lifecycle qualification
+on:
+  push:
+    branches: [feat/mahjong-mj7-social]
+    paths: ['.github/workflows/mj7-social.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj7
+          POSTGRES_PASSWORD: mj7_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U mj7 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj7:mj7_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Qualify authenticated room, chat, rematch and canonical history
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj7-lifecycle
+          git rev-parse HEAD > qualification/mj7-lifecycle/head.txt
+          go test -race -tags account420_integration -count=1 -timeout=30m -v ./services/bong-goggles-account-social -run '^Test(MJ7(RoomChatRematch|CompleteStatistics|StatisticsClassification)|MJ6AuthenticatedMatrix)$' | tee qualification/mj7-lifecycle/results.log
+          for marker in 'MJ7 ROOM CHAT REMATCH PASS' 'MJ7 COMPLETED HISTORY PASS' '--- PASS: TestMJ7StatisticsClassification' '--- PASS: TestMJ6AuthenticatedMatrix'; do grep -F -- "$marker" qualification/mj7-lifecycle/results.log; done
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj7-lifecycle
+          sha256sum head.txt results.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj7-lifecycle-evidence
+          path: qualification/mj7-lifecycle/
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj7
+          POSTGRES_PASSWORD: mj7_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U mj7 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj7:mj7_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare evidence
+        run: |
+          mkdir -p qualification/mj7-browser
+          git rev-parse HEAD > qualification/mj7-browser/head.txt
+      - name: Build and affected Mahjong frontend
+        working-directory: bong-goggles/web
+        env:
+          BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+          BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+          BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node --check core/mahjong-social.js
+          node --check core/mahjong-network.js
+          node --check core/classic-rooms.js
+          node --test test/mahjong-tabletop.test.js test/mahjong-local.test.js | tee ../../qualification/mj7-browser/frontend.log
+          npm run build | tee ../../qualification/mj7-browser/build.log
+          node scripts/qualify-web.mjs | tee ../../qualification/mj7-browser/publication.log
+          npx playwright install --with-deps chromium
+      - name: Authenticated Chromium lifecycle and directly affected recovery
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^Test(MJ7SocialBrowser|MJ6AuthenticatedBrowser)$' | tee qualification/mj7-browser/browser.log
+          grep -F 'MJ7 BROWSER PASS' qualification/mj7-browser/browser.log
+          grep -F 'MJ6 BROWSER PASS' qualification/mj7-browser/browser.log
+          cp qualification/mj6/BROWSER.json qualification/mj7-browser/MJ6-RECOVERY.json
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj7-browser
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj7-browser-evidence
+          path: qualification/mj7-browser/

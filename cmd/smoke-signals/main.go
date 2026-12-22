@@ -30,7 +30,7 @@ func main(){
  if len(os.Args)!=1||require("SS_MODE")!="restricted-acceptance"||require("SS_ORIGIN")!=ss.Origin{log.Fatal("explicit app activation required")}
  d:=db("SS_DATABASE_URL");defer d.Close()
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
- if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil{log.Fatal("unsafe schema or gateway configuration")}
+ if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
  dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
  fs:=http.FileServer(http.Dir(dist))
@@ -44,7 +44,7 @@ func main(){
   w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Cache-Control","no-store");fs.ServeHTTP(w,r)
  })
  l,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
- go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);done()}}()
+ go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);done()}}()
  go func(){for {c,done:=context.WithTimeout(context.Background(),15*time.Second);if _,err:=ss.RunScheduled(c,d,50);err!=nil{log.Print("publication scheduler unavailable")};done();time.Sleep(10*time.Second)}}()
  server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:20*time.Second,MaxHeaderBytes:16384}
  log.Fatal(server.Serve(l))

@@ -58,7 +58,7 @@ function editor(s,parentId="",parentPart=0,quoteId=""){
  const f=node("form",undefined,"signal-editor"),heading=node("h2",s?"Edit signal":"Compose signal");f.append(heading);
  const fields=node("div"),areas=[];let seq=0;
  function part(value){const field=node("fieldset"),label=node("label","Signal text"),ta=node("textarea");ta.id="text-"+(++seq);label.htmlFor=ta.id;ta.value=value||"";ta.rows=4;
-  const count=node("output");const update=()=>{const n=Array.from(ta.value).length;count.textContent=n+" / 2000";ta.setCustomValidity(n>2000?"Maximum 2,000 Unicode characters per signal.":"");};
+  const count=node("output");const update=()=>{const n=Array.from(ta.value).length;count.textContent=n+" / 420";ta.setCustomValidity(n>420?"Maximum 420 Unicode characters per signal.":"");};
   ta.addEventListener("input",update);update();field.append(label,ta,count);
   if(!s||s.state!=="published"){field.append(button("Remove part",()=>{if(areas.length<=1)return;const i=areas.findIndex(x=>x.ta===ta);areas.splice(i,1);field.remove();}));}
   fields.append(field);areas.push({ta,field});

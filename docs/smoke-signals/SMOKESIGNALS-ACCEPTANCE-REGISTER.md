@@ -142,7 +142,11 @@
 
 **Scope and limitations:** live update is five-second authenticated HTTP polling, not WebSocket push; duplicate-content clusters and repeated-author inflation are specific manipulation safeguards, not comprehensive abuse classification. Discover uses a 30-day horizon; trending uses a bounded recent sample. Cursor membership may change after graph or content updates; each read reauthorizes current visibility. Sponsored classification is not campaign approval. Live deployment, capacity qualification, sponsored campaign delivery and economic activation remain assigned to later phases. SS-07–SS-20 pending.
 
-## SS-07 — OPEN (restricted-acceptance checkpoint)
+## SS-07 — CLOSED (pre-testnet repository scope)
+
+**Final pre-testnet disposition (2026-12-22; owner-authorized).** SS-07 repository scope is CLOSED upon integration of this record into main. The owner explicitly authorized transfer of the three external operational gates to SS-19 in the [testnet roadmap](SMOKESIGNALS-TESTNET-ROADMAP.md#ss-19--deferred-ss-07-operational-media-acceptance). Local acceptance is complete for the implemented scope: 19 historical backend passes, six Chromium viewports, canonical provider and actor boundary qualification, positive authenticated canonical public-video HTTP lifecycle and five directly affected regressions (six tests total), and backend compilation. Qualified source `fcc6ac5029673abf76e9c151e6110a79f59bb638`; [verified final archive](https://github.com/abvhiael/420-integrated-v0.1/tree/da3bdb5591780f5398caf2c124f9c28423e63bee/qualification/fcc6ac5029673abf76e9c151e6110a79f59bb638/canonical-http-evidence); original artifact SHA-256 and four internal checksums verified, all seven archived files independently read back. Earlier checkpoint OPEN statements below/above describe historical state, superseded by this disposition. No live issuer, chain transactions, scanner/sandbox operator approval, production launch, private canonical media support, or deployed canonical activation is claimed. Existing runtime remains restricted-acceptance and fail-closed for unconfigured authority-bearing operations. Live integration acceptance remains mandatory at SS-19; repository and evidence are not a substitute for that acceptance. No application source changed for this closeout and no redundant qualification is requested.
+
+### Historical qualification checkpoints (superseded status statements retained for audit)
 
 | Acceptance item | Verified result |
 | --- | --- |
@@ -150,9 +154,9 @@
 | Media, articles, polls and permissions | PASS; actual PostgreSQL and HTTP, real scanner invocation, media sanitization and lifecycle |
 | Affected publishing, social and feed regressions | PASS; 19 total backend tests across preserved and corrected runs |
 | Chromium responsive gallery/playback | PASS; actual WebM delivery and playback, two accounts, polls, privacy/deletion, six viewports |
-| Canonical 420Media/approved storage | OPEN; local restricted acceptance is not canonical storage readiness |
+| Canonical 420Media/approved storage | PASS local authenticated public-video lifecycle with actual provider transport; operational materialization and live acceptance deferred to SS-19 |
 | Durable evidence | PASS; original engine and browser ZIPs independently verified and permanently archived; 10 inner and 18 browser archive-level checksums |
-| Closure | OPEN; no merge or deployment |
+| Closure | CLOSED upon authorized main integration; no deployment; three external gates transferred to SS-19 |
 
 
 **Qualification checkpoint:** 19 backend tests passed: six independent tests from job 157300838037 on `638246e423e3221972dbd30ab0038bf3e931231d`, preserved because the subsequent correction changes only the rich SQL migration and its dedicated qualification workflow; nine PostgreSQL-dependent tests and four actual HTTP tests from job 157302771315 on `d00ef93385d76b19786cb50a3d281dfc38975627`. Engine artifact 17504325556 has SHA-256 `15df040d8c4f812bd27ffaae30fd666a5b94e8a040e30223ae44ee85f9116527`; original ZIP and three internal file checksums independently verified. First run 50953766890 stopped at missing FFmpeg preflight; run 50954215882 exposed malformed SQL caused by replacement-string expansion; corrected on `d00ef93385d76b19786cb50a3d281dfc38975627` without rerunning six independent passes. Browser job 157302770289 timed out; superseding browser evidence is recorded below. Backend and browser evidence branch readbacks confirmed (see final record below). Canonical 420Media storage/readiness/retirement and production scanner/sandbox qualification remain open. No live deployment, economic activation, or formal closure asserted.

@@ -1,0 +1,13 @@
+{
+  "source": "e71ee5932c1562abeb5f8f28b4a2711c090a1047",
+  "run": 50994168761,
+  "job": 157431551442,
+  "artifact": 17520067938,
+  "size": 890,
+  "sha256": "93897bbfef32aa06994a20ebc1a090936bf0ff4ba5d905f48712a4ddb103061e",
+  "git_blob": "8136a1b3e16629e86d461b30bb1cfcecafb5a1f1",
+  "zip_crc": "verified",
+  "internal_checksums": "3/3",
+  "source_commit": "exact match",
+  "qualification": "Two outstanding tests only; actual 420ID gateway and HTTPS app boundary with controlled signed receipt fixture; actual canonical contracts and owner execution in local EVM. No operational deployment claimed."
+}

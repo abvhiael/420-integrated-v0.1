@@ -1,0 +1,761 @@
+﻿2026-12-22T06:50:41.1834279Z Current runner version: '2.338.2'
+2026-12-22T06:50:41.1852976Z ##[group]Runner Image Provisioner
+2026-12-22T06:50:41.1853731Z Hosted Compute Agent
+2026-12-22T06:50:41.1854117Z Version: 20261111.635
+2026-12-22T06:50:41.1854517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T06:50:41.1855007Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T06:50:41.1855438Z Worker ID: {00a30bad-ae0a-478d-bfea-575c48964e8b}
+2026-12-22T06:50:41.1856228Z Region: northcentralus
+2026-12-22T06:50:41.1856656Z Cloud: Azure
+2026-12-22T06:50:41.1857004Z ##[endgroup]
+2026-12-22T06:50:41.1857839Z ##[group]Operating System
+2026-12-22T06:50:41.1858265Z Ubuntu
+2026-12-22T06:50:41.1858632Z 24.04.5
+2026-12-22T06:50:41.1859243Z LTS
+2026-12-22T06:50:41.1859572Z ##[endgroup]
+2026-12-22T06:50:41.1859939Z ##[group]Runner Image
+2026-12-22T06:50:41.1860337Z Image: ubuntu-24.04
+2026-12-22T06:50:41.1860726Z Version: 20261129.29.1
+2026-12-22T06:50:41.1861650Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T06:50:41.1862552Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T06:50:41.1863133Z ##[endgroup]
+2026-12-22T06:50:41.1863887Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T06:50:41.1865359Z Contents: read
+2026-12-22T06:50:41.1865721Z Metadata: read
+2026-12-22T06:50:41.1866126Z ##[endgroup]
+2026-12-22T06:50:41.1867719Z Secret source: Actions
+2026-12-22T06:50:41.1868324Z Cache mode: write
+2026-12-22T06:50:41.1869186Z Prepare workflow directory
+2026-12-22T06:50:41.2153636Z Prepare all required actions
+2026-12-22T06:50:41.2200012Z Getting action download info
+2026-12-22T06:50:41.5562500Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T06:50:41.7100455Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-22T06:50:42.0669185Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-22T06:50:42.1947674Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-22T06:50:42.3463168Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-22T06:50:42.6216315Z Complete job name: messenger
+2026-12-22T06:50:42.6617412Z ##[group]Checking docker version
+2026-12-22T06:50:42.6625921Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-22T06:50:43.9994493Z '1.48'
+2026-12-22T06:50:44.0008487Z Docker daemon API version: '1.48'
+2026-12-22T06:50:44.0008966Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-22T06:50:44.0198066Z '1.48'
+2026-12-22T06:50:44.0212382Z Docker client API version: '1.48'
+2026-12-22T06:50:44.0217154Z ##[endgroup]
+2026-12-22T06:50:44.0218362Z ##[group]Clean up resources from previous jobs
+2026-12-22T06:50:44.0222052Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=3aa717"
+2026-12-22T06:50:44.0439911Z ##[command]/usr/bin/docker network prune --force --filter "label=3aa717"
+2026-12-22T06:50:44.0551626Z ##[endgroup]
+2026-12-22T06:50:44.0551841Z ##[group]Create local container network
+2026-12-22T06:50:44.0558063Z ##[command]/usr/bin/docker network create --label 3aa717 github_network_e8043696df5a47beab248882c03c3333
+2026-12-22T06:50:44.1022424Z bc3744ad5f1cb0ed1759cae6aea163da06616dad89b6fddc80e6f2d8c60a9fab
+2026-12-22T06:50:44.1039823Z ##[endgroup]
+2026-12-22T06:50:44.1058908Z ##[group]Starting postgres service container
+2026-12-22T06:50:44.1074158Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-22T06:50:44.5646428Z 16: Pulling from library/postgres
+2026-12-22T06:50:44.6873173Z 95e67d9a68c4: Pulling fs layer
+2026-12-22T06:50:44.6874064Z 0347c1bf629e: Pulling fs layer
+2026-12-22T06:50:44.6874840Z 1ad96e3d26bb: Pulling fs layer
+2026-12-22T06:50:44.6875138Z dac87e3a267d: Pulling fs layer
+2026-12-22T06:50:44.6875351Z 3bf7f1cb790c: Pulling fs layer
+2026-12-22T06:50:44.6875580Z d80ce70e3038: Pulling fs layer
+2026-12-22T06:50:44.6876126Z fb4ee8d51eaf: Pulling fs layer
+2026-12-22T06:50:44.6876327Z 46f3d694b4cd: Pulling fs layer
+2026-12-22T06:50:44.6876540Z 457ef333867d: Pulling fs layer
+2026-12-22T06:50:44.6876760Z 7180a4f6598d: Pulling fs layer
+2026-12-22T06:50:44.6877014Z c00221385dfd: Pulling fs layer
+2026-12-22T06:50:44.6877295Z bae90a3284fe: Pulling fs layer
+2026-12-22T06:50:44.6877500Z 2189c7097eed: Pulling fs layer
+2026-12-22T06:50:44.6877719Z dac87e3a267d: Waiting
+2026-12-22T06:50:44.6877930Z 457ef333867d: Waiting
+2026-12-22T06:50:44.6878111Z 7180a4f6598d: Waiting
+2026-12-22T06:50:44.6878290Z 3bf7f1cb790c: Waiting
+2026-12-22T06:50:44.6878466Z d80ce70e3038: Waiting
+2026-12-22T06:50:44.6878646Z fb4ee8d51eaf: Waiting
+2026-12-22T06:50:44.6878979Z c00221385dfd: Waiting
+2026-12-22T06:50:44.6879153Z bae90a3284fe: Waiting
+2026-12-22T06:50:44.6879325Z 46f3d694b4cd: Waiting
+2026-12-22T06:50:44.6879497Z 2189c7097eed: Waiting
+2026-12-22T06:50:44.7680956Z 0347c1bf629e: Download complete
+2026-12-22T06:50:44.7939312Z 1ad96e3d26bb: Verifying Checksum
+2026-12-22T06:50:44.7939900Z 1ad96e3d26bb: Download complete
+2026-12-22T06:50:44.8610990Z dac87e3a267d: Verifying Checksum
+2026-12-22T06:50:44.8611377Z dac87e3a267d: Download complete
+2026-12-22T06:50:44.8664233Z 95e67d9a68c4: Verifying Checksum
+2026-12-22T06:50:44.8664616Z 95e67d9a68c4: Download complete
+2026-12-22T06:50:44.9061635Z 3bf7f1cb790c: Verifying Checksum
+2026-12-22T06:50:44.9062912Z 3bf7f1cb790c: Download complete
+2026-12-22T06:50:44.9586880Z fb4ee8d51eaf: Verifying Checksum
+2026-12-22T06:50:44.9698157Z fb4ee8d51eaf: Download complete
+2026-12-22T06:50:44.9698433Z d80ce70e3038: Verifying Checksum
+2026-12-22T06:50:44.9698583Z d80ce70e3038: Download complete
+2026-12-22T06:50:44.9904089Z 46f3d694b4cd: Download complete
+2026-12-22T06:50:45.0606392Z 7180a4f6598d: Download complete
+2026-12-22T06:50:45.0692019Z c00221385dfd: Download complete
+2026-12-22T06:50:45.1514480Z 2189c7097eed: Download complete
+2026-12-22T06:50:45.1753578Z bae90a3284fe: Verifying Checksum
+2026-12-22T06:50:45.1753955Z bae90a3284fe: Download complete
+2026-12-22T06:50:45.3290373Z 457ef333867d: Verifying Checksum
+2026-12-22T06:50:45.3290885Z 457ef333867d: Download complete
+2026-12-22T06:50:45.6122551Z 95e67d9a68c4: Pull complete
+2026-12-22T06:50:46.9649529Z 0347c1bf629e: Pull complete
+2026-12-22T06:50:47.1839374Z 1ad96e3d26bb: Pull complete
+2026-12-22T06:50:47.2335481Z dac87e3a267d: Pull complete
+2026-12-22T06:50:47.5726989Z 3bf7f1cb790c: Pull complete
+2026-12-22T06:50:47.6302783Z d80ce70e3038: Pull complete
+2026-12-22T06:50:47.6361567Z fb4ee8d51eaf: Pull complete
+2026-12-22T06:50:47.6428616Z 46f3d694b4cd: Pull complete
+2026-12-22T06:50:51.1535685Z 457ef333867d: Pull complete
+2026-12-22T06:50:51.1629497Z 7180a4f6598d: Pull complete
+2026-12-22T06:50:51.1721664Z c00221385dfd: Pull complete
+2026-12-22T06:50:51.1816935Z bae90a3284fe: Pull complete
+2026-12-22T06:50:51.2094690Z 2189c7097eed: Pull complete
+2026-12-22T06:50:51.2139016Z Digest: sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
+2026-12-22T06:50:51.2151277Z Status: Downloaded newer image for postgres:16
+2026-12-22T06:50:51.2159460Z docker.io/library/postgres:16
+2026-12-22T06:50:51.2234934Z ##[command]/usr/bin/docker create --name 5d2fb27400774fc4b77e88cbc14bd947_postgres16_eb7c6f --label 3aa717 --network github_network_e8043696df5a47beab248882c03c3333 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U account420_test -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_DB=account420_test" -e "POSTGRES_USER=account420_test" -e "POSTGRES_PASSWORD=local_test_only" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-22T06:50:51.2453914Z ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:51.2475663Z ##[command]/usr/bin/docker start ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:52.0745802Z ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:52.0834608Z ##[command]/usr/bin/docker ps --all --filter id=ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-22T06:50:52.0957586Z ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6 Up Less than a second (health: starting)
+2026-12-22T06:50:52.0982591Z ##[command]/usr/bin/docker port ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:52.1099266Z 5432/tcp -> 0.0.0.0:5432
+2026-12-22T06:50:52.1099842Z 5432/tcp -> [::]:5432
+2026-12-22T06:50:52.1151194Z ##[endgroup]
+2026-12-22T06:50:52.1159291Z ##[group]Waiting for all services to be ready
+2026-12-22T06:50:52.1172679Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:52.1293747Z starting
+2026-12-22T06:50:52.1321584Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-22T06:50:54.1329340Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:54.1441245Z starting
+2026-12-22T06:50:54.1455874Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-22T06:50:58.4139890Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:50:58.4250661Z healthy
+2026-12-22T06:50:58.4268684Z postgres service is healthy.
+2026-12-22T06:50:58.4269479Z ##[endgroup]
+2026-12-22T06:50:58.4445537Z ##[group]Run actions/checkout@v4
+2026-12-22T06:50:58.4445780Z with:
+2026-12-22T06:50:58.4445905Z   persist-credentials: false
+2026-12-22T06:50:58.4446060Z   repository: abvhiael/420-integrated-v0.1
+2026-12-22T06:50:58.4447488Z   token: ***
+2026-12-22T06:50:58.4447599Z   ssh-strict: true
+2026-12-22T06:50:58.4447717Z   ssh-user: git
+2026-12-22T06:50:58.4447841Z   clean: true
+2026-12-22T06:50:58.4447962Z   sparse-checkout-cone-mode: true
+2026-12-22T06:50:58.4448105Z   fetch-depth: 1
+2026-12-22T06:50:58.4448218Z   fetch-tags: false
+2026-12-22T06:50:58.4448335Z   show-progress: true
+2026-12-22T06:50:58.4448453Z   lfs: false
+2026-12-22T06:50:58.4448563Z   submodules: false
+2026-12-22T06:50:58.4448682Z   set-safe-directory: true
+2026-12-22T06:50:58.4448949Z   allow-unsafe-pr-checkout: false
+2026-12-22T06:50:58.4449163Z env:
+2026-12-22T06:50:58.4449469Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:50:58.4449668Z ##[endgroup]
+2026-12-22T06:50:58.6379771Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-22T06:50:58.6380738Z ##[group]Getting Git version info
+2026-12-22T06:50:58.6381118Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T06:50:58.6381665Z [command]/usr/bin/git version
+2026-12-22T06:50:58.6444381Z git version 2.56.1
+2026-12-22T06:50:58.6456609Z ##[endgroup]
+2026-12-22T06:50:58.6467248Z Temporarily overriding HOME='/home/runner/work/_temp/b724956a-f020-4066-bf52-6583664afd0b' before making global git config changes
+2026-12-22T06:50:58.6467935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T06:50:58.6472580Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T06:50:58.6514748Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-22T06:50:58.6518670Z ##[group]Initializing the repository
+2026-12-22T06:50:58.6521946Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T06:50:58.6620095Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T06:50:58.6620600Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T06:50:58.6621302Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T06:50:58.6621795Z hint: call:
+2026-12-22T06:50:58.6621989Z hint:
+2026-12-22T06:50:58.6622231Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T06:50:58.6622474Z hint:
+2026-12-22T06:50:58.6622720Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T06:50:58.6623069Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T06:50:58.6623335Z hint:
+2026-12-22T06:50:58.6623518Z hint: 	git branch -m <name>
+2026-12-22T06:50:58.6623741Z hint:
+2026-12-22T06:50:58.6624112Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T06:50:58.6624760Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-22T06:50:58.6630431Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T06:50:58.6839295Z ##[endgroup]
+2026-12-22T06:50:58.6839799Z ##[group]Disabling automatic garbage collection
+2026-12-22T06:50:58.6840300Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T06:50:58.6871025Z ##[endgroup]
+2026-12-22T06:50:58.6871353Z ##[group]Setting up auth
+2026-12-22T06:50:58.6876282Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T06:50:58.6913538Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T06:50:58.7221945Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T06:50:58.7258663Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T06:50:58.7451018Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T06:50:58.7487619Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T06:50:58.7680248Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T06:50:58.7723957Z ##[endgroup]
+2026-12-22T06:50:58.7724313Z ##[group]Fetching the repository
+2026-12-22T06:50:58.7733235Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e71ee5932c1562abeb5f8f28b4a2711c090a1047:refs/remotes/origin/feature/smoke-signals-ss08
+2026-12-22T06:51:43.3552552Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-22T06:51:43.3552903Z  * [new ref]           e71ee5932c1562abeb5f8f28b4a2711c090a1047 -> origin/feature/smoke-signals-ss08
+2026-12-22T06:51:43.3556578Z ##[endgroup]
+2026-12-22T06:51:43.3556968Z ##[group]Determining the checkout info
+2026-12-22T06:51:43.3558644Z ##[endgroup]
+2026-12-22T06:51:43.3563479Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T06:51:43.3625271Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T06:51:43.4014382Z ##[group]Checking out the ref
+2026-12-22T06:51:43.4019917Z [command]/usr/bin/git checkout --progress --force -B feature/smoke-signals-ss08 refs/remotes/origin/feature/smoke-signals-ss08
+2026-12-22T06:51:44.7325622Z Updating files:  20% (4106/20257)
+2026-12-22T06:51:44.8426081Z Updating files:  21% (4254/20257)
+2026-12-22T06:51:45.1154446Z Updating files:  22% (4457/20257)
+2026-12-22T06:51:45.1777088Z Updating files:  23% (4660/20257)
+2026-12-22T06:51:45.2253156Z Updating files:  24% (4862/20257)
+2026-12-22T06:51:45.2306932Z Updating files:  25% (5065/20257)
+2026-12-22T06:51:45.2487081Z Updating files:  26% (5267/20257)
+2026-12-22T06:51:45.2590372Z Updating files:  27% (5470/20257)
+2026-12-22T06:51:45.2682511Z Updating files:  28% (5672/20257)
+2026-12-22T06:51:45.2768988Z Updating files:  29% (5875/20257)
+2026-12-22T06:51:45.2852851Z Updating files:  30% (6078/20257)
+2026-12-22T06:51:45.2935279Z Updating files:  31% (6280/20257)
+2026-12-22T06:51:45.3017649Z Updating files:  32% (6483/20257)
+2026-12-22T06:51:45.3084381Z Updating files:  33% (6685/20257)
+2026-12-22T06:51:45.3169960Z Updating files:  34% (6888/20257)
+2026-12-22T06:51:45.3269391Z Updating files:  35% (7090/20257)
+2026-12-22T06:51:45.3364171Z Updating files:  36% (7293/20257)
+2026-12-22T06:51:45.3700532Z Updating files:  37% (7496/20257)
+2026-12-22T06:51:45.3816451Z Updating files:  38% (7698/20257)
+2026-12-22T06:51:45.3973032Z Updating files:  39% (7901/20257)
+2026-12-22T06:51:45.4276530Z Updating files:  40% (8103/20257)
+2026-12-22T06:51:45.4280520Z Updating files:  40% (8295/20257)
+2026-12-22T06:51:45.4387698Z Updating files:  41% (8306/20257)
+2026-12-22T06:51:45.4476268Z Updating files:  42% (8508/20257)
+2026-12-22T06:51:45.4573439Z Updating files:  43% (8711/20257)
+2026-12-22T06:51:45.4637838Z Updating files:  44% (8914/20257)
+2026-12-22T06:51:45.4700327Z Updating files:  45% (9116/20257)
+2026-12-22T06:51:45.4804824Z Updating files:  46% (9319/20257)
+2026-12-22T06:51:45.4962681Z Updating files:  47% (9521/20257)
+2026-12-22T06:51:45.8622483Z Updating files:  48% (9724/20257)
+2026-12-22T06:51:46.2188055Z Updating files:  49% (9926/20257)
+2026-12-22T06:51:46.2334898Z Updating files:  50% (10129/20257)
+2026-12-22T06:51:46.2457945Z Updating files:  51% (10332/20257)
+2026-12-22T06:51:46.2729308Z Updating files:  52% (10534/20257)
+2026-12-22T06:51:46.2908111Z Updating files:  53% (10737/20257)
+2026-12-22T06:51:46.3142905Z Updating files:  54% (10939/20257)
+2026-12-22T06:51:46.3319615Z Updating files:  55% (11142/20257)
+2026-12-22T06:51:46.3443809Z Updating files:  56% (11344/20257)
+2026-12-22T06:51:46.3545031Z Updating files:  57% (11547/20257)
+2026-12-22T06:51:46.3652810Z Updating files:  58% (11750/20257)
+2026-12-22T06:51:46.3733664Z Updating files:  59% (11952/20257)
+2026-12-22T06:51:46.3830935Z Updating files:  60% (12155/20257)
+2026-12-22T06:51:46.3972673Z Updating files:  61% (12357/20257)
+2026-12-22T06:51:46.4067595Z Updating files:  62% (12560/20257)
+2026-12-22T06:51:46.4191316Z Updating files:  63% (12762/20257)
+2026-12-22T06:51:46.4275841Z Updating files:  64% (12965/20257)
+2026-12-22T06:51:46.4299468Z Updating files:  64% (13117/20257)
+2026-12-22T06:51:46.8953675Z Updating files:  65% (13168/20257)
+2026-12-22T06:51:46.9280882Z Updating files:  66% (13370/20257)
+2026-12-22T06:51:46.9397037Z Updating files:  67% (13573/20257)
+2026-12-22T06:51:46.9579035Z Updating files:  68% (13775/20257)
+2026-12-22T06:51:46.9901364Z Updating files:  69% (13978/20257)
+2026-12-22T06:51:46.9970622Z Updating files:  70% (14180/20257)
+2026-12-22T06:51:47.0046708Z Updating files:  71% (14383/20257)
+2026-12-22T06:51:47.0120135Z Updating files:  72% (14586/20257)
+2026-12-22T06:51:47.0203571Z Updating files:  73% (14788/20257)
+2026-12-22T06:51:47.0333632Z Updating files:  74% (14991/20257)
+2026-12-22T06:51:47.0422541Z Updating files:  75% (15193/20257)
+2026-12-22T06:51:47.0534278Z Updating files:  76% (15396/20257)
+2026-12-22T06:51:47.0959467Z Updating files:  77% (15598/20257)
+2026-12-22T06:51:47.1124866Z Updating files:  78% (15801/20257)
+2026-12-22T06:51:47.1197842Z Updating files:  79% (16004/20257)
+2026-12-22T06:51:47.1274356Z Updating files:  80% (16206/20257)
+2026-12-22T06:51:47.1969604Z Updating files:  81% (16409/20257)
+2026-12-22T06:51:47.2055770Z Updating files:  82% (16611/20257)
+2026-12-22T06:51:47.2133877Z Updating files:  83% (16814/20257)
+2026-12-22T06:51:47.2222195Z Updating files:  84% (17016/20257)
+2026-12-22T06:51:47.2309590Z Updating files:  85% (17219/20257)
+2026-12-22T06:51:47.2392662Z Updating files:  86% (17422/20257)
+2026-12-22T06:51:47.2472679Z Updating files:  87% (17624/20257)
+2026-12-22T06:51:47.2553538Z Updating files:  88% (17827/20257)
+2026-12-22T06:51:47.2633836Z Updating files:  89% (18029/20257)
+2026-12-22T06:51:47.2772900Z Updating files:  90% (18232/20257)
+2026-12-22T06:51:47.2846925Z Updating files:  91% (18434/20257)
+2026-12-22T06:51:47.2928147Z Updating files:  92% (18637/20257)
+2026-12-22T06:51:47.3074640Z Updating files:  93% (18840/20257)
+2026-12-22T06:51:47.3138068Z Updating files:  94% (19042/20257)
+2026-12-22T06:51:47.3264102Z Updating files:  95% (19245/20257)
+2026-12-22T06:51:47.3342206Z Updating files:  96% (19447/20257)
+2026-12-22T06:51:47.3480519Z Updating files:  97% (19650/20257)
+2026-12-22T06:51:47.3735926Z Updating files:  98% (19852/20257)
+2026-12-22T06:51:47.3977754Z Updating files:  99% (20055/20257)
+2026-12-22T06:51:47.3978027Z Updating files: 100% (20257/20257)
+2026-12-22T06:51:47.3978260Z Updating files: 100% (20257/20257), done.
+2026-12-22T06:51:47.5437330Z Switched to a new branch 'feature/smoke-signals-ss08'
+2026-12-22T06:51:47.5438149Z branch 'feature/smoke-signals-ss08' set up to track 'origin/feature/smoke-signals-ss08'.
+2026-12-22T06:51:47.5817980Z ##[endgroup]
+2026-12-22T06:51:47.5892147Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T06:51:47.5932186Z e71ee5932c1562abeb5f8f28b4a2711c090a1047
+2026-12-22T06:51:47.5947928Z ##[group]Removing auth
+2026-12-22T06:51:47.5948561Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T06:51:47.5977118Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T06:51:47.6223436Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T06:51:47.6256364Z http.https://github.com/.extraheader
+2026-12-22T06:51:47.6263360Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T06:51:47.6544536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T06:51:47.6788533Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T06:51:47.6824702Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T06:51:47.7046425Z ##[endgroup]
+2026-12-22T06:51:47.9752623Z ##[group]Run actions/setup-go@v5
+2026-12-22T06:51:47.9752782Z with:
+2026-12-22T06:51:47.9752904Z   go-version-file: go.mod
+2026-12-22T06:51:47.9753037Z   cache: false
+2026-12-22T06:51:47.9753151Z   check-latest: false
+2026-12-22T06:51:47.9754610Z   token: ***
+2026-12-22T06:51:47.9754719Z env:
+2026-12-22T06:51:47.9755010Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:51:47.9755214Z ##[endgroup]
+2026-12-22T06:51:48.0694447Z Setup go version spec 1.23
+2026-12-22T06:51:48.0809453Z Attempting to download 1.23...
+2026-12-22T06:51:48.0917199Z (node:2762) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:51:48.0917840Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:51:48.6949567Z matching 1.23...
+2026-12-22T06:51:48.6995267Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-22T06:51:49.1612010Z Extracting Go...
+2026-12-22T06:51:49.1715750Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/76d21975-ada6-431b-95bf-9bf7d3a8ce19 -f /home/runner/work/_temp/f7f1efdf-caa9-49d6-a07f-7a749c4d1fce
+2026-12-22T06:51:50.4843955Z Successfully extracted go to /home/runner/work/_temp/76d21975-ada6-431b-95bf-9bf7d3a8ce19
+2026-12-22T06:51:50.4844318Z Adding to the cache ...
+2026-12-22T06:51:55.2076182Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-22T06:51:55.2077563Z Added go to the path
+2026-12-22T06:51:55.2080234Z Successfully set up Go version 1.23
+2026-12-22T06:51:55.2291608Z go version go1.23.12 linux/amd64
+2026-12-22T06:51:55.2291796Z 
+2026-12-22T06:51:55.2292047Z ##[group]go env
+2026-12-22T06:51:55.9023669Z GO111MODULE=''
+2026-12-22T06:51:55.9023918Z GOARCH='amd64'
+2026-12-22T06:51:55.9024492Z GOBIN=''
+2026-12-22T06:51:55.9024679Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-22T06:51:55.9024951Z GOENV='/home/runner/.config/go/env'
+2026-12-22T06:51:55.9025439Z GOEXE=''
+2026-12-22T06:51:55.9028651Z GOEXPERIMENT=''
+2026-12-22T06:51:55.9029044Z GOFLAGS=''
+2026-12-22T06:51:55.9029230Z GOHOSTARCH='amd64'
+2026-12-22T06:51:55.9029444Z GOHOSTOS='linux'
+2026-12-22T06:51:55.9029614Z GOINSECURE=''
+2026-12-22T06:51:55.9029820Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-22T06:51:55.9030077Z GONOPROXY=''
+2026-12-22T06:51:55.9030245Z GONOSUMDB=''
+2026-12-22T06:51:55.9030410Z GOOS='linux'
+2026-12-22T06:51:55.9030585Z GOPATH='/home/runner/go'
+2026-12-22T06:51:55.9030775Z GOPRIVATE=''
+2026-12-22T06:51:55.9030997Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-22T06:51:55.9031263Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-22T06:51:55.9031505Z GOSUMDB='sum.golang.org'
+2026-12-22T06:51:55.9031692Z GOTMPDIR=''
+2026-12-22T06:51:55.9031854Z GOTOOLCHAIN='auto'
+2026-12-22T06:51:55.9032134Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-22T06:51:55.9032433Z GOVCS=''
+2026-12-22T06:51:55.9032604Z GOVERSION='go1.23.12'
+2026-12-22T06:51:55.9032779Z GODEBUG=''
+2026-12-22T06:51:55.9032949Z GOTELEMETRY='local'
+2026-12-22T06:51:55.9033172Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-22T06:51:55.9033423Z GCCGO='gccgo'
+2026-12-22T06:51:55.9033587Z GOAMD64='v1'
+2026-12-22T06:51:55.9033750Z AR='ar'
+2026-12-22T06:51:55.9033876Z CC='gcc'
+2026-12-22T06:51:55.9033979Z CXX='g++'
+2026-12-22T06:51:55.9034086Z CGO_ENABLED='1'
+2026-12-22T06:51:55.9034269Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-22T06:51:55.9034471Z GOWORK=''
+2026-12-22T06:51:55.9034584Z CGO_CFLAGS='-O2 -g'
+2026-12-22T06:51:55.9034704Z CGO_CPPFLAGS=''
+2026-12-22T06:51:55.9034821Z CGO_CXXFLAGS='-O2 -g'
+2026-12-22T06:51:55.9034941Z CGO_FFLAGS='-O2 -g'
+2026-12-22T06:51:55.9035075Z CGO_LDFLAGS='-O2 -g'
+2026-12-22T06:51:55.9035202Z PKG_CONFIG='pkg-config'
+2026-12-22T06:51:55.9035832Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build196304579=/tmp/go-build -gno-record-gcc-switches'
+2026-12-22T06:51:55.9036141Z 
+2026-12-22T06:51:55.9036427Z ##[endgroup]
+2026-12-22T06:51:55.9265906Z ##[group]Run actions/setup-python@v5
+2026-12-22T06:51:55.9266073Z with:
+2026-12-22T06:51:55.9266189Z   python-version: 3.12
+2026-12-22T06:51:55.9266319Z   check-latest: false
+2026-12-22T06:51:55.9267642Z   token: ***
+2026-12-22T06:51:55.9267760Z   update-environment: true
+2026-12-22T06:51:55.9267900Z   allow-prereleases: false
+2026-12-22T06:51:55.9268036Z   freethreaded: false
+2026-12-22T06:51:55.9268157Z env:
+2026-12-22T06:51:55.9268416Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:51:55.9268615Z ##[endgroup]
+2026-12-22T06:51:56.0189541Z ##[group]Installed versions
+2026-12-22T06:51:56.1069693Z (node:2844) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:51:56.1070369Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:51:56.1070787Z Successfully set up CPython (3.12.16)
+2026-12-22T06:51:56.1071213Z ##[endgroup]
+2026-12-22T06:51:56.1590643Z ##[group]Run actions/setup-node@v4
+2026-12-22T06:51:56.1590821Z with:
+2026-12-22T06:51:56.1590934Z   node-version: 22
+2026-12-22T06:51:56.1591050Z   always-auth: false
+2026-12-22T06:51:56.1591171Z   check-latest: false
+2026-12-22T06:51:56.1592551Z   token: ***
+2026-12-22T06:51:56.1592672Z env:
+2026-12-22T06:51:56.1592943Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:51:56.1593185Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:56.1593417Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:51:56.1593648Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:56.1593855Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:56.1594216Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:56.1594427Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:51:56.1594604Z ##[endgroup]
+2026-12-22T06:51:56.3190233Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-22T06:51:56.3194264Z (node:2852) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:51:56.3194883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:51:56.3196788Z ##[group]Environment details
+2026-12-22T06:51:59.7959093Z node: v22.23.5
+2026-12-22T06:51:59.7959330Z npm: 10.9.9
+2026-12-22T06:51:59.7959518Z yarn: 1.22.22
+2026-12-22T06:51:59.7959956Z ##[endgroup]
+2026-12-22T06:51:59.8647574Z ##[group]Run set -euo pipefail
+2026-12-22T06:51:59.8647815Z [36;1mset -euo pipefail[0m
+2026-12-22T06:51:59.8647978Z [36;1md="$RUNNER_TEMP/ss08"; mkdir -p "$d"[0m
+2026-12-22T06:51:59.8648342Z [36;1mgo test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS08ActualMessengerHTTP$' | tee "$d/http.txt"[0m
+2026-12-22T06:51:59.9209379Z shell: /usr/bin/bash -e {0}
+2026-12-22T06:51:59.9209557Z env:
+2026-12-22T06:51:59.9210166Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:51:59.9210412Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:59.9210649Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:51:59.9210875Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:59.9211089Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:59.9211297Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:51:59.9211552Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:51:59.9211733Z ##[endgroup]
+2026-12-22T06:52:00.0082197Z go: downloading github.com/lib/pq v1.12.0
+2026-12-22T06:52:12.0092979Z === RUN   TestSS08ActualMessengerHTTP
+2026-12-22T06:52:12.3053714Z --- PASS: TestSS08ActualMessengerHTTP (0.30s)
+2026-12-22T06:52:12.3054020Z PASS
+2026-12-22T06:52:12.3066277Z ok  	github.com/420integrated/420-integrated/services/420id	0.301s
+2026-12-22T06:52:12.3661947Z ##[group]Run set -euo pipefail
+2026-12-22T06:52:12.3662149Z [36;1mset -euo pipefail[0m
+2026-12-22T06:52:12.3662285Z [36;1md="$RUNNER_TEMP/ss08"[0m
+2026-12-22T06:52:12.3662550Z [36;1mpython -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1'[0m
+2026-12-22T06:52:12.3662895Z [36;1mnpm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24[0m
+2026-12-22T06:52:12.3663245Z [36;1mNODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"[0m
+2026-12-22T06:52:12.3663728Z [36;1mPYTHONPATH=services/420bnb:services/420bnb/tests python -u services/420bnb/tests/ss08_messenger_evm.py "$RUNNER_TEMP/bytecode" | tee "$d/messenger.txt"[0m
+2026-12-22T06:52:12.3664102Z [36;1mgit rev-parse HEAD > "$d/source.txt"[0m
+2026-12-22T06:52:12.3664359Z [36;1m(cd "$d" && sha256sum http.txt messenger.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)[0m
+2026-12-22T06:52:12.3700129Z shell: /usr/bin/bash -e {0}
+2026-12-22T06:52:12.3700274Z env:
+2026-12-22T06:52:12.3700663Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:52:12.3700903Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:12.3701138Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:52:12.3701370Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:12.3701579Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:12.3701785Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:12.3701995Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:52:12.3702175Z ##[endgroup]
+2026-12-22T06:52:15.6434615Z Collecting eth-tester==0.14.0b1 (from eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:15.6915617Z   Downloading eth_tester-0.14.0b1-py3-none-any.whl.metadata (36 kB)
+2026-12-22T06:52:15.7288377Z Collecting fastapi<1,>=0.115 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:15.7319194Z   Downloading fastapi-0.168.4-py3-none-any.whl.metadata (27 kB)
+2026-12-22T06:52:15.7483938Z Collecting uvicorn<1,>=0.30 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-22T06:52:15.7513090Z   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-22T06:52:15.7623146Z Collecting psycopg<4,>=3.2 (from psycopg[binary]<4,>=3.2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 3))
+2026-12-22T06:52:15.7651796Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+2026-12-22T06:52:15.8333069Z Collecting pydantic<3,>=2 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-22T06:52:15.8363133Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-22T06:52:15.8572262Z Collecting pytest<9,>=8 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-22T06:52:15.8600504Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-22T06:52:15.8705201Z Collecting httpx<1,>=0.27 (from -r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-22T06:52:15.8732196Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-22T06:52:15.8975767Z Collecting PyJWT<3,>=2.9 (from PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-22T06:52:15.9010388Z   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-12-22T06:52:15.9489729Z Collecting pycryptodome<4,>=3.21 (from -r services/420bnb/requirements-messenger.txt (line 2))
+2026-12-22T06:52:15.9519834Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-12-22T06:52:15.9616391Z Collecting eth-abi>=6 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:15.9642864Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-22T06:52:15.9728656Z Collecting eth-account>=0.14 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:15.9755261Z   Downloading eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-22T06:52:15.9833536Z Collecting eth-keys>=0.5 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:15.9903327Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2026-12-22T06:52:16.0073823Z Collecting eth-utils>=6 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.0101598Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-22T06:52:16.0270911Z Collecting rlp>=5 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.0297226Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-22T06:52:16.1852689Z Collecting semantic_version>=2.6.0 (from eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.1879555Z   Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+2026-12-22T06:52:16.2084674Z Collecting py-evm<0.13.0b1,>=0.12.0b2 (from eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.2135675Z   Downloading py_evm-0.12.1b1-py3-none-any.whl.metadata (6.1 kB)
+2026-12-22T06:52:16.2269916Z Collecting eth-hash<1.0.0,>=0.1.4 (from eth-hash[pysha3]<1.0.0,>=0.1.4; implementation_name == "cpython" and extra == "py-evm"->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.2296267Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-22T06:52:16.2556774Z Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.2599300Z   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+2026-12-22T06:52:16.2831388Z Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.2869755Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-22T06:52:16.2980546Z Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.3010684Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-22T06:52:16.3085116Z Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.3118405Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-22T06:52:16.3202178Z Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.3215791Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-22T06:52:16.3320322Z Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 1))
+2026-12-22T06:52:16.3346807Z   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-22T06:52:16.3447302Z Collecting click>=7.0 (from uvicorn<1,>=0.30->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-22T06:52:16.3473566Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-22T06:52:16.3552325Z Collecting h11>=0.8 (from uvicorn<1,>=0.30->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 2))
+2026-12-22T06:52:16.3579019Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-22T06:52:16.3660136Z Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-22T06:52:16.3686003Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-22T06:52:16.8115680Z Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 4))
+2026-12-22T06:52:16.8150740Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-22T06:52:16.8434026Z Collecting iniconfig>=1 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-22T06:52:16.8465263Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-22T06:52:16.8581739Z Collecting packaging>=20 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-22T06:52:16.8611429Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-22T06:52:16.8697671Z Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-22T06:52:16.8727417Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-22T06:52:16.8836064Z Collecting pygments>=2.7.2 (from pytest<9,>=8->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 5))
+2026-12-22T06:52:16.8864239Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-22T06:52:16.8986253Z Collecting certifi (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-22T06:52:16.9015398Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-22T06:52:16.9112090Z Collecting httpcore==1.* (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-22T06:52:16.9141684Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-22T06:52:16.9239848Z Collecting idna (from httpx<1,>=0.27->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 6))
+2026-12-22T06:52:16.9267718Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-22T06:52:16.9371159Z Collecting safe-pysha3>=1.0.0 (from eth-hash[pysha3]<1.0.0,>=0.1.4; implementation_name == "cpython" and extra == "py-evm"->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:16.9403462Z   Downloading safe_pysha3-1.0.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+2026-12-22T06:52:17.0254033Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]<4,>=3.2->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 3))
+2026-12-22T06:52:17.0286607Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-12-22T06:52:17.0473274Z Collecting cached-property>=1.5.1 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.0498706Z   Downloading cached_property-2.0.1-py3-none-any.whl.metadata (10 kB)
+2026-12-22T06:52:17.0570985Z Collecting eth-bloom>=1.0.3 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.0604230Z   Downloading eth_bloom-4.0.0-py3-none-any.whl.metadata (7.5 kB)
+2026-12-22T06:52:17.0691981Z Collecting eth-typing>=5.2.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.0723922Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-22T06:52:17.0883396Z Collecting lru-dict>=1.1.6 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.0920035Z   Downloading lru_dict-1.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (4.8 kB)
+2026-12-22T06:52:17.1008650Z Collecting py-ecc>=8.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.1038221Z   Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-22T06:52:17.1157754Z Collecting trie>=2.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.1205482Z   Downloading trie-4.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-22T06:52:17.2167089Z Collecting ckzg>=2.0.0 (from py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.2205163Z   Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2026-12-22T06:52:17.3186299Z Collecting cryptography>=3.4.0 (from PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-22T06:52:17.3222039Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-22T06:52:17.3824690Z Collecting cffi>=2.0.0 (from cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-22T06:52:17.3857053Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-22T06:52:17.3943401Z Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->PyJWT[crypto]<3,>=2.9->-r /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/services/420bnb/requirements.txt (line 7))
+2026-12-22T06:52:17.3970686Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-22T06:52:17.4058912Z Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.4086007Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2026-12-22T06:52:17.6988524Z Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.7022047Z   Downloading regex-2026.12.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-22T06:52:17.8824971Z Collecting bitarray>=2.4 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.8857379Z   Downloading bitarray-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+2026-12-22T06:52:17.9131180Z Collecting eth-keyfile>=0.10 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.9165716Z   Downloading eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+2026-12-22T06:52:17.9245843Z Collecting eth-rlp>=3 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.9273230Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2026-12-22T06:52:17.9350207Z Collecting hexbytes>=2 (from eth-account>=0.14->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.9376885Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-22T06:52:17.9848355Z Collecting cytoolz>=0.10.1 (from eth-utils>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:17.9888669Z   Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-22T06:52:18.0002831Z Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=6->eth-tester==0.14.0b1->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:18.0036790Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2026-12-22T06:52:18.0251580Z Collecting sortedcontainers>=2.1.0 (from trie>=2.0.0->py-evm<0.13.0b1,>=0.12.0b2->eth-tester[py-evm]==0.14.0b1)
+2026-12-22T06:52:18.0280243Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-22T06:52:18.0369768Z Downloading eth_tester-0.14.0b1-py3-none-any.whl (75 kB)
+2026-12-22T06:52:18.0413125Z Downloading fastapi-0.168.4-py3-none-any.whl (165 kB)
+2026-12-22T06:52:18.0457878Z Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-22T06:52:18.0500321Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+2026-12-22T06:52:18.0545110Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-22T06:52:18.0602182Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-22T06:52:18.0843527Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 152.5 MB/s  0:00:00
+2026-12-22T06:52:18.0871051Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-22T06:52:18.0917955Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-22T06:52:18.0961279Z Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-12-22T06:52:18.1002077Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-22T06:52:18.1300261Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 71.0 MB/s  0:00:00
+2026-12-22T06:52:18.1330266Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2026-12-22T06:52:18.1370273Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-22T06:52:18.1411730Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-22T06:52:18.1452682Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-12-22T06:52:18.1647105Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 203.5 MB/s  0:00:00
+2026-12-22T06:52:18.1710425Z Downloading py_evm-0.12.1b1-py3-none-any.whl (798 kB)
+2026-12-22T06:52:18.1750311Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.6/798.6 kB 233.5 MB/s  0:00:00
+2026-12-22T06:52:18.1778112Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-22T06:52:18.1816802Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-22T06:52:18.1856333Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-22T06:52:18.1897219Z Downloading cached_property-2.0.1-py3-none-any.whl (7.4 kB)
+2026-12-22T06:52:18.1936507Z Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2026-12-22T06:52:18.1981679Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-22T06:52:18.2023331Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-22T06:52:18.2346671Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 151.1 MB/s  0:00:00
+2026-12-22T06:52:18.2376119Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-22T06:52:18.2422366Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2026-12-22T06:52:18.2463314Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2026-12-22T06:52:18.2503441Z Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+2026-12-22T06:52:18.2544579Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 586.3/586.3 kB 127.0 MB/s  0:00:00
+2026-12-22T06:52:18.2571460Z Downloading bitarray-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (410 kB)
+2026-12-22T06:52:18.2630915Z Downloading eth_bloom-4.0.0-py3-none-any.whl (5.5 kB)
+2026-12-22T06:52:18.2670564Z Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+2026-12-22T06:52:18.2710583Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2026-12-22T06:52:18.2753479Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2026-12-22T06:52:18.2793665Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2026-12-22T06:52:18.2832497Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2026-12-22T06:52:18.2875095Z Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+2026-12-22T06:52:18.3043660Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 188.2 MB/s  0:00:00
+2026-12-22T06:52:18.3071226Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-22T06:52:18.3111687Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2026-12-22T06:52:18.3164875Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-22T06:52:18.3207465Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-22T06:52:18.3412301Z Downloading lru_dict-1.4.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (31 kB)
+2026-12-22T06:52:18.3454480Z Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-22T06:52:18.3496353Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-22T06:52:18.3538506Z Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+2026-12-22T06:52:18.3579998Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-22T06:52:18.3631614Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 264.3 MB/s  0:00:00
+2026-12-22T06:52:18.3658413Z Downloading regex-2026.12.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (829 kB)
+2026-12-22T06:52:18.3700090Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 829.4/829.4 kB 220.0 MB/s  0:00:00
+2026-12-22T06:52:18.3727216Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2026-12-22T06:52:18.3773114Z Downloading safe_pysha3-1.0.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (197 kB)
+2026-12-22T06:52:18.3816754Z Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+2026-12-22T06:52:18.3855550Z Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+2026-12-22T06:52:18.3895873Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2026-12-22T06:52:18.3935110Z Downloading trie-4.0.0-py3-none-any.whl (41 kB)
+2026-12-22T06:52:18.3974346Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-22T06:52:18.4013124Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-22T06:52:18.4052885Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-22T06:52:18.4090970Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-22T06:52:18.4131596Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-22T06:52:18.7410796Z Installing collected packages: sortedcontainers, ckzg, typing-extensions, toolz, semantic_version, safe-pysha3, regex, PyJWT, pygments, pycryptodome, pycparser, psycopg-binary, pluggy, packaging, lru-dict, iniconfig, idna, hexbytes, h11, eth-hash, click, certifi, cached-property, bitarray, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, psycopg, parsimonious, opentelemetry-api, httpcore, eth-typing, cytoolz, cffi, anyio, starlette, pydantic, httpx, eth-bloom, cryptography, fastapi, eth-utils, rlp, py-ecc, eth-keys, eth-abi, trie, eth-rlp, eth-keyfile, py-evm, eth-account, eth-tester
+2026-12-22T06:52:22.3645402Z 
+2026-12-22T06:52:22.3677562Z Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 bitarray-3.13.0 cached-property-2.0.1 certifi-2026.11.20 cffi-2.1.1 ckzg-2.1.8 click-8.5.1 cryptography-51.0.1 cytoolz-1.2.0 eth-abi-6.0.0 eth-account-0.14.0 eth-bloom-4.0.0 eth-hash-0.8.0 eth-keyfile-0.10.0 eth-keys-0.8.0 eth-rlp-3.0.0 eth-tester-0.14.0b1 eth-typing-6.0.0 eth-utils-6.0.0 fastapi-0.168.4 h11-0.16.0 hexbytes-2.0.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 lru-dict-1.4.1 opentelemetry-api-1.46.2 packaging-26.4 parsimonious-0.10.0 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 py-ecc-8.0.0 py-evm-0.12.1b1 pycparser-3.12 pycryptodome-3.24.1 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-8.4.2 regex-2026.12.19 rlp-5.0.0 safe-pysha3-1.0.7 semantic_version-2.10.0 sortedcontainers-2.4.0 starlette-1.11.2 toolz-1.2.0 trie-4.0.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0
+2026-12-22T06:52:22.3685077Z 
+2026-12-22T06:52:22.3685421Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-22T06:52:22.3685856Z [notice] To update, run: pip install --upgrade pip
+2026-12-22T06:52:24.8177211Z 
+2026-12-22T06:52:24.8177829Z added 9 packages in 2s
+2026-12-22T06:52:24.8178041Z 
+2026-12-22T06:52:24.8178146Z 1 package is looking for funding
+2026-12-22T06:52:24.8178339Z   run `npm fund` for details
+2026-12-22T06:52:31.8201390Z SS-08 canonical Messenger request, accept, reject, commitments, receipts, device rotation/revocation/recovery and source revocation passed
+2026-12-22T06:52:31.8333248Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/tempfile.py:1019: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp6bg1p_t4'>
+2026-12-22T06:52:31.8333703Z   _warnings.warn(warn_message, ResourceWarning)
+2026-12-22T06:52:31.9337098Z http.txt: OK
+2026-12-22T06:52:31.9337368Z messenger.txt: OK
+2026-12-22T06:52:31.9337510Z source.txt: OK
+2026-12-22T06:52:31.9390417Z ##[group]Run actions/upload-artifact@v4
+2026-12-22T06:52:31.9390598Z with:
+2026-12-22T06:52:31.9390722Z   name: ss08-messenger-evidence
+2026-12-22T06:52:31.9390872Z   path: /home/runner/work/_temp/ss08
+2026-12-22T06:52:31.9391022Z   if-no-files-found: error
+2026-12-22T06:52:31.9391156Z   compression-level: 6
+2026-12-22T06:52:31.9391278Z   overwrite: false
+2026-12-22T06:52:31.9391402Z   include-hidden-files: false
+2026-12-22T06:52:31.9391535Z env:
+2026-12-22T06:52:31.9391964Z   ACCOUNT420_TEST_DSN: ***127.0.0.1:5432/account420_test?sslmode=disable
+2026-12-22T06:52:31.9392227Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:31.9392462Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T06:52:31.9392692Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:31.9392903Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:31.9393137Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T06:52:31.9393352Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T06:52:31.9393530Z ##[endgroup]
+2026-12-22T06:52:32.0545759Z (node:5878) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:52:32.0546286Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:52:32.0606642Z With the provided path, there will be 4 files uploaded
+2026-12-22T06:52:32.0611150Z Artifact name is valid!
+2026-12-22T06:52:32.0612312Z Root directory input is valid!
+2026-12-22T06:52:32.3401311Z Beginning upload of artifact content to blob storage
+2026-12-22T06:52:32.3567841Z (node:5878) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-22T06:52:32.4596263Z Uploaded bytes 890
+2026-12-22T06:52:32.4907395Z Finished uploading artifact content to blob storage!
+2026-12-22T06:52:32.4907860Z SHA256 digest of uploaded artifact zip is 93897bbfef32aa06994a20ebc1a090936bf0ff4ba5d905f48712a4ddb103061e
+2026-12-22T06:52:32.4908534Z Finalizing artifact upload
+2026-12-22T06:52:32.8272927Z Artifact ss08-messenger-evidence.zip successfully finalized. Artifact ID 17520067938
+2026-12-22T06:52:32.8273679Z Artifact ss08-messenger-evidence has been successfully uploaded! Final size is 890 bytes. Artifact ID is 17520067938
+2026-12-22T06:52:32.8277731Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50994168761/artifacts/17520067938
+2026-12-22T06:52:32.8445824Z Post job cleanup.
+2026-12-22T06:52:32.9263947Z (node:5890) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:52:32.9264427Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:52:32.9379846Z Post job cleanup.
+2026-12-22T06:52:33.0275098Z (node:5898) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:52:33.0275859Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:52:33.0376711Z Post job cleanup.
+2026-12-22T06:52:33.1318081Z (node:5906) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T06:52:33.1318989Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T06:52:33.1500059Z Post job cleanup.
+2026-12-22T06:52:33.2198988Z [command]/usr/bin/git version
+2026-12-22T06:52:33.2236998Z git version 2.56.1
+2026-12-22T06:52:33.2260862Z Temporarily overriding HOME='/home/runner/work/_temp/fa3ba193-6316-45e2-b9a9-9b0820c9155a' before making global git config changes
+2026-12-22T06:52:33.2261698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T06:52:33.2263837Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-22T06:52:33.2299148Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T06:52:33.2354984Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T06:52:33.2615713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T06:52:33.2650603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T06:52:33.2884024Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T06:52:33.2925490Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T06:52:33.3255103Z Print service container logs: 5d2fb27400774fc4b77e88cbc14bd947_postgres16_eb7c6f
+2026-12-22T06:52:33.3258138Z ##[command]/usr/bin/docker logs --details ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:52:33.3370164Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-22T06:52:33.3370853Z  This user must also own the server process.
+2026-12-22T06:52:33.3371196Z  
+2026-12-22T06:52:33.3371446Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-22T06:52:33.3372189Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-22T06:52:33.3372562Z  The default text search configuration will be set to "english".
+2026-12-22T06:52:33.3372859Z  
+2026-12-22T06:52:33.3374036Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-22T06:52:33.3374697Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-22T06:52:33.3375531Z  2026-12-22 06:50:53.117 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-22T06:52:33.3376170Z  2026-12-22 06:50:53.117 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-22T06:52:33.3376586Z  2026-12-22 06:50:53.117 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-22T06:52:33.3377040Z  2026-12-22 06:50:53.118 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22T06:52:33.3377514Z  2026-12-22 06:50:53.121 UTC [64] LOG:  database system was shut down at 2026-12-22 06:50:53 UTC
+2026-12-22T06:52:33.3377805Z  2026-12-22 06:50:53.125 UTC [1] LOG:  database system is ready to accept connections
+2026-12-22T06:52:33.3378029Z  Data page checksums are disabled.
+2026-12-22T06:52:33.3378173Z  
+2026-12-22T06:52:33.3378343Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-22T06:52:33.3378569Z  creating subdirectories ... ok
+2026-12-22T06:52:33.3378911Z  selecting dynamic shared memory implementation ... posix
+2026-12-22T06:52:33.3379208Z  selecting default max_connections ... 100
+2026-12-22T06:52:33.3379466Z  selecting default shared_buffers ... 128MB
+2026-12-22T06:52:33.3379718Z  selecting default time zone ... Etc/UTC
+2026-12-22T06:52:33.3379961Z  creating configuration files ... ok
+2026-12-22T06:52:33.3380202Z  running bootstrap script ... ok
+2026-12-22T06:52:33.3380459Z  performing post-bootstrap initialization ... ok
+2026-12-22T06:52:33.3380730Z  syncing data to disk ... ok
+2026-12-22T06:52:33.3380929Z  
+2026-12-22T06:52:33.3381079Z  
+2026-12-22T06:52:33.3381281Z  Success. You can now start the database server using:
+2026-12-22T06:52:33.3381540Z  
+2026-12-22T06:52:33.3381744Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-22T06:52:33.3381997Z  
+2026-12-22T06:52:33.3382535Z  waiting for server to start....2026-12-22 06:50:52.835 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-22T06:52:33.3383280Z  2026-12-22 06:50:52.836 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22T06:52:33.3383759Z  2026-12-22 06:50:52.838 UTC [51] LOG:  database system was shut down at 2026-12-22 06:50:52 UTC
+2026-12-22T06:52:33.3384195Z  2026-12-22 06:50:52.841 UTC [48] LOG:  database system is ready to accept connections
+2026-12-22T06:52:33.3384517Z   done
+2026-12-22T06:52:33.3384681Z  server started
+2026-12-22T06:52:33.3384854Z  CREATE DATABASE
+2026-12-22T06:52:33.3385023Z  
+2026-12-22T06:52:33.3385174Z  
+2026-12-22T06:52:33.3385449Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-22T06:52:33.3385783Z  
+2026-12-22T06:52:33.3386007Z  2026-12-22 06:50:53.001 UTC [48] LOG:  received fast shutdown request
+2026-12-22T06:52:33.3386705Z  waiting for server to shut down....2026-12-22 06:50:53.002 UTC [48] LOG:  aborting any active transactions
+2026-12-22T06:52:33.3387290Z  2026-12-22 06:50:53.003 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-22T06:52:33.3387754Z  2026-12-22 06:50:53.004 UTC [49] LOG:  shutting down
+2026-12-22T06:52:33.3388087Z  2026-12-22 06:50:53.004 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-22T06:52:33.3389150Z  2026-12-22 06:50:53.072 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.065 s, sync=0.003 s, total=0.069 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-22T06:52:33.3390179Z  2026-12-22 06:50:53.079 UTC [48] LOG:  database system is shut down
+2026-12-22T06:52:33.3390456Z   done
+2026-12-22T06:52:33.3390618Z  server stopped
+2026-12-22T06:52:33.3390791Z  
+2026-12-22T06:52:33.3391028Z  PostgreSQL init process complete; ready for start up.
+2026-12-22T06:52:33.3391294Z  
+2026-12-22T06:52:33.3400234Z Stop and remove container: 5d2fb27400774fc4b77e88cbc14bd947_postgres16_eb7c6f
+2026-12-22T06:52:33.3403428Z ##[command]/usr/bin/docker rm --force ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:52:34.4722108Z ee435087235b7f2a2994bb401e950ec0deb6952b1b5f292d1792249c620f4ff6
+2026-12-22T06:52:34.4752607Z Remove container network: github_network_e8043696df5a47beab248882c03c3333
+2026-12-22T06:52:34.4755664Z ##[command]/usr/bin/docker network rm github_network_e8043696df5a47beab248882c03c3333
+2026-12-22T06:52:34.5469924Z github_network_e8043696df5a47beab248882c03c3333
+2026-12-22T06:52:34.5532179Z Cleaning up orphan processes
+2026-12-22T06:52:34.5781278Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

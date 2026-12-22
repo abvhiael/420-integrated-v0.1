@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17520067938,
+      "node_id": "MDg6QXJ0aWZhY3QxNzUyMDA2NzkzOA==",
+      "name": "ss08-messenger-evidence",
+      "size_in_bytes": 890,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17520067938",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17520067938/zip",
+      "expired": false,
+      "digest": "sha256:93897bbfef32aa06994a20ebc1a090936bf0ff4ba5d905f48712a4ddb103061e",
+      "created_at": "2026-12-22T06:52:32Z",
+      "updated_at": "2026-12-22T06:52:32Z",
+      "expires_at": "2026-12-29T06:50:38Z",
+      "workflow_run": {
+        "id": 50994168761,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss08",
+        "head_sha": "e71ee5932c1562abeb5f8f28b4a2711c090a1047"
+      }
+    }
+  ]
+}

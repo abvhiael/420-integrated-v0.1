@@ -44,6 +44,8 @@ func(h *Handler) startUpload(ctx context.Context,actor,id string,v UploadInput)e
  e=tx.QueryRowContext(ctx,"SELECT id::text,publication_id::text,mime,expected_size,expected_sha,alt FROM smoke_signals.rich_uploads WHERE id=$1",v.ID).Scan(&existing.ID,&publication,&existing.MIME,&existing.Size,&existing.SHA256,&existing.Alt)
  if e==nil{if publication!=id||existing!=v{return ErrSignalConflict};return tx.Commit()}
  if !errors.Is(e,sql.ErrNoRows){return e}
+ var reserved bool
+ if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.canonical_media WHERE upload_id=$1)",v.ID).Scan(&reserved);e!=nil{return e};if reserved{return ErrSignalConflict}
  var count int;var total int64
  if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.rich_uploads WHERE publication_id=$1",id).Scan(&count);e!=nil{return e}
  if e=tx.QueryRowContext(ctx,"SELECT COALESCE(sum(u.expected_size+COALESCE(octet_length(u.content),0)+COALESCE(octet_length(u.thumbnail),0)),0) FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE p.author=$1",actor).Scan(&total);e!=nil{return e}

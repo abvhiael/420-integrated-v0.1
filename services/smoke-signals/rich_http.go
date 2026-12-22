@@ -10,6 +10,8 @@ func(h *Handler) serveRich(w http.ResponseWriter,r *http.Request,path string){
  id,action:=p[2],p[3]
  if action=="content"||action=="thumbnail"{
  if r.Method!="GET"&&r.Method!="HEAD"{deny(w,405);return};if r.URL.RawQuery!=""{deny(w,400);return}
+ handled,err:=h.canonicalProjection(w,r,viewer,id,action)
+ if err!=nil{signalError(w,err);return};if handled{return}
  field:="content";shaField:="content_sha";if action=="thumbnail"{field="thumbnail";shaField="thumbnail_sha"}
  var body []byte;var mime,sha string
  e=h.db.QueryRowContext(ctx,"SELECT u."+field+",u.mime,u."+shaField+" FROM smoke_signals.rich_uploads u JOIN smoke_signals.publications p ON p.id=u.publication_id WHERE u.id=$1 AND u.content IS NOT NULL AND "+richVisible,id,viewer).Scan(&body,&mime,&sha)

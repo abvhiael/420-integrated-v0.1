@@ -88,6 +88,7 @@ func richReadyToPublish(ctx context.Context,tx *sql.Tx,id string,parts []string)
  if !textOK&&len(parts)!=1{return false,nil}
  var ok bool
  e:=tx.QueryRowContext(ctx,`SELECT NOT EXISTS(SELECT 1 FROM smoke_signals.rich_uploads WHERE publication_id=$1 AND content IS NULL)
+ AND NOT EXISTS(SELECT 1 FROM smoke_signals.canonical_media j JOIN smoke_signals.rich_uploads u ON u.id=j.upload_id WHERE u.publication_id=$1 AND (j.stage<>'READY' OR j.withdrawn))
  AND ($2 OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads WHERE publication_id=$1 AND content IS NOT NULL)
  OR EXISTS(SELECT 1 FROM smoke_signals.rich_content WHERE publication_id=$1 AND (length(btrim(article))>0 OR cardinality(poll_options)>=2)))`,id,textOK).Scan(&ok)
  return ok,e
@@ -104,5 +105,5 @@ func RichReady(ctx context.Context,db *sql.DB)error{
  {"rich_content",[]string{"title","article","warning","poll_options","poll_seconds"},[]string{"publication_id"}},
  {"rich_uploads",[]string{"received","content","thumbnail","content_sha","thumbnail_sha"},[]string{"id","publication_id","mime","expected_size","expected_sha","alt","created_at"}},
  }{for _,group:=range []struct{cols []string;want bool}{{entry.allowed,true},{entry.denied,false}}{for _,col:=range group.cols{var ok bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+entry.table,col).Scan(&ok);e!=nil{return e};if ok!=group.want{return ErrSignalForbidden}}}}
- return nil
+ return canonicalMediaReady(ctx,db)
 }

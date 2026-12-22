@@ -119,3 +119,18 @@ var _ CanonicalDeleter = CanonicalVideo{}
 var _ storage420.Transport = CanonicalVideo{}
 var _ Ingestor = CanonicalVideo{}
 var _ ManifestReader = CanonicalVideo{}
+
+
+// ReadPublicProjection is a server-side public-asset delivery operation.
+// The application must authorize the current publication/audience before
+// calling and recheck it before sending bytes. No private asset or arbitrary
+// object reference is accepted; no viewer is impersonated as the owner.
+func(v CanonicalVideo) ReadPublicProjection(ctx context.Context,a Asset)([]byte,error){
+ if !v.match(a)||a.State!=StateReady||!validAssetIdentity(a)||hex.EncodeToString(v.Binding.ProvenanceHash[:])!=v.Placement.Object.ShardRoot{return nil,ErrAccessDenied}
+ actor:=authority.Actor{Wallet:v.Placement.Consumer}
+ if err:=AuthorizePublicProjection(ctx,v.Guard,actor,a,v.Binding);err!=nil{return nil,err}
+ body,e,err:=v.Provider.ReadStored(ctx,v.Placement);if err!=nil{return nil,err}
+ if !v.whole(e){return nil,ErrCanonicalNotReady}
+ if err=AuthorizePublicProjection(ctx,v.Guard,actor,a,v.Binding);err!=nil{return nil,err}
+ return body,nil
+}

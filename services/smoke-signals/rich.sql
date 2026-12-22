@@ -55,3 +55,29 @@ BEGIN
 END $$;
 DROP TRIGGER IF EXISTS ss_check_smoke_length ON smoke_signals.publications;
 CREATE TRIGGER ss_check_smoke_length BEFORE INSERT OR UPDATE OF parts ON smoke_signals.publications FOR EACH ROW EXECUTE FUNCTION smoke_signals.check_smoke_length();
+
+
+-- Canonical media lifecycle journal. Never delete a journal on post removal:
+-- the provider may still hold bytes and canonical obligations.
+CREATE TABLE IF NOT EXISTS smoke_signals.canonical_media(
+ upload_id uuid PRIMARY KEY,
+ publication_id uuid NOT NULL REFERENCES smoke_signals.publications(id),
+ subject text NOT NULL REFERENCES smoke_signals.profiles(subject),
+ target_hash text NOT NULL CHECK(target_hash ~ '^[0-9a-f]{64}$'),
+ asset jsonb NOT NULL,
+ plan jsonb NOT NULL,
+ stage text NOT NULL CHECK(stage IN ('PREPARED','UPLOADED','READY','DELETED')),
+ withdrawn boolean NOT NULL DEFAULT false,
+ CHECK(asset->>'State'=stage),
+ CHECK(asset->>'ID'=upload_id::text),
+ CHECK(stage<>'DELETED' OR withdrawn)
+);
+CREATE INDEX IF NOT EXISTS ss_canonical_media_publication ON smoke_signals.canonical_media(publication_id);
+CREATE OR REPLACE FUNCTION smoke_signals.withdraw_canonical_media()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
+BEGIN
+ UPDATE smoke_signals.canonical_media SET withdrawn=true WHERE upload_id=OLD.id AND NOT withdrawn;
+ RETURN OLD;
+END $$;
+DROP TRIGGER IF EXISTS ss_withdraw_canonical_media ON smoke_signals.rich_uploads;
+CREATE TRIGGER ss_withdraw_canonical_media AFTER DELETE ON smoke_signals.rich_uploads FOR EACH ROW EXECUTE FUNCTION smoke_signals.withdraw_canonical_media();

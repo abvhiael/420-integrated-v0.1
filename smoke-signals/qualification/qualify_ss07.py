@@ -43,7 +43,7 @@ def main():
         Image.new("RGB",(64,32),"green").save(photo);Image.new("RGB",(32,64),"purple").save(other)
         Image.new("RGB",(32,32),"green").save(gif,save_all=True,append_images=[Image.new("RGB",(32,32),"blue")],duration=200,loop=0)
         subprocess.run(["ffmpeg","-nostdin","-v","error","-f","lavfi","-i","color=c=green:s=64x64:r=24","-t","1","-c:v","libx264","-threads","1","-pix_fmt","yuv420p","-movflags","+faststart","-y",str(video)],check=True)
-        browser=pw.chromium.launch(args=["--no-proxy-server",f"--host-resolver-rules=MAP smokesignals.420integrated.org {endpoint}, MAP auth.420integrated.org {endpoint}, MAP * ~NOTFOUND"])
+        browser=pw.chromium.launch(channel="chromium",args=["--no-proxy-server",f"--host-resolver-rules=MAP smokesignals.420integrated.org {endpoint}, MAP auth.420integrated.org {endpoint}, MAP * ~NOTFOUND"])
         try:
             ca=browser.new_context(ignore_https_errors=True,viewport={"width":1440,"height":900},reduced_motion="reduce",device_scale_factor=1)
             a=ca.new_page();a.on("pageerror",lambda e:errors.append(str(e)));sign_in(a)
@@ -73,7 +73,16 @@ def main():
                 assert time.monotonic()<deadline,"thumbnail decode timeout"
                 time.sleep(.1)
             button(a,"Play GIF").click();expect(a.get_by_role("img",name="Animated example")).to_have_attribute("src",__import__("re").compile("/content$"))
-            print("Checking video decoding",flush=True)
+            print("Checking full Chromium video decoding",flush=True)
+            capabilities=a.evaluate("""()=>{const v=document.createElement('video');return {ua:navigator.userAgent,mp4:v.canPlayType('video/mp4; codecs="avc1.640028"')}}""")
+            print("Browser capabilities",capabilities,flush=True)
+            assert capabilities["mp4"],capabilities
+            # Independently verify the real protected video response through
+            # Chromium's host resolver, not the APIRequestContext DNS.
+            video_id=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/'+id,{cache:'no-store'});if(!r.ok)throw Error('rich '+r.status);return (await r.json()).attachments.find(x=>x.mime==='video/mp4').id}""",saved.split("/")[-1])
+            receipt=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/uploads/'+id+'/content',{headers:{Range:'bytes=0-11'},cache:'no-store'});const b=new Uint8Array(await r.arrayBuffer());return {status:r.status,type:r.headers.get('content-type'),range:r.headers.get('content-range'),signature:String.fromCharCode(...b.slice(4,8)),bytes:b.length}}""",video_id)
+            print("Video range response",receipt,flush=True)
+            assert receipt["status"]==206 and receipt["type"]=="video/mp4" and receipt["signature"]=="ftyp" and receipt["bytes"]==12,receipt
             button(a,"Load video").click();expect(a.locator("video")).to_be_visible()
             deadline=time.monotonic()+15
             while True:
@@ -84,6 +93,15 @@ def main():
                 time.sleep(.1)
             print("PASS decoded video",flush=True)
             assert a.locator("video").evaluate("(v)=>v.videoWidth>0 && v.videoHeight>0")
+            a.locator("video").evaluate("(v)=>{v.muted=true;v.play().catch(e=>{v.dataset.playError=e.name})}")
+            deadline=time.monotonic()+10
+            while True:
+                playback=a.locator("video").evaluate("(v)=>({time:v.currentTime,error:v.error?.code||0,playError:v.dataset.playError||''})")
+                assert not playback["error"] and not playback["playError"],playback
+                if playback["time"]>0.1:break
+                assert time.monotonic()<deadline,("playback did not advance",playback)
+                time.sleep(.1)
+            print("PASS actual playback clock advanced",playback,flush=True)
             for w,h in views:
                 a.set_viewport_size({"width":w,"height":h});a.goto(saved)
                 expect(button(a,"Reveal sensitive content")).to_be_visible();button(a,"Reveal sensitive content").click()
@@ -108,5 +126,5 @@ def main():
             assert not errors,errors
             ca.close();cb.close()
         finally:browser.close()
-    (OUT/"browser.json").write_text(json.dumps({"viewports":results,"actual_http":True,"character_limit":420,"multi_image":True,"gif":True,"video":True,"article":True,"poll":True,"sensitive_reveal":True,"privacy":True,"deletion":True},indent=2)+"\n")
+    (OUT/"browser.json").write_text(json.dumps({"viewports":results,"actual_http":True,"character_limit":420,"multi_image":True,"gif":True,"video":True,"video_range":True,"playback_advanced":True,"browser_channel":"chromium","article":True,"poll":True,"sensitive_reveal":True,"privacy":True,"deletion":True},indent=2)+"\n")
 if __name__=="__main__":main()

@@ -23,7 +23,16 @@ function gallery(box,v){
  const fig=el("figure"),caption=el("figcaption",a.alt);
  const image=el("img");image.src=path(a.id,"thumbnail");image.alt=a.alt;image.loading="lazy";image.decoding="async";
  if(a.mime==="video/mp4"){
- const play=button("Load video",()=>{const video=el("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.setAttribute("aria-label",a.alt);video.poster=path(a.id,"thumbnail");video.src=path(a.id,"content");image.replaceWith(video);play.remove();});fig.append(image,play);
+ const playbackStatus=el("p","","signal-meta");playbackStatus.setAttribute("role","status");
+ const play=button("Load video",()=>{
+ const video=el("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.setAttribute("aria-label",a.alt);video.poster=path(a.id,"thumbnail");
+ const source=el("source");source.type="video/mp4";source.src=path(a.id,"content");video.append(source);
+ playbackStatus.textContent="Loading video…";play.disabled=true;
+ const fail=()=>{if(!video.isConnected)return;video.pause();video.replaceWith(image);video.removeAttribute("src");source.removeAttribute("src");video.load();play.disabled=false;playbackStatus.textContent="Video could not be decoded or retrieved. Retry, or use a browser with MP4 (H.264) playback support.";};
+ source.addEventListener("error",fail,{once:true});video.addEventListener("error",fail,{once:true});
+ video.addEventListener("loadedmetadata",()=>{playbackStatus.textContent="";play.hidden=true;},{once:true});
+ image.replaceWith(video);video.load();
+ });fig.append(image,play,playbackStatus);
  }else{
  const open=button(a.mime==="image/gif"?"Play GIF":"Show full image",()=>{image.src=path(a.id,"content");open.remove();});fig.append(image,open);
  }fig.append(caption);grid.append(fig);

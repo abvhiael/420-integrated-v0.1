@@ -5,6 +5,8 @@ import (
  "encoding/hex"
  "fmt"
  "strings"
+ "time"
+ "math"
 )
 
 // MediaPlacement binds an operator-selected Storage agreement to the exact
@@ -22,6 +24,11 @@ type MediaPlacementEvidence struct {
  ProviderID string
  Assignment Assignment
  Retired bool
+ ManifestHash string
+ ObjectRoot string
+ DataShards uint32
+ TotalShards uint32
+ ObjectSize uint64
 }
 
 // VerifyMediaPlacement reads one canonical block, verifies all linked records,
@@ -46,15 +53,15 @@ func (r RPCStorageReader) VerifyMediaPlacement(ctx context.Context, in MediaPlac
  }
  a,err:=call(r.Contracts.Agreement,"getAgreement(bytes32)",18,aid);if err!=nil{return out,err}
  size,sok:=wordUint64(a[10]);start,stok:=wordUint64(a[11]);end,eok:=wordUint64(a[12]);state,ok:=wordUint64(a[16])
- if !ok||!sok||!stok||!eok||start>=end||size!=in.Object.SizeBytes||!wordBool(a[17])||a[0]!=owner||a[2]!=oid||a[3]!=root||a[8]!=cid||a[9]!=rid||zeroWord(a[4])||zeroWord(a[7]){return out,ErrInvalidChainState}
+ if !ok||!sok||!stok||!eok||start>=end||end>math.MaxInt64||size!=in.Object.SizeBytes||!wordBool(a[17])||a[0]!=owner||a[2]!=oid||a[3]!=root||a[8]!=cid||a[9]!=rid||zeroWord(a[4])||zeroWord(a[7]){return out,ErrInvalidChainState}
  // Active agreements cannot be cancelled early. Retirement confirmation
  // requires completed agreement, released capacity and expired commitment.
  if (!retired&&state!=2)||(retired&&state!=3){return out,ErrInactiveAssignment}
  canonical,err:=call(r.Contracts.Manifest,"canonicalManifestId(address,bytes32,bytes32)",1,owner,oid,a[4]);if err!=nil{return out,err};if canonical[0]!=mid{return out,ErrInvalidChainState}
  m,err:=call(r.Contracts.Manifest,"getManifest(bytes32)",13,mid);if err!=nil{return out,err}
  data,dok:=wordUint64(m[8]);total,tok:=wordUint64(m[9]);placed,pok:=wordUint64(m[10])
- ad,adok:=wordUint64(a[14]);at,atok:=wordUint64(a[15])
- if !dok||!tok||!pok||!adok||!atok||data==0||total<data||total>1024||placed!=total||ad!=data||at!=total||uint64(in.Object.ShardIndex)>=total||!wordBool(m[11])||!wordBool(m[12])||m[0]!=owner||m[1]!=oid||m[3]!=a[4]||zeroWord(m[2]){return out,ErrInvalidChainState}
+ ad,adok:=wordUint64(a[14]);at,atok:=wordUint64(a[15]);osize,osok:=wordUint64(m[6])
+ if !dok||!tok||!pok||!adok||!atok||!osok||osize==0||data==0||total<data||total>1024||placed!=total||ad!=data||at!=total||uint64(in.Object.ShardIndex)>=total||!wordBool(m[11])||!wordBool(m[12])||m[0]!=owner||m[1]!=oid||m[3]!=a[4]||zeroWord(m[2]){return out,ErrInvalidChainState}
  p,err:=call(r.Contracts.Manifest,"placementAt(bytes32,uint32)",8,mid,uintWord(uint64(in.Object.ShardIndex)));if err!=nil{return out,err}
  ps,psok:=wordUint64(p[5]);pi,piok:=wordUint64(p[6])
  if !psok||!piok||ps!=size||pi!=uint64(in.Object.ShardIndex)||!wordBool(p[7])||p[0]!=mid||p[1]!=aid||p[2]!=cid||p[3]!=nid||p[4]!=root{return out,ErrInvalidChainState}
@@ -80,6 +87,6 @@ func (r RPCStorageReader) VerifyMediaPlacement(ctx context.Context, in MediaPlac
  }
  check,err:=r.Backend.BlockByNumber(ctx,block.Number);if err!=nil{return out,err}
  if check.Number!=block.Number||!strings.EqualFold(check.Hash,block.Hash){return out,ErrInvalidChainState}
- out=MediaPlacementEvidence{Block:block,ProviderID:wordHex(c[0]),Assignment:Assignment{AgreementID:wordHex(aid),CommitmentID:wordHex(cid),NodeID:wordHex(nid),ShardRoot:hex.EncodeToString(root[:]),SizeBytes:size,Active:!retired},Retired:retired}
+ out=MediaPlacementEvidence{Block:block,ProviderID:wordHex(c[0]),Assignment:Assignment{AgreementID:wordHex(aid),CommitmentID:wordHex(cid),NodeID:wordHex(nid),ShardRoot:hex.EncodeToString(root[:]),SizeBytes:size,StartTime:time.Unix(int64(start),0).UTC(),EndTime:time.Unix(int64(end),0).UTC(),Active:!retired},Retired:retired,ManifestHash:wordHex(m[3]),ObjectRoot:wordHex(m[2]),ObjectSize:osize,DataShards:uint32(data),TotalShards:uint32(total)}
  return out,nil
 }

@@ -15,37 +15,19 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Qualify corrected Media adapter only
+      - name: Qualify changed provider, Media and actor boundaries only
         run: |
           set -euo pipefail
           e="$RUNNER_TEMP/ss07-lifecycle-evidence"
           mkdir -p "$e"
-          go test ./execution/storage -run '^TestSS07CanonicalProviderTransport
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss07-canonical-lifecycle-evidence
-          path: ${{ runner.temp }}/ss07-lifecycle-evidence
-          if-no-files-found: error
- -count=1 -v | tee "$e/provider.txt"
-          go test ./media/api -run '^TestSS07SmokeSignalsActorBinding
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss07-media-adapter-evidence
-          path: evidence
-          if-no-files-found: error
- -count=1 -v | tee "$e/binding.txt"
-          go test ./media/storage -run '^TestSS07CanonicalVideoRequiresVerifiedMediaActor
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss07-media-adapter-evidence
-          path: evidence
-          if-no-files-found: error
- -count=1 -v | tee "$e/media.txt"
+          go test ./execution/storage -run '^TestSS07CanonicalProviderTransport$' -count=1 -v | tee "$e/provider.txt"
+          go test ./media/api -run '^TestSS07SmokeSignalsActorBinding$' -count=1 -v | tee "$e/binding.txt"
+          go test ./media/storage -run '^TestSS07CanonicalVideoRequiresVerifiedMediaActor$' -count=1 -v | tee "$e/media.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
           git rev-parse HEAD > "$e/source.txt"
           (cd "$e" && sha256sum provider.txt binding.txt media.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: ss07-media-adapter-evidence
-          path: evidence
+          name: ss07-canonical-lifecycle-evidence
+          path: ${{ runner.temp }}/ss07-lifecycle-evidence
           if-no-files-found: error

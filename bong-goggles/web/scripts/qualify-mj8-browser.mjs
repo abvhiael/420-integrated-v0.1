@@ -1,0 +1,202 @@
+import assert from 'node:assert/strict';
+import {chromium,firefox,webkit} from 'playwright';
+import {readFileSync} from 'node:fs';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
+import {resolve} from 'node:path';
+import {RULESET_BLOB,seededWall} from '../core/mahjong-wall.js';
+import {createLocalMahjong,MJ_LOCAL_KEY} from '../core/mahjong-local.js';
+import {computerSaveKey} from '../core/mahjong-computer-session.js';
+const {MJ8_URL:base,MJ8_COOKIE_NAME:cookieName,MJ8_MATCHES:matchesJSON,MJ8_COMPLETED:completedJSON}=process.env;
+const out=resolve(import.meta.dirname,'../../../qualification/mj8');await mkdir(out,{recursive:true});
+const report={status:'FAIL',viewports:[],compatibility:[],scenarios:[],errors:[],externalRequests:0,expectedReconnectErrors:0};
+const sizes=[[1920,1080],[1440,900],[1280,720],[768,1024],[1024,768],[390,844],[320,640]];
+const csp=(await import('node:fs/promises').then(fs=>fs.readFile(resolve(import.meta.dirname,'../_headers'),'utf8'))).split('\n').find(l=>l.trim().startsWith('Content-Security-Policy:')).trim().slice('Content-Security-Policy:'.length).trim();
+const root='[data-mj-tabletop][data-bound=true]',status='[data-mj-status]',action=a=>'[data-mj-action="'+a+'"]',tile='[data-mj-tile]';
+const journal={schema:1,ruleset:RULESET_BLOB,dealer:0,walls:[seededWall(91827)],ops:[]};
+const matches=JSON.parse(matchesJSON||'[]');
+const activePages=[];
+const engines={chromium,firefox,webkit};
+const fail=s=>{report.errors.push(String(s));console.error(s);};
+async function context(browser,width,height,{touch=false,cookie,key,saved=journal}={}){
+ const storageState={cookies:[],origins:key?[{origin:base,localStorage:[{name:key,value:JSON.stringify(saved)}]}]:[]};
+ const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,ignoreHTTPSErrors:true,reducedMotion:'reduce',storageState});
+ if(cookie)await ctx.addCookies([{name:cookieName,value:cookie,url:base,secure:true,httpOnly:true,sameSite:'Lax'}]);
+ const p=await ctx.newPage(),state={offline:false,workers:0};
+ activePages.push(p);p.on('worker',()=>state.workers++);p.on('pageerror',e=>fail(e.message));
+ p.on('console',m=>{if(m.type()==='error'){if(state.offline&&/network|internet|fetch|failed to load|load failed/i.test(m.text()))report.expectedReconnectErrors++;else fail('console: '+m.text());}});
+ p.on('response',r=>{if(r.status()>=400&&['image','stylesheet','script','font'].includes(r.request().resourceType()))fail('asset HTTP '+r.status()+' '+r.url());});
+ p.on('requestfailed',r=>{if(r.resourceType()==='image'&&!state.offline&&!/ABORTED|CANCELLED|cancelled/i.test(r.failure()?.errorText||''))fail('image request '+r.url()+' '+r.failure()?.errorText);});
+ await p.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){report.externalRequests++;return r.abort();}return r.continue();});
+ return {p,ctx,state};
+}
+async function visit(p,path){
+ const r=await p.goto(base+path);assert.ok(r?.ok(),'route '+path);
+ assert.equal(await r.headerValue('content-security-policy'),csp,'published CSP must be enforced unchanged');
+ await p.locator(root).waitFor();
+}
+async function activate(l,touch=false){if(touch)await l.tap();else{await l.focus();await l.press('Enter');}}
+async function box(l,label){const b=await l.boundingBox();assert.ok(b&&b.width>0&&b.height>0,'missing '+label);return b;}
+async function geometry(p,w,h,chat=false){
+ const board=await box(p.locator('.mj-board'),'board'),rack=await box(p.locator('.mj-rack'),'rack'),actions=await box(p.locator('.mj-actions'),'actions'),side=await box(p.locator('.mj-chat'),'chat');
+ assert.ok(board.width>=w*(w>=1280?.69:.88),'table is not expanded: '+JSON.stringify(board));
+ assert.ok(rack.y>=board.y-1&&rack.y+rack.height<=board.y+board.height+1,'rack outside board');
+ assert.ok(actions.y>=board.y+board.height-1,'action row not below table');
+ if(w>=1280)assert.ok(side.x>=board.x+board.width-2,'chat is not right of board');
+ else assert.ok(side.y>=actions.y+actions.height-2,'chat must follow gameplay');
+ const all=p.locator(root+' :is(.mj-seat,.mj-player,.mj-felt,.mj-rack,.mj-actions,.mj-panel,button,input,img):visible');
+ for(let i=0;i<await all.count();i++){const b=await all.nth(i).boundingBox();if(b)assert.ok(b.x>=-2&&b.x+b.width<=w+2,'horizontal overflow at '+w+' '+JSON.stringify(b));}
+ assert.equal(await p.locator('[data-mj-seat]').count(),4);assert.equal(await p.locator('.mj-scores strong').count(),4);
+ if(w<=600){for(const a of await p.locator(action('pass')+','+action('discard')).all()){assert.ok((await box(a,'touch action')).height>=44);}}
+ if(chat)await p.locator('#mj-chat-input:not([disabled])').waitFor();
+ return {boardWidth:Math.round(board.width),rackHeight:Math.round(rack.height),chatPlacement:w>=1280?'right':'below'};
+}
+async function chooseTile(p,touch){
+ const first=p.locator(tile).first();await first.waitFor();const id=await first.getAttribute('data-mj-tile');assert.ok(id);
+ const selected=p.locator(tile+'[aria-pressed=true]');
+ if(touch)await first.tap();else{await first.focus();await first.press('Space');}
+ await selected.waitFor();assert.equal(await selected.getAttribute('data-mj-tile'),id);
+ await p.locator(action('discard')+':enabled').waitFor();
+ return id;
+}
+async function rules(p,touch){
+ await activate(p.getByRole('button',{name:'Rules',exact:true}),touch);
+ const dialog=p.getByRole('dialog');await dialog.waitFor();
+ await dialog.locator('[data-mj-rulebook]').waitFor();
+ assert.ok(await dialog.getByText('Green Goddess',{exact:false}).count()>0);
+ assert.ok(await dialog.locator('img').count()>0);
+ await activate(dialog.getByRole('button',{name:'Close',exact:true}),touch);
+ await dialog.waitFor({state:'hidden'});
+}
+async function local(browser,w,h,{compat=false}={}){
+ const touch=w<=600,{p,ctx}=await context(browser,w,h,{touch,key:MJ_LOCAL_KEY});
+ try{
+  await visit(p,'/games/mahjong/play?mode=human');
+  assert.equal(await p.locator(tile).count(),0,'handoff must conceal rack');
+  await activate(p.locator('[data-mj-stage-controls] [data-mj-reveal]'),touch);
+  if(await p.locator(action('draw')).isEnabled())await activate(p.locator(action('draw')),touch);
+  await p.locator(tile).first().waitFor();
+  const layout=await geometry(p,w,h);await chooseTile(p,touch);
+  await activate(p.locator(action('discard')),touch);
+  await p.locator('[data-mj-reveal]').waitFor();assert.equal(await p.locator(tile).count(),0);
+  await activate(p.locator('[data-mj-reveal]'),touch);
+  await p.locator(action('pass')+':enabled').waitFor();
+  await activate(p.locator(action('pass')),touch);
+  await p.locator('[data-mj-reveal]').waitFor();
+  await p.reload();await p.locator(root).waitFor();await p.locator('.mj-local-panel').filter({hasText:'Local match recovered'}).waitFor();
+  await rules(p,touch);
+  if(!compat&&w===1920){
+   await p.getByRole('button',{name:'Full screen',exact:true}).click();
+   await p.getByRole('button',{name:'Exit full screen',exact:true}).waitFor();
+   await p.getByRole('button',{name:'Exit full screen',exact:true}).click();
+   await p.getByRole('button',{name:'Full screen',exact:true}).waitFor();
+   report.scenarios.push('Chromium full-screen entry and exit');
+  }
+  await activate(p.locator('[data-mj-reveal]'),touch);
+  await p.screenshot({path:resolve(out,(compat?'compat-':'local-')+browser.browserType().name()+'-'+w+'x'+h+'.png'),fullPage:true});
+  return layout;
+ }finally{await ctx.close();}
+}
+async function online(browser,w,h,match,{compat=false}={}){
+ const touch=w<=600,{p,ctx,state}=await context(browser,w,h,{touch,cookie:match.cookie});
+ const api=base+'/social-api/v1/mahjong-matches/'+match.id;
+ try{
+  await visit(p,'/games/mahjong/play?mode=online&match='+match.id);
+  await p.locator('#mj-chat-input:not([disabled])').waitFor();
+  const layout=await geometry(p,w,h,true);
+  if(!compat){
+   const before=await ctx.request.get(api);assert.equal(before.status(),200);const v=(await before.json()).match;
+   if(await p.locator(action('draw')).isEnabled())await activate(p.locator(action('draw')),touch);
+   const discarded=await chooseTile(p,touch);
+   const response=p.waitForResponse(r=>r.url()===api+'/action'&&r.request().method()==='POST');
+   await activate(p.locator(action('discard')),touch);const r=await response;assert.equal(r.status(),200);
+   const accepted=(await r.json()).match;assert.ok(accepted.revision>v.revision);await p.locator(tile+'[data-mj-tile="'+discarded+'"]').waitFor({state:'detached'});
+   await p.reload();await p.locator(root).waitFor();assert.equal(await p.locator(tile+'[data-mj-tile="'+discarded+'"]').count(),0);
+   const msg='MJ8 '+w+'x'+h;const input=p.locator('#mj-chat-input:not([disabled])');await input.waitFor();await input.fill(msg);
+   await activate(p.locator('[data-mj-chat-form] button'),touch);await p.locator('.mj-chat-log').getByText(msg,{exact:false}).waitFor();
+   if(w===390){
+    state.offline=true;await ctx.setOffline(true);
+    await p.locator(status).filter({hasText:/unavailable|failed to fetch|network|load failed/i}).waitFor({timeout:15000});
+    await ctx.setOffline(false);
+    await p.locator(status).filter({hasText:/claim responses|Choose your response|choose a legal action|draw a tile/}).waitFor({timeout:15000});
+    state.offline=false;report.scenarios.push('mobile online connection loss and recovery');
+   }
+   await p.screenshot({path:resolve(out,'online-'+w+'x'+h+'.png'),fullPage:true});
+  }else{
+   await rules(p,touch);
+   await p.screenshot({path:resolve(out,'compat-online-'+browser.browserType().name()+'-'+w+'.png'),fullPage:true});
+  }
+  return layout;
+ }finally{await ctx.close();}
+}
+async function computer(browser){
+ const {p,ctx,state}=await context(browser,390,844,{touch:true,key:computerSaveKey('easy')});
+ try{
+  await visit(p,'/games/mahjong/play?difficulty=easy');
+  await p.locator(status).filter({hasText:/You —|Hand complete/}).waitFor({timeout:30000});
+  if(await p.locator(action('draw')).isEnabled())await activate(p.locator(action('draw')),true);
+  if(await p.locator(action('pass')).isEnabled())await activate(p.locator(action('pass')),true);
+  else{await chooseTile(p,true);await activate(p.locator(action('discard')),true);}
+  await p.locator(status).filter({hasText:/You —|Hand complete|Match complete/}).waitFor({timeout:30000});
+  assert.ok(state.workers>0,'actual computer module worker required');
+  await p.reload();await p.locator('.mj-local-panel').filter({hasText:'Local match recovered'}).waitFor();
+  report.scenarios.push('mobile computer worker responsiveness and recovery');
+ }finally{await ctx.close();}
+}
+function terminalLocalFixture(){
+ const traces=JSON.parse(gunzipSync(readFileSync(resolve(import.meta.dirname,'../../../qualification/mj3-8/match-traces.json.gz'))));
+ const tr=traces.find(t=>t.name==='full-match');assert.ok(tr);const walls=tr.walls??[tr.wall];let index=1,terminal;
+ const s=createLocalMahjong({initialJournal:{schema:1,ruleset:RULESET_BLOB,dealer:tr.dealer,walls:[walls[0]],ops:[]},wallFactory:()=>{assert.ok(index<walls.length);return walls[index++];}});
+ function apply(c){const v=s.view();let a;if(c.type==='discard'){a=v.legalActions.find(a=>a.action==='discard');assert.ok(a?.tileIds.includes(c.id));a={...a,tileId:c.id};}else a=v.legalActions.find(a=>a.command?.type===c.type&&(c.type==='claim'?a.command.choice===c.choice:c.type==='concealed-kong'?a.command.ids.slice().sort().join()===c.ids.slice().sort().join():c.type==='added-kong'?a.command.id===c.id&&a.command.meldIndex===c.meldIndex:true));
+  assert.ok(a,'trace command '+c.type);const before=s.snapshot().rotations===15?s.journal():null;s.apply(a);if(s.snapshot().phase==='complete')terminal={saved:before,choice:a,final:s.snapshot()};
+ }
+ const choices=new Map();
+ function claims(){while(s.snapshot().hand.window){const pass=s.view().legalActions.find(a=>a.action==='pass');assert.ok(pass);apply({type:'claim',seat:pass.command.seat,choice:choices.get(pass.command.seat)??0});}choices.clear();}
+ for(const st of tr.steps){if(st.reject)continue;const c=st.command??st.cmd,kind=st.kind??(c?'apply':'expire');
+  if(kind==='apply'&&c.type==='claim'){choices.set(c.seat,c.choice);if(st.snapshot?.hand.window===null||st.state?.window===null)claims();}
+  else if(kind==='expire')claims();else if(kind==='next')s.next(s.snapshot().handNumber);else apply(c);
+ }
+ assert.equal(s.snapshot().phase,'complete');assert.ok(terminal?.saved,'terminal command must be replayable by browser');return terminal;
+}
+async function finalLocal(browser){
+ const f=terminalLocalFixture(),{p,ctx}=await context(browser,320,640,{touch:true,key:MJ_LOCAL_KEY,saved:f.saved});
+ try{
+  await visit(p,'/games/mahjong/play?mode=human');await activate(p.locator('[data-mj-reveal]'),true);
+  if(f.choice.action==='discard'){await p.locator(tile+'[data-mj-tile="'+f.choice.tileId+'"]').tap();}
+  await activate(p.locator(action(f.choice.action)),true);
+  const choices=p.locator('[data-mj-choice]');if(await choices.count())await activate(p.getByRole('button',{name:f.choice.label,exact:true}),true);
+  await p.locator(status).filter({hasText:'Match complete.'}).waitFor();
+  await p.getByRole('heading',{name:'Final standings'}).waitFor();
+  assert.equal(await p.locator('.mj-local-panel ol li').count(),4);
+  const scores=(await p.locator('.mj-scores strong').allTextContents()).map(x=>Number(x.replaceAll(',','')));
+  assert.equal(scores.reduce((a,b)=>a+b,0),100000);assert.deepEqual(scores.sort((a,b)=>a-b),f.final.points.slice().sort((a,b)=>a-b));
+  await p.reload();await p.getByRole('heading',{name:'Final standings'}).waitFor();
+  await p.screenshot({path:resolve(out,'local-complete.png'),fullPage:true});
+  report.scenarios.push('31-hand canonical local journal replay and actual terminal browser action, standings, reload');
+ }finally{await ctx.close();}
+}
+async function finalOnline(browser,m){
+ const {p,ctx}=await context(browser,390,844,{touch:true,cookie:m.cookie});
+ try{
+  await visit(p,'/games/mahjong/play?mode=online&match='+m.id);
+  await p.locator(status).filter({hasText:'Match complete.'}).waitFor();await p.getByRole('heading',{name:'Final standings'}).waitFor();
+  assert.equal(await p.locator('.mj-local-panel ol li').count(),4);
+  const scores=(await p.locator('.mj-scores strong').allTextContents()).map(x=>Number(x.replaceAll(',','')));
+  assert.deepEqual(scores.sort((a,b)=>a-b),m.points.slice().sort((a,b)=>a-b));assert.equal(scores.reduce((a,b)=>a+b,0),100000);
+  await p.reload();await p.getByRole('heading',{name:'Final standings'}).waitFor();
+  await p.screenshot({path:resolve(out,'online-complete.png'),fullPage:true});
+  report.scenarios.push('actual authenticated service full match terminal scorecard and browser recovery');
+ }finally{await ctx.close();}
+}
+let browser;
+try{
+ if(completedJSON){browser=await chromium.launch({headless:true});await finalOnline(browser,JSON.parse(completedJSON));}
+ else{
+  assert.equal(matches.length,sizes.length);browser=await chromium.launch({headless:true});
+  for(let i=0;i<sizes.length;i++){const [w,h]=sizes[i];const l=await local(browser,w,h),o=await online(browser,w,h,matches[i]);report.viewports.push({width:w,height:h,local:l,online:o,input:w<=600?'touch':'keyboard',status:'PASS'});}
+  await computer(browser);await finalLocal(browser);await browser.close();browser=null;
+  for(const engine of ['firefox','webkit']){browser=await engines[engine].launch({headless:true});const l=await local(browser,1440,900,{compat:true}),o=await online(browser,390,844,matches[5],{compat:true});report.compatibility.push({engine,desktop:l,mobileOnline:o,status:'PASS'});await browser.close();browser=null;}
+ }
+ assert.equal(report.externalRequests,0);assert.deepEqual(report.errors,[]);report.status='PASS';console.log('MJ8 '+(completedJSON?'ONLINE COMPLETE':'MATRIX')+' PASS '+JSON.stringify({viewports:report.viewports.length,compatibility:report.compatibility.length,scenarios:report.scenarios.length}));
+}catch(e){report.failure=String(e);for(let i=0;i<activePages.length;i++){const p=activePages[i];if(p.isClosed())continue;try{await p.screenshot({path:resolve(out,'failure-'+i+'.png'),fullPage:true,timeout:5000});}catch{}}throw e;}
+finally{await writeFile(resolve(out,completedJSON?'ONLINE-COMPLETE.json':'MATRIX.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();}

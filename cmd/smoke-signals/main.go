@@ -32,7 +32,7 @@ func main(){
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
  if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
- dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
+ dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
  fs:=http.FileServer(http.Dir(dist))
  handler:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   // Listener is loopback only. Trusted local reverse proxy must set HTTPS and preserve exact host.

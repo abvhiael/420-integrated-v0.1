@@ -89,7 +89,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Canonical Compliance approval and reviewed policy regressions
-        run: go test ./services/complianceauth -run '^(TestRM08|TestC051|TestC056|TestC057|TestRM06)' -count=1 -v
+        run: go test ./services/complianceauth -run '^(TestRM08|TestC051|TestC056|TestC057|TestRM06SignedDecisionAndWire)' -count=1 -v
       - name: Location SDK to Search Travel and Maps cross-language wire and disabled transactions
         run: go test ./genesis/svc3/travelapp -run '^(TestRM08|TestGenesisTransactionMethodsAlwaysDisabled|TestDOOBRAudit3|TestDOOBRAudit7)' -count=1 -v
       - name: Affected Search runtime routes

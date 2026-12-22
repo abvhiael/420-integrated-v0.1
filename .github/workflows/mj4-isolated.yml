@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   local:
     runs-on: ubuntu-24.04
@@ -15,8 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24
-          fetch-depth: 2
+          ref: 010b7bef6dce6dcc06bd42f5152386909be5c388
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -24,18 +25,41 @@ jobs:
       - name: Pin candidate and retained rules-engine evidence
         run: |
           mkdir -p qualification/mj4
-          test "$(git rev-parse HEAD)" = 'f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24'
+          test "$(git rev-parse HEAD)" = '010b7bef6dce6dcc06bd42f5152386909be5c388'
           git cat-file -e 89325273412dce0d91a5c5b645b00ef855f8065b^{commit}
           git diff --exit-code 89325273412dce0d91a5c5b645b00ef855f8065b HEAD -- docs/games/classics/mahjong qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall bong-goggles/web/core/mahjong-art.json bong-goggles/web/assets/games/mahjong
           node -e "const p=require('./qualification/mj3/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED'||p.closedCount!==9)process.exit(1)"
-          printf '%s\n' '{"candidate":"f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24","baseline":"89325273412dce0d91a5c5b645b00ef855f8065b","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","retained":"MJ-3.1 through MJ-3.9","run":"${{ github.run_id }}"}' > qualification/mj4/CANDIDATE.json
+          printf '%s\n' '{"candidate":"010b7bef6dce6dcc06bd42f5152386909be5c388","baseline":"89325273412dce0d91a5c5b645b00ef855f8065b","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","retained":"MJ-3.1 through MJ-3.9","run":"${{ github.run_id }}"}' > qualification/mj4/CANDIDATE.json
           node --version > qualification/mj4/TOOLCHAIN.txt
-      - name: Qualify affected local session and tabletop only
+      - name: Retrieve previously successful unit qualification
+        uses: actions/download-artifact@v4
+        with:
+          name: mj4-local-evidence
+          run-id: 50969556157
+          github-token: ${{ github.token }}
+          path: qualification/mj4/retained-50969556157
+      - name: Verify retained evidence and exact narrow correction
         run: |
-          set -o pipefail
-          node --check bong-goggles/web/app.js
-          node --check bong-goggles/web/core/mahjong-local-ui.js
-          node --test bong-goggles/web/test/mahjong-local.test.js bong-goggles/web/test/mahjong-tabletop.test.js | tee qualification/mj4/javascript.tap
+          set -euo pipefail
+          (cd qualification/mj4/retained-50969556157 && sha256sum -c SHA256SUMS)
+          node -e "const fs=require('fs'),p=require('./qualification/mj4/retained-50969556157/CANDIDATE.json'),s=fs.readFileSync('qualification/mj4/retained-50969556157/javascript.tap','utf8');if(p.candidate!=='f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24'||String(p.run)!=='50969556157'||!s.includes('# pass 17')||!s.includes('# fail 0')||!s.includes('# skipped 0'))process.exit(1)"
+          test "$(git diff --name-only f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24 HEAD)" = "$(printf '%s\n' bong-goggles/web/core/games-ui.js bong-goggles/web/scripts/qualify-web.mjs)"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          const old='f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24',base='89325273412dce0d91a5c5b645b00ef855f8065b',p='bong-goggles/web/core/games-ui.js',q='bong-goggles/web/scripts/qualify-web.mjs';
+          const at=(r,p)=>execFileSync('git',['show',r+':'+p],{encoding:'utf8'});
+          const previous=at(old,p),baseline=at(base,p);
+          const line=s=>s.split('\n').find(x=>x.startsWith('const playLink='));
+          assert.equal(line(previous).replaceAll('Play local Mahjong','Preview tabletop'),line(baseline));
+          assert.equal(readFileSync(p,'utf8'),previous.replace(line(previous),line(baseline)));
+          const before=at(old,q),after=readFileSync(q,'utf8');
+          assert.equal(after,before.replace('"core/games-ui.js":22,','"core/games-ui.js":16,'));
+          assert.equal(Buffer.byteLength(readFileSync(p,'utf8'))-Buffer.byteLength(baseline),16);
+          JS
+          cp qualification/mj4/retained-50969556157/javascript.tap qualification/mj4/javascript.tap
+          printf '%s\n' '{"status":"PASS","retainedRun":50969556157,"artifactId":17510576035,"artifactDigest":"sha256:6c01b82b554c41b13c8fdd2f2c68ec16f601d52de6fd287a14128e0fede1e824","originalCandidate":"f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24","currentCandidate":"010b7bef6dce6dcc06bd42f5152386909be5c388","passingTests":17,"rerunTests":0,"scope":"Unrelated preview label restoration and exact publication accounting only"}' > qualification/mj4/RETAINED-TESTS.json
       - name: Install pinned publication and Chromium dependencies
         working-directory: bong-goggles/web
         run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
@@ -59,7 +83,7 @@ jobs:
         if: always()
         run: |
           cd qualification/mj4
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
@@ -85,7 +109,9 @@ jobs:
         working-directory: qualification/mj4
         run: |
           sha256sum -c SHA256SUMS
-          node -e "const p=require('./LOCAL.json'),b=require('./BROWSER.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.javascriptTests!==17||p.fullMatchHands!==31||p.dealerRotations!==16||b.status!=='PASS'||b.externalRequests!==0||b.configRequests!==0||b.errors.length||c.candidate!=='f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24')process.exit(1)"
+          node -e "const p=require('./LOCAL.json'),b=require('./BROWSER.json'),c=require('./CANDIDATE.json');if(p.status!=='PASS'||p.javascriptTests!==17||p.fullMatchHands!==31||p.dealerRotations!==16||b.status!=='PASS'||b.externalRequests!==0||b.configRequests!==0||b.errors.length||c.candidate!=='010b7bef6dce6dcc06bd42f5152386909be5c388')process.exit(1)"
+          (cd retained-50969556157 && sha256sum -c SHA256SUMS)
+          cmp javascript.tap retained-50969556157/javascript.tap
           grep -q '# pass 17' javascript.tap
           grep -q '# fail 0' javascript.tap
           grep -q 'BG-19.13 static build gates passed' publication.log

@@ -1,0 +1,42 @@
+2026-12-22T05:35:15.3112365Z  [33m1 warning found (use docker --debug to expand):
+2026-12-22T05:35:15.3113169Z [0m - InvalidDefaultArgInFrom: Default value for ARG ${PYTHON_BASE} results in empty or invalid base image name (line 2)
+2026-12-22T05:35:15.7218477Z DOOBR independent clean image application/dependency payloads identical
+2026-12-22T05:35:16.6515201Z WARNING: The directory '/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+2026-12-22T05:35:16.7038032Z No broken requirements found.
+2026-12-22T05:35:18.5923149Z ##[group]Run set -euo pipefail
+2026-12-22T05:35:18.5923660Z [36;1mset -euo pipefail[0m
+2026-12-22T05:35:18.5924075Z [36;1mfixture="$RUNNER_TEMP/rm14_smoke_factory.py"[0m
+2026-12-22T05:35:18.5972252Z ##[endgroup]
+2026-12-22T05:35:18.6390959Z 175a4231df5cdc4b9c72b62518066d9b6424d3a61002eae68908175ba3be2ff1
+2026-12-22T05:35:18.7213996Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:19.7288558Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:20.7357590Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:21.7426653Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:22.7496331Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:23.7565594Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:24.7635460Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:25.7703753Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:26.7773101Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:27.7842083Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:28.7911334Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:29.7981560Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:30.8051767Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:31.8122482Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:32.8195096Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:33.8263746Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:34.8337773Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:35.8407569Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:36.8476696Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:37.8545542Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:38.8614191Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:39.8686218Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:40.8756337Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:41.8827710Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:42.8897141Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:43.8969162Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:44.9038454Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:45.9110752Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:46.9181757Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:47.9251170Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:48.9322755Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:35:48.9543708Z ##[error]Process completed with exit code 1.

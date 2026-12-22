@@ -1,0 +1,58 @@
+name: DOOBR RM14 Android runtime dependency audit only
+on:
+  push:
+    branches: [implementation/doobr-rm14-mobile-audit]
+    paths: ['mobile/doobr/android/**','doobr/ops/rm14-android-inventory.gradle','doobr/ops/rm14-osv-maven.py','.github/workflows/doobr-rm14-mobile-audit.yml']
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Resolve exact SDK executable without assembling APKs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK" && test -d "$SDK"
+          manager="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1); fi
+          test -n "$manager" && test -x "$manager"
+          "$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+      - name: Resolve release runtime classpath and assess OSV advisories
+        run: |
+          set -euo pipefail
+          mkdir -p rm14-mobile-audit-evidence
+          git rev-parse HEAD >rm14-mobile-audit-evidence/commit.txt
+          export DOOBR_MAVEN_INVENTORY="$PWD/rm14-mobile-audit-evidence/maven-inventory.json"
+          gradle -p mobile/doobr/android -I "$PWD/doobr/ops/rm14-android-inventory.gradle" :app:rm14ReleaseDependencyInventory --no-daemon
+          python doobr/ops/rm14-osv-maven.py "$DOOBR_MAVEN_INVENTORY" rm14-mobile-audit-evidence/osv-report.json
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        run: |
+          mkdir -p rm14-mobile-audit-evidence
+          (cd rm14-mobile-audit-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          cat rm14-mobile-audit-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm14-android-dependency-audit
+          path: rm14-mobile-audit-evidence/
+          if-no-files-found: error

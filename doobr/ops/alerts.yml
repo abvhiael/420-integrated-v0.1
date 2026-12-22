@@ -1,0 +1,31 @@
+groups:
+  - name: doobr-runtime
+    rules:
+      - alert: DOOBrRuntimeNotReady
+        expr: doobr_runtime_ready == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DOOBr runtime not ready; inspect private operational health"
+      - alert: DOOBrRuntimeMetricsMissing
+        expr: absent(doobr_runtime_ready{component="api"}) or absent(doobr_runtime_ready{component="private"}) or absent(doobr_runtime_ready{component="worker"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DOOBr runtime metrics unavailable"
+      - alert: DOOBrRuntimeFailures
+        expr: increase(doobr_runtime_count{kind="5xx"}[5m]) > 10 or increase(doobr_runtime_count{kind="cycles_failed"}[5m]) > 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DOOBr sustained runtime or dependency failures"
+      - alert: DOOBrAdmissionLimited
+        expr: increase(doobr_runtime_count{kind="limited"}[5m]) > 20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DOOBr admission capacity reached"

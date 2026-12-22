@@ -1,0 +1,173 @@
+name: DOOBR RM14 remaining deployment package qualification
+on:
+  push:
+    branches: [implementation/doobr-rm14-package]
+    paths: ['doobr/**','web/doobr-private/**','.github/workflows/doobr-rm14-package.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze exact base and wheel input
+        run: |
+          set -euo pipefail
+          mkdir -p rm14-package-evidence "$RUNNER_TEMP/doobr-wheels"
+          git rev-parse HEAD > rm14-package-evidence/commit.txt
+          # Freeze signed, official Alpine APK fixes before independent builds.
+          mkdir -p "$RUNNER_TEMP/doobr-trivy" "$RUNNER_TEMP/doobr-apks"
+          mapfile -t pins < doobr/ops/base-image.lock
+          base="${pins[0]}"
+          test "${#pins[@]}" = 5
+          docker pull --platform linux/amd64 "$base"
+          echo "$base" | tee rm14-package-evidence/base-image.txt
+          cp doobr/ops/base-image.lock rm14-package-evidence/base-image.lock
+          echo "DOOBR_BASE=$base" >> "$GITHUB_ENV"
+          docker run --rm --entrypoint apk -v "$RUNNER_TEMP/doobr-apks:/apks" "$base" fetch --no-cache --output /apks "${pins[@]:1}"
+          (cd "$RUNNER_TEMP/doobr-apks" && sha256sum *.apk) | tee rm14-package-evidence/apk-SHA256SUMS
+          (cd "$RUNNER_TEMP/doobr-apks" && printf '%s\n' *.apk | sort) > rm14-package-evidence/resolved-apks.txt
+          docker run --rm --entrypoint sh -v "$RUNNER_TEMP/doobr-apks:/apks:ro" "$base" -ec '
+            for pin do
+              name=${pin%%>=*}; minimum=${pin#*>=}
+              set -- /apks/"$name"-[0-9]*.apk
+              test "$#" = 1 && test -f "$1"
+              version=${1##*/}; version=${version#"$name"-}; version=${version%.apk}
+              test "$(apk version -t "$version" "$minimum")" != "<"
+              printf "%s=%s\n" "$name" "$version"
+            done
+          ' sh "${pins[@]:1}" | tee rm14-package-evidence/resolved-apk-lock.txt
+          docker run --rm --entrypoint python -v "$PWD/doobr/ops/requirements.lock:/requirements.lock:ro" -v "$RUNNER_TEMP/doobr-wheels:/wheels" "$base" -m pip download --only-binary=:all: -r /requirements.lock -d /wheels
+          (cd "$RUNNER_TEMP/doobr-wheels" && sha256sum *.whl) | tee rm14-package-evidence/wheel-SHA256SUMS
+          python doobr/ops/package_context.py "$RUNNER_TEMP/doobr-context" "$RUNNER_TEMP/doobr-wheels" "$RUNNER_TEMP/doobr-apks"
+      - name: Independent clean container builds and payload reproducibility
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            docker buildx build --load --no-cache --provenance=false --platform linux/amd64 --build-arg PYTHON_BASE="$DOOBR_BASE" --build-arg SOURCE_DATE_EPOCH=0 -t "doobr-rm14:$n" "$RUNNER_TEMP/doobr-context"
+            docker run --rm --entrypoint apk "doobr-rm14:$n" info -v | sort > "rm14-package-evidence/os-packages-$n.txt"
+            while IFS= read -r pin; do
+              grep -Fx "${pin/=/\-}" "rm14-package-evidence/os-packages-$n.txt"
+            done < rm14-package-evidence/resolved-apk-lock.txt
+            docker image inspect "doobr-rm14:$n" --format '{{.Id}}' > "rm14-package-evidence/image-$n.txt"
+            docker run --rm --read-only --cap-drop ALL --entrypoint python "doobr-rm14:$n" -c 'import hashlib,pathlib,json,site,os; roots=[pathlib.Path("/app")]+[pathlib.Path(p) for p in site.getsitepackages()]; print(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for root in roots for f in sorted(root.rglob("*")) if f.is_file() and not f.is_symlink()},sort_keys=True)); assert os.getuid()==10001' > "rm14-package-evidence/payload-$n.json"
+          done
+          cmp rm14-package-evidence/payload-1.json rm14-package-evidence/payload-2.json
+          cmp rm14-package-evidence/os-packages-1.txt rm14-package-evidence/os-packages-2.txt
+          echo 'DOOBR independent clean image application/dependency payloads identical'
+          docker run --rm --entrypoint python doobr-rm14:1 -m pip check
+          docker run --rm --entrypoint python doobr-rm14:1 -c 'import doobr.runtime,doobr.canonical_composition,doobr.storage.persistence; assert len(doobr.storage.persistence.migration_plan())==21'
+          if docker run --rm doobr-rm14:1 >rm14-package-evidence/fail-closed.log 2>&1; then exit 1; fi
+          grep -q 'DOOBr configuration unavailable' rm14-package-evidence/fail-closed.log
+      - name: Actual container startup and dependency-outage readiness
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/rm14_smoke_factory.py"
+          cat > "$fixture" <<'PY'
+          from doobr.runtime import Dependencies
+          from doobr.auth import Denied
+          class Identity:
+              def verify(self,*args):raise Denied("unavailable")
+              def is_revoked(self,*args):return True
+          def factory(config):
+              def down():raise OSError("synthetic private marker")
+              return Dependencies(down,Identity(),lambda **_:False)
+          PY
+          chmod 0644 "$fixture"
+          docker run -d --name doobr-rm14-smoke --network host --read-only --cap-drop ALL --security-opt no-new-privileges --memory 512m --pids-limit 64 --cpus 1 --tmpfs /run/doobr:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700 -v "$fixture:/app/rm14_smoke_factory.py:ro" -e DOOBR_TENANT_ID=00000000-0000-4000-8000-000000000101 -e DOOBR_COMPONENT=api -e DOOBR_BIND=127.0.0.1 -e DOOBR_PORT=18768 -e DOOBR_FACTORY=rm14_smoke_factory:factory -e DOOBR_POLL_SECONDS=1 doobr-rm14:1
+          trap 'docker logs doobr-rm14-smoke >rm14-package-evidence/redacted.log 2>&1 || true; docker rm -f doobr-rm14-smoke >/dev/null 2>&1 || true' EXIT
+          for n in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18768/health/live >rm14-package-evidence/live.json; then break; fi
+            if [ "$(docker inspect --format '{{.State.Running}}' doobr-rm14-smoke)" != true ]; then
+              docker logs doobr-rm14-smoke
+              exit 1
+            fi
+            sleep 1
+          done
+          python -c 'import json; assert json.load(open("rm14-package-evidence/live.json"))=={"status":"LIVE"}'
+          test "$(curl -sS -o rm14-package-evidence/ready.json -w '%{http_code}' http://127.0.0.1:18768/health/ready)" = 503
+          docker exec doobr-rm14-smoke python -m doobr.healthcheck metrics >rm14-package-evidence/metrics.txt
+          grep -q 'doobr_runtime_ready{component="api"} 0' rm14-package-evidence/metrics.txt
+          docker logs doobr-rm14-smoke >rm14-package-evidence/redacted.log 2>&1
+          ! grep -q 'synthetic private marker' rm14-package-evidence/redacted.log
+          docker stop -t 15 doobr-rm14-smoke
+          echo 'DOOBR actual container liveness and fail-closed readiness PASS'
+      - name: Verify final image binary wheels against real TLS PostgreSQL
+        run: |
+          set -euo pipefail
+          # This targeted handshake and crypto smoke is necessary when the OS
+          # base changes; the 32 successful application tests remain retained.
+          root="$RUNNER_TEMP/doobr-package-tls"
+          mkdir -m 700 "$root"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout "$root/server.key" -out "$root/server.crt"
+          docker run -d --name doobr-rm14-package-db -p 127.0.0.1:15432:5432 -e POSTGRES_PASSWORD=ci-only-password -e POSTGRES_DB=doobr_rm14_package postgis/postgis:15-3.4
+          trap 'docker rm -f doobr-rm14-package-db >/dev/null 2>&1 || true' EXIT
+          for n in $(seq 1 30); do
+            if docker exec doobr-rm14-package-db pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec doobr-rm14-package-db pg_isready -U postgres
+          docker cp "$root/server.crt" doobr-rm14-package-db:/var/lib/postgresql/data/server.crt
+          docker cp "$root/server.key" doobr-rm14-package-db:/var/lib/postgresql/data/server.key
+          docker exec -u root doobr-rm14-package-db chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root doobr-rm14-package-db chmod 600 /var/lib/postgresql/data/server.key
+          docker exec -u postgres doobr-rm14-package-db psql -d postgres -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET ssl='on'"
+          docker exec -u postgres doobr-rm14-package-db psql -d postgres -v ON_ERROR_STOP=1 -c "SELECT pg_reload_conf()"
+          sleep 2
+          chmod 0644 "$root/server.crt"
+          docker run --rm -i --network host --read-only --cap-drop ALL --entrypoint python -v "$root/server.crt:/tmp/doobr-test-ca.crt:ro" doobr-rm14:1 - <<'PY' | tee rm14-package-evidence/packaged-tls-smoke.txt
+          import psycopg
+          from cryptography.hazmat.primitives.asymmetric import ec
+          from cryptography.hazmat.primitives import hashes
+          from Crypto.Hash import keccak
+          from doobr.storage.persistence import connect_checked,provision,migrate,validate_catalog,verify_ledger,migration_plan,runtime_connector
+          from doobr.resilience import NativeNonceLedger
+          import uuid,time
+          from psycopg.conninfo import make_conninfo
+          dsn="host=localhost port=15432 dbname=doobr_rm14_package user=postgres password=ci-only-password sslmode=verify-full sslrootcert=/tmp/doobr-test-ca.crt channel_binding=require connect_timeout=10"
+          with connect_checked(dsn,"doobr_rm14_package") as db:
+              provision(db)
+              with db.cursor() as c:
+                  c.execute("CREATE ROLE doobr_package_runtime LOGIN PASSWORD \'ci-only-password\' NOINHERIT NOSUPERUSER NOBYPASSRLS")
+                  c.execute("GRANT doobr_runtime TO doobr_package_runtime")
+              migrate(db)
+              with db.cursor() as c:validate_catalog(c);verify_ledger(c,migration_plan())
+          connect=runtime_connector(make_conninfo(dsn,user="doobr_package_runtime"),"doobr_rm14_package")
+          with connect() as db:assert db.execute("SELECT 1").fetchone()==(1,)
+          key=ec.generate_private_key(ec.SECP256R1());data=b"fixture";sig=key.sign(data,ec.ECDSA(hashes.SHA256()));key.public_key().verify(sig,data,ec.ECDSA(hashes.SHA256()))
+          assert len(keccak.new(digest_bits=256,data=data).digest())==32
+          print("DOOBr packaged Python/crypto/PostgreSQL verify-full SCRAM and migration smoke PASS")
+          PY
+      - name: Validate deployment and monitoring configuration
+        run: |
+          set -euo pipefail
+          bash -n doobr/ops/collect_metrics.sh doobr/ops/backup_encrypted.sh doobr/ops/restore_isolated.sh
+          for component in api private worker; do touch "$RUNNER_TEMP/$component.env"; done
+          export DOOBR_IMAGE="$(cat rm14-package-evidence/image-1.txt)" DOOBR_CONFIG_ROOT="$RUNNER_TEMP" DOOBR_API_ENV="$RUNNER_TEMP/api.env" DOOBR_PRIVATE_ENV="$RUNNER_TEMP/private.env" DOOBR_WORKER_ENV="$RUNNER_TEMP/worker.env"
+          docker compose -f doobr/ops/compose.yml config --quiet
+          docker run --rm -v "$PWD/doobr/ops/alerts.yml:/alerts.yml:ro" --entrypoint /bin/promtool prom/prometheus:v3.5.0 check rules /alerts.yml
+          docker image save doobr-rm14:1 | gzip -n >rm14-package-evidence/doobr-runtime-image.tar.gz
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Focused container OS vulnerability assessment
+        run: |
+          set -euo pipefail
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP/doobr-trivy:/root/.cache/trivy" -v "$PWD/rm14-package-evidence:/evidence" aquasec/trivy@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08 image --scanners vuln --pkg-types os --format json --output /evidence/container-os-audit.json --exit-code 1 --severity HIGH,CRITICAL doobr-rm14:1
+          python -c 'import json; d=json.load(open("rm14-package-evidence/container-os-audit.json")); assert d.get("Results") and all(not r.get("Vulnerabilities") for r in d["Results"]); print("DOOBr final image HIGH/CRITICAL OS vulnerabilities: 0")'
+      - if: always()
+        run: |
+          mkdir -p rm14-package-evidence
+          (cd rm14-package-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          cat rm14-package-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm14-deployment-package
+          path: rm14-package-evidence/
+          if-no-files-found: error

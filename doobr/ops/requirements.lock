@@ -1,0 +1,9 @@
+# Linux amd64 CPython 3.12 runtime dependency closure, exact versions.
+# Audit and wheel digest manifest are generated against these pins in RM14.
+psycopg[binary]==3.3.10
+psycopg-binary==3.3.10
+cryptography==51.0.1
+pycryptodome==3.24.1
+cffi==2.1.1
+pycparser==3.12
+typing-extensions==4.16.0

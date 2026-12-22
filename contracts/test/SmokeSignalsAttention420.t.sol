@@ -20,14 +20,15 @@ contract SmokeSignalsAttention420Test is AttentionGenesis420Test {
         vm.prank(SPONSOR);proofs.setEligibility(id,USER,SUBJECT,true);
         vm.prank(USER);consent.setCampaign(USER,id,true,POLICY);
     }
-    function _submit(bytes32 id,bytes32 engagement) internal returns(bytes32){
+    function _submit(bytes32 id,bytes32 engagement,bool reject) internal returns(bytes32){
         (,bytes32 key,)=consent.effectiveConsent(USER,id);
         (,uint64 ar,)=gate.appConsent(USER);
         AttentionConsentRegistry420.Consent memory g=consent.globalConsent(USER);
+        if(reject)vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);
         vm.prank(VERIFIER);return gate.commit(id,USER,SUBJECT,uint64(block.timestamp),engagement,keccak256(abi.encode(engagement)),key,ar,g.revision);
     }
     function testSS11CanonicalReserveClaimAndRefund() public {
-        _gate();bytes32 id=_new();vm.warp(NOW+1);bytes32 proof=_submit(id,keccak256("one"));
+        _gate();bytes32 id=_new();vm.warp(NOW+1);bytes32 proof=_submit(id,keccak256("one"),false);
         bytes32 reward=rewards.accrue(proof);require(treasury.campaignFunds(id).reserved==0.01 ether);
         vm.prank(SPONSOR);campaigns.pause(id);vm.prank(SPONSOR);campaigns.cancel(id);
         vm.expectRevert(AttentionTreasury.InvalidInput.selector);vm.prank(SPONSOR);treasury.claimUnused(id);
@@ -37,20 +38,20 @@ contract SmokeSignalsAttention420Test is AttentionGenesis420Test {
     }
     function testSS11ReplayAcrossCampaignsAndFrequency() public {
         _gate();bytes32 a=_new();bytes32 b=_new();bytes32 c=_new();bytes32 d=_new();vm.warp(NOW+1);
-        bytes32 e=keccak256("one");_submit(a,e);
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(b,e);
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(a,keccak256("second"));
-        _submit(b,keccak256("two"));_submit(c,keccak256("three"));
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(d,keccak256("four"));
-        vm.warp(NOW+1 days+2);_submit(d,keccak256("four"));
+        bytes32 e=keccak256("one");_submit(a,e,false);
+        _submit(b,e,true);
+        _submit(a,keccak256("second"),true);
+        _submit(b,keccak256("two"),false);_submit(c,keccak256("three"),false);
+        _submit(d,keccak256("four"),true);
+        vm.warp(NOW+1 days+2);_submit(d,keccak256("four"),false);
     }
     function testSS11GlobalRevocationOverridesCampaignAndExclusion() public {
         _gate();bytes32 id=_new();vm.warp(NOW+1);
         vm.prank(USER);consent.setGlobal(USER,false,POLICY);
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(id,keccak256("one"));
+        _submit(id,keccak256("one"),true);
         vm.prank(USER);consent.setGlobal(USER,true,POLICY);gate.setExcluded(id,USER,true);
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(id,keccak256("one"));
+        _submit(id,keccak256("one"),true);
         gate.setExcluded(id,USER,false);vm.prank(USER);gate.setAppConsent(false);
-        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);_submit(id,keccak256("one"));
+        _submit(id,keccak256("one"),true);
     }
 }

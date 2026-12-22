@@ -33,6 +33,13 @@ func main(){
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
  if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_SPONSORED_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe sponsored config")}
+  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("sponsored config unavailable")};var cfg ss.SponsoredConfig
+  if json.Unmarshal(raw,&cfg)!=nil{log.Fatal("sponsored config invalid")}
+  cfg.Identity=db("SS_SPONSORED_IDENTITY_DATABASE_URL");defer cfg.Identity.Close()
+  if h.ConfigureSponsored(cfg)!=nil{log.Fatal("sponsored configuration rejected")}
+ }
  if path:=os.Getenv("SS_REWARDS_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe reward config")}
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("reward config unavailable")};var cfg ss.RewardConfig

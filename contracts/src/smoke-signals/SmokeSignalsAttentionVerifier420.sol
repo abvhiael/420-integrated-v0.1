@@ -63,6 +63,16 @@ contract SmokeSignalsAttentionVerifier420 is SystemAccess {
             !operators[account]&&!excluded[id][account]&&enabled&&subject!=0&&
             appConsent[account].enabled&&g.enabled&&s.enabled&&s.revision!=0&&s.policyHash==c.audiencePolicyHash;
     }
+    function ready(bytes32 id,address account) external view returns(bool){
+        if(!allowed(id,account)||!campaigns.acceptsProof(id,uint64(block.timestamp)))return false;
+        CannaseurCampaignRegistry.Campaign memory c=campaigns.campaign(id);
+        (bytes32 subject,,)=proofs.eligibility(id,account);
+        AttentionTreasury.CampaignFunds memory f=campaigns.attentionTreasury().campaignFunds(id);
+        return !f.closed&&f.funded==c.declaredBudget&&f.paid+f.reserved+c.rewardPerUnit<=f.funded&&
+            (campaignLast[id][subject]==0||block.timestamp-campaignLast[id][subject]>=1 days)&&
+            (campaignAccountLast[id][account]==0||block.timestamp-campaignAccountLast[id][account]>=1 days)&&
+            _count(subjectRecent[subject])<3&&_count(accountRecent[account])<3;
+    }
     function _count(uint64[3] storage times) private view returns(uint256 n){
         for(uint i;i<3;i++)if(times[i]!=0&&block.timestamp-times[i]<1 days)n++;
     }

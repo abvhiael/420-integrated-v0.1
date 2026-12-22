@@ -52,6 +52,16 @@
     {
       "run": 51167757890,
       "result": "PENDING"
+    },
+    {
+      "run": 51179483576,
+      "head": "99af207ddcc8095587baba3cbe23db1cb4f7420d",
+      "result": "PUBLICATION_PENDING",
+      "path": "publication-51179483576.json",
+      "sha256": "55e3d7a7dc5eda43cc8c01597d01276c7dbedcc851ecb5eb6c6aa6ae83c77692",
+      "blob": "21ecb53ea4de48295a78b34b1bca30fc8065ddcc",
+      "size": 792,
+      "reason": "canonical Pages deployment is not proven static"
     }
   ],
   "finalFreeze": {
@@ -62,5 +72,15 @@
   },
   "priorRM15Pins": 487,
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
-  "operationalGate": "NO_GO"
+  "operationalGate": "NO_GO",
+  "publicationEvidence": {
+    "run": 51179483576,
+    "head": "99af207ddcc8095587baba3cbe23db1cb4f7420d",
+    "result": "PUBLICATION_PENDING",
+    "path": "publication-51179483576.json",
+    "sha256": "55e3d7a7dc5eda43cc8c01597d01276c7dbedcc851ecb5eb6c6aa6ae83c77692",
+    "blob": "21ecb53ea4de48295a78b34b1bca30fc8065ddcc",
+    "size": 792,
+    "reason": "canonical Pages deployment is not proven static"
+  }
 }

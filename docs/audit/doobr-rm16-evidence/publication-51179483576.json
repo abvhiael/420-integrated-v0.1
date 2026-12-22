@@ -1,0 +1,26 @@
+{
+  "candidate": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+  "domain": "doobr.420integrated.org",
+  "status": "PUBLICATION_PENDING",
+  "privateRoutesDenied": false,
+  "zoneDiscovery": {
+    "exactMatches": 0,
+    "activeMatches": 0,
+    "statuses": [],
+    "separateDnsCredential": false
+  },
+  "project": "doobr",
+  "pagesHost": "doobr.pages.dev",
+  "projectCreated": false,
+  "projectValidation": {
+    "productionBranch": "main",
+    "projectUsesFunctions": true,
+    "canonicalUsesFunctions": true,
+    "canonicalEnvironment": "production",
+    "canonicalCommit": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+    "gitIntegration": false,
+    "automaticProductionDeployments": null,
+    "canonicalDomainListed": false
+  },
+  "blocker": "canonical Pages deployment is not proven static"
+}

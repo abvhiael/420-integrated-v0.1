@@ -60,7 +60,7 @@ Audit BG-18 and Attention contracts; define app/type registration, eligibility, 
 
 App-specific verifier/adapter, canonical beneficiaries, approved scoring, funded campaigns, accrual/claims/notifications, replay, caps and isolation.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: implemented; initial canonical/application qualification passed; final correction projection qualification and archival pending.** See [SS-10 creator rewards implementation](SS-10-CREATOR-REWARDS.md). No financial activation; operational dependencies remain mandatory SS-19 gates.
 
 ## SS-11 — Cannaseur advertising and sponsored signals
 

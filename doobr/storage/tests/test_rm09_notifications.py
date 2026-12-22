@@ -93,8 +93,8 @@ class Database(rm05.RM05):
         with self.assertRaises(Denied):
             settle(connect=self.connect,tenant_id=self.t,worker_id=old,event_id=e,attempt=item["attempt"],receipt_ref="stale",at=self.at)
         self.fixture.mode="outage"
-        for _ in range(6):
-            self.assertEqual(self.dispatch(),"PENDING");self.advance()
+        for i in range(6):
+            self.assertEqual(self.dispatch(),"PENDING");self.advance(2**(i+2)*10+1)
         self.assertEqual(self.dispatch(),"DEAD")
         self.assertEqual(self.state_event(e)[0][0:2],("DEAD",8))
         self.assertEqual(self.state_event(e)[1],[])

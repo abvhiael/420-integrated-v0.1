@@ -5,6 +5,7 @@ on:
     paths:
       - 'doobr/notifications_adapter.py'
       - 'doobr/outbox.py'
+      - 'doobr/auth.py'
       - 'doobr/runtime.py'
       - 'doobr/canonical_composition.py'
       - 'doobr/storage/tests/test_rm09_notifications.py'

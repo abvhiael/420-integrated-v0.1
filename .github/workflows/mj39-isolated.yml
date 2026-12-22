@@ -1,0 +1,88 @@
+name: MJ-3.9 isolated cross-language engine parity
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9957fea680b2b3a0ecb411163081fa1f1e06b014
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Verify immutable candidate and retained fixture evidence
+        run: |
+          test "$(git rev-parse HEAD)" = '9957fea680b2b3a0ecb411163081fa1f1e06b014'
+          node bong-goggles/web/scripts/qualify-mj39-evidence.mjs
+          test "$(wc -c < bong-goggles/web/core/mahjong-parity.js)" -le 8192
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          printf '%s\n' '{"candidate":"9957fea680b2b3a0ecb411163081fa1f1e06b014","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-9/CANDIDATE.json
+          node --version > qualification/mj3-9/TOOLCHAIN.txt
+          go version >> qualification/mj3-9/TOOLCHAIN.txt
+      - name: Qualify browser-compatible canonical state and legal actions
+        run: |
+          set -o pipefail
+          MJ39_JS_TRACE="$PWD/qualification/mj3-9/CANONICAL-DIGESTS.json" node --test bong-goggles/web/test/mahjong-parity.test.js | tee qualification/mj3-9/javascript.tap
+      - name: Qualify authoritative Go canonical state and exact legal-action parity
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ39_FIXTURES="$PWD/qualification" MJ39_JS_TRACE="$PWD/qualification/mj3-9/CANONICAL-DIGESTS.json" MJ39_GO_REPORT="$PWD/qualification/mj3-9/PARITY.json" go test -count=1 -v -run '^TestCanonicalParity' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-9/go-tests.txt
+      - name: Produce permanent structured qualification checksums
+        if: always()
+        run: |
+          cd qualification/mj3-9
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj39-parity-evidence
+          path: qualification/mj3-9/
+          if-no-files-found: error
+  archive:
+    needs: parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj39-parity-evidence
+          path: qualification/mj3-9
+      - name: Independently verify structured results
+        working-directory: qualification/mj3-9
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),r=require('./RETAINED-PARITY.json'),m=require('./FIXTURE-MANIFEST.json'),c=require('./CANDIDATE.json'),d=require('./CANONICAL-DIGESTS.json');if(p.status!=='PASS'||r.status!=='PASS'||p.canonicalStates!==2718||p.legalActionStateSets!==1458||p.matchingRejections!==48||p.handScenarios!==30||p.matchScenarios!==4||p.verifiedCommands<=1000||Object.keys(p.actionKinds).length!==6||Object.keys(p.handPhases).length!==6||r.verifiedChecksums!==40||r.conventional.identicalScoringCases!==304||r.special.identicalRecognitionCases!==101||r.special.catalogue!==18||r.greenGoddess.identicalScores!==309||r.payment.identicalPayments!==176||c.candidate!=='9957fea680b2b3a0ecb411163081fa1f1e06b014'||m.expected.canonicalStates!==p.canonicalStates||d.wall.length!==5||d.hand.length!==30||d.match.length!==4)process.exit(1)"
+          grep -q '# pass 8' javascript.tap
+          grep -q '# fail 0' javascript.tap
+          grep -q '^PASS$' go-tests.txt
+      - name: Permanently archive verified evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-9
+          git commit -m 'Archive independently verified MJ-3.9 cross-language parity evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj39-isolated-20261222
+          git fetch origin refs/heads/qualification/mj39-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-9 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.9 archive commit: $archive_sha"

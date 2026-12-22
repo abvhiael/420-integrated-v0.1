@@ -1,0 +1,56 @@
+name: DOOBR RM16 publication recovery only
+on:
+  push:
+    branches: [implementation/doobr-rm16-site]
+    paths: ['.github/workflows/doobr-rm16-publication.yml','docs/audit/doobr-rm16-evidence/publish-qualified.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retain qualified source and successful browser job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code 7d7c37d429f38c81b2cbf626fa9b9d25335e886e HEAD -- web/doobr/ web/doobr-private/ doobr/ mobile/doobr/ contracts/ go.mod go.sum
+          gh api repos/abvhiael/420-integrated-v0.1/actions/jobs/158023536607 | jq -e '.conclusion=="success" and .run_id==51166065833' >/dev/null
+          python3 -m py_compile docs/audit/doobr-rm16-evidence/publish-qualified.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: doobr-rm16-qualified-public-dist
+          path: web/doobr/dist
+          run-id: 51166065833
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: doobr-rm16-site-evidence
+          path: rm16-evidence
+          run-id: 51166065833
+          github-token: ${{ github.token }}
+      - name: Verify retained distribution and provision only verified informational target
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test "$(cat rm16-evidence/commit.txt)" = "7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
+          (cd web/doobr/dist && sha256sum -c ../../../rm16-evidence/dist-SHA256SUMS)
+          python3 docs/audit/doobr-rm16-evidence/publish-qualified.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doobr-rm16-publication-evidence
+          path: rm16-publication.json
+          if-no-files-found: error

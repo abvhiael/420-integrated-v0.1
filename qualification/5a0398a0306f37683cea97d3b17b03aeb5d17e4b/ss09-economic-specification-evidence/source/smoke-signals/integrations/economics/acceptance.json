@@ -1,0 +1,468 @@
+{
+  "schema": "smoke-signals-ss09-economic-acceptance-v1",
+  "status": "DESIGN_QUALIFIED_PENDING_REVIEW_AND_MERGE",
+  "scope": "SS-09 specification and reference policy only",
+  "auditSource": "163b844d0026ca7488c41d3633ae18ebd3a50448",
+  "requirements": [
+    {
+      "id": "SS09-01",
+      "name": "BG-18 audit",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-02",
+      "name": "shared rewards contract audit",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-03",
+      "name": "Attention and Cannaseur audit",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-04",
+      "name": "application and contribution types",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-05",
+      "name": "original content eligibility",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-06",
+      "name": "independent creator/sponsored pathways",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-07",
+      "name": "valuation and scorer profiles",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-08",
+      "name": "contribution/account/campaign caps",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-09",
+      "name": "duration and eligibility windows",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-10",
+      "name": "creator funding",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-11",
+      "name": "governance allocation eligibility",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-12",
+      "name": "advertiser economics",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-13",
+      "name": "commission and revenue share",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-14",
+      "name": "cross-app uniqueness",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-15",
+      "name": "privacy and consent",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-16",
+      "name": "separate environments",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "id": "SS09-17",
+      "name": "acceptance and invariants",
+      "status": "DEFINED",
+      "reference": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "E01",
+      "requirement": "No activation, funding, registration or authority in SS-09",
+      "qualification": "design validator",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E02",
+      "requirement": "Distinct extension/reward/type namespaces and beneficiary binding",
+      "qualification": "design validator; canonical Wallet grant",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E03",
+      "requirement": "Exclusive eligible original root; no popularity or private content",
+      "qualification": "creator policy/SS-10",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E04",
+      "requirement": "Global work admission atomic across apps/publishers/campaigns; historical migration",
+      "qualification": "SS-10 canonical integration",
+      "status": "REQUIRED_SS10"
+    },
+    {
+      "id": "E05",
+      "requirement": "Mandatory eligibility policy for permissionless accrue; fixed scorer & cap",
+      "qualification": "SS-10 canonical integration",
+      "status": "REQUIRED_SS10"
+    },
+    {
+      "id": "E06",
+      "requirement": "Source, consent, account age, time and frequency rechecked",
+      "qualification": "SS-10/11",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E07",
+      "requirement": "Native uint256 kief, immutable caps and funded reserve",
+      "qualification": "reference cases; SS-10/11 canonical",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E08",
+      "requirement": "Creator pool conservation; no unsupported refund",
+      "qualification": "reference accounting",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E09",
+      "requirement": "Sponsor escrow only, separate proof path and atomic reward reservation",
+      "qualification": "SS-11 canonical integration",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E10",
+      "requirement": "Single unit, audience admission, consent revision, explicit action & freshness",
+      "qualification": "reference cases; SS-11 verifier",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E11",
+      "requirement": "Global unique engagement across apps and campaigns",
+      "qualification": "SS-11 canonical integration",
+      "status": "REQUIRED_SS11"
+    },
+    {
+      "id": "E12",
+      "requirement": "Attention liability, refund after closure and cleared reservations",
+      "qualification": "reference accounting",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E13",
+      "requirement": "No escrow as revenue; frozen allocation and developer compensation",
+      "qualification": "source audit and design validator",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E14",
+      "requirement": "No reserve appropriation or Genesis change; approved disbursement before funding",
+      "qualification": "source audit; external governance",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E15",
+      "requirement": "Opt-in, wallet-free access, PII minimization, retention and revocation",
+      "qualification": "design validator; SS-10/11 integration",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E16",
+      "requirement": "Canonical claims, beneficiary integrity, release order and reorg recovery",
+      "qualification": "SS-10/11 actual integration",
+      "status": "REQUIRED_SS10_SS11"
+    },
+    {
+      "id": "E17",
+      "requirement": "Separate inactive testnet and production profiles, no credentials or addresses",
+      "qualification": "design validator",
+      "status": "PASS_DESIGN"
+    },
+    {
+      "id": "E18",
+      "requirement": "Independent operational funding/approval and real-chain verification",
+      "qualification": "SS-19",
+      "status": "REQUIRED_SS19"
+    }
+  ],
+  "qualification": {
+    "method": "Executed the identical pure JS function definitions serialized to repository module and the same committed test function against exact JSON inputs; independent repository readback required. No chain or CI execution.",
+    "total": 60,
+    "passed": 60,
+    "results": [
+      {
+        "name": "valid exact dormant specification",
+        "status": "PASS"
+      },
+      {
+        "name": "reject registered ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject wrong app ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject overlap type",
+        "status": "PASS"
+      },
+      {
+        "name": "reject local dedup",
+        "status": "PASS"
+      },
+      {
+        "name": "reject global atomicity",
+        "status": "PASS"
+      },
+      {
+        "name": "reject privacy opt out",
+        "status": "PASS"
+      },
+      {
+        "name": "reject consent",
+        "status": "PASS"
+      },
+      {
+        "name": "reject escrow commission",
+        "status": "PASS"
+      },
+      {
+        "name": "reject revenue split",
+        "status": "PASS"
+      },
+      {
+        "name": "reject unapproved reserve",
+        "status": "PASS"
+      },
+      {
+        "name": "reject creator refund",
+        "status": "PASS"
+      },
+      {
+        "name": "reject private rewards",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile enable",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile fake approval",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile network",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile unsafe cap",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile float",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile duration",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile attention units",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile testnet reused",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile campaign ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject duplicate environment",
+        "status": "PASS"
+      },
+      {
+        "name": "reject noncanonical uint256",
+        "status": "PASS"
+      },
+      {
+        "name": "creator deterministic valuation only",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects unverified rights",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects unknown history",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects campaign mismatch",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects beneficiary mismatch",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects maturity",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects pre-window",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects expired",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects account age",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects daily cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects weekly cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects account cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects underfunded",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects aggregate cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects budget exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention single unit reference only",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects no consent",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects revoked",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects same timestamp",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects expired observation",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects underage",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects background",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects units",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects frequency",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects aggregate frequency",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects underfunded",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects account exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects budget exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects closed",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects refund before closed",
+        "status": "PASS"
+      },
+      {
+        "name": "creator paid and reserved reconcile",
+        "status": "PASS"
+      },
+      {
+        "name": "attention closure and refund reconcile",
+        "status": "PASS"
+      },
+      {
+        "name": "reject refund with outstanding liability",
+        "status": "PASS"
+      },
+      {
+        "name": "reject accounting mismatch",
+        "status": "PASS"
+      }
+    ]
+  },
+  "activationAllowed": false
+}

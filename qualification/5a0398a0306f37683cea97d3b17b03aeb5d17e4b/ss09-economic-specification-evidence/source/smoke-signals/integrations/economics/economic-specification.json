@@ -1,0 +1,186 @@
+{
+  "schema": "smoke-signals-economic-specification-v1",
+  "status": "REPOSITORY_DESIGN_ONLY",
+  "sourceCommit": "163b844d0026ca7488c41d3633ae18ebd3a50448",
+  "registration": {
+    "slug": "smoke-signals",
+    "classification": "post-genesis",
+    "serviceIdPreimage": "420/service/smoke-signals/v1",
+    "rewardAppIdPreimage": "420/APP/SMOKE_SIGNALS/V1",
+    "canonicalServiceId": null,
+    "canonicalRewardAppId": null,
+    "registered": false,
+    "activationAllowed": false,
+    "hashAlgorithm": "EVM_KECCAK256_UTF8",
+    "publisherCapability": "420/REWARDS/ACTION/PUBLISH_CONTRIBUTION/V1",
+    "publisherScope": "420/REWARDS/SCOPE/APP/V1",
+    "contributionTypes": {
+      "POST": "420/SMOKE_SIGNALS/REWARD/POST/V1",
+      "THREAD": "420/SMOKE_SIGNALS/REWARD/THREAD/V1",
+      "ARTICLE": "420/SMOKE_SIGNALS/REWARD/ARTICLE/V1",
+      "MEDIA": "420/SMOKE_SIGNALS/REWARD/MEDIA/V1"
+    },
+    "exclusiveTypePrecedence": [
+      "ARTICLE",
+      "MEDIA",
+      "THREAD",
+      "POST"
+    ]
+  },
+  "creator": {
+    "authority": "shared-rewards",
+    "scorer": "SS_ORIGINAL_FIXED_V1",
+    "policy": "SS_ORIGINAL_ELIGIBILITY_V1",
+    "requiredPolicy": true,
+    "valuation": "fixed-native-kief-per-eligible-original-root",
+    "eligibility": {
+      "publicRoot": true,
+      "publicActiveProfile": true,
+      "originalWork": true,
+      "rightsVerified": true,
+      "moderationClear": true,
+      "verifiedIdentityWallet": true,
+      "explicitOptIn": true,
+      "sourceCurrentAtAccrual": true,
+      "globalUniquenessRequired": true,
+      "accountAgeSeconds": 604800,
+      "maturitySeconds": 86400,
+      "maxSourceAgeSeconds": 604800,
+      "maxRootsPerRollingDay": 3,
+      "maxRootsPerRollingWeek": 10,
+      "exclude": [
+        "reply",
+        "repost",
+        "quote",
+        "poll-only",
+        "sponsored",
+        "private",
+        "followers",
+        "draft",
+        "scheduled",
+        "deleted",
+        "hidden",
+        "plagiarized",
+        "unverified-rights",
+        "synthetic-engagement",
+        "duplicate",
+        "unresolved-provenance"
+      ]
+    },
+    "funding": {
+      "approvedSources": [
+        "voluntary-sponsor-wallet",
+        "approved-community-reward-disbursement",
+        "approved-earned-revenue-disbursement"
+      ],
+      "communityReserveEntitlement": false,
+      "allocationChanged": false,
+      "prefundFullBudget": true,
+      "refundSupported": false,
+      "unusedFundsPolicy": "no refund promise; retain in original pool pending separately authorized recovery mechanism; no overfunding"
+    }
+  },
+  "sponsored": {
+    "authority": "cannaseur-attention",
+    "scorer": "SS_ATTENTION_SINGLE_UNIT_V1",
+    "unitsPerProof": 1,
+    "maxObservationAgeSeconds": 900,
+    "minimumForegroundSeconds": 15,
+    "engagement": "explicit opt-in reward action after qualified foreground creative viewing; no click or purchase required",
+    "maxPerCampaignRollingDay": 1,
+    "maxAllCampaignsRollingDay": 3,
+    "eligibility": {
+      "verifiedIdentityWallet": true,
+      "adultLegalEligibility": true,
+      "independentSponsorAdmission": true,
+      "excludeSponsorAndRelatedOperators": true,
+      "campaignSpecificConsent": true,
+      "globalAppOptIn": true,
+      "currentConsentRevision": true,
+      "campaignBoundVerifier": true,
+      "staticCreativeIntegrity": true,
+      "clearlyLabeled": true,
+      "rawTelemetryOnChain": false,
+      "exclude": [
+        "background",
+        "autoplay-only",
+        "bot",
+        "self-attention",
+        "forced-click",
+        "duplicate",
+        "expired",
+        "revoked",
+        "underage",
+        "prohibited-jurisdiction",
+        "unapproved-creative"
+      ]
+    },
+    "funding": {
+      "sponsorOnly": true,
+      "prefundFullBudget": true,
+      "refundOnlyAfterClosedAndReservedZero": true
+    }
+  },
+  "accounting": {
+    "unit": "kief",
+    "decimals": 18,
+    "creatorCommissionBps": 0,
+    "sponsoredCommissionBps": 0,
+    "networkGasSeparate": true,
+    "rewardEscrowIsRevenue": false,
+    "netRevenuePolicy": "420/REVENUE/POLICY/APPLICATION_REVENUE/V1",
+    "netRevenueSplitBps": {
+      "protocolTreasury": 3000,
+      "developmentFund": 2500,
+      "communityFund": 2000,
+      "applicationGrowthAndLiquidity": 1500,
+      "leadDeveloperCompensation": 1000
+    },
+    "founderCompensationBps": {
+      "administrator": 5000,
+      "andrew": 2500,
+      "janet": 2500
+    },
+    "founderSplitBasis": "authenticated-developer-compensation-only",
+    "developerCapBps": 1000,
+    "commercialPaymentsAuthority": "420Pay"
+  },
+  "privacy": {
+    "defaultOptOut": true,
+    "ordinarySocialWalletFree": true,
+    "consentIndependentOfSocialAccess": true,
+    "creatorPublicChainDisclosure": true,
+    "sponsoredPublicChainDisclosure": true,
+    "rawIdentityOnChain": false,
+    "rawContentOnChain": false,
+    "rawTelemetryOnChain": false,
+    "publicAudienceDossiers": false,
+    "sponsorDirectIdentityAccess": false,
+    "privateFingerprintAuthority": true,
+    "rawAttentionRetentionMaxSeconds": 86400,
+    "restrictedDisputeEvidenceMaxSeconds": 2592000,
+    "retainMinimalReplayTombstones": true,
+    "revocationStopsNewAccrual": true,
+    "earnedClaimsPreserved": true
+  },
+  "uniqueness": {
+    "sourceKeyDomain": "420/SMOKE_SIGNALS/REWARD_SOURCE/V1",
+    "globalKeyDomain": "420/ORIGINAL_WORK/UNIQUENESS/V1",
+    "globalKeyMethod": "governed-private-HMAC-SHA256-versioned-original-work-and-primary-component-fingerprints",
+    "requiredAtAllParticipatingPublishers": true,
+    "authoritativeAtomicAdmission": true,
+    "singleCampaignBinding": true,
+    "preExistingRewardsReconciled": true,
+    "unknownHistoryFailsClosed": true,
+    "rotationRetainsSpentKeys": true,
+    "perAppNullifierSufficient": false,
+    "localDedupSufficient": false,
+    "attentionSeparateDomain": "420/SMOKE_SIGNALS/ATTENTION_ENGAGEMENT/V1",
+    "attentionGlobalEngagementBinding": true
+  },
+  "profiles": [
+    "testnet",
+    "production"
+  ],
+  "financialActivation": false
+}

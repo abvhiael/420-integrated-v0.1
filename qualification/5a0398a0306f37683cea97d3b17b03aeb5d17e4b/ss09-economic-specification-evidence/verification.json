@@ -1,0 +1,501 @@
+{
+  "schema": "ss09-independent-evidence-v1",
+  "source": "5a0398a0306f37683cea97d3b17b03aeb5d17e4b",
+  "base": "163b844d0026ca7488c41d3633ae18ebd3a50448",
+  "method": "Executed exact read-back module function bodies and test runner extracted from immutable Git blobs using independent JS evaluation; input JSON read at same commit. 60/60 results exactly matched committed acceptance record. Checked all 44 audit pins against audited immutable main tree. No GitHub qualification workflow, chain transaction, runtime activation or deployment.",
+  "tests": {
+    "passed": 60,
+    "total": 60,
+    "results": [
+      {
+        "name": "valid exact dormant specification",
+        "status": "PASS"
+      },
+      {
+        "name": "reject registered ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject wrong app ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject overlap type",
+        "status": "PASS"
+      },
+      {
+        "name": "reject local dedup",
+        "status": "PASS"
+      },
+      {
+        "name": "reject global atomicity",
+        "status": "PASS"
+      },
+      {
+        "name": "reject privacy opt out",
+        "status": "PASS"
+      },
+      {
+        "name": "reject consent",
+        "status": "PASS"
+      },
+      {
+        "name": "reject escrow commission",
+        "status": "PASS"
+      },
+      {
+        "name": "reject revenue split",
+        "status": "PASS"
+      },
+      {
+        "name": "reject unapproved reserve",
+        "status": "PASS"
+      },
+      {
+        "name": "reject creator refund",
+        "status": "PASS"
+      },
+      {
+        "name": "reject private rewards",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile enable",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile fake approval",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile network",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile unsafe cap",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile float",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile duration",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile attention units",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile testnet reused",
+        "status": "PASS"
+      },
+      {
+        "name": "reject profile campaign ID",
+        "status": "PASS"
+      },
+      {
+        "name": "reject duplicate environment",
+        "status": "PASS"
+      },
+      {
+        "name": "reject noncanonical uint256",
+        "status": "PASS"
+      },
+      {
+        "name": "creator deterministic valuation only",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects unverified rights",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects unknown history",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects campaign mismatch",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects beneficiary mismatch",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects maturity",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects pre-window",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects expired",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects account age",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects daily cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects weekly cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects account cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects underfunded",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects aggregate cap",
+        "status": "PASS"
+      },
+      {
+        "name": "creator rejects budget exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention single unit reference only",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects no consent",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects revoked",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects same timestamp",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects expired observation",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects underage",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects background",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects units",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects frequency",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects aggregate frequency",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects underfunded",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects account exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects budget exhausted",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects closed",
+        "status": "PASS"
+      },
+      {
+        "name": "attention rejects refund before closed",
+        "status": "PASS"
+      },
+      {
+        "name": "creator paid and reserved reconcile",
+        "status": "PASS"
+      },
+      {
+        "name": "attention closure and refund reconcile",
+        "status": "PASS"
+      },
+      {
+        "name": "reject refund with outstanding liability",
+        "status": "PASS"
+      },
+      {
+        "name": "reject accounting mismatch",
+        "status": "PASS"
+      }
+    ]
+  },
+  "requirementsDefined": 17,
+  "invariants": 18,
+  "sourcePins": [
+    {
+      "path": "attention/service/core/config.js",
+      "blob": "25b43593e3c0b7a57c66d6bef45a2943c0c285d6"
+    },
+    {
+      "path": "attention/service/runtime-config.example.json",
+      "blob": "741433d0e4f54c598594a99a267357e6a0fdc134"
+    },
+    {
+      "path": "config/genesis-allocations.json",
+      "blob": "ebbadebc7f0add8c7b42d4924145b2cd464941c7"
+    },
+    {
+      "path": "contracts/config/application-revenue-policy-v1.json",
+      "blob": "6bed6bca3f9ac6760a03ba5cdfbb6b3ffb829b53"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    },
+    {
+      "path": "contracts/src/attention/AttentionAuthorization420.sol",
+      "blob": "445104ad537aa5958e651e9e0b53011220477772"
+    },
+    {
+      "path": "contracts/src/attention/AttentionConsentRegistry420.sol",
+      "blob": "6da3a34da590dfc15ccfd3cd5a3bd2bd7ebaa108"
+    },
+    {
+      "path": "contracts/src/attention/AttentionIds420.sol",
+      "blob": "ec49cf8c6e926ecffae581119a2b08a8be26b890"
+    },
+    {
+      "path": "contracts/src/attention/AttentionProofRegistry420.sol",
+      "blob": "3e2094f5622b96ee8ea3b400d969d35a71a145bd"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRewardRegistry420.sol",
+      "blob": "043c49c3868174fa0dd054970c8a740024fcc6ea"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRouter420.sol",
+      "blob": "2c16d22b5122c6b5a71bd60da2c4cec145541492"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesContributionVerifier420.sol",
+      "blob": "1f7579489867cc081ede67e2f5aa69a7c3a5f97f"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesRewardsAdapter420.sol",
+      "blob": "99bb0e98542b81a21b953642566f77614a25348f"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd"
+    },
+    {
+      "path": "contracts/src/revenue/ApplicationRevenueRegistry420.sol",
+      "blob": "a98df7028809e9fff6a33ccd833ce3d843f9f77d"
+    },
+    {
+      "path": "contracts/src/revenue/FoundingDeveloperCompensationSplitter420.sol",
+      "blob": "391f1f77d38a1d1aa3f8e52eeb904281a18814d1"
+    },
+    {
+      "path": "contracts/src/rewards/ContributionRegistry420.sol",
+      "blob": "c87fb0eb34d350f15541595ce9d80524a0152cbc"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardPolicy420.sol",
+      "blob": "9178ba5e5bb2360755513d857a3186fc0521eeda"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardScorer420.sol",
+      "blob": "fe96fdc0323726efb24f3d09314c4f5e5285d2f1"
+    },
+    {
+      "path": "contracts/src/rewards/RewardAuthorization420.sol",
+      "blob": "d721a4085669cd6e91b2ce0e74d03460738ce6f0"
+    },
+    {
+      "path": "contracts/src/rewards/RewardCampaignRegistry420.sol",
+      "blob": "8ab2720c67437338c60c937a74ae1a8ce75a1995"
+    },
+    {
+      "path": "contracts/src/rewards/RewardDistributor420.sol",
+      "blob": "0b1ea0796cf9ee86a9d205f48785c341f7b50c72"
+    },
+    {
+      "path": "contracts/src/rewards/RewardIds420.sol",
+      "blob": "b12f23085e27718b260bfe5200a5b12d404ee479"
+    },
+    {
+      "path": "contracts/src/rewards/RewardPool420.sol",
+      "blob": "dc2175fce83c8b7145b34e87bedaead7af2aa052"
+    },
+    {
+      "path": "contracts/src/system/AttentionTreasury.sol",
+      "blob": "a344c87e1214fcd4a0c10e16c39a03511bc19c01"
+    },
+    {
+      "path": "contracts/src/system/CannaseurCampaignRegistry.sol",
+      "blob": "fe47323bfe4ce017d0420ae0534dc93e0c7785bd"
+    },
+    {
+      "path": "contracts/src/system/CommunityRewardReserve.sol",
+      "blob": "0565df7b25e5784fa338cacbc6802426a7fe2f9e"
+    },
+    {
+      "path": "contracts/src/system/ProtocolTreasury.sol",
+      "blob": "b4b165cbca9509700289c510a15dfdbeef7f4477"
+    },
+    {
+      "path": "contracts/src/system/SystemAccess.sol",
+      "blob": "7d9224b629d5d7049810966743eed43df675f64d"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryPolicyRegistry420.sol",
+      "blob": "38eb327216765523bf4b5462cc8182138924f22f"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryReleaseExecutor420.sol",
+      "blob": "62d4461836d1bea3349790fcca83bc157ed52848"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18-DEPLOYMENT-CHECKLIST.md",
+      "blob": "9002019a5d5d2e0b0fb67615d049edae556b4dd4"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18-RUNBOOK.md",
+      "blob": "09da07107fd335faa2020230cf0e27fd4ea7de90"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-18.md",
+      "blob": "ef308d464e7bd3fda31dc44cc41d44c4ec4de462"
+    },
+    {
+      "path": "docs/GENESIS-ALLOCATION-v0.1.md",
+      "blob": "22cc7c31e0be3a4670149b14c2a7ac68cdda76d8"
+    },
+    {
+      "path": "docs/apps/attention/architecture.md",
+      "blob": "d1839dcfcee4978a798472dc0f5d730128cf2399"
+    },
+    {
+      "path": "docs/apps/attention/fees.md",
+      "blob": "b5358bbff1c05e38422f8d4410d694e4051a2b00"
+    },
+    {
+      "path": "docs/apps/attention/security.md",
+      "blob": "a6ca77595669aa202fc86fd4d3d4ab3f75c27f95"
+    },
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ARCHITECTURE.md",
+      "blob": "e30cdd1fba1029ad7d7f3455724da5a1d2e5ddaa"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardProductionConfig.js",
+      "blob": "cdc6ffe9fe962308b0d2fb92dc281b68187528e1"
+    },
+    {
+      "path": "services/smoke-signals/publishing.sql",
+      "blob": "46be7369328050c6c7b481bf786a17b1ee8237e9"
+    },
+    {
+      "path": "services/smoke-signals/rich.sql",
+      "blob": "72d2548d9bce4d98c014d6e2a2ff9d859b48c214"
+    },
+    {
+      "path": "smoke-signals/integrations/README.md",
+      "blob": "f8682d0a9f969021782487822dd81271dd5c12cb"
+    },
+    {
+      "path": "smoke-signals/web/core/identity.mjs",
+      "blob": "92154d9605cac889aee82ef0e82eac32b2584a47"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md",
+      "blob": "33dc693f37c32b3cef4038657be17d1bb2a9ea68",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/acceptance.json",
+      "blob": "cab274ee16c6717a782f444bc13a48576b183c3e",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/acceptance.json"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/audit.json",
+      "blob": "b4b9ff9e6297d8d2cb2fe08a28716fa4b39b5603",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/audit.json"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-policy.mjs",
+      "blob": "5715172ab330c43673798fe04256f2d87ef73f5c",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/economic-policy.mjs"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-policy.test.mjs",
+      "blob": "346a6ccf7eea356e270bcb75ed5eb47466fac039",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/economic-policy.test.mjs"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-production.json",
+      "blob": "0a9457d989d214b5f8f811921ead45948bc4ec8e",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/economic-production.json"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-specification.json",
+      "blob": "9406854b195fa2586a7bed6dfe143a0d7f2a5562",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/economic-specification.json"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-testnet.json",
+      "blob": "f31f6eee0330f9322d81fc80c6f8c7e38d760aa0",
+      "archivePath": "qualification/5a0398a0306f37683cea97d3b17b03aeb5d17e4b/ss09-economic-specification-evidence/source/smoke-signals/integrations/economics/economic-testnet.json"
+    }
+  ],
+  "ci": {
+    "githubActionsRuns": 0,
+    "externalChecks": [
+      {
+        "name": "Workers Builds: doobtube",
+        "conclusion": "skipped",
+        "status": "completed"
+      },
+      {
+        "name": "Workers Builds: reeferreview",
+        "conclusion": "skipped",
+        "status": "completed"
+      },
+      {
+        "name": "Workers Builds: 420-integrated-explorer",
+        "conclusion": "skipped",
+        "status": "completed"
+      },
+      {
+        "name": "Workers Builds: 420-integrated-status",
+        "conclusion": "skipped",
+        "status": "completed"
+      }
+    ],
+    "manuallyDispatched": 0
+  },
+  "activation": false
+}

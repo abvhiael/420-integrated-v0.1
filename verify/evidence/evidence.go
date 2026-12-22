@@ -26,6 +26,8 @@ type CreationContext struct {
 	TransactionHash  string `json:"transactionHash,omitempty"`
 	ReceiptBlockHash string `json:"receiptBlockHash,omitempty"`
 	CreationBytecode string `json:"creationBytecode,omitempty"`
+	// Optional for historical records. Required for pure zero-value replay.
+	TransactionValue string `json:"transactionValue,omitempty"`
 }
 
 type DeploymentEvidence struct {
@@ -74,6 +76,11 @@ func (e DeploymentEvidence) Validate() error {
 	}
 	if !validHash(e.Creation.TransactionHash) || !validHash(e.Creation.ReceiptBlockHash) {
 		return errors.New("valid creation transaction and receipt block hashes are required")
+	}
+	if e.Creation.TransactionValue != "" {
+		v := e.Creation.TransactionValue
+		if !strings.HasPrefix(v,"0x") || len(v)<3 || len(v)>66 || (len(v)>3 && v[2]=='0') { return errors.New("invalid creation transaction value") }
+		for _,c:=range v[2:] { if !(c>='0'&&c<='9' || c>='a'&&c<='f') {return errors.New("invalid creation transaction value")} }
 	}
 	if !validHexBytes(e.Creation.CreationBytecode) || e.Creation.CreationBytecode == "0x" {
 		return errors.New("valid creation bytecode is required")

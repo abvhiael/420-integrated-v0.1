@@ -18,7 +18,7 @@ import (
 const replayMaxMemory=1<<20
 const replayMaxSteps=20000
 func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildEvidence,s submission.Submission,canonical,template string) bool {
- if compiler.ValidateBuildEvidence(b,s)!=nil{return false}
+ if chain.Creation==nil||chain.Creation.TransactionValue!="0x0"||compiler.ValidateBuildEvidence(b,s)!=nil{return false}
  creation,e:=normalizeBytecode(b.CreationBytecode);if e!=nil{return false}
  args,e:=normalizeBytecode(s.Build.ConstructorArguments);if e!=nil{return false}
  actual,e:=normalizeBytecode(chain.Creation.CreationBytecode);if e!=nil||actual!=creation+args[2:]{return false}

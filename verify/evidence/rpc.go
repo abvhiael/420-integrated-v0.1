@@ -203,6 +203,7 @@ type blockTx struct {
 	Hash  string  `json:"hash"`
 	To    *string `json:"to"`
 	Input string  `json:"input"`
+	Value string `json:"value"`
 }
 
 type fullBlock struct {
@@ -239,6 +240,7 @@ func (c *RPCClient) creationInBlock(ctx context.Context, address string, n uint6
 				TransactionHash:  strings.ToLower(tx.Hash),
 				ReceiptBlockHash: strings.ToLower(r.BlockHash),
 				CreationBytecode: strings.ToLower(tx.Input),
+				TransactionValue: strings.ToLower(tx.Value),
 			}, true, nil
 		}
 	}

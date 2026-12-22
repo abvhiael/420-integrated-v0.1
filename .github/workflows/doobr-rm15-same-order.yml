@@ -3,6 +3,7 @@ on:
   push:
     branches: [implementation/doobr-rm15-same-order]
     paths:
+      - 'doobr/independent_authority.py'
       - 'doobr/storage/tests/rm15_same_order_chain.py'
       - 'doobr/storage/tests/test_rm15_same_order.py'
       - 'notifications/runtime/doobr_test.go'
@@ -74,11 +75,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          gofmt -w verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
+          gofmt -w verify/evidence/evidence.go verify/evidence/rpc.go verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
           if ! git diff --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
+            git add verify/evidence/evidence.go verify/evidence/rpc.go verify/compiler/worker.go verify/matcher/classify.go verify/matcher/constructor_replay.go verify/matcher/constructor_replay_test.go verify/api/rm15_same_order_test.go
             git commit -m 'RM15 format affected Verify source [skip ci]'
             git push origin HEAD:refs/heads/implementation/doobr-rm15-same-order
           fi

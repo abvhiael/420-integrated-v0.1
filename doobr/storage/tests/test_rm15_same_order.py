@@ -21,6 +21,7 @@ from doobr.signed_authority import SignedStatus,CanonicalIdentity,CanonicalWalle
 from doobr.session_lifecycle import SessionLifecycle,BoundSessionStore,MobileIdentity
 from doobr.rm10_authority import Evidence,SignedIngress,CaseAuthority,KINDS
 from doobr.rm11_privacy import KMS
+from doobr.independent_authority import IndependentDecision,KINDS as APPROVAL_KINDS
 from doobr.runtime import Config,Dependencies,make_app
 from doobr.storage.persistence import connect_checked,runtime_connector
 from doobr.storage.tests.test_rm15_unified import Unified
@@ -51,21 +52,21 @@ class SameOrder(Unified):
         with connect_checked(self.dsn,self.name) as db,db.cursor() as q:
             q.execute("""INSERT INTO doobr_private.retailer_authorizations
                 (tenant_id,authorization_id,retailer_id,legal_seller_ref,licence_ref,municipality_ref,retail_site_ref,issuer_ref,evidence_digest,valid_from,valid_until)
-                VALUES(%s,%s,%s,'seller','licence','synthetic','shop','issuer',%s,now()-interval '1 day',now()+interval '1 day')""",(self.t,uid(),actor,b"a"*32))
+                VALUES(%s,%s,%s,'seller','licence','synthetic','shop','issuer',%s,now()-interval '1 day',now()+interval '1 day') ON CONFLICT DO NOTHING""",(self.t,uid(),actor,b"a"*32))
         claim=RetailerClaim(self.t,actor,"seller","licence","synthetic","shop","sha256:proof","issuer",t-timedelta(hours=1),t+timedelta(hours=1),False)
         s=authorize(issuer=self.issuer,store=self.store,signed_token=self.tokens["RETAILER"],tenant_id=self.t,permission=Permission("RETAILER","TRANSITION_ORDER","order:"+o),now=t)
         class Licence:
             def verify_current(inner,claim,at):
                 # Controlled legal fact, independently signed credential checked
                 # through actual Registry/Identity/Verify before admission.
-                return self.credential_current()
-        return admit_prepaid_order(connect=self.connect,session=s,tenant_id=self.t,order_id=o,retailer_id=actor,region_id=self.r,municipality_ref="synthetic",claim=claim,retailer_order_ref="synthetic-"+o,amount_minor=100,currency="420",proof_digest=b"p"*32,licence_digest=b"a"*32,licensing=Licence(),order_authority=self.finance,now=t)
+                return self.approvals["retailer-licensing"].verify_current(claim,at) and self.credential_current()
+        return admit_prepaid_order(connect=self.connect,session=s,tenant_id=self.t,order_id=o,retailer_id=actor,region_id=self.r,municipality_ref="synthetic",claim=claim,retailer_order_ref="synthetic-"+o,amount_minor=100,currency="420",proof_digest=b"p"*32,licence_digest=b"a"*32,licensing=Licence(),order_authority=self.approvals["retailer-prepaid"],now=t)
     def endpoint(self):
-        owners_map={k:"https://"+k+".authority.example/" for k in KINDS}
+        owners_map={k:"https://"+k+".authority.example/" for k in KINDS|APPROVAL_KINDS}
         owners_map.update({"status:"+k:v for k,v in list(owners_map.items())})
         patcher=patch.object(rm04,"ISSUERS",dict(rm04.ISSUERS,**owners_map));patcher.start();self.addCleanup(patcher.stop)
         self.f=rm04.Fixture();self.addCleanup(self.f.close)
-        self.wire=rm10.Wire(self.f,self);self.calls=[];self.mode_authority="ok"
+        self.wire=rm10.Wire(self.f,self);self.calls=[];self.mode_authority="ok";self.mode_approval="ok"
         outer=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -80,6 +81,20 @@ class SameOrder(Unified):
                     elif self.path=="/status":out=outer.f.reply(q)
                     elif self.path=="/pay":out=outer.finance.request(q)
                     elif self.path=="/kms":out=outer.kms_fixture.kms(q)
+                    elif self.path.startswith("/approval/"):
+                        kind=self.path.removeprefix("/approval/")
+                        if kind not in APPROVAL_KINDS or q["kind"]!=kind or q["schema"]!="doobr-independent-approval/v1":raise Denied("wrong independent owner")
+                        b=q["binding"]
+                        if kind=="retailer-prepaid":
+                            proof=outer.finance.verify_prepaid(seller_ref=b["seller_ref"],order_ref=b["order_ref"],at=datetime.fromisoformat(q["observed_at"]))
+                            result=asdict(proof);result["verified_at"]=proof.verified_at.isoformat()
+                        else:
+                            if b["tenant_id"]!=outer.t or (kind!="retailer-licensing" and b["order_id"]!=outer.order_id):raise Denied("scope")
+                            if kind=="retailer-licensing" and b["retailer_id"]!=outer.actors["RETAILER"]:raise Denied("retailer")
+                            result={"approved":outer.mode_approval!="deny"}
+                        request=dict(q)
+                        if outer.mode_approval=="substitution":request["challenge"]="invalid"
+                        out={"signed_evidence":outer.f.sign(kind,dict(request=request,active=True,revoked=False,result=result,exp=int(time.time())+25))}
                     elif self.path=="/case":
                         if q["kind"]=="arbitration-binding":
                             b=q["binding"];chain=b["chain_binding"]
@@ -104,6 +119,7 @@ class SameOrder(Unified):
         self.issuer=CanonicalIdentity(self.f.claims,self.status,self.t)
         self.store=BoundSessionStore(self.connect,CanonicalWallet(self.f.claims,self.status))
         self.evidence=Evidence(self.f.claims,self.status,self.transport("/case"))
+        self.approvals={k:IndependentDecision(k,self.f.claims,self.status,self.transport("/approval/"+k)) for k in APPROVAL_KINDS}
         self.connect.privacy_keys=KMS(self.transport("/kms"))
         with connect_checked(self.dsn,self.name) as db,db.cursor() as q:
             q.execute("CREATE ROLE doobr_ci_rm15_identity LOGIN PASSWORD 'ci-only-password' NOINHERIT NOSUPERUSER NOBYPASSRLS")
@@ -180,16 +196,28 @@ class SameOrder(Unified):
         class Guard:
             def approve(inner,**kw):
                 if (kw["tenant_id"],kw["order_id"])!=(self.t,self.order_id):raise Denied("same-order authority substitution")
-                return self.credential_current()
+                if "package_seal_ref" in kw:kind="custody-evidence"
+                elif "policy_ref" in kw:kind="return-approval"
+                elif "state" in kw:kind="order-transition"
+                else:kind="courier-eligibility"
+                return self.credential_current() and self.approvals[kind].approve(**kw)
         self.good=Guard()
         o=self.order_id
         self.mode_authority="outage"
         with self.assertRaises(Denied):self.admit(o)
         self.assertEqual(self.state(o),("DRAFT",1))
         self.mode_authority="ok"
+        self.mode_approval="substitution"
+        with self.assertRaises(Denied):self.admit(o)
+        self.assertEqual(self.state(o),("DRAFT",1))
+        self.mode_approval="ok"
         self.admit(o)
         self.assertEqual(self.state(o),("ELIGIBILITY_PENDING",2))
         self.assertEqual(self.count("financial_observations",o),1)
+        self.mode_approval="deny"
+        with self.assertRaises(Denied):self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2)
+        self.assertEqual(self.state(o),("ELIGIBILITY_PENDING",2))
+        self.mode_approval="ok"
         cmd=uid();self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2,cmd)
         self.assertTrue(self.command(o,"APPROVE_ELIGIBILITY","OPERATOR",2,cmd).replay)
         with self.connect() as db,db.cursor() as q:
@@ -255,5 +283,5 @@ class SameOrder(Unified):
         self.f.revoked.add(("identity",claims["jti"]))
         self.assertEqual(observe()[0],403)
         self.assertGreater(verify_chain(connect=self.connect,tenant_id=self.t)["entries"],10)
-        for path in ("/rpc","/pay","/status","/case","/kms"):self.assertIn(path,self.calls)
+        for path in ("/rpc","/pay","/status","/case","/kms","/approval/retailer-licensing","/approval/retailer-prepaid","/approval/order-transition","/approval/courier-eligibility","/approval/custody-evidence"):self.assertIn(path,self.calls)
         print("RM15_UNIFIED_JOURNEYS_PASS: SAME_ORDER actual financial allocation and Vault receipt, Verify and credential issue/revocation, durable sessions, Compliance, Notifications, authenticated Arbitration finality and cross-order rejection")

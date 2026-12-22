@@ -1,0 +1,54 @@
+{
+  "status": "QUALIFIED_ORIGINALS_VERIFIED",
+  "candidate": "fc3ea4ab6105070b5a5e5d5ca1fffdf74148a3df",
+  "original_archives": [
+    {
+      "label": "frontend-retained",
+      "artifact_id": 17521746507,
+      "run": 50996974567,
+      "head": "c2676061d4212e276090b9c811df5caecda41e9b",
+      "bytes": 5291,
+      "sha256": "f09f17eaa29578f8191ed77d90721f4ae67b819e89881047e1c702f83ce874c7",
+      "manifest_sha256": "92085855c4fded3faffe3f32803f59de1b44c9d6bcc6451c263c1393c73df2f1"
+    },
+    {
+      "label": "preflight",
+      "artifact_id": 17582757700,
+      "run": 51141454739,
+      "head": "74ef175ee71e10d246d9b602a8ab5000d1fac62b",
+      "bytes": 653,
+      "sha256": "e3e840ce310435ac2e96caa533ff406884519fdbe3e55ffcebf874de78047066",
+      "manifest_sha256": "461b895f5f72714aaab619a5d9b35bafca0b498e31b2d53ac431b0d91a833251"
+    },
+    {
+      "label": "postgres",
+      "artifact_id": 17584035425,
+      "run": 51141454739,
+      "head": "74ef175ee71e10d246d9b602a8ab5000d1fac62b",
+      "bytes": 954,
+      "sha256": "d92411cfe3d04e96821153a38f368f197a730e0d649fa09bfbf93bc230e4bcde",
+      "manifest_sha256": "4011f996cd0c269cd7e6cf3e611b5dcab15a4a4e0b307439edc9979daa0a4dbc"
+    },
+    {
+      "label": "mj6-browser-retained",
+      "artifact_id": 17586516213,
+      "run": 51141454739,
+      "head": "74ef175ee71e10d246d9b602a8ab5000d1fac62b",
+      "bytes": 3634,
+      "sha256": "90143688edb675a90a5e28349ca6cfc069bb9f881ade64fe3ed01b9ed2f3787c",
+      "manifest_sha256": "60c4cbdcbea2f9abc2600f3a019bddc85dd2498e78728fffb3a8574f2e64ccdc"
+    },
+    {
+      "label": "mj7-browser",
+      "artifact_id": 17593921025,
+      "run": 51165420787,
+      "head": "fc3ea4ab6105070b5a5e5d5ca1fffdf74148a3df",
+      "bytes": 1291739,
+      "sha256": "e1c19345ebd466d365d232a870f125f72d57782b08391730785a9a811760104c",
+      "manifest_sha256": "61f156f5d41e6b8d738c0138a43449e0c0145a903cc517c6e0340dad0db784ba"
+    }
+  ],
+  "internal_checksums": 19,
+  "production_activation": false,
+  "archive_format": "Original artifact members, byte-for-byte; original ZIP digests verified independently before transfer."
+}

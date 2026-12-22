@@ -1,3 +1,4 @@
+import {mountFeed,liveFeedOrigin} from "./feed.mjs";
 import {parseRoute,href,PAGES,FEEDS,effectiveState,filterPosts} from "./routes.mjs";
 import {el,link,navigation,postCard,composer,statePanel,trending} from "./shell-components.mjs";
 import {identity,capabilities} from "./identity.mjs";
@@ -8,6 +9,7 @@ const examples=Object.freeze([
  {id:"outside",initial:"H",author:"HighTrail",handle:"@hightrail",time:"example",body:"A quiet evening outdoors. A little fresh air and a good conversation go a long way.",tags:["#Nature","#Community"],replies:4,reposts:11,likes:58,views:2800}
 ]);
 const tags=["#420","#Community","#Culture","#Creators","#Nature","#420Integrated"];
+let disposeFeed=null;
 let draft="",selected="ready",route=parseRoute(location.hash);
 const remember=value=>{draft=value;};
 function retry(){selected="disconnected";select.value=selected;render(false);}
@@ -16,10 +18,14 @@ function addFeed(root,posts){const state=effectiveState(selected,navigator.onLin
 function feedTabs(root){const nav=el(doc,"nav","feed-tabs");nav.setAttribute("aria-label","Feed filters");for(const f of FEEDS){const a=link(doc,"home",f[0].toUpperCase()+f.slice(1),{feed:f});if(route.feed===f)a.setAttribute("aria-current","page");nav.append(a);}root.append(nav);}
 function notice(root,title,body){const n=el(doc,"section","state-panel");n.append(el(doc,"h2","",title),el(doc,"p","",body));root.append(n);}
 function render(focus=false){
+ if(disposeFeed){disposeFeed();disposeFeed=null;}
  route=parseRoute(location.hash);const state=effectiveState(selected,navigator.onLine);
  doc.title=PAGES[route.page]+" | SmokeSignals";status.textContent=(state==="offline"?"Offline · ":"")+"Pre-launch preview · illustrative content only · live services inactive";
  navigation(doc,doc.getElementById("desktop-nav"),route.page);navigation(doc,doc.getElementById("mobile-nav"),route.page,true);
  const h=el(doc,"h1","route-title",PAGES[route.page]);h.tabIndex=-1;routeRoot.replaceChildren(h);
+ if(liveFeedOrigin()&&(route.page==="home"||route.page==="explore")){
+  select.closest(".side-panel").hidden=true;doc.querySelector(".footer span:last-child").textContent="Restricted acceptance interface";status.textContent="Connecting to authoritative feeds";if(route.page==="home")feedTabs(routeRoot);disposeFeed=mountFeed(routeRoot,route,doc.getElementById("trending"),status);if(focus)h.focus({preventScroll:true});return;
+ }
  if(route.page==="home"){const real=el(doc,"a","primary-link","Open signal publishing");real.href="signals.html#/new";routeRoot.append(real);feedTabs(routeRoot);addComposer(routeRoot);const posts=route.feed==="latest"?[...examples].reverse():route.feed==="discover"?[examples[1],examples[0],examples[2]]:examples;addFeed(routeRoot,posts);}
  else if(route.page==="explore"){const accounts=el(doc,"a","back-link","Discover public accounts");accounts.href="account.html#/discover";routeRoot.append(accounts);const mobileTrend=el(doc,"div","compact-trends");trending(doc,mobileTrend,tags);routeRoot.append(mobileTrend);routeRoot.append(el(doc,"p","muted",route.query?"Example results for "+route.query:"Explore example conversations"));addFeed(routeRoot,filterPosts(examples,route.query));}
  else if(route.page==="signals"){const real=el(doc,"a","primary-link","Manage my signals and drafts");real.href="signals.html#/mine";routeRoot.append(real);const browse=el(doc,"a","back-link","Browse published signals");browse.href="signals.html#/public";routeRoot.append(browse);notice(routeRoot,"Your signals","Open the publishing engine to create, recover, edit or schedule your signals.");}

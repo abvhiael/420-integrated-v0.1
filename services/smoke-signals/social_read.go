@@ -75,7 +75,7 @@ type extraScanner struct{scanner;extra1,extra2 *string}
 func(s extraScanner)Scan(args ...any)error{return s.scanner.Scan(append(args,s.extra1,s.extra2)...)}
 func(h *Handler) reposts(ctx context.Context,viewer,handle string,limit,offset int)([]Repost,error){
  rows,e:=h.db.QueryContext(ctx,"SELECT "+signalColumns+",r.handle,r.display_name"+signalFrom+` JOIN smoke_signals.engagement x ON x.publication_id=p.id AND x.kind='repost' JOIN smoke_signals.profiles r ON r.subject=x.actor
- WHERE r.handle=$2 AND smoke_signals.can_view_profile(r.subject,$1) AND smoke_signals.can_view_published(p.id,$1) AND smoke_signals.can_view_published(p.id,r.subject)
+ WHERE r.handle=$2 AND smoke_signals.can_view_profile(r.subject,$1) AND smoke_signals.feed_visible(p.id,$1) AND smoke_signals.can_view_published(p.id,r.subject)
  AND NOT smoke_signals.signal_muted(p.id,$1) AND NOT EXISTS(SELECT 1 FROM smoke_signals.mutes m WHERE m.actor=$1 AND m.target=r.subject)
  ORDER BY x.created_at DESC,p.id LIMIT $3 OFFSET $4`,viewer,handle,limit,offset)
  if e!=nil{return nil,e};defer rows.Close()
@@ -85,7 +85,7 @@ func(h *Handler) socialSignals(ctx context.Context,viewer,scope,handle string,li
  query:="SELECT "+signalColumns+signalFrom;var rows *sql.Rows;var e error
  switch scope{
  case "bookmarks":rows,e=h.db.QueryContext(ctx,query+" JOIN smoke_signals.engagement x ON x.publication_id=p.id AND x.actor=$1 AND x.kind='bookmark' WHERE smoke_signals.can_view_published(p.id,$1) ORDER BY x.created_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
- case "pinned":rows,e=h.db.QueryContext(ctx,query+" JOIN smoke_signals.engagement x ON x.publication_id=p.id AND x.actor=p.author AND x.kind='pin' WHERE a.handle=$2 AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) LIMIT $3 OFFSET $4",viewer,handle,limit,offset)
+ case "pinned":rows,e=h.db.QueryContext(ctx,query+" JOIN smoke_signals.engagement x ON x.publication_id=p.id AND x.actor=p.author AND x.kind='pin' WHERE a.handle=$2 AND smoke_signals.feed_visible(p.id,$1) LIMIT $3 OFFSET $4",viewer,handle,limit,offset)
  default:return nil,ErrSignalInput
  }
  if e!=nil{return nil,e};defer rows.Close();out:=[]Signal{};for rows.Next(){s,e:=readSignal(rows,viewer);if e!=nil{return nil,e};out=append(out,s.Signal)};return out,rows.Err()

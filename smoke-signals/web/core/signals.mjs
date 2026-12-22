@@ -32,6 +32,7 @@ function pathFor(s,part){return "#/signal/"+s.id+(part?"/"+part:"");}
 function open(s,part){location.hash=pathFor(s,part);}
 function card(s,detail=false,selected=0){
  const a=node("article",undefined,"signal-card");
+ if(s.sponsored===true)a.append(node("p","Sponsored classification · no active campaign","signal-meta"));
  a.append(node("h2",s.displayName+" · @"+s.handle),node("p",[s.state,s.audience,"revision "+s.revision,s.publishedAt?formatTime(s.publishedAt):"Saved "+formatTime(s.updatedAt),s.scheduledAt?"Scheduled "+formatTime(s.scheduledAt):""].filter(Boolean).join(" · "),"signal-meta"));
  a.append(link("Social profile","social.html#/member/"+s.handle));
  if(s.quoteId&&ID.test(s.quoteId))a.append(link("Quoted signal","#/signal/"+s.quoteId));

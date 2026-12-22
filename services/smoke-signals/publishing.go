@@ -67,6 +67,7 @@ type Signal struct {
  PublishedAt *time.Time `json:"publishedAt,omitempty"`
  URL string `json:"url"`
  Mine bool `json:"mine"`
+ Sponsored bool `json:"sponsored"`
 }
 type SignalVersion struct {
  Revision int64 `json:"revision"`
@@ -81,11 +82,11 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id)"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
- e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt)
+ e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt,&s.Sponsored)
  if e!=nil{return s,e}
  s.Mine=s.author==viewer
  s.URL="signals.html#/signal/"+s.ID
@@ -251,7 +252,7 @@ func (h *Handler) listSignals(ctx context.Context,viewer,scope,parent string,lim
   if viewer==""{return nil,ErrSignalForbidden}
   rows,e=h.db.QueryContext(ctx,query+" WHERE p.author=$1 AND a.status='active' AND p.state<>'deleted' ORDER BY p.updated_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "public":
-  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
+  rows,e=h.db.QueryContext(ctx,query+" WHERE p.state='published' AND p.parent_id IS NULL AND smoke_signals.feed_visible(p.id,$1) ORDER BY p.published_at DESC,p.id LIMIT $2 OFFSET $3",viewer,limit,offset)
  case "replies":
   if !uuidRE.MatchString(parent){return nil,sql.ErrNoRows}
   rows,e=h.db.QueryContext(ctx,query+" WHERE p.parent_id=$2 AND p.state='published' AND smoke_signals.can_view_published(p.id,$1) AND NOT smoke_signals.signal_muted(p.id,$1) ORDER BY p.published_at,p.id LIMIT $3 OFFSET $4",viewer,parent,limit,offset)

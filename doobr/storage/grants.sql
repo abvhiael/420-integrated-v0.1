@@ -1,8 +1,8 @@
 -- Executed as doobr_owner after complete migration or isolated restore.
 REVOKE ALL ON SCHEMA doobr_private FROM PUBLIC;
-REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
-REVOKE ALL ON ALL SEQUENCES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
-REVOKE ALL ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer;
+REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer,doobr_privacy_writer;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer,doobr_privacy_writer;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA doobr_private FROM PUBLIC,doobr_runtime,doobr_readonly,doobr_identity_writer,doobr_privacy_writer;
 GRANT USAGE ON SCHEMA doobr_private TO doobr_runtime,doobr_readonly;
 ALTER DEFAULT PRIVILEGES IN SCHEMA doobr_private REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 GRANT SELECT ON ALL TABLES IN SCHEMA doobr_private TO doobr_runtime;
@@ -56,3 +56,18 @@ GRANT SELECT ON doobr_private.financial_observations,doobr_private.financial_cla
 
 -- RM10 append-only evidence and canonical linkage, no update/delete.
 GRANT INSERT ON doobr_private.case_authority_receipts,doobr_private.arbitration_links,doobr_private.arbitration_observations TO doobr_runtime;
+
+-- RM11: separate non-owner privacy maintenance login; no role/session/policy provisioning.
+GRANT USAGE ON SCHEMA doobr_private TO doobr_privacy_writer;
+GRANT SELECT ON doobr_private.schema_migrations,doobr_private.delivery_orders,doobr_private.private_delivery_data,
+ doobr_private.custody_evidence,doobr_private.location_samples,doobr_private.return_events,
+ doobr_private.privacy_actions TO doobr_privacy_writer;
+GRANT UPDATE (address_ciphertext,address_key_version,recipient_ciphertext,recipient_key_version,location_ciphertext,location_key_version,erased_at)
+ ON doobr_private.private_delivery_data TO doobr_privacy_writer;
+GRANT UPDATE (evidence_ciphertext,key_version,erased_at) ON doobr_private.custody_evidence TO doobr_privacy_writer;
+GRANT UPDATE (ciphertext,key_version,erased_at) ON doobr_private.location_samples TO doobr_privacy_writer;
+GRANT UPDATE (proof_ciphertext,key_version,erased_at) ON doobr_private.return_events TO doobr_privacy_writer;
+GRANT INSERT ON doobr_private.privacy_actions TO doobr_privacy_writer;
+GRANT SELECT ON doobr_private.privacy_actions TO doobr_readonly;
+GRANT EXECUTE ON FUNCTION doobr_private.rm11_envelope(bytea,text) TO doobr_runtime,doobr_privacy_writer;
+GRANT EXECUTE ON FUNCTION doobr_private.rm11_payload_digest(jsonb,text) TO doobr_privacy_writer;

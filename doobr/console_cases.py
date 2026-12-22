@@ -8,6 +8,7 @@ from hashlib import sha256
 from uuid import UUID
 from .auth import Denied, Permission, authorize
 from .private_authority import DurableCaseAuthority
+from .opaque_reference import opaque_reference
 
 PURPOSES={
     "SAFETY_HOLD":("SAFETY","REVIEW_SAFETY"),
@@ -30,6 +31,8 @@ def propose_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,purpose
         or not 1<=len(proposal_ref)<=128 or not isinstance(evidence_ref,str)
         or not 1<=len(evidence_ref)<=256):
         raise Denied("invalid console proposal")
+    opaque_reference(proposal_ref)
+    opaque_reference(evidence_ref)
     tenant_id,case_id,event_id=map(uid,(tenant_id,case_id,event_id))
     s=_session(issuer,store,token,tenant_id,case_id,"OPERATOR","PROPOSE_CASE",at)
     actor=uid(s.actor_id)

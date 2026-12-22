@@ -34,3 +34,26 @@ def commit_delivery(*,event_kind,source_digest,tenant_ref,order_ref,evidence_ref
  digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
  return DeliveryCommitment("doobr.delivery-commitment.v1",digest,source_digest,
    event_kind,occurred_at.isoformat(timespec="seconds"))
+
+def public_commitment(value):
+    """Export only the domain-separated commitment. Never the source hash,
+    precise time, evidence metadata, nonce or private preimage."""
+    if not isinstance(value,DeliveryCommitment) or value.version!="doobr.delivery-commitment.v1" or not _HEX.fullmatch(value.commitment):
+        raise Denied("invalid delivery commitment")
+    return {"version":value.version,"commitment":value.commitment}
+
+def commit_encrypted_evidence(*,event_kind,ciphertext,tenant_ref,order_ref,evidence_ref,occurred_at):
+    """Construct a blinded commitment from authenticated ciphertext, not low-entropy PII.
+    The result is off-chain; callers may export only public_commitment(value)."""
+    import secrets
+    from uuid import UUID
+    try:
+        if not isinstance(ciphertext,bytes) or len(ciphertext)<33 or ciphertext[:4] not in (b"DBR1",b"DBR2"):
+            raise ValueError("encrypted evidence required")
+        if any(str(UUID(v))!=v for v in (tenant_ref,order_ref,evidence_ref)):
+            raise ValueError("canonical identifiers required")
+        return commit_delivery(event_kind=event_kind,source_digest=hashlib.sha256(ciphertext).hexdigest(),
+            tenant_ref=tenant_ref,order_ref=order_ref,evidence_ref=evidence_ref,nonce=secrets.token_hex(32),
+            occurred_at=occurred_at)
+    except (ValueError,TypeError,AttributeError):
+        raise Denied("invalid encrypted evidence commitment") from None

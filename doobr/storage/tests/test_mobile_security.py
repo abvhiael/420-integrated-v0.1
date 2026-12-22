@@ -28,10 +28,10 @@ class MobileSecurityTests(unittest.TestCase):
               ("platform","other"),("active_assignment",1)):
    with self.assertRaises(Denied):validate_device(state(**{k:v}),at=NOW)
  def test_push_data_minimal(self):
-  self.assertEqual(validate_push_payload({"event":"SESSION_REVOKED","opaque_ref":"opaque0001"})["event"],"SESSION_REVOKED")
-  for payload in ({"event":"ASSIGNMENT_UPDATED","opaque_ref":"opaque0001","latitude":50},
+  self.assertEqual(validate_push_payload({"event":"SESSION_REVOKED","opaque_ref":"18cfda61-4b4b-4f2a-b2bc-a6b10e304e23"})["event"],"SESSION_REVOKED")
+  for payload in ({"event":"ASSIGNMENT_UPDATED","opaque_ref":"18cfda61-4b4b-4f2a-b2bc-a6b10e304e23","latitude":50},
      {"event":"SESSION_REVOKED","opaque_ref":"a"},
-     {"event":"LOCATION","opaque_ref":"opaque0001"},
+     {"event":"LOCATION","opaque_ref":"18cfda61-4b4b-4f2a-b2bc-a6b10e304e23"},
      {"event":"SESSION_REVOKED","opaque_ref":"private address"}):
    with self.assertRaises(Denied):validate_push_payload(payload)
 if __name__=="__main__":unittest.main()

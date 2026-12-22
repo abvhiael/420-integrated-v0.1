@@ -27,7 +27,7 @@ class MobilePushTests(unittest.TestCase):
    with self.assertRaises(Denied):verify_registration(issuer=None,store=None,signed_token="proof",tenant_id=T,
     device_id=D,attestation=Allow(),notification_authority=Allow(),at=NOW)
  def test_push_expiry_and_privacy(self):
-  p={"event":"SESSION_REVOKED","opaque_ref":"opaque0001"}
+  p={"event":"SESSION_REVOKED","opaque_ref":"18cfda61-4b4b-4f2a-b2bc-a6b10e304e23"}
   self.assertEqual(verify_delivery(payload=p,issued_at=NOW-timedelta(minutes=1),expires_at=NOW+timedelta(minutes=5),authority=Allow(),at=NOW),p)
   for payload,expiry in [(dict(p,address="private"),NOW+timedelta(minutes=5)),(p,NOW-timedelta(seconds=1)),(p,NOW+timedelta(hours=5))]:
    with self.assertRaises(Denied):verify_delivery(payload=payload,issued_at=NOW-timedelta(minutes=1),expires_at=expiry,authority=Allow(),at=NOW)

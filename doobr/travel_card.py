@@ -15,8 +15,7 @@ def presence_card(*,record,verifier,at=None):
  required={"region_id","state","issued_at","expires_at","privacy_threshold_met","signature"}
  if set(record)!=required:raise Denied("projection must contain only coarse fields")
  region=record["region_id"]
- if (not isinstance(region,str) or not 3<=len(region)<=64
-     or not all(x.isalnum() or x in "-_" for x in region)
+ if (not isinstance(region,str) or region not in {"vancouver","ca-bc-vancouver","CA-BC-VANCOUVER","VANCOUVER"}
      or record["state"] not in STATES
      or record["privacy_threshold_met"] is not True):
   raise Denied("unsafe coarse projection")

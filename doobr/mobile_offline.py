@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime,timedelta,timezone
 from uuid import UUID
 from .auth import Denied
+from .opaque_reference import opaque_reference
 ALLOWED=frozenset({"REFRESH_STATUS","ACK_OPAQUE_NOTIFICATION"})
 MAX_ITEMS=32
 TTL=timedelta(minutes=5)
@@ -35,9 +36,8 @@ class OfflineQueue:
     def enqueue(self,*,command_id,kind,opaque_ref,at=None):
         at=at or datetime.now(timezone.utc)
         if self.revoked or self.permission_denied:raise Denied("mobile queue disabled")
-        if (type(kind) is not str or kind not in ALLOWED or type(opaque_ref) is not str
-            or not 8<=len(opaque_ref)<=128 or not opaque_ref.isascii()
-            or any(ch.isspace() for ch in opaque_ref) or at.tzinfo is None
+        opaque_reference(opaque_ref)
+        if (type(kind) is not str or kind not in ALLOWED or at.tzinfo is None
             or len(self.items)>=MAX_ITEMS):
             raise Denied("invalid offline command")
         command_id=identifier(command_id)

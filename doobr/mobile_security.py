@@ -6,6 +6,7 @@ and app lifecycle events. No client may grant legal operating authority.
 from dataclasses import dataclass
 from datetime import datetime,timezone,timedelta
 from .auth import Denied
+from .opaque_reference import opaque_reference
 
 @dataclass(frozen=True)
 class DeviceState:
@@ -46,7 +47,4 @@ def validate_push_payload(payload:dict)->dict:
         raise Denied("invalid mobile push payload")
     if payload["event"] not in {"ASSIGNMENT_UPDATED","REVIEW_REQUIRED","SESSION_REVOKED"}:
         raise Denied("unknown notification event")
-    ref=payload["opaque_ref"]
-    if not isinstance(ref,str) or not 8<=len(ref)<=128 or not ref.isascii() or any(ch.isspace() for ch in ref):
-        raise Denied("invalid opaque notification reference")
-    return {"event":payload["event"],"opaque_ref":ref}
+    return {"event":payload["event"],"opaque_ref":opaque_reference(payload["opaque_ref"])}

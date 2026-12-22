@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Protocol
 from .auth import Denied
+import re
 
 PUBLIC_STATES=frozenset({"AVAILABLE","LIMITED","UNAVAILABLE","UNKNOWN"})
 
@@ -45,13 +46,15 @@ def project_region(*, tenant_id: str, region_id: str, region_code: str,
     """Output only coarse region and enum, never counts, identities or geometry."""
     at=at or datetime.now(timezone.utc)
     if (at.tzinfo is None or not tenant_id or not region_id or not region_code
+        or not isinstance(region_code,str) or region_code not in {"vancouver","coarse-vancouver","ca-bc-vancouver","CA-BC-VANCOUVER"}
         or not isinstance(presence,list) or type(freshness_seconds) is not int or type(ttl_seconds) is not int or not 1<=freshness_seconds<=300
         or not 1<=ttl_seconds<=60):
         raise Denied("invalid regional projection context")
     try:
         p=policy_authority.verify(tenant_id=tenant_id,region_id=region_id,at=at)
         if (not isinstance(p,RegionPolicy) or p.approved is not True
-            or p.region_id!=region_id or not p.version or p.expires_at.tzinfo is None
+            or p.region_id!=region_id or not isinstance(p.version,str)
+            or not re.fullmatch(r"(?:policy-v[0-9]{1,12}|sha256:[0-9a-f]{64})",p.version) or p.expires_at.tzinfo is None
             or p.expires_at<=at or p.anonymity_floor<3 or p.limited_capacity_floor<1):
             raise Denied("unapproved compliance policy")
         unique=set()

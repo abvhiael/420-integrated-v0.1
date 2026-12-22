@@ -1,0 +1,23 @@
+2026-12-22T02:48:19.2099359Z setUpClass (doobr.storage.tests.test_rm11_privacy.Database) ... ERROR
+2026-12-22T02:48:19.2106262Z 
+2026-12-22T02:48:19.2136726Z ======================================================================
+2026-12-22T02:48:19.2137549Z ERROR: setUpClass (doobr.storage.tests.test_rm11_privacy.Database)
+2026-12-22T02:48:19.2138261Z ----------------------------------------------------------------------
+2026-12-22T02:48:19.2138899Z Traceback (most recent call last):
+2026-12-22T02:48:19.2149474Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm11_privacy.py", line 119, in setUpClass
+2026-12-22T02:48:19.2150778Z     super().setUpClass()
+2026-12-22T02:48:19.2151822Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm05_lifecycle.py", line 51, in setUpClass
+2026-12-22T02:48:19.2152815Z     migrate(db)
+2026-12-22T02:48:19.2153588Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/persistence.py", line 179, in migrate
+2026-12-22T02:48:19.2154436Z     c.execute(body,prepare=False)
+2026-12-22T02:48:19.2155267Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/psycopg/cursor.py", line 97, in execute
+2026-12-22T02:48:19.2156270Z     raise ex.with_traceback(None)
+2026-12-22T02:48:19.2156802Z psycopg.errors.SyntaxError: syntax error at or near "$"
+2026-12-22T02:48:19.2157498Z LINE 105: ...ch_path=pg_catalog,doobr_private SET bytea_output='hex' AS $
+2026-12-22T02:48:19.2158137Z                                                                         ^
+2026-12-22T02:48:19.2159087Z 
+2026-12-22T02:48:19.2159329Z ----------------------------------------------------------------------
+2026-12-22T02:48:19.2159830Z Ran 0 tests in 0.532s
+2026-12-22T02:48:19.2160036Z 
+2026-12-22T02:48:19.2160168Z FAILED (errors=1)
+2026-12-22T02:48:19.2583256Z ##[error]Process completed with exit code 5.

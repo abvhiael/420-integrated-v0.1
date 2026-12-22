@@ -38,7 +38,9 @@ PINS["0012_rm03_integrity.up.sql"] = "319cd1de5684fdb858c7be610bdf7578bf2ee6e7"
 PINS["0013_rm04_authority.up.sql"] = "844c55eaa14202a6845bb02385cc16b4693dd16d"
 PINS["0014_rm05_integrity.up.sql"] = "f667deff120c5928c5d2663d7d7977237dd4ad75"
 PINS["0015_rm06_compliance.up.sql"] = "182d48ab0918603bb7825ddc583c840aa9f831ba"
-FILES = tuple(PINS) + ("0016_rm07_financial.up.sql","0017_rm10_arbitration.up.sql")
+PINS["0016_rm07_financial.up.sql"] = "3005c65859cd8b2e956083b49fa1f3017701d9e3"
+PINS["0017_rm10_arbitration.up.sql"] = "bb5d934f56d6f9ef9a69d01551a97e9ebadf2e2a"
+FILES = tuple(PINS) + ("0018_rm11_privacy.up.sql",)
 TABLES = frozenset("""tenants actors service_regions delivery_orders private_delivery_data
 custody_evidence policy_evidence retention_audit identity_sessions role_grants access_audit
 retailer_authorizations retailer_prepaid_evidence courier_credentials courier_region_presence
@@ -46,8 +48,8 @@ order_commands dispatch_offers dispatch_assignments console_cases console_case_e
 location_permissions location_samples mobile_replay_receipts return_cases return_events
 event_outbox event_receipts operation_audit instance_heartbeats
 identity_devices identity_session_bindings wallet_consent_refs wallet_consent_nonces
-lifecycle_control lifecycle_history compliance_receipts compliance_publications financial_claims financial_vault_claims financial_observations case_authority_receipts arbitration_links arbitration_observations""".split())
-ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer")
+lifecycle_control lifecycle_history compliance_receipts compliance_publications financial_claims financial_vault_claims financial_observations case_authority_receipts arbitration_links arbitration_observations privacy_actions""".split())
+ROLES = ("doobr_owner", "doobr_migrator", "doobr_runtime", "doobr_readonly", "doobr_identity_writer", "doobr_privacy_writer")
 ALLOWED_DSN = frozenset({"host","port","dbname","user","password","sslmode","sslrootcert",
                          "channel_binding","connect_timeout","application_name"})
 
@@ -136,7 +138,7 @@ def validate_role(c, role):
         raise ValueError("unsafe group role")
     c.execute("""SELECT pg_has_role(%s,'doobr_owner','MEMBER'),
                  pg_has_role(%s,'doobr_migrator','MEMBER')""",(role,role))
-    if role in ("doobr_runtime","doobr_readonly","doobr_identity_writer") and c.fetchone()!=(False,False):
+    if role in ("doobr_runtime","doobr_readonly","doobr_identity_writer","doobr_privacy_writer") and c.fetchone()!=(False,False):
         raise ValueError("runtime can assume migration authority")
 
 def provision(db):
@@ -180,10 +182,10 @@ def migrate(db):
             verify_ledger(c,plan)
             validate_catalog(c)
 
-def runtime_connector(dsn, expected, *, readonly=False, identity_writer=False):
-    if readonly and identity_writer:
+def runtime_connector(dsn, expected, *, readonly=False, identity_writer=False, privacy_writer=False):
+    if sum((readonly,identity_writer,privacy_writer))>1:
         raise ValueError("conflicting database roles")
-    role="doobr_identity_writer" if identity_writer else "doobr_readonly" if readonly else "doobr_runtime"
+    role="doobr_privacy_writer" if privacy_writer else "doobr_identity_writer" if identity_writer else "doobr_readonly" if readonly else "doobr_runtime"
     target(dsn,expected)
     def connect():
         db=connect_checked(dsn,expected)
@@ -195,9 +197,10 @@ def runtime_connector(dsn, expected, *, readonly=False, identity_writer=False):
                              pg_has_role(session_user,%s,'MEMBER'),
                              pg_has_role(session_user,'doobr_identity_writer','MEMBER'),
                              pg_has_role(session_user,'doobr_runtime','MEMBER'),
-                             pg_has_role(session_user,'doobr_readonly','MEMBER')
+                             pg_has_role(session_user,'doobr_readonly','MEMBER'),
+                             pg_has_role(session_user,'doobr_privacy_writer','MEMBER')
                              FROM pg_roles WHERE rolname=session_user""",(role,))
-                if c.fetchone()!=(False,False,False,False,False,False,False,True,identity_writer,not readonly and not identity_writer,readonly):
+                if c.fetchone()!=(False,False,False,False,False,False,False,True,identity_writer,not readonly and not identity_writer and not privacy_writer,readonly,privacy_writer):
                     raise ValueError("unsafe runtime login")
                 c.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(role)))
                 validate_role(c,role)
@@ -226,7 +229,23 @@ def check_client_versions(db):
             raise ValueError("PostgreSQL backup/restore client must match server major")
 
 def command(args, env=None):
-    subprocess.run(args,env=env,check=True,stdout=subprocess.DEVNULL)
+    subprocess.run(args,env=env,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+
+def pipe_commands(producer,consumer,*,producer_env=None,consumer_env=None):
+    """No unencrypted spool file, and both process exit statuses are mandatory."""
+    with subprocess.Popen(producer,env=producer_env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as src:
+        try:
+            with subprocess.Popen(consumer,env=consumer_env,stdin=src.stdout,
+                                  stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as sink:
+                src.stdout.close()
+                downstream=sink.wait()
+            upstream=src.wait()
+            if upstream or downstream:
+                raise ValueError("private backup pipeline failed")
+        finally:
+            if src.poll() is None:
+                src.kill()
+                src.wait()
 
 def sha(path):
     with open(path,"rb") as f:
@@ -235,7 +254,7 @@ def sha(path):
 def backup(dsn, expected, recipient, destination):
     target(dsn,expected)
     dest=Path(destination)
-    if not dest.is_dir() or dest.is_symlink() or not Path(recipient).is_file():
+    if not dest.is_dir() or dest.is_symlink() or dest.stat().st_mode&0o077 or not Path(recipient).is_file() or Path(recipient).is_symlink():
         raise ValueError("approved private destination and recipient required")
     with connect_checked(dsn,expected) as db, db.cursor() as c:
         check_client_versions(db)
@@ -243,11 +262,11 @@ def backup(dsn, expected, recipient, destination):
         validate_catalog(c)
     env=pg_env(dsn,expected)
     with tempfile.TemporaryDirectory() as tmp:
-        dump=Path(tmp)/"backup.dump"
         encrypted=Path(tmp)/"backup.age"
-        command(["pg_dump","--format=custom","--schema=doobr_private","--no-owner","--no-acl","--file",str(dump)],env)
-        command(["pg_restore","--list",str(dump)],env)
-        command(["age","-R",str(recipient),"-o",str(encrypted),str(dump)])
+        pipe_commands(["pg_dump","--format=custom","--schema=doobr_private","--no-owner","--no-acl"],
+                      ["age","-R",str(recipient),"-o",str(encrypted)],producer_env=env)
+        if not encrypted.is_file() or not encrypted.stat().st_size:
+            raise ValueError("encrypted backup unavailable")
         name="doobr-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid4().hex
         checksum=sha(encrypted)
         # Exclusive files: no overwrite even if two backups start together.
@@ -266,6 +285,9 @@ def backup(dsn, expected, recipient, destination):
 def restore(dsn,expected,backup_file,identity,checksum_file):
     target(dsn,expected,recovery=True)
     expected_hash=Path(checksum_file).read_text().strip()
+    key=Path(identity)
+    if not key.is_file() or key.is_symlink() or key.stat().st_mode&0o077:
+        raise ValueError("private recovery identity required")
     if not re.fullmatch(r"[0-9a-f]{64}",expected_hash) or sha(backup_file)!=expected_hash:
         raise ValueError("backup checksum mismatch")
     env=pg_env(dsn,expected,recovery=True)
@@ -276,11 +298,18 @@ def restore(dsn,expected,backup_file,identity,checksum_file):
         if c.fetchone()!=(False,):
             raise ValueError("recovery schema is not empty")
         with tempfile.TemporaryDirectory() as tmp:
-            dump=Path(tmp)/"recovery.dump"
-            command(["age","--decrypt","-i",str(identity),"-o",str(dump),str(backup_file)])
-            command(["pg_restore","--list",str(dump)],env)
-            command(["pg_restore","--exit-on-error","--single-transaction","--no-owner","--no-acl",
-                     "--role=doobr_owner","--dbname",expected,str(dump)],env)
+            # Stage ciphertext only. Authenticate the entire stream before opening
+            # the restoring transaction; a wrong key or damaged final chunk cannot
+            # leave partial restored data. Private temp directory prevents replacement.
+            staged=Path(tmp)/"recovery.age"
+            with open(staged,"xb") as out,open(backup_file,"rb") as src:
+                shutil.copyfileobj(src,out)
+            if sha(staged)!=expected_hash:
+                raise ValueError("backup changed during staging")
+            decrypt=["age","--decrypt","-i",str(identity),str(staged)]
+            command(decrypt)
+            pipe_commands(decrypt,["pg_restore","--exit-on-error","--single-transaction","--no-owner","--no-acl",
+                     "--role=doobr_owner","--dbname",expected],consumer_env=env)
         c.execute("SET LOCAL ROLE doobr_owner")
         verify_ledger(c,migration_plan())
         validate_catalog(c)

@@ -257,6 +257,8 @@ def make_app(config, deps, *, clock=now, draining=None):
                 except Denied:
                     raise RequestError(503, "UNAVAILABLE")
             if name == "presence":
+                if args["ids"][0] not in {"vancouver","ca-bc-vancouver"}:
+                    raise RequestError(404,"NOT_FOUND")
                 # No commercial availability claim before separately approved projection wiring.
                 observed = clock()
                 return response(start, 200, {"schema_version": "doobr-presence/v1",
@@ -344,11 +346,21 @@ def make_app(config, deps, *, clock=now, draining=None):
             return response(start, 503, {"schema_version": "doobr-error/v1", "error": "UNAVAILABLE"})
     return app
 
+class _DiscardErrors:
+    def write(self, data):
+        return len(data)
+    def flush(self):
+        pass
+
 class QuietHandler(WSGIRequestHandler):
     def log_message(self, *args):
         pass  # no private URL, identifier or header in access logs
+    def get_stderr(self):
+        return _DiscardErrors()  # WSGI tracebacks can contain request/provider values
 
 class BoundedServer(WSGIServer):
+    def handle_error(self, request, client_address):
+        pass  # never emit client address or exception traceback
     def get_request(self):
         sock, address = super().get_request()
         sock.settimeout(5)

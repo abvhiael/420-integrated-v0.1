@@ -22,13 +22,13 @@ function gallery(box,v){
  if(!a.ready||!ID.test(a.id))continue;
  const fig=el("figure"),caption=el("figcaption",a.alt);
  const image=el("img");image.src=path(a.id,"thumbnail");image.alt=a.alt;image.loading="lazy";image.decoding="async";
- if(a.mime==="video/mp4"){
+ if(a.mime==="video/mp4"||a.mime==="video/webm"){
  const playbackStatus=el("p","","signal-meta");playbackStatus.setAttribute("role","status");
  const play=button("Load video",()=>{
  const video=el("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.setAttribute("aria-label",a.alt);video.poster=path(a.id,"thumbnail");
- const source=el("source");source.type="video/mp4";source.src=path(a.id,"content");video.append(source);
+ const source=el("source");source.type=a.mime;source.src=path(a.id,"content");video.append(source);
  playbackStatus.textContent="Loading video…";play.disabled=true;
- const fail=()=>{if(!video.isConnected)return;video.pause();video.replaceWith(image);video.removeAttribute("src");source.removeAttribute("src");video.load();play.disabled=false;playbackStatus.textContent="Video could not be decoded or retrieved. Retry, or use a browser with MP4 (H.264) playback support.";};
+ const fail=()=>{if(!video.isConnected)return;video.pause();video.replaceWith(image);video.removeAttribute("src");source.removeAttribute("src");video.load();play.disabled=false;play.hidden=false;playbackStatus.textContent="Video could not be decoded or retrieved. Retry, or use a browser supporting "+a.mime+".";};
  source.addEventListener("error",fail,{once:true});video.addEventListener("error",fail,{once:true});
  video.addEventListener("loadedmetadata",()=>{playbackStatus.textContent="";play.hidden=true;},{once:true});
  image.replaceWith(video);video.load();

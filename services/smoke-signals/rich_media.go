@@ -141,6 +141,10 @@ func mediaExec(ctx context.Context,raw []byte,limit int,name string,args ...stri
  if e=cmd.Run();e!=nil{return nil,ErrSignalInput};return out.Bytes(),nil
 }
 type videoInfo struct{Streams []struct{CodecType string `json:"codec_type"`;Width,Height int;Duration string};Format struct{Duration string}}
+// The original admission MIME remains video/mp4. New sanitized output is WebM
+// (VP9/Opus), which does not require proprietary Chromium codecs. Previously
+// stored MP4 output remains readable without changing its bytes or digest.
+func isWebM(b []byte)bool{return len(b)>=4&&bytes.Equal(b[:4],[]byte{0x1a,0x45,0xdf,0xa3})}
 func sanitizeVideo(ctx context.Context,raw []byte)([]byte,[]byte,error){
  ctx,cancel:=context.WithTimeout(ctx,25*time.Second);defer cancel()
  if len(raw)<12||string(raw[4:8])!="ftyp"{return nil,nil,ErrSignalInput}
@@ -152,8 +156,8 @@ func sanitizeVideo(ctx context.Context,raw []byte)([]byte,[]byte,error){
  if video!=1||audio>1{return nil,nil,ErrSignalInput}
  var dur float64;if e=json.Unmarshal([]byte(info.Format.Duration),&dur);e!=nil||dur<=0||dur>30{return nil,nil,ErrSignalInput}
  common:=[]string{"-nostdin","-v","error","-max_alloc","67108864","-protocol_whitelist","pipe","-filter_threads","1","-filter_complex_threads","1","-threads","1","-f","mov","-i","pipe:0"}
- args:=append(append([]string{},common...),"-map","0:v:0","-map","0:a:0?","-map_metadata","-1","-map_chapters","-1","-sn","-dn","-t","30","-vf","scale=720:720:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1","-r","24","-c:v","libx264","-threads","1","-preset","veryfast","-pix_fmt","yuv420p","-b:v","1600k","-maxrate","1800k","-bufsize","3600k","-c:a","aac","-b:a","96k","-movflags","frag_keyframe+empty_moov+default_base_moof","-f","mp4","pipe:1")
- body,e:=mediaExec(ctx,raw,MaxRichBytes,"ffmpeg",args...);if e!=nil||len(body)<12{return nil,nil,ErrSignalInput}
+ args:=append(append([]string{},common...),"-map","0:v:0","-map","0:a:0?","-map_metadata","-1","-map_chapters","-1","-sn","-dn","-t","30","-vf","scale=720:720:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1","-r","24","-c:v","libvpx-vp9","-threads","2","-deadline","realtime","-cpu-used","6","-row-mt","1","-pix_fmt","yuv420p","-b:v","1600k","-maxrate","1800k","-bufsize","3600k","-c:a","libopus","-b:a","96k","-cluster_time_limit","1000","-f","webm","pipe:1")
+ body,e:=mediaExec(ctx,raw,MaxRichBytes,"ffmpeg",args...);if e!=nil||len(body)<12||!isWebM(body){return nil,nil,ErrSignalInput}
  args=append(append([]string{},common...),"-map","0:v:0","-frames:v","1","-vf","scale=320:320:force_original_aspect_ratio=decrease","-threads","1","-c:v","png","-f","image2pipe","pipe:1")
  thumb,e:=mediaExec(ctx,raw,maxRichThumb,"ffmpeg",args...);if e!=nil{return nil,nil,e};if _,e=png.Decode(bytes.NewReader(thumb));e!=nil{return nil,nil,ErrSignalInput};return body,thumb,nil
 }

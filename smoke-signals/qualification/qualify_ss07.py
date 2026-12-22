@@ -74,15 +74,15 @@ def main():
                 time.sleep(.1)
             button(a,"Play GIF").click();expect(a.get_by_role("img",name="Animated example")).to_have_attribute("src",__import__("re").compile("/content$"))
             print("Checking full Chromium video decoding",flush=True)
-            capabilities=a.evaluate("""()=>{const v=document.createElement('video');return {ua:navigator.userAgent,mp4:v.canPlayType('video/mp4; codecs="avc1.640028"')}}""")
+            capabilities=a.evaluate("""()=>{const v=document.createElement('video');return {ua:navigator.userAgent,mp4:v.canPlayType('video/mp4; codecs="avc1.640028"'),webm:v.canPlayType('video/webm; codecs="vp9,opus"')}}""")
             print("Browser capabilities",capabilities,flush=True)
-            assert capabilities["mp4"],capabilities
+            assert capabilities["webm"],capabilities
             # Independently verify the real protected video response through
             # Chromium's host resolver, not the APIRequestContext DNS.
-            video_id=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/'+id,{cache:'no-store'});if(!r.ok)throw Error('rich '+r.status);return (await r.json()).attachments.find(x=>x.mime==='video/mp4').id}""",saved.split("/")[-1])
-            receipt=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/uploads/'+id+'/content',{headers:{Range:'bytes=0-11'},cache:'no-store'});const b=new Uint8Array(await r.arrayBuffer());return {status:r.status,type:r.headers.get('content-type'),range:r.headers.get('content-range'),signature:String.fromCharCode(...b.slice(4,8)),bytes:b.length}}""",video_id)
+            video_id=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/'+id,{cache:'no-store'});if(!r.ok)throw Error('rich '+r.status);return (await r.json()).attachments.find(x=>x.mime==='video/webm').id}""",saved.split("/")[-1])
+            receipt=a.evaluate("""async id=>{const r=await fetch('/api/v1/rich/uploads/'+id+'/content',{headers:{Range:'bytes=0-11'},cache:'no-store'});const b=new Uint8Array(await r.arrayBuffer());return {status:r.status,type:r.headers.get('content-type'),range:r.headers.get('content-range'),signature:Array.from(b.slice(0,4),x=>x.toString(16).padStart(2,'0')).join(''),bytes:b.length}}""",video_id)
             print("Video range response",receipt,flush=True)
-            assert receipt["status"]==206 and receipt["type"]=="video/mp4" and receipt["signature"]=="ftyp" and receipt["bytes"]==12,receipt
+            assert receipt["status"]==206 and receipt["type"]=="video/webm" and receipt["signature"]=="1a45dfa3" and receipt["bytes"]==12,receipt
             button(a,"Load video").click();expect(a.locator("video")).to_be_visible()
             deadline=time.monotonic()+15
             while True:
@@ -126,5 +126,5 @@ def main():
             assert not errors,errors
             ca.close();cb.close()
         finally:browser.close()
-    (OUT/"browser.json").write_text(json.dumps({"viewports":results,"actual_http":True,"character_limit":420,"multi_image":True,"gif":True,"video":True,"video_range":True,"playback_advanced":True,"browser_channel":"chromium","article":True,"poll":True,"sensitive_reveal":True,"privacy":True,"deletion":True},indent=2)+"\n")
+    (OUT/"browser.json").write_text(json.dumps({"viewports":results,"actual_http":True,"character_limit":420,"multi_image":True,"gif":True,"video":True,"video_range":True,"playback_advanced":True,"browser_channel":"chromium","delivery_mime":"video/webm","article":True,"poll":True,"sensitive_reveal":True,"privacy":True,"deletion":True},indent=2)+"\n")
 if __name__=="__main__":main()

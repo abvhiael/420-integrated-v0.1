@@ -26,6 +26,7 @@ from doobr.navigation import navigate
 from doobr.storage.crypto import encrypt_field
 from doobr.storage.persistence import connect_checked
 from doobr.storage.tests import test_rm05_lifecycle as rm05
+from doobr.storage.tests.financial_fixture import Fixture as FinancialFixture
 
 def enc(b):return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
 def rawpub(k):return k.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
@@ -132,6 +133,8 @@ class RM06(rm05.RM05):
         self.remote=Remote(self.keys);self.gate=gate(self.keys,self.remote,entry)
         self.raw_connect=self.connect
         self.connect=bind_connector(self.connect,self.gate)
+        self.finance=FinancialFixture();self.addCleanup(self.finance.close)
+        self.connect.financial_authority=self.finance.authority
         self.mode("VERIFIED")
     def mode(self,value,suspended=False):
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
@@ -150,7 +153,7 @@ class RM06(rm05.RM05):
         return admit_prepaid_order(connect=self.connect,session=s,tenant_id=self.t,order_id=o,
             retailer_id=actor,region_id=self.r,municipality_ref="synthetic",claim=claim,
             retailer_order_ref="synthetic-"+o,amount_minor=100,currency="CAD",proof_digest=b"p"*32,
-            licence_digest=b"a"*32,licensing=Licence(),order_authority=Paid())
+            licence_digest=b"a"*32,licensing=Licence(),order_authority=self.finance)
     def ready(self):
         o=self.order()
         self.admit(o)

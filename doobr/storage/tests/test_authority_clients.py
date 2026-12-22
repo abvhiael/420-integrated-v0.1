@@ -1,7 +1,7 @@
 """Authenticated service transport contract tests; fake transport is NOT provider acceptance."""
 import io,json,unittest
 from datetime import datetime,timezone,timedelta
-from doobr.authority_clients import PinnedAuthorityTransport,RetailerLicenceService,CanonicalPrepaidService
+from doobr.authority_clients import PinnedAuthorityTransport,RetailerLicenceService,CanonicalPrepaidService,NoAuthorityRedirect
 from doobr.retailer import RetailerClaim
 from doobr.auth import Denied
 N=datetime(2026,10,10,tzinfo=timezone.utc)
@@ -50,4 +50,27 @@ class Tests(unittest.TestCase):
             credential="k",issuer="issuer-approved-by-operator",opener=offline)
         with self.assertRaises(Denied):CanonicalPrepaidService(transport).verify_prepaid(
             seller_ref="S",order_ref="ORDER",at=N)
+    def test_prepaid_denies_ambiguous_or_forged_status(self):
+        base=dict(issuer="issuer-approved-by-operator",operation="verify-prepaid-v1",verified_at=N.isoformat(),
+            seller_ref="S",retailer_order_ref="ORDER",canonical_payment_ref="PAY",amount_minor=100,
+            currency="CAD",settled=True,reversed=False)
+        for changes in ({"reversed":None},{"reversed":"false"},{"reversed":True},{"settled":1},{"settled":False},
+                {"seller_ref":"OTHER"},{"retailer_order_ref":"OTHER"},{"canonical_payment_ref":""},
+                {"amount_minor":True},{"currency":"INVALID"},{"verified_at":(N-timedelta(seconds=31)).isoformat()}):
+            with self.subTest(changes=changes),self.assertRaises(Denied):
+                t=PinnedAuthorityTransport(endpoint="https://approved.example/verify",credential="controlled-test-only",
+                    issuer=base["issuer"],opener=lambda *_a,**_k:Response(dict(base,**changes)))
+                CanonicalPrepaidService(t).verify_prepaid(seller_ref="S",order_ref="ORDER",at=N)
+        for field in ("reversed","settled"):
+            bad=dict(base);bad.pop(field)
+            t=PinnedAuthorityTransport(endpoint="https://approved.example/verify",credential="controlled-test-only",
+                issuer=base["issuer"],opener=lambda *_a,**_k:Response(bad))
+            with self.assertRaises(Denied):CanonicalPrepaidService(t).verify_prepaid(seller_ref="S",order_ref="ORDER",at=N)
+    def test_redirect_and_duplicate_json_denied(self):
+        with self.assertRaises(Denied):NoAuthorityRedirect().redirect_request(None,None,302,"",{},"https://other.example")
+        class Duplicate(Response):
+            def __init__(self):self.payload=b'{"issuer":"issuer-approved-by-operator","issuer":"issuer-approved-by-operator"}'
+        t=PinnedAuthorityTransport(endpoint="https://approved.example/verify",credential="controlled-test-only",
+            issuer="issuer-approved-by-operator",opener=lambda *_a,**_k:Duplicate())
+        with self.assertRaises(Denied):t.request({})
 if __name__=="__main__":unittest.main()

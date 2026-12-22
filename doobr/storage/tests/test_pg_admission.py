@@ -2,7 +2,7 @@
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timedelta,timezone
-import psycopg
+from doobr.storage.tests.lifecycle_fixture import fixture_database, remove_fixture_role
 from doobr.admission import admit_prepaid_order
 from doobr.auth import Session,Denied
 from doobr.retailer import RetailerClaim,PrepaidProof
@@ -23,16 +23,11 @@ class Paid:
 class Cases(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.admin=psycopg.connect("host=localhost dbname=doobr_r02_3 user=postgres password=ci-only-password",autocommit=True)
-        with cls.admin.cursor() as c:
-            c.execute("CREATE ROLE doobr_r023_admit LOGIN PASSWORD 'ci-only-password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS")
-            c.execute("GRANT USAGE ON SCHEMA doobr_private TO doobr_r023_admit")
-            c.execute("""GRANT SELECT ON doobr_private.delivery_orders,doobr_private.service_regions,
-                        doobr_private.retailer_authorizations TO doobr_r023_admit""")
-            c.execute("GRANT UPDATE(state,revision,retailer_order_ref,updated_at) ON doobr_private.delivery_orders TO doobr_r023_admit")
-            c.execute("GRANT INSERT ON doobr_private.retailer_prepaid_evidence TO doobr_r023_admit")
-            c.execute("GRANT SELECT(revision) ON doobr_private.delivery_orders TO doobr_r023_admit")
+        cls.admin,cls.connect=fixture_database("doobr_r02_3","doobr_r023_admit")
+        with cls.admin.transaction(),cls.admin.cursor() as c:
+            c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(T,))
             c.execute("INSERT INTO doobr_private.tenants(tenant_id,label) VALUES (%s,'R023 concurrency'),(%s,'R023 foreign')",(T,OTHER))
+            c.execute("INSERT INTO doobr_private.lifecycle_control(tenant_id,suspended,compliance_mode) VALUES(%s,false,'SYNTHETIC')",(T,))
             c.execute("""INSERT INTO doobr_private.actors(tenant_id,actor_id,identity_ref,kind,state) VALUES
                         (%s,%s,'identity:consumer-1','CONSUMER','ACTIVE'),
                         (%s,%s,'identity:retailer-1','RETAILER','ACTIVE')""",(T,C,T,R))
@@ -50,18 +45,13 @@ class Cases(unittest.TestCase):
                         (T,A,R,bytes.fromhex("aa"*32)))
     @classmethod
     def tearDownClass(cls):
-        with cls.admin.cursor() as c:
-            c.execute("REVOKE ALL ON ALL TABLES IN SCHEMA doobr_private FROM doobr_r023_admit")
-            c.execute("REVOKE USAGE ON SCHEMA doobr_private FROM doobr_r023_admit")
-            c.execute("DROP ROLE doobr_r023_admit")
-        cls.admin.close()
+        remove_fixture_role(cls.admin,"doobr_r023_admit")
     def attempt(self,order_id=O,order_ref="retailer-order-1",tenant=T):
         now=datetime.now(timezone.utc)
         claim=RetailerClaim(T,R,"seller","licence","Vancouver","shop",
             "sha256:proof","issuer",now-timedelta(hours=1),now+timedelta(hours=1),False)
         session=Session(T,R,"sub","issuer","jti",now+timedelta(hours=1),False,None)
-        return admit_prepaid_order(connect=lambda:psycopg.connect(
-            "host=localhost dbname=doobr_r02_3 user=doobr_r023_admit password=ci-only-password"),
+        return admit_prepaid_order(connect=self.connect,
             session=session,tenant_id=tenant,order_id=order_id,retailer_id=R,region_id=G,
             municipality_ref="Vancouver",claim=claim,retailer_order_ref=order_ref,
             amount_minor=100,currency="CAD",proof_digest=b"p"*32,

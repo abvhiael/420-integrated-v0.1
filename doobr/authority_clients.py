@@ -6,10 +6,15 @@ separate scoped credentials. Transport authentication is not regulatory approval
 import json
 import ssl
 from datetime import datetime, timezone
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPSHandler, HTTPRedirectHandler
 from urllib.parse import urlparse
 from .auth import Denied
 from .retailer import PrepaidProof
+from .signed_authority import parse
+
+class NoAuthorityRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        raise Denied("authority redirect refused")
 
 class PinnedAuthorityTransport:
     def __init__(self, *, endpoint, credential, issuer, timeout=3.0, opener=None):
@@ -31,7 +36,7 @@ class PinnedAuthorityTransport:
             "Accept":"application/json"},method="POST")
         try:
             if self.opener is None:
-                response=urlopen(request,timeout=self.timeout,context=ssl.create_default_context())
+                response=build_opener(HTTPSHandler(context=ssl.create_default_context()),NoAuthorityRedirect()).open(request,timeout=self.timeout)
             else:
                 response=self.opener(request,timeout=self.timeout)
             with response as stream:
@@ -40,7 +45,7 @@ class PinnedAuthorityTransport:
                 raw=stream.read(16385)
             if len(raw)>16384:
                 raise Denied("authority response oversized")
-            answer=json.loads(raw)
+            answer=parse(raw)
             if not isinstance(answer,dict) or answer.get("issuer")!=self.issuer:
                 raise Denied("unexpected authority issuer")
             return answer
@@ -85,9 +90,14 @@ class CanonicalPrepaidService:
         if r.get("operation")!="verify-prepaid-v1":
             raise Denied("payment authority operation mismatch")
         amount=r.get("amount_minor")
-        if type(amount) is not int or amount<=0:
-            raise Denied("payment amount invalid")
-        return PrepaidProof(r.get("seller_ref"),r.get("retailer_order_ref"),
-            r.get("canonical_payment_ref"),amount,r.get("currency"),
-            r.get("settled") is True,r.get("reversed") is True,
-            _date(r.get("verified_at")))
+        ref=r.get("canonical_payment_ref")
+        stamp=_date(r.get("verified_at"))
+        if (type(amount) is not int or not 0<amount<=2**63-1
+            or r.get("seller_ref")!=seller_ref or r.get("retailer_order_ref")!=order_ref
+            or not isinstance(ref,str) or not 1<=len(ref)<=256
+            or r.get("currency") not in ("CAD","USD","420")
+            or r.get("settled") is not True or r.get("reversed") is not False
+            or not isinstance(at,datetime) or at.tzinfo is None
+            or not 0<=(at-stamp).total_seconds()<=30):
+            raise Denied("prepaid reference, status or freshness invalid")
+        return PrepaidProof(seller_ref,order_ref,ref,amount,r["currency"],True,False,stamp)

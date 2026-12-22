@@ -23,7 +23,10 @@ class Cursor:
     def __exit__(self,*x):return False
     def execute(self,sql,params=None):
         self.calls.append(sql)
-        if "FROM doobr_private.delivery_orders" in sql:
+        if "SELECT consumer_id FROM doobr_private.delivery_orders" in sql:self.pending=(UUID(T),)
+        elif "FROM doobr_private.lifecycle_control" in sql:self.pending=("SYNTHETIC","doobr_rm07","doobr_ci_fixture")
+        elif "FROM doobr_private.delivery_orders o JOIN doobr_private.service_regions" in sql:self.pending=("DRAFT",1,G,"Vancouver",False,"SYNTHETIC","doobr_rm07","doobr_ci_fixture")
+        elif "FROM doobr_private.delivery_orders" in sql:
             self.pending=(UUID(R),UUID(G),self.state,1,None)
         elif "FROM doobr_private.service_regions" in sql:self.pending=("Vancouver",)
         elif "FROM doobr_private.retailer_authorizations" in sql:

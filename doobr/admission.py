@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 from .auth import Session, Denied
 from .compliance_policy import require_policy
+from .financial_authority import require_admission,append_observation
 from .retailer import RetailerClaim, AuthoritativeRetailLicensing, CanonicalRetailerOrder, authorize_retail_order
 
 @dataclass(frozen=True)
@@ -79,6 +80,9 @@ def admit_prepaid_order(*, connect, session: Session, tenant_id: str,
                     require_policy(c,connect,ids[0],ids[1],ids[2],"ADMIT",ids[1],
                         {"proof_digest":proof_digest.hex(),"licence_digest":licence_digest.hex(),
                          "retailer_order_ref":retailer_order_ref,"amount_minor":amount_minor,"currency":currency})
+                    c.execute("SELECT consumer_id FROM doobr_private.delivery_orders WHERE tenant_id=%s AND order_id=%s",(ids[0],ids[1]))
+                    ctx=dict(tenant=ids[0],order=ids[1],consumer=str(c.fetchone()[0]),retailer=ids[2],seller=approved.seller_ref,retailer_order=retailer_order_ref,payment=approved.payment_ref,amount=amount_minor,currency=currency)
+                    financial=require_admission(c,connect,ctx)
                     # One transaction: no admission if either evidence row/update conflicts.
                     c.execute("""INSERT INTO doobr_private.retailer_prepaid_evidence
                         (tenant_id,order_id,authorization_id,retailer_order_ref,
@@ -86,6 +90,7 @@ def admit_prepaid_order(*, connect, session: Session, tenant_id: str,
                         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                         (ids[0],ids[1],license_row[0],retailer_order_ref,
                          approved.payment_ref,amount_minor,currency,proof_digest,now))
+                    if financial:append_observation(c,financial[0],ctx,financial[1])
                     c.execute("""UPDATE doobr_private.delivery_orders
                                     SET retailer_order_ref=%s,state='ELIGIBILITY_PENDING',
                                         revision=revision+1,updated_at=now()

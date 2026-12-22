@@ -13,3 +13,16 @@ Owner-authorized transfer, 2026-12-22. SS-07 pre-testnet repository acceptance i
 | SS-19-MEDIA-03 — Operational scanner and sandbox approval | Independent operator approval and evidence of deployed scanner identity, current signature database, hostile-input quarantine and fail-closed scanning, isolated processing with no-new-privileges, dropped capabilities, seccomp/equivalent, bounded CPU/memory/PIDs, private temporary storage, egress restrictions and bounded concurrency; repeat affected operational media checks with the approved host. |
 
 All three gates must be satisfied before live canonical activation. Preserve existing local qualification; execute only operational acceptance and genuinely affected regressions. Keep restricted-acceptance mode until the operational gates are approved. Source `fcc6ac5029673abf76e9c151e6110a79f59bb638`; [permanent local acceptance evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/da3bdb5591780f5398caf2c124f9c28423e63bee/qualification/fcc6ac5029673abf76e9c151e6110a79f59bb638/canonical-http-evidence). This transfer does not defer unfinished repository implementation generally, waive approval, or authorize spending. Canonical scope qualified locally is explicitly selected public video placements; no private/follower canonical media capability is claimed.
+
+
+## SS-19 — Mandatory SS-10 operational creator reward acceptance
+
+SS-10 pre-testnet repository closure is owner-authorized on 2026-12-22. The following real-network dependencies remain OPEN and mandatory before enabling creator rewards; they do not waive any requirement or authorize spending.
+
+| Gate | Required operational evidence |
+| --- | --- |
+| SS-19-REWARD-01 — Approved canonical deployment and historical reconciliation | Independently approve immutable release, network, actual economic parameters, canonical registry migration, publisher/reviewer grants, and real common fingerprint configuration. Reconcile all participating-app historical rewarded works, stable source IDs and component fingerprints, import and independently verify the inventory before sealing and binding. Verify legacy accrued claims survive migration. |
+| SS-19-REWARD-02 — Actual identity, Wallet and funded campaign | Provision approved TLS PostgreSQL/RPC connections and source/reviewer credentials, verify real 420ID beneficiary and current Wallet ownership, opt-in/revocation and provenance review, sponsor-authorized full funding, approval, activation, accrual, claim and canonical finality/readback. Verify real cross-app duplicate prevention and recovery/reorg behavior. No assumed funding or registry binding. |
+| SS-19-REWARD-03 — Operational delivery and recovery | Configure approved 420Notifications owner and external provider credentials; verify actual consent-controlled delivery and signed receipts, durable idempotency, restart/recovery and private finalized history with real beneficiaries. |
+
+Preserve local qualification; only execute operational acceptance and genuinely affected regressions. Final local evidence: [SS-10 runbook](SS-10-CREATOR-REWARDS.md). No live reward activation until approved.

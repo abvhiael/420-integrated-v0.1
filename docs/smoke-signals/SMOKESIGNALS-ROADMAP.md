@@ -60,7 +60,7 @@ Audit BG-18 and Attention contracts; define app/type registration, eligibility, 
 
 App-specific verifier/adapter, canonical beneficiaries, approved scoring, funded campaigns, accrual/claims/notifications, replay, caps and isolation.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: implemented and locally qualified; ready for authorized merge (2026-12-22).** 53/53 initial canonical cases, 6/6 targeted correction cases, initial application integration and final corrected actual EVM projection/notification integration passed. Original artifacts archived and independently verified. See [SS-10 creator rewards implementation](SS-10-CREATOR-REWARDS.md). No financial activation; operational dependencies remain mandatory SS-19 gates.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: CLOSED upon authorized merge (pre-testnet repository scope, 2026-12-22).** 53/53 initial canonical cases, 6/6 targeted correction cases, initial application integration and final corrected actual EVM projection/notification integration passed. Original artifacts archived and independently verified. See [SS-10 creator rewards implementation](SS-10-CREATOR-REWARDS.md). No financial activation; operational dependencies remain mandatory SS-19 gates.
 
 ## SS-11 — Cannaseur advertising and sponsored signals
 

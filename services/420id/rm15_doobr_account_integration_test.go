@@ -17,6 +17,8 @@ import (
 func TestRM15DOOBrActualAccountIntrospection(t *testing.T){
  ctx:=context.Background()
  db:=sessionDB(t)
+ var encrypted bool
+ if e:=db.QueryRowContext(ctx,"SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").Scan(&encrypted);e!=nil||!encrypted{t.Fatal("account DB TLS required",e)}
  store,e:=NewStore(db,[]string{"bong-goggles","doobr","doobtube"});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{}
  auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}

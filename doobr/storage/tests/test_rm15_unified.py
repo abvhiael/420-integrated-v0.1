@@ -18,6 +18,8 @@ from doobr.storage.tests import test_rm06_compliance as rm06
 from doobr.storage.tests import test_rm09_notifications as rm09
 from doobr.storage.tests.financial_fixture import Fixture
 from doobr.returns import transition_return
+from doobr.rm11_privacy import KMS
+from doobr.storage.tests.test_rm11_privacy import Wire as KMSWire
 from doobr.audit_verify import verify_chain
 from doobr.storage.persistence import connect_checked
 
@@ -37,6 +39,10 @@ class Unified(rm06.RM06,rm09.Database):
         self.connect=bind_connector(self.connect,self.gate)
         self.finance=Fixture();self.addCleanup(self.finance.close)
         self.connect.financial_authority=self.finance.authority
+        self.kms_fixture=KMSWire(None)
+        class KeyTransport:
+            def request(inner,request):return self.kms_fixture.kms(request)
+        self.connect.privacy_keys=KMS(KeyTransport())
         self.mode("VERIFIED")
     def actual_notifications(self):
         key=Path(os.environ["RM09_RECEIPT_KEY"])
@@ -77,6 +83,11 @@ class Unified(rm06.RM06,rm09.Database):
         # Commercial synthetic positive journey using real signed Compliance,
         # independent signed Pay/chain fixtures and actual PostgreSQL lifecycle.
         delivered=self.verified_assigned()
+        self.kms_fixture.mode="outage"
+        with self.assertRaises(Denied):self.pickup(delivered,rev=6)
+        self.assertEqual(self.state(delivered),("ASSIGNED",6))
+        self.assertEqual(self.count("custody_evidence",delivered),0)
+        self.kms_fixture.mode="ok"
         self.pickup(delivered,rev=6)
         self.command(delivered,"START_TRANSIT","COURIER",7)
         self.command(delivered,"START_HANDOFF","COURIER",8)

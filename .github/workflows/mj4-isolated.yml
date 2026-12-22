@@ -16,16 +16,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Pin candidate and retained rules-engine evidence
         run: |
+          mkdir -p qualification/mj4
           test "$(git rev-parse HEAD)" = 'f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24'
+          git cat-file -e 89325273412dce0d91a5c5b645b00ef855f8065b^{commit}
           git diff --exit-code 89325273412dce0d91a5c5b645b00ef855f8065b HEAD -- docs/games/classics/mahjong qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall bong-goggles/web/core/mahjong-art.json bong-goggles/web/assets/games/mahjong
           node -e "const p=require('./qualification/mj3/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED'||p.closedCount!==9)process.exit(1)"
-          mkdir -p qualification/mj4
           printf '%s\n' '{"candidate":"f26f9ddbb96497b3fb2c5ea34b2dc7cd2ec9ce24","baseline":"89325273412dce0d91a5c5b645b00ef855f8065b","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","retained":"MJ-3.1 through MJ-3.9","run":"${{ github.run_id }}"}' > qualification/mj4/CANDIDATE.json
           node --version > qualification/mj4/TOOLCHAIN.txt
       - name: Qualify affected local session and tabletop only

@@ -35,8 +35,8 @@ jobs:
         run: |
           mkdir -p qualification/mj7-browser
           git rev-parse HEAD > qualification/mj7-browser/head.txt
-          git diff --exit-code 74ef175ee71e10d246d9b602a8ab5000d1fac62b HEAD -- . ':!.github/workflows/mj7-browser-only.yml' ':!bong-goggles/web/scripts/qualify-mj7-browser.mjs'
-      - name: Package unchanged frontend for live integration (retain prior frontend qualification)
+          git diff --exit-code 74ef175ee71e10d246d9b602a8ab5000d1fac62b HEAD -- . ':!.github/workflows/mj7-browser-only.yml' ':!bong-goggles/web/scripts/qualify-mj7-browser.mjs' ':!bong-goggles/web/core/mahjong-social.js'
+      - name: Package narrow lobby synchronization correction for live Chromium integration
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
@@ -45,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node --check core/mahjong-social.js
           node --check scripts/qualify-mj7-browser.mjs
           npm run build | tee ../../qualification/mj7-browser/build.log
           npx playwright install --with-deps chromium

@@ -21,7 +21,7 @@ from doobr.signed_authority import SignedStatus,CanonicalIdentity,CanonicalWalle
 from doobr.session_lifecycle import SessionLifecycle,BoundSessionStore,MobileIdentity
 from doobr.rm10_authority import Evidence,SignedIngress,CaseAuthority,KINDS
 from doobr.rm11_privacy import KMS
-from doobr.independent_authority import IndependentDecision,KINDS as APPROVAL_KINDS
+from doobr.independent_authority import configured_independent_authorities,KINDS as APPROVAL_KINDS
 from doobr.runtime import Config,Dependencies,make_app
 from doobr.storage.persistence import connect_checked,runtime_connector
 from doobr.storage.tests.test_rm15_unified import Unified
@@ -66,6 +66,9 @@ class SameOrder(Unified):
         owners_map.update({"status:"+k:v for k,v in list(owners_map.items())})
         patcher=patch.object(rm04,"ISSUERS",dict(rm04.ISSUERS,**owners_map));patcher.start();self.addCleanup(patcher.stop)
         self.f=rm04.Fixture();self.addCleanup(self.f.close)
+        self.approval_f=rm04.Fixture();self.addCleanup(self.approval_f.close)
+        approval_issuers={k:v for k,v in owners_map.items() if k.removeprefix('status:') in APPROVAL_KINDS}
+        self.approval_f.entries=[e for e in self.approval_f.entries if e['purpose'] in approval_issuers];self.approval_f.write(2)
         self.wire=rm10.Wire(self.f,self);self.calls=[];self.mode_authority="ok";self.mode_approval="ok"
         outer=self
         class Handler(BaseHTTPRequestHandler):
@@ -79,6 +82,7 @@ class SameOrder(Unified):
                         if q["method"] not in ("eth_chainId","eth_getBlockByNumber","eth_getCode","eth_call","eth_getTransactionReceipt"):raise Denied("read only")
                         out=outer.chain.request(q)
                     elif self.path=="/status":out=outer.f.reply(q)
+                    elif self.path=="/approval-status":out=outer.approval_f.reply(q)
                     elif self.path=="/pay":out=outer.finance.request(q)
                     elif self.path=="/kms":out=outer.kms_fixture.kms(q)
                     elif self.path.startswith("/approval/"):
@@ -94,7 +98,7 @@ class SameOrder(Unified):
                             result={"approved":outer.mode_approval!="deny"}
                         request=dict(q)
                         if outer.mode_approval=="substitution":request["challenge"]="invalid"
-                        out={"signed_evidence":outer.f.sign(kind,dict(request=request,active=True,revoked=False,result=result,exp=int(time.time())+25))}
+                        out={"signed_evidence":outer.approval_f.sign(kind,dict(request=request,active=True,revoked=False,result=result,exp=int(time.time())+25))}
                     elif self.path=="/case":
                         if q["kind"]=="arbitration-binding":
                             b=q["binding"];chain=b["chain_binding"]
@@ -119,7 +123,15 @@ class SameOrder(Unified):
         self.issuer=CanonicalIdentity(self.f.claims,self.status,self.t)
         self.store=BoundSessionStore(self.connect,CanonicalWallet(self.f.claims,self.status))
         self.evidence=Evidence(self.f.claims,self.status,self.transport("/case"))
-        self.approvals={k:IndependentDecision(k,self.f.claims,self.status,self.transport("/approval/"+k)) for k in APPROVAL_KINDS}
+        root=self.approval_f.root
+        secret=root/"secret";secret.write_text("z"*32);secret.chmod(0o600)
+        def target(path):return dict(endpoint=self.base+path,credential_file=str(secret))
+        cfg=dict(schema="doobr-independent-authorities/v1",issuers=approval_issuers,
+                 keys=dict(envelope=str(root/"manifest"),pin=str(root/"pin"),root_public=str(root/"root"),root_sha256=hashlib.sha256((root/"root").read_bytes()).hexdigest()),
+                 status=target("/approval-status"),endpoints={k:target("/approval/"+k) for k in APPROVAL_KINDS})
+        manifest=root/"configured.json";manifest.write_text(json.dumps(cfg));manifest.chmod(0o600)
+        self.approvals=configured_independent_authorities(manifest)
+        self.assertEqual(set(self.approvals),APPROVAL_KINDS)
         self.connect.privacy_keys=KMS(self.transport("/kms"))
         with connect_checked(self.dsn,self.name) as db,db.cursor() as q:
             q.execute("CREATE ROLE doobr_ci_rm15_identity LOGIN PASSWORD 'ci-only-password' NOINHERIT NOSUPERUSER NOBYPASSRLS")

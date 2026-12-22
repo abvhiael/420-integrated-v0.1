@@ -16,6 +16,7 @@ import (
 
 	"github.com/420integrated/420-integrated/verify/compiler"
 	"github.com/420integrated/420-integrated/verify/evidence"
+	"github.com/420integrated/420-integrated/verify/matcher"
 	"github.com/420integrated/420-integrated/verify/processor"
 	"github.com/420integrated/420-integrated/verify/store"
 	"github.com/420integrated/420-integrated/verify/submission"
@@ -120,5 +121,27 @@ func TestRM15ActualVerifyAndSameOrder(t *testing.T) {
 	if !ok || string(record.Classification.Class) != "FULL_MATCH" {
 		t.Fatal("persisted FULL_MATCH missing")
 	}
-	t.Log("RM15_ACTUAL_VERIFY_RESTART_PASS")
+	// Mutate the exact live observed bytecode, constructor and value independently.
+	for _, tc := range []string{"runtime", "creation", "nonzero-value", "missing-value"} {
+		bad := record.Deployment
+		creation := *bad.Creation
+		bad.Creation = &creation
+		switch tc {
+		case "runtime":
+			i := strings.Index(bad.RuntimeBytecode[2:], account) + 2
+			if i < 2 { t.Fatal("deployed immutable account not located") }
+			replacement := "0"
+			if bad.RuntimeBytecode[i] == '0' { replacement = "1" }
+			bad.RuntimeBytecode = bad.RuntimeBytecode[:i] + replacement + bad.RuntimeBytecode[i+1:]
+		case "creation":
+			i := len(creation.CreationBytecode)-1
+			replacement := "0"
+			if creation.CreationBytecode[i] == '0' { replacement = "1" }
+			creation.CreationBytecode = creation.CreationBytecode[:i] + replacement
+		case "nonzero-value": creation.TransactionValue = "0x1"
+		case "missing-value": creation.TransactionValue = ""
+		}
+		if string(matcher.Classify(bad, record.Build, record.Submission, record.Build.HasImmutables).Class) == "FULL_MATCH" { t.Fatalf("invalid constructor evidence accepted: %s", tc) }
+	}
+	t.Log("RM15_ACTUAL_VERIFY_RESTART_AND_NEGATIVES_PASS")
 }

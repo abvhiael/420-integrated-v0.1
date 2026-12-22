@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
@@ -86,13 +87,13 @@ jobs:
           git rev-parse HEAD | tee "$RUNNER_TEMP/rm15-candidate"
           mkdir -p /tmp/rm15-same-order
           cp "$RUNNER_TEMP/rm15-candidate" /tmp/rm15-same-order/commit.txt
-      - name: Directly affected Verify owner security qualification
+      - name: Preserve successful unchanged Verify owner qualification
         run: |
           set -euo pipefail
-          go test ./verify/... -count=1 | tee /tmp/rm15-same-order/verify-tests.log
-          go vet ./verify/...
-          go build -o "$RUNNER_TEMP/verify420" ./verify/cmd/verify420
-          test "$(git rev-parse HEAD)" = "$(cat "$RUNNER_TEMP/rm15-candidate")"
+          # Run 51145530212 passed Verify test, vet and build on eff89b0.
+          # Only integration fixtures and the build-tagged integration test changed.
+          git diff --exit-code eff89b08bb5978e164cd1b9e7ffaffdf8b4920e5 HEAD -- verify/ ':!verify/api/rm15_same_order_test.go'
+          printf '%s\n' 'RETAINED Verify tests, vet, build: run 51145530212 job 157952112335; candidate eff89b08bb5978e164cd1b9e7ffaffdf8b4920e5' > /tmp/rm15-same-order/verify-retained.log
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.8.6

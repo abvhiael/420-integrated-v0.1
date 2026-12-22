@@ -67,6 +67,7 @@ def pay_order(c,context,tenant,order):
     ar,ab=array(recipients),array(bps)
     split=dynamic("splitCommitment(address[],uint16[],uint8)",[96,96+len(ar),0],ar+ab)
     splitid=hx(words(c.call("eth_call",[{"to":quote,"data":split},"latest"]),1)[0])
+    c.invoke(merchant,v["owners"]["MerchantRegistry420"],"schedulePayout(bytes32,address,bytes32,uint64)",merchant_id,merchant,splitid,c.timestamp()+1)
     t=c.timestamp()
     c.invoke(merchant,invoice,"createInvoice(bytes32,(bytes32,address,bytes32,bytes3,uint256,uint64,uint64,uint8,uint8,bool,uint16,bytes32,bytes32,bytes32,bool))",iid,merchant_id,merchant,metadata,b"420",100,t+120,t+240,0,1,0,0,v["policy"],splitid,0,1)
     at=c.timestamp();tail=data_words(192,192+len(ar),0,ZERO,0,0)+ar+ab

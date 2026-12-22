@@ -72,7 +72,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Creator dashboards, privacy-safe analytics, scheduling, 420Pay tips/subscriptions/premium content, cancellations, refunds and access controls.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: CLOSED upon authorized merge (2026-12-22).** All 17 repository acceptance requirements reconciled; five focused qualification jobs passed including actual canonical sponsored campaign invitation; evidence permanently archived and independently verified. See [SS-12 acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md#ss-12--closed-upon-authorized-merge-creator-studio-and-commercial-monetization-2026-12-22) and [evidence manifest](ss12-evidence/manifest.json). Live commercial activation remains subject to SS-19/SS-20. No deployment or spending authorized. Next: SS-13.
 
 ## SS-13 — Communities and ecosystem social integration
 

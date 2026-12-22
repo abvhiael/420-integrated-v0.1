@@ -157,6 +157,12 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT UPDATE(last_checked) ON smoke_signals.reward_notice_scan TO ",
   "GRANT UPDATE(enabled,revision,changed_at) ON smoke_signals.reward_consent TO ",
   "GRANT UPDATE(requested_at) ON smoke_signals.reward_requests TO ",
+  "GRANT SELECT,INSERT ON smoke_signals.studio_business,smoke_signals.studio_offers,smoke_signals.studio_premium,smoke_signals.studio_orders,smoke_signals.studio_collaborations TO ",
+  "GRANT UPDATE(label,enabled) ON smoke_signals.studio_business TO ",
+  "GRANT UPDATE(title,enabled) ON smoke_signals.studio_offers TO ",
+  "GRANT UPDATE(title,body,enabled) ON smoke_signals.studio_premium TO ",
+  "GRANT UPDATE(cancelled) ON smoke_signals.studio_orders TO ",
+  "GRANT UPDATE(state) ON smoke_signals.studio_collaborations TO ",
   "GRANT SELECT,INSERT ON smoke_signals.dm_preferences,smoke_signals.dm_contexts,smoke_signals.dm_rate TO ",
   "GRANT UPDATE(mode) ON smoke_signals.dm_preferences TO ",
   "GRANT UPDATE(state) ON smoke_signals.dm_contexts TO ",
@@ -183,6 +189,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=RichReady(ctx,runtime);e!=nil{t.Fatal("rich grants",e)}
  if e=RewardsReady(ctx,runtime);e!=nil{t.Fatal("reward grants",e)}
  if e=SponsoredReady(ctx,runtime);e!=nil{t.Fatal("sponsored grants",e)}
+ if e=StudioReady(ctx,runtime);e!=nil{t.Fatal("studio grants",e)}
  if e=MessengerReady(ctx,runtime);e!=nil{t.Fatal("messenger grants",e)}
  if e=NotificationsReady(ctx,runtime);e!=nil{t.Fatal("notification grants",e)}
  s:=ss04Publish(t,runtime,author,ss04Draft(t,runtime,author,"public","under least privilege"))
@@ -201,6 +208,10 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "UPDATE smoke_signals.sponsored_admissions SET approved_until=clock_timestamp()",
   "INSERT INTO smoke_signals.sponsored_admissions(subject,campaign,wallet,audience_key,approved_until) SELECT subject,campaign,wallet,audience_key,approved_until FROM smoke_signals.sponsored_admissions",
   "UPDATE smoke_signals.sponsored_observations SET engagement=engagement",
+  "UPDATE smoke_signals.studio_orders SET amount=amount",
+  "UPDATE smoke_signals.studio_offers SET price=price",
+  "UPDATE smoke_signals.studio_business SET merchant=merchant",
+  "DELETE FROM smoke_signals.studio_orders",
   "CREATE TABLE smoke_signals.forbidden(id int)",
  }{if _,e=runtime.Exec(q);e==nil{t.Fatal("runtime exceeded grants",q)}}
  if _,e=runtime.Exec("UPDATE smoke_signals.profiles SET status='deleted',display_name='',public=false WHERE subject=$1",author);e!=nil{t.Fatal("runtime lifecycle trigger",e)}
@@ -213,4 +224,6 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=FeedReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("runtime sponsored classification authority accepted",e)}
  if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.sponsored_admissions TO "+quoted);e!=nil{t.Fatal(e)}
  if e=SponsoredReady(ctx,runtime);e==nil{t.Fatal("runtime audience approval authority accepted")}
+ if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.studio_orders TO "+quoted);e!=nil{t.Fatal(e)}
+ if e=StudioReady(ctx,runtime);e==nil{t.Fatal("runtime commercial term mutation accepted")}
 }

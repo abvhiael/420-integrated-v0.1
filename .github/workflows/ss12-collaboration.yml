@@ -1,0 +1,45 @@
+name: SS-12 collaboration authorization
+on:
+  push:
+    branches: ['feature/smoke-signals-ss12']
+    paths: ['.github/workflows/ss12-collaboration.yml']
+permissions:
+  contents: read
+jobs:
+  collaboration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Qualify only collaboration lifecycle
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss12-collaboration"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS12CollaborationLifecycle$' | tee "$d/postgres.txt"
+          grep -q -- '--- PASS: TestSS12CollaborationLifecycle' "$d/postgres.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum postgres.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss12-collaboration-evidence
+          path: ${{ runner.temp }}/ss12-collaboration
+          if-no-files-found: error

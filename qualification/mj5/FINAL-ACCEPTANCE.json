@@ -1,0 +1,254 @@
+{
+  "status": "CLOSED",
+  "milestone": "MJ-5",
+  "date": "2026-12-21",
+  "timezone": "America/Regina",
+  "candidate": "3aa5c55fb892d9a922532021356c1b0ccd73e717",
+  "archive": "33dc4e32e2f100a74c9a6a18492bc182961ce4c2",
+  "mainBaseline": "8ce7671f71b9d8aa123b92e542aedeebb8a01227",
+  "interveningCommits": 0,
+  "overlap": [],
+  "ruleset": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "retainedMJ3": "CLOSED; unchanged",
+  "retainedMJ4": "CLOSED; evidence unchanged; 17 directly affected regressions PASS",
+  "run": 50978814958,
+  "jobs": {
+    "strategy": 157381676077,
+    "browser": 157381676385,
+    "archive": 157383818504
+  },
+  "results": {
+    "status": "PASS",
+    "candidate": "3aa5c55fb892d9a922532021356c1b0ccd73e717",
+    "baseline": "8ce7671f71b9d8aa123b92e542aedeebb8a01227",
+    "rulesetBlob": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+    "run": "50978814958",
+    "javascriptTests": 27,
+    "simulation": {
+      "status": "PASS",
+      "simulations": [
+        {
+          "difficulty": "easy",
+          "hands": 21,
+          "rotations": 16,
+          "decisions": 5769,
+          "computerDecisions": 4302,
+          "claims": 189,
+          "discards": 895,
+          "refusals": 0,
+          "wins": 21,
+          "draws": 0,
+          "elapsedMs": 17719,
+          "maxDecisionMs": 11,
+          "heapGrowth": 0,
+          "points": [
+            24720,
+            25920,
+            25200,
+            24160
+          ]
+        },
+        {
+          "difficulty": "medium",
+          "hands": 20,
+          "rotations": 16,
+          "decisions": 4856,
+          "computerDecisions": 3642,
+          "claims": 73,
+          "discards": 737,
+          "refusals": 140,
+          "wins": 20,
+          "draws": 0,
+          "elapsedMs": 15017,
+          "maxDecisionMs": 6,
+          "heapGrowth": 8636216,
+          "points": [
+            24320,
+            24400,
+            26800,
+            24480
+          ]
+        },
+        {
+          "difficulty": "hard",
+          "hands": 19,
+          "rotations": 16,
+          "decisions": 4020,
+          "computerDecisions": 3017,
+          "claims": 69,
+          "discards": 612,
+          "refusals": 83,
+          "wins": 19,
+          "draws": 0,
+          "elapsedMs": 12858,
+          "maxDecisionMs": 21,
+          "heapGrowth": 5729512,
+          "points": [
+            24920,
+            24200,
+            24440,
+            26440
+          ]
+        }
+      ],
+      "wins": {
+        "traditional": 5,
+        "greenGoddess": 4
+      },
+      "privacy": 10,
+      "workerRecovery": 6
+    },
+    "browser": {
+      "status": "PASS",
+      "scenarios": [
+        "easy actual human vs three computers, worker, recovery",
+        "medium actual human vs three computers, worker, recovery",
+        "hard actual human vs three computers, worker, recovery",
+        "mobile worker constructor failure and legal fallback",
+        "four-human mode preserved"
+      ],
+      "externalRequests": 0,
+      "configRequests": 0,
+      "errors": [],
+      "workers": 21
+    },
+    "publication": "PASS"
+  },
+  "totals": {
+    "hands": 60,
+    "rotations": 48,
+    "decisions": 14645,
+    "computerDecisions": 10961,
+    "claims": 331,
+    "discards": 2244,
+    "refusals": 223,
+    "drawsInCompleteStrategyMatches": 0,
+    "separateDrawFixture": "PASS",
+    "maxDecisionMs": 21,
+    "maxHeapGrowth": 8636216
+  },
+  "evidence": {
+    "checksums": 13,
+    "archiveFiles": 14,
+    "independentReadback": "PASS"
+  },
+  "sourceBlobs": [
+    {
+      "path": "bong-goggles/web/core/classics.js",
+      "sha": "b1e45b4313b164edc5dbcf51b49ef104898bc064"
+    },
+    {
+      "path": "bong-goggles/web/core/games-ui.js",
+      "sha": "ff5fb0ad920bad46283d0e904efbb6ef90dd8a52"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-computer-runtime.js",
+      "sha": "324528fb2c779867bf2ce4280ede810a192f8711"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-computer-session.js",
+      "sha": "e7a7f54f374bf1774f28544045f67631d0bdc246"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-computer-view.js",
+      "sha": "a7b02d3ab77f95be60fb20977b10aac019331ba7"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-computer-worker.js",
+      "sha": "c3843cec118c252a84be79684155e941a776b455"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-computer.js",
+      "sha": "bc1bef9711382bb5d6c6a41c47cc8f13e73e3b18"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-local-ui.js",
+      "sha": "52e3b09ae6a12e737179e62b9b1cfbb6494b5c67"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-local.js",
+      "sha": "e738ceb9815afb25c1331c6275856c3d647fb8b2"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-rules.js",
+      "sha": "2dfeb4037dc9f54b1a6787a676cc7d57781bd87b"
+    },
+    {
+      "path": "bong-goggles/web/core/mahjong-tabletop.js",
+      "sha": "ebf4a0f00f142f27cb3dbfa03939aea6bba15e0e"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-mj5-browser.mjs",
+      "sha": "f3c0f32377ff82d07643da36101bbf69f41d22ea"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "sha": "b386d4242679ff9998844f599c56757a0f497040"
+    },
+    {
+      "path": "bong-goggles/web/test/mahjong-computer.test.js",
+      "sha": "b238e0aaece3e2558614004819582e6c8f7135e1"
+    }
+  ],
+  "archiveBlobs": [
+    {
+      "path": "qualification/mj5/FINAL-QUALIFICATION.json",
+      "sha": "bf05b8d0899ad4b643dfe3fe01fd62b21c089f8b"
+    },
+    {
+      "path": "qualification/mj5/SHA256SUMS",
+      "sha": "51ff5e0b03c3ff4c7c368249839267d556d48803"
+    },
+    {
+      "path": "qualification/mj5/browser/BROWSER.json",
+      "sha": "555b1ba42a964b65f3c0b8b6189e66859df0fd10"
+    },
+    {
+      "path": "qualification/mj5/browser/SHA256SUMS",
+      "sha": "08c80681cb7a6d2296e8fea83c710cf3c3a8d583"
+    },
+    {
+      "path": "qualification/mj5/browser/build.log",
+      "sha": "b2c883cdd7acd22329c16a2b6b9f86abe3434d46"
+    },
+    {
+      "path": "qualification/mj5/browser/easy-game.png",
+      "sha": "9386ad6b8132ecc10b89c7dc7b4f3b27d4e744e5"
+    },
+    {
+      "path": "qualification/mj5/browser/hard-game.png",
+      "sha": "aeb11196510e23624afac1ea18ad0001684ace0a"
+    },
+    {
+      "path": "qualification/mj5/browser/medium-game.png",
+      "sha": "f299571d21d48c9c9520ab383d9c87701ad751cc"
+    },
+    {
+      "path": "qualification/mj5/browser/publication.log",
+      "sha": "5aa15857d942f5185ee63c5d4bf95a016ac0f847"
+    },
+    {
+      "path": "qualification/mj5/browser/worker-fallback.png",
+      "sha": "0ae385b3e82c453fabd08f9751b9a80c806e803d"
+    },
+    {
+      "path": "qualification/mj5/strategy/SHA256SUMS",
+      "sha": "a9268301c9592071c99979ce945bcdd05fbaef73"
+    },
+    {
+      "path": "qualification/mj5/strategy/SIMULATIONS.json",
+      "sha": "f23e89da183541fd9d1b6c975f047dfd43db5d95"
+    },
+    {
+      "path": "qualification/mj5/strategy/TOOLCHAIN.txt",
+      "sha": "1073ab62bc7ecbbabf0755904cd0f58ce75cfcb3"
+    },
+    {
+      "path": "qualification/mj5/strategy/javascript.tap",
+      "sha": "8aea72e48d52df3b8e68d6b234a7dbb1e25a8f11"
+    }
+  ],
+  "scope": "Wallet-free human versus three computer opponents and existing manual mode; focused publication, strategy, worker and browser qualification. No production activation, authenticated multiplayer, or statistically validated relative difficulty ranking.",
+  "next": "MJ-6",
+  "ci": "closure merge [skip ci]; no new qualification requested"
+}

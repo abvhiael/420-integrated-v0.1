@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "simulations": [
+    {
+      "difficulty": "easy",
+      "hands": 21,
+      "rotations": 16,
+      "decisions": 5769,
+      "computerDecisions": 4302,
+      "claims": 189,
+      "discards": 895,
+      "refusals": 0,
+      "wins": 21,
+      "draws": 0,
+      "elapsedMs": 17719,
+      "maxDecisionMs": 11,
+      "heapGrowth": 0,
+      "points": [
+        24720,
+        25920,
+        25200,
+        24160
+      ]
+    },
+    {
+      "difficulty": "medium",
+      "hands": 20,
+      "rotations": 16,
+      "decisions": 4856,
+      "computerDecisions": 3642,
+      "claims": 73,
+      "discards": 737,
+      "refusals": 140,
+      "wins": 20,
+      "draws": 0,
+      "elapsedMs": 15017,
+      "maxDecisionMs": 6,
+      "heapGrowth": 8636216,
+      "points": [
+        24320,
+        24400,
+        26800,
+        24480
+      ]
+    },
+    {
+      "difficulty": "hard",
+      "hands": 19,
+      "rotations": 16,
+      "decisions": 4020,
+      "computerDecisions": 3017,
+      "claims": 69,
+      "discards": 612,
+      "refusals": 83,
+      "wins": 19,
+      "draws": 0,
+      "elapsedMs": 12858,
+      "maxDecisionMs": 21,
+      "heapGrowth": 5729512,
+      "points": [
+        24920,
+        24200,
+        24440,
+        26440
+      ]
+    }
+  ],
+  "wins": {
+    "traditional": 5,
+    "greenGoddess": 4
+  },
+  "privacy": 10,
+  "workerRecovery": 6
+}

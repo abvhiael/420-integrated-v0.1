@@ -1,5 +1,10 @@
 name: MJ-5 isolated computer opponents and gameplay
 on:
+  push:
+    branches:
+      - 'qualification/mj5-isolated-20261222'
+    paths:
+      - '.github/workflows/mj5-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

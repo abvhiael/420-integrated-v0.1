@@ -1,3 +1,4 @@
+import {mountRewards,mountRewardNotices} from "./rewards.mjs";
 import {mountMessages} from "./messages.mjs";
 import {mountNotifications} from "./notifications.mjs";
 import {mountFeed,liveFeedOrigin} from "./feed.mjs";
@@ -26,7 +27,8 @@ function render(focus=false){
  navigation(doc,doc.getElementById("desktop-nav"),route.page);navigation(doc,doc.getElementById("mobile-nav"),route.page,true);
  const h=el(doc,"h1","route-title",PAGES[route.page]);h.tabIndex=-1;routeRoot.replaceChildren(h);
  if(liveFeedOrigin()&&route.page==="messages"){status.textContent="Private Messenger";disposeFeed=mountMessages(routeRoot);if(focus)h.focus({preventScroll:true});return;}
- if(liveFeedOrigin()&&route.page==="alerts"){status.textContent="Private account notifications";disposeFeed=mountNotifications(routeRoot);if(focus)h.focus({preventScroll:true});return;}
+ if(liveFeedOrigin()&&route.page==="rewards"){status.textContent="Canonical creator rewards";disposeFeed=mountRewards(routeRoot);if(focus)h.focus({preventScroll:true});return;}
+ if(liveFeedOrigin()&&route.page==="alerts"){status.textContent="Private account notifications";const disposeSocial=mountNotifications(routeRoot),disposeRewards=mountRewardNotices(routeRoot);disposeFeed=()=>{disposeSocial();disposeRewards();};if(focus)h.focus({preventScroll:true});return;}
  if(liveFeedOrigin()&&(route.page==="home"||route.page==="explore")){
   select.closest(".side-panel").hidden=true;doc.querySelector(".footer span:last-child").textContent="Restricted acceptance interface";status.textContent="Connecting to authoritative feeds";if(route.page==="home")feedTabs(routeRoot);disposeFeed=mountFeed(routeRoot,route,doc.getElementById("trending"),status);if(focus)h.focus({preventScroll:true});return;
  }

@@ -125,3 +125,12 @@ func(c *RewardConfig) campaignProjection(ctx context.Context,id string)(RewardCa
  activate,e:=c.one(ctx,b,c.Admission,"a05fa200",id);if e!=nil{return v,e};v.CanActivate=rewardUint(activate).Cmp(big.NewInt(1))==0
  if e=c.unchanged(ctx,b);e!=nil{return v,e};return v,nil
 }
+
+type RewardLimits struct{Rates map[string]string;MaxContribution,MaxAccount,MaxBudget,MaxRollingMonth string;Paused bool}
+func(c *RewardConfig) limits(ctx context.Context)(RewardLimits,error){
+ b,e:=c.snapshot(ctx);v:=RewardLimits{Rates:map[string]string{}};if e!=nil{return v,e}
+ for name,t:=range rewardTypes{w,e:=c.one(ctx,b,c.Admission,"61259aa8",t);if e!=nil||rewardUint(w).Sign()==0{return v,ErrInvalid};v.Rates[name]=rewardUint(w).String()}
+ for _,q:=range []struct{sel string;out *string}{{"8d3d6576",&v.MaxContribution},{"79c1f6bf",&v.MaxAccount},{"3e27006b",&v.MaxBudget},{"f91ddb99",&v.MaxRollingMonth}}{w,e:=c.one(ctx,b,c.Admission,q.sel);if e!=nil{return v,e};*q.out=rewardUint(w).String()}
+ p,e:=c.one(ctx,b,c.Admission,"5c975abb");if e!=nil{return v,e};v.Paused=rewardUint(p).Sign()!=0
+ if e=c.unchanged(ctx,b);e!=nil{return v,e};return v,nil
+}

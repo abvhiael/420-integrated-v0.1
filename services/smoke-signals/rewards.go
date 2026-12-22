@@ -106,6 +106,8 @@ func(h *Handler) serveRewards(w http.ResponseWriter,r *http.Request,path string)
   history,e:=h.rewardHistory(ctx,subject);if e!=nil{deny(w,503);return};allowed:=false
   for _,v:=range history{if v.RewardID==in.RewardID&&v.State==in.State{allowed=true}}
   if !allowed{deny(w,404);return};_,e=h.db.ExecContext(ctx,"INSERT INTO smoke_signals.reward_notice_reads(subject,reward_id,state) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",subject,in.RewardID,in.State);if e!=nil{deny(w,503);return};reply(w,200,map[string]bool{"read":true});return
+ case path=="rewards/limits"&&r.Method=="GET":
+  if h.rewards==nil{deny(w,503);return};v,e:=h.rewards.limits(ctx);if e!=nil{deny(w,503);return};reply(w,200,v);return
  case path=="rewards/campaign"&&r.Method=="POST":
   if h.rewards==nil{deny(w,503);return};var in struct{Campaign string};if !strict(r,&in)||!rewardHash.MatchString(in.Campaign){deny(w,400);return}
   v,e:=h.rewards.campaignProjection(ctx,in.Campaign);if e!=nil{deny(w,503);return};reply(w,200,v);return

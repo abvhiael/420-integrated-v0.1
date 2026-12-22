@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM15",
-  "status": "ALL_LOCAL_LANES_PASS_ARCHIVE_PENDING",
+  "status": "ALL_LOCAL_LANES_PASS_ARCHIVED_PENDING_INDEPENDENT_REPOSITORY_READBACK",
   "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
   "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
   "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
@@ -72,7 +72,7 @@
     "id": 17519182401,
     "sha256": "bc6f1a7ea9c294e04e034a2dab24e81266af2e7fee2d764318d9950fa889337f",
     "independentlyDownloaded": true,
-    "permanentZipArchived": false
+    "permanentZipArchived": true
   },
   "historicalUnavailableRuns": [
     38349910984,
@@ -82,9 +82,21 @@
     38348251961,
     38348252647
   ],
-  "freeze": "PENDING_INDEPENDENT_ARCHIVE_READBACK",
+  "freeze": "REPOSITORY_LOCAL_TECHNICAL_CANDIDATE_PINNED",
   "liveDeployment": false,
-  "pendingArchives": [
+  "lanes": {
+    "discovery": "PASS",
+    "account": "PASS",
+    "journeys": "PASS",
+    "inventory": "PASS",
+    "localChain": "PASS"
+  },
+  "retainedQualification": {
+    "RM14": "unchanged executable DOOBr code; retained previous package, dependency and security evidence",
+    "R05010": "historical RM01-E01 unavailable archives exception retained; no independent historical Level 3 certification",
+    "live": "NO_GO"
+  },
+  "archives": [
     {
       "id": 17519182401,
       "sha256": "bc6f1a7ea9c294e04e034a2dab24e81266af2e7fee2d764318d9950fa889337f",
@@ -113,16 +125,6 @@
       "path": "canonical-chain-first-failure-original.zip"
     }
   ],
-  "lanes": {
-    "discovery": "PASS",
-    "account": "PASS",
-    "journeys": "PASS",
-    "inventory": "PASS",
-    "localChain": "PASS"
-  },
-  "retainedQualification": {
-    "RM14": "unchanged executable DOOBr code; retained previous package, dependency and security evidence",
-    "R05010": "historical RM01-E01 unavailable archives exception retained; no independent historical Level 3 certification",
-    "live": "NO_GO"
-  }
+  "freezePinCount": 260,
+  "freezeBlob": "13615bc95ed47a73e7a432cb28b4098241efd6ea"
 }

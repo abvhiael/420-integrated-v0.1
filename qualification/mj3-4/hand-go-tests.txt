@@ -1,0 +1,42 @@
+=== RUN   TestHandSecureConstructor
+--- PASS: TestHandSecureConstructor (0.00s)
+=== RUN   TestHandExactParity
+=== RUN   TestHandExactParity/pung-beats-chow
+=== RUN   TestHandExactParity/chow
+=== RUN   TestHandExactParity/exposed-kong
+=== RUN   TestHandExactParity/concealed-kong-win
+=== RUN   TestHandExactParity/double-kong
+=== RUN   TestHandExactParity/kong-bonus-break
+=== RUN   TestHandExactParity/added-kong
+=== RUN   TestHandExactParity/rob-kong
+=== RUN   TestHandExactParity/heavenly
+=== RUN   TestHandExactParity/simultaneous-2-1
+=== RUN   TestHandExactParity/simultaneous-1-2
+=== RUN   TestHandExactParity/declined-win
+=== RUN   TestHandExactParity/traverse-0
+=== RUN   TestHandExactParity/traverse-1
+=== RUN   TestHandExactParity/traverse-42
+=== RUN   TestHandExactParity/mahjong-priority
+=== NAME  TestHandExactParity
+    hand_test.go:11: identical states=842 matching rejections=11
+--- PASS: TestHandExactParity (0.26s)
+    --- PASS: TestHandExactParity/pung-beats-chow (0.00s)
+    --- PASS: TestHandExactParity/chow (0.00s)
+    --- PASS: TestHandExactParity/exposed-kong (0.00s)
+    --- PASS: TestHandExactParity/concealed-kong-win (0.00s)
+    --- PASS: TestHandExactParity/double-kong (0.00s)
+    --- PASS: TestHandExactParity/kong-bonus-break (0.00s)
+    --- PASS: TestHandExactParity/added-kong (0.01s)
+    --- PASS: TestHandExactParity/rob-kong (0.00s)
+    --- PASS: TestHandExactParity/heavenly (0.00s)
+    --- PASS: TestHandExactParity/simultaneous-2-1 (0.00s)
+    --- PASS: TestHandExactParity/simultaneous-1-2 (0.00s)
+    --- PASS: TestHandExactParity/declined-win (0.00s)
+    --- PASS: TestHandExactParity/traverse-0 (0.06s)
+    --- PASS: TestHandExactParity/traverse-1 (0.06s)
+    --- PASS: TestHandExactParity/traverse-42 (0.06s)
+    --- PASS: TestHandExactParity/mahjong-priority (0.00s)
+=== RUN   TestHandMinimumFaan
+--- PASS: TestHandMinimumFaan (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall	0.267s

@@ -1,0 +1,2066 @@
+{
+  "rulesetBlob": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "cases": [
+    {
+      "name": "mixed-chows-pungs",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "all-chow-three-suits",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wan-4#1",
+          "wan-5#1",
+          "wan-6#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "all-chows",
+          "concealed",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "open-all-pungs-dual-wind",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-4#2",
+          "bamboo-4#3",
+          "circle-6#1",
+          "circle-6#2",
+          "circle-6#3",
+          "wind-east#1",
+          "wind-east#2",
+          "wind-east#3",
+          "circle-8#1",
+          "circle-8#2"
+        ],
+        "melds": [
+          {
+            "kind": "pung",
+            "ids": [
+              "wan-2#1",
+              "wan-2#2",
+              "wan-2#3"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "circle-8#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 6,
+        "points": 320,
+        "awards": [
+          "all-pungs",
+          "no-traditional-bonuses",
+          "prevailing-wind",
+          "seat-wind"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "half-flush",
+      "ctx": {
+        "hand": [
+          "bamboo-1#1",
+          "bamboo-2#1",
+          "bamboo-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "bamboo-7#1",
+          "bamboo-8#1",
+          "bamboo-9#1",
+          "dragon-green#1",
+          "dragon-green#2",
+          "dragon-green#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 6,
+        "points": 320,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "half-flush",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "full-flush",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "wan-4#1",
+          "wan-5#1",
+          "wan-6#1",
+          "wan-7#1",
+          "wan-8#1",
+          "wan-9#1",
+          "wan-4#2",
+          "wan-5#2",
+          "wan-6#2",
+          "wan-8#2",
+          "wan-8#3"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wan-8#3",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 10,
+        "points": 1280,
+        "awards": [
+          "all-chows",
+          "concealed",
+          "full-flush",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "two-dragons",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "dragon-green#1",
+          "dragon-green#2",
+          "dragon-green#3",
+          "circle-8#1",
+          "circle-8#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "circle-8#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "separate-seat-round-winds",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "wind-east#1",
+          "wind-east#2",
+          "wind-east#3",
+          "wind-south#1",
+          "wind-south#2",
+          "wind-south#3",
+          "circle-8#1",
+          "circle-8#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "circle-8#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "south",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "no-traditional-bonuses",
+          "prevailing-wind",
+          "seat-wind"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "irrelevant-wind-set",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "wind-west#1",
+          "wind-west#2",
+          "wind-west#3",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "circle-8#1",
+          "circle-8#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "circle-8#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "south",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "mixed-terminals-open",
+      "ctx": {
+        "hand": [
+          "bamboo-9#1",
+          "bamboo-9#2",
+          "bamboo-9#3",
+          "circle-1#1",
+          "circle-1#2",
+          "circle-1#3",
+          "dragon-white#1",
+          "dragon-white#2",
+          "dragon-white#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "pung",
+            "ids": [
+              "wan-1#1",
+              "wan-1#2",
+              "wan-1#3"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 6,
+        "points": 320,
+        "awards": [
+          "all-pungs",
+          "dragon-set",
+          "mixed-terminals",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "terminal-only-exclusive",
+      "ctx": {
+        "hand": [
+          "bamboo-9#1",
+          "bamboo-9#2",
+          "bamboo-9#3",
+          "circle-1#1",
+          "circle-1#2",
+          "circle-1#3",
+          "circle-9#1",
+          "circle-9#2",
+          "circle-9#3",
+          "wan-9#1",
+          "wan-9#2"
+        ],
+        "melds": [
+          {
+            "kind": "pung",
+            "ids": [
+              "wan-1#1",
+              "wan-1#2",
+              "wan-1#3"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wan-9#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 10,
+        "points": 1280,
+        "awards": [
+          "all-terminals"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "honour-only-exclusive",
+      "ctx": {
+        "hand": [
+          "wind-south#1",
+          "wind-south#2",
+          "wind-south#3",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "dragon-green#1",
+          "dragon-green#2",
+          "dragon-green#3",
+          "wind-west#1",
+          "wind-west#2"
+        ],
+        "melds": [
+          {
+            "kind": "pung",
+            "ids": [
+              "wind-east#1",
+              "wind-east#2",
+              "wind-east#3"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-west#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 10,
+        "points": 1280,
+        "awards": [
+          "all-honours"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "self-draw",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "last-live-draw",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": true,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 5,
+        "points": 240,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "last-wall-tile",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "last-discard-no-bonus",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": true,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "concealed-kong-discard",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "exposed-kong-self",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "exposed-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 1
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "dragon-set",
+          "kong-replacement",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "concealed-kong-replacement-last",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": true,
+        "kongChain": 1
+      },
+      "expected": {
+        "faan": 6,
+        "points": 320,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "kong-replacement",
+          "last-wall-tile",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "added-kong-concealment",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "added-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 1
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "dragon-set",
+          "kong-replacement",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "double-kong-replaces-single",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-8#1",
+          "circle-8#2"
+        ],
+        "melds": [
+          {
+            "kind": "exposed-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          },
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "wind-west#1",
+              "wind-west#2",
+              "wind-west#3",
+              "wind-west#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "circle-8#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 2
+      },
+      "expected": {
+        "faan": 11,
+        "points": 1920,
+        "awards": [
+          "double-kong",
+          "dragon-set",
+          "no-traditional-bonuses",
+          "self-draw"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "rob-added-kong",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "rob",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses",
+          "robbing-added-kong"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "own-flower-season",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "flower-plum#1",
+          "season-spring#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "own-flower",
+          "own-season"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "seat-dependent-flower-season",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "flower-orchid#1",
+          "season-summer#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "south",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "concealed",
+          "dragon-set",
+          "own-flower",
+          "own-season"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "foreign-flower-below-minimum",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "flower-orchid#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "all-flowers-replace-own",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "flower-plum#1",
+          "flower-orchid#1",
+          "flower-chrysanthemum#1",
+          "flower-bamboo#1",
+          "season-spring#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 5,
+        "points": 240,
+        "awards": [
+          "all-flowers",
+          "concealed",
+          "dragon-set",
+          "own-season"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "all-seasons-replace-own",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "season-spring#1",
+          "season-summer#1",
+          "season-autumn#1",
+          "season-winter#1",
+          "flower-plum#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 5,
+        "points": 240,
+        "awards": [
+          "all-seasons",
+          "concealed",
+          "dragon-set",
+          "own-flower"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "cannabis-1",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "special-leaf#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "cannabis-bonus",
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "cannabis-2",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "special-leaf#1",
+          "special-bong#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 5,
+        "points": 240,
+        "awards": [
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "cannabis-3",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "special-leaf#1",
+          "special-bong#1",
+          "special-jar#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 6,
+        "points": 320,
+        "awards": [
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "cannabis-4",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "special-leaf#1",
+          "special-bong#1",
+          "special-jar#1",
+          "special-bud#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 7,
+        "points": 480,
+        "awards": [
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "cannabis-bonus",
+          "concealed",
+          "dragon-set",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "cannabis-with-traditional",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "flower-plum#1",
+          "special-leaf#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 4,
+        "points": 160,
+        "awards": [
+          "cannabis-bonus",
+          "concealed",
+          "dragon-set",
+          "own-flower"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "ambiguous-chows-beat-mixed",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-1#2",
+          "wan-1#3",
+          "wan-2#1",
+          "wan-2#2",
+          "wan-2#3",
+          "wan-3#1",
+          "wan-3#2",
+          "wan-3#3",
+          "circle-4#1",
+          "circle-5#1",
+          "circle-6#1",
+          "bamboo-8#1",
+          "bamboo-8#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "bamboo-8#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "all-chows",
+          "concealed",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      },
+      "shapeCount": 2
+    },
+    {
+      "name": "ambiguous-pungs-beat-mixed",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-1#2",
+          "wan-1#3",
+          "wan-2#1",
+          "wan-2#2",
+          "wan-2#3",
+          "wan-3#1",
+          "wan-3#2",
+          "wan-3#3",
+          "circle-5#1",
+          "circle-5#2",
+          "circle-5#3",
+          "bamboo-8#1",
+          "bamboo-8#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "circle-5#1",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 5,
+        "points": 240,
+        "awards": [
+          "all-pungs",
+          "concealed",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      },
+      "shapeCount": 2
+    },
+    {
+      "name": "ambiguous-seven-pairs-overlap",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-1#2",
+          "wan-2#1",
+          "wan-2#2",
+          "wan-3#1",
+          "wan-3#2",
+          "wan-4#1",
+          "wan-4#2",
+          "wan-5#1",
+          "wan-5#2",
+          "wan-6#1",
+          "wan-6#2",
+          "wan-7#1",
+          "wan-7#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wan-7#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 13,
+        "points": 3840,
+        "awards": [
+          "concealed",
+          "full-flush",
+          "no-traditional-bonuses",
+          "seven-pairs"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "fixed-limit-overrides-conventional",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "self",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": true,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 13,
+        "points": 3840,
+        "awards": [
+          "heavenly-hand"
+        ],
+        "matchedLimits": [
+          "heavenly-hand"
+        ]
+      }
+    },
+    {
+      "name": "three-faan-minimum-open-chow",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wan-4#1",
+          "wan-5#1",
+          "wan-6#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "chow",
+            "ids": [
+              "wan-1#1",
+              "wan-2#1",
+              "wan-3#1"
+            ]
+          }
+        ],
+        "bonuses": [
+          "special-leaf#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 3,
+        "points": 80,
+        "awards": [
+          "all-chows",
+          "cannabis-bonus",
+          "no-traditional-bonuses"
+        ],
+        "matchedLimits": []
+      }
+    },
+    {
+      "name": "two-faan-invalid",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "wan-4#1",
+          "wan-5#1",
+          "wan-6#1",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "chow",
+            "ids": [
+              "wan-1#1",
+              "wan-2#1",
+              "wan-3#1"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "invalid-four-sets-shape",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-west#1"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-west#1",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null
+    },
+    {
+      "name": "ordinary-with-four-kongs-pair",
+      "ctx": {
+        "hand": [
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "wan-1#1",
+              "wan-1#2",
+              "wan-1#3",
+              "wan-1#4"
+            ]
+          },
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "bamboo-4#1",
+              "bamboo-4#2",
+              "bamboo-4#3",
+              "bamboo-4#4"
+            ]
+          },
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "circle-7#1",
+              "circle-7#2",
+              "circle-7#3",
+              "circle-7#4"
+            ]
+          },
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "dragon-red#1",
+              "dragon-red#2",
+              "dragon-red#3",
+              "dragon-red#4"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": {
+        "faan": 13,
+        "points": 3840,
+        "awards": [
+          "four-kongs"
+        ],
+        "matchedLimits": [
+          "four-kongs"
+        ]
+      }
+    },
+    {
+      "name": "duplicate-physical-id",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wan-1#1"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "bonus-as-ordinary",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "special-leaf#1"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "ordinary-as-bonus",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "wan-9#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "unknown-physical-id",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wan-9#5"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "invalid-declared-chow",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "chow",
+            "ids": [
+              "wan-1#1",
+              "wan-2#1",
+              "circle-3#1"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "invalid-declared-pung",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "pung",
+            "ids": [
+              "wan-1#1",
+              "wan-2#1",
+              "wan-3#1"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "unknown-meld-kind",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "fake",
+            "ids": [
+              "wan-1#1",
+              "wan-2#1",
+              "wan-3#1"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "wrong-kong-length",
+      "ctx": {
+        "hand": [
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [
+          {
+            "kind": "concealed-kong",
+            "ids": [
+              "wan-1#1",
+              "wan-1#2",
+              "wan-1#3"
+            ]
+          }
+        ],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "duplicate-bonus",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [
+          "special-leaf#1",
+          "special-leaf#1"
+        ],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 0
+      },
+      "expected": null,
+      "invalid": true
+    },
+    {
+      "name": "invalid-event-chain",
+      "ctx": {
+        "hand": [
+          "wan-1#1",
+          "wan-2#1",
+          "wan-3#1",
+          "bamboo-4#1",
+          "bamboo-5#1",
+          "bamboo-6#1",
+          "circle-7#1",
+          "circle-8#1",
+          "circle-9#1",
+          "dragon-red#1",
+          "dragon-red#2",
+          "dragon-red#3",
+          "wind-east#1",
+          "wind-east#2"
+        ],
+        "melds": [],
+        "bonuses": [],
+        "winningId": "wind-east#2",
+        "mode": "discard",
+        "seatWind": "east",
+        "roundWind": "east",
+        "opening": false,
+        "earthly": false,
+        "last": false,
+        "kongChain": 5
+      },
+      "expected": null,
+      "invalid": true
+    }
+  ]
+}

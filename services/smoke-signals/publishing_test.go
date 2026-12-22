@@ -7,7 +7,7 @@ import (
 )
 
 func TestSS04UnicodeAndTokens(t *testing.T){
- if !validParts([]string{strings.Repeat("🌿",2000)},false)||validParts([]string{strings.Repeat("🌿",2001)},false){t.Fatal("Unicode code point limit")}
+ if !validParts([]string{strings.Repeat("🌿",420)},false)||validParts([]string{strings.Repeat("🌿",421)},false){t.Fatal("Unicode code point limit")}
  if !validParts([]string{"#日本語 @River_Daze https://example.org/a?q=2 🌈👩‍🎨\nhello"},false){t.Fatal("valid Unicode rejected")}
  if validParts([]string{"\x00"},true)||validParts([]string{"\u202eabc"},false)||validParts([]string{" \n"},false)||validParts(make([]string,13),true){t.Fatal("invalid content accepted")}
  tags,mentions,links:=signalTokens("#日本語 #Café #CAFÉ @River_Daze mail@example.org https://example.org/a?q=2. https://user@example.org/x javascript:alert(1)")
@@ -22,7 +22,7 @@ func TestSS04StrictCommandValidation(t *testing.T){
   if !strictSignal(r,&c){t.Fatal("valid JSON rejected")};e:=validateCommand(c)
   if (s==valid)!=(e==nil){t.Fatalf("validation mismatch %v",e)}
  }
- for _,extra:=range []string{`,"author":"forged"`,`,"subject":"forged"`,`,"publishedAt":"2000-01-01T00:00:00Z"`,`,"likes":200`,`,"reward":420`,`,"Audience":"public"`,`,"permissions":[]`}{
+ for _,extra:=range []string{`,"author":"forged"`,`,"subject":"forged"`,`,"publishedAt":"420-01-01T00:00:00Z"`,`,"likes":200`,`,"reward":420`,`,"Audience":"public"`,`,"permissions":[]`}{
   s:=strings.TrimSuffix(valid,"}")+extra+"}";r:=httptest.NewRequest("POST",Origin+"/api/v1/signals/commands",strings.NewReader(s));r.Header.Set("Content-Type","application/json")
   if strictSignal(r,&SignalCommand{}){t.Fatal("authority or duplicate accepted",extra)}
  }

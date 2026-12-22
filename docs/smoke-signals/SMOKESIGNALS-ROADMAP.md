@@ -40,9 +40,9 @@ Exit: implemented and qualified; acceptance reconciled and original evidence per
 
 ## SS-07 — Media, polls and long-form publishing
 
-420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion.
+420Media, images/GIF/video, articles, polls, alt text, sensitive media, upload recovery, validation, privacy and deletion. User-authorized limit: 420 Unicode code points per smoke; retain existing published content.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: OPEN — restricted-acceptance implementation, 19 historical backend passes and full six-viewport Chromium qualification complete; [verified browser evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/20798ea2cbd31576beba0f90ab5c1ccf03ce20ec/qualification/144f5d91f12a638191c9bc755496e2f4a6c86a3d/browser-evidence). Canonical provider and Media adapter partial qualification recovered; supplemental evidence archived and independently verified ([archive](https://github.com/abvhiael/420-integrated-v0.1/tree/45451fead5fb2f1a28088dea0f197405ec50291d/qualification/9c16f7a23e73693ff0c5b3a39218d29c27449991/canonical-adapter-evidence)); scoped actor binding, verified canonical retrieval and retirement adapter implemented and focused qualification archived ([evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/8ce704808698b3b703700921a4437e394a69e1b8/qualification/d56a9aa03933292912ab785d8aa1494a77c0cc20/canonical-lifecycle-evidence)); operational issuer, actual composed app lifecycle, canonical provisioning, positive end-to-end acceptance and scanner/sandbox approval remain open. No complete-phase merge or formal closure. See SS-07 acceptance register for exact source and evidence.
 
 ## SS-08 — Messaging and notifications
 

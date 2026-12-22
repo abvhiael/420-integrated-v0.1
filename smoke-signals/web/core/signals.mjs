@@ -1,3 +1,4 @@
+import {mountRich,richPreview} from "./rich.mjs";
 const ORIGIN="https://smokesignals.420integrated.org",ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const root=document.getElementById("publishing-content"),status=document.getElementById("publishing-status");
 let epoch=0,busy=false,owner=false,offset=0;
@@ -43,6 +44,7 @@ function card(s,detail=false,selected=0){
   if(detail&&owner&&s.state==="published")section.append(link("Reply to part "+part.number,"#/reply/"+s.id+"/"+part.number));
   a.append(section);
  }
+ if(!detail)richPreview(a,s);
  if(!detail)a.append(link(s.mine?"Open signal or draft":"Open conversation",pathFor(s)));
  return a;
 }
@@ -58,7 +60,7 @@ function editor(s,parentId="",parentPart=0,quoteId=""){
  const f=node("form",undefined,"signal-editor"),heading=node("h2",s?"Edit signal":"Compose signal");f.append(heading);
  const fields=node("div"),areas=[];let seq=0;
  function part(value){const field=node("fieldset"),label=node("label","Signal text"),ta=node("textarea");ta.id="text-"+(++seq);label.htmlFor=ta.id;ta.value=value||"";ta.rows=4;
-  const count=node("output");const update=()=>{const n=Array.from(ta.value).length;count.textContent=n+" / 2000";ta.setCustomValidity(n>2000?"Maximum 2,000 Unicode characters per signal.":"");};
+  const count=node("output");const update=()=>{const n=Array.from(ta.value).length;count.textContent=n+" / 420";ta.setCustomValidity(n>420?"Maximum 420 Unicode characters per signal.":"");};
   ta.addEventListener("input",update);update();field.append(label,ta,count);
   if(!s||s.state!=="published"){field.append(button("Remove part",()=>{if(areas.length<=1)return;const i=areas.findIndex(x=>x.ta===ta);areas.splice(i,1);field.remove();}));}
   fields.append(field);areas.push({ta,field});
@@ -147,6 +149,7 @@ async function render(){
    const s=await api("signals/"+id);if(!currentView(ticket,viewHash))return;if(part&&!s.parts.some(x=>x.number===Number(part)))throw Error("Signal part unavailable");
    root.append(card(s,true,Number(part||0)));
    if(s.mine&&owner){editor(s);actions(s);}
+   await mountRich(root,s,{owner,current:()=>currentView(ticket,viewHash),perform:fn=>void perform(fn,ticket,viewHash),render,message});if(!currentView(ticket,viewHash))return;syncBusy();
    if(s.state==="published")await socialActions(s,ticket,viewHash);if(!currentView(ticket,viewHash))return;
    if(s.state==="published"){
     try{const replies=await api("signals/"+id+"/replies?limit=30");if(!currentView(ticket,viewHash))return;const sec=node("section");sec.append(node("h2","Replies"));for(const r of replies)sec.append(card(r));if(!replies.length)sec.append(node("p","No visible replies yet."));root.append(sec);}

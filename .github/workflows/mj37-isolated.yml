@@ -1,0 +1,113 @@
+name: MJ-3.7 isolated Green Goddess qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  goddess:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 23f028ff8a332daec5e02509585a495b637d9cbf
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Pin candidate and frozen rules
+        run: |
+          test "$(git rev-parse HEAD)" = '23f028ff8a332daec5e02509585a495b637d9cbf'
+          test "$(git hash-object docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json)" = 'd93a159a74e08ced2f2595b3838f1f449df022a3'
+          test "$(git hash-object bong-goggles/web/core/mahjong-hand.js)" = '33b089f0e7e04896e8378802bbe608bb640a003c'
+          test "$(git hash-object services/bong-goggles-account-social/mahjongwall/hand.go)" = '917b5e22f34bfcde68e78a9180224469dbea9de5'
+          mkdir -p qualification/mj3-7
+          printf '%s\n' '{"candidate":"23f028ff8a332daec5e02509585a495b637d9cbf","rulesetBlob":"d93a159a74e08ced2f2595b3838f1f449df022a3","run":"${{ github.run_id }}"}' > qualification/mj3-7/CANDIDATE.json
+          node --version > qualification/mj3-7/TOOLCHAIN.txt
+          go version >> qualification/mj3-7/TOOLCHAIN.txt
+      - name: Qualify Green Goddess JavaScript recognition and actual wins
+        run: |
+          set -o pipefail
+          MJ37_SCORE_TRACE="$PWD/qualification/mj3-7/goddess-score-traces.json" MJ37_HAND_TRACE="$PWD/qualification/mj3-7/goddess-hand-traces.json" node --test bong-goggles/web/test/mahjong-green-goddess.test.js | tee qualification/mj3-7/javascript.tap
+          test "$(wc -c < bong-goggles/web/core/mahjong-score.js)" -le 10240
+      - name: Qualify Go Green Goddess and exact parity
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ37_SCORE_TRACE="$PWD/qualification/mj3-7/goddess-score-traces.json" MJ37_HAND_TRACE="$PWD/qualification/mj3-7/goddess-hand-traces.json" MJ37_SCORE_REPORT="$PWD/qualification/mj3-7/PARITY.json" MJ37_HAND_REPORT="$PWD/qualification/mj3-7/GODDESS-HAND-PARITY.json" go test -count=1 -v -run '^TestGreenGoddess' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-7/go-tests.txt
+      - name: Qualify directly affected JavaScript scoring and hand regressions
+        run: |
+          set -o pipefail
+          MJ34_SCORE_TRACE="$PWD/qualification/mj3-7/score-traces.json" node --test bong-goggles/web/test/mahjong-conventional.test.js | tee qualification/mj3-7/conventional-javascript.tap
+          MJ35_SCORE_TRACE="$PWD/qualification/mj3-7/special-traces.json" MJ35_HAND_TRACE="$PWD/qualification/mj3-7/special-hand-traces.json" node --test bong-goggles/web/test/mahjong-special.test.js | tee qualification/mj3-7/special-javascript.tap
+          MJ33_TRACE="$PWD/qualification/mj3-7/hand-traces.json" node --test bong-goggles/web/test/mahjong-hand.test.js | tee qualification/mj3-7/hand-javascript.tap
+          MJ36_TRACE="$PWD/qualification/mj3-7/cannabis-traces.json" node --test bong-goggles/web/test/mahjong-cannabis.test.js | tee qualification/mj3-7/cannabis-javascript.tap
+      - name: Qualify directly affected Go regressions
+        env:
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+        run: |
+          set -o pipefail
+          MJ34_SCORE_TRACE="$PWD/qualification/mj3-7/score-traces.json" MJ34_SCORE_REPORT="$PWD/qualification/mj3-7/CONVENTIONAL-PARITY.json" go test -count=1 -v -run '^TestConventional' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-7/conventional-go-tests.txt
+          MJ35_SCORE_TRACE="$PWD/qualification/mj3-7/special-traces.json" MJ35_HAND_TRACE="$PWD/qualification/mj3-7/special-hand-traces.json" MJ35_SCORE_REPORT="$PWD/qualification/mj3-7/SPECIAL-PARITY.json" MJ35_HAND_REPORT="$PWD/qualification/mj3-7/SPECIAL-HAND-PARITY.json" go test -count=1 -v -run '^TestSpecial' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-7/special-go-tests.txt
+          MJ33_TRACE="$PWD/qualification/mj3-7/hand-traces.json" MJ33_PARITY_REPORT="$PWD/qualification/mj3-7/HAND-PARITY.json" go test -count=1 -v -run '^TestHand' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-7/hand-go-tests.txt
+          MJ36_TRACE="$PWD/qualification/mj3-7/cannabis-traces.json" MJ36_REPORT="$PWD/qualification/mj3-7/CANNABIS-PARITY.json" go test -count=1 -v -run '^TestCannabis' ./services/bong-goggles-account-social/mahjongwall | tee qualification/mj3-7/cannabis-go-tests.txt
+          gzip -n qualification/mj3-7/*traces.json
+      - name: Produce evidence checksums
+        if: always()
+        run: |
+          cd qualification/mj3-7
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj37-goddess-evidence
+          path: qualification/mj3-7/
+          if-no-files-found: error
+  archive:
+    needs: goddess
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj37-goddess-evidence
+          path: qualification/mj3-7
+      - name: Independently verify evidence
+        working-directory: qualification/mj3-7
+        run: |
+          sha256sum -c SHA256SUMS
+          node -e "const p=require('./PARITY.json'),g=require('./GODDESS-HAND-PARITY.json'),q=require('./CONVENTIONAL-PARITY.json'),s=require('./SPECIAL-PARITY.json'),h=require('./HAND-PARITY.json'),sh=require('./SPECIAL-HAND-PARITY.json'),b=require('./CANNABIS-PARITY.json'),c=require('./CANDIDATE.json');if([p,g,q,s,h,sh,b].some(x=>x.status!=='PASS')||p.identicalScores!==309||g.scenarios!==4||q.identicalScoringCases!==304||s.identicalRecognitionCases!==101||h.scenarios!==16||sh.scenarios!==4||b.scenarios!==6||c.candidate!=='23f028ff8a332daec5e02509585a495b637d9cbf')process.exit(1)"
+          grep -q '# pass 10' javascript.tap
+          grep -q '# pass 50' conventional-javascript.tap
+          grep -q '# pass 105' special-javascript.tap
+          grep -q '# pass 13' hand-javascript.tap
+          grep -q '# pass 7' cannabis-javascript.tap
+          for f in *.tap; do grep -q '# fail 0' "$f"; done
+          for f in *go-tests.txt; do grep -q '^PASS$' "$f"; done
+          gzip -t *traces.json.gz
+      - name: Permanently archive verified evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj3-7
+          git commit -m 'Archive independently verified MJ-3.7 Green Goddess evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj37-isolated-20261222
+          git fetch origin refs/heads/qualification/mj37-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj3-7 && sha256sum -c SHA256SUMS)
+          echo "MJ-3.7 archive commit: $archive_sha"

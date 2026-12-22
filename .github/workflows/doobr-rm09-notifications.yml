@@ -84,7 +84,7 @@ jobs:
           go test ./notifications/runtime -run '^TestRM09' -count=1 -v
       - name: Retained affected outbox and worker contract tests
         run: |
-          python -m unittest -v doobr.storage.tests.test_outbox doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime
+          python -m unittest -v doobr.storage.tests.test_auth doobr.storage.tests.test_outbox doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime
           go test ./notifications/runtime -run '^(TestService|TestConfigValidation|TestHealthIsNonCanonical)' -count=1 -v
           go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

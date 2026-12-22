@@ -1,0 +1,16 @@
+package mahjongwall
+import("encoding/json";"os";"reflect";"testing")
+type goddessCase struct{Name string `json:"name"`;Ctx conventionalContext `json:"ctx"`;Qualifies bool `json:"qualifies"`;Primary string `json:"primary"`;ExtraLimits []string `json:"extraLimits"`;Invalid bool `json:"invalid"`;Result specialRecognition `json:"result"`}
+func TestGreenGoddessScoringParity(t *testing.T){
+ path:=os.Getenv("MJ37_SCORE_TRACE");if path==""{t.Skip("dedicated JS trace required")};raw,e:=os.ReadFile(path);if e!=nil{t.Fatal(e)};var cases []goddessCase;if e=json.Unmarshal(raw,&cases);e!=nil{t.Fatal(e)};if len(cases)!=309{t.Fatal("fixture inventory",len(cases))}
+ n:=0
+ for _,f:=range cases{t.Run(f.Name,func(t *testing.T){s,labels:=recognizeSpecialHands(f.Ctx.context());if !reflect.DeepEqual(s,scoreHand(f.Ctx.context()))||!reflect.DeepEqual(specialRecognition{s,labels},f.Result){t.Fatal("score parity",s,labels,f.Result)}
+ if has(labels,"green-goddess")!=f.Qualifies||(s!=nil&&has(s.MatchedLimits,"green-goddess"))!=f.Qualifies{t.Fatal("identity",s,labels)}
+ if f.Qualifies{n++;if s.Faan!=13||s.Points!=3840||!reflect.DeepEqual(s.Awards,[]string{f.Primary}){t.Fatal("fixed limit",s)};for _,l:=range f.ExtraLimits{if !has(s.MatchedLimits,l){t.Fatal("missing overlap",l)}};var payer *int;want:=[]int{-1920,5760,-1920,-1920};if f.Ctx.Mode!="self"{payer=ptr(0);want=[]int{-3840,3840,0,0}};d,e:=SettleWin(s,1,payer);if e!=nil||!reflect.DeepEqual(d,want){t.Fatal("duplicate or invalid settlement",d,e)}}})}
+ if t.Failed(){return};if out:=os.Getenv("MJ37_SCORE_REPORT");out!=""{b,_:=json.MarshalIndent(map[string]any{"status":"PASS","cases":len(cases),"qualified":n,"identicalScores":len(cases)},"","  ");if e=os.WriteFile(out,append(b,'\n'),0600);e!=nil{t.Fatal(e)}}
+}
+func TestGreenGoddessTransitionParity(t *testing.T){
+ path:=os.Getenv("MJ37_HAND_TRACE");if path==""{t.Skip("dedicated JS trace required")};raw,e:=os.ReadFile(path);if e!=nil{t.Fatal(e)};var traces []handTrace;if e=json.Unmarshal(raw,&traces);e!=nil{t.Fatal(e)};if len(traces)!=4{t.Fatal("trace inventory")};states:=0
+ for _,tr:=range traces{t.Run(tr.Name,func(t *testing.T){s,e:=HandFromFixtureWall(tr.Wall,tr.Dealer,tr.Round,tr.Points);if e!=nil||!reflect.DeepEqual(s,tr.Initial){t.Fatal("initial divergence",e)};states++;for i,step:=range tr.Steps{var n HandState;if step.Cmd!=nil{n,e=ApplyHandCommand(s,*step.Cmd)}else if step.Expire!=nil{n,e=ExpireClaimWindow(s,*step.Expire)}else{t.Fatal("missing operation")};if e!=nil||step.State==nil||!reflect.DeepEqual(n,*step.State){t.Fatal("transition divergence",i,e)};s=n;states++};if s.Phase!="terminal"||s.Result==nil||s.Result.Winner==nil||s.Result.Score==nil||s.Result.Score.Faan!=13||!has(s.Result.Score.MatchedLimits,"green-goddess"){t.Fatal("terminal identity",s.Result)};c,e:=CannabisCollection(s,*s.Result.Winner);if e!=nil||len(c)!=4{t.Fatal("ownership",c,e)};if _,e=ApplyHandCommand(s,HandCommand{Type:"mahjong",Seat:*s.Result.Winner,Rev:ptr(s.Rev)});e==nil{t.Fatal("duplicate settlement")}})}
+ if t.Failed(){return};if out:=os.Getenv("MJ37_HAND_REPORT");out!=""{b,_:=json.MarshalIndent(map[string]any{"status":"PASS","scenarios":len(traces),"identicalStates":states},"","  ");if e=os.WriteFile(out,append(b,'\n'),0600);e!=nil{t.Fatal(e)}}
+}

@@ -50,7 +50,9 @@ func evaluateScore(c scoreContext,matched map[string]bool)*Score{
  limit:=func(id string){matched[id]=true;limits[id]=true;add(2,[]award{{id,13}})}
  exclusive:=func(id string){matched[id]=true;add(1,append([]award{{id,10}},event...))}
  if c.opening&&c.mode=="self"&&c.seatWind=="east"&&len(c.melds)==0&&c.kongChain==0{limit("heavenly-hand")};if c.earthly&&c.mode=="discard"&&c.seatWind!="east"&&len(c.melds)==0&&c.kongChain==0{limit("earthly-hand")}
- if intAll(allOrd,func(i int)bool{return suit(i)==1})&&containsAll(b,cannabis){limit("green-goddess")}
+ // Only the frozen winning methods and shapes qualify; declared tiles count.
+ greenShape:=false;for _,sh:=range options{if sh.kind=="standard"||sh.kind=="seven-pairs"{greenShape=true;break}}
+ if (c.mode=="self"||c.mode=="discard")&&greenShape&&intAll(allOrd,func(i int)bool{return suit(i)==1})&&containsAll(b,cannabis){limit("green-goddess")}
  if intAll(allOrd,isHonour){exclusive("all-honours")};if intAll(allOrd,isTerminal){exclusive("all-terminals")}
  if len(c.melds)==4{ok:=true;for _,m:=range c.melds{if len(m.IDs)!=4{ok=false}};if ok{limit("four-kongs")}}
  if len(c.melds)==0&&len(suits)==1&&!hasHon{pre:=[]string{};for _,id:=range c.hand{if id!=c.winningID{pre=append(pre,id)}};counts,_:=countFaces(pre);start:=0;for s:=range suits{start=s*9};ok:=true;for i,n:=range []int{3,1,1,1,1,1,1,1,3}{if counts[start+i]!=n{ok=false}};if ok{exclusive("nine-gates")}}
@@ -74,6 +76,7 @@ func evaluateScore(c scoreContext,matched map[string]bool)*Score{
   noTrad:=true;for x:=range b{if traditional[x]{noTrad=false}};if noTrad{aw=append(aw,award{"no-traditional-bonuses",1})};for _,x:=range cannabis{if b[x]{aw=append(aw,award{"cannabis-bonus",1})}};add(0,aw)
  }
  sort.SliceStable(wins,func(i,j int)bool{a,b:=wins[i],wins[j];if a.score.Faan!=b.score.Faan{return a.score.Faan>b.score.Faan};if a.category!=b.category{return a.category>b.category};ak,bk:=strings.Join(a.score.Awards,","),strings.Join(b.score.Awards,",");if ak!=bk{return ak<bk};return a.decomposition<b.decomposition})
+ // Preserve every fixed-limit identity without adding another settlement.
  if len(wins)==0{return nil};s:=wins[0].score;s.MatchedLimits=[]string{};for l:=range limits{s.MatchedLimits=append(s.MatchedLimits,l)};sort.Strings(s.MatchedLimits);return &s
 }
 // Keep the settlement result stable; expose matched catalogue labels separately.

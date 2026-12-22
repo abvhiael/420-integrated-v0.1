@@ -1,6 +1,6 @@
 {
   "phase": "SS-12",
-  "status": "four qualification jobs passed; no operational deployment or live campaign invitation acceptance claimed",
+  "status": "five repository qualification jobs passed; operational activation remains gated",
   "encoding": "base64 of original GitHub Actions zip bytes",
   "artifacts": [
     {
@@ -30,6 +30,15 @@
       "file": "ss12-collaboration.zip.b64",
       "source": "568c6698f7abc5d5cee0e3805ff4b6fa5dcb69e2",
       "decodedSHA256": "2b7be44743f7050fcd155f40519afe4bd6e40976f5bf3d50d79a9a42a8882a90"
+    },
+    {
+      "artifactId": "17600609269",
+      "runId": "51187824266",
+      "file": "ss12-sponsor-invitation.zip.b64",
+      "source": "c9841d0f02e125855d9c2bc92b324946aa01edaa",
+      "decodedSHA256": "e06db8575e5afc1715f03a6f4df28bc22eaed8015eb2c74cc7c10a0bad042abd",
+      "decodedBytes": 2085,
+      "internalChecksums": 4
     }
   ]
 }

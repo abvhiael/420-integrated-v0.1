@@ -33,7 +33,8 @@ while queue:
         queue.append(p.parent/imp)
 (TARGET/"foundry.toml").write_text('[profile.default]\nsrc="contracts/src"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
 def run(*args):
-    p=subprocess.run(args,check=True,capture_output=True,text=True)
+    p=subprocess.run(args,capture_output=True,text=True)
+    if p.returncode:raise RuntimeError("disposable deployment command failed: "+str(args)+"\n"+p.stdout+"\n"+p.stderr)
     return p.stdout.strip()
 def rpc(*args): return json.loads(run("cast","rpc","--rpc-url",RPC,*args))
 accounts=rpc("eth_accounts")

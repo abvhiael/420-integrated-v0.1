@@ -270,7 +270,7 @@ class Database(rm05.RM05):
         self.assertEqual(self.call("/private/v1/cases/approve","SAFETY",dict(case_id=self.case,event_id=rm05.uid(),expected_revision=1),HTTP_X_CSRF_TOKEN="")[0],403)
         self.assertEqual(self.row(),(("PENDING",1),0))
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
-            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),19)
+            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),20)
 
     def test_rm10_recover_committed_decision_and_requester_revocation(self):
         self.propose("SAFETY_HOLD")
@@ -315,4 +315,4 @@ class Database(rm05.RM05):
         self.assertEqual(self.casecall("approve","SAFETY",expected_revision=1)[0],200)
         self.assertEqual(self.row(),(("APPROVED",2),1))
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
-            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),19)
+            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),20)

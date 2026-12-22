@@ -19,8 +19,10 @@ import (
  "time"
 )
 
-func TestRM09CanonicalPostgresAndProvider(t *testing.T){
- if os.Getenv("RM05_ADMIN_DSN")==""{t.Skip("isolated certificate-verified PostgreSQL required")}
+func TestRM09CanonicalPostgresAndProvider(t *testing.T){runDOOBrCanonicalPostgresAndProvider(t,false)}
+func TestRM15UnifiedNotifications(t *testing.T){runDOOBrCanonicalPostgresAndProvider(t,true)}
+func runDOOBrCanonicalPostgresAndProvider(t *testing.T,unified bool){
+ if os.Getenv("RM05_ADMIN_DSN")==""{if unified{t.Fatal("isolated certificate-verified PostgreSQL required")};t.Skip("isolated certificate-verified PostgreSQL required")}
  tenant:="00112233-4455-4677-8899-aabbccddeeff"
  cred,authorityCred,providerCred:=strings.Repeat("a",32),strings.Repeat("b",32),strings.Repeat("c",32)
  pub,priv,_:=ed25519.GenerateKey(nil); receiptPub,receiptPriv,_:=ed25519.GenerateKey(nil)
@@ -59,10 +61,13 @@ func TestRM09CanonicalPostgresAndProvider(t *testing.T){
  w=httptest.NewRecorder();service.Handler().ServeHTTP(w,req);if w.Code!=403{t.Fatal("unauthenticated gate",w.Code)}
  server:=httptest.NewTLSServer(service.Handler());defer server.Close()
  dir:=t.TempDir();cert:=filepath.Join(dir,"cert.pem");key:=filepath.Join(dir,"key")
- if e=os.WriteFile(cert,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:server.Certificate().Raw}),0600);e!=nil{t.Fatal(e)}
+ trust:=pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:server.Certificate().Raw})
+ if unified {b,e:=os.ReadFile(os.Getenv("RM15_COMPLIANCE_CERT"));if e!=nil{t.Fatal(e)};trust=append(trust,b...)}
+ if e=os.WriteFile(cert,trust,0600);e!=nil{t.Fatal(e)}
  if e=os.WriteFile(key,receiptPub,0600);e!=nil{t.Fatal(e)}
  prefix:="doobr.storage.tests.test_rm09_notifications.Database."
  cmd:=exec.Command("python","-m","unittest","-v",prefix+"test_rm09_signed_ack_retry_and_restart",prefix+"test_rm09_lease_expiry_and_recovery",prefix+"test_rm09_revocation_and_replay",prefix+"test_rm09_real_go_wire")
+ if unified {cmd=exec.Command("python","-m","unittest","-v","doobr.storage.tests.test_rm15_unified.Unified.test_same_tenant_lifecycle_and_recovery")}
  cmd.Dir="../..";cmd.Env=append(os.Environ(),"SSL_CERT_FILE="+cert,"RM09_ENDPOINT="+server.URL+"/v1/doobr/communications","RM09_RECEIPT_KEY="+key,"RM09_TENANT="+tenant,"RM09_TOKEN="+cred)
  output,e:=cmd.CombinedOutput();t.Log(string(output));if e!=nil{t.Fatal(e)}
  mu.Lock();defer mu.Unlock()

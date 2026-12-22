@@ -1,0 +1,9 @@
+2026-12-22T06:45:14.1866226Z go: downloading github.com/lib/pq v1.12.0
+2026-12-22T06:45:25.5708622Z === RUN   TestRM15DOOBrActualAccountIntrospection
+2026-12-22T06:45:25.7915075Z     rm15_doobr_account_integration_test.go:74: RM15_ACCOUNT_ACTIVE_PASS
+2026-12-22T06:45:25.7915587Z         
+2026-12-22T06:45:25.8864700Z     rm15_doobr_account_integration_test.go:74: RM15_ACCOUNT_REVOKED_PASS
+2026-12-22T06:45:25.8865257Z         
+2026-12-22T06:45:25.8869147Z --- PASS: TestRM15DOOBrActualAccountIntrospection (0.32s)
+2026-12-22T06:45:25.8869572Z PASS
+2026-12-22T06:45:25.8874140Z ok  	github.com/420integrated/420-integrated/services/420id	0.320s

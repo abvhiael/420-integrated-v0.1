@@ -1,0 +1,1312 @@
+{
+  "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
+  "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
+  "scope": "repository-local technical candidate; no operational certification",
+  "pins": [
+    {
+      "path": "config/420travel-genesis.json",
+      "git_blob": "54725a1d32c5d0fc3b898f4864a0c30665fd598f",
+      "sha256": "9c9dd434dbb2b56f3b26b7c42f9f25c4b06f658aace52a85abd2aa03152ca6e1"
+    },
+    {
+      "path": "config/genesis-applications.json",
+      "git_blob": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "sha256": "3037b0c85d3802f403288f6da956cf55a996a3e194abe33b8c0af243dedb217d"
+    },
+    {
+      "path": "config/genesis-consumer-services.json",
+      "git_blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "sha256": "0f0cb9604280bca3e0dfffb710e6eb49ad30ea57c6a56f4cb251964ccca4db29"
+    },
+    {
+      "path": "contracts/foundry.toml",
+      "git_blob": "9fa5356e6595a751033cbacd83eef541d3c7d4ff",
+      "sha256": "7998cf0663907daced5812fbef76484e4d2dc1ca7df24c847f6c2ea3119d7d04"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "git_blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "sha256": "22eef7a584eb2054adcbfbd625b50560a9f3ca31b50c30b43ecdee9aa993b7fb"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "git_blob": "d585159f3ad3238c06e7d0f80cc7407194c4aa31",
+      "sha256": "eedabfd49d160e62ee0be7c9b732c247361bdab525474db558ac94ffee4164ea"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationPolicyRegistry420.sol",
+      "git_blob": "8ab2c1836b50031b8a11ca7d7632015a8f7966f7",
+      "sha256": "db66c0958877718808e666f06dabb34720e67e22b34c777cbf6db581f4eb0a28"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRouter420.sol",
+      "git_blob": "f4b8cef877207941e694cc1a81c622de7a3c44ba",
+      "sha256": "79fed4a96c3c4abf66d806e0abdd1370b3354addb8cad041b1e2fa896175b17f"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRulingRegistry420.sol",
+      "git_blob": "bfc05578e222952cf485505826d59f2f15a887a5",
+      "sha256": "6fe6c9b34714baabc553a99a31dc2c11ca376672e8d2402782869f25786a4b8b"
+    },
+    {
+      "path": "contracts/src/interfaces/I420System.sol",
+      "git_blob": "5a2edcdc707a3736db47ae8207292bbc32798d48",
+      "sha256": "02e1ef2bec417289bc13c53c3c7453b132442be6932162683099c301f624ed02"
+    },
+    {
+      "path": "contracts/src/interfaces/ICanonicalSettlement420.sol",
+      "git_blob": "ecd1f1eedaa2e8df555c42d11fa76d1a385ea697",
+      "sha256": "8be91afa3a93d112b16eb3b371f08603f1d901ba82743f08e0e50d7556ca9438"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/Errors420.sol",
+      "git_blob": "6eea3a73baa8455e82060e1d242d6e3dd8096a75",
+      "sha256": "479835a682c6c1e024289859a34382921dba25720cd3a6a262046aaa250015fc"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IAssetCapabilities420.sol",
+      "git_blob": "672c4ed914a97615f7ef2eea1e3204a033cb78f2",
+      "sha256": "508757a667c314a764d76867c6efb22c301c723fabc6c1017d27bc6dcc4ef45b"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICanonicalAssetRegistry420.sol",
+      "git_blob": "eb479b0a34f8e3123b5534efbf92558e805a941f",
+      "sha256": "ff02d22d74d84fe77afcdc3c74a1b6cb4bdab7db0fb80e35d81cc2e7dcf05b8f"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol",
+      "git_blob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb",
+      "sha256": "0731b19a560a63242e2afeb177eb3c8e1f2ace8abd3612abc0b0eb50a6910431"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IChainContext420.sol",
+      "git_blob": "6957b819f3044b210ebfb1d2996a1a3cbaadd62d",
+      "sha256": "f71689bcae6f910e8a667b469eccff0dbe45edde389b190bfc00e61f30bf5b91"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IFeeQuote420.sol",
+      "git_blob": "354f04d279afe496ee39e154789e13aa3ee3803f",
+      "sha256": "5724d3ff0a6acd3a7ecb62f924c7a945af87b0025efb115abfaebf5762796bc9"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IGenesisInitializable420.sol",
+      "git_blob": "ab78f42c30fa13eab7b68f3e6fbea07b2220299b",
+      "sha256": "b493ed9ecc50098c84f079e92ca76f2094ea60f9218abfeefcbb311b9c15f054"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IGenesisResident420.sol",
+      "git_blob": "4b16d2915d2f183e39a1de56dfb39600c752e212",
+      "sha256": "49a6c8d727616245a634d3e8eaba15fb50a08bfefb26f8fd2070d57db935de1b"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IGovernanceAuthority420.sol",
+      "git_blob": "baa8cf11b2a670281e99699c12bf483a9b24f727",
+      "sha256": "fb8b0c98dca9baac75134667df594578b419362a2981aaba9572fa69d909337c"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IMetadataCommitment420.sol",
+      "git_blob": "934f30843426a09d2986899741f8dc2fc2e18621",
+      "sha256": "26b9e62ec5c5883ad00bf31ba7665dec384226709b1084930886924a0a02edd5"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IPauseRegistry420.sol",
+      "git_blob": "7c04463e4a524b54bf2f835804afc88b030eb828",
+      "sha256": "07550b8e7f023c22243afd3dec40e53809129732068641fdfe1167071d6302e4"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+      "git_blob": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db",
+      "sha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IReplayConsumer420.sol",
+      "git_blob": "1dee1850bb0d9fffd65b9f02efc48602691e1b7f",
+      "sha256": "9877ffaf326f154e42d0d20a2f0c68cfd8bca2bd1253eb4d04356f0b7d1bc039"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IReplayProtection420.sol",
+      "git_blob": "a6337df8b89117e4ee629d4b72bfcc349e51d395",
+      "sha256": "abf217f10727a13f6e146376cae7148e26aaff4e11b1085cf6107ca5026c5553"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IRiskLimits420.sol",
+      "git_blob": "d9abe9c424db06c82fab9ab348fa9a07aa45d005",
+      "sha256": "10120c6a8973925fc8ba84aaac43a40dfcbee337dbe0c7f5e3a004763f6fe513"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ISettlementHealth420.sol",
+      "git_blob": "a0d561a85663918b05389f0fb8eafab2985592e5",
+      "sha256": "3325cadd0c2ed2a3693e745c2797b2b00dd83e6bec927f2e3e34ec71b7eade32"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ISystemSafety420.sol",
+      "git_blob": "6e05c25a8c702b94484c3e66cc2ee0dc19d7763a",
+      "sha256": "024b381723c4dea1a0497faad8582e59df23e76d54670d346dc8d3ebee28b0dc"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/Types420.sol",
+      "git_blob": "b9c4578b0fd0029c913dcd890b8d498c4ee357db",
+      "sha256": "bee557da20b6ab622fc2e9cb779c27bb9efecfb9f7bc5d73f646446bab17f5ff"
+    },
+    {
+      "path": "contracts/src/libraries/AppDependencyIds420.sol",
+      "git_blob": "5e3b665ce25427b23ef5d9cf6dfc2d24a35bed0e",
+      "sha256": "46121c1765eff2189adbdc68686cd2d2c83cc7a43f0accd42a80dd83d517b453"
+    },
+    {
+      "path": "contracts/src/libraries/GenesisInterfaceIds420.sol",
+      "git_blob": "4ce94439faaf6a66aa72772b5caa415f85150e4e",
+      "sha256": "5852c9dad4cba27257c54bcc02325d2833b853953027e55c1bbc4cb5207d4263"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "git_blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+      "sha256": "7f53fb5effa3c3b4371cec1f3cd331e584c6564fd1cbf66a858950b4937890b0"
+    },
+    {
+      "path": "contracts/src/pay/CanonicalPayQuote420.sol",
+      "git_blob": "5490378c525281808d35d079a2afbc4d08a1fc1b",
+      "sha256": "7569e7930e793458b23a8565fb5d40c256b58b82788342e16b5edd3e21ac4523"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "git_blob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "sha256": "9ffdc432b67a56407a4c3a5b2bfcdcf0c102d242260c19622f89e3fb069baaa7"
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "git_blob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "sha256": "27bebe12c562f9aaacca13905b7a17e0bd6013f8292a481667506f28f6b97dd0"
+    },
+    {
+      "path": "contracts/src/pay/PayIds420.sol",
+      "git_blob": "e2f57982cbfddf9cf39ad2be38e5e5262791ddf9",
+      "sha256": "dcacc3fcb0affbc4daeb7d193a4d48fea28f975fe6a528e66cf20c4685075cdd"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "git_blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "sha256": "1f8dc26f75d61f92921db88417f2874dd042451b50958b56a8f2a3277680a134"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "git_blob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "sha256": "aa5a7fc6b10da9226bf96a9f798232811d9a012e03822fdad978f7c504b8a3ab"
+    },
+    {
+      "path": "contracts/src/pay/ReplayDomainIds420.sol",
+      "git_blob": "0f65b4bf07f1f405d4c72e5e2af2c90f4abca3bb",
+      "sha256": "9f53be01c8ee953ea67cad269a09dc14b5497f97a90e5317604f0ac147c55294"
+    },
+    {
+      "path": "contracts/src/pay/SettlementRouter420.sol",
+      "git_blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "sha256": "8d6cb38647bb555c0d585f293adbd0d6256da359d8fb00ee9e8c1a697c9bba6e"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationIds420.sol",
+      "git_blob": "90266268f64464dbe826ad4a2d7f067224992693",
+      "sha256": "5a7c4b05901c16194fc84c5f279ef2ea22e81a537516ccd156fe5e6f7feecdd3"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "git_blob": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13",
+      "sha256": "17bb9b0bfbe3abd61b866113f88de6af265288e7ef564bdd75b26bdb5fd50380"
+    },
+    {
+      "path": "contracts/src/swap/SwapIds420.sol",
+      "git_blob": "db6ad7ca72a83dcf0f87f47772010849dbe918c0",
+      "sha256": "8505aff61c0adefcf71bcaa19efacf85a7a0c582ea3599463a2badfc0f7f2a71"
+    },
+    {
+      "path": "contracts/src/system/GenesisResidentAccess420.sol",
+      "git_blob": "82013ad0e8d08ad310b02e569e5c4bc5a367da7c",
+      "sha256": "d89d47b0235e04204421241252fd94821c2e4583abf64239a4ce0dab1848de01"
+    },
+    {
+      "path": "contracts/src/system/SystemAccess.sol",
+      "git_blob": "7d9224b629d5d7049810966743eed43df675f64d",
+      "sha256": "22cbbfabb8ecef4cae12d5617968996a00ae223988f1a55f1265886f1aa56223"
+    },
+    {
+      "path": "contracts/test/DevelopmentCompensationVault420.t.sol",
+      "git_blob": "ab2167474bc12cd4e0fc08bd638c8793f0f1d3c2",
+      "sha256": "e983ed8667de90f460f907ed0f9dddef39526aa3362b0bc28e24f7933c034e0d"
+    },
+    {
+      "path": "contracts/test/helpers/GenesisMocks420.sol",
+      "git_blob": "26604c60c87ee0e6f6ee06a4dffd280d2fd602cd",
+      "sha256": "2ac3e980d82c042f80721d6c0d6f3c0ff2432ba6001baedbc2004e50c41eeba1"
+    },
+    {
+      "path": "docs/doobr/openapi-v1.yaml",
+      "git_blob": "15b682224cefc196561e549b8dc0206c92cbf4a6",
+      "sha256": "3192c0270719eae5e730d59c926955faaa9a5114a7a375704c316a48097c6d80"
+    },
+    {
+      "path": "doobr/admission.py",
+      "git_blob": "f4bac956cff66dd04dd4ca3cef66c31ff079915a",
+      "sha256": "9941551c99c2a3b09f68369bbc1d61883c81e35994a9646787d1ee43c639efb0"
+    },
+    {
+      "path": "doobr/audit_verify.py",
+      "git_blob": "ad77ccf976ac90b1362935527232a86801c3637b",
+      "sha256": "ea7605659ebd52fa85840b6efbe06675c61a3f4022b7421615f20ba2d5924601"
+    },
+    {
+      "path": "doobr/auth.py",
+      "git_blob": "6bdc55560d14cdd40bd7d2a8f5d7e476cf7fa562",
+      "sha256": "fc519252bfacf052e850f2af5ca5e8a8b75b184f36b5a5ee8a262e0645403fbc"
+    },
+    {
+      "path": "doobr/authority_clients.py",
+      "git_blob": "34c9e49d25e7f5a9c00f0f92cd61ae5636f73579",
+      "sha256": "3ca55fb514eeab876bd0cb352342a1e0b658711bed469bd07e21afa36efe2f62"
+    },
+    {
+      "path": "doobr/canonical_composition.py",
+      "git_blob": "f4983337e534a2f249f097b1cc501fd778d00711",
+      "sha256": "9602efb04663fcc6d4faabb20e359e43abf868e6cca228338023796e90d19641"
+    },
+    {
+      "path": "doobr/canonical_identity_clients.py",
+      "git_blob": "7b982456c8540c1176c12b591e3d08de87faf017",
+      "sha256": "2fe9a80aeb2effd390d2659f94932c491f2fd80a349db1ff51591bcebebf73bb"
+    },
+    {
+      "path": "doobr/canonical_routing.py",
+      "git_blob": "bf6c04e006b99273b24a8b7d8cd262f6b994c250",
+      "sha256": "7e46f74fa85a0080324acfa7f6a4b3d999e62603385e3f29ac7c44de8800232a"
+    },
+    {
+      "path": "doobr/client_dashboard.py",
+      "git_blob": "12d59cc9a4bbd455ad1b406ca89455bbcef00f9e",
+      "sha256": "d15d0f3722fc04dc8af3686c9bb6a5da2ceb2f346f34f5b482b098d6ba3ce4c2"
+    },
+    {
+      "path": "doobr/compliance_discovery_adapter.py",
+      "git_blob": "1ed059972c3468c18c9fd1e1b23c5c6bc3bbac8e",
+      "sha256": "e6c6e49b13701066fe023cb13c2de9776c713d531c981a683a48043b4af0a4be"
+    },
+    {
+      "path": "doobr/compliance_policy.py",
+      "git_blob": "5ef82fd20aac7ae08788071516f1180b705a188e",
+      "sha256": "5f87aa3677fda8507263252c96d98a615c50660e9b593f351b705297d9734b5e"
+    },
+    {
+      "path": "doobr/console_cases.py",
+      "git_blob": "d4b47a3a8a4ba868f51d8307baa495050c5b2b64",
+      "sha256": "28b15202ffec4bd98ebe6e576a7edb7db58f36ffb851f5d8b66917ef312af9a5"
+    },
+    {
+      "path": "doobr/consumer_view.py",
+      "git_blob": "34b47da9727a85ff24de90811887fe8617cc56d0",
+      "sha256": "b435858e3c6e048c6840f7ab8ebd401df848bd71884c443510ff984bae1bf614"
+    },
+    {
+      "path": "doobr/courier.py",
+      "git_blob": "b5e56adce1d9b146404a7ccd22da63de75aced50",
+      "sha256": "50746597e30ac283da2e98d48d0fe601f41cb015cbdf22cc986ed260dfa219e5"
+    },
+    {
+      "path": "doobr/courier_journey.py",
+      "git_blob": "878d685ef7ccb5bd5442d0d39e8113497829fe73",
+      "sha256": "dc44b84f26fe2a7ccd5be60e8814b9cd3ca64987094f6008b707c77f1b50db3c"
+    },
+    {
+      "path": "doobr/courier_view.py",
+      "git_blob": "b9f79efffe09645f212918dc67f7dac2d8eff281",
+      "sha256": "c2f8355df1f6607b0a3b9f9d3d7ca792cffd5fdb757877dfdfb24d416ab3717c"
+    },
+    {
+      "path": "doobr/custody.py",
+      "git_blob": "97f4e6bf483a1dd150894ccadbd5cb5451c67755",
+      "sha256": "269b787e291341402d36f32e1057b8d81c76866c50c430f37f6bad3dfafe9b52"
+    },
+    {
+      "path": "doobr/delivery_commitment.py",
+      "git_blob": "e24fb7c9b8079312c30d2fb71a960aa253463e5d",
+      "sha256": "d0ab618be9b2c63baf532de2cfa4b8ea1eb66b5c83fd285937eb46873179b13a"
+    },
+    {
+      "path": "doobr/dispatch.py",
+      "git_blob": "f5b3473edce2fcabe03c847b607ef7bd0786506d",
+      "sha256": "c1626c1ed4b7da69976a3d1fcac952285c515bc5caba5e88edd19ae87af33ff4"
+    },
+    {
+      "path": "doobr/financial_authority.py",
+      "git_blob": "14345d25ffd1e6c57ffc040c80cc867a7113bb90",
+      "sha256": "f9a4f294980de4185e1a31a7f6e242f9e1ea3e9ffbf08e29e8538ebd8fdafb49"
+    },
+    {
+      "path": "doobr/healthcheck.py",
+      "git_blob": "5034bdabc1711bd55d7f592560deeecf3808dcdc",
+      "sha256": "f529de9f9c560ed59f18720846c3b8a5e0e55d5a7dadaf53334048657fce80ab"
+    },
+    {
+      "path": "doobr/lifecycle_integrity.py",
+      "git_blob": "6155b364709267008acedc3c8d91d450934f72ed",
+      "sha256": "4652de4cc3a3dc53dbf0d087cd958598e6cd0878aae27c9f2ff84639962c4aae"
+    },
+    {
+      "path": "doobr/mobile_native.py",
+      "git_blob": "164e843c48f6c1dc33923eb2ddcabe27b29ee8fe",
+      "sha256": "b3dfc3cc7ea3541b47a9455829d64ce07a9cdbf268434b52316aa48149fec923"
+    },
+    {
+      "path": "doobr/mobile_offline.py",
+      "git_blob": "20ecffe35822f9c930ee2e12d242362ac89add59",
+      "sha256": "90c604955743f7e3d3da3cb986f36335ef43b0c804d2622fb12fa57eac2a7708"
+    },
+    {
+      "path": "doobr/mobile_push.py",
+      "git_blob": "f47fd6b6656d3317ebe0e60ee74738354b316d01",
+      "sha256": "b7c2a05c2d138e30b1c4e11ef7f43dc4e535d6fbb6daffaacbbaa5b6f8c14f45"
+    },
+    {
+      "path": "doobr/mobile_replay_api.py",
+      "git_blob": "f08887ab627d8ff3fef2f432b3135bb9db0b5b81",
+      "sha256": "75f9276b10a8b0d3fc250e63e92c2c0d5546d30f07178723dcec23981b896f6a"
+    },
+    {
+      "path": "doobr/mobile_replay_http.py",
+      "git_blob": "869dc35fe743aa281c2036e1edfc46127217e398",
+      "sha256": "3037b34ec723ae189f3e79d089b86712de7d720b8f93ce46eb9ca6fb96a744e5"
+    },
+    {
+      "path": "doobr/mobile_replay_storage.py",
+      "git_blob": "2c216a5f193d14e22367648192e2bbe2d6f9787f",
+      "sha256": "936e2f862e744c820b6250ac0d333eb7e690778b99c9be3c9b19488094e9ea7b"
+    },
+    {
+      "path": "doobr/mobile_security.py",
+      "git_blob": "5e6db065b10a00076f2a055cbe83356742401e17",
+      "sha256": "129c63f56b5e5bf90baccf28ef325b672664b46ae06dcaceeb47bff43b739850"
+    },
+    {
+      "path": "doobr/mobile_staging_identity.py",
+      "git_blob": "7014b514359d7d65e4465552cf4887a02748b8aa",
+      "sha256": "18a1985e6de747e13c030e30ba9d6c4323ac261f3de04d352c162856aa8849a9"
+    },
+    {
+      "path": "doobr/mobile_staging_ingress.py",
+      "git_blob": "9d246797daddf89bbb6e88cb2071634fc100dfb0",
+      "sha256": "318c1e4ee1b1b13ed01d37aede88be3b5159aac384daeec9c63d97b663965694"
+    },
+    {
+      "path": "doobr/navigation.py",
+      "git_blob": "ee7629d2c491737de7dcbf163e0ae748b34b8aa2",
+      "sha256": "ebc61b7e5e4ce394a012b117d4faca9631ebe82f8fb8d5925b70f7e01ba00cb9"
+    },
+    {
+      "path": "doobr/notifications_adapter.py",
+      "git_blob": "eee16235ab1c5115c7f5f630f272d91956f0b3f0",
+      "sha256": "3251ff135d64217312937f0594646d230e20e6fd31975567c2c4aef168bb2a83"
+    },
+    {
+      "path": "doobr/opaque_reference.py",
+      "git_blob": "e5a7801a7cc525fd3e0cec90719bb5be191a73d1",
+      "sha256": "12fefc204d74ad9b53e5bda45edf42cf6a5e135363bdc3c3c093e99a18d3913d"
+    },
+    {
+      "path": "doobr/operations.py",
+      "git_blob": "645a0b107d615d08a4e79add430737e1ffa3675d",
+      "sha256": "7736f090537f1850496a7b6802dd6f0e50c7484593b80e6562bdde40447855bd"
+    },
+    {
+      "path": "doobr/ops/Dockerfile",
+      "git_blob": "cd8acb9744390eb1b2952585469c6aaf21dd1ac3",
+      "sha256": "052fa7db126c10b1679bc26482297141d56002d3dd353ffab0f0d7b906d430a4"
+    },
+    {
+      "path": "doobr/ops/alerts.yml",
+      "git_blob": "3433b81ab034fb1d5420b3ac64a77472245e7ec1",
+      "sha256": "9d244f30cee07fbe71fd1092e8b036ee11a403cc47e95662e8e308037d46fabd"
+    },
+    {
+      "path": "doobr/ops/backup_encrypted.sh",
+      "git_blob": "5461d094ac6ae5adb7febb9e85dcc5863f197c9c",
+      "sha256": "1184613f90699e1fec2f655acb3ac76f34126f0f849214933e951c029fafd1b1"
+    },
+    {
+      "path": "doobr/ops/base-image.lock",
+      "git_blob": "3c7ef05710acae470d209954febd183e61fefb83",
+      "sha256": "7639d4aed367358867435811cea95b04b1ca5468f361f06eabd756405331eeff"
+    },
+    {
+      "path": "doobr/ops/collect_metrics.sh",
+      "git_blob": "569e0e49aa75f1f348759789eaf745ee2896b793",
+      "sha256": "d3a5da73cac6e487e2b76c80592d4ad3a95191f0afb7a91ba27108796cf057ce"
+    },
+    {
+      "path": "doobr/ops/compose.yml",
+      "git_blob": "2f7b3b3debe4781271d1b5a3ebfb81b0c58feaae",
+      "sha256": "d99a1293136958393fbb3bd03eb5d8a403c12e91cb2f08096ebc694281c2ae46"
+    },
+    {
+      "path": "doobr/ops/package_context.py",
+      "git_blob": "f3d223c71aa3c6aea58240289f4f7b163cb6b94c",
+      "sha256": "60769d7b9b31ee3b288cb16e7a2d32ee96aa58214da6899fab92c45e0edf00be"
+    },
+    {
+      "path": "doobr/ops/requirements.lock",
+      "git_blob": "84190757fe69b7ca1268908fa48597b28f8693e9",
+      "sha256": "e44433b559354e5eacd4e53457e08ef674b18d5d1ace47f694174b6a234cae7d"
+    },
+    {
+      "path": "doobr/ops/restore_isolated.sh",
+      "git_blob": "5aa5a277af1ef627912cc69d070197e90e7a3624",
+      "sha256": "05e1b6f8647b964149a95d3b2541e94ec5834f272c34ad272956158e335a0f14"
+    },
+    {
+      "path": "doobr/ops/rm14-android-inventory.gradle",
+      "git_blob": "0400a4e0cb3371631553e2b7dce2e36cc5258f54",
+      "sha256": "24ef3d373236676a67543ffb0b7c4c5a5bdc4213f0024b140f4a5a700e93d429"
+    },
+    {
+      "path": "doobr/ops/rm14-osv-maven.py",
+      "git_blob": "0ce8f63bb90f12e02bb6083df3eee2e5c8fa2862",
+      "sha256": "5ef5d5c9e6ae4f3b8a364d81bd4a9b8a98ca3a84b2bd598a2bda859c204ca3a9"
+    },
+    {
+      "path": "doobr/ops/rm15_chain_stage.py",
+      "git_blob": "39b5cc7e0c3cc13a8576a189ca926db1347c55f8",
+      "sha256": "3b688b1385cc8d47b6c6188c71efce4bb9a8db36f367b98d104035e55a45ca8e"
+    },
+    {
+      "path": "doobr/ops/rm15_freeze.py",
+      "git_blob": "5a548b2f2a557fc306932864e2feac61d1c0a1a8",
+      "sha256": "4d234908829e6a8261c60e9dcfbebecb46ac0ebec5891891b30660482dafadad"
+    },
+    {
+      "path": "doobr/order_commands.py",
+      "git_blob": "a79c62b793304ec2a00ee9f2b4a2c34528992232",
+      "sha256": "8de94653edb0ba55db5aeee3c3d4868c245daac69703ede0b3b8723507b0b443"
+    },
+    {
+      "path": "doobr/outbox.py",
+      "git_blob": "d958a2b3df218ffbb08c006b8908b47d3bd3d65d",
+      "sha256": "8aebe2ffe7fde1fd081300aa98c71cdbf9bc30e9eb9d907b77b949b7714f7ba1"
+    },
+    {
+      "path": "doobr/pay_receipt_adapter.py",
+      "git_blob": "d0d7a0f751a4dcb58dfb7dbb82528c299e5547d5",
+      "sha256": "016ec2cb4845203b32cc93dc3b92741d0d807c48e791f2369db53df4fcf1a116"
+    },
+    {
+      "path": "doobr/payment_conservation.py",
+      "git_blob": "9d626a3a9d15a5c6a0b21be5ac02cd03ac48e184",
+      "sha256": "f07f4edef1f8f33b4b64128d56e69b2a8e3e70e7158e160829e5f8dbffe2cb18"
+    },
+    {
+      "path": "doobr/presence_service.py",
+      "git_blob": "01e7a6086de0216f2046ea89af1908619db77f81",
+      "sha256": "e18f55349ad52bdd8f3b68a4ea9092c8b1171892125a6217c4e9bd89d2d6bcbc"
+    },
+    {
+      "path": "doobr/privacy_retention.py",
+      "git_blob": "b16b64d6e47e4183d7e0701e9bf0442d133276f4",
+      "sha256": "8260b85e2f2f241074ff819bd4c889785627900226f7cc721b2ffde74a364e95"
+    },
+    {
+      "path": "doobr/private_api.py",
+      "git_blob": "1949a16afe9877a97023ee32b54b0dce54ad05a4",
+      "sha256": "f13f95e497e9c76a9e450914f968ff20e74fcf330ec14233fb44f60542593a9c"
+    },
+    {
+      "path": "doobr/private_authority.py",
+      "git_blob": "102721743c399d03ff55a387f51996e1bb95189f",
+      "sha256": "8d11c35a35fdbeea4470686e07ed147956f8eb95a02e2318b2c5f43a4bfbc68e"
+    },
+    {
+      "path": "doobr/private_console.py",
+      "git_blob": "a46a1000f3f8c6ee21ec80f82850790412c63fee",
+      "sha256": "dfa931d0940a4573eba8a7e1cab58892bd0a99ad889e4c542e0e718c393140db"
+    },
+    {
+      "path": "doobr/provenance_adapter.py",
+      "git_blob": "f35d8bda4b367522f96b0eb84b119bf37ee40aab",
+      "sha256": "f5d89ead45cec49dfc6998874e47d6fdd51142332411fbd16c20ed3028290d8c"
+    },
+    {
+      "path": "doobr/provider_registry_adapter.py",
+      "git_blob": "cdf6462d7a26f4de550bf5cbe7756a9bb07dfe8a",
+      "sha256": "e8776f59fc0ce6c2e0a040a0d582d4d0fca5cf254cb3e9ac4f22697ba8978124"
+    },
+    {
+      "path": "doobr/public_discovery.py",
+      "git_blob": "3d5d92b6cae30fda49217785ab81c82833e17285",
+      "sha256": "05b0720a45fd81c879e1daec751e06355ad3c40ccf1f83272cd05a4a63282c2d"
+    },
+    {
+      "path": "doobr/region_presence.py",
+      "git_blob": "4f19feb2f7b24ff6b011f33fe4b3e3f9c4c6c904",
+      "sha256": "891f59e2fcf93a9f34b2f54a1d1c28ff8c4bed12e162265b10bd582182297892"
+    },
+    {
+      "path": "doobr/resilience.py",
+      "git_blob": "a1fb0d658ebe989c12b1754dadf43e246b3ace17",
+      "sha256": "4725123c0b33e9c8283e8a3e94f955d87ddcc5a690cfddbdae9584eb6c5fdf24"
+    },
+    {
+      "path": "doobr/retailer.py",
+      "git_blob": "a8a8a7843a1413a177da23efd51adad5e7e9b845",
+      "sha256": "391c7ca481d617b382b5cfacacaf42a9401f784a987baa91b030abfa93c0b323"
+    },
+    {
+      "path": "doobr/retailer_queue.py",
+      "git_blob": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e",
+      "sha256": "1a5141a311b65e967403028589f7889a4241f4c5dddd7ff4ea06447cc8ebb992"
+    },
+    {
+      "path": "doobr/returns.py",
+      "git_blob": "2a699473a803f5b1ef345e119f17c064269e8d29",
+      "sha256": "0e48ac0ccb628842877a52edddab0ccf0fff2d1e9ef91ce97022812135d63cd1"
+    },
+    {
+      "path": "doobr/rm10_arbitration.py",
+      "git_blob": "76334418492318b9b916452685e5d461b62f4972",
+      "sha256": "06ed6907deffa4c30b86e7bcb2b71b5b7db00ed38e6cb1ca403b958ec09c000d"
+    },
+    {
+      "path": "doobr/rm10_authority.py",
+      "git_blob": "aa49cb39ee19974e16a98738fec201cd945a88f3",
+      "sha256": "6fe3ebffbfef64c94bf46e1b8d4ef759e40c016ff20cd7f8f9cf1a854d1aa667"
+    },
+    {
+      "path": "doobr/rm11_privacy.py",
+      "git_blob": "6c43b8fec992aa99ea193948fdbbd9517db9eeb9",
+      "sha256": "37acd4f0050c2f8f69d822e757c41384dc833570e61f002ce85604c674e4fe71"
+    },
+    {
+      "path": "doobr/runtime.py",
+      "git_blob": "7f04f362766cbafd11b8b1b9174f029c182aeb6b",
+      "sha256": "4254aea9a20a952c9f8da6b2c1bb2404afd5bb5acbb4ad639c6c5e70a7256786"
+    },
+    {
+      "path": "doobr/runtime_contract.py",
+      "git_blob": "3b967c32856ee08a8042eb433f3b6995bf25138d",
+      "sha256": "9799c0f9bf621972ba88020d462eb1ca7b773ba66e409cddb0e327db3c7c47c9"
+    },
+    {
+      "path": "doobr/session_lifecycle.py",
+      "git_blob": "94a5b20bf40785bd2e4b7c8c10196651c3c74bd0",
+      "sha256": "b09cfaa7ff9f253f7ce4a73efd24e791ece6676540f5da9aa54b0677a74a3735"
+    },
+    {
+      "path": "doobr/session_store.py",
+      "git_blob": "585ad8d35cde16717045d2d01259a2baabe0f277",
+      "sha256": "e582d7777b770694a7e54ecf785e221e248e4e57a02742b3c8dd4175cdb5ea36"
+    },
+    {
+      "path": "doobr/signed_authority.py",
+      "git_blob": "8c915dad3f7bcf30297516359b890c8dbaf18bb0",
+      "sha256": "ebba765b1cd9128a1737e8e91fc1effd5b8673472a573857921148dfc746af97"
+    },
+    {
+      "path": "doobr/storage/crypto.py",
+      "git_blob": "b7be7291dcdcdcc87ca798bc0fcd381a4c3828e7",
+      "sha256": "e6dc65f5c023e4e0c25cc57f1ffc211db2350df9d787bec912c7118f088aaefe"
+    },
+    {
+      "path": "doobr/storage/grants.sql",
+      "git_blob": "68ab89f152cb3f973ab08398ee80fe7262d4843e",
+      "sha256": "a22135854acb9b66800ac91dfbb1a5f45baa496f825c0779bd5a38cb09283784"
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.down.sql",
+      "git_blob": "13deb86035643c8ecb8942edc322f1835b3b64cd",
+      "sha256": "57cb5631795936be88ffe9688d626ed6cdd139e2835e5ee925a50dfe4f33f99d"
+    },
+    {
+      "path": "doobr/storage/migrations/0001_initial.up.sql",
+      "git_blob": "574cae85529696768dd16f4e3b34e7bf6119b8a8",
+      "sha256": "0947807a40f634a599f76afd98c3cf714befb11a43c27db92cde74b871e19d8a"
+    },
+    {
+      "path": "doobr/storage/migrations/0002_identity.up.sql",
+      "git_blob": "74b5aefd08b9ccd8a438a8ae9e8bc0a3b0794ed3",
+      "sha256": "c15413b3f89e5a360d13d6062865a13a99cfca688cd9c9d4a00ccca68e4d1bbf"
+    },
+    {
+      "path": "doobr/storage/migrations/0003_retailer.up.sql",
+      "git_blob": "c33a28e1537b4d60eda701a129db963157c85a2b",
+      "sha256": "574916d087238a07205aab2d17864cb5bc5a85a98d8779c40362aed9fa5d7d97"
+    },
+    {
+      "path": "doobr/storage/migrations/0004_courier.up.sql",
+      "git_blob": "f47bf4d9e018b697d2046ccb5f50eb76488e44cd",
+      "sha256": "23a7f9a056d6fa92ce4e0fd50735c1390ae702f06efd92a58a2d11c734ff84dd"
+    },
+    {
+      "path": "doobr/storage/migrations/0005_presence.up.sql",
+      "git_blob": "d8c3621ab774e50a09d194401c358acfd0139083",
+      "sha256": "2c6dddd916d554d7532a3f7cd7008cd8ae2817ef16d4d95c6d891e910b773d5c"
+    },
+    {
+      "path": "doobr/storage/migrations/0006_order_commands.up.sql",
+      "git_blob": "84a052cab09097ee0fcf1bcf48f5731c2273f3b1",
+      "sha256": "4beba0ba026ce03ee209d038ebe4554419098725200ffde4a6555aca0b268d54"
+    },
+    {
+      "path": "doobr/storage/migrations/0007_dispatch.up.sql",
+      "git_blob": "f17d7a601a15d4a5ea50a62af48985d8b069646a",
+      "sha256": "87af1747e9654fcbc3b9a5dd018452ee5f7fbebf56cd76ae5705f1419456ce5d"
+    },
+    {
+      "path": "doobr/storage/migrations/0007_private_console_cases.sql",
+      "git_blob": "d5c8938098e51dfffd9b60c28dbb3ec1fda115dc",
+      "sha256": "e6c2d9065067c6c8a8e83c6f76f859f05a604223d51adf8126d96188d1adb663"
+    },
+    {
+      "path": "doobr/storage/migrations/0008_mobile_replay.sql",
+      "git_blob": "56d30817e6b72210210c9e4f8f229b71441e9304",
+      "sha256": "4e673157430f23fba7caefc2f67c8406fcc13cfed7ac639eb577223a4efb05f6"
+    },
+    {
+      "path": "doobr/storage/migrations/0008_tracking.up.sql",
+      "git_blob": "fcb96c9fbcc884faa536d33dcb2caf28ebd9f693",
+      "sha256": "e02fb4c3b3d8507a1b3059f5b6ccef3b023aa587e576fe5ddf429f7e553ba2c3"
+    },
+    {
+      "path": "doobr/storage/migrations/0009_return_cases.up.sql",
+      "git_blob": "a424315b1b46080412d7d7474875349cac037796",
+      "sha256": "c3cae962cc6f8fb516f83f60e64452e57a544477b3adcce0ba8711a420f1524d"
+    },
+    {
+      "path": "doobr/storage/migrations/0010_outbox.up.sql",
+      "git_blob": "469ffe4445d6d754f6729bf27b63d2687570eac7",
+      "sha256": "f506ee837b80e0e08b220d249a992e572c61208464faf9aebc85499436d07a06"
+    },
+    {
+      "path": "doobr/storage/migrations/0011_operations.up.sql",
+      "git_blob": "566d82a89808a13e02818a66d7781557df61611a",
+      "sha256": "6c162636d07335ff9894ea6107e76259cb37b7fa0d923eff0eb4451428257c08"
+    },
+    {
+      "path": "doobr/storage/migrations/0012_rm03_integrity.up.sql",
+      "git_blob": "319cd1de5684fdb858c7be610bdf7578bf2ee6e7",
+      "sha256": "88225689f146470e8a06bc1f2df48d0c896e9ba96231040e9f2ef72c014f3228"
+    },
+    {
+      "path": "doobr/storage/migrations/0013_rm04_authority.up.sql",
+      "git_blob": "844c55eaa14202a6845bb02385cc16b4693dd16d",
+      "sha256": "232cb22b082748fb7bbb69d7e2c3086c4ca85322cfd70539344ab1883ff7d647"
+    },
+    {
+      "path": "doobr/storage/migrations/0014_rm05_integrity.up.sql",
+      "git_blob": "f667deff120c5928c5d2663d7d7977237dd4ad75",
+      "sha256": "c388b757beb04e2380ed0a079f41b82ca24fa30231f2b73689cb388e61980b08"
+    },
+    {
+      "path": "doobr/storage/migrations/0015_rm06_compliance.up.sql",
+      "git_blob": "182d48ab0918603bb7825ddc583c840aa9f831ba",
+      "sha256": "e2ca842cdfde381bc56a6597b889a1c8da544505b76f2cf21c897058211ee2fb"
+    },
+    {
+      "path": "doobr/storage/migrations/0016_rm07_financial.up.sql",
+      "git_blob": "3005c65859cd8b2e956083b49fa1f3017701d9e3",
+      "sha256": "0f5568f262c37396493001efd6a60846896639398c243b13435ebd76c0fa7253"
+    },
+    {
+      "path": "doobr/storage/migrations/0017_rm10_arbitration.up.sql",
+      "git_blob": "bb5d934f56d6f9ef9a69d01551a97e9ebadf2e2a",
+      "sha256": "c5836dba18ee056b2a09a3569fc25ff893eaaa0a9e83ab8897bd03251d809b5a"
+    },
+    {
+      "path": "doobr/storage/migrations/0018_rm11_privacy.up.sql",
+      "git_blob": "00af91e99555334f2b1a41b254fe8c583480c4cb",
+      "sha256": "111c8ae7bee2edfc0b33e9471d4d6a62cbd78a6a9067ace7b2ae2a35bc56cf6c"
+    },
+    {
+      "path": "doobr/storage/migrations/0019_rm14_native_nonces.up.sql",
+      "git_blob": "389b8212bf76d5f08ba875620208ca5bd75ad76d",
+      "sha256": "6652ec9efce01c3ce2a70dc2c52ce05ad25a93f4d582a7110334f4d3f1a76383"
+    },
+    {
+      "path": "doobr/storage/persistence.py",
+      "git_blob": "1010da68a7ad99fd3ca0b65d577f2700f99dc202",
+      "sha256": "58988ef027626912012d17fbe0fa03871ba31b2f82d06e9fcf34355be5d28785"
+    },
+    {
+      "path": "doobr/storage/roles.sql",
+      "git_blob": "4a88b81ece5b4fbaacecae9abfb2f2bed9102bb5",
+      "sha256": "e0678dbd2ec2bb7dcedc6d679c3fd29b25a6031f1129aaf2717a211d8023d0c4"
+    },
+    {
+      "path": "doobr/storage/staging/001_isolated_schema_roles.sql",
+      "git_blob": "395b0da3b1eeabf0db683f2bcd80d43cb4036bca",
+      "sha256": "645480336b6d11d907c5a24fa7e5a56f919515e5d004439fc916fe3167b2e8bf"
+    },
+    {
+      "path": "doobr/storage/staging/002_replay_receipts.sql",
+      "git_blob": "2de2b7a0dd074ac7e5aee9661b06749098397237",
+      "sha256": "0e919b1cec4d1efb5a7ab30ec09679d582f75b47c2c8be16d555582fe03ff958"
+    },
+    {
+      "path": "doobr/storage/tests/console_cases_rls.sql",
+      "git_blob": "1b6f75178d53f50a94c17a68035adfb54ad1cced",
+      "sha256": "05a3d00dd8a016196f5bd850e80324e005d2b5a1420f215e8c520cf1ede5141b"
+    },
+    {
+      "path": "doobr/storage/tests/financial_fixture.py",
+      "git_blob": "5ab41c3b6c2e913b802a83cc57031190ef1283ed",
+      "sha256": "dc1981536cb9b5899c34e1516e0867dc0bb9d5577b050ba85fac2c3edfd22e64"
+    },
+    {
+      "path": "doobr/storage/tests/lifecycle_fixture.py",
+      "git_blob": "3efcdda883d67b1884593f1f890a27666ca8b4f2",
+      "sha256": "632e87cc087879729db98b6cc71cb88e62a8b81d198386183d78564397a6fb5b"
+    },
+    {
+      "path": "doobr/storage/tests/r02_1_rls.sql",
+      "git_blob": "4e6ae36dbd3b13bc712a62f7a55b657bc692456f",
+      "sha256": "f0a30fa174d7554a734310681f45b3151c6d7adcf4a597d340da00d5a7b4604a"
+    },
+    {
+      "path": "doobr/storage/tests/r02_2_rls.sql",
+      "git_blob": "4a7df10c717f7a4585ec4224dd0e75e64e24616c",
+      "sha256": "9f3d61bb90ac04908f675bae7a6279d6504490a5d2b56e24755f98592ff8820f"
+    },
+    {
+      "path": "doobr/storage/tests/r02_3_rls.sql",
+      "git_blob": "dab29ff7df7a970c9da3f6fbb34a2a253c24fe94",
+      "sha256": "264e93fe466226ae008665811da98566f57a9c7573e25ed4b7a28bd24dcf2362"
+    },
+    {
+      "path": "doobr/storage/tests/r02_4_rls.sql",
+      "git_blob": "bfe5b5c80f7f4f85a78a78168cb2e3ae45def171",
+      "sha256": "8389a094816df557eb3faebf5ef4812c4bd0934c24f481c5fb229618730ce3d4"
+    },
+    {
+      "path": "doobr/storage/tests/r02_5_geofence_rls.sql",
+      "git_blob": "97c6f6432e371b4f7eab6b1c2ec955fe60d4c0c5",
+      "sha256": "cd96dcf89bcb47e1e7ccaec3989d3706df8fc88eea51a96b985dc2484819308c"
+    },
+    {
+      "path": "doobr/storage/tests/test_admission.py",
+      "git_blob": "a46347000fb2ce67e42be5dc0e6ac8ae47456756",
+      "sha256": "a5736cf43cdc68603e783b284c296f03c7ff5ccb2a9f451662693ae4e77808a9"
+    },
+    {
+      "path": "doobr/storage/tests/test_auth.py",
+      "git_blob": "ab55fb6d05af6e81dc96adb91e92c1a2c48db8e0",
+      "sha256": "89593761e291a19dce356facacd379720f16693f04fa964b9e72cb9a332523c2"
+    },
+    {
+      "path": "doobr/storage/tests/test_authority_clients.py",
+      "git_blob": "d7ca280563d956adc3fc67d44a645224f3c8e4a0",
+      "sha256": "3e2be7f07f286feae38e84254f6da095987ce48cb9294e06d6c1170eb9581784"
+    },
+    {
+      "path": "doobr/storage/tests/test_canonical_routing.py",
+      "git_blob": "9a3140c93ca99fb175b52910aab3adbc4bf01c82",
+      "sha256": "1d16e725134397fe9c5ca2c610ea2e9b7baa656b6c0342b7fa53a82a763ed655"
+    },
+    {
+      "path": "doobr/storage/tests/test_compliance_discovery_adapter.py",
+      "git_blob": "7f5cafbdb3dc11a1f5e0abfb5de46da4a007ca2a",
+      "sha256": "2ecbcf3ad8d54d12747f6e09bb1d763ed4e55607a237a146c15eefdc7ff22c8d"
+    },
+    {
+      "path": "doobr/storage/tests/test_console_cases.py",
+      "git_blob": "cc11796eb77d6cb66bd0087be9bef053cf21a789",
+      "sha256": "8717dad692488fd14d3139cfe8832ae0ce9159b11f7ca33db4439d197772cd70"
+    },
+    {
+      "path": "doobr/storage/tests/test_consumer_view.py",
+      "git_blob": "9a06ee119504d4405bdcaf6aa3173b960f59b6ca",
+      "sha256": "47c27518e0f1c308a76a0e936a232dda5331b538793dc7a4c632384efb4cf46e"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier.py",
+      "git_blob": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a",
+      "sha256": "ce2523cf52e2157936dc4015a274b245add65161b878f63c31f683afc314ea5e"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_journey.py",
+      "git_blob": "d6c3473e14528f34cd513a82119c958f51288759",
+      "sha256": "b8e9963fdd75c2193fe5fb7a1e09c5568c0c70fa9b80887a9020cea67b95edf9"
+    },
+    {
+      "path": "doobr/storage/tests/test_courier_view.py",
+      "git_blob": "20a435017b026a3a07010a5fd63fab9e2325bac9",
+      "sha256": "32aa59d5b2ddc6f855727b12b026166f49812402f7d21a5584505a2c5bbdd03a"
+    },
+    {
+      "path": "doobr/storage/tests/test_crypto.py",
+      "git_blob": "ba3f851379ee602bf3cd4b85c1a7b01e92f2408b",
+      "sha256": "9743c1e4d9bab74be0e71b72ebd99528db2c873c9612ec94283849f3d469b680"
+    },
+    {
+      "path": "doobr/storage/tests/test_custody.py",
+      "git_blob": "c4631d689218b23f661d82ef1f267a9e1795d2a0",
+      "sha256": "335f786105e1b282c2dd2ef4bc5d3e5993f3ca0845a60246f534406eebb564bd"
+    },
+    {
+      "path": "doobr/storage/tests/test_delivery_commitment.py",
+      "git_blob": "9a02d878dd7f7878383d5dc4f83ee94b435d5c09",
+      "sha256": "978b21f8edac052591957feafa0a73ffd71228b903a8ca09e36c0502321b291e"
+    },
+    {
+      "path": "doobr/storage/tests/test_dispatch.py",
+      "git_blob": "c24e963626c8f0f772a9c224db745246b037c146",
+      "sha256": "58fe99141f16617cf74768cbe89d6b9d06cd3b08a32fd894ee6b98e1319aa25c"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_offline.py",
+      "git_blob": "f5413d672f4213513ea31cb448c6ee7bf50d7e36",
+      "sha256": "0a40a32da5ea29e33dac6972198f86f6a99975672c70a274c8a149e174125663"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_push.py",
+      "git_blob": "ca8c16bdbd2192d12bb830b1950c6239a4306297",
+      "sha256": "7d4712ba18216448517784be83d7b2d6416a0ff01b89a9e501845a054be7b108"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_replay_api.py",
+      "git_blob": "35bba1677d123bc2692eee10a032660ac95c2aa0",
+      "sha256": "b9da7c7a46ff36a2a981c9fcb32966e113016e80e210af94b67d774355764feb"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_security.py",
+      "git_blob": "2f22e986e7b064079fdc016960878210a279d8ed",
+      "sha256": "be4672af9b18222ec6bf3b133800b07a7f89bb0bb555589ff6dc2f0cc5845839"
+    },
+    {
+      "path": "doobr/storage/tests/test_mobile_staging.py",
+      "git_blob": "d898c80d6dbddcf9b0cc3898a2c9c7754e18d5dc",
+      "sha256": "732d2d2bf5139a900046f5efea8b01196bf72aea7fda065fd649dfa29baaa049"
+    },
+    {
+      "path": "doobr/storage/tests/test_order_commands.py",
+      "git_blob": "d89e0044b6a960ed5b602ae0b538485b6f24c942",
+      "sha256": "f376f6ccfc82b6817cba665e6a9b25c1b1bd764cd0d32f4ece07788e627d768d"
+    },
+    {
+      "path": "doobr/storage/tests/test_outbox.py",
+      "git_blob": "1527b8243d035bc29d0b100c5fc106e7771dae32",
+      "sha256": "13ad58afa8c52dfb9fce200819b6ff0fb19ed7fb9c90a5d60077dc351321341c"
+    },
+    {
+      "path": "doobr/storage/tests/test_pay_receipt_adapter.py",
+      "git_blob": "344354dcca4955241385a432e0835841f9b40a9a",
+      "sha256": "2f324a600f55451758887429ee234dcaace302cd135bd3860c8337e725a290b9"
+    },
+    {
+      "path": "doobr/storage/tests/test_payment_conservation.py",
+      "git_blob": "80104b0a44bc49212ed02848ebb4b38afa64a6f9",
+      "sha256": "3e60c08f24498aec6408aeae5407a6ff450280dbdd8047cbe68e6fd542d9b11f"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_admission.py",
+      "git_blob": "73151b18910a7a8aee1151410667f1177880144e",
+      "sha256": "88607201970478832ca98bd52b80e49f6612cc11d950efa26fd1b357d7398e90"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_auth.py",
+      "git_blob": "66ab79afab586d9e7e856fda16c9be155413f50d",
+      "sha256": "911a8720120b86f8cafec48b928ad76c3c5fe68f3e268cee4339192ec3b4fb77"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_custody.py",
+      "git_blob": "a084c93328f06f65e03253a49ba1598f9b8421a8",
+      "sha256": "2d95a89d60f0cd1bfca7008f60bfaa3ec648f6d768061b365c8c9327e71977c1"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_dispatch.py",
+      "git_blob": "69dc935d3da19c41246d0166fc49e41190d8d5d8",
+      "sha256": "aefcd83044dc4f8528a2cc2a7ed684dc81d3e6762bae45f3c1bd0175e1063cf7"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_operations.py",
+      "git_blob": "cecaf4fa2fa141fd3dad1414bdb7a45cf2fa981e",
+      "sha256": "201fa8d0d32e70195cd3605c5737914219b80d826f23a1bbf008e02e7e776460"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_order_commands.py",
+      "git_blob": "2822277de383b3a9eafefd09c062bdf711e9ab96",
+      "sha256": "c0f693f10833dd7ba721f6ce217f77f73b00504e401f829ef4115aeec2bd920f"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_outbox.py",
+      "git_blob": "6e282a6a82394a0899efe9219a3a501d38d07ae5",
+      "sha256": "d1744aea3cf90ee80b59e353d59cd4bb3f8b70716a9be71f5a253f73f5eb518f"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_returns.py",
+      "git_blob": "685a33a9a78f4372b5be380de3ff4766a9d28f26",
+      "sha256": "9afec771b9ae47a5ffe527b5ca1758cb2b924ab85e61c740fa3ee2cb93cd8063"
+    },
+    {
+      "path": "doobr/storage/tests/test_pg_tracking.py",
+      "git_blob": "89023b52292a7aded6a62f888ff524a6457ade6c",
+      "sha256": "bd9721bd77c567c46c923af551145d2f9f5737f06835c334f915506c9f4a180e"
+    },
+    {
+      "path": "doobr/storage/tests/test_presence_service.py",
+      "git_blob": "9f2a1c748fb1325cc5f0a80857f2af4fbf97d1c4",
+      "sha256": "b46a5e001f6ec37389644e34a3cc5adbf6c6c27c6e860120963b9a8bbb558fa5"
+    },
+    {
+      "path": "doobr/storage/tests/test_private_api.py",
+      "git_blob": "1fa8ebf42b7ef5821f8f16289606a7d91d22393e",
+      "sha256": "b06729642cbf4f0363b3ad1169f34033beab7e0d234aae12cebc2369d95c9234"
+    },
+    {
+      "path": "doobr/storage/tests/test_private_console.py",
+      "git_blob": "98eb01803809eed6e42e3fe718ac06be8b5b3e9a",
+      "sha256": "c62b1a7d20b0fcd13e4995eab35604ce5948a60ca614beb1822b6e311899e67e"
+    },
+    {
+      "path": "doobr/storage/tests/test_provenance_adapter.py",
+      "git_blob": "03529ae17a8b9a370cec1cb88e11af5697d106d4",
+      "sha256": "c416e32b822825eaee5848af26a350483c9ff4b02289a187c00b11d41fe8fd61"
+    },
+    {
+      "path": "doobr/storage/tests/test_provider_registry_adapter.py",
+      "git_blob": "876e00c15dca00eb93f42d074b90a0bd84e60e6f",
+      "sha256": "ee2376e701f551aaec847103b968ac666841b3c8bb6032d1d0b6028958e0f224"
+    },
+    {
+      "path": "doobr/storage/tests/test_r04_10_protocol_security.py",
+      "git_blob": "ff5bc824970675fc80806aeb1fd33be942e35bc5",
+      "sha256": "6665e595dd35c922406cefac4b226ab7bab93a41da49260a99bb0c0937971084"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_1_authorization_threats.py",
+      "git_blob": "60384c533fb91ac636cd8dbd4bdf501c6eed6540",
+      "sha256": "6ef2943f686532d93def46f56030ddc623502185821b54fa938ea351d11cd119"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_2_privacy_retention.py",
+      "git_blob": "7254fdc46878ebcabcce52ecbb5d73589843e57a",
+      "sha256": "5b4b1c838dbf0690cd87e0955734a9a5ef599f75aac237f1121ecb4d95b5ced2"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_3_chaos.py",
+      "git_blob": "97ecef3f07ed30ee5fafbb22230db9ab20ad3f3a",
+      "sha256": "e09d046fb3936bd54749fa011aa5b114a4bb14021c4a1532f0bfb9c0015f6b26"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_4_financial_finality.py",
+      "git_blob": "b8f90fe7a6c9467cdf9be5243d7c6c37d5b45403",
+      "sha256": "0d44e7234ed6e74c849384cce50c69d5a8cd1898dcab53905d3efe6ed3577c62"
+    },
+    {
+      "path": "doobr/storage/tests/test_r05_5_transition_authority.py",
+      "git_blob": "02d5d38bda5f28bb023f166e584cbc7de7fb1252",
+      "sha256": "6b782e80d8ba59045bac367b278a5864c5a624d54eea8e0cf2e6ba37502fb301"
+    },
+    {
+      "path": "doobr/storage/tests/test_region_presence.py",
+      "git_blob": "1d4189b85b425f59ff87be3d67cc41dcfa86f067",
+      "sha256": "ba778614715989227f6f9ba3ba3bf515642b9a976fabca178b0cc4215a74e315"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer.py",
+      "git_blob": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780",
+      "sha256": "6267dd5eec3b7d31ab6ef4038c8988954a3900949c0c272860042efe1be60126"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer_queue.py",
+      "git_blob": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd",
+      "sha256": "2bee2acb48080eeac68175754cd85a0436664e4c5a336d58bc61742347430010"
+    },
+    {
+      "path": "doobr/storage/tests/test_returns.py",
+      "git_blob": "e85aae35602cda6cfa4901a0864afb5c88e560c7",
+      "sha256": "4cfc288eb1b24172247cefe03654a535905288edbe5f95cf5ca05150defe7183"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm02_runtime.py",
+      "git_blob": "ab9a2ab4dc16e9de7368c7211083998b6f78016d",
+      "sha256": "28994cdf240160d117a17973d148f2f781d8fb1fc03c60ab1fdfa8060ce1a7bf"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm03_persistence.py",
+      "git_blob": "15f5e9c9684f56754d32586d3124a8596f3b3c50",
+      "sha256": "edee601809e11895240f23ab5f7b25706ba82fad04983b518dc4016e29e26a08"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm04_authority.py",
+      "git_blob": "846192415252d2c3b5a9e02ee14d7b5e354ed350",
+      "sha256": "23eb73d71d1af2058f927896c4fcbf6e233e5e122a32a0175a38da4ac15d9de1"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm05_lifecycle.py",
+      "git_blob": "2c3350e51d9834bd75367494601a9c9f903179a1",
+      "sha256": "b193dc8a895e4699a151dd61da6ded06dc2f7c86147dd6a5fa6ec86c2a02ad9a"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm06_compliance.py",
+      "git_blob": "5d03aab95ecadc6a8477b19c2efe2be6ffd73da6",
+      "sha256": "44e1bdf3d84daa19f147073f85687b3db08036a888f379f326bdf2a7375bcf1a"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm07_financial.py",
+      "git_blob": "9aba9f493647b3e9e4a1d6aac5d923b07a0717d9",
+      "sha256": "b6cba0e17f54475a48ea5cba1317d12e6d719fb5f7e21246672087bf40b79024"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm08_discovery.py",
+      "git_blob": "726213c69ed94b2079ffca738e81c50a0e401683",
+      "sha256": "d26ee9ca6e8c26f873be483870a89a7b81dfb669e8ac78ac0e8e94ac4906c151"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_notifications.py",
+      "git_blob": "0b55046d651d188704e7b89a73164c86822328f0",
+      "sha256": "f9512fe16ad8c7f374c4344a5ac5511bb59f05ba9f4a0ec68b90acf24d554cc8"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_stale.py",
+      "git_blob": "05337086a5e685e989909ec4fabf03bde5ab1efc",
+      "sha256": "5c883a3d1f13328ebbc570dd913e3ff04062f9d4cd8bed113e37873742256ff6"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm10_authority.py",
+      "git_blob": "67f1b24f00fd7a4e2a235ced15e9a9bc5d4123b7",
+      "sha256": "0147716ce70ab36dd8739906d317ec1f7dc0c63bf3aaa88eb7dbc0b3bc63528a"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm11_privacy.py",
+      "git_blob": "7df3da877811a7f821d91d795bdfbeb1f14a221b",
+      "sha256": "5770730bdc32ef6832ff50d5273caccccfb252b53b3945ab933be83113fb7be7"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm13_native.py",
+      "git_blob": "cdb183918daa37cbb139149d224863253e9436a0",
+      "sha256": "80b4fc82335875439cbc7c91e23722eb8f14d4a3851dd31e8c9130526f0cfc2d"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm14_resilience.py",
+      "git_blob": "ee5716f09d61979ce82213dcaa67adfdfc9f6485",
+      "sha256": "2ad85edc595759272c1678812cb2f3ad828a585c2e367c5711caeb646f955f62"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm15_chain.py",
+      "git_blob": "da5aee7f601270c10c54cac5b8e01db9184513d5",
+      "sha256": "f7a363d5894f37e9868e40b6a0fca8713ff03b5a7926968096c0c950d803f305"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm15_unified.py",
+      "git_blob": "1877749e1ffc541b8a9726862b4ab2b85fe375ba",
+      "sha256": "b5f26245b219b13d38768e633922154999b6b5f76300bbf668e99906ada3a329"
+    },
+    {
+      "path": "doobr/storage/tests/test_staging_schema.py",
+      "git_blob": "ef04ae12765ea0580c3002eb696898a43afa030d",
+      "sha256": "9ebee46a4a768f813d10e66daadef029c0228a3f744cd9e30271abb28a38461b"
+    },
+    {
+      "path": "doobr/storage/tests/test_tracking.py",
+      "git_blob": "2a07fbef1aad354968d91c79f8a7a621faa66afa",
+      "sha256": "f27557411fc38b68138c0cf21efe074751750d31dc240b9837921b5e044cbcfa"
+    },
+    {
+      "path": "doobr/storage/tests/test_travel_card.py",
+      "git_blob": "4653778f3269bb4fccff46dfa071d710b0684ed7",
+      "sha256": "a2471b2958d915da6fa4fdb8e187a012f8812f7ef4f2092dc1b096b78c0a63a1"
+    },
+    {
+      "path": "doobr/storage/tests/test_wallet_consent.py",
+      "git_blob": "0dd7537361de3fae734ef739ca058db46d27fdee",
+      "sha256": "e9cd8f84c676ede3629c4b5a84d9a29762d4fb14aa90c3301a8c0a24a1e5e8e6"
+    },
+    {
+      "path": "doobr/tracking.py",
+      "git_blob": "c0015084b668977869190c8d033f5226d3bf5887",
+      "sha256": "7f3a3efdae18eaaceb1780daf9c2876cbfac76676f42b7f7007975204fd71602"
+    },
+    {
+      "path": "doobr/transition_authority.py",
+      "git_blob": "5a1143613d77d761d8a1cb6e573b38a6ff39502d",
+      "sha256": "3668d237290e617049e0f621fccd0edc66fa49aec1d69824ed295242c6e6c813"
+    },
+    {
+      "path": "doobr/travel_card.py",
+      "git_blob": "ad0d8edaa5f1028b22644ff992d2af0451ed34fd",
+      "sha256": "dfd1aa5cef014766b546ab1da911bbd768e51d102ff188eb1a0489e8d53451a7"
+    },
+    {
+      "path": "doobr/travel_maps_adapter.py",
+      "git_blob": "5a05ed9f4e41a9e042aef49b1d38cf27d9ee10c4",
+      "sha256": "f9dc60f22b12d3acd048ce773b1f0fbcee8f123de2399002f79f0f953c2d983e"
+    },
+    {
+      "path": "doobr/wallet_consent.py",
+      "git_blob": "dfbdb79c66c53bbfb0eeae783a21cce918b2b83e",
+      "sha256": "ea24884d92258437d7e11c104351a16543dcc10b4d63455bfc781619e81310fe"
+    },
+    {
+      "path": "genesis/svc3/travelapp/compatibility.go",
+      "git_blob": "73781e1c035b1ccc475959f8305229ca796cf55a",
+      "sha256": "adac0597b9fe7c5b0bc87910b35167df8008d0a7680f695ea29f20abae6a6e1c"
+    },
+    {
+      "path": "genesis/svc3/travelapp/doobr_coverage.go",
+      "git_blob": "96c79bb9b1927fd39ae6e26cb2e9a67ab97d7201",
+      "sha256": "3f3ab7d40252435156370cd723343414d0aa7898100a0eb2c9b21e7e5cc921ac"
+    },
+    {
+      "path": "go.mod",
+      "git_blob": "e25640c23d70ab0ec75fda818b64cd799b26f8db",
+      "sha256": "38a06278292f765c2a59e0f1ba5544ec467e7efe00469efc43bf69d362ced351"
+    },
+    {
+      "path": "go.sum",
+      "git_blob": "a3b1f24572f080c37de0d51cc5950e575dd82c8e",
+      "sha256": "52c5ec5d1059fbc1a5eb8324ab90d945db82dd346c90097b13bbc9d8faa7dc68"
+    },
+    {
+      "path": "location/doobrpresence/reader.go",
+      "git_blob": "fd7dc34a520c3d16876e51b9bc41a8870a5ad19b",
+      "sha256": "a28867568fad70b2e86846a977631fafa11be7dc76bae8a100fd459fd229e50a"
+    },
+    {
+      "path": "mobile/doobr/android/app/build.gradle.kts",
+      "git_blob": "2fea8170f7a88a21cd5048b5159f6bb0a3e5ba6c",
+      "sha256": "e6c3eaee16c50b22738b8f4221abd01fd8e7d4db9259421f97ded250d37e4384"
+    },
+    {
+      "path": "mobile/doobr/android/app/proguard-rules.pro",
+      "git_blob": "b52ee87bf7cc25d58e1719c9f46500b0b1e09f4f",
+      "sha256": "bda90cce966d5f3b4860e51eabea7f625e3ddb88af8d769366654c7aa982496f"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/androidTest/java/org/integrated420/doobr/NativeIntegrationTest.kt",
+      "git_blob": "c6be536892df2922c012ab8856e094965019eec3",
+      "sha256": "e81b5adc6c43f33feff1984fc5ba5e802bb0f69234999d254e7bb0e7264419d1"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/AndroidManifest.xml",
+      "git_blob": "0d86c3ce00810cc6405362972b7a0ca497fba0f0",
+      "sha256": "65bfae149148f5b10d69e9d4a39599b7911efb8f58eefd30bd9dc24130432f14"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/MainActivity.kt",
+      "git_blob": "f3e5b72928936ba6ce08721a9218c677a59e71e0",
+      "sha256": "d2faf25e281fd505f414bb05afcbefd3a9c99606f49945d9ec761a9768a49b1c"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/MobileSession.kt",
+      "git_blob": "aa88c08994e8082bfeeff9e17754d2ae02e2cbed",
+      "sha256": "1d42e5411198a1d6ad151367e0ae84b02448d754d1e14a2bc1a9ddd406ca960a"
+    },
+    {
+      "path": "mobile/doobr/android/app/src/main/java/org/integrated420/doobr/NativePushService.kt",
+      "git_blob": "a2873aafbe20752db5eb6776748e2d50b181a181",
+      "sha256": "52c1710666854b0c9d27098dfbcc9b7614848d907fb8c7474317260bec79506f"
+    },
+    {
+      "path": "mobile/doobr/android/build.gradle.kts",
+      "git_blob": "d2e99b8f9c7d9024f43833194d57b2c44950d80b",
+      "sha256": "4a105b82fa7b138106c5d058e27c077248dc82a735680ee68b0ce3e5c4c4fcd6"
+    },
+    {
+      "path": "mobile/doobr/android/gradle.properties",
+      "git_blob": "ba8d535e7b237f2d4ee19b03c1790aef14086588",
+      "sha256": "92ead67f914b925e40a3c34f452c2067512a7e597d625dc7e9861539e4cda6fb"
+    },
+    {
+      "path": "mobile/doobr/android/settings.gradle.kts",
+      "git_blob": "2cc3c95a90d6239fb6d43ac0c4f69ff009fe54eb",
+      "sha256": "bd9146036a1ff263ac0b149393cf741a13ccad5d114179dac8e02473c391629f"
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBr.xcodeproj/project.pbxproj",
+      "git_blob": "01e92eedc62b0a13c5b79351323c28ea00bf6f9c",
+      "sha256": "02130fadd2aab4aaef11ddc98f704bdd54f42a485defe8f1df8195211dc68de8"
+    },
+    {
+      "path": "mobile/doobr/ios/DOOBrApp.swift",
+      "git_blob": "73cebb732dd8f423ccde154ef1d32277bdcb53fc",
+      "sha256": "ad8b9c20618237baa7c477714eaa7b96d47ef58316e3895b1295a305782211ee"
+    },
+    {
+      "path": "mobile/doobr/ios/Info.plist",
+      "git_blob": "00d6f3ab8a2d928f72b0fe3d8d21012709f7fac8",
+      "sha256": "748986baa398da44c4858ab8b3955934c0033fe8ef7795977332be4b1ac4ed8f"
+    },
+    {
+      "path": "mobile/doobr/ios/Simulator.entitlements",
+      "git_blob": "2e44b15c758518140cfac3dffa5e804cd257146c",
+      "sha256": "e3dba40f804c7275da9924bd9f9c7df1e375df721b48f434b7a02f0b74c1b00e"
+    },
+    {
+      "path": "notifications/runtime/doobr.go",
+      "git_blob": "e9f73c7df55c8496c6f4ccb028c8ddde68592c88",
+      "sha256": "2c7fd3f5a3f262aee467a2348a73346d1811349d3e94d87401c45cbecbc4c506"
+    },
+    {
+      "path": "notifications/runtime/doobr_test.go",
+      "git_blob": "d664f6dc5cbc6ce1dcd858f61902f782efe6ab4c",
+      "sha256": "2cf3eaa36ed6d699e70d234d2d57d00d1080195a38099c11eafab0c7d09f9e27"
+    },
+    {
+      "path": "notifications/runtime/service.go",
+      "git_blob": "98efe5abdcfea423401d3de4f7f1cfb731dff330",
+      "sha256": "58e68ad881c0124353adeff6784f3acb30d3448c70d3ce5cbb7ddf4d88b13157"
+    },
+    {
+      "path": "search/discovery/doobr_region.go",
+      "git_blob": "e07622a5d8c6d3f63e47c486016e4e8d1280a20c",
+      "sha256": "e5ff443fac87e6b33132a4a39fc3e01bf3d95e1c422b43aef08cef4657a71a59"
+    },
+    {
+      "path": "services/420id/rm15_doobr_account_integration_test.go",
+      "git_blob": "6265ff1ef87d991028b66e9f7209120506b733a9",
+      "sha256": "56407a7b53d722bed446f3c57ee0345ea1ee7e3f79fd04dee05de3efd51deb7d"
+    },
+    {
+      "path": "services/420id/sso.go",
+      "git_blob": "f70cade32d63ac786d3312556249f6bb4b5aeca5",
+      "sha256": "11d2fc3c23e5850191abdef05a2be5aaf9e4f1f09bff591da468859e7c54fd22"
+    },
+    {
+      "path": "services/420id/sso_http.go",
+      "git_blob": "63b2dd80cf7efd8916b868e963deb7b17eafa889",
+      "sha256": "6461cb547f67f3b8fac4d64ab24c740ca996c1c08e691f06db8b6db75705594f"
+    },
+    {
+      "path": "services/complianceauth/c05_1_api.go",
+      "git_blob": "a6a80822701c4f58901705279cfb0f42787e8f4e",
+      "sha256": "f3bc4cc6a98d4998f4213efd555fc88afd89842840e7a9bc00e2222bf4ef979d"
+    },
+    {
+      "path": "services/complianceauth/rm06_doobr_decision.go",
+      "git_blob": "436242b7ba67f53bc3137d4d963ecace8739eab3",
+      "sha256": "b90ef8986b4124b35f5ab57ef197dfe036d0de5e61ac9741ae9789b2f9816e9c"
+    },
+    {
+      "path": "services/complianceauth/rm15_unified_test.go",
+      "git_blob": "066e1f127972a2ae6f80abb4e48bc71ea3bda7b5",
+      "sha256": "a01af8fbbb712895dce00122b7a5ca609b2433207522706d3ad5ffbc00ab4afc"
+    },
+    {
+      "path": "web/doobr-private/client.mjs",
+      "git_blob": "d9489d417dd03d014a0640fbecf71a89fd6c7634",
+      "sha256": "f8347d34c4d4da2c4d649e2dc4a75066171cc4a53c4c705152ef3614c1ddcbba"
+    },
+    {
+      "path": "web/doobr-private/index.html",
+      "git_blob": "2c48c94c7bf58d7dfce5b94b707435835bcbb127",
+      "sha256": "b2517a260390f8c72c4cd44cb81656994a64572d6bbff4ab1326f1b060e2cf06"
+    },
+    {
+      "path": "web/doobr-private/styles.css",
+      "git_blob": "7c6c4acc7d98d5293e7f92517762712f092294a8",
+      "sha256": "0bf3826570d8c0df596668223e521d27a02c4a4de6f2736300aa93aa09123968"
+    },
+    {
+      "path": "web/doobr-private/test-client.mjs",
+      "git_blob": "a9f16f58342087c88a6810a8a8c10008c71fd1bd",
+      "sha256": "e116ecca38b609f63115df3a2a69246239ed492ff7fe117f9d59b418a47d968b"
+    }
+  ],
+  "initial_changed_test_only": [
+    "doobr/storage/tests/test_rm15_unified.py"
+  ],
+  "regulated_operations_enabled": false,
+  "genesis_transaction_activation": false
+}

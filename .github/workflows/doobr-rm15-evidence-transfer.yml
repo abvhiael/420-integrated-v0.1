@@ -1,0 +1,81 @@
+name: DOOBr RM15 archive and interface freeze only
+on:
+  push:
+    branches: [implementation/doobr-rm15-evidence]
+    paths: ['.github/workflows/doobr-rm15-evidence-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Transfer exact verified archives and compute candidate pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import pathlib, subprocess, hashlib, json, zipfile, io
+          root=pathlib.Path("docs/audit/doobr-rm15-evidence")
+          mp=root/"manifest.json"
+          m=json.loads(mp.read_text())
+          assert m["status"]=="ALL_LOCAL_LANES_PASS_ARCHIVE_PENDING"
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          def git(*args):return subprocess.check_output(["git",*args])
+          def pin(p):return {"path":p,"git_blob":blob(pathlib.Path(p).read_bytes()),"sha256":sha(pathlib.Path(p).read_bytes())}
+          for r in m["records"]:
+              assert git("hash-object",r["path"]).decode().strip()==r["blob"]
+          for a in m["pendingArchives"]:
+              raw=subprocess.check_output(["gh","api","repos/abvhiael/420-integrated-v0.1/actions/artifacts/"+str(a["id"])+"/zip"])
+              assert len(raw)==a["size"] and sha(raw)==a["sha256"] and blob(raw)==a["blob"]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read("commit.txt").decode().strip()==a["commit"]
+                  names=set()
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      digest,name=line.split(maxsplit=1);name=name.removeprefix("./")
+                      assert name not in names and sha(z.read(name))==digest
+                      names.add(name)
+                  assert len(names)==a["checks"] and set(z.namelist())==names|{"SHA256SUMS"}
+                  if a["id"]==17519182401:
+                      initial=json.loads(z.read("interface-inventory.json"))
+                      assert len(initial["pins"])==209 and initial["candidate"]==a["commit"]
+                  if a["id"]==17519593569:
+                      closure=json.loads(z.read("source-closure.json"))["files"]
+                      assert len(closure)==43
+                      assert b"RM15_ACTUAL_PAY_REGISTRY_VAULT_PASS" in z.read("tests.log") and b"RM15_ACTUAL_ARBITRATION_PASS" in z.read("tests.log")
+              (root/a["path"]).write_bytes(raw)
+              print("RM15_ORIGINAL_ARCHIVE_VERIFIED",a["id"],a["sha256"],a["blob"])
+          changed=[]
+          for p in initial["pins"]:
+              now=pin(p["path"])
+              if now!=p:changed.append(p["path"])
+          assert set(changed)<= {"doobr/storage/tests/test_rm15_unified.py"},changed
+          for path,p in closure.items():
+              now=pin(path)
+              assert now["git_blob"]==p["gitBlob"] and now["sha256"]==p["sha256"],path
+          paths=set(p["path"] for p in initial["pins"])|set(closure)|{"doobr/storage/tests/test_rm15_chain.py","doobr/ops/rm15_chain_stage.py","services/420id/rm15_doobr_account_integration_test.go","services/complianceauth/rm15_unified_test.go","notifications/runtime/doobr_test.go","go.mod","go.sum","contracts/foundry.toml"}
+          paths={p for p in paths if pathlib.Path(p).is_file()}
+          pins=[pin(p) for p in sorted(paths)]
+          freeze={"candidate":m["candidate"],"baseline":m["baseline"],"scope":"repository-local technical candidate; no operational certification","pins":pins,"initial_changed_test_only":changed,"regulated_operations_enabled":False,"genesis_transaction_activation":False}
+          (root/"technical-freeze.json").write_text(json.dumps(freeze,indent=2)+"\n")
+          m["archives"]=m.pop("pendingArchives")
+          m["interfaceArtifact"]["permanentZipArchived"]=True
+          m["freeze"]="REPOSITORY_LOCAL_TECHNICAL_CANDIDATE_PINNED"
+          m["freezePinCount"]=len(pins)
+          m["freezeBlob"]=blob((root/"technical-freeze.json").read_bytes())
+          m["status"]="ALL_LOCAL_LANES_PASS_ARCHIVED_PENDING_INDEPENDENT_REPOSITORY_READBACK"
+          mp.write_text(json.dumps(m,indent=2)+"\n")
+          print("RM15_FROZEN_PINS",len(pins),"initial changed test paths",changed)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/audit/doobr-rm15-evidence/
+          git commit -m 'RM15 preserve original archives and freeze qualified technical interfaces [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobr-rm15-evidence

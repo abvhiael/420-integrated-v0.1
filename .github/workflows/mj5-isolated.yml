@@ -1,0 +1,133 @@
+name: MJ-5 isolated computer opponents and gameplay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strategy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3aa5c55fb892d9a922532021356c1b0ccd73e717
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify immutable candidate and retained rules engine
+        run: |
+          test "$(git rev-parse HEAD)" = '3aa5c55fb892d9a922532021356c1b0ccd73e717'
+          git diff --exit-code 8ce7671f71b9d8aa123b92e542aedeebb8a01227 HEAD -- docs/games/classics/mahjong qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 qualification/mj4 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall bong-goggles/web/core/mahjong-art.json bong-goggles/web/assets/games/mahjong
+          node -e "const p=require('./qualification/mj4/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED')process.exit(1)"
+          mkdir -p qualification/mj5
+      - name: Qualify computer strategy, complete seeded matches and affected local regressions
+        run: |
+          set -o pipefail
+          node --version > qualification/mj5/TOOLCHAIN.txt
+          MJ5_REPORT="$PWD/qualification/mj5/SIMULATIONS.json" node --test bong-goggles/web/test/mahjong-computer.test.js bong-goggles/web/test/mahjong-local.test.js bong-goggles/web/test/mahjong-tabletop.test.js | tee qualification/mj5/javascript.tap
+          node -e "const p=require('./qualification/mj5/SIMULATIONS.json');if(p.status!=='PASS'||p.simulations.length!==3||p.simulations.some(x=>x.rotations!==16||!x.computerDecisions||!x.claims||!x.discards)||p.privacy<5||p.workerRecovery!==6)process.exit(1)"
+      - name: Checksum strategy evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj5
+          cd qualification/mj5
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj5-strategy
+          path: qualification/mj5/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3aa5c55fb892d9a922532021356c1b0ccd73e717
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify immutable candidate and retained rules engine
+        run: |
+          test "$(git rev-parse HEAD)" = '3aa5c55fb892d9a922532021356c1b0ccd73e717'
+          git diff --exit-code 8ce7671f71b9d8aa123b92e542aedeebb8a01227 HEAD -- docs/games/classics/mahjong qualification/mj3 qualification/mj3-1 qualification/mj3-2 qualification/mj3-3 qualification/mj3-4 qualification/mj3-5 qualification/mj3-6 qualification/mj3-7 qualification/mj3-8 qualification/mj3-9 qualification/mj4 bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-parity.js services/bong-goggles-account-social/mahjongwall bong-goggles/web/core/mahjong-art.json bong-goggles/web/assets/games/mahjong
+          node -e "const p=require('./qualification/mj4/FINAL-ACCEPTANCE.json');if(p.status!=='CLOSED')process.exit(1)"
+          mkdir -p qualification/mj5
+      - name: Install pinned publication and browser dependencies
+        working-directory: bong-goggles/web
+        run: npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+      - name: Qualify actual application publication
+        working-directory: bong-goggles/web
+        run: |
+          set -o pipefail
+          npm run build | tee ../../qualification/mj5/build.log
+          node scripts/qualify-web.mjs | tee ../../qualification/mj5/publication.log
+          for f in core/mahjong-computer{,-view,-worker,-runtime,-session}.js core/mahjong-local{,-ui}.js core/mahjong-tabletop.js; do cmp "$f" "dist/$f"; done
+      - name: Install Chromium
+        working-directory: bong-goggles/web
+        run: npx playwright install --with-deps chromium
+      - name: Qualify actual computer routes and worker recovery
+        working-directory: bong-goggles/web
+        run: node scripts/qualify-mj5-browser.mjs
+      - name: Checksum browser evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj5
+          cd qualification/mj5
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj5-browser
+          path: qualification/mj5/
+          if-no-files-found: error
+  archive:
+    needs: [strategy, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj5-strategy
+          path: qualification/mj5/strategy
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj5-browser
+          path: qualification/mj5/browser
+      - name: Independently verify qualification
+        working-directory: qualification/mj5
+        run: |
+          (cd strategy && sha256sum -c SHA256SUMS)
+          (cd browser && sha256sum -c SHA256SUMS)
+          grep -q '# pass 27' strategy/javascript.tap
+          grep -q '# fail 0' strategy/javascript.tap
+          grep -q '# skipped 0' strategy/javascript.tap
+          grep -q 'BG-19.13 static build gates passed' browser/publication.log
+          node -e "const fs=require('fs'),s=require('./strategy/SIMULATIONS.json'),b=require('./browser/BROWSER.json');if(s.status!=='PASS'||s.simulations.length!==3||s.simulations.some(x=>x.rotations!==16||!x.computerDecisions)||s.privacy<5||s.workerRecovery!==6||b.status!=='PASS'||b.scenarios.length!==5||b.errors.length||b.configRequests||b.externalRequests||!b.workers)process.exit(1);fs.writeFileSync('FINAL-QUALIFICATION.json',JSON.stringify({status:'PASS',candidate:'3aa5c55fb892d9a922532021356c1b0ccd73e717',baseline:'8ce7671f71b9d8aa123b92e542aedeebb8a01227',rulesetBlob:'d93a159a74e08ced2f2595b3838f1f449df022a3',run:'${{ github.run_id }}',javascriptTests:27,simulation:s,browser:b,publication:'PASS'},null,2)+'\n')"
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Permanently archive and independently read back
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/mj5
+          git commit -m 'Archive verified MJ-5 computer gameplay evidence [skip ci]'
+          archive_sha="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification/mj5-isolated-20261222
+          git fetch origin refs/heads/qualification/mj5-isolated-20261222
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          git checkout --detach "$archive_sha"
+          (cd qualification/mj5 && sha256sum -c SHA256SUMS)
+          echo "MJ-5 archive commit: $archive_sha"

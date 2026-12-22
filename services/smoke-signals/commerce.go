@@ -6,7 +6,6 @@ import(
  "math/big"
  "net/http"
  "strings"
- "time"
 )
 const orderColumns="id,offer_id::text,buyer,seller,payer,payee,merchant,amount::text,term_days,created_at,expires_at,refund_until,cancelled"
 func scanOrder(r interface{Scan(...any)error})(StudioOrder,error){var o StudioOrder;e:=r.Scan(&o.ID,&o.Offer,&o.Buyer,&o.Seller,&o.Payer,&o.Payee,&o.Merchant,&o.Amount,&o.Days,&o.Created,&o.Expires,&o.RefundUntil,&o.Cancelled);return o,e}

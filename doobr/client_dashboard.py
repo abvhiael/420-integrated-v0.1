@@ -33,15 +33,15 @@ def resource_ids(grants,role,prefix):
         except Denied:continue
     return sorted(values)
 
-def dashboard(*,connect,issuer,store,token,tenant,at,role=None,order_id=None,case_authority=None):
-    def current():
-        try:return authenticate_session(issuer=issuer,store=store,signed_token=token,tenant_id=tenant,now=at)
+def dashboard(*,connect,issuer,store,token,tenant,at,role=None,order_id=None,case_authority=None,arbitration_available=False,clock=None):
+    def current(check_at):
+        try:return authenticate_session(issuer=issuer,store=store,signed_token=token,tenant_id=tenant,now=check_at)
         except Denied:raise InvalidSession("authentication required") from None
-    session,expiry=current()
+    session,expiry=current(at)
     actor=identifier(session.actor_id)
-    def grants_now():
-        return [g for g in store.grants(tenant,actor) if not g.revoked and g.expires_at>at]
-    grants=grants_now()
+    def grants_now(check_at):
+        return [g for g in store.grants(tenant,actor) if not g.revoked and g.expires_at>check_at]
+    grants=grants_now(at)
     with connect() as db,db.transaction(),db.cursor() as c:
         c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant,))
@@ -73,9 +73,11 @@ def dashboard(*,connect,issuer,store,token,tenant,at,role=None,order_id=None,cas
               ORDER BY o.updated_at DESC,o.order_id LIMIT %s""",(tenant,ids,actor,actor,at,LIMIT+1))
             records=[dict(id=str(i),state=s,revision=v) for i,s,v in c.fetchall()]
             # Stored credential references are not independently current legal authority.
-            c.execute("""SELECT kind,valid_until,revoked_at,verified_at,valid_from FROM doobr_private.courier_credentials
-                         WHERE tenant_id=%s AND courier_id=%s""",(tenant,actor))
-            rows=c.fetchall() if "courier:"+actor in {g.resource for g in grants if g.role==role} else []
+            rows=[]
+            if "courier:"+actor in {g.resource for g in grants if g.role==role}:
+                c.execute("""SELECT kind,valid_until,revoked_at,verified_at,valid_from FROM doobr_private.courier_credentials
+                             WHERE tenant_id=%s AND courier_id=%s""",(tenant,actor))
+                rows=c.fetchall()
             account={"enrollment":"CLOSED","availability":"OFFLINE","credentials":"REVIEW_REQUIRED" if any(rev or end<=at or start>at for _,end,rev,_,start in rows) else "INDEPENDENT_VERIFICATION_REQUIRED"}
         else:
             c.execute("""SELECT case_id,purpose,state,revision,expires_at,requester_id,requester_subject
@@ -110,8 +112,9 @@ def dashboard(*,connect,issuer,store,token,tenant,at,role=None,order_id=None,cas
             if detail["offer_expires_at"] is not None:detail["offer_expires_at"]=detail["offer_expires_at"].isoformat()
         else:detail=asdict(read_retailer_order(**common,retailer_id=actor))
     # Fail closed if access changed during projection. No role or grant is cached.
-    fresh,fresh_expiry=current()
-    if fresh.actor_id!=actor or set(grants_now())!=set(grants):raise Denied("workspace authorization changed")
+    finished=clock() if clock else at
+    fresh,fresh_expiry=current(finished)
+    if fresh.actor_id!=actor or set(grants_now(finished))!=set(grants):raise Denied("workspace authorization changed")
     return dict(schema="doobr-client/v1",roles=roles,role=role,expires_at=min(expiry,fresh_expiry).isoformat(),
                 account=account,records=records,more=more,detail=detail,proposal_ids=proposals,operations_ready=operations,
-                regulated_operations_enabled=False)
+                arbitration_available=role=="OPERATOR" and arbitration_available is True,regulated_operations_enabled=False)

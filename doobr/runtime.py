@@ -313,7 +313,8 @@ def make_app(config, deps, *, clock=now, draining=None):
                 trusted_claims(deps.private_transport,env,token,tenant)
                 try:
                     result=dashboard(connect=deps.connect,issuer=deps.issuer,store=store,token=token,tenant=tenant,at=at,
-                                     role=data["role"],order_id=data["order_id"],case_authority=deps.case_authority)
+                                     role=data["role"],order_id=data["order_id"],case_authority=deps.case_authority,
+                                     arbitration_available=deps.arbitration_evidence is not None and deps.arbitration_chain is not None,clock=clock)
                 except InvalidSession:raise RequestError(401,"AUTHENTICATION_REQUIRED")
             elif name == "operations":
                 trusted_claims(deps.private_transport, env, token, tenant)

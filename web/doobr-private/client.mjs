@@ -22,8 +22,8 @@ const accountEnums={enrollment:['CLOSED'],availability:['OFFLINE'],credentials:[
 export class ClientError extends Error{constructor(code){super(code);this.code=code;}}
 function bad(){throw new ClientError('INVALID_RESPONSE');}
 export function validatePrivateAction(action,body){
- if(!Object.hasOwn(operations,action)||!exact(body,fields[action])||!id(body.case_id)||!UUID4.test(body.event_id))throw new ClientError('INVALID_REQUEST');
- if(action==='propose'&&(!PURPOSES.includes(body.purpose)||!UUID4.test(body.proposal_ref)||!UUID4.test(body.evidence_ref)))throw new ClientError('INVALID_REQUEST');
+ if(!Object.hasOwn(operations,action)||!exact(body,fields[action])||!id(body.case_id)||typeof body.event_id!=='string'||!UUID4.test(body.event_id))throw new ClientError('INVALID_REQUEST');
+ if(action==='propose'&&(!PURPOSES.includes(body.purpose)||typeof body.proposal_ref!=='string'||!UUID4.test(body.proposal_ref)||typeof body.evidence_ref!=='string'||!UUID4.test(body.evidence_ref)))throw new ClientError('INVALID_REQUEST');
  if(Object.hasOwn(body,'expected_revision')&&(!rev(body.expected_revision)||action==='approve'&&body.expected_revision!==1))throw new ClientError('INVALID_REQUEST');
  return operations[action];
 }
@@ -51,10 +51,10 @@ function detailValid(d,role){
  return false;
 }
 export function validateDashboard(v,requestedRole=null,requestedOrder=null,at=Date.now()){
- if(!exact(v,['schema','roles','role','expires_at','account','records','more','detail','proposal_ids','operations_ready','regulated_operations_enabled'])||v.schema!=='doobr-client/v1'||v.regulated_operations_enabled!==false||!Array.isArray(v.roles)||!v.roles.length||new Set(v.roles).size!==v.roles.length||v.roles.some(r=>!ROLES.includes(r))||!v.roles.includes(v.role)||(requestedRole!==null&&v.role!==requestedRole)||!date(v.expires_at)||!bool(v.more)||!exact(v.account,accountKeys[v.role])||!Array.isArray(v.records)||v.records.length>50||!Array.isArray(v.proposal_ids)||v.proposal_ids.length>50||v.proposal_ids.some(x=>!id(x))||new Set(v.proposal_ids).size!==v.proposal_ids.length)bad();
+ if(!exact(v,['schema','roles','role','expires_at','account','records','more','detail','proposal_ids','operations_ready','arbitration_available','regulated_operations_enabled'])||v.schema!=='doobr-client/v1'||v.regulated_operations_enabled!==false||!bool(v.arbitration_available)||!Array.isArray(v.roles)||!v.roles.length||new Set(v.roles).size!==v.roles.length||v.roles.some(r=>!ROLES.includes(r))||!v.roles.includes(v.role)||(requestedRole!==null&&v.role!==requestedRole)||!date(v.expires_at)||!bool(v.more)||!exact(v.account,accountKeys[v.role])||!Array.isArray(v.records)||v.records.length>50||!Array.isArray(v.proposal_ids)||v.proposal_ids.length>50||v.proposal_ids.some(x=>!id(x))||new Set(v.proposal_ids).size!==v.proposal_ids.length)bad();
  if(Date.parse(v.expires_at)<=at)throw new ClientError('AUTHENTICATION_REQUIRED');
  if(v.roles.some(r=>CASE_ROLES.includes(r))?v.roles.some(r=>!CASE_ROLES.includes(r)):v.roles.length!==1)bad();
- if(v.role!=='OPERATOR'&&(v.operations_ready!==null||v.proposal_ids.length)||v.role==='OPERATOR'&&v.operations_ready!==null&&!bool(v.operations_ready))bad();
+ if(v.role!=='OPERATOR'&&(v.operations_ready!==null||v.proposal_ids.length||v.arbitration_available)||v.role==='OPERATOR'&&v.operations_ready!==null&&!bool(v.operations_ready))bad();
  for(const [k,val] of Object.entries(v.account))if(k==='wallet_consent_active'?!bool(val):!accountEnums[k]?.includes(val))bad();
  const cases=CASE_ROLES.includes(v.role),seen=new Set();
  for(const row of v.records){
@@ -75,7 +75,7 @@ const describe=v=>typeof v==='boolean'?(v?'Yes':'No'):v===null?'Not available':S
 const labels={wallet_consent_active:'Current wallet consent',licence:'Licence status',proof_of_delivery:'Proof of delivery',offer_expires_at:'Offer expiry',order_id:'Order',receipt_status:'Canonical receipt'};
 if(typeof document!=='undefined'){
  const $=s=>document.querySelector(s),sessionForm=$('#session-form'),workspace=$('#workspace'),roleSelect=$('#role'),caseSelect=$('#case-select'),caseAction=$('#case-action');
- let credentials=null,view=null,selected=null,epoch=0,controller=null,timer=null,busy=false;
+ let credentials=null,view=null,selected=null,epoch=0,controller=null,timer=null,refreshTimer=null,busy=false;
  function empty(el){el.replaceChildren();}
  function option(el,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;el.append(o);}
  function definition(el,values){empty(el);for(const [k,v] of Object.entries(values)){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=labels[k]??describe(k);dd.textContent=describe(v);el.append(dt,dd);}}
@@ -86,7 +86,7 @@ if(typeof document!=='undefined'){
   for(const s of ['#proposal','#evidence','#arb-order','#arb-ref'])$(s).value='';
   $('#detail').hidden=true;$('#case-section').hidden=true;$('#arbitration-section').hidden=true;$('#proposal-fields').hidden=true;
  }
- function invalidate(){epoch++;controller?.abort();controller=null;clearTimeout(timer);timer=null;busy=false;}
+ function invalidate(){epoch++;controller?.abort();controller=null;clearTimeout(timer);clearTimeout(refreshTimer);timer=null;refreshTimer=null;busy=false;}
  function disconnect(message='Disconnected. Server-side session revocation is managed by 420Identity.'){
   invalidate();credentials=null;clearView();sessionForm.reset();sessionForm.hidden=false;$('#disconnect').hidden=true;$('#session-status').textContent=message;
  }
@@ -110,6 +110,8 @@ if(typeof document!=='undefined'){
   $('#submit-case').disabled=busy||!caseAction.value;$('#case-read').disabled=busy||!existing;
  }
  function render(next,orderId){
+  const changedRole=view?.role!==next.role;
+  if(changedRole){for(const s of ['#case-status','#arb-status'])$(s).textContent='';for(const s of ['#proposal','#evidence','#arb-order','#arb-ref'])$(s).value='';}
   view=next;selected=orderId;workspace.hidden=false;sessionForm.hidden=true;$('#disconnect').hidden=false;
   $('#session-status').textContent='Authenticated private session. Regulated operations disabled.';
   empty(roleSelect);for(const r of next.roles)option(roleSelect,r,describe(r));roleSelect.value=next.role;
@@ -125,7 +127,7 @@ if(typeof document!=='undefined'){
    button.addEventListener('click',()=>{if(cases){caseSelect.value=record.id;actions();$('#case-title').focus();}else load(next.role,record.id,true);});
    li.append(button);$('#records').append(li);
   }
-  $('#detail').hidden=!next.detail;if(next.detail)definition($('#detail-values'),next.detail);
+  $('#detail').hidden=!next.detail;empty($('#detail-values'));if(next.detail)definition($('#detail-values'),next.detail);
   const prior=caseSelect.value;empty(caseSelect);
   $('#case-section').hidden=!cases;
   if(cases){
@@ -134,15 +136,16 @@ if(typeof document!=='undefined'){
    if([...caseSelect.options].some(x=>x.value===prior))caseSelect.value=prior;
   }
   actions();empty($('#arb-case'));
-  $('#arbitration-section').hidden=next.role!=='OPERATOR'||!next.records.length;
+  $('#arbitration-section').hidden=!next.arbitration_available||!next.records.length;
   if(next.role==='OPERATOR')for(const row of next.records)option($('#arb-case'),row.id,row.id);
-  armExpiry();
+  armExpiry();clearTimeout(refreshTimer);
+  refreshTimer=setTimeout(()=>{if(!document.hidden&&credentials&&view&&!busy)load(view.role,selected);},30000);
  }
  async function run(fn){
   if(!credentials||busy)return;
   if(view&&Date.parse(view.expires_at)<=Date.now()){disconnect(messages.AUTHENTICATION_REQUIRED);return;}
-  const generation=++epoch;controller=new AbortController();const signal=controller.signal;
-  const timeout=setTimeout(()=>controller?.abort(),15000);
+  const generation=++epoch;controller=new AbortController();const activeController=controller,signal=activeController.signal;
+  const timeout=setTimeout(()=>activeController.abort(),15000);
   busy=true;$('#refresh').disabled=true;roleSelect.disabled=true;actions();
   try{await fn({...credentials,signal},()=>epoch===generation);}
   catch(e){if(epoch===generation)failed(e);}
@@ -162,7 +165,7 @@ if(typeof document!=='undefined'){
   $('#session-status').textContent='Checking authenticated session…';load();
  });
  $('#disconnect').addEventListener('click',()=>disconnect());
- roleSelect.addEventListener('change',()=>load(roleSelect.value));
+ roleSelect.addEventListener('change',()=>{const role=roleSelect.value;clearView();load(role);});
  $('#refresh').addEventListener('click',()=>load(view?.role??null,selected));
  caseSelect.addEventListener('change',actions);caseAction.addEventListener('change',actions);
  $('#case-form').addEventListener('submit',e=>{
@@ -189,7 +192,7 @@ if(typeof document!=='undefined'){
   });
  });
  $('#arbitration-form').addEventListener('submit',e=>{
-  e.preventDefault();if(view?.role!=='OPERATOR')return;
+  e.preventDefault();if(view?.role!=='OPERATOR'||!view.arbitration_available)return;
   const body={case_id:$('#arb-case').value,order_id:$('#arb-order').value,arbitration_case_id:$('#arb-ref').value};
   if(!view.records.some(r=>r.id===body.case_id)||!id(body.order_id)||!HASH.test(body.arbitration_case_id)){$('#arb-status').textContent=messages.INVALID_REQUEST;return;}
   run(async(auth,current)=>{

@@ -1825,6 +1825,119 @@
           }
         }
       }
+    },
+    "/private/v1/client": {
+      "post": {
+        "x-private-listener": true,
+        "operationId": "client_dashboard",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientDashboardRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated grant-scoped read-only workspace",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientDashboard"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2354,6 +2467,376 @@
           "case_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "ClientDashboardRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "order_id"
+        ],
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CONSUMER",
+                  "COURIER",
+                  "RETAILER",
+                  "OPERATOR",
+                  "SAFETY",
+                  "COMPLIANCE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ClientDashboardRecord": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "state",
+              "revision"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "DRAFT",
+                  "ELIGIBILITY_PENDING",
+                  "ELIGIBLE",
+                  "RETAILER_READY",
+                  "OFFERED",
+                  "ASSIGNED",
+                  "PICKED_UP",
+                  "IN_TRANSIT",
+                  "HANDOFF_PENDING",
+                  "DELIVERED",
+                  "CLOSED",
+                  "DELIVERY_FAILED",
+                  "RETURN_REQUIRED",
+                  "RETURNED",
+                  "RECONCILED",
+                  "CANCELLED",
+                  "EXPIRED",
+                  "DISPUTED"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "state",
+              "revision",
+              "purpose",
+              "expired",
+              "actions"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "enum": [
+                  "PENDING",
+                  "APPROVED",
+                  "EXECUTED",
+                  "REJECTED",
+                  "EXPIRED"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "purpose": {
+                "enum": [
+                  "SAFETY_HOLD",
+                  "INCIDENT_ESCALATION",
+                  "COMPLIANCE_REVIEW"
+                ]
+              },
+              "expired": {
+                "type": "boolean"
+              },
+              "actions": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "approve",
+                    "execute",
+                    "reject",
+                    "expire"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CourierJourney": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_id",
+          "state",
+          "offer_state",
+          "offer_expires_at",
+          "navigation",
+          "custody",
+          "proof_of_delivery"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "ELIGIBILITY_PENDING",
+              "ELIGIBLE",
+              "RETAILER_READY",
+              "OFFERED",
+              "ASSIGNED",
+              "PICKED_UP",
+              "IN_TRANSIT",
+              "HANDOFF_PENDING",
+              "DELIVERED",
+              "CLOSED",
+              "DELIVERY_FAILED",
+              "RETURN_REQUIRED",
+              "RETURNED",
+              "RECONCILED",
+              "CANCELLED",
+              "EXPIRED",
+              "DISPUTED"
+            ]
+          },
+          "offer_state": {
+            "enum": [
+              "NONE",
+              "OFFERED",
+              "ACCEPTED",
+              "DECLINED",
+              "EXPIRED",
+              "SUPERSEDED",
+              "RELEASED"
+            ]
+          },
+          "offer_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "navigation": {
+            "const": "REQUIRES_AUTHORIZED_NAVIGATION"
+          },
+          "custody": {
+            "const": "REQUIRES_SIGNED_CUSTODY_COMMAND"
+          },
+          "proof_of_delivery": {
+            "const": "NOT_DISCLOSED"
+          }
+        }
+      },
+      "ClientDashboard": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "roles",
+          "role",
+          "expires_at",
+          "account",
+          "records",
+          "more",
+          "detail",
+          "proposal_ids",
+          "operations_ready",
+          "arbitration_available",
+          "regulated_operations_enabled"
+        ],
+        "properties": {
+          "schema": {
+            "const": "doobr-client/v1"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "CONSUMER",
+                "COURIER",
+                "RETAILER",
+                "OPERATOR",
+                "SAFETY",
+                "COMPLIANCE"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "role": {
+            "enum": [
+              "CONSUMER",
+              "COURIER",
+              "RETAILER",
+              "OPERATOR",
+              "SAFETY",
+              "COMPLIANCE"
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "account": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "wallet_consent_active"
+                ],
+                "properties": {
+                  "wallet_consent_active": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "enrollment",
+                  "availability",
+                  "credentials"
+                ],
+                "properties": {
+                  "enrollment": {
+                    "const": "CLOSED"
+                  },
+                  "availability": {
+                    "const": "OFFLINE"
+                  },
+                  "credentials": {
+                    "enum": [
+                      "REVIEW_REQUIRED",
+                      "INDEPENDENT_VERIFICATION_REQUIRED"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "intake",
+                  "licence",
+                  "dispatch"
+                ],
+                "properties": {
+                  "intake": {
+                    "const": "CLOSED"
+                  },
+                  "licence": {
+                    "const": "INDEPENDENT_VERIFICATION_REQUIRED"
+                  },
+                  "dispatch": {
+                    "const": "DISABLED"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            ]
+          },
+          "records": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/ClientDashboardRecord"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "detail": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ConsumerOrderView"
+              },
+              {
+                "$ref": "#/components/schemas/RetailerOrder"
+              },
+              {
+                "$ref": "#/components/schemas/CourierJourney"
+              }
+            ]
+          },
+          "proposal_ids": {
+            "type": "array",
+            "maxItems": 50,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "operations_ready": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "arbitration_available": {
+            "type": "boolean"
+          },
+          "regulated_operations_enabled": {
+            "const": false
           }
         }
       }

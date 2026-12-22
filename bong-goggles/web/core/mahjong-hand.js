@@ -1,5 +1,5 @@
 // MJ-3.3: explicit hand lifecycle, trusted commands and frozen claim windows.
-import {INVENTORY,RULESET,RULESET_REVISION,WINDS,FLOWERS,SEASONS,tile,newSecureGame,newSeededFixture,gameFromFixtureWall,validateWallState} from './mahjong-wall.js';
+import {INVENTORY,RULESET,RULESET_REVISION,WINDS,FLOWERS,SEASONS,CANNABIS,tile,newSecureGame,newSeededFixture,gameFromFixtureWall,validateWallState} from './mahjong-wall.js';
 import {scoreHand,settleWin} from './mahjong-score.js';
 const need=(x,m)=>{if(!x)throw Error('Mahjong hand: '+m);};
 const cp=s=>JSON.parse(JSON.stringify(s)),face=id=>tile(id).face,seatOK=x=>Number.isInteger(x)&&x>=0&&x<4;
@@ -7,6 +7,24 @@ const ord=x=>!tile(x).bonus,sort=x=>x.slice().sort(),equal=(a,b)=>JSON.stringify
 const traditional=new Set([...FLOWERS,...SEASONS]),remaining=s=>s.tail-s.head;
 const priority={mahjong:3,pung:2,'exposed-kong':2,chow:1,pass:0};
 const ordinaryFace=x=>face(x);
+const cannabisFaces=new Set(CANNABIS);
+const isCannabis=id=>cannabisFaces.has(face(id));
+// The collection is a derived public view, never a second mutable ownership store.
+export function cannabisCollection(state,seat){
+ need(seatOK(seat),'collection seat');validateHandState(state);
+ return state.players[seat].bonuses.filter(isCannabis);
+}
+// Enforce immutable bonus ownership at every trusted hand transition. Only a
+// tile newly consumed from the shared wall may enter a cannabis collection.
+export function validateCannabisTransition(before,after){
+ need(equal(before.wall,after.wall)&&after.head>=before.head&&after.tail<=before.tail,'cannabis wall continuity');
+ for(let seat=0;seat<4;seat++){
+  const prev=before.players[seat].bonuses.filter(isCannabis),next=after.players[seat].bonuses.filter(isCannabis);
+  need(prev.every(id=>next.includes(id)),'cannabis ownership cannot transfer or disappear');
+  for(const id of next)if(!prev.includes(id)){const i=before.wall.indexOf(id);need(i>=before.head&&i<before.tail&&(i<after.head||i>=after.tail),'cannabis must originate from a new wall draw');}
+ }
+ return true;
+}
 function chow(ids){const f=ids.map(face).sort();const a=f.map(x=>/^(wan|bamboo|circle)-([1-9])$/.exec(x));return a.every(Boolean)&&a.every(x=>x[1]===a[0][1])&&+a[1][2]===+a[0][2]+1&&+a[2][2]===+a[0][2]+2;}
 function same(ids){return ids.every(id=>face(id)===face(ids[0]));}
 function combos(a,n){if(!n)return [[]];const out=[];for(let i=0;i<=a.length-n;i++)for(const b of combos(a.slice(i+1),n-1))out.push([a[i],...b]);return out;}
@@ -109,9 +127,9 @@ export function applyHandCommand(state,cmd){
   else if(cmd.type==='added-kong'){need(s.phase==='discard'&&remaining(s)>0&&Number.isInteger(cmd.meldIndex)&&p.melds[cmd.meldIndex]?.kind==='pung'&&p.hand.includes(cmd.id)&&same([...p.melds[cmd.meldIndex].ids,cmd.id]),'added kong');s.opening=false;s.lastDraw=null;windowFor(s,'rob',seat,cmd.id,false,cmd.meldIndex);}
   else need(false,'unknown command');
  }
- validateHandState(s);return s;
+ validateHandState(s);validateCannabisTransition(state,s);return s;
 }
 // Called only by the trusted authoritative clock/scheduler after its deadline.
 export function expireClaimWindow(state,token){
- validateHandState(state);need(state.window&&state.window.token===token,'expired claim deadline');const s=cp(state);s.rev++;for(let i=0;i<4;i++)if(i!==s.window.from&&s.window.responses[i]===null)s.window.responses[i]=0;resolve(s);validateHandState(s);return s;
+ validateHandState(state);need(state.window&&state.window.token===token,'expired claim deadline');const s=cp(state);s.rev++;for(let i=0;i<4;i++)if(i!==s.window.from&&s.window.responses[i]===null)s.window.responses[i]=0;resolve(s);validateHandState(s);validateCannabisTransition(state,s);return s;
 }

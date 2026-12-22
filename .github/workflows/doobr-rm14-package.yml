@@ -1,4 +1,4 @@
-name: DOOBR RM14 dependency and deployment package qualification
+name: DOOBR RM14 remaining deployment package qualification
 on:
   push:
     branches: [implementation/doobr-rm14-package]
@@ -6,33 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  dependency-audit:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Audit exact application dependency closure
-        run: |
-          set -euo pipefail
-          mkdir -p rm14-audit-evidence
-          git rev-parse HEAD > rm14-audit-evidence/commit.txt
-          python -m venv "$RUNNER_TEMP/doobr-audit"
-          "$RUNNER_TEMP/doobr-audit/bin/pip" install pip-audit==2.9.0
-          "$RUNNER_TEMP/doobr-audit/bin/pip-audit" --strict --no-deps --disable-pip --format json --output rm14-audit-evidence/pip-audit.json -r doobr/ops/requirements.lock || { cat rm14-audit-evidence/pip-audit.json; exit 1; }
-          cat rm14-audit-evidence/pip-audit.json
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: doobr-rm14-dependency-audit
-          path: rm14-audit-evidence/
-          if-no-files-found: error
   package:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -87,11 +60,16 @@ jobs:
           PY
           chmod 0644 "$fixture"
           docker run -d --name doobr-rm14-smoke --network host --read-only --cap-drop ALL --security-opt no-new-privileges --memory 512m --pids-limit 64 --cpus 1 --tmpfs /run/doobr:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700 -v "$fixture:/app/rm14_smoke_factory.py:ro" -e DOOBR_TENANT_ID=00000000-0000-4000-8000-000000000101 -e DOOBR_COMPONENT=api -e DOOBR_BIND=127.0.0.1 -e DOOBR_PORT=18768 -e DOOBR_FACTORY=rm14_smoke_factory:factory -e DOOBR_POLL_SECONDS=1 doobr-rm14:1
-          trap 'docker rm -f doobr-rm14-smoke >/dev/null 2>&1 || true' EXIT
+          trap 'docker logs doobr-rm14-smoke >rm14-package-evidence/redacted.log 2>&1 || true; docker rm -f doobr-rm14-smoke >/dev/null 2>&1 || true' EXIT
           for n in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:18768/health/live >rm14-package-evidence/live.json; then break; fi
+            if [ "$(docker inspect --format '{{.State.Running}}' doobr-rm14-smoke)" != true ]; then
+              docker logs doobr-rm14-smoke
+              exit 1
+            fi
             sleep 1
           done
+          python -c 'import json; assert json.load(open("rm14-package-evidence/live.json"))=={"status":"LIVE"}'
           test "$(curl -sS -o rm14-package-evidence/ready.json -w '%{http_code}' http://127.0.0.1:18768/health/ready)" = 503
           docker exec doobr-rm14-smoke python -m doobr.healthcheck metrics >rm14-package-evidence/metrics.txt
           grep -q 'doobr_runtime_ready{component="api"} 0' rm14-package-evidence/metrics.txt

@@ -483,4 +483,7 @@ def main():
     run(config, deps, stop)
 
 if __name__ == "__main__":
-    main()
+    # Factories import doobr.runtime.Dependencies. Run the canonical module
+    # entry point so -m never compares a __main__ duplicate class identity.
+    from doobr.runtime import main as canonical_main
+    canonical_main()

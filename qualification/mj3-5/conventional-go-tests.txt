@@ -1,0 +1,712 @@
+=== RUN   TestConventionalFixtures
+=== RUN   TestConventionalFixtures/mixed-chows-pungs
+=== RUN   TestConventionalFixtures/all-chow-three-suits
+=== RUN   TestConventionalFixtures/open-all-pungs-dual-wind
+=== RUN   TestConventionalFixtures/half-flush
+=== RUN   TestConventionalFixtures/full-flush
+=== RUN   TestConventionalFixtures/two-dragons
+=== RUN   TestConventionalFixtures/separate-seat-round-winds
+=== RUN   TestConventionalFixtures/irrelevant-wind-set
+=== RUN   TestConventionalFixtures/mixed-terminals-open
+=== RUN   TestConventionalFixtures/terminal-only-exclusive
+=== RUN   TestConventionalFixtures/honour-only-exclusive
+=== RUN   TestConventionalFixtures/self-draw
+=== RUN   TestConventionalFixtures/last-live-draw
+=== RUN   TestConventionalFixtures/last-discard-no-bonus
+=== RUN   TestConventionalFixtures/concealed-kong-discard
+=== RUN   TestConventionalFixtures/exposed-kong-self
+=== RUN   TestConventionalFixtures/concealed-kong-replacement-last
+=== RUN   TestConventionalFixtures/added-kong-concealment
+=== RUN   TestConventionalFixtures/double-kong-replaces-single
+=== RUN   TestConventionalFixtures/rob-added-kong
+=== RUN   TestConventionalFixtures/own-flower-season
+=== RUN   TestConventionalFixtures/seat-dependent-flower-season
+=== RUN   TestConventionalFixtures/foreign-flower-below-minimum
+=== RUN   TestConventionalFixtures/all-flowers-replace-own
+=== RUN   TestConventionalFixtures/all-seasons-replace-own
+=== RUN   TestConventionalFixtures/cannabis-1
+=== RUN   TestConventionalFixtures/cannabis-2
+=== RUN   TestConventionalFixtures/cannabis-3
+=== RUN   TestConventionalFixtures/cannabis-4
+=== RUN   TestConventionalFixtures/cannabis-with-traditional
+=== RUN   TestConventionalFixtures/ambiguous-chows-beat-mixed
+=== RUN   TestConventionalFixtures/ambiguous-pungs-beat-mixed
+=== RUN   TestConventionalFixtures/ambiguous-seven-pairs-overlap
+=== RUN   TestConventionalFixtures/fixed-limit-overrides-conventional
+=== RUN   TestConventionalFixtures/three-faan-minimum-open-chow
+=== RUN   TestConventionalFixtures/two-faan-invalid
+=== RUN   TestConventionalFixtures/invalid-four-sets-shape
+=== RUN   TestConventionalFixtures/ordinary-with-four-kongs-pair
+=== RUN   TestConventionalFixtures/duplicate-physical-id
+=== RUN   TestConventionalFixtures/bonus-as-ordinary
+=== RUN   TestConventionalFixtures/ordinary-as-bonus
+=== RUN   TestConventionalFixtures/unknown-physical-id
+=== RUN   TestConventionalFixtures/invalid-declared-chow
+=== RUN   TestConventionalFixtures/invalid-declared-pung
+=== RUN   TestConventionalFixtures/unknown-meld-kind
+=== RUN   TestConventionalFixtures/wrong-kong-length
+=== RUN   TestConventionalFixtures/duplicate-bonus
+=== RUN   TestConventionalFixtures/invalid-event-chain
+--- PASS: TestConventionalFixtures (0.00s)
+    --- PASS: TestConventionalFixtures/mixed-chows-pungs (0.00s)
+    --- PASS: TestConventionalFixtures/all-chow-three-suits (0.00s)
+    --- PASS: TestConventionalFixtures/open-all-pungs-dual-wind (0.00s)
+    --- PASS: TestConventionalFixtures/half-flush (0.00s)
+    --- PASS: TestConventionalFixtures/full-flush (0.00s)
+    --- PASS: TestConventionalFixtures/two-dragons (0.00s)
+    --- PASS: TestConventionalFixtures/separate-seat-round-winds (0.00s)
+    --- PASS: TestConventionalFixtures/irrelevant-wind-set (0.00s)
+    --- PASS: TestConventionalFixtures/mixed-terminals-open (0.00s)
+    --- PASS: TestConventionalFixtures/terminal-only-exclusive (0.00s)
+    --- PASS: TestConventionalFixtures/honour-only-exclusive (0.00s)
+    --- PASS: TestConventionalFixtures/self-draw (0.00s)
+    --- PASS: TestConventionalFixtures/last-live-draw (0.00s)
+    --- PASS: TestConventionalFixtures/last-discard-no-bonus (0.00s)
+    --- PASS: TestConventionalFixtures/concealed-kong-discard (0.00s)
+    --- PASS: TestConventionalFixtures/exposed-kong-self (0.00s)
+    --- PASS: TestConventionalFixtures/concealed-kong-replacement-last (0.00s)
+    --- PASS: TestConventionalFixtures/added-kong-concealment (0.00s)
+    --- PASS: TestConventionalFixtures/double-kong-replaces-single (0.00s)
+    --- PASS: TestConventionalFixtures/rob-added-kong (0.00s)
+    --- PASS: TestConventionalFixtures/own-flower-season (0.00s)
+    --- PASS: TestConventionalFixtures/seat-dependent-flower-season (0.00s)
+    --- PASS: TestConventionalFixtures/foreign-flower-below-minimum (0.00s)
+    --- PASS: TestConventionalFixtures/all-flowers-replace-own (0.00s)
+    --- PASS: TestConventionalFixtures/all-seasons-replace-own (0.00s)
+    --- PASS: TestConventionalFixtures/cannabis-1 (0.00s)
+    --- PASS: TestConventionalFixtures/cannabis-2 (0.00s)
+    --- PASS: TestConventionalFixtures/cannabis-3 (0.00s)
+    --- PASS: TestConventionalFixtures/cannabis-4 (0.00s)
+    --- PASS: TestConventionalFixtures/cannabis-with-traditional (0.00s)
+    --- PASS: TestConventionalFixtures/ambiguous-chows-beat-mixed (0.00s)
+    --- PASS: TestConventionalFixtures/ambiguous-pungs-beat-mixed (0.00s)
+    --- PASS: TestConventionalFixtures/ambiguous-seven-pairs-overlap (0.00s)
+    --- PASS: TestConventionalFixtures/fixed-limit-overrides-conventional (0.00s)
+    --- PASS: TestConventionalFixtures/three-faan-minimum-open-chow (0.00s)
+    --- PASS: TestConventionalFixtures/two-faan-invalid (0.00s)
+    --- PASS: TestConventionalFixtures/invalid-four-sets-shape (0.00s)
+    --- PASS: TestConventionalFixtures/ordinary-with-four-kongs-pair (0.00s)
+    --- PASS: TestConventionalFixtures/duplicate-physical-id (0.00s)
+    --- PASS: TestConventionalFixtures/bonus-as-ordinary (0.00s)
+    --- PASS: TestConventionalFixtures/ordinary-as-bonus (0.00s)
+    --- PASS: TestConventionalFixtures/unknown-physical-id (0.00s)
+    --- PASS: TestConventionalFixtures/invalid-declared-chow (0.00s)
+    --- PASS: TestConventionalFixtures/invalid-declared-pung (0.00s)
+    --- PASS: TestConventionalFixtures/unknown-meld-kind (0.00s)
+    --- PASS: TestConventionalFixtures/wrong-kong-length (0.00s)
+    --- PASS: TestConventionalFixtures/duplicate-bonus (0.00s)
+    --- PASS: TestConventionalFixtures/invalid-event-chain (0.00s)
+=== RUN   TestConventionalParity
+=== RUN   TestConventionalParity/mixed-chows-pungs
+=== RUN   TestConventionalParity/all-chow-three-suits
+=== RUN   TestConventionalParity/open-all-pungs-dual-wind
+=== RUN   TestConventionalParity/half-flush
+=== RUN   TestConventionalParity/full-flush
+=== RUN   TestConventionalParity/two-dragons
+=== RUN   TestConventionalParity/separate-seat-round-winds
+=== RUN   TestConventionalParity/irrelevant-wind-set
+=== RUN   TestConventionalParity/mixed-terminals-open
+=== RUN   TestConventionalParity/terminal-only-exclusive
+=== RUN   TestConventionalParity/honour-only-exclusive
+=== RUN   TestConventionalParity/self-draw
+=== RUN   TestConventionalParity/last-live-draw
+=== RUN   TestConventionalParity/last-discard-no-bonus
+=== RUN   TestConventionalParity/concealed-kong-discard
+=== RUN   TestConventionalParity/exposed-kong-self
+=== RUN   TestConventionalParity/concealed-kong-replacement-last
+=== RUN   TestConventionalParity/added-kong-concealment
+=== RUN   TestConventionalParity/double-kong-replaces-single
+=== RUN   TestConventionalParity/rob-added-kong
+=== RUN   TestConventionalParity/own-flower-season
+=== RUN   TestConventionalParity/seat-dependent-flower-season
+=== RUN   TestConventionalParity/foreign-flower-below-minimum
+=== RUN   TestConventionalParity/all-flowers-replace-own
+=== RUN   TestConventionalParity/all-seasons-replace-own
+=== RUN   TestConventionalParity/cannabis-1
+=== RUN   TestConventionalParity/cannabis-2
+=== RUN   TestConventionalParity/cannabis-3
+=== RUN   TestConventionalParity/cannabis-4
+=== RUN   TestConventionalParity/cannabis-with-traditional
+=== RUN   TestConventionalParity/ambiguous-chows-beat-mixed
+=== RUN   TestConventionalParity/ambiguous-pungs-beat-mixed
+=== RUN   TestConventionalParity/ambiguous-seven-pairs-overlap
+=== RUN   TestConventionalParity/fixed-limit-overrides-conventional
+=== RUN   TestConventionalParity/three-faan-minimum-open-chow
+=== RUN   TestConventionalParity/two-faan-invalid
+=== RUN   TestConventionalParity/invalid-four-sets-shape
+=== RUN   TestConventionalParity/ordinary-with-four-kongs-pair
+=== RUN   TestConventionalParity/duplicate-physical-id
+=== RUN   TestConventionalParity/bonus-as-ordinary
+=== RUN   TestConventionalParity/ordinary-as-bonus
+=== RUN   TestConventionalParity/unknown-physical-id
+=== RUN   TestConventionalParity/invalid-declared-chow
+=== RUN   TestConventionalParity/invalid-declared-pung
+=== RUN   TestConventionalParity/unknown-meld-kind
+=== RUN   TestConventionalParity/wrong-kong-length
+=== RUN   TestConventionalParity/duplicate-bonus
+=== RUN   TestConventionalParity/invalid-event-chain
+=== RUN   TestConventionalParity/oracle-0-0
+=== RUN   TestConventionalParity/oracle-0-1
+=== RUN   TestConventionalParity/oracle-1-0
+=== RUN   TestConventionalParity/oracle-1-1
+=== RUN   TestConventionalParity/oracle-2-0
+=== RUN   TestConventionalParity/oracle-2-1
+=== RUN   TestConventionalParity/oracle-3-0
+=== RUN   TestConventionalParity/oracle-3-1
+=== RUN   TestConventionalParity/oracle-4-0
+=== RUN   TestConventionalParity/oracle-4-1
+=== RUN   TestConventionalParity/oracle-5-0
+=== RUN   TestConventionalParity/oracle-5-1
+=== RUN   TestConventionalParity/oracle-6-0
+=== RUN   TestConventionalParity/oracle-6-1
+=== RUN   TestConventionalParity/oracle-7-0
+=== RUN   TestConventionalParity/oracle-7-1
+=== RUN   TestConventionalParity/oracle-8-0
+=== RUN   TestConventionalParity/oracle-8-1
+=== RUN   TestConventionalParity/oracle-9-0
+=== RUN   TestConventionalParity/oracle-9-1
+=== RUN   TestConventionalParity/oracle-10-0
+=== RUN   TestConventionalParity/oracle-10-1
+=== RUN   TestConventionalParity/oracle-11-0
+=== RUN   TestConventionalParity/oracle-11-1
+=== RUN   TestConventionalParity/oracle-12-0
+=== RUN   TestConventionalParity/oracle-12-1
+=== RUN   TestConventionalParity/oracle-13-0
+=== RUN   TestConventionalParity/oracle-13-1
+=== RUN   TestConventionalParity/oracle-14-0
+=== RUN   TestConventionalParity/oracle-14-1
+=== RUN   TestConventionalParity/oracle-15-0
+=== RUN   TestConventionalParity/oracle-15-1
+=== RUN   TestConventionalParity/oracle-16-0
+=== RUN   TestConventionalParity/oracle-16-1
+=== RUN   TestConventionalParity/oracle-17-0
+=== RUN   TestConventionalParity/oracle-17-1
+=== RUN   TestConventionalParity/oracle-18-0
+=== RUN   TestConventionalParity/oracle-18-1
+=== RUN   TestConventionalParity/oracle-19-0
+=== RUN   TestConventionalParity/oracle-19-1
+=== RUN   TestConventionalParity/oracle-20-0
+=== RUN   TestConventionalParity/oracle-20-1
+=== RUN   TestConventionalParity/oracle-21-0
+=== RUN   TestConventionalParity/oracle-21-1
+=== RUN   TestConventionalParity/oracle-22-0
+=== RUN   TestConventionalParity/oracle-22-1
+=== RUN   TestConventionalParity/oracle-23-0
+=== RUN   TestConventionalParity/oracle-23-1
+=== RUN   TestConventionalParity/oracle-24-0
+=== RUN   TestConventionalParity/oracle-24-1
+=== RUN   TestConventionalParity/oracle-25-0
+=== RUN   TestConventionalParity/oracle-25-1
+=== RUN   TestConventionalParity/oracle-26-0
+=== RUN   TestConventionalParity/oracle-26-1
+=== RUN   TestConventionalParity/oracle-27-0
+=== RUN   TestConventionalParity/oracle-27-1
+=== RUN   TestConventionalParity/oracle-28-0
+=== RUN   TestConventionalParity/oracle-28-1
+=== RUN   TestConventionalParity/oracle-29-0
+=== RUN   TestConventionalParity/oracle-29-1
+=== RUN   TestConventionalParity/oracle-30-0
+=== RUN   TestConventionalParity/oracle-30-1
+=== RUN   TestConventionalParity/oracle-31-0
+=== RUN   TestConventionalParity/oracle-31-1
+=== RUN   TestConventionalParity/oracle-32-0
+=== RUN   TestConventionalParity/oracle-32-1
+=== RUN   TestConventionalParity/oracle-33-0
+=== RUN   TestConventionalParity/oracle-33-1
+=== RUN   TestConventionalParity/oracle-34-0
+=== RUN   TestConventionalParity/oracle-34-1
+=== RUN   TestConventionalParity/oracle-35-0
+=== RUN   TestConventionalParity/oracle-35-1
+=== RUN   TestConventionalParity/oracle-36-0
+=== RUN   TestConventionalParity/oracle-36-1
+=== RUN   TestConventionalParity/oracle-37-0
+=== RUN   TestConventionalParity/oracle-37-1
+=== RUN   TestConventionalParity/oracle-38-0
+=== RUN   TestConventionalParity/oracle-38-1
+=== RUN   TestConventionalParity/oracle-39-0
+=== RUN   TestConventionalParity/oracle-39-1
+=== RUN   TestConventionalParity/oracle-40-0
+=== RUN   TestConventionalParity/oracle-40-1
+=== RUN   TestConventionalParity/oracle-41-0
+=== RUN   TestConventionalParity/oracle-41-1
+=== RUN   TestConventionalParity/oracle-42-0
+=== RUN   TestConventionalParity/oracle-42-1
+=== RUN   TestConventionalParity/oracle-43-0
+=== RUN   TestConventionalParity/oracle-43-1
+=== RUN   TestConventionalParity/oracle-44-0
+=== RUN   TestConventionalParity/oracle-44-1
+=== RUN   TestConventionalParity/oracle-45-0
+=== RUN   TestConventionalParity/oracle-45-1
+=== RUN   TestConventionalParity/oracle-46-0
+=== RUN   TestConventionalParity/oracle-46-1
+=== RUN   TestConventionalParity/oracle-47-0
+=== RUN   TestConventionalParity/oracle-47-1
+=== RUN   TestConventionalParity/oracle-48-0
+=== RUN   TestConventionalParity/oracle-48-1
+=== RUN   TestConventionalParity/oracle-49-0
+=== RUN   TestConventionalParity/oracle-49-1
+=== RUN   TestConventionalParity/oracle-50-0
+=== RUN   TestConventionalParity/oracle-50-1
+=== RUN   TestConventionalParity/oracle-51-0
+=== RUN   TestConventionalParity/oracle-51-1
+=== RUN   TestConventionalParity/oracle-52-0
+=== RUN   TestConventionalParity/oracle-52-1
+=== RUN   TestConventionalParity/oracle-53-0
+=== RUN   TestConventionalParity/oracle-53-1
+=== RUN   TestConventionalParity/oracle-54-0
+=== RUN   TestConventionalParity/oracle-54-1
+=== RUN   TestConventionalParity/oracle-55-0
+=== RUN   TestConventionalParity/oracle-55-1
+=== RUN   TestConventionalParity/oracle-56-0
+=== RUN   TestConventionalParity/oracle-56-1
+=== RUN   TestConventionalParity/oracle-57-0
+=== RUN   TestConventionalParity/oracle-57-1
+=== RUN   TestConventionalParity/oracle-58-0
+=== RUN   TestConventionalParity/oracle-58-1
+=== RUN   TestConventionalParity/oracle-59-0
+=== RUN   TestConventionalParity/oracle-59-1
+=== RUN   TestConventionalParity/oracle-60-0
+=== RUN   TestConventionalParity/oracle-60-1
+=== RUN   TestConventionalParity/oracle-61-0
+=== RUN   TestConventionalParity/oracle-61-1
+=== RUN   TestConventionalParity/oracle-62-0
+=== RUN   TestConventionalParity/oracle-62-1
+=== RUN   TestConventionalParity/oracle-63-0
+=== RUN   TestConventionalParity/oracle-63-1
+=== RUN   TestConventionalParity/oracle-64-0
+=== RUN   TestConventionalParity/oracle-64-1
+=== RUN   TestConventionalParity/oracle-65-0
+=== RUN   TestConventionalParity/oracle-65-1
+=== RUN   TestConventionalParity/oracle-66-0
+=== RUN   TestConventionalParity/oracle-66-1
+=== RUN   TestConventionalParity/oracle-67-0
+=== RUN   TestConventionalParity/oracle-67-1
+=== RUN   TestConventionalParity/oracle-68-0
+=== RUN   TestConventionalParity/oracle-68-1
+=== RUN   TestConventionalParity/oracle-69-0
+=== RUN   TestConventionalParity/oracle-69-1
+=== RUN   TestConventionalParity/oracle-70-0
+=== RUN   TestConventionalParity/oracle-70-1
+=== RUN   TestConventionalParity/oracle-71-0
+=== RUN   TestConventionalParity/oracle-71-1
+=== RUN   TestConventionalParity/oracle-72-0
+=== RUN   TestConventionalParity/oracle-72-1
+=== RUN   TestConventionalParity/oracle-73-0
+=== RUN   TestConventionalParity/oracle-73-1
+=== RUN   TestConventionalParity/oracle-74-0
+=== RUN   TestConventionalParity/oracle-74-1
+=== RUN   TestConventionalParity/oracle-75-0
+=== RUN   TestConventionalParity/oracle-75-1
+=== RUN   TestConventionalParity/oracle-76-0
+=== RUN   TestConventionalParity/oracle-76-1
+=== RUN   TestConventionalParity/oracle-77-0
+=== RUN   TestConventionalParity/oracle-77-1
+=== RUN   TestConventionalParity/oracle-78-0
+=== RUN   TestConventionalParity/oracle-78-1
+=== RUN   TestConventionalParity/oracle-79-0
+=== RUN   TestConventionalParity/oracle-79-1
+=== RUN   TestConventionalParity/oracle-80-0
+=== RUN   TestConventionalParity/oracle-80-1
+=== RUN   TestConventionalParity/oracle-81-0
+=== RUN   TestConventionalParity/oracle-81-1
+=== RUN   TestConventionalParity/oracle-82-0
+=== RUN   TestConventionalParity/oracle-82-1
+=== RUN   TestConventionalParity/oracle-83-0
+=== RUN   TestConventionalParity/oracle-83-1
+=== RUN   TestConventionalParity/oracle-84-0
+=== RUN   TestConventionalParity/oracle-84-1
+=== RUN   TestConventionalParity/oracle-85-0
+=== RUN   TestConventionalParity/oracle-85-1
+=== RUN   TestConventionalParity/oracle-86-0
+=== RUN   TestConventionalParity/oracle-86-1
+=== RUN   TestConventionalParity/oracle-87-0
+=== RUN   TestConventionalParity/oracle-87-1
+=== RUN   TestConventionalParity/oracle-88-0
+=== RUN   TestConventionalParity/oracle-88-1
+=== RUN   TestConventionalParity/oracle-89-0
+=== RUN   TestConventionalParity/oracle-89-1
+=== RUN   TestConventionalParity/oracle-90-0
+=== RUN   TestConventionalParity/oracle-90-1
+=== RUN   TestConventionalParity/oracle-91-0
+=== RUN   TestConventionalParity/oracle-91-1
+=== RUN   TestConventionalParity/oracle-92-0
+=== RUN   TestConventionalParity/oracle-92-1
+=== RUN   TestConventionalParity/oracle-93-0
+=== RUN   TestConventionalParity/oracle-93-1
+=== RUN   TestConventionalParity/oracle-94-0
+=== RUN   TestConventionalParity/oracle-94-1
+=== RUN   TestConventionalParity/oracle-95-0
+=== RUN   TestConventionalParity/oracle-95-1
+=== RUN   TestConventionalParity/oracle-96-0
+=== RUN   TestConventionalParity/oracle-96-1
+=== RUN   TestConventionalParity/oracle-97-0
+=== RUN   TestConventionalParity/oracle-97-1
+=== RUN   TestConventionalParity/oracle-98-0
+=== RUN   TestConventionalParity/oracle-98-1
+=== RUN   TestConventionalParity/oracle-99-0
+=== RUN   TestConventionalParity/oracle-99-1
+=== RUN   TestConventionalParity/oracle-100-0
+=== RUN   TestConventionalParity/oracle-100-1
+=== RUN   TestConventionalParity/oracle-101-0
+=== RUN   TestConventionalParity/oracle-101-1
+=== RUN   TestConventionalParity/oracle-102-0
+=== RUN   TestConventionalParity/oracle-102-1
+=== RUN   TestConventionalParity/oracle-103-0
+=== RUN   TestConventionalParity/oracle-103-1
+=== RUN   TestConventionalParity/oracle-104-0
+=== RUN   TestConventionalParity/oracle-104-1
+=== RUN   TestConventionalParity/oracle-105-0
+=== RUN   TestConventionalParity/oracle-105-1
+=== RUN   TestConventionalParity/oracle-106-0
+=== RUN   TestConventionalParity/oracle-106-1
+=== RUN   TestConventionalParity/oracle-107-0
+=== RUN   TestConventionalParity/oracle-107-1
+=== RUN   TestConventionalParity/oracle-108-0
+=== RUN   TestConventionalParity/oracle-108-1
+=== RUN   TestConventionalParity/oracle-109-0
+=== RUN   TestConventionalParity/oracle-109-1
+=== RUN   TestConventionalParity/oracle-110-0
+=== RUN   TestConventionalParity/oracle-110-1
+=== RUN   TestConventionalParity/oracle-111-0
+=== RUN   TestConventionalParity/oracle-111-1
+=== RUN   TestConventionalParity/oracle-112-0
+=== RUN   TestConventionalParity/oracle-112-1
+=== RUN   TestConventionalParity/oracle-113-0
+=== RUN   TestConventionalParity/oracle-113-1
+=== RUN   TestConventionalParity/oracle-114-0
+=== RUN   TestConventionalParity/oracle-114-1
+=== RUN   TestConventionalParity/oracle-115-0
+=== RUN   TestConventionalParity/oracle-115-1
+=== RUN   TestConventionalParity/oracle-116-0
+=== RUN   TestConventionalParity/oracle-116-1
+=== RUN   TestConventionalParity/oracle-117-0
+=== RUN   TestConventionalParity/oracle-117-1
+=== RUN   TestConventionalParity/oracle-118-0
+=== RUN   TestConventionalParity/oracle-118-1
+=== RUN   TestConventionalParity/oracle-119-0
+=== RUN   TestConventionalParity/oracle-119-1
+=== RUN   TestConventionalParity/oracle-120-0
+=== RUN   TestConventionalParity/oracle-120-1
+=== RUN   TestConventionalParity/oracle-121-0
+=== RUN   TestConventionalParity/oracle-121-1
+=== RUN   TestConventionalParity/oracle-122-0
+=== RUN   TestConventionalParity/oracle-122-1
+=== RUN   TestConventionalParity/oracle-123-0
+=== RUN   TestConventionalParity/oracle-123-1
+=== RUN   TestConventionalParity/oracle-124-0
+=== RUN   TestConventionalParity/oracle-124-1
+=== RUN   TestConventionalParity/oracle-125-0
+=== RUN   TestConventionalParity/oracle-125-1
+=== RUN   TestConventionalParity/oracle-126-0
+=== RUN   TestConventionalParity/oracle-126-1
+=== RUN   TestConventionalParity/oracle-127-0
+=== RUN   TestConventionalParity/oracle-127-1
+--- PASS: TestConventionalParity (0.01s)
+    --- PASS: TestConventionalParity/mixed-chows-pungs (0.00s)
+    --- PASS: TestConventionalParity/all-chow-three-suits (0.00s)
+    --- PASS: TestConventionalParity/open-all-pungs-dual-wind (0.00s)
+    --- PASS: TestConventionalParity/half-flush (0.00s)
+    --- PASS: TestConventionalParity/full-flush (0.00s)
+    --- PASS: TestConventionalParity/two-dragons (0.00s)
+    --- PASS: TestConventionalParity/separate-seat-round-winds (0.00s)
+    --- PASS: TestConventionalParity/irrelevant-wind-set (0.00s)
+    --- PASS: TestConventionalParity/mixed-terminals-open (0.00s)
+    --- PASS: TestConventionalParity/terminal-only-exclusive (0.00s)
+    --- PASS: TestConventionalParity/honour-only-exclusive (0.00s)
+    --- PASS: TestConventionalParity/self-draw (0.00s)
+    --- PASS: TestConventionalParity/last-live-draw (0.00s)
+    --- PASS: TestConventionalParity/last-discard-no-bonus (0.00s)
+    --- PASS: TestConventionalParity/concealed-kong-discard (0.00s)
+    --- PASS: TestConventionalParity/exposed-kong-self (0.00s)
+    --- PASS: TestConventionalParity/concealed-kong-replacement-last (0.00s)
+    --- PASS: TestConventionalParity/added-kong-concealment (0.00s)
+    --- PASS: TestConventionalParity/double-kong-replaces-single (0.00s)
+    --- PASS: TestConventionalParity/rob-added-kong (0.00s)
+    --- PASS: TestConventionalParity/own-flower-season (0.00s)
+    --- PASS: TestConventionalParity/seat-dependent-flower-season (0.00s)
+    --- PASS: TestConventionalParity/foreign-flower-below-minimum (0.00s)
+    --- PASS: TestConventionalParity/all-flowers-replace-own (0.00s)
+    --- PASS: TestConventionalParity/all-seasons-replace-own (0.00s)
+    --- PASS: TestConventionalParity/cannabis-1 (0.00s)
+    --- PASS: TestConventionalParity/cannabis-2 (0.00s)
+    --- PASS: TestConventionalParity/cannabis-3 (0.00s)
+    --- PASS: TestConventionalParity/cannabis-4 (0.00s)
+    --- PASS: TestConventionalParity/cannabis-with-traditional (0.00s)
+    --- PASS: TestConventionalParity/ambiguous-chows-beat-mixed (0.00s)
+    --- PASS: TestConventionalParity/ambiguous-pungs-beat-mixed (0.00s)
+    --- PASS: TestConventionalParity/ambiguous-seven-pairs-overlap (0.00s)
+    --- PASS: TestConventionalParity/fixed-limit-overrides-conventional (0.00s)
+    --- PASS: TestConventionalParity/three-faan-minimum-open-chow (0.00s)
+    --- PASS: TestConventionalParity/two-faan-invalid (0.00s)
+    --- PASS: TestConventionalParity/invalid-four-sets-shape (0.00s)
+    --- PASS: TestConventionalParity/ordinary-with-four-kongs-pair (0.00s)
+    --- PASS: TestConventionalParity/duplicate-physical-id (0.00s)
+    --- PASS: TestConventionalParity/bonus-as-ordinary (0.00s)
+    --- PASS: TestConventionalParity/ordinary-as-bonus (0.00s)
+    --- PASS: TestConventionalParity/unknown-physical-id (0.00s)
+    --- PASS: TestConventionalParity/invalid-declared-chow (0.00s)
+    --- PASS: TestConventionalParity/invalid-declared-pung (0.00s)
+    --- PASS: TestConventionalParity/unknown-meld-kind (0.00s)
+    --- PASS: TestConventionalParity/wrong-kong-length (0.00s)
+    --- PASS: TestConventionalParity/duplicate-bonus (0.00s)
+    --- PASS: TestConventionalParity/invalid-event-chain (0.00s)
+    --- PASS: TestConventionalParity/oracle-0-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-0-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-1-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-1-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-2-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-2-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-3-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-3-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-4-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-4-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-5-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-5-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-6-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-6-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-7-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-7-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-8-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-8-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-9-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-9-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-10-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-10-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-11-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-11-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-12-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-12-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-13-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-13-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-14-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-14-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-15-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-15-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-16-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-16-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-17-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-17-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-18-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-18-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-19-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-19-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-20-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-20-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-21-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-21-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-22-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-22-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-23-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-23-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-24-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-24-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-25-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-25-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-26-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-26-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-27-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-27-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-28-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-28-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-29-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-29-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-30-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-30-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-31-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-31-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-32-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-32-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-33-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-33-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-34-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-34-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-35-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-35-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-36-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-36-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-37-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-37-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-38-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-38-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-39-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-39-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-40-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-40-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-41-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-41-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-42-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-42-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-43-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-43-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-44-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-44-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-45-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-45-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-46-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-46-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-47-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-47-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-48-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-48-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-49-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-49-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-50-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-50-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-51-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-51-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-52-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-52-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-53-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-53-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-54-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-54-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-55-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-55-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-56-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-56-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-57-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-57-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-58-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-58-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-59-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-59-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-60-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-60-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-61-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-61-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-62-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-62-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-63-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-63-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-64-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-64-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-65-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-65-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-66-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-66-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-67-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-67-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-68-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-68-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-69-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-69-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-70-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-70-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-71-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-71-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-72-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-72-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-73-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-73-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-74-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-74-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-75-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-75-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-76-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-76-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-77-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-77-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-78-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-78-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-79-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-79-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-80-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-80-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-81-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-81-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-82-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-82-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-83-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-83-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-84-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-84-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-85-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-85-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-86-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-86-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-87-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-87-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-88-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-88-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-89-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-89-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-90-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-90-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-91-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-91-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-92-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-92-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-93-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-93-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-94-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-94-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-95-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-95-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-96-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-96-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-97-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-97-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-98-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-98-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-99-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-99-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-100-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-100-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-101-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-101-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-102-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-102-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-103-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-103-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-104-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-104-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-105-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-105-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-106-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-106-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-107-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-107-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-108-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-108-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-109-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-109-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-110-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-110-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-111-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-111-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-112-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-112-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-113-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-113-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-114-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-114-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-115-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-115-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-116-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-116-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-117-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-117-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-118-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-118-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-119-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-119-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-120-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-120-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-121-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-121-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-122-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-122-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-123-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-123-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-124-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-124-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-125-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-125-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-126-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-126-1 (0.00s)
+    --- PASS: TestConventionalParity/oracle-127-0 (0.00s)
+    --- PASS: TestConventionalParity/oracle-127-1 (0.00s)
+=== RUN   TestConventionalSettlement
+--- PASS: TestConventionalSettlement (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall	0.016s

@@ -1,0 +1,148 @@
+//go:build account420_integration
+
+package account
+
+import(
+ "bytes"
+ "context"
+ "encoding/json"
+ "crypto/hmac"
+ "crypto/sha256"
+ "crypto/x509"
+ "encoding/hex"
+ "io"
+ "os"
+ "os/exec"
+ "sync/atomic"
+ "net/http"
+ "net/http/httptest"
+ "net/url"
+ "strings"
+ "testing"
+
+ gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
+ ss "github.com/420integrated/420-integrated/services/smoke-signals"
+)
+
+func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
+ ctx:=context.Background();db:=sessionDB(t);if e:=gateway.Migrate(ctx,db);e!=nil{t.Fatal(e)};if e:=ss.Migrate(ctx,db);e!=nil{t.Fatal(e)}
+ store,e:=NewStore(db,[]string{"bong-goggles",ss.AppID});if e!=nil{t.Fatal(e)}
+ mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
+ uid1,_:=newID();uid2,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:ss.AppID,Name:"SmokeSignals",RedirectURI:ss.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ client:=&http.Client{Transport:ssTransport(func(r *http.Request)(*http.Response,error){
+  q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
+ })}
+ g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:db,ClientSecret:secret,SessionKey:bytes.Repeat([]byte{31},32),TrustedTLSProxy:true,Client:client});if e!=nil{t.Fatal(e)}
+ h,e:=ss.New(db,g);if e!=nil{t.Fatal(e)}
+ call:=func(method,path string,cookie *http.Cookie,body,origin string)*httptest.ResponseRecorder{
+  r:=httptest.NewRequest(method,ss.Origin+path,strings.NewReader(body));r.RemoteAddr="198.51.100.91:12345";if cookie!=nil{r.AddCookie(cookie)}
+  if method!="GET"{r.Header.Set("Origin",origin);if body!=""{r.Header.Set("Content-Type","application/json")}}
+  w:=httptest.NewRecorder();h.ServeHTTP(w,r);return w
+ }
+ get:=func(path string,c *http.Cookie,want int)*httptest.ResponseRecorder{t.Helper();r:=call("GET",path,c,"","");if r.Code!=want{t.Fatalf("GET %s: %d want %d %s",path,r.Code,want,r.Body.String())};return r}
+ send:=func(method,path string,c *http.Cookie,body string,want int)*httptest.ResponseRecorder{t.Helper();r:=call(method,path,c,body,ss.Origin);if r.Code!=want{t.Fatalf("%s %s: %d want %d %s",method,path,r.Code,want,r.Body.String())};return r}
+ signIn:=func(email,uid string)(*http.Cookie,string){
+  t.Helper();source:=mustIssueSession(t,central.sessions,freshEmail(t,auth,mail,email).Proof)
+  start:=get(gateway.APIPath+"auth/start",nil,303)
+  u,e:=url.Parse(start.Header().Get("Location"));if e!=nil{t.Fatal(e)};q:=u.Query()
+  req:=SSORequest{App:q.Get("app"),RedirectURI:q.Get("redirect_uri"),State:q.Get("state"),CodeChallenge:q.Get("code_challenge")}
+  transfer,e:=central.sso.Authorize(ctx,source.Token,req,true,mustRandom(t));if e!=nil{t.Fatal(e)}
+  callback,e:=url.Parse(transfer.RedirectURI);if e!=nil{t.Fatal(e)}
+  finish:=get(callback.RequestURI(),start.Result().Cookies()[0],303);var cookie *http.Cookie;for _,c:=range finish.Result().Cookies(){if c.Name==gateway.CookieSession{cookie=c}};if cookie==nil||!cookie.HttpOnly||!cookie.Secure{t.Fatal("missing secure app session")}
+  status:=get(gateway.APIPath+"auth/session",cookie,200)
+  var sess struct{Subject string;Authenticated bool};if e=json.Unmarshal(status.Body.Bytes(),&sess);e!=nil||!sess.Authenticated||sess.Subject==""{t.Fatal("session",e,status.Body.String())}
+  handle:="ss_"+strings.ReplaceAll(uid,"-","")[:20]
+  b,_:=json.Marshal(ss.Input{Handle:handle,DisplayName:handle,Public:true});send("PUT","/api/v1/me",cookie,string(b),200)
+  return cookie,sess.Subject
+ }
+
+ // Real disposable-chain deployment with an independent operator, viewer
+ // and canonical sponsor fixture. Use the existing actual central SSO handler.
+ a,subjectA:=signIn(emails[0],uid1);b,subjectB:=signIn(emails[1],uid2)
+ const path="/api/v1/sponsored"
+ get(path,nil,401)
+ if !strings.Contains(get(path,a,200).Body.String(),`"available":false`){t.Fatal("disabled advertising not isolated")}
+ rpcURL,fixture:=os.Getenv("SS11_ANVIL_RPC"),strings.ToLower(os.Getenv("SS11_FIXTURE"))
+ if rpcURL!="http://127.0.0.1:8545"||len(fixture)!=42{t.Fatal("disposable local chain required")}
+ cast:=func(args ...string)string{t.Helper();cmd:=exec.Command("cast",args...);out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("cast fixture failure %v: %s",e,out)};return strings.TrimSpace(string(out))}
+ var accounts []string;if e=json.Unmarshal([]byte(cast("rpc","--rpc-url",rpcURL,"eth_accounts")),&accounts);e!=nil||len(accounts)<3{t.Fatal("local accounts",e)}
+ operator,viewer,other:=strings.ToLower(accounts[0]),strings.ToLower(accounts[1]),strings.ToLower(accounts[2])
+ read:=func(name,typ string)string{return strings.ToLower(cast("call","--rpc-url",rpcURL,fixture,name+"()("+typ+")"))}
+ cfg:=ss.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),SubjectKey:bytes.Repeat([]byte{8},32),EngagementKey:bytes.Repeat([]byte{7},32),Identity:db}
+ id,policy:=read("campaign","bytes32"),read("policy","bytes32")
+ cfg.Creative=[]ss.SponsoredCreative{{ID:id,Policy:policy,Title:"Approved fixture creative",Body:"Static reviewed text only",SponsorLabel:"Local sponsor"}}
+ var genesis struct{Hash string};if e=json.Unmarshal([]byte(cast("block","0","--rpc-url",rpcURL,"--json")),&genesis);e!=nil||len(genesis.Hash)!=66{t.Fatal("genesis",e)};cfg.GenesisHash=strings.ToLower(genesis.Hash)
+ for _,address:=range []string{cfg.Campaigns,cfg.Treasury,cfg.Proofs,cfg.Consent,cfg.Rewards,cfg.Verifier}{raw:=cast("code","--rpc-url",rpcURL,address);v,e:=hex.DecodeString(strings.TrimPrefix(raw,"0x"));if e!=nil||len(v)==0{t.Fatal("code",e)};digest:=sha256.Sum256(v);cfg.CodeSHA256[address]=hex.EncodeToString(digest[:])}
+ var outage atomic.Bool
+ proxy:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  if outage.Load(){w.WriteHeader(503);return};q,e:=http.NewRequestWithContext(r.Context(),"POST",rpcURL,r.Body);if e!=nil{w.WriteHeader(500);return};q.Header.Set("Content-Type","application/json")
+  resp,e:=http.DefaultClient.Do(q);if e!=nil{w.WriteHeader(502);return};defer resp.Body.Close();w.WriteHeader(resp.StatusCode);_,_=io.Copy(w,resp.Body)
+ }));defer proxy.Close();roots:=x509.NewCertPool();roots.AddCert(proxy.Certificate());cfg.RPC=proxy.URL
+ if e=h.ConfigureSponsoredWithRoots(cfg,roots);e!=nil{t.Fatal("sponsored config",e)}
+ // The test owns both local EOA keys. This fixture installs the already
+ // verified association; it does not claim to requalify Wallet-link signatures.
+ link:=func(subject,wallet string)string{
+  t.Helper();var account string;if e=db.QueryRow("SELECT account_id::text FROM account420.app_subjects WHERE subject_id=$1 AND app_id=$2",subject,ss.AppID).Scan(&account);e!=nil{t.Fatal(e)}
+  wid,_:=newID();if _,e=db.Exec("INSERT INTO account420.wallet_links(id,account_id,chain_id,wallet_address,kind) VALUES($1,$2,31337,$3,'eoa')",wid,account,wallet);e!=nil{t.Fatal(e)}
+  mac:=hmac.New(sha256.New,cfg.SubjectKey);mac.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(mac.Sum(nil))
+ }
+ key:=link(subjectA,viewer);_ = link(subjectB,other)
+ transact:=func(from,to,sig string,args ...string){t.Helper();v:=[]string{"send","--rpc-url",rpcURL,"--unlocked","--from",from,to,sig};cast(append(v,args...)...);cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")}
+ type campaignView struct{Creative ss.SponsoredCreative;Eligible,CanObserve,OptedIn bool;Funded,Reserved,Paid,Refunded,State string}
+ type rewardView struct{ID,Account,Amount,State string}
+ type stateView struct{Available bool;Items []campaignView;History []rewardView}
+ state:=func(cookie *http.Cookie)stateView{t.Helper();var v stateView;raw:=get(path,cookie,200).Body.String();if strings.Contains(raw,subjectA)||strings.Contains(raw,subjectB)||strings.Contains(raw,key){t.Fatal("private identity leak")};if e=json.Unmarshal([]byte(raw),&v);e!=nil||!v.Available{t.Fatal("canonical discovery",e,raw)};return v}
+ cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")
+ if v:=state(a);len(v.Items)!=0{t.Fatal("unadmitted creative shown")}
+ // Independent operator admission binds the shared stable subject commitment,
+ // not a campaign-supplied or browser-supplied identity.
+ transact(operator,fixture,"admit(address,bytes32)",viewer,key)
+ if _,e=db.Exec("INSERT INTO smoke_signals.sponsored_admissions(subject,campaign,wallet,audience_key,approved_until) VALUES($1,$2,$3,$4,clock_timestamp()+interval '1 day')",subjectA,id,viewer,key);e!=nil{t.Fatal(e)}
+ v:=state(a);if len(v.Items)!=1||v.Items[0].Creative.Title!=""||v.Items[0].Eligible{t.Fatal("default opt-out leaked creative",v)}
+ if v:=state(b);len(v.Items)!=0{t.Fatal("foreign audience access",v)}
+ if r:=call("PUT",path+"/consent",a,`{"scope":"all","enabled":true}`,"https://evil.example.org");r.Code!=401{t.Fatal("cross-site consent mutation",r.Code)}
+ send("PUT",path+"/consent",a,`{"scope":"all","enabled":true}`,200);send("PUT",path+"/consent",a,`{"scope":"`+id+`","enabled":true}`,200)
+ transact(viewer,cfg.Verifier,"setAppConsent(bool)","true")
+ transact(viewer,cfg.Consent,"setGlobal(address,bool,bytes32)",viewer,"true",policy)
+ transact(viewer,cfg.Consent,"setCampaign(address,bytes32,bool,bytes32)",viewer,id,"true",policy)
+ v=state(a);if len(v.Items)!=1||!v.Items[0].Eligible||!v.Items[0].CanObserve||v.Items[0].Creative.Title!=cfg.Creative[0].Title||v.Items[0].Funded!="100000000000000000"{t.Fatal("eligible creative",v)}
+ // A separately configured tampered creative cannot be rendered, even though
+ // the same canonical campaign and SSO account are valid.
+ bad:=cfg;bad.Creative=append([]ss.SponsoredCreative(nil),cfg.Creative...);bad.Creative[0].Body="Tampered creative"
+ badHandler,e:=ss.New(db,g);if e!=nil||badHandler.ConfigureSponsoredWithRoots(bad,roots)!=nil{t.Fatal("bad fixture setup",e)}
+ q:=httptest.NewRequest("GET",ss.Origin+path,nil);q.AddCookie(a);w:=httptest.NewRecorder();badHandler.ServeHTTP(w,q)
+ if w.Code!=200||strings.Contains(w.Body.String(),"Tampered creative")||strings.Contains(w.Body.String(),cfg.Creative[0].Title){t.Fatal("creative commitment bypass",w.Code,w.Body.String())}
+ body:=`{"campaign":"`+id+`"}`
+ send("POST",path+"/start",b,body,403)
+ var begun struct{Engagement string;MinimumSeconds int};if e=json.Unmarshal(send("POST",path+"/start",a,body,200).Body.Bytes(),&begun);e!=nil||len(begun.Engagement)!=66||begun.MinimumSeconds!=15{t.Fatal("engagement",e)}
+ finish:=`{"campaign":"`+id+`","engagement":"`+begun.Engagement+`"}`
+ send("POST",path+"/start",a,body,403);send("POST",path+"/finish",a,finish,403)
+ // Time acceleration is confined to the disposable test DB.
+ if _,e=db.Exec("UPDATE smoke_signals.sponsored_observations SET started_at=clock_timestamp()-interval '20 seconds' WHERE engagement=$1",begun.Engagement);e!=nil{t.Fatal(e)}
+ send("POST",path+"/finish",b,finish,403);send("POST",path+"/finish",a,finish,200);send("POST",path+"/finish",a,finish,403)
+ planBody:=`{"engagement":"`+begun.Engagement+`","reviewCommitment":"0x`+strings.Repeat("b",64)+`","reviewed":true}`
+ proof:=func(credential,payload string,want int)*httptest.ResponseRecorder{
+  t.Helper();q:=httptest.NewRequest("POST",ss.Origin+"/api/v1/internal/sponsored-proof",strings.NewReader(payload));q.Header.Set("Content-Type","application/json");q.Header.Set("Authorization","Bearer "+credential);w:=httptest.NewRecorder();h.ServeHTTP(w,q);if w.Code!=want{t.Fatal("operator boundary",w.Code,want,w.Body.String())};return w
+ }
+ proof("bad",planBody,403);proof(cfg.SourceCredential,strings.Replace(planBody,"true","false",1),400)
+ var plan struct{ChainID,To,Data,Value string;RequiresIndependentReview bool}
+ if e=json.Unmarshal(proof(cfg.SourceCredential,planBody,200).Body.Bytes(),&plan);e!=nil||plan.ChainID!=cfg.ChainID||plan.To!=cfg.Verifier||!plan.RequiresIndependentReview||!strings.HasPrefix(plan.Data,"0xe29cfa87"){t.Fatal("proof intent",e,plan)}
+ // Actual submitted unsigned-intent calldata is executed by the authorized
+ // local Wallet account, never by the app or an in-memory fake reward ledger.
+ cast("send","--rpc-url",rpcURL,"--unlocked","--from",operator,plan.To,"--data",plan.Data)
+ cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45")
+ v=state(a);if len(v.History)!=1||v.History[0].State!="reserved"||v.History[0].Account!=viewer||v.History[0].Amount!="10000000000000000"||v.Items[0].Reserved!="10000000000000000"||v.Items[0].CanObserve{t.Fatal("atomic canonical reserve",v)}
+ if v:=state(b);len(v.History)!=0{t.Fatal("private reward history leak",v)}
+ reward:=v.History[0].ID
+ send("PUT",path+"/consent",a,`{"scope":"all","enabled":false}`,200)
+ proof(cfg.SourceCredential,planBody,403)
+ transact(viewer,cfg.Verifier,"setAppConsent(bool)","false")
+ transact(operator,fixture,"cancel()")
+ transact(viewer,cfg.Rewards,"claim(bytes32,address)",reward,viewer)
+ transact(operator,fixture,"refund()")
+ v=state(a);if len(v.History)!=1||v.History[0].State!="paid"||v.Items[0].Reserved!="0"||v.Items[0].Paid!="10000000000000000"||v.Items[0].Refunded!="90000000000000000"||v.Items[0].State!="5"{t.Fatal("settlement and refund",v)}
+ outage.Store(true);if !strings.Contains(get(path,a,200).Body.String(),`"available":false`){t.Fatal("outage not isolated")}
+ get("/api/v1/feed/latest",a,200);get("/api/v1/me",a,200)
+ send("PUT",path+"/consent",a,`{"scope":"all","enabled":false}`,200)
+}

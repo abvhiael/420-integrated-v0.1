@@ -35,11 +35,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Verify local media processors
+      - name: Provision required SS-07 media processors and deterministic scanner fixture
         run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
           command -v ffmpeg
           command -v ffprobe
-          ffmpeg -hide_banner -encoders | grep -w libx264
+          command -v clamscan
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ss07-encoders.txt"
+          grep -w libx264 "$RUNNER_TEMP/ss07-encoders.txt"
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss07-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss07-test.ndb" >> "$GITHUB_ENV"
+          ffmpeg -version | head -n 1
+          clamscan --version
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -79,11 +88,20 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Verify local media processors
+      - name: Provision required SS-07 media processors and deterministic scanner fixture
         run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
           command -v ffmpeg
           command -v ffprobe
-          ffmpeg -hide_banner -encoders | grep -w libx264
+          command -v clamscan
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ss07-encoders.txt"
+          grep -w libx264 "$RUNNER_TEMP/ss07-encoders.txt"
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss07-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss07-test.ndb" >> "$GITHUB_ENV"
+          ffmpeg -version | head -n 1
+          clamscan --version
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod

@@ -2,6 +2,15 @@
 package smokesignals
 import("bytes";"context";"database/sql";"errors";"image";"image/color";"image/gif";"image/png";"os";"os/exec";"strings";"sync";"testing")
 func ss07PNG(t *testing.T)[]byte{t.Helper();im:=image.NewNRGBA(image.Rect(0,0,64,32));im.Set(2,2,color.RGBA{0,200,20,255});var b bytes.Buffer;if e:=png.Encode(&b,im);e!=nil{t.Fatal(e)};return b.Bytes()}
+func TestSS07ScannerGate(t *testing.T){
+ ctx:=context.Background();id:=ss04ID(t);raw:=ss07PNG(t)
+ if e:=scanRich(ctx,id,"image/png",raw);e!=nil{t.Fatal("clean fixture",e)}
+ bad:=[]byte("SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT")
+ if e:=scanRich(ctx,id,"image/png",bad);!errors.Is(e,ErrSignalInput){t.Fatal("scanner did not reject fixture signature",e)}
+ if e:=scanRich(ctx,id,"video/mp4",bad);!errors.Is(e,ErrSignalInput){t.Fatal("420Media quarantine gate did not reject fixture signature",e)}
+ t.Setenv("SS_MEDIA_SCAN_DB",t.TempDir()+"/missing.ndb")
+ if e:=scanRich(ctx,id,"image/png",raw);e==nil{t.Fatal("missing scanner definitions accepted")}
+}
 func TestSS07MediaSanitization(t *testing.T){
  ctx:=context.Background();raw:=ss07PNG(t)
  b,thumb,e:=sanitizeRich(ctx,"image/png",raw);if e!=nil||len(b)==0||len(thumb)==0{t.Fatal("PNG",e)}

@@ -74,6 +74,7 @@ func(h *Handler) finishUpload(ctx context.Context,actor,id string)error{
  e=tx.QueryRowContext(ctx,"SELECT received,mime,expected_sha,expected_size,content IS NOT NULL FROM smoke_signals.rich_uploads WHERE id=$1 FOR UPDATE",id).Scan(&raw,&mime,&sha,&expected,&ready);if e!=nil{return e}
  if ready{return tx.Commit()}
  if len(raw)!=expected||digestBytes(raw)!=sha{return ErrSignalConflict}
+ if e=scanRich(ctx,id,mime,raw);e!=nil{return e}
  body,thumb,e:=sanitizeRich(ctx,mime,raw);if e!=nil{return e}
  if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.rich_uploads SET received=''::bytea,content=$2,thumbnail=$3,content_sha=$4,thumbnail_sha=$5 WHERE id=$1",id,body,thumb,digestBytes(body),digestBytes(thumb));e!=nil{return e};return tx.Commit()
 }

@@ -1,0 +1,94 @@
+name: SS-11 sponsored attention canonical verifier and application
+on:
+  push:
+    branches: ['feature/smoke-signals-ss11']
+    paths:
+      - '.github/workflows/ss11-sponsored-attention.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Qualify only campaign-bound verifier tests
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-contract"; mkdir -p "$d"
+          export SS11_ROOT="$RUNNER_TEMP/ss11-contracts"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SS11_ROOT"]);dst.mkdir()
+          queue=[src/"test"/"SmokeSignalsAttention420.t.sol"];seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          forge test --root "$SS11_ROOT" --match-contract '^SmokeSignalsAttention420Test$' --match-test '^testSS11' -vv | tee "$d/contracts.txt"
+          test "$(grep -c '\[PASS\] testSS11' "$d/contracts.txt")" -eq 3
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum contracts.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss11-contract-evidence
+          path: ${{ runner.temp }}/ss11-contract
+          if-no-files-found: error
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Private observation and static creative tests
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-app"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS11(PrivateObservationJournal|StaticCreativeIntegrity)$' | tee "$d/source-tests.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - name: Wallet intents and affected static modules
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-app"
+          node --test smoke-signals/web/core/sponsored.test.mjs | tee "$d/wallet.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          node --check smoke-signals/web/core/rewards.mjs
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum source-tests.txt wallet.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss11-application-evidence
+          path: ${{ runner.temp }}/ss11-app
+          if-no-files-found: error

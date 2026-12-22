@@ -1,0 +1,84 @@
+name: SS-07 retain original browser evidence (no application tests)
+on:
+  push:
+    branches: ['qualification/ss07-retain-browser-20261221']
+    paths: ['.github/workflows/ss07-retain-browser.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 144f5d91f12a638191c9bc755496e2f4a6c86a3d
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retain original browser artifact and independently verify repository readback
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss07-browser-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss07-browser-archive/qualification/$QUALIFIED/browser-evidence"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,struct,subprocess,zipfile
+          root=pathlib.Path(os.environ["ARCHIVE"]);root.mkdir(parents=True,exist_ok=False)
+          repo=os.environ["GITHUB_REPOSITORY"];qualified=os.environ["QUALIFIED"]
+          def get(endpoint): return subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def save(name,b):
+              with (root/name).open("xb") as f:f.write(b)
+              return b
+          for rid,source,conclusion in [(50954808143,"d00ef93385d76b19786cb50a3d281dfc38975627","failure"),(50956923979,"9cd65d4fbcde71ab07b0f001ba6f6822f89f258a","failure"),(50961081092,"4bd1df3ee791f241ded19879a73fb78bd1ac8256","failure"),(50961735542,"e80f0a05267f87dcc69a6cd2a323e25d3c2e500b","failure"),(50962260061,qualified,"success")]:
+              receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+              assert receipt["head_sha"]==source and receipt["status"]=="completed" and receipt["conclusion"]==conclusion
+              jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")))
+              assert jobs["total_count"]==len(jobs["jobs"])
+              with zipfile.ZipFile(io.BytesIO(save(f"logs-{rid}.zip",get(f"actions/runs/{rid}/attempts/1/logs")))) as z:assert z.testzip() is None
+          rid=50962260061
+          assert {(j["id"],j["conclusion"]) for j in jobs["jobs"]}=={(157327297381,"success")}
+          artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+          assert artifacts["total_count"]==len(artifacts["artifacts"])==1
+          a=artifacts["artifacts"][0];aid=a["id"]
+          assert aid==17506887068 and a["size_in_bytes"]==2677613 and a["name"]=="ss07-browser-evidence" and not a["expired"] and a["workflow_run"]["head_sha"]==qualified
+          data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+          digest=sha(data)
+          assert len(data)==a["size_in_bytes"] and a["digest"]=="sha256:"+digest and digest=="d32121c17d88fb32950323303a9c5c5d6d90ad0cccfe610e569e561c0c9122a0"
+          dims=[[320,740],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              expected={"browser.json","browser-test.txt","publication.json","source.txt"}|{f"ss07-{w}x{h}.png" for w,h in dims}
+              assert z.testzip() is None and set(z.namelist())==expected|{"SHA256SUMS"} and len(z.namelist())==len(expected)+1
+              checks={}
+              for line in z.read("SHA256SUMS").decode().splitlines():
+                  d,n=line.split(maxsplit=1)
+                  assert n in expected and n not in checks and sha(z.read(n))==d
+                  checks[n]=d
+              assert set(checks)==expected and z.read("source.txt").decode().strip()==qualified
+              b=json.loads(z.read("browser.json"));assert [v["viewport"] for v in b["viewports"]]==dims
+              assert b["character_limit"]==420 and b["browser_channel"]=="chromium" and b["delivery_mime"]=="video/webm"
+              assert all(b[k] is True for k in ["actual_http","multi_image","gif","video","video_range","playback_advanced","article","poll","sensitive_reveal","privacy","deletion"])
+              for v in b["viewports"]:
+                  w,h=v["viewport"];n=f"ss07-{w}x{h}.png"
+                  assert v["status"]=="PASS" and v["screenshot"]==n
+                  im=z.read(n);assert im[:8]==b"\x89PNG\r\n\x1a\n"
+                  pw,ph=struct.unpack(">II",im[16:24]);assert pw==w and ph>=h
+              assert "--- PASS: TestSS07ChromiumRich" in z.read("browser-test.txt").decode()
+              assert "PASS actual playback clock advanced" in z.read("browser-test.txt").decode()
+              assert json.loads(z.read("publication.json"))=={"excludedPlaceholders":8,"published":64,"publishedAssetBytes":3121500,"verified":67}
+          save("verification.json",(json.dumps({"qualified_head":qualified,"run_id":rid,"job_id":157327297381,"artifact_id":aid,"sha256":digest,"internal_checksums":len(checks),"viewports":dims,"status":"PASS","scope":"restricted-acceptance browser; canonical storage and authorized retirement remain open"},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss07-browser-archive"
+          (cd "qualification/$QUALIFIED/browser-evidence" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED/browser-evidence"
+          git commit -m "Retain SS-07 original browser evidence for $QUALIFIED"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss07-browser-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss07-browser-readback/qualification/$QUALIFIED/browser-evidence" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s/browser-evidence\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

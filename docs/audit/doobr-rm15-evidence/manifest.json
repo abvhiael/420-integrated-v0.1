@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM15",
-  "status": "ALL_LOCAL_LANES_PASS_ARCHIVED_PENDING_INDEPENDENT_REPOSITORY_READBACK",
+  "status": "LOCAL_LANES_QUALIFIED_ARCHIVE_VERIFIED_PENDING_SCOPE_REVIEW_AND_MERGE",
   "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
   "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
   "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
@@ -82,7 +82,7 @@
     38348251961,
     38348252647
   ],
-  "freeze": "REPOSITORY_LOCAL_TECHNICAL_CANDIDATE_PINNED",
+  "freeze": "REPOSITORY_LOCAL_TECHNICAL_CANDIDATE_PINNED_AND_VERIFIED",
   "liveDeployment": false,
   "lanes": {
     "discovery": "PASS",
@@ -126,5 +126,20 @@
     }
   ],
   "freezePinCount": 260,
-  "freezeBlob": "13615bc95ed47a73e7a432cb28b4098241efd6ea"
+  "freezeBlob": "13615bc95ed47a73e7a432cb28b4098241efd6ea",
+  "independentReadback": {
+    "archiveCommit": "3d43b09059980260d587da36934cbaa788eafaa0",
+    "sourcePins": 260,
+    "originalZipArchives": 3,
+    "internalChecksums": 10,
+    "jobLogBlobs": 6,
+    "freezeBlob": "13615bc95ed47a73e7a432cb28b4098241efd6ea",
+    "allMatch": true
+  },
+  "operationalGate": "NO_GO",
+  "historicalLevel3Certified": false,
+  "localScopeLimits": [
+    "Actual Pay/Registry/Vault/Arbitration chain adapter observations use a separate local EVM lane, not the same order as the unified service journey.",
+    "Independent signed device/role issuer, Verify/credential and other upstream authorization inputs were exercised through retained controlled fixtures; actual local endpoint integration not newly demonstrated for every upstream authority."
+  ]
 }

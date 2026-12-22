@@ -1,0 +1,13 @@
+{
+  "qualified_head": "9c16f7a23e73693ff0c5b3a39218d29c27449991",
+  "provider_source": "3196346d118522b20c0e7883b9adf869475f45b5",
+  "provider_job": 157361015777,
+  "media_job": 157362218905,
+  "artifact_id": 17511541062,
+  "sha256": "e96b8f99b6b6a018c2d19ded40976e57c84c0f465c485e06b3d87b9d335fc198",
+  "declared_inner_checksums": 2,
+  "original_zip_entries": 513,
+  "packaging_exception": "510 unrelated repository evidence entries included by existing evidence directory; not qualification results; original ZIP preserved unchanged; only declared test/source extracted",
+  "status": "PARTIAL",
+  "scope": "Actual TLS provider and file store, ABI RPC fixtures, Media unauthenticated rejection. No operational chain, 420ID binding or full SmokeSignals lifecycle claim."
+}

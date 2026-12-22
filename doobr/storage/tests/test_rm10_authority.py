@@ -271,3 +271,48 @@ class Database(rm05.RM05):
         self.assertEqual(self.row(),(("PENDING",1),0))
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
             validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),19)
+
+    def test_rm10_recover_committed_decision_and_requester_revocation(self):
+        self.propose("SAFETY_HOLD")
+        def status(role):
+            return self.call("/private/v1/cases/status",role,dict(case_id=self.case))
+        self.assertEqual(status("OPERATOR"),(200,{"status":"PENDING","revision":1,"expired":False,"financial_authority":False}))
+        self.assertEqual(status("SAFETY")[0],200)
+        self.assertEqual(status("COMPLIANCE")[0],403)
+        with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
+            c.execute("UPDATE doobr_private.role_grants SET revoked_at=now() WHERE tenant_id=%s AND actor_id=%s",(self.t,self.private_actors["OPERATOR"]))
+        self.assertEqual(status("OPERATOR")[0],403)
+        self.assertEqual(self.casecall("approve","SAFETY",expected_revision=1)[0],403)
+        self.assertEqual(self.row(),(("PENDING",1),0))
+        with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
+            c.execute("UPDATE doobr_private.role_grants SET revoked_at=NULL WHERE tenant_id=%s AND actor_id=%s",(self.t,self.private_actors["OPERATOR"]))
+        self.assertEqual(self.casecall("approve","SAFETY",expected_revision=1)[0],200)
+        self.restart()
+        self.assertEqual(status("SAFETY")[1]["status"],"APPROVED")
+        self.assertEqual(self.casecall("execute","OPERATOR")[0],200)
+        self.restart()
+        self.assertEqual(status("OPERATOR"),(200,{"status":"EXECUTED","revision":3,"expired":False,"financial_authority":False}))
+        self.assertEqual(self.casecall("execute","OPERATOR")[0],403)
+        self.assertEqual(self.row(),(("EXECUTED",3),2))
+        self.assertEqual(self.state(self.order_id),("DRAFT",1))
+        self.assertEqual(self.call("/private/v1/cases/status","OPERATOR",dict(case_id=rm05.uid()))[0],403)
+
+    def test_rm10_event_receipt_scope_and_upgrade_catalog(self):
+        from psycopg.errors import ForeignKeyViolation
+        self.propose()
+        with self.connect() as db,db.cursor() as c:
+            c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(self.t,))
+            c.execute("SELECT event_id,actor_id FROM doobr_private.console_case_events WHERE tenant_id=%s AND case_id=%s",(self.t,self.case))
+            event,actor=c.fetchone()
+            with self.assertRaises(ForeignKeyViolation):
+                with db.transaction():
+                    c.execute("""INSERT INTO doobr_private.case_authority_receipts
+                        (tenant_id,case_id,event_id,operation,issuer,proof_id,proof_digest,actor_id,binding_digest,recorded_at)
+                        VALUES(%s,%s,%s,'REVIEW','fixture',%s,%s,%s,%s,now())""",
+                        (self.t,self.case,event,rm05.uid(),"a"*64,self.private_actors["SAFETY"],"b"*64))
+                    c.execute("SET CONSTRAINTS ALL IMMEDIATE")
+        self.assertEqual(self.row(),(("PENDING",1),0))
+        self.assertEqual(self.casecall("approve","SAFETY",expected_revision=1)[0],200)
+        self.assertEqual(self.row(),(("APPROVED",2),1))
+        with connect_checked(self.dsn,self.name) as db,db.cursor() as c:
+            validate_catalog(c);verify_ledger(c,migration_plan());self.assertEqual(len(migration_plan()),19)

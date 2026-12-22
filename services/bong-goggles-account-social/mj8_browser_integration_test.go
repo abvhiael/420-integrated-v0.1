@@ -40,17 +40,25 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   if r.URL.Path=="/games/mahjong/play"||r.URL.Path=="/games/mahjong"||r.URL.Path=="/games/mahjong/rules"{http.ServeFile(w,r,filepath.Join(dist,"index.html"));return}
   files.ServeHTTP(w,r)
  }));defer server.Close()
- fixtures:=[]map[string]string{}
- for i:=0;i<7;i++{
-  v:=mjStart(t,h,cookies,4)
-  raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement",i)}
-  fixtures=append(fixtures,map[string]string{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value})
- }
  run:=func(t *testing.T,name string,data any,limit time.Duration){t.Helper();payload,e:=json.Marshal(data);if e!=nil{t.Fatal(e)}
   timeout,cancel:=context.WithTimeout(ctx,limit);defer cancel()
   cmd:=exec.CommandContext(timeout,"node","scripts/qualify-mj8-browser.mjs")
   cmd.Dir=root;cmd.Env=append(os.Environ(),"MJ8_URL="+server.URL,"MJ8_COOKIE_NAME="+cookies[0].Name,name+"="+string(payload))
   out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("%s browser %v\n%s",name,e,out)};t.Logf("%s",out)
+ }
+ if os.Getenv("MJ8_FINAL_ONLY")=="1"{
+  t.Run("FinalGates",func(t *testing.T){
+   v:=mjStart(t,h,cookies,4)
+   raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement")}
+   run(t,"MJ8_MATCHES",[]map[string]string{{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value}},5*time.Minute)
+  })
+  return
+ }
+ fixtures:=[]map[string]string{}
+ for i:=0;i<7;i++{
+  v:=mjStart(t,h,cookies,4)
+  raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement",i)}
+  fixtures=append(fixtures,map[string]string{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value})
  }
  t.Run("Matrix",func(t *testing.T){run(t,"MJ8_MATCHES",fixtures,18*time.Minute)})
  t.Run("Completion",func(t *testing.T){

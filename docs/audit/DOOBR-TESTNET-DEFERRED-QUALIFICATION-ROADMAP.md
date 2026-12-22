@@ -139,3 +139,8 @@ Resume from this consolidated queue with repository truth, current main and orig
 ## RM08 — repository qualification and retained operational acceptance (2026-12-21)
 
 Repository regional discovery, privacy-safe read-only Location/Search/Travel/Maps coverage and packaging are CLOSED upon integration into main; see `docs/audit/DOOBR-RM01-BASELINE.md` and `docs/audit/DOOBR-RM08-DISCOVERY.md`. The existing R02.5/R03.10/R04.7 and R06/DOOBR-AUDIT-9/10 identifiers and all external acceptance requirements are retained. The independently approved regional mapping, managed signer/trust, current policy, approved public Location record, actual provider credentials/endpoints and live external coverage handoff publication remain NOT COMPLETE under existing operational gates. No live delivery eligibility or transaction activation is granted. RM09 is next in the repository register.
+
+
+## RM09 — repository qualification and retained operational acceptance (2026-12-21)
+
+Repository canonical Notifications dispatch, durable outbox, authenticated acknowledgements, retry/dead-letter recovery and interrupted delivery reconciliation are CLOSED upon integration into main; see `docs/audit/DOOBR-RM01-BASELINE.md` and `docs/audit/DOOBR-RM09-NOTIFICATIONS.md`. R02.11/R04.8 and all existing R06/DOOBR-AUDIT-9/10 external acceptance obligations retain their original identifiers. Actual approved recipient/consent and provider authority, managed signing keys, credentials, deployed endpoint and external delivery, revocation, duplicate suppression and recovery acceptance remain NOT COMPLETE under existing operational gates. No regulated operation is authorized. The Arbitration portion of R04.8 remains RM10. RM10 is next in the repository register.

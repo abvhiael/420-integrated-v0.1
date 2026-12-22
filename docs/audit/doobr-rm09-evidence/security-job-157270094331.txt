@@ -1,0 +1,173 @@
+2026-12-22T01:30:03.3127546Z ##[group]Run set -euo pipefail
+2026-12-22T01:30:03.3127990Z [36;1mset -euo pipefail[0m
+2026-12-22T01:30:03.3128321Z [36;1mmkdir -m 700 "$RUNNER_TEMP/rm05-tls"[0m
+2026-12-22T01:30:03.3128674Z [36;1mcd "$RUNNER_TEMP/rm05-tls"[0m
+2026-12-22T01:30:03.3129627Z [36;1mopenssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout server.key -out server.crt[0m
+2026-12-22T01:30:03.3130710Z [36;1mchmod 600 server.key[0m
+2026-12-22T01:30:03.3131397Z [36;1mdocker cp server.crt "$PG_CONTAINER:/var/lib/postgresql/data/server.crt"[0m
+2026-12-22T01:30:03.3131839Z [36;1mdocker cp server.key "$PG_CONTAINER:/var/lib/postgresql/data/server.key"[0m
+2026-12-22T01:30:03.3132446Z [36;1mdocker exec -u root "$PG_CONTAINER" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key[0m
+2026-12-22T01:30:03.3133331Z [36;1mdocker exec -u root "$PG_CONTAINER" chmod 600 /var/lib/postgresql/data/server.key[0m
+2026-12-22T01:30:03.3133832Z [36;1mpython - <<'PY'[0m
+2026-12-22T01:30:03.3134132Z [36;1mimport psycopg, os, time[0m
+2026-12-22T01:30:03.3134939Z [36;1mdsn="host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10"[0m
+2026-12-22T01:30:03.3135609Z [36;1mwith psycopg.connect(dsn,autocommit=True) as db:[0m
+2026-12-22T01:30:03.3135978Z [36;1m    db.execute("ALTER SYSTEM SET ssl = 'on'")[0m
+2026-12-22T01:30:03.3136392Z [36;1m    db.execute("SELECT pg_reload_conf()")[0m
+2026-12-22T01:30:03.3136933Z [36;1msecure=dsn+" sslmode=verify-full sslrootcert="+os.environ["RUNNER_TEMP"]+"/rm05-tls/server.crt channel_binding=require"[0m
+2026-12-22T01:30:03.3137540Z [36;1mfor i in range(20):[0m
+2026-12-22T01:30:03.3137829Z [36;1m    try:[0m
+2026-12-22T01:30:03.3138130Z [36;1m        with psycopg.connect(secure) as db:[0m
+2026-12-22T01:30:03.3138695Z [36;1m            assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)[0m
+2026-12-22T01:30:03.3139293Z [36;1m        break[0m
+2026-12-22T01:30:03.3139512Z [36;1m    except psycopg.OperationalError:[0m
+2026-12-22T01:30:03.3139824Z [36;1m        if i==19: raise[0m
+2026-12-22T01:30:03.3140026Z [36;1m        time.sleep(1)[0m
+2026-12-22T01:30:03.3140261Z [36;1mwith open(os.environ["GITHUB_ENV"],"a") as f:[0m
+2026-12-22T01:30:03.3140720Z [36;1m    f.write("RM05_ADMIN_DSN="+secure+"\n")[0m
+2026-12-22T01:30:03.3141006Z [36;1mPY[0m
+2026-12-22T01:30:03.3176064Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:30:03.3176282Z env:
+2026-12-22T01:30:03.3176507Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.3176868Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:30:03.3177204Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.3177508Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.3177812Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.3178112Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:30:03.3178474Z   PG_CONTAINER: 6fe223bd0fa82e058fa8353d86f3fce61360d822049ff799d7ec2d42000dc114
+2026-12-22T01:30:03.3178797Z ##[endgroup]
+2026-12-22T01:30:03.3565283Z .+..............+......+++++++++++++++++++++++++++++++++++++++*...+..+....+...+++++++++++++++++++++++++++++++++++++++*.....+....+..+.......+..+...+.......+.....................+..+...+...+.+......+........+.........+...+............+............+.+...+..+.........+.+.........+...+.....+.+.....+..........+..+...+.+...+...........+.........+..........+...+.....+...+...................+............+...+........+...+..........+.....+.+...+............+.....+...+.+.........+..+.+..+.......+...........+...+.......+...+......+.......................+......+......+.+.........+.....+.+...+............+.....++++++
+2026-12-22T01:30:03.3614707Z ..+....+..+....+......+...+..+...+++++++++++++++++++++++++++++++++++++++*....+...+++++++++++++++++++++++++++++++++++++++*.+..+.............+.....+....+.....+...++++++
+2026-12-22T01:30:03.3642577Z -----
+2026-12-22T01:30:03.7938328Z ##[group]Run actions/setup-go@v5
+2026-12-22T01:30:03.7938558Z with:
+2026-12-22T01:30:03.7938731Z   go-version-file: go.mod
+2026-12-22T01:30:03.7938924Z   cache: false
+2026-12-22T01:30:03.7939092Z   check-latest: false
+2026-12-22T01:30:03.7941506Z   token: ***
+2026-12-22T01:30:03.7941682Z env:
+2026-12-22T01:30:03.7941897Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.7942245Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:30:03.7942770Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.7943072Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.7943365Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:03.7943662Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:30:03.7944463Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:30:03.7945047Z ##[endgroup]
+2026-12-22T01:30:03.9030223Z Setup go version spec 1.23
+2026-12-22T01:30:03.9136317Z Attempting to download 1.23...
+2026-12-22T01:30:03.9225052Z (node:2984) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T01:30:03.9225905Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T01:30:04.4912624Z matching 1.23...
+2026-12-22T01:30:04.4937632Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-22T01:30:05.7065172Z Extracting Go...
+2026-12-22T01:30:05.7173595Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/855897d4-17de-413b-a592-4a07ff01e1d2 -f /home/runner/work/_temp/e21fee2c-c3ac-4c64-a06a-fa0abf0cf717
+2026-12-22T01:30:06.7117300Z Successfully extracted go to /home/runner/work/_temp/855897d4-17de-413b-a592-4a07ff01e1d2
+2026-12-22T01:30:06.7117728Z Adding to the cache ...
+2026-12-22T01:30:13.2520710Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-22T01:30:13.2522574Z Added go to the path
+2026-12-22T01:30:13.2524470Z Successfully set up Go version 1.23
+2026-12-22T01:30:13.2724169Z go version go1.23.12 linux/amd64
+2026-12-22T01:30:13.2724438Z 
+2026-12-22T01:30:13.2724788Z ##[group]go env
+2026-12-22T01:30:13.4223070Z GO111MODULE=''
+2026-12-22T01:30:13.4223311Z GOARCH='amd64'
+2026-12-22T01:30:13.4223638Z GOBIN=''
+2026-12-22T01:30:13.4223890Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-22T01:30:13.4224222Z GOENV='/home/runner/.config/go/env'
+2026-12-22T01:30:13.4224493Z GOEXE=''
+2026-12-22T01:30:13.4224701Z GOEXPERIMENT=''
+2026-12-22T01:30:13.4224926Z GOFLAGS=''
+2026-12-22T01:30:13.4225149Z GOHOSTARCH='amd64'
+2026-12-22T01:30:13.4225377Z GOHOSTOS='linux'
+2026-12-22T01:30:13.4225619Z GOINSECURE=''
+2026-12-22T01:30:13.4225922Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-22T01:30:13.4226208Z GONOPROXY=''
+2026-12-22T01:30:13.4226420Z GONOSUMDB=''
+2026-12-22T01:30:13.4226616Z GOOS='linux'
+2026-12-22T01:30:13.4226839Z GOPATH='/home/runner/go'
+2026-12-22T01:30:13.4227084Z GOPRIVATE=''
+2026-12-22T01:30:13.4227365Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-22T01:30:13.4227667Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-22T01:30:13.4227912Z GOSUMDB='sum.golang.org'
+2026-12-22T01:30:13.4228109Z GOTMPDIR=''
+2026-12-22T01:30:13.4228271Z GOTOOLCHAIN='auto'
+2026-12-22T01:30:13.4228525Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-22T01:30:13.4228812Z GOVCS=''
+2026-12-22T01:30:13.4228973Z GOVERSION='go1.23.12'
+2026-12-22T01:30:13.4229155Z GODEBUG=''
+2026-12-22T01:30:13.4229317Z GOTELEMETRY='local'
+2026-12-22T01:30:13.4229540Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-22T01:30:13.4229795Z GCCGO='gccgo'
+2026-12-22T01:30:13.4229958Z GOAMD64='v1'
+2026-12-22T01:30:13.4230176Z AR='ar'
+2026-12-22T01:30:13.4230831Z CC='gcc'
+2026-12-22T01:30:13.4231037Z CXX='g++'
+2026-12-22T01:30:13.4231196Z CGO_ENABLED='1'
+2026-12-22T01:30:13.4231831Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-22T01:30:13.4232306Z GOWORK=''
+2026-12-22T01:30:13.4232551Z CGO_CFLAGS='-O2 -g'
+2026-12-22T01:30:13.4232787Z CGO_CPPFLAGS=''
+2026-12-22T01:30:13.4233063Z CGO_CXXFLAGS='-O2 -g'
+2026-12-22T01:30:13.4233372Z CGO_FFLAGS='-O2 -g'
+2026-12-22T01:30:13.4233856Z CGO_LDFLAGS='-O2 -g'
+2026-12-22T01:30:13.4234175Z PKG_CONFIG='pkg-config'
+2026-12-22T01:30:13.4235049Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1645690735=/tmp/go-build -gno-record-gcc-switches'
+2026-12-22T01:30:13.4235767Z 
+2026-12-22T01:30:13.4236190Z ##[endgroup]
+2026-12-22T01:30:13.4440434Z ##[group]Run set -euo pipefail
+2026-12-22T01:30:13.4440924Z [36;1mset -euo pipefail[0m
+2026-12-22T01:30:13.4441180Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:30:13.4441606Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm09_stale.Stale.test_stale_order_and_immutable_event[0m
+2026-12-22T01:30:13.4475706Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:30:13.4475924Z env:
+2026-12-22T01:30:13.4476145Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:13.4476528Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:30:13.4476878Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:13.4477193Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:13.4477486Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:13.4477785Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:30:13.4478871Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:30:13.4479498Z ##[endgroup]
+2026-12-22T01:30:14.1727684Z test_stale_order_and_immutable_event (doobr.storage.tests.test_rm09_stale.Stale.test_stale_order_and_immutable_event) ... ok
+2026-12-22T01:30:14.1728355Z 
+2026-12-22T01:30:14.1728780Z ----------------------------------------------------------------------
+2026-12-22T01:30:14.1729150Z Ran 1 test in 0.458s
+2026-12-22T01:30:14.1729355Z 
+2026-12-22T01:30:14.1729603Z OK
+2026-12-22T01:30:14.2100023Z ##[group]Run go test ./notifications/runtime -run '^TestRM09RecipientAuthorityAndProviderDenial$' -count=1 -v
+2026-12-22T01:30:14.2101305Z [36;1mgo test ./notifications/runtime -run '^TestRM09RecipientAuthorityAndProviderDenial$' -count=1 -v[0m
+2026-12-22T01:30:14.2101988Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:30:14.2148775Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:30:14.2149096Z env:
+2026-12-22T01:30:14.2149431Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:14.2150021Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:30:14.2150753Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:14.2151233Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:14.2151711Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:30:14.2152166Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:30:14.2153559Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:30:14.2154558Z ##[endgroup]
+2026-12-22T01:30:14.2483420Z go: downloading github.com/lib/pq v1.12.0
+2026-12-22T01:30:25.7773017Z === RUN   TestRM09RecipientAuthorityAndProviderDenial
+2026-12-22T01:30:25.7773561Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/denied
+2026-12-22T01:30:25.7843618Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/revoked
+2026-12-22T01:30:25.7894701Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/wrong-authority
+2026-12-22T01:30:25.7947982Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/outage
+2026-12-22T01:30:25.7972784Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/forged-lookup
+2026-12-22T01:30:25.7998045Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/forged-delivery
+2026-12-22T01:30:25.8049856Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/stale
+2026-12-22T01:30:25.8077418Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/wrong-tenant
+2026-12-22T01:30:25.8081757Z === RUN   TestRM09RecipientAuthorityAndProviderDenial/duplicate
+2026-12-22T01:30:25.8136949Z --- PASS: TestRM09RecipientAuthorityAndProviderDenial (0.04s)
+2026-12-22T01:30:25.8137759Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/denied (0.01s)
+2026-12-22T01:30:25.8138268Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/revoked (0.01s)
+2026-12-22T01:30:25.8138768Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/wrong-authority (0.01s)
+2026-12-22T01:30:25.8139251Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/outage (0.00s)
+2026-12-22T01:30:25.8139705Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/forged-lookup (0.00s)
+2026-12-22T01:30:25.8140181Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/forged-delivery (0.01s)
+2026-12-22T01:30:25.8140867Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/stale (0.00s)
+2026-12-22T01:30:25.8141395Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/wrong-tenant (0.00s)
+2026-12-22T01:30:25.8141861Z     --- PASS: TestRM09RecipientAuthorityAndProviderDenial/duplicate (0.01s)
+2026-12-22T01:30:25.8142177Z PASS
+2026-12-22T01:30:25.8145891Z ok  	github.com/420integrated/420-integrated/notifications/runtime	0.040s

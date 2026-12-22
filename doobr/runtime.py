@@ -86,6 +86,7 @@ class Dependencies:
     replay_identity: object = None
     session_store: object = None
     discovery_publisher: object = None
+    notifications: object = None
 
     def validate(self, component):
         if not callable(self.connect) or not callable(self.readiness):
@@ -327,9 +328,14 @@ def worker_once(config, deps, instance_id, started_at):
     if config.component != "worker":
         raise ValueError("not a worker configuration")
     heartbeat(connect=deps.connect, tenant_id=config.tenant_id, instance_id=instance_id,
-              role="MAINTENANCE", started_at=started_at)
-    # Canonical notification dispatch is intentionally not started here. RM09 owns
-    # verified receipt and external delivery composition. Never claim or lose an outbox event.
+              role="OUTBOX" if deps.notifications is not None else "MAINTENANCE", started_at=started_at)
+    if deps.notifications is not None:
+        from .notifications_adapter import dispatch_canonical_once
+        try:
+            return dispatch_canonical_once(connect=deps.connect,tenant=config.tenant_id,adapter=deps.notifications)
+        except Denied:
+            # A fenced lease or temporary database outage must not fabricate a receipt.
+            return None
 
 def run(config, deps, stop=None):
     config.validate()

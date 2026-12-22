@@ -59,6 +59,11 @@ func main() {
   raw,e:=os.ReadFile(path);if e!=nil||len(raw)>65536{log.Fatal("LIFTd notice config unavailable")};var c notifyruntime.LiftdNoticeConfig
   if json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid LIFTd notice config")};h,e:=notifyruntime.NewLiftdNoticeHandler(c,nil);if e!=nil{log.Fatal("invalid LIFTd notice configuration")};if service.ConfigureLiftdNotice(h)!=nil{log.Fatal("LIFTd notice configuration rejected")}
  }
+ if path:=os.Getenv("NOTIFICATIONS_DOOBR_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("DOOBr notice config requires an owner-only regular file")}
+  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("DOOBr notice config unavailable")};var c notifyruntime.DOOBrNoticeConfig
+  if json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid DOOBr notice config")};h,e:=notifyruntime.NewDOOBrNoticeHandler(c,nil);if e!=nil{log.Fatal("invalid DOOBr notice configuration")};if service.ConfigureDOOBrNotice(h)!=nil{log.Fatal("DOOBr notice configuration rejected")}
+ }
 	server := &http.Server{Addr: cfg.ListenAddr, Handler: service.Handler(), ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("420Notifications listening on %s", cfg.ListenAddr)
 	// Graceful stop releases the exclusive delivery writer lock and avoids

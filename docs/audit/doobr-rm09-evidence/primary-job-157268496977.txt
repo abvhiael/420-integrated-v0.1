@@ -1,0 +1,202 @@
+2026-12-22T01:27:31.0723719Z ##[group]Run set -euo pipefail
+2026-12-22T01:27:31.0724074Z [36;1mset -euo pipefail[0m
+2026-12-22T01:27:31.0724345Z [36;1mmkdir -m 700 "$RUNNER_TEMP/rm05-tls"[0m
+2026-12-22T01:27:31.0724658Z [36;1mcd "$RUNNER_TEMP/rm05-tls"[0m
+2026-12-22T01:27:31.0725270Z [36;1mopenssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout server.key -out server.crt[0m
+2026-12-22T01:27:31.0725964Z [36;1mchmod 600 server.key[0m
+2026-12-22T01:27:31.0726316Z [36;1mdocker cp server.crt "$PG_CONTAINER:/var/lib/postgresql/data/server.crt"[0m
+2026-12-22T01:27:31.0726750Z [36;1mdocker cp server.key "$PG_CONTAINER:/var/lib/postgresql/data/server.key"[0m
+2026-12-22T01:27:31.0727301Z [36;1mdocker exec -u root "$PG_CONTAINER" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key[0m
+2026-12-22T01:27:31.0727953Z [36;1mdocker exec -u root "$PG_CONTAINER" chmod 600 /var/lib/postgresql/data/server.key[0m
+2026-12-22T01:27:31.0728312Z [36;1mpython - <<'PY'[0m
+2026-12-22T01:27:31.0728678Z [36;1mimport psycopg, os, time[0m
+2026-12-22T01:27:31.0729532Z [36;1mdsn="host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10"[0m
+2026-12-22T01:27:31.0729963Z [36;1mwith psycopg.connect(dsn,autocommit=True) as db:[0m
+2026-12-22T01:27:31.0730280Z [36;1m    db.execute("ALTER SYSTEM SET ssl = 'on'")[0m
+2026-12-22T01:27:31.0730574Z [36;1m    db.execute("SELECT pg_reload_conf()")[0m
+2026-12-22T01:27:31.0731080Z [36;1msecure=dsn+" sslmode=verify-full sslrootcert="+os.environ["RUNNER_TEMP"]+"/rm05-tls/server.crt channel_binding=require"[0m
+2026-12-22T01:27:31.0731500Z [36;1mfor i in range(20):[0m
+2026-12-22T01:27:31.0731743Z [36;1m    try:[0m
+2026-12-22T01:27:31.0731976Z [36;1m        with psycopg.connect(secure) as db:[0m
+2026-12-22T01:27:31.0732426Z [36;1m            assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)[0m
+2026-12-22T01:27:31.0732962Z [36;1m        break[0m
+2026-12-22T01:27:31.0733212Z [36;1m    except psycopg.OperationalError:[0m
+2026-12-22T01:27:31.0733491Z [36;1m        if i==19: raise[0m
+2026-12-22T01:27:31.0733754Z [36;1m        time.sleep(1)[0m
+2026-12-22T01:27:31.0734017Z [36;1mwith open(os.environ["GITHUB_ENV"],"a") as f:[0m
+2026-12-22T01:27:31.0734344Z [36;1m    f.write("RM05_ADMIN_DSN="+secure+"\n")[0m
+2026-12-22T01:27:31.0734605Z [36;1mPY[0m
+2026-12-22T01:27:31.0764378Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:27:31.0764677Z env:
+2026-12-22T01:27:31.0764982Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:31.0765353Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:27:31.0765763Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:31.0766098Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:31.0766446Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:31.0766802Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:27:31.0767197Z   PG_CONTAINER: d66f1c685a26c21625bdca6a9be4fff8a5765040713c5e0e485029da9ad7afbd
+2026-12-22T01:27:31.0767555Z ##[endgroup]
+2026-12-22T01:27:31.2114837Z ..............+.......+......+.....+.........+.+..+...+......+.+...+..............+.+..+...+.+.....+...+.......+...+...+............+.....+...+..................+.+...+++++++++++++++++++++++++++++++++++++++*...+............+...+++++++++++++++++++++++++++++++++++++++*...................+.+..+............+......+.......+..+.+...+.........+..+.+..+.......++++++
+2026-12-22T01:27:31.2205621Z .....+...+..+.+............+..+....+.........+...+..+..........+........+...+....+...+..+......+....+..+++++++++++++++++++++++++++++++++++++++*.....+..+....+.....+...+......+..........+.........+..+...+......+.+++++++++++++++++++++++++++++++++++++++*......+.+............+.........+.....................+...+..+.........+....+..+..........+.....+....+......+.......................+.+...+..+......+.........+....+..+.......+..+....++++++
+2026-12-22T01:27:31.2237547Z -----
+2026-12-22T01:27:32.0239447Z ##[group]Run actions/setup-go@v5
+2026-12-22T01:27:32.0239708Z with:
+2026-12-22T01:27:32.0239937Z   go-version-file: go.mod
+2026-12-22T01:27:32.0240168Z   cache: false
+2026-12-22T01:27:32.0240372Z   check-latest: false
+2026-12-22T01:27:32.0242070Z   token: ***
+2026-12-22T01:27:32.0242430Z env:
+2026-12-22T01:27:32.0242674Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:32.0243039Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:27:32.0243390Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:32.0243724Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:32.0244043Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:32.0244385Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:27:32.0245227Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:27:32.0245797Z ##[endgroup]
+2026-12-22T01:27:32.1195367Z Setup go version spec 1.23
+2026-12-22T01:27:32.2033606Z Attempting to download 1.23...
+2026-12-22T01:27:32.2118214Z (node:3255) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T01:27:32.2119183Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T01:27:32.7909981Z matching 1.23...
+2026-12-22T01:27:32.7928552Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-22T01:27:33.4609945Z Extracting Go...
+2026-12-22T01:27:33.4701183Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f05b3918-b8a1-415a-a6ed-ad2e1232442f -f /home/runner/work/_temp/42d952b6-2f0b-45ab-ab22-ec1a83e1f1ae
+2026-12-22T01:27:34.3082028Z Successfully extracted go to /home/runner/work/_temp/f05b3918-b8a1-415a-a6ed-ad2e1232442f
+2026-12-22T01:27:34.3082480Z Adding to the cache ...
+2026-12-22T01:27:36.4376542Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-22T01:27:36.4376920Z Added go to the path
+2026-12-22T01:27:36.4378393Z Successfully set up Go version 1.23
+2026-12-22T01:27:36.4539411Z go version go1.23.12 linux/amd64
+2026-12-22T01:27:36.4539635Z 
+2026-12-22T01:27:36.4539959Z ##[group]go env
+2026-12-22T01:27:38.0403025Z GO111MODULE=''
+2026-12-22T01:27:38.0403512Z GOARCH='amd64'
+2026-12-22T01:27:38.0403856Z GOBIN=''
+2026-12-22T01:27:38.0404140Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-22T01:27:38.0404552Z GOENV='/home/runner/.config/go/env'
+2026-12-22T01:27:38.0404854Z GOEXE=''
+2026-12-22T01:27:38.0405130Z GOEXPERIMENT=''
+2026-12-22T01:27:38.0405337Z GOFLAGS=''
+2026-12-22T01:27:38.0405528Z GOHOSTARCH='amd64'
+2026-12-22T01:27:38.0405783Z GOHOSTOS='linux'
+2026-12-22T01:27:38.0405998Z GOINSECURE=''
+2026-12-22T01:27:38.0406272Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-22T01:27:38.0406534Z GONOPROXY=''
+2026-12-22T01:27:38.0406734Z GONOSUMDB=''
+2026-12-22T01:27:38.0406937Z GOOS='linux'
+2026-12-22T01:27:38.0407180Z GOPATH='/home/runner/go'
+2026-12-22T01:27:38.0407822Z GOPRIVATE=''
+2026-12-22T01:27:38.0408111Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-22T01:27:38.0408420Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-22T01:27:38.0408724Z GOSUMDB='sum.golang.org'
+2026-12-22T01:27:38.0409218Z GOTMPDIR=''
+2026-12-22T01:27:38.0409597Z GOTOOLCHAIN='auto'
+2026-12-22T01:27:38.0409927Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-22T01:27:38.0410256Z GOVCS=''
+2026-12-22T01:27:38.0410508Z GOVERSION='go1.23.12'
+2026-12-22T01:27:38.0410724Z GODEBUG=''
+2026-12-22T01:27:38.0410917Z GOTELEMETRY='local'
+2026-12-22T01:27:38.0411195Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-22T01:27:38.0411475Z GCCGO='gccgo'
+2026-12-22T01:27:38.0411699Z GOAMD64='v1'
+2026-12-22T01:27:38.0411906Z AR='ar'
+2026-12-22T01:27:38.0412305Z CC='gcc'
+2026-12-22T01:27:38.0412506Z CXX='g++'
+2026-12-22T01:27:38.0412702Z CGO_ENABLED='1'
+2026-12-22T01:27:38.0413060Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-22T01:27:38.0413388Z GOWORK=''
+2026-12-22T01:27:38.0413594Z CGO_CFLAGS='-O2 -g'
+2026-12-22T01:27:38.0413914Z CGO_CPPFLAGS=''
+2026-12-22T01:27:38.0414126Z CGO_CXXFLAGS='-O2 -g'
+2026-12-22T01:27:38.0414352Z CGO_FFLAGS='-O2 -g'
+2026-12-22T01:27:38.0414589Z CGO_LDFLAGS='-O2 -g'
+2026-12-22T01:27:38.0414818Z PKG_CONFIG='pkg-config'
+2026-12-22T01:27:38.0415380Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2121293857=/tmp/go-build -gno-record-gcc-switches'
+2026-12-22T01:27:38.0415838Z 
+2026-12-22T01:27:38.0416243Z ##[endgroup]
+2026-12-22T01:27:38.0522265Z ##[group]Run set -euo pipefail
+2026-12-22T01:27:38.0522587Z [36;1mset -euo pipefail[0m
+2026-12-22T01:27:38.0522902Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:27:38.0523357Z [36;1mpython -m py_compile doobr/{outbox,notifications_adapter,runtime,canonical_composition}.py[0m
+2026-12-22T01:27:38.0523842Z [36;1mgo test ./notifications/runtime -run '^TestRM09' -count=1 -v[0m
+2026-12-22T01:27:38.0552990Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:27:38.0553246Z env:
+2026-12-22T01:27:38.0553600Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:38.0553993Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:27:38.0554363Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:38.0554711Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:38.0555075Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:38.0555527Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:27:38.0556370Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:27:38.0556988Z ##[endgroup]
+2026-12-22T01:27:38.1106203Z go: downloading github.com/lib/pq v1.12.0
+2026-12-22T01:27:47.4740207Z === RUN   TestRM09CanonicalPostgresAndProvider
+2026-12-22T01:27:49.0824835Z     doobr_test.go:67: test_rm09_signed_ack_retry_and_restart (doobr.storage.tests.test_rm09_notifications.Database.test_rm09_signed_ack_retry_and_restart) ... ok
+2026-12-22T01:27:49.0826433Z         test_rm09_lease_expiry_and_recovery (doobr.storage.tests.test_rm09_notifications.Database.test_rm09_lease_expiry_and_recovery) ... ok
+2026-12-22T01:27:49.0827513Z         test_rm09_revocation_and_replay (doobr.storage.tests.test_rm09_notifications.Database.test_rm09_revocation_and_replay) ... ok
+2026-12-22T01:27:49.0828477Z         test_rm09_real_go_wire (doobr.storage.tests.test_rm09_notifications.Database.test_rm09_real_go_wire) ... ok
+2026-12-22T01:27:49.0829200Z         
+2026-12-22T01:27:49.0829599Z         ----------------------------------------------------------------------
+2026-12-22T01:27:49.0830018Z         Ran 4 tests in 1.140s
+2026-12-22T01:27:49.0830281Z         
+2026-12-22T01:27:49.0830501Z         OK
+2026-12-22T01:27:49.0830717Z         
+2026-12-22T01:27:49.0831003Z --- PASS: TestRM09CanonicalPostgresAndProvider (1.61s)
+2026-12-22T01:27:49.0831362Z === RUN   TestRM09StrictJSONAndConfiguration
+2026-12-22T01:27:49.0831714Z --- PASS: TestRM09StrictJSONAndConfiguration (0.00s)
+2026-12-22T01:27:49.0831994Z PASS
+2026-12-22T01:27:49.0835551Z ok  	github.com/420integrated/420-integrated/notifications/runtime	1.612s
+2026-12-22T01:27:49.1102820Z ##[group]Run python -m unittest -v doobr.storage.tests.test_auth doobr.storage.tests.test_outbox doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime
+2026-12-22T01:27:49.1103765Z [36;1mpython -m unittest -v doobr.storage.tests.test_auth doobr.storage.tests.test_outbox doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime[0m
+2026-12-22T01:27:49.1104541Z [36;1mgo test ./notifications/runtime -run '^(TestService|TestConfigValidation|TestHealthIsNonCanonical)' -count=1 -v[0m
+2026-12-22T01:27:49.1105133Z [36;1mgo build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420[0m
+2026-12-22T01:27:49.1105533Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:27:49.1134938Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:27:49.1135312Z env:
+2026-12-22T01:27:49.1135580Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:49.1136070Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:27:49.1136432Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:49.1136817Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:49.1137156Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:27:49.1137481Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:27:49.1138343Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:27:49.1139084Z ##[endgroup]
+2026-12-22T01:27:49.3155675Z test_allow (doobr.storage.tests.test_auth.Tests.test_allow) ... ok
+2026-12-22T01:27:49.3156546Z test_fail_closed_variants (doobr.storage.tests.test_auth.Tests.test_fail_closed_variants) ... ok
+2026-12-22T01:27:49.3160083Z test_role_not_wallet_identity (doobr.storage.tests.test_auth.Tests.test_role_not_wallet_identity) ... ok
+2026-12-22T01:27:49.3161414Z test_set_tenant_only_after_authorized_session (doobr.storage.tests.test_auth.Tests.test_set_tenant_only_after_authorized_session) ... ok
+2026-12-22T01:27:49.3162610Z test_tenant_scope_and_action (doobr.storage.tests.test_auth.Tests.test_tenant_scope_and_action) ... ok
+2026-12-22T01:27:49.3163577Z test_invalid_claims (doobr.storage.tests.test_outbox.TestOutbox.test_invalid_claims) ... ok
+2026-12-22T01:27:49.3164487Z test_invalid_receipts (doobr.storage.tests.test_outbox.TestOutbox.test_invalid_receipts) ... ok
+2026-12-22T01:27:49.3165685Z test_notifications_and_arbitration (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_notifications_and_arbitration) ... ok
+2026-12-22T01:27:49.3166921Z test_outage_fail_closed (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_outage_fail_closed) ... ok
+2026-12-22T01:27:49.3169280Z test_reject_authority_spoof_and_cross_tenant (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_reject_authority_spoof_and_cross_tenant) ... ok
+2026-12-22T01:27:49.3170890Z test_sensitive_content_and_unknown_category_denied (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_sensitive_content_and_unknown_category_denied) ... ok
+2026-12-22T01:27:49.3196972Z test_actual_consumer_auth_session_and_database_projection (doobr.storage.tests.test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-22T01:27:49.3203153Z test_configuration_and_draining (doobr.storage.tests.test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-22T01:27:49.3209524Z test_consumer_handler_denial_and_tenant_pinning (doobr.storage.tests.test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-22T01:27:49.3214145Z test_disabled_and_private_isolation (doobr.storage.tests.test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-22T01:27:49.3218523Z test_event_contract (doobr.storage.tests.test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-22T01:27:49.3222530Z test_liveness_and_readiness (doobr.storage.tests.test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-22T01:27:49.3225025Z test_missing_bearer_and_unknown_route (doobr.storage.tests.test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-22T01:27:49.3236532Z test_openapi_routes (doobr.storage.tests.test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-22T01:27:49.3242330Z test_private_transport_denial_and_json_validation (doobr.storage.tests.test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-22T01:27:49.3244477Z test_public_no_claim_or_identity (doobr.storage.tests.test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-22T01:27:49.3247896Z test_replay_uses_real_handler_and_denies_revocation (doobr.storage.tests.test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-22T01:27:49.3251991Z test_worker_maintenance_only (doobr.storage.tests.test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-22T01:27:49.3252434Z 
+2026-12-22T01:27:49.3252622Z ----------------------------------------------------------------------
+2026-12-22T01:27:49.3252975Z Ran 23 tests in 0.010s
+2026-12-22T01:27:49.3253101Z 
+2026-12-22T01:27:49.3253212Z OK
+2026-12-22T01:27:49.5624465Z === RUN   TestConfigValidation
+2026-12-22T01:27:49.5624914Z --- PASS: TestConfigValidation (0.00s)
+2026-12-22T01:27:49.5625338Z === RUN   TestServiceFailsClosedUntilQualified
+2026-12-22T01:27:49.5625730Z --- PASS: TestServiceFailsClosedUntilQualified (0.00s)
+2026-12-22T01:27:49.5626116Z === RUN   TestServiceRejectsWrongChainAndIndexerFailure
+2026-12-22T01:27:49.5626533Z --- PASS: TestServiceRejectsWrongChainAndIndexerFailure (0.00s)
+2026-12-22T01:27:49.5626918Z === RUN   TestHealthIsNonCanonical
+2026-12-22T01:27:49.5627272Z --- PASS: TestHealthIsNonCanonical (0.00s)
+2026-12-22T01:27:49.5627541Z PASS
+2026-12-22T01:27:49.5631660Z ok  	github.com/420integrated/420-integrated/notifications/runtime	0.003s

@@ -64,7 +64,10 @@ def runtime_dependencies(config):
     financial_path=os.environ.get("DOOBR_FINANCIAL_CONFIGURATION")
     connect.financial_authority=configured_finance(financial_path) if financial_path else None
     if config.component=="worker":
-        return Dependencies(connect=connect,issuer=None,readiness=lambda **_:True)
+        from .notifications_adapter import configured_notifications
+        path=os.environ.get("DOOBR_NOTIFICATIONS_CONFIGURATION")
+        adapter=configured_notifications(path,config.tenant_id) if path else None
+        return Dependencies(connect=connect,issuer=None,readiness=lambda **_:adapter is not None,notifications=adapter)
     comp=load_composition(config)
     store=BoundSessionStore(connect,comp.wallet)
     deps=Dependencies(connect=connect,issuer=comp.identity,

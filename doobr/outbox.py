@@ -19,7 +19,7 @@ def claim(*,connect,tenant_id,worker_id,at=None,lease_seconds=60):
      c.execute("SELECT set_config('doobr.tenant_id',%s,true)",(tenant_id,))
      c.execute("""SELECT event_id,event_type,payload,attempt_count FROM doobr_private.event_outbox
        WHERE tenant_id=%s AND ((status='PENDING' AND next_attempt_at<=%s)
-          OR (status='INFLIGHT' AND lease_until<%s))
+          OR (status='INFLIGHT' AND lease_until<=%s))
        ORDER BY created_at,event_id FOR UPDATE SKIP LOCKED LIMIT 1""",(tenant_id,at,at))
      event=c.fetchone()
      if not event:return None
@@ -38,9 +38,9 @@ def claim(*,connect,tenant_id,worker_id,at=None,lease_seconds=60):
  except Exception as exc:raise Denied("outbox claim unavailable") from exc
 
 def settle(*,connect,tenant_id,worker_id,event_id,attempt,receipt_ref=None,
-           error_code=None,at=None):
+           error_code=None,at=None,terminal=False):
  at=at or datetime.now(timezone.utc)
- if (at.tzinfo is None or type(attempt) is not int or not 1<=attempt<=8 or
+ if (type(terminal) is not bool or terminal and error_code not in {'SUPPRESSED','PERMANENT_FAILURE'} or at.tzinfo is None or type(attempt) is not int or not 1<=attempt<=8 or
    (receipt_ref is None)==(error_code is None) or
    receipt_ref is not None and (not isinstance(receipt_ref,str) or not 1<=len(receipt_ref)<=256) or
    error_code is not None and (not isinstance(error_code,str) or not 1<=len(error_code)<=64)):
@@ -64,7 +64,7 @@ def settle(*,connect,tenant_id,worker_id,event_id,attempt,receipt_ref=None,
         VALUES(%s,%s,'notifications',%s)""",
         (tenant_id,event_id,receipt_ref))
       return "DELIVERED"
-     dead=attempt>=8
+     dead=terminal or attempt>=8
      c.execute("""UPDATE doobr_private.event_outbox SET status=%s,
        lease_owner=NULL,lease_until=NULL,next_attempt_at=%s,last_error_code=%s
        WHERE tenant_id=%s AND event_id=%s""",

@@ -134,7 +134,7 @@ func pureCreationDiagnostic(code []byte, programLen int) ([]byte, bool, string) 
 	}
 	pop := func() (*big.Int, bool) {
 		if len(stack) == 0 {
-			return nil, false, "invalid or exhausted bounded constructor execution"
+			return nil, false
 		}
 		v := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
